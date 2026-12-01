@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142010;
-	b=szMkSIDM3aNColP2MbExZERWi5/LZnVKKD31Sb/1jgxY851BUn3UnwPl1A0Y0QVdsyrN
-	 kVXjhpPDx5FpdT2OpQrMavvYHle91FKOhd50iO6mpBeBuLQBgoSSwPfBGVTqPEJJ+MZwb
-	 JH8kcwDvVcrHIDk21fDsDBsJgzlJCmrzRCMqoWOhwIMt2qCV5p93dp/xs+sAH4S/fH6Hb
-	 Eu0lTqDo8zEQUAhqicwBQq9b/hfZucCgPEBfhu+J6zWkc1JBe70cxNz0RwNWRtkBk9zm2
-	 YkDR6GEborflW5iBzEdBfAJYZRBcXKbwBO8lPmY6GuZfNDztKpkxHz1Cl30F0QDiCDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142010;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Rjf4EIQS3I1smBYbdD3d1MzeO+B6NmavzNqsovLlrDw=;
-	b=ZaVdZWFd2jKHZLJqqWMEKl2sFrw47F4h7+FAY5c9FV/2XNNJgm9VAy760ZuwOKj0lYhh
-	 S9HbsqdIapl+FlnvbxT+zgmokEtlAPliwB6wfIDi4xFDY55HpWj7/kbPGUeNviPhkYI2b
-	 tWOMsJgNt5aRj3SalVQXHFIGwseZYJedqQ6awewiyixVdvyo+SrqkXWkMfy+eVlaY9/zy
-	 za69ADBXjiG+SpB8K9Hso2CYuIJhpHpUGRVqZUbqMCEc8XDjVfNDo3G+sCRplnOYKuazK
-	 Okra0vmDSUoWICWCo294fFcG0+Edz27jMBzYagviz32uNbO6HevlCHzji5ipVRXuJ8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT4PYsMa;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796142009;
+	b=QxbZsNUJn26sTv5yyPgxWCPLFO1uJKpyWKMGUd8c2USvfHGCTAiJpvqURue6QAw4+1uZ
+	 UNsZITGT0xZwYN9Z9/4Xu5X5wVuiq26aJP3ke+6GogzlXRqcxMu6HUxXXRImGJUnPA3EH
+	 dj+eUfRJj6jU1jqc1qzzsfCB3ejZK7U7ftUapy1HGQ//ZYQcoGayiis5PmeHkpGykTFH8
+	 dBvksSJ7eaQhHH7ply/J79m+QfOLlN/jdF6brg10nB6yYNogq1wdEv4AwmYnBn0U1AHHf
+	 TXoh/J24Dql9mok29SUyu3MsXtY8VJHNEinl7r+vGOtYSH6A/cm8Q+KSWs6P5egVpmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142009;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iB/8f3UKizQdnuS9b3t3YsecAYk1mfrRtS2b8lIbyMA=;
+	b=nzk1RNOh9ssAVCuMh0A3wjLtkVqxVpnN7UkkfadA3/MNFxRwUoE4IEEML8amFmEvzDKT
+	 yDwmJO5GEahlbYGgNUNq567rz5AXIjfPwVb/hClqclMngzxIZ8yUymrMyG3kHkxNE3UJ2
+	 8PoLG1jqqquBMYCAnFRP0VNktirALIgZ7Yg0gX3pOzU4EKJy5LRCedt+YaPEQF3yDnpB5
+	 wq9kfudh2UqsqSDZ2mywC4DxNgTmXPnITU0YvcqnLoeDW7gskwmBXOvJxvdWD+szZGugw
+	 4IWtmKA04UO4kK0sASVAOg8GJ+sOYYlir4qqNZfe0hmHe4s5b3SallbOsqVBjejZODw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=NLgEpRgM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.10
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013010.outbound.protection.outlook.com [40.107.162.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09827606A684
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:20:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09827606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7FC606E620;
+	Tue,  1 Dec 2026 16:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC7FC606E620
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AT4PYsMa
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38699cf08dfso16583469eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:20:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142009; x=1796746809; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Rjf4EIQS3I1smBYbdD3d1MzeO+B6NmavzNqsovLlrDw=;
-        b=AT4PYsMaDmB/m5U6nBrba7KDXzjPtPsgruX9buvh5YMKgvZWYi+Oqn4L4Xmjn9RIMP
-         i4OPEb1LdFQ2MEi0iduL/RCA8dzcu9I2SrkXhfyuKrFm1ui5Fg5uxkKTp9QunbC36xmw
-         afpmectaLYmvADa+KjKQmlyPXguRsYSv5mO8JgrWEuSB0GxGPGs8CALvsx90MpQwLXvR
-         fl1USG/KkhSjQp1VxxFqbiCm3hrFkZI874X5Xx4U9m1/myazyxL6+29Az3fyoPY/hRqK
-         6djfyNig+XqIIUhOryBzK1GDmxw45C8nIGpxuz3FNjZQavs0eYx6cz1O+ekQOLf2qxYS
-         aQ8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142009; x=1796746809;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Rjf4EIQS3I1smBYbdD3d1MzeO+B6NmavzNqsovLlrDw=;
-        b=DxSNGyy1xE4dYgu4zyvFR42qfQFfbrdKm5RAc2oYX44Ku+dNoViFh8Tsto3N1XlM6+
-         Y+1ch9QENcWLcn4/iRDf/kqvaMY7vB/7Jp2xDD/XO1qL0yli9nPDdz8FjLVkesYNRX4S
-         5V4H0z0pw3UFNq+GM4b9W5WAk23lHk0o9eM1JfpTwJyaII2YUcOKWfcAbs5800c3qBqR
-         asM+Dd1nDjFbYQU2ql66nMlWoYTkZ0P3VQSOzYU9KI7/hgPAedANtRbMhwgMZRfjGViJ
-         qOcMOODlCrR/njd3Vh0vUSpHyk4yBN3j6Rv4KbsL6SvYxwOVe2uQHylY0injoIUTxn1E
-         jZyQ==
-X-Forwarded-Encrypted: i=1; AL+hErET++1SV8iJb4fERYaeWTz2O8WJHLFgcWwgQXZO4T1imCmO9gEFbdYBTcYqG7SWg/7RltAbq5JXDeS9SKM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9atQ57nMBPczNp9w81qSA7R6JAnv+Q0hgD8iU9dhT/2dg+aCRp
-	b2Sn3BvXTkk84um+8ofbeW+puetic3hO3QIXfuAI3YBiHt1/prmJOJQD
-X-Gm-Gg: AZFdTZd3rOuaNaaBurvWIQdFLnZre6Hgj+NXqiZjye7CQQU9r1YNxPzBNRj55CEWtlv
-	fc3qjaIHvnv+PARZjeJ2WPLZQO6Y5GMjm5J+daG+B4eRJAa2DWlspGuzrG7DXQg3+H7/Zx9a9MS
-	bgoPTTdRYnSGhV0yL2CPVpABSTz8mtAxkrOPzEYx6iLPdApvdOhuht8Ats/xeZWzpifH6n7NAYf
-	+hxWRyliYPE15CQCsIrt6R0570/EGNhduCkunrXMxDd1JI3JgH0SGw9MUJVblwhzgOVVZzgebyD
-	/Llu3GqxLkaseClYjilPoBmzA8wL8/fBgNtzkSSi5Yx2kH+bRUz89GkMJjonQ3k9APQE5EwFEEI
-	ZNpKg4EbrtsrBtQMm9AOR0VH0DUa76YWG4tlRQgThHdAvVhlSEZeuYSWwKBcahdubT6WBaXB4z6
-	DmgC5GaandLyx0GQ1XnieJcH/90Gi8tQ4/5lajKt1pzYkT3SrnjRRhhJhdlIx9jYJ9TMEhk0r61
-	3ckiqvIeG4hSI9Ml0F+t1p7jB1tvLUjFik36VRjXRqePU9iKvvC+AeEmnoQ5HWbMW0gIyzr2D7Q
-	XMPOqUJGw9z71xsdFUEmlw8sh/x+ekS80dXXmmvAneH1MCPe/uRUCPkrkQvUkNtnlgNPvOUU/aQ
-	yK8we2rI=
-X-Received: by 2002:a05:7301:619a:10b0:387:1743:6bb7 with SMTP id 5a478bee46e88-387174371d0mr4525207eec.41.1796142008509;
-        Tue, 01 Dec 2026 08:20:08 -0800 (PST)
-Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.20.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:20:08 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	rcu@vger.kernel.org
-Cc: dwmw2@infradead.org,
-	jiangshanlai@gmail.com,
-	josh@joshtriplett.org,
-	work@onurozkan.dev,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	dave@stgolabs.net,
-	jfern@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	boqun@kernel.org,
-	urezki@gmail.com,
-	qiang.zhang@linux.dev,
-	puranjay@kernel.org,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 13/17] rcutorture: Test NMI coverage result classification
-Date: Wed,  2 Dec 2026 00:18:11 +0800
-Message-ID: <20261201161815.1637481-14-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=NLgEpRgM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jTzKaP6AVND3d7r4MDmTTrJKuj6l5rj92O3nGXDSxz8JdrxTHqaqlYyI0DKq/EBR42IIiztZTTq9Bt0pubxWHcYDOU597EpD36EjuJERCYe4LAbvJw1txl9jQ8bhidi683X7aFrplL724EAPioPz5zLqLfjVbskIrG2Z2JqryWOiK/uFt5YOuxr2NWPjZD6WtEx94dLnt6jsaoPK4qjfuPv4zDulazyE6w8sJBqbZNcQOlKULDcLDPW8bW4BiMZdNrbbDJ4g7+g8x7Vd0Q/VtIZ8KZrWQKfem2Y3CXVWx5vYPeW+aKvNYgoKQSZKX0kNW5J88lZDB2FIAEDJorh9QA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iB/8f3UKizQdnuS9b3t3YsecAYk1mfrRtS2b8lIbyMA=;
+ b=X7OTXy9L1elO9J6N8HTD0BackY7/dLyQnoNidyJdN6mBaAjjvt+UNqZuMT146KyJG9QDhKlfP1eUS8RNGdagSyoqNPerBEc1GmJZ8PAMMfwUs6G/ITPYjCHc3aBZpcHeVUu+J0WDVAopQK++6K8ZSnwegJmZ48RubUzhdiHhMoIBKTQYZZ6AjM3ES1mY+cMabVvqeKbnlR8TXqSwvF7kp2gP1Q1Ls9Ai/nFg8oNnTvoxoch2dXAfoqjibYXl4j/F5FUnLomnFCF8eYEo6CdIwnbdAk7pDDnROrpc2lCbJ5F0TItgz80FgUb4hqQy42tsX1oPfBw33fVIfIf/j0FaDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iB/8f3UKizQdnuS9b3t3YsecAYk1mfrRtS2b8lIbyMA=;
+ b=NLgEpRgMjkkcEEM5jujCpzKRjJyI6zS9xg0MkAOCKWhLzutVH3wsKsmpwt5QbA4QFGWmQ/n1CfPaIbNw9O1lKpOf5W69D3Rt28iwUafDC9VQp8AwqePOfzyicXdFU0T6QrtPny1AbOv9WRSieXOYVm3ao6wsxmqyTjyXuU/QBzzIzBVMSikyJKV+D6/dqvHK3Z/8VApbsbPatCJnqv70wrzWk7Cu23gXiCrAc4bmQvitR/n9px4nEa8ao4YIKyUIXiXoa4ply21jpu9hilAMXriP7tG7DYENuP9nsphLQ1tjCjyAgyu8i5DKNAco11JV6E3BqtwuIE6TU4fHJepTKA==
+Received: from DUZPR01CA0188.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b6::27) by MIWPR10MB781578.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:290:d8::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 16:20:04 +0000
+Received: from DB1PEPF000509FB.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b6:cafe::4) by DUZPR01CA0188.outlook.office365.com
+ (2603:10a6:10:4b6::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 16:20:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DB1PEPF000509FB.mail.protection.outlook.com (10.167.242.37) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 16:20:04 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 17:21:22 +0100
+Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 17:20:03 +0100
+From: Christophe Kerello <christophe.kerello@foss.st.com>
+Date: Tue, 1 Dec 2026 17:18:40 +0100
+Subject: [PATCH 1/6] dt-bindings: mmc: arm,pl18x: Relax the reg size when
+ the periphid is set
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,104 +105,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261201-stm32mp21-sdmmc-remap-v1-1-950e0f9abb43@foss.st.com>
+References: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
+In-Reply-To: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
+ Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
+	<linux@armlinux.org.uk>
+CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>
+X-Mailer: b4 0.17-dev-79e7b
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509FB:EE_|MIWPR10MB781578:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3ba8b9c9-856f-4b14-35c4-08df4fc6f504
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|7416014|56012099006|261026121527099003|10067099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	A+iYDnxlhJ0a43xmhg8ZcFBfD7dGhgkkVzeRFGOzO7WkqNiXuoQ6VqgTYrqsbEskWut0OpH2M2imUcy7NP1Cbh7VjleJ+3IemDCGDxFxy0TuPIb/RDLLPnqT7omawrlqCTkBXC0WSQccrFAqys7n4EO+B29JgXmpmPHf+mVKidvJVkxgJdIwYuyb5UyfPanU2DdokoRO5VmBU7N0JYIJxmquw/Iqca4qLJLFGzUI7luA60IgrA+Q1aA/tNO8PUJ0VMeprEfZ9JhlMSG1YyCwlvnqUk3SoSsOMcfp9HpFMRE8rNKedsNsM+J48LqsssQHy5SKRv3tlUYweN5y6ODE4acchmg/+G4OhNRM0IoJncWeV6DgHZePQSS8locWvnZxjRpYiByQAFox0SXMNSSauqSS87hVScWaNutUyhupnThsuwB52BKYv5wYAyUDSjxP1wcZHTVXONThgAAiiUDTCbiF2Q1d7YqTscyOoiWMwqSNSFy1pQpl2rYf2I9W2xz5Nn94slYroycpXOfvjXZcES1b8aQ9uLrxq8zQKOALy5yEiFaM9CNbuSEvCZe1v+o5HGeY9UBnHcIYBJ11uSEv95oHlKoptj90Lj1xevq+uhsEihyv9AIPauaQ/PIYQzWnrWLFFmmrMbKSBuRsKlb1EDcWwAZKnjOIvP2MsBpQbSaLRPWFoCZTm7wclnUULHP24RCfcIXTibUKr5du7TR6kg==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(7416014)(56012099006)(261026121527099003)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	RmnAqCfMOrvYU0JmoO2qPcCPHFrJ01Q2fKCVC2/y9NWxrdGhxJX53tfpEBrPpR99D7k44UIdBoXht/BljT38M35YgHgRtP+XZ3JYYnUw1ddKcFjliu4U12xWCPdDNFAlJOZPfnTzniLe7stx8MNd+lKVC5mX/+Lxhkt6eTli/zwdtBNsBP5KXe6F9O+nnt4sTKtS5fYAFhH51AlcEuOLnVtBkwRCY50RaVgAHxhgdD7/Eo3Yav5/ZodksCtDP+EPF7mD3YnfKdIaTXmseuxe15k4TUVDQSGgWFoopCIXQkj6STu7hZXlD6RlB0ubbly4FeW5XU2UwcEuQ9rf/4nJ3TQ2rr2GhBlzsWMKRmTAXxUNMKNbNzYNvPyvdq4h56J+hA+BczRHE/+IhaO2kMuvUGI3wDBl5y9Ny5anQZp2vqfsF1KhBOsfdlHZfMWpCENe
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:20:04.1506
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3ba8b9c9-856f-4b14-35c4-08df4fc6f504
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509FB.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MIWPR10MB781578
 
-Verify the NMI checker in readers, calls and both modes.  Cover
-unexercised paths, readers that did not sample an object, too-old object
-samples and callback counts that disagree after cleanup.
+The 4KB size of the MMIO memory window is only required for the PrimeCell
+ID registers to be read, so that the device can be discovered. When the
+arm,primecell-periphid property is set, these registers are not read, and
+the window can be smaller, as on STM32MP2 SoCs whose SDMMC window is 0x400
+bytes long.
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
 ---
- .../rcutorture/bin/kvm-recheck-nmi-test.sh    | 80 +++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
+ Documentation/devicetree/bindings/mmc/arm,pl18x.yaml | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
-new file mode 100755
-index 000000000000..5a3acea8c60b
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
-@@ -0,0 +1,80 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+# Exercise the NMI coverage checker, including untested and broken cases.
-+#
-+# Author: Kunwu Chan <kunwu.chan@gmail.com>
-+
-+bindir="$(dirname "$0")"
-+t="$(mktemp -d "${TMPDIR-/tmp}/kvm-recheck-nmi-test.XXXXXX")" || exit 1
-+trap 'rm -rf "$t"' EXIT
-+nfailed=0
-+ntested=0
-+
-+check () {
-+	local name="$1" expected="$2" mode="$3" actual
-+	ntested=$((ntested + 1))
-+	cat > "$t/console.log"
-+	bash "$bindir/kvm-recheck-nmi.sh" "$t" "$mode" > "$t/output" 2>&1
-+	actual=$?
-+	if test "$actual" -ne "$expected"
-+	then
-+		echo "FAIL: $name returned $actual, expected $expected"
-+		cat "$t/output"
-+		nfailed=$((nfailed + 1))
-+	fi
-+}
-+
-+check covered 0 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check no-nmi 4 both <<'EOF'
-+srcud-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=0 callbacks=0
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check callbacks-only-not-readers 4 both <<'EOF'
-+srcud-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check readers-only-not-callbacks 4 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=0 callbacks=0
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check no-object-sample 4 readers <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=0 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check readers-only 0 readers <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=0 callbacks=0
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check callbacks-only 0 calls <<'EOF'
-+rcu-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=2 callbacks=2
-+rcu-torture:--- End of test: SUCCESS
-+EOF
-+check too-old 1 readers <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=1 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check too-old-in-calls-mode 1 calls <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=1 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check missing-callback 1 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=2 callbacks=1
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check missing-callback-without-readers 1 both <<'EOF'
-+srcud-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=2 callbacks=1
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check excess-callback 1 calls <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=0 callbacks=1
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+
-+if test "$nfailed" -ne 0
-+then
-+	exit 1
-+fi
-+echo "PASS: $ntested NMI coverage checker cases"
+diff --git a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+index 8d62be4355a0..8f2db8f0d3e4 100644
+--- a/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
++++ b/Documentation/devicetree/bindings/mmc/arm,pl18x.yaml
+@@ -89,10 +89,11 @@ properties:
+     maxItems: 1
+ 
+   reg:
+-    description: the MMIO memory window must be exactly 4KB (0x1000) and the
+-      layout should provide the PrimeCell ID registers so that the device can
+-      be discovered. On ST Micro variants, a second register window may be
+-      defined if a delay block is present and used for tuning.
++    description: the MMIO memory window. Unless arm,primecell-periphid is
++      set, it must be exactly 4KB (0x1000) and provide the PrimeCell ID
++      registers so that the device can be discovered. On ST Micro variants, a
++      second register window may be defined if a delay block is present and
++      used for tuning.
+ 
+   interrupts:
+     description: The first interrupt is the command interrupt and corresponds
+
 -- 
 2.43.0
 
