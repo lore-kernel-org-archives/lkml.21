@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167956;
-	b=DO+GbX44ExI0t/8KkqZEUtp3xU3Oi2kwLQbo6AgqLyj8M/FKUunnlPzlmipWL1X0wIle
-	 oLdJTHziTBuwuAe3Yyv+UeJU1j6hFY4Qwx5RY1VrxI0WNhKZQnHw/8Vw86jL8pvsKtp3y
-	 PrhzewJhh9hOgU5Mq5iMnmAhnylxlqo+1lnJqDH4mEOdvy6UBbpq6DfAikOUlzVDECnHO
-	 stXSc0LbqkioSdo28+n6YZXmusvHntoOu3ZS1KkTXQOGvfmuHcp/dN5mb/Ln93q67cwEU
-	 fTsYjxvLXz1vbHeBwe9jEoD3Oo/6+8906A0Kd7kYBpxRDNQVwChQf/b5sx5GpK52g9Q==
+	t=1796167975;
+	b=lpjw99xyrIXr3eWOke84KPBlpDfBIzbbBPeWmRS8AtkMmPKQoQhbi4n3I/6CMfWRElO8
+	 pVRrJihlQh4SS33GADKE9C7nGjuP/kK6MtbBxnY2EILz9+YjxHwPcbwZ+fc+cLD4yHKhL
+	 RM1Qn6LHFsfTExGtATKLTsz5q22EBCjPAw360fEvM5eJtG1+TDbEoZWjBSJttfvI8alCy
+	 scDbK1+zgLW6reRHyOPwKf3yYE4zw+gQY//ZqtnpZCP7WemJAatNiqXYlZCojpLWtuBPr
+	 Bqpk1hM1REvMa5H8Ai7DSlgJ0ULp4hcbJbhdGCmBRw6+pkcubQRzOEpwwYVhxBYTopA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167975;
 	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
 	 Message-ID:References:MIME-Version:Content-Type;
-	bh=zDZmNGILwgpHCEXCQ75RmBAPtCeC1RIV6vUE+YvmTkQ=;
-	b=XgD7As+1NcvuxUwSolgn7qoZ7yLVUVpfm6/I0OMa5B3+qTkJW6JcqoRyAukXijqwJjTd
-	 I5TM1WkcSwy3vYZUClizLneKKySsE9nc0IAEkxJjK+SCiwrm8kRlPvpdSQ6PlVc9vBGgW
-	 l+h+AMfMh/X3gD9Dmq1qYYfQ77T+XwmcrUymgAsgLi5Hgl6GZNxiqlDM4QN1/e6JaGzzJ
-	 fLq8E/zcnkZ9gKwIIKyFjik8f6TUcSDALFTxqWhUrBDYva/KXpWBZ9UaLIXKB9TaCltW6
-	 fm0fS7Y06EDeXkFbP/re8n1f0cu5LGHbzbtmwE0hkRHafs13W+710T805PI+mTdUjgQ==
+	bh=8rmJtU9P99T0vw7wFysxVMLggx8LKe18YVZqeJDbqbo=;
+	b=em7nht94qgDjCdhaYyJE/KpjHj9yU5rX76JZjJ6cVUlLp6muGvfzekvJlJg/jOtHHqB7
+	 kDbTmnAywGDDyhUI7b895/CwIbPTQH4+NhSvgxY+HhF0Nrn6RKBgJTtgeoD2tZ9xt5mEf
+	 IJMbPRbAoTjhTXeGPp6bn6HmEYZ9kTUmvcHdwYL37CykMECfoSCfnLY+5OGWM9vqqxNfE
+	 lhABz/UgV2vlgzUt2WAtSEcG7UNdztPpqquPrvA0Y4iakN9j1PvbfleAnypcRu0iiQZ54
+	 E+AU4tJ4t9Z0o7IOdAxD3RbC9cLjXLZ0jTM1iJzAOgC5wXoGBCVV154BpH2Nsz57v5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv3KaGYm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVs6a7oo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A93606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:32:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B5D606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv3KaGYm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECDC81F00897;
-	Tue,  1 Dec 2026 23:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVs6a7oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F01A1F000C1;
+	Tue,  1 Dec 2026 23:32:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167956;
-	bh=zDZmNGILwgpHCEXCQ75RmBAPtCeC1RIV6vUE+YvmTkQ=;
+	s=k20260515; t=1796167975;
+	bh=8rmJtU9P99T0vw7wFysxVMLggx8LKe18YVZqeJDbqbo=;
 	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=Sv3KaGYmj3RHjKN73K8XksNX2ifNGI65EEbJhnMo+RAti1x7dW6ZhXOb6QLNQzyi/
-	 Wd5buywkftnvSqK+BKo5NKdZ33uayrkxzxNznnbHriD79MuxFStMK2d9GptzR/e+GI
-	 FfL5pQWS57rvpUjPaOZv0SWz6Xnkxr0K1Y9P8mXzeWApMpZvON+jE8pO3ePhYzJnIp
-	 bkjdNnve+VIC2bY7K8QQVctoHixQU2dZMHxcCLzVk+13ZJCh8LoJmvKW7ab0ARwavP
-	 B/69lUEAEq6atKvNx61DpdS5gxPbzkwEDwAOZ/ZaSXj1Z6cVzTexgeJ4lp+G+XO+do
-	 +Ha1ADeQOoTLQ==
-Date: Tue, 1 Dec 2026 16:32:35 -0700 (MST)
+	b=HVs6a7ooO3YT2nkc7eoZt0Tmo0Qsxet/egLkhkzw6/DJkMHflT+yt3LNaNgYNVV13
+	 sin/Gd4wLyFvLAGrafwUtyQz5pqyUmKh6MSuaZVuT41k1dlGGUmKwKdAy9YAxZlsOS
+	 mTbR6qo7fGF40c9d2KVfARe9s2/K/zjX+lUpsACgS+dCOnJ/163KreEjCe/3Oe/8ow
+	 z7RnWhfTY8+S1wARKRRmWpwquCI2rpWrYQFRze+0bEL46nbbI6RCZ51Jp8G8p5McmP
+	 xb9NDH9DBrMe7AW5wvmz5AxYDpFtQHfhi8vUynOfWeIyUtr6cB5HMe9YPz34QgXZGW
+	 TeeMGhRa3xC4w==
+Date: Tue, 1 Dec 2026 16:32:53 -0700 (MST)
 From: Paul Walmsley <pjw@kernel.org>
 To: Samuel Holland <samuel.holland@sifive.com>
 cc: Paul Walmsley <pjw@kernel.org>, Anup Patel <anup@brainfault.org>, 
     Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
     linux-kernel@vger.kernel.org, kvm-riscv@lists.infradead.org, 
     linux-riscv@lists.infradead.org, Andy Chiu <tchiu@tenstorrent.com>
-Subject: Re: [PATCH 1/3] riscv: Drop CONFIG_RISCV_ISA_V_DEFAULT_ENABLE
-In-Reply-To: <20261007085126.222688-2-samuel.holland@sifive.com>
-Message-ID: <44e09309-b110-9f03-778a-67ee6e41e5ba@kernel.org>
-References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-2-samuel.holland@sifive.com>
+Subject: Re: [PATCH 2/3] riscv: Deprecate vector state prctl/sysctl
+In-Reply-To: <20261007085126.222688-3-samuel.holland@sifive.com>
+Message-ID: <55b85c06-c9fb-0940-8570-2ef3b213ae4c@kernel.org>
+References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-3-samuel.holland@sifive.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,10 +70,10 @@ On Wed, 7 Oct 2026, Samuel Holland wrote:
 > this one special case an extension reported as present by hwprobe() is
 > unusable.
 > 
-> Since we believe it is safe to always allow vector usage, start removing
-> this functionality by dropping the Kconfig option. It is possible to get
-> equivalent behavior by setting the sysctl at boot via the kernel command
-> line, but that method will also soon be deprecated.
+> Since we believe it is safe to always allow vector usage, hide the prctl
+> and sysctl behind a Kconfig option and mark them as deprecated, so they
+> can be removed in the future. Note that significant userspace software
+> like glibc already considers these controls explicitly unsupported.
 > 
 > Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
 
