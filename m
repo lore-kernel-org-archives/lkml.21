@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141967;
-	b=Pquif1uUlTcAFO9evlRXVCztfxx9npMpYSXtCnBEbueYk4FlXykRgOMfrXEaLFg2k1w3
-	 T61Xfh/GtTw5AimUatlT10b3RRndz81LpVjAwI2k+iJ1HSdlT/AKwUo8qTRwjwPJIEMjG
-	 PhQ1L+gmfRSii+mJPIdLk1acboaz28Q2bFBe/JRlrwd0s5kmsJXUCb10ZhxZH0NKI5bXf
-	 PsJE74FYy4AZrazbBVUqEAJ2pkB/v2mXEaFD0TlwG3Sa6vS9/dI3m/UAihuh1LE4RtvOL
-	 F+l4AyB2AkYUv6OQPXd44Y9UWYvr/8oU+25LLObc0vrTQ/Ns7nvyvxqh9kEPulJx7Kw==
+	t=1796141968;
+	b=5s6NLr2LPEy1vXT3QDDYV6ACNMFPR7oSpo97AcJmrzyd/W9C8yUDxwQcFRYJ6R+1fqW0
+	 zwFYDr4SI9lIp1EPUT0dQKlZ98jRZI3Iu+rKphBe7s+m73xQM7zXYcvtSkNh6IH4eDO75
+	 quMgSz0uWccpGDsUDx72Cy0pe+U31Qifs1/6fHwBdUcay+THPPn14bhrxHQePJS/l7/Vr
+	 RAgCho3NuRNpc8WPjLO0PCDQZSIxdXYiim+u27OgjI6lCQpfVS4EU81OPtc2Q0Qth5l3d
+	 O2VzAWi74vjDUXTQY0IuImeIMMB72GtPZOWXiM4TxVW2kurYz99uEBgEl5PiB9/6wIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141968;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-	b=CMHhzRyVWWYtiEQPwyGpdqYHR0yCGS2qDWzgPRmn0j3ppdrm6X/HVc1DMVFXWYjfx0U8
-	 eeBJ1FgAEdJfd1x05P2WF8w16IabYy7kVl6G+lJzbSeOgUFaI8y1AqhKqoU7FZRzsrxz8
-	 4oEa1jd6ECWDxUl32udsHcqAQNbNPryBmRO4bbrk+/IovhPCpA64YNFgJDlcXU6dkUXaR
-	 0x7Y/2uXYA167ac+3yNw71YBmSBksrijzT3DjdFVCRXmFc400MaLcddPTD6Z9sPdY+8UU
-	 wGytYpUT7JkEFscWynFLo3P/f9TTnqTazoruWXWzhoEgwXgN6SFO2gydJwl1XNL3L8w==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+	b=h3pxcMiJh9PqkD+3oEEGegpwj88JbKryFEPyQat2RCk3OXdmxkiAOIUeJzMTY9jEfiqx
+	 C9XY9qkB6CeVeFK3OJ+HFbP6zm70BYdg0tNj7o6K50lBjpbjf929fPqg9u+0uBfQOYMYC
+	 dN1ThhsSpafKiCN//fwg/vWJotya/EXs2wzrz9h4aYUoIKgkcZHO8GXddicx93iBXt3sU
+	 VZ/+5tqPNyExGKumUFkfzS7T8Tyo/0e5HjXrVyUH8PKtgtbmDPLgfMKfc38LeA4RpxUeT
+	 SduchELEwwIcCEk3NaneiDac6enMZdpWnXGzm6igqFrwbNv1Bc4ccq+t4KFjdfXIn+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRf0dbrf;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=none header.from=thegoodpenguin.co.uk;
+	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
+	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XpiJc0Xu;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C94F606B970
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C94F606B970
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D8D606B974
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D8D606B974
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRf0dbrf
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385c497bf94so1023409eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XpiJc0Xu
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so72787955e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141967; x=1796746767; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141967; x=1796746767; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-        b=FRf0dbrfFQtN8Ln6m5zrUGQTSv6JwSqXRiQIGXopfFyoybd9/lFKxIVdMbZ5QIyGtn
-         8o4ki1y/FEmghI9U+OhRoiPjGSIb7cDuwOYJeAsy417a+tBfRVNbVqLaLHxXss8ajBpJ
-         f4isHX8iwxwEXFMg0Zsu4f1XPouHkaByx5UxZvYeSt36nXZFnEPpi7TKlneb1OO524Bz
-         2ved1lH0SimE9TRCK7JXoPV4dZ2SiWsUeKGiWj2rqZqHoUtnIQJRjviqfaJD3wGbrx30
-         U7V8eyOCz91WafanGYPvRatLKBLMPLXCMbi6L1DYjIVX1elUYUWzkM2sf8MyHGJTolNl
-         5axg==
+        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+        b=XpiJc0Xua6atoYs7IV9UkW2JcK2jCTxrmMUx8JiU24+jAGGszfMwXKmGpIK6gUyxB6
+         EOD36gy/RMsk4YRR9Mu7FGSLJdxBBehyeQmsUUgLOqQhlaiO7vRk6FZJo0nEkoX33buI
+         NpubVR0VzMGtOLM6gUCo92Rwnbrq1imxrDNHwiB9Sh8YqbcUoq+ESvdeTAYIt7HNGBMg
+         /N9IZ5blAOtGWNeLlIjrd+Fgevi4pCVBpaotkl8ZBh4VtwHCE87icpX3OY+Hv2xsMlBK
+         G4L7kNkDiff0uTtPjKWgI/tiQ8Yc+8gRU78GPecNLE+8MyjE6Tt70dEjsPnhgI9leePc
+         HJCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796141967; x=1796746767;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OzIpUZn4cyLlFSKnX4ccJHsDerwMA+iGH6e8GIKjVDU=;
-        b=f1ohaNwMm/ck6SIBXFeKfCoSDG+OXlsXPgdH8/pf/9tzIDPzguuoWH9t+8ZKTWtkZO
-         2AYab4Odt/vuuS3B7xiJuo+Npuhdi0+xgseOy+njK0NQ/7HZJZADJvehXjiDD9Yaa60w
-         S1Mmqk5oCWAPFnlwWs1857zgVKYXxgLo1bhNGW4E18hV2gIJE/lNUNdYz0xqBfwj/BUc
-         JDf+TvpnD7hmK0KEzUf/RqKaqm1rNtZJVCrxpZUpFGbmWOBUb49AUzu9MWgnxh2PBOsd
-         R3hTCehkicZPdMTyMWdx6vbtxj3xbXfXtiUUgEhCN1i2vRXgoQJ16dShDJOLcnLShQVj
-         EadA==
-X-Forwarded-Encrypted: i=1; AL+hErEaKsBTt4xLuvD2Xtxd9ZFk1MB0eHEloC23MuJrX6ftuEQcbx/LdGE0KFXXnS7RWLYsIw89sM0Mctx40wU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VssykIM3ytfAUKJAK2vCkWhc9nnpsNO14HLvdEUkrCdxv7Y9p
-	HdF6J/cotak3O993Mn9YiQ5S25W1zvJ/TsFrk7miJS5VrddQrQSNgmI/
-X-Gm-Gg: AZFdTZd/kgOdvXSzJmjcCdMdhIjr87Q3N03nOrgeQbqpyxdVi8YC3IbQFRzuTrXiAdn
-	lkrsWtdt5LESOrA/Tw7mbX1Gl4g+8qO6MWDZ3PKFot5ZAoYazM2ex85RHhiqF37RejclTQs7Oit
-	oShhsmFMyLmnYdvhsNe3CDNHlre63NP0Bb1BlUDeYCfJ7S0xaJ2xIsJdFcgg7A1wmO881uUhszO
-	QnQC6m+9PUbjrJFsC67Hh0UegTbDrODKjYLbb/5LUxTInsXOnhBUd6itDowdKhXngsDQYqAZt8M
-	evjMvUG7LITvWJ/bmFLla2XeZD44qGMyB3k+OIe/gHIRtBrrtq7iuVzUkZN5zdLARqb7M2RIR+e
-	hwWby7i9DTYQhZry87CBpoI8YvIpJIYdKVAjFFvOBrmiQHwblsw0ypwlxSVw5oVtRXzwxbZ2SKI
-	V4rBDEFCvrbC1mb2kbXnspm+szcT7V/pkFwuINkdcQCDHQjn92SOUGpd5AYthGoQbR9MQ6WSfyA
-	5uuIYvYCwzFA39o64HePD6WH+lyZYg+WL+4UBwlRO9gUvciY8o4ml/Mxmcc3NkXQXmvsa/lwJ3q
-	MD6Xo/SoVepT7Sy1KghM8yRL96699XNQebNWTcX+bbcPwY8J4n2sOTY0RQwgcQ9QyXIlAdthHHY
-	9gQcSUBY=
-X-Received: by 2002:a05:7300:d0af:b0:386:a3fe:4503 with SMTP id 5a478bee46e88-386a3fe46b5mr29147200eec.41.1796141965956;
-        Tue, 01 Dec 2026 08:19:25 -0800 (PST)
-Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.19
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nfzAcnWpNjnxeOWw+zLQXzkNmKR+gmiCSCcp5wN1OF0=;
+        b=IVAhnm+FdyvBGjmRkau47Q5bb3piUsFUJFjqpkUz/1BqVeFa+wikOVPh9uNHD5D0NY
+         vV4FHRVTm8xCXcsdl7zeG7Um/FZZXyLwc5YTkL5qbZebf3gq1XvaPlw1PWNrRL3GGrL9
+         t9X0qidvpYC56UXSpWw5NW1n+2hZqvvDSioyRaADzNvXvGDZbLHzGdPnojSHPT787xSI
+         cMV8cRWS2LgLtdmDLQjDn//ZxaVD3osjaaU7bYBXkuZS22rsxeY8bTEfIM7hrCUIVFBE
+         0EsUIL13ZebXLdzOv72aQlKVRUL1sDUgiFaoS/HTZhFPMqZRwgAwqIUW9DH+FhvgrFF8
+         ekyw==
+X-Forwarded-Encrypted: i=1; AL+hErGWAurPmEz1+z0gs05yoEqIkUi5HnpFAprNulatpK3BXCGQV1l85GApY+GIyztOqHYeTeg2buQpdnYiNT8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NmiJVLe6nBgvkyplp/LIVhH6Cn0+JYFM9dw8Jn2iyprU8WEjV
+	DMHam4QBCocyh89DutfrHImNY0LdcQ2z7y62qeExRyEcvqnP0LmrHOWUqQNyIL+kIrM=
+X-Gm-Gg: AZFdTZdpMwOrGVqFZgZ2n8yyASpSnbCUrW//IJbc+liIh898eSJFHaIfWfDv6nUwjWE
+	VlKiRE9b8qQIfyp8femFHpktbCcBTnSv6BtpmvmhcjYfKOIzAqUij4XbfHYoB5kTzFNIv/KANge
+	JNAZAH5O/vLAEYDUjyGwKgUhQt8gUwHYxhnRzxGnrCVDF2ZQDETJO4kBfbuK2qzX8hO0srowc+r
+	pDLarGVLGLASTEYML9G7sMjKgXGbPqsztG4oiLFwuklCx1olXLm9T5iWa8HzSCMUaAzTZeC73cv
+	dsfGrcpsT1MpGmjF7kLBcrcEoLG2HsakyuFLuJBoEBoWFLDCEoj5Ae2ak1h/OQXhD+/iGfuUauM
+	J+S1AY0hCyuw6ON9kyUwCTgOBJLVhMnCU6bNaObWGYA99MVZbXuzKPP6J6NEhjYA4W/c1awUOcq
+	Ox5QX9MGwRk74tnYk5CzEknfKYRneA5PdXXO5uWneXPUS8VlIXNSSPlNaygrr0jTNqM+QrzyesP
+	/V+FdRNXN8g2YyQn0p7EnOFWnzzJQbzd4Gsxq2TDdOKCQLGDyBw+9R2euGcx6hMtsK39dObpTWn
+	qfShf3qtLEaKG+jfflKjpOeoJJC7Z89UgEX27UkxOmztdzwmrNt/jj7WRwV3kbT3gA5qMIclZGZ
+	lQF4iUPoWX1WsURCO2YigFWIY7Q==
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr694764765e9.4.1796141966796;
+        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
+Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:25 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	rcu@vger.kernel.org
-Cc: dwmw2@infradead.org,
-	jiangshanlai@gmail.com,
-	josh@joshtriplett.org,
-	work@onurozkan.dev,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	dave@stgolabs.net,
-	jfern@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	boqun@kernel.org,
-	urezki@gmail.com,
-	qiang.zhang@linux.dev,
-	puranjay@kernel.org,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 07/17] rcutorture: Recognize completed writer waits in console logs
-Date: Wed,  2 Dec 2026 00:18:05 +0800
-Message-ID: <20261201161815.1637481-8-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+        Tue, 01 Dec 2026 08:19:26 -0800 (PST)
+From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Date: Tue, 01 Dec 2026 16:18:55 +0000
+Subject: [PATCH v2 09/10] mtd: nand: Unify list terminator for *_device_id
+ lists
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,136 +94,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-acpi-mtd-v2-9-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Joern Engel <joern@lazybastard.org>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+ Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
+ Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Liang Yang <liang.yang@amlogic.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
+ Kyungmin Park <kyungmin.park@samsung.com>
+Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, 
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=3617;
+ i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
+ bh=L57desKnq4SweqpLVEYKz76WqgUpkqaspEqOMVMB2qw=;
+ b=V/NYWXNyWWrDM04ATJ61U/zz4SqMZwNUtsgEq7tuOYglSL1CDPrJo84kJwA0q6e/O8w11/xkq
+ ySVhgPIryBaAlZj+sUKejxwAbM4XYgF/mIoA1Xd0sNzzCJyGHaaqxaw
+X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
+ pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
-A slow expedited wait can span multiple statistics intervals
-without advancing ver. Treat changes in wgps as writer progress
-when ver stays constant.
+Unify the list terminator to have a single space between the brackets and
+no trailing comma. This change doesn't introduce any diffs between
+pre/post to the compiled binaries of the modified drivers and just aligns
+these to the common style with other *_device_id arrays.
 
-Keep support for ver-only logs and test malformed wgps fields and
-counter wrap.
-
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- .../bin/parse-console-progress-test.sh        | 40 +++++++++++++++++++
- .../selftests/rcutorture/bin/parse-console.sh | 29 ++++++++++++--
- 2 files changed, 66 insertions(+), 3 deletions(-)
+ drivers/mtd/nand/ecc-mtk.c                 | 2 +-
+ drivers/mtd/nand/ecc-mxic.c                | 2 +-
+ drivers/mtd/nand/ecc-realtek.c             | 2 +-
+ drivers/mtd/nand/onenand/onenand_omap2.c   | 2 +-
+ drivers/mtd/nand/onenand/onenand_samsung.c | 3 ++-
+ drivers/mtd/nand/spi/core.c                | 4 ++--
+ 6 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-index b9603ce04fce..a01d9e6ad94b 100755
---- a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-@@ -68,6 +68,29 @@ check legacy-regression fail 'BAD SEQ' < <(stats 107 ''; stats 106 '')
- check legacy-nonnumeric fail 'BAD SEQ' < <(stats 106 ''; stats broken '')
- check legacy-initial-zero fail 'BAD SEQ|GP HANG' < <(stats 0 ''; stats 1 '')
+diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
+index a3a285170fcd..854f513c4952 100644
+--- a/drivers/mtd/nand/ecc-mtk.c
++++ b/drivers/mtd/nand/ecc-mtk.c
+@@ -530,7 +530,7 @@ static const struct of_device_id mtk_ecc_dt_match[] = {
+ 		.compatible = "mediatek,mt7986-ecc",
+ 		.data = &mtk_ecc_caps_mt7986,
+ 	},
+-	{},
++	{ }
+ };
  
-+# Constant version with wait progress.
-+check burst-progress pass < <(stats 106 'wgps: 840' 73.381162; stats 106 'wgps: 845' 78.506285)
-+check first-burst-progress pass < <(stats 0 'wgps: 1'; stats 0 'wgps: 2')
-+check serial-crlf pass < <(
-+	stats 106 'wgps: 840' | sed 's/$/\r/'
-+	stats 106 'wgps: 845' | sed 's/$/\r/'
-+)
-+check burst-stall fail 'GP HANG' < <(stats 106 'wgps: 840'; stats 106 'wgps: 840')
-+check burst-stall-then-recovery fail 'BAD SEQ' < <(
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 845'
-+)
-+check burst-initial-stall fail 'BAD SEQ|GP HANG' < <(stats 0 'wgps: 0'; stats 1 'wgps: 1')
-+check burst-regression fail 'BAD SEQ' < <(stats 107 'wgps: 840'; stats 106 'wgps: 845')
-+check burst-nonnumeric-version fail 'BAD SEQ' < <(stats 106 'wgps: 840'; stats broken 'wgps: 845')
-+check other-flavor-progress pass < <(stats 106 'wgps: 0'; stats 107 'wgps: 0')
-+check unsigned-wrap pass < <(stats 106 'wgps: 18446744073709551615'; stats 106 'wgps: 0')
-+check unsigned-adjacent pass < <(
-+	stats 106 'wgps: 18446744073709551614'
-+	stats 106 'wgps: 18446744073709551615'
-+)
-+check counter-decrease pass < <(stats 106 'wgps: 845'; stats 106 'wgps: 5')
- check double-adjacent-progress pass < <(stats 9007199254740992 ''; stats 9007199254740993 '')
- check double-adjacent-regression fail 'BAD SEQ' < <(
- 	stats 9007199254740993 ''
-@@ -78,6 +101,23 @@ check large-version-regression fail 'BAD SEQ' < <(
- 	stats 18446744073709551615 'wgps: 1'
- 	stats 18446744073709551614 'wgps: 2'
- )
-+check padded-stall fail 'GP HANG' < <(stats 106 'wgps: 007'; stats 106 'wgps: 7')
-+
-+check missing-first-field fail 'BAD WGPS' < <(stats 106 ''; stats 107 'wgps: 845')
-+check missing-later-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 '')
-+check missing-first-value fail 'BAD WGPS' < <(stats 106 'wgps:'; stats 107 'wgps: 845')
-+check missing-later-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps:')
-+check malformed-first-value fail 'BAD WGPS' < <(stats 106 'wgps: broken'; stats 107 'wgps: 845')
-+check malformed-later-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: broken')
-+check negative-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: -1')
-+check decimal-value fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: 845.5')
-+check compact-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps:845')
-+check duplicate-field fail 'BAD WGPS' < <(stats 106 'wgps: 840'; stats 107 'wgps: 845 wgps: 846')
-+check writer-stall-diagnostic fail 'Writer stall state' < <(
-+	stats 106 'wgps: 840'
-+	stats 106 'wgps: 845'
-+	printf '??? Writer stall state RTWS_EXP_SYNC(4)\n'
-+)
+ static int mtk_ecc_probe(struct platform_device *pdev)
+diff --git a/drivers/mtd/nand/ecc-mxic.c b/drivers/mtd/nand/ecc-mxic.c
+index 41ee49419798..30434ec8f6a0 100644
+--- a/drivers/mtd/nand/ecc-mxic.c
++++ b/drivers/mtd/nand/ecc-mxic.c
+@@ -859,7 +859,7 @@ static const struct of_device_id mxic_ecc_of_ids[] = {
+ 	{
+ 		.compatible = "mxicy,nand-ecc-engine-rev3",
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mxic_ecc_of_ids);
  
- echo "1..$nchecks"
- test "$nfailed" -eq 0
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console.sh b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-index d63fa43864ad..9b08a56a4977 100755
---- a/tools/testing/selftests/rcutorture/bin/parse-console.sh
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-@@ -82,26 +82,49 @@ then
+diff --git a/drivers/mtd/nand/ecc-realtek.c b/drivers/mtd/nand/ecc-realtek.c
+index fb573c7f2280..a59b6ecbdd19 100644
+--- a/drivers/mtd/nand/ecc-realtek.c
++++ b/drivers/mtd/nand/ecc-realtek.c
+@@ -448,7 +448,7 @@ static const struct of_device_id rtl_ecc_of_ids[] = {
+ 	{
+ 		.compatible = "realtek,rtl9301-ecc",
+ 	},
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, rtl_ecc_of_ids);
  
- 	BEGIN	{
- 		ver = 0;
-+		wgps = 0;
- 		badseq = 0;
- 		}
+diff --git a/drivers/mtd/nand/onenand/onenand_omap2.c b/drivers/mtd/nand/onenand/onenand_omap2.c
+index 4c1379343fbd..9efde604e0eb 100644
+--- a/drivers/mtd/nand/onenand/onenand_omap2.c
++++ b/drivers/mtd/nand/onenand/onenand_omap2.c
+@@ -587,7 +587,7 @@ static void omap2_onenand_remove(struct platform_device *pdev)
  
- 		{
- 		sub(/\r$/, "");
-+		nwgps = 0;
-+		wgps_bad = 0;
-+		for (i = 2; i <= NF; i++) {
-+			if ($i ~ /^wgps:/) {
-+				nwgps++;
-+				newwgps = $(i + 1);
-+				if ($i != "wgps:" || newwgps !~ /^[0-9]+$/)
-+					wgps_bad = 1;
-+			}
-+		}
-+		if (NR == 1)
-+			has_wgps = nwgps != 0;
-+		if (!badwgps && (wgps_bad || nwgps > 1 || has_wgps != (nwgps != 0)))
-+			badwgps = NR;
-+		# A change in wgps also counts, even on wrap.
- 		vcmp = countcmp($1, ver);
--		if (!badseq && ($1 !~ /^[0-9]+$/ || vcmp <= 0)) {
-+		if (!badseq && ($1 !~ /^[0-9]+$/ || vcmp < 0 ||
-+		    (vcmp == 0 && (!has_wgps || countcmp(newwgps, wgps) == 0)))) {
- 			badseqno1 = ver;
- 			badseqno2 = $1;
- 			badseqnr = NR;
-+			badseq_wgps = newwgps;
-+			badseq_has_wgps = has_wgps;
- 			badseq_invalid = $1 !~ /^[0-9]+$/;
- 			badseq = 1;
- 		}
- 		ver = $1;
-+		wgps = newwgps;
- 		}
+ static const struct of_device_id omap2_onenand_id_table[] = {
+ 	{ .compatible = "ti,omap2-onenand", },
+-	{},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, omap2_onenand_id_table);
  
- 	END	{
--		if (badseq) {
-+		if (badwgps) {
-+			print "BAD WGPS torture stat " badwgps;
-+		} else if (badseq) {
- 			if (!badseq_invalid && countcmp(badseqno1, badseqno2) == 0 &&
--			    countcmp(badseqno2, ver) == 0)
-+			    countcmp(badseqno2, ver) == 0 &&
-+			    (!badseq_has_wgps || countcmp(badseq_wgps, wgps) == 0))
- 				print "GP HANG at " ver " torture stat " badseqnr;
- 			else
- 				print "BAD SEQ " badseqno1 ":" badseqno2 " last:" ver " version " badseqnr;
+diff --git a/drivers/mtd/nand/onenand/onenand_samsung.c b/drivers/mtd/nand/onenand/onenand_samsung.c
+index 8c2d3866a6d6..bf516130130e 100644
+--- a/drivers/mtd/nand/onenand/onenand_samsung.c
++++ b/drivers/mtd/nand/onenand/onenand_samsung.c
+@@ -984,7 +984,8 @@ static const struct platform_device_id s3c_onenand_driver_ids[] = {
+ 	}, {
+ 		.name		= "s5pc110-onenand",
+ 		.driver_data	= TYPE_S5PC110,
+-	}, { },
++	},
++	{ }
+ };
+ MODULE_DEVICE_TABLE(platform, s3c_onenand_driver_ids);
+ 
+diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
+index 22756832eacf..75a012770f63 100644
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -2104,14 +2104,14 @@ static int spinand_remove(struct spi_mem *mem)
+ 
+ static const struct spi_device_id spinand_ids[] = {
+ 	{ .name = "spi-nand" },
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(spi, spinand_ids);
+ 
+ #ifdef CONFIG_OF
+ static const struct of_device_id spinand_of_ids[] = {
+ 	{ .compatible = "spi-nand" },
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, spinand_of_ids);
+ #endif
+
 -- 
-2.43.0
+2.53.0
 
