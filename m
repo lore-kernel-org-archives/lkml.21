@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.184.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164832;
-	b=UD7N3tQOxstZLvYnbSKTTjD+AVg2xKvnmeqh6YmOFNlQuDzq5P/Du2Z3MjAekco2W+il
-	 vix/3TkkVlngTgmkvMVQEeSBTnIaNgD0xu6H0H63mLyVh5jV+kbe2moRZlEzZPZzcp63g
-	 Qcr3G+FGQuD08JVec27HRCXmnqGMT945HHwHMn535x1Yv2VSQNy6PoQ/bEV0zpFWwJa8X
-	 ql1V3uhtz24x6kPPVc9Ff0WIfKbACabmyDoHdA0I09V/MTLgNZlbvRVXHoK8G41+QC2x+
-	 fPsZkCiYxvLOu+Lfjb7eNpGRPSZozIqS/JnoM/er1io4aW3bstkoT+qezsudFzenfEw==
+	t=1796164849;
+	b=ImmIeHHB8+D2FheWoeZRFD2G8DlEq6tEWOAcmGGFg3efnAT3yjdJVMTRQkCcfcV1l+D4
+	 jpb3sqhgeisuT0g1Z1+dbp9v21SPKGXeuAYjdq/D5um8Ml43Gg581gO87n5WiGgYMRuJ8
+	 oUIqo/26Y0fyX+Ru8Lw/pP1g9Wj4NBUqCNcD2aZwvrwMlac/hrcR4KiRSitxZl3khTVXw
+	 awundEiYyShv6PTzXu3pSBKRXQQERAbqlwC60G+CHW4RQgt7h6ZxPA/hltHZ+wUtdaGz1
+	 8a5aYHZpihPtM54eG+IFu7Z5NulfmYnZCDi32T1MNkICk8cAM1exAtFBU9Akyw3i2zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164832;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=/fwlxXxyO1Gf6UDqEInGZNcAxqtZhejvREg69VNxaMM=;
-	b=NDet7xRiG2TPx+QVMkIw1s+3yPs5e3SaOLaIvUQHhXhxlz5EPfbn37H00tCvXieiTXB5
-	 fK0yfXHhqSjUohgboYgtlVKlLtN9kKh/hxuV3sKLTzJwP2BpJO3v/wGnEIiiQV0qW790y
-	 n1Zkwyae+hlGEF17cfc0tEdYTedAbM8eG4FxhJjKhnZ8T/xgp2zgONL70mdwfieatowk5
-	 joWtfeJOtRPRNGW9Qo922SaPL4FPjKXaNTTm9X3+FEU63voVjLpcF3gEVKgoqOhtRhPew
-	 WxBz7L57dg1SavGg9H7JCkDP/QjRTVMOtr+75z+kwitzi5FBm/9rPJxoBLAwKqlUyJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164849;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=ttCaJ8vMElJRpfbd4T9wy5brM1PjByBoMCMZ1GGLtbY=;
+	b=ExOLTomWXqVCTDj51m/w+Ddh5sOHjyUs+U5xwlGSWNmxsmEhzVPtbgbhoD/rRM49B0Ea
+	 3mrBrsi6cSOxbeDJA8IN+HB2Xd9Su6bn/GIswh5pe7JLb1tmHyqIpB7jgStBBoRw3bqxj
+	 yooHqUCuAIBKCQ3PPXIDnngKSKgmlR9F+ICTKt8r7sKJKF2SYAjObGniLpzmUHT052lIJ
+	 8HktDi95sKyjt9yRmldAN4soMx7h3APMQh5i2scRtqslqtqDHu9c0IdaDxEr9DRTIds5a
+	 lN6xsYuPyTY9lMDaMpGF9D1dPHMYzQshWBMpINM0l1PUjRz0nuKt4wtF9jLfFA4Aspw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=e24jjukU;
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=RDY1QP2b;
+	arc=none smtp.remote-ip=66.163.184.50
+Received: from sonic317-39.consmr.mail.ne1.yahoo.com (sonic317-39.consmr.mail.ne1.yahoo.com [66.163.184.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FE7606A6AF;
-	Tue,  1 Dec 2026 22:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FE7606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E038E606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E038E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=e24jjukU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796164820;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/fwlxXxyO1Gf6UDqEInGZNcAxqtZhejvREg69VNxaMM=;
-	b=e24jjukUFtxv2XU4XZlOrXsrl+Oie5QS27jkWaxtr8Xb2kr2A5/Id9tXfyH/Tz1gMInZ+r
-	sYTX0ZciMGD6y2RDBmTlp893qBmM7wMhrOg7EEMP9mzLdbYmavmgLNN9Jupv8T+mB6R9wv
-	87MM1jDG93qWNC13VpZCt5UVbWDRDgc=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id fd5d986c (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 22:40:20 +0000 (UTC)
-From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 01 Dec 2026 23:40:21 +0100
-Subject: [PATCH 10/10] dmaengine: fsl-edma: fix missing big-endian swap
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=RDY1QP2b
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164847; bh=ttCaJ8vMElJRpfbd4T9wy5brM1PjByBoMCMZ1GGLtbY=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=RDY1QP2b5Lu0hmd6xfnP6h4c8o4TeGw0oCSpBXk5tm6mf4CUe6HOAeCTh048II0DCNWoyNlFsbleSceFjF+M7OFQmivVtPTPup9NEUZs7tYnU49T4DTesDo+aNu1bL9AnABHGbFuPViFw3b41VJ+yLubrMu95M6z7f3KHpdWK1z+Jmp2PTzraT2LdgyFmbiGjOZOtdfXvCg/o8jJ/1NhLhkkEukuZXfdmZEWio+VF03vomnY9V0ZuEc/l0C9Qd/zdQGWeloiuVEjN0EgW5lXy0Vq3Ul6R1oH96a3N1XHmxl1unFPbQDO1vN6+E3ld2vwaZup3U9l9Udod8BA5+tNSw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164847; bh=RrZN7pFgJKwg1EuEf9pT0Eqoyp+8w8Z/W50A+VGtQF9=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=YxX3D6sxW6rYzVPEA/YYNH4a3hGzsB1EhTTFXUsDn1A50vKpGQwbZq++t6IUjq00Bato4e0iI1ChJhkvxkFvFysYmwWebRbHwoisatEPdlFDQE9PRIOn2PVKofQZgmE748FBjdSb2c1C9VUOIEgAdwKS2VcEtJcrNxPeJDkyBzC0SPtGsLfV64bANu2ZcvC0+t89ow7oWn3CcaV0Tvnkk8U8QrEXLly+oe33Cu2FAMU3qzUSRwk5PzrI0rLGRpslDLMAeUigd8slx9kpQHK+f53PvaUHGp0IDePE4C6aFBgm1rLzcPTz65b2bB3IY7QMTIupBzHQBMU329tLSTvGhQ==
+X-YMail-OSG: HQSivhkVM1lvfKXyHPmYQEURdKtx0fZp1RCTwGYb67zqccn2KRZzJW56yEzzzRu
+ jUaXWHNCTxRdnVFjEKtHFL.nKKPmmFiG1UBlDM3R8fT9p_l4oKvoWAkH0tIu14iK2SDVNKFLy2YW
+ INUBG64aUNeIISOls1oQq4I17.iXQSgw9lCDeqom7apoZE9x9aeqVwHsaGYdnNT0wNpg8.YD_ORx
+ yxK2z0gMtf5_qQ6K7cF8mCDlidLA4i4DPytMxJDCDF1hBnKhvTJc6esKdp7.fVlvxuMVNZxOtmsS
+ zhXIHpgnN7bdvJGFGZjuyyE3o3fQAKZ8o_836dTJ_Y_Hn3JvrGXPGl_RhHY5070XywmIiYz4_qd4
+ EQRIGwTwyG73lZB7XmmvatHO9v_ae76UIKAgDyAqtg.SGonC3S0V45iPxN1Qc6dcBdW9blCZJur.
+ TLwRmPPCKGWjy.4FCfhsvRDUBZRKQzUYtGcI.5jNkpPnP0qQegtV7F.amVDg7Ynbso2GqaKbwUFI
+ Culzv870dUwteON5RNFdRf9Zht67KTvXaZclj61_1dcHZZoj0regEVAvargrUW5Ym4NYkMo05VJ_
+ H5Xz_FnqLspwLXBiArh000Ecq3Q2kIfXBbu_Kn_ALCwTj7jtCZ1nuLpQqGLmAMHkpt4FMoUdeT1K
+ _NGGrFdri_qd_BkWOtUdri6jZyfYQaAFY.9fxdtQ6xFjUYgPjuZGZIvLGAd2UNgaF.ftfi2PUbZ2
+ nKmPErJdt6pftOj10evSpiun842bI2DjkJ57pEOktHH5psJ_nhUq6kV7By6lknV.QD2gCST7tfjY
+ V0TAiDfM6tiCXT4JDS4xa2kn.zZ0xImISm6LOpfNm5COZy6qyktzWt_SMeQhy735OYKwsjzLWt44
+ votLCAUN3FovSPJJAv4tfzzloXbsJcF8dlsOXxzqv8uzMKx3oAteTtNvdfUQ6DmhhUBosbGJqyps
+ fsTXxZ_IcgtfWpvptzywJIz7uXJ9VINKZOhjcXmZcg91GN88WN0ZmeY.q_cQosq8xcXye58VcMVa
+ z8zQTl6gm9H8iyF7RlKM4D.5btYKFbaRazxEXx7JeQO9s0qbQD8SZEAHoQQif6IoDZbr.c.E963S
+ G2LGvkorpS81cGY8..jt9NWVAU7LhTAl5IwtL6kUpLHE.2kkdwKrHpPcRFz0y0zRBfasxAKYkHO1
+ lxY1RndvaC9Fi8mvtI9lSJ3Js8ZZtkOKnOQTxMElcbuvnFgQRKrlbNDymeV3giXF6yFJfxaZesxq
+ 6wjsbDf0RAJPDmPVO461OOJy08xw6lwOHFTi8oGPRVFfuoQlwShwk5GkmUbhH08x9Y_pG9jo6wZN
+ YUqVQvSRTXG3_chmfh2EjijoLFUMn1tfcAe0m_5PmRJ71l0VSRPjA5eowqYFsTWsWN2srLSgDQN0
+ VzVid2wxKqj_orsq72d.npZlyoZIFZVxF8u0hhyldlXskAAJctAJVjc3l4FbGbnc2FNC5IBHok2E
+ T9ypucTWBovchFBGLDBCXWfmYRCXxBd_ryCJBw3EZ2cdY4v.wtm41Ssiblb7h0c4MLUgkdpYKcAe
+ 8b.4ZRb3Ucs88lPp5MFK7GA1IrIoY7fcQM8ihov3A7kc_2tfMaKhwp4rBQF_jZFAl5cbFQomxaTA
+ 69WNHDI9PCRle9H9YtX_ch8mRLex.n05Kzpj.6oykH9zfdQ2XjFHdPqZ24AFfIEY2HxRAmJhqYTI
+ Vw1h0_WmG.1sp12F_fNPX_zHY721EU_trI8W5mwdT8cxVm0vjQ9WRV0WRC7FNyZXYk2BGAeWIQC3
+ tyH9KiMkHg_w4j2kZJcQMP4sRGVKFLxc6QXJkyc8IdL_Ey5PRsEcx7jIoRwdAiVub8_k0cOCOrde
+ s0EPkFRL_qhunFMJDyXrHC2DX3MnlvHlvRInjyyT556Kr2hAzEdPL8SwIeRtqUmx5.1Qc5qdbgo9
+ B88hes6jPL_77QSrMsciHgxG1I.y29hiOZ54POMXCtiSWPEzSfBiWgGU2Kg.nfg8Af1NLBKAxhB6
+ WLCnyuK0N2imd5sbtXSAX_zZLB5phY2_O1_OmW5NCspw7C7n6uufmCodsyh3tnHA5hibWSyFzgcS
+ 9wZkVk5HSbFaaqhjRyxtn1YGmO2LnmUHYKBluYXY9LV5uWI.G8e4Ja2UcHAf232EoFogPu5monsN
+ gsfNxhn4Fn0wjPWFHrOxzHmBp2FWDGi9TGPNdUodP.X42MEep2YJYru8xqwbTQ8jL8TbSmefChOG
+ Fur.Wdpwcil4m6HuqC7TdY6zSZsipVG0VONC9wXQ4rMg8id6fT3aItNIzyq0_xCmeaceMPMcDAof
+ EE0VHwM92wieDoBoRv5jrNSizOCI-
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: 52df2894-f012-486c-b804-f8ef50273367
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic317.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 22:40:47 +0000
+Received: by hermes--production-gq1-7c58b65db6-gqclq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 9e8bae603ab45b5a716ff8192b4f80c5;
+          Tue, 01 Dec 2026 22:40:45 +0000 (UTC)
+Message-ID: <141d6529-2717-49cc-a042-f0ce64499c70@schaufler-ca.com>
+Date: Tue, 1 Dec 2026 14:40:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,49 +84,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] smackfs: reject out-of-range IPv4 octets in netlabel
+ writes
+To: Hongjian Dai <daihongjian@kylinsec.com.cn>, paul@paul-moore.com,
+ jmorris@namei.org, serge@hallyn.com
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+ qinyungao@kylinsec.com.cn, luoqiu@kylinsec.com.cn, liudalin@kylinsec.com.cn,
+ dengyingchao@kylinsec.com.cn
+References: <FFA41AC93858A96A+20260921014555.20351-1-daihongjian@kylinsec.com.cn>
+Content-Language: en-US
+From: Casey Schaufler <casey@schaufler-ca.com>
+In-Reply-To: <FFA41AC93858A96A+20260921014555.20351-1-daihongjian@kylinsec.com.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-10-99748ff19937@kernel-space.org>
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>, 
- Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, 
- Angelo Dureghello <angelo@kernel-space.org>
-X-Mailer: b4 0.15.2
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-Fix missing little-endian to big-endian byte swap for BE CPUs as ColdFire.
+On 9/20/2026 6:45 PM, Hongjian Dai wrote:
+> smk_write_net4addr() parses the address with %hhd, which silently
+> wraps values over 255 (e.g. 300 becomes 44) and accepts them. The
+> wrong address is then stored and passed to netlbl_cfg_unlbl_static_add(),
+> so inbound packets get mislabeled and policy can be bypassed or
+> connections wrongly denied by a privileged misconfiguration.
+>
+> Parse into unsigned ints like the IPv6 path does and reject any
+> octet above 255 with -EINVAL, mirroring the existing scanned[i] >
+> 0xffff check in smk_write_net6addr().
+>
+> Fixes: 6d3dc07cbb1e ("smack: Add support for unlabeled network hosts and networks")
+> Signed-off-by: Hongjian Dai <daihongjian@kylinsec.com.cn>
 
-Writing CPU iomem hw registers for native BE CPU must happen with bytes
-already ordered as big-endian.
+Applied to smack-next. Thank you.
 
-Fixes: 3f2282931f00 ("dmaengine: fsl-edma: use _Generic to handle difference type")
-Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
----
- drivers/dma/fsl-edma-common.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-index cbb077e98f55..7e82b0aabc6d 100644
---- a/drivers/dma/fsl-edma-common.h
-+++ b/drivers/dma/fsl-edma-common.h
-@@ -296,9 +296,9 @@ _Generic(((_tcd)->__name),						\
- 
- #define edma_write_tcdreg_c(chan, _tcd, _val, __name)					\
- _Generic((_tcd->__name),								\
--	__iomem __le64 : edma_writeq(chan->edma, (u64 __force)(_val), &_tcd->__name),	\
--	__iomem __le32 : edma_writel(chan->edma, (u32 __force)(_val), &_tcd->__name),	\
--	__iomem __le16 : edma_writew(chan->edma, (u16 __force)(_val), &_tcd->__name),	\
-+	__iomem __le64 : edma_writeq(chan->edma, le64_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le32 : edma_writel(chan->edma, le32_to_cpu(_val), &_tcd->__name),	\
-+	__iomem __le16 : edma_writew(chan->edma, le16_to_cpu(_val), &_tcd->__name),	\
- 	__iomem u8 : edma_writeb(chan->edma, _val, &_tcd->__name)			\
- 	)
- 
-
--- 
-2.56.1
-
+> ---
+>  security/smack/smackfs.c | 18 ++++++++++++++----
+>  1 file changed, 14 insertions(+), 4 deletions(-)
+>
+> diff --git a/security/smack/smackfs.c b/security/smack/smackfs.c
+> index a72bc7fabea9..845660cc3a7b 100644
+> --- a/security/smack/smackfs.c
+> +++ b/security/smack/smackfs.c
+> @@ -1169,6 +1169,7 @@ static ssize_t smk_write_net4addr(struct file *file, const char __user *buf,
+>  	struct in_addr mask;
+>  	unsigned int m;
+>  	unsigned int masks;
+> +	unsigned int octet[4];
+>  	int found;
+>  	u32 mask_bits = (1<<31);
+>  	__be32 nsa;
+> @@ -1198,17 +1199,26 @@ static ssize_t smk_write_net4addr(struct file *file, const char __user *buf,
+>  		goto free_data_out;
+>  	}
+>  
+> -	rc = sscanf(data, "%hhd.%hhd.%hhd.%hhd/%u %s",
+> -		&host[0], &host[1], &host[2], &host[3], &masks, smack);
+> +	rc = sscanf(data, "%u.%u.%u.%u/%u %s",
+> +		&octet[0], &octet[1], &octet[2], &octet[3], &masks, smack);
+>  	if (rc != 6) {
+> -		rc = sscanf(data, "%hhd.%hhd.%hhd.%hhd %s",
+> -			&host[0], &host[1], &host[2], &host[3], smack);
+> +		rc = sscanf(data, "%u.%u.%u.%u %s",
+> +			&octet[0], &octet[1], &octet[2], &octet[3], smack);
+>  		if (rc != 5) {
+>  			rc = -EINVAL;
+>  			goto free_out;
+>  		}
+>  		masks = 32;
+>  	}
+> +	if (octet[0] > 255 || octet[1] > 255 || octet[2] > 255 ||
+> +	    octet[3] > 255) {
+> +		rc = -EINVAL;
+> +		goto free_out;
+> +	}
+> +	host[0] = octet[0];
+> +	host[1] = octet[1];
+> +	host[2] = octet[2];
+> +	host[3] = octet[3];
+>  	if (masks > BEBITS) {
+>  		rc = -EINVAL;
+>  		goto free_out;
