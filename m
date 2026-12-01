@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796084214;
-	b=CAtxtZXKEVk+vviX9x9HNMYv2uTHgqNxA+j1aUznBMRwe9WFJO8RvcwjynEWAcvxZSGp
-	 KLIry4R0yBR5mhdmfMcSATYAouzP7WWJ8vb2+OYbf0xmybCdMmtQ+rDMltR0curYkLEmb
-	 Zi8FdORat0zywzONxoiYHo9sbTC+pygLw3Faw1QprDhjsABVh+mrbIWF3Qd74wUx+SLW4
-	 55jJn73GeBEkwWeBJNp1iIEkpSmetxTylKdMX5zGrHtSybx8BGE3zf/M9IunCMfWPmMF5
-	 aC/m2FF8l98VTp87osSv5+IlBL+419SptZpcE1O1Di7vs7veRYZedkXKCHMuXiQsMcg==
+	t=1796084423;
+	b=pVGmcypbxrAyWqkZkaYJrRMP/TLzwRowP/41vUFNCz9Z3IPBLkTWRzYIbl3A/CF6Or2t
+	 L7G9lj2xySFAv6R5+cW4pJfsypO6eK5wtBoXZljq5oEaiKHWTgbXGle1W3BHRwT3gvqiI
+	 5peRmgUWoPxjUlvrMfjSIu4yj46Qwb7IBqjjYizSzrEGySzm1U6oCDgXccSfK6zDtf47R
+	 OxB8CkJys7O0bhCS4hcUimYSAcBmc8usS7DbnJHU4iO+5CJ7X2XgiWAlj1Fg91vur7bDP
+	 GNTi3jrwLNtuWLgdhQOZ7YrDDJCYlYA42TMNK5YVcxzxQdrEwfQuLUnltuzpNAJuKEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796084214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-	b=Nz/GgNE/JjmLKivzYKydIS+ZtJkLHY7oZFOzL/3LLyVkMe2Ze6m6SwnxzGcNMfWZt7AP
-	 os/s/3P2p1YHb8HD3iSpMmhKIIrO3TlAUKDw8/H86JZHFdIiw6ArpEIEpg+NLWhyyjXFC
-	 SE544+9aJt51iySTsQHDX7qWW2wIMe5XqQah/VbZAMpsPTLPTE9bYJAfND2t9149/r4gH
-	 WBUkwRzgwcvODSzKSapgwWxW95DIRykZhN94N0x3XLLdSptfg0WrENe8Umo7X+e8/ft7V
-	 LTbUtZXX3a5QWNtN7luuYL3UQDrPjoB3+2hM8fZv8rFHlonFc1qq2kKQDoVeGaAnO5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084423;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=UG0Z3CLn7yecnYYunMg++6cKnbPystI9gnTuE5MSzeI=;
+	b=ORBgTWI21kvSvp19cJHOFLcRUvpl30bfpHK+BMvlHKu0qJB836ilIpVqMz48ptuK9PGL
+	 FMctI9ugMu4tSfSr1qenXA5GfwtMfd9AlPB6Ml7R9gmXdU+HV249gK5ilK1n4mwcNAmzF
+	 MANxcz87wDKyip33U6QNR40exY/LakDOk9u7fng9QZx6fKzfWG1mPSzOWD1FdcSblIDmC
+	 yT5Y+uFImfj4+F340S5lXelIgL+NUoLBLt6kpciZ34oC0giYshuzQftTvowiV6fKsOYUH
+	 S68J1QU9OdVclzCHoKjVexnMJrO6opxidB6x75Hogu/gLss+VSsushBR3OwA29V02oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=s54MyleJ;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3463A606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3463A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6820E606A320;
+	Tue,  1 Dec 2026 00:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6820E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4e778acdbc6so13017032b6e.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:16:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796084213; x=1796689013; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-        b=kwl26BjUqzm2qEZWToCplWQqsvhIz3XPXatofzxkS3+LvMw8r4w7LEhSGx77QmpZBb
-         sSqLBXeHJqEFVIvhy0kyMM9z/3u5OhSViimPcobtBItzwdlW4aC2who1pAlpZF/Wqt9V
-         LjUrJiu/ZMmoScASUg5f9v31UIU2xypsiYWwfBAQuen9A8wRFTKpV67cpYmcow0izulA
-         vzp07Ht6furJBrwumGLdA/uTYfcqOkv0eCvG8VNCCAVSFDMEC7SxKpgvuMj32+N9t0LD
-         ABL8plcrLi6/15EjgLSXdBa13zseTWQXDKI4whM7hAep3q4HiQ7tC19ona0A6/wH5Fqw
-         4tlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796084213; x=1796689013;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
-        b=P15hJT98U5DcLHLbPlhpjdvf8XJLITCFBPT31c1/BcgyH0RQ2XDNYI35s0rg8ktGnq
-         N1JlS9lGQcovV4k/+Vw+aeAkoTgY2EQd7wTJUACGDpZ/qVLB6fFtAxNE/5xjhpeOXS0z
-         9tAyg3KwSfay47ZGjX7N2QPz5S5i0adPLXrqlWq1PZErgQM6mPGP1qrORhBZv9qci2B+
-         Wqh118Plt84jd72zfj0IAM5yHZTicoL8etx6Q26SttOl+RrDobUGpK8Zebf9X1Tztz9J
-         pxhcNQ4Rf50GGYQB+T3BvlJgxCVwnlG8Wur3shzHSv/IdztMYDwa63B+mQh4QyFi4G2e
-         7pRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNqQcNuXILLqj+0LdH9g9RuHYMVFv3Gr12rKdp95guuD/gHPJwl3/T82MyTNyuwi6I626mPJIvaHM2H5M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6YnyP9jmyv+F0OeA3+k3SfHYFhGEe/EFqhByH9tCOdb8iR2IR
-	zCjKGCs94ru6WE5eK8KmeysOCjAQYAZuhrmEv9Bbgu3veUIiU4mUph0/ve3s0Jk8Sb/qOzOJH3y
-	SIpV/Y3LkOf5EwFgbupkip8AcVw==
-X-Received: from iocow4-n2.prod.google.com ([2002:a05:6602:c5c4:20b0:9c4:bd6e:a838])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:151f:b0:576:b73b:f273 with SMTP id 5614622812f47-57a0a404fcfmr36448512b6e.21.1796084212742;
- Mon, 30 Nov 2026 16:16:52 -0800 (PST)
-Date: Tue,  1 Dec 2026 00:16:01 +0000
-In-Reply-To: <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=s54MyleJ
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jdhNy6rl8zKvmp;
+	Tue, 01 Dec 2026 01:20:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796084419;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UG0Z3CLn7yecnYYunMg++6cKnbPystI9gnTuE5MSzeI=;
+	b=s54MyleJEBWn0eQ+V+RA3hnZG9TNP9ckkEEzoU0bmSZFn+UlrLb2LyyWYwwVklXMKWV5Q/
+	hOmVELeRVmpaAGMJ7RjbquHJTlpnMa5kVEk59xQSH4N7/tViiiVG+axZ3o5CxekEDJVZ7u
+	SKvlwxdOpee4AR+ozpknz5ySlqkP1jENBOsGV1c7Dso5OYTmQVd79g6fbf1OHypw6y3GYr
+	yQIeg2EHvc2lOSuV+sennROAECMiIafoBHeNauU2loPDRV1Bxhhcjk1oEgCKfg8+6h9iLl
+	QgT//XVjIsGzPzU8GbZJOrEi3Q3ndPUszsUFiHs5YNSFZgUmzoCezjrl2oauGQ==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-phy@lists.infradead.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Hai Pham <hai.pham.ud@renesas.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Rob Herring <robh@kernel.org>,
+	Tam Nguyen <tam.nguyen.xa@renesas.com>,
+	Thanh Quan <thanh.quan.xn@renesas.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v3 3/3] phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
+Date: Tue,  1 Dec 2026 01:19:33 +0100
+Message-ID: <20261201002008.413380-3-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
+References: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,37 +88,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119185215.632334-1-coltonlewis@google.com> <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201001651.930488-1-coltonlewis@google.com>
-Subject: Re: [PATCH v10 00/33] ARM64 PMU Partitioning
-From: Colton Lewis <coltonlewis@google.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Mingwei Zhang <mizhang@google.com>, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: aa5cdfd9a037a5d47c8
+X-MBO-RS-META: khhnrpgpsh518mzzyhs4r5hjyy97p1pf
 
-James Clark <james.clark@linaro.org> writes:
+Renesas R-Car X5H (r8a78000) contains a Multi-Protocol PHY, which requires
+firmware to be downloaded into it. Add documentation on how to obtain the
+firmware in correct format.
 
-> Tested-by: James Clark <james.clark@linaro.org>
->
-> Re-tested some of the old bugs and ran the Perf tests on a partitioned
-> guest on Orion O6 and N1SDP boards. Also tested some basic Perf commands
-> in a nested guest using your QEMU patches on the FVP.
->
-> Had a quick scan through the patches and LGTM. I'm impressed you managed
-> to get the sashiko comments down to just one for such a big patchset.
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Hai Pham <hai.pham.ud@renesas.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Phong Hoang <phong.hoang.wz@renesas.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>
+Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-renesas-soc@vger.kernel.org
+---
+V2: New patch
+V3: Move documentation from Documentation/phy/ to Documentation/driver-api/phy/
+---
+ Documentation/driver-api/phy/index.rst        |  1 +
+ .../phy/renesas-rcar-gen5-mpphy-firmware.rst  | 33 +++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
 
-Thanks for the testing and the compliment James!
+diff --git a/Documentation/driver-api/phy/index.rst b/Documentation/driver-api/phy/index.rst
+index 579cfe3b7b82f..c53e7eee3bbc5 100644
+--- a/Documentation/driver-api/phy/index.rst
++++ b/Documentation/driver-api/phy/index.rst
+@@ -7,4 +7,5 @@ Generic PHY Framework
+ .. toctree::
+ 
+    phy
++   renesas-rcar-gen5-mpphy-firmware
+    samsung-usb2
+diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+new file mode 100644
+index 0000000000000..ce2fba03de0da
+--- /dev/null
++++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+@@ -0,0 +1,33 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++====================================================
++Firmware of Multi-Protocol PHY for Renesas R-Car X5H
++====================================================
++
++Renesas R-Car X5H (r8a78000) has a Multi-Protocol PHY, requiring a specific
++firmware download during startup.
++
++However, Renesas currently cannot distribute the firmware free of charge.
++
++The firmware file "MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx" (note that
++the file name might be different between different datasheet revisions) can be
++found in the datasheet encoded as spreadsheet, and as such, the file's content
++must be converted back to binary form. This can be achieved using the following
++example script:
++
++.. code-block:: sh
++
++	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx
++	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d "," -f 3 | \
++		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
++
++Once the text content has been converted into a binary firmware file, verify
++its checksum as follows:
++
++.. code-block:: sh
++
++	$ sha256sum rcar_gen5_mp_phy.bin
++	d9352ba55f095b7f5adaa3f2bce93f5c58eee310b0faf39c290cb5885e1aa7b8  rcar_gen5_mp_phy.bin
++
++The resulting binary file called "rcar_gen5_mp_phy.bin" should be placed in
++the "/lib/firmware" directory before the driver runs.
+-- 
+2.53.0
+
