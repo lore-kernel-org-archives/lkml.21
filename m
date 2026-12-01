@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126200;
-	b=lj7nDr0+KzVONTTsANRUQl2ThQq9tt2vmyTeXgFB0T9fxhvwlbPnPi53cGBUWAVGkul2
-	 BM0A2wkPaqbOgFBwh1ilHiZ9kHtB9RYwpHxEIyXbuFc/ZU3zYvlt++OenyBaPuDOOATK0
-	 9WAeL9IzLVWFUvsnvs0Xs5GQOnfKDgW9qV+oJXMTZ2ZSSmCWQBHlMJKCaeggAZbXDSFg5
-	 jusr6gC5tfdWfufDV1f6B29kPKabosrnErAh7ndyq22jKjYcy4bOKhy+RXELmZ8c3SU6/
-	 OOIQvHG+C8MA9WisTibeEw+8ZeIfvVy07Mk1aaaFlW7IjitzcMCBNzX3smkfJ3cqFbA==
+	t=1796126216;
+	b=fPXktXOc9fZr9zjbq6jLNrZ0zrxYlHIF6hqcmvYCemHFHG64FbO/riAjfz4b4tkdO5u2
+	 7wqdT9pgHPn8JNVDZfEXNj29O4btvd9SvWudXKGwUJiMqJarPHPmpQg4T4aXzaSMg3680
+	 2OY6rWGsmJFYFFEp/5cKSx6jR1AZWM3ClBmIJhyJjrjukCOS5PfjaQL7/UcsQsp9XTADq
+	 lB9BpXcmhWepe0NM8frVqeJM/fkm0nfC63WSpA9BoJ2dFW9bs9r4W1zfeFzXAlHaIzVPq
+	 vawn6MKurXAz/ks4ICB2ZHv44xqEYmat4i8cyZ20jn1HdTu5G/0aBdaJABI2LP3Dttw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126216;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=;
-	b=xMIqXqYSV0Ug44x8JXSqhygAJw1fCilJISxAgSVyTGANy+ROtkvCMmhMvPjB3JbxTHQf
-	 2a4qnB5eIUCp6Xbqt8U+Nm6WZNHFiI95j9Ca9QusXO0vxuTCjrue3JxuY6EO3JkuuUQPt
-	 rK5Xe63/iTiRYpW6EENuyt9cqd4GA3U0y8kmwJdPRj2QM9lp6XHPTRN0t43htt2av/WZC
-	 Ip7BhmWGLpwWnJv9AcsOoiJfLAS3bfhECEY0rSmtgZndjErF5rIxWxQ0jGdGi6K0J/Urq
-	 COLX6EnpbcTzbor8Dcfn6MLOdxkS1gLt4eKVFLdVYBl1HheWdDrCo8M/Z58aAhgIpQw==
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=v0rNR63vvToPZUSbpk9HLKrThNO7Gt9gpxCBFtoeFFY=;
+	b=jZsdKvAFhxm8P+lCbwHY65pDnPE2ufTcpS0fH6faqZqGg3X5760FRj0fcd9ZESabPYxC
+	 S7zemmbhs8loNdBzBuVfTK59tK+u8YaAN9QlfJhFlLBTh/TuEjy93LY6KlmgkdOF+ZK+N
+	 +ZZasL0OvXI9PyageShsZVmi1JOAVrw+o0pp6jq7m7TlENZDzh5yaNgqOuaIMhKXMiBde
+	 sLCg8+3Nhc2rojM+Wvxm39gHFSFMMWiyvqls8eZK0w0C7xMvDv12fV2gGccHa5e8h2o+r
+	 18Q/Faf2DT/z3COqEa8zfyn8UZG2Q7Betao0WxUyVTmi6EGrnBN6QW6Tp2E8Htp/vbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kWCAuEbs;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U8+6J9R+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HoslZXvD;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553BF606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553BF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3B9606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C3B9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kWCAuEbs
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so98969525e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:56:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U8+6J9R+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HoslZXvD
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQAIa1099127
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 11:56:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	v0rNR63vvToPZUSbpk9HLKrThNO7Gt9gpxCBFtoeFFY=; b=U8+6J9R+P5OoLZDq
+	yRLtepaQYRYYt1JUt5butXVxS53EtrSegP2obo9xiKuYHeVVY9uT4m9obFabsqYQ
+	Dd6cMI/ZohcXJGYzLFPeu2xXSlx1bnGeE4/3CTJBhRYTjoxWhe0cpt6VHzoVQhy9
+	ODpeyL4p3JETPg/+JiSyrFBuMCUdKYULVsF1kldkLvl0qQ/LdtcQyB58agYbKWZ+
+	W4YMb31tEbM9QIPudM6Pjb/TYYJc4SKbKXjR3AmKHF7i7TaUOGo77UH2Os0pPiDM
+	s6/lQoQXUAOsmWyyQfApcVMuNxCxcmZSc307Zxy1rEz7gx3EJvX1RGEVbOkFzLUO
+	TtIsCg==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tvg8tqs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:56:55 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-536540909e5so26697921cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:56:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796126194; x=1796730994; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796126214; x=1796731014; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=;
-        b=kWCAuEbsJ76eVIwpnTK7uJVENV7clOkd+zcU+pXUgqvvsJAV4dzOwPtMol2LYIVT33
-         6RbjuHMnWB8UCGzzRzZpRr6Ot6W3P7dHzXWl7l0SVA1L67ne0hYmfG6zifK2Sx3x4KTa
-         /dBTdbQEX7Me4qn2t9Vym+8p0cQ9LPNtrnsXbCbANJeo4oPnf+CMhWAnmn9fUfVX7iVs
-         yVWorfMcP2gOf/yxAyuzkJBhN8MLF6EqKRuDABIuy5rHihGYS6DnOocbnSiBRcrKVdl7
-         r5mMwjomSJrC9AQO9U0tx/RzpH9V/mKVJDlhXNwsjP5CKOAwNyWhRc+Jk+wzzbaYMEAv
-         rrBw==
+        bh=v0rNR63vvToPZUSbpk9HLKrThNO7Gt9gpxCBFtoeFFY=;
+        b=HoslZXvDcYEEdjFboxSTGz9m3fpUeHyZt3YxUsCm5mazpoy3do1yhnxoqelPO/Rnyh
+         OT08fTFcMchlYgEsIwND9eiTc7dDjgy7cG19ciq0lgiKDagjG0CCSVkdW4xzlomAaP1s
+         2ycvGovf/UB7bNIHJdpjuC2+ImSR+skhhU3cENgTHb3CNb6uOV91Su7A+rAzsE+y/ELD
+         F5B1KjTouqUBC8/YZHbZMt8WzViFk2jr39ZY3NlkbZr8HZcZdi8Uax5F1VaiGVxRzZV6
+         aO3QxTmuJgI6UKhGAojxmpzkgSCh5p2HsXfKC/mx3yDZ4GD9RNiGBhrJq1O+6PsCGiNM
+         WVvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126194; x=1796730994;
+        d=1e100.net; s=20260707; t=1796126214; x=1796731014;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=;
-        b=nf+bcg08aV/8ooBsEGOFxHBCNJOvUSniaE5Pg3q9Y007OYGr8alDCw0dGMsPAT4Ey/
-         nBOH49YbGxFO4XEnUn+7pYTQGl/ERjo3zOEivo3pEsb+mP47IyfWmCqiDPgAhn9mZLMo
-         +k8kHHAPDABGxUTjdJGqkT/ypsb/JWjKgOF3kTHf+0pGX+ms8s4D8psueaFgBRcE6FuU
-         rvqrS0EOi1E/WDfrI5auuOcyFi1WDYoJp9iaNkn/GcmsO7TVhEd72TeIwPSwowvN3Efo
-         d3nvIMVLGB4//HC/Jp6BIvz/bUPMlRDigr7aEh4MuDbnO6B6IXD1okFgObk/HOjXDlA+
-         B6ug==
-X-Forwarded-Encrypted: i=1; AL+hErGBGH7ZOq09vUfp+PzoD3Sksd0j7vl4DFlAhY8MyWsmd3O2lpEl7KAB1OUJ5gP6RxevEeaX4+3peoYk7MY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FOC1wIoXxGbIE4n7bwmxCc3gVpmC23RFiVmv+jy4m1DP+VzCC
-	2QqSpbmkVAgoqnuzAhWhQoeEXqvVPPgUZfj6aebXsn7+rpDGte9HIYLmjFX/dTxWWtw=
-X-Gm-Gg: AZFdTZdzCu3yJAxAncKRNDPoRMP1C6rmI/ZvZsYoi0vHwBgUeTSE4JdkfezME+lS7EG
-	vrKJYOEnDP2qlDh9GG/9JG+DJaltEgWHRjmhz3sEGtTnH/Z0qVrzH/9JndLmorPih2ZQeM030ZC
-	IGYzJCpFkh9cCK7FKYK3MQ0MTrRehCX/D9rNaeDJ7OKal2LrtVYrUijsn3XvmMzvylYtov09OxA
-	7/UsmvRFoyVM7jshpQ58fy+gi0Hi1Ezm562sGFv688mvPbZ8pBQaDb2Z1CccrNHiAatbqh37Uzz
-	2IB0+vbmDWojl0D79xNjOHauTIW2WixgSoHo4/7MJbVwOat+ymmHa6eUaxoKCHF86axHGz6shmX
-	r7YjvWmqNkc3zxJM6WixQrdh+ekrFrksa/g/1Fhzxp+/DtPENRXxr20KUPIgKethOGHZRLtagwE
-	VphqMQbgmktPhMKHzTKaFX8/jpjyKeKnW5M/3Knr9fTuatvPKVS6M0LLGMSHN0DPiMv3jVAF1rJ
-	I4bcWaAVUL6qfifo0cXf4tFkwC8UfRxK9G7j6sArJt1xTEZRjVFwNDcDryKRdRA3KH1euO86IwL
-	5XUK1ePh6WdL4JWKOE4CWn/aaPi56hbI
-X-Received: by 2002:a05:600c:5303:b0:4a2:1a:a11d with SMTP id 5b1f17b1804b1-4bb88785d24mr715711485e9.0.1796126193691;
-        Tue, 01 Dec 2026 03:56:33 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm68772830f8f.30.2026.12.01.03.56.32
+        bh=v0rNR63vvToPZUSbpk9HLKrThNO7Gt9gpxCBFtoeFFY=;
+        b=RDy8RC2vkRRfeN7db9abfgpEs9pgjCJ0RHebD+T6/rm9n7j5j0qjHq/dShOV1Qyoyv
+         Qm1LHqXpFSCZ5CzKrjiajDY2FaUov2Hm7xooKN4i0W/CamX4x8/k043PQeqZF/Ioscwj
+         FLVLWNHtTr00Q0qvcIzjveGwKfRj+H1XLXqrva52fT+iQI2WJmDV9W9SKAGX1juhWGiW
+         IUd+eEiXtqOxiTeTSrvizvjxGbK/2moYKH3ytJKyjhfG/Ey3UZODQQJWrRBEPT1FUiS2
+         NY09b9tMREkzx5x0RiYggakyRRqe0jHGuIVITxxS8iwJ5RRDJs5aed9bQF+fjRNUoa6b
+         6rqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYJKNX4Oxnyw6RKQpjycI04POYaHzzNw0Cfnb9EYa55MD5pLRZM3dZbB2BmSHK9TJ0GtAg/XWdVoME7Pc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XZhWN5+1FMdeWq8+y01wMPEbZbV0UtEELbXadsC1Z3UWvjmVO
+	0RUyl4zXR5PYOxGF3H1o8EtSGX7dDRaKTEyVEaawRuI7/NnptkzMVIfmNw4NoXwpiuAcK5/fTv9
+	hAqzePoEsmxdrW2M0znKLanFfNrcY1Hz1YialfX/piI1QdD/O8czq7Uu6N8YzUeeNsrM=
+X-Gm-Gg: AZFdTZdZaXsuF7BGYVegEjdPG0FOMjlu3FGuqX7wMJnqTACGB2FNsiRLb/pnbd+L8UX
+	C8TX/UrZ3zQPK7CLOHHBj9cLMID/JKJiJ6iKbzr4DTkQdmyKJo5hTLt9a/tGDq3aF/TVNLBot0l
+	Cist0D1tzJXtscR5jYwPODCVjfLh43QdtlgnO6HBOaUz8wuG5pvhOfGQUtCF9oDmusWPKfj2SPn
+	3AOscATryD88smf50dHsVrK6rgxDc5TIQeSK4InjxPKuG2ZMvs/NYUEZGuu0SBmQ+qcR7tBNK99
+	PJmHX7JgTph2iyyojS3GBDKxSEEfiQSlEt6azwbEHVxRUmFo3SXaIZQ7+T+fNCaA1MGYab/ZKM8
+	XJ3bQ5i0z7VqF5kq/ghX9GsMWFgubibXn/ZvkHnpS6zRBczrH/pHT8lZbHQI7pdeluErgew==
+X-Received: by 2002:a05:622a:e404:20b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55d768e4598mr654423401cf.2.1796126214400;
+        Tue, 01 Dec 2026 03:56:54 -0800 (PST)
+X-Received: by 2002:a05:622a:e404:20b0:55d:37a8:9d96 with SMTP id d75a77b69052e-55d768e4598mr654423011cf.2.1796126213880;
+        Tue, 01 Dec 2026 03:56:53 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea6e29sm1229261566b.43.2026.12.01.03.56.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 03:56:33 -0800 (PST)
-Message-ID: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
-Date: Tue, 1 Dec 2026 11:56:31 +0000
+        Tue, 01 Dec 2026 03:56:53 -0800 (PST)
+Message-ID: <2358756b-4107-410c-9d07-896d6c576921@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 12:56:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,64 +116,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing
- samples
-To: Jan Bernloehr <jbernloehr@nvidia.com>
-Cc: Leo Yan <leo.yan@linux.dev>, Will Deacon <will@kernel.org>,
- Mike Leach <mike.leach@arm.com>, John Garry <john.garry@linux.dev>,
- Namhyung Kim <namhyung@kernel.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Matt Ochs <mochs@nvidia.com>, linux-perf-users@vger.kernel.org
-References: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
- <20261129092936.44711-1-jbernloehr@nvidia.com>
+Subject: Re: [PATCH] soc: qcom: aoss: Fix the prevent_aoss_sleep message
+To: birk.skyum@pm.me, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201-qcom-aoss-prevent-sleep-v1-1-aaf987147148@pm.me>
 Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261129092936.44711-1-jbernloehr@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201-qcom-aoss-prevent-sleep-v1-1-aaf987147148@pm.me>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: gzERzlcJm8LDePddhhJPw0b3O7XxoEQw
+X-Authority-Analysis: v=2.4 cv=I8nw19gg c=1 sm=1 tr=0 ts=6b0eb607 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=tIYcIrDXasiv6poZackA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NyBTYWx0ZWRfX+dBr+EeNUpzv
+ hTWKaRCxCM5Xb+q6RnVbYB23H0BfVr54yxNVz7ROH+GoLLmsWkLWKBU5P5ScpxxXlQm3sKbvE0C
+ b/Yxj1oUXBCnRgndGTUgg5xaC6hc5AErvHfvs4bZfSUqFcw693buQlGhZPARvsfE5zz6YDeIfQJ
+ yfe6Xt83oP6SzBkinJdycnri+Ex56OxffNmXpx3khT5pNczjCpvtvKyg5AEtii8dHGOJhI0e77P
+ YJfcqp4QqKVuuHHhdHBTGbzjrVNNWcodycrngEFSJsE4yQIfN52IWe8YjNBii5fiBX7pEHktb32
+ vGszrBltT+P8jTRpoLVRdxRCZMX8RpBpuOZcUFaDC/oyrT4idGty6bxyh90bBEJy6+Hrr6nrneh
+ ngBCPfidVwllSL+mHwWeDyEDwhNnbHUEVJ07OJetpo+preXMxGXgPmH/DuR1pJZquPtUdbbLdBa
+ fQRN4tYBOvFFNtdHmaw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NyBTYWx0ZWRfXzNWTDuu5sWW9
+ j1FIMKldrPAV42GxjhrQyZ2u5LN7HeJAcJi9urLyXRLDPRJCL0UTplt+OgjWsmoAiYt0GKvKYCP
+ d30tFtFJaLE8C9QQY8hKl7IMkzRrao0=
+X-Proofpoint-GUID: gzERzlcJm8LDePddhhJPw0b3O7XxoEQw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 phishscore=0
+ spamscore=0 impostorscore=0 lowpriorityscore=0 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010047
 
-
-
-On 29/11/2026 09:29, Jan Bernloehr wrote:
-> On 27/11/2026 13:07, James Clark wrote:
->> Do you care that timestamps don't always increase? Seems like it would
->> be acceptable to stop after the first timestamp that you see outside of
->> the range, even if there are some edge cases where there may be an
->> earlier one later.
->>
->> Also can you elaborate why they don't always increase? I would have
->> thought that they would always generally increase in SPE data, if not
->> for some allowance for instruction re-ordering or something like that.
->> But that would be tiny and not really relevant for this feature.
+On 12/1/26 12:36 PM, Birk Skyum via B4 Relay wrote:
+> From: Birk Skyum <birk.skyum@pm.me>
 > 
-> Hi James,
+> The AOP keeps the AOSS out of sleep on {class: aoss_slp, res: sleep,
+> val: disable}. The prevent_aoss_sleep debugfs entry sends "res: sleep:
+> %s" without the val key, and maps Y, which asks to prevent sleep, to
+> "enable".
 > 
-> Thanks for the review. You're right, real timestamps do increase, and
-> the commit message is wrong there.
+> On a Samsung Galaxy Book4 Edge 14 (X1E-80-100), writing either Y or N
+> to the entry left the AOSD residency at 97 to 98 % of a suspend, while
+> the message above kept it at 0. Send that message, with "disable" for
+> Y and "enable" for N.
 > 
-> What I actually hit: on some CPUs the first SPE record in the trace
-> carries a stale timestamp from before the session started (0, or days
-> old). tsc_to_perf_time() wraps it, so the sample lands about 2^61 ns
+> Fixes: d51d984c5525 ("soc: qcom: aoss: Add debugfs interface for sending messages")
+> Link: https://github.com/omacom/omarchy/discussions/15860#discussioncomment-19640176
+> Signed-off-by: Birk Skyum <birk.skyum@pm.me>
+> ---
 
-A zero timestamp could be V2 erratum 2813408, but "days old" would be 
-something new wouldn't it? It says that timestamps could only be "zero 
-or off by one tick in some cases".
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> in the future. With the early stop, that one record ended the CPU's
-> whole queue, which cut a fifth of the in-range samples on one trace.
-> 
-> For v2 I'd bring the early stop back, skip records timestamped before
-> time_cycles, and fix the commit message. Does that sound OK?
-> 
-> Thanks,
-> Jan
-
-I think we should dig into what the root cause is before coming up with 
-anything. Can you share a perf.data file that has the issue? Maybe one 
-file with the 0 timestamp and one with the days old timestamp.
-
-0 would be easy to workaround because it can easily ignored or treated 
-as invalid, but the other issue needs more investigation.
-
+Konrad
