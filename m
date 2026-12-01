@@ -1,83 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090879;
-	b=094EJvViC48tn265s3gFLm1WXZdeI70gU+Y9m+9px8xltStkHNvu4NzV1bkuaVZ0JgQk
-	 N7OmPpvrxVxlBNpho/GdTSnx1i5l/ZVZdiwNKkyu9qJOhyTdlWq/1gwtoBxQXnQwArKOy
-	 cdRYkOsQfWx4a+C5C86C9eSDHMlflVjXkD9N7F+zu06OzKQtU/P4pke1a1AsgcAxbmoig
-	 z+2YEM+Hhc+OhNxnRLpF2rvnMA2o5QThA6foVCAFeFplo18BnuJVB399JB/SviFeZWKyj
-	 8BbzaUNXsXnjdQEQBI6TiGKG1PpxhydmuGKrwnfUkmTfcrNgz5uj7epo3JoMINvwVfA==
+	t=1796090884;
+	b=hrsBKzsfutE0mLDHMsiy6J7m7o5B9snIlR7RefiNeC3Z8cm0318agR+NdHG03k1qHbL3
+	 4MKTT1Jq/PzOTKhWkn/Jbyz5vLqv3jBVNjhIIb48/cBQUDn7JMRS7IRLLNrGczQPplC5k
+	 MfW80jhZ0TcTK+YVyFoCJftE83cJ7ixfYzSfZ5Ns4k9q6XyPZ247agDAsQHuLW58SLd8W
+	 QN+j/gxaH0nLORsvY8O/nhj+8fJx2FU6Ib1VUKhLZq+zSPIATETEyDVATPzb6o4F5oPfs
+	 s0Q/gudJfwFY9h6zqCGHcqIfW2yBjcKzWiSZNRzUzlENWnVUmOuUcoZIug4fZwHq4+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090884;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=scTQFb12GSt2pJtMfnXbIutuDG+N8VrXLzmBqsVIVak=;
-	b=5nGaG0WmtzUsFs1Durss1cbvkGmnJlfLkZTOrCyuO+oICNGmYnFnQ+iYUZlzmU/0SBxH
-	 3wG7VVFyjfJiQzTvuOnLYP0LWziKz+yvZuIiVsBxFII+dfBASuwYVraA3H1/KGhmVH507
-	 69s/XBLaGZsiSFShFQC2UHyT2E7tPVuITcV96/UrI+2VkssZvqv87YQ3d7wMnD+4csK4J
-	 I4QEQVbnXXJSuZP0TvD0UQr8XUQ4EQUZxzWrm/6wfMQJfWe0poMwUIvC4TlmmNGNhEnMV
-	 3uylqgDLmRMmU2fXkNvElucJB7tyCY//P5OiwYIx9cYWg66eU/ya5Dkt2zgWFicV7bg==
+	bh=qTjiV238kxEJKVkh1uEmQjnO+OMpQlEwsS5XxuOeUJY=;
+	b=pxYaadwz9goFERUU4GnZtEMHCcQ99LiWXXCwX1HzcBnpwNVFaWnmk2KwCkFiUjNXiCgG
+	 mZmPpbvMtE9Q0Amsg9N+4zigpLA/MibB6tPlN12OXJUayRzyEs9Dau4DDjSk7/d3hOyfG
+	 7djV1JtlIRO84N+vduOA4F7vMx5biAdA1LhJM8aMdxM/BXsguWvJqVdkUGSDmjqH9Nq6O
+	 10vJjoKRLMbQKjsfTXiOz2laYwlWlpHzWCfDQlbdIjB7C+IFhANgo5iC7WykiMsVe4cv9
+	 8+us/PW7hi4QJrRuB7NLyV1PSKCJqfkiVRSIM/Ry2ynj0E5EX1HR39Uqw9YfCt0uR2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkF241rk;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPsUXaJL;
 	arc=none smtp.remote-ip=209.85.210.182
 Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E437606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:07:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E437606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99849606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99849606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PkF241rk
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so5363656b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:07:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPsUXaJL
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso4414872b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:08:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090878; x=1796695678; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796090884; x=1796695684; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=scTQFb12GSt2pJtMfnXbIutuDG+N8VrXLzmBqsVIVak=;
-        b=PkF241rkUF4i6RMAjZcZVx648SKRcbRo/YPBkv+guFaHlUctUpFZDTA/PIg+0TydwF
-         3o2HkMPRlNcrcA6H4hwt3pUoR+Hjsql6th9kRipUqK6TPJNjBbFBSz8atJ6aIrse4glQ
-         5PnQyZCBeeWK9XJt2LGe+YwNZfDWTaGEG/DnoucHPFPjJg4VhAc65jiRBAUUzOEGz2ki
-         W1sXPzqSG+vTuPaEctxsfV7TSlmr3R35SsS6404m/OGGwRQQ6YRn8G5eNabJrNebXN22
-         QpJQi/97nEMTJG/p7osYuCHepwawxt4V+m6eROkqvgWdHctd/m0mpDwVqHn39fBaeg4l
-         coTg==
+        bh=qTjiV238kxEJKVkh1uEmQjnO+OMpQlEwsS5XxuOeUJY=;
+        b=EPsUXaJLTZiedNGa2vNwiHUMZaeqT9uQqFdWkfhBy5psVgX1buhm+lvFSFisFGgW8F
+         tkmrlsZVlQOhuhnF7KU/eqDGccV+VnYJiQNWbcZIooFH8iDnbJxjdbEoyu6OI3rbxQY6
+         R6pSSlSkgRAAtC132DLh+Ztbj6/LzYbD5kmHKcBIr+IVBM+Lzo4ad4o3IYnudLCRxk+6
+         LQL0d1lMA92yYLZK8XD6L+MJuq/CljZscMlfAmN+nK6uJyLASyqS7jdsPEACKz56/qSz
+         Sy6a+ThsfJiaN+XbZ8ktkoUJIzHYf/9RjZNgtWjtEyDvyqBuaoAAiz3Mnj7UzCGA60i/
+         H0AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090878; x=1796695678;
+        d=1e100.net; s=20260707; t=1796090884; x=1796695684;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=scTQFb12GSt2pJtMfnXbIutuDG+N8VrXLzmBqsVIVak=;
-        b=WeSD6230k7Hc84t4Y9YPzqAEy0DP5Py+OjcbAI29T8zfak7hzcAIlWEJW0eJc5pz2A
-         1gpocpLTMdT+qgSjKyuaSqQQFbvKUBNy7FWAsSe8lsp8RBNthRmPtO39hlYop9XHqN5Q
-         4bQZGIHgDQAPcrTXYOCXg8OAVjwYVKmekS1SzG4h4wyKktvq8j0pn65QmL1eKA8Z1BIF
-         /rlDzf0QgS8Cdl2boNB5oZ3tLOGavspRye9upyvBuTNDJDN3Z7FVcOcJorrzEEH9z3w1
-         Y8MQqwL9pY8m8SelOBJMuWW8y5hnYClcdvhAHT6F5MEIoQzaBU/ZI3iXbZa+00KIQLja
-         bXMQ==
-X-Gm-Message-State: APuU4Z+RwbNfuvEA9PrZ9J+959dcykRszfg1Ty1+Kwm/NpX1ZrnswwQj
-	DbvfmSV3c0PsU0xAVkDc9NDD8dkDmoimXXfdlQ5mUunql1lIiZfzVvWG
-X-Gm-Gg: AZFdTZeB2fScv0oLUG88X6D7hMV9dbFQfXw7nQB4cnM1Sx55Cy9iY3b37bAkK26XU55
-	UlhX3f01sodFyTS8qPl2b/OX8V1pf+V+gdK+NYq5MwN2sWRnRon6RFJP6yMJwfKy1ozFY6fLfAu
-	A4HdLhedmEAnyV/B+XK0cwflD5E3TEdLbV5GlP45OoqcNfYJAPq4pPx5rNnDh5z+byyMft4VzV8
-	8aBihT7YLy3RxEj5bk7g2IxDyt7HXBkmbo61RxVGN6eFxP1rGZtbgfHCiIxJgSgT/aomgkVaJj2
-	pRpN5tzBbj5Slk3magBMtWbF0x3oUMp18VgEusvQdfwbxAT6cLEcWsiErnRZ7S9071CjUk74+nW
-	b2/Xjyqd0Sa2rMKQTP+oBtIZX04X2/wrEAnrCI6wznrQ68wWaV9HlYG9SrPhq4ZeE4AFKWLfa+d
-	w9A5I7cm1mKq5DVT9XM1RByfzLsxOHMnKv0lmjqVmRtcsYrXRh5wyBHwwjLf00rM2BYKRkTNFsB
-	w2mT7/YyMn5h87WiTeHWhdzhI0nPPvL0OW27PK1mECMGG6/DNzbsTGe4855kZh7ZJGAqL5bduEU
-	LVtC5RkIx0KDTebmOz1Mk0meuaeaU7sWW3EIZvBlyMM/TQlS6WQOBD+MDGdmX1Xsfr2L4VS8zhK
-	445QzPJ3OlLjzQcVfBsdv3r54lc4V/PThdDCIuPpumaPiloMNGlnkExeugxV5cOQ8yg==
-X-Received: by 2002:a05:6300:404c:b0:3f8:63f6:c8cf with SMTP id adf61e73a8af0-4014c051a43mr38285838637.55.1796090878376;
-        Mon, 30 Nov 2026 18:07:58 -0800 (PST)
+        bh=qTjiV238kxEJKVkh1uEmQjnO+OMpQlEwsS5XxuOeUJY=;
+        b=sti6gUnFmDFe6zudJloqbCNMKZo0beqeWzBfhXaJx7gd+tvj/QvxqPDqn4XvqFktSH
+         JOsh2aX40Ch1WUEOpmqUeK8Zcm6tidfMO1Tgf4FSQft854mKLmO3eBfEkjECEfw/LY1P
+         3cvGtlr4o/MoWvecafucutckkh6GQcKvJ5klgxfBYwfMesiSqZli+SA92HqF4qqstQEo
+         ApLa/jxCjszZU4SOul5h+oUHJ4YVK4BZGcvwf0MD+KCszTrVAVXX+hZ/KRNN1PPV479s
+         ecEMNlUEC6C444D8vt3jLKmstIvCA5MY0a3CH5iRTVxgYuaBQ0hvU/sGZYet2VlyQTsw
+         byqg==
+X-Gm-Message-State: APuU4Z9tlWR25J5qlpLEv41T097tpe0ff8gWMH8/ygARPD7ZthLWT+1H
+	CyR2Xcl19zAZ3p1sSTD1nfCylCEonckSEv5ntiBaza+iQ4qU0g/TIto6nEkBWxlfTYE=
+X-Gm-Gg: AZFdTZfrNrxMt9ps9x9HIvQ7/e/xLsB7PPbgjAGda19tCa+gdqEhpYjHAPZlvWRiesI
+	OOEI2Esg472j6kigqLGCU+zffQMxfA+mKTn+UdyQOEv7dqH+T7pWJdbNvh7QWrVDNteJCTKvjxL
+	6gWbWX+2NaJE1ja7RJt/e7V6STK7EOhdN5W23gRPiUd0MiwWHaKSAoPQis++EtQUlbq4tgsMFVY
+	ZafsOP3Q3Q3u3hQy9aEhr1j1NDSVgvAegSBUFyzjNuNX9Q/9JAZHcDC2Zv842Hd5sAtmh41xRyl
+	SjUI63fiLvoKtyAkCbGNM6gftvFDcATKyNUl4/+7gtE4uXFoRfvlc2nWnzkAumHwnRwPo+DP34p
+	WrxPcZj20P6c3D+H7f2RENBo8oQ0dOvF47Mi+cvosiJoswyu63pzg+V2WljsGkEeKiuv956W24b
+	XjAHfCTJJPNl3C1uh784Hxr5V++D+PaFQlhPkqN5h28qGDEejlnZFufk87dEfRycL1fo4Rot1QF
+	WV1OPB/H3LbvqJDVm2rXMBa9zy3W9GzeCPWmmveSo4xEJ0Da4R7KECoC7I9yxzOBmCSIaf15d3B
+	47yEOI0FQ7dKUDNMe/uekCeu8QH6jZKYDx1GUO0FgqKVDHhXpzZHKbc/oBKMrEiMIKqx/A40zyF
+	Nz0q8MkAlNWqBLWGGn+K0z2RpVLZvaY5N4T7UhtoiNUf6xkV2myOEHd3/Wswvs6UOQk4nHm6KMh
+	vKPFEghz8llbQ=
+X-Received: by 2002:a05:6a21:e58d:b0:3fb:35a3:8bb4 with SMTP id adf61e73a8af0-4014f04c62emr38345286637.74.1796090883820;
+        Mon, 30 Nov 2026 18:08:03 -0800 (PST)
 Received: from sanjays-pc.govzhome.govindz.co.nz ([139.180.95.49])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c38sm19147806a12.2.2026.11.30.18.07.53
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c38sm19147806a12.2.2026.11.30.18.08.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:07:56 -0800 (PST)
+        Mon, 30 Nov 2026 18:08:03 -0800 (PST)
 From: Sanjay Govind <sanjay.govind9@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>,
@@ -86,9 +87,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Rosalie Wanders <rosalie@mailbox.org>,
 	Sanjay Govind <sanjay.govind9@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] HID: sony: handle RB4 PS5 guitars that do not report a battery level
-Date: Tue,  1 Dec 2026 15:07:04 +1300
-Message-ID: <20261201020704.3545243-3-sanjay.govind9@gmail.com>
+Subject: [PATCH 2/2] HID: sony: fix battery name clash between RB4 PS5 guitars
+Date: Tue,  1 Dec 2026 15:07:05 +1300
+Message-ID: <20261201020704.3545243-4-sanjay.govind9@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201020704.3545243-2-sanjay.govind9@gmail.com>
 References: <20261201020704.3545243-2-sanjay.govind9@gmail.com>
@@ -103,18 +104,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rock Band 4 PS5 guitars report their battery state in byte 30 of the
-input report, with the charging status in the high nibble and the
-battery level, from 0 to 10, in the low nibble. A level of 0x0c means
-that the guitar does not report its battery level, which is what the
-CRKD Gibson SG and the RedOctane Games Gibson Kramer always send when
-connected over USB. SDL handles this level the same way for PS5
-controllers.
+Rock Band 4 PS5 guitars register a power supply named after their MAC
+address, but the driver never reads a MAC address for them, so every
+such guitar registers "sony_controller_battery_00:00:00:00:00:00".
 
-This is currently decoded as a discharging battery at 100%, as the
-capacity is clamped. Report an unknown status instead whenever the
-level is 0x0c. Keep the capacity at 100% so that this does not cause
-low battery warnings.
+With two of these guitars connected, registering the battery of the
+second one fails, and as a battery registration failure aborts
+sony_input_configured(), the second guitar is not usable at all:
+
+  sysfs: cannot create duplicate filename '/class/power_supply/sony_controller_battery_00:00:00:00:00:00'
+  ...
+  sony 0003:3958:5600.0222: Unable to register battery device
+  sony 0003:3958:5600.0222: failed to claim input
+
+Allocate a device ID for these guitars, and append it to the battery
+name when the MAC address is unknown.
 
 Fixes: e4bdeaef0351 ("HID: sony: add battery status support for Rock Band 4 PS5 guitars")
 Cc: stable@vger.kernel.org
@@ -123,9 +127,11 @@ Signed-off-by: Sanjay Govind <sanjay.govind9@gmail.com>
 
 Notes:
     Tested with a Gibson SG (3651:8600) and a Gibson Kramer (3958:5600),
-    both in PS5 mode over USB, which always report 0x0c in byte 30. Before
-    this patch their batteries were reported as discharging at 100%; with
-    it, they are reported as unknown at 100%.
+    both in PS5 mode over USB and connected at the same time. Without this
+    patch, the guitar connected second fails to register its battery, with
+    the sysfs warning above, and has no input device. With it, both guitars
+    are usable and their batteries are registered as
+    sony_controller_battery_00:00:00:00:00:00_0 and _1.
     
     Built hid-sony.ko with W=1 against the 7.3.6 headers, no warnings;
     checkpatch clean.
@@ -133,38 +139,60 @@ Notes:
     The patch and changelog were written with the help of an AI coding
     assistant (Claude Opus 5.5).
 
- drivers/hid/hid-sony.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/hid/hid-sony.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/hid/hid-sony.c b/drivers/hid/hid-sony.c
-index 50f5ad6bbeb4..7a25f5acce88 100644
+index 7a25f5acce88..1f1152575ae4 100644
 --- a/drivers/hid/hid-sony.c
 +++ b/drivers/hid/hid-sony.c
-@@ -1159,6 +1159,16 @@ static int rb4_ps5_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
- 	charging_status = (rd[30] >> 4) & 0x0F;
- 	battery_data = rd[30] & 0x0F;
+@@ -31,6 +31,7 @@
+ 
+ #include <linux/cleanup.h>
+ #include <linux/device.h>
++#include <linux/etherdevice.h>
+ #include <linux/hid.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
+@@ -1906,13 +1907,21 @@ static int sony_battery_get_property(struct power_supply *psy,
+ 
+ static int sony_battery_probe(struct sony_sc *sc, int append_dev_id)
+ {
+-	const char *battery_str_fmt = append_dev_id ?
+-		"sony_controller_battery_%pMR_%i" :
+-		"sony_controller_battery_%pMR";
+ 	struct power_supply_config psy_cfg = { .drv_data = sc, };
+ 	struct hid_device *hdev = sc->hdev;
++	const char *battery_str_fmt;
+ 	int ret;
  
 +	/*
-+	 * A level of 0x0c means that the guitar does not report its battery
-+	 * level. Keep the capacity at 100% to avoid low battery warnings.
++	 * Devices without a MAC address, such as Rock Band 4 PS5 guitars,
++	 * would all get the same name, so use the device ID to tell them
++	 * apart.
 +	 */
-+	if (battery_data == 0x0c) {
-+		battery_capacity = 100;
-+		battery_status = POWER_SUPPLY_STATUS_UNKNOWN;
-+		goto out;
-+	}
++	if (append_dev_id || is_zero_ether_addr(sc->mac_address))
++		battery_str_fmt = "sony_controller_battery_%pMR_%i";
++	else
++		battery_str_fmt = "sony_controller_battery_%pMR";
 +
- 	switch (charging_status) {
- 	case 0x0:
- 		battery_capacity = min(battery_data * 10 + 5, 100);
-@@ -1178,6 +1188,7 @@ static int rb4_ps5_guitar_raw_event(struct sony_sc *sc, u8 *rd, int size)
- 		break;
- 	}
+ 	/*
+ 	 * Set the default battery level to 100% to avoid low battery warnings
+ 	 * if the battery is polled before the first device report is received.
+@@ -2085,10 +2094,10 @@ static int sony_set_device_id(struct sony_sc *sc)
+ 	int ret;
  
-+out:
- 	scoped_guard(spinlock_irqsave, &sc->lock) {
- 		sc->battery_capacity = battery_capacity;
- 		sc->battery_status = battery_status;
+ 	/*
+-	 * Only Sixaxis controllers get an id.
+-	 * All others are set to -1.
++	 * Only Sixaxis controllers, and Rock Band 4 PS5 guitars which need it
++	 * to name their battery, get an id. All others are set to -1.
+ 	 */
+-	if (sc->quirks & SIXAXIS_CONTROLLER) {
++	if (sc->quirks & (SIXAXIS_CONTROLLER | RB4_GUITAR_PS5)) {
+ 		ret = ida_alloc(&sony_device_id_allocator, GFP_KERNEL);
+ 		if (ret < 0) {
+ 			sc->device_id = -1;
 -- 
 2.56.1
 
