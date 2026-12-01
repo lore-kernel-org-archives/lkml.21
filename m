@@ -1,80 +1,169 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.206
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796169423;
-	b=SeaxNJ3tOtLW4DefgwcxWObXzfEWqFok0u0wfVM2v/V+DHT3Kcd64VX7eXcQLiGXaVS4
-	 dZXFI91m/uO/rxtb0zbv6ON5Z4J3efdNGeGC+UGLINGEVpyXgC4bYuJ2ZiphuNBoKm8Qg
-	 fHt/7Viv4Owc6zl2F+jN45AYfYDC+DWfL/xA0xU8N+ZXW5g+Mh1u5Akev13C+Eo9yil2v
-	 EGBFAR+WHC7Sh37WJ/rpjZhyZMMYv17mvQvbx/holgBgqEZuc4hcMOGcndmDA0Mh1GYVy
-	 DTAFWrT0nSWu1y6YaO76CvznfTMpIokgb42H3UP6ztuWGAAH8wcI8FS3R8zgTyxi2DA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169423;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=g+Yq2K4PvU6ZIIL/1DQjhhb+b2IbbqKbXJX2YR4cPIU=;
-	b=vVMw3K46OFR86MqXZ6sblsxwXdrxufAtermhnGC+s08TTKjnsKfLMZG3Z6qAXsMr8JK7
-	 YJttkLoEc7MqHXifpblJLdrx9xj0XKUlkQLPr3TBB8tHkUpn1nqzlOu1XKM1fD8HtxLZN
-	 iX4ZOAy03prbW9KJq1DQLD5pJB+rR8twtJwof6sLi/s77Aov48UED4NMkz72/zzrJ5HEj
-	 YkTvhwNKGa6fib7O7fbxFS25uA21WOgR/3p3vVNyJZ+8q3dUgu+dHgG0hddFBGG567LWG
-	 9gJ3tZz3ZCLAznI5KQRJ+9OuCF9dWg8B41DVQKPyofjU6iSfY7Bk9rr8ml7iHa4yqxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OrZvleKq;
-	arc=none smtp.remote-ip=66.163.186.206
-Received: from sonic310-25.consmr.mail.ne1.yahoo.com (sonic310-25.consmr.mail.ne1.yahoo.com [66.163.186.206])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.184
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796169125;
+	b=s366hUcXMzxIU7E7KWs4zmTxipCJ9EnVf8w6VcJ8qrplJBajOiQGPPY7Tie/WrrMom0/
+	 ELRssu0bMcYtL5ChKQFPowaVt2z0q3Z8wiYTZoSExtLZITN/YXJw4lwnRpe0HLsLiqrvi
+	 V8uRf777IF55RW9qBziDRR6O8Cd7YeXJAR04/HMGwZcQ+6DQXv1BX3LfgKSUm4b0g8iSs
+	 qnzLtwq6gM14NfPjYG7z/pGwmuVE3YsflF9Xhzb1yqWqwXX9xUExx7+6WzW2Xw5YyvJYM
+	 Pgma+ZukpoClN/lFQFkBwik0hETzedjFqoMCRAXCWGMd65r2oKRadWvZAdBNvAHFuig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169125;
+	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
+	 X-MDID-O:X-PPE-TRUSTED;
+	bh=0HtruT1z28Z+mLmLIpE/KGFm6D3OfFH0Mto9HEMEJ1Q=;
+	b=4PxNw5nNeQBRsSkSSxaFY4XKNurEOIg9ZX1kcjUMsflC2DPjLgq2xg0PzM7XmvhbEboD
+	 Zgcs+I09YkfcFojBDC3tk2UsQLaQn+r/Nlo0kAU+aNX0jV7tUckNQ0giSeY8SIXD0UKgB
+	 ZidCIZMspZ2I02td/rGzSpOsjMrMh2/ZEf5mEZVWgQQJTWRtKa4ntaBa3/XiKsSMOnHuT
+	 4EQcN/zCv+F7xXPOy5PDlQgIGOP4b5NB5dlx4ZZ9jg6+RJhfwiZlDYMd+JUpSKyBGL6BQ
+	 atjFJbm+RKAZ+DxC1dmjI40bU2+Qc2JMLZUhP44C6hJYpwQR71+CQwsXdZ7YLIBw5Ug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sitime.com;
+	spf=pass smtp.mailfrom=sitime.com;
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=Gxkm4cKY;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b="uiyLAgT/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.184
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [67.231.154.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F63606A33A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F63606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9308E606B4A0;
+	Tue,  1 Dec 2026 23:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9308E606B4A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OrZvleKq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169422; bh=g+Yq2K4PvU6ZIIL/1DQjhhb+b2IbbqKbXJX2YR4cPIU=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=OrZvleKqA2d2I1b4TpBYVn77Bh7GcupDjqD8F8BH/PfhmqxyyJ+cYrcMpzHuDGMPDsiFtk8LKaExZKRHkk+z78LMAhWfeyzkKA7xGaamvV9Yp6F0gM3s5QSJ0kl/tvqrT4H39oPHwekXnHdE+PGvCMZVOKq2vJFBLC+PrWDcWo7MhsvJNIS7cHj2xDVpZy9EjhvJzR8mJ0CtHW4krPp0LaQqpGbq4I1Upz3NObMbOWx34r7qazdt9X/odNAU2dIJ7fmQBHcL9WPd+iJ9nN9qqQz2jlh5QRLE1VlGf1km0KcckwqNoT3/my1KzXRGtE2+6Dvi/2ezkClA7bBdRdwvNw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169422; bh=NSHP3TivdknTe9Not3Aci/IvrVTMDZGfng5+lcS9Qpe=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=U2egpCzfERHsOudawk9logZKAWe6bX2Qs84yKfj8h2jF3dZZYqzwp9dLheU4qZR6TUImWmqIvjSC5/JoYuchueNyfue3BG+F7/8A17FTMAbMqo+xv0TNa6GnkaH1WF37LyyPkakF9MYJcvXivbZY0i90EfLOsuLulkSw+38OXK6XxleH2welK3LKx4iZu9LsXi0AS//vXVCKuSlBIFjPR1XTy6YWdiS24j21J5HQBpmdeNPLuK0qLjt8KFSUGSAs55nPFiH8XZ8gxNB4LFbR0lqpT/hoAuYdIJSEMIHYq2nAmm0ZQYlSpU1mrZnA1k2MCVc6J8I3tNCVu5ZYBenGvw==
-X-YMail-OSG: Nhh0SIMVM1nBn6ytVsxwaTf7TJBfu8yfGSaczfXF4QkLPCVjc1QR6FNWIH0Qn30
- A2kVgML5Ovr6CNGtVWFR9u.INOrVulJWpgA31nmrnTTVfi8yDS40uxDmvha2t8Ojo1CzvC3p_jUM
- MV0hMR84GWwId8.Tj1aJ7JW18n2xLbWeRq32z9J2w1aV3wtwP3LBwNJ6joYzdDff7KOv2emmhxJV
- 5ykTguvCylkfXB1X_cY9v1vxw_tXgrdGPGQJBL6T_EzOTaCpHUnu.omOleoSQHMRbs1OoAnzGG0i
- 1Ei1otfE3ZmhAuq.wnDE9Tb2E4q5cRqrYO7_KaitsHB0bOlxLoLyPpxIpvTOAdrMvSPF7G0ci3Hk
- Yr2PncIU2SLY09Zqtt9vHhf6Loj32CpgjL7lfYAevMFrG3XzQVdn68GssLJoj6c6jBIR__dWM2nH
- tV9VIzEXzJLRlU.X9GZqv5taD7YH7_qf7Fz1hLOPQkdSFbfwTRHxrxCs1oIekQOljtIfva75Zmtu
- PNtspQ_V8EtrRKF8gjBD5c80SIbMguO8QF8VTNI7hly8NJl.kwX5dHb1aPfuk9.mKsz2BJbLwCKJ
- JeiLdRcbCv2vntqn4xD7.v4XqFnqLKXr1ExilYnhvW.5L2nh04N9GeCeq9Nzr6elZ3ioVpWqmnFT
- K6YNJVbbYPcx4EotSOqNaR2VURcBK0ZzEzYibPqCbD5iqus5mm.RRxD_mSpkVR2dIC2I0iqJpAu.
- SgYtscCWGzxOXSGYh_uAdJnvVoUcH_eLRBdtyuAyPQpDJSwKnLHYGVR69oCOMR_hssORpkNh_QR8
- zK4LhKm4IOOhaMiDnkXVNd4g8Awvv2oQ4BdbFfEK8HLtB7kS71rIDtcGJdkExle_IlGSq6BlIdpi
- mue.KkL28HB69zPgCT0J8IlJgexVzbzFhh43w63QbPJWMAew2OWWlg5altRXhL28JaH.K7oOfPRX
- iINGe0JKj1AMguTaqkgNF0hchuvbok9f45YZzD0mbrmJSjxGv86PLgw9WLpbUJTl_kvJW7iVEPBm
- qyga00239kyewGD9RkzD3vIUc_XrB6iSMA88Vru5PHZ2DFBq7XsPk.dx2SjJnJOj5hxwSrD_2Wok
- .ICjmhsIhRPoXdDNPE.Dg2_eq04MjpsjgPew5KwdudAfTat329GCiTm7rZRJJkKXgVKrpc8JvG6Z
- .FHC_9IX1D3nQkl2zMNs5wP45Ekov6fvhpR7gEv8nTjJYZlpAkbS3PqogJNUqJHZdiGlBpbBVJDn
- bIpthzXlEYk2hy9HPYHYM8GU_gIEFq8rhvz1DnRwTYL5esKwFjRHGGRF4eC152mqA5SZt9jYWmdU
- 2vB_h9RQelVSzMExLh8U0EVhdTCDIhea5Zvfv2hjmYkQGQsSAXjWLbBpCHAXxKuhq40WRTcOL7vj
- oUVhCIMjECUEue5gnV1kuAHe9D.60QASddUkSoQ8Ez8YEVi9jFaLA2ga1s.GzwgvckBJLDQlsrGx
- PDZUOqCoKLVpXQ_owWsf1rYc0pkvco1zrBmLRZSovyj1ihLF.txTLgHfiotzh7x8Q_94fN4.OjFN
- gMytyoAGTwpea0xJc.iImCvobHtl2aFgbBwaTZEC.wLHxfmSfE5A9ZAZBOH.819y16nud_FDUt8v
- 9MjrVKg7.nz5wopn.O_f8.PcalTaMYhwYDBUG9MBgqh7fsuXZL24SJfvb9p.EPzzPbVB7RAvwR6Z
- 8R7S7DZvt2jlpuQ_GZrdgGoftVkKQ.c.PJKFBOLcOpBy0qjZKOZx2QneFCNFkcxIvkYO82IdYwlP
- xU.u70XOyvzh5cKAU6jrr_w6DFcWF92Kv0SyPi.uSbBWTB83ho5e8ek.kzdD8XI.4kfo5OwWf0NF
- 4xdCyxNOuH1epcdnRt0uKCCMeXs6IXg54VedrLdVtYmOgiP0u95Y3qL0.yL9loljQjZc6mEViemk
- NjEjRFxG_M17IdkzhpxLjp9mtipVUsqLoPnuqIRrC9EiCCVdrzy4JVYewHR9W6mFRW5KVQueEPQH
- KQvGEAM0kvlgVCOemO6afFT1ScTFBFkTJFclX04Ydk6C39e1FEZybtLuPOriUuxqNBbufjd_oUMg
- 4CDVR3Timt3IfTCQJf6EkzWsU4pFxXD_2vu6bkMSpLBAsZp3CjlTlt.NZUomvQrmIQ33HbswxuRM
- I7jBfe5gZtKFEyT147XA.l6qkBB6t147nz4oJUhc_6hi.5K2JKPvp50hl.Q3AX015zoEpl8VPIGM
- YOEIWLac1qROP4ba7fCtQIkvJBPAwqS1WOlDJmiQTBC_3xdHyJfJO2kTtL8pjHXAEIGiPuwz9zWY
- D.sCIuSLuixxrqKFJ4q7cwI5Z74wkv7q..VVlJ5Lh1QMWVMRLkec-
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: c371a427-89c4-4d23-92bc-7a9d02f5cdbd
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 23:57:02 +0000
-Received: by hermes--production-ir2-7c4859dc89-lptdq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 1ad331625d65122736d771b2a29cec49;
-          Tue, 01 Dec 2026 23:56:59 +0000 (UTC)
-Message-ID: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
-Date: Wed, 2 Dec 2026 00:56:56 +0100
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=Gxkm4cKY;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=uiyLAgT/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
+ h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
+ s=mail; bh=0HtruT1z28Z+mLmLIpE/KGFm6D3OfFH0Mto9HEMEJ1Q=;
+ b=Gxkm4cKYbo/rdaDWmEVcVNkqDiPezo6jeUZNTF7yKiqn9Ex9gezoorB7WkCSPR2elQIvGB28he+Lnts5J5Rih0x2GA7V0vjLY7XvMWn16Rjb4zSe6GNG+xA26OSucBQCqbdD22qy6yD3qcLAA7kyqqhsCH5VcZ77Afvs8w1p8SmNgvLt3Ui1rsVzk0WE0lUg3TrrPInC9JoenGnH411gqVHMgzccEPN4qNCFeyOuL9r3VzA8eDXBUMXbr//Z6pEXXuk8QbBB6LbKMl4UhjA55a0Wgi7sTWz4/dpqRwIxzcelu80ifE2IhlhIhl8nPATarLiGBJFal+0tRWuBtO12WQ==
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11022089.outbound.protection.outlook.com [40.107.200.89])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 2621130007F;
+	Tue,  1 Dec 2026 23:51:57 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D0kD9SVYKh/Lw+YTKD7l9Il9INMcUfxTCeBCz2psc2gPSupacMjDvpJHL3UcccRY4GDN8WBeP752XCkfacVjY2dntWt+phGBrlAsOmfvSsqsQuFN/bsqDOv2jNAA/ZfAgrF3lNXzNrW/EhxGXP9b02WwEHAQBVlGdvKPXAHhZSAr9fj5XAWjIAmdwJWOpAyiqB26kaIBJdTMjwSe/dfliYDjgxln+bdU4mXS/dzaGDR3Iz48vksC7XOigwltLmKk65mXHKibiWlA4XpnNxwbUXuXUM3YJDS9H/5hbBD6J6U62hUMalYwI6nCIvHee844Qngv5UOuFVtPNQxX/CA9Aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0HtruT1z28Z+mLmLIpE/KGFm6D3OfFH0Mto9HEMEJ1Q=;
+ b=ou5Owon8ovUpb/lIrZtrgtWZuZ7Fz1x7i22MsUjCckHgNQBuZLba0/S2gh0+WVKJ6GJdAw25wd5yYpANRrlnN6SucLK6s8D6ytcV/uhGGQH6coekGcmUD0B6AaRk/KIPKMqwiWX+guriHR1KQvKqAziKr6lawpt/ajyColCa45nSytZkxcWY0nVyi1p/ZM/uUI3PAELipl95fmxdkgoxN0Nsg2X4CxvtvYQcYOaZUPmkkiu5xMFv9jrSc80hoxRBLqcPdZ8Pp8oB2uFu1cWADf5TQOQ3GPk42Ov++JKuVpjHiPBYvsvB2m1xEPjWO47hPngEN+ZerrhjHGakP7GNqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
+ dkim=pass header.d=sitime.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0HtruT1z28Z+mLmLIpE/KGFm6D3OfFH0Mto9HEMEJ1Q=;
+ b=uiyLAgT/3sDo2TagL8A1GWPeEVZWZcDBIeH/Jv/d3CzP46TqEH0fX9i+NIaUDuuPN/u0yogJx+SCOQJXJoabqc2o6yMggz/P4O+s356T+1Ftz1vjonI9drp+FvvqOZX1E2bfRL0ZToF79iBRmjCSVK2JjY7RF6Ywnqepc/Xk0PD2CHgAaf8aBlBCLRWlF9K9lnoiBcLKbL5fy/EdqWnwnCEMuY8a1EEjvKrlWivS6biMYK0BmocCnJ6Q2kX1pc3/1iVYu5bX/oJZycFnkzrrLwE+U1QGu3NWlXFSNJzTrbYNDwfWR3kDtxogA11gLsrbooEX9+wvF2UqMuccaLWinA==
+Received: from LVWPR20MB994915.namprd20.prod.outlook.com
+ (2603:10b6:408:3bf::16) by PH0PR20MB5775.namprd20.prod.outlook.com
+ (2603:10b6:510:28c::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 23:51:44 +0000
+Received: from LVWPR20MB994915.namprd20.prod.outlook.com
+ ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
+ ([fe80::9551:3864:128b:8c01%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 23:51:44 +0000
+From: Ali Rouhi <arouhi@sitime.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "jiri@resnulli.us" <jiri@resnulli.us>, "vadim.fedorenko@linux.dev"
+	<vadim.fedorenko@linux.dev>, "arkadiusz.kubalewski@intel.com"
+	<arkadiusz.kubalewski@intel.com>, "ivecera@redhat.com" <ivecera@redhat.com>,
+	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
+	<krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"cjubran@nvidia.com" <cjubran@nvidia.com>,
+	"Oleg.Zadorozhnyi@devoxsoftware.com" <Oleg.Zadorozhnyi@devoxsoftware.com>,
+	"prabhakar.mahadev-lad.rj@bp.renesas.com"
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v16 11/13] dpll: sit9531x: add support to adjust
+ output phase
+Thread-Topic: [PATCH net-next v16 11/13] dpll: sit9531x: add support to adjust
+ output phase
+Thread-Index: AQHdeHltNDYF/lQ9BUayh2rDWAJ1sbc8Z/cAgAyE4AA=
+Date: Tue, 1 Dec 2026 23:51:42 +0000
+Message-ID: <20261201235136.95422-10-arouhi@sitime.com>
+References: <20261119225752.41846-1-arouhi@sitime.com>
+ <20261119225752.41846-12-arouhi@sitime.com>
+ <179548085215.3135.14880597585808987732@kernel.org>
+In-Reply-To: <179548085215.3135.14880597585808987732@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=sitime.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|PH0PR20MB5775:EE_
+x-ms-office365-filtering-correlation-id: 03bb95b9-4148-48ec-05be-08df50060df2
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|38070700021|10067099003|56012099006|5023799004|261022075727099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|4143699003|6133799003|3023799007;
+x-microsoft-antispam-message-info:
+ 30ZsnBUf0LQSrm/xHf9hvnRo4/9i0l7CFANfthSHTe+jN60C+RlSfeulUoeXQKHJMxGT3qlgGioXheOPzs8e1qFPcYRye8GyP3XeqntJPkOLshrFvKvYY4+3rUBe3L8OYPMXB8wfpBGHTlnzG/GMvAJl3gnyse+rdOvo80Ihf/CuCivdwLT6Rux5JthVkYcBtw7UFoTf4I/H/VjK/byRm/knV+CK9vwXjPtshcnsY+/K8K2q2N49PptiwP7aeWyjkT1TicnjAuRRjMcnctmD+/kFWYjZEAlN21AuoHVgGLH+m4pt5hWWdASP5Cuwu3G3EjP4b3vSGGli1IebvcZLieWzp7iqbxnYHDKjEg3Xcfq1Qk/PY6UluTRS3HCYLntDQmWpWJUTyba/6dvXSHgXQWw16RyvZb5GtutMEiuwaNfNxE7eTiLHERFc0Ndpr4qr/PgKOimoB2aWCb0D0gmsZkEfI5HQ3ZfyHhrmTfbuyj875QwHls8H15gWTYCOt7EIU+Cl1UkPQ6adANQY0OlgjkrJyUBEoBoAKudpMN/ohQ5GJpBO+N0jF00quse1U2IZMsFxQ5k7soEQpt6i6ZKK5FBJQZgjTVD8FfymaWUCs8j67qDEX38HJSTy2TSD2ZTl4keM38IOGcoiGYPKaY+g8wG89oN2pbsb6Oyf6z4HnalMaK51+ZyDS10pHCB4HwjwXk7FDANN/lq+bXYWE1x3rkIhY3MKvnqoRNlsz/f7Gbg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(38070700021)(10067099003)(56012099006)(5023799004)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?OZcF5VT4eakQlSjdzAlkgmtNBn4UpQS4GOGX5M5LgQ/7jdtJV8oJWY3tsg?=
+ =?iso-8859-1?Q?3N5pRCd/8JUHDTDfamLTto2kqxH0NuztJpntc+60bgFAbY0KgiF4z+j+JV?=
+ =?iso-8859-1?Q?knl9alAQuPjum7eZdT2aklfOivF75MZrOI5JPKHcxpmqlDhlEQpaf1chEV?=
+ =?iso-8859-1?Q?2UlZUX2cxwS/GFGCSzGM8jMktQ73UgO1hPUm6NOlqaFcJQbHDFA5tD46Fp?=
+ =?iso-8859-1?Q?je0G+Vj4gHKEXt33UooZOCFjQD6BV2J+hG9XAskGZQmIwpr4l5NnCj6W+t?=
+ =?iso-8859-1?Q?c6L6BjdJ1vv5kqdBSuDPOgTW4MKVINur2/T9wNC4Z86efFsp+9AJOJQ3Jt?=
+ =?iso-8859-1?Q?2Wkov+Zg8vpKVULota9TtFajXFshaZXa9gtSxWcQedD+unMbFw2FaQqYsN?=
+ =?iso-8859-1?Q?3udK7QxwF2l0FGUTE6urgns52ne1DKTh4vR6+SCurxiaeXiNVAwRtNPE3i?=
+ =?iso-8859-1?Q?LMmOmEBggUakQbe21iTIFukGHrRJP76fosiYTb9H0Miqn1m/P3f5fN9gPK?=
+ =?iso-8859-1?Q?jfTSlEU5Mo+PIMQlhtSjb12Aakm5qKeRyZfnBtGwxR0xaB9KPIzB5RRraN?=
+ =?iso-8859-1?Q?USwFArFQu42uawVCzxtJdtHk8fki3N+guy5IqXzWX2rOSbsREG/8N9eYu9?=
+ =?iso-8859-1?Q?EKY5d4z/Kb9ttPpMbz+WbFzP6sLl573qpPTmEy/tftI7y9h7d3FvltLDV+?=
+ =?iso-8859-1?Q?BbSesH5qEgFHd88d3fjW9InVaufSpLdM56kA50IZIuas67ZFPENrNWVuNU?=
+ =?iso-8859-1?Q?H6DNXmRomrQOZUH/ubqJiMq0SDElXBHRfdxIx6h6dhRxwHGOzrK0mF0GqL?=
+ =?iso-8859-1?Q?q5dIL6TySyiOBnn6AY3t8CkNkX3DR0X8pANsuLauSBI1EnUzAW4rmw32uM?=
+ =?iso-8859-1?Q?T/fo7Ad9zx08ZZOfj9x3YHZk1WKZMa4qgAJXMnSJqnrugXJmhbmn8WOiSC?=
+ =?iso-8859-1?Q?94nmhUnOSKPlMjmERVKynfXGCcxroMrCtuhqoelNo02Xq0Ef3naz5fex9u?=
+ =?iso-8859-1?Q?rqJNlFbrfZqKHeFrNPpsEPGhrMriBvbc23SRE3Z23e9A+PQB+rjO0JqwbM?=
+ =?iso-8859-1?Q?taRo0QpOCdnlipoC4+bSIdv7WvfouvMXbva49egZayhnKzRTWALB19kf7W?=
+ =?iso-8859-1?Q?68n+BmF2otIRRY+LXn/zJingkibvcYPNzDsccS0PoZP5kNFHJ900BhZYNd?=
+ =?iso-8859-1?Q?IlU0JlErjoRhHJlRIv8ddEEySryusidHbUt4qTYAOMOf+3xmoR2lnppTj5?=
+ =?iso-8859-1?Q?S6CAvuAmhdYvBDHrglDbAz4az/Rv7rlUYWvaxp1yv4Cqc8SRM/cvqoIBEm?=
+ =?iso-8859-1?Q?ZowGGocj6MZ7wZc3f/MbMlZzmqx0ugHsLPofXkWSrx7DNf2C/O4Fgcb2ma?=
+ =?iso-8859-1?Q?GNnDVkSuOdjSIORoG+Jl6GcpBlaDVDIIrO0bdmFRjA0kjGF2AXSqUSX+wG?=
+ =?iso-8859-1?Q?UlN4sW8IkKoVLBG+6wAbRCx6QkzWKT2rXDn4MMHH50N4K0xoPNkrzibH/a?=
+ =?iso-8859-1?Q?DrqZ+EXwU+zRD65dHMJYq7vdNWCSBspNjPH2vUuRhNKiWe2GguboGdqHJl?=
+ =?iso-8859-1?Q?KD2SIwqPAf21gCAn8Yj7/o6iigdBGE+DmExPjadmqYtod/EVa5gjnRn5Xs?=
+ =?iso-8859-1?Q?1ELD0oZvZhbxkq07uxZiRtsjMb9ekdOml2JTCFY2mGRBA4W6zstfmzwfuN?=
+ =?iso-8859-1?Q?ggNm2Zq8o0bRkLYxj/Vayqf0RUblck0z9wyXnSokPsaX0pgJQUNiT6dsBv?=
+ =?iso-8859-1?Q?0bDkCRhLC57rtw3IAWVK7lcHrCRnxwKnPu6FNbrhTN2YAA?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,208 +173,431 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v18 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
-Content-Language: pl
-In-Reply-To: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-Exchange-RoutingPolicyChecked:
+	D5ZEd3l8CpmlwPIlhVwe3/J/OH4FLwbut+gpiN2FDkYZapUV18i+ExdhD+uxRJO3qGxWl7cCWWrH7LW5C1655NB9Y0WNFinQC1jSNFJkmDPkmGCSJYtUr+q2sJBLNI3KLp+e471qZ1gQkDiO9h6OpRFVGhcqP16OdEFANiM0k0mvnL16+z83RJkgl9b1+y9iV99FxUtjcqw2O0qRk08SRZXRK9UvU1/c0K2Jr7O904dPt21NE6cpY6/KuCc7HZ4kG788FDHvdq5OhlBruVdC2Q/fsHIhZyFVQU5BJsvn7HmnJSDtWU34bMvqY9FOxmmOgO7ERzl8+YEsJuoUtk9MIQ==
+X-OriginatorOrg: sitime.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03bb95b9-4148-48ec-05be-08df50060df2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:51:42.7810
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: NKY9i4ThxczE1m51Zdm1VmlnmHXCL5kbNXGNEd9OLketRAf7w4JsmkxlXlJ0aS6j9/cGMy+nJTOVV9f1zrKkdg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR20MB5775
+X-MDID: 1796169117-QWuFjY8F-eCb
+X-PPE-STACK: {"stack":"us1"}
+X-MDID-O:
+ us1;at1;1796169117;QWuFjY8F-eCb;<arouhi@sitime.com>;5de2396b9b83917d02f0372d9ae54394
+X-PPE-TRUSTED: V=1;DIR=OUT;
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
-
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
-
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
-
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
-
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 4ebc46d..e3d5b07 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -71,10 +71,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 207f59a..4ef1a5b 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -824,6 +836,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
-+
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2025,9 +2072,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
-
+On Tue, 24 Nov 2026 00:40:52 +0000, netdev-bot+sashiko@kernel.org wrote:=0A=
+=0A=
+> > +undo:=0A=
+> > +	touched =3D parked;=0A=
+> > +	if (armed_here && !(armed_mask & BIT(pll_idx)))=0A=
+> > +		touched |=3D BIT(pll_idx);=0A=
+> > +	ret =3D sit9531x_phase_flush_undo(sitdev, ctrl_back, orig, touched,=
+=0A=
+> > +					armed_mask);=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> Is it safe to mark the flush as fired here, before the falling edge of th=
+e=0A=
+> pulse? regs.h describes the flush as pulsing DIVO_PHASE_TRIG high then lo=
+w.=0A=
+> The low write now happens in sit9531x_phase_flush_undo(), through=0A=
+> sit9531x_write_close().=0A=
+>=0A=
+> If every attempt of that write fails, flush_ctrl_pending is set and TRIG=
+=0A=
+> stays high. sit9531x_phase_flush_undo() still goes on to re-arm every=0A=
+> parked PLL:=0A=
+>=0A=
+> 	if (ctrl_back) {=0A=
+> 		rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1,=0A=
+> 					  ctrl);=0A=
+> 		sitdev->flush_ctrl_pending =3D !!rc;=0A=
+> 		sitdev->flush_ctrl =3D ctrl;=0A=
+> 	}=0A=
+>=0A=
+> 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
+> 		...=0A=
+> 		ret =3D sit9531x_update_pll_close(sitdev, i,=0A=
+> 						SIT9531X_PLL_REG_PHFL_CTRL, en,=0A=
+> 						(armed & BIT(i)) ? en : 0);=0A=
+>=0A=
+> The deferred write of orig then runs from the poll, or at the start of th=
+e=0A=
+> next sit9531x_output_phase_flush() before any parking. At that point ever=
+y=0A=
+> PLL the profile arms is armed.=0A=
+>=0A=
+> If the hardware acts on the falling edge, could this restart the dividers=
+=0A=
+> of PLLs that nobody asked to flush? The target PLL's chan->flush_pending=
+=0A=
+> would also already be cleared.=0A=
+>=0A=
+> Before this patch, a failed restore was completed by the next flush's=0A=
+> "orig | SIT9531X_DIVO_PHASE_SEL_REG" write, which runs after parking.=0A=
+=0A=
+No. In v17 the flush is marked fired only after the falling edge is=0A=
+written, and a failed restore of the trigger select returns before the=0A=
+parked PLLs are armed again.=0A=
+=0A=
+> > +	rc =3D sit9531x_get_fvco(sitdev, sitdev->out[out_idx].pll_idx, &fvco)=
+;=0A=
+> > +	if (rc)=0A=
+> > +		return rc;=0A=
+>=0A=
+> [Severity: Low]=0A=
+> Should this readback apply the same sit9531x_fvco_in_band() check that=0A=
+> sit9531x_output_phase_adjust_set() does?=0A=
+>=0A=
+> When the PLL is out of band, sit9531x_get_fvco() only warns. Its comment=
+=0A=
+> says Fref * DIVN is then usually not the rate the PLL runs at, but it=0A=
+> still returns 0.=0A=
+>=0A=
+> As written, sit9531x_dev_state_fetch(), the getter, the notification path=
+=0A=
+> and sit9531x_output_freq_set() all cache and report a delay converted wit=
+h=0A=
+> that rate. They also set phase_armed from it.=0A=
+=0A=
+Yes. In v17 sit9531x_get_fvco() refuses a product outside the band, so=0A=
+the readback fails and the getter leaves the attribute out.=0A=
+=0A=
+> > +		return rc;=0A=
+> > +	sit9531x_output_phase_bytes_decode(old_bytes, &coarse, &fine);=0A=
+> > +	beyond =3D !out->retime_pending && !out->phase_armed && out->phase_ad=
+j;=0A=
+> > +	if (out->retime_pending || out->phase_armed ||=0A=
+> > +	    ((coarse || fine) && !beyond)) {=0A=
+> > +		held =3D out->retime_pending ? out->retime_ps : out->phase_adj;=0A=
+>=0A=
+> [Severity: Low]=0A=
+> The comment above says only an advance needs re-encoding. However,=0A=
+> out->phase_adj holds the nearer-to-zero form from=0A=
+> sit9531x_output_phase_encode():=0A=
+>=0A=
+> 	if (abs_ps > t_out_ps - abs_ps)=0A=
+> 		*phase_adj =3D -(s32)(t_out_ps - abs_ps);=0A=
+>=0A=
+> Take T_out =3D 10 ns and a request of +7000 ps. About 7 ns of cycles is=
+=0A=
+> programmed, and phase_adj is cached as -3000 with phase_armed set.=0A=
+>=0A=
+> If the rate is then halved (T_out =3D 20 ns), held =3D -3000 is re-encode=
+d as=0A=
+> an advance: abs_ps =3D 20000 - 3000 =3D 17000 ps. Leaving the cycle count=
+=0A=
+> alone would have kept the 7 ns.=0A=
+>=0A=
+> Is it intended that any positive delay above half the period becomes an=
+=0A=
+> advance on the next rate change? If so, could the comment be updated? The=
+=0A=
+> code re-encodes delays and advances the same way.=0A=
+=0A=
+Agreed. The v17 comment says a rate change re-encodes the delay in the=0A=
+form nearer to zero, so a delay above half the old period becomes an=0A=
+advance. The driver keeps no other record of the request.=0A=
+=0A=
+> > +	same =3D !memcmp(old_bytes, new_bytes, sizeof(new_bytes)) &&=0A=
+> > +	       !out->phase_stale;=0A=
+> > +	if (same && !chan->flush_pending) {=0A=
+> > +		rc =3D 0;=0A=
+> > +		goto cache;=0A=
+> > +	}=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> Does this raw-byte comparison match the decoder?=0A=
+> sit9531x_output_phase_bytes_decode() treats register values from 0 up to=
+=0A=
+> SIT9531X_OUT_PRG_DIVO_CYCLES as no delay:=0A=
+>=0A=
+> 	*coarse =3D (prg_coarse > SIT9531X_OUT_PRG_DIVO_CYCLES) ?=0A=
+> 		  prg_coarse - SIT9531X_OUT_PRG_DIVO_CYCLES : 0;=0A=
+>=0A=
+> sit9531x_output_phase_bytes_build(), however, always writes coarse + 2.=
+=0A=
+>=0A=
+> Suppose the profile left PRG_RST_DELAY at 0, which is reported as 0 ps. A=
+=0A=
+> request that quantizes to zero, such as 10 ps, builds PROG2 =3D 2 and fai=
+ls=0A=
+> the memcmp.=0A=
+>=0A=
+> Would this then rewrite the bytes and call sit9531x_output_phase_flush()?=
+=0A=
+> That restarts the divider phase of every output on the PLL, or issues=0A=
+> SIT9531X_PLL_DIRECTIVE_RESTART when PHFL is off. The realized delay does=
+=0A=
+> not change.=0A=
+>=0A=
+> dpll_pin_phase_adj_set() short-circuits an exact 0 ps request, because th=
+e=0A=
+> getter reports 0. Small non-zero requests still reach the driver.=0A=
+>=0A=
+> Would comparing the decoded coarse and fine values avoid this?=0A=
+=0A=
+No. In v17 the skip test compares the decoded coarse and fine values, so=0A=
+every encoding of no delay matches and a request that rounds to zero=0A=
+over a zero register writes nothing.=0A=
+=0A=
+> > +						       &bytes_back);=0A=
+> > +		bytes_in =3D !rc;=0A=
+> > +		if (!rc)=0A=
+> > +			rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,=0A=
+> > +					       SIT9531X_SMALL_UPDATE_CMD);=0A=
+> > +		sit9531x_outsys_debug_close(sitdev);=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> The small-change update goes only to page 3's copy of PRG_Directives=0A=
+> (SIT9531X_REG_PRG_DIR_GEN). This includes slots 6-11, whose delay bytes=
+=0A=
+> are on page 4, and regs.h notes that every page has a copy at offset 0x0F=
+.=0A=
+>=0A=
+> Does the page 3 update cover the page 4 delay registers?=0A=
+>=0A=
+> The flush also follows right after the key is closed, with no wait. The=
+=0A=
+> INTSYNC paths sleep 1-2 ms after a small update.=0A=
+>=0A=
+> If the flush lands before the update latches, would the dividers restart=
+=0A=
+> against the old delay? phase_adj would still be cached as the new value,=
+=0A=
+> with neither phase_stale nor flush_pending set.=0A=
+>=0A=
+> This depends on hardware behaviour that the source doesn't show, so it ma=
+y=0A=
+> be fine if Dely_program_output.py does the same.=0A=
+=0A=
+The driver follows the reference delay sequence: the delay bytes on page=0A=
+3 or 4, one small-change update at page 3 0x0F for either page, then the=0A=
+PLL page update and the flush, with no wait between them. The v17=0A=
+comment cites the sequence. No change.=0A=
+=0A=
+> > +		if (rc) {=0A=
+> > +			if (bytes_in) {=0A=
+> > +				out->phase_stale =3D true;=0A=
+> > +				out->retime_ps =3D phase_ps;=0A=
+> > +				out->retime_pending =3D true;=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> In this branch the bytes landed but the small update failed. retime_ps no=
+w=0A=
+> holds the new request and retime_pending is set, while out->phase_adj=0A=
+> keeps the old value.=0A=
+>=0A=
+> sit9531x_dpll_output_pin_phase_adjust_get() skips the readback while=0A=
+> retime_pending is set, so it returns the old value.=0A=
+>=0A=
+> If userspace then asks for that old value, for example to revert,=0A=
+> dpll_pin_phase_adj_set() returns before calling the driver:=0A=
+>=0A=
+> 	if (!ret && phase_adj =3D=3D old_phase_adj)=0A=
+> 		return 0;=0A=
+>=0A=
+> retime_pending and retime_ps are never cleared, so the next poll runs:=0A=
+>=0A=
+> sit9531x_dev_chan_states_update()=0A=
+>   sit9531x_retime_retry()=0A=
+>     sit9531x_output_phase_adjust_set(sitdev, out_idx, out->retime_ps)=0A=
+>=0A=
+> Can this program the request the user had just replaced, even though the=
+=0A=
+> replacing request returned success?=0A=
+>=0A=
+> The getter comment "Bytes waiting for a re-time are for the old rate"=0A=
+> fits the freq_set path. Here the bytes are already for the current rate.=
+=0A=
+=0A=
+In v17 the getter leaves the attribute out while a delay waits for its=0A=
+update, and patch 1 lets the core pass a request through when the=0A=
+current value is absent, so a request for the old delay reaches the=0A=
+driver and replaces the pending one.=0A=
+=0A=
+> >  }=0A=
+> >  =0A=
+> > +/*=0A=
+> > + * Re-time the output delay after a failed rate change. Caller must ho=
+ld=0A=
+> > + * sitdev->multiop_lock.=0A=
+> > + */=0A=
+>=0A=
+> [Severity: Low]=0A=
+> This isn't a bug, but this comment and the @retime_pending kernel-doc in=
+=0A=
+> core.h ("re-timed delay not yet applied") only cover the failed rate=0A=
+> change case.=0A=
+>=0A=
+> sit9531x_output_phase_adjust_set() also sets retime_pending and retime_ps=
+=0A=
+> when the small update fails after a plain delay write. In that case the=
+=0A=
+> poll applies a new user request rather than re-timing an existing delay.=
+=0A=
+>=0A=
+> Could the comments cover that case too?=0A=
+=0A=
+Agreed. In v17 the comment and the @retime_pending kernel-doc cover both=0A=
+cases: a delay waiting after a rate change, and a delay whose=0A=
+small-change update failed.=0A=
+=0A=
+> > +	was =3D out->phase_adj;=0A=
+> > +	if (!sit9531x_output_phase_adjust_set(sitdev, out_idx, out->retime_ps=
+))=0A=
+> > +		dev_info(sitdev->dev, "out%u: delay re-timed\n", out_idx);=0A=
+> > +	if (out->phase_adj !=3D was || out->phase_stale)=0A=
+> > +		out->ntf_pending =3D true;=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> retime_pending is only ever set together with phase_stale =3D true.=0A=
+>=0A=
+> sit9531x_output_phase_adjust_set() can fail before it reaches the cache=
+=0A=
+> label. Examples are -ENODEV from get_fvco or divo_read, -ERANGE from the=
+=0A=
+> encode, a bus error, or the bytes_in branch, which sets phase_stale again=
+.=0A=
+> In each case phase_stale stays true, so this condition is always true.=0A=
+>=0A=
+> sit9531x_dpll_output_ntf_pending() skips the re-read while retime_pending=
+=0A=
+> is set, clears ntf_pending and returns true. sit9531x_dpll_changes_check(=
+)=0A=
+> then calls dpll_pin_change_ntf().=0A=
+>=0A=
+> Does this send a pin-change notification on every poll for as long as the=
+=0A=
+> retry keeps failing, even though nothing on the pin changed?=0A=
+=0A=
+Yes. In v17 the retry asks for a notification only when retime_pending=0A=
+clears and the getter has a value again.=0A=
+=0A=
+> > @@ -2977,6 +3666,32 @@ static void sit9531x_dev_stop(struct sit9531x_de=
+v *sitdev)=0A=
+> >  	} else if (sitdev->outsys_key_pending) {=0A=
+> >  		sit9531x_outsys_debug_close(sitdev);=0A=
+> >  	}=0A=
+> > +	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
+> > +		sit9531x_retime_retry(sitdev, i);=0A=
+>=0A=
+> [Severity: Low]=0A=
+> The last retry of the output-system debug key close runs before this=0A=
+> loop.=0A=
+>=0A=
+> Each sit9531x_retime_retry() can call sit9531x_output_phase_adjust_set().=
+=0A=
+> That opens the key again with sit9531x_outsys_debug_open() and closes it=
+=0A=
+> with sit9531x_outsys_debug_close().=0A=
+>=0A=
+> If that close fails, only outsys_key_pending is set. Nothing later in=0A=
+> sit9531x_dev_stop() closes the key again.=0A=
+>=0A=
+> Can the device be left at removal with the output-system debug registers=
+=0A=
+> unlocked? The same ordering seems to carry over to=0A=
+> sit9531x_dev_pending_retry() later in the series, which the probe failure=
+=0A=
+> path also uses.=0A=
+=0A=
+Agreed. In v17 removal closes the output-system debug key after the=0A=
+re-time loop, and the poll does the same.=0A=
+=0A=
+> > +	 * A profile delay on a slow output can exceed the s32 attribute; lea=
+ve=0A=
+> > +	 * it out.=0A=
+> > +	 */=0A=
+> > +	if (phase_adj > S32_MAX)=0A=
+> > +		return -ENODATA;=0A=
+> > +	*phase_adjust =3D phase_adj;=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> sit9531x_pin_props_get() advertises a phase_range of=0A=
+> +/-SIT9531X_OUT_PHASE_ADJ_MAX_PS (1e9 ps), but this check only drops=0A=
+> values above S32_MAX.=0A=
+>=0A=
+> sit9531x_output_phase_read() flags a decode above 1e9 ps in *beyond but=
+=0A=
+> still returns it. Take a profile delay between 1 ms and about 2.147 ms on=
+=0A=
+> a slow output, such as 1.5 ms on a 1 PPS output. It would be reported=0A=
+> above the DPLL_A_PIN_PHASE_ADJUST_MAX sent in the same message.=0A=
+>=0A=
+> Writing that value back then fails in dpll_pin_phase_adj_set():=0A=
+>=0A=
+> 	if (phase_adj > pin->prop.phase_range.max ||=0A=
+> 	    phase_adj < pin->prop.phase_range.min) {=0A=
+>=0A=
+> Should the getter filter on the advertised range, or on the beyond flag,=
+=0A=
+> instead of S32_MAX?=0A=
+=0A=
+The advertised range bounds a request. A delay the loaded configuration=0A=
+set is reported as the registers hold it, and left out only when it does=0A=
+not fit in s32; clamping it would report a delay the output does not=0A=
+have. No change.=0A=
+=0A=
+> > +		bool beyond;=0A=
+> > +		s64 phase_ps;=0A=
+> > +=0A=
+> > +		if (sit9531x_output_phase_read(sitdev, pin->id, &phase_ps,=0A=
+> > +					       &beyond))=0A=
+> > +			return false;=0A=
+>=0A=
+> [Severity: Low]=0A=
+> On any sit9531x_output_phase_read() error, this returns false before=0A=
+> out->ntf_pending is cleared.=0A=
+>=0A=
+> phase_read returns -ENODATA when the output is not routed, or when=0A=
+> sit9531x_get_fvco() returns -ENODATA. Both can last indefinitely: a state=
+=0A=
+> refresh can clear routed, and an outside reconfiguration can change DIVN.=
+=0A=
+> In that state phase_stale is never cleared.=0A=
+>=0A=
+> Would a pending pin-change notification for this output then never be=0A=
+> sent, even one for an unrelated state change? Elsewhere the patch treats=
+=0A=
+> -ENODATA as an absent value.=0A=
+=0A=
+Agreed. In v17 -ENODATA counts as a result with no delay value: the=0A=
+record is cleared and the pin is notified. Only a bus error defers the=0A=
+notification.=0A=
+=0A=
+> > +		/*=0A=
+> > +		 * The 30 ps fine step is not advertised; requests are rounded=0A=
+> > +		 * to the nearest achievable delay.=0A=
+> > +		 */=0A=
+> > +		props->dpll_props.phase_gran =3D 1;=0A=
+>=0A=
+> [Severity: Low]=0A=
+> Is 1 ps the right value for DPLL_A_PIN_PHASE_ADJUST_GRAN?=0A=
+>=0A=
+> The hardware grid is whole VCO cycles plus 30 ps steps, folded modulo the=
+=0A=
+> output period. sit9531x_output_phase_encode() rounds every request to tha=
+t=0A=
+> grid, so a request the core accepts as a multiple of 1 ps reads back as a=
+=0A=
+> different value.=0A=
+>=0A=
+> dpll.rst describes the attribute as the granularity the pin handles, and=
+=0A=
+> zl3073x advertises its real step (half the synth period). The grid here=
+=0A=
+> is not uniform, so there may be no single exact value. Userspace could=0A=
+> still assume 1 ps resolution from this.=0A=
+=0A=
+The delay grid is whole VCO cycles of the output's PLL plus 30 ps steps,=0A=
+so no single step fits every PLL. The driver programs the nearest grid=0A=
+point and the getter reports the value set, as the comment says. No=0A=
+change.=0A=
