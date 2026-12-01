@@ -1,111 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131412;
-	b=GI088sJa2kbkQXnjslQ95xcUYVPcwubtGkQ6bogoOsoWgy67LlxEHMmD1TSqObwmxJp0
-	 x1QCd8MdYQcUCf4f+adLenK6H8SZ2QOa+fjkrjqD5x3jGR948qtgFdMJngLlOK6+ojvcC
-	 JGy3kEbXWV0qrWR9DEiyOx2x05rYBN9j6jzrMCzXydZSdmckopBjsIawUi+rIoaIJJIQ+
-	 sWHDBdAtoN3ltgo3Q5RzTn53csozkRsVqs0wHYX390JBGtv/ZUNHRIWmhng+2J29TPt/n
-	 aDoBvfRmfUT6wpCqti2q7txDUJwn8fQzQxFYItzSlR8UzQI7hs/NdzbKQMXqi4zq6GA==
+	t=1796131462;
+	b=g3MArLFuZLKeMf/LhQICuLxwL6Hg3QltAkPUzNEGuxk0HV//R5sx78A9JoYJBui1vnJL
+	 6/TVn4IcwdbgNcjccXYw/BZFmLYxeX5kcFn0C4uPGm8Yq0T8o1n1PBqaTrnhK4zHEuJA/
+	 BPah/KCFNIas5cYk31NS4f9DehuzZyfKzELFu6OClToxGJ2mdEchdEXlo3HGJLUifHKxJ
+	 //Fbskj9UmQ0/0HodosbVaCCAQI7+Ra9ABFmShs/EcEWa4iIdf36QHyX+moO00EsQUF10
+	 wXrZrhTrNXkpkdLgloTQYvAogmw3VLdCXfdXRK47E2WItPAid3M6YcUxKlezIe4ynUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131412;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tD8jejiJDnvgNLUr/zWSibHyiXjyw2iO8goFFSheRwU=;
-	b=4f9vGheB0PX8y+bGxkwvsG6vjfgOnWPgsKqMfYzbUnEV+lwIt8U4vt+10sUWLK8tx4EI
-	 zhjwtOI3W7cPs/R5A/t5kXQEHNM4lbQWtP/xL9wBRa6kgkxVx18ThjA/4D3Z9bZGHeh6W
-	 6mW/yixD8/tYo6jH0DkoYYNNLCglfwr10xcoHdq6YMVan4Jw9Bo4LKAX02wUB9EN7YyRD
-	 UqdiWupGsD/5/0gLThmt/i27kNoMlUkoYMfDhLhM0ivQt75dTnWYuQRstyIpnAtrFsWJf
-	 amFVd9HxfjL0DHKP28pmAORbbBXU/GKcLmgfR3evwDtAvp807/m9yqaPHcNFkpH4fBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131462;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=rrovevgIg3cicX5e5pKQQyf04rlNi4RrguzBB3oH60I=;
+	b=wk6x+MBOthDRoFzEBA4vVNW4XBzmTudvPh+lHm4LB0IwuZbsYosVU0vk1mX7GEFI1uOz
+	 IsS2L0xKxheKoyUeIMWuh+0c/XrB9fyvh3RIUovRlrUwsaLGkDlky308K4STr12hm/KEB
+	 r7LF9zzO9gJvasWXiLT2shwN79TpsL3UrR59giCIX9GGRK+3COSaN89TMGsnzPrlIBAkF
+	 0dpVqvj6KQV9bvHaHwrZcBcD3Lxpp2BXxo+TQKnFIaENCUMaAdDGOqa/ti84r4Sgsw/cA
+	 267TpGUqJ5BiXbDBc9vIqfHF9vnV6y3fikUk2fXbxYWBMtrjatNe7c//nuFsdu97Dhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RZaQFU4o;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WxtcExTS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8In56Zk;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882D3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49D5606A31A;
+	Tue,  1 Dec 2026 13:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E49D5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RZaQFU4o;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WxtcExTS
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D1XHQ2471034
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 13:23:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tD8jejiJDnvgNLUr/zWSibHyiXjyw2iO8goFFSheRwU=; b=RZaQFU4o0UVvLUsu
-	mVP/dPHMOeEAvizVJepjrhrxGztl4SXS7bIp7MsMkNQJQX+yv4+0loMQFefKCVPy
-	OA5xNe5QO/VMLSktujeAgU8v1JZDjcN7P1N0v5HafPjqDczF5NxgQiDcMrYzA4vl
-	NVdYXSJkaj84uguhHYLeLJjYBF56MuQ6lOgcSv3d7dPM9dqAjALjTL8TtyHpde9S
-	Ej1aIsz8kktEdFOGgYP0zUGUpTMqrs2tsu4IichOy0QgqYWNxCvVRE7J4Qnvka9m
-	IZx8wNviozWHqLVSqnKhKOm7mOgPl6MTmwAWb9ggQmVWmQYtJjo5lmKweHZ7OUzd
-	9rzx9Q==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ke32x2x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:23:30 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-536540909e5so26847071cf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:23:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796131410; x=1796736210; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tD8jejiJDnvgNLUr/zWSibHyiXjyw2iO8goFFSheRwU=;
-        b=WxtcExTSxyfD0DCjtPAOrycaZ4alHzhiFL9+Iq5DDr8ZoVETV7mtMo8hNf90NIFqsr
-         5+HSBbC3WIV0vyW17ZoTth+WoljwC4wDKA2t+8cz7LAT1kbZy3ExLfNkpIGSKYJV8v2x
-         i5QE9U6gyklOZWt/VIZerbvP1D3eq5JxNLVIhhvfasBIRB2UiUdNFiB5Uf8O3fn/D0Gz
-         rHAwNtv8HVwA0WCuxRDW1K6fhaNMrNFELQN1WpAA64CwODj/0n7VS+KOLuNkjZj9liKM
-         5UaGgCL8ZbVvhYYLf76oiqEfV7C/9KZfPeT4mwzyrFokko/Qx0rO85uh1V931wlX2fzm
-         SW7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131410; x=1796736210;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tD8jejiJDnvgNLUr/zWSibHyiXjyw2iO8goFFSheRwU=;
-        b=jyGgkAgqnfbN19msnjpk5UU9j2Hb7a/26Aw8mnhJxhms4fI3cugMvXOOLHWbr4HVGv
-         nudN6MMFJMToTriSFw/G/s1puePOHK+Yz5BNoszKubxwL+vcveXiUoclMt/nMiOgp03Z
-         wXN69vZ0wzCN+Amm2bmWLkkQdeuCfg9+YAN6/2kg3wM1PQny8vbugXHKAmgekYulaGo+
-         m9LZ5n8BpDpCimxfDgvg1SzvfgsdyDuLXazQVamxw7R3nOk0lIBrM2UVwZjx01iHBkAx
-         CcHV5K24FnC4hG/6ju2UMYbg27vTL6ZlSlqbnXKNLVJyHth7deZLC7wIp8JqJ/pTWIdj
-         Xp4Q==
-X-Forwarded-Encrypted: i=1; AL+hErE4IyHZGmeiyeCNJ6tvEVJOfG8l3Ttm4JDYIRZ0Ltbjjmkar4zExRvaxX9yLRGsOXqcseY1GLC8qd4I7/o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+piWVz7dr1nGh6P1wMT/EpJrXpbzbq1djmFfuya/WTb60L248/
-	KBIEp+AXydSXq7xDqtEf2pudbXDabUnJll7EIcsb1UUaAWHuAIH05157n1kt1GRnaYlW1IAbmJn
-	YccjkZ/nvucxwHhHtsrUTeT2IM5M8zD3TLE5gEV3mlCi/0ike8Wjs8VyWVt/+GBCWFqU=
-X-Gm-Gg: AZFdTZdGMa4BP7tIIhCpLDKNaY0Mdl/oXxPkBgjv3wFAJ6FjOiCdgmaFTqUYx4L1zXI
-	YC1HbH83xw/mtpkvqgxuOm+EzVwBzp21jcJkKzXRWLgV7exPVN43MXWBNZ/Awe20E58nAwnFrxI
-	2Of/sXU4qtYGQFU4oSjqfKS/ghcI2Tb3AK3zCYWiBZS5d8bIfiQ6iGVdpQdS7nlKvz2NsjsODc1
-	/p0taB4QSI7MWqNFBgExdylJdrLlF9+IKWP8WGRnrqJ2W9XKhS4ZJ7koeJfv0t+RKoMXO3Fq9jY
-	J4vjKdGrJPpG5OMoAUGXzXErbHfjpFKCms5Dz1NoAvlH4S06bvfnAQh/02U2B9OoEAq7M9KUeg7
-	hh1KaUSDY1hzR88nro4zwrxDIJ2Ha8W8VcwvV6i4YEA+2Dgql675sUUfCTkNiq8h9meVPbQ==
-X-Received: by 2002:a05:622a:955:10b0:55c:395c:610 with SMTP id d75a77b69052e-55d76a7a5c2mr646489041cf.4.1796131409894;
-        Tue, 01 Dec 2026 05:23:29 -0800 (PST)
-X-Received: by 2002:a05:622a:955:10b0:55c:395c:610 with SMTP id d75a77b69052e-55d76a7a5c2mr646488661cf.4.1796131409419;
-        Tue, 01 Dec 2026 05:23:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd081f29sm9002038e87.84.2026.12.01.05.23.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 05:23:28 -0800 (PST)
-Message-ID: <687e27bb-f432-43d8-abd0-c5870a1c0a80@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 14:23:26 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8In56Zk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=rrovevgIg3cicX5e5pKQQyf04rlNi4RrguzBB3oH60I=;
+	b=W8In56ZkTdJR/WTC8PiQWpkw20zJW0mhlPukyzvN02FhMWSkmW8A//rIJqMplL
+	3euwCXgnP+jyZguN4TIDk2K6BUEGSqTXijuFT31rVLQ6LiqnyTFX20ZhIgI6Mq4g
+	+F6lK2T5MoWkBP0BBmNmVUJweRgcTe6f5fl3Z4M6H+3WI=
+Received: from [IPV6:2409:8900:1ec4:9e84:760f:95b0:7eb1:cfb2] (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3n4dcyg5rPPwMMg--.60090S2;
+	Tue, 01 Dec 2026 21:23:42 +0800 (CST)
+Message-ID: <c44357a6-e687-44c5-b9b0-2dfb33d14e8d@163.com>
+Date: Tue, 1 Dec 2026 21:23:39 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,58 +55,140 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] irqchip/qcom-mpm: Fix potential stale power domain on
- probe failure
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
-Cc: radu@rendec.net, shawn.guo@linaro.org, maz@kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261201-52610d65e6-irqchip-qcom-mpm@mail.sdu.edu.cn>
+Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes
+ writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, stable@vger.kernel.org
+References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261201-52610d65e6-irqchip-qcom-mpm@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: l_efN4Oj1C27IcGeDiSksgoB7FtGH9Ed
-X-Proofpoint-GUID: l_efN4Oj1C27IcGeDiSksgoB7FtGH9Ed
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MyBTYWx0ZWRfX+CTz5mehU4hk
- 1ODOkzG/FaDON/OoIVkFfiWrsaG10OUCsZ23qllRDLCVygZiVTMXCFYZrWY87sb0J6/ZbwaPuiX
- pCUgDAPjnpcMcNqCAoRWntZTlSqc5QYanhvNoC036oHmCeEk0BZXZCBm48y3rSg5AIBX+yoJGsM
- tMrkx8iNiZuh8BTeg3+9tF8tK91lNJ2D/khESNTjWWMCRPXOM08eGIWSZqE1QecDnxhLGmYMz4/
- 3ljOcfk+DGfIl53LYOZGlb/GruN0qWGS1fXDQvLGtWyQsBEvsHOKXYYQgNZH1P0kxXAfqPwrPzX
- K45mvKMpeCP3mEK2wtFfboDODkdB/ZrpWQCuXbajpMowAahJPCKxDkg1j9pWTv5/nGDvKOk1fM3
- 31A6huK5GQ+wZbS2Nr9P7cOHlUO+KG5kFHHqbQFQkv4zzX3xuAkyc6ZW8HEomOdDiiwMQGNCB0g
- 8moXb05XPmS5ZM2961w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MyBTYWx0ZWRfX4HDl2oPkkwYV
- jfBjRm+CRmlUnfGnUaDErEstAe/YVnHxM66dYiMujtt4spiFtXOa95nHfd+UejVTUTHuABp0mio
- yu64137l2IKIAtIEqFuHa5A73LCbeSM=
-X-Authority-Analysis: v=2.4 cv=H8BOUOYi c=1 sm=1 tr=0 ts=6b0eca52 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=JzrJ_Sg-2Mb9xXUzIV4A:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 priorityscore=1501
- bulkscore=0 adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010053
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n4dcyg5rPPwMMg--.60090S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1DWr1ktr4rXw4fXFW7twb_yoWrtrWrpr
+	ZI9Fs8GrWv934UGrna93ZYq3WFgw4fJr4UCryruw12y3yktr1vgFWUtrWrWrs2qrZYyF15
+	tF4v93y7C3WDX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UsTmDUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6h4o8msOyl5zrwAA3D
 
-On 12/1/26 1:31 PM, Guangshuo Li wrote:
-> Failures after registering the power-domain provider leave it pointing
-> to managed storage that probe cleanup frees. The mailbox allocation
-> failure also skips removing the domain itself.
+
+
+在 2026/12/1 20:51, Zhan Xusheng 写道:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 > 
-> Unregister the provider and remove the domain on these error paths.
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
 > 
-> This issue was found by our static analysis tool under development.
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
 > 
-> Fixes: a6199bb514d8 ("irqchip: Add Qualcomm MPM controller driver")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does.  A
+> truncate can shrink the file between the fault and the zeroing, so have
+> ntfs_extend_initialized_size() check the file size under that lock, or
+> the initialized size ends up past the end of the file.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
 > ---
+> v2: check the file size under the invalidate lock, as a truncate
+> between the fault and the zeroing left the initialized size past the
+> end of the file (Baolin).  The check is in
+> ntfs_extend_initialized_size(), so it also covers
+> ntfs_file_mmap_prepare(), which reads the file size without the lock as
+> well; that path is not tested.
+> 
+> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
+> 
+> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
+> with a known pattern first.  The example above, bytes of old data in
+> [0, 64K) after remount:
+> 
+>                     ntfs-next  v2
+>    4K clusters      0          0
+>    64K clusters     61440      0
+> 
+> With a test-only msleep() before the zeroing, the store at 2M waiting
+> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
+> both versions.  After remount, v1 leaves "initialized size 2097152,
+> data size 65536" and the inode cannot be read; v2 leaves 65536 for
+> both.
+> 
+> Shared mappings made writable with mprotect(), the killed and stalled
+> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
+> the partial O_DIRECT cases give the same results with and without the
+> patch.  No lockdep or KASAN reports.
+> 
+>   fs/ntfs/file.c  | 15 +++++++++++++++
+>   fs/ntfs/inode.c |  9 +++++++--
+>   2 files changed, 22 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 31ff35176e05..213a867dd2a4 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   	struct inode *inode = file_inode(vmf->vma->vm_file);
+>   	struct address_space *mapping = inode->i_mapping;
+>   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
+> +	loff_t pos;
+>   	int err;
+>   	vm_fault_t ret;
+>   
+> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   		file_update_time(vmf->vma->vm_file);
+>   	}
+>   
+> +	/*
+> +	 * Making the page writable moves the initialized size up to its end.
+> +	 * If the page starts past the initialized size, zero what lies between
+> +	 * first, as a write there would, or the tail of the last initialized
+> +	 * cluster becomes readable with whatever the disk held.
+> +	 */
+> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +	if (NInoNonResident(NTFS_I(inode)) &&
+> +	    pos > NTFS_I(inode)->initialized_size) {
+> +		err = ntfs_extend_initialized_size(inode, pos, pos);
+> +		if (err)
+> +			goto out_error;
+> +	}
+> +
+>   	/*
+>   	 * Serialize against truncate/fallocate which hold the lock
+>   	 * exclusively while invalidating pagecache and changing extents.
+> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+> index 3aac1d7d310f..84762691046e 100644
+> --- a/fs/ntfs/inode.c
+> +++ b/fs/ntfs/inode.c
+> @@ -2647,10 +2647,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+>   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
+>   				 const loff_t new_size)
+>   {
+> -	int err;
+> +	int err = 0;
+>   
+>   	filemap_invalidate_lock(vi->i_mapping);
+> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
+> +	/*
+> +	 * A page fault or mmap() looks at the file size without the lock, so
+> +	 * a truncate may have shrunk the file since: don't initialize past it.
+> +	 */
+> +	if (new_size <= i_size_read(vi))
+> +		err = __ntfs_extend_initialized_size(vi, offset, new_size);
+>   	filemap_invalidate_unlock(vi->i_mapping);
+>   	return err;
+>   }
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Looks good to me.
 
-Konrad
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+
