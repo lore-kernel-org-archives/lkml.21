@@ -1,58 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128910;
-	b=VZ9hw7V0OMmy16ihjomjmZB5Sj+G152W7EZRRpliRTK3YTHTqCjx3SxCQRYFyEv9FsUz
-	 N/xaGKMFp/IdS4rQ4vle2Qcm+792iCQiy1HZudxtyUTrVilKiPpLl76gjH27cXg1Cua4K
-	 h2auWlJSxFNu5Z0+uIus44ZHv3/gNFsHFgyXtcoGg8obuHEFw7mXlNzJIVHN2Pp/6R7AD
-	 fJ0qa/tnNe7TfIItW4yr6+N+4afGHsnwezzzUXVM5q67XuHja+WQfxpxV1rK+fB+mKfrt
-	 uHUHe3zgNBTsrzsHeEUbETfkmBEs6z/MjgMt8enM0vriAnFeVFYmF3ce/KsiChpJvqg==
+	t=1796128919;
+	b=wTAwIYR37mQZaveitLkIGgWzd1+mVwNcAI0SXweRyMAuLZshPwPZm95i2O3Fdc0PzlEA
+	 hfk4vIH+Dut1FFyslCEICEfHoWSnR3WhrhU3ogjDPWSdZKU4MeIMqvHHCdMFdLzqyQfK/
+	 bt/0tbu+OnRuLEo/MebLBogex47qqqnIyPTWSG3zklQbUDBCbk+N455uty6vxNPdu67M/
+	 Dwl3f+TuAGsMLI6eHEuN7Q9s/UcSj3IYWKYOs9tNlEvVlrq0y7dNj14H3ZDLD7MMWP0nm
+	 XN6gjHJs2aRxVGl37SoHmtWCeyvtYZBa04hSrLXcRqxzX6yrg+F4AmL+HIfKcRkrPCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128910;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
-	b=RBVeWvzHw6U28NKuB7kpXAOoiYKNprqkgvQO/z3yp+NxC6/y+yT6Bm796UMKI8qyB0P8
-	 2NrEkMAXFBbr1+2KaOH8N2yPpujAK/Kqdp5m7/ROSLkSnA46ao2JqL9IXziOGJ3OCyhjE
-	 ca9fxsi0ISkTKsw/B7Z+re0N9BNTnb3H2ziAHGbfXL3+FJ3l348NClw2oNRmWtnHxOUSe
-	 ifX6Ny/yj32t+gN3d+naKW2LxvOaEuuzhKDQ3axTnt7eIWBYacPep12TEaWvnSkXgu1gA
-	 D0g4lGZvlkeoab9ri7t6aELs7RfMSpCpMUKyeb+1lJ3CfYCuuB7Ht6xB56wP6vtwDfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gubVhr9QvwryrtjO9/reDH15h94sZr03ktteF5/I6D4=;
+	b=t8BpVxyqXQoKTTyL1w/ESTYhMaNzkRidxjcDWslQjgWJB4BAVpI5irEE23Z3Uq7P5aBv
+	 nMMfoRWUnUL7gD7ftdMOKzLEH+LrR7oO2BLVjDpnKCm9uku6MAO2aNzGA/2EA+dOQvYfM
+	 JHyW906sAPrdLnEaciJXPpA5+Qhfrr4M7JLcMEydHSVfBuOVvApzXBOOZ95XO+htCdQyM
+	 4AMP+te5ZbuVbUbOiTo669kqKc912SeS2sW5dUiU+eXFoz3KJ2LUOrhnrYtPerVSaimoV
+	 lMHDnq7gbuYap666fOa0NxGR8YWKFdQVDHDxhtBgprKQRWHTLY5oEZ2tqD5RbZFY5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lU5NE4/A";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C2606A31A;
-	Tue,  1 Dec 2026 12:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297C2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2500F606A32C;
+	Tue,  1 Dec 2026 12:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VSwocldl
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796128906; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=1FUbtRciU2hSZBFnNEXRottb2UHPGZj0N5Xp0849SSg=;
-	b=VSwocldltW7bwxTeyP0wHKZMvI/c9CnKOklNT9HIF7OzQiZVPNI905pb/5BP6opJLHGw73qgvrd3u2ZN9sA451foMVev8eM58gl2ClMy85qMi8AdQfy8bom16SRnCbHxqxINjYGCw6ntlqwGiKcY6+RqqzIB1FVNQP8LAXtJBgo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1975037|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0249584-0.000238483-0.974803;FP=18292207996290874811|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kEGrT09_1796128906;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEGrT09_1796128906 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 20:41:46 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	liuc63@xiaopeng.com
-Subject: Re: [PATCH v3 0/4] Input: adi - more bounds checks in the gameport packet path
-Date: Tue,  1 Dec 2026 20:41:45 +0800
-Message-ID: <20261201124145.372124-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122314.361354-1-zhugl3@xiaopeng.com>
-References: <20261103084135.426629-3-zhugl3@xiaopeng.com> <20261201122314.361354-1-zhugl3@xiaopeng.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lU5NE4/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 694221F00898;
+	Tue,  1 Dec 2026 12:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796128918;
+	bh=gubVhr9QvwryrtjO9/reDH15h94sZr03ktteF5/I6D4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lU5NE4/ATrbzHak5Eucw9QP8SSacSKN07Dja6lZzHSKvSIb/9cq8DMXBfxNhsDnl2
+	 Bamnvq35haSxVBFaaKn74YMAzHJKxYTz7ZXKsGu/Ycdh8gLrB/vbcEmgc4atqBJ6AW
+	 VCZnH4Et/x1K6in+W+RD5YC+5ThyIVyMUMIL7ngg=
+Date: Tue, 1 Dec 2026 13:41:56 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: James Clark <jjc@jclark.com>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Johan Hovold <johan@kernel.org>, Bastien Nocera <hadess@hadess.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+Message-ID: <2026120147-snuff-praying-afca@gregkh>
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+ <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
+ <2026120143-earplugs-cyclic-e886@gregkh>
+ <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
+ <20261201115842.3173386-1-jjc@jclark.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,26 +67,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201115842.3173386-1-jjc@jclark.com>
 
-Hi Dmitry,
+On Tue, Dec 01, 2026 at 06:58:42PM +0700, James Clark wrote:
+> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
+> > See "On the BeagleY-AI, this results in a probe loop, which has broken
+> > booting since commit f918e3804498 [...]" quoted above, which is a
+> > 7.4-rc1 commit.
+> 
+> That's right. The bug in onboard_usb_dev is old, but the regression is
+> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
+> because of f918e3804498.
+> 
+> Maybe the best solution at this point is to revert f918e3804498.
 
-Please drop this series.  I had missed your 8-patch series from November
-30: patches 1/8 to 4/8 cover the same four changes, and 3/8 goes further by
-folding the model tables into a descriptor array, so there is nothing left
-here worth reviewing.
-
-Before sending I replayed the four cases in user space with ASan, and the
-results match what you describe: adi_read_packet() stores data[256], a
-length of 1023 in the two-stream merge writes past struct adi_port, a
-10-bit split larger than the 8-bit count gives -1, and a 15-axis packet
-for a 9-axis device walks past adi_wmi_abs[].  All of that is already
-handled by your series.
-
-The cyapa_gen3 v2 sent in the same batch is unrelated and still needs your
-review.
-
-Sorry for the noise.
-
-Guanglei Zhu
+That's fine with me, it's not a USB patch :)
