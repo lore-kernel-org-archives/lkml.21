@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141947;
-	b=J0kGNkBsZeJT1OAjss8cNpGgsbwZzlhOHKl6MclR5Ci0AHCX2y2MQ7LAiBhlsiRSoy9R
-	 1Ne7KNLFC+5/WiZNsjsJ1JAotMxYsEW1ARcAzCTBVCLSQvc1VVNLVK6GuwTHNbtf7bJaA
-	 TxWsxeB59MRaogYFO10u3l6P2vGkHYAXo8HMTbwvoGh1kL65b17Hjx+3nswRfjBMcUl8V
-	 nThQ8J6mzK4AZAqMZKmMnM/MmBvwdWaxtNVr6r6wAECG1U1rGSwGA5tQPSHwKGovHW6YC
-	 MOoB97Zd/d9gY/o4j59ulPDctydSzyc8NXgAPkUgoh8GGS51oa+xN/SD6RzqakKrI1g==
+	t=1796141948;
+	b=3K9sVLXbQgVsdar6+cpJITFca7FZspu6egqB+nOPbU0sFs1xircu9jdcsM77a0IAGHPX
+	 R5L3KfZZcDBG8YJVTC/AnmjnIB9GnNYoENwACWoCazzAaRfYxgiphViXZVm4nsoIuGiMZ
+	 HtVzjnC+cocSLPQQ4YNCJr7rhztBLswmeDSSPDLn2Yg3h7MbrzUT2o+IXBEG8LQZlgnjK
+	 woy5Sb5G0zIoCQpELhSc5+noYMcdvrbwUEn6r05U6d/XLdsvgEiHtBIvkSr9sz7DtJp/1
+	 tg3R3sp5gg0j0HvzQnwjq+XJNhYgKteHxJcT98Wt7/QSJswLLiJr0SiXKdJ3+vZFXtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141948;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P+0paOFh81FXd1M1mtl8PJ4OcLwKai2+s0B7YEoDD48=;
-	b=GRXr7LofVeo3l7Z3o0xXeGrOWeNCIUc1sz4HxSwpr7tt4BxI96YM3eWHoOytWhRYL73r
-	 776qOAthYU86/ZqJVYFQMK7RglTQZctVXcyFt88HCcyTB2lbQeFtXWL+r0d7qs8gjrk0q
-	 m1AAfNBekhEYpfv6IbX93Te8AVOIhF0Zk5BX4CRqkeK4wGvcYpNdgFe0xePahQdbINtK8
-	 uzhBdNFD0gANAoKnZkeEqChFmxoJGLkTYBDPGUnjsWoOYP5Yk2SA5prtRO5a4bW8f+ooS
-	 LwUu32wmhhgRJO8ouxMNgTJ0sHipbUUWY8clb9331XWyViIQ3gNASaA3R8oIVzAmz8g==
+	bh=EH2uH/9neN8sypOfDhwsK4ByoK5oVD0wbVoPoTPaSqI=;
+	b=n5zJuQkFu5EpGv/yMW8/n8ws82fC+Y9T6/EEae0fOCWVa5RB2GhHL7mMuXq7RNyvMLfa
+	 /uYL6KcNA3SqB+du6sjpXLxvvuHYR0mmZeCT3ugEqfsIf7JUrxEVRhzV7H/AXbBISql8t
+	 pMDQO/dB+O/Ve9biSKJDeYR68Vw8SSQEg0UFZ7MihDGtc8xYxRt5OMOsZ61y8t2Lyb7nH
+	 HJynDyurK6CjkbXLbAiLoWlo2vDiLtqgtgnYueOcBOfHUH9TueD1vRTUV4qBMonayyOCl
+	 jq4tac8ObGMJi8K7k8XPzBeJoMKYCEuCvPyHZWXkO3gNexLiBi7RySneCNkkLG+CxXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GHM73yuW;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DqmgDyBD;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D727F606A690
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D727F606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A8606A6A6
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E2A8606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=GHM73yuW
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DqmgDyBD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796141940;
-	bh=P+0paOFh81FXd1M1mtl8PJ4OcLwKai2+s0B7YEoDD48=;
+	s=smtpout1; t=1796141941;
+	bh=EH2uH/9neN8sypOfDhwsK4ByoK5oVD0wbVoPoTPaSqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GHM73yuWgVByVuS7j0IXOe37xt/sORsFVNL4rZyp80CQgcW57N4ZCmI9ppzpp2nFs
-	 TOFaQSchr/zibuR1dQAoiCnOYlMLP81SBxbmMAWJOp0ey46+4s1xDyGiz6YaAlgIZ1
-	 AITq2JJaB15boGvv4ADXK+tBJWbSFAfz6QcctFVAi4usUmZtH/vxFvw7IGRZwhTYHv
-	 siFbC1lnHc7rViKnAwlIjkb7oeKHg9mff0ApSPikRllJa6Mv7/ytxgAWLb2pG7VGHX
-	 6O5KRPo33oAJnr55Vhwi6YKzX6blJWaL/aPADIQ02BxOehARTRDP1Jd5FYv07PYIht
-	 H4oZQbUsCZfEQ==
+	b=DqmgDyBDrCE1Dhg+b2CY/WRbeSiuBDyHKOMu2wuFGoFsbSW5B3WP8odfx/EZNgtdN
+	 S6LiD6adqNgHUjMPzhk65B0UCZsqrRL/1KIgkPa0yOC/tz6updrgwqV0nGUtcHsSjG
+	 CT5W2jDgGSPV/k1bCcJ7LjeZnbSyYavTkr43JzbkfDncWJUjnHPdHh1+5jLOlXyNw2
+	 ySyIRC626MdakK/DARgHfny55fTNQBQYpbymMBA5+421xKm4ZjWIb6yZKHYdBuih40
+	 5K8yfIyncGqqlqeH7RozzKEU5AXaZqD1GUyc2SPZkD9/13tCykd1lnUE2b8ShXg9sj
+	 SGWp/+CNtS9sw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g83G1ZzYHp;
-	Tue, 01 Dec 2026 11:19:00 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g910kTzYX5;
+	Tue, 01 Dec 2026 11:19:01 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 05/43] selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
-Date: Tue,  1 Dec 2026 11:18:47 -0500
-Message-ID: <20261201161900.284450-2-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v12 31/43] sched/deadline: Restore the owner's period at a deboost out of the class
+Date: Tue,  1 Dec 2026 11:18:53 -0500
+Message-ID: <20261201161900.284450-8-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-237690@kernel.org>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <9da289721a288519b45703f0f23fe09cbf6d2dac.1795771147.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237690@kernel.org>
+In-Reply-To: <sashiko-outbox-237990@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <a802201284a7bff640a793ee06356eda187bf59e.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237990@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,17 +71,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can calling kill(pid, SIGKILL) before set_other(pid) leave the 600ms/s
-> bandwidth of task 'a' from check_p() allocated past the end of the test
-> case?
+> Can a task waking up while boosted be enqueued onto dl_rq with
+> dl_se->runtime == 0 and its exhausted own_deadline instead of being
+> replenished from its donor?
 
-Yes, but not for long. Task a sleeps until reap() kills it. The kill
-wakes it with a new period. It then runs only until set_other() or its
-exit. Its reservation is 600ms every second. So its 0-lag time comes at
-most 2/3 of that run time after it leaves. The next case admits its task
-much later, after several cpuset writes and rebuilds of the sched
-domains. The inactive timer has fired by then. v13 leaves the test as it
-is.
+Yes, for a task that left SCHED_DEADLINE and is boosted back in.
+rt_mutex_setprio() calls dl_boost_start() only for a task with a
+deadline policy. So this task is queued by its own deadline until it
+first runs. update_curr_dl_se() then refills it from the donor at once.
+The PI series, which will follow v13, will leave this as it is. Its
+cover will list it as a known limit. For a
+task with a deadline policy, the PI series will make dl_boost_start()
+hold such a boost: see my reply on patch 39.
 
 Thanks,
 
