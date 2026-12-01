@@ -1,90 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141957;
-	b=TGocrJu0qUPNboOY3tRncMYZjqDMVMAVTeHzEHmBWlu7h1uU3RZIpfDJVpwWatGheiy1
-	 oT8mp1YSzsT5NQEHPNhi2EvW0W2KModesgkKzeE3nVP6rHa3sy0aVj4pGE6zhRVTJwnsG
-	 oPySgrwURcxg6wK3z0KaAAJk02XofPzpJGU3X1N3uBptWje/AtKYt2oaGGbBVYBPZ2KA7
-	 xsQIeLcns0D4RZVoBjAVLxpdgirwP4x5ZusGeqeaEMEXFjAaeRXWNfdWqXCZKEjtE61xf
-	 0BvfCS3WbWQaQhHOKOd/CxoZoetXLqHl6AyZLBHRlnQuVOir4UUr8/Vxvivw6vsZ5EQ==
+	t=1796141948;
+	b=CjSVE30XuaEWDE4Vq4l0Wee5V5zHMIyzEHd+otqGohaCmF0M6vuRCzto6B1GopDjbjch
+	 LAGCh9MPrN6IBjAUgwI3HtpDTW/Ea8MmyTRvaItxw6Qip5h8Vfg/v4jx9tnA29bH9YeTi
+	 dTTGusVpZ5RQGjQWf+vsmo+oTxSMT2CKEWywtYVjZ5b6pDeEPGOMpOwQeOK9pibOXbPga
+	 WUhOCvRicYVKVDqsdKiocRdGDzLcrmC4ZJQSW6smgtaqBo85NtltzW7YAUSQEAGlE6scf
+	 NjlKEYscqRAMfygZm7g2rlWyxMRUBQCpKQHjdRR5edYuwzenbHPpVmJouIrJTaDznpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-	b=jZBfhfl4MkkTF7YV2/bHVqILB6e6Y+J44I7T/GZnHPO1bhg1vFo2sNGkT+P+T7glxjg+
-	 AHt4VpmUOIb/avXar5R/pQUbDVZhoB5zT7BUkcJOTuJsqbtIKP2sON6i7Wo9GY9bwatAT
-	 IIQNNOMY0BojKaOg5Dm3jD2H0Us1HtVtYq7+bOPbTca4jxKqeow8hXGWDQI6WXYyakpKb
-	 PKyz+Ydc6Gzkuy24gKu0Zqn//xnODsn36ZXrMcq9h/1RYMZY35VGdi9qTnDvim5YsFIyA
-	 YN2L0qnUQP10qPrb6PikbhpWGBp0cH6t8+OUqJm/isVP7QIEcIiGYC1HurbdjNH3Uqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141948;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=41wzRW7UgVbVs7yPIDa0l/s359pvD8wbKnbyg8Wi448=;
+	b=V0EeZ3Wpz8+NFc98wRmg/KBfbYdwMhj9rt+aFnao9mXu/+xBR1tZ7YQST2kq/uiLXyWc
+	 /KhJJ5BBZTqtX+ixOR6F3XFB4maQyB9YcS3CP3GbkOIpJaiE5KU+UI8RFiWLlVKnuAU1+
+	 jgFVorBz1T/QOprsiNKXRy32ThLx3QoWzdH7D/+cC9YQWhXy+1HhIfz22BY4K1LI6ZC6F
+	 dLFIYOX1Cqxlz4UlYzE+NjVgYfJVkpEM0QixgxdBc6FLM2Ndmft6cXjnQ2VRjpT8PQj3q
+	 woKjuWxBV7I+pPNlJ0oscMIn4qKiIMgQ4WVerBuBpvx3E+GrYBZus/+SR9EUjIxDr+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thegoodpenguin.co.uk;
-	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6aSuRe8;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=v2Z5Bx1Y;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD96E606E60F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD96E606E60F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB73606A6BD
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB73606A6BD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6aSuRe8
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so104076555e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141955; x=1796746755; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=M6aSuRe8qKuSMQku55M5s4ACw435p3zXs7ySkrxCUo5GICZhQx7mMopZNPfDfJW4Gs
-         OaWlN7n4gcIMAscG5SaeHvrOQa1X9lhOVR4v2iB2Fk7c7fW0AoR/dS3npc3N3AudMlm7
-         ytvSnrNNnNJ0TBol4j+/NTAv4deFxg3nPXlrfUKd4ckp8nnBlLxWZ92KQ9EQ3mub4owK
-         +ulFCLFPaQznzJKfHJ51k3bOP8hyrC6uEAFK5nVsmUK7nnANE+pLwE85U8UxEFF5aO3u
-         WL7ygBQEGNjCzimhgDG3CNkikg9tIZxFkeK/ztacrzSU5qaWJEplVwgynzXaz4ABjmWa
-         L0uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141955; x=1796746755;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C1mmrp0kJA4I8Sw5pPACutCr+d3j5YBF1VfmYfx7zgU=;
-        b=cq+mfP+yjynSmFjhX/nzQM4ABj9Qj9udIivAgGcH0SPZyRDYd0IcuBVto15qBzF5++
-         jggoL8ftx3dRZgS9h0AB2RqGRl/i4ScCnFD9VfpiogslN6CtBkWuyW7Bx5yDte+iJEKi
-         zkCrR7UU0TOIfYvX9TtnLTOJwWrj/yZ88adVerawyhSKWzYyAZ+Xy2lWDnpmybaQVilH
-         rZSaUiAM3Ii7QvjXcHXcXj4+ZWiG0zYUUNPmKBFktEuSA89j448XMi2liNzgd/EM2O6+
-         6/qCoDuxD1rTnBTGTQF+J4fngPurZ2wzba+l50O308IdFcYHJqJCFG+OUIcTE0wp0bM3
-         nCzw==
-X-Forwarded-Encrypted: i=1; AL+hErFevhuhJP6Tkb/bK4eTT/wkcqosKI8LhNVKlDDNGJsZYmG1ekkPNjpJ/iK2yXdi1rm3Sqv4Q3jOxISB6MA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Y8zEo/7qvwBsP//+F6ZJ1nsmo6Ssj6au/BF8TlsOpQjDx3ClM
-	SkYTVbwLh4zNXpHfVkgxagZxpAuB+he8pfyLSrRPk0cAPCRO0znMwOCmuVHIbFcc7fw=
-X-Gm-Gg: AZFdTZfeZevESdSw8Uvwidhy2wUqYil3WyCqS4svRQRGImxFTmBYFdav1AKcRDvaprm
-	8zMx/91x5ozWJGKJ/+0H3v5YizVt7RduIqDfFcdGoFabqnRey3ZiixI516Ur7tEu1jFZl+6nSIs
-	vBUeoXpM/Q0+YPfoUXmyM6p6R9qsqoBxlvnJRNSjP8Tr4Sp4Jghe7Fv+XURBuCjVE7k4bjuhNaG
-	1jlN0wmouHUfYn1a5rRAOVyzw2bG8mWHI/1URhNs1jdSq9ZjN/e0tzoYQ9JItVBshg+FQ0O6Lbn
-	x7ZQubzaKBcazuLubs1DroUOvUKI65WPd7IJPaiIsnhd0o9+Qu+uKVRXMr66QwCHzQ9oU/Co+p3
-	ndphRrDix+a9OA1OOquWyluZA1F8oOnDLN/WVgyse5lIj6yeZXFNsRBQyAQA3w4MQlNzs7oCKqC
-	6X3L2xZY7eCfDPaHP/cDGa3yjmFZ+ORWuVwql6Bawqdto8HiNwTUlE7a0BF5sIiAALA4opWIKxa
-	lHAY7SLmkfL7r6+LVZHi19Oh6zeca3A+oodLe+IM9YDwuDizCVyjFlk0dhg6ke86xg32c6ai3iG
-	XXaHlBansI+11VxYbd0Jc5bYrhfj9NOwefCI9I4gqivQjQ3Cerb9qCBlRmMDozqOyMKaO7udSZo
-	vttQt
-X-Received: by 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id 5b1f17b1804b1-4bb8881f47emr774300895e9.25.1796141955336;
-        Tue, 01 Dec 2026 08:19:15 -0800 (PST)
-Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:14 -0800 (PST)
-From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:51 +0000
-Subject: [PATCH v2 05/10] mtd: devices: Unify list terminator for
- *_device_id lists
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=v2Z5Bx1Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796141940;
+	bh=41wzRW7UgVbVs7yPIDa0l/s359pvD8wbKnbyg8Wi448=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=v2Z5Bx1YtcBHp11pFDLHJ/Zz6FP0ZJfrK89Pcnjl7pf3VXlTwWEjoeuRMvrAx5dTo
+	 XBtf5EeL2ibJwwkALWjPPKVPbdnS/32zOXZukkJPRk84BSijM0zw7NxhDGzoU0l7fM
+	 MjHGSMumZROQJHPcLgLA4wDl/wn3CC7bot7lFmmdPyWuexKH2cejaT2AlqLkzhQOdD
+	 huF2eUVFTlDxF1Cu1Lbuy70fSzTmtrMaSjwX0z+uRRt59EtRhKPEAAGociY03+sTq0
+	 6/It3a17HWkvPvaaiIRpuavC37E7RaGt9FrbHfP46SIkb+GvmlV0vA92T7A5FzVtdS
+	 k8aCqsUM5jzUA==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g86b3GzYy7;
+	Tue, 01 Dec 2026 11:19:00 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 26/43] sched/deadline: Keep a departing constrained task until its next period
+Date: Tue,  1 Dec 2026 11:18:51 -0500
+Message-ID: <20261201161900.284450-6-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-237957@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <54e41332aec6ddeb1d060c892cbac401c936df86.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237957@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,245 +69,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-5-e3323514e85b@thegoodpenguin.co.uk>
-References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Joern Engel <joern@lazybastard.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Brian Norris <computersforpeace@gmail.com>, 
- Kamal Dasu <kamal.dasu@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
- Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
- Harvey Hunt <harveyhuntnexus@gmail.com>, 
- Keguang Zhang <keguang.zhang@gmail.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Liang Yang <liang.yang@amlogic.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
- Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
- Shan-Chun Hung <schung@nuvoton.com>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
- Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, 
- Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=5748;
- i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=RQJSJWaElB7DoYReTwICkaq+mn9DbCR37JcPRW6NR1Q=;
- b=W6J8Le0HA56FdwP8qr15sCmqCj6/51GU2f0jYl27C3OUS55E/wXvxLVvev8kYxc8k9PqPiA1a
- 1r2SJc+TXFxAmOMNjWNyczWer2uQ+Gzlago6WTEf2R4vqGxnzNoQORl
-X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
- pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
-Unify the list terminator to have a single space between the brackets and
-no trailing comma. This change doesn't introduce any diffs between
-pre/post to the compiled binaries of the modified drivers and just aligns
-these to the common style with other *_device_id arrays.
+> Can a departing constrained task still release its bandwidth and lose its
+> deadline at the 0-lag time when task_non_contending() races with
+> inactive_task_timer()?
 
-Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
----
- drivers/mtd/devices/docg3.c         | 2 +-
- drivers/mtd/devices/mchp23k256.c    | 4 ++--
- drivers/mtd/devices/mchp48l640.c    | 4 ++--
- drivers/mtd/devices/mtd_dataflash.c | 8 ++++----
- drivers/mtd/devices/mtd_intel_dg.c  | 4 +---
- drivers/mtd/devices/phram.c         | 2 +-
- drivers/mtd/devices/powernv_flash.c | 2 +-
- drivers/mtd/devices/spear_smi.c     | 2 +-
- drivers/mtd/devices/st_spi_fsm.c    | 2 +-
- 9 files changed, 14 insertions(+), 16 deletions(-)
+Yes. In v13, the new flag dl_inactive_pending will tell whether
+inactive_task_timer() still has to act on the task.
+task_non_contending() sets it when it arms the timer. The handler clears
+it under the rq lock, before it returns HRTIMER_NORESTART. If the flag
+is set, task_non_contending() will leave a departing task to the
+handler. Otherwise, it will go on as if no timer were armed.
 
-diff --git a/drivers/mtd/devices/docg3.c b/drivers/mtd/devices/docg3.c
-index a8a77de1c6f0..1f0b1b0f4a83 100644
---- a/drivers/mtd/devices/docg3.c
-+++ b/drivers/mtd/devices/docg3.c
-@@ -2051,7 +2051,7 @@ static void docg3_release(struct platform_device *pdev)
- #ifdef CONFIG_OF
- static const struct of_device_id docg3_dt_ids[] = {
- 	{ .compatible = "m-systems,diskonchip-g3" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, docg3_dt_ids);
- #endif
-diff --git a/drivers/mtd/devices/mchp23k256.c b/drivers/mtd/devices/mchp23k256.c
-index 05a4ebe21e4b..31c0f414f449 100644
---- a/drivers/mtd/devices/mchp23k256.c
-+++ b/drivers/mtd/devices/mchp23k256.c
-@@ -225,7 +225,7 @@ static const struct of_device_id mchp23k256_of_table[] = {
- 		.compatible = "microchip,mchp23lcv1024",
- 		.data = &mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp23k256_of_table);
- 
-@@ -238,7 +238,7 @@ static const struct spi_device_id mchp23k256_spi_ids[] = {
- 		.name = "mchp23lcv1024",
- 		.driver_data = (kernel_ulong_t)&mchp23lcv1024_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp23k256_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mchp48l640.c b/drivers/mtd/devices/mchp48l640.c
-index c6e83775638d..60dfe0980557 100644
---- a/drivers/mtd/devices/mchp48l640.c
-+++ b/drivers/mtd/devices/mchp48l640.c
-@@ -372,7 +372,7 @@ static const struct of_device_id mchp48l640_of_table[] = {
- 		.compatible = "fujitsu,mb85rs128ty",
- 		.data = &mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, mchp48l640_of_table);
- 
-@@ -385,7 +385,7 @@ static const struct spi_device_id mchp48l640_spi_ids[] = {
- 		.name = "mb85rs128ty",
- 		.driver_data = (kernel_ulong_t)&mb85rs128ty_caps,
- 	},
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, mchp48l640_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_dataflash.c b/drivers/mtd/devices/mtd_dataflash.c
-index e766258d76f7..607c5cbd2a83 100644
---- a/drivers/mtd/devices/mtd_dataflash.c
-+++ b/drivers/mtd/devices/mtd_dataflash.c
-@@ -99,15 +99,15 @@ struct dataflash {
- static const struct of_device_id dataflash_dt_ids[] = {
- 	{ .compatible = "atmel,at45", },
- 	{ .compatible = "atmel,dataflash", },
--	{ /* sentinel */ }
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, dataflash_dt_ids);
- #endif
- 
- static const struct spi_device_id dataflash_spi_ids[] = {
--	{ .name = "at45", },
--	{ .name = "dataflash", },
--	{ /* sentinel */ }
-+	{ .name = "at45" },
-+	{ .name = "dataflash" },
-+	{ }
- };
- MODULE_DEVICE_TABLE(spi, dataflash_spi_ids);
- 
-diff --git a/drivers/mtd/devices/mtd_intel_dg.c b/drivers/mtd/devices/mtd_intel_dg.c
-index 55a945c1a67a..63685615a02d 100644
---- a/drivers/mtd/devices/mtd_intel_dg.c
-+++ b/drivers/mtd/devices/mtd_intel_dg.c
-@@ -863,9 +863,7 @@ static const struct auxiliary_device_id intel_dg_mtd_id_table[] = {
- 	{
- 		.name = "xe.nvm",
- 	},
--	{
--		/* sentinel */
--	}
-+	{ }
- };
- MODULE_DEVICE_TABLE(auxiliary, intel_dg_mtd_id_table);
- 
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd76b1..7c6b2852916c 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -371,7 +371,7 @@ MODULE_PARM_DESC(phram, "Memory region to map. \"phram=<name>,<start>,<length>[,
- #ifdef CONFIG_OF
- static const struct of_device_id phram_of_match[] = {
- 	{ .compatible = "phram" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, phram_of_match);
- #endif
-diff --git a/drivers/mtd/devices/powernv_flash.c b/drivers/mtd/devices/powernv_flash.c
-index 4bd7b41a03b7..596d592a8ede 100644
---- a/drivers/mtd/devices/powernv_flash.c
-+++ b/drivers/mtd/devices/powernv_flash.c
-@@ -278,7 +278,7 @@ static void powernv_flash_release(struct platform_device *pdev)
- 
- static const struct of_device_id powernv_flash_match[] = {
- 	{ .compatible = "ibm,opal-flash" },
--	{}
-+	{ }
- };
- 
- static struct platform_driver powernv_flash_driver = {
-diff --git a/drivers/mtd/devices/spear_smi.c b/drivers/mtd/devices/spear_smi.c
-index dc66ed852d80..947d82bebe4a 100644
---- a/drivers/mtd/devices/spear_smi.c
-+++ b/drivers/mtd/devices/spear_smi.c
-@@ -1079,7 +1079,7 @@ static SIMPLE_DEV_PM_OPS(spear_smi_pm_ops, spear_smi_suspend, spear_smi_resume);
- #ifdef CONFIG_OF
- static const struct of_device_id spear_smi_id_table[] = {
- 	{ .compatible = "st,spear600-smi" },
--	{}
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, spear_smi_id_table);
- #endif
-diff --git a/drivers/mtd/devices/st_spi_fsm.c b/drivers/mtd/devices/st_spi_fsm.c
-index 94872e03a04d..abdcef3c91b0 100644
---- a/drivers/mtd/devices/st_spi_fsm.c
-+++ b/drivers/mtd/devices/st_spi_fsm.c
-@@ -2124,7 +2124,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(stfsm_pm_ops, stfsmfsm_suspend, stfsmfsm_resume)
- 
- static const struct of_device_id stfsm_match[] = {
- 	{ .compatible = "st,spi-fsm", },
--	{},
-+	{ }
- };
- MODULE_DEVICE_TABLE(of, stfsm_match);
- 
+> Does canceling the restarted inactive_timer only in task_non_contending()
+> miss a task that returns to SCHED_DEADLINE while inactive_task_timer() is
+> returning HRTIMER_RESTART?
 
--- 
-2.53.0
+Yes. The timer then stays queued for the next period. This alone does no
+harm. When it fires, the handler finds dl_non_contending clear, and does
+nothing. Exit is the exception: see the next answer. In v12, the task
+can leave SCHED_DEADLINE again before the restarted timer fires. Then
+task_non_contending() releases its bandwidth at once. In v13, the
+restarting handler keeps dl_inactive_pending set, so
+task_non_contending() will leave the task to it.
 
+> Can that leftover restarted inactive_timer leak running_bw and this_bw on
+> the runqueue if it expires while the task is exiting in do_task_dead()?
+
+Yes. In v13, the handler will leave alone a deadline task whose
+dl_non_contending is clear, even a dying one. It will no longer clear
+the parameters of such a task. The last dequeue of the task then finds
+them, and removes its bandwidth.
+
+Thanks,
+
+Mathieu
