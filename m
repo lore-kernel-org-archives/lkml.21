@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165806;
-	b=iuZAcrQ4/4LW6axhIg1LkxSkYvkCD3H4fW8GQv2LbjH0Jo9okiJPFsjxk/HZNy39XfmK
-	 qwDuiCBe7rX1eyLDRPUsNnegrPfobM1WFjW5CBzSCopzuPjWDeN9tH7FqlSyWKUB7UVdb
-	 I1OX6JvAvUvYMg7Z29Ax/yMajUDaLp3gPOmFBXTpm8j/yZpdrjvrjkh4Kml9rtSKl044h
-	 d4AwyHXnnLHCRNjKyo4RJvy79TgfPQF1Rmqi3ONkB7StdfD+zcm0ZWzvQlPb/9FFY+TWl
-	 1yUUaMENdgY9mc2IKnZu7sgyGqFBUE/Oax0Wf8X0PlU3ey6T/eM1ZggCeF7KNGnieiA==
+	t=1796165853;
+	b=3wOzQg40E/FuUcJcQ7TGl7ENxuwIYnA0Z0GgxL5N/o558BR6QyLKKrUl2xgMa/ctw43q
+	 58yMpsxIbrmnOJCWRnCEnNRtD3CamxTXYtXhlaSWleftyM2INJWvuPBP69SRQb1K3BeMb
+	 31tLKGwoBU5CvCVy6D6aqrd4k7rDSPsNw251nW4rpOWJmxInLTgpwft3L4Eglby1J+iTg
+	 k75rKnDvNqJDfzk4vSFk6L66p2i/cVJn2wmKA1EGUOoHR07M47fU7P1VOg0mq6RZFx/JE
+	 xCaJk7ApZyEfoQPVUWTTV2+2phD6TnYCpbtGpuEh6GmfHjJ8JmgRqy91HEVC96WQA6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165853;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
-	b=F8Rlameu5O+09Puz3i3Mhpex+Ozu2/FT5aa+kx2BulZKdXLZuseqqBQGnOJVfdlxUy7y
-	 CQtQfl8GcybBlr7+eqifu6kIhGDnfxHlQcsyg29dP8rQvZgbb936p3HE3bncNQ8HQJg6W
-	 OYk3rzsFV9OrfzlUtTElbO0z+X9/0NYhgyJI3tdS8eBfQXailHAoMjfPxW4ZEVaAXPpaZ
-	 6A6JECTgB8fJn8SVnLCn6N9fDDcD4FDNhq9GLnTqmRBQwpCCeLFw1+cVK1hRl5ATpP3Tj
-	 1cfPTyIeCqhWJF7U5GrVcFIC+jtPMfPjZHaFq9hsOvqtavfy/gUYbVgZB3Fep4PcXGw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=renevH9HUvlR+sYdaAqKFAaZOlHpCzbmy1JnvcM/s3I=;
+	b=NZ7GBt6M+ACOY1hWHa+zYMzZSHJCwdE3NNwqJX/5cEqZuj2fHuoAWoKru7MtaH7kxoKx
+	 tYvxQ5V3KdE2wjl5U44/iFA45m5zty2K4JHVbjLUjmEZ9oRLXwcy80z3YTXdcw/xLvCHn
+	 uVAPtNqGC0TnRrRA8s+uz3JD8w4gTb1E8Nc5U3gUPSf3ADb3EUcuvA5iNYa4VAD/5FmP7
+	 iszdh03wPjY9gD1JdMmTOwEOsYZT5vehaANqpYAqQKtbZ+giNv95ZAux4+agNk2mfgvrQ
+	 ZKitGN2ieqiD4sF+5nAJnaq2M0UFarHTTDczkxdTD6Vwm99hFqckdMBIm2jJATm2q5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZbhZeYMl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ei/1HsQW";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZxsX+op9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YfMAPA2P;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDADE606A331
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:56:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDADE606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E54D606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:57:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E54D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZbhZeYMl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ei/1HsQW
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JcoA62196244
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 22:56:44 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZxsX+op9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YfMAPA2P
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1J0quO2001224
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 22:57:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=; b=ZbhZeYMlr6WaWl0N
-	4574YbUo1+RwpEOhuZmEdtfYchP5qnZoJljP5DeLMWczbEqZcMBlH21MN0x96cuP
-	eyLYmP708Ktwr/6Q7UevAPPKaEye3v2QcUfSG6Nhc0S20UEGZGhpnKq3q/1Kig3k
-	lsmaZrVICWGWyhhwrLl1roo/1uRHvPTegrQMFkJFlNPriUBK6g0NRh/2qUDp2qJE
-	DCD//dftXAGE+YW1BIEsDy88v98tSX1DhqqkqInS7HnAg/+dfnfFauBkpFgjt5Lu
-	7JFtKL+/Dc5gE/n7GNS7fsyZUP6JMgHk1ya8+l6k4PjL+kWQNsSdBfEcIIYW6mpR
-	UL6hzQ==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k18kpv-1
+	renevH9HUvlR+sYdaAqKFAaZOlHpCzbmy1JnvcM/s3I=; b=ZxsX+op9D5x6WCjE
+	b02DrjiY8zLar4x24ypuzYRSTC/3i/jiL6jwMHM076UMZzCdX2Iha87InwamZANS
+	ZdqjsodyFNCMXznDe7dsK0g497V1kbeyKkYtv+DZVBZd7m/N9xdD09LcdK4esKCV
+	9lFLYP0upSS1ee2/FO/+2dbCqZZaKXd6Cevv18Yse7bKkEODMG08Oy9yYYI9WZRQ
+	I+AFLk8BjuRJQuFDi/cqxBdSqEsfy7DC2IHct1hG/+fiAzGqF3zqN+8dVwC1O2qZ
+	D2mkm0k4YeFcU+JzW9KyY4wRtSNatTUtBr4IHJRj+OEQ3RQXOS1/kU9yuBfh62zy
+	fM8Vhw==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj0xhx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:56:44 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b597143a81so2862999c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:56:44 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:57:32 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386b8624cf7so367864eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796165804; x=1796770604; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
-        b=ei/1HsQW4UBuPbzOnQNTczEf+BEuAi9aSD2vKBDpc4+9NmD+Qy2+5e6mFOqUHuYUG5
-         lPndz4/FrQeo9x8LUOTNBcIxSHLtXRyRHNcx6/cQdQ3jdFMmC8GxJ+75rTiQHYVT3ind
-         dBOPf8/8n28pWdFNp16mvF5foR15RpDSYMdVDBSeCqTXEBcKV0Gqsz/r5Jc2RKmaNuZg
-         ahYg7CQWZGCNVvGLMdjBJQsUgVc3lDdpoqoqovjJClJocidFDf6CIKijUXBtPUqV6W5f
-         +edkM2AoCcubjP0bG8jddzcXaUDxACTZ0OXQaI3+TmXT0MjC6/x2cyD2NEZ2YjBtD/Rt
-         aVuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796165804; x=1796770604;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796165852; x=1796770652; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ef1a2uo7quvteKhQFq77xLvOQcA3Ple8pV/zycYwKXk=;
-        b=NjX9I+7q7Fi9Lse2pluYM6f117/0A5PoHSQsBRa/LfAMGVXGvxT5T/d8v9rqYGY6US
-         cjaNpTTMzl+gwdrDdoDSzqHCzwroeOOktcXqL4i05aLQRaMGPfuDpuMPlrz9MHtVWch/
-         2zPs/T7V1fw1e8DbFoob5XJjZhXECvZgdv0L/nESxnLDq+c/xk6k85QBCSpimEoD8g0U
-         aLK4/NU2yWvughmVeVY+oD/Wuh2Oa5oGJqHZfNVQTEmwZ5bzxN0gKHeDMSpn5Rr1sTCo
-         Jv+3Dnd0RkEq2Gtb7FFIxDuR3yk9iOn7f5zOaLbO2a01c/1gzu2mVSSKc5iB0mhwA+mo
-         jMQw==
-X-Forwarded-Encrypted: i=1; AL+hErHok/aSsZkEG/drkXQqZ0g8DbrJ2Wgt2jZBye8Ul8sCIaTTiTKuGT7uONw9sQjFHo1KFDw/xPe2nrVQCZo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93s2N99Rzgfkh8YHX7AbURtJzD6aJGENdaGexvNpkviIREoBmi
-	ZICiqo4TcYQ4N2qdhd77+PcqCaawU8APGiebws5IUTnq/wXND6GhVXvuanPYvYrkyBevHjUx6O9
-	bl78RELNjjB3366KDwDgTj8Zp7RYsmCUJuCFiEkKY+T9JKaFrUU2WDdR0Kex7fD9vbAw=
-X-Gm-Gg: AZFdTZeEckyGvKy+xB7iX2wt7aeyO5welTHLqfHmmY/x660I3X75RnrIKZg1NcGtFbr
-	prerGraB3CeViCnonvFxNciusmQ0xkKJO0lFTMMPeby0GHINbPiQdnb3se/4TfxkXdxw1NQG7eg
-	yhXfMAv9MTyEzi7Q1+cR7+55lpL/kRynKldBSw65AtaCh78kBSr3s3/d86lJv1p+bffszVD9eDE
-	NIODtsrLD4q6OI+9DiuR1wKV3SbnioooXNEbccalTvIoZJm/bWKtAbhTw2Ucj/b/itEhSC8vQ9r
-	BkVS//ZZTl+AwqR9dOm28uzE69ww1LliSKuQ14xBuwqasTiITY3udm8bbNS+mtjxD0ezd/uRlNS
-	6TzoxwkRfV0TL90KFADYKt8DAlEDXqfcf4+MZQ43HmnCM9EvewBT/YlG/37ONXs2yAyWUedFIoM
-	Qjy/kJ+LH4s+EZ8Jept209kwubZA==
-X-Received: by 2002:a05:7022:f516:b0:1b5:4aba:b087 with SMTP id a92af1059eb24-1b5567c0c01mr32391487c88.3.1796165803516;
-        Tue, 01 Dec 2026 14:56:43 -0800 (PST)
-X-Received: by 2002:a05:7022:f516:b0:1b5:4aba:b087 with SMTP id a92af1059eb24-1b5567c0c01mr32391466c88.3.1796165802963;
-        Tue, 01 Dec 2026 14:56:42 -0800 (PST)
-Received: from hu-wcheng-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm85585069c88.3.2026.12.01.14.56.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:56:42 -0800 (PST)
-From: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 14:56:38 -0800
-Subject: [PATCH v8 3/4] ALSA: usb-audio: qcom: tag sideband endpoints
- before ring allocation
+        bh=renevH9HUvlR+sYdaAqKFAaZOlHpCzbmy1JnvcM/s3I=;
+        b=YfMAPA2Pn9TMjbHtUR87Ulwd27XsVMcjGx0p7E3RmYtF+PEmhOXFaWjab2z859ni6M
+         nFLhqfE8KXWT+a2zSr68pxIC1J/bsAM15JQ4Kdvw9mGhMzYxLfeYNagJWoTJ5O1msy6L
+         N8j9P1Z32Ewe6VIlGa1OF+HBDwKWc7RM9mm+W7zes86W0QRS2AMSWj6UIqmPvzylbzu3
+         uQEeTQCKJJ7PehKsC3O2aI3YsejhLa/GlIwHkwe+NLULnVhh1QaMpqa+8BVwU84HtMVz
+         j2hu69hwRR7OlPifftqpMYXgSunD3MTXVjtIKrncKAfLdKjCDzNJZ65OdLJI5IZ5X3O+
+         5jDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796165852; x=1796770652;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=renevH9HUvlR+sYdaAqKFAaZOlHpCzbmy1JnvcM/s3I=;
+        b=jQcn+dYPHDaF4SL6inhLD25lt+BKYn7FbS3uQ6IpxA5zlf9Sc1xsX4WZhQeUUiA3ty
+         UBCSb77BqTRnvEnUnXwwxBUJo5tdkLYQrMTi7rF102F8bYXG1p6pITtiIJdVnmcExCsN
+         V1Ri4kPwoeNhtn1BxvTKSN0r+oI/PFzk3aS9tzwXPVcPdl3RnrxTM9k9iuD3STs/169f
+         qmsVHdYYO0fmqiah0ddQQ41rvvutncPBL6MVEI9pXHmFWmt32CLplK54Ha0k0+Zq/vDk
+         SyxNrNofLwF0lhNnTMXD76z+mDvknG9NKp9IU5l3aVBDEBoqSEEw+P5bDxqE6UDg9aVS
+         YslA==
+X-Forwarded-Encrypted: i=1; AL+hErG3QMuL9TX6meF+PmxNY70mN1K+kiZeaKPqxcR99jNkgJYsOQ5PRJ/zpWpGqq4sg3mudyYmkHz3TnI++H8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Obms2SFc7m+IdkXwSIwTvCZHCO5i6OJRKAa+8LSKx23W2jX+s
+	wp4edUf+9EYBLeHAyqAigcUdImpoS4imPS6ByA/q4KJXOks/wifzvlnUEiNFAmfpi8K/n/mWktN
+	Uh8ChHy/9Dl0y4KmcLYvmlKxsluFS9lOCUpgXBtK1pEiUFKgukBauoLcWz3A9uFlmhCs=
+X-Gm-Gg: AZFdTZcjpuNJUUbA0a/11kQEOSi/s4kP4UnUqCnfjIiIPzL2s/hmoKQzhZRrPyXw6Qr
+	LDNtXeTnlHp1+ZP7Iz8G3EpVXaqFyMQWNqewObf3opw+EYLpmyjMFC85Ue3Mug2h/KileB/mKO4
+	Sr1P0tLYyUvyhpgphuPMXjFZJG0es1lCkLKfOzWCjaibPeDPhmB+diInVnmU3dx5i07yI9P+NBn
+	E2SdHDS8pwlXWyAQUsemF/cIWqhTFdIprs6K+yGDGQfrjyyPu7nTuZwJXWy3pR3oKTmMPZ0bj+F
+	JFv+BzVoyqHqRM4qXsCOfheW7bvBAKKGad18MVBelaj2Eez46YrzOMIWXe75cr4JmsrRJLmBLBE
+	P8zS6u7LJsbahAK1a/86sO/v6jbe4d0mqMhItdsILLROmsCIPo0r9tZf+NixvMmnJlzt7+wOLhC
+	L+fYJyzFuWPmtoQnEhBNk=
+X-Received: by 2002:a05:7301:18aa:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-386a0ccbd2fmr32654358eec.4.1796165851918;
+        Tue, 01 Dec 2026 14:57:31 -0800 (PST)
+X-Received: by 2002:a05:7301:18aa:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-386a0ccbd2fmr32654331eec.4.1796165851354;
+        Tue, 01 Dec 2026 14:57:31 -0800 (PST)
+Received: from [10.73.198.203] (pat_11.qualcomm.com. [192.35.156.11])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm74346295eec.0.2026.12.01.14.57.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 14:57:31 -0800 (PST)
+Message-ID: <05c4ea5f-a67a-4d0a-a469-dcf4816c4dc4@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 14:57:30 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,345 +116,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-16k_offload_v1_b4-v8-3-aad08c457d7e@oss.qualcomm.com>
-References: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
-In-Reply-To: <20261201-16k_offload_v1_b4-v8-0-aad08c457d7e@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 0/4] Add larger page size support for USB audio offload
+ path
 To: Mathias Nyman <mathias.nyman@intel.com>,
         Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
         Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
         Michal Pecio <michal.pecio@gmail.com>
 Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-sound@vger.kernel.org,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Proofpoint-GUID: ZLleJlQ2VbFKX-AYt87f0NEoqTrReks-
-X-Proofpoint-ORIG-GUID: ZLleJlQ2VbFKX-AYt87f0NEoqTrReks-
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0f50ac cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+        Mathias Nyman <mathias.nyman@linux.intel.com>
+References: <20261201-16k_offload_v1_b4-v7-0-ad9ddad2530d@oss.qualcomm.com>
+Content-Language: en-US
+From: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+In-Reply-To: <20261201-16k_offload_v1_b4-v7-0-ad9ddad2530d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0f50dc cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZdW6uxA9NKXbfdqeeS2OGA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=qIinn66zJS-xtNAvlrIA:9 a=QEXdDO2ut3YA:10
- a=Fk4IpSoW4aLDllm1B1p-:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX7P/EDUD4yc6G
- 5NMz7C6vbUhbGJ14MAtkQkSCCRjlf7zCoYGUXfCxdC+8ClHml+/dC54wO3onDG95m9KOaAFnigf
- ztjZjdBtPYYFiXBSQ+Mri9iKjgvP5GnbcWlW+6PpBW1a27v1oebQCWPYcJm58LnwqlDx4m7ZSL2
- pJtY56YrspTOd7aW7Y1rsZNDLkAttqF2NMpZOOPoZLCWXBe2nlenx6ydolgSflH2LgSKIS+HRQ2
- XDMr7PWzieIUBcHweNa/TK/EHR8axtg0rBOr0IA3IEAs204J9rHMNUi5PS2euTUrAbJZa1cDeMh
- Wv0Rl9J3hY0lhR5EP7Y4/3JIfPtd3shYx0Uqhzg7emA1OoL6YhCqdbDT6WOFFr4a6cPLq0UbAr+
- 1tJKH0uv9qrm6ax6KqOE6AvWym2MnlfSGor5bQk2x1qWm6HlKeAYJdz6hgV65serOkixbDqKJZw
- JL3Rb+d/PX4DbBhxUrA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX+JmdG986fPzO
- oEALA47jUNEolypZSGfiYGBXltYbhCOHP6pyezqA3zG6lllbSwQv8zREfW23ZmYsRcHaBuNRfU1
- HxhWDgysY8F9rWB7hcFDO1bR7G/67WU=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=mCSKKvACUr6GVw8vpA8A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: 5tA9HI4VuOFYk0bbpPmF6FVqoyBrI1wf
+X-Proofpoint-ORIG-GUID: 5tA9HI4VuOFYk0bbpPmF6FVqoyBrI1wf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfX9nL0E6hGQEFY
+ fbMAhwlx4lMNAwbd9xlwZgVklLpllr0Oz21WE790JXg7J/nVprMMYN75rKT2mtrm5DEBGEMfm6N
+ RL5SuxnUDj/bQoC9M69RF7+WZz9fuYM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5MSBTYWx0ZWRfXyCnQijPbvAjZ
+ cArngYf4iDkcF2rKNiIdTEgaASjwsMit1VFa4gC0o//Cl+jgbpad1DCgGZQdz9olT/LpDZ61eku
+ dKhTLIUgpnQIjJcbEothWRLAZgkpL326WQZ5wDg7o4TgOQcrhmYMx9oFdllVDgRWyF4aO4nufvQ
+ Rvu+YrZUj/ZFt43XAiliPk7fGy1Y6MmwlDFcUwjIw0hq9c/fW+PbAjJZW0FccxxME+5imDUEzTS
+ aGxQEg5FRAmB9go3hG6IfIvj0BZAqonS57Am9wO6Dy8WuvjOJAviB7eQ6RrkOxGnX47L0C+LqR4
+ lnf+SQ6tQY9iMXdUpV9nG1gGSxrtVDvtefFyx0sQk7WeytNjQ6NkjzshiP6biNauV+wx2YrNiPV
+ ZhbWdtQWBS4pVHqGHib44ZbxzKFvuQE814zQTtCHRoW/TLneuC6FjHhrp1S7Ui9XadQtYT1Zkys
+ JSFtd0qZcsqQFCYVuNg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010091
 
-On kernels with a PAGE_SIZE larger than TRB_SEGMENT_SIZE,
-xhci_endpoint_init() allocates the ring segments of endpoints that have
-already been tagged via xhci_sideband_add_endpoint() with
-dma_alloc_coherent() instead of from the shared xhci->segment_pool, so
-the buffer reported to the ADSP over QMI is guaranteed to come from a
-page of its own.
 
-xhci_sideband_add_endpoint() must therefore run before the endpoint's
-transfer ring is first allocated (i.e. before snd_usb_endpoint_prepare()
-triggers xhci_endpoint_init()) for that allocation to apply. Move the
-xhci_sideband_add_endpoint() calls out of uaudio_endpoint_setup() and
-into enable_audio_stream(), before snd_usb_endpoint_prepare() is called
-for the data and sync endpoints, and unwind them on the new error paths.
 
-Now that its only caller tags the endpoint before the ring exists, have
-xhci_sideband_add_endpoint() return -EBUSY if the endpoint already has a
-transfer ring, so a sideband client that adds the endpoint too late gets
-an error instead of a ring that silently came from the shared pool.
+On 12/1/2026 2:08 PM, Wesley Cheng wrote:
+> On some environments, 16kB pages can be enabled from the Linux subsystem,
+> which manages the IOMMU mappings for the audio DSP within the system.  In
+> the current design, the following assumptions break when 16k pages are
+> utilized:
+>    1. xHCI ring size is equal to PAGE_SIZE
+>    2. Ring addresses start at the beginning of a page
+> 
+> When the USB offload driver maps the rings (w/ the audio DSP SID), it is
+> set with a 16k granular, which is a problem, as several xHCI rings could
+> exist on the same page.  This is because the rings are currently allocated
+> from the segment_pool.  Hence, potentially mapping non USB audio related
+> rings into the region accessible by the audio DSP.
+> 
+> To mitigate this, sideband rings are no longer allocated from the
+> segment_pool.  When PAGE_SIZE is larger than TRB_SEGMENT_SIZE, xHCI
+> allocates the segments of sideband-tagged endpoint rings, and of the
+> sideband secondary event ring, using dma_alloc_coherent(), which gives
+> each segment a page of its own.  Before the USB audio offload path is
+> enabled, the USB audio data streams/endpoint are not active.  Only when
+> the class driver issues a usb_set_interface() call (done from
+> snd_usb_endpoint_prepare()), will the xHCI allocate the transfer ring
+> resources.  The offload client driver therefore tags the endpoints with
+> xhci_sideband_add_endpoint() before that point.  The new ring allocation
+> flow for sideband/offload clients will be as follows:
+> 
+> handle_uaudio_stream_req()
+>    ▼
+> enable_audio_stream(subs, ..., pcm_card_num)
+>    ├─ data_ep = uaudio_find_host_endpoint(subs, subs->data_endpoint)
+>    ├─ xhci_sideband_add_endpoint(sb, data_ep) ← ep->sideband = sb; ep->no_pool_alloc = PAGE_SIZE > TRB_SEGMENT_SIZE
+>    ├─ snd_usb_endpoint_prepare(chip, sync_endpoint) ─┐
+>    ├─ snd_usb_endpoint_prepare(chip, data_endpoint)  ├─→ xhci_add_endpoint()
+>    │                                                 ▼
+>    │            xhci_endpoint_init(xhci, virt_dev, ep, ...)
+>    │            new_ring = __xhci_ring_alloc(..., ep->no_pool_alloc, ...)
+>    │            ▼
+>    │            xhci_alloc_segments_for_ring(xhci, ring, flags)
+>    │            ▼
+>    │            xhci_segment_alloc(xhci, max_packet, num, ring->no_pool_alloc, flags)
+>    │            seg->trbs = dma_alloc_coherent(dev, TRB_SEGMENT_SIZE, &dma, flags)
+>    ▼
+> xhci_sideband_get_endpoint_buffer(sb, data_ep) → xhci_ring_to_sgtable()
+> 
+> Similar logic is added for the secondary interrupter path as well.  The USB
+> offload class driver calls xhci_sideband_create_interrupter(), which will
+> be responsible for allocating the secondary event ring.
+> 
+> xHCI core remains responsible for freeing these rings, once the endpoint
+> has been dropped or the slot disabled.  This also covers disconnecting the
+> USB audio device while audio offload is active: usb_set_interface()
+> returns early as the interface is unregistering, and the rings are freed
+> later, when USB core drops the device's endpoints.  As xhci_free_dev()
+> frees the virt device with interrupts disabled, where dma_free_coherent()
+> can't be called, those rings are freed after xhci->lock is released.
+> 
+> This was confirmed to work on the SM8350 MTP platform, with the
+> CONFIG_ARM64_16K_PAGES config enabled, alongside tinyaudio binaries:
+> 
+> tinymix -D 0 set 513 1  (Enables USB_RX multimedia#1 path)
+> tinyplay -D 0 -d 0....  (Routes PCM data to ASoC platform sound card)
+> 
+> Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+> ---
+> Changes in v7:
 
-At that point in the setup sequence dev->ep_in[]/ep_out[] are not yet
-populated, since the endpoint's altsetting has not been activated, so
-usb_pipe_endpoint() cannot be used to find the usb_host_endpoint. Add
-uaudio_find_host_endpoint(), which resolves it directly from the
-interface's altsetting descriptor table instead.
+Sorry please ignore this version.  I had some artifacts in my workspace 
+that carried over.  I apologize...  resent v8.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
----
- drivers/usb/host/xhci-sideband.c  |   4 +-
- sound/usb/qcom/qc_audio_offload.c | 158 ++++++++++++++++++++++++++++----------
- 2 files changed, 119 insertions(+), 43 deletions(-)
+Thanks
+Wesley Cheng
 
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index d28ff1741166..30c058a5988f 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -225,6 +225,8 @@ EXPORT_SYMBOL_GPL(xhci_sideband_notify_ep_ring_free);
-  * After an endpoint is added the sideband client can get the endpoint transfer
-  * ring buffer by calling xhci_sideband_endpoint_buffer()
-  *
-+ * The endpoint must be added before its transfer ring is allocated.
-+ *
-  * Return: 0 on success, negative error otherwise.
-  */
- int
-@@ -255,7 +257,7 @@ xhci_sideband_add_endpoint(struct xhci_sideband *sb,
- 	 * and let this function add the endpoint and allocate the ring buffer
- 	 * with the smallest common DMA mask
- 	 */
--	if (sb->eps[ep_index] || ep->sideband)
-+	if (sb->eps[ep_index] || ep->sideband || ep->ring || ep->new_ring)
- 		return -EBUSY;
- 
- 	/*
-diff --git a/sound/usb/qcom/qc_audio_offload.c b/sound/usb/qcom/qc_audio_offload.c
-index b7e17b14feb3..7e8bafd124b0 100644
---- a/sound/usb/qcom/qc_audio_offload.c
-+++ b/sound/usb/qcom/qc_audio_offload.c
-@@ -941,6 +941,40 @@ static void uaudio_dev_release(struct kref *kref)
- 	wake_up(&dev->disconnect_wq);
- }
- 
-+/**
-+ * uaudio_find_host_endpoint() - look up usb_host_endpoint for a snd_usb_endpoint
-+ * @subs: usb substream owning the target snd_usb_endpoint
-+ * @endpoint: sync or data snd_usb_endpoint to resolve
-+ *
-+ * usb_pipe_endpoint() resolves via dev->ep_in[]/ep_out[], which are only
-+ * populated after usb_set_interface() activates the endpoint's altsetting.
-+ * Look the endpoint up directly in that altsetting before preparation instead.
-+ *
-+ * Return: matching usb_host_endpoint, or NULL if not found.
-+ */
-+static struct usb_host_endpoint *
-+uaudio_find_host_endpoint(struct snd_usb_substream *subs,
-+			  struct snd_usb_endpoint *endpoint)
-+{
-+	struct usb_host_interface *alt;
-+	struct usb_interface *iface;
-+	int i;
-+
-+	iface = usb_ifnum_to_if(subs->dev, endpoint->iface);
-+	if (!iface)
-+		return NULL;
-+
-+	alt = usb_altnum_to_altsetting(iface, endpoint->altsetting);
-+	if (!alt)
-+		return NULL;
-+
-+	for (i = 0; i < alt->desc.bNumEndpoints; i++)
-+		if (alt->endpoint[i].desc.bEndpointAddress == endpoint->ep_num)
-+			return &alt->endpoint[i];
-+
-+	return NULL;
-+}
-+
- /**
-  * enable_audio_stream() - enable usb snd endpoints
-  * @subs: usb substream
-@@ -948,6 +982,7 @@ static void uaudio_dev_release(struct kref *kref)
-  * @channels: number of channels
-  * @cur_rate: sample rate
-  * @datainterval: interval
-+ * @card_num: uadev index
-  *
-  * Opens all USB SND endpoints used for the data interface.  This will increment
-  * the USB SND endpoint's opened count.  Requests to keep the interface resumed
-@@ -958,8 +993,9 @@ static void uaudio_dev_release(struct kref *kref)
- static int enable_audio_stream(struct snd_usb_substream *subs,
- 			       snd_pcm_format_t pcm_format,
- 			       unsigned int channels, unsigned int cur_rate,
--			       int datainterval)
-+			       int datainterval, unsigned int card_num)
- {
-+	struct usb_host_endpoint *data_ep = NULL, *sync_ep = NULL;
- 	struct snd_pcm_hw_params params;
- 	struct snd_usb_audio *chip;
- 	struct snd_interval *i;
-@@ -987,42 +1023,75 @@ static int enable_audio_stream(struct snd_usb_substream *subs,
- 	snd_usb_autoresume(chip);
- 
- 	ret = snd_usb_hw_params(subs, &params);
--	if (ret < 0)
--		goto put_suspend;
-+	if (ret < 0) {
-+		snd_usb_autosuspend(chip);
-+		return ret;
-+	}
-+
-+	CLASS(snd_usb_lock, pm)(chip);
-+	if (pm.err < 0) {
-+		ret = pm.err;
-+		goto detach_ep;
-+	}
-+
-+	data_ep = uaudio_find_host_endpoint(subs, subs->data_endpoint);
-+	if (!data_ep) {
-+		dev_err(&subs->dev->dev, "data ep # %d not found\n",
-+			subs->data_endpoint->ep_num);
-+		ret = -ENODEV;
-+		goto detach_ep;
-+	}
-+
-+	ret = xhci_sideband_add_endpoint(uadev[card_num].sb, data_ep);
-+	if (ret < 0) {
-+		dev_err(&subs->dev->dev,
-+			"failed to add data ep to sideband: %d\n", ret);
-+		goto detach_ep;
-+	}
- 
--	if (!atomic_read(&chip->shutdown)) {
--		CLASS(snd_usb_lock, pm)(chip);
--		if (pm.err < 0) {
--			ret = pm.err;
--			goto detach_ep;
-+	if (subs->sync_endpoint) {
-+		sync_ep = uaudio_find_host_endpoint(subs, subs->sync_endpoint);
-+		if (!sync_ep) {
-+			dev_err(&subs->dev->dev, "sync ep # %d not found\n",
-+				subs->sync_endpoint->ep_num);
-+			ret = -ENODEV;
-+			goto remove_data_ep;
- 		}
- 
--		if (subs->sync_endpoint) {
--			ret = snd_usb_endpoint_prepare(chip, subs->sync_endpoint);
--			if (ret < 0)
--				goto detach_ep;
-+		ret = xhci_sideband_add_endpoint(uadev[card_num].sb, sync_ep);
-+		if (ret < 0) {
-+			dev_err(&subs->dev->dev,
-+				"failed to add sync ep to sideband: %d\n", ret);
-+			goto remove_data_ep;
- 		}
- 
--		ret = snd_usb_endpoint_prepare(chip, subs->data_endpoint);
-+		ret = snd_usb_endpoint_prepare(chip, subs->sync_endpoint);
- 		if (ret < 0)
--			goto detach_ep;
--
--		dev_dbg(uaudio_qdev->data->dev,
--			"selected %s iface:%d altsetting:%d datainterval:%dus\n",
--			subs->direction ? "capture" : "playback",
--			subs->cur_audiofmt->iface, subs->cur_audiofmt->altsetting,
--			(1 << subs->cur_audiofmt->datainterval) *
--			(subs->dev->speed >= USB_SPEED_HIGH ?
--			BUS_INTERVAL_HIGHSPEED_AND_ABOVE :
--			BUS_INTERVAL_FULL_SPEED));
-+			goto remove_sync_ep;
- 	}
- 
-+	ret = snd_usb_endpoint_prepare(chip, subs->data_endpoint);
-+	if (ret < 0)
-+		goto remove_sync_ep;
-+
-+	dev_dbg(uaudio_qdev->data->dev,
-+		"selected %s iface:%d altsetting:%d datainterval:%dus\n",
-+		subs->direction ? "capture" : "playback",
-+		subs->cur_audiofmt->iface, subs->cur_audiofmt->altsetting,
-+		(1 << subs->cur_audiofmt->datainterval) *
-+		(subs->dev->speed >= USB_SPEED_HIGH ?
-+		BUS_INTERVAL_HIGHSPEED_AND_ABOVE :
-+		BUS_INTERVAL_FULL_SPEED));
-+
- 	return 0;
- 
-+remove_sync_ep:
-+	if (sync_ep)
-+		xhci_sideband_remove_endpoint(uadev[card_num].sb, sync_ep);
-+remove_data_ep:
-+	xhci_sideband_remove_endpoint(uadev[card_num].sb, data_ep);
- detach_ep:
- 	snd_usb_hw_free(subs);
--
--put_suspend:
- 	snd_usb_autosuspend(chip);
- 
- 	return ret;
-@@ -1140,20 +1209,12 @@ uaudio_endpoint_setup(struct snd_usb_substream *subs,
- 
- 	memcpy(ep_desc, &ep->desc, sizeof(ep->desc));
- 
--	ret = xhci_sideband_add_endpoint(uadev[card_num].sb, ep);
--	if (ret < 0) {
--		dev_err(&subs->dev->dev,
--			"failed to add data ep to sec intr: %d\n", ret);
--		ret = -ENODEV;
--		goto exit;
--	}
--
- 	sgt = xhci_sideband_get_endpoint_buffer(uadev[card_num].sb, ep);
- 	if (!sgt) {
- 		dev_err(&subs->dev->dev,
- 			"failed to get data ep ring address: %d\n", ret);
- 		ret = -ENODEV;
--		goto remove_ep;
-+		goto exit;
- 	}
- 
- 	pg = sg_page(sgt->sgl);
-@@ -1177,8 +1238,6 @@ uaudio_endpoint_setup(struct snd_usb_substream *subs,
- 
- clear_pa:
- 	mem_info->dma = 0;
--remove_ep:
--	xhci_sideband_remove_endpoint(uadev[card_num].sb, ep);
- exit:
- 	return ret;
- }
-@@ -1519,14 +1578,10 @@ static int prepare_qmi_response(struct snd_usb_substream *subs,
- 		uaudio_iommu_unmap(MEM_XFER_RING,
- 				   IOVA_MASK(resp->xhci_mem_info.tr_sync.iova),
- 				   PAGE_SIZE, PAGE_SIZE);
--		xhci_sideband_remove_endpoint(uadev[card_num].sb,
--			usb_pipe_endpoint(subs->dev, subs->sync_endpoint->pipe));
- 	}
- drop_data_ep:
- 	uaudio_iommu_unmap(MEM_XFER_RING, IOVA_MASK(resp->xhci_mem_info.tr_data.iova),
- 			   PAGE_SIZE, PAGE_SIZE);
--	xhci_sideband_remove_endpoint(uadev[card_num].sb,
--			usb_pipe_endpoint(subs->dev, subs->data_endpoint->pipe));
- 
- 	return ret;
- }
-@@ -1637,11 +1692,30 @@ static void handle_uaudio_stream_req(struct qmi_handle *handle,
- 		ret = enable_audio_stream(subs,
- 					  map_pcm_format(req_msg->audio_format),
- 					  req_msg->number_of_ch, req_msg->bit_rate,
--					  datainterval);
-+					  datainterval, pcm_card_num);
- 
--		if (!ret)
-+		if (!ret) {
- 			ret = prepare_qmi_response(subs, req_msg, &resp,
- 						   info_idx);
-+			if (ret < 0) {
-+				struct xhci_sideband *sb = uadev[pcm_card_num].sb;
-+
-+				if (subs->sync_endpoint) {
-+					ep = usb_pipe_endpoint(subs->dev,
-+							       subs->sync_endpoint->pipe);
-+					if (ep)
-+						xhci_sideband_remove_endpoint(sb, ep);
-+				}
-+
-+				ep = usb_pipe_endpoint(subs->dev,
-+						       subs->data_endpoint->pipe);
-+				if (ep)
-+					xhci_sideband_remove_endpoint(sb, ep);
-+
-+				disable_audio_stream(subs);
-+			}
-+		}
-+
- 		if (ret < 0) {
- 			guard(mutex)(&chip->mutex);
- 			subs->opened = 0;
-
--- 
-2.43.0
 
