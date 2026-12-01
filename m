@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135581;
-	b=3C8Ov6cW4df+7w7TCjCLI4qFL9ky1eO34MuNUj4I8vcegqD0iytx3/RIEd69OT0ThRjc
-	 xREV5Xg4mkT9AimT4wBhdKtzFTFWTv9X489Xow3eH0rTWH6BaUgkVfJHVazsx2fmM/6Zc
-	 8qBGM9XgO/zbFHa8nzKbSvYXT6pExaY1h29cUl8FiW+memOrvrFx+XxdLr2A/Puvz3AhC
-	 E6ts6bgWg9IBLd9zpAZq+++VoFwgW52MN2QPoMZVseGlNJVnbdbN9OvieUBu5+q6ZFeYn
-	 uAW/lP74GNFEUiiKdJjPYTaswYyG5rigPIUNc9w5Ym9rRjpsWtXIjY7WvG68BYGry4A==
+	t=1796135609;
+	b=QItXMlKGnVF4c4kv1hEad93NGJzlXCMPETwl6gHVgrM2wXOlNQK5QgtN9rucDYXLNz6i
+	 tI5N/PUXvQO22c1XevrFVTY37PeOLX1XVsU+IrTa5ftYVTcJCMzDPGVCqu5ohLduz0Qcp
+	 hjbCW7KOMtWuAYWAHooqLZgZR3k1DpOT58d0YY7aJWHBFcz8w2gOFRw+hVSkiIw1h+zF+
+	 wjTTb4AtRjaJOCK3I+4uUtxoEfI02LXdG2EgOASPVoPtpeYkl63kr5vIvJrtsjSAweD5N
+	 yfnnQESmloOO++AEXKH1hcu0tY6KJmqluDHdZvbyLxcJA1BV9Vq8I3Acq2QmU42e61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135581;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=9s3PL+48I1Sm+Ahhi5iW3qNE6AkBUyTPuqYNQEM7U+E=;
-	b=oAJNXpPMQy0q0lTAIM2WFCk86xF0Ijr1ZFkgi+jeqKy8TpE9yy2LefiLfHcziN2HVbyN
-	 2lsXP04o5TOlF7mNLJ9LQ0rispUopAAtd50QtWbp/5Wi9KB1yf3diTDreGTFpBBJGS5HF
-	 VzkqsUleQoajRmz07YrTHy3SAPsjuru4fuEKYYXdLExfUN1d8EE6y1Z0PR6g8q3jcsfRF
-	 zTkhZpfiP5VisHc29Z3XYxZD6kBsQ6qKCrfrkYwZLCx4RCCGSP72c0ScCpdLKy4iSpt89
-	 Rd2Fl9ENsBkcXwfMknlvuvsRndOU1tdxnznUflveMuowLlWGLL3k0wGOqBFqxJVsmZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
+	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
+	b=tv2zw9DsQmP/3gNX7SstzOiHmIPgWqQLQBpF3tTrDvkkmDlTR/fD9e0RVZqV47DqBBhs
+	 bAvAtWQ3ec3moGjj20kwOE08dYD5JRalh7EVvmUtXVj/Y1U826NbR78o1xJ6EnLEv+HKL
+	 ysfA3xuMGTjn7ch+HC3iM0W47oF8XeFnPkbVCNwa/KRC/a9j+VX5/SXXc9NnN46s+Zz7n
+	 wbMHQE+RGYrOBs7UOe2cvoZpCRvZjjAUjHdT/5HnEOYEHdqIp5Iz+XDYwMZAr2LbeX/+e
+	 GN+N8OZxFtLjNq+tFOUo4HbpebajkioIIEvil+7fX5XYOUQwHtBmLDlCXkMUKRw8jSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM3q3lz+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
+	arc=none smtp.remote-ip=57.103.88.172
+Received: from outbound.ci.icloud.com (ci-2002e-snip4-1.eps.apple.com [57.103.88.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90389606A332;
-	Tue,  1 Dec 2026 14:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB39606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM3q3lz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D5511F00897;
-	Tue,  1 Dec 2026 14:32:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135581;
-	bh=9s3PL+48I1Sm+Ahhi5iW3qNE6AkBUyTPuqYNQEM7U+E=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=jM3q3lz+S1yGaCD4MtJluMR/2xLf1TWs8vdj+b7Mk6Anho4pDfe0rdD3ql4Z8jKle
-	 F1LQR/72MpOZSls1bAIVr5S8N1oAC2L2lXmA0mDa04eiMwaOF+9YJ1C8kRC+qRsKMH
-	 fgbI3bKJCnbisvIB/wOwNrl5KqGDMRTt6lTfDW93pZRCNdKiespr72cQLByKeVByAv
-	 4UqL+sRskRY43GTGID/nIOR2tzQQoocjs+Bvu2X4sVi9w/tGLgR8HUNrNFhhpnvHHI
-	 REb88qUwarhMJU/sNE6wjwMERXslC/MDY6wnKGrV/BJUKz+qWf7V3jv40y7n+8inC8
-	 Ms6td+ieigOsQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Gu Bin <gubin@cmss.chinamobile.com>
-Cc: pavel@kernel.org, david@lechnology.com, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261123090055.2508-1-gubin@cmss.chinamobile.com>
-References: <20261123090055.2508-1-gubin@cmss.chinamobile.com>
-Subject: Re: (subset) [PATCH v3] tools/leds/uledmon: reject device names
- that are too long
-Message-Id: <179613557790.56095.16931509234047274606.b4-ty@b4>
-Date: Tue, 01 Dec 2026 14:32:57 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
+	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
+X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
+	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: fiizemanperez02@icloud.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,29 +54,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Mime-Version: 1.0 (1.0)
+Date: Tue, 1 Dec 2026 08:33:14 -0600
+Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
+Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
+Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
+ rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
+ x86@kernel.org
+To: mhiramat@kernel.org
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
+ 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
+ +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
+ z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
+ 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
+ 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
+ Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
+ Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
+X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
+X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
+ a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
+ xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
+ u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
+ 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
+ XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
+ DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
+ 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
+ JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
+ DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
+ YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
+ Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
+ jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
+ +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
+ 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
+ dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
+ jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
+ ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
+ XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
+ JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
+ HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
+ QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
+ BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
 
-On Mon, 23 Nov 2026 17:00:54 +0800, Gu Bin wrote:
-> strncpy() does not NUL-terminate when the source is at least as long
-> as the bound. uleds_dev.name is passed to the kernel with
-> write(fd, &uleds_dev, sizeof(uleds_dev)), so a >= LED_MAX_NAME_SIZE
-> byte argv[1] leaves name without a terminator and the write sends
-> trailing bytes that are not part of a valid device name.
-> 
-> Silently truncating such a name would create a device the user did
-> not ask for, so error out instead, like the other argument checks
-> already do.
-> 
-> [...]
-
-Applied, thanks!
-
-[1/1] tools/leds/uledmon: reject device names that are too long
-      https://git.kernel.org/lee/leds/c/5971a938a11a
-
---
-Lee Jones [李琼斯]
-
+Gobierno de M=C3=A9xico AULA=20
+Enviado desde mi iPhone=
