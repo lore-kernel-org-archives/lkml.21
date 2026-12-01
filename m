@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796098539;
-	b=hKMKexDbw15Grx+EtYCBGBM8ewc2ZlKiBwT4UF7ZhJU0NKNvqSgh7CLwmxoUnJ7acNGX
-	 oAUq8FVkCwBqjxIMFCx1yNX3gk8DX/REhihmykBk7Cp2cnY43YBi7DUtzABRYpF6jT2nO
-	 Vj6WU+Rtvi5/dSq0KRbfgy8rJc5DL4UVB9VLVwYBbeiBP1JyRanpq6HeokstmqoW34y9U
-	 B6ySUUUgQ041iPEqIassTvw6HMiXciEYHCZwlLwdIx8JvGHLHhgFTlRm8iS0CLAY6Ayti
-	 4lgYrlOzThV3BBTYtok8n2X+aeKHrBJ33njp4VdwI1VpWgjFL+zQNCoTedngXakzlSg==
+	t=1796098636;
+	b=CWJomGgzoThlKWaEXN5KQcO+lmlFR4WEvvcT/U4cOgxIWfRlIzV7mDTf2nfGdKq9xTzZ
+	 qChIUmTIv0rvqb4XZ0rPSKs9DFfZL4oHfA9I7wLo8hOLFeOu36rs0YiAzPTwgFGQaWwBr
+	 cfvnfHILyKnH62tVyLGlxo4s8cwT2n+LHsGN3xVvBRC6qjY09SszB3PS+gxqitXwo9eQ8
+	 eSyshorxNNZ83Xm4T5E8m9wGBwFPCd1aIi6lbqH57pxnpXfxRNkNGKI3tG4feyy55mOdV
+	 bDgZf1Unc59XS5QjerJr58qeGwU+qo1wvTstCmKck/8gIZgbwsqAuPXfVyjxPU/DOLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098539;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=veFVj240wM2VtiOfNfk6axlACmXbVvS3em9YRzVpieU=;
-	b=Av5eP6RPjg2UJ+3NDaV6wVcR+T4dioLenOLu0vK42FV4+6eA9obKivQ2LX1ADUgQVhaa
-	 tFbdwGl7wRdaIObFpVEnXxtevdBF4gdpSdlOaywywjvJCszGmDOzn9JzYkAwnlbs2koZV
-	 iPtnV4ZLgsRMKPLYi6eWj81iLDiM65O3Ad8QUKQNxRJWF6Tu6Svmxih2qxtEPmphsKv9Q
-	 pNmUaRv+ZjEPJi3/71sbtLg083RKdWqZh+WAL5lKVBjHsE1g09V3DxSTnfI9yRr2WPVFz
-	 KMeM8B44IH73Z3xSHzHPBlEr9QGnUryMhAmzaNkzyHku1aFdKcM0TaX0W5lFV/dVilQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=afBZhDOBLQkAc1EnkVprAjCoh6ie0ZLPu6BZ/Qx6duA=;
+	b=afSUSkgU5scyX+kf/P+4twGUvfX1SXF00SzA6CmswyPZ2cVsAaAl13hVWpMtyr+9m2U0
+	 zKyfQx6q4nAbua1VmJqp40Hht/wlqIUYuC48uesZmZwu7ldjGakusAP3zyNbU4boNroeL
+	 31jysNkue0c7S3I0Hj7A1WdP95W5MDntrR9csVt22jpImhaGnBTs3nQlByV9v1cl3noRq
+	 s50bQM58YzVjIv8451/jjHhGjZ8bwwC8MYGoPAoXd98dXYxK+xULbC/vWCUegDQOszxta
+	 V/HlTgl9kq0CloACxqnkuJBwBK89MCah1NXcgivSxb7Xso4ygSesBVihIuj1d65mJKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfHwVMBk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B27606A334;
-	Tue,  1 Dec 2026 04:15:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfHwVMBk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796098539;
-	b=HCLiHyWxOyq+fEkFs92gFCAzfomXDgkXA9wMfzVa2Sy/CHHwW+s3Ccw0Yo5THkdfE3nh
-	 uP0Nq5Te7Aba+9jHcP3x23cwyyU2q4KOSZdpvSaeX98ELkIogQf6f7vwWK8SYWQ3h9Wcc
-	 wDx+q13Qq2rWAeV/75l3nKhbKw0kEKLuXvK1xr6iVbHrPWZMkn1fWuyUTCzbcfr4MI6Lb
-	 kwY6uStBtOlGFl1Zp6NwVrdGACrgNV+72q/Vv0nX8w9cqkR/r7Gwe/VjPPP9CCctdvvEY
-	 nOM1TU9vSN+5ZTdCVqDPOnt+F0M9Ae5vHSZ3pZLETnZw+QtP/OaU6sIlGkX86hfGqpQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796098539;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=veFVj240wM2VtiOfNfk6axlACmXbVvS3em9YRzVpieU=;
-	b=kRyi14tFU0GqPVRbZ6l1KPh+UKhrKpogSqVVQyjzuuuCZGol90Pp9n33lAqhtTZsaMyI
-	 0cO4tTNa8wnpg9d4AgJN5lr3nSVa76dQ6paFbmKyfydYOvnEi9qp0IkzEnRrykN9BVyvR
-	 gJm2iRI3hky98mJ+P0JQyHFxyKvImJhzAZ6DJTO1ie1XhSPk1HVPeXvWX/arVWcUP9emi
-	 RevXfjXuvtboWik9I2prstpzgCiJAXq499GCX0G/XMprnoyhWAN/Xp2unaFEOm8PyLjlo
-	 wlTRruyamCkGic4/fXnjitAZCZdOJpfXpuJ5v+JnCJqTQWgVz/G5zKuRd/ze0xc4n4Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b="n/Wbkw6K";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C687E1F00897;
-	Tue,  1 Dec 2026 04:15:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098539;
-	bh=veFVj240wM2VtiOfNfk6axlACmXbVvS3em9YRzVpieU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kfHwVMBkirnDz7dTgKvY3kd4ZBaOTEd7JIMF2YNA1O43LugGhOE1lqPakk80ZfiKm
-	 QXhTozmkEwEGPTa/zHPVW0egiwUC3Gni40ii9IcfXMZKosqM55nHl0aOpIbXGDAvd7
-	 qaK0prNViD2bXO/D0QyR1KQUsjSXkUxteqeu1tS1un9ocrfc7yVEygv3k/dDnLfdEb
-	 UAE2Nf4wGFBIVHvyx2VXReWP0r4brp4mgsJghF+3XRihCcLLJCg6XucrnkOtueDO68
-	 ObmJqkh6feg+AT5r68Y3by0+zeZM+Gsy6L273dfX04/mUuo/QX1IOGfnJO7fdf9ifu
-	 0ki88stfrhrGw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 501894EBA9;
-	Tue,  1 Dec 2026 04:15:37 +0000 (UTC)
-From: Zamiul Rashid via B4 Relay <devnull+zamiulrashid1.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:15:37 +0600
-Subject: [PATCH 2/2] HID: keychron: add battery reporting for the Keychron
- Link receiver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E13606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E13606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=n/Wbkw6K
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a192844so1320159266b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:17:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796098634; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LfTs20RtsGS+dpsu4DPSYkIHW0j7rkPlLttlc2otCINakT24TEvk7ncyhdpuSsUkwP
+         /Z4tfe7VIif0VdjJXX3OAHbh78WowB45BfBqFgem5dkN22RpQwNazUyK0FQtei4Ux0o5
+         rFZbCINpFF6mzKPdF/N4zjIiCgZ8AY3HaJ6XjJTitjYEQCodc0nHIfSeyDGNYhNBHwPX
+         Ki6WZf2dPeeVddHaSi6+V3zPuQTNg+7fUuoAzaSlq/z+k1AVt453ko4KsPzZcHWwD2ru
+         OXAy6+Iz4fb0pmp+OvB8X3CqaWk2beu1/yZkteMy+xTK0b4hxqKpIm67X9aA7CEkRfK/
+         dlJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=afBZhDOBLQkAc1EnkVprAjCoh6ie0ZLPu6BZ/Qx6duA=;
+        fh=Xb/hKOhMCl9Z0J6hXq5B47cTVJdQTREzuIm05vVorn8=;
+        b=QZf+7lBeKPYf6kOcLPtUqQtMy4WOvsgX9psXBFTyV/XMGPaZrNG2vyl5GYJL+JyRn5
+         8yoNUJUIDmbUnPDGVYC3cbnUoxWjGu5KPZzNB7OCXhavB7275ly6h51Dfm0lQxoQwp7L
+         oB3dQ8ft9WulB8gGYr87Z5SzvgrA810v5/y25iFk02ug9wGoxzk3vcNOgO35GWA33ryt
+         h51H9dWF7PfroWyoGbqhm89fmPV/1r+YKTsIXjGErBTn8ASJw2ZWhW7GzkShfM1rFjhG
+         WRDcx5hwoOQ/7LWzrujPBlsLj9l87nZHrAPHN2aOvoavHI45/6CdhD1S5YhQgjYTxBne
+         oKVg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796098634; x=1796703434; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=afBZhDOBLQkAc1EnkVprAjCoh6ie0ZLPu6BZ/Qx6duA=;
+        b=n/Wbkw6KnjB2v7OLgNhJUgmGLw7AXWsZJ8l5gvztP5fN/frmnrPnfAR0wPYqYJXB8l
+         ZOnBqD3MPjNvEtF/JQnP62VFqGZbFOSt+197xuz7D+D6QZJQC9tB0fzvRoupVndML2Bh
+         a7Y/OfFRlQ3GNwVW9pkSiWtUAw0wmcR85VjeN4sijBt8m3JnyxngYBfYpQq+/pPJJI/r
+         MCexRmSjNlWnR0iKdBvcQBCdx0s6jhWFTBtV6eb5Ew/fYJxdTGiWstwmIHnRcxOFTRXJ
+         BfwJnIW3ZZW33yv2/erm7pA0xOK4RS0DPje9JDLxL0DBd2sIRnXn1nOaEUoq2+byIPQ4
+         o91w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796098634; x=1796703434;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=afBZhDOBLQkAc1EnkVprAjCoh6ie0ZLPu6BZ/Qx6duA=;
+        b=q3G5vnie9qkOzrFXyz1Wv/Eu869zYdvjmDE2pmcG222pcPk2sa3woRY+/V2QXVrjf7
+         AoyOdbQ2zoo9zR6SbpTS1jtHdsNnpwPZb9IazXBJ++wU/Izdq6by6XAFKsLwLOVohAHA
+         mtPEUwhWLlM4fHCBzP4BnoKfeGf0aqjIYadzwTeD6pGUviEbIXkxyAfWufnM/mCKniJt
+         GcX5T1t7dhn62DrZNsHVh/wUgk/uNnmeBs9noU9bUGmGpatnD6HZok1Zab2Nuy1E2R6c
+         pMY7FgP26Uor+0zCbEZFh7mSTy0YxYcT1Qgw9FTWDS6Jz+X9IXFQiRGQ8R9xuyCx/hiR
+         6tKw==
+X-Forwarded-Encrypted: i=1; AL+hErFiLVnOdm6IYBZHtPVl0P2TxPeZXKY2RmEWh/Cf3EQJgHtCyGnoXwxjF+Xw3RdYc4dOg6rMmmvBlMuJe1Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IjkAn/N7qf2lxfieW1AFekp1nl0ZUKWCIpiPcHUEDhUGEoHDh
+	Qr3g5XKBVOKkfuaVXP/Qo/ANRgs2EhjR9iu8nHFPffAaB5mkVfxv/MPxtSudEDa8SOu6YZRHHBk
+	ycVTqAqhvkGK6PuWAuAL8p6+k3EAxWEEWiBq1jCZ4/g==
+X-Gm-Gg: AZFdTZcGmxTcs+UiOOyNzv3inJJ7226UEoQeHInEc6Z7cEv10crk+eLcB342XoMctYo
+	kh39rHkws/u9xYc8NzFWjvARcLteE8mNDP7TMGQlpiM2BWOQ0GMS1XWFGAAhHiMOcY5smo/cKy4
+	Ua04/Tnfoxoq6+9wGUfpMSu3BdyWwVGWhQF6LR/xXJKfRPWuNldI7d8D9LJSNH8IP+9giwdIcwt
+	Xv9BGQQYw/pCdWfzlVLUdvYEg6cw+CodC5CGqX57ME7+L/Qbzuavw5ZiSqqbcaH7hIPuO3NdAfC
+	Cglpq1TfQQbWDddYbLG1AM9i3A8ZuagZbteRbzGUdZTZZb8LP8v52fvj8Y0407p5eBQODHUph2D
+	L5vhL1Cir6rOyKyqW2YZ8wx7CzUIx7Gug/4BPjqn3jCGb1KVyYVF5h5wlu/f7ol7S/AYCNw==
+X-Received: by 2002:a17:907:da02:b0:c2d:c247:5400 with SMTP id
+ a640c23a62f3a-c513a8493eemr2755967366b.27.1796098634356; Mon, 30 Nov 2026
+ 20:17:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,348 +104,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-compx-keychron-battery-v1-2-d5210d82dd67@gmail.com>
-References: <20261201-compx-keychron-battery-v1-0-d5210d82dd67@gmail.com>
-In-Reply-To: <20261201-compx-keychron-battery-v1-0-d5210d82dd67@gmail.com>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- Zamiul Rashid <zamiulrashid1@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796098536; l=9683;
- i=zamiulrashid1@gmail.com; s=20261201; h=from:subject:message-id;
- bh=bqhoIgimbFb21pi3JfpFgbgf+owt7WifMifhxm6iWyE=;
- b=bA/PaEB++XKS0C8ECjAsf8FbDXixslwJRZUBeKLXLKYMwcY/J8aW1TDrB3hP9FBj34Ll07Ua2
- tX5A5J8hRGlB/bUoVC32jFmiUIOT2X3oII4y3ShwU4uvlvuIxegnSbw
-X-Developer-Key: i=zamiulrashid1@gmail.com; a=ed25519;
- pk=oNKaK24DcWwTOvR2guXezYsgZ96DsNoOCT8zLoJuows=
-X-Endpoint-Received: by B4 Relay for zamiulrashid1@gmail.com/20261201 with
- auth_id=1708
-X-Original-From: Zamiul Rashid <zamiulrashid1@gmail.com>
-Reply-To: zamiulrashid1@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+ <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net> <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
+In-Reply-To: <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 1 Dec 2026 08:17:03 +0400
+X-Gm-Features: Aa3M54plSF1eA09Q0cL7WIfy0wAeuPuZ4CGP8AUtgQ--JfFStizyCdZty5LD-5E
+Message-ID: <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
+Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
+ device ID
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Ryan Leung <untilscour@protonmail.com>, Ricardo Pardini <ricardo@pardini.net>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Zamiul Rashid <zamiulrashid1@gmail.com>
+On Tue, Dec 1, 2026 at 5:30=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> > @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 =
+*addr)
+> >       if (!ret)
+> >               return 0;
+> >
+> > -     return of_get_mac_address_nvmem(np, addr);
+> > +     ret =3D of_get_mac_address_nvmem(np, addr);
+> > +     if (!ret || ret =3D=3D -EPROBE_DEFER)
+> > +             return ret;
+>
+> You need to be careful here. There might be devices which currently
+> work because they return EPROBE_DEFER here and try again later.
 
-Keychron mice (M1, M2, M3, M6, M7 and others) connect through the
-Keychron Link 2.4 GHz receiver. The receiver does not answer battery
-requests, so the battery level never reaches userspace.
+But that's exactly why I'm catching EPROBE_DEFER and returning it
+immediately, so that the driver core can retry once the NVMEM cell
+appears, instead of falling through to the next case. Am I missing
+anything?
 
-Instead, the receiver sends input report 0x54 on its second interface
-whenever the mouse connects or wakes up:
+> Also, none of the other sources of the MAC address in this function
+> special case it.
 
-  54 e2 01 <link> 00 <battery %> 02 02 00 ...
+I don't think any of the others can defer, because they don't rely on
+an external provider. While NVMEM relies on the nvmem driver, which
+might be a module.
 
-Add a driver that listens for this event and exposes the level as a
-power_supply. The interface that carries the event also carries a
-joystick, which desktops do not open, so the driver keeps it open
-itself. Without that, usbhid never reads the event. The battery is only
-registered once the first event has arrived, because UPower ignores a
-battery that appears without a reading.
-
-Only the Type-C receiver (3434:d031) is added, as it is the only one
-tested. The Type-A receiver (3434:d030) likely works the same way.
-
-Tested with a Keychron M6.
-
-Signed-off-by: Zamiul Rashid <zamiulrashid1@gmail.com>
----
- drivers/hid/Kconfig        |  11 +++
- drivers/hid/Makefile       |   1 +
- drivers/hid/hid-ids.h      |   1 +
- drivers/hid/hid-keychron.c | 236 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 249 insertions(+)
-
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index c88426a5ab5..e3d9f04cc09 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -522,6 +522,17 @@ config HID_MSI
- 	of Handheld Console Controllers. Say M here to compile this driver as a
- 	module. The module will be called hid-msi.
- 
-+config HID_KEYCHRON
-+	tristate "Keychron Link mouse receiver"
-+	depends on USB_HID
-+	select POWER_SUPPLY
-+	help
-+	Support for the battery level of Keychron mice (M1, M2, M3, M6, M7
-+	and others) connected through the Keychron Link 2.4 GHz receiver.
-+
-+	To compile this driver as a module, choose M here: the module will
-+	be called hid-keychron.
-+
- config HID_KEYTOUCH
- 	tristate "Keytouch HID devices"
- 	help
-diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index f5f68644846..b4959cf756e 100644
---- a/drivers/hid/Makefile
-+++ b/drivers/hid/Makefile
-@@ -73,6 +73,7 @@ obj-$(CONFIG_HID_ICADE)		+= hid-icade.o
- obj-$(CONFIG_HID_ITE)		+= hid-ite.o
- obj-$(CONFIG_HID_JABRA)		+= hid-jabra.o
- obj-$(CONFIG_HID_KENSINGTON)	+= hid-kensington.o
-+obj-$(CONFIG_HID_KEYCHRON)	+= hid-keychron.o
- obj-$(CONFIG_HID_KEYTOUCH)	+= hid-keytouch.o
- obj-$(CONFIG_HID_KYE)		+= hid-kye.o
- obj-$(CONFIG_HID_LCPOWER)	+= hid-lcpower.o
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index fcc32ca153f..83ca3e090a4 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -812,6 +812,7 @@
- 
- #define USB_VENDOR_ID_KEYCHRON		0x3434
- #define USB_DEVICE_ID_KEYCHRON_LINK	0xd030
-+#define USB_DEVICE_ID_KEYCHRON_LINK_TYPE_C	0xd031
- 
- #define USB_VENDOR_ID_KWORLD		0x1b80
- #define USB_DEVICE_ID_KWORLD_RADIO_FM700	0xd700
-diff --git a/drivers/hid/hid-keychron.c b/drivers/hid/hid-keychron.c
-new file mode 100644
-index 00000000000..8e3642f560b
---- /dev/null
-+++ b/drivers/hid/hid-keychron.c
-@@ -0,0 +1,236 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * HID driver for the Keychron Link 2.4 GHz mouse receiver
-+ *
-+ * The receiver used by Keychron mice (M1, M2, M3, M6, M7, ...) does not
-+ * answer battery requests. Instead, its second interface sends input report
-+ * 0x54 when the mouse connects or wakes up, and that report carries the
-+ * battery level. This driver listens for the report and exposes the level
-+ * as a power_supply.
-+ *
-+ * Copyright (c) 2026 Zamiul Rashid
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/hid.h>
-+#include <linux/module.h>
-+#include <linux/power_supply.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/workqueue.h>
-+
-+#include "hid-ids.h"
-+
-+#define KEYCHRON_EVENT_REPORT	0x54
-+#define KEYCHRON_EV_STATUS	0xe2
-+
-+/* Offsets in the status event */
-+#define KEYCHRON_OFF_EVENT	1
-+#define KEYCHRON_OFF_BATTERY	5	/* percent */
-+#define KEYCHRON_OFF_MARKER	6	/* 0x02 0x02 in a battery event */
-+#define KEYCHRON_EVENT_MIN_LEN	8
-+
-+struct keychron_device {
-+	struct hid_device *hdev;
-+	struct power_supply *battery;
-+	struct power_supply_desc battery_desc;
-+	struct work_struct work;
-+
-+	spinlock_t lock;	/* protects capacity */
-+	int capacity;
-+};
-+
-+static enum power_supply_property keychron_battery_props[] = {
-+	POWER_SUPPLY_PROP_PRESENT,
-+	POWER_SUPPLY_PROP_CAPACITY,
-+	POWER_SUPPLY_PROP_STATUS,
-+	POWER_SUPPLY_PROP_SCOPE,
-+	POWER_SUPPLY_PROP_MODEL_NAME,
-+};
-+
-+static int keychron_battery_get_property(struct power_supply *psy,
-+					 enum power_supply_property psp,
-+					 union power_supply_propval *val)
-+{
-+	struct keychron_device *kdev = power_supply_get_drvdata(psy);
-+	unsigned long flags;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_PRESENT:
-+		val->intval = 1;
-+		break;
-+	case POWER_SUPPLY_PROP_CAPACITY:
-+		spin_lock_irqsave(&kdev->lock, flags);
-+		val->intval = kdev->capacity;
-+		spin_unlock_irqrestore(&kdev->lock, flags);
-+		break;
-+	case POWER_SUPPLY_PROP_STATUS:
-+		/* The event does not say whether the mouse is charging. */
-+		val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
-+		break;
-+	case POWER_SUPPLY_PROP_SCOPE:
-+		val->intval = POWER_SUPPLY_SCOPE_DEVICE;
-+		break;
-+	case POWER_SUPPLY_PROP_MODEL_NAME:
-+		val->strval = kdev->hdev->name;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static void keychron_work(struct work_struct *work)
-+{
-+	struct keychron_device *kdev = container_of(work, struct keychron_device,
-+						    work);
-+	struct hid_device *hdev = kdev->hdev;
-+	struct power_supply_config psy_cfg = { .drv_data = kdev };
-+	struct power_supply *battery;
-+
-+	if (kdev->battery) {
-+		power_supply_changed(kdev->battery);
-+		return;
-+	}
-+
-+	/*
-+	 * Register only once a level is known: userspace (UPower) skips a
-+	 * battery that appears without a reading.
-+	 */
-+	battery = power_supply_register(&hdev->dev, &kdev->battery_desc,
-+					&psy_cfg);
-+	if (IS_ERR(battery)) {
-+		hid_err(hdev, "cannot register battery: %ld\n",
-+			PTR_ERR(battery));
-+		return;
-+	}
-+
-+	power_supply_powers(battery, &hdev->dev);
-+	kdev->battery = battery;
-+}
-+
-+static int keychron_raw_event(struct hid_device *hdev,
-+			      struct hid_report *report, u8 *data, int size)
-+{
-+	struct keychron_device *kdev = hid_get_drvdata(hdev);
-+	unsigned long flags;
-+
-+	if (!kdev || size < KEYCHRON_EVENT_MIN_LEN ||
-+	    data[0] != KEYCHRON_EVENT_REPORT ||
-+	    data[KEYCHRON_OFF_EVENT] != KEYCHRON_EV_STATUS ||
-+	    data[KEYCHRON_OFF_MARKER] != 0x02 ||
-+	    data[KEYCHRON_OFF_MARKER + 1] != 0x02 ||
-+	    data[KEYCHRON_OFF_BATTERY] > 100)
-+		return 0;
-+
-+	spin_lock_irqsave(&kdev->lock, flags);
-+	kdev->capacity = data[KEYCHRON_OFF_BATTERY];
-+	spin_unlock_irqrestore(&kdev->lock, flags);
-+
-+	/* Registering the battery may sleep; do it outside the IRQ path. */
-+	schedule_work(&kdev->work);
-+
-+	return 0;
-+}
-+
-+static int keychron_probe(struct hid_device *hdev,
-+			  const struct hid_device_id *id)
-+{
-+	struct keychron_device *kdev = NULL;
-+	int ret;
-+
-+	hid_set_drvdata(hdev, NULL);
-+
-+	ret = hid_parse(hdev);
-+	if (ret)
-+		return ret;
-+
-+	/* Only the interface that declares the status event gets a battery. */
-+	if (hdev->report_enum[HID_INPUT_REPORT].report_id_hash[KEYCHRON_EVENT_REPORT]) {
-+		kdev = devm_kzalloc(&hdev->dev, sizeof(*kdev), GFP_KERNEL);
-+		if (!kdev)
-+			return -ENOMEM;
-+
-+		kdev->battery_desc.name = devm_kasprintf(&hdev->dev, GFP_KERNEL,
-+							 "hid-%s-battery",
-+							 dev_name(&hdev->dev));
-+		if (!kdev->battery_desc.name)
-+			return -ENOMEM;
-+
-+		kdev->hdev = hdev;
-+		spin_lock_init(&kdev->lock);
-+		INIT_WORK(&kdev->work, keychron_work);
-+		kdev->battery_desc.type = POWER_SUPPLY_TYPE_BATTERY;
-+		kdev->battery_desc.properties = keychron_battery_props;
-+		kdev->battery_desc.num_properties =
-+			ARRAY_SIZE(keychron_battery_props);
-+		kdev->battery_desc.get_property = keychron_battery_get_property;
-+
-+		/* Set before starting I/O: raw_event can run right away. */
-+		hid_set_drvdata(hdev, kdev);
-+	}
-+
-+	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
-+	if (ret)
-+		goto err_cancel;
-+
-+	if (!kdev)
-+		return 0;
-+
-+	/*
-+	 * This interface also carries a joystick, which desktops do not open.
-+	 * Keep it open, or usbhid never reads the status event.
-+	 */
-+	ret = hid_hw_open(hdev);
-+	if (ret) {
-+		hid_hw_stop(hdev);
-+		goto err_cancel;
-+	}
-+
-+	return 0;
-+
-+err_cancel:
-+	if (kdev) {
-+		cancel_work_sync(&kdev->work);
-+		if (kdev->battery)
-+			power_supply_unregister(kdev->battery);
-+	}
-+	return ret;
-+}
-+
-+static void keychron_remove(struct hid_device *hdev)
-+{
-+	struct keychron_device *kdev = hid_get_drvdata(hdev);
-+
-+	/* Stop I/O first so raw_event cannot queue the work again. */
-+	if (kdev)
-+		hid_hw_close(hdev);
-+	hid_hw_stop(hdev);
-+
-+	if (kdev) {
-+		cancel_work_sync(&kdev->work);
-+		if (kdev->battery)
-+			power_supply_unregister(kdev->battery);
-+	}
-+}
-+
-+static const struct hid_device_id keychron_devices[] = {
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_KEYCHRON,
-+			 USB_DEVICE_ID_KEYCHRON_LINK_TYPE_C) },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(hid, keychron_devices);
-+
-+static struct hid_driver keychron_driver = {
-+	.name = "keychron",
-+	.id_table = keychron_devices,
-+	.probe = keychron_probe,
-+	.remove = keychron_remove,
-+	.raw_event = keychron_raw_event,
-+};
-+module_hid_driver(keychron_driver);
-+
-+MODULE_AUTHOR("Zamiul Rashid");
-+MODULE_DESCRIPTION("HID driver for the Keychron Link mouse receiver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.53.0
-
-
+Best regards,
+Alexey
