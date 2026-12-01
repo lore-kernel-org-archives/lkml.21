@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138079;
-	b=RnQEtLyPpW4oq2p2Efi/jEHpbnMbA81Rmd6/uE+lmDCmvclKjq9Rtj6iklz/wUucPU0O
-	 LB47VmtkFe5bL5i6KIqP3Taf/Hc6bAfLR7gRRdDeHiIRyLyKa8cfzZLK2tbswY+APgVa1
-	 rEU2VTWCPfEAVYWzpKYM5vgCbbHgA1nxUbl6eZq0z4lHXSXsFcuMbNDO+yTm1ECw4Gddd
-	 Tf/d0am7nTJZmhie9aCZp5cUWDHXSdm3oECdl9xxfJloUX+bc5pzn5MJqyLXbIny2E+OJ
-	 hCiqWtLqeHG4xXIPWzTk/U7NVTVxvt9QdTvGxlXXPsMhh++dAyFQIzmrMKqbEXEV6Ag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138079;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=g+DcWrzAnXcgHdg0DyzVhVRA/NboSiyFp6V7bZRcJ2I=;
-	b=iJFJhqwaz3VrPRiX8M0UUXDTQxOPGjjVO6kfdTBugLhYTmjocfq1K2r/cXSEF03k1aMd
-	 IW105k5x/iJ8p8CJCRnAP7zUxsC1jV79vxycWZs3W4z9cNQoE4bsBCSfyni9jK+OQCpnR
-	 VT+uf2jilaEngIas+RpBATRSwnXLkuuJVfDYDUPAuqC5vr5qZzL9rUSKT0wHKVpBYAyP1
-	 Wfsfe4N0Q9bDfymOsxzidGRVWVncYDn2JvUMDm4zwCGGl8jIPymOUoBTVfYWwBpb214r5
-	 /uOsSm3Zd0UYC6lYJkS8zB1RHR8u7BUYs3qKg1+JKGgyillMnV2X2bKKug5dzOxRL0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5IusnvV;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796138080;
+	b=fi9aXig+9MSTkrxvdkUeckcJPZh+35Xdh2XCq/OzD2Qh048KkhwQnoOZDl6kDHRj7Bv3
+	 Qy8JkfnTSsrMlU5VnX+2kH5imfI6K4Dgevq+ob7z1scYzXO+3tYEGrUE4n1ReJudoQWnT
+	 hTveWA7DRF8iLs/D3HGsXt+AGwaxwR8Q7rpl4E1n4UzDf2uukCJUq71yH8OysMaN/PBrq
+	 R5AJWwE0mVtspq2lZtYYFVBDjpMeKfJTZyhHgr1f2DN6qQ2edGD7Sv/8XJzE1Anhj6Sjr
+	 /JwaT+0GfCrsjlZSLxYer9SHZmCy7zadHgR6Pp/OQKgZxRYh62a2+5cZ3fghNmaYDpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138080;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PJWTy/hpDyMxCCmWJ3p3rij1HBj5N5+CoIXgRZE4i60=;
+	b=pqmxnJiwhGiVDvwA5VCnZ49DiqLyeugv5d6MAPmE3Wa+oeQ58hv12xtRlT5+UxcGWYht
+	 I3uUzgIc/Ywgn1dB1JAU+xPMRZQuIZdp/+IPtkHQF8/RP+vNlQsDOsCLFKu29LvWPTL9+
+	 LFpGoN4oJyMQqXvpzV4gpAIQQwtfNvOwqWkU+l0BLdwHZaiVvpcY1CadgShoCJNrkY5Rs
+	 U7AJKwDaH4H5ZltcmEmBd0nBXyxCNJCdT+dbfToJDY5WrtepitPTyjbDXZGZqfrRN9Vyb
+	 NG+mbP35EoCJuseZZ5Ik9BIiVuafLw0m+fTJQFo4TzFuysvEcwOqOqIavOnZLgOm+OQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WJW6FGOu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.24
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010024.outbound.protection.outlook.com [52.101.85.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A77A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E248606A325
 	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A77A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E248606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5IusnvV
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a9be758734so7583090f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:14:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796138077; x=1796742877; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g+DcWrzAnXcgHdg0DyzVhVRA/NboSiyFp6V7bZRcJ2I=;
-        b=v5IusnvVp2tgZEY4A4o5V2L7f6AZpPmajYp8nSKX1/JJiupD0kEv8wvbspA9k4iJs9
-         NN52zf70ImwBTRU80UJ09BBCHofpsb1jbArGAIi/v5sg3vt52hGs3hXIDFUQT9M2HH8T
-         VonSoPlfsAWvVdJ2rebE8ZcBEK3pR+zguDChF8ZLC1WhBP5UQ+I+suIUBkGAID0seRCF
-         3wF0sV4ogRCeShVp5v7twNuvFXstwxqi0Tqq/15dmNG9f1lO1h2Qn8yy4SoQl9Q4sz/M
-         /8O1Qu5MvKGzMgYZOMzyQRgp41qFcptgpdIQNPOB35hZuyJuC3vYYZDnXbeHcs5WJprs
-         zffQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138077; x=1796742877;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g+DcWrzAnXcgHdg0DyzVhVRA/NboSiyFp6V7bZRcJ2I=;
-        b=INo8pcKpUrpickKq4SCxB1BfcM/OzhMzwWVFuQUt0OptBNA9jb2Ig77AwQhb3+iMaV
-         nuenZTR8KM32MUCI13ZBTuoSTlXfnyxp8AKAoWQQVYpPumsOWD/Pnes1tDoOSbwui9+r
-         dDunbh6og36mFV2HwDE1opu7Ph5GAUq6Ekc89NZTdT0PboqPcce8CG2YHXVBwkpP3CyQ
-         HQn8Scxqkfi0AiOdrOOVOr4oebvvOn25Zbwc2RGvdc6V6TqeZ5moVOcNPF+212AUla1K
-         YUX6QxThz/07JxJ6KWuPQLg8gBDiQMSavKl5uQ4VPeAMFVADelureTj62NnTr0ndk8Dk
-         f7cg==
-X-Forwarded-Encrypted: i=1; AL+hErEA9AeljDaCY8llmM6tmnknLhznA7ppHeZVlwgCtp8191CKyzrxriRmLs3o7Y6J8bcbVnkMcGIw6gWP3IQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AyFUU5omkCfxhpjsF/2g+t+lqbpUzMkgwTV9YUUmzCmRVfDmQ
-	NElKnoj5YKvlg6rCi6XJnmHt9L4nohY/4Pw1XczOhSXP6VPLSod//AIF
-X-Gm-Gg: AZFdTZdjgfW4ImbhLBk7GCfYebdb5hTj3mVUMlK/rT0L3d027y/Rto8P6Rv/pLQ5WjI
-	qzv79glZdtDAPsW41OtPEUywvEuhEFeDrNCfM9/UsViVkbDJ+nty3tAcehKwSsaJ8ekH80PZNJG
-	bHpegc2nARy3ioKtA3Bu8x8Bl8JtiWO5hxLAjCCOi3rUQkBU0RFX0GJNEB2PJrXI1scwIwrA9/z
-	Z3Ege0hOF6ZKEcyiE2b7AMhTdmwn/Jjls3WdheyKsX1HaXl1pju3GVwupTW1WT2EI6FYYVF+dCC
-	WkCgv9Y1XGuehInJlCF7u23r9kLStmYXr4dDX/kAIp8YHx/391JpiEYzPrl3144lVePx/2h0QIX
-	QEtFleXn1gzkXIKciUMi9GkVpXhRGrKUOUc+/hR+idFphipJSrKsmonayrOb8TF045ynV8cTOsC
-	sdfGjWWhojEI4jDG1RiJe21AfLfvyXV5Vx2eRJTVVsVUm7JIKBcXa7XkBr/kOmnv7n7EvRR2b+l
-	Uv5lXk7wJMeNv7Q12RECQG4hXrPaYpkMb9Mwg5whn3oDuxzMFrvpgbGj/+wK7vUFmsCSs6+ywfP
-	1ycOaCKtcueOj0fZaMENyIifkBuTyAcu3yMsC3NwC2H9lRTDVauLM2N10lWCo6560fV9ipQHm9K
-	qPDPFauvxDCxIb/z2gLnj42czhjr8uMejZWnShYpPku668kq1AMycUA==
-X-Received: by 2002:a05:6000:186f:b0:4ca:79b7:2a5d with SMTP id ffacd0b85a97d-4ca79b72cc4mr4067344f8f.26.1796138077355;
-        Tue, 01 Dec 2026 07:14:37 -0800 (PST)
-Received: from Developer ([216.234.217.221])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2052c8sm72209346f8f.41.2026.12.01.07.14.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:14:36 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: joe.lawrence@redhat.com
-Cc: live-patching@vger.kernel.org,
-	jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	song@kernel.org,
-	peterz@infradead.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] objtool/klp: Add test for computed-goto jump tables
-Date: Tue,  1 Dec 2026 17:14:30 +0200
-Message-ID: <20261201151430.1712-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <aw3hwnJKWXXF8KUE@redhat.com>
-References: <aw3hwnJKWXXF8KUE@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WJW6FGOu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NIzYgdQ9NCKqflyxjmnv80UVMHbkLABt1tSkphiEh6icxlKzeStgRWdR3/vXU5nCzy+3UsenLZPF9GkULsDBdCOaXxRL9FTV2SmHWxnfwFwnN95xIsgQwTaFzmwxWyt0y64FJjUhBVPnOI1AN4A1/T1Wf93DtWCrxBqfpyaO9/f1rI7dvroLoqcmvBLIsbSSsyINMs+07/CKBKMnDYAEr76bgNSp66HNBVuLH7hJEOtEWenV/kJUj40G55bBy2KXjK9TZkmS1/3ELsEW2oqNcuCwRcdtiTVSJkYQ8qVftS1wCrW10IubAL1FQA+Vpdgk3KFZoFOqrydHNBHvZ8a5rA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PJWTy/hpDyMxCCmWJ3p3rij1HBj5N5+CoIXgRZE4i60=;
+ b=KhYI1DRcIWCCcITgr+IEX8qQA7jwte8jiVkRoPFswJuB49pNbuKXjJ8lIGs7zUGCB+P+tf931yzBTceCNG6oY0LCFrEl+VgSezHB+B7UJ1cBdbTiUyjh9UOWLiHWenjNsF13/GAFshTK7NNFy5j4Xz974UHvfxseUfOWPJJUxGZvMpfSPakzkKjY3nIdF339EpEQpmKsTvoLw5cRXRAeD5MJbOBKiTbhI51wAkIdQwNamzL19Ambayce/S/PfgnnuI+h0pa3wt8225zxJWR7SPfhFnUy/ktbWCVVSJ2A7aaVz3fLivUZrDz6Loq9SIBm6WaRl3l0bdnpaxVlEctITw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PJWTy/hpDyMxCCmWJ3p3rij1HBj5N5+CoIXgRZE4i60=;
+ b=WJW6FGOuNqjs5PeVbMIa9XC6813h2+G0PnG2eA0okqX2QOVpyhCYzU1MP3QwAhaB7kEitj7ibMmRktY8kGpmYHHUivMkN0nOuCf2REpeHa0UB3CURmLf0zeuzQ1UfHRZYL4Mc4UPU6XclQYF+Oa0BCnBWQQJcIT+Dz4vaz1CcC6DYVmBx21KQQu0A/T2e9MwZ+EQvvNmjReGneuCMzpedLwzeaZdaeVeS+JIaRs+Pb3tbG49vR41Ou711325q6Digifr13rAs09SbVk/vlBHEgXhlt1fHoR5qU1EY7pmVOFrSz1620pFh26OQUuswGlj3jzk8bHv34qGNI8z16L+gw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS4PR12MB9706.namprd12.prod.outlook.com (2603:10b6:8:277::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 15:14:10 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
+ 15:14:09 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 00:14:07 +0900
+Message-Id: <DN9HSRX45WY8.10YMY1HZNLXM1@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 13/14] gpu: nova-core: gsp: add the r000
+ load-and-execute bootloader handler
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+ <20261130-falcon-v1-13-cb94f87b5674@nvidia.com>
+In-Reply-To: <20261130-falcon-v1-13-cb94f87b5674@nvidia.com>
+X-ClientProxiedBy: TYWPR01CA0022.jpnprd01.prod.outlook.com
+ (2603:1096:400:aa::9) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,327 +102,242 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS4PR12MB9706:EE_
+X-MS-Office365-Filtering-Correlation-Id: a17c2e00-a535-4ba7-38c6-08df4fbdbfdc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|10070799003|22082099003|18002099003|6133799003|261009221227099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261021121427099003|56012099006|4143699003|11063799006|5023799004|10067099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	Sjs68omhNX2IvtGe1KG8lZTDr/PjNUwR/hJ/tIDQtjNssMFpdRqxjUi4WP3ACGaQwZHlGNrIeS+PShtNOp3mkdYq3aWfFAvoQZbiDshOyCtXLaOyb7mWMh5+Mk8H9oOMlnujSEr1GL4rJ08SlXwpQvx5RW/RP+I3ITfTeK+DTEr4FY0ZS9jNvUJKsTKgnFnqkO8gew/6QJKJBv+IQRav94nCg1VcC0k/qri50bTxU9mXjoM5XBXXtuzj+WcQKpzkEUzY56eYRdQDV7yaTnRN4RJCSx8ZuhTtuRU2owx8gcLneia9EJIxN5WP0koAOnuUZRHOhNgx8y9CoYH8kKdekNoVw+DIIiW9vkasmzYmaDw2IXxBo1SHuYfZsPOyx4BlqUA4I2xU+mrlg+gpcs3ZO9S95U4Q57xSWUZEEzO2OoeandRv8D8RRoASmbksP8ILGVt4flntPpNdO0ElOpwuCtsy/mm4z8HzOQ3Rm2Oyf+A/RNJY2uwrwfheTxhb2jjLMz+X+37W0lk9/lDAt+RJilN4rplwAsg/aePKQLx8AT/26lhSiDqLwpqEt5iXhXHLP3+gNVmr49925JJ5x/KZrv0Jk0ov7L6PhwxPtGn8pKiFISN7Ra8ksCTcdoW8hbx51zuh+e0lr45uE3weNEbJY0r3WVH/saEi8l9u3M1FLcM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(10070799003)(22082099003)(18002099003)(6133799003)(261009221227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261021121427099003)(56012099006)(4143699003)(11063799006)(5023799004)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bDM1MTUwdWxOeHZtWU5OdHYxQisxcWN1Z1VxckNsNmRWWHFlL3dGdHk3aFV4?=
+ =?utf-8?B?UW90dGlGQjJNaThuSG1jQlBrVXhmdDI1a2JJY0cyMGduQnU4V2xTNXMrWGlt?=
+ =?utf-8?B?UFlKdXlpaTQzRFAvZ1l3VmU5WmlMZ09vNDVWeEhYaEp0YXM1SEpUVTEzdWlW?=
+ =?utf-8?B?TWZUdGRvMFdDSWlObzBnNTQwLys4dWFiTDNxcmMwVFY2cG1tV3dnSkFQTC95?=
+ =?utf-8?B?TmEwYkVvRlpHNjFDZEtkVG5qQzhCUzVZNkF5eTZSS3ArTk1YVFhFWmIySXE5?=
+ =?utf-8?B?V1VVajhWU0FHK1NsOURoK0ZnWlNRRklDdjZSNHQ3MUh5cytyTVdYYU1wbi9l?=
+ =?utf-8?B?UDBmaURSM2xlMnM1b3JlNUlhWUhNRjJNZU90cC9VTlRqR2hxbDRKNkEvNlpQ?=
+ =?utf-8?B?K3NvaWtac3dKelFLUGY2d1hZeTEwelR3TGJuVGdPWVkrMWozWmU3ZnFoV1Bi?=
+ =?utf-8?B?S1NPMG9JVkg5dHRmaGFrWmJ1anNoZGw1Q05BVG5YWWVxcWdjMUJTa0dWcmNo?=
+ =?utf-8?B?Qm5yUUUveUk0ZGRqZDVwa3J3a3l4eGJJUzFSUTBmUzZDRWlqNmd6N01KdXpG?=
+ =?utf-8?B?V2dzbFdaMmVTeUhuckdBMVdoYURWZ1lkNXpBTjBNbEcrZUxwWXhTeDBTWFdL?=
+ =?utf-8?B?R0xsT25LcXFGNmgvdGNoRmp1VmpTZzRGNWp2cFdERlpYQVdYM1hXeTAwWjlZ?=
+ =?utf-8?B?TWV0WFBUdnl6bTBBTVB5TWcvdTA3dGxMQ0JoYTNaRmdyVmkvWmRKRWl2TUFp?=
+ =?utf-8?B?ZG5KakFZZEJFSUhuenZlVlNFamdSTkxuN3JSQmhPbFd3TnU1Ty9uUE5wcXdS?=
+ =?utf-8?B?dXB3TXV2ZGVXZWRpRzAwTDBFbWh4N3l0cmtEK0xmbWpxWndldWxPZlpJSVhh?=
+ =?utf-8?B?bjUwMFEzODVDNXUveTlGQjhhRkJzUDdXZTZoc1lGMGl6bnpseC82ZTVtYXVx?=
+ =?utf-8?B?bXNDZWprcld3MndxQ1A2VkxlQ21kTkwrcEJSUmFkd0JpckdPdkxmSW45czRB?=
+ =?utf-8?B?QXFJRytWTWQ2OXJsTlVBWUFGOTVsUnZWMklqYTR2QWVaUjJoRG1ERE00QVYy?=
+ =?utf-8?B?dGYvblVPNFRDUVVCcU03aWJQWW80dzB0NG1udTI5Y0lvTnNrWmxVUTM4S2h0?=
+ =?utf-8?B?b1FBT0dmSmNncWlYL2V4SGVuTzg4NW1XeUR0MFR6Z2Q4aVJHNEFNMUx2U3pQ?=
+ =?utf-8?B?VjVEZm0rNzdJZ1Z2UmtmSmNMOGJpK0VQZS82UzVaZWQ0ZUpDcGhqRlJCWmo4?=
+ =?utf-8?B?cUNyaE1ERmcvRVd4VDNWWXJoWEF2MzU1dVpQMCthWkRieE9obkdLbDJuTVdY?=
+ =?utf-8?B?RjdUQ1JHTFdsL2FINlJSdmZvNGpqcWltQVBqWlVPWCtGMzg0bHdGYjExU1Vm?=
+ =?utf-8?B?YmhMMXdpZ052ejhJUlhuL3YvU1lpem5DT1dzYytQdVFNeGk5QXl5SUlobGs2?=
+ =?utf-8?B?R3pWdC9BSmR0VFplVi9zY2xNZ00wd3NIOGk4akNIQUFUaThuc000NU5Oa2o2?=
+ =?utf-8?B?cUVBSHkyelJmRGVZKzRVQ2hLanN6ZEpycFBYVjQ1WmttY1l5M0F0MWJycjlU?=
+ =?utf-8?B?NXBXQmtMaEtIMnUzenNmRTlwZ2l0SW5lWHA2VW1id2FsWm5HcjhudS9SRWM3?=
+ =?utf-8?B?ZFhzNnp6MU5NeUY2QUNiRXlVelRjeVpDZ00vaThvWU9zeVZ6Sk1MYUM4TUxK?=
+ =?utf-8?B?RWJDSDltdExKSkRqOFRUS1JoUHdhNEN4RFNjTVRrREhaMVlCMGw2V2FUcUh0?=
+ =?utf-8?B?MXJDK0tPOFFpZEgrNnJiMWIzUWU0cVg4Zy8zMkxWLzVNVG1keFg5Sk5saUlp?=
+ =?utf-8?B?Qzk3K3ZRWjNib2VNZE1oelNnVjBrZXNsVmFSNStGWWxyRldaR3BmVFExckho?=
+ =?utf-8?B?Y2pIdU4xckhwOHZLR0xINzhyak50VWJraGVMTWYyNXJlbVpDZWJ6RXhVNlFK?=
+ =?utf-8?B?RXQrcXFJcDZxLzhaK1RiZkhOamIwTHpwenRMOGFNUWVXenYxZ2tqaVJkajUw?=
+ =?utf-8?B?aURnL2FBelEzVFptZkNMdkNEelg3RFczc2ZmN3ZPbkt4WXRTUFkvMHpUSWor?=
+ =?utf-8?B?NTYwbnpKUXVJSDBjTUVBT2djVDVtSlNPZURXWlNmU05QenZWRUc2VTZ0bnBK?=
+ =?utf-8?B?S0hpaVVjOWR4bWhaalF4cGJDUW1mZjA2R1A2MW5YV3N4dEpHOTZpT2tSUUcx?=
+ =?utf-8?B?ejl6Z1VVc3pRN1M3RUlDSkluSmViL0Q2ZGFVLzh6YjVtQzlTRHprTmFCb0dD?=
+ =?utf-8?B?c2ltQUZPR1dIOHg1c0FMUnZ3N0N0YU1QYnh1K2FpVTdZc3dlNVA2ZXJIdUY3?=
+ =?utf-8?B?UjI5WmdVYlVDQTdVdHdRUTVDNGtTQ2NqNkVFYjE5cE8wZWRLT1ZhY3ZoWnVZ?=
+ =?utf-8?Q?CE/FsUK1q7/xp8clXvt+Vb8vBLlGwWrWSI6+GXQAWwAAf?=
+X-MS-Exchange-AntiSpam-MessageData-1: WYvUNWlTyJB/Eg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a17c2e00-a535-4ba7-38c6-08df4fbdbfdc
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:14:09.8284
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: haJ8SgkcPGA25XvttW6COuc1mKXkXb+EFp6OZuUjwdKpaj3dNyy1yUJAGQodmuaq215E7sx077eWC3Cesj8iAQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9706
 
-___bpf_prog_run() dispatches through a static local table of label
-addresses.  Every entry points into the function itself, so the table
-describes one build of the code rather than state shared with the
-running kernel, but klp diff correlates it like any other static local.
+On Mon Nov 30, 2026 at 6:28 PM JST, Eliot Courtney wrote:
+<...>
+> @@ -172,6 +177,88 @@ fn handle_hs_binary(&self, params: &HsBinaryParams) =
+-> Result<u32> {
+>                  );
+>              })
+>      }
+> +
+> +    /// Runs the image of a `GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER` event o=
+n the
+> +    /// falcon core of the GSP falcon, through the generic falcon bootlo=
+ader, and
+> +    /// returns `MAILBOX0` once the image has halted.
+> +    ///
+> +    /// `params` holds the descriptor of the image. The generic falcon b=
+ootloader
+> +    /// loads and starts the image that the descriptor names, per
+> +    /// [`GenericBootloader::run`]. The handler:
+> +    ///
+> +    /// 1. Checks that the descriptor in `params` has the size of
+> +    ///    [`BootloaderDmemDescV2`], and gets the FBIF (Framebuffer Inte=
+rface)
+> +    ///    target that `params` selects.
+> +    /// 2. Waits until GSP-RM has suspended the RISC-V core, for up to f=
+ive
+> +    ///    seconds.
+> +    /// 3. Resets the GSP falcon, which selects the falcon core.
+> +    /// 4. Runs `bootloader` with the descriptor and with
+> +    ///    [`FLCN_ERR_BINARY_NOT_STARTED`] in `MAILBOX0`, and waits unti=
+l the
+> +    ///    falcon core halts, for up to two seconds. The image halts the=
+ falcon
+> +    ///    core when it is done, so the handler learns from the halt tha=
+t the
+> +    ///    image has finished.
+> +    ///
+> +    /// # Errors
+> +    ///
+> +    /// - `EINVAL` if `bootloader` is `None`, if the descriptor size in =
+`params`
+> +    ///   is not the size of [`BootloaderDmemDescV2`], or if the address=
+ space and
+> +    ///   the cache attribute in `params` select no FBIF target.
+> +    /// - `ETIMEDOUT` if GSP-RM has not suspended the RISC-V core within=
+ five
+> +    ///   seconds, or if the falcon core has not halted within two secon=
+ds of
+> +    ///   its start.
+> +    ///
+> +    /// Errors from the reset of the GSP falcon and the run of the bootl=
+oader are
+> +    /// propagated as-is.
+> +    #[expect(dead_code)]
+> +    fn handle_generic_bootloader(
+> +        &self,
+> +        bootloader: Option<&GenericBootloader>,
+> +        params: &GenericBootloaderParams,
+> +    ) -> Result<u32> {
+> +        /// Expected size of the descriptor, in bytes.
+> +        const DMEM_DESC_SIZE: u32 =3D cv!(size_of::<BootloaderDmemDescV2=
+>());
+> +
+> +        let dev =3D self.dev();
+> +        let gsp_falcon =3D self.gsp_falcon;
+> +        let Some(bootloader) =3D bootloader else {
+> +            dev_err!(
+> +                dev,
+> +                "No generic bootloader for the load-and-execute event\n"
+> +            );
+> +            return Err(EINVAL);
+> +        };
 
-That goes wrong in two ways.  When a patch leaves every label in place
-the table is unchanged, the patched function is pointed at the running
-kernel's copy, and every dispatch lands in the original handlers: the
-module builds, loads and reports "patching complete", and the fix never
-runs.  When a patch moves a label the correlated table has changed, and
-klp diff rejects the patch with "changed data", so no fix to such a
-function can be built.
+It looked a bit sus to me that we have a function handling a generic
+bootloader event that can fail because there is no bootloader. And
+indeed this method signature cascaded into more complexity down the
+r000 switch (notably by introducing [1] and more churn during the
+switch).
 
-The fixture is an interpreter in the shape of ___bpf_prog_run(), its
-table filled with a default first as BPF_INSN_MAP() does, built with the
-table in ordinary read-only data and in .data.rel.ro.c_jump_table, where
-__annotate_jump_table puts it.  The test runs five segments, labels
-moving and labels staying, the latter also in a module, and asserts the
-premise of each before the result: the patched function carries its own
-copy of the table, relocated into the new code; an ordinary static
-local of the same function is still correlated; and the table of an
-unchanged function is not pulled in.
+If GSP-RM (a trusted component) asks us to run a bootloader event, this
+means we are capable of running a bootloader and there is no reason to
+second-guess it. WDYT of the patch below? It simplifies things a bit,
+and these simplifications then cascade into the next patch and the r000
+switch.
 
-The segments where no label moves come last, as only they depend on
-the compiler's layout.  The change they make is in the last block: an
-edit to an earlier handler that looked the same size still moved the
-labels after it under Clang.
+[1] https://lore.kernel.org/all/20260918010719.1176945-26-jhubbard@nvidia.c=
+om/
 
-Verified with gcc 11 to 16 and Clang 15 to 19 and 21 to 23 on x86_64,
-and with aarch64 gcc 13 and Clang 18 on Josh Poimboeuf's
-klp-build-arm64-latest: the test fails on mainline; passes with
-"jumptable" added to is_uncorrelated_static_local(), and with a rule
-that leaves uncorrelated any static local whose relocations point
-inside a function rather than at its start; fails at the
-correlated-static check when no static local is correlated; and
-reports a probe skip, never a pass, when the fixture's labels are
-removed.  The same holds with the flags of -Os, IBT, retpoline, call
-padding, kCFI and UBSAN bounds, except that Clang with retpolines
-lowers the computed goto to a switch and keeps no code address in the
-table, which the test reports as a probe skip.  On kernel/bpf/core.o
-from 7.4-rc5 both forms show the same way: a change to the ALU_NEG
-handler is rejected with "changed data", and a change to the text of
-the pr_warn() in default_label builds with ___bpf_prog_run() pointing
-at the running kernel's jumptable.
+diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core=
+/gsp/load_exec.rs
+index 4dbb27dc03a1..1eab4c00e4d3 100644
+--- a/drivers/gpu/nova-core/gsp/load_exec.rs
++++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+@@ -189,10 +189,11 @@ fn handle_hs_binary(&self, params: &HsBinaryParams) -=
+> Result<u32> {
+     /// 1. Checks that the descriptor in `params` has the size of
+     ///    [`BootloaderDmemDescV2`], and gets the FBIF (Framebuffer Interf=
+ace)
+     ///    target that `params` selects.
+-    /// 2. Waits until GSP-RM has suspended the RISC-V core, for up to fiv=
+e
++    /// 2. Loads the generic falcon bootloader image for the GPU's chipset=
+.
++    /// 3. Waits until GSP-RM has suspended the RISC-V core, for up to fiv=
+e
+     ///    seconds.
+-    /// 3. Resets the GSP falcon, which selects the falcon core.
+-    /// 4. Runs `bootloader` with the descriptor and with
++    /// 4. Resets the GSP falcon, which selects the falcon core.
++    /// 5. Runs the bootloader with the descriptor and with
+     ///    [`FLCN_ERR_BINARY_NOT_STARTED`] in `MAILBOX0`, and waits until =
+the
+     ///    falcon core halts, for up to two seconds. The image halts the f=
+alcon
+     ///    core when it is done, so the handler learns from the halt that =
+the
+@@ -200,33 +201,22 @@ fn handle_hs_binary(&self, params: &HsBinaryParams) -=
+> Result<u32> {
+     ///
+     /// # Errors
+     ///
+-    /// - `EINVAL` if `bootloader` is `None`, if the descriptor size in `p=
+arams`
+-    ///   is not the size of [`BootloaderDmemDescV2`], or if the address s=
+pace and
+-    ///   the cache attribute in `params` select no FBIF target.
++    /// - `EINVAL` if the descriptor size in `params` is not the size of
++    ///   [`BootloaderDmemDescV2`], or if the address space and the cache
++    ///   attribute in `params` select no FBIF target.
+     /// - `ETIMEDOUT` if GSP-RM has not suspended the RISC-V core within f=
+ive
+     ///   seconds, or if the falcon core has not halted within two seconds=
+ of
+     ///   its start.
+     ///
+-    /// Errors from the reset of the GSP falcon and the run of the bootloa=
+der are
+-    /// propagated as-is.
++    /// Errors from loading the bootloader, the reset of the GSP falcon, a=
+nd the
++    /// run of the bootloader are propagated as-is.
+     #[expect(dead_code)]
+-    fn handle_generic_bootloader(
+-        &self,
+-        bootloader: Option<&GenericBootloader>,
+-        params: &GenericBootloaderParams,
+-    ) -> Result<u32> {
++    fn handle_generic_bootloader(&self, params: &GenericBootloaderParams) =
+-> Result<u32> {
+         /// Expected size of the descriptor, in bytes.
+         const DMEM_DESC_SIZE: u32 =3D cv!(size_of::<BootloaderDmemDescV2>(=
+));
+=20
+         let dev =3D self.dev();
+         let gsp_falcon =3D self.gsp_falcon;
+-        let Some(bootloader) =3D bootloader else {
+-            dev_err!(
+-                dev,
+-                "No generic bootloader for the load-and-execute event\n"
+-            );
+-            return Err(EINVAL);
+-        };
+=20
+         if params.dmem_desc_size !=3D DMEM_DESC_SIZE {
+             dev_err!(
+@@ -239,6 +229,7 @@ fn handle_generic_bootloader(
+         }
+=20
+         let fbif_target =3D params.fbif_target()?;
++        let bootloader =3D GenericBootloader::new(dev, self.chipset)?;
+=20
+         self.reset_gsp_falcon_after_suspend()?;
 
-Link: https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
----
- .../generic/fixtures/computed_goto_table.c    | 115 +++++++++++++++
- .../tests/generic/test-computed-goto-table.sh | 137 ++++++++++++++++++
- 2 files changed, 252 insertions(+)
- create mode 100644 tools/objtool/tests/generic/fixtures/computed_goto_table.c
- create mode 100755 tools/objtool/tests/generic/test-computed-goto-table.sh
-
-diff --git a/tools/objtool/tests/generic/fixtures/computed_goto_table.c b/tools/objtool/tests/generic/fixtures/computed_goto_table.c
-new file mode 100644
-index 0000000000..e64cb2ff4a
---- /dev/null
-+++ b/tools/objtool/tests/generic/fixtures/computed_goto_table.c
-@@ -0,0 +1,115 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A computed-goto interpreter in the shape of ___bpf_prog_run(): a static
-+ * table of label addresses, filled with a default and then set per opcode,
-+ * and dispatched by "goto *jumptable[op]".
-+ *
-+ * Every entry is the address of a label inside interp() itself, so the table
-+ * describes this build of the function rather than holding state the running
-+ * kernel has accumulated.
-+ *
-+ * The patch changes interp() in one of two ways:
-+ *
-+ *   - by default it changes the op_div handler, which moves the labels laid
-+ *     out after it, so the table's contents change too;
-+ *   - with SAME_SIZE it changes only the value default_label returns, in the
-+ *     last block, so no label moves and the table is identical in both builds.
-+ *
-+ * ANNOTATE puts the tables where the kernel's __annotate_jump_table does with
-+ * CONFIG_OBJTOOL.  Without it they land in ordinary read-only data, as they
-+ * do on a kernel built without objtool.
-+ *
-+ * runs is an ordinary static local of the same function, which must go on
-+ * being the running kernel's copy.  other() has a table of its own and the
-+ * patch does not touch it.
-+ */
-+
-+#ifndef MODNAME
-+#define MODNAME "vmlinux"
-+#endif
-+
-+/* klp diff takes the object's module name from .modinfo */
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=" MODNAME;
-+
-+#ifdef ANNOTATE
-+#define __jump_table_sec __attribute__((section(".data.rel.ro.c_jump_table")))
-+#else
-+#define __jump_table_sec
-+#endif
-+
-+struct insn {
-+	unsigned char code;
-+	int imm;
-+};
-+
-+enum { OP_ADD = 1, OP_SUB, OP_DIV, OP_EXIT };
-+
-+long interp(const struct insn *insn, long acc)
-+{
-+	static unsigned long runs;
-+	/*
-+	 * Filled with a default first, as BPF_INSN_MAP() does, so that every
-+	 * entry carries a relocation to a label of this function.
-+	 */
-+	static const void * const jumptable[256] __jump_table_sec = {
-+		[0 ... 255] = &&default_label,
-+		[OP_ADD]  = &&op_add,
-+		[OP_SUB]  = &&op_sub,
-+		[OP_DIV]  = &&op_div,
-+		[OP_EXIT] = &&op_exit,
-+	};
-+
-+	runs++;
-+
-+select_insn:
-+	goto *jumptable[insn->code];
-+
-+op_add:
-+	acc += insn->imm;
-+	insn++;
-+	goto select_insn;
-+op_sub:
-+	acc -= insn->imm;
-+	insn++;
-+	goto select_insn;
-+op_div:
-+#if defined(PATCHED) && !defined(SAME_SIZE)
-+	acc = insn->imm ? acc / insn->imm : 0;
-+#else
-+	acc = acc / insn->imm;
-+#endif
-+	insn++;
-+	goto select_insn;
-+op_exit:
-+	return acc + runs;
-+default_label:
-+	/*
-+	 * The SAME_SIZE change has to be here, in the last block: an edit to
-+	 * an earlier handler that looks the same size can still move the labels
-+	 * after it (Clang laid out "+ 1" and "+ 2" in op_add differently).
-+	 */
-+#if defined(PATCHED) && defined(SAME_SIZE)
-+	return -2;
-+#else
-+	return -1;
-+#endif
-+}
-+
-+long other(const unsigned char *op, long acc)
-+{
-+	static const void * const table[4] __jump_table_sec = {
-+		&&o_end, &&o_inc, &&o_dec, &&o_end,
-+	};
-+
-+next:
-+	goto *table[*op++ & 3];
-+o_inc:
-+	acc++;
-+	goto next;
-+o_dec:
-+	acc--;
-+	goto next;
-+o_end:
-+	return acc;
-+}
-diff --git a/tools/objtool/tests/generic/test-computed-goto-table.sh b/tools/objtool/tests/generic/test-computed-goto-table.sh
-new file mode 100755
-index 0000000000..46789654c9
---- /dev/null
-+++ b/tools/objtool/tests/generic/test-computed-goto-table.sh
-@@ -0,0 +1,137 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# A computed-goto table travels with the function it belongs to.
-+#
-+# ___bpf_prog_run() dispatches through a static local table of label
-+# addresses.  Those addresses point into the function itself, so the table
-+# describes one build of the code; it is not state to share with the running
-+# kernel.  klp diff correlates it like any other static local, and that goes
-+# wrong in two ways:
-+#
-+#   - When the patch leaves every label where it was, the table's contents
-+#     are unchanged, the patched function is pointed at the running kernel's
-+#     copy, and every dispatch lands in the original handlers.  The module
-+#     builds, loads and reports "patching complete", but the fix never runs.
-+#   - When the patch moves a label, the correlated table has changed, and klp
-+#     diff rejects the patch with "changed data".  No fix to such a function
-+#     can be built.
-+#
-+# A correct patch carries the table with the function, its entries pointing
-+# into the new code, in both cases.  Nothing fails at build or load time in the
-+# first, so only a test notices.
-+#
-+# Report: https://lore.kernel.org/live-patching/CAJATrkz6CgsaAFjeGT_1TuUTxrpVYEo=9rGuobnhpU-LPxv_dA@mail.gmail.com/
-+#
-+# Load-bearing in the fixture: the table is filled with a default first so
-+# that every entry has a relocation into interp(); the SAME_SIZE change is in
-+# the last block, because an edit to an earlier handler moved the labels after
-+# it under Clang although it looked the same size; and the table is named
-+# jumptable, as in the kernel.  Both directions are checked: an ordinary
-+# static local of the same function must still be correlated, and a table of
-+# an unchanged function must not be pulled in.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+# gcc names a static local <var>.<id>, Clang <func>.<var>.
-+local_sym()
-+{
-+	in_symbols orig.o | awk -v v="$1" -v f="$2" '
-+		$4 == "OBJECT" && ($NF ~ ("^" v "[.][0-9]+$") || $NF == f "." v) {
-+			print $NF
-+			exit
-+		}'
-+}
-+
-+# The section a symbol of out.o is defined in.
-+out_sym_section()
-+{
-+	local ndx
-+
-+	ndx="$(out_symbols | awk -v n="$1" '$NF == n && $7 ~ /^[0-9]+$/ { print $7; exit }')"
-+	[ -n "$ndx" ] || return 0
-+	out_sections | sed 's/^ *\[ *//; s/\]//' | awk -v i="$ndx" '$1 == i { print $2; exit }'
-+}
-+
-+# check [cflags...]: one build of the fixture, judged on both sides.
-+check()
-+{
-+	local same_size= table runs other_table sec
-+
-+	case " $* " in *" -DSAME_SIZE "*) same_size=1 ;; esac
-+
-+	# -Wno-override-init stands in for kernel/bpf/Makefile, which builds
-+	# core.o with it: the table is filled with a default and then
-+	# overridden per opcode, which Clang warns about by default.
-+	setup
-+	if [ -n "${MODULE:-}" ]; then
-+		build_module_pair computed_goto_table.c "$MODULE" -Wno-override-init "$@"
-+	else
-+		build_pair computed_goto_table.c -Wno-override-init "$@"
-+	fi
-+	run_checksum
-+
-+	table="$(local_sym jumptable interp)"
-+	runs="$(local_sym runs interp)"
-+	other_table="$(local_sym table other)"
-+	[ -n "$table" ] && [ -n "$runs" ] && [ -n "$other_table" ] ||
-+		fail "[$*] fixture produced no static local symbols" \
-+		     "(jumptable '$table', runs '$runs', table '$other_table')"
-+	assert_input_symbol "$table"
-+
-+	# The premise: the table's entries are relocations into interp's own
-+	# text, and the build pair differs the way this segment needs.  Not
-+	# every configuration keeps a table of code addresses: with retpolines
-+	# Clang lowers the computed goto to a switch, and the table holds no
-+	# address at all, so there is nothing for this test to check.
-+	in_relocs orig.o |
-+		awk '/^Relocation section/ { p = 0 } p; /^Relocation section/ && /data/ { p = 1 }' |
-+		grep -q '[[:space:]]\.text\.interp[[:space:]]' ||
-+		probe_skip "[$*] this compiler built the table without code addresses" \
-+			   "(Clang does with retpolines)"
-+	[ "$(checksum_of orig.o interp)" != "$(checksum_of patched.o interp)" ] ||
-+		fail "[$*] the patch did not change interp"
-+	if [ -n "$same_size" ]; then
-+		[ "$(checksum_of orig.o "$table")" = "$(checksum_of patched.o "$table")" ] ||
-+			probe_skip "[$*] the SAME_SIZE patch moved a label under this compiler"
-+	else
-+		[ "$(checksum_of orig.o "$table")" != "$(checksum_of patched.o "$table")" ] ||
-+			fail "[$*] the patch moved no label, so the table did not change"
-+	fi
-+
-+	run_diff
-+
-+	assert_patched interp
-+	assert_not_patched other
-+
-+	# The table is the patch's own copy, pointing into the new interp
-+	# (klp diff names it by the function symbol, interp + <offset>).
-+	assert_no_klp_sym "$table"
-+	assert_symbol "$table"
-+	sec="$(out_sym_section "$table")"
-+	[ -n "$sec" ] || fail "[$*] '$table' is not defined in the output"
-+	section_relocs "$sec" | awk '$5 == "interp" || $5 == ".text.interp"' | grep -q . ||
-+		fail "[$*] '$table' in the output does not point into the patched interp"
-+
-+	# The other direction: state is still shared, and the table of a
-+	# function the patch does not change stays out.
-+	assert_klp_sym "$runs" "${MODULE:-vmlinux}"
-+	assert_no_symbol "$other_table"
-+
-+	cleanup
-+}
-+
-+# Labels move: rejected as "changed data" today.  Unconditional, so the test
-+# can never skip as a whole.
-+check
-+check -DANNOTATE
-+
-+# Labels stay: the silent case.  Built last, since a compiler which moves a
-+# label anyway can only skip it.
-+check -DSAME_SIZE
-+check -DANNOTATE -DSAME_SIZE
-+
-+# The same in a module: the state it shares is the module's.
-+MODULE=klp_test_mod check -DANNOTATE -DSAME_SIZE
-+
-+pass "computed-goto table carried with its function, whether or not its labels move"
--- 
-2.43.0
 
