@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148970;
-	b=eD/jDlVRIVe5hAA5qdcvdh7dxhr5r8obJS5Y1eiHiirGLB6LvqYbxnLyfe4r2u98ix0A
-	 u6Iw1qbyYwAuLEEr/q6xOZj253G2GsQ2VMuUMMV6vGyluWTP///sJalzdYBaZvijUzxYE
-	 28nJhmGh5gYRPz3kZAXD4oKxmouXwRBDh+8uB+GlU2Q955fpBc0Hn/Zm6JjnXpIoUjgAm
-	 XqEUaf8XXq7KOzHBebfYjAdGQ9gpjCchorJ3o1EhiV7s7Z7R8SVuSNjyuwX3ylP07EAbm
-	 +SSDBvZBE9S7wzPUHqfHxKtsFELuYvz7gPoIiQNSGjpEZL5QEx6SbxQZogonikW3aUQ==
+	t=1796148973;
+	b=IdnR9E+euw+CVzg8xIezykxdfbmCAs7JQxBsouEVUuMI/c9TuhlXXABvpTcFJwSI2qvD
+	 cTm2TeJftvlmkdG08KOMIVfnAtTgzLSCxIwthO1C5FDJDl/3Bhha/Os7QcQp5DWv0RHgI
+	 BxLZojziztw8gTzaI37Ev1VglGkmmCs1Q+jl0O9smHZ9tBEfj59NUTJOJe+mFANNzTGz0
+	 vWByIwkjpLXDWdgmgwceAYueaOE/HjgWtt0H4vIqmES38QzQ4CTKlpaGNeLOYLCP5Tl14
+	 1YifYgsj6RQ4QXFUf/Z46LMD47sSalvBuWBVn3PXKwCQZ8Pji5hVkdXZhYkbQM5vPBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148970;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
-	b=tWh8DZ+mdI+rCTQtIqHMf5QLxT6KjKAwOo2S2uw+Myjo2UBDyOkJyoexsoEjwur/bMAh
-	 Enzz4PYtw4IKp4g3KeHdjJ47w0XvZh+Z15p+x5+f6DCyPGm+xNRxrJ+G5c3+62vFoeIIf
-	 EdIVVMRnYP6Io+tdNtfU3aKDSJgCWnA4KVrZNUGadrlzWrevRaY9YIC6UFhIkb1L8sO7H
-	 HZO2Ec24eNSOSTIfI1WWgzZEYTRv6LUTxeBaF6/GBNjiY9CLtsu4V6nPFnhmwTpv4/ZOc
-	 Rm9UbQg/iSbxhAcUFJBBhyxTIpUY2YU68b5I6nRvfQsOak6pO8K2062iPf/owVdfElw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148973;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=9bhmaW+0WS0TiV7z+k6eqwIi3DlWuyrS8fLiIiLhu3w=;
+	b=S+O+AsPW5ZOXQNZ9cqA1ytaavYXfny2q20H+4aXv0XOZbAOsInLxC/qBMSlJBTjcHjHe
+	 gfWAw6RtxUedZDmdY/EKsuNXQA+vAXcg5OgA1J5m3ss2veCFFq7ExS9HWpM5nzLBHIB1K
+	 g/HmLwdx+ffVKkg4DN3EMSkbtySsAb8AWxP6GdxC91gAk0Xoewne6O7LBdLRnY3cUsY/+
+	 v/lRHUaRrxZ2xoEFv0aAxuQ3nXq/iLVt+TRSPw/b8tLH9srQIFTDnaHuRTbLaoCMZKCcn
+	 IZJWpxOitZ45bmHLYRcQ1Hrulh6T0Cd2tJEyLU06T6oOCElXsG+lAPBC9hzL/0FP6Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrfsPql7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAIB2m1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828DF606A31A;
-	Tue,  1 Dec 2026 18:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCA9606A327;
+	Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrfsPql7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3501F00897;
-	Tue,  1 Dec 2026 18:16:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jAIB2m1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07DF1F00923;
+	Tue,  1 Dec 2026 18:16:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148970;
-	bh=0CN0d/SnP0JN5Md8ohmAS0iciRe9aB6DJK8TEaO46AM=;
-	h=From:Subject:Date:To:Cc;
-	b=GrfsPql7m6KZnZp8LkZLEhuhZ8DAGTerMNktWfAW40z5Pa2EBK7gL3/m36AkQA6A+
-	 5ixQ5jXTLGIQ6Yx8i2x7yh8f3AOoD1uWVUxDPRxa4jdytn0fF209nyZajP6ylRvEQA
-	 986t0RBWIJeLmI/iv4/+oEHA/zpB43PjiM1DMIEGNnsyTkn1U0PArAh3CQkmaPX0Oe
-	 sBFTr1GoGivcxtmn3gCXXK/u42G79vP1Mx5v4yFFV7XP3ffKqlfH2sLo+d54AeUPRX
-	 Ms8LvGjBb8QdPcf/7IC4+EcvcAH93KldaAiRuSXve5QGILFYoaO/H7VO1op0o/s3hw
-	 cyR3fgSrFquXg==
+	s=k20260515; t=1796148973;
+	bh=9bhmaW+0WS0TiV7z+k6eqwIi3DlWuyrS8fLiIiLhu3w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=jAIB2m1+F3GdeNS25TcWJPGcKeIwVakm/50YCtapaJPMffA/7xQjEdbe6HJ4K7ziu
+	 gppwaO+eqmYslu75l/oCobkKjQyubyvhTM2hWlDeGmwoWLmVlalhNPLsaSAYeikRHy
+	 bShz23kyursSLV3cOvmU5/cR+A/HloKteFyKNN+VqoAcJr95/oBTyt/6JyRIJOIPqr
+	 r007AoHe0X+XeMYCYIfEt9ZHa5Mfn2czcA510F9KbFWKE8FnAjYndg9QGA9GZwWpVF
+	 E65LBcA9sjvSdEDWfXZSMEsI8UvNTwbS+ZhFEI251fCQ2UH6Jgo4qAfsMLRsVdj89x
+	 rpPyhIRHPrhJA==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Subject: [PATCH v2 0/4] slab AI fixes
-Date: Tue, 01 Dec 2026 19:16:01 +0100
-Message-Id: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
+Date: Tue, 01 Dec 2026 19:16:02 +0100
+Subject: [PATCH v2 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,57 +54,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOEOD2sC/3WNwQ6CMBBEf4Xs2TVtNSV48j8Mh7YssErAdJFoS
- P/dgmePLzNvZgWhyCRwKVaItLDwNGYwhwJC78aOkJvMYJSxWpsSZXAeHWPLbxJ0yqtzU9oyVB6
- y84y0B1m51T+Wl79TmLeRrdGzzFP87IeL3nr/theNCkOrT956srYy1wfFkYbjFDuoU0pfMuYXJ
- 70AAAA=
-X-Change-ID: 20261127-slab-ai-fixes-a0b04d767c9b
+Message-Id: <20261201-slab-ai-fixes-v2-1-7419dfbd3bac@kernel.org>
+References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
+In-Reply-To: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 To: Harry Yoo <harry@kernel.org>
 Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
  David Rientjes <rientjes@google.com>, 
  Roman Gushchin <roman.gushchin@linux.dev>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
- stable@vger.kernel.orG
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-A bunch of fixes that are marked for stable but not really urgent, based
-on patches from Chris Mason, dispatched to slab maintainers by David.
+A __GFP_NOFAIL slab allocation in a low memory situation may end up
+refilling a whole sheaf from slabs (possibly newly allocated), passing
+the __GFP_NOFAIL to all underlying allocations. This can make the low
+memory condition worse and it's unnecessary, given there's a fallback.
 
-This batch is based on (and intended for) slab/for-7.5/misc
+Given how we use __GFP_NOMEMALLOC for the refill, there are also some
+undesirable corner cases, as reported by Chris Mason. If the allocation
+happens in a PF_MEMALLOC task (which it should not in the first place,
+but there's no guarantee), the following can occur:
 
-Two fixes for sheaf refill with __GFP_NOFAIL allocations and sheaf
-preallocation. Those I've rewritten completely compared to the original
-proposals. May improve slab behavior a bit under low memory conditions.
+    refill_sheaf(gfp | __GFP_NOMEMALLOC)
+      __alloc_pages_slowpath()
+	WARN_ON_ONCE(nofail && PF_MEMALLOC)
+        retry:
+        reserve_flags = 0           /* __GFP_NOMEMALLOC */
+        goto nopage                 /* PF_MEMALLOC */
+        goto retry                  /* __GFP_NOFAIL */
 
-Two fixes related to the rather obscure slub_debug=O boot option, which
-can in theory negatively suprise someone trying to use that mode.
+The allocation will loop without reclaim and no access to memory
+reserves.
 
-Nothing of this should be an exploitable vulnerability, really.
+Additionally the slab page may be marked pfmemalloc, which the sheaf
+refill does not expect and handle:
 
+    refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
+      new_slab()
+        __alloc_pages_may_oom()
+          if (gfp_mask & __GFP_NOFAIL)
+            ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
+      alloc_from_new_slab()       its objects go into the sheaf
+
+Improve or prevent all of the above by dropping __GFP_NOFAIL for the
+sheaf refill. Also perform all adjustments before potentially calling
+alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
+should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
+fallback exists.
+
+One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
+page allocator will now only be reachable from the fallback and thus in
+case such a caller is introduced, might lurk undetected for a while. If
+people think it's an issue, we can duplicate the warning here as well.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
+Cc: stable@vger.kernel.org
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 ---
-Changes in v2:
-- R-b tags from Harry - thanks!
-- Handle more __GFP_NOFAIL creating pfmemalloc slabs more precisely
-  (sashiko) in patch 2, partially via Harry's suggestion.
-- Address non-critical sashiko feedback to preserve SLAB_OBJ_EXT_IN_OBJ
-  in patches 3+4
-- Link to v1: https://patch.msgid.link/20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org
+ mm/slub.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-Chris Mason (2):
-      mm/slab: keep caches that drop debug flags unmergeable
-      mm/slab: clear stale layout values in calculate_sizes()
+diff --git a/mm/slub.c b/mm/slub.c
+index 145a32c334cb..5fd148f11efd 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+ 	if (!allow_spin)
+ 		return NULL;
+ 
++	/*
++	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
++	 * succeed, nor to warn on failure. Leave that to the fallback.
++	 */
++	gfp &= ~__GFP_NOFAIL;
++	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
++
+ 	if (!empty) {
+ 		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
+ 		if (!empty)
+ 			return NULL;
+ 	}
+ 
+-	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
++	if (refill_sheaf(s, empty, gfp)) {
+ 		/*
+ 		 * we must be very low on memory so don't bother
+ 		 * with the barn
 
-Vlastimil Babka (SUSE) (2):
-      mm/slab: drop __GFP_NOFAIL when refilling sheaves
-      mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
-
- mm/slub.c | 75 +++++++++++++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 54 insertions(+), 21 deletions(-)
----
-base-commit: 152bb61a6134d1d2b736cead67f653ce57ba559b
-change-id: 20261127-slab-ai-fixes-a0b04d767c9b
+-- 
+2.56.1
 
