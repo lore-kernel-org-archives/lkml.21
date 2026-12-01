@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159414;
-	b=er+t32/207FLWwZTonRq6GmFUVzg8Xm3g5q0oWkpaqtpfWJmEFH3C5wvNQwbuT2Xhl0w
-	 N761RGiLLEXw4u5RD9fEF2D7zyaOW4in9hOgPG2Gb+FTbT5jAlmJvzLwRvDvMNeR0Qx5A
-	 lK+RkbMW0P5+PeMx/FUOL4Tf2GLnwXqwVknpY38924WcYrft2P4w2J/9qlm8rgf8UCv5/
-	 4AnQC8/gmNekegWAvKNpZupdvYPtkyen8v+IajKWKSLV+D2NIDeY6zIikNHjupH8TWz1s
-	 ZkQ62daJh+W9UQqYZew/nuWKDPBFowdLrOe1eCJLleFMpVT4JF400S+8ESHEUlW04vg==
+	t=1796159420;
+	b=pNWdTlA3oSG+pzR3BFQhpV2IHnIPNaWNg+BlEv+wobZFdDxkFCOCXr/fz56xwPdd4d5J
+	 uKyqj+Oxr1fgcX9jvHJsZVQGlzyd7NQxd/SSpTj3Od73Xsboa6X1+butT0VLTV8oxf9b7
+	 dwFHOtauKLH7AqiEK23gYcAzey4USNXCU7BV3GvGD4RcpJY6DKftqw1by/EpMfs69GPVA
+	 vqE3FkZsp/XM/cRnBFRixnJbuTeLWFyRkK+lLdhQlRSMQNd8mQCpEXq4zYVkXGsboZ4fa
+	 VuGaagSwh5xtE3cxh9TkIPyvC0kkw91DCCq9qnT4B7eCkm0C3B5KPdA4UQt+Weewvfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159414;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=rGYmOGBM5S7Lvc1YUoY7Arm/VJ5dnXcDUght2y6Y4Zg=;
-	b=gOZ5qqy2TFic+UIV7JMywun7aI+9buYTgMCygYbAEzxE1Gwap/hnnUvfvNy0FVjHv4nE
-	 rVElZth3Niza9yB07tUiCSVo2rR3n9Da6X7k0TUFdjEINthkLhb2yA5X+r/2eGVHFyowg
-	 UN9TuZPkLd5Ptt6Sa79ajd3gLRoTKwIC94ys8+pwfGIqOyVeAkb1f/Dk36y+qT5oDzlpL
-	 dCiYYZv4wbQrhYN6Gidxc1gCKG2wx4pvoG6g9B2la/GDhNpxSgQaPxBEmeE4nL7RUJnKr
-	 g3yi/UJ2wrFdzRwTNxwQvlGOV8RZbbTx/wb8qYpMAymN5Ozk2nfwEsnC24UhS6Iv+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159420;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+	b=YsaBWmKfXd4a8Q+RVHXPEy79WfNIEaOqJBsRMp1drUNsnAzrRwroyGxhIkerdSk7dbt3
+	 yMryZtM1hiCi6w7DNN10w981lXpzvFc0Xon7Pq9WbzWo67vdPI2Bq0RIVYnjXDLUoWvNW
+	 IDVe+ogjuW5aKagg7ceCfYI/64u+9omc3FBWMtG9nS1BnT7hwvT79roQhfy+2stZFOlzg
+	 b7jFl7sldmVmfsC8YvjPL/gvwL5oHW3qXxFb8aZDcJnHJQzJBuJ/ZvKYf2CE+bpBQDOUP
+	 myyPKcXSTUVtlddQAwc/IJo1jJ4AnCnnt93Rz8ESot/RqoLUQPwlymwfgcJkBozlwsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFhDYkq2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BEROXLXP;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6BE606A31A;
-	Tue,  1 Dec 2026 21:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A8C606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KFhDYkq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D0DB1F000C1;
-	Tue,  1 Dec 2026 21:10:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796159414;
-	bh=rGYmOGBM5S7Lvc1YUoY7Arm/VJ5dnXcDUght2y6Y4Zg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=KFhDYkq2N+35/+MXm6boi1/2GFlpShFQm6oxWfwLdN34OVPxDGMBSeVIyIPmFHNLf
-	 NjxxE217zIURxEygF7eKeBMm1Gh0k6eOUwDL8VqDIH6hiRE4/6gOwigMzk9x6Y8BK5
-	 nw1NHvock6LnLRtgRgP5crSzTyMa7caKCOvEGSBSBPtaq9wCEguzrtkULR4A6GuL12
-	 a0b6lQRmCE8jfQOTjalhGhYQGGlQlFYTVf/Bn9gY0oJ30VM+Ta6DezFdf37hPv3Z2D
-	 x6BM4WPujcdKvLtbV5I7D9z5P8s7NfS/oJ8+5ajErCeDAiE56vD1FWkldiQCwm93d1
-	 mwgTwRBqbr0xw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34740380821E;
-	Tue,  1 Dec 2026 21:10:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BEROXLXP
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3869865a304so14481093eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:10:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796159419; x=1796764219; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+        b=BEROXLXPU9qB4ob9cYSLYhFp4hlK7r7yUz4SbcQE8B1zBMRXdIx8dJZ9lJRFxRWwKr
+         fDrtt9dm4yEs6PW+DyivDpqLOKERmAsw/61SRzEwmUbwsoGUZY+b9ILHE2lncbagfEhp
+         GZUFbCL7HdqflunzDEFAzDtUr9+wLTE02UaPOozigJaEvZ+8uKnGEHVp30swXw4om5kz
+         GYZeXPKO23Ys/dcfC8g0Ad3ayurZjQOM5slEbmhuoBtJSiV562R4DuxAHLC9SSDvKlWd
+         Dh6W5JsZV2RF6+iSyD/11b4oilxzUTlWAVuGvHABAeUEtcj7GZN7j+hXRJmznVW426Fg
+         4ykQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796159419; x=1796764219;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xCK3fLL1MAsv5tb2PF/vKwAiT+T1LmC8PNox4CvD9Ek=;
+        b=QN+3MPZNKulP2litsBli2bQ0K2y9cgVmIHQ24UAx78Xf53Ixek6JArEpXy69aRu9Ed
+         Ybl+3NfcHfc0BBZgnd2pXLsB+y5Zb3w/K6Uwtq/8bVJ8FPhJ9DHiKYwNsBztMnNGhMbo
+         N6ymXWIs0mxxL3kGAtxEtgjjnzye0vVRzC0U+WHPjL3/XqvohFS2+7tERikQeHPpOyQ3
+         UllHKnzPuBBr1ndcaiX/gbWt+1Jg58WQpwZcAhMsmUsCyWCjGP/G9u+UEvqnsYRA8/gR
+         yCz0j/FdVxURBOzZIcXqml4pVZLSSoUB+lxK15vTqzv8N74eZCPe1+rDDKk0KRWxaWeX
+         Sfnw==
+X-Forwarded-Encrypted: i=1; AL+hErHPdCwpke9+X6qsXuZa2bFsNYc++5198dSxa4ik3zeaaTdndGWZhyTSp/14zov/o2AO1KFyf9u2/7D7uLY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fd9pWOJOrdz4aEozeaJ4seg0LRWm3xGVi4Gqjv4NLi/TjuhET
+	f869jqGaUa8tZIYslufbkZMvrTbrMmyZ9o9G5CS0LImUJAZGmTHXolQbYuw0B1rW4mctNwV3Gwt
+	GRHuef7K/+Un5LPqrSw==
+X-Received: from dycc21.prod.google.com ([2002:a05:693c:60d5:b0:36d:8068:9180])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:693c:4151:10b0:387:27c3:7fae with SMTP id 5a478bee46e88-38727c38792mr2385509eec.30.1796159418774;
+ Tue, 01 Dec 2026 13:10:18 -0800 (PST)
+Date: Tue,  1 Dec 2026 13:10:18 -0800
+In-Reply-To: <aw8ixo21YMqkLQe9@scheduler.schedules>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,55 +78,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next v5 0/5] bpf: Check recursion per task for
- preemptible programs
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179615941303.1009441.12303749398402014879.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 21:10:13 +0000
-References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
-In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
-To: Mike Bazov <mikeba@sentinelone.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+References: <20261201062738.1047159-1-penghuang@google.com> <aw8ixo21YMqkLQe9@scheduler.schedules>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261201211018.41673-1-penghuang@google.com>
+Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
+	Peng Huang <penghuang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+On Tue, Dec 01, 2026 at 11:43:10PM +0300, Kayra Cizmeci wrote:
+> Even Proxy Exec. wouldn't help that much. You can't make a sleeping
+> task run earlier while it is sleeping.
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Right, that's why it's under non-results.  This only helps when the
+holder is runnable and preempted, not blocked on I/O.
 
-On Tue, 01 Dec 2026 17:32:11 +0200 you wrote:
-> fentry, fexit, raw_tp and syscall tracepoint programs can be preempted
-> while they run, but their recursion check is a per-CPU counter:
-> 
->   task A enters prog on CPU 0       prog->active = 1
->   task A is preempted inside prog
->   task B enters prog on CPU 0       dropped, counted as recursion miss
-> 
-> [...]
+> But aside from that if we really want this, I think it would be better
+> to try to make this compatible with Proxy Exec. rather than
+> trying to implement a new mechanism, no :-)?
 
-Here is the summary with links:
-  - [bpf-next,v5,1/5] bpf: Avoid per-CPU private stack in preemptible tracing progs
-    https://git.kernel.org/bpf/bpf-next/c/2a16d9e22383
-  - [bpf-next,v5,2/5] bpf: Mark programs that keep per-CPU state
-    https://git.kernel.org/bpf/bpf-next/c/9e38f12ae067
-  - [bpf-next,v5,3/5] bpf: Check program recursion per task via bpf_ctx
-    https://git.kernel.org/bpf/bpf-next/c/2f381c8fd2ff
-  - [bpf-next,v5,4/5] bpf: Remove the per-CPU recursion counter of programs
-    https://git.kernel.org/bpf/bpf-next/c/a424697a9e2d
-  - [bpf-next,v5,5/5] selftests/bpf: Add preemption recursion test for tracing programs
-    https://git.kernel.org/bpf/bpf-next/c/095b368b4b47
+For writers I agree, once PE supports multi-rq and rwsems.  That's why
+I asked if we should leave writers to PE and only track readers.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+For readers it's harder: there is no single owner pointer (sem->count
+only keeps a count) and multiple readers can run concurrently, so PE
+has no single owner to donate to.  And the series already works with
+CONFIG_SCHED_PROXY_EXEC=y.
 
-
+Thanks,
+Peng
