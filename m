@@ -1,80 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.212.243.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128936;
-	b=2sGKbQFc3oi92bHudtfw1W5DkycK5iQVlfzB3PWgdQWBPLfeuUBujOZU00INSXsjuqh2
-	 O5pYevw24DaEvGywRzLfehNe14cTo/NB/YSUrlOqTlYuPgXqErjVHhbmANhEAAqd2oiPB
-	 w8V1ZjFHKw3iUyo6ILUN3RDMsEX8QvkpZU9tGS66OelcdJwmONMVyRUrccUwDFjMdbtzb
-	 jKFws4HMpdluDK1D0aBmKDHCXP/B0OX3vILV4lX27CgmC8fYCKWc937QzgbU1z3XXoDB4
-	 o6xz4LnndC90OPktxqKsYiqerfU5mrk1NVTSYXnTOErX1JBrh4syUerJdUJwsoB/93w==
+	t=1796129002;
+	b=EeNoWDgL6c26dD1SOeReTI7dHjfm3Jclj+OQHM9+0N2ajm/M1+1ULhL5MlJEaVslPNSI
+	 nhkHCChU34rHDWhBNih823yCrbCWo1ry9g9ny4z8JpzEWv2BuV48P85gGj+3kv+XO5+uS
+	 TandXjVlXNlpfDMdyXPoJeWFOcOf7UizBdyCpxGi5V2pxIv4B7AVoaaCFif72vZNGsymt
+	 fB/HEeZ9B2oM3uKkfmkujhaqfwlVZg5TwJ0KsMFCkOW3Zk2r1VNfBE8UphCCLazSHvRNB
+	 IDudR62P03126dc5KpBCG6ctiZAEczPEcl2OO8TMyocdIPa3CJf4YjhX/9doyBL6nJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128936;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-VADE-SPAMSTATE:X-VADE-SPAMSCORE:
-	 X-VADE-SPAMCAUSE:X-Virus-Status:X-Anti-Virus-Server;
-	bh=D1wMWnDzwfxItvzrJedZaCZibENMPFY2oc/vQf6sodw=;
-	b=MkTagzbppXRfqIan2TnGqdR1vxIazvHLyXvJQoL42XKyodgeO5k8RPVzxto5SGfXVPM5
-	 eaIOoIzrBEwmuhiYTLNW31fjPKvq00/6Ie3/OqExlO1kqtb82b31u2laY3ZBLL3VFpk5a
-	 pJ5gRG9vq3IkMdJLoual7C9bTuYbKOx8RH+KHLG8suZfqD+XWKwC8j2Bxty4rAksalHl7
-	 HgOdkzJBz3kQ/ykcTJxa5IFHPU72lj7t5IAFr1kme4JDNEOJ0GWIO5i6yJVO9SjXGanOz
-	 T9RIanfpVRXKFbXAncWi34NilSfjSfSu5a9gWhfZBbdpNyn37XttXfS3iOmMLDos0jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129002;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:
+	 X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=iXWuwPHSIWBZdnTiFYUVK26HKcZa+LzrumlqrsiVrag=;
+	b=zvzsbX50wwBMGZktvKrhxgxTcPNHTOlLJmZkoRPWylgNaOM2Lihc9LcoTHOzfHK75bJS
+	 +xlXBeTC+7Kl2gh0hGlKmwV3bKqfqBxFLhsJ9w9UDqInjQfOCnQ1ovIqQx+cYwFaPEiy/
+	 9T9HN2oiZQ+VT/G29d3i/uqihWZeYhveCSGKQuIgjDiR1F9tkGajFXKfr0FqutYxmWz9N
+	 ehVyL0bLZ83uhDJi0wFsL8TY5sCEGq1jOah+sx8Tbxq0jHEXvQjgMIjqO6/4GdkeWoQBV
+	 Noz63i5OO4HOMMuGGbhXsEDxZ7WFNhopSoFww1HoXRtzfd01GczjFcsZrTivYrVh6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pisnp.net;
-	spf=pass smtp.mailfrom=pisnp.net;
-	dkim=pass header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b="kmxk/PCQ";
-	arc=none smtp.remote-ip=49.212.243.145
-Received: from www3605.sakura.ne.jp (www3605.sakura.ne.jp [49.212.243.145])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5710A606A327;
-	Tue,  1 Dec 2026 12:42:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5710A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pisnp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pisnp.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pisnp.net header.i=@pisnp.net header.a=rsa-sha256 header.s=rs20260908 header.b=kmxk/PCQ
-Received: from www3605.sakura.ne.jp (localhost [127.0.0.1])
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTP id 6B1CedfK085507;
-	Tue, 1 Dec 2026 21:40:39 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-Received: from hirotakay.c.googlers.com.com (196.15.81.34.bc.googleusercontent.com [34.81.15.196])
-	(authenticated bits=0)
-	by www3605.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6B1CeV2d085445
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Tue, 1 Dec 2026 21:40:38 +0900 (JST)
-	(envelope-from hiro@pisnp.net)
-DKIM-Signature: a=rsa-sha256; bh=D1wMWnDzwfxItvzrJedZaCZibENMPFY2oc/vQf6sodw=;
-        c=relaxed/relaxed; d=pisnp.net;
-        h=From:Message-ID:To:Subject:Date;
-        s=rs20260908; t=1796128839; v=1;
-        b=kmxk/PCQhdvKoHhPlJck9ChrXLhiVVIdW/phoEm0l0kdLT1t2tHATRWW2A6z3Nyi
-         6zpZnerxWLKfkY8zyqrKAdXb8cEA5mC3C2HOdOfQeP9Cv0oAbiSWjwtaNxZ0oRJJ
-         qXq51hE4FOgUnbATFDct6W06s/uz3pdMvvoOJq4RUWJt451r8uEmMC3KTzwzX0Ea
-         bxerOgTxVoB2SXIFls6yO2yYKY2j57G74jswzT0kuOpHYo1udC3qzfs1lBnoAA8K
-         LPEoXha2aWF2Jqw2V4ALZBWe4SrcmYBkegyLNEOZbUd8zBd6ivdsxwR7aaWLuP+F
-         KALZ1jarBjJlUs6PP/67UQ==
-From: Hirotaka Yamagata <hiro@pisnp.net>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-api@vger.kernel.org, "Liam R. Howlett" <liam@infradead.org>,
-        Lorenzo Stoakes <ljs@kernel.org>, David Hildenbrand <david@kernel.org>,
-        Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-        Steven Rostedt <rostedt@goodmis.org>,
-        Masami Hiramatsu <mhiramat@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
-        Roman Gushchin <roman.gushchin@linux.dev>,
-        Shakeel Butt <shakeel.butt@linux.dev>, linux-kernel@vger.kernel.org,
-        linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
-        linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
-        cgroups@vger.kernel.org, John Stultz <jstultz@google.com>,
-        Minchan Kim <minchan@kernel.org>,
-        Alexandre Marciano Gimenez <raging@google.com>,
-        Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Subject: [RFC PATCH v1 1/4] mm: introduce VM_VOLATILE and MADV_VOLATILE/MADV_NONVOLATILE VMA handling
-Date: Tue,  1 Dec 2026 21:40:16 +0900
-Message-ID: <20261201124016.1558756-1-hiro@pisnp.net>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261130083407.2669584-2-hiro@pisnp.net>
-References: <20261130083407.2669584-2-hiro@pisnp.net>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E43D606A31A;
+	Tue,  1 Dec 2026 12:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E43D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
+ (Coremail) ; Tue, 1 Dec 2026 20:43:12 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 20:43:12 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: ALSA: hwdep: single-device teardown kfrees snd_hwdep while user
+  space still holds the node open (UAF)
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+X-CM-CTRLMSGS: =?B?n06YBTiH6nJ5xwDR7hwMki1N8jM=
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_64939_760754768.1796128992002"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,483 +55,294 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-VADE-SPAMSTATE: 0
-X-VADE-SPAMSCORE: -100
-X-VADE-SPAMCAUSE: dmFkZTFURq9JkDFp8LTOOT0SKLkwzsmD5iyNj9jUm5N+BMwNclsDGLmfGe156jMeK+/Kxg0wZ/F9uiJZvFcR7vP4huifzMBywQxm9Y8NHEVkjLfWyZcjBu+Y6YEcorpj4yZv5ERBMHmUtGIzlEBErENuDeD1AO5ksV8wIAkRKxpybdgMJGaEEl6dmH9z74Zgtm9Dkn3GD8uW4MmSnDdyuUkHDwt9g4uBMc6GrhSfk3eJPeIEGXy3FrYh392X3lIX1wUdJWXsBcU+3i3vQo4cUduMM/tQ2eYzqI/MLh5+reBTL7HBAi5Tt8F0aIH2GqbeBctHQmCovACWGz6atk6LE5KyQTO+jcw9H9Q9xgc1T053JDLEIhkHE5zXd0s5IO1bpWCTAGHWR8OChcMcTJaCrwn8Lpcohq3BP4bVgL3lDi6934MLXFLtOr45biuLP5XoSmDqyHrnVctyEJnBpO2KyKHLJwoXuo/dc1894/v6P9j1Hic+p1kC86tGHBzk+RqW++pKApSfNqqVv0Fd/d73vknMHUt1VpzmWWB5WY6QJc6/aCgZViJfsOYmafu0gia5EVmoKdNU7cHoRxKZLJA6N8BLnBWgh3Dkw4Cza4NeZXwqMTI/WZ2ljDtMLoqkCK+CkUS/a+vPgAs/iAoeELGyiQveroN72yPoU8nbWc16A7/lp4uiBw
-X-Virus-Status: clean
-X-Anti-Virus-Server: fsav414.rs.sakura.ne.jp
+Message-ID: <14f8222d.4bc7.1a231a16b02.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IAEQrMCm7c7gwA5rSgA1AA--.10793W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQQIB2sOUnRS8QABsr
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Userspace caches that hold regenerable data (such as decoded images or
-compiled assets) need a way to let the kernel discard cached pages under
-memory pressure without swap I/O, while being notified whether any pages
-were discarded when the range is marked active again.
+------=_Part_64939_760754768.1796128992002
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-Introduce the MADV_VOLATILE (26) and MADV_NONVOLATILE (27) madvise()
-behaviors and the corresponding VM_VOLATILE (VMA_VOLATILE_BIT) VMA flag
-on 64-bit architectures.
+c25kX2h3ZGVwX2ZyZWUoKSAoc291bmQvY29yZS9od2RlcC5jOjMzOS0zNDcpIGtmcmVlcyB0aGUg
+c3RydWN0CnNuZF9od2RlcCB1bmNvbmRpdGlvbmFsbHkgd2hlbiB0aGUgb3duaW5nIGRyaXZlciB0
+ZWFycyB0aGUgZGV2aWNlIGRvd24KdmlhIHNuZF9kZXZpY2VfZnJlZShjYXJkLCBod2RlcCkgLS0g
+dGhlIHBhdGggZXZlcnkgaW5kZXBlbmRlbnQgQUxTQQpzdWItZHJpdmVyIHVzZXMgKHNuZF9lbXV4
+X2RlbGV0ZV9od2RlcCgpIHJ1bnMgaXQgaW4Kc25kX2VtdXhfZnJlZSgpLCByZWFjaGVkIGZyb20g
+c25kLWVtdXgtc3ludGggLyBzbmQtZW11MTBrMS1zeW50aCAvCnNuZC1lbXU4MDAwLXN5bnRoIHJl
+bW92ZSkuICBUaGlzIHRlYXJkb3duIHBhdGggaXMgTk9UIHRoZSBjYXJkLXdpZGUKb25lOiBzbmRf
+Y2FyZF9kaXNjb25uZWN0KCkgaXMgdGhlIG9ubHkgcGxhY2UgdGhhdCByZXZva2VzIG9wZW4gZmls
+ZQpkZXNjcmlwdG9ycyAoaXQgc3dhcHMgZXZlcnkgZmlsZS0+Zl9vcCBmb3Igc25kX3NodXRkb3du
+X2Zfb3BzIGFuZApkcmFpbnMgdXNlciBhY2Nlc3MpLCBhbmQgYSBzaW5nbGUtZGV2aWNlIHNuZF9k
+ZXZpY2VfZnJlZSgpIGJ5cGFzc2VzIGl0CmVudGlyZWx5LiAgQW4gZmQgdGhhdCBpcyAob3Igd2Fz
+KSBvcGVuIG9uIHRoZSBkZXZpY2UgdGhlcmVmb3JlIGtlZXBzCmZpbGUtPnByaXZhdGVfZGF0YSBw
+b2ludGluZyBhdCB0aGUgZnJlZWQgc3RydWN0IHNuZF9od2RlcCB3aXRoCmZfb3AgPT0gc25kX2h3
+ZGVwX2Zfb3BzLCBhbmQgZXZlcnkgc3Vic2VxdWVudCAtLSBvciBpbi1mbGlnaHQgLS0KaW9jdGwv
+cmVhZC9wb2xsL21tYXAvY2xvc2Ugb24gdGhhdCBmZCBkZXJlZmVyZW5jZXMgZnJlZWQgbWVtb3J5
+CihzbmRfaHdkZXBfaW9jdGwoKSBjYWxscyBody0+b3BzLmlvY3RsIG9uIGZyZWVkIG1lbW9yeSwK
+c25kX2h3ZGVwX3JlbGVhc2UoKSByZWFkcyBody0+Y2FyZC0+bW9kdWxlIGFuZCBjYWxscyBody0+
+b3BzLnJlbGVhc2UpLgoKVGhlIGNvcmUgaXRzZWxmIGRvY3VtZW50cyB0aGUgaW50ZW5kZWQgZXhj
+bHVzaXZpdHksIGFuZCB0aGUgaW4tdHJlZQpzdWItZHJpdmVycyB2aW9sYXRlIG5vdGhpbmcgb24g
+dGhlaXIgc2lkZTogdGhlcmUgaXMgc2ltcGx5IG5vCm1lY2hhbmlzbSAob2JqZWN0IHJlZmNvdW50
+LCBmX29wIHJldm9jYXRpb24sIG9yIGRyYWluKSB0aGF0IGEKc2luZ2xlLWRldmljZSB0ZWFyZG93
+biBjb3VsZCB1c2UuICBWZXJpZmllZCBvbiBtYWlubGluZSA3LjMgd2l0aCBhCmRldGVybWluaXN0
+aWMgY29uc3RydWN0aW9uIGRyaXZpbmcgdGhlIHJlYWwgY29yZSBjb2RlOiB0aGUgaW4tZmxpZ2h0
+Cmh3ZGVwIGlvY3RsIGlzIHBhcmtlZCBpbnNpZGUgc25kX2h3ZGVwX2Rldl9kaXNjb25uZWN0KCks
+IHRoZSBmcmVlCmNvbXBsZXRlcyB1bmRlcm5lYXRoLCBhbmQgdGhlIHBhcmtlZCBpb2N0bCByZXN1
+bWVzIG9uIHRoZSBmcmVlZCBvYmplY3QKLS0gIkJVRzogS0FTQU46IHNsYWItdXNlLWFmdGVyLWZy
+ZWUgaW4gc25kX2h3ZGVwX2Rldl9kaXNjb25uZWN0KzB4MTgiCihyZWFkIG9mIHRoZSBmcmVlZCBz
+dHJ1Y3QsIGFsbG9jIHN0YWNrID0gdGhlIHJlYWwgc25kLWVtdXgtc3ludGgKbW9kdWxlJ3Mgc25k
+X2VtdXhfaW5pdF9od2RlcCksIGZvbGxvd2VkIGJ5IGEgNjctcmVwb3J0IGNhc2NhZGUKKF9fa29i
+amVjdF9kZWwgLyB1c2VyLW1lbW9yeS1hY2Nlc3MgLyBfX211dGV4X2xvY2sgZmFtaWxpZXMpIGFz
+IHRoZQppbi1mbGlnaHQgcGF0aCBrZWVwcyB1c2luZyB0aGUgZnJlZWQgb2JqZWN0LiAgQWRkaXRp
+b25hbCBpbi10cmVlCnNoYXBlcyAocmF3bWlkaSwgcGNtKSBzdWZmZXIgdGhlIHNhbWUgZGVmZWN0
+IHRocm91Z2ggdGhlIHNhbWUKc25kX2RldmljZV9mcmVlKCkgcGF0dGVybjsgdGhvc2UgYXJlIHNl
+bnQgYXMgc2VwYXJhdGUgbWFpbHMgYmVjYXVzZQp0aGVpciBmaXggc2NvcGUgZGlmZmVycy4KClRo
+ZSBkZXRhaWxlZCBkZXNjcmlwdGlvbjoKCiogVGVzdCBlbnZpcm9ubWVudCAvIGFmZmVjdGVkIHZl
+cnNpb24gKHN0aWxsIHByZXNlbnQgYXMgb2YgNy40LXJjNSkKCiAgTGludXggdmVyc2lvbiA3LjMu
+MCAoZ2NjIDEzLjMuMCwgR05VIGxkIDIuNDIpICM2IFNNUCBQUkVFTVBUX0RZTkFNSUMKICAtLSB2
+YW5pbGxhIG1haW5saW5lIDcuMywgS0FTQU4sIFFFTVUvS1ZNIHg4Nl82NCBndWVzdCAoMiB2Q1BV
+KS4KICBzb3VuZC9jb3JlL2h3ZGVwLmMgYW5kIHNvdW5kL3N5bnRoL2VtdXgvKiBhcmUgYnl0ZS1p
+ZGVudGljYWwgYmV0d2VlbgogIHRoZSBhdWRpdGVkIHRyZWUgYW5kIHRoZSB2YW5pbGxhIHZlcmlm
+aWNhdGlvbiB0cmVlLgoKKiBNZWNoYW5pc20KCiAgLSBvcGVuOiBzbmRfaHdkZXBfb3BlbigpICho
+d2RlcC5jOjY4LTE0NCkgb25seSBwaW5zIHRoZSBDQVJEIG1vZHVsZQogICAgKHRyeV9tb2R1bGVf
+Z2V0KGh3LT5jYXJkLT5tb2R1bGUpLCBMODgpIGFuZCB0YWtlcyBhIGNhcmQtZGV2aWNlCiAgICBy
+ZWZlcmVuY2UgaW4gc25kX2xvb2t1cF9taW5vcl9kYXRhKCkgKHNvdW5kLmM6OTktMTE2KS4gIFRo
+ZQogICAgc25kX2h3ZGVwIG9iamVjdCBpdHNlbGYgYW5kIHRoZSBvd25pbmcgc3ViLWRyaXZlciBt
+b2R1bGUgZ2V0IG5vCiAgICByZWZlcmVuY2U7IGVtdXggcmVnaXN0ZXJzIG5vIG9wZW4vcmVsZWFz
+ZSBvcHMgYXQgYWxsIChlbXV4X2h3ZGVwLmM6CiAgICBvbmx5IGlvY3RsL2lvY3RsX2NvbXBhdCku
+CgogIC0gdGVhcmRvd246IHNuZF9lbXV4X2RlbGV0ZV9od2RlcCgpIChlbXV4X2h3ZGVwLmM6MTQz
+LTE1MCkgLT4KICAgIHNuZF9kZXZpY2VfZnJlZShjYXJkLCBod2RlcCkgLT4gc25kX2h3ZGVwX2Rl
+dl9kaXNjb25uZWN0KCkKICAgIChod2RlcC5jOjQ1NS00NzM6IHRha2VzIHJlZ2lzdGVyX211dGV4
+ICsgaHdkZXAtPm9wZW5fbXV0ZXgsIHdha2VzCiAgICB3YWl0ZXJzLCB1bnJlZ2lzdGVycyB0aGUg
+bWlub3IgLS0gYnV0IGRvZXMgTk9UIHdhaXQgZm9yCiAgICBod2RlcC0+dXNlZCA9PSAwLCBkb2Vz
+IG5vdCB3YWl0IGZvciBpbi1mbGlnaHQgb3BlcmF0aW9ucywgYW5kIGRvZXMKICAgIG5vdCBzd2Fw
+IGZpbGUtPmZfb3ApIC0+IHNuZF9od2RlcF9mcmVlKCkgTDM0NiBrZnJlZShod2RlcCkuCgogIC0g
+dXNlOiBzbmRfaHdkZXBfaW9jdGwoKSAoTDIzNi0yNTQpIGRlcmVmZXJlbmNlcyBody0+b3BzLmlv
+Y3RsIGFuZAogICAgdGhlIGRyaXZlciBjYWxsYmFjayBkZXJlZmVyZW5jZXMgaHctPnByaXZhdGVf
+ZGF0YSAoPT0gZW11KTsKICAgIHNuZF9od2RlcF9yZWxlYXNlKCkgKEwxNDYtMTYzKSByZWFkcyBo
+dy0+Y2FyZC0+bW9kdWxlIGFuZCBjYWxscwogICAgaHctPm9wcy5yZWxlYXNlLgoKICBUaGUgY2Fy
+ZC1sZXZlbCBwcm90ZWN0aW9uIHRoYXQgbWFrZXMgdGhlIHNhbWUgdGVhcmRvd24gc2FmZSB3aGVu
+IHRoZQogIFdIT0xFIGNhcmQgZ29lcyBhd2F5IChzbmRfY2FyZF9kaXNjb25uZWN0KCkncyBmX29w
+IHN3YXAsCiAgaW5pdC5jOjUwMi01MTgpIGlzIHNpbXBseSBub3Qgb24gdGhpcyBwYXRoLiAgVGhl
+IGluLWZsaWdodCBvcGVuKCkKICB3aW5kb3cgKGJldHdlZW4gdGhlIG1pbm9yIGxvb2t1cCBhbmQg
+dGhlIGF0dGFjaCkgaXMgZXF1YWxseSBleHBvc2VkOgogIGFmdGVyIHRoZSBtaW5vciBpcyB1bnJl
+Z2lzdGVyZWQgYSBsb29rdXAtYmFzZWQgb3BlbiBubyBsb25nZXIKICBoYXBwZW5zLCBidXQgb25l
+IGFscmVhZHkgcGFzdCB0aGUgbG9va3VwIHN0aWxsIHRvdWNoZXMgaHctPiBhZnRlcgogIHRoZSBm
+cmVlLgoKKiBUcmlnZ2VyIG1vZGVsCgogIEEgdXNlciBob2xkcyAvZGV2L3NuZC9od0MqRDIgKHRo
+ZSBlbXV4IGh3ZGVwKSBvcGVuIGFuZCBoYW1tZXJzCiAgaW9jdGxzOyByb290IHJlbW92ZXMgdGhl
+IHN1Yi1kcml2ZXIgKHJtbW9kIHNuZC1lbXV4LXN5bnRoIC8KICBzbmQtZW11MTBrMS1zeW50aCwg
+b3IgdW5iaW5kIG9mIHRoZSBzbmRfc2VxIGRldmljZSBkcml2ZXIpLiAgRXZlcnkKICBvcGVyYXRp
+b24gdGhlIGZkIGlzc3VlcyBhZnRlciB0aGUgZnJlZSAtLSBpbmNsdWRpbmcgaXRzIGZpbmFsCiAg
+Y2xvc2UoKSAtLSBpcyBhIHVzZS1hZnRlci1mcmVlOyBvbiBhbiB1bmxvYWQgdGhlIGZyZWVkIGh3
+ZGVwLT5jYXJkIC8KICAtPm9wcyByZWFkcyBjcmFzaCBvciBjb3JydXB0LiAgQ29uc2VxdWVuY2U6
+IGtlcm5lbCBVQUYgcmVhZC93cml0ZQogIChwb3RlbnRpYWwgcHJpdmlsZWdlIGVzY2FsYXRpb24g
+cHJpbWl0aXZlKSwgc3RhYmxlIGNyYXNoLgoKKiBSZXByb2R1Y2VyIChhdHRhY2hlZDogc3ludGht
+cjAyLmMpIGFuZCByZXN1bHRzIG9uIDcuMyAoc3RpbGwgcHJlc2VudCBhcyBvZiA3LjQtcmM1KQoK
+ICBzeW50aG1yMDIuYyByZWdpc3RlcnMgYSByZWFsIGVtdXggb24gYSB2aXJ0dWFsIGNhcmQgKGV4
+cG9ydGVkLUFQSQogIHNoYXBlIG9mIHNuZF9lbXUxMGsxX3N5bnRoX3Byb2JlKCkpLCBhIHVzZXJz
+cGFjZSBoZWxwZXIgb3BlbnMgdGhlCiAgcmVhbCAvZGV2L3NuZC9od0MwRDAgYW5kIGhhbW1lcnMg
+U05EUlZfRU1VWF9JT0NUTF8qIGlvY3RscywgYW5kIHRoZQogIGNvbnRyb2xsZWQgcGxhbiBwZXJm
+b3JtcyB0aGUgZXhhY3Qgc25kX2VtdTEwazFfc3ludGhfcmVtb3ZlKCkgYm9keQogIChzbmRfZW11
+eF9mcmVlKCkgLT4gc25kX2VtdXhfZGVsZXRlX2h3ZGVwKCkgLT4gc25kX2RldmljZV9mcmVlKCkp
+CiAgd2l0aCBhIGtwcm9iZSBwYXJraW5nIHRoZSBkaXNjb25uZWN0IGNhbGxiYWNrIHNvIHRoZSBm
+cmVlIGxhbmRzCiAgYWdhaW5zdCBhbiBpbi1mbGlnaHQgb3BlcmF0aW9uLiAgTmVlZHMgQ09ORklH
+X1NORF9TRVFVRU5DRVI9eSwKICBzbmQtZW11eC1zeW50aC5rbywgc25kLXJhd21pZGkvc25kLXNl
+cS12aXJtaWRpICh2aXJtaWRpIG9wdGlvbmFsIGZvcgogIHRoaXMgcGxhbikuCgogIFJlc3VsdHMg
+KDcuMywgMiB2Q1BVKTogMTQgS0FTQU4gcmVwb3J0czsgZmlyc3QgcmVwb3J0CiAgInNsYWItdXNl
+LWFmdGVyLWZyZWUgaW4gc25kX2h3ZGVwX2Rldl9kaXNjb25uZWN0KzB4MTgiIHdpdGggdGhlCiAg
+YWxsb2NhdGlvbiBmcm9tIHNuZF9lbXV4X2luaXRfaHdkZXAgW3NuZF9lbXV4X3N5bnRoXSAodGhl
+IHJlYWwKICBtb2R1bGUpIC0tIGkuZS4gdGhlIGZyZWVkIG9iamVjdCBpcyB0aGUgaHdkZXAgcmVn
+aXN0ZXJlZCBieSB0aGUgcmVhbAogIGRyaXZlci4gIEZ1bGwgcmVwb3J0IGluIHRoZSBldmlkZW5j
+ZSBmaWxlLiAgVGhlIHNhbWUgY29uc3RydWN0aW9uCiAgd2FzIHByZXZpb3VzbHkgdmVyaWZpZWQg
+d2l0aCB0aGUgaW9jdGwtcmVhZGVyIHZhcmlhbnQgKDExOSByZXBvcnRzLAogIHNuZF9od2RlcF9p
+b2N0bCsweDExZiAvIHNuZF9lbXV4X2h3ZGVwX2lvY3RsKzB4NzMpIGluIGFuIGVhcmxpZXIKICBy
+b3VuZCBvZiB0aGlzIGVudmlyb25tZW50LgoKKiBQYXRjaAoKCiAgc25kX2VtdXhfZGVsZXRlX2h3
+ZGVwKCkgKGFuZCBhbnkgb3RoZXIgaW5kZXBlbmRlbnQgdGVhcmRvd24gcGF0aCkKICBjYWxscyBz
+bmRfZGV2aWNlX2ZyZWUoY2FyZCwgaHdkZXApLCB3aGljaCBrZnJlZXMgdGhlIHN0cnVjdCBzbmRf
+aHdkZXAKICB3aXRob3V0IHdhaXRpbmcgZm9yIGh3ZGVwLT51c2VkIHRvIGRyb3A6IG9wZW4gZmls
+ZSBkZXNjcmlwdG9ycyBrZWVwCiAgZmlsZS0+cHJpdmF0ZV9kYXRhIHBvaW50aW5nIGF0IHRoZSBm
+cmVlZCBvYmplY3Qgd2l0aCB0aGUgcmVhbAogIHNuZF9od2RlcF9mX29wcywgYW5kIHRoZWlyIGlu
+LWZsaWdodCBvciBzdWJzZXF1ZW50IG9wZXJhdGlvbnMgYXJlCiAgdXNlLWFmdGVyLWZyZWVzLiAg
+VGhlIGNhcmQtd2lkZSBwYXRoIChzbmRfY2FyZF9kaXNjb25uZWN0KCkpIHN3YXBzCiAgZmlsZS0+
+Zl9vcCBmb3Igc25kX3NodXRkb3duX2Zfb3BzLCBidXQgYSBzaW5nbGUtZGV2aWNlIHRlYXJkb3du
+IG5ldmVyCiAgcnVucyBpdC4KCiAgUmVmdXNlIHRoZSBmcmVlIHdoaWxlIGh3ZGVwLT51c2VkID4g
+MDogX19zbmRfZGV2aWNlX2ZyZWUoKSBzdGlsbAogIHVubGlua3MgYW5kIGZyZWVzIHRoZSBzdHJ1
+Y3Qgc25kX2RldmljZSB3cmFwcGVyIChzbyB0aGUgY2FyZCBuZXZlcgogIHJldmlzaXRzIHRoZSBk
+ZXZpY2UpLCBwcmludHMgdGhlIHN0YW5kYXJkICJkZXZpY2UgZnJlZSBmYWlsdXJlIgogIGRpYWdu
+b3N0aWMsIGFuZCB0aGUgb2JqZWN0IHN0YXlzIHZhbGlkIGZvciB0aGUgb3BlbiBkZXNjcmlwdG9y
+cy4KICBUaGlzIHRyYWRlcyBhIGJvdW5kZWQgbGVhayBpbiB0aGUgZm9yY2VkLXRlYXJkb3duIGNv
+cm5lciBmb3IgYQogIGtlcm5lbCBtZW1vcnktc2FmZXR5IGJ1Zy4KCiAgLS0tCiAgIHNvdW5kL2Nv
+cmUvaHdkZXAuYyB8IDE0ICsrKysrKysrKysrLS0tCiAgIDEgZmlsZSBjaGFuZ2VkLCAxMSBpbnNl
+cnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQoKICBkaWZmIC0tZ2l0IGEvc291bmQvY29yZS9od2Rl
+cC5jIGIvc291bmQvY29yZS9od2RlcC5jCiAgLS0tIGEvc291bmQvY29yZS9od2RlcC5jCiAgKysr
+IGIvc291bmQvY29yZS9od2RlcC5jCiAgQEAgLTMzNiwxNyArMzM2LDI1IEBAIHN0YXRpYyBjb25z
+dCBzdHJ1Y3QgZmlsZV9vcGVyYXRpb25zIHNuZF9od2RlcF9mX29wcyA9IHsKICAgCiAgLXN0YXRp
+YyB2b2lkIHNuZF9od2RlcF9mcmVlKHN0cnVjdCBzbmRfaHdkZXAgKmh3ZGVwKQogICtzdGF0aWMg
+aW50IHNuZF9od2RlcF9mcmVlKHN0cnVjdCBzbmRfaHdkZXAgKmh3ZGVwKQogICB7CiAgIAlpZiAo
+IWh3ZGVwKQogIC0JCXJldHVybjsKICArCQlyZXR1cm4gMDsKICArCWlmIChod2RlcC0+dXNlZCkg
+ewogICsJCWRldl93YXJuKGh3ZGVwLT5kZXYsICJod2RlcCBpcyBzdGlsbCBvcGVuICglZCB1c2Vy
+cyksICIKICArCQkJICJub3QgZnJlZWluZ1xuIiwgaHdkZXAtPnVzZWQpOwogICsJCXJldHVybiAt
+RUJVU1k7CiAgKwl9CiAgIAlpZiAoaHdkZXAtPnByaXZhdGVfZnJlZSkKICAgCQlod2RlcC0+cHJp
+dmF0ZV9mcmVlKGh3ZGVwKTsKICAgCXB1dF9kZXZpY2UoaHdkZXAtPmRldik7CiAgIAlrZnJlZSho
+d2RlcCk7CiAgKwlyZXR1cm4gMDsKICAgfQogIEBACiAgIHN0YXRpYyBpbnQgc25kX2h3ZGVwX2Rl
+dl9mcmVlKHN0cnVjdCBzbmRfZGV2aWNlICpkZXZpY2UpCiAgIHsKICAgCXN0cnVjdCBzbmRfaHdk
+ZXAgKmh3ZGVwID0gZGV2aWNlLT5kZXZpY2VfZGF0YTsKICAgCiAgLQlzbmRfaHdkZXBfZnJlZShk
+ZXZpY2UtPmRldmljZV9kYXRhKTsKICAtCXJldHVybiAwOwogICsJcmV0dXJuIHNuZF9od2RlcF9m
+cmVlKGRldmljZS0+ZGV2aWNlX2RhdGEpOwogICB9CiAgIC0tIAogICAyLjQzLjAKCgogIFBsZWFz
+ZSBrZWVwIG1lIGluIENjOyBJIGFtIG5vdCBzdWJzY3JpYmVkIHRvIHRoZSBsaXN0cy4KClJlZ2Fy
+ZHMsCkhhbnhpYW5nIFh1Cnh1aHhAaHVzdC5lZHUuY24K
+------=_Part_64939_760754768.1796128992002
+Content-Type: text/plain; name=synthmr02.c
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="synthmr02.c"
 
-Check the whole range in check_volatile_range() before changing any VMA.
-Unmapped holes fail with -ENOMEM. File-backed, hugetlb, mixedmap and
-special VMAs fail with -EINVAL. MADV_VOLATILE additionally fails on
-mlocked VMAs (-EINVAL), because mlocked memory is not purged, and on
-mseal()ed VMAs (-EPERM), because sealed memory must not be discarded.
-MADV_NONVOLATILE stays allowed on mlocked and sealed VMAs. Conversely,
-mseal() fails with -EBUSY and seals nothing if its range contains a
-volatile page: MADV_NONVOLATILE first, then retry.
-
-The check also fails with -ENOMEM up front if the boundary splits would
-exceed max_map_count, so the usual failures change nothing. Only an
-allocation failure inside a split or merge can leave a prefix of the
-range changed. The start address is untagged, as for the other
-behaviors.
-
-Disallow MADV_VOLATILE and MADV_NONVOLATILE in process_madvise()
-(vector_madvise()), as its byte-count return value cannot unambiguously
-represent the positive purge status (1) returned by MADV_NONVOLATILE.
-
-Also expose the "vo" mnemonic in /proc/<pid>/smaps and mmflags
-tracepoints.
-
-Based on the earlier volatile ranges series by John Stultz and Minchan
-Kim.
-
-Link: https://lore.kernel.org/1398806483-19122-1-git-send-email-john.stultz@linaro.org
-Cc: John Stultz <jstultz@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Alexandre Marciano Gimenez <raging@google.com>
-Cc: Tatsuyuki Ishi <ishitatsuyuki@google.com>
-Signed-off-by: Hirotaka Yamagata <hiro@pisnp.net>
----
-This patch is only to adapt to Google's internal rules. Reviewer feedback on
-alternate implementations (including the possible use of MAP_DROPPABLE) will
-be addressed soon.
-
-Changes since v1:
-- Add Google LLC copyright and author headers to include/linux/mvolatile.h
-  and mm/mvolatile.c.
-
- MAINTAINERS                            |   2 +
- fs/proc/task_mmu.c                     |   1 +
- include/linux/mm.h                     |  12 ++
- include/linux/mvolatile.h              |  22 ++++
- include/trace/events/mmflags.h         |   7 ++
- include/uapi/asm-generic/mman-common.h |   3 +
- mm/Makefile                            |   2 +-
- mm/madvise.c                           |  29 +++++
- mm/mseal.c                             |  20 ++++
- mm/mvolatile.c                         | 145 +++++++++++++++++++++++++
- 10 files changed, 242 insertions(+), 1 deletion(-)
- create mode 100644 include/linux/mvolatile.h
- create mode 100644 mm/mvolatile.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3a19da74d00c..390c2197b3d8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17528,8 +17528,10 @@ L:	linux-mm@kvack.org
- S:	Maintained
- W:	http://www.linux-mm.org
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-+F:	include/linux/mvolatile.h
- F:	include/uapi/asm-generic/mman-common.h
- F:	mm/madvise.c
-+F:	mm/mvolatile.c
- 
- MEMORY TECHNOLOGY DEVICES (MTD)
- M:	Miquel Raynal <miquel.raynal@bootlin.com>
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 5c54aebe2118..4bd0085f008a 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1248,6 +1248,7 @@ static void show_smap_vma_flags(struct seq_file *m, struct vm_area_struct *vma)
- #endif
- #ifdef CONFIG_64BIT
- 		[ilog2(VM_SEALED)] = "sl",
-+		[ilog2(VM_VOLATILE)] = "vo",
- #endif
- 	};
- 	size_t i;
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index dd09c438fa23..0f9373c40274 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -355,6 +355,9 @@ enum {
- 	DECLARE_VMA_BIT(UFFD_MINOR, 41),
- 	DECLARE_VMA_BIT(SEALED, 42),
- 	DECLARE_VMA_BIT(UFFD_RWP, 43),
-+#ifdef CONFIG_64BIT
-+	DECLARE_VMA_BIT(VOLATILE, 44),
-+#endif
- 	/* Flags that reuse flags above. */
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT0, HIGH_ARCH_0),
- 	DECLARE_VMA_BIT_ALIAS(PKEY_BIT1, HIGH_ARCH_1),
-@@ -532,9 +535,13 @@ enum {
- #ifdef CONFIG_64BIT
- #define VM_ALLOW_ANY_UNCACHED	INIT_VM_FLAG(ALLOW_ANY_UNCACHED)
- #define VM_SEALED		INIT_VM_FLAG(SEALED)
-+#define VM_VOLATILE		INIT_VM_FLAG(VOLATILE)
-+#define VMA_VOLATILE		mk_vma_flags(VMA_VOLATILE_BIT)
- #else
- #define VM_ALLOW_ANY_UNCACHED	VM_NONE
- #define VM_SEALED		VM_NONE
-+#define VM_VOLATILE		VM_NONE
-+#define VMA_VOLATILE		EMPTY_VMA_FLAGS
- #endif
- #if defined(CONFIG_64BIT) || defined(CONFIG_PPC32)
- #define VM_DROPPABLE		INIT_VM_FLAG(DROPPABLE)
-@@ -1561,6 +1568,11 @@ static inline bool vma_is_anonymous(const struct vm_area_struct *vma)
- 	return !vma->vm_ops;
- }
- 
-+static inline bool vma_is_volatile(const struct vm_area_struct *vma)
-+{
-+	return vma_test_single_mask(vma, VMA_VOLATILE);
-+}
-+
- /*
-  * Indicate if the VMA is a heap for the given task; for
-  * /proc/PID/maps that is the heap of the main task.
-diff --git a/include/linux/mvolatile.h b/include/linux/mvolatile.h
-new file mode 100644
-index 000000000000..224fcafefcdb
---- /dev/null
-+++ b/include/linux/mvolatile.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright 2026 Google LLC
-+ * Author: Hirotaka Yamagata <hiro@pisnp.net>
-+ */
-+#ifndef _LINUX_MVOLATILE_H
-+#define _LINUX_MVOLATILE_H
-+
-+#include <linux/mm_types.h>
-+
-+#ifdef CONFIG_64BIT
-+int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+		     unsigned long end, int behavior);
-+#else
-+static inline int madvise_volatile(struct mm_struct *mm, unsigned long start,
-+				   unsigned long end, int behavior)
-+{
-+	return -EINVAL;
-+}
-+#endif
-+
-+#endif /* _LINUX_MVOLATILE_H */
-diff --git a/include/trace/events/mmflags.h b/include/trace/events/mmflags.h
-index 935893e5ea53..cda8b8ec7b53 100644
---- a/include/trace/events/mmflags.h
-+++ b/include/trace/events/mmflags.h
-@@ -198,6 +198,12 @@ IF_HAVE_PG_ARCH_3(arch_3)
- # define IF_HAVE_VM_DROPPABLE(flag, name)
- #endif
- 
-+#ifdef CONFIG_64BIT
-+# define IF_HAVE_VM_VOLATILE(flag, name) {flag, name},
-+#else
-+# define IF_HAVE_VM_VOLATILE(flag, name)
-+#endif
-+
- #define __def_vmaflag_names						\
- 	{VM_READ,			"read"		},		\
- 	{VM_WRITE,			"write"		},		\
-@@ -233,6 +239,7 @@ IF_HAVE_VM_SOFTDIRTY(VM_SOFTDIRTY,	"softdirty"	)		\
- 	{VM_HUGEPAGE,			"hugepage"	},		\
- 	{VM_NOHUGEPAGE,			"nohugepage"	},		\
- IF_HAVE_VM_DROPPABLE(VM_DROPPABLE,	"droppable"	)		\
-+IF_HAVE_VM_VOLATILE(VM_VOLATILE,	"volatile")			\
- 	{VM_MERGEABLE,			"mergeable"	}		\
- 
- #define show_vma_flags(flags)						\
-diff --git a/include/uapi/asm-generic/mman-common.h b/include/uapi/asm-generic/mman-common.h
-index ef1c27fa3c57..cfaa94aea62a 100644
---- a/include/uapi/asm-generic/mman-common.h
-+++ b/include/uapi/asm-generic/mman-common.h
-@@ -79,6 +79,9 @@
- 
- #define MADV_COLLAPSE	25		/* Synchronous hugepage collapse */
- 
-+#define MADV_VOLATILE	26		/* Mark pages as volatile */
-+#define MADV_NONVOLATILE 27		/* Mark pages non-volatile, report if purged */
-+
- #define MADV_GUARD_INSTALL 102		/* fatal signal on access to range */
- #define MADV_GUARD_REMOVE 103		/* unguard range */
- 
-diff --git a/mm/Makefile b/mm/Makefile
-index e7245cb88c66..b4811b6e7a15 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -45,7 +45,7 @@ mmu-$(CONFIG_MMU)	+= process_vm_access.o
- endif
- 
- ifdef CONFIG_64BIT
--mmu-$(CONFIG_MMU)	+= mseal.o
-+mmu-$(CONFIG_MMU)	+= mseal.o mvolatile.o
- endif
- 
- obj-y			:= filemap.o mempool.o oom_kill.o fadvise.o \
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 96f2387b2f46..d9d9d5a7221f 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -33,6 +33,7 @@
- #include <linux/shmem_fs.h>
- #include <linux/mmu_notifier.h>
- #include <linux/swap_ops.h>
-+#include <linux/mvolatile.h>
- 
- #include <asm/tlb.h>
- 
-@@ -1548,6 +1549,8 @@ madvise_behavior_valid(int behavior)
- 	case MADV_KEEPONFORK:
- 	case MADV_GUARD_INSTALL:
- 	case MADV_GUARD_REMOVE:
-+	case MADV_VOLATILE:
-+	case MADV_NONVOLATILE:
- #ifdef CONFIG_MEMORY_FAILURE
- 	case MADV_SOFT_OFFLINE:
- 	case MADV_HWPOISON:
-@@ -1967,9 +1970,15 @@ static int madvise_do_behavior(unsigned long start, size_t len_in,
-  *		triggering read faults if required
-  *  MADV_POPULATE_WRITE - populate (prefault) page tables writable by
-  *		triggering write faults if required
-+ *  MADV_VOLATILE - mark pages in the given range as volatile, allowing
-+ *		the kernel to purge them under memory pressure.
-+ *  MADV_NONVOLATILE - mark pages in the given range as non-volatile and
-+ *		report if any pages in the range were purged.
-  *
-  * return values:
-  *  zero    - success
-+ *  1       - success, and at least one page in the range was purged
-+ *		(MADV_NONVOLATILE only).
-  *  -EINVAL - start + len < 0, start is not page-aligned,
-  *		"behavior" is not a valid value, or application
-  *		is attempting to release locked or shared pages,
-@@ -1999,6 +2008,18 @@ int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int beh
- 	if (error || !len_in)
- 		return error;
- 
-+	/*
-+	 * The volatile behaviors validate the whole range before changing any
-+	 * VMA, and MADV_NONVOLATILE can return 1, so they do not use the
-+	 * per-VMA walk below.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE) {
-+		if (!PAGE_ALIGNED(len_in))
-+			return -EINVAL;
-+		start = get_untagged_addr(mm, start);
-+		return madvise_volatile(mm, start, start + len_in, behavior);
-+	}
-+
- 	error = madvise_lock(&madv_behavior);
- 	if (error)
- 		return error;
-@@ -2028,6 +2049,14 @@ static ssize_t vector_madvise(struct mm_struct *mm, struct iov_iter *iter,
- 		.tlb = &tlb,
- 	};
- 
-+	/*
-+	 * process_madvise() returns a byte count, which cannot carry the purge
-+	 * report of MADV_NONVOLATILE. Reject MADV_VOLATILE as well, it is of no
-+	 * use without its counterpart.
-+	 */
-+	if (behavior == MADV_VOLATILE || behavior == MADV_NONVOLATILE)
-+		return -EINVAL;
-+
- 	total_len = iov_iter_count(iter);
- 
- 	ret = madvise_lock(&madv_behavior);
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..058b2194fb1b 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -32,6 +32,24 @@ static bool range_contains_unmapped(unsigned long start, unsigned long end)
- 	return prev_end < end;
- }
- 
-+/*
-+ * Sealed memory must not be discarded, so refuse to seal volatile memory that
-+ * reclaim may purge: madvise(MADV_NONVOLATILE) first, then retry. Check every
-+ * VMA before sealing any, so that a refused mseal() changes nothing.
-+ */
-+static bool range_contains_volatile(unsigned long start, unsigned long end)
-+{
-+	VMA_ITERATOR(vmi, current->mm, start);
-+	struct vm_area_struct *vma;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma_is_volatile(vma))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int __mseal_range(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-@@ -75,6 +93,8 @@ static int mseal_range(unsigned long start, unsigned long end)
- 		return err;
- 	if (range_contains_unmapped(start, end))
- 		err = -ENOMEM;
-+	else if (range_contains_volatile(start, end))
-+		err = -EBUSY;
- 	else
- 		err = __mseal_range(start, end);
- 	mmap_write_unlock(current->mm);
-diff --git a/mm/mvolatile.c b/mm/mvolatile.c
-new file mode 100644
-index 000000000000..207a39eeba64
---- /dev/null
-+++ b/mm/mvolatile.c
-@@ -0,0 +1,145 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2014, LG Electronics, Minchan Kim <minchan@kernel.org>
-+ * Copyright (C) 2014 Linaro Ltd., John Stultz <john.stultz@linaro.org>
-+ * Copyright 2026 Google LLC
-+ * Author: Hirotaka Yamagata <hiro@pisnp.net>
-+ */
-+#include <linux/syscalls.h>
-+#include <linux/mvolatile.h>
-+#include <linux/mm_inline.h>
-+#include <linux/pagemap.h>
-+#include <linux/rmap.h>
-+#include <linux/hugetlb.h>
-+#include <linux/mmu_notifier.h>
-+#include <linux/pgtable.h>
-+#include <linux/mman.h>
-+#include <linux/swap.h>
-+#include <linux/swapops.h>
-+#include <linux/pagewalk.h>
-+#include "internal.h"
-+#include "vma.h"
-+
-+static int check_volatile_range(struct mm_struct *mm, unsigned long start,
-+				unsigned long end, int behavior)
-+{
-+	VMA_ITERATOR(vmi, mm, start);
-+	unsigned long prev_end = start;
-+	struct vm_area_struct *vma;
-+	bool make_volatile = behavior == MADV_VOLATILE;
-+	int splits = 0;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		if (vma->vm_start > prev_end)
-+			return -ENOMEM;
-+
-+		if (vma_test_any_mask(vma, VMA_SPECIAL_FLAGS) ||
-+		    vma_test_any(vma, VMA_MIXEDMAP_BIT, VMA_HUGETLB_BIT))
-+			return -EINVAL;
-+
-+		if (vma->vm_file)
-+			return -EINVAL;
-+
-+		/*
-+		 * Mlocked memory is not purged and sealed memory must not be
-+		 * discarded, so neither may become volatile. MADV_NONVOLATILE
-+		 * stays allowed.
-+		 */
-+		if (make_volatile && vma_test(vma, VMA_LOCKED_BIT))
-+			return -EINVAL;
-+		if (make_volatile && vma_is_sealed(vma))
-+			return -EPERM;
-+
-+		/* Only the first and last VMA can need a split. */
-+		if (vma_is_volatile(vma) != make_volatile)
-+			splits += (vma->vm_start < start) + (vma->vm_end > end);
-+
-+		prev_end = vma->vm_end;
-+	}
-+
-+	if (prev_end < end)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Fail before changing any VMA if the splits would exceed
-+	 * max_map_count, rather than in split_vma() after earlier VMAs have
-+	 * been changed.
-+	 */
-+	if (splits && mm->map_count + splits > get_sysctl_max_map_count())
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+/**
-+ * madvise_volatile() - Mark or unmark the VMAs in [start, end) volatile
-+ * @mm: target mm_struct
-+ * @start: start address, page aligned
-+ * @end: end address (exclusive), page aligned
-+ * @behavior: %MADV_VOLATILE or %MADV_NONVOLATILE
-+ *
-+ * The whole range is checked before any VMA is changed, so unmapped holes,
-+ * unsupported VMAs and VMA splits beyond max_map_count fail with nothing
-+ * changed. Only an allocation failure while splitting or merging a VMA can
-+ * leave a prefix of the range changed.
-+ *
-+ * Return: 0 on success or a negative errno.
-+ */
-+int madvise_volatile(struct mm_struct *mm, unsigned long start, unsigned long end, int behavior)
-+{
-+	VMA_ITERATOR(vmi, mm, start);
-+	struct vm_area_struct *vma, *prev;
-+	int ret = 0;
-+
-+	if (start >= TASK_SIZE || end > TASK_SIZE)
-+		return -EINVAL;
-+
-+	if (mmap_write_lock_killable(mm))
-+		return -EINTR;
-+
-+	ret = check_volatile_range(mm, start, end, behavior);
-+	if (ret)
-+		goto out;
-+
-+	vma = vma_iter_load(&vmi);
-+	prev = vma_prev(&vmi);
-+	if (start > vma->vm_start)
-+		prev = vma;
-+
-+	for_each_vma_range(vmi, vma, end) {
-+		const unsigned long curr_start = max(vma->vm_start, start);
-+		const unsigned long curr_end = min(vma->vm_end, end);
-+		vma_flags_t vma_flags = vma->flags;
-+
-+		if (behavior == MADV_VOLATILE) {
-+			if (!vma_is_volatile(vma)) {
-+				vma_flags_set(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_set_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		} else { /* MADV_NONVOLATILE */
-+			if (vma_is_volatile(vma)) {
-+				vma_flags_clear(&vma_flags, VMA_VOLATILE_BIT);
-+				vma = vma_modify_flags(&vmi, prev, vma, curr_start,
-+						       curr_end, &vma_flags);
-+				if (IS_ERR(vma)) {
-+					ret = PTR_ERR(vma);
-+					goto out;
-+				}
-+				vma_start_write(vma);
-+				vma_clear_flags(vma, VMA_VOLATILE_BIT);
-+			}
-+		}
-+		prev = vma;
-+	}
-+
-+out:
-+	mmap_write_unlock(mm);
-+	return ret;
-+}
--- 
-2.56.1.839.g22a8290db9-goog
+Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKLyoKICogc3ludGhtcjAyLmMgLSBj
+b250cm9sbGVkLXdpbmRvdyB2ZXJpZmljYXRpb24gZm9yIFNZTlRILU1SLTAyCiAqIChkb2NzL21h
+bnVhbC1yZXZpZXctc291bmQtc3ludGgtMjAyNi0xMS0yNi5tZCDCpzIuMik6CiAqCiAqICAgY2Fy
+ZC0+ZGV2aWNlcyBpcyB1bmxvY2tlZDsgc25kX2NhcmRfZGlzY29ubmVjdCgpIC0+CiAqICAgc25k
+X2RldmljZV9kaXNjb25uZWN0X2FsbCgpIHdhbGtzIGl0IGluIHJldmVyc2Ugd2l0aCBubyBsb2Nr
+LCB3aGlsZSB0aGUKICogICBzdWItZHJpdmVyIHJlbW92ZSBib2R5IHNuZF9lbXV4X2ZyZWUoKSAt
+PiBzbmRfZGV2aWNlX2ZyZWUoaHdkZXApCiAqICAgY29uY3VycmVudGx5IGxpc3RfZGVsKClzIGFu
+ZCBrZnJlZSgpcyB0aGUgdmVyeSBzYW1lIHN0cnVjdCBzbmRfZGV2aWNlLgogKgogKiBTZXR1cCBt
+aXJyb3JzIHRoZSBlbXUxMGsxIHNoYXBlOiBhIGNhcmQgb3duaW5nCiAqICAgLSBhIHBhcmVudCBz
+bmRfc2VxX2RldmljZSAoU05EUlZfREVWX1NFUVVFTkNFUiA9IDgsIGxpa2UgdGhlIHJlYWwKICog
+ICAgICJlbXUxMGsxLXN5bnRoIiBkZXZpY2UgY3JlYXRlZCBieSB0aGUgYmFzZSBkcml2ZXIpLAog
+KiAgIC0gdGhlIGVtdXggaHdkZXAgKFNORFJWX0RFVl9IV0RFUCA9IDkpLAogKiAgIC0gdGhlIGNh
+cmQgY29udHJvbCBkZXZpY2UgKFNORFJWX0RFVl9DT05UUk9MID0gMTEpLgogKgogKiBDb250cm9s
+bGVkIHdpbmRvdzoga3Byb2JlIG9uIHNuZF9od2RlcF9kZXZfZGlzY29ubmVjdCgpIHdob3NlICpj
+YWxsZXIqIGlzCiAqIHNuZF9kZXZpY2VfZGlzY29ubmVjdF9hbGwoKSAocmV0dXJuIGFkZHJlc3Mg
+aW5zaWRlCiAqIFtzbmRfZGV2aWNlX2Rpc2Nvbm5lY3RfYWxsLCBzbmRfZGV2aWNlX2ZyZWVfYWxs
+KSwgcmVzb2x2ZWQgYXQgcnVudGltZSB2aWEKICoga3Byb2JlIHJlZ2lzdHJhdGlvbiBhZGRyZXNz
+ZXMpIHN0YWxscyB0aGUgZGlzY29ubmVjdCB3YWxrZXIgcmlnaHQgYmVmb3JlCiAqIGl0IGRlcmVm
+ZXJlbmNlcyB0aGUgKHNvb24gZnJlZWQpIHN0cnVjdCBzbmRfaHdkZXA7IHRoZW4gdGhlIHN1Yi1k
+cml2ZXIKICogcmVtb3ZlIGJvZHkgc25kX2VtdXhfZnJlZSgpIGZyZWVzIGh3ZGVwICsgc3RydWN0
+IHNuZF9kZXZpY2U7IHJlbGVhc2UgLT4KICogVUFGIG9uIHN0cnVjdCBzbmRfaHdkZXAgYW5kIHN0
+cnVjdCBzbmRfZGV2aWNlLgogKgogKiBOb3RlIHRoZSBjYWxsZXIgZmlsdGVyIGlzIHdoYXQgbWFr
+ZXMgdGhpcyBkZXRlcm1pbmlzdGljOiB0aGUgZnJlZXIncyBvd24KICogc25kX2h3ZGVwX2Rldl9k
+aXNjb25uZWN0KCkgY2FsbCBjb21lcyBmcm9tIHNuZF9kZXZpY2VfZnJlZSgpIGFuZCBtdXN0IE5P
+VAogKiBzdGFsbC4KICovCiNkZWZpbmUgcHJfZm10KGZtdCkgIlNZTlRITVIwMjogIiBmbXQKCiNp
+bmNsdWRlIDxsaW51eC9tb2R1bGUuaD4KI2luY2x1ZGUgPGxpbnV4L2luaXQuaD4KI2luY2x1ZGUg
+PGxpbnV4L2tlcm5lbC5oPgojaW5jbHVkZSA8bGludXgva3Byb2Jlcy5oPgojaW5jbHVkZSA8bGlu
+dXgva3RocmVhZC5oPgojaW5jbHVkZSA8bGludXgvZGVsYXkuaD4KI2luY2x1ZGUgPGxpbnV4L2Nv
+bXBsZXRpb24uaD4KI2luY2x1ZGUgPGxpbnV4L2RldmljZS5oPgojaW5jbHVkZSA8c291bmQvY29y
+ZS5oPgojaW5jbHVkZSA8c291bmQvZW11eF9zeW50aC5oPgojaW5jbHVkZSA8c291bmQvc2VxX2Rl
+dmljZS5oPgojaW5jbHVkZSA8c291bmQvdXRpbF9tZW0uaD4KCnN0YXRpYyBzdHJ1Y3QgZGV2aWNl
+ICpwYXJlbnQ7CnN0YXRpYyBzdHJ1Y3Qgc25kX2NhcmQgKmNhcmQ7CnN0YXRpYyBzdHJ1Y3Qgc25k
+X2VtdXggKmVtdTsKc3RhdGljIHN0cnVjdCBzbmRfc2VxX2RldmljZSAqc2RldjsKCnN0YXRpYyBh
+dG9taWNfdCBhcm1lZCA9IEFUT01JQ19JTklUKDApOwpzdGF0aWMgYXRvbWljX3Qgc3RhbGxfaGl0
+ID0gQVRPTUlDX0lOSVQoMCk7CnN0YXRpYyBzdHJ1Y3Qga3Byb2JlIGtwX2Rpc2MsIGtwX2RhX3N0
+YXJ0LCBrcF9kYV9lbmQ7CnN0YXRpYyB1bnNpZ25lZCBsb25nIGRhX2xvLCBkYV9oaTsKc3RhdGlj
+IHN0cnVjdCBjb21wbGV0aW9uIGRpc2Nfa3RocmVhZF9kb25lOwoKc3RhdGljIHVuc2lnbmVkIGlu
+dCBzdGFsbF9tYXhfbXMgPSA2MDAwMDsKbW9kdWxlX3BhcmFtKHN0YWxsX21heF9tcywgdWludCwg
+MDQwMCk7CgovKiAtLS0gZmFrZSBiYWNrZW5kICh1bnVzZWQgYnkgdGhpcyBjYXNlLCBidXQgcmVx
+dWlyZWQgYnkgdGhlIEFQSSkgLS0tICovCgpzdGF0aWMgc3RydWN0IHNuZF9lbXV4X3ZvaWNlICpt
+cjJfZ2V0X3ZvaWNlKHN0cnVjdCBzbmRfZW11eCAqZSwKCQkJCQkgICAgc3RydWN0IHNuZF9lbXV4
+X3BvcnQgKnBvcnQpCnsKCXJldHVybiBOVUxMOwp9CnN0YXRpYyBpbnQgbXIyX3N0YXJ0KHN0cnVj
+dCBzbmRfZW11eF92b2ljZSAqdnApIHsgcmV0dXJuIDA7IH0Kc3RhdGljIHZvaWQgbXIyX3ZvaWQx
+KHN0cnVjdCBzbmRfZW11eF92b2ljZSAqdnApIHt9CnN0YXRpYyB2b2lkIG1yMl92b2lkMihzdHJ1
+Y3Qgc25kX2VtdXhfdm9pY2UgKnZwLCBpbnQgdSkge30Kc3RhdGljIGludCBtcjJfc25ldyhzdHJ1
+Y3Qgc25kX2VtdXggKmUsIHN0cnVjdCBzbmRfc2Zfc2FtcGxlICpzcCwKCQkgICAgc3RydWN0IHNu
+ZF91dGlsX21lbWhkciAqaCwgY29uc3Qgdm9pZCBfX3VzZXIgKmQsIGxvbmcgYykKewoJc3AtPmJs
+b2NrID0gc25kX3V0aWxfbWVtX2FsbG9jKGgsIDI1Nik7CglyZXR1cm4gc3AtPmJsb2NrID8gMCA6
+IC1FTk9NRU07Cn0Kc3RhdGljIGludCBtcjJfc2ZyZWUoc3RydWN0IHNuZF9lbXV4ICplLCBzdHJ1
+Y3Qgc25kX3NmX3NhbXBsZSAqc3AsCgkJICAgICBzdHJ1Y3Qgc25kX3V0aWxfbWVtaGRyICpoKQp7
+CglpZiAoc3AtPmJsb2NrKSB7CgkJc25kX3V0aWxfbWVtX2ZyZWUoaCwgc3AtPmJsb2NrKTsKCQlz
+cC0+YmxvY2sgPSBOVUxMOwoJfQoJcmV0dXJuIDA7Cn0KCnN0YXRpYyBjb25zdCBzdHJ1Y3Qgc25k
+X2VtdXhfb3BlcmF0b3JzIG1yMl9vcHMgPSB7Cgkub3duZXIgPSBUSElTX01PRFVMRSwKCS5nZXRf
+dm9pY2UgPSBtcjJfZ2V0X3ZvaWNlLAoJLnByZXBhcmUgPSBtcjJfc3RhcnQsCgkudHJpZ2dlciA9
+IG1yMl92b2lkMSwKCS5yZWxlYXNlID0gbXIyX3ZvaWQxLAoJLnVwZGF0ZSA9IG1yMl92b2lkMiwK
+CS50ZXJtaW5hdGUgPSBtcjJfdm9pZDEsCgkuc2FtcGxlX25ldyA9IG1yMl9zbmV3LAoJLnNhbXBs
+ZV9mcmVlID0gbXIyX3NmcmVlLAp9OwoKLyogLS0tIHRoZSBjb250cm9sbGVkIHdpbmRvdyAtLS0g
+Ki8KCnN0YXRpYyBpbnQgbXIyX2Rpc2NfcHJlKHN0cnVjdCBrcHJvYmUgKnAsIHN0cnVjdCBwdF9y
+ZWdzICpyZWdzKQp7Cgl1bnNpZ25lZCBsb25nIHJldDsKCglpZiAoIWF0b21pY19yZWFkKCZhcm1l
+ZCkpCgkJcmV0dXJuIDA7CgkvKiBhdCBmdW5jdGlvbiBlbnRyeSwgW3JlZ3MtPnNwXSBob2xkcyB0
+aGUgcmV0dXJuIGFkZHJlc3MgKi8KCXJldCA9ICoodW5zaWduZWQgbG9uZyAqKXJlZ3MtPnNwOwoJ
+aWYgKHJldCA8IGRhX2xvIHx8IHJldCA+PSBkYV9oaSkKCQlyZXR1cm4gMDsJLyogZnJlZXIncyBv
+d24gY2FsbDogZnJvbSBzbmRfZGV2aWNlX2ZyZWUoKSAqLwoKCWF0b21pY19pbmMoJnN0YWxsX2hp
+dCk7Cglwcl9pbmZvKCJkaXNjb25uZWN0IHdhbGtlciBzdGFsbGVkIGluc2lkZSBzbmRfaHdkZXBf
+ZGV2X2Rpc2Nvbm5lY3QgIgoJCSIoY2FsbGVyPXNuZF9kZXZpY2VfZGlzY29ubmVjdF9hbGwsIHJl
+dD0lcHgpXG4iLCAodm9pZCAqKXJldCk7Cgl7CgkJdW5zaWduZWQgbG9uZyBkZWFkbGluZSA9IGpp
+ZmZpZXMgKwoJCQltc2Vjc190b19qaWZmaWVzKHN0YWxsX21heF9tcyk7CgoJCXdoaWxlIChhdG9t
+aWNfcmVhZCgmYXJtZWQpICYmIHRpbWVfYmVmb3JlKGppZmZpZXMsIGRlYWRsaW5lKSkKCQkJY3B1
+X3JlbGF4KCk7Cgl9Cglwcl9pbmZvKCJkaXNjb25uZWN0IHdhbGtlciByZXN1bWluZyAoaHdkZXAr
+c25kX2RldmljZSBub3cgZnJlZWQpXG4iKTsKCXJldHVybiAwOwp9CgpzdGF0aWMgaW50IG1yMl9r
+cF9wcm9iZV9ieV9uYW1lKHN0cnVjdCBrcHJvYmUgKmtwLCBjb25zdCBjaGFyICpuYW1lKQp7Cglp
+bnQgcmV0OwoKCW1lbXNldChrcCwgMCwgc2l6ZW9mKCprcCkpOwoJa3AtPnN5bWJvbF9uYW1lID0g
+bmFtZTsKCXJldCA9IHJlZ2lzdGVyX2twcm9iZShrcCk7CglyZXR1cm4gcmV0Owp9CgovKiB0aHJl
+YWQgQiBib2R5OiBjYXJkIGhvdC1yZW1vdmFsIHNpZGUgKi8Kc3RhdGljIGludCBtcjJfZGlzY190
+aHJlYWQodm9pZCAqYXJnKQp7CglzdHJ1Y3Qgc25kX2NhcmQgKmMgPSBhcmc7CgoJc25kX2NhcmRf
+ZGlzY29ubmVjdChjKTsKCXByX2luZm8oImRpc2Nvbm5lY3QgdGhyZWFkIGZpbmlzaGVkXG4iKTsK
+CWNvbXBsZXRlKCZkaXNjX2t0aHJlYWRfZG9uZSk7CglyZXR1cm4gMDsKfQoKc3RhdGljIGludCBh
+cm1fc2V0KGNvbnN0IGNoYXIgKnZhbCwgY29uc3Qgc3RydWN0IGtlcm5lbF9wYXJhbSAqa3ApCnsK
+CXN0cnVjdCB0YXNrX3N0cnVjdCAqdDsKCWludCByZXQ7CgoJaWYgKCFjYXJkKQoJCXJldHVybiAt
+RU5PREVWOwoKCS8qIHJlc29sdmUgc25kX2RldmljZV9kaXNjb25uZWN0X2FsbCgpIGJvdW5kcyBh
+dCBydW50aW1lICovCglyZXQgPSBtcjJfa3BfcHJvYmVfYnlfbmFtZSgma3BfZGFfc3RhcnQsICJz
+bmRfZGV2aWNlX2Rpc2Nvbm5lY3RfYWxsIik7CglpZiAocmV0KQoJCXJldHVybiByZXQ7CglkYV9s
+byA9ICh1bnNpZ25lZCBsb25nKWtwX2RhX3N0YXJ0LmFkZHI7CglyZXQgPSBtcjJfa3BfcHJvYmVf
+YnlfbmFtZSgma3BfZGFfZW5kLCAic25kX2RldmljZV9mcmVlX2FsbCIpOwoJaWYgKHJldCkgewoJ
+CXVucmVnaXN0ZXJfa3Byb2JlKCZrcF9kYV9zdGFydCk7CgkJcmV0dXJuIHJldDsKCX0KCWRhX2hp
+ID0gKHVuc2lnbmVkIGxvbmcpa3BfZGFfZW5kLmFkZHI7Cgl1bnJlZ2lzdGVyX2twcm9iZSgma3Bf
+ZGFfc3RhcnQpOwoJdW5yZWdpc3Rlcl9rcHJvYmUoJmtwX2RhX2VuZCk7Cglwcl9pbmZvKCJzbmRf
+ZGV2aWNlX2Rpc2Nvbm5lY3RfYWxsID0gWyVweCwgJXB4KVxuIiwKCQkodm9pZCAqKWRhX2xvLCAo
+dm9pZCAqKWRhX2hpKTsKCglyZXQgPSBtcjJfa3BfcHJvYmVfYnlfbmFtZSgma3BfZGlzYywgInNu
+ZF9od2RlcF9kZXZfZGlzY29ubmVjdCIpOwoJaWYgKHJldCkKCQlyZXR1cm4gcmV0OwoJa3BfZGlz
+Yy5wcmVfaGFuZGxlciA9IG1yMl9kaXNjX3ByZTsKCglhdG9taWNfc2V0KCZhcm1lZCwgMSk7Cglp
+bml0X2NvbXBsZXRpb24oJmRpc2Nfa3RocmVhZF9kb25lKTsKCgkvKiB0aHJlYWQgQjogY2FyZCBo
+b3QtcmVtb3ZhbCBzaWRlICovCgl0ID0ga3RocmVhZF9ydW4obXIyX2Rpc2NfdGhyZWFkLCBjYXJk
+LCAic3ludGhtcjAyX2Rpc2MiKTsKCWlmIChJU19FUlIodCkpIHsKCQlhdG9taWNfc2V0KCZhcm1l
+ZCwgMCk7CgkJdW5yZWdpc3Rlcl9rcHJvYmUoJmtwX2Rpc2MpOwoJCXJldHVybiBQVFJfRVJSKHQp
+OwoJfQoJcHJfaW5mbygiYXJtZWQ6IHNuZF9jYXJkX2Rpc2Nvbm5lY3QoKSB0aHJlYWQgc3RhcnRl
+ZFxuIik7CglyZXR1cm4gMDsKfQpzdGF0aWMgY29uc3Qgc3RydWN0IGtlcm5lbF9wYXJhbV9vcHMg
+YXJtX29wcyA9IHsgLnNldCA9IGFybV9zZXQgfTsKbW9kdWxlX3BhcmFtX2NiKGFybSwgJmFybV9v
+cHMsIE5VTEwsIDAyMDApOwoKc3RhdGljIGludCBnb19zZXQoY29uc3QgY2hhciAqdmFsLCBjb25z
+dCBzdHJ1Y3Qga2VybmVsX3BhcmFtICprcCkKewoJaWYgKCFhdG9taWNfcmVhZCgmYXJtZWQpIHx8
+ICFlbXUpCgkJcmV0dXJuIC1FTk9ERVY7CgkvKiBnaXZlIHRoZSBkaXNjb25uZWN0IHdhbGtlciB0
+aW1lIHRvIHJlYWNoIHRoZSBod2RlcCBub2RlICsgc3RhbGwgKi8KCW1zbGVlcCgxNTAwKTsKCS8q
+CgkgKiBDb2xsaXNpb24tY3JpdGljYWwgcmVsZWFzZTogdGhlIGJvZHkgb2Ygc25kX2VtdXhfZGVs
+ZXRlX2h3ZGVwKCkKCSAqIChlbXV4X2h3ZGVwLmM6MTQzLTE1MCksIHdoaWNoIGlzIHdoYXQgc25k
+X2VtdXhfZnJlZSgpIGNhbGxzIG9uIHRoZQoJICogcm1tb2QvdW5iaW5kIHBhdGguIEludm9rZWQg
+ZGlyZWN0bHkgc28gdGhlIGRldGVybWluaXN0aWMgd2luZG93IGlzCgkgKiBub3QgZGlsdXRlZCBi
+eSB0aGUgc2VxLWNsaWVudCB0ZWFyZG93bidzIHN5bmNocm9uaXplX3JjdSgpICh3aGljaAoJICog
+c3RyZXRjaGVzIHRvIHRlbnMgb2Ygc2Vjb25kcyBvbiBhIGxvYWRlZCAyLXZDUFUgS0FTQU4gZ3Vl
+c3QgYW5kIGlzCgkgKiB1bnJlbGF0ZWQgdG8gdGhlIGF1ZGl0ZWQgY29sbGlzaW9uKS4KCSAqLwoJ
+cHJfaW5mbygiZ286IHJ1bm5pbmcgc25kX2RldmljZV9mcmVlKGNhcmQsIGVtdS0+aHdkZXApICIK
+CQkiKGJvZHkgb2Ygc25kX2VtdXhfZGVsZXRlX2h3ZGVwKVxuIik7CglzbmRfZGV2aWNlX2ZyZWUo
+Y2FyZCwgZW11LT5od2RlcCk7CgllbXUtPmh3ZGVwID0gTlVMTDsKCXByX2luZm8oImdvOiBod2Rl
+cCBzbmRfZGV2aWNlIGZyZWVkLCByZWxlYXNpbmcgc3RhbGxlZCB3YWxrZXJcbiIpOwoJYXRvbWlj
+X3NldCgmYXJtZWQsIDApOwoJd2FpdF9mb3JfY29tcGxldGlvbl90aW1lb3V0KCZkaXNjX2t0aHJl
+YWRfZG9uZSwKCQkJCSAgICBtc2Vjc190b19qaWZmaWVzKDIwMDAwKSk7Cglwcl9pbmZvKCJnbzog
+ZG9uZSAoc3RhbGwgaGl0czogJWQpXG4iLCBhdG9taWNfcmVhZCgmc3RhbGxfaGl0KSk7CglyZXR1
+cm4gMDsKfQpzdGF0aWMgY29uc3Qgc3RydWN0IGtlcm5lbF9wYXJhbV9vcHMgZ29fb3BzID0geyAu
+c2V0ID0gZ29fc2V0IH07Cm1vZHVsZV9wYXJhbV9jYihnbywgJmdvX29wcywgTlVMTCwgMDIwMCk7
+CgovKiAtLS0gc2V0dXAgLS0tICovCgpzdGF0aWMgaW50IF9faW5pdCBzeW50aG1yMDJfaW5pdCh2
+b2lkKQp7CglpbnQgZXJyOwoKCXBhcmVudCA9IHJvb3RfZGV2aWNlX3JlZ2lzdGVyKCJzeW50aG1y
+MDIiKTsKCWlmIChJU19FUlIocGFyZW50KSkKCQlyZXR1cm4gUFRSX0VSUihwYXJlbnQpOwoJZXJy
+ID0gc25kX2NhcmRfbmV3KHBhcmVudCwgMSwgInN5bnRobXIwMiIsIFRISVNfTU9EVUxFLCAwLCAm
+Y2FyZCk7CglpZiAoZXJyIDwgMCkKCQlnb3RvIGVycl9wYXJlbnQ7CgoJZXJyID0gc25kX2VtdXhf
+bmV3KCZlbXUpOwoJaWYgKGVyciA8IDApCgkJZ290byBlcnJfY2FyZDsKCWVtdS0+b3BzID0gbXIy
+X29wczsKCWVtdS0+aHcgPSBjYXJkOwoJZW11LT5tYXhfdm9pY2VzID0gODsKCWVtdS0+bnVtX3Bv
+cnRzID0gMTsKCWVtdS0+bWlkaV9wb3J0cyA9IDA7CgllbXUtPmh3ZGVwX2lkeCA9IDA7CgllbXUt
+Pm1lbWhkciA9IHNuZF91dGlsX21lbWhkcl9uZXcoMHgxMDAwMDApOwoJZXJyID0gc25kX2VtdXhf
+cmVnaXN0ZXIoZW11LCBjYXJkLCAwLCAic3ludGhtcjAyIik7CglpZiAoZXJyIDwgMCkKCQlnb3Rv
+IGVycl9lbXV4OwoKCS8qIHRoZSBwYXJlbnQgc2VxdWVuY2VyIGRldmljZSwgbGlrZSB0aGUgcmVh
+bCAiZW11MTBrMS1zeW50aCIgb25lICovCgllcnIgPSBzbmRfc2VxX2RldmljZV9uZXcoY2FyZCwg
+MCwgInN5bnRobXIwMiIsIDAsICZzZGV2KTsKCWlmIChlcnIgPCAwKQoJCWdvdG8gZXJyX2VtdXg7
+CgllcnIgPSBzbmRfZGV2aWNlX3JlZ2lzdGVyKGNhcmQsIHNkZXYpOwoJaWYgKGVyciA8IDApCgkJ
+Z290byBlcnJfZW11eDsKCglwcl9pbmZvKCJjYXJkMSByZWFkeTogU0VRKDgpK0hXREVQKDkpK0NU
+TCgxMSkgZGV2aWNlcyBvbiBjYXJkLT5kZXZpY2VzXG4iKTsKCXJldHVybiAwOwoKZXJyX2VtdXg6
+CglzbmRfZW11eF9mcmVlKGVtdSk7CgllbXUgPSBOVUxMOwplcnJfY2FyZDoKCXNuZF9jYXJkX2Zy
+ZWUoY2FyZCk7CgljYXJkID0gTlVMTDsKZXJyX3BhcmVudDoKCXJvb3RfZGV2aWNlX3VucmVnaXN0
+ZXIocGFyZW50KTsKCXBhcmVudCA9IE5VTEw7CglyZXR1cm4gZXJyOwp9CgpzdGF0aWMgdm9pZCBf
+X2V4aXQgc3ludGhtcjAyX2V4aXQodm9pZCkKewoJYXRvbWljX3NldCgmYXJtZWQsIDApOwoJaWYg
+KGVtdSkgewoJCXNuZF9lbXV4X2ZyZWUoZW11KTsKCQllbXUgPSBOVUxMOwoJfQoJaWYgKGNhcmQp
+IHsKCQlzbmRfY2FyZF9mcmVlKGNhcmQpOwoJCWNhcmQgPSBOVUxMOwoJfQoJaWYgKHBhcmVudCkg
+ewoJCXJvb3RfZGV2aWNlX3VucmVnaXN0ZXIocGFyZW50KTsKCQlwYXJlbnQgPSBOVUxMOwoJfQp9
+Cgptb2R1bGVfaW5pdChzeW50aG1yMDJfaW5pdCk7Cm1vZHVsZV9leGl0KHN5bnRobXIwMl9leGl0
+KTsKTU9EVUxFX0xJQ0VOU0UoIkdQTCIpOwpNT0RVTEVfREVTQ1JJUFRJT04oIlNZTlRILU1SLTAy
+IGNhcmQtPmRldmljZXMgcmFjZSB2ZXJpZmljYXRpb24gaGFybmVzcyIpOwo=
+------=_Part_64939_760754768.1796128992002--
 
