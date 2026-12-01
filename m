@@ -1,75 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105609;
-	b=cDBwmQSZelI/kMYEpE6nt7H8GyNYnPH//ct/P8cBH56hffzB+qEiuCjXgdFGQK4ZKRpB
-	 tUxNBhp/AxFe7A57V2sKIGHRPmYk7g4E3o2+wO4+8QuFTgzg+RBXomw8UZRiXJ9Lbz0Gs
-	 NPneYsCDOXAlmcNsHLYi/R19ueheFbTsUPyMVpi+RiZ/NJB34YAYcpNrwACGfk41LPWN9
-	 gux2eXt3bUK8ETOVhpSZ2JzsoV1pFWRBPn90F9HiqcLL4MQpprTFtJ/b3eLyv5ze661ZX
-	 jwaHoMBSCNDgRnIaxyCrRJhcVbxLGVdV8cw8Gal0npstzQbOj3EGUvHnsIV/3k6hR0A==
+	t=1796105768;
+	b=w8hZhlCH6DkQaDM41f3V52kIOiPW5YfJ4ZC377g2wMXnlSrOAC//9V2jMXzluTL57bbF
+	 0qwl+7C7o+SXAmaImtMZ0q59+2frQh7ZXK9caiXqYsiBlcGsVbXzsxgIRSZFbDMRRE9Ft
+	 m6PyPVMM0JNnHKskoTZlILWLnHPTgM3CH1+OuY7G5ipqUWjVNlOo5hyzBo4LXezqP2L2+
+	 GiJT9zOFX6V38cnHiJNXF2gMi/3JGwyO4T6qXONGWDQJWDWZVkQ4JLYHlIWlsBBcAFpOs
+	 gPZwFgWW5x1haaeBNlr/td75QT72tzRe1dmaei+jb/WLGZmnG5QyHP5MxSjYNTIP6ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105609;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=LaJkxk1KrOax0c8bNvsQM0hpOObEtpd0U2QjPLBQ1xE=;
-	b=bS4aiQ0HU0R0pDm50opu68klG9IcCgG4UmpLxoJYzg+0Z3UCmzxT5v/lypzpBiuVLAdi
-	 RkjS1LCu4/wKe27YszttGFF8tZqFyWNENOz/YSuYmuL3CXQNUwmVctRATA6WZ05keq488
-	 LR50ffywnBkMzQnSKefC6KBRGStjjK1IdlQ9PKOj1j1XoYniSjqMU6dlj56kQGxcmicbE
-	 jTUSb/OAHXOnG31HKnAlxWpF3etiIZl6o3od66UlupOm1cJsXV6vLIQVg5CffGCXaBges
-	 xlWG02Yl/8ytO7jOwunNAdAicsc7xYGKvbwy/njAXG/zgg2wNvfelDAa/pFaaqIbn2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105768;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NrTIUuFMzRUbfiQBFrRrCE6ofz6gDhTo2iHY7Dkmb3M=;
+	b=b5M/DJy4MozCL5W6LUPVmqgioc2X2ebE1CGbfuXI5y/vtHTk6rgJtWmJMosD8cKbn2Us
+	 XDxCfVo/DQ5hqCPcbf5e8rl0VSvuMhUzu+fhrekNe9bdaaZbX5fE+Dx8j0Xs9aqhGNz4N
+	 XChKJ+Wejk69/Ae10h+mPU7KLb+Q05Ra8AvdmYb1O3IkC9nmve5LkD2tVUvI8e2950BNv
+	 wA0daTChdAf01gz7118xxFsjR7fvltdrCXDbSM0HMuZ4O9pC+FyqpWXPHrlzDAPjWENF7
+	 fLPAOz/8HTQyNPZFf0Hg9uitizRdxQFEoPiqkP1duY4oX/HEZInfFEHWe420tShATZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N6Z05klb;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=USr9GHOL;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14472606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:13:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14472606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wusamuel.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B490606A31A;
+	Tue,  1 Dec 2026 06:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B490606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N6Z05klb
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-382af5cfc58so2868060eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:13:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=USr9GHOL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796105608; x=1796710408; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LaJkxk1KrOax0c8bNvsQM0hpOObEtpd0U2QjPLBQ1xE=;
-        b=N6Z05klb06Q+wKrjOQeUIk3XvzrCqQPgLdnVnM0YMilZIbwyY7gt4OaY6cDl6g/IIs
-         dvIj73vwwnhOvVd9MShlfeRgXVN6T5JeiGz/z/DgxeEVKdcoE4V8Wfer4PHg+5mPeTyP
-         jSrFdAa5wsDfV5RuWtGrpmWspgKlRfe62z759S06ujEb2fvzs4RpbXTJcTwwEmKwAOn0
-         g/LrOhDOQje/YVdaLdHrt4SCEBTUfSm1JXaGRp957I8pDmWgg7tr07ZFwszFkx/rboF9
-         UXPTB2qm1SIHLojRuqwseW1wzwKZJ/m6/DhDXYaBZJL/1lwpb1AysnPOot5aVj3aSMsv
-         XYxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796105608; x=1796710408;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LaJkxk1KrOax0c8bNvsQM0hpOObEtpd0U2QjPLBQ1xE=;
-        b=K8qNRS0HvqxhvPemAeH6oHiUCDMh8CzcOPb6dwU2Da8bGox6Y5Db2kAxLErSWMN4mq
-         tF2a5Q8IVs/WU9eRXv4jQnVXnrz5KdEU72aIIURHFDeUPqU5zUcjaOgjp4OZ5warGx2c
-         xHLAlEVjktwMfusqkKeQy6wZpyEMxlB0bbk9DGetk9RIO3CJLKNKo1S8spgCQDhrTeIf
-         9DTujaOQ/XVxOQBQ3EQ1BDYhf3/oykxMzMiS32kBGP96nQhw2Hy8ZdxeweoV6jWrCAIc
-         /phNn2uMRKyGKQTcgevHP+SWJEA2l4kCj/x4Z5u8l27CuTvQKrL25dqF/oGOW6ZvwNbK
-         X4/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGc5F7/4mBhsgtXpBsHg7FUEpcR4YP/EZxtq2K2bzB++Ny35lSyQLc8cgc/R3dY4bRHTv5LrIIQJcqcDI4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Vr2taqQpDNNcucxSXAE+iCStmyjWPZ1rqJjC8l4eAsTXo1Jws
-	FyaGvqdLXcmjb/VkQxYgJ5Dv0b5Q1etH8E05hRAUVk6Fn6081Xe+B1IzHiLClCiTqxV6w1u/hXJ
-	YRizKZqtsvCwKWQ==
-X-Received: from dyhd8.prod.google.com ([2002:a05:7300:8288:b0:386:d33:70e9])
- (user=wusamuel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:ce11:b0:385:774:fb23 with SMTP id 5a478bee46e88-3856e63b5cdmr37250826eec.6.1796105607684;
- Mon, 30 Nov 2026 22:13:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:13:08 -0800
-In-Reply-To: <20261201061304.2825419-6-wusamuel@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796105769; x=1827641769;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=NrTIUuFMzRUbfiQBFrRrCE6ofz6gDhTo2iHY7Dkmb3M=;
+  b=USr9GHOLv1YW8zhfjHvcAanc9TaDimrMhven8Lem5Y0mBn3nqpZSvRMv
+   Tf9ZHkA+7hZYmxIdFM9BA2qSFplqEnxO+w0Hsw/TPwoEqmV+3us33BImS
+   gtA6dlcCUbOwl/q1LE06L+Y2C+QNInoyCcFVWa3yvsGwcPkULCpqA1AHk
+   FknWaMMz/h6TNi3RNpo9l7Z9zehmJQNZjI1Dghrg+IIn2WkO1zidu9CH5
+   7Iy4zIe1J+7J2cK56+sJ41gI6nb/uwFvuTKCpku8l7+W4IJNlVha/I5YE
+   JVYVntb5gX30OnKd67IAieI5Qde1CDHA/nkejtN3HIk6WUsw6YWbRpFwr
+   g==;
+X-CSE-ConnectionGUID: jdIaASlJQI6lKf65mIPgIQ==
+X-CSE-MsgGUID: wW/+1GxWSmuRYW7ZOwb+Yw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4967879"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4967879"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:16:03 -0800
+X-CSE-ConnectionGUID: dBRl2A5UTxq01yBgriuIUg==
+X-CSE-MsgGUID: fH5KbWb7RNuAzB+nDhXxRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4611595"
+Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:15:59 -0800
+Message-ID: <11dedaf5-b7bc-4635-aaa3-10b1ffff3a6a@linux.intel.com>
+Date: Tue, 1 Dec 2026 14:15:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,51 +71,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261201061304.2825419-6-wusamuel@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201061304.2825419-10-wusamuel@google.com>
-Subject: [PATCH 4/4] alarmtimer: Hold wakeup source on resume for imminent alarms
-From: Samuel Wu <wusamuel@google.com>
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-pm@vger.kernel.org, rafael@kernel.org, 
-	Samuel Wu <wusamuel@google.com>, kernel-team@android.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 09/18] KVM: x86/pmu: Mask only OS/USR bits when
+ filtering fixed counters
+To: Zide Chen <zide.chen@intel.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+Cc: kvm@vger.kernel.org, Jim Mattson <jmattson@google.com>,
+ Yosry Ahmed <yosry@kernel.org>, Andi Kleen <ak@linux.intel.com>,
+ Stephane Eranian <eranian@google.com>, linux-kernel@vger.kernel.org,
+ Mingwei Zhang <mizhang@google.com>, Das Sandipan <Sandipan.Das@amd.com>,
+ Shukla Manali <Manali.Shukla@amd.com>, Xudong Hao <xudong.hao@intel.com>
+References: <20261124213901.120572-1-zide.chen@intel.com>
+ <20261124213901.120572-10-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261124213901.120572-10-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The RTC can wake a device from suspend up to 1s before the alarm is due to
-fire, because of the RTC's 1s granularity. This means during the resume
-path of suspend, an alarm can be due within the next second.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-So to prevent even starting a doomed suspend attempt, check for imminent
-alarms and hold a wakeup source to appropriately gate future suspend
-attempts. This also saves an unnecessary filesystem sync.
-
-Failed suspend attempts due to alarmtimer are significantly reduced on a
-Pixel 9 (v7.3) running Android, and QEMU x86_64 (v7.4) with kernel
-autosleep.
-
-Signed-off-by: Samuel Wu <wusamuel@google.com>
----
- kernel/time/alarmtimer.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index e582c1c3127a..c9712d84f3f5 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -324,8 +324,10 @@ static int alarmtimer_resume(struct device *dev)
- 	struct rtc_device *rtc;
- 
- 	rtc = alarmtimer_get_rtcdev();
--	if (rtc)
-+	if (rtc) {
- 		rtc_timer_cancel(rtc, &rtctimer);
-+		alarmtimer_wakeup_if_soon(dev, alarmtimer_get_next_delta(NULL, NULL));
-+	}
- 	return 0;
- }
- 
--- 
-2.56.1.911.g883d8bcb20-goog
-
+On 11/25/2026 5:38 AM, Zide Chen wrote:
+> In preparation for supporting AnyThread deprecation and RDPMC Metrics Clear
+> Mode, mask only INTEL_FIXED_0_KERNEL and INTEL_FIXED_0_USER when updating
+> fixed_ctr_ctrl_hw in kvm_mediated_pmu_refresh_event_filter().
+>
+> Masking the full 0xf nibble would cause two issues:
+>
+> 1. AnyThread for fixed counters 0-2: When a counter is allowed, copying
+>    the full nibble from guest-visible pmu->fixed_ctr_ctrl back into
+>    hardware-visible pmu->fixed_ctr_ctrl_hw would resurrect AnyThread in
+>    hardware, defeating SMT cross-VM isolation.
+>
+> 2. Metrics Clear for fixed counter 3: If an event filter denies fixed
+>    counter 3, clearing 0xf inadvertently strips METRICS_CLEAR_EN from
+>    hardware. If the guest sets METRICS_CLEAR_EN and executes native RDPMC,
+>    metrics will remain uncleared, returning stale data.
+>
+> Masking only the OS/USR bits gates hardware counting without
+> clobbering other control bits, matching general-purpose counter
+> filtering which only masks the event ENABLE bit.
+>
+> Suggested-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> Reviewed-by: Jim Mattson <jmattson@google.com>
+> ---
+> v10:
+> - New patch split from "KVM: x86/pmu: Support RDPMC Metrics Clear Mode".
+> ---
+>  arch/x86/kvm/pmu.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
+> index eef2f792dc9e..dba651d4e449 100644
+> --- a/arch/x86/kvm/pmu.c
+> +++ b/arch/x86/kvm/pmu.c
+> @@ -557,7 +557,10 @@ static void kvm_mediated_pmu_refresh_event_filter(struct kvm_pmc *pmc)
+>  			pmc->eventsel_hw |= pmc->eventsel &
+>  					    ARCH_PERFMON_EVENTSEL_ENABLE;
+>  	} else {
+> -		u64 mask = intel_fixed_bits_by_idx(pmc->idx - KVM_FIXED_PMC_BASE_IDX, 0xf);
+> +		u64 mask;
+> +
+> +		mask = intel_fixed_bits_by_idx(pmc->idx - KVM_FIXED_PMC_BASE_IDX,
+> +					       INTEL_FIXED_0_KERNEL | INTEL_FIXED_0_USER);
+>  
+>  		pmu->fixed_ctr_ctrl_hw &= ~mask;
+>  		if (allowed)
