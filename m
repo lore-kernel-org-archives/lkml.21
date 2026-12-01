@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114118;
-	b=AVn4SYPmMyiKY/m9xy2O1E/NZpyId4wGeXjxFBiFYk++o6h/zBpPdx6h8n3+bYBr1nH7
-	 TorkUrIl3jqHxeGKBq6/n9tHGAiTqOqaRTrp1eQjGDuY3/8jAcILUhlxkThAUV1zmS9JH
-	 isrLGvob/seVFt4FkMNWxjipopYiAPK6+tW14hXy/hj771IF5YSfCCVMIaTsWb+absYhE
-	 K1wdHVFkRWUwwrAnvOdgbaiodbFp0uhd/d+5yM9vUvxbqZHGK1OK6sMPbmhZEYj5uCqTo
-	 4FHx+Tpsk55JRsJe/dslAfFetYcl91651n1drt3PYZmtXC11RGDpxcQY0YCZsXgEoxA==
+	t=1796114120;
+	b=WI8Rli/SvuMQMiFv6XhgrcKKolbXKNDtDBucjNnCvPtNYvC2Lmlff42S/GRyBOmXGXvZ
+	 Vxz7UX0SG+MFumR8ZyxH7Ta55l1cqqlyu1QFMAAkiIKoFMaStgRjkeiGh711eW3sypi+9
+	 S7gQN9sZUJKOq1q5m52BgNo13Ic3yXJFTdYZ3O7nTHWu6BnrCE2p/wusT8o3PEX0BaxfC
+	 ew/wPORqzf6/PreY2blWC/nHaGkYPaOLD0pG5vN1W+/gsEk4pPB3cEimOj+OXidykt8EP
+	 4IJn1vnZMOilIP3o9UtCm0Q12H+9Wp4zwLwTVuNkAO0RISjeGzrtOBBFkG7io3yq8WQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-	b=qV2yV3jUdFzBrubx5KRpBN2f9K2k9gvcfmwM3fCjl2cWfeL4IIrHRh4SbQDPI1OyYyCI
-	 FIhZBWZVPbCF7mP4R62A+hjyb/Gn1WfU2QUKHH/eV0qjCNtIKdUUEy6ekYDh4IBm4Ssh1
-	 ORNtHsy3PsjE5SPFsHzKQlzhOLttzuq8i/6lwREdKLtBG9A2xTRgGvitiSbGQlc4FYfjY
-	 r7+C6Djmf9RSG1Iwqabe+/wc9ROj/KP0ghwx7f5JRonaiFEaYGUplYNjmB0EY5zpjFzmQ
-	 VdA+reTewZVX3ZgJFkz59dzyQlYMPw7nZcHDN7WypcaOBGJbDY4oW5cDmQGgUH3N3mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114120;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zolWkyAluMdOV+zJg3OR6Yby34VHFryKyodKpePp4HE=;
+	b=2sXXN7kAWbVbssnk3AS61A4U/0A/rX3pr8Tgx2VcXThbP8l9kqECThDIfIYyHSirhr39
+	 pWl1FoEzcYEoOJSduslwgGYcygU++1JAmBqXyGd/qON8Ib4SwhnjKsxBkUPMSfdBUtxJA
+	 0XGEkmztLdxKm5/J5wiNcw6orEmBaXtApo++J9WNBATdSHKOdK5WOoGv7cJpkYD1fmGeh
+	 eJz5JkXPR8anMfvx7+PkBn/4+KRhyHraJEymzPCSexByiRuBAK+uPCABRkfBdB6IBeyLn
+	 8LG7twAWFl/dvfMsGpVWCKYxISX6gjJuZLK5LBNPkWaBB3fesS5kTOimMlPHDlT1Bsg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlfoA5vh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=igKEiSv2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.25
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010025.outbound.protection.outlook.com [40.93.198.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FED606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34FED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80799606A330;
+	Tue,  1 Dec 2026 08:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80799606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlfoA5vh
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso6863566a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:35:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796114117; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mi1kZvCPmIlBz3ZTYosmInhvrh/nOVYXr31I0r42Wm3dPp/TLcJY0K02mLMlyXWhMw
-         E44nfmMxaj9ihovt14EkI4mawBZRtCrUUQBJsMZ2mTlYSK1H3I2p2jLVkgH68W3zV0QS
-         KureatGddLYSTDh/wLTH9dJArkXHXOd5nWyXeVNRc54cNcPyXfOtHiITXL6tUiIcDDi6
-         ABueY7U6g7B3iIN3m/oDSMWU1rdbZhYVdf9ZTpa29o6Gp7f4BD1yHH05GPv6bjo7xILV
-         OP0OzXfPfWiOH2dw9TC0zFI2qa39gUsiZ0ZuK9A9PiKZY1qz7yzW213JdT4iA0Zh+SeU
-         tSJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        fh=N2jD0UL0NTvYVRBt7sA++FnS6qrvwRWQFdHEVCUMo/M=;
-        b=SkWGHl0ZbGw3+YL35f6dltZsg5vs4Q4QDOqEcBvKezXilFLkSTzU0W6UuVaV3/cbah
-         BgwGZzKj979rE/kNTra3n1pgnJxTBNSQutybTy3jqfVyQoJi9AIQija3Uq/VW0Nr3gzJ
-         ITmZ9xaK6NZwnK1JE9lGJAEZ3tstaDpYLz7QK/3H1xB49yQSiml38PEm/OnXdWOIQ0gy
-         qwQKnJ7KPAAe5msVRb7TNplRfPTRv4sS4GLVWujLkpSIs94xLtsKZeQQfFJxjlftcjtH
-         Alf/Yqj0190nXx8lSGbEkpIhX3GTnpkpsQDB5BBwJ/aAs40zdzfng62qlZvTEj0KJ0if
-         DMww==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796114117; x=1796718917; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        b=GlfoA5vhXIeilPNJecFn/sZJrmHRmzpVmU7dB3Dp0kqH7D1MnbrWihfWsmIUUvFxYh
-         baMOr+2LxYpKXOCPUTXiVjUFEC5IzNQQYW6Nec4ijUwme7Q5vGnC8+rcYGwC6a97vCJd
-         NGuC5fm6aiCh8XcTA6kivh4VGvEhlfUIGhMc7GCUMSDBYWjKgaXXaEucfC1nz8tRxob2
-         nt2EvBIQqCEHfwGGvRBwKp/Vf/vSBtjPUhNyeWYQwt73Q8YBxNysFP10e0v5mGh91CBI
-         150wWawCsaaUT9bK1FdZsFfZXKE4J4lnOBiuOwO6dWxDuNATAR/6J5i4I2THjz9bLufx
-         9F9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114117; x=1796718917;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sKnKClluxdPViez+D9Y4F2f/FhNCTDXvx1DRxacTZS8=;
-        b=DHGb1JyqjC7AvG9OpZfn7uUfxkb6R77KkWE0Mhb3vX5r7zbY4LXKgEObMHUZOm3+kH
-         NwEDbe5b17gGYclGuJv/ImHqpPUCAmYqQjSQKBHcSRzvSeIaphIu9/mixwT2UUSzjsaX
-         PKZbEx9+4s7rn5ArUC6wkXExY3uKaqWd93d1h3ps8obN7JZmaaPHhuKvSpQNTQggwUAp
-         t8rhecr0ujCGO8VCaMeINEln3qR9MSAzpTMNTCsGeqfwyiB+TFLchEYri/nnO/BgcGDr
-         n/4+Rb4f3S/frBOHrbdQ5Go9X6I8o/hTvyZhaSJBRi7z3ALkCSXKWiPi7BYfC4ApeE1i
-         EZCA==
-X-Forwarded-Encrypted: i=1; AL+hErFMouqlvvwa4VhJGa+OR1ac9rIRGUMgoz+GaskNncFMfpeaHW8vGIzTXrCJ6gERP0dD2d752FR5P3TLTJ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CjgdZRvFrMEmTd3KC+STAT/hDc3V3aZwOPGupqEigJ4sPQR4A
-	am2gfXT9+MNB/3TJ7y+Kh/6j6A0TxNOmWug0DIYMhOi9tNGa6d48vfN8HJQWZhRp4+v2uuCcC3n
-	rZpD4Y19zMNQP2PZwB08sJRyJr9jVfOE=
-X-Gm-Gg: AZFdTZdg4rUiFqyhgTNL/j9ySfUSkFsTmkVzj/+wO7+ih12ftKyeeWn0bNi8P7evggZ
-	n0M+7Jgvcsh9unCy7diwj9JTtmeKUozgyHGHQsQn8v/tleCJT3CZ3IrXC8Zs86OaDbE1agw/g1n
-	wq5GzcHGee1hXkfJapXnCB4d3jc+LUJRDIPCKgCow27O1T8lexIfOqgOaAZ2rYEtdLMY/GOSFke
-	jRK/X6mFkVQKaZXiGlIsqIcmXjsi4kFBPVT9AMmkxCLLKAUTuTL2+k6p8XE55RMdsoJehf4RyUn
-	7eoO1LrUN5ryPkk0VjHZdmIjazhPAeC7KYzDk70jiXggXRkPthRt6clQLIbaCOr9YaRewh9B1BB
-	ps46AIY6aSxSpYBdYTqkbTapqFiJ1V4Sweq6F8oT8I0HZD8iaT/RyXQlpz0RexquTfqVtBs3MN1
-	X19YZfzlYh7Ue/GhNuF96s+Guy9WBVfnAbezI1jYKhrKkKr/06
-X-Received: by 2002:a17:90b:3d4d:b0:3b1:6689:a016 with SMTP id
- 98e67ed59e1d1-3b41c9082famr24755405a91.16.1796114117292; Tue, 01 Dec 2026
- 00:35:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=igKEiSv2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MsIMTODF4WgMcTGS17NapbFhXewpx0MorFlNLTi0lCEcFQtc7COdruiisuoHbKul4Ol3E5+C6OL3u8hgBmNjwxSBaOr9AEIfwPKi441IAWic4ryPpa8U+TxMgNtz8+HGk1m6GECkr92CzYBZFx+9J6Ui+JprSn0qcGwr8ZjfHstKIlY1AYiSY910Wh/PbGc41BuRdxAiAfF9GwxY5w4vAMIxPefQ3ky16ByjM287QZcIDGVKy/sRUT1lutiEQn9qV6vuH6L2Ffo0Y3fqsMX9LGAmQw8p7RrucGMLmveLLpOKiyb1Fk6WjnvQmgH0wOtO2IOwqLsH1M4cmOPCTca/MA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zolWkyAluMdOV+zJg3OR6Yby34VHFryKyodKpePp4HE=;
+ b=xULh7gwDyzg/bWZzO0QVO4K9xPnU/GTtcwsRw6C6bNAcnZG7eBZGE7yBTJkoZtu+8lw873+ErtYdfrUP91KSHbCuFUu87z/XJi5NUi5VBXXPsXkpURE68uVD2P/kQwyQXWRWVQXoIoxOyKJF/3tTfCXROWXldd3mapkRQhsfeyajzzTQJz+qlGew0Tbd8l9osbZKZezqxwIGS2CtJ18vO4XfWjWsq/OkKD29rNQQe7vDkjM2XWPIdpuiMHEBLE6sZMlVBMqLr3yrvIjPjPohjeWn9X7vo56fg0ARAgziMWuxdZQR313r4jFMV4OM/rRqwZmCvgBdbpjLRfDfia80jw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zolWkyAluMdOV+zJg3OR6Yby34VHFryKyodKpePp4HE=;
+ b=igKEiSv2R+f61722lqzCrWUzK/vxxSdW8yu6/iSVFqIPw8yJHOE8XP0FkU1Q3oe0y2ywJg5ZO2VpDdISxAStI6e5DgGAjLK2hfzA7yxLtQm3Sz+f7f73VqpunHK/PXDx6eAvboaRswND+JVXeiwtFYYY8JfyrNjMEGz9eAn76dg=
+Received: from BY5PR03CA0022.namprd03.prod.outlook.com (2603:10b6:a03:1e0::32)
+ by MW4PR12MB5641.namprd12.prod.outlook.com (2603:10b6:303:186::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 08:35:16 +0000
+Received: from SJ1PEPF000037A6.namprd04.prod.outlook.com
+ (2603:10b6:a03:1e0:cafe::8c) by BY5PR03CA0022.outlook.office365.com
+ (2603:10b6:a03:1e0::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 08:35:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SJ1PEPF000037A6.mail.protection.outlook.com (10.167.244.138) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:35:15 +0000
+Received: from tapi.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 02:35:11 -0600
+From: Swapnil Sapkal <swapnil.sapkal@amd.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <babu.moger@amd.com>,
+	<fenghua.yu@intel.com>, <shuah@kernel.org>
+CC: <Dave.Martin@arm.com>, <james.morse@arm.com>, <peternewman@google.com>,
+	<eranian@google.com>, <tan.shaopeng@fujitsu.com>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<x86@kernel.org>, <swapnil.sapkal@amd.com>
+Subject: [PATCH v6 0/5] selftests/resctrl: Add MBM and MBA test support for AMD
+Date: Tue, 1 Dec 2026 08:34:21 +0000
+Message-ID: <20261201083426.26730-1-swapnil.sapkal@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,34 +107,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127092345.12383-1-phucduc.bui@gmail.com> <20261127092345.12383-3-phucduc.bui@gmail.com>
- <e8344834-5cfd-453e-af28-5a2bc385e582@foss.st.com>
-In-Reply-To: <e8344834-5cfd-453e-af28-5a2bc385e582@foss.st.com>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Tue, 1 Dec 2026 15:35:06 +0700
-X-Gm-Features: Aa3M54rRw3lefNKK2qVqy3uyEWU0svllYQ1VLEPHM5F8UYLmckO3QDcfH0a1T9Q
-Message-ID: <CAABR9nH+LrxbRPCRoj5J47-g8maJUKHMiUueEJszjwbdyccfMg@mail.gmail.com>
-Subject: Re: [PATCH 2/3] ASoC: stm32: spdifrx: Fix refcount on sync failure
-To: Olivier MOYSAN <olivier.moysan@foss.st.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	linux-sound@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A6:EE_|MW4PR12MB5641:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8628388b-1145-4023-ef4d-08df4f860634
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|7416014|376014|23010399003|82310400026|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|11063799006|18002099003|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	npLTGe+ojWiGe/YVr667lFBssG92XGOiwAyNkFwfH/u1qg+/Wna0NW6AL8j3T5YeH3W9WfbXcgGTOK2nkq6Kxo3XdnvOz/wucL1MtNms3mGBaIwnOkcTvmOCKK3Vb639mWvFXWpDg3hReAEqZxSqpexgOKpdnqlRlOqLFY6NKTIUnvj018OqvJfo7Tn/Z1CsFpAQ8b/Oce9VufXkhHKJyOUV/w6rbszH1HgXAQubIXGa9bgkyygQ93XaD2NDYVHSD2OYLSFiscPLw1bmKmukMe1yydq9GukHamB6ncBwUkSH/P+CLUZlFTaO/v2Th2vYvlD3Vi4BgWQB+QqXTQ2eB5EMPa4MsqbO7dbEHFSfDiDUyA9EWfTRbZJS1ssRhMfwrjbhYw0LcrzfHvSBHsCQreXnf5bxu9zE5+o8ep5gUXCynERHN8b/GMaqIfWer9B7bZJSjGPeuQYeL3VkUngHbpxc0mC2zYo5jK0utVbMweqiSM5m0kY0j4S27aqkQqXZ8macb6Gkc547cycLqb3UUoELMF4RDrtv+IWlhIglYVr1ZthbpwZYyYFzkoeMiOn6TWsE3pMQzAq91dO9G3Z1oaorIwdmsC7iMElb+A5xMnOtudXl9csb4ughHI1L70Tr473d779rgSsM+7VAzMaLuCdp51G3pDiDzNWyCoRLZ1U=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(11063799006)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	q+IQgxb45ZegQ2du3d9XzqmoJqW5V63DU4v4Q3VE/mNXtfQKvm90N8SwQpM3POrMgqR2h8bBS2nxg97Tw/pyjKdmu20ovnOIRhidOkajRyTl+U2obOMTrJtKdLrtdFeS4zPUkEgSTTEPgDdzdVgTbkKqO8vFUz5YHGv2JK6g8Y7nQYa6GPHcDzQiYqFb0IJ3DFTHI0rWSldxadnsSmvm4bq9ZogyEOSv4RDlwPIFl/kQbzIANSZ1hibl0R/e01AlrW8jGpTXbG4yBkM7Ixwgc3wwtLEzSpCfq+Dy0v535nEvaiRFJiBnwm+X7VVNd6U4Akq242VXwfUbPRkXC3B39ieQ3W+n6Sr/zqUUs35vWnMVNUQeFe0xlVkwcghSxsLpjYveyXbDmOdeTZsBNM1KIeA/Do0v8v2kgEfosUl5yjJbTSzfppfxuUSXY8onM+1Y
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:35:15.6977
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8628388b-1145-4023-ef4d-08df4f860634
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037A6.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5641
 
-Hi Olivier,
+The MBM (Memory Bandwidth Monitoring) and MBA (Memory Bandwidth
+Allocation) resctrl selftests validate the bandwidth numbers reported by
+resctrl against the memory controller performance counters. Today this
+only works on Intel, where the counters are the iMC (Integrated Memory
+Controller) PMUs and the tests are gated behind an ARCH_INTEL vendor
+check.
 
-Thanks for the review, you're right about the trigger path.
+This series teaches the tests about the AMD UMC (Unified Memory
+Controller) PMUs and enables MBM and MBA on AMD.
 
->
-> I realize that cleanup path needs to be at least re-ordered.
-> I will think about another patch to fix this.
->
+The work is done in a few steps:
 
-I'll drop this patch and leave the refcount/cleanup rework to you.
-The other two patches will be resent as v2.
+  1. Rename the Intel specific imc/IMC identifiers to the generic
+     mc/MC so the code can serve both vendors.
 
-Best regards,
-Phuc
+  2. Detect the vendor and select the memory controller PMU sysfs name
+     accordingly, keeping the rest of the code generic.
+
+  3. Add the AMD UMC support. Unlike Intel, the UMC PMU does not expose
+     the CAS command events via sysfs, so the read event is programmed
+     directly (EventCode 0x0a, umask 0x1). All vendor detection is
+     contained in enumerate_mcs() and dispatched to per-vendor routines.
+     On AMD each UMC is a per-NUMA-node PMU that can only be opened from
+     a CPU on the same node, so UMCs that fail with -ENODEV are dropped
+     from the counter list and only the ones local to the benchmark are
+     measured.
+
+  4. Sweep the AMD MBA schemata using absolute bandwidth values (4 GB/s
+     to 40 GB/s) instead of percentages (10% to 100%).
+
+  5. Extend the vendor_specific gate of the tests to Intel and AMD so
+     they run on AMD as well, and stop the MBM test from writing a
+     hardcoded "100" as the unthrottled allocation.
+
+Use of AI
+---------
+AI tooling (Claude) was used while preparing this series: to port the
+original patches across the upstream resctrl_val.c refactors, to help
+draft commit messages, and to review the changes. All of the resulting
+code and changelogs were reviewed, corrected and tested by the authors,
+who take full responsibility for the content.
+
+Testing
+-------
+Tested on AMD Zen5 (multi-NUMA) and Intel systems; MBM and MBA tests
+pass on both.
+
+This series applies on top of the kselftest tree's "next" branch.
+
+v5: https://lore.kernel.org/all/20261022132517.46805-1-swapnil.sapkal@amd.com/
+
+Changes since v5 (per-patch changelogs are below the '---' of each patch):
+- Dropped the Assisted-by: tags (commit 1e035297ffda) in favour of the
+  statement above.
+- Renamed UNCORE_IMC to INTEL_IMC.
+- Drop memory controllers that cannot be opened (-ENODEV) from
+  mc_counters_list rather than carrying them with an invalid fd, which
+  removes the repeated open attempts and all the fd validity checks.
+- Reworked the MBA sweep to be index based and bounded by NUM_OF_ALLOCS
+  (now a plain 10), which removes mba_alloc_max() and the
+  'allocation == 0' sentinel. With the sweep length no longer derived
+  from the per vendor constants, ALLOCATION_MAX and AMD_ALLOCATION_MAX
+  lost their last user and were dropped along with the build time
+  checks on them.
+- Dropped the unrelated result-count check in check_results().
+- Fixed the issue reported by Sashiko: the MBM test wrote a hardcoded
+  "100" to leave the bandwidth unthrottled, which throttled the
+  benchmark to 12.5 GB/s on AMD. The write is dropped entirely, since
+  the con_mon grp is created fresh for each test and already carries
+  the default (maximum) allocation.
+
+Babu Moger (4):
+  selftests/resctrl: Rename variables and functions to generic names
+  selftests/resctrl: Detect vendor to select memory controller sysfs
+    name
+  selftests/resctrl: Add support for MBM and MBA tests on AMD
+  selftests/resctrl: Enable MBM and MBA tests on AMD
+
+Swapnil Sapkal (1):
+  selftests/resctrl: Use bandwidth values for AMD MBA schemata
+
+ tools/testing/selftests/resctrl/mba_test.c    |  94 +++--
+ tools/testing/selftests/resctrl/mbm_test.c    |  41 +-
+ tools/testing/selftests/resctrl/resctrl.h     |   6 +-
+ tools/testing/selftests/resctrl/resctrl_val.c | 377 +++++++++++-------
+ 4 files changed, 314 insertions(+), 204 deletions(-)
+
+-- 
+2.43.0
+
