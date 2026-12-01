@@ -1,77 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121662;
-	b=ymQMxicqwKLnQLdcrj0CIphrLnQ7i3kryx40ZGCcdiBs1RbQyfc2q2i2aVSvqQozxd8S
-	 bjSBcLJvQp0c4hHgSKpWSjf5bL3/o4SNqb7zb1l3yZbcxb0V9dMNf1PJxv3fdcHk972aj
-	 i0OIJ1opwMVOVl8nSVN8pZAcl5uFIQxHxkrUF7io4E0WP6eE19gztVlg6FdhOimVP6YCv
-	 oMVuZdV0NHx/b2epmN04Snj8TtCfuen0ik13JCbmrTdCutdz1vNiNIjSIz/0c5d9DCKFs
-	 dUhwn+ka3XfbVeiEYuwI4affuampGz9WNLEHPmpkl2xXLC4XAc6c1gDDgAR9eWHlRAw==
+	t=1796121673;
+	b=nFoQRindl4a6h97ZVD64b3VL8MLlyzWW0PoArnE1w4EdsH/layCfolBIeW9pZk89g6ba
+	 sGsi56a5Z/QtVzktROKIRvLavSXVJgBUh1ri/y0EYatIbNjQtIAnuh4VDup7rzzOJ9aL0
+	 OcobcvVVzjriBXYui0S1Y0uhSx8tlqY/xmt4yjiO1cSA1akaJbwbKw6Kbdn+97eacKGFu
+	 QNgaIyNpTeGg6PDrpS7vx6JhkHhdAcTVuNCnRYVp664nXuKIZ665VSWrEU/SftwdqWEmF
+	 u429NIIHz0/JOCUMzV5IOpwxviOH1tpx/jWNlGXOQrUAER5w1VLhotTxMZQwmhwmrvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121662;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=GQgkzn6kQ5B3ydHKYiVxczH0LSeMp47TxgaveyKVcNw=;
-	b=LxlNNbJpEymAGN4zREDwwhDL6P29uO6R/T4S/w9KcJWWoVvj41MtX1DpewF0U+It5zIv
-	 /sYomK4QOhVuIbKSrCpBj9i/G6tGW1eRR4+qpdCxX1D8+a8GVXTc2wB0S8N/Rgp71l/Ht
-	 z3cKfvkhrS84nYOsSqAibCA8XNKluVnEE6WRxt/YxzMPwQhBvqczOXAwg+mAVQfIbo2mq
-	 sQ1Mlan7/VOeEcLKEMbtBq0YH/7CA9/l4S954+0U5UgpxCVNYWksFq0n2xMpxRJ5duWUa
-	 nwxbFq1crz02ROcAUn5mJKW4UhdoIXhuvIuiE1rYg4zNGpMoL9u7tzhJ+54qhtC381g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121673;
+	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
+	 References:Cc:Content-Transfer-Encoding;
+	bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=;
+	b=XBZHqQpciMEWWsQxoegK8MrcU4sTbk+SpFICvsg/PliygWYEAALyZct96lrc3e1LXkh/
+	 mYjCgWdwhSJUfsEk1wvDG15T1Xx2WPTH75xu84fZaBOp2/6rNuhTgNheOHxGqSoEw1LcW
+	 A8VbJYKIy/CRlK4yOBxtKj5wFI4M+76SdHUlyuyVB0gYQf0lK3rv+2XnYilpFPJrk1sYF
+	 2Pk4+rX5edkXl+/ttvKX2L8AnT3WhMngUBjAERbw5yBa5w9bw3KLuGxmkqMKILBXuQEnx
+	 pjjiDtkWkWhd4K7SAQSwgGpHPaQzOYR2kvNgqRSTWgbF/7zROGU5fGC+6zOs2OoIqEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lm5VtP0F;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5tWDsbt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9F9606A31A;
-	Tue,  1 Dec 2026 10:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7594606A327;
+	Tue,  1 Dec 2026 10:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lm5VtP0F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796121661; x=1827657661;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=GQgkzn6kQ5B3ydHKYiVxczH0LSeMp47TxgaveyKVcNw=;
-  b=Lm5VtP0FxQi+oC+SuzexAwGHw7DsuRQF7wVqiKvaGzp+flR8ytnjg8ZF
-   k+z4L4ooMAyKcJij977mWQ+H04E0wP4qUvjUPIFi1JX/E1Zvqt6kMv5d/
-   MbQ8ChKc40SmDvhAtofuFgX7CRgxoXlMReX0AxOAbGozm7REP2gNTK2a8
-   AL6P0mYyycEp6Ki6LxRs3e8AUqua3/4iA0rS1sK7t/qSNlWlll16UuUKl
-   dKGy7cXHCw99TjLvYXGEWkljLBKPYj/QqI0krBgXtCdvKfEByj7PpDDkI
-   eFgFZkBujSjb9esl/sNb2x+5klNkiszBqhBYyjR846LlOvZrTx2gcV8J2
-   g==;
-X-CSE-ConnectionGUID: Q/0UPSLpSYKlbyqF6dSPzA==
-X-CSE-MsgGUID: FMA1qbomRHerh0gxk/95CA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5059256"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5059256"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:41:01 -0800
-X-CSE-ConnectionGUID: vI5GxpN9QmGkb6QQ4tgpNQ==
-X-CSE-MsgGUID: djfmEjAaQYqi04b8Ywoqdw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13572949"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:40:58 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 12:40:55 +0200 (EET)
-To: Fuwei Xie <12313607@mail.sustech.edu.cn>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, 
-    =?ISO-8859-15?Q?Eren_=D6zen?= <erenozen@protonmail.com>, 
-    Zheng Shuyang <yhshzh0@gmail.com>
-Subject: Re: [PATCH v4 1/5] platform/x86: huawei-wmi: scope method responses
- to each call
-In-Reply-To: <DCA4A3FB5F5C7115+20261130101218.243426-2-12313607@mail.sustech.edu.cn>
-Message-ID: <41ac343d-d7f2-9952-61a6-f3fcd0460d5e@linux.intel.com>
-References: <20261130101218.243426-1-12313607@mail.sustech.edu.cn> <DCA4A3FB5F5C7115+20261130101218.243426-2-12313607@mail.sustech.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5tWDsbt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE101F000C1;
+	Tue,  1 Dec 2026 10:41:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121673;
+	bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=;
+	h=Date:From:To:Subject:In-Reply-To:References:Cc;
+	b=P5tWDsbtqX+HX5W8LnicObMiFdetlCgBHLIANRBJULgaoCE494BuVI9tDSFg8LcrB
+	 6dEOOoM9Nj6Kr1ogZ8yONPGf5+JwTMtGKs7o2DL79ZCvkLC8tU2cmCSz+0nL3QG2lH
+	 xs1bHqJTf6m3wyqk3cAv2QRJ9ko2GJ21Okzbte5sTBxqnRC/qN8nzb5Pukqqojk2Mp
+	 y55HXdPb5OGiveeXtiEkaMtQpxnmiWJODYb/CvKrRuGLtHyIfmOXz1CLJLLKo1TNlr
+	 J7BvDf60GbXTICDoAhKfvZVxqoI5DJP4ZHqjRQTFigtRx25S3TqrbaFhFCrGwpq5UH
+	 U5fuBSDiS2t/w==
+Message-ID: <e0354267d60dc8b557593945300f8f3f@kernel.org>
+Date: Tue, 01 Dec 2026 10:41:10 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 22/32] drm/bridge: display-connector: implement
+ .get_next_bridge
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
+ Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
+ Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
+ Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
+ Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
+ Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
+ Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,173 +70,14 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-On Mon, 30 Nov 2026, Fuwei Xie wrote:
+On Wed, 25 Nov 2026 18:50:35 +0100, Luca Ceresoli wrote:
+> This bridge never has a next bridge. Add get_next_callback func to expose
+> this.
+>=20
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-> Keep each ACPI allocation alive while decoding its response and release
-> it on every exit with __free(kfree). Give each handshake attempt a
-> fresh output descriptor so retrying cannot reuse the first allocation.
-> 
-> Signed-off-by: Fuwei Xie <12313607@mail.sustech.edu.cn>
-> ---
->  drivers/platform/x86/huawei-wmi.c | 59 ++++++++++++-------------------
->  1 file changed, 23 insertions(+), 36 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-> index 96ee9a97c..559731d15 100644
-> --- a/drivers/platform/x86/huawei-wmi.c
-> +++ b/drivers/platform/x86/huawei-wmi.c
-> @@ -177,9 +177,7 @@ static int huawei_wmi_call(struct huawei_wmi *huawei,
->  static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
->  {
->  	struct huawei_wmi *huawei = huawei_wmi;
-> -	struct acpi_buffer out = { ACPI_ALLOCATE_BUFFER, NULL };
->  	struct acpi_buffer in;
-> -	union acpi_object *obj;
->  	size_t len;
->  	int err, i;
->  
-> @@ -190,15 +188,17 @@ static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
->  	 * HWMI and if we get a non-zero return status we evaluate it again.
->  	 */
->  	for (i = 0; i < 2; i++) {
-> +		struct acpi_buffer out = { ACPI_ALLOCATE_BUFFER, NULL };
-> +
->  		err = huawei_wmi_call(huawei, &in, &out);
->  		if (err)
-> -			goto fail_cmd;
-> +			return err;
->  
-> -		obj = out.pointer;
-> -		if (!obj) {
-> -			err = -EIO;
-> -			goto fail_cmd;
-> -		}
-> +		union acpi_object *allocation __free(kfree) = out.pointer;
-> +		union acpi_object *obj = allocation;
+Acked-by: Maxime Ripard <mripard@kernel.org>
 
-It's not clear to me what having allocation achieves over plain:
-
-		union acpi_object *obj __free(kfree) = out.pointer;
-
-> +
-> +		if (!obj)
-
-Don't leave a blank line between the assignment and its error handling 
-(analoguous to no-blank-lines between call and its error handling).
-
-> +			return -EIO;
->  
->  		switch (obj->type) {
->  		/* Models that implement both "legacy" and HWMI tend to return a 0x104
-> @@ -211,8 +211,7 @@ static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
->  				len = 0x100;
->  			} else {
->  				dev_err(huawei->dev, "Bad buffer length, got %d\n", obj->buffer.length);
-> -				err = -EIO;
-> -				goto fail_cmd;
-> +				return -EIO;
->  			}
->  
->  			break;
-> @@ -222,15 +221,13 @@ static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
->  		case ACPI_TYPE_PACKAGE:
->  			if (obj->package.count != 2) {
->  				dev_err(huawei->dev, "Bad package count, got %d\n", obj->package.count);
-> -				err = -EIO;
-> -				goto fail_cmd;
-> +				return -EIO;
->  			}
->  
->  			obj = &obj->package.elements[1];
->  			if (obj->type != ACPI_TYPE_BUFFER) {
->  				dev_err(huawei->dev, "Bad package element type, got %d\n", obj->type);
-> -				err = -EIO;
-> -				goto fail_cmd;
-> +				return -EIO;
->  			}
->  			len = obj->buffer.length;
->  
-> @@ -238,24 +235,19 @@ static int huawei_wmi_cmd(u64 arg, u8 *buf, size_t buflen)
->  		/* Shouldn't get here! */
->  		default:
->  			dev_err(huawei->dev, "Unexpected obj type, got: %d\n", obj->type);
-> -			err = -EIO;
-> -			goto fail_cmd;
-> +			return -EIO;
->  		}
->  
-
-
-> -		if (!*obj->buffer.pointer)
-> -			break;
-> -	}
-> +		if (*obj->buffer.pointer && !i)
-> +			continue;
->  
-> -	err = (*obj->buffer.pointer) ? -ENODEV : 0;
-> +		if (buf)
-> +			memcpy(buf, obj->buffer.pointer, min(buflen, len));
->  
-> -	if (buf) {
-> -		len = min(buflen, len);
-> -		memcpy(buf, obj->buffer.pointer, len);
-> +		return *obj->buffer.pointer ? -ENODEV : 0;
-
-Can this refactoring be done separately. I think there's too much 
-unrelated stuff going on this patch which makes it hard to review.
-
->  	}
->  
-> -fail_cmd:
-> -	kfree(out.pointer);
-> -	return err;
-> +	return -ENODEV;
->  }
->  
->  /* LEDs */
-> @@ -753,7 +745,6 @@ static int huawei_wmi_debugfs_call_show(struct seq_file *m, void *data)
->  	struct huawei_wmi *huawei = m->private;
->  	struct acpi_buffer out = { ACPI_ALLOCATE_BUFFER, NULL };
->  	struct acpi_buffer in;
-> -	union acpi_object *obj;
->  	int err;
->  
->  	in.length = sizeof(u64);
-> @@ -763,17 +754,13 @@ static int huawei_wmi_debugfs_call_show(struct seq_file *m, void *data)
->  	if (err)
->  		return err;
->  
-> -	obj = out.pointer;
-> -	if (!obj) {
-> -		err = -EIO;
-> -		goto fail_debugfs_call;
-> -	}
-> +	union acpi_object *obj __free(kfree) = out.pointer;
->  
-> -	huawei_wmi_debugfs_call_dump(m, huawei, obj);
-> +	if (!obj)
-
-No blank line.
-
-> +		return -EIO;
->  
-> -fail_debugfs_call:
-> -	kfree(out.pointer);
-> -	return err;
-> +	huawei_wmi_debugfs_call_dump(m, huawei, obj);
-> +	return 0;
->  }
->  
->  DEFINE_SHOW_ATTRIBUTE(huawei_wmi_debugfs_call);
-> 
-
-This is generally moving into right direction but needs a bit more 
-work to make it easy to review and see everything is correctly 
-transformed.
-
--- 
- i.
-
+Thanks!
+Maxime
