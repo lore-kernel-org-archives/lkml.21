@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134719;
-	b=EtjKiw0tv4sRBCdu0YtmS5xXUqqF8MAG9sBmJ0/jKXf+g1nFNA5h3Ntw/NWJdBtIHO5o
-	 Vs+PlG7qrcoFYAkMRt+ScNZlHN3mvDbOCtjVA587AHYWdPMlNTL9O8cCEt3l/l/qLsv9n
-	 WBPQsgq+UM6xPMfCZZOt3WQTTvTYYH2pc2OJhR2fTZ0UuVjEkX209qOWEdnOXWF8ZKH/4
-	 Hn5UAaxHQUKwcevbtFuvjyFChS+6A2J4wX+2eAloycIxCKzdGzlfoqlJCYefyZ6am/mMC
-	 Wa7PwW0Qn3iqDIEV3XUvpnJk8tV7njM6m3I+J1p6wbyVptdAShBf07l0k/IHzWsd+hA==
+	t=1796134730;
+	b=3h2+aMIUaGQmzZ5pbbcuCn8CYpIC/0S9+JafAUeCvbKZSJykgD9qeS1CatJTGR0obNUn
+	 w4LJUaDllAg4AkiQQb2HzqEHHAopTWUnY4u2Z9QxevLvlduH7ODh2Qh5OGutlzWjCb0xF
+	 t1GANmqqD+HDpHz4NTyiKY0+7VecM5DD0Tnz2S/uJiHCRyLG84Nrwkrpf90djL4kJ/EjD
+	 fftwoOFcfESWGdDLMMEnB+lWZ9nIw8o1ap2y5f8gZIjbLB3f3p6SNXMdXapUSosobmqpm
+	 yiSmJZYBOiJuOMZos1hTqggHU798+uskn/1G0oQUpuaIA8desIuP717Gpth34F8GspA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134730;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=47IKpSsu94u4P7D0PlgnKkchb/vaWeBstDGS9BF8Qdw=;
-	b=ZIjF/CbvSEa9ZEgPOXjLK5LyK6imr0N4BGzWOFY5sfdMXCLOJVsABxbBPssH51UnaqPS
-	 PEAK73lbyO3KXADG85W3o3dQTsG2WoPTTs/uFGdeaSEEekurRrXjZ+XpSfizVo4UVpEOg
-	 RQ3HxUOyzbXVE81EVRJTM4MyN4RLerXv4V8aeLMucjfY1J6j6WFjqbcUmeWDP+XZy3W2W
-	 Edey4TInMpRIPRigrI33RTusaOEuPGdM1FwgXemiAu0OG0A7ZrSotAEP3hiyfIydv1nzb
-	 aZNFkgdMxI+AC4CU0WtV5zblIz790ynufRuS+AcWumAukCmp5IXiTZyrs8geOg4vhmw==
+	bh=7fAGQF8oGb5JvrADs58ovvMNZpUkSQAu5OQN6H0aDy8=;
+	b=kpZzmPfDCqJBtAXBnFaLK7AqxnWE2Fyka4fX82Ogo07SDWB0mG2wPORSJYWADXqZMHfT
+	 RIecA1b0aKENEd7urqy5Zptp2JQaeh5UXpjKiegWwr3SL8qtMvbKePjh8nBkw2Rc6x9+9
+	 msDTI7cJY58SoK7Kc0RDik4fUvHj54cJooNvsXrVBZFoduJJNwdXh02to6hDqKwh1D5fJ
+	 B+38UMEgeG6UtQjihrTKFNdyN2oXAuDXe98IqGYOvSoLrnm8M8yHRQJvt4Xt8MVxRiCuM
+	 LhmeJp3ahi8rm5893uh9gj/w+QDx9v3dENgTVwMMMCJiSJVHAy9OcS1pe74h8lExsHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a0QcqgGC;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F970606A31A;
-	Tue,  1 Dec 2026 14:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F970606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5ED606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5ED606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a0QcqgGC
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID; bh=47IKpSsu94u4P7D
-	0PlgnKkchb/vaWeBstDGS9BF8Qdw=; b=a0QcqgGCFb0LWEv4AvIqsdnSeYTJxtF
-	xiaSkqk8dK3um7cAXmTYsVrVDogI6nvi8dEY87t7NVX9rsN9SspNrqPCODNeCSb/
-	OsyBAoPJAFpar3VsWUHYYNe9iRvrmYpwOdYTGCB5qcgzFRuxc1RtHIwtJnArVT3B
-	4DPhiRJInroc=
+	s=s110527; h=From:To:Subject:Date:Message-ID; bh=7fAGQF8oGb5JvrA
+	Ds58ovvMNZpUkSQAu5OQN6H0aDy8=; b=TuvsbfjK4+fveA8hY4LNsOaA+pGkFCk
+	rkEPqJd++M7zCNLKjRJWAenjWEWofwwNFKr20Iu5nZxzGTuLYd7BNNlh0NVG7Agg
+	/wkOI5HBgNRecZqzYqllqe5tDlFIGZA7RX4FX95QfGuu5NKf85Z3fMSjyVaxYSkj
+	v06Shis2EiEA=
 From: Shawn Shao <shawnq1@163.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org,
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] hfsplus: reorder complete combining runs for dentry keys
-In-Reply-To: <16d041e4b01dc83a82168696742c731710f4db69.camel@dubeyko.com>
-References: <20261126160720.3007837-1-shawnq1@163.com>
-	<20261130074816.2537284-1-shawnq1@163.com>
-	<16d041e4b01dc83a82168696742c731710f4db69.camel@dubeyko.com>
+Subject: [PATCH v2] exfat: do not free clusters from vendor extensions
+In-Reply-To:
+ <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+References: <20261128082827.3075096-1-shawnq1@163.com>
+	<CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
 Date: Tue, 01 Dec 2026 14:18:15 -0000
 Message-ID:
- <179613469562.187341.17619275012718061046.1796134695.7-1-shawnq1@163.com>
-X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S8
-X-Coremail-Antispam: 1Uf129KBjvJXoW3CrW3tF4UJr4kCrWkWw47CFg_yoWDtr48pF
-	W0q3Wakrn5GFsru34xWr48Xr9Ivwn3AF4UtryDWrW09w4DJ3W8Jrs2k34Uur4DXr4kXFW8
-	C3WYy3W7Wan8XFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3vtXUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwtebGsO1yslXAAA3W
+ <179613469562.187341.7233634806172445094.1796134695.9-1-shawnq1@163.com>
+X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S10
+X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWruw4kXFy8KrWkJrWDurg_yoW7GF4kpF
+	Z0k3yrWr10qF1UJws7KF48Za45uws5Kr1UG3WDWw17ua9xtr1Iyr1Ik34YvFWku395Wr4F
+	qFWY9a48W3Z8u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3DGnUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzw1fbWsO1y0lgAAA3K
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,243 +67,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-Hello,
+Hello Namjae,
 
-Thanks for asking for a clearer explanation. HFSPLUS_MAX_STRLEN is the
-maximum number of UTF-16 code units in an HFS+ catalog name. The catalog
-conversion decomposes and canonically reorders names within this bound.
-Dentry hashing and comparison must use the same ordering for every name
-that the catalog conversion accepts.
+Sorry, I missed your earlier request to use my real name. This version
+corrects the From and Signed-off-by names. The code and the reported
+behavior are unchanged.
 
-The iterator's 32-unit limit splits a longer combining run. If a later
-mark has a lower combining class than marks in the earlier chunk, it
-cannot be moved before those marks. Two spellings that convert to the
-same catalog key can then get different dentry hashes or compare unequal.
-Using HFSPLUS_MAX_STRLEN lets the iterator reorder any run within the
-accepted catalog-name limit; it does not increase that limit.
 
-The KUnit test uses two spellings that differ only in the order of a
-33-mark combining run. `hfsplus_asc2uni()` stores both as the same
-canonical key, so hashing and dentry comparison must also treat them as
-equal. With the old 32-unit limit, the iterator sorts the run in two
-pieces and the test catches the resulting hash/comparison mismatch.
-This exercises the exact boundary that caused the bug without needing a
-mounted image.
-The QEMU reproducer also checks the lookup behavior before and after the
-change.
+exfat_remove_entries() treats every benign secondary entry as a possible
+cluster allocation descriptor.  TYPE_VENDOR_EXT is also classified as a
+benign secondary, but a Vendor Extension entry does not describe an
+allocation.  The exFAT specification requires AllocationPossible to be
+zero for this entry type (section 7.8.2.1):
 
-Tested source:
-HEAD commit:    d536283b12c4597f8fc8cc65a034edb8753a9880
-Git tree:      7399834a6b1da5c9c4c420886536a105b63eff89
-Source:        HFS for-next, Linux 7.4.0-rc1
-Compiler:      gcc 11.4.0, GNU ld 2.38
-QEMU:          6.2.0, x86-64 TCG
+https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification
 
-Reproducer and test results:
-https://gist.github.com/shaos26/73b61181ce48283492d2a10f69bb11eb
+A crafted image with a Vendor Extension entry whose AllocationPossible
+bit is set makes exfat_free_benign_secondary_clusters() interpret bytes
+in the extension as a start cluster and size.  Removing the entry frees
+those clusters in the allocation bitmap.  A later file allocation can
+then reuse and overwrite clusters belonging to another file.
+
+The reproducer mounts a small crafted image writable, removes the planted
+entry, creates a replacement file, and remounts the image.  On the
+vulnerable kernel, the replacement data overwrites the original contents
+of /mnt/userdata.  The patch excludes only TYPE_VENDOR_EXT; other benign
+secondary entries retain the existing cleanup behavior.
+
+Validation for TYPE_VENDOR_ALLOC is separate: the malformed entry here is
+TYPE_VENDOR_EXT, whose payload does not describe a cluster allocation.
+
+This requires a privileged writable mount of a crafted exFAT image and
+causes data corruption within that volume.  It does not demonstrate
+memory corruption or access outside the mounted filesystem.
+
+Tested source revision:
+HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+source version: Linux 7.4.0-rc4
+compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,
+                GNU ld 2.38
 
 console output:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/console-output.txt
-kernel configuration:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kernel-config.txt
-userspace reproducer:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/poc.c
-HFS+ image builder:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/make_hfsplus.c
-initramfs init:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/init
-initramfs builder:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/build-initramfs.sh
-QEMU runner:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/run-qemu.sh
-KUnit configuration:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-config.txt
-KUnit results:
-https://gist.githubusercontent.com/shaos26/73b61181ce48283492d2a10f69bb11eb/raw/e7d209d77bd88674ea5306b437539d8f1c02693b/kunit-results.txt
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/74a0a85aae35462dfd5cdb8dc1ae87ad9226a32a/console-output.txt
+kernel config:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
+reproducer:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/0f93b4c22ac04f5674776f799e449eef097810b8/poc.c
+patched-kernel config:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
 
-Build the HFS for-next tree at the tested revision and run the baseline:
+Build the kernel at the tested revision with the attached configuration.
+The reproducer builds its image and attaches it through /dev/loop0.  Build
+it as a static init program and boot it from a minimal initramfs:
 
-    git clone \
-        https://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git linux
-    cd linux
-    git checkout d536283b12c4597f8fc8cc65a034edb8753a9880
-    mkdir build
-    cp ../kernel-config.txt build/.config
-    make O=build olddefconfig
-    make O=build -j"$(nproc)" bzImage
-    cd ..
-    gcc -O2 -Wall -Wextra -Werror -o make_hfsplus make_hfsplus.c
-    ./make_hfsplus hfsplus.img
-    sh ./build-initramfs.sh initramfs.cpio.gz
-    sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
-        initramfs.cpio.gz hfsplus.img baseline.log vulnerable
+    gcc -O2 -Wall -Wextra -static -o poc poc.c
+    mkdir -p rootfs
+    cp poc rootfs/init
+    chmod 0755 rootfs/init
+    (cd rootfs && find . -print0 | cpio --null -o -H newc) |
+        gzip -9 > initramfs.cpio.gz
+    timeout 45 qemu-system-x86_64 -m 2G -smp 1 \
+        -kernel <linux-tree>/arch/x86/boot/bzImage \
+        -initrd initramfs.cpio.gz \
+        -append 'console=ttyS0 rdinit=/init panic=-1 oops=panic quiet loglevel=4 acpi=off' \
+        -nographic -monitor none -no-reboot
 
-The baseline reports POS_BAD_AFTER_CREATE=0 and
-POS_BAD_AFTER_REMOUNT=1; the 31-mark control resolves immediately.
-After applying the patch below and rebuilding, run:
+To run the negative control, compile with -DMODE_CONTROL=1 and use that
+binary as /init.  On the vulnerable kernel, the trigger reports
+RESULT TRIGGER PASS and /mnt/userdata contains OVERWRITE_PATTERN.  With
+this patch, the trigger reports RESULT TRIGGER FAIL because the original
+data remains intact; the negative control reports RESULT CONTROL PASS.
 
-    sh ./run-qemu.sh linux/build/arch/x86/boot/bzImage \
-        initramfs.cpio.gz hfsplus.img fixed.log fixed
+Do not interpret the fixed trigger's FAIL as a patch failure: the
+reproducer defines PASS as observing the corruption.  The fixed-kernel
+console log confirms that ORIGINAL_USER_DATA_0123456789AB is preserved.
 
-The fixed run reports POS_BAD_AFTER_CREATE=1 and the fixed oracle passes.
-The x86-64 build also completed with CONFIG_FRAME_WARN=1280 and
-KCFLAGS=-Wframe-larger-than=1280 without frame-size warnings. Run the
-KUnit regression suite with:
+Do not pass Vendor Extension entries to the cluster-freeing helper:
 
-    cd linux
-    python3 tools/testing/kunit/kunit.py run \
-        --build_dir=build-kunit --kunitconfig=../kunit-config.txt \
-        --jobs="$(nproc)" hfsplus_unicode --summary
+Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
+Changes in v2:
+- Use my full name in From and Signed-off-by.
 
-The hfsplus_unicode suite passed all 36 tests.
-
-Changes in v3:
-- Explain why the iterator limit follows HFSPLUS_MAX_STRLEN.
-- Base the patch on the HFS for-next tree and use its renamed KUnit file.
-- Make the reproducer report separate vulnerable and fixed oracles.
-
-Fixes: bbe5ebcbc006 ("hfsplus: canonicalize decomposed catalog names like fsck_hfs expects")
 Thanks,
 Shawn Shao
 
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
- fs/hfsplus/hfsplus_unicode_test.c | 73 +++++++++++++++++++++++++++++++++++++++
- fs/hfsplus/unicode.c              | 19 +++++------
- 2 files changed, 80 insertions(+), 12 deletions(-)
+ fs/exfat/dir.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/hfsplus/hfsplus_unicode_test.c b/fs/hfsplus/hfsplus_unicode_test.c
-index cb237a40c..80ba1d499 100644
---- a/fs/hfsplus/hfsplus_unicode_test.c
-+++ b/fs/hfsplus/hfsplus_unicode_test.c
-@@ -1533,6 +1533,78 @@ static void hfsplus_hash_dentry_combining_reorder_test(struct kunit *test)
- 	free_mock_sb(mock_sb);
- }
- 
-+static void hfsplus_dentry_combining_reorder_long_test(struct kunit *test)
-+{
-+	static const char acute[] = "\xcc\x81";
-+	static const char dot_below[] = "\xcc\x96";
-+	enum { NR_ACUTE = 32, NAME_LEN = 1 + (NR_ACUTE + 1) * 2 + 1 };
-+	char acute_first[NAME_LEN], dot_first[NAME_LEN];
-+	struct hfsplus_unistr *stored1, *stored2;
-+	struct test_mock_sb *mock_sb;
-+	struct qstr str1, str2;
-+	char *p;
-+	int i, result;
-+
-+	mock_sb = setup_mock_sb();
-+	KUNIT_ASSERT_NOT_NULL(test, mock_sb);
-+
-+	stored1 = kunit_kzalloc(test, sizeof(*stored1), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, stored1);
-+	stored2 = kunit_kzalloc(test, sizeof(*stored2), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, stored2);
-+
-+	setup_mock_dentry(&mock_sb->sb);
-+	mock_sb->nls.char2uni = test_char2uni_utf8;
-+
-+	p = acute_first;
-+	*p++ = 'e';
-+	for (i = 0; i < NR_ACUTE; i++) {
-+		memcpy(p, acute, sizeof(acute) - 1);
-+		p += sizeof(acute) - 1;
-+	}
-+	memcpy(p, dot_below, sizeof(dot_below) - 1);
-+	p += sizeof(dot_below) - 1;
-+	*p = '\0';
-+
-+	p = dot_first;
-+	*p++ = 'e';
-+	memcpy(p, dot_below, sizeof(dot_below) - 1);
-+	p += sizeof(dot_below) - 1;
-+	for (i = 0; i < NR_ACUTE; i++) {
-+		memcpy(p, acute, sizeof(acute) - 1);
-+		p += sizeof(acute) - 1;
-+	}
-+	*p = '\0';
-+
-+	create_qstr(&str1, acute_first);
-+	create_qstr(&str2, dot_first);
-+	result = hfsplus_hash_dentry(&test_dentry, &str1);
-+	KUNIT_ASSERT_EQ(test, 0, result);
-+	result = hfsplus_hash_dentry(&test_dentry, &str2);
-+	KUNIT_ASSERT_EQ(test, 0, result);
-+	KUNIT_EXPECT_EQ(test, str1.hash, str2.hash);
-+
-+	KUNIT_EXPECT_EQ(test, 0,
-+			hfsplus_compare_dentry(&test_dentry, str1.len,
-+					       str1.name, &str2));
-+
-+	result = hfsplus_asc2uni(&mock_sb->sb, stored1, HFSPLUS_MAX_STRLEN,
-+				 str1.name, str1.len, HFS_REGULAR_NAME);
-+	KUNIT_ASSERT_EQ(test, 0, result);
-+	result = hfsplus_asc2uni(&mock_sb->sb, stored2, HFSPLUS_MAX_STRLEN,
-+				 str2.name, str2.len, HFS_REGULAR_NAME);
-+	KUNIT_ASSERT_EQ(test, 0, result);
-+	KUNIT_EXPECT_EQ(test, be16_to_cpu(stored1->length),
-+			be16_to_cpu(stored2->length));
-+	KUNIT_EXPECT_EQ(test, 34, be16_to_cpu(stored1->length));
-+	KUNIT_EXPECT_EQ(test,
-+			memcmp(stored1->unicode, stored2->unicode,
-+			       be16_to_cpu(stored1->length) * sizeof(stored1->unicode[0])),
-+			0);
-+
-+	free_mock_sb(mock_sb);
-+}
-+
- /* Test hfsplus_compare_dentry basic functionality */
- static void hfsplus_compare_dentry_basic_test(struct kunit *test)
+diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+index 46514b13bebda..3633d33efd5ef 100644
+--- a/fs/exfat/dir.c
++++ b/fs/exfat/dir.c
+@@ -542,12 +542,16 @@ void exfat_remove_entries(struct inode *inode, struct exfat_entry_set_cache *es,
+ 		int order, bool free_benign)
  {
-@@ -1935,6 +2007,7 @@ static struct kunit_case hfsplus_unicode_test_cases[] = {
- 	KUNIT_CASE(hfsplus_hash_dentry_consistency_test),
- 	KUNIT_CASE(hfsplus_hash_dentry_edge_cases_test),
- 	KUNIT_CASE(hfsplus_hash_dentry_combining_reorder_test),
-+	KUNIT_CASE(hfsplus_dentry_combining_reorder_long_test),
- 	KUNIT_CASE(hfsplus_compare_dentry_basic_test),
- 	KUNIT_CASE(hfsplus_compare_dentry_casefold_test),
- 	KUNIT_CASE(hfsplus_compare_dentry_special_chars_test),
-diff --git a/fs/hfsplus/unicode.c b/fs/hfsplus/unicode.c
-index 59b8788a6..840a11560 100644
---- a/fs/hfsplus/unicode.c
-+++ b/fs/hfsplus/unicode.c
-@@ -577,21 +577,15 @@ int hfsplus_asc2uni(struct super_block *sb,
- EXPORT_SYMBOL_IF_KUNIT(hfsplus_asc2uni);
+ 	int i;
++	unsigned int type;
+ 	struct exfat_dentry *ep;
  
- /*
-- * Maximum length of a single maximal run of nonzero-combining-class code
-- * units that hfsplus_decompose_iter_next() below will canonically
-- * reorder. Every code unit with combining class 0 starts a new run, so
-- * this only bounds how many *consecutive* combining marks between two
-- * base characters get sorted - real text, and even deliberately
-- * adversarial "Zalgo" text, essentially never approaches this. Keeping
-- * it small means hfsplus_hash_dentry() and hfsplus_compare_dentry() only
-- * ever need a tiny amount of lookahead state, rather than buffering an
-- * entire (up to 255-unit) name.
-+ * A maximal combining run can contain every code unit in an HFS+ catalog
-+ * name. Keep the iterator limit aligned with the name limit so it can
-+ * reorder the complete run like hfsplus_decompose_str().
-  */
--#define HFSPLUS_CCC_RUN_MAX 32
-+#define HFSPLUS_CCC_RUN_MAX HFSPLUS_MAX_STRLEN
+ 	for (i = order; i < es->num_entries; i++) {
+ 		ep = exfat_get_dentry_cached(es, i);
++		type = exfat_get_entry_type(ep);
  
- /*
-  * Iterator that produces the canonically-ordered, decomposed code units
-- * of a Linux name one at a time, without materializing the whole name.
-+ * of a Linux name one combining run at a time.
-  * hfsplus_hash_dentry() and hfsplus_compare_dentry() use this so that
-  * hashing and comparison always agree with what hfsplus_asc2uni() would
-  * actually store, while still comparing lazily (stopping at the first
-@@ -630,7 +624,8 @@ static void hfsplus_decompose_iter_init(struct hfsplus_decompose_iter *it,
-  * we know the class of the first unit it produces, so decoding it is
-  * speculative until that's decided.
-  */
--static bool hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
-+static noinline_for_stack bool
-+hfsplus_decompose_iter_refill(struct hfsplus_decompose_iter *it)
- {
- 	it->run_pos = 0;
- 	it->run_len = 0;
+-		if (free_benign && (exfat_get_entry_type(ep) & TYPE_BENIGN_SEC))
++		/* Vendor extensions have no allocation fields. */
++		if (free_benign && type != TYPE_VENDOR_EXT &&
++		    (type & TYPE_BENIGN_SEC))
+ 			exfat_free_benign_secondary_clusters(inode, ep);
+ 
+ 		exfat_set_entry_type(ep, TYPE_DELETED);
 -- 
 2.34.1
 
