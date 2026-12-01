@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.126
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796132682;
-	b=kn60gPw6HRWJ7C7cSeUwO8zHNUfi959+TZeCQw90iLWbRXxAG87+PUrlmI8JBBDyl97Y
-	 4uTiujPtzd0waSCC9wqPlOvUa5mmBB7rgqk1HGBETfR7tZMRQj8RcbEJi6C0ft/gxdCDy
-	 iRn3ME1RYjlSzOH7Z7eSKVfHAsQ8T0Wyd+g/Whx1O+nFLpD6+HFjzNYjRGU7MivmsAdg7
-	 azAGs2fmVLo87MBtdP5HtSvJih4ZPIL9h0AWZ0r8Kw6N2gNq9F2Jea6H76R1VWX77j1Fx
-	 QqgZEEpQz+2UxIao0DbnSqhchWmXfl84VsQanQYNZr9kn4MKD0jnWWMHmJkUKGtPtsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=2g6saGDi6WGlUuIPlA5I78C/LBX4pC5x+1Zi6Ad9JpfmLErzfI7tIBJJURzOuiw8jIWu
+	 FBSCFXKrf9kILkWu/NW3CoJRax9bCtCB8EBYFbnwet/zFgTHHihxwd2ECsKf1Lpf8MOYI
+	 2v+M/GYY7BwUDSjWPKP4q2qIW1PLpkM9G0bFr3aG9/rh2CshrrU2L+5aIgbO3teVlxQzX
+	 IjVLZ/AVCffW7heeW0ew64+S5jbmXKNGYy2y26RVpMVUp7g9EA/+kjGUwOReZCoU3Mp5d
+	 5oiiDhMmL7Jih+QkZ+pJZa/oAcKBqQ54gHRt0w+SFhOjeImfWOKG4ijpdUA8+ADUR3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796132682;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
-	b=gU9EOgZSeh6ekRmOMlmbgHik1PHuz1zgSkWXEzrUQVtZRN5W0kN4MLgwPwQtzikR4VMS
-	 X/BSW6SVjAZg6n++hx1WBTZM2gqhfQNX2wiUFZEgRsVEdPZ/EPGaQk3YQ5Jn4z2VBwqIu
-	 KwRIDw6eXz117lupANlp4bJau1/lfUSq2GvBarE8V3LxnftzSjvVUxaImywYCz/bq0Gbp
-	 nHF5YvMkHUvVk5K06g/XXKm50KLwIieElWboh9erd82ugiQhbR7g9sRSFTvKrYH5aB7rn
-	 L/kuQZ77fBmc1Rn8R+ut9ey/3ai1r8rEOmDRHtpeJsau3u6nxyzCgUZbdOZ3T2LxRSg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=TuJntxwh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.126
-Received: from LO2P265CU024.outbound.protection.outlook.com (mail-uksouthazon11021126.outbound.protection.outlook.com [52.101.95.126])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=k6pUM3LWhHWfbVEbZBq6AG7JXaf1E/QiRc28CRVro3w=;
+	b=3NwAdFGHLG/WIGNUPNE/XuemScVyzOvN12QZULfG5XIXtnH9W86daSTx0MP80ghPNbZI
+	 uB6NpGnQMlIbgIcOco6UF3xt7qA8adl30mEZhNi/n3jcqnTlw059dfXO/N/NSlOs4LGL7
+	 7NhiBePzXl37Z53I5wBLC3NQetRH752bUKChiUeiKPrptPGyDcgpw7CQXc7bGDvx5Zsdq
+	 VGU0RwrGzJd0ESkMZn/tiY862tAoC72MdMse/j6ag57Q1C6ermJBulUs150UHfcYfkiEZ
+	 hVMM8+h/itGHOe8HoLlJC3lVDu50mTvlcyC3vb2CLzYKLTutgHFKsVdcVzul5166TUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzYoRo37;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0BF606A32E;
-	Tue,  1 Dec 2026 13:44:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC0BF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70844606A681
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70844606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=TuJntxwh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XcBVRGQQxEhHGMfVwdWWPFurjePtf9AizObmCJA2xRB47iJiF9mOd2MO8WbTvh5Te3OmYYmhwN43xyOQuclm95KiSV7EQ/JCYow/t8SUQwvXtlFN8SByOl2DTN6ULkJejgc6k69mt0KJdf5+8XhP5q1SJXJtRdEua/muvmyG1y8oe6BaNo8wE1ZBLDyo2TFY52JCG4+vVrdFIinYz794fAD9QukUzc7fmNO9aWfyuqmxvaeQAcYokO5VtV5vy0Jnw/io6+sDRjqFCLKb8IlA1T4HvceOA/vjKrWZGXyhws+JSNmdu+GTj2K0JegYU6JnUJ02VcDPGbgHtRKpSkhOSg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
- b=fPD2mJIBXC4ftI7RBAByInWlqpp/R0+6LNVyEhl8BKQkHipKZpoZtPZ9oZCJ0gj+Dd89WEPS8nPUuk9rMyNcR+dzqa9KHUG0mSyE1DNvMzmA9HqgCRr498S+O91/e0JglCxACr2IQsxF0m5Inaec4BwYNUJYsr5nuRg1rTKIQmarBhFgEubUm+hOFEFitEc/0TDmThaD5N8HibkkLRv9xJPb4hU88TqGErSnQQ+qVROZavFyP030kDPV7GZkEmtnddv92hfUW/8QcXzH3CcPj3G6mr2XMWUOXPy5dkbP0ldsk9FLLfHBHLm6aeXiSXbrhsoo3wcFrPle6J4kVxGXtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4a2ri2hudZnKeQJe/lqy5/G/mX/1srsTlugu30GF8Vg=;
- b=TuJntxwhMuKSSXFCOa3ckwUxtlF8Cc6DvCjn+OaOgAZHHsgDLYEkpVs5ra5YRLg4tBFRzT2POBOWPej8stOptVrqWYJsOKJPod0TNip5eWQjWHab556BIPvBCI0E24cye5YpSP0iw/mgTkz/p/soFq3FYwZfwn5Q7O/7TfS7wz8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB5425.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1c6::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 13:44:36 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 13:44:36 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 13:44:35 +0000
-Message-Id: <DN9FW81IZFC2.1018M56RVFGOL@garyguo.net>
-From: "Gary Guo" <gary@garyguo.net>
-To: <phasta@kernel.org>, "Gary Guo" <gary@kernel.org>, "Benno Lossin"
- <lossin@kernel.org>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Andreas Hindborg" <a.hindborg@kernel.org>,
- "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
- "Danilo Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>
-Cc: <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Gary
- Guo" <gary@garyguo.net>
-Subject: Re: [PATCH] rust: pin-init: document self-referential feature
-X-Mailer: aerc 0.22.0
-References: <20261124-dev-pin-init-doc-v1-1-dd0a3eda9018@garyguo.net>
- <771a56496a50fc1e8bed77b45b3aa77feedca77d.camel@mailbox.org>
-In-Reply-To: <771a56496a50fc1e8bed77b45b3aa77feedca77d.camel@mailbox.org>
-X-ClientProxiedBy: LO2P123CA0107.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:139::22) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xzYoRo37
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so150329155e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:44:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796132681; x=1796737481; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k6pUM3LWhHWfbVEbZBq6AG7JXaf1E/QiRc28CRVro3w=;
+        b=xzYoRo37v5tqFYQ1hygS9Cw/B1OaqVMTWQ/6CBKakOAaBJbI7/etQ8OgI7OAfU0uEh
+         psRrQkqFXy9MNfTjedN8jlZBuAONwbts+UehXHDllYL01HFgwVojtCs08h6kAyU6m/d/
+         x/OdcgkFqWROalWHTpd2SRjSeCzSg40kc+Oz2oBGaRgnmo6KD9c1hDYMcLZf4nrzqYq0
+         5onf2cPdNSkOy6rnGCBsVmAxSo0CQ51bidc9L1qK5XWmLkCP/0AZ2nmXyW3r3DbpVzFn
+         n98qU8JE2KRM14asi0m9YOAlSE0Z4CvQFdJKZK8NXnXEZEYRNvj9WEp0u+PPHkjGW3jD
+         aoww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796132681; x=1796737481;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=k6pUM3LWhHWfbVEbZBq6AG7JXaf1E/QiRc28CRVro3w=;
+        b=Xvz3sURgMDQN7h7CxA+KaiSiYipAqB8RZEmz2bZWByUIFmzmQM4BZaJRcJfYWpDifs
+         Z8N5Y+6e037+JZ79/Y3YSyVDv4Y1ugQ05z7L7BGQOnMeCeYyY5UsnqqrtO+RtF4bLgY4
+         Oe7OyekVEM5DNwsoYdP1zesY4eSLAhIxplHVSB4pGobZMLZzOj9kIKkehx+BJvPTN2Iv
+         gSUfNNJurVFERcWDIWmo/EC35VwzEF4NAETDP2b44OkYZiItFiM0tMLyUdcKmZu1zCpk
+         NxIjQpW3xTqeJfWhVg0OWcYqXhJ/FPzNbqhOyNUiykjscs2ejUADzSNXN/b2Os6p0tL1
+         ydeg==
+X-Forwarded-Encrypted: i=1; AL+hErGeLzQtJBEgSe6aXpRJijY/lUCsU+FU67IPt8S6oKNiX4wViHz1fGyZAErGymGK6eFprTFeiHY2hNRgTi0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9snoL8Z3aEJYYcHgve7afmfVw24A8C+Ci29+OlmrMTQhiHJLut
+	1v6D9dwRnLnvHlv5HPvGurjR7TZbJMq+dOjg0KEkmAOSYKKLUj/szWDm
+X-Gm-Gg: AZFdTZdvvEg42pXIuHLYTK3CaCruDVRotM39jj55A60tL0fWiZWIATduKKlQ/4QYENz
+	ttfdYI3gACw+92eYLYzAYWQAA2jC8Xn524BElel691MDS16xDLgv4hWLInoX3hnKA7CQa9LoVS1
+	og8rntvqck/8FHyE3HD7TVNRdKjDMGeZdAGoae7oE+06F6H0thlCDTtAML9wwk5k5qg2X0lMQ9z
+	UoWS03mnuppUez/xBBe2UK4gfkx9ojTZwcC2gtcrimU8/b/bwnGMmo3yDMMLACogz6mS33Ic/Pq
+	/BquXOyVP6txyPzE3rQ9IPEgELxvSrBhezw5/GEZ/vWwBwDbIXV7thrlly0e4BhdWbwSqTMSaLt
+	qozUXijg2ekVnYvrP1hMkuAvIChLP/2Bd1ky1MnQTri/c2kNarlxsq+6jEW5ZaJfZy/JTsYv+QO
+	dZJNIx7ILBwnDyZjCM4OUWqizf6VSexlqVSiKAVyUQsplhv4pEWEwc5QVABtsTXY04cfKyhGWk4
+	3zu1STuoSViJXko2o6TjJ4DqsARzD6cx/hB4KhzAXnV7fysStRKe6yL9ZnONc7pVTUp08m0vtmT
+	8V84Fit79gJw1/1TyJfpHm8p31rLv+romUJ+pXIZ4ghgVcNf2hOl3dqs87NPfAFNj/QhwOIXI2C
+	JlLFp3uOyQiEgmWBT/g==
+X-Received: by 2002:a05:600c:37c6:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bb88812a84mr756509745e9.13.1796132680686;
+        Tue, 01 Dec 2026 05:44:40 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:44:40 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ahmed Naseef <naseefkm@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v6 2/6] net: phy: add additional helper for PHY package
+Date: Tue,  1 Dec 2026 14:42:03 +0100
+Message-ID: <20261201134415.137116-3-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261201134415.137116-1-ansuelsmth@gmail.com>
+References: <20261201134415.137116-1-ansuelsmth@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,305 +115,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB5425:EE_
-X-MS-Office365-Filtering-Correlation-Id: 661eba16-6ebf-4fe4-342b-08df4fb13d09
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|921020|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261022075727099003|18002099003|22082099003|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	wpmg2hzAhtA4qnai/EKt0sxYrbCl0TGFBrLJZcWCLip2iDRgKNXHNoHEY13NOMV3LzE0fMPEiTw1fo0C3gZxs3aqgSKweuh0AIArfvZ/YP1bkn6Gd9sheHp+hDxgxT1VZhizLKHp72PRpC+Bmycpxoiy4zq8OnRXDrdhxrDv8EeHq4WwhdSI37+Kz93S0Hualn/TrLFUlLa5stlnWQJVdWuR1d3SB3OMgshNINZlplxSz/mLjV6FW7Pv8jHgPD261xRkUBD81ZpiG8pbGHSVZVdrUajBAIYpA1hclDYdlYbkOwv1hyYb+mdXsVtHTEoz3uMm2IOZtjPAsBnKJSEudCSATd0myw4RDmGz9yGs2BRhPGEZ5fFFp3M7u8t+ZQrYNGqOIyuqouB912t4KfRfS0XHkxwqXeVmMgorTGodV/SBL3j9E/KSvy3dRFf01/5njdWH2WDeKpyvPYkLjbecOtIRJ2APOt5vpiW0YQ5EAi51wAG2l/G5r/Ai8MEbyrMl1c+fvZe9/AFkdZSMXxbctQgQqHCfi8/mFvFrrqkA3ga0gzSmpoL8wVROpj6GcGc2dNfuRDUzhN31S48YIuUfkEOrPbgMaTS3fPuUsEiAjCzJxMqGqpEFqnj70hvKV1GZ3wzL94y7v2h0TroxUo6IOLJiXERF4KXghIxHWL0kUy2Pg0YaY3WNt6whzt+gXUaX2CXDB19PsF7ajFFut5ptJQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(921020)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261022075727099003)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?azFvYUNNTnBoVGlGWCtNdEovOGlZL1ZkZE0zVkduSkVXT2M1eUNBbW1qeFJv?=
- =?utf-8?B?M3JnT3J5d2Yyb1BCYVFCRlZKUmpndTRnNXRLcG1hQW9mY3BJczZQam1wQUFT?=
- =?utf-8?B?aWFLZTZoWjBJTVFOdDduWmk3V0Y3YitVTk8xVGE0YWRVN3NPSmpiZnNQajFp?=
- =?utf-8?B?S3FVRENWZzlSV0l4OVVYV0RxRlBBdnlrbE5uSjZwOTVpNzFlVDFpR1djbEZK?=
- =?utf-8?B?bXRocCtrQUhTVUpMM1cwR1g4dnBTT2t0ajVxcEl2bWtCSjhWSDArOEJvc1hy?=
- =?utf-8?B?eUdYbElmUXdaeXlQVktMQU1tZm9GRVg3TVE3VTJCclNBQ3ZGYkR5UWEwM2tP?=
- =?utf-8?B?UXpMSVFUcjR2TmJ3bkJBeXZ4NGtlM3MxUmw2VVViYXFPajZkV284bk1ySTdV?=
- =?utf-8?B?WmpRd1BDd01iVlRHbStxLzIwVTM2dXdncG05eGlpNU5uMkt1MmpZalc0WStM?=
- =?utf-8?B?aHo2anhRcXF6Z3kzSVFMM25qQlg0a2ozd01vZTBkVEtTZDZ2aXFsU0syME1Y?=
- =?utf-8?B?TzFhYmROQjAwdXhXWGVaaDBuQm16WFgxd3Brd1dONklPdlhuRi9seHJpc3Q2?=
- =?utf-8?B?Qk1MaGw2OFIzWVJDK2Vwd2RjUEMyeFlCYkt5YzB0RnBRWU4yWVlXZlI5VWxP?=
- =?utf-8?B?ck9HRFRnWElqZE1mQjhGVnIzSkRKUS9jSy8vd0V4MXFvbVp4TGRWRnFVOUh1?=
- =?utf-8?B?VEk3SHMzY2pPSDBGQ3NWQVBjb1RpZWs0VElQR2poMjNQOTRML000SE4xK2NN?=
- =?utf-8?B?MEpsY251SUpxNTJaT2N5NG5QVGZzeXFPd2U2dVZFeEY2MU5mZnlzN2d4cWJR?=
- =?utf-8?B?cDNlSndZQXRBOEZUZ1ZCWjlqOUxMcnUrOU13bEY5emlKMHZpanBRQkdrVG04?=
- =?utf-8?B?TFpKQ2tiYUE2akZ6eDVTT1ROZk5ZaVFlZWQ1RHhTL1B1QjJrcUtqeTUxblNk?=
- =?utf-8?B?Qmg2NDFQa0htcjF1VXZtQzJURlB2SjRLWlEycmhJbFZkN2gwQnMvNldrdHpR?=
- =?utf-8?B?eUJlcHZzdE1HVkx6dWFPOTVsWFBLUzkyMjFGQmI3bEc0RDJTaHJ3N3oxMG9x?=
- =?utf-8?B?L0J4UkJReklDZi90RExxSnN5SFU0ZnFHOFJUZlg3anZQc3dMckNuWENiTlp3?=
- =?utf-8?B?STZCcm5VejBjdEtOWkV0UE5NUEc4OXpyNXBDV2xKZlozSHZPdTdwWHNiM2M2?=
- =?utf-8?B?RzB2T1VzL3BDSmJOcVhUdTlGcmZxOC9meE5NeHlNK3J5N3NhRTFTTisyL2NH?=
- =?utf-8?B?T29PTllkRk5FRDg1cFhScHg4endOY3IvQW4ySUNSNHRsRituOHk5ZWRpU1N6?=
- =?utf-8?B?ZnBENW5BVkZKclFjM2NHUjNmQld3Slp4VUdvb1lybU1ZYk1BeWdYMnRrclpU?=
- =?utf-8?B?Qi91bitXeDgxdVJObzRVQ0tKOFNQWEw1cm1lR05iemNyVXRSSHJxQ1Rqbm9L?=
- =?utf-8?B?L1F4THFtanZROGVoKzhER0R2a0tUcUsySVJQNlYxMXFYcDl1KzhjRkpsbnp2?=
- =?utf-8?B?YzdtZ3hFbFcwbGpIS284NHVDUmlnbjVXcU9TTHpoVzRlcVhzL2JzemIyc0Vs?=
- =?utf-8?B?UGlSK216ZjhUYlppdE52S2pZRm1MY1JJOXhYbzQwM0tQRDhTTzZ0TkU2cHFw?=
- =?utf-8?B?QmdBMkpnOEJ3YjFWYkkrbUtUNXV2U29WaUJwSDhaVlhXMzg3UkZTc0llMXFv?=
- =?utf-8?B?dXdRK3hJbk5Za3BMN1lrdmVCUlhnQjhrVUl4cy9VTm85R21qRnYzdHFwY0p4?=
- =?utf-8?B?emk3WWZzZVVSUzVyTnp5T0t1OFN1WGNwNWdJL2RURnVDV0tKaXhKNHFINXNq?=
- =?utf-8?B?T2tmb2lJcXBuOUUwL2QzSitsZEM0V21UMno3MUx4djVnMmUvUllvZVV4OFlr?=
- =?utf-8?B?WURkUEtiNzJDbGZ4NmJ3OUkvWGpBc3dsSkZvaDdoc2JoczJ3NHBvRFZ4dDlG?=
- =?utf-8?B?TjVrTW1lcGFGcGRLWjQ3L21RRnk4eWVacnh2VFFZaXBEZHlUMkVZM05zeER3?=
- =?utf-8?B?dmRLeG1VbTlnY0JtbHowdkNOYS9CbnBXL2czaWxFZ0tpeEtINndiVUs5L0VP?=
- =?utf-8?B?cFVmdnhpemdWODQyZG5VYVNWMERwai9GRFU0anowU21RdTVmelJWdUJySysz?=
- =?utf-8?B?VUhjRXlUdUx2WkZQT2RjK0oyZ3dRV1BPY2VWQ2xoWGJSb1ozcFdBc2FrN25L?=
- =?utf-8?B?bmlSQzV5Rlhxd1ladklGRTF5WUd0b1g3NGpyK2dqOStuSW5zSDBQK2taOXlE?=
- =?utf-8?B?c0xCZjhocmdveXNUaEhIaFcybmx1VE50YmZsSFdKNjJWOVlQcStSWUNiTHpC?=
- =?utf-8?B?M2ZEbWhhb0tzcjN6VmZ5dGF0aGNXR0tlZ0lsbVVsZ2oxc3YzKzVlUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 661eba16-6ebf-4fe4-342b-08df4fb13d09
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:44:36.4337
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cXj4MatYltxcgk5pQF5TGqGN0dzo/xM5/zsLqtbxCIL8kE8EBeKov6Rd4lf0zxyrgcoTSI5ALveVHtvTKi2CEA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB5425
+Content-Transfer-Encoding: 8bit
 
-On Thu Nov 26, 2026 at 9:56 AM GMT, Philipp Stanner wrote:
-> On Tue, 2026-11-24 at 22:16 +0000, Gary Guo wrote:
->> From: Gary Guo <gary@garyguo.net>
->>=20
->> Add a section to the documentation of `#[pin_data]` macro about
->> the safe self-referential creation feature.
->
-> Thx for writing this, that's very useful. I read through it. Just some
-> comments below:
->
->> +/// Here the field `part` captures the field lifetime `'msg` and thereb=
-y borrows the field `msg`.
->> +/// A field may only borrow from fields declared after it: fields are d=
-ropped in declaration
->> +/// order, so the borrowing field is then always dropped before the fie=
-ld it borrows. Structs
->> +/// with borrowed fields or captured lifetimes do not implement `Unpin`=
-.
->
-> Unpin is something the user would have to implement for his struct,
-> isn't it? So are you saying here that the macros do not generate Unpin?
-> Why's that mentioned, do you expect anyone to need / expect to have
-> Unpin?
+Add additional MMD helper for modify/set/clear and poll register in
+addition of read and write. These additional helper follow the same exact
+implementation of the normal PHY helper.
 
-If you use `pin_data`, an `Unpin` implementation is controlled by `pin_data=
-`. I
-reckon this is also under-documented, but most users won't need to know any=
-way
-(unless they manually implement `Unpin` and hit a duplicate implementation
-errror). Typically, if all fields are `Unpin`, then the struct will be `Unp=
-in`
-despite use of `#[pin_data]`.
+Also add a helper to derive the offset of the passed phydev in the PHY
+package from the PHY package base address.
 
-For self-referential struct, `pin_data` generates a never-satisfied
-implementation and thus effectively never implement `Unpin` but also block =
-user
-from implementing it. This is true even if all fields are `Unpin`.
+These additional helper limit complex code in the PHY driver that requires
+additional operation on the PHY package like specific PHY calibration that
+needs to operate on a specific PHY address of the package.
 
-E.g.
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ drivers/net/phy/phy_package.c | 59 ++++++++++++++++++++++++++
+ drivers/net/phy/phylib.h      | 78 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 137 insertions(+)
 
-    struct Foo {
-        y: &'x u32,
-        x: u32,
-    }
+diff --git a/drivers/net/phy/phy_package.c b/drivers/net/phy/phy_package.c
+index 735806c5bea8..6235762d28c0 100644
+--- a/drivers/net/phy/phy_package.c
++++ b/drivers/net/phy/phy_package.c
+@@ -75,6 +75,21 @@ void phy_package_unlock(struct phy_device *phydev)
+ }
+ EXPORT_SYMBOL_GPL(phy_package_unlock);
+ 
++/**
++ * phy_package_offset - get the PHY offset relative to PHY package base addr
++ * @phydev: PHY device that has joined the package
++ *
++ * Returns PHY offset relative to PHY package base address.
++ */
++u8 phy_package_offset(struct phy_device *phydev)
++{
++	struct phy_package_shared *shared = phydev->shared;
++	u8 base_addr = shared->base_addr;
++
++	return phydev->mdio.addr - base_addr;
++}
++EXPORT_SYMBOL_GPL(phy_package_offset);
++
+ static int phy_package_address(struct phy_device *phydev,
+ 			       unsigned int addr_offset)
+ {
+@@ -179,6 +194,50 @@ int __phy_package_write_mmd(struct phy_device *phydev,
+ }
+ EXPORT_SYMBOL(__phy_package_write_mmd);
+ 
++/**
++ * __phy_package_modify_mmd - modify MMD reg relative to PHY package base addr
++ * @phydev: The phy_device struct
++ * @addr_offset: The offset to be added to PHY package base_addr
++ * @devad: The MMD to write to
++ * @regnum: The register on the MMD to write
++ * @mask: bit mask of bits to clear
++ * @set: new value of bits set in mask to write to @regnum
++ *
++ * Convenience helper for modifying a register of an MMD on a given PHY
++ * using the PHY package base address. The base address is added to
++ * the addr_offset value.
++ *
++ * Same calling rules as for __phy_modify_mmd();
++ *
++ * NOTE: It's assumed that the entire PHY package is either C22 or C45.
++ */
++int __phy_package_modify_mmd(struct phy_device *phydev,
++			     unsigned int addr_offset, int devad,
++			     u32 regnum, u16 mask, u16 set)
++{
++	int addr = phy_package_address(phydev, addr_offset);
++	int new, ret;
++
++	if (addr < 0)
++		return addr;
++
++	if (regnum > (u16)~0 || devad > 32)
++		return -EINVAL;
++
++	ret = __phy_package_read_mmd(phydev, addr_offset, devad, regnum);
++	if (ret < 0)
++		return ret;
++
++	new = (ret & ~mask) | set;
++	if (new == ret)
++		return 0;
++
++	ret = __phy_package_write_mmd(phydev, addr_offset, devad, regnum, new);
++
++	return ret < 0 ? ret : 0;
++}
++EXPORT_SYMBOL(__phy_package_modify_mmd);
++
+ static bool __phy_package_set_once(struct phy_device *phydev, unsigned int b)
+ {
+ 	struct phy_package_shared *shared = phydev->shared;
+diff --git a/drivers/net/phy/phylib.h b/drivers/net/phy/phylib.h
+index c6e26ac6b28f..1abfe367cde4 100644
+--- a/drivers/net/phy/phylib.h
++++ b/drivers/net/phy/phylib.h
+@@ -12,8 +12,10 @@ struct mii_bus;
+ 
+ struct device_node *phy_package_get_node(struct phy_device *phydev);
+ void *phy_package_get_priv(struct phy_device *phydev);
++
+ void phy_package_lock(struct phy_device *phydev);
+ void phy_package_unlock(struct phy_device *phydev);
++u8 phy_package_offset(struct phy_device *phydev);
+ int __phy_package_read(struct phy_device *phydev, unsigned int addr_offset,
+ 		       u32 regnum);
+ int __phy_package_write(struct phy_device *phydev, unsigned int addr_offset,
+@@ -24,6 +26,82 @@ int __phy_package_read_mmd(struct phy_device *phydev,
+ int __phy_package_write_mmd(struct phy_device *phydev,
+ 			    unsigned int addr_offset, int devad,
+ 			    u32 regnum, u16 val);
++int __phy_package_modify_mmd(struct phy_device *phydev,
++			     unsigned int addr_offset, int devad,
++			     u32 regnum, u16 mask, u16 set);
++
++/**
++ * __phy_package_set_bits_mmd - Convenience function for setting bits in a register
++ * on MMD relative to PHY package base addr
++ * @phydev: the phy_device struct
++ * @addr_offset: the offset to be added to PHY package base_addr
++ * @devad: the MMD containing register to modify
++ * @regnum: register number to modify
++ * @val: bits to set
++ *
++ * Same calling rules as for __phy_package_modify_mmd();
++ */
++static inline int __phy_package_set_bits_mmd(struct phy_device *phydev,
++					     unsigned int addr_offset, int devad,
++					     u32 regnum, u16 val)
++{
++	return __phy_package_modify_mmd(phydev, addr_offset, devad, regnum, 0, val);
++}
++
++/**
++ * __phy_package_clear_bits_mmd - Convenience function for clearing bits in a register
++ * on MMD relative to PHY package base addr
++ * @phydev: the phy_device struct
++ * @addr_offset: the offset to be added to PHY package base_addr
++ * @devad: the MMD containing register to modify
++ * @regnum: register number to modify
++ * @val: bits to clear
++ *
++ * Same calling rules as for __phy_package_modify_mmd();
++ */
++static inline int __phy_package_clear_bits_mmd(struct phy_device *phydev,
++					       unsigned int addr_offset, int devad,
++					       u32 regnum, u16 val)
++{
++	return __phy_package_modify_mmd(phydev, addr_offset, devad, regnum, val, 0);
++}
++
++/**
++ * __phy_package_read_mmd_poll_timeout - Periodically poll a PHY register relative
++ *                                       to PHY package until a condition is met
++ *                                       or a timeout occurs
++ *
++ * @phydev: The phy_device struct
++ * @addr_offset: The offset to be added to PHY package base_addr
++ * @devaddr: The MMD to read from
++ * @regnum: The register on the MMD to read
++ * @val: Variable to read the register into
++ * @cond: Break condition (usually involving @val)
++ * @sleep_us: Maximum time to sleep between reads in us (0 tight-loops). Please
++ *            read usleep_range() function description for details and
++ *            limitations.
++ * @timeout_us: Timeout in us, 0 means never timeout
++ * @sleep_before_read: if it is true, sleep @sleep_us before read.
++ *
++ * Returns: 0 on success and -ETIMEDOUT upon a timeout. In either
++ * case, the last read value at @args is stored in @val. Must not
++ * be called from atomic context if sleep_us or timeout_us are used.
++ */
++#define __phy_package_read_mmd_poll_timeout(phydev, addr_offset, devaddr, regnum, val, \
++					    cond, sleep_us, timeout_us, sleep_before_read) \
++({ \
++	int __ret, __val; \
++	__ret = read_poll_timeout(__val = __phy_package_read_mmd, val, \
++				  __val < 0 || (cond), \
++				  sleep_us, timeout_us, sleep_before_read, \
++				  phydev, addr_offset, devaddr, regnum); \
++	if (__val < 0) \
++		__ret = __val; \
++	if (__ret) \
++		phydev_err(phydev, "%s failed: %d\n", __func__, __ret); \
++	__ret; \
++})
++
+ bool phy_package_init_once(struct phy_device *phydev);
+ bool phy_package_probe_once(struct phy_device *phydev);
+ int phy_package_join(struct phy_device *phydev, int base_addr, size_t priv_size);
+-- 
+2.55.0
 
-all fields are `Unpin` but `Foo: !Unpin`.
-
-I'd probably not expand it out because most users won't need to care.
-
->
->> +/// ## Mutable Borrows
->> +///
->> +/// A field is only shared-borrowed by default. To also allow `&mut` bo=
-rrows, mark the borrowed
->
-> I think the English-bros say "To also allow *for* =E2=80=A6"
->
->> +/// field with `#[borrowed(mut)]`:
->> +///
->> +/// ```
->> +/// # use pin_init::*;
->> +/// #[pin_data]
->> +/// struct MutSelfRef {
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 part: &'mut_msg mut str,
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 #[borrowed(mut)]
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 mut_msg: String,
->> +/// }
->> +///
->> +/// stack_pin_init!(let foo =3D pin_init!(MutSelfRef {
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 mut_msg: "hello world".to_owned(),
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 part: &mut mut_msg[..5],
->> +/// }));
->> +/// foo.as_mut().with_project(|proj| proj.part.make_ascii_uppercase());
->> +/// assert_eq!(*foo.part(), "HELLO");
->
-> Is #[borrowed(mut)] basically a better alternative to UnsafeCell?
-
-For some use cases perhaps, although `#[borrowed(mut)]` would make the fiel=
-d
-disappear from all `&self` and `Pin<&mut Self>` so you can only access it v=
-ia
-the mutable reference that is created during initialization. If it fits you=
-r use
-cases then it's a good replacement, but no generally true.
-
->
->> +/// ## Existential Lifetimes
->> +///
->> +/// A field lifetime ties a borrow to a specific field. Sometimes a fie=
-ld should instead borrow
->> +/// from something outside the struct that merely outlives one of the s=
-truct's lifetime
->> +/// parameters.
->>=20
->
-> "the struct's lifetime parameters" =3D=3D "the struct's members' lifetime
-> parameters" ?
-
-The current wording is correct. Struct have generic parameters, and it can
-either be lifetime parameter, type parameter or const parameter. Members do=
-n't
-have parameters.
-
->
->
-> It doesn't get fully clear to me why you mention "sometimes should
-> instead borrow from sth outside the struct". You seem to be referring
-> to "normal" structs that borrow something with a normal lifetime. So it
-> reads as if you fear that users might use self-referencial structs when
-> really their struct should just borrow something from the outside.. why
-> do you mention that, when would the user borrow something that the
-> struct already has which shouldn't be in there?
-
-No this feature is somewhat independent of self-referential borrow. You can=
- have
-a struct that just borrow from outside the struct only, but use the `exists=
-`
-feature:
-
-    struct Foo<'a> where exists<'inv>: 'a {
-        foo: Mutex<&'inv ()>,
-    }
-
-This is similar to
-
-    struct Foo<'a> {
-        foo: Mutex<&'a ()>,
-    }
-
-However the existential lifetime causes the struct to be covariant over `'a=
-` and
-not invariant. This becomes part of self-referential series because they're=
- both
-erased lifetimes and the implementation are remarkably similar (and shares
-almost all the code).
-
->
->
->> +/// ## Projections and Accessors
->> +///
->> +/// Since field lifetimes are not parameters of the struct, borrows of =
-the struct cannot carry
->
-> s/parameters/members ?
->
->> +/// them. This macro therefore generates several methods for accessing =
-the fields:
->> +///
->> +/// - `project(self: Pin<&mut Self>)` =E2=80=94 the pin projection: `#[=
-pin]` fields are projected as
->> +///=C2=A0=C2=A0 `Pin<&mut T>`, all other fields as `&mut T`. Fields tha=
-t capture a field lifetime covariantly
->> +///=C2=A0=C2=A0 are only projected as (possibly pinned) shared referenc=
-es; fields with invariant field
->> +///=C2=A0=C2=A0 lifetime capture are omitted entirely.
->
-> Means all self-referential fields are invisible? I would maybe mention
-> that project() should be the preferred accessor for users.
-
-Depend on what you mean by preferred? If `project()` works then yes it is t=
-he
-best. But many cases you do need to use `with_project()`/`with_project_ref(=
-)` or
-the accessor methods so there's no single recommendation possible.
-
->
->> +/// - `with_project(self: Pin<&mut Self>, f)` =E2=80=94 calls `f` with =
-a projection in which every
->> +///=C2=A0=C2=A0 visible field has its actual field lifetime, so even in=
-variant captures are visible.
->> +/// - `with_project_ref(self: Pin<&Self>, f)` =E2=80=94 the shared vers=
-ion of `with_project`.
->
-> Thus, the user only wants these two if he needs to access self-
-> referential fields?
-
-If you never access self-referential fields then you just need `project()` =
-(or
-directly access the field), which is why these methods didn't exist before =
-the
-pin-init self-ref series.
-
->
->
->> +///
->> +/// For all projections, shared borrow fields are only accessible with =
-shared references, and
->> +/// mutably borrowed fields are omitted (they are only accessible throu=
-gh the fields that borrow
->> +/// them).
->> +///
->> +/// Every field (except those borrowed mutably) that captures field lif=
-etimes also gets an accessor
->> +/// method,
->>=20
->
-> Are you refering to my_struct.member(), or to
-> my_struct.with_member(|member| {=E2=80=A6 ) ?
-
-It's literally the next sentence?
-
->
->>  because they cannot be directly accessed. `fn field(&self)` is generate=
-d if all of its
->> +/// captures are covariant, otherwise `fn with_field(&self, f)` is gene=
-rated where `f` is called
->> +/// with the field at its captured lifetimes.
->> +///
->> +/// ```
->> +/// # use pin_init::*;
->> +/// # #[pin_data]
->> +/// # struct SelfRef {
->> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 part: &'msg str,
->> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 msg: String,
->> +/// # }
->> +/// # stack_pin_init!(let foo =3D pin_init!(SelfRef {
->> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 msg: "hello world".to_owned(),
->> +/// #=C2=A0=C2=A0=C2=A0=C2=A0 part: &msg[..5],
->> +/// # }));
->> +/// foo.as_mut().with_project(|proj| {
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 *proj.part =3D &proj.msg[6..];
->> +/// });
->> +/// assert_eq!(*foo.part(), "world");
->> +/// foo.as_ref().with_project_ref(|proj| {
->> +///=C2=A0=C2=A0=C2=A0=C2=A0 assert_eq!(*proj.part, "world");
->> +/// });
->
-> So if you need one field only you would do:
->
-> foo.as_ref().with_part(|part| {
->   pr_info("{}", part);
-> });
-
-Ah I didn't include an example of invariant capture in the example above.
-I should spell it out (and perhaps add comment in the doc code block too).
-
-Best,
-Gary
