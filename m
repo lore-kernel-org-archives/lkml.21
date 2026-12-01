@@ -1,59 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093560;
-	b=lDkFJalls+Lz0/jhXgITOqNi5zJttJP0Qxs2fPXPi+ndOJulLpSYvpVrE23zQe7vpfkB
-	 s7Tr4MyXinU6mKdsgUUl+L6z/nktC1NHPfbyqWRUeyGFzgyHMXasvMeSxys+L3CaCR7Lt
-	 KusWcSr+68gZJ7mDY62lTTGhbg+UObjjwGLeAuFILXCaKW2fYBZBdFmV1g+2olcAgk8VZ
-	 LfJbAc03AuC0Es+wVC54b6hqqNI5OFMZNIG9t1rGDnpQWJ8WP/8SZj1rPyd9V79NEbdlw
-	 /ttta7ZR3yTeDH8LPdT68e/vJbtxxouABcQ9HNP1Po47GPQfHZXnSLt0WXRzOCQGcVQ==
+	t=1796093599;
+	b=yYDi0vNLSYZTh246dmlLKve/aL6Wf9dh03AQPTCFIfgMTSa8TBIboaA9djjPZGPrRcfO
+	 rSHLSXNzO85o/ALkIP3eaXzOZQybOeHEgqhqk7/sHZb6Gju+SbdEYmazEs5vCikPttQNg
+	 pHju8w6l1o3HV9l/ijskdS5HvUDNTqap0MCdhC96EeIb3Cu76es4yLTP90EbZ+E86PlNb
+	 mDo6wmWeS8qg7BI1E5+T87Fc7YdxuMZon0NFANCuP4GGNZnjobf3oBA75m86Hd082+RqK
+	 pRAhEGJ8mG+0PGqEyy7vdwo5W418nK1ZgpYhXuhrxGhTSdmHc6AFYsyWbPxroChd79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093560;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
-	b=1eAYKZOkYdHk/yeasBx6GlgFdNW0vP4ehrrmNa8XPP3FYi4HYY8bUW3OWFGLUrK+SHl3
-	 OYAyqLdsbJZkSYfUI5QG+ufJkdcAiFVKuaPpxfDXmjsA1JDWrbWXtKZL89TzCvtn8CYi0
-	 erE0aKXt3jHQyXkND5kQRTwbKYi93b5llv8/am92Bg0CysDlb+u/x92Wm4usXjF+gxx9+
-	 C2oALYB0YPyd9svkUw6W8jkclWgilVW0sLxLDQn6HXYo4PuNKYhKpvf8ZFm1d50NctV8K
-	 v2iO7xgo9nV6cpvXQxlM+kexYKhwTPpuLh7RwcZtd6MT6mjKqckHwnjeHIrDLIJMuWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093599;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=P9n7c7nlvQU/SWJ3AinHrDHqOayzCCfpMO51FTH6kMc=;
+	b=j5U3l8H9gVJ1E3dt1QHU0A357FzhTMweNHMGUGiNC7ILxpQymIxjX8c5T4dEWr87wGwu
+	 TDsWlLwRNQYeP3mhBsdfliCuErtHBMuIJCM/0CnA+OKPF+eSBhr+2j78mSesrAFherG9y
+	 RcFYqGInGAeClEwkCvJyH66ND/zksXzWz3IgfPRr5o1Nsoahm+rwFPCWbyn2E75ghWJqC
+	 UOfxyE7te5p2ET/j5w59UOZzZGJCkLFBAc6m+IHQKhngh4CgvzjLz3Y3Ra3t840MhmYHG
+	 e3IYyTAGJxC6rtYhs3JvXEADmdAH9aJN0o+hoSpihr5XCeF8EEujc0h0fsSaDgH0qdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mails.ucas.ac.cn;
+	spf=pass smtp.mailfrom=mails.ucas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C0E606A31A;
-	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8311F00897;
-	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093559;
-	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NFp8scBrNJG7HbbgF5hYi5MLg6OKW90tdinCWauqqhDU7QhENZyJWNFTFx0f5Z5P3
-	 5Wy+jujyHz5wl5798dyHQ5QFacbTJ9TB2g5RUuTqbZwxHeaYGVyLITDGxfPOB+FU1S
-	 qCsaz/940O/NNbKLbq2H71DQD94RLF90gyv1FBDBVFHSUK6i37QKfF2nfYA5We1DNR
-	 WtfLLKdBx27hf2efNtCSrNoYVNAw+qeN5Q2Jwh2Y/7RDN9I5SzkHP5mHFCKiZLHHuS
-	 gHnQ41ydJH40W+eJ1GgNtXVewkxw32KHNMiQrTW1VXHhYg98SQ4LwicSSDb5rw6cGE
-	 W+/qSeiDu24KA==
-Date: Mon, 30 Nov 2026 20:52:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Vitor Soares <ivitro@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, ath12k@lists.infradead.org,
-	Jeff Johnson <jjohnson@kernel.org>, linux-kernel@vger.kernel.org,
-	Vitor Soares <vitor.soares@toradex.com>,
-	linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: Re: [PATCH 1/2] dt-bindings: wireless: ath12k: Make WCN7850 supplies
- optional
-Message-ID: <179609355655.4014732.1808063728783682256.robh@kernel.org>
-References: <20261117174154.549590-4-ivitro@gmail.com>
- <20261117174154.549590-5-ivitro@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E07606A320;
+	Tue,  1 Dec 2026 02:53:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E07606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mails.ucas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.ucas.ac.cn
+Received: from localhost.localdomain (unknown [159.226.43.6])
+	by APP-05 (Coremail) with SMTP id zQCowACXLrSHNg5rZVxUAg--.17911S2;
+	Tue, 01 Dec 2026 10:52:55 +0800 (CST)
+From: Xinyuan Zhao <zhaoxinyuan24@mails.ucas.ac.cn>
+To: Xin Long <lucien.xin@gmail.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] sctp: WARNING in skb_trim() on partially pulled SCTP GSO skb
+Date: Tue,  1 Dec 2026 10:52:49 +0800
+Message-ID: <20261201025249.34954-1-zhaoxinyuan24@mails.ucas.ac.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <CADvbK_cvH4Jn1B2G6HG1Eur5po75j2Y9dG9D65BYwpOfZE6VZQ@mail.gmail.com>
+References: <20261130022102.31794-1-zhaoxinyuan24@mails.ucas.ac.cn> <CADvbK_cvH4Jn1B2G6HG1Eur5po75j2Y9dG9D65BYwpOfZE6VZQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,35 +54,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261117174154.549590-5-ivitro@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:zQCowACXLrSHNg5rZVxUAg--.17911S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYl7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j
+	6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26F
+	4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2vYz4IE04k24VAvwVAKI4Ir
+	M2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjx
+	v20xvE14v26r126r1DMcIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1l
+	F7xvr2IYc2Ij64vIr41lc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I
+	0En4kS14v26r126r1DMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxU46wZDUUUU
+X-CM-SenderInfo: p2kd055lq13trqsuqzpdlo2hpxfd2hldfou0/
 
+On Mon, Nov 30, 2026 at 9:44 PM Xin Long <lucien.xin@gmail.com> wrote:
+>
+> Hi, Xinyuan, Thanks for the report.
+>
+> I will also address this issue when posting the next version of this patch:
+>
+> https://lore.kernel.org/netdev/112afb6053d880d08bc768ecc72853357240ce29.1795789564.git.lucien.xin@gmail.com/#r
+>
+> Thanks.
 
-On Tue, 17 Nov 2026 17:41:55 +0000, Vitor Soares wrote:
-> From: Vitor Soares <vitor.soares@toradex.com>
-> 
-> The binding requires all nine WCN7850 power inputs. This matches designs
-> where the chip is placed on the board and its rails come from the
-> WCN7850 PMU described in DT.
-> 
-> WCN7850 is also used in modules, such as the Silex SX-PCEBE, where the
-> PMU and its rails are on the module and powered from the slot. None of
-> these supplies are connected to the host, so there is nothing to
-> describe. The DT node is still needed to set qcom,calibration-variant.
-> 
-> When the binding was introduced, it was agreed that the supplies can
-> be made optional for cases such as M.2 boards once the need arises [1].
-> 
-> Make the supplies optional. Keep requiring all of them once any is
-> present, so designs using the PMU are validated as before.
-> 
-> Link: https://lore.kernel.org/all/87ikyenx5c.fsf@kernel.org/ [1]
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-> ---
->  .../bindings/net/wireless/qcom,ath12k.yaml    | 33 ++++++++++++++-----
->  1 file changed, 24 insertions(+), 9 deletions(-)
-> 
+Sounds great, thanks for looking into this!
+Please feel free to CC me on the next version -- I'd be happy to test it
+with the reproducer.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Best regards,
+Xinyuan Zhao
 
