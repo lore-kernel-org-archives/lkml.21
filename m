@@ -1,93 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119973;
-	b=MMD3OLKKYaLH1Mtq09/7zZxtzajAUNaQMRjD2wu0dE3Zq3kDkwqyur6mYGMd9QEFR/Wl
-	 RWSqJos4FQHpZQISHJnXCeksqWLsGSG1CRE2/AE6TpqnStHoM2v6ocLPVMBz37rTE5mQX
-	 ttSC8yqS8b56prPBnrBxlqarcBAg/lC4FLFyhUx3oi+RCEh/xHZlEk1uUpPhChbhuAjoj
-	 jMyQzAW/kdRwUNMBk/lJf1eDL6QYTCqsgSKQpxE3RUs0obCtPYPmzj1jtS0ILQrEWxvFo
-	 44B0+9wkIPeYbaoOs/NLmjR8Ae5/bKE6mvt40hFdW5xLqKXglECT5rN6R6CDlstxGDg==
+	t=1796120093;
+	b=kQ0biclvOgx7iDptrCR/Dnh31hcgaeZP4lcf1vDtcYhIW9MDHduuypeOvbozxmodPB5m
+	 J06dGI2+v7Ls8wIFqz6wj5NkveIIpuEuaisN7VRwM+k1JbdYaMNrAsXH4U0jqQy3Egy8E
+	 EMjhyK2KAig+Cz83V72cL0vFMZ7EwR2/R1tz9vxbNJ7+RKgnjdkoDAMcuV5gdyp7R1AHB
+	 o91slc7qDVGhnoqXKMPKPCngrKtGYVZMF7OBYdQ/nKLEIKkFz2qI0JdKs1Ud3myCqfhE/
+	 9iSoKEEliOWoG/G1UAUmT2h+mpeMlxDgtIkMmalF30BjnOOchm9bRCNptQmsqjCI7Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
-	b=L+a0H0WvQ68+rDs2Nx8NRUwFmAf8KlWJbnRHftRhK/qtQj13m88aZzdrxljFa9y3FYHb
-	 f8eSex2OMmi40W59uyZWdIpsmUMDO9Eqr0sDS9AiDaLoCCgvMv/3AOcnErhx8eXi2t0Nm
-	 oOxV3mlCpSxglfHPfLt08P4JqcSn6qbq212KLSH4G71acJTdS1x5FBRw5UyBsYIoCD5hW
-	 Ms1gAHovitWq2il2squpHBWx5861pz/xnl3Z123pMLG/D1JbK5M8IgKKCD/db7jgoMpBN
-	 Htz9zENmyOsr1bzKYx0XG5QZ+9aIZS+34068cPcKItGZ2kmHlLTjYYPI2lrzN7Mk0bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120093;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=KPZWB2y1dLNih8QBqxS/8jucPK2HI3sokVi1pNb9Vos=;
+	b=Hv76hSGELpJtelvvn1+ijLucX+8zGCC5miLN+eIRuFWIJNoOBFqFFRWYVvGFEu+twn7v
+	 +1fb30Hr76FVqrZwdByCgNwbwXF6+8CWtEB0L4vWcKGQibPw2QafilihlaUyPD1/+ziuz
+	 e15mMpHh8YrtztsCb862NlK4R+D7jRkAcfTOuvS/2RsjGOLAdVhWRP5TxEbehs895oUNi
+	 5i7hXYDhzAQUoTHInSFMfnokweQn0dCVa8rMsyrp8JfpchWpYDLH1G/ja6pl4z88fWXdi
+	 eRQSqXA8T8JbOO7H+dU2z35n2dqFa5kVFJ2xbQhNcDHM4hAPNTvXuW/I73o2vJqZjnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vyWcPAos;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jytpKehD;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BBB606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BBB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F190606A31A;
+	Tue,  1 Dec 2026 10:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F190606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vyWcPAos
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so18921559c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:12:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jytpKehD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796119971; x=1796724771; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
-        b=vyWcPAoslqxKkXau3zPT8UKfBngPJBLGT3UUEMEGZDiU4ftOPltadbuKvLhHnojH11
-         EsERTlII218ZJLAwIv/Ni92aG2SD6CWPYHVogs9Tj8MGvt7T+DhuO7AvWIWRvSHW2+kX
-         cHRtK2cKz3LP1kEyoU9sJPMsIuYmDIRn+/MV++nb7kG7Ym9/7ovmGiqbCLWB48fO6vH/
-         64QkriGQTjBe8Hy6e/DSbbZZPqHdmqRF8Df+7yYut1D/udrLUfV1TscU/nDAYmYUEvO/
-         MOBXw8gdRJqPCHqNov/ByWJQG9Yf8jxn8Hf4s66HYzKeMCukajmgVQ29ti7WhuoiIKSz
-         0uEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119971; x=1796724771;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zJPfoxN43RDquqXdqiaULU423Eh9oh89Rabz/3P+w3U=;
-        b=wW49Hm7HA7qOlsxsAYwUBy+71gKxcyn0cCDcgoPRwyY8M3yMeuLx5fZro+zDnlY8Pn
-         NWTuTXL7BSMwWgLlNjSVoGyL0WXjOgSnVznH1rDH12jrzso/yBGOeYiil0Sw9Dp9C+qY
-         ZzPUskPjjh2AdpW0Y2t+/dPJKJBZ3vqV/Dt/3twHR2J5gmXSt9MDW+4tnDQiEwPkBRI8
-         cJjljJgjOHl6C1BD607hxlRTR79q7D/qqDfYXQw4+lxTtJbT+h2JXTy3m+t6eCjUCN+O
-         KrB2DTqieS3M76oYyeZFB5kXv0Jop7V1cpaCRAi4sMmDDPTZkKbBb1iYmNxuB8CUVE9v
-         J0ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHc0wKM5dG4jsJFipuomIrnx3rv4w1J4Y64kJooW3FvgGjtITP8UXqDfyoq2z4g4mkKZuaHePHJ93dyBS4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WIVQYgvMPpggSJ/7zXMulXaPL8h/unkIQkcf75h7BLw+Y4C8U
-	UkDA2tKLT+jmXMJ/KrAYoHAmiuTAupvI9VNzclgfJXEFLoYdWQvmQKtipxWo/lTKMk4=
-X-Gm-Gg: AZFdTZe+5ZzkwkqvVmO657uhsSAJYKMJsr27N4nuXdesZPBfd6q9Pf3zSCqf8rpQWaY
-	XT7JF913vY+jJFz/9Q5n24nekZvkffRMSX+DeX6arPA6XXcYDVA85OaIyRHGerJ6MRR32Dy+woM
-	MGP8SC93FshhYASi+5nTBj66gimvTjzKa+2ACQjAkfpzcScqXo6BbH9BqiP9FxBz9wTagtr+G+r
-	+ZdqmdGHZPFX7oR+cpZY8c5cliGMXt00NwjcQB1Ne8LpylJel/IwMocozyasHr616HZMIzdRJ8u
-	7QFNvpP+sYNuCueHRDDCgJdu7CzwVrE9gApOhrKsZ9Lxa0tEAQfAuWvkPewdIanM9LSkYnxQexJ
-	NIYMatbTArgxTcF/jx+YW3VtQGJ7m5N+VuSsnwRqkMiQbdgb+HYbIvpUwiwjEzvjC/Fb3LP09rn
-	HD1ZJxK8uVCKmAW8VKTkhyADCWtdZnfqWpDdBzxHGpm7+IrJOia4RQ9FhARcTw/9ONrk53n+MrM
-	0HxR/CSAMrmgTJC+kE5wYffSig8Pu9N/5cZ+bcELyiZvjIdQzr+jzFQmC28DBa5jcXM6+roXSIR
-	80J2PRb+bP/5Sjth+JegiWSHNeI8
-X-Received: by 2002:a05:7301:4d18:b0:37d:bd4e:c378 with SMTP id 5a478bee46e88-3857181d8ddmr34413406eec.41.1796119971123;
-        Tue, 01 Dec 2026 02:12:51 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm96992371eec.29.2026.12.01.02.12.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:12:50 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:42:47 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: chuan.liu@amlogic.com
-Cc: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
-	Stephen Boyd <sboyd@kernel.org>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] opp: Allow multiple clocks for primary clock operations
-Message-ID: <aw6dn9ogupAM9n8P@vireshk-B250M-D3H>
-References: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796120092; x=1827656092;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=KPZWB2y1dLNih8QBqxS/8jucPK2HI3sokVi1pNb9Vos=;
+  b=jytpKehDGjNGoN3shcwhhQIWu00OyeQMESctpzjdnTXXs7uQ5ThmCll4
+   53uidOi2Vcdvjsy7sG8D5fXLFOgmxb4ZcqaQWFpSt7Tmgbz1c9/X6o22C
+   74AS0FnIr5umx5MtVHWtptwsQcs49BMeZqfPabKnDUQy0XYQal4x5q6TC
+   oo14nufGe7ohuCLbyCYvJHRWQaIzFh3bqMd+lNZq5nXsYAbewJSGnVD+J
+   3QyFHKaLQ96ROQe3H9PJVSDZvGaaNgBhZvz+HVFnRT9kZvvBxo5MZHden
+   WIXhmZUDVTD3XOd79hFTNM9GOHWHVJ1AC3f2gNT9PLaCpalZhWdpBdsLC
+   w==;
+X-CSE-ConnectionGUID: 9j/B+qu3SzqSWRV9ngNXXg==
+X-CSE-MsgGUID: lu5PPJKPSa20MO3oZ81KoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4926939"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4926939"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:14:52 -0800
+X-CSE-ConnectionGUID: FaWrmgJ2Q9G48NIA/D/jCw==
+X-CSE-MsgGUID: k/VfyE/2TzmZfUAPjDLaBA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13510794"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:14:49 -0800
+Date: Tue, 1 Dec 2026 12:14:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Liu Chao <liuc63@xiaopeng.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, khtsai@google.com,
+	fangxy@xiaopeng.com, Randy Dunlap <rdunlap@infradead.org>,
+	dbrownell@users.sourceforge.net, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH v7 0/2] usb: gadget: u_ether: fix out-of-bounds read in
+ get_ether_addr
+Message-ID: <aw6eFlBM8dJmJvCi@ashevche-desk.local>
+References: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+ <2026120113-divinity-operate-e1b0@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,47 +89,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com>
+In-Reply-To: <2026120113-divinity-operate-e1b0@gregkh>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 01-12-26, 17:34, Chuan Liu via B4 Relay wrote:
-> @@ -2376,24 +2376,24 @@ static int _opp_set_clknames(struct opp_table *opp_table, struct device *dev,
->  	opp_table->clk_count = count;
->  	opp_table->config_clks = config_clks;
->  
-> +	/*
-> +	 * We could have just dropped the "clk" field and used "clks"
-> +	 * everywhere. Instead we kept the "clk" field around for
-> +	 * following reasons:
-> +	 *
-> +	 * - avoiding clks[0] everywhere else.
-> +	 * - not running single clk helpers for multiple clk usecase by
-> +	 *   mistake.
-> +	 *
-> +	 * Since some OPP helpers still rely on the primary clock, update
-> +	 * the "clk" pointer to the first clock.
-> +	 */
-> +	opp_table->clk = opp_table->clks[0];
-> +
->  	/* Set generic single clk set here */
->  	if (count == 1) {
->  		if (!opp_table->config_clks)
->  			opp_table->config_clks = _opp_config_clk_single;
-> -
-> -		/*
-> -		 * We could have just dropped the "clk" field and used "clks"
-> -		 * everywhere. Instead we kept the "clk" field around for
-> -		 * following reasons:
-> -		 *
-> -		 * - avoiding clks[0] everywhere else.
-> -		 * - not running single clk helpers for multiple clk usecase by
-> -		 *   mistake.
-> -		 *
-> -		 * Since this is single-clk case, just update the clk pointer
-> -		 * too.
-> -		 */
-> -		opp_table->clk = opp_table->clks[0];
+On Tue, Dec 01, 2026 at 07:06:52AM +0100, Greg Kroah-Hartman wrote:
+> On Tue, Dec 01, 2026 at 10:44:13AM +0800, Liu Chao wrote:
+> > Rework of
+> > 
+> >   [PATCH v6] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
+> >   https://lore.kernel.org/all/20261128080722.1469508-1-liuc63@xiaopeng.com/
+> > 
+> > following Andy's reply on the v6 2/2 thread: 1/2 prepares a parse_mac_pton()
+> > helper in lib/net_utils.c, 2/2 uses it in get_ether_addr().
+> > 
+> > The two patches belong to different trees: 1/2 touches lib/ and should go via
+> > netdev or -mm, 2/2 is for the USB tree.  2/2 depends on 1/2, so it can only be
+> > applied once 1/2 has reached Linus' tree.
+> 
+> That's not going to work well, are you sure this is the only way to
+> resolve this?
+> 
+> This feels like a crazy complex patch for an issue that is
+> self-inflicted.  Why not just resolve it in the gadget driver alone if
+> it wants to handle such crazy inputs?
 
-Why is this change required ?
+lib patch may easily go via USB tree. There is a made-up issue.
 
 -- 
-viresh
+With Best Regards,
+Andy Shevchenko
+
+
