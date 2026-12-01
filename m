@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088330;
-	b=UTiqdAQ4RrRS1Y7mKFNliHSZTqwsXEIpBUbyoYTnE7ec7NpU+q0meJF64k6kCKf6eE/x
-	 M/nlpGj/pdOQWuLZcAWXfIezSTN9/GU544sY+XuuG/kxObLOSP4XASH8NdBqvowUN6g/q
-	 H3taGg6ejj1IEwcBdiCx/XGqlnS5ybzlqobXd1B4PftWCz9zbS/ROI6yOQL1OSupv5ym0
-	 O7fUGTQMHelUcwIuz4uYNNFR+ujM/sFjHQPJ05zKn88IrFXOJFb07tLdXR3eKI2ievPKD
-	 fhKiVcyKxZo0TMzg/z+Wml1Pv6vCa89lgInYEuCatF3L3PBqYsr9jF21y66AxNigtqQ==
+	t=1796088349;
+	b=tgAlkUpmSPwIsNdGxJGV9WM6dtHznov47Bs2U1tYt6DFi4WDwV0AshN8vZNC41gY3CKV
+	 zDB/cx6uXpILi3pqPCCpQ/awoBsZrn6sKJR5RG3xQN5blF3fZ5MSniyX87IV2MpaOeOnw
+	 2serSFDYCUhAX44QVh0LgLLFKjCle/utipiVjKbheIeBBU3CbCjQrgaAB/yzYve4GxDXP
+	 Rc4y9wXwJUex32oMTkEaLKk2AzjWGaYm9YsDZ2v4dTU2E6vjSEJvwUFI0wMwDQNWj8pjn
+	 /dXqzEaaDbHvX8Cw9LJ++dFwHhLw9YXLWDL3aEJnxVB77307T1tZX/eyHCI//e614Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088330;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ww+jnDwBT8lFPic7bo6bzvO73PNnnTLxTDdks8F5rFY=;
-	b=gM+2+eQAEgGiSuC64XB/rArX5Zhi8GFJKj/Kfr7TNowBtG3NVvsZtKvBH3MeWfrbdii4
-	 jW5cI6awsbmHJak9eZH7j72UV9RpJIM+CaxGS3iwORDCjhKITh3yKOcVXAg5F/zKru1zQ
-	 zIZg8s3jq+r/5+lESenOhKCuSaSR7DPplLWQUEph2u1s1alMX02lRCu5UYOyJW0BgRzj/
-	 2WI4qBfcOcWqGIMtlIffbkDIfijhW/W0v3WAAHvJWlgchpIKgzdaANe31O+ErDDM0EaSG
-	 tx2q9FAADRV9TS6/Y6kifqcpr+gNk204qJBZONG8gcXpa2M4mmKcKOtytdIdVuwYUWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088349;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LkgAf+T0Q2pxQTGSmX5cCHmzEJyEewKKLP/yvQ8VJ7U=;
+	b=U8bgn8YdnXlYGphvunv2egLaxYJyoFflBuU6YaZCpMGi0wC2+CFMEPWCbssVhwP8Eu/0
+	 D8B/v29JhXvdiYbqx7t1/6wiiAl8H97CMFJWjPCKWZY1HW3aTMSR1nUE20/ZAnsmkhXie
+	 dZftkseDbUo6grSZRpHq114dctvFCFSpGdFWQTSUw2d0wr+BQwU8O9FvFZABUkY6zhGzn
+	 tWUWhQxJ96Cy1mgEYM5KU/KdvYdXAB2KKnPmnrkvGl/gQDTA4I4ICvkpBae+uDgMALSCi
+	 lmtn4Uih18EYRS1xehSHC1zvzY/Ckg751oBp63dr27qFbyR11UieleIgsT7nw40umcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="fSr/UswU";
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3003606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3003606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vBIoCuP6;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506D0606A31A;
+	Tue,  1 Dec 2026 01:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 506D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=fSr/UswU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=fSr/UswUp9TngxRjtDfbQ5ZjR4J763CpOarTaykZ6Bkj1jIk9qJyyfe/LTCeFqy6Lq6GEQBIO1gQn
-	 87ayVPwJKMjCg9qa+M2ApNaY02zqv4tl1VqsYD23pChfHDo3CrNlvVlHTQZ7WPNILoP/w9wJ64afDP
-	 N4JXSuN9kFAN2aQs=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b0e220488c-7ca36;
-	Tue, 01 Dec 2026 09:25:25 +0800 (CST)
-X-RM-TRANSID:2ee56b0e220488c-7ca36
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.31] (unknown[223.108.79.103])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b0e220432b-08a52;
-	Tue, 01 Dec 2026 09:25:25 +0800 (CST)
-X-RM-TRANSID:2ee76b0e220432b-08a52
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: vkoul@kernel.org,
-	linux-phy@lists.infradead.org
-Cc: neil.armstrong@linaro.org,
-	mani@kernel.org,
-	p.zabel@pengutronix.de,
-	lpc.li@hisilicon.com,
-	xuejiancheng@hisilicon.com,
-	shawn.guo@linaro.org,
-	shawnguo@kernel.org,
-	kishon@kernel.org,
-	linux-kernel@vger.kernel.org,
-	yana06070@163.com
-Subject: [PATCH v2] phy: hisilicon: fix UTMI reset leaks in INNO USB2 PHY
-Date: Tue,  1 Dec 2026 09:18:59 +0800
-Message-ID: <20261201011859.16873-1-yanxia@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vBIoCuP6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=LkgAf+T0Q2pxQTGSmX5cCHmzEJyEewKKLP/yvQ8VJ7U=; b=vBIoCuP6Bnzdn+cn4gD/tGBdB1
+	xxWUjB02G4gZLn2n1fabgFZlaaWcPq0lHmRqpGdV/9aCtqqZqBYT1Qpu9HSbdPDZtu/sECaaDnPV3
+	OJs7eVXM2MuEdeNITejzkuWWhj0UDv0iQjYNJtml8hB28UwZliHVTpPVCMMRnAkUIv+U=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYCcI-002Twf-Kx; Tue, 01 Dec 2026 02:25:10 +0100
+Date: Tue, 1 Dec 2026 02:25:10 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Javen <javen_xu@realsil.com.cn>
+Cc: Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>,
+	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"nb@tipi-net.de" <nb@tipi-net.de>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>
+Subject: Re: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Message-ID: <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
+References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
+ <15f473435a41440da45c6d070edc1128@realsil.com.cn>
+ <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
+ <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,68 +79,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
 
-hisi_inno_phy_probe() acquires an exclusive UTMI reset control for each
-child node but never releases it on probe failure or driver detach.
-The leaked controls remain acquired, so a later probe can fail with
--EBUSY when requesting the same resets.
+> When both mac and phy support ptp timestamp, and the user has not
+> selected a provider(dev->hwprov is NULL), the core uses the mac.
 
-Register a devres action after each successful lookup to release the
-control on probe failure and detach.
+We try to keep policy out of the kernel. It is policy to decide which
+stamper to use, so it should be userspace which decides and sets
+dev->hwprov. This is however a new feature, so we need to ensure it
+does not cause regressions with older code. So that is what this
+phy_is_default_hwtstamp() is about. The Marvell stampers have been
+around a while.
 
-Found during source review of reset-control lifetimes.
+Since yours is a new device, you should be using dev->hwprov. I guess
+it is a reasonably simple patch to ptp4l.
 
-Build-tested the driver object on x86_64 with W=1 and reset support
-enabled. No hardware testing.
-
-Fixes: ba8b0ee81fbb ("phy: add inno-usb2-phy driver for hi3798cv200 SoC")
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
----
-
-Notes (hisi-inno-v2-20261201):
-    Changes in v2:
-    - Drop the stable Cc as requested by Manivannan Sadhasivam.
-    - Wrap the devm_add_action_or_reset() call to stay within 80 columns.
-    - Add the Reviewed-by tags from Philipp Zabel and Manivannan Sadhasivam.
-    
-    v1: https://lore.kernel.org/linux-phy/20261111085942.159625-1-yanxia@cmss.chinamobile.com/
-    Review: https://lore.kernel.org/linux-phy/179578227492.13164.6236523920077624562.b4-reply@b4/
-
- drivers/phy/hisilicon/phy-hisi-inno-usb2.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/phy/hisilicon/phy-hisi-inno-usb2.c b/drivers/phy/hisilicon/phy-hisi-inno-usb2.c
-index c843923252aace2afeb41e5082cd8e4a16625966..353d15c76ad260bc8786f09d8300b39f27ebeb24 100644
---- a/drivers/phy/hisilicon/phy-hisi-inno-usb2.c
-+++ b/drivers/phy/hisilicon/phy-hisi-inno-usb2.c
-@@ -132,6 +132,11 @@ static const struct phy_ops hisi_inno_phy_ops = {
- 	.owner = THIS_MODULE,
- };
- 
-+static void hisi_inno_phy_reset_put(void *data)
-+{
-+	reset_control_put(data);
-+}
-+
- static int hisi_inno_phy_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -169,6 +174,11 @@ static int hisi_inno_phy_probe(struct platform_device *pdev)
- 		if (IS_ERR(rst))
- 			return PTR_ERR(rst);
- 
-+		ret = devm_add_action_or_reset(dev, hisi_inno_phy_reset_put,
-+					       rst);
-+		if (ret)
-+			return ret;
-+
- 		priv->ports[i].utmi_rst = rst;
- 		priv->ports[i].priv = priv;
- 
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-
-
+   Andrew
