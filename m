@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126140;
-	b=uuC7xhQji/F/06p9zuxn5I2c10YtgmZrg+djpp0PkRDB4S4Y+LGApoj+db1YtplM/erc
-	 b3f4qm77PfccFid0WpgcHr7gIgRjdPIQCdEmnJ0HKrBG4ZgqPGLHOex6uPH1om9OmgGC1
-	 ga3VnXzpXpGgw9Pcyfnomq8JJCYhm8c5zHjJKnOReatQad0jIyaQyiBBSwjkJSgfKYAO0
-	 7mL2gNKAdub05UXd6q5PqgNWXrVlDEGG6/TJANrh2v1ZOL5CbIDWEY9A2qscy1+vL9+0/
-	 mKVKvQwU8cf/nEu+sRk3u8dGI8i+D9bWUQbF2MVtmQyBd4lVlc7l78gycXQilvn43+A==
+	t=1796126143;
+	b=YN860VBSyJtOPePkGaXW2Dn3nAcRd29k/rQTqoq1/Uot0T4N6E34PymqWBSTln6pCjq0
+	 dwWdz8a58WnHM6w4wtVYUzKGwX1BZra59ckGzL0OqJZejyc60BdOWVR6D6ev8D1CHCu4B
+	 c/iD/lYZgfL+IZ/Q44A3lbzohPsSXN26lVlsnzZqZ/cx7Xza7yaw8OJqcg5mdnU7PENEO
+	 MPRDn+ui5te6U8TVtU3/rjQTpVKgEXw+w1xjmO5UvgZDCOmvUP8AhMukiXoJ8rfnOD5IM
+	 cFAiJK9N7wa6U02d3P9PcSrkxMyuOvh3+YhtWWnn5B6/v93eYqYOr3y14tem8LPSUGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126143;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oRr17aZFJDdvI/QjhV9DTkDxEi3REY6p+Rp/I9yV2aE=;
-	b=iMxVdI/ZM8NATDyvq7nhVRIO2nKuMUrCWEPAJf7N8IdnCIHTUXWKobjOngPg/py6pHrK
-	 NSSCQIqOwpnaK53oBzawASl5EauhBTwJ9z3c+yjTXjvhnDj4FIdjel+9SunVUG8uwy/xR
-	 pkn8zFpnlPyx6WPeygODFNWB89Mv1Yg5TChocmcGIDLkouI3rYVNEu+BRwik5r95FtAxV
-	 Lvj7ed4Bu8I7839X8KRoZwg8QGaSw6bfP9B+rcyna5WLyFxV3prfhFcFhQ5OKZNp+SGZy
-	 V8X4o58WMBFLK3DKIFfC7yRcWwErEueOZIteqnkz/7tgSVUB8CEaPQA8CAKG1WZEtxg==
+	bh=oFOzqTxQoYPcFUt4qD9tifyKMV7RHaGbwhdUcbK4kUM=;
+	b=yUZEKSFYYCHIL1sStgBnA9nadcjSGvuaiQux63QfsYVVBYAIpJjN2jgfx/DpTrBhoHM/
+	 Z1DwfGm+v3Me13CVMuLDQP9pv10yd5H3fsNsZ8D+PcZVYgEUeDsZ4Zo1EfNpXPkl6anO1
+	 CcyLaIDkvbka5oapp9BEfjpYHr2otBBwf0j2/nD//nEx79NJ/oirteCg9cB7Fydfhou2Z
+	 t1mWdDMrKN9G6iVDtfkrxX6JkKhYqBP7PdKL89DSguxffQA345c5nzsnv5N+R+zjzQNQq
+	 T7lCubQJL5al/JMxAN/Ky4TQzM9ry5X5WwxIYey+X4O+TkO8p9nRKeFZlRvGcesSeOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NGTq56Od;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EZHw6lYR;
+	arc=none smtp.remote-ip=115.124.28.219
+Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB69606A338;
-	Tue,  1 Dec 2026 11:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB69606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E8D606A680;
+	Tue,  1 Dec 2026 11:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E8D606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NGTq56Od
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EZHw6lYR
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796126130; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oRr17aZFJDdvI/QjhV9DTkDxEi3REY6p+Rp/I9yV2aE=;
-	b=NGTq56OdV+F/Hcw7KpYUeEIRhzh/BnFUAVW5+kuJ2as7SYzwSmNOn66HOgPOd0YEZyag2BmXO+XfJIXZAmdm3FrgB06dXYpR3OPz9EUPtoLeO0zdeU939ghyL9u/NiUECEGSlPnzlaSjOgt4TIK036wnwM+qu9DVcpEiEiurVag=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04593988|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.017189-0.00105674-0.981754;FP=3227547530761424334|9|3|19|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kEK1TjM_1796126127;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kEK1TjM_1796126127 cluster:ay29)
+	t=1796126133; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=oFOzqTxQoYPcFUt4qD9tifyKMV7RHaGbwhdUcbK4kUM=;
+	b=EZHw6lYR4t2xk7D/G7fSa7wCMsaWo3Rz1DN5O8Aw1Dj+7InLRvL8BBbek3O7rMusBhVQMHyyI2ni6wMr4EbjHONQT1WqOL/QU5jBLUpozx0eweoJA8SmjE3hw6Wk0lCb16H65NqGlDzx+Kl9vSkBX6dHCTrXLqxyhpDYqg1ctfU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.4588145|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0966345-0.0345618-0.868804;FP=13682532771564344802|8|2|18|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kEK1TlJ_1796126130;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kEK1TlJ_1796126130 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 19:55:28 +0800
+          Tue, 01 Dec 2026 19:55:31 +0800
 From: Fang Xieyan <fangxy@xiaopeng.com>
 To: Andy Lutomirski <luto@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
@@ -62,9 +62,9 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-riscv@lists.infradead.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/5] x86/vdso: Drop redundant kernel header includes
-Date: Tue,  1 Dec 2026 19:55:20 +0800
-Message-ID: <20261201115523.75606-3-fangxy@xiaopeng.com>
+Subject: [RFC PATCH 4/5] riscv: Drop redundant internal header includes from the vDSO sources
+Date: Tue,  1 Dec 2026 19:55:22 +0800
+Message-ID: <20261201115523.75606-5-fangxy@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261201115523.75606-1-fangxy@xiaopeng.com>
 References: <20261201115523.75606-1-fangxy@xiaopeng.com>
@@ -79,122 +79,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Preparation for switching the sanctioned include/vdso headers over to a
-self-contained <vdso/types.h>.
+With the sanctioned headers providing all types through <vdso/types.h>,
+the direct includes of internal headers in the riscv vDSO sources are
+dead weight: they are the only thing keeping the <linux/types.h> ->
+<asm/...> -> bitsperlong chain alive inside these vDSO translation
+units.
 
-The x86 vDSO sources include <linux/time.h>, <linux/kernel.h> and
-<linux/types.h> even though everything they need comes from the vdso
-headers they also include. Drop those redundant includes.
+The vDSO Makefile already force-includes the sanctioned headers
+(c-gettimeofday-y / c-getrandom-y), so the same code shape as the
+include-free arm64 vDSO sources can be used here.  <linux/time.h> in
+vgettimeofday.c is redundant for the same reason: struct
+__kernel_timespec and friends reach the file through the same chain.
 
-<linux/kernel.h> in vgetcpu.c was not purely redundant: the
-<asm/segment.h> it also includes uses X86_FEATURE_RDPID in
-vdso_read_cpunode() and relies on its includer to provide
-<asm/cpufeatures.h>, so replace it with that header there.
-
-Likewise drop the redundant <uapi/linux/time.h> includes from vgtod.h
-and asm/vdso/gettimeofday.h: the clock IDs are already provided via
-vdso/datapage.h and the includes that follow them.
-
-One include had to be made explicit rather than dropped: on 32-bit
-builds asm/div64.h provides an mul_u32_u32() implementation that must
-take precedence over the generic fallback in vdso/math64.h. Previously
-<linux/time.h> pulled asm/div64.h in before lib/vdso/gettimeofday.c
-reaches vdso/math64.h, so the x86 implementation won. Include
-<asm/div64.h> directly in vclock_gettime.c to keep that ordering
-instead of relying on the kernel header chain.
-
-No functional change intended.
+hwprobe.c is left untouched: it still needs <linux/string.h> from the
+internal chain, a separate cleanup.
 
 Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
-Build-tested on x86_64 defconfig (CONFIG_IA32_EMULATION=y, with
-CONFIG_X86_X32_ABI) and native i386 defconfig at this commit: bzImage
-builds with 0 errors, keeping the series bisectable.  On i386, the
-resulting vdso32 vclock_gettime.o is size-identical to the unpatched
-baseline with matching per-function sizes, and the -E -dD dump of the
-translation unit shows the mul_u32_u32() macro being defined right at
-the asm/div64.h implementation, confirming the x86 one is in effect.
+Build-tested at the series tip (this patch and patch 5 both applied):
+riscv64 defconfig cross-build (clang --target=riscv64-linux-gnu)
+completes with 0 errors and still produces
+arch/riscv/kernel/vdso/vdso.so(.dbg); the riscv sources are identical
+between this commit and the tested tip.
 
- arch/x86/entry/vdso/common/vclock_gettime.c | 10 +++++++---
- arch/x86/entry/vdso/common/vgetcpu.c        |  2 +-
- arch/x86/entry/vdso/vdso64/vgetrandom.c     |  2 --
- arch/x86/include/asm/vdso/gettimeofday.h    |  1 -
- arch/x86/include/asm/vgtod.h                |  2 --
- 5 files changed, 8 insertions(+), 9 deletions(-)
+ arch/riscv/kernel/vdso/getrandom.c     | 1 -
+ arch/riscv/kernel/vdso/vgettimeofday.c | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/arch/x86/entry/vdso/common/vclock_gettime.c b/arch/x86/entry/vdso/common/vclock_gettime.c
-index 304dbd1f9db4..edef05f26d59 100644
---- a/arch/x86/entry/vdso/common/vclock_gettime.c
-+++ b/arch/x86/entry/vdso/common/vclock_gettime.c
-@@ -8,10 +8,14 @@
-  * 32 Bit compat layer by Stefani Seibold <stefani@seibold.net>
-  *  sponsored by Rohde & Schwarz GmbH & Co. KG Munich/Germany
-  */
--#include <linux/time.h>
--#include <linux/kernel.h>
--#include <linux/types.h>
- #include <vdso/gettime.h>
-+/*
-+ * Include asm/div64.h before the generic mul_u32_u32() fallback that
-+ * vdso/math64.h provides on 32-bit builds, so the x86 implementation
-+ * keeps taking effect; dropping <linux/time.h> used to lose that
-+ * include ordering.
-+ */
-+#include <asm/div64.h>
- 
- #include "lib/vdso/gettimeofday.c"
- 
-diff --git a/arch/x86/entry/vdso/common/vgetcpu.c b/arch/x86/entry/vdso/common/vgetcpu.c
-index 6381b472b7c5..6990491e0e48 100644
---- a/arch/x86/entry/vdso/common/vgetcpu.c
-+++ b/arch/x86/entry/vdso/common/vgetcpu.c
-@@ -5,7 +5,7 @@
-  * Fast user context implementation of getcpu()
-  */
- 
--#include <linux/kernel.h>
-+#include <asm/cpufeatures.h>
- #include <asm/segment.h>
- #include <vdso/processor.h>
- 
-diff --git a/arch/x86/entry/vdso/vdso64/vgetrandom.c b/arch/x86/entry/vdso/vdso64/vgetrandom.c
-index 6a95d36b12d9..b7154e1b7c60 100644
---- a/arch/x86/entry/vdso/vdso64/vgetrandom.c
-+++ b/arch/x86/entry/vdso/vdso64/vgetrandom.c
-@@ -2,8 +2,6 @@
+diff --git a/arch/riscv/kernel/vdso/getrandom.c b/arch/riscv/kernel/vdso/getrandom.c
+index f21922e8cebd..6524e918c494 100644
+--- a/arch/riscv/kernel/vdso/getrandom.c
++++ b/arch/riscv/kernel/vdso/getrandom.c
+@@ -2,7 +2,6 @@
  /*
-  * Copyright (C) 2022-2024 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+  * Copyright (C) 2025 Xi Ruoyao <xry111@xry111.site>. All Rights Reserved.
   */
 -#include <linux/types.h>
--
- #include "lib/vdso/getrandom.c"
  
  ssize_t __vdso_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
-diff --git a/arch/x86/include/asm/vdso/gettimeofday.h b/arch/x86/include/asm/vdso/gettimeofday.h
-index 3cf214cc4a75..73794aecefdc 100644
---- a/arch/x86/include/asm/vdso/gettimeofday.h
-+++ b/arch/x86/include/asm/vdso/gettimeofday.h
-@@ -12,7 +12,6 @@
+ {
+diff --git a/arch/riscv/kernel/vdso/vgettimeofday.c b/arch/riscv/kernel/vdso/vgettimeofday.c
+index b35057802584..57bd32c5bf2b 100644
+--- a/arch/riscv/kernel/vdso/vgettimeofday.c
++++ b/arch/riscv/kernel/vdso/vgettimeofday.c
+@@ -6,8 +6,6 @@
+  * Copyright (C) 2020 SiFive
+  */
  
- #ifndef __ASSEMBLER__
+-#include <linux/time.h>
+-#include <linux/types.h>
+ #include <vdso/gettime.h>
  
--#include <uapi/linux/time.h>
- #include <asm/vgtod.h>
- #include <asm/unistd.h>
- #include <asm/msr.h>
-diff --git a/arch/x86/include/asm/vgtod.h b/arch/x86/include/asm/vgtod.h
-index a0ce291abcae..5db3e1bc8b76 100644
---- a/arch/x86/include/asm/vgtod.h
-+++ b/arch/x86/include/asm/vgtod.h
-@@ -12,8 +12,6 @@
- #include <vdso/datapage.h>
- #include <vdso/helpers.h>
- 
--#include <uapi/linux/time.h>
--
- #endif /* CONFIG_GENERIC_GETTIMEOFDAY */
- 
- #endif /* _ASM_X86_VGTOD_H */
+ int __vdso_clock_gettime(clockid_t clock, struct __kernel_timespec *ts)
 -- 
 2.50.1
 
