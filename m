@@ -1,103 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142488;
-	b=xfqZ92d/TCG6YGspvOO2/2G5Oo+tH8hK5HTFc5Lqs9fnEo2DqwLBEvpWyYrfLD7iCmdA
-	 Eb9Adi70kg5pjOV81n5MN809dooyg5qe4UaCDPjIRNv3hvWVcNM/mmCNjrc3OweYezvm0
-	 U/zH8QPVf+wZIBF11hHTQ9zidf1zvdm2oFZ/bI6JpTugw3QrdjqqNPd+cP2+VvJjtRcCi
-	 wEExdgBjku2dpN+wsJVauRqxWqZzo5BSz7eqnqqSojbavBk6IDAlvbwctRC2ddCFNt2VM
-	 3ZTDX5SLewtgTFvz893Vj1LwOP7ugKzCU/3oqoun00q2U065hJqudfpKmEhuyX0tD1w==
+	t=1796142492;
+	b=OI19Rca8Ou+CTmnXeRCPaL9YswPnfVN580vP5QYUWMCAjsq7s4WCQkQ2RFTzR6nuLkvk
+	 TFc1/yb04DvR7JYNqNvclE4hP2MJZvlGpdswTdBeDJHzTaY7FzWrkOjmTouUXcD2iMYHQ
+	 yfa6IJmzPS5iqSIBbt9dF2aBgGM8nLZP4EyVZUGutVcUMBKHu5fsMY5M23C3w8oBFRekf
+	 yRJR3P1iF/fTQ+Q/Qo4LHOuEX2Xeihb1lVoSF2sfySfyZJ2Kvt16zE+bUWEKf0sbDqR3r
+	 XaHVRwY2dw+F+3oze61KHzJzU60tszMg8WxCpt+C6NDMkUivixYol+mbX/5HwAbd17Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SrdmRQv6JKzbciEp8yXkAQBlIcVegs3FxZm+8KPOvxw=;
-	b=VelL2QlJGvXCElP0N0bQ59YGq5paMooSPG5R3FRm50StNTpWkjlga/2N0z0oDUN7hruH
-	 Pq1iFm8DeAMMMjzS67LvX7rCPVS0dF7kttwIhNEXAJZdasm2Uywkdqv5QEshlZo3Zgfho
-	 dJrNgfjOYnBD5J61YHoeyLUQuMJmqG4HENsTOP2PG1GSk0YSuyywn2c0gLhnVzjyyKptO
-	 EI124hQZ+Tpoz5A1NGzt3Dls9rXE7fF+BGBHxk53/zRRRmeYfkh7KmuzRXm5IMIbEVFzH
-	 b+7GEhH7VsNBfN3e4sf8N51g2ma4Cbq+uovt9/Xfnvi61xl+xR7P0l787cRMRwOMbhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142492;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=lUmHqykV2j/gKIpqzJgLrwgOwMpsi5cEF8oWXfrXrG4=;
+	b=yG3D0bU6ieB0vHSpS9/bBY6ZtKXmp5KpBzZLOogvItlfpgbCpYG7+i51b4KgNFVpoQzQ
+	 dYlRYjcBAhSo7dqWAUYFgK2UUf4nk93xrT2DrCFxkjWRsbX3Pg5nNubPwMzQkk3oLnX7B
+	 1wT8MLq4HRqwSK2id13sYO2wreSK8HKhWaTwr00K2fZbGMwFMH3CsyWJMqWV0gaApur3t
+	 V8VTGm206WU95nCgUTBk1rOGuBXwJGP9o81u7tQHA2y2vaJ/tXaGnsHnutYhpUGTr+jHL
+	 waolEzAG0bd6fgxTmVduah7SA3iWsKWxx1lfwLlWj7txmoKH4bNb7Vi0xq7a2ADjfow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XMYNFFZS;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D+GIvjru;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80802606A680
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80802606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1735606A695
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1735606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XMYNFFZS
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91f0274f88cso157433886d6.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:28:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142484; x=1796747284; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SrdmRQv6JKzbciEp8yXkAQBlIcVegs3FxZm+8KPOvxw=;
-        b=XMYNFFZScWJhTW5IsZMY1IUNRV2EVb/xPEWnznYlFdYmnccdpl4M1mrixleFWjE4hE
-         FHX9jgBAksQIfzPDYrzOTVw5jWFOM+kzYnAa78ooZoNp6nOmS7LWpktjV7FsYNN/hltU
-         ytq46sOB2TdpeRUAkAwYSUUnFpaSBCydViFeHQVVOCpw4TGHDy0fkE1eQxKOMEibns7j
-         7wdV+U/ODr3bjpKl7uaN6AkWJ1j41Yu8hk8BIIb9EFFnhtQEOK4K0rekIteLHq+4omaM
-         e+BmViELwjeHoHpVAW8gI4jJt0Y5lqmsTNwwL9LnuTxOOXbzZpzX5Ji7kPuyiMKhgKOi
-         cHhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142484; x=1796747284;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SrdmRQv6JKzbciEp8yXkAQBlIcVegs3FxZm+8KPOvxw=;
-        b=I2LawSKpiw7PrrDClH1hDiLq45jzrQGi6T2CXyYCegrFQAh6toOWxp0+eF+NEhc3qo
-         Ple5vC5P7Twi9XKCiuDzM0HqrN2Gqxv2fDAoLkF9Q+tg8kMfhmNPVh02wy8Cgq/aaT2e
-         pLXt3BGUiNvHytSqQUTbZlF71+Y3ZaDZPKnriIkVLt9Orr3QMAZX1Z56a9Im04zpIDqY
-         nsuv1PEEEXTLzhG4KDO1oAjsHEqBrvSZMEQNClYOBraSuV3ZvKkTqdpz/+gqzjiCc7Vv
-         CXQd1oV/i10A8qiPiDxV/UeqQLZL9Lts8uaROdlf4Y8D9AFIbd5veG/SBi5cQxv1Vfv3
-         grJg==
-X-Forwarded-Encrypted: i=1; AL+hErGUUU3G/npxj6i8Bqm/48VH2QgB0KdN095UiKDYORzK8Bg97p91cqMi/R3Y+toM0KcIyyfS0QwiTWnaanE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7uI5YZKiO2jgGZtmncyI4hJd/1ap88g4JNeNzmewAB7fWcvw5
-	zt2dO9k9y2AezSN/6qwWwEXU3OuPGilNe4RpPs1DaTTNibTfR8FmGLES
-X-Gm-Gg: AZFdTZesLVwgQ4ofiRrtFKcPHzkemC4BbQQolFihC1xTmhv0BFXSEgOEtQF0SOqgrDJ
-	YkAx8Eicb8tXBYhQEn0V+JTTn7nglWTr+s/P7NJ7oG6cs6kae3Z2TLOwFjPymrUiWS2jkiMLqiT
-	1V1cqzniU1sVKQhOt49LKb5tnrM/0dr2G6Tbz2q0/A5gsTBpTMWRzgws6ABk6W7WaPM9b1wwB8z
-	7JT9f1j2cvA/6gfnGBcXyyhT0v8wyDgka0ajI6kTB8ioVuXBAu8XzzDOW0pSfZwv3jYFKHP3Dk/
-	9KTvGwFGt7p8y5+73xHgNzqQ84jbjrB/G/K+pUKgmNBojWYeXVyuK67HcQ0PvU0Qve3lcBj/Mwn
-	oiV9+VgQiM+6fhY9BEdVNvK1clF5P9CMVOoCVXJv9Nz/aRtRBLadjwHF9QHm7YeXcUZC+/L/YCO
-	PkoiVrZ6gS5+bCa190dfe+1t1/lbHyFm2r++WLi1RYnac+1IXLqoJMsDYr3E8El9Qfs/3j8GVhw
-	E+ScXZprRHFiHbM+1yPfSokPpqICpGhuF9nZIOh/eNzRlTZfWXHo9EXA9CJ3cHya11LTKyBAMCm
-	LZZ1irPRyNuPMqzoleH+mp+34bAFgJDnMjZ6tHi60iX0HBKREOZvtDC1+UbQgM8eyuku68r9Wyp
-	x8FjscG5OpKF/zzHETdHeUTd3wA==
-X-Received: by 2002:a05:6214:85c4:20b0:921:1c48:d6b0 with SMTP id 6a1803df08f44-92134b13890mr499989856d6.31.1796142484341;
-        Tue, 01 Dec 2026 08:28:04 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796329sm324019446d6.2.2026.12.01.08.28.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:28:03 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Xu Xin <xu.xin@linux.dev>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v4 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Tue,  1 Dec 2026 19:28:01 +0300
-Message-ID: <20261201162801.42847-1-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201162600.42818-1-ndokutovich@gmail.com>
-References: <20261201162600.42818-1-ndokutovich@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D+GIvjru
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796142490;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lUmHqykV2j/gKIpqzJgLrwgOwMpsi5cEF8oWXfrXrG4=;
+	b=D+GIvjrubnj9F4ATAEAkDIxzZTfsreXMjYqs9ged5hlZcou12/ZG1cR3gIWpsZrG+cB6tg
+	2fDPw818NHCb5hA8qaIGGqC8695dj9eZHm4MOTYcxmyjqLn6yNkzzUF02R1L0q+RwcT3y3
+	M3dLXmF5UJboW4L3IJgHYEEvRRS3a2k=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-433-nkgLwPkxOyGjQHeNymumjg-1; Tue,
+ 1 Dec 2026 16:28:04 +0000
+X-MC-Unique: nkgLwPkxOyGjQHeNymumjg-1
+X-Mimecast-MFC-AGG-ID: nkgLwPkxOyGjQHeNymumjg_1796142482
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E791196DFD8;
+	Tue,  1 Dec 2026 16:28:02 +0000 (UTC)
+Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 45B0030002F8;
+	Tue,  1 Dec 2026 16:28:00 +0000 (UTC)
+Message-ID: <bfc87291-52d0-47ae-8cf8-9a28b636a2ad@redhat.com>
+Date: Tue, 1 Dec 2026 11:27:59 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,44 +71,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
+ a queued writer
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: linux-kernel@vger.kernel.org, "David Hildenbrand (Arm)"
+ <david@kernel.org>, llvm@lists.linux.dev
+References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+Content-Language: en-US
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-through /proc/self/mem, which is a forced write.  With the default
-CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+On 11/26/26 5:14 PM, Lorenzo Stoakes (ARM) wrote:
+> Since commit 1a728dff855a ("locking/rwsem: Enable reader optimistic lock
+> stealing"), a racing read lock can steal an rwsem from under a queued
+> writer whose handoff timeout hasn't expired yet.
+>
+> This is most problematic when an rwsem read lock is released then
+> reacquired in order to relieve lock contention, as instead it will simply
+> have the lock handed right back to it ahead of the intended beneficiary.
+>
+> Naturally, this behaviour rather defeats the object of doing this kind of
+> thing, so this is less than ideal.
+>
+> Fix this by updating the optimistic read lock stealing code in
+> rwsem_down_read_slowpath() to explicitly check whether the first queued
+> lock is a waiting writer and the rwsem was last held by a reader, and to
+> not allow the theft if so.
+>
+> This still permits reader stealing if a writer last held the lock, as
+> failing to do so can starve readers in favour of writers. This maintains
+> fairness.
+Yes, I like this idea of maintaining some fairness.
+>
+> When a steal is disallowed, keep the existing sem->wait_lock held when
+> jumping to the queue code to avoid useless lock acquisition/release.
+>
+> Also update the comment describing optimistic read lock acquisition
+> conditions to include this newly introduced behaviour.
+>
+> Care is taken to ensure correct ordering of lock acquisition, lock waking
+> and marking the lock reader-owned.
+>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+> Testing:
+>
+> All on an AMD threadripper 9980X with 64 cores, one thread per core (SMT off),
+> bare metal testing.
+>
+> Correctness
+> -----------
+> locktorture: RWSEM01-08 all pass, 30 minutes each, 0 read/write failures,
+> no splats.
+> Bare metal: no dmesg splats on any boot.
+>
+> Writer latency (microbenchmark, bare metal, p99)
+> ------------------------------------------------
+> readers          base      patched
+> 2             3813 us        17 us
+> 4             3868 us        29 us
+> 16            5369 us      4008 us  (within expected stddev)
+> 62            4612 us      3835 us  (ditto)
+> 2, one CCD    3865 us        17 us
+> 7, one CCD    3951 us        35 us
+>
+> Writer throughput +35-54% at 2 and 4 readers and in both one-CCD cases.
+> Reader steals in this test: 4.8M -> 8.
+Just to confirm if the reader steals had dropped from 4.8M to just 8. 
+That is really low. What is the test duration?
+>
+> stress-ng (bare metal, 64 instances, 2 boots each, alternating)
+> ---------------------------------------------------------------
+> vma        59.9k -> 67.1k bogo-ops/s   +12.0%
+> msg                                     +9.5%
+> madvise                                 +5.0%
+>
+> vma in guests: 64.2k-66.7k vs 58.8k-61.0k base.
+>
+> will-it-scale (t=8 and t=64)
+> ----------------------------
+> mmap1, mmap2, brk1, open1, page_fault1/2/3, unlink1: within noise.
+>
+> Real workloads
+> --------------
+>                                base     patched
+> kernel build, LLVM (guest)    28.33 s  28.51 s   +0.6%
+> kernel build (bare metal)     26.86 s  27.03 s   +0.6%
+> relink with lld               6.136 s  6.154 s   +0.3%
+> zstd                          0.617 s  0.610 s   -1.1%
+> ripgrep                       0.154 s  0.153 s   flat
+> Go std build                  3.718 s  3.707 s   flat
+>
+> I.e. all within noise levels.
+>
+> v2:
+> * Update to allow reader stealing if a writer last held the lock to avoid a
+>    spinning writer from starving readers.
+> * Simplified the code.
+> * Ran a full suite of tests and benchmarks on bare metal to ensure
+>    correctness and avoid performance regressions.
+>
+> v1:
+> https://lore.kernel.org/r/20261105-rwsem-dont-steal-from-queued-writer-v1-1-275e070f426f@kernel.org
+> ---
+>   kernel/locking/rwsem.c | 44 +++++++++++++++++++++++++++-----------------
+>   1 file changed, 27 insertions(+), 17 deletions(-)
+>
+> diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+> index b9c180ac1eee..c49e518f1b2c 100644
+> --- a/kernel/locking/rwsem.c
+> +++ b/kernel/locking/rwsem.c
+> @@ -59,7 +59,9 @@
+>    * A fast path reader optimistic lock stealing is supported when the rwsem
+>    * is previously owned by a writer and the following conditions are met:
+>    *  - rwsem is not currently writer owned
+> - *  - the handoff isn't set.
+> + *  - the handoff isn't set
+> + *  - a writer isn't at the head of the wait queue while the rwsem was last
+> + *    held by a reader.
+>    */
+>   #define RWSEM_READER_OWNED	(1UL << 0)
+>   #define RWSEM_NONSPINNABLE	(1UL << 1)
+> @@ -1018,47 +1020,55 @@ rwsem_down_read_slowpath(struct rw_semaphore *sem, long count, unsigned int stat
+>   {
+>   	long adjustment = -RWSEM_READER_BIAS;
+>   	long rcnt = (count >> RWSEM_READER_SHIFT);
+> +	bool reader_owned = atomic_long_read(&sem->owner) & RWSEM_READER_OWNED;
+>   	struct rwsem_waiter waiter, *first;
+>   	DEFINE_WAKE_Q(wake_q);
+>   
+> -	/*
+> -	 * To prevent a constant stream of readers from starving a sleeping
+> -	 * writer, don't attempt optimistic lock stealing if the lock is
+> -	 * very likely owned by readers.
+> -	 */
+> -	if ((atomic_long_read(&sem->owner) & RWSEM_READER_OWNED) &&
+> -	    (rcnt > 1) && !(count & RWSEM_WRITER_LOCKED))
+> -		goto queue;
+> -
+>   	/*
+>   	 * Reader optimistic lock stealing.
+>   	 */
+>   	if (!(count & (RWSEM_WRITER_LOCKED | RWSEM_FLAG_HANDOFF))) {
+> -		rwsem_set_reader_owned(sem);
+> -		lockevent_inc(rwsem_rlock_steal);
+> -
+>   		/*
+> -		 * Wake up other readers in the wait queue if it is
+> -		 * the first reader.
+> +		 * To prevent a constant stream of readers from starving a
+> +		 * sleeping writer, don't attempt optimistic lock stealing if
+> +		 * the lock is very likely owned by readers.
+>   		 */
+> +		if (reader_owned && rcnt > 1)
+> +			goto queue;
+> +
+>   		if ((rcnt == 1) && (count & RWSEM_FLAG_WAITERS)) {
+>   			raw_spin_lock_irq(&sem->wait_lock);
+> -			if (sem->first_waiter)
+> +			first = sem->first_waiter;
+> +			/*
+> +			 * If a reader last held this lock, let a queued writer
+> +			 * take precedence to avoid writer starvation.
+> +			 */
+> +			if (reader_owned && first &&
+> +			    first->type == RWSEM_WAITING_FOR_WRITE)
+> +				goto queue_locked;
+> +			rwsem_set_reader_owned(sem);
+> +			/* If first reader, wake other readers in queue. */
+> +			if (first)
+>   				rwsem_mark_wake(sem, RWSEM_WAKE_READ_OWNED,
+>   						&wake_q);
+>   			raw_spin_unlock_irq(&sem->wait_lock);
+>   			wake_up_q(&wake_q);
+> +		} else {
+> +			rwsem_set_reader_owned(sem);
+>   		}
+> +
+> +		lockevent_inc(rwsem_rlock_steal);
+>   		return sem;
+>   	}
+>   
+>   queue:
+> +	raw_spin_lock_irq(&sem->wait_lock);
+> +queue_locked:
+>   	waiter.task = current;
+>   	waiter.type = RWSEM_WAITING_FOR_READ;
+>   	waiter.timeout = jiffies + RWSEM_WAIT_TIMEOUT;
+>   	waiter.handoff_set = false;
+>   
+> -	raw_spin_lock_irq(&sem->wait_lock);
+>   	first = sem->first_waiter;
+>   	if (!first) {
+>   		/*
+>
+> ---
+> base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+> change-id: 20261105-rwsem-dont-steal-from-queued-writer-04b11d9d406b
 
-    not ok 5 ptrace write failed
+Other than a question about the drop in reader stealing count, the patch 
+looks reasonable to me and the benchmark results look good too.
 
-instead of skipping.  Check the permission at the start of the test and
-skip when it is denied.
-
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
-
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 31c06c72203f..7ae51f3d2c32 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -629,6 +629,11 @@ static void test_prot_none(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (!proc_mem_force_write_allowed()) {
-+		ksft_test_result_skip("FOLL_FORCE write got EIO (CONFIG_PROC_MEM_ALWAYS_FORCE)\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		goto unmap;
--- 
-2.43.0
+Reviewed-by: Waiman Long <longman@redhat.com>
 
