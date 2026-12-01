@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116856;
-	b=GrGL/gEVwfUdW1vOXJ5MOjW/alC/c4mYEciIwPgygbr4ECAsp4A8uOfmFhS0ZXhFpBFH
-	 xpcmfDMBREPzNArKm+ybjAFT5dUbulUeFbgFmLmJ73GZw50MIAOyJAJphH7GuoAdiMHVU
-	 MZ3eFbYPg9oIw2k9nXbLMMQ67o06bCcuJFSeSStlQ/MAymQtM54kTqrXiud8lUmhjDTMX
-	 hIZZhRzcwraSd/YkuTRkVzgV83/7Wy5l1PKxIPRgRdgW37172NN20ijAncIYVjW0kRJ2B
-	 G9MYGXdPILvG9i/00U65KvmWxCAQVWTor0B6HFTyLci58uWN3+O6mDibo6Gr76XlVTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116856;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=sfNja75eTdu3PJ4LZRc2ZvHmslYnviHo2++TMUJxWpM=;
-	b=rx+4vkhhr6sZnaPiYpHMvv3+tmUIjET6xbm+qRnUWWAltpDR1rI2TAqofyFDSDM9i8ZD
-	 ET13psAXBbnHng/UoFTjMQj4fO0B0aRRCmY4sA0vWVRs/PCHCNhNPwpd77d5DqPqruEoI
-	 l4MJPlXmyZE/nuHkF5wm80lFPAauhtJLpNm81cOS4BaLN+LsAuXeQahq9MkGjtlNd0xvG
-	 i3CjxxXd9d16lMgpFVd9UYX/S+bEzVkkrXKbazzAMvjpz2+WDeOmj8e+CSej+gY7y+iNy
-	 pY1JoJmt3o6DjljWrAHGmnjIAknM6I5w4/EA9sHTBIHyFVWhLhe+DuSdULf52TNQ3Gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796116934;
+	b=fNKfdDwq8X8XCy8TsAV8fMo02sFV6NRXORYFle9XwgRPJKi/l87gdbyUiynwm6QDjCS9
+	 xbfU8ePYUFlMTg02tnO/0elwQenMa8W5XAHLMPpSf43kXWF/qE0kdmWoLJYld/30WDyZE
+	 pXaG3BvglaPrkNZe/6u0pgCCV+LtN+v3O6AdPB7opWBx4ieCe4LmFO65xcDqcDXunHLUV
+	 BzPHFe8vILBycjAzu8csO9pXypmP/2WgYtgC9CIiB9gc2pKO00jo2ZdWazdqduYtjD0iW
+	 sTWdMo/wdMJDRx3hmCB/hEYkYkHDL8MbI8V1EWmfaMO9sDHybzzwdMg35ACz53W/NNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116934;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=itc8EwgQQp11Gq57Innp7XyEllzgZZTJa163Hi+Nl+jivdYO5/9d4HwbPI+HuMhmGvUk
+	 AEDdEd/Mk2Nvn5QetzuLRXmZiodpPr2wIIUMROePfjS0p3dqJFyFbE3vZL6aI/etR3Df3
+	 72WuTvpXBy3uBiz3bT9CmMYHjsJLKARQUZ3ynhFI9eCVSWp1IlcyU84s6yvSTVBucclgp
+	 vF+/tMe1xx0gLF3/knre4z3OKycZ602ShXSYSknV4A0iGK6ITl5Vt6FsMSrBlxnpwARXH
+	 zZb6/+AEMbOgYxJFsRNGx7kYOVXLiLXDeP584EPCCuC0yoS7Pk362gnm8WuvYnK/AuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2597606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2597606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1881268a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:20:55 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116855; x=1796721655;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sfNja75eTdu3PJ4LZRc2ZvHmslYnviHo2++TMUJxWpM=;
-        b=PYR/Mt5u4tIpWnfUjxdiiVYFybDCiFBV2kVoPlZ9kOO3N8KBd9jnYGq9S+LLkom+7F
-         CVrcq/kpj34fONKGXbmvwuV/0/BlHrNKy3RNlhX52Wv4QOcwow+3/w1PVlqfcfmdzlB4
-         ly9YbSjMXAv1733WJswkJ7W4R9hmOyt8YCbI7l0Jz7tL1EjswMRKCxmocGr95moAXq+c
-         E98LC+dfK0yEFnbmtVlTPW+2kRqd4skLFLQAFyND6/lwUv6/kKbyg7zmftoZM9nfMy/m
-         WBjHVaFpjsaJgrztYd2tWxPKdb/HIG+Mhk1XjVtsnkp3AVrbwg6S0Ccn4bEa9pGcx6aZ
-         St5w==
-X-Forwarded-Encrypted: i=1; AL+hErFGrNcPnl6vyv3e2pt0/ikFNmpr59zLy7Jzo0HTlvaW0Vrz4623XVrwNlDxVy9FHZz0Djvaqa0QwnTSspY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z811nKiZe3/Erbv2xJnSn9Qz0QGfH3N/uUKTp2TExAMBXKk1X87
-	BGTbrIIwOuuzTTHarFzE9jgzLF6vdjwqN4ptefrB8I0kyOA+8IB3YUG2klpXs9hs
-X-Gm-Gg: AZFdTZcymbvv09NIFbzawXS19+/rF5WnX7HssHAsRmW+RVRg3kfl3Nr68jcbiTq53yn
-	LkbjPLW8Pdf4c/g5iDDBbBgcUQBPREarR8gri+Bd+FQlVwK+LUYj3Uj4LtZOym0XOd4cg2yWx/C
-	P1IIWCvz+DqrGQ0bD9jcDsSPan1cIEB+/jb2pEKGrH7sj+39yYxW95sn7trDaDWnrqwx5oSF/+u
-	xpJtGsuyrT0Ci6mSBtZcauLQLAgBzw7dexyvNXsB8Kj34vx5RWh3jMlDg9xH77cAZGcGQyIJ9Jr
-	G78Hy70Y+aDtkbeUI59uml+Ql2qX1Vueyu2Q6Fa00uFIflj1289f50wnYVRhCC+rSmMdYXWV5VD
-	L9zCOp0nbDfLh6W4fPdxpguUpBtCknKTzWx3iHhQy4gfiqfCsF95K6xQ28++qvt0aYTeCYRXhUQ
-	3zBotFXPzBn8H3BrADOYGejTCQOYsdJu4aGlrMb60UfZkgidpFl94DY/NsiUlonOcC97U8kBMjq
-	gdFSRXtmwNKZzqqPaqOSrd4Ly3OXeeS0oeiwdAByDwXJhZJtayQe1wYcWG0j8v8/nCIG7RJ53C+
-	VKVpwYsmNB1I+dcV3HUqD4R1L3yuq+q41TRDmgn6LP+fd9oXhhO6/GNjDnnInphhS9u6lOhIy6Z
-	a8yB4EHP+77hHDiHp5PnbtEaA/rLXAwtYiBJa9mOlJN8=
-X-Received: by 2002:a17:90b:3890:b0:3b3:8094:3221 with SMTP id 98e67ed59e1d1-3b41c981a3cmr35193486a91.59.1796116855038;
-        Tue, 01 Dec 2026 01:20:55 -0800 (PST)
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com. [74.125.82.174])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm60132646a91.2.2026.12.01.01.20.53
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 01:20:54 -0800 (PST)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5716949eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:20:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/KCQJVwJuGAWsJjPF5R/ZAFLWtLEaxDt8Rpb5zE17vwatN08FE+LUr4FAstlMKcnHgw+Fhhyl9uNMxPo=@vger.kernel.org
-X-Received: by 2002:a05:7301:418a:b0:381:3b6:6c3d with SMTP id
- 5a478bee46e88-38571417ca8mr54535492eec.35.1796116853434; Tue, 01 Dec 2026
- 01:20:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF1C606A31A;
+	Tue,  1 Dec 2026 09:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF1C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QW4ppowV
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D7B1E201BD1;
+	Tue, 01 Dec 2026 10:22:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116931;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=QW4ppowVFmTN624oYutKVdm7Qooq46Ykr4+zPFbuPo3/FzTq0gjhMwWyITU03/FpyN3HzI
+	PReJkn4ZzeUYXALjniMU6csGS3mwY1UgSvY1inDp2xxWQevf0CSRA3cBP5DQTC5emG0Q2r
+	HfqM2MMOBvoxMQPAoutvP8l63122F8WZrw2v7a/kxH419HEhV/4/7busLQCMuPWlv+CzEl
+	Y0+BTEuhOrKi3Mcv1krswEOvzm3hKEsc7dmc9Zw0DYpPjsS0JifgHXX39Lhila+v24xDZO
+	fnmZJf7rS/KM4WCtLTC+Dq2Owla46ltDWcvXHfbmwusKLn4KjqnrMHtKshofZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116931;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OF5dxA76xeqp31opcRVjt8i7bzix1icEPLcH8s2/4f0=;
+	b=Dv5iq+FkM5jdfHWLKBFyP9cslesorRa5erm5h68ODoTdOBXnBj31g2hE0HYPiA35FsqM9j
+	Pnpu2vrefwQ8QJgULo1OeYw/ctbRDcuswVXsmDC3WFSQpOp2xtByuDswZM3RkxMYR3dUKK
+	eLREFh6N/BuQdt1bOwt/ZpdAvF4uRqDozhxOAyPiXwqByrbW9pUY1xK+4+UfkOJKK1AqJx
+	VHuBEFCPGaZ/GdoVzLk8xGl+oF/m3Zf10l0qxGx4ws3HyBuKEsMbf3+LK3Km0/KEsK+5cN
+	ZYF1GzqpcDJy6JNjivVbWeN792bjLJfp04HYPpSSBH+VbxoL4kuTMB3DUnU26Q==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796116931; a=rsa-sha256;
+	cv=none;
+	b=g2Ts68AustpCC6KUDv+gWPIwebsiUEzPpK7B/nYT+iLoxIt/zuhcX0qQjZsXrVSbLEI60Q
+	uMI4e/xRkCcxvgW4YF8drqneauI73iRJ6y+C2ULSkBE+W1PU41WyIb+GaU6Ia8YMNjMs7r
+	MV9LK+F4JzVA4JWrzk7DEaykfMNCuY9FUu2TCtBELPhLRINWk79wbNyZVkH6/kj1dDmDll
+	zIstXuf/5p0pozJZ2+UZqh8WmBAxERkI/gLDfKRkKTfjD5mhS6hCIns0crD5y8xB14uvj1
+	uWzXZLzgtGnQkOLOnARXCLpHcX6+xOkIFRB5AaQvvYCJKEEd52ZeZGJZC9FX1g==
+Message-ID: <48a518516b379fccb771fb25fdd3a3d71ff8278d.camel@pengutronix.de>
+Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
+ PHY driver
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Alastair D'Silva <alastair@d-silva.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Lorenzo Pieralisi	 <lpieralisi@kernel.org>,
+ Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
+ Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Lee Jones
+ <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
+ linux-pci@vger.kernel.org, 	linux-phy@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org,
+ mfd@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:22:11 +0100
+In-Reply-To: <20261130052450.177136-3-alastair@d-silva.org>
+References: <20261130052450.177136-1-alastair@d-silva.org>
+	 <20261130052450.177136-3-alastair@d-silva.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,53 +104,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev> <4f29e730-b8e0-447f-8418-fd11907ced81@bootlin.com>
-In-Reply-To: <4f29e730-b8e0-447f-8418-fd11907ced81@bootlin.com>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 1 Dec 2026 04:20:41 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ6xFU0bDbdgFsKcRSujYVRoGQKXoMccRe-hqtxn63NmiA@mail.gmail.com>
-X-Gm-Features: Aa3M54pYHVXqXY0DePgiMduU5CCDJuAgq9E2SRVflXfgN-U9kZrNrFPO7L7CFGQ
-Message-ID: <CAPY4CJ6xFU0bDbdgFsKcRSujYVRoGQKXoMccRe-hqtxn63NmiA@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, intel-wired-lan@lists.osuosl.org, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Maxime,
+On Mo, 2026-11-30 at 16:24 +1100, Alastair D'Silva wrote:
+> Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
+> PHY in PCIe Gen3 mode.
+>=20
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  MAINTAINERS                                 |   8 +
+>  drivers/phy/allwinner/Kconfig               |  13 +
+>  drivers/phy/allwinner/Makefile              |   1 +
+>  drivers/phy/allwinner/phy-sun60i-combophy.c | 372 ++++++++++++++++++++
+>  4 files changed, 394 insertions(+)
+>  create mode 100644 drivers/phy/allwinner/phy-sun60i-combophy.c
+>=20
+[...]
+> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
+g
+> index fb584518b2d0..911d40d1e558 100644
+> --- a/drivers/phy/allwinner/Kconfig
+> +++ b/drivers/phy/allwinner/Kconfig
+> @@ -57,3 +57,16 @@ config PHY_SUN50I_USB3
+>  	  part of Allwinner H6 SoC.
+> =20
+>  	  This driver controls each individual USB 2+3 host PHY combo.
+> +
+> +config PHY_SUN60I_COMBOPHY
+> +	tristate "Allwinner A733 (sun60i) Cadence Combo PHY driver"
+> +	depends on ARCH_SUNXI || COMPILE_TEST
+> +	depends on HAS_IOMEM && OF
+> +	depends on RESET_CONTROLLER
 
-Thanks for the review.
+Please drop, this is not a reset controller driver.
+The consumer API has stubs.
 
-On 12/1/26 09:58, Maxime Chevallier wrote:
-> Nice to see some steps to use phylink in these drivers. I wonder what's
-> the amount of work to port "the rest" of the PHY logoc to phylink too here,
-> likely quite a bit with the NIC handling the PHY in most cases...
-
-Quite a bit, I think. The 8254x parts drive their PHYs through MDIC and
-also have fiber and SerDes modes, and I only have CE4100 boards to test
-on. So I limited this to the CE4100, where a fixed link to a switch
-currently fails to probe. Without a fixed-link or phy-handle the old
-path runs unchanged.
-
-> Not extremely familiar with that driver, but can't we just
-> check if the struct phylink *phylink pointer is set in the
-> e1000_adapter struct instead of maintaining a bool here ?
-
-Yes. I added the bool because e1000_hw.c only gets struct e1000_hw, but
-it can reach the adapter through hw->back, as e1000_get_hw_dev() already
-does. I will drop the bool in v2 and check adapter->phylink everywhere.
-
-> phylink is an internal framework, mentionning it in an error log
-> is only going to bring confusion :)
-
-Good point, I will change it to "phy-mode must be an rgmii mode".
-
-Thanks,
-Joseph
+regards
+Philipp
