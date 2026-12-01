@@ -1,97 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118056;
-	b=ysD1MTnbUIPnHZWuVsZdn147HqDyVonineRYsazem0Rh0eqube7O3y0ULnaBwKpMhW18
-	 OPGwfVUqEtwuvrB1Wby36N6G5srKtKBhqGvKLsfp8U1nWJFTPvQiLLvXtkq5eNCU1zWH0
-	 /KUdIXsQoyWImjoipVzWRc7U/JtQP+TYNwSa8ifT9kGLydWubNlanIz3E9XHCtiCWtD6/
-	 jxpE21kEE5YxFl4V+Ot+avb8l69VWzB/1KtSmUmiyiDLvVawaljYUd3/bccQHRufcnaMC
-	 u0+49vOxH5zSRR+EVygnUSkVNF0pT5vF5FohJGbGNRINxmCquwuf8F+WNZOM71DkgKg==
+	t=1796118086;
+	b=fHEDm7EGHDj7JkXK2GMDBPq1K9yA8Dxe+HZvS61DMZZcwTKV5H5fWQ7dIi9aNdox8TZE
+	 1Ef7Tw1bgSyyYsMuXyBESJyl9dpEoPDG6q33iPo7kDpZmCXKBDnUOVwydTeMO+LGrIyS+
+	 G8AkNFnvSabFKTCeSyf2u9SSc++7fzjzc3hoZGQS0jF9XAWV05z0mlbpME4nx7ZY6LyH8
+	 3ydxg+clADI6WF/WwMXwpHTaTJPeOvkfU/Hx3UgYuqOjM0f4VrF/PoxTsy69nJm/Zszop
+	 v5YMDdIxKeh15qsJGPOhPqF2+8YZ3mFWcC2FEliPZb1e0sGvYeVdyYnNJniwD2y3XVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type;
-	bh=iCsHL+x2goox2Qyr2DlNQRJR8l+O3bSBeq64KWGYd6g=;
-	b=r5X4ji5qdqBfmqoggro0zFTMWxB1CnSow6dQlm0pZ3r2cfjikKbbYPYkGdVlfLxdqihY
-	 bxyqIYyW6gWeik+Iwhc02oMsqExpawbxgEnDkbsdVHbNOeBcnzubDG4L58XzsZ6xswRZl
-	 xKIPugEAP6m9PNivCAzpJmqOym84SUzp7Xieml5YrJUax52VKZO4adRqNC8cw8D0rjAnL
-	 T/FyVnU2KrRQKJsV4Q5HXYoVe9z05npKiynJp/Ny2J8ybOx/eMfDHUwv7jVpl/IPSaHnY
-	 jUrdfEH+YTvbeGiReG0IOSPCbeWu638sllqyKTzV8fD/5w0zAv28gofukZwwsAIEHFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118086;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
+	b=VeEZt4ORTUKVqkeKLpBqYtv9RXzoPjixLNss5Yj+gvZlC/9VsG0n/M2TaerwrP8ExqNC
+	 xAWrPtF3kd+QFkPCWF2i/YqSrxp77xhHW3YXQ+6IkRh8gPDRvFA+iXOQLf4yT9j+iLDvp
+	 pRLOkRcz/OtST8/63hGu0KeKJqYVkRPDnGpB4hbtbnyd/M4EhBTFcig7Hsband3lRgwGO
+	 6elrctl8nPMbGhntCbfRGAtry8z1DWtHkVCgmpPWy/YRBZ7XMN4I27tFZrskkiGu/6Uzl
+	 /xeIwhCK8P/3/7Xrc/5IJVnrowpNlA/1U6rlfTSWRSXRIJI5OBkqlekDGV0gzIsqw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=beagleboard.org;
-	spf=fail smtp.mailfrom=beagleboard.org;
-	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=AFmJetFG;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A45606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:40:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A45606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC71606A31A;
+	Tue,  1 Dec 2026 09:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=AFmJetFG
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cddc250d815so4437328a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:40:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beagleboard.org; s=google; t=1796118055; x=1796722855; darn=vger.kernel.org;
-        h=content-type:mime-version:user-agent:message-id:date:references
-         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iCsHL+x2goox2Qyr2DlNQRJR8l+O3bSBeq64KWGYd6g=;
-        b=AFmJetFGFB9D2fwebOUmi2tgvsXXt4AC1PQjFpZ2Gu5alhRi1gkKesFzcR5MnDw2Js
-         0r1DeKh0FlBe9d2itBTXXFfwNyx8+U7nuVKD8yeUVLcxnc2q9olUXlTqt2TIVVW54rru
-         Z1FUQ7a7WK776sGWzSBNeNx6iq701zkUMFoai3p9nEHjDtSab1g20W+/Brtx4DJLjzV9
-         D87kthJRyWiOWsfL3GyGy0iLRudzo3wwRmGYXT240oKo4dUazy8GlWqiMhLozfKnhjX9
-         BhohKLDcQKSW7Tw0hxPHD89Y8PBwBFMOWn9UoaqG+G8gWisRMYsirlyvJTX0uJxk2DD0
-         a4GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118055; x=1796722855;
-        h=content-type:mime-version:user-agent:message-id:date:references
-         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=iCsHL+x2goox2Qyr2DlNQRJR8l+O3bSBeq64KWGYd6g=;
-        b=hJaDhkDVXXaOi+tqL3H40EHo4FARs/+nUofqhSVfx51S+UQ7GMYeM+GkfTjVRyQAMN
-         8gDYfxJtQSVi8Zws6lBR8q1ueCltX8Mx8c7iUVXBIUTRhVyy32lzK7i0NJ2DGuOZsrFQ
-         6Xu5fvAzH+++9y03P+U5P6yOtLKBNTJSKupcgrLgcNkcWPDR3nSR1Fjc5iW9HFr7f8WH
-         isoPIoDsTXDj7DTJmg+WoXJlK6/tU0T4pHFvpoVegMvChI0k4Q6uvPgKvrYywOS4HYHr
-         nCOgmNpNVTyFsKoSg7Kpaja9ffRPdWeHx3oGsVSynwDiAfGPc1rDOig6OJ6LdMgb1nhu
-         33/g==
-X-Forwarded-Encrypted: i=1; AL+hErEabvJ2gzE6vr7Ehm8F8Gd5JUdr5rFTijjBXRl+tYidSCXuQsmVRRtuvwIqJCkYn9Z7KPXzKXbwwzBXExU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9leVtNWghnaiYBLAhCnuJbaLhPiHO8sdZRri/R5tm2Qf5Hph2J
-	h8sUx/qGmJ6YKC1RImObuSC+I9iJXHBIe20v8LVAlZmqn/fYzxmKy/qsAZ8LZROSZfp6CKrch0B
-	3qxY=
-X-Gm-Gg: AZFdTZfCcP5ZGDvavDL9iiKIiltknfiDJMeOiK+JWr26ERE4TNc2SU438zt3Thnt7uP
-	5waeQMDfeLS//WFxvN6dfw+8C9rrfSKtzPtx5VF49bgyVVR4bpmhGLxueAPEJv1XOg41sfBEBMD
-	HR8E5m8LMmku0ukV20g8mV9jUpmQN1jp0hWRdfzuU6Ao6M1168VLvqL+YnBw9ZwGh1ZtOxpl89z
-	XN6jqRkosdE1cKgCg2QW9zbYrCO4YUTnvBhQwyEBSvC9Q2eD5p6c07ZFcwWyJn1xtbYC5T6ktYf
-	9S1k9PhJ1mfJ15Wte/CjLoh3aMPzeHDAmxa/BcbGJfZNySrAmlvEy7JTMhR+rVtaH2QAIyu1fiL
-	X+Zx3nLgK5hXWcXix9Z9H3elk3VhpCCBWShhv52mj7mDWTFX9l/12LvkjolrY3LkSqb9IZKnN/Y
-	PkR6uRnTe4w1VZ6NXcDMXOpeHquBXBEPhC2Si8ZQ4gK/KPOcynX92xUENobl05n4l73gH7DvAGK
-	QdKJxpSZ2ac/zhsvdWUEVIKib+EUMNvcIi/uxW5RM03GNM/2YZL60AeOVa+YZOY2ZzUeGm9uYd3
-	AZRhf+UnyfLqpkD1KZ9DqK+Ay/5rASo=
-X-Received: by 2002:a05:6a21:8903:b0:3fb:6e73:ce4e with SMTP id adf61e73a8af0-4014d25483cmr34125197637.23.1796118054749;
-        Tue, 01 Dec 2026 01:40:54 -0800 (PST)
-Received: from fedorapc ([2405:201:4019:32fc:3c55:6b24:5147:322b])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d028a54sm18304553a12.18.2026.12.01.01.40.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:40:54 -0800 (PST)
-From: Ayush Singh <ayush@beagleboard.org>
-To: Tomasz Unger <tomasz.unger@yahoo.pl>
-Cc: Ayush Singh <ayushdevel1325@gmail.com>,  Johan Hovold
- <johan@kernel.org>,  Alex Elder <elder@kernel.org>,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Ayush Singh <ayush@beagleboard.org>,
-  greybus-dev@lists.linaro.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] greybus: gb-beagleplay: Select CRC32
-In-Reply-To: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
-References: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331.ref@yahoo.pl>
-	<20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
-Date: Tue, 01 Dec 2026 15:10:50 +0530
-Message-ID: <87se0hgwyl.fsf@beagleboard.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796118076; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
+	b=PG6JiJjyHBwIVUASVTD3daLZsCbNLK9qZiDhP8LO1C5MfuGQJye//bCB6evIjEnN2NnWLxLkkyHjOGQpD2x3KOfQjRxqCa6I4M0rUu4Fpda+QZC90Yoz9cRdefeHBuch+815yCe2kvzEsOkMwp5mYy98/BfhWOf4ejp7yRmEXik=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09639896|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.065667-0.00351377-0.930819;FP=7617729374879889147|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3YeJS_1796118074;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3YeJS_1796118074 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:41:15 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	"Jason Wang" <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Xie Yongji" <xieyongji@bytedance.com>,
+	xiongweimin <xiongweimin@kylinos.cn>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost-vdpa: skip unmapped gap in vhost_vdpa_va_map()
+Date: Tue,  1 Dec 2026 17:41:14 +0800
+Message-ID: <20261201094114.70256-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <20261126072414.97199-1-fangxy@xiaopeng.com> <OS3PR01MB102513620123817B5CC67D58CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com> <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,59 +68,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Tomasz Unger <tomasz.unger@yahoo.pl> writes:
+Hi Jiaming,
 
-> The firmware upload support calls crc32() in cc1352_prepare(), but
-> GREYBUS_BEAGLEPLAY does not select CRC32. When nothing else selects it,
-> the kernel fails to link:
->
->   ld: drivers/greybus/gb-beagleplay.o: in function `cc1352_prepare':
->   gb-beagleplay.c:(.text.unlikely+0x34b): undefined reference to `crc32_le'
->
-> This was reproduced with an x86 allnoconfig with BLOCK disabled and
-> GPIOLIB, SERIAL_DEV_BUS and the driver enabled. In most configurations
-> CRC32 is selected elsewhere (OF_FLATTREE on arm64, EFI_PARTITION with
-> BLOCK), which hides the problem.
->
-> Select CRC32, as the driver already does for CRC_CCITT.
->
-> Fixes: 0cf7befa3ea2 ("greybus: gb-beagleplay: Add firmware upload API")
-> Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
-> ---
-> An AI coding assistant (Claude) helped find the bug and draft the fix.
-> ---
->  drivers/greybus/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/greybus/Kconfig b/drivers/greybus/Kconfig
-> index c3f056d28b01..9c08964dd8be 100644
-> --- a/drivers/greybus/Kconfig
-> +++ b/drivers/greybus/Kconfig
-> @@ -20,6 +20,7 @@ if GREYBUS
->  config GREYBUS_BEAGLEPLAY
->  	tristate "Greybus BeaglePlay driver"
->  	depends on SERIAL_DEV_BUS
-> +	select CRC32
->  	select CRC_CCITT
->  	select FW_LOADER
->  	select FW_UPLOAD
->
-> ---
-> base-commit: 4f618bb81ea5403c0922bda75411c4669b8a4641
-> change-id: 20261130-gb-beagleplay-select-crc32-f668391304f6
->
-> Best regards,
-> --  
-> Tomasz Unger <tomasz.unger@yahoo.pl>
->
+> Weimin already sent the rollback fix in July [1]. I've asked him for a
+> rebased v2, vma_lookup() can go on top of that.
 
-Reviewed-by: Ayush Singh <ayush@beagleboard.org>
+Done, in that order: patch 1 is Weimin's July change rebased onto
+v7.4-rc5 with his authorship and Eugenio's Acked-by kept, patch 2 is
+your line, with Suggested-by on it.  The gap-skipping is gone.
 
-Best Regards,
-Ayush Singh
+> vma_lookup() just makes it easier to hit.
 
--- 
-BeagleBoard.org Foundation
-https://www.beagleboard.org
+Right, and that is what puts patch 1 in front: with patch 2 alone, the
+request that fails on a gap takes every mapping of the address space
+with it.  The four-state numbers are in the notes of patch 1.
+
+> Are you planning a v3? If not I'm happy to pick it up and keep you
+> credited.
+
+Posted just before this reply, as its own thread so that the cover
+carries the defect:
+
+https://lore.kernel.org/all/20261201091722.46805-1-fangxy@xiaopeng.com/
+
+Nothing to pick up, thanks - Weimin has the choice to resend patch 1
+himself, which I offered him in the cover.  Patch 1 deliberately
+carries no Cc stable, for the reason in its notes; patch 2 does.
+
+Thanks again for the pointer and the repro.
+
+Fang Xieyan
+
+[1] https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
