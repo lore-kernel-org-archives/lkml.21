@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140741;
-	b=0tMh48SkKeBhN04duP6FEmzyc4NQqWNg5MPMjio1C9fluS8TjwV7FaF+be7t4V1dQ+ZM
-	 u75X1FEGjhj7zB6KPwsxx1UuyQ2EwkZABZTX4WZ4CqxdwZ9k3SdkPX+mp9zY3Itq0nUbc
-	 18vSdIiSoNEl3m9tvCt6su2jlRAVECFuOOwMDXpVXlrDSwxt5AdB8wDkUoghufeP8gSu7
-	 qP9oh6DM4yHTBznNBazCdeS9/4zrLO1yWFXvTPRYF6Aw/YadXAC5oVjhHl21uBO4xTQ3t
-	 5GBIGPmi87fcBFYKSbVGJvQZLe3kuFAoVgYEZzZcOh2yHIcwvGlKoYTxyLdIZ0d449A==
+	t=1796140753;
+	b=ssiHdpfWhFRscNau+ar2NTbamx6s6g1l549dNBnwwEzYfi5CHt1SGInIUV6eU3EbzqBh
+	 LGUBBeKaeu4KBu+nt0khXPxXktxrluo13QFZOSVutHAdHz0zID4oHjvb7FKm2icVkf5tk
+	 OUD2kmdgkRSxIIaBxznOZihpUS/DkElCH7a3I2wrO87J8/2XxRG9e/vPsfOsTGTedrDjM
+	 1OcXEPsT2DSAjqybeHR7RsVKhkztB13nYqwzQ+Qot5/W/bPP/Jriytf85/1vHS/ZUZm9+
+	 MI+Php5S6QL3KNKP/Hk20qQ67pq2v70b00KdPzQPVu+1ytTvf3+ZrwDNkqs2uHZ3Q4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140753;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1j+j6kFPDgHJUTGxtOeZ7+HXfqUVzZMNlSwXkwWlcwc=;
-	b=fQAjJMpzRo0suWxugcRDMYVzRicTwX9dexk4lcnWQnEQQ2GVRZED5CgjvjG5rL59sZMr
-	 QHGM4c/03kEIw40FaXhWnvVzL3gZ1ek4MIeezbb0OHLKZw8d3uepa66A15Wism8LsUOGD
-	 Yhz7AtsrooE3mbTIEP5sBX+xkVYYg4F8nV/d9G1qeufptb6tfKJSG7jcFnYHPHaUZIUqQ
-	 pakHdcCma3rgw+AOwCuLn5dhHSdF+g5iT26H6aBJoOPKKOBG01sfTqCNtMlLLbIgfHqVi
-	 lbL6IPn6xN9DWfhxs7GrjZRynI/ndyiEr0gc1yQkCMSwLRZNhsFu9OcH4nNbTgJMIgQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+	b=sA89uEG8QvlxtU2usc45zbYd/2IrJyp+s5t7uWhdnau4+JHGfxearJVYe+aLIdf3G8nu
+	 GNnlISn3JGP3cHXWdh031RdiWHfxek9Oh2CWMBPPXL91Y45l+hWk3KkkJSvvqH1tC9oOg
+	 eBocy9yy1tFkJRl60HS9sgRQSwRKhv7MRAYzYKsS8qCwvGkl0ZtspetM1DlHCvL0z5IpD
+	 5PpwiuxHSru+ZR3qbUgN82d4n9Fn+kn44PDzNqVbG+Kln5pc7F9HUdVb2eviNW9tF9SB5
+	 2+GNE1c+n6NpA2y8F0/egn64AvdJZJl6UiaPOXknbpjSmdP7WAIrRjezKTj5bw2cUrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MivAuMMt;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBL8Qwzx;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E41B606A322
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E41B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FD2606A320;
+	Tue,  1 Dec 2026 15:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58FD2606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MivAuMMt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lBL8Qwzx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796140741; x=1827676741;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=1j+j6kFPDgHJUTGxtOeZ7+HXfqUVzZMNlSwXkwWlcwc=;
-  b=MivAuMMtlkMZzHEcjbAU19IsMYiNR1mOWahLMCPQ/s6qZcXH8QA8mts2
-   P/DKHI2EOTfe+JT8b2Cw6KtSJIIHK8YjPHgR7QdZOH500BCnrk3Y5jpXI
-   lI+yOJ2bXuaoVk7ZOZ7blUymROIatGYkmWiP9aGgJfb86U8I1b+VhXD3f
-   cVV0+vlcdPiWM7YmMqOgU8lRhbdPb7dVLVc54wtW5QvELsr+omwJ6sbUN
-   mA+I1HFhPPl5ahNunOREkGu3eGBN2scLHaPDUxk7ZJeagkLV97c8gu1hO
-   TuWY+swcr/bXLhPIWG6QqX+NaPx3MpwvGwPIWoxt+GFR7XGtN9zwXqECj
+  t=1796140754; x=1827676754;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=4hvUbZaanJ7UCPGlTsx9sM3DNuUHcqNt2Fdtq2XknuU=;
+  b=lBL8QwzxUJ9WGu6gbLGNFu0d5OjOxUBKjYlw4/cNLb+m4DBoM+tHIzK9
+   M92Ac5mPFHcG5cIt+vKpYOlDH6eGNf2UhpRoCzBKdJq11jB4PZXkIChDw
+   jsTeS+ZoCcUeWEKp1yDh1x7Rz7cuYqMgrAxLLl6pwAspYppHd+gbXVQPo
+   DTjrRlRnpaZa6wn7Ljm2CgrA4AgeRnD8Do61ysDQtfXM6ZKvUXWSWQKDW
+   7jDiG9k+4WGocnCmWPLwRq9V91V0YaE1yPGHR/uYLpPsr5hLZkXuZNBTC
+   VHxpJfTP7ynZgudbwimiGqxDXRjJh37vQ8Tuk8WDjBiep78QrDcw8+Suq
    Q==;
-X-CSE-ConnectionGUID: 1I6QUtv+SNK/N8R76x/FcA==
-X-CSE-MsgGUID: yqEYqQ0iTm6uxnN3Bb4Ofg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028000"
+X-CSE-ConnectionGUID: uSWMI74vRMybFW+FHsfMYg==
+X-CSE-MsgGUID: fKCCSzg4S2aMC237mwC+yg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4913659"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5028000"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:59:00 -0800
-X-CSE-ConnectionGUID: Qt6j4no8S8igXJ7hsZgX9Q==
-X-CSE-MsgGUID: 6YB/agvITV+xmVNNZqKL5g==
+   d="scan'208";a="4913659"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:59:13 -0800
+X-CSE-ConnectionGUID: 9TzncBYhRKqc36GmC/geRw==
+X-CSE-MsgGUID: SliJmaTDSECCDwiYuJ8nyQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13250838"
+   d="scan'208";a="13092244"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:58:52 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:59:05 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
 	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -81,13 +81,17 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
 	dri-devel@lists.freedesktop.org,
 	amd-gfx@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 00/15] PCI: Resource release fixes and improvements
-Date: Tue,  1 Dec 2026 17:58:24 +0200
-Message-ID: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+	intel-xe@lists.freedesktop.org,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 01/15] PCI: Release all resources before restoring them in BAR resize rollback
+Date: Tue,  1 Dec 2026 17:58:25 +0200
+Message-ID: <20261201155844.2278-2-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,69 +104,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+When BAR resize fails, pci_do_resource_release_and_resize() rolls back
+by releasing, restoring and claiming resource one at a time. A resource
+that has not been released yet can block restoring another resource into
+its original place, which leaves some resources unassigned.
 
-Releasing a PCI resource does not care what resides underneath it. A
-released bridge window takes its children along, including regions
-requested by drivers, which can corrupt the resource tree once the
-window and its resources are assigned elsewhere.
+Release all saved resources first and only then restore and claim them.
 
-This series makes pci_release_resource() refuse resources with children
-and adds pci_release_resource_tree() that releases only PCI resources.
-The check and the release are done under resource_lock, which the
-resource core now exposes. Exposing resource_lock is probably the most
-debatable part; an alternative to this would be to pass check and
-release callbacks to a new resource core function.
+Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-The first 5 patches are related fixes.
-
-The most immediate effect of these changes is for driver initiated BAR
-resize which could fail if there are any extra resources underneath
-the one to be resized. My impression is that this is not the case with
-any of the GPU drivers using BAR resize but it would be good still that
-GPU people take a look and test as needed.
-
-The series is a prerequisite for sizing already assigned bridge windows.
-
-
-The resource fitting and assignment algorithm self-race conditions due
-to insufficient locking are out-of-scope. They are fixed by this series:
-
-https://lore.kernel.org/linux-pci/20261125230925.2441-1-ilpo.jarvinen@linux.intel.com/
-
-... and another (unsubmitted) series on top of that to bring
-pci_assign_resource() and pci_bus_alloc_resource() under the same lock.
-
-
-Ilpo Järvinen (15):
-  PCI: Release all resources before restoring them in BAR resize
-    rollback
-  PCI: Set new BAR Size only after releasing the BARs for BAR resize
-  PCI: Abort BAR resize only if saving the resized BAR fails
-  PCI: Consistently use Header Type to detect bridge headers
-  resource: Check that the resource is in the tree when releasing it
-  resource: Add KUnit test for releasing a resource not in the tree
-  resource: Add release_leaf_resource()
-  resource: Add KUnit test for release_leaf_resource()
-  PCI: Do not release resources with children in pci_release_resource()
-  resource: Rename next_resource() and for_each_resource()
-  resource: Make resource_lock and resource tree traversal available
-  resource: Add release_resource_locked()
-  PCI: Split pci_resource_post_release() out of pci_release_resource()
-  PCI: Add iterators for devices and resources in bus windows
-  PCI: Release only PCI resources when releasing a resource tree
-
- drivers/pci/bus.c       |  33 +++++++++++
- drivers/pci/pci.h       |  23 ++++++++
- drivers/pci/setup-bus.c |  66 ++++++++++++++-------
- drivers/pci/setup-res.c | 124 +++++++++++++++++++++++++++++++++++++---
- include/linux/ioport.h  |  23 ++++++++
- kernel/resource.c       |  75 +++++++++++++++++-------
- kernel/resource_kunit.c |  44 ++++++++++++++
- 7 files changed, 339 insertions(+), 49 deletions(-)
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ed16ef7c26fa..b69041fbbd39 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2449,16 +2449,29 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 	 */
+ 	pci_rebar_set_size(pdev, resno, old);
+ 
++	/*
++	 * Release all resources first, otherwise a resource not yet released
++	 * could block restoring another resource into its original place.
++	 */
+ 	list_for_each_entry(dev_res, &saved, list) {
+ 		struct resource *res = dev_res->res;
+ 		struct pci_dev *dev = dev_res->dev;
+ 
+ 		i = pci_resource_num(dev, res);
+ 
+-		if (resource_assigned(res)) {
+-			release_child_resources(res);
+-			pci_release_resource(dev, i);
+-		}
++		if (!resource_assigned(res))
++			continue;
++
++		release_child_resources(res);
++		pci_release_resource(dev, i);
++	}
++
++	/* Restore parents before their children */
++	list_for_each_entry(dev_res, &saved, list) {
++		struct resource *res = dev_res->res;
++		struct pci_dev *dev = dev_res->dev;
++
++		i = pci_resource_num(dev, res);
+ 
+ 		pci_dev_res_restore(dev_res);
+ 
 -- 
 2.47.3
 
