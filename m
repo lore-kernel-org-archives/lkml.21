@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167629;
-	b=XMojVr41FKlDRTOEkdk4O9EjFW3YA4eYNfC/4HWSRdFc7U6kfW7I4laRmZc+LPchZs+x
-	 5eeq/1dkKpX32oUtogZsHeqf8vJjL3z6ctdpBKrn8dJVki4k6VPzraEUbROiTtG/hS1UN
-	 b1ghxrHyZX9ly/AoqPoQQyaqVdk5IeqrVi2Zvg4bBPy+DLb2bwtzgq5A4d2Nsd/desfTq
-	 XewDZLDs8T1C20Rh3Y/0a3G+u8w6Opfhc3lImOLK7IJCe1CnStZBKwKBtM9KaSOdYVBSM
-	 OWawvfAsfxIlzGVa1+9oXzPZ+odaAmsSjg6aidsmhYBsAYHJLUt3p32Qhon4ddvX5sg==
+	t=1796167631;
+	b=wCEJucWhh/y1kdQEFcrhF+ju/IiJmW96p5SIs1wzVSVqCLd2hxHYT660leHmKHHdz+xo
+	 QMcVd6Va+rc5Gt3mSO0J8ux1qI+F+GjBD+FCwmWlKio3GEAfsL3tzN2cpL1pfz1mewwAF
+	 JQzD+uuNMKhXIrWEAHo7ev8EoCXkUWhwbGG+ereLSh8l2S4w2nKyMOeTd0hXBzWON672L
+	 NPRWXuzgr7KC1ywmJKrgjrxg5AReNQoDklEfu3njCjat4k1dW7awcbK1wNtKsDImq1Hji
+	 8AThoOzMkUzV6C5AePtUFWdbN8lr7xyHtIGu0Tbt8I8OKDvlMI3o8wB/Lt1kmPqXZOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167631;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KJKeB80fNhWYmBmzzCpDRoDqxp4yNEhaM9aP2x1weJU=;
-	b=EmNeF8BB3fNLzkXWUpnYVYw2PSbPfJh3bWUJrmJ1fAB1vdkNSFS/di+JE578pWup+7XI
-	 R3O+HixTRyndPK+/5urIpnFGdPMFWK/suV1d12dAyLIw73EjCjoFMfV0ix3bTxvn7ym1G
-	 OiM2/8Ji3KLG9QLGFuatAbZhu+U1t0iNk7xzRjeDNnEYYDE1i60Nu0OlJnhNzeEM1bvwz
-	 07aMYifPRTVD6bfPxje3CaNWOsFyTJtTMfCSPX65ckER3yXwzm95elr15dmiNkoym4A+5
-	 HsY9ODSWn7+gz8c/S+Rqbw7HqWewgjDob0n+qMVqgdnTwNAEB6TlyEIW8sXzvW9YMLg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ANH7kS1dhFA95ldlOzrgaDR36oMEiDVaNn6QFNe1Uic=;
+	b=RWMYzBuvDIG5btJ+iAP2LgF50crhDn0okvJgEk0J5nkA/GAPPBpXp05jYBndX62SF9Jj
+	 PEhao9FpjGs8FXk/jGhMPXlZrJzxVAVI0J/0lIl9twQu10MsK3Be/uXUc7dk/OzmJp+Mb
+	 8Wqex3C2Bj40jCHOMH+BfC+fBN2rbUzmt4k2jdmPG+vdOLfwg2GGWGX3PCrIXAsmNwUUd
+	 uTbxvG5ckfRkjMfIahFCuZoGUg4D8tUsb+xzDDEcpn4lQk2/VxjEO8M9KNh9jQoT3ga7J
+	 aXxm4SxxgKt1ZYDexf/CqcPlEFdXcmTaXiU/5qk3p//QxKCn9NV+4yThNNOh+6SyBtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wb/pahs1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9Gzizv3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D08606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0753C606A320;
+	Tue,  1 Dec 2026 23:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb/pahs1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A131F00897;
-	Tue,  1 Dec 2026 23:27:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9Gzizv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA0C81F00898;
+	Tue,  1 Dec 2026 23:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167629;
-	bh=KJKeB80fNhWYmBmzzCpDRoDqxp4yNEhaM9aP2x1weJU=;
-	h=From:To:Cc:Subject:Date;
-	b=Wb/pahs1eL7NdS6s7lfI7N62d4EwShNWvsq9DnvRYalEvuYq22KS2OKJy3CuoNcwM
-	 iAWGliVeiveUbwfeGotH1yOYjfFUvW3BVUwfYwFgphFIvEFn63xOE32fX2uzDOc6I5
-	 QKQPEIidoFX++at49iuYckj36QQN/q7nMwasSV/KRtsW+MbcwwmEbKvIZh4vsj2tex
-	 1Cdsrg29PFegnqGL4NkvuAFOGmZVHMEmOy99o0stpguqqUEyDtqFBz7AXfbTfxtrGp
-	 iU7CG6aJNInsPh5q5Q5fD2MT4slTp6adsdIAkTii/gJb8bTo+QLZto8//mKrZw22e0
-	 8ZHkh/JJg6pTQ==
+	s=k20260515; t=1796167630;
+	bh=ANH7kS1dhFA95ldlOzrgaDR36oMEiDVaNn6QFNe1Uic=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Q9Gzizv3JJLJOREXkcHlMgYcViH6NaenLMUtMLwW6b+XeZPjHr7+YMwiiFDY1/H4P
+	 r+l0dk1DkkOE/Oqd2dcKQC6skHiH1o+lsuFBtNOFdhX/WgsrtBqOfE5uDhwzB40m0g
+	 wgc3hldiIIlF8nofLD+iZiAwgWtIMRSulE80ERnfHoPgl9UGeudGzlRgcX6WQMflSz
+	 /7cw999To3oDoSsWr0VfNj1OIn1B59f8N6dnsBjTTGT1u1UNQMmdMbH7+xwuwKrGgr
+	 W5nWB++FNzPdUxxeV0vkFnHi0A7EfIBlJC9gGbh0lHHPZvnHW1HhXv3bjKC7yHhymW
+	 PcwRbyKCgQ7pw==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
+	James Hilliard <james.hilliard1@gmail.com>,
+	stable@vger.kernel.org,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 00/10] nvmem: fixes for v7.4
-Date: Tue,  1 Dec 2026 23:26:47 +0000
-Message-ID: <20261201232657.537736-1-srini@kernel.org>
+Subject: [PATCH 01/10] nvmem: layouts: onie-tlv: check both field header and value bounds
+Date: Tue,  1 Dec 2026 23:26:48 +0000
+Message-ID: <20261201232657.537736-2-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201232657.537736-1-srini@kernel.org>
+References: <20261201232657.537736-1-srini@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,53 +62,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Kandagatla <srini@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-Hi Greg,
+The table CRC does not validate individual field lengths. The field
+iterator can read a two-byte header when only one byte remains. Its
+value length check also counts the header as available space and can
+publish a cell extending beyond the table.
 
-Here are few nvmem fixes for v7.4, Could you please queue these for v7.4.
-The branch is based on char-misc-linus.
+Check the remaining space before reading the header and exclude the
+header from the space available for the value. Stop at the first
+truncated field, keeping any complete cells already registered.
 
-Patches include
-	- core fixes around provider disconnect: drain keepout/cell
-	  post-processing accesses, exclude disconnected providers from
-	  callback admission, release write protection and retain the
-	  provider node until device release.
-	- bounds and input validation fixes in the core, onie-tlv layout
-	  and sprd-efuse provider, plus a DT cell-bits validation fix.
-	- provider fixes for airoha-smc-efuses SMC function ID and
-	  imx-ocotp-scu raw_len assignment.
+Fixes: d3c0d12f6474 ("nvmem: layouts: onie-tlv: Add new layout driver")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+---
+ drivers/nvmem/layouts/onie-tlv.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Thanks,
-Srini
-
-James Hilliard (6):
-  nvmem: layouts: onie-tlv: check both field header and value bounds
-  nvmem: core: validate DT cell bits before allocating the name
-  nvmem: retain the provider node until device release
-  nvmem: drain keepout and cell post-processing accesses
-  nvmem: exclude disconnected providers from callback admission
-  nvmem: release write protection when the provider disconnects
-
-Sanman Pradhan (2):
-  nvmem: core: reject reads and writes beyond the device size
-  nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
-
-Stefan Ghetu (1):
-  nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
-
-Zhengping Zhang (1):
-  nvmem: airoha-smc-efuses: Fix the SMC function ID for eFuse read
-
- drivers/nvmem/airoha-smc-efuses.c |   4 +-
- drivers/nvmem/core.c              | 237 +++++++++++++++++++-----------
- drivers/nvmem/imx-ocotp-scu.c     |   7 +
- drivers/nvmem/layouts/onie-tlv.c  |   9 +-
- drivers/nvmem/sprd-efuse.c        |  17 ++-
- 5 files changed, 179 insertions(+), 95 deletions(-)
-
-
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
+diff --git a/drivers/nvmem/layouts/onie-tlv.c b/drivers/nvmem/layouts/onie-tlv.c
+index 4da3a704388e..1e397565b928 100644
+--- a/drivers/nvmem/layouts/onie-tlv.c
++++ b/drivers/nvmem/layouts/onie-tlv.c
+@@ -110,8 +110,15 @@ static int onie_tlv_add_cells(struct device *dev, struct nvmem_device *nvmem,
+ 		return -ENOENT;
+ 
+ 	while (offset < data_len) {
++		size_t remaining = data_len - offset;
++
++		if (remaining < sizeof(tlv)) {
++			dev_err(dev, "Truncated field header at 0x%x\n", hdr_len + offset);
++			break;
++		}
++
+ 		memcpy(&tlv, data + offset, sizeof(tlv));
+-		if (offset + tlv.len >= data_len) {
++		if (tlv.len > remaining - sizeof(tlv)) {
+ 			dev_err(dev, "Out of bounds field (0x%x bytes at 0x%x)\n",
+ 				tlv.len, hdr_len + offset);
+ 			break;
 -- 
 2.53.0
 
