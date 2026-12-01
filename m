@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167644;
-	b=1Kpr/3caX7Qk40JpI/1YibpOc0miJwgZ2TzFOHM/iNlRTcr3AGbaL7bBUqgIjFLO+Xht
-	 1IBuEqUE27u43cSoo2GHJ37PR+cUl4A5E5Az0jWvXXB1v4a96h3hsLFdGio0/Jq0qt+D6
-	 GVsXrdUexiBMFzRjEb5Lkbqi3fMTAa2S+XPwEEyMhhqL8kwI/tnUbNuzbM1W2NMIoHkMp
-	 B/TEuSpOAXbaV4TH7kmKk0P0+IpIAhS78q3a5g/qTcPOfwMkubE2Jk5ApSuim4vHLE8tV
-	 G/97bY6YCLZ8R9z3eBlkM6pjOfCWX/ClaTP2eeG+T4z4BK+FseBqE7C9YgiOu7wamng==
+	t=1796167648;
+	b=OyPTZz86QLy5s2CLDmd/Q+uzwY2DkjPAX9zZGc022+SjuT5216pbHJGDqdvPHuOn4fnO
+	 XappSBmhlg9u1FJ2Va7d90ICZTLqylUqTUiNdoLmxtAq5guI8iWLEY6omvkPJBIgs+Fym
+	 iY8cvRlDmESkdDealGaZ4qYi5nUcy3X3WNOE3Tn+wY15aqQZ8ykCDv0gl8z3EPKgPF5pN
+	 7Z6RXaWinv+71MW0LxYViV9w0OHuZQW6lOO0oN48XaiBHzVXNU0qINuu5wpTUpBgDOdyN
+	 yfLkqjvbp0vya3+nCt6GP3kScUAFzFtNQM5d74rGPmCF2Fq9+6/iGswMFUKe5C4Cyag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WPmKPfv5Hktq1+p7L6x9E7s7kdis6jys/Cs6tpd1flQ=;
-	b=2VyiSF+YgFr7zsCNFflTYB6buQNUlMHzKeSFdRj9+XN95YahfELw3j5DDTyITeZrBVUo
-	 HVNGISYHK9a8xHM5cCu6leTxf7pVzxgu+mkgXk8YKw2FAkcYolQ7bdkiesbjoMZVu5cUv
-	 BwgyOIos6KAyjTdyIwk3AGcjBw3iPXg5a7pF8v09VllnF45asu+WUSChi6ybiuvvY2Xzt
-	 3sMltwx2Tp1XuZ83VJ/pSHibt8ZAhbyaG32Cv+yEiTOvY9ixb1UfziWFikalBVV+V2BcO
-	 Z4wrnHn+dh06wf5foemLAMgVWnakcr4ll+EU369oKmI41E/9QwSI1nIOBlxxZcDmzzw==
+	bh=tBA0GdaHI+Gx+DMzdn74kCGOx5wVOi5W4mNVYAnbk9I=;
+	b=adgLAmlNFDKhiePJJtdbX/41lHBHZ0oi/c1mUtl8RjkR+HwCdgWLg5n+eK8tvFyE4Rsd
+	 GpXEyr0EJBZIA0Bna01V06hbUaQhweZ05g61Dq5/ei6O8DWC/HsLDEbGMlLYxlbyazrc3
+	 bAwhBD1NFU9BaAE//87PyYFxw6NXLyzpY01ujotr0u+tLkFgzRzlwD1lUPE72UaeKSFJ2
+	 e/HUo4whZYxvbAm+hgNF0X7cwQQm0RspxZZvP6nrAIOsZXqSFrXbO2AssTEC4FUNI8VGG
+	 Fc/Xm/3EpwfEDNHRpI0iBg00/YaWUcmJbOS1qm/xRY3B0gZQVNF5ifI9lzCmXRDPbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l12m4/KV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArqgRdFO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FCB606A322;
-	Tue,  1 Dec 2026 23:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5E2606A320;
+	Tue,  1 Dec 2026 23:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l12m4/KV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27291F00898;
-	Tue,  1 Dec 2026 23:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArqgRdFO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA6B1F0089B;
+	Tue,  1 Dec 2026 23:27:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167644;
-	bh=WPmKPfv5Hktq1+p7L6x9E7s7kdis6jys/Cs6tpd1flQ=;
+	s=k20260515; t=1796167648;
+	bh=tBA0GdaHI+Gx+DMzdn74kCGOx5wVOi5W4mNVYAnbk9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l12m4/KVzSKfAtzm+LG4nbShTIUjrhCQAzS9tSJctD6Khxms6hgUe7FfNGI89CUXV
-	 AVxakHwXwF5LAVvbJ6rYMWhNW1VaKqwVk9IIx1MnMXmj8KV8upyKO1sJmLlR0qUnLV
-	 6tmzEiKIL6UHYbZbVDHZklBuxSD8vR7Mt4FTvWtBEy+CeGqmXHF2iHtd70ghHtgBas
-	 4GM4aAu1nuqQELVRmPC85tjVGk2rV0D2ibe51pX0XP96CoAtazRE6vKU0RYQpEU83z
-	 /7vREhRnBUGXKMtgsl2wZ6IZy7fqkjrOJttZE1j1EX9XdJBKfOp57sp9URCf722T18
-	 WCzg+zLxtOVsQ==
+	b=ArqgRdFOtZt7JBqnl6dM0UJpJlQpnBTDUghuno8ldhX8wtPiikTxfmLAXjX6dj//8
+	 +Yjfeda7qBkc7nL6Bpp7i6CZNu+oRfSaxYoVuzvdLET3+avEI3927TpgQMp5HJfc0a
+	 oR+claRsXbDq4Y0GyzIlowNd65lUfVuJBUHDFv9XAyDeMLWmrJvz+AEGcRFzGz934M
+	 2soOYo63eoCrk6awBICAD4afiCtX5bz3y1CfxYEvtbDLyKmyZgK1/SuCvn0+nn5//o
+	 Sw/szE6xG2DVfxEJdWBBta5X1cQcOqWxYwAUF9+buY2WA18+z7PYhU28GaW1QN0lep
+	 XP/MnsqkRc4Pw==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Sanman Pradhan <psanman@juniper.net>,
 	stable@vger.kernel.org,
-	Daniel Baluta <daniel.baluta@nxp.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 08/10] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
-Date: Tue,  1 Dec 2026 23:26:55 +0000
-Message-ID: <20261201232657.537736-9-srini@kernel.org>
+Subject: [PATCH 10/10] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
+Date: Tue,  1 Dec 2026 23:26:57 +0000
+Message-ID: <20261201232657.537736-11-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201232657.537736-1-srini@kernel.org>
 References: <20261201232657.537736-1-srini@kernel.org>
@@ -63,54 +62,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Sanman Pradhan <psanman@juniper.net>
 
-Avoid getting error messages at startup like the following on i.MX8QXP,
-i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
+sprd_efuse_read() reads a single four-byte block into the stack variable
+"data" and then copies the caller's full "bytes" length from it. The
+provider advertises word_size and stride of 1, so a whole-device sysfs
+read reaches the callback as a single 96-byte request, and
+__nvmem_cell_read() likewise submits cell->raw_len in one call.
 
-nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
+Reading the whole device (96 bytes for ums312_data) therefore copies 92
+bytes past the end of the four-byte stack variable into the caller's
+buffer. The read is reachable from the nvmem sysfs file when
+CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
+bytes. Only the first block is read, so the returned data is also
+incorrect: later blocks are never fetched.
 
-The same was already done for imx-ocotp and imx-ocotp-ele by commit
-48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
-SCU based driver was not covered.
+Read and copy one block at a time, capping each copy to the bytes left
+in the block so it cannot exceed sizeof(data), and account for an
+unaligned starting offset.
 
-This shouldn't cause any functional change as this alignment would
-otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
-
-Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
+Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
 ---
- drivers/nvmem/imx-ocotp-scu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/nvmem/sprd-efuse.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvmem/imx-ocotp-scu.c b/drivers/nvmem/imx-ocotp-scu.c
-index 20312fba22d2..80f78bcf3841 100644
---- a/drivers/nvmem/imx-ocotp-scu.c
-+++ b/drivers/nvmem/imx-ocotp-scu.c
-@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *context, unsigned int offset,
- 	return res.a0;
- }
+diff --git a/drivers/nvmem/sprd-efuse.c b/drivers/nvmem/sprd-efuse.c
+index 5395eb460d34..c4d242326808 100644
+--- a/drivers/nvmem/sprd-efuse.c
++++ b/drivers/nvmem/sprd-efuse.c
+@@ -5,6 +5,7 @@
+ #include <linux/delay.h>
+ #include <linux/hwspinlock.h>
+ #include <linux/io.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/of.h>
+@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context, u32 offset, void *val, size_t bytes)
+ 	bool blk_double = efuse->data->blk_double;
+ 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
+ 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
++	u8 *buf = val;
+ 	u32 data;
+ 	int ret;
  
-+static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
-+					     struct nvmem_cell_info *cell)
-+{
-+	cell->raw_len = round_up(cell->bytes, 4);
-+}
+@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context, u32 offset, void *val, size_t bytes)
+ 	if (ret)
+ 		goto unlock;
+ 
+-	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
+-	if (!ret) {
++	while (bytes) {
++		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
++		size_t count = min(bytes, avail);
 +
- static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.name = "imx-scu-ocotp",
- 	.add_legacy_fixed_of_cells = true,
-@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.owner = THIS_MODULE,
- 	.reg_read = imx_scu_ocotp_read,
- 	.reg_write = imx_scu_ocotp_write,
-+	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
- };
++		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
++		if (ret)
++			break;
++
+ 		data >>= blk_offset;
+-		memcpy(val, &data, bytes);
++		memcpy(buf, &data, count);
++		buf += count;
++		bytes -= count;
++		blk_offset = 0;
+ 	}
  
- static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
+ 	clk_disable_unprepare(efuse->clk);
 -- 
 2.53.0
 
