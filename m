@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138280;
-	b=CskqLziu5JfLczQE154oteNqnS1wPxLR0vHB7KzUjqDLWZLH1jGAaA0fc5KPjAcS7OWD
-	 2FKIKoXZQpMMN6R7eXYJmn2e16x3eHaQOOy9aNofuJKP1S5nV1dMTkxkDS2VXcgnbIwRF
-	 vWzAp7+xxX6fDZGPI6bA+Q3rh+WE3Q2x/vYPy29XQRBEJqdGmlH0xnhSBktVsj2Qgof1g
-	 5ySAykPicF8mvfhfe2ggKU0f/K0wcd0J7uK10NE/icfHZBBdiny9tDUm5D5sQSvYGTi2L
-	 ko8hEMvyzG8wgvwY13GiUH2AfIWM0xsEiFe8dRjffPTi34QeCsUSz+qqP5LrolXmvrw==
+	t=1796138393;
+	b=1GfPZcD20ItqfphYU2pAG1tiqM/MT6sBOfwYbsMt6Wdv/HXRzKFRMY0/EsSArNOdtJIO
+	 soznqF/leNOffWqJy599UMtKR/YLZTeTafcpl4NCbJDh7BQv2NPDgPqL9xNOrTBXx4kVv
+	 dIbwnMUtQlafHIDqe2V4/taL6DgJZ5nfWfw2I5xmeEUp44yiSeaRF8ktCOQIOEw4e1Nak
+	 ml7zVPmSWC+sa3xd4Fdy8Rnj6p+ear8RaxD6TRaLMR4QeX0UZRUT9fICcL8Bz9oEDV5LP
+	 XMqFDjpoFO7ubccV7s+9WFtkRb2ElLvEP/fKIZlTAVqgQ9D6OWOZmPd3+rqpFyivYMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138280;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FJ0LOh2HcictWyujBWo9rwJ1+Nv7jPoVnpotdkGUnsA=;
-	b=otzx88Ch4b0ujfY+3cmKzJDorl1eKDW3437hYoYuDCfNmm4ViR5rGpwbeSrw+hiBU/M1
-	 LdmXMOTzsVAGKpTwj0jC9ngv55+No0EbR681/J4z2tyXYlRdekkTQyf6u/0av45uXkvxA
-	 KoAM22FyeqoTPmtlfSAsyXF+qXCdFNg+IvxbfWFf0GUagBN0R+FUim3ESiSmP6iX6zrAo
-	 tR400KGeJK0Nn59ZvKaTszAY+4ctc/trg6umSuZIWDyk6vpXdXKDx8nUrqM28hg3+QM4m
-	 L9NCMyP4wMTK/PdLp6zxXUrKV4McXm/bRgSjbwxbwzwMF5VxS7KE/cwURxPNjCZJQJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138393;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=F1bvk5d5aHU5UcjEjuMeVq+cIed2GCl6ulVZtbaYHyA=;
+	b=fAloqZek7Mmjf/l4mCC7o2tBWBEqPcAelkS4Fd/yxpANnI4S232nuHW09SmT6ZoY45qZ
+	 osEZ1882eLVTm85tD0pG6lvp7Zc/a1CWCZn9YHuBZWdlkrY7HlvZJ+rUBKrEB7V/6RW54
+	 b8LGx8jCXVMAT4wJdZReZEjrwL89j/9Q2TT3cMESfDuP8WANJ6Yb6W7QD3Ntf2Y2ABxOB
+	 5B1qTt9hu5S0Yrk2nlmrnarrW+GVQmgJQws/IiyeC/wVK7eGw/0lRCEOtEa9nPDNirsN7
+	 jd8bUXYIiUcAHIhyDxSZgB1rFNXKOpcSJ8Y0RSYwkvpLb0jDzCiaY+SEsM0mE8J+VqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nxkP549e;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuwvGSIg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B727606A320;
-	Tue,  1 Dec 2026 15:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B727606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDD4606A320;
+	Tue,  1 Dec 2026 15:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=nxkP549e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796138276; x=1796397476;
-	bh=FJ0LOh2HcictWyujBWo9rwJ1+Nv7jPoVnpotdkGUnsA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=nxkP549e27fhRYGJKNLJLQRKNDCuIUdZryndJjoNq+DtEwPw8Wbv7sFzWvgGNseEP
-	 gB7+/PyPKB9UyX71YfXQ273asxWc7jcoW8rWDwBYfJF8129jAWqi1NhzHXJiRKFIsJ
-	 Yg/E6ffH8Xnz4+Y0Ax5csWIB3aFTfXUM5DjMpKPlcjBG75uMJoTj/pc9ne4new+l2H
-	 Q0K95jHLwojmCtM3QmKqYEKWxjiFSDtcGVCYF9tjPhDErVT1mq+zvRwPMqg+ymTBuH
-	 P68XINTLssBYtnRusOoi7dngY2/2ItebfDveIQXetlUR4pN1vOVYd8yTI9Q7hKYnnM
-	 DQBPAvSaPnwPA==
-Date: Tue, 01 Dec 2026 15:17:53 +0000
-To: Ping-Ke Shih <pkshih@realtek.com>
-From: Ahmet Zeren <niko3x@proton.me>
-Cc: "martin@rfdeck.de" <martin@rfdeck.de>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH RFT rtw-next v3 0/2] wifi: rtw88: honour rate, retries and bandwidth of injected frames
-Message-ID: <LCJPoCMi1vGtMe6RVZ2q8Yx0LPEeI61iOYGX7ri_t0lvzkjnYcfv6z3vdoTFes8Iio306JO6q-GLGw9SfmjphjDt1Fxfu7TXjyzyxzIdh7Y=@proton.me>
-In-Reply-To: <524b527f0ee4499a8819e0f63849eebe@realtek.com>
-References: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de> <qXLyqIih9VvrA-qaOl6f4MzV3V83wUjp-0OU3CmFAnCCSlS_xkyQdMikPjVKzTWF6xryglhmlvI3Sw9ifP6XECOMaK8LcQydwyin-OdiRT4=@proton.me> <524b527f0ee4499a8819e0f63849eebe@realtek.com>
-Feedback-ID: 201311995:user:proton
-X-Pm-Message-ID: 33f44a2854650ac41e38952c1ab6487629bd961a
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuwvGSIg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD611F000C1;
+	Tue,  1 Dec 2026 15:19:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138392;
+	bh=F1bvk5d5aHU5UcjEjuMeVq+cIed2GCl6ulVZtbaYHyA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EuwvGSIgaqwgP67OqRYtreq1PBKiZXWVl44GbNnFlerD8xH6TlXCTXp5Ru+8QknOi
+	 a7qpPy47Vph7Er1tXmX05z2CLAcrpbFQNIANxtrNJSmPkrx3Si50HFDSuwRZdRnb/h
+	 cnkAt6YTuGqVC/+oA7Wn4DWLdOU5IbK2yYYMIX9k32D6v13yWOrtMmeibNndRg2aWr
+	 en7GA2AmO9/IW9fwyYgKpheR1WOsvC+3cd4jfJsk5f8nUWJmTWsq5XioDA2cmZ4uSi
+	 2euam1q3pwVssbkzQ4EcYfEfZgJ3Ld1E947z0EsvGc1TP/hq6W5pim+idvi6/oEn29
+	 J1TezNbb/dbkA==
+Date: Tue, 1 Dec 2026 16:19:49 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
+	Jagan Teki <jagan@amarulasolutions.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Douglas Anderson <dianders@chromium.org>, 
+	Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Javier Martinez Canillas <javierm@redhat.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Hui Pu <Hui.Pu@gehealthcare.com>, 
+	Ian Ray <ian.ray@gehealthcare.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
+Message-ID: <aw7kBGM8u2XJX_qg@houat>
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,29 +70,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="6hr3j24bno7jixcw"
+Content-Disposition: inline
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
+
+
+--6hr3j24bno7jixcw
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
+MIME-Version: 1.0
 
+On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
+> To support bridge hotplug we need to stop the components of a card that a=
+re
+> affected by the removal of a bridge: the connector, the encoder and
+> possibly the CRTC (unless it is still in use after the removal due to
+> cloning).
+>=20
+> drm_atomic_helper_shutdown() does it, but it disables the entire card,
+> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
+> drm_kms_helper module, which makes it unaccessible from the core code whe=
+re
+> we need this.
+>=20
+> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need.
+>=20
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>=20
+> ---
+>=20
+> New patch in v3
+> ---
+>  drivers/gpu/drm/drm_atomic.c | 145 +++++++++++++++++++++++++++++++++++++=
+++++++
+>  include/drm/drm_atomic.h     |   1 +
+>  2 files changed, 146 insertions(+)
+>=20
+> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+> index 096f85419b36..536813562f6f 100644
+> --- a/drivers/gpu/drm/drm_atomic.c
+> +++ b/drivers/gpu/drm/drm_atomic.c
+> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mod=
+e_set *set,
+>  }
+>  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
+> =20
+> +static int drm_atomic_disable_encoder(struct drm_device *drm,
+> +				      struct drm_encoder *encoder,
+> +				      struct drm_modeset_acquire_ctx *ctx)
+> +{
+> +	struct drm_connector_list_iter conn_iter;
+> +	struct drm_connector *connector;
+> +	struct drm_crtc *crtc =3D NULL;
+> +	struct drm_atomic_commit *commit;
+> +	struct drm_crtc_state *crtc_state;
+> +	bool crtc_still_used =3D false;
+> +	int ret;
+> +
+> +	drm_connector_list_iter_begin(drm, &conn_iter);
+> +	drm_for_each_connector_iter(connector, &conn_iter) {
+> +		if (!connector->state ||
+> +		    connector->state->best_encoder !=3D encoder ||
+> +		    !connector->state->crtc)
+> +			continue;
+> +
+> +		crtc =3D connector->state->crtc;
+> +		break;
+> +	}
+> +	drm_connector_list_iter_end(&conn_iter);
 
-Hi Ping-Ke,
+You should use drm_atomic_get_connector_for_encoder.
 
-> I have not heard about that. How about setting retry limit to 1, not 0?
+> +	if (!crtc)
+> +		return 0;
+> +
+> +	commit =3D drm_atomic_commit_alloc(drm);
+> +	if (!commit)
+> +		return -ENOMEM;
+> +
+> +	commit->acquire_ctx =3D ctx;
+> +
+> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
+> +	if (IS_ERR(crtc_state)) {
+> +		ret =3D PTR_ERR(crtc_state);
+> +		goto free;
+> +	}
+> +
+> +	drm_connector_list_iter_begin(drm, &conn_iter);
+> +	drm_for_each_connector_iter(connector, &conn_iter) {
+> +		struct drm_connector_state *conn_state;
+> +
+> +		if (!connector->state || connector->state->crtc !=3D crtc)
+> +			continue;
+> +
+> +		if (connector->state->best_encoder !=3D encoder) {
+> +			crtc_still_used =3D true;
+> +			continue;
+> +		}
 
-A frame without a radiotap retry count, or with NO_ACK, should be sent
-once, so with a limit of 1 an unacked frame would go out twice. But as
-a test it would show whether only a limit of 0 is affected. Martin, if
-you have time, could you inject VHT MCS8 at 80 MHz with --retries 1 and
-see whether the first attempts arrive?
+To access connector->state, you need to hold
+drm_mode_config.connection_mutex, how is it enforced here?
 
-> Have you seen VHT MCS8 in station mode with RA?
+> +
+> +		conn_state =3D drm_atomic_get_connector_state(commit, connector);
+> +		if (IS_ERR(conn_state)) {
+> +			ret =3D PTR_ERR(conn_state);
+> +			drm_connector_list_iter_end(&conn_iter);
+> +			goto free;
+> +		}
+> +	}
+> +	drm_connector_list_iter_end(&conn_iter);
+> +
+> +	if (crtc_still_used) {
+> +		struct drm_connector_state *conn_state;
+> +		int i;
+> +
+> +		/* Some connector still uses @crtc, keep it and its planes enabled */
+> +		for_each_new_connector_in_state(commit, connector, conn_state, i) {
+> +			ret =3D drm_atomic_set_crtc_for_connector(conn_state, NULL);
+> +			if (ret < 0)
+> +				goto free;
+> +		}
+> +	} else {
+> +		struct drm_connector_state *conn_state;
+> +		struct drm_plane_state *plane_state;
+> +		struct drm_plane *plane;
+> +		int i;
+> +
+> +		crtc_state->active =3D false;
 
-Martin saw it once: with RA his RTL8812AU mostly stays at VHT MCS3-7
-NSS1, and in one run it reached MCS8 NSS1 and a few MCS9 NSS1 frames:
-https://lore.kernel.org/r/20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail=
-.your-server.de/
+Same story here.
 
-Ahmet
+Maxime
 
+--6hr3j24bno7jixcw
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
 
-Sent with Proton Mail secure email.
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaw7ljgAKCRAnX84Zoj2+
+dpOUAYDtx+UADiKLRhhAhBDuivmhs9XWUm+nFaBineu5F5LyF41fL56K9kYu7/qU
+FPsez1gBgJHPDxnDMw9Jm8P9sMd2+HirLsBwwTEy/i5LeJbkY4/5ECm39u3JJSg/
+VKqyWhYPWQ==
+=S3TG
+-----END PGP SIGNATURE-----
+
+--6hr3j24bno7jixcw--
