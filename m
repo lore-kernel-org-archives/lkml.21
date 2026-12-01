@@ -1,103 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114401;
-	b=4uGXz8bgy5m3XA4CsYWOsbERuB8DUKtHxb2PVSloSmUuahUwIRXS+s95bxUihTQ2SDcK
-	 YCDU0tyTibmDjQO3kMF0wFphefH3ei2n/+R7AkhyDNLkoxH1fG5JKTlWsjzYK4Otnei2z
-	 3f4WaOlHR+stQSOUK2tREYcCcRs22vtAz+QJIr4wct3Ka/TjCTNmztW8lzCm3t+MjCiE1
-	 Mju53BwjCaltwljlasqNxXiYGc9+sNn5UV+28YG96damBAxsrQOlZpjGnvDke5evCxEPV
-	 pl1brkdJUfTkEpMz8YOqoNCu8oiM5Vay9uPiZor+sl/JhFJZfQwEEwV/H1kANshyfLQ==
+	t=1796114457;
+	b=1FndzXcytgp3Z7v39jkDxhVVuqxtK6pr7oyqbYMALKJo9T+HucAVhq2MgcWM5MxFO8va
+	 WhmKCo0DHoM36X3KTLOBSz8eOgjFo3GOilSEp292jeD9wSKCyo9m+w9mKZCX3BG9fveE2
+	 gUeaKXIxBUuQzLeIPD8BuHHCaC1HgDGvHoHY7/3F7odonzk+iS4pDC47i20VyU0/uv4rZ
+	 u3LI62G0snTqqD530f+dT7jOTpji+Jrz1bLCf0FlPFyUN2hh/1704f3o72Ezi1AMYkANi
+	 j6e7o3Kp4dCgLZBTNv3DBe8bhpee8jaJ6xIWbc9kaA7jAM3ZHWSSrsRygvdRettp8Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-	b=Dye49R4ABHRNjCBS8+hlrCye90BYCq3cWEDP6Ix1yro/GTPiGy1FkOZHh1B7X9KjYa40
-	 qc0aSV5vQNE0NwbIXSv3EVcbKKmz+vdvvlEJd/zlw1NljKIbtHdZ03vqmyoenaR42og9M
-	 kLi5VzHbYijDvw0s/YXG7v+nIHThsvjyJfShlUrGbhUCrWnV8vdkftg0FxQLtAd8HJYNo
-	 R2RTIZ6CKhowlskaEGK2Lwzu1nwzCJLB497UqvYX0ba3oYaVsL84rPWNJLtYL5VUuzqAw
-	 ZHc76lfnD/RF5qbxydUAVdYVhncscCMSlaDRsZC5l2iwwUuucWrSE0areicOyKdhUDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114457;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=mMzN6eXDV7RTu7eDG31o8yebrDIOB2NeFYKq8d4s10c=;
+	b=PxNkwLDxXpnmXPoYbCQPRdbp5wPdNz8i+UtU8YNEt5tyz+V83wBL/ExtqOw1Bb4hGJ7g
+	 Q9HYPXzwdSIlkzLCtvi975JYVPAHt8frJFSuk2f3vS/doG/O/ZzvY71wFfMB07doUTIEY
+	 o3+VbentyBb2UPjHE5quoLOGsHcWSi7JNq6pCL9hbJXMV/yoNoz9yPGQmP0hq0OtuWPf0
+	 yPOp7UhYdzeUOaRi5QVG5VIAgOvMpvxdGfTAhCygG1Ywwo+IZUTOiiLdvjfqG9CS7eRRY
+	 lhJqUqef403ImlRJklStLpgJlUa9ICfEZ8hd628Tu4mFa0YqNw3tfv1l8wDQLzycTHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aheymans.xyz;
-	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ByWLIj7Y;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4VUuQYNP;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B3860A6F54
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B3860A6F54
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF89606A31A;
+	Tue,  1 Dec 2026 08:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF89606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ByWLIj7Y
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso60548485e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:40:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796114400; x=1796719200; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-        b=ByWLIj7Y8pMlvGX05cIqbtdnzT5l+Y1qNB378ioSm9Md06nj9qjdyVNCHd0OKtjcpl
-         uV7lrvHA3MovYkN3cs6/FBEXX32PZLv4qLT0H9KzTaSrLtMykNKHCnlh8f7Ugd0mvX3m
-         9Odc62v0lDXdorq97hLKVPAd/JYqbfXcqJY/JbvjXMh5k0rwcFO+OGRQ+j+lIJQ7Bilz
-         z1j+U9dwwKTsqjl9zafUis/HkpEL4YPAZvkBKuU8U6gIUKWpRiQvV1seVs9ZaVDzP0XJ
-         wn9kxN91/9iku40FF5sEn+m98h6B8b/Owyr7HSPAVAhXmLnMPOXaCJ4TBIga8bHm+gUC
-         bzQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114400; x=1796719200;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q7g0KHNL5drVX1lZb8pGjmAF0NrBsrB1gG2lDqfKoWg=;
-        b=hBeZJFbJShYopyqc/cF/3FLCnwcVqcXVugkfiUpL43oklSgsFzlbPcdNlYN6SbA6zq
-         8hnUcnA4H9DW/ic7zAB46tIDrXuQxvgzoy+lnxqOn1a0r5vElddqxuPZ3Z7x/hqv9hl2
-         jRgMW/4O7egYkXdhB4T0XHuwgI79dVUOcc9gYO+hXeMmuOsLgmQj7o1i8OEUf0IFyy8/
-         DSgoI1Ya64bSFFY4XeY6aL0S63L/YvHwr4viKyrGceQcL1/JZGhDUZmXaUrKbd0CqCUg
-         W5n6P7zTim+vcHtvfIKHwcHSXI+UEp+nGB3uMeA5uA6mpSaqw9MjHhI3WiaRXnv7H0/N
-         +mdA==
-X-Forwarded-Encrypted: i=1; AL+hErH+NsE/yt6v0yoXc3B1c2ixwkch9tJP0ShIxwiW5bJt1Srl/bAz1UNHUPML7b+bJa41+/O1bKOvf/ABBG0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9XjZZr9ZI2mGxXuA6CGcQ6QgPZScpicbN5ApNOELlFLYEveuv
-	/zHp6mO9dqFy1u5R7zPAI6C0gfHGF0Z2DSRBGmPaPgWJWcrU+/ZUoGsp1ubuKxuva3A=
-X-Gm-Gg: AZFdTZeE5rEAl5hAj8XSbePSJbWU8uzkcx6oaFiC86o4m4wQ1r7BR2rnBwVczghok5R
-	yxG3tGpLiAVwpOIE9RxPr7aj0RdapwPgWYEajG3Bwi44zE5yfU9IyLF/7hYp6mtr+R3NqxLu5Dr
-	wMNI0XQDy8Co9yuvhSmHdq0Lt+TnzOVLjm6q8Ywydi+Dra8JdubtXtHryNKN4CgU5aH8+3e75M+
-	lnXlFTTY4OSVqNlcFMplaPENwH2PUs1JK/qblluwAyFLVrpCISqLqxBT502QFxy6svBsAZXuAry
-	rh9jXo8zn0EJD2hRlfazxnPPj6whYstzGhueS7IeuwpaUIxZYEeLU9hhzNWhGypdfOPes/BgivS
-	pBDhh6hcg79TRt2DqdIFL24+N0HexUBu5Uv+Obvkq+ax2+aU4c7jmq70yLouViCUJVcvfl+eNoo
-	xDXqKuf5u2BejLswLT0qvnr8nm62MAuFVfH1czlyMLasPbi1wAj7R6J8nLUbQ/FRyqIfhMI798z
-	QvGm3Yg4mI9RpvhoX867Q4JOAXuNcfKPsEMNVIGuAp9qgHj3UNhv2fl6Pi6qVLPEaeT44xSDRM5
-	6AcEou0vw1MrXjz75N5du8pbNSnqbom4KgOYr0fnWi+ASGlmNw5zajM/gOhsMvnZgMbnharFEyE
-	BCmEzrD/Xsttg9MxG/uoOG2GrhMD8hVW89GQ4wZQ7SaJZ2IXwunh7jFIeE+QOh8/0DEli5ObdxG
-	U2ePsRq+XrTTr4WYGy5nXcpqrNXQC9QQu7z56oMh4BPNZaGSip/VyfVKkahWt6iBbweQ==
-X-Received: by 2002:a05:600c:3ba3:b0:4bb:7571:5743 with SMTP id 5b1f17b1804b1-4bb88813444mr829296685e9.27.1796114399433;
-        Tue, 01 Dec 2026 00:39:59 -0800 (PST)
-Received: from localhost (2a02-1810-b422-d400-ad38-4172-429b-dcc3.ip6.access.telenet.be. [2a02:1810:b422:d400:ad38:4172:429b:dcc3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm236328035e9.2.2026.12.01.00.39.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:39:59 -0800 (PST)
-From: Arthur Heymans <arthur@aheymans.xyz>
-To: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>,
-	linux-kernel@vger.kernel.org,
-	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v2 12/12] MAINTAINERS: add myself for the cw1200 driver
-Date: Tue,  1 Dec 2026 09:39:48 +0100
-Message-ID: <20261201083948.2283803-13-arthur@aheymans.xyz>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201083948.2283803-1-arthur@aheymans.xyz>
-References: <20261201083948.2283803-1-arthur@aheymans.xyz>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4VUuQYNP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=mMzN6eXDV7RTu7eDG31o8yebrDIOB2NeFYKq8d4s10c=; b=4VUuQYNPD+stR3xZ2AJjyTpZri
+	+HvwcoHSzqdCUjJUM5r/rtip75Ja6LsZ+boaoG7vmI9Pt39OFJoVz1BoeXSQMbfabuieEgk1dmND0
+	S/ZrXf6pzVYb0JIgOF/K7IjfAvR3R3mSvXTHrpdB0n+HhMSzrehqFNKz2JvWreqHB9z+tB2Til44L
+	qKB9GaeCPkWYPLmGax7QP2ZTu5Y3e9+zFMdJLdCj5s7Bisf0hYRxg3s4MLIqj8z6Acu6c8FnAHzC6
+	NwwslVv3PgLPjSfJ7SSXZ/8ogufz+38gvyRJHuPBk/Z8f+aJ7+skYM14oJiwHF+DXVqjOrSUQIKMc
+	/HQ86RFg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJPv-0000000743l-19WN;
+	Tue, 01 Dec 2026 08:40:51 +0000
+Date: Tue, 1 Dec 2026 00:40:51 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Peng Huang <penghuang@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Waiman Long <longman@redhat.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	John Stultz <jstultz@google.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+	linux-btrfs@vger.kernel.org
+Subject: Re: [RFC PATCH v2 2/6] btrfs: untrack i_rwsem before io_uring
+ encoded read completion
+Message-ID: <aw6IE7NugiMw2-ws@infradead.org>
+References: <20261201062738.1047159-1-penghuang@google.com>
+ <20261201062738.1047159-3-penghuang@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,31 +78,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201062738.1047159-3-penghuang@google.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-The driver has been orphaned. I am adding XR819 support to it and can
-look after fixes, so take it over as Odd Fixes.
+I only see patch 2 on the btrfs list, so something got really messed up
+in your patch sending.
 
-Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On Mon, Nov 30, 2026 at 10:27:29PM -0800, Peng Huang wrote:
+> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+> index 6ba883db107b..073450a6df95 100644
+> --- a/fs/btrfs/ioctl.c
+> +++ b/fs/btrfs/ioctl.c
+> @@ -4725,6 +4725,13 @@ static int btrfs_uring_read_extent(struct kiocb *iocb, struct iov_iter *iter,
+>  	priv->lockend = lockend;
+>  	priv->err = 0;
+>  
+> +	/*
+> +	 * Once the reads are queued, btrfs_uring_read_finished() may
+> +	 * unlock i_rwsem from another task, so stop tracking it as held
+> +	 * by this one.  On error the caller's unlock finds no record.
+> +	 */
+> +	rwsem_boost_untrack(&inode->vfs_inode.i_rwsem);
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6e7b5f6beba4..3ee6e717bfc2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -7209,8 +7209,9 @@ S:	Maintained
- F:	Documentation/process/cve.rst
- 
- CW1200 WLAN driver
--S:	Orphan
-+M:	Arthur Heymans <arthur@aheymans.xyz>
- L:	linux-wireless@vger.kernel.org
-+S:	Odd Fixes
- F:	Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
- F:	drivers/net/wireless/st/
- F:	include/linux/platform_data/net-cw1200.h
--- 
-2.56.0
+I don't think this is a good interface (and it looks like you're adding
+it given no existing in-tree matches).
+
+Currently there's a gazillion different things that need to be done
+for handing off locks and releasing them in other threads including
+lockdep fake release/acquire annotations, hacks to make it shut off when
+returning to userspace, etc.  Which is sad, as in I/O and file system
+land the idea of taking a lock and handing it to a different completion
+path makes perfect sense.
+
+But we need a better interface for that, something like a disown just
+before returning to userspace or the caller, and a "take ownership"
+called as early as possible from the completion callback.  Let's build
+such a proper highlevel interface and make it all the right things
+instead of encoding implementation details all over the tree.
 
