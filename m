@@ -1,90 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124387;
-	b=B4lomypXRtSdUXrZjek8i9j2PwsDX4QovoE5SLxDKQ1CYtkrfpf5b6OA1/t1NFMMnGOB
-	 3ygZvuSQPWOYECk/Y77wdHKT3R1Jdx+Z/RxcRR6lIy359dk9eDkE4daHbt/x2t47R0GF0
-	 35XZ2kELiRXUtMgvXbUxizpRi04QtzEKjNOGwukEEj2dFszqtImxSDf97PaYem7JJPwVJ
-	 fTcjZVqfoyjuAFzusAh5HLB+OpzSEV4C7RhTj3o1j+nPsX/UniwlE6veEtUysUIjNioxw
-	 lKbVhrCDNULPxLCJR4pUgG5TUBMG5K8PX674ZFIJTppZXibWobDVOYvXRwsE2q/pf+A==
+	t=1796124389;
+	b=w/QhNnKl2sy+lZcj6frGaaZqaeW2jjdYQq52/6iqjiCpINM8O6NOdochmeVzu43Wul10
+	 2LXN/sJKrJMD1OT5LNT8AUpFAeFxkMAUYy2u5yqZxxgixH/bqDt499PBwM4F4yBIVrtz7
+	 xcSS25+UuGUig8gJ3TWXpSFEGai6IUGrR9qwHUFehY5dLNNNZ7nPy7Wu/eTma2SsAcGc+
+	 lZzSAOFSyd9K3Ca6+UB7OlgIbjen9JM0x7ZiufjpO0m1mZyX08b7VySIodUaQ1xIn297A
+	 27WGOxXUWUZnGg3Hm2x7nCdfbyRS63ZveFthrnt50yoUnzXTqGRUJ2xNQkSj83c+ROg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124387;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IlHBrVt1zUgzuM0Bo8mFTFKK9APAl9HXJTpggaaK3mg=;
-	b=YVPS/cIb/lafDkESOpwaqG1ml5wYvcgCGgCbiraGd4SRqX9tq3+Zw5VAhRjUA50JKC+6
-	 dsEgch/kpr7jqt5fmfNLneh9i2ICU5dZIxzudia5c9XfA819iAo3zHnZ8kMXUnBOs55nG
-	 pM78Sko/E3ju0OD6DvaGfEIB2i8AmnLk6e2nrZ1YcEv0YBVQwjz2gU6Vp/e4DJ+kOsrvJ
-	 iSGXRpFp5nKRfnECW3NPfcBKbWdzLqKTEHN43DRGRG10oC/vXTbLN//4GlRE3Na1Mt70y
-	 VDwSMrcvrTQEn9sw+sAsVH7JtXbkKCNRWOJNOsZySBamFLsrZQJDzUwqbtsSs0v0FHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+	b=bE+0WodS2FQDwNyHsk548IJP2DWlMoH4vbgKILVvhQllhlgsEFMEYXHLb++mqUnY+GnY
+	 1sXzupUkGJmkpETkTdIXnLCe8u+xJ4imrnxjCb1ajSH/Avs91PHP59Kdcsyb89SGRhMRD
+	 QTifezJd7Z8IWpMOSYigaeqUw5GHKHLwmEvXcM+DZ8WMU7C4yzTXQ/hMJ/sKQZUdFP/OE
+	 FcVRxHT4a7lOk2qiIb0aQ+XPZ8lL+Vd4Hb6QKhDkfaOxEX5B3nMNiuvcHa0XprX6NL6G5
+	 5EujnbTWeJA2e70Qc+25h6biKZnn3/I9EqZuXBwoHhCvQj21L8Yg6inP4A0drHaLN6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TJpgQA7C;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEWMP7nx;
+	arc=none smtp.remote-ip=74.125.229.137
+Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EF9606A330;
-	Tue,  1 Dec 2026 11:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97EF9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83018606A685
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83018606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TJpgQA7C
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYsCY1729062;
-	Tue, 1 Dec 2026 11:26:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=IlHBrVt1zUgzuM0Bo8mFTFKK9APAl9
-	HXJTpggaaK3mg=; b=TJpgQA7CdCNSc8A9qGbV6EB46SyOi/dpkT2cyDbO1bz0FD
-	BhRp9I5OwrpjBh9lR3FPV41i/p5DAUjKJTKr04uNPg/o13eMIS4ox416+4NgrSuC
-	/SpVEh1kbbXWlvMsIi2GfX7XTrR08AY/V/TQTHhHnIuH3vdsZ0Qq44pZ7y/U1RkZ
-	NowZGS0nME9wbk+kuF4T2oA/PQx4t094KUcZsmU+fg4tHuXADpq9YOX6yeXHhO77
-	bm/y3dt6MY9wiwsf7dBLPH3dF+3KnGG2n2ojaLDstsYFlDVozcMpX0H8SNZwuXnr
-	cj4AVdyADIJwQPfqsvKQFfFxUrFLrWljbj5B5xmw==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3vefs-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:26:24 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYSaD2844790;
-	Tue, 1 Dec 2026 11:26:23 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5frerx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:26:23 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1BQHGP51446236
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 11:26:18 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DB97A20040;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7B67D2004B;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.87.159.116])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  1 Dec 2026 11:26:17 +0000 (GMT)
-Date: Tue, 1 Dec 2026 12:26:15 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        linux-s390@vger.kernel.org, linux-debuggers@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH v2] s390: add CFI directives for call_on_stack
-Message-ID: <98eaacb6-a089-45be-aa4a-de38cd4fb458-agordeev@linux.ibm.com>
-References: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEWMP7nx
+Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so1668214c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:26:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124388; x=1796729188; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=lEWMP7nxfqMqdfRUPTNquDs8qk8Ah8M53p4opL1jqjykQb20zwtKDrnsQcmbcvoiyx
+         Ka9w64OKv4uYrEsiZb4RChuIUWXchDHP45uN1xsErvO06SR2iS1zG7AMTKcsxaWUw4ZQ
+         VkAcWy0ifH6xnucCj7ibiaBoZpJpkewcFyK7sTw7P6luKuyqDaxE994sI7aFEMQP9Q0x
+         6fSzX+v2scxrYdimJrDbetKTFG2ldRvQI9FRFQgscT/3vvx5a8xuwoZ7/PCLCjrnsbG8
+         5bQnRQgS/IQv3/EiCauQD6kWAXxNsOawsb4IWqP9BQHeXxXU0l6hLgOryQvcjpRaglH/
+         KlVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124388; x=1796729188;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
+        b=jobR19lcyjD+suwJMqslxb9an9NOSJy5iJTTL6kRyRaFAfaL8IzB4beKAEh0WLzcOX
+         v3YC6OD2/sBv4Sd7yackoI+U7H4o1UvDc/ME1iUr/+B+eDu8Qs6pt7S2rUHHgWXY5fRN
+         oe0VU7HyIliCABsuR8yVycjd8whWxISqMptEDTZp7k8IMyBDNuPynLFwb1sHiHYu1gRp
+         /+nvtbvh//lwpwqhXaKu3JLDzx7CEO7vee//fNYE3woGzJuzYD1AEBI09hoatjXxX3jX
+         w9czvUyMOBNNu9/8rqCr1jiuKG94HSj0cy2T6WvxDE7XnaWpVzXiX+cF3h/v8Vkqk30P
+         RR5A==
+X-Forwarded-Encrypted: i=1; AL+hErFcj8h9wD7MJMKn3baGd65jMWfaSeeHWLF6+9FGuIQ/I2L1i0HWFamxnbhg8qSm8zoGM9nKNz+1OMiRG0k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80UTeLhlJ/3L+5jsUysyxS7S2zgN6cEd1t4gGiubxR3nq5uwGO
+	+rg8a3pBqbjzfeCWf4+Na34HJXCEhIs7uJnobP9NddG3XgMj59QhDyU+hMs5YQ7sbAzxZavs
+X-Gm-Gg: AZFdTZfIKFj9QDpKjHkJeiEglQRsNlNnlNtxmDdPvkfiX5kHEhPAgkMfHKwPldKaOXr
+	mpfjfUvWXXUcFOA5/qB+2aYLU7zUhPS8BsxTeFTwTNbj6Rc9Upphm46wPSv0esqR/3gnGqM2psG
+	H8wT6qbd2z/QVH3T15xCSvOII1ODs1r8Szj2ftj44Vpc43IsH6jljaZK+PMDEqS6pIXNY/SKv5D
+	YSN1zJDvCF1OgCDQfrgs71iScS4JE/mlDV/2uA0g/109Nh8FKgBaI5Si76kKyYRq+mp9zR/CrnE
+	F/WM0v6LvdpHFvplgp/ogAIMC6T5iBw+q/jpStSDZar0Ifx5olI+oe+khUcmniPjM/BRVj2k8Sl
+	BiXJygEnEfWozJB46phXxiqjpm48tWpOKt2yxhH7mbv1QTe/z7OS6nsGhKEPJavaeSDTB08uzWP
+	UYtXUiJQUjBm7TzNiu76Te2tjwHGpQRFAXG9fbmyCqmjg2TsaX0r6Fy1tRTV9Qo3sv9v8pdU8nf
+	lQyLm3gW+xILPzwbECI8zzLErUOeWJeVTBbB2As4azCfozcwDAGbHy/Z20bj6LaRzrXdmKm80qt
+	q6lCJhjAV/+iyo/FjnibxSn28uY02vbQyWud7zvY
+X-Received: by 2002:a05:7022:7e8c:b0:14d:c53a:f6a0 with SMTP id a92af1059eb24-1b55689eb35mr37611278c88.13.1796124387462;
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Received: from localhost ([2403:2c80:17:1e::206d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm131563263c88.14.2026.12.01.03.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
+Date: Tue, 01 Dec 2026 19:26:24 +0800
+Message-ID: <34e2e32da21148891df762ab186d1042.codykang.hk@gmail.com>
+From: Cody Kang <codykang.hk@gmail.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,66 +119,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NCBTYWx0ZWRfX7/GmRlPQT3Am
- 3JYIV90+lrfvprb46Ejx0x8Sj9h3+DWPia+Rg3qalIUytrMCsO0jfn6WjJWIE2j3CqrdsW6fFIn
- uVMD3pXU2od2GDT0syoFRlBndWca+6U=
-X-Proofpoint-ORIG-GUID: xMat1-mlJHmEM5g0mZFp2C_N5h2YwKrh
-X-Proofpoint-GUID: xMat1-mlJHmEM5g0mZFp2C_N5h2YwKrh
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0eaee0 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=17FYL03jAAAA:20
- a=yPCof4ZbAAAA:8 a=NHV7Ha0uC3VOG44dLV0A:9 a=CjuIK1q_8ugA:10
- a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NCBTYWx0ZWRfX/ZkVqB0Rt9Bc
- 8TN13jDmEYSHrXpwK1HzIl+2Oc6Hc4pyjiEpj9aZpYvxL9B9HgXBn4dYuVMpWzR8S4QmT2NkiXT
- 29ShUHwLPEfA1fE1s7ntQp+1qtfDsZvKvRGlQvfKvbXEtGoB0QWTmbhw7ivfmEMkCDCmQjgrvKC
- k/2rJKKNPYyjfILgFsv8plesCtZfgYBStLyTQPK5QOUDL1ScDxz3eRXXEm0SLpEqdRt6J3wuZUk
- HFZYNqouyps5nlx0kLzrN0xXSRJbz3pd1Q2ronm/n6/R4rlC8RLO+O3uccmilJ+I9uQ1xsfFh3R
- 0Ur2LelgLMWMfsvgCsEH4Ir+L6+2fowRw9OdrrGll9lmL5vKHxyShQJ5Bj3nrSf6uZyBxO03X7K
- QpKgSB3Y8Ayv7hbj+L+ptB/n/3FsetM0JjZMalG9mGi4cFparD4Ozjzp1XnVcl4EHU2twXoVr76
- D9uao/uAUz1xKtCLUZA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010044
 
-On Mon, Nov 30, 2026 at 01:46:28PM -0800, Stephen Brennan wrote:
-> When debugging s390 on drgn, we experience two issues. First, when a
-> panic is triggered on CPU 0, drgn is unable to unwind past a stack
-> switching event[1,2]. Second, drgn is unable to unwind through an
-> interrupt exception frame.
-> 
-> It turns out that the reason for both is the generated call_on_stack()
-> assembly. It modifies %r15 (the stack pointer) without any CFI
-> directives describing this change. Thus, the compiler-generated CFI is
-> wrong, and drgn tries to unwind using rules based on the wrong SP value.
-> 
-> To resolve this, use a callee-saved register to store the CFA before the
-> call. Then, emit a CFI directive describing the change. So long as DWARF
-> CFI is used to unwind all leaf functions, the register value should be
-> recoverable, so unwinders will be able to use it to determine the CFA
-> and continue to the new stack.
-> 
-> I've tested this only in a QEMU VM using drgn's vmtest framework.
-> With the patch, drgn is able to unwind through two stack changes: the
-> change to the IRQ stack, and the change to the CPU0 nodat_stack during a
-> panic on CPU 0.
-> 
-> [1]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/vmtest/enter_kdump.py#L69-L74
-> [2]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/tests/linux_kernel/vmcore/test_vmcore.py#L19-L25
-> 
-> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
-> ---
->  arch/s390/include/asm/stacktrace.h | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
+Hi all,
 
-Applied, thanks!
+On Sun, 29 Nov 2026 20:32:12 +0800, Cody Kang via B4 Relay wrote:
+[...]
+> Their Tested-by tags were given on v3. Because v4 changes this much, I
+> have not carried them over: no patch of v4 has a Tested-by. A retest of
+> v4 would be very welcome.
+
+For those who want to test, v4 is available as a git branch:
+
+  https://github.com/OpenHOX/linux/tree/k3-display-v4-test
+
+The branch is drm-misc-next (5ce32a0c94a8) plus:
+
+- the 16 patches of this series, as posted
+- the clock patch that Jerome Brunet applied to clk-spacemit (patch 6
+  of v3), which the display needs at run time
+- three commits that enable the eDP panel of the Pico-ITX, which is
+  not inclded in this series.
+
+The test cases I run on the Pico-ITX and the CoM260-IFX, with example
+commands and what to expect from each, are here:
+
+  https://gist.github.com/codykang-dev/8289822363ed977d18aa4e7cc1e6f5c3
+
+Cody
