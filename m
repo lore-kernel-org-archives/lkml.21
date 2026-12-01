@@ -1,60 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144209;
-	b=VFf2CylvlGuxSa3Wzw3GExP7apF7z7OP8v3owVeBnr98Wond0K+zYyRO5u1tzN6r+ce8
-	 qX2LubmwglLX06VUX+SdFNscSluxH+xjP1e/8h95Cp+o/Do6HpMIFwgsiKYuo3B0cmkM5
-	 TuTW561+yttBE1JklX3y5P+ZH59R2MvrtPaT3dtSWzYp20s7uZgdIl3/c3oxBiivaEza8
-	 2iYma0LaijURPWe/H4zUf6leXrNXJvvwTjjFDHbSy22Qc74+gyt9S+nZoBAURehr36efr
-	 CEivKVVc+u2du7jhc3tD/YjVFE7+Bs/NLPTYxRaCBp6aBtmFbeS60HLhXAelyquSWcA==
+	t=1796144228;
+	b=FBSmCEwIGtZ24d8KCmGnUnyOv0+bR65iY61/Jl/ai7q5UMkB+qrEa20wAbVibTeLf8ZE
+	 CYFxFhsLXooyKwDnceB8x4J8OcS5BGlAIS+TynDkCf/Emg4uPHkZ0Cb0Q9UYRRz7K+Le6
+	 dDVPiCQ5KxWKLU8CNrHGFnHeSyJfpXPBNotXEHPXoQCmf14T5v5yNyiQXydRajsQV48xP
+	 U0eRtZFldvpRl4OIljTAvCrvv9nQKlrAkc6D2e8YiFAPZjPNv0gMd7srMhCxLu5MoD35Y
+	 ivP8ul5P0JLdHnvUVBskX5hZlPAVv7ZXb6uP9omqg7fdS4IJfGvt8SbZQhsX06TcjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
-	b=pfnbUMOacgdKKRB/zoDAYMwRcFoaS7erCaOmqFPrii39AO+7JS8HhaS/k7mCZFGMyZnT
-	 JDtYLCQWozuHQhOmsD+bXJ0K7IKmHoTjdY/c34qBFLVCixhlTAMGuc791nU8gKK4mavqp
-	 ++K54bFglOyKTcwz6LR2E37t7vBEpKP+EW9VuyGjVU93sEYCAsQxnRfq+qbRokSopanh3
-	 QEXaRBehHKt78F+sy77+i8PmcPBv+GkoP+Tpy7846QsEWZg/T0QrTr9nCJ7cZvEY/OFk+
-	 ec+TEbaK7pdCx5zTxHtSD95ql4pVNu/hwyfBSdd/dU0rL827nzVl1gm6+rIXMjyrsCw==
+	bh=LN1na3CoxH5pRcRoXb9nfOyh6Ikqiofr4qeFqtyLuTA=;
+	b=EZcjOcaCsP7Meqr3HbNrI9qg5OxoOp+8+poafKvFJLxtmYPUiq7wfCGYdoNoSOzuOKl0
+	 s0YOheaMiTYqh7Zs8Lrr+I7mVn3RViLBHkRwGSgB4OlIYbteVo0ng+EQdmlbf6GtnNhim
+	 qeK8BB+mmoICj4nqbYnKdPbW0yEkT+lhEH1q56LS4LLusGvyf8ugllKB7UB4Do8d6uE18
+	 ztgc8GUskG53+x9hEhg8lWIVHr3ej3+ZSOwbFwBXHmXy9bbkh80y2ESHgxExxkNZ4/nPS
+	 c1MCz9GUAf1ivhCijFPZlYh6E1eIpMHcASQhQB5BBll2R/S1S6ZtR9h4HGjLi/HYE5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8oYbpsa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9D3606A322;
-	Tue,  1 Dec 2026 16:56:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCF2606A31A;
+	Tue,  1 Dec 2026 16:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2B61F00897;
-	Tue,  1 Dec 2026 16:56:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8oYbpsa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280AE1F000C1;
+	Tue,  1 Dec 2026 16:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144209;
-	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
+	s=k20260515; t=1796144228;
+	bh=LN1na3CoxH5pRcRoXb9nfOyh6Ikqiofr4qeFqtyLuTA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kAbVDCvhATpioMJnX4lFHH/1enwEanD5AfOnvmjV9itlhrEPql2PKL+mez9fyxKMh
-	 edznH6tqfy330c/XABh4B2FFfLIPsRpuaJVTq+5jc9drSTMzUfFq/aubdjsEDnlqi7
-	 oneELhqxlwiR4YVMgw7IX0U2HBYr6BGOG6W6P+0r3+/dD/phL7TZYU6x3emyQEvgDa
-	 Iji5GWiAdhG+fCjiw5fbD6YiYijedsWT0a35gGQuv2mqa08pRM/m5un6d5OThfLx9c
-	 R/a8qB4W1ljZS/uc3Zd5AVi4THpk3k/NouXWM/52mBsE/e+pmXj1y4K/3MhJCv1Vbu
-	 sSzp98U1zxbSg==
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sudeep Holla <sudeep.holla@arm.com>,
-	philip.radford@arm.com,
-	tanure@linux.com
-Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
-Date: Tue,  1 Dec 2026 16:56:43 +0000
-Message-ID: <179614406498.2691031.6291895284692435480.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129193702.3730319-1-cristian.marussi@arm.com>
-References: <20261129193702.3730319-1-cristian.marussi@arm.com>
+	b=J8oYbpsaUNCHZFZh3CSPI0czJUBqfm0IfVsfFA0mNcgf0G82eTAsoAZFHAwvZf3KO
+	 oMX3WJOowmHf4ER19wYS0kcdpXxehSJEbQFxoMz0f+jNboF6QGk9xszsL0zE9p4nGW
+	 lt5yBVkwFjyeOzOd74EENbSx4zHiGCR8lOqtMNUEKj9W+ZUjtedqi2JCELT8IPba13
+	 E7tsf/vnkPmqEDM6cyYVsdZhFvuvO0GDU4BbIkGBPGM2qlLXyglfNINrA1wOaqVyhD
+	 dNAw6klpXTI5n90wU2kr7CEh+ju9P0Z4hRGrQ7PKJeaWZEqY3agb0ofgyJqjUHlZuZ
+	 71mUvdXj9wEwA==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v4] rust: alloc: add per-task memalloc scope abstractions
+Date: Tue,  1 Dec 2026 17:56:59 +0100
+Message-ID: <20261201165659.1277400-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261125-gfp-noio-v4-1-0f67ab9895ab@kernel.org>
+References: <20261125-gfp-noio-v4-1-0f67ab9895ab@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,19 +77,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sudeep Holla <sudeep.holla@arm.com>
+On Wed, 25 Nov 2026 20:10:08 +0100, Andreas Hindborg wrote:
+> [PATCH v4] rust: alloc: add per-task memalloc scope abstractions
 
-On Sun, 29 Nov 2026 19:37:02 +0000, Cristian Marussi wrote:
-> Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
+Applied, thanks!
 
-Applied to sudeep.holla/linux (for-next/arm_fw/updates), thanks!
+  Branch: alloc-next
+  Tree:   git@github.com:Rust-for-Linux/linux.git
 
-[1/1] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
-      https://git.kernel.org/sudeep.holla/c/37032253839a
--- 
-Regards,
-Sudeep
+[1/1] rust: alloc: add per-task memalloc scope abstractions
+      commit: 3656958cc138
 
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for the upcoming merge window for the next major kernel
+release.
