@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120738;
-	b=AmT5ET6ForJYJpSdI/FqEwJWWFtGq281kbLuTYIm8jN03mQO22eP4haGi3Bn5FMduORc
-	 JYW348M2erFXKFzOoTS0rLQhghVxPBuI8y35dvK4dpuQ0GDuV/M7yEAYKSvXVZXXqe64S
-	 5LkEbPglFad6lXR1z6JTTho+BX2K6JL8q/2TRpfJ1sojaHFDtlvBV8YqVm/RpU/7RIKxB
-	 HaLPOOwbh/sHgU1HXOsgnjsZCOlBcHDsmV4QRpqWTzm1rCYg1U1fygpA37LNax89gK+f8
-	 qCnHCtG61K0Ib0jKKqEsVkX6dnwI623/d5nnA8u2GpixoqtQYC18BBvEXrIrNGBnX/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120738;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=iryeF9ow3HRy8OKIWd4sPKCY/w7fxk1d+pWPvnB9FCvkgQWhNmXFFoPQs0ONQEhl738t
-	 LbYzrbfEf8SWOPDxnAx5W+0HKnrOH3EvT2096I2eYYUkCLHCJRkhSfxuLXk6HzkFXEVxj
-	 bdscAchvkwvFWAQ7zSnk3oiL/yj7t3lR7iw0g7VGUrgyt4At7y8lIdApNCOJHWPFN+58/
-	 TdLfSQt3j1m9QhQ9eyKufQHNCWqurOxWVQv9iUZ6DXO+aCgkaFpoyG5Pl0n5vwvqXFIgJ
-	 QFXMqJbwrNBkObyBnVv1FRU+BTYvUPgeP1cErd7utzfn++IrzL+XlbOQjj1kpKM7zug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bu38noWp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796120776;
+	b=Wo8ibLbB+drFgF5WXBU9bUUhCQYi4IrI6IZgZXR/5lnPo4nW1gXJcIVvplSSEmOElGx8
+	 OegzfWyczNXAegCbTw4vNEV0Mtun/tZGt1NztvFUBUiG7qhd8CfYAi9vxfza/wlLACm9I
+	 EVZ4BseSSONs/ZTwXL6e1Gc9n3O48T5lWdFp8XvUyUl8ZjaNePXQGngx33LNu0+Bg3DG+
+	 D3FnXOiw51BMUeg/+uFpLetm0B/B0FkSOXs2jHMx46XAbC30fRB/BDDLefG5ZoZTzH3IE
+	 6dRyHLuTu/QztXMMmIHkFDRWAkNglURWJJr517vtbUZUEJyPi8WUIwvfNCy+C6MIZIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120776;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=WnatdSnY15XFCgq0svtUWqpuyoyJKZNxJILbMvz1BK2Q1knIX/WKw0TDjNtcHwI85jHS
+	 4vgtURopxHLgBcQo7dDTWJv8r0pvfyD/jV95i0yGi33DMhrz/2eLD50W95bYOO43RJ7gI
+	 7SSbtf3rZx0sAEdBtddaMyTVAts9RYlAA7Czf0EUK6UsruhS02qhAUeFINSn5rSKqlS1h
+	 lPjdourMb+5XfWJGiU6uGRUFT/Cl6sxvNDrEOArJuhS9KIzF1SsFZGrEi436hgLyBV/SZ
+	 w0G4GDvQxvUECZeGyc6WOy77fuFUIKfTKifxCDVHvTeWlz8pHvG2YKPZYKHfaefYibg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="27nitV/R";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B1D606A31A;
-	Tue,  1 Dec 2026 10:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B1D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9909606A31A;
+	Tue,  1 Dec 2026 10:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9909606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bu38noWp
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4CF1220284E;
-	Tue, 01 Dec 2026 11:25:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=27nitV/R;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GTBbjeJb
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796120773;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=bu38noWp7zLH0kswKMDsR93VtOs/YMuMRpU3qBfx9olIR0nNQoXRV5V6ylojHt4zOsZgTI
-	Z/sMiHrEkycIt2HbiiyCYVUHoWuFnm5GRWRnOKct+RUxQHhKmqv686Si6+HcXNKq5B/U/m
-	7hnIAXtIqhKI3DE7t6XxH/nJSKuuw3B1XJAOW5Aq3jt5MeBCLl/AOJJVmqSdvLGu6AbsMx
-	CpBl+Gv9cZU7xMPocW6qqTAtcW3edT16E1MWq+79FGYykItIkt/m+PJLwXGi+X+hUORrVN
-	0Df3UKY0uzCTp7oZj4XPbPBRKW3erBFFXreIaqUXDQIpUqQo0o3HjtoXWS+tSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=27nitV/RV5k+bIB7KjX+0rj2DZSgC5jpfETR+7IipapTrZf4Eu9qPNmmEXP34Y6aspsFsQ
+	81cKhnaeAoO9YbfEkjHQTokKy7rP96MIZeQOAAv5C8uq2/a7VkFx6HtkYa6Rh+8CJ8qoij
+	/TKAEmYhFkV+alllpk2pfEoSy94ioD49snR7chV33Eo8BPqNFNmZ3yJjRco2VZypVkZA6V
+	IY2D1zCE26kakTAG2SdSCbLysfQchWITy0Y4ph57X6IuMWg9CWjAw5vlfbfi6ZAkSnF5x4
+	mAY5pHdZ5qXiMs3NDFP5R9mg+yI4g8DNcNW/0polhdi4fmI7TgJxaMMw3FxX0w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796120773;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=fezKAwgNY7FFPUPCXd8R6Wyt3yqqzQaPyAQKVsYBhswKI2slTAdZnt2k3RG120sN1K2+bv
-	6Ac4JRPb1XW1q0IW3Iazm5vFLC0Gi1XtVy9Duo6pGa0I8FAGiA9xFhkwQJo69YT/mxt3ex
-	7Y4h9dX/643ZS8TEwPggJxvw/WqB83TUdCRK2+seTXKPi6EEnVWa1Gbar1YUh3xtD93UkZ
-	GVdksXd5GVVcBp0tQ0XBEvwFF5AJvg7eBX6cx0pqtmjg4Vumuw1yT/Ic9CDtTbTh66u0LI
-	coYdJNPSnp5eXnHhfmcGg5nQmPkwZ7Qva5a59Nz7ES5p+sGz7EfXqmbhRIVPrA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120735; a=rsa-sha256;
-	cv=none;
-	b=CA6jPkasuNf0Zqgd0IlAe52XKAxkbqiSYO3nYkJ/qnXsMlfues89C/oC6RjeTLjpah0Hjk
-	8uXnpa3bK3qqAD8nBIdTeC7CCRmEwh/04yzXBzyr8rR893YaA+AW1IuMiyJPjRnQTP0rVf
-	llvWRoUk6NG43HCQl8xFkEx7Wct2A7dL9fEhY73IYFI/cNm8H6EqODKweYFamJ3iOoTyBA
-	JQAtR6dlwInBnowgqYL05KVZAYnbI3aSKJUUHJUa2N+N+odN1T6oIh2BBl0G7a4oJM/vPT
-	UYnz1QKa7ZKauFH+Ihl/lnnaHGJPnhEBS3+woSDIWx/i0pnH/ojjj4FkbPVWcA==
-Message-ID: <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C
- driver support
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Zi-Yu Chen <zychennvt@gmail.com>, Andi Shyti <andi.shyti@kernel.org>, 
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
-  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,  Andrew Jeffery
- <andrew@codeconstruct.com.au>
-Date: Tue, 01 Dec 2026 11:25:35 +0100
-In-Reply-To: <20261130032346.1720769-3-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
-	 <20261130032346.1720769-3-zychennvt@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	bh=mWbNxFqPeapjGgJVMF07CG23aGlzA3mBep2F8cClKag=;
+	b=GTBbjeJbQ77q2/LPjYENk3jr9zAjnj+1/WhdH6FH0iLdtVcMh3FXQhFnP3XMXFYPKCMbaV
+	c8e0d3OY0LkaCBAw==
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Gabriele Monaco
+ <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, Steven
+ Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, Tobias
+ Schaffner <tobias.schaffner@siemens.com>, Viktor Malik
+ <vmalik@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
+ BPF kfuncs
+In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+References: <20261126130004.127155-1-gmonaco@redhat.com>
+ <20261126130004.127155-6-gmonaco@redhat.com>
+ <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com>
+ <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
+ <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
+Date: Tue, 01 Dec 2026 11:32:13 +0106
+Message-ID: <87o6b570vu.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,43 +80,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-On Mo, 2026-11-30 at 11:23 +0800, Zi-Yu Chen wrote:
-> Add I2C support for Nuvoton MA35D1 SoC.
-> The controller supports standard, fast and fast-plus modes,
-> and provides controller/target functionality.
->=20
-> Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
-> ---
->  drivers/i2c/busses/Kconfig      |  13 +
->  drivers/i2c/busses/Makefile     |   1 +
->  drivers/i2c/busses/i2c-ma35d1.c | 800 ++++++++++++++++++++++++++++++++
->  3 files changed, 814 insertions(+)
->  create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
->=20
-[...]
-> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma3=
-5d1.c
-> new file mode 100644
-> index 000000000000..29bed9eb28f6
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-ma35d1.c
-> @@ -0,0 +1,800 @@
-[...]
-> +static int ma35d1_i2c_probe(struct platform_device *pdev)
-> +{
-[...]
-> +	i2c->rst =3D devm_reset_control_get_exclusive(&pdev->dev, NULL);
-> +	if (IS_ERR(i2c->rst))
-> +		return dev_err_probe(dev, PTR_ERR(i2c->rst),
-> +				     "failed to get reset control\n");
-> +
-> +	ret =3D reset_control_deassert(i2c->rst);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to deassert reset line\n");
+On 2026-12-01, "Alexei Starovoitov" <alexei.starovoitov@gmail.com> wrote:
+> bpf_printk is based on ftrace/tracing/ring_buffer and it's definitely flood-proof.
+> Last time I checked it worked from NMI and from page fault handlers where
+> normal printk isn't an option.
 
-No reset_control_assert() probe errors after this, or in remove().
-Is this on purpose?
+When there is no legacy console registered, I would be very interested
+if you can point out any location in the kernel where a printk() will
+not work.
 
-regards
-Philipp
+John Ogness
