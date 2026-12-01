@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139189;
-	b=dcUjhAw7xX745/i2qMjxvbp/F3022fJoJjo/37eIlot4+zjK2toCj4JOHld3kgTXG7ag
-	 02KgsLFFtkxz6H4p6dwXHiVRoO6lcC61Sk0IYbKMi+VffcfdkrigAMu2Vdy6SuD2BnXSb
-	 MvDE4kBougfKSNIpm5PC3Zb+4HY9++A/Os2ir+7U2XJZoowJRWLlhnAn0d+3K+a+GezQw
-	 eY6kGOPdF/ouAhkaa5eiUBnThDXdtICsBzOO9uX6vcmoIbK6ZU4i/mC5V2yHO/BS7mDmz
-	 wU4o9t21SuGK5PeWxRGCBaebojwfTvhWjYZ21oU9OeVXmz54nzDPKKgvUqfkDh3QrKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139189;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796139184;
+	b=xJg0Fr3SQeklrwGhrrPfoc2LHLrKEr0u38aP992FpbyoLgrcPUWVNEI49lJoefH9HGBM
+	 SEzHjOoHl4NTr/N1FZk++gye09vjvE2Wme4zjmgIgp2pG+H+fldtb7ppSLssb3LAz0Zkl
+	 9CIKc9DSpmvQhQGlmDiCW0j8jkNLkDqM6QMikKAcz8FeTg3YtgH0Xdv9cH4ZsIxwUjDCO
+	 UGgXG/P4SNGmwzeCzZPxPBNMk0THWjW5jDihOFkbwfOirOedR99jn15QssuYjT+7I7QgN
+	 kQQoiwjbDgQ0PG68m/0giizfqg4JZzhLBFKPf4gPjv4pFcrfgpyRG/whohePUpYjSSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139184;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
+	b=SlC8DsYql5x9po2krV+Dya+DNKvOHRpUBP1XDQQ+p7drpdcLhgGF3YUw8gh31m+I/9mk
+	 P86OQXCXLAQ+zmNU6NdKv6A5HMgzcjix9Kdht+AQtcnA8yQjRY3Y263QoUZum4z0SKvh7
+	 Jfe9xJQWIn2/43W0Gj1FXWvkszse5JbqDC+kOkMqdSqBBD/eqVwJPxDeK50HORS2vKbl0
+	 qTrB96cbFytDSCLjV6gpsJRSpKDsEQulrUeF8TMgzPPrJNwtCKFmKogZ/5v4POPEnMQHO
+	 8QrxJt2KGsic+Ptbxt2IcmQ0XlB3DnbgFzjEVI2ZLH/Mxjmt74HVI3U8X+q2KqOP5QQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEcuNlZ9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FC2606A685;
+	Tue,  1 Dec 2026 15:33:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEcuNlZ9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796139184;
+	b=BAocK9tXsE9Ys2DvkNXmwDsLbU813fKsruAnGvKYdbvatVr5SVTwk7LfKQ+vimVMn/hn
+	 tkWgvRqTzWp2hZfNRqQF6kqip9c7hoVpb/1xX/FhDZC4jYog1gZcD36eJw8XQB9NKOvx2
+	 ykIg5JsgLDScuVp2Kw/x4/Y08EeFtmA8d0VEDIcbDwVGf46cc/3d/3mQZqTzshj+PH+2i
+	 SLNDqpv78o6Oyf8YApdANa9DewqE2YhW4UB58i/qwmjspz2yVHON/foUHJ8hNVYiJOoP1
+	 nb0IMTFy5vnZWp0f8TRGXfJ2JFfhr+VpsKVC+swiBM92zmyxMNazZa38H/fEsX9k9fA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796139184;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
-	b=szJJ108p0F7c8WCTRsDjvLw0pKo6E8XxqnOzCLmVtb060t7sr7jZddY37rusuUYpwcC2
-	 84nAWUgRqy3a8XdJSFGWu5kcVj0YA5HzH3FKg4QKvR9ngCcTPPubUCvMu0VgdSv7BhSqL
-	 2AB+8XAQZv6cTIgrcrLeu74qdTS0B46hdw6zE1aosWbAw4IMrCug23+Xsk4i46fm15zg0
-	 J7wL7WURJ1Hk0D9Sp+uWcJLoT1qtH1wApN1AWLW390Bk1LQKTpKEInBsQcVhSlweEieed
-	 Kude1PY+aewV6f/vPHD1xkw5cLyEettk/dxMhYHUjYHx2Qyz1lJsLhyF+Iwuo3HdjXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RGNB+EAI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fv3WAkhZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
+	b=k7nMDFr6ssXDV5ycQPTOCzgoRJjZizbxizeOkXMYeuTJ2d5IrQ4jFns/16j7EuKcu2jZ
+	 IMM+OJbc8sRBQF76tYOZ0t1ZuAXVEihDU3beCQgGdeQh8FuudnHJw8EPXEVNDvbAsc0Gm
+	 LVbB9qGozV5aC54MsTN9KYY2LAUqW2bOD0VCFNlEVyW2CUmHyZv/bhcFoJEcbrtbWCMCV
+	 gcaqe+a3kEXsFUzVTUxsdawZew2tOhesb5Y+TpQ5AKa7Wj5MWRl+tEYUAZg/5QpkyEUSp
+	 PM6X5jOhtP7kKPboDnmW+HUcjwlD8lVVoP+gLJrfNF+bTApPL8RDuKSlm5zxQdGzXcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3ED606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3ED606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RGNB+EAI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fv3WAkhZ
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7Hca2931660
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 15:33:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=; b=RGNB+EAIrRs3qkbq
-	WSTC3vZFWKoln88MXTTqFhiJr6CHvK+8jxuJ+kbG/9tyQI/wqKvYNxp+0n4TlHAQ
-	JS4DVgopFMFyavYuHWI2qx+eHGgChJJQWVamvX8jca+2EurLeXerMoQT8Fd7cmxj
-	A04Xp7kvf4DglGMor/fAOkRiGAVjYEH8NGNqQZHdBPxTNvFvFS0oT5D/NrAs1Er3
-	zLb859UHv7M4p5ymk3Xnu9irQDwprjNp/tvYKOv0kFF9Ptlkc0stQvCpsE8iMiAD
-	gSFzr8Izkfc1cOZKtCGZ6FMfGsTaOTWo9bzlO9w0PnlWS/rLlGdzsExxXWpXTndG
-	GnI8ww==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb631fc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:33:08 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so9432971eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796139188; x=1796743988; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
-        b=Fv3WAkhZHfKOwo164giXfJtad2MZWCMKRtUrCIoMIcZqMx7Y5vRZAAxOurddGdbeRv
-         IdN1JG1cvNvPIVcQsz6Nr/XG93jZTLVBa565xpHq+SFLugAEAOdRV8uFoLy3gy05hHnE
-         yFOwesMLAEs9RGYsOXFp2SbkJyhRImw/OKp8CBmqJJfLj2YM2dtBAXWsWIxLIDWTko9P
-         oVqjyj6vfgJSGheVMKANeCgYCNWEI4t9g5659kafBYWJb14AQBMDz1sHG3eiqd5Hwrhe
-         mQ62yr02AyGZEUH1aT9AI838+AcmPJrx/uQOOhcaYP7I5MF6QBobeMND79POqfCXjUv1
-         yOoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139188; x=1796743988;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7noYCFbKU5kDKXv7XwWLHN7smoSgmLj4T9ASD36ySWM=;
-        b=2OhSwVH4gHHOHDNUPWY4Dj7jZSudqqzQb8otfg4gJPjBmCR5ZY+FlICq1CSCbBgXwN
-         nXeZxwarz2QDez01eeOaCE7+LcvQGpd6aAukYSzeHBEYC5WKM+3sZ4yLI6gnlhksTFU+
-         noR3NBHmNmFLwQZe97QI0oAIifBr8NPUnOsGXlUsZFKMshdzd1xtAfcXemxgs4xxqwNV
-         PRbnnyALdFkeDQ1wU8wMwKBO6a5Ym/SQN4yR/IhBwfWojos4t1yFNGuKBJ/oIu5PakFB
-         YjuKH7Lo1tRonA4EfyRQg56HAJo4C6SGgMFMl0N3AvYzrFk5FD4DFOxDzRzU06XbBT3L
-         4CfQ==
-X-Forwarded-Encrypted: i=1; AL+hErF87EOuI8fcuB5B3JuthtBvcibQyLVqh9VhxyuKjvKIWlOoTUFjw7n9gxeLdo8yOiovwV5QjgZMtjR9OsY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/12qkbxgG1TEQTZ5hWXgmJZK61LvkGd6RnyuDHnGqh/nzaFjf2
-	+Rb1X1tITlqM2Q8NkuFKM7tiGSujx7RMZV4WbhP74ACtIV31tTKIvYQHsWr5hfgXZLwD1fxMRvG
-	7gpKKYFNsLe4fD4oq9RRXXgzYA62dJIBzTqk/kYmpOaAk+ZyXFpmUDlosHFcFu1vu2Fg=
-X-Gm-Gg: AZFdTZdPENAAT5av1XZ48Fdd5v/oBSMJJ6wZ7tD14RufwJQn4S4gS/d3MEpSHeQ5p+x
-	wrIiCS7SjnYiy6qKjQLHM+Vo3BmJ9uLE7D/UJEF1c3wkQHv1ZGN7xemvSIzbvXIi2WA6L2xGSED
-	BQ+IyCVcHpIDpoos3gE8A9e9rLn25UYDr/cfrLwFlQr96SSJfXguWTMXylsC/bSCzgLe5ZfKNhY
-	V0SNG06A5bVebyYX7qafE4mvKyOUnJxRetTdbhVGhrN+ryuMCTLVg7QjpWaRoIWmVeQAUEzaLtk
-	MAdi1syFhRnUbp5Yl2jrNYzsNM3aaBPvx6bQ9YRW6oX3Uu8khpkIAMAs0+uQSmVeruWmoQLxqbc
-	G28LqKahPJexJBQsC89fmHfgoeanLKZRr2DMgfqvZyoISNIBB7UGb5u/k1MIruMvRlbqzGhGnGr
-	anJom9
-X-Received: by 2002:a05:7300:d08a:b0:386:240c:19dd with SMTP id 5a478bee46e88-386241b6dc4mr33029298eec.9.1796139187405;
-        Tue, 01 Dec 2026 07:33:07 -0800 (PST)
-X-Received: by 2002:a05:7300:d08a:b0:386:240c:19dd with SMTP id 5a478bee46e88-386241b6dc4mr33029256eec.9.1796139186728;
-        Tue, 01 Dec 2026 07:33:06 -0800 (PST)
-Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm188496439eec.3.2026.12.01.07.32.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:33:03 -0800 (PST)
-From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 21:01:40 +0530
-Subject: [PATCH v5 10/21] arm64: dts: qcom: sc8180x: Add GEM_NOC
- interconnect for adreno SMMU
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D41A1F00934;
+	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796139184;
+	bh=/F5zcT2+bWyVV2iiurZXGCsEq4tK4ioRWaq1UY9YePw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lEcuNlZ9mFsvZWjIR1Gm6ZlZnOg55Ynr9iD5rYoDud/wb61d+6GR1Y5HKBVRflgLF
+	 h+IlYRRTHSsVB/z2yD/nTMPNtNjg0+z1A+Rj6JrT/d43coYKFUdgUjZGcwRy1TPt0k
+	 RtzkKyKKfjodEkBuqCBuOTS7q7Qxv4NYRoj7S/w9KgYbJgWHkek8QfcXZ9WIo5uwdm
+	 3q6+mg6hZEI+hT3/noeAtXUb1mKFBPQuqs2bvEVJmmB3s0veroknwv2U8gZSu+LIxv
+	 DhDa59Pz6eou5DzMRaTIBrcrOHWQR/OS38UTzbA/tLeyqyEvKCupDz24KGA30szJil
+	 Clqqr7jKD1FzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E6A6F4EE7C;
+	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
+From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
+Date: Tue, 01 Dec 2026 17:32:14 +0200
+Subject: [PATCH bpf-next v5 3/5] bpf: Check program recursion per task via
+ bpf_ctx
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,89 +84,578 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com>
+References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
+In-Reply-To: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=20306;
+ i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
+ bh=VERcSBnXqiE6feqwxzOQJiQBb8Ll6iy6Vr7WbTj5Kqg=;
+ b=p2Evct5b9492dfXWJarXdjNLst3THdS1jCqFRuqp0g91VCokCdDwC//0Kai8zJ9ZzYbOCRC85
+ xSqainqbEA6C3LgfYNWwKgvzk/qKwoDnPckiQ42QoIFn/qblQDSUSjl
+X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
+ pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
+X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
+ auth_id=1284
+X-Original-From: Mike Bazov <mikeba@sentinelone.com>
+Reply-To: mikeba@sentinelone.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-smmu_interconnect_addition-v5-10-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139108; l=1173;
- i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
- bh=KCcMjr1u5LE3+jEq63xfrpSFdmElofczmGLFTFvjT8k=;
- b=vwFbzvNQAKWVRaaI9LG9n+K5iyD4Tj3dgIwt6yjrb+IiHF1zUCsXFsNjk2BdA10lzKKqx3cpJ
- iC/c0DWzM19BywDCnCPuQNbbjZh33oKmJQiZuNB3CibKE1GejAxD59U
-X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
- pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX6iE157toHy0a
- R4ZEw9bWTEs9E30mAtoN/NUoCseXx3pjfrtrirIqXvlYt2O8uekfDjzmjAtAvaRCYz3c1pNhv6c
- tuYMs5oY2zMdYDx8QeokLHnmnOisTxI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX/MZB9cPSJ+W2
- BuXDavPeDkxEjYL5Ei28odGY8b5p3q7JDvxgof1ZFdgZ/5dLJeD5vS0gfD3aW7H2sslrwkmZ25I
- dz1bpH0HyQB6EkLam5wXF4UPtRV0bFG9LAcDW1b/33Fsv966rRjpuXoBQgVqmi/j5RdPLSmE2K4
- gXztXRbqOrloqzOJfQ47aw0DXfYncICj7AHuLJNCT2BrfLXdI8F/wadSl2iofUZVqXHha77O7NX
- TiQWqXxjfxnq73slQqt7YFu4yER5LYKoKYNsjut97jorRdkYrIicEVUpsh3EfhivTRsgp9dmgy3
- UjPaxNVGsS8ajy3+McQ2gl5e5NR69BVj3DdJJqFZsKrEul8RAdde1hev2BulJ5vXg8Qb6nRN7g+
- x+vAuNzeT5ubIrpM5+7wYAbQV3wSuaWwi9zRKQ0gfjetsbaReu5Qevw3Hd2QVynBOwDd3M2lyYN
- dS4cGCAkBClLyI16TAg==
-X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0ee8b4 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=THzGGTBd8XYxRjXI8TEA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: THc_oWSK7LI429cfOSU-HtxKaqJi_2kX
-X-Proofpoint-GUID: THc_oWSK7LI429cfOSU-HtxKaqJi_2kX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
- suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010061
 
-On SC8180x the Adreno SMMU GPU TCU is a separate hardware block with a
-dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
-interconnect bandwidth vote, the GEM_NOC path to DDR can be left
-unvoted during sleep/wakeup transitions, causing intermittent SMMU
-register access failures.
+From: Mike Bazov <mikeba@sentinelone.com>
 
-Add the required interconnect to ensure reliable register access.
+Trampoline programs, raw tracepoint programs and tracepoint programs on
+syscall tracepoints run preemptibly, but their recursion check is a
+per-CPU, per-program counter. When a task is preempted inside a program,
+the counter stays raised, and every other task that enters the program
+on that CPU is dropped and counted as a recursion miss, although nothing
+recursed.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Since commit 7dadeaa6e851 ("sched: Further restrict the preemption
+modes") x86 and arm64 have only lazy and full preemption, so this
+happens in normal operation, and every drop is a lost event.
+
+Check recursion per task instead. The runners already link a
+stack-allocated bpf_run_ctx into current->bpf_ctx with
+bpf_set_run_ctx(). Move saved_run_ctx into struct bpf_run_ctx, so every
+frame links to the outer one, and record in the frame the program that
+runs in it. bpf_prog_enter_run_ctx() fills in the frame, refuses a
+program that a frame in the chain already runs, and links the frame only
+if the program may run; bpf_prog_exit_run_ctx() unlinks it. Interrupts
+and NMIs run on top of the chain of the task they interrupt, so
+recursion through them is still caught. The syscall tracepoint runner
+links a frame per program.
+
+An async callback doesn't run in a hook, and current may be any task.
+Its runner now links a frame of its own on the stack, with
+BPF_PROG_ASYNC_CB as the program, so that bpf_in_async_cb() still
+recognizes it and a program that the callback runs into is still checked
+against the frames below. This replaces bpf_async_run_ctx, which all
+CPUs shared.
+
+The frame of a marked program is unlinked before preemption is enabled:
+enabling preemption can switch tasks, and a program that runs in the
+scheduler would otherwise be dropped as recursion.
+
+A program with prog->percpu_state set runs with preemption disabled
+instead, so that no other task starts a run of it on the CPU before it
+exits. Its per-CPU data stays its own, and the runs of other tasks wait
+instead of being dropped. Two marked programs that share a per-CPU map
+are also kept apart: no other task runs on the CPU while one of them
+runs. The per-program counter never did that. A sleepable program can't
+disable preemption: it has to use bpf_preempt_disable() itself, and a
+sleepable struct_ops program no longer gets a private stack.
+
+An extension (freplace) runs in the run of its target, so a marked
+extension can only be attached to a raw tracepoint or tracepoint program
+that runs with preemption disabled: marked and not sleepable.
+
+Trade-offs:
+
+- A marked program can't be preempted until it exits. A program that
+  tail-calls is marked, so its targets run that way too.
+- A sleepable program with per-CPU state gets no protection.
+- On PREEMPT_RT a marked program runs non-preemptibly too, as kprobe
+  programs do.
+- An unmarked program that keeps per-CPU state the verifier doesn't
+  see can have two runs share it, and nothing counts that.
+- A run that preempts another one inside a timed may_goto loop can
+  renew the other's 250 ms budget, as it already can for lsm programs.
+- Attaching a marked extension to a raw tracepoint or tracepoint
+  program that is unmarked or sleepable now fails with -EINVAL.
+
+Signed-off-by: Mike Bazov <mikeba@sentinelone.com>
 ---
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/bpf.h      | 120 ++++++++++++++++++++++++++++++++++++++++-------
+ kernel/bpf/helpers.c     |   5 +-
+ kernel/bpf/syscall.c     |  15 ++++++
+ kernel/bpf/trampoline.c  |  29 +++++-------
+ kernel/bpf/verifier.c    |   5 +-
+ kernel/trace/bpf_trace.c |  11 ++---
+ net/bpf/test_run.c       |   9 +---
+ net/ipv4/bpf_tcp_ops.c   |   6 +--
+ 8 files changed, 141 insertions(+), 59 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-index be79608b7161..acd05eac700c 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -2410,6 +2410,8 @@ adreno_smmu: iommu@2ca0000 {
- 			clock-names = "ahb", "bus", "iface";
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 2dfd963a2703..2172e732ccc2 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2801,7 +2801,22 @@ int bpf_prog_array_copy(struct bpf_prog_array *old_array,
+ 			struct bpf_prog_array **new_array);
+ struct bpf_prog *bpf_prog_dummy(void);
  
- 			power-domains = <&gpucc GPU_CX_GDSC>;
-+			interconnects = <&gem_noc MASTER_GPU_TCU QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
- 		};
+-struct bpf_run_ctx {};
++/*
++ * A frame in the chain of the programs that a task is running, from
++ * current->bpf_ctx to the outermost one.
++ */
++struct bpf_run_ctx {
++	/* The next outer frame, NULL in the outermost one */
++	struct bpf_run_ctx *saved_run_ctx;
++	/*
++	 * The program that runs in the frame, see bpf_prog_enter_run_ctx().
++	 * NULL if the runner records none, BPF_PROG_ASYNC_CB in an async callback.
++	 */
++	const struct bpf_prog *prog;
++};
++
++/* ->prog of the frame of an async callback, see bpf_in_async_cb() */
++#define BPF_PROG_ASYNC_CB	((const struct bpf_prog *)1)
  
- 		tlmm: pinctrl@3100000 {
+ struct bpf_cg_run_ctx {
+ 	struct bpf_run_ctx run_ctx;
+@@ -2819,25 +2834,98 @@ struct bpf_tramp_run_ctx {
+ 	struct bpf_run_ctx run_ctx;
+ 	u64 bpf_cookie;
+ 	int retval;
+-	struct bpf_run_ctx *saved_run_ctx;
+ };
+ 
+-static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
++/*
++ * Link @new_ctx into the chain of the current task, with @prog as the program
++ * that runs in it. Returns the frame it pointed to before.
++ */
++static __always_inline struct bpf_run_ctx *bpf_set_run_ctx_prog(struct bpf_run_ctx *new_ctx,
++								const struct bpf_prog *prog)
+ {
+ 	struct bpf_run_ctx *old_ctx = NULL;
+ 
+ #ifdef CONFIG_BPF_SYSCALL
+-	old_ctx = current->bpf_ctx;
+-	current->bpf_ctx = new_ctx;
++	old_ctx = READ_ONCE(current->bpf_ctx);
++	if (new_ctx) {
++		new_ctx->saved_run_ctx = old_ctx;
++		new_ctx->prog = prog;
++	}
++	/* Initialize the frame before interrupts and NMIs on this CPU see it. */
++	barrier();
++	WRITE_ONCE(current->bpf_ctx, new_ctx);
++#else
++	if (new_ctx)
++		new_ctx->saved_run_ctx = NULL;
+ #endif
+ 	return old_ctx;
+ }
+ 
+-static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
++static __always_inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
++{
++	return bpf_set_run_ctx_prog(new_ctx, NULL);
++}
++
++static __always_inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
++{
++#ifdef CONFIG_BPF_SYSCALL
++	WRITE_ONCE(current->bpf_ctx, old_ctx);
++	/* Unlink the frame before its stack storage can be reused. */
++	barrier();
++#endif
++}
++
++/*
++ * Run @prog in @run_ctx: link the frame into the chain of the current task,
++ * unless a frame in the chain runs @prog already. That would be recursion, and
++ * the frame is not linked. Interrupts and NMIs run on top of the chain of the
++ * task they interrupt, so recursion through them is caught too.
++ *
++ * A program with per-CPU state (prog->percpu_state) runs with preemption
++ * disabled, so that no other run of it starts on this CPU before it exits. A
++ * sleepable one has to use bpf_preempt_disable() itself. The frame of a
++ * non-sleepable one is linked only while preemption is disabled: a task switch
++ * runs the scheduler, and a program there must not find @prog in the chain.
++ *
++ * Returns false if @prog must not run. Call bpf_prog_exit_run_ctx() either way.
++ * Always inline: the callers are notrace.
++ */
++static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
++						   struct bpf_run_ctx *run_ctx)
+ {
++	struct bpf_run_ctx *ctx, *old_ctx = NULL;
++
+ #ifdef CONFIG_BPF_SYSCALL
+-	current->bpf_ctx = old_ctx;
++	old_ctx = READ_ONCE(current->bpf_ctx);
+ #endif
++	run_ctx->saved_run_ctx = old_ctx;
++	run_ctx->prog = prog;
++	if (prog->percpu_state) {
++		if (!prog->sleepable)
++			preempt_disable_notrace();
++		/* sleepable prog should be using explicit bpf_preempt_disable() */
++	}
++	for (ctx = old_ctx; ctx; ctx = ctx->saved_run_ctx) {
++		if (ctx->prog == prog)
++			return false;
++	}
++#ifdef CONFIG_BPF_SYSCALL
++	/* Initialize the frame before interrupts and NMIs on this CPU see it. */
++	barrier();
++	WRITE_ONCE(current->bpf_ctx, run_ctx);
++#endif
++	return true;
++}
++
++/* After an enter that returned false the frame is not linked, and the reset changes nothing */
++static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
++						  struct bpf_run_ctx *run_ctx)
++{
++	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
++	if (!prog->percpu_state)
++		return;
++	if (!prog->sleepable)
++		preempt_enable_notrace();
+ }
+ 
+ /* BPF program asks to bypass CAP_NET_BIND_SERVICE in bind. */
+@@ -3498,11 +3586,11 @@ static inline bool has_current_bpf_ctx(void)
+ }
+ 
+ /* An async callback runs in no hook, and current is not the task that has armed it */
+-extern struct bpf_run_ctx bpf_async_run_ctx;
+-
+ static inline bool bpf_in_async_cb(void)
+ {
+-	return current->bpf_ctx == &bpf_async_run_ctx;
++	struct bpf_run_ctx *ctx = current->bpf_ctx;
++
++	return ctx && ctx->prog == BPF_PROG_ASYNC_CB;
+ }
+ 
+ void notrace bpf_prog_inc_misses_counter(struct bpf_prog *prog);
+@@ -3519,7 +3607,6 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
+ {
+ 	const struct bpf_prog_array_item *item;
+ 	struct bpf_prog *prog;
+-	struct bpf_run_ctx *old_run_ctx;
+ 	struct bpf_trace_run_ctx run_ctx;
+ 	u32 ret = 1;
+ 
+@@ -3530,7 +3617,6 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
+ 
+ 	run_ctx.is_uprobe = false;
+ 
+-	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
+ 	item = &array->items[0];
+ 	while ((prog = READ_ONCE(item->prog))) {
+ 		/* Skip dummy_bpf_prog placeholder (len == 0) */
+@@ -3539,15 +3625,14 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
+ 			continue;
+ 		}
+ 
+-		if (unlikely(!bpf_prog_get_recursion_context(prog))) {
++		run_ctx.bpf_cookie = item->bpf_cookie;
++		if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx.run_ctx))) {
+ 			bpf_prog_inc_misses_counter(prog);
+-			bpf_prog_put_recursion_context(prog);
++			bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
+ 			item++;
+ 			continue;
+ 		}
+ 
+-		run_ctx.bpf_cookie = item->bpf_cookie;
+-
+ 		if (!prog->sleepable) {
+ 			guard(rcu)();
+ 			ret &= run_prog(prog, ctx);
+@@ -3555,10 +3640,9 @@ bpf_prog_run_array_sleepable(const struct bpf_prog_array *array,
+ 			ret &= run_prog(prog, ctx);
+ 		}
+ 
+-		bpf_prog_put_recursion_context(prog);
++		bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
+ 		item++;
+ 	}
+-	bpf_reset_run_ctx(old_run_ctx);
+ 	migrate_enable();
+ 	return ret;
+ }
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 7b3e10a4a97e..aea624c85445 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -1235,14 +1235,13 @@ static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+ 
+ static void bpf_async_refcount_put(struct bpf_async_cb *cb);
+ 
+-struct bpf_run_ctx bpf_async_run_ctx;
+-
+ static void bpf_run_async_cb(struct bpf_prog *prog, bpf_callback_t callback_fn,
+ 			     struct bpf_map *map, void *key, void *value)
+ {
+-	struct bpf_run_ctx *old_ctx = bpf_set_run_ctx(&bpf_async_run_ctx);
++	struct bpf_run_ctx run_ctx, *old_ctx;
+ 	struct bpf_timed_may_goto saved;
+ 
++	old_ctx = bpf_set_run_ctx_prog(&run_ctx, BPF_PROG_ASYNC_CB);
+ 	bpf_timed_may_goto_save(prog, &saved);
+ 	callback_fn((u64)(long)map, (u64)(long)key, (u64)(long)value, 0, 0);
+ 	bpf_timed_may_goto_restore(prog, &saved);
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 0bdb4288beb2..0525dc376c9a 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3878,6 +3878,21 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
+ 		err = -EINVAL;
+ 		goto out_unlock;
+ 	}
++	/*
++	 * An extension runs in the run of its target. One that keeps per-CPU
++	 * state relies on its runs not overlapping on a CPU, so a target that
++	 * is checked per task must run with preemption disabled: marked and
++	 * not sleepable.
++	 */
++	if (prog->type == BPF_PROG_TYPE_EXT && prog->percpu_state &&
++	    (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
++	     tgt_prog->type == BPF_PROG_TYPE_TRACEPOINT) &&
++	    (!tgt_prog->percpu_state || tgt_prog->sleepable)) {
++		bpf_log(log,
++			"Freplace prog with per-CPU state needs a target that runs with preemption disabled.\n");
++		err = -EINVAL;
++		goto out_unlock;
++	}
+ 	/*
+ 	 * The size of these contexts depends on what the program is attached
+ 	 * to, or run with. That is compared with max_ctx_offset of the program,
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index 96454443441b..619297eae8c1 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -1341,9 +1341,7 @@ static u64 notrace __bpf_prog_enter_recur(struct bpf_prog *prog, struct bpf_tram
+ {
+ 	rcu_read_lock_dont_migrate();
+ 
+-	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
+-
+-	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
++	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx->run_ctx))) {
+ 		bpf_prog_inc_misses_counter(prog);
+ 		if (prog->aux->recursion_detected)
+ 			prog->aux->recursion_detected(prog);
+@@ -1384,10 +1382,9 @@ static void notrace __bpf_prog_exit_recur(struct bpf_prog *prog, u64 start,
+ 					  struct bpf_tramp_run_ctx *run_ctx)
+ 	__releases(RCU)
+ {
+-	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
+-
++	/* Before the exit, which can enable preemption: time off the CPU is not run time */
+ 	update_prog_stats(prog, start);
+-	bpf_prog_put_recursion_context(prog);
++	bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx);
+ 	rcu_read_unlock_migrate();
+ }
+ 
+@@ -1400,7 +1397,7 @@ static u64 notrace __bpf_prog_enter_lsm_cgroup(struct bpf_prog *prog,
+ 	 */
+ 	rcu_read_lock_dont_migrate();
+ 
+-	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
++	bpf_set_run_ctx(&run_ctx->run_ctx);
+ 
+ 	return NO_START_TIME;
+ }
+@@ -1409,7 +1406,7 @@ static void notrace __bpf_prog_exit_lsm_cgroup(struct bpf_prog *prog, u64 start,
+ 					       struct bpf_tramp_run_ctx *run_ctx)
+ 	__releases(RCU)
+ {
+-	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
++	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
+ 
+ 	rcu_read_unlock_migrate();
+ }
+@@ -1421,9 +1418,7 @@ u64 notrace __bpf_prog_enter_sleepable_recur(struct bpf_prog *prog,
+ 	migrate_disable();
+ 	might_fault();
+ 
+-	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
+-
+-	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
++	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx->run_ctx))) {
+ 		bpf_prog_inc_misses_counter(prog);
+ 		if (prog->aux->recursion_detected)
+ 			prog->aux->recursion_detected(prog);
+@@ -1435,10 +1430,8 @@ u64 notrace __bpf_prog_enter_sleepable_recur(struct bpf_prog *prog,
+ void notrace __bpf_prog_exit_sleepable_recur(struct bpf_prog *prog, u64 start,
+ 					     struct bpf_tramp_run_ctx *run_ctx)
+ {
+-	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
+-
+ 	update_prog_stats(prog, start);
+-	bpf_prog_put_recursion_context(prog);
++	bpf_prog_exit_run_ctx(prog, &run_ctx->run_ctx);
+ 	migrate_enable();
+ 	rcu_read_unlock_trace();
+ }
+@@ -1450,7 +1443,7 @@ static u64 notrace __bpf_prog_enter_sleepable(struct bpf_prog *prog,
+ 	migrate_disable();
+ 	might_fault();
+ 
+-	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
++	bpf_set_run_ctx(&run_ctx->run_ctx);
+ 
+ 	return bpf_prog_start_time();
+ }
+@@ -1458,7 +1451,7 @@ static u64 notrace __bpf_prog_enter_sleepable(struct bpf_prog *prog,
+ static void notrace __bpf_prog_exit_sleepable(struct bpf_prog *prog, u64 start,
+ 					      struct bpf_tramp_run_ctx *run_ctx)
+ {
+-	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
++	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
+ 
+ 	update_prog_stats(prog, start);
+ 	migrate_enable();
+@@ -1471,7 +1464,7 @@ static u64 notrace __bpf_prog_enter(struct bpf_prog *prog,
+ {
+ 	rcu_read_lock_dont_migrate();
+ 
+-	run_ctx->saved_run_ctx = bpf_set_run_ctx(&run_ctx->run_ctx);
++	bpf_set_run_ctx(&run_ctx->run_ctx);
+ 
+ 	return bpf_prog_start_time();
+ }
+@@ -1480,7 +1473,7 @@ static void notrace __bpf_prog_exit(struct bpf_prog *prog, u64 start,
+ 				    struct bpf_tramp_run_ctx *run_ctx)
+ 	__releases(RCU)
+ {
+-	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
++	bpf_reset_run_ctx(run_ctx->run_ctx.saved_run_ctx);
+ 
+ 	update_prog_stats(prog, start);
+ 	rcu_read_unlock_migrate();
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index dd35abb37a23..2e3be7c11221 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -5434,7 +5434,8 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
+ 	 * program attached to both a syscall and a regular tracepoint. They always
+ 	 * use the task's kernel stack. Kprobe multi, kprobe session and perf_event
+ 	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
+-	 * programs that request a private stack keep per-CPU recursion protection.
++	 * programs that get a private stack run with preemption disabled, see
++	 * bpf_prog_enter_run_ctx(). A sleepable one can't, so it gets none.
+ 	 */
+ 	switch (prog->type) {
+ 	case BPF_PROG_TYPE_KPROBE:
+@@ -5450,7 +5451,7 @@ static enum priv_stack_mode bpf_enable_priv_stack(struct bpf_prog *prog)
+ 	case BPF_PROG_TYPE_PERF_EVENT:
+ 		return PRIV_STACK_ADAPTIVE;
+ 	case BPF_PROG_TYPE_STRUCT_OPS:
+-		if (prog->aux->priv_stack_requested)
++		if (prog->aux->priv_stack_requested && !prog->sleepable)
+ 			return PRIV_STACK_ADAPTIVE;
+ 		fallthrough;
+ 	default:
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 7b9bd6f560a5..2031c3727320 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2125,7 +2125,6 @@ void __bpf_trace_run(struct bpf_raw_tp_link *link, u64 *args)
+ 	struct srcu_ctr __percpu *scp = NULL;
+ 	struct bpf_prog *prog = link->link.prog;
+ 	bool sleepable = prog->sleepable;
+-	struct bpf_run_ctx *old_run_ctx;
+ 	struct bpf_trace_run_ctx run_ctx;
+ 
+ 	if (sleepable) {
+@@ -2135,19 +2134,15 @@ void __bpf_trace_run(struct bpf_raw_tp_link *link, u64 *args)
+ 		rcu_read_lock_dont_migrate();
+ 	}
+ 
+-	if (unlikely(!bpf_prog_get_recursion_context(prog))) {
++	run_ctx.bpf_cookie = link->cookie;
++	if (unlikely(!bpf_prog_enter_run_ctx(prog, &run_ctx.run_ctx))) {
+ 		bpf_prog_inc_misses_counter(prog);
+ 		goto out;
+ 	}
+ 
+-	run_ctx.bpf_cookie = link->cookie;
+-	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
+-
+ 	(void)bpf_prog_run(prog, args);
+-
+-	bpf_reset_run_ctx(old_run_ctx);
+ out:
+-	bpf_prog_put_recursion_context(prog);
++	bpf_prog_exit_run_ctx(prog, &run_ctx.run_ctx);
+ 
+ 	if (sleepable) {
+ 		migrate_enable();
+diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+index cc3236e3c0c4..8b8c4e9ded9d 100644
+--- a/net/bpf/test_run.c
++++ b/net/bpf/test_run.c
+@@ -748,9 +748,6 @@ __bpf_prog_test_run_raw_tp(void *data)
+ 	struct bpf_raw_tp_test_run_info *info = data;
+ 	struct srcu_ctr __percpu *scp = NULL;
+ 	struct bpf_trace_run_ctx run_ctx = {};
+-	struct bpf_run_ctx *old_run_ctx;
+-
+-	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
+ 
+ 	if (info->prog->sleepable) {
+ 		scp = rcu_read_lock_tasks_trace();
+@@ -759,7 +756,7 @@ __bpf_prog_test_run_raw_tp(void *data)
+ 		rcu_read_lock();
+ 	}
+ 
+-	if (unlikely(!bpf_prog_get_recursion_context(info->prog))) {
++	if (unlikely(!bpf_prog_enter_run_ctx(info->prog, &run_ctx.run_ctx))) {
+ 		bpf_prog_inc_misses_counter(info->prog);
+ 		goto out;
+ 	}
+@@ -767,7 +764,7 @@ __bpf_prog_test_run_raw_tp(void *data)
+ 	info->retval = bpf_prog_run(info->prog, info->ctx);
+ 
+ out:
+-	bpf_prog_put_recursion_context(info->prog);
++	bpf_prog_exit_run_ctx(info->prog, &run_ctx.run_ctx);
+ 
+ 	if (info->prog->sleepable) {
+ 		migrate_enable();
+@@ -775,8 +772,6 @@ __bpf_prog_test_run_raw_tp(void *data)
+ 	} else {
+ 		rcu_read_unlock();
+ 	}
+-
+-	bpf_reset_run_ctx(old_run_ctx);
+ }
+ 
+ int bpf_prog_test_run_raw_tp(struct bpf_prog *prog,
+diff --git a/net/ipv4/bpf_tcp_ops.c b/net/ipv4/bpf_tcp_ops.c
+index 926b29d36883..6b8ad08fa54d 100644
+--- a/net/ipv4/bpf_tcp_ops.c
++++ b/net/ipv4/bpf_tcp_ops.c
+@@ -207,11 +207,11 @@ BPF_CALL_0(bpf_tcp_ops_get_retval)
+ 	 * return value chained across the bpf_tcp_ops attached to the cgroup
+ 	 * and is this program's saved_run_ctx.
+ 	 */
+-	if (bpf_in_async_cb() || WARN_ON_ONCE(!ctx->saved_run_ctx))
++	if (bpf_in_async_cb() || WARN_ON_ONCE(!ctx->run_ctx.saved_run_ctx))
+ 		return 0;
+ 
+-	return container_of(ctx->saved_run_ctx, struct bpf_tramp_run_ctx,
+-			    run_ctx)->retval;
++	return container_of(ctx->run_ctx.saved_run_ctx,
++			    struct bpf_tramp_run_ctx, run_ctx)->retval;
+ }
+ 
+ const struct bpf_func_proto bpf_tcp_ops_get_retval_proto = {
 
 -- 
-2.34.1
+2.43.0
+
 
