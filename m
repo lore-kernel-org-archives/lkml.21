@@ -1,115 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.150.161.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124389;
-	b=w/QhNnKl2sy+lZcj6frGaaZqaeW2jjdYQq52/6iqjiCpINM8O6NOdochmeVzu43Wul10
-	 2LXN/sJKrJMD1OT5LNT8AUpFAeFxkMAUYy2u5yqZxxgixH/bqDt499PBwM4F4yBIVrtz7
-	 xcSS25+UuGUig8gJ3TWXpSFEGai6IUGrR9qwHUFehY5dLNNNZ7nPy7Wu/eTma2SsAcGc+
-	 lZzSAOFSyd9K3Ca6+UB7OlgIbjen9JM0x7ZiufjpO0m1mZyX08b7VySIodUaQ1xIn297A
-	 27WGOxXUWUZnGg3Hm2x7nCdfbyRS63ZveFthrnt50yoUnzXTqGRUJ2xNQkSj83c+ROg==
+	t=1796124411;
+	b=T9pL3Mz2819VVHO8JYdI+dnsRTXplb9vwBwCgTmXbGOCqfsccxfyBHUkiBvARGcvNDoV
+	 VqCKo11nqiDgyzbryLP7ixyv3c7/NIA5/Mnmu0GGh2N/2rkEO2Pkw10APjiD8rui+QPwq
+	 uHGZvQolefbJJOtFpH3fQ8H/A8+5o3PktCt8sxwBq854HsY/lPqsE/HuMIn2goEmI8Mqt
+	 BnKW+rLVwEk7mrHvzsvv1hItnlq+jQAUoYaekt1a0w29VS71KMvOSmpSuneOxrHvcEGHd
+	 M3MNxpCfmqSZc/iWwCuQX+3SKbpvdaYfiNHgrQsR9aUzWetc36PaKb8DdUzk+m/FsMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
-	b=bE+0WodS2FQDwNyHsk548IJP2DWlMoH4vbgKILVvhQllhlgsEFMEYXHLb++mqUnY+GnY
-	 1sXzupUkGJmkpETkTdIXnLCe8u+xJ4imrnxjCb1ajSH/Avs91PHP59Kdcsyb89SGRhMRD
-	 QTifezJd7Z8IWpMOSYigaeqUw5GHKHLwmEvXcM+DZ8WMU7C4yzTXQ/hMJ/sKQZUdFP/OE
-	 FcVRxHT4a7lOk2qiIb0aQ+XPZ8lL+Vd4Hb6QKhDkfaOxEX5B3nMNiuvcHa0XprX6NL6G5
-	 5EujnbTWeJA2e70Qc+25h6biKZnn3/I9EqZuXBwoHhCvQj21L8Yg6inP4A0drHaLN6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124411;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-OriginalArrivalTime;
+	bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+	b=bi0I25xzDhDgi4cdIQlhWlhVr/vLtL6u95oeRp6Vgmf7O7xIqWbK+DxJtbLQYyFwov5R
+	 Atbeitz9rNgcjgcrVPCcjwmcd6x6xhQn8P1eX25v4vpFqjq96QD5NlTaq5lRHZv0gd+LN
+	 yXZIz1yYXGIVwCpArsUNyyRsRS8qnEZqwZOf+rfCb3VtAQRIM1NYudmSFRnLGOViPsyhA
+	 5phdG0Hn2c82TMSRSgMEwwDKtWOXeiSzWtPadBrC6+Sv797nKvDMwYFGRKsG6DDDNQGYr
+	 Ho+p2bmvJh4geRX9v1XfF8ajKBIYwoQ+N6jX+KCsi0SiJKtuYbA5A3/MVSFAZX9MGcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEWMP7nx;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=einfochips.com;
+	spf=pass smtp.mailfrom=einfochips.com;
+	dkim=pass header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b="BowXg7S/";
+	arc=none smtp.remote-ip=216.150.161.27
+Received: from naesa06.arrow.com (naesa06.arrow.com [216.150.161.27])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83018606A685
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:26:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83018606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F15606A31A;
+	Tue,  1 Dec 2026 11:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F15606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=einfochips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=einfochips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEWMP7nx
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so1668214c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:26:28 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=BowXg7S/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124388; x=1796729188; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
-        b=lEWMP7nxfqMqdfRUPTNquDs8qk8Ah8M53p4opL1jqjykQb20zwtKDrnsQcmbcvoiyx
-         Ka9w64OKv4uYrEsiZb4RChuIUWXchDHP45uN1xsErvO06SR2iS1zG7AMTKcsxaWUw4ZQ
-         VkAcWy0ifH6xnucCj7ibiaBoZpJpkewcFyK7sTw7P6luKuyqDaxE994sI7aFEMQP9Q0x
-         6fSzX+v2scxrYdimJrDbetKTFG2ldRvQI9FRFQgscT/3vvx5a8xuwoZ7/PCLCjrnsbG8
-         5bQnRQgS/IQv3/EiCauQD6kWAXxNsOawsb4IWqP9BQHeXxXU0l6hLgOryQvcjpRaglH/
-         KlVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124388; x=1796729188;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XmINFcmbWw5Ki+5zwrwXg8M7RnbNqtZiZNzO+n3Tdlg=;
-        b=jobR19lcyjD+suwJMqslxb9an9NOSJy5iJTTL6kRyRaFAfaL8IzB4beKAEh0WLzcOX
-         v3YC6OD2/sBv4Sd7yackoI+U7H4o1UvDc/ME1iUr/+B+eDu8Qs6pt7S2rUHHgWXY5fRN
-         oe0VU7HyIliCABsuR8yVycjd8whWxISqMptEDTZp7k8IMyBDNuPynLFwb1sHiHYu1gRp
-         /+nvtbvh//lwpwqhXaKu3JLDzx7CEO7vee//fNYE3woGzJuzYD1AEBI09hoatjXxX3jX
-         w9czvUyMOBNNu9/8rqCr1jiuKG94HSj0cy2T6WvxDE7XnaWpVzXiX+cF3h/v8Vkqk30P
-         RR5A==
-X-Forwarded-Encrypted: i=1; AL+hErFcj8h9wD7MJMKn3baGd65jMWfaSeeHWLF6+9FGuIQ/I2L1i0HWFamxnbhg8qSm8zoGM9nKNz+1OMiRG0k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80UTeLhlJ/3L+5jsUysyxS7S2zgN6cEd1t4gGiubxR3nq5uwGO
-	+rg8a3pBqbjzfeCWf4+Na34HJXCEhIs7uJnobP9NddG3XgMj59QhDyU+hMs5YQ7sbAzxZavs
-X-Gm-Gg: AZFdTZfIKFj9QDpKjHkJeiEglQRsNlNnlNtxmDdPvkfiX5kHEhPAgkMfHKwPldKaOXr
-	mpfjfUvWXXUcFOA5/qB+2aYLU7zUhPS8BsxTeFTwTNbj6Rc9Upphm46wPSv0esqR/3gnGqM2psG
-	H8wT6qbd2z/QVH3T15xCSvOII1ODs1r8Szj2ftj44Vpc43IsH6jljaZK+PMDEqS6pIXNY/SKv5D
-	YSN1zJDvCF1OgCDQfrgs71iScS4JE/mlDV/2uA0g/109Nh8FKgBaI5Si76kKyYRq+mp9zR/CrnE
-	F/WM0v6LvdpHFvplgp/ogAIMC6T5iBw+q/jpStSDZar0Ifx5olI+oe+khUcmniPjM/BRVj2k8Sl
-	BiXJygEnEfWozJB46phXxiqjpm48tWpOKt2yxhH7mbv1QTe/z7OS6nsGhKEPJavaeSDTB08uzWP
-	UYtXUiJQUjBm7TzNiu76Te2tjwHGpQRFAXG9fbmyCqmjg2TsaX0r6Fy1tRTV9Qo3sv9v8pdU8nf
-	lQyLm3gW+xILPzwbECI8zzLErUOeWJeVTBbB2As4azCfozcwDAGbHy/Z20bj6LaRzrXdmKm80qt
-	q6lCJhjAV/+iyo/FjnibxSn28uY02vbQyWud7zvY
-X-Received: by 2002:a05:7022:7e8c:b0:14d:c53a:f6a0 with SMTP id a92af1059eb24-1b55689eb35mr37611278c88.13.1796124387462;
-        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
-Received: from localhost ([2403:2c80:17:1e::206d])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm131563263c88.14.2026.12.01.03.26.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:26:27 -0800 (PST)
-Date: Tue, 01 Dec 2026 19:26:24 +0800
-Message-ID: <34e2e32da21148891df762ab186d1042.codykang.hk@gmail.com>
-From: Cody Kang <codykang.hk@gmail.com>
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
- Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Yao Zi <me@ziyao.cc>,
- Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
- linux-clk@vger.kernel.org
-Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
-In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+  d=einfochips.com; i=@einfochips.com; l=1360; q=dns/txt;
+  s=NAESA-Selector1; t=1796124411; x=1827660411;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+  b=BowXg7S/Sj1c/0fpibZlxgJonp7ZfJiJnIgVgL9Y8VRah+PcM9JTmyYp
+   63r+2ulhzo4m8m/AmbhnaakZTyRxJUDh46cglT+e3EVncUEpIBIbL6dTW
+   0ZdR30Bv9j3ImAEK6NY1nMVuVSzqVwkzsyDVHRew/4kW9GqHMo+eqDdwA
+   ECPtmu/kz/8VooEjzo1I8ZV+EDhOrFEMv/Mo5DU8tL6sSAE5GYVk916Uo
+   rB7hCquSbkFll70jD+k+5FUBPpHVigz/KcWSKLSoVOzgh7f2qaQXSL2+h
+   AM0xYguA8tigFOs1y1RXS8BRq+Aq0d+RLMB2w23Q8bEqR/OpJdq0BaPFr
+   Q==;
+X-CSE-ConnectionGUID: E03kLLj8Sd+Bu41GZt4LMA==
+X-CSE-MsgGUID: Zi34aD51SWumV3xJmrom0g==
+X-IronPort-AV: E=Sophos;i="6.27,244,1787032800"; 
+   d="scan'208";a="70283488"
+Received: from unknown (HELO eicahmirelay01.einfochips.com) ([10.100.49.50])
+  by naesa06out.arrow.com with ESMTP; 01 Dec 2026 04:26:43 -0700
+Received: from AHMCPU1888.localdomain ([172.25.5.100]) by eicahmirelay01.einfochips.com with Microsoft SMTPSVC(10.0.20348.1);
+	 Tue, 1 Dec 2026 16:56:41 +0530
+From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Mervyn Pretorius <mervynpretorius.oss@gmail.com>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	Min Lin <linmin@eswincomputing.com>
+Cc: Yulin Lu <luyulin@eswincomputing.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Darshan Prajapati <darshan.prajapati@einfochips.com>,
+	Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>,
+	Pritesh Patel <pritesh.patel@einfochips.com>
+Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, resets, pinctrl, HSP bus, I2C and watchdog
+Date: Tue,  1 Dec 2026 16:56:34 +0530
+Message-Id: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,30 +88,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0437 (UTC) FILETIME=[D671DCD0:01DD8186]
 
-Hi all,
+Changes in v6:
+- Rebased the patches to master branch of linux-next tree having
+  latest tag: next-20261130.
+- Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
+  from the board dts) so the SoC dtsi is self-contained, since the I2C
+  nodes reference pin states defined there. Also remove
+  eic7700-pinctrl.dtsi from board dts file.
+- Removed stray new line after aon_i2c1 node in SoC dtsi file.
+- Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
+- Link to v5: https://lore.kernel.org/all/20261015125454.1381941-1-pinkesh.vaghela@einfochips.com/
 
-On Sun, 29 Nov 2026 20:32:12 +0800, Cody Kang via B4 Relay wrote:
-[...]
-> Their Tested-by tags were given on v3. Because v4 changes this much, I
-> have not carried them over: no patch of v4 has a Tested-by. A retest of
-> v4 would be very welcome.
+Pinkesh Vaghela (1):
+  riscv: dts: eswin: add hsp bus node
 
-For those who want to test, v4 is available as a git branch:
+Pritesh Patel (5):
+  riscv: dts: eswin: add reset generator for EIC7700 SoC
+  riscv: dts: eswin: add clock generator for EIC7700 SoC
+  dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
+  riscv: dts: eswin: add I2C controller support
+  riscv: dts: eswin: add watchdog support
 
-  https://github.com/OpenHOX/linux/tree/k3-display-v4-test
+Yulin Lu (1):
+  riscv: dts: eswin: eic7700: add pinctrl support
 
-The branch is drm-misc-next (5ce32a0c94a8) plus:
+ .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
+ .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
+ .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
+ arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
+ 4 files changed, 1412 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
 
-- the 16 patches of this series, as posted
-- the clock patch that Jerome Brunet applied to clk-spacemit (patch 6
-  of v3), which the display needs at run time
-- three commits that enable the eDP panel of the Pico-ITX, which is
-  not inclded in this series.
+-- 
+2.34.1
 
-The test cases I run on the Pico-ITX and the CoM260-IFX, with example
-commands and what to expect from each, are here:
-
-  https://gist.github.com/codykang-dev/8289822363ed977d18aa4e7cc1e6f5c3
-
-Cody
