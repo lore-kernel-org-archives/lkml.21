@@ -1,132 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796091648;
-	b=hqNPhv39C/h8Ayi8UaUBCFrLC7CD6+rQ5cWJs6wnjfJsUGHp9Yyfts3NYFmfQPM3m06j
-	 KdzxIGjsM8c5tUgW3qfnpHw/CkRYgYxfoEzxlkuP2ULe7bVFuSmhCJYYLebvL3h4Zxksi
-	 Br17x3CR4eWCasLuOPUdszivnPu8Lx4OVWA6bGsgDhyPwbFJTIFOE9B1ei7dq0FEmLofE
-	 zaURGTDNuIBegnkUx/mLZRUAg6MpZGBXr5C37t1qwgyQ/RemypN+73Q7phgkHavcismXe
-	 S3bsbsXXgAZYJmIuocmHtZ3eMNGVaK1zXwjvHi22I+mUn1QDsIzLmJnTGSB69hYu3yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796091648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=TZJOk/xcNXMV+GjPs/RoEL4GJtBhGv/NQAioqoypxp4=;
-	b=5CRI0j1cHqV3P/LrHstFzop2U1zbk6gNICz6dv5oDZCOrTcwJ7wbqVOy7VOWjMm12zGU
-	 iQi+do6zhbFDlt8H8wH4lA0qfRkTpUC1e0OEbwnGR4lOXDxZo0j8r7q18hnH1Hycx2pqv
-	 +PHv6PjJyxVPN7oDUdoe5zi/W97f9mkLCShvWlP5ksO67BqQgXN0zHfF5I2BKV5xpAsbP
-	 y06+jUNQO0X2IUNZTKHIYlz/+0x6Kq1Bd6EKifTZUu+iu4ixwgiuV1WILWx3BwuMC5KgP
-	 tRdlvGpI5NWc7tNHzV32dvfh06ajl1xuWIpvyEQnlo1Y5FRrOELoilED0banYYDCCKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="l+ra5/9T";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796091739;
+	b=cISk5QHMaxZFCpx7wcRZKS2PspSDtHgTYfDIt/pZZa8+vMHDBspRdcnpLn1xNsumAiKW
+	 w8jJaxHvUszPNN2VoGtrtQIHthVSnReL1FGJpnHAUGkIr+MbCCqx9u1226FMOZBgwGdCt
+	 Rnftv24ybKyMcvNt7f3rDgB/6GuTO0VawlVFyyKru1qzO68goLU+AyCIbrnWEyPF33tub
+	 klDQflm1QRMOkRKJH7lEiCIAKy4VWXn1JyLS+P4IdBfYi+zPA3vKlfUnt5Elkv8cAjvZd
+	 ulPVSriEkwJ+96EYJhvm6Umd5ZKk+TdQv8lty34fRQSl0TxMODHEuJ2qWQHgPvrcfIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091739;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ciklPKWJvzIHqMlwB7uuSnA28qih0kqUDmvYVLtgOZk=;
+	b=oJcl/avYHIEdhJ+7cuxXO4lemFwJtqRjF5Z6bzRXuCKwtmzLLGzKV6isXbEOBcqe/SBm
+	 TlefqtOmOaT8/64lD8d6aPIocBmNyykrnfYpO8F/nN1lS31pkJDx9ILoYp7OFGlFwN/08
+	 7nJ+uCm0BNurXkaTVyURa0kNl4mpJzEWToe/6rCBI3R1Vn1/wLogSgN12Cj2T2/LtRhou
+	 H6fvCTJZMJfcyMOyDwD4bGmMegnDHFwLLrKukcmjS3kA/T6bhjBzFMVIWFDKdhBsdfu9A
+	 1ehssj8Tr1zneAe5UfDNENotYdzAxx7Ba1ar4qTbH+bpzutlckkGmr0WmJteQNW7Xuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pFUO7adC;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 634A7606A320;
-	Tue,  1 Dec 2026 02:20:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 634A7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1618606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1618606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l+ra5/9T
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pFUO7adC
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cde1479f76fso5932479a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:22:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796091647; x=1827627647;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=TZJOk/xcNXMV+GjPs/RoEL4GJtBhGv/NQAioqoypxp4=;
-  b=l+ra5/9TV/RWVHsCoOt0m/g1o6BZb4YzLhg/75HRf8ziCi+JT47P15G7
-   XqHXYLh9Da75vTQE5r9YXs6v4GTN6OOYH/sugQqloVqVvb+RWGxvF/yJe
-   4bofH6y7aiasMiBb95AYg2RJv1QMFcMody4IbZcY4JMHF01avUOc+GZRE
-   CIsA8ALciFKN8wfKx71sIBcvZQ8AreWESL/jLSqDbt0dAVnexyBww6RUK
-   qd9R5n+jXxywf4yHXl0CuncojLDIW9rWJckRz1sTe+NQE1/JX5rFPOHGS
-   9ZdadoNDcIJtrHmaaeTxO+O8X89PAx7Ku7TTIhlcSIJwa4RptyVnmzFAn
-   A==;
-X-CSE-ConnectionGUID: 1LrJ2qwjS0eDrbTq2Ir8Qw==
-X-CSE-MsgGUID: 79HXQO+xSKaTngN2tM9o+Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4852853"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4852853"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 18:20:47 -0800
-X-CSE-ConnectionGUID: KRtKahU1RHScrRhFV+/czA==
-X-CSE-MsgGUID: 9ji/c9NESNWRQ1RAIzNnGQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13592464"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 18:20:46 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 18:20:45 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 18:20:45 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.66) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 18:20:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OlXbb/no7vxB8hlCtPWstoA3UI8oQxzGznLJKmmld0YaQZADXC0sZ7i1aC+RuSjxqQBe1T7y8GTrU59AP77y1JDzfQKKYZKMuWk4rKhOSkDwh3nULYUrsmba8/TZV4KSNwI5WWYGUqMjm1Kgx3HPspBKV7Vc979RkMgLvC7TFMfM8VrpravYaCegYhp07LCk+wxTzVE8JR8kcvNRdyhwFYMVqxaW8Rh454+8BueK0/IN6iYXEh08p0KN4bzWBhwzNXomYTLjeQOteHu3tYvahVE2V2lB1xAWR8KzpHy5v5jMV44j6LCZwoKeCIJ2JOZ+arQtVqEe+U3s+VRGJGqfsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TZJOk/xcNXMV+GjPs/RoEL4GJtBhGv/NQAioqoypxp4=;
- b=XghbSadvR50Z91cpjQJ5wMbtLHzoFxHHNh2cPmMEWi3WXDc7tBjrf+GkyYSQHLPk1f5nPLnXkCSpXLchUx3gSvTued97hz1qUMgibYH3bJlxObk/R+ln5zrlH30GhilDBNLuCfLuKmvlGbzWUAjKBzKwau4GWmwq4oMGFNMUTINB7x2YWbZfbuwZK49k9RkghoR89//vVKbsSpNc9pg5+Xyo/YJBrk2YinGMN+DN4BMG6R9qSSX3wWvuO5CqTXk3U6B0ipHwnV7xE66xX8HE0zTotGiT9u66Jj1utJfHpy8hm5Lq8uUm5PI5ovZP/6aBEovreDfliEJ3OZeMoZ03qQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by DS0PR11MB8084.namprd11.prod.outlook.com (2603:10b6:8:158::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 02:20:42 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 02:20:42 +0000
-Date: Mon, 30 Nov 2026 18:20:30 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 00/14] DCD CXL Series: Dynamic Capacity extent handling
-Message-ID: <aw4u7uT-0QW8DHob@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104230445.66625-1-anisa.su@samsung.com>
-X-ClientProxiedBy: MW4PR04CA0289.namprd04.prod.outlook.com
- (2603:10b6:303:89::24) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+        d=gmail.com; s=20260707; t=1796091738; x=1796696538; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ciklPKWJvzIHqMlwB7uuSnA28qih0kqUDmvYVLtgOZk=;
+        b=pFUO7adCKunNB41ZymV7HMfn3N9MGcV7Gam3cmbTVpNMpykINSY/+ODmHBBCCBrn9H
+         AVP6oSMy67mJGtkZAHilB8jrZcNKYMLuKN1p3uWdffT1RzeVRUcYBlbunYeNVl69USKo
+         aaUOeMnGuXPnVnyVubzLMgIg+3PWfJ70fTInupu4WH0Z0tlw48QdoS58Q5YXGqXscmqF
+         bd8I58wx2E7TDip8zP/liR3q3icPpqnFOzhfmNqMkltqfSJJBUV63f60bdpci+g4Z9IJ
+         BWbxTWOe/jNZXuNXcCNpic5RwLWODBe7NzzP24YHpC5b7pKU23Wn8XmOdONdH+Hi9Cmj
+         rYfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796091738; x=1796696538;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ciklPKWJvzIHqMlwB7uuSnA28qih0kqUDmvYVLtgOZk=;
+        b=vKxsaPm5cAC3A3qpOnsUiI97BPyfY7BJhMszwyNLdf0rxQ9fXRfYS1bqlaRJXZs/u7
+         4gbzgri8Acs41P/MkSpNR5Jee0PFFT9V26CTaWWhCsBJIQTc2vqZ7eG4husNJKHzEFSH
+         m0+YGauhdTzpbPuSe/5junx8BtjrouNDBCrH+tEKIKzjhO+n/cHHEIQc02tsBKrfA6Ad
+         iT3HOOkEVuPRNoN0YzvtzCpYEF5muSe3/QmqJlVbOfm3OIRpAl+TJ08GgdsEzamn+Bs9
+         5ig5qMTOrc2t3Gh1JJ/alyoD/4pwcQzQnBBHBqqaCPY0HGYjciP6ip2xOsRzO5oxYGUx
+         ckaA==
+X-Forwarded-Encrypted: i=1; AL+hErEChCSvkZbRlD8LeJM3qbfD5qZIusvCYpQPELQG1JPOKODXhVESuix2yk1KO4B2RAXW9eLdjpDuBdFsBzE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95SmFjE/fK1V30WPmJPg/vAU7+2foBiUKBCAfPKRPRjvfz4M8Z
+	1kclzf+Xh5COnrmv5u2lURaJ7Gss0y1Tzhas4DBBZ+YdOdf7vphY+zWc+/d7CA==
+X-Gm-Gg: AZFdTZd2kzQO1tl2TdBE2nUKruz7d7G5jSYOFHy5CLmaYLcERPrNBTtkpaLIHIapQSs
+	DkG1a6fMkn4v8ijuk4LVYWB6J8MZuT7k4n+x5Jx2Gm6+iYfxG/Cbv1SkeIhhqTNGBs0b0/o4BVv
+	T7NAWNShZ8na6k4RJaoFmCbtUqkaNfP/TZBjfyycJJJNl2qHRVfpnh5d3qQw5P6h3DZ46QEhmQS
+	zbsNBzdPerQLKWWHgavJgvyXbKuW46fE12VUcnNL/pW+e97O9enGJu9e0hlRNCYQM6qcH10qC9r
+	Y2z+f2IfsAMMjq3hVPJIlHcdG0/pCL+DT4LVbzo0xpfIAfDUfR8b003hHB7dsDeV+/e5WTBaH1L
+	Hd6zolkc14HoGBZR4CNYxW1W3fAjJ26cunYwgE4crG6FC6uK/c17aijZw+JoCgGr41U/L53wlKb
+	uaNPOtaRSK89TOvy1ZUx/6hfEhqZ0/n8ARGYTHROJKFqRvVDHv0cqEODdvzxFMgGqCaAOD0TQAN
+	nAQO6DTxTGd26mhktuvGGy1P3iKXpd0G1OEE+sAIHZsPHVPhtHDO4BRaZJyqcgPd3qBcvrOhzEW
+	X+2+PBwdWT8txaJtZB7hj3klvLJVySueE4+h9QiKnTG8SrzPSz5bvfo+DqIN0hNP5zvcx+my4uq
+	/0wWRZPrwyHVThYx3nrpDq8NfxD0gDdI63HYwTzLpiA==
+X-Received: by 2002:a17:90b:268f:b0:3b0:d0c5:c110 with SMTP id 98e67ed59e1d1-3b41c95ce7fmr34345709a91.56.1796091737965;
+        Mon, 30 Nov 2026 18:22:17 -0800 (PST)
+Received: from LDYT9Q2G2M.pvgl.sap.corp ([2a09:bac5:cad0:1caa::2db:4c])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d05782asm18051921a12.24.2026.11.30.18.22.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 18:22:17 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v3] cgroup: Preserve sign for fractional input
+Date: Tue,  1 Dec 2026 10:22:11 +0800
+Message-ID: <20261201022211.7609-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261126065958.89207-1-zhiqizhangg@gmail.com>
+References: <20261126065958.89207-1-zhiqizhangg@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,104 +103,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|DS0PR11MB8084:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8a142e61-5555-4186-fae0-08df4f51b2d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261022105027099003|261026121527099003|22082099003|18002099003|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: NWI8nmaKvakYEWY46P8wU9wNKkDoEgis/jCmEkwg/W1F0GEvUEeE/KNTt9cEEMEoVKSgCFq8iPOKzMAXNo6gV9Z+gtoLBh8ck3E02TwblZ7YMxCSANIAwqfNY8T7CP3/rSBZOS2/3O/9UkL4vhI1Yzi0OVr0LH0h9F4rI8RiiPE6Uo7Dsz6orWvBESO/GAoLelziE9nJKzHEqm7+Ll3HHXDrrmKpLC2B6fIom1d6gLBpHyZ5Rz8o+gXEWWOvCY4YX9EBWrISEwwGCUgxJ8OnXVHxBB7B6XYCQSoKQCF6dysqps4jLRxYkYChHxaYY2IfQxsW7Iwba3ovQEfEshk1WHv1Cz4JHEP5UmtvjInxYrH9PDMoG/lleE+f3mxoyLglbT97Kw+9FgUI/VcBcqDmkoLkoOeU0jRP1EBKgJKRA/1QSALDQsMRKviN5KLu3s27NRQ71oDULP0pHjnKPWMNKGdbQYYV6ul7DfYBnmcmP8aWkUfFzuIbzqSY9fK6t9p7VUA7mjUs4MfXNltr+3uJ5I9CAL7mRw8kcP8oHiUvwHIMl7lS6uMauZteEWivVM1YZZy/0XIpYFfvtcolabmsKrDnaYeOnMcuMli0ZUhKqTVG61uMG8+cgVsTRhQDGBWTMrXUW1cTLtK1wfyHniqGH6SjYbFSlOOR4FoEFJXvsJM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026121527099003)(22082099003)(18002099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UVW3KEqYvBjbNNDZ6XBYEqbIL1bbfnEL+Jnbjr9doxOgt8tFw5cbP7TjOoEs?=
- =?us-ascii?Q?HtuyHGMaoql3LXt+bGMo9DSFnsUddvoRf2W5ftROhOBRxRmxnoS2yNbVp8eZ?=
- =?us-ascii?Q?6LS4YzJlphE3MpsU/MHUq93v7cc5AQhGZeGRueOA2nHZ1a4HjKy9iUDyKjhs?=
- =?us-ascii?Q?5tuI90QeoebPs6Awwg4i06812bIGGVgt/t/bd73uWHWUs6pQ3mCVfvxUzK2q?=
- =?us-ascii?Q?ASTgt37F0+0J3hSRb9kxsnbzTSY794JbclNJDnsn8PZROfvKiTUWkCrve7xy?=
- =?us-ascii?Q?7haLIfRLJU64Ch7ZO6QcGwzirPNB3Sd2KqdAdgusWK+gTu1SMXr4MvMuOQon?=
- =?us-ascii?Q?BM6OuLOcpRRlCovNCpVaPH9OgZl8ZOCZpacfvdCoKfF8xDHAEIY750i9YLIA?=
- =?us-ascii?Q?KG8wyVGTM1fYRS2lvXFgQHHZnqNE6/2PPqLl4kLCq51YpWaQVKYnX/y1rn5y?=
- =?us-ascii?Q?jNWAIWoUsDsYi25oJTZ9qEy8mLt3zgja7P6zpPZkIubxu4+LvwFDTsx9b5mX?=
- =?us-ascii?Q?pDS46sH0ikJQPFCjH8AN5/LzL7MJQNvAHGzYYFjemBlNunLvJWB6ZYa2nV7z?=
- =?us-ascii?Q?0ZtxcHHjDDO7tC7/QVbPRCw+77lV+6+KhI6k2xJhZZ/35Q+H+i1+gskgQT+N?=
- =?us-ascii?Q?G0uwsFYlUAitUDSpC0uo0TVxDUOoP/cUb4MG/eKy4pu/N8sjA8fIPIS/E/7T?=
- =?us-ascii?Q?DP3Y3PA7IwP9xKNrjDU+ra1337j7VeK7hAd0wtE9K2JQxpOUH/HFVzXndFYB?=
- =?us-ascii?Q?bsSA2tYmMxjW/Az4lofOLkaaUPIDX5c0HUlAHidKhg4hcl0tivUubfJ6mtK8?=
- =?us-ascii?Q?1BarfKoYGXby9pEjykk/G2Q2jW2GU3vrhXOCMP2pXFwAClwJ7JUvcupM4NFm?=
- =?us-ascii?Q?Z0XnygYFkRvLDQjDBVZhr1c+iHIcXbOdnA2at9JxTobm9Tb+FzYzL0f01vWY?=
- =?us-ascii?Q?lLVkZVTK+/O5M8q0+tyIMYCggmVxbM7t3PTHmsj3VGoTUS+1C+26DzTmNrNi?=
- =?us-ascii?Q?qGd1ZU6cTtpcZ7KsoxZmnS4vyrDaDEcNkpT7gGOajgTqP1Gd/V14VLn+fjoN?=
- =?us-ascii?Q?JAACUoMljsAoJHmzPf2vUk/bjitATUf5sbXeJBl2CYvRcDXP3z8qVQuKl+vL?=
- =?us-ascii?Q?gpHwsqaYHWwwbk/G85QVi8i5jJPHse3iepVDgck+OEZJuY28C2bbfUpSEw+m?=
- =?us-ascii?Q?RxbN+cCUUcyBwgPW6m3CWX45Fff3sP4Kevlb2ZewuZCQYeByxqunXWfFpj8e?=
- =?us-ascii?Q?PpK97MQ93HzsbAXzEWqd9BeqIk/FSWpyb7j1sLFzvy+WiwurN+93Qr6Ff8Wu?=
- =?us-ascii?Q?jFX9uWuSkeeRckV4jCI2v6kgVgB7eXUhEMwvKwJi5zqSP6rLmyG3xxKxLt+f?=
- =?us-ascii?Q?/IFVqVXSrhBtnEo/wfuV6OJ9OeP+FRqmFvfukc0D6wdLRXuwjgs2UadgqFw9?=
- =?us-ascii?Q?x6drN17m77y8qo06V/n+TQRsHkhhXlp0TY2aybZVBb+4zmZaNX9cqT1IdYvW?=
- =?us-ascii?Q?7yqe1mNfBuv7z0j3BO5qcaihVatW+h2bzRmPVZlMUSNGj8nBhqRWUZkJazje?=
- =?us-ascii?Q?Pbq4Gj5Qx0JemZQdaIsZBksDKjKWzJbXz6ksH6RdAFNmFamRZ22vV+JLP/Xj?=
- =?us-ascii?Q?twHjUI0qK1Sqh+e4LZnKIcOb0Nxx1dgFPMgLb7BSgFWXvr9Yl5uBjTc7RRnc?=
- =?us-ascii?Q?R3Dp41epeJZ+EdjWZhv489LnaJL1lcd2GFypUoL9RAgxGJxYuXW9nvonYRpl?=
- =?us-ascii?Q?Lm+Elm7CNCvbmq1oix6Mk3IMOvYm8Yc=3D?=
-X-Exchange-RoutingPolicyChecked: EcRIb7zqsU5x0Bl2x9r/lmPj7ImQPSe0hJW7zO9H5uTvxu7RUyTaZN8hrOHagOGKXhooP7FdYJvP13yQsDkskI84BJqCr1EWM6sdnw9m4eLwUq++vVgWI3nq8ijfd1dVAXvWaUxSYNuw4wnhDr4pHwo7xVsHwdA2rrguK/3j+GVYRXarkrAZz0hm7eThr5dW1GmVeh/m6jtv6C7hU5uvinKVon3KU3r48qFpjcvMAJrsv6SzEEBGtl1/XQ7fjP7aX4mFvOqqJSTEZSvl7lG1OLNuwG9UItPGJSmkwb4CYhw2fxtT5QYObq2JnOt7nXQ71l/GgELGZ/qTm4RMAHvfXA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8a142e61-5555-4186-fae0-08df4f51b2d4
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 02:20:42.3961
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vxdDeLAhWJZW47q3m4Vk0MAuWRR3j0aMYEo4ut0VjYsMAUMjZOzGslVIxA6pdgKSidlC5SB+407BM3ZZ27oIeoREqabJyGvBi3lHzUQrJK8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB8084
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 05, 2026 at 08:02:24AM +0900, Anisa Su wrote:
+cgroup_parse_float() used to parse the whole part with sscanf() and
+accumulate and round the fractional digits separately. The sign was only
+carried by the whole part, so "-0.5" was composed as 0.5 and "-1.5" as
+-0.5. If the fraction rounded up to a whole unit, "-1.999" at two
+decimal places was composed as zero.
 
-snip to chat about testing only:
+Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
+values. Losing the sign lets negative fractional input bypass those
+checks and be accepted as a nonnegative value.
 
-> Testing
-> =======
-> Build: every patch of the series builds drivers/cxl and drivers/dax
-> with CONFIG_CXL_REGION=y and =n.
-> 
-> NDCTL cxl_test:
-> - no regressions
-> - cxl-dcd.sh also passing although ndctl set is not posted with this series and
-> the tools/testing changes for mock DC regions is in the follow-up series
+Read the leading sign once, after skipping whitespace, and let the whole
+and fractional parsing operate on an unsigned magnitude. Compose the
+scaled unsigned result with overflow checks, verify that it fits in s64,
+and then apply the sign once at the end.
 
-Hi Anisa,
+This also catches a large whole part that used to wrap during composition
+and be accepted as a small positive value.
 
-The hardware testing here is great to see. A real DCD driven by a fabric
-manager over MCTP, covering a multi-extent chain, a repeated tag, an
-untagged extent on a shareable partition, unbind, an Add with no dax
-driver bound, and recovery after a reboot. 
+Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
+rounding across a whole unit, rounding to zero, long negative fractions,
+and whole-part overflow.
 
-In addition to that I'd like to get something the CI can run. I get that
-nothing runs today without cxl-test changes, and some of the unit test
-depends on DAX, which is the next third of these patch sets.
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+---
+Changes since v2:
+- Read the sign once and parse the whole part as an unsigned magnitude,
+  instead of fixing up only the fractional part after signed sscanf().
+- Add overflow checks for whole-part accumulation and scaled composition,
+  rejecting the large whole-part wraparound case reported by Tejun.
+- Add a cpu.uclamp.min selftest case for whole-part overflow.
 
-Here are a couple of options that work w DCD still disabled for real devices:
+Changes since v1:
+- Rebase onto cgroup/for-7.4-fixes at 05afa0c55015, which includes
+  4ac4766e93f3 ("cgroup: Fix divide error on long fractions in
+  cgroup_parse_float()"), as requested by Tejun.
+- Extend the existing cpu.uclamp.min parsing selftest with cases for
+  negative fractions, rounding and long fractional input.
 
-cxl_test mocking:
-We could move the DC parts of the cxl_test mock into this series, with DCD
-enabled for mock memdevs only, so the add, release and recovery paths run
-against the mock and a test can check the tag_groupX.Y, untagged and
-extentX.Y devices and the responses the mock receives. This can exercise
-questions raised in this review: a tag spanning two regions, an Add response
-that fails, like an Add before the dax driver binds, a release during region
-teardown, and recovered extents that cross a decoder. (plus a few more)
+Validation:
+- git diff --check: clean.
+- scripts/checkpatch.pl --strict: clean.
+- Built and ran a small userspace C harness with ASan and UBSan for the
+  parser edge cases, including S64_MIN/S64_MAX boundaries and the reported
+  whole-part overflow case.
 
-kunit tests:
-The kunit patches queued for 7.5 already adds a stub mailbox, which makes
-a quick* add for: Add and Release responses split across payloads with the
-More flag, extent list paging and generation retry, and the group
-checks, and a zero-length extent.
+I have not booted the patched kernel to run the cgroup interface selftest.
 
-* quick may be unfair, but it's based on my recent experience using
-ai assistance for the cxl kunit series. Also I'd be willing to help out
-with any of these piece, cxl-test, cxl-dcd.sh, or kunit cases.
+AI assistance: I used Codex to adapt the fix to Tejun's v2 review, prepare
+regression tests, and draft this revision's description.
 
+ kernel/cgroup/cgroup.c                    | 38 ++++++++++++++++++++---
+ tools/testing/selftests/cgroup/test_cpu.c |  7 +++++
+ 2 files changed, 40 insertions(+), 5 deletions(-)
 
--- Alison
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index f6df192417..c94e7488cb 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -36,6 +36,7 @@
+ #include <linux/magic.h>
+ #include <linux/mutex.h>
+ #include <linux/mount.h>
++#include <linux/overflow.h>
+ #include <linux/pagemap.h>
+ #include <linux/proc_fs.h>
+ #include <linux/rcupdate.h>
+@@ -7541,15 +7542,30 @@ static u64 power_of_ten(int power)
+  */
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+-	s64 whole, frac = 0;
+-	int wlen = 0;
++	u64 whole, frac = 0, scale, abs_v, max_abs;
+ 	unsigned int i;
+ 	const char *p;
++	bool negative = false;
+ 
+-	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
++	input = skip_spaces(input);
++	if (*input == '-') {
++		negative = true;
++		input++;
++	}
++
++	whole = 0;
++	p = input;
++	if (!isdigit(*p))
+ 		return -EINVAL;
+ 
+-	p = input + wlen;
++	while (isdigit(*p)) {
++		int digit = *p++ - '0';
++
++		if (check_mul_overflow(whole, 10, &whole) ||
++		    check_add_overflow(whole, digit, &whole))
++			return -ERANGE;
++	}
++
+ 	if (*p == '.')
+ 		p++;
+ 
+@@ -7565,7 +7581,19 @@ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ 			frac++;
+ 	}
+ 
+-	*v = whole * power_of_ten(dec_shift) + frac;
++	scale = power_of_ten(dec_shift);
++	if (check_mul_overflow(whole, scale, &abs_v) ||
++	    check_add_overflow(abs_v, frac, &abs_v))
++		return -ERANGE;
++
++	max_abs = negative ? (u64)S64_MAX + 1 : S64_MAX;
++	if (abs_v > max_abs)
++		return -ERANGE;
++
++	if (negative)
++		*v = abs_v == max_abs ? S64_MIN : -(s64)abs_v;
++	else
++		*v = abs_v;
+ 	return 0;
+ }
+ 
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 369d4930c1..b622f99796 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -819,6 +819,13 @@ static int test_cpucg_uclamp_parse(const char *root)
+ 		{ "50", "50.00\n" },
+ 		{ "0.125", "0.13\n" },
+ 		{ "0.999", "1.00\n" },
++		{ "-0.5", NULL },
++		{ "-0.005", NULL },
++		{ "-0.999", NULL },
++		{ "-1.999", NULL },
++		{ "-0.004", "0.00\n" },
++		{ "-0.5000000000000000000000000000000000", NULL },
++		{ "-18446744073709551615", NULL },
+ 		{ "100.01", NULL },
+ 		{ "abc", NULL },
+ 		{ "0.5000000000000", "0.50\n" },
+
+base-commit: 05afa0c55015b3c7f3c2136dde7fbcfe5195b21f
+-- 
+2.54.0 (Apple Git-157)
 
