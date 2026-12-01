@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167671;
-	b=omAvvPUmlOnWUgHmO8bp7xvlxCQGoTMphMssJx9f7/d+J3NNDhL8rxCClxm4WFOOAXQA
-	 kZDvDne9bUcxDHWggetNap59e+Xms7+tRnTQiABEbZO9hSuF4Notaj+/Jqqk2YgOA+31f
-	 yw5KcOv08ERbOws4Je3U4uv05uJmQ1Khr3cogtBqOWMtFZl7ScYw431O2STw/eDZwri9v
-	 rEn+K5LCrQB9pWsAq5Inaf67PG+M3t/7gMqmB+d52qODH4wkhJbW/hrbjLRBralH44gk7
-	 EPsT04NUQnqwOAaFCtrcgOShbRS8sPUAgTKG1JDVbKj2UctC+N07WJ/OJHaF18/nnmw==
+	t=1796167673;
+	b=IKu0YZeuIZ4KUj2GYBpTYyRcK0PhXL6JuTdtleAtO9Yo5Q+qScBzFerXuaTEtJ1v7aBy
+	 k8uNpEkbDyOLVydB1GWkGn1oFO9hvD1aLpBJuFzJ87UCEb8bHmlWnxWh2UkkVbzomktnd
+	 6B21+LbewaPWS7dqZu+l19iCvFBQwbXQxvVeGJF7nxqFQ9vln4bupXLE1atq4UlQ13y0E
+	 zjH2C1H5p04whLlfaFjSX6RsoI2plAKLShsa0A3ZmUtxXOx++kkw3ajOwmcyPfDN/ldcr
+	 QMMq4Zqz5qRkPVO+mSCRrCwHu/skaqcM2NACf9YMfVHWb+0ScXiU6/GMHkT8uSP5Ztg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167673;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XyuGUm8teQmF9F2+D9lHVKrYXIVueE3FJUj7mYRXhFo=;
-	b=fkX6rYtkqS/V5NlZstRBC4Wl2eMoBfLOvVkpDcBAU7BUJGGpd4Bg2lTRz2g93GEZVX3S
-	 6IAMJdlTFZJLrOhQA75KhfGaApZ2dSDqjbwVODW8V2FyQ0ekt6i8QN41jb2e4TdYIQ8Os
-	 TU5W/gCRHnCsbF/wd/ztzJY8jdbS2P0of4aPZ1OuFMZoEPeTd6126hZEVFhF4W4LxvFMG
-	 N7T5ftvBZ+SJjN3YnW/y8riZPizIZQwFOvO9wQF2jGvUJQBbuyJe5RvHd85mo/DZue91d
-	 ZauNHZDJigpkOYL8Kc9VVWODOsHKAg9HUVO2x+Fj2SVhf2TGY5vkgRFi4CB1DT4k4DA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Is1VSYYVM3CmHgEP/uhRmGm9oYNwjRRCAPghP8/9TfE=;
+	b=cuP5xIyGvuKuAYdCtmTazQW29ZxWufhPi6lPj7ZtQLdyrasVFi3nKwsf4PULGc98DO9U
+	 yV6yT6/zkk9Olae6lQsDnQB3mdiq7ppY2ahQXYF/wQDh/4MRogFEGCPhcEb7WKYniRnu/
+	 owv5qkLNYdsRHqtbC5QQMvs/PE2Pwe3I3rLnNLXC/pdqMWf7XZHSr8k60q2NB1O7u7Z5M
+	 BoJpUdbYBgwnOaYJWMzvGSRUm7RDZdBMLoVWmLnAUPwS8tRwaNaiCfwH20qgDO89JmRZ1
+	 oYxlV3d0LQOZ2NoUIKmevRgeR2/9/V+WtD2nV4NBpdVwBNqekzWsws8znUo4MDR93zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzsGJeu5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D62AQLTk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FF1606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234C3606A32E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzsGJeu5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C751D1F00893;
-	Tue,  1 Dec 2026 23:27:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D62AQLTk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84E41F000C1;
+	Tue,  1 Dec 2026 23:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167671;
-	bh=XyuGUm8teQmF9F2+D9lHVKrYXIVueE3FJUj7mYRXhFo=;
-	h=From:To:Cc:Subject:Date;
-	b=bzsGJeu5ul5sQ6iy+CGBriuHgHWtM3nWBozPZc9kcV+bEUaYn+949GFv5fQZA8165
-	 +dfLcQMa2A0+MrkCkvrioXPlPucJxS6uQ/2CI9+7Bq54yGNpO7zEcty4dfBdanNTDs
-	 ALFHF9FO8iZxwKq4+/DQJF0sJp7vJ37efn0wqgoLPPtjGczrZP+q7PVOfNq3cjtPoM
-	 3IOv3VVCsYz7ajRhC23d0rTed5kutUyrmKItLollyM+5I0IHBBy8W/zMm8L+5MXMQd
-	 P4JeUJxebdnpEPQA0Cm7VFoBczfQtnTF6f9FXtKHR7pWVmZa+tpqise27AnzwmHr96
-	 Gn8HoCJyTs+sA==
+	s=k20260515; t=1796167673;
+	bh=Is1VSYYVM3CmHgEP/uhRmGm9oYNwjRRCAPghP8/9TfE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=D62AQLTku0rRfXyxIX+WZfLQQm+V6qt3Jaz0bu4QK2et8WdbcemhVCjwwSfkCebFz
+	 fJUKp25hkBMyQSGCwNPlw8jUQyMn6BNIFY5Y8qF9DWnzIZB/UQ14Ig32F94IWFRmc+
+	 6kpA6bI9JESd6315utEQqFJXSxvnc0mRioXO0dddQyX+2dRE4KI1yLEz/5jyQcy0CH
+	 GpJqSGFxksHa20+xNNJa96PeBRFZUclh9a/g6o1yum61j3AIxNz627huGKrnAFPvAV
+	 /nLPeSeQOBW0vE9n4XhHA39k9MXW1OA0SmGhg5uKpdpXxgJ9q+aPDrEfGI44CBMrOM
+	 nqUl5HnZZM0og==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 0/8] nvmem: patches for v7.5
-Date: Tue,  1 Dec 2026 23:27:28 +0000
-Message-ID: <20261201232736.537847-1-srini@kernel.org>
+Subject: [PATCH 1/8] dt-bindings: nvmem: Add compatible for MSM8952
+Date: Tue,  1 Dec 2026 23:27:29 +0000
+Message-ID: <20261201232736.537847-2-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201232736.537847-1-srini@kernel.org>
+References: <20261201232736.537847-1-srini@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,66 +60,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Srinivas Kandagatla <srini@kernel.org>
+From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Hi Greg,
+Document the QFPROM block found on MSM8952.
 
-Here are few nvmem patches for v7.5, Could you please queue these for v7.5.
-The branch is based on char-misc-linus as these patches build on top of the
-nvmem fixes series already queued there.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+---
+ Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Patches include
-	- new DT bindings and support for MSM8952, SM8350 qfprom
-	  (with keepout regions) and the Allwinner A733 SID controller.
-	- st,stm32-romem patternProperties regex alignment with
-	  nvmem-deprecated-cells.yaml.
-	- subsystem cleanups: drop devres usage in subsystem code,
-	  switch legacy sysfs attributes to the const APIs and drop
-	  i2c_match_id() from the m24lr driver.
-
-Note: merging this on top of the nvmem fixes series will produce a
-trivial conflict in drivers/nvmem/core.c::nvmem_unregister() between
-the new nvmem_sysfs_remove_cells()/kfree(ops) calls from the fixes and
-the devres removal here — keep both.
-
-Thanks,
-Srini
-
-Andrew Davis (1):
-  nvmem: m24lr: Remove use of i2c_match_id()
-
-Bartosz Golaszewski (2):
-  nvmem: don't use devres in subsystem code
-  nvmem: use const APIs for legacy sysfs attributes
-
-Demeter Barna (2):
-  dt-bindings: nvmem: qfprom: Add SM8350 compatible
-  nvmem: qfprom: Add the SM8350 keepout regions
-
-Fabrice Gasnier (1):
-  dt-bindings: nvmem: st,stm32-romem: align patternProperties regex on
-    nvmem-deprecated-cells.yaml
-
-Muzaffer Kadir (1):
-  dt-bindings: nvmem: Add compatible for MSM8952
-
-Nguyen Minh Tien (1):
-  dt-bindings: nvmem: SID: Add binding for A733 SID controller
-
- .../nvmem/allwinner,sun4i-a10-sid.yaml        |  1 +
- .../bindings/nvmem/qcom,qfprom.yaml           |  2 +
- .../bindings/nvmem/st,stm32-romem.yaml        |  2 +-
- drivers/nvmem/core.c                          | 81 +++++++++++++------
- drivers/nvmem/internals.h                     |  6 ++
- drivers/nvmem/m24lr.c                         | 19 +----
- drivers/nvmem/qfprom.c                        | 13 +++
- 7 files changed, 79 insertions(+), 45 deletions(-)
-
-
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
+diff --git a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+index 566304ed4c78..646f2e8dcf4d 100644
+--- a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
++++ b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+@@ -37,6 +37,7 @@ properties:
+           - qcom,msm8916-qfprom
+           - qcom,msm8917-qfprom
+           - qcom,msm8937-qfprom
++          - qcom,msm8952-qfprom
+           - qcom,msm8960-qfprom
+           - qcom,msm8974-qfprom
+           - qcom,msm8976-qfprom
 -- 
 2.53.0
 
