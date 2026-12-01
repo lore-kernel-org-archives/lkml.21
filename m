@@ -1,170 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132160;
-	b=tjRlJnLwROly9sJ5biwMur0At/uyK3y3LWB0oqD2EVyN/dZaVySA0frYgBuP3saoO7aA
-	 2s0XE1Edz3GcHj6JFdTu88heOivJgxV4ZpCG2+YuG2NQqBh8Hy030QLqdP5VhLAjd0341
-	 rPQrEdZqR2wDG1WvdfvOBB3u8gkuD8SEZihhRG2P3wLnkq/mKSa0ajHD7fJQjga02ktW0
-	 YzHeFSn9NSsYAMwyw7zCOX6+GCNVp16qZJ6Gd92HURKEVb5mX9EnMfdv2USXnP4klE/iA
-	 sY+3mCdRUIyq9w1sMsyREYj+61M2p6KHq4iGIRK9tgsNOG/mNXiXKCQTdetcTwYsm7g==
+	t=1796132203;
+	b=l7zvCOcR4DPorFgbpPy9qenFWh8EmQnX+RnYEbPGLM7D1EHvQ6SDbvkKo3Kb49ewnjfQ
+	 V1blOn5fSEthSdR6wDNHnPM1ACqDc9Hk0pa80ImLy+IyJURi9eZnMNajOyNwbcEhRZTwb
+	 SnBXkXMvhx+w2z0OGffaUaoPcCNuePD4Ih2BIvmLzL8ML6Dig9+Jr28PLfa1lB++Bd8da
+	 zPSVisPqt80ZRKrrX1k2efbVmyf5OcLowC+HNIctKa+5qt2KBm4L9vFERvNCbUwDF2odm
+	 OHEDOGXqaZzZVVZT8dJoEjpPIwxvv/XHyzTYkVz1DyalYdtIh3PGGnm9Jba+1UgtRhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132160;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:In-Reply-To:
-	 References:From:Date:Subject:To:Cc;
-	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=;
-	b=3wiHD9CPCGMgif6rec8hlO6kPUro/EtG+L5yN7fdJtyn4wIo3A0dqsjduIkV3ssCFDW7
-	 4eKiR4qbI2chBBM+PZFoqyf+IUugcw/glj+m0OxcQTJJuxPYRpB9ZWPaJQLkzJKqOAUqR
-	 l7zL7VTNKFwaSPm+Ti0L9/Hqxk2pdSMxkufT8smQo21dRrYRV/54U/bVojK9nzjxUi0Iv
-	 bgEWdof3Fadmlp2iH8/FdnhxMkfjXSgZJ02HHphf9E/KwfUgwNRJ4y6XZ0s3BcNf1ZrGB
-	 djPh6MQyGNNDy0MqizeXPwnUu61ITKs4CvWRF2FP6LB/EqHgJtxBHFgWf3Wk4+q5VEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132203;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=ynAT34gnJZmqIStm000AAwf0rOCdV/73OZ+PXrkok2Y=;
+	b=vNoLBOGfzkcsq+NLUdRVJ593gb8Rfm2wQ7B0LyDjYqHc71864VH4rFzJpp4YmDvyR5IG
+	 ZIvldsdmA6RfG51J3E8RkM68lYMS18qMi29td24ITC21kUv0ARJIY5/MdKfDIuWJnp1ur
+	 bnkB/128XzdQeMJg/xWCVvfeZqO/9SpAfe1XNMZZEvMKgsxTGmGMu/9KnJ35qjfoCKhlf
+	 ZptYjkmQaPDnQxHwkVFjt+zwdgcz4uSoK/zR9+l7rlKzyWzF0ebWmZ+1+8Z8xypMzwQlE
+	 c1QLiiLM8/YRL1gJ1KVLB56X6FlMhNNop0R+RbQMqqPtxY2B2xLZ1vE36jz2kOcG3BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gksxr2Vg;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A74A606A33D;
-	Tue,  1 Dec 2026 13:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A74A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E85606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E85606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=omG0wX9R
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=SoNyI3f9mxcwXcy3oSTdzkRs/PCtzNAZajMIx+ewRmQ=; b=omG0wX9RG/HU22+JsKLzWFtybJ
-	+FihDn/go8cOI2MmTS5eSfEBU6h/sCM4vE9PaeU3s2zi4FLL/X/vfHIx4/KSVoiFbNyZNwo0drHsC
-	E1PDi3p3a2HQ9bsS3QeESY9fFFBy6VRa8QepDRHElBiQfupaoB9LzhxLzaAye0oExnvlYy1hGYUxt
-	xIm0DolseF7rhB1sBWLqaxhIIA76i9R9fONbjToN4gjBbTPJhTsrh6wiu3GIDxlTzCN2V/1kMMMya
-	FygvfvLqDcJyiwP3atwDTNLL5FySXKnGIw+1/wPBsqvsbTuNJSOvMwh3cXVDroXyXRJqwRLFMhL0U
-	KqiO7sAg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHk-1AH5;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <1247f80c5e87c61d8a9ee865358106c82f63c498.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:09 +0300
-Subject: [PATCH 1/3] fuse: return ERR_PTR() from fuse_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Gksxr2Vg
+DKIM2-Signature:  i=1; m=1; t=1796132199;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:L1ZvJ2iQu8CuZpvSWI2fx4Sa+L4h
+   4DMcnrHngcOmfA51BeDNlUUJMO8vCzVl3OwgUIjV6hernNDsQJEFhZl5NUNjUCLcOxT6YyBuisg
+   Hvs3XaE5ERLSF1TjzAy9SN6X0oOCil2QPXJcmv7/Gcr8fm9UaskQLW6CUS2UlIjw3oDqDKgFwwr
+   wbgbwe81bLYKIwQESupeFuGfGyL7jSI4h3NgdDxbmAqEIoHPj2e90mJJpRR0DtfaXXUl+F6o7ha
+   BkXXjUNFCSDKex9eRIAPL5WjendYDSNk8kmYFRRQQaeGcQ5MTaNwlIJrlMgC1GI0AkvijbDm8MB
+   qRJhQ93NOYLx2g==;
+Message-Instance:  m=1;
+ h=sha256:
+   AY0Y9M0K77DjKpoTW0hJXXVgJyH8iBpxFWAyspUIhTs=:
+   ynAT34gnJZmqIStm000AAwf0rOCdV/73OZ+PXrkok2Y=,
+  sha512:
+   7flWDr+BR0jDS+QeydBYdAP8oJoJnSfL44I14ff+dgvwb6fMhePe51eJ22RuXDzmNgctjdpS2/+BRVmFx3JgDA==:
+   P8p1HzL+lD44kH+n+OgkHLdBain0KjcQ7Je4ljdZnXz/Nj35q62goCFyPz+MrDpADi30lwx5+R6s/wrmDoQseQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796132196; x=1796736996; i=markus.elfring@web.de;
+	bh=ynAT34gnJZmqIStm000AAwf0rOCdV/73OZ+PXrkok2Y=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Gksxr2VgQ7qxEhXrPAC0KVkKZNzyAT4hks4rAa+8ERilpD9X0gsvRrEwdox76oFt
+	 crVuZL2tFHEPNmjqtuRQAqLoWPDqbSJXz0vdacVQCOOf7jBV7WW5Qg26Qs9RjbImT
+	 yJWPWepbx7RQWgmdRMLXLPumaQYspwCjn2TOslDn6i9bOAd4cEPYaQ7oP3PcVyePY
+	 YwDaC8WAy45jBhtKXFCHESQDn7l+RhdM9FTjP6KglOcoXEB7Qg8MJh5dYjD9R2Ixv
+	 KoYq5Vtv6P20vz9TJETSz5wvKUHh0z3SS1r+ZWYT66GGoKXMJZB6iMg4jJTlAgWHd
+	 +nQ7BIh3MqmsJqfIag==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1M5j5k-1xa3023NBi-002wws; Tue, 01
+ Dec 2026 14:36:36 +0100
+Message-ID: <bca79ec2-e973-4f3f-b58b-99c599754349@web.de>
+Date: Tue, 1 Dec 2026 14:36:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -173,133 +78,127 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: Jiawen Liu <1298662399@qq.com>, linux-spi@vger.kernel.org,
+ Mark Brown <broonie@kernel.org>, Yinbo Zhu <zhuyinbo@loongson.cn>
+Cc: LKML <linux-kernel@vger.kernel.org>
+References: <tencent_AA4757DB890E10E977AE52B19EA0C80D9205@qq.com>
+Subject: Re: [PATCH 2/2] spi: loongson: handle suspend failures before saving
+ registers
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <tencent_AA4757DB890E10E977AE52B19EA0C80D9205@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:DEPoDyBQOuxfV4NHn/soRRmpRlTGXzJqz3TVb70gNZHYU6468x9
+ R9Ok4SKNBOMREbLeHa+76Fq/8X+baCSa9EDYYPG2l3SqWeYH7v5cbM2KbEdbjGD3V8P6Im9
+ aTyS6xI/zgRa1Nds9ovxdRKwD6yXB06c/TClEeSZKGSuPv4y2uMmezd001Pf06v1nSSIUYU
+ pdYHmhCN1TDhxwdN0rc3Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:RXt6AbZiB/Q=;hxjoPa5AM/zUSjcwpqTR+o2EcPs
+ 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
 
-fuse_iget() returns NULL on any failure, and its callers turn that into
--ENOMEM. Return ERR_PTR(-ENOMEM) instead and pass the error on in the
-callers, so that fuse_iget() can forward the error of iget5_locked()
-once that returns ERR_PTR().
+> loongson_spi_suspend() ignores a failure to stop the controller queue,
+=E2=80=A6
 
-No functional change.
+I suggest to refine the summary phrase for the final commit.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
----
- fs/fuse/dir.c     | 13 +++++++------
- fs/fuse/inode.c   | 14 +++++++++-----
- fs/fuse/readdir.c |  4 ++--
- 3 files changed, 18 insertions(+), 13 deletions(-)
-
-diff --git a/fs/fuse/dir.c b/fs/fuse/dir.c
-index a04d93d5fc44..e6bf99b76993 100644
---- a/fs/fuse/dir.c
-+++ b/fs/fuse/dir.c
-@@ -599,8 +599,9 @@ int fuse_lookup_name(struct super_block *sb, u64 nodeid, const struct qstr *name
- 	*inode = fuse_iget(sb, outarg->nodeid, outarg->generation,
- 			   &outarg->attr, ATTR_TIMEOUT(outarg),
- 			   attr_version, evict_ctr);
--	err = -ENOMEM;
--	if (!*inode) {
-+	if (IS_ERR(*inode)) {
-+		err = PTR_ERR(*inode);
-+		*inode = NULL;
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg->nodeid, 1);
- 		goto out;
- 	}
-@@ -903,11 +904,11 @@ static int fuse_create_open(const struct mnt_idmap *idmap, struct inode *dir,
- 	ff->open_flags = outopenp->open_flags;
- 	inode = fuse_iget(dir->i_sb, outentry.nodeid, outentry.generation,
- 			  &outentry.attr, ATTR_TIMEOUT(&outentry), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		flags &= ~(O_CREAT | O_EXCL | O_TRUNC);
- 		fuse_sync_release(NULL, ff, flags);
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outentry.nodeid, 1);
--		err = -ENOMEM;
-+		err = PTR_ERR(inode);
- 		goto out_err;
- 	}
- 	kfree(forget);
-@@ -1030,9 +1031,9 @@ static struct dentry *create_new_entry(const struct mnt_idmap *idmap, struct fus
- 
- 	inode = fuse_iget(dir->i_sb, outarg.nodeid, outarg.generation,
- 			  &outarg.attr, ATTR_TIMEOUT(&outarg), 0, 0);
--	if (!inode) {
-+	if (IS_ERR(inode)) {
- 		fuse_chan_queue_forget(fm->fc->chan, forget, outarg.nodeid, 1);
--		return ERR_PTR(-ENOMEM);
-+		return ERR_CAST(inode);
- 	}
- 	fuse_dentry_set_epoch(entry, epoch);
- 	kfree(forget);
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 399e5b28c111..23a4bbf5dfa0 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -498,7 +498,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 
- 		inode = new_inode(sb);
- 		if (!inode)
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 
- 		fuse_init_inode(inode, attr, fc);
- 		fi = get_fuse_inode(inode);
-@@ -506,7 +506,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- 		fi->submount_lookup = fuse_alloc_submount_lookup();
- 		if (!fi->submount_lookup) {
- 			iput(inode);
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 		}
- 		/* Sets nlookup = 1 on fi->submount_lookup->nlookup */
- 		fuse_init_submount_lookup(fi->submount_lookup, nodeid);
-@@ -517,7 +517,7 @@ struct inode *fuse_iget(struct super_block *sb, u64 nodeid,
- retry:
- 	inode = iget5_locked(sb, nodeid, fuse_inode_eq, fuse_inode_set, &nodeid);
- 	if (!inode)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 
- 	is_new_inode = inode_state_read_once(inode) & I_NEW;
- 	if (is_new_inode) {
-@@ -1716,8 +1716,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
- 	fuse_fill_attr_from_inode(&root_attr, parent_fi);
- 	root = fuse_iget(sb, parent_fi->nodeid, 0, &root_attr, 0, 0,
- 			 fuse_get_evict_ctr(fm->fc));
--	if (!root)
--		return -ENOMEM;
-+	if (IS_ERR(root))
-+		return PTR_ERR(root);
- 	/*
- 	 * This inode is just a duplicate, so it is not looked up and
- 	 * its nlookup should not be incremented.  fuse_iget() does
-@@ -1858,6 +1858,10 @@ int fuse_fill_super_common(struct super_block *sb, struct fuse_fs_context *ctx)
- 
- 	err = -ENOMEM;
- 	root = fuse_get_root_inode(sb, ctx->rootmode);
-+	if (IS_ERR(root)) {
-+		err = PTR_ERR(root);
-+		goto err_free_vdax;
-+	}
- 	set_default_d_op(sb, &fuse_dentry_operations);
- 	root_dentry = d_make_root(root);
- 	if (!root_dentry)
-diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index c1e2a8fd834e..880b489ec42c 100644
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -239,10 +239,10 @@ static int fuse_direntplus_link(struct file *file,
- 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
- 				  &o->attr, ATTR_TIMEOUT(o),
- 				  attr_version, evict_ctr);
--		if (!inode) {
-+		if (IS_ERR(inode)) {
- 			d_lookup_done(dentry);
- 			dput(dentry);
--			return -ENOMEM;
-+			return PTR_ERR(inode);
- 		}
- 
- 		fuse_dentry_set_epoch(dentry, epoch);
--- 
-2.56.1
-
+Regards,
+Markus
