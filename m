@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122136;
-	b=kmzclUMeFizpSoAQORBhAT2aUUKdo+UwgWRYJaY53XaboeGfyqfLJlnwczhwvbpgtRJM
-	 DORpJ4WXsiu2Ld9gEabNFCDt6uMGPi6cekCMaE7TGvBrpiAEyexG+PUTEXd+COG5rllaS
-	 BY3A6oy9mDkAUf1mnfSSN95Kyc8fil289nry6AT8qR6ifdg4wKPnHCLb05/Ra562fRq8A
-	 wTdD4/ijPRDyBZoWImHn7J1SgzHVxSmyEkrHo+5GELggwrgg5sTcD43q++VDdfySHDu1X
-	 pWitT0Nj8VTn49PXpjcGw8T6Wcm2ftBu0JQfZHwGeRPVhc6jHdtgRHrWC/eW0kJ3jrw==
+	t=1796122207;
+	b=b9Z68nG3gDq5WC3SDKVZbS0l59xrzkO7YNeUu7+b4dFk+xhyMEUo7KGHZ+GABicYvIBB
+	 7jLfRWd4+9tRRMbzi3/c2N6X0hKgEHi2yGe3fMHSPGma3HrA0xdLXKZddC1w7uOHF26ZQ
+	 C5acQzonf9EJu8T+Y8y+SdbVe8YaaHWBuB0Q2cwzorBDzcN+eTMG6fil3TeGMkrXD4SSH
+	 RjkIO5Md3cGgYAM/Rfbb08DY0mlAD/KFKUw+4BqyZpLb8oGtzxbHpA+IWNwekIJkGMfve
+	 vGVCIIx2E45rOS2DauL1MAxDXzP94EYSbQy766urbd0CXbIsgr5MgVWIpTlms1RtvRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122136;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IYeKsSdmEqHS/0KUPsKDK9aFdjOt8ztcD1HvRtkstOQ=;
-	b=S6vEuJRvBi6Hqaw5ywINbgV5YiRF9h7pBNmCw1C/e6jRZV0qVrxVUQE+D2VMhVC7Sdb0
-	 antvrHjTcH8YjBHmENppu5/VhU23xvbgV4S9mKWviBvtiT8TUvgNtrOaIKSYawWHzy1dv
-	 9UtGfnv3w8S4BYqeLkzse/4ilwNoAZSyUHNyhYh3n+ncWDTg4s/aiFMQiUbFv2bXfpp4B
-	 ri/pXUcPtp/dbLeNQ+cIeeEylSUFXlp9Lf+GV6tj6lFL8KUbutqFqa9FTFjlkol4JINQn
-	 Z01ul0+nsdNG5LatOEr2cp2K4SLDJ2yg1150CoHoyODInXNNV1f7alUgveEpmlKP0JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122207;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=C6R80F3oExCFoB9ZQ73tLBkoCU/eH8QJjivMX2n52LY=;
+	b=rlF0Yq5T7MyCy+dQYeDr3r/XUovTQQZ8Y9L7NYPJGkhCf2Gkmna+togQAKZDpbzEAKIE
+	 AP/g2aYfVM0d4ZAfQO5BqoYwwuHqCPRvQJIG2qSRixgrTgRMon8I6laNVcnNrzQeNIwCc
+	 xC7KgZoBy27qtY4nKVkEmYduo9N6WrW6ht+KfU4TuabVKuJXPVDw6dFEQLRAL0MaLWL1+
+	 vWPOaDNggR2+uov4UGMEA4L9nSu+Bm5x390y0Q0ocDqmFeH+aRNiAAi9drSCtXAMCZuZj
+	 D2M+K5J/bZFAKAIBNZ9MzHBxLU7j2pOQa9D9F6gy0oMWHmNlSwL844oH+1mIW0GDheg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCqdzqPh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b7bXcZ/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E022606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46E3606A31A;
+	Tue,  1 Dec 2026 10:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCqdzqPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E1B1F00919
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7bXcZ/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04B81F000C1;
+	Tue,  1 Dec 2026 10:50:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122136;
-	bh=IYeKsSdmEqHS/0KUPsKDK9aFdjOt8ztcD1HvRtkstOQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hCqdzqPh00mApDNLCrWGqTQuYONMVvotT+3lMEdUBPBp08/Xg0lNce1oN0gqK8+i2
-	 nG/Yit8AOAca53Ieg1mbgBSuQ8EbPgTdkic2p4jgtTOwtibge00mTtiBlPLBgF6bMR
-	 ah7+4xr9al+aMoxzL3YUOpIKj4qPIiw0hRINhd2vDjKU+tML3OcIiCJIspxbveb7Dz
-	 824RlDVfMYIxSgLGvNO1NnjdqiX10ssLbeIVDytyMyBGB45oNBrraBIP7cQQyOIqGh
-	 j+gUL3AK+KMPPV/XQaD8tBV9VxC3md5X4RxgXhnVIy3SOmH6HU5mIkDw3XEFH8vWn3
-	 9XVA711e/WJNA==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5bfa65c8617so3434568e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:48:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF6j/lW3Z7jP2mpMTgAStzVqUVKFzRNjdqQGseqrXltc7+LnaKNRvVYCsbbEDU5LHBx4Orw2Fmx0yDo0TA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tNJbWS4CyWv44nZWE5nJX5L0/VBwAx6phYxLx3JcIEQFWIp+H
-	Af+DIiP4wiXXEpAKs0O1h2VJTdOM5ZqncZkOk3NHmzwq3XomdaWZOGIu4PtIsNvTMWgm3dV4srg
-	hTowmFLfYyjAJ5CEHFU7PakqzWhKd8g4=
-X-Received: by 2002:a05:6512:1301:b0:5c1:4a64:ca27 with SMTP id
- 2adb3069b0e04-5c1bc660898mr11280978e87.6.1796122134866; Tue, 01 Dec 2026
- 02:48:54 -0800 (PST)
+	s=k20260515; t=1796122207;
+	bh=C6R80F3oExCFoB9ZQ73tLBkoCU/eH8QJjivMX2n52LY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=b7bXcZ/ZyVwfxW4vrqZ2Mchp5fJXMf+hJpMeZx07pS4SZJ3DPX+ipeC3V2djHUGl/
+	 +IxmYBpUC3nDOW9OpjZOTFHKn4Gi0IbKmb73Ov51NMYL5u08qG2AsVO+FEfJkfl2D7
+	 lp/asfrcYHlScRDYG6K2gdlV41DzzII9AjpJPImSP/lNOH0OfvTTAAeDmVZtWt7pdC
+	 DtFSfKZM3owFbmV9JRCb1DE6slmqVpwKatuLC3Tvj8P9+AYAnc8ltoq65Kdb0Nhaqf
+	 bkbcoPh5NkA0hXsJuCkeHpaAM8KA5EnPMS3acSyYjwnvlJKKSP229GpKKRQIoxWVop
+	 9eQ6zhbchDEWg==
+Message-ID: <3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
+Date: Tue, 1 Dec 2026 11:50:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,44 +51,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124215048.42074-1-pmazzini@gmail.com> <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
-In-Reply-To: <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 11:48:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
-X-Gm-Features: Aa3M54rcSmZqabuHuGFZLRR1BF0_H6P94vq4Z-_Q9RMPWo2HQ1koem5DYN-ega4
-Message-ID: <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
-Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
+ HugeTLB folios
+To: Michal Hocko <mhocko@suse.com>
+Cc: Qi Zheng <qi.zheng@linux.dev>, muchun.song@linux.dev, osalvador@suse.de,
+ akpm@linux-foundation.org, azpijr@gmail.com, lance.yang@linux.dev,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
+References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
+ <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
+ <aw6PjVj1Z78xpqnF@tiehlicka>
+ <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+ <aw6jtnFk2fZi99-H@tiehlicka>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw6jtnFk2fZi99-H@tiehlicka>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 1, 2026 at 11:47=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
-> On Tue, Nov 24, 2026 at 10:51=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.co=
-m> wrote:
->
-> > The DT pinctrl helper numbers the IRQ banks from PA, even when PA has
-> > none. The A523 got a DT interrupt for its unimplemented PA bank to work
-> > around that, the A733 would need the same, and on both PK is written
-> > past the end of irq_array.
-> >
-> > Number the IRQ banks like the static drivers do, with irq_bank_map for
-> > the A523 and A733, and drop the PA interrupt from the binding and the
-> > A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
-> > made-up interrupt.
->
-> Patches 1+2 applied for pinctrl fixes.
+On 12/1/26 11:38, Michal Hocko wrote:
+> On Tue 01-12-26 10:26:03, David Hildenbrand wrote:
+>> On 12/1/26 10:12, Michal Hocko wrote:
+>>>
+>>> Sorry to chime in this late but I just learned about this change
+>>> recently. I have to say I am quite surprised that long term pins
+>>> failed on their own cmas. Is there any actual usecase to require those
+>>> to work out there?
+>>>
+>>> I have no objections to the patch but I want to learn about why nobody
+>>> cared until just now.
+>>
+>> I previously had reports from people using hugetlb_cma for backing VMs and just
+>> wanting to use vfio for device-passthrough.
+> 
+> OK, so there is an explicit request behind that. So probably good to
+> have that mentioned in the changelog so that we have that for future
+> reference.
 
-Uh rather this goes for-next because it doesn't apply for fixes.
-I guess depends on stuff merged for -next.
+I remember a discussion at LPC about that, where people also raised the demand
+for PMD allocations from hugetlb areas [2], which apparently in combination
+makes that easier to hit for some workloads.
 
-Yours,
-Linus Walleij
+Yes, we should highlight that in the commit message.
+
+[2] https://lkml.kernel.org/r/cover.1792651104.git.zhengqi.arch@bytedance.com
+
+-- 
+Cheers,
+
+David
