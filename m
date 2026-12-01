@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087274;
-	b=ehfIgFuy1J/GRhlU25sIqmct17TUpRdzzh8hLee1NxRZlHP5ORd3KeSBKCk4BWL8JzEd
-	 mGXBhZvElLDKAoxpySt5jO4cstzft9Cb++rYBha9N2kt1L7nytD0a9aJ/acLWD5JZ6hnf
-	 +kNMmw2pAnmHmyolDE2Y6hmVbop76jyD9adfvvH45Bt++Ro3M5AIO+VMTgtphHfShC4Ha
-	 ciZ4EQyXj3i34b2snCcjr+hWQwJ7edjv7KtjEin+D/RcmLfEtpud+FcnH3QFXhS+HgIu7
-	 hy5tIy+N3nbF3UMOo5kYVl/cS28j+9q0hiUT4iE+G5RkbE8Vj8z0jsidcAk8/E3+Shg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087274;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=SjAEkNvEZNFeALSspaTwqYhV3J4sI8amkcGxJP0N7rw=;
-	b=d/9PeKs/lnvmaFrzNco9VgQlR4pUgdv++rrTvu4H5BRaONTXOpAWAshl0FQeINe7pQxg
-	 L0HGoJNdqx8OwQWKKj3IzheBV4s+6Dot0G+Aw9d8BTx8LkGOXBZHP6/zOKfaJG0H1QePo
-	 GUL9lBqxES3jT6rW1bDcOnjVNY0eXbcDyd952iDKGD1+2yC40mtyrJWlAxdOubsvu6sxd
-	 s3wPbXSEyXG54T8UkMqF5BHfzJWYUkIDT9sjjv3v1w0vKVKOfDy+4eMscvfmvBzL8wKg9
-	 Z+o45U16oeW2IUxDSEIGXc1c19PZM8fILSSnH4FifDCP9O/eBZyRw6ajprIAJGiXukw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GFp9dEhi;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796087326;
+	b=ZrVIyEVTjTDh1NXGfxA0ym+xux2Lghaa7wSxYsthSR24ymXYaDM8hc1cR7UMvQFzzsJq
+	 Aoma9e2XiD4XMSf23ONVoTaMzBAQfrHXmRMDJdzyXXu2PANkEVkOEwxv1er2KxNvBWLUm
+	 6Nzh02jJ/nJs0/7Bdd6CVZbh/WzZeSkCcXkR8SAjP51/dqu4SiJ5G0snSnmNrKS2Qnwgi
+	 Rb4pIwPwxTxURdY3Hup9wPbsXLyjoiyMKbx6UZYaiPk67hsg6dlBOMLvs8mSHz3T+EAuG
+	 F/xOE1GBxErVfNfAjCrUoxuA05lka3zFN4u4QcbXL6+ZqkRfVZYP/HJU9aq6TV4splQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
+	b=MCg/JQ3q91ENKcdUGDvDSKcHs1au0U9BicWQpS9t8C0FRfs5j58TJUJzj3vqFVpOUoCF
+	 VdkzQ6+71aiOuJt98tRmik3GOxMVVCnwrwOnkQmuKMkdiWmnig+RIhLXO51GKzEvJD/gQ
+	 QaJ4oR4KsnxXRbSDeTNs4h2IMc3xJAgNZpIUEkpzwPL/TlsyuA84f8fJlIKV6v3Mbdolp
+	 JU8zomqDgqMGOohxCcPBoQkHWgIfxPDtrwi5R84rGwzUvu+fYTIe8VITB8KPSNdlYI+F2
+	 S8SXkHD9+aeipLnSsY06ZwnsjFORJLPf6QWkDx8CQauVTvqFriwiCqban0w9TEksvkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SFcEaFwF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5665606A687;
-	Tue,  1 Dec 2026 01:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5665606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B495606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B495606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=GFp9dEhi
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKXlkS2053266;
-	Mon, 30 Nov 2026 17:07:15 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=SjAEkNvEZNFeALSspaTwqYhV3J4sI8amkcGxJ
-	P0N7rw=; b=GFp9dEhilrYKJD8NrLapfXuCNh2VLrUiAk8CS0JbSE8p/Wt7raQu+
-	Tg9oEBRXwyy5KOqEoek3UB7MndXV9EN3EJxqLJVcE43bVJ4AnGGWZRPafZori/nN
-	BR7zIxrN6ANX0ZQiIDowliwSBBFrwU9PQEY8BZLyux4CUtcNZbLn99CjQ00R/k6Y
-	0Q2XzHoS+pRUwegzpw/vqzkvZERvp8UVvNfs63D52Zyxad20NmomvvM90AQVNu+K
-	RjcmgwGtKYNPf6gGOJkjk5VYO4ymyIrsPtd1HpFrAUrM1MlNFm5w5nFlfuj0dRvR
-	BriM+9Sd106FFRyRKmmU5HpZytvHgULhQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8kuxt567-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 30 Nov 2026 17:07:15 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
- 2026 01:07:13 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 30 Nov 2026 17:06:54 -0800
-Subject: [PATCH net-next v8 6/7] selftests/vsock: test the guest vsock
- device network namespace
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SFcEaFwF
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8a070755c8cso5279304b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:08:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796087326; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lGlGvyPRkDDbQrzi3I+IPwALkOx8467ndFUnUrnaf5thaLSfaYkxm+0J+/T+54nSWE
+         oUicl8ciYx3iVfixoMOlKiNgKz9zh/btW1qTRgA49A9RBew0hntn1CSUTMZPVf7nFaR7
+         nK3fRV2hMvLuBeH9K1ZPNdRSeI3xdlx8Jl0EAaDNhTpKprZQ87dP+GYsJRl0IAWhqE/C
+         oLWoPVAyNbwtjJAEFrxhaMIo3XcwOxZS6FZsennLjKG07CAvR3FLl0UTFN+9BbyT+2tc
+         F1YChhNg73sm0QfQa+MVY7d1QRqU6DfKK9h3ubhswa63G/0euM85QQLU+1v+2AhJCDqm
+         FcAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
+        fh=fD2mCTNF+432y9UaZy3OkmHZZ63iDJoIgZ4ZPXQQro8=;
+        b=JpEC/tyyEE7EYB06sYwX6YAzIV3yMJRjeykKN/fJdVChHqE3jQ3xLxClmOB78JcU37
+         tu+rVDt/ekpFWjlYzwtf7aTcwDgbqKqdGjwdULGxl5S9ElCD66K8pJ4sjgDxQmssum0/
+         z5cwNZdBfYikIIG5oTI+CWy1YzqyySk143nJTBam8+aQZI9xnMd0mIt4Bt57bikJ2iG2
+         kqATKmn3qjqx2vzgg8dHnUTCZvg9YnP6TeY+rd0+AHb4ITUsnNe4k/hRZpHFIpmf/ZUa
+         qxIBjQJOcxq6gjhe9FlQOHq+g8wKHcyda3SJhVBdm1FaK9xLTq6CG7ULu818HifDACN2
+         zG7w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796087326; x=1796692126; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
+        b=SFcEaFwFF4qFJNq758SBD6w1J0kAjRKmTCHPvC1SRulqhDdbSteg5stNBUWCkG5Gcc
+         JRUosnNTq3Ef4HXL+gULQvlDqsBB/odW49VMiUvLFohs2z+nOEMWGljkrEpXTisDUhts
+         6HVR5gwkAXkYMmlki3lwvNdMX5Fa/JHx//0HFKsoNf2ajOMd/YQcakivT6YojCsrKo2z
+         KIiLaNFbhDaCbMCLbdpYWwUefcAlci0BIwbdS96FDi+3IxmXLqdjVZwZz67bCSLo51tq
+         q5+Ih2+j64fptPInwHxQR6VjA3wxPDUNkjLdrg5vqWUwKo6Jn3M4tfs9dZ/TjIMxSkRn
+         awog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796087326; x=1796692126;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=asPi/WiKI7sgtcKdC6HtgzW807YfxQ2a3SRG/ILOwDI=;
+        b=e5cBjV97Uk34Bmpl7owjNeD9yPYFzMGB04UjI9evwIF+tawnUQLH+aZHeqsYhf732H
+         uiiRQidc0mUqUm5LRcnRH1hxOHdH9nn3R3p5RL3MESUifGLsU7wpRBWdEyjjsjJOSkiU
+         BtFa2UbntEd4HXbsg5v7XJe5XyhOEbZHl6gbamBOQtWoCEQuqAbGj1Uto8NGeVCaR0x+
+         B0jvmmnMFsFHtGfSi9xsMnJBJ9AuxBbQFd8BK3M/sbb2Ud4V/PByj/SqFZrbBpwCg1sS
+         g22MUljWDRlsfWkyy2Bn9nRyen7/bLPSc76HKfJb839jEvd5/WqFDKSZWOKFeOGypqsT
+         NutQ==
+X-Forwarded-Encrypted: i=1; AL+hErF40lLkyJXZW1EuP3entlLANvxKXnw5383GrCgngiarcB4uh3n/HdgqcilZI3/MsZYEdlrTSX6GzmB+fCU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Dmjy/nWF1huZ19ympBZ7v8k/I54oroqt/M8vBPBjLfYqYEiVV
+	X+5/sBgUa2sUTv1ZB6C2lR2PtcO+1rlJcFqOgcCNEKmrF2C+vs3Xk8cm5QMQQ3l9NbQEYPaY7wp
+	ZUda/6TeKn49VVoxMcrqAPVPexH7b2PKTH68HEX6k
+X-Gm-Gg: AZFdTZee+WTb49VtJAT5QlD/976MFeUvUloZYVs4QwolhEzcUelJ/A+B/0C1AoAKmiR
+	kHJHUM6JYXheBJsr28sS/ylolM6/zFAMLX0ewmZiilSNvl4ZqZ8Apc20z1OhbyupB+p4PDy8aoJ
+	Q3HP5/i7A/TE4QreQHEZZwUv3vq18Ed/Du6H0FSNakuK63QlLECoPJxJ9aaCZraX3xc1jiBRSRI
+	joCGFRL17NmWIzPfzAuUlzwfdAui7lMLRwDXrJxVhz3LemOh+vtzXQtQtxxDHl2Cn8/2ooqnGQ6
+	aav/awWu0ryThtnCYKlC6XdAMidyA6BdRe6jRKhV6ENE7fdU3CEAcCOoK/0Q8oT51ppGogpOY1N
+	yYN1iBp9islcOPUIWcInIoWTEdJNthVvb4Xpq5Vr8tIKkvvz2AHshHY1MHOF+Z0EBJmSj
+X-Received: by 2002:a05:6a20:e347:b0:3e2:2234:62a with SMTP id
+ adf61e73a8af0-4014c94eac3mr38882293637.55.1796087325721; Mon, 30 Nov 2026
+ 17:08:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,776 +104,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-vsock-guest-ns-v8-6-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
-In-Reply-To: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>
-CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>,
-        Bobby Eshleman <bobbyeshleman@gmail.com>,
-        Bobby Eshleman
-	<bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNCBTYWx0ZWRfX5nxNcOMSe7uq
- 0Hc5NPqxi9KyH803kb4CL7VJT8Xe0V6RlwSTbfkhCDs6G8MbZ34RfsNSYJfiPdO/VYo4CKwGbbW
- V+q4xcKQQxmOHEs6iZ71e6naCXLIH1c=
-X-Proofpoint-GUID: oLYwpIO8nd2up_590vsKnQ-ITFHHvxFv
-X-Proofpoint-ORIG-GUID: oLYwpIO8nd2up_590vsKnQ-ITFHHvxFv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNCBTYWx0ZWRfXznmFatXC2jV2
- 6ntvRwEB7Nnw0tnuzKWLF6TzBnJpGl0huVQxY2vrPA0BQ6HjHmxGKL1Pia+Ib6Wdnp1JBHXqA0u
- XBGUHs3DsO220kSaIJO2GIXGW5fF1RYBwH9F5syVirXcg+Bj7deuym9RzWPJSjy3hY46X0LlzuH
- s9UbY14rnmc/jymPpIBSepdwlcN6pKQcF1/EwCDx39s2Wk3zJOfAImg80I4nC599UCaL1sekTAs
- swq3W5cxCFypTdaXiIwKcgirRHxkVHcY1xpIpVcLOzA5CWvE4cRJbMt6CKtAN+3m18GOfzZKHfs
- EBnixouD8M3j4iLguWUmUA8DWvtQe20Y6HX8oxXtu3TcADNdGqJ0SkQf96ZTnmZOU5aeg9KEpvo
- kUn2npuGiEZ1s4y/WRdDMYTfzUwp4h3phhJcJd2Q2UGGOmofc4ZcHO2yMPh9BYrQMII4onG1MvL
- psetQY1Zlqal8Y7Fksw==
-X-Authority-Analysis: v=2.4 cv=OOyyTiaB c=1 sm=1 tr=0 ts=6b0e1dc3 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=4h92JMTCafKA-fb_NiOh:22 a=VabnemYjAAAA:8
- a=x6TjScRT9WED2jFfjV0A:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+References: <20261110122939.45373-1-jiangjiehua1@huawei.com>
+ <avMXzjF9hIcTVc9c@chamomile> <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
+In-Reply-To: <b15eb6b1-6b6e-44f4-b2ac-e348a8aa5121@huawei.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Mon, 30 Nov 2026 20:08:33 -0500
+X-Gm-Features: Aa3M54pLV4SVl7btlSzD4znYBbWxSAQwOqWqSQVgKUGb5kV8VpzPpK-sN6utHk0
+Message-ID: <CAHC9VhQpcDmim8RhVTFf==4oTsHq0aaxq8F5ug6HgnNjRDAORg@mail.gmail.com>
+Subject: Re: [PATCH] audit: fix incomplete NETFILTER_PKT records and return void
+To: "jiangjiehua (A)" <jiangjiehua1@huawei.com>
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>, audit@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Eric Paris <eparis@redhat.com>, 
+	Ricardo Robaina <rrobaina@redhat.com>, Florian Westphal <fw@strlen.de>, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, zhangchangzhong@huawei.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add tests for guest vsock device namespace assignment, including ns
-destruction and the device moving between namespaces.
+On Tue, Nov 17, 2026 at 8:35=E2=80=AFAM jiangjiehua (A) <jiangjiehua1@huawe=
+i.com> wrote:
+>
+> Thanks for the review.
+>
+> On 11/10/2026 9:10 PM, Pablo Neira Ayuso wrote:
+> > Hi,
+> >
+> > On Tue, Nov 10, 2026 at 08:29:39PM +0800, JiangJieHua wrote:
+> >> Commit f19590b07cb6 ("audit: add audit_log_nf_skb helper function") an=
+d
+> >> commit 15b0c43aa621 ("audit: include source and destination ports to
+> >> NETFILTER_PKT") introduced audit_log_nf_skb() and its transport header
+> >> parsing.
+> >
+> > I guess conntrack is not enough in your scenario. How does your
+> > ruleset look like?
+> >
+>
+> The main scenario is conntrack not being enabled. The ruleset is:
+>
+>      Bridge table: nat
+>      Bridge chain: PREROUTING, entries: 1, policy: ACCEPT
+>      -j AUDIT
+>
+>      table inet filter {
+>              chain output {
+>                   type filter hook output priority filter; policy accept;
+>                   log level audit
+>              }
+>      }
+>
+> Even with conntrack enabled, two cases are still affected:
+> - The bridge nat PREROUTING hook runs at priority -300, before conntrack
+>     at -200.AUDIT sees the packet before conntrack has validated,
+> trimmed, or defragged it.
+> - Normal IPv6 packets with extension headers. ip6_rcv_core() sets
+> transport_header to the first extension header, and conntrack does not
+> update it. This makes skb_transport_offset() incorrect, so we read ports
+> from the wrong location.
+>
+> > More comments below.
+> >
+> >> The helper returned early with -ENOMEM when skb_header_pointer() faile=
+d for
+> >> the network header, and the later port parsing did the same for the
+> >> transport header.  Such an early return skips the remaining fields, so=
+ the
+> >> NETFILTER_PKT record is emitted with only "mark=3D" and without the ad=
+dress
+> >> and protocol fields.
+> >>
+> >> Log the address and protocol once the network header is available, and
+> >> route the error paths through placeholder logging: a missing network h=
+eader
+> >> logs "saddr=3D? daddr=3D? proto=3D-1", as the pre-refactoring callers =
+did, and a
+> >> transport header that cannot be read where one is expected logs
+> >> "sport=3D? dport=3D?".  The same "proto=3D-1" placeholder is used for =
+an
+> >> unknown bridge ethertype and an unknown nfproto, which previously prin=
+ted
+> >> "proto=3D?".
+> >>
+> >> Validate the IP version and the IPv4 header length, since bridge packe=
+ts
+> >> can reach the audit hook without the receive path validating them.  Lo=
+cate
+> >> the transport header from the network header instead of relying on
+> >> skb_transport_offset(), which is not guaranteed to point at the transp=
+ort
+> >> header.  For IPv4, a non-first fragment or an unreadable transport hea=
+der
+> >> logs unknown ports; protocols without ports are unaffected.  For IPv6,=
+ a
+> >> non-first fragment leaves proto at IPPROTO_FRAGMENT (44) and a negativ=
+e
+> >> offset from ipv6_skip_exthdr() means the extension header chain cannot=
+ be
+> >> parsed; in both cases the transport header is not available, so keep t=
+he
+> >> addresses and protocol and do not log ports.
+> >>
+> >> Both callers ignore the return value (net/netfilter/nft_log.c and
+> >> net/netfilter/xt_AUDIT.c), so make the helper return void instead of
+> >> inventing error codes for a value nobody consumes.
+> >>
+> >> A packet whose network header cannot be read now logs:
+> >>
+> >>   before: mark=3D0x0
+> >>   after:  mark=3D0x0 saddr=3D? daddr=3D? proto=3D-1
+> > [...]
+> >> diff --git a/kernel/audit.c b/kernel/audit.c
+> >> index 631d6d4a23cf..c5997077a46b 100644
+> >> --- a/kernel/audit.c
+> >> +++ b/kernel/audit.c
+> >> @@ -2511,8 +2511,8 @@ void audit_log_path_denied(int type, const char =
+*operation)
+> >>      audit_log_end(ab);
+> >>  }
+> >>
+> >> -int audit_log_nf_skb(struct audit_buffer *ab,
+> >> -                 const struct sk_buff *skb, u8 nfproto)
+> >> +void audit_log_nf_skb(struct audit_buffer *ab,
+> >> +                  const struct sk_buff *skb, u8 nfproto)
+> >>  {
+> >>      /* find the IP protocol in the case of NFPROTO_BRIDGE */
+> >>      if (nfproto =3D=3D NFPROTO_BRIDGE) {
+> >> @@ -2532,24 +2532,32 @@ int audit_log_nf_skb(struct audit_buffer *ab,
+> >>      case NFPROTO_IPV4: {
+> >>              struct iphdr iph;
+> >>              const struct iphdr *ih;
+> >> +            int thoff;
+> >> +            bool frag;
+> >>
+> >>              ih =3D skb_header_pointer(skb, skb_network_offset(skb),
+> >>                                      sizeof(iph), &iph);
+> >>              if (!ih)
+> >> -                    return -ENOMEM;
+> >> +                    goto unknown_proto;
+> >> +            if (ih->version !=3D 4 || ih->ihl < 5)
+> >> +                    goto unknown_proto;
+> >> +
+> >> +            thoff =3D skb_network_offset(skb) + ih->ihl * 4;
+> >> +            frag =3D ntohs(ih->frag_off) & IP_OFFSET;
+> >
+> > Are we going to add all these validations everywhere in the code?
+> >
+> > So we will have to validate that the IPv4 header is well-formed over
+> > and over again?
+>
+> The version/ihl checks were added to handle malformed headers seen by
+> bridge hooks. Should we drop these checks, or move the validation into a
+> common helper as Florian suggested?
 
-The tests drive the device through ynl's cli.py and create guest
-namespaces with unshare, so they need python3, PyYAML and unshare. A
-missing one skips only these tests, not the whole script.
+From an audit perspective it would be nice if we could simply call a
+network helper that would let us know if the packet is properly formed
+or garbage.  I would think the netdev folks would prefer that as well,
+but one never knows.  You haven't gotten any definitive feedback on
+this, so you might consider putting together a small RFC patch with
+some suitable helpers and sending it to netdev/netfilter-devel (please
+CC me too) to see if there is any interest.
 
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
-Changes in v7:
-- Fix the --skip=29 comment (Sashiko)
+> For normal packets, I think we should keep the fixes for non-first
+> fragments and transport offset calculation, since those are unrelated to
+> malformed headers.
 
-Changes in v6:
-- Add ns_guest_assign_g2h_netns_by_pid_ok for the netns-pid attribute
+I imagine that you could make a helper to report if the skb is
+fragmented.  It could return a simple boolean flag and I think it
+should only be a single line ... ?
 
-Changes in v4:
-- Start the old_conn_send_fails stopwatch before the sender, so a slow
-  guest skips rather than fails (Sashiko)
-
-Changes in v3:
-- Replace reset_on_ns_delete_ok with pins_ns_ok, to cover the netns
-  pinning
-- Skip only the ns_guest_ tests when PyYAML or the ynl CLI or spec is
-  missing, and ship the ynl bits via TEST_FILES for installed trees
-  (Sashiko)
-- Also skip only the ns_guest_ tests when unshare or python3 is missing
-- Make vm_ns_start() wait for the namespace and report failure (Sashiko)
-- Poll for FIRST in old_conn_send_fails instead of sleeping, and report
-  an over-long assign as a skip (Sashiko)
-- Kill the guest-side socat by name, $! names a local subshell (Sashiko)
-- Wait for the host listener to exit before the next test binds its
-  port (Sashiko)
-
-Changes in v2:
-- Drive the assign with ynl cli.py, drop the vsock_assign_g2h_netns
-  ioctl helper and its patch
-- Terminate the guest socat sender too, it sometimes outlived the test
-  and kept holding on to a port the next test binds
----
- tools/testing/selftests/vsock/Makefile  |   5 +
- tools/testing/selftests/vsock/vmtest.sh | 554 +++++++++++++++++++++++++++++++-
- 2 files changed, 548 insertions(+), 11 deletions(-)
-
-diff --git a/tools/testing/selftests/vsock/Makefile b/tools/testing/selftests/vsock/Makefile
-index c407c0afd938..2b066ba91bcd 100644
---- a/tools/testing/selftests/vsock/Makefile
-+++ b/tools/testing/selftests/vsock/Makefile
-@@ -13,5 +13,10 @@ $(VSOCK_TEST_DIR)/vsock_test: $(VSOCK_TEST_SRCS)
- TEST_PROGS += vmtest.sh
- TEST_GEN_FILES := vsock_test
- 
-+TEST_FILES := \
-+	../../../net/ynl/pyynl/cli.py \
-+	../../../net/ynl/pyynl/lib \
-+	../../../../Documentation/netlink/specs/vsock.yaml
-+
- include ../lib.mk
- 
-diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index 310dfc2a39ad..c771d0cb9268 100755
---- a/tools/testing/selftests/vsock/vmtest.sh
-+++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -17,6 +17,20 @@ readonly KERNEL_CHECKOUT=$(realpath "${SCRIPT_DIR}"/../../../../)
- source "${SCRIPT_DIR}"/../kselftest/ktap_helpers.sh
- 
- readonly VSOCK_TEST="${SCRIPT_DIR}"/vsock_test
-+
-+# "make install" copies the ynl CLI, its lib package and the spec next to this
-+# script (see TEST_FILES); in a source tree they stay where they are built.
-+if [[ -r "${SCRIPT_DIR}"/cli.py ]]; then
-+	readonly YNL_CLI="${SCRIPT_DIR}"/cli.py
-+	readonly YNL_LIB="${SCRIPT_DIR}"/lib
-+	readonly VSOCK_SPEC="${SCRIPT_DIR}"/vsock.yaml
-+else
-+	readonly YNL_DIR="${KERNEL_CHECKOUT}"/tools/net/ynl/pyynl
-+	readonly YNL_CLI="${YNL_DIR}"/cli.py
-+	readonly YNL_LIB="${YNL_DIR}"/lib
-+	readonly SPEC_DIR="${KERNEL_CHECKOUT}"/Documentation/netlink/specs
-+	readonly VSOCK_SPEC="${SPEC_DIR}"/vsock.yaml
-+fi
- readonly TEST_GUEST_PORT=51000
- readonly TEST_HOST_PORT=50000
- readonly TEST_HOST_PORT_LISTENER=50001
-@@ -73,6 +87,13 @@ readonly TEST_NAMES=(
- 	ns_delete_vm_ok
- 	ns_delete_host_ok
- 	ns_delete_both_ok
-+	ns_guest_local_connect_to_host_fails
-+	ns_guest_assign_g2h_netns_connect_to_host_ok
-+	ns_guest_assign_g2h_netns_by_pid_ok
-+	ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	ns_guest_assign_g2h_netns_host_connect_ok
-+	ns_guest_assign_g2h_netns_pins_ns_ok
-+	ns_guest_assign_g2h_netns_old_conn_send_fails
- )
- readonly TEST_DESCS=(
- 	# vm_server_host_client
-@@ -149,12 +170,40 @@ readonly TEST_DESCS=(
- 
- 	# ns_delete_both_ok
- 	"Check that deleting the VM and host's namespaces does not break the socket connection"
-+
-+	# ns_guest_local_connect_to_host_fails
-+	"Check a guest process in a local ns cannot reach the host without the netns assign."
-+
-+	# ns_guest_assign_g2h_netns_connect_to_host_ok
-+	"Check a guest process in a local ns reaches the host once the vsock device is assigned to it."
-+
-+	# ns_guest_assign_g2h_netns_by_pid_ok
-+	"Check the vsock device can be assigned to a ns given by PID from outside it."
-+
-+	# ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	"Check the guest's initial ns loses vsock once the device is assigned to another ns."
-+
-+	# ns_guest_assign_g2h_netns_host_connect_ok
-+	"Check the host reaches a guest listener in the ns the vsock device is assigned to."
-+
-+	# ns_guest_assign_g2h_netns_pins_ns_ok
-+	"Check the assignment keeps the ns alive when deleted, and that reassigning releases it."
-+
-+	# ns_guest_assign_g2h_netns_old_conn_send_fails
-+	"Check connections made before the assign stop sending once they lose the device."
- )
- 
- readonly USE_SHARED_VM=(
- 	vm_server_host_client
- 	vm_client_host_server
- 	vm_loopback
-+	ns_guest_local_connect_to_host_fails
-+	ns_guest_assign_g2h_netns_connect_to_host_ok
-+	ns_guest_assign_g2h_netns_by_pid_ok
-+	ns_guest_assign_g2h_netns_init_ns_connect_fails
-+	ns_guest_assign_g2h_netns_host_connect_ok
-+	ns_guest_assign_g2h_netns_pins_ns_ok
-+	ns_guest_assign_g2h_netns_old_conn_send_fails
- )
- readonly NS_MODES=("local" "global")
- 
-@@ -316,6 +365,34 @@ check_deps() {
- 	fi
- }
- 
-+check_ns_guest_deps() {
-+	local tname=$1
-+	local dep
-+
-+	if [[ ! "${tname}" =~ ^ns_guest_ ]]; then
-+		return 0
-+	fi
-+
-+	for dep in unshare python3; do
-+		if [[ ! -x $(command -v "${dep}") ]]; then
-+			log_host "no ${dep} for test ${tname}"
-+			return 1
-+		fi
-+	done
-+
-+	if ! python3 -c "import yaml" &>/dev/null; then
-+		log_host "no python3 yaml module for test ${tname}"
-+		return 1
-+	fi
-+
-+	if [[ ! -r "${YNL_CLI}" ]] || [[ ! -r "${VSOCK_SPEC}" ]]; then
-+		log_host "no ynl cli or vsock spec for test ${tname}"
-+		return 1
-+	fi
-+
-+	return 0
-+}
-+
- check_netns() {
- 	local tname=$1
- 
-@@ -401,6 +478,19 @@ setup_home() {
- 	mkdir -p "$(dirname "${SSH_KEY_PATH}")"
- 	ssh-keygen -t ed25519 -f "${SSH_KEY_PATH}" -N "" -q
- 	cp "${VSOCK_TEST}" "${TEST_HOME}"/vsock_test
-+
-+	mkdir -p "${TEST_HOME}"/ynl
-+	if [[ -r "${YNL_CLI}" ]]; then
-+		cp "${YNL_CLI}" "${TEST_HOME}"/ynl/
-+		cp -r "${YNL_LIB}" "${TEST_HOME}"/ynl/
-+		cp "${VSOCK_SPEC}" "${TEST_HOME}"/ynl/
-+	fi
-+
-+	# One of the tests runs the CLI as an unprivileged user, so the CLI
-+	# has to be reachable by one.
-+	chmod -R a+rX "${TEST_HOME}"/ynl
-+
-+	chmod 755 "${TEST_HOME}"
- }
- 
- create_pidfile() {
-@@ -528,6 +618,82 @@ vm_wait_for_ssh() {
- 	done
- }
- 
-+# Create a local mode namespace in the VM and echo the pid holding it open.
-+vm_ns_start() {
-+	local ns=$1
-+	local initns
-+	local nspid
-+	local newns
-+	local i
-+
-+	local mode=/proc/sys/net/vsock/child_ns_mode
-+
-+	if ! vm_ssh "${ns}" -- "echo local > ${mode}" &>/dev/null; then
-+		return
-+	fi
-+
-+	nspid=$(vm_ssh "${ns}" -- "unshare -n sleep infinity" \
-+		'>/dev/null 2>&1 & echo $!')
-+	if [[ -z "${nspid}" ]]; then
-+		return
-+	fi
-+
-+	initns=$(vm_ssh "${ns}" -- "readlink /proc/self/ns/net")
-+	for ((i = 0; i < WAIT_PERIOD_MAX; i++)); do
-+		newns=$(vm_ssh "${ns}" -- "readlink /proc/${nspid}/ns/net" \
-+			2>/dev/null)
-+		if [[ -n "${newns}" ]] && [[ "${newns}" != "${initns}" ]]; then
-+			echo "${nspid}"
-+			return
-+		fi
-+		sleep 1
-+	done
-+
-+	vm_ns_stop "${ns}" "${nspid}"
-+}
-+
-+# Returns once the holder is gone, so that the namespace is unreferenced and
-+# the kernel can start tearing it down.
-+vm_ns_stop() {
-+	local ns=$1
-+	local nspid=$2
-+
-+	vm_ssh "${ns}" <<-EOF &>/dev/null
-+		kill ${nspid}
-+		for ((i = 0; i < ${WAIT_PERIOD_MAX}; i++)); do
-+			kill -0 ${nspid} 2>/dev/null || break
-+			sleep 1
-+		done
-+	EOF
-+}
-+
-+# Runs in the guest's initial namespace when <nspid> is empty. The command must
-+# not contain single quotes.
-+vm_ns_exec() {
-+	local ns=$1
-+	local nspid=$2
-+	local cmd=$3
-+
-+	if [[ -z "${nspid}" ]]; then
-+		vm_ssh "${ns}" -- "${cmd}"
-+		return
-+	fi
-+
-+	vm_ssh "${ns}" -- nsenter -t "${nspid}" -n sh -c "'${cmd}'"
-+}
-+
-+vm_ns_assign_g2h() {
-+	local ns=$1
-+	local nspid=$2
-+
-+	vm_ns_exec "${ns}" "${nspid}" "python3 /root/ynl/cli.py --no-schema \
-+		--spec /root/ynl/vsock.yaml --do dev-netns-set"
-+}
-+
-+vm_reset_g2h() {
-+	vm_ns_assign_g2h "init_ns" "" &>/dev/null
-+}
-+
- # derived from selftests/net/net_helper.sh
- wait_for_listener()
- {
-@@ -564,17 +730,33 @@ wait_for_listener()
- 	done
- }
- 
--vm_wait_for_listener() {
-+# Runs in the guest's initial namespace when <nspid> is empty.
-+vm_ns_wait_for_listener() {
- 	local ns=$1
--	local port=$2
--	local protocol=$3
-+	local nspid=$2
-+	local port=$3
-+	local protocol=$4
-+	local nsenter=
-+	local args
-+
-+	[[ -n "${nspid}" ]] && nsenter="nsenter -t ${nspid} -n"
-+	args="${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}"
- 
- 	vm_ssh "${ns}" <<EOF
- $(declare -f wait_for_listener)
--wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}
-+export -f wait_for_listener
-+${nsenter} bash -c "wait_for_listener ${args}"
- EOF
- }
- 
-+vm_wait_for_listener() {
-+	local ns=$1
-+	local port=$2
-+	local protocol=$3
-+
-+	vm_ns_wait_for_listener "${ns}" "" "${port}" "${protocol}"
-+}
-+
- host_wait_for_listener() {
- 	local ns=$1
- 	local port=$2
-@@ -1168,11 +1350,11 @@ test_ns_same_local_host_connect_to_local_vm_ok() {
- 	vm_vsock_test "${ns}" "server" 2 "${TEST_GUEST_PORT}"
- 
- 	# Skip test 29 (transport release use-after-free): This test attempts
--	# binding both G2H and H2G CIDs. Because virtio-vsock (G2H) doesn't
--	# support local namespaces the test will fail when
--	# transport_g2h->stream_allow() returns false. This edge case only
--	# happens for vsock_test in client mode on the host in a local
--	# namespace. This is a false positive.
-+	# binding both G2H and H2G CIDs. The virtio-vsock (G2H) device stays
-+	# assigned to init_net, which a local namespace cannot reach, so the
-+	# test will fail when transport_g2h->stream_allow() returns false. This
-+	# edge case only happens for vsock_test in client mode on the host in a
-+	# local namespace. This is a false positive.
- 	host_vsock_test "${ns}" "127.0.0.1" "${VSOCK_CID}" "${TEST_HOST_PORT}" --skip=29
- 	rc=$?
- 
-@@ -1421,6 +1603,354 @@ test_ns_delete_both_ok() {
- 	check_ns_delete_doesnt_break_connection "both"
- }
- 
-+# Send a string from the guest to a host listener and leave what the host
-+# received in <outfile>.
-+guest_send_to_host() {
-+	local ns=$1
-+	local nspid=$2
-+	local port=$3
-+	local outfile=$4
-+	local cmd="echo TEST | socat -u STDIN VSOCK-CONNECT:2:${port}"
-+	local pid
-+
-+	socat -u VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	host_wait_for_listener "${ns}" "${port}" "vsock"
-+
-+	vm_ns_exec "${ns}" "${nspid}" "${cmd}" 2>/dev/null
-+
-+	timeout "${WAIT_PERIOD}" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	# Wait for the listener to actually go, or the next test binding the
-+	# same port races it and silently reads nothing.
-+	terminate_pids "${pid}"
-+	wait "${pid}" 2>/dev/null
-+}
-+
-+# Send a string from the host to a listener in the guest and leave what the
-+# guest received in <outfile>.
-+host_send_to_guest() {
-+	local ns=$1
-+	local nspid=$2
-+	local port=$3
-+	local outfile=$4
-+	local cmd="socat -u VSOCK-LISTEN:${port} STDOUT"
-+	local dst="VSOCK-CONNECT:${VSOCK_CID}:${port}"
-+	local pid
-+
-+	vm_ns_exec "${ns}" "${nspid}" "${cmd}" > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	vm_ns_wait_for_listener "${ns}" "${nspid}" "${port}" "vsock"
-+
-+	echo TEST | socat -u STDIN "${dst}" 2>/dev/null
-+
-+	timeout "${WAIT_PERIOD}" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	vm_ns_exec "${ns}" "${nspid}" \
-+		"pkill -f VSOCK-LISTEN:${port}" &>/dev/null
-+	terminate_pids "${pid}"
-+	wait "${pid}" 2>/dev/null
-+}
-+
-+ns_old_conn_cleanup() {
-+	local port=$1
-+	local pid=$2
-+	local sender=$3
-+	local outfile=$4
-+	local nspid=$5
-+
-+	vm_ns_exec "init_ns" "" "pkill -f VSOCK-CONNECT:2:${port}" &>/dev/null
-+	terminate_pids "${pid}" "${sender}"
-+	wait "${pid}" "${sender}" 2>/dev/null
-+	rm -f "${outfile}"
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+}
-+
-+test_ns_guest_assign_g2h_netns_old_conn_send_fails() {
-+	local gap=$(( WAIT_PERIOD * 3 ))
-+	local port=12346
-+	local elapsed
-+	local started
-+	local outfile
-+	local result
-+	local sender
-+	local nspid
-+	local pid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	socat -u VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-+	pid=$!
-+	host_wait_for_listener "init_ns" "${port}" "vsock"
-+
-+	# Send a message, wait, then send another. While waiting, assign the
-+	# device to a namespace. Confirm the second message does not arrive.
-+	started=${SECONDS}
-+	vm_ssh "init_ns" -- \
-+		"(echo FIRST; sleep ${gap}; echo SECOND) |" \
-+		"socat -u STDIN VSOCK-CONNECT:2:${port}" &>/dev/null &
-+	sender=$!
-+
-+	timeout "$(( WAIT_PERIOD * WAIT_PERIOD_MAX ))" \
-+		bash -c 'while [[ ! -s '"${outfile}"' ]]; do sleep 1; done'
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		ns_old_conn_cleanup "${port}" "${pid}" "${sender}" \
-+			"${outfile}" "${nspid}"
-+		return "${KSFT_FAIL}"
-+	fi
-+	elapsed=$(( SECONDS - started ))
-+
-+	sleep $(( gap + WAIT_PERIOD ))
-+
-+	result=$(cat "${outfile}")
-+	ns_old_conn_cleanup "${port}" "${pid}" "${sender}" \
-+		"${outfile}" "${nspid}"
-+
-+	if [[ "${result}" != *FIRST* ]]; then
-+		log_host "no connection before the assign: [${result}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if [[ $(( elapsed + 1 )) -ge ${gap} ]]; then
-+		log_host "connect and assign took ${elapsed}s of a ${gap}s gap"
-+		return "${KSFT_SKIP}"
-+	fi
-+
-+	if [[ "${result}" == *SECOND* ]]; then
-+		log_host "old connection still delivered after the assign"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_local_connect_to_host_fails() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" == TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_connect_to_host_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_by_pid_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ssh "init_ns" -- python3 /root/ynl/cli.py --no-schema \
-+		--spec /root/ynl/vsock.yaml --do dev-netns-set \
-+		--json "'{\"netns-pid\": ${nspid}}'"; then
-+		log_host "failed to assign the vsock device by PID"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_init_ns_connect_fails() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" == TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_host_connect_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	outfile=$(mktemp)
-+	host_send_to_guest "init_ns" "${nspid}" "${port}" "${outfile}"
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	vm_reset_g2h
-+
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_pins_ns_ok() {
-+	local port=12345
-+	local outfile
-+	local result
-+	local nspid
-+
-+	nspid=$(vm_ns_start "init_ns")
-+	if [[ -z "${nspid}" ]]; then
-+		log_host "failed to create a namespace inside the guest"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if ! vm_ns_assign_g2h "init_ns" "${nspid}"; then
-+		log_host "failed to assign the vsock device to the guest ns"
-+		vm_ns_stop "init_ns" "${nspid}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	vm_ns_stop "init_ns" "${nspid}"
-+	sleep "${WAIT_PERIOD}"
-+
-+	outfile=$(mktemp)
-+	guest_send_to_host "init_ns" "" "${port}" "${outfile}"
-+	result=$(cat "${outfile}")
-+	if [[ "${result}" == TEST ]]; then
-+		log_host "device returned to the init ns instead of pinning it"
-+		rm -f "${outfile}"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	# Assigning it back is what releases the deleted namespace.
-+	vm_reset_g2h
-+
-+	guest_send_to_host "init_ns" "" "$(( port + 1 ))" "${outfile}"
-+	result=$(cat "${outfile}")
-+	rm -f "${outfile}"
-+
-+	if [[ "${result}" != TEST ]]; then
-+		log_host "device did not come back on reassign: [${result}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
- shared_vm_test() {
- 	local tname
- 
-@@ -1453,7 +1983,8 @@ run_shared_vm_tests() {
- 			continue
- 		fi
- 
--		if ! check_netns "${arg}"; then
-+		if ! check_netns "${arg}" ||
-+		   ! check_ns_guest_deps "${arg}"; then
- 			check_result "${KSFT_SKIP}" "${arg}"
- 			continue
- 		fi
-@@ -1517,7 +2048,8 @@ run_ns_tests() {
- 			continue
- 		fi
- 
--		if ! check_netns "${arg}"; then
-+		if ! check_netns "${arg}" ||
-+		   ! check_ns_guest_deps "${arg}"; then
- 			check_result "${KSFT_SKIP}" "${arg}"
- 			continue
- 		fi
-
--- 
-2.53.1-Meta
-
+--=20
+paul-moore.com
