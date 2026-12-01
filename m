@@ -1,82 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098995;
-	b=Plk6XBBmGkfWj6nzLflYe96WL9BIMl9oK7+037P7fhmzOOOICpibOhrfQSGajUmQZnPw
-	 ar+h1XBRvg0Hc93RQU6XWVSHxRsdOpMkkkwXNyoom4/BGwGtxJAxCLpdzQ8wsnMD68p96
-	 5Zm/WDk+UjesFY4osBUdeQPnuzEReEsmAORPvbVW4WjDYsp02/jrPKDmQ8EQqYB+LVpqu
-	 HJMmhEeBCyPlaL4JNqcrMy2Dmi/pKPugFdZ6hd4QMMqxKI9NVekRbWAh+pSBA0S5dFsSV
-	 73cUytlytA2rkxXz/Xgc8AZlC2mfBVR6HPLigcCWWL+8ihGx0TgLeA4fUrnm5UCQUrw==
+	t=1796098996;
+	b=CpJtE0HIc4QrnnYH+x/6FxTYBod85vNuEfiXtOGAkuuIK0pQqC1FMPVv8+6qOfC9bg3P
+	 JYA9yfbyQtpPb3AJzNZWZu0rC9UHxGNiL8wzIP8adAm12PSuMldR3apuu8UNQiCmc5oR0
+	 cAcrtyDuuPweDoufbVTT3uvl0rdUR8dF7t5dXbs4347kvr1C6YoLXAhZWnnhJwq3GzhIg
+	 lTcY+Ljujm612Rku617TsA03AYNtz7voofqAH05uEd3banT0ZOzCLXVGOBXEPkkLIiCMZ
+	 QRlKcwOzBTIxBMJcl4Y/0G5PYebNtsr7pkL7ceIcAoM2DNRyjViTYOcrFCbzeqlJYCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098995;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=;
-	b=ljPcvE3pUOiEY1jFbrvcoqB7SZVnOknW4+QvkNXc74oS/5ZgN5jypDI+NZgi94CZPZph
-	 ie8GeZ8mIlNtR5kEh5JOhRjmR3kKf/nPLUR5/RJO4dkBeFOID6+zwmXCRjXHlGmrSDFv0
-	 D3SlV5f8czm2JvjunvZsZAqZgsuMWULudp4J5JjqIHfp21MT+AAoRyUG+AEcMTLE+lL/i
-	 rs4FxUaHsuW8c4SspvSkWzMgBXh3tKrsSEdfbb/78U3EcOqlOakn6THYFs+79Tw7cyveo
-	 chuAay3gjm1dwyWzUYE4MSZtgBF38HHJ4096ltKxkyY5mQQ4+NMXntWgylrxjeQBWkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098996;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mO4ken+CeNtyAaCxQLwfiR7VYeB6Nq+w8Lyf7TaM+XU=;
+	b=h2i2ZupdmHnQHgmnBBLncquh+bobc62SytbpTpEr6mDT1a9e6g1pDyxFoCREjLqxWX/R
+	 aKfBt4O8OEhsLw+Gv3D7S9TfwyRINFubvVg6M4zKZ6kHV57VoA3LxlFvVmqtx6N4HlxJ+
+	 Z+yAgZukXwEsQwcbk+hdbao5vLrm3//P8WtaJan/GIQHmYYIIHkwPlOtZmSvlWio1bALS
+	 ugLxgAAEh6L/EK5QtYKivWOSrGDz5LQy3Z9X11O1ZEro+u1xs/2iAbey9+lUetTC6VfzT
+	 qgolcmlmkp4wmExny66YLiQwmg4iZrWfUedJyTOvPxxkmov46ImG4C8X+oBO/iCpfdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQIIbLtt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKqEcC7s;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330DF606A32D;
-	Tue,  1 Dec 2026 04:23:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABF1606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABF1606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQIIbLtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319701F00925;
-	Tue,  1 Dec 2026 04:23:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098994;
-	bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQIIbLtt5lRVN7Oa+z4+7RhsKVYtLUYBL8zWxy1wxFFvalUSR8sw52iZ0PDoux0hC
-	 Y05rWhto+BksDlAhHaDvb7HPbd7vEhsZiy9zn2tq4IhhXXFh5cEoqyj3LzxaxZV80d
-	 zEHah8Z1z3mM+i78cDckPBJnYy//oPbpQuJ8lNiJGUGjSJcreXvURUmA89K3SY1fZj
-	 gRxuwwaaCAPdyWe3iNClfLiVaMk//44UPzhUdYhXrW9us50BF7v6J6+4XxNKsuel6x
-	 utumUIyD+rIGB/kAaOqY/iAItaBBzq/QFksVtTFmZdAsoE68hYOmyiE/tB9mY9NG6h
-	 ryFP/F2nXbXCg==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 03/22] bpf: Mark bpf_spin_lock helpers notrace
-Date: Mon, 30 Nov 2026 20:21:42 -0800
-Message-ID: <20261201042201.3199928-4-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKqEcC7s
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so8692500f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:23:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796098995; x=1796703795; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mO4ken+CeNtyAaCxQLwfiR7VYeB6Nq+w8Lyf7TaM+XU=;
+        b=oKqEcC7ssxhOqPbDUz6ZKKM4MnbCrm31MqBvG2fQPsTiMD7a3VmTyBfMO+RWN8iQP3
+         wGUlgM+TAt66ZQBmn4WJN6TBZYFa8vxSRtKEvS2Cgpq58lBcIjbRLNJSgDB+aKQzCLIS
+         LF3rxB4WFYDF0cZTcl3Nw5XVTheNM+O8o6VDgVmPzTRqof8pL2Mde1WF065m2h1vkZoX
+         j6Ed00LUIllhQZyp7yeQ4ihilsrJrY+LONCqIgxPjqmn0RZAVU586LSjqtHXegCgP83N
+         48ajws9Md2CDd4Iz2zbEalWucZBhm9YB5w4zet631SvKNRsHT4dN/DDPREuu6dQ8Ra55
+         mdYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796098995; x=1796703795;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mO4ken+CeNtyAaCxQLwfiR7VYeB6Nq+w8Lyf7TaM+XU=;
+        b=MWg3LkDc/ctV3i5oJ5BPWJcLesUGGVZt27eWWqXVOU00hj2OyjqVmPkFTA5b0vimHO
+         2T41tJv0k3hn64rpNjU3v3kQwQKtV0VOoJEhJdvIlD7hYAsEuw8OAH4YH+XtH26aInJp
+         jO9XPg43CDlERiP81HHbhkok7A6gYcB9erjIy5aJhimZF9KY/m2UOeut9op+UVllIuqi
+         Oj5JV3hz7WuNGB5+KN5/1sYQRLLDPNLAZQALA7/bCFDR3GpuAZsfvd+V/ukidoTVyZ0U
+         7WkCPs7d0Fqh4lWxY9G2D5/FBFVOFokK/XxVJJdb5jJq5jKNiZ1VEQoz7yBmN+MX5Rhe
+         298Q==
+X-Forwarded-Encrypted: i=1; AL+hErEmNuvQ5n8E3Nrwtc2xMoO7TBW47kKOfGpWGwWBJbktUEwksPoaxL5D5eLIOPzEROPdJRJWNTzDMsHycE4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NXHGG2to/WqCkTT5JJalneL6Nyc8ZFI2yU0fv2+agNGuV3Ow6
+	PFPuCvc/eDy1X9jOHcvSIe1/zmBNYoHrHkg9ZV3/oqsy+M+L760XpJMPe+hqMw==
+X-Gm-Gg: AZFdTZcD8Lcwm786kXUvS2UypQAildBQzHrkVJQC5inYuoCw2k9jhIBkeZp09cvwchk
+	7CaU0mGCAF5RDD9l7BQXcl6S/DROKicCICklIAD+RUGFd/pcPz202dM+R7yy5H9AnH4GXjWSn7Y
+	oZyN58PKfX3PHGZVBM6eyr59Vb0uQ7r/yHIYNBFhnxSiptzgvhQ4I93UhPH1x4OQIf+V3xhVTC2
+	nRna/xc3hnjDweVn5b/4Y8XUgX0FvmcuHpYEn4fp6i9MsBka6fqI8UO8Ul2rTXnA+cWa4ZuDHuo
+	RGWr2CgLSQlCEYb+QU6tkoHaKTsuUAbcR5j8ZFjbQKdS24gy4I2Y8Hs5eZlDe7Rcx5P1arSb5dc
+	2/GUS/dBjvn8ky21OC/yVPBbWOZtglAhBw+mqQIE7v6yUn3ZgQab9J3C3Zu95Pk96xvC0dGufPj
+	qrA+sMxjJpoQ0uLnSgzqq+kgbuRgeSDtaftdVzHlt5853V/hmQMUP13TF3IgANjyXnF98vd5D8F
+	Rk1ruVAKs5Pu3t5Nvog/mpNSstPTpk4Uy/N7aQro6n3zwlcpkDXotzhy+9zgTs2OJhPVgwdgIFW
+	L6i5aE2/0T+7nWrTdHUeK0Vqt8YBvxJAKqitYIJIIYAy+b+7ecLbXQ==
+X-Received: by 2002:a05:600c:5303:b0:4ba:495c:2f5d with SMTP id 5b1f17b1804b1-4bb8880767amr651192315e9.9.1796098994489;
+        Mon, 30 Nov 2026 20:23:14 -0800 (PST)
+Received: from center.. ([131.189.143.225])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm266360845e9.13.2026.11.30.20.23.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:23:13 -0800 (PST)
+From: Orgad Shaneh <orgads@gmail.com>
+To: tsbogend@alpha.franken.de
+Cc: linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Orgad Shaneh <orgads@gmail.com>
+Subject: [PATCH 0/2] MIPS: OCTEON: two CN66XX model checks
+Date: Tue,  1 Dec 2026 04:23:10 +0000
+Message-ID: <20261201042313.3010724-1-orgads@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,102 +97,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 178c54666f9c ("bpf: Mark bpf_spin_{lock,unlock}() helpers with
-notrace correctly") made bpf_spin_lock() and bpf_spin_unlock()
-untraceable, so that an fentry program that also takes the lock cannot
-deadlock. These helpers call the static inline functions
-__bpf_spin_lock_irqsave(), __bpf_spin_unlock_irqrestore(),
-__bpf_spin_lock() and __bpf_spin_unlock(). __bpf_spin_unlock() releases
-the lock with queued_spin_unlock(), which is a plain inline function on
-x86 with CONFIG_PARAVIRT_SPINLOCKS. The generic version is
-__always_inline. __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
-and queued_spin_unlock() run with the lock held, so an fentry program
-attached to an out-of-line copy of one of them can hit the same
-deadlock. These copies are untraced today only because inline implies
-notrace.
+Two places in arch/mips/cavium-octeon check for CN63XX but not for
+CN66XX, which has the same units. The Cavium SDK that this code comes
+from includes CN66XX in both.
 
-Mark all of these helpers notrace explicitly, so that nothing called by
-bpf_spin_lock() and bpf_spin_unlock() is traceable. No functional
-change.
+1/2 sets PKO_REG_QUEUE_MODE on CN63XX and CN66XX. Without it, the PKO
+on a CN66XX stopped sending under heavy load.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- arch/x86/include/asm/paravirt-spinlock.h |  2 +-
- kernel/bpf/helpers.c                     | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+2/2 keeps the second MIX, TWSI and SMI in the built-in device tree on
+CN66XX. Without it, /dev/i2c-1 is missing.
 
-diff --git a/arch/x86/include/asm/paravirt-spinlock.h b/arch/x86/include/asm/paravirt-spinlock.h
-index 302bc2ba3a75..e064307b39bc 100644
---- a/arch/x86/include/asm/paravirt-spinlock.h
-+++ b/arch/x86/include/asm/paravirt-spinlock.h
-@@ -71,7 +71,7 @@ static inline void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
- 	pv_queued_spin_lock_slowpath(lock, val);
- }
- 
--static inline void queued_spin_unlock(struct qspinlock *lock)
-+static inline void notrace queued_spin_unlock(struct qspinlock *lock)
- {
- 	kcsan_release();
- 	pv_queued_spin_unlock(lock);
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index cebf9d8dfe36..5a48308f9fa2 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -284,7 +284,7 @@ const struct bpf_func_proto bpf_get_current_comm_proto = {
- 
- #if defined(CONFIG_QUEUED_SPINLOCKS) || defined(CONFIG_BPF_ARCH_SPINLOCK)
- 
--static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
- {
- 	arch_spinlock_t *l = (void *)lock;
- 	union {
-@@ -299,7 +299,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
- 	arch_spin_lock(l);
- }
- 
--static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
- {
- 	arch_spinlock_t *l = (void *)lock;
- 
-@@ -309,7 +309,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
- 
- #else
- 
--static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
- {
- 	atomic_t *l = (void *)lock;
- 
-@@ -319,7 +319,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
- 	} while (atomic_xchg(l, 1));
- }
- 
--static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
- {
- 	atomic_t *l = (void *)lock;
- 
-@@ -330,7 +330,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
- 
- static DEFINE_PER_CPU(unsigned long, irqsave_flags);
- 
--static inline void __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
- {
- 	unsigned long flags;
- 
-@@ -353,7 +353,7 @@ const struct bpf_func_proto bpf_spin_lock_proto = {
- 	.arg1_btf_id    = BPF_PTR_POISON,
- };
- 
--static inline void __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
- {
- 	unsigned long flags;
- 
--- 
-2.53.1-Meta
+Both were found on a CN6635 board.
+
+Orgad Shaneh (2):
+  MIPS: OCTEON: set PKO_REG_QUEUE_MODE on CN63XX and CN66XX
+  MIPS: OCTEON: keep the second MIX, TWSI and SMI on CN66XX
+
+ arch/mips/cavium-octeon/executive/cvmx-pko.c | 4 +++-
+ arch/mips/cavium-octeon/octeon-platform.c    | 5 ++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+--
+2.47.0
 
