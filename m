@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159752;
-	b=eG/GHU8N/6VDYlyKK9yjDSymWYkMD/88YF2bfY7RWlS763IgTGKSVdgwqVIJAX5oWHpT
-	 MmzLCZAW3r1kVz6uqtHnGtP+hxG+QDnP2rc9TBpIT31R0qpCllZLO2cj6RFXHijl7Q4XL
-	 BtXdZM7Y8487JxWIJD5vnPri3VZCk0OynjwIg9XVWM32GKjgs6Q4WX4rT9O3o14MTC/zk
-	 iyqF4nn/pbq+vEApZW92D5PpglnIBSFCQm8cTplRlVsOkBiT95bO4gqM7FaD45JydleqF
-	 LY/a7YhDdj+nPeNNHkG9VeNfs47VRITz+UVX3e+uNK17X3tItMocvqc7BCi34gFHorQ==
+	t=1796159799;
+	b=y8GW8wLHpDARPHb7Mal3gXgxyv5ErHxA5pfsunnqYWpUnPTL8ege7lBvPPiT3DsgaFRI
+	 Wx/47NmIeWMyzh1qaIeHbhE1DqfZotUMiSVfPA8OEmpwQ5LxO7l6C3bkrlPEhknLkbpJh
+	 XHxx1vKN1nyu757RuT+XVX+ZUCyZHDF6Rhs8TiL/hN+MAfU9X4SjfCiKIBQthdfj7BLg/
+	 GPkBBnYhT3KmIaHOyVtZ0qyOxol/OPqYatSTKIJrYk6yO5GHmkGyLkl1nyYoo0q2tFNRR
+	 YtmXnHCOsJ799E+AGf35D+k0KLaMWUSNv+uLW+GqbuhfCd024z/HrYX+Ie9IkWDL+lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159752;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
-	b=gpzS+cHuCEGqepCh69/eWQvFqm8Ix4mwG9Uc1JlQKgUZqvXQieaNWsnHe93KEyVmtWUb
-	 /v0lKH/wWQEgIKTy05qHRKioRCzwFTRMEVVqUyNDj6It500xaZdNBNEgnRE5ri+8THBYm
-	 +xOjjvQ3VwjuU6vapmD99x4vRcuOOxN96nAJiJD3aE3vYJVEmxT/+RZi1sBnxhki6Ym6h
-	 9xfN7mxcAnyHcMZ0ACzDRi2JLqly5JdVJAX5WeNjm7YlOM3lLT6tBxpqqU9FpbjHPB9rS
-	 PtN/x6ZWZSi8XlVLV0tDjt7u1kF2n8Zpy6jBbUGyEK5z5/zI+ph2is0BW9PXJWvHZnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159799;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+G5D3148VpWogiYn5yXhUpkkBIoNBQLMluB4LqGkkCY=;
+	b=q6cFvfk+T8cG/AzMPjFB+yxM9zm06hWjEUxmnqP5+VrcN1+P4b19YjeCOj0ipb/Rc373
+	 UdBjlqh+mRVFurHNr5OXm1ptnfDkZmfUQE/XP8Cs7c0MqlzYoRWPkXPSaJYtohoPadDN7
+	 pveeONVYpBiZw9UaxnudT3dU+AAHM7MXZf2TeenWky4SdhjFeab5UqpTxnsgupHanS5ak
+	 k7rvOd1IBIeaRZRTGpUkfmNOQmDlbMKESt4ekQONXoWgqROWyboxpVxBe4zcr/lbuNcdR
+	 LcHmE6bNP/e5lFuAHNcfmqiq5YB3QnO5KXk1EwP8T/wgv4kfKXjwG61OtDg22eIl+Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jL5S6XIl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E3E606A320;
-	Tue,  1 Dec 2026 21:15:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E3E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AE8606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1796159744;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
-	b=hLLYLdeGo2l9z9vp9E6Q0QMvLkpWaN6Sdeo4Ul11ERLUrVhD7/I3SS+MlGfkLAcuJwu6V2
-	fP4BftA4dJ6HEH6OZOOTHB/OY/dNZrVhFxEjjP+ogpZ+jp1zNve4Wy7t6BORHET5YTzt+S
-	ZAqqp+R3LGC7wNMLsVi9IWuypxtLdCY=
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stian Halseth <stian@itx.no>,
-	stable@vger.kernel.org
-Subject: [PATCH] ALSA: sparc: cs4231: Require an integer number of periods
-Date: Tue,  1 Dec 2026 22:15:14 +0100
-Message-ID: <20261201211514.1063429-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jL5S6XIl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101D71F000C1
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:16:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796159799;
+	bh=+G5D3148VpWogiYn5yXhUpkkBIoNBQLMluB4LqGkkCY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jL5S6XIlYJb2xRpnZ/at/Lf6Wxd9+8na2B5hzQszbZAbFDZsZQ4B+gWq+JTOKZQyO
+	 7HZmTAp/YuJag6ZGxstZaeopcvmHLL4T+XhxJDwaJhriSWZGIK9V0PHfkrCuCPuXrX
+	 lFz4tjiSz15q875i2rUUrtoYXtrbKL24dD+F9e40EF/TryZv5+bRQSDXZTp35HN3EP
+	 brniUGvZ/iGIHe+TrJ0cL24KkXLrLPkIFzYLdRm2ctRQw+xgeRxYdpczLrP+BQdl6o
+	 Bco1W4/JyxCW4FHxuHe2hCEndZBGEQ96GIu80PHfCjoqMexlUF/a+dOnpaqxYQH2jb
+	 FKssd0hoFI4Ug==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso8021299e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:16:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHDX00kZCFzWWy5puV+tIUGQVGuNTJvzud856NLtvyjWFPyOf6JNvLyipEwLpzE0BYHWSMBXMMzP58y2g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+IehbHn6ikYno2dZHEyZ62QdE6iCAl7rkxYBXRMtFck027fOM+
+	3xA5zTSRCdaQL6R0b3xeMMXcvq65PQ3lc/KtNSS27W70MYZg/C9uv4RZdro6qz2sVgxJmUm5zsA
+	dGLY5Run5VnQ86AZU465aWNHRtW/Y5/s=
+X-Received: by 2002:a05:6512:1391:b0:5c1:5a23:ec04 with SMTP id
+ 2adb3069b0e04-5c1bc85b7b6mr11006135e87.44.1796159797840; Tue, 01 Dec 2026
+ 13:16:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,64 +59,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261130-regulator-devm-gpiod-fix-v1-1-24f25d1486f3@gmail.com>
+In-Reply-To: <20261130-regulator-devm-gpiod-fix-v1-1-24f25d1486f3@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 22:16:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkOqFhpz-yHs2i_F4Mte0fhyV6qABxvfkqcPTMdNP-3PQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oCj2vVsyTQOxJq56x3aZ9qS77DuYkMDBJW5U6UcSUXGYmaA-p8isSdVVo
+Message-ID: <CAD++jLkOqFhpz-yHs2i_F4Mte0fhyV6qABxvfkqcPTMdNP-3PQ@mail.gmail.com>
+Subject: Re: [PATCH] regulator: devres: release enable GPIO on devres_alloc() failure
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The DMA engine is fed one period at a time. snd_cs4231_advance_dma()
-wraps after runtime->periods periods. Nothing requires the buffer to
-be a whole number of periods. When it is not, the DMA ring ends before
-the buffer does. The frames in the tail are never played. On capture,
-the tail is never filled.
+On Tue, Dec 1, 2026 at 6:52=E2=80=AFAM Dmitry Torokhov
+<dmitry.torokhov@gmail.com> wrote:
 
-Any application that sets its own buffer and period sizes can hit
-this. Buffer and period times can also round to such sizes. A minimal
-case:
+> regulator_register() takes ownership of the enable GPIO descriptor
+> passed in the configuration and releases it on every failure path,
+> including out-of-memory errors. Because callers cannot distinguish an
+> -ENOMEM from devm_regulator_register()'s devres allocation from one
+> returned inside regulator_register(), they cannot safely free the GPIO
+> descriptor on error without risking a double put.
+>
+> Release the enable GPIO descriptor when devres allocation fails in
+> devm_regulator_register() so the ownership contract matches
+> regulator_register() across all error paths.
+>
+> Fixes: 0edb040d416a ("regulator: core: Track dangling GPIO descriptors")
+> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-  aplay -D hw:0 -t raw -f S16_BE -c 2 -r 48000 \
-        --buffer-size=8192 --period-size=2016 /dev/zero
+Looks right to me!
 
-The DMA wraps after 8064 frames, but ALSA counts each wrap as a full
-pass of 8192 frames. On a Sun Ultra 5, hw_ptr in the substream's proc
-status advances 48781 frames/s, against 48020 with 2048-frame periods.
-With music the skipped frames are heard as distortion. This was found
-with Audacious, which picks such sizes by default on this card.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Add the integer periods constraint, as other drivers that program DMA
-per period do.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Closes: https://github.com/sparclinux/issues/issues/134
-Cc: stable@vger.kernel.org
-Signed-off-by: Stian Halseth <stian@itx.no>
----
- sound/sparc/cs4231.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/sound/sparc/cs4231.c b/sound/sparc/cs4231.c
-index 0489eac16..a2b414318 100644
---- a/sound/sparc/cs4231.c
-+++ b/sound/sparc/cs4231.c
-@@ -1094,6 +1094,10 @@ static int snd_cs4231_playback_open(struct snd_pcm_substream *substream)
- 
- 	runtime->hw = snd_cs4231_playback;
- 
-+	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
-+	if (err < 0)
-+		return err;
-+
- 	err = snd_cs4231_open(chip, CS4231_MODE_PLAY);
- 	if (err < 0)
- 		return err;
-@@ -1113,6 +1117,10 @@ static int snd_cs4231_capture_open(struct snd_pcm_substream *substream)
- 
- 	runtime->hw = snd_cs4231_capture;
- 
-+	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
-+	if (err < 0)
-+		return err;
-+
- 	err = snd_cs4231_open(chip, CS4231_MODE_RECORD);
- 	if (err < 0)
- 		return err;
--- 
-2.43.0
-
+Yours,
+Linus Walleij
