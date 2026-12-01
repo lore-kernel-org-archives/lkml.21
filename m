@@ -1,104 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095216;
-	b=Q9Zw4dkwZxOTlHw245BFS13BZ/1ouzbh4nubVZcs8NK1Hf6sovmbvUVkVOHu/dPsCYDA
-	 WcecR0IPHxklOJYa9/UsLdB9qCIROxRUR2r3H+qKa+oAm4k3mOFxEMtM3DYU+DeuD4fpO
-	 EW3RwDzyIVtMV7jB2y3E9wIHxqfmWJa/UEPCrVCttYk0ULfWUxTQKsouVKoZ1HFJCMKPQ
-	 ZQie1mrXo6ViWLddoT7An0hG4DqTOjCKpblJPeCAu4P0SRMHIKGe5QyDLKfJeFSy5siTs
-	 SVjGoCK5U3dZC6LDVOPZ3NUrFmDGtHdh2HP5oWbZCBwDDcIUcSw3W8mVHg2EZxhklew==
+	t=1796095276;
+	b=KzrgB9C52K7t4ganQUEwr4ytA55KlMNRa9v6mr3/UPVTtPq/stKhKZEAKdfr+O4m5ax5
+	 LJ7Sl04zGpMlzTmm4iSrPbxlUr0PMyx0VRFS4nkUEpjnp2wk0UA0MJlO7fC0wes78Ew/q
+	 KUV5BVE5voS+LqHcF+BzpK9lAXx95J2ZeQCVmrpvJVkSSQMbwXQyS0A8STueYnjV8WZ4m
+	 y9DZMEyY/X85dLNfeaPkK1L4z8BbPebJES2cjWTOdbJGUsKIw8RF6Zd5IoZQGOmUuYSm+
+	 g6ulJUNrsU0eZVoHxdP1L9PnTPng6UXQl6W1poEnpMBASey2I86FoG0zGoQJHB1OiFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-	b=w6gC25JHynKhD9lGJquhjGwnQ/kc9ntLniOspH46rl3qBVuMaIXV0FD4zPaxLuVzEY1N
-	 6twhiA/SLDqMPYi93MLNsty045aNpsbyJoNSoDxpuhCUWixI3UrjAKKVtf3Ke1a+UjyvX
-	 OoLP/4eTeL0pKE0e1VUsmm213/eU6dbSCC9eaJ7AdsMVwWx8+GCpkjY33bfI3kaSKsKru
-	 bEX9oEgFWERc52Wb8UJ+ICg6IdUDjjXRmaeT8o6BgByz3UavyOt1N6NUbbRW96Zarskl7
-	 QBtVE4IMYPZVkUB1e/KOgnrzY+qHfCpZAiIxh7VK6B+PUd2euHxd6qQZLrkqXfUTYyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095276;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=sKn3f3WLOA4TNk+Ei4pZyHPN0xFsrlBebLcaNihh/7A=;
+	b=5i3AJ7zgSOipPSx1vWPxyFg7N2n1YkJwrpUavN3HpXam1pHmXRwfWNgYkGGRL/nJcinq
+	 1VhcqafxJUcgXTj+YMeClATxRJKtjCWIwBD/KkOqY3MOqXMuzmAitA3I/V0Lfa7yncsJh
+	 qQB/DdSpvEI85SxlubewDWM8BS+jr4gbim6qsPhWFDBDE8aqA4zq9AbwI7D3B90l6YJ7/
+	 D7MmRIhxnXXyOTjGdn0X2/0FD2RcKkBZu3sSjbZG3qZHc3Iuj8TE8NcpM1xT3po+5I6o3
+	 8/1qyb/8HNbsG1GRquaqDss6A0Nr2+15ohhwmj7h+qM7wI9WQ7jbtgkzUsdJVgDZS+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wZj40X9c;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF49C606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF49C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93822606A31A;
+	Tue,  1 Dec 2026 03:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93822606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb2893531bso5955314a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:20:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796095215; x=1796700015; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-        b=W5RMYuAY+jGgJjNdUqxAXf/9X6HOj3dOyQ3TdInamH9BhqZRWiQjI4g9LxJTjwBbxE
-         QqCU9zjJrgp+5j9SsMOY7Jvrmh8bw0NnDdLLZCfNZzHJTIlHkWn6VeW6RYiFtOsYORb+
-         kGjoAJABtvTDbD1hM0WFutv5imkku+h5+sUCjaU+CnPcbMpilrgJwE0A5SLVI2Oh6HHM
-         ZFxBz0NLEHjWgiM513FK3U4Lhkec4DaKE5iCyKpW6WxmniCm8v5VLcWfmK84HVDlStVg
-         DRL1Zs0zybxeYf+Pr99cSjfd1wkwIFqXivWmRzhRsEXSHQmmuujDyeT3QIpJ9gaxy51I
-         xwmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796095215; x=1796700015;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-        b=YaKeCgQaFgWo9gD6WWvz1FCDTKExb7diQLGAFymPT6CTGhVK5FjHj1vdS6CgOlkDqe
-         t4fwovMgs7uuQx0YohoR5AiUNuNedbQJzzQL1iI6YlTqzauDZh29lSGYsI8DlIRIAuiD
-         JHHC3v7ACCnhDW3NaWMoBPFqLd/+5retQ1+Zacr2/GCq73m4lWVfDt+8M8XA3LoO36Vo
-         Gc+Bxr4F/yFO5PrUY+fHU4U0UhVLFiTEzbIfF/wYbgmCZqynO9wPOKdPbO1yikDSrgM3
-         yJ1oItDa1mv9UmlRsyiXjQ1ZjZRqRSrpz+FsH7nAggB4JqeBnNdWJBJSelV++KiheNfT
-         Cn9w==
-X-Forwarded-Encrypted: i=1; AL+hErHNLHY1+YY9AgRrW0RRcowsX5l+9SW1qg3ty+lhMfpdeE1wmFrXYIsX/uDrRMNcnEHRDiaxu140DOaRw2k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z89lM2nFbb7qp/ht2cduOOtUGrHn91hz8wkly3Ynn4lNYGg/nYe
-	/0NcT3ASSbHpcxQ7+QncJJJ1l0SZBA/00lRMu24rtBnfTne0PVV1fEzl
-X-Gm-Gg: AZFdTZcH+gkF098tCDK4QkklYzFp4kTF+ouRB7PqXaOCte9Q6AbaIHV7N7mO2FwNDyt
-	8oNJjDYo70mqsAwdAH1atMV8UtBkvWE9ycjvO+mY3X9twhTeBNX6WCn0O0U3sRuHqWBFjnfUwE0
-	pyFRM2+FUJYZROeunezJvNbbCVbv2zMPwLGCMxfXYbx7AAEwxWIvCJ6hoInZ3kw25eRPuti/rb4
-	BLqs+874tIMcLqwVo7uN/vi06T44cZ2ILfyUNBPBYB/fz8XvRVX149Jmkar1FBAFJ0pmgfKDRnS
-	EZqLEKk0fKp2jffyRMU/FBmpQxyqmi89YUQVHJ4LJN//JhBy261DvwC3e8Oy1zv8TTWErD0m9x/
-	uBJBxj1a+jmxs28V+ROZsEFF11hcdVhAldBDGTE550IycP/WMlUMLQZzELpUUJv3iwNKiAakuy8
-	++zEQGejkfYe3JzjCGFrGCCaaYCGFc3EY1YCF/IfwWMEghIA6Y42+v5u5k5bdnbTH5/X7NlQqXf
-	n+jC8xKx4sNTAnHnV0FlfzhCzOyfCeIYq+ckLG0uMLgJVQItSL2ARTQkZnf2bbdjDP0lmZ+G03H
-	TnmAdWHfN5+8g2ZRzbAwq6D4gV/7vxf0gCOEMCXVfKuw8NQAxmzfiw1y0n/HkP2YZ7KltapzuZ9
-	eQ6FyqmKPW4KZvMRwYYArMqYxlKP4pdAL1WQ=
-X-Received: by 2002:a17:90b:380e:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b41c9493ccmr35917807a91.50.1796095214877;
-        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
-Received: from localhost ([153.61.198.247])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdec1168866sm9207255a12.25.2026.11.30.19.20.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:20:14 +0000
-Message-Id: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
-Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Martin KaFai
- Lau" <martin.lau@linux.dev>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Jiri Olsa" <jolsa@kernel.org>, "Song Liu" <song@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Stanislav Fomichev" <sdf@fomichev.me>
-Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on
- sk_common_release
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "MahnurA" <s.mahnur.a@gmail.com>, <bpf@vger.kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-In-Reply-To: <20261130151212.504961-1-s.mahnur.a@gmail.com>
-References: <20261130151212.504961-1-s.mahnur.a@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wZj40X9c
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5A3D44B0;
+	Tue,  1 Dec 2026 04:18:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796095116;
+	bh=iauY5Exsxf6IO6OQtuTiym/qMeyZ766VJnxpDFm4tFE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=wZj40X9cw1bwD97ukOUAOLu6vL4ZQROuXBHTAab9Q1tBHq1sGRHmLj9sCb2fTcPwc
+	 YRdu1Pvb31j7O2qmQhLh9wDLnUiWP+Y8xRh3yfXV8yJG6L/RACVhVl133f1gFDzKR9
+	 ZQmQESWXZzYE2vpglaAIloFUAT3UTc6FZpEySaZ0=
+Date: Tue, 1 Dec 2026 12:21:08 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Ricardo Ribalda <ribalda@chromium.org>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] media: uvcvideo: Relax the 80 columns rules for
+ the quirk db
+Message-ID: <20261201032108.GM24781@killaraus.ideasonboard.com>
+References: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
+ <20261130-uvc-sorted-v2-2-795f47fbb703@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,87 +63,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130-uvc-sorted-v2-2-795f47fbb703@chromium.org>
 
-Not a new issue. I guess it's time to close it.
-How about something like this:
+On Mon, Nov 30, 2026 at 02:46:56PM +0000, Ricardo Ribalda wrote:
+> The listing could be a bit nicer if we relaxed a bit the rule here. This
+> patch shows how it would look like.
+> 
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 50b3f8ab9720..5562e5d746e7 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1739,6 +1739,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			    const struct bpf_prog *tgt_prog,
- 			    u32 btf_id,
- 			    struct bpf_attach_target_info *tgt_info);
-+bool bpf_prog_args_freed(const struct bpf_prog *prog);
- int bpf_check_ext_prologue(struct bpf_verifier_log *log,
- 			   const struct bpf_prog *tgt_prog, u32 btf_id);
- void bpf_free_kfunc_btf_tab(struct bpf_kfunc_btf_tab *tab);
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index f2d2f4fdeca5..0e400d63a994 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7285,6 +7285,40 @@ static bool prog_args_trusted(const struct bpf_prog *prog)
- 	}
- }
- 
-+/* Functions that can free the socket that they take as an argument */
-+static const char * const sk_free_funcs[] = {
-+	"__sk_free",
-+	"__vsock_release",
-+	"dgram_close",
-+	"l2tp_ip6_close",
-+	"l2tp_ip_close",
-+	"mctp_sk_close",
-+	"pep_sock_close",
-+	"ping_close",
-+	"pn_sock_close",
-+	"raw_close",
-+	"rawv6_close",
-+	"sctp_close",
-+	"sk_common_release",
-+	"sk_destruct",
-+	"sk_free",
-+	"sk_prot_free",
-+	"sock_gen_put",
-+	"udp_lib_close",
-+	"unix_release_sock",
-+};
-+
-+bool bpf_prog_args_freed(const struct bpf_prog *prog)
-+{
-+	enum bpf_attach_type atype = prog->expected_attach_type;
-+
-+	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
-+	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
-+		return false;
-+	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
-+			    prog->aux->attach_func_name) >= 0;
-+}
-+
- int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
- 		       u32 arg_no)
- {
-@@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
- 	info->reg_type = PTR_TO_BTF_ID;
- 	if (prog_args_trusted(prog))
- 		info->reg_type |= PTR_TRUSTED;
-+	else if (bpf_prog_args_freed(prog))
-+		info->reg_type |= PTR_UNTRUSTED;
- 
- 	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
- 		info->reg_type |= PTR_MAYBE_NULL;
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index facb0d6d2e8d..ec4dd50d2f1a 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -2881,6 +2881,8 @@ static u64 bpf_prog_hook_key(const struct bpf_prog *fp)
- {
- 	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && fp->aux->attach_btf_trace)
- 		return btf_raw_tp_null_mask(fp);
-+	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && bpf_prog_args_freed(fp))
-+		return U64_MAX;
- 	if (fp->type == BPF_PROG_TYPE_TRACING && fp->expected_attach_type != BPF_TRACE_ITER)
- 		return fp->aux->saved_dst_ctx_type;
- 	if (fp->type == BPF_PROG_TYPE_TRACING || fp->type == BPF_PROG_TYPE_LSM)
+That's more readable indeed. A few comments below.
 
+> ---
+>  drivers/media/usb/uvc/uvc_driver.c | 48 ++++++++++++++------------------------
+>  1 file changed, 17 insertions(+), 31 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index b789bc55e02b..530fe51522dc 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -2554,12 +2554,10 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+>  	/* Quanta ACER HD User Facing */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1,
+> -					UVC_PC_PROTOCOL_15),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+>  	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+>  	/* Quanta ACER HD User Facing */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1,
+> -					UVC_PC_PROTOCOL_15),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+>  	  .driver_info		= UVC_INFO_VERSION(0x010a) },
+>  	/* LogiLink Wireless Webcam */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x0416, 0xa91a, USB_CLASS_VIDEO, 1, 0),
+> @@ -2583,27 +2581,21 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
+>  	/* Logitech Quickcam Fusion */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech Quickcam Orbit MP */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech Quickcam Pro for Notebook */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech Quickcam Pro 5000 */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech Quickcam OEM Dell Notebook */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech Quickcam OEM Cisco VT Camera II */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Logitech HD Pro Webcam C920 */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
+> -					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
+> +						| UVC_QUIRK_INVALID_DEVICE_SOF) },
+
+That looks weird. I think this would be better:
+
+	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT |
+						 UVC_QUIRK_INVALID_DEVICE_SOF) },
+
+>  	/* Logitech HD Pro Webcam C925e */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
+> @@ -2660,8 +2652,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x06f8, 0x300c, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
+>  	/* Avermedia GC515 */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1,
+> -					UVC_PC_PROTOCOL_15),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+>  	  .driver_info		= UVC_INFO_VERSION(0x0110) },
+>  	/* AVerMedia Live Gamer HD 2 capture card */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1570, USB_CLASS_VIDEO, 1, 0),
+> @@ -2721,10 +2712,9 @@ static const struct usb_device_id uvc_ids[] = {
+>  	/* Aveo Technology USB 2.0 Camera */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0306, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+> -					| UVC_QUIRK_PROBE_EXTRAFIELDS) },
+> +						| UVC_QUIRK_PROBE_EXTRAFIELDS) },
+
+Same here.
+
+>  	/* Aveo Technology USB 2.0 Camera (Tasco USB Microscope) */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Ecamm Pico iMage */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x18cd, 0xcafe, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_EXTRAFIELDS) },
+> @@ -2738,8 +2728,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3290, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
+>  	/* The Imaging Source USB CCD cameras */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
+> -					1, 0) },
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC, 1, 0) },
+>  	/* Bodelin ProScopeHR */
+>  	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
+>  				| USB_DEVICE_ID_MATCH_DEV_HI
+> @@ -2763,7 +2752,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	/* SiGma Micro USB Web Camera */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1c4f, 0x3000, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
+> -					| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
+> +						| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
+
+And here.
+
+With that,
+
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+
+>  	/* Actions Microelectronics Co. Display capture-UVC05 */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1de1, 0xf105, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
+> @@ -2774,8 +2763,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0201, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+>  	/* Oculus VR Rift Sensor */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC,
+> -					1, 0),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC, 1, 0),
+>  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
+>  	/* GEO Semiconductor GC6500 */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x29fe, 0x4d53, USB_CLASS_VIDEO, 1, 0),
+> @@ -2805,8 +2793,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b3a, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D555 Depth Camera */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1,
+> -					UVC_PC_PROTOCOL_15),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D405 Depth Camera */
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5b, USB_CLASS_VIDEO, 1, 0),
+> @@ -2818,8 +2805,7 @@ static const struct usb_device_id uvc_ids[] = {
+>  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1155, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Intel Realsense D436 Camera */
+> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
+> -					UVC_PC_PROTOCOL_UNDEFINED),
+> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1, 0),
+>  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
+>  	/* Generic USB Video Class */
+>  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
+
+-- 
+Regards,
+
+Laurent Pinchart
