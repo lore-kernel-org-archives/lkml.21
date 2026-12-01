@@ -1,82 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099210;
-	b=UUsGTywps9AfmYZpf06LuUxiEXfGd95cQvAMkrE1smw70HTJIoIy9XsggLQh0cXV9Hgf
-	 EA2hF4DV5etHOBHKuYBkVohtulV1DZ8QQlxH1PR/AKZrRCvS2Znt/SAbxs5tmI93JaC1T
-	 LtZoPfFbVjoya/gpdmPq3+lBkfGUNmXjmqUki7rS7DQdSwm9QasCXJa0u1rXMr+WRECGo
-	 hNvmUFHPyEbbm83oGU20gQzxCGs/1gyS3wb9sVuoLaW/L0XG2DjinDQhERQxCo8eqATxt
-	 A2SVbOGGZz7XaI5OvwHklX89/sS6i3eTAt9MlODCeW8lMGndUNdn3ok/Xdd8hV81koA==
+	t=1796099223;
+	b=qJxkQ5g0MLrHPXhQFVuVavmlpY3SjMNHMg8eDjPPluu8mlCm9Jxd7jacGTqf2pQ/YIcV
+	 /tUAesV8iCzKf9YJNH3rf6+oByP/VNgdN6DAPlmhwuKtWFeRWG+fBlnpuX/RNmLM6Ery/
+	 z+10KkoCpKUn4fY3hIJBoF+G464nlG6WeJ+uYa+nx9jER1c6Nq+FeUCPkchb1TYGBOmc2
+	 aKJLhuPGYhw3/X/5wADEHVTc4d9gQjitUYahM7AY9gtHLVC4ePYZtmvnXJ4LrNis7zwGK
+	 YhMNDnUnedC3QptJ9Lys+9civc3OlQNwMA3Y9RExVjILTOATRe+Ii544qtWsrZbk8aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099210;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+00CaOHoVbNkCyzNCxcr5jjSj8WcxNo+focGt9OF4MU=;
-	b=CXaY7c/MKurg1rdX+p+lw1AXyU6a/cuISf15m0RBvWk22TMuVKxPlhxZB/ub81UyRhoB
-	 93/c9cLS4WgtIG/2XI61s3gDTyv29LVomC59Ts/YR8KIAzbBrhW/UgYxcj+EgJHkoIlzm
-	 S3ckQgces/n+oRi3sFOknfES3G1578a5kWR0E2WOIx3nYNn3/8xfGzebjnot3aq14O9EF
-	 d3A9DGGoqmAm9J0qlvQJnW9CZpPDxI1XXwyF0jrqvNgddD9vTijoBGb55jRJIjVCcB5hd
-	 gokWl8NPdMFXw0jdadAt8yjARiwWnpLZvqyc1HjfcXLSmC5oIu8W7jwWrbENXdO5mkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+	b=mXuKyUBo3Z/7JX7+7jp73Uzr1mbphJgqWec099VuWe4+cEmFIU/0eFr/r76nIvREaXJd
+	 UPBLcomV8Sn86Rp1rzb0MFpnlbe1oDEtrj+Ors/QqXv/kvUxAcVkY/xwZYt/pfpgmgCS+
+	 F7dppc7e/ynedkBdijLBT2UYGwXr1deYjHmBgpwXYHga+ICuNSzNbm0jVmQB1TvvsXwdH
+	 ESJUu28wcP8R9eUp6EA8zzz/7P8+/vju2vk297b7KxEqPw9z4s/tmlP18OsRUCWHxmzxB
+	 Yy46tkRTSOU3cGt45XvUatel9Oe1NzWJy5QOLnBVeD7FPM4UBPiyub9JUu7y3AaAkEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAGPsEUH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=null-ptr.net;
+	spf=pass smtp.mailfrom=null-ptr.net;
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3D6606A31A;
-	Tue,  1 Dec 2026 04:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C2606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAGPsEUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C8A1F00919;
-	Tue,  1 Dec 2026 04:26:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099209;
-	bh=+00CaOHoVbNkCyzNCxcr5jjSj8WcxNo+focGt9OF4MU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cAGPsEUHJuogEB7FtOQTrc3MgmvilnxVZRVm5gJFzlKyNFr8oLfA9h0Fx2fTARBJb
-	 KYmGbhQVPwm4iYv+uCjIJatT2mmkBkfun9b2Qu0MhGytnUTxRd5aD2fFolLXH5NghG
-	 9KXzRII4sJz3EL38D3euyW01gLGRq2YE0P7APthCdcpDDPRd1BD9iP9ZBP6QAqtPNJ
-	 +zeUVHIewdL1k5eC4tXAMASpBg2MG0ro7UrF8Nmf9gflMmV7XWiEND4xhHLXCUGVId
-	 3JcqCPwlb+ekE35JpOdmawgm2ApvabTHd3Bn9XmaYlN2yktPp6EApaoeyuonHf5fqr
-	 l72FZSud2Bb8Q==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 15/22] uaccess: Mark pagefault_disable() and pagefault_enable() notrace
-Date: Mon, 30 Nov 2026 20:21:54 -0800
-Message-ID: <20261201042201.3199928-16-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=F5UN3Yjt
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so6673022b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=null-ptr.net; s=google; t=1796099221; x=1796704021; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=F5UN3YjtKbLrqzC6VdnEAyUA+h/Etjr2IWh+s8pHlIZSrlp3V/lsX1jR9fhyZjM9T2
+         s0T63bINujwISzoFU5rUgT0NJEDNYfA703WSr5+cYEG2Ew4qekd3ijKaumKEtzoMnTK8
+         mDBkYMXm4E3roHv2oNa5fOvqsUOwtKpfMjM9aA2H29ib/iTzgFqmSS2D7ouE0jbnAR0P
+         o5qZf3tYOrHgxZnApL2axuYBwK6+A6CVkzt/hHs4nlWwvKXnxfwL4CDeLIoweyswf/7T
+         nswSMUW4OnldMGCwl6jECiRy9s2iOt3sBwhum39eZ95qHev+anc519ImPiTGvIa2OGE4
+         BEZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099221; x=1796704021;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7NhMp2XoSkWX9hkLqt2XNe0cbc78i+7xuXPuYqAkrDc=;
+        b=0gPG4tAk5WE/7So8Uaqrvh7uB3YNGW3IXy4X55RqeIhrGfHqqL3+CAYu6K+5RcMfdY
+         7rvqiGpvM6r/s7BgurqvHQ5r+rSEviQox4QDQ4i1+E+HlwgWO6a2nAPW34NOHNnzcoeQ
+         rXp044gB9ugRY1uvsZ1TLSLK3M3C3jP0zxHTu5DHJ2o9QrYhK/75uZvvhLcD4uErlP9K
+         FO81ee+vWU6zM91/Jf1SNZGcGo2KzIFepDNp9DHcGqDkAqAnVmEuGZoVz349lgrT6roC
+         l+p65FuDL2ZBwb/NWNDMR1B7Za/bwgm9fTt4VSwaXvoXGVxiUy2mkm+XFjgTCjl4CCbN
+         3ylg==
+X-Forwarded-Encrypted: i=1; AL+hErEtgUPmqSSXOzhtJFiWC6TyD4CLZuoYOXVSrcoeC3E5uR/IuJNwb75pLzWfHlNdxYaXgi/nCdlqUiz30so=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80HJVr7rP60wMQZWELCS6RsG3SZloFVBpLhI1vAprB4/45D7rn
+	9TjDpILW+t5l4+7BGvNnw7hC0krzDgcwQMzp5aEKi7XXzQTXI8BCETnZ43/2hLyjm0U=
+X-Gm-Gg: AZFdTZcohm+RtRFJc7KtDIwesPQV1jeMzt+XPbzgfBEIDDMI4mofCvjvH+lwxqF8MFF
+	wpkSSYuL/uvB6J4WF76Rm/2jlKtWS0XncQueWdcXEsWbT47ctAudbzEhOLLbG7CLF/xjT0mcVR5
+	NHtx30d7gjBUEBL+KeGukbqQzrNWuujFuldaY9D7iQ+8m7PUvKJ/nINdIYaVDPLP6GtpYAk3tid
+	8DO5OIipzvgBTwakseEORn2zUmn8oz8zj8n77bABzEIf0dbn6Nhv5P3jsLEC9oC26Oyv12PPX/m
+	KcyTozCr9Bo4irOnYJneX9UpVb85sMbF/S7fmdZ+ErJSkh2y0Wfrf40r4iTRvVaV8kRK/jyvvMJ
+	vghsFPM07rcQrdW/HpMWMP/dgP0u0ox14nui8gffqJbKoxxpNIrw2ri6qrthO9xwOHb9yjcTQVG
+	8KN1MLR+dFcWBwljgVMyne0Ddi3B2UG9z78qhK+LEvRlOreOcSHSTXW6Ujph61FOl9nC7yizxIz
+	v6i1Sd8yPP71Xtng3ZxYAQOYo2HbHpEyvYH1jmFZF4WiKH+nk+MGbD/V3ndX3duR27AsVxYBQf2
+	2W23Dqr5xZUYe3hNlVPY17cgnfFb0lWfkrwmqj5ckiVCD3co8onMQarzqh4uj4gsGldm4QQ=
+X-Received: by 2002:a05:6a20:430a:b0:3f9:bcb9:30f1 with SMTP id adf61e73a8af0-4014c3508ccmr41699107637.44.1796099221307;
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+Received: from ?IPv6:2601:601:600:2b0:23b9:73f7:5a72:1c44? ([2601:601:600:2b0:23b9:73f7:5a72:1c44])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfc8829sm19222523a12.8.2026.11.30.20.27.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:27:01 -0800 (PST)
+Message-ID: <bad938cae603f60b550f7efc1c5f37082cb5bab0.camel@null-ptr.net>
+Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
+ for the RV1126
+From: Dustin Lundquist <dustin@null-ptr.net>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>,  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiko Stuebner	 <heiko@sntech.de>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney	 <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sakari
+ Ailus <sakari.ailus@linux.intel.com>, Michael Riesch	
+ <michael.riesch@collabora.com>, Mehdi Djait <mehdi.djait@linux.intel.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, Gerald Loacker
+ <gerald.loacker@wolfvision.net>, Nicolas Dufresne	
+ <nicolas.dufresne@collabora.com>, detlev.casanova@collabora.com, 
+	paulk@sys-base.io, ezequiel@vanguardiasur.com.ar,
+ linux-media@vger.kernel.org, 	linux-rockchip@lists.infradead.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, 	linux-clk@vger.kernel.org
+Date: Mon, 30 Nov 2026 20:27:00 -0800
+In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
+References: <cover.1794666330.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,43 +113,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-copy_to_kernel_nofault() and copy_to_user_nofault() are declared
-notrace in <linux/uaccess.h>. They call pagefault_disable() and
-pagefault_enable(), which are plain inline functions, so an out-of-line
-copy is untraced only because inline implies notrace.
+Hi Daniel,
 
-Mark them notrace explicitly. No functional change.
+I tested this series on an RV1126 (GL.iNet Comet "RM1", RTL8211F) on top
+of mainline master (v7.4-rc5), with a small out-of-tree carry to bring the
+board up.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
----
- include/linux/uaccess.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The H.264 encode path works. Via V4L2 M2M I encoded both v4l2-ctl's
+internal pattern and real content (an MP4 decoded to NV12 1280x720,
+120 frames), and the resulting bitstreams decode cleanly elsewhere:
+H.264 High@4.0, correct GOP (IDR + P-frames), every frame valid. The
+PD_VEPU clock tree (2/6), the encoder driver (3/6) and the RV1126 DT
+nodes (5/6, 6/6) all behaved; no oopses or warnings during encode.
 
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 67cdb0a4f583..dd83c33ec23a 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -260,7 +260,7 @@ static __always_inline void pagefault_disabled_dec(void)
-  * User access methods will not sleep when called from a pagefault_disabled()
-  * environment.
-  */
--static inline void pagefault_disable(void)
-+static inline void notrace pagefault_disable(void)
- {
- 	pagefault_disabled_inc();
- 	/*
-@@ -270,7 +270,7 @@ static inline void pagefault_disable(void)
- 	barrier();
- }
- 
--static inline void pagefault_enable(void)
-+static inline void notrace pagefault_enable(void)
- {
- 	/*
- 	 * make sure to issue those last loads/stores before enabling
--- 
-2.53.1-Meta
+I did not exercise HEVC.
 
+Tested-by: Dustin Lundquist <dustin@null-ptr.net>
+
+Thanks for doing this work.
+
+Dustin
