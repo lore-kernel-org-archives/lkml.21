@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166843;
-	b=thmDns4Wkak9OYGdr7xW363hC4mWcN/7R54kj80aR33U14rJ7cckN7k6jlmOtrRR5Xh+
-	 SLxJ5cE3dOKHlPGeCB1AxPxeZCODoKlxbWBh8CdbJ2a7bOl4KIS7H7UR8/r+ND4s3t/Ch
-	 xYtX41aisMstbuaOnwAb5KLyez0XZIboZAfyfgR8aoyrxd+saiQl/Oje3HvDJYmtRopXc
-	 IgJq2itC+7QESl/DE9XrFIQ+jiY7AO5wI9FV7kWZSVSNbHcrvQai9LerrMKTNNYK+lEV7
-	 y4Qt3GBlJuG26skWSL2DMoJdlbCCPPSSR6t8h02s4ewQUQ3XLCg4TapOC4pUe9fnkfw==
+	t=1796166897;
+	b=CXSi2po0iy1ZKr7O42FmTXWASDOtci7VI30Rer78+nY1qYHP2eF/nP6dRotXrnpPMH5B
+	 dGE9nA1E7iBVRQQ8bpN+69P45kRCT5jJXri964EmSSynXe0GBKjEwOWVa6cimicj802V2
+	 OHrINGZbkqzBI7MpGQ6wsZGbV9g8T2lKR24GdiGadVI9VT0oWzHeeih8z04m+NAOWwVGP
+	 NQbPTYBulSYns1KYKUc6Yx0GTlVjo5dTw4RvG5zjg+2ZZ0v0s5d9Yjix+ovTIrBVxVeJw
+	 wrLy7tyDo0KtHxrJw4i2o9BCYinhbhYmS8rkHqK9y6Y8e8Vd0O5SwhQQeqyUWBaM7Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166897;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8omVw135jWpwSsAZoMH+0yvrpfZmbpJV22uE9vHu5po=;
-	b=mxeton5s3dDHm2n+18Mk6Yd9p+evMcTj+XkzkRwHzrDXf6ntTfBtpT8qH8mIxVy5hGC6
-	 TlNL2g+oCDt2LJcs8c+CUwYM30P7nx5QTCrJRQznq53XIWfRn+CD3GbiBt8J1EOdsbRVe
-	 B6Gfv4UytS3QuCdrluqMdoruE0GThsZaVUSRq3VLxJxVSLtnnClLxdYWbC5+4uHocwzxU
-	 +DBJkQfGASCLqZ6S5Es197lztHibB2mDoC4NoCXp9UKZcFSFFid5oCuw++3Vfigr/YLQg
-	 QAqlk8MSwRqt2JTnyAOLKL05qF4otBepQyOAgPeKeK7qRDrGUQPdTlab+sskLgnunhw==
+	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
+	b=BKSaOjpe51EoCRCF7A/F3DuGjg8DHd3Ri/TMrrseo9arDHc9P4xPmMk07rGloqmjkBkc
+	 o6S+cYt5xJwzC92W1EgooHDi9cFX101tqwNQZ6KlmQA58HyPTwxfhDVk1RrL6CF7ylcMB
+	 f94NV/rF0EW7ZiPx/1LC2xfDzcabt4ZZpc9HZFIgq7mXrVPYZdR3LZmZnZF99xFuj/Ktr
+	 CCgLu7hduH9hN8+lQLX03D86uI06LDIG7kPOF31LOqQLXuzCAudTlfeJIFwUS4BnyUaKB
+	 1myUKty99BaAOqIQuA/lZrtx6Wn3iLUh6F6gEoSrIyXS7oUTzjSrf0+WTeZMcrdcBhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4Z8fa3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD99606A31A;
-	Tue,  1 Dec 2026 23:14:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30553606A31A;
+	Tue,  1 Dec 2026 23:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4Z8fa3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745331F0089A;
-	Tue,  1 Dec 2026 23:14:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElBrqVTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3081F00893;
+	Tue,  1 Dec 2026 23:14:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166842;
-	bh=8omVw135jWpwSsAZoMH+0yvrpfZmbpJV22uE9vHu5po=;
+	s=k20260515; t=1796166897;
+	bh=MMyHKBXz5rWM8wHOByShqOoIL/827ZOxBfkUh0eq1ow=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kV4Z8fa3a78KRXK6HnIv4E8GIPYctT8S4coTrAH31oWGlpkNz16WDWYh8cNMq7h7Q
-	 4fnzgA6PlTFFR4wxk8BXyknPpiG35GrKPE5ygUTilLwD5yK0jEClzlKr2sbwqT/6u1
-	 dcuA0RxIXdc44nuA1kXgW6fklxhhamWJFEzi7HwMkGXcgymCm+7noWmFU5r7+f6QH1
-	 p7gx6k41jmEieoI1DhS4Mg46Ij17nR47uPAd+zeu2wUtesYi6J0/7kvN3D3DVI+pXH
-	 XovAgd5pIAS8k9DeUT54lvWv4HKhW3Wbi3lEhHIXq/WCQks3Fmea7HSVA/saDHD9Fx
-	 Kkk2qkUF6z1GA==
-Date: Tue, 1 Dec 2026 17:14:00 -0600
+	b=ElBrqVTRFapO26T1brqcQCL1YLtAR9CANkMrnUjk40d7ENdi53xZnjhUH9BvINU0+
+	 GHm/BV2hiRiPzYB5m5+6KFU+ljqk0WvKe6nAmQ8fGBYmQ1RNyW8RuZZZvW2FvPWAcC
+	 xs8979Q91DN7FU15d0AWU/VJt6sAIqrFOOFkKp6iXQZIE0z60ziN3rGFdxdGhg3QRM
+	 k1ToBQi3mL3sGl1aC526jsI99j0lSjXu0FkvxtnfnBuN86W156MlxxcL0bqbT56Zga
+	 QTetRxgXzaqZVd+ReQ7v2gQbag8kDjYYvToIsi3wjSTTGX8rpPpQrSL2Vf7GdK9+qM
+	 AP+rRDWJmfbvg==
+Date: Tue, 1 Dec 2026 17:14:50 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+To: Viral Patel <viral8854@gmail.com>
+Cc: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>, linux-iio@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: add ASUS Vivobook S16
- S3607QA
-Message-ID: <179616683954.519759.496205002010418048.robh@kernel.org>
-References: <20261120201127.90969-1-ingo.kubbilun@gmail.com>
- <20261120201127.90969-2-ingo.kubbilun@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+	devicetree@vger.kernel.org, Dixit Parmar <dixitparmar19@gmail.com>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: iio: magnetometer:
+ infineon,tlv493d-a1b6: add TLE493D-W2B6
+Message-ID: <179616689030.523721.13562427863727053095.robh@kernel.org>
+References: <20261121-tle493d-v2-0-92d7e57cec89@gmail.com>
+ <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,23 +67,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120201127.90969-2-ingo.kubbilun@gmail.com>
+In-Reply-To: <20261121-tle493d-v2-1-92d7e57cec89@gmail.com>
 
 
-On Fri, 20 Nov 2026 21:10:52 +0100, Ingo A. Kubbilun wrote:
-> Document the ASUS Vivobook S 16 S3607QA, a laptop based on the
-> Snapdragon X X1-26-100 (X1P42100, Purwa).
+On Sat, 21 Nov 2026 11:25:10 +0530, Viral Patel wrote:
+> Add the Infineon TLE493D-W2B6, a 3D Hall effect magnetic sensor with
+> 12-bit resolution per axis and an integrated temperature sensor,
+> accessed over I2C. It is a second-generation sibling of the
+> TLV493D-A1B6 with a different register interface, so it gets its own
+> compatible, but it has the same supply range and the same /INT output
+> sharing the SCL pin, so it fits the existing binding.
 > 
-> Developed with the help of an AI coding assistant (Anthropic Claude),
-> which drafted the changes from the Windows ACPI tables, existing device
-> trees and test logs; reviewed, built and tested on the device by the
-> submitter.
+> The A0 to A3 variants of the part only differ in their default I2C
+> address, so a single compatible covers all of them.
 > 
-> Signed-off-by: Ingo A. Kubbilun <ingo.kubbilun@gmail.com>
+> Signed-off-by: Viral Patel <viral8854@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
->  1 file changed, 1 insertion(+)
+>  .../bindings/iio/magnetometer/infineon,tlv493d-a1b6.yaml   | 14 ++++++++++++--
+>  MAINTAINERS                                                |  6 ++++++
+>  2 files changed, 18 insertions(+), 2 deletions(-)
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
