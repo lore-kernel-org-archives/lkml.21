@@ -1,76 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148027;
-	b=t5CtgmRX1+Nhjca7pnEtS50/P11SrMkGRrfxoAMHtBHxZg7f2LpkyJ3PchtnzwClCAf3
-	 MctFnum/OJZSdaM2P0YTBfWpeJFprittxBcS1oe6+lFRIHRU2FSbixhXSNjlbFpTI4M/q
-	 uvUBHGoC4zVFIRk+hH9ahogR/c8TxwiPdQuzrgHOXKFAEcroyUTrcT0UlJO17EsekXU/V
-	 5Wp8gpcbBQLBkdIGoejt/f2IjIuEk4AjwcQbS7CNaq92b+8F/7eWwDKYo5y0cMjKrQ+vQ
-	 pZdf0gp5LSfgM3O/Mc3i04kY/v/LzsU0ZmJt0st+IJKtB2BBb2fuQaUGkSG3/9UEYuQ==
+	t=1796148053;
+	b=n+q7b61WduHahuMemwsiASSnvfliM0fcywFwLFMmkuHroRZkumtIP65RHMIOLBRsjWmx
+	 dFknECoTeqobI2r8+F/PUm5Tg3zKPvlnu8vFgR66nQF+cwJECV1S2mAX8/byhvnTTQLbP
+	 K4VfRviWUxqX5KPK7etMEswDRLb9HkMgd17QdgXhwkCkEUPHlGOZQ02t8ghI5OE/u5yC9
+	 MjU3+IvlK3vJIEoiZJlZxbedOhpQXUyOfMS05JRF+NnYPGw+M+OEzToKhxKvDiz9BOut1
+	 ay2lQbTZr9VYGevfyRUNHOtOhqcZDdzls+BF4xCBCS73eQbpyEMbK1a+Qc/eu+ifYDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148027;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=;
-	b=SaTuSNC3TSX8IQ54kqXxzQm4IJca03KylYe/aouMP/8WyDQjpWTtKp61aDfhciukADHI
-	 ZHxwgP5GITySlmf2VzzdERDGISTyR93JTyJLWnBhKAUxDmg/ugbogfj12SHLUGx94tbpY
-	 kdtraJevxngQzR2dgUtokfRPzH+3JzBDCF78bd3ffscl1gpVBy/BEBFM4eHRaSmRVeHUi
-	 O62oq7YEz8oxpQj8NRMbgPraMEz3XvPdB9nP2/fRUYlSHE/ZSW3WFK5jyDlE8RfZPhmxV
-	 NlUXaCuVUIDxU/Him64L/dYlcpp+yVvNwo96RsbqLt6uPyrYC0HMRKLnFmsIoXF3Bzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148053;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
+	bh=e6xsNVN4GQIsOqaCbdUdHEf4/51aTsXxqs6HxVJl82U=;
+	b=ZO5hMvu5K87gR9f3paGeAAzd8LkW0OobhYWMwB7+HysNg7RzyNtK5JvjCkoIrdMFf72e
+	 4D299AtXqA1UF/6Vxxa0ZFbBjfWGsxt1C4OtHDNWZbHbUqO5WHzohrAf8Xs2W03iJiA6G
+	 kYCTCaqcahPo2k6ShXDWcYMJAlIzoA2z15FC3sPfDCfJp8X1dzl/js1LG1X67d7f6brO+
+	 GlKPSjOYhWeHgIhTzTWK+Fvok/30cDbHn3+2yS1IJFqcL26We1jZ0Z3PNqqrJbXR7x1WI
+	 vx9fb53WN6NbfpqIaRrbQ3S84es0TahfUvMX8M3DZrJPmPc7P/ZX6/nR1d+0S0lMpWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+	dmarc=pass header.from=ghiti.fr;
+	spf=pass smtp.mailfrom=ghiti.fr;
+	arc=none smtp.remote-ip=217.70.183.195
+Received: from relay3-d.mail.gandi.net (relay3-d.mail.gandi.net [217.70.183.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4372606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4372606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=U44M7f2M
-DKIM2-Signature:  i=1; m=1; t=1796148024;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:Z6ApWzFq64pkQVM8KzSa5dO78emy
-   LIUlQSA59k6khEEUqz4uzmcyP1hqzSOlDtiMRDvdtd7gXj/x9+N3DMgCM1IOJvXu81gDABIu0AW
-   no43jWGyU72Uj0re79LsG7cYC/EDCa9d+nXnQ/7n4frRSieaykEP4f7YjXbAwO6snFMjiLmsNiW
-   Ir35dvby/3EHbzsKjUDTFVoo4hoWTZHgh0SQJZe4Gh2XbyNcXx0ptjEZmUpYAOHuhRYM66AFbHn
-   Ew/p6guTwr3b0iwlXW3kpNzVKbUFzm/DV8FguETi1LKtMo/14aG0DmXdjo5xbKYro3FzKSbmiud
-   vcZs9ULblJeZog==;
-Message-Instance:  m=1;
- h=sha256:
-   yGGwcd7I52q0v21rAG+d4jgBVJod3zG2UB3XK204qUM=:
-   e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=,
-  sha512:
-   ERBaCUvkr3RCbMoDVvY3ze432RjsXVQP1aATORMfeIeY+ROVi8ERmaglXolDUNINvxwmNuHm2FlA3Dkc6FBCbA==:
-   +lE9JE/AvNiHzEggvSAOJuEXVAm78z/Eh65a5buYpBUKOyI/YLhBEqCokR+7AgLkrJeaJMv+dNmg2su1NwVuaA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796148010; x=1796752810; i=markus.elfring@web.de;
-	bh=e9BJ/0j0uKnl7DGqcWRbDdSfESDd7dCiyUmFLKkfQKs=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:From:To:
-	 Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=U44M7f2Maoc8EwViBW+vx9OkezD3nIsM3aemxCgnKxMyILwqn+XBAq7FtchpPJKo
-	 3T8AV9UrRQwfXNPFQUxABRyPT2ALfdVpShyx6c/ObHKmd4Bey7eorBbRDFOBwMwh8
-	 Zlo93tMvObb9FoHT0L+dkCdWORCqPiQny4avAyLSxR6cR0Xso3J6Tk0nrDfmfXplq
-	 q3GdxkTMEl+2jqNQuGh5vN5QkyHy1M/oBuxUB3/ZQVUasyyuU3uFggDlCZtg4znqz
-	 x2WQGGyzH3PoE7dH2utuj2LIW6V5cwd4UKQeRWN5WR35306IB3sdXnKg5TX9k7CTp
-	 RbU7bMFznnFN1hSzVw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MAtsZ-1xennH0tDd-00FoxE; Tue, 01
- Dec 2026 19:00:10 +0100
-Message-ID: <0a6b804a-94ef-4c65-b2f1-efaa4daeab2e@web.de>
-Date: Tue, 1 Dec 2026 19:00:08 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1DB606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ghiti.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghiti.fr
+Received: by mail.gandi.net (Postfix) with ESMTPSA id A2C1C21FE0;
+	Tue,  1 Dec 2026 18:00:47 +0000 (UTC)
+From: Alexandre Ghiti <alex@ghiti.fr>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Alexandre Ghiti <alex@ghiti.fr>
+Subject: [PATCH v5 3/3] mm: zswap: preserve the workingset shadow across writeback
+Date: Tue,  1 Dec 2026 18:57:23 +0100
+Message-ID: <20261201175729.790028-4-alex@ghiti.fr>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201175729.790028-1-alex@ghiti.fr>
+References: <20261201175729.790028-1-alex@ghiti.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,137 +77,422 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] Detecting unchecked return values (with SmPL)?
-From: Markus Elfring <Markus.Elfring@web.de>
-To: cocci@inria.fr, tools@kernel.org, kernel-janitors@vger.kernel.org
-Cc: LKML <linux-kernel@vger.kernel.org>
-References: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
-Content-Language: en-GB, de-DE
-In-Reply-To: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ptFhEDkipk6o4xvKGY6iRi/KY3b7UPjv5v06eDXVZBSrVvcohRb
- FUoT/mHzfFO9jA4lrXmFFAP7Qi7qehzWWxmhAqbrCMVB5ElYMUhszHUi2o36bteYMyvpLGD
- EFenQ5Hr3vmsS63+IsWCv+HSZ7c1boiClfJ0D4ZemoWHwNhxPhjUWzr0MHksjnd2XH87pcx
- HuSifLpSHvCA7yaEVe/Ew==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:BuqEexTU8g4=;C+e6fRbF4a8EIM0WYEUJw2QevvU
- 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
+Content-Transfer-Encoding: 8bit
+X-GND-Sasl: alex@ghiti.fr
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFq0QCTm0XbCP7Wm0RhE0WG5lRQl+XR2Yvs0G4m7bz7RXufRfpx5pNvculpEWfNi+mo/mZP3I+e096lH2hoHFugjGL7H1zK4cXDct6+r1cf4uMIdSXy57elL+T5XVLvdmyARGKaUjW3KY3XApfbNUgR3M4hZXSLxXWYC8iRMqX4/vlBbqART8pj0Cm5ymJ8ta0lsmObr5gWc800j9MNYMwNWxs8UFrGiQ9UzP6H/UoUC69lWM0rCJvo75OB7sWaVfnkDzmskWTPhxAMzZGNq6nyfaavfC487OR1pRF0XH0+/2CVqIyjeOzYxIA+S/5I59gL35/TSB15ZlNDfYomkaZoh6Fj21pijrz9r0bm/uSEUdtXxeaUS7bEPXVvdE2Z8eGCLyzqPS6eoFrhSYGWxWPm01YI+zyclbeOvJqP/mQEFNVRNsfxOIPFxtnNw6bvuLlbqqnbnOnUgz9pfRt3Jlhe+gu5Bs86P97GeKE7wY1EmsP6PoV0cftca0wStut0Tlg++lYQ7yvTChzhDOZ1/B2VlDwJp2kRed6/WjM1IHy9Z0rlqGLODTcrlQzKyjLnlVSLj+35dDYlj7TV2oVHdIW9KjevoBu5YlN+364MnB8qwoHmEKkOp40iPYoGnopLogCQdIbUjZ1gu+SUxBhiHqDNwRUA/AV7Vp639smyOP3Xsw
+X-GND-State: clean
 
-> CWE-252: Unchecked Return Value
+When zswap writes an entry back, allocating the buffer folio in the swap
+cache overwrites the swap slot's workingset shadow. It is lost and later
+re-minted inaccurately, which corrupts anon refault/workingset accounting
+for the written-back data.
 
-How will development interests evolve further if it could be determined al=
-so
-with the help of another script variant (like the following) for the seman=
-tic
-patch language that the software =E2=80=9CLinux next-20261130=E2=80=9D con=
-tains eventually
-771 unchecked function calls in 402 source files according to a single
-selected identifier?
+Preserve it within zswap itself: at writeback, park the shadow in the
+zswap tree in place of the freed entry, so it outlives the writeback
+buffer folio. The buffer then meets one of three fates, and the parked
+shadow is handled at whichever happens first:
 
-@display@
-@@
-*pm_runtime_get_sync(...);
+ - swap-in: do_swap_page()/shmem_swapin_folio() find the buffer in the swap
+   cache, take the shadow and account the refault of the now-resident
+   folio, then drop it.
+ - removal: the writeback completion frees the buffer, or reclaim does
+   if the completion put it back on the LRU. __remove_mapping() skips
+   minting a fresh shadow for it (minting would double-count the eviction)
+   and __swap_cache_do_del_folio() restores the parked shadow into the
+   slot, so a later disk swap-in still refaults against the original
+   eviction.
+ - slot free (e.g. process exit): the shadow is not needed and is cleared.
 
+The last two both go through __swap_cache_do_del_folio(), the single point
+every swap-cache removal passes through, which is why the shadow is read
+and cleared there.
 
-Will any related software tools become more interesting accordingly?
+Fixes: aae466b0052e ("mm/swap: implement workingset detection for anonymous LRU")
+Co-developed-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+---
+ include/linux/zswap.h |  17 +++++
+ mm/memory.c           |   2 +
+ mm/shmem.c            |   2 +
+ mm/swap_state.c       |  16 +++-
+ mm/vmscan.c           |   4 +-
+ mm/zswap.c            | 168 ++++++++++++++++++++++++++++++++++++++++--
+ 6 files changed, 200 insertions(+), 9 deletions(-)
 
-Regards,
-Markus
+diff --git a/include/linux/zswap.h b/include/linux/zswap.h
+index 94746fb71bb6..b877eae6edf5 100644
+--- a/include/linux/zswap.h
++++ b/include/linux/zswap.h
+@@ -36,6 +36,9 @@ void zswap_folio_swapin(struct folio *folio);
+ bool zswap_is_enabled(void);
+ bool zswap_never_enabled(void);
+ bool zswap_is_present(swp_entry_t entry, unsigned int nr);
++bool zswap_is_writeback_folio(struct folio *folio);
++void *zswap_get_and_clear_writeback_shadow(struct folio *folio);
++void zswap_swapin_writeback_folio(struct folio *folio);
+ #else
+ 
+ struct zswap_lruvec_state {};
+@@ -79,6 +82,20 @@ static inline bool zswap_is_present(swp_entry_t entry, unsigned int nr)
+ 	return false;
+ }
+ 
++static inline bool zswap_is_writeback_folio(struct folio *folio)
++{
++	return false;
++}
++
++static inline void *zswap_get_and_clear_writeback_shadow(struct folio *folio)
++{
++	return NULL;
++}
++
++static inline void zswap_swapin_writeback_folio(struct folio *folio)
++{
++}
++
+ #endif
+ 
+ #endif /* _LINUX_ZSWAP_H */
+diff --git a/mm/memory.c b/mm/memory.c
+index d477a4f986bc..6fe6ab2ad315 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5104,6 +5104,8 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
+ 		goto out_page;
+ 	}
+ 
++	zswap_swapin_writeback_folio(folio);
++
+ 	/*
+ 	 * KSM sometimes has to copy on read faults, for example, if
+ 	 * folio->index of non-ksm folios would be nonlinear inside the
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 4686875a3add..fdce6c4fe8f8 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2632,6 +2632,8 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
+ 	 */
+ 	arch_swap_restore(folio_swap(swap, folio), folio);
+ 
++	zswap_swapin_writeback_folio(folio);
++
+ 	if (shmem_should_replace_folio(folio, gfp)) {
+ 		error = shmem_replace_folio(&folio, gfp, info, index, vma);
+ 		if (error)
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 897e3b503487..83dbc55e7db6 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -24,6 +24,7 @@
+ #include <linux/shmem_fs.h>
+ #include <linux/sysctl.h>
+ #include <linux/swap_ops.h>
++#include <linux/zswap.h>
+ #include "internal.h"
+ #include "swap_table.h"
+ #include "swap.h"
+@@ -278,12 +279,21 @@ static void __swap_cache_do_del_folio(struct swap_cluster_info *ci,
+ 	unsigned int ci_start, ci_off, ci_end;
+ 	bool folio_swapped = false, need_free = false;
+ 	unsigned long nr_pages = folio_nr_pages(folio);
++	void *shadow_parked;
+ 
+ 	VM_WARN_ON_ONCE(__swap_entry_to_cluster(entry) != ci);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_swapcache(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(folio_test_writeback(folio), folio);
+ 
++	/*
++	 * A zswap writeback buffer parked the slot's original shadow in the
++	 * zswap tree: restore it into the slot for later swap-in.
++	 */
++	shadow_parked = zswap_get_and_clear_writeback_shadow(folio);
++	if (shadow_parked)
++		shadow = shadow_parked;
++
+ 	si = __swap_entry_to_info(entry);
+ 	ci_start = swp_cluster_offset(entry);
+ 	ci_end = ci_start + nr_pages;
+@@ -583,6 +593,10 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
+ 
+ 	folio_lock(folio);
+ 
++	/* A swapin took the folio over and added it to the LRU itself. */
++	if (!folio_test_dropbehind(folio))
++		goto out;
++
+ 	/* The folio was allocated off the LRU and nothing re-adds it here. */
+ 	VM_WARN_ON_ONCE_FOLIO(folio_test_lru(folio), folio);
+ 
+@@ -614,7 +628,7 @@ void swap_writeback_dropbehind_folio(struct folio *folio)
+ 	}
+ 
+ 	mem_cgroup_put(memcg);
+-
++out:
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+ }
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index fe1fe1439c7c..b128f1255866 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -48,6 +48,7 @@
+ #include <linux/prefetch.h>
+ #include <linux/printk.h>
+ #include <linux/dax.h>
++#include <linux/zswap.h>
+ #include <linux/psi.h>
+ #include <linux/pagewalk.h>
+ #include <linux/shmem_fs.h>
+@@ -692,7 +693,8 @@ static int __remove_mapping(struct address_space *mapping, struct folio *folio,
+ 	if (folio_test_swapcache(folio)) {
+ 		swp_entry_t swap = folio->swap;
+ 
+-		if (reclaimed && !mapping_exiting(mapping))
++		if (reclaimed && !mapping_exiting(mapping) &&
++		    !zswap_is_writeback_folio(folio))
+ 			shadow = workingset_eviction(folio, target_memcg);
+ 		__swap_cache_del_folio(ci, folio, swap, shadow, true);
+ 		swap_cluster_unlock_irq(ci);
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 4f0a0afe534d..4096abafaf2a 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1062,6 +1062,122 @@ struct zswap_shrink_ctl {
+ 	bool *encountered_page_in_swapcache;
+ };
+ 
++#define ZSWAP_WRITEBACK_NO_SHADOW xa_mk_value(0)
++
++/**
++ * zswap_is_writeback_folio - is @folio a zswap writeback buffer?
++ * @folio: the folio being examined (typically a swap cache folio under reclaim)
++ *
++ * A folio is a zswap writeback buffer when every one of its swap offsets holds
++ * a parked writeback shadow (a real shadow or the ZSWAP_WRITEBACK_NO_SHADOW
++ * sentinel) in the zswap tree rather than a live zswap entry.
++ *
++ * Context: @folio must be locked, which keeps the answer stable (see
++ * zswap_get_and_clear_writeback_shadow()).
++ *
++ * Return: true if @folio is a writeback buffer, in which case the reclaim path
++ * must not mint a fresh workingset shadow for it.
++ */
++bool zswap_is_writeback_folio(struct folio *folio)
++{
++	unsigned long nr_pages = folio_nr_pages(folio);
++	pgoff_t offset = swp_offset(folio->swap);
++	/*
++	 * A folio is naturally aligned in swap space and smaller than a zswap
++	 * tree, so all its offsets live in the same tree.
++	 */
++	XA_STATE(xas, swap_zswap_tree(folio->swap), offset);
++	unsigned long nr_parked = 0;
++	void *entry;
++
++	if (zswap_never_enabled())
++		return false;
++
++	rcu_read_lock();
++	xas_for_each(&xas, entry, offset + nr_pages - 1) {
++		if (xas_retry(&xas, entry))
++			continue;
++		if (!xa_is_value(entry))
++			break;
++		nr_parked++;
++	}
++	rcu_read_unlock();
++
++	return nr_parked == nr_pages;
++}
++
++/**
++ * zswap_get_and_clear_writeback_shadow - get and clear @folio's parked shadows
++ * @folio: the writeback buffer folio (or the swapin folio that consumed it)
++ *
++ * Remove any parked writeback shadows for @folio's swap offset(s) from the
++ * zswap tree.
++ *
++ * Context: @folio must be locked. Shadows are only parked and cleared under
++ * the lock of the swap cache folio occupying their slots, which is what makes
++ * the lockless lookup and the separate erase safe.
++ *
++ * Return: the preserved workingset shadow, or NULL if the slot(s) had no shadow
++ * (sentinel only) or nothing parked. The caller either restores the returned
++ * shadow into the swap slot (buffer dropped) or feeds it to the refault code
++ * (buffer consumed by a swapin); clearing here ensures the two paths never
++ * double-count.
++ */
++void *zswap_get_and_clear_writeback_shadow(struct folio *folio)
++{
++	swp_entry_t swp = folio->swap;
++	unsigned long nr_pages = folio_nr_pages(folio);
++	pgoff_t offset = swp_offset(swp);
++	void *shadow = NULL;
++	unsigned long i;
++
++	if (zswap_never_enabled())
++		return NULL;
++
++	for (i = 0; i < nr_pages; i++) {
++		swp_entry_t e = swp_entry(swp_type(swp), offset + i);
++		struct xarray *tree = swap_zswap_tree(e);
++		void *parked = xa_load(tree, offset + i);
++
++		if (!xa_is_value(parked))
++			continue;
++		xa_erase(tree, offset + i);
++		if (parked != ZSWAP_WRITEBACK_NO_SHADOW)
++			shadow = parked;
++	}
++
++	return shadow;
++}
++
++/**
++ * zswap_swapin_writeback_folio - handle a zswap writeback buffer found
++ * by a swap-in
++ * @folio: the swap cache folio the swap-in found
++ *
++ * zswap writeback keeps its buffer off the LRU and marked dropbehind, so that
++ * its writeback completion can free it, and parks the slot's workingset
++ * shadow. A swap-in that finds the buffer still marked takes it over instead:
++ * it evaluates the refault as for a new folio and adds the folio to the LRU
++ * itself, in the fault, as any other swap-in does; the completion then leaves
++ * it alone. A buffer the completion already put back on the LRU, outside the
++ * fault, goes through workingset_refault_lru_managed() instead. Nothing is
++ * done for any other folio.
++ *
++ * Context: @folio must be locked.
++ */
++void zswap_swapin_writeback_folio(struct folio *folio)
++{
++	void *shadow = zswap_get_and_clear_writeback_shadow(folio);
++
++	if (folio_test_clear_dropbehind(folio)) {
++		if (shadow)
++			workingset_refault(folio, shadow);
++		folio_add_lru(folio);
++	} else if (shadow) {
++		workingset_refault_lru_managed(folio, shadow);
++	}
++}
++
+ /*
+  * Attempts to free an entry by adding a folio to the swap cache,
+  * decompressing the entry data into the folio, and issuing a
+@@ -1081,11 +1197,13 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 				 struct zswap_entry *entry,
+ 				 swp_entry_t swpentry)
+ {
++	struct swap_cluster_info *ci;
+ 	struct xarray *tree;
+ 	pgoff_t offset = swp_offset(swpentry);
+ 	struct folio *folio;
+ 	struct mempolicy *mpol;
+ 	struct swap_info_struct *si;
++	void *shadow;
+ 	int ret = 0;
+ 
+ 	/* try to allocate swap cache folio */
+@@ -1095,7 +1213,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 
+ 	mpol = get_task_policy(current);
+ 	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX, NULL);
++					 NO_INTERLEAVE_INDEX, &shadow);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1130,7 +1248,12 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 		goto err;
+ 	}
+ 
+-	xa_erase(tree, offset);
++	/*
++	 * A slot with no shadow already reads back as ZSWAP_WRITEBACK_NO_SHADOW:
++	 * the swap table marks a swapped out slot with xa_mk_value(0) and holds
++	 * the shadow, when there is one, in that same value.
++	 */
++	xa_store(tree, offset, shadow, GFP_KERNEL);
+ 
+ 	count_vm_event(ZSWPWB);
+ 	if (entry->objcg)
+@@ -1162,7 +1285,15 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	return 0;
+ 
+ err:
+-	swap_cache_del_folio(folio);
++	/*
++	 * The allocation above overwrote the slot's shadow and nothing has
++	 * been parked for it yet, so restore it as the folio leaves the swap
++	 * cache, or the eviction it records is lost.
++	 */
++	ci = swap_cluster_lock(__swap_entry_to_info(swpentry), offset);
++	__swap_cache_del_folio(ci, folio, swpentry, shadow, false);
++	swap_cluster_unlock(ci);
++	folio_ref_sub(folio, folio_nr_pages(folio));
+ 	folio_unlock(folio);
+ 	folio_put(folio);
+ 	return ret;
+@@ -1624,6 +1755,17 @@ bool zswap_store(struct folio *folio)
+ 	VM_WARN_ON_ONCE(!folio_test_locked(folio));
+ 	VM_WARN_ON_ONCE(!folio_test_swapcache(folio));
+ 
++	/*
++	 * A writeback buffer whose IO failed is redirtied and left in the
++	 * swap cache, so reclaim writes it out again. Writeback already
++	 * decided this data belongs on disk, so send it there instead of
++	 * compressing it back into zswap. This also leaves the shadow
++	 * parked for the buffer in place, so it is still restored into
++	 * the slot once the folio leaves the swap cache.
++	 */
++	if (zswap_is_writeback_folio(folio))
++		return false;
++
+ 	if (!zswap_enabled)
+ 		goto check_old;
+ 
+@@ -1791,19 +1933,31 @@ int zswap_load(struct folio *folio)
+ void zswap_invalidate(int type, pgoff_t offset, unsigned long nr_entries)
+ {
+ 	struct zswap_entry *entry;
+-	struct xarray *tree;
+ 	unsigned long i;
+ 
+ 	if (zswap_never_enabled())
+ 		return;
+ 
+ 	for (i = 0; i < nr_entries; i++) {
+-		tree = zswap_tree(type, offset + i);
++		XA_STATE(xas, zswap_tree(type, offset + i), offset + i);
+ 
+-		if (xa_empty(tree))
++		if (xa_empty(xas.xa))
+ 			continue;
+ 
+-		entry = xa_erase(tree, offset + i);
++		/*
++		 * A parked writeback shadow is not an entry: it belongs to the
++		 * buffer still in the swap cache, which restores it when it
++		 * leaves (see __swap_cache_do_del_folio()). This happens when a
++		 * redirtied zero-filled buffer is written out again.
++		 */
++		xas_lock(&xas);
++		entry = xas_load(&xas);
++		if (xa_is_value(entry))
++			entry = NULL;
++		else if (entry)
++			xas_store(&xas, NULL);
++		xas_unlock(&xas);
++
+ 		if (entry)
+ 			zswap_entry_free(entry);
+ 	}
+-- 
+2.53.1-Meta
+
