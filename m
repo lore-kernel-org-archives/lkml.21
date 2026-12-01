@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115125;
-	b=tDuKI69NVtMXpdyJ4u3GcaY8vTCS8B53rXq/IhsHE2u/SZJQLCB5FYX9puFYqq6HNc7/
-	 jaAh0K7oOILNqEGkn39kbhMzp3/nk6kpAEu7YbMzPtiAvAiVaKm2UadoT0+Sjnr/qtoMY
-	 xBBuI4iOhdDbnRuEQ2lhCQ8NFcE07kzWYG5s/LJHdYZy0JhMd+jBCu8brenMmg9DXfTtG
-	 o8N3a5F3lWikAM2EPoBP/8ZnHPMTguoGRjfLFBn19n1R020o5f/+NYc8uiYwN+2WQRvwy
-	 fKFF/rPrsqygcBQEx1N2ulqBSUnk7DOYEKu6LWyh06i2W0dzIXPOc3WqA9I/LdJsf2w==
+	t=1796115156;
+	b=hD1ZINo+EIvYUZOZ04xlnekWogSYFImKSeo2/JfqI6DGg0ZhpBv1RSP6L8Vzxt8oZy3T
+	 JogFLX7L9U7E30Lff7JNNSPh/pWsD+0WIp7ZFcur3NdLO1cbimOlmUiueXK5BG5jFUNmf
+	 NRIXoI7f6ia0LuZA3VejOdX8ilnm5UwWHAtE8PiVBThtkKLyq3JGIbuoCX6Hi9CiY3ok3
+	 nVjiCKa83HUAHaIlKtDsAHeajAByCI488qtcwKS8/AwBQX0xoxFNKQDElX7UMd3Ib+BNv
+	 gB4BUDPLRksfe5NFiN7cD8P+yNEJQX3YskbEeRkh2chtX6bYpW2oyg82J0VYtxcP82g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115125;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jQNCokqHYeBsNgLPq3LqKlmyNbk9mT0SSnjB9aym4zk=;
-	b=Q+nW7sBC3D9YDxkBkUb3NGJyAZ2xaFkbWzuUxo5jHb3NsLp5qbvwIIKXNlHoXTS16x7N
-	 4p6sHSz7UIH1TAYqhf2OM493V9TbCQMVkZYmIEUvxP16/KTh5oZ//cDMrzrHVy7pbV47i
-	 ef0kZ02euhH1idkUGJnaoGElZM+WkvBfxiXc+f/n42ZPygfYxm28m8JDboKoVFqIrQVTS
-	 EgrOU+rcNWLr0g7KvT4+8ALobzAcSCPf57I60nlFyqPj6i1WEZOpyrftq9x1qDC/c8sgc
-	 UntQmPrgstetvL72vRb6ekLwIVfnEdE6LsI+WII5trHkMVyxgKG4zLL7t+39OWwcHEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115156;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=59uiB6+/nORCQmNDo43rB99fTP8Wgk154TrSMB6eOWc=;
+	b=IwOYIUeKaN7tzpXAG24qgsf6Gum3FYQqAcyKEDyowFQ4TuZWNagmDFiCe1nL5ZjFi9zs
+	 N9G1/1qZVwxg41Em9t5KcV2iH2AuKRXvmMxMrsQ/zYZ2XB8iuyKfp/HbgXvlAh2wO8LMK
+	 cptAR0M06QBqf4IjhY//frFHbnc6ZSBIQUX71FW2KK9HXpDTlafaSWvTY+i8aKgRnulg0
+	 EA81s2SoTKhpGykwKBRul51dlNwWG08bhu29ZzWmWzvMNwNPmcDElXjqu4G4JdARSx0Dv
+	 nRHrYpkT90rdQIwXYnNTXI9ViS1Pumb3DZw1v+zHu+FmlhimCXh19T46r+yzT3U6hQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hygIbZ27;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Z7zDfO21;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4D6606A31A;
-	Tue,  1 Dec 2026 08:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4D6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA011606A31A;
+	Tue,  1 Dec 2026 08:52:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA011606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hygIbZ27
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796115125; x=1827651125;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=jQNCokqHYeBsNgLPq3LqKlmyNbk9mT0SSnjB9aym4zk=;
-  b=hygIbZ27SN6duuRyKOmScXABGJoSaKCcAMiW48CqyOPuyi3KIMy9AO9s
-   1bj1fgtoEOyQYiHVnHfXvdd2rlPTU8yoMxMrG9rtDadztGbtnFNlAwD/e
-   WBJAECHa4JOb9rPvptNpZwE0Vx9QWXR57r0mYGKka2hshifdIz0DewGUE
-   /H10jollGFc6fJXCxNj6H308YIo3wKfqSMkmJxMgLPWK8SaqFCAfbHIe9
-   SP+VNTeWBCKvkrpg5Sa3t2LtXVKJ5PVTbW4nN1FsYLVRdSFJ8XlquCD2j
-   3bPpLV9aAWlGtqxmLfkgusb32p6UBfpLMdNJ1mdlCSG2OvELI6nfk/Le/
-   g==;
-X-CSE-ConnectionGUID: xGuouI3ORseZejuGdjnRbg==
-X-CSE-MsgGUID: gvE0OeomRqGFwek6f1EbJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4984456"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4984456"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:51:55 -0800
-X-CSE-ConnectionGUID: 2+uvVGCcR5e9ysVEEi++5w==
-X-CSE-MsgGUID: JkaT/OJPRt6KP56vxrCJ7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="12994290"
-Received: from gaojianf-dev.sh.intel.com ([10.112.106.68])
-  by orviesa005.jf.intel.com with ESMTP; 01 Dec 2026 00:51:54 -0800
-From: jianfeng.gao@intel.com
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Li Yifan <yifan2.li@intel.com>
-Subject: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix IRQ storm
-Date: Tue,  1 Dec 2026 16:46:50 +0800
-Message-Id: <20261201084650.3697134-1-jianfeng.gao@intel.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Z7zDfO21
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=59uiB6+/nORCQmNDo43rB99fTP8Wgk154TrSMB6eOWc=; 
+	b=Z7zDfO21dtlvkeZGvKf5C+1xxW/p59EDi1VwOBaz6TNsNwTr+VrJBlRc1CzYnj8qVlze4oQ70Tq
+	UtpVcVGluwOXXCQaicGmH0tClDb0sTjC61I4UbOnszJkIZT00CRo0Q/7fdLOL5hnORF2V3nYgtYTz
+	DLdJdlIWVG4g53zuq0D+6o/nsnFOTiz+cEnuTyOXe8HpFX6SUTn7zQ4v0xUxzC5E1tP8KxQFKeLlz
+	9wj3+icVxoi6/UoYMsucrQtwef5wBeRdQZLnpFKm7itTR71mvVw5zksQ9bPjm1iLgAEwrz0z+rGf5
+	LzDI5fiHzaJeJMge1Ai8kBOwnhMQLsmxmhcw==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xYJaz-00000003stP-2nHD;
+	Tue, 01 Dec 2026 16:52:18 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Tue, 01 Dec 2026 16:52:17 +0800
+Date: Tue, 1 Dec 2026 16:52:17 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Uladzislau Rezki <urezki@gmail.com>, netdev@vger.kernel.org,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Michal Hocko <mhocko@suse.com>,
+	Baoquan He <bhe@redhat.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Marco Elver <elver@google.com>, Michal Hocko <mhocko@kernel.org>,
+	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thomas Graf <tgraf@suug.ch>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org,
+	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>, stable@vger.kernel.org,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Jordan Rife <jordan@jrife.io>,
+	Martin KaFai Lau <martin.lau@kernel.org>
+Subject: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+Message-ID: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+References: <auaFhOa5EBz4gJwK@gondor.apana.org.au>
+ <xdzcyoou73blpfdlgy47i2ktrcsffnclerzojpgrxphid54gjc@nicdcvzqx447>
+ <auqtTjXhD8is-y9f@gondor.apana.org.au>
+ <CAHk-=wiE0KG+jkhmJWifXuAVivtB63WCWtdEpGAex7-T0SHd2g@mail.gmail.com>
+ <aurAxRpCwzeyXeVj@gondor.apana.org.au>
+ <CAHk-=wgPvbYRcKpQ8WTH-EYZRgMG0KSH+cZxY5-Hyf+X7JjWsw@mail.gmail.com>
+ <aurJZ81qnbiHH_P1@gondor.apana.org.au>
+ <ausS3LQNkdc6lBy3@milan>
+ <auxDm_YO4oACA_d2@gondor.apana.org.au>
+ <auzOjphJ8DWpXwUy@milan>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,80 +89,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <auzOjphJ8DWpXwUy@milan>
 
-From: JianFeng Gao <jianfeng.gao@intel.com>
+On Thu, Nov 05, 2026 at 07:44:30PM +0100, Uladzislau Rezki wrote:
+> On Thu, Nov 05, 2026 at 04:51:39PM +0800, Herbert Xu wrote:
+> > On Wed, Nov 04, 2026 at 12:11:24PM +0100, Uladzislau Rezki wrote:
+>
+> > > net/ipv4/udp.c:
+> > >     err = bpf_iter_udp_realloc_batch(iter, batch_sks, GFP_NOWAIT);
+> > 
+> > This looks buggy in exactly the same way as rhashtable.  It's
+> > called under spin_lock_bh, and the same lock can be taken on
+> > the softirq path on another CPU.
 
-When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled because
-disable_irq() was gated inside the "if (tps->wakeup)" branch.
+Since we're not making any progress on resolving this within kvmalloc,
+let's fix UDP to not call kvmalloc with GFP_NOWAIT.
 
-During hibernation the parent I2C (designware) adapter suspends right
-after the child's freeze callback, so with the IRQ still enabled and the
-type-C line still asserted, tps6598x_interrupt() keeps re-firing. Its
-register reads now fail with -ESHUTDOWN, the handler bails with
-event1/event2 == 0 and returns IRQ_NONE, so the line is never acked and
-the handler loops, flooding the log with "failed to read ..." errors
-until the noirq phase finally masks interrupts.
+---8<---
+Even though kvmalloc was modified to support being called with
+non-blocking flags such as GFP_NOWAIT and GFP_ATOMIC, it cannot
+do so safely when used inside spin locks that may be taken from
+soft or hard IRQs.  Doing so can lead to dead-lock because the
+kvmalloc code takes naked spin locks without disabling soft or
+hard IRQs.
 
-Mask the interrupt unconditionally in suspend and re-enable it in resume,
-keeping enable_irq()/disable_irq() balanced. The wake-source arming stays
-conditional on tps->wakeup.
+Fix the UDP path to not call kvmalloc when BH spin locks are held.
 
-Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
-Cc: stable@vger.kernel.org
-Co-developed-by: Li Yifan <yifan2.li@intel.com>
-Signed-off-by: Li Yifan <yifan2.li@intel.com>
-Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
-Tested-by: Munirah Izyani Mohammad Amin <munirah.izyani.mohammad.amin@intel.com>
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
----
- drivers/usb/typec/tipd/core.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Fixes: c6307674ed82 ("mm: kvmalloc: add non-blocking support for vmalloc")
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 02539378ffed..aba000a36a06 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct device *dev)
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct tps6598x *tps = i2c_get_clientdata(client);
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index d784faf939c3..613ea92e95b1 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
+ {
+ 	union bpf_udp_iter_batch_item *new_batch;
  
--	if (tps->wakeup) {
-+	/*
-+	 * Mask the interrupt before the parent I2C controller is suspended:
-+	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
-+	 * whose register reads then fail with -ESHUTDOWN, producing an
-+	 * interrupt storm until the noirq phase globally disables interrupts.
-+	 */
-+	if (client->irq)
- 		disable_irq(client->irq);
-+
-+	if (tps->wakeup)
- 		enable_irq_wake(client->irq);
--	} else if (tps->reset) {
-+	else if (tps->reset)
- 		gpiod_set_value_cansleep(tps->reset, 1);
--	}
+-	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+-				  flags | __GFP_NOWARN);
++	if (flags != GFP_NOWAIT)
++		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
++					  flags | __GFP_NOWARN);
++	else
++		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
++					 flags | __GFP_NOWARN);
+ 	if (!new_batch)
+ 		return -ENOMEM;
  
- 	if (!client->irq)
- 		cancel_delayed_work_sync(&tps->wq_poll);
-@@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
- 
- 	if (tps->wakeup) {
- 		disable_irq_wake(client->irq);
--		enable_irq(client->irq);
- 	} else if (tps->reset) {
- 		gpiod_set_value_cansleep(tps->reset, 0);
- 		msleep(TPS_SETUP_MS);
- 	}
- 
-+	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
-+	if (client->irq)
-+		enable_irq(client->irq);
-+
- 	if (!client->irq)
- 		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
- 				   msecs_to_jiffies(POLL_INTERVAL));
 -- 
-2.34.1
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
