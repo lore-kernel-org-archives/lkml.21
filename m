@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110001;
-	b=mcZiwPw8s9iMuwmAYjXizVbGWxWe01WgXyXOUdJVO53Kmdr/Zga64M2XPo6TLgRlcmLo
-	 GsqIsZf10Vj81Onqxp5p0Pyv15qLxQl/2E/jXx/OA9ephcGupRsNq3CBM2YVWrjiRn+K/
-	 ifqpTp/9QDZFBMg2SxoraLUPWtNCz18VzvfTSNWXpnV/DugiALLayHoWfnZ3IkPH7XwJb
-	 H8xgCJD1gVZQ1s7XdrBlYc8ccWIdf/nvA+CH67b8nb/iVLUKXESdYhiNPvnYYkaSNwXDq
-	 BmJTorDsjUWp+CWQAG5KM+r3eFBRMWFdK39JtbjK018Bl9cDCfTZZD5dzkGcZjDgjvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110001;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=l0zgnK3o+C/oxZ7R+6d4Im1es4C1yn+DpJKrygkvWPU=;
-	b=DEbUk+MrYBIp+ikajXZnlYEiIPNqOP+uo5GNePbhxwdFvqs0kMUKQ3kYplIY9MOoN1LY
-	 Jp6VMSyc8pjQw0mbtCICWnXK+iDyPrWvjC6HTxCNU9FQjzcwWe7/e7KPl+BJt1ntEL7Bv
-	 cxm4s5NOzdK9rzESFJk2os9+xcFo/mBY9lqG0t3Z94gwvQu32FaSHarT8vw3uZl6p/BlF
-	 ja0MXrMhyCBEfbzRLkjZBMrjOl8JGC6pbVlPTr7Nzr/44Lo1gQ/ZISZU7UmzWKJ5q83eK
-	 hf67TvWMJAQDgphwGw0MoY7ttu5S+mbZRl3Zlcsif0EeQTaqg3iKiKj/OowVetiSrQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnF7rqbi;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796110090;
+	b=Q7APnRLhuu70JXVxGLMeuzTvQWqFqE/k5wTbA3hZpVVCV1fKc+d9/EhFhXxYMyKNPpBP
+	 +BFXWzQInXkfu+kFV586PnDL26ls/HWgf3o2N0nhSX9hERRzuNjS9gG3+57zjDfON38P9
+	 eczvHI45iRcNsiEWNdEOolab//ioiTk116PYA+r9Ai8zxMkUHcNwxwuvnFNUlKLmcAu7F
+	 L7JwBh/NEImwn0oF6Z+PYCw9iAipoAYqzb40v+8PQ5cnNv6MPFCQaxnQMLZbWeqvMK3ZC
+	 vI/vpfIvUrJJpCSV6PZg8RUE0XWdvFQiD1mkvcGrKEvJMb0BjGT2K9OUdTqp3iZoCSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110090;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
+	b=C+bvP5f9RHUf0xRrxbJuf3julZNFzNmnNsAr+VvTlgIP+gyd2fW3bzgAfG7OAy2vjkTY
+	 ActPkqXMvQ/TLwB69OGr3+QmlULjelsXMeYfZzQc7PJKq6JwAt+85hCZm8bii6tePgr6e
+	 IPOSY5QONPu3bD+61arHu00VsOJA5dlJJhKQkrbKqj25W86d+sMesR+U4ET1PmvVMmhsY
+	 d6bP+Mg2PES3DLY/Wq87+QvvuJPv1N4MUtV1wpfb4HG3YijA2+eq/zd52GRgBIyqOmbko
+	 N5DFGB0ljzEUc1A9zdGeRX/XcqFo6jSU7dC/LiRNOXmaElx27rVx84PFVJ1LFLPmH8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A890F606A687;
-	Tue,  1 Dec 2026 07:26:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C6F606A33C;
+	Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnF7rqbi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A671F000C1;
-	Tue,  1 Dec 2026 07:26:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796110089;
+	b=Reti6tHnW0XIbkyr2L2/FMut6hLB7zpFv4oIY/SJFUJk1KQ9mlkpDZgETh7gOAjdMmgj
+	 NwWjMXzEXzw4UI0HkR1fqiULeERgCWCO3lTCZfR2Qw2xK39XRk1VznCPjySrKCDjQH11R
+	 aOVQCLKwf8/kSVLCOUljOTowT/kwfSExOrw3Ij4kpJnNEa96tJfw/qe/GVhNqGiLYNy4L
+	 S5K27I1mnCcV5Rzj7rZehWYrxxnDXf3EkGQaX2m3ay3yjxNlKU3m1dolY/PsrI/pozadT
+	 iUL+12HeIs6XbqCg9ODvZcXHKmdZ80/c+QEN2sPBq2rN18UabuMuKeZWEwI/9XJCeXw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796110089;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
+	b=KkWfDaOSktXArOv7TBfqRusMeCu1H1TKJLjTDM76qvqZaYiN29YKcHi+I4E14lY0dMHA
+	 abrfGBLieCDvuv/exzC0KzH0yXe4Jmq1RdhtmihtiYbtMsWrjFSsONvMF/0lYFSVnLZZ1
+	 A4jn/IDY3S0mk96mgaabULftyiNa3y7f4bJPlvt5TDGh1JIqy2ljumUh22uOkzLiK4pkH
+	 z6hAym0il14NEso7F+DNfLu+wola8fHN7/izEv8y91/Gcmq7cNufLB+UPG2EyUCDKpto/
+	 NYdwWh9hoysp+elc4gbNiDslWIGGVY3G6CdS0b/gIDjFvG7OnP+sRbhJ7sgkmJf1ioA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C11BC1F00897;
+	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110001;
-	bh=l0zgnK3o+C/oxZ7R+6d4Im1es4C1yn+DpJKrygkvWPU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GnF7rqbinfd3fLjp9KozreiEebnxXFXh1iE8k7C/guzXLNkhsqKZOZXYGtcQUEfAp
-	 0ORtfkjci1dcha+dmg23x+1it0uJUL220XdxR3M87gubolMdLE3BhQp9ipYSEYPGT1
-	 64TzKQqQgx1uBc1x2ecG0+NS9bLmoHw2IOSiECwS4sW+YMY9Esi5emzU0QryyTsMOy
-	 tz1s4kEX5E1CyEqQhVR3jSQ6G+vcNyNXh+M9DemPYx2ZL/sFb0DJXUqG46RjVgwe6I
-	 qluM6FyFSHG479H9+X/2EkLOUsMZY/3u6fxiwWK65s1fdd/hgtBNgDP7PpZC4Z7ilR
-	 NY3Bs3LLuCosw==
-Message-ID: <41286edf-0af9-45eb-98a5-f4fc7ce0ef7a@kernel.org>
-Date: Tue, 1 Dec 2026 08:26:31 +0100
+	s=k20260515; t=1796110089;
+	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BnMF3WrhlTz7oS6OI5gX1wgCtU1SjP4oeHxk41w1/FjcLd8jA3i8qspMqUh93ZVPc
+	 R7Xad5CX4pIKdTJrmiRfkSvx0Ln6+YaXKEV87cqE24XhC5sBDkPVjLZa5qr9sS6UZP
+	 TujTrGjBYafeJAVqVrF2POsJXArSRV7PZBME5B7u73+U+DvIswjQlDladQa/a/09pr
+	 dapd4UHKlSXpELd5NWyvZav412+rVhfRayK7Fm1fKnltX22xCjfpRc1CY0/pKn82qu
+	 7aWKI5LKqI9fyESipLfwRBCbTAlEX//Ss2Nu+394IS53M+SjF74F00QLCeK53NoA8a
+	 b3VE19J2DDmiA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3BF544EC3D;
+	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH 0/2] accel/rocket: Fix file close and reset with a job on
+ the NPU
+Date: Tue, 01 Dec 2026 07:28:07 +0000
+Message-Id: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,95 +84,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-To: Gary Yang <gary.yang@cixtech.com>
-Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- fugang.duan@cixtech.com, Luo.Liu@cixtech.com,
- cix-kernel-upstream@cixtech.com, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261201051629.3862739-1-gary.yang@cixtech.com>
- <20261201051629.3862739-2-gary.yang@cixtech.com>
- <16cdba69-e29c-44b0-a20a-ae7bb7060cbb@kernel.org>
- <aw5onCnHUMBH0ZFy@gary-System-Product-Name>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <aw5onCnHUMBH0ZFy@gary-System-Product-Name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBSE4VfRubZldyV5FblgDQ6F9iAl725x+
+ TX9c5HAM4SK6CKPg4WXOUDHEbmhnnsoboPJJCbT2ibKL27Cpjo+IQo6tbmrjW0ACsnq8Q2hKKv
+ fsjcj3PZ+0H0/8SgZT3AAAAA=
+X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
+ Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110087; l=1043;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=kuGe1XJNYkf5gDcpzyypltnw9shopA6+bAoSOmJTovU=;
+ b=8MT+ybocA8p9MZuiT+MCJAldZEnjjWTAEDDhjKfSwxyXz5L1Vk9+RCaQoCkoXSo2ccByxpM94
+ IpCrRBh+TSDDMvwkeiwUsjcGLBHdfi9T2NZVvKLkQQNLaDX9oqF24Sx
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-On 01/12/2026 07:26, Gary Yang wrote:
-> On 2026-12-01 06:53, Krzysztof Kozlowski wrote:
-> 
-> hi Krzysztof:
-> 
-> I'm glad to see your comments!
-> 
->> EXTERNAL EMAIL
->>
->> On 01/12/2026 06:16, Gary Yang wrote:
->>> Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
->>> provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
->>> a USB Type-C port; consumers select the part they need with a PHY type
->>> cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
->>>
->>
->> I was just reviewing v5 and then I see v6. slow down and allow people to
->> review your code.
->>
-> 
-> Since sashiko was introduced, I’ve been unsure how to handle its comments
-> properly. I worry it will keep commenting indefinitely, but also that
-> ignoring its comments means my patches won’t get reviewed promptly. I’ve
-> read the sashiko docs but found no official kernel community guidance on this. 
-> Please bear with me if I’ve done anything wrong, thanks.
+Patch 2 is the same change as Midgy Balon's RK3568 RFC; see the patch.
 
-You still should wait minimum 24h before postings.
+Tested on an Orange Pi 5 (RK3588), 7.3 with both patches, KASAN: 70
+SIGKILLs during inference, no job timeout (before: 12 in 10 kills); 10
+faulting jobs, no IOMMU stall timeout or warning (before: 75 and 10),
+also with the next-20261127 rockchip-iommu.c.
+
+Developed with Claude (Anthropic) as a coding assistant; I reviewed and
+tested it.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Arun Iyengar (2):
+      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
+      accel/rocket: Reset the core before detaching its IOMMU
+
+ drivers/accel/rocket/rocket_drv.c | 28 ++++++++++++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h |  2 ++
+ drivers/accel/rocket/rocket_job.c | 24 ++++++++++++++++++------
+ 3 files changed, 46 insertions(+), 8 deletions(-)
+---
+base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
+change-id: 20261130-rocket-fixes-e1438ca23bee
 
 Best regards,
-Krzysztof
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
