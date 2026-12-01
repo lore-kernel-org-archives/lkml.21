@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.9.19.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130337;
-	b=moAvbwhehWCNF0e1mm4+nUDc3rOSWtkNKyQLiQoLnmJdj8hhYxgM4GOHJOiOgx8ksTL0
-	 jlAN1q0YuEtLKlX49w7NObJiFZ8LSqZ9k1L1amKWmcTNn1MkpzL0lTQDzkzrI+xxBjKEL
-	 9wMc0y9Xx7DaZ31QFy6OwcF8Furje9/qv27RDNtdBI5QFRgglCFoORsCs35RNxt6LxROD
-	 m47yaUJv+qp0uJqoGE+C9QPM0KmjJqWmZZq5QGj3maijB/JMUg+sFS8Tu3XKnObdfWCbT
-	 UN+qijAhJLNTzh6m+62Bdj1QKeoSpi3GcK1q1oS/p1mGcYjHvu0oEpUQAz3uRcOadUw==
+	t=1796130376;
+	b=KmvZ9GiepfZq5iBSg1ckPQIY9pezwsQ56lGmuJa1vBza7ipQeP7dXSVqlcVBMc2bBTlo
+	 dNkBhAiCG9cjz6hsqSZsNTIhYVSD5Q+ZEVmutbx0hUVNOT1UPSHUXaHR/pnnSar3oSWTF
+	 GX5VcZADg+9ZgUBTIhrAPVZn0iKaaDNYaJ/HIUecPYhm2sq/K0XtJmXFubUJ7ritufaZD
+	 A2qHxHuIfxKNBiIrxR1QARU9PhhJvZ4JHXzQr4I3+TBK/AkKgLik+31kCDCOB8UVGDrH+
+	 7R9KTLCGHO/ea23W7V1VJynJFyxTNSYvcTBkf9N+6J/WP5YOnjPymY1ZTdSik07DTpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130337;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:
-	 Cc:From:Subject:Content-Type;
-	bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
-	b=Jg8iccua0AAm2AAvcCzJrMpIBOuSFC5wCwfMT/gUug8Y+4U+TlOT+OZShURnoH+Z9mrz
-	 ggfsaNSytL7eHfwzvVF7MXLiY9GF8KJq8pj4X0luxQPEdERWL2aacVJ55sKSGsGQOtYcS
-	 PNERk73WGc1VP0/cJsSLFlO6loOhqDhBhZnlZ8gp8rNAu8peMdijQor3D0uHvd+HgHM1U
-	 tUcikbR1eeKpDDk8cKacW3j2/XJKufx2AJ3w+Crc69M5pNqpZHJnCgtWYdn+4TKEZjFbA
-	 P/dz00PkRoh6FV0Oih9Q5xEUyrb6UcYyCQj49Hb/GQ6irui3ZJTD491R+GqZnKeicIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130376;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=;
+	b=JlurwCWlULdJ0nh8fOZ7s0lU2uS6KWVmWBiCw81AfrdNgJz68CgglKhV9EihlN5zkSwO
+	 5kn1P3mMfhlHd4SoV43dm/MZ50vDvXlp+a9z/0dmfI/5baDDZ5JHeutqhQUuAgPGzV95E
+	 cW8T2dFKWePfA2tSi43XFJ7ssxorLmvKqbMUl9MUeztpEPGBHXaXcUOIkoHXZUjFgv8fJ
+	 2vBYY7qmSOMKStY4mM93NkPpad2HL1ZGtXYS54VX38ZRhQ4JuOBmf1wT7A++TnsMFef9M
+	 VPH0HuSPMPgHpxdOFSqdq7Jpj8N0nlI2N71JXq8/6UIeumQQm/dl/jjGXSGmAcCB/kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atsec.com;
-	spf=pass smtp.mailfrom=atsec.com;
-	dkim=pass header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH;
-	arc=none smtp.remote-ip=5.9.19.185
-Received: from mx.atsec.com (mx.atsec.com [5.9.19.185])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126EB606A320;
-	Tue,  1 Dec 2026 13:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 126EB606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=atsec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atsec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57568606A31A;
+	Tue,  1 Dec 2026 13:06:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57568606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atsec.com header.i=@atsec.com header.a=rsa-sha256 header.s=mx header.b=eAZmG2AH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=atsec.com; s=mx;
-	t=1796130329; bh=CGNvAxCDM0UUmph2EHKSJG9vgGHeu7Mrv+btAb8UW9A=;
-	h=Date:To:Cc:From:Subject:From;
-	b=eAZmG2AHdvoqHnu/mBQSx9AwUDSvjCOUqW17vWNATQZc2LAdqc+YpLuAb1nkgtZmw
-	 Fg/7Dz8nsIwn3+3SlEha/sG8bOdqmgvEDwLjZ/mL0vcJ3iGOM3QAzMLVdLZGaNn7Uw
-	 mnd76cYssdscZvBCOWW3awdXMEcN4ILmDXBZfkUHCZWs/1RIHL39bZ0aazZ2a6zrAl
-	 d36sEYa4nNe2pzG+gdbhu3tZdn2+LPfvTu2Ez2CoYfIXcoj80jVzwAz2JIvFXI7JjR
-	 Si0MndxZLVj5RlOhRWvjXHeDL0nBKwa02WFEgv7TsHdE+F7Ho+7+I1atcp2bfMsNG/
-	 ZnX0dZgg2ekbA==
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mx.atsec.com (Postfix) with ESMTP id 9FED6BBEEC9;
-	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-X-Virus-Scanned: Debian amavis at atsec.com
-Received: from mx.atsec.com ([127.0.0.1])
- by localhost (mx.atsec.com [127.0.0.1]) (amavis, port 10026) with ESMTP
- id Vqc9gCdqJjvv; Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-Received: from [10.254.2.3] (hades.atsec.com [82.135.111.36])
-	by mx.atsec.com (Postfix) with ESMTPSA id 6993DBBD1B4;
-	Tue,  1 Dec 2026 14:05:29 +0100 (CET)
-Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-Date: Tue, 1 Dec 2026 14:05:28 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=; b=he
+	JmK4heK+m0O29sp5cNfiT6MVrU3D9OgL0D6PL7lwM3hWPuih4cStpgEaUa7E1u2nEBQ53njauMmJI
+	pszUNQE88Ax5UWh7mBfNq696EN2RH4K8vtCNBcNrCAgox9LPaBLSy56NdXEgiKqKcwJQObeLRISpY
+	olA3MMfs84ktTsk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYNYL-002cO2-1J; Tue, 01 Dec 2026 14:05:49 +0100
+Date: Tue, 1 Dec 2026 14:05:48 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ryan Leung <untilscour@protonmail.com>,
+	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
+ device ID
+Message-ID: <d856501d-501b-4618-9f8b-0b59538086bd@lunn.ch>
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+ <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
+ <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
+ <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,102 +82,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, de-DE
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Raphael Bauer <raphael.bauer@atsec.com>
-Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------kb0f2B2OPpVLxfFNPDyaHy0Q"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------kb0f2B2OPpVLxfFNPDyaHy0Q
-Content-Type: multipart/mixed; boundary="------------t4J5RI184xvGNvyIfz2GxaZm";
- protected-headers="v1"; hp="clear"
-Message-ID: <e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com>
-Date: Tue, 1 Dec 2026 14:05:28 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US, de-DE
-To: Alejandro Colomar <alx+linux-man@kernel.org>
-Cc: linux-man@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Raphael Bauer <raphael.bauer@atsec.com>
-Subject: sigwaitinfo.2: sigtimedwait() fails with EINTR, without a signal
- handler, when another thread accepts a process-directed signal
+On Tue, Dec 01, 2026 at 08:17:03AM +0400, Alexey Charkov wrote:
+> On Tue, Dec 1, 2026 at 5:30 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> >
+> > > @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
+> > >       if (!ret)
+> > >               return 0;
+> > >
+> > > -     return of_get_mac_address_nvmem(np, addr);
+> > > +     ret = of_get_mac_address_nvmem(np, addr);
+> > > +     if (!ret || ret == -EPROBE_DEFER)
+> > > +             return ret;
+> >
+> > You need to be careful here. There might be devices which currently
+> > work because they return EPROBE_DEFER here and try again later.
+> 
+> But that's exactly why I'm catching EPROBE_DEFER and returning it
+> immediately, so that the driver core can retry once the NVMEM cell
+> appears, instead of falling through to the next case. Am I missing
+> anything?
+> 
+> > Also, none of the other sources of the MAC address in this function
+> > special case it.
+> 
+> I don't think any of the others can defer, because they don't rely on
+> an external provider. While NVMEM relies on the nvmem driver, which
+> might be a module.
 
---------------t4J5RI184xvGNvyIfz2GxaZm
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+Ah, this function is not great. Generally we consider real errors as
+fatal and return them. EIO, ETIMEDOUT, EINVAL etc indicate something
+has gone wrong. EPROBE_DEFER would also fall into that class. Errors
+like ENODEV would indicate the property does not exist, and we should
+try the next.
 
-SGkgQWxlamFuZHJvLA0KDQpXaGVuIHR3byB0aHJlYWRzIG9mIGEgcHJvY2VzcyB3YWl0IGlu
-IHNpZ3RpbWVkd2FpdCgpIGZvciB0aGUgc2FtZSBzaWduYWwgDQphbmQgdGhhdCBzaWduYWwg
-aXMgc2VudCB0byB0aGUgcHJvY2VzcyAoaGVyZSBieSBhbGFybSgpKSwgb25lIHRocmVhZCAN
-CmFjY2VwdHMgaXQsIGFuZCB0aGUgb3RoZXIgZmFpbHMgd2l0aCBFSU5UUiBhdCB0aGF0IHNh
-bWUgbW9tZW50IGluc3RlYWQgDQpvZiBmYWlsaW5nIHdpdGggRUFHQUlOIGF0IGl0cyB0aW1l
-b3V0LiBObyBzaWduYWwgaGFuZGxlciBpcyBpbnN0YWxsZWQuIA0KVGhlIEVJTlRSIGVudHJ5
-IGluIHNpZ3dhaXRpbmZvLjIgKHRoZSBwYWdlIGZvciBzaWd0aW1lZHdhaXQoMikpIG5hbWVz
-IA0Kb25seSBhIHNpZ25hbCBoYW5kbGVyIGFzIHRoZSBjYXVzZSwgYW5kIEkgZm91bmQgbm90
-aGluZyBlbHNlIGluIHRoYXQgDQpwYWdlIG9yIGluIHNpZ25hbCg3KSB0aGF0IGNvdmVycyB0
-aGlzIGNhc2UuIEkgcmVhZCB0aGlzIGluIG1hbi1wYWdlcyANCjYuMTMgYXMgaW5zdGFsbGVk
-OyB0aGUgY3VycmVudCBwYWdlIGluIG1hbi1wYWdlcy5naXQgaGFzIHRoZSBzYW1lIHdvcmRp
-bmcuDQoNCkkgY2FuJ3QgdGVsbCB3aGV0aGVyIHRoZSBwYWdlIG9yIHRoZSBrZXJuZWwgc2hv
-dWxkIGNoYW5nZSwgc28gSSdtIA0KY29weWluZyBMS01MLiBDb3VsZCB5b3UsIG9yIHNvbWVv
-bmUgb24gTEtNTCwgc2F5IHdoaWNoIGl0IGlzPw0KDQpSZXByb2R1Y2VyOiBib3RoIHRocmVh
-ZHMgYmxvY2sgU0lHQUxSTSBhbmQgd2FpdCBmb3IgaXQgd2l0aCBhIHRpbWVvdXQgb2YgDQoy
-LjUgczsgbWFpbiBjYWxscyBhbGFybSgxKS4NCg0KI2RlZmluZSBfR05VX1NPVVJDRQ0KI2lu
-Y2x1ZGUgPGVycm5vLmg+DQojaW5jbHVkZSA8cHRocmVhZC5oPg0KI2luY2x1ZGUgPHNpZ25h
-bC5oPg0KI2luY2x1ZGUgPHN0ZGlvLmg+DQojaW5jbHVkZSA8c3RyaW5nLmg+DQojaW5jbHVk
-ZSA8dGltZS5oPg0KI2luY2x1ZGUgPHVuaXN0ZC5oPg0KDQpzdGF0aWMgcHRocmVhZF9iYXJy
-aWVyX3QgYmFycmllcjsNCg0Kc3RhdGljIHZvaWQgKndhaXRlcih2b2lkICpuYW1lKQ0Kew0K
-ICAgICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgc3RydWN0IHRpbWVzcGVjIHRpbWVv
-dXQgPSB7IDIsIDUwMDAwMDAwMCB9OyAgICAgLyogMi41IHMgKi8NCiAgICAgICAgIGludCBz
-aWc7DQoNCiAgICAgICAgIHNpZ2VtcHR5c2V0KCZzZXQpOw0KICAgICAgICAgc2lnYWRkc2V0
-KCZzZXQsIFNJR0FMUk0pOw0KICAgICAgICAgcHRocmVhZF9iYXJyaWVyX3dhaXQoJmJhcnJp
-ZXIpOw0KICAgICAgICAgc2lnID0gc2lndGltZWR3YWl0KCZzZXQsIE5VTEwsICZ0aW1lb3V0
-KTsNCiAgICAgICAgIHByaW50ZigiJS02czogc2lndGltZWR3YWl0KCkgPSAlZCVzJXNcbiIs
-IChjaGFyICopIG5hbWUsIHNpZywNCiAgICAgICAgICAgICAgICBzaWcgPT0gLTEgPyAiLCBl
-cnJubyAiIDogIiIsIHNpZyA9PSAtMSA/IA0Kc3RyZXJyb3JuYW1lX25wKGVycm5vKSA6ICIi
-KTsNCiAgICAgICAgIHJldHVybiBOVUxMOw0KfQ0KDQppbnQgbWFpbih2b2lkKQ0Kew0KICAg
-ICAgICAgc2lnc2V0X3Qgc2V0Ow0KICAgICAgICAgcHRocmVhZF90IHRocmVhZDsNCg0KICAg
-ICAgICAgc2lnZW1wdHlzZXQoJnNldCk7DQogICAgICAgICBzaWdhZGRzZXQoJnNldCwgU0lH
-QUxSTSk7DQogICAgICAgICBzaWdwcm9jbWFzayhTSUdfQkxPQ0ssICZzZXQsIE5VTEwpOyAg
-ICAgLyogaW5oZXJpdGVkIGJ5IHRoZSANCnRocmVhZCAqLw0KDQogICAgICAgICBwdGhyZWFk
-X2JhcnJpZXJfaW5pdCgmYmFycmllciwgTlVMTCwgMik7DQogICAgICAgICBwdGhyZWFkX2Ny
-ZWF0ZSgmdGhyZWFkLCBOVUxMLCB3YWl0ZXIsICJ0aHJlYWQiKTsNCiAgICAgICAgIGFsYXJt
-KDEpOw0KICAgICAgICAgd2FpdGVyKCJtYWluIik7DQogICAgICAgICBwdGhyZWFkX2pvaW4o
-dGhyZWFkLCBOVUxMKTsNCiAgICAgICAgIHJldHVybiAwOw0KfQ0KDQpPdXRwdXQgb24gU1VT
-RSBMaW51eCBFbnRlcnByaXNlIFNlcnZlciAxNi4wIChrZXJuZWwgDQo2LjEyLjAtMTYwMDAw
-LjUtZGVmYXVsdCksIHRoZSBzYW1lIGluIGVhY2ggb2YgMTAgcnVuczsgYm90aCBsaW5lcyBh
-cHBlYXIgDQphZnRlciAxLjAgcywgYW5kIDE0IGlzIFNJR0FMUk06DQoNCm1haW4gIDogc2ln
-dGltZWR3YWl0KCkgPSAxNA0KdGhyZWFkOiBzaWd0aW1lZHdhaXQoKSA9IC0xLCBlcnJubyBF
-SU5UUg0KDQpXaXRob3V0IHRoZSBhbGFybSgxKSwgYm90aCB0aHJlYWRzIGZhaWwgd2l0aCBF
-QUdBSU4gYWZ0ZXIgMi41IHMuIEkgaGF2ZSANCm5vdCB0cmllZCBvdGhlciBrZXJuZWxzLg0K
-DQpUaGFua3MsDQpSYXBoYWVsIEJhdWVyDQo=
+However, this code does not do that. All errors are ignored, and the
+next source is tried.
 
---------------t4J5RI184xvGNvyIfz2GxaZm--
+So your change is correct, in this context. And it is probably too
+late to add proper error handling.
 
---------------kb0f2B2OPpVLxfFNPDyaHy0Q
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
------BEGIN PGP SIGNATURE-----
-
-wsF5BAABCAAjFiEEeaInl3ge6z/oR4HyoaNQmSAV7DAFAmsOxhgFAwAAAAAACgkQoaNQmSAV7DB1
-XQ//URyw/062JJ6Dk24E16nPGzj1zEIsIoeSv1KSotzjUkT+hoX4V/nROhUcvs+DCuaSCz/f+SPF
-l8WQhbwy3rZRj7PLcrjdVbd+07NyLhX1B4tupUKrNVYgLTCRqJNQDD86hmNeCsOPLDJ5XUTwamdr
-J2oiOjuJ+fDe4egGztCe0i14iB6gzBh/dhLPEJWiyITDclfbXd0uJbnDWjr0f2rlJt32NyuxU4YR
-dooJHhyZmkhnbMOIORwkr5DIBD6YSfrFO6voDXmCTwq/Zk3gU9d1Os/LiTwfM+RHQDSHX+nLXBwC
-lgFKFnNwY/AS1JgjfQvYHHMNIJt10x27l2rqjdca1wo/JmqR74P+JJxlN7Utrq43NB5MPlnHfY07
-nKZx2ZFbN1/vJ65jCPx6Je9+HUFjRAQ1EN+z/W/R4ugO1mrnElMN7oXZsV/8UmoBUc/B8pqcjHnN
-C+ZU7TnR6wsvPsVIH5Tbyoi0BsEDQ1n50mnUq5sMsfsKFXR4FAzBjF7SW6DxbbluL7kt1zmW4rUl
-3rd2neZ25eEWJs0Oq4o7RJ2XELEbels3pSDMkt8vY+TsGugm+q5mZZc1pLbYWVaQAVAVWjrccrtd
-TwQTJy0qkHr5/0/6XQOc01eN/Nb7CPQsaIkUtuuLKusxkXbeHAfIWkxl0tOJx/qb9+mc0WtFsZe/
-dl0=
-=2ym3
------END PGP SIGNATURE-----
-
---------------kb0f2B2OPpVLxfFNPDyaHy0Q--
+    Andrew
