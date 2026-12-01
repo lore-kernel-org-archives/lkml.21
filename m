@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107645;
-	b=x3f+DYtEeoY0+SkkmljjGTieOidE4KV6fVad5+047u7bR90fHT9Lqrb0Ilm9CveszzdU
-	 PZeLqaxkQInwejuDnf65B8lMkVqrZVIQPKRlCquyoIjSjBaKeWLdDn56FVicNzY15WfAo
-	 gWrgsXLGLpvWPSEDw2Ru5gjyeiX7LuoeKE9DTXyvRWvYX9Br5fMZxpy7vUzqFAYsRSCUa
-	 xoZTYFCPzz3Rw8/AIYQ2XWPr8Q6JQVqLhJPlK4GT1H8Bd0y6nbgUfQLHLiQmQZhNgxUVd
-	 jZ0tzdpacNgDN5OjTjoZ6os7N2HUI0ZRIm5tF84grLnroQ24EXOAgHqlx2924T3sbdw==
+	t=1796107644;
+	b=vsLrJB4f2tLODMY7a3b+47RjWWiMu8ZnRS9jwBGs+fXo3rpXTL3x/nktkVXppFAa128e
+	 cXuAEZqUMPULK1zqjeTwjKX42dx2Sswu4j0vgSqF8tiBmQakL4sA2qJeJ9FsLMpFyAnAO
+	 yS+cuy0N/DruqwbpxnG8LkSfor2+2zbB5iK36mf7kQxjW7SxQicIugljUfGrUNs8LLeYo
+	 +zqF66DIqNQSiQDh5L+YQDt1BqZEtepWtMqsWgwHKm/xDVwaoc1JF1pFxAIoPRGA7Z9+P
+	 y3WP//NJSgT7Fk4dEE4bqYx9ObCa7syYL3vsukJMa7toAmlFipmaVgbV6cz9ywOs7Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107645;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=plnPoz41ethIyiifi8l6jsz42CSLpc3Hj3zaI470OT0=;
-	b=lnBlWsVryJiIk3fzuHMkHvEprToKzC7yY4+pNffBZajxbMwbf6AxbKegoAhw8UJuAfJx
-	 emV/HcBQ5jFpfp8BysRRvU2Z0F1LvxHAnaw2d49iJAOC+9ok4aR1MUz7VmPzuBYM9Psqb
-	 4fn3RX3rRxsGh9Rr9Zhu1+xAyTMLWbVlvV78lKbcBcD3ppc9Trv8BYsIaF4QXkoIpin/z
-	 P6Ha3qeq3dBOMMTZBgpPtpNAaNuKdk5t6fqShdKfN3hqR+yGDXr+XELvkYBAVsyYMaFLZ
-	 wOGxlEjoHLLT22mjVdp7CD6rn0NXKn7FMcUmgw17zDcl249Vmdk0xxSWplDG9ZyNV1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107644;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0ki6/9EGd5qLn5QXjF66LqHEK7bKoY3QCOgc1R+okIk=;
+	b=ExxCs98FvA6NwA4djjaZ8lGJ4Xxw7RIg9A7xTTzCpaMGtpWfxeoRsDFCYxVkkH9WUyuK
+	 uy6pIZCb9i0nV1TkOpXUwSjqW4j+1Ij6pYAdDa1W5Q64n8RUT9dYLkKZ9+7H3WcO9X7+s
+	 1+jBaBuSXImc4MfCjBmUK3swDeWtTgyAbv8H4flKxp2SZQ+ZzxHbb7fCL6HXxLbZLrNwr
+	 UvOHyqQozKwfVo0jdoz89xoXuCM1II77Xc004jfHb1Plh7B++7v3cMO0XphCnQOnsgfVV
+	 0QBwvAWQSUDaEURyEFYC9e/4ebxQbpvRk3G03PFUyiXzZiAiD1FTibOXjMF90OTT2rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C88E606A329;
-	Tue,  1 Dec 2026 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C88E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzX61hbzVcBP;
-	Tue,  1 Dec 2026 14:47:20 +0800 (CST)
-Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jdrzX4ZCXzVcBB;
-	Tue,  1 Dec 2026 14:47:20 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 79167327E0C6;
-	Tue,  1 Dec 2026 14:45:58 +0800 (CST)
-Received: from hsj-2U-Workstation.hygon.cn (172.19.24.226) by
- cncheex04.Hygon.cn (172.23.18.114) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1544.36; Tue, 1 Dec 2026 14:47:13 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>, <jack@suse.cz>,
-	<hch@infradead.org>, <agruenba@redhat.com>, <axboe@kernel.dk>
-CC: <gnoack@google.com>, <paul@paul-moore.com>, <jmorris@namei.org>,
-	<serge@hallyn.com>, <legion@kernel.org>, <aleksa@amutable.com>,
-	<libaokun@linux.alibaba.com>, <ebiggers@kernel.org>, <djwong@kernel.org>,
-	<sandeen@redhat.com>, <zhongyuan@hygon.cn>, <fangbaoshun@hygon.cn>,
-	<yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>, <shijie8@gmail.com>,
-	<wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
-	<gfs2@lists.linux.dev>, Huang Shijie <huangsj@hygon.cn>
-Subject: [PATCH v5 03/10] vfs: add for_each_inode_locked()
-Date: Tue, 1 Dec 2026 14:46:32 +0800
-Message-ID: <20261201064639.811114-4-huangsj@hygon.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201064639.811114-1-huangsj@hygon.cn>
-References: <20261201064639.811114-1-huangsj@hygon.cn>
+	dmarc=pass header.from=chenxiaosong.com;
+	spf=pass smtp.mailfrom=chenxiaosong.com;
+	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=X4xsUXJ9;
+	arc=none smtp.remote-ip=91.218.175.55
+Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1B3606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D1B3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=X4xsUXJ9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JNsNNDqqqiRMcTRdvJnnKc6AYbFcq/xmUMbp57N7XjQ=;
+ c=simple/simple; d=chenxiaosong.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796107640; v=1; x=1796712440;
+ b=X4xsUXJ9ZF9I7bXABU2kzd58AnvjOzm1+lWRQOQcLsbpqhLHJDZ3a7Gev8ISFR0pjc325JKB
+ QPMrX8V9y4rYUCReE/6jQ//W0SgcU2bMUGzNVIiezyQX/v1lnxuVHtF2aFafqr5nbzWc70MX2EP
+ BbnunnY3lM3uXjE7GtE1TZZYEAVD4GAe5v4H1cOGoMczsKNGUBmcNKD6vEDDQl73+R9XsuZPd8N
+ UM5jvWuA/ZG8TgSqXnNjBCq/5OfGGzSdkCW/PT9GXNXF24FaPAwXSOGPBDrUUvLVxM9SdvhIeVY
+ EC/tKzNd7TGfN2lOpFLFQTrxY/1NoTmYqMAn4N9vcxu6A==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 579586d98eed32b2;
+	Tue, 01 Dec 2026 06:47:20 +0000
+X-Mizu-Trace-ID: 579586d98eed32b2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <bed0aada-73e3-4bd6-bae4-5aa9b5e6799d@chenxiaosong.com>
+Date: Tue, 1 Dec 2026 14:47:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,108 +60,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: cncheex06.Hygon.cn (172.23.18.116) To cncheex04.Hygon.cn
- (172.23.18.114)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] workqueue: export attribute and sysfs setup helpers
+To: Huiwen He <huiwen.he@linux.dev>, linkinjeon@kernel.org
+Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
+ senozhatsky@chromium.org, tom@talpey.com, tj@kernel.org,
+ jiangshanlai@gmail.com, stefan.chulski@broadcom.com
+References: <20261201032749.2224354-1-huiwen.he@linux.dev>
+ <20261201032749.2224354-4-huiwen.he@linux.dev>
+Content-Language: en-US
+From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+In-Reply-To: <20261201032749.2224354-4-huiwen.he@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Some walkers of sb->s_inodes cannot take a reference on the inode they
-are looking at.
+Tejun already added his Acked-by tag to the previous RFC version:
+https://lore.kernel.org/linux-cifs/89ba20818d083796e6150c2bf697b5cb@kernel.org/
 
-Give them their own iterator, which keeps sb->s_inode_list_lock held
-for the whole walk and takes no reference:
+Acked-by: Tejun Heo <tj@kernel.org>
 
-        for_each_inode_locked(inode, sb) {
-                /* inode is only guaranteed to exist */
-        }
+On 12/1/26 11:27, Huiwen He wrote:
+> From: Huiwen He<hehuiwen@kylinos.cn>
+> 
+> The workqueue attribute helpers are not available to modules.
+> 
+> Export the allocation, application and release helpers for GPL modules.
+> Also export workqueue_sysfs_register() so a module can apply attributes
+> before exposing its queue in sysfs.
+> 
+> Signed-off-by: Huiwen He<hehuiwen@kylinos.cn>
+> ---
+>   kernel/workqueue.c | 4 ++++
+>   1 file changed, 4 insertions(+)
 
-The body runs in atomic context, must not block and must do its own
-inode state checks.  The lock is dropped after the loop on every exit
-path, so the body must not release or reacquire it.
-
-No caller is converted yet, so this is a no-op.
-
-Signed-off-by: Huang Shijie <huangsj@hygon.cn>
----
- include/linux/fs.h | 58 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
-
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 383f41c022ec..1f444ad89c17 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -3736,12 +3736,70 @@ DEFINE_CLASS(sb_inode_iter, struct sb_inode_iter,
- 	     !__it.done && __sb_inode_iter_step(&__it, inode, true);)
- 
- #define __for_each_inode_3(inode, sb, cond)	\
- 	for (CLASS(sb_inode_iter, __it)(sb);	\
- 	     !__it.done && __sb_inode_iter_step(&__it, inode, cond);)
- 
-+struct sb_inode_iter_locked {
-+	struct super_block	*sb;
-+	struct inode		*cursor;
-+	bool			done;
-+};
-+
-+static inline struct sb_inode_iter_locked
-+sb_inode_iter_locked_init(struct super_block *sb)
-+{
-+	spin_lock(&sb->s_inode_list_lock);
-+	return (struct sb_inode_iter_locked){ .sb = sb };
-+}
-+
-+static inline void sb_inode_iter_locked_end(struct sb_inode_iter_locked *it)
-+{
-+	spin_unlock(&it->sb->s_inode_list_lock);
-+}
-+
-+static inline struct inode *
-+sb_inode_iter_locked_next(struct sb_inode_iter_locked *it)
-+{
-+	struct inode *inode;
-+
-+	if (it->done)
-+		return NULL;
-+
-+	if (it->cursor)
-+		inode = list_next_entry(it->cursor, i_sb_list);
-+	else
-+		inode = list_first_entry(&it->sb->s_inodes, struct inode,
-+					 i_sb_list);
-+
-+	if (list_entry_is_head(inode, &it->sb->s_inodes, i_sb_list)) {
-+		it->done = true;
-+		return NULL;
-+	}
-+
-+	it->cursor = inode;
-+	return inode;
-+}
-+
-+DEFINE_CLASS(sb_inode_iter_locked, struct sb_inode_iter_locked,
-+	     sb_inode_iter_locked_end(&_T),
-+	     sb_inode_iter_locked_init(sb),
-+	     struct super_block *sb)
-+
-+/*
-+ * Walk the inodes of @sb with sb->s_inode_list_lock held.
-+ * -- @inode is not referenced: the body only gets an existence
-+ *     guarantee, so it must do its own inode state checks.
-+ * -- The body runs in atomic context and must not block.
-+ * -- The lock is released after the loop on every exit path, so the body
-+ *     must not release or reacquire it.
-+ */
-+#define for_each_inode_locked(inode, sb)		\
-+	for (CLASS(sb_inode_iter_locked, __it)(sb);	\
-+	     ((inode) = sb_inode_iter_locked_next(&__it));)
-+
- static inline bool extensible_ioctl_valid(unsigned int cmd_a,
- 					  unsigned int cmd_b, size_t min_size)
- {
- 	if (_IOC_DIR(cmd_a) != _IOC_DIR(cmd_b))
- 		return false;
- 	if (_IOC_TYPE(cmd_a) != _IOC_TYPE(cmd_b))
 -- 
-2.34.1
-
+ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Chinese Homepage: https://chenxiaosong.com
+English Homepage: https://chenxiaosong.com/en
 
