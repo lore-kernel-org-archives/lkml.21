@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796123293;
-	b=q6i10Xx35U+9p1Ox+KqwqcvT8imoC4B+/2PSoDKvd+yila09r6TuKb9uD/bqBHG+l3e6
-	 HC3WcfbJqRrKa+mQmHeoMFs6BVNlBZcqAvXqhhqdXWlxo989wwy3V0wcHMz/ZfZPRFbqP
-	 xo4x5Ola7BiCJY+dmA5r/st3BFG9gTQ0bNKcvX6ucMEZiB7Vx4ReDG/rNehFViUQTJV7W
-	 i2qzd3c8J1rwJoRKg2ahIVn0lEfLyxrU308O5iiTlk8UHldVQl2Di+X6zQsd1oKCfctC1
-	 srLpcjDEwzTlJ5pfNMljqqCkd9/GVwwCVbcNE5oyKqxT1o/UY1pmn4jGydAylhBXsMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123293;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796123308;
+	b=CTn/NAkYALTMSkhrJFlT/yfOsLo7K0PxeWmLtZsqmC8XEDFYKjaKGarZBwpDtLh6wWOM
+	 lOEYPMojaT8mnwlV5Kt2DoF2nJyo+7jETRGPRnToElP4aeiah3ldt7dsVFuqX6BsSpkmJ
+	 UqePXOk8KRiBK0+yufKs8g4XbiKopuUTrWaP+vTB3kGhl3fUEFMkMC7/eC7i5RdWEp3I4
+	 bSkC559xXPXVUg9roe0Z6DmaT5QOA2Z3rd4/dbfhWHiXe74XbE1/oSmzHG63lVXvlY3pL
+	 kvNn1gtNddljoflzEguxjSgAksnM1Ph+4qcVHHCxP29MHjzjvmOVi5WC8qOMhKx+QKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123308;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=;
-	b=Mwb9lf4NbtIT0gUy8tzePI9eOjSJjM0BPn99SdFN2bTuGo69xGNXxfWn1BW3PNY2Sx7I
-	 AecxXN/8FWxNE7Xv62ZPmCcgKLvPWIxe2bpgPFfHW/Pu0b5kWXL71FG634VJjc2tHU7pL
-	 xJX80aR7BY8FVB8BehmB0dc7JXxMNz5eLuUFPEoAterLp+7UX4yM20Df8Yes1NBUNJpPn
-	 hu3fm5oKSvzXsDBRJoMI7hwtJYUY34lKrhBQgqf6I5rjVGYWL6p07RO2aTC83ynqzFW3c
-	 EzxIUrG0oDba9IquVIEOlwZRaUKvtwlvNfmOnd06CJRK3funlFy+P9008GD/yWMX1OA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="T+pz5q/Q";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
+	b=t7INWm7bYNBFoUfD1QOuzeQPJM8wNpJu8IwY/wme6ee+wIlI1szY4XbzoCMGBuCDmH0R
+	 Y10AgGnP0EE40d0kQmCSFCcPOEBe49VVriGHmdM49HR+C9Ev2AGuVVTb6Y6FhUUNrKiZ4
+	 uA1sLlowYOB1+ssJfIHPMESBBzxyvAo+6oPJheFvCiUaiGwba9E1S5jr6Ekgu1D+C6xMo
+	 WnZWnDPCJJ+cDgobKGZdiWZ17Gi7O0Z3hAr1WN/+kQzl61MsDtFXn8Lsd2CBwz5dxLKKU
+	 Tb2BqwpzP3r5fjix7uXe+t0zAj5CMQNt97FjT/rhtXE4Qy3hj5uFJJpEAaX3dgAk0Hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFA3606A320;
-	Tue,  1 Dec 2026 11:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFA3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4736606A31A;
+	Tue,  1 Dec 2026 11:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=T+pz5q/Q
-ARC-Seal: i=1; a=rsa-sha256; t=1796123268; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=TNNljoOYYy79WX50psCUIN8xh1SOCnYtmhoLO8+EQyAF9UDGqmwlaxt/riPfcquXvvBkg83Gh9vkJnMEuvDDNQITQnPxKqRk/ncX5mkekOAwHbockU7ny91qjR3b+Soh/eYNX11YBCJAhsEv6CI4FlfFul5XsoXvekf5F5H757M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796123268; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=; 
-	b=Myw/OJVFF0BbNAqc3tRg5c06zkjm5BP4BN/V2jQAGJ9w5O3SXOpxw9cpIjRIHQa1Rei+gXwIoTw54ZhB0c02Y/XdfGaPIMwgbmDGJU/Zc+tkxpZRaYFGfoRzJYaR60YXHiBE5aOBYZz1mCh2dennlsA4dT5yqtFcgZpcvXIXn3g=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=T+pz5q/QpNoyQBs8hDg5R56QXUi+DLYO48Oxua8ru/Fhp797wy9ExklOm6AjD/Uu+g2muoCHlHGpilvosUSYlAKzEtqqHe2x3rrv05uzDCtGDwO82qfiP550se5YZVCG4VcKG0AkneK/YvzEBM9nAuoFto2C6YUGQKk95+r4+Nk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17961232657241010.2349951619155;
-	Tue, 1 Dec 2026 03:07:45 -0800 (PST)
-Message-ID: <be388952-9b80-4699-85d1-e5a4076c08d3@collabora.com>
-Date: Tue, 1 Dec 2026 12:07:41 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3nCUi1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918331F00899;
+	Tue,  1 Dec 2026 11:08:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796123307;
+	bh=4j8hNToJV/UVId7/cy0ifB9EYUwttthd7nWamwB5ZJw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=U3nCUi1SZ0F8X9tJMaMphBStgMrRjqQJJ9ZoZCx+wVauQnYkZnEA1pNQEW/rjkGig
+	 0Dt7xJdMMO40KhSFXlwR7swQZtRNb/fZEqEoHWA7fNLcrVO9TAhIp5GX7J2b7qzcjw
+	 PsLJNae/jpFHHlsEjLLgKRBMLM070v6THHs+Hcv3cQffjaHLZB1H/RaasM6liO2y1E
+	 lrX9AaaAuoY/xZJYe3iySd2sAqxutYh0L/zZKoJMVecM4BjyZX8Sxj+Ff14kjTt4wN
+	 W08U4L5TOfdgzEVamCqSIOqi1dyhHVuSc3EccaXQa6vY5CvQAq/2+5UHUvDsoSDRrt
+	 1XBqJoe+HHVTQ==
+Message-ID: <cb268962-c353-4bb8-9f07-7569042a3342@kernel.org>
+Date: Tue, 1 Dec 2026 12:08:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,196 +52,96 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] media: verisilicon: hevc: Find the reference buffers
- by timestamp
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm: separate the fallback to mmap_lock from
+ VM_FAULT_RETRY
+To: Suren Baghdasaryan <surenb@google.com>, akpm@linux-foundation.org
+Cc: willy@infradead.org, ljs@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, jannh@google.com, ziy@nvidia.com,
+ baolin.wang@linux.alibaba.com, nico.pache@linux.dev, ryan.roberts@arm.com,
+ dev.jain@arm.com, baohua@kernel.org, lance.yang@linux.dev,
+ usama.arif@linux.dev, kas@kernel.org, muchun.song@linux.dev,
+ osalvador@suse.de, dave.hansen@linux.intel.com, luto@kernel.org,
+ peterz@infradead.org, linux@armlinux.org.uk, catalin.marinas@arm.com,
+ will@kernel.org, mark.rutland@arm.com, chenhuacai@kernel.org,
+ kernel@xen0n.name, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+ sshegde@linux.ibm.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, agordeev@linux.ibm.com,
+ gerald.schaefer@linux.ibm.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-doc@vger.kernel.org
+References: <20261129202203.1183277-1-surenb@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20261129202203.1183277-1-surenb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 11/29/26 21:22, Suren Baghdasaryan wrote:
+> VM_FAULT_RETRY is returned from the page fault path for two different
+> reasons.  Usually it means that the fault handler had to drop its lock,
+> typically to wait for something, and the fault has to be handled again.
+> With per-VMA locks it is also returned when the fault can not be handled
+> under the per-VMA lock at all and has to be handled under mmap_lock. The
+> architecture fault handlers can not tell these two cases apart, so every
+> VM_FAULT_RETRY from a fault handled under the per-VMA lock results in a
+> retry under mmap_lock.
 
-Le 29/11/2026 à 20:32, Arun Iyengar via B4 Relay a écrit :
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->
-> The G2 HEVC decoder keeps a table of CAPTURE buffer addresses keyed
-> by POC. Entries that left the DPB stay in the table and still match a
-> POC, so a DPB entry can get the address of a buffer that was requeued
-> or removed with VIDIOC_REMOVE_BUFS, and the hardware then reads freed
-> memory.
->
-> Look the references up by their DPB timestamp instead, like the other
-> codecs do, and drop the table.
->
-> Fixes: cb5dd5a0fa51 ("media: hantro: Introduce G2/HEVC decoder")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+I think having a separate return value makes sense.
 
-I have tested it one imx8mq.
-Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+just wondering, whether something like
 
-> ---
-> Found by code reading. The G2 HEVC decoder (i.MX8MQ, i.MX8MM, i.MX8MP)
-> can reach this through the DPB controls: an entry whose picture was
-> not decoded through the table matches a stale slot. RFC because it is compile-tested only (arm64
-> allmodconfig, W=1); I have no i.MX8M board.
->
-> Developed with Claude (Anthropic), which wrote the code and the commit messages. I reviewed every change.
-> ---
->   .../platform/verisilicon/hantro_g2_hevc_dec.c      |  8 +---
->   drivers/media/platform/verisilicon/hantro_hevc.c   | 44 ----------------------
->   drivers/media/platform/verisilicon/hantro_hw.h     | 11 ------
->   3 files changed, 1 insertion(+), 62 deletions(-)
->
-> diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-> index e7a7c7a42467..c988dd579b2f 100644
-> --- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-> +++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
-> @@ -448,14 +448,11 @@ static int set_ref(struct hantro_ctx *ctx)
->   
->   	set_ref_pic_list(ctx);
->   
-> -	/* We will only keep the reference pictures that are still used */
-> -	hantro_hevc_ref_init(ctx);
-> -
->   	/* Set up addresses of DPB buffers */
->   	dpb_longterm_e = 0;
->   	for (i = 0; i < decode_params->num_active_dpb_entries &&
->   	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
-> -		luma_addr = hantro_hevc_get_ref_buf(ctx, dpb[i].pic_order_cnt_val);
-> +		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
->   		if (!luma_addr)
->   			return -ENOMEM;
->   
-> @@ -480,9 +477,6 @@ static int set_ref(struct hantro_ctx *ctx)
->   	if (!luma_addr)
->   		return -ENOMEM;
->   
-> -	if (hantro_hevc_add_ref_buf(ctx, decode_params->pic_order_cnt_val, luma_addr))
-> -		return -EINVAL;
-> -
->   	chroma_addr = luma_addr + cr_offset;
->   	mv_addr = luma_addr + mv_offset;
->   	compress_luma_addr = luma_addr + compress_luma_offset;
-> diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
-> index 83cd12b0ddd6..7a38012cbb32 100644
-> --- a/drivers/media/platform/verisilicon/hantro_hevc.c
-> +++ b/drivers/media/platform/verisilicon/hantro_hevc.c
-> @@ -30,48 +30,6 @@ module_param_named(hevc_use_compression, hevc_use_compression, bool, 0644);
->   MODULE_PARM_DESC(hevc_use_compression,
->   		 "Use reference frame compression for HEVC");
->   
-> -void hantro_hevc_ref_init(struct hantro_ctx *ctx)
-> -{
-> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
-> -
-> -	hevc_dec->ref_bufs_used = 0;
-> -}
-> -
-> -dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx,
-> -				   s32 poc)
-> -{
-> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
-> -	int i;
-> -
-> -	/* Find the reference buffer in already known ones */
-> -	for (i = 0;  i < NUM_REF_PICTURES; i++) {
-> -		if (hevc_dec->ref_bufs_poc[i] == poc) {
-> -			hevc_dec->ref_bufs_used |= 1 << i;
-> -			return hevc_dec->ref_bufs[i].dma;
-> -		}
-> -	}
-> -
-> -	return 0;
-> -}
-> -
-> -int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr)
-> -{
-> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
-> -	int i;
-> -
-> -	/* Add a new reference buffer */
-> -	for (i = 0; i < NUM_REF_PICTURES; i++) {
-> -		if (!(hevc_dec->ref_bufs_used & 1 << i)) {
-> -			hevc_dec->ref_bufs_used |= 1 << i;
-> -			hevc_dec->ref_bufs_poc[i] = poc;
-> -			hevc_dec->ref_bufs[i].dma = addr;
-> -			return 0;
-> -		}
-> -	}
-> -
-> -	return -EINVAL;
-> -}
-> -
->   static int tile_buffer_reallocate(struct hantro_ctx *ctx)
->   {
->   	struct hantro_dev *vpu = ctx->dev;
-> @@ -278,8 +236,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
->   
->   	hevc_dec->scaling_lists.size = SCALING_LIST_SIZE;
->   
-> -	hantro_hevc_ref_init(ctx);
-> -
->   	hevc_dec->use_compression =
->   		hevc_use_compression & hantro_needs_postproc(ctx, ctx->vpu_dst_fmt);
->   
-> diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
-> index 13e573f1f19d..87f0eaf31869 100644
-> --- a/drivers/media/platform/verisilicon/hantro_hw.h
-> +++ b/drivers/media/platform/verisilicon/hantro_hw.h
-> @@ -36,8 +36,6 @@
->   #define FMT_4K_WIDTH		4096
->   #define FMT_4K_HEIGHT		2304
->   
-> -#define NUM_REF_PICTURES	(V4L2_HEVC_DPB_ENTRIES_NUM_MAX + 1)
-> -
->   #define AV1_MAX_FRAME_BUF_COUNT	(V4L2_AV1_TOTAL_REFS_PER_FRAME + 1)
->   
->   #define MAX_POSTPROC_BUFFERS	64
-> @@ -145,10 +143,7 @@ struct hantro_hevc_dec_ctrls {
->    * @tile_filter:	Tile vertical filter buffer
->    * @tile_sao:		Tile SAO buffer
->    * @tile_bsd:		Tile BSD control buffer
-> - * @ref_bufs:		Internal reference buffers
->    * @scaling_lists:	Scaling lists buffer
-> - * @ref_bufs_poc:	Internal reference buffers picture order count
-> - * @ref_bufs_used:	Bitfield of used reference buffers
->    * @ctrls:		V4L2 controls attached to a run
->    * @num_tile_cols_allocated: number of allocated tiles
->    * @use_compression:	use reference buffer compression
-> @@ -158,10 +153,7 @@ struct hantro_hevc_dec_hw_ctx {
->   	struct hantro_aux_buf tile_filter;
->   	struct hantro_aux_buf tile_sao;
->   	struct hantro_aux_buf tile_bsd;
-> -	struct hantro_aux_buf ref_bufs[NUM_REF_PICTURES];
->   	struct hantro_aux_buf scaling_lists;
-> -	s32 ref_bufs_poc[NUM_REF_PICTURES];
-> -	u32 ref_bufs_used;
->   	struct hantro_hevc_dec_ctrls ctrls;
->   	unsigned int num_tile_cols_allocated;
->   	bool use_compression;
-> @@ -454,9 +446,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx);
->   void hantro_hevc_dec_exit(struct hantro_ctx *ctx);
->   int hantro_g2_hevc_dec_run(struct hantro_ctx *ctx);
->   int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx);
-> -void hantro_hevc_ref_init(struct hantro_ctx *ctx);
-> -dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx, s32 poc);
-> -int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr);
->   
->   int rockchip_vpu981_av1_dec_init(struct hantro_ctx *ctx);
->   void rockchip_vpu981_av1_dec_exit(struct hantro_ctx *ctx);
->
-> ---
-> base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
-> change-id: 20261129-hantro-hevc-ref-ts-71638230c181
->
-> Best regards,
-> --
-> Arun Iyengar <aiyengar1990@gmail.com>
+VM_FAULT_NEED_MM_LOCK
+
+would be clearer while we are at it.
+
+-- 
+Cheers,
+
+David
