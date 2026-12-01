@@ -1,85 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136706;
-	b=KsWE9BXanzlxXMEFsP7psiL+pus79FyWaZko70A2YahJZc9sosm5pjwQsbwoUDeKlwQC
-	 A56BRalUzJ9REWLri/0Ks2RF/JI0DiJelouJ2vx5ZWkha6d3pppkuTreQ2AgLj4WXDw6P
-	 PHSzZBgnLYsX11suGivgNZFJHslM/Wyk2r6Ki2j5wdUlCcN6GejRJF9dyMjE396IPnf+E
-	 ctlW1rO/ldh1We1lNw9+EylhOBBSzVCcj4TR/r+qk0lk1ZMUp4CA10dN3GcT97aX+SeQ/
-	 /oJzN8JR0OYvOiMW+falpKMfmKXSiGTFKdA7OgC7ZYAUUgTLlF7AZX3enUescc+OJLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
-	b=2S5ulWZexFeFqW5RMGFNHGJhV0E58nhIi9pfIRc96IknOwz7/P5q65uYqg1JovRvwkA4
-	 fRJe7rLnmBrLMTELAM5739BpSCq+K235RiZSc3tb2oyCKu70rAbLwjEVUz8+6Oa/bukqB
-	 WGzuFWoOXFwNnlBJAQhTK+apPuf5M8JHhWsBNwtnX5VDomwHeQrXkbtKHXbZnRZFDdvKI
-	 BA+nK8QfVR7j5If6PSsjxGBSMsD55c9Wzk/h+l8/8gJK7B8532dydSGMn45WgSWALtICg
-	 iwyM1+BQUf2tYkyF8OAie8cPFH9RfPxRdsg6Kmk1A+Ip9BIquDsqoV4whU833m9YDMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.25
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796136720;
+	b=XC1Ks0WclxJelcBauMlMV7QJfGdHdVxW2Pd8nXG9B79WkcgCqdK0JuJem0ysce6ziGNk
+	 UWOZJdInKWtcEQ0HFNu2YmhiFEJ7SwFfkeOkzQ7V/papoNeoWcTDK5eEbTDp+Ha0uhQBZ
+	 leB6j0U4n93ZEcHN5GwAk+RyGPqYTKVVrb7GUaKis8JSXgV1XJSv4Y1sbznDnlH7HXZBu
+	 1Ci3FEzPTPSGprbe0PxZyjm0PMmLNJHgpngCrmagoRIcXIzs1rUJR5iRPQMDiYskaSmao
+	 mhk0TzQgT5CGibhDGRLhVHQbaRcZWEwmT+/H7sqpFbYhrKwsCSwKbb2yi823pBAxyOg==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Authentication-Results-Original:Received:Received:
+	 Message-ID:Date:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gBiFyHxDBg1iqzrfc4AJO28N/1Pb4KMja/F4Bgx5KFE=;
+	b=Qs/wcHAoDDKCFFjQx5tl6vMzLFWQwCrLVPUAwfcQBwZdEoxw6hg8qgRIT/JAtyXQFrcj
+	 gHBfqNj0zyqUTKTT5QEIzJTtp5K1YIangGHWean6VgUfNS7u5zdCxhRTPvO7hke91WU0L
+	 hMiKjaKwxNRsIwMZEqc6ahuKnr9SBGQBbHivrTScXedK2EaG+MOHzOva2HZDAYNN3nNYF
+	 i6gjZWAQOG/7lYOXe38DM+YTSvFId6NMl3Ngagm/6NDMJkUs1vykBx69rvyegJoGWQSKj
+	 cx612/VD0iWhhzkoDQKjtF5BILe5u8GFrrApuVpoaEIji3QfR53e+MtHa0fTA+GaK1g==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=QO+050HY;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=QO+050HY;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.25
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010025.outbound.protection.outlook.com [52.101.84.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAE3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAE3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232DE606A31A;
+	Tue,  1 Dec 2026 14:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 232DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uyE4xU7m
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5569551d19dso131474611cf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:51:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796136705; x=1796741505; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
-        b=uyE4xU7mwXiJLbunxmPCsd0L7fWd5hSUbi3dabnGGTo+sZFKBw0NDD/u5GsXG6ZjFa
-         b9Cp4iA6TEj0o2ThsJRJY97EZrG+RJG6Z9zTbLrMo8p5xJppGpBBAvO3tqFgzyDOVgcn
-         9AuEJ+eT51L1lBTcFQV/+wCMls+Aqfi/N0dpNYGyjEbye0doygthK4e6rsTnkl53qngD
-         U41pMg2jR9WsF8k3lL6LPRsD39lEU+SY9Qubo3oCG0CTL9oA1ry3EmMuu1DedO9Rm4yH
-         oqomjnBGuxfLuHyvvABZKEGClz8ljf8rGMdnud5T1045v80klQ2wGz3VhriMEdCmNJ/Z
-         J5ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136705; x=1796741505;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tWNUe/X9ZQ0BQGT1mJvrnXLh1o5PD6/Q43BRfopb8lc=;
-        b=1WSzqPETG35q6HBxSnzmzxk+hVvn0FoBt/aqYWcSgbPmRObiduWWvNLNnAP5sH3MiY
-         5rNH3vM7hiFtHx2NbBZvAoIM1g3bumXSmfX6j2Vm2pdkXTn1x4cz4DfNYQfrjtXw5ipR
-         pIHB1ktl5UjqUr9HNwDZ1owuJvvEWFQ/bkKxgTtd0S/fUO36bOi+JBzcDwA4jEVY4CTU
-         BMCpwU9SZKux6OS/k2+d4KVPqJBJueplLRibT6g5o3ScHF2+nCfFt+pcSodzNUpW8hfp
-         93wO4vBHaiYq0OW1xlLGb/3OPTBcTNBe9o+f3Y20V0wvsgufbDyyHVE1/vV16F5hXtU6
-         nACA==
-X-Forwarded-Encrypted: i=1; AL+hErHgn5DWmZUSpRrz/mTSNczdmLEORPtOXqnahFAeUhi1H76pFUwpzWSnIneiI0VeuoGvBHzTHwKtB65S+vk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8L9j+agOtmF+NoPrZbTzsZuFbv+PWszx7haqgtTuzhKNt/xooA
-	LopcNq5dF9eiarbKaDzaBKnUWN0tFI1x7TVWdsTTuXWj5HM06qlyw3eBhsV1jYx6jg0=
-X-Gm-Gg: AZFdTZfnNS/LPVpibALhRp9YlTht5xEy4CHe/ASR4whJKMg4Tsml87Br+kpGy0uJ3B7
-	npwFf3YqSEzw1q+D01dZ1mLVbKHpxmDXJIUEMRk6xLJafFGR40gjmfzE81wBU79xDW1bQYjiNnp
-	dWoyWubuc7NAyHv2ESI3bCOmA0II0o4w86Jj3TFuoGVR1EsKh+I/BmmtCtzi6sP7/QdQRzuggYU
-	aJukHC/UwTbKC09H3Tm8aNiCSziECJQiLTOc0vNG8cmLvMDDjkyIYHkNTWWdxhoNKjLV9jvVq3Q
-	wa6qeSfrwE9oDyFREANgqILMEbdgMuGjka24x7sCKoccCjUuASh58yVgBHh4GTUiQxaB5mMflox
-	B4RGkghglZVnb4FId+S7Je48BnYb1eY+bfHkZwiu7D5bUDzKHHtUKjEvtisy24RQnBfbWfdQs1S
-	phuq7/G/NMWVLsbvtkZEthgeL1vaTfmuW5T7dM8z3MU5SKCzP5s+u00lsh51qXFIEAKMa3i7I3t
-	QO1VSexmTlcr33eRwwo14m6YeMZlr+zlgZzmT8cnwnicRwV5NroZPsFs+8nstrBMiIDBQi11S7c
-	jTP/OiUcM1UNsNBf4iY6eU7NmJRHM6yFgs9/TMr1mQ88uIlPlWN7wo9Fn3izPF8hGSDH4Be/ixQ
-	Nr1UTibA=
-X-Received: by 2002:ac8:5a4d:0:b0:535:1cee:dc42 with SMTP id d75a77b69052e-55d769c8d4dmr653988191cf.7.1796136704787;
-        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e040a5cd4sm17869141cf.10.2026.12.01.06.51.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:51:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=QO+050HY;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=QO+050HY
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=GKh3nD2Kh2n5I3+4b//bpa47aW1EO4AuHvpKnjh7qECe/65/Frp9nsuKNNsFnAqJmq/iJteXpaCshnceRQvlzB7KruQMA0cM41xcLoUTizuykUJjcWaU5+85d5toOnZD3EbnzCZ1NdolXx6UhAod5eVBR8k6dJY4A8n3P8ryUhp8hsPZmn4Ebu2tpFMr62qb3DwjEJieHw9e0kcvyZm947QswW/aTw2FSXdqrmew0ZqT7Vovo9YQB1E+8csfMRI9c+d3DtxSnUBhZChYEoC4UHuRP4XkoKkxCu0B4//bAGvv25a5ONSlYouseMg0WLh4WCerpr80d6robOWElRZW7w==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gBiFyHxDBg1iqzrfc4AJO28N/1Pb4KMja/F4Bgx5KFE=;
+ b=Hch2bf3tzS9fCDGEc4Jlf6cthheIAfRMw+6aHpTo2v02tXHzaJBrOEct1dGo2j18nln2jg508Xx4mujpBXoJk9aWHy7X8gGofabRhsa2x58aYty7LqVYHFwWzq0b0QuP56Iy3KYT/4rn4HaKDPE/MEEnXXU6oHtc0E/W2t/8vqsDyOO4LOmADPGqmfDxUigT/pxPYyBB56VTHRWSk2riV7jfq/9fbifHUiQtOGImmgnexi3BcSe45+BYLT9hFnJddhxBCk7kGcce3kJ/la+y3zgguKAlsIrqM2Li+q2SRFbAliqz8tguhAP+QbUYYNzCFQn8/Jq5UnxNxzIsbfXKSg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=gmail.com smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gBiFyHxDBg1iqzrfc4AJO28N/1Pb4KMja/F4Bgx5KFE=;
+ b=QO+050HYQErVQLLpiL8q2L3o1nD3Gte0cW9sS9bVdGIUyXy8Qju1KWJi31t+eE0+OhEkSQFtpp2gGNv2R2+AYSQqciryGtG339zBsw3FOmCgxZT/raqoDH3XkyDp3kIfsBwwTNrjZ2tjOox5XpU7uTukZ1UX9Hr95SkyaMMZuMw=
+Received: from LO4P123CA0016.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:150::21)
+ by DB9PR08MB11924.eurprd08.prod.outlook.com (2603:10a6:10:601::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 14:51:54 +0000
+Received: from ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
+ (2603:10a6:600:150:cafe::8f) by LO4P123CA0016.outlook.office365.com
+ (2603:10a6:600:150::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 14:51:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ ZR1PEPF0000E6B1.mail.protection.outlook.com (10.167.241.88) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Tue, 1 Dec 2026 14:51:53 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FgwPv1Wt4+fRGT1o1xf9cP9D2lZYAvvHcPjkjHcYtT0LAHMqvVUZ/0rCXoJuI/tuCXUPoP/DVH4OFt1uluTg32wUMESORlISbVpuudm7HTvkj6t0Ogrf2hwR7UZQgSCM2Hm3M1BMIB4FHdFnQpxcwJknOVfNqrVl24mtVoZo5OCucj2Zaw/475okWv2noC4ZoaCY6XM0JowKixwM1TEOnYX8nn+pGXvLzq0C0zI+vNSUC/UDF3SnXA5KrnRcqs78mFcjdsj5Cegx/swof/jlTwgmpoGoSxsjNrZCZKbIpgoEZ4RxlMIAyNvJfRlCaGA6lx1gQ6Zad+O3UnCBJmEE0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gBiFyHxDBg1iqzrfc4AJO28N/1Pb4KMja/F4Bgx5KFE=;
+ b=DU8A0xhzGrcvrxEQGRmO0oFNhmsPrzYEoSDI2wkwjeFjcLuebsHVv9MLQ7IEJtvbvSY/kwB7SqcvzRdFbOBU6fWZHLVFq/drXfd2BcYHSC8+v7rp6H6dPU2eRTw8AdQJkBAf76KQnR3oIHfWn5c0iUAkP+AxLFxiaBorDGFSM8tKhA241FGAznXF8C+ZJ8hKdMeN9GwWWlyYMOWfp5Khsz8OqMC6sU9E1SbIK/rdJQbDjyaZI4Rh+W7QA8P79ALRp3lSs6tZXJcev/762hLDi6eLAKTOWHJ29aobS6il/so4IrkeVpd0kJsQaLQ9WTtY+rUNtyoLZAJyrQB+w1LPAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gBiFyHxDBg1iqzrfc4AJO28N/1Pb4KMja/F4Bgx5KFE=;
+ b=QO+050HYQErVQLLpiL8q2L3o1nD3Gte0cW9sS9bVdGIUyXy8Qju1KWJi31t+eE0+OhEkSQFtpp2gGNv2R2+AYSQqciryGtG339zBsw3FOmCgxZT/raqoDH3XkyDp3kIfsBwwTNrjZ2tjOox5XpU7uTukZ1UX9Hr95SkyaMMZuMw=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from GV1PR08MB10370.eurprd08.prod.outlook.com (2603:10a6:150:a7::7)
+ by AS8PR08MB9412.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
+ 14:51:19 +0000
+Received: from GV1PR08MB10370.eurprd08.prod.outlook.com
+ ([fe80::722:98ea:caeb:b988]) by GV1PR08MB10370.eurprd08.prod.outlook.com
+ ([fe80::722:98ea:caeb:b988%6]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 14:51:18 +0000
+Message-ID: <8c2bc84a-0201-4d91-99b9-cbb081c40c6b@arm.com>
+Date: Tue, 1 Dec 2026 15:51:17 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+To: rajanyadav0307@gmail.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ Paul Kocialkowski <paulk@sys-base.io>
+References: <20261120-k5c-dt-v1-v1-0-d9681df67bc0@gmail.com>
+ <20261120-k5c-dt-v1-v1-4-d9681df67bc0@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261120-k5c-dt-v1-v1-4-d9681df67bc0@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BE1P281CA0304.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:b10:85::11) To GV1PR08MB10370.eurprd08.prod.outlook.com
+ (2603:10a6:150:a7::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,86 +149,369 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>, 
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
- Linus Torvalds <torvalds@linux-foundation.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Yury Norov <yury.norov@gmail.com>
-In-Reply-To: <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
- <awuVms9ASXmn3Get@yury>
- <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-Date: Tue, 01 Dec 2026 09:51:34 -0500
-Message-Id: <179613669459.412063.2372288091171323325.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-MS-TrafficTypeDiagnostic:
+	GV1PR08MB10370:EE_|AS8PR08MB9412:EE_|ZR1PEPF0000E6B1:EE_|DB9PR08MB11924:EE_
+client-request-id: b167c93e-05c1-425f-b4d5-987e789a4b7f
+request-id: 4735e3e0-c4e4-491a-8a5c-08df4fba8e8f
+X-MS-Office365-Filtering-Correlation-Id: 780c5b0c-c268-4c40-0a65-08df4fbaa354
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|10070799003|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ 7filnbgeOXSnqdKevts6xUSA9DvVJXYqt8tosmUF4ZceSS00Se/M/6xH/LpEY/35bL9Zy4qtT8dbCAxFmHVGVJJmjGgZtJ86bKBxscxlwI1hs4o9vwqEjs567PfwjxBfEX2yYPNz0dYxfDYrYDrguozi94GL3xhhtwJQFDvcBzvKfHSpaXPBblO01nuVJcAq56jR6Fx2iO60/8qJYsX8/gwQ6Qlnxqq/q88Rmu4nfqNzrSyBbqAux2oCHgRjL4o2doNQqIFpXloM5KTpBYzm9JEEUN2mfy5WlMWuc32vFahl7sGZnzDrbpfh2TGxbn7DwD37H42lq8CFNKvyYUqJ3uq+q9ht/7f0YVXlWIopHyvfaSQLgoQa8rXTQSc7KNtrxKxzc28EhiVneWumHR9ERaPYKNqk2xC6+dJ4yVXYpw2puq9/6ZOq8t6huX4ig8vwj9wIP2ZVcME5RoCnUNjIluBxAbQyglod5cy9nau0y0qZPQEKuKKDzKCc7YganstqsaZttY89jIjtgjPCR2kkQSemNFbnLqvhDhEJwwI7eZdYOJlKVepWsSxnHFep+tyV5F1g2rZSLFjOAOnVKLc+UQ98jYJ7d376QyyB0WPvxjg1HE+ZCHpEqbsthRWngQEh
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-Exchange-RoutingPolicyChecked:
+ Jsv2wDp47dsuK4CPl6vlqdUIdnn4Y6KcX5QRJ4bQGp9f8W8tvpGuzqE1tlL0PFUFawzp51KpgyeVvSPStKeZyCslhB5Qdag1RN16+DQ7AfnCHBaRIgkano3DaDuLyk/Df0KKl+5cNnj5e3yGRt0EMEHil+TzUggsP9e70Jtx/BliuMIKtTNWvSUz+Ox3sR9VkW9K3W/hszez5e59gbQU3HO6DOmFAc6hlJWqLg/wOToB6DBL8AfZzfCu4mrhxSxoZZTY/NA8PnqZxENZT289HNoQO8PCOc2N5Mgfl4Qk8KwJdyh3A0CZ99Oj1H3NH/fMDrz6DwKaxtj+r1W5dHleBg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB9412
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	4735e3e0-c4e4-491a-8a5c-08df4fba8e8f
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|14060799003|23010399003|7416014|35042699022|376014|82310400026|56012099006|10067099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	tw8f0ydg7yhk9a9MjsscwRjHx+Hfjyrz6miZPSRj8dTkJI/N8RF5Q46ZnHXp8fmdaMulf2h6cEJGewiHPr1GDy9MUAphX1Isf+106RJATtmAQ475ewNw9nJkcqGuToQ2RKhjb6SyEFRP2nP+SuKkQ1u99e+KpRI4eZZ6zT1Pl4Qcl8WZxObxtvlxhFiB4wo20v11OWb7O9Y7O2zOtqZfKwkgAaXYn59JZezGVYYItBJHgclXAaMX5vvZJTFkPzr/sPjX6qkLl7090ukliZjHJGatUBW46HTE224HJvBMqyl1Z6wuIYZLpZewaOy0LGDO/cx7RKesQ+YoZou70CnfJGCUzE060bngneH5TJ98iE4xeJhKxhW6Sz4DONwpHACKhsj6WQg8aSunAtDOld+iiZW6+wnFDdmHsET/hGJ8Tq3Itoffz+3u0WhMWKUgyWM/Er7+YfHTC/dmMRm7nXIMaIYF2vpYRpsQMhCtZmVHxyUfyZ6kcL/k8ZKPPhlGJQdPx3+ASu30pa6Rc1Qix+xgU83ldOpVy40itHxTL8Fgd3+HXmxqYra9wUlnKMgHSD9CSNegdK8esJTKLrJyq301WS9fUay4QIzRA79VfxWVZGfMFIK0Cqr/pOX1ybgP5FKjU6310M2qsCTX4vV31dMDjSRBraAxVsCgX3i75J8FnSY=
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(14060799003)(23010399003)(7416014)(35042699022)(376014)(82310400026)(56012099006)(10067099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	tq8gVhi+f7mbVcy1WfxAnpjw2kPPNdjK1JGpsFJU3PEUlQWd10sQvxXUum2P4etjr+gExK1+rz/4MD7Sek4+CFyhplrmGaQx+hgJt+cp9FioLGEIFZDpTHDMY85Y3/P/MgUQk3S9PdP/6Jzn6Y5nfYaqSZ1BUrUlpsVteG4oCiDKxQtLxnaB60hGp5Qe7htNkyssd8yC5uRPL00OzDxmjBNfDADuYjmhDa9GCHWNa96TasFBuvCezzzbiVmZ2BgdstiPkuvOi0lpE10P+i4CVExiohmWncUvcBJVrIzjcYGV0cZ8VRwvabEsTU25N5KEmjKOJ/FQwfnKwe1KoTRRx1ncNLLLzVhdo0U4jFnVDFEXBoncn+51hxXTC5ryzkmyZgFwf/61Nhltl+rif6hegWaLX3gFlGUwqGNHfr8J9yRhpEyYlQMFefXM2Wz+tczH
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:51:53.0926
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 780c5b0c-c268-4c40-0a65-08df4fbaa354
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E6B1.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR08MB11924
 
-On 2026-11-28 20:20 -0800, Andrew Morton wrote:
-> On Sat, 28 Nov 2026 22:01:46 -0500 Yury Norov <ynorov@nvidia.com> wrote:
+Hi Rajan,
+
+many thanks for taking the time to put this together and sending it out!
+
+On 11/20/26 08:22, Rajan Yadav via B4 Relay wrote:
+> From: Rajan Yadav <rajanyadav0307@gmail.com>
 > 
-> > I would suggest another experiment. Let's on the system boot print a
-> > message like:
-> > 
-> >     The kernel is configured to support for up to 1024 NUMA nodes, while
-> >     the actual number of nodes on this system is 2. This leaves 99.8% of
-> >     the allocated resources unused. Please consider reconfiguring.
-> > 
-> > We can show it, say, at 90% rate or higher, and wait until this will start
-> > showing up in the people's boot logs. :)
+> The KickPi K5C is a single board computer with an Allwinner A133 SoC.
+> Mainline Linux has no support for it yet; its factory firmware runs a
+> vendor Linux 4.9 kernel. Add a device tree for PCB version V1.3, which
+> has:
+> - 2 GB DDR3 DRAM, 8-bit eMMC (HS200) and a micro SD card slot
+> - an X-Powers AXP707 PMIC, which drives VDD-CPU from DCDC2 and DCDC3
+>    in dual phase mode
+> - a HYM8563 RTC on I2C3 (PH12/PH13)
+> - power input through a 12 V DC jack or the USB-C port (5 V)
+> - two USB-A ports behind an on-board USB hub on USB1, whose power
+>    switch is enabled by PL8
+> - a blue status LED on PL10
+> - the debug UART on PB9/PB10
 > 
-> I love it - you're a troll after my own heart.
+> The regulator assignment and the pins come from the board schematic
+> (V1.3) and were checked against the vendor's device tree and on the
+> board. The pin bank supplies are the same as on the Baijie HelperBoard
+> A133. All tests were done with the board powered through the USB-C
+> port.
 > 
-> I guess we could try it as a standalone thing with lots of convincing
-> justifications.  Are you able to estimate the cost of these wasted
-> resources?
+> Mainline has no binding for the AXP707. Its chip ID register reads 0x51,
+> which U-Boot's AXP803 code accepts, it works with the AXP803 driver, and
+> the vendor device tree also describes it as an AXP803, so the PMIC node
+> uses the AXP803 compatible.
 > 
-> otoh, I'm sure our downstream have considered all this and have good
-> reasons for these configurations so we should find out what those
-> reasons are before adding shouty things to dmesg,
->
+> Not described yet:
+> - Ethernet: the board has a Maxio MAE0621A PHY, which needs a driver
+>    that is not in mainline yet
+> - the Wi-Fi/BT module (VS6621S40, Seekwave SWT6621S) on MMC1: there is
+>    no mainline driver for it, and in my tests its SDIO card did not come
+>    up after a cold boot, so the slot is left out until that is understood
+> - USB data on the USB-C port (USB0): the vendor's firmware uses it as
+>    a peripheral port, but I could not test that yet
+> - the RTC alarm interrupt on PB8: first tests pass, and it will follow
+>    in a separate patch after more testing
+> - display, camera, audio, the IR receiver, the fan header and the
+>    battery connector
+> 
+> The CPU uses the A100 OPP table, like the other A133 boards today.
+> 
+> Claude Code (Anthropic) drafted this device tree and its message from
+> the schematic, KickPi's documentation, the vendor device tree (as a
+> reference for values only) and my board measurements; I reviewed it
+> and tested it on a KickPi K5C.
+> 
+> Suggested-by: Andre Przywara <andre.przywara@arm.com>
+> Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
+> Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+> ---
+>   arch/arm64/boot/dts/allwinner/Makefile             |   1 +
+>   .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 228 +++++++++++++++++++++
+>   2 files changed, 229 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+> index da39f02252d..0176de509fb 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+> new file mode 100644
+> index 00000000000..ce977e9edbd
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+> @@ -0,0 +1,228 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun50i-a100.dtsi"
+> +#include "sun50i-a100-cpu-opp.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/leds/common.h>
+> +
+> +/{
+> +	model = "KickPi K5C";
+> +	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
+> +
+> +	aliases {
+> +		serial0 = &uart0;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path = "serial0:115200n8";
+> +	};
+> +
+> +	leds {
+> +		compatible = "gpio-leds";
+> +
+> +		led {
+> +			function = LED_FUNCTION_STATUS;
+> +			color = <LED_COLOR_ID_BLUE>;
+> +			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
+> +		};
+> +	};
+> +
+> +	reg_usb1_vbus: regulator-usb1-vbus {
+> +		/* USB-A port power switch, also powers the on-board USB hub */
+> +		compatible = "regulator-fixed";
+> +		enable-active-high;
+> +		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-name = "usb1-vbus";
+> +		vin-supply = <&reg_vcc5v>;
+> +	};
+> +
+> +	reg_vcc5v: regulator-vcc5v {
+> +		/* 5V rail, powered from the USB-C port or the 12V DC jack */
+> +		compatible = "regulator-fixed";
+> +		regulator-always-on;
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-name = "vcc-5v";
+> +	};
+> +};
+> +
+> +&cpu0 {
+> +	cpu-supply = <&reg_dcdc2>;
+> +};
+> +
+> +&ehci1 {
+> +	status = "okay";
+> +};
+> +
+> +&i2c3 {
+> +	pinctrl-0 = <&i2c3_ph_pins>;
+> +	pinctrl-names = "default";
+> +
 
-the cpu bitmask has implications for whether the masks live on or
-off the stack, so minimizing it is nice but it seems most everyone
-bit that bullet a long time ago.
+No empty line here, please.
 
-We (Meta) recently ran into this because we *hadn't* converted to
-using 8192 until more recently.  I think everyone just shipped 8192
-to avoid "I bought a random box with +1 cpu and linux exploded".
+> +	status = "okay";
+> +
+> +	rtc@51 {
+> +		compatible = "haoyu,hym8563";
+> +		reg = <0x51>;
+> +		#clock-cells = <0>;
+> +	};
+> +};
+> +
+> +&mmc0 {
+> +	bus-width = <4>;
+> +	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
+> +	disable-wp;
+> +	vmmc-supply = <&reg_dcdc1>;
+> +
 
-The nodemask is a bit less of an issue because it's already limited
-to 1024, but you'll find the use of SCRATCH increasing as more node
-work gets done - which is probably an indication of a bad pattern.
+same here, drop the empty line
 
-That said, I found two issues that sashiko didn't and it wasn't
-all that hard to see them.  I suspect there are other silent changes
-that this makes which aren't obvious.
+> +	status = "okay";
+> +};
+> +
+> +&mmc2 {
+> +	bus-width = <8>;
+> +	cap-mmc-hw-reset;
+> +	mmc-ddr-1_8v;
+> +	mmc-hs200-1_8v;
+> +	non-removable;
+> +	vmmc-supply = <&reg_dcdc1>;
+> +	vqmmc-supply = <&reg_eldo1>;
+> +
 
--- 
-~Gregory
+... and here
+
+> +	status = "okay";
+> +};
+> +
+> +&ohci1 {
+> +	status = "okay";
+> +};
+> +
+> +&pio {
+> +	vcc-pb-supply = <&reg_dcdc1>;
+> +	vcc-pc-supply = <&reg_eldo1>;
+> +	vcc-pd-supply = <&reg_dcdc1>;
+> +	vcc-pe-supply = <&reg_dldo2>;
+> +	vcc-pf-supply = <&reg_dcdc1>;
+> +	vcc-pg-supply = <&reg_dldo1>;
+> +	vcc-ph-supply = <&reg_dcdc1>;
+> +};
+> +
+> +&r_i2c0 {
+> +	status = "okay";
+> +
+> +	axp803: pmic@34 {
+> +		compatible = "x-powers,axp803";
+> +		reg = <0x34>;
+> +		interrupt-parent = <&r_intc>;
+> +		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+> +	};
+> +};
+> +
+> +#include "axp803.dtsi"
+> +
+> +&reg_aldo1 {
+> +	/* AVCC, PLL and DRAM 1.8V */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pll-avcc";
+> +};
+> +
+> +/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
+> +
+> +&reg_aldo3 {
+> +	/*
+> +	 * Supply of the PL pin bank. It is not given to r_pio as
+> +	 * vcc-pl-supply: the PMIC is reached through PL0/PL1, so r_pio and
+> +	 * the PMIC would each wait for the other and the boot stops.
+> +	 */
+
+Drop the long comment, if you want, you can use a comment in the r_pio 
+to show the supply line that should be there.
+
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <3300000>;
+> +	regulator-max-microvolt = <3300000>;
+> +	regulator-name = "vcc-pl";
+> +};
+> +
+> +&reg_dcdc1 {
+> +	/* SoC I/O, USB analog, eMMC and SD card */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <3300000>;
+> +	regulator-max-microvolt = <3300000>;
+> +	regulator-name = "vcc-3v3";
+> +};
+> +
+> +&reg_dcdc2 {
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <810000>;
+> +	regulator-max-microvolt = <1200000>;
+> +	regulator-name = "vdd-cpux";
+> +};
+> +
+> +/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
+> +
+> +&reg_dcdc4 {
+> +	/* VDD-SYS, also used as VDD-USB */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <950000>;
+> +	regulator-max-microvolt = <950000>;
+> +	regulator-name = "vdd-sys";
+> +};
+> +
+> +&reg_dcdc5 {
+> +	/* DDR3 */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <1500000>;
+> +	regulator-max-microvolt = <1500000>;
+> +	regulator-name = "vcc-dram";
+> +};
+> +
+> +/* DCDC6 is not connected */
+> +&reg_dcdc6 {
+> +	status = "disabled";
+> +};
+> +
+> +&reg_dldo1 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pg";
+> +};
+> +
+> +&reg_dldo2 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pe";
+> +};
+> +
+> +&reg_eldo1 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pc";
+> +};
+> +
+> +&reg_fldo1 {
+> +	/* VDD-CPUS */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <900000>;
+> +	regulator-max-microvolt = <900000>;
+> +	regulator-name = "vdd-cpus";
+> +};
+> +
+> +&uart0 {
+> +	pinctrl-0 = <&uart0_pb_pins>;
+> +	pinctrl-names = "default";
+> +
+> +	status = "okay";
+> +};
+> +
+> +&usb_power_supply {
+> +	status = "okay";
+> +};
+> +
+> +&usbphy {
+> +	usb1_vbus-supply = <&reg_usb1_vbus>;
+> +
+> +	status = "okay";
+> +};
+> 
 
