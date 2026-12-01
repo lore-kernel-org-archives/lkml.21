@@ -1,183 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141157;
-	b=2+k6kD8zGyQUxzd+vbzih/GPXiL6KkVV+QeFd8R/W6Q62pLlZSBg/YXgtdDvcm8vRruZ
-	 0JWi4GkX83gHcA5pUEgpMEnfUqj9OKsmZzO2PgvI6VUtAO6F36PikLc2l7YXgP8SLe/4I
-	 FOVBYWv75ZhENHp6DpAEnePYYEcdgfR8N+eGiJAJKAQ3mylWN2WWm2VDBvVm1Mt4yrzcv
-	 agWWgFj8lnvBIBZ1ovWgn4/YyoyANmkSKXvmK2XTuRYs+YbZJBdfDmccEfnywLTaHMBw3
-	 shwTqQCPNArcUtcqE0tYOpWlLkQKOozGv2FjMX3Dof9tUakCiZwfyHZqeDIPtn2KsMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141157;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZnpsdxQMRQVkZGtEXFaFPwePdXzZK2Q5xdIMXgXj8pg=;
-	b=hBDV/5r3c7k3uauJ5Jo1tLxjX8k3Bk/CUBEPp76048gFdS8SOeYLVJ7cpog5scUy+KVq
-	 U80CHFr/YvWOSGcBzK5AXY1jtSTWKb+9MtrnCpZELzr3zX6VXgoxKXcJ+a4JTTEvXtqdU
-	 +JJy7XTwNC6Tcw3BLuTvqkBl8qqis18AYb1kQvSY3xjqEh7swKZncxBxnUX24Q7JcYxJp
-	 B7r49mojf1Mc6pi35OYFnr40ZSKuOzWp8CgW/6Jr898SPxKIDGDi8+ZVc2IQP8v6BoTX8
-	 VTI4PE2Aojxb6N4/KFgiqH7JX2WCdj67UYPLJf2T1LdEAWw2iN7PnMudMakOzevaYgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g4jNGNq3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.45
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012045.outbound.protection.outlook.com [52.101.53.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141164;
+	b=f2seDtPMhP3X5fOq1Bw/Q8uH4PnFTaP/jOM96kuoAzDEdDG7jVj9bjY6EPU+o75Imwn5
+	 somorahIpsKe2ect/UlCU9mIV5Se7Mt4Hk8EgLcagKNMPy2a1b8dDsB7MeYs49oSU9yrG
+	 K38cGU8hUaNp8IUItdKRAqjpPJlPxtEXpBBJrYg+jCfBgS9eKeLZIBdtjWC3tAIkXECPf
+	 ubjuQ3KyVUiJ/8JY6GEEZXgGmZ4RXJnugLTaMbX21W3di6pnDCI++jxgzhryISbSJRtFa
+	 GVu/lHFh5i0uoITklZjbpnFbo24LMJIfSpvxliszsT2Op3shwrXRZFtnzdTx6A8nGeQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141164;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vBoVBvZ9cdNHzoAsxjIynw8nLbbE1uw/MX8mUMebHgA=;
+	b=skDrI/1YR1xYRjsIJ7UHNxwBkzMC5j6cutauQKUILrlRLFW9fOvUYYJZyOhxN/nU+/fo
+	 kk2NaICYn6TVGbcVrzM9XdSE3TWZ6yomYAS2OQt2t1RnT4pmnnB5gJf0m/uEnPAkXf3Zs
+	 nAOGUddDX+eF24aSRN72ogM8PoijzhHTHDLVk2bn8UgbtYPYRR6B0J36sFoLrSk37STnh
+	 41J9OYmJZX2vvXksDf3mmrI9+UjPE4Qi8Y972wguh1QEt5RkUJKiL5vetq+qtOjUMsK+6
+	 9iJPLaMXeCQlOAbsNFeIxTCj59dx/BdfCrwog/Z0oQwqBuzawZdd3PVh4K+U7kNyYGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGZfCbQi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5E5606A31A;
-	Tue,  1 Dec 2026 16:05:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11974606A32A;
+	Tue,  1 Dec 2026 16:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g4jNGNq3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vGS9t2TKF+nCZKkB2OBeOYr8BtnBRNsS0Li5ppvGd2HtTsUk10wK3368a/dOfVuPTe1UoCibHlgJT88LWf3axx6t2e9Vg/A7RWgKW1kjjydfw9PyutH+F0OPZjqgcG28fxuwXNAaoKqvahAvBIeXYJeVFY0niA2qbh4Y8qMPv1wx486wPF82HtNtfzwE8VS7v2iJOJrz/nO2/p68Ppq1kZ9wWOLwxnK+hMLy3rM0ZeKJT17Amp9r4bbKFOJmh0i2LsSOSCriQvuTZuIXJJADnQ+vUot3wr465qZblfX35vt5B5aFsnwDZqPPjCM/dM8ovyQ/1OvKcpizBHUYmchP0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZnpsdxQMRQVkZGtEXFaFPwePdXzZK2Q5xdIMXgXj8pg=;
- b=gwotANRARYz/0DRyG9Kc3mG/Ir+ytJGuaxMbCg7FIlE4zR3MQDK9Ina8CUvZ/wr8vBJv1YK+vYOKesprSaDYM6h3dp3hqOKyWg9ZoiwjTr0xoOFzJHSUp1KN2uaY2gG9OFTFx2gJ45vYrY7yG5nSLMMvKvtsFfKQOfYAx7rW5aQLwTDdS9/lh8g5HpzIiS7YqDTTzi2w/bvQo0CDqWN+y1jBQhjvXHRNyuJKqCcZXepcUThdy0kagaIT3xIyutudxN7YNNEuoB021w0IMQQlpd97d1M4LK6zigW2gZUC9M9/CBdY5xXNhtN1wINKhAtH/7Ksh7I8JMYdYEX1hFVbAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZnpsdxQMRQVkZGtEXFaFPwePdXzZK2Q5xdIMXgXj8pg=;
- b=g4jNGNq3wPPdIe1KVa/PlNZAeqms88rpYgcXJWmKk5eP39zWmB+0WeJ5xP5RQ3b2MxS3pP7JKSJefx4UCnc5Os1bMFLe5ybs2cITHCsjk94r3/fn2/N2qhNnFQMvv8XBVBE27HHR09tgyQWGeUf/ZN+zSSb5gbrpRaeoB1RJnVY=
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com (2603:10b6:408:100::17)
- by SA1PR12MB9003.namprd12.prod.outlook.com (2603:10b6:806:389::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 16:05:32 +0000
-Received: from BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed]) by BN9PR12MB5259.namprd12.prod.outlook.com
- ([fe80::122c:cca7:c2b3:90ed%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 16:05:27 +0000
-From: "Garg, Shivank" <shivankg@amd.com>
-To: "dave.hansen@intel.com" <dave.hansen@intel.com>, "ravis.opensrc@gmail.com"
-	<ravis.opensrc@gmail.com>, "daniel1.byrne@intel.com"
-	<daniel1.byrne@intel.com>
-CC: "xuezhengchu@huawei.com" <xuezhengchu@huawei.com>,
-	"ying.huang@linux.alibaba.com" <ying.huang@linux.alibaba.com>,
-	"sj@kernel.org" <sj@kernel.org>, "pravintamkhane@google.com"
-	<pravintamkhane@google.com>, "shakeel.butt@linux.dev"
-	<shakeel.butt@linux.dev>, "riel@surriel.com" <riel@surriel.com>,
-	"joshua.hahnjy@gmail.com" <joshua.hahnjy@gmail.com>, "david@kernel.org"
-	<david@kernel.org>, "mhocko@suse.com" <mhocko@suse.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>, "rientjes@google.com"
-	<rientjes@google.com>, "hannes@cmpxchg.org" <hannes@cmpxchg.org>,
-	"kinseyho@google.com" <kinseyho@google.com>, "kmanaouil.dev@gmail.com"
-	<kmanaouil.dev@gmail.com>, "tj@kernel.org" <tj@kernel.org>,
-	"weixugc@google.com" <weixugc@google.com>, "liam@infradead.org"
-	<liam@infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "gourry@gourry.net" <gourry@gourry.net>,
-	"vinicius.gomes@intel.com" <vinicius.gomes@intel.com>, "Rao, Bharata Bhasker"
-	<bharata@amd.com>, "byungchul@sk.com" <byungchul@sk.com>, "djbw@kernel.org"
-	<djbw@kernel.org>, "dave.jiang@intel.com" <dave.jiang@intel.com>,
-	"rppt@kernel.org" <rppt@kernel.org>, "willy@infradead.org"
-	<willy@infradead.org>, "surenb@google.com" <surenb@google.com>,
-	"fvdl@google.com" <fvdl@google.com>, "matthew.brost@intel.com"
-	<matthew.brost@intel.com>, "Lynch, Nathan" <Nathan.Lynch@amd.com>,
-	"jhubbard@nvidia.com" <jhubbard@nvidia.com>, "peterx@redhat.com"
-	<peterx@redhat.com>, "yiannis@zptcorp.com" <yiannis@zptcorp.com>,
-	"michael.day@amd.com" <michael.day@amd.com>, "rakie.kim@sk.com"
-	<rakie.kim@sk.com>, "Frank.Li@kernel.org" <Frank.Li@kernel.org>,
-	"dave@stgolabs.net" <dave@stgolabs.net>, "apopple@nvidia.com"
-	<apopple@nvidia.com>, "ziy@nvidia.com" <ziy@nvidia.com>, "vbabka@kernel.org"
-	<vbabka@kernel.org>, "tejavojjala@google.com" <tejavojjala@google.com>,
-	"ljs@kernel.org" <ljs@kernel.org>, "Frank.li@nxp.com" <Frank.li@nxp.com>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, "akpm@linux-foundation.org"
-	<akpm@linux-foundation.org>, "vkoul@kernel.org" <vkoul@kernel.org>,
-	"nifan.cxl@gmail.com" <nifan.cxl@gmail.com>, "jic23@kernel.org"
-	<jic23@kernel.org>, "dmaengine@vger.kernel.org" <dmaengine@vger.kernel.org>
-Subject: Re: [RFC PATCH 00/10] mm/migrate: dcbm for Intel DSA, on top of the
- batch copy offload RFC v6
-Thread-Topic: [RFC PATCH 00/10] mm/migrate: dcbm for Intel DSA, on top of the
- batch copy offload RFC v6
-Thread-Index: AQHdgZ7/nL1MoyOYSU2aWpxlB860k7dITMMAgAALi4A=
-Date: Tue, 1 Dec 2026 16:05:27 +0000
-Message-ID: <7b080ebf3d371254721fd7b4eb027554521ec2d2.camel@amd.com>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
-	 <886b3ef3-d5ec-4b09-9a98-c1522728add7@intel.com>
-In-Reply-To: <886b3ef3-d5ec-4b09-9a98-c1522728add7@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN9PR12MB5259:EE_|SA1PR12MB9003:EE_
-x-ms-office365-filtering-correlation-id: 5739c0e2-5a6b-4793-f0cc-08df4fc4eaa5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|261028144727099003|56012099006|261021130227099003|261021123027099003|261026130827099003|261026121527099003|261026140227099003|261021135927099003|261102123227099003|10067099003|261021121427099003|261022115727099003|261022075727099003|261022113327099003|261022105027099003|38070700021;
-x-microsoft-antispam-message-info:
- jTHstgq195cBVLv+xadYJ+uWYV5zVxlrT47ijvToxJFs5wTS9e6n1zjtNPfKC7kMofzpSd5j091ib2NtN1pmVGNp9Ax583mZQp3g78TAYxlDiPb82pAnHgIt/YRyi/tsgba13alkKnWEpFvuaOh52PSnkEuYnyGDw3mYLSDCWyv1tfrli+YvKvLtu7HC8FkBpmQzrCs3eQp+Jq0Y3ovms6zDMb2rRJLKMI8ASZGR31tUoFkwHT4O2gwBtH2yxY9k27CU5uJJUWUCL1pDP207Jr5g1YHy9Hp0HE/09YXbs07v1+wFhtujm09HZkPVCzGJrCmIsTcGpkUDFzuLwtCHwjsadlLn0gKD8TnVBjLiH9VHOpCSZFXWNM+/DuazYL6Xkz9tzEQsAR+4Kd+0fgJW9JcV+uKxhgdERKEIwNlkXUIjsK+t/t8z2zegvXb6MhiQFwR3M7/my+0WkGQxplpGSeSplr0Ccfrp0Co2YMaK14EB0COglvVZ7UlqKln5+EaxgIpPJuFmnG7YcwgtvtauSGFgshZB8lTVvdlXKx8s9tDATY2XMdwTHUlEUGVWCkigEM7YSRnnpn8ewLGGIsI19MRz4eo5PUYc4k6xHntmROGVy5QXItQDugqw+2TnwWvkQoE9I+ubDODkDF4KwiNlZxFjoMHIN9IaQtgHiX+k5I8=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR12MB5259.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(56012099006)(261021130227099003)(261021123027099003)(261026130827099003)(261026121527099003)(261026140227099003)(261021135927099003)(261102123227099003)(10067099003)(261021121427099003)(261022115727099003)(261022075727099003)(261022113327099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?aStsYjN6YndLWFlGY2tTQWZsOW9mWnJ0NU1PNDN5T0kzVGtkVGtxNHE3ekI4?=
- =?utf-8?B?RkRmWmNmZ3JKR3Zrc2Jua0pVK25uQkptRHkvVmJPdHZUUUhjc0grajVibjd4?=
- =?utf-8?B?enphMFJaUVJQQlk5bkFTMFVyQ2RuMzJwSFNQbHpSeTU5cjRuYnFRZVNXbmpq?=
- =?utf-8?B?S0d4NnJhMW56Ly9RMlVuSnQxdXJsR0FLbjhYWnZydVlVUldrWkNIRjVZOTZX?=
- =?utf-8?B?VDVNOFZtQVZkdUdET3ZySUpKN1ZudjFGSThBUUVMYTRhQTZiMUNBcnFRcXg0?=
- =?utf-8?B?MW1DVy9EZlJWblp6M1g5cjM1NUh1Q0hTbk5xTHRsbFFMUVhRaVVoZlBQdFla?=
- =?utf-8?B?b1ZINnpwWUJnOXd6SWJ2dzdMaGNSTjNPT1dOd095TDFuVnNsa0dpR3dYdG1O?=
- =?utf-8?B?TytDYnFaWllpWm5RZ29uUk5sY1FzeUV5cEZLbzY0YWY2cU93M2QwNXZtdFFo?=
- =?utf-8?B?bVN3WFovZVA4VXBRUDdiYlhzSlA0NnFTNXpkUks0ZStYWHNDcTNPaFJwTmpH?=
- =?utf-8?B?T0xHVElPcmxpcHFFYUlMRTNqWitPWVNoUTgzNkhTSDNXVUJWL3JkbVc0R2o3?=
- =?utf-8?B?Z2hJcWVXUzdmTU82NmkxekhhalR0OXlnZUtjZE5xRSt6WjA3eTFSVGMrTUpJ?=
- =?utf-8?B?Zkt1RFYraDJYTkV1Q0RBN3ZwcGtwbWhNUVJSUkdKb3VOdExQRjh6RkhPRHJH?=
- =?utf-8?B?TGlUc3k3S3puRURGMkM0a3BvTVQvVlRiYTBhWnFuV1VpblB2TVdncDkvQ0VZ?=
- =?utf-8?B?V09LQ2JIS0VGM1piL2NzMzBQdVlEMGRRMGsyblJZWjhsSC9idzRGeC95Nmpv?=
- =?utf-8?B?Z05QeFBSYkU4Z1pSaUV4VGd3OEVaMncvOURGUk13K2NOWWJGTWtPSTJhV0Jv?=
- =?utf-8?B?a0FzZmJsUklEcURDbENSaDRJcFZBQk5Hd3VkV2xIODlYNzNCUkFNWUh6cUhV?=
- =?utf-8?B?eWVuUzdxWVlqeHRMYkZMZWszalZTNjdFbUxtN20zdGdMWGdVSmxBQmUxT1ZY?=
- =?utf-8?B?Wk52a05maTQxdm9MWDVkTVVYQVpGM096TVo1TDNGZG9RUlZVMzdIQUpNWVVP?=
- =?utf-8?B?Z00weURRNnIrVTVGVko2bzl0bVE2ckdiZUJaV2dDK1V1ZDcvL3RjMER5dzhp?=
- =?utf-8?B?b3BYSTlqS0Q5YzdSNE5JQVJGeGRaL1kzZlc1WkY2UzRIMFRvVElWaG1MWlRR?=
- =?utf-8?B?UTdZL3orSGRtNUpSWjFmOWVXZ0ZERHBvRExSUndLaTdkQmwveFN2RExZVU03?=
- =?utf-8?B?SWZRUktXenJPTzN4MTk1NkZ3dXFoWDJIb3BVb0kzOGNwT2tMVkJxNVpjeFg5?=
- =?utf-8?B?V3BBdzd0a0Y1T3FGRGp3WFc5RFA2K3BuQ1lpUEk0bDhVNHBWTU1YYlZKWTV4?=
- =?utf-8?B?WjU3dldPWUVFWjFWNEtaY1Z3TDY4Qko2Nk5iazJOR2NqdnlocktwVU5YNjFa?=
- =?utf-8?B?Q2liaEpUY2FCeDEwclRGRFNEeDc5R3cwNk5ReHRCOXZVanBaR2dMZmxwZ05G?=
- =?utf-8?B?NVROYUJvQmZiRUNmT1E3VWJUU1dLRXE2UWl0OTNabkgrcldmcUE1bllNbWVj?=
- =?utf-8?B?YkY2NFp5V1JWdGZCNURwYWdLYWhXZ3N3cGtqbDg5RkFjQmN2bXRCazd0R3BY?=
- =?utf-8?B?akVnS013dnZqY1ZUSzRjQ0lyNVR1YnJwTHUyVEs5Qnp4UUJteTZGNDhSbUk1?=
- =?utf-8?B?Y3BMK29kUldhY2VUVE11V2dmbWlOZ2tXV1ZLZ050b2xkUXV0SlhiT1dsQUQz?=
- =?utf-8?B?bTJGeUdReXJDNWI3WEUrdEplOTl6Q0RkRGlOejJiWkpVSVFCMENnemxYaW90?=
- =?utf-8?B?WWhjZ1RIYWxLdzdxOUR1THRFQ1JXcDhQR25KWVltazhNbnpsL3psdzQ4OWNK?=
- =?utf-8?B?c3RrNGJnZXkzcTEwTGF5OEdrR1duOHhKeDdNbFBZc29DSGt6MUFaeVZyenF5?=
- =?utf-8?B?dHVXZ2t4am1RTlQwaURPZnpRY0RxTVdkNlkvUlBvUlg0dDRCUGV3ZEdVQ0lx?=
- =?utf-8?B?S25ZcU1MZVhGZnEwcVNyYjAwZ2N1UzdqdDdBWnZxZDh1U0Y5N1Rwck9wQ0hZ?=
- =?utf-8?B?WkllMlVYY0l0WFdpSENzYmphcjdFV3E2SE01OWFwV2QzaEVKUHQzMjBiM2hu?=
- =?utf-8?B?NDNXRUNZL2Jzbyt4SkF2NkpqSE1BUXJ6R3VjQkx5ZlRLenA5bkhPbWRkVE1m?=
- =?utf-8?B?N0gxVGI0blF6WU96VGpDTXZ4cUhCUmhXQWtiUDZzaGtkMjhTN3hNNjRpN0cx?=
- =?utf-8?B?Z0pGYW1iUzl4STMwTU9ERktpSUVaenZuRHdnOThLWit3encyZ2ZkaTgvdyta?=
- =?utf-8?B?Q05jZjVDK1JoWjQzbHpxR2pta2dHdUJiTGZJOHZjZ25HdHVvK0dpdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <6E078146F0359440811D09FEBDC5E575@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGZfCbQi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E341F000C1;
+	Tue,  1 Dec 2026 16:06:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796141163;
+	bh=vBoVBvZ9cdNHzoAsxjIynw8nLbbE1uw/MX8mUMebHgA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oGZfCbQiDwS7G6cGHsP9wY/6sSFg+5ckb/ZrFDboRafFrpek+S7azLA5wmi+oCDqh
+	 tnkIZwGfecnOVnAPrX9WwbMsnjJ3yeqDISkFFEjAigPsqDaFOVojbZPRO3QH2nO2Go
+	 JiMejKPX+i1Vf7r9ezzCP48K88A656xuzbh2dSamkDlV3ax/gDJ7jhpZOaSEchjIEw
+	 oSVfIzJixWP1S1cSIVJ0KDq/P0PnHvscpQCIpmy8oVXNhz+CeqY2U1tADP222VHL3p
+	 abzVqgF+TH2V1OU7Wfxdjzd/IOHxBI9EguENqt6t4sVxwqCVt9el6DFOTOkL3AXHll
+	 a49nPJmNiQY4A==
+Date: Tue, 1 Dec 2026 17:06:00 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
+	Jagan Teki <jagan@amarulasolutions.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Douglas Anderson <dianders@chromium.org>, 
+	Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Javier Martinez Canillas <javierm@redhat.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Hui Pu <Hui.Pu@gehealthcare.com>, 
+	Ian Ray <ian.ray@gehealthcare.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+Message-ID: <aw7m_cP9NsaKr2Vq@houat>
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -187,34 +71,366 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5259.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5739c0e2-5a6b-4793-f0cc-08df4fc4eaa5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 16:05:27.8621
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JsKkueqItV884pHrumqi1bAZdvY4k7jO6DkKtDDFePzUwI6PV/OU7Jo1TopS60h1hG/bL8irqgqodf7l9wCJUQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9003
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="fvzkhm22ano67jzd"
+Content-Disposition: inline
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
 
-T24gVHVlLCAyMDI2LTEyLTAxIGF0IDA3OjI0IC0wODAwLCBEYXZlIEhhbnNlbiB3cm90ZToNCj4g
-T24gMTIvMS8yNiAwNjoxMiwgRGFuaWVsIEJ5cm5lIHdyb3RlOg0KPiA+IFRoaXMgaXMgbXkgaW1w
-bGVtZW50YXRpb24gb2YgZGNibSBmb3IgSW50ZWwgRFNBDQo+IA0KPiBGaXJzdCBvZiBhbGwsIHdo
-YXQncyBhIGRjYm0/IDspDQoNCkhpIERhdmUsDQoNClRoYXQgbmFtZSBpcyBtaW5lLiBkY2JtIGlz
-IHRoZSAiRE1BIENvcmUgKG9yIENvcHkpIEJhdGNoIE1pZ3JhdG9yIiwgdGhlDQpyZWZlcmVuY2Ug
-ZHJpdmVyIGluIG15IFJGQyAiQWNjZWxlcmF0ZSBwYWdlIG1pZ3JhdGlvbiB3aXRoIGJhdGNoIGNv
-cHlpbmcNCmFuZCBoYXJkd2FyZSBvZmZsb2FkIiBbMV0uDQoNClsxXQ0KaHR0cHM6Ly9sb3JlLmtl
-cm5lbC5vcmcvYWxsLzIwMjYwNjMwLXNoaXZhbmstYmF0Y2gtbWlncmF0ZS1vZmZsb2FkLXY2LTAt
-ZGE5NWQ3ZThiOGEyQGFtZC5jb20NCg0KPiANCj4gTG9va2luZyBhdCB0aGlzLCBJJ20gaGF2aW5n
-IGEgaGFyZCB0aW1lIHVuZGVyc3RhbmRpbmcgd2hhdCB0aGUgZ29hbCBvZg0KPiB0aGlzIHBvc3Rp
-bmcgaXMuIFdoYXQgc2hvdWxkIHRob3NlIG9mIHVzIG9uIHRoZSBsYXJnZSBjYyBkbyB3aXRoIGl0
-Pw0KDQpUaGUgZ29hbCBvZiB0aGUgb3ZlcmFsbCBzZXJpZXMgaXMgdG8gbWFrZSBwYWdlIG1pZ3Jh
-dGlvbiBmYXN0ZXIgYW5kIGNoZWFwZXINCm9uIHRoZSBDUFUgYnkgb2ZmbG9hZGluZyB0aGUgZm9s
-aW8gY29weSB0byBvdGhlcndpc2UgaWRsZSBETUEgZW5naW5lcywNCnRocm91Z2ggdGhlIGRtYWVu
-Z2luZSBjb3JlLUFQSXMuIFRoaXMgbWF0dGVycyBmb3IgYnVsayBtaWdyYXRpb24gc3VjaCBhcw0K
-bWVtb3J5IHRpZXJpbmcgKHByb21vdGlvbiBhbmQgZGVtb3Rpb24gYmV0d2VlbiBEUkFNIGFuZCBD
-WEwpIGFuZA0KY29tcGFjdGlvbi4NCg0KVGhlIENjIGxpc3QgaXMgdGhlIG9uZSBmcm9tIG15IHNl
-cmllcywgd2hpY2ggaXMgd2h5IGl0IGlzIHNvIGxhcmdlLg0KSXQgaGFzIGdyb3duIG92ZXIgcmV2
-aXNpb25zLiBGb3IgdjcsIEknbGwgdHJpbSBpdC4NCg0KVGhhbmtzLA0KU2hpdmFuaw0K
+
+--fvzkhm22ano67jzd
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+MIME-Version: 1.0
+
+On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
+> Add a new helper to support cards implementing hotpluggable drm_bridges.
+>=20
+> drmm_hotplug_helper_init() registers to get notified of relevant events a=
+nd
+> react by creating a bridge (if the pipeline is complete in the hardware)
+> and destroying it on bridge removal.
+>=20
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>=20
+> ---
+>=20
+> Changes in v3:
+> - Do not require the first bridge is non-hotpluggable
+> - Support non-DSI bridges too
+> - Add callback to report connector add/remove
+> - Do not store the drm_device pointer, get it from the encoder
+> - use new v3 notifier API name
+>=20
+> Changes in v2:
+> - Add callback to report connector addition/removal
+> - Sanity-check drmm_hotplug_helper_init() parameters
+> - Reformat kdoc comment
+> ---
+>  MAINTAINERS                                  |   8 +
+>  drivers/gpu/drm/display/Kconfig              |   7 +
+>  drivers/gpu/drm/display/Makefile             |   2 +
+>  drivers/gpu/drm/display/drm_hotplug_helper.c | 325 +++++++++++++++++++++=
+++++++
+>  include/drm/drm_hotplug_helper.h             |  30 +++
+>  5 files changed, 372 insertions(+)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index a5e2bf15e59f..18ecb7bb39f4 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip,=
+rk3588-rknn-core.yaml
+>  F:	drivers/accel/rocket/
+>  F:	include/uapi/drm/rocket_accel.h
+> =20
+> +DRM BRIDGE HOTPLUG HELPER
+> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
+> +S:	Maintained
+> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+> +F:	Documentation/devicetree/bindings/display/bridge/
+> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
+> +F:	include/drm/drm_hotplug_helper.h
+> +
+
+I don't think we want to add a new maintainer entry for each new file we
+create under drivers/gpu/drm.
+
+>  DRM COMPUTE ACCELERATORS DRIVERS AND FRAMEWORK
+>  M:	Oded Gabbay <ogabbay@kernel.org>
+>  L:	dri-devel@lists.freedesktop.org
+> diff --git a/drivers/gpu/drm/display/Kconfig b/drivers/gpu/drm/display/Kc=
+onfig
+> index df09cf9a8ca1..e086e2fd08a4 100644
+> --- a/drivers/gpu/drm/display/Kconfig
+> +++ b/drivers/gpu/drm/display/Kconfig
+> @@ -22,6 +22,13 @@ config DRM_BRIDGE_CONNECTOR
+>  	help
+>  	  DRM connector implementation terminating DRM bridge chains.
+> =20
+> +config DRM_HOTPLUG_HELPER
+> +	bool
+> +	depends on OF
+> +	select DRM_BRIDGE_CONNECTOR
+> +	help
+> +	  Helper code to implement a card supporting hotpluggable bridges.
+> +
+>  config DRM_DISPLAY_DP_AUX_CEC
+>  	bool "Enable DisplayPort CEC-Tunneling-over-AUX HDMI support"
+>  	select DRM_DISPLAY_DP_HELPER
+> diff --git a/drivers/gpu/drm/display/Makefile b/drivers/gpu/drm/display/M=
+akefile
+> index 0ff4a1ad0222..ce6dbd65833b 100644
+> --- a/drivers/gpu/drm/display/Makefile
+> +++ b/drivers/gpu/drm/display/Makefile
+> @@ -5,6 +5,8 @@ obj-$(CONFIG_DRM_DISPLAY_DP_AUX_BUS) +=3D drm_dp_aux_bus.o
+>  drm_display_helper-y :=3D drm_display_helper_mod.o
+>  drm_display_helper-$(CONFIG_DRM_BRIDGE_CONNECTOR) +=3D \
+>  	drm_bridge_connector.o
+> +drm_display_helper-$(CONFIG_DRM_HOTPLUG_HELPER) +=3D \
+> +	drm_hotplug_helper.o
+>  drm_display_helper-$(CONFIG_DRM_DISPLAY_DP_HELPER) +=3D \
+>  	drm_dp_dual_mode_helper.o \
+>  	drm_dp_helper.o \
+> diff --git a/drivers/gpu/drm/display/drm_hotplug_helper.c b/drivers/gpu/d=
+rm/display/drm_hotplug_helper.c
+> new file mode 100644
+> index 000000000000..ea32bdb0af8f
+> --- /dev/null
+> +++ b/drivers/gpu/drm/display/drm_hotplug_helper.c
+> @@ -0,0 +1,325 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Copyright (C) 2026 GE HealthCare
+> + * Author: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> + */
+> +
+> +#include <linux/of.h>
+> +#include <linux/of_graph.h>
+> +
+> +#include <drm/drm_bridge.h>
+> +#include <drm/drm_bridge_connector.h>
+> +#include <drm/drm_hotplug_event_notifier.h>
+> +#include <drm/drm_hotplug_helper.h>
+> +#include <drm/drm_managed.h>
+> +#include <drm/drm_print.h>
+> +
+> +struct drm_hotplug_helper {
+> +	/**
+> +	 * @encoder: The encoder at the start of the bridges chain
+> +	 */
+> +	struct drm_encoder *encoder;
+> +	/**
+> +	 * @event_cb: Callback to report connector addition/removal
+> +	 */
+> +	drm_hotplug_helper_event_cb event_cb;
+> +	/**
+> +	 * @drm_event_nb: Notifier to receive DRM hotplug-related events
+> +	 */
+> +	struct notifier_block drm_event_nb;
+> +	/**
+> +	 * @connector: The drm_connector added/removed on plug/unplug
+> +	 */
+> +	struct drm_connector *connector;
+> +	/**
+> +	 * @event_mutex: Protect entry points (init, fini, event notifier)
+> +	 * from concurrent attach and connector creation or destruction
+> +	 */
+> +	struct mutex event_mutex;
+> +	/**
+> +	 * @first_bridge_ep: Device tree node of the encoder endpoint
+> +	 * connected to the first bridge
+> +	 */
+> +	struct device_node *first_bridge_ep;
+> +};
+> +
+> +/*
+> + * True if the encoder bridge chain is complete, i.e. the last bridge in
+> + * the chain is the last bridge expected in the hardware (e.g. a panel).
+> + */
+> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotpl=
+ug_helper *hotplug_helper)
+> +{
+> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+> +
+> +	/* We expect at least one bridge */
+> +	if (!last_bridge) {
+> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
+> +		return false;
+> +	}
+> +
+> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+> +		drm_bridge_get_next(last_bridge);
+> +
+> +	/* No next bridge expected, pipeline is complete */
+> +	if (!next_bridge) {
+> +		drm_dbg_driver(drm, "pipeline complete\n");
+> +		return true;
+> +	}
+> +
+> +	/* Next bridge expected but not there now, pipeline incomplete */
+> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
+> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
+> +		return false;
+> +	}
+
+I'd drop these yet. We don't know if it ever will be here, so I think
+it's more confusing than anything.
+
+> +	/* Unexpected error */
+> +	if (IS_ERR(next_bridge))
+> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
+> +
+> +	/* next_bridge is valid, but not (yet|anymore) in chain */
+> +	return false;
+> +}
+> +
+> +/**
+> + * drm_hotplug_helper_connector_add - add the drm_connector
+> + * @hotplug_helper: drm_hotplug_helper to add the drm_connector to
+> + *
+> + * Returns 0 on success or a negative error otherwise.
+> + */
+> +static int drm_hotplug_helper_connector_add(struct drm_hotplug_helper *h=
+otplug_helper)
+> +{
+> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+> +	struct drm_connector *connector;
+> +
+> +	if (drm_WARN_ON(drm, hotplug_helper->connector))
+> +		return -EBUSY;
+> +
+> +	connector =3D drm_bridge_connector_dynamic_add(drm, hotplug_helper->enc=
+oder);
+> +	if (IS_ERR(connector))
+> +		return PTR_ERR(connector);
+> +
+> +	hotplug_helper->connector =3D connector;
+> +	hotplug_helper->event_cb(DRM_HOTPLUG_HELPER_CONNECTOR_ADDED, connector);
+> +
+> +	dev_dbg(drm->dev, "added bridge connector\n");
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Removes the connector, which must be present.
+> + *
+> + * Must be called with the hotplug_helper->event_mutex locked.
+> + */
+> +static void drm_hotplug_helper_connector_remove(struct drm_hotplug_helpe=
+r *hotplug_helper)
+> +{
+> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+> +
+> +	if (drm_WARN_ON(drm, !hotplug_helper->connector))
+> +		return;
+> +
+> +	dev_dbg(drm->dev, "removing bridge connector\n");
+> +
+> +	hotplug_helper->event_cb(DRM_HOTPLUG_HELPER_CONNECTOR_REMOVING, hotplug=
+_helper->connector);
+> +	drm_bridge_connector_dynamic_remove(hotplug_helper->connector);
+> +	hotplug_helper->connector =3D NULL;
+> +}
+> +
+> +/*
+> + * Propagate the attach chain and possibly add a drm_bridge_connector af=
+ter
+> + * a new drm_bridge is hot-plugged.
+> + *
+> + * The connector is added only if the pipeline is now complete. This cou=
+ld
+> + * not be the case for various reasons:
+> + *
+> + * - the new bridge is just unrelated to our encoder
+> + * - the new bridge is not the next one in the pipeline
+> + * - the new bridge is the next in the pipeline but the pipeline is not =
+yet
+> + *   complete
+> + *
+> + * All these cases are normal, not an error.
+> + *
+> + * Must be called with the hotplug_helper->event_mutex locked.
+> + */
+> +static void drm_hotplug_helper_try_complete(struct drm_hotplug_helper *h=
+otplug_helper)
+> +{
+> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+> +	int err;
+> +
+> +	WARN_ON(!mutex_is_locked(&hotplug_helper->event_mutex));
+> +
+> +	/*
+> +	 * drm_connector already present, the new bridge must be for
+> +	 * another card
+> +	 */
+> +	if (hotplug_helper->connector)
+> +		return;
+> +
+> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+> +
+> +	if (last_bridge) {
+> +		/*
+> +		 * Some bridge(s) already in the chain, propagate the
+> +		 * attach call chain from the current chain tail to newly
+> +		 * hotplugged bridge(s)
+> +		 */
+> +		dev_dbg(dev, "propagate attach after %ps\n", last_bridge->funcs);
+> +
+> +		err =3D last_bridge->funcs->attach(last_bridge, hotplug_helper->encode=
+r,
+> +						 DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +		if (err)
+> +			return;
+> +	} else {
+> +		/* Bridge chain still empty, find first bridge and attach */
+> +
+> +		const struct device_node *first_bridge_node __free(device_node) =3D
+> +			of_graph_get_remote_port_parent(hotplug_helper->first_bridge_ep);
+> +		if (!of_device_is_available(first_bridge_node))
+> +			return;
+> +
+> +		struct drm_bridge *first_bridge __free(drm_bridge_put) =3D
+> +			of_drm_find_and_get_bridge(first_bridge_node);
+> +		if (!first_bridge)
+> +			return;
+> +
+> +		dev_dbg(dev, "attach chain starting at %ps\n", first_bridge->funcs);
+> +
+> +		err =3D drm_bridge_attach(hotplug_helper->encoder, first_bridge, NULL,
+> +					DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+> +		if (err)
+> +			return;
+> +	}
+> +
+> +	/* Add the connector if the encoder chain is now complete */
+> +	if (drm_hotplug_helper_bridge_chain_is_complete(hotplug_helper))
+> +		drm_hotplug_helper_connector_add(hotplug_helper);
+> +}
+> +
+> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
+> +					   unsigned long event, void *data)
+> +{
+> +	struct drm_hotplug_helper *hotplug_helper =3D
+> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
+> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+> +
+> +	guard(mutex)(&hotplug_helper->event_mutex);
+> +
+> +	dev_dbg(dev, "received event %lu\n", event);
+> +
+> +	switch (event) {
+> +	case DRM_BRIDGE_ADDED:
+> +	case DRM_MIPI_DSI_ATTACHED:
+> +		/*
+> +		 * A bridges hot-plugged, try adding the
+> +		 * drm_bridge_connector
+> +		 */
+> +		drm_hotplug_helper_try_complete(hotplug_helper);
+> +		break;
+
+I'm still not quite sure why we need to special-case MIPI-DSI here. If
+the bridge is added, then who cares about the bus it's using?
+
+Maxime
+>=20
+
+--fvzkhm22ano67jzd
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaw7wWwAKCRAnX84Zoj2+
+dh5rAYCnvOPqvOUOrP7MDEVSAzge/5cQgFiNaCSB4iq4rQnSOUyQp6KxH9OR8VKq
+nRQScMoBgKGdeLUXFhA5TkZ7U4tcDPtAXR0Lj3Dr4RaXwFdU9AZqpjCz0AGNOl/U
+JU1xN6mSaw==
+=9YyX
+-----END PGP SIGNATURE-----
+
+--fvzkhm22ano67jzd--
