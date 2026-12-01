@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107564;
-	b=hd5Xyiz08tiMzimI9ZeM/Z+hA/hdZcw4/jNSvEvAR7d4kmcsu+BfGyQ+1L7XQecH+zTw
-	 yVqhby1TNn737b91zg7aCSVJ3U9sAD2DUEr17hKNmoHMPqFBw8SKfq6PE0zxuS3Oq4ewj
-	 3nVjtJts48/GJUoTvyfJiFIN1GvCtl/Zfmqz+jFe0ExbfobkmKbxQN7zKAoHFtgsxc0vP
-	 uzq6dU+J64OcCnkV8jVnk8LeCz1n6hLMa6L2ELjWhJtqcGvlb/ZnCooMd4Tg3LdUrhYwp
-	 4BRAmAFrgrKSFgfuCrJsUApPeVDUe7N6AHnNsCxp9KAU+VTSb3SfIXO6QmpSU/s7wvQ==
+	t=1796107569;
+	b=c3VS+lwPiQCqMZXrhIHbKZgXiUufkTgthe5etNefME32/bTlBy7Xv86dwST7Cd1ehu6T
+	 NrhpZh1daMdx9pFT8raXPD7hBYJeC5EyxhHR4e7/Amx29KuCOJNXR0x2ybgbe0BUumpdE
+	 E3J9q4SODiAnB/dTET3kpHmGJAxaVu6UetN+fJDAJVoHH//F0Ug8HZQ/+phjB7yaVRPm5
+	 5JVKpx6JD7ifDw/0SlIGpYA9KbfAiZBthP6jHWo0eygK8f4zuJijwV2lvX6wsNnygfFXj
+	 VtJnwQrBVxJRUobbKs2ubmLqgL+Wclrc/X75n7txM2JH61lEyXEQcs+evI8SsoGFF8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107569;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=TVloMuxzHCsQzjHCuW5NgGy4VaRKTUICmZCCnzhf0O8=;
-	b=xA/uuLGonWNBoVppf0WcCAnb4EN8odsLlZ3yBX7B24M+tWcgwYTfGf3au3SKxbbkbvfv
-	 lRAnLLNrNkm3t/DPnmxrGUO7RKY2pzJlP5sizOUlX95GzrJQ259IAE4oBJU06qNmjA8oU
-	 dFSR12Ud7hPgSsYoGPOEXbZ78v+boowD7YIZ2kQyCgbSSCVo2Yo1QKrmzkJHCZ8Zi8p0p
-	 Zq89+S3vMI5NBr1QBiuZ0za6Xu/547aoeVDcA7DY96a1riyJov8xONuWB83eJOOcfoB5Z
-	 6Bh6QXbBkCB83q1lpVRJSqDUlf4QUsq4lL1pJu0lvywhwM+8dgTqBZMB3KYkIYGhAeA==
+	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
+	b=pRq3FH7J6MeUxPr27L2GFAubd6bo38aTP+jCzf31UCgG+/NrEW7JPPq5vkOQSEvsLKjI
+	 F8jCLLTJes6Cj6N4WzjJ6TXWuOqJxUUXqqaT29xv7+Ufu8vmKL8LMBvie/L8sME7FvKDC
+	 59pXALCBpO+C6/NMZoafLv3+K06XkibWPkh4l8I6m8/j8Lsjt9V1en2weOzKGJ1odt6eP
+	 G8VhUUmTBDFYhrtIVSM6hDB10JXdG3+Ikym5WPVUkjjP+KcaR5wzFqWxtmWDHb53a2G/n
+	 TUW/YIKgbcFwtHeDXfSfanICQZAYbWA25BFGeAXBg3EPaX5AbRmOQ1TciTTsyOhW+8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BS8jzlbl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GrZWZW/g";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CB6606A32F;
-	Tue,  1 Dec 2026 06:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4623606A325;
+	Tue,  1 Dec 2026 06:46:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BS8jzlbl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652F01F0092C;
-	Tue,  1 Dec 2026 06:46:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrZWZW/g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1DC21F0089F;
+	Tue,  1 Dec 2026 06:46:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107564;
-	bh=TVloMuxzHCsQzjHCuW5NgGy4VaRKTUICmZCCnzhf0O8=;
+	s=k20260515; t=1796107569;
+	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BS8jzlblZE63zlsbmjWEfomKzw01a7hNJElc/vdaonLEwOqwh1oF1Av/ldM1Q3uqN
-	 5F2BE78LlSJOZcwWClnOZWZXzpi/9DCMii/jVJIKM55CmTGNTJTicWSYkNwHwdlv3x
-	 xVMYJ320ho2jyz1s3mQXqClJc6Gv0vJYEiljDzuvHdQLd0zA8Wo5S7+kBCuRYbTD9d
-	 JkFIiHxUXEXjkQlYhiBCygDKvVGbpiCp0jcwSSkl7+sNvWUohQdAes3h+GW4ssfk9T
-	 v8Bgjy3Sj80/vYyL/ziEl1fyev0+fhWTs5GI02APs/e1QOehVs8ZGu6FPqbPtzwxad
-	 HiTmDoeA4zlsQ==
-Subject: Re: [PATCH net-next v10 03/12] r8152: add rtl8157_change_mtu() for
- RTL8157 and RTL8159
+	b=GrZWZW/gpag3fNQpXr0Jhj9MkxSpybDqLCaqzBxPQeGnwaRYQzLliZc0UWLrdPsuR
+	 GyM627zKOpIYt4KgsegeIHtR6NkHjjfdnRmIAhCMj5Lit87y0v2PP07OoNJvUs6QWz
+	 /Kq4aQ0IS49KJ02NH4saoJwVVxOWyBlmRMf09e0KWGqdNUaE+3AgBLm/U3PJZOFRXF
+	 ceVE4L13vTXUYUMXpWonRXoxbtiRkpwMIYaWOQl6ExXMjjGw1YQbR+kgCjOlLb6PV/
+	 eLEqZS5w9T/QxDXKtuVWlI68GQCM8OaBf6HleCkitlhii/5G/nTjqFAkU373NWsx5U
+	 8XSj8v78/WHQg==
+Subject: Re: [PATCH net-next v10 10/12] r8152: split r8157_hw_phy_cfg into
+ RTL8157 and RTL8159 variants
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Tue, 01 Dec 2026 06:46:02 +0000
-Message-ID: <179610756295.3146.364025230887269469@kernel.org>
-In-Reply-To: <20261130063123.2408-4-nic_swsd@realtek.com>
-References: <20261130063123.2408-4-nic_swsd@realtek.com>
+Date: Tue, 01 Dec 2026 06:46:08 +0000
+Message-ID: <179610756830.3146.6173554703500982932@kernel.org>
+In-Reply-To: <20261130063123.2408-11-nic_swsd@realtek.com>
+References: <20261130063123.2408-11-nic_swsd@realtek.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,48 +71,80 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit is tagged with two Fixes: tags (fd3c7d080df5 for
-  RTL8157 and ad2a55b63b41 for RTL8159), so it will be picked up for…
+- [Low] r8159_hw_phy_cfg() (drivers/net/usb/r8152.c,
+  RTL_VER_17_QFN68/QFN100 case) adds two PHY register writes that have…
 
 --
 
-r8152: add rtl8157_change_mtu() for RTL8157 and RTL8159
+r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
 
-This commit adds rtl8157_change_mtu() for RTL8157 and RTL8159. The new
-helper programs PLA_MTPS from the configured MTU: max_pkt_size / 64,
-with a 10K minimum and a cap of 0xff. Before this, these chips used the
-fixed MTPS_JUMBO from rtl8156_change_mtu(). rtl8156_up() now calls
-tp->rtl_ops.change_mtu(), so each chip uses its own helper.
+This commit splits r8157_hw_phy_cfg() into r8157_hw_phy_cfg() for
+RTL_VER_16 and a new r8159_hw_phy_cfg() for RTL_VER_17_QFN68/QFN100.
+Each function gets its own copy of the shared prologue and epilogue. It
+also changes the EEE handling for RTL8159, adds new RTL8159 PHY tuning
+parameters, and adds sram2_set_bits()/sram2_clr_bits() helpers.
 
-> RTL8157 and RTL8159 used rtl8156_change_mtu(), which programs a fixed
-> MTPS_JUMBO. Per the datasheet they need an MTPS scaled from the
-> configured MTU instead: max_pkt_size / 64, at least 10K and capped
-> at 0xff.
+> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+> index a16e7d0257f2a..392b7015f4925 100644
+> --- a/drivers/net/usb/r8152.c
+> +++ b/drivers/net/usb/r8152.c
+
+[ ... ]
+
+> @@ -8372,22 +8459,35 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
+>  		sram_write_w0w1(tp, 0x81ae, 0xff00, 0x0f00);
+>  		sram_write_w0w1(tp, 0x81b9, 0xff00, 0xb900);
+>  		/* normal link TX filter */
+> -		sram2_write_w0w1(tp, 0x83b0, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83c5, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83da, 0x0e00, 0);
+> -		sram2_write_w0w1(tp, 0x83ef, 0x0e00, 0);
+> +		sram2_clr_bits(tp, 0x83b0, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83c5, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83da, 0x0e00);
+> +		sram2_clr_bits(tp, 0x83ef, 0x0e00);
+> +
+> +		ocp_reg_w0w1(tp, 0xbf38, 0x01f0, 0x0160);
+> +		ocp_reg_w0w1(tp, 0xbf3a, 0x001f, 0x0014);
 
 [Severity: Low]
-This patch has two Fixes: tags, so it will likely be picked up for
-stable. Could the commit message say what actually goes wrong on RTL8157
-and RTL8159 with the old fixed MTPS_JUMBO (12 * 1024 / 64 = 0xc0)?
+What are these two writes to 0xbf38 and 0xbf3a in r8159_hw_phy_cfg()
+for? They have no comment, and the driver doesn't touch either register
+before this patch, so this isn't code moved from somewhere else.
 
-The only reason given is the datasheet. The message names no symptom
-and no affected MTU range. It also doesn't say whether the problem was
-seen on hardware or found by reading the datasheet.
+The commit message lists the new RTL8159 parameters as:
 
-It may also be worth stating that this changes the value for normal
-MTUs, not only for jumbo frames. In rtl8157_change_mtu(), the default
-MTU of 1500 gives:
+    Newly added PHY tuning parameters for RTL8159:
+    - shorten CLKS latency
+    - CMP_Timer on MP_Timer=333
+    - spdchg_pga1_lpf_cap
+    - ENET PLL jitter improvement
 
-    max_pkt_size = mtu_to_size(1500) = 1500 + 18 + 4 = 1522
-    ocp_data = max_t(u32, 1522, 10 * 1024) / 64 = 0xa0
+Neither write fits any item on that list. Because they follow the
+"normal link TX filter" sram2 block with no comment of their own, it is
+hard to tell which feature they belong to.
 
-So at the default MTU, PLA_MTPS drops from 12K to 10K. The new value
-stays below the old 0xc0 until the MTU reaches roughly 12266. Above
-that it is larger than before, and it hits the 0xff cap for MTUs near
-max_mtu.
+Could a comment be added here, and could the commit message mention
+them?
 
-Without the user-visible impact, a stable backporter can't easily tell
-two cases apart. Does the bug only affect frames above 12K? Or is
-lowering MTPS for standard MTUs also intended and safe to backport?
+> +		/* shorten CLKS latency */
+> +		ocp_reg_clr_bits(tp, 0xbf28, BIT(14) | BIT(13));
+> +		ocp_reg_clr_bits(tp, 0xbf2c, BIT(15) | BIT(14));
+> +		/* CMP_Timer on MP_Timer=333
+> +		 * GPHY OCP 0xbf28 bit[0] = 0x1
+> +		 * GPHY OCP 0xbf28 bit[6:1] = 0x3
+> +		 * GPHY OCP 0xbf28 bit[12:7] = 0x3
+> +		 */
+> +		ocp_reg_w0w1(tp, 0xbf28, 0x1fff, 0x0187);
+> +		ocp_reg_w0w1(tp, 0xbf2a, 0x3f, 0x03);
+
+[Severity: Low]
+A related question about the 0xbf2a write: the "CMP_Timer on
+MP_Timer=333" comment above it only describes the bitfields of 0xbf28.
+Is the 0xbf2a write part of the CMP_Timer setting, or something else?
+If it is part of it, could the comment also describe 0xbf2a bit[5:0]?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130063123.2408-1-nic_swsd%40realtek.com
