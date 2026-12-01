@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108533;
-	b=G8kQHIvEW9UYAMhpGY+o9LLJXBk0fB+vFo77VTSLMmENb69Jf4gWgXfffyCkT40+UTsl
-	 CCOgg/xPULRbCKas8mrvbOt59KrlYt0f4YW6GVua0yB6vd/Sw6l+9xEhhbOFRTu3wfdYl
-	 U0RGIBxf65ZrwoQ5dgrTFFv3pBMxZEITL/76ptpRTb7WjlDZDFmFLsye0/titnhgDWcxG
-	 Iq6Ui9C7KsD1kmGolod8hEDhLcgQ8Ht6ZIanKBCi9wEQmCclYoRJo4H3QjNl8jkejkGtp
-	 usxFM67D1Hz3j4OKq3RqnndPfYfON2Uni1pUZYzCRJT9EY6xfqrZdQTfkvIhI3Zejag==
+	t=1796108537;
+	b=bo/9wHJ2G/o1qaGojloMVYIcB//QEr2K6/8XK8zXlT3Oky21rA0v41A7yoFOKgXp+CRS
+	 qM2fbtPM6zer44+7HYzN9Ajsah1L8ahMKYotESuexsS4KemSeskCGJq+pppSRiEfdVQ7b
+	 gyhqkbawQ436U0guwepQ0Z3QQtV/p/1dbGnnoJA0QdH901zo+ff/uLNi6v1UIVS62H97K
+	 WnoLbC8UuPKTcqdSNprsO2oXXkBQ9HR3HWXICiMRdUrd96hhzamUXo0TxH5cIR/+Kimu9
+	 FMZCmyayAfHME/zTa2CiKfZbHhn6NgHZZtwps9dMvy84oaZ2fy5w79kSMNv53roQCXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108537;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=eXV5hQzho7vSTHrwnFPeKM/ZEfgjhn/he+uH1IoZ6vI=;
-	b=yKk9zbVSy73tgEm5HlAn2GaBTXUuZfQxOmw+3ix7Mi3NmohOuqaQWAkoy1vWuQwXHbVV
-	 2oKvnYYqCUgHQEzXadWHEkAfQOhv9NHqeS5DSNC0qTJ0T9yeHdyJ8khmmtIeS66f8IKRw
-	 xhtDsQj3/YYDnIKpo4u+90XbzISij0NyEixgdh//PBVzVuTJFGf/oy+ji4MlzGcGYTa6C
-	 iyEQnz8MoeQ8W1/rzTXJ/4bOMEr3CzHz21GGvgDAV2uwp2K0kT3z3P/HEkV9OoxH04Wt8
-	 /IQtxaeVCju/fXgu/ausVjeIO8r7zBcyNw3PJSqOCAQvwbCJgDJ1U4yWceczis3kDxQ==
+	bh=Vp5HlGmvBTQ/bzwmlO49JMpTH1T5VaaOt1Nk/c2ChfY=;
+	b=ZCBxfAYpgPRppOcV43KoZ+KOq5d1m59IeWV7Qt6nYbCUox1UExmh0Ox4y1YNrefz5MYN
+	 JhcpBNDJCUh6EC2Z8hIBg8ku9IzZoQugurrJ/jEYtb+tNrjIESfTwBWMXLarQkhVpNzlh
+	 6w7p8L4iLll8/mZDcYwAHIIzsvkFeNeYnkctTQTXLc4BYaX/KbAl3BvWwAX0M7d071Fnn
+	 tyne0KJ0WHn+3Q/cpCR9Kpv4wv5tULW40iNzydRKvUa+ik4YNG8IJJ36XXdbEXSzi/mTW
+	 hjj6IlXJsyQ7gxWPjJGZ7oEAr+qRqeLEVriGzNWkLkbDaJIfadpogzLO/ryNajJpihg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RIWksqwx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QPFkR8f4;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JpdrVQLu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jQsvapMw;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E787606A333
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E787606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A863606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:02:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A863606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RIWksqwx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QPFkR8f4
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12KtuL2580260
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 07:02:12 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JpdrVQLu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jQsvapMw
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B14u1GI742532
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 07:02:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=eXV5hQzho7v
-	STHrwnFPeKM/ZEfgjhn/he+uH1IoZ6vI=; b=RIWksqwx9U5NrdBzb27MD6BK3Ui
-	FBe2wY+PS6a2pPNOVlMlOXKH1enk8C4eKs/fDg/bMDTN17bWuAtypvf54s2i338W
-	c62JvIHG0nCHNDeQV22aJ4/RydlsLtqky6u/fg7cN7aP9kd+gC3W6wWt0sXmbccy
-	3BAsOYDdLEKe/7h6XoZSJ6THjrY41A+jmtRLNe1PZ909z2gP3mqktaIokXVq+GsM
-	YECpyJOt9wmZUXNUtSDin6kz5eatNkrB0j15DAhWjACTC0ARP41CBGmPF2YI5PcQ
-	Wyxl9c+9aDv9K79rgOtnIEaRagw3m75KsWMSbCyzkAngFOr7o7SCZQKi12w==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cd3k37c-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Vp5HlGmvBTQ
+	/bzwmlO49JMpTH1T5VaaOt1Nk/c2ChfY=; b=JpdrVQLu3bonJMHs//5Lz2248v7
+	MSjAjxFqOSsM/DVn/02IND6LgSslhWGzsNLhGAK0vRxZcGpxy89BEFvisfv+dzYA
+	PrGyC4uxibO5Hoa2MoWa5ExIAFbyzTP88chVXpTdNGdChj+fgne9Cnt6H17mIX8S
+	2PqlNxTyLycfaGftxJ34rXbMzM/y9O4ITH4YusrHDKfMKUYVBvb/1NCkQZwpZNza
+	SGk9bNJK4YgOX8Pdj35Wnp76SsHOZSIF7g+OqYcsWQRFxbBspkGdB3rSbh7Ff9tN
+	NyaGmgctP6cg6WvGC2I6wJTz6DNonjrTc6Gw97zqL99ObuZ+yHEtRM/ho3A==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qn4rf1y-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:02:12 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f02c63901aso103987985ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:02:12 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:02:16 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f04e19d945so97119045ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796108531; x=1796713331; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796108535; x=1796713335; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eXV5hQzho7vSTHrwnFPeKM/ZEfgjhn/he+uH1IoZ6vI=;
-        b=QPFkR8f4KtaGrBjD+OcqJQ9qHH9xLcfeKK8p6SDIfEYOD4GFgtAIRfEZRJG1idS82Z
-         MYAGKqoN6khlYc8/BguCZjxjjZAdIo+ADuhs+Rw8f+9f3drcHTp08oRbG0JC+HE+Nq5R
-         Vz5MbpGHo+PwG4UtAOrJUU/9xxpQfNlhj/0rHF8LF/sR3Lg6h2mv6e2SEScnYC6ZsAW3
-         3ZZvCsFk0msI1DAABmucf9bnzHgNTAuQGa7tDajlclTlvZZ19swHbfxIjNnGOyMriWxD
-         4cbUDsvIkuqU70/mBpPHSa4q29PTj+P0CKDU8g1Emrla1S+O+EohMUQ0th/qN7tO/p5c
-         XdIQ==
+        bh=Vp5HlGmvBTQ/bzwmlO49JMpTH1T5VaaOt1Nk/c2ChfY=;
+        b=jQsvapMwK76jj3q76f0n3vSboIAnmBxiYlq3S/k10fcQmHc7PzypYipgv1M4Cfqc8J
+         Tn1K69P+eOa3TZKNBew0/ybqUEGNMzkrlHfcy815vuXnIkcvdYFUE33FjVf49/S0Hw9c
+         lLbPOjDWk/+/3DpJc5epAsjH7yecUE05F955it9nU/PHJQSbvZ3yD6UweNSLWN+kkzTc
+         8t7037k/d18fvDn28AMPo2JVSwtHb7HSt+UoxKZE0z0cs82wUvVX/atraHMBCHnqxj6P
+         4tc0tbthYb4rTexkz++X2BhHx2La+NNDmlgs+Z3xbHI+2X/zr6LiIf1oB1mqYU03yFKd
+         5/2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796108531; x=1796713331;
+        d=1e100.net; s=20260707; t=1796108535; x=1796713335;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eXV5hQzho7vSTHrwnFPeKM/ZEfgjhn/he+uH1IoZ6vI=;
-        b=sTRBj2vn0tSN3vSKtyNVQVSWDhFwAblCrD92ig1pQ1JIBGLPS+zNYGy014dBlBo9IQ
-         sP8PN2P2FhyeSxdeXwMbk+C1S0AVyer7Sf/JXCEhCvcp4xz8SaLiYQtaixrWMOhXZ14T
-         Ybkz2XEb+iazMrtmaBPtEg1NnFSNxt3m5T4Q9keYIGQ5sUPUO8gvxiVUmuIasMo4jKvE
-         KEh6YpwU9AD2tdSBy6Fhhsqr+XrS9NgTVNtj9WFwKrYNGeujJfWkztT4lq4fBBncbxL2
-         dQcUloxH9irqvdelbOHYHVrjEUZI7uTpx+Uw9ByrnBl8m4XUO+VN9Tz1sCUG8wlTNyVa
-         1qtg==
-X-Forwarded-Encrypted: i=1; AL+hErFgOFp7voDV7aR+JvXTK+74ooBAgFtYlTV/21R3lQtU1+6smnWhqbvExjeYvCsTMphV3Y5Mp1zl4zl7+qw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LMLLErV0UW+/EVt6dGVr/H20OEnvdckB0n2q75f1QgrxiLN/4
-	80NyPw6CgYxnm7C3S5cR952HGhVPFZvb+BiM3SrcTb6lMd7Ax5gtLESu/ek8Gynx/j7sZnke4NZ
-	l4xShS0wCaKTYTo3ZNNYWefUbWdBSa+2mxE5R2jby5T7BkWR5E+lNJhqNUfeAHaXV8eg=
-X-Gm-Gg: AZFdTZcBDfsBLkshNjkB36jBEyl9H4SLWr6lB1WdVTTkgmMNnzSv8sk+0yNY0esT0t/
-	epw81BpRaviNgNkSn5qx5+eBTSAkHVejwAXkVzI3GDAjllzDephi68NNm7FJ9EpqmmFt22IWouw
-	ZSQx6g+hvB59dy3IawLHN1j2jDFXdNcH3W2i9r3skW0and38RC0pM22hVsKaV11Suw5PVkxGvfo
-	AEQ8zVIGX2/TZQxijwwqOrZzhAcj4MjL+ntuAhll4Vcvpe84hc8G9u5ANFbk92m0k1emFtGQpKW
-	9AqrZOvQHTUEijbXgWKoJylJo1EF4Z9pWxXPI/cymgz56GexZm4ZXDf1pEh4JYKf6Y+SEjG4vgN
-	57hsqsWFxz9Bn50SqVP9RGJqnyPDZVz4XRhxUhRWzJ0rPuszp74y+sVdR0LUpctFcu2tCG99Pew
-	r1li/9TzCRBgfxbtY/KhiUrPvL/Sr+0p7J
-X-Received: by 2002:a17:902:ce82:b0:2ed:69b:9e76 with SMTP id d9443c01a7336-2f03f1a1aaemr384849945ad.28.1796108530733;
-        Mon, 30 Nov 2026 23:02:10 -0800 (PST)
-X-Received: by 2002:a17:902:ce82:b0:2ed:69b:9e76 with SMTP id d9443c01a7336-2f03f1a1aaemr384849595ad.28.1796108530260;
-        Mon, 30 Nov 2026 23:02:10 -0800 (PST)
+        bh=Vp5HlGmvBTQ/bzwmlO49JMpTH1T5VaaOt1Nk/c2ChfY=;
+        b=jcYgticTx8lNz6A225Vf0nU7uRN55cE+JZhaK5cAY2LwrPHYnYJwO0JW32tEAhrt+b
+         N6Slw59laYGFA7lbhFpx0EeEMo2qzFzeTwWIS6xdciRekQ+L2CXi0JwCG6a1rPwtnfs8
+         hN9HG52BATQtODTvMRIxdgMyNPhlcyrw44xd+UJQ15Jt2eUMMG5xxQMuNuxmGyC4c1LD
+         TLq8m5R5qoXImurMM9CfHg0/rDfX3xw8inoi/56BhpeUoNGLvk1kyGMpsovL6pATpp3d
+         KGVRilxFVWB0u9/r2nuJnKi3nmiUEMq+Dw3CJEt+JM2gUF3MWjHF7f3Kpa7hv3goy2R5
+         0vSg==
+X-Forwarded-Encrypted: i=1; AL+hErHcMHpGeM1lH8cKkSfCHnLK4ZFsknH3vlBv8hRRo8OJB0l4OuPQH2YOEJg2aYfRe1anskiWOY/5jw3slng=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ooychHBF+GfNsPmgsdVnIZUfzwy0/Gml20Ai7dgXpzXzyah5m
+	phNGDVNMDOY7hka4f21LJekWlyW+kEkPgUbDWF7Ku9TqXnCEqSpF+NPY4yud8HVGCpnTaxUDt29
+	N5AZg+hTAoXoAmkxB9sF7skNobuSKU84DKXn4HDZxScrdFGJSfGAUceje+jeWCZSt7o8=
+X-Gm-Gg: AZFdTZdAIfZRYJ0WgeH27/+4vkSV525BqVqCekUwQyrueW/jI37GjyhrC57Y5gslhZY
+	Olu57ShPboWILcOVDjyLMI5mXe+YcsXU4+b1kpT6W3CylIgsynyGBKiDBMa5NfsKaNyADEaVg/A
+	6PyfDvFOLAiCBJ/M+zD44B/pHkUaDLZUFBgbbhryiSEB+KogTYS1rX9D4nmIz7NydUq2w8JFDEP
+	UgHkc0nJRYXdaUCjzZwkIPaKjjma1MxH5zYi4SGxbv4h+if1LYkiP/wBJ7nY5b4zleVF6WZzz/d
+	PXqpN6kR+CKZ1IVyGBGbCvXsmyGUuR6//5sIFmreUS9Uc2r4WxCsMesFHNx6XCv58sGMiuAfwia
+	e9CmkpX22jmLzpM7oLfw8oiCWKGLyBzJgktwXgkp6GM+xKyRyAcVOn8yI+o+0EAILU4ycmivT2q
+	RiGft76o0x8WRVKloBtsXXrVK0FaeXwsNX
+X-Received: by 2002:a17:903:3886:b0:2e9:723a:cf30 with SMTP id d9443c01a7336-2f03f0c190fmr351871105ad.2.1796108535050;
+        Mon, 30 Nov 2026 23:02:15 -0800 (PST)
+X-Received: by 2002:a17:903:3886:b0:2e9:723a:cf30 with SMTP id d9443c01a7336-2f03f0c190fmr351870805ad.2.1796108534491;
+        Mon, 30 Nov 2026 23:02:14 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm141371245ad.69.2026.11.30.23.02.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:02:10 -0800 (PST)
+        Mon, 30 Nov 2026 23:02:14 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>,
@@ -113,9 +113,9 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>,
         linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v2 2/8] remoteproc: Add cluster field to struct rproc
-Date: Tue,  1 Dec 2026 15:01:31 +0800
-Message-ID: <20261201070137.360878-3-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH v2 3/8] remoteproc: qcom: sysmon: Suppress notify between cluster siblings
+Date: Tue,  1 Dec 2026 15:01:32 +0800
+Message-ID: <20261201070137.360878-4-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
 References: <20261201070137.360878-1-shengchao.guo@oss.qualcomm.com>
@@ -129,72 +129,133 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: -iQJo1eDJDn8kp7A64lga2iTFV9YNCBl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX1wELoDgoEMbq
- /36selh1tKwcITqAGy6FXN/yoSaBASYTcp2hboYBXrdl4HB6sSEiJUoQxgo5WdcMffBQXvgAn2e
- YXa+S7jKOkRQqic05/UxuGHPxHtI0EcMsSIVGWJliLuV390Hud5oTzsvBUt4MBXkh3Vu9v6jx9A
- qQc1VdvCAvXvW802+BMyCDkVO6aKzLOEV8c9En9BUUS4iTlxp2dcUiBRBqDQ8h4R6JoyIZeL0Su
- 7nZj8MMP7Tj7kqOyCHM5UPWLSm/MBrVqwWxGpnM/QwjQ4LVqEQ/zMcYC4Wa5/C8YfVz6T334z+0
- 7arotRnT+3e6U7PknuW9EHtFi3T07KksVuWIL3hRlmkxF5LUZx6+k3yGPb0DpfQfuaS3bJch5wb
- Uq4cTb/ji/BWOE/rKotw4QPYuxgQqayrRfqdfFgbcZqOQgyxK2FXB8k1tuuFntNaK/SLMvE5+B8
- kNq1jncisWV0UNElRQw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX9nZ5N396Ip79
- 8+Xcwlt3SftpG7Ni2N0OnPRnT3GWX5JOcoCIwzhW2HuyqaEvYO2MneuOOmR6s5gtEE08pRLPPy8
- eSTlP0b7VDBZtE+iNadsCItwvaVBaC4=
-X-Proofpoint-GUID: -iQJo1eDJDn8kp7A64lga2iTFV9YNCBl
-X-Authority-Analysis: v=2.4 cv=HIhWhYtv c=1 sm=1 tr=0 ts=6b0e70f4 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfX31tM4e/Q3rAs
+ 55YFipzrtxdhDsA3s6LtAzaIQOhnF5oX3+SML+6TungjE102DKhWKiFK4jxA/SQzR9jc6+uMgnu
+ WaRaQ7RHLJsWmxIaOakk2q8uEBlHSFTTi36dsZy24N1xTNYbrxJJgp4QNHxuTvftSRJlz/Lb0oN
+ aQwiEmhM/UOY6UZz6EqPTNkrbx0QokLBuQuBHywZwy4JGzareWDfEI14gV7OoC0jpJHqUllsMPF
+ RyU8Pjfa3YpA0JOLkJk+cND2CzXT7LYIzYUMed35+n/IC194CF7PvJf9bIpYTYaBSPr1OhmPtVQ
+ sqK6cNgp0qdCcBM1Dy0e+U6edd9vzTfRXJyPF7qTDnbnjQoZ52TVmbf+xSTB5AuP00sORDi2cm7
+ 1BhHNwLxIgvUtV8meChb+1crWCkY66F9DGgTuAqeugnBKcRp2Q4endHevpmclcJo9V/v3eb7X9U
+ 5avy1HejOMCtGiMZFXA==
+X-Authority-Analysis: v=2.4 cv=JoBkP84C c=1 sm=1 tr=0 ts=6b0e70f8 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=wfuvY1oYJVSYwsIiQWQA:9 a=324X-CrmTo6CU4MGRt3R:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=46UpQkN11jhVck1dH3YA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNyBTYWx0ZWRfXxE57IO0MTfXA
+ EM3m6gliUg/X+VXY3FEBwkK509ylYNAZBtv1jLbJt2LBAe1CTGkpqvb82+a0Fc+G/gQVWpaw5eq
+ UShiym2aWba0XiYMZ4yT9/RNm+rJa9k=
+X-Proofpoint-GUID: KOnT_OlwKlxlYz-eqwDj0TdY1p-KLHj6
+X-Proofpoint-ORIG-GUID: KOnT_OlwKlxlYz-eqwDj0TdY1p-KLHj6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010027
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 clxscore=1015
+ phishscore=0 suspectscore=0 spamscore=0 bulkscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010027
 
-Some Qualcomm SoCs group multiple remote processors into a cluster
-(e.g. Nord's ADSP0/1/2, which share HPASS-domain PLLs, AG_NOC, RSCp
-and other resources owned by ADSP0). Firmware on these clusters cannot
-tolerate the peer-shutdown notifications that qcom_sysmon and
-qcom_glink_ssr send between independently started/stopped remote
-processors.
+Firmware on clustered remote processors (e.g. Nord's HPASS ADSP0/1/2)
+cannot handle the SSCTL peer-shutdown notification sysmon sends
+whenever a sibling in the same cluster starts or stops, and the QMI
+request instead times out.
 
-Add an opaque cluster identifier to struct rproc so that those
-notification paths, which live in different subsystems (remoteproc
-and rpmsg), can recognize siblings in the same cluster and suppress
-notifications between them, without introducing a module dependency
-between the two subsystems.
+Skip sysmon_notify() when the notifying and the notified instance share
+the cluster identifier their owning rproc driver put in rproc->cluster.
+The suppression is done on the receiving side, so that a cluster member
+keeps notifying, and being notified by, remote processors outside its
+cluster. Instances whose rproc has no cluster set are completely
+unaffected.
+
+sysmon_start() also bypasses the notifier chain: once an instance is up,
+it walks sysmon_list and sends the newly started remote processor the
+state of every other instance that is already running. Apply the same
+check there, so that a member started after its siblings, as dependent
+members always are, isn't told about them either.
 
 Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- include/linux/remoteproc.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/remoteproc/qcom_sysmon.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
-index 165ba8fc1d88..5fbb9f69afa6 100644
---- a/include/linux/remoteproc.h
-+++ b/include/linux/remoteproc.h
-@@ -263,6 +263,8 @@ enum rproc_features {
-  * @cdev: character device of the rproc
-  * @cdev_put_on_release: flag to indicate if remoteproc should be shutdown on @char_dev release
-  * @features: indicate remoteproc features
-+ * @cluster: opaque identifier shared by remoteprocs whose SSR notifications
-+ *	     should be coalesced (set by the owning rproc driver), or NULL
-  */
- struct rproc {
- 	struct list_head node;
-@@ -309,6 +311,7 @@ struct rproc {
- 	struct cdev cdev;
- 	bool cdev_put_on_release;
- 	DECLARE_BITMAP(features, RPROC_MAX_FEATURES);
+diff --git a/drivers/remoteproc/qcom_sysmon.c b/drivers/remoteproc/qcom_sysmon.c
+index 61e1038328e8..fb6e741fe47c 100644
+--- a/drivers/remoteproc/qcom_sysmon.c
++++ b/drivers/remoteproc/qcom_sysmon.c
+@@ -67,6 +67,7 @@ static const char * const sysmon_state_string[] = {
+ struct sysmon_event {
+ 	const char *subsys_name;
+ 	u32 ssr_event;
 +	void *cluster;
  };
  
- /**
+ static DEFINE_MUTEX(sysmon_lock);
+@@ -473,7 +474,8 @@ static int sysmon_prepare(struct rproc_subdev *subdev)
+ 						  subdev);
+ 	struct sysmon_event event = {
+ 		.subsys_name = sysmon->name,
+-		.ssr_event = SSCTL_SSR_EVENT_BEFORE_POWERUP
++		.ssr_event = SSCTL_SSR_EVENT_BEFORE_POWERUP,
++		.cluster = sysmon->rproc->cluster,
+ 	};
+ 
+ 	mutex_lock(&sysmon->state_lock);
+@@ -500,7 +502,8 @@ static int sysmon_start(struct rproc_subdev *subdev)
+ 	struct qcom_sysmon *target;
+ 	struct sysmon_event event = {
+ 		.subsys_name = sysmon->name,
+-		.ssr_event = SSCTL_SSR_EVENT_AFTER_POWERUP
++		.ssr_event = SSCTL_SSR_EVENT_AFTER_POWERUP,
++		.cluster = sysmon->rproc->cluster,
+ 	};
+ 
+ 	reinit_completion(&sysmon->ssctl_comp);
+@@ -511,6 +514,11 @@ static int sysmon_start(struct rproc_subdev *subdev)
+ 
+ 	mutex_lock(&sysmon_lock);
+ 	list_for_each_entry(target, &sysmon_list, node) {
++		/* As in sysmon_notify(), don't tell cluster siblings about each other */
++		if (sysmon->rproc->cluster &&
++		    sysmon->rproc->cluster == target->rproc->cluster)
++			continue;
++
+ 		mutex_lock(&target->state_lock);
+ 		if (target == sysmon || target->state != SSCTL_SSR_EVENT_AFTER_POWERUP) {
+ 			mutex_unlock(&target->state_lock);
+@@ -536,7 +544,8 @@ static void sysmon_stop(struct rproc_subdev *subdev, bool crashed)
+ 	struct qcom_sysmon *sysmon = container_of(subdev, struct qcom_sysmon, subdev);
+ 	struct sysmon_event event = {
+ 		.subsys_name = sysmon->name,
+-		.ssr_event = SSCTL_SSR_EVENT_BEFORE_SHUTDOWN
++		.ssr_event = SSCTL_SSR_EVENT_BEFORE_SHUTDOWN,
++		.cluster = sysmon->rproc->cluster,
+ 	};
+ 
+ 	sysmon->shutdown_acked = false;
+@@ -567,7 +576,8 @@ static void sysmon_unprepare(struct rproc_subdev *subdev)
+ 						  subdev);
+ 	struct sysmon_event event = {
+ 		.subsys_name = sysmon->name,
+-		.ssr_event = SSCTL_SSR_EVENT_AFTER_SHUTDOWN
++		.ssr_event = SSCTL_SSR_EVENT_AFTER_SHUTDOWN,
++		.cluster = sysmon->rproc->cluster,
+ 	};
+ 
+ 	mutex_lock(&sysmon->state_lock);
+@@ -588,6 +598,11 @@ static int sysmon_notify(struct notifier_block *nb, unsigned long event,
+ 	struct qcom_sysmon *sysmon = container_of(nb, struct qcom_sysmon, nb);
+ 	struct sysmon_event *sysmon_event = data;
+ 
++	/* Cluster siblings' firmware can't handle peer SSR notify; skip it */
++	if (sysmon->rproc->cluster &&
++	    sysmon->rproc->cluster == sysmon_event->cluster)
++		return NOTIFY_DONE;
++
+ 	/* Skip non-running rprocs and the originating instance */
+ 	if (sysmon->state != SSCTL_SSR_EVENT_AFTER_POWERUP ||
+ 	    !strcmp(sysmon_event->subsys_name, sysmon->name)) {
 -- 
 2.43.0
 
