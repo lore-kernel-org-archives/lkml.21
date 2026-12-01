@@ -1,82 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143249;
-	b=JNwajHv0QguMNUmUa35xtxtb45FKsfMBY+OWUohJRiyNjfkdtodsR/gyUrWgzk6gPtmN
-	 LLtxNSlc9aVQcwDlL6HbCob7El242MA4R6EMSbOegKZwiaFzZ1K1phyBJdKzEnyZRJGdk
-	 YCMzuC2G2GSQffzffIh/gZr+ej3PaWQ2mvH3sTXDQ1sHhSH9LcvbvPsSfRw6GVIzX9CF7
-	 RLbztPvZJ8VtmNWU5eDhYz0qk007KhUKQYmHm+f72Yav8VEqPkd9yPW5NlisOPpna3SE0
-	 mHci4YFTB5J3nZHJaw3uR8a6Uk8hxOA7Kc7Kfb2nt99+Eru4BNEYTs1AcoYHJGUTpsg==
+	t=1796143346;
+	b=OYUa+PrcZsEv3aaJCtp0Af6h7eDJ15FdgoqvRMK+VpqkQD4zllskI1UlGvtZw33pYD4K
+	 GOqFht2/YUb44BRvBnFsNIyPZxwStJW0z8C3W4Mam+iC3yvkHhgB4+XC9yBt1oIPo9d8o
+	 gkAT/tRNWYteCh5OXYAagxK+Hx4iAuxqEXpPFhTkQGbeHqT2/eEy29rmpG8MFTOcz/TLe
+	 cfwUgXJpMChT0FU2enutt9kJhOSvsSpfsZLpeZEk1DvLLCfMsjAp6e/nZAf4MhE1WoIwH
+	 VOIvt4LZ/raOg1PY9varhZwLB7JR2VYjTUX4gwLvsXX4ywl4SG+wnYCiEPeu8rOvacw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143249;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=cylj9H9Tcf77REG1w7P7XGvtS7Wytd20zEwZqC+Uud4=;
-	b=a72e8Z+7RPupfwnSYSgwUK5HG/owoMEBtDIaLOYuvnb3x7LDn4x2aascOqV8f0NFn29W
-	 0PoDTufKPU02AZcXKfZnGgIYKPDIp3+PF7dNFGe63V/CTP0AQRv9qySSyWwDJeG+GBO5Q
-	 YxHfgFUNqftUPqSTwoxfr0KL7IhaZwBZISR0cdMBUwTCsX33JkEdNeyQ5EeK3MVg/zoyD
-	 slKN77jeRtGhplYYkG0gBFKGQH5Ze0eBj2Z0l7KDpfTmDkpnuPLGaQmALLhKfuSgKKQKf
-	 5UvdcrAHSvEwK+7gRbE11Z98X3OL3McQVlN0UymVyw87/fxakm/mU+TRK7zu1kLsy6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143346;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=m6rC1x+LmDaTyCaM8OIJKEQIC8w7KRX7X0ISFkp6y1U=;
+	b=CwIyzSaIfOihydzdBe+DTCwsXHfHauQUNVwMoZ5VxKHZpCXq+uzcMnXx47bBve670sNr
+	 jqfh5n9YubrJxbivhXvjqAEgNkYuqQbSjLC2d/9nBeEzmgRqCJ5aWZ6jwja0AGJonsmHa
+	 zBx4o73F4l8EgvzvioevzcLn1tyZroxkveChJvtpgP/zQzarQ69cHxM+FEGMZ7lg0z+Lc
+	 5RlYdNcKkuN1iR1SkHat5ffVmC8Hf2+FOMjEr6L010XA+15PIU3OLi3GnXk78xVXlcCVF
+	 ShaoMYKOvr/LFOG2k3nqV5REyoB1QC83jF4tpZPCWMS8Ut2fVczN41kX+MFdTSYeR6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=laDDHixX;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXK6Y7X6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C62606A31A;
-	Tue,  1 Dec 2026 16:40:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99C62606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5132606A31A;
+	Tue,  1 Dec 2026 16:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=laDDHixX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796143249; x=1827679249;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=cylj9H9Tcf77REG1w7P7XGvtS7Wytd20zEwZqC+Uud4=;
-  b=laDDHixXZSucQCSY54w723AxTUs2X4x+x6/1IABMaoyf8rjCDYddpnzY
-   EPPf4nzsP1hsNQmonGxxNMM/pGWSK0XqqxgA69xTceQkWuZHSSYqi0QH0
-   vpooRJc+lwGJUHgep77NM0zLdle2FTU8zSK4A+325nTaBUim3J6+aO3on
-   hG9YoWHSnZTOH74Cz0Iv5zX0cR2jdQRezWJg7EnqjrOzqSRK9WLfDETU0
-   9R7mgxnJroOUHuyzO2cTrh19WNmWUETtNNCiyF7qkcs8Bcs6DPNut8Euv
-   YH99FpIVinYPD8jLRKNFizs+9oysIfOgoYB6R0z7sjcdWyfT7qY2ncOUz
-   g==;
-X-CSE-ConnectionGUID: QMT5Vs1xS16nt+ZM/wXPuA==
-X-CSE-MsgGUID: 0H49QttPSfCEtiDBA3qu6g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4945619"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4945619"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:40:48 -0800
-X-CSE-ConnectionGUID: e8ItWWWMReKnMhvntVagcQ==
-X-CSE-MsgGUID: z979m0zCQdSUWlDO3tKTAw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13155348"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa003.jf.intel.com with ESMTP; 01 Dec 2026 08:40:45 -0800
-Received: from black.igk.intel.com (localhost [IPv6:::1])
-	by black.igk.intel.com (Postfix) with ESMTP id 6B51F80;
-	Tue, 01 Dec 2026 17:40:44 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Thomas Richard <thomas.richard@bootlin.com>, Gary Wang <is0124@gmail.com>
-Cc: Daniele Cleri <danielecleri@aaeon.eu>, 
- JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
- BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
-References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
-Subject: Re: (subset) [PATCH v5 2/5] pinctrl: alderlake: add some groups
- and functions for INTC1057
-Message-Id: <179614324442.101364.5925454214727064104.b4-ty@b4>
-Date: Tue, 01 Dec 2026 17:40:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXK6Y7X6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADE31F00893;
+	Tue,  1 Dec 2026 16:42:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143345;
+	bh=m6rC1x+LmDaTyCaM8OIJKEQIC8w7KRX7X0ISFkp6y1U=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=EXK6Y7X6DQkEu1di+fXpOekt/i4vjUFW7ntDtlRzseZxd+JIb7mQUTNJWXI53amcI
+	 LolrRTsxv8UORhOZz39JWo87VeIuOfZQ1cDRThrjE76WXPh1jpNWie/ftz8O47eBP0
+	 nh8Am8InNGHC1eR/8MkhtoeiiC1mYDGjyKdSZ7sk+0r0nZ8EJHSxAThH+lQnQGDF1A
+	 EcWFwcrnx7B2SZUCz/BuILzxJbddVVwCOy9nFswN9XoHgzYBCc1lggJqQshfNXD8x5
+	 6lMu17QOuweEp99Bm3Liha9BJHbr9E6EY8hJ4ocbCeHeVpJimc428h8wu3j9TZxMqv
+	 6/bq0kmgX4ezA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,27 +48,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 17:42:20 +0100
+Message-Id: <DN9JOBBO20ZC.1GHJZQT3KJ4B4@kernel.org>
+Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
+ "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Tamir
+ Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lorenzo Stoakes"
+ <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Daniel
+ Almeida" <daniel.almeida@collabora.com>, <linux-kernel@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>
+To: "Andreas Hindborg" <a.hindborg@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v4] rust: add a ring buffer implementation
+References: <20261126-ringbuffer-v4-1-035b949fd239@kernel.org>
+In-Reply-To: <20261126-ringbuffer-v4-1-035b949fd239@kernel.org>
 
+On Thu Nov 26, 2026 at 1:53 PM CET, Andreas Hindborg wrote:
+> Add a fixed-capacity FIFO ring buffer. The implementation uses a circular
+> buffer with head and tail pointers, providing constant-time push and pop
+> operations.
+>
+> The module includes a few tests covering basic operations, wrap-around
+> behavior, interleaved push/pop sequences, and edge cases such as
+> single-capacity buffers.
+>
+> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 
-On Mon, 30 Nov 2026 19:25:35 +0800, Gary Wang wrote:
-> Add ish_i2c0,ish_i2c1,i2c0,i2c1,pwm0,uart0,ish_spi pin groups & functions
-> in adln_soc_data for device id INTC1057. The pinctrl-upboard driver set
-> the correct pin function corresponding to these data.
+NIT: Please add the "alloc:" prefix to the patch subject.
 
-Applied, thanks!
+> +    pub fn new(capacity: usize, flags: Flags) -> Result<Self> {
+> +        let slots =3D capacity.checked_add(1).ok_or(ENOMEM)?;
+> +        let mut nodes =3D Vec::with_capacity(slots, flags)?;
+> +
+> +        for _ in 0..nodes.capacity() {
 
-[2/5] pinctrl: alderlake: add some groups and functions for INTC1057
-      commit: 375cce803d53b110786fd2b33946bb02a61bc64c
+I think this should be 0..slots. When Option<T> is zero-sized, nodes.capaci=
+ty()
+returns usize::MAX, so the ring reports usize::MAX - 1 free slots instead o=
+f the
+requested capacity.
 
-Best regards,
--- 
-With Best Regards,
-Andy Shevchenko
+> +            nodes.push_within_capacity(None)?;
+> +        }
+> +
+> +        // INVARIANT: `nodes` holds `nodes.capacity() >=3D slots >=3D 1`=
+ slots, all
+> +        // of which are vacant. Thus:
+> +        // - `head` points at a vacant slot.
+> +        // - `tail` need not point at an occupied slot, since the buffer=
+ is
+> +        //   empty.
+> +        // - The buffer is empty and `head =3D=3D tail`.
+> +        // - The buffer has at least one vacant slot.
+> +        Ok(Self {
+> +            nodes,
+> +            head: 0,
+> +            tail: 0,
+> +        })
+> +    }
 
+[snip]
 
+> +#[kunit_tests(rust_kernel_ringbuffer)]
+> +mod tests {
 
+This needs a separate Kconfig.
 
+I did consider fixing this up on my end, but didn't want to make too many
+changes without having it on the list.
+
+I'm happy to still pick it up if you want to provide a quick diff (or simpl=
+y a
+v5).
+
+Thanks,
+Danilo
