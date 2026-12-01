@@ -1,79 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.71
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110444;
-	b=p73ZHkVvyjW4gs1U9wSqQeRtAoEEwbb4OudJeOUb7wBeqABzBwAxK7uhZOdcjGNr3C0y
-	 l7r/MKCXjy+TKnVaZRa5l3S0Pac70w6mDM7JdgVs0FMzHzJ9lhlNplYGSMbZKiYLib7il
-	 vE/CRH6UIrwKDBFntJtxH0TBeo9xwrIlqJlU0QeipiGVdqIP0faSYxA0iYxI0oiwCqcap
-	 EocgsWfhJqs25G7DESTSZuMxXrRx9yrqAeCPMlAHxYCgsGvuu/M5LWjR1oR6JvS9WzCvK
-	 hQhyKZe4JCkMRk2xJg5Sf8fYTMyGPmL7eCgJWwVdTv4yCX7iVdo05OKXO4kexE9imeQ==
+	t=1796110473;
+	b=3uksNEWKIiiTG5gcNW7IdClm67hD+yTpDw32jzBwyb/qnh+G+shvLlbiRdPQe32AkwUa
+	 XuLOWdrfOcR9j0XtvoTHU7PPAnZ+wTa2gtbvyn8bpCMhYQ08/mW8OGLutlDhLtCUUlLef
+	 IMlexaHL2fIZLpWALdwsa+nifazZtbAyev/cRaddInezQ4G0DY4WsJ6eYtmQVxl59y9/a
+	 dM7a5Kq97jljeQxEwaUvl7Noi3MdSqWsmY2Sfv3Uw3rAwc34p3CeZwVHuJN18bip1hesG
+	 8p2kmiFogFzxdTuNTj4ScYZ0vEslNamwGLpdBL9atI7rSdhDeKeDAwIaoD8CGSeVwmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110444;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	b=BfdvBSQaxFCrakrDAZK0vo5HSXFfHNGKZziRJ+DukqOJdiSqQbx6Mj6Js+3dkAW+MzR3
-	 C8brgebRAoBdnM1uU6IZnQE1WGj1GhOQUS3gDeZUvJgchHvNZozu4D59vwr9DO4piX8mo
-	 B0j+4zrHRMHOSW1ilOe8R6yqZMnMjQmJxdk9PzyKgpqRaU0ro2g1Z7I04IpwWxAJYD/hG
-	 kxhzayytkDZ7nbND/fF/68eIfpwCFSj0IUiZIXDPHwv4UH0InkBgN6iodgS9/zoJQKjoE
-	 PVTJ71UVsth4MTpC0VsKsbsxGz50bKoszgfTrKzdYuR7/EgiqY3728xX74gcnl+NY7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110473;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=x9fFVRupES/Izc4VMWvZ47qph1bV/Q8Ig7NR+2T9drI=;
+	b=eJrGJ25wUdDjMyqIKHZBKGYH6kLtbl3S6RjUOcU9xxfv17VKuekmR6NXmevEJYTsTozA
+	 dxGclKr/fBEHkR6KDOtEj/ojrzUMLTc8ET+9k1QFvrW9CBKbg/RYRXHYsk27nJSosB41E
+	 QyZCsZoz22JSF5do4YZHuk4eW3ngGirFH96lT3r/IEcQlrc3N3Q6C9bVCNAj0kvsCprew
+	 n9HBw3w6NkILFUtgPRjhAnC+Jy7iv+KUgzZFlKv1Udsfdb0OfGAnS8R4s0fP61w64hJ2P
+	 bcTtUU43mRA0J6Lzh9XmJCPruPCLJsXCjoeRHD7cfWnDCS+3WRh8DZvPuO0GYmj7MTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kcJ55m90;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.71
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011071.outbound.protection.outlook.com [52.101.57.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5ED606A33A;
-	Tue,  1 Dec 2026 07:34:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF7C606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF7C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110444;
-	b=wjUvg6gcJSrta+0Bs0SsvlmH/+vLjGiUNUuF6G7Z8YaL6joF5tZPjcu/xWPcsMM6Hdsa
-	 YH+OVeII5Ca8BIQBYc8NzLanLxxpkQOTqm/PprQGrvzWjCKo5WELXn5usJ1DWOc4PsfaQ
-	 nnmms29nSokwzjSmsnDfTZjnaklR4IlGv5LvOfMPyYrqMoRnIEmRK0JzKJOowCFGvUioK
-	 xpXfns8S+5woc1pHnTfFlqSXCI1Yfqsd5amlZyvQgPQ27mg29GN8VKztAYY4lxQ5Xobs/
-	 AWXE7QPD/PQ4kwD2nnaD8j+D/+mvlMXBHLBQmxyd3MnqKsRqqhA7Ix65ZfE6YNn2/ig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110444;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	b=FgRnl0l/R0B/R9dOXbyHFsnEzeuLppuUlXuTbIbwEOniehIzbVdv5s+1vH1VhcNGRIfJ
-	 SZdmZqTWpweKtO9MaQdBjbDeea6DsFCQbbLpwMnQAOBXItIBoJuI6eP9UrJo8bCGfNE3T
-	 ReOY5Fjp1hvRtMhCXnWb5fedeYxunwzLWCdtpDJlqGAJ4StKFhG+Hw9UaXjskbNWdDTRs
-	 2LUBt5gQ1BQv/vsQ8SMc/09xyDAEpWE7cctrrXrD9ziCTIMG8RAMRTLGWzM4uR0M8poAl
-	 ucA/I2VefjJdDBznkY4RvQqTVswpIuI6tMmgBNPBghlGetx2iA6DT9J3adUg7o2tS9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9C581F000C1;
-	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110444;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=H86YrGM32ZtQR7ZqKHQvBSSnG/RKRkajjMm9mdLCAc/p1aSaE60pPyZWS6M1dYUjh
-	 e11/ExQqam7imYOeROmkhRi44Eifq/+uvb16oIRqKHy6aM22QYw8yFk2sdMVhyi5G8
-	 4ntobHwT/Ud8/dSwfDqKmoaqb3+zyrAYMwf4oLzmQi7c/vNcawHTSNFsOoU9qzqXLg
-	 UE1LevgXET1Vl+hu7qGumk8HAmfpHeBX7VAEwaeuuPg6P+l1Xnv+yaPK0Z7uyRW6LN
-	 D1F2eXUASGg9unpnhQdbiDJ82vEor7i8WShIRyGiD7xx8X6eiMjN+43TW1pbes5Wis
-	 7NRGIgrSmdmew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2CE7F4EC3C;
-	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
-From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Date: Tue, 01 Dec 2026 07:33:58 +0000
-Subject: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kcJ55m90
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F6Nwb58zNo7VAIPhvuKtEjP3+ClbQUm2CjlLpsIhJuaf/px+e4bLpFCbmfTbnNv951zJIoke1a7QQ4GMqnJo4Bmo3gpxfVJfHYjftqjzXBBffC4zH2nsWeaKcqf74YM4UY5qrV+dI528VQqNNGaUxcY4o33MGTQT4EoN5ePfqTiyHQt8rTn5eFcFUbeOGmvIMU5nHgvQotBmrFOZMiQ0DYPjERWLfK6ZZbYv1Qp3wyZ2026Iyab1xMj+n8TBCymztaL6WdalfUtjRX+2sRCaPHlWyyIVXnct8ITvLhErrXuy2MxH6Fgc6suTPuFTBwX+0WznMHelD9zljcxQfWKQ5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=x9fFVRupES/Izc4VMWvZ47qph1bV/Q8Ig7NR+2T9drI=;
+ b=WI2vDaGk9fJqMhB9DNhjm0xU/4rBNmWn00iFUoDfigA7FwF5UODq6aYjuspZh/TmXRGeh8uMt3PZKhfnW9JDtumSpsAshenc0PQ2JbTl0+cqUPD9wh9GSpwudwS2WDxvu4FQmzWQVesVxWjev5Hp4Ky0/gC0W8F71aafCQbuaxDOfTqH9S3dw78AddqVHimxCcQrLXn64L6ELn53UXi4BuWdGQDT+iF52IcyTBt+tg3rmOB5eY93PFWNGsFdPpXJK8n69DVFq9oU5dNgC7MrYhlXID5C+a3VCgRdWO8jTBAVG0p/oLXujG+RPHkoyuepiCg4B6WqBDahYK9nYlJrqg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=x9fFVRupES/Izc4VMWvZ47qph1bV/Q8Ig7NR+2T9drI=;
+ b=kcJ55m90xBIiZZmhD6Igv9U6SJY92XDypR151pntKK/ehvralIjSImPhPZrzazBaR7QH8wwthmr6MBSs7tzRJgbSikcMuUWReCwzAn7i+0OxlsI9qHfvSt3A+Y9BdBJkqBcGmjujFfyChdqpnQjR8TJUiiSR5fSkkxrNhgA9n0FxOArYpQIk17aw7r1DeUgbzOkhxZDvzHpEt9yLBkqnE2frUEPqyW4jGv72KY5Q7gZKvXE19w0oPSupMChzYaneFgTTR+IdEVKHF60af5pGR8CMD8DDlIhFu4JAz97cexhSA4KRxZCgNn2hwM6jBtvzu3mpkSNt7wxklaW2nEP1vA==
+Received: from SJ0PR03CA0363.namprd03.prod.outlook.com (2603:10b6:a03:3a1::8)
+ by PH8PR12MB6748.namprd12.prod.outlook.com (2603:10b6:510:1c4::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 07:34:26 +0000
+Received: from SJ1PEPF000023CF.namprd02.prod.outlook.com
+ (2603:10b6:a03:3a1:cafe::31) by SJ0PR03CA0363.outlook.office365.com
+ (2603:10b6:a03:3a1::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 07:34:26 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000023CF.mail.protection.outlook.com (10.167.244.11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 07:34:26 +0000
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 23:34:10 -0800
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 23:34:10 -0800
+Received: from Asurada-Nvidia.nvidia.com (10.127.8.14) by mail.nvidia.com
+ (10.129.68.10) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 23:34:08 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	<aneesh.kumar@kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava
+	<praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	<linux-kernel@vger.kernel.org>, <iommu@lists.linux.dev>,
+	<driver-core@lists.linux.dev>, Sonang Patel <sonangp@nvidia.com>, "Ankit
+ Agrawal" <ankita@nvidia.com>, <shameerali.kolothum.thodi@huawei.com>
+Subject: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm VSMMU (Part-1)
+Date: Mon, 30 Nov 2026 23:33:52 -0800
+Message-ID: <cover.1796069375.git.nicolinc@nvidia.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,192 +120,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAGZ4DmsC/4WNTQ6CMBBGr0JmbY1T5aeuvIdhIe1QJgFKpko0p
- He3cgGX70ve+zaIJEwRrsUGQitHDnMGfSjADo/Zk2KXGfRJV4i6Un40dXUmNS6TCuKyPXtlXVk
- aNH1jrYasLkI9v/fsvc08cHwG+ewvK/7WP8EVFaoaLWF3Idc15mYHCRO/pmMQD21K6QuFVdt3u
- wAAAA==
-X-Change-ID: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org, 
- Victor Shih <victor.shih@genesyslogic.com.tw>, 
- Ben Chuang <ben.chuang@genesyslogic.com.tw>, 
- Sven van Ashbrook <svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Athira Palliprath <palliprath@chromium.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110441; l=5639;
- i=palliprath@chromium.org; h=from:subject:message-id;
- bh=gMIYpQDU6ivmc0g1/TexZyA30GTV8PG/yXa/urssUQs=;
- b=XDgqGDpiO04/762b45I/5mo/y2yygU+4gx/fc7PWHkyLqWR4+1y0tgT4oOjvZjR1r75qcrjro
- rr7rXGWRZihA2E4H4CYP0zWjnuZInicmY9VK3st//Qgq6euyvYV/prf
-X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
- pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
-X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
- auth_id=1651
-X-Original-From: Athira Palliprath <palliprath@chromium.org>
-Reply-To: palliprath@chromium.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000023CF:EE_|PH8PR12MB6748:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8f14c337-0292-4f08-a3db-08df4f7d86e6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|7416014|376014|36860700016|1800799024|23010399003|11063799006|5023799004|261009223027099003|18002099003|6133799003|3023799007|13003099007|921020|20052099010|260925022911599003|260925021311599003|260925021911599003|261026140227099003|10067099003|56012099006|261102123227099003|261021123027099003|261026121527099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	H3hB6rniJVMUCjxFSSr/WPBwMV4WXgjIwrPR78aHwP6flUFxLCuEMb4ao6eZhM+sMKMo+V5uALV7fDGPb+9eBRTyyazXRHt8XqAeGJuPZMQycE2Kqwz80PCAQsVjtUTP59jJFxymDRO8PS0W654olP42w9cL/dpLpAVqFdillQA1pAJXt6U/UZHnANfRWtQNN8ILKMYLM0GZWlRURB2hRKoQHmRpWeSn+cXB6+q5TnDF5Hi3/fMK1Z2yDMeVe5mMqmFoQzZfuYsSYNDYlthCjbe+UKkk7T2ml8NdRAp9DKEewBL24JD9sIpuHwrXUaND40iUJcHsdYRebIkeGUdMwTse2v4i642KR1dPw9TFT15ADbihSZiPkIYtAdM9v/Cqs8pgqI7wT4u8aw+FF0rtesx8UJqcDt6qdLUvWAmVfHCXJ/A6wQ3JLK9OISmS8eE04RF9CiOsutr8ocQtuN7kAxkM9V78WJad2ys3H/JNS/ApovCmqsI6tHv2y3SLu7SpxUnJ2Je45U697BPYiWQWMr7WhBuFH1R5EVehE8gKA83sGxVZHE3rVKzjssEAHqPLyFJrXguCo0TfjVEFO9zNwkC2ilNDGpaTzbwoLvOI9w7qN/KhofdD/Qtu15kxzkPy8MGQhUESOjsihHOccVg14qSoILNsnOYQFMaT87dnXGDFcczItEbp2XQJK3EkeMEeaAlnG+L+30llYWFC/t7xfqY3xxmFwK2h+jdIpJStt42rGzV1NVKdD5MiaS0uhbMj
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(5023799004)(261009223027099003)(18002099003)(6133799003)(3023799007)(13003099007)(921020)(20052099010)(260925022911599003)(260925021311599003)(260925021911599003)(261026140227099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	zFTR/hSVBNaja334pPkdF9Gst4fZrbFzIRjurQMlXnpXfTa5crTwshmlBoJSzZAH7y1t09fZ4EK8DZws+Xj2JumJtcAwRdoUWDjA1M8aQnMl4aCLJ7u59jPhlRT0v0wBTJjoxYXLPhQVL/8LvvCWwlSMwZuHIHQuJJfCYxbDk7UIDz1bH5G1XX2zzrmhqbf9meYiCGfBkSGUXZBpjIA6fS4S23mWC1jyr06BT5xQN3aUoFP09+AV3vkKe4fV4vojmTO9wAyf9Li9x04bjYLG6GaKiY3gqn3ErK5nM9XhJ7ntG1q8DXNz+0v2PmLJUJ7FNGn/oTPOE40blV0f6dE85dGouhHe7zFUEod2oT0aSuW6gWt5VHOgWM5q5I8fHwSEQCeT4QrrPDjvmiPGXQZw8FhGR9/2zYIEBjQwulWiqkcfla3QZdFl/+KMWKn1a3bM
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:34:26.2369
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f14c337-0292-4f08-a3db-08df4f7d86e6
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000023CF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6748
 
-From: Athira Palliprath <palliprath@chromium.org>
+This series prepares Realm guest IOMMU and DMA subsystems for devices that
+are present but not yet inside the Realm trust boundary.
 
-In gl9763e_runtime_suspend() and gl9763e_suspend(), LPM negotiation is
-currently enabled before SDHCI/CQHCI MMIO register accesses finish, and
-in gl9763e_runtime_resume() and gl9763e_resume(), SDHCI/CQHCI MMIO
-registers are accessed before LPM negotiation is disabled. Because the
-GL9763E has known hardware ASPM/L1 exit and replay-timer issues when
-accessed while L1 negotiation is enabled, this ordering allows the
-controller to enter L1 mid-transition and become inaccessible (0xffffffff
-MMIO reads).
+Inside a confidential guest, we expect that all the iommus are going to be
+T=1 aware; there seems to be no interest in supporting IOMMUs that handle
+T=0 only. This means they only work on devices that have been put into the
+run state and issue T=1 transactions.
 
-In addition, gl9763e_hw_setting() (which programs AXI_REQ, L1DLY,
-HS400_RXDLY, and masks the AER replay timer timeout) is only executed
-during probe and is not restored after D3cold or a controller reset.
+Today an iommu driver assumes it translates for every device behind it: it
+probes the device, takes a translating default domain, and puts the DMA API
+on its page tables. That assumption is wrong for T=0 devices, whose DMA the
+hypervisor translates instead, so the mappings made by the guest are never
+consulted and the device silently stops working.
 
-Fix the ordering so LPM negotiation is disabled (and gl9763e_hw_setting()
-is re-applied) before touching SDHCI/CQHCI MMIO on resume, and LPM
-negotiation is re-enabled only after MMIO accesses complete on suspend.
+To solve this problem, let the core treat each confidential vIOMMU as being
+bypassed by every device associated with it. Part 2 will add the per-device
+T=1 state, along with the transition.
 
-Fixes: f9e5b33934ce ("mmc: host: Improve I/O read/write performance for GL9763E")
-Fixes: 1202d617e3d0 ("mmc: sdhci-pci-gli: fix LPM negotiation so x86/S0ix SoCs can suspend")
-Fixes: 340be332e420 ("mmc: sdhci-pci-gli: GL9763e: Mask the replay timer timeout of AER")
-Cc: stable@vger.kernel.org
-Signed-off-by: Athira Palliprath <palliprath@chromium.org>
----
-Changes in v2:
-- Disable LPM negotiation before calling gl9763e_hw_setting() in both
-  gl9763e_runtime_resume() and gl9763e_resume() so vendor config registers
-  (such as L1DLY) are not modified while LPM negotiation is enabled.
-- Read back SDHCI_CLOCK_CONTROL in gl9763e_runtime_suspend() to flush the
-  posted MMIO write before enabling LPM negotiation.
-- Link to v1: https://lore.kernel.org/r/20261126-gl9763e-lpm-ordering-v1-1-71ce1b4edb89@chromium.org
----
- drivers/mmc/host/sdhci-pci-gli.c | 58 +++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 28 deletions(-)
+While T=0, the device remains outside the Realm trust boundary. Its DMA is
+translated by the host or hypervisor:
 
-diff --git a/drivers/mmc/host/sdhci-pci-gli.c b/drivers/mmc/host/sdhci-pci-gli.c
-index 66452ed8c..5e62d3762 100644
---- a/drivers/mmc/host/sdhci-pci-gli.c
-+++ b/drivers/mmc/host/sdhci-pci-gli.c
-@@ -1880,12 +1880,14 @@ static int gl9763e_runtime_suspend(struct sdhci_pci_chip *chip)
- 	struct sdhci_host *host = slot->host;
- 	u16 clock;
- 
--	/* Enable LPM negotiation to allow entering L1 state */
--	gl9763e_set_low_power_negotiation(slot, true);
--
- 	clock = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
- 	clock &= ~(SDHCI_CLOCK_PLL_EN | SDHCI_CLOCK_CARD_EN);
- 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
-+	/* Flush the posted MMIO write before enabling LPM negotiation. */
-+	sdhci_readw(host, SDHCI_CLOCK_CONTROL);
-+
-+	/* Enable LPM negotiation only after SDHCI MMIO accesses complete. */
-+	gl9763e_set_low_power_negotiation(slot, true);
- 
- 	return 0;
- }
-@@ -1896,6 +1898,13 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
- 	struct sdhci_host *host = slot->host;
- 	u16 clock;
- 
-+	/*
-+	 * Disable LPM negotiation and restore vendor PCI settings (lost across
-+	 * D3cold/reset) before touching SDHCI MMIO registers.
-+	 */
-+	gl9763e_set_low_power_negotiation(slot, false);
-+	gl9763e_hw_setting(slot);
-+
- 	if (host->mmc->ios.power_mode != MMC_POWER_ON)
- 		return 0;
- 
-@@ -1916,9 +1925,6 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
- 	clock |= SDHCI_CLOCK_CARD_EN;
- 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
- 
--	/* Disable LPM negotiation to avoid entering L1 state. */
--	gl9763e_set_low_power_negotiation(slot, false);
--
- 	return 0;
- }
- #endif
-@@ -1939,21 +1945,19 @@ static int gl9763e_resume(struct sdhci_pci_chip *chip)
- 	struct sdhci_pci_slot *slot = chip->slots[0];
- 	int ret;
- 
--	ret = sdhci_pci_gli_resume(chip);
--	if (ret)
--		return ret;
--
--	ret = cqhci_resume(slot->host->mmc);
--	if (ret)
--		return ret;
--
- 	/*
--	 * Disable LPM negotiation to bring device back in sync
--	 * with its runtime_pm state.
-+	 * Disable LPM negotiation and restore vendor PCI config settings
-+	 * (AXI_REQ, L1DLY, HS400_RXDLY, AER replay-timer-timeout mask) lost
-+	 * across D3cold/reset before touching SDHCI/CQHCI MMIO registers.
- 	 */
- 	gl9763e_set_low_power_negotiation(slot, false);
-+	gl9763e_hw_setting(slot);
- 
--	return 0;
-+	ret = sdhci_pci_gli_resume(chip);
-+	if (ret)
-+		return ret;
-+
-+	return cqhci_resume(slot->host->mmc);
- }
- 
- static int gl9763e_suspend(struct sdhci_pci_chip *chip)
-@@ -1961,28 +1965,26 @@ static int gl9763e_suspend(struct sdhci_pci_chip *chip)
- 	struct sdhci_pci_slot *slot = chip->slots[0];
- 	int ret;
- 
--	/*
--	 * Certain SoCs can suspend only with the bus in low-
--	 * power state, notably x86 SoCs when using S0ix.
--	 * Re-enable LPM negotiation to allow entering L1 state
--	 * and entering system suspend.
--	 */
--	gl9763e_set_low_power_negotiation(slot, true);
--
- 	ret = cqhci_suspend(slot->host->mmc);
- 	if (ret)
--		goto err_suspend;
-+		return ret;
- 
- 	ret = sdhci_suspend_host(slot->host);
- 	if (ret)
- 		goto err_suspend_host;
- 
-+	/*
-+	 * Certain SoCs can suspend only with the bus in low-
-+	 * power state, notably x86 SoCs when using S0ix.
-+	 * Re-enable LPM negotiation to allow entering L1 state
-+	 * only after CQHCI/SDHCI MMIO suspend accesses finish.
-+	 */
-+	gl9763e_set_low_power_negotiation(slot, true);
-+
- 	return 0;
- 
- err_suspend_host:
- 	cqhci_resume(slot->host->mmc);
--err_suspend:
--	gl9763e_set_low_power_negotiation(slot, false);
- 	return ret;
- }
- #endif
+    [device: T=0] ===> [hypervisor] ===> [memory]
+        |
+        +-- (guest association) --> [confidential IOMMU: blocking DMA]
 
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
+         Legend: ===> DMA path; --> guest topology and control
 
-Best regards,
+After reaching T=1, the device is inside the Realm trust boundary. Its DMA
+may use the guest VSMMU after RMM binds the device to its virtual stream:
+
+    [device] ===> [VSMMU: S1] ===> [RMM/PSMMU: S2 + DPT] ===> [memory]
+
+As part 1 of Realm VSMMU support, implement enough core infrastructure to
+manage a confidential vIOMMU:
+ - Detect and mark it as cc_private in the core iommu structures
+ - Support devices in T=0 mode by keeping the DMA API in direct mode. The
+   iommu is up and running, but parks such a device in its blocking domain
+   and translates for nothing. The hypervisor owns the whole T=0 path, ATS
+   included
+ - Keep it parked: refuse a translating domain by every route in, whether
+   through the default domain, sysfs, group attach or replace, or PASID
+
+Then implement SMMUv3 support:
+ - Let a CPU-integrated IOMMU declare that its DMA can reach private
+   memory, so coherent allocations and streaming mappings avoid the SWIOTLB
+   shared pool
+ - Identify a T=1 VSMMU using trusted RSI because firmware does not
+   distinguish it from a normal T=0 SMMU
+ - Validate the firmware MMIO range against RSI before activating the VSMMU
+   and allocating its queues and tables from private memory
+
+The series is on github:
+https://github.com/nicolinc/iommufd/commits/smmuv3_realm_guest_p1-v4
+
+Changelog
+v4:
+ * Add Reviewed-by from Jason and Acked-by from Marek
+ * Check cc_private directly in iommu_dma_prepare_msi()
+ * Move the is_realm_world() checks into the probe helpers
+ * Explain why a realm guest cannot use the Tegra241 CMDQV yet
+ * Reword the DEV_FLAG_DMA_CC_PRIVATE commit message per Jason
+ * Rename iommu_using_t0_stream() to iommu_cc_viommu_bypassed()
+ * Rename "confidential" to "cc_private" and make it a bitfield
+ * Keep require_direct, and skip its checks for a bypassed vIOMMU instead
+ * Drop "Introduce TDISP T=0 state", as the hypervisor owns ATS. This also
+   drops the PCI reset hooks and the tdisp_t1 flag
+v3:
+ https://lore.kernel.org/all/cover.1794343501.git.nicolinc@nvidia.com/
+ * Add Acked-by from Marek
+ * Disable and enable ATS for T=0 devices across a PCI reset
+ * Rename dma_require_decrypted() to dma_require_unencrypted()
+ * Explain the minimum STU used to enable ATS while TDISP is T=0
+v2:
+ https://lore.kernel.org/all/cover.1793676742.git.nicolinc@nvidia.com/
+ * Rebase on v7.4-rc1
+ * Drop Assisted-by tags
+ * Drop Aneesh's firmware patch that was merged
+ * Skip Tegra CMDQV implementation in the realm world
+ * Use arm_smccc_1_2_smc() to zero inputs as RMM spec demands
+ * Add missing iommu_using_t0_stream() check in iommu_dma_prepare_msi()
+v1:
+ https://lore.kernel.org/all/cover.1789010941.git.nicolinc@nvidia.com/
+
+Future work
+===========
+
+Part 2 will add the T=1 transition after validation through:
+
+  - TSM, whose guest-side interface remains under discussion
+  - RMM, using the Arm-specific RSI VDEV command
+
+For a multi-device IOMMU group, the first device accepted into T=1 claims
+the group. Part 2 will reject T=1 for every other member.
+
+The current RSI binding validation returns one VSID, so part 2 must reject
+a firmware specification containing multiple SIDs upon the T=1 transition.
+
+Nicolin Chen (6):
+  firmware: arm_rmm: Add VSMMU commands and fields
+  dma-mapping: Let a device declare that it reaches private memory
+  dma-mapping: Keep DMA memory private for capable devices
+  iommu: Let a driver mark an IOMMU as confidential
+  iommu: Use the blocking domain for a bypassed confidential vIOMMU
+  iommu/arm-smmu-v3: Probe a guest-level Realm VSMMU via RSI commands
+
+ drivers/iommu/iommu-priv.h                  | 11 +++
+ include/linux/arm-rsi-cmds.h                | 29 ++++++++
+ include/linux/arm-smccc-rsi.h               | 20 ++++++
+ include/linux/device.h                      |  4 ++
+ include/linux/dma-direct.h                  |  7 +-
+ include/linux/dma-mapping.h                 |  4 ++
+ include/linux/iommu.h                       | 10 +++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 78 +++++++++++++++++++-
+ drivers/iommu/iommu.c                       | 80 +++++++++++++++++++--
+ kernel/dma/direct.c                         | 21 +++---
+ kernel/dma/mapping.c                        | 23 +++++-
+ kernel/dma/swiotlb.c                        |  2 +-
+ 12 files changed, 269 insertions(+), 20 deletions(-)
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
-Athira Palliprath <palliprath@chromium.org>
-
+2.43.0
 
