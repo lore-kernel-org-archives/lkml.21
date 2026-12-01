@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093617;
-	b=xu5N2XHK2JhI3dbt3u4+1KREu4XCo3BhRlq/PsaQUfipedhS4M2JhlZT5rqF4hqpPGpA
-	 vpicdXjkewVg5uj8x4btQNTTCU7NxtQQDJF3IFFEN42wCV33qQcz+FsiJA9F60CEEwkzt
-	 VQ7NYm8QupF1B8nmMV8TtC0VIE+S0lbwBsIkc0+IpDJ++b5gWsKPSbCUmTOtLMjTklu+1
-	 ExOClyfKRKW7woUMhbB8e0yPMAnHFP75bPhAh8/xAIcXjUJTDOipwjmd5bTv59f8Ndqzb
-	 FrxLSlj9hpS4ZLNY3Thv/KvyZYdIUctS+IUpuczgmw7P7eJWnCCE7iAhE7z8jMMMy1Q==
+	t=1796093638;
+	b=wOxn5BOFxEZew7ioRQK/b6P/udX03gTzM+YDHolSQUz7/UrqOEQrAwmZQZ+/6PnHMj/V
+	 kzasHWeHS17yM+FtNFLWn/flKb5PN+BPljbrCdCFg5nLZ06Y2NrwjOs3hxWaLla64bk2V
+	 3ntluAY02n2s5L4oBK5fovSGw2YnQuTWkY5/JCTmjwiY6ORJA+JJUlPqw22x6jukh0F43
+	 tp2VgtYFofquvSNIP+C9OUcebaNMe/Pzz9Nb56FUWNoO0MldnDy2NctxyVIwpBmNeM+WL
+	 MmF9bXk/M4qQYpS7P5CpDrR9wvO+IkSkLvpjuTYGDK9kvCYzTDACL5gmWTiFLl1sXYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093617;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yP+Jh9D2L6cf4oouoLPIfJun0kylTDrzdzuej5TSfUM=;
-	b=ogq25je0UqBGub5r9gyXK8Gw8qRk1Ye3uNQvsmCtRmD1m2ftdNF+rP687eLcdq6klYLQ
-	 J+gCj0Ja4Sq3u+9a2sA7ICY04t2Ya8zbncsayf+gVbUIzMmrVgxZrn6rNaU0wkxKv88Eu
-	 BbprVv8l/lA2EwWjoZ4da/hWTAi/986c1xR7aQTlnq6taa0HI2CAwimClJ1/4ngtqA0I2
-	 K05NH2y9nH7imwVGZOBa0zfhAb8AnUl3WgcrWZEk5w2qoj6lEEmwl7KqV56ZALWIhlQ0N
-	 rmNr4k7FpYduDgRX2I88R45chEe+dqbsL+cRi0ofVtNlqWCiu2uJqd8hRBsMr2PwyvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093638;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ApGBVwNSYbiDJPuYsMh6ZaHVIs77CPt1jHiC3Jomjls=;
+	b=WTyW8WOJTqFEYLRGB1ddXLWX1M18fd5r4cD+tpgqNOa+B82bksp4wH6WFGLRsaJONe8O
+	 C7yBqBXPwFOM9ceZ/lOvMVyhfgBL6Nf/xE1ok4HQMVqAPZI0CK+Z+CMQ5dSLCYNtRpOSl
+	 36rH5GdIQGpZfa20F3cApJJgbFSX/icSAZ1Y4RWm/cCq8QBU60RU2QFVacKGj0NVDrlPi
+	 KHNyxirMiZDaVvnRfqlk38r1P68EXuswZO3A44Uw4uLK0aCuxYg30bmu1rgN33kGu14oC
+	 tQD9EL06QFAesxQNK1YER+L4DaxRkmZs5f0IovhkS90HILyjNcITvbZvTWpF3MGHTbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoOdDE2P;
-	arc=none smtp.remote-ip=91.218.175.192
-Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IvEIVmmM;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506A8606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 506A8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1759606A31A;
+	Tue,  1 Dec 2026 02:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1759606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoOdDE2P
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=X1K0gD0b/sNJe2kIToYzkHHNog6yR1MwrM5fdniMR5k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796093613; v=1; x=1796698413;
- b=hoOdDE2Pb6D+MSX1btgxSzljlYZ5H4Ry/Yiw38Gr1o51veVoJkCEtgygDDljF23EzLFbVyGY
- nq0/VXK6qxVtMZmQwhDdmnm9htx/LOq3B/qQ0CobIeGz2ao22CP/H8DAU5pFrx3LRU9Xqu5WldT
- 7t9NmMDR+2+bhn+VB0+5i/k8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 0c7c75fa7ccb709c;
-	Tue, 01 Dec 2026 02:53:33 +0000
-X-Mizu-Trace-ID: 0c7c75fa7ccb709c
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 10:53:21 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	Andrea Mayer <andrea@common-net.org>
-Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
- for SRv6 End.X
-Message-ID: <aw42oTMEOCMvC22o@fedora>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
- <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
- <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IvEIVmmM
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E89BBD0;
+	Tue,  1 Dec 2026 03:51:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796093472;
+	bh=E3nLAYf74O9bFb4YoT7qhRDMkp0IgD46pq++TllDdyg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=IvEIVmmMFqPWltvECYs1XgSKoVfZRpnNvz3Cl4eMWGFlvhclAGyPuN1PL+xN1ircn
+	 S07f8BcxaW1qJmMk8HtAG9bW/0V16WQ9UvJtFlaMbViWz4EpGgsNFo38mspJdHzKkO
+	 4PyXlt1o8aOX2KAorsc3woKUse5kRgVfqR6bh2XI=
+Date: Tue, 1 Dec 2026 11:53:43 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Ricardo Ribalda <ribalda@chromium.org>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] media: uvcvideo: Use USB_DEVICE_AND_INTERFACE_INFO
+ macro
+Message-ID: <20261201025343.GL24781@killaraus.ideasonboard.com>
+References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
+ <20261002-uvc-sorted-v1-1-65f52e4d7e16@chromium.org>
+ <20261130133458.GC91231@killaraus.ideasonboard.com>
+ <CANiDSCtadrjWaoB=z3DnUmKb=bgdGbB6L-x9+nM3N-fK2eMOGQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,244 +65,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+In-Reply-To: <CANiDSCtadrjWaoB=z3DnUmKb=bgdGbB6L-x9+nM3N-fK2eMOGQ@mail.gmail.com>
 
-Hi Andrea,
-On Tue, Dec 01, 2026 at 01:14:21AM +0100, Andrea Mayer wrote:
-> On Thu, 26 Nov 2026 14:27:27 +0800
-> Hangbin Liu <hangbin.liu@linux.dev> wrote:
-> 
-> Hi Hangbin,
-> thanks for the v5, and for all the work across the versions.
-> 
-> The main points are on the commit message, setup_rt_unreachable() and
-> the probe helper. The rest are smaller points.
-
-Thanks for your review. I'm really not good at documentation :)
-I appreciate your help. I will update them with my best effort.
-
-> 
-> > From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Mon, Nov 30, 2026 at 02:50:34PM +0100, Ricardo Ribalda wrote:
+> On Mon, 30 Nov 2026 at 14:35, Laurent Pinchart wrote:
+> > On Fri, Oct 02, 2026 at 03:29:05PM +0000, Ricardo Ribalda wrote:
+> > > It makes the code arguably nicer and also add some structure that we can
+> > > later use to automate checking for the quirks ordering.
+> > >
+> > > It also introduces a new macro UVC_INFO_VERSION to make the code even
+> > > nicer.
+> > >
+> > > This does not introduce any change in the code:
+> > > $ diff <(objdump -S drivers/media/usb/uvc/uvc_driver.o) \
+> > >        <(objdump -S drivers/media/usb/uvc/uvc_driver.o.patched)
 > >
-> > Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
-> > the same PSP policies as the End scenario, alone and combined with
-> > NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
-> > rt-4 towards rt-2, 2>h towards the host).
+> > Wow, I didn't know anyone still used non-unified diffs :-)
 > >
-> > Teach the policy helpers about <nodeid:op:act> elements:
-> >   - __get_srv6_node_id() and __get_srv6_adjacent_id() return the node
-> >     and adjacent id
-> >   - __get_srv6_rtcfg_act() extracts the action
-> >   - __get_srv6_act_cfg() derives the End.X next hop (nh6)
-> >   - __get_srv6_param() takes the behavior parameter (adjacency for
-> >     End.X, 0 for End)
-> >   - __get_srv6_func() picks the Function for an <act> <op> pair
-> >   - build_csid()/get_rt_sid() encode the parameter and adjacency into
-> >     the SIDs (e.g. fcbb:0:34a9:: is End.X on rt-3 towards rt-4)
-> >   - __check_srv6_rtcfg() validates each element node against the
-> >     behavior with a per-act regular expression
+> > > 2c2
+> > > < drivers/media/usb/uvc/uvc_driver.o:     file format elf64-x86-64
+> > > ---
+> > > > drivers/media/usb/uvc/uvc_driver.o.patched:     file format elf64-x86-64
+> > > $
+> > >
+> > > Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+> > > ---
+> > >  drivers/media/usb/uvc/uvc_driver.c | 704 ++++++-------------------------------
+> > >  1 file changed, 107 insertions(+), 597 deletions(-)
+> > >
+> > > diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> > > index cbc14569716b..b789bc55e02b 100644
+> > > --- a/drivers/media/usb/uvc/uvc_driver.c
+> > > +++ b/drivers/media/usb/uvc/uvc_driver.c
+> > > @@ -2539,6 +2539,8 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+> > >  #define UVC_INFO_QUIRK(q) (kernel_ulong_t)&(struct uvc_device_info){.quirks = q}
+> > >  #define UVC_INFO_META(m) (kernel_ulong_t)&(struct uvc_device_info) \
+> > >       {.meta_format = m}
+> > > +#define UVC_INFO_VERSION(v) (kernel_ulong_t)&(const struct uvc_device_info) \
+> > > +     {.uvc_version = v}
+> > >
+> > >  /*
+> > >   * The Logitech cameras listed below have their interface class set to
+> > > @@ -2549,556 +2551,195 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
+> > >   */
+> > >  static const struct usb_device_id uvc_ids[] = {
+> > >       /* HP Webcam HD 2300 */
+> > > -     { .match_flags          = USB_DEVICE_ID_MATCH_DEVICE
+> > > -                             | USB_DEVICE_ID_MATCH_INT_INFO,
+> > > -       .idVendor             = 0x03f0,
+> > > -       .idProduct            = 0xe207,
+> > > -       .bInterfaceClass      = USB_CLASS_VIDEO,
+> > > -       .bInterfaceSubClass   = 1,
+> > > -       .bInterfaceProtocol   = 0,
+> > > +     { USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
 > >
-> > Reuse the existing psp and next-csid,psp helpers for End.X, and add a
-> > consumed-SRH test that inserts the extra SRH on the ingress router,
-> > since the End.X policy forces the next hop.
+> > We could introduce a UVC_DEVICE_AND_INTERFACE_INFO() macro:
 > >
-> > Install unreachable routes in table 90 for the next SID of each End.X
-> > hop under test, so that a broken End.X that falls back to End fails the
-> > lookup while a working End.X still forwards via nh6.
+> > #define UVC_DEVICE_AND_INTERFACE_INFO(vend, prod, pr) \
+> >         USB_DEVICE_AND_INTERFACE_INFO(vend, prod, USB_CLASS_VIDEO, 1, pr)
+> >
+> > to further shorten the lines. However, there are 9 entries that use
+> > USB_CLASS_VENDOR_SPEC. Would keeping USB_DEVICE_AND_INTERFACE_INFO()
+> > foor those break your sorting tool ?
 > 
-> If I read the setup right, the routes are not for each End.X hop,
-> only for the ones on rt-3 and rt-4 from hs-1 to hs-2. These seem to
-> be enough, as on these hops the packets take the paths of
-> input_action_end_x() without flavors, with the RFC 8986 flavors and
-> with the NEXT-C-SID shift. Thanks also for the route on rt-4 for
-> (i.c), which is the one for the shift.
-
-Yes, I will update it.
-
+> Yeah, I think it will break the nice sorting rule as is, or it will
+> require that we use an obscure regex
+> https://github.com/google/keep-sorted#regular-expressions
 > 
-> >
-> > Extend test_kernel_supp_or_ksft_skip() to probe End.X psp as well as
-> > End psp. Failures after a successful probe no longer abort the run, and
-> > when End.X psp is missing the scenario is skipped through
-> > log_test_skipped() so it still appears in the summary. iproute2 already
-> > supports the PSP flavor with End.X.
-> >
-> > Add the packet path to each test section so the route taken by the
-> > traffic is clear.
-> >
-> > Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> > ---
-> >
-> > Hi Andrea, The changelog line is getting extremely long. Please let me
-> > know if you'd like me to split this into smaller pieces. Thanks a lot
-> > for your kind review.
-> 
-> To me most of the changes look tied together. The new helpers are
-> added for the End.X elements, and without the End.X scenario their
-> End.X parts would have no user.
-> 
-> One part that could be split out is the read back of the route in
-> the probe. It also applies to the End probe, which is already in the
-> tree, so it could be its own patch, before this one.
+> I'd rather relax the 80 column rule for the quirks... but you probably
+> won't like that.
 
-Sorry, which probe do you mean? I didn't get.
+I do actually :-) Assuming you mean USB_DEVICE_AND_INTERFACE_INFO() on
+one line followed by .driver_info on a second line.
 
-> 
-> Just an idea on the length of the message. The other paragraphs
-> already say what the tests cover, how they catch an End.X that falls
-> back to End, and when they are skipped. IMHO the list of the helpers
-> is the part that could be shorter, for example a few lines on what
-> changes in the elements and in the SIDs, such as the adjacency in
-> the End.X SIDs (e.g. fcff:3::400a, fcbb:0:34a9::).
-
-Will do.
-
+> > >         .driver_info          = (kernel_ulong_t)&uvc_quirk_stream_no_fid },
+> >
 > > [snip]
-> > +# Set up an unreachable route on a router so that a lookup of the next SID
-> > +# fails under End, while End.X still forwards via its adjacency (nh6).
-> > +# args:
-> > +#  $1 - router to configure
-> > +#  $2 - adjacent router, or a NEXT-C-SID node list (e.g. "4" or "4>2,2>h")
-> > +#  $3 - operation <op> of the element (e.g. "psp" or "next-csid,psp")
-> > +setup_rt_unreachable()
-> > +{
-> > +	local rt="$1"
-> > +	local adj="$2"
-> > +	local op_type="$3"
-> > +	local net_prefix
-> > +	local devname
-> > +	local nsname
-> > +	local sid
-> > +
-> > +	nsname="$(get_rtname "${rt}")"
-> > +
-> > +	case "${op_type}" in
-> > +	"psp")
-> > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
-> > +		devname="veth-rt-${rt}-${adj}"
-> > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
-> > +		ip -netns "${nsname}" -6 route \
-> > +			change unreachable "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		defer ip -netns "${nsname}" -6 route \
-> > +			change "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}" \
-> > +			via "${net_prefix}::${adj}" dev "${devname}"
-> > +		;;
-> 
-> This case changes the underlay /32 into an unreachable route and
-> restores it in the defer. As in the next-csid,psp case below, an
-> unreachable route for the exact address, e.g. fcff:4::2af1, would
-> leave the underlay /32 as it is. Or am I missing something?
 
-The psp and next-csid,psp use different unreach route
+-- 
+Regards,
 
-psp use fcff:4::/32 or fcff:2::/32
-next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
-
-The previous routing on rt3 for End is
-fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
-
-I changed it to unreachable so End.X doesn't read the nh via it.
-
-> 
-> > +	"next-csid,psp")
-> > +		sid="$(build_csid_container "${adj}" "End.X" \
-> > +			"${ENDX_CSID_PSP_FUNC}")"
-> > +		ip -netns "${nsname}" -6 route \
-> > +			add unreachable "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		defer ip -netns "${nsname}" -6 route \
-> > +			delete "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		;;
-> > +	esac
-> > +}
-> 
-> If the /32 is not needed, why not make the function take two
-> arguments, the router and the element of the next SID, as in the
-> Policies? For example:
-> 
-> 	setup_rt_unreachable 3 "4>2:psp:End.X"
-> 	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
-> 
-> The SID could then come from get_rt_sid() or build_csid_container(),
-> as in __setup_rt_policy().
-
-The when defer the PSP route, we need nh6 addr and device name.
-If we take the total element like "4>2:psp:End.X", we still need
-to get the  "4>2" part first then call __get_srv6_adjacent_id() to
-get the "${adj}", I think it takes 2 more efforts.
-
-I can make the function take 2 arguments if you want.
-
-> 
-> > +	setup_rt_unreachable 3 4 "psp"
-> > +	setup_rt_unreachable 4 2 "psp"
-> > +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
-> > +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
-> 
-> If the function keeps its three arguments, the exact address could come
-> from "4>2" in $2, and "2>h" would keep the two calls in the same form:
-
-Hmm, you want to add exact unreach route for PSP. e.g.
-unreachable fcff:4::2af1 on rt3? That OK for me. I think
-unreachable fcff:4::2af1 and unreachable fcff:4::/32 take the same effect
-on rt-3, no?
-
-> 
-> 	setup_rt_unreachable 3 "4>2" "psp"
-> 	setup_rt_unreachable 4 "2>h" "psp"
-> 
-> "psp" can stay, as it is already the <op> of the element of the next
-> SID, 4>2:psp:End.X.
-> 
-> > [snip]
-> > +test_kernel_supp_or_ksft_skip End psp
-> > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
-> 
-> Here the helper exits for End and returns for End.X when the action
-> is not supported, but its name says that it skips. In v4 the probe
-> was inside this helper, while in v5 it is on its own, in
-> __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
-> the probe be renamed, for example to check_kernel_support(), and called
-> directly by the End.X line, as check_srh_match_support() is? Then the
-> helper could always exit when the probe fails, and the test results
-> stay the same:
-> 
-> 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
-> 	# the action with the flavor is not supported.
-> 	test_kernel_supp_or_ksft_skip()
-> 	{
-> 		local action="$1"
-> 		local flavor="$2"
-> 
-> 		if ! check_kernel_support "${action}" "${flavor}"; then
-> 			exit "${ksft_skip}"
-> 		fi
-> 	}
-> 	...
-> 	test_kernel_supp_or_ksft_skip End psp
-> 	if check_kernel_support End.X psp; then
-> 		HAS_ENDX_PSP=true
-> 	fi
-
-OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
-Maybe let End also calls check_kernel_support and exit directly? e.g.
-
- 	if ! check_kernel_support End psp; then
-		exit "${ksft_skip}"
-	fi
- 	if check_kernel_support End.X psp; then
- 		HAS_ENDX_PSP=true
- 	fi
-
-If make it shorter
-
-! check_kernel_support End psp && exit "${ksft_skip}"
-check_kernel_support End.X psp && HAS_ENDX_PSP=true
-
-Thanks
-Hangbin
+Laurent Pinchart
