@@ -1,122 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137309;
-	b=3Yr81kcQVVd9vf93B1kRORgTWcYvlneK16KH34Yly6NgZtwRvH6P8T8ss87wYRlY0gc9
-	 stlsCINSb76UuFcrKGx5ca1NGanzqM1cdKcfubMUTMpZTB1fswLcUFz07+ERa6iABFnpW
-	 +kFRnhtPZLVLCbLK3tnoLRICG3QklMY+PDZKofytdjQsggtT3KNTmf+1gadlwBweBZVGK
-	 BqGBe7AHn8LMUWtPK2ieD5ubq6mypdO+fGPsg+U+aBlyk/bOaCfQUDY7STx4J9xUs5Md6
-	 a3C00NkmGvqwyad/1VIpM3zJYvqqOMTyRHaeRVoPdQOjNFR0qyZ0OoJxRaduWOcnSTA==
+	t=1796137313;
+	b=cjeOsNz94pCamaktsDVL5eArWVLZlav/0GPmMJWSAhuEBq8aHK1ovaOZeONSK/7hSTnU
+	 xhteoS3IBNQDCHkRWa50f1a80JAOaNmasXH+whVgDbqJ6irkJDFJ4mMqMdiSGaLrxP/hW
+	 qkcgGwpGUGXLCPUgA2hF0/CjjkPd5tZk7OIlVud1BIA2e5RajAzydL39UfftlZaQEE1iE
+	 6rnPPLc8rfatZ8r07VY35xGdWHpDX7sxBuLeNRwR+GHNgHqeZCOYnCMS44cWVEPKJj2xN
+	 uWtbrfhZKcafeOKIPB4JobLXxfTGX64vs68V1BcftpyRg3Eyz5lQH5NK5Ya0BOds44w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137313;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-	b=WPVUnrZXICuLuenmfZqZAQbsyPnNHBGbq4Wljgj9wnNnp6svJN7gIzwkUTXdRPRYx8cW
-	 ZlkeB8jJ/G6z1fuxdLkxLmVrELJIsY0rdoOfJSElbdYI89CH1swauKkbkUfweYJ2U+0nf
-	 PWPsDTaHNUnUGHkNUU8jaO5nx05+aOcuuBD2UWjCBJZJn4ofiNynQxmRzP+XwUGaL56Tx
-	 9Rufvoi/KHG47w0E+bsoXQFFgAB/f8RLGiFCz88ZBkQPWJyDoUaU6SN2RXO1yiJLC/mOx
-	 TFHLjTClFztzri3Kgn3FYABs/wWAz0a6Kn//w3Nb5fL/ibma9nQPMgjMLGrMrNG1Jww==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gm5aVTxKW+/Xhv/f3n8F5HwdpXU/juwsUz385Qj6XuU=;
+	b=0Yz+iylHDiGP86FNA6ygFFUdPrEmpJWetIRaosWuLwStE+7z08Q/a62QRCoQQkA5NO17
+	 xQrPwlysS9WamemNF+2JTNgah7D1E6W6hQ7gwT3sTI8YUwoijLGkGA3Il55oYdmKF9V++
+	 8UZ7Awsyaguj92c9lSsJyS1CmHRZH4Z0kV7qbiFa0tjCIQmx351Y4tGYwmsWeA7cky7fw
+	 vh5H5okYC7hhOtcQVGfILyse4NfenkPCY0dwA5/GSr0dtiZ7hftQmSLTcBCskzQDN1nk5
+	 xaONooFR+aigZjOFfpr7ebSLNHCxbY8EtkAXpUZhZk+WNty8repVVE04KExzv48lp+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKy35F8v;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OA4istTW;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B56606A322
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B56606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92375606A33D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92375606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKy35F8v
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso109679825e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:01:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OA4istTW
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c4d4d318759so301663166b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:01:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796137308; x=1796742108; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-        b=bKy35F8vVIyKDpvkpsyi8Kc7RQdhTNzQisOKCdV6SgFBffvv7WxNPJp5OiKXNGUZSz
-         ohb4W40tlyMzbNdAi++U2L9dlNxr2ArO2LCZ2Uq10lcofv2R6f620+uNZVfrFWg/bgQe
-         Q1S0dDs9rPIJkkkrx+Uz9ZMscL75xkVIcTNUZV++P8TJHJVN7p+gjTI2sOCPeCcJgCaS
-         bQRDCYGREZwaJCrOdcnDVRU9ucajcrbh2ye77yFtDCEjJgZorHjl6XXo+7idd1llTXC+
-         ZOjltlPCD3CiGCnyrbLvgbVE6z0ydJ1LgKzgeULwMZwI8UShJwEc31dvnRKDq/HJuBMP
-         d7IQ==
+        d=google.com; s=20260707; t=1796137311; x=1796742111; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gm5aVTxKW+/Xhv/f3n8F5HwdpXU/juwsUz385Qj6XuU=;
+        b=OA4istTWgSpph4zB1HWPEpDmxLCcZZNr/31HOfQT2s4R4Qo6p/WUp8EzbcM2GgOpif
+         EbQzPl9ZW7zJSWeIKO45Rzt70efPkKqd1QZYxuMIm2rkss5SlXRL33ImKVnLpxtCOX7d
+         5ZT/kH8w30yMSqeTWjXULK3XpI+zb5eRTPDecOQYP3hoC2J1vXprZ62OqS75Kr0g6mr3
+         aB3UXz38lnK2sw6hmXArhAy30aXe9L+UQGV54GWocQdwO09oMV5Sp+yK1xJ24UgmVoIG
+         xDTNJOx50viWBXuuUsYb4fTA+7RwxlJWxHW/x2oszk4YFz3ufnZ90OcRRe6Dr3JCIc7H
+         A1+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137308; x=1796742108;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OLtgDamrUOkr8cX0SItt5prjLtRrPFhgZsjw5zvkHDY=;
-        b=O/BqJZBp77FC9Fz93x7Bflzih06wGxR/trldk2Z3J/cvE7CWHRi1xc7OhUDNKWNISR
-         XaxNv2fdcBqw4OBnGzFU0HguvfvtajmZ6zZCsJTDMPE4hCgrZsCYrYU6CztX00wZnq7O
-         DUyGRO5CH+KtlSYi1cjBtQc4+GQ1qgIgBWb5XxJsS4tpMsTMVQJAVfmAOiJ3G+3t4vFR
-         OTIKYKr6gQy5cN/3LC1FWcXdPSQ1kzuy5PoT57J38g6KVpH0xgtS1Z9lahftw1kxu9iq
-         iF+MYRYAif/2S54ghj27NSc9p1T5utT8/U7U2+8EMUnzHU9IgHik/M20QMiz7oxqsAX6
-         ySdg==
-X-Forwarded-Encrypted: i=1; AL+hErHdl9451AKtEZnvZvL3Hr652zLMOJSdebEtt8G55A5l+MB0Y57n5CsryeR5zII8lF/wFp4Sh1cHZkOvzfg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DOHVadTO5nYqr4mQN60wjgMVUx3tzNyOH8QwmH57+PE9X8Zsb
-	U/KIy9gB1gRAjBUJpurWvSoQ/mdmov3DxTwGAA8RY9ti2tvGohZOPZI9
-X-Gm-Gg: AZFdTZfxzPStLhnKHNr9/NGJx70YG/R+Q9lx2NtHEykMVeFSuz1eQYEgdeGhnv1dKz0
-	n4C9dXIwA5sm3377fRgs12yQLqffdvSnhG4JiwiER2H3GpJeGplTTAieeWKWnYeJ8Y4bg5Ah0K7
-	9wa/zy4qM0ZMWqHSKAYEqXFHUYVLy+ti1lextG8liuBjv/B3LB+P9KitYsSEl3gCX+5mvEf+2yY
-	uEM4fgnLbBoRY0p3nUoz6kJ4PHnu17v/kYMZe3vbEynjaDKiDBJjDtFxBt7g7UnI3ie+/H/oHaw
-	/+Qwb34cSDfvoyiBdT9AlOfBSKWbt20JHLTIGKRrOjygPtFeJS32/5ZwbwmrGp+EHQzb76ulWRo
-	D6wFswsq+10e1XlgtgB9u7K/0VJdDagK408lSKVMon4nvwqLiZVb6TlGkIiy8gzNi31nHCPSK4r
-	YbltZvO49UoOsXAApcJroV1nF4FtkCkr9dkdgyvXhC+jXD0IwywGUtxvAD39LnZVg1KZlIcACl5
-	lMVCyEQDhZqKlvYtAoAfFLi6zBhe//gS3/l5IQaXC9bQGlA+ibQq00BX2LUve5sjKrvzYOsTvIC
-	BSIPH1N0mkM3GOf8uppwa4Z4vD2Y8ds=
-X-Received: by 2002:a05:600c:8884:b0:4bb:c9f8:adc with SMTP id 5b1f17b1804b1-4bbc9f80be9mr84968175e9.1.1796137306000;
-        Tue, 01 Dec 2026 07:01:46 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88f148aasm412670985e9.0.2026.12.01.07.01.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:01:45 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	jose.exposito89@gmail.com,
-	Jonathan Corbet <corbet@lwn.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Lucas De Marchi <demarchi@kernel.org>,
-	Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <nick.desaulniers+lkml@gmail.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	sebastian.wick@redhat.com,
-	victoria@system76.com,
-	thomas.petazzoni@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v7 09/43] Documentation: ABI: vkms: Add current VKMS ABI documentation
-Date: Tue,  1 Dec 2026 16:01:32 +0100
-Message-ID: <aw7hQYfQpZDqv2RR@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261126-vkms-all-config-v7-9-21194cda2468@bootlin.com>
-References: <20261126-vkms-all-config-v7-0-21194cda2468@bootlin.com> <20261126-vkms-all-config-v7-9-21194cda2468@bootlin.com>
+        d=1e100.net; s=20260707; t=1796137311; x=1796742111;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gm5aVTxKW+/Xhv/f3n8F5HwdpXU/juwsUz385Qj6XuU=;
+        b=R9qzlf544LRqXJ7tEwiQ4SL2Yzcw9QNW9f+gams3zwvHbQ6mutHd6ts8Bz8MRQjxDH
+         ahoIrGr7xSA1EOno5Dh2AvTeWYkONoa+fG8HJS6PHH5er6e54+eZ/mGr+R2HW7XG2CoR
+         95xM1JGEfLty/MRbBOVfe58rEGeeFntdgpagT9BSwS2zp/Ooog1C8qeT4p8wvQhGsJBP
+         nE2ezfcVcXrXXOvu/VYDb8jsHNOSPpYd/N0/oaYiP2R1KieyYEpgiRFihSkOYWdzA/15
+         uKmqz5SEd2KQu7sG3fyu0payKZcghI5jlGveivPOOhUJOOPxySAhzTwauRtwszB5AVut
+         nm9g==
+X-Forwarded-Encrypted: i=1; AL+hErFJ3SIxbrECk4Lu+MuM1YRw+9+gn+K+BTB+ConOfV2MaGmjozwFBzfApiEyWtYfhaN5Hrx08bhthrDTIuQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DCI4zyd75AziVdd+Udrp7B09jJBoM98O0KViCev1NhDK+IFfc
+	/o+J5M9N4MxGUYWbh405fAIO8FK2tXTrrPA+oa2V++FFgQ/KGMhz1Gkv5H9AO6cns3eqe+mP7HT
+	c7g==
+X-Received: from ejbdv22.prod.google.com ([2002:a17:906:b816:b0:c51:f2fd:e1a])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:eec2:b0:c51:f757:12ec
+ with SMTP id a640c23a62f3a-c51f7574663mr857532766b.8.1796137303654; Tue, 01
+ Dec 2026 07:01:43 -0800 (PST)
+Date: Tue, 01 Dec 2026 16:00:56 +0100
+In-Reply-To: <20261201-mte-page-optim-v1-0-322b9e4096c7@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,152 +79,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261201-mte-page-optim-v1-0-322b9e4096c7@google.com>
+X-Mailer: b4 0.14.3
+Message-ID: <20261201-mte-page-optim-v1-5-322b9e4096c7@google.com>
+Subject: [PATCH 5/5] arm64: Use ARM64_HAS_DC_ZVA for MTE page tagging
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:28:52PM +0100, Louis Chauvet wrote:
-> VKMS recently introduced a ConfigFS API to configure new devices.
-> Add proper ABI documentation.
-> 
-> Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
-> ---
->  Documentation/ABI/testing/configfs-vkms | 123 ++++++++++++++++++++++++++++++++
->  1 file changed, 123 insertions(+)
-> 
-> diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
-> new file mode 100644
-> index 000000000000..26e7f81b5b7d
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/configfs-vkms
-> @@ -0,0 +1,123 @@
-> +What:		/sys/kernel/config/vkms/
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +        This group contains sub-groups corresponding to created
-> +	VKMS devices. Creating a device named "vkms" fails with
-> +	-EINVAL: that name is reserved for the default device
-> +	created by the create_default_dev module parameter.
-> +
-> +What:		/sys/kernel/config/vkms/<device>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the VKMS
-> +	device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	connectors of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	connector <connector> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/status
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Connection status of the connector. Possible values:
-> +	1 - connected, 2 - disconnected, 3 - unknown. Changing
-> +	the status triggers a connector hotplug if the device is
-> +	enabled.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible encoders
-> +	for this connector.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	CRTCs of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs/<crtc>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	CRTC <crtc> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/crtcs/<crtc>/writeback
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Enable or disable writeback connector support for this
-> +	CRTC. Value: 1 - enabled, 0 - disabled.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	encoders of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders/<encoder>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	encoder <encoder> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/encoders/<encoder>/possible_crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible CRTCs
-> +	for this encoder.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains sub-groups corresponding to the
-> +	planes of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains attributes corresponding to the
-> +	plane <plane> of the VKMS device <device>.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/type
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Plane type. Possible values: 0 - overlay, 1 - primary,
-> +	2 - cursor.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/planes/<plane>/possible_crtcs
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	This group contains symbolic links to possible CRTCs
-> +	for this plane.
-> +
-> +What:		/sys/kernel/config/vkms/<device>/enabled
-> +Date:		Nov 2025
-> +Contact:	dri-devel@lists.freedesktop.org
-> +Description:
-> +	Enable or disable the VKMS device. Value: 1 - enabled,
-> +	0 - disabled. Enabling validates the device configuration
-> +	and fails with -EINVAL if it is invalid.
-> 
-> -- 
-> 2.56.0
-> 
+Use ARM64_HAS_DC_ZVA to static branch to either the STZGM- or DC-based
+backend of mte_tag_clear_pages() and split __mte_tag_clear_pages
+accordingly.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+Do this from the thin mte-tagging.h inline wrapper so that clients
+directly call into the appropriate routine. This gives an always-safe
+mte_tag_clear_pages() since alternative_has_cap_likely() defaults to
+false i.e. STZGM, which is always available when MTE2 is supported.
+
+Note that we still read DCZID_EL0 to extract the block size, which a
+later commit will optimize out.
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+ arch/arm64/include/asm/mte-tagging.h |  7 ++++++-
+ arch/arm64/lib/mte.S                 | 26 +++++++++++++++++---------
+ 2 files changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
+mte-tagging.h
+index 944636ef3559..eb93e4c44db6 100644
+--- a/arch/arm64/include/asm/mte-tagging.h
++++ b/arch/arm64/include/asm/mte-tagging.h
+@@ -8,6 +8,7 @@
+ #ifndef __ASM_MTE_TAGGING_H
+ #define __ASM_MTE_TAGGING_H
+=20
++#include <asm/alternative-macros.h>
+ #include <asm/mte.h>
+=20
+ #ifdef CONFIG_ARM64_MTE
+@@ -22,10 +23,14 @@ static __always_inline void mte_tag_pages(void *addr, u=
+nsigned long npages,
+ }
+=20
+ void __mte_tag_clear_pages(void *p, unsigned long n, u64 t);
++void __mte_tag_clear_pages_dc(void *p, unsigned long n);
+ static __always_inline void mte_tag_clear_pages(void *addr,
+ 						unsigned long npages, u8 tag)
+ {
+-	__mte_tag_clear_pages(mte_tagged(addr, tag), npages, tag);
++	if (alternative_has_cap_likely(ARM64_HAS_DC_ZVA))
++		__mte_tag_clear_pages_dc(mte_tagged(addr, tag), npages);
++	else
++		__mte_tag_clear_pages(addr, npages, tag);
+ }
+=20
+ #else /* CONFIG_ARM64_MTE */
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 7d971dd1a36e..962a8f4eb63c 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -25,14 +25,13 @@
+ 	.endm
+=20
+ /*
+- * dczid_bs - set \bs to DCZID_EL0.BS and branch to \dzp_label when DZP=3D=
+1.
++ * dczid_bs - set \bs to DCZID_EL0.BS.
+  */
+-	.macro	dczid_bs, bs, tmp, dczid, dzp_label
+-	mrs	\dczid, dczid_el0
+-	and	\bs, \dczid, #DCZID_EL0_BS_MASK
++	.macro	dczid_bs, bs, tmp
++	mrs	\tmp, dczid_el0
++	and	\bs, \tmp, #DCZID_EL0_BS_MASK
+ 	mov	\tmp, #4
+ 	lsl	\bs, \tmp, \bs
+-	tbnz	\dczid, #DCZID_EL0_DZP_SHIFT, \dzp_label
+ 	.endm
+=20
+ /*
+@@ -73,18 +72,27 @@ SYM_FUNC_END(__mte_tag_pages)
+=20
+ /*
+  * Tag a page-aligned region and clear its data.
+- *	x0 - region start (pre-tagged)
++ *	x0 - region start
+  *	x1 - number of pages
+  *	x2 - tag
+  */
+ 	.p2align L1_CACHE_SHIFT
+ SYM_FUNC_START(__mte_tag_clear_pages)
+-	dczid_bs x5, x6, x7, 1f
+-	blk_ops	dc, gzva, x0, x1, x5, x6
+-1:
++	dczid_bs x5, x6
+ 	blk_ops	stzgm, x2, x0, x1, x5, x6
+ SYM_FUNC_END(__mte_tag_clear_pages)
+=20
++/*
++ * Tag a page-aligned region and clear its data (requires DCZID_EL0.DZP=3D=
+0).
++ *	x0 - region start (pre-tagged)
++ *	x1 - number of pages
++ */
++	.p2align L1_CACHE_SHIFT
++SYM_FUNC_START(__mte_tag_clear_pages_dc)
++	dczid_bs x5, x6
++	blk_ops	dc, gzva, x0, x1, x5, x6
++SYM_FUNC_END(__mte_tag_clear_pages_dc)
++
+ /*
+  * Copy the tags from the source page to the destination one
+  *   x0 - address of the destination page
+
+--=20
+2.56.1.839.g22a8290db9-goog
+
