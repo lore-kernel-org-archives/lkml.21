@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141943;
-	b=dsZk7NUVo0as2yWbEIVTB1sIvlZ9YHh3+LBQ6+LXruilBZ4V9z8wlACocvZCfI6tMaEw
-	 3gYTy2nhZluJUcDVSnCJjTxrOkk61qwT6s2Tk6u0PMpZTpl9RvumhBviywPOKV4W6sGns
-	 KjI7ErQuCIKPdZbwYYVnZJZqkTRoizm2Gf9Oqd16xjN0IfUCJgYNvjRYZ5b/IdhZ7bLxu
-	 eRFrnpkOtyu9lALOnsiQaql2g55cnMqZk+I4McHoENB72aqOn3D4IM3DtBNii+gZl+d/P
-	 CttHufRnF6ziSY2NVoIBFooaFXetXHqYom5Gd/nMpC7AAd0qvsU9LwhEXdL7ZkO1BUA==
+	t=1796141945;
+	b=y1rYv5bdgZmpq/dDrdBTlfZXxk66n8A1f7G8EdHPJIVpSncmQcvlKzC9eqE9XHsadAZh
+	 5+z5wUsT48+0qAas9SG93Y6E7axTCYgpX+wR6AI8VbDL6imbSZ3Tvy8aQONfKaOlCxqXI
+	 2Ocn9dqt8xdyW0BAWvMjQu9h/Aj2jhejKk6d3nMLiqQXbmLoA79IZhWkwto1cy+uZxgd0
+	 aKpDrDheYKGTNrIXFZuWVDCZzJuKvin97h3fLyFGAd3F8OlHtil1Wg3AoN9dioUSLYLzk
+	 kbF5/lzH+BULdgfrUGXejH0G3TuF6/UKITEjqaUT3IlWfqApSg7LYV35hrvOZq0cXiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=iawBk/ssyHgaTPZQlcZy845CtcTnxVxIOhk16dJuy0o=;
-	b=ltuv81L1HRflUxZfnrtmTgHRD329yLgrFyplmQYb6qRUrYgUJpORY9AnS1tbgOEU+q2S
-	 IkdfaxTot0wZMVPb/Y1/tY5CVfpULq/pLrD8XfjWuhw02grqMeeW85h7+6tYKk9YODmxC
-	 qkIpTB3rk9pvxy7oejafECWcxOpIVjhawA+xx8HgGfZcvl0GASV8EZTJX1GF8WlmrgTXB
-	 oNn3QCrvBIX30dTweFP3LB3AvO6815ho5+rA8g12ffnTJoxiUl8/II7joFcuXV2kmRshQ
-	 Z8XE4cwqktEqmS2YjEFX0+5GtMTk1USWNgP5DlPDaV4jM14uzrwUfyCHAj6tt2QvgXg==
+	bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
+	b=BDGYXbCU+F0hHoQUJHqgw8GP9iFZqgkQCt9XVmYxlkNo4Hz6FgRpOYARApturxKTuvxp
+	 rek5eo8kiN5sW8g8kNtyt3WB+1YeQ0ksHdvN3VK/Ek2eDszPssXmTUv71MFgCo+CkED9e
+	 ShqsiOy3hxjhQNTI+pxMIh1HnoH0L4M+l+XNWRX0LY9rIRtJh9YPaevZRhTul166qbJq8
+	 NdoDWUCO7EEIgXDyg4mZ+ho0rseXmkz7is6RfdGEVHqe0JF9Jla89kdazlo+cYgtIgkAy
+	 R8enujrCuT8xTdJZ7fXEnTo6NePQq1Gv/BZux1L4LDJTfNd9WUBrucI6uNJPF9K5pIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=thegoodpenguin.co.uk;
 	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Y+/85AOB";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a4mT7Kcu;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0198606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0198606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6645C606A337
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6645C606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Y+/85AOB
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so123608545e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a4mT7Kcu
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so97145945e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141941; x=1796746741; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iawBk/ssyHgaTPZQlcZy845CtcTnxVxIOhk16dJuy0o=;
-        b=Y+/85AOBUFjLSmpul+Uqj+ePO3eDJ2Wv/MzSaKowItdn46kyWx1J7uSrjd3pLnOB5Z
-         CVViI/tYcAIJK3hEq6AtXpmqyLQ/rwJP1dhaDGT5+Vl4nUBW4TmQ5Hp54gh7Hn4zFfx4
-         UeV0C1dPEwR0Yq2byDawkW5mrOlpAzicBIF9fJqPswNERRDCLoTEY/zRPvYwbL1MA1mj
-         XV87LgGf+wqEW4DiSlZ78YLADcWzh4rgWwGeS9Q039sh9VMRqik95OFOJUyeRt+y+d3r
-         i9oE45i2rn2p0lnUyW8aAppWc1OedTO+LFIR49GLWDVYiQi5/jN+hgYAmoJoW+Ojd6To
-         jEXw==
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141944; x=1796746744; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
+        b=a4mT7KcuX+K2i9TvtGu15nbXTvTKOOvdfPMM0G2KtP8mGFHFlS8y4Ayj2dxyZVM8sl
+         AO6J5u4C1Ae1f0ns6pGMOE4WaRrgZfV2vOV6D1OWnFgY6cwVU6RcaIlvquO2TZ06OYKF
+         xHYctmAEUcn40M7d+lcX7FliPf08HKZW3FAjE8aFiWWVe8sCUnA/ewhdqaUub3djdhRN
+         z14y5g4bJgcV9MBebYVyWz9C7TUTwo3lRvDgXOgSV0eIX3O2zj3ecsu8Sc/OtdysT4Xp
+         5XPyhfyg2/CHsFLNrgnbP8rkd4sXWGdWWJIWwggfQbF53pqiIywarf6z2p6RkX5f0bIY
+         IAGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141941; x=1796746741;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iawBk/ssyHgaTPZQlcZy845CtcTnxVxIOhk16dJuy0o=;
-        b=zbZLt6RsujtqTVz0qeuj6IAQjSzekF+STUnvlhIi+efXZTODG3SPo0YVJr4rfYgoDn
-         MJHRnNMhm8dsjOmua6IMETT3QeyV04IUe18W+YwDOFVQmrUMRySBPinIJ6nsCTeSGwH4
-         gMUPjRdC6eJ1jVaisHIqoxekz6+Err4SJ+Qgz5n9Q0m2fVE3lKrGaaDcGBXtAEhQ5949
-         g53MntfXKZArkHkq2YgqFG9aKst+OamzOofYfXgOdJzUHTTmZAc4X5+4xesHpqT9pTos
-         hPM82GuW4i+q6jQkE407MahWzFOA+LUvFyHKNdVPMiZjiQqlhexwrX4B9REbpaROBkJs
-         toPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhYyLQhD2/KcuRKJzms9gKW8iqyv8LdomBVjIBl7YRFyxQIftGscVjySJy4hgMejllwUZZ86WPwusDxFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nFty35HOunfn+PiA1MB0Ce9hdbPQEUg/uw/9craXglM1fUngH
-	86bcEhDLUF9cVFbxGmgbXMYSRNcFUTXTd44r5UDfzYtSDWZgVetznC6pTmr8044cUSk=
-X-Gm-Gg: AZFdTZdJfbZnNMUcmFGzPzXEQCxJtZmdxFEcI2T/9OckIG6tCKYOkwXzYZ+X6cqbI6R
-	OYsHrT6qASxJZBQgx+UBz0J+2pBR7eel5x3lO81QjpzfC97WKa2d8U6gi0WBlTkqrfmOXf8ADW5
-	CU9JLji199pljT/ERCT+/6XQ+Y3DLPr5qdufGkm5fubHSxjj4YGq2k1kzQdhDFUAQfJyrVlkrBt
-	XVV9ZYuJDtUBEKC0HoyGPE4SsbvsrjWet/5mdbL6bfc2Yrd9qV2Fl2AKTU004FUQfYOzStraaKP
-	qhQz/YbbkO2gF0ECtGJMyBnbKjIUltNxNbI3+IuuOEZt5uorqvHzvXHvODnbcr8PkQlFP27h3Do
-	KtAx7XaCeZFE98kgWBiZ4ww0WMrDZcVz32njI4+SoCRRu97cT1SnQhIJKAxfK0Wl5k4ewDi0Mqu
-	ksNrKXkls8xW0g8spBfWoEmU/445GYZ61Ft4X6LSmilHq3G5csMUBp1nU8659z0bgzRJTxFqoI2
-	Ny0wDbbWH5YVlHWq03NFIIvi7JoAbm2XgmamaR/SNvUqJHuX2/HfoTonlyZnL5ZtgHDDDm+4xPN
-	X4w9vAA4kHXL0G0ZOq4uI0fnWxXpGam2N099RPM/2i/c9IVo3Sw/Q3XTUfXHrFMIn0ap1NPIsjo
-	QmeH4
-X-Received: by 2002:a05:600d:12:b0:4bb:8143:e182 with SMTP id 5b1f17b1804b1-4bb88800168mr597501195e9.5.1796141940834;
-        Tue, 01 Dec 2026 08:19:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796141944; x=1796746744;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
+        b=sa6nv8ZWG5bxHHhV+1Tyn4EevWgZZ5h436XiV1wo1Byj6yrOBUyf0ONYM9fdL/jnbJ
+         B4jPI8CkSNTrcPZYSRqr0esc106yVBVvRe9grqtzRuyuzuE4t00vqW4sdbLOFWSVx5i4
+         htI3ZRTt+2wu4DytQJnBhowNOqnXK7wSAJj546jg1k6YsItCmncVDJj77a9abhyklrb7
+         oo8uSzPUNNxlOOTg9QrW+9pwc1Qi0DJn+WW0FrWbUykaM4LcWb1UEZGZea727QHSj5l5
+         46+GZrQkQum60MGOuPNy1tHU1IGHRrTCxTkqiZinUh/OibofaVOteRWSLXkD93CbwHo/
+         Hr2A==
+X-Forwarded-Encrypted: i=1; AL+hErHbLCO//S8KykOJvn4Ttsh0dhW9jh5AVfyFNPhPmAkHlNYix33SjCd9+SOUW19z0cgkFsi4/C7uACffLZ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z850jPICJGHutdoVR3O6hAe328+wpcg67fYGa39Fizprwh8HHRl
+	admzNgX5N5RwK/Y/pTamtRM89hjs3XfM68fYabtG+x4IG4eVR849NOHY1B+eWuC4jwc=
+X-Gm-Gg: AZFdTZdk/SAamTXQ0/EYx3vVNId8Q3t7B8NB9nKAc0AzkjrTfmhzJuBBuuGYPdjGaDA
+	+9D95mZCgRxNQZ9a1ddSfnxfKGrt5nxtQ21YTjByomZgvpOj9W74PC0KIp+kJnQrv7WgV+Mxd3r
+	w9i3blb7TFvajWHygh3X2jmQcLwFmdNxdC/BdFIg2ry/z0Vr8ZA/WKvuKwoJvXBnQoaJx5elPLD
+	AjY9KHDbCX/rzH//aseicnLcxw5uH48eE5Flw5NjZqgEbC+W0Fu2UNvllG9FI4pXaQ6C+t4gi8s
+	uBHeS3LbbbB+h6YoXv4HnHPZbxIngseoxbWkKY4MMbNZPKknOT6y5MO3DMuI/O3TwTyukfrQKJf
+	bHAaYwpiYzIGAMOUE3PLNXH5LkOK7WQpYoEXxHWo3bFdAY5dajN7G5ynBCCfc45Rh4Lu1L7aBqa
+	GDjs1TKW7/LQInnG8gh8GdkWUE7/+8f2v5o4BgeVWPgnCVklngh9/KG0kVAGupcgihZFbWMq2Ud
+	1aKKlMvAKz/DctieqznbBQWAfI2TzK/E3Z8EvAjivTmN1XbAsI4ORRfJGJIXQGa1dbYJEbT1x/m
+	CGaSa3J9DlACsu5pB0VeifpOVaffSq0At05vfsbSdhGNGiSX6gxUkLXupiJAh6j5k7Xe8QVdQzq
+	mrGzz
+X-Received: by 2002:a05:600c:470a:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bb8893071fmr723788415e9.24.1796141943794;
+        Tue, 01 Dec 2026 08:19:03 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.18.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:00 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:03 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Subject: [PATCH v2 00/10] mtd: use desginated initializers in *_device_id
- arrays
-Date: Tue, 01 Dec 2026 16:18:46 +0000
-Message-Id: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+Date: Tue, 01 Dec 2026 16:18:47 +0000
+Subject: [PATCH v2 01/10] mtd: maps: pismo: Use named initializers for
+ i2c_device_id
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,11 +96,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/0WNwQ6CMBAFf4Xs2ZK2FhI9+R+EQ2kXWI0taQvRE
- P5dijEeJ5k3b4WIgTDCtVgh4EKRvNtBngowo3YDMrI7g+SyFkKemTYTsWeyjGNf64pbri4Wdn0
- K2NPrSDXtl+Pc3dGkvM/GSDH58D6+FpG9X7b6ZxfBOFNSW9nXquoQb2nEwXs7oRtmcqXx5fyAd
- tu2D9qjJa+9AAAA
-X-Change-ID: 20261123-acpi-mtd-0ef6a50d049d
+Message-Id: <20261201-acpi-mtd-v2-1-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
@@ -159,237 +157,43 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=11132;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=911;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=gYCaQL6MZdn8zWY6xh4AjGSgod9Pvaj8+VUAJY69byI=;
- b=I0RQzC+IuDOF8JPz9ou9kF7CsYLl26sY0iW5mFSqAC/SGtRhjBhGolsymH/mflYwGaHVmS0MQ
- JtrMYCE+k0qDq3TDpGMphAL33abtMjFP2Ki1EYSxgI0JSHNupKk7/h3
+ bh=P/I4FyG5cDodw96HqiXIt4Vu15aZo6QqwmTjAPbMRjI=;
+ b=ckbuKzD9lcf4Fddd4NZXN3hWLrNx2v0NEAugrIyKiStmYj/H938LpBpQQ0DQuG1zFpn1pNryW
+ cfGSHfBrP8OCo6uo8YWBY498pN0xyDVudo/mnLTy6nQBHGDb+bjIDpC
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
-This series is converting lists that contain the *_device_id structs,
-to make use of named initializers (which they do not use currently).
-This work is part of the on going effort in the kernel associated with
-device-ids [1]
+Use a designated initializer for the i2c_device_id fields which makes the
+code more readable and consistent with how lists are initialized in the
+rest of the kernel code base.
 
-The plan is to convert *_device_id::driver_data to have an anonymous
-union, like it is currently introduced for PCI and I2C device ID tables 
-and already converted in ieee1394 and zorro tables. The goal is to 
-increase type-safety (most of the existing casts are gone),
-to improve readability and to make use intent a bit more clear:
-
-```
-union {
-	kernel_ulong_t driver_data;
-	const void *driver_data_ptr;
-}
-```
-
-But for that to work all lists containing the structs need to use named
-initializers first to avoid triggering -Wmissing-braces for that field.
-This effort is split per every subsystem into:
-- pre-clean-ups that convert the lists to use named initializers
-  (which is this series)
-- actual implementations that make some of the modules use the new
-  driver_data_ptr member (which is not needed in the mtd subsystem)
-
-That way the task can be fragmented into manageable and independent chunks
-of work and makes this effort easier to review.
-
-Patches 1-3 implement the named initializer change
-Patches 4-10 are just churn to unify the list termination and can be 
-dropped.
-
-[1] https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre.com
+Unify the list terminator to have a single space between the brackets and
+no trailing comma.
 
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
-Changes in v2:
-- Added tags from v1.
-- Changed wording of the cover letter.
-- Aligned list items in the spi-nor patch 4.
-- Link to v1: https://patch.msgid.link/20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk
+ drivers/mtd/maps/pismo.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Pratyush Yadav <pratyush@kernel.org>
-To: Michael Walle <mwalle@kernel.org>
-To: Takahiro Kuwano <takahiro.kuwano@infineon.com>
-To: Vladimir Zapolskiy <vz@mleia.com>
-To: Robert Jarzmik <robert.jarzmik@free.fr>
-To: Alexander Usyskin <alexander.usyskin@intel.com>
-To: Joern Engel <joern@lazybastard.org>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Michael Ellerman <mpe@ellerman.id.au>
-To: Nicholas Piggin <npiggin@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: Shrikanth Hegde <sshegde@linux.ibm.com>
-To: Michal Simek <michal.simek@amd.com>
-To: Nicolas Ferre <nicolas.ferre@microchip.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-To: Brian Norris <computersforpeace@gmail.com>
-To: Kamal Dasu <kamal.dasu@broadcom.com>
-To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-To: William Zhang <william.zhang@broadcom.com>
-To: Anand Gore <anand.gore@broadcom.com>
-To: Kursad Oney <kursad.oney@broadcom.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-To: Rafał Miłecki <rafal@milecki.pl>
-To: Ray Jui <rjui@broadcom.com>
-To: Scott Branden <sbranden@broadcom.com>
-To: Han Xu <han.xu@nxp.com>
-To: Harvey Hunt <harveyhuntnexus@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>
-To: Keguang Zhang <keguang.zhang@gmail.com>
-To: Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>
-To: Liang Yang <liang.yang@amlogic.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Kevin Hilman <khilman@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-To: Matthias Brugger <matthias.bgg@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: Frank Li <Frank.Li@nxp.com>
-To: Sascha Hauer <s.hauer@pengutronix.de>
-To: Pengutronix Kernel Team <kernel@pengutronix.de>
-To: Fabio Estevam <festevam@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-To: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-To: Alexandre Torgue <alexandre.torgue@foss.st.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Samuel Holland <samuel@sholland.org>
-To: Stefan Agner <stefan@agner.ch>
-To: Lucas Stach <dev@lynxeye.de>
-To: Thierry Reding <thierry.reding@kernel.org>
-To: Jonathan Hunter <jonathanh@nvidia.com>
-To: Jacky Huang <ychuang3@nuvoton.com>
-To: Shan-Chun Hung <schung@nuvoton.com>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>
-To: Linus Walleij <linusw@kernel.org>
-To: Kyungmin Park <kyungmin.park@samsung.com>
-Cc: linux-mtd@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: imx@lists.linux.dev
-Cc: linux-mips@vger.kernel.org
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: linux-sunxi@lists.linux.dev
-Cc: linux-tegra@vger.kernel.org
+diff --git a/drivers/mtd/maps/pismo.c b/drivers/mtd/maps/pismo.c
+index b0310fddcaa3..babb6d367623 100644
+--- a/drivers/mtd/maps/pismo.c
++++ b/drivers/mtd/maps/pismo.c
+@@ -250,8 +250,8 @@ static int pismo_probe(struct i2c_client *client)
+ }
+ 
+ static const struct i2c_device_id pismo_id[] = {
+-	{ "pismo" },
+-	{ },
++	{ .name = "pismo" },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, pismo_id);
+ 
 
----
-Pawel Zalewski (10):
-      mtd: maps: pismo: Use named initializers for i2c_device_id
-      mtd: spi-nor: Use named initializers for spi_device_id
-      mtd: maps: int0800: Use named initializers for acpi_device_id
-      mtd: spi-nor: Unify of_device_id list terminator and padding
-      mtd: devices: Unify list terminator for *_device_id lists
-      mtd: nand: raw: Unify list terminator for *_device_id lists
-      mtd: hyperbus: Unify list terminator for *_device_id lists
-      mtd: maps: Unify list terminator for of_device_id lists
-      mtd: nand: Unify list terminator for *_device_id lists
-      mtd: parsers: Unify list terminator for of_device_id lists
-
- drivers/mtd/devices/docg3.c                        |  2 +-
- drivers/mtd/devices/mchp23k256.c                   |  4 +-
- drivers/mtd/devices/mchp48l640.c                   |  4 +-
- drivers/mtd/devices/mtd_dataflash.c                |  8 +--
- drivers/mtd/devices/mtd_intel_dg.c                 |  4 +-
- drivers/mtd/devices/phram.c                        |  2 +-
- drivers/mtd/devices/powernv_flash.c                |  2 +-
- drivers/mtd/devices/spear_smi.c                    |  2 +-
- drivers/mtd/devices/st_spi_fsm.c                   |  2 +-
- drivers/mtd/hyperbus/hbmc-am654.c                  |  2 +-
- drivers/mtd/hyperbus/rpc-if.c                      |  2 +-
- drivers/mtd/maps/int0800.c                         |  2 +-
- drivers/mtd/maps/lantiq-flash.c                    |  2 +-
- drivers/mtd/maps/physmap-versatile.c               |  4 +-
- drivers/mtd/maps/pismo.c                           |  4 +-
- drivers/mtd/maps/sun_uflash.c                      |  2 +-
- drivers/mtd/nand/ecc-mtk.c                         |  2 +-
- drivers/mtd/nand/ecc-mxic.c                        |  2 +-
- drivers/mtd/nand/ecc-realtek.c                     |  2 +-
- drivers/mtd/nand/onenand/onenand_omap2.c           |  2 +-
- drivers/mtd/nand/onenand/onenand_samsung.c         |  3 +-
- drivers/mtd/nand/raw/ams-delta.c                   |  7 +-
- drivers/mtd/nand/raw/arasan-nand-controller.c      |  2 +-
- drivers/mtd/nand/raw/atmel/nand-controller.c       |  4 +-
- drivers/mtd/nand/raw/atmel/pmecc.c                 |  4 +-
- drivers/mtd/nand/raw/brcmnand/bcm6368_nand.c       |  2 +-
- drivers/mtd/nand/raw/brcmnand/bcmbca_nand.c        |  2 +-
- drivers/mtd/nand/raw/brcmnand/brcmnand.c           |  2 +-
- drivers/mtd/nand/raw/brcmnand/brcmstb_nand.c       |  2 +-
- drivers/mtd/nand/raw/brcmnand/iproc_nand.c         |  2 +-
- drivers/mtd/nand/raw/cadence-nand-controller.c     |  3 +-
- drivers/mtd/nand/raw/davinci_nand.c                |  2 +-
- drivers/mtd/nand/raw/denali_dt.c                   |  2 +-
- drivers/mtd/nand/raw/fsl_elbc_nand.c               |  2 +-
- drivers/mtd/nand/raw/fsl_ifc_nand.c                |  2 +-
- drivers/mtd/nand/raw/fsl_upm.c                     |  2 +-
- drivers/mtd/nand/raw/fsmc_nand.c                   |  2 +-
- drivers/mtd/nand/raw/gpio.c                        |  2 +-
- drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c         |  2 +-
- drivers/mtd/nand/raw/hisi504_nand.c                |  2 +-
- drivers/mtd/nand/raw/ingenic/ingenic_nand_drv.c    |  2 +-
- drivers/mtd/nand/raw/ingenic/jz4725b_bch.c         |  2 +-
- drivers/mtd/nand/raw/ingenic/jz4740_ecc.c          |  2 +-
- drivers/mtd/nand/raw/ingenic/jz4780_bch.c          |  2 +-
- drivers/mtd/nand/raw/intel-nand-controller.c       |  2 +-
- drivers/mtd/nand/raw/loongson-nand-controller.c    |  2 +-
- drivers/mtd/nand/raw/lpc32xx_mlc.c                 |  2 +-
- drivers/mtd/nand/raw/lpc32xx_slc.c                 |  2 +-
- drivers/mtd/nand/raw/marvell_nand.c                |  4 +-
- drivers/mtd/nand/raw/meson_nand.c                  |  2 +-
- drivers/mtd/nand/raw/mpc5121_nfc.c                 |  2 +-
- drivers/mtd/nand/raw/mtk_nand.c                    |  2 +-
- drivers/mtd/nand/raw/mxc_nand.c                    |  2 +-
- drivers/mtd/nand/raw/mxic_nand.c                   |  2 +-
- drivers/mtd/nand/raw/ndfc.c                        |  2 +-
- .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  |  2 +-
- drivers/mtd/nand/raw/omap_elm.c                    |  2 +-
- drivers/mtd/nand/raw/orion_nand.c                  |  2 +-
- drivers/mtd/nand/raw/pasemi_nand.c                 |  2 +-
- drivers/mtd/nand/raw/pl35x-nand-controller.c       |  2 +-
- drivers/mtd/nand/raw/plat_nand.c                   |  2 +-
- drivers/mtd/nand/raw/qcom_nandc.c                  |  2 +-
- drivers/mtd/nand/raw/rockchip-nand-controller.c    |  2 +-
- drivers/mtd/nand/raw/sh_flctl.c                    |  2 +-
- drivers/mtd/nand/raw/socrates_nand.c               |  2 +-
- drivers/mtd/nand/raw/stm32_fmc2_nand.c             |  2 +-
- drivers/mtd/nand/raw/sunxi_nand.c                  |  2 +-
- drivers/mtd/nand/raw/technologic-nand-controller.c |  2 +-
- drivers/mtd/nand/raw/tegra_nand.c                  |  2 +-
- drivers/mtd/nand/raw/vf610_nfc.c                   |  2 +-
- drivers/mtd/nand/raw/xway_nand.c                   |  2 +-
- drivers/mtd/nand/spi/core.c                        |  4 +-
- drivers/mtd/parsers/afs.c                          |  2 +-
- drivers/mtd/parsers/bcm47xxpart.c                  |  2 +-
- drivers/mtd/parsers/bcm63xxpart.c                  |  2 +-
- drivers/mtd/parsers/brcm_u-boot.c                  |  2 +-
- drivers/mtd/parsers/parser_imagetag.c              |  2 +-
- drivers/mtd/parsers/parser_trx.c                   |  2 +-
- drivers/mtd/parsers/qcomsmempart.c                 |  2 +-
- drivers/mtd/parsers/redboot.c                      |  2 +-
- drivers/mtd/parsers/scpart.c                       |  2 +-
- drivers/mtd/parsers/tplink_safeloader.c            |  2 +-
- drivers/mtd/spi-nor/controllers/hisi-sfc.c         |  4 +-
- drivers/mtd/spi-nor/controllers/nxp-spifi.c        |  4 +-
- drivers/mtd/spi-nor/core.c                         | 77 +++++++++++++++-------
- 85 files changed, 155 insertions(+), 125 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-acpi-mtd-0ef6a50d049d
-
-Best regards,
---  
-Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+-- 
+2.53.0
 
