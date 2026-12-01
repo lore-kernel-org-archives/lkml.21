@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112922;
-	b=ynvi7Tbj0lub0fNyVCwK7FQsgSKZ+WFZ7ktwDxIOy+T+4lezJi971tzmLhWPBPrUUVuv
-	 cYgt0ZOzqoF3qEVoFNZNf9FUg3ro9v+h/Kj893+qbHs3rJR2pisyLpcbKoXcpRyyBFBlY
-	 1hvEd1i6Fnmiz1DJHFNQ0uvW+mg00yQpxoF3C+bbPsecoVLB97lCKwy4ayVpc76pHH87C
-	 4FLZK7yaVBIKtILX2pKGdPck4Uc7ZRGNZ5W6Z86nGacPzhzogkwyjU2BUsZRqBgFfKJmB
-	 1m8E+0mKyroEyqt8sqf/3FR++5UXj2oyky792eNZQMlMb4rqbW5JEwhf6McBVFRJm5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112922;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
-	b=qf+7wKuMquF++jCcUdONynm3QNIhwseGXWAOiKhElScmXWfV7qwzndchLbGNr6lEo3vm
-	 qRadhezTaWVH/o4d0XCWrliFxsX69mZSRtcaedVVYHYoX2Cj8MGfxCBFzYVMAP0XwMoZw
-	 T4bpogIpYYYT2hUj1O1Scda5rhq9o41yU+G5dwlpUrKnMWMjK684sOs1TmbxdLB6lht+D
-	 fNpY2IIo+fZHx7F4RpxOEx6FGvnaLUQGNb01wMsIeC53RSNeUKRp4aOKHs/EAWpT7lKn1
-	 HdndNHOyI1ZaUrcWV2MVo2I0oY03024pv+aI4YGhbXDgFKBx6YFvfRIWsw8IklU4HRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="16Y/DVAI";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="16Y/DVAI";
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.71
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796112958;
+	b=VVk9vJq4wYlHnNg1a2gJ37OWd4m9LCp1fzQ/aVBlIEmDk+6xywQUPhqutTy/AEG8vrRQ
+	 A0okUhn7SUamtPAsnorlDXnYARrDSdLLjjLp2idQEJOfvq9UfnDVhkwiULXzy3cqUpCZG
+	 JwEGhT/LdCXoSBlv73uqabARLMt8ZFj9OD/5Mqq9j5RsKb6I1ATx7ZmMDEVVF3tcqFCxn
+	 zsnXFgiKT+fEo9E5QHbPqZ1E8UrhXQwugDaWeeZ3I+bELQflZuU3cxtiRavBclUmWhI/M
+	 XVi9NWzAMFMg3aVZ3oeh1T1+QLxH/z0r4z20cfirVbJv8WjvpkyQAfdmUIffhHMruLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112958;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WmLGkFxU69RaAAMoIftB6f0eHi3TLBJLffEK5qVono0=;
+	b=qdFJwAbDF3UcqhyKu40JgNxUstBaZdi8XEC7OgjVVBLDh1Oi/bi4kQSurgTH2PszRsZV
+	 EoVghSkogRdQy4B7kv0vlIXpATBcKKmf3ld8Iumyig+OshiKQNcWfuxvWu1LRiqa4UU+b
+	 KPswXBBkbScn6p2eT0f2rmXT43pKBWYMFKN5iUqiq/vgxPLv7nbRaQGyTNw9frSQPUS7S
+	 WlbpYTmV210kEGUQ4HS9Q6oidr3lnYhPxCGeHiRzYKcjBICWPo9w0wf7ZSPDKUHeRWobD
+	 2zMw0cirI4xyFCbIQVHcgICo//j+CSfQbvEd0fog8lqUqHBPs8JAUruBVbpi4befMYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ChhZKDnd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.71
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011071.outbound.protection.outlook.com [52.101.52.71])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D687606A325;
-	Tue,  1 Dec 2026 08:15:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D687606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8A7606A332
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8A7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=16Y/DVAI;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=16Y/DVAI;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=73BIEfOK
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0CD011FB56;
-	Tue,  1 Dec 2026 08:15:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
-	b=16Y/DVAIVAoa+UUvrLbqu1Omd9rt1ew6ZFCQsYXarHqvYV8YnPBNIhbQIuKfCfvKOu+3k2
-	KXIOq+pDv03rt1+TNsn09iIOp00kHF+Xo3EMq95tBn9MJVDAVBPzdj1WgmyTxi4kk7CTPS
-	uBGdVGsvOR3ozBrkIDqWwxbqs/mpMHE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796112919;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
-	b=73BIEfOKcT8RmKCJW/dvbny/ZCO/gjUP3d9FPdiKy/n2BB7tENgGOTyCJt2/MVP8Vz8KOd
-	pW7zLi5O8SmUHPDg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796112919; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
-	b=16Y/DVAIVAoa+UUvrLbqu1Omd9rt1ew6ZFCQsYXarHqvYV8YnPBNIhbQIuKfCfvKOu+3k2
-	KXIOq+pDv03rt1+TNsn09iIOp00kHF+Xo3EMq95tBn9MJVDAVBPzdj1WgmyTxi4kk7CTPS
-	uBGdVGsvOR3ozBrkIDqWwxbqs/mpMHE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796112919;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Icxoq3ulvYCEMe5Fssni7wPWyxlX6rnPILrbV3R/VTc=;
-	b=73BIEfOKcT8RmKCJW/dvbny/ZCO/gjUP3d9FPdiKy/n2BB7tENgGOTyCJt2/MVP8Vz8KOd
-	pW7zLi5O8SmUHPDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5BE8013505;
-	Tue,  1 Dec 2026 08:15:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3J47BhaCDmtxRAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 08:15:18 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id DD818513AE; Mon, 30 Nov 2026 17:22:23 +0100 (CET)
-Date: Mon, 30 Nov 2026 17:22:23 +0100
-From: Jan Kara <jack@suse.cz>
-To: Forest Huang <foresthuang3@gmail.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fs: report metadata writeback errors on later fsync
-Message-ID: <uzqbwui2isvgk5z46nsxa2hwwqtabd4xp44jq5d4jzhmqdg2xa@7egaft6h4e7q>
-References: <CA+_=DuRN7a5WjfXn68wqSp7fmjboaXPs+ozo45-jCDrs9fi1wQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ChhZKDnd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KM1zqKSl7756V8AHq3pX+mR9zbaWOYntJVhW6x8+hdj1J/n2woV52z+3jI5T3OYBH/PlLw0c4rozrwSJijR+L/eN7F1CzyN7L0EMk8XUhJw0mUp9unuDJSbRosYa0U4nsTpJ6k0j/MCB6/vVrrYWNiLMVWHErljWvkVE2AKIhTnDS6jyzlAtTPCNQq9Tl52SqsItmSn83jGilOvXHRh4DnvVq26qlFCKTIM0AUtuor2lr28WO1c91bsT7oLCU1GEKwy4S62KDHEezCFqBj5wyRy/USQjzfo6vNSUMybUpNtVMxMvzSByLqP/q5xkLveadPOa5xTmOmI+YUTvzg/JUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WmLGkFxU69RaAAMoIftB6f0eHi3TLBJLffEK5qVono0=;
+ b=NAVYn5/urQzphBvhm/Idkze6DSHEZ/H7PfpRRbbW8//PXLAAkAE/9CGdqEVANxI5aIKe5siQ0iRJHE81WsC4Nhx14rRrTrcA48B8Z0z+U0+lzzN8oanD1cqKkgQ8xAl5GeRMTm8VI4kRuLtvLtRDtfehe4TIw2j39+DMMZ+Y7axLx00wk4RyfQW4bTfnRRx4NE+6Cfxii0jIyqXBmh3wt2G3pkv2e1f7ckQqRisnUVDnvTPXZr3WpZ74xXdk4I6BV8pxyX+8bJ1dsmOzM4wQxmJERX42IrJZlYt6muIM4coBIPJ5PVKTvUZqtD2w+KsZHGVd1T0E4bry64AyCpbuag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WmLGkFxU69RaAAMoIftB6f0eHi3TLBJLffEK5qVono0=;
+ b=ChhZKDnd+gkE+n78baCSDzYWrvaqzeOvY4VUeO3vcwL7r6UbMsHY2uF6El3JsemKZBiLUekK1GvlWKu+LK4hvT0DaimIyb1q0lph4lV71ULAt4Mcc/DZBgbQ/A5yTRSY2JtKFz/6Oka7DZI/SQSCJVifU8yDevrquUu6Czukne6Jq19/f+SmYq3OGu2QCB995Osf9d5VIXEVm16oR4eACqChMaXxer0QQ8XoNmc2U2KlMvSxvjkp/0ZsYIiR+8FrsaeBThv27xK8I4lvNU10IUI/4PKx/bCpIYDc3jjD7gn+DjjHkVQceMmH13pg4fHjlrkAk+MlagoLaQfoLzPjYg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by CY3PR12MB9606.namprd12.prod.outlook.com (2603:10b6:930:102::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 08:15:51 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
+ 08:15:51 +0000
+From: Alexandre Courbot <acourbot@nvidia.com>
+Subject: [PATCH v4 0/6] gpu: nova-core: gsp: preparatory patches for the
+ r000 firmware
+Date: Tue, 01 Dec 2026 17:15:46 +0900
+Message-Id: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNwQrCMBAE0F+RnI1s0qY1nvwP8bCm27qCqSQ1K
+ NJ/N9WLouhxYObNTUQKTFGsZjcRKHHk3udQzmfC7dF3JLnJWWjQlVK6lr5PKAMAyDhgx76TFoy
+ rW2MslbXIu1Ogli8Pc7N95njeHcgNEzQ19hyHPlwfp0lNvV9+UhJkSdhWVDiwpV77xA3jwvVHM
+ R0k/UIU8I3QmcC2gdrmElbqgyj+EkUmjEFHDpdkzfKNGMfxDgnBC19LAQAA
+X-Change-ID: 20261127-nova-r000-staging-905c7f559e47
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: TYCPR01CA0166.jpnprd01.prod.outlook.com
+ (2603:1096:400:2b2::6) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,162 +105,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+_=DuRN7a5WjfXn68wqSp7fmjboaXPs+ozo45-jCDrs9fi1wQ@mail.gmail.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCPT_COUNT_FIVE(0.00)[6];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CY3PR12MB9606:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3f33776c-f036-4bc7-1065-08df4f83501f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|10070799003|1800799024|366016|23010399003|11063799006|261009223027099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	rQvYW/cDwn1Tf+1wBiS4LGX7H4vZP3WYfIWHpNH2TVTAzRkt/gn6vcLns9s6P1N9QLhdhulLIfzet6thsncNdmuJuvAfZlQhSWtcPX0Z5CBACUWy7pX9UxLyCPYhA8QnVEbK3icU4sP29k+8FiTXb0oWUHe0RPiKa6pIa6qNkK84CjKWKYRIsmhzm5PojxAkWzODsLQgBUR3E8dBHIs8qkCwgitkQcETm22h87IG/ti8sC3UpeGHJiqMQRc1xUGLY4uzHn7lha20yGx8YxEYbNRFVMXuafP4RrZt9h5m+Iq4E+2s9WkO8TJd3CaLybK1UtW7BhViYo9s3vipFAkspLvf0JmUJ57Puab1xdK7227oQ6Xt6Q8zqpttOgwfzZthCAEEgWOoINhAWtbe0fY+mQiTbcmPgV2CimTW4fgmnWdy8Y4fnBWOt5hN05XB59TS3V7RrUhF5o2Q9boQRBzFuP866gv86jVo+K50vG/oklO8bBTHMzq4r/a684EQCLJmu1WuE/tThZL5dIYPtAGf/H2Yjdtj2f4l13lfW5wKkuxIT4V1BTfgTxVgItssK3lcpdUJRM7FkhPZdmPtR1SweWYAvNCMR2jrQSzcINC8VMU91aF3LzqbY24/fkBca1IKQRJ9wiGB6lnH4B4HePjEEThFs0JuYzxdSKXOvlPPrAA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VkxqVzA4S25ESXpVTXFxUXh2YnZkSFlGcUNFdGJsVjRRdTZGMFVCSEMyNkFZ?=
+ =?utf-8?B?Z2FVUmJDcjBETm5ScGs1ajJVMHdndGdLQzZkS0pvM0gxeHpxajNOZGRQUFQ5?=
+ =?utf-8?B?NWRYUXczbG1veVJ2eVFuOHk5QU9xVHZZTUJTY1EyYldXMW93cGxVSXdGOFJz?=
+ =?utf-8?B?WE1HVFljQ0ovZlFiT0JLOWZuVTQ3UHQzZGNmajRkYnNydjc0NEpuUGx2UnJK?=
+ =?utf-8?B?MUNWK0xnUVdBSmlCencxWVpGaUpaWFBTbmJ2bjhnblhBMHI2a29LeU1KSEpU?=
+ =?utf-8?B?NmYxbU5xbGpaOFY2ZGtLZXRNc2ZCdzYvYVVXVzUxZGZXT1pWTUNYaEJ5RWN1?=
+ =?utf-8?B?M2FJa1A0c0hVVVdUZUFQbEs4WTU3SEZtTVVhb3ZHM20vSzg3ZHAzd0FsaU9S?=
+ =?utf-8?B?c1FUQkZlNDhBenVSdkNyK1E2NXp0YWZTemJBclR4cWRiZ1ozOFBDamwvbEJy?=
+ =?utf-8?B?QkZtbldtTlhyY1krMDNHUm85NjlOT1Q0QTdjN0lWVGNoSDNhM3VYSG1BZGNz?=
+ =?utf-8?B?OVpaQ0ZxaHFKSnJHa2lGK2xWS1NtZlV0SE4vWE9YQ25JTzVuMjhKRjRNUjdG?=
+ =?utf-8?B?amZlZVh4aDJZYzVnT0dDV3BabWlqSE5PRjRKejZxTkpqd2R1T3Fac051WEZT?=
+ =?utf-8?B?ZzR6ZXJQVkJUTHlwQ1Y0a1JmSWU5b1BIOFNRZjN3VWJFWmRJYnNJUEdicVlM?=
+ =?utf-8?B?Y0tSNVhsdVBkVmpoTGFZZmJMZ0FvZkJwUzEwWGltUitpWmt1WXRnOEovR2ZD?=
+ =?utf-8?B?K3B4YTl2Znc1QVpTOVJvRWlIZG5xNEoxY3M1UVFkekcrd2tBdFdNMEw1UzFM?=
+ =?utf-8?B?aFBnVW1xNWJNQTZ1TmMvR01Xbkk5N1lDRkduNWtBQ1ZaTDcrWlZYQm40LzhW?=
+ =?utf-8?B?bzVoMnMwamo2T2VaME9PcG1RWGt4UFZ4VWJGY0MyNDNISHJvYXF3ZWowTk1T?=
+ =?utf-8?B?dG1GZHJhSEhhM3E2UUlUVWE1M29mYlk3Mjd4NFYvUlRoaFhPY25ac0NxY3B4?=
+ =?utf-8?B?M1hTT2pyNngwbUdaSlh4SW8wbEZSNGVmS3FCTTJGNlc1UVkzczhQb2diOGYv?=
+ =?utf-8?B?OGMrTFEzTWFzOHFRRGQwQUk0bmJIa2g5Zm1ELzFmanR3bGJCWmNSTGI0WDBw?=
+ =?utf-8?B?VHoxYjFpUWI2NXYxM0J5NzlpRThBZXVXamZnSkh6MXRwcTVxWWhESnE4Z2F3?=
+ =?utf-8?B?cEVoZ3dObjNwR3psdW9xTlFScVEwZW0xWTh2UWtDWUdrd2dWTHFzWWdQbzFI?=
+ =?utf-8?B?Q0xwODYwNFZERnY4ajF1blZmS3FuMW9TdloyWXJhWXRwZTUzNU9LVkpMeVhY?=
+ =?utf-8?B?YndPZjFIRk04MnZ0b0NqM1BsTStpTXpoOG5jWHJiVHFsVjdDZXlHd1B6cDRm?=
+ =?utf-8?B?TTdjaXpWdkFaVGh3dzFVT3BxazZ1SlhBOXp1VFJHU2owbnhLK3drV1dDZ28r?=
+ =?utf-8?B?cDZoTEpiaWRFYjNCaVlDcVpZTEFhUjcwQlFWS3AyM2JPYi9KbVZzeEtWL2lK?=
+ =?utf-8?B?SnozK0tmQ2lBeVFKbkppN0VOZkF2eEdqK3FkTHdqbmx5YTU5QkJ1WjA1WWgx?=
+ =?utf-8?B?c3JaaGZYYWpGTStVd0Z6OTNFTkcwZC8raW80aUYvWGpDdjQ3RldxYWYrQnlW?=
+ =?utf-8?B?aFg3ckZncE9PVTREWkJ4czZNSnBiTmN1VzJZbjJaRnRBaUwyaDV0N3NCc3Vv?=
+ =?utf-8?B?NUxUTkRpL3lvTURLclFPdkwrendzUWdNK1ZiM3kyVlUycXZLcVJnMTh4ODFD?=
+ =?utf-8?B?aW9pYy9VZ3pBbTFGb1FhVnlwdDdmWm9GQ2tvbVBweW82SjZvRGNITGZLYXE1?=
+ =?utf-8?B?S2pKUFREcHp5dEFpWkFhL21MMWRhL0FSY1EzOHlFREVTOG9jUFU4cXVRbS8v?=
+ =?utf-8?B?VW82MHZBK0dYenN4Y01BTDdZQmxqWG1PODczT1FSbm5RZnZrVHc0U2tpY3do?=
+ =?utf-8?B?Uk43SlBQOGdBeU13ZXFCam5kejVVSnA2cHFEekg5cERNWnhiS1FKMVJ3cnhN?=
+ =?utf-8?B?THV2ZDBFMm84U25iZWxmd1k1T0Z3c2h2QW9USDdTQk12eVhITS96WEF5QmRz?=
+ =?utf-8?B?Z0w4WHJNK3g3L2ZYMFA0bkpacVpMaG1jaUViaVhLbXN0VTRBeUd1ZTVlSW16?=
+ =?utf-8?B?UHZtdStWUVVBVVBSaVZrUCtOMk51dnduNmg1MW1sTDJiNkowdGIrbU53TVdl?=
+ =?utf-8?B?aDJkZ1ViZTZIUGNYak9sVUJLbGVwLzR4MEcyUWthZS9lNmpSRC9qRDF3d2lM?=
+ =?utf-8?B?NnhMay9NYW9ZWkM3eVZvR21GaEdieG9SQXBuNDhIMmFsQ3E4UGZoSjFqb0or?=
+ =?utf-8?B?SysxcHNQVkJyTVVTejRack81V2NjSGNVdXozSUcya2c3MGVEN2c2NWwxT0tC?=
+ =?utf-8?Q?NwC6HPcwjZ+Z6C4LqL9rh3fblqfZh2jCYPNvGKui/hiXn?=
+X-MS-Exchange-AntiSpam-MessageData-1: a2EkVU76G/7XKw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f33776c-f036-4bc7-1065-08df4f83501f
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:15:51.5897
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FF+dkKBVX4fuEPp5Hm5yv+XHdt9TmJwwphF0qfiDBAkmdvcgkNHgT/o2Qsv9EXH1XYwtJbU0VC5GPNOcMHxEmg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9606
 
-On Mon 30-11-26 15:59:13, Forest Huang wrote:
-> Hello,
-> 
-> __writeback_single_inode() clears I_METADATA_WRITEBACK before calling
-> ->sync_inode_metadata(), and does not restore it when the callback
-> fails.  The inode's I_DIRTY bits were already cleared in the same
-> writeback pass.  For ext2, the failed inode-table buffer has also lost
-> its dirty bit before the write is submitted.  A later fsync() on an
-> independently opened file descriptor therefore sees no dirty state, no
-> I_METADATA_WRITEBACK and no file-mapping error, and returns success
-> even though the metadata change (fchmod) was never persisted.  A
-> subsequent clean unmount and remount shows the old mode.
+These patches come from John's series switching nova-core to the r000
+GSP firmware [1]. They do not depend on the switch itself, and both the
+rest of the r000 work and the vGPU series build on them, so I would
+like to get them in soon.
 
-Please no debugging details in the changelog. It should be concise
-description of the change, intentions, and real world impact. For a change
-like this, one paragraph should be enough.
+Patch 1 adds the r000 queue element header. It has no user yet and was
+previously posted on its own [2].
 
-> The PoC uses QEMU's blkdebug driver to fail the first write_aio to the
-> inode-table sector of an ext2 or no-journal ext4 image.  It compares
-> the first and second fsync on the same fd, an fsync on an independent
-> pre-opened fd, syncfs, and the on-disk mode after dropping the block
-> device cache and remounting.  The no-fault control persists the mode.
-> This is a durability correctness bug, not memory corruption or
-> privilege escalation.
-> 
-> Restore I_METADATA_WRITEBACK when the callback fails and record the
-> error in the file mapping with mapping_set_error().  The restored flag
-> makes later data-integrity fsyncs retry and re-report the failure; the
-> mapping error makes it visible to independent file descriptors through
-> file_check_and_advance_wb_err() and to syncfs() through the superblock
-> error.  This does not make the failed metadata write succeed; it turns
-> a false success into a reported EIO.
+Patch 2 moves the loading of the file referenced by a TLV into the TLV
+parser, so the r000 ucodes loader can use it.
 
-No, we don't want to restore I_METADATA_WRITEBACK. If the buffer write
-failed, it failed, we lost the (meta)data and we don't want to retry. 
-But I agree we probably want to advance the error counter so that all open
-fds for the inode will report the error.
+Patches 3 to 5 prepare the log buffers code for the extra buffers of
+r000, without functional change. Patch 6 adds the LIBOS3 log buffers and
+the state monitor buffer. These buffers are valid for r570, which still
+boots with them.
 
-Also whitespace seems to be damaged in your email. Please fix your mailer
-so that the patch applies. Thanks!
+Based on drm-rust-next.
 
-								Honza
+[1] https://lore.kernel.org/20260918010719.1176945-1-jhubbard@nvidia.com
+[2] https://lore.kernel.org/20261117-msgelement-v1-1-b918ffae5e7b@nvidia.com
 
-> 
-> 
-> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
-> source version: Linux 7.4.0-rc4
-> compiler:       gcc 11.4.0, GNU ld 2.38
-> QEMU:           6.2.0, x86-64 TCG
-> 
-> Console output:
-> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/console-output.txt
-> Kernel config:
-> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/kernel-config.txt
-> PoC source (save as poc_init.c):
-> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/poc.c
-> Fault harness (save as run.sh):
-> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/run.sh
-> Fixed-kernel console:
-> https://gist.githubusercontent.com/ForestHYS/a863cdcd092e9c40690a9f70a91c2216/raw/5b87bdbe82f974517847aa451f67c890c69d233c/fixed-console-output.txt
-> 
-> Build the test kernel from the commit above with the attached config:
-> 
->     mkdir -p build
->     cp kernel-config.txt build/.config
->     make O=build olddefconfig
->     make O=build -j"$(nproc)" bzImage
-> 
-> The harness creates the ext2 and no-journal ext4 images, computes the
-> inode-table sector with mke2fs and debugfs, and runs QEMU with a
-> blkdebug write_aio fault on that sector.  Put the files in the layout
-> the harness expects and run it:
-> 
->     mkdir -p repro poc artifacts
->     cp run.sh repro/run.sh
->     cp poc.c poc/poc_init.c
->     CODE_REPAIR_SOURCE="$PWD/build" \
->     CODE_REPAIR_ARTIFACT_DIR="$PWD/artifacts" \
->         sh repro/run.sh
-> 
-> The harness needs qemu-system-x86_64, mke2fs and debugfs.  It runs
-> meta, meta_b, meta4, meta4_b, the no-fault controls, and a data-error
-> control.
-> 
-> On the unmodified ext2 image the first fsync returned EIO, the second
-> fsync and an independent fd's fsync returned 0, syncfs returned EIO,
-> and the remounted mode was 0644.
-> 
-> With this patch the second fsync,
-> the independent fd's fsync and syncfs all return EIO; the remounted
-> mode remains 0644 because the failed write was not retried
-> successfully, but the failure is no longer reported as success.  The
-> no-fault ext2/ext4 controls persist 0601, and the data-error control
-> still reports EIO on the independent fd.
-> 
-> 
-> Fixes: c474bc56b6d1 ("fs: Provide way for filesystem to wait for
-> metadata writeback")
-> Signed-off-by: ForestHYS <foresthuang3@gmail.com>
-> ---
-> 
-> Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
-> or warnings, and git apply --check succeeds.  The patched kernel was
-> built and booted; the metadata fault cases report EIO on all later
-> fsync/syncfs paths, and the no-fault and data-error controls pass.
-> 
-> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-> index 15260cf2a..6e62c955a 100644
-> --- a/fs/fs-writeback.c
-> +++ b/fs/fs-writeback.c
-> @@ -1886,6 +1886,10 @@ __writeback_single_inode(struct inode *inode,
-> struct writeback_control *wbc)
->   inode_state_clear(inode, I_METADATA_WRITEBACK);
->   spin_unlock(&inode->i_lock);
->   err = inode->i_sb->s_op->sync_inode_metadata(inode, wbc);
-> + if (err) {
-> + set_inode_metadata_writeback(inode);
-> + mapping_set_error(mapping, err);
-> + }
->   if (ret == 0)
->   ret = err;
->   }
-> 
-> Thanks,
-> 
-> Forest Huang
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+---
+Changes in v4:
+- Rebase on drm-rust-next, dropping the 6 applied patches.
+- Move the TLV loading patch before the log buffer patches.
+- Add patch 6 (LIBOS3 log buffers and state monitor buffer).
+- Link to v3: https://patch.msgid.link/20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com
+
+Changes in v3:
+- Move MCTP_MAGIC to an associated const. (Eliot)
+- Drop unneeded `#[allow(dead_code)]`. (Eliot)
+- Use `assert` instead of `static_assert` in const block. (Eliot)
+- Use `from_safe_cast` instead of `u32_as_usize`.
+- Avoid unneeded saturating add. (Eliot)
+- Remove unneeded `u32::from`. (Eliot)
+- Convert `core::result::Result` to just `Result` when moving code. (Eliot)
+- Use writer to write the init arguments. (Eliot)
+- Deconstruct `self` in `is_empty`. (Eliot)
+- Remove unneeded `map_err` in the TLV code. (Eliot)
+- Link to v2: https://patch.msgid.link/20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com
+
+Changes in v2:
+- Use an anonymous const for the queue element header checks. (Gary)
+- Import offset_of for the queue element header checks. (Gary)
+- Derive the zerocopy traits on the queue element header. (Gary)
+- Add patches 5 to 11 (log buffers, msgq TX header, TLV loading).
+- Use the defined constants in more places on patch 4.
+- Link to v1: https://patch.msgid.link/20261127-nova-r000-staging-v1-0-4eaf6e3c0942@nvidia.com
+
+---
+John Hubbard (6):
+      gpu: nova-core: gsp: add the r000 queue element header
+      gpu: nova-core: firmware: tlv: add method to load the file referenced by a TLV
+      gpu: nova-core: gsp: logbuffer: add LogBuffers::init_arguments()
+      gpu: nova-core: gsp: logbuffer: make LogBuffer generic over its size
+      gpu: nova-core: gsp: logbuffer: add RetainedLogBuffers::is_empty()
+      gpu: nova-core: gsp: logbuffer: add LIBOS3 log buffers and state monitor buffer
+
+ drivers/gpu/nova-core/firmware/gsp.rs            |  15 +-
+ drivers/gpu/nova-core/firmware/tlv.rs            |  40 ++++-
+ drivers/gpu/nova-core/gsp.rs                     |  60 +++++---
+ drivers/gpu/nova-core/gsp/fw.rs                  | 177 ++++++++++++++++++++++-
+ drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs |  97 +++++++++++++
+ drivers/gpu/nova-core/gsp/logbuffer.rs           | 127 ++++++++++++++--
+ drivers/gpu/nova-core/mctp.rs                    |  27 +++-
+ 7 files changed, 489 insertions(+), 54 deletions(-)
+---
+base-commit: 3adb5e862907afa3d6793e06b882937cce33e6d0
+change-id: 20261127-nova-r000-staging-905c7f559e47
+
+Best regards,
+--  
+Alexandre Courbot <acourbot@nvidia.com>
+
