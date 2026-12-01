@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133555;
-	b=MzDvhUDftrFuqS/VYbhZ5voi82B30Yv5Em9DZl4aH4IKnIGkoWSaxHI1mTBbqIDt3uTS
-	 f+QSL78tgIDYqZpjrFYskxjDXeR57vmZSLIMOkUHZDiZPUuVNTvZg9TWvH22f1cLUmfvE
-	 Pp+re4TQQ6qJ9v6XW7mG+FnMrY/Kz7R8IVYIORx1ybyDYhwMTsBvKV4gb1mLBy3mcfL0I
-	 yrgVE5NPLNG3sTQxht28ty/J1mAZHxyqEx5NdlscwF15FTnKRVhq3LyxeX95zxf8VVl9E
-	 NKcUil9SOShMgmOMapERQNlhE/QfFh8nPyEThLdClVvbb9VHW/3vBpeBugubkfJYPDA==
+	t=1796133560;
+	b=lyl6p8+eS7iJDY/qrjqNCq4/0uCLVdsXIDnPEVCCuYnjbuLA9RVqKL5hwRDgQ1rGLoVf
+	 qHv3WdO2lfwKyaGuaCwVVXH4QPKnKOAJFAAayncP0/WmOmG+XXtsWQxWs1ttmV7RqL0Po
+	 HRUsca+8E3HypHrAqMkXvF4oGTEoAzecqL997gorKx1ak0VTDhL8OT1s9YTCowmuEJu7t
+	 h2T0NPK9r0spsp+yB2PtAZ89oyw7Rlx71q/3asJ+zj4+nPQyzzMkF1xMfAbwCQKzdTR/F
+	 Ld0AwBvJ1q9o55KO/k5N1KVagz2xPxAzqjHH3VSzDlkmi6BQ4lTt/NQCpX1TghU/fvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
-	b=3uTvMaT5U9rLfmFwExj9nJ8AnBANzcIycfw2Lw2Pu6DbxoUr9BzwlsqR8CnOYdsGIUUj
-	 4LQ1lXV8xamJjQrdJgBJSBhFlf7+wofq4j9ytbyyts5AHrPui07OdLEHNctvf8qR1900Z
-	 hfsonkv23x8FsWexb4chvOejIpqgmtj6yOCHOQXp2PpUjTsEeGm7hMfxF092flo1nkw2w
-	 Txo3wKavdfwmC+hza6Cn/oQrq/aWjDxzdcHzY2N6stbcP8NmG/oIG0XqKUG7NOANL3jtW
-	 Gyg/IOTdWNHcE7gqX3nWR3PVj/IhwlmN2mELYZOzb11SLt4vcAV6KzJ2+5/3kYkCdjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133560;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=srhADzVR4PgV3TESJAuFEaacztaOI94p+DZU6Jb6OUA=;
+	b=EYPs4zQ4Ei6H5mUtsWfMaJDt9nxxTKKHzHhNuGhNcZv+JgJKaZNNa0UQBHHeIr0Xg6G5
+	 um9m86IvXC9usUQMPHls8Dy60n+w1fK1KTPS2XZKycwMoK2ghL9wcj8nVwzmjaYIIV6Tt
+	 m+OaTpHDgfg70xcZ7uYOd6ffY1IY8FeZU3gsmUlZbjfT3FVgoYb3PHCuWGMMLqe08GzmN
+	 9oXmSyahnKdGAthBqt0dFSSOc0jBQC6xzTOhK2r1hCejwArwSSl1bVcR/hJImiCFde1DH
+	 fWBTOulKAzTg5xKuHlYeVgrEvhm+5m++NzJOm1huM3FWizgwH1am0m0YA5yk3yja6Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=VCi+R+2s;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=G5m4c+Xy;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03005606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03005606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14F8606A31A;
+	Tue,  1 Dec 2026 13:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14F8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=VCi+R+2s
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso154264826d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133554; x=1796738354; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
-        b=VCi+R+2si52O3+Pr0ZUMMfjWyovl/G2KG5+0TguZwz1gGaVQzpCsLmShXYB2Cbe22d
-         I7sxYhAe8gBKNWwrNrO/o7o2cjTtnbujIViFXf7VcaAKqW2QyaYnx50Gb1V5SobluWY4
-         FWP1YGJvX22H6pj77fWKCTmOkzZSSZBKKsJi/9G0HjEjMcvUduzGh6CeOI4XVmu+qAEU
-         sVzv2DoCwrsw+nFsFVYwOHZXR+Si2HRvYL2Jozz9QwL4ocBDAwywvD12LMSlAXH8z319
-         2WzbZPctxoM0KMKPKmi6Y+s/p3sS4uHAWu//GHbi8fq62gMBDb42dWvyoNXvZ5pVhIrQ
-         3xNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133554; x=1796738354;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
-        b=ludseAL/JvZX4TIvNY8IzttFDvWII5mGEB1uSqeNGPoFkVBrEEZQTDdunCOs8DPhy5
-         pnPxpCuK9PcxzNVLjEpUTBiGTq94XuF744Y/BZJCyoeF2O8yS7iPb/pnvoQq9Fe2E1ls
-         ZcWhf0L2b/VxdrTqvaHl2OQac6UzVkRGkgy/Q2nab/MzbiwizPIK3+hUZdUrS/XkOQ76
-         nC+D89DQ00K2MdHRUm1liEFO8tQP9WY1UeNnIWYqO4gnxSIqZnlHFfvD+N/AxQUwCv4s
-         KG6GfE2dxqe2gPlXvmLHrylRGuxPHRavIePEwjm/rN/X+uM9g01Mnxq4WjxJ4M17jFQp
-         b+wQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHribGDx3bjeaCTdwVutlKS3YoBd1R+wVeUh7Afijai+WgN08Exjk1pAT2aK9YmJsoGPqJesp53TXg6YI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gcSwkY/yCC4o68CKjhz5x2eLejWkKWkx6b3r5VeSinImYPk2b
-	LT9OATbACi4UfxBKIetj8HSsdVOZKDOO5xTa6/KEotChK5M6Faabp+vghV1LRMUyHhY=
-X-Gm-Gg: AZFdTZdiIiM3pvrD+NKma8w1XEf8aqjJYmlpJx4ZbGjtnoX97O21mvZWb9C/zcPuA3N
-	Dim32V8awjwWVj6DQ5Roi4TKMg3Yv/abBdUxsN9eO+b7myGr7Fn0i2O7yuSkigUL6kfkHqHv721
-	XNg5rIom/V6kVFebp0y8XOrqrTKk+GBJchXt9CxZ51V4+LRi/nHAZnAxwMuoc0dsZdeQXmqYwG1
-	ZUOPlxD85dV5P228uPdv7grkFcuFYPewfAxNg15qkb0MXTC56lIFWFL8uWZLJfInwEfuP4tklRy
-	p4RsdH63X66xwj846eKBdVNLLWwZcmUUo8vcpkk3rACrgRa8w4nChCdujr0ViBF0k6U51FijXRT
-	uT/4sDOUEB/KcQ4krrBJhFgrIzKpoEHJ33+pUQnUNHzOJcFzjPCcHgrqqzjIB0U+yYsasHea0sZ
-	GyZtzn5hF9iMoFuXCxOqzwZDO8Wb3lZMdJWQ08CXSPa/rnZOjYb1RMrrmmisoQDiIAGBS2zTMoK
-	wy7vvXzmil77YAG2Kacvnpkgm9ASP/VjIijw7Mlza9fokvlvf9GOWe/egLyFbm5t70G8gPBpVc6
-	Sqy4fQa+gz15z8lTIN42l8qVa2hQsxByypS5x2uk+Wv6atZGIMNRV0PQ72/mkdYCyen4mTq9GC7
-	/Rh8+ajcRZepmtJUERbsy76dtAg55
-X-Received: by 2002:ad4:5d48:0:b0:921:6668:9f4b with SMTP id 6a1803df08f44-9216668ad70mr485119286d6.43.1796133553841;
-        Tue, 01 Dec 2026 05:59:13 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a2806dsm319533876d6.45.2026.12.01.05.59.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:59:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=G5m4c+Xy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796133558;
+	bh=iYIoYFqYahOms1w3VDvoe6yrN22EZkz8NPLhm+Z8dbg=;
+	h=From:Date:Subject:To:Cc:From;
+	b=G5m4c+XykucEF4SHYxyeH9WMLhLzZYStcmBjBEETsaJHUxzx31T1IaPfNLpdSWxwL
+	 3vVmd8gb+R8sDommh/5Wa3V6vLHK4q06xCsfJnb68X0a50p3cQ1Y/ofEDr+2Mm9R4c
+	 DwvcNlGwg4xj2ORBls1+YnmSfCXUMxMUx1mSoRO358fSyQLLrMemP5ji6ZAykiTEWO
+	 JDN0JfIaKph8Z5Vp9c5SZoyl9dFCOPwGVd1RnI9miT1tLzdAcM6FajjT2kfEQUaIPB
+	 xEn12nneNx/ojF4BwVdmqzOPAoxBnFjqyKiqB1ZJeWMOKoaRt89rBnuudNlp+xm+pX
+	 AW/TUaiWg15wg==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2E1C617E0648;
+	Tue, 01 Dec 2026 14:59:17 +0100 (CET)
+From: Boris Brezillon <boris.brezillon@collabora.com>
+Date: Tue, 01 Dec 2026 14:58:53 +0100
+Subject: [PATCH] drm/panthor: Skip job dependencies when we can
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,124 +64,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Harry Yoo <harry@kernel.org>
-Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- "Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@hansenpartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <aw7BfOwVJ0ghUIHT@minisforum>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
- <aw7BfOwVJ0ghUIHT@minisforum>
-Date: Tue, 01 Dec 2026 08:59:11 -0500
-Message-Id: <179613355111.412063.15718514507935111070.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Message-Id: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss77uFNCjyKtGH2FZLYKIRQXj3o
+ DnAvCiSVQocvchya9EzwpFpCGH3cRPWBY5gW9sb2xpOPu7XmXmRxOXQxGPofSd2HUIY0BBSllW
+ fv5zmWj99+ampYgAAAA==
+X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, 
+ Boris Brezillon <boris.brezillon@collabora.com>, 
+ Xianzhong Li <xianzhong.li@nxp.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133557; l=2920;
+ i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
+ bh=iYIoYFqYahOms1w3VDvoe6yrN22EZkz8NPLhm+Z8dbg=;
+ b=9Y/zeGWIfTVHQm5GHcWXKAgbhMc5ufAS19v1fmYhEx5l09X3FLrTPS3VavinSWA1cEG5dxZGN
+ uT7BtReZOTmCRM/EAf0HmobvgziMfpiNoe9RlvGQXnP9ls2Ll1wkou9
+X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
+ pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
 
-On 2026-12-01 13:13 +0000, Harry Yoo wrote:
-> On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
-> > On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> > Gregory Price (Meta) wrote:
-> > >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> > >>> kmalloc_nolock() must not wait for locks, including seqlocks.
-> > >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> > >>> spinning is not allowed.
-> > >>>
-> > >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> > >>> mempolicy_slab_node() calls interleave_nodes() or
-> > >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> > >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> > >>> functions with tsk->mems_allowed_seq"). The same applies to
-> > >>> apply_strict_numa_policy() with slab_strict_numa.
-> > >>>
-> > >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> > >>> the write section of that seqcount, for example in
-> > >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> > >>> the seqcount can then even sleep in atomic context.
-> > >>>
-> > >>> Let's fix it by passing whether spinning is allowed to
-> > >>> mempolicy_slab_node(), simply using the local node for interleave
-> > >>> policies if disallowed.
-> > >>>
-> > >>> While not perfect, it shouldn't matter in practice, is in line with
-> > >>> !in_task() handling, and slab interleaving is best-effort either way,
-> > >>> unless slab_strict_numa is set.
-> > >>>
-> > >>
-> > >> Should we just blanket ignore mempolicy when spinning is not allowed?
-> > >> If another mempolicy gets added later we have moles to whack.
-> > > 
-> > > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> > >>
-> > >> I think then this just becomes a slub.c-only change where we ignore
-> > >> mempolicy is spinning isn't allowed and always prefer local.
-> > >>
-> > >> That also makes the behavior consistent - no-spin = no policy.
-> > > 
-> > > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> > > this?
-> > 
-> > I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> > tracepoints/probes that do their own thing not related to the main code
-> > and its policies.
-> 
-> I don't have a good answer to "should BPF programs follow the task's
-> mempolicy or have their own memplicy".
->
+If a job is passed a dependency that's coming from the same queue the
+job is targeting, we can get rid of the dependency because of the
+implicit serialization provided by the queue. This will allow us to take
+benefit of the pipelining provided by the ring buffer (no extra
+MCU <-> CPU round-trip to have the job pushed to the ring buffer).
 
-If you want my real opinion - I think we should kill task mempolicies
-and instead convert set_mempolicy() to change a task's VMA policies.
+Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Xianzhong Li <xianzhong.li@nxp.com>
+---
+Some recent effort to improve job pipelining [1] showed that the
+MCU <-> CPU round-trip that lets us signal job fences adds a
+non-negligible overhead, and this problem seems to be easier and
+more systematically fixed if it's addressed at the KMD side, so
+here's a patch doing exactly that.
 
-I don't think allowing a task-wide mempolicy to drive kernel allocations
-is any definition of sane for a variety of reasons.
+[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+---
+ drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
+diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+index dc8d0191aef4..cfffb9e2dec8 100644
+--- a/drivers/gpu/drm/panthor/panthor_drv.c
++++ b/drivers/gpu/drm/panthor/panthor_drv.c
+@@ -7,6 +7,8 @@
+ #include <asm/arch_timer.h>
+ #endif
+ 
++#include <linux/dma-fence-array.h>
++#include <linux/dma-fence-chain.h>
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/of_platform.h>
+@@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+ 	}
+ }
+ 
++static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
++{
++	if (!fence)
++		return true;
++
++	/* This fence comes from our queue, and the serialization happening at
++	 * the queue level makes it so we can skip the CPU wait.
++	 */
++	if (fence->context == job->entity->fence_context ||
++	    fence->context == job->entity->fence_context + 1)
++		return true;
++
++	if (dma_fence_is_chain(fence)) {
++		dma_fence_chain_for_each(fence, fence) {
++			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
++				return false;
++		}
++
++		return true;
++	} else if (dma_fence_is_array(fence)) {
++		struct dma_fence *sub_fence;
++		u32 index;
++
++		dma_fence_array_for_each(sub_fence, index, fence) {
++			if (!can_skip_dep(job, sub_fence))
++				return false;
++		}
++
++		return true;
++	}
++
++	return false;
++}
++
+ /**
+  * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+  * job dependencies.
+@@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+ 				return ret;
+ 		}
+ 
++		if (can_skip_dep(job, fence)) {
++			dma_fence_put(fence);
++			continue;
++		}
++
+ 		ret = drm_sched_job_add_dependency(job, fence);
+ 		if (ret)
+ 			return ret;
+
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+
+Best regards,
 -- 
-~Gregory
+Boris Brezillon <boris.brezillon@collabora.com>
 
