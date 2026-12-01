@@ -1,63 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163480;
-	b=LA3oFNapMQSfsFrN7wvlN1JTAecV1EWj0yvMQifnqrrK83L9P78jbFSNKVsXmkDFQwY7
-	 x7pqLuJZQT2xe2xjEb8Ah+eUuUTJ68gHLAQxnojV1MNWPQLW2Q2DhzLwLSprGMSXzdVRK
-	 ZmJm6EDM0VaiWuUirdp45qVqwsVn1uuD++KibuPi1tLKrxGnRPEAz4uJnOGR0pOcvFCp+
-	 atVJp6PiXEnFP9+UQYX5dgyBxvVsb7LdvtTe0GuDMjlxf4s90AfLOJJhKK6h/IXto539T
-	 PnVw0wm0WCdELFtMqy31ORuu0a7bKkA0IqG9X6cZiJE98iF5ZHLvqcrGymRotn3e+aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163480;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=KuLUpUfWzfN1TCERRpQjxldciBjqMqDdDo3XHIvIA14=;
-	b=Vkcw2RmEPVtwIMBhQGgoHC3rdqU4q8KEFxDZAW3wL4EdeTAM88OViFufMKA2auKCI7PR
-	 Gee1U36DOvWYjIxBUGwdMAo2fPnw0e6574BRThZ1IliFmTRZdqNypB2L4iNdACpsAV8TX
-	 QorcAKmzbmRVhdFG+ct8ySc/sNZS6XfK9107nbAIyGKI9Yln/NrH9F/kgykPH+VTcJHwx
-	 IY1tbwlP1JgLQ+y9SJKIU4LkxzxMy/9H9ePaG0F45BxLJ4RDHKvMOVuOQyxwDRbNPE5lW
-	 2TgxxWwtiPCPJ9VzhJK+t5BhqIdb+z38JfkNueuXi57b1OgOXM2k/6IW0+v5zdBdP2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="iBKwKU/4";
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796163479;
+	b=2WacSfV5ySVjWmN/QEnrI6/KHROMeY5ZRpR+T32v3nD7fehiK8ZwC/foPqFeqihFQHFO
+	 l8nttX0c2C0X7d4ANuqJ//tG6Zu6noRoNmu9qS6HHtg0To1ugNfa1Zy0eaKdeCsAfxEA1
+	 DRDOW+jpYWjsTvuMVU2GasTPLsvKQzh86jZqw6J2ykmJPokSdi1AmqzK3N38a1jq32+nL
+	 j6ovIhKN7y5bjAk73wTUhgsYoDZjcv8rxAC9TrroHfiL2qgdat0ii7v/qUaWV5V7EjiHv
+	 x8PqG9QswBQ2TcBYlfrKAI6dYqV1SWsgoHd+uhwBdWnI12ORvbhFMjdpOYS87/uM3Mw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yRiyfFtsmdBqUM5HEfOZbSXrGdfx5XpTVa9En4NiiNo=;
+	b=KftcGOeh7XEfzOW+OY5ngYX38ygk/a4CpUSGNSECLgdNt781X6yxkdQEDkgShJYW5/AN
+	 C32aYmFmaPDtsu3K89enrO14q2+yPD1hMXeIBZTQ6RBPECSbCfyGc8kAuEFn9OjkudeF3
+	 ZwQZPU0hA3Lla6TlOTbPXRqgcwW1WuByfwxQeJgIwXyMtJVFzzgcDTrYwH8Nsce39iV4y
+	 WFLXSnNC1vQ+zuBXcKxpWOiSxhNL79IaSoeFf6ZC5O6AUFmcTt410VVMppVG2piIybe9J
+	 PEqBHqvrSBV0IlSXwp2RiJIkFkXCJMi2phtorx3qgMW0MGL5gpKBxlWGHXj/Lzs9UNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K9BFnPDK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBC9606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBC9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931E9606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 931E9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=iBKwKU/4
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 822C1C10FF;
-	Tue,  1 Dec 2026 22:17:57 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id D934E20025;
-	Tue,  1 Dec 2026 22:17:54 +0000 (UTC)
-Date: Tue, 1 Dec 2026 17:17:53 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>, Kees
- Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andy
- Shevchenko <andriy.shevchenko@linux.intel.com>, Randy Dunlap
- <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH] seq_buf: avoid clang section mismatch from
- seq_buf_terminate optimization
-Message-ID: <20261201171753.575cd2ee@gandalf.local.home>
-In-Reply-To: <CAKwvOd=iZDq83GPddPLQSf6nxOaDORnAtrkxzn-BA_Nyv-3S-Q@mail.gmail.com>
-References: <20261201090627.699022-1-arnd@kernel.org>
-	<20261201101314.233335f6@gandalf.local.home>
-	<23f85d0b-5d9e-4728-a969-5c083a1b33f2@app.fastmail.com>
-	<CAKwvOd=iZDq83GPddPLQSf6nxOaDORnAtrkxzn-BA_Nyv-3S-Q@mail.gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=K9BFnPDK
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3adef977ad9so92382611fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:17:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796163477; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fa8a2tvkwVoMuEZi2m2D9w/k7b/XsivxYkeLbvEW35QCZVrpfuftHO9Dp4f4IaZopk
+         2CrDNEMf0CYkkRePKKAfL5Mll6H0E4oeADyeph7ndcfjLtz2uFZWcxcxDvuW+rJhGgA8
+         WVVZlrAHH3O2Ug48Wt7gN5Pet/AZWG1+z3FW43kgpiDBGcgrFLLlbkEYQ0wDtcV8UEAB
+         X4LE9LCORz+dKu6E8RARmHR1I8HapPX5dIyI6pjlGraq/CqwqvyFWwofuznm5gpVWLkJ
+         lbx/X96v1dLshv3Rn0/RLaGPY95brHvnRHqXMhyvmkt2ysvMj6iFEQttX9royfaXTBA3
+         mpbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yRiyfFtsmdBqUM5HEfOZbSXrGdfx5XpTVa9En4NiiNo=;
+        fh=47f1Nt22iTDtJUOKtkc7CbH7dAskrtUiXWnpXGuD1es=;
+        b=e2SLoxVeaWHVdT0MgZfL1Eyktjkme+OqpbhTDsDJ5sNadN/VlNCUxB2aaTjx61V2cv
+         cyejGEu3BaEUzLDmflOHPPustwmhM1Eoz8AzLv9W2/LOLHX6be1w/WQBcbNWVbzena7k
+         lQg3g1w4ARDgRhrG56hg3//WRYDlHuBwbUZYGsM+TBFg9QL+TqnmAzTJk1dclom7YEl/
+         NrMoBGonNgQCWGufP7pXNQKR4jQdyJapzgslAgrvSS3AjasPqWbkIw4kyrFFXbcpLJCP
+         wBWHp8HxeHeHm3mrRpxVGmZBV7rJxYiK907PSp6ANt+J/nQnQeqjubYKBsxKAjyZ0GDS
+         rBFA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796163477; x=1796768277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yRiyfFtsmdBqUM5HEfOZbSXrGdfx5XpTVa9En4NiiNo=;
+        b=K9BFnPDKGjZK0Y6i8iZXxMvtRBcumVRnYNPOkmZKNsYgXssNteIQPNXksdjUzSFTkp
+         QGMkyCALqUyRbOLTFImHFSFytZzRl7cX+VLV609lfbN8HNB1p83Wu6V5o1gU1B0e38GJ
+         3r1tuH8K7W6bkPOLhGFeabYI9wm+fRq/wCnq/cyRZ9Sad+rRUjYgOFTwr84PlK4VdKAs
+         X+CH1B+khviEE6EfkDfkj2MGWzhMg0n6SnzDIIGYdRX9Jk5vaI6kHYXknkPrQwNYTd68
+         6/N7AR5wXol0wjb9gTpOu74XB40pPfXxtn0fTl8Cd+p2i3nYcBaJfcVD3GdmejXN8a/e
+         kRTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796163477; x=1796768277;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yRiyfFtsmdBqUM5HEfOZbSXrGdfx5XpTVa9En4NiiNo=;
+        b=IXmeMnd04NxEfHERHgX8Y9SA53273Atx044a2Gwz8Jsn+aHSMOS177fpQWV1cU8s66
+         3lwkVNJZ03QU9jWlQPQPaDpnW0d5nqKXIOTF2pcV4armuyJ9HeC3yT4soWsLn/Tm0fon
+         UzdSMVhqwcUIVUn4xbgKeYFDTsPCDjAqnEpmQNSeB/AiKvONb2PwEx4OF0bAxX3fIaW7
+         JOT6Y9S4o6fG0MvFXK9C+OWHKqk8rxhp1VXL5so1865FpYmbDYj/zZZC7EUWOJgdGwbv
+         NKvbjxP3OF0s7Q26WQyyE5D8X5iz1glqiBCqCIx79IjUKqZa+4yp13eVYmWzbMoRgJ95
+         ozjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBQB+I2g9v2fUQcWdwV4I9cMxmma74fIk9eOSocH2Jqn1k8TauL7D3yXDDjxdqpLgz2dCcs1Pc22aqAPE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iwkb62AvpkNMMRk6lotegnPW15z38LmGY9VNBjmECFpPQucB2
+	KQglE4sZSiQ+B5/d0GQ9lwUEUo1rqlNcYRd0P+ea6DE2KjC6nnTa4N5MnqYIOg2I9aAfLaWeQNa
+	/llUKauQ9k/gtF4IAJCoKIAp7Q5mM6GXdjE/QEj/5
+X-Gm-Gg: AZFdTZcd61zFdR89wgoMmC3b5BNnLEqfE2Yo8W2H1VzIAxygtKoWoKw4M+H9mDYD00w
+	qIbIqlq88L5EPrFmM0MY4iFdy/g5waFUVGRhJOYtjCRDDqlMQ2H9yXbXrm85YjtR4oOq0l+oUX6
+	QNTPFALJBixrXI7D01vo2IbNBQ9ZGW4IAKy7TiIZ2mvu9gZfIyWoL63SHTeUG6CYkhRkPCI2l4g
+	UH7nyLwkOvGzIv0wmR1Y6OW70bi5LSJ6/hPLRIl2g+7GpNUXYIFxXw08ablLK3KUnN0TP+av+HW
+	p0Nd6E9+o2rAMuxvAfUn9MV1lbes8RFPuk1TQjXdtj0cpsiefbK4wDndL9RCm0/ltO2iFb4HMrQ
+	vD8rj/4GGMkxYFHCsYS6W6wntRpiLNwFakg==
+X-Received: by 2002:a05:6512:3f18:b0:5c1:56a1:9549 with SMTP id
+ 2adb3069b0e04-5c1bc7fe767mr11593576e87.11.1796163476409; Tue, 01 Dec 2026
+ 14:17:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,101 +104,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+ <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
+In-Reply-To: <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Tue, 1 Dec 2026 14:17:43 -0800
+X-Gm-Features: Aa3M54rwqWNHHomGED6PL9OOiKf3mzRzZcduQj7JRPZu_gNsgdysdvmxFfv5SCg
+Message-ID: <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Christian Brauner <brauner@kernel.org>
+Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
+	Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
+	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Stat-Signature: qfw773q4y4kupfx4k68n87r5pkknwp7u
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: D934E20025
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/q73lkIvkh+EAm5TcOWzz+CXP7l/hRnwg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=KuLUpUfWzfN1TCERRpQjxldciBjqMqDdDo3XHIvIA14=; b=iBKwKU/4VkKQnhHb0cWuQ5HdEjfv+GZ4WtWq3oEUpG9bGfPaZsiRwY3+QYe3qge57b47StPJMDCEdvmFezB30Nwlo4NJ94mS5CMlooBOifYrvqnLv/m2BB+hr8ZArRUYXX3RQzvs8HkLOru1UuybD54CJrOiWfr6HX8qWG5YrQE=
-X-HE-Tag: 1796163474-880553
-X-HE-Meta: U2FsdGVkX1+N3asQkB8/NXhDu+XkpMayPM6ydNxgVa1QZhhiigoCb+wCCZCuTTXOSREJpJY/TJ7zRrSEV9JY5XmxOMx0e5pZ5SyQNkeIgpZ8QZxEVUM3gzoW65xu8FvJ52UlSpQ3r6FB+f/bCt3fRD6V2xXRBiZE6aAN/i49ZJGjQSfzxjIBfvI8erkXfN5chaKOcn2TbwmketWAkSOMnCkQx3E87syP5oKHEi3R5c6/EoXrogdfZ0mD49L93sIQBCooy2fWjeXYvEn0C/axuJjhOP4AVIu7gZFMGCWnAhiNVUIc5b1FKTYQLLaRNESAtmDpETkttW52bfoRzY3l5+NuhFeS32YHZS/PFscHybzeslz9vW3+oRQT6iytjxyXNeCcaeUiZ/8DC+14GcWSD8cSsL9Ug/SIyfJCUUq0VEM=
 
-On Tue, 1 Dec 2026 14:05:00 -0800
-Nick Desaulniers <ndesaulniers@google.com> wrote:
+On Tue, Dec 1, 2026 at 3:52=E2=80=AFAM Christian Brauner <brauner@kernel.or=
+g> wrote:
+>
+> On Mon, Nov 30, 2026 at 11:31:23AM -0800, Andy Lutomirski wrote:
+> > We add a new LSM hook clear_nnp.  The logic that one may only use it
+> > when unsharing userns goes outside LSM (because there is nothing in
+> > the hook that indicates that userns is being unshared, so it can't go
+> > in commoncap).  Apparmor implements it by only allowing unconfined
+> > tasks to do it (and apparmor devs are welcome to change this policy if
+> > it becomes useful).  selinux adds an actual new policy
+> > PROCESS2__CLEAR_NNP.
+>
+> Sounds decent. It's fine to add the hooks later.
+> Send that soon if you can. That doesn't need to hold up the other stuff.
 
-> On Tue, Dec 1, 2026 at 1:54=E2=80=AFPM Arnd Bergmann <arnd@arndb.de> wrot=
-e:
-> >
-> > On Tue, Dec 1, 2026, at 16:13, Steven Rostedt wrote: =20
-> > > On Tue,  1 Dec 2026 10:06:16 +0100 Arnd Bergmann <arnd@kernel.org> wr=
-ote: =20
-> > >>
-> > >> I'm unsure whether this should be considered a bug in clang or the
-> > >> kernel, or what the best workaround is. The two options I considered
-> > >> are: =20
-> > >
-> > > It's definitely a bug in clang. If it created a specialized version o=
-f a =20
->=20
-> I saw this thread earlier and rolled my eyes. This wasn't a compiler
-> bug back during the countless other modpost warnings we've fixed in
-> kernel sources.  It's still not.
->=20
-> commit 2780860eddec ("include/linux/list.h: mark list_add and
-> __list_add as __always_inline")
->=20
-> commit f9d2ee3f51d6 ("riscv: Always inline bitops")
->=20
-> commit d5fd042bf4cf ("x86/resctrl: Annotate get_mem_config() functions
-> as __init")
->=20
-> commit 1ec2362084a0 ("ARM: imx: Annotate imx7d_enet_init() as __init")
+It's sitting here, with apparmor and selinux hooks and a test case
+(AI-written) that passes:
 
-My question is, if this wasn't an inline to begin with and was just a
-static function in that file, would it still warn?
+https://github.com/amluto/linux/tree/clone_nnp
 
-What exactly did the kernel do wrong?
+(The code is drafted partially by AI and substantially cleaned up by me.)
 
-If we had:
-
-static void seq_buf_set_overflow(struct seq_buf *s)
-{
-	if (s->len < s->size)
-		memset(s->buffer + s->len, 0, s->size - s->len);
-
-	s->len =3D s->size + 1;
-}
-
-static struct seq_buf bootup_event_seq __initdata =3D {
-	.buffer =3D bootup_event_buf,
-	.size =3D sizeof(bootup_event_buf),
-};
-
-static __init int event_trace_enable(void)
-{
-[..]
-	seq_buf_terminate(&bootup_event_seq);
-[..]
-}
-
-Is that a legitimate section mismatch?
-
-I'm OK if we take this patch to convert to always_inline, but I do not see
-it as a kernel fix but simply a workaround to the section matching issue,
-as it appears to be as side effect of optimizations and nothing more.
-
--- Steve
-
->=20
-> > > function and that version is now causing section mismatches, that's a=
- bug
-> > > in the compiler. The kernel did nothing wrong. =20
-> >
-> > Not sure I understand, do you mean clang should skip the FunctionSpecia=
-lization
-> > in interprocedural constant propagation altogether when building the ke=
-rnel,
-> > or do you think we should teach clang about the kernel's concept of what
-> > functions are allowed to reference .initdata?
-> >
-> > Is the clang behavior fundamentally different from gcc here? It seems to
-> > me that gcc just didn't hit this issue because unlike clang it does
-> > inline across sections. =20
->=20
-> Asserting "clang does not inline across sections" is a _false_
-> assertion: https://godbolt.org/z/7TTnxo9Wb (i.e. observe baz jmp'ing
-> to bar because foo was inlined, despite being in .woof rather than
-> .text).
-
+I'll send it out later today or tomorrow, but you're welcome to
+comment even before I manage to send it.
