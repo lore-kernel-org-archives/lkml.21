@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110824;
-	b=HtX+lxHWNLltoGlGomPk0UFHawukamSjBffU4VnbUhk47cY+n+I35FrhrxBCqevohPd7
-	 4Cz2GJOM1LbHDr472jNwyWDrWcQTCgZXTtddEIDkQYntCQIRNv6nFkM+KmAyQklblK8Ue
-	 o8yPcvarZsP91G7Ja1jGhpRwvviQ+XmNUjtGKEA22pqdNpIYd+WxjKd09RGuwS66KEH6V
-	 wwUTnIjkJ/GS7hm4ppuJ/7a8sVq1LSYW4WO2CvjR9VspAZt9Tx7GiYfdK/bFOwqvXl+8n
-	 P/ARwSlEXKTgvw+RGbVogmGQMJI5h/nY++w53iEc0TDZUn9ZofT5NJbKb53jQABR8QA==
+	t=1796110867;
+	b=OZ6Dy60vmUaer5j7q7C4ntTmy/DEnP3U01Tm8rO3dJaqIOKNhCgbfCHgSGXix3UJvbRV
+	 em7cBS3LGEt465kcO9dNwXD0XAbg88aVNgMPa68o1OEXK7JC5gQZTl28B5mQwIDFaijTH
+	 zfJnuJbBup6J8uEYuShTYHZq8vEPHZv+8AfOnIZwhe/Hq58qiNvcVBgDugxs8H2E99HwA
+	 K2WtnqCdTabeqT3UEzBThGJU+H0/GK9oE8lncT9sPWMARHExJqLQVBwuyoD4SfTjGX4PX
+	 7fqiz2TBKJewdaCHU31IDd0qAsi42JY/7NPeKGgfq/znQ6OjsJo4ERU9D1/CElgxs5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XWzjhN9Cv+Ol+qeflFMh5/G7q2Fw6MEpAAbh2GX9K/I=;
-	b=W1RqRBefA7r8Ny5CoE/GzKqL52FTYp6KykS8BrVnMNoSM4v+oYkKNNp6Qw1g7vKs8WOD
-	 kMkE/NbWNq+0qUGrT4Yx71+2K71RJnoqRsjj/QIMgkml+I5Iy4ned2XgcL6DnP4Y51Qfq
-	 yr2cr0mRtGbZI7Vp5ZCPGfuVfIW6S3pdjXiswrN3bpwgVCNEVwxxwxMRezroc5MOfB7vb
-	 G1T2n3lvZW0KaBdTs13M3g6A6b9kuaN7o9rDZvmW5iunIKJNLsWxNP1kvklaEdG3fEO/p
-	 Sf+yUpuMEnPRuLM7OdY7vSbdzIamvKwIY5N2Ma9/rm+3UvrFYa3Xtbs2FPmdK/qpa4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110867;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
+	b=QJc3jjojHBvCHncvfNkuINM7NPuvankS29cla16SxzYcf6D3/LW7JSgzW7pBKEPgHxTN
+	 iEZI+uifbqa+cd8uR3FQFhrIKuPHO25bfSDEcct0V51tU6ow8uXVUxXPezt7T7/r5lzkQ
+	 P+9t5mSUS/JYDXSZyzCR2gbj+uJSCRcu59lQ7IZGTxyVxLcOWnCibU8RmgISuGPA5c85e
+	 T6cOEq2apcLGrOV1x5eiVN7T0Jc1qwCCOumblgRZPYBZmgF4SJD0cZUbHo/G3LDiNrIMR
+	 bD5qRp+MVxPPeGN5y2GuBPhbVg0MH3qzWGvWi3XOR0DMgDhMzE8Gwemrfa8nVO4Zd8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qH05quIz;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kz1zWH6D;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=SNsE7GHk;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07677606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07677606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BE6606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31BE6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qH05quIz
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so4935908c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:40:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796110823; x=1796715623; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XWzjhN9Cv+Ol+qeflFMh5/G7q2Fw6MEpAAbh2GX9K/I=;
-        b=qH05quIzDS6WRvRGPI2xq79wCazpfIu47f3b0fshPX1uxINCFUUoW1qMjxAALhL8yI
-         TVp1ArcNfOZhTTsxuQ75EwCIQmfLaRIHC2O0USIZ2voOWaNkuydb6J2z3TIMYOD6rku9
-         /uvWba27q5zbNHhsCdHV7N9eYW/284W7Tz5cXA0IPYRf9ckpru2feKAeiqHfg5CBNqp+
-         Xkc9FxjyLoSggZQK5gPx6N5Xo/8Z6HLWQwJ4AzTw19Te0r/SYs+xADqZ82a5lq5tRyl8
-         ENeDG8a92CutCJn6OAHjLrJeAjSlVOwfFWq88/PFhNAuL8WnyFPYesy2lhQaE84V9kCx
-         T2Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110823; x=1796715623;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XWzjhN9Cv+Ol+qeflFMh5/G7q2Fw6MEpAAbh2GX9K/I=;
-        b=rpwTj2BZWRA9TNnhtF3l6QL7X1MeBTFFqBxKNw7Dd2/3n4N765G4Vinanwl0iMod0X
-         sZHS4arYegnC3LJmhCslJOHPpPyso5Pg4Xtfv5hHMEqR/m32k5bnkiFi+8dWlnQLcvUv
-         dWA3ypgFny1HGZp6rYUblyiuwEpUJyWSk7lrS/PyEoOQwWDMM/PEK+PKlLNTc1xArU0L
-         kYYes1wqbc7X5hxwgafeHUTvDMn2tflCmc2U4743SkWh25vMZIxmfB4wJDIxowVNgfkF
-         j/Axt4ZiqvzauaZ78rpzqlJ5BOINDnEvqQMAlUegj+rTHfzfGf+k76y2UWlspjaHol77
-         PYUQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1SclgVLWWBd1JIb/D4OZjnv/Bv4rlQoR0v0bMFvWCdH2tx6k7dEmUg61QJKh/UecxLqDg9GePLFOSq8A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yptBPb8GNN1AisgR0tBNL8MUNQrXH2899PgG+9wrIegbo+arv
-	TzmPkul3GKGAqjRjAmdnsWGnUK5KmqPq1ghvmeDH+ms+4D1ERQ5eUhuE/+FLYWKt9Pk=
-X-Gm-Gg: AZFdTZf7UIv/szdLCA8bYqJ8yDfuBWKIWQsYVRMukLWbgaJOR7GNFDOv+8c1ML0AzVz
-	UC9LVIO2vr0ETEnbtrKIogJoY8fFI96gXR0eaquW7m/sAL7L5wa0XLwORDAFkL/hLzfaxVu5TwQ
-	Ad/SdLlUR2bzkw0lXo6qqiwoIcVBVEXSAnjge+aQG7Oko5YrsXqqfGXy27OL3Y2dEVoBy+rWmrv
-	5/VpiZPFy6n3M1HAGo7tDJ0iYgmISsI21AG7VjVycwHMdu56RJ8/xpUM5K3M1es8Xh4qatatrk7
-	iIe28qRQK38VCkWnqRBPNbg3RQVnm4JHaUT0qMMU8gFePEi53G3UZNh1O54NXpk2gQ39aryVMLx
-	JsNL90zBjj169/MEULRbmAkNKVAR1WgI84KlCPGARCwUCCuRr0zRuVlrboSH55lBYJDI5l9D8Qg
-	PEazkrvqXktxeA7WDipkJRWKZDDvS0Rz+Qz5tQTZXVRJQ/n19Fg2nvgtx2VpcST4WWOBrmEalC1
-	+ysDgLNGuzQ8F5qx0yCEJRFQXRbUGdZKmT1bKrF9sdneKjHgLqeDVxeJMMvE9EieAapkE08NXor
-	VQ3aFz0EiPWONjmr9q+HsqdWxskW
-X-Received: by 2002:a05:7301:909:b0:386:a3fe:44f3 with SMTP id 5a478bee46e88-386a3fe48d9mr31800728eec.4.1796110822591;
-        Mon, 30 Nov 2026 23:40:22 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm111878300eec.6.2026.11.30.23.40.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:40:21 -0800 (PST)
-Date: Tue, 1 Dec 2026 13:10:19 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Cc: Bilal Hashim <AeeSec@126.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] rust: cpufreq: mark Policy::data() as unsafe
-Message-ID: <aw5545xCAe1duCue@vireshk-B250M-D3H>
-References: <179601931477.53916.8421457569118687551@126.com>
- <be8af4cd-3617-40ad-beb9-1e9fa538fdc4@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kz1zWH6D;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=SNsE7GHk
+Date: Tue, 1 Dec 2026 08:41:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796110864;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
+	b=Kz1zWH6D95TyOpVDgwyTLzgsXURWOod4WWz6Gv/MNsQ4yNFadOqSZFjyBPwzvNgmgZlpZ6
+	rNWoE6uvrSRRxZVJbwkEa7qcqMgmVmGcLjS3z3TKUtesUHuosUfXGRadGLjW3KvAz0wmh9
+	gK1eyafdFASD/nw0h39FimizAgGkT65o2hqhjCR7Hlg2YpPlQ0biJnYNjgCKfdf1Mz547s
+	jhGbtPfjCd2vXBJKQTieX4znjzyXjNtb3feyfRNGoEVuV8NUQ34eTr/RK/VR0GDyn4O0W2
+	OlX3luAKDBJA/YxI0n7Q25nKrFY8XOSvAQFJanR6QRcsCUMzrojeZkBpduHhBw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796110864;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Nq+WCtSdIyabBTQ4sjqU0TBJntDHgxHozME1f7iOVC8=;
+	b=SNsE7GHkQUA7tt5oy+uOn9Tqcmv5gVZv7ntRztMZ1rmHF7B73ilQsFwMsY1zLSUL+ceMBX
+	BRSGTZd5Kd0GioBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, Harry Yoo <harry@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	linux-rt-devel@lists.linux.dev,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	linux-kernel@vger.kernel.org,
+	Florian Bezdeka <florian.bezdeka@siemens.com>
+Subject: Re: [PATCH v2] irq_work: Fix use-after-free in irq_work_single on
+ PREEMPT_RT
+Message-ID: <20261201074102.kypEt88L@linutronix.de>
+References: <20260330073234.303732-1-jiayuan.chen@linux.dev>
+ <16fda1b1-2c72-4d05-b1c8-f424ac2848c6@siemens.com>
+ <20260819105259.7ENaDrl2@linutronix.de>
+ <60887e69-ae28-495c-a6d7-7d0a94fd1aa8@siemens.com>
+ <5c553fca-3a7a-4bd6-b41a-00594f854440@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,33 +82,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <be8af4cd-3617-40ad-beb9-1e9fa538fdc4@oss.qualcomm.com>
+In-Reply-To: <5c553fca-3a7a-4bd6-b41a-00594f854440@kernel.org>
 
-On 01-12-26, 13:45, Zhongqiu Han wrote:
-> On 11/30/2026 2:15 PM, Bilal Hashim wrote:
-> > Policy::data<T: ForeignOwnable>(&mut self) is currently a safe public
-> > method that casts the untyped C pointer `policy->driver_data` via
-> > `T::borrow(...)` for any caller-chosen type `T`.
-> > 
-> > Because `Policy` is not parameterized by `Driver::PData` and performs no
-> > runtime type verification, any safe Rust caller with `&mut Policy` can
-> > invoke `policy.data::<WrongType>()` and reinterpret `driver_data` as an
-> > arbitrary `ForeignOwnable` type, causing type confusion and undefined
-> > behavior in safe Rust.
-> > 
-> > Mark Policy::data() as `unsafe`, document the safety precondition that
-> > `T` must match the exact `ForeignOwnable` type previously stored in the
-> > policy's `driver_data`, and update the in-tree caller in
-> > drivers/cpufreq/rcpufreq_dt.rs.
-> > 
-> > Fixes: 6ebdd7c93177 ("rust: cpufreq: Extend abstractions for policy and driver ops")
-> > Signed-off-by: Bilal Hashim <AeeSec@126.com>
+On 2026-11-27 21:44:52 [+0100], Vlastimil Babka (SUSE) wrote:
+> Hi, 
 > 
-> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> for slab we recently got proposed the AI fix below. While it seems correct
+> to me, it feels wrong to do such an ad-hoc workaround. I'd expect there
+> would be other cases where the work is static and no UAF can exist. Can we
+> accomodate them in a generic way? Thanks.
 
-Applied. Thanks.
+Something like the below with the move of static_obj() to somewhere in
+mm/?
 
--- 
-viresh
+diff --git a/kernel/irq_work.c b/kernel/irq_work.c
+index 73eabcbdcd50c..4e26a4ecdad8c 100644
+--- a/kernel/irq_work.c
++++ b/kernel/irq_work.c
+@@ -305,7 +305,8 @@ void irq_work_sync(struct irq_work *work)
+ 		 * after removing IRQ_WORK_BUSY. It is always
+ 		 * accessed within a RCU-read section.
+ 		 */
+-		synchronize_rcu();
++		if (!static_obj(&work->irqwait))
++			synchronize_rcu();
+ 		return;
+ 	}
+ 
+diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
+index fdae495bf918b..08dbdcbc46687 100644
+--- a/kernel/locking/lockdep.c
++++ b/kernel/locking/lockdep.c
+@@ -840,7 +840,7 @@ static int very_verbose(struct lock_class *class)
+  * Is this the address of a static object:
+  */
+ #ifdef __KERNEL__
+-static int static_obj(const void *obj)
++int static_obj(const void *obj)
+ {
+ 	unsigned long addr = (unsigned long) obj;
+ 
+
+Sebastian
