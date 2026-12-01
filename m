@@ -1,118 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128730;
-	b=ZZswKqtGFK6bGR51vifUk+IpTsKGYMJW8N5WBQhd3+4Aba/fCZBc7coxKhaMrc36AotS
-	 f2oy+HfLWk84ZOtDDVmLJi5dPXiucYmLlA0OAfa0v1AB1H3hG0ydY6DHdLDz0I63Js8Qd
-	 dIU6F5NAs0ZLjJbVlqrHUjpkGQMWmMc4VSFiYv+09wA3c8gdRYYBq158W2t6U7e7ns3Ek
-	 BQOBbKt1Tkse51tIvV+2enAW9eirsAwcR+DPW/aQ7TZc/60p/wKFGHiWBEk89tUjEYGq2
-	 CZtDLTNK/dVwR6mzq6awBjGwlqlJtaU3b3ppxTpvfAtMvr9OtrrN8hKiKj6LO82/KpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128730;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
-	b=VjZwZlpb5VKdKSjytdpUniiRv/ar7rTvfXBK5jAoH6czIk4rWufkq/5WcVN6nx626YjT
-	 ZoioPuCfJx1T6SEV18JEgNHyjVwRjhQy3xzxNsprOvlwKCzOxxMXvmF6DtiyhkEArVHWg
-	 AQvYmqYIGKNLapB1DwopYoKP+hn4xSbCYHz5HJ1dNseES7PRaZ0zXQNZlubgEVQcGf9v/
-	 SLXWNn4nW49ghxDlgGqpdMpVb2r5GHGFDsuBfr7Vi3kRSFuajb2sTHsdaT8PdE7NA917f
-	 fLoldfJlKes2aG+LEyfLwKrcs/uLoyfsfT10bPF89m2SWl6rYPc9S1GxMfgvEfltz7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dhzsOXO7;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Djy9FLUP;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796128736;
+	b=JnIV/y212Du9u6rwSo1Apm+WGGNv/UB0ONvCuhFPa+Xu9ohv+Vjo84cR68CPRStOiyhF
+	 nxo16Pjswvl2FE8+JjMCxzvjXOXci1Q16hpDS4Lw0Qgs3lb6qVTT84lZg+xJJ+idFwPDy
+	 b26T8jxH0rhIjlIuI8nYpHsdU2UQJ+EwX5vS8KuTrq5HS7lIzT3RIeibVGtpR8gUwF+bc
+	 o+zdiaeG/U7Ii/xQjbmhRKEE0Pz5lGcZZ5LPJIEQu49vxSlEGCwGgMRvaNgSeVGfFUkP2
+	 ra+R6xHQ2uj+USdkqAdOsm9mEqBF3PQ16XOQjlefmHItGphA87UD4SNlb3F7o4dbVAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128736;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nmIRm99soz5+kY1B9qhijon4dTkVJF5UU2ZRrdHpV34=;
+	b=p6i0CXG/AHkC2sneoeDwvR/vbuZaEApPUoB4SEMHnWz8GKhNyhCryiWV8sv6YoEZOS4h
+	 xFQ1xqm3/K9RLwEBgebOAUcvnVoy6dsRQIc31ImGjfvS49BHX9T9K7fiTIIl4SEKs6+7j
+	 HnDTctY+10N3s9nKLUg4AcVfTUt2KQ8UNY+XdH845worYfvbUjQC/NLII52qca68H1cS8
+	 l/kqLeejtEaB3PJNBZIOSFroJ5VVzHzoasenRi0pkac73eeL5M86tCBbDxH8Qp7tULt9H
+	 NFOzKF3nRXvM/bahmKL79pqeiRDI5SNiMAqMYiSyuZZoTcamhBznX099MadegoLN27Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=X36lHVom;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.36
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010036.outbound.protection.outlook.com [52.101.201.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61A3606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A61A3606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1BB606A338
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1BB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dhzsOXO7;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Djy9FLUP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796128728;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
-	b=dhzsOXO7jXnaikQUo5m9KNBdNvwvrZb8bA9yp3iOVmLJX4bsdqKBi8nPRg2OzR7UaM/B6i
-	iH0yxMgy3+EkI45deFzb6TJQLSpj24LsyViubzIkSZzqoDAFx0HHOl9ngvlVTmZbrKTVQB
-	kLd2w8hOt5Ug5H3eoqhFe/x9BToJK+k=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-361-qz4BO_QCNb-YCuPUadWdJQ-1; Tue, 1 Dec 2026 12:38:47 +0000
-X-MC-Unique: qz4BO_QCNb-YCuPUadWdJQ-1
-X-Mimecast-MFC-AGG-ID: qz4BO_QCNb-YCuPUadWdJQ_1796128726
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so65518495e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:38:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796128726; x=1796733526; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
-        b=Djy9FLUPkl5BXVTofRNvyiNI/GK+x2Qk/vl9LFCd19X+cjav7jgESZoblsX+BG+pZB
-         bW/oDfs3K5d/AgBkODwDNBBCK/PNN8bAsCvGcau+GdXOyQ+HrwPDxZJI2AU5B+2sO/au
-         kNmlUpTOE9efCA1qGocBbkf4tsDvYIkSW2VC4FJqVwhWP3m7M3IFX20VbkbxVT5mRZ1G
-         /1xsqd0nMeQknnzf9hB8baWuv+cNtBaGY+vYdEFkWVtjbG329mZx+EnjS40+oFEITy1/
-         sfpB1uIPd/5n1Q5lO2WgBHQtZN5MUJsZvae6R0hkH867N7voLJHKO6HNGEFnpyYk4j12
-         bsbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796128726; x=1796733526;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
-        b=Po+ycy6wf2DNBkRGLsQWS3kxcjk4rcUevXGiGAQVDI8Eh+5onCDVZsKxoTS7mCpG4z
-         GMzzAjSj3gq0AnN+2ysMt3MrkisCvunqPbjlo0b4ii4JEWlWRQGfTwM7AjtvUjJY51Gf
-         9pesr+Xx62WEbbg7Eoo+SsWMBAEFUfYRE0H1pBvWKt2mpT2ULu030rjSDgds84ZFO96Y
-         aqkenx9CNARuW8Brbg34AKY22K5F8b1ZI/r8ZKBta2yPvc5MKVWae+2LqVtpy9E0YhZD
-         70zBj7sFjGyyK0egnVtfu6ByTvv2YFjQ6jMQCR1Ju5jgUUSslHKrTnMbgWM60QR8jlSm
-         nHLw==
-X-Forwarded-Encrypted: i=1; AL+hErHZwl3fpna3aPQCR4EdEmgQxVA7GqRTeFG25bDDMjUQN0GiZD3ivZnr+3i0VEPEcuMGeAd6SqeNHafPKAs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JXlDOm1wzh5jLbnIzFMOR/9xB4n5nTdKX2hkGC5I0SPhP+Syl
-	c5GoQgCedJgZl6hYGDqltmNPICk0IfkMET4enF94gWnMU0/ehypnarP8QiVP0S2ywfXkMkgyEQM
-	ks6VleEbdi9wmiba+J/0Qhg0RGuneseJOBPNCs7JiCvPlhH83AAGCdfXVs1qSyBvFew==
-X-Gm-Gg: AZFdTZf7xInawsXoN8lKN+CnAn1PSyhesXoaSSv7sohy296B5wc1bg4yCS+tLVcyj6D
-	7RzRNMqaU8MwxleZm8V7CEGI9ciIg2ggNyJtr8NEfsuI/cEOWIYxc0ggSZu5ZBl3aVpXjhXbBYN
-	XxGK9PshI0c88gAhCrN0oyx2d8yeXfAWtUqf0Daxd4aFuccEOlwyt4WsavVy7QPG6E5IMZQbNE0
-	47B+Fd8j0QOZyqU3ivp3c04nVnyKC+OgwRhTGeSniegngLg+WldxJ+CEJSDGjJc+l85dQejFQjJ
-	uF+gHmkgdxRAGv1UELno46E2Tl+BGK4NOXMF/DIZRrCWoEa1gsr7lDf6w6G13q9b1lasGMS66BS
-	HVeHZ0Sw+6JE3v/8d/txE3cCQVfEVRTTF/Ze+xCLaTw==
-X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id 5b1f17b1804b1-4bb887fe8f1mr712682735e9.10.1796128725719;
-        Tue, 01 Dec 2026 04:38:45 -0800 (PST)
-X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id 5b1f17b1804b1-4bb887fe8f1mr712681795e9.10.1796128725098;
-        Tue, 01 Dec 2026 04:38:45 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1245966345e9.6.2026.12.01.04.38.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:38:44 -0800 (PST)
-Date: Tue, 1 Dec 2026 07:38:41 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-Message-ID: <20261201073815-mutt-send-email-mst@kernel.org>
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=X36lHVom
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ynraGYdJ+jWzW1WChYL8uYRJzatdBRnBEdZcX4LJBQO2uLXA/E1eH1fGLby3LU/xqqByK6Cv5iIE0vgKDsYe6LD3Te///lJ0+ktWEL0ZHpsRmvJe9P/dlJImEJOtv45RjH9y1ZknFCOAduLDU3t1o7U+I63iPd4miZRkj9VWNU9Y0jTN3kdDrgUmSr03c5i1Tt3LzHGocyPd6QLBga0Jx7ulI4K/840yg6JDp1U0xwVmNspoBPb2NHyODAY8RwxqiU9EoGVub6Gjmsh0fdjU/F7L9GyGD8bt/KZuQb3LvrVhK/F/wxQ80hwBy1a3MjqI4TmkrZBSkeT8/FOXuG4/3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nmIRm99soz5+kY1B9qhijon4dTkVJF5UU2ZRrdHpV34=;
+ b=ojwkwqhy2RAJGt3aYTplSGwlwPIDP1nQuDMF6kC8C9W/4iPWg46kvRz2vZOgjjg4IoIhzJP5CTM2We3Fv4or0I6XHfXSVMXvMKqzVhXcHYuRHuQknwdo5QyMqFMVfGehjPNsbrCEhC/IqBkb+85+rduji9Bb0HQehVBxmpRALszaviMN30RJQJOhpe2vUBn8AQj5XH2xgpT1ReIJCDp0PLYYZ7QDBErcorM/LX6faVjsA8vhiwXUMyCpu67sbbvbLDq//A9DqYf57rVNt6qO2DMCPTCPoQLYg1FbOdCZ+by51IJJ0UNpQzl8wfZ5mNl+DecVLt0vrEO7duTH+/OE9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nmIRm99soz5+kY1B9qhijon4dTkVJF5UU2ZRrdHpV34=;
+ b=X36lHVomF1xPWAS4OxiTuMESoOsTmyQuZSgkjxxjniP2tYE/w8GYmwfS1psX0nBwVNJgAShCvcSIH9frECpb484/j1t8jLqSvPABNFtxVkzctVO8f7HGhE1djrC+fwVWRsg83DlmanK5/uvEUgm1cJcqH7LgkEmWO6OAl36jSEM=
+Received: from PH8PR07CA0005.namprd07.prod.outlook.com (2603:10b6:510:2cd::29)
+ by BY5PR12MB4324.namprd12.prod.outlook.com (2603:10b6:a03:209::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 12:38:52 +0000
+Received: from BY1PEPF0001AE1B.namprd04.prod.outlook.com
+ (2603:10b6:510:2cd:cafe::8f) by PH8PR07CA0005.outlook.office365.com
+ (2603:10b6:510:2cd::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 12:38:52 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BY1PEPF0001AE1B.mail.protection.outlook.com (10.167.242.103) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 12:38:51 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 06:38:41 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 06:38:41 -0600
+Received: from xhdlc220225.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 1 Dec 2026 06:38:37 -0600
+From: Srikanth Boyapally <srikanth.boyapally@amd.com>
+Subject: [PATCH v2 0/2] mtd: spi-nor: Add flash reset support during resume
+Date: Tue, 1 Dec 2026 18:08:23 +0530
+Message-ID: <20261201-ospi_reset_v2-v2-0-ceb06548d531@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,55 +108,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAL+/DmsC/yXMQQ5AMBBG4avIrDVhIhauIiK0fxkLpINIxN0Vy
+ 2/x3kWKIFCqkosCDlFZ5ghOE7JjNw8w4qKJMy5zznKz6CptgGJrDza+Z9855wvAUmzWAC/n96u
+ b37r3E+z2Tui+H16Fx6VxAAAA
+X-Change-ID: 20261201-ospi_reset_v2-fb2faddf4eec
+To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>, Miquel Raynal
+	<miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, "Vignesh
+ Raghavendra" <vigneshr@ti.com>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<michal.simek@amd.com>, <git@amd.com>, Srikanth Boyapally
+	<srikanth.boyapally@amd.com>, Amit Kumar Mahapatra
+	<amit.kumar-mahapatra@amd.com>, Sai Krishna Potthuri
+	<sai.krishna.potthuri@amd.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796128717; l=1333;
+ i=srikanth.boyapally@amd.com; s=20261106; h=from:subject:message-id;
+ bh=ICGxaNiPUozqkgSrJpBMOvkG09XOJpOZK8eoxSbeFaA=;
+ b=XW/G05CBXTuSl18AqHSp4bydGycnSETz4gGswJMYx+jd5Jd47ZyHsBslGs2F6NglDrm7KOkA7
+ 1d+mmFMqeB3DxQcYvkC+b0IOAsluFg7WN1ZYxqHVewKeb3OksHLxHm8
+X-Developer-Key: i=srikanth.boyapally@amd.com; a=ed25519;
+ pk=VZiIwz5+m6FvZJ+3hzpXDQl0u531OPVeBcB2OVGeZVk=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1B:EE_|BY5PR12MB4324:EE_
+X-MS-Office365-Filtering-Correlation-Id: d55948cc-57ce-4967-cc27-08df4fa80e25
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|11063799006|261009223027099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	DRRbXgAaIk/bmLHxfx+fMJ6ZxlyRwHsYTWC+q+Ex4jq829NrhUDJ3cNhdvhZI8m2+7d8/UA0Wmrr3tAhKDWUOeJ/911STWYLRd7+ZrL2wyEfi9eQP1Qocq6SNrY0iIawMEpIwHM7UZFZW/qqQOW+t/stcEcl7j0RhLgS2Pv/S2yk+5ChyhImtTh2WQGx3BEFD0oFXZaConnUad3azhpmDXRtUvEAJGSOu4UGRVeTpi/x9ddAn89FZ/4kYeYowt6tSpet22AaLGIWVECw4Amfp817qEvlvnvx4DeoQD8CWsZyGiBTSFuxvdnMbExmn8fnzzfbD7f5YTpJ+ZXET90DZ24Iyh8LuRw1BFbBLHX3JzeaFV1Rgow+XL4VF5on78LoScsKTjyMOVnXLLLp6jIDqz0yrAU7hoXvUnx9UEH4EauEsyuyJ7IFrEb3ospzbH8cH6u+CsRpYwn7fx3ld77AhrF737epXK7OCOd8Rw0/cxF++pDUn3jpsRKf10qxCAzw6In/38b/euWV2GsrO9tQWzgrFYR9UJSgF4wVakybLTohdHfW2ARejv8Y4G24sNABHIEs3LkbLijwrR+yCBhXMZN/KcY5Je7WYNz+CaWqADCMnKmn4wePlEsxwmEvYtjYWrYectbOeFco52g/yxtfiOTpFdYU0nIzBCZjRF1BVd/Md9AEwRBrUpzwI4rkGWta8XuRQB+8gaep5W36XfITsA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5zJ5GbYw+ylN6i0+Q1n5NT+BkZceiB1FzSC0Bv/u1aP4MOXQn6Otzj9KQyOOjLoK+zrgoMgmr1koWGMhSjt34GyRcJOOGeSDzPjfF78ccaYy5JlaNQ5ID0uhpNie5l1ynHCANkIeyg17mxmFi+8gbnbIXz3NIN5UBW7tnn2vb70CtzAvVo1Tel3dNyIjAgvCcsDQE2bFc2kvOw/bVTA0JY7JhEf8uY4bWwQKM9j2LuVCmchoVnK5X7tlGEhne8Mc7B3qBZ6Gwv6YzvBZwy/LaSPurliP1smkYnnCINeFooMfFjBdr4r04XqNbWwrzqvYPlOdAmVHwB02uIR2D4/xf6pFUAtVLR/kUR2akcxKTdsgD6v34Q7GQyGlL3pSfZpxpUZWQD/ZS9YGMn6G4gksToNA9+yoEErkUH8dS88p5Na98/4bhuXYYKuthbTnIdHa
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:38:51.9072
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d55948cc-57ce-4967-cc27-08df4fa80e25
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0001AE1B.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4324
 
-On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
-> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> VHOST VSOCK DRIVER to further help with patch review and ongoing
-> maintenance.
-> 
-> For context, discussed offlist with Stefano and Stefan beforehand.
-> 
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+This series adds support for resetting SPI NOR devices during resume.
 
+The first patch stores the reset GPIO information required to reset the
+flash device, and the second patch uses it to perform the reset during resume.
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+---
+Changes in v2:
+ - Get the reset GPIO once in spi_nor_scan() and
+restore 4-byte address mode after the resume reset.
+---
 
-Thanks Bobby for volunteering to help with this effort!
+To: Pratyush Yadav <pratyush@kernel.org>
+To: Michael Walle <mwalle@kernel.org>
+To: Takahiro Kuwano <takahiro.kuwano@infineon.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: michal.simek@amd.com
+Cc: git@amd.com
+Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
 
-> ---
->  MAINTAINERS | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 9336fa93ce38..5d7e26b383e2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -29628,7 +29628,7 @@ F:	virt/lib/
->  VIRTIO AND VHOST VSOCK DRIVER
->  M:	Stefan Hajnoczi <stefanha@redhat.com>
->  M:	Stefano Garzarella <sgarzare@redhat.com>
-> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
-> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
->  L:	kvm@vger.kernel.org
->  L:	virtualization@lists.linux.dev
->  L:	netdev@vger.kernel.org
-> @@ -29945,7 +29945,7 @@ F:	drivers/media/test-drivers/vivid/*
->  
->  VM SOCKETS (AF_VSOCK)
->  M:	Stefano Garzarella <sgarzare@redhat.com>
-> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
-> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
->  L:	virtualization@lists.linux.dev
->  L:	netdev@vger.kernel.org
->  S:	Maintained
-> 
-> ---
-> base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
-> change-id: 20261130-maintainers-9e211de44e69
-> 
-> Best regards,
-> -- 
-> Bobby Eshleman <bobbyeshleman@meta.com>
+---
+Amit Kumar Mahapatra (1):
+      mtd: spi-nor: Store GPIO info for resetting device during resume
+
+Sai Krishna Potthuri (1):
+      mtd: spi-nor: Reset flash device on resume
+
+ drivers/mtd/spi-nor/core.c  | 40 ++++++++++++++++++++++++++++++----------
+ include/linux/mtd/spi-nor.h |  2 ++
+ 2 files changed, 32 insertions(+), 10 deletions(-)
+---
+base-commit: 7a7f426ca93dbbcb0a2b4f52fe48226fc2be71ca
+change-id: 20261201-ospi_reset_v2-fb2faddf4eec
+
+Best regards,
+--  
+Srikanth Boyapally <srikanth.boyapally@amd.com>
+
