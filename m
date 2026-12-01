@@ -1,110 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086691;
-	b=X7Ig8tD1J6bnhEuuXymnN3HZDVeItBjEXtCxe8dF8sxoGEQg/yIFqd78kTpJqA69NWKM
-	 J7KCJVS5hkoMtZsQYezXsLn4Lf/yr5/gAwR/J0ypxx37AWK3sOxZLGSBH/ch13JqhCdeZ
-	 FUAZfP9gkVCMzZPKPQZ8jZGJM3ECZIUMb4HYQIDLYHMNPkhjV1maJq9HNSsP+84wXm3dd
-	 KsBnTu5ypJwjBpiChPEGUkEXv/KT4hmoOBtv995q5ngVHbYOD7zbTPUq14pDn9H2/KgXL
-	 GYkT7pjHt3zmHCt3uNyFIFDTY5E+5HUjisdvJHFrMzMIKjkzwyzG9gAWcLZtm1fHXhg==
+	t=1796086688;
+	b=1+fkRl6b6/XL0dQPWDs7GfK1u/acE4hMzqTd3/VOEQWfdM1n4mH7Y9LnlnHHElBgz2oi
+	 kw4KbCMaklePv2rM+ME/TD8JWPNzavDuIRRUXvEH+hnkUsTo3PcJo0mjwTbA+D47hXrM4
+	 05Z9ce5jhNSS9m8VafJBN59tQ3VM35CIhAPW0ntaYoARRHJAjG0dhvcWZ3BuAXYHigj5S
+	 K5Nm2yQ2D3R1rJWIfNmq74Yv8UYqZJPm8O1myyIhI9yt3wgDnETRUdzTcw/uJz/27fnGU
+	 Tdr99WiHsVNZ89UmV3yycM4S27vamT/FYCuFTpDK75ntMe92O4J6UQdWYR1pvdrJTeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086691;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=K0goQIcUKHxDib4reieAvXqSa4uwzbYgiqiwtELvAqo=;
-	b=GCBIulOIuz0NaxI8Zev6FXzqYKOMVLwx/439hY8vyfm4U7DXjdP4PjbQhbqM1ah1t341
-	 V2eMlG1S51COxZICJObRa1xSDos9bfA7gbLFndh0Dm0xmhMmE9V3Q5NrO+IeeOguGmsLb
-	 IgtHV3Qs+81Unv4bsovO7jfC+kCLq16ezmWqOeu3d5WRKZO9LsoIVr+BE/+nzTQL8zwhW
-	 ngB7lPVSgCkx/+DgIGU0WKOm3PjTx2wyr8X9E2c06KXydi+r/z9lCBooS97YRAFDecu1a
-	 gErQpQ8A4M+GEQ0hcljPzcLVvOlRtUvccWx0ypo+E/9oKB8m/Y9LEbe0vXCJvG8b8AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086688;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
+	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Outbound-Client-TLS:X-Outbound-SMTP-Client:
+	 X-Outbound-Node;
+	bh=tIu+SbZd1u+DF1KN4uLpyX2IKSFkQGqKM57tu+Q9/bc=;
+	b=udQG39imEtmIY5nWlqQqFmeKARMjz1o98AlXSskqFQ/BBpBwh/KWcM7gIBPNlcoGOwy1
+	 uX8uQT8BDluxod8BPrX2Uec15YeKBFSnucpGfMBNPZJbYa7eufLMW5nefoeT8SlWv3xDE
+	 R9tsB22+FHtzzImc8WhsF6f7TndrmANnx8Po6dPVJqtWlA6fdhS6X5QqfkjiwhbwsVwIm
+	 fFxZl5RbdrOdrt92ZKPPDN3wq/IUM9xXZ6whc8K4SnpJWY7wnWIEaALW1X3+gv0ZDeke3
+	 LvkijQz82lxIR6k5qdOaFim4kgj5mL83IN7H0ZHSbJRBhLSjen42lYqS0ApV9QmABOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAP2DVlD;
-	arc=none smtp.remote-ip=74.125.231.130
-Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cisco.com;
+	spf=pass smtp.mailfrom=cisco.com;
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=Tpm51uKo;
+	arc=none smtp.remote-ip=173.37.86.77
+Received: from rcdn-iport-6.cisco.com (rcdn-iport-6.cisco.com [173.37.86.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0412C606A33B
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0412C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A32D7606A6A2;
+	Tue,  1 Dec 2026 00:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A32D7606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAP2DVlD
-Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-862a00144f1so2490025a34.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:58:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=Tpm51uKo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796086690; x=1796691490; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=K0goQIcUKHxDib4reieAvXqSa4uwzbYgiqiwtELvAqo=;
-        b=RAP2DVlDRhZk8gj09+xKhxTa+4Mh0xz+QNZmzwubxWeflCIAkWBwmxvG5cn4GSsBip
-         IyS5VgFM7vk+RmQOW9ElESQLRKFpza35ep6S5dF4riPUBWI4rFxQeF6ukUJfXEfBJmvR
-         KlaInFyzZRoAwC1aJPA/ItNx5jCPcYNyCVu0oqKIGR00hLcYxQs23TsNBLuvIIASZMkK
-         EuydK+IH8F2aG4vfonbk4arycKkBgJHPpGYPOrZQuHxQmUL54i+yzqFi96NR5ThiEudC
-         +YTSw5zrZk6U+Yljy9mIICTkRIKHXYvmDzLJHtbfJSjDCQdgKUYWOXKaYWR2SEgP4rY7
-         TQww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796086690; x=1796691490;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K0goQIcUKHxDib4reieAvXqSa4uwzbYgiqiwtELvAqo=;
-        b=RLEmybQwed59xpMKq6IcZbb109/QMunisHljtrzYzpPVollx8ApbCeRs9rC1w0957B
-         +ldjdbiu6BhJYaRpo9MXqUdH3pLn/HuE1dDhjyuGPfCVPhmj2H8vjvq3OS9nwDTS/RhY
-         GCSWDPv8bWpurOlOb4HpvEiZ0MGimfDmWP8Yu97Oo1MFIGCbUCOe6ZxxmqZ2iUMWycZA
-         SebaBQW+8B+LyqL6q3oMic2OCDON9jx/96+nhI9Ya0Qgmw5m6kIXphUXO4v89o4SdnDx
-         XcuwEJcyx8SlOnkvOhi5FZC1BI7BvhkwF6VMv+xBs/IhfNWmN95z2Ldsm4CSc8sSpA91
-         uFJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpfVfW5Q4nD6EiKX+hsawA9Fb5OGgHc74vpKKmzNA+XLoXWHsVMaMc7gDHic/2bhy2cFvM97dNOsPKU9k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Sk3mQCpb0kG5C4FhrWlwqsiR/txZOLSiXE6ucj+k6Nf4MwEyy
-	Zf912w+kaCdwOoZdeKlapdy9ExoFShWEB8Cu7CC5MmYBK4sCiokA14DW
-X-Gm-Gg: AZFdTZfXc4Q18sQ1GZUonSwTICoOO4WJnTyRJLeC53iMKIO0H8q9eRsUZQeu3WhsE/o
-	folcWmrjbj/OOPwBSeEX1etwZGkowACwMH7xOnLiWtkv9/PQ9KOi8xQH4JCYlH9AhuFcH7TK5SC
-	eKa00sMw9gvFFTgXZj/ukqKG06NjPbCbfkCeGM02OxWiOM3bRa30cUkOaSBqYH7mD7+osNS88ep
-	J1XsevUffvFeBO3KetPg5XaaTcD9vqOzWCpYccE3OkWtZqWQXxyruTtr3epPEYBsnRupAS8KDg1
-	4v5Iv+PGFxH90IB3FiPLS42C8vT9B3axN/S6YnNsdPq2vvggSSQ1oGfAVzZVUmP190pmkc0xWxX
-	YuLcW7bJX2LoDWgkR1+H06Gs1FwYgSux2icaTgqLzbBjHWsKTOajlsVT0a4BwV65/Fqv3c2ptCQ
-	eT+PYzgxkgwSW5UVmTVPAEpAtdLoyE5on9PACRmdSKGbne2RNJcEkr7toaHVFl2UXY3yd6zYGk3
-	X8esGXXixEroAknpk3h+3+L0duBOMvMMmYqLJ3jTtZoIfQWpiBsF2vViegJLrYEniEe6Tx7JJX7
-	cyqp8iKozb8Xi+iY5YXaXi0sMopkGia0zZEOhtOc9jI7wlFmxk/HJgs1y2uGtQOzKqdbECBi8A1
-	XcjwpEU9d/dEFqJX+PWLmybh5E+bQW0vWUBQD
-X-Received: by 2002:a05:6830:680c:b0:823:e626:2764 with SMTP id 46e09a7af769-863156221c3mr39914907a34.5.1796086689911;
-        Mon, 30 Nov 2026 16:58:09 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:72::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639825528bsm8779520a34.1.2026.11.30.16.58.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:58:08 -0800 (PST)
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	kkd@meta.com,
-	kernel-team@meta.com,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v3 1/3] x86/mm: Resolve BPF exception fixups for user address faults under SMAP
-Date: Tue,  1 Dec 2026 01:58:00 +0100
-Message-ID: <477e2c8982a2c1f2d8cfc14dba10255cc6e49363.1796086624.git.memxor@gmail.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <cover.1796086624.git.memxor@gmail.com>
-References: <cover.1796086624.git.memxor@gmail.com>
+  d=cisco.com; i=@cisco.com; l=22815; q=dns/txt;
+  s=iport01; t=1796086687; x=1797296287;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=tIu+SbZd1u+DF1KN4uLpyX2IKSFkQGqKM57tu+Q9/bc=;
+  b=Tpm51uKo5yKYv9GRco84UKHUsd/T1myxXNFKdudESO5If2D2HDibPl+g
+   LPYX9MSjom2HHPORB9NusCGty3Wu22q619ErFMCm1mkGys5ylq6nNYxNF
+   KsNPaDTS0Bw4MtbrMQvvpKkDho2AnKE2FwF5bVqomotHYGmiQxSRoXQw5
+   7ZnBzKSIi+koqdxBhajD6vHgg61LchyBKBJr1lrtnVBSmKPnc436/H9AI
+   BIp/xA4NVfscCW53UhiL1qRJOHFI4P8EeaSSqgdHYvGuhvbMpZ6XgfC8+
+   3neEKayoNb9vR1IU/Blix44mbvf6nfjMfIAVfl69O2dl8fddp9pxckQZ/
+   A==;
+X-CSE-ConnectionGUID: V7nkss2SSGC3S9/o5O765w==
+X-CSE-MsgGUID: iI5JvYj/Qfm0JfWJiAYauQ==
+X-IPAS-Result: =?us-ascii?q?A0ACAAAHGw5r/4//Ja1aGQEBAQEBAQEBAQEBAQEBAQEBA?=
+ =?us-ascii?q?RIBAQEBAQEBAQEBAQGBfAQBAQEBAQsBglaBVUNJhFeIG4c4giGRU4xZFIFqD?=
+ =?us-ascii?q?wEBAQ9RBAEBhQUCjiMCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECA?=
+ =?us-ascii?q?QcFgQ4ThlyQEwIBAxoJBFIQJQImAgJGEAYBEoMCgnUDuiR6fzOBAYR+2UuBa?=
+ =?us-ascii?q?AELFAGBCi4BhXOCbgGBcYQJO4RDJxuBSUSBFYNqhBsEC4N1gmoEgxwSglaFN?=
+ =?us-ascii?q?5EZCT+BAhwDWSwBVRMNCgsHBWNSMwMgCgsSEhgVAhQdEg8EFjIdcAwnEikXL?=
+ =?us-ascii?q?1gbBgWBHHMUBBOBEoEDW4ErJl0BIYEGgXYCglGCAAIBRkEOB0VTCSVDEkckI?=
+ =?us-ascii?q?ggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IAg0McjkQMBwkLwUXJjwbB4EMJ?=
+ =?us-ascii?q?x0bFw4CKAYVIQtuGA1IESw3Bg8ZBD0BbgeUNIIsAVEfAQENCBcmBQIbGkIJM?=
+ =?us-ascii?q?EEdFQ4XFgUBLhwCJ5JXDB0mgnNJjV1rgTWfXIQrgWigEDOEBJNmkwmZCCOCN?=
+ =?us-ascii?q?qEVBg8JAQJNhGqBaDyBWTMaCBsVO4JnUxkPji4Wkx0Bvx0mMj0BAQcCBw4DC?=
+ =?us-ascii?q?4FokAABAQMMFweBTwEB?=
+IronPort-Data: A9a23:fAvHfqDIjDp9KRVW//viw5YqxClBgxIJ4kV8jS/XYbTApGh23mEGm
+ mRJWmvSaa6Dazf1KY93bYu39UoDu56Dmt5iOVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
+ /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jXGthh
+ fuo+5eBYQb+g2YuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
+ P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
+ 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TE/apoD1otZ7Yj1c0sOjAJ8
+ qE/d25QcUXW7w626OrTpuhEnM8vKozveYgYoHwllW+fBvc9SpeFSKLPjTNa9G5v3YYVQrCEO
+ pdfMGY0BPjDS0Un1lM/E5sinfyohXnXeDxDo1XTrq0yi4TW5FEsieO2YYOLJbRmQ+1Uvxu6u
+ FPEuF33B0k4OuO9yBO0+2+V07qncSTTHdh6+KeD3vJjnlCW7mAaFhATUVy1vb+/h1LWc99TN
+ kkd6Ccyhas/7kqmSp/6RRLQiH6DpBsHc9ldCes37EeK0KW8ywWEDGEsTTNbbtEi8sgsSlQC3
+ 1mFhd72RjpirLGYV1qZ67GS6ziyUQANJGUPYy4sVwYJ49D/5oo0i3rnStdlDb7wjdDvHzz06
+ y6FoTJ4hLgJi8MPkaKh8jjvhT+wqpXXZhA66x+RXW+/6A59Iom/aOSVBUPz9/1MKsOdC1KGp
+ nVBw5bY5+EVBpbLnyuIKAkQIIyUCz++GGW0qTZS81MJrlxBJ1bLkVhs3QxD
+IronPort-HdrOrdr: A9a23:p3Q6wKxgThiV3nCxzW9lKrPwCr1zdoMgy1knxilNoNJuA6ilfq
+ eV/cjztCWbtN9/YhwdcLy7UpVoBEmsl6KdgrN/AV7dZmnbUQKTRekI0WKh+UyCJ8SUzIJgPM
+ lbAs1D4aXLfD9HpPe/xhWkGNA9x9TC2qWpieDCi0pJd2hRGsddB8MTMHfiLqWwLzM2fKYEKA
+ ==
+X-Talos-CUID: =?us-ascii?q?9a23=3AmPbj9GnDSjr89Kipbg2Vmko2UsDXOUOCynTLOBW?=
+ =?us-ascii?q?DMklCE4bEDljN3/w6ztU7zg=3D=3D?=
+X-Talos-MUID: 9a23:++bVKgrsduNOoZYVsgoezzBDaeV20qbpMU4IybcIhOuFHB15Jg7I2Q==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
+   d="scan'208";a="551339167"
+Received: from rcdn-l-core-06.cisco.com ([173.37.255.143])
+  by rcdn-iport-6.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 00:58:00 +0000
+Received: from [127.0.0.1] (unknown [10.25.129.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by rcdn-l-core-06.cisco.com (Postfix) with ESMTPS id C5118180003AA;
+	Tue,  1 Dec 2026 00:57:59 +0000 (GMT)
+From: Satish Kharat <satishkh@cisco.com>
+Date: Mon, 30 Nov 2026 16:57:36 -0800
+Subject: [PATCH net-next v5 6/6] enic: configure V2 VF receive mode over
+ mailbox
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,107 +108,685 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4501; h=from:subject:message-id; bh=W+HsNHutfJbLCJkc8T7oisCByPi4hPQnKNXfP28aR20=; b=owGbwMvMwCXmrmtenRyi38x4Wi2JIZtPOoFhutj9MH+mX1djP/KkrH57IzR/ssDexRcndmaXJWlK FVztKGVhEONikBVTZCn5v4/J+ETl70DbZdwwc1iZwIZwcQrARG46MjLsn/divsuNGx73DA57Ns9nPH JbdlHeyynbuf4861pqXvx1DiPDBc+Oc5a+9im/RTx5FoZsE3hv2jd/uqcF1zmjp0xdZuFsAA==
-X-Developer-Key: i=memxor@gmail.com; a=openpgp; fpr=B34BD741DE8494B76E2F717880EF20021D46C59B
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-6-323229a0fd0b@cisco.com>
+References: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-0-323229a0fd0b@cisco.com>
+In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-0-323229a0fd0b@cisco.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sesidhar Baddela <sebaddel@cisco.com>, 
+ Aravind Dhanasekaran <aradhana@cisco.com>, 
+ Reese Faucette <rfaucett@cisco.com>, Satish Kharat <satishkh@cisco.com>, 
+ Hyong Youb Kim <hyonkim@cisco.com>
+X-Mailer: b4 0.15.2
+X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
+X-Outbound-Node: rcdn-l-core-06.cisco.com
 
-BPF tracing programs read through pointers that cannot be checked when the
-program is loaded. For example:
+V2 VFs cannot program receive filters directly. Add an asynchronous
+receive-mode callback that sends unicast and multicast address changes and
+packet-filter settings through the VF's one-request-at-a-time mailbox
+path.
 
-  SEC("fentry/tcp_retransmit_skb")
-  int BPF_PROG(retrans, struct sock *sk)
-  {
-          struct file *f = sk->sk_socket->file;
-          ...
+Complete all phases required for one address-list snapshot before
+reporting success from the callback. Retryable errors request the bounded
+netdev-core retry path. Send stale DELETEs before new ADDs in one
+exact-filter batch and send packet-filter mode updates separately.
+Reserve capacity for 31 secondary unicast and 32 multicast entries
+because deployed async PFs count the station address in the same 32-entry
+unicast table. Install the finite exact-filter subset even when broad
+coverage is required or denied, leaving overflow entries unsynchronized
+for later convergence.
 
-sk is valid, but sk->sk_socket is NULL for an orphaned socket. The verifier
-marks such a load PROBE_MEM and the JIT gives it an exception table entry
-of type EX_TYPE_BPF. The load is a single mov, movzx, movsx or movsxd into
-a register. On a fault, ex_handler_bpf() zeroes the register and skips the
-instruction. The load is not retried.
+Use the validated applied mask to order broad-mode transitions. Request
+newly needed broad coverage before exact-filter work and withdraw stale
+broad coverage before installing its finite replacement. If a command
+fails while obsolete broad coverage may remain, require reconnect unless
+recovery is already pending or the send queue is poisoned. A validated
+policy denial of the new broad mode leaves degraded coverage and still
+allows withdrawal of the old mode. Report policy denials during open and
+runtime updates.
 
-This does not work for user addresses. With SMAP enabled,
-do_user_addr_fault() treats a kernel-mode fault on a user address with
-EFLAGS.AC clear as a kernel bug and oopses without looking at the exception
-table. So the x86 JIT puts a range check in front of every PROBE_MEM load
-to keep user addresses, the guard page above them and the vsyscall page
-away from it. For the second load above, with five-level paging, it emits:
+Track detailed per-address results so idempotent outcomes converge and
+stable ADD policy denials do not consume the retry budget. Preserve an
+installed-filter counter inconsistency across later ADD results. Compatible
+PFs reject whole requests before applying operations and report individual
+operation failures separately. Require fresh registration after a request-
+wide -EIO involving DELETE, retiring stale filters from the previous
+snapshot. Keep local pre-submit and add-only rejections on the normal
+retry path. Keep the station address out of both secondary address lists.
 
-  leaq    10485776(%rdi), %r11      # 16 - VSYSCALL_ADDR
-  shrq    $57, %r11                 # zero for user and vsyscall addresses
-  jne     load
-  xorl    %edi, %edi
-  jmp     done
-load:
-  movq    16(%rdi), %rdi            # offsetof(struct socket, file)
-done:
+Exclude an all-zero MAC from requested counts and operation collection
+before projecting exact-filter occupancy. The PF rejects that address as
+INVALID, so reserving capacity for it would crowd out a later valid
+address on every update.
 
-That is 17 or 18 bytes of check for a load of three to eight bytes, and it
-repeats in software what the CPU already refuses under SMAP. The pointer is
-only known at run time, so the check cannot be done at load time.
+Require the individual/group bit to match the netdev address-list class
+before counting an address or collecting its operations. The PF tracks
+a single filter per raw MAC. Counting the same MAC in both lists can
+reserve capacity twice and removing one reference can delete the filter
+while the other list still considers it synchronized.
 
-Fix up the fault through the exception table when it came from kernel mode,
-is a read, and the faulting instruction has an EX_TYPE_BPF entry.
-error_context() uses ex_get_fixup_type() the same way for machine checks.
-SMAP stays on and the access is not retried, so no user memory is read: the
-register reads zero, as it does with the range check. The new check only
-runs for faults that oops today, and every other fault there still oopses.
-With LASS the access raises #GP instead, which already goes through
-fixup_exception().
+Select the asynchronous netdev operations only for V2 VFs. Schedule
+receive-mode replay after successful internal reopen on reset, hang reset,
+or a direct MTU change.
 
-The JIT also uses EX_TYPE_BPF for arena accesses and unwind entries. Arena
-addresses are kernel addresses, and no instruction starts at the address of
-an unwind entry, so neither can match a fault on a user address.
-
-The addresses a PROBE_MEM load can read stay the same. What changes is who
-refuses a user address: a compare in software, or the CPU with a fault and
-a fixup.
-
-                              user, guard,                  kernel address
-                              vsyscall page  non-canonical  unmapped  mapped
-  copy_from_kernel_nofault()  compare        compare        CPU       load
-  PROBE_MEM, range check      compare        CPU            CPU       load
-  PROBE_MEM, SMAP alone       CPU            CPU            CPU       load
-
-None of the three filters MMIO. ioremap() space is read in every row, and a
-BAR mapped into user space is a user address, refused in every row.
-
-SMAP refuses user pages, not low addresses. While a temporary mm is loaded
-(EFI runtime calls, text poking), a low address can have a supervisor
-mapping. A PROBE_MEM load of it from an interrupt now reads the mapping
-instead of zero, which is acceptable.
-
-This lets the x86 JIT drop the range check when SMAP is enabled. Kernels
-without SMAP keep the check and never take this path.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- arch/x86/mm/fault.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/cisco/enic/enic.h      |   3 +
+ drivers/net/ethernet/cisco/enic/enic_main.c | 493 +++++++++++++++++++++++++++-
+ 2 files changed, 484 insertions(+), 12 deletions(-)
 
-diff --git a/arch/x86/mm/fault.c b/arch/x86/mm/fault.c
-index aa88370ce739..9fe8705eff04 100644
---- a/arch/x86/mm/fault.c
-+++ b/arch/x86/mm/fault.c
-@@ -1263,7 +1263,16 @@ void do_user_addr_fault(struct pt_regs *regs,
- 		     !(error_code & X86_PF_USER) &&
- 		     !(regs->flags & X86_EFLAGS_AC))) {
- 		/*
--		 * No extable entry here.  This was a kernel access to an
-+		 * The CPU refused the access. If the BPF JIT marked this load
-+		 * as one that may fault, skip it and zero the destination.
-+		 */
-+		if (!user_mode(regs) && !(error_code & X86_PF_WRITE) &&
-+		    ex_get_fixup_type(regs->ip) == EX_TYPE_BPF &&
-+		    fixup_exception(regs, X86_TRAP_PF, error_code, address))
-+			return;
+diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
+index 7f1367de6611..d148a75ce0aa 100644
+--- a/drivers/net/ethernet/cisco/enic/enic.h
++++ b/drivers/net/ethernet/cisco/enic/enic.h
+@@ -398,6 +398,9 @@ struct enic {
+ 	 */
+ 	struct enic_mac_addr *mbox_reply_mac_addrs;
+ 	u16 mbox_reply_mac_count;
++	u16 vf_pkt_filter_requested;
++	u16 vf_pkt_filter_applied;
++	bool vf_pkt_filter_valid;
+ 	bool mbox_initialized;
+ 
+ 	/* PF: per-VF MBOX state, allocated when SRIOV V2 is enabled */
+diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
+index a2186f65c74a..4a9b4bf9e16b 100644
+--- a/drivers/net/ethernet/cisco/enic/enic_main.c
++++ b/drivers/net/ethernet/cisco/enic/enic_main.c
+@@ -1048,6 +1048,8 @@ void enic_reset_addr_lists(struct enic *enic)
+ 	enic->uc_count = 0;
+ 	enic->flags = 0;
+ 	netif_addr_unlock_bh(netdev);
 +
-+		/*
-+		 * No other fixups here.  This was a kernel access to an
- 		 * invalid pointer.  get_kernel_nofault() will not get here.
++	enic->vf_pkt_filter_valid = false;
+ }
+ 
+ static int enic_set_mac_addr(struct net_device *netdev, char *addr)
+@@ -1653,17 +1655,419 @@ static int enic_set_mac_address(struct net_device *netdev, void *p)
+ 	return enic_dev_add_station_addr(enic);
+ }
+ 
++static u16 enic_rx_mode_to_pkt_filter(struct net_device *netdev,
++				      unsigned int uc_count,
++				      unsigned int mc_count)
++{
++	u16 flags = CMD_PFILTER_DIRECTED;
++
++	if (netdev->flags & IFF_MULTICAST)
++		flags |= CMD_PFILTER_MULTICAST;
++	if (netdev->flags & IFF_BROADCAST)
++		flags |= CMD_PFILTER_BROADCAST;
++	if ((netdev->flags & IFF_PROMISC) ||
++	    uc_count > ENIC_UNICAST_PERFECT_FILTERS)
++		flags |= CMD_PFILTER_PROMISCUOUS;
++	if ((netdev->flags & IFF_ALLMULTI) ||
++	    mc_count > ENIC_MULTICAST_PERFECT_FILTERS)
++		flags |= CMD_PFILTER_ALL_MULTICAST;
++
++	return flags;
++}
++
++/* Deployed async PFs count the station MAC in the 32-entry UC table. */
++static bool enic_vf_uc_needs_promisc(unsigned int uc_count)
++{
++	return uc_count > ENIC_UNICAST_PERFECT_FILTERS - 1;
++}
++
++static int enic_vf_set_pkt_filter(struct enic *enic, u16 flags,
++				  u16 *applied_flags)
++{
++	u16 applied;
++	int err;
++
++	/* The PF can change trust policy independently and thereby withdraw
++	 * broad modes. Always refresh those requests so the returned applied
++	 * flags remain authoritative. The other modes are not trust-gated and
++	 * can be reused for ordinary address-list churn.
++	 */
++	if (!(flags & (CMD_PFILTER_PROMISCUOUS |
++		       CMD_PFILTER_ALL_MULTICAST)) &&
++	    enic->vf_pkt_filter_valid &&
++	    enic->vf_pkt_filter_requested == flags) {
++		if (applied_flags)
++			*applied_flags = enic->vf_pkt_filter_applied;
++		return 0;
++	}
++
++	err = enic_mbox_vf_set_pkt_filter(enic,
++					  !!(flags & CMD_PFILTER_DIRECTED),
++					  !!(flags & CMD_PFILTER_MULTICAST),
++					  !!(flags & CMD_PFILTER_BROADCAST),
++					  !!(flags & CMD_PFILTER_PROMISCUOUS),
++					  !!(flags & CMD_PFILTER_ALL_MULTICAST),
++					  &applied);
++	if (err)
++		return err;
++
++	enic->vf_pkt_filter_requested = flags;
++	enic->vf_pkt_filter_applied = applied;
++	enic->vf_pkt_filter_valid = true;
++	if (applied_flags)
++		*applied_flags = applied;
++
++	return 0;
++}
++
++static void enic_vf_report_pkt_filter_denial(struct net_device *netdev,
++					     u16 requested, u16 applied)
++{
++	if ((requested & CMD_PFILTER_PROMISCUOUS) &&
++	    !(applied & CMD_PFILTER_PROMISCUOUS))
++		netdev_dbg(netdev, "PF policy denied promiscuous receive mode\n");
++	if ((requested & CMD_PFILTER_ALL_MULTICAST) &&
++	    !(applied & CMD_PFILTER_ALL_MULTICAST))
++		netdev_dbg(netdev,
++			   "PF policy denied all-multicast receive mode\n");
++}
++
++struct enic_vf_mac_op {
++	struct netdev_hw_addr *ha;
++	unsigned int *filter_count;
++};
++
++static bool
++enic_vf_secondary_addr_valid(const struct enic *enic,
++			     const struct netdev_hw_addr *ha)
++{
++	u8 type = is_multicast_ether_addr(ha->addr) ?
++		  NETDEV_HW_ADDR_T_MULTICAST : NETDEV_HW_ADDR_T_UNICAST;
++
++	/* The PF stores one exact filter per MAC. Admit it from the list
++	 * matching its Ethernet address class, and leave the station separate.
++	 */
++	return ha->type == type && !is_zero_ether_addr(ha->addr) &&
++	       !(enic->vf_station_addr_valid &&
++		 ether_addr_equal(ha->addr, enic->vf_station_addr));
++}
++
++static unsigned int
++enic_vf_addr_list_count(const struct enic *enic,
++			const struct netdev_hw_addr_list *list)
++{
++	const struct netdev_hw_addr *ha;
++	unsigned int count = 0;
++
++	netdev_hw_addr_list_for_each(ha, list)
++		if (ha->refcount > ha->sync_cnt &&
++		    enic_vf_secondary_addr_valid(enic, ha))
++			count++;
++
++	return count;
++}
++
++static int enic_vf_collect_mac_ops(struct enic *enic,
++				   struct netdev_hw_addr_list *list,
++				   bool add,
++				   unsigned int *filter_count,
++				   unsigned int *projected_count,
++				   unsigned int max_filters,
++				   struct enic_mac_addr *macs,
++				   struct enic_vf_mac_op *ops,
++				   u16 *num_ops)
++{
++	struct netdev_hw_addr *ha;
++	u16 pos = *num_ops;
++
++	netdev_hw_addr_list_for_each(ha, list) {
++		if (!enic_vf_secondary_addr_valid(enic, ha))
++			continue;
++		if (add) {
++			if (ha->sync_cnt || *projected_count >= max_filters)
++				continue;
++		} else {
++			if (!ha->sync_cnt || ha->refcount != ha->sync_cnt)
++				continue;
++			WARN_ON_ONCE(!*projected_count);
++		}
++		if (pos == ENIC_MBOX_MAX_MAC_OPS)
++			return -E2BIG;
++
++		ether_addr_copy(macs[pos].addr, ha->addr);
++		macs[pos].flags = add ?
++			cpu_to_le16(ENIC_MAC_ADDR_FLAG_ADD) : 0;
++		ops[pos].ha = ha;
++		ops[pos].filter_count = filter_count;
++		pos++;
++		if (add)
++			(*projected_count)++;
++		else if (*projected_count)
++			(*projected_count)--;
++	}
++
++	*num_ops = pos;
++	return 0;
++}
++
++static int enic_vf_sync_mac_filters(struct enic *enic,
++				    struct netdev_hw_addr_list *uc,
++				    struct netdev_hw_addr_list *mc)
++{
++	unsigned int projected_mc = enic->mc_count;
++	unsigned int projected_uc = enic->uc_count;
++	struct enic_vf_mac_op *ops;
++	struct enic_mac_addr *macs;
++	bool permanent_add = false;
++	bool retryable_add = false;
++	bool has_delete = false;
++	bool reconnect = false;
++	u16 num_ops = 0;
++	unsigned int i;
++	int err = 0;
++
++	/* A class can contribute at most its installed perfect filters as
++	 * deletes and its finite perfect-filter limit as adds. Keep the wire
++	 * batch large enough for both classes so an update always fits in one
++	 * transaction and -E2BIG remains only a defensive state-corruption
++	 * check.
++	 */
++	BUILD_BUG_ON(ENIC_MBOX_MAX_MAC_OPS <
++		     2 * (ENIC_UNICAST_PERFECT_FILTERS - 1 +
++			  ENIC_MULTICAST_PERFECT_FILTERS));
++
++	macs = kcalloc(ENIC_MBOX_MAX_MAC_OPS, sizeof(*macs), GFP_KERNEL);
++	if (!macs)
++		return -ENOMEM;
++	ops = kcalloc(ENIC_MBOX_MAX_MAC_OPS, sizeof(*ops), GFP_KERNEL);
++	if (!ops) {
++		err = -ENOMEM;
++		goto free_macs;
++	}
++
++	/* Collect all stale deletes before any add. Projected occupancy reserves
++	 * only replies which could fit after those deletes; actual counts change
++	 * below only for successful per-operation results.
++	 */
++	err = enic_vf_collect_mac_ops(enic, uc, false, &enic->uc_count,
++				      &projected_uc, 0,
++				      macs, ops, &num_ops);
++	if (err)
++		goto free_ops;
++	err = enic_vf_collect_mac_ops(enic, mc, false, &enic->mc_count,
++				      &projected_mc, 0,
++				      macs, ops, &num_ops);
++	if (err)
++		goto free_ops;
++	has_delete = num_ops != 0;
++
++	err = enic_vf_collect_mac_ops(enic, uc, true, &enic->uc_count,
++				      &projected_uc,
++				      ENIC_UNICAST_PERFECT_FILTERS - 1,
++				      macs, ops, &num_ops);
++	if (err)
++		goto free_ops;
++	err = enic_vf_collect_mac_ops(enic, mc, true, &enic->mc_count,
++				      &projected_mc,
++				      ENIC_MULTICAST_PERFECT_FILTERS,
++				      macs, ops, &num_ops);
++	if (err || !num_ops)
++		goto free_ops;
++
++	/* Keep exact-filter operations in one MAC request. Packet-filter mode
++	 * transitions may issue separate requests in the same callback.
++	 */
++	err = enic_mbox_vf_add_del_macs(enic, macs, num_ops);
++	if (err) {
++		/* Supported PFs reject a whole request before applying operations.
++		 * A rejected DELETE batch leaves stale acceptance from the previous
++		 * snapshot. Fresh registration retires it; ADD-only rejections retry.
++		 */
++		if (err == -EIO && has_delete &&
++		    !READ_ONCE(enic->mbox_tx_poisoned) &&
++		    !READ_ONCE(enic->vf_mbox_reconnect_required))
++			enic_mbox_vf_require_reconnect(enic);
++		goto free_ops;
++	}
++
++	for (i = 0; i < num_ops; i++) {
++		u16 flags = le16_to_cpu(macs[i].flags);
++		bool add = flags & ENIC_MAC_ADDR_FLAG_ADD;
++
++		if (flags & ENIC_MAC_ADDR_FLAG_SKIPPED) {
++			if (add)
++				retryable_add = true;
++			else
++				reconnect = true;
++			continue;
++		}
++		if (flags & ENIC_MAC_ADDR_FLAG_PERMANENT_MASK) {
++			if (add)
++				permanent_add = true;
++			else
++				reconnect = true;
++			continue;
++		}
++
++		if (add) {
++			ops[i].ha->sync_cnt++;
++			ops[i].ha->refcount++;
++			(*ops[i].filter_count)++;
++		} else {
++			ops[i].ha->sync_cnt--;
++			ops[i].ha->refcount--;
++			if (WARN_ON_ONCE(!*ops[i].filter_count))
++				err = -EIO;
++			else
++				(*ops[i].filter_count)--;
++		}
++	}
++
++	/* A failed DELETE can leave hardware accepting an address no longer in
++	 * the requested list.  Registration is the fail-closed cleanup boundary.
++	 * A skipped ADD changes no acceptance state and can use the bounded core
++	 * retry path.  Permanent ADD denials remain stable policy results.
++	 */
++	if (reconnect) {
++		enic_mbox_vf_require_reconnect(enic);
++		err = -EIO;
++	} else if (err != -EIO) {
++		/* Do not let a retryable or permanently-denied ADD overwrite an
++		 * installed-filter counter inconsistency (-EIO) detected above.
++		 */
++		if (retryable_add)
++			err = -EAGAIN;
++		else if (permanent_add)
++			err = -EACCES;
++	}
++
++free_ops:
++	kfree(ops);
++free_macs:
++	kfree(macs);
++	return err;
++}
++
++static int enic_set_vf_rx_mode(struct net_device *netdev,
++			       struct netdev_hw_addr_list *uc,
++			       struct netdev_hw_addr_list *mc)
++{
++	struct enic *enic = netdev_priv(netdev);
++	unsigned int uc_count = enic_vf_addr_list_count(enic, uc);
++	unsigned int mc_count = enic_vf_addr_list_count(enic, mc);
++	u16 flags = enic_rx_mode_to_pkt_filter(netdev, uc_count, mc_count);
++	bool uc_overflow = enic_vf_uc_needs_promisc(uc_count);
++	u16 broad_modes = CMD_PFILTER_PROMISCUOUS |
++			  CMD_PFILTER_ALL_MULTICAST;
++	bool target_filter_updated = false;
++	bool broad_enable_needed;
++	bool broad_withdrawal;
++	u16 prefilter_flags;
++	bool filter_needed;
++	u16 applied_broad;
++	u16 applied_flags;
++	int err;
++
++	if (uc_overflow)
++		flags |= CMD_PFILTER_PROMISCUOUS;
++
++	if (!READ_ONCE(enic->vf_registered))
++		return -ENODEV;
++
++	filter_needed = !enic->vf_pkt_filter_valid ||
++			 enic->vf_pkt_filter_requested != flags ||
++			 (flags & broad_modes);
++	applied_broad = enic->vf_pkt_filter_valid ?
++		enic->vf_pkt_filter_applied & broad_modes : 0;
++	broad_enable_needed = flags & broad_modes & ~applied_broad;
++	broad_withdrawal = applied_broad & ~flags;
++	if (broad_enable_needed) {
++		/* Establish newly required broad coverage before an independent
++		 * exact-address rejection can block it. Retain currently applied
++		 * broad modes while establishing the newly required modes.
++		 */
++		prefilter_flags = flags;
++		prefilter_flags |= applied_broad;
++		err = enic_vf_set_pkt_filter(enic, prefilter_flags,
++					     &applied_flags);
++		if (err) {
++			/* A combined transition retains the old applied broad mode
++			 * until the new one is established. If that request fails, the
++			 * stale mode may remain active outside the requested policy.
++			 */
++			if (broad_withdrawal &&
++			    !READ_ONCE(enic->mbox_tx_poisoned) &&
++			    !READ_ONCE(enic->vf_mbox_reconnect_required))
++				enic_mbox_vf_require_reconnect(enic);
++			return err;
++		}
++		target_filter_updated = prefilter_flags == flags;
++		enic_vf_report_pkt_filter_denial(netdev, flags, applied_flags);
++	}
++
++	if (broad_withdrawal) {
++		/* Withdraw stale broad acceptance before installing its finite
++		 * replacement. Complete both phases in this callback so a synchronous
++		 * receive-mode operation cannot return between them.
++		 */
++		err = enic_vf_set_pkt_filter(enic, flags, &applied_flags);
++		if (err) {
++			/* The previously applied broad mode may still be active.  Do
++			 * not rely on the core's bounded retry budget to narrow it.
++			 * Fresh registration is the fail-closed policy boundary.  A
++			 * local send timeout is already terminal and cannot use ordinary
++			 * reconnect recovery.
++			 */
++			if (!READ_ONCE(enic->mbox_tx_poisoned) &&
++			    !READ_ONCE(enic->vf_mbox_reconnect_required))
++				enic_mbox_vf_require_reconnect(enic);
++			return err;
++		}
++		target_filter_updated = true;
++		enic_vf_report_pkt_filter_denial(netdev, flags, applied_flags);
++	}
++
++	/* Install and retain the finite exact-filter subset even for an
++	 * overflowing class. Broad mode covers the remaining addresses when PF
++	 * policy permits it. Deletes are applied first so later updates can fill
++	 * newly available exact-filter slots.
++	 */
++	err = enic_vf_sync_mac_filters(enic, uc, mc);
++	if (err == -EACCES) {
++		/* Do not spend the core retry budget repeating an exact operation
++		 * that the PF rejected permanently. Finish any independent packet
++		 * policy change below before returning success.
++		 */
++		err = 0;
++	}
++	if (err)
++		return err;
++
++	if (!target_filter_updated && filter_needed) {
++		err = enic_vf_set_pkt_filter(enic, flags, &applied_flags);
++		if (err)
++			return err;
++	} else if (!target_filter_updated) {
++		applied_flags = enic->vf_pkt_filter_applied;
++	}
++
++	enic_vf_report_pkt_filter_denial(netdev, flags, applied_flags);
++
++	return 0;
++}
++
+ /* netif_tx_lock held, BHs disabled */
+ static void enic_set_rx_mode(struct net_device *netdev)
+ {
+ 	struct enic *enic = netdev_priv(netdev);
+-	int directed = 1;
+-	int multicast = (netdev->flags & IFF_MULTICAST) ? 1 : 0;
+-	int broadcast = (netdev->flags & IFF_BROADCAST) ? 1 : 0;
+-	int promisc = (netdev->flags & IFF_PROMISC) ||
+-		netdev_uc_count(netdev) > ENIC_UNICAST_PERFECT_FILTERS;
+-	int allmulti = (netdev->flags & IFF_ALLMULTI) ||
+-		netdev_mc_count(netdev) > ENIC_MULTICAST_PERFECT_FILTERS;
++	u16 filter_flags = enic_rx_mode_to_pkt_filter(netdev,
++					       netdev_uc_count(netdev),
++					       netdev_mc_count(netdev));
++	int directed = !!(filter_flags & CMD_PFILTER_DIRECTED);
++	int multicast = !!(filter_flags & CMD_PFILTER_MULTICAST);
++	int broadcast = !!(filter_flags & CMD_PFILTER_BROADCAST);
++	int promisc = !!(filter_flags & CMD_PFILTER_PROMISCUOUS);
++	int allmulti = !!(filter_flags & CMD_PFILTER_ALL_MULTICAST);
+ 	unsigned int flags = netdev->flags |
+ 		(allmulti ? IFF_ALLMULTI : 0) |
+ 		(promisc ? IFF_PROMISC : 0);
+@@ -2283,9 +2687,13 @@ static int __enic_open(struct net_device *netdev,
+ {
+ 	struct enic *enic = netdev_priv(netdev);
+ 	bool vf_mac_added = false;
++	unsigned int vf_mc_count;
++	unsigned int vf_uc_count;
+ 	bool clear_cqs = false;
+-	unsigned int i;
++	u16 vf_filter_applied;
++	u16 vf_filter_flags;
+ 	int stop_err = 0;
++	unsigned int i;
+ 	int err, ret;
+ 	unsigned int max_pkt_len = netdev->mtu + VLAN_ETH_HLEN;
+ 	struct page_pool_params pp_params = {
+@@ -2379,7 +2787,6 @@ static int __enic_open(struct net_device *netdev,
+ 
+ 	if (!enic_is_dynamic(enic) && !enic_is_sriov_vf(enic))
+ 		enic_dev_add_station_addr(enic);
+-
+ 	if (enic_is_sriov_vf_v2(enic)) {
+ 		if (!READ_ONCE(enic->vf_registered)) {
+ 			netdev_err(netdev, "VF is not registered with its PF\n");
+@@ -2412,9 +2819,31 @@ static int __enic_open(struct net_device *netdev,
+ 		enic_vf_station_addr_set(enic, netdev->dev_addr);
+ 		enic_vf_station_sync_reset(enic);
+ 		vf_mac_added = true;
++
++		netif_addr_lock_bh(netdev);
++		vf_uc_count = enic_vf_addr_list_count(enic, &netdev->uc);
++		vf_mc_count = enic_vf_addr_list_count(enic, &netdev->mc);
++		netif_addr_unlock_bh(netdev);
++
++		vf_filter_flags = enic_rx_mode_to_pkt_filter(netdev,
++							     vf_uc_count,
++							     vf_mc_count);
++		if (enic_vf_uc_needs_promisc(vf_uc_count))
++			vf_filter_flags |= CMD_PFILTER_PROMISCUOUS;
++		err = enic_vf_set_pkt_filter(enic, vf_filter_flags,
++					     &vf_filter_applied);
++		if (err) {
++			netdev_err(netdev,
++				   "Failed to configure VF packet filter: %d\n",
++				   err);
++			goto err_out_disable_wq;
++		}
++		enic_vf_report_pkt_filter_denial(netdev, vf_filter_flags,
++						 vf_filter_applied);
+ 	}
+ 
+-	enic_set_rx_mode(netdev);
++	if (!enic_is_sriov_vf_v2(enic))
++		enic_set_rx_mode(netdev);
+ 
+ 	netif_tx_wake_all_queues(netdev);
+ 
+@@ -2622,6 +3051,7 @@ static int enic_stop(struct net_device *netdev)
+ 
+ static int _enic_change_mtu(struct net_device *netdev, int new_mtu)
+ {
++	struct enic *enic = netdev_priv(netdev);
+ 	bool running = netif_running(netdev);
+ 	int err = 0;
+ 
+@@ -2638,6 +3068,8 @@ static int _enic_change_mtu(struct net_device *netdev, int new_mtu)
+ 		err = enic_open(netdev);
+ 		if (err)
+ 			return err;
++		if (enic_is_sriov_vf_v2(enic))
++			netif_rx_mode_schedule_update(netdev);
+ 	}
+ 
+ 	return 0;
+@@ -3275,6 +3707,12 @@ static void enic_reset(struct work_struct *work)
+ 		netdev_err(enic->netdev,
+ 			   "Failed to reopen datapath after reset: %d\n", err);
+ 		goto reset_out;
++	} else if (reopen && enic_is_sriov_vf_v2(enic)) {
++		/* Internal reset bypasses __dev_open(), which normally schedules the
++		 * asynchronous receive-mode upload after ndo_open. Schedule an update
++		 * after enic_reset_addr_lists() marked the lists unsynchronized.
++		 */
++		netif_rx_mode_schedule_update(enic->netdev);
+ 	}
+ 
+ 	/* A PF reopens its admin channel after the datapath and re-pushes link
+@@ -3412,6 +3850,8 @@ static void enic_hang_reset(struct enic *enic, bool mailbox_recovery)
+ 		netdev_err(enic->netdev,
+ 			   "Failed to reopen datapath after hang reset: %d\n", err);
+ 		goto hang_reset_out;
++	} else if (reopen && enic_is_sriov_vf_v2(enic)) {
++		netif_rx_mode_schedule_update(enic->netdev);
+ 	}
+ 
+ 	/* A PF reopens its admin channel after the datapath and re-pushes link
+@@ -3695,6 +4135,30 @@ static const struct net_device_ops enic_netdev_dynamic_ops = {
+ 	.ndo_features_check	= enic_features_check,
+ };
+ 
++static const struct net_device_ops enic_netdev_vf_v2_ops = {
++	.ndo_open		= enic_open,
++	.ndo_stop		= enic_stop,
++	.ndo_start_xmit		= enic_hard_start_xmit,
++	.ndo_get_stats64	= enic_get_stats,
++	.ndo_validate_addr	= eth_validate_addr,
++	.ndo_set_rx_mode_async	= enic_set_vf_rx_mode,
++	.ndo_set_mac_address	= enic_set_mac_address_dynamic,
++	.ndo_change_mtu		= enic_change_mtu,
++	.ndo_vlan_rx_add_vid	= enic_vlan_rx_add_vid,
++	.ndo_vlan_rx_kill_vid	= enic_vlan_rx_kill_vid,
++	.ndo_tx_timeout		= enic_tx_timeout,
++	.ndo_set_vf_port	= enic_set_vf_port,
++	.ndo_get_vf_port	= enic_get_vf_port,
++	.ndo_set_vf_mac		= enic_set_vf_mac,
++#ifdef CONFIG_NET_POLL_CONTROLLER
++	.ndo_poll_controller	= enic_poll_controller,
++#endif
++#ifdef CONFIG_RFS_ACCEL
++	.ndo_rx_flow_steer	= enic_rx_flow_steer,
++#endif
++	.ndo_features_check	= enic_features_check,
++};
++
+ static const struct net_device_ops enic_netdev_ops = {
+ 	.ndo_open		= enic_open,
+ 	.ndo_stop		= enic_stop,
+@@ -4381,7 +4845,9 @@ static int enic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	 */
+ 	enic->rx_coalesce_usecs = enic->tx_coalesce_usecs;
+ 
+-	if (enic_is_dynamic(enic) || enic_is_sriov_vf(enic))
++	if (enic_is_sriov_vf_v2(enic))
++		netdev->netdev_ops = &enic_netdev_vf_v2_ops;
++	else if (enic_is_dynamic(enic) || enic_is_sriov_vf(enic))
+ 		netdev->netdev_ops = &enic_netdev_dynamic_ops;
+ 	else
+ 		netdev->netdev_ops = &enic_netdev_ops;
+@@ -4545,9 +5011,12 @@ static void enic_remove(struct pci_dev *pdev)
+ 
+ 		/* Close the admin channel and unregister from the PF before
+ 		 * unregister_netdev() to prevent a late PF notification from
+-		 * touching a netdev that is being torn down. VF_UNREGISTER is the
++		 * touching a netdev that is being torn down.  VF_UNREGISTER is the
+ 		 * protocol teardown operation: the PF removes all VF-requested
+ 		 * configuration, including the station address, before replying.
++		 * Detach first while holding RTNL so any running asynchronous
++		 * receive-mode update has completed and queued updates cannot enter
++		 * the mailbox callback.
  		 */
- 		page_fault_oops(regs, error_code, address);
+ 		if (enic_is_sriov_vf_v2(enic)) {
+ 			enic_vf_admin_mac_quiesce(enic);
+
 -- 
-2.53.1-Meta
+2.43.0
 
