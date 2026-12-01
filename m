@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796154296;
-	b=b4LdWbx5RNz9ZcDdMZydgGeP8emcLMPujF3gtXgSi6cXI5iPEdwpgKkBDMfO90UfcNR3
-	 ZA4vD8w494aq+30Fo5vrNXgqn6M2htPxYKQ0vgkFZoks8vGqOqSW6E+x0PbkAH4ISFKAI
-	 g+2izu6OTdRdobrV71nqeBxXz0r+l/Z3ohqpIByIjuVXfP/pjXwKLbg8DthpS6lZa5ha3
-	 XTKFYyYB3+Pf9qaqzHihXRK+Bai4abj5bXTJEzxqKmYFVGaJGxbf9uA0cEZBDA36fNMkD
-	 6dpodEdcn0xSqlAMGz9AX7BoYzQMCQbR2AGaVRErMmLbsko3eFSPrQxpB5Zz9HWRdqA==
+	t=1796154288;
+	b=r69KRbEMdxrdv4lrx/E8qgnWJr0dRuWoiKgDh0He+xozVU3Y5GbmmgYYCoVwuluVNWM+
+	 sSaJKUd57mp2ryooU07wSSLa5B0jkrZIyCarowyBY+NWuzx9bWW8I5Vz3hEUHruVpmQBT
+	 T0msCEtajYGDxOzso7nb3J3LEtFZYHNGhpI2LHbEs6dtUkOfgG4DRWYSPGEqOe0Dqu5WD
+	 hPwC4TOc5xIAfFSIhmYIIoIOxEPJydam1KBTP4tim5rY/Kh6UP7nJqBZABlVQMFFeGXbu
+	 DTXNA/TNsbNMiZgdYclhqB2fMqIOYEVb/aLBJlIWkJmijt4SSOoVPMPIwrOWYz0G1Pw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Me+/HIDIuoEOCMCyRP5K2CXWwFbgHKaHgOxSYRu7lCI=;
-	b=phcUBi7RRe6/hGmV5q6pJRBsjo+nimmbXR4NV6TROoGvzIhXjCeJDjBcThjJTOaf10bu
-	 Po43rnapB7wClhHop1Ku5zrf9CSeiPtS0YhnFmL1bMT6Q31VCXwhn0OqvTsmAbJoEuaY7
-	 3KR2Ysc7m1hYJt2OMR10j2YzLDzUtZ6MdCH0ui4gMUuLKiZmKK9yo4WwsklqhrwfBTXro
-	 vAQJQdTPH36Ij7XO0RXiOc9/hrBqzksri5lhNxPBod/w+5H5i72ikukEvMwxySTJ+R8bf
-	 7aE2u2LPTbcQaUzMYaV2PbZPVpDsQiHUU4xiW59tqsh4VGmDtYH8hniWc2JU/DqngZA==
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	b=rydSRJUCPiIoSyh7bOixEeCMUR+QliTkp2+AuOJGSLNWvGAHab2MTQjvsIQoluW9iK8u
+	 3/KutvkS6RfEe4tzixTz1CGXaOkHFRozz2poqHZuGMJ4vu5VRR5U4+6USsIdrq9XhXcfL
+	 A8EwpHnlP7t2t2Ch/l1esx3qYhZOltle2XL9httj4mD/xiVvBzS62qI6HUShpAtkO5zep
+	 Pt1DTfbYgllnJH5G0iFN4RNg7Vc4mBCgEGIo6Y/aQRfETRll9GxlEHRVkHVzQkOAvanep
+	 w+dupLqmBSIuE025mWkLc2Fu07q+whkT4Ekq4XN4oIvTHxnjbJIFHA42MTcUZ6coEPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXcAqR2w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD20606A6BB;
-	Tue,  1 Dec 2026 19:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E51606A32A;
+	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXcAqR2w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796154296;
-	b=N/bHvf7iY5lDUMUMplKkxps7ZAxV3quDsHTFX3xHcUScIngB49RUbWcb4EA3nuhEdBfx
-	 1+5oTD3L4jSP7NKH7n9AUPPmk+Nd6Tq5f8GHvxfem7cKZdee5EVc8Q2kUcpupWFm0j4Su
-	 wrjudXaVzAcbixVXLpitXvKDKEX71FPrXOEScy0AzL2DihjEE0JPg5DwHDrmSXXqs+nJf
-	 fibImQjfJ09h2Yk/PPZf+oxx0daEmECxAMGBdGXuGc+mnbmpd4YQxdwcnQ7B7swnrJ5pa
-	 1xKNasHEwgZLFC//7XlKA1d7cILEwDhX/QbzsxXeHyHgxjHXlqWzyuEYhG0U6JKiOSw==
+	t=1796154288;
+	b=i+ipMi/JdsG112c9KJ7XISiO6ImU2R8fS9eQ3/x9LSjiadSnZFNtePyOtoFbxs1Ot0FO
+	 BG8BAntPE43HhPSVg8YlJsydLhtlCYp5K0Gf60FWZd+CnqHE7SgZZ7KslNicpk/cp4d5H
+	 ygxdAYpyaaO7XITgAwI750j7O3d3rI+xs43lnkUYWeQZEEr1QytRkhkWYVkKiFDNIgkkN
+	 39SSQYejiOH+t9eo/rtZRj/oj5NYrsCn2jspmjnlX9nzfwEnmvlSO+QQsQpZYhLY/u/VF
+	 vM7a4Jap1DlXTvpYt7rE9UZXW+8JNcPBH9oKRhnXx5SfFLNX12p/TcDcjNUuy3UCSTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796154296;
+	c=relaxed/relaxed; t=1796154288;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Me+/HIDIuoEOCMCyRP5K2CXWwFbgHKaHgOxSYRu7lCI=;
-	b=oofJfFIglobg07y2iht12MALYqJsjZWjE+S4tcBHtL3ANSBEOfpqOK+jX4P/wdg5sP7A
-	 3DTXYOkhPwgXYQa1SK68o70+0lK8+OfWkgcdzfqPldR/NinwLHyM6oftNo5RKxRsOT7gY
-	 Bq6VqRt8BTUQk1dkRB7hkRm2qwETMm7Q/8oq+yxekdBeCx+LP59Er0XlI0jxnUDr63zKl
-	 +UM0PclhtUCIFSGoFIbDG0QjnBSXB1z86DIPGa7ltgwn5YxQ0oqo0rRMQJ8UZ0SaDtWDZ
-	 JqqoXkUc0D5XaqJiw//EUMr1544BVeGRmNSIIDQ2ziv+M7HAF9yqO6d3wnn9RGNnHjA==
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	b=02P9Pvm2Os6uOEOBD5YDO/l72fwGaLogZwbFhptoRaB6Ar6Z7DEGs8Wt16ZF1rKlUiVw
+	 cMCr9tMOjHJrU1TsKUsYDIpDNUsw/cFVvLBzrnHljvCmRzd6yjdvZOct0Rpqjp8KY5n/E
+	 IUNwFK2mwuSQ0/hc9at9oFHOjMl9fbbqw2mUkNhDLhimbledPEPh5sDD/cZsiwpL1K2bj
+	 +n1o7YOEvZzQfQSdqo+U8xCJGmQgIrxWXyclOol4MPTMa/YTw9/ZI2VTLrfpYd/brLfh4
+	 2Wm1Lh5fYPrMim0Y6olwioIovDmwhN7wLr5+vwR33S1g9ru4kO7rh+cukhlm4IEE79w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 799AA1F00919;
-	Tue,  1 Dec 2026 19:44:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154296;
-	bh=Me+/HIDIuoEOCMCyRP5K2CXWwFbgHKaHgOxSYRu7lCI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iXcAqR2wMzxDy8ZxiNH3+Yyye7e/K9Za8xoT8sTlJhv+0aGC4BStlGbzuw73ug6Ib
-	 J2BuMqy3h1e0Noll1JJrrKy3CT4Wx+N9sZG8boUYzAWNQVqNL5TsCBpCGvY4WGvm8s
-	 wSFXeTSFUZKu8gnyHTaUgrmxPZ2FOA27klvYqAwC8ov8k9Kv0v1mkRRVtlIoDXT8jX
-	 GDTvorcyU1znfFMbo386jS40cb+0148KJ19FbkeoU+QLlMJ21vq4JC/KO5ZX8MpBAz
-	 NvXVVuciNBIIy8ob8VvchvFNHmlJASJlzVaKHf+FvJSzcHjPkJ+TrAhk/K/7mqhu8o
-	 afvYlrqKDSm0Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 32ECE4F04F;
+	by smtp.kernel.org (Postfix) with ESMTPS id 04DC21F0089B;
 	Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796154288;
+	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OBBJOuG2Rc+DJ/tWHWoKkUA94XVQaBK60VACK1ml045B8e+f2rbsfbIOu+UWxRvHY
+	 fshSOnR/DZJRVs9xb1sk68Y48Qb1/WodjZanTZqw9KMfBP0bvDrThfmkQ+KjrJ2Ptw
+	 wHyELozxdCQ6QwHwO2M/YccmoUyqpbaLlWgFrGNAnY9v3Fm9egnbrmF5FhrYcubl92
+	 OPn3L+E9ijzSSYNxAxtpKNFT0ZTsQvaozhfpbNMdfukWbM7Ilrmi4ZvOL2XXng5qBW
+	 wVUZaOBMl//qYBEU4HcJ5VKGzhNHndahanW/8Xfc0566ZfwY/Hval+rgI+eX1NGIQR
+	 ISKpHx2OdBJxQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 813154F03F;
+	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 01 Dec 2026 22:43:50 +0300
-Subject: [PATCH v9 8/8] arm64: dts: qcom: generalmobile-shamrock: new
- device
+Date: Tue, 01 Dec 2026 22:43:46 +0300
+Subject: [PATCH v9 4/8] dt-bindings: clock: qcom,a53pll: Add MSM8952
+ compatible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-msm8952-initial-support-v9-8-06eea7c97f69@mainlining.org>
+Message-Id: <20261201-msm8952-initial-support-v9-4-06eea7c97f69@mainlining.org>
 References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
@@ -114,13 +114,13 @@ Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org,
  linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org, 
  Muzaffer Kadir <muzafferkadir@mainlining.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=11481;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1455;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=1ht0zF4SrsnYQkNNzHPL308noBej+wz/madNABnZl0A=;
- b=HUG1ZOk6MLRPlDwDpFWLhNzQynph9OomD3oGR1MhGZJR3bdcUFJISE0ZyAymMFsk+vzo4A4x9
- Di519r1lumKASobUpH1nj8gS5EhnjGTpJ0rO04C/lB0fA9fQMcc14Vd
+ bh=ZxzVc819a1JakrVgnSnjMRnsK86k0KqpBEnwlvVkoLc=;
+ b=fCp4gmcAC/jhg+wH7G2SNieXHBVs62GsLijOU1K3neotZyhAYkdgNnxmaGQwFNsjUG+ymOO6B
+ yctvX2abD7zBp4rsIT5QGboFK48O0T8yZTvnGPMGQSuAZ5VRdd1xw+S
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -131,478 +131,50 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-Add General Mobile Shamrock (GM 5 Plus). Shamrock is designed
-similar to L9300. Downstream reference is [1].
+Document the a53pll found on MSM8952.
 
-[1] https://github.com/Asderdd/android_kernel_generalmobile_shamrock/blob/cm-14.1/arch/arm/boot/dts/qcom/msm8952-l9300.dtsi
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- arch/arm64/boot/dts/qcom/Makefile                  |   1 +
- .../dts/qcom/msm8952-generalmobile-shamrock.dts    | 442 +++++++++++++++++++++
- 2 files changed, 443 insertions(+)
+ .../devicetree/bindings/clock/qcom,a53pll.yaml     | 25 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..787eee5c0459 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -152,6 +152,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-samsung-a7.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-sony-xperia-kanuti-tulip.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-wingtech-wt82918.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8939-wingtech-wt82918hd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= msm8952-generalmobile-shamrock.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8953-flipkart-rimob.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8953-motorola-deen.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8953-motorola-potter.dtb
-diff --git a/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
-new file mode 100644
-index 000000000000..d9ffdcf24634
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8952-generalmobile-shamrock.dts
-@@ -0,0 +1,442 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+/dts-v1/;
-+
-+#include "msm8952.dtsi"
-+#include "pm8950.dtsi"
-+#include "pmi8950.dtsi"
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "General Mobile GM 5 Plus";
-+	compatible = "generalmobile,shamrock", "qcom,msm8952";
-+	chassis-type = "handset";
-+	qcom,msm-id = <QCOM_ID_MSM8952 0x0>;
-+	qcom,board-id = <QCOM_BOARD_ID_QRD 1>;
-+
-+	aliases {
-+		mmc0 = &sdhc_1; /* SDC1 eMMC slot */
-+		mmc1 = &sdhc_2; /* SDC2 SD card slot */
-+		serial0 = &blsp1_uart2;
-+	};
-+
-+	battery: battery {
-+		compatible = "simple-battery";
-+
-+		charge-term-current-microamp = <100000>;
-+		charge-full-design-microamp-hours = <3100000>;
-+		constant-charge-current-max-microamp = <3000000>;
-+		constant-charge-voltage-max-microvolt = <4400000>;
-+		voltage-min-design-microvolt = <3400000>;
-+		voltage-max-design-microvolt = <4400000>;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&cont_splash_mem>;
-+
-+			width = <1080>;
-+			height = <1920>;
-+			stride = <(1080 * 3)>;
-+			format = "r8g8b8";
-+
-+			power-domains = <&gcc MDSS_GDSC>;
-+
-+			clocks = <&gcc GCC_MDSS_AHB_CLK>,
-+				 <&gcc GCC_MDSS_AXI_CLK>,
-+				 <&gcc GCC_MDSS_VSYNC_CLK>,
-+				 <&gcc GCC_MDSS_MDP_CLK>,
-+				 <&gcc GCC_MDSS_BYTE0_CLK>,
-+				 <&gcc GCC_MDSS_PCLK0_CLK>,
-+				 <&gcc GCC_MDSS_ESC0_CLK>;
-+		};
-+	};
-+
-+	/* Front Flash */
-+	flash-led-controller {
-+		compatible = "sgmicro,sgm3140";
-+
-+		enable-gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>;
-+		flash-gpios = <&tlmm 128 GPIO_ACTIVE_HIGH>;
-+
-+		pinctrl-0 = <&front_flash_default>;
-+		pinctrl-names = "default";
-+
-+		front_flash_led: led {
-+			function = LED_FUNCTION_FLASH;
-+			color = <LED_COLOR_ID_WHITE>;
-+			flash-max-microamp = <1000000>;
-+			led-max-microamp = <625000>;
-+			flash-max-timeout-us = <1280000>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		pinctrl-0 = <&gpio_hall_sensor_default>, <&gpio_keys_default>;
-+		pinctrl-names = "default";
-+
-+		button-volume-up {
-+			label = "Volume Up";
-+			gpios = <&tlmm 85 GPIO_ACTIVE_LOW>;
-+			debounce-interval = <15>;
-+			wakeup-source;
-+			linux,code = <KEY_VOLUMEUP>;
-+		};
-+
-+		event-hall-sensor {
-+			label = "Hall Effect Sensor";
-+			gpios = <&tlmm 46 GPIO_ACTIVE_LOW>;
-+			wakeup-source;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			linux,can-disable;
-+		};
-+	};
-+
-+	multi-led {
-+		compatible = "leds-group-multicolor";
-+		color = <LED_COLOR_ID_RGB>;
-+		function = LED_FUNCTION_STATUS;
-+		leds = <&red_status>, <&green_status>, <&blue_status>;
-+	};
-+
-+	reserved-memory {
-+		cont_splash_mem: cont-splash@83200000 {
-+			reg = <0x0 0x83200000 0x0 (1080 * 1920 * 3)>;
-+			no-map;
-+		};
-+	};
-+
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph-pwr";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&adsp {
-+	status = "okay";
-+};
-+
-+&blsp1_i2c2 {
-+	status = "okay";
-+	/* SMB1351 @1d charger */
-+	/* wsa881x-i2c @e @44 @f @45 audio amplifier */
-+};
-+
-+&blsp1_i2c3 {
-+	status = "okay";
-+
-+	/* himax,852x@48 Touchscreen */
-+
-+	touchscreen@5d {
-+		compatible = "goodix,gt970", "goodix,gt911";
-+		reg = <0x5d>;
-+		interrupts-extended = <&tlmm 65 IRQ_TYPE_EDGE_FALLING>;
-+		irq-gpios = <&tlmm 65 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&tlmm 64 GPIO_ACTIVE_HIGH>;
-+		AVDD28-supply = <&pm8950_l10>;
-+		VDDIO-supply = <&pm8950_l6>;
-+
-+		pinctrl-0 = <&touchscreen_default>;
-+		pinctrl-names = "default";
-+
-+		touchscreen-size-x = <1080>;
-+		touchscreen-size-y = <1920>;
-+	};
-+};
-+
-+&blsp1_uart2 {
-+	status = "okay";
-+};
-+
-+&blsp2_i2c1 {
-+	status = "okay";
-+
-+	/* FUSB301 @25 USB-C Controller */
-+
-+	tpa6130a2: audio-controller@60 {
-+		compatible = "ti,tpa6130a2";
-+		reg = <0x60>;
-+		pinctrl-0 = <&tpa6130a2_default>;
-+		pinctrl-names = "default";
-+		power-gpio = <&tlmm 61 GPIO_ACTIVE_HIGH>;
-+		Vdd-supply = <&pm8950_l22>;
-+	};
-+
-+	tusb320: usb@67 {
-+		compatible = "ti,tusb320";
-+		reg = <0x67>;
-+		interrupts-extended = <&tlmm 45 IRQ_TYPE_EDGE_FALLING>;
-+	};
-+
-+	led-controller@68 {
-+		compatible = "si-en,sn3193";
-+		reg = <0x68>;
-+
-+		shutdown-gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>;
-+
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		red_status: led@1 {
-+			reg = <1>;
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_STATUS;
-+			led-max-microamp = <17500>;
-+		};
-+
-+		green_status: led@2 {
-+			reg = <2>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_STATUS;
-+			led-max-microamp = <17500>;
-+		};
-+
-+		blue_status: led@3 {
-+			reg = <3>;
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_STATUS;
-+			led-max-microamp = <17500>;
-+		};
-+	};
-+};
-+
-+&pm8950_spmi_regulators {
-+	/* PM8950 S5 + S6 = VDD_APC supply */
-+	pm8950_s5: s5 {
-+		regulator-min-microvolt = <1050000>;
-+		regulator-max-microvolt = <1350000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&pm8950_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&pmi8950_wled {
-+	qcom,enabled-strings = <0 1>;
-+	qcom,current-limit-microamp = <30000>;
-+	qcom,ovp-millivolt = <29500>;
-+	qcom,external-pfet;
-+
-+	status = "okay";
-+};
-+
-+&ramoops_mem {
-+	status = "okay";
-+};
-+
-+&rpm_requests {
-+	pm8950_rpm_regulators: regulators {
-+		compatible = "qcom,rpm-pm8950-regulators";
-+		vdd_s1-supply = <&vph_pwr>;
-+		vdd_s2-supply = <&vph_pwr>;
-+		vdd_s3-supply = <&vph_pwr>;
-+		vdd_s4-supply = <&vph_pwr>;
-+		vdd_s6-supply = <&vph_pwr>;
-+		vdd_l1_l19-supply = <&pm8950_s3>;
-+		vdd_l2_l23-supply = <&pm8950_s3>;
-+		vdd_l3-supply = <&pm8950_s3>;
-+		vdd_l5_l6_l7_l16-supply = <&pm8950_s4>;
-+		vdd_l8_l11_l12_l17_l22-supply = <&vph_pwr>;
-+		vdd_l9_l10_l13_l14_l15_l18-supply = <&vph_pwr>;
-+
-+		pm8950_s1: s1 {
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1225000>;
-+		};
-+
-+		pm8950_s3: s3 {
-+			regulator-min-microvolt = <1300000>;
-+			regulator-max-microvolt = <1300000>;
-+		};
-+
-+		pm8950_s4: s4 {
-+			regulator-min-microvolt = <2050000>;
-+			regulator-max-microvolt = <2050000>;
-+		};
-+
-+		pm8950_l2: l2 {
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-always-on;
-+			regulator-boot-on;
-+		};
-+
-+		/* pm8950_l3 is managed by rpmpd (RPMPD_VDDMX) */
-+
-+		pm8950_l5: l5 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8950_l6: l6 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8950_l7: l7 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8950_l8: l8 {
-+			regulator-min-microvolt = <2850000>;
-+			regulator-max-microvolt = <2900000>;
-+		};
-+
-+		pm8950_l9: l9 {
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8950_l10: l10 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+		};
-+
-+		pm8950_l11: l11 {
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <2950000>;
-+			regulator-allow-set-load;
-+			regulator-system-load = <200000>;
-+		};
-+
-+		pm8950_l12: l12 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <2950000>;
-+		};
-+
-+		pm8950_l13: l13 {
-+			regulator-min-microvolt = <3075000>;
-+			regulator-max-microvolt = <3075000>;
-+		};
-+
-+		pm8950_l14: l14 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8950_l15: l15 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <3300000>;
-+		};
-+
-+		pm8950_l16: l16 {
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+		};
-+
-+		pm8950_l17: l17 {
-+			regulator-min-microvolt = <2850000>;
-+			regulator-max-microvolt = <2850000>;
-+		};
-+
-+		pm8950_l19: l19 {
-+			regulator-min-microvolt = <1225000>;
-+			regulator-max-microvolt = <1350000>;
-+		};
-+
-+		pm8950_l22: l22 {
-+			regulator-min-microvolt = <2800000>;
-+			regulator-max-microvolt = <2800000>;
-+		};
-+
-+		pm8950_l23: l23 {
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+		};
-+	};
-+};
-+
-+&sdhc_1 {
-+	vmmc-supply = <&pm8950_l8>;
-+	vqmmc-supply = <&pm8950_l5>;
-+
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	cd-gpios = <&tlmm 67 GPIO_ACTIVE_HIGH>;
-+	vmmc-supply = <&pm8950_l11>;
-+	vqmmc-supply = <&pm8950_l12>;
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32768>;
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <20 4>; /* Unknown, TZ Protected */
-+
-+	gpio_hall_sensor_default: gpio-hall-sensor-default-state {
-+		pins = "gpio46";
-+		function = "gpio";
-+		drive-strength = <6>;
-+		bias-pull-up;
-+	};
-+
-+	tpa6130a2_default: tpa6130a2-default-state {
-+		pins = "gpio61";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-pull-down;
-+	};
-+
-+	touchscreen_default: touchscreen-default-state {
-+		reset-pins {
-+			pins = "gpio64";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+
-+		irq-pins {
-+			pins = "gpio65";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-disable;
-+		};
-+	};
-+
-+	gpio_keys_default: gpio-keys-default-state {
-+		pins = "gpio85";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	front_flash_default: front-flash-default-state {
-+		enable-pins {
-+			pins = "gpio33";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-down;
-+		};
-+
-+		flash-pins {
-+			pins = "gpio128";
-+			function = "gpio";
-+			drive-strength = <2>;
-+			bias-pull-down;
-+		};
-+	};
-+};
-+
-+&xo_board {
-+	clock-frequency = <19200000>;
-+};
+diff --git a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
+index 1eec77e75a0a..4abfaa24bc71 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
+@@ -15,16 +15,21 @@ description:
+ 
+ properties:
+   compatible:
+-    enum:
+-      - qcom,ipq5018-a53pll
+-      - qcom,ipq5210-a53pll
+-      - qcom,ipq5332-a53pll
+-      - qcom,ipq6018-a53pll
+-      - qcom,ipq8074-a53pll
+-      - qcom,ipq9574-a73pll
+-      - qcom,msm8226-a7pll
+-      - qcom,msm8916-a53pll
+-      - qcom,msm8939-a53pll
++    oneOf:
++      - enum:
++          - qcom,ipq5018-a53pll
++          - qcom,ipq5210-a53pll
++          - qcom,ipq5332-a53pll
++          - qcom,ipq6018-a53pll
++          - qcom,ipq8074-a53pll
++          - qcom,ipq9574-a73pll
++          - qcom,msm8226-a7pll
++          - qcom,msm8916-a53pll
++          - qcom,msm8939-a53pll
++      - items:
++          - enum:
++              - qcom,msm8952-a53pll
++          - const: qcom,msm8939-a53pll
+ 
+   reg:
+     maxItems: 1
 
 -- 
 2.56.1
