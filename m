@@ -1,107 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098907;
-	b=hiuACEt4umc6UYeYpmuSvj1+WOAbf2blzl8i725folg1/QEMsNRI/2wcAioEHnpew6W1
-	 +VBxMU38ifj9ljilsSdiKipZUj1qhiSS5i0+TzS5C1Y/4raJk0oi0bxXwyH30GoBITxZv
-	 wU6YchPcfz/98Lz16RNIWF5JwzSa5N2hskQOYC9YK/58g+aCdpuY8hRxzgGWRVVxLJ/ud
-	 uGU836eS1K+YPbau8JNjknjMw120rzX+ucqx6ZsegJbUNhtYrmvw/e/Eb45c1EEHPBquk
-	 2yXT62Wkq9jhoPYY4ZerO68xnT70AoyuW8O25jwiVNkueVjZfRSKXfQpLCEh/mDOQfg==
+	t=1796098944;
+	b=rDhV2mUSLdBSUQ5a1F2g/DB6lBGR47uwzfilvorXnFnQqzD/kgh2MfrGkf4Uqjs7sCgl
+	 l3JwAnuE81q9uzrfvZaB515O/IFnE54UiW48KkCG/Fgv7SvAlnmL+O5qzHUjtD9wN97Fd
+	 KuQ5tEc/SgvmSuKZ6kq9uTMHTA23iNtZU7dkkDvcranNy5qfnAZTrpcILFKo3Ydkrbszy
+	 ldrywXTHku7HxXDPVUr6+81Km9ZO8B2qdExW8Pj9dnYSyaGKK00h8pSXqvXwWs9fpEqmK
+	 xvlHuHDN3+UNorzAuhzFD2Roq8SEHPUJpKQ37+0GUyxhl9+CSL69xV/AqawMMhtUhzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098907;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=/DnStxuhVL1DDQtYZHeuHMBoZJvj9VScKGuo/tWISHQ=;
-	b=lru8JyhwMRhghz0wMwL7q42BV4fIwk9HEfhU0KahblUD4NCe065aiqJiv+7NcNNvslnY
-	 YVDHxJuehaOyfj94GwvZeBov1xQIp2y9CNaXtYA+j9tlXWGDovL2eDpIxSh7sK4aI28Bc
-	 U6rU0iftKJjm4XhuH9XLyasj2x1dHxTXw0laCEf8Xora7iV1yvmlZ0YKJIHGYAfNTQxfu
-	 vuR7wlyj5mwnrR9q8rCG8U4WthASS18g/3b2rGyF/XdwuSdiY62pesyMCcXwlDJDBeBLa
-	 Ja5vKoSSofbKak8sp2nKEv2sUqLR7YKfvPiaJnWjS1ZRR3vr9HQz2UoEbEgYb8TzJFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098944;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hZMpM49PX8nWdUQzRIJX6vuqVhN286CowzmTPJgtyPM=;
+	b=SCNa4Dc3tQ8N2mx3YsOlytnxu8DYrqP5DenLiPq1IRedP6zhtF22t3JRMwl9RGCBd7//
+	 c+wR4RJinCkf1/IPkQj0lI5ZeI4g2tmEPxnga6tM/H2Ei6ZXxn9HAqB6GnbrcOSaQ0daW
+	 lKBgjIzJhDuxPoiJmDoWVnWOG8nGKGyR957ZtP5w5PNdFsBHnmBHm2+nk27kxW2k3H42y
+	 ysrtWA2/8WinmEUV0XWB4muBmfgXzJeysGfCduer0unEsfc7oRuDaTKVhctQ1ZoflVpA6
+	 HXSS5qbomXfJthKik14jvHN/HpA3WXJqsbYLXENU/FX+Cuy09R5ok8I44tXgeZp8J9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMsc8EiX;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CltBXl3r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA96606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:21:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEA96606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E502606A31A;
+	Tue,  1 Dec 2026 04:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dMsc8EiX
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so5063151b3a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:21:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796098906; x=1796703706; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/DnStxuhVL1DDQtYZHeuHMBoZJvj9VScKGuo/tWISHQ=;
-        b=dMsc8EiXolvb7kcqdAQKP0bSZFqglEP6RnZG5rYxYpJAJBLrslIV/QzUuTzb7Fsudl
-         HvAHRfY4xx8BfLowf8pUvI3IWTXafzhHXsQg8o9KoZn2WeIok0G9Kk5KU9NtGH2rzu+l
-         BoC0kXPVNZgpbir+T2J8Tf59l3AXUegiDoL67Z9Slr4AWW7t4T+zJZurmZE1kAUWGqeX
-         CiqKa68PHPr1v0sBDQWIMnMO8jW+GC0vi+Dy6Ktu34PkbH6VPvsCSV51M2k1RDh1UTQq
-         nNKXaekc0yXN6nYBIXJz8NxhQbBToVwlmxib9zlyHYXVCi5yBVL0qR4tzrnRa1HhybbJ
-         WFEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796098906; x=1796703706;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:from
-         :subject:cc:to:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/DnStxuhVL1DDQtYZHeuHMBoZJvj9VScKGuo/tWISHQ=;
-        b=bItd9/ejOoVqo/pyKsMTQspKpbwKO+yG3HDOWK0UnlzVPoq9iEj5cDsmsQnk6VyO4I
-         srG9CpvTKY1bH6Shih6D6rtBjBmgJtwqlKpfuFBnuQb1IclcbdQAerB/gJetr8jMgihE
-         3EAg1XiCdkKXeNZdb9UY3onmHhWQgdol/plynjxgOcc3ZV0ogyIDfmouNnVtJ3WlnLez
-         GyuP6gNUPIdbLlA+hrT9DHFmdCxMyuUpUydCPQB/chc+SLygv+Y7R6ew5SgD5zuMRnWP
-         rhwRkHzFROKxhcSiksrFExMvuACsWt2177nTlZp6SnKeP08nhOMUUm+qfw5soYXrSs/y
-         ODZw==
-X-Forwarded-Encrypted: i=1; AL+hErHwypPDJfvWMZvLliHD05R56vigWt+b3cK1LIHBAHX6tSovwfeHhcI3xCNeJh0cLYPoHUxGmvFRpPN3Ruw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z816Hpp8nTYYWbl8vLXPC+JvSBOehT2xhzCYqpubd8FsvcYiZva
-	WVbMKwGG4v31MBdMmQWVpWTiTIqjl8SViae2nhwlDxJLV3xwtpX0I9cc
-X-Gm-Gg: AZFdTZewd2Os+aU7arqGOI5uSMDWEa+YvRw7zGJNUp6nvRH+WliX+Sutw4dB0MEbhMr
-	N65nxc9Bar94+mQvFOYHUE+BfEZ2wYXNJgXesBfeTJhoyc8oJiqNetpXxJCWTKBPmwCGmrETb4G
-	mwpdhx+HXJD9siE/01NjzGLxdXSGMyLvyuBgAlV68XbYrS3kwTnNG5WxZ3SBgZkatfmq53TaV/2
-	OZ65sX4tF5t8katNfQpJyk9k8FlBw44FT/baeT5kpG9GhdylramSqkuKlFcCowj+RFTAkZ/CtBs
-	bGK6X+Pe1dAjDoC1xRkk9LQZHIpNibxUbF1DZt+XWv/JuYRCVXBH4O+hhJPQK7QHsJaJW88XXEI
-	dn+iggFqvtmXFVxrghpB2WvNF8i3Jw5xEWRuerZs7JxWE/kWHTBIGHHzEOrb7v8a/n5a3Z/fwwY
-	xPMYCfqMJCfycNAOJlKcPvX3Ioew6EEPMk2E0m8Ot+ZWShonVRhl9gNBFsFQgLY0b2nN1VRpgbA
-	MktxCVFS9W3Wb9rmqhbZLo63tpau/lQDcGLYCECw+4V1G+WGpi9r4ssQt/v3u7K2h5XcBkGTHZF
-	cO+oAn3l24N6xYZbP7rrFfBMkWfUYQks9O6FdpE3MXOnE0+59ZH+0UspWRITnhpJDlrILhX1qF5
-	Bu5AJ5KY62eJc1/XQh3XyIZ9BpGj8JG582AkYtvJjT9sIcaP/CS1IMq0=
-X-Received: by 2002:a05:6a00:b56:b0:881:8b53:f64 with SMTP id d2e1a72fcca58-8c87d9fbdd0mr33369932b3a.59.1796098905894;
-        Mon, 30 Nov 2026 20:21:45 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18805448b3a.3.2026.11.30.20.21.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 20:21:45 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 04:21:44 +0000
-Message-Id: <DN93XA2FA90P.3HBPPF7PFIDA6@gmail.com>
-To: "Siddharth Nayyar" <sidnayyar@google.com>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "John Fastabend" <john.fastabend@gmail.com>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Martin
- KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>, "Yonghong
- Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Quentin Monnet" <qmo@kernel.org>, "Shuah Khan"
- <shuah@kernel.org>
-Cc: <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, "Anton Protopopov"
- <a.s.protopopov@gmail.com>, "Giuliano Procida" <gprocida@google.com>,
- "Neill Kapron" <nkapron@google.com>, =?utf-8?q?Thi=C3=A9baud_Weksteen?=
- <tweek@google.com>, "Maxime Ripard" <mripard@kernel.org>
-Subject: Re: [PATCH bpf-next v2 1/4] bpf: Support struct_ops with object BTF
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-In-Reply-To: <20261130-lskel-struct-ops-v2-1-8b76e65073ab@google.com>
-References: <20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com> <20261130-lskel-struct-ops-v2-1-8b76e65073ab@google.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CltBXl3r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E1A1F000C1;
+	Tue,  1 Dec 2026 04:22:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796098944;
+	bh=hZMpM49PX8nWdUQzRIJX6vuqVhN286CowzmTPJgtyPM=;
+	h=From:To:Cc:Subject:Date;
+	b=CltBXl3r4FGARZkG3TlLm5Mab/VPWAKUBxY7rfeeKI+5F9++46xiKhLNZWWDm/Plg
+	 w9OR4oZK1oVE2egz9X5bOh6FAREgHMwTSHoMo5LA6Dhq24bfxhXcH95x9Kwjj2jlt6
+	 CRWg7P7SvPyAQBurSPrrUuNGrSnmXJzrPx+B8n5JGKjbAgH/GUR3UtLQMwfugnU2Nj
+	 IlSvC3uT68GQyd+Yx7g4G0ehUMa4KOte672fF8LpDt755zdWhp/aRj4QH0Gf7+zIYQ
+	 LgZaUNwukiiYg2v7TrHgPPucp4Xl9pVNX+BCCj271RQ6+OMMOtuxxFts/FaVMUhGEb
+	 w+eXiDa33QQXQ==
+From: Song Liu <song@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	tglx@kernel.org,
+	frederic@kernel.org,
+	paulmck@kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	ojeda@kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Date: Mon, 30 Nov 2026 20:21:39 -0800
+Message-ID: <20261201042201.3199928-1-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,71 +84,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 01:44 PM Siddharth Nayyar <sidnayyar@google.com> wrote:
-> - BPF_MAP_UPDATE_ELEM: When local_type is set on the map, accept a value
->   with the local struct's size and layout, validate member types, sizes,
->   and zeroed padding holes, skip zeroed members absent from the running
->   kernel, and copy each member into the kernel struct_ops value buffer.
+Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+functions"), every function marked inline is also notrace. When the
+compiler does not inline such a function, the out-of-line copy cannot
+be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+be livepatched. This series moves notrace from inline to
+__always_inline, so these copies become traceable. __always_inline
+functions, which are mostly low-level helpers, stay untraced.
 
-> +		const void *src = data + __btf_member_bit_offset(t, member) / 8;
-> +
-> +		if (__btf_member_bitfield_size(t, member) ||
-> +		    IS_ERR(btf_resolve_size(btf, btf_type_by_id(btf, member->type), &size)))
-> +			goto err;
+Patches 1-21 add notrace explicitly to the inline helpers that need it.
+While inline still implies notrace, they do not change the generated
+code: vmlinux .text is byte-identical with and without them on x86_64
+(gcc 11.5), and on arm64, powerpc and riscv (clang 22).
 
-My diff had this bug and the next one, sorry.
-The size is compared with the size of the kernel member only.
-Nothing checks that the member fits into the local struct.
+ - 1-2: x86 paravirt native helpers, and the helpers used by resume and
+   kexec.
+ - 3-6: helpers used by bpf_spin_lock, the BPF trampoline and
+   bpf_mem_alloc, where an fentry program on one of them could
+   deadlock, recurse without bound or corrupt the free lists.
+ - 7-8: tracepoint and SRCU helpers used by tracing.
+ - 9-12: helpers used by ftrace recursion protection: the accessors
+   behind preempt_count() and current on arm64, powerpc, csky, mips and
+   sh, the Tiny RCU rcu_is_watching(), and the tracing_gen_ctx helpers.
+ - 13-15: helpers called by notrace code in the trace clocks,
+   core_kernel_text() and the nofault accessors.
+ - 16-21 (new in v3): helpers that noinstr code calls while RCU is not
+   watching or before NMI entry: exception_enter(), the thread flag
+   helpers, and helpers on arm64, powerpc and riscv, including the
+   arm64 stack unwinder helpers.
 
-btf_int_check_member() bounds an int by nr_bits, not by its size.
-BPF_BTF_LOAD accepts this:
+To find these, I compared builds with and without patch 22, and listed
+the functions that become traceable and are called from code without
+an fentry call (notrace, noinstr, or built without -pg). On x86_64 this
+includes calls through pv_ops, and objtool's noinstr validation checks
+that the noinstr callers call them inside instrumentation windows. For
+v2, I repeated the x86_64 analysis with -fno-inline, to also cover
+helpers that gcc happens to inline today.
 
-  INT 'u64' size=8 nr_bits=8
-  STRUCT 'sched_ext_ops' size=192
-    'name'         char[128]  bits_offset=0
-    'hotplug_seq'  u64        bits_offset=1528
+For v3, I also ran the analysis on arm64, powerpc and riscv, built with
+clang. These architectures do not have objtool's noinstr validation,
+and their noinstr code calls out-of-line copies of plain inline
+helpers, some of them before entry code has made RCU watch, in the
+cpuidle RCU-idle windows, or in NMI-like handlers. Patches 16-21 mark
+these helpers. The remaining untraced callers on these architectures
+are the same kinds as on x86_64: noinstr code that calls them while RCU
+is watching, __schedule(), the TRACE_EVENT() output functions, and
+directories built without -pg. I could not build loongarch or 32-bit
+arm, so they are only covered for ftrace recursion protection.
 
-Then CAP_BPF reads the kernel heap:
+The series makes 712 more functions traceable on x86_64 with
+CONFIG_PARAVIRT_XXL and gcc 11.5, and 1464, 1429 and 1128 on arm64,
+powerpc and riscv defconfigs with clang 22. None become untraceable.
+In QEMU, with ftrace filtered to native_load_idt(), a kernel with v1
+dies on resume from S3, as Sashiko predicted. With this series, S3
+suspend/resume, CPU hotplug and hibernation test mode pass with ftrace
+on all native_* functions, repeated kexec passes with ftrace on all
+functions, and the function and function_graph tracers on all
+functions show no warnings. The series also builds for i386.
 
-  map_update_elem()       kvmemdup_bpfptr(uvalue, 192)
-  local_to_kern_value()   src = data + 191, size = 8, kern_size = 8
-    memcpy()              copies 7 bytes past the end of data
-  BPF_MAP_LOOKUP_ELEM     returns them in hotplug_seq
+Changes v2 => v3:
+ - Rebase on v7.4-rc5 (Steven Rostedt). Patch 9 now applies on top of
+   these changes to arch/arm64/include/asm/preempt.h:
+   commit 1bee18253c2e ("arm64: preempt: Simplify and optimize __preempt_count_dec_and_test()")
+   commit 6254b223153d ("arm64: preempt: Treat should_resched() as unlikely")
+ - Add patches 16-21, found by running the analysis on arm64, powerpc
+   and riscv.
+ - Add Acked-by from Steven to patch 7.
 
-When the kernel doesn't have the member the size can be anything.
-memchr_inv(src, 0, size) runs off the buffer as well.
-Reject size > t->size - offset before src is read.
+v2: https://lore.kernel.org/all/20261023011049.1164625-1-song@kernel.org/
+v1: https://lore.kernel.org/all/20261021222255.3124940-1-song@kernel.org/
 
-> +	value_id = bpf_find_btf_id(name, BTF_KIND_STRUCT, kern_btf);
-> +	if (value_id < 0)
-> +		return ERR_PTR(value_id);
-> +	st_ops_desc = bpf_struct_ops_find_value(*kern_btf, value_id);
+Song Liu (22):
+  x86/paravirt: Mark native pv_ops helpers notrace
+  x86: Mark CPU state helpers used by resume and kexec notrace
+  bpf: Mark bpf_spin_lock helpers notrace
+  bpf: Mark the BPF trampoline helpers notrace
+  bpf: Mark the bpf_mem_alloc fast path helpers notrace
+  u64_stats: Mark the update helpers used by BPF notrace
+  tracepoint: Mark __do_trace_##name() notrace
+  srcu: Mark the fast notrace read-side helpers notrace
+  arm64: Mark the preempt count helpers notrace
+  powerpc, csky, mips, sh: Mark the accessors behind current notrace
+  rcu: Mark the Tiny RCU rcu_is_watching() notrace
+  tracing: Mark the tracing_gen_ctx helpers notrace
+  ktime: Mark ktime_to_ns() notrace
+  kallsyms: Mark the kernel text address checks notrace
+  uaccess: Mark pagefault_disable() and pagefault_enable() notrace
+  context_tracking: Mark exception_enter() and exception_exit() notrace
+  thread_info: Mark the thread flag helpers notrace
+  arm64: Mark helpers called from noinstr code notrace
+  arm64: Mark the stack unwinder helpers notrace
+  powerpc: Mark helpers called from noinstr code notrace
+  riscv: Mark helpers called from noinstr code notrace
+  compiler_types: Move notrace from inline to __always_inline
 
-This races with module init.
-bpf_find_btf_id() sees the BTF of a module since MODULE_STATE_COMING.
-struct_ops_tab starts with 4 slots. bpf_testmod registers 5 struct_ops.
+ arch/arm64/include/asm/cpufeature.h        |  4 +-
+ arch/arm64/include/asm/memory.h            |  2 +-
+ arch/arm64/include/asm/mmu.h               |  2 +-
+ arch/arm64/include/asm/percpu.h            |  2 +-
+ arch/arm64/include/asm/preempt.h           | 12 ++--
+ arch/arm64/include/asm/ptrace.h            |  2 +-
+ arch/arm64/include/asm/stacktrace.h        | 16 ++---
+ arch/arm64/include/asm/stacktrace/common.h | 10 ++--
+ arch/arm64/include/asm/vdso/processor.h    |  2 +-
+ arch/arm64/include/asm/virt.h              |  2 +-
+ arch/csky/include/asm/thread_info.h        |  2 +-
+ arch/mips/include/asm/thread_info.h        |  2 +-
+ arch/powerpc/include/asm/atomic.h          | 38 ++++++------
+ arch/powerpc/include/asm/bitops.h          | 29 ++++-----
+ arch/powerpc/include/asm/cmpxchg.h         |  2 +-
+ arch/powerpc/include/asm/current.h         |  2 +-
+ arch/powerpc/include/asm/entry-common.h    | 32 +++++-----
+ arch/powerpc/include/asm/hw_irq.h          | 68 +++++++++++-----------
+ arch/powerpc/include/asm/interrupt.h       |  2 +-
+ arch/powerpc/include/asm/io.h              | 16 ++---
+ arch/powerpc/include/asm/plpar_wrappers.h  |  4 +-
+ arch/powerpc/include/asm/ptrace.h          | 14 ++---
+ arch/powerpc/include/asm/rtas.h            | 10 ++--
+ arch/powerpc/include/asm/synch.h           |  6 +-
+ arch/powerpc/include/asm/thread_info.h     |  4 +-
+ arch/powerpc/kernel/watchdog.c             |  4 +-
+ arch/riscv/include/asm/cpuidle.h           |  2 +-
+ arch/riscv/include/asm/irqflags.h          | 14 ++---
+ arch/riscv/include/asm/vdso/processor.h    |  2 +-
+ arch/riscv/include/asm/vector.h            |  8 +--
+ arch/sh/include/asm/thread_info.h          |  2 +-
+ arch/x86/include/asm/cpuid/api.h           |  4 +-
+ arch/x86/include/asm/desc.h                | 17 +++---
+ arch/x86/include/asm/gsseg.h               |  4 +-
+ arch/x86/include/asm/io.h                  |  2 +-
+ arch/x86/include/asm/io_bitmap.h           |  2 +-
+ arch/x86/include/asm/local.h               |  8 +--
+ arch/x86/include/asm/msr.h                 |  8 +--
+ arch/x86/include/asm/paravirt-spinlock.h   |  2 +-
+ arch/x86/include/asm/paravirt.h            | 20 +++----
+ arch/x86/include/asm/pgalloc.h             |  2 +-
+ arch/x86/include/asm/pgtable_64.h          | 10 ++--
+ arch/x86/include/asm/processor.h           |  2 +-
+ arch/x86/include/asm/segment.h             |  4 +-
+ arch/x86/include/asm/special_insns.h       |  8 +--
+ include/asm-generic/sections.h             |  4 +-
+ include/linux/bpf.h                        |  8 +--
+ include/linux/compiler_attributes.h        |  6 +-
+ include/linux/compiler_types.h             |  3 +-
+ include/linux/context_tracking.h           |  4 +-
+ include/linux/kallsyms.h                   |  2 +-
+ include/linux/ktime.h                      |  2 +-
+ include/linux/llist.h                      | 16 ++---
+ include/linux/percpu-refcount.h            | 12 ++--
+ include/linux/pgtable.h                    | 12 ++--
+ include/linux/rcupdate.h                   | 14 ++---
+ include/linux/rcupdate_trace.h             |  4 +-
+ include/linux/rcutiny.h                    |  2 +-
+ include/linux/sched.h                      |  8 +--
+ include/linux/srcu.h                       | 10 ++--
+ include/linux/srcutiny.h                   |  5 +-
+ include/linux/srcutree.h                   |  2 +-
+ include/linux/thread_info.h                | 12 ++--
+ include/linux/trace_events.h               |  6 +-
+ include/linux/tracepoint.h                 |  4 +-
+ include/linux/u64_stats_sync.h             | 30 +++++-----
+ include/linux/uaccess.h                    |  4 +-
+ kernel/bpf/helpers.c                       | 12 ++--
+ 68 files changed, 300 insertions(+), 292 deletions(-)
 
-  bpf_struct_ops_resolve_attach()   bpf_testmod_init()
-  st_ops_desc = &tab->ops[0]
-                                    btf_add_struct_ops()
-                                      krealloc(tab)
-  st_ops_desc->type   <- use after free
 
-check_struct_ops_btf_id() and bpf_struct_ops_map_alloc() call
-btf_try_get_module() first.
-Do it in find_desc_by_local_type() before the lookup.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.1-Meta
 
-> +		if (btf_type_is_ptr(mtype) &&
-> +		    !!btf_type_resolve_func_ptr(btf, member->type, NULL) !=
-> +		    !!btf_type_resolve_func_ptr(kern_btf, kern_member->type, NULL))
-> +			goto err;
-
-> +	err = check_zero_holes(btf, t, data);
-
-No need for these two.
-The holes of the local struct are not copied.
-__bpf_struct_ops_map_update_elem() checks pointers by the kernel type.
-A NULL 'void *' callback loads with a regular skeleton and fails here.
-
-pw-bot: cr
