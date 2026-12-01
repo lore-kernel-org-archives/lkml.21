@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120886;
-	b=jdLkfRFFAMgVR+CCqJwDLyOLkW6hV53WuF+pktruNssWLGqQkaZUKw1dGI9N5hOw/fg+
-	 4Ned/z51xg2VAGjnVE1qfL+psSf91Bv9uurGxg5UA0ZwUcEeONGzRNo6OaCWWq4w8UpZf
-	 uMHJGi05zECaeu+EudR4mKpau/uy7MWpKmsXTIQkHL7J/SiB3UzA7C/H4+yXJlRGTAX/+
-	 VFrNWR8xH8QXpkG0Qjkjfp/YTaEeQjdUA8oMufX3C+FdmcyXQZ7QAmp3MCG95WubcW3GJ
-	 Bbcwsy21wwYTbKtOuN7Rg6+gPLqG3aPOXGZ8KYYHyWvK8jqI+d7v0EzxehCcWy3Beig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120886;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=;
-	b=3j1D5AUhk6Z5TKvBD2p/hCn3mAOK20snPplE19b86NP21dudFabLM/VdVbGmS0CjTx/u
-	 o8xd5QT44ZQUneVNburprHONeN1oyWe6nw32LpaK59M+7lky8300OL3B84zerlOCxbLTx
-	 XGMhPZc1sHf8YHgoTz9leyVJA60VPmhGVD4U7AUc9R4NQ4obQPhpMasz+MWZWCWYk37VH
-	 M9E+upyAJPYbAZvt1M/e0SeuGUJ3e8FPQo1bKiRptkYHZEMOPl08DDBTG8su02Eqhwjdb
-	 morHbfCXc/H+IL5JzMV+T4XELq5tOkdVRY4yiAAKbhe54wmY5trBc6zCHk9jKY5OWoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaTJTlFo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87289606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaTJTlFo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120886;
-	b=pCdUU+vy3f4BEws1zT8lpgIGHLGs0qJ4SG1N8LqytfIuKgvc0SMJeyTYYPz/t5KauiQM
-	 /wg+iwxxDRLUUDFUD8H0ybjitaBs/19nN7KWO3+z9JZZCKCBd975Mx4RZIIaTSI5Tcui6
-	 OHdoW2Ox85S4Y952ZVCVF7glv95nFoqm10UQdLrsC9DxP1PIQj7JkBBu6BIwYcU7bUJ95
-	 7vcrpRVvia5PXOxxT3wWTyz8k2VaXlyWAmX3QiGjcfMOO1eVBrbGy6Qo0fhMM6vbzbOZo
-	 U7g42j7xBGfVRH/nE8HsD/YRGJejoDWx1cxtI42R6QCAOkt9YpkIbLxS6Ka03EFg/Zw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120886;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=;
-	b=yk57unG2CwtWwQ9++/vYk54SL5pbs3cQPxPdPLqgbuP+U5BZNSUZICF4grkyWiP8Jjte
-	 4dmGATBw+tnF1JPGQT2x9opvRZxnMlZyVU4K6eOhgnnUFBTlt+wz7zPla3PHV53vdJH6q
-	 xw/ADud6sKskAH2lZVu/SPGOdJzhNO2mYR4QEk3QHW7PuBRgiP+MACh8qY6Ob3ezUurZC
-	 O+SuRNFxY7vDCgzI6AdzedHkjfohd2xmrBds0fRhsF1JPlkceRJwXyhJudtv15UVTONdj
-	 q2mr3BttWkndQnEAzlfV4OSBAiSMEDZ2Jq++RxPVFlPqM9PKuA8EOmCTmyHksq4aMbQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796120892;
+	b=aIaptZXyAv/p5A+pq1Oj0SLOrY3KtP6es7597xRyBcDWGoBxritNSnSZ52rfJAI2dtn5
+	 hl7lx7/575bkbmkK3Sd/f6TeyuaG6RXrfJ6upMV5iRK1cMGf9i6gjnlCbga7r685qUffE
+	 db4koQ5vQ3aBj0Zgcs3LWNBBajZmbjBR80O4hYAOV4+87FFoZxQ2posgttuL+iDwMCgga
+	 82A/Ovf1p/omOhj3NNrI+Y8BdRC8TuakfHgnbOP2W+830aqSGeDZ0t9ed77OZjOwQV93t
+	 IqPs3BhSXMLDb4U2bPiUZZen19CSlwPjmesPYp+oaOWU0Pb2TYuAXUbV+zVzDAp9swg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120892;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=RnT5OLIb0XKYANIEMw7TCBezeQGDr/F3PfCv0lQ5zSM=;
+	b=Ao55s4g6a7lxYNtO3F5nw6pvz5DJMHU8dEHzJ0jqgt4I6634szhCO3svSyEgPQnzE2IP
+	 iwDHC49WoT2EmsnI3+Bcgx32/2rgUP504qf34YMOGOihZITmdrgy9AuWyEQP36OVtBz80
+	 yYTxdgekoywTG5QS1mHzE/xuX0ypgzcwY4WPVDYcu1KVCEpGLiJqGCipYhom836y3k5yw
+	 9pYWdjY8gayMEHmxJc4q9VIWKI4dlb+M7MityQ4hpgHAjAh6nGsrMxxi5N2k6YVXpYOux
+	 z1LeTL52cgF7Ujgztn2KR8uPiUyhfb6/r2aSdrqlG8wHVUluqjWQdxQg/505+G8NqSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CMTkbwSV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dlhCFA3E;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A61F61F000C1;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120886;
-	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kaTJTlFoHe1LeMqDSw0XJQOpF0J3PWoABEBKTxlNkmk3chq+aBY6ITfVQezr+Tkkd
-	 Yos6ftNnERdY7Bbpl37fqyFwlwEzxsdC+eRfcMCHXgYPmi7LUvdnH3Os8hYrFKz3xu
-	 dfHO4Fck6hAp4GyFWx2/qLupw6kSnCpxLbmgupGP2l0mn7QX6CqBHPOZtekAInUruV
-	 UWyIzD6TTKLu5ndg2Ziy/5xCfcNLFIlcLe5aSR8uzNQWPT5sKTfDuIu3uGr/op4v0A
-	 bQBp+5e44hdwkZFqtBiCHOMVaII5KU5GqBZYWjUsUliEpfxMPxlgy4StHQ7Ola+Uun
-	 DO3DTg67fDd1A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 333174ED12;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:28:05 +0000
-Subject: [PATCH v2 1/2] drm/rockchip: vop2: Clean up after a failed
- vop2_create_crtcs()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C813B606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C813B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=CMTkbwSV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=dlhCFA3E
+Date: Tue, 01 Dec 2026 10:28:08 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796120890;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RnT5OLIb0XKYANIEMw7TCBezeQGDr/F3PfCv0lQ5zSM=;
+	b=CMTkbwSVHK9YgXTtbO3/V7ivEKTyP6Swnkw5n5VsM6vp6CFHYcvVA7+Wodg8a2cq87saUr
+	tWt0o2kuYaE3j7Octx2jL9UATkCah+G81rskLNdU1bH6oBlACP/DEWYr3u3B+fT6XL2ITJ
+	1xMeTr8GrmkrijQutdXqjtjszAEkAQLnr1f0OYOKPeL+EziQ67bHecf4H4GKZ25fH2BfpC
+	akoedxUYQaVcqidTWJr/83vTqaL/9nTHryrrThxeiEWYs5pI0u6MNQcRUF5lVr8Tm3fs7V
+	UJt/EQyEqRz6n2/330Ka+VsW8gLYZ/P9lWo9sDYDt9x2vIuxK0ezDlBqYXQOpw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796120890;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RnT5OLIb0XKYANIEMw7TCBezeQGDr/F3PfCv0lQ5zSM=;
+	b=dlhCFA3EgtVl649izLkodbaXrLgA+HSL4hsAqv+vJ5+0+3pbMIy7xBIx32aB9TS/ZBGG8U
+	mUyWLG6btoRiI2Dg==
+From: "clocksource-bot for Enric Balletbo i Serra" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-kernel@vger.kernel.org
+Subject: [clocksource: timers/drivers/next] clocksource/drivers/nxp-stm: Arm
+ the compare channel from the state callbacks
+Cc: Enric Balletbo i Serra <eballetb@redhat.com>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Khristine Andreea Barbulescu <khristineandreea.barbulescu@oss.nxp.com>
+In-Reply-To: <20261105-nxp-stm-fixes-v3-3-8129b912e74b@redhat.com>
+References: <20261105-nxp-stm-fixes-v3-3-8129b912e74b@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,118 +79,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-ID: <179612088847.1190409.2928102075036254870.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-vop2-axi-primary-v2-1-e111a8c05883@gmail.com>
-References: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-In-Reply-To: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=2804;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=mwwzs75YdJIIe/ve/2jMbztqpWsX3k9QKpNuKtbblSc=;
- b=SRfay5thgNeiuSjvlgB54eCNkopeFdo5RS90ZPHc1Ki1rIA37slicwXhRTL84+VPbCyRBugt1
- LoRhFLNg4S5DZbfQ51NiFlVmprWvHvvrs9nGDtdVabo2+kc+VRUXkcL
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+The following commit has been merged into the timers/drivers/next branch of c=
+locksource:
 
-vop2_create_crtcs() returns errors without dropping the port nodes or
-the planes and CRTCs it registered. component_bind() then frees struct
-vop2 and rockchip_drm_bind() unwinds through drm_mode_config_cleanup()
-on the freed planes and CRTCs. The RK3576 interrupt setup after it does
-the same.
+Commit-ID:     f4f1f56dc4e71a3403704888d581c1b8fbc41b83
+Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
+/linux.git//f4f1f56dc4e71a3403704888d581c1b8fbc41b83
+Author:        Enric Balletbo i Serra <eballetb@redhat.com>
+AuthorDate:    Thu, 05 Nov 2026 09:18:34 +01:00
+Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
+CommitterDate: Tue, 01 Dec 2026 11:11:15 +01:00
 
-Call vop2_destroy_crtcs() on these errors and drop every port node
-there, not only those of initialised CRTCs.
+clocksource/drivers/nxp-stm: Arm the compare channel from the state callbacks
 
-Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-226823@kernel.org/
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+set_next_event() disables the compare channel, programs the comparator
+and enables the channel again after the overshoot check. The trailing
+channel-enable write is a posted write landing after the check: if the
+counter passes the programmed value before the enable takes effect, the
+match is missed. No min_delta can close that window.
+
+Keep the channel armed for the whole ONESHOT operation instead, and
+manage it from the state callbacks, like the HPET driver does:
+
+  - set_state_oneshot() and set_state_periodic() enable the channel;
+    a stale pending interrupt flag is cleared before enabling.
+    set_state_oneshot_stopped() and set_state_shutdown() disable it.
+
+  - set_next_event() now only writes the comparator, covered by the
+    overshoot check.
+
+  - The interrupt handler reprograms the comparator only in periodic
+    mode; in ONESHOT mode the stale value stays armed until the core
+    programs a new event or stops the channel.
+
+Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Mod=
+ule for the s32gx platforms")
+Assisted-by: Claude:claude-opus-4-6
+Signed-off-by: Enric Balletbo i Serra <eballetb@redhat.com>
+Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
+Tested-by: Khristine Andreea Barbulescu <khristineandreea.barbulescu@oss.nxp.=
+com>
+Link: https://patch.msgid.link/20261105-nxp-stm-fixes-v3-3-8129b912e74b@redha=
+t.com
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ drivers/clocksource/timer-nxp-stm.c | 52 +++++++++++++++++-----------
+ 1 file changed, 32 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index 76d151b8bc52b..bbe86aecf9039 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2757,18 +2757,20 @@ static void vop2_destroy_crtcs(struct vop2 *vop2)
- 	struct list_head *plane_list = &drm->mode_config.plane_list;
- 	struct drm_crtc *crtc, *tmpc;
- 	struct drm_plane *plane, *tmpp;
-+	int i;
- 
- 	list_for_each_entry_safe(plane, tmpp, plane_list, head)
- 		drm_plane_cleanup(plane);
- 
-+	for (i = 0; i < vop2->data->nr_vps; i++)
-+		of_node_put(vop2->vps[i].crtc.port);
-+
- 	/*
- 	 * Destroy CRTC after vop2_plane_destroy() since vop2_disable_plane()
- 	 * references the CRTC.
- 	 */
--	list_for_each_entry_safe(crtc, tmpc, crtc_list, head) {
--		of_node_put(crtc->port);
-+	list_for_each_entry_safe(crtc, tmpc, crtc_list, head)
- 		drm_crtc_cleanup(crtc);
--	}
+diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-=
+nxp-stm.c
+index 36b0a11..dee2623 100644
+--- a/drivers/clocksource/timer-nxp-stm.c
++++ b/drivers/clocksource/timer-nxp-stm.c
+@@ -250,14 +250,27 @@ static int nxp_stm_clockevent_shutdown(struct clock_eve=
+nt_device *ced)
+ 	return 0;
  }
- 
- static int vop2_find_rgb_encoder(struct vop2 *vop2)
-@@ -3000,7 +3002,7 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
- 
- 	ret = vop2_create_crtcs(vop2);
- 	if (ret)
--		return ret;
-+		goto err_crtcs;
- 
- 	if (vop2->version >= VOP_VERSION_RK3576) {
- 		struct drm_crtc *crtc;
-@@ -3010,13 +3012,17 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
- 			int vp_irq;
- 			const char *irq_name = devm_kasprintf(dev, GFP_KERNEL, "vp%d", vp->id);
- 
--			if (!irq_name)
--				return -ENOMEM;
-+			if (!irq_name) {
-+				ret = -ENOMEM;
-+				goto err_crtcs;
-+			}
- 
- 			vp_irq = platform_get_irq_byname(pdev, irq_name);
--			if (vp_irq < 0)
--				return dev_err_probe(drm->dev, vp_irq,
--						     "cannot find irq for vop2 vp%d\n", vp->id);
-+			if (vp_irq < 0) {
-+				ret = dev_err_probe(drm->dev, vp_irq,
-+						    "cannot find irq for vop2 vp%d\n", vp->id);
-+				goto err_crtcs;
-+			}
- 
- 			ret = devm_request_irq(dev, vp_irq, rk3576_vp_isr, IRQF_SHARED, irq_name,
- 					       vp);
-
--- 
-2.55.0
-
-
+=20
++static int nxp_stm_clockevent_set_oneshot(struct clock_event_device *ced)
++{
++	struct stm_timer *stm_timer =3D ced_to_stm(ced);
++
++	/*
++	 * Clear a stale interrupt flag so that enabling the channel
++	 * cannot fire an event from a previous match.
++	 */
++	writel(STM_CIR_CIF, STM_CIR0(stm_timer->base));
++
++	nxp_stm_clockevent_enable(stm_timer);
++
++	return 0;
++}
++
+ static int nxp_stm_clockevent_set_next_event(unsigned long delta, struct clo=
+ck_event_device *ced)
+ {
+ 	struct stm_timer *stm_timer =3D ced_to_stm(ced);
+ 	u32 val;
+ 	s32 res;
+=20
+-	nxp_stm_clockevent_disable(stm_timer);
+-
+ 	stm_timer->delta =3D delta;
+=20
+ 	val =3D nxp_stm_clockevent_read_counter(stm_timer) + delta;
+@@ -284,18 +297,16 @@ static int nxp_stm_clockevent_set_next_event(unsigned l=
+ong delta, struct clock_e
+ 	 */
+ 	res =3D (s32)(val - nxp_stm_clockevent_read_counter(stm_timer));
+=20
+-	if (res < STM_MIN_CYCLES)
+-		return -ETIME;
+-
+-	nxp_stm_clockevent_enable(stm_timer);
+-
+-	return 0;
++	return res < STM_MIN_CYCLES ? -ETIME : 0;
+ }
+=20
+ static int nxp_stm_clockevent_set_periodic(struct clock_event_device *ced)
+ {
+ 	struct stm_timer *stm_timer =3D ced_to_stm(ced);
+=20
++	writel(STM_CIR_CIF, STM_CIR0(stm_timer->base));
++	nxp_stm_clockevent_enable(stm_timer);
++
+ 	return nxp_stm_clockevent_set_next_event(stm_timer->rate, ced);
+ }
+=20
+@@ -323,6 +334,8 @@ static int nxp_stm_clockevent_per_cpu_init(struct device =
+*dev, struct stm_timer=20
+ 	stm_timer->ced.name =3D name;
+ 	stm_timer->ced.features =3D CLOCK_EVT_FEAT_PERIODIC | CLOCK_EVT_FEAT_ONESHO=
+T;
+ 	stm_timer->ced.set_state_shutdown =3D nxp_stm_clockevent_shutdown;
++	stm_timer->ced.set_state_oneshot =3D nxp_stm_clockevent_set_oneshot;
++	stm_timer->ced.set_state_oneshot_stopped =3D nxp_stm_clockevent_shutdown;
+ 	stm_timer->ced.set_state_periodic =3D nxp_stm_clockevent_set_periodic;
+ 	stm_timer->ced.set_next_event =3D nxp_stm_clockevent_set_next_event;
+ 	stm_timer->ced.suspend =3D nxp_stm_clockevent_suspend;
+@@ -380,19 +393,18 @@ static irqreturn_t nxp_stm_module_interrupt(int irq, vo=
+id *dev_id)
+ 	writel(STM_CIR_CIF, STM_CIR0(stm_timer->base));
+=20
+ 	/*
+-	 * Update STM_CMP value using the counter value
++	 * The STM hardware has no periodic mode: the comparator stays
++	 * armed after a match, so periodic mode is emulated by
++	 * reprogramming the comparator here. In ONESHOT mode the stale
++	 * comparator value stays armed instead; the clockevents core
++	 * either programs a new event or stops the channel long before
++	 * the counter can wrap around to the stale value (~32.2s at
++	 * 133 MHz).
+ 	 */
+-	val =3D nxp_stm_clockevent_read_counter(stm_timer) + stm_timer->delta;
+-
+-	writel(val, STM_CMP0(stm_timer->base));
+-
+-	/*
+-	 * stm hardware doesn't support oneshot, it will generate an
+-	 * interrupt and start the counter again so software needs to
+-	 * disable the timer to stop the counter loop in ONESHOT mode.
+-	 */
+-	if (likely(clockevent_state_oneshot(ced)))
+-		nxp_stm_clockevent_disable(stm_timer);
++	if (clockevent_state_periodic(ced)) {
++		val =3D nxp_stm_clockevent_read_counter(stm_timer) + stm_timer->delta;
++		writel(val, STM_CMP0(stm_timer->base));
++	}
+=20
+ 	ced->event_handler(ced);
+=20
