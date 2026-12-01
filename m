@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114032;
-	b=I6CTOEIg4sTt8L6Jc16Z28ZJhltyK10iROnp4JrKDcEQKTrPl3JL7dSL7UruHApy8KFO
-	 YerEdj8ZPqGvy8D3TAkWXUJQH0KM3PemX0OmlzVbj5L66GmTd3qgGG/xQHzMaEtqYgX+f
-	 Zt49jGtVc5ohxw0ZK1OQ6Azqgr+NnCVqjhX7F73kssDZqWVTDsVeFojC9HssENaF6yufm
-	 RwGLKD1+pfkepg2n2rrDMGPiRfb2sxDej1StjdxDdBb4ZyGBjYAGd4ug0iMRYUbWh5h6P
-	 GF13cRs3KGDkgPUpnjkDKb75pXFOFROotbYC/TLx1WprF9CgO4gZRDr0QGXH5sgs0qg==
+	t=1796114035;
+	b=4EWWyKANRYjfN/nvKdrMVtzeR7XK/Z5R1zQqbaXZZzcIQyhlbXx/YnToP6vpkfM5YHoq
+	 pAIP8RqUwK4UXOoIAxYPv4Yn+ysfVM6I4l+oTf/W09Xd4mJh6mTkF17c8+DgbuZBTWT78
+	 oqAjJ4qiVqTs99gEo+bLtAxOWbO875TAJtDOgaNitUizRwEQNi5N9fI857itqLCKkBIic
+	 k66jAMKrazq6Zt+TKGaRT+GnF8LBjBV6L63hbAFHTA4p1yJtJw+8emJg/3pHg6o+uBwKP
+	 vAb5XvXXYao1jMvAqLeKoS9641/gDda8YxPy7phDmSQeo1CU5+0T9dvqGeeIpyzHNvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114032;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XODXqWoFBiNNbPlgIlpNKFzRjxz0pwa3meH3I5ngq5I=;
-	b=3HZkBEoaCPnNygnF851rtM67QDaFQ2H/OesP9OtCj7s0AYOWwgTyXKM8j3Kifc/ZdeiQ
-	 2HbV/JD/rK4Vbc0Jj4bc4PEXxh9TH4RjOMQvietsweM3eTwH/GBms5C+ylcRfrN9YtSAx
-	 U0XE3VF5+kPf6r9gI9dRbXxDiiYeyJKMpk+LoY2AD8MUVp47TO3K6p4/QyvTYhvXjP9tS
-	 L4w8UwXw5cAyymgzmusdkac42XSmwnhy04vtfRb89R3IyEuDdVBTj2uUKdmyAIuiJEqPD
-	 nqniP05mLGEPUn7NjkXE662Xr7BzXX0CvvpVn6fUyqRb8N5fjefT/QASEy8Ax409ndg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114035;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=rS9Itse1HlbRnG5gKSOMDq4qFjIOfM9bL/SQXeKSTBk=;
+	b=XMCm2VCFIwRw4O7ATvJKWICV5XNQ3iBU6g6NPNWbJ1IvQ3q8Ik4LWu1QtZLvjbB5vFUj
+	 xojmqEG90PU896O0R2mY0EIn6qsXWh2YNRKfJIKxcHsuGx+8owf7DO4lDZZ3wRGa6tfCD
+	 4AFVMAW/belQbdt3Tn+9fFG2tPxPopPdxu/NliL+MD0XkoG7aZs9BqRJvGfJd1TW9Pmku
+	 o1cjM0k0mzidweXgTWHn1a+PxVSpSa87CHAMsaHIlCexAJkVYQpPULoqhIbHk5QJm0pNm
+	 l8EBDzA9avLJdXBPh9e767o1ZIIJPihumepE0YS1rEBLPE68lnBcTEwyNaNojKRQ8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Igswvo7Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IJDN71uw;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E0C606A329;
-	Tue,  1 Dec 2026 08:33:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA29606A331;
+	Tue,  1 Dec 2026 08:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA29606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Igswvo7Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C261F00893;
-	Tue,  1 Dec 2026 08:33:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114032;
-	bh=XODXqWoFBiNNbPlgIlpNKFzRjxz0pwa3meH3I5ngq5I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Igswvo7ZWdqWk77hfvXiesAnhaSzOktuSww0Bewnq795OstxGSDPtPlSWEtn7Ww49
-	 Sm1T7VnNLM1LjRJA9qWo06YqCbf3VLsfy3PDngJ3vn/4hOjjN5pu+47opmkQzWyOxJ
-	 a7GvH/C2HKDi6Ii80V8wYDQ7x/01UG5/t3W6OEZjltqI7fxncbK1lfy3CRDa6iWJPz
-	 mWOEEHhUACycylesSNzw2u68KjBEXk/vqjJVJw92LAipPFZ2PUgjlQzcT2vsIC1ah4
-	 wKsUq09Cyf/kB41c29gB6iuAizsq7vCCPSEsjBml6siLiguSfiEudOa03AzRNodT9T
-	 +b7sFFHsu38zQ==
-Date: Tue, 1 Dec 2026 09:33:49 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
-	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
-	Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
-	Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Tero Kristo <kristo@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Sumit Semwal <sumit.semwal@linaro.org>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Robert Nelson <robertcnelson@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Jani Nikula <jani.nikula@linux.intel.com>, 
-	Tvrtko Ursulin <tursulin@ursulin.net>, Markus Elfring <Markus.Elfring@web.de>, 
-	Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
-	Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
-	linaro-mm-sig@lists.linaro.org, linux-remoteproc@vger.kernel.org, 
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v4 02/14] dt-bindings: remoteproc: k3-dsp: Allow a second
- sub-mailbox
-Message-ID: <20261201-perfect-dodo-from-shambhala-f1ac2a@quoll>
-References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
- <20261129-thames-v4-2-003b1e3365bf@tomeuvizoso.net>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IJDN71uw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=rS9Itse1HlbRnG5gKSOMDq4qFjIOfM9bL/SQXeKSTBk=; b=IJDN71uwj4OTCbipRVZ8iedOCX
+	pt3lZT7QWlWPsBn3NqWZhNnEYzob1NMWXEhMZEBsLqbRmqtZnCcwYpfbgTc+7q6iaIvVAbqwrQY5n
+	bBVoX3WyXQfOBlnYYujQhVq1AijihVzq+fI2rAn/1NL92va3luAvaEruVafXBeOzTeWiCRVHasQOr
+	uHs80TeWJGo0rxKE544WmeZgCp/A4c4MMe6tusFAsbH4d5fJvNSzoPm5aU9EyModo/46Oj/KxsvUF
+	mRqXy5sfaCHUmn9APUmTAvOUALo+tiWMGDm1wxBFD1nzhJclxJQqqc3NMYGKUuGtPYWxcXaygw5Jb
+	H60yH2nA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJIw-000000071pN-4Awv;
+	Tue, 01 Dec 2026 08:33:39 +0000
+Date: Tue, 1 Dec 2026 00:33:38 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Huang Shijie <huangsj@hygon.cn>
+Cc: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+	hch@infradead.org, agruenba@redhat.com, axboe@kernel.dk,
+	gnoack@google.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, legion@kernel.org, aleksa@amutable.com,
+	libaokun@linux.alibaba.com, ebiggers@kernel.org, djwong@kernel.org,
+	sandeen@redhat.com, zhongyuan@hygon.cn, fangbaoshun@hygon.cn,
+	yingzhiwei@hygon.cn, wujianyong@hygon.cn, shijie8@gmail.com,
+	wangfengyu@hygon.cn, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
+	gfs2@lists.linux.dev
+Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
+Message-ID: <aw6GYtXXhsLm3Eox@infradead.org>
+References: <20261201064639.811114-1-huangsj@hygon.cn>
+ <20261201064639.811114-3-huangsj@hygon.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,23 +72,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129-thames-v4-2-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261201064639.811114-3-huangsj@hygon.cn>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Sun, Nov 29, 2026 at 12:35:35PM +0100, Tomeu Vizoso wrote:
-> Allow specifying a second sub-mailbox that could be used by the firmware
-> in addition to the first one, which is taken by remoteproc.
+On Tue, Dec 01, 2026 at 02:46:31PM +0800, Huang Shijie wrote:
+> Walking sb->s_inodes requires taking s_inode_list_lock, grabbing a
+> reference on the next inode, dropping the lock and then working on the
+> inode.  That sequence is open coded in several places, each with its own
+> subtleties around the inode state checks and the reference count.
 > 
-> This is required by firmware that doesn't use rpmsg for their
-> communication with the Linux kernel.
+> Add a caller-owned cursor wrapped in a cleanup class, so that the
+> iterator goes out of scope as soon as the loop ends:
 > 
-> Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-> 
-> ---
+> 	for_each_inode(inode, sb) {
+> 		/* inode is referenced and unlocked here */
+> 	}
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I know you've gotten contrary feedback, but all this CLASS and macro
+magic is a complete nightmare.  Compared to a simple interface like
+writeback_iter() this adds tons of gluecode that makes the code really
+hard to understand, even more so when in backtraces after a crash.
 
-Best regards,
-Krzysztof
+All for the tiny "benefit" of allowing a break or goto out of the loop,
+which isn't even needed in the usual patterns.
 
