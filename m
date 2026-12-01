@@ -1,93 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154151;
-	b=i1gRYiN3HKagYuiMO2iKdIl7Tjyfq/BitfI0GrQr23AZ3HQZpzcmapMXZ7NbgqmSU/q7
-	 rIkFwr/j9qACki+n/ClUs79ZY37wGQglxxF4jWDq9OD1T5TD0Z21C+VL45Y6Ctb8xOjBm
-	 wxafbINY0cqwXrqYwQZLFfSF6Mtld3avDPfH+FVEcc6/MVaYJI5iTwjIFWf95PFIZbCGQ
-	 EQ7dolaCbKWWBsrrTLy5DYoLKyOTgGrQv3Qn9+wMXhCpB2fYJg4lRkI2oNJuwfgAX4zw4
-	 6xYVhg49faXKpPE9dJH9aUJYmIY0yEPusvZ+SgJc3ajkdD0oJlQ9XTgidIkjyxtMxUg==
+	t=1796154168;
+	b=5hm+bHlVWIiwcvgB3rG8yEbursGk/i3M4HaNs0232Tcx6+yPDNFQYWHk/Uu2q5I2i8uA
+	 A+K0Nr9w7TjarSYknZq+x2dJiu+mF5V5i+9iKaJaAMa+DVPOgxhTw6Xz/NB95kaAoak8i
+	 FISbhxm5QLEAwPTNINXuTbAStUF4k1mocwkSF5Gw883g+u2gQUNqwqNh1UYqa0ZV1sP3J
+	 29LHnJqObeIuXQbS2JyuyHUJWzKBe/Q/ub9cFGh8x+/AykuldZXg2M3a8WPy3xDCoydyC
+	 ErzpfFQ+O5sfHgPpAJ44VaZ9Kllv2/Xi9AAr3NS5z2LM3aUNiy0Et2D80seBBejMNQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Qf6i0cZqfwrP13Rm/xTkMwnOAiCqhXtxKnE9Ph3h52M=;
-	b=v4Lkx4K0mfQnVHA5SnQoCe3EI0ehLCP0wI4jRSc8uLRiAtYN4imTqkpwbNQSDl4pzDwa
-	 W9oiIxq8onk6+rkvvSsPQJ7mjZGcPh7L0bX4y+kR6oYPl0tv3DVKVROD6uLfJBjFmGoz9
-	 H9/3qbh9VW4ZzhMKaxaDNUh+yRUwCQGt0te/5qIyfRBiZx8hzZmetv3pnBtPyK/CoZ7q4
-	 jaHV5Gt0MIeq/+xMALZb5aY2+XKHnrr8XmgVeOhqtlkYrVUcUaOR2P3XEcv4IgX3yeN8H
-	 bbXLso1VlWH7loiMgOq/QZQiZoiuimzQImAVQDIg7p147NKlWSo67St87NpnLoUd4Gw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=4+JoGBtrBvzEwfAzb8ZyvN/7i2lR+akeYYx8x5bZwk8=;
+	b=GFZI++fogayaNbuOcFXyWIPLZN2GqdtpmDCYgcGepbd+KaI8LxojwU6Cc4iy/YtTM2Rl
+	 +ynbNR2qGvMlBrrs1OmweaCH1C1D078Mjzzkby0hjWGp+GYh1bBkaFNEXP9I0Q5jAazzG
+	 Ja/zAGBFA/BvRe3EXUtIGzMTJu8io9SVama8MLhEhrFSvL7wQ3pRW6Cud38HJr59g9KvJ
+	 mwMQefox4fVfY+KsXd/pphZ/QCb/pGUqETQdsDm8bCDcjLTto+CZ/2MGSrSpPxzSz89oh
+	 PiAxywTwCY/+ImlaR9IVGWdNUpTSpBkoFpImenFoKoAPYolompLpHoLa0AXPlKH5e0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkQY2Krs;
-	arc=none smtp.remote-ip=209.85.222.52
-Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xawmFFkM;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346E8606A338
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346E8606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873A8606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 873A8606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkQY2Krs
-Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-99e0b348a05so3353709241.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:42:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xawmFFkM
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so125871325e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:42:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796154150; x=1796758950; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qf6i0cZqfwrP13Rm/xTkMwnOAiCqhXtxKnE9Ph3h52M=;
-        b=nkQY2KrsRIFuEWesjBkhm6fmfKu1Zvg36Nt0AksSi8AWGDcIESbJhYZl1o5FVZVY4j
-         yEO2g5eiEznyX9x8nfDw63+sw9iBTNKrqegEfi0Y9FXiGdvD9NWw7/lbhaB9JbrFFJgr
-         R7pn6+ojehDnAD+5yQleRRd16AF1omzIVXFG0ucngWC7sFYVQD79NsD+X5KuvRb9Bg6U
-         tHn5aW3l0REIzuV7Qs32E1ZA5kd4rA+Ui7DsMU7UhZ4s/p39ZLE7WOVI8zYPIpHLY+FX
-         PmXVU6fLsufqm2oOaDdoG1NSXYIxo9AJpxtrZpzf+0FLqIJnILorKxf2C05TzA5zPH/J
-         e8nQ==
+        d=gmail.com; s=20260707; t=1796154166; x=1796758966; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4+JoGBtrBvzEwfAzb8ZyvN/7i2lR+akeYYx8x5bZwk8=;
+        b=xawmFFkMcSFdNUN9OdHrmzD9cQSxxrt3i5FJ7vsiMelibiFfTGtdV5XFB3THeeQ4r8
+         PIs6OE7Jc0J6bGFVsBXcr7XXyj0nMjmrTJLHPl1mY7K5pi/1XtH2xIWb8b6i1H3IA5bj
+         2ZHW7KJLnpfH/qQjNEH68oZy866pVvwc8ymtnxqeHgj/BkdxEeazDQzDnY0wbp/SS2d0
+         OzBHPj+abOx/ZBSZktllOTY3VXSJxsV+P2rLVM7bUKtC5BxH1fx1AyiHK95OjdZoT3lm
+         3Bel0ntzBQNQB4A4dbSHwAJl372S0NdlqDe0AibtiAEEiWOkLhzyA+gdrutlWZqNmy1b
+         as2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154150; x=1796758950;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Qf6i0cZqfwrP13Rm/xTkMwnOAiCqhXtxKnE9Ph3h52M=;
-        b=O4eD1eV6VkKck4sq5o6fvmznY25Ajld2z2/EnKKql68BGfXoSHBkPVUkBeiPwv6AOz
-         33Q8ebO6v6/GhaQe+cX7zhUrtrMQJ8ZYMYky5nWhxVP2QQ050DiFKSWAoS7l//aQF2J1
-         oKEDpC1zOLahuM56jPWY/qwii4eRXPUn4ZvBD33OOR2j4+zprnoqtr5+BmmlXzSIioPI
-         nU6h0C7TWtGc2E6bF460A1s9Oeen1OHg+2UaGcZwcHTHg4yuvFL8eNIpAy/fgqqDnhU7
-         E4YuIm5IBqFt2Pyh789e2Q+EpLg1i04EkTLascYrLJmVyHl2FQmGZ7Rs7kXChsH9La9/
-         Zaew==
-X-Forwarded-Encrypted: i=1; AL+hErFlA1uq28XNYvrGZFhmdjauwznyR30+1m4LD091OhSqZM04/N38qbqAt/rsviCpiktFZZUEsWQ3CyxgF7o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/k8fAFpXpJ66L8CinViljLrG3dUoDb+n/hqtX9Nh9p8CYsQks6
-	8Ks12cy+dje3wWPipSPjxe9p6tXOIEnNYN5VbQgepKqqi3m0BTr2kTz+
-X-Gm-Gg: AZFdTZdPKNyo6p+oAS2NmC/HWJH7boFJ/COadAy9O4Iq6SkKWkZRSVFj2tDSWXnDtWl
-	g0YrAdJ1xPVOS+jVmXFVIEZPhx1KnEMXD7ltsurcaZ20dHUOpTPxA5hx8AIUl0HEzOU1UWut+6T
-	VnzkU71TgSc54p5oAXgW+o8dgQhalxPPMAqqqf9oB/AoxypG+4o3pUfEYl4tUq27TcVu9aVyWGS
-	/5+wtfLO0b3HuRsu+2N8PAk8kgDMBbDqkd/DTz/wViSTYw3hWW5T132i7WQVX3UI3/zTYxp4j4m
-	Vmz5LNONfjgXF7THXRS6V62pNpDYIvRCWkzzWgQ9qN841fqkkRlXgYnU/doAhXZUGOrBniJDBSy
-	nV0901BYTSG/BJ5Zst8+GDHVFFipG0cmdldE8++Dz9q2oSiINjXKJLY7uL47TcsBrBV9AkdtEy1
-	YZq1Ht2JCtSgRKv0epvk8aDclTPvk2GpTqo/873V/JHyItlE+O+6BA4Iwc+3zLBC3zGHPPkkN3r
-	Sn61MqvrYDjvLEiu1bxdv/ykGmcTphheYtdgPT2gkj0g64qZI1yXt1oSusUsW7UGMO4BKVsjpVL
-	2dsKPfJSGmvhpPcCTdhYMmwq5TVgiWphpWPPS+JWxjnFDwqi09Qnx3NQ8IA=
-X-Received: by 2002:a05:6102:4b06:b0:7d2:8dd0:301 with SMTP id ada2fe7eead31-7d7395cf0e3mr25746857137.29.1796154149975;
-        Tue, 01 Dec 2026 11:42:29 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e81cee49sm40432237137.8.2026.12.01.11.42.27
+        d=1e100.net; s=20260707; t=1796154166; x=1796758966;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4+JoGBtrBvzEwfAzb8ZyvN/7i2lR+akeYYx8x5bZwk8=;
+        b=VD0Fy2obwgHSBX5YW0HrCGNBZ8GLvhmvub5LxaQypl3DuSCN+sB9F3X6+uciXf527s
+         85wXNeYSs36TTIyDrO7n3B6RZBgOVhHUCnFsRfSkMyqrMudbyfYFUvoVEKvXmdX8C8vw
+         3k+l33FsWmUjQXGg1XJSYWmpfVw7wwiGZ20/JrGWPA8Vn1z0572nM392PqX08N79ewlm
+         A8GV7lHxYjkfxTBZVowbfryjsw0CEUakxtmOOWIBZXFZEwMidNKWONiKRTsKTfNtI1TQ
+         CpkB2Z7KqCGVpYfaok84aONq1et7l+UK/zCn7dGdG0gthDKy+PdH926D7vOUH2Akg9p2
+         Cy3Q==
+X-Gm-Message-State: APuU4Z+Mqp0q+xGcLjxelkEtECaWO5vEhoMI1B7l6Zsk+TXaLeO8Stl6
+	YPmwdw8nD39W8TPyqHTJysvULKJylVXRuCAzqq6gMX3O2neEGNlrsebm
+X-Gm-Gg: AZFdTZc4f90sx0j+AKWWe4qdAi9E94FxRkoqF3UoJuRi4t84jog/Z+at12a3/ZUZJsT
+	GxqYANyk+L08osm4DmgJP0DrgDXmRBBNhH1aZ+WJhk2hUZ17OcZ7zGNneILgsXdAPRkxZPYNlsB
+	ktfcqUjaIuvxMY9lb4aJV7r/15Yza8hEIDArZqkIEb6BfJbv+Hz6cWbHh3v8Z1aKRFa0NV2mCsw
+	IE/wRnC1tcLLgp9+zLlxKs1EkPoupc4aDLuxAatwd+9tNqZi7OnNmg0XAU4T9ORNaJGgUV4wko2
+	AVKmyh8L/J8QE5GbnEotYReqfH2S9ZZmiKq3/IIxmMe2cJ43dJbhIKpdMMB4NmM2DwerRAR48e+
+	MmvaBD2eR3rsjUcEAo3EdDy6W5ZHmnN/Z7twyO83H44iVl4ki1SH/7Ixe6JyOAbsOpervIF9V7V
+	gtXNQAP+BgSiHd5Vg41WWLv+2lE7tjA0kSsABDrzsgBrWA873G/949/nlXnmtKqtk7aI6TUaEOw
+	/oqtaF8+QWe3M9PdvZV1ypwcl0gIgiTYK6GL+9mDDMW/qq5Jczqh/sY70XOHS6vQQOyCT1u4uCE
+	0vVe6qqosUQTP030Z5Wgp1RYoitH7Av+G+9oLEQAcLlvgwX4Z+rN1VIQG4MAledM5u1k7xFX/iW
+	Cmyg5YK5oYGsL0xE=
+X-Received: by 2002:a05:600c:1d09:b0:4bb:6fd3:5ac0 with SMTP id 5b1f17b1804b1-4bb88816c7emr831173135e9.28.1796154165714;
+        Tue, 01 Dec 2026 11:42:45 -0800 (PST)
+Received: from zeus.unificl3slsbnxe8mz.com (212.71.14.70.adsl.dyn.edpnet.net. [212.71.14.70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm1056160715e9.5.2026.12.01.11.42.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:42:29 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH] drm/nouveau/dispnv50: use exponential backoff when polling display notifiers
-Date: Tue,  1 Dec 2026 16:42:23 -0300
-Message-ID: <20261201194223.3802-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Tue, 01 Dec 2026 11:42:45 -0800 (PST)
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Subject: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
+Date: Tue, 01 Dec 2026 20:40:50 +0100
+Message-Id: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,190 +92,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33QzXLCIBAA4FfJcBazQADJqe/R6YGfTWRqEgto7
+ Ti+eyfxUJt2vMEu3/5wJRlTxEza6koSnmOO00jaSm8q4vd27JHGQNqKcOCKMabp/nOYRhqsAcO
+ otojWq7DDbkc2FTkm7OJlKff6dr8n/DjFHMs9SJzNSEtCbKt9Kcfc1nUfy/Yd04iH7ZT6+nhyd
+ fZDfYjj6VLfE/ObesRLuUfpfNz2sVSDzQXT3Hop7KdhiKWtdJAMnTWhszoIsM46cFpKDWg6rUA
+ KpbCRjsxD7mMuU/pavuDMlin/3/bMKKOdlB3YznhlxUs/2HjY+mlYCp35IzYrzCnQoLziDdfcG
+ lxj8QwLCpRJIxUIGbSTa9w8ww0FCkGhaKQXSqk1lg+YqxWWM/ZCanDWMPFnZ/WDObAVVhSoQNi
+ BbNDC78632+0bGzCHZX4CAAA=
+X-Change-ID: 20261117-hwmon-da9091-7aeeac6d8ef8
+To: Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>, 
+ Sander Speetjens <sander.speetjens@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3200;
+ i=sander.speetjens@gmail.com; h=from:subject:message-id;
+ bh=hzWYE2bRuF1QvSnDOKMMV7D0p3KBb7oaG+U4lJeyGfw=;
+ b=owEBbQKS/ZANAwAKAXjNeEUMBchnAcsmYgBrDyMoQGqZp6QB+6Qwzz6uctpFa8DHN12HRkL4N
+ zmDYg7RLk2JAjMEAAEKAB0WIQRWUkqLABoRw+7JUQF4zXhFDAXIZwUCaw8jKAAKCRB4zXhFDAXI
+ Zx+qD/9DQQGGA3LnZ8ATHR+gDwS2kvYoNmuYQZmV4BIEEybVW98sMZu24ZoN3UE1uQb6AA1eBhD
+ 7W0NbmjkBDCFJtBm4ZbsVYJvVPKLG9IZMR4JXTGLvu3EMZpm1Mg3fX70X/5AlXxfbBLbyMFQz2E
+ j8T9dvMvsgUFkDoh6CO5Y3ehOaGkfIqOvFxK+CRjJ5vXcvxSkVJmCbARdainV7wQOE9cawhlDFv
+ EhYiT0t7Y8yWVwJVtkogfKJjTszaaY/e/Ir8LiEIXmi7TotnTZhjve5Zi1XHBoZiZTDTrtZnYda
+ 8UZXJUKlt/XpspktwmpZ88jxm3AlDnHDbX0xI3Z63uFaeNJv2hkBXKYLl1DhLPDL8HdAm/b1Cul
+ 9B0kdIS3P/5FedXx5OFYOazP9G2gkXspUrpMPw/CD4CiuYnqgGBd02pFGP8CRT6+Zlrxun4HcNb
+ c23rG6HdjPL6UUQS4982/Fav0fTLJg7G2lp1+RWgQyQS95kv4vN7xdRu/KnGuCbIkCLMUnNW2hy
+ G8Q2IP1sd2m+Md6F62tVlDy+SWk4VZWCqa1Ki1o6cINJut3+gz1umoaNBwh8MJMbsDFKuf8WBzI
+ nkEnaTCHp/hETKGy6lE5ESUz4f8+u1rBerDUz8i6h1hjM7qJ+eIJ3NP4pg530HZrin8mor/HFSF
+ POqxUtx2CeUTq/w==
+X-Developer-Key: i=sander.speetjens@gmail.com; a=openpgp;
+ fpr=56524A8B001A11C3EEC9510178CD78450C05C867
 
-The dispnv50 notifier wait helpers (base507c_ntfy_wait_begun(),
-core507d_ntfy_wait_done(), corec37d_ntfy_wait_done(),
-ovly827e_ntfy_wait_begun(), and the core507d/core907d caps_init waits)
-poll in a nvif_msec(..., 2000ULL, ...) loop using a fixed
-usleep_range(1, 2).
+This patch adds an hwmon driver for the PMIC used on the
+Raspberry Pi 5.
 
-Because display flip/update notifiers can take milliseconds (up to a full
-vblank interval), waking every 1-2 us causes excessive hrtimer churn,
-context switches, and repeated nvif_device_time() -> nvkm_udevice_mthd()
--> nv04_timer_read() PCIe MMIO reads on pre-Volta GPUs.
+The PMIC exposes a set of voltage, current and temperature sensors.
+Access is only available through the VideoCore firmware mailbox
+interface; there is no direct register access from the ARM side.
 
-Introduce nv50_disp_ntfy_wait() in disp.h using exponential backoff
-starting at 10 us and doubling up to 500 us. The fast path (notifier
-already signaled on the first check) remains unchanged with zero sleeps.
+A structured property tag (0x0003009f) was recently added to the
+firmware. It returns the ADC values in binary form (index + length +
+array of values), which is much cleaner for a kernel driver than
+parsing the text output of the existing gencmd interface.
 
-Measured on an AMD Ryzen 5 5500 + NVIDIA GeForce GT 730 (GF108) running
-v7.4.0-rc1 with clocksource=tsc during 10s of 'vblank_mode=0 glmark2'
-(perf record -F 999 -a -g; perf stat -e cycles,context-switches,timer:hrtimer_start):
+The driver follows the same instantiation pattern as the Raspberry Pi 5
+RTC driver: the raspberrypi-firmware driver creates a platform device
+at runtime, and this driver binds to it. All channels are read in a
+single mailbox call and a short refresh-on-read cache is used.
 
-  Metric                         Before          After
-  nv50_disp_atomic_commit_tail   35.02%          1.50%
-  base507c_ntfy_wait_begun       31.62%          0.66%
-  nvkm_udevice_mthd               2.46%          0.04%
-  Total CPU cycles (10s)         27,233,642,404  13,252,205,119 (-51.3%)
-  context-switches (10s)         895,686         138,650        (-84.5%)
-  timer:hrtimer_start (10s)      504,206         129,581        (-74.3%)
+The sensors are exposed through the standard hwmon sysfs interface so
+tools such as `sensors`, collectd and node-exporter work without
+modification.
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+Dependencies:
+- Raspberry Pi firmware that implements property 0x0003009f
+- CONFIG_RASPBERRYPI_FIRMWARE
+
+Tested on a Raspberry Pi 5 with recent firmware.
+
+Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
 ---
- drivers/gpu/drm/nouveau/dispnv50/base507c.c |  7 ++-----
- drivers/gpu/drm/nouveau/dispnv50/core507d.c | 16 +++++-----------
- drivers/gpu/drm/nouveau/dispnv50/core907d.c |  9 +++------
- drivers/gpu/drm/nouveau/dispnv50/corec37d.c |  7 ++-----
- drivers/gpu/drm/nouveau/dispnv50/disp.h     | 19 +++++++++++++++++++
- drivers/gpu/drm/nouveau/dispnv50/ovly827e.c |  7 ++-----
- 6 files changed, 33 insertions(+), 32 deletions(-)
+Changes in v7:
+- Fix check in firmware
+- Remove initial error log in probe 
+- Link to v6: https://lore.kernel.org/r/20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/base507c.c b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
-index 41b648ab3c5e57..2f7ac655db898d 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/base507c.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/base507c.c
-@@ -147,11 +147,8 @@ int
- base507c_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
- 			 struct nvif_device *device)
- {
--	s64 time = nvif_msec(device, 2000ULL,
--		if (NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1, _0, STATUS, ==, BEGUN))
--			break;
--		usleep_range(1, 2);
--	);
-+	s64 time = nv50_disp_ntfy_wait(device,
-+		NVBO_TD32(bo, offset, NV_DISP_BASE_NOTIFIER_1, _0, STATUS, ==, BEGUN));
- 	return time < 0 ? time : 0;
- }
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/core507d.c b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
-index 46c94548052259..afd6fb87eeb5cb 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/core507d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/core507d.c
-@@ -62,11 +62,8 @@ int
- core507d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
- 			struct nvif_device *device)
- {
--	s64 time = nvif_msec(device, 2000ULL,
--		if (NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1, COMPLETION_0, DONE, ==, TRUE))
--			break;
--		usleep_range(1, 2);
--	);
-+	s64 time = nv50_disp_ntfy_wait(device,
-+		NVBO_TD32(bo, offset, NV_DISP_CORE_NOTIFIER_1, COMPLETION_0, DONE, ==, TRUE));
- 	return time < 0 ? time : 0;
- }
- 
-@@ -115,12 +112,9 @@ core507d_caps_init(struct nouveau_drm *drm, struct nv50_disp *disp)
- 	if (ret < 0)
- 		return ret;
- 
--	time = nvif_msec(core->chan.base.device, 2000ULL,
--			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
--				       NV_DISP_CORE_NOTIFIER_1, CAPABILITIES_1, DONE, ==, TRUE))
--				 break;
--			 usleep_range(1, 2);
--			 );
-+	time = nv50_disp_ntfy_wait(core->chan.base.device,
-+		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
-+			  NV_DISP_CORE_NOTIFIER_1, CAPABILITIES_1, DONE, ==, TRUE));
- 	if (time < 0)
- 		NV_ERROR(drm, "core caps notifier timeout\n");
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/core907d.c b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
-index 8564d4dffaff0a..ca5f9692ef9df6 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/core907d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/core907d.c
-@@ -44,12 +44,9 @@ core907d_caps_init(struct nouveau_drm *drm, struct nv50_disp *disp)
- 	if (ret < 0)
- 		return ret;
- 
--	time = nvif_msec(core->chan.base.device, 2000ULL,
--			 if (NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
--				       NV907D_CORE_NOTIFIER_3, CAPABILITIES_4, DONE, ==, TRUE))
--				 break;
--			 usleep_range(1, 2);
--			 );
-+	time = nv50_disp_ntfy_wait(core->chan.base.device,
-+		NVBO_TD32(bo, NV50_DISP_CORE_NTFY,
-+			  NV907D_CORE_NOTIFIER_3, CAPABILITIES_4, DONE, ==, TRUE));
- 	if (time < 0)
- 		NV_ERROR(drm, "core caps notifier timeout\n");
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-index 83eec2f091f02e..ccf3e441ee8dca 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/corec37d.c
-@@ -82,11 +82,8 @@ int
- corec37d_ntfy_wait_done(struct nouveau_bo *bo, u32 offset,
- 			struct nvif_device *device)
- {
--	s64 time = nvif_msec(device, 2000ULL,
--		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0, STATUS, ==, FINISHED))
--			break;
--		usleep_range(1, 2);
--	);
-+	s64 time = nv50_disp_ntfy_wait(device,
-+		NVBO_TD32(bo, offset, NV_DISP_NOTIFIER, _0, STATUS, ==, FINISHED));
- 	return time < 0 ? time : 0;
- }
- 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.h b/drivers/gpu/drm/nouveau/dispnv50/disp.h
-index 5d998f0319dcc2..b98e183d4e12a8 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.h
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.h
-@@ -1,8 +1,11 @@
- #ifndef __NV50_KMS_H__
- #define __NV50_KMS_H__
-+#include <linux/delay.h>
-+#include <linux/minmax.h>
- #include <linux/workqueue.h>
- #include <nvif/mem.h>
- #include <nvif/push.h>
-+#include <nvif/timer.h>
- 
- #include "nouveau_display.h"
- 
-@@ -105,4 +108,20 @@ extern const u64 disp50xx_modifiers[];
- extern const u64 disp90xx_modifiers[];
- extern const u64 wndwc57e_modifiers[];
- extern const u64 wndwca7e_modifiers[];
-+
-+/*
-+ * Display notifiers (flip/update completion) can take up to a full frame
-+ * (~16 ms) to signal. Back off the sleep interval exponentially instead of
-+ * polling every 1-2 us, avoiding excessive hrtimer churn and PTIMER MMIO
-+ * reads on pre-Volta GPUs.
-+ */
-+#define nv50_disp_ntfy_wait(device, cond) ({					\
-+	unsigned long _delay_us = 10;						\
-+	nvif_msec((device), 2000ULL,						\
-+		if (cond)							\
-+			break;							\
-+		usleep_range(_delay_us, _delay_us * 2);				\
-+		_delay_us = min(_delay_us * 2, 500UL);				\
-+	);									\
-+})
- #endif
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
-index a5ae22ed663d7d..06d6a74b0e3cbb 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/ovly827e.c
-@@ -69,11 +69,8 @@ int
- ovly827e_ntfy_wait_begun(struct nouveau_bo *bo, u32 offset,
- 			 struct nvif_device *device)
- {
--	s64 time = nvif_msec(device, 2000ULL,
--		if (NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1, _3, STATUS, ==, BEGUN))
--			break;
--		usleep_range(1, 2);
--	);
-+	s64 time = nv50_disp_ntfy_wait(device,
-+		NVBO_TD32(bo, offset, NV_DISP_NOTIFICATION_1, _3, STATUS, ==, BEGUN));
- 	return time < 0 ? time : 0;
- }
- 
+Changes in v6:
+- Add a check before registering the driver
+- Log mismatched msg len once
+- Remove goto
+- Add a log for the initial mbox call
+- Link to v5: https://lore.kernel.org/r/20261126-hwmon-da9091-v5-0-0c3570ba9133@gmail.com
+
+Changes in v5:
+- Split include into a separate patch 
+- Move the firmware registration before the driver
+- Link to v4: https://lore.kernel.org/r/20261119-hwmon-da9091-v4-0-0d6e345c3666@gmail.com
+
+Changes in v4:
+- Fix sashiko reported bug 
+- Link to v3: https://lore.kernel.org/r/20261119-hwmon-da9091-v3-0-15956035d7b5@gmail.com
+
+Changes in v3:
+- Fix sashiko reported bugs
+- Link to v2: https://lore.kernel.org/r/20261119-hwmon-da9091-v2-0-d6c624272a9e@gmail.com
+
+Changes in v2:
+- Add documenation
+- Split firmware in a separate patch
+- Remove DA9091 mention
+- Remove extra lock
+- Use 64-bit jiffies
+- Remove lookup function
+- Link to v1: https://lore.kernel.org/r/20261117-hwmon-da9091-v1-1-f55f0af9c6a3@gmail.com
+
+---
+Sander Speetjens (3):
+      soc: bcm2835: raspberrypi-firmware: Add PMIC ADC property tag
+      firmware: raspberrypi: Register PMIC hwmon driver on Pi 5
+      hwmon: add Raspberry Pi PMIC driver
+
+ Documentation/hwmon/index.rst                  |   1 +
+ Documentation/hwmon/raspberrypi-pmic-hwmon.rst |  49 ++++
+ drivers/firmware/raspberrypi.c                 |  28 +++
+ drivers/hwmon/Kconfig                          |  11 +
+ drivers/hwmon/Makefile                         |   1 +
+ drivers/hwmon/raspberrypi-pmic-hwmon.c         | 298 +++++++++++++++++++++++++
+ include/soc/bcm2835/raspberrypi-firmware.h     |   1 +
+ 7 files changed, 389 insertions(+)
+---
+base-commit: 7d51eba9dfa7d30abab0b75570e9f7605366e45b
+change-id: 20261117-hwmon-da9091-7aeeac6d8ef8
+
+Best regards,
 -- 
-2.56.1
+Sander Speetjens <sander.speetjens@gmail.com>
 
