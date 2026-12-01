@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146426;
-	b=QNaFk/2twM/0EUWA3GgRwM8LR9I1zw0MxJyOw+MjcKirJOshynCkWyfgY3cTz2XI6WkR
-	 EQzpUIBGUzU7dwQxTKfnoMVQ9SiEJZ47mMgDCPS7ggLJX5q/LIcnxc7rnji5xi0EEzwGa
-	 r21tKF9pBSxoy1usRnDwf6kwqCFcamQl0SlDMWSHXJ7Har9CW8c5NxbQQt7VO0trDhJG0
-	 BPUWEXR6JyLiE7Eu7csZf7ut7Jqd2nlo6CfjQaiBmLlDP6zIXTvAi8WyxyFsiqlvfvLKW
-	 HTgpwTl7QCripF6NOu8rvJyKcN3ZoZIyzfevv+kqqQTvDXHKFGd78V4/RdAo/82OGxQ==
+	t=1796146427;
+	b=NyoDGgHUuQvfbcwD5VONvmlIQDlAGJBz+hr1Oz6d2xPunWKLQlcKGUMflPRYg/14J1Dd
+	 jZcelLyqqaB9OHxWvJOdj6qWQDkfk2Umo82r0qRhv+6C1rybTmX6KOzY8TrxZWEokj3L8
+	 o80q+LlnSvl/EuSP42J+4gSiFYeXuxnQJ62XUM/f+6ViJH3t5saYUmp1wWzOW32JCFEK7
+	 x7WkvDcuzcGi0l6PJzt6mHrMLR6gmyjW3ZDvNbIp2dU8RFwcAUYIAucM3Us0zG5u0VX5q
+	 xvPiZSTX0KGZaNu3Ewvcq7vEVuzMRKZMjDH1jIRpFDjSnhZ3T7GLN+BRVymCCkt8Y7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146427;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=VKlSUTAmU/dqDs2J5zK/0vSDpm7rIWF/l24z3iNUf2g=;
-	b=rPpnx2q3mPLc5WD7LaZ7OPXjg9VttnP62Z3Ocn+SnOHx/vj++KgQkxQqOlGkNCFZWSXs
-	 lsTMo7+N9ZtcNqT2VVLf1zgL38TPM13BylIqCj9NjMaPsY8yW5B0+PXSldb0MrwRe0p3T
-	 lj8IK470e6fqdq7V4UzH/a4q8YOX6ByWN5wj45wSwY4wJC8gXAh9e4fyh6ue2EBl2ko5a
-	 Z70Qy83JH3c3lYxNEy7nxFlDS9UOysaiDIHtxLXdCdRblU39aHp5zArTC4TF9Z3c5CqLG
-	 jUUIOt3W8KLTa6jcYbdYZEmvf2Q0qgpJ+j8h4omfSSU5qPQKdwv5/DtQWj3yKZKCE/g==
+	bh=STGratr6bgWUr6z82Sht+KAKNxnwVhtbscxzJVs0/S4=;
+	b=XAdTNj+F8sbiiz0ZU5jsoVZ4MchMm2pDntlxzUvzVvyEqn7VljMdf+Gp3XQaFp5TGgKj
+	 eL+YjupsnzsiC+Bq62AActTKgBpIH0PAmR6/RQkWvalEamlo7h/ztMQWeY7s5m43Q49vT
+	 VHR4r6lhR7O4mkdxRHNDzYfHnZMo4nuiY0GPxCaOKAe1e3tmZLKO/ytU2CkieQ8C1aADj
+	 IWRPJ2d7isdTXofiJpCPWeWQ/TYsDM4fdt7uIUc0B0NQb/8K11NljVoUnQMt/9YLs0KHu
+	 Ht5gTyvr5VtjjGf8QLXZvvH8/3MAWrOjvBBsMaCa+/yC7vNUXhS9qTrNW2DNroAThoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VJxawphI;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XjeCEGBd;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD41C606A322
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD41C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698F1606A332
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698F1606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--sidnayyar.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VJxawphI
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9213730b07eso192628956d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XjeCEGBd
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f5844e383so1734394385a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146424; x=1796751224; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VKlSUTAmU/dqDs2J5zK/0vSDpm7rIWF/l24z3iNUf2g=;
-        b=VJxawphIWTDWOURyDB1ToVglEWcwOS6SqmuGUIJZjj/K57Yc9ZOEesLyYalCKYo0qD
-         hjPZnSvew6f3BRPSnkT4vZrB47CB7qRklMhxd1p0qBDhpEMsTg0FKExbSh23rQ2ec9IR
-         b9T0kiJbczRazKpEYRr1ydlhpQMt7eiSErcMFSgpcLOBJmsD6qhcYY0kJQIJwZZN/otl
-         uc5JHOhsr9QsAXlhgVvfuRO4+rhxyp3YqpjN62vVY5Z6X52Y5SMlZSfXYpHfbfTCofmY
-         fCgDUte6iYBEN7kK6U5BYIsFq0wEsBqBcNVNmW8m8JZs4+wu9FITKs8ig2YfWNDLxXpB
-         c1HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146424; x=1796751224;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796146425; x=1796751225; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VKlSUTAmU/dqDs2J5zK/0vSDpm7rIWF/l24z3iNUf2g=;
-        b=fXLiazeDzMOkhvYA6MwUpRMPbxHnxMNWJtMlwvJP8W0WyauhK6jTDZMY/JVy8Txr2B
-         O5nwn5dvZLEYXwjOnmd2uHIz9D8Bo923dTBg9NRrHduljIg6Zflxa6C/aF0ufhmRNXlY
-         umdzsLDqZ9tcKfDJ72WuJzn+eDAuJR5GCc2RhnAFfYnmpa7F1noNL8E8uvPFBAw9uPcZ
-         YJSY1gITiX71W5C26EBSBPCvXrBxDHNL7kdbyNfAQ9rRnCfdO2m1juDO9sgih8nY4fW7
-         fO/gsXnKdC+GLVCduI3pgDJeUBnTI2+JwC8bEWLURe8YkU1BNs16WQ27okaEwyNWcOXR
-         3ORQ==
-X-Forwarded-Encrypted: i=1; AL+hErFhkiO72MOFD20DMVwhe3b/4o9SVuJjoFRi5UvNoi5UR9wpwI8nr/ku5WALEwI92WsIzZEDLaj1J5AZN4M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vT0XD/5sVKIlp+PJJsc8v5RSWPN1DgmSg4p7EUJ4P/ybAVGHY
-	jX8LFdxokl+sOkhWUocAxtqsTyJx5W3EijON7WT7+JQDb+qnUD6Ad1Fa/GTYvjOslPNDNo8Enfn
-	8fXsxFqkLsrexGwphuA==
-X-Received: from qvh14.prod.google.com ([2002:a05:6214:d0e:b0:921:3bc:3a87])
+        bh=STGratr6bgWUr6z82Sht+KAKNxnwVhtbscxzJVs0/S4=;
+        b=XjeCEGBdrQm06xBN/5TvNif8AUS16y8zy9O4rCWzVZysRA1y0Mqt3F27gSyr2r01kF
+         rO1dl6b3OAX/FJVnrecT3j7S23xclcrzvWAtUnXLDdb4EGd1F0WbddRSv5T3TkI6Y5dW
+         cDME1ar6kVtqK+JLxQU9Qdfemsk+m00XoEgXzf/y1+tK9mvctPgEmqcmQhdXt9WwdKqv
+         zFkjJ+PTygw2cZtUUF8euX2bRW1k6nJDIfOZ97RwWdwKjI0JIcR8PBM3f/pCbJsCpuTK
+         UHu7vWLEb8JDAy3e+6lQa74amVPcaPsZQzv2IXRlNKJtGMBUWDcSFKmKESDBGr2RWuSE
+         nymw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796146425; x=1796751225;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=STGratr6bgWUr6z82Sht+KAKNxnwVhtbscxzJVs0/S4=;
+        b=WOTvNTDgGbMSdc4v6MXJo3fMEYxvc1eWebZBbEv1iP0hHxbGBQjxh0RuU/ygbc/LPh
+         yJL1XThXrRuoBuapKepJy8/Y7lOTIcGmkApyqS8+JSy25jE4BsRDBolsktf/Ov2Fr5R9
+         +r+5rRGuC9zxxXqG5rxGnLqGiCKphAXIxzauGUrPl6ZZVlgqttEnZKXhrSceoOUD57Sr
+         PdXoAJKPFjstfUbSxtSX4mOpuMqrYkdfRqdwNXl2mIMXrtFMS1xsKP5Giw9SBDin7qHz
+         nrnqjaJyZjTN1+mEQaLG03SlyQ6Zj2Xn+2h/B4+SZxJta3Vy7QR9CsePQK4fu31jgC35
+         ACTg==
+X-Forwarded-Encrypted: i=1; AL+hErEnIBlqxfgVdjOCE8pPAd6xhzK82nRh0PNnq/ZNvVqizSWgemBVBlynZYCLrcBAs2Th8sIjiIw/Fu7W4b8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PxM/PEhako49BUlz5PPwwdx7QpAT607AtxQihpqq0WI9aHK8H
+	/dQtiKRueNscRB6ydqeaunRiM9ZtbUAAMzqaZJIl6BS8xR7XbdXdR9VWKYnfAMqwRsT2oxZws4c
+	iudOWeI+jOzvsLwdCFA==
+X-Received: from qkaw28-n1.prod.google.com ([2002:a05:620a:a2dc:10b0:949:a126:3644])
  (user=sidnayyar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:29e8:b0:91b:8b2b:5a0 with SMTP id 6a1803df08f44-92134a59f89mr715411676d6.23.1796146422630;
- Tue, 01 Dec 2026 09:33:42 -0800 (PST)
-Date: Tue, 01 Dec 2026 17:33:36 +0000
+ 2002:a05:620a:44c4:b0:949:68b6:db42 with SMTP id af79cd13be357-949ba966a29mr7302880285a.23.1796146424991;
+ Tue, 01 Dec 2026 09:33:44 -0800 (PST)
+Date: Tue, 01 Dec 2026 17:33:38 +0000
+In-Reply-To: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,13 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAPAED2sC/23NSw7CIBgE4Ks0rMXwkrauvIdxQfGnJdbSAJKap
- neXEBcaXU4m882KAngLAR2rFXlINlg35cB3FdKDmnrA9pozYoRJSgnDY7jBiEP0Dx2xmwMmnLR
- EMKGNYijPZg/GLoU8o242eIIloktuBhui88/ylWjp36z8ZRPFBCshGmmMrlvdnXrn+hH22t2Ll tiHwMkfgWWh6WoJ8kBqrr6FbdtePHU8xv0AAAA=
-X-Change-Id: 20261102-lskel-struct-ops-03090424cfa2
+References: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
 X-Mailer: b4 0.14.3
-Message-ID: <20261201-lskel-struct-ops-v3-0-057f3d23ac0c@google.com>
-Subject: [PATCH bpf-next v3 0/4] bpf: Support struct_ops in light skeletons
+Message-ID: <20261201-lskel-struct-ops-v3-2-057f3d23ac0c@google.com>
+Subject: [PATCH bpf-next v3 2/4] libbpf: Support struct_ops in light skeleton loader
 From: Siddharth Nayyar <sidnayyar@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
@@ -99,130 +98,251 @@ Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Siddharth Nayyar <sidnayyar@google.com>, Alexei Starovoitov <ast@kernel.org>
 Content-Type: text/plain; charset="utf-8"
 
-BPF light skeletons (bpftool gen skeleton -L) compile BPF object loading
-into a self-contained BPF_PROG_TYPE_SYSCALL loader program (gen_loader)
-embedded in a C header, removing any runtime dependency on libbpf or
-userspace BTF parsing. Currently, light skeletons do not support
-BPF_MAP_TYPE_STRUCT_OPS maps or BPF_PROG_TYPE_STRUCT_OPS programs
-because preparing a struct_ops map normally relies on libbpf parsing the
-target vmlinux or kernel module BTF in userspace to resolve type IDs,
-struct sizes, member byte offsets, and member indices.
+Teach libbpf's gen_loader to create, load, and populate
+BPF_MAP_TYPE_STRUCT_OPS maps and BPF_PROG_TYPE_STRUCT_OPS programs using
+the BPF object's own BTF, relying on the kernel to resolve the target
+struct_ops type and members by name:
 
-Since the kernel already has access to both the BPF object's BTF (loaded
-by the light skeleton via btf_fd) and vmlinux/module BTFs, the loader
-can pass static object-BTF metadata known at skeleton generation time
-and let the kernel match the target struct_ops type and members by name.
-This avoids adding a new BPF helper or kfunc, eliminates runtime BTF
-queries and module BTF FD management from the loader program, and avoids
-pre-allocating a fixed-size kernel value buffer in the loader blob.
+- In bpf_object__init_kern_struct_ops_maps(), sync callback pointers
+  from st_ops->data, validate callback programs, and record the local
+  struct type ID and member index in prog->attach_btf_id and
+  prog->expected_attach_type when generating a loader program.
+- Keep create_attr.btf_value_type_id set in bpf_object__create_map() so
+  bpf_gen__map_create() passes the local struct's BTF type ID and size
+  along with the object's btf_fd.
+- In bpf_gen__prog_load(), populate attach_btf_obj_fd from btf_fd on the
+  loader stack for BPF_PROG_TYPE_STRUCT_OPS programs.
+- Add bpf_gen__struct_ops_update_elem() and wire it up in
+  bpf_object_prepare_struct_ops() to embed the local struct value (with
+  userspace bpf_program pointers zeroed out), copy initial_value when
+  unsigned, write each loaded callback's FD at its local member offset,
+  and emit BPF_MAP_UPDATE_ELEM.
 
-This series adds BPF_MAP_TYPE_STRUCT_OPS support for link-based
-(SEC(".struct_ops.link")) maps in light skeletons across both vmlinux
-and kernel module BTF targets:
-
-- Patch 1 teaches the kernel to resolve BPF_MAP_TYPE_STRUCT_OPS maps and
-  BPF_PROG_TYPE_STRUCT_OPS attach targets from the BPF object's BTF by
-  name (stripping any CO-RE ___flavor suffix). BPF_MAP_CREATE accepts a
-  local struct btf_value_type_id and value_size, BPF_PROG_LOAD accepts
-  the object BTF FD in attach_btf_obj_fd with the local struct ID and
-  member index, and BPF_MAP_UPDATE_ELEM validates and copies the local
-  struct layout into the kernel struct_ops value buffer.
-- Patch 2 updates libbpf's gen_loader to record local struct_ops type
-  IDs and member indices, retain btf_value_type_id on BPF_MAP_CREATE,
-  pass the object btf_fd in attach_btf_obj_fd on BPF_PROG_LOAD, and emit
-  bpf_gen__struct_ops_update_elem() to populate callback FDs and issue
-  BPF_MAP_UPDATE_ELEM.
-- Patch 3 teaches bpftool to generate per-map skel_link_create() attach
-  functions and skel__attach() / skel__detach() plumbing for BPF_F_LINK
-  struct_ops maps in light skeletons, skips gen_st_ops_shadow() so the
-  light skeleton ctx layout is preserved, and rejects non-link
-  struct_ops maps.
-- Patch 4 adds light skeleton struct_ops selftests covering both vmlinux
-  (tcp_congestion_ops) and bpf_testmod (bpf_testmod_ops, including a
-  reordered subset struct bpf_testmod_ops___v2 with a zeroed member
-  absent from the kernel, shared callbacks, scalar fields, detach, and
-  per-map re-attachment).
-
-Non-link struct_ops support
-===========================
-Non-link struct_ops maps (SEC(".struct_ops") without BPF_F_LINK) remain
-rejected in light skeletons for now. Because BPF_MAP_UPDATE_ELEM runs
-inside the loader program during skel__load(), a non-link struct_ops map
-would register and activate callbacks before skel__attach() is called,
-prevent re-attaching after detach, and leak an active registration if a
-later loader step fails. Supporting non-link struct_ops can be added as
-follow-up work by deferring BPF_MAP_UPDATE_ELEM to userspace
-skel__attach().
-
-AI assistance and testing
-=========================
-This series (code, selftests, commit messages, and cover letter) was
-developed interactively with an AI coding assistant (Google Gemini),
-with me guiding the design step by step across each patch and reviewing
-all changes.
-
-The series was built with clang/LLVM and tested in a QEMU x86_64 VM
-using test_progs (covering the new struct_ops_lskel selftests for both
-vmlinux tcp_congestion_ops and bpf_testmod_ops, as well as existing
-struct_ops and light skeleton tests).
-
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 Signed-off-by: Siddharth Nayyar <sidnayyar@google.com>
 ---
-Changes in v3:
-- Bounds-check local struct members against the local struct size and
-  reject non-kflag bitfields and unaligned bit offsets in
-  local_to_kern_value().
-- Pin module BTF via btf_try_get_module() before searching
-  struct_ops_tab in find_desc_by_local_type() to avoid racing with
-  module init.
-- Remove the redundant function-pointer mismatch check (allowing NULL
-  void * callback placeholders) and local struct padding-hole check in
-  local_to_kern_value().
-- Add selftest coverage for a NULL void * callback placeholder in
-  bpf_testmod_ops___v2 and an invalid_local_btf subtest verifying
-  rejection of crafted local BTF structs.
-- Link to v2: https://lore.kernel.org/r/20261130-lskel-struct-ops-v2-0-8b76e65073ab@google.com
+ tools/lib/bpf/bpf_gen_internal.h |   3 ++
+ tools/lib/bpf/gen_loader.c       |  35 +++++++++++++
+ tools/lib/bpf/libbpf.c           | 110 +++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 145 insertions(+), 3 deletions(-)
 
-Changes in v2:
-- Replaced the BPF helper approach from v1 with kernel-side object-BTF
-  name matching as suggested by Alexei Starovoitov, replacing patches
-  1-5 with two patches (kernel and libbpf).
-- Added kernel validation for local member BTF kind/func-ptr matching,
-  non-zero padding holes, and non-kernel btf_fd, and synced
-  st_ops->progs from st_ops->data in libbpf.
-- Updated bpftool light skeleton skel__detach() to zero detached
-  struct_ops link FDs.
-- Updated struct_ops_lskel selftests to assert detached link FDs are
-  zeroed and to test skipping a zeroed field absent from the kernel.
-- Dropped the RFC prefix.
-- Link to v1: https://lore.kernel.org/r/20261106-lskel-struct-ops-v1-0-a4486ffc79cb@google.com
+diff --git a/tools/lib/bpf/bpf_gen_internal.h b/tools/lib/bpf/bpf_gen_internal.h
+index c30e05b66abc..6fc3eb02f173 100644
+--- a/tools/lib/bpf/bpf_gen_internal.h
++++ b/tools/lib/bpf/bpf_gen_internal.h
+@@ -76,6 +76,9 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 			struct bpf_prog_load_opts *load_attr, int prog_idx);
+ void bpf_gen__map_update_elem(struct bpf_gen *gen, int map_idx, void *value, __u32 value_size,
+ 			      __u64 flags);
++void bpf_gen__struct_ops_update_elem(struct bpf_gen *gen, int map_idx, void *value,
++				     __u32 value_size, const __u32 *fd_offs,
++				     const int *prog_idxs, int cnt);
+ void bpf_gen__map_freeze(struct bpf_gen *gen, int map_idx);
+ int bpf_gen__func_ptr_map_create(struct bpf_gen *gen, const char *map_name, int obj_map_idx,
+ 				 void *value, __u32 value_size, const __u32 *ptr_offs,
+diff --git a/tools/lib/bpf/gen_loader.c b/tools/lib/bpf/gen_loader.c
+index 27b4bc9e55ac..749a86c43e7f 100644
+--- a/tools/lib/bpf/gen_loader.c
++++ b/tools/lib/bpf/gen_loader.c
+@@ -1093,6 +1093,10 @@ void bpf_gen__prog_load(struct bpf_gen *gen,
+ 	/* populate union bpf_attr with btf_fd saved in the stack earlier */
+ 	move_stack2blob(gen, attr_field(prog_load_attr, prog_btf_fd), 4,
+ 			stack_off(btf_fd));
++	if (prog_type == BPF_PROG_TYPE_STRUCT_OPS)
++		/* attach_btf_id is a struct in the BTF of the object */
++		move_stack2blob(gen, attr_field(prog_load_attr, attach_btf_obj_fd), 4,
++				stack_off(btf_fd));
+ 	if (gen->attach_kind) {
+ 		emit_find_attach_target(gen);
+ 		/* populate union bpf_attr with btf_id and btf_obj_fd found by helper */
+@@ -1198,6 +1202,37 @@ void bpf_gen__map_update_elem(struct bpf_gen *gen, int map_idx, void *pvalue,
+ 	emit_map_update_elem(gen, map_idx, &attr, attr_size, key, value, value_size);
+ }
+ 
++/*
++ * pvalue is the struct as the object has it. The kernel moves the members to
++ * where it has them. The fds of the programs prog_idxs go to fd_offs.
++ */
++void bpf_gen__struct_ops_update_elem(struct bpf_gen *gen, int map_idx, void *pvalue,
++				     __u32 value_size, const __u32 *fd_offs,
++				     const int *prog_idxs, int cnt)
++{
++	int attr_size = offsetofend(union bpf_attr, flags);
++	int value, key, zero = 0, i;
++	union bpf_attr attr;
++
++	memset(&attr, 0, attr_size);
++	value = add_data(gen, pvalue, value_size);
++	key = add_data(gen, &zero, sizeof(zero));
++
++	/* see bpf_gen__map_update_elem() */
++	if (!OPTS_GET(gen->opts, gen_hash, false))
++		emit_copy_initial_value(gen, map_idx, value, value_size, 0);
++
++	for (i = 0; i < cnt; i++) {
++		emit2(gen, BPF_LD_IMM64_RAW_FULL(BPF_REG_2, BPF_PSEUDO_MAP_IDX_VALUE,
++						 0, 0, 0, blob_prog_fd_off(gen, prog_idxs[i])));
++		emit(gen, BPF_LDX_MEM(BPF_W, BPF_REG_0, BPF_REG_2, 0));
++		emit2(gen, BPF_LD_IMM64_RAW_FULL(BPF_REG_1, BPF_PSEUDO_MAP_IDX_VALUE,
++						 0, 0, 0, value + fd_offs[i]));
++		emit(gen, BPF_STX_MEM(BPF_DW, BPF_REG_1, BPF_REG_0, 0));
++	}
++	emit_map_update_elem(gen, map_idx, &attr, attr_size, key, value, value_size);
++}
++
+ void bpf_gen__populate_outer_map(struct bpf_gen *gen, int outer_map_idx, int slot,
+ 				 int inner_map_idx)
+ {
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index 61a388868373..e66e848eb463 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -1459,6 +1459,63 @@ static int bpf_map__init_kern_struct_ops(struct bpf_map *map)
+ 	return 0;
+ }
+ 
++/*
++ * The kernel finds its struct_ops and the members by the names that they have
++ * in obj->btf.
++ */
++static int bpf_map__init_gen_struct_ops(struct bpf_map *map)
++{
++	const struct btf *btf = map->obj->btf;
++	struct bpf_struct_ops *st_ops = map->st_ops;
++	const struct btf_type *type = btf__type_by_id(btf, st_ops->type_id);
++	const struct btf_member *member = btf_members(type);
++	__u32 i, vlen = btf_vlen(type);
++
++	map->mod_btf_fd = -1;
++	for (i = 0; i < vlen; i++, member++) {
++		const struct btf_type *mtype;
++		struct bpf_program *prog;
++		const char *mname;
++		__u32 moff;
++
++		mname = btf__name_by_offset(btf, member->name_off);
++		if (btf_member_bitfield_size(type, i)) {
++			pr_warn("struct_ops init_kern %s: local bitfield %s is not supported\n",
++				map->name, mname);
++			return -ENOTSUP;
++		}
++
++		mtype = skip_mods_and_typedefs(btf, member->type, NULL);
++		if (!btf_is_ptr(mtype))
++			continue;
++		mtype = skip_mods_and_typedefs(btf, mtype->type, NULL);
++		if (!btf_is_func_proto(mtype))
++			continue;
++
++		moff = btf_member_bit_offset(type, i) / 8;
++		prog = *(void **)(st_ops->data + moff);
++		if (st_ops->progs[i] && st_ops->progs[i] != prog)
++			st_ops->progs[i]->load_strategy = BPF_PROG_LOAD_STRATEGY_DISABLED;
++		st_ops->progs[i] = prog;
++		if (!prog)
++			continue;
++
++		if (!is_valid_st_ops_program(map->obj, prog)) {
++			pr_warn("struct_ops init_kern %s: member %s is not a struct_ops program\n",
++				map->name, mname);
++			return -ENOTSUP;
++		}
++
++		/* The kernel rejects a prog that two maps use for different members */
++		if (prog->attach_btf_id)
++			continue;
++		prog->attach_btf_id = st_ops->type_id;
++		prog->expected_attach_type = i;
++	}
++
++	return 0;
++}
++
+ static int bpf_object__init_kern_struct_ops_maps(struct bpf_object *obj)
+ {
+ 	struct bpf_map *map;
+@@ -1474,7 +1531,10 @@ static int bpf_object__init_kern_struct_ops_maps(struct bpf_object *obj)
+ 		if (!map->autocreate)
+ 			continue;
+ 
+-		err = bpf_map__init_kern_struct_ops(map);
++		if (obj->gen_loader)
++			err = bpf_map__init_gen_struct_ops(map);
++		else
++			err = bpf_map__init_kern_struct_ops(map);
+ 		if (err)
+ 			return err;
+ 	}
+@@ -5615,7 +5675,8 @@ static int bpf_object__create_map(struct bpf_object *obj, struct bpf_map *map, b
+ 		map->btf_value_type_id = 0;
+ 		break;
+ 	case BPF_MAP_TYPE_STRUCT_OPS:
+-		create_attr.btf_value_type_id = 0;
++		if (!obj->gen_loader)
++			create_attr.btf_value_type_id = 0;
+ 		break;
+ 	default:
+ 		break;
+@@ -9767,6 +9828,46 @@ static int bpf_map_prepare_vdata(const struct bpf_map *map)
+ 	return 0;
+ }
+ 
++/* The loader keeps the fds of the programs in the order of bpf_object__load_progs() */
++static int bpf_program_gen_idx(const struct bpf_program *prog)
++{
++	const struct bpf_program *p;
++	int idx = 0;
++
++	for (p = prog->obj->programs; p != prog; p++)
++		if (!prog_is_subprog(prog->obj, p) &&
++		    p->load_strategy == BPF_PROG_LOAD_STRATEGY_AUTO)
++			idx++;
++	return idx;
++}
++
++static int bpf_map_gen_struct_ops_update(struct bpf_map *map)
++{
++	struct bpf_struct_ops *st_ops = map->st_ops;
++	__u32 i, cnt = 0, *fd_offs = st_ops->kern_func_off;
++	struct bpf_object *obj = map->obj;
++	const struct btf_type *type;
++	int *prog_idxs;
++
++	type = btf__type_by_id(obj->btf, st_ops->type_id);
++	prog_idxs = calloc(btf_vlen(type), sizeof(*prog_idxs));
++	if (!prog_idxs)
++		return -ENOMEM;
++
++	for (i = 0; i < btf_vlen(type); i++) {
++		if (!st_ops->progs[i])
++			continue;
++		fd_offs[cnt] = btf_member_bit_offset(type, i) / 8;
++		/* struct bpf_program * doesn't go into the blob. The loader stores the fd here. */
++		memset(st_ops->data + fd_offs[cnt], 0, sizeof(__u64));
++		prog_idxs[cnt++] = bpf_program_gen_idx(st_ops->progs[i]);
++	}
++	bpf_gen__struct_ops_update_elem(obj->gen_loader, map - obj->maps, st_ops->data,
++					type->size, fd_offs, prog_idxs, cnt);
++	free(prog_idxs);
++	return 0;
++}
++
+ static int bpf_object_prepare_struct_ops(struct bpf_object *obj)
+ {
+ 	struct bpf_map *map;
+@@ -9781,7 +9882,10 @@ static int bpf_object_prepare_struct_ops(struct bpf_object *obj)
+ 		if (!map->autocreate)
+ 			continue;
+ 
+-		err = bpf_map_prepare_vdata(map);
++		if (obj->gen_loader)
++			err = bpf_map_gen_struct_ops_update(map);
++		else
++			err = bpf_map_prepare_vdata(map);
+ 		if (err)
+ 			return err;
+ 	}
 
----
-Siddharth Nayyar (4):
-      bpf: Support struct_ops with object BTF
-      libbpf: Support struct_ops in light skeleton loader
-      bpftool: Generate attach and detach for struct_ops in light skeletons
-      selftests/bpf: Add light skeleton struct_ops tests
-
- include/linux/bpf.h                                |  14 ++
- include/uapi/linux/bpf.h                           |  17 +-
- kernel/bpf/bpf_struct_ops.c                        | 266 ++++++++++++++++++++-
- kernel/bpf/syscall.c                               |  14 +-
- tools/bpf/bpftool/gen.c                            |  72 +++++-
- tools/include/uapi/linux/bpf.h                     |  17 +-
- tools/lib/bpf/bpf_gen_internal.h                   |   3 +
- tools/lib/bpf/gen_loader.c                         |  35 +++
- tools/lib/bpf/libbpf.c                             | 110 ++++++++-
- tools/testing/selftests/bpf/Makefile.skel          |   3 +-
- .../selftests/bpf/prog_tests/struct_ops_lskel.c    | 200 ++++++++++++++++
- tools/testing/selftests/bpf/progs/struct_ops_mod.c |  53 ++++
- .../selftests/bpf/progs/struct_ops_vmlinux.c       |  42 ++++
- 13 files changed, 824 insertions(+), 22 deletions(-)
----
-base-commit: b7a509bd447085118d03dd962d2cca308e283b57
-change-id: 20261102-lskel-struct-ops-03090424cfa2
-
-Best regards,
 -- 
-Siddharth Nayyar <sidnayyar@google.com>
+2.56.1.839.g22a8290db9-goog
 
