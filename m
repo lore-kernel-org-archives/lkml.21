@@ -1,85 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796084424;
-	b=IeSV5QBVARVQIqLa3ElM4KhJ42A1X5GL1aUkPWjc9BqTlXGgCHU4QrnfX5zBlxn+Fe02
-	 engkA65nXUPnafUWotabZuJpDioUwJ3npLoJVfD4G8nCjVSJJwC5Lnl00He7yxPfQ0zDl
-	 wEBP+o0jpyVv4K07jirI0mYafVy8wSMHe6MHkKcqtUpltDlMGVCZiIYfDWPbbfs9pkUuZ
-	 4ErJ+AaXStvEn/ijiRAMYnnwXI/IyjACSh5/Army/yLOJOytcYUfQ1TXIo+lw7h8f8LkA
-	 u4HSxzy9EXHw+80uWPSxY0sfyUWkJUtKCcyA6RVIdCQVFA3wOlgW0La36cb9VQccoHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796084424;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Yifm6HgnIs0TmznaJQwqPC7FALnyfv8px3OxSLUMUM4=;
-	b=r81upnoNTKG7QD18rTscW5uLuKZddGUSF3IWTHFleCEkAoosA2+Di+IFyRpZbtaBE6zE
-	 XYAiPOlOFYQpLAT2tTDGWAWt++t2VWjBvUGig93U51h8irwANJpOQ1SDIlim8CUjhLbFx
-	 uEEnmWO6gHizgbxXkBTFKzRHxSKnCtqBXB6V48HHCAculFfyjT2zsLHYsulMzhYAhaljz
-	 YJ1GOzwST0tAA1algXNPawy3MrsY8Hkr/Cm83ogXD5DTeh9D/Y3HJ7d027FndlXEZQ6lW
-	 SgYE4Jj5i79KhbGpUbC2HwAawxwfhP30GKW0ujHgvXC7kbyr7WGDqZwABstRU+CaOuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DrQMLCEa;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796084442;
+	b=cCKjD6RQ3OySRjgo7jV0//2ZaN+yVogG2FXbV/eIB+kGlNQEi3nhJLDXw1BgtCmdHkDD
+	 RephKQbEp1wWlK+R98MV8A5/LxjJAVeqK+jTTFNXbTPrXJRhEPbEmF2idKia5dC66LAYB
+	 Do5PFZYj5g0M1syMdjVZs7fi1DUlNWav0i3ww1WTx2MEEMlBQ+BYrCrYE/M4cbTysOnO7
+	 Tx1giQ3of792Y4jD2NdhO1WblBAjUr1nIF5FJbIGuAC5+E95DTETyXSxb/ZuII41zq1ZQ
+	 9htnu9ZLYEqrBlH62DcL6fzGkO5j4whyA+G2C15YHYkUM32TS4Pa3g8Rk+C0olkxh4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084442;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=MZretKc/vZ1YauRyI5UVvcCrLp+YyQ24AoLGt5VEZO4=;
+	b=4ba9v2RpnfL+n8BgiIJSVjgKVX+4rGnEGRPNYd2zvJtxjD6CslSK6JkUxJSUS3TJm2o1
+	 C66eGICRs5CN7uueJLeE1wcGPFfOLNUhhlQXKST8SwLQhbdo3TLlokqGUt/5AROwYgfmh
+	 6X+rr0inRO3Bz4uUctRaMKS+nmvub9xIhMogbNrI3qkpt87pBQSPJwqXZ6UgaQThSziuD
+	 NqpZAPViA/mnq0KzbtCBIF8InxpQDzjeFlafHbHT69QRIxHs6O51mxKiS2SbP9x+NI21x
+	 PCkOoPPobbjWfSCV7AI/sDZOJdpVuk+aUrMwAkQ75ySYEoXm+JIEt85KJbEuZ1tkAeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hdt1dsfV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CE0606A31A;
-	Tue,  1 Dec 2026 00:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CE0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76729606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76729606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DrQMLCEa
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdhNx2vgrz8v6N;
-	Tue, 01 Dec 2026 01:20:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796084417;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Yifm6HgnIs0TmznaJQwqPC7FALnyfv8px3OxSLUMUM4=;
-	b=DrQMLCEaES3oDm23jiYJYGz5spQtpiFmtW9SsSwTCfY9W2GkwAY9+ogVAddqgJOmRwM2Z6
-	YFihvo/3XmBx98mJywO8VQzAx2KUzQEuD6ueyS1LHrxP4hECpImksUXPB6fjkHAaEJ9NYr
-	lo9JXLoP7eKfBVS6uJ84vaZyOlBXDpsMgyej00EHH1gFpU0YMvnx0e5X6wyTpw0TuknqQ9
-	DXkRAzbg2fDdesg15BLs27Yq6VEWaiUcaJ5uZr/NsbWjAZ9QCmbDNoO1uOERPVMIc/rS4y
-	jEah3tZYoP9LEVXp51vzXwEIKcdtZKuWT0L+Vm7Jlls7UtKyqa9odVTHqrfOLw==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-phy@lists.infradead.org
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Hai Pham <hai.pham.ud@renesas.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Tam Nguyen <tam.nguyen.xa@renesas.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v3 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
-Date: Tue,  1 Dec 2026 01:19:32 +0100
-Message-ID: <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
-References: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hdt1dsfV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796084441; x=1827620441;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=MZretKc/vZ1YauRyI5UVvcCrLp+YyQ24AoLGt5VEZO4=;
+  b=Hdt1dsfVWDIS8zHD3xWDHuU7XCHFft8E3HtgX7a9uo9CdtKwAnf9hcnn
+   rGmG+A7CGaZdmsM6ljKIMEesuLiO4+tSJI1lM6fIVbDdJpgg1/FJWoG35
+   VQYUJhsJpPRDR5kMHvAsIFUQPrcv63P/mwHAeBJv9ctrEs5g0EMkar1f4
+   wr09UU6zh2zc9vpZHbQPXBsGvPzPgaJwk9Ija7/BnzwFKH3lDAC7MjbtC
+   iI/Uq4ckf2G9wwvzmwkOPRcIhFzR8i16qxvxdX+8draxjznnY8/VA5YQL
+   6trb2KvhjT0H/NjUlPAPsZ3OETu0WsNCa9k+DjafcK7gESBNPRSPk8LGm
+   A==;
+X-CSE-ConnectionGUID: 4QZ8+j5iRlaReAB2Nh2gtQ==
+X-CSE-MsgGUID: 8TEXzgTZTl6fQv01YKQfiw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4902619"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4902619"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:19:46 -0800
+X-CSE-ConnectionGUID: r4+NraRJTnuRplgGzzeVjg==
+X-CSE-MsgGUID: 3KRPp4QETIq15WpRVcjPEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13209099"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:19:45 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 16:19:44 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 16:19:44 -0800
+Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.39) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 16:19:26 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GG+gPJMMUOaiWbDsAqC2UdRyizt/DCFEOr4Hh4l24zB4+y8iI2CnKull5patKgGcalZFiK7R4WiELDBJmlye6FroD9KAYJZBkuCWnN4KcbWD/MVVnJ6u45W9c8FO2ID2ZmF+DYdFR82Vk0xySmlHb7xvakqYUah050yWGV7W27RevV952sTwcW7uxuKYDZlw1cbDIu3OO/6prW+KeXxRmtIJGx1QPErDWlZLrXBU4cdYwZOoBxN9WkpYCvRlvrhwxORVUymBg0TZZqrLmR6mz287iFxpn6kBOKlybC2ukuH8FVYkPNCyN8t5K2E1C9WNqCC6oWBxAq2aTsl0VgGNiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MZretKc/vZ1YauRyI5UVvcCrLp+YyQ24AoLGt5VEZO4=;
+ b=UkAuIvt0Nat0/CYRXbbVjmuG4EEYaiGzpjQwns8gVh/wpno1j1QNvDN8vsdD9nMll7YzNRcsgBCWMUz0cgsiBSsM+8KBDWF4bw5NVbb2v/t8mBrmJVlYjChJ+n87pHqdv5B8HVYw4tlHPGG+MoqE6nH+9DeKhO14Pk7QBz/Y5dThBgjeLmC1MtHF9MqlS/p5pCbivEXTs53HxsIN8/ljBSItiO9zzabamrH0BMEICUjUWWymx6l2OiqQyF+OPQOB79m7nxxZHaeZ5rWFNu9q4TqDuAZ/KApnc3uahewgsLwQQt8AOYTbAFQNnhXeOz+unP1+H6FloYwiKXD6K7TgLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by DS4PPF7CFF9C87C.namprd11.prod.outlook.com (2603:10b6:f:fc02::35) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 00:18:51 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 00:18:51 +0000
+Date: Mon, 30 Nov 2026 16:18:48 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v3 20/33] drm/xe: Add a page defragmentation worker
+Message-ID: <aw4SaDJe0Cdp8E3a@gsse-cloud1.jf.intel.com>
+References: <20260711025619.2540575-1-matthew.brost@intel.com>
+ <20260711025619.2540575-21-matthew.brost@intel.com>
+ <au621A_K50hsPxnv@nvishwa1-desk>
+ <awXdUTLvmVL1p6DE@gsse-cloud1.jf.intel.com>
+ <aw4GXskaIqk4MkUU@nvishwa1-desk>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aw4GXskaIqk4MkUU@nvishwa1-desk>
+X-ClientProxiedBy: SJ2P220CA0014.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:5da::14) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,1115 +142,642 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 96ae36af203d4042ebe
-X-MBO-RS-META: ouwhxpwtjy4gyoko4ma8gmp53fjkdck8
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DS4PPF7CFF9C87C:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0c51e62f-d8cd-4e36-4df2-08df4f40ad5e
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|10067099003|56012099006|11063799006|5023799004|261102123227099003|261021121427099003|261009221227099003|261022105027099003|261009223027099003|261021123027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|6133799003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info: t6jIjCHo9Cmj2ZHiQLNWqB4ctj8abFd8DlBiMbbCk3Ht1Fpf9vf1Tyfi8SimtnnQl6kB4ebpHqqjlSdJ+ZFIGs1cN1p0lfRsyYgoIGTR0IPYIynmSaa6YJuSnxUICJK3Rb7UZgP7s9dunp3cn+wC2QNgVHRA9IrYa57RPdkwNYlV41Mv0c8u18O/5uj+efH6DKORZWtXLhNT9oZRHdy/gKlynXnxcaW3cKYwlKd5rYorY9fxP8iGrSdnUQ7ulZNpwW/FaurnDl5yiFsuPlCIUgaw+QfHtWxXJa2eb1kunki8yhb2+MVtl76D/V3uoohKJJGjC9TT7tVWr+OrHwsUYyuV1oEGX0/s1TjFrDh6C2lzAGA0spn4+2x3gIIPlOB0JTqSP4hwlMd/mOHlb17e/jz16kP8+aP1pjGLYyGpTkGmgkUGyLaox3W6zf2QNuKyoR1nbGXwC3HZGbpCIPxEEYngoHGWJNwKorgfscY1c2qUx5i9os6/rUEd3Yw1yP5+XZp5Dbitpw3BRfZaNCskGfEMrkxhoAn4UFiSqmQWTnEO9ol8pHZD1tuo+Hvc7vW6BVBPvDGdKuHRAU1X7oDxd8LrOgEZc0YNLaPDiHNejJ5WLE0LGcfENRjdMvVOxbzW4aABW+pCi+3mYC+0PqMRw02PR+v8gwlOu6UmqCsVqc8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(10067099003)(56012099006)(11063799006)(5023799004)(261102123227099003)(261021121427099003)(261009221227099003)(261022105027099003)(261009223027099003)(261021123027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NjlBck9hU2ZLTSswRVg1T3ZTOGNVUnFPRDhOZEZoVk11RzcxZVhaaEtBckJV?=
+ =?utf-8?B?YkRXb0t2bUdmdHlORFFzeGliRHlPVUpORXBUTGlCaWU5bzJnWmF4VjdXTUlt?=
+ =?utf-8?B?RWhsVEZWclZDUkhkdTJhSHdVK1FrOTdHQTJ4cmF3ZEh0R3RTNXFZNXlxNUlp?=
+ =?utf-8?B?UXFrN3VvWUZ0aVJwWExBa09YcGV4cGdSd2w1NzZ1VVRTbVlSVWszU25rNS9C?=
+ =?utf-8?B?dUsyYnBkNUdOL2hLaGtnR2NaNjVrTmMwREJ5RjF4Y3VKdXdMZmxTSW9GejNz?=
+ =?utf-8?B?djRBK2dGWEM3STBXcWFGTFVMTkUyd1B3bEF1a0lSc1ZUdjkycWp3SFVCNjNi?=
+ =?utf-8?B?dzMxdmwxZVFkejZLdnk3OVp0anZUUnVpOE40SHRSbDNHSDE1clhNS2lSdmFG?=
+ =?utf-8?B?TUpUMnpXMlROYXNBekxSNHBZOURmWklmaWpyRkVZYmdQbDN6enpickY1SzhV?=
+ =?utf-8?B?UjVlb2lyckhTM09DamxsTG9MR2w2aVE5OU9iWWZjcXBGQmI0R3ptRzJvVHk1?=
+ =?utf-8?B?NzBsUENxdHFlWE55NXNwaUVEcFkrZHdMWitMTEhGTW4yZjdLUVovN0FUMFFm?=
+ =?utf-8?B?RnlTVTZPOUpFZFVUdEFGN0pUYUhvMkJhVGVMNTFQRWEzYUoyVW9VbkVvTVhM?=
+ =?utf-8?B?bEN0dnNsZ2VnMnhzUUhyOHZkMEVRbiszOVdNc084TVZUT1E2TnN1TmU5Q2ts?=
+ =?utf-8?B?Vjd4ZnJ2bVRqRjJHNUw4NXhpdnNnWmVSUEhwc2V2Z09DUGJjS0orQ1U3T2ZS?=
+ =?utf-8?B?ZWhKNG9ETHFpSzY1VllnYXFBWHVaRWZEUWh4YS9QaDlITEVSaVUwNXZTeUlB?=
+ =?utf-8?B?SEZMR2w5S1JUeDVWeDFIOUdRYlh4bHFBcGdXaldpVXZCVlN3czJYazYzZUdJ?=
+ =?utf-8?B?SmpQK3JtQ2hOczZMamVvcmZtQzZQN1UraDBrdmtEZzRBNGVyajN0MkpROHlp?=
+ =?utf-8?B?RFFJVXQ0YVJjMUpETGc2NFVOVmI5dW1HVlExYXhJY3k1RmVJczRsRXZTcG1i?=
+ =?utf-8?B?aFV3eFEyb1dTbVJSS2xWeGFEbkxGNzFMN2x4NDQwSzBLelNCQnJGckg1b2FP?=
+ =?utf-8?B?aHNRTndXdHhBMEx4ZzIzdWhOTEQ3N1NxZGVMam5aNVM0Yll6R005R2lDblp5?=
+ =?utf-8?B?cGRpNS9QYkdhbXQzWmFSM1pRZWY2TUNrTHlXYTBLbFhlOUl4U0J2NVhEcEc5?=
+ =?utf-8?B?dGtxS2tNM09FaCthWlgxb3hUdXdMdXloSXpMSThjckVwelZ1cmhGMS9jS25O?=
+ =?utf-8?B?ZFVRN3UveTM2U21CelV0dkFoZUk0bHpST0gvblp5ZktmRlNGYTU3V0ltWDdS?=
+ =?utf-8?B?dlVldHZHaVNER3M1RzkvbGE1VlFUUE5HbldvbUZ5enJVaVpVTXdEL21xRzlm?=
+ =?utf-8?B?SHlJcUF0YlFrY0VvN1lxSWUrditTWW02bzhLa1dsSnNVZ1EwV2lpTy8xNWV2?=
+ =?utf-8?B?akhod3M2Ym41Y3NpeHlsRlVIb1djVWFZL1NSTHhPMnN1d3dMcVNVM0hjRjgv?=
+ =?utf-8?B?aXpORU9hd1dxNk44VEJCMndLbGxhYlBBcXlxOWdIcGtGYjh2NkQ2ZlhnT1Fa?=
+ =?utf-8?B?bXZLQm9NWHlpUW9ReHBtcHFtUXIxUkJqeHJSM1haeWlHM3c4NGd1MGdhVm5y?=
+ =?utf-8?B?ZUpsb3JtTE1nWW9lZXdiNllEWWFnaHR0VUhrOWpKUWh1UE1OVi8rSG1FNVlS?=
+ =?utf-8?B?RlJQSXlvdVV1R3Q2eEIyTk9CUWFXWFc3WHFjcjIrcTl1SWlRc01IbWFXVmx2?=
+ =?utf-8?B?aFZtNHB4SDlWUnZPQnpHNCtNSXFob21GMjdsa3ZWMzQ2SlhwcCsybzk1VXhl?=
+ =?utf-8?B?V0ZCVlArclpOd1BaY3hLKzh5R1pmVytDeEdGMnhseHBTOC9ldXN3VHZkdzZm?=
+ =?utf-8?B?TXlnZXBhWVdMeXFQNFJnZ0lkM3NVWUF4a2xIaWw0RDFHWlZOYWliaHlVODVD?=
+ =?utf-8?B?VFZkZW45d1R5eTJ1ZVJZeUFScFBVUDVzb0xtckkxZVFaMEFFWFpaOVdjL2ZB?=
+ =?utf-8?B?cDFIcGJrQTV6UUlCdUY1c1RIZnJ2aHJUcHROU040eCt2TGVaK1FXdHh2QzNI?=
+ =?utf-8?B?bWMxdkFobGNSaGx5Y0lhZEdXNlZBYnVOL3VxbDV1RnZuRGRaU3oxWGxsMWVq?=
+ =?utf-8?B?UVFYNWVnN0hpdGR3dlVCMFZoVzgwQVhhQk9INkZ2VjhYNXA0bVh6TlZZNHlT?=
+ =?utf-8?B?RWkwNWRSaXlQRC9aZE5Dem1hMzJqTVFsRmhRbzlOVzJIUVVxa3VoalZnVTNx?=
+ =?utf-8?B?Y1ZNM1pGYXZhRUV4V0p2cUpjMnlFVlZNVGhXeFVsa2cwNi9vT1hnWVFUSlIz?=
+ =?utf-8?B?MitCOThnZTdWZ2dhWVF3akpUaUVZNmp0WFl5TmZJWTV4QnFybFlBREdWbzdm?=
+ =?utf-8?Q?1NVyezGok1/sLOPE=3D?=
+X-Exchange-RoutingPolicyChecked: dzDZcLJBmKG8kIWjmn8vAweZ/tvgBsSIAchvayTCTwa6Is31bgIOJ2enyUL7reuvUHUHnXJRlElwIEsFqo80KeE64HlEFj/9wBbAK3pxnZRkno49HgFF/YcN/RMJUKskzZci6uAdZvdx+pEM5UtUKada/BbqSVL+I40Poi4e4NRWE/Y4KyudEd9F2BwYFcFehSwpphTKuPeyG8zvWiK0RFgrVhbNMZcCgWB2MVmVMJXLHgsfLfnmSckbI7c82PTG7b8wAhp5xX77znZWosQmAM+3/6H3PkGG4hlOGmw6QjLNx6H07vMFV9fEqbE1heEZcFxj/Z8taXFioJ5007yl8Q==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c51e62f-d8cd-4e36-4df2-08df4f40ad5e
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:18:51.7226
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zzyuhVoAkSZHQu5MFJHFpoc8LHuW2DrmNYnpZGzQaG13utKtVX7sEL7QRwt1UFlTPzciyf545L80UaA4ldYAmA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF7CFF9C87C
+X-OriginatorOrg: intel.com
 
-From: Thanh Quan <thanh.quan.xn@renesas.com>
+On Mon, Nov 30, 2026 at 03:27:26PM -0800, Niranjana Vishwanathapura wrote:
+> On Tue, Nov 24, 2026 at 10:54:09AM -0800, Matthew Brost wrote:
+> > On Fri, Nov 06, 2026 at 09:27:48PM -0800, Niranjana Vishwanathapura wrote:
+> > > On Fri, Jul 10, 2026 at 07:56:06PM -0700, Matthew Brost wrote:
+> > > > BOs whose backing TT pages were allocated below the device's beneficial
+> > > > order (tracked via the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag)
+> > > > are added to a per-device defrag list. Add a delayed worker that
+> > > > periodically walks this list and attempts to re-back each BO with
+> > > > beneficial-order pages, improving TLB efficiency for long-lived objects
+> > > > that were initially allocated under memory pressure.
+> > > >
+> > > > The worker is kicked when the list first transitions to non-empty and
+> > > > reschedules itself while work remains. On a failed pass it backs off
+> > > > exponentially (XE_BO_DEFRAG_INTERVAL_MS up to
+> > > > XE_BO_DEFRAG_INTERVAL_MAX_MS) and retries the whole list later; the
+> > > > interval is reset to the default on the next fresh enqueue. The worker
+> > > > stops scheduling once the list drains.
+> > > >
+> > > > A defrag move synchronously reallocates and re-copies a BO's backing
+> > > > store, which is not free. To avoid stalling concurrent active work when
+> > > > many BOs (or one very large BO) become eligible at once (e.g. after a
+> > > > burst of memory pressure, which would otherwise manifest as a large FPS
+> > > > drop while the worker churns through the whole list), cap the number of
+> > > > newly (re)allocated bytes processed per run to XE_BO_DEFRAG_SIZE_LIMIT
+> > > > and reschedule. Only the pages a move actually reallocates are charged -
+> > > > pages harvested (borrowed) from the old backing are free and do not count
+> > > > - so the budget tracks real defrag work and an object larger than the
+> > > > budget is upgraded in budget-sized slices across runs. This spreads the
+> > > > defrag effort over time, keeping it in the background and yielding to
+> > > > userspace progress.
+> > > >
+> > > > Defragmenting a BO forces a TTM move (ctx.defrag) that reallocates the
+> > > > backing at the beneficial order and relocates the contents on the GPU
+> > > > (see xe_bo_move()). The per-BO move is bounded by the run's remaining
+> > > > byte budget via ctx.defrag_bytes_remaining; the pool allocator reports
+> > > > how much it spent so the worker can charge it accurately. When
+> > > > beneficial-order pages cannot be obtained the new allocation is
+> > > > discharged during populate and the BO keeps its original backing, staying
+> > > > on the list for a later retry.
+> > > >
+> > > > Cc: Carlos Santa <carlos.santa@intel.com>
+> > > > Cc: Ryan Neph <ryanneph@google.com>
+> > > > Cc: Christian Koenig <christian.koenig@amd.com>
+> > > > Cc: Huang Rui <ray.huang@amd.com>
+> > > > Cc: Matthew Auld <matthew.auld@intel.com>
+> > > > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > > > Cc: Maxime Ripard <mripard@kernel.org>
+> > > > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > > > Cc: David Airlie <airlied@gmail.com>
+> > > > Cc: Simona Vetter <simona@ffwll.ch>
+> > > > Cc: dri-devel@lists.freedesktop.org
+> > > > Cc: linux-kernel@vger.kernel.org
+> > > > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > > > Assisted-by: GitHub_Copilot:claude-opus-4.8
+> > > > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > > >
+> > > > ---
+> > > >
+> > > > v3:
+> > > > - Compute the needs-more state under the BO lock via an out-param
+> > > >   instead of re-reading bo->ttm.ttm after unlock (Sashiko)
+> > > > ---
+> > > > drivers/gpu/drm/xe/xe_bo.c           | 296 ++++++++++++++++++++++++++-
+> > > > drivers/gpu/drm/xe/xe_bo.h           |   1 +
+> > > > drivers/gpu/drm/xe/xe_device.c       |   9 +
+> > > > drivers/gpu/drm/xe/xe_device_types.h |  11 +
+> > > > 4 files changed, 313 insertions(+), 4 deletions(-)
+> > > >
+> > > > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > > > index 7f6ee9b8d12e..907cfa57481f 100644
+> > > > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > > > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > > > @@ -31,6 +31,7 @@
+> > > > #include "xe_pat.h"
+> > > > #include "xe_pm.h"
+> > > > #include "xe_preempt_fence.h"
+> > > > +#include "xe_printk.h"
+> > > > #include "xe_pxp.h"
+> > > > #include "xe_res_cursor.h"
+> > > > #include "xe_shrinker.h"
+> > > > @@ -49,6 +50,35 @@
+> > > >  */
+> > > > #define XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD	2
+> > > >
+> > > > +/*
+> > > > + * Maximum number of bytes of newly (re)allocated backing the defrag worker will
+> > > > + * produce in a single run before yielding and rescheduling itself.
+> > > > + *
+> > > > + * A defrag move synchronously reallocates and re-copies a BO's backing store,
+> > > > + * which is not free. If a large number of BOs (or one very large BO) become
+> > > > + * eligible at once (e.g. after a burst of memory pressure), processing them all
+> > > > + * in one worker run would hold things up for a long, unbounded stretch and can
+> > > > + * visibly starve concurrent active work (e.g. a large FPS drop). Instead, cap
+> > > > + * the bytes actually upgraded per run and requeue, spreading the defrag effort
+> > > > + * out over time so it stays in the background and yields to userspace progress.
+> > > > + * Only pages a move truly reallocates are charged; pages harvested from the old
+> > > > + * backing are free, so an object larger than the budget is upgraded in
+> > > > + * budget-sized slices across runs.
+> > > > + */
+> > > > +#define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
+> > > > +
+> > > > +/* Default delay before (re)running the defrag worker, in milliseconds. */
+> > > > +#define XE_BO_DEFRAG_INTERVAL_MS		25
+> > > > +
+> > > > +/*
+> > > > + * Upper bound for the (exponentially backed off) defrag worker interval, in
+> > > > + * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+> > > > + */
+> > > > +#define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
+> > > > +
+> > > > +static void xe_bo_defrag_worker(struct work_struct *w);
+> > > > +static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
+> > > > +
+> > > > const char *const xe_mem_type_to_name[TTM_NUM_MEM_TYPES]  = {
+> > > > 	[XE_PL_SYSTEM] = "system",
+> > > > 	[XE_PL_TT] = "gtt",
+> > > > @@ -624,8 +654,10 @@ static int xe_ttm_tt_populate(struct ttm_device *ttm_dev, struct ttm_tt *tt,
+> > > > 	} else {
+> > > > 		struct xe_device *xe = ttm_to_xe_device(ttm_dev);
+> > > >
+> > > > -		if (atomic_read(&xe->mem.defrag.count) >=
+> > > > -		    XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD)
+> > > > +		if (ctx->defrag)
+> > > > +			ctx->beneficial_reclaim_backoff = false;
+> > > > +		else if (atomic_read(&xe->mem.defrag.count) >=
+> > > > +			 XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD)
+> > > > 			ctx->beneficial_reclaim_backoff = true;
+> > > >
+> > > > 		ttm_tt_clear_backed_up(tt);
+> > > > @@ -1047,18 +1079,54 @@ static int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operatio
+> > > > 	return 0;
+> > > > }
+> > > >
+> > > > +static void xe_bo_defrag_fini(void *arg)
+> > > > +{
+> > > > +	struct xe_device *xe = arg;
+> > > > +
+> > > > +	disable_delayed_work_sync(&xe->mem.defrag.worker);
+> > > > +}
+> > > > +
+> > > > /**
+> > > >  * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
+> > > >  * @xe: The xe device
+> > > >  *
+> > > > - * Initialize the list, lock and count used to track BOs whose backing TT
+> > > > - * pages were allocated at a sub-optimal order.
+> > > > + * Initialize the list, lock, count and delayed worker used to track and
+> > > > + * defragment BOs whose backing TT pages were allocated at a sub-optimal order.
+> > > > + *
+> > > > + * The devm action that cancels the worker on teardown is registered separately
+> > > > + * by xe_bo_defrag_init(), which must run after the migrate contexts the
+> > > > + * worker depends on have been initialized.
+> > > >  */
+> > > > void xe_bo_defrag_init_early(struct xe_device *xe)
+> > > > {
+> > > > 	spin_lock_init(&xe->mem.defrag.lock);
+> > > > 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+> > > > 	atomic_set(&xe->mem.defrag.count, 0);
+> > > > +	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > > > +	INIT_DELAYED_WORK(&xe->mem.defrag.worker, xe_bo_defrag_worker);
+> > > > +}
+> > > > +
+> > > > +/**
+> > > > + * xe_bo_defrag_init() - Register defrag worker teardown
+> > > > + * @xe: The xe device
+> > > > + *
+> > > > + * Register the devm action that disables and drains the defrag worker on
+> > > > + * device teardown. This must be called after xe_migrate_init() so that, with
+> > > > + * devm's reverse-order cleanup, the worker is stopped before the migrate
+> > > > + * contexts it relies on (via xe_bo_defrag_one() -> ttm_bo_validate() ->
+> > > > + * xe_bo_move() -> xe_migrate_copy_defrag()) are torn down.
+> > > > + *
+> > > > + * Return: 0 on success, negative error code on failure.
+> > > > + */
+> > > > +int xe_bo_defrag_init(struct xe_device *xe)
+> > > > +{
+> > > > +	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
+> > > > +}
+> > > > +
+> > > > +static void xe_bo_defrag_schedule(struct xe_device *xe)
+> > > > +{
+> > > > +	schedule_delayed_work(&xe->mem.defrag.worker,
+> > > > +			      msecs_to_jiffies(xe->mem.defrag.interval_ms));
+> > > > }
+> > > >
+> > > > static bool xe_bo_needs_defrag(struct xe_bo *bo)
+> > > > @@ -1079,16 +1147,24 @@ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+> > > > static void xe_bo_defrag_add(struct xe_bo *bo)
+> > > > {
+> > > > 	struct xe_device *xe = xe_bo_device(bo);
+> > > > +	bool kick = false;
+> > > >
+> > > > 	xe_bo_assert_held(bo);
+> > > > 	xe_assert(xe, xe_bo_needs_defrag(bo));
+> > > >
+> > > > 	scoped_guard(spinlock, &xe->mem.defrag.lock) {
+> > > > 		if (list_empty(&bo->defrag_link)) {
+> > > > +			/* Kick the worker when the list transitions to non-empty. */
+> > > > +			kick = list_empty(&xe->mem.defrag.list);
+> > > > +			if (kick)
+> > > > +				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > > > 			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
+> > > > 			atomic_inc(&xe->mem.defrag.count);
+> > > > 		}
+> > > > 	}
+> > > > +
+> > > > +	if (kick)
+> > > > +		xe_bo_defrag_schedule(xe);
+> > > > }
+> > > >
+> > > > static void __xe_bo_defrag_remove(struct xe_bo *bo)
+> > > > @@ -1131,6 +1207,218 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+> > > > 		xe_bo_defrag_remove(bo);
+> > > > }
+> > > >
+> > > > +/*
+> > > > + * Attempt to defragment a single BO by forcing a move that reallocates its
+> > > > + * backing at the device's beneficial order. @budget bounds how many bytes of
+> > > > + * new pages the move may (re)allocate; the remainder of the object is completed
+> > > > + * by harvesting the old backing, and the BO stays flagged for a later pass. On
+> > > > + * return *@consumed holds the bytes actually (re)allocated (0 on failure or
+> > > > + * when nothing needed reallocating). *@needs_more is set to true when the move
+> > > > + * succeeded but the BO still has sub-beneficial backing (partial upgrade) and
+> > > > + * should be revisited; it is computed under the BO lock so the caller does not
+> > > > + * need to re-inspect bo->ttm.ttm after the lock is dropped. Returns 0 if the BO
+> > > > + * no longer needs to be tracked (either defragmented or no longer eligible), or
+> > > > + * a negative error code if the attempt should be retried later.
+> > > > + */
+> > > > +static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> > > > +			    u64 budget, u64 *consumed, bool *needs_more)
+> > > > +{
+> > > > +	struct ttm_operation_ctx ctx = {
+> > > > +		.gfp_retry_mayfail = true,
+> > > > +		.defrag = true,
+> > > > +		.defrag_bytes_remaining = budget,
+> > > > +	};
+> > > > +	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+> > > > +	struct ttm_placement placement;
+> > > > +	struct ttm_place place;
+> > > > +	int ret = 0;
+> > > > +
+> > > > +	*consumed = 0;
+> > > > +	*needs_more = false;
+> > > > +
+> > > > +	xe_bo_lock(bo, false);
+> > > 
+> > > Assisted-by: LLM
+> > > 
+> > 
+> > Yes.
+> > 
+> > > Instead of waiting for the lock here, would it be worth trylocking it
+> > > and upon failure move to next bo?
+> > > 
+> > 
+> > I don't think, this is background worker so really no downside of
+> > blocking behind foreground work with the lock.
+> > 
+> > Also later in the series we pre-alloc pages outside of dma-resv and then
+> > just prune it in under dma-resv - a try lock would be quite weird as
+> > we'd have to throw away the memory we just tried hard to get.
+> > 
+> 
+> Ok, yah, pre-alloc of pages later in the series is a strong reason
+> not to use try_lock here.
+> 
+> > > > +
+> > > > +	/* Re-check eligibility under the BO lock. */
+> > > > +	if (!xe_bo_needs_defrag(bo)) {
+> > > > +		xe_bo_defrag_remove(bo);
+> > > > +		goto unlock;
+> > > > +	}
+> > > > +
+> > > > +	xe_place_from_ttm_type(ttm_bo->resource->mem_type, &place);
+> > > > +	place.flags |= TTM_PL_FLAG_TEMPORARY;
+> > > > +	placement.num_placement = 1;
+> > > > +	placement.placement = &place;
+> > > > +
+> > > > +	/*
+> > > > +	 * On success the move reallocates the backing at beneficial order and
+> > > > +	 * drops the BO from the defrag list. On failure the BO keeps its
+> > > > +	 * original backing and stays on the list for a later retry.
+> > > > +	 */
+> > > > +	ret = ttm_bo_validate(ttm_bo, &placement, &ctx);
+> > > > +
+> > > > +	/*
+> > > > +	 * The pool allocator decremented defrag_bytes_remaining as it
+> > > > +	 * (re)allocated pages, so the unused budget tells us how much was spent.
+> > > > +	 * Only meaningful when the move succeeded. A successful move may spend
+> > > > +	 * nothing - e.g. when the object was already fully upgraded and every
+> > > > +	 * chunk is harvested (borrowed) from the old backing for free - so a
+> > > > +	 * zero spend is legitimate and must be charged as zero, not the whole
+> > > > +	 * budget.
+> > > > +	 */
+> > > > +	if (!ret) {
+> > > > +		s64 spent = (s64)budget - ctx.defrag_bytes_remaining;
+> > > > +
+> > > > +		*consumed = spent > 0 ? spent : 0;
+> > > > +	}
+> > > > +
+> > > > +	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
+> > > > +	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
+> > > > +
+> > > > +	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
+> > > > +		*needs_more = true;
+> > > > +
+> > > > +unlock:
+> > > > +	xe_bo_unlock(bo);
+> > > > +	return ret;
+> > > > +}
+> > > > +
+> > > > +static void xe_bo_defrag_worker(struct work_struct *w)
+> > > > +{
+> > > > +	struct delayed_work *dwork = to_delayed_work(w);
+> > > > +	struct xe_device *xe =
+> > > > +		container_of(dwork, struct xe_device, mem.defrag.worker);
+> > > > +	u64 defrag_bytes = 0;
+> > > > +	bool requeue = false;
+> > > > +	int idx;
+> > > > +
+> > > > +	if (!drm_dev_enter(&xe->drm, &idx))
+> > > > +		return;
+> > > > +
+> > > > +	if (!xe_pm_runtime_get_if_in_use(xe)) {
+> > > > +		/*
+> > > > +		 * The device is (runtime) suspending/suspended. Reschedule so
+> > > > +		 * the pass retries once it is active again: the enqueue-time
+> > > > +		 * kick in xe_bo_defrag_add() only fires on an empty->non-empty
+> > > > +		 * transition, so it will not re-arm the worker while the list
+> > > > +		 * is still non-empty. Requeue here to avoid stranding tracked
+> > > > +		 * BOs. The get attempt does not resume the device, so this is
+> > > > +		 * just a lightweight CPU-side timer while suspended.
+> > > > +		 */
+> > > > +		if (atomic_read(&xe->mem.defrag.count))
+> > > > +			xe_bo_defrag_schedule(xe);
+> > > 
+> > > Instead of keep retrying with backoff during suspend, would be good to launch
+> > > this worker from the resume handler?
+> > > 
+> > 
+> > Yes. I actually made this change locally on my own before this
+> > suggestion.
+> > 
+> > > > +		drm_dev_exit(idx);
+> > > > +		return;
+> > > > +	}
+> > > > +
+> > > > +	/*
+> > > > +	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
+> > > > +	 * backing per run rather than draining the whole list in one go. Only
+> > > > +	 * the pages a move actually reallocates are charged - pages harvested
+> > > > +	 * (borrowed) from the old backing are free and do not count - so the
+> > > > +	 * budget tracks real defrag work. A single object larger than the
+> > > > +	 * budget is upgraded in slices across successive runs. Each defrag is
+> > > > +	 * synchronous and relatively expensive, so bounding the work per run
+> > > > +	 * keeps the worker from monopolising resources and lets concurrent
+> > > > +	 * active work make progress; any remaining work is handled by a
+> > > > +	 * follow-up run scheduled below.
+> > > > +	 */
+> > > > +	while (defrag_bytes < XE_BO_DEFRAG_SIZE_LIMIT) {
+> > > > +		struct xe_bo *first, *bo;
+> > > > +		u64 consumed = 0;
+> > > > +		bool needs_more = false;
+> > > > +		int ret;
+> > > > +
+> > > > +		scoped_guard(spinlock, &xe->mem.defrag.lock) {
+> > > > +			bool again;
+> > > > +
+> > > > +			/* Progress, reset interval */
+> > > > +			if (defrag_bytes)
+> > > > +				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > > > +
+> > > > +			do {
+> > > > +				first = list_first_entry_or_null(&xe->mem.defrag.list,
+> > > > +								 struct xe_bo,
+> > > > +								 defrag_link);
+> > > > +				bo = first ? xe_bo_get_unless_zero(first) : NULL;
+> > > > +				again = first && !bo;
+> > > > +				if (again) {
+> > > > +					list_del_init(&first->defrag_link);
+> > > > +					atomic_dec(&xe->mem.defrag.count);
+> > > > +				}
+> > > > +			} while (again);
+> > > > +		}
+> > > > +
+> > > > +		if (!bo)
+> > > > +			break;
+> > > > +
+> > > > +		/*
+> > > > +		 * Bound the per-BO move to the run's remaining byte budget. A
+> > > > +		 * large object is upgraded in budget-sized slices across runs;
+> > > > +		 * the slices already upgraded come back as free already-
+> > > > +		 * beneficial harvests, so each run only spends budget on new
+> > > > +		 * forward progress.
+> > > > +		 */
+> > > > +		ret = xe_bo_defrag_one(xe, bo, XE_BO_DEFRAG_SIZE_LIMIT - defrag_bytes,
+> > > > +				       &consumed, &needs_more);
+> > > > +		defrag_bytes += consumed;
+> > > > +
+> > > > +		if (ret || needs_more) {
+> > > > +			scoped_guard(spinlock, &xe->mem.defrag.lock) {
+> > > > +				if (ret)
+> > > > +					/*
+> > > > +					 * Abort the pass and retry the whole
+> > > > +					 * list later, backing off exponentially
+> > > > +					 * on every failure.
+> > > > +					 */
+> > > > +					xe->mem.defrag.interval_ms =
+> > > > +						min(xe->mem.defrag.interval_ms * 2,
+> > > > +						    (unsigned int)XE_BO_DEFRAG_INTERVAL_MAX_MS);
+> > > > +				else
+> > > > +					/* Progress, reset interval */
+> > > > +					xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > > > +			}
+> > > > +
+> > > 
+> > > If xe_bo_defrag_one() returns error, code does backoff and retry but with the same BO
+> > > at the head of the list which can fail again (more so if that BO is a large BO).
+> > > Not sure if that is fine or we should move the failing bo in the list.
+> > > 
+> > 
+> > Yes, we retry the same BO which I think is fine. See below my next
+> > answer relates.
+> > 
+> > > Also, if the BO is large and returns needs_more, code backsoff and retries until that
+> > > large BO is gets beneficial order. Would it be better instead to move on to other BOs
+> > > without the backoff?
+> > 
+> > Again I don't think so. The defrag worker grabs X amount of 2M pages per
+> > pass (default 32M). I don't think it matter which BO is grabs the pages
+> > for, the goal is just to drain the entire list eventually. I don't see
+> > value in rotating the BO which we grabbing pages for - either we will
+> > get pages or not; The BO actually has nothing to do with the memory
+> > acquire step.
+> > 
+> 
+> For the needs_more case I agree — it comes down to list ordering policy
+> (FIFO vs. size-aware), and since the aggregate work to drain the list is
+> the same either way, that's fine to leave as-is and tune later if needed.
+> For the ret-failure case though, I think it's a bit different: today a
+> single BO's failure backs off the whole worker for up to 15s, stalling
+> every other listed BO regardless of whether they'd have hit the same
+> failure. Was that intentional, or worth reconsidering — e.g. only backing
+> off further attempts on that specific BO rather than the whole run?"
+> 
 
-Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
+All BOs resolve to an order-9 page allocation from core MM
+(alloc_pages_node is a core MM call), so the specific BO being allocated
+is immaterial. The process is also iterative: it continues calling
+alloc_pages_node as long as budget remains, then prunes whatever it has
+gathered into a BO. If additional budget remains, it moves on to the
+next BO.
 
-This is a multiplexing PHY block with inputs from five IPs, and outputs
-to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
-and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
-The inputs can be multiplexed to the four IO blocks as needed.
+So yes, this is an intentional iterative design where core MM, rather
+than any specific BO, acts as the gate. Consequently, processing BOs in
+FIFO order is the correct algorithm.
 
-The datasheet describes initialization procedure without many information
-about registers' name/bits. So, this driver does contain a bit of magic
-to initialize the hardware.
+Matt
 
-Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
-Co-developed-by: Phong Hoang <phong.hoang.wz@renesas.com>
-Signed-off-by: Phong Hoang <phong.hoang.wz@renesas.com>
-Co-developed-by: Hai Pham <hai.pham.ud@renesas.com>
-Signed-off-by: Hai Pham <hai.pham.ud@renesas.com>
-Co-developed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Hai Pham <hai.pham.ud@renesas.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Phong Hoang <phong.hoang.wz@renesas.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>
-Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
-Cc: Vinod Koul <vkoul@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-Cc: linux-renesas-soc@vger.kernel.org
----
-V2: - Drop bogus Check if initialized comment
-    - Realign Note: code comment
-    - Drop bulk clock num_clks count check
-    - Drop dev_info() log print on probe
-    - Clean up PCIe initialization
-    - Add table of valid configurations and PCIe link widths
-    - Drop no longer necessary renesas,num-lanes
-    - Clean up SRAM and firmware loading handling
-    - Configure TCA, thus far in static mode
-    - Rework clock and reset ordering and handling during suspend resume
-    - Always load firmware even for PCIe
-V3: - Fill missing registers into regmap
-    - Validate phy->id and PCIe lane count in .init and .power_on callbacks
-    - Select REGMAP_MMIO
-    - Fix mp_phy_update_firmware_sram() invocation for PCIex8
-    - Fix FIELD_PREP() TCA_TCPC_MUX_CONTRL argument
-    - Drop tampering with initialized from suspend callback
-    - Add PD and reset error handling to resume and early_resume callbacks
-    - Handle positive pm_runtime_get_sync() return value
-    - Limit per-channel firmware to 64 kiB
-    - Reinstate .remove callback
-    - Wrap .pm ops pointer in pm_ptr()
-    - Register PHY provider last in probe callback
-    - Wait for all requests to be ACKed in mp_phy_read_poll_pcie4()
-    - Use PHY_TYPE_* across the driver, drop protocol_id
-    - Use switch-case
-    - Rename various variables
-    - Declare variables inside loops
-    - Use get_unaligned_le16()
-    - Pack mp_phy_read_poll_pcie4() and mp_phy_power_on_pcie4() loops
-    - Use RUNTIME_PM_OPS and LATE_SYSTEM_SLEEP_PM_OPS
----
- drivers/phy/renesas/Kconfig               |   8 +
- drivers/phy/renesas/Makefile              |   1 +
- drivers/phy/renesas/phy-rcar-gen5-mpphy.c | 987 ++++++++++++++++++++++
- 3 files changed, 996 insertions(+)
- create mode 100644 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-
-diff --git a/drivers/phy/renesas/Kconfig b/drivers/phy/renesas/Kconfig
-index 90a9ca2db7fc7..aa5b7686bcd49 100644
---- a/drivers/phy/renesas/Kconfig
-+++ b/drivers/phy/renesas/Kconfig
-@@ -43,6 +43,14 @@ config PHY_RCAR_GEN3_USB3
- 	help
- 	  Support for USB 3.0 PHY found on Renesas R-Car generation 3 SoCs.
- 
-+config PHY_RCAR_GEN5_MPPHY
-+	tristate "Renesas R-Car generation 5 Multi-Protocol PHY driver"
-+	depends on ARCH_RENESAS || COMPILE_TEST
-+	select GENERIC_PHY
-+	select REGMAP_MMIO
-+	help
-+	  Support for Multi-Protocol PHY found on Renesas R-Car generation 5 SoCs.
-+
- config PHY_RZ_G3E_USB3
- 	tristate "Renesas RZ/G3E USB 3.0 PHY driver"
- 	depends on ARCH_RENESAS || COMPILE_TEST
-diff --git a/drivers/phy/renesas/Makefile b/drivers/phy/renesas/Makefile
-index 0e98083f2f0c8..23d413cfa8ce0 100644
---- a/drivers/phy/renesas/Makefile
-+++ b/drivers/phy/renesas/Makefile
-@@ -4,4 +4,5 @@ obj-$(CONFIG_PHY_RCAR_GEN2)		+= phy-rcar-gen2.o
- obj-$(CONFIG_PHY_RCAR_GEN3_PCIE)	+= phy-rcar-gen3-pcie.o
- obj-$(CONFIG_PHY_RCAR_GEN3_USB2)	+= phy-rcar-gen3-usb2.o
- obj-$(CONFIG_PHY_RCAR_GEN3_USB3)	+= phy-rcar-gen3-usb3.o
-+obj-$(CONFIG_PHY_RCAR_GEN5_MPPHY)	+= phy-rcar-gen5-mpphy.o
- obj-$(CONFIG_PHY_RZ_G3E_USB3)		+= phy-rzg3e-usb3.o
-diff --git a/drivers/phy/renesas/phy-rcar-gen5-mpphy.c b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-new file mode 100644
-index 0000000000000..c096949477ca7
---- /dev/null
-+++ b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-@@ -0,0 +1,987 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Renesas Multi-Protocol PHY device driver
-+ *
-+ * Copyright (C) 2025-2026 Renesas Electronics Corporation
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/firmware.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
-+#include <linux/regmap.h>
-+#include <linux/reset.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+
-+#include <dt-bindings/phy/phy.h>
-+
-+#define MPPHY_NUM_CHANNELS		4
-+#define MPPHY_NUM_PCIE			2
-+
-+/* Common registers */
-+#define MPPHY_CMNCNT1			0x80000
-+#define MPPHY_CMNCNT2			0x80004
-+
-+/* Channel register base and offsets */
-+#define MPPHY_CHAN_BASE(ch)		(0x81000 + (ch) * 0x1000)
-+#define MPPHY_PXCNTXT1(ch)		(MPPHY_CHAN_BASE(ch) + 0x4)
-+#define MPPHY_PXCNTXT2(ch)		(MPPHY_CHAN_BASE(ch) + 0x8)
-+#define MPPHY_PXTEST(ch)		(MPPHY_CHAN_BASE(ch) + 0xc)
-+#define MPPHY_PXREFCLK(ch)		(MPPHY_CHAN_BASE(ch) + 0x14)
-+#define MPPHY_PXRXREQ1(ch)		(MPPHY_CHAN_BASE(ch) + 0x24)
-+#define MPPHY_PXRXCNT(ch)		(MPPHY_CHAN_BASE(ch) + 0x38)
-+#define MPPHY_PXSRAMCNT(ch)		(MPPHY_CHAN_BASE(ch) + 0x40)
-+#define MPPHY_PXTXREQ(ch)		(MPPHY_CHAN_BASE(ch) + 0x44)
-+#define MPPHY_PCS0CFGOVRD4(ch)		(MPPHY_CHAN_BASE(ch) + 0x10c)
-+
-+#define MPPHY_PCS0REG1			0x85000
-+#define MPPHY_PCS0REG5			0x85010
-+
-+/* TCA (Type-C Adapter) Register Offsets within MP-PHY base */
-+#define TCA_OFFSET(ch)			(0x90000 + (((ch) & 1) ? 0x10000 : 0))
-+#define TCA_INTR_EN			0x04
-+#define TCA_INTR_STS			0x08
-+#define TCA_TCPC			0x14
-+#define TCA_TCPC_VALID			BIT(4)
-+#define TCA_TCPC_ORIENTATION_FLIPPED	BIT(3)
-+#define TCA_TCPC_MUX_CONTRL		GENMASK(2, 0)
-+#define TCA_TCPC_MUX_CONTRL_NO_CONN	0
-+#define TCA_TCPC_MUX_CONTRL_USB_CONN	1
-+#define TCA_PSTATE_1			0x54
-+
-+/* PCS0REG1 register bits */
-+#define MPPHY_PCS0REG1_VAL		BIT(16)
-+
-+/* PCS0REG5 register mask and values for each channel */
-+#define MPPHY_PCS0REG5_CH(ch)		GENMASK(25 + (2 * (ch)), 24 + (2 * (ch)))
-+
-+/* PXTEST register bit */
-+#define MPPHY_PXTEST_BIT		BIT(0)
-+
-+/* PXRXCNT register reset value */
-+#define MPPHY_PXRXCNT_RESET_VAL		0x202
-+
-+/* PXSRAMCNT register bits */
-+#define SRAM_EXT_LD_DONE		BIT(4)
-+#define SRAM_INIT_DONE			BIT(5)
-+
-+/* PXREFCLK register value */
-+#define MPPHY_PXREFCLK_VAL_ETH		0x55
-+
-+/* Firmware update */
-+#define MPPHY_FW_BASE			0x10000
-+#define MPPHY_FW_CH_OFFSET		0x20000
-+#define MPPHY_FW_CH_SIZE		0x10000
-+#define MPPHY_FW_NAME			"rcar_gen5_mp_phy.bin"
-+
-+struct mp_phy_chan_priv {
-+	struct phy *phy;
-+	u8 phy_type;
-+	bool initialized;
-+};
-+
-+struct mp_phy_priv {
-+	void __iomem *base;
-+	struct device *dev;
-+	struct dev_pm_domain_list *pd_list;
-+	struct reset_control *reset_core;
-+	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
-+	struct clk *clk_core;
-+	struct clk_bulk_data *clk_phy;
-+	int num_clks;
-+	const struct firmware *fw;
-+	struct regmap *map;
-+	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
-+	u32 num_lanes[MPPHY_NUM_PCIE];
-+	u32 pcs0reg5_mask;
-+	u32 cmncnt[2];
-+	u8 sramcnt[MPPHY_NUM_CHANNELS];
-+};
-+
-+#define MPPHY_PX_RD_RANGE(n)						\
-+	regmap_reg_range(MPPHY_PXCNTXT1(n), MPPHY_PXTEST(n)),		\
-+	regmap_reg_range(MPPHY_PXREFCLK(n), MPPHY_PXREFCLK(n)),		\
-+	regmap_reg_range(MPPHY_PXRXREQ1(n), MPPHY_PXRXREQ1(n)),		\
-+	regmap_reg_range(MPPHY_PXRXCNT(n), MPPHY_PXRXCNT(n)),		\
-+	regmap_reg_range(MPPHY_PXSRAMCNT(n), MPPHY_PXTXREQ(n)),		\
-+	regmap_reg_range(MPPHY_PCS0CFGOVRD4(n), MPPHY_PCS0CFGOVRD4(n))
-+
-+static const struct regmap_range mp_phy_readable_range[] = {
-+	regmap_reg_range(MPPHY_CMNCNT1, MPPHY_CMNCNT2),
-+	MPPHY_PX_RD_RANGE(0), MPPHY_PX_RD_RANGE(1),
-+	MPPHY_PX_RD_RANGE(2), MPPHY_PX_RD_RANGE(3),
-+	regmap_reg_range(MPPHY_PCS0REG1, MPPHY_PCS0REG1),
-+	regmap_reg_range(MPPHY_PCS0REG5, MPPHY_PCS0REG5),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_INTR_EN, TCA_OFFSET(0) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_TCPC, TCA_OFFSET(0) + TCA_TCPC),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_PSTATE_1, TCA_OFFSET(0) + TCA_PSTATE_1),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_INTR_EN, TCA_OFFSET(1) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_TCPC, TCA_OFFSET(1) + TCA_TCPC),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_PSTATE_1, TCA_OFFSET(1) + TCA_PSTATE_1),
-+};
-+
-+static const struct regmap_access_table mp_phy_readable_table = {
-+	.yes_ranges = mp_phy_readable_range,
-+	.n_yes_ranges = ARRAY_SIZE(mp_phy_readable_range),
-+};
-+
-+#define MPPHY_PX_WR_RANGE(n)						\
-+	regmap_reg_range(MPPHY_PXCNTXT1(n), MPPHY_PXTEST(n)),		\
-+	regmap_reg_range(MPPHY_PXREFCLK(n), MPPHY_PXREFCLK(n)),		\
-+	regmap_reg_range(MPPHY_PXRXCNT(n), MPPHY_PXRXCNT(n)),		\
-+	regmap_reg_range(MPPHY_PXSRAMCNT(n), MPPHY_PXTXREQ(n)),		\
-+	regmap_reg_range(MPPHY_PCS0CFGOVRD4(n), MPPHY_PCS0CFGOVRD4(n))
-+
-+static const struct regmap_range mp_phy_writeable_range[] = {
-+	regmap_reg_range(MPPHY_FW_BASE, MPPHY_FW_BASE + 3 * MPPHY_FW_CH_OFFSET + MPPHY_FW_CH_SIZE),
-+	regmap_reg_range(MPPHY_CMNCNT1, MPPHY_CMNCNT2),
-+	MPPHY_PX_WR_RANGE(0), MPPHY_PX_WR_RANGE(1),
-+	MPPHY_PX_WR_RANGE(2), MPPHY_PX_WR_RANGE(3),
-+	regmap_reg_range(MPPHY_PCS0REG1, MPPHY_PCS0REG1),
-+	regmap_reg_range(MPPHY_PCS0REG5, MPPHY_PCS0REG5),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_INTR_EN, TCA_OFFSET(0) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_TCPC, TCA_OFFSET(0) + TCA_TCPC),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_PSTATE_1, TCA_OFFSET(0) + TCA_PSTATE_1),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_INTR_EN, TCA_OFFSET(1) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_TCPC, TCA_OFFSET(1) + TCA_TCPC),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_PSTATE_1, TCA_OFFSET(1) + TCA_PSTATE_1),
-+};
-+
-+static const struct regmap_access_table mp_phy_writeable_table = {
-+	.yes_ranges = mp_phy_writeable_range,
-+	.n_yes_ranges = ARRAY_SIZE(mp_phy_writeable_range),
-+};
-+
-+#define MPPHY_PX_VL_RANGE(n)						\
-+	regmap_reg_range(MPPHY_PXRXREQ1(n), MPPHY_PXRXREQ1(n)),		\
-+	regmap_reg_range(MPPHY_PXSRAMCNT(n), MPPHY_PXTXREQ(n))
-+
-+static const struct regmap_range mp_phy_volatile_range[] = {
-+	MPPHY_PX_VL_RANGE(0), MPPHY_PX_VL_RANGE(1),
-+	MPPHY_PX_VL_RANGE(2), MPPHY_PX_VL_RANGE(3),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_INTR_STS, TCA_OFFSET(0) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(0) + TCA_PSTATE_1, TCA_OFFSET(0) + TCA_PSTATE_1),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_INTR_STS, TCA_OFFSET(1) + TCA_INTR_STS),
-+	regmap_reg_range(TCA_OFFSET(1) + TCA_PSTATE_1, TCA_OFFSET(1) + TCA_PSTATE_1),
-+};
-+
-+static const struct regmap_access_table mp_phy_volatile_table = {
-+	.yes_ranges = mp_phy_volatile_range,
-+	.n_yes_ranges = ARRAY_SIZE(mp_phy_volatile_range),
-+};
-+
-+static const struct regmap_config mp_phy_regmap_config = {
-+	.fast_io	= true,
-+	.reg_bits	= 32,
-+	.val_bits	= 32,
-+	.reg_stride	= 4,
-+	.max_register	= TCA_OFFSET(1) + TCA_PSTATE_1,
-+	.name		= "mpphy",
-+	.rd_table	= &mp_phy_readable_table,
-+	.wr_table	= &mp_phy_writeable_table,
-+	.volatile_table	= &mp_phy_volatile_table,
-+	.cache_type	= REGCACHE_NONE,
-+};
-+
-+static const struct {
-+	u8 phy_type[2 * MPPHY_NUM_CHANNELS];
-+	u8 num_lanes[MPPHY_NUM_PCIE];
-+} mp_phy_valid_configs[] = {
-+	/* PHY0,1,2,3: PCIe.0 x8 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0 }, { 8, 0 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2,3: PCIe.1 x4 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 1, PHY_TYPE_PCIE, 1 }, { 4, 4 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: PCIe.1 x2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 1, PHY_TYPE_USB3, 1 }, { 4, 2 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: PCIe.1 x2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 1, PHY_TYPE_XPCS, 3 }, { 4, 2 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: USB.0 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_USB3, 0, PHY_TYPE_USB3, 1 }, { 4, 0 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: USB.0 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_USB3, 0, PHY_TYPE_XPCS, 3 }, { 4, 0 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: ETH.2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 2, PHY_TYPE_USB3, 1 }, { 4, 0 } },
-+	/* PHY0,1: PCIe.0 x4 , PHY2: ETH.2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 2, PHY_TYPE_XPCS, 3 }, { 4, 0 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2,3: PCIe.1 x4 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_PCIE, 1 }, { 2, 4 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 PCIe.1 x2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_USB3, 1 }, { 2, 2 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 PCIe.1 x2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_XPCS, 3 }, { 2, 2 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 USB.0 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_USB3, 0, PHY_TYPE_USB3, 1 }, { 2, 0 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 USB.0 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_USB3, 0, PHY_TYPE_XPCS, 3 }, { 2, 0 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 ETH.2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_XPCS, 2, PHY_TYPE_USB3, 1 }, { 2, 0 } },
-+	/* PHY0: PCIe.0 x2 , PHY1: ETH.1 , PHY2 ETH.2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_PCIE, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_XPCS, 2, PHY_TYPE_XPCS, 3 }, { 2, 0 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2,3: PCIe.1 x4 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_PCIE, 1 }, { 0, 4 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 PCIe.1 x2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_USB3, 1 }, { 0, 2 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 PCIe.1 x2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_PCIE, 1, PHY_TYPE_XPCS, 3 }, { 0, 2 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 USB.0 , PHY3: USB.1 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_USB3, 0, PHY_TYPE_USB3, 1 }, { 0, 0 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 USB.0 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_USB3, 0, PHY_TYPE_XPCS, 3 }, { 0, 0 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 ETH.2 , PHY3: USB.1 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_XPCS, 2, PHY_TYPE_USB3, 1 }, { 0, 0 } },
-+	/* PHY0: ETH.0 , PHY1: ETH.1 , PHY2 ETH.2 , PHY3: ETH.3 */
-+	{ { PHY_TYPE_XPCS, 0, PHY_TYPE_XPCS, 1, PHY_TYPE_XPCS, 2, PHY_TYPE_XPCS, 3 }, { 0, 0 } },
-+};
-+
-+static int mp_phy_reg_wait(struct mp_phy_priv *priv, u32 offs, u32 mask, u32 expected)
-+{
-+	u32 val;
-+	int ret;
-+
-+	ret = regmap_read_poll_timeout(priv->map, offs, val,
-+				       (val & mask) == expected,
-+				       0, 1000000);
-+	if (ret) {
-+		dev_err(priv->dev,
-+			"Timeout waiting for offset: 0x%x, mask: 0x%x, expected: 0x%x\n",
-+			offs, mask, expected);
-+	}
-+
-+	return ret;
-+}
-+
-+static void mp_phy_update_firmware(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+
-+	for (int i = 0; i < priv->fw->size; i += 2) {
-+		writew(get_unaligned_le16(priv->fw->data + i),
-+		       priv->base + MPPHY_FW_BASE + (MPPHY_FW_CH_OFFSET * phy->id) + i);
-+	}
-+}
-+
-+static int mp_phy_update_firmware_sram(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	int ret;
-+
-+	ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(phy->id), SRAM_INIT_DONE, SRAM_INIT_DONE);
-+	if (ret)
-+		return ret;
-+
-+	mp_phy_update_firmware(phy);
-+	regmap_set_bits(priv->map, MPPHY_PXSRAMCNT(phy->id), SRAM_EXT_LD_DONE);
-+
-+	return 0;
-+}
-+
-+static int mp_phy_init_ethernet(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+
-+	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, MPPHY_PCS0REG5_CH(phy->id));
-+
-+	mp_phy_update_firmware(phy);
-+
-+	regmap_write(priv->map, MPPHY_PXRXCNT(phy->id), MPPHY_PXRXCNT_RESET_VAL);
-+	regmap_set_bits(priv->map, MPPHY_PXREFCLK(phy->id), MPPHY_PXREFCLK_VAL_ETH);
-+	regmap_clear_bits(priv->map, MPPHY_PXRXCNT(phy->id), BIT(9) | BIT(1));
-+	regmap_set_bits(priv->map, MPPHY_PXTXREQ(phy->id), BIT(19) | BIT(3));
-+
-+	return 0;
-+}
-+
-+static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv,
-+				     unsigned int ch_first, unsigned int ch_last,
-+				     const u32 cntxt2, const u32 txreq)
-+{
-+	int ch;
-+
-+	for (ch = ch_first; ch <= ch_last; ch++) {
-+		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
-+		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
-+		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
-+	}
-+}
-+
-+static void mp_phy_init_pcie4_ch_clk(struct mp_phy_priv *priv,
-+				     unsigned int ch_first, unsigned int ch_last)
-+{
-+	for (int ch = ch_first; ch <= ch_last; ch++) {
-+		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x30);
-+		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x4);
-+		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x1);
-+	}
-+}
-+
-+static void mp_phy_init_pcie4_ch_rst(struct mp_phy_priv *priv,
-+				     unsigned int ch_first, unsigned int ch_last)
-+{
-+	for (int ch = ch_first; ch <= ch_last; ch++)
-+		regmap_set_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
-+
-+	for (int ch = ch_first; ch <= ch_last; ch++)
-+		regmap_clear_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
-+}
-+
-+static int mp_phy_init_pcie4(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+
-+	if (phy->id != 0 && phy->id != 1) {
-+		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	switch (priv->num_lanes[phy->id]) {
-+	case 2:
-+		if (phy->id == 0) {
-+			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
-+			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
-+			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
-+		} else {
-+			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
-+			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
-+			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
-+		}
-+		break;
-+	case 4:
-+		if (phy->id == 0) {
-+			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
-+			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
-+			/* No reset pulse here. */
-+		} else {
-+			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
-+			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
-+			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
-+		}
-+		break;
-+	case 8:
-+		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
-+		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
-+		/* No clk settings here. */
-+		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
-+		break;
-+	default:
-+		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mp_phy_init_usb(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	int ret;
-+
-+	if (phy->id != 2 && phy->id != 3) {
-+		dev_err(priv->dev, "Invalid PHY ID for USB 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, MPPHY_PCS0REG5_CH(phy->id));
-+
-+	ret = mp_phy_update_firmware_sram(phy);
-+	if (ret)
-+		return ret;
-+
-+	ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(phy->id), 0x2, 0);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int mp_phy_init(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-+	int ret;
-+
-+	if (chan->initialized)
-+		return 0;
-+
-+	/*
-+	 * Note: Current source code support for Ethernet, PCIe initialization
-+	 * is based on the bare metal code shared by the board team.
-+	 */
-+	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
-+	if (ret < 0) {
-+		dev_err(priv->dev,
-+			"Failed to power on domain for channel %d: %d\n",
-+			phy->id, ret);
-+		return ret;
-+	}
-+
-+	switch (chan->phy_type) {
-+	case PHY_TYPE_PCIE:
-+		ret = mp_phy_init_pcie4(phy);
-+		break;
-+	case PHY_TYPE_XPCS:
-+		ret = mp_phy_init_ethernet(phy);
-+		break;
-+	case PHY_TYPE_USB3:
-+		ret = mp_phy_init_usb(phy);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	if (ret)
-+		goto err_init;
-+
-+	chan->initialized = true;
-+	dev_dbg(priv->dev,
-+		"Channel %d successfully initialized for protocol %d\n",
-+		phy->id, chan->phy_type);
-+
-+	return 0;
-+
-+err_init:
-+	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
-+	return ret;
-+}
-+
-+static int mp_phy_exit(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-+
-+	if (!chan->initialized)
-+		return 0;
-+
-+	chan->initialized = false;
-+
-+	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
-+
-+	return 0;
-+}
-+
-+static int mp_phy_read_poll_pcie4(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	u32 rx_ack = 0, tx_ack = 0;
-+	int id;
-+
-+	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-+		id = (2 * phy->id) + i;
-+		tx_ack |= readl(priv->base + MPPHY_PXTXREQ(id));
-+		rx_ack |= readl(priv->base + MPPHY_PXRXREQ1(id));
-+	}
-+
-+	return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
-+}
-+
-+static int mp_phy_power_on_pcie4(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	int id, ret;
-+	u32 status;
-+
-+	if (phy->id != 0 && phy->id != 1) {
-+		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	if (priv->num_lanes[phy->id] != 2 && priv->num_lanes[phy->id] != 4 &&
-+	    priv->num_lanes[phy->id] != 8) {
-+		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-+		id = (2 * phy->id) + i;
-+		ret = mp_phy_update_firmware_sram(priv->chan[id].phy);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-+		id = (2 * phy->id) + i;
-+		ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(id),
-+				      SRAM_INIT_DONE, SRAM_INIT_DONE);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-+		id = (2 * phy->id) + i;
-+		ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(id), 0x2, 0);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = read_poll_timeout(mp_phy_read_poll_pcie4, status, status,
-+				20, 2000000, false, phy);
-+	if (ret)
-+		dev_err(priv->dev, "TX/RX ack timeout\n");
-+
-+	return ret;
-+}
-+
-+static int mp_phy_power_on_usb(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	int ret;
-+
-+	if (phy->id != 2 && phy->id != 3) {
-+		dev_err(priv->dev, "Invalid PHY ID for USB 0 or 1\n");
-+		return -EINVAL;
-+	}
-+
-+	ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_PSTATE_1, 0x3, 0x3);
-+	if (ret)
-+		return ret;
-+
-+	regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_EN, 0x3);
-+	regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_TCPC, TCA_TCPC_VALID);
-+	ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1, 0x1);
-+	if (ret)
-+		return ret;
-+
-+	regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1503);
-+	regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_TCPC,
-+			TCA_TCPC_VALID |
-+			FIELD_PREP(TCA_TCPC_MUX_CONTRL,
-+				   TCA_TCPC_MUX_CONTRL_USB_CONN));
-+	ret = mp_phy_reg_wait(priv, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1, 0x1);
-+	if (ret)
-+		return ret;
-+
-+	regmap_set_bits(priv->map, TCA_OFFSET(phy->id) + TCA_INTR_STS, 0x1503);
-+
-+	return ret;
-+}
-+
-+static int mp_phy_power_on(struct phy *phy)
-+{
-+	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-+	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-+
-+	if (!chan->initialized) {
-+		dev_err(priv->dev, "Channel %d not initialized\n", phy->id);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * The datasheet describes initialization procedure without full
-+	 * information about the registers. Therefore, the source code is
-+	 * based on the bare metal code shared by the board team.
-+	 */
-+	switch (chan->phy_type) {
-+	case PHY_TYPE_PCIE:
-+		return mp_phy_power_on_pcie4(phy);
-+	case PHY_TYPE_XPCS:
-+		regmap_set_bits(priv->map, MPPHY_PXSRAMCNT(phy->id), SRAM_EXT_LD_DONE);
-+		return mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(phy->id), 0x2, 0);
-+	case PHY_TYPE_USB3:
-+		return mp_phy_power_on_usb(phy);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct phy_ops mp_phy_ops = {
-+	.init		= mp_phy_init,
-+	.exit		= mp_phy_exit,
-+	.power_on	= mp_phy_power_on,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static int mp_phy_suspend(struct device *dev)
-+{
-+	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-+	if (ret) {
-+		dev_err(dev, "Failed to assert PHY resets\n");
-+		return ret;
-+	}
-+
-+	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-+
-+	return 0;
-+}
-+
-+static int mp_phy_suspend_late(struct device *dev)
-+{
-+	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_suspend(dev);
-+	if (ret) {
-+		dev_err(dev, "Failed to force suspend\n");
-+		return ret;
-+	}
-+
-+	ret = reset_control_assert(priv->reset_core);
-+	if (ret) {
-+		dev_err(dev, "Failed to assert PHY core reset\n");
-+		return ret;
-+	}
-+
-+	clk_disable_unprepare(priv->clk_core);
-+
-+	return 0;
-+}
-+
-+static int mp_phy_resume_early(struct device *dev)
-+{
-+	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = clk_prepare_enable(priv->clk_core);
-+	if (ret) {
-+		dev_err(dev, "Failed to enable PHY core clock\n");
-+		return ret;
-+	}
-+
-+	ret = reset_control_reset(priv->reset_core);
-+	if (ret) {
-+		dev_err(dev, "Failed to deassert PHY core reset\n");
-+		goto err_reset;
-+	}
-+
-+	ret = pm_runtime_force_resume(dev);
-+	if (ret) {
-+		dev_err(dev, "Failed to resume PHY\n");
-+		goto err_resume;
-+	}
-+
-+	return 0;
-+
-+err_resume:
-+	reset_control_assert(priv->reset_core);
-+err_reset:
-+	clk_disable_unprepare(priv->clk_core);
-+	return ret;
-+}
-+
-+static int mp_phy_resume(struct device *dev)
-+{
-+	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-+	int i, ret;
-+
-+	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
-+	if (ret) {
-+		dev_err(dev, "Failed to enable PHY clocks\n");
-+		return ret;
-+	}
-+
-+	ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-+	if (ret) {
-+		dev_err(dev, "Failed to deassert PHY resets\n");
-+		goto err_reset;
-+	}
-+
-+	/* Reload configuration */
-+	regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
-+	regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
-+
-+	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-+		regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-+		regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
-+
-+		if (priv->chan[i].phy_type == PHY_TYPE_XPCS) {
-+			regmap_write(priv->map, MPPHY_PCS0CFGOVRD4(i), 0xff0ff);
-+			regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
-+		}
-+
-+		regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-+	}
-+
-+	regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
-+	/*
-+	 * Release only the PCIe PHYs here. Ethernet PCS released while its
-+	 * PHY is still not initialized blocks the PCIe40 rate change (link
-+	 * stuck at Gen1).
-+	 */
-+	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
-+
-+	return 0;
-+
-+err_reset:
-+	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-+	return ret;
-+}
-+
-+static struct phy *mp_phy_xlate(struct device *dev,
-+				const struct of_phandle_args *args)
-+{
-+	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-+	u32 id;
-+
-+	if (args->args_count != 2) {
-+		dev_err(dev, "Invalid args_count: %d\n", args->args_count);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	id = args->args[0];
-+
-+	if (id >= MPPHY_NUM_CHANNELS) {
-+		dev_err(dev, "Invalid channel ID: %u\n", id);
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	return priv->chan[id].phy;
-+}
-+
-+static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
-+{
-+	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
-+	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
-+	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
-+	struct device *dev = &pdev->dev;
-+	int i, ret;
-+
-+	ret = device_property_read_u32_array(dev, "renesas,phy-type", phy_type, 8);
-+	if (ret < 0)
-+		return dev_err_probe(dev, -EINVAL, "Failed to read PHY configuration\n");
-+
-+	ret = device_property_read_u32_array(dev, "renesas,external-ref-clock",
-+					     ext_ref_clk, 4);
-+	if (ret < 0)
-+		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock configuration\n");
-+
-+	ret = device_property_read_u32_array(dev, "renesas,output-repeat-ref-clock",
-+					     out_ref_clk, 4);
-+	if (ret < 0)
-+		return dev_err_probe(dev, -EINVAL, "Failed to read PHY clock out configuration\n");
-+
-+	/* Test whether the supplied configuration is valid. */
-+	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
-+		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
-+		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
-+		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
-+		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
-+		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
-+		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
-+		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
-+		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
-+			break;
-+	}
-+
-+	if (i == ARRAY_SIZE(mp_phy_valid_configs))
-+		return dev_err_probe(dev, -EINVAL, "Incorrect PHY configuration\n");
-+
-+	/* Infer PCIe lane count from renesas,phy-type DT property. */
-+	priv->num_lanes[0] = mp_phy_valid_configs[i].num_lanes[0];
-+	priv->num_lanes[1] = mp_phy_valid_configs[i].num_lanes[1];
-+
-+	priv->cmncnt[0] = 0;
-+	priv->cmncnt[1] = 0x33330000;	/* All res_{ack,req}_in_sel are 1 */
-+
-+	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-+		priv->chan[i].initialized = false;
-+		priv->chan[i].phy_type = phy_type[2 * i];
-+
-+		switch (priv->chan[i].phy_type) {
-+		case PHY_TYPE_PCIE:
-+			priv->sramcnt[i] = 0x3;
-+			if (phy_type[(2 * i) + 1] == 0)	/* Channel 0 */
-+				priv->cmncnt[0] |= 0x0 << (i * 8);
-+			else				/* Channel 1 */
-+				priv->cmncnt[0] |= 0x2 << (i * 8);
-+			priv->pcs0reg5_mask |= MPPHY_PCS0REG5_CH(i);
-+			break;
-+		case PHY_TYPE_XPCS:
-+			priv->sramcnt[i] = 0x0;
-+			priv->cmncnt[0] |= 0x1 << (i * 8);
-+			break;
-+		case PHY_TYPE_USB3:
-+			priv->sramcnt[i] = 0x9;
-+			priv->cmncnt[0] |= 0x3 << (i * 8);
-+			break;
-+		default:	/* Cannot be reached. */
-+			return -EINVAL;
-+		}
-+
-+		if (ext_ref_clk[i])
-+			priv->cmncnt[1] |= BIT(i * 4);
-+
-+		if (out_ref_clk[i])
-+			priv->cmncnt[1] |= BIT((i * 4) + 1);
-+	}
-+
-+	return 0;
-+}
-+
-+static void mp_phy_release_fw(void *fw)
-+{
-+	release_firmware(fw);
-+}
-+
-+static int mp_phy_request_fw(struct platform_device *pdev, struct mp_phy_priv *priv)
-+{
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	ret = request_firmware(&priv->fw, MPPHY_FW_NAME, dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, mp_phy_release_fw, (void *)(priv->fw));
-+	if (ret)
-+		return ret;
-+
-+	/* Firmware blob size must be even. */
-+	if (priv->fw->size % 2) {
-+		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu is odd!\n",
-+				     priv->fw->size);
-+	}
-+
-+	/* Firmware blob size must be even. */
-+	if (priv->fw->size > MPPHY_FW_CH_SIZE) {
-+		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu too large!\n",
-+				     priv->fw->size);
-+	}
-+
-+	return 0;
-+}
-+
-+static int mp_phy_probe(struct platform_device *pdev)
-+{
-+	static const char *const pd_names[] = { "mpp0", "mpp1", "mpp2", "mpp3" };
-+	const struct dev_pm_domain_attach_data pd_attach_data = {
-+		.pd_names = pd_names,
-+		.num_pd_names = ARRAY_SIZE(pd_names),
-+		.pd_flags = 0,
-+	};
-+	struct device *dev = &pdev->dev;
-+	struct phy_provider *provider;
-+	struct mp_phy_priv *priv;
-+	int ret;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+
-+	ret = mp_phy_parse_dt(pdev, priv);
-+	if (ret)
-+		return ret;
-+
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return dev_err_probe(dev, PTR_ERR(priv->base), "Failed to map PHY registers\n");
-+
-+	priv->map = devm_regmap_init_mmio(dev, priv->base, &mp_phy_regmap_config);
-+	if (IS_ERR(priv->map))
-+		return PTR_ERR(priv->map);
-+
-+	priv->clk_core = devm_clk_get(dev, "mpphy02");
-+	if (IS_ERR(priv->clk_core))
-+		return dev_err_probe(dev, PTR_ERR(priv->clk_core),
-+				     "Failed to get PHY core clock\n");
-+
-+	priv->num_clks = devm_clk_bulk_get_all(dev, &priv->clk_phy);
-+	if (priv->num_clks < 0)
-+		return dev_err_probe(dev, priv->num_clks, "Failed to get PHY clocks\n");
-+
-+	priv->reset_core = devm_reset_control_get_exclusive(dev, "mpphy02");
-+	if (IS_ERR(priv->reset_core))
-+		return dev_err_probe(dev, PTR_ERR(priv->reset_core),
-+				     "Failed to get PHY core reset\n");
-+
-+	priv->reset_phy[0].id = "mpphy01";
-+	priv->reset_phy[1].id = "mpphy11";
-+	priv->reset_phy[2].id = "mpphy21";
-+	priv->reset_phy[3].id = "mpphy31";
-+	ret = devm_reset_control_bulk_get_exclusive(dev, ARRAY_SIZE(priv->reset_phy),
-+						    priv->reset_phy);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to get PHY resets\n");
-+
-+	ret = mp_phy_request_fw(pdev, priv);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, priv);
-+
-+	ret = devm_pm_domain_attach_list(dev, &pd_attach_data, &priv->pd_list);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "Failed to attach power domains\n");
-+
-+	for (unsigned int i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-+		priv->chan[i].phy = devm_phy_create(dev, NULL, &mp_phy_ops);
-+		if (IS_ERR(priv->chan[i].phy)) {
-+			return dev_err_probe(dev, PTR_ERR(priv->chan[i].phy),
-+					     "Failed to create PHY %d\n", i);
-+		}
-+
-+		phy_set_drvdata(priv->chan[i].phy, priv);
-+	}
-+
-+	ret = mp_phy_resume_early(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to resume PHY\n");
-+
-+	ret = pm_runtime_get_sync(dev);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "Failed to get runtime PM\n");
-+		goto err_resume;
-+	}
-+
-+	provider = devm_of_phy_provider_register(dev, mp_phy_xlate);
-+	if (IS_ERR(provider)) {
-+		ret = dev_err_probe(dev, PTR_ERR(provider),
-+				    "Failed to register PHY provider\n");
-+		goto err_resume;
-+	}
-+
-+	return 0;
-+
-+err_resume:
-+	mp_phy_suspend_late(dev);
-+	return ret;
-+}
-+
-+static void mp_phy_remove(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+
-+	pm_runtime_get_sync(dev);
-+}
-+
-+static const struct dev_pm_ops mp_phy_pm_ops = {
-+	RUNTIME_PM_OPS(mp_phy_suspend, mp_phy_resume, NULL)
-+	LATE_SYSTEM_SLEEP_PM_OPS(mp_phy_suspend_late, mp_phy_resume_early)
-+};
-+
-+static const struct of_device_id mp_phy_of_match[] = {
-+	{ .compatible = "renesas,rcar-gen5-mpphy" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, mp_phy_of_match);
-+
-+static struct platform_driver mp_phy_driver = {
-+	.probe	= mp_phy_probe,
-+	.remove	= mp_phy_remove,
-+	.driver	= {
-+		.name		= "renesas-mpphy",
-+		.of_match_table	= mp_phy_of_match,
-+		.pm		= pm_ptr(&mp_phy_pm_ops),
-+		.probe_type	= PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+};
-+
-+module_platform_driver(mp_phy_driver);
-+
-+MODULE_AUTHOR("Thanh Quan");
-+MODULE_DESCRIPTION("Renesas Multi-Protocol PHY driver");
-+MODULE_LICENSE("GPL");
-+MODULE_FIRMWARE(MPPHY_FW_NAME);
--- 
-2.53.0
-
+> Niranjana
+> 
+> > > 
+> > > > +			xe_bo_put(bo);
+> > > > +			requeue = true;
+> > > > +			break;
+> > > > +		}
+> > > > +
+> > > > +		xe_bo_put(bo);
+> > > > +	}
+> > > > +
+> > > > +	/*
+> > > > +	 * Decide whether to reschedule:
+> > > > +	 *
+> > > > +	 *  - The loop hit its per-run limit (defrag_bytes >=
+> > > > +	 *    XE_BO_DEFRAG_SIZE_LIMIT): we stopped early to spread the work out,
+> > > > +	 *    so requeue at the default interval (reset here since this run made
+> > > > +	 *    progress) whenever the list still has entries.
+> > > > +	 *
+> > > > +	 *  - The loop aborted on a failed defrag (requeue): retry later at the
+> > > > +	 *    backed-off interval computed above.
+> > > > +	 *
+> > > > +	 *  - The loop drained the list (broke on the empty list): nothing left to
+> > > > +	 *    do, so stop scheduling. A fresh enqueue will kick the worker again.
+> > > > +	 */
+> > > > +	if (defrag_bytes >= XE_BO_DEFRAG_SIZE_LIMIT) {
+> > > > +		struct xe_bo *bo;
+> > > > +
+> > > > +		scoped_guard(spinlock, &xe->mem.defrag.lock) {
+> > > > +			bo = list_first_entry_or_null(&xe->mem.defrag.list,
+> > > > +						      struct xe_bo, defrag_link);
+> > > > +			xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+> > > > +		}
+> > > > +
+> > > > +		if (bo)
+> > > > +			xe_bo_defrag_schedule(xe);
+> > > > +	} else if (requeue) {
+> > > > +		xe_bo_defrag_schedule(xe);
+> > > > +	}
+> > > > +
+> > > > +	xe_pm_runtime_put(xe);
+> > > > +	drm_dev_exit(idx);
+> > > > +}
+> > > > +
+> > > > static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+> > > > 		      struct ttm_operation_ctx *ctx,
+> > > > 		      struct ttm_resource *new_mem,
+> > > > diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+> > > > index 32211016a722..38d50f8122cb 100644
+> > > > --- a/drivers/gpu/drm/xe/xe_bo.h
+> > > > +++ b/drivers/gpu/drm/xe/xe_bo.h
+> > > > @@ -226,6 +226,7 @@ int xe_bo_pin(struct xe_bo *bo, struct drm_exec *exec);
+> > > > void xe_bo_unpin_external(struct xe_bo *bo);
+> > > > void xe_bo_unpin(struct xe_bo *bo);
+> > > > void xe_bo_defrag_init_early(struct xe_device *xe);
+> > > > +int xe_bo_defrag_init(struct xe_device *xe);
+> > > > int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+> > > > 		   struct drm_exec *exec);
+> > > >
+> > > > diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+> > > > index bb93425a5c70..19d38e14c910 100644
+> > > > --- a/drivers/gpu/drm/xe/xe_device.c
+> > > > +++ b/drivers/gpu/drm/xe/xe_device.c
+> > > > @@ -1069,6 +1069,15 @@ int xe_device_probe(struct xe_device *xe)
+> > > > 			return err;
+> > > > 	}
+> > > >
+> > > > +	/*
+> > > > +	 * Register the defrag worker teardown now that the migrate contexts it
+> > > > +	 * depends on are initialized, so devm's reverse-order cleanup stops the
+> > > > +	 * worker before those contexts are torn down.
+> > > > +	 */
+> > > > +	err = xe_bo_defrag_init(xe);
+> > > > +	if (err)
+> > > > +		return err;
+> > > > +
+> > > 
+> > > There is a sashiko reported bug here regarding probe failing earlier than this
+> > > teardown registration causing teardown not waiting for worker to finish. Not
+> > > sure if there will be any defrag list at that time, but probably work a fix
+> > > for completeness?
+> > > 
+> > 
+> > Yes, let me make sure that is fixed.
+> > 
+> > Matt
+> > 
+> > > Niranjana
+> > > 
+> > > > 	err = xe_pagefault_init(xe);
+> > > > 	if (err)
+> > > > 		return err;
+> > > > diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+> > > > index 9e6244d8f41b..6e68add4d652 100644
+> > > > --- a/drivers/gpu/drm/xe/xe_device_types.h
+> > > > +++ b/drivers/gpu/drm/xe/xe_device_types.h
+> > > > @@ -314,6 +314,17 @@ struct xe_device {
+> > > > 			 * @mem.defrag.list.
+> > > > 			 */
+> > > > 			atomic_t count;
+> > > > +			/**
+> > > > +			 * @mem.defrag.worker: Delayed worker that walks
+> > > > +			 * @mem.defrag.list trying to reallocate BO backing
+> > > > +			 * store at the device's beneficial order.
+> > > > +			 */
+> > > > +			struct delayed_work worker;
+> > > > +			/**
+> > > > +			 * @mem.defrag.interval_ms: Reschedule interval for
+> > > > +			 * @mem.defrag.worker, in milliseconds.
+> > > > +			 */
+> > > > +			unsigned int interval_ms;
+> > > > 		} defrag;
+> > > > 	} mem;
+> > > >
+> > > > --
+> > > > 2.34.1
+> > > >
