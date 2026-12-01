@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095276;
-	b=KzrgB9C52K7t4ganQUEwr4ytA55KlMNRa9v6mr3/UPVTtPq/stKhKZEAKdfr+O4m5ax5
-	 LJ7Sl04zGpMlzTmm4iSrPbxlUr0PMyx0VRFS4nkUEpjnp2wk0UA0MJlO7fC0wes78Ew/q
-	 KUV5BVE5voS+LqHcF+BzpK9lAXx95J2ZeQCVmrpvJVkSSQMbwXQyS0A8STueYnjV8WZ4m
-	 y9DZMEyY/X85dLNfeaPkK1L4z8BbPebJES2cjWTOdbJGUsKIw8RF6Zd5IoZQGOmUuYSm+
-	 g6ulJUNrsU0eZVoHxdP1L9PnTPng6UXQl6W1poEnpMBASey2I86FoG0zGoQJHB1OiFQ==
+	t=1796095320;
+	b=fIac2EQpyHq5aGdf4Mw40I7Zu3ajeu2IKh+6btva9ynTkbt/YGHHHIPHWk/EyB2dkWNE
+	 Bm8UztXMEmppd/0vvI9F6Bv0SoMyZaOkZdZevY4PPWNDTnAqBTXblcjqYyM3E/8cKG+fY
+	 wKuM1hVs/KOMLxAZZJH0DTMnd+MK7SlkwIAU45cHB0OhAnuVsLaTMM13DUvnTGBnJMOdP
+	 zgcWDlm36dDlZznDp1b3QqXZXnaVM/Cp2Szgy1UFnxqEXCxAOPxWHFN6xFeCy4nz6a5x2
+	 qAv9VEeD37z7rh+Ws3dUbax+OgOb7BFnNPv6jtSsew342HdDzqSVbTyLi5oPn5boLCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095276;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sKn3f3WLOA4TNk+Ei4pZyHPN0xFsrlBebLcaNihh/7A=;
-	b=5i3AJ7zgSOipPSx1vWPxyFg7N2n1YkJwrpUavN3HpXam1pHmXRwfWNgYkGGRL/nJcinq
-	 1VhcqafxJUcgXTj+YMeClATxRJKtjCWIwBD/KkOqY3MOqXMuzmAitA3I/V0Lfa7yncsJh
-	 qQB/DdSpvEI85SxlubewDWM8BS+jr4gbim6qsPhWFDBDE8aqA4zq9AbwI7D3B90l6YJ7/
-	 D7MmRIhxnXXyOTjGdn0X2/0FD2RcKkBZu3sSjbZG3qZHc3Iuj8TE8NcpM1xT3po+5I6o3
-	 8/1qyb/8HNbsG1GRquaqDss6A0Nr2+15ohhwmj7h+qM7wI9WQ7jbtgkzUsdJVgDZS+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095320;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
+	b=W2Ul5ViwJDeKQSnfdAYWyvhRshrUDmZnMTxS0WlqlHF78C84m2XvE1w/EICwn/b0KUh2
+	 DYY/mLxKSAjlbz+ZaUKyQ6iItTtvYiHB3qAMh2B1mthliyXkRHDNZBu4UZcPbBOw+mHgx
+	 VaHI23AnLkT+ekEsTyyBls6QcCISJlu1TMFe9d38TDfIKaC6zNwuz+llQ3w3F1Qfhyy94
+	 mbjHfgqOAfCMYWsi9i24ow5LHMuT9vbBvZSLv6PYtXK5K2v0cmBw7+EfzGG4nD3Th2OKu
+	 pdHz3GD5S25S+pMBYDs7JpE+1Wph6jdfHYv+GiTivTV3SulD29IxvexeT5MWuL5SWyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wZj40X9c;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93822606A31A;
-	Tue,  1 Dec 2026 03:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93822606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A86606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:21:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62A86606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wZj40X9c
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5A3D44B0;
-	Tue,  1 Dec 2026 04:18:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796095116;
-	bh=iauY5Exsxf6IO6OQtuTiym/qMeyZ766VJnxpDFm4tFE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=wZj40X9cw1bwD97ukOUAOLu6vL4ZQROuXBHTAab9Q1tBHq1sGRHmLj9sCb2fTcPwc
-	 YRdu1Pvb31j7O2qmQhLh9wDLnUiWP+Y8xRh3yfXV8yJG6L/RACVhVl133f1gFDzKR9
-	 ZQmQESWXZzYE2vpglaAIloFUAT3UTc6FZpEySaZ0=
-Date: Tue, 1 Dec 2026 12:21:08 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Ricardo Ribalda <ribalda@chromium.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] media: uvcvideo: Relax the 80 columns rules for
- the quirk db
-Message-ID: <20261201032108.GM24781@killaraus.ideasonboard.com>
-References: <20261130-uvc-sorted-v2-0-795f47fbb703@chromium.org>
- <20261130-uvc-sorted-v2-2-795f47fbb703@chromium.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IxMCtENZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796095320; x=1827631320;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=hPd8ssrnl+ANRH3jVUd2MKAD9Kix12Vf6ubbOUiN0/A=;
+  b=IxMCtENZY4PXY5gErc1wNNXaGHlWp+hmzCsUvEy6Uyli5JS/OyAcPWxn
+   Baezoa9Gh860OqoDt9RsKhahhycUAmrEEl4hDEpYZrYJJ9sCptp0MwdLT
+   vd9v9iPqLpcPRRTJY1+RVv0UU5rpo6v5CxZfXtPxaJ0VOOXIqk8R/pzYJ
+   boY3gjF48+Ows0Woz1hJ6xNhThc7Ey4kPVoM7sRzifV3TgwDCF003eccs
+   yjlHzXUbX2bP8Prq+2gzHaONiZIOAvMMQKtZ6i+V57Qgy76LLH6zgL7x4
+   8KQw1lamQxu7XRYTtGt+IqWUzJbxG0nWiams8WWHA0PQq++GPAa5Ti1EK
+   g==;
+X-CSE-ConnectionGUID: SS4LP6//SWi3BQlXQTrVoQ==
+X-CSE-MsgGUID: ZdTl/6hIQKWHRwFDHh9x5Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4954095"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4954095"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:59 -0800
+X-CSE-ConnectionGUID: C7EABsitSDazzLtWgIjZ3w==
+X-CSE-MsgGUID: 9At7cOBmTcu0H/94DQobsg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13429828"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 19:21:56 -0800
+Message-ID: <65120975-6d15-4e86-878a-a575260752bd@linux.intel.com>
+Date: Tue, 1 Dec 2026 11:21:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,166 +72,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130-uvc-sorted-v2-2-795f47fbb703@chromium.org>
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ nh-open-source@amazon.com, Anselm Busse <abusse@amazon.com>
+Subject: Re: [PATCH] iommu/vt-d: Validate table addresses in
+ dmar_fault_dump_ptes()
+To: Ibrahim Elshahed <lshahed@amazon.de>,
+ David Woodhouse <dwmw2@infradead.org>
+References: <20261128121255.66061-1-lshahed@amazon.de>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261128121255.66061-1-lshahed@amazon.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 02:46:56PM +0000, Ricardo Ribalda wrote:
-> The listing could be a bit nicer if we relaxed a bit the rule here. This
-> patch shows how it would look like.
+On 11/28/2026 8:12 PM, Ibrahim Elshahed wrote:
+> From: Anselm Busse <abusse@amazon.com>
 > 
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+> dmar_fault_dump_ptes() walks the root entry, context entry, PASID
+> tables and page tables of a device that has just taken a DMA fault.
+> It translates each table address found in those entries with
+> phys_to_virt() and dereferences the result, without checking that the
+> address is backed by memory in the direct map. The walk runs from the
+> DMAR fault interrupt handler.
+> 
+> If an entry is corrupt and points at an address that has no struct
+> page, such as one past the end of RAM, phys_to_virt() returns an
+> unmapped virtual address and the dump faults in the interrupt handler.
+> A recoverable device fault becomes a panic. Pointing a device's
+> context entry past the end of RAM and letting the device DMA gives:
+> 
+>    DMAR: [DMA Read NO_PASID] Request device [0000:00:03.0] fault addr 0x100000 [fault reason 0x03] Invalid context entry
+>    DMAR: Dump dmar0 table entries for IOVA 0x100000
+>    DMAR: root entry: 0x0000000100e0e001
+>    DMAR: context entry: hi 0x0000000000000502, low 0x0000000400000001
+>    BUG: unable to handle page fault for address: ffff9fb940000000
+>    #PF: supervisor read access in kernel mode
+>    #PF: error_code(0x0000) - not-present page
+>    Oops: Oops: 0000 [#1] SMP NOPTI
+>    RIP: 0010:dmar_fault_dump_ptes+0x216/0x263
+> 
+> Check each table address with pfn_valid() before dereferencing it and
+> stop the dump with a message when the check fails. Open-code the PASID
+> table lookup instead of using get_pasid_table_from_pde() so the
+> pointer taken from the PASID directory entry gets the same check.
+> 
+> Fixes: 914ff7719e8a ("iommu/vt-d: Dump DMAR translation structure when DMA fault occurs")
+> Cc: stable@vger.kernel.org
 
-That's more readable indeed. A few comments below.
+This code is only built with CONFIG_DMAR_DEBUG, which is selected only
+by INTEL_IOMMU_DEBUGFS, and that option is documented as not intended
+for production. The issue was also only reproduced with a test-only
+hook. So I would like to drop the cc-stable tag.
 
+> Signed-off-by: Anselm Busse <abusse@amazon.com>
+> Co-developed-by: Ibrahim Elshahed <lshahed@amazon.de>
+> Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
 > ---
->  drivers/media/usb/uvc/uvc_driver.c | 48 ++++++++++++++------------------------
->  1 file changed, 17 insertions(+), 31 deletions(-)
+> Reproduced with a test-only hook that rewrites a device's context
+> entry before the device DMAs. In QEMU (q35, intel-iommu, legacy mode)
+> on iommu/next, a context entry pointing past the end of RAM or at the
+> local APIC oopses without this patch; with it the dump prints "legacy
+> mode page table address is invalid" and the system keeps running.
 > 
-> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> index b789bc55e02b..530fe51522dc 100644
-> --- a/drivers/media/usb/uvc/uvc_driver.c
-> +++ b/drivers/media/usb/uvc/uvc_driver.c
-> @@ -2554,12 +2554,10 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
->  	/* Quanta ACER HD User Facing */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1,
-> -					UVC_PC_PROTOCOL_15),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4033, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
->  	  .driver_info		= UVC_INFO_VERSION(0x010a) },
->  	/* Quanta ACER HD User Facing */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1,
-> -					UVC_PC_PROTOCOL_15),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x0408, 0x4035, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
->  	  .driver_info		= UVC_INFO_VERSION(0x010a) },
->  	/* LogiLink Wireless Webcam */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x0416, 0xa91a, USB_CLASS_VIDEO, 1, 0),
-> @@ -2583,27 +2581,21 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
->  	/* Logitech Quickcam Fusion */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech Quickcam Orbit MP */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c2, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech Quickcam Pro for Notebook */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c3, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech Quickcam Pro 5000 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c5, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech Quickcam OEM Dell Notebook */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c6, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech Quickcam OEM Cisco VT Camera II */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Logitech HD Pro Webcam C920 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-> -					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +						| UVC_QUIRK_INVALID_DEVICE_SOF) },
+>   drivers/iommu/intel/iommu.c | 47 +++++++++++++++++++++++++++++++------
+>   1 file changed, 40 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..2f3122b1f4a3 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -552,6 +552,18 @@ static void free_context_table(struct intel_iommu *iommu)
+>   }
+>   
+>   #ifdef CONFIG_DMAR_DEBUG
+> +/*
+> + * A faulting device's table entries may hold garbage or point outside
+> + * the direct map. Return NULL if @addr cannot be dereferenced.
+> + */
+> +static void *dmar_fault_table_virt(u64 addr)
+> +{
+> +	if (!pfn_valid(PHYS_PFN(addr)))
+> +		return NULL;
 
-That looks weird. I think this would be better:
+pfn_valid() only tells you that the PFN has a struct page. It doesn't
+guarantee that phys_to_virt() is safe to dereference it.
 
-	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT |
-						 UVC_QUIRK_INVALID_DEVICE_SOF) },
+If the goal is to never fault while dumping, copy_from_kernel_nofault()
+or get_kernel_nofault() would be more robust. Otherwise, please reword
+the comment to say that addresses without a backing struct page are
+rejected.
 
->  	/* Logitech HD Pro Webcam C925e */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> @@ -2660,8 +2652,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x06f8, 0x300c, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_fix_bandwidth },
->  	/* Avermedia GC515 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1,
-> -					UVC_PC_PROTOCOL_15),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1515, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
->  	  .driver_info		= UVC_INFO_VERSION(0x0110) },
->  	/* AVerMedia Live Gamer HD 2 capture card */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x07ca, 0x1570, USB_CLASS_VIDEO, 1, 0),
-> @@ -2721,10 +2712,9 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* Aveo Technology USB 2.0 Camera */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0306, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
-> -					| UVC_QUIRK_PROBE_EXTRAFIELDS) },
-> +						| UVC_QUIRK_PROBE_EXTRAFIELDS) },
+> +
+> +	return phys_to_virt(addr);
+> +}
+> +
+>   static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+>   			 u8 bus, u8 devfn, struct dma_pte *parent, int level)
+>   {
+> @@ -572,7 +584,12 @@ static void pgtable_walk(struct intel_iommu *iommu, unsigned long pfn,
+>   		if (level == 1 || dma_pte_superpage(pte))
+>   			break;
+>   
+> -		parent = phys_to_virt(dma_pte_addr(pte));
+> +		parent = dmar_fault_table_virt(dma_pte_addr(pte));
+> +		if (!parent) {
+> +			pr_info("page table address is invalid at level %d\n",
+> +				level - 1);
+> +			break;
+> +		}
+>   		level--;
+>   	}
+>   }
+> @@ -621,7 +638,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   			return;
+>   		}
+>   		level = agaw_to_level(ctx_entry->hi & 7);
+> -		pgtable = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +		if (!pgtable) {
+> +			pr_info("legacy mode page table address is invalid\n");
+> +			return;
+> +		}
+>   		goto pgtable_walk;
+>   	}
+>   
+> @@ -631,7 +652,11 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   	}
+>   
+>   	/* get the pointer to pasid directory entry */
+> -	dir = phys_to_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +	dir = dmar_fault_table_virt(ctx_entry->lo & VTD_PAGE_MASK);
+> +	if (!dir) {
+> +		pr_info("pasid directory table address is invalid\n");
+> +		return;
+> +	}
+>   
+>   	/* For request-without-pasid, get the pasid from context entry */
+>   	if (intel_iommu_sm && pasid == IOMMU_PASID_INVALID)
+> @@ -642,11 +667,15 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   	pr_info("pasid dir entry: 0x%016llx\n", pde->val);
+>   
+>   	/* get the pointer to the pasid table entry */
+> -	entries = get_pasid_table_from_pde(pde);
+> -	if (!entries) {
+> +	if (!pasid_pde_is_present(pde)) {
+>   		pr_info("pasid table is not present\n");
+>   		return;
+>   	}
 
-Same here.
+Root/context/pasid tables are configured during iommu initialization and
+remain static throughout the system's lifecycle. Dereferencing addresses
+from these entries is safe. Otherwise, the driver is already broken,
+that's a more serious bug.
 
->  	/* Aveo Technology USB 2.0 Camera (Tasco USB Microscope) */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x1871, 0x0516, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Ecamm Pico iMage */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x18cd, 0xcafe, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_EXTRAFIELDS) },
-> @@ -2738,8 +2728,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x18ec, 0x3290, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_probe_def },
->  	/* The Imaging Source USB CCD cameras */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC,
-> -					1, 0) },
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x199e, 0x8102, USB_CLASS_VENDOR_SPEC, 1, 0) },
->  	/* Bodelin ProScopeHR */
->  	{ .match_flags		= USB_DEVICE_ID_MATCH_DEVICE
->  				| USB_DEVICE_ID_MATCH_DEV_HI
-> @@ -2763,7 +2752,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* SiGma Micro USB Web Camera */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1c4f, 0x3000, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_PROBE_MINMAX
-> -					| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
-> +						| UVC_QUIRK_IGNORE_SELECTOR_UNIT) },
+> +	entries = dmar_fault_table_virt(READ_ONCE(pde->val) & PDE_PFN_MASK);
+> +	if (!entries) {
+> +		pr_info("pasid table address is invalid\n");
+> +		return;
+> +	}
+>   	index = pasid & PASID_PTE_MASK;
+>   	pte = &entries[index];
+>   	for (i = 0; i < ARRAY_SIZE(pte->val); i++)
+> @@ -659,10 +688,14 @@ void dmar_fault_dump_ptes(struct intel_iommu *iommu, u16 source_id,
+>   
+>   	if (pasid_pte_get_pgtt(pte) == PASID_ENTRY_PGTT_FL_ONLY) {
+>   		level = pte->val[2] & BIT_ULL(2) ? 5 : 4;
+> -		pgtable = phys_to_virt(pte->val[2] & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(pte->val[2] & VTD_PAGE_MASK);
+>   	} else {
+>   		level = agaw_to_level((pte->val[0] >> 2) & 0x7);
+> -		pgtable = phys_to_virt(pte->val[0] & VTD_PAGE_MASK);
+> +		pgtable = dmar_fault_table_virt(pte->val[0] & VTD_PAGE_MASK);
+> +	}
+> +	if (!pgtable) {
+> +		pr_info("scalable mode page table address is invalid\n");
+> +		return;
+>   	}
+>   
+>   pgtable_walk:
+> 
+> base-commit: 1ec7c5bbcabf9a75ba3b0bc0c0e64134a965abe7
 
-And here.
+Thanks,
+baolu
 
-With that,
-
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-
->  	/* Actions Microelectronics Co. Display capture-UVC05 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x1de1, 0xf105, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_DISABLE_AUTOSUSPEND) },
-> @@ -2774,8 +2763,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0201, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
->  	/* Oculus VR Rift Sensor */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC,
-> -					1, 0),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x2833, 0x0211, USB_CLASS_VENDOR_SPEC, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_force_y8 },
->  	/* GEO Semiconductor GC6500 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x29fe, 0x4d53, USB_CLASS_VIDEO, 1, 0),
-> @@ -2805,8 +2793,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b3a, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D555 Depth Camera */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1,
-> -					UVC_PC_PROTOCOL_15),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b56, USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D405 Depth Camera */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x0b5b, USB_CLASS_VIDEO, 1, 0),
-> @@ -2818,8 +2805,7 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1155, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Intel Realsense D436 Camera */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
-> -					UVC_PC_PROTOCOL_UNDEFINED),
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
->  	/* Generic USB Video Class */
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
-
--- 
-Regards,
-
-Laurent Pinchart
