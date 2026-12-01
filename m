@@ -1,45 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120815;
-	b=z2NVlZlh1HrZAO3fclaAs3yfjsH2Ea6aIcTlRNVjutusd9BDbk1o441SmdvSGxtvVPBc
-	 t3nJZdes6IFJMvSqSqUaTTwusFTKcjzwHOnEedqMtH8D5t+sReNG8RQ21cNbP53LDcd1s
-	 mS99ImFNEbEFh4TLjbUxX9tUA4ZX3ScoKfwExuwtobWByE7J2JDJTcBy8xRfNpzd6tMTP
-	 V4v/Pi2QZ++7nFM6D9mA8mXU2Nyp8BHypDCLmqAvt+FTtrHDBuLLF9ONbr0CLV4oIFQ3c
-	 JwDqo7gvqx343y6qXlpKNy0sBSZYrA5RDUSYCLa05Lkd2Cdi3nNM4wFUCQR2TVIbDng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120815;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lvIFGKPGVuBaVB8rUvi95LDJRa8MA9ztiQYzpAWX+P4=;
-	b=M74G/ZYlJmiQYeSJd2lt14MCtXyLDPHp8nBasFEdE0RwEZ0EJmRhUa84EDpwLcTGWRYK
-	 ZqgecI9nv22g+uFcOCsKd9a7n8ND2wqEcos12gorITT4X7O6PHbCJxqJWivCyJH7El+cv
-	 s+sENC4b7UWUCYVGYfQCk/91Gur1ZL8cmvw6WBb1X3yOAy9A+BTTU67Z1AwzNMPT7BeQg
-	 zS6dquMBU2vp89wUKXKwQGOf46U7z+WrSAjhaVbwaeaDQ/p3uBquhGed/2mosLcka4oyx
-	 auvOI2XdhEmKov2S11e7i8zvVCaWjD91niaopnG0j0VUWE/q1OCEO0An+8IIzCzcA9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMNGK+f3;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796120886;
+	b=R0lJZ0q+xlCbQMT3wpU51/1uZUsB/if+p5HK0eyIxusMQjLZZK2npsvPeZlnY8B87Y5K
+	 ll7Wqtijlfb7d4uSexS89t5lp7IWYUeO5Kfo92CqLIL64GFN3QD1rZfJoihfNgzAf8Krx
+	 8aJUTrdSB3m1hsLyRmm9PJHW4IINABvn+G80u0RNXcg+SzmogQfUzHXVEpMfJFCeENCqJ
+	 XbFaZfkNfRZlgI+67gSTzh5QbbqHeoMJ2wCdUfaLyRn1WrcYA+V3gNyOd+zcpEskMrRr5
+	 Ct06kyKWTzL+smZTZrArJe8ajqrfJKZxDn8TNq2YDWYaGAcoXME9/2hT4cP5ZPPO1Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120886;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
+	b=sf7Au6zh4teE9/CWDGE+2SkEMd7Qzpbv2bi4h8pSi77tFFaWF2FQlolMYpUDfRUQ2e1i
+	 38fqqlVFx7J6L+KxmdT+J/oDr66Q78p+Z7XX56v9Ns8JVmge8SKmn/4I3rJf+Lit4J5s2
+	 uO04Ikf8EZV/kqbMCLRlAg2E2cw5VRMwYw5ap9VfhEkoVBMSb3nzoS4I/z5kcW+QBMkHF
+	 rujHtuwXukC6Kz1rKECRespXv8cztYUtRJf1G9hqDsMcHzLO87dTVENKCqtIv3Xd4albt
+	 d89X5jYmaM33z12msa4faUi5x6EGpvHHPxLlFG6SmrwIgaR8PAYe9NUCIeazd6adIKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV5oFAtu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E47E606A31A;
-	Tue,  1 Dec 2026 10:26:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872E3606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMNGK+f3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B77161F000C1;
-	Tue,  1 Dec 2026 10:26:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV5oFAtu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796120886;
+	b=CONQKIzkJS1g4Ds4U8im+ndVk6eAioyVDpQyPdpjPVh8u79M+aLF7z/aZrbVoAvn0nBa
+	 HhHh9kLMJiNMl7a2x3ZYy1jIWGwSyb76ePIGyHVQuY+vHk/BpQqiwQMVSTgjWjmMtChcz
+	 babq37YYeDN6LeP+drIGHxH4k76GWeHOMkOvPYlrxCoQkpywKRlFAKAD/iqa+yNcmEfsz
+	 gWhEgWXzg7/HuLaDkjaOg1uhPPCJHnd8Ti6JMzP4Q0FAgmIwPPT+JCMmss3Y8JBnvNOVj
+	 TwRjPoCNtHAYOYlIEliy6iNidIVJTbPXS2/hxC/o23M55hG9ROKCpAspzUd177UH6fw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796120886;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
+	b=QCwbgre3w5I6zOsmCBiBQP+gU1WqgOM90fpsD+DROHE1BEfpqgAVFsIP/PJHu5VV06Im
+	 0LKVtcA/u/c0rAUgzwVZ2Yu5n4SQtGi1j29uZTe7szD6XxP/nypZVh1Wy9z0rj5QW6KKl
+	 swFs6amXgESPaMpgvJ/JrFMeJtSdJj/pEawzxr4kr4LjXGv29CS9Mc4zUhXoo4t8cwjLq
+	 jw/+5606GOP6YBciou+SqTNH/J+W8a+scNqJAuL7t2GUe5SYQZnTyPV2TZ09inqNo9xZL
+	 3/MO1okHBCbEsrFQMnOZnhlVRJ/55qLHitMAz+sV3WbrbdYeFijXql/ESGQ2Dd4H+og==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A5071F00893;
+	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120815;
-	bh=lvIFGKPGVuBaVB8rUvi95LDJRa8MA9ztiQYzpAWX+P4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NMNGK+f3QWA+qWAR00n2wLkoO6P6vd9acRtbumXKHwKzjBuqckzwDEvCgqaz+CK6N
-	 CMPO1AL/kEvJ8FRLJtcwdrzTUYt7M224PTtVUNeJHUXSIxAuiMhCZ6deaOD3aebRq2
-	 fMvUWkJyTAP1oqk3qMkpwZPoI1NiO5+k2uNEObXhzI2G3AoZLQo1P09fYx5pYjYiyB
-	 HogWG0rQzBmEeqDakHfGAVlkrJEiZ9/U1a0i8NB3kLLKoI1FH630tBlDpFTeayu0s2
-	 /045KoDGUe6nOpDaIP4eN2He2ey/qbVbTfR71BcyeGB5mpMD4MKmWS8M3qVjQhr5A1
-	 mhGGSu4dHAZIA==
+	s=k20260515; t=1796120886;
+	bh=4Tr3h7acRr2x9cjg9DCtV8Ui5BdhUhKK2M3FSJaMz88=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=LV5oFAtuX72Cqu+nOS+nKPVcjB2r2lxC1PDtxagQvBPGybzfkuf0lKwH5Tjf9eOUK
+	 Jk1Z//u1ID7gy97ruHuoXGczOAeXYvHVaVe3k9nGbaI+DynPo9HbUc6BfhrYdqPBMD
+	 KH4kE6s+P3zpS5Zs32dLNP45RVqC/faYg4csMd9tHIj0UTtXK2a59dDGLKEGEZi7Pu
+	 zmkbZdBUdNY5EdR604KeKZz8noAP3X9Y9mgOqNATHvuOsotQeJvpzygx4op0knPv9/
+	 mcruNu8oDDllPI9Sk+lLbZlvDmtI+Q1djSSxoAjWKzz9J2IHziCdPTAp4T7pUM/8Cp
+	 ZbDHGsZLYOcCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05DDC4ED02;
+	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] drm/rockchip: vop2: Give each RK3588 video port its
+ own cluster
+Date: Tue, 01 Dec 2026 10:28:04 +0000
+Message-Id: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,72 +86,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/3] media: iris: Skip redundant decoder input
- config params
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Vedang Nagar <quic_vnagar@quicinc.com>, Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Hans Verkuil <hverkuil+cisco@kernel.org>, 
- Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- stable@vger.kernel.org
-In-Reply-To: <20261125-fix_dec_seek-v3-1-66c9889def2a@oss.qualcomm.com>
-References: <20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com>
- <20261125-fix_dec_seek-v3-1-66c9889def2a@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 10:26:49 +0000
-Message-Id: <179612080945.1465785.14895887780579154621.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1633; i=bod@kernel.org;
- h=from:subject:message-id; bh=/qSJyByPVJgq1fIOGeXjuY6MgG8AZyj2aWWozl5eYP4=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDqDpKSzkTwsWO+gXAsOeNXWLglVwFf/JpOYQs
- tiI51NbFvSJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw6g6QAKCRAicTuzoY3I
- OsQ8EACqLZGPcriqYPvQqXxjvaq0jAAbT6jJDBWeO5cZpgP4XTahB6Fhw49bTBCgWhpWuOb/+or
- GsjWaY58GYnHMSJjRe651DwBNOkzqzSnTToZGn74zWDZ4wQ8MqXREVFSjpbOxFxpHCC/hYSHWcx
- hE9RB1MFmaCsO2dkCw6r6tGm6uxHUVSLvhqBToc9tBjY5/IujGEzTEVy3XyWN0As8C2ZiVGBx3c
- aT0M89Jdk6FPikMvcVL1tJgfa8JTxsFBL+GFYoxjjbP0jJUDG+TvmFbWO+leIo6sq7HOXy8zerv
- mTtZOuyAd6BzGpn2COLJgb/DEfiRAYaBT8EkJN78Pw0q+7sMrQJqrKmSIsK6yiKI3tMSunUqE57
- 6UmcHqwMbrE0ZqRnfc+1X5THY+pMvtNvrZONzfjIo2MWjWH19qTfewzSKWpE3rUAd2A5UkVHlD8
- p6buc4OgPxHsS2cQgIQ52T1sHRl4KJCJlqqUBfUuvt795BGUYstSDt5dOgY+Z6+nBvJvFNWDg0M
- gZ5gg27BIX3xGUpJIix12y5FDuW8BC8TiymQvKmk/JgX6RJ6o38AxKNJoM3MYetpeWgIDE6hmnJ
- 0zU6JdJwoduYh5dhxTigyibsAgtPOfxZygdj8+P1awhhqJ/LBq59e/eRt4DG5R3r1ZhkWUjJ5tH
- Y9ruGVzVb4nX9TA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7ZhOIwKuvIdhUcoAY8SSFhsI4
+ e4C7l2+5P33FwjshQPckgU8Rwni3hvoUwK2M++WUeqNQSt9JdKE0Q0azSQ4eOmNn7HIqLGVUXW
+ RM2yzwXMj05F8lD8On+rJdtw7u9FJGJ2fj89Iu/cnHwkJ8zq12aVQqVbZve2NvM7W9VCu6/oFO
+ 5Gpq8IAAAA=
+X-Change-ID: 20261121-vop2-axi-primary-971fcba0d98e
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=1623;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=MRBTdN0WjXpbOMo0GXfYRsOq6pStJWYJ9K8YI0tcp7g=;
+ b=BhJNCzUOVc1E/N2I3MsdNUYQOuQmolgI6az3vuthx+YCSgmLCBpzduxFWDzU/4l0I7ZYt6Z7a
+ fbNZbNSlUt6DfKXXPa38Sm2OYplqe1/vzejKO3O+mwiOt4ltSEfer/2
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-On 2026-11-25 11:10 +0530, Vishnu Reddy wrote:
-> When a decoder session starts, the driver sends the input configuration
-> to the firmware on streamon of the output plane. This includes the
-> aligned frame size and the default property settings. The firmware
-> parses the frames and raises an input port settings change (IPSC) event
-> if the stream properties differ from the programmed values. The capture
-> port is not started at this stage. The driver forwards the event to the
-> client as V4L2_EVENT_SOURCE_CHANGE. When the client then streams on the
-> capture port, the driver resumes the input port, starts the capture port
-> and decoding begins.
-> 
-> On a seek, the client stops and restarts the output plane. The driver
-> sends the same aligned input configuration and the other input
-> properties again on the same session, and the firmware raises another
-> IPSC event. No PSC last flag is sent after this, as the stream
-> properties are the same as the ones already running. The client keeps
-> waiting for the last flag and hangs.
-> 
-> As per the firmware, the input configuration parameters must be set only
-> once per session, and not on every stop and start of the input port. Skip
-> sending the decoder input configuration once the input port properties
-> have been programmed, reusing the existing ipsc_properties_set state.
-> 
-> Fixes: 025398e9121c ("media: iris: subscribe parameters and properties to firmware for hfi_gen2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Tested on Orange Pi 5, HDMI 4K120 + DP 4K60, v7.3 plus local HDMI FRL and
+750 MHz aclk_vop (not in mainline): 7207 bad frames in 60 s before, 0 after.
+With KASAN, an injected vop2_create_crtcs() failure binds on retry without
+a splat (the use-after-free itself was not reproduced), and with VP0 + VP2
+Cluster1 defaults above VP2's primary.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+This does not enforce the TRM rule Chaoyi Chen quoted (one video port's
+layers on one AXI port); overlay planes are unchanged.
+Applies with Chaoyi Chen's 8K series [1]: VP0 keeps Cluster0 and Cluster1.
+
+[1] https://lore.kernel.org/all/20261116084555.1061-4-kernel@airkyi.com/
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
+
 ---
-bod
+Changes in v2:
+- New patch 1: clean up after a failed vop2_create_crtcs() (Sashiko).
+- Patch 2: primary planes get the lowest default zpos (Sashiko).
+- Patch 2: commit message states overlays and VP0+VP1 boards are
+  unchanged (Sashiko).
+- Patch 2: drop the Fixes tag; mainline cannot reach this load.
+- Link to v1: https://patch.msgid.link/20261121-vop2-axi-primary-v1-1-8d5c74905207@gmail.com
+
+---
+Arun Iyengar (2):
+      drm/rockchip: vop2: Clean up after a failed vop2_create_crtcs()
+      drm/rockchip: vop2: Give each RK3588 video port its own cluster
+
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 43 +++++++++++++++++++---------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
+---
+base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
+change-id: 20261121-vop2-axi-primary-971fcba0d98e
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
