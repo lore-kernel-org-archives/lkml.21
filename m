@@ -1,100 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.57
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145710;
-	b=Qyw7opZFTjVqpOS3Xp+nWA2LtZO1lbz5ddepIwmZZEcW33MDFeKfGJg+qnMYA0qku3mf
-	 b2TyGFsYb1KBOyIK5C2AJLr07ZF4SZsOgqTC+JrfocIFKVs5Ls2PxafqMWRfsKX7P0Y9F
-	 SK6i8IG2fNeGHT5helysgHiRFy6OapMHUocryKbEDaySGUwQLGm0wTTSEfMzVgo7GQg7T
-	 cDDkMmse0dREy5/URqWl75K2kdc3yKztHcsY4pYxTv5Y/nhJbk/z6RYNstXwSHR+dpm+O
-	 /a2/wv3ELPyEF18fJxLcheqwhzNr7phY1Wb4czPrjJ95B8O0ehUUMhGDoJmvE70++DA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145710;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
-	b=kr6/RjtsgNW3HDuAWwSQDtYF4RVsiIAwNw6O5/rA3cmJWa/bJJSpgVDjCC6iR/nuF9MW
-	 uES7LQFXKTptXSntrCIjrCBfBJhJmhjZPvwKHQ0isGywnk8TOBQPlOYE32nIQuEPM6b7Y
-	 zrhglrV1J2uzEs4ELDRvCA1pl5IxLxIUoiAPi4f7td+RM/vd9RWDi+dZpTJrp1s7b8dlQ
-	 mx/XK5fwHIWL5vf7YqcrBq/A1lbhmcHkEYyLGoHVMX5Uz1oU0aml+KmSlnAflWB/vFCm2
-	 rXZ5H2zZhDCwncZu/NQKg6EnMU9QEVeroKI9f67ypdN611hd2SvjRYPUgo/mZOPB0sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sXUJ0K5T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.57
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013057.outbound.protection.outlook.com [40.93.196.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.67
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796145714;
+	b=XdUwB9CjMY6x4tOk6kuD+a0X5rhlIWzSZ80n8WV7KoVJHmLBWgPiZRUbF50t6wcvwDXC
+	 8q4T9mlGKl3fR+dPv7LdOWiU3MawMcwWGkJHMsBZmqSxGW0k2KWUe00WbR+q0RzQwIeJ/
+	 Td6aYQuc/e3d5ys7jZRNxe1Yh8v2pN24rTmtdu7t+CD1hbBrGqyNXMoOa8ud/ma7L8DaS
+	 +dqYb458HInAVWhTq+gTIkpf5BTQQc4EOm1vDtNHF7kXBdF1p2gqKFSyfG3jiqKTevj6L
+	 JioCmHjwKIyMqFijgvhFXWZc4dhkJGK3QtdaQRATjYtONT1gQq76yGl+5C5gdP/g++Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=QnyPjKAi+Fzkbottgrw7vWGzJ1lepAXFBW1f7CUorb0=;
+	b=enV8jueux9c+J6PHsOW+RDoig3cIFUpeYu9IWapVu/XUTHb9m1SzZD+/ZGoFkCJpE3YJ
+	 e5PVHW1KmdoT/IXVCfMFi+qD54BJ6W7xvFnNDGsB9Oyc4+FiTXCi5H1X2Ox+VejNtmfyn
+	 6WFpmNySWcOfhLvwLnAGfAs2DnapGkVs78XSgzY3JqNC1reGH1nXgKOfnUJ908zsWQfmg
+	 AZpwhngv6SAL4Mty3t9LOl8epIkbBc5Y2wd2sd+4bLd63h0wUFLcsibw0l3ZuTBSiglTU
+	 Qb+wiWPtL88boRD89liylRmqP0mrccGQFFQQ0G9mWWhn31qIOak99mN3sRCV2fDcmLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDOUvtXK;
+	arc=none smtp.remote-ip=74.125.224.67
+Received: from mail-yx1-f67.google.com (mail-yx1-f67.google.com [74.125.224.67])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A09606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A09606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB93B606A692
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB93B606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sXUJ0K5T
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OeecNH9KqWZ+Enwms89zO95QZWlNeR0CajZ8HeDLeGUd+HF8Tm+8YO1NVuKGEsxNX63JAML/4ayASAVt8wI2asMfXYCiadRevJ1Y8B6urXsKrTRUzoYTlFQ18p9FbRfJk/zu391YWT3KyTQEvgEs61GNwnOCCU1og2OpZ7OPcLk1EpSenccqOQQBazblRbD5m38f83rpODPx3kKl3UGacqCevIgEyYu/Plic/KdDcjLLHwLaOsy4lhe/K4y46LV0UpeCv8T83varT5hZB4pqBENCd8l2EvUBix/HTskCp9fHe0ZWWZN7tcVyCAM8aiIZl1n59Zy2fPcdNjVO4ZLqxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
- b=RKU2v04cV/Qo5tPmbI2PmchMRACGTS8KvE/BejP8fZ8EiOfkP3981YSIrT1oK+cwTVyGm7D34kLf6nJxZJF1cHXYHnM2dmQ/HhqvAhX+bcAmYYQ45Vm3NV0hRWQ7rPpdMRgEyNnQGxnFTOFp5N3HLVJmXE1fi9yHw/pcp/kY0tcUn6/MnPab0Y91tebZkbwADOqOfD/xW6l9MkrUyOVPvXpHmPizbN1UGewYtmNP0bvWHti++nWOjkU0M1+6iFIKSp30Hybyf5xuPnOd2s6fG2IS74T92BF5vAgJY9LC/KJboGyncPNgNHr6zBtUvkUj7tqfBYLlCMjHSkn+jCuMUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
- b=sXUJ0K5TS49rlCHuryUGAkLkPtGv4yXiwS1pptIe2VwfeZ9mx0b/krh1sxGwDuDrNkcuw8mKca/H7W1+ihJGqPG21qKI1sZD68LPR6JDsdODUn//lTtCQsZwGh4rD6fQoEvaZ3USHr05OcP5FHlZumG7m7jA5D6R73ij8TVUVLU=
-Received: from DSSP222CA0011.NAMP222.PROD.OUTLOOK.COM (2603:10b6:8:3d4::10) by
- SJ2PR12MB8806.namprd12.prod.outlook.com (2603:10b6:a03:4d0::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Tue, 1 Dec 2026 17:21:42 +0000
-Received: from DS2PEPF00006E26.namprd05.prod.outlook.com
- (2603:10b6:8:3d4:cafe::84) by DSSP222CA0011.outlook.office365.com
- (2603:10b6:8:3d4::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 17:21:41 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- DS2PEPF00006E26.mail.protection.outlook.com (10.167.23.219) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:21:41 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 11:21:41 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 11:21:41 -0600
-Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 11:21:40 -0600
-Message-ID: <e94dfe10-5012-71a5-eb76-88d424532ea1@amd.com>
-Date: Tue, 1 Dec 2026 09:21:40 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDOUvtXK
+Received: by mail-yx1-f67.google.com with SMTP id 956f58d0204a3-67583c777abso12810539d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:21:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796145712; x=1796750512; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QnyPjKAi+Fzkbottgrw7vWGzJ1lepAXFBW1f7CUorb0=;
+        b=lDOUvtXKtfRKafGZzerqcZdlhVThzWydyBqdWbkE1m1HQ9tJP8Oix//FKwSPcjc8XB
+         YR29ILumRvgFSfsNOP48Y7Ey2ydwYKPe9xIKnxycZpAFTx4cTsLBXYTLwZAj3hZQrSBW
+         j0CWer6oBth4Yb+VkiA5M6YtIY84PRuMuqwhvZ8yd4kzP/ZoQlqrEZpjBHajpl32zjGg
+         e7ZXD23chVluaRp3Y7Ool1ACxBlaFMUxHH33cTyrGN7YCBynbVjY8fJwQ0KjJvEkBExI
+         adcCGIpaCs4TZbE3Vk+vr6Uf4532qqW3KUIyakAfJ8JSKivykk1hdZdf2PbNueNknBkd
+         pWVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796145712; x=1796750512;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QnyPjKAi+Fzkbottgrw7vWGzJ1lepAXFBW1f7CUorb0=;
+        b=jRXiVrj99gG8xpS39rFtceZQJz5gEfvfLN3cLmBjd8jeuu6l4hv0OIHTjcycsF6Bql
+         dpux3+CS344/B10yLraeiij1a1bPo1NQHKMW9MEjk8O49/gTFxRQ1YipJQrbROaYuwuf
+         DnAdDgevlRQvLGlFGCQjddZQsxFt3cZREPL/HQ8ALOv7Wwk+RZjCy4pPGimGpLykpSrj
+         cWbBjAlX7kcsfV9/QXFe1V5FLr89IIsnRAtYBiJFN5d9vAI5KWknRDZ0igIYji/5mYIl
+         nA1locM65eLIH4vBUGUoIxUSU6VXRs0uR3KVeSS4t4D85riquXReA16OrMRaAOdF6dv9
+         9YZQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/Nq2+VFckcyofxrFDOZK/NkaKhkEag6UXCx5ViU/ricq7ugnCDtc4GwkWv24YUhlh0EwMkSZDZzMRRkA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+96see7wDW99OoXnDQtfTuVxNGagsKQb7ze6D1ta+wbUVSMxGG
+	lcHoto0aG+xiAdpoIR60SaLd3F0BxBk/I1s2CbzhcUDxN85I1CqiVRk=
+X-Gm-Gg: AZFdTZfyIMWa4zc+I9bODt8/w9iiaCZLpW/BwyJxA513ldQ5XZi1tt2TvKGiTIL245g
+	6ImnXDSO8yAb8kI79vl+/oXUO059RgHFOxhDX+DDchaK2qbw5e17/AFKDaF5/NBLPyWj/rCH2X5
+	RDuVFMODCwA/nszfMv2kIjOj59uTncQ7qLNovI6w02poSADCoo9BtwHptBjji0o41OQlDiWoYZ9
+	wrXyYzsai+I2thqrm26iJh1JcFf/jWVSKoKz9fipxumFaQDxsYaqoNGLRRXCT6v7Vb70eJmyWFT
+	pGvN3qUuZwkIRCcFLTLBlFKXRMNSBE0DCOBZEL93RC37T9So1Ft3U8rZTo05MPnS0vnl+yYbhTf
+	5Ls23o0j1cJX9FkdNt/beLQXaZKj3m0HgUIkerEzbZexZWrGbaduUDEVHs5DO2DnTK+qImwtVHY
+	qsB0aQ6SKqEDtqfy9Iwmw7bcQG1Lkf8qilh/wBAsAdbmz7MAiADQkR8i0sDr0GEstPe5W4dAeRL
+	Y9buFq4eCRcolMB8KUE1iH1mHPt0X3YU1oi5jjYvXkgGtWKHt0eXKAGwi8zUse1T/lHqx8MAOUQ
+	Z/oYi7w4zHd/WzwCKOGSyOlhdbzyrQlEMWYh+iyZO1fWEUtxoFA+SfJdsCKQ+Dk49g7BKGTi
+X-Received: by 2002:a05:690e:11c5:b0:67d:a3c2:c95 with SMTP id 956f58d0204a3-67dec2bd130mr16114257d50.3.1796145711131;
+        Tue, 01 Dec 2026 09:21:51 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:c458:4faf:63d8:2884])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3353258sm17442001d50.9.2026.12.01.09.21.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 09:21:50 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: "Lynch, Nathan" <nathan.lynch@amd.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	David Rientjes <rientjes@google.com>,
+	John.Kariuki@amd.com,
+	Jonathan Cameron <jic23@kernel.org>,
+	Kinsey Ho <kinseyho@google.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	PradeepVineshReddy.Kodamati@amd.com,
+	Shivank Garg <shivankg@amd.com>,
+	Stephen Bates <Stephen.Bates@amd.com>,
+	Tycho Andersen <tycho@kernel.org>,
+	Wei Huang <wei.huang2@amd.com>,
+	Wei Xu <weixugc@google.com>,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 00/25] dmaengine: Smart Data Accelerator Interface (SDXI) basic support
+Date: Tue,  1 Dec 2026 09:21:47 -0800
+Message-ID: <20261201172147.90681-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <7913b752-ab8b-474c-8841-69674de2ff8f@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com> <20261130182942.82006-1-ravis.opensrc@gmail.com> <7913b752-ab8b-474c-8841-69674de2ff8f@amd.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,268 +114,1197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH V2 5/5] accel/amdxdna: Recover hung AIE4 contexts
-Content-Language: en-US
-To: David Zhang <yidong.zhang@amd.com>, <quic_jhugo@quicinc.com>,
-	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>, <ogabbay@kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-CC: <sonal.santan@amd.com>, <mario.limonciello@amd.com>
-References: <yidong.zhang@amd.com>
- <20261130225904.1103363-1-yidong.zhang@amd.com>
- <20261130225904.1103363-6-yidong.zhang@amd.com>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <20261130225904.1103363-6-yidong.zhang@amd.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E26:EE_|SJ2PR12MB8806:EE_
-X-MS-Office365-Filtering-Correlation-Id: c8796da9-f3f6-47be-2391-08df4fcf9106
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|4143699003|18002099003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	ILM9nDOEahUdcQ06nslp5xsCY7m1jISa6Yliqb2ZAVLMmZyh+/Y9AkWpAtUq+3a1gZweBYzNDQbtgT41kwKpuO45P+UdANKU5n5tjU9o8q5wzyTxxMF9hhKbgv0ZTWLADg16CZ9Bh5rzv78+FUDi4FcHygNF4xVFPeCWF0+hQ3kBVcuqqmqi47TyzMRCBsM1AxM+G8JY4wlP033XSDtc/RnagCIkl0cStrhrOiS6F+KLdvTxoVGjeV2i7xJRAb8/2EGISgiZ4EZjKQ7CtS9zG5PY6LaREdZq+HQ9EZWwevL4nv/8qM5Y73KszmGTT8cdb1RvGa07FJRzCx5wNH4DIGISTcYxPTpNEgRrFWRZgKzUoETwBzgNvnCyzALgdEdIIQU6fXOtyIOghiBU4TWe/fo9k7prnX+thF4M+BFQ+z4cT0fbNDv+XLbtahPdrZ+DczSaFd6ko86OqjEElJgRto1uSRLI7JAFvwVZ1TxrTxeRS0dLIfaoRhrTB0cjpukGvuI1urtjf1cgmz9unbkxBtLWmVkGV+XKs/fe+v3u57T6O7ugcKvwq9EI6KtTyaHv4K7quQxeDeuD6FWFytoYNH1mvPjWte4FxvA4/ilcYmM08nwSZGzWmxVaGmHAYY7IAid9YcYD/wD7jV3rqsWXOa7y21wc8b34UzHYnp2XYKMXc8xkjjJDyLc3eVcrOTiJeKrmPCrprW8VbTqNcfjUUA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ZPG0zvONWmUUQA191xAI3vaTQQBkZYB/55hY6nDk8tt6klPLHkv4YTQFAk0IJv7vOtTdYh+r24xm7DL0OMBOP/4jv2sTvjOa1CkH36uZHBy6GITa8SRJXZO+5R+1pYI9A3kXfejPtHZv4FKDYODnZ9UrfE+MP9qs7nhpALnUM1JQRmraEsU9DUY1+LYHbIbTbHNiYSEwPnI4wWM2G9ClSF5OQqnqR2Xp0m9qb0i/3ctakPGu4ijJI0bNYhdKZxegktxebzo+fFNOabJyq7t++rsn9jXF1/x8m6eIp5HeW8vMJQ5GR1fh8qwxXY2urDM9mHZixHVT3HuUVqgchhq0Hsbolo/ico7xJVAy6NeFltxvdx+qOJZaKmkFqdjtSyllTdVIeOKrX+s2DFFB3wXzm2RZ4kv7Hdy6mg2FdDxwE8qjtPetZ88ZHzQxA2txzt2Z
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:21:41.9061
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c8796da9-f3f6-47be-2391-08df4fcf9106
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E26.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8806
+Content-Transfer-Encoding: 8bit
 
+On Mon, 30 Nov 2026 17:21:03 -0600, Nathan Lynch wrote:
+> Thanks for sharing these results Ravi. Can you share the code for this
+> workload, or at least give us more detail about how the transactions are
+> submitted to the engine?
 
-On 11/30/26 14:59, David Zhang wrote:
-> The driver checks for a context job hung in firmware, so that the job
-> does not hang inside firmware. Detect the hang the same way as the
-> passive TDR detection in AIE2.
->
-> Signed-off-by: David Zhang <yidong.zhang@amd.com>
-> ---
->   drivers/accel/amdxdna/aie4_ctx.c   | 20 ++++++++---
->   drivers/accel/amdxdna/aie4_error.c | 53 ++++++++++++++++++++++++++++--
->   drivers/accel/amdxdna/aie4_pci.c   |  2 ++
->   drivers/accel/amdxdna/aie4_pci.h   |  6 ++++
->   4 files changed, 74 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/accel/amdxdna/aie4_ctx.c b/drivers/accel/amdxdna/aie4_ctx.c
-> index 9f61fcd6e518..25c801a89488 100644
-> --- a/drivers/accel/amdxdna/aie4_ctx.c
-> +++ b/drivers/accel/amdxdna/aie4_ctx.c
-> @@ -27,7 +27,7 @@
->   
->   #define CTX_INVALID_ID			(~0U)
->   #define CTX_INVALID_DOORBELL		AMDXDNA_INVALID_DOORBELL_OFFSET
-> -#define AIE4_JOB_TIMEOUT_MS		2000
-> +#define AIE4_JOB_TIMEOUT_MS		10000
->   
->   static void job_worker(struct work_struct *work);
->   
-> @@ -960,6 +960,7 @@ static void job_done(struct amdxdna_sched_job *job)
->   
->   static void job_complete(struct amdxdna_sched_job *job)
->   {
-> +	AIE4_UPDATE_LAST_ACTIVE_TS(job->hwctx->client->xdna->dev_handle);
->   	job_done(job);
->   }
->   
-> @@ -1090,8 +1091,16 @@ static bool aie4_hwctx_take_fault(struct amdxdna_hwctx *hwctx,
->   	return fault;
->   }
->   
-> +bool aie4_hwctx_job_hung(struct amdxdna_hwctx *hwctx, u64 seq)
-> +{
-> +	unsigned long last = READ_ONCE(hwctx->client->xdna->dev_handle->last_signal_ts);
-> +
-> +	return AIE4_HWCTX_CONNECTED(hwctx) && get_read_index(hwctx) <= seq &&
-> +	       time_after_eq(jiffies, last + msecs_to_jiffies(AIE4_JOB_TIMEOUT_MS));
-> +}
-> +
->   /*
-> - * Stop a context whose running job timed out, so the NPU no longer
-> + * Reset a context whose running job timed out, so the NPU no longer
->    * accesses the job BOs before the worker aborts the jobs and signals
->    * their fences. Paths holding dev_lock flush this worker, so do not
->    * block on dev_lock; if it is busy, wait for another timeout period.
-> @@ -1104,9 +1113,9 @@ static void job_timeout(struct amdxdna_hwctx *hwctx, struct amdxdna_sched_job *j
->   		return;
->   
->   	/* The job may have completed or the context disconnected meanwhile. */
-> -	if (AIE4_HWCTX_CONNECTED(hwctx) && get_read_index(hwctx) <= job->seq) {
-> +	if (aie4_hwctx_job_hung(hwctx, job->seq)) {
->   		XDNA_ERR(xdna, "hwctx %s job %llu timed out", hwctx->name, job->seq);
-> -		aie4_hwctx_stop(hwctx);
-> +		aie4_ctx_hung_queue(hwctx, job->seq);
->   	}
->   	mutex_unlock(&xdna->dev_lock);
->   }
-> @@ -1214,6 +1223,9 @@ void aie4_hwctx_reset(struct amdxdna_hwctx *hwctx,
->   		XDNA_ERR(xdna, "Failed to create hwctx %s after reset, ret %d",
->   			 hwctx->name, ret);
->   
-> +	/* Give every context a full timeout after the reset. */
-> +	AIE4_UPDATE_LAST_ACTIVE_TS(xdna->dev_handle);
-> +
->   	mutex_lock(&priv->io_lock);
->   	priv->reset_fault = false;
->   	WRITE_ONCE(priv->resetting, false);
-> diff --git a/drivers/accel/amdxdna/aie4_error.c b/drivers/accel/amdxdna/aie4_error.c
-> index 9ca99af3e2c1..56132fc14d46 100644
-> --- a/drivers/accel/amdxdna/aie4_error.c
-> +++ b/drivers/accel/amdxdna/aie4_error.c
-> @@ -148,7 +148,8 @@ static void aie4_record_async_error(struct amdxdna_dev_hdl *ndev,
->   
->   /* Reset the context with firmware ID ctx_id that existed at generation gen. */
->   static void aie4_reset_hwctx_by_id(struct amdxdna_dev_hdl *ndev, u32 ctx_id,
-> -				   u64 gen, const struct aie4_async_ctx_error *ctx_err)
-> +				   u64 gen, bool timeout, u64 seq,
-> +				   const struct aie4_async_ctx_error *ctx_err)
->   {
->   	struct amdxdna_dev *xdna = ndev->aie.xdna;
->   	bool found = false;
-> @@ -166,6 +167,11 @@ static void aie4_reset_hwctx_by_id(struct amdxdna_dev_hdl *ndev, u32 ctx_id,
->   			    hwctx->priv->gen > gen)
->   				continue;
->   			found = true;
-> +			if (timeout && !aie4_hwctx_job_hung(hwctx, seq))
-> +				break;
-> +			if (timeout)
-> +				aie4_record_async_error(ndev, AMDXDNA_ERROR_NUM_KDS_EXEC,
-> +							0, ctx_id);
->   			aie4_hwctx_reset(hwctx, ctx_err);
->   			break;
->   		}
-> @@ -230,7 +236,7 @@ static void aie4_async_ctx_error(struct aie4_async_event *e)
->   	aie4_record_async_error(ndev, aie4_ctx_error_num(ctx_err->error_type),
->   				ctx_status, ctx_id);
->   
-> -	aie4_reset_hwctx_by_id(ndev, ctx_id, e->resp_ctx_gen, ctx_err);
-> +	aie4_reset_hwctx_by_id(ndev, ctx_id, e->resp_ctx_gen, false, 0, ctx_err);
->   }
->   
->   static void aie4_async_event_report(struct aie4_async_event *e)
-> @@ -439,7 +445,7 @@ static void aie4_async_note_worker(struct work_struct *work)
->   
->   	/* There is no report, so record it like a job timeout. */
->   	aie4_record_async_error(ndev, AMDXDNA_ERROR_NUM_KDS_EXEC, 0, note->ctx_id);
-> -	aie4_reset_hwctx_by_id(ndev, note->ctx_id, note->ctx_gen, NULL);
-> +	aie4_reset_hwctx_by_id(ndev, note->ctx_id, note->ctx_gen, false, 0, NULL);
->   
->   unlock:
->   	mutex_unlock(&xdna->dev_lock);
-> @@ -511,3 +517,44 @@ int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size
->   	queue_work(events->wq, &note->work);
->   	return 0;
->   }
-> +
-> +struct aie4_ctx_hung_work {
-> +	struct work_struct	work;
-> +	struct amdxdna_dev_hdl	*ndev;
-> +	u32			ctx_id;
-> +	u64			ctx_gen;
-> +	u64			seq;
-> +};
-> +
-> +static void aie4_ctx_hung_worker(struct work_struct *work)
-> +{
-> +	struct aie4_ctx_hung_work *tw = container_of(work, struct aie4_ctx_hung_work, work);
-> +	struct amdxdna_dev *xdna = tw->ndev->aie.xdna;
-> +
-> +	mutex_lock(&xdna->dev_lock);
-> +	aie4_reset_hwctx_by_id(tw->ndev, tw->ctx_id, tw->ctx_gen, true, tw->seq, NULL);
-> +	mutex_unlock(&xdna->dev_lock);
-> +
-> +	kfree(tw);
-> +}
-> +
-> +void aie4_ctx_hung_queue(struct amdxdna_hwctx *hwctx, u64 seq)
-> +{
-> +	struct amdxdna_dev_hdl *ndev = hwctx->client->xdna->dev_handle;
-> +	struct aie4_ctx_hung_work *tw;
-> +
-> +	if (!ndev->async_events)
-> +		return;
-> +
-> +	/* Runs on the fence-signalling path under dev_lock; do not reclaim. */
-> +	tw = kzalloc_obj(*tw, GFP_NOWAIT);
-> +	if (!tw)
-> +		return;
-> +
-> +	tw->ndev = ndev;
-> +	tw->ctx_id = READ_ONCE(hwctx->priv->hw_ctx_id);
-> +	tw->ctx_gen = READ_ONCE(hwctx->priv->gen);
-> +	tw->seq = seq;
-> +	INIT_WORK(&tw->work, aie4_ctx_hung_worker);
-> +	queue_work(ndev->async_events->wq, &tw->work);
-> +}
-> diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
-> index 78a739573ad3..ebb87afa6afb 100644
-> --- a/drivers/accel/amdxdna/aie4_pci.c
-> +++ b/drivers/accel/amdxdna/aie4_pci.c
-> @@ -499,6 +499,7 @@ static int aie4_vf_hw_start(struct amdxdna_dev_hdl *ndev)
->   	if (ret)
->   		goto partition_fini;
->   
-> +	AIE4_UPDATE_LAST_ACTIVE_TS(ndev);
->   	return 0;
->   
->   partition_fini:
-> @@ -551,6 +552,7 @@ static int aie4_classic_hw_start(struct amdxdna_dev_hdl *ndev)
->   	if (ret)
->   		goto partition_fini;
->   
-> +	AIE4_UPDATE_LAST_ACTIVE_TS(ndev);
->   	return 0;
->   
->   partition_fini:
-> diff --git a/drivers/accel/amdxdna/aie4_pci.h b/drivers/accel/amdxdna/aie4_pci.h
-> index 6da2810c3fb4..6d572c6f9ad2 100644
-> --- a/drivers/accel/amdxdna/aie4_pci.h
-> +++ b/drivers/accel/amdxdna/aie4_pci.h
-> @@ -87,6 +87,8 @@ struct amdxdna_hwctx_priv {
->   #define AIE4_HWCTX_CONNECTED(hwctx)	(!!READ_ONCE((hwctx)->priv->cert_comp))
->   /* Set while a reset runs, and kept if the reset left the context dead. */
->   #define AIE4_HWCTX_HAS_RESET(hwctx)	READ_ONCE((hwctx)->priv->has_reset)
-> +/* Update the time stamp of the last device activity. */
-> +#define AIE4_UPDATE_LAST_ACTIVE_TS(ndev)	WRITE_ONCE((ndev)->last_signal_ts, jiffies)
->   
->   struct amdxdna_dev_priv {
->   	const char              *npufw_path;
-> @@ -143,6 +145,8 @@ struct amdxdna_dev_hdl {
->   	/* Context switch hysteresis timeout in microseconds. */
->   	u32				ctx_switch_hysteresis_us;
->   
-> +	/* jiffies of the last device activity: job completion, start or reset */
-> +	unsigned long			last_signal_ts;
->   	/* Bumped on each firmware context creation, under dev_lock. */
->   	u64				ctx_gen;
->   	/* Last context error reported by firmware, under dev_lock. */
-> @@ -161,6 +165,7 @@ int aie4_async_events_alloc(struct amdxdna_dev_hdl *ndev, u32 num_events);
->   void aie4_async_events_free(struct amdxdna_dev_hdl *ndev);
->   int aie4_async_events_register(struct amdxdna_dev_hdl *ndev, u32 num_events);
->   void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev);
-> +void aie4_ctx_hung_queue(struct amdxdna_hwctx *hwctx, u64 seq);
->   int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size);
->   
->   /* aie4_message.c */
-> @@ -214,6 +219,7 @@ int aie4_hwctx_config(struct amdxdna_hwctx *hwctx, u32 type, u64 value,
->   int aie4_hwctx_sync_debug_bo(struct amdxdna_hwctx *hwctx, u32 debug_bo_hdl);
->   void aie4_hwctx_reset(struct amdxdna_hwctx *hwctx,
->   		      const struct aie4_async_ctx_error *ctx_err);
-> +bool aie4_hwctx_job_hung(struct amdxdna_hwctx *hwctx, u64 seq);
-Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
->   
->   /* aie4_pci.c */
->   void aie4_hwctx_suspend_all(struct amdxdna_dev_hdl *ndev, int clean_jobs);
+Hi Nathan,
+
+Sure. The workload is a small test kernel module that uses the
+dmaengine client API directly. The patch below adds it, together with
+tools/dma/dma-copy-bench.sh:
+- It applies on mm-new 6ec534d64f85, with or without the v4 series,
+  with "git am --scissors". Build the module with
+  CONFIG_DMA_COPY_BENCH=m.
+- Run with no arguments, the script finds the memcpy provider and the
+  DRAM and CPU-less NUMA nodes, runs the same sweep, and prints the
+  table in the same format as my earlier mail. A full sweep takes
+  under 3 minutes.
+
+Setup: mm-new 6ec534d64f85 plus the 25 v4 patches only.
+
+How the module submits the copies:
+- Each channel comes from dma_request_channel() with DMA_MEMCPY and
+  is driven by its own kthread, on a CPU of the DRAM node.
+- Each thread copies one buffer of the copy size again and again. The
+  buffer is physically contiguous on the source node, and its copy
+  goes to one on the destination node. Both are mapped once.
+- Each copy is one descriptor, prepared with DMA_PREP_INTERRUPT and a
+  completion callback, then submitted with dma_async_issue_pending().
+  The thread waits for the callback before it submits the next copy.
+- So each channel has exactly one copy in flight. The 1-channel rows
+  are therefore one round trip per copy: for 2 MiB at about 41 GB/s,
+  about 52 us.
+- The module also takes an optional queue depth. With two copies in
+  flight, one channel reaches about 44 GB/s DRAM->CXL and 45 GB/s
+  CXL->DRAM at 2 MiB, against 39-41 GB/s with one. At 64 KiB, two
+  copies in flight about double one channel.
+- From 4 channels at 2 MiB, the depth changes nothing. Calling
+  dma_async_issue_pending() once per batch instead of once per
+  descriptor did not help.
+
+How the table is measured:
+- GB/s = total bytes / the time from the first submit to the last
+  completion over all channels.
+- For the posted table, each run was 100,000 copies in bursts of up
+  to 10 s, with the time summed over the bursts. The script's default
+  of about 2 s per run gives the same numbers, within the variation
+  below.
+- The throughput runs compare only the first and last copy of each
+  burst with the source. Separate runs compared every copy. All
+  16.2 M copies completed with DMA_COMPLETE, and 0 of the compared
+  copies mismatched.
+- On this host the rows with small copies (4 KiB, and 64 KiB at 1 or
+  4 channels) vary by up to about 20 % between runs. The 2 MiB rows
+  and the 64 KiB 16-channel row stay within 3 %.
+- The numbers are indicative and will differ between setups, for
+  example with the platform and the CXL device.
+
+Thanks,
+Ravi
+
+-- >8 --
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Subject: [PATCH] dmaengine: add a copy throughput test module and script
+
+Add dma-copy-bench, a test module that measures the memcpy throughput
+of DMA engine channels, and tools/dma/dma-copy-bench.sh, which runs a
+sweep with it. The result is the bytes copied over all channels,
+divided by the time from the start of the first copy to the end of the
+last one.
+
+Each channel is driven by one kthread on a CPU of the DRAM node. The
+source and destination buffers are placed on chosen NUMA nodes and
+mapped once. Every descriptor has a completion callback. By default a
+channel has one copy in flight; DEPTH allows more, each with its own
+buffers.
+
+The script finds the DMA devices with memcpy channels and the DRAM and
+memory-only NUMA nodes, loads the module, and runs copy sizes x
+channel counts x DRAM->DRAM, DRAM->far and far->DRAM. It prints a
+table of the median GB/s over the runs. -h lists the options.
+
+Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+---
+ MAINTAINERS                  |   1 +
+ drivers/dma/Kconfig          |   9 +
+ drivers/dma/Makefile         |   1 +
+ drivers/dma/dma-copy-bench.c | 518 ++++++++++++++++++++++++++++++++++
+ tools/dma/dma-copy-bench.sh  | 526 +++++++++++++++++++++++++++++++++++
+ 5 files changed, 1055 insertions(+)
+ create mode 100644 drivers/dma/dma-copy-bench.c
+ create mode 100755 tools/dma/dma-copy-bench.sh
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ce05a32..7d1488e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7898,6 +7898,7 @@ F:	include/dt-bindings/dma/
+ F:	include/linux/dma/
+ F:	include/linux/dmaengine.h
+ F:	include/linux/of_dma.h
++F:	tools/dma/dma-copy-bench.sh
+ 
+ DMA MAPPING BENCHMARK
+ M:	Barry Song <baohua@kernel.org>
+diff --git a/drivers/dma/Kconfig b/drivers/dma/Kconfig
+index 01f96a8..a7db036 100644
+--- a/drivers/dma/Kconfig
++++ b/drivers/dma/Kconfig
+@@ -797,6 +797,15 @@ config DMATEST
+ 	  Simple DMA test client. Say N unless you're debugging a
+ 	  DMA Device driver.
+ 
++config DMA_COPY_BENCH
++	tristate "DMA copy throughput test"
++	depends on DMA_ENGINE
++	help
++	  Test module that measures the memcpy throughput of DMA channels,
++	  with a chosen number of descriptors in flight per channel. Results
++	  are reported through debugfs. Say N unless you are measuring a DMA
++	  device driver.
++
+ config DMA_ENGINE_RAID
+ 	bool
+ 
+diff --git a/drivers/dma/Makefile b/drivers/dma/Makefile
+index f62d12b..3cf2ab6 100644
+--- a/drivers/dma/Makefile
++++ b/drivers/dma/Makefile
+@@ -11,6 +11,7 @@ obj-$(CONFIG_DMA_OF) += of-dma.o
+ 
+ #dmatest
+ obj-$(CONFIG_DMATEST) += dmatest.o
++obj-$(CONFIG_DMA_COPY_BENCH) += dma-copy-bench.o
+ 
+ #devices
+ obj-$(CONFIG_ALTERA_MSGDMA) += altera-msgdma.o
+diff --git a/drivers/dma/dma-copy-bench.c b/drivers/dma/dma-copy-bench.c
+new file mode 100644
+index 0000000..7d1c50a
+--- /dev/null
++++ b/drivers/dma/dma-copy-bench.c
+@@ -0,0 +1,518 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * DMA engine copy throughput test.
++ *
++ * Each channel is driven by one kthread that keeps up to DEPTH memcpy
++ * descriptors in flight. Each of them copies between its own pair of
++ * buffers. A new descriptor is submitted when the oldest one completes.
++ *
++ *   echo "SRCNODE DSTNODE SIZE ITERS_PER_CHAN NCHAN VERIFY_EVERY [DEPTH [BATCH]]" \
++ * > /sys/kernel/debug/dma-copy-bench/run
++ *   cat /sys/kernel/debug/dma-copy-bench/result
++ *
++ * VERIFY_EVERY = N checks the data of every Nth copy and of the last copy
++ * of each channel; 0 disables the check. DEPTH defaults to 1. BATCH = 1
++ * issues the pending descriptors once per DEPTH submissions instead of
++ * after each one.
++ */
++
++#include <linux/completion.h>
++#include <linux/cpumask.h>
++#include <linux/debugfs.h>
++#include <linux/dma-mapping.h>
++#include <linux/dmaengine.h>
++#include <linux/kthread.h>
++#include <linux/ktime.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/nodemask.h>
++#include <linux/seq_file.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/topology.h>
++#include <linux/uaccess.h>
++
++#define BENCH_MAX_CHANS 64
++#define BENCH_MAX_DEPTH 64
++#define BENCH_TIMEOUT_MS 10000
++
++static char *device = "";
++module_param(device, charp, 0444);
++MODULE_PARM_DESC(device,
++		 "Use only channels of this DMA device (dev_name), empty: any");
++
++static int cpu_node;
++module_param(cpu_node, int, 0444);
++MODULE_PARM_DESC(cpu_node, "Run the test threads on CPUs of this NUMA node");
++
++struct bench_slot {
++	struct page *sp, *dp;
++	dma_addr_t sd, dd;
++	struct completion done;
++	dma_cookie_t ck;
++	long seq;
++	bool busy, ver;
++};
++
++struct bench_chan {
++	struct task_struct *task;
++	struct dma_chan *ch;
++	char name[32];
++	struct bench_slot *slots;
++	int depth;
++	bool batch;
++	size_t size;
++	long iters, verify_every;
++	long done, errs, vfail;
++	int inflight;
++	ktime_t busy0;
++	s64 dma_ns;
++	s64 first_ns, last_ns;
++	struct completion fin;
++	struct completion *go;
++};
++
++struct bench_result {
++	int src_node, dst_node;
++	size_t size;
++	long iters, verify_every;
++	int depth;
++	bool batch;
++	int nchan;
++	int ret;
++	struct bench_chan chans[] __counted_by(nchan);
++};
++
++static struct dentry *bench_dir;
++static struct bench_result *bench_res;
++static DEFINE_MUTEX(bench_lock);
++
++static bool bench_filter(struct dma_chan *chan, void *param)
++{
++	return !*device || !strcmp(dev_name(chan->device->dev), device);
++}
++
++static void bench_copy_done(void *arg)
++{
++	complete(arg);
++}
++
++/* Prepare and submit one copy into a free slot. */
++static int bench_submit(struct bench_chan *t, struct bench_slot *sl)
++{
++	struct dma_async_tx_descriptor *tx;
++
++	reinit_completion(&sl->done);
++	tx = dmaengine_prep_dma_memcpy(t->ch, sl->dd, sl->sd, t->size,
++				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
++	if (!tx)
++		return -ENOMEM;
++	tx->callback = bench_copy_done;
++	tx->callback_param = &sl->done;
++	sl->ck = dmaengine_submit(tx);
++	if (dma_submit_error(sl->ck))
++		return -EIO;
++	return 0;
++}
++
++/*
++ * Wait up to tmo jiffies for the copy of a busy slot and account for it.
++ * Returns 0, -ETIMEDOUT or another negative errno. The first timeout
++ * terminates all copies of the channel, so that no callback runs once the
++ * thread has returned. The remaining slots are then reaped with tmo 0.
++ */
++static int bench_reap(struct bench_chan *t, struct bench_slot *sl, long tmo)
++{
++	enum dma_status st;
++	ktime_t t1;
++	int rc = 0;
++
++	sl->busy = false;
++	if (!wait_for_completion_timeout(&sl->done, tmo)) {
++		if (tmo)
++			dmaengine_terminate_sync(t->ch);
++		rc = -ETIMEDOUT;
++	} else {
++		st = dma_async_is_tx_complete(t->ch, sl->ck, NULL, NULL);
++		if (st != DMA_COMPLETE)
++			rc = -EIO;
++	}
++	t1 = ktime_get();
++	/* The channel is busy while at least one of its copies is in flight. */
++	if (!--t->inflight)
++		t->dma_ns += ktime_to_ns(ktime_sub(t1, t->busy0));
++	t->last_ns = ktime_to_ns(t1);
++	if (rc) {
++		t->errs++;
++		return rc;
++	}
++	t->done++;
++	if (sl->ver &&
++	    memcmp(page_address(sl->sp), page_address(sl->dp), t->size))
++		t->vfail++;
++	return 0;
++}
++
++static int bench_thread(void *arg)
++{
++	struct bench_chan *t = arg;
++	long tmo = msecs_to_jiffies(BENCH_TIMEOUT_MS);
++	long i, nsub = 0, nissued = 0;
++	struct bench_slot *sl;
++	ktime_t t0;
++	int j;
++
++	wait_for_completion(t->go);
++
++	for (i = 0; i < t->iters && !kthread_should_stop(); i++) {
++		sl = &t->slots[i % t->depth];
++		if (sl->busy) {
++			/* With BATCH, the oldest copy may not be issued yet. */
++			if (sl->seq >= nissued) {
++				dma_async_issue_pending(t->ch);
++				nissued = nsub;
++			}
++			if (bench_reap(t, sl, tmo) == -ETIMEDOUT) {
++				tmo = 0;
++				break;
++			}
++		}
++
++		sl->ver = t->verify_every &&
++			  (i % t->verify_every == 0 || i == t->iters - 1);
++		if (sl->ver) {
++			u8 *s = page_address(sl->sp), *d = page_address(sl->dp);
++
++			memset(s, (u8)(i * 7 + 1), t->size);
++			s[0] = (u8)i;
++			s[t->size - 1] = (u8)(i >> 8);
++			memset(d, 0, t->size);
++		}
++		t0 = ktime_get();
++		if (!t->first_ns)
++			t->first_ns = ktime_to_ns(t0);
++		if (bench_submit(t, sl)) {
++			t->errs++;
++			continue;
++		}
++		if (!t->inflight++)
++			t->busy0 = t0;
++		sl->busy = true;
++		sl->seq = nsub++;
++		if (!t->batch || nsub - nissued >= t->depth ||
++		    i == t->iters - 1) {
++			dma_async_issue_pending(t->ch);
++			nissued = nsub;
++		}
++	}
++
++	if (nsub > nissued)
++		dma_async_issue_pending(t->ch);
++	/* Collect the copies still in flight, oldest first. */
++	for (j = 0; j < t->depth; j++) {
++		sl = &t->slots[(i + j) % t->depth];
++		if (sl->busy && bench_reap(t, sl, tmo) == -ETIMEDOUT)
++			tmo = 0;
++	}
++	complete(&t->fin);
++	return 0;
++}
++
++/*
++ * Memory that was hot-added as ZONE_MOVABLE, such as CXL memory, is only
++ * reachable by a movable allocation. The buffers are accessed through the
++ * direct map, so highmem pages are refused.
++ */
++static struct page *bench_alloc(int nid, unsigned int order)
++{
++	struct page *page;
++
++	page = alloc_pages_node(
++		nid, GFP_HIGHUSER_MOVABLE | __GFP_THISNODE | __GFP_NOWARN,
++		order);
++	if (page && PageHighMem(page)) {
++		__free_pages(page, order);
++		return NULL;
++	}
++	return page;
++}
++
++static void bench_slot_release(struct device *dev, struct bench_slot *sl,
++			       size_t size, unsigned int order)
++{
++	dma_unmap_page(dev, sl->dd, size, DMA_FROM_DEVICE);
++	dma_unmap_page(dev, sl->sd, size, DMA_TO_DEVICE);
++	__free_pages(sl->dp, order);
++	__free_pages(sl->sp, order);
++}
++
++static int bench_slot_init(struct device *dev, struct bench_slot *sl, int sn,
++			   int dn, size_t size, unsigned int order)
++{
++	sl->sp = bench_alloc(sn, order);
++	if (!sl->sp)
++		return -ENOMEM;
++	sl->dp = bench_alloc(dn, order);
++	if (!sl->dp)
++		goto err_src;
++	sl->sd = dma_map_page(dev, sl->sp, 0, size, DMA_TO_DEVICE);
++	if (dma_mapping_error(dev, sl->sd))
++		goto err_dst;
++	sl->dd = dma_map_page(dev, sl->dp, 0, size, DMA_FROM_DEVICE);
++	if (dma_mapping_error(dev, sl->dd))
++		goto err_unmap;
++	init_completion(&sl->done);
++	return 0;
++
++err_unmap:
++	dma_unmap_page(dev, sl->sd, size, DMA_TO_DEVICE);
++err_dst:
++	__free_pages(sl->dp, order);
++err_src:
++	__free_pages(sl->sp, order);
++	return -ENOMEM;
++}
++
++static int bench_chan_init(struct bench_chan *bc, int sn, int dn,
++			   unsigned int order)
++{
++	struct device *dev;
++	dma_cap_mask_t mask;
++	int i, ret = -ENOMEM;
++
++	dma_cap_zero(mask);
++	dma_cap_set(DMA_MEMCPY, mask);
++	bc->ch = dma_request_channel(mask, bench_filter, NULL);
++	if (!bc->ch)
++		return -ENODEV;
++	strscpy(bc->name, dma_chan_name(bc->ch));
++	dev = bc->ch->device->dev;
++
++	bc->slots = kcalloc(bc->depth, sizeof(*bc->slots), GFP_KERNEL);
++	if (!bc->slots)
++		goto err_chan;
++	for (i = 0; i < bc->depth; i++) {
++		ret = bench_slot_init(dev, &bc->slots[i], sn, dn, bc->size,
++				      order);
++		if (ret)
++			goto err_slots;
++	}
++	init_completion(&bc->fin);
++	return 0;
++
++err_slots:
++	while (i--)
++		bench_slot_release(dev, &bc->slots[i], bc->size, order);
++	kfree(bc->slots);
++err_chan:
++	dma_release_channel(bc->ch);
++	bc->ch = NULL;
++	return ret;
++}
++
++static void bench_chan_release(struct bench_chan *bc, unsigned int order)
++{
++	struct device *dev = bc->ch->device->dev;
++	int i;
++
++	for (i = 0; i < bc->depth; i++)
++		bench_slot_release(dev, &bc->slots[i], bc->size, order);
++	kfree(bc->slots);
++	dma_release_channel(bc->ch);
++	bc->ch = NULL;
++}
++
++static bool bench_mem_node(int nid)
++{
++	return nid >= 0 && nid < MAX_NUMNODES && node_state(nid, N_MEMORY);
++}
++
++static int bench_run(int sn, int dn, size_t size, long iters, int nchan,
++		     long verify_every, int depth, int batch)
++{
++	const struct cpumask *cpus;
++	struct bench_result *res;
++	struct completion go;
++	unsigned int order;
++	int i, n, ret = 0;
++
++	if (!bench_mem_node(sn) || !bench_mem_node(dn) || !size ||
++	    get_order(size) > MAX_PAGE_ORDER || iters < 1 || nchan < 1 ||
++	    nchan > BENCH_MAX_CHANS || verify_every < 0 || depth < 1 ||
++	    depth > BENCH_MAX_DEPTH || batch < 0 || batch > 1)
++		return -EINVAL;
++	if (cpu_node < 0 || cpu_node >= MAX_NUMNODES || !node_online(cpu_node))
++		return -EINVAL;
++	cpus = cpumask_of_node(cpu_node);
++	if (cpumask_empty(cpus))
++		return -EINVAL;
++	order = get_order(size);
++
++	kfree(bench_res);
++	bench_res = NULL;
++	res = kzalloc(struct_size(res, chans, nchan), GFP_KERNEL);
++	if (!res)
++		return -ENOMEM;
++	res->nchan = nchan;
++	res->src_node = sn;
++	res->dst_node = dn;
++	res->size = size;
++	res->iters = iters;
++	res->verify_every = verify_every;
++	res->depth = depth;
++	res->batch = batch;
++
++	init_completion(&go);
++	for (n = 0; n < nchan; n++) {
++		struct bench_chan *bc = &res->chans[n];
++
++		bc->size = size;
++		bc->iters = iters;
++		bc->verify_every = verify_every;
++		bc->depth = depth;
++		bc->batch = batch;
++		bc->go = &go;
++		ret = bench_chan_init(bc, sn, dn, order);
++		if (ret)
++			goto out_release;
++	}
++
++	/* Threads are woken only once all exist, then released together. */
++	for (i = 0; i < nchan; i++) {
++		struct task_struct *task;
++
++		task = kthread_create(bench_thread, &res->chans[i],
++				      "dma_bench/%d", i);
++		if (IS_ERR(task)) {
++			ret = PTR_ERR(task);
++			while (i--)
++				kthread_stop_put(res->chans[i].task);
++			goto out_release;
++		}
++		get_task_struct(task);
++		kthread_bind(task, cpumask_nth(i % cpumask_weight(cpus), cpus));
++		res->chans[i].task = task;
++	}
++	for (i = 0; i < nchan; i++)
++		wake_up_process(res->chans[i].task);
++	complete_all(&go);
++
++	for (i = 0; i < nchan; i++) {
++		if (wait_for_completion_killable(&res->chans[i].fin)) {
++			ret = -EINTR;
++			break;
++		}
++	}
++	for (i = 0; i < nchan; i++)
++		kthread_stop_put(res->chans[i].task);
++
++out_release:
++	while (n--)
++		bench_chan_release(&res->chans[n], order);
++	res->ret = ret;
++	bench_res = res;
++	return ret;
++}
++
++static ssize_t run_write(struct file *file, const char __user *ubuf,
++			 size_t count, loff_t *ppos)
++{
++	int sn, dn, nchan, depth = 1, batch = 0, ret;
++	long iters, verify_every;
++	char buf[128];
++	size_t size;
++
++	if (count >= sizeof(buf))
++		return -EINVAL;
++	if (copy_from_user(buf, ubuf, count))
++		return -EFAULT;
++	buf[count] = '\0';
++	if (sscanf(buf, "%d %d %zu %ld %d %ld %d %d", &sn, &dn, &size, &iters,
++		   &nchan, &verify_every, &depth, &batch) < 6)
++		return -EINVAL;
++
++	mutex_lock(&bench_lock);
++	ret = bench_run(sn, dn, size, iters, nchan, verify_every, depth, batch);
++	mutex_unlock(&bench_lock);
++
++	return ret ? ret : count;
++}
++
++static const struct file_operations run_fops = {
++	.owner = THIS_MODULE,
++	.write = run_write,
++};
++
++static int result_show(struct seq_file *m, void *v)
++{
++	struct bench_result *res;
++	s64 first = S64_MAX, last = 0, wall = 0;
++	long done = 0, errs = 0, vfail = 0;
++	u64 bytes;
++	int i;
++
++	mutex_lock(&bench_lock);
++	res = bench_res;
++	if (!res) {
++		seq_puts(m, "no result\n");
++		goto out;
++	}
++	for (i = 0; i < res->nchan; i++) {
++		struct bench_chan *bc = &res->chans[i];
++
++		done += bc->done;
++		errs += bc->errs;
++		vfail += bc->vfail;
++		if (bc->first_ns && bc->first_ns < first)
++			first = bc->first_ns;
++		if (bc->last_ns > last)
++			last = bc->last_ns;
++	}
++	if (last > first)
++		wall = last - first;
++	bytes = (u64)done * res->size;
++
++	seq_printf(
++		m,
++		"src_node %d dst_node %d size %zu iters_per_chan %ld nchan %d verify_every %ld depth %d batch %d ret %d\n",
++		res->src_node, res->dst_node, res->size, res->iters, res->nchan,
++		res->verify_every, res->depth, res->batch, res->ret);
++	seq_printf(m, "copies %ld errors %ld verify_failures %ld\n", done, errs,
++		   vfail);
++	seq_printf(m, "bytes %llu wall_ns %lld MB/s %llu\n", bytes, wall,
++		   wall ? div64_u64(bytes * 1000, wall) : 0);
++	for (i = 0; i < res->nchan; i++) {
++		struct bench_chan *bc = &res->chans[i];
++
++		seq_printf(
++			m,
++			"chan %d %s copies %ld errors %ld busy_ns %lld first_ns %lld last_ns %lld\n",
++			i, bc->name, bc->done, bc->errs, bc->dma_ns,
++			bc->first_ns ? bc->first_ns - first : -1,
++			bc->last_ns ? bc->last_ns - first : -1);
++	}
++out:
++	mutex_unlock(&bench_lock);
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(result);
++
++static int __init dma_copy_bench_init(void)
++{
++	bench_dir = debugfs_create_dir("dma-copy-bench", NULL);
++	debugfs_create_file("run", 0200, bench_dir, NULL, &run_fops);
++	debugfs_create_file("result", 0400, bench_dir, NULL, &result_fops);
++	return 0;
++}
++module_init(dma_copy_bench_init);
++
++static void __exit dma_copy_bench_exit(void)
++{
++	debugfs_remove(bench_dir);
++	kfree(bench_res);
++}
++module_exit(dma_copy_bench_exit);
++
++MODULE_DESCRIPTION("DMA engine copy throughput test");
++MODULE_LICENSE("GPL");
+diff --git a/tools/dma/dma-copy-bench.sh b/tools/dma/dma-copy-bench.sh
+new file mode 100755
+index 0000000..f874594
+--- /dev/null
++++ b/tools/dma/dma-copy-bench.sh
+@@ -0,0 +1,526 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# Run a memcpy throughput sweep with the dma-copy-bench module.
++#
++# The sweep covers copy sizes x channel counts x three directions:
++# DRAM->DRAM, DRAM->FAR and FAR->DRAM. FAR is a NUMA node with memory and
++# no CPUs, such as CXL memory. Each run lasts about a set time, or does a
++# set number of copies. Runs can be split into bursts of a bounded length
++# with idle time between them. Each channel can keep several copies in
++# flight.
++
++set -u
++start_ns=$(date +%s%N)
++
++sizes="4K,64K,2M"
++chans="1,4,16"
++depths="1"
++batch=0
++runs=3
++time_s=2
++copies=""
++burst_s=0
++gap_s=0
++verify_all=0
++device=""
++dram=""
++far=""
++module=""
++csv=""
++ranges=0
++
++usage() {
++ cat <<EOF
++Usage: ${0##*/} [options]
++
++Measure DMA memcpy throughput with the dma-copy-bench module.
++
++  -d DEVICE  DMA device (dev_name) to test; needed if several are found
++  -s NODE    DRAM node (default: the device's node if it has CPUs,
++             else the first node with CPUs)
++  -t NODE    far memory node, without CPUs (default: the first one)
++  -z SIZES   copy sizes, comma separated, K/M suffix (default: $sizes)
++  -c CHANS   channel counts, comma separated (default: $chans)
++  -q DEPTHS  copies in flight per channel, comma separated (default: $depths)
++  -B         issue the pending copies once per DEPTH copies, not each copy
++  -r RUNS    runs per cell (default: $runs)
++  -T SECS    length of each run (default: $time_s)
++  -n COPIES  copies per run, over all channels, instead of -T
++  -b SECS    longest burst of copies; 0 means no bursts (default: $burst_s)
++  -g SECS    idle time between bursts (default: $gap_s)
++  -V         verify every copy (default: first and last of each run,
++             or of each burst)
++  -m PATH    insmod PATH instead of modprobe dma-copy-bench
++  -o FILE    also write one CSV line per run to FILE
++  -R         print median [min-max] instead of the median
++  -h         show this help
++
++The test threads run on CPUs of the DRAM node. Must be run as root.
++EOF
++}
++
++die() {
++ echo "${0##*/}: $*" >&2
++ exit 1
++}
++
++is_uint() {
++ [[ $1 =~ ^[0-9]+$ ]]
++}
++
++is_num() {
++ [[ $1 =~ ^[0-9]+(\.[0-9]+)?$ ]]
++}
++
++to_bytes() {
++ case $1 in
++ *[kK]) echo $((${1%?} * 1024)) ;;
++ *[mM]) echo $((${1%?} * 1024 * 1024)) ;;
++ *) echo "$1" ;;
++ esac
++}
++
++size_label() {
++ if (($1 % 1048576 == 0)); then
++ echo "$(($1 / 1048576)) MiB"
++ elif (($1 % 1024 == 0)); then
++ echo "$(($1 / 1024)) KiB"
++ else
++ echo "$1 B"
++ fi
++}
++
++while getopts "d:s:t:z:c:q:Br:T:n:b:g:Vm:o:Rh" opt; do
++ case $opt in
++ d) device=$OPTARG ;;
++ s) dram=$OPTARG ;;
++ t) far=$OPTARG ;;
++ z) sizes=$OPTARG ;;
++ c) chans=$OPTARG ;;
++ q) depths=$OPTARG ;;
++ B) batch=1 ;;
++ r) runs=$OPTARG ;;
++ T) time_s=$OPTARG ;;
++ n) copies=$OPTARG ;;
++ b) burst_s=$OPTARG ;;
++ g) gap_s=$OPTARG ;;
++ V) verify_all=1 ;;
++ m) module=$OPTARG ;;
++ o) csv=$OPTARG ;;
++ R) ranges=1 ;;
++ h) usage; exit 0 ;;
++ *) usage >&2; exit 2 ;;
++ esac
++done
++shift $((OPTIND - 1))
++(($# == 0)) || { usage >&2; exit 2; }
++
++for v in "$runs" ${copies:+"$copies"}; do
++ if ! is_uint "$v" || ((v == 0)); then
++ die "bad count: $v"
++ fi
++done
++if ! is_num "$time_s" || ! is_num "$burst_s" || ! is_num "$gap_s"; then
++ die "bad -T, -b or -g value"
++fi
++to_ns() {
++ awk -v s="$1" 'BEGIN { printf "%d", s * 1e9 }'
++}
++time_ns=$(to_ns "$time_s")
++burst_ns=$(to_ns "$burst_s")
++gap_ns=$(to_ns "$gap_s")
++[ -n "$copies" ] || ((time_ns > 0)) || die "bad -T value: $time_s"
++for v in "$dram" "$far"; do
++ [ -z "$v" ] || is_uint "$v" || die "bad node: $v"
++done
++IFS=, read -ra size_list <<< "$sizes"
++IFS=, read -ra chan_list <<< "$chans"
++IFS=, read -ra depth_list <<< "$depths"
++for i in "${!size_list[@]}"; do
++ [[ ${size_list[i]} =~ ^[0-9]+[kKmM]?$ ]] || die "bad size: ${size_list[i]}"
++ size_list[i]=$(to_bytes "${size_list[i]}")
++ ((size_list[i] > 0)) || die "bad size: 0"
++done
++for c in "${chan_list[@]}"; do
++ if ! is_uint "$c" || ((c == 0)); then
++ die "bad channel count: $c"
++ fi
++done
++for q in "${depth_list[@]}"; do
++ if ! is_uint "$q" || ((q == 0 || q > 64)); then
++ die "bad depth: $q (1-64)"
++ fi
++done
++((EUID == 0)) || die "must be run as root"
++
++# Two sweeps at once would share the module and the channels.
++exec 9> /run/dma-copy-bench.lock
++flock -n 9 || die "another ${0##*/} is running"
++
++# The module allocates each buffer as one block of pages.
++max_order=$(awk '/^Free pages count per migrate type at order/ { print $NF; exit }' \
++ /proc/pagetypeinfo 2>/dev/null)
++if is_uint "${max_order:-}"; then
++ max_size=$(($(getconf PAGESIZE) << max_order))
++ for s in "${size_list[@]}"; do
++ ((s <= max_size)) ||
++ die "bad size: $(size_label "$s") (at most $(size_label "$max_size"))"
++ done
++fi
++
++# DMA devices: channels whose "cap" file, if there is one, lists memcpy.
++declare -A dev_chans dev_free dev_node
++for c in /sys/class/dma/*; do
++ [ -e "$c/device" ] || continue
++ cap=""
++ [ -r "$c/cap" ] && cap=$c/cap
++ [ -r "$c/device/cap" ] && cap=$c/device/cap
++ if [ -n "$cap" ] && ! grep -qi memcpy "$cap"; then
++ continue
++ fi
++ dev=$(basename "$(readlink -f "$c/device")")
++ dev_chans[$dev]=$((${dev_chans[$dev]:-0} + 1))
++ [ "$(cat "$c/in_use" 2>/dev/null)" = 0 ] &&
++ dev_free[$dev]=$((${dev_free[$dev]:-0} + 1))
++ dev_node[$dev]=$(cat "$c/device/numa_node" 2>/dev/null || echo -1)
++done
++
++list_devices() {
++ local d
++
++ for d in "${!dev_chans[@]}"; do
++ printf '  %-16s node %-3s channels %s (free %s)\n' "$d" \
++ "${dev_node[$d]}" "${dev_chans[$d]}" "${dev_free[$d]:-0}"
++ done | sort
++}
++
++((${#dev_chans[@]})) || die "no DMA device with memcpy channels found"
++echo "DMA devices with memcpy channels:"
++list_devices
++if [ -z "$device" ]; then
++ if ((${#dev_chans[@]} > 1)); then
++ echo "Several DMA devices found; choose one with -d." >&2
++ exit 1
++ fi
++ device=${!dev_chans[*]}
++fi
++[ -n "${dev_chans[$device]:-}" ] || die "no memcpy channels on device $device"
++free=${dev_free[$device]:-0}
++((free > 0)) || die "no free channel on device $device"
++((free > 64)) && free=64
++
++# NUMA nodes: with CPUs, or memory only.
++nodes=()
++for p in /sys/devices/system/node/node[0-9]*; do
++ [ -e "$p" ] && nodes+=("${p##*node}")
++done
++cpu_nodes=()
++mem_nodes=()
++for n in $(printf '%s\n' "${nodes[@]}" | sort -n); do
++ p=/sys/devices/system/node/node$n
++ if [ -n "$(tr -d '[:space:]' < "$p/cpulist")" ]; then
++ cpu_nodes+=("$n")
++ elif (($(awk '/MemTotal/ { print $4 }' "$p/meminfo") > 0)); then
++ mem_nodes+=("$n")
++ fi
++done
++((${#cpu_nodes[@]})) || die "no NUMA node with CPUs found"
++echo "Nodes with CPUs: ${cpu_nodes[*]}; memory-only nodes: ${mem_nodes[*]:-none}"
++
++has_cpus() {
++ [[ " ${cpu_nodes[*]} " == *" $1 "* ]]
++}
++
++if [ -z "$dram" ]; then
++ if has_cpus "${dev_node[$device]}"; then
++ dram=${dev_node[$device]}
++ why="the node of $device"
++ else
++ dram=${cpu_nodes[0]}
++ why="the first node with CPUs"
++ fi
++else
++ [ -e "/sys/devices/system/node/node$dram" ] || die "no node $dram"
++ has_cpus "$dram" || die "node $dram has no CPUs"
++ why="-s"
++fi
++echo "DRAM node: $dram ($why)"
++if [ -z "$far" ] && ((${#mem_nodes[@]})); then
++ far=${mem_nodes[0]}
++ echo "Far node: $far (the first memory-only node)"
++elif [ -n "$far" ]; then
++ [ -e "/sys/devices/system/node/node$far" ] || die "no node $far"
++ ! has_cpus "$far" || die "node $far has CPUs; -t needs a memory-only node"
++ [[ " ${mem_nodes[*]} " == *" $far "* ]] || die "node $far has no memory"
++ echo "Far node: $far (-t)"
++else
++ echo "Far node: none (no memory-only node), running DRAM->DRAM only"
++fi
++
++# Name the far node CXL when a CXL region provides its memory.
++far_name=FAR
++if [ -n "$far" ]; then
++ for d in /sys/bus/dax/devices/dax*; do
++ [ "$(cat "$d/target_node" 2>/dev/null)" = "$far" ] || continue
++ case $(readlink -f "$d") in
++ */region[0-9]*) far_name=CXL ;;
++ esac
++ done
++fi
++
++dirs=(D2D)
++[ -n "$far" ] && dirs+=(D2F F2D)
++
++# Channel counts above the free channels are capped.
++declare -A seen
++nchans=()
++for c in "${chan_list[@]}"; do
++ if ((c > free)); then
++ echo "${0##*/}: $c channels capped to the $free free ones" >&2
++ c=$free
++ fi
++ [ -n "${seen[$c]:-}" ] && continue
++ seen[$c]=1
++ nchans+=("$c")
++done
++echo "Device $device: ${dev_chans[$device]} channels, $free free; channel counts: ${nchans[*]}"
++
++dbgfs=$(awk '$3 == "debugfs" { print $2; exit }' /proc/mounts)
++[ -n "$dbgfs" ] || die "debugfs is not mounted (mount -t debugfs none /sys/kernel/debug)"
++
++loaded=0
++unload() {
++ if ((loaded)); then
++ rmmod dma_copy_bench
++ fi
++}
++trap unload EXIT
++trap 'exit 130' HUP INT TERM
++
++if [ -d /sys/module/dma_copy_bench ]; then
++ p=/sys/module/dma_copy_bench/parameters
++ if [ "$(cat "$p/device")" != "$device" ] ||
++   [ "$(cat "$p/cpu_node")" != "$dram" ]; then
++ cur="device=$(cat "$p/device") cpu_node=$(cat "$p/cpu_node")"
++ die "dma-copy-bench is loaded with $cur; unload it first"
++ fi
++ echo "dma-copy-bench already loaded; it stays loaded"
++elif [ -n "$module" ]; then
++ insmod "$module" device="$device" cpu_node="$dram" || die "insmod $module failed"
++ loaded=1
++else
++ modprobe dma-copy-bench device="$device" cpu_node="$dram" ||
++ die "modprobe dma-copy-bench failed (CONFIG_DMA_COPY_BENCH=m, or use -m)"
++ loaded=1
++fi
++run_file=$dbgfs/dma-copy-bench/run
++result_file=$dbgfs/dma-copy-bench/result
++[ -w "$run_file" ] || die "$run_file not found"
++
++if [ -n "$csv" ]; then
++ cols="size,channels,direction,src_node,dst_node,run"
++ cols+=",copies,errors,verify_failures,bytes,wall_ns,gbps,bursts"
++ echo "$cols,depth,batch" > "$csv"
++fi
++
++busy_ns=0
++copy_ns=0
++idle_ns=0
++# burst SRC DST SIZE ITERS NCHAN VERIFY_EVERY DEPTH EST_NS
++# Sets b_copies, b_errs, b_vfail, b_bytes and b_wall. Waits for the idle
++# time first if this burst would make the copying since the last idle
++# time longer than the burst limit.
++burst() {
++ local est=$9 err
++
++ if ((burst_ns && busy_ns && busy_ns + est > burst_ns)); then
++ sleep "$gap_s"
++ idle_ns=$((idle_ns + gap_ns))
++ busy_ns=0
++ fi
++ if ! err=$({ echo "${@:1:8}" > "$run_file"; } 2>&1); then
++ echo "  run '${*:1:8}' failed: ${err##*: }" >&2
++ return 1
++ fi
++ read -r b_copies b_errs b_vfail b_bytes b_wall b_depth < <(awk '
++ /^src_node / { q = 1; for (i = 1; i < NF; i++) if ($i == "depth") q = $(i + 1) }
++ /^copies / { c = $2; e = $4; f = $6 }
++ /^bytes / { b = $2; w = $4 }
++ END { print c + 0, e + 0, f + 0, b + 0, w + 0, q + 0 }' "$result_file")
++ if ((b_depth != $7)); then
++ echo "  run '${*:1:8}': the module does not support DEPTH" >&2
++ return 1
++ fi
++ busy_ns=$((busy_ns + b_wall))
++ copy_ns=$((copy_ns + b_wall))
++}
++
++# one_run SRC DST SIZE NCHAN ITERS DEPTH: ITERS copies per channel, in bursts.
++# Uses and updates rate_ns, the time of one copy per channel; 0 is unknown.
++# Sets r_copies, r_errs, r_vfail, r_bytes, r_wall and r_bursts.
++one_run() {
++ local left=$5 chunk n ve
++
++ r_copies=0 r_errs=0 r_vfail=0 r_bytes=0 r_wall=0 r_bursts=0
++ while ((left > 0)); do
++ chunk=$left
++ if ((burst_ns)); then
++ if ((rate_ns)); then
++ chunk=$((burst_ns / rate_ns))
++ else
++ chunk=200
++ fi
++ ((chunk > 0)) || chunk=1
++ fi
++ n=$((left < chunk ? left : chunk))
++ ve=$n
++ ((verify_all)) && ve=1
++ burst "$1" "$2" "$3" "$n" "$4" "$ve" "$6" "$batch" \
++ $((n * rate_ns)) || return 1
++ left=$((left - n))
++ r_bursts=$((r_bursts + 1))
++ r_copies=$((r_copies + b_copies))
++ r_errs=$((r_errs + b_errs))
++ r_vfail=$((r_vfail + b_vfail))
++ r_bytes=$((r_bytes + b_bytes))
++ r_wall=$((r_wall + b_wall))
++ ((rate_ns)) || rate_ns=$((b_wall / n))
++ ((rate_ns > 0)) || rate_ns=1
++ done
++}
++
++declare -A gbps
++declare -A label=([D2D]="DRAM->DRAM" [D2F]="DRAM->$far_name" [F2D]="$far_name->DRAM")
++tot_copies=0
++tot_want=0
++tot_errs=0
++tot_vfail=0
++failed=0
++
++# one_cell SIZE NCHAN DEPTH DIR: the runs of one table cell.
++one_cell() {
++ local size=$1 nch=$2 q=$3 d=$4 src dst per_chan r g qd row
++
++ case $d in
++ D2D) src=$dram dst=$dram ;;
++ D2F) src=$dram dst=$far ;;
++ F2D) src=$far dst=$dram ;;
++ esac
++ rate_ns=0
++ if [ -n "$copies" ]; then
++ per_chan=$((copies / nch))
++ else
++ # Calibrate the copy count of the runs of this cell.
++ if ! one_run "$src" "$dst" "$size" "$nch" 200 "$q" ||
++   ((r_errs || r_vfail)); then
++ echo "  calibration failed" >&2
++ failed=1
++ return
++ fi
++ per_chan=$((time_ns / rate_ns))
++ fi
++ ((per_chan > 0)) || per_chan=1
++ qd=""
++ ((show_depth)) && qd=" depth $q"
++ for ((r = 1; r <= runs; r++)); do
++ one_run "$src" "$dst" "$size" "$nch" "$per_chan" "$q" ||
++ failed=1
++ g=$(awk -v b="$r_bytes" -v w="$r_wall" \
++ 'BEGIN { printf "%.3f", w ? b / w : 0 }')
++ gbps[$size,$nch,$q,$d]+="$g "
++ tot_copies=$((tot_copies + r_copies))
++ tot_want=$((tot_want + per_chan * nch))
++ tot_errs=$((tot_errs + r_errs))
++ tot_vfail=$((tot_vfail + r_vfail))
++ printf '%s %2d ch%s %-10s run %d: %s GB/s' \
++ "$(size_label "$size")" "$nch" "$qd" \
++ "${label[$d]}" "$r" "$g" >&2
++ printf ', copies %d, errors %d, verify failures %d\n' \
++ "$r_copies" "$r_errs" "$r_vfail" >&2
++ [ -n "$csv" ] || continue
++ row=("$size" "$nch" "${label[$d]}" "$src" "$dst" "$r")
++ row+=("$r_copies" "$r_errs" "$r_vfail" "$r_bytes")
++ row+=("$r_wall" "$g" "$r_bursts" "$q" "$batch")
++ (IFS=,; echo "${row[*]}") >> "$csv"
++ done
++}
++
++# A depth column is shown only when several depths are measured.
++show_depth=0
++((${#depth_list[@]} > 1)) && show_depth=1
++
++for size in "${size_list[@]}"; do
++ for nch in "${nchans[@]}"; do
++ for q in "${depth_list[@]}"; do
++ for d in "${dirs[@]}"; do
++ one_cell "$size" "$nch" "$q" "$d"
++ done
++ done
++ done
++done
++
++cell() {
++ echo "$1" | tr ' ' '\n' | sed '/^$/d' | sort -g | awk -v r="$ranges" '
++ { v[NR] = $1 }
++ END {
++ if (!NR) { printf "-"; exit }
++ m = NR % 2 ? v[(NR + 1) / 2] : (v[NR / 2] + v[NR / 2 + 1]) / 2
++ if (r)
++ printf "%.1f [%.1f-%.1f]", m, v[1], v[NR]
++ else
++ printf "%.1f", m
++ }'
++}
++
++stat=median
++((ranges)) && stat="median [min-max]"
++echo
++qnote=""
++((!show_depth && depth_list[0] != 1)) && qnote+=", depth ${depth_list[0]}"
++((batch)) && qnote+=", issued once per depth"
++if [ -n "$copies" ]; then
++ echo "GB/s, $stat of $runs runs of $copies copies$qnote"
++else
++ echo "GB/s, $stat of $runs runs of about $time_s s$qnote"
++fi
++echo "DRAM = node $dram${far:+, $far_name = node $far}"
++echo
++declare -A width
++hdr="size   | channels"
++sep="-------+---------"
++if ((show_depth)); then
++ hdr+=" | depth"
++ sep+="-+------"
++fi
++for d in "${dirs[@]}"; do
++ w=${#label[$d]}
++ ((ranges && w < 17)) && w=17
++ width[$d]=$w
++ hdr+=$(printf ' | %*s' "$w" "${label[$d]}")
++ sep+="-+-$(printf '%*s' "$w" '' | tr ' ' -)"
++done
++echo "$hdr"
++echo "$sep"
++for size in "${size_list[@]}"; do
++ for nch in "${nchans[@]}"; do
++ for q in "${depth_list[@]}"; do
++ line=$(printf '%-6s | %-8s' "$(size_label "$size")" "$nch")
++ ((show_depth)) && line+=$(printf ' | %-5s' "$q")
++ for d in "${dirs[@]}"; do
++ line+=$(printf ' | %*s' "${width[$d]}" \
++ "$(cell "${gbps[$size,$nch,$q,$d]:-}")")
++ done
++ echo "$line"
++ done
++ done
++done
++echo
++echo "copies $tot_copies of $tot_want, errors $tot_errs, verify failures $tot_vfail"
++awk -v t="$(($(date +%s%N) - start_ns))" -v c="$copy_ns" -v i="$idle_ns" 'BEGIN {
++ printf "time %.1f s: copying %.1f s, idle %.1f s\n", t / 1e9, c / 1e9, i / 1e9
++}'
++
++if ((failed || tot_errs || tot_vfail || tot_copies != tot_want)); then
++ exit 1
++fi
