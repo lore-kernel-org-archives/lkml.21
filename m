@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108328;
-	b=Te7w04YoNct+xTk36SGHsmZdrs02wxrHJCT4ielKiprzkuBuoiTL0A+by7o3nKdm/u8F
-	 zZdiictFvCLDAwSvLXANlW/rV3GG3EpeXBITRklW4F/gtv8XTU86ECI2+LmofoHfSVOSK
-	 zIwmn58qDhtc9oJ8ExB7rnG3yh8xZtF6wqP1rXUzjugM8V3/zhyq0zX6BCDYZDFwryyyi
-	 MteXAv88yKeSZ4CyaEnKlI1t9Op+EgLrewQON3gTaGfAsH2JIs33CAZEqu9mgZOI6Hj+p
-	 nf6afhxLC3tK7sZHjKS781XgcK4VvE3nuRvkHVIdLG1kY0dLEUtgQZl4trf2GpLffQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108328;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dkT5NtPmtNVE+5WZgo86ioIuL8/8hO/cJDx8L+2ZAu0=;
-	b=OYQjomeITd5sg4vy1xTvylZOjxGF9entsEA2TRzRcGtUgcfNNyPLvbRnnSlVuskqFxfQ
-	 0lG2T4rPAa80VCe/EDIvCLote0OkHxVSCrf/iYOiGI7UOB7O6yeI0OT6bof/jDTf85/s8
-	 Mk4J8YNJFTqTaJREIlzKcr+auLnLuendGhbqetl99BTgKkhKEMXnKOKiaQOyRF7Ch6Qha
-	 OBH0AT1KrfmB8J9S/Tl6DY4hRoLDgN0TTZOwQS67c5Hqc2jjWhJ0PQCX0XB+kOPhLsOX9
-	 8m54O2J/uOJuxUFKkLmGLrKnIMmw7TJLKLjK4N7aC+l/oVRtsNuStukuK9Q67kXipNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1;
-	arc=none smtp.remote-ip=212.27.42.5
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796108429;
+	b=Cm/Y9k9ylnJ4sWoz0fO8pWqfzJkKRFt69dPXv7L91R5udRWmbfdWDbWZXGLPSMZ0jKgV
+	 Gj1hXvklxpjEpDRl1u0UK7I+kEJP3wfrGWR7peW6RsbjCH2tNZKXpZFMil7AIkNFJYl9P
+	 kIL5V1KaVybv9xV8e87DA+Xi4Pu1wrsq3vJc2LBV7/zVM4bK/oKjw5FGFZ0StukN4tUe3
+	 f/YKpTiL0CQKw797XrbWO9TpiSrTHDTmS7DDQ2rmt8rUBCezOeNFQW5DfWWJKVCwcqUbG
+	 82VG5kFY/gLaKfzhJh/62tuO58ON0BceI1wFx0y9sByr8D09SKlksNNsUDSqoOxyvHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108429;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
+	b=ixc9L4jhBq2qgW5c40t5Mh3OmTNONwMe/cMF6jrwwsG9BrTvHGFa40UjIF+1U0r83EVL
+	 hBmIOm9RR9JcZ2jVAWdj2V/GJayXgaysYAYwiaa9/Hf4XROS90ftZS+eE4jVTGMgUIsZk
+	 MwAc6nXr7Vj3qz3Jm/l3JfzVRSdY1HpO73CV7IyR3ITYANsmGTV6HZrnHq65oAfxMribP
+	 Uu84BjCMjIUuQY1xbkAvpVP0/hABXWOm7294Gu+0dP6QDP775sl2MY/oSNPn8mjPC95B0
+	 EC9duy/j4oRL2ZjQLkdgwdgUmDQgLATjQ7usDzq35KOm1aVSemjspeyHFrN4PrOoMWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H37t/TP4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3301D606A684;
+	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H37t/TP4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796108428;
+	b=lwsFiu+xtSvFLoZBLDtkMQN8xswDUryv4jw9JsFpizSGNPKmF9xbDZ9sfzF4BDiE0+Yl
+	 +bPY34JmCvGzu0TvBPnfXe9Xsst7+jO7ndMkU/9S05VTUW4BIzsDEgTxiycs/6btjyZ9c
+	 tPUsEV/FhxlAfDxmbc2ub35e0oUwiGw7Ur8KsY4s0g4NihCRg8/p5IQADJ3dGQBZsKi9j
+	 5m3H8aquWnwUuZu8g7ra37mNAaePc620H9BVo488kUaB5yK7C3p8Pp2F02zo48Ndxkdql
+	 c0MeFePyyz0BcIfgmSzTsUODpAVGkuC8cSrSEVHilT6Ruz3J2NdLh1VRt6PrjkdH9rA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796108428;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
+	b=FxCKSAlrj89v/QTmsr+z8u/MCjD9XR2FR4ogmN91su7k7Qh5zUBzQlcFMsVtuMhUXLqs
+	 37kNEpY4mbcGZ6xTWjmNfACsVsEdSkSiXQKEBqfbe7mbHF1FnzRGQ2vVCVjo7niFN51a5
+	 Djz3VKYXCtWBBivYokQKuG6pm92MP4F/u5VE/RkEFqf2hXbuVUPZ7dpSLkJyeXWFkr8c1
+	 ffPP5ApnFZcEjzXE1x5vsvbxmV/wCkpSkI/+FeWrXNcQDOwG3zFCAzucsMlRE9zJQ2by8
+	 d1U5ECaKOi1ABdx215Ath69AUbdGlvLEZK0TjydSF3Np2X87RjQwz/QX2eGKa4zAijQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B522C606A329;
-	Tue,  1 Dec 2026 06:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B522C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=hDeiVxv1
-Received: from L30177.local (unknown [IPv6:2a01:e0a:ac2:22b0:cc6:2dfb:42cd:8026])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 74EBA5FFBA;
-	Tue,  1 Dec 2026 07:58:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796108318;
-	bh=5GwoTCJnxV/KF/JmzXaP0F7aFwvCJMcJDp24ZD5pURU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hDeiVxv13HMpUG/7WNlkGuDNQ8TpFmeqNkdoQdHweyqOnY5X0erVkwT5e5Vf0SGq1
-	 rugKm2ElQL+ZOt/oVzof67xQbiH8h0mqKrsJ3lQXvm8Url8UtIP7mIAagOxOSPRG+3
-	 HYYlM2kCv0W2w9N5wCwWmUykLescLqbBAOWSv7T61a6MzgeutX00hFheftoqokzSih
-	 pdoUiOs9YIHoK+fiCg0zZrLivHTU9S3SE00D+6y/OWIZ03mXHW39UQIdzjUAH90SOC
-	 D+myxyCTrZsPLI8JaP9E+AzER3BeqjY2pVNoCtREHURBm8UfkulDTwleAWvOgrl/ez
-	 erdcIw1PYDQKA==
-Date: Tue, 1 Dec 2026 07:58:16 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev, Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>
-Subject: Re: [PATCH v8 1/6] dt-bindings: pinctrl: add the NXP LX2160A RCW pad
- mux
-Message-ID: <aw5wCHLjc9fFKQjq@L30177.local>
-References: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr>
- <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+	by smtp.kernel.org (Postfix) with ESMTPS id 34DE31F00893;
+	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108428;
+	bh=NKzwMS9vMV8EnRTLmC/geSCqjvW95YlMXSOyZq69MC8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=H37t/TP4xWlBug0e/frxkSHoUKs5dsq1kil1ObeAz1EJGS2l/mxXwQ8iRAfaQlJq4
+	 oHw4Xcr92VQl6jvz80t0f+Bj8Hrwutj21YhnsEObhUzZTOPYiUStAx3AJtBF6cIzpr
+	 GqzzYORBt+VHZekxhkV4dIZmFzqV+TqYJAstfLi7wwLZFvHlRkvjjvys0vjRb3AO7/
+	 5EXaSWlwDCLNc/w8TVq5KOSF9BsHC6U9SnoluiS1gLAH1ehC6BYdM56PXmpXM+0W+i
+	 EfRbAb2t6CMTkJrGQMWXB7QLNErvhw3fDdkmebPkw2WeqKQMJeLYOJZHg0dpCSgXTI
+	 GBrHxVj8dx15Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B56264EC14;
+	Tue,  1 Dec 2026 07:00:27 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 01 Dec 2026 02:00:25 -0500
+Subject: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller:
+ Allow a device-specific nvmem cell
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,20 +83,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-1-d01bc837593e@free.fr>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
+References: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+In-Reply-To: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Richard Cochran <richardcochran@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Jose Abreu <joabreu@synopsys.com>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Chuanhong Guo <gch981213@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, linux-mips@vger.kernel.org, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108426; l=1564;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=gm0UQsn5c3RU45CmHud5k6AiHLdpX1zxtixaxoc2xy0=;
+ b=pAq93ddqUgIvZ/+REgi+ZKLgCRPl2KTOp0Fqb/qzuLcSt4BA2aFymFRGVrzcCZMbdCYsxxXlQ
+ tSz8jxoBU2sAQSCakcLt3MmD26s3zj5NFDRuOxE7pJ8UzodkcBIy9rv
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-Hi Rob, Krzysztof, Conor,
+From: Joseph Telaak <joseph@telaak.dev>
 
-> Once the review is complete, can I merge all patches except the DTSI
-> patch through the pin control tree, i.e. does it have the right ACKs?
+An Ethernet controller may take more from nvmem than its MAC address,
+such as a factory calibration. Every MAC binding includes
+ethernet-controller.yaml, which allows only the mac-address cell, so no
+binding can add a cell of its own.
 
-A gentle ping on this binding: I understand that Linus Walleij is
-ready to take 1/6 to 4/6 into the pinctrl tree once
-1/6 has a DT review/ack from one of you, please ?
+Allow a second cell after mac-address, which the device's binding names
+and describes. The first user is the Siflower SF19A2890 GMAC, whose
+RGMII delay lines are calibrated per unit at the factory.
 
-  https://lore.kernel.org/all/CAD++jLnRWZrLfyBGGOikx_eeYXirahuB7E7yuDhB6KoSAQoA5w@mail.gmail.com/
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+ .../devicetree/bindings/net/ethernet-controller.yaml          | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Thank you,
-  Vincent
+diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+index 30b2a335116e..da27ff8012eb 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+@@ -22,12 +22,17 @@ properties:
+       Specifies maximum speed in Mbit/s supported by the device.
+ 
+   nvmem-cells:
+-    maxItems: 1
++    minItems: 1
++    maxItems: 2
+     description:
+-      Reference to an nvmem node for the MAC address
++      Reference to an nvmem node for the MAC address, then optionally to a
++      cell that the device's own binding describes
+ 
+   nvmem-cell-names:
+-    const: mac-address
++    minItems: 1
++    items:
++      - const: mac-address
++      - description: Named by the device's own binding
+ 
+   phy-connection-type:
+     description:
+
+-- 
+Git-155)
+
+
