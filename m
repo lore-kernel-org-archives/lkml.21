@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145165;
-	b=C9yJ+ygVbRB487TB0vn5G3xbmtNxjyIpWrkY2gkXNAtUWfDZOiERfnL9ZJ1rleBX9dAt
-	 EbbNS+KCJYJM570tGoSDrnvDRh5RA62smzp9E9E3EA6VDdWotbRl27k9D6Oa2dqCSm+fW
-	 UqBfQlbHtN/2rwqzNj/dj7Ne8M6aLlHVIUMJ/R6TRl+HJuRujAyymmGAgI9vRdwbIW72w
-	 Dqcl85eLT8+Sl2dlfOZL+nPI2VKNndQQtm1Xu+wMcQJC5vRVeCO4WvDSYhWm4aeo6XPGG
-	 AadxlfAGiIz5t6NrTL15z4KFE6iJVFBq6pOSQWt5lLNqGvFRjJHH25ciKBdY8OXZVaQ==
+	t=1796145187;
+	b=0puHJYOcFWRPyEip2wvra0SpaDlGyoa8SkymWoD1LCJ7ih960FZ72c5adx+6qLMBY9sY
+	 E7D1sJ5E9SymVB1DEw6yZqf38KqkWInB9XevidOOIEziuK2SZlX6Hgkl3GMyxDTmfwctY
+	 HDAyz5sBCbCPgZDT0fxrnOF3lylTMlU1YU67ZnOfenl5M6T09qmFDraFXqaxbh3t4TION
+	 SXvNgKJEbzw6JehNNqqzXLJ5OUCsqkxavGbgrG7233bsNfuNj+/m5IEfIe0UlAzJ44pQR
+	 +GLf/N2FpAzy6GqGMzequvRdp+vj4bRPqGiYI+3YY463X2wvuOKjGGs/X1TiB8M2liQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=sccY8kjVoy+7pVqmgggoBjCYq2qiFhIsg8xkREvCZ9E=;
-	b=0N0BeJP+tpcmgBx+gsZgRtOm8qBfcZORhAqSuYZXI4rFZcbSWoqvq6FJ+AP4lEA28jgX
-	 Xf56pRaCGH2iS7+ckBtX6qQYy4LuFSgVA3oz2wuDKMCXetY0B/lrAopzplQw9e0683lN1
-	 IdRmBS3zQpcQMd9ByICsnmXEs3UVR3PA6VGL3phZin/zc4S4KXkhrpmA3m+gXLyuG3VLT
-	 ahJRz41atew06KP+M7rFRt95khrpKDRw+RF+H2P79L9yZEOWDbSFbbgEUkxTfheS11B34
-	 f2c1Dm2StGjTMRyRZ+/Tz2nDZ+k7g7nK1zXns/e6QLbq6Vctdoe9R2byrqMVFHBQe7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145187;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=0FMIhJSvghDM+W+Wp/xIFMEZb64OSRQU0TmqKRUFvHLxZTwZvOZq0P72B7/JKyQOBJK8
+	 enXu/cQxPXJjYoTHskPEjGICDfx5I2gGDg+uawuMi0sSHARej0TPEHHnNawH+HfH+HWQc
+	 GpbPdIGMTPmQUNaAPMgTP5PdkRqDbAM8Mr9MCRjNHckWTN5fN2sU9QeIsJ7p4eRIRckZP
+	 Rg8jIf4Y+CGdysRaq4ctWlQxv+WG1+GMTZuznNkrKn1oUZgN5X/0hjP9FGZ9wSCQT1u9k
+	 ZWuy7NDtjsaPQiDByH55oa18IkdgrWZmk/Vh6mOlTVH32FexFgap04uiILCQeJLOtLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLOsRsoj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39749606A31A;
-	Tue,  1 Dec 2026 17:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3EC606A320;
+	Tue,  1 Dec 2026 17:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3EC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLOsRsoj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20C491F000C1;
-	Tue,  1 Dec 2026 17:12:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145165;
-	bh=sccY8kjVoy+7pVqmgggoBjCYq2qiFhIsg8xkREvCZ9E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OLOsRsoj4gc8CLSYBRO4+0fA7KZ3a0mYf8HtJLXPrF5jP8QrjPQU8YG0MGvc8Nuww
-	 O9G3SdcdhflFpJEq6UOm3WOUw8aKFN/6eaT3xW/0q0ya8qrJ5j+3/TCrOJydz+M8v2
-	 W+EUv/oJsUw1wSLudZhfgAl5s+VuZ16W25bVrO2w2OqiWuTUBk5P1U00fOF4vGdFBW
-	 dQiONrCCyVVfKS4pUCJEoO6Ps7n1iv/XSSNwkzpT8C3waMhdDsVAYOCB4LWaVV9KQ0
-	 5iec0VDvBlM0mcftTEUZeQ4yWRxgbyOL7rO7rvn7bPCfdCORmwEUuKjB2VYqA/ZloR
-	 u/OLqMHfQ7sPQ==
-Date: Tue, 1 Dec 2026 17:12:41 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Ted Ts'o <tytso@mit.edu>, linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: -next status as at v7.4-rc5
-Message-ID: <4e0c91be-8a77-4e4a-a0fb-5c330666c866@sirena.org.uk>
-References: <ad35bf0e-4a8a-4ba5-bde8-a79c7235b12c@sirena.org.uk>
- <CAHk-=wi0CgFPc6SJrqEadLBq8Z8XFCbp=_G=fnS6AUrC3+wtFg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=DQ2f45Rg
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5F5162229C;
+	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
+	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
+	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1796145185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6rDoD09Aj+9/D7kyanphjoQksVuAzPpQnZyGBF+Pq94=;
+	b=DQ2f45RgO/1Z4yvwTNuG/OydFIS4ZfppKOzEbpXH9rOTsrZCqkdRi6IPk5hlY0j3xSYOKb
+	tMPXRv62Ls8TNKf6RO+PYCydvtjb1DUA+J0aUrHpV+i0YbAjTOG4wn9+zUMcKyrLTu2xJg
+	5GNwFKZGyLckkW3YQVMP8H/sGrysM7s=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1733F133F6;
+	Tue,  1 Dec 2026 17:13:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id wiEgNCAAD2vpKQAAD6G6ig
+	(envelope-from <neelx@suse.com>); Tue, 01 Dec 2026 17:13:05 +0000
+From: Daniel Vacek <neelx@suse.com>
+To: ebiggers@kernel.org,
+	linux-fscrypt@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Vacek <neelx@suse.com>
+Subject: Re: [PATCH] fscrypt: Avoid dynamic allocation in fscrypt_get_devices()
+Date: Tue,  1 Dec 2026 18:13:02 +0100
+Message-ID: <20261201171303.84339-1-neelx@suse.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260720174558.GC1865@quark>
+References: <20260720174558.GC1865@quark>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,45 +93,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="DTpHf+SkS+rAjewZ"
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wi0CgFPc6SJrqEadLBq8Z8XFCbp=_G=fnS6AUrC3+wtFg@mail.gmail.com>
-X-Cookie: Teutonic:
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.995];
+	MIME_GOOD(-0.10)[text/plain];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	RCPT_COUNT_FIVE(0.00)[5];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
+> When a blk_crypto_key starts being used or is evicted, fs/crypto/ calls
+> fscrypt_get_devices() to get the filesystem's list of block devices,
+> then iterates over them and calls blk_crypto_config_supported(),
+> blk_crypto_start_using_key(), or blk_crypto_evict_key() on each one.
+> 
+> Currently, the block device pointers are placed in a dynamically
+> allocated array.  This dynamic allocation is problematic because:
+> 
+> - It can fail, especially at the fscrypt_destroy_inline_crypt_key() call
+>   site when it's invoked for inode eviction under direct reclaim.
+> 
+> - fscrypt_destroy_inline_crypt_key() doesn't handle the failure.  It
+>   just zeroizes and frees the blk_crypto_key without calling
+>   blk_crypto_evict_key().  That causes a use-after-free.
+> 
+> For now, let's fix this in the straightforward and easily-backportable
+> way by switching to an on-stack array.  Currently the fscrypt
+> multi-device functionality is used only by f2fs, which has a hardcoded
+> limit of 8 block devices.  An on-stack array works fine for that.
+> 
+> (Of course, this solution won't scale up to large number of block
+> devices.  For that we'd need a different solution, like moving the block
+> device iteration into the filesystem.  Or in the case of btrfs, which
+> will only support blk-crypto-fallback, we should make it just call
+> blk-crypto-fallback directly, so the block devices won't be needed.)
 
---DTpHf+SkS+rAjewZ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+For btrfs this could be a limitation for some setups.
+I'll be happy to make the change to the filesystem iteration.
+It looks quite straightforward.
 
-On Tue, Dec 01, 2026 at 09:06:25AM -0800, Linus Torvalds wrote:
-> On Mon, 30 Nov 2026 at 11:57, Mark Brown <broonie@kernel.org> wrote:
+The reason is I'm actually working on a redesign which will
+enable btrfs to use the true inline encryption.
+Hopefully, it should simplify and unify things a bit.
 
-> > Nothing especially stands out other than
-> > the test failure in your tree
-
-> Is this some new test failure? Or are you talking about the ext4 one?
-
-> I thought that was fixed by merge df99e82b36ff ("Merge tag
-> 'ext4_for-linus-7.4-rc5-postmerge...")
-
-That's the one - it is indeed fixed.  I was just mentioning it as the
-only really non-routine thing that had happened all week.  Sorry for the
-confusion there.
-
---DTpHf+SkS+rAjewZ
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsPAAgACgkQJNaLcl1U
-h9Dvfwf/WCPCQU5BEVWeGOe1MiTGU0TW5ACxBdw9ULPsmSWHn/58VaEbrX/DOB4q
-mOcmaiUhU6X+LsY4Ju0eN4XFDFg641BFy+w7iYsewsHn5T3gB1i8Skf6YdUZV3gj
-J83hy019No0ORp0ka7oEEaa6I5KHJ+FvllzIRIwuJZmDy2wJx6givWzmD/+5OKNM
-NAxi1sCJOm4VbDJzBg9b7BSjbQ6+4w11vz+zLrb2xK3eR+7Fjcxh4XQs+TighU4Z
-t1yaosmNGAQExYDrqPCN58L2fWbMuJ9ZUihprfkBGx170QzO9ebrqiI6ovcTH4uY
-iV2kojUaGM4ah6g6HVThQMJnu/U5/g==
-=v7lN
------END PGP SIGNATURE-----
-
---DTpHf+SkS+rAjewZ--
+--nX
