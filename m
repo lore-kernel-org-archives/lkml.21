@@ -1,109 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147492;
-	b=xTbCwRnV0R+c3/Gr1qSXFBV2FhGxRaUbGT9jLO5UpGXoGL9nOx4cjwHTIZCBe3qjBN6n
-	 gk4HTZC/JldI5eNnu0cjnxnn25bHfUvBAD+Wu64JRPfMtx4uiF5Wkl8hEbGIA3TAru4eM
-	 oDT1XEHmCODD4DNHPJT6myG/5aF3gNN7GUeEEr+iUUHfJoMAuImRBAoeTkjnMxmqD8rwX
-	 VViDBJOKXjgQUPJvVLdrgnR7afkshFj70J4eqhZUDayBNjh6mt6uMlkt+JWzmBhiutW+g
-	 SnlVnYtjYKOnrO/YI0S+wEFl4MQPIuiqtcL976Yx/lMkYeH5udNwYzHl/IQlQdNS1mw==
+	t=1796147626;
+	b=hC2fuR+ZmmyrgotqetHDOes01udygXokCIC0aDRWnL3LW346OynjqgdvLzIJQA/FGKh+
+	 /wJgoo/63fZMVLxMaW2rXGG3gm4au1CBJo6aiQ0vWVEQMsKGFDR5vdJXm/7s2FYbXNUlg
+	 xjzftrrdfI0FKbotndW68WYI4ImdP2GdgFlZRiFYXzft3TkiE4Ny1pMYdxMEUjZ3yspkn
+	 RpE7NQEkBETeYWLqgGL9+ze4WN/ukAsLRGSQHY6y+C5bu80QaqGPiuHvaCcpkz/eRhyIC
+	 g48nDbUw7exdOcodIlEuv12r0T8zsEC3wSUVBdt5KLTOVt7AP3TEKEgOx92Bp6dvHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147492;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
-	b=IxwwK3V3qUBBfJ2npEhWeK6OrsgMTn3XCNoZo/BFx01e+LvEHiUxdY2oPIVYVQT+fojv
-	 7qWCwbzFBXn0T1SAeEm9vhpxtpyBWSvSNmr23XY/3CVPFVr4unYFcb2p/1JxK8CugZZq4
-	 j7LjLUVebtkwddPp+04jIY4NzSmTQN8AlXCk5diKvnb5WfO72IThO0Ap8ppDW2kTyRijm
-	 U+K5GBj0ikhNRlX551eS6dJjg/aeseNreBaeGZYWNu/iaV00z7jPD3aHnJSM6eMaG3QCO
-	 pxGQoxfdQk6XhhBuoWxpUq7zbphHvy8pwrYzvqqEs9qC74HIpLF6sgCgCYbyzKb7s1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147626;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=V4XeJt7nlopOa68Q6v1jmt01h1mZINUV0iW54lGmduc=;
+	b=dDZZ90F9P/hxPaN2UamHd1t9GASqtUZ5a93AMaydmNlFwMcBG+Fx+Jz+XgqLyuM6bRmO
+	 ZEJWTG9OL26GZEKYDMI/v68bU06hb2bL7q0wlNzQ/Nwpw30Lm5Qpt7/rvQ7aJtzjBjXHf
+	 5v6dIuGBvIiGvi3Rzv+sCRP4iBEw+3EmKkF+bG0jTVUEmyYTzyqV8M5Qrbb4w4gVWsW+I
+	 jzyUXdFnpsC7H90ICwrj+V7i/wEQXFRxTvfhIBycsO5w7F+72eQqoEHlRIdUB3rLyLzm0
+	 nDcJxWpJrtcD2LNhiBo68TMXkT6LOZ5KbjOFBGIZPRSeGtoBD+KxaCQ1UT1X08NMi9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VgAtxuw7;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Frpe+ocB;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C122606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C122606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B38606A31A;
+	Tue,  1 Dec 2026 17:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VgAtxuw7
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cded697ba49so2036403a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:51:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147491; x=1796752291;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
-        b=uvpRG5c9bULYkPsLEByrg8xvoEEA2zlNTDSfsqA/wKtI5T23gyoUP+QLIVji155/gB
-         yb/sEPp7Qahaz2laompP9aVkGWStZd/dppEcFepMlLVYZE4J33OoTrI4nysVA4ehaSwL
-         6GfAjoM1mjfj2mfNjaqKj//hZSwHV1IUPp7H8u/fpajsbVoCxyMSULXkgQSgrDoTFX1N
-         exJBJbSJACcBxSWd4HCxkQhC0mipSAqLO6ZOcfBCzEJKGJe3pGrQdbTjOfW3i3wwG1GE
-         q9EY/pvAhomm/xGuJwk2JXiyjUY08qxGvHdYGrk1hRtltMKPs6yy1oRaXh5zN0vDliiv
-         2T7A==
-X-Forwarded-Encrypted: i=1; AL+hErGwdoWTHsl1+Cl85rQaelCrWO7q07ZAS/46NWStuvJX3Xf1e7oqN/eyUjT3c4eFYnjd+jksGN8vj9QXa8U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZtHAAsKAnqJR7F0KMqsmw0hbKsIPI2vRKIHtEXrhCxKdLvhLR
-	dplCW5RZPM2spEda8p6J6DH73fpxeLYxNOS1IsQXIGFCoePRCfHxiA7Xe8DFaUgYZxyPVs7nWn3
-	dTV62L6LB61HUXCN2ISsU1QEc2P4T90chFBfKPOWOLe3BskGB9XzqZySUWldkQoCwLaTpAsqmVO
-	jx+7sojm1dt4XGiipePUqNwrV4+wQmPNDjRAqwL8bLLmle+JBxbFQurWcR5jdFAx2P3qtm3q/DP
-	Xu4HNxFkV8CI0KweTZol4a5
-X-Gm-Gg: AZFdTZc/P7mKrbH9AQCwhk5ZlICc9ii9MOfBfgJYkXYQO/YlSeZ8QElnaArYeY0RtH4
-	SK9PFZ8byNntFfnCRvaeDVxzzej7yw3kVhDU8poxogGPuqOVj7/mEIDQ1xAC8Dx8rLrFpP0hZqB
-	26RFF8A9Do8UOgwnxR2rqi/EhalMFhoSzM5fnguoF3c6iw3WTOjiDT5F7T9bkTvixSurkPCK5Xt
-	M7dQFz7wjBRTrvUt0TKGK1B+lyGVsmKkG/s5gjfNaUsRbu1BLJ24w9MEFwrzrinE+wIJI/Aol/+
-	EzvzmexU48fPh0VE4DW19pfvFu/Nn0IftcAR113tfS5Qk42M5DVaj04BzPVv3EBtsJAZWuX7ns9
-	M7lWoR7idAPjHYeIafgmt1XYJuqymLeQdn+IxlpeMoroMqwY15LGXkPfQg+UCbRcIjQva3lht/Q
-	iIH2rB+V7IpshOKL/sGqMRpdRljLwPRZBTVP70EDi9sao=
-X-Received: by 2002:a17:90a:e7d0:b0:3b4:127a:2bbd with SMTP id 98e67ed59e1d1-3b41c8dc6e2mr36617796a91.10.1796147490610;
-        Tue, 01 Dec 2026 09:51:30 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ae59fa2sm23473431a91.8.2026.12.01.09.51.29
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 09:51:30 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2c0e6653so1031331285a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:51:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796147488; x=1796752288; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
-        b=VgAtxuw7iljgd1G0iPrNC+HJt8zDY2bn6JFS1YgiEUL7hDpPhFtB9K6OnlFVFEHGI/
-         8h7gvos/28Cj3bfN1/n0LSbdtST9N/nwAnF6GmX1IoJuRkmAjaT0SLu3/Rae5zxjiyRf
-         LY33toi9A9BgIXriAqZJBDBZhYd/+XmworXuI=
-X-Forwarded-Encrypted: i=1; AL+hErEH9PDE2zIs4s6wHK2Ea+YbD2IRYInvkgmZugXawKsrku2YX35qm1EGQJa3LWLeWCm3YWqrLgdL6pqJWQk=@vger.kernel.org
-X-Received: by 2002:a05:620a:f0f:b0:949:57b4:388b with SMTP id af79cd13be357-949bab0eb6cmr7414563085a.41.1796147488315;
-        Tue, 01 Dec 2026 09:51:28 -0800 (PST)
-X-Received: by 2002:a05:620a:f0f:b0:949:57b4:388b with SMTP id af79cd13be357-949bab0eb6cmr7414555685a.41.1796147487707;
-        Tue, 01 Dec 2026 09:51:27 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3ba04bsm2913344985a.24.2026.12.01.09.51.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:51:27 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: linux-mtd@lists.infradead.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	David Regan <david.regan@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH v2] mtd: nand: spi: fmsh: add FM25S01 support
-Date: Tue,  1 Dec 2026 09:51:20 -0800
-Message-Id: <20261201175120.3131416-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Frpe+ocB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=V4XeJt7nlopOa68Q6v1jmt01h1mZINUV0iW54lGmduc=;
+	b=Frpe+ocBHF3wYUt1Dy5XlcnW5c92jdbTYq2n3yq4MQZuthjGJEbBEm87CV84pC
+	seT6x3FVEEB5OiV9cTFcJhyd9d1GpwyfrwJwAkIV1mH4ueNCufltwm6OFA8qUWv4
+	7uAm/S10yyteuXFuvUgpuhPDVTynEzLU8jFQnI6EdSMe8=
+From: Bilal Hashim <AeeSec@126.com>
+To: Damien Le Moal <dlemoal@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] zloop: fix double-free and use-after-free in zloop_ctl_add()
+Date: Wed, 02 Dec 2026 01:52:19 +0800
+Message-ID: <179614753959.27176.11073306063101756949@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,54 +57,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-CM-TRANSID:_____wD3F2RVCQ9rYPQ1Dw--.12754S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFWkJFyfGFy7tFy3KFWktFb_yoW5Aw47pF
+	4YgFyUKFWrta1kXF47Zw4xuFykKa18Wa97G348Cw1a9FyYyFsIvFWIvFy3WryI9r93ArWq
+	vFyDXw17WF1jk37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07ULyCXUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBnwH4k2sPCWEnGAAA3G
 
-From: David Regan <david.regan@broadcom.com>
+In zloop_ctl_add(), after blk_mq_alloc_disk() succeeds and
+zlo->disk->fops is set to &zloop_fops (whose .free_disk callback is
+zloop_free_disk()), if blk_revalidate_disk_zones() or add_disk() fails,
+the error path jumps to out_cleanup_disk and calls put_disk(zlo->disk).
 
-Add support for the FM25S01, identified by device ID 0xa1. It has the
-same manufacturer ID, read/write/update cache variants, 1 Gbit array
-organization and 1 bit/512 bytes ECC requirement as the already
-supported FM25S01A, but has a 128 byte OOB area per page instead of 64
-bytes.
+put_disk() drops the last reference on the gendisk and invokes
+zloop_free_disk(), which frees zlo->tag_set, puts every zone->file and
+zlo->data_dir, destroys zlo->workqueue, frees zlo->base_dir, and frees
+zlo via kvfree(). Execution then falls through into out_cleanup_tags,
+out_close_files, out_free_base_dir, out_destroy_workqueue, out_free_idr,
+and out_free_dev, dereferencing and freeing all of these objects a second
+time (use-after-free and double-free).
 
-Unlike FM25S01A it exposes an ECC OOB region (64/64 split with the ECC
-bytes in the upper half). This is the same layout as FM25G01B, so reuse
-fm25g01b_ooblayout.
+In addition, on the success path, zloop_ctl_add() sets zlo->state to
+Zlo_live and drops zloop_ctl_mutex before logging zlo fields via
+pr_info(). A concurrent zloop_ctl_remove() can remove the device and
+free zlo via put_disk() before pr_info() executes, causing a
+use-after-free.
 
-Signed-off-by: David Regan <david.regan@broadcom.com>
-[florian: commit message]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Fix both issues by:
+1. Removing zlo->id from zloop_index_idr under zloop_ctl_mutex before
+   calling put_disk(zlo->disk) at out_cleanup_disk, and jumping directly
+   to out so zloop_free_disk() performs the sole cleanup.
+2. Moving the pr_info() calls before transitioning zlo->state to
+   Zlo_live.
+
+Found by manual code inspection. Verified in a 4-vCPU QEMU guest with
+CONFIG_BLK_DEV_ZONED_LOOP=y, CONFIG_PROVE_LOCKING=y, and
+CONFIG_DEBUG_ATOMIC_SLEEP=y across normal add/IO/remove and concurrent
+add/remove rounds with zero lockdep, RCU, or sleeping-in-atomic warnings.
+
+Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
-Changes in v2:
+ drivers/block/zloop.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-- re-use fm25g01b_ooblayout rather than create a new one
-- update commit message description to be more specific about the
-  device's geometry
-
- drivers/mtd/nand/spi/fmsh.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/mtd/nand/spi/fmsh.c b/drivers/mtd/nand/spi/fmsh.c
-index 6352e9c9e502..a2bdf3a44503 100644
---- a/drivers/mtd/nand/spi/fmsh.c
-+++ b/drivers/mtd/nand/spi/fmsh.c
-@@ -216,6 +216,15 @@ static const struct spinand_info fmsh_spinand_table[] = {
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&fm25g01b_ooblayout,
- 				     fm25g01b_ecc_get_status)),
-+	SPINAND_INFO("FM25S01",
-+		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xa1),
-+		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
-+		     NAND_ECCREQ(1, 512),
-+		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants,
-+					      &write_cache_variants,
-+					      &update_cache_variants),
-+		     0,
-+		     SPINAND_ECCINFO(&fm25g01b_ooblayout, NULL)),
- 	SPINAND_INFO("FM25S01A",
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xE4),
- 		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
--- 
-2.34.1
+diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
+index 9666674..f5a7fca 100644
+--- a/drivers/block/zloop.c
++++ b/drivers/block/zloop.c
+@@ -1360,10 +1360,6 @@ static int zloop_ctl_add(struct zloop_options *opts)
+ 		goto out_cleanup_disk;
+ 	}
+ 
+-	mutex_lock(&zloop_ctl_mutex);
+-	WRITE_ONCE(zlo->state, Zlo_live);
+-	mutex_unlock(&zloop_ctl_mutex);
+-
+ 	pr_info("zloop: device %d, %u zones of %llu MiB, %u B block size\n",
+ 		zlo->id, zlo->nr_zones,
+ 		((sector_t)zlo->zone_size << SECTOR_SHIFT) >> 20,
+@@ -1373,10 +1369,18 @@ static int zloop_ctl_add(struct zloop_options *opts)
+ 		zlo->ordered_zone_append ? "ordered " : "",
+ 		zlo->zone_append ? "native" : "emulated");
+ 
++	mutex_lock(&zloop_ctl_mutex);
++	WRITE_ONCE(zlo->state, Zlo_live);
++	mutex_unlock(&zloop_ctl_mutex);
++
+ 	return 0;
+ 
+ out_cleanup_disk:
++	mutex_lock(&zloop_ctl_mutex);
++	idr_remove(&zloop_index_idr, zlo->id);
++	mutex_unlock(&zloop_ctl_mutex);
+ 	put_disk(zlo->disk);
++	goto out;
+ out_cleanup_tags:
+ 	blk_mq_free_tag_set(&zlo->tag_set);
+ out_close_files:
 
