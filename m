@@ -1,65 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110252;
-	b=az8HpmyaeQx3IrOveZ3/VKcQUfV/MbdT0OCdD65MoffRVWfd0oQKu7VbAyfj5zEQTknp
-	 5c18gfFM0qHwl+7oMxcxq2fAOPc1QbxczRAGSvEB70grdgj3OdpM6KbCPcCULRULCzFdv
-	 Bk0tllGiYm+14NJQg6yAdHO8ppKS85qRDkw/8+TvoaktiswNxY+yInKyFgbdZsXlBTXd6
-	 KlBMNQtIcy6s4vFd/6aTlvfxEIeVk72OXExoTeeHCXByq+Rxtd3VE5Ga4X3PQgtutHhAI
-	 XTNYDFTPwN5QHGHPykqqPgja9uLu9QE06bIGndNGndZOHm3EzGCdsIrWdts+sJqJ1hg==
+	t=1796110265;
+	b=PCXkji1jCx3f5DjsBA2NjXPwx6IhDvElgKeBpaJ+p4NnYYZQ+CCzUlbcSNHrYPraeRxw
+	 9vALEi/GrmSKwnzL/l/FpWeieQoFHvXMD77jhBb0HBulEGPb8SPKsVAQvOnpwYuFYB1n+
+	 J48rVU54yrg4oEZmb9Z6M5SS19a1Qrh7PsytGSofa6pM9YK0pkwajwRlCBoRj016G4TNq
+	 SkVCjl5zSbWq/7yB8VWtzEXG38Zf5HJ0W7i2L0aAHZ1/+ZINrw0HFiONIkmzBk5/KlJYB
+	 wwE8hVDTrE54J5O+vH6kPZvPvQXNibbnvt5G1gmLi7z2oXkOXOhDBEFx3ki+0MimRQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110252;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4fJf/2Q0RwTkSdgv1C9CQQLaTDh2RtcisF7ctvOZFuE=;
-	b=V0ikRJ3ZiMAjrrky0TWnvry6u7txYJkqBhKax+ZXE0DczStwKWP6yFHweKaJa7n1RCHl
-	 mdZKpk3sJNMoUAbPu0+mAs6gUHKvWGNaLT6Fk9XFT+1/NaBJ/DzY4a4dNsmNnam5l1TDc
-	 T/+Kvoer+5RONXDMiLjOaSlhjcNgXj+MQL1NIztomh0ydzTveC0O1NjrtnybU3NZ424PY
-	 e9RL2M9keNWNz1f7sMjY+Yq7weiQJ7NUmN9d9Q/cviWHjQrQox67AYHqy9GEozubEs2h5
-	 L4rCtZKNHXKYq2o/OneiX8DkIpgZ5Ix9VtTJTgxmE56pNT7Oxy2mvnitFjVfuzP79ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110265;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j0wU87mkVXu9I4a5KIHrkQsrSp4ebymNM1ZmvnP1BIY=;
+	b=jGegFM53AWTGx+918t3dXo8HwhOZQSmtfVDPZapm1045h/+OAuVaQQL2ae2zdWd1YnGA
+	 3KLAqY2wVA7ueTcTQIhc/9oY5zTsTldLFie50a4yqaNcyG3wSq8hXGOYRap3Z3YrbFtwn
+	 3meo5tP1Fi3Ay3v1JwRly3OCyajr5uAcEsshBenSCFkA9zf7Vlwz4Ms4AsORpcXJGf1tu
+	 YgU3l5fO2QTQaK4U32x+pgy0EqJCdKBEpGoG2q+ct+XuHvnAVjIetEwa5JmYovmoYHBg/
+	 LUCQs7XG3v0PQ9BSpGfWNIGIj2Tzl4L6qvn9Ay5wTeoPTQ32iiUmslWAfvzSphAQiSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPeEVfp6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="BPsodIh/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=U9oP6VC3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609D0606A6AD;
-	Tue,  1 Dec 2026 07:30:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659C5606A33F
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 659C5606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPeEVfp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E021F00898;
-	Tue,  1 Dec 2026 07:30:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110252;
-	bh=4fJf/2Q0RwTkSdgv1C9CQQLaTDh2RtcisF7ctvOZFuE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VPeEVfp6wm0TIEPNUKsbfCFppSRyX6+iTZUEy9z4opQb6sCEf9UKo8oy90v7VsaE4
-	 4CviBQ9xgorDiwmfWhmMxoivXj4AQ6gyv4zDXYcr6nEc90nS855Oy7KMcWWceeoJeO
-	 CBhQNbe3Y8aVKPFMQjgiHkHfRrcilaF3g3NvIBL5pj0JVQH8rJU+vsQIJsaOBQoZT0
-	 3OhEmGlAIvsO/mMK6goVpzp1ClqQPSK9oase8hSD6OdCt8tX04DQRQaY1rVzHojQAU
-	 +2h8zUUX4tWhc0QP00rBapAh11pKTZJcyGSGtL1zl9oLxVVtllMn3qHSP4qCnZDOrf
-	 iRx+lUNwMbLHA==
-Subject: Re: [PATCH net v9 5/5] net: phy: postpone PHY interrupts during sleep
- with MAC-managed PM
-From: netdev-bot+sashiko@kernel.org
-To: iav@iav.lv
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev,
- florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
- shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 07:30:50 +0000
-Message-ID: <179611025036.3146.14237551146049687109@kernel.org>
-In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-5-7b9c3c9ac9f7@iav.lv>
-References: <20261130-b4-phylib-mac-pm-irq-v3-v9-5-7b9c3c9ac9f7@iav.lv>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BPsodIh/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=U9oP6VC3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796110264;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j0wU87mkVXu9I4a5KIHrkQsrSp4ebymNM1ZmvnP1BIY=;
+	b=BPsodIh/R66OuA8p2AuI9ucIQFMRnoWmB6ovvVQu6BUr3VpHP85BvO3NE3U2YP0bbix3K2
+	oUP50jC+dke4hp4qZsCZGbFTImHpKC3xTWBqQicZeSHy6ULoXpT3J4h/wlwWB37Rt9Zy7a
+	jXjdDWl6SYo7AlRoAORwvTYVlNskogk=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-610-lxoMmCx5NnCw0v_VZyNacw-1; Tue, 1 Dec 2026 07:31:01 +0000
+X-MC-Unique: lxoMmCx5NnCw0v_VZyNacw-1
+X-Mimecast-MFC-AGG-ID: lxoMmCx5NnCw0v_VZyNacw_1796110260
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48fbcf023dcso1904021f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:31:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796110260; x=1796715060; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j0wU87mkVXu9I4a5KIHrkQsrSp4ebymNM1ZmvnP1BIY=;
+        b=U9oP6VC3oenOZln0mxglPjw5BJqLKQQI5lHHytu2TSxNS2iMysUGkPPao0zzlT2+mG
+         ManZzRRUuS1bvwMPr31rY2IoatY5GG/um9RlQ9yu+O4FP67s7qP2HtxskW/eaukDcliQ
+         wWynJk3ADK/zLUc5zrU99Awg4Bmk4OyktjJuLNH1URaNhGCjEZHSSTXKOGLsWsp0wPOb
+         +bM9+Ts9TFcoYfw7bRBEIhnVuJzPkSOb7ERbv0EUSJh8Du7jZqJKwjSIo6TEGNLd/GLD
+         Gsm3HAtGECpOWvKb2hDkttHPowGPWv8Yr01hoGxtExdINy0LtegpHjtEcwwXmgxWLBTv
+         I9Xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796110260; x=1796715060;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j0wU87mkVXu9I4a5KIHrkQsrSp4ebymNM1ZmvnP1BIY=;
+        b=H+SZx5tkBkAbQv4380lBG1yRkfo3UF17iTogJItMMi3aTWbHyYA/3v+L2O1tnSva/r
+         SHOfxzf0AssUEDKjRGC3CAMnJ1RMRCH9A2JIGKrMH+5yvBfeO7WLHaY8lToX0HGuBU2K
+         mUQLF37B4VxBRI9k91TVGw6lVteKUBkAhBtbUvM/RxBGFk5PKZeP2KT1Txv/sVieAxgQ
+         k4nrETZKu/hjJrryMUDFpZwaTAgk69nD+HCyTqSCxQTu7aSn9s14xqFhgCD21uPYxBeo
+         xEXNuNfsrbDdiDRqoJHtTpDg5+h45+Mcffq7V2xQYZpnYiIJWa6V5dFCYE3JQg3IIYed
+         /glA==
+X-Forwarded-Encrypted: i=1; AL+hErG/IKDl35HjELgVqghw6Qxy6rfelcrPDlft2YF/T/XZVlmBsiOVtq+rB53dKlLIdzCfuVC4MuSHKdFI06k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8b6ADsgfytkePry8IIlc0OZB9KQz7qV+ZZj+JIYsl9Kmkp/GJm
+	O+CbsDmL5r7/M6NHxyFrnSrvU2aNmxa3KS/CBpoF0pJQX+nbpRwpcW19K4GhEI10SPzxrhnjgHz
+	t6bOjZIX43vkJ+aRzQGKuqBO8WR0da7J/Uyiv47CSa+oHz3WJni6pj+dw2G8GdcJyLA==
+X-Gm-Gg: AZFdTZfZCfb5r1e/c256E2gwdtUEqMW5Dgn16fwn1s1rUqtcXUWCT72BeILrrC4Bfpy
+	ckGEC3m3W4g6j/p0up6KFsmZaxktuJis8RpGpbkBqdu5xHeUB3g1MrBI4U3Km9lltjGNlUmJ9Jn
+	GhRUuRLiOEZroIs9ZGRifIJGi1v7FK8UovWqo6INCrDV0JysZKNiykMbF+LtmaLZ9hTjWfVsl2+
+	G9eJQYkRk3dSKT9oIGM3Y5ANf2+vHIYiTg4z6eirsTKZQxavUMSI0UanSXkVpVFHnjmfJNAKlTT
+	xjQHvMRcNU0ICxhoCDkQrQb4bdrjUGriiDx0Be4ARqSuaHLkzYUlPa5Fq8QS4hSQkVeZVtHJQ4M
+	iC8cV4sxaD4DOfmyLVl7yi47RHukMcrjz65rpUaMeQzBvLfFew4HvsgKZn7pO5yHKWiPDbMCxP3
+	czV5yEoGT8k6/ng3AeTRh7xgJiLrjyQ12qVIp7492lUls=
+X-Received: by 2002:a05:6000:4382:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4aca77265d4mr70425045f8f.31.1796110260363;
+        Mon, 30 Nov 2026 23:31:00 -0800 (PST)
+X-Received: by 2002:a05:6000:4382:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4aca77265d4mr70424991f8f.31.1796110259965;
+        Mon, 30 Nov 2026 23:30:59 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm69908883f8f.3.2026.11.30.23.30.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 23:30:59 -0800 (PST)
+Message-ID: <73634d96-8114-46f4-88fb-b4afdf2f17fa@redhat.com>
+Date: Tue, 1 Dec 2026 08:30:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,229 +111,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v6 0/5] bnxt_en: Make RING FREE more robust
+To: Michael Chan <michael.chan@broadcom.com>, Joe Damato <joe@dama.to>,
+ netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, horms@kernel.org,
+ pavan.chebbi@broadcom.com, selvin.xavier@broadcom.com,
+ kalesh-anakkur.purayil@broadcom.com, linux-kernel@vger.kernel.org
+References: <20261120152830.699712-1-joe@dama.to>
+ <awTL1hW4kH+lo8Vl@devvm20253.cco0.facebook.com>
+ <CACKFLik4WFi669cajW7e5d0rkLGEEZm404LVuN=6aAR_uH26oA@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CACKFLik4WFi669cajW7e5d0rkLGEEZm404LVuN=6aAR_uH26oA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 11/30/26 19:11, Michael Chan wrote:
+> On Mon, Nov 23, 2026 at 3:27 PM Joe Damato <joe@dama.to> wrote:
+> 
+>> Sashiko's review of v6 raised a few questions that depend on how the firmware
+>> behaves.
+>>
+>> 1. Patch 2: firmware ordering for RING_FREE
+>>
+>>     When the firmware writes the RING_FREE response (valid byte set),
+>>     has it already stopped all DMA for that TX/RX/AGG ring? Is the
+>>     only thing still in flight the completions?
+> 
+> Yes, DMA has stopped from the associated TX/RX/AGG rings.
+> 
+>>
+>>     Also, once the firmware answers RING_FREE for a completion ring, has
+>>     it stopped writing to that ring?
+> 
+> Yes, the HWRM_DONE completion has been written to the completion ring
+> and should be the last entry.  The only thing is that NAPI may not be
+> synchronized and may not have seen the HWRM_DONE yet if we only rely
+> on the polling of the RING_FREE response.  But in this case, I think
+> the interrupt is likely broken and we've waited for the entire FW
+> timeout already, so we proceed ahead.
+>>
+>>     If the response can be written before the ring is quiesced, patch 2
+>>     is wrong and I'll change it.
+>>
+>> 2. Patch 3: abandoned waits because of FW health
+>>
+>>     hwrm_wait_must_abort() gives up when the health register reports
+>>     not-healthy, and patch 3 counts that RING_FREE as stuck.
+> 
+> I think counting it as stuck is correct.  When FW is not healthy, it
+> may not have processed the RING_FREE at all.
+> 
+>>
+>>     I am going to guess no, but is there a health status that guarantees the
+>>     firmware has discarded its ring state? If so, we could skip stopping
+>>     DMA in that case.
+>>
+>>     Sashiko suggests that an ifdown overlapping with a firmware reset would
+>>     need a rebind. That might be extremely rare and fine as-is, though.
+>>
+>> 3. Patch 5: Drop ?
+>>
+>>     Sashiko found a deadlock and RDMA restart races. I don't know what the
+>>     simplest fix to all of this would be.
+>>
+>>     Maybe it's better to drop patch 5 and let bnxt_re handle this in a
+>>     separate series?
+> 
+> I was hoping we could stop RDMA before disabling the device, but if it
+> is too complicated we can defer that.
+> 
+>>
+>> It would be really great to get the ring free failure path fixed so that FW
+>> isn't TX-ing memory the driver has released.
+>>
+>> If there's any guidance on the above that Broadcom can provide to help get
+>> this applied that would be very helpful.
+>>
+> 
+> Sorry for the late response.  I was on PTO last week.  Thanks.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+@Joe: your series is out of suie history, a repost is needed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch makes PHY drivers responsible for something, and
-  the in-tree Broadcom BCM54xx driver does not do it.
-- [Medium] On an edge-triggered PHY interrupt line with a MAC-managed
-  PHY, a Wake-on-LAN packet that arrives during the transition is still…
-- [Medium] In the device-link topology, and when the MAC's resume fails,
-  the resume-side MDIO stall this patch targets can still happen.
-
---
-
-net: phy: postpone PHY interrupts during sleep with MAC-managed PM
-
-This patch makes PHYs with mac_managed_pm postpone their interrupts from
-the PM prepare callback until resume or complete. Before, the PHY handler
-could run while the MAC had already powered the MDIO bus down. The patch
-also re-enables, in the noirq suspend phase, a wake-armed line that a
-postponed interrupt disabled. Postponed interrupts of MAC-managed PHYs no
-longer report a wakeup.
-
-> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-> index 6dce49f01d2ba..4a33100fa809b 100644
-> --- a/drivers/net/phy/phy.c
-> +++ b/drivers/net/phy/phy.c
-> @@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
->  	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
->  		struct net_device *netdev = phydev->attached_dev;
->  
-> -		if (netdev) {
-> +		/* With MAC-managed PM, a postponed interrupt cannot tell
-> +		 * Wake-on-LAN from a link change the MAC causes.
-> +		 */
-> +		if (netdev && !phydev->mac_managed_pm) {
->  			struct device *parent = netdev->dev.parent;
->  
->  			if (netdev->ethtool->wol_enabled)
-
-[Severity: Medium]
-
-On an edge-triggered PHY interrupt line, can a Wake-on-LAN packet that
-arrives between mdio_bus_phy_prepare() and suspend_device_irqs() still be
-lost? If so, every later packet is lost with it.
-
-For a MAC-managed PHY, the postponed path here reports no wakeup. It also
-never reads the PHY status. An RTL8211F keeps PME latched and INTB asserted
-until RTL8211F_INSR is read, which only happens in
-rtl8211f_handle_interrupt():
-
-	if (irq_status & RTL8211F_INER_PME) {
-		pm_wakeup_event(&phydev->mdio.dev, 0);
-		return IRQ_HANDLED;
-	}
-
-mdio_bus_phy_suspend_noirq() then calls enable_irq() on the line. The edge
-was consumed while the line was still enabled, so IRQS_PENDING is not set.
-check_irq_resend() has nothing to replay, and no wakeup is produced.
-
-The RTL8211F raises PME once per arming, so later magic packets raise no
-new edge either. The system sleeps until another wake source fires.
-
-The commit message acknowledges this:
-
-  "on an edge-triggered line a magic packet that arrives during the
-  transition does not abort it ... the RTL8211F, which raises PME once per
-  arming, does not"
-
-The in-tree ODROID-HC4 DT (meson-sm1-odroid.dtsi) uses IRQ_TYPE_LEVEL_LOW,
-so the tested board works. On edge-triggered lines, though, the HC4
-failure this patch sets out to fix remains. Is that meant to be handled
-separately?
-
-[ ... ]
-
-> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> index 16b398794486f..eaa6e284cfd37 100644
-> --- a/drivers/net/phy/phy_device.c
-> +++ b/drivers/net/phy/phy_device.c
-
-[ ... ]
-
-> @@ -414,8 +445,10 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
->  	struct phy_device *phydev = to_phy_device(dev);
->  	int ret;
->  
-> -	if (phydev->mac_managed_pm)
-> +	if (phydev->mac_managed_pm) {
-> +		mdio_bus_phy_resume_irq(phydev);
->  		return 0;
-> +	}
-
-[Severity: Medium]
-
-Can this replay still reach an unclocked MDIO controller in the
-device-link topology?
-
-mdio_bus_phy_resume()->mdio_bus_phy_resume_irq() runs
-drv->handle_interrupt(), which reads the PHY over MDIO:
-
-	if (phydev->irq == phydev->irq_rerun_line &&
-	    phydev->irq_requested) {
-		mutex_lock(&phydev->lock);
-		phydev->drv->handle_interrupt(phydev);
-		mutex_unlock(&phydev->lock);
-	}
-
-This only runs after the MAC's resume when the PHY is a dpm descendant of
-the MAC that owns the MDIO controller, as on Helios64.
-
-The PHY can instead sit on a bus whose dpm parent is not the MAC, while
-its traffic still goes through the MAC's controller. Examples are
-mdio-mux-meson-g12a, or an mdio-mux-gpio whose mdio-parent-bus is the
-MAC's own MDIO. There the MAC is only a device-link consumer of the PHY,
-so the PHY resumes first.
-
-Some MAC glue drivers gate their clocks in the normal-phase suspend
-callback, as rk_gmac_suspend() and fec_suspend() do. Behind such a MAC,
-the replayed MDIO access would run before the MAC's resume callback.
-
-The same happens if the MAC's resume callback fails. The PM core still
-resumes the PHY, and the replay reaches the powered-down controller.
-
-The commit message describes both cases, and the old handler run from
-resume_device_irqs() behaved the same. So this is a gap left in the fix
-rather than a new regression.
-
-For the device-link case, would it help to do the replay for MAC-managed
-PHYs from mdio_bus_phy_complete() instead? dpm_complete() handles
-consumers before suppliers.
-
-[ ... ]
-
-> @@ -446,8 +479,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
->  	return 0;
->  }
->  
-> -static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
-> -			 mdio_bus_phy_resume);
-> +static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
-> +{
-> +	struct phy_device *phydev = to_phy_device(dev);
-> +	struct irq_data *d;
-> +
-> +	mutex_lock(&phydev->irq_pm_lock);
-> +	/* We enable the line a postponed interrupt disabled if the irq core
-> +	 * armed it for wakeup, so that it wakes the system.
-> +	 */
-> +	if (phydev->irq_rerun) {
-> +		d = irq_get_irq_data(phydev->irq_rerun_line);
-> +		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-> +			enable_irq(phydev->irq_rerun_line);
-> +			phydev->irq_wake_enabled = true;
-> +		}
-> +	}
-
-[Severity: Medium]
-
-With a Broadcom BCM54xx PHY on a level-triggered line, does this make
-every suspend with Wake-on-LAN enabled abort?
-
-The commit message says a PHY driver "has to restrict the interrupt to
-Wake-on-LAN in its suspend callback, as rtl8211f_suspend() does". Of the
-in-tree drivers that arm phydev->irq for wakeup, realtek_main.c and
-air_an8801.c do that, but the Broadcom code does not appear to.
-
-bcm_phy_set_wol() in bcm-phy-lib.c arms the PHY's link interrupt line:
-
-	if (phy_interrupt_is_valid(phydev))
-		enable_irq_wake(phydev->irq);
-
-bcm54xx_suspend() only acks the WoL status and arms the separate wake IRQ:
-
-	/* Acknowledge any Wake-on-LAN interrupt prior to suspend */
-	ret = bcm_phy_read_exp(phydev, BCM54XX_WOL_INT_STATUS);
-	if (ret < 0)
-		return ret;
-
-	if (phydev->wol_enabled)
-		return bcm54xx_set_wakeup_irq(phydev, true);
-
-The link, speed and duplex sources stay unmasked in MII_BCM54XX_IMR, and
-ECR_IM stays clear.
-
-stmmac sets wol_phy_speed_ctrl, so with stmmac the sequence looks like
-this:
-
-stmmac suspend
-  phylink_suspend()
-    phylink_speed_down()      /* aneg restart, link-down interrupt */
-phy_interrupt()               /* irq_suspended set by prepare,
-                                 MII_BCM54XX_ISR not read,
-                                 line disabled */
-suspend_device_irqs()         /* arms the line */
-mdio_bus_phy_suspend_noirq()
-  enable_irq()                /* asserted level fires */
-    irq_pm_check_wakeup()     /* transition aborts */
-
-bcm54xx_phy_probe() calls device_init_wakeup() when the PHY has an
-interrupt, so phy_may_wakeup() holds and the speed-down happens.
-
-Before this patch, the handler ran and acked the link interrupt during the
-transition. For suspend-to-RAM, the link-up interrupt after the
-lower-speed aneg could already wake the system shortly after it slept.
-
-The guaranteed abort at suspend_noirq/freeze_noirq is new, for example on
-every hibernation freeze with Wake-on-LAN enabled. Any link change between
-prepare and suspend_device_irqs() now also aborts the transition instead
-of being handled.
-
-Should bcm54xx_suspend() mask the link interrupt as part of this change?
-
-> +	mutex_unlock(&phydev->irq_pm_lock);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7%40iav.lv
+/P
