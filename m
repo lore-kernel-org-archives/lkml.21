@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158685;
-	b=a8YlwHAizz1md28Y3F8mbzPlbUsehyLXPG5P33+yurpsRQO3oLbnuEwIzekj3mfHGk9p
-	 dlJCkNLK8Bani9LJdXTauCh/B84XNAVTXnYDB3OQ96g2U69XIxvkA8RcozOeh3ANqVAKI
-	 KoqfE7bV75TsdQb+bEIjAMVVP6IMXpscRC2SMY3zkAvn4cmgyQ0Z9ptpsMrgpLFWQU58L
-	 kSiMFm8/wY2YPi/0yZUY0Y1pknEggzITjvOI7/i1EZpUGAJl/OOuqCPw8Fn6HZE1EtwcY
-	 CNHWDrL0cMyzVdcUP0jb99WTmDiHTBQRHX5eUdzT47w1Cyvm+9rzD6/2LhqJRv0TQ3Q==
+	t=1796158695;
+	b=MlE1yGGln6FGOc5KK7hUBr+ydkkzLuDGk2MPOfgOyTWi9anKnW/S3EmwbD9sznKwQNbh
+	 4TRGdkaKcBEkPn2kAYg9QQ03WomizszEvC1xO2cDIhqyS31yyTXFKhAVfqphgRsYtMl+K
+	 uq9ZNKH3mFi0HAJi6YAJT6U4+uB5YEJe5KOlttMCrSuLdWhPMdqDee46eqocw2scjPcCs
+	 d1J5wWgCz8Epu0Ze11RDFzdJLRCF0IfSdP+kB0njc9+MbjONpkorCbax2SxQ5L4PLuxrM
+	 OTQIQK1uy+NOF9se0I0fG1jRKYE4xwHGe3VUEoR3hhBBcQxB/ujG08NdNgtoOV35OWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158685;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
-	b=tbir2GIaQV2y2BrW/bA5ilB6Yh5qFjEdzXPKlUTSIkJL1HS6uE4QkiSA2Ni1k06FUshq
-	 2ZIPPhSkzYTUp8woffwhvquNM7wr9tnOoFuTsngTkcYNRVSLurY1JwEDGotM2Fyym87k1
-	 fEz+y06qaV5Zo0JAKXqz1yS4Z22FScGlvRB6Chku4S5Ah7ytEQPbWIiN7Ijg0Xu9/iJC5
-	 i6X7H0mwXPqJe300bLrt5w5N3MuHyyZWqErPOBEAXLvkJ/i7gAyXBIQ0Tf+7tIfhZa2RJ
-	 1wD5u15FKSeYZsqs5IMq1FXH633jvr3ceqgVu+mUsnEeu8JoYxUsLIhheCldKIph4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158695;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qqw2Zlrw4WmqXI5u+J33hDSqXTLSHr6KAGYMSo2Qnvk=;
+	b=xaXjg3jtl3Z0m9XMnphS0K/nD77VqbDRhaffhoRLNSnIsAmmgw8B5KukGnK2b16AorbZ
+	 8om006ha73NZGdp9iiEMXO799gUsm53sg6/CE3JuixlNzhFLjG7pPaj3kpdtcVcIAakp9
+	 v+kkXO4jDt5px/bPdrIPD1PrYvOmG1+g6Y/DFjEfbQNcE6L2HTxn4wXulScOjAi6ftQIf
+	 N3smBT0bjXl1oLptf8pdaT8dPknhdhXOB14SB1L89n2FUqlnGJjj/781CMk0NOHPTDS0+
+	 2mX3cfF4oEzf7kR50WthPGTyEhdVFORIXhdl7aYMsWgQxkP8b9GYwX3BZK0x5620MRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=C8SJwDcg;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXSdvuYU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC13606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC13606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8496606A320;
+	Tue,  1 Dec 2026 20:58:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=C8SJwDcg
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso7988017a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:58:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158684; x=1796763484;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
-        b=d/RkqHIMxmPi3L6vzIfACjkANNi8HAchtdFMFadUAQvfTf3sUmFtQCzd+I+BmFcEd/
-         jIpmmzmuhKkx5KAH2LsQnN417ORMpXe2rIMQjh1OFI5ujr4jUfyRpDmhL7PkHiD67CdZ
-         emkOIk/RBKWPdQjWqYBCEi1U9hAzfjUno5obV3DqM7OvUDJ6IcApqeEezPsE0Vdgn/EM
-         OQcwSIs/xcrHWeQnwCzG3JdKMtEYQOAcCj+NqI6cvn5w12gRXkRPCCklTAk+LrmHCKq4
-         zrGZ+V5pBCGf2UHGP7zcThmIsLf7yXolScFwKsme/g1UigkOGZ0lV8imhEqBG38nlQ5m
-         DW7g==
-X-Forwarded-Encrypted: i=1; AL+hErHwMUJ/iRl5N0eMctvI5+IpzGl9wsIpQz/yHTRnl7Ly37lMdroSAVEhfvxarDXi3c0lszRxiQz82HP175k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uDlLIp2Ncnh7qD8WTtbWoyGAEpj3B4GX/Ru+6zo/mTdD3oRvJ
-	6VwVbl5PWZAWohGUo0JY5zQh9IgVecELztGoGmo34ABCaRqJNSGutP7TmNpq3qJLyRNEPxM3GL7
-	9dlX2FmMZ6j0uSU2zNR1z3prE0mXgAwWUMeo6tIakarfP/qStVt1klz147rd9dYH3t2QpFflD3+
-	81AEQ73dnJEOrRbBAM1bm0CG4dK5eX8lk+/jtVKi2RUuZ+j+eSDcBprYg6Uq2uSOhSfGSIvOPmQ
-	JrrOI3YVzC4+dZH9nUuF90m
-X-Gm-Gg: AZFdTZduu4i8o4+OZgpvJNEM0mOYL+pjcY3mv3b9Tvugj+5IDuNbix01iYhwuRa9yDI
-	dpcnZrSpVhr6g4qOraBhpgaVhvp8MIs2xlcOX9a8j6Z4BzVSAU+1GRxgpvmoqjre66LAEw6zNL5
-	TWOJqO8PUcapg5eJKqSDJtnswbZiQ0mt2M/Xty6A2QdrIQsYr5AQTVWe4y2mr46wjjhDBad8cA/
-	+rEV1aDGQFxFVTq+p3jxW/iFmwQzegPS3Fx9O9RfMZ0VVluXNbUL35BTbr/CwtEF9kARTVp3uhs
-	lCuQu6hBiFToEecGmSXUanjCefsLy7UQwKFHS/P6lhzcQJr0uIBURH+c2TvF4f3yfmX2J79Gha3
-	zWvzw6pEBbOj459964PY8biFHuUxf9dcd+SiwqypFSkjRTu2vALAyYFkg84jdz1HvkEoPvvIcI1
-	bsDjgQF8A5o6gKvWwVFX4aOsu4b1/kIBo1YMLDGRaMnag=
-X-Received: by 2002:a17:90b:4c4f:b0:3b1:ae88:5c31 with SMTP id 98e67ed59e1d1-3b41c959673mr39962270a91.43.1796158684555;
-        Tue, 01 Dec 2026 12:58:04 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b54034daa1sm8547207a91.2.2026.12.01.12.58.04
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:58:04 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386b8624cf7so68519eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:58:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796158683; x=1796763483; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
-        b=C8SJwDcguVfxCg1D8lDtgSUVMYe+tkWV0sOxkn84DN+RLyEbrdtKKG9kErB9QrVniH
-         f7r6I9iTbGKAIk4tGSaoey6DVOqYrVRLVA//F5vNS2J6F6J9fTMGGJF85l6IZvUGdGye
-         FDO1jewBCDic+cdZ2lXVF/q5NRRxvhYJ5tLd0=
-X-Forwarded-Encrypted: i=1; AL+hErHO0GQEPCLuVE/BYlzJqhfzSKWLf7fktZKuypIAz7NDx3wWljWrmzwOE/8JV6bP8oTpIlOcyh7OK7GY0Sk=@vger.kernel.org
-X-Received: by 2002:a05:7301:2022:b0:387:307c:faa2 with SMTP id 5a478bee46e88-387307cfd9emr146214eec.38.1796158682780;
-        Tue, 01 Dec 2026 12:58:02 -0800 (PST)
-X-Received: by 2002:a05:7301:2022:b0:387:307c:faa2 with SMTP id 5a478bee46e88-387307cfd9emr146175eec.38.1796158682104;
-        Tue, 01 Dec 2026 12:58:02 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm93609806eec.25.2026.12.01.12.58.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:58:01 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: netdev@vger.kernel.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	Anand Gore <anand.gore@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Jozsef Kadlecsik <kadlec@netfilter.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netfilter-devel@vger.kernel.org (open list:NETFILTER),
-	coreteam@netfilter.org (open list:NETFILTER),
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH netfilter-next] netfilter: nf_conntrack_sip: tear down expectations on CANCEL
-Date: Tue,  1 Dec 2026 12:57:46 -0800
-Message-Id: <20261201205747.478614-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXSdvuYU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334D91F000C1;
+	Tue,  1 Dec 2026 20:58:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796158695;
+	bh=qqw2Zlrw4WmqXI5u+J33hDSqXTLSHr6KAGYMSo2Qnvk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YXSdvuYUC3/Jv69C92BvrT4kLOyGGYjofe8lhZsPpgJwL1NXvdLviXUVBmPdm95ja
+	 cmHwtZFSCk4M6tFlc/J9SsSfuEhExJxjj525Rg95ye4XWRIo4evdw+IO+a2kKh3M2y
+	 PtCzLXQj25jH9P02ocCzXlJDKi9+SvvXiRa6FfVgcj7osQdQBrKIko6UH7gUykrzR3
+	 wbV2jU08ZiBPQPBICGTxs7sS/lhOdRXzQcvVamFtBa3KCSx9Y6Wk2QT4UjkAlN6k3+
+	 bXAlpA4REeXuJk1Apfz3Ig95Lb9yvHoIRDr+Yl7REpK576Oh1oz1LO9EU79OpNjD/w
+	 XVFxKaXf+FZGA==
+Date: Tue, 1 Dec 2026 13:58:09 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Paul Walmsley <pjw@kernel.org>
+Cc: wang.yechao255@zte.com.cn, linux-acpi@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	zhanjie9@hisilicon.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	rafael@kernel.org, viresh.kumar@linaro.org, zhenglifeng1@huawei.com,
+	pierre.gondois@arm.com, palmer@dabbelt.com, lenb@kernel.org
+Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for
+ same-CPU reads
+Message-ID: <20261201205809.GA1860806@ax162>
+References: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
+ <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,36 +61,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
 
-From: Anand Gore <anand.gore@broadcom.com>
+On Mon, Nov 30, 2026 at 06:18:16PM -0700, Paul Walmsley wrote:
+> On Tue, 9 Jun 2026, wang.yechao255@zte.com.cn wrote:
+> 
+> > Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
+> > ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
+> > to read AMU counters directly from the scheduler tick for non-PCC
+> > register spaces (like FFH), instead of deferring to a kthread. This
+> > means cppc_read_ffh() is now called with IRQs disabled from the tick
+> > handler, triggering the warning.
+> > 
+> > This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
+> > false warning in counters_read_on_cpu() for same-CPU reads").
+> > 
+> > Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
+> > Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+> 
+> Thanks, queued for v7.4-rc.
 
-RFC 3261 requires a CANCEL request to terminate the pending INVITE
-transaction it targets the same way a BYE would for an established
-dialog, including releasing any RTP/RTCP expectations created for it.
-Route CANCEL through process_bye_request(), which already does this
-for BYE.
+This patch breaks the -Werror clang build in -next with:
 
-Signed-off-by: Anand Gore <anand.gore@broadcom.com>
-[florian: commit message, forward ported]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
- net/netfilter/nf_conntrack_sip.c | 1 +
- 1 file changed, 1 insertion(+)
+  drivers/acpi/riscv/cppc.c:112:8: error: variable 'ret' is used uninitialized whenever 'if' condition is false [-Werror,-Wsometimes-uninitialized]
+    112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
+        |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  include/asm-generic/bug.h:119:33: note: expanded from macro 'WARN_ON_ONCE'
+    119 | #define WARN_ON_ONCE(condition) ({                                      \
+        |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    120 |         int __ret_warn_on = !!(condition);                              \
+        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    121 |         if (unlikely(__ret_warn_on))                                    \
+        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    122 |                 __WARN_FLAGS(#condition,                                \
+        |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    123 |                              BUGFLAG_ONCE |                             \
+        |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    124 |                              BUGFLAG_TAINT(TAINT_WARN));                \
+        |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    125 |         unlikely(__ret_warn_on);                                        \
+        |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    126 | })
+        | ~~
+  drivers/acpi/riscv/cppc.c:120:7: note: uninitialized use occurs here
+    120 |                 if (ret)
+        |                     ^~~
+  drivers/acpi/riscv/cppc.c:112:4: note: remove the 'if' if its condition is always true
+    112 |                         if (WARN_ON_ONCE(cpu != smp_processor_id()))
+        |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    113 |                                 return -EPERM;
+  drivers/acpi/riscv/cppc.c:100:9: note: initialize the variable 'ret' to silence this warning
+    100 |         int ret;
+        |                ^
+        |                 = 0
+  1 error generated.
 
-diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
-index b05dc8858d09..1e649bd2c0d8 100644
---- a/net/netfilter/nf_conntrack_sip.c
-+++ b/net/netfilter/nf_conntrack_sip.c
-@@ -1516,6 +1516,7 @@ static const struct sip_handler sip_handlers[] = {
- 	SIP_HANDLER("ACK", process_sdp, NULL),
- 	SIP_HANDLER("PRACK", process_sdp, process_prack_response),
- 	SIP_HANDLER("BYE", process_bye_request, NULL),
-+	SIP_HANDLER("CANCEL", process_bye_request, NULL),
- 	SIP_HANDLER("REGISTER", process_register_request, process_register_response),
- };
- 
+Seems legitimate?
+
 -- 
-2.34.1
-
+Cheers,
+Nathan
