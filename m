@@ -1,59 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.214
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135089;
-	b=dBAhh/jTrNawRiy2hiVSDNUZXPFa6Vq/Zu1B7mWIA+Kr9Bj+0JCMi76n8dr+7yZ8kQvr
-	 Ei3XuLfvYRXAl4KseAFtW3bV2yxSMKHdKHC25JdI5hu3B94cbWSseY2ebhIL2ZzQTzv3O
-	 GMuS1rwP0kmEbE8Qbtvgtk4jAhdTfWCCXFtbaA02jSMsBTXnPiecZmx5iOZlgBCVRs1cF
-	 kfYXIC3ixsoobtO59FdGoAcd5cQFc9eTX5Shn1PjYb98PXDaXeoXu9NCeen4sNmeb49Ku
-	 uVEYZal7fwPKpJDALGbvFtyvJ6Pq43MdApe/85wfPNNR8UFMCCOOV4S5wAyQmTSeF6Q==
+	t=1796135123;
+	b=ugzYh8NASLpMdWv6T1Bf0Wcli+3mnxG3opuE1X74OmddSvzkvJiuVLBOgmbvI8g0HOiT
+	 8LZ0QSXcg40oAsPew7v1IP9XlV8NTYXoh8myzbt+6/EjVLzc22ktJZ7HzyJaBddaAXOCg
+	 0uRApnkdTkQfc9xular6X8bZbuHItogMuFaHIZXQaoJzyoXqi5p5bFOV7l0khbxMeI40m
+	 P0hicXJpGMett+hYM/vPNngmXjDFii92O4rgWTXcYF8TDl1hkwksNtFD6Oxjhe0rUMHq0
+	 m4UmrmGwaRd3SAcyEERDBQU2/L4hBbgMmrc1UX0dV1A4GOMtQ9YE5Faxrus+pX9Fdvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135089;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Feedback-ID;
-	bh=Fmhs67AgYKc/fFMnj6kd+kbdrlv7yvvkyA9CKHT4PPs=;
-	b=3rdclmI6kNc0utTBIvl12iTUZ7MUa7eAgO6+Tdr6BmDMTWepmmv/iQdUbZ/Am4dLe61m
-	 PKQAg1dTOKtyymAj31g74gCy5nnbbcMf48AVFlgXx1lLcqLVKyY92/Juqw2eSavzpYfRj
-	 hyP6+Zy41m1yJBACccHAZr9m75l8/fOzS2TCllpitrKK8J4JynVcBmqT1wse4h90z+pCU
-	 xslcK4eoFJDdcgu4u5rM/a0UxqczeuB4pRtdPkLbIx46SiWhrT7hl14SXyo/jw4uAb2aU
-	 16UnVRwQJRoh6liJ024IvkREDl7BqiLJqLFP43PHGzBVf99aKXzoBCuCOwgpmjlHL6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135123;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Li+3uM3cKSn1BEWGL0ROvo9RRJtoTAYy3XZ+IUb9jWg=;
+	b=4TIqN9IO8uxoiVWUnGyOWNOCeVKL5Ykf2aWkqSJ12lwK12yeX8+PAj7ONMbo5F/WDjQC
+	 dZorTOva556puWur2JCAfoxS/LBPcSoalp/bvKOaLo6Ih86tu48qfjLGn4nYeOCLc/9dR
+	 mNbbchM16sbrl5RXHx/CcBUPjTz6Ri9linnmOlmIxFdFQKI8sPgFjCM8KEdpnKe3HvT5w
+	 4a7+It5maE8GTPGjTm7gsE8MKDskp0skd8zMvSXLyIa41N/RYUCINEg8PfBVJv9s0JlXp
+	 tlM9pN4tXVp5gl9Wn/BhPJ4WQclC2cRJ3WnyUPFXODicgaSwoo4IDDf6cMrDxqpXezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nekopon.pl;
-	spf=pass smtp.mailfrom=nekopon.pl;
-	dkim=pass header.d=nekopon.pl header.i=@nekopon.pl header.a=rsa-sha256 header.s=s1 header.b=d9uE5M4q;
-	arc=none smtp.remote-ip=185.205.69.214
-Received: from mail.w14.tutanota.de (mail.w14.tutanota.de [185.205.69.214])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WtCScsGo;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tYpDOROt;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE2E606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE2E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nekopon.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nekopon.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF898606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:25:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF898606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nekopon.pl header.i=@nekopon.pl header.a=rsa-sha256 header.s=s1 header.b=d9uE5M4q
-Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
-	by mail.w14.tutanota.de (Postfix) with ESMTP id C670F1B4DAC7B
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:24:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796135086;
-	s=s1; d=nekopon.pl;
-	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:Sender:Feedback-ID;
-	bh=Fmhs67AgYKc/fFMnj6kd+kbdrlv7yvvkyA9CKHT4PPs=;
-	b=d9uE5M4qVg53Wb92LNVu45UtPxst70ioxU3ruQvBVRR79Uq+psXQdne82DZhuRJP
-	Ec6Bg9YJUcrtlC3o+d0EzzGO6cvnbfoXCcsO/Iv/LkloD5V6StU6UDlo8PgkidGXPdi
-	dSzPsLBLzwMARAToa4Pze0sIXbr8IkaBSFPIBm5ncVBaKpLRATAT5lH8gWnwxp1ZnvI
-	kGlX+YJt2oe/xVvMakp8zotRo8lsduu22BR21Pr8N7gIuUzIVefnKJrH8CGhZ45EL1c
-	6crbpJGHYahGFwkc2WN/+iUUEE/zNMz/dVh/aa7S90J/tbDuNHhA07fisZZKMVZ52O1
-	pZr/gFkMLw==
-Date: Tue, 1 Dec 2026 15:24:46 +0100 (CET)
-From: Natalia Laskowska <nat@nekopon.pl>
-To: "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>
-Cc: Nikolas Koesling <nikolas@koesling.info>, Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Message-ID: <P7lzaZL--F-9@nekopon.pl>
-Subject: [PATCH] HID: pulsar: add ATK A9 Mini+ and Compx 8K dongle support
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WtCScsGo;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=tYpDOROt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796135121;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Li+3uM3cKSn1BEWGL0ROvo9RRJtoTAYy3XZ+IUb9jWg=;
+	b=WtCScsGowj6q2QJ4gk4qizv++swCC6jTR+CwNItmllp/KbaBy0bD+ilnP9qLUueTBskbIg
+	q5Ih6wiyxfU+IXelraYuBSrfWf6fHdV+E485Cf04e9Kz70CP9jkDcKE1kl3IBVapxrWYSC
+	eFc5Dqc8VYampWtV0FE5YiNat8hrivQ=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-624-tDelqKwGPi-YfqpnmfjmmA-1; Tue, 1 Dec 2026 14:25:20 +0000
+X-MC-Unique: tDelqKwGPi-YfqpnmfjmmA-1
+X-Mimecast-MFC-AGG-ID: tDelqKwGPi-YfqpnmfjmmA_1796135119
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb8da397aaso79075935e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:25:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796135119; x=1796739919; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Li+3uM3cKSn1BEWGL0ROvo9RRJtoTAYy3XZ+IUb9jWg=;
+        b=tYpDOROtuMetYovSmPRCSodif92gRuCXa/2mkcVpSYZszxU49rV5Fs+JR6o4GTH46i
+         39OVuWGJoZiIKwRQLYnnbiUWH3HYQGijWwS+w3T6j+vRaqDUYnd3ZtG0nk2GrlYuCeh/
+         PT0Y9qYsMHpiDG2dssFWPqepNcal2GsDHgEIQa5zbFY1GG8d9tucqEejq1APaKMzKSSD
+         j/5MoKulrb33ECZ2elZti1ywA1xVTxXfZsEz3rkYGeYsvT6ppWN7ZgGTGxu/UUyKy32c
+         NzWIGM6FwznenSh8LGYunT30cnw5xtRtnp7+OHNNeeuUCC9RxFFRpPwP9mKNSJCIEMiu
+         qzzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135119; x=1796739919;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Li+3uM3cKSn1BEWGL0ROvo9RRJtoTAYy3XZ+IUb9jWg=;
+        b=TsdY/2HPmJ6060FfzAxudLNXWqw//jEdWzKGhcr2wC1cyCQSqWBD2LB8YwVFBkvdFV
+         2OxbneDnn7ZGNWZQsIOIl3zxBTLFa//NqTmhYTTedYhozl9Rnm/Dua13sSWHwze87R/I
+         Bso1kkgm59PA9hRtL6o/7SwOZa2bI1w4r4s1r8L8Vw02Vdd4a17/yGtnI0ydR+CV4zh0
+         ZoyuOnfD16GdqUJy5H04Pezl1ZdCP5AyZMCIGlesBOaIF6pOlNt9ZdFg9jCZ6mna0HoV
+         6ukLz5LziBNMHOntzS/+QdZdX2WinYTLPrVgTPqL+kOl7W1DMMsihC3fgQVammyEY2Sl
+         71FA==
+X-Forwarded-Encrypted: i=1; AL+hErHRv+Yj0c4vLw5XFBWuUwQ5iyseDOhxuWXoPeHB7TyfpFpY/kP4lCU/zoJp1lo3eqxb0N3L45R2RiV/Icg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6peC2TlPIyVSO1sCf3EoozHtMq+fPbjT8i2E9ILWlvsMUgGLI
+	lB9qITt65e8PRoURnjQiAqdhnWrEslVs6Ju6nq8+GJInQkhh8b3iW1Hv6Q9K5QgmM72y+U5pGDo
+	xdgrFg6BbWJr6DOKkA91DFkpcrhzx8enXBIt5zA6CRChCzPw3XajWO5fkp4LqIqmj/giwc/79mA
+	==
+X-Gm-Gg: AZFdTZeOkrQLDxAodpj3yCRb2UZQhECFcCoEsJqiy9GYBh8LZQiwP6A4W9zDeOYgKZ0
+	gQs3TjIRQkRLmhfe9W+seOQBUQuXwSeFmW3pQ2cTi/Vk/nrR00HrjeOtKFqckfnI0OGcqU/JBUl
+	U5kkVHVt5oxhIwGnLuPhrVu759Tb1F6k6i+gT8OrRYhIQqOlgA4MgsIBoiEoFD9ssKeKjxu5fZT
+	sEL655zQEoDPlkGDYL5nxcMBT6L8lmYmlQv2zHhyo44HlIBubfpjvggIffiItq4LTgvGBbSL09d
+	E6pHeIIILcCXRc5z2s2emliuY1OQZ5gEkBMNof0OgYOfKQUPJPvsoGP6YuZcKdj9RE+mGoy5mjM
+	B8GvapjGd37YZ0UjWn3s8bdJZy1f8CfUv8l+7uhmK+MNIlACGnuPrEV5JtXlEZklfMyHgD+DcBw
+	8SF4yrmeQIZIabRMOx+2KroPA0n3Tbh3TypbZFgSJxTtw=
+X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr751180055e9.3.1796135118661;
+        Tue, 01 Dec 2026 06:25:18 -0800 (PST)
+X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr751179475e9.3.1796135117995;
+        Tue, 01 Dec 2026 06:25:17 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm546775405e9.4.2026.12.01.06.25.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 06:25:17 -0800 (PST)
+Message-ID: <3995193b-ad07-43ec-a760-4916856ec7fa@redhat.com>
+Date: Tue, 1 Dec 2026 15:25:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,98 +113,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] qede: Don't advertise XDP features on VFs without XDP
+ support
+To: Suyuan Wang <shyckless@gmail.com>, john.fastabend@gmail.com,
+ davem@davemloft.net, daniel@iogearbox.net, andrew+netdev@lunn.ch,
+ edumazet@kernel.org, hawk@kernel.org, ast@kernel.org, kuba@kernel.org
+Cc: netdev@vger.kernel.org, lorenzo@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sdf@fomichev.me
+References: <20261124-qede-vf-xdp-v1-1-6fd99227d178@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261124-qede-vf-xdp-v1-1-6fd99227d178@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Feedback-ID: 01132552ba4ad6eef97e3999a4071ddbf87f7bbde2dd5925a6b10ad749dd1f619c18d90bafc86f56123395ac2addfb95aa:018c36acb2cf269ff1fa89517846328c7295cc775c61f42897802065297e4e35aa1d02f5faeab1e59892f530a9d111cc87:tutamail
 
-Add the ATK A9 Mini+ (373b:128e) and the Compx 8K wireless dongle
-(373b:1278) to the device table, using the ATK device type already
-handled for the VXE R1 SE+ dongle (373b:1085). Both IDs share the
-0x373b VID, which hid-ids.h already names after each brand for the
-shared 0x3554 VID, so the dongle gets its own USB_VENDOR_ID_COMPX.
+On 11/24/26 05:28, Suyuan Wang wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> A VF without XDP support gets qede_netdev_vf_ops, which has neither
+> .ndo_bpf nor .ndo_xdp_xmit, but qede_init_ndev() still sets
+> 
+> 	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+> 			     NETDEV_XDP_ACT_NDO_XMIT;
+> 
+> for every device. The devmap code only allocates dev->xdp_bulkq when
+> the device has .ndo_xdp_xmit, but the XDP redirect paths use
+> NETDEV_XDP_ACT_NDO_XMIT to decide whether they can call bq_enqueue(),
+> which dereferences dev->xdp_bulkq. So an XDP program running on another
+> device can redirect a frame to such a VF, through a devmap or
+> bpf_redirect(), and bq_enqueue() then dereferences a NULL xdp_bulkq.
+> 
+> Only set the XDP features when the device uses ops with XDP support,
+> that is on a PF or on a VF with xdp_supported.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 66c0e13ad236 ("drivers: net: turn on XDP features")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+We can't push to net, even less to stable driver code with no H/W testing,
+even if reasonable. I'll apply this one to net.
 
-Both devices are protocol compatible with TYPE_ATK: the vendor interface
-exposes report id 0x08 as a 16-byte input and a 16-byte output report on
-usage page 0xff02, so they pass the report layout checks in
-pulsar_probe() unchanged. The command framing matches as well: a 17-byte
-request with report id 0x08 and the 0x04 battery query, checksummed so
-that the first 16 bytes sum to 0x4d, and a reply that carries the level
-in byte 6, the charging flag in byte 7 and the voltage in big-endian
-bytes 8-9.
-
-Tested with an A9 Mini+ over both its wired connection and the 8K
-dongle: battery, charging state and voltage are reported correctly, and
-the charging flag follows the cable.
-
-Signed-off-by: Natalia Laskowska <nat@nekopon.pl>
-Tested-by: Natalia Laskowska <nat@nekopon.pl>
----
- drivers/hid/Kconfig      | 3 ++-
- drivers/hid/hid-ids.h    | 4 ++++
- drivers/hid/hid-pulsar.c | 7 +++++++
- 3 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index d17d960ab..f1628ac48 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -1391,7 +1391,8 @@ config HID_PULSAR
- 	  Provides battery level, voltage, and charging status
- 	  monitoring via the power supply framework.
- 
--	  Additional supported devices: Kysona M600, ATK VXE R1 SE+
-+	  Additional supported devices: Kysona M600, ATK VXE R1 SE+,
-+	  ATK A9 Mini+, Compx 8K wireless dongle
- 
- config HID_WACOM
- 	tristate "Wacom Intuos/Graphire tablet support (USB)"
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index c40d81841..8f2c1fbb6 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -265,6 +265,7 @@
- 
- #define USB_VENDOR_ID_ATK_ALT		0x373B
- #define USB_DEVICE_ID_ATK_VXE_R1_SE_DONGLE	0x1085
-+#define USB_DEVICE_ID_ATK_A9_MINI_WIRED	0x128e
- 
- #define USB_VENDOR_ID_AUREAL		0x0755
- #define USB_DEVICE_ID_AUREAL_W01RN	0x2626
-@@ -370,6 +371,9 @@
- #define USB_DEVICE_ID_CODEMERCS_IOW_FIRST	0x1500
- #define USB_DEVICE_ID_CODEMERCS_IOW_LAST	0x15ff
- 
-+#define USB_VENDOR_ID_COMPX		0x373b
-+#define USB_DEVICE_ID_COMPX_8K_DONGLE	0x1278
-+
- #define USB_VENDOR_ID_COOLER_MASTER	0x2516
- #define USB_DEVICE_ID_COOLER_MASTER_MICE_DONGLE	0x01b7
- 
-diff --git a/drivers/hid/hid-pulsar.c b/drivers/hid/hid-pulsar.c
-index a1f0dcda9..d5814a394 100644
---- a/drivers/hid/hid-pulsar.c
-+++ b/drivers/hid/hid-pulsar.c
-@@ -12,6 +12,9 @@
-  *		-M600
-  *	- ATK
-  *		- VXE R1 SE+
-+ *		- A9 Mini+
-+ *	- Compx
-+ *		- 8K wireless dongle
-  *	- VXE
-  *		- Dragonfly R1 Pro
-  *
-@@ -744,6 +747,10 @@ static const struct hid_device_id pulsar_table[] = {
- 	  .driver_data = TYPE_ATK },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATK_ALT, USB_DEVICE_ID_ATK_VXE_R1_SE_DONGLE),
- 	  .driver_data = TYPE_ATK },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_ATK_ALT, USB_DEVICE_ID_ATK_A9_MINI_WIRED),
-+	  .driver_data = TYPE_ATK },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_COMPX, USB_DEVICE_ID_COMPX_8K_DONGLE),
-+	  .driver_data = TYPE_ATK },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_VXE, USB_DEVICE_ID_VXE_DRAGONFLY_R1_PRO_DONGLE),
- 	  .driver_data = TYPE_VXE },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_VXE, USB_DEVICE_ID_VXE_DRAGONFLY_R1_PRO_WIRED),
--- 
-2.56.1
-
+/P
