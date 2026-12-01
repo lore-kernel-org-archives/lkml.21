@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113429;
-	b=ePFJxVMwLcEzl8rV4hon1+OF6mM+/AZtdO+e57ipWOnRsqGnbHPsAlpJ9/bO33gaEkPF
-	 gEuwr++sTEqvo2JoRscwkhi3umhySNq3GWFBWuKarG3Ep8RpGBHigYUefWn0f2QIM4zMC
-	 L8B+Q8Sybmlhf8C/RCVFoGubNdsQZFtQdSTCplqlkHg93A4HfWWDQ2eUqrfTL43L0j/63
-	 QzGP8nEzu/hpH3dB3/Q1rqxYuazuYNE+0kQNPP055vraTE7Y7WdC1Qg/a2+YsE7F9Hfn4
-	 aFQNPx5Q2efzz87Oalk6n55z21ClQvR1o/G0ChD8zZg3HFSE2eais6MlVz8p1ZNdF1g==
+	t=1796113498;
+	b=LeZx3U4S50nwpBbQNeKH13f0vH0okZDdhqkKl6eX7yncvLZ6eFltB2Ca994AyEvbyqXh
+	 7dMhkNKpnMkyfWUjhrMuC6jYkG2t5iN8170AdHEEeJxsV2IEddc7qb4+6YnC4c4tWpjJV
+	 JSiFz3BF2gVec6wX9XtQU/7PLm2732kINu080VOvnbZy2EoYvsv6MmyDjnBMlYs0u/+0+
+	 sqTPCWdecS5G3mm2RPmMSznINJb9jCV1QyXw01UN/lwfQHQFMUNPdZaUPbIiT1OXeiak8
+	 vGsNTzJnQEC5Ai03RKyZsPwbXufpoTNfcJlTpjYE/lbs1O5m/Hd5RYq0FhqKIUnjeiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113429;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9jqRnwk+Zq4+rX0H4PFV+Mui9WJ+oq1Xbc45BloYTNs=;
-	b=ivdTiyH4E0xlftQYV8cCQBnxcldEQBid7a43zq3N5/PBGV+TNWH0AChTxyy9kU0qm97S
-	 gRpBJOyfQs8pKjHfyopJ+csZmtWRKC97kMUj3hSGuk85dD9tAa1OeQaLbFXXb937X1LEw
-	 zKRmgytFi6PzMoWqPR5oOuiY/ED5cwzM4eSGjBVUUxBmUM+QFCxKfv3GOstKDZ9c+PoFQ
-	 SwIe/1ZoYmlqTkZ5PjkYoEgft8c0vMb7HNx3WnJqGcnljHn41OP096m2z2Vj6eFYC4eNg
-	 2pRENFV2M8gPPlEPs5j/QFc6Zd1W3LVjsV6jGaDakxmXYsUNEzES1OfEPCo/KhGdHwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113498;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=KvflQbxtna2OlKFagsAq7BGE//yVPsOTUKLaa6/OJM8=;
+	b=DzbX+tNQ7ncBCyMsnmVmSJiXGj2VmEZCc3dLJ5/MEG4v2zbB0HHpWEgUd7hjw8PPHCym
+	 XnB61e+21nL6wZYQYaRbQWPLdHLspS+SrtsUZcfzQNfKSWXv98mrZKiPK4Oj4Mty/jcnu
+	 v35Uz8ASzvhRQXhAr+qjGRpsfz0ua/zc2zl/QpQqIsYhlrltyNWg4NApxjtNMKb5ncLyk
+	 x87eW1jqvwLHg1HqATR0bLCNlgyxCIaI9AKBSubIY4JM0iF3n+/k3a5Y/MG+L6yEsY9fx
+	 9CcAnjr86kXXb1vIR+xwzwIYqUSdKGhCweLES9A8wN0psvddFcmBwyYjk0KJ6Rmj5Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="jdS9/V+x";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=w7tuFQwu;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5A5606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jdS9/V+x;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=w7tuFQwu
-Date: Tue, 1 Dec 2026 09:23:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796113426;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jqRnwk+Zq4+rX0H4PFV+Mui9WJ+oq1Xbc45BloYTNs=;
-	b=jdS9/V+xjvLtZnO5fbjJ+mfIPeIX8bkaSdDF7SoM5CzUeq6ZP27TgnJ+XXedjeHV7G/dhu
-	25eZdADjulhbdLn1w4HTPRk5PBgmxMovQU6ekO5HUFFEdoTgkCpRyIRQkpuquATyJEXHyG
-	YCgXP1fXtFdyQe/nZKeQC1zmlj0soOlt0cz3b6KXEeUHo3R0baGj4p1x4nMmPvmfc4jm9a
-	pHoqgIN9+eSc5beuE6x06fLRDyhjxand5UbGZRzf/bhHydouv283PdFHAzJNr96DO35ywn
-	YbXfokHmvZaHp3IKIq4CoCU98AgcViuwpK4xVv+WFU7P1tjuhxxPDS9TXhIU5Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796113426;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9jqRnwk+Zq4+rX0H4PFV+Mui9WJ+oq1Xbc45BloYTNs=;
-	b=w7tuFQwum9ONFRnPvHxKFmNF0cvB+RJL5heCMKPGWQdJ4GauutxW4wLxI775NFYelpdmIL
-	kTiT5cfrFjtMurDQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Andrea Parri <parri.andrea@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Vlastimil Babka <vbabka@kernel.org>, linux-rt-devel@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F75B606A31A;
+	Tue,  1 Dec 2026 08:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F75B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 6DA1E68BFE; Tue,  1 Dec 2026 09:24:53 +0100 (CET)
+Date: Tue, 1 Dec 2026 09:24:53 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: daejun7.park@samsung.com
+Cc: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
+	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Dave Chinner <dgc@kernel.org>,
+	Sergey Bashirov <sergeybashirov@gmail.com>,
+	Christian Brauner <brauner@kernel.org>, linux-nfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] irq_work: Fix use-after-free of hard irq_work on
- PREEMPT_RT
-Message-ID: <20261201082345.F1_U8X0W@linutronix.de>
-References: <20261130093516.5653-1-parri.andrea@gmail.com>
+Subject: Re: [PATCH v2 2/2] exportfs, xfs, nfsd: map a whole pNFS block
+ layout in one ->map_blocks call
+Message-ID: <20261201082453.GD26856@lst.de>
+References: <20261126-xfs-nfsd-map-blocks-v2-0-6d85b1388739@samsung.com> <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,19 +58,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261130093516.5653-1-parri.andrea@gmail.com>
+In-Reply-To: <20261126-xfs-nfsd-map-blocks-v2-2-6d85b1388739@samsung.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 2026-11-30 10:35:15 [+0100], Andrea Parri wrote:
-> On PREEMPT_RT, when the architecture has an irq_work interrupt,
-> irq_work_sync() on an IRQ_WORK_HARD_IRQ item spins until IRQ_WORK_BUSY
-=E2=80=A6
-> Fixes: 09089db79859 ("irq_work: Also rcuwait for !IRQ_WORK_HARD_IRQ on PR=
-EEMPT_RT")
-> Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+On Thu, Nov 26, 2026 at 10:52:26AM +0900, Daejun Park via B4 Relay wrote:
+> ---
+> The medians are over 60 LAYOUTGETs from three boots per kernel, and 160
+> from eight boots for one extent. The median of one boot for one extent
+> is 0.5 to 2.4 us over both kernels. pynfs block tests over the block
+> layout and fstests generic/075, 091 and 263 over the block and SCSI
+> layouts give the same results as without this series, with KASAN and
+> lockdep. With XFS_DEBUG, generic/013, 075, 091, 112, 127 and 263 run,
+> and 075, 112 and 127 fail with fsx errors as without this series.
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Interesting, I've not usually seen them fail with pnfs layouts.  Do
+you only see this with DEBUG enabled?  What is the failure mode?
 
-Sebastian
+> +++ b/fs/nfsd/blocklayout.c
+> @@ -20,48 +20,19 @@
+>  
+>  
+>  /*
+> - * Get an extent from the file system that contains offset. It may start
+> - * below offset and may end before or after offset + length.
+> + * Turn a mapping from the filesystem into an extent of the layout.
+>   */
+>  static __be32
+> -nfsd4_block_map_extent(struct inode *inode, const struct svc_fh *fhp,
+> -		u64 offset, u64 length, u32 iomode, u64 minlength,
+> -		struct pnfs_block_extent *bex)
+> +nfsd4_block_iomap_to_extent(const struct iomap *iomap, u32 iomode,
+> +		u64 minlength, struct pnfs_block_extent *bex)
+
+Can you split the refactoring of this helper into a prep patch?  That'll
+make the real change much easier to read.
+
+Also maybe break up the nfsd/exportfs change for the new interface
+into one patch, and then another one for filling in more than a
+single extent in xfs, as that might be useful if we have to bisect
+bugs later.
