@@ -1,100 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152707;
-	b=x9q3TWjsPLv4SufmuNeFyEaF5BCngVsC668tb9RNwwIkX0AP+BeWJmEkChQsFVXZsFqn
-	 AT0UAozFHIOCBfhgGATGB+6WA8us1N/p9eoc71bFRJ+xj66i0yrU8sr1DtgZV4mLG7qgu
-	 v8ysGxweLOD5MfLk0EKsnDbUg1QvTBhjHiDOByFoawhJLQRo7A3wSHoK1E7F7LmJfBGFm
-	 /IL/XDCX5vkmORSFTM7lvtC0SyTMNOlYLJ6qz9AGdJ4yP3AkyCasRMt5HjWogz4IfRYWP
-	 cU4Go6HcIsFm5Hxz/me2hMQD8Kgl/TXps5Y8Lch740Yd5kmud1+AfgXhShyR1x39I4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9L/siGQaeT5Xaih5QD6H5VABE0sDzkYlbnSCoXnJ+3A=;
-	b=GMHJQOsVq4kEwfaUHsEUzaRmEE5aGUoo1WuWTuChbmg+l9nXg9jJ1P8ThH1ewyJiZKyk
-	 0Vtv/QPFa343wYVkpJJtMzom4TH28i4UG9M8G5z7qKZx9Uttic6eXYiqzlRsWihL4eg3F
-	 7Bn8Yjpzt3w5llF1Q1+Yu3xQIsl6ENxujbN6kngWiJ6fxhV77qv2ur8ZtzRoRasUghcay
-	 v1SUY8TS45K3UyPGkLcSd50/ZzOyjTNSUPkuUBJ8mmEWMVD7UPDaIWBr3WTlVjsrf4UZd
-	 5mcsI+Sbpyl75lPy5yNQ/8BvmaZj0xxToaBJvR7bQ4+yxYPCXSNWpnUsw6dZgi1TkJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RA02QA3n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796152729;
+	b=iIGnaPsiRBaf5IjfI6ED9wgsKgAF7xHgu65Er6VWieCfYkA1zymYHXSG8iFkQNldnzTD
+	 qvmOE1Zom5vXIuaHUiut+MkkvK9Ap9lQ+jCFR8iigscRVG8wmOPl4+2/uRMezgxWoFvzi
+	 eI6+FuFiEJguuC7kMGf9Lk0RIifsI67d/0fdG2+UZ7QQYulQI4Fzea/Ia09Ahyepi7qZq
+	 twMwn7feyYQO3oBBzwNqwrMb26zf60lm8TD+InxB8XdFSrrZLubSAJDVmbhCLUHLkZ780
+	 LUwXHpDLrjHq8ZM6+IFLS17e0LpKGK+mxSnde5+HGQH5nwLEYSc8rxARx6vlEz9usEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152729;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
+	b=EiEZTU9zRiNsj9Br265YWDL1jjcAymIX1cYrsO8b1BEaE+nfk3s3Yrp4bzsEV5/ySSTA
+	 4clSjzOhZBbu1+PLdURe52T+FK/Zns0WirfcCVhe3MKeR4P5XlNTua9RGxC1siExjXcOs
+	 SJw1ycVZ0dBu6UZYqlY4cqfF7ujos/2w7ifhhuOrQgt5zxZbjpLtZ5MlxGIcCgX5X69dr
+	 nuoW9G+FNVl4ZGl6/Hli4NAURSbztLhmqt3gi2qW/j7YbAOCOj3VTmbCnC+Mr5tN8FP/0
+	 yAQKnT7/YZGsOlGpskctBqTwr1c704Z0QYMBwdDE63AX6GKTs22aPdESEZoGxIuucWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=IDfKSfGX;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41FFD606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41FFD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD2A606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD2A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RA02QA3n
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5ee1e4e3abcso4398565e0c.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:18:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796152706; cv=none;
-        d=google.com; s=arc-20260327;
-        b=W7pK/E2WVDcU6vmHBt836TFxPDXHrhKCWmx8R/AS8ZECRchV4smbCXu/zusSg0adXz
-         NSPmAsLDSo4B6CkTSu+8ugq2zvQsmhl5o+hrgegIcLcatgsTVBYkF9TwyflR4kHHdJHs
-         j9KJmH7f7PHU6LCKreYgA1byW4feCyFnBj3Mhkb9WOkNGAGJszMW1EDAkzXm6tCodkLg
-         B4+Ql9I9DBeosUSJIQMDb7fi8Fzi14eBemWdB9j/CyfQX2bWz1Dua0UhrDuMJ17GF8LU
-         c9T0xpLY1CGswpCy/z/zNrGNTxDaYRO9Xrz9j/MlZWXqA5w2GT7hD13sZ5Rr46+cd3C7
-         ShgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9L/siGQaeT5Xaih5QD6H5VABE0sDzkYlbnSCoXnJ+3A=;
-        fh=GlzjlcA2/6b4jom5Ce8WE6kSWJOmddS3spQXvTb9FMg=;
-        b=lV+3tDHkEXUKFq0U5WYMvGdFqKQd3IveZ2Azlg9HM6wR7GdX4s5aOe7WdN1OCclVRo
-         tAR4P2thkAxNpF+p/SfvUfsu2ADDOTFObIxMgD84QZaLMzciVfp2A8EyGYP32/TTsK8W
-         9aL3oWXnpb2d9bex5vrx4LdeTN1zewHmrZQ2kVZ9JeJjyeMT3UIVUPSQyww5TOe9370p
-         S90x92WRkrqOhad4yBh+EzDoH2H8frele1DeHoi2E0C6wY3RR+li7fbJ0hVX3LkbIi2K
-         SZbYk5FWguIP6vxqfPaFsugkiBhGOnKio6rMxTvajNEvJKfoAZa/5QRGPCyadQ252sf9
-         a5kA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796152706; x=1796757506; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9L/siGQaeT5Xaih5QD6H5VABE0sDzkYlbnSCoXnJ+3A=;
-        b=RA02QA3nKwSIPhk0akC8dKf2dN1nBMkuq4SxvM0NvvKDBzVvByEAH3gF6h17l4kafW
-         6iV8UsI8AZiDD6eYyjGf6DKcP+jy3wN0J4SeQBmyzk7NzyLlKeoprvMvGxzTUDC8S/c7
-         VynaVYAWRO63Hm/LYMEgiScYA8XDgrWfBD2YfN4JHGAh9HROEfjcGqdyRfONjxzKDV+E
-         /nOXn/Plw2j/gm1XSOIKOLEJQYxQFcxUb0bz8iX8A5VIknEIJFgKjrHLMk8piT7LXf6O
-         ZtB2MtS4pVWLDnm7cx2Put6m45HiR0eZ7vil1GyhkOwyqDgPxGiYmQU2jGVGiNnvdmGQ
-         Avyw==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=IDfKSfGX
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso4500731a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:18:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796152706; x=1796757506;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9L/siGQaeT5Xaih5QD6H5VABE0sDzkYlbnSCoXnJ+3A=;
-        b=NtM9YWTigvGhA9ZTPWmtkaUhcaPNUkLw1ROBfLrlzSE4Qdi9kbSE+fQFlM69GZwyxB
-         /foS0WVjsOHSX6rqQTbPLioMKFngk128vLm80agf7aCJxd0hO8D0kIWFB9L7pDkTcfSq
-         LT74lF05M2Hog9Wd5/UVzdBsnJHzIVQ+rFzwhdRNXNSRLzJCRh6S60IZc7/aifKu/RAS
-         9prFKGcq41t4DVJftkUKxNxXAGaq3L0clRwBQ1JsMfvzuY4OcfqcXgzimpDW/oz7d+47
-         7yUhbDaj7NtdHsLsJ3SuENjw61MdiqHsqrgjvq6nz5WwqsfKU+nz/3cTMk3ewbosfS2P
-         X+ZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHen6usFmBwTylWJ88GjyMmg1MlVJZJO+CnDlfkX1JoTN+n5ZCxb/dFiFLC/mU7rxBqvvNS9y3CJ6rDUuM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pOFxoiENmdiL63nWItx+1ouSg0XHCwYNSAsXn8xZsA9mf8+3R
-	YhJm4ubR1IWgUkUnr/ZDWssoAosYTq1rCW/mu2hzY6zIm1H8rtV93UluG1sV9+TJti1HSaoCLfw
-	TzLt+1zkXOzse9QYAjOZ1TVyTS0CBEEvlBQ==
-X-Gm-Gg: AZFdTZeayHmu2OjQzPyEUfnMskLHwrbQqPQuTnVa5jEXlU3mXiZ31L7m0mtij8k5sHK
-	0QeAmEqOLcBKfu142FjYZ9a7v5mX1Zz8mgW782QjF4XnLH2GFE71H5C1aorEY1elw5P66s4M8lF
-	iocNSj74y+OZo6VacAhnjd3iIosVyrSGWsz4y949vmN5s3aFJpAGHIOgxJWoXSaoR1TPDNFvRm4
-	4swXb/STHtw3NxaPTiqiMT4ulRzOXHQ3oGeBdtJAoKriEKFNd2i9Ka8uieS4wdi9OfFC6aUfbke
-	4rBHHoX5HgoeWAiELIY491W5ySR+5M1070mqkaxQhrW+F1zkW+Tu/LbBA+lEzx9YgdVSoe8SFZT
-	I7rUfejwKUezYVXffpyfV/NIyUwEuGIG1cp14
-X-Received: by 2002:a05:6122:8b83:b0:5ee:28b4:915 with SMTP id
- 71dfb90a1353d-5ee8af6044fmr25576450e0c.19.1796152706296; Tue, 01 Dec 2026
- 11:18:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796152728; x=1796757528;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
+        b=fDgkz5j6IiJDWuhXSUno6KAp355pNwPM0P3myHtXVMhGKlDGqHoTtnOd4+cwGwQqh8
+         BjLJNXiC8fLFNNT6Yd6LgxPvQmT9Ht4i87Q1TGaTJfKrb7CltKnbbotcS+LUbm4h69rt
+         wtcpvAg7rluazsS8n2wBSuTLRhqeGk/3WhpRIr5rHZaZjHj2S9hwjsgTlXlF12WIUxDU
+         2pc4ZLVBfKX/ZqMjrll80N4kitoOcE0GSMAZ8zH96po6rWsLHEmkkNGGP1YN3gFCFuHP
+         3hoQTOAsMw9VWpxRntqXS+8V8vJAqwkCUoMIVQ5EiaPwtGktkq6QwtLRS6kvgCJLEmxB
+         bBKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfF10yXsn9hNxTnaKo2m4z9RUFd25LffPvSanewYnYmfBckuapjeX5YXJZH/G5zFscEwo+AFlbFsqfeTc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jrwzdS2X1QkwjPYUZppmEiBRDOwGlCbt7loC4U8746VTjE+QH
+	dNRGfEm3qfuDSg3076qiD4gUADxTJO/24qKhQokWv3ZUmqhSQIA6JtKFLY8tCCkKEHss6W4lXZg
+	elzc6aJT48IWyAH672ePcrHGRU2iuKvonx5hNPCi1ZHGb38vpH64RNDnPHG1skaShiwDS0g/ZVE
+	LpiXUnQe12UR0wbSAwIZRTUfXGRqc2HTC/GSxLZA8+kigaMGiyKjAKzPovSt8zOEGQ+w8xGB/fQ
+	i6x6ZA+TiDEJRMmxooN20iJ
+X-Gm-Gg: AZFdTZeLUzy4Bx4XlZslOavWUORvFVbL06DRCxWplQw3xN26xjWzB1Z3D4SaZ62v1/k
+	vZXkLkR3gsRVV7Z/zCV7fz0oYYq8JQftg4Mw8TTnRFL0rJJU+6B02IEoqkS7g/oYUYwSqoqse4a
+	abPbr9MoBcp1bkD3wI2Qkkn3HLKlTm99ljw0tShdbKy15klCpIQNTWWHNrc3ez9T63fQDuZT1Zc
+	c03eB0TgIlkKnghFKHJLXE/cpf3+Nu2yHZBdV92Pfmqe+n2fXzomEPvnlPraAJQyVXp+yB67R1q
+	RxfTlrctzDiNfI0Lz0z7T3sNy3NKLMxfZshsDKRDmIXrwk/gZyNxT/ZcIGQX2NzvqWkGj2gbiF8
+	voZDA/+e9lzxmXv75x3EM6SwjU5lIWclcI1Vz4fQ9ch4dxk+Wx/dg4z7twytbqIXUOEvPFK4Z/m
+	IalCefUtJIPQiSxMuHCDdByMZsfp2n+GA30dnfLfkv
+X-Received: by 2002:a17:90b:2cce:b0:3ac:a521:953 with SMTP id 98e67ed59e1d1-3b41c982ee6mr37786956a91.46.1796152727949;
+        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b40625d66bsm24098508a91.4.2026.12.01.11.18.47
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92106c98714so226836036d6.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796152727; x=1796757527; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
+        b=IDfKSfGXdlNMQTL6Igd6O44lqg+1YEVTbszMkylzMzoGO6kxEMpfQZHIgioOZ8lJuN
+         SpWIPd0yRpSXl8ZNCqsqjC1AGKnSNcq9G4rFgKoqb42PMJY0kguh8atueAmrhcfjDD5A
+         dUnv+fqKr8u/RY8ezgj1A1clcZ6YbRO9Cert4=
+X-Forwarded-Encrypted: i=1; AL+hErFChMMrqYbfvy6Fu+dRyB1+Kx2QolH8zOAAgmHd6neBi0+aQR04yxUOaaHKgC35NQQnqGIwAAjmEvwmwfc=@vger.kernel.org
+X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766385985a.32.1796152726561;
+        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
+X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766383085a.32.1796152726047;
+        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2889857085a.36.2026.12.01.11.18.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:18:45 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	Farhad Hussain <farhad.hussain@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] ARM: use a register-indirect load for TEXT_OFFSET in head.S
+Date: Tue,  1 Dec 2026 11:18:41 -0800
+Message-Id: <20261201191842.4115983-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,31 +114,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128001825.38905-1-rzn.tom@gmail.com> <DN6FH90QBQNL.3TQOK2LID5S8D@gmail.com>
- <DN932NX9YHGW.1S2WTU00TNYIV@gmail.com>
-In-Reply-To: <DN932NX9YHGW.1S2WTU00TNYIV@gmail.com>
-From: Tom Roozen <rzn.tom@gmail.com>
-Date: Tue, 1 Dec 2026 20:18:15 +0100
-X-Gm-Features: Aa3M54qC2384MjtS6PPiL-1nwiUWRZHZKAwt7H6KZbWT6jCSFePLIg20zu_gj50
-Message-ID: <CAO0pjS-_P+0gPviSSHb1bNnuE618jPa+OH_e+VqfxZrsG7wf5Q@mail.gmail.com>
-Subject: Re: [BUG] bpf: hard lockup with ringbuf used from NMI and
- sched_switch on hpet clocksource
-To: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, Dec 1, 2026 at 4:41=E2=80=AFAM Kumar Kartikeya Dwivedi <memxor@gmai=
-l.com> wrote:
-> Tom, could you try the patch below? It's not supposed to the final thing
-> intended for submission, but to double check whether it fixes the deadloc=
-k you
-> are currently seeing.
+From: Farhad Hussain <farhad.hussain@broadcom.com>
 
-Hi Kumar,
+add/sub with #TEXT_OFFSET requires TEXT_OFFSET to fit ARM's 8-bit
+rotated immediate encoding. Platforms that need to run the kernel
+from a start address above the default (e.g. to avoid colliding with
+a firmware-reserved low-memory region) can end up with a TEXT_OFFSET
+that no longer fits, breaking the build. Load it into a register with
+ldr =TEXT_OFFSET instead, which works unconditionally and has no
+effect on normal configurations where the immediate already fit.
 
-Tested it (on v7.4-rc4) and it indeed fixes the deadlock.
+Signed-off-by: Farhad Hussain <farhad.hussain@broadcom.com>
+[florian: commit message, forward porting]
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ arch/arm/boot/compressed/head.S | 3 ++-
+ arch/arm/kernel/head.S          | 6 ++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Thanks,
-Tom Roozen
+diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
+index 9f406e9c0ea6..8b54af9b5140 100644
+--- a/arch/arm/boot/compressed/head.S
++++ b/arch/arm/boot/compressed/head.S
+@@ -309,7 +309,8 @@ not_angel:
+ 1:
+ #endif /* CONFIG_USE_OF */
+ 		/* Determine final kernel image address. */
+-		add	r4, r0, #TEXT_OFFSET
++		ldr	r3, =TEXT_OFFSET
++		add	r4, r0, r3
+ #else
+ 		ldr	r4, =zreladdr
+ #endif
+diff --git a/arch/arm/kernel/head.S b/arch/arm/kernel/head.S
+index a22403a629ef..71c15c1f9b52 100644
+--- a/arch/arm/kernel/head.S
++++ b/arch/arm/kernel/head.S
+@@ -65,7 +65,8 @@ kernel_sec_end:
+ 	.popsection
+ 
+ 	.macro	pgtbl, rd, phys
+-	add	\rd, \phys, #TEXT_OFFSET
++	ldr	r3, =TEXT_OFFSET
++	add	\rd, \phys, r3
+ 	sub	\rd, \rd, #PG_DIR_SIZE
+ 	.endm
+ 
+@@ -120,7 +121,8 @@ ENTRY(stext)
+ 
+ #ifndef CONFIG_XIP_KERNEL
+ 	adr_l	r8, _text			@ __pa(_text)
+-	sub	r8, r8, #TEXT_OFFSET		@ PHYS_OFFSET
++	ldr	r3, =TEXT_OFFSET
++	sub	r8, r8, r3			@ PHYS_OFFSET
+ #else
+ 	ldr	r8, =PLAT_PHYS_OFFSET		@ always constant in this case
+ #endif
+-- 
+2.34.1
+
