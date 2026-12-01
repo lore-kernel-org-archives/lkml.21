@@ -1,94 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147077;
-	b=MT9IGN81ovDDBCdciO8i2oXbuynYZBAj9m7SQoPaSpnyhBt2d9CjTbGvtKb9dgeaJVrq
-	 4G99bZcZ3sJ23zB/vHEFSx5TIJEX1XRoJcd+TihdU/94J7PMdpbkTf769flMJbT+PSvA3
-	 pt6diIte28vrUENHWUbYlhXqY4mTjdZ//InaC/uS3jUXUAhxbl4V/XaKNrqpDg/xiBJ8v
-	 TDn1nKCVDqSBRkuc6Qptwe30jtpIC1JdTOiysObtG5EpnHM0+Wf/iP7IebmRxoRYHjiTC
-	 qociB3wNk9FwUOOgYmBVzTNx7lxSa4Mqq2qE+zuA+KFdzwQTaDYY6tIvSBg0t68zq+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147077;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OM40xWa0vhEriBhNBjqO6HttVJ/aHtuM6/aaEA9lkWg=;
-	b=24SQkbw4fnhOhzsewgpdXGhXVNPtlkf23YjyMBngbX0y7/MYuGiY7n1FXTPgm65e5vFk
-	 Xxzws5013cDbbxabcMTZdZDGQBkTPFax5V9VIvvthVUKUIRd+dw+hBgN3wfS5MNLNxvmt
-	 LrpwlZSSs7tb15tTzOH+uty01IRomE5Oflg0piEdi8XPncEvudG7TWsvmT8/ByAFWIH63
-	 HrLzzTWuj0SUQbdaZvBI5jPC/2PZVGAWC69m2GXTqmL+ScVr3fTj1MpgNYnR72907t80m
-	 KkXn/iUCS5TEQFjKm6MQw6MCuiIlIQMLDD6klNDOmO26PvUKLaanz9hTPeyKE7Z1YlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WJQlrNXu;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796147074;
+	b=T1IY5u5hjG1DyUPMiNDYkzhRE9uMb3QdCK7EbGro/wQBrj4celuAMJ/aQE29sx/EcxBe
+	 CRtU9I1fTN/BJr2tfyb72q0V4PIgbJ3PpxQD5lVDbjbT6cnI8n45NRXFOqGlw7x4QV3Ry
+	 +9Pn9baMw7dJGnJeDKduQXFNhCjLqa5YhoiO933NN2w8y+S+vWHGxThj9GGrSSY8oxGEz
+	 nyuq/M8ZGS3PfZwJr8nXfbq0sIfiaJgO1lFrVR/6mdlQfhcSBOIUk2M48nM0qIJLhPaN7
+	 /BHC8Qbaikmq2LIFXhB9bEjlxh2yNvh5yI30TGu4t72aEcSAvRWFtXb19lxQWSIVubw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147074;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:In-Reply-To:
+	 References:Subject:Message-ID:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=AIiHbP3aslU1B6Ykd7qKkfTrH7srYX+Ak4aS87F/kqo=;
+	b=JLBEoCUiwfyRs74R+k9Gkx6Li1fLEXjOwm+Elq1LTLzAGtvJVRZQ1kV8ThdsykfJSLMD
+	 ENc7Wh31gLGcsx4nvocRw/3pmtU1N5vjQK7S4FSRksbXkb0QFXD2boR49XQaZF5StIVyt
+	 a+EjbExB3ZGeVXbLe2D18HSZjcr6eS7WVSGBBIie2g4Isf5YfdNxgqhHBwdLSdYavvOnm
+	 0sjC7Qn9v7KoMYxX5eju4haH7Sx+ZsMpLCnOKZZCNz0XQYBgX48v45R51c5taeQI3Xo2I
+	 l7EcyeydpVfh9cji9fF0rJ+/a6cj3BALplvUyVPTde4mQ8SIvlsInpO2iC/YX58/XlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=A9HfO9m2;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bqtvdYwa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC72F606A68C;
-	Tue,  1 Dec 2026 17:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC72F606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27934606A31A;
+	Tue,  1 Dec 2026 17:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27934606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WJQlrNXu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147074;
-	bh=OM40xWa0vhEriBhNBjqO6HttVJ/aHtuM6/aaEA9lkWg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WJQlrNXunLRIOuPSltCEXGKX7azUdwkdV8jo8IH8t972CwTt4LXxjC+66SPnBjpkh
-	 ZOf1rsb8UTvCpambyBOGgr9jQCCjAQgA3hReeEExcB4Kx0CGtKutJ397QUADM9es+c
-	 o6rRMjzDvwF5R/N3EJbgWMmJ5/SzzO0SxxwF6uSIPsk9LJ32ww03yws45tj90s1Ik8
-	 QGfWmM1P6KbwCL54TZJEgOCLRLZl2r2m427jMkqbFbk0Rt3qE8PpeMJCSW4yTOWo7L
-	 zN9ljXhIDsxZ8M4yALM54DCwfH3Nqf8Oer0uVsK+bExVbw9TO5uSKZT39NvpOQaaEi
-	 tGHaMnmsFDojQ==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yt3KxRzYgT;
-	Tue, 01 Dec 2026 12:44:34 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v13 07/36] sched/deadline: Rebuild the root domains' accounting from the task list
-Date: Tue,  1 Dec 2026 12:44:01 -0500
-Message-ID: <cf5c8ddf45a9485d3a364bd72fd21ea25993b55b.1796146461.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=A9HfO9m2;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bqtvdYwa
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1G6iZe270777;
+	Tue, 1 Dec 2026 11:44:22 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=AIiHbP3aslU1B6Ykd7qKkfTrH7srYX+Ak4aS87F/k
+	qo=; b=A9HfO9m2yHhuqjGQRyJVKRPhJvlWnzTDwvqAE0HS5K+vFkgytR8iJMVd0
+	wniEZfaJ1lSy4q8F8FuwFEsU4SzbHcf5xwkn8dBpfE4OPGsCTNKO6wvWxb84HL2y
+	NvZHO4qxln4sjZi7VDCn7ZDP2946tG320EdY5KufyyjPaz406nKe5m/gFNMPgKeB
+	Vg4ylWRFZgbQ8LBMzi7a3D0kl6fsl8TAO9a8MiYD/eGh20n+Gmox/X99lFqvQC0o
+	/vE1yMADqLjVhKXoqNnFjq37JkOV2PzKSFAvasCNZzFs11YtnmzlsInbtTABb+6N
+	pjEIICvJkZqAMX9C/GrJWbDhavJsA==
+Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013069.outbound.protection.outlook.com [40.107.201.69])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4j9wfma93v-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:44:21 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DsiR//DbzOnCdutj2YZJdeWQfmI/YY7/8o5UI5dSJuc4P1XXfTB6elj01w0uV4gfeCZqzwZdZlHasNxS1GgA5a7u4RdFB+RdGQVrLfYou7cVPyubF8qRk7jkqe+OxpgUZz3wKcHcTsyU7TdetbtaTBrxtP6uosd1km6jQWUAAdvu5rO/vuJI/tEG6Alj2RqS3LVGx9opXtLhdBLwvREq5EJOggIgvdn66//0L/iHb/7YpKUoBecBhN601mEWqwuY95u9QdYEYctWcHplcbMPOx63VPFhlzPMoVzlm4vlSAa36pxRErMZXab3atziFsOJBnHhDjVVf9nblB9XwWIO3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AIiHbP3aslU1B6Ykd7qKkfTrH7srYX+Ak4aS87F/kqo=;
+ b=iyoSFU/20XeS3SwOdtRAqzS7VI8T0idslKqm3vRLR21LDrEHuEqvoU62Vm0wbDZsGoxbvTrAY1guipaENfyfquPZovlJKAhCDcAAmV1C910N0mKxahqcB8KWJgmRflF2BmcPjrp/0znXC2/RRRSAd2Wyf29+a0GcqslJ0homA70aF6gJLeCYCwGSEW6rdlsl52aZAzzM06o1RbrcJT0REcYYJKcQJu+9Qh/7m/QpU8By9GfgPFfvSQZmAQcHHnv9drgnbwfJ+k+tgNZ4Nbk3CI/h27mUtyIFPiHeMkQ++6AIo4a5Z5uyHtufTT4ONaufAM1jUL8dmO6e96LOGpbwQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AIiHbP3aslU1B6Ykd7qKkfTrH7srYX+Ak4aS87F/kqo=;
+ b=bqtvdYwayx52r37soeGwglhmjJWfbYjZXxPuFW94qheWfZK49F8EWfYJ/12vKJZLmZj/TdSnWfsgPkuHMUjO7bk+gHKkaijC8uj/ZjUcooL7DftNgtxIu9a/vYcvNewEknBcv+5sf7NlJt7n+iN/ibzld+1du0jPG80YqOTyNNo=
+Received: from BN0PR03CA0052.namprd03.prod.outlook.com (2603:10b6:408:e7::27)
+ by SN4PR10MB997945.namprd10.prod.outlook.com (2603:10b6:806:504::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 17:44:18 +0000
+Received: from BL6PEPF0006C3DA.namprd02.prod.outlook.com (2603:10b6:408:e7::4)
+ by BN0PR03CA0052.outlook.office365.com (2603:10b6:408:e7::27) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13
+ via Frontend Transport; Tue, 1 Dec 2026 17:44:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ BL6PEPF0006C3DA.mail.protection.outlook.com (10.167.249.228) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:44:15 +0000
+Received: from DFLE213.ent.ti.com (10.64.6.71) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 11:43:21 -0600
+Received: from DFLE208.ent.ti.com (10.64.6.66) by DFLE213.ent.ti.com
+ (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 11:43:21 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 1 Dec 2026 11:43:21 -0600
+Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B1HhHdi2902791;
+	Tue, 1 Dec 2026 11:43:17 -0600
+From: Vignesh Raghavendra <vigneshr@ti.com>
+To: <linux-arm-kernel@lists.infradead.org>,
+        Thorsten Lannynd
+	<t-lannynd@ti.com>
+CC: <b-brnich@ti.com>, <praneeth@ti.com>, <r-donadkar@ti.com>,
+        <devarsht@ti.com>, <kieran.bingham@ideasonboard.com>,
+        <jai.luthra@ideasonboard.com>, Nishanth Menon <nm@ti.com>,
+        Tero Kristo
+	<kristo@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski
+	<krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261105033224.2880607-1-t-lannynd@ti.com>
+References: <20261105033224.2880607-1-t-lannynd@ti.com>
+Subject: Re: [PATCH v2] arm64: dts: ti: k3-am62x-sk: Add orientation to
+ IMX219 sensor node
+Message-ID: <179614698573.894217.15517284520877784747.b4-ty@b4>
+Date: Tue, 1 Dec 2026 23:13:05 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,604 +148,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16-dev
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DA:EE_|SN4PR10MB997945:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b7eb19c-583f-4a4f-0142-08df4fd2b810
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|261009223027099003|13003099007|10067099003|56012099006|261022075727099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	rJ3mQz77I9gLHkO7FkQ6yhkGdmdV7dAr8+8WE6XNAifpfqqvvRqvkVEbF28i4GtS8C1JeW61m2VlNqBOAfRXxL0LFTWsVbwUQZI1hvqc/XbXoZS4UQ57JDPYfHvI+ykVE+LfBnk09MK2/RarSjewjVzcyWuPGhinYwun4Gt+KF74kNL2HQdPgxjqkrIZkTJZ0h46GIMLnepHEXb+/HD5X7USpYLAk633xDFyr76EKxjEzyxUcQEPjNAxAFnh1khGuevQM697S09A5GPAwZVSDBlDKO822bXcx33U8tiA0VRrlEE18QSy104C5FllvtP98684S5JvdpRsooqfkzyC6enLi+aHVXjDPxGhJRW5qBTxbk6T/DNeCNLlnK7db8SnUWsuIIcpeTr0z6ev1Z9Vwn2b+JaS0gwDrVBa/HlcJivUptEMMVxLBGKevlFssXSlIIWfFj57IbOn7D2ThCnzSchriiJF0RyjGyrZGkeYV2zMRbpRl6YuPJ4teNppgibe5VkPwWgHrTvSlchfJC9kZu1Ct38u3Rk2ASr8h5rmnQSLSduWV4SUWWXf3F8kj+cbTrBbj/ortZ7+pR7FI3o2S96LoralKJ+cX3QwqScIejlgTAECmlh56ue9h20nZLKXZP9dwsx9Fh7LpgYVUAbb4g==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(261009223027099003)(13003099007)(10067099003)(56012099006)(261022075727099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	W7JvfrzG/yKnlpge7snItcdvItv/krMOXzbR6ibUuVKNNRcngrTwj7X0zK0psCuT6bU+BnZ+wUgI3vLcXAWGqf49VWmWxhHxYhoMQGLNj5bAIX6Ctyulf8W32FCLipRH3iAMWu9WOIXyyPok8YP5c5icQCVmmToha4zsANLz/BLPIeMfd/WLofEeSQyuBg2uKUcfgyPLXS+cfMQWTMPAiGweuLLTRPli85aLBbnV4MhRi8UEoeExCn5gjoGLazo+vvZvDsiybhi8zUqSuT5u+XMhay+O00w3WqpfGiU2CEvKtgJHPJQ6V4QguC7OxKLd+hlkm3pQIEty6/Sok5tCctne9a8yvc20Oj8TdzgtYGd1EHJRchRQaiSegmWhsRXwa4CB261tIgazB8JGHILHTOIk02CJ6HNixM+KA8LLNKUADxYczwwYZzdAav+KZ0HU
+X-Exchange-RoutingPolicyChecked:
+	Zy2qXfSe1GhoogKZsgUrvuFGAK1+UyynUz22EO9P6HRxHz/wvJnYFJGilBWhIDK5iDU34ZS5DUmecMr4mVQuEmNm7TcALKiS4w2LK9pqYVB4JUqHbQ3SvXwd+g9gldcge2OW91p6/McyBs2frDeqSNPWupm//bA88eiwsgNFWo1/eoZOgD4UQ//jsfuu0xl2d7WVc+blnrlyVyDHI1m72TSQR0j62qL7bcTsATQbZWMTZbsJAkOHkfKz55WB70I5b9BRZ6XkGnKsqgOMUpi+V9o/VsuKtA+Vv2O9wERBgL+ixUjPoIKYlnSK3Esg7Sw47Mi718gq8GzY7r3lPNChOw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:44:15.8551
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b7eb19c-583f-4a4f-0142-08df4fd2b810
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL6PEPF0006C3DA.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR10MB997945
+X-Proofpoint-ORIG-GUID: _seRln8GoC7ECSjn2bH5q30T_Jrn5kcu
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX9ahW1Fge3jzv
+ P3QrQynG7DW13/Z660ZvgTm4aYHUoyE2eHAacyVYof/WPR/ZVDoO0PZdiaexBgcMkHVQE2XOh8d
+ CAaqvNIvj3lBCdRvLK6+wPAaycd4geA=
+X-Authority-Analysis: v=2.4 cv=XcccX455 c=1 sm=1 tr=0 ts=6b0f0775 cx=c_pps
+ a=x8MjW6KKBoBq+i/1BMmcjA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8 a=G6Yah0UILDi6cGWwZssA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfXycplRIG86aP3
+ g+6yqqxtAx79KJ/ld3mQQx5sHgyDGt2BN+UlsWXcOnCM9vXvlF40sZpAJpNhpiQZPsN6vCeQBMT
+ 6aKICz+jTQtAJuJt6G+Li4uKG3dXNxjX3dkjeHafpcGgaDpJuk++1bd9khlAxUv0R5T1hndOKqh
+ 4loIn3JA5EKsRNEnIAnAqHY0BRMrb8ubvCUb5tLUqu07DddNuh1Fd5dYW92d715/vRxyWQK6n5I
+ PMHnfdFToimj8/Gjk8XyNmHyl6GuhGxSn5zMdLjbz0FO6ONyq/DHUE9blvVqCuifM7CDm4w2rzj
+ vmGaYh6tS9y7n0QziarR5Bvz8aPhrBHWMB/JMBCqi8UE3CHDCR+du0WwMEs5qVTDGUGsu2CMWJ/
+ U/OmKMvAZLdok4fkXk95BJJuJD3o1gz/oa/FAsyll8A44HxvKWGF/u1gxdDoTiQIYdh5xL9etyv
+ 7gfOYtFLg9+lgzdwYwg==
+X-Proofpoint-GUID: _seRln8GoC7ECSjn2bH5q30T_Jrn5kcu
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 phishscore=0 clxscore=1011 lowpriorityscore=0 priorityscore=1501
+ bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010070
 
-A rebuild of the root domains, as on CPU hotplug, clears their deadline
-accounting. dl_rebuild_rd_accounting() then adds back the deadline tasks
-of each cpuset. Without CONFIG_CPUSETS, it is a stub. So the first
-hotplug drops every deadline task's bandwidth, and their releases wrap
-total_bw around. In testing, a root domain admitted 9 tasks of 10ms
-every 100ms before a hotplug with deadline sleepers, and none after.
+Hi Thorsten Lannynd,
 
-With cpusets, the rebuild skips a cpuset whose nr_deadline_tasks is 0.
-This count spares suspend and resume a costly walk of all tasks. An
-attach moves it by a tally taken in cpuset_can_attach(). A task that
-leaves the class between the tally and the move is taken off the old
-cpuset twice. Its count can then reach 0 with a deadline task in it.
-Every rebuild would then drop that task's bandwidth.
+On Wed, 04 Nov 2026 21:32:24 -0600, Thorsten Lannynd wrote:
+> arm64: dts: ti: k3-am62x-sk: Add orientation to IMX219 sensor node
 
-Fix both by walking the task list, with or without cpusets. The walk
-finds every deadline task, so the count and its hooks go. It holds
-tasklist_lock for reading, so fork and exit wait meanwhile. It takes
-the pi_lock of deadline tasks only. The walk that the count avoided
-took the pi_lock of every task. It leaves out an exited task with a
-dl_bw of 0. It also leaves out a zombie whose bandwidth an earlier
-rebuild dropped, as dl_clear_root_domains() does.
+I have applied the following to branch ti-k3-dts-next on [1].
+Thank you!
 
-The walk visits every thread, and a suspend or a resume runs one
-rebuild for each CPU. So keep one count for the whole system,
-dl_nr_bw_tasks: the number of tasks whose dl_bw is not 0.
-__setparam_dl() and __dl_clear_params() are the only places that change
-the dl_bw of a task, and they update the count. With a count of 0, the
-rebuild does not walk the task list, as Juri Lelli suggested.
+[1/1] arm64: dts: ti: k3-am62x-sk: Add orientation to IMX219 sensor node
+      commit: f8b73a7e17f05093d9fecec68e5c2e683bb4a516
 
-In testing, a 64-vCPU guest held 10000 threads and no deadline task. A
-rebuild took 0.7 to 1.2 ms without the count, and 0.03 ms with it.
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
+--
+Vignesh
 
-Without cpusets, a new dl_accounting_mutex keeps admissions out of a
-rebuild, as cpuset_mutex does with them.
-
-Three hotplug cases, added to deadline_bw_test later in this series,
-fail without cpusets. With this patch, its five hotplug cases pass, in 4
-VMs. Its death_zombie_hotplug case tests the zombie. The Sashiko AI
-reviews of this series found the wrong count, the exited tasks and the
-zombie.
-
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- include/linux/cpuset.h          |   9 --
- include/linux/sched/deadline.h  |  16 ++++
- kernel/cgroup/cgroup.c          |   3 -
- kernel/cgroup/cpuset-internal.h |   6 +-
- kernel/cgroup/cpuset.c          |  67 +-------------
- kernel/sched/deadline.c         | 154 ++++++++++++++++++++++++++------
- kernel/sched/syscalls.c         |  14 +--
- kernel/sched/topology.c         |   8 ++
- 8 files changed, 163 insertions(+), 114 deletions(-)
-
-diff --git a/include/linux/cpuset.h b/include/linux/cpuset.h
-index 914983387e95..db1cc2fc0324 100644
---- a/include/linux/cpuset.h
-+++ b/include/linux/cpuset.h
-@@ -72,8 +72,6 @@ extern int cpuset_init(void);
- extern void cpuset_init_smp(void);
- extern void cpuset_force_rebuild(void);
- extern void cpuset_update_active_cpus(void);
--extern void inc_dl_tasks_cs(struct task_struct *task);
--extern void dec_dl_tasks_cs(struct task_struct *task);
- extern void cpuset_lock(void);
- extern void cpuset_unlock(void);
- extern void lockdep_assert_cpuset_lock_held(void);
-@@ -129,7 +127,6 @@ static inline int cpuset_do_page_mem_spread(void)
- 
- extern bool current_cpuset_is_being_rebound(void);
- 
--extern void dl_rebuild_rd_accounting(void);
- extern void rebuild_sched_domains(void);
- 
- extern void cpuset_print_current_mems_allowed(void);
-@@ -194,8 +191,6 @@ static inline void cpuset_update_active_cpus(void)
- 	partition_sched_domains(1, NULL, NULL);
- }
- 
--static inline void inc_dl_tasks_cs(struct task_struct *task) { }
--static inline void dec_dl_tasks_cs(struct task_struct *task) { }
- static inline void cpuset_lock(void) { }
- static inline void cpuset_unlock(void) { }
- static inline void lockdep_assert_cpuset_lock_held(void) { }
-@@ -273,10 +268,6 @@ static inline bool current_cpuset_is_being_rebound(void)
- 	return false;
- }
- 
--static inline void dl_rebuild_rd_accounting(void)
--{
--}
--
- static inline void rebuild_sched_domains(void)
- {
- 	guard(cpus_read_lock)();
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index bdf39ac1d43d..60be226699bb 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -33,6 +33,22 @@ struct root_domain;
- extern void dl_add_task_root_domain(struct task_struct *p);
- extern void dl_clear_root_domain(struct root_domain *rd);
- extern void dl_clear_root_domains(void);
-+extern void dl_rebuild_rd_accounting(void);
-+/*
-+ * Keep a rebuild of the root domains' accounting and an admission of
-+ * bandwidth from running at the same time. With cpusets, cpuset_mutex
-+ * does it, since every rebuild comes from the cpuset code. Without
-+ * cpusets, dl_accounting_lock() takes a mutex of its own.
-+ */
-+#ifdef CONFIG_CPUSETS
-+static inline void dl_accounting_lock(void) { }
-+static inline void dl_accounting_unlock(void) { }
-+static inline void lockdep_assert_dl_accounting_held(void) { }
-+#else
-+extern void dl_accounting_lock(void);
-+extern void dl_accounting_unlock(void);
-+extern void lockdep_assert_dl_accounting_held(void);
-+#endif
- /*
-  * Return whether moving DL task @p to @new_mask requires moving DL
-  * bandwidth accounting between root domains. This helper is specific to
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index a284225f8dc9..2cfa770c2dcb 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -7240,9 +7240,6 @@ static void do_cgroup_task_dead(struct task_struct *tsk)
- 	if (thread_group_leader(tsk) && atomic_read(&tsk->signal->live))
- 		list_add_tail(&tsk->cg_list, &cset->dying_tasks);
- 
--	if (dl_task(tsk))
--		dec_dl_tasks_cs(tsk);
--
- 	WARN_ON_ONCE(cgroup_task_frozen(tsk));
- 	if (unlikely(!(tsk->flags & PF_KTHREAD) &&
- 		     test_bit(CGRP_FREEZE, &task_dfl_cgroup(tsk)->flags)))
-diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-index 1ba94ffaff9d..bf847953c78d 100644
---- a/kernel/cgroup/cpuset-internal.h
-+++ b/kernel/cgroup/cpuset-internal.h
-@@ -166,11 +166,7 @@ struct cpuset {
- 	 */
- 	bool remote_partition_updating;
- 
--	/*
--	 * number of SCHED_DEADLINE tasks attached to this cpuset, so that we
--	 * know when to rebuild associated root domain bandwidth information.
--	 */
--	atomic_t nr_deadline_tasks;
-+	/* Number of SCHED_DEADLINE tasks the attach in progress moves here. */
- 	int nr_migrate_dl_tasks;
- 	/* DL bandwidth that needs destination reservation for this attach. */
- 	u64 sum_migrate_dl_bw;
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 4159abfbbbb5..7628cf77bdfd 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -225,20 +225,6 @@ struct tmpmasks {
- 	cpumask_var_t new_cpus;		/* For update_cpumasks_hier() */
- };
- 
--void inc_dl_tasks_cs(struct task_struct *p)
--{
--	struct cpuset *cs = task_cs(p);
--
--	atomic_inc(&cs->nr_deadline_tasks);
--}
--
--void dec_dl_tasks_cs(struct task_struct *p)
--{
--	struct cpuset *cs = task_cs(p);
--
--	atomic_dec(&cs->nr_deadline_tasks);
--}
--
- static inline bool is_partition_valid(const struct cpuset *cs)
- {
- 	return cs->partition_root_state > 0;
-@@ -965,54 +951,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
- 	return ndoms;
- }
- 
--static void dl_update_tasks_root_domain(struct cpuset *cs)
--{
--	struct css_task_iter it;
--	struct task_struct *task;
--
--	if (atomic_read(&cs->nr_deadline_tasks) == 0)
--		return;
--
--	css_task_iter_start(&cs->css, 0, &it);
--
--	while ((task = css_task_iter_next(&it)))
--		dl_add_task_root_domain(task);
--
--	css_task_iter_end(&it);
--}
--
--void dl_rebuild_rd_accounting(void)
--{
--	struct cpuset *cs = NULL;
--	struct cgroup_subsys_state *pos_css;
--
--	lockdep_assert_cpuset_lock_held();
--	lockdep_assert_cpus_held();
--	lockdep_assert_held(&sched_domains_mutex);
--
--	dl_clear_root_domains();
--
--	rcu_read_lock();
--
--	cpuset_for_each_descendant_pre(cs, pos_css, &top_cpuset) {
--
--		if (cpumask_empty(cs->effective_cpus)) {
--			pos_css = css_rightmost_descendant(pos_css);
--			continue;
--		}
--
--		css_get(&cs->css);
--
--		rcu_read_unlock();
--
--		dl_update_tasks_root_domain(cs);
--
--		rcu_read_lock();
--		css_put(&cs->css);
--	}
--	rcu_read_unlock();
--}
--
- /*
-  * Rebuild scheduler domains.
-  *
-@@ -3181,9 +3119,7 @@ static void clear_attach_data(struct llist_head *head, bool cancel)
- 	llist_for_each_entry_safe(cs, next, lnode, attach_node) {
- 		init_llist_node(&cs->attach_node);
- 		if (cs->nr_migrate_dl_tasks) {
--			if (!cancel)
--				atomic_add(cs->nr_migrate_dl_tasks, &cs->nr_deadline_tasks);
--			else if (cs->dl_bw_cpu >= 0) /* && cancel */
-+			if (cancel && cs->dl_bw_cpu >= 0)
- 				dl_bw_free(cs->dl_bw_cpu, cs->sum_migrate_dl_bw);
- 			cs->nr_migrate_dl_tasks = 0;
- 			cs->sum_migrate_dl_bw = 0;
-@@ -3272,7 +3208,6 @@ static int cpuset_can_attach(struct cgroup_taskset *tset)
- 			 * contribute to sum_migrate_dl_bw.
- 			 */
- 			cs->nr_migrate_dl_tasks++;
--			oldcs->nr_migrate_dl_tasks--;
- 			if (dl_task_needs_bw_move(task, cs->effective_cpus))
- 				cs->sum_migrate_dl_bw += task->dl.dl_bw;
- 		}
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index f345216deb77..94e4f51bce4e 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -230,10 +230,10 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
-  * The timer holds a reference to it.
-  *
-  * A rebuild of the root domains' accounting (dl_clear_root_domains() and
-- * dl_add_task_root_domain()) does not find such a task among the deadline
-- * tasks of the cpusets. So dl_departed_list holds these tasks, from their
-- * departure to their timer. The rebuild puts their bandwidth back in the
-- * root domain of the CPU each one was on when it left.
-+ * dl_add_task_root_domain()) does not count such a task as a deadline
-+ * task. So dl_departed_list holds these tasks, from their departure to
-+ * their timer. The rebuild puts their bandwidth back in the root domain
-+ * of the CPU each one was on when it left.
-  *
-  * dl_bw_gen numbers the rebuilds of the accounting: how many times the
-  * root domains were wiped and reconstructed (dl_clear_root_domains()
-@@ -241,7 +241,7 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
-  * state, counted or settled. That number dates the state:
-  *
-  *  - Current: the bandwidth is counted, or a release settled it since
-- *    the rebuild began. A release subtracts; the walk of the cpusets
-+ *    the rebuild began. A release subtracts; the walk of the task list
-  *    skips.
-  *  - One behind: the clear that just ran wiped it. The rebuild puts
-  *    it back.
-@@ -254,8 +254,8 @@ __dl_overflow(struct dl_bw *dl_b, unsigned long cap, u64 old_bw, u64 new_bw)
-  *
-  * A rebuild drops the bandwidth when the CPU recorded is no longer
-  * active. It also drops the bandwidth of a task that dies while the
-- * rebuild runs. The cpuset walk skips that task, and it was not dead yet
-- * when the list was put back.
-+ * rebuild runs. The walk of the task list does not find that task, and
-+ * it was not dead yet when the list was put back.
-  *
-  * dl_departed_lock protects the list and both counts. Take it with
-  * interrupts disabled, under the task's rq lock or pi_lock or in the
-@@ -265,6 +265,22 @@ static LIST_HEAD(dl_departed_list);
- static DEFINE_RAW_SPINLOCK(dl_departed_lock);
- static unsigned int dl_bw_gen;
- 
-+/*
-+ * The number of tasks with a bandwidth: those whose dl_bw is not 0. A
-+ * special entity and a server are not counted. __setparam_dl() and
-+ * __dl_clear_params() are the only places that change the dl_bw of a
-+ * task, and they update the count. With a count of 0, a rebuild of the
-+ * accounting has no task to count, and does not walk the task list.
-+ */
-+static atomic_t dl_nr_bw_tasks;
-+
-+/* Return true if @dl_se is a task that holds a bandwidth. */
-+static inline bool dl_se_holds_bw(struct sched_dl_entity *dl_se)
-+{
-+	return dl_se->dl_bw && !dl_se->dl_server &&
-+	       !(dl_se->flags & SCHED_FLAG_SUGOV);
-+}
-+
- /*
-  * Put @p on dl_departed_list with @cpu, a CPU of the root domain that
-  * keeps its bandwidth. @p leaves SCHED_DEADLINE, or dies, before its
-@@ -3778,7 +3794,7 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- 	cpuset_cpus_allowed_locked(p, cpus);
- }
- 
--/* The caller should hold cpuset_mutex */
-+/* From dl_rebuild_rd_accounting(), under the locks it asserts. */
- void dl_add_task_root_domain(struct task_struct *p)
- {
- 	struct rq_flags rf;
-@@ -3788,7 +3804,13 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	struct cpumask *msk;
- 
- 	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
--	if (!dl_task(p) || dl_entity_is_special(&p->dl)) {
-+	/*
-+	 * Count nothing for a special entity, or for a task with no
-+	 * bandwidth. The walk of the task list also finds exited tasks. An
-+	 * exited task whose bandwidth went with its parameters has a dl_bw
-+	 * of 0.
-+	 */
-+	if (!dl_task(p) || dl_entity_is_special(&p->dl) || !p->dl.dl_bw) {
- 		raw_spin_unlock_irqrestore(&p->pi_lock, rf.flags);
- 		return;
- 	}
-@@ -3811,6 +3833,14 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	if (p->dl.dl_bw_gen == dl_bw_gen)
- 		goto unlock;
- 	if (p->dl.dl_departed_cpu >= 0) {
-+		/*
-+		 * The walk also finds a dead task that departed before an
-+		 * earlier rebuild, if it is not reaped yet. If that rebuild
-+		 * dropped its bandwidth, dl_clear_root_domains() skipped it,
-+		 * and its release removes nothing. Skip it here too.
-+		 */
-+		if (p->dl.dl_bw_gen != dl_bw_gen - 1)
-+			goto unlock;
- 		cpu = p->dl.dl_departed_cpu;
- 		if (!cpu_active(cpu))
- 			goto unlock;
-@@ -3881,13 +3911,80 @@ void dl_clear_root_domain(struct root_domain *rd)
- 		dl_server_add_bw(rd, i);
- }
- 
-+#ifndef CONFIG_CPUSETS
-+/*
-+ * With cpusets, cpuset_mutex keeps an admission of bandwidth from running
-+ * against a rebuild of the accounting. __sched_setscheduler() takes it for
-+ * every change of or into SCHED_DEADLINE. The callers of
-+ * partition_sched_domains() hold it from the attachment of the new root
-+ * domains to the rebuild. Without cpusets, cpuset_lock() is a stub, and
-+ * this mutex takes its place in both.
-+ */
-+static DEFINE_MUTEX(dl_accounting_mutex);
-+
-+void dl_accounting_lock(void)
-+{
-+	mutex_lock(&dl_accounting_mutex);
-+}
-+
-+void dl_accounting_unlock(void)
-+{
-+	mutex_unlock(&dl_accounting_mutex);
-+}
-+
-+void lockdep_assert_dl_accounting_held(void)
-+{
-+	lockdep_assert_held(&dl_accounting_mutex);
-+}
-+#endif /* !CONFIG_CPUSETS */
-+
-+/*
-+ * Rebuild the root domains' accounting. Clear it, then walk all tasks and
-+ * count each deadline task again. The caller holds the locks that this
-+ * function asserts.
-+ */
-+void dl_rebuild_rd_accounting(void)
-+{
-+	struct task_struct *g, *p;
-+
-+	lockdep_assert_cpus_held();
-+	lockdep_assert_held(&sched_domains_mutex);
-+	lockdep_assert_cpuset_lock_held();
-+	lockdep_assert_dl_accounting_held();
-+
-+	dl_clear_root_domains();
-+
-+	/*
-+	 * Without a task that holds a bandwidth, there is nothing to count.
-+	 * The walk would still visit every thread of the system. A CPU
-+	 * that goes offline or comes back runs a rebuild, so a suspend and
-+	 * a resume run one for each CPU. A task gets a bandwidth under the
-+	 * locks this rebuild holds, so the count cannot leave 0 meanwhile.
-+	 */
-+	if (!atomic_read(&dl_nr_bw_tasks))
-+		return;
-+
-+	read_lock(&tasklist_lock);
-+	for_each_process_thread(g, p) {
-+		/*
-+		 * Test the class without the task's locks, and take them only
-+		 * for a deadline task. A task enters the class under the locks
-+		 * this rebuild holds, or by a boost. A boost brings no
-+		 * bandwidth of its own to count.
-+		 */
-+		if (dl_task(p))
-+			dl_add_task_root_domain(p);
-+	}
-+	read_unlock(&tasklist_lock);
-+}
-+
- /*
-  * Clear every root domain before a rebuild of their accounting, and count
-  * the rebuild in dl_bw_gen. Put back the bandwidth of their servers. Put
-- * back the bandwidth of the tasks on dl_departed_list, which no cpuset
-- * holds as deadline tasks. Put each in the root domain of the CPU
-- * recorded for it, or drop it if that CPU is not active.
-- * dl_add_task_root_domain() then adds the deadline tasks of the cpusets.
-+ * back the bandwidth of the tasks on dl_departed_list, which the walk of
-+ * the deadline tasks does not count. Put each in the root domain of the
-+ * CPU recorded for it, or drop it if that CPU is not active.
-+ * dl_add_task_root_domain() then adds the deadline tasks.
-  */
- void dl_clear_root_domains(void)
- {
-@@ -3952,12 +4049,6 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
- 		p->dl.runtime = 0;
- 	}
- 
--	/*
--	 * In case a task is setscheduled out from SCHED_DEADLINE we need to
--	 * keep track of that on its cpuset (for correct bandwidth tracking).
--	 */
--	dec_dl_tasks_cs(p);
--
- 	if (!task_on_rq_queued(p)) {
- 		/*
- 		 * Inactive timer is armed. However, p is leaving DEADLINE and
-@@ -4028,12 +4119,6 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
- 	if (!list_empty(&p->dl.dl_departed_node))
- 		dl_task_undepart(p);
- 
--	/*
--	 * In case a task is setscheduled to SCHED_DEADLINE we need to keep
--	 * track of that on its cpuset (for correct bandwidth tracking).
--	 */
--	inc_dl_tasks_cs(p);
--
- 	/* If p is not queued we will update its parameters at next wakeup. */
- 	if (!task_on_rq_queued(p)) {
- 		add_rq_bw(&p->dl, &rq->dl);
-@@ -4290,10 +4375,12 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- 	 * A task that comes back before its 0-lag time still has the
- 	 * bandwidth it left with. The new bandwidth replaces it, so remove the
- 	 * old one from the root domain that keeps it (dl_task_release_bw()).
--	 * No rebuild can run meanwhile: the caller holds cpuset_mutex.
-+	 * No rebuild can run meanwhile: the caller holds cpuset_mutex, or
-+	 * dl_accounting_mutex without cpusets.
- 	 */
- 	if (!err && dl_policy(policy) && !task_has_dl_policy(p)) {
- 		lockdep_assert_cpuset_lock_held();
-+		lockdep_assert_dl_accounting_held();
- 		if (p->dl.dl_departed_cpu >= 0)
- 			dl_task_release_bw(p, -1);
- 		p->dl.dl_bw_gen = dl_bw_gen;
-@@ -4313,12 +4400,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
- void __setparam_dl(struct task_struct *p, const struct sched_attr *attr)
- {
- 	struct sched_dl_entity *dl_se = &p->dl;
-+	bool held;
- 
-+	held = dl_se_holds_bw(dl_se);
- 	dl_se->dl_runtime = attr->sched_runtime;
- 	dl_se->dl_deadline = attr->sched_deadline;
- 	dl_se->dl_period = attr->sched_period ?: dl_se->dl_deadline;
- 	dl_se->flags = attr->sched_flags & SCHED_DL_FLAGS;
- 	dl_se->dl_bw = to_ratio(dl_se->dl_period, dl_se->dl_runtime);
-+	if (dl_se_holds_bw(dl_se) && !held)
-+		atomic_inc(&dl_nr_bw_tasks);
-+	else if (!dl_se_holds_bw(dl_se) && held)
-+		atomic_dec(&dl_nr_bw_tasks);
- 	dl_se->dl_density = to_ratio(dl_se->dl_deadline, dl_se->dl_runtime);
- }
- 
-@@ -4408,6 +4501,9 @@ bool __checkparam_dl(const struct sched_attr *attr)
-  */
- static void __dl_clear_params(struct sched_dl_entity *dl_se)
- {
-+	if (dl_se_holds_bw(dl_se))
-+		WARN_ON_ONCE(atomic_dec_return(&dl_nr_bw_tasks) < 0);
-+
- 	dl_se->dl_runtime		= 0;
- 	dl_se->dl_deadline		= 0;
- 	dl_se->dl_period		= 0;
-@@ -4434,6 +4530,12 @@ void init_dl_entity(struct sched_dl_entity *dl_se)
- 	RB_CLEAR_NODE(&dl_se->rb_node);
- 	init_dl_task_timer(dl_se);
- 	init_dl_inactive_task_timer(dl_se);
-+	/*
-+	 * A new task has a copy of the entity of its parent. That copy
-+	 * holds no bandwidth, and dl_nr_bw_tasks does not count it. Clear
-+	 * dl_bw first, so that __dl_clear_params() leaves the count alone.
-+	 */
-+	dl_se->dl_bw = 0;
- 	__dl_clear_params(dl_se);
- #ifdef CONFIG_RT_MUTEXES
- 	/*
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 595bdb9bd04f..145940d0ce4d 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -568,6 +568,7 @@ int __sched_setscheduler(struct task_struct *p,
- 	if (pi && (dl_policy(policy) || dl_policy(p->policy))) {
- 		cpuset_locked = true;
- 		cpuset_lock();
-+		dl_accounting_lock();
- 	}
- 
- 	/*
-@@ -596,9 +597,7 @@ int __sched_setscheduler(struct task_struct *p,
- 	 * Reject SCHED_DEADLINE on exited tasks. A zombie will never be
- 	 * scheduled again, so sched_dl_overflow() would charge total_bw
- 	 * that nothing will ever release. And reject a change of policy of
--	 * one in the class: cgroup_task_dead() took it off the count of
--	 * deadline tasks of its cpuset, which switched_from_dl() would
--	 * decrement a second time.
-+	 * one in the class: its bandwidth went at its last schedule.
- 	 */
- 	if ((dl_policy(policy) || dl_task(p)) && p->exit_state) {
- 		retval = -ESRCH;
-@@ -669,6 +668,7 @@ int __sched_setscheduler(struct task_struct *p,
- 		policy = oldpolicy = -1;
- 		task_rq_unlock(rq, p, &rf);
- 		if (cpuset_locked) {
-+			dl_accounting_unlock();
- 			cpuset_unlock();
- 			cpuset_locked = false;
- 		}
-@@ -779,8 +779,10 @@ int __sched_setscheduler(struct task_struct *p,
- 	task_rq_unlock(rq, p, &rf);
- 
- 	if (pi) {
--		if (cpuset_locked)
-+		if (cpuset_locked) {
-+			dl_accounting_unlock();
- 			cpuset_unlock();
-+		}
- 		rt_mutex_adjust_pi(p);
- 	}
- 
-@@ -792,8 +794,10 @@ int __sched_setscheduler(struct task_struct *p,
- 
- unlock:
- 	task_rq_unlock(rq, p, &rf);
--	if (cpuset_locked)
-+	if (cpuset_locked) {
-+		dl_accounting_unlock();
- 		cpuset_unlock();
-+	}
- 	return retval;
- }
- 
-diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 9d3a1b8dd393..35e56a45c238 100644
---- a/kernel/sched/topology.c
-+++ b/kernel/sched/topology.c
-@@ -3528,7 +3528,15 @@ static void partition_sched_domains_locked(int ndoms_new, cpumask_var_t doms_new
- void partition_sched_domains(int ndoms_new, cpumask_var_t doms_new[],
- 			     struct sched_domain_attr *dattr_new)
- {
-+	/*
-+	 * The root domains attached here count no task's bandwidth until
-+	 * dl_rebuild_rd_accounting() at the end. No admission of bandwidth may
-+	 * run meanwhile. With cpusets, the callers hold cpuset_mutex, which
-+	 * keeps admissions out. Without cpusets, dl_accounting_lock() does it.
-+	 */
-+	dl_accounting_lock();
- 	sched_domains_mutex_lock();
- 	partition_sched_domains_locked(ndoms_new, doms_new, dattr_new);
- 	sched_domains_mutex_unlock();
-+	dl_accounting_unlock();
- }
--- 
-2.47.3
 
