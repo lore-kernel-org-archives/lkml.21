@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144118;
-	b=PeSNRWXGUeQU1JqRBVbvt7SzZeelW0p/n1YaMGfwibUtOBc/ckuPxbjP14bbs9X7klQF
-	 iJo90KVqvEvw2qJAUTJwEKD87UPLvcuzioM46EpGZJg1fbhx6pwQ4VpEEbqsK9C7L5mXk
-	 W+iqQ5TbL+vW1QRtQMxI4SOaJ40B2tfioxSt0G/8ovKJSt36mC8twO/t6mRSV9q9n5eOR
-	 x4AS6gvyZLPcV9iBof9eBoSDryFvza9AoO0Fw/HjiUIt6VIEKiudqc9k4DhhzOiJoradU
-	 4ORhQTFklo6KXLwp9JhweT1EVpNJci9Ui30MQ13i2GgZZ6Vd0w0hVhUKs0hNOsgPYJQ==
+	t=1796144124;
+	b=fhwk5Msku+lzugu4yY2wMMZAWgwryv/nvNlicd94gEW0QkPxeUY/N4LjCMwOip2D0r/C
+	 yeJ8ZmYsX9p2YvkIr/tsB0vUzsh5iwHmmukvfdPjUI0lcEbw2I9SvL3aMVBtbv7wkGwbr
+	 QKMb8CXL/ViBp78VSW7NYR8kfQ7rzBP8rZoLKFcQlXNSToUUhBRd/P04FKenduVFkRttf
+	 NJgrFRMpR7is2L4tTL6XYJzuw84PzKJDztqxKpmFTEWGMK1JAKmrQfY752BEKPqhoi+5V
+	 MdQ8Nc5NvMA+R+2vP8liLJ/fRg+3Bwsf/3FbNZj0XTG7Enw8eO/wgDGzB+HRXtDYFFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144124;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
-	b=AjC2udAgifd5a/qVbFIuAbBf3F7vM/y1Pm6pooQxa4Alh8tvq+k1ybjch538nHsmGPSv
-	 tqL0JPzQ9q7kP3G5OthWhS/TcIyCwQ9dgiGuvdJep5+BY0EQmnKwM0DHiHlxkHrY5H6M4
-	 nxWylMPyKSNVt7fzPOdSgUrk37bTGljvEBGxBueFQRCqMdLJpdlvTl9W9SYlWhfFMwIWW
-	 sxapGPqkZKL3/hYH1V6USeHNEY6W+Jdyf5yqx3y1xJBEtwCjw+0H7fWFhMTMMF7rwHrwU
-	 6rGc7olLrkOBFh2YW4dHra3IwnKsERzxtU1KXlYsi9IEtwrHHeVwKSE3Iadkk22/OLw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qhesYuumCFx5RFuR8BQnjgSNxR6kL+F4hwWpqiutO4g=;
+	b=EmbXmOzdbSydCRVMNCYOPqDi5hz4iDqwrF55OKOlvMB0iQ7N/XJqKSl+8cVahxEXc0Bg
+	 2lzyBlrB2BkuGVJu2nhXz34RNE1w985qfGnePOf57m5fyEPDpxVApH1x4xEXooxGaM59r
+	 L+3+VwoDFOrJLXr0cogXW6NMDLEgh9+DPb1kROaz9sOv76wJJsmOYPI7IO+Wo+Ompm2H7
+	 /4Cw/rclk+lQMPxo1RE0MeJxKPVRBgJ+bPTs0q/pw4HVwzq+rSJWx0EtLHHWyks9Qrw4E
+	 UASGJtfw3TkAs2JsQvzY9GE3G6ZTArcKoHsg3QyobygYACWYHV/TzfqDock+XEGDg3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G/ng3Uri";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HcsMZ5Y5;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC47606A68F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:55:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC47606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF5E606A6AF
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF5E606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G/ng3Uri
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso8020603a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:55:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HcsMZ5Y5
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f06ff94acfso58266785ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:55:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144117; x=1796748917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
-        b=G/ng3Uriep54AZN4mEMsSxcO1UN5DdaeWGgc7D7N/CYG7VSEnUsKvywWDZNw5sAxoT
-         NVCaR/X4q1Yiw213bpAY0diVh2ZoE7KEhxISk9Pxo4IsfdoKOamrVycZhBb6f6eBbwL9
-         V6iL2RNj/RQ2SbZ8E5pvIQ373FUv4715YzNcPcpUWmvkAFV+CAymCoxQ7W2co9SmuP11
-         DQwRr8Xe9xA+tw9gvsA6bSAHRlR6xEdEEfIBhpGs07YWzyVbbEcrY13WTjJzjO41BaJv
-         hM6gMXPXp1/dHvrTshwrsjzOysvZZ34jTfLBqnzXTS6UZCB+oKZojil1PRK42xZtrBxh
-         Qq6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144117; x=1796748917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796144123; x=1796748923; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MUPOxLjjtMyHjWSybRXZ7T8ZsoyVNK4TPRqWFtQ/WXE=;
-        b=dsBKO4sSHGZJYgCPr4KXvtubCjIQ60ZPzuHGzept7pSdqWjMvyTl/uHwt05H1i7zab
-         BvoScxetdbLP8YBXY/o7dzoBRT8SDkFw7r3jYLpHrZZdkrpz2+lF0HAk/ZHVriyQqBqj
-         xdCPm4dod6xCVbgB3Dm7t/ohNM7uTI3tpno3xyxv96rtc8Nv/M+K5czYTmEPDzQvcX0c
-         TKQ2JG7nyK+Ts5u0CXYXtsKaotSGyxT2PsfY3X8hjDYZvEXDrshFUb+nX47zhyOL968u
-         cViWnvtQHnWoY5G78VG6J2flORXdnYSVLEKEnZweObnCUtf/Y4JrKyVU2O0ji5LY481B
-         0b6g==
-X-Forwarded-Encrypted: i=1; AL+hErGkzCxMU8EylzjrAg+n+Bm8oEcFzQSam60ZVsbDqblhA08S86GC9Z3BV29gwFUxwcrc4s4icWfXKL8Ma00=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94+AaBqR8cXbnVP+RaftQumR4sdDhh3m702mDqKPL73wGdDSHf
-	QYzm2+50H94+fwtFEMJC0l4bEsOu+8k0jcomDTwAYTp40zyosBNykb2V
-X-Gm-Gg: AZFdTZd0UuONneljZkvfztzXsWNYphIsnXQgNpRKZxJyTFO8a/S9FD6PUxmd1OHdOjh
-	EyNajLlLhyXnZcUQIc35BrBss/EQh+i8dK4kAUGHIUJtKuKbjwp0Q68MudQ4rq8RzgFjRjGGl8y
-	UKM2Xgjwr4SXlFNm3+OwN5YGQ8ERhI/KGc8iKfp2l6lEGducdVhpstu7UMVYQouUdaw0dMRRrgD
-	boRo0+bz0esTUoCJKIaNnSDzO9eIfq6Pe85zP3pN8pkEdHaOVzQ5M6qSNq5BpnRBvYahrc5MFWp
-	u7zRnohzhOL76F24huAJzb4tTmc2DgPMb4MN5feNIw7DkSZRkP/vTy3AVF9tNFkME/7ZY+kmCvu
-	fMkL+FXZzmVzdMYWNbMKNJb+kPPU8xUeiwl24EQD8oaNfYLrD8NLcG21kWAzJ2fiE6Ald70itnb
-	phEluBvAV1AI+9ex/TIpVg3QSPlZ2zYdml0zC3G1k8FlQdk9TuTCKrl8CE+nI1Lne2uwMig7cGj
-	re0kZ9aZox2BXDxGA/HfaJ5V0rYzNAsKK+f0M92mk9xrGak9k00s3IeI7o3/lMNbf5Vv+CVlLxn
-	LNtWsCMrA/PeoO53ZZuj0fpTeFp6GXv81sLuy0HyPIRcDGSq4BxcVksh/fUH/F8mr/HkPyo2rB/
-	LxcJ6Xh6ZnlYC/Q==
-X-Received: by 2002:a17:90a:e70c:b0:3ac:aa8d:19ee with SMTP id 98e67ed59e1d1-3b41cafd533mr37699132a91.38.1796144117459;
-        Tue, 01 Dec 2026 08:55:17 -0800 (PST)
+        bh=qhesYuumCFx5RFuR8BQnjgSNxR6kL+F4hwWpqiutO4g=;
+        b=HcsMZ5Y57nb1rVy4NINeMVrmkue8kTUoz3ZU2GKCsem2pxiohrl19ME2fZDNhQhA2R
+         m/jzDexdw/2EuUCHxZRQiULDjyTqWF3PDL3cc4U9WR8wjq6jpyG9y1l2PXp8KzKv10aq
+         8or92CAcOEl3xx/C26CE6AroXQcY8nop2+xrWss3l1JqBTU9Jr9Zm7yu3EYPv+thcD1h
+         MLwDp3j2mIVY6Qe9PzVdvPiVedQj8fPpaqqkmHJXYiJyHaJW9Osjrfl7nque7OGMS2Sq
+         hKy4FqsZP6Nmy8XXUwfSlOJf2G6j5ghMem6GJ2uvUOtcUqPZBcx9sYGEDMo7eU7/95ag
+         8IBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144123; x=1796748923;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qhesYuumCFx5RFuR8BQnjgSNxR6kL+F4hwWpqiutO4g=;
+        b=ZG3InOfElT8RKFBtRo/GvHg1iqh/sKO5suIGIHA7H0sPKSC7gGjn2GHJf48GSDOM+o
+         hCxa1kyXz5F+bfakHHQeaHkro1uV3VSu9E8yx+qAzuhSLu3BpSb9qmRDeCsQm4+Bp7RQ
+         PPm3OMzP8Vvb5axknrHNiF0SH7UrEjNjXpY9AWhfM6aVoZFs8Z1y69660ElMm0Z0rmZ1
+         Zebbd1PbZz9mswLgP/UJGdsOtnBMg5FA2eArujSxfr4FaPw5ee3Q1eInG+6185MtfpWd
+         JkDX7hqSyk3LJ60a/cdw5KcyHejXTz2vjGjjKBXc5bU9fzTFBHaS1fV5AcNNqOT+sYqH
+         6rJA==
+X-Forwarded-Encrypted: i=1; AL+hErGzZpAaSMhtxztEa7lgk0gDz5ie6mfcINW5vKuMb9NXXY2utUW9iY1TtMXVjLvDYkni5JEY12p0odPNXco=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yb20vjZIpF3IdKELAiWP0Ef9N+eWdYdLy42bZOBJZET4lRZYQ
+	FOwvgXmG6v2g3F/TvIBbIz+KGIAoDmu2tybAoE8dcIgxsXXPuHWzrOMf
+X-Gm-Gg: AZFdTZf5P+qPVaaiOt1FllsUlKuXJGyFEHIO2qd1VnZPrBbJAoTDy3c/uTBw8bGlg6n
+	h8U8fahZnBXByxEnumRtDVwkfMDghXdEM2QBS4fUhqRP+eYzeyL1yLxovGihWT/wqp74LmOjxlu
+	SRDUEeiDEs3evNRGSWs9ma69vqh123wu57xocJyDF6E74/jpXlZYyXPGrWSScWbl20zKSaTVerz
+	Pr5qCLnG/uh01jBgW4rEbEGZfEf7GPRYy95pUBet4eYOUkNpkjpP0zaewFdv0R6BYEUR6r2QbJp
+	0/pzSym3/pPSqByQlbw4vwJ2/tfqa19hKsplN3X34rcOwuKydAy/pMTci44cg2HuxqAy5m1KRTA
+	qH5ri9P9if799ga4Z46+pklCNLx+OznB1V2C/8yYExosNztGJp0Vz8+2dswt6iFDFSSdcJ65D6h
+	W+w8tbi0zCyq5IsPnq0XA6jNnNwiDPlHC/c0VlirKfEOmlcSBB24xdtyUyyf2czIYtkURy1HW38
+	PHmHeEFnzD0rs9+W5LoAzs6NgTdspDHP5VeeQlqtr0YODlPGxmX2Qgw3zSnW3qLhskspUXrubgz
+	685DgBXgpI3Q3p2tvFNaGPVHzVK9jVMFL/MiGCqO9dlbKx1IXFo9vaQFrWO5SW1ZfpKA
+X-Received: by 2002:a17:90b:57ef:b0:3b5:a3:4425 with SMTP id 98e67ed59e1d1-3b500a34698mr20650974a91.42.1796144123128;
+        Tue, 01 Dec 2026 08:55:23 -0800 (PST)
 Received: from localhost.localdomain ([36.68.98.203])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:55:16 -0800 (PST)
+        Tue, 01 Dec 2026 08:55:22 -0800 (PST)
 From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	Miguel Ojeda <ojeda@kernel.org>,
@@ -98,10 +98,12 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	rust-for-linux@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v8 0/4] iio: position: add Rust driver for ams AS5600
-Date: Tue,  1 Dec 2026 23:55:04 +0700
-Message-ID: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+Subject: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Date: Tue,  1 Dec 2026 23:55:05 +0700
+Message-ID: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
 X-Mailer: git-send-email 2.50.0
+In-Reply-To: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,95 +115,185 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
-position sensor. It also adds fallible I/O, SMBus access, and the IIO
-abstractions needed by the driver. The driver exposes raw angle and scale
-through IIO sysfs.
+Add a fallible I/O capability for backends whose accesses may fail
+independently of address validation.
 
-The internal I2C register interface remains an interim approach while Rust
-regmap abstractions are unavailable. Following the RFC v7 discussion [1],
-the long-term plan is to migrate drivers like this to regmap to avoid
-duplication, using this internal interface only until Rust regmap support
-lands. Feedback from I2C and Rust maintainers on this approach is still
-welcome.
+Route try_read, try_write, try_write_reg, and try_update through the
+fallible capability. Provide a blanket implementation for infallible
+IoCapable backends so existing users retain their current behavior.
 
-Thanks to Igor Korotin for co-developing the device ownership and
-bound-client lifetime rework in Patches 3 and 4, and for reporting the
-two Clippy warnings in Patch 3/4 of v7. Thanks also to Markus Probst for
-suggesting `Sync` on `I2cClient<device::Bound>` for Patch 2/4.
+This allows transport-backed implementations such as I2C to expose only
+fallible access while keeping infallible operations unavailable.
 
-Igor reviewed Patch 2/4 in v7, but since I added `Sync` on
-`I2cClient<device::Bound>` and updated some docs afterward, I did not
-carry his `Reviewed-by:` tag forward. Another review would be
-appreciated.
-
-[1] https://lore.kernel.org/all/20261128235858.39e8e5f6@jic23-hlaptop/
-
+Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
+Suggested-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 ---
+ rust/kernel/io.rs | 62 ++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 45 insertions(+), 17 deletions(-)
 
-Previous versions:
-
-  v7: https://lore.kernel.org/all/20261109155743.83740-1-muchamadcoirulanwar@gmail.com/
-  v6: https://lore.kernel.org/all/20261016154819.17936-1-muchamadcoirulanwar@gmail.com/
-
-Changes since RFC v7:
-
-- Rebase on top of Linux v7.4-rc4 (which includes the removal of
-  TryFrom<&Device> for &I2cClient).
-- Patch 2/4: Implement `Sync` for `I2cClient<device::Bound>`, as
-  suggested by Markus Probst, removing the need for
-  `unsafe impl Send`/`Sync` on `As5600Priv`. Update SMBus
-  documentation and invariant comments.
-- Patch 3/4: Gate `pub mod iio;` on `#[cfg(CONFIG_IIO = "y")]`.
-- Patch 3/4: Fix the two Clippy warnings in `rust/kernel/iio.rs`
-  reported by Igor Korotin.
-- Patch 3/4: Thread the `'parent` bound lifetime through `Device` and
-  `UnregisteredDevice`, and mark `UnregisteredDevice::register()` as
-  `unsafe`.
-- Patch 4/4: Remove `unsafe impl Send`/`Sync` from `As5600Priv` and bind
-  `Device` to the `'bound` parent lifetime.
-
-Testing:
-
-Clippy (`CLIPPY=1`) and debug builds (`CONFIG_RUST_DEBUG_ASSERTIONS`,
-`CONFIG_KFENCE`, `CONFIG_UBSAN`, `CONFIG_PROVE_LOCKING`, and
-`CONFIG_DEBUG_KMEMLEAK`) passed on ARMv7 (`I2C=y`, `IIO=y`, `AS5600=m`),
-with no warnings on `rust/kernel.o` or `drivers/iio/position/as5600.o`.
-
-Runtime testing was performed on a BeagleBone Black with an AS5600 on
-i2c-2 at 0x36:
-- Raw angle (including magnet rotation) and scale reads via sysfs, and
-  ENODATA when the magnet-detected bit is clear.
-- I2C bus disconnect returning -EREMOTEIO and recovering on
-  reconnect, plus clean module removal while in bus error state.
-- 10 concurrent readers, 50 unbind/rebind cycles (including concurrent
-  reads), 50 module load/unload cycles, and module removal during active
-  reads and with an open sysfs file descriptor.
-- KFENCE, UBSAN, lockdep, and kmemleak reported no issues (KASAN was
-  disabled because 32-bit ARM selects `HAVE_RUST` only when `!KASAN`).
-
-Muchamad Coirul Anwar (4):
-  rust: io: add FallibleIoCapable
-  i2c: rust: implement SMBus access via IoBackend
-  rust: add minimal IIO subsystem abstractions
-  iio: position: add Rust driver for ams AS5600
-
- drivers/iio/position/Kconfig    |  11 +
- drivers/iio/position/Makefile   |   1 +
- drivers/iio/position/as5600.rs  | 193 ++++++++++++
- include/linux/iio/iio.h         |   6 +-
- rust/bindings/bindings_helper.h |   2 +
- rust/kernel/bits.rs             |  29 ++
- rust/kernel/i2c.rs              | 243 ++++++++++++++-
- rust/kernel/iio.rs              | 519 ++++++++++++++++++++++++++++++++
- rust/kernel/io.rs               |  62 ++--
- rust/kernel/lib.rs              |   2 +
- 10 files changed, 1048 insertions(+), 20 deletions(-)
- create mode 100644 drivers/iio/position/as5600.rs
- create mode 100644 rust/kernel/iio.rs
-
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
+index a877df11a03e..b93a540c28da 100644
+--- a/rust/kernel/io.rs
++++ b/rust/kernel/io.rs
+@@ -356,6 +356,31 @@ pub trait IoCapable<T>: IoBackend {
+     fn io_write<'a>(view: Self::View<'a, T>, value: T);
+ }
+ 
++/// I/O backend capability for operations that may fail independently of address validation.
++///
++/// Infallible backends implementing [`IoCapable`] also support fallible operations. Backends
++/// implementing only this trait cannot use the infallible [`Io`] accessors.
++pub trait FallibleIoCapable<T>: IoBackend {
++    /// Read from `view`, returning a transport error if the operation fails.
++    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T>;
++
++    /// Write `value` to `view`, returning a transport error if the operation fails.
++    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result;
++}
++
++impl<B: IoCapable<T>, T> FallibleIoCapable<T> for B {
++    #[inline(always)]
++    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T> {
++        Ok(Self::io_read(view))
++    }
++
++    #[inline(always)]
++    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result {
++        Self::io_write(view, value);
++        Ok(())
++    }
++}
++
+ /// Trait indicating that an I/O backend supports memory copy operations.
+ pub trait IoCopyable: IoBackend {
+     /// Copy contents of `view` to `buffer`.
+@@ -759,7 +784,7 @@ fn copy_to_slice(self, data: &mut [u8])
+     fn try_read8(self, offset: usize) -> Result<u8>
+     where
+         usize: IoLoc<Self::Target, u8>,
+-        Self::Backend: IoCapable<u8>,
++        Self::Backend: FallibleIoCapable<u8>,
+     {
+         self.try_read(offset)
+     }
+@@ -769,7 +794,7 @@ fn try_read8(self, offset: usize) -> Result<u8>
+     fn try_read16(self, offset: usize) -> Result<u16>
+     where
+         usize: IoLoc<Self::Target, u16>,
+-        Self::Backend: IoCapable<u16>,
++        Self::Backend: FallibleIoCapable<u16>,
+     {
+         self.try_read(offset)
+     }
+@@ -779,7 +804,7 @@ fn try_read16(self, offset: usize) -> Result<u16>
+     fn try_read32(self, offset: usize) -> Result<u32>
+     where
+         usize: IoLoc<Self::Target, u32>,
+-        Self::Backend: IoCapable<u32>,
++        Self::Backend: FallibleIoCapable<u32>,
+     {
+         self.try_read(offset)
+     }
+@@ -789,7 +814,7 @@ fn try_read32(self, offset: usize) -> Result<u32>
+     fn try_read64(self, offset: usize) -> Result<u64>
+     where
+         usize: IoLoc<Self::Target, u64>,
+-        Self::Backend: IoCapable<u64>,
++        Self::Backend: FallibleIoCapable<u64>,
+     {
+         self.try_read(offset)
+     }
+@@ -799,7 +824,7 @@ fn try_read64(self, offset: usize) -> Result<u64>
+     fn try_write8(self, value: u8, offset: usize) -> Result
+     where
+         usize: IoLoc<Self::Target, u8>,
+-        Self::Backend: IoCapable<u8>,
++        Self::Backend: FallibleIoCapable<u8>,
+     {
+         self.try_write(offset, value)
+     }
+@@ -809,7 +834,7 @@ fn try_write8(self, value: u8, offset: usize) -> Result
+     fn try_write16(self, value: u16, offset: usize) -> Result
+     where
+         usize: IoLoc<Self::Target, u16>,
+-        Self::Backend: IoCapable<u16>,
++        Self::Backend: FallibleIoCapable<u16>,
+     {
+         self.try_write(offset, value)
+     }
+@@ -819,7 +844,7 @@ fn try_write16(self, value: u16, offset: usize) -> Result
+     fn try_write32(self, value: u32, offset: usize) -> Result
+     where
+         usize: IoLoc<Self::Target, u32>,
+-        Self::Backend: IoCapable<u32>,
++        Self::Backend: FallibleIoCapable<u32>,
+     {
+         self.try_write(offset, value)
+     }
+@@ -829,7 +854,7 @@ fn try_write32(self, value: u32, offset: usize) -> Result
+     fn try_write64(self, value: u64, offset: usize) -> Result
+     where
+         usize: IoLoc<Self::Target, u64>,
+-        Self::Backend: IoCapable<u64>,
++        Self::Backend: FallibleIoCapable<u64>,
+     {
+         self.try_write(offset, value)
+     }
+@@ -958,9 +983,12 @@ fn try_read<T, L>(self, location: L) -> Result<T>
+     where
+         T: AsReprMut,
+         L: IoLoc<Self::Target, T>,
+-        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
++        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+     {
+-        Ok(io_read!(self, try: location))
++        let view = io_project!(self, try: location);
++        Ok(T::from_repr(Self::Backend::io_try_read(io_view_as_repr(
++            view,
++        ))?))
+     }
+ 
+     /// Generic fallible write with runtime bounds check.
+@@ -991,10 +1019,10 @@ fn try_write<T, L>(self, location: L, value: T) -> Result
+     where
+         T: AsRepr,
+         L: IoLoc<Self::Target, T>,
+-        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
++        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+     {
+-        io_write!(self, try: location, value);
+-        Ok(())
++        let view = io_project!(self, try: location);
++        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(value))
+     }
+ 
+     /// Generic fallible write of a fully-located register value.
+@@ -1037,7 +1065,7 @@ fn try_write_reg<T, L, V>(self, value: V) -> Result
+         T: AsRepr,
+         L: IoLoc<Self::Target, T>,
+         V: LocatedRegister<Self::Target, Location = L, Value = T>,
+-        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
++        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+     {
+         let (location, value) = value.into_io_op();
+ 
+@@ -1071,12 +1099,12 @@ fn try_update<T, L, F>(self, location: L, f: F) -> Result
+     where
+         T: AsReprMut,
+         L: IoLoc<Self::Target, T>,
+-        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
++        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+         F: FnOnce(T) -> T,
+     {
+         let view = io_project!(self, try: location);
+-        view.write_val(f(view.read_val()));
+-        Ok(())
++        let value = T::from_repr(Self::Backend::io_try_read(io_view_as_repr(view))?);
++        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(f(value)))
+     }
+ 
+     /// Generic infallible read with compile-time bounds check.
 -- 
 2.50.0
 
