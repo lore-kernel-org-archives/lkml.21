@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118700;
-	b=vnfVynotSHlJxXTqX+KtuiGnFdZflebaAkbiHYboOXm/lQgLPlkWA9coSAB5Ahwemnll
-	 Plo+4EwEBF3e9gKcIUEE10yg/NSac97kVQi/o/TWJtderoxfIKgN8DyH4rnfvSjPLF4Yl
-	 QEIpra1hlwfvkdzbQld7j3o3w8srlfwlyGaGdTXF+6yYKAxKzVh9y3ozq5g94NCmxDdfp
-	 YC3k6daFGFJ9FhFc681YKWbdbAdiMl+x8yLF7ps7+gvtYfqbf6bqCGJ3E9uiJ0bp18ebw
-	 BNx8gOHZNNsY8q21/IHWew6xW68poxKuNAxAcROmmwAfjzUlbH+bYYmIx7as15frXmA==
+	t=1796118703;
+	b=Wqe5DFgDjicVthvDywUtsDut+LlFhB/dx5JCPxwrud4OJsyz5U0ZfEf8jtkrAQsBcTBe
+	 tBl3lqcSloNKxkMa2ori3ij43mbBso1WRbyDWQWLk80KWvBLvY/+JwmfiklzWUkWh+Ax5
+	 5mQm38H6VUAe4IqodSdIEXFoCx+TD4sDBOVxrH2H+hlTiaYY9QjkmjZ9vcN6FO6OGRMDs
+	 pkJH9cuJ7wgEMg50PcTakoUeogZOsmbleR2vC5/Fuc/3sVoVup1BKC74cY2gJzZcALIRA
+	 IjUmhNSaiPZ+pUhRnbbArBRPhBpsSlrv+PAKnXg63jfOXYW4Ad784Ydi3ANQRyVottQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118703;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=b28dtAf8dYOPIvoBEniJ6LtBpPMfWB7qw9S6nrBhHXE=;
-	b=VOlq7/SWuJRTnw8I9e6OH34zWqVmle1c58IS0uttio4nJRwHHgLJc/wtrVNYbwElgZuz
-	 qUKPeWYyAd6I15VnSDsGp+CvkENwy+0OR2LfhOMvST6ynt4XDsYldXHRFOetnMEehQf4z
-	 xxPEK9YO6mpYPj08xRns8NHimx8120gJeZgxFp4lbSJXQfMbke6Rdp36ibKadkMR35NLB
-	 s7fIjU4ouYTXL5Emnj/TMAHuK5FvgWxSNCvCcsn2R/y9r0GUKeotmKYJiqcLgjLYm3aLQ
-	 1VG6T744nsDskQYA8Kl8LwzMsHEHIVLvTHA/Dk7YfaV9fdP2m6fvt5+4K18ASYqOXsA==
+	bh=dqD6dEh5/YUgvA5AWbJT2iNmiJIJ0POJB0CBkvnQMT0=;
+	b=AMoeMGC33YmgqwyB5+/+R+imxXvj60Rj+3R2cVlt7pBloFNvQHJEZ4raJtpqdk4xu/xR
+	 qQnfhsxvryva4WA43MXEiXNIFngVC+baoR2hmBJhM24RM2OXeIxyzEA0HzM6jjsln+yG6
+	 pBaLDYXCIUWWFxMrtdjtyUchJCN2HGd4ZWZUJIOM91oB07jc5gFp4ksyQ4DRODRaMnd14
+	 4IRXfU6mjWZiQSLcR2+KsXIFujGrNPy2mLlYkzkMsA4f5upGwIBH4YZ3PQqnxUfrhZI4q
+	 ilpmhXpDIcsFgna+C7iIspboU0Wz+k/hq0sB2DBtRCYdJqyPlt773y3/hwG3B0SVSRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCFJsLvO;
-	arc=none smtp.remote-ip=91.218.175.99
-Received: from mta0.migadu.com (out-99.mta0.migadu.com [91.218.175.99])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HqBi40kd;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00251606A329
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00251606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A98606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A98606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCFJsLvO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HqBi40kd
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XLCC1hW0Y34kUg9SHD/fYb80WTg9ryJ8WWGk1svR8lU=;
+DKIM-Signature: a=rsa-sha256; bh=qQ0jico/PtejuPmwPGKlZZzu45maoEh3vwMgN6SMLaE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118697; v=1; x=1796723497;
- b=xCFJsLvOhg3AHKrx37Q46jbfPxUZKI4gPJNOctnA/5ATMLQlYFoIufZiODvdUW6O4xF81RFb
- PqPOFu7JzpfhNicAZPlFr91pwbS9WtGHCt2U8ZhNJ5W9zZU0DSIgeqbye6s4u9xjwBiRnMW8OKl
- P1jppZMC4oenLD05XqU+HbhY=
+ t=1796118700; v=1; x=1796723500;
+ b=HqBi40kdc8Qfvq/yGA9YNSDbx0xhLgMosGo8nwFNahxQaLM21RBZqTpFDn/16WLk36tC6l5F
+ DkRbemGfH9sm9e2NzAJFGuktG1CIicYmW+Y7zsDDKJPOvgQ440dLgvNCRagLtung8QhG8/8ZZR8
+ S9DIFYrhnX92V0Mz3Ed27AO8=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e24507945acc2dc0;
-	Tue, 01 Dec 2026 09:51:36 +0000
-X-Mizu-Trace-ID: e24507945acc2dc0
+Received: by smtp.migadu.com with ESMTPS id 3f4a30efdfc1730d;
+	Tue, 01 Dec 2026 09:51:40 +0000
+X-Mizu-Trace-ID: 3f4a30efdfc1730d
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -55,9 +55,9 @@ Cc: hengqi.chen@gmail.com,
 	bpf@vger.kernel.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/6] LoongArch: BPF: Add support for signed arena loads
-Date: Tue,  1 Dec 2026 01:51:04 -0800
-Message-ID: <20261201095106.468000-5-dongtai.guo@linux.dev>
+Subject: [PATCH v4 5/6] LoongArch: BPF: Consolidate zero-extension in emit_atomic_rmw()
+Date: Tue,  1 Dec 2026 01:51:05 -0800
+Message-ID: <20261201095106.468000-6-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
 References: <20261201095106.468000-1-dongtai.guo@linux.dev>
@@ -74,69 +74,93 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-Currently, the verifier rejects sign-extending loads from arena on
-LoongArch with "sign extending loads from arena are not supported yet",
-because the JIT does not implement bpf_jit_supports_insn() and the weak
-default returns false.
+Currently, emit_atomic_rmw() emits 'bstrpickd' right after the 32-bit
+fetch and xchg instructions in five places, to zero-extend the old value
+loaded into src.
 
-In order to support them, implement bpf_jit_supports_insn() and handle
-BPF_PROBE_MEM32SX like BPF_PROBE_MEM32: add the arena base held in
-REG_ARENA to the address, use sign-extending load instructions, and add
-an exception table entry for the load.
+In order to support atomics on arena, a later patch adds an exception
+table entry for the memory access instruction. add_exception_handler()
+takes the last emitted instruction as the one that can fault, so the
+zero-extension must come after the entry is added.
 
-This is similar to commit b4757714cc63 ("bpf, riscv: Add support for
-signed arena loads").
+So set a zext flag in these five places instead, and emit 'bstrpickd'
+once after the switch statement. The emitted instructions are the same.
+
+This is preparation for later patch, no functional changes.
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- arch/loongarch/net/bpf_jit.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ arch/loongarch/net/bpf_jit.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 04b40558a859..423c9807a84a 100644
+index 423c9807a84a..b78d38559598 100644
 --- a/arch/loongarch/net/bpf_jit.c
 +++ b/arch/loongarch/net/bpf_jit.c
-@@ -741,7 +741,8 @@ static int add_exception_handler(const struct bpf_insn *insn,
+@@ -461,6 +461,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 	const s16 off = insn->off;
+ 	const s32 imm = insn->imm;
+ 	const bool isdw = BPF_SIZE(insn->code) == BPF_DW;
++	bool zext = false;
  
- 	if (BPF_MODE(insn->code) != BPF_PROBE_MEM &&
- 	    BPF_MODE(insn->code) != BPF_PROBE_MEMSX &&
--	    BPF_MODE(insn->code) != BPF_PROBE_MEM32)
-+	    BPF_MODE(insn->code) != BPF_PROBE_MEM32 &&
-+	    BPF_MODE(insn->code) != BPF_PROBE_MEM32SX)
- 		return 0;
- 
- 	if (WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
-@@ -1421,10 +1422,16 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_H:
- 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_W:
- 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_DW:
-+	/* LDX | PROBE_MEM32SX: dst = *(signed size *)(src + REG_ARENA + off) */
-+	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_B:
-+	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_H:
-+	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_W:
- 		sign_extend = BPF_MODE(code) == BPF_MEMSX ||
--			      BPF_MODE(code) == BPF_PROBE_MEMSX;
-+			      BPF_MODE(code) == BPF_PROBE_MEMSX ||
-+			      BPF_MODE(code) == BPF_PROBE_MEM32SX;
- 
--		if (BPF_MODE(code) == BPF_PROBE_MEM32) {
-+		if (BPF_MODE(code) == BPF_PROBE_MEM32 ||
-+		    BPF_MODE(code) == BPF_PROBE_MEM32SX) {
- 			emit_insn(ctx, addd, t2, src, REG_ARENA);
- 			src = t2;
+ 	move_imm(ctx, t1, off);
+ 	emit_insn(ctx, addd, t1, dst, t1);
+@@ -534,15 +535,14 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 			emit_insn(ctx, amadddbd, src, t1, t3);
+ 			break;
  		}
-@@ -2708,6 +2715,11 @@ bool bpf_jit_supports_arena(void)
- #endif
+-		if (!isdw)
+-			emit_insn(ctx, bstrpickd, src, src, 31, 0);
++		zext = !isdw;
+ 		break;
+ 	case BPF_AND | BPF_FETCH:
+ 		if (isdw) {
+ 			emit_insn(ctx, amanddbd, src, t1, t3);
+ 		} else {
+ 			emit_insn(ctx, amanddbw, src, t1, t3);
+-			emit_insn(ctx, bstrpickd, src, src, 31, 0);
++			zext = true;
+ 		}
+ 		break;
+ 	case BPF_OR | BPF_FETCH:
+@@ -550,7 +550,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 			emit_insn(ctx, amordbd, src, t1, t3);
+ 		} else {
+ 			emit_insn(ctx, amordbw, src, t1, t3);
+-			emit_insn(ctx, bstrpickd, src, src, 31, 0);
++			zext = true;
+ 		}
+ 		break;
+ 	case BPF_XOR | BPF_FETCH:
+@@ -558,7 +558,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 			emit_insn(ctx, amxordbd, src, t1, t3);
+ 		} else {
+ 			emit_insn(ctx, amxordbw, src, t1, t3);
+-			emit_insn(ctx, bstrpickd, src, src, 31, 0);
++			zext = true;
+ 		}
+ 		break;
+ 	/* src = atomic_xchg(dst + off, src); */
+@@ -585,8 +585,7 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 			emit_insn(ctx, amswapdbd, src, t1, t3);
+ 			break;
+ 		}
+-		if (!isdw)
+-			emit_insn(ctx, bstrpickd, src, src, 31, 0);
++		zext = !isdw;
+ 		break;
+ 	/* r0 = atomic_cmpxchg(dst + off, r0, src); */
+ 	case BPF_CMPXCHG:
+@@ -614,6 +613,9 @@ static int emit_atomic_rmw(const struct bpf_insn *insn, struct jit_ctx *ctx)
+ 		return -EINVAL;
+ 	}
+ 
++	if (zext)
++		emit_insn(ctx, bstrpickd, src, src, 31, 0);
++
+ 	return 0;
  }
  
-+bool bpf_jit_supports_insn(struct bpf_insn *insn, bool in_arena)
-+{
-+	return true;
-+}
-+
- bool bpf_jit_supports_fsession(void)
- {
- 	return true;
 -- 
 2.53.0
 
