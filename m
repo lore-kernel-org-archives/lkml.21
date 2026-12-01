@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110619;
-	b=DJCyFGfzx7H5XzTlMrgCEKhuy2DURgTDZ3SGndWRC+RxdwG79I62RNxhYxcj1gjs4Yic
-	 4C2SQz9jTAaD+YZALuHw2OtxX5mhGJdl9t5v2oYdLz9xYL4b2LEYeCnSJJsGGmQ8knK6y
-	 cVK5VQlFpQCL6LeUGExNqzG0DeXeNUi8w9AziXWweNwvzlhW+nSkMuLQKb4atJiKhVjTB
-	 5cMhQyi5DMGpLEEcjgvLzxQF/loaXlmmT74Qbwrl/STzZk2k5acr5KtfyRyJfovFnzCOB
-	 SbYtusdInYxfYM7IpsWnM70aLqQiejGZCRuhrvgSXpKufoge4eKAM1j8c8U8clCwYnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110619;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=jmnSKmt8DrEgMJ7drTOPqfM9lFHPlB+bL/lEA7A+8Qk=;
-	b=h9OuWnqrjBE6nZBdVJTafeXyoY8vsIDkt+UOakiA7oBizzgQQsDtjQhQt34wQrX9MRy2
-	 WpjTL1c8WUWelXpY86p6e/b/tz0AlH6mZEcyRujQs4eZcaQf4wy71a+vWfSHxNr5AfbqE
-	 A1QmVZ63HSMs3WBfyBKrLn8j5VTmAPW+2EnpLnJ9hjGdRWWoHbXBvM1AlUEByaP4Jly7Z
-	 RusA9I8/BOtsvIpC7vqDu6rYUrxTF9RQ5DUkKReO68BzOyZqQe6inYJB/UcJ4qadCHQ34
-	 BaECpFyKJCW2YIM7ifzVNT9cIfNSsko3DPEHDOUy742teqcby04Bk1fAAtjg9POSJMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="wehQ+Ho/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110635;
+	b=MkBpB0K6Wj43utyty9SvrRZsV17DKENJ8nevyQVs96uXFwVN3nvUiyKIEA6Jcnu1WiqU
+	 m9wIGhTQ+iWFCZsxO85xfa9zc+bouBG9sFDkB3nfwbCMyzzWTQYns3Aj9Yn+LWBgyQZlR
+	 GS+4lTo78S1tN8si1gNwrFHZ885mE64ZCVWM06xmVPTfHkrMGzTy9m8GqmrS0gW46IPww
+	 D+WOFqqEkxJVmL9T6gYhAVagKlnGbbTPRAn8i5HmuVUNVVLgAG8IjpIx1x0RpJ9JUeF1i
+	 mmbTkymtRvH0reWpzB/wuo99z+BPNS3eEXiVk2bmERRx4EpqDwAzUpNZ3xH/JErV41Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110635;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=WKa7Or6+ElgGaYPDysTmQCqsdhUD7TpIi9cjxGMkGuM=;
+	b=esTFXRmuU1xb+xHZ3Ikmv1138aiTBxkbzxMFJ/+KnADy16KLc2cvqJWUv9jncGJ3FMX2
+	 w+Dp6MBFz1CFQwNg6ykPe8aIvVEHT0FusVi0PQI2JdD19xZnj/7mUDBW4PxvRkJFJXfFh
+	 F5l2r3NFCe7HbIETLnW/ZpNS4LCcMl8cbISMgKVuphmKESuiq+VH0i1kXNQjJ5DTjJ3jT
+	 UwcSlvNvIktzhYa0LvglJbokhAEOSPxMi4NOBF6h/v8d60i/PkjCjDSaxN4sJv3HN28d5
+	 a+aT2iAzA5pD4fpIQjV5FGx33NXnwvjXYJoylwkZff7YSkMT0oB+zc/nLmtxuYVfTsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d5fBMl5A;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C93C4606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:36:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C93C4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1D9606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wehQ+Ho/
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so14523695a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:36:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796110617; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QOsWymqSjKX3G6AxjS6ggKBDU3WC2I56sq8XajIn8RmfRAWiueIFI2CHZ5cSF4VSFP
-         LJL0QPIfGk8+SSB5hd9nA+tPAI7ZQc/fEKh2gQ9n51jRjLFTrDVMpzIeHdFs18EzqQOf
-         ZGZD2BoG812v1sirAp16auUl0Ave4t6Cdl+XrXG5iDDpaQdhZ3jvFJKVJXHP054yqiR6
-         WB2OguWEqZfTRS/HN6UAuKAb3hSitv14Zh5jDBg4Dhqcx3n5tgA3CgQYXXrMXfQ82eWA
-         /aEdshM4JC+VT4Qoejy3AJJE0NBXkx99F47e3KILLXrO91vNCoI1cma7JCDccnDojIkD
-         A+JQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=jmnSKmt8DrEgMJ7drTOPqfM9lFHPlB+bL/lEA7A+8Qk=;
-        fh=kEqphNmnxXd78DwztuSgVDyHL7JYEfa7UHzI5fcgv5U=;
-        b=VCVwC04igU2WwBgW9VVgjdOQ7V5ovdh+Sd4ic/Qtw8rqA3YthugRI1MUYEXxy5JHor
-         85pziOvYGIpf6O2s66hzuvrKZxXOmPeG2vtsvhDx55H+DUYmh6GW4EVuM3DRD3FtzB+V
-         JmEd/30gsqvLXIoO9rNL6VmEy68M9jZytWE8xuqfKRieXDqONT5ja8yGaJ4wy2u2g6YQ
-         uorKIv+Aqb5o3YhW/Pz58ucnX55NRxxnhS1YT2e9xaoUQUCBKLBzFqbQG+ahfZt5h+cx
-         il3BVsIE+VjVABIqZ0dPTb8hXg+A9YPVhRP/Q19+YtFqwf2KSszUOwJ1H5m3uFFH4eQn
-         f+Xg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796110617; x=1796715417; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jmnSKmt8DrEgMJ7drTOPqfM9lFHPlB+bL/lEA7A+8Qk=;
-        b=wehQ+Ho/oHzqTXSXsm/2sKp/zeR5rfFPciKZvxFVlt2rUhcD2yr1ikfxWS1d9G87zH
-         v89cAHQW4uG8rBhVDFq7fQihqa7oAWz5u5GK1gjotHGVGDh2nhMxQLbfjHs3faPVrNUA
-         2q+tCpZfdC0TBBtR9I5wncfAJF9MsCW5mBztVC11tkInBgyHJm2bWt+KecfhlVODMFgW
-         6MGEn1jAHMH8eE3x673ol10jN5ueylhxrCDMmcMZdzGphQsU+N3+qfhJNXqxxx/zabgG
-         sMhQhZ7CTVp7UVo4wkQbVtMaM1/L0+Hpy5MT073gaZI7pKC3Vt5ovlwkmA3SLoqsY5Wc
-         Y3VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110617; x=1796715417;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jmnSKmt8DrEgMJ7drTOPqfM9lFHPlB+bL/lEA7A+8Qk=;
-        b=Wsk7sDh7OgbvOMikiEuK/0HC8hqqSdqFzUnVcNLE9I/03ZS13K0TmXUnSZez4dKvHz
-         ufDlWFGShkmtH7lKh1poimvt4eLJiJDVKk/vRwxbzSFPbVsVaQ/LrGx2lNxP+LZz827M
-         wiz2xYcFMNOTcjB67eH7cnnklIIJJijADpZPwMWhOp0f9iV776NKGPcvugEPBPHqNUJl
-         nA9pALluB7hUmTF+EfuEDW6VEC7l8RCMKb6SrrwrqiZDlLyrSEkNX7FJNOUJoxjoPfWv
-         wOLcUVzJzeN4onxsn5RN57HSPQiCsGbr2zsv1hAx56NkfRJR8rwSzspJy0MOAAAjXP20
-         BbaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQ03kcRViDGbupmrogbzzDYGbGNI1LPYXPwX9llUAafoskjI67NoK+g2DOgGduhMb2YpJNrU+4kajIkzI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Sbmx1tuS/RBkIbfuDRgPfLl+oOIwM+Ct/PDUJ/XKczea8nRaz
-	MAdJhE6KiV0RDuyDBFvkv5D4SppAEzrckq5e5dGL4228cudYfB1sQFuIBIuYDhQfPXYxN+iGLgQ
-	TsoISrrLdEnZZjm06RC9f0BsmMRA98EBDwGHWHZB2VA==
-X-Gm-Gg: AZFdTZcjXh2OBfQX6vM3+dmcZJpLnGNLisIyL3CsBQWRa8J6uE1EJrmhSekj/XJVw5l
-	HiS9dmF9MIT64FKA1cnmUl8thVp2oHDA0+mzEyQnKDnNPFYzCxNH6J3mpV3FxXOPLndV167dzWP
-	5Aueni52eTd7+A1w/leCv1EEB1++nd97z8NqGy+nxiH47pqMr2WXIbtWLAzLk6E4984CghBaEZg
-	PaXmrGt8cPXB5dFP3mY9CKTXiMd/Pb62wIw+fNtCK7Ysb9OA6XGXPV2MWJ4CeTdd+RbIdui/ZE3
-	vonDdflMOhQjlLDqTP36fGgjMfHguqXlbIp/KeI/POn7GeuQ76ncbFq3OIFmbkBRQSms2nPepMP
-	rrWhoAlhj29EHKgD4reoCSQcUEGxnTFPNGr7kDOyEbmKwukvDsHRBMyBDnd/Aek6Nr84w
-X-Received: by 2002:a05:6402:2807:b0:6bb:791:1784 with SMTP id
- 4fb4d7f45d1cf-6bb07912394mr17141691a12.4.1796110616905; Mon, 30 Nov 2026
- 23:36:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d5fBMl5A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796110634;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=WKa7Or6+ElgGaYPDysTmQCqsdhUD7TpIi9cjxGMkGuM=;
+	b=d5fBMl5Aa1DTFY+ss9t9DpbNcpVT2yCSEI35eEQyvrwXM4EHI29DktPQxKMDXBseTZiLiH
+	K1BoVsBzttpr+lOgZogM9Gr7Rb7wJvWUQ3eHUmNxAnQ3Vy1ma1/2DYdKXQUVjnS9SOkNGy
+	K+Zk5OFr4EnTQFZBMdVP8IdMVkPvPqE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-159-NJPznuGjOfe-ql6_Rcv0TA-1; Tue,
+ 1 Dec 2026 07:37:07 +0000
+X-MC-Unique: NJPznuGjOfe-ql6_Rcv0TA-1
+X-Mimecast-MFC-AGG-ID: NJPznuGjOfe-ql6_Rcv0TA_1796110626
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 70110195FE21;
+	Tue,  1 Dec 2026 07:37:06 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 97794300022B;
+	Tue,  1 Dec 2026 07:37:03 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Gabriele Monaco <gmonaco@redhat.com>,
+	Nam Cao <namcao@linutronix.de>,
+	linux-trace-kernel@vger.kernel.org
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Wen Yang <wen.yang@linux.dev>
+Subject: [PATCH] rv: Represent uninitialised and dying DA monitors
+Date: Tue,  1 Dec 2026 08:34:53 +0100
+Message-ID: <20261201073453.56226-2-gmonaco@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,170 +78,256 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129201053.80590-1-christian.loehle@arm.com>
- <80895dfb-a8d0-4ac5-af0d-8641ff8d3a93@oss.qualcomm.com> <a34edd1e-d6e2-4f10-85ad-a566c0b21e3d@amd.com>
- <CAKfTPtBE3uiLoAzES4gzZgDJCo=FBZo9redznNhdzJ7M9U7YUQ@mail.gmail.com>
-In-Reply-To: <CAKfTPtBE3uiLoAzES4gzZgDJCo=FBZo9redznNhdzJ7M9U7YUQ@mail.gmail.com>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 1 Dec 2026 08:36:44 +0100
-X-Gm-Features: Aa3M54orSVmSfDz8N3Jb4922qi6omwaTEK18sd4IVclJsrCoIWnvhFQ72_2Inhc
-Message-ID: <CAKfTPtC+QULO3yD3vvzvk57cyD-DVw=A+F3WdUt-FJaFgmrC9Q@mail.gmail.com>
-Subject: Re: [PATCH] cpufreq: schedutil: Allow use on UP kernels
-To: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Christian Loehle <christian.loehle@arm.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, mehmet.fide@gmail.com, linux-kernel@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	"open list:CPU FREQUENCY SCALING FRAMEWORK" <linux-pm@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Tue, 1 Dec 2026 at 08:16, Vincent Guittot <vincent.guittot@linaro.org> wrote:
->
-> On Tue, 1 Dec 2026 at 04:49, K Prateek Nayak <kprateek.nayak@amd.com> wrote:
-> >
-> > Hello Zhongqiu,
-> >
-> > On 11/30/2026 7:14 PM, Zhongqiu Han wrote:
-> > > Hi Christian,
-> > >
-> > > Thanks for the patch.
-> > >
-> > > On 11/30/2026 4:10 AM, Christian Loehle wrote:
-> > >> Schedutil was restricted to SMP when the scheduler did not provide
-> > >> utilization data on UP. Commit cac5cefbade9 ("sched/smp: Make SMP
-> > >> unconditional") enabled PELT accounting on UP, but schedutil's Kconfig
-> > >> restrictions remained.
-> > >
-> > > [Adding Rafael, Viresh and linux-pm]
-> > >
-> > > The Kconfig change looks fine, but one thing may be worth discussing:
-> > > on a single CPU rq->sd is NULL, so the blocked load update never runs
-> > > and rq->avg_rt/avg_dl don't decay until another RT/DL task runs.
-> > > Couldn't that leave the frequency stuck high? Should NULL-domain CPUs
-> > > decay these from the tick, like scx_tick() does?
-> >
-> > Yes, it does make sense to update the averages if we get a tick on a
-> > NULL domain CPU - isolated ones should not get a tick and the remote
-> > handlers should do the right thing for the regular nohz ones.
-> >
-> > Something like below perhaps:
->
-> Instead of spreading this here and there, we should better reuse what
-> is already available, i.e.: update blocked load during the periodic
-> tick and when entering idle.
-> we have sched_balance_trigger and sched_balance_newidle which return
-> early in UP case, we need to make sure that they will update blocked
-> load in case of UP
->
-> >
-> >   (Only build tested)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 2d9d3d686261..16fffd6381e5 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -10386,6 +10386,15 @@ static void put_prev_task_fair(struct rq *rq, struct task_struct *prev, struct t
-> >         struct cfs_rq *cfs_rq = &rq->cfs;
-> >         struct sched_entity *nse = NULL;
-> >
-> > +       /*
-> > +        * Task from a different class will run next - if it is a higher
-> > +        * priority class, we'll need to decau its averages next or if
-> > +        * it is a lower priority class, blocked averages for fair needs
-> > +        * decaying. Notify there may be some blocked load to decay.
-> > +        */
-> > +       if (next && next->sched_class != &fair_sched_class)
-> > +               rq->has_blocked_load = 1;
+DA monitors overload the monitoring field to represent states that don't
+belong to it. For example, it is used to understand whether a timer (HA)
+was set up and hence needs cancelling.
+Racing events may cause a monitor to reset it's monitoring flag while
+concurrently a timer is started, so the monitoring flag loses meaning.
 
-I was specifically mentioning this part
-We update blocked load only when there is no toher task and not when
-other class preempt us at the beg of sched_balance_newidle(). We
-should call it when UP too
+Add 2 new flags in the struct da_monitor without increasing it's size:
+* started: the monitor was started at least once
+* dead: the destruction of the monitor was started
 
-> > +
-> >  #ifdef CONFIG_FAIR_GROUP_SCHED
-> >         if (next && next->sched_class == &fair_sched_class)
-> >                 nse = &next->se;
-> > @@ -11548,18 +11557,18 @@ static inline void update_blocked_load_tick(struct rq *rq)
-> >         WRITE_ONCE(rq->last_blocked_load_update_tick, jiffies);
-> >  }
-> >
-> > -static inline void update_has_blocked_load_status(struct rq *rq, bool has_blocked_load)
-> > -{
-> > -       if (!has_blocked_load)
-> > -               rq->has_blocked_load = 0;
-> > -}
-> >  #else /* !CONFIG_NO_HZ_COMMON: */
-> >  static inline bool cfs_rq_has_blocked_load(struct cfs_rq *cfs_rq) { return false; }
-> >  static inline bool others_have_blocked(struct rq *rq) { return false; }
-> >  static inline void update_blocked_load_tick(struct rq *rq) {}
-> > -static inline void update_has_blocked_load_status(struct rq *rq, bool has_blocked_load) {}
-> >  #endif /* !CONFIG_NO_HZ_COMMON */
-> >
-> > +static inline void update_has_blocked_load_status(struct rq *rq, bool has_blocked_load)
-> > +{
-> > +       if (!has_blocked_load)
-> > +               rq->has_blocked_load = 0;
-> > +}
-> > +
-> >  static bool __update_blocked_others(struct rq *rq, bool *done)
-> >  {
-> >         bool updated;
-> > @@ -15073,8 +15082,11 @@ void sched_balance_trigger(struct rq *rq)
-> >          * Don't need to rebalance while attached to NULL domain or
-> >          * runqueue CPU is not active
-> >          */
-> > -       if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq))))
-> > +       if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq)))) {
-> > +               if (rq->has_blocked_load)
-> > +                       sched_balance_update_blocked_averages(cpu_of(rq));
+These flags keep their status on reset and allow to understand when a
+monitor needs a timer to be set-up, can cancel an already initialised
+timer, or should stop starting/handling events to avoid races.
 
-Why not simply trigger the softirq ? We already have the periodic
-update filtering in place
+These flags don't avoid use after free issues by themselves, but coupled
+with an RCU grace period before freeing monitors (where applicable), can
+guarantee no resources are used after free.
 
-> >                 return;
-> > +       }
-> >
-> >         if (time_after_eq(jiffies, rq->next_balance))
-> >                 raise_softirq(SCHED_SOFTIRQ);
-> > diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-> > index 32f76551a0c5..dc2ead0b06cc 100644
-> > --- a/kernel/sched/sched.h
-> > +++ b/kernel/sched/sched.h
-> > @@ -1235,7 +1235,6 @@ struct rq {
-> >  #ifdef CONFIG_NO_HZ_COMMON
-> >         unsigned int            nohz_tick_stopped;
-> >         atomic_t                nohz_flags;
-> > -       unsigned int            has_blocked_load;
-> >         unsigned long           last_blocked_load_update_tick;
-> >         call_single_data_t      nohz_csd;
-> >  #endif /* CONFIG_NO_HZ_COMMON */
-> > @@ -1337,6 +1336,7 @@ struct rq {
-> >
-> >         struct list_head cfs_tasks;
-> >
-> > +       unsigned int            has_blocked_load;
-> >         struct sched_avg        avg_rt;
-> >         struct sched_avg        avg_dl;
-> >  #ifdef CONFIG_HAVE_SCHED_AVG_IRQ
-> > ---
-> >
-> > I think the setting rq->has_blocked_load in put_prev_task_fair() is safe
-> > for SMP too since this is only checked from nohz handler for the
-> > nohz_idle_cpus - nohz CPU would have populate this anyway when going
-> > idle from nohz_balance_enter_idle().
-> >
-> > If the load was decayed fully and a short running task (short enough to
-> > not accumulate any PELT segments) runs, the rq->has_blocked_load
-> > indicator would be set spuriously and get corrected soon at next nohz
-> > balance trigger. On null domain CPUs, only the tick care about it.
-> >
-> > Thoughts?
-> >
-> > --
-> > Thanks and Regards,
-> > Prateek
-> >
+Fixes: 700782ec8f65 ("rv: Add automatic cleanup handlers for per-task HA monitors")
+Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
+Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+---
+
+This patch relates to the discussion raised in [1]
+
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Wen Yang <wen.yang@linux.dev>
+Cc: Nam Cao <namcao@linutronix.de>
+
+[1] - https://lore.kernel.org/lkml/a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com
+
+ include/linux/rv.h      |  2 ++
+ include/rv/da_monitor.h | 62 ++++++++++++++++++++++++++++++++---------
+ include/rv/ha_monitor.h |  8 ++++--
+ 3 files changed, 56 insertions(+), 16 deletions(-)
+
+diff --git a/include/linux/rv.h b/include/linux/rv.h
+index 541ba404926a..23aca5d57eed 100644
+--- a/include/linux/rv.h
++++ b/include/linux/rv.h
+@@ -26,6 +26,8 @@
+  */
+ struct da_monitor {
+ 	bool		monitoring;
++	bool		started;
++	bool		dead;
+ 	unsigned int	curr_state;
+ };
+ 
+diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
+index 4d479d2bb12d..6f0822fe31b6 100644
+--- a/include/rv/da_monitor.h
++++ b/include/rv/da_monitor.h
+@@ -105,6 +105,32 @@ static inline void da_monitor_reset_state(struct da_monitor *da_mon)
+ 	smp_store_release(&da_mon->curr_state, model_get_initial_state());
+ }
+ 
++/*
++ * da_monitor_reset_init - reset a monitor and clear the startup flags
++ */
++static inline void da_monitor_reset_init(struct da_monitor *da_mon)
++{
++	WRITE_ONCE(da_mon->started, false);
++	WRITE_ONCE(da_mon->dead, false);
++	da_monitor_reset_state(da_mon);
++}
++
++/*
++ * da_monitor_started - returns true once da_monitor_start() ran
++ */
++static inline bool da_monitor_started(struct da_monitor *da_mon)
++{
++	return READ_ONCE(da_mon->started);
++}
++
++/*
++ * da_monitor_dead - returns true once the monitor storage is being destroyed
++ */
++static inline bool da_monitor_dead(struct da_monitor *da_mon)
++{
++	return READ_ONCE(da_mon->dead);
++}
++
+ /*
+  * da_monitor_reset - reset a monitor and setting it to init state
+  */
+@@ -124,6 +150,7 @@ static inline void da_monitor_start(struct da_monitor *da_mon)
+ {
+ 	da_mon->curr_state = model_get_initial_state();
+ 	da_monitor_init_hook(da_mon);
++	WRITE_ONCE(da_mon->started, true);
+ 	/* Pairs with smp_load_acquire in da_monitoring(). */
+ 	smp_store_release(&da_mon->monitoring, 1);
+ }
+@@ -165,6 +192,10 @@ static inline bool da_monitor_handling_event(struct da_monitor *da_mon)
+ 	if (unlikely(!da_monitoring(da_mon)))
+ 		return 0;
+ 
++	/* storage is going away: a stale reader may still resolve it */
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
++
+ 	return 1;
+ }
+ 
+@@ -204,11 +235,11 @@ static void da_monitor_reset_all(void)
+ }
+ 
+ /*
+- * da_monitor_reset_state_all - reset the single monitor
++ * da_monitor_reset_init_all - reset the single monitor
+  */
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -216,7 +247,7 @@ static inline void da_monitor_reset_state_all(void)
+  */
+ static inline int da_monitor_init(void)
+ {
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -274,11 +305,11 @@ static void da_monitor_reset_all(void)
+ }
+ 
+ /*
+- * da_monitor_reset_state_all - reset all CPUs' monitor
++ * da_monitor_reset_init_all - reset all CPUs' monitor
+  */
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -286,7 +317,7 @@ static inline void da_monitor_reset_state_all(void)
+  */
+ static inline int da_monitor_init(void)
+ {
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -363,9 +394,9 @@ static void da_monitor_reset_all(void)
+ 	__da_monitor_reset_all(da_monitor_reset);
+ }
+ 
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ /*
+@@ -384,7 +415,7 @@ static int da_monitor_init(void)
+ 
+ 	task_mon_slot = slot;
+ 
+-	da_monitor_reset_state_all();
++	da_monitor_reset_init_all();
+ 	return 0;
+ }
+ 
+@@ -572,6 +603,7 @@ static inline void da_destroy_storage(da_id_type id)
+ 
+ 	if (!mon_storage)
+ 		return;
++	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
+ 	da_monitor_reset_hook(&mon_storage->rv.da_mon);
+ 	hash_del_rcu(&mon_storage->node);
+ 	kfree_rcu(mon_storage, rcu);
+@@ -592,9 +624,9 @@ static void da_monitor_reset_all(void)
+ 	__da_monitor_reset_all(da_monitor_reset);
+ }
+ 
+-static inline void da_monitor_reset_state_all(void)
++static inline void da_monitor_reset_init_all(void)
+ {
+-	__da_monitor_reset_all(da_monitor_reset_state);
++	__da_monitor_reset_all(da_monitor_reset_init);
+ }
+ 
+ static inline int da_monitor_init(void)
+@@ -747,6 +779,8 @@ static inline bool __da_handle_start_event(struct da_monitor *da_mon,
+ {
+ 	if (!da_monitor_enabled())
+ 		return 0;
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
+ 	if (unlikely(!da_monitoring(da_mon))) {
+ 		da_monitor_start(da_mon);
+ 		return 0;
+@@ -762,6 +796,8 @@ static inline bool __da_handle_start_run_event(struct da_monitor *da_mon,
+ {
+ 	if (!da_monitor_enabled())
+ 		return 0;
++	if (unlikely(da_monitor_dead(da_mon)))
++		return 0;
+ 	if (unlikely(!da_monitoring(da_mon)))
+ 		da_monitor_start(da_mon);
+ 
+diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
+index 0952a3f161c3..2ad3111142f1 100644
+--- a/include/rv/ha_monitor.h
++++ b/include/rv/ha_monitor.h
+@@ -186,7 +186,8 @@ static inline void ha_monitor_init_env(struct da_monitor *da_mon)
+ 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
+ 
+ 	ha_monitor_reset_all_stored(ha_mon);
+-	ha_setup_timer(ha_mon);
++	if (!da_monitor_started(da_mon))
++		ha_setup_timer(ha_mon);
+ }
+ 
+ /*
+@@ -201,7 +202,7 @@ static inline void ha_monitor_reset_env(struct da_monitor *da_mon)
+ {
+ 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
+ 
+-	if (likely(da_monitoring(da_mon)))
++	if (likely(da_monitor_started(da_mon)))
+ 		ha_cancel_timer(ha_mon);
+ }
+ 
+@@ -249,7 +250,8 @@ static void ha_handle_sched_process_exit(void *data, struct task_struct *p,
+ {
+ 	struct da_monitor *da_mon = da_get_monitor(p);
+ 
+-	if (likely(da_monitoring(da_mon))) {
++	WRITE_ONCE(da_mon->dead, true);
++	if (likely(da_monitor_started(da_mon))) {
+ 		da_monitor_reset(da_mon);
+ 		ha_cancel_timer_sync(to_ha_monitor(da_mon));
+ 	}
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.56.1
+
