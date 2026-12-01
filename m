@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160529;
-	b=zYI3AOKbE9G0OvPDnlmx9/95a4G2Y7943R93HybrwebyuCTLmFfTALjR1sI5SNNxepyn
-	 82iBWI5khNJt4crV1QfZCs48EVnSsVndwjR+xFjKp4M/miPi0YuyPCTIhzpA7ve4atJL7
-	 9/KNO2VF2jcszpRuhKVxl4QFYqeAaKdo9bPDIx00o/OFoJOeNQjQdGrVo6tJ3A3AJBkuY
-	 ZDY71ulFSCtp7hPbPVIFL/+OHgCQ15MtYMQOVHP+QIobIJnarTlPaGoKogpOSW+RfQHN8
-	 LX5No/yHOh76+fJJfHtoK7mPVI8apLv++KFo2CRkqIAX3KkKFiNQML89fSTbO4OzQEQ==
+	t=1796160656;
+	b=yB15ptkLiQSoqsPYNB+nk/qxRJh7MALeQx/WV5El//v2cGl5Dh8pWKsVf6BgNhmeU+Um
+	 puWytMpbq+zIUuYmw9OIlHSX9TGTJvdTJtt2mVNB7ABVCUpR1DYMHo5kfauM8kM7jOkTd
+	 FAsK7EdNdfv67xqfbwH2w49RJVp0BUaHImjmUvHchNtazA1pIulYV7wdPPB8/r8p9g72E
+	 de0yPLVgIdEGR7vuqDgJDHKVoKW8GolcQKg0e2f/FYEOXVoXDsMlXLISImQPjHW0i4paH
+	 lo72hpyUEw21zdT5rJE8R+5AdtT+kKG4w/f6rT26pv7mitwQxTsM8xSZMuDCGUduiRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160529;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=/JR0tyZZKakxq2qojJkXszabcBRdz7XL4ubl9kpYu8s=;
-	b=ARzoHxMe09GK5kV+CgszoNbI8ms5yUQMSNmccTCbNv/O7ze4oUAiK6N3Qh57D/VrTxyj
-	 6lhkfhuWpfLpFEXoMPN2mTbSejS8qT25tf83aL8DKul3COuOKm7ESwANWHguBgIl5k8hs
-	 XhPNqNKYVUFVw98ojwaO/D+7shdOz3jInl9q2YUOvVDJMER/VPyysmpv6R/GUarlHilBm
-	 WTo9dc3PTiSNhZ5biXK4S9fNwwZygRPEhXzAALcQ2BLMAxkaF3s8uvbLeZTmaMPIzzR21
-	 6q5LPAFkcueCF417qB0L/e1D/iBVVwKTNU2Qy19RNkZoOhoTlk9Tz6wXJDSvMzOGkrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160656;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=fDZNe1Rm22jdfgIdl5ZRPN0yzpsCmNx2dxhoi2mKCK8=;
+	b=X+5QkpZbhJl/nIegefGf+b1J+xQSTiMDtVoSc6MRQBVo+KT1pMxjd0ozlmAoBfmEG7f3
+	 4gJ/VHv7pdwrRCPgEe/URKO558hPg8z3qG8gVjWCjDTQpg4ycnlG299BT7MYvuZyK0J1Z
+	 1w+woPQhp2mH7ZQ06fUqmsJQtbjNfYM40pNfWJ7vLT2rtA20dZR62BiGsIriI+eKJWr5l
+	 Ag7t1F5IPY5p51EH+EoXELKweHLH21TgDQJ4f8lSlHwxBb1kehp/0IMaSqGuS7XmmDb01
+	 /pZviAXKPuwaROjM0hvvq464WIGVGfYgWOiqZw9l8fKRWJcXC8LoFyToU4jWjQABsLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HM45i1Pt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e957iG0Y;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24FA606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D27606A31A;
+	Tue,  1 Dec 2026 21:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HM45i1Pt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A66281F00897;
-	Tue,  1 Dec 2026 21:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796160529;
-	bh=/JR0tyZZKakxq2qojJkXszabcBRdz7XL4ubl9kpYu8s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=HM45i1PtLiCVNBLXYqxvtDgsLXiZVzkyf03N3IJUME3vmvjRe98vnBSk/I4JuW+pg
-	 bXjySw8u9BTpQW7xLmytQfbXSeKQtpemlMjqgDz2Nw8I8+VaeGH6h6wRZ3VTjJI8Z1
-	 g4RtBHEondDHh848oEA1304q1/bzhY+C8jknPuIV5DzWOsiZUye/6Ce78uQYS2TOmE
-	 8oipFis5ReMR24aFNsUHNSx8nrgZqyl+D4jE2643N89SyMo64aqv2WidLSRppcwivm
-	 nUmrVR0k5fgVdPjcEUP9hVO07rPtZSDOmrznRQlPVm7JapToHdwEz3jpxM75LN0uC+
-	 prmaajGlO+Ezg==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.phl.internal (Postfix) with ESMTP id AB279F40066;
-	Tue,  1 Dec 2026 16:28:46 -0500 (EST)
-Received: from phl-imap-02 ([10.202.2.81])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 16:28:46 -0500
-X-ME-Sender: <xms:DjwPa72xZ24eK0ik4meCSFqCnuIy5X5fBp7fvcFJDUsD_ER6_QZg8g>
-    <xme:DjwPa05Pocew3ltxQXJICeHQIB3KJuwSF_4TForLK-e5HmWI38R0bB11Pl-Tho5gD
-    PxE_3JOa7Bn1DQDpU24tRMk9KRX1kZ7p6gfpfgCh8E-iTsM3y-U36Kg>
-X-ME-Proxy-Cause: dmFkZTE8NcsxQPry36TOwx2KLE4dFabtSwboOfYq8g/xb3XFPzaFRq4yduahgeTzM8D7na
-    hebospxGN4YrGrEF7I22h0lzWi8ulMWqqFC+Qyej0VV939bmycnUh1YJb+BRzkyfv6iLcx
-    X+p3/2NL6UNWQvNxWuhMOH8xQlGD+sS+bMBBxeXhRa2Wj+dYTHw6pmieBuVHqn634YzMiJ
-    JwBnC3rxLFt043OA+WDSut5AH0Q03bQqBcjDT9JKEf52tfuki27ZEOC/yyXLiYh/gdqew4
-    y4tPX5bGgD5leEpK6UOsrgr1W9Xqkia6ypMWtP8a5AS+EDEWA3b+hKAtYkQcANnDDLiVqV
-    N1gW1mQH26EMw2VaTkNaLXAk7qVgxiqh/SGvanXgwjgs9HtzWXfYY5V9M41yrskKlv0Zpz
-    XfjvA/fdKwx9RN8IsoTNjk9F+rgHYvCrdLf7EosrPrRUZr9dgMFvNKghxSN6xXFoB2c+i/
-    Y/tmAQU0Bn1xGcusg0YONxDi+SwX+xB3vAp0YvCK97FmAil1m/T4R24iqLonP5kDfPxqJT
-    p6Pu5C/I03E9/tWtAcPYrwtwi7YCyA1TO9MZ/Y9slNVDihzMcrORQSis6NT9UvEC5QdbSn
-    t6/3aMR+QvaWu/CG9naQFAhgjISZ/MaSQoxA2sGhwmMKcFgwFfXM5USH49Lw
-X-ME-Proxy: <xmx:DjwPazz7o2SUE2LHFHBYkRtMsBLsK933cK-0xjcyMovt783ntRbIdw>
-    <xmx:DjwPa0X2S_anVvFBlXtlq-D3bFUA0dqXEaZj374H2k8zDiLOyDxD6Q>
-    <xmx:DjwPawTw1u0AGpjsyzT1mlsUbmwn0jwt98vMGlE0qd36VmfkSdBjYg>
-    <xmx:DjwPa6nZhX4ri4kpaLyzl1GZoyZbKKXRH5wvKnNCaWovJ1Xva8WbvQ>
-    <xmx:DjwPayAIAR-QY_PMelkPMqser9RXl6YkrOkDwT465BL23IpB-uJ8w_0J>
-Feedback-ID: ieff94742:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7826E700065; Tue,  1 Dec 2026 16:28:46 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e957iG0Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796160656; x=1827696656;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=fDZNe1Rm22jdfgIdl5ZRPN0yzpsCmNx2dxhoi2mKCK8=;
+  b=e957iG0YK/dLn2r6zdibHZrFbd1yVPfgR2llfd9PCMUxtTgC80DkrDYs
+   dR0GQHnoYU0SPoRi66zHLNw3Iso0kGpQLhyAJtTw8XN6MNtYG+iyXxTIf
+   ToGoFmh2FWG8vNryZsMxm7cNWfq6A2trW9NZBouyhGXplfM3Kg7VRAvYM
+   ENTsdTmmSNPXvRslpGMRT9QhllRf6wCC29Wb5zhYkkdSR61CluQ/Ekd2o
+   LnB3ynKQC4wkVGeKOXxB6CZpt7kjhHz2FZepueglCYkIYJbcRODR9YkCR
+   20alGHsVqURBXuGs/eGkzpBAUDa0O1LXYHyOVRPtbXa0xcAwgBSEM4fHY
+   Q==;
+X-CSE-ConnectionGUID: DjlHHD+tQcqjzPmxiZiofw==
+X-CSE-MsgGUID: fBHOlEBhQd6MtkhbWxRy+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5061223"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5061223"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:30:55 -0800
+X-CSE-ConnectionGUID: xvdVcNJiQXmR1IW5Gti3xg==
+X-CSE-MsgGUID: qrT8lzC6Tsqv8zEKeEnUIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13212912"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:30:51 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 23:30:48 +0200 (EET)
+To: Armin Wolf <W_Armin@gmx.de>
+cc: matan@svgalib.org, Hans de Goede <hansg@kernel.org>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    helian.caumeil@clever.cloud
+Subject: Re: [PATCH] platform/x86: lg-laptop: Fix input of super key
+In-Reply-To: <9cd03c55-16f5-4b95-b95f-0d6a5690d302@gmx.de>
+Message-ID: <c0bdcaae-e369-3595-ca91-33219c17bd8f@linux.intel.com>
+References: <20261103180750.228116-1-W_Armin@gmx.de> <179613662297.15932.14333263867872409175.b4-ty@b4> <9cd03c55-16f5-4b95-b95f-0d6a5690d302@gmx.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,80 +79,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ag4FU-lxcIVg
-Date: Tue, 01 Dec 2026 13:28:25 -0800
-From: "Andy Lutomirski" <luto@kernel.org>
-To: "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- "Valentin Schneider" <vschneid@redhat.com>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>,
- "Dave Hansen" <dave.hansen@intel.com>,
- "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,
- "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>,
- linux-mm@kvack.org, "the arch/x86 maintainers" <x86@kernel.org>,
- "Thomas Gleixner" <tglx@linutronix.de>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Josh Poimboeuf" <jpoimboe@kernel.org>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Arnd Bergmann" <arnd@arndb.de>,
- "Frederic Weisbecker" <frederic@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, "Jason Baron" <jbaron@akamai.com>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Neeraj Upadhyay" <neeraj.upadhyay@kernel.org>,
- "Joel Fernandes" <joelagnelf@nvidia.com>,
- "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng" <boqun.feng@gmail.com>,
- "Uladzislau Rezki" <urezki@gmail.com>, "Mel Gorman" <mgorman@suse.de>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Masahiro Yamada" <masahiroy@kernel.org>, "Han Shen" <shenhan@google.com>,
- "Rik van Riel" <riel@surriel.com>, "Jann Horn" <jannh@google.com>,
- "Dan Carpenter" <dan.carpenter@linaro.org>,
- "Oleg Nesterov" <oleg@redhat.com>, "Juri Lelli" <juri.lelli@redhat.com>,
- "Clark Williams" <williams@redhat.com>, "Tomas Glozar" <tglozar@redhat.com>,
- "Yair Podemsky" <ypodemsk@redhat.com>,
- "Marcelo Tosatti" <mtosatti@redhat.com>, "Daniel Wagner" <dwagner@suse.de>,
- "Petr Tesarik" <ptesarik@suse.com>,
- "Shrikanth Hegde" <sshegde@linux.ibm.com>,
- "Dan Beimborn" <Dan.Beimborn@qube-rt.com>,
- "Pak Hung Vincent Chiu" <pak-hung.chiu@qube-rt.com>
-Message-Id: <7b67ffed-23da-474b-ab62-f9b87fb61a15@app.fastmail.com>
-In-Reply-To: <20261201125524.GO2668804@noisy.programming.kicks-ass.net>
-References: <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
- <20261130124446.72136a89@gandalf.local.home>
- <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
- <20261130135027.364e6272@gandalf.local.home>
- <85c2ea19-a274-4a64-b8bb-b30ba3b7ef55@intel.com>
- <20261130141551.48e2a4a2@gandalf.local.home>
- <cb598f55-5140-4ebc-a14c-aedb5a808b15@efficios.com>
- <08791bec-73d8-497b-8bd9-4787d5325421@intel.com>
- <20261130152239.154d8f0f@gandalf.local.home>
- <xhsmhh5gxntnh.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
- <20261201125524.GO2668804@noisy.programming.kicks-ass.net>
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="8323328-1249285780-1796160648=:1168"
 
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Tue, Dec 1, 2026, at 4:55 AM, Peter Zijlstra wrote:
-> On Tue, Dec 01, 2026 at 12:10:26PM +0100, Valentin Schneider wrote:
->
->> The real problem is those (kernel) TLB flushes. I found no way to
->> check/validate when/where exactly vmalloc accesses can happen in the kernel
->> entry, so the only sane approach was to have the catch-up sequence (TLB
->> flush) happen exactly when any vmalloc becomes possible: at the kPTI CR3
->> switch.
->
-> Right, so the task stacks are vmalloc. So since you didn't qualify what
-> vmalloc accesses are problematic, it is pretty much the very first thing
-> you touch.
+--8323328-1249285780-1796160648=:1168
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-I spent like thirty seconds contemplating exactly how nasty it would be to try to implement all this cleanly without touching the vmapped stack.
+On Tue, 1 Dec 2026, Armin Wolf wrote:
 
-And then I decided this was a nonissue.  Consider how we actually reach the enter-the-kernel code: we start in the kernel *on the task stack*, then we run the exit-the-kernel code, then we maybe go to userspace and come back, then we run the enter-the-kernel code.
+> Am 01.12.26 um 15:50 schrieb Ilpo J=C3=A4rvinen:
+> > On Tue, 03 Nov 2026 19:07:14 +0100, Armin Wolf wrote:
+> >=20
+> > > Some devices emit special event codes when the super key is pressed.
+> > > Mapping those events onto KEY_UNKNOWN by the sparse keymap seems to
+> > > confuse userspace, causing duplicated super key input events.
+> > >=20
+> > > Prevent this by ignoring those event codes.
+> > >=20
+> > >=20
+> > > [...]
+> >=20
+> > Thank you for your contribution, it has been applied to my local
+> > review-ilpo-next branch. Note it will show up in the public
+> > platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+> > local branch there, which might take a while.
+> >=20
+> > FYI [if applicable to your patch], as per Linus' policy change, also
+> > fixes are mostly routed through for-next unless the fix is for a
+> > commit introduced in the most recent cycle or is clearly a regression
+> > fix.
+>=20
+> Thank you :)
+>=20
+> Could you please route this commit thru the fixes branch? I think this wo=
+uld
+> be justified in this case because the underlying error causes a
+> regression in functionality (super key issues) on existing devices.
 
-There had better not be anything in the kernel that changes the task stack mapping and relies on an IPI that runs in the interim!  If there was, it would surely crash us just as crashily if we were just executing normal kernel code, expecially with IRQs off :)
+Hi,
 
-IOW, the task stack is just about the only vmapped thing that we *can* rely on to be coherent wrt the TLB.
+We're now at -rc5, so that would win approx 2 weeks depending on how slow=
+=20
+LKP is, doesn't seem a big difference.
 
+--=20
+ i.
+
+--8323328-1249285780-1796160648=:1168--
