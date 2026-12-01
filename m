@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796106841;
-	b=UE2UoxjPuYfvHlAvY2buX9ALNk3oi2zH9OI7aur6ij4nuCYhtcrTYiF8sTHhwkmpxj7w
-	 A+999Uun1hb/vFcJunn84ObGL9l/WCRxrN3JM02iW0G5/af/iBu4gtrNM2MjS0nWnuhMy
-	 Rgqb3vS8JjH3yFmDmFMKgw8F9/WZS/GImXF/RZPPmD12pnVvIuQBQAV5wS0eGra9zdGhZ
-	 8DpYuvWrJbadbKzYQHxkEnLAqwFCkpMvH6HxMIA1unKBMqamHjI2Hm27uUUY6MIDTfbop
-	 0etEe52hyPZk8N2JZbcSSk0ytHplsCPTzGbQbK2u0BhXo1gLVjK/X11Gv0zW3Fc2jyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106841;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=FRJwL62Q5626gLlrvOdoVuINREdm2JNKQqua6eBDTKc=;
-	b=0tcihmV6HHIcXsXCu9WWTvQ2gRtY6o68LHBgRxU8AxTFpA3xbupwqvBbv3+UXxUsSf5n
-	 QdAeu/IVwI2fA0JeAI3zH+YEPbLmFRWpbeVFxUhPZXO7QWG6EHHVPmcdQucBFiZgoiHpW
-	 IUlxFj1dlEghBH3eIws42lbnqSpKS7norHI7VJ4wj4+5LS6ERQII2QeLvjZSVgtEeFvOI
-	 TWmZq49ryc6d78IVRMSBTe7b+laA2jBKy89jbH29eQe9LeE2NGNuL8lPZE0HXJ1X4q1vV
-	 4JS9I1no79ogE6X7/gBiWJv0r0jO1sXEg8z4W6u4A1agaoRhnzPdgLi4e2QeY0aTTjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8pCe1rC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796106854;
+	b=uKrCK5ht9Tb99osHZaHRO4YIDNbX1G9Hcl3E19AU49k2Aa5UB4ftPefIxvd6ADvMv+jK
+	 PlnjCZvgS0p3qWLMMxOwB1w0rxoVIxy343JbTzq8bvKq47lL2x769sVj9AR2QM6StvqWy
+	 szP7lcoHFVEgapY6zjdOIdbhbGuaKH9JBe91VI9m3GyVgIBJK6ZlY8UwpPqs5rWc+77CP
+	 lQ9FG44OzJ04yw2mXs9rEXBLf9SXIukM6T5NB/AOfSrq7+S9GMDEqyIpwAQ2ENVWlAUK3
+	 heBtQM+mPpMjHvvijbIpRTuqtWqgLQUIazNgN8FuBvl7xF0LkmU80erPhIdLjZHI1Bg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106854;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=pyomz7cvIis/0SRS9dz/f13GNBmgxNCQ7sqOUFUNT0Q=;
+	b=RmUsQULQ8Uc+juHqJ+YRU3F1uBLjl4i7/aeT42hDoHLbGqGRuyTyAd0tTDNgZxibwC/c
+	 4RRN4R8ecDj/80Tk1mMYozrIeZNBvY9SadZ+wS0NqtT0WcBWNx9Lor/gxNoYykzPF2h+b
+	 BhAvzQHnngurzYuxRSYgHtxV8FFhd/59Q5DR5dLlqWYA0ZcAvK2Entdud2/5OPARiG9Zz
+	 Cz6YugABRj75WCZTXfueYL9UNFOkJ6kzKcS5qQWGNNbpcM2WMJh9WsSWBnToqsAISqlgz
+	 Ohv5Ol0KfivJgic9aiZSDTvPZ4BdhiKApokoFGKrh8qfAt2v2+OhjEDvoY6ly+gYp3w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=H10IGVgl;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56312606A335;
-	Tue,  1 Dec 2026 06:34:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1350606A32A;
+	Tue,  1 Dec 2026 06:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1350606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8pCe1rC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796106840;
-	b=isMX5DIEtpdVN9OTdwp3ZhOdX2m/p5vSY8SjIRz9Dx1XpFz3iwNqrzn9JZO1iO1ZSCG9
-	 vyIMe2Cd8cB7jk+KNhsDrRDPNXWeNakpJ8W/79LsIpi/Nhf0B/KHfmHQAV65dkS80dmXS
-	 F7nX/DYmIoMeNPM+ExHP+zVpQUSR6360MBnpkGjDhA5qbnmOhyeUbZWN1hxX82Zp3hZXn
-	 u6BxnVze9rcF4fqi9y129Qkfh7LnqMZb/9ReG9O3NlVem2mrWaYNnqHaXhKvRSJr8IEAE
-	 Sw9IZ/hG1A/xl3fvTqFQswebWYPBGVnnM09Be9MIeLVf+263jznCAiFIeqDfiCCQDbQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796106840;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=FRJwL62Q5626gLlrvOdoVuINREdm2JNKQqua6eBDTKc=;
-	b=3m2tVL2T+Gp728G1zaKcUi8Mbl0d/0cj7mwBboesCTMpPIJqRfLJjpnJZdCMOrdPocHt
-	 NTiWTA8GU6LG+0y38hZwnllo/QiwQ/O0fysxfTz81bLJdzZkz4UQ7p7tMR5X+vRqJcBT0
-	 1npNb2I4YN+9nS/xyqBnLhrN3CB0djuBL28l5fwxz8uMvRKx+jAEJRLDYr2RUaS+t+VpC
-	 uypgeeaCtn4I+DZTmo0HMfg4mT+mFnflGc4nKhgqi81g/8x3Syjow5LLPuDN0SMXryFew
-	 DKF/KaGoZXnhzmE0qNTBg0nDAXRRFM1gPpykVZkZBiiZVJ4aAm8GVkjwfCI4fa0nXrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=H10IGVgl
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 6F492207FC;
+	Tue,  1 Dec 2026 07:34:04 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id qqKPWc0TAs9X; Tue,  1 Dec 2026 07:34:03 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 578FC1F00897;
-	Tue,  1 Dec 2026 06:34:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106840;
-	bh=FRJwL62Q5626gLlrvOdoVuINREdm2JNKQqua6eBDTKc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=h8pCe1rCg2eZ9cIkS8VCUaqaX3DhwfsnPkQgp1FmlZX3ZRbWEy46UEx8S9oBJ0EFb
-	 YK5FajN+qdFD+/DIL3Agy2z47V7cTH655hF1gqQ1MOQnCaC6mnbtnoDT3ucfOUqG75
-	 RQjWpe5hlMnUI8qzHib2vywqpRnH63dxIg2cSBXR7n7MWSsmL1jvLWFA/310XrSvc1
-	 XCNLH1ntRbbvGafgxhBNrLnshA+MGCk7w2HYVGRKMe0yYYfOR9GbgRx/MupD+cu/om
-	 5oEGoAm/y4msY94SyF96DFm6TEqkVsdyd+xeMa//N7vF/Yfzs8vx7pVUJXB3DOHBIO
-	 ctJJ/Ki/WWEqg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D4A8E4EC02;
-	Tue,  1 Dec 2026 06:33:59 +0000 (UTC)
-From: Manivannan Sadhasivam <mani@kernel.org>
-Date: Tue, 01 Dec 2026 07:33:50 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add HP OmniBook X Laptop
+	by mx1.secunet.com (Postfix) with ESMTPS id 79F7920853;
+	Tue,  1 Dec 2026 07:34:03 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 79F7920853
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796106843;
+	bh=pyomz7cvIis/0SRS9dz/f13GNBmgxNCQ7sqOUFUNT0Q=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=H10IGVglwfsUJHONAb0qES4TZbB34TN1zDhTbwXWJHQh7RKskKavzIBdociAosUyj
+	 vP+PnM43BIuEOW3RUXTdev+6mGoqwYg7TT3tsMxAiHeUK9MwYhJavcQJ+U/RrfU9Ak
+	 jh5sDXpiOjDhx13C0PCGMSAD11Z7TXqj7BOFlGKOhIr4729lMi9lcp3HSOOyrsodHR
+	 cencM/WmjAhR6iX7cJONiE+UnCBzpLbnmYzALZew2Wyyi3hd5nN8x5y3FlPcAkKpoi
+	 bu9EKzSJJRFVxbtCjIUIsE3wvgd4xEpbWZ5jgLQVhAAukkugQXzhLzPSECHagmWfra
+	 LDHj8czc2drcQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
+ 2026 07:34:03 +0100
+Received: (nullmailer pid 778590 invoked by uid 1000);
+	Tue, 01 Dec 2026 06:34:02 -0000
+Date: Tue, 1 Dec 2026 07:34:02 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Jianbo Liu <jianbol@nvidia.com>
+CC: <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>, Herbert Xu
+	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Florian Westphal
+	<fw@strlen.de>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec 0/4] xfrm: Fix device state teardown races
+Message-ID: <aw5qWhJOBLIZvq1F@gauss4>
+References: <20261125013412.1123866-1-jianbol@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,61 +82,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-omnibook-v1-1-48e94b2e4414@kernel.org>
-References: <20261201-omnibook-v1-0-48e94b2e4414@kernel.org>
-In-Reply-To: <20261201-omnibook-v1-0-48e94b2e4414@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mani@kernel.org, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=843; i=mani@kernel.org;
- h=from:subject:message-id;
- bh=zhFltNVO40i5fhsDxwVnzuB39a0JZXsqT5OVvaX/aAg=;
- b=kA0DAAoBVZ8R5v6RzvUByyZiAGsOalWij7bygTL2Yagg9zpRgJgNDyQPLgsunHtdtYJuvndY7
- okBMwQAAQoAHRYhBGelQyqBSMvYpFgnl1WfEeb+kc71BQJrDmpVAAoJEFWfEeb+kc710GYH/in2
- 8deCEycIiujAeMuayHJJvsuXsOTm894iy22eDsMlhmyCUmzYfhlzGyQC8SDriODcSkIDGFWb2CT
- Qk2qOLmYmCqHThnS7QZIPTiW2r5dXuhXbWCEgRj3fo2cUeTrGmTzsejY5pSHt+8FGP3Pzka+hCJ
- JW3CBg2rKOxcqTeM99htDnM6QxIw/7pd3q5M/6a2JDMeAw2Q93Yj6U/OS1H1FOpJKw9f+qis96U
- 6CRc3kV+9y1RskCV02Kv5mBxTSOBFph6S6wUvm+NpqSEqhSyEnXzAfLIcVxhxsGcKRftr/PyYgU
- vbfw14pwZKnGCnmZSSqUaTgsB32d48jjQkv68ZQ=
-X-Developer-Key: i=mani@kernel.org; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for mani@kernel.org/default with
- auth_id=787
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261125013412.1123866-1-jianbol@nvidia.com>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+On Wed, Nov 25, 2026 at 03:34:08AM +0200, Jianbo Liu wrote:
+> Three fixes for the teardown of xfrm device offload state and one
+> revert, for ipsec.
+> 
+> xfrm_dev_state_free() runs for the same state from the state GC, from
+> the device flush and from xfrm_state_find(). Commit 89fefad9f971
+> ("xfrm: serialize state GC with device state flush") serializes the
+> first two with a mutex, but xfrm_state_find() runs under RCU and
+> still races with the flush.
+> 
+> Let only one caller free the device state of an SA, hold a state
+> reference in the flush and wait for an RCU grace period before the
+> free. The mutex is not needed after that, so revert that commit.
+> 
+> 1. xfrm: Give GC list nodes their own storage
+>    Stop sharing the GC list nodes with the bydst and bysrc hash nodes.
+>    Patch 2 uses gclist on states that RCU readers may still walk.
+> 
+> 2. xfrm: Serialize device state teardown
+>    Let only one caller free the device state of an SA.
+> 
+> 3. xfrm: Wait for an RCU grace period before freeing device state
+>    Let RCU readers of the driver state finish before the free.
+> 
+> 4. Revert "xfrm: serialize state GC with device state flush"
+>    Remove the mutex that the fixes above make redundant.
+> 
+> Jianbo Liu (4):
+>   xfrm: Give GC list nodes their own storage
+>   xfrm: Serialize device state teardown
+>   xfrm: Wait for an RCU grace period before freeing device state
+>   Revert "xfrm: serialize state GC with device state flush"
+> 
+>  include/net/xfrm.h     | 10 +++----
+>  net/xfrm/xfrm_device.c |  4 +--
+>  net/xfrm/xfrm_state.c  | 61 ++++++++++++++++++++++++++----------------
+>  3 files changed, 44 insertions(+), 31 deletions(-)
 
-The HP OmniBook X Laptop 14-kr1xxx, is a laptop based on the Snapdragon X2
-Plus SoC (X2P-42-100) codenamed Kalambo, which is the 6-core variant of the
-Mahua SoC.
-
-Add a compatible for the device.
-
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index a7157795870c..798bfc3557be 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -203,6 +203,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - hp,omnibook-x-14-kr1xxx
-               - qcom,kalambo-crd
-           - const: qcom,kalambo
- 
-
--- 
-2.43.0
-
-
+Series applied, thanks a lot Jianbo!
