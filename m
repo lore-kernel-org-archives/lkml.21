@@ -1,102 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123617;
-	b=2x81yBEVFBqigW404ASY4X9t5caMnWhGhFumVFhEF/7Sfpb0vqSE+iwDSZLfCqvscxvf
-	 pQYIzkSJ8sGFY9toRs4VRcuJrGNjNU9AgDqG71E4j2rHtcyoMaBlScpozTUvFKzGu+479
-	 heWgmxflSRahAI3soIzFAGQZt0KFkKtzcMiwIKj11gfUZaeb/wmM4W1bsgdMwlGMRBCyO
-	 ++kLdwjEF6DE7EclJ5N3dABaKS12lSndAhdAk2ZA96qaTZJnOxEe30asmCjZDLTb6AQg1
-	 ivyN7H+BtSBSCoe/pw/KF+sLnR3uOpA9o10URGOm9Jx86xMarTcFZbBpK6QzOAJt8Yg==
+	t=1796123619;
+	b=xtoIMhdRIfM9nhIDA3y23vXz5ZCLHftUEplmt9n8EOC7vTBHc2sgxe6kIcDzs3AZjsEM
+	 yZp+qNV4a/bmFRZvJF/0SIC9RXEnrHdllxA2y2PoxehpkTWyjcdgUVJPdPqkxCBg5G/My
+	 y9L5JhT1AXQxJzed75bT8teOPzAB/+KY3Tx9eXShg8J1THUNCTIqfdR6og1ekGs4bxO6n
+	 kIwE6hVdJD23qn7rPbG1d+sXrS5fKjM1x/DEQr7JWFrJs8dz1IxwEN4dVbDzRzm9qMee2
+	 3XkEp9sBBGx4k3g+UVkI1am24ZNLZjI0WaxDkw7LuPa2GHWAE5b6cuh8ejohZZHGmww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123617;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kBfa8paNeBC24cqCtrlukq7uOrWMPUl0r1k2wqRDM8k=;
-	b=z5S1RHh4xpcIGzcJXuvjPnDUwTm1PpNgy/A7mXzxTLmo+VAvT8JgZSsjk+zKCYyM6HKw
-	 97wmpHBZ8bDnBzT0OeQPgO5+PyzDMl3UnZgjszeBrGnZc/tM1x89cgYeUMyrOXJY2WDYl
-	 3azX5sHUut6dPeuSkGh2kCpk2NDFBcg9kNa8IwizqvXS5DhmCi2oAXXNUZjtX8yZXkQKk
-	 caIJ5hFip8VVLbfjjgphImAe7EjS6BrY0odiGG8SSwQuWyuaWMdslSmHFyaM7C1tukwrb
-	 Xs90RdD3K05IADZhrk4mShi2S9cy1v7TcSgYtdQdkTiiyVocQwSbYa6q4DMUxwNLhVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123619;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tfbEhwTkJr6jsSRr8zLSJpMhxkZ2+tNuWYGur8IGUOY=;
+	b=TMXZOGJ4Gnrv2Vt4JMfqGE+jCt/GHBgXsj93Nan6TxQm2bAkOgDi8SwNYAM1DGE/Omd/
+	 XoICekuIV9VyBDFYyLfWm+cGxFhHO20rnrJQzSBSekoJy1KCB4Eqqq9fn7qiQRMlhUNaJ
+	 AZcbX5g6006BoaKMPSHfXSqDeBA1y2ZsfXevNQwTFp0F5ierurYTgB6/BkXUU/rFWtIsV
+	 fuKP52B8VR2R6JW0GZg0BAcPQQSGmP4KWs0WMuWTgTAuh/QNTkst7srKJ7Nink1S+cGrA
+	 QPMIAFSIPL76h7BXGm94y5esTVrbcOIqiCKfmOe6T0yi8hQWEhThXoHDal8pTFkcwSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZhxyI3rY;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD8F606A68F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD8F606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZhxyI3rY
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso10372437f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:13:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796123615; x=1796728415; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kBfa8paNeBC24cqCtrlukq7uOrWMPUl0r1k2wqRDM8k=;
-        b=ZhxyI3rYfK6NLinxd+DpvfGnAIH6gox5gyyZU7wepBblsYMSfAmo+6N4yHVQBqJ5uJ
-         egspR5zGGyO4weOYZ64SWeqqEVjHqH13B6EaWCjLZiB74loungX/74pYrabzMX946aq3
-         Vfh+1Q6tcUwdvQS1HrpSrY0sb11RVbqiJLtpSLPb2KxGd4JksaNm01VdaAW3fv4SJwIC
-         ZOwr7X4l+mxfM7J1VcgbmczXrUQ2MNYbjdlG4CrYH5C4EqI5IgJs407Lfj35dfty9JIE
-         mEcg/YCNPKvyK/NUupJReb4SE6DHixLCNpUVQcVBjvTOBV4Za7OdadfnfJUM/k8/8Jiy
-         LXrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796123615; x=1796728415;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kBfa8paNeBC24cqCtrlukq7uOrWMPUl0r1k2wqRDM8k=;
-        b=uCutYXVZU6tyMAoi+gJ+wYJ6ZJao/i0/0jblsdLqNSE4UOPb0JcVDqS7oTmLFQ+JDW
-         92t6MJ6rlQLxLEJzZFFUpVKpdICTbC0JenAruUHzysvBvWPfy4F34yi/zw+EXy+tJsKg
-         KrHPx/LUHincuxXa+yFkDX7z1vv8RcOYp2sPqvv1CndNbLurwl4bfOk7kETFPmjYIAcQ
-         wUZ9u5pru6wrDwgDB41icaDBFGmd+GWRfwaIa7dFx3o5QQPWs3Os5+2oGeRoU546LIhM
-         Ih494SbJQXF+vyIxmVkQjb4wP3YDSW5Lp5vmyaHvWn+Qlfki/B063nRxUnwZxEbsiaqf
-         dIcg==
-X-Gm-Message-State: APuU4Z9AgxJVVM6/XwDF1SINKU8HnDoFepCkzBCMcLCeleErtbx5F1Qh
-	f1397tTz9AWnrma1Qe+G1u3GEGq2+S1+KDEnPnrSpqOfKO6zxzwCdu9G
-X-Gm-Gg: AZFdTZfy9zVoxNCUBRXnr4HGXddbs8/p7ZzuitpFIVnvN0gskTonXNzRIujC8DuGAFi
-	tZW/ZIvSWMRYexGB21WsuEnx6XIAkSe+6mt3F2cpgBPkJe7IndzhbBTwN3EVW+b2PRUcyBDcHGE
-	pGtcJFwAz/jktQCRbeXvcqjanO2g8g8nwODG3ow1u8J1NQbPF6kcGebDXtiDVvMf7Tuhr0iAocp
-	Jx7aNziRELcHlNHWTurvAfw4R0EeGdl7wC/ZhUXlyFHAG1zIaQSGHfHbN4wZOpswvyrmfUoITVj
-	pwXyhZj4eFJ+UAOcAydQn92eQfGOFVuwYTpfQ1NhkuB5ABH6UrVgzrm2VisGQhCo0exhgA8XFLd
-	4xjsJRYcl/xfOjciVmxt7a+dDx7i3v63cE0QMdTCARYPhg6w4lSUJI5bZEN+LkHWQoxozE9sBuW
-	38UwoRa1lMxbzuAjlu2lWHYqq9/QL1lzvWd/Lp/5XkHyysxTpAd4tdCdEU+6xpDz6mXuhbAroTa
-	NOLBwYN1o4Z1sJaC9DvB8XStSbp2qq1R/YXZaHQbcQpZErp7kajKa0okRt2Ozq+sHIaAyqjD/Yu
-	r8XqxTL5MbsxlD9CkoPoYKrxL+khcgPuUtIP+fd/eQfoZef8w06iwEOCMQbqV9F9
-X-Received: by 2002:a05:600c:6749:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bb8881c3b3mr666940575e9.11.1796123615226;
-        Tue, 01 Dec 2026 03:13:35 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1584104195e9.14.2026.12.01.03.13.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:13:34 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:13:33 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org,
- mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261201111333.2bc36726@pumpkin>
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9135606A6B4;
+	Tue,  1 Dec 2026 11:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9135606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 3c2f27d2ed7811f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a4594c22-c8e5-462b-90ab-56ebc2ba57a6,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:4ad856d60cf6222b366cab31e205b288,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3c2f27d2ed7811f19a56ed5b684f684d-20261201
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1064932008; Tue, 01 Dec 2026 19:13:28 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v5 3/6] ntfs: read initialized_size under size_lock in the iomap paths
+Date: Tue,  1 Dec 2026 19:13:18 +0800
+Message-Id: <20261201111321.747420-4-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201111321.747420-1-zenghongling@kylinos.cn>
+References: <20261201111321.747420-1-zenghongling@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,20 +74,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 20:21:39 -0800
-Song Liu <song@kernel.org> wrote:
+The iomap read paths read ni->initialized_size without size_lock.
+ntfs_read_iomap_begin_non_resident() reads it twice in the length
+adjustment condition and once more in round_up(), so a concurrent
+update in between lets the condition pass with one value while the
+length is computed from another, which can yield a length matching
+neither boundary.
 
-> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
-> functions"), every function marked inline is also notrace. When the
-> compiler does not inline such a function, the out-of-line copy cannot
-> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
-> be livepatched. 
+Read initialized_size once under size_lock in the resident clamp,
+the non-resident unwritten mapping, the length adjustment,
+ntfs_iomap_put_folio_non_resident() and the bio completion path
+ntfs_iomap_read_end_io(), so each decision is made on one value.
+In ntfs_read_iomap_begin_non_resident() the unwritten mapping
+decision and the length adjustment share that snapshot, so the type
+and the length of a mapped extent cannot be decided against different
+initialized_size boundaries.
 
-That seems entirely reasonable to me.
-Anything marked inline is really expected to be inlined (even if the
-compiler decides otherwise).
+The buffered write and direct I/O paths read initialized_size
+unlocked too, when deciding whether the head or the tail of a newly
+allocated cluster has to be zeroed first. The mmap write fault path
+can extend initialized_size while holding neither the inode lock nor
+the MFT record lock, so snapshot the field under size_lock there as
+well.
 
-David
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
+Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/aops.c  |  3 +++
+ fs/ntfs/iomap.c | 39 +++++++++++++++++++++++++++++++--------
+ 2 files changed, 34 insertions(+), 8 deletions(-)
+
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index d0d1a8402bc4..82d3ebbc0972 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -24,10 +24,13 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
+ 	bio_for_each_folio_all(iter, bio) {
+ 		struct folio *folio = iter.folio;
+ 		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
++		unsigned long flags;
+ 		s64 init_size;
+ 		loff_t pos = folio_pos(folio);
+ 
++		read_lock_irqsave(&ni->size_lock, flags);
+ 		init_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
+ 		if (pos + iter.offset < init_size &&
+ 		    pos + iter.offset + iter.length > init_size)
+ 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 920a1aa917fe..39a31855e389 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
+ {
+ 	struct ntfs_inode *ni = NTFS_I(inode);
+ 	unsigned long sector_size = 1UL << inode->i_blkbits;
++	unsigned long flags;
+ 	loff_t start_down, end_up, init;
+ 
+ 	start_down = round_down(pos, sector_size);
+ 	end_up = (pos + len - 1) | (sector_size - 1);
++	read_lock_irqsave(&ni->size_lock, flags);
+ 	init = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
+ 
+ 	if (init >= start_down && init <= end_up) {
+ 		if (init < pos) {
+@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 	loff_t i_size;
+ 	u32 attr_len;
+ 	int err = 0;
++	unsigned long irqflags;
+ 	char *kattr;
+ 
+ 	base_ni = ntfs_base_inode(ni);
+@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
+ 		goto out;
+ 
+ 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
++	read_lock_irqsave(&ni->size_lock, irqflags);
+ 	if (unlikely(attr_len > ni->initialized_size))
+ 		attr_len = ni->initialized_size;
++	read_unlock_irqrestore(&ni->size_lock, irqflags);
+ 	i_size = i_size_read(inode);
+ 
+ 	if (unlikely(attr_len > i_size)) {
+@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 	struct ntfs_volume *vol = ni->vol;
+ 	loff_t vcn_ofs;
+ 	loff_t rl_length;
++	loff_t initialized_size;
++	unsigned long irqflags;
+ 
+ 	vcn = ntfs_bytes_to_cluster(vol, offset);
+ 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
+@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 			iomap->type = IOMAP_HOLE;
+ 		iomap->addr = IOMAP_NULL_ADDR;
+ 	} else {
+-		if (need_unwritten && offset >= ni->initialized_size)
++		read_lock_irqsave(&ni->size_lock, irqflags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, irqflags);
++		if (need_unwritten && offset >= initialized_size)
+ 			iomap->type = IOMAP_UNWRITTEN;
+ 		else
+ 			iomap->type = IOMAP_MAPPED;
+@@ -256,9 +267,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
+ 
+ 	if (!(flags & IOMAP_ZERO) &&
+ 			iomap->type == IOMAP_MAPPED &&
+-			iomap->offset < ni->initialized_size &&
+-			iomap->offset + iomap->length > ni->initialized_size) {
+-		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
++			iomap->offset < initialized_size &&
++			iomap->offset + iomap->length > initialized_size) {
++		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
+ 			iomap->offset;
+ 	}
+ 	iomap->flags |= IOMAP_F_MERGED;
+@@ -383,6 +394,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 	struct runlist_element *rl, *rlc;
+ 	bool is_retry = false;
+ 	int err = 0, map_err = 0;
++	unsigned long flags;
+ 	s64 vcn, lcn;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+@@ -511,9 +523,14 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 		iomap->flags = IOMAP_F_NEW;
+ 		if (lcn <= LCN_HOLE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++
++			read_lock_irqsave(&ni->size_lock, flags);
++			initialized_size = ni->initialized_size;
++			read_unlock_irqrestore(&ni->size_lock, flags);
+ 
+ 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size)) {
++					end < initialized_size)) {
+ 				loff_t z_start, z_end;
+ 
+ 				z_start = vcn << vol->cluster_size_bits;
+@@ -527,7 +544,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			if ((!err || err == -EPERM) &&
+ 			    max_clu_count > 1 &&
+ 			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size)) {
++			     end < initialized_size)) {
+ 				loff_t z_start, z_end;
+ 
+ 				z_start = (vcn + max_clu_count - 1) <<
+@@ -581,6 +598,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 	s64 vcn, start_lcn, lcn_count;
+ 	bool balloc = false, update_mp;
+ 	int err;
++	unsigned long irqflags;
+ 	s64 max_clu_count =
+ 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
+ 
+@@ -622,16 +640,21 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
+ 		if (flags & IOMAP_DIRECT ||
+ 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
+ 			loff_t end = offset + length;
++			loff_t initialized_size;
++
++			read_lock_irqsave(&ni->size_lock, irqflags);
++			initialized_size = ni->initialized_size;
++			read_unlock_irqrestore(&ni->size_lock, irqflags);
+ 
+ 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
+-					end < ni->initialized_size))
++					end < initialized_size))
+ 				err = ntfs_dio_zero_range(inode,
+ 							  start_lcn <<
+ 							  vol->cluster_size_bits,
+ 							  vol->cluster_size);
+ 			if (!err && lcn_count > 1 &&
+ 			    (iomap->length & vol->cluster_size_mask &&
+-			     end < ni->initialized_size))
++			     end < initialized_size))
+ 				err = ntfs_dio_zero_range(inode,
+ 							  (start_lcn + lcn_count - 1) <<
+ 							  vol->cluster_size_bits,
+-- 
+2.25.1
+
