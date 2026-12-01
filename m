@@ -1,67 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136315;
-	b=mejls7ECzdMmbXIeIKwZrEe+lQIuwyy7sJLB2WPSJXiI5N+M379OhO4YwiFc1GE2Yb/W
-	 LPD0ijf0hnQ6teit/LFtdv6wQi7nRB/kF5GUQ6/QtfKsAIMMnPBCT2wnR1NEqs2upj3wG
-	 9sJDZtj385Ze1P1/7IFuhvA32ob7YoTt9Y2oxGJ/m5IUGkYRDUVofs66cavvsxcFmlbpJ
-	 7Lm99UmHAJ22CETrHhRe4SscVM5oY6uoJIy8j53Y85Q5cav3lbTvpxZcLgTMaVfkXJaOe
-	 PROtqDV1EB60reDoPqgCofntAbACf0zWtaeCUKjA/KPbEyw+vk25qanfryDC+rRgF1Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136315;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3EKhL0gFY4RO7yw2pXMXMLb0bKLyUIW47xMmCQARrdU=;
-	b=fg5ZdeEetv2mHfM83IHJihAP+DrNk+4l0TML7lr5KRhWYpD1Ogw3IWTnYlEpF8mVlAEt
-	 YqFY4jpw6yHeBpWqkC7z54XlWxELCjKJFtqy5qpMmpYL1Yv4xvEab9dE5oj3bnWtrNhmB
-	 AnXdlL1zGB2AgfHWrmUC92tVHT9fWKXseq69BpKalW+uIWSI0EQcz2dbTrDyqOOxtQTdy
-	 AkYnsWCw4vlJBmyLEWweVhGJ6iUsxFUgLCbI0zmt9HU0yUHVXOANskalAYSaYS1TuHH/N
-	 eSdqj0mrqc1pzAnekASJjXxrEQDdoSbFAJNXA8TnXweGOa1qThy0EgYw928VrJmj+WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796136321;
+	b=Vj2Vp6CqTAb7myef6WcvLyMEtXs+lLJGaKI3cMZtWC+fxav5P9N6wqpFmy1RRwqqnjsu
+	 tpuMpg1lDDsxzXjlvCJyQpaSgtM6EROdoyhD5wjeCQ1+ru8x9aTMrwW5tqazkkiLAbkri
+	 zMslAFu8xqD44BJ350qZic+XjlZgfjoVacdWh46URJiRrWMY6Z36PIqYzxUIOgLi7iHN9
+	 bY4Sa/WyvJRHbzlym/qT209YwC9SXa0puK9bRJO95BKNgTEpYipVpHndUoMpZ5+b6FYWu
+	 U1EJ+bzzO2ujHBRRkUDvRqddFIV2vKqDMUmUz1oHutZSs4BsKIlfkE69nuBk5EkWQCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136321;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=RNkOdLXecUFT/8t1n+vb9a6pt1RDGIkOLewWM2I9xcfI0zF/p4GCNO7RqjEPWhoTQc2s
+	 /ZFUQdEYPKxQsgM2681AzxI1ZFl2Qd4w87s6b/oL7Kn92b65k4xnqPIAKc/+li1kuxVZ/
+	 nxzJiGrs4QpKlFEOG0a7msUb3CwkmnGYC6YK8U8+mJ33EXFigSG81kZJVOGIaQBr++kdW
+	 LnH3ods9HvpYrfLE568+3wed6TdHuyPxFCa8uPo5sOFbaSWFW+lxgh5ry3uuFeFv+UrvR
+	 0p12/TEtjt8/UGBSWcq/OV+3Xu6P+h1NLdC2lhsQTxFf8tRordQ8LVjOx/2LRkeW59Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR6Zo82W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F39A606A329;
-	Tue,  1 Dec 2026 14:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F39A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYP6L-0000000019m-0Dvk;
-	Tue, 01 Dec 2026 14:45:01 +0000
-Date: Tue, 1 Dec 2026 14:44:57 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Cc: Paul Kocialkowski <paulk@sys-base.io>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Gerald Loacker <gerald.loacker@wolfvision.net>,
-	Dustin Lundquist <dustin@null-ptr.net>, linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: Re: [RFC PATCH 0/6] media: rockchip: RKVENC v1 H.264/HEVC encoder
- for the RV1126
-Message-ID: <aw7daSLpIzp5eKtc@makrotopia.org>
-References: <cover.1794666330.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70CA3606A339;
+	Tue,  1 Dec 2026 14:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70CA3606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR6Zo82W
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.4.pengutronix.de [10.17.1.19])
+	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 869FA20285B;
+	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=eR6Zo82W/G7RrEtReDycqIVJU4aNLLCE8tXzBJ1MgGtQ55LWLuA3qJtFaRSdnf6WFhFP7H
+	olMmAQEnR/8M5YPNoYHv05FWZXPjEr2n1BQZ99CsYF9t92apWOF0sMPzWRVneidH7jCTBd
+	fLBbzCt6AwQy/lBRL8ivabdGU217/C7j/JHCLb2VDFzCTBunr61xvI4EVYpBgojawqg/Ov
+	k9p2bQGSpZbvet6cT4uWSflkqUno38lHvExGZuFb9nNuOxWn7Mj48JaoqHNyy80ajsGRWL
+	oA+Z2Iq7VBHDH3lxZUlsmYikqGMNpFcm4AlBBMRZijNBeDKbjC65C9+WodAKbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+opvdnLLhSgebABam9CU9sskz1+VN+Kw1rAZ0tTmOHg=;
+	b=Lob6r5WNJMdK7X3E/mxFZx29Y3MKwgrkpc/6xYu5mF3wo1oGlbhQxfc/kETSs/VCeOUbXP
+	OOUFaakntX8Y3gE7mIT7dtRyisIm2tXN8oJ6DEK3GfVQyjldg9vZVWmcNSW/580sakZ9Xk
+	kuKDpeZDxyRKPK9HQT8xdyOha4JvykPRkSQoOz/DJY4isziBffQ0oDSQa0QD25w5+N3CRf
+	DUzqYiHledvivLWuWNq9wo1+L6AzzNtosY61PrlY+FiZpvpuGR9i/eIOEaep6yD0BVJRMN
+	OIYYlC1sNAzT9YtVCZfVmQKD0hMauTOGTosKYI55Kcs7gyzd+oiWWh5DHEYlHw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136318; a=rsa-sha256;
+	cv=none;
+	b=GgSMfyrHLtLOafIgmzGV+aBhNT83v7/Ji0cxgIZXmiEk6l6WW9xBoK/1adK5DVwHe9CyYg
+	D2TwdylV+KQuVzftzHuO4Yt6Tdw8dOoXUZUFmyMS+VS5h1mAV/ir1iEpaForJkYpm6QhxT
+	r/MDXnPkPPCoR0JLxiwX3WXYRWICO/lKNXNSYGJSqEUpxSYkgQydMlnoZjqxQMrSIb6I7l
+	6w3qYpMSrHdX4GNLX7XL70NAL9i5Bw4dDvqEcscJ1d3wpVH2BwhJce87mjm1udkNd7NKPx
+	IEyCA5y+yF9jqbD+f36rznsG/4T5XfWBvbp9jeRBjC1XRcoLwE+X5PPLiIJALw==
+Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 731417405A7;
+	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
+From: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Subject: [PATCH 0/3] arm64: dts: ti: k3-am62x: describe DEVSTAT as syscon
+Date: Tue, 01 Dec 2026 15:45:17 +0100
+Message-Id: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,57 +85,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1794666330.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAH3dDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwND3cRcM6MK3ZTUsuKSxBLdNFNzk1SjVANjM0NjJaCegqLUtMwKsHn
+ RsRB+cWlSVmpyCcgQpdpaALbQhtxxAAAA
+X-Change-ID: 20261201-am62x-devstat-f574e2e03613
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ kernel@pengutronix.de, f.diener@pengutronix.de, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Hi Nicolas, Detlev,
+The AM62x and AM62L SoC's DEVSTAT register holds the boot mode
+configuration that the mask ROM evaluates to select the boot medium.
 
-A follow-up on question 3 of this RFC, after reading the VEPU510
-thread [1] again. There the deciding criterion was memory protection:
-an encoder that can confine its DMA through an IOMMU gets the
-DRM-style driver with Vulkan Video in Mesa, and the V4L2 stateless
-interface is for hardware that cannot. RKVENC v1 has its own IOMMU
-(two MMU instances, venc_mmu in patch 5/6), so by that criterion it
-belongs on your side, not under a V4L2 interface. My cover letter did
-not take that into account. So, more precisely than question 3:
+Software can rewrite it prior to a warm reset to boot from a different
+medium next time, e.g. SD or USB DFU.
 
-1. Is RKVENC v1 (RV1109/RV1126 "vepu541", RK3566/RK3568 "vepu540") in
-   scope for the DRM and Vulkan Video work, or is that limited to the
-   VEPU5xx generation (VEPU510/VEPU580) for the foreseeable future?
+Add a syscon-compatible binding for it and define it in the SoC device
+trees, so it can be extended by a syscon-reboot-mode child, for which
+there's already a binding.
 
-2. If it is in scope: is there a branch or a description of the
-   kernel interface I could start from? The RV1126 back end (register
-   image builder, recovery, devfreq and cooling) would carry over, and
-   I would rather contribute it there than build a V4L2 driver you
-   would then have to retire. One practical point for that path: the
-   RV1126 is a Cortex-A7 camera SoC without a GPU, typically running
-   OpenWrt or Buildroot with GStreamer serving RTSP. Is a GPU-less
-   Vulkan Video device in Mesa something you expect to be practical on
-   such targets?
+---
+Ahmad Fatoum (3):
+      dt-bindings: soc: ti: add AM62 DEVSTAT syscon
+      arm64: dts: ti: k3-am62-wakeup: describe DEVSTAT as syscon
+      arm64: dts: ti: k3-am62l-wakeup: describe DEVSTAT as syscon
 
-3. If it is not in scope: would a V4L2 driver be acceptable for it?
-   Paul's stateless encoder series needs a second implementation from
-   another vendor [2], and RKVENC v1 would be one; I have offered it to
-   him in that thread [3]. Your concern in [1] was that an exposed API
-   cannot be transitioned later. Without DRM work planned for this
-   block, the V4L2 driver would be its only interface, not an interim
-   one.
+ .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+ arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi         |  5 ++
+ arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi        |  5 ++
+ 3 files changed, 64 insertions(+)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-am62x-devstat-f574e2e03613
 
-On the rest of the RFC: the Sashiko findings and the Media CI checks
-are being worked through, the bitstream overflow handling in
-particular. Question 5 is settled: I have an RK3568 board and will
-test the vepu540 variant before the next version. The next version
-waits for your answer here, since it decides its shape.
+Best regards,
+--  
+Ahmad Fatoum <a.fatoum@pengutronix.de>
 
-Dustin, thanks for testing this on the Comet. Noted that your
-Tested-by covers H.264 only.
-
-Cheers,
-
-
-Daniel
-
-[1] https://lore.kernel.org/all/082e1141c38205222a91abf13b1a97d9a00e117a.camel@collabora.com/
-[2] https://lore.kernel.org/all/48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com/
-[3] https://lore.kernel.org/all/aw7atQdQEvg-I5Zc@makrotopia.org/
