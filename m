@@ -1,45 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143346;
-	b=OYUa+PrcZsEv3aaJCtp0Af6h7eDJ15FdgoqvRMK+VpqkQD4zllskI1UlGvtZw33pYD4K
-	 GOqFht2/YUb44BRvBnFsNIyPZxwStJW0z8C3W4Mam+iC3yvkHhgB4+XC9yBt1oIPo9d8o
-	 gkAT/tRNWYteCh5OXYAagxK+Hx4iAuxqEXpPFhTkQGbeHqT2/eEy29rmpG8MFTOcz/TLe
-	 cfwUgXJpMChT0FU2enutt9kJhOSvsSpfsZLpeZEk1DvLLCfMsjAp6e/nZAf4MhE1WoIwH
-	 VOIvt4LZ/raOg1PY9varhZwLB7JR2VYjTUX4gwLvsXX4ywl4SG+wnYCiEPeu8rOvacw==
+	t=1796143376;
+	b=UjeSBvywXgZrmGh5gcwMAdaDs1NpfSUeKTquGxmPQjtNYEHfrfInlR8Zvw+gQ/d8hDqD
+	 LBCoCpdItZ0OqjydHEQjM6SX2mVpZ9M7nEWwiz4aVERZHfffL4872ySM3wx/FgHQCWJc6
+	 HUGp43LmBLEFqD/xKDCXvViLveqJ6HSNOwXoAyi4FIwvpG97NnHPbUyr0W990hBAmNuDp
+	 gBJwuz1oXhLFTz2Re7Xiipwprh/Sf+5xDnJ2kjt638nqnZrKVHVT0tZHbUxC4wZS/u3hr
+	 FD9NoYtegHNzZz41qgVOSGklbs/8eKNMcxGGfjHW7d0GCbYsHpv2s0Mb0lndIp64zxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143346;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=m6rC1x+LmDaTyCaM8OIJKEQIC8w7KRX7X0ISFkp6y1U=;
-	b=CwIyzSaIfOihydzdBe+DTCwsXHfHauQUNVwMoZ5VxKHZpCXq+uzcMnXx47bBve670sNr
-	 jqfh5n9YubrJxbivhXvjqAEgNkYuqQbSjLC2d/9nBeEzmgRqCJ5aWZ6jwja0AGJonsmHa
-	 zBx4o73F4l8EgvzvioevzcLn1tyZroxkveChJvtpgP/zQzarQ69cHxM+FEGMZ7lg0z+Lc
-	 5RlYdNcKkuN1iR1SkHat5ffVmC8Hf2+FOMjEr6L010XA+15PIU3OLi3GnXk78xVXlcCVF
-	 ShaoMYKOvr/LFOG2k3nqV5REyoB1QC83jF4tpZPCWMS8Ut2fVczN41kX+MFdTSYeR6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143376;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iWAw8w8qFqWxZbcBT9vNpStfJ1YjWnHxENfZ56AicgE=;
+	b=BT0y0mtoe45OZiQXI9tMtpfynK65GREOilzdost43EjHZ94vXYBrlPd/H54v5KdWgfcg
+	 hJfBLKwO9Tam1mMXalW1R+eOYzq4sY6pVVNGlbqma4lZvI3kpJawRvnrSW/7nY+X0frs1
+	 vjuOH94Wl4WfA3IyqLHcnA6BUVzj/T+tnVTXIt9KHkNQGlsUTdS//36Qco+xcTyvuStDn
+	 hS1FRh1iHT+dBEK8I/XHba5vpprCa+BvGdnNBu4y9FaKse0xj5Xi1767qjCo1FBM2P+MY
+	 nch+xcWmWmyWtq4zcBUZfCFuqK6YJNoIpK3p2V9VZvAfKTz7CI3tch/WjWwNb7zFMkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXK6Y7X6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwydMlP8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5132606A31A;
-	Tue,  1 Dec 2026 16:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22315606A31A;
+	Tue,  1 Dec 2026 16:42:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXK6Y7X6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADE31F00893;
-	Tue,  1 Dec 2026 16:42:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwydMlP8
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DBE291F000C1;
+	Tue,  1 Dec 2026 16:42:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143345;
-	bh=m6rC1x+LmDaTyCaM8OIJKEQIC8w7KRX7X0ISFkp6y1U=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=EXK6Y7X6DQkEu1di+fXpOekt/i4vjUFW7ntDtlRzseZxd+JIb7mQUTNJWXI53amcI
-	 LolrRTsxv8UORhOZz39JWo87VeIuOfZQ1cDRThrjE76WXPh1jpNWie/ftz8O47eBP0
-	 nh8Am8InNGHC1eR/8MkhtoeiiC1mYDGjyKdSZ7sk+0r0nZ8EJHSxAThH+lQnQGDF1A
-	 EcWFwcrnx7B2SZUCz/BuILzxJbddVVwCOy9nFswN9XoHgzYBCc1lggJqQshfNXD8x5
-	 6lMu17QOuweEp99Bm3Liha9BJHbr9E6EY8hJ4ocbCeHeVpJimc428h8wu3j9TZxMqv
-	 6/bq0kmgX4ezA==
+	s=k20260515; t=1796143375;
+	bh=iWAw8w8qFqWxZbcBT9vNpStfJ1YjWnHxENfZ56AicgE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dwydMlP8+87iR/ag/HdrpfYEMa7THSRd3o3gKRAJ3xmjYFrUb1/Ku5PPnjOuDN/xv
+	 B361XMSUvGzzyQD5hpU+ki1++yvTR5fUSUAu1fOzJdffwt9V57EV78iUJyNu97OH8D
+	 O/TkF2IDggERKK+29ZnUUnGYGm/lkDn9WxNAsIjs2TTjU2eP/vfeFqU99TGD+LmZkA
+	 uQrT1mTFPkTOMdN+rls51BPenoek3w4vZGx/H7YB0IHJfDaJNkA86J+7xpLYCiIh9D
+	 JARrtndthvLvMae12Cd9kc4CpLy9BJXTh7jMZf/7+pdNo6PTkNetIVKMq/rr5f0Dvs
+	 G18MmPPrCSuhg==
+Date: Tue, 1 Dec 2026 18:42:51 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Surendran Kanagaraj <surenkj@amazon.com>
+Cc: corbet@lwn.net, graf@amazon.de, gunnarku@amazon.com, jgg@ziepe.ca,
+	joshlev@amazon.com, leitao@debian.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	nh-open-source@amazon.com, noodles@earth.li, peterhuewe@gmx.de,
+	rdunlap@infradead.org, skhan@linuxfoundation.org
+Subject: Re: [RFC PATCH v4 1/8] tpm: Add a single table for all TPM wait
+ limits
+Message-ID: <aw75C49kCbcqAEZe@kernel.org>
+References: <awoSh_ke8Si3Kxvf@kernel.org>
+ <20261201081408.58562-1-surenkj@amazon.com>
+ <aw7AZ86jtK8HFYcl@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,84 +61,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 17:42:20 +0100
-Message-Id: <DN9JOBBO20ZC.1GHJZQT3KJ4B4@kernel.org>
-Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Tamir
- Duberstein" <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "Lorenzo Stoakes"
- <ljs@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, "Uladzislau Rezki" <urezki@gmail.com>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, <linux-kernel@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>
-To: "Andreas Hindborg" <a.hindborg@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v4] rust: add a ring buffer implementation
-References: <20261126-ringbuffer-v4-1-035b949fd239@kernel.org>
-In-Reply-To: <20261126-ringbuffer-v4-1-035b949fd239@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw7AZ86jtK8HFYcl@kernel.org>
 
-On Thu Nov 26, 2026 at 1:53 PM CET, Andreas Hindborg wrote:
-> Add a fixed-capacity FIFO ring buffer. The implementation uses a circular
-> buffer with head and tail pointers, providing constant-time push and pop
-> operations.
->
-> The module includes a few tests covering basic operations, wrap-around
-> behavior, interleaved push/pop sequences, and edge cases such as
-> single-capacity buffers.
->
-> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+On Tue, Dec 01, 2026 at 02:41:15PM +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 01, 2026 at 08:14:08AM +0000, Surendran Kanagaraj wrote:
+> > On Sat, Nov 28, 2026 at 01:30:15AM +0200, Jarkko Sakkinen wrote:
+> > > On Fri, Nov 27, 2026 at 10:23:47PM +0000, Surendran Kanagaraj wrote:
+> > > > Yes, that should work. Something like this:
+> > > >
+> > > > 	struct tpm_cmd_duration {
+> > > > 		/* TPM 2.0: command code or TPM 1.x: duration class */
+> > > > 		u32 cmd;
+> > > > 		u32 duration;	/* msecs */
+> > > > 	};
+> > > >
+> > > > 	/* in struct tpm_chip, in place of chip->duration[] */
+> > > > 	struct tpm_cmd_duration durations[TPM_MAX_DURATIONS];
+> > > >
+> > > > eg:
+> > > > 	/* TPM 1.x */
+> > > > 	chip->durations[0] = { TPM_SHORT, 750 }
+> > > >
+> > > > 	/* TPM 2.0 */
+> > > > 	chip->durations[2] = { TPM2_CC_GET_RANDOM, 2000 }
+> > >
+> > > Hmm... in theory TPM 1.x commands could be "normalized" to have same
+> > > format. Is that because of sysfs files?
+> > 
+> > Yes partly. It's doable. I agree it would unify the format nicely. My
+> > hesitation is that the per chip copy grows from 3 values to 123
+> > entries just to match the format. Also the code paths which work with
+> > duration class - sysfs (stable ABI), vendor overrides etc would need
+> > additional logic. Would you prefer the normalized version?
+> 
+> Memory consumption is not a concern here.
 
-NIT: Please add the "alloc:" prefix to the patch subject.
+And as a general rule it is better to optimize a clean data flow
+over performance at first almost for any feature. Too slow but
+clean version is superior over fast but wrong.
 
-> +    pub fn new(capacity: usize, flags: Flags) -> Result<Self> {
-> +        let slots =3D capacity.checked_add(1).ok_or(ENOMEM)?;
-> +        let mut nodes =3D Vec::with_capacity(slots, flags)?;
-> +
-> +        for _ in 0..nodes.capacity() {
+Why in some cases we end up to using unions or data packing is often due
+to evolution, legacy and architectural constraints; or parametrical
+growth in memory consumption.
 
-I think this should be 0..slots. When Option<T> is zero-sized, nodes.capaci=
-ty()
-returns usize::MAX, so the ring reports usize::MAX - 1 free slots instead o=
-f the
-requested capacity.
+I.e. when space needs to be carved out in already constrained space
+and/or memory consumption is more than O(1) unions *might* start to make
+sense. Usually this should happen only when conditions enforce to make
+that choice rather than as "creative innovation".
 
-> +            nodes.push_within_capacity(None)?;
-> +        }
-> +
-> +        // INVARIANT: `nodes` holds `nodes.capacity() >=3D slots >=3D 1`=
- slots, all
-> +        // of which are vacant. Thus:
-> +        // - `head` points at a vacant slot.
-> +        // - `tail` need not point at an occupied slot, since the buffer=
- is
-> +        //   empty.
-> +        // - The buffer is empty and `head =3D=3D tail`.
-> +        // - The buffer has at least one vacant slot.
-> +        Ok(Self {
-> +            nodes,
-> +            head: 0,
-> +            tail: 0,
-> +        })
-> +    }
+Linux is a high-grade software project but that position is retained by
+not being too clever; rather than being clever (I wrote this despite
+Claude phrasing :-) ). "Not being too clever" code is what makes
+e.g., data centers work.
 
-[snip]
-
-> +#[kunit_tests(rust_kernel_ringbuffer)]
-> +mod tests {
-
-This needs a separate Kconfig.
-
-I did consider fixing this up on my end, but didn't want to make too many
-changes without having it on the list.
-
-I'm happy to still pick it up if you want to provide a quick diff (or simpl=
-y a
-v5).
-
-Thanks,
-Danilo
+Br, Jarkko
