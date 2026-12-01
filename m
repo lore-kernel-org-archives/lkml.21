@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133890;
-	b=blQ25IXdab4TEOWbrkI+JHZE3RIbwD8a/6m1QBbGDPhsc80GYJ92IvbnMKhU47hkpuQV
-	 /bWkTDDQzflSLSK+08rFK2t/hm41DbowljP6ZJDT9+QJMEYnSRIXKQUd2NOvl3oQZTT6q
-	 1Wp/W1lnSCMTUCntyIwElyjtQ2w/CGAXPwHC7gQNHn2xQOYNj8gLYdyuVvfiQN9KfZy2Z
-	 NTCHbO1kECGuU8t32j2orE07j2C3YLINDV3Krrh2FQq/COFRQH+A/aB3wnAzEkxj1shew
-	 mlTeFIaq6Qer/R4/4VHhNUksPAneHM2VzgW33zrNitxXPQxkYnbX+Zdgad/1lwTVqKg==
+	t=1796133916;
+	b=PvYXOaY2Sjwgr3ksAJsXuWGFIKYrpkvLXJgXEZUNpWiHLdPLCMioxM2I8vAGOR1saEIH
+	 OOnT3VQ5QC6wWGPkIfMjEJuX7g6GsqAwHWIMJD43U0Hv/hDhGnL5tTiFxIaqQJVlmEz9o
+	 2pgJMeQ9CqFPOru+Jbj0iP7prem2B6yBmD+9UUYkABm/vtO11WoAH5aiAhqeagp24t3ku
+	 B6uC5YbUMEYhACfSjOtw09C5BmM9KxNpIHpCTrQ0nm/zSfoMUJWoVXownFmNXqvmtvT7I
+	 x79uNF+vv+s3edqU/mKxHmInJ4WatDAOm0W7WsWNx9tkn/0VRQKL1yHITYKPNFGd85g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133890;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sgtycA2HR0d+Vzrjlzvte1qo5ENG2mslMssLbjwwBb8=;
-	b=u9hiU42edX399yw/TkTC95fSeJXkIL2k0i727CvPfMjP/7SPDNbKe2V7WzYTdogSW908
-	 fPma2nEmKRZUlYTTRhf8xjhDhP8EW411ZTrBCHr6FNxxl01K1uvSs1jhkHBJokAJPJKdO
-	 hbaD3GvYD8yIbYuVOS8raXoG2cHnSdxm22CkCa1H368KYhddn8zu9k7Hi6IcwXPyZ+dMk
-	 yN2qI3DBUtFbhBRTCcgWKJd1jouN7xSZ/9trfCmPGQIAspwZxYyVeljGv5hBIVF2iWf1u
-	 vdrkk4CR3z0uE1AiToJXetv+coY8L7l0Cx0YQ6nmD5gYzo9o1UkfVHjcwIPrlCzIDPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133916;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
+	b=ATk5amTUUrtPYw0qzvXmgXJUgHynS1VA9t6VXBAf+qWMzenevpPkuN0GU3Q78bVAXjlE
+	 hmGIxFeSIw9u5Aj6r4LcaZqN6Sm42gmDGPHP8vkKqFRR/nguiJuDOgp36IadwhoHA+i+M
+	 b3yVL3zZGH6QvydaWEbVygt3sYacdye+8z0rSng5F9eZUYXDhvhha7ROXy8hWOn6mCFrR
+	 ZOjqNt19LnWaNDmJrXzGA1qslCrnz5ddaZwHbVJpKdkJaZ01EiBwVNNWJtvcAn8RVIcUI
+	 lKICIm5GE8oX/wTRcXqnPrmhFHw+19VZUp+jJWoY4JICKURyvruvmSgaf66EIWhoVcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDJFs9C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB248606A31A;
-	Tue,  1 Dec 2026 14:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013D6606A31A;
+	Tue,  1 Dec 2026 14:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDJFs9C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B521F00893;
-	Tue,  1 Dec 2026 14:04:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuAPfR6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7C71F000C1;
+	Tue,  1 Dec 2026 14:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133890;
-	bh=sgtycA2HR0d+Vzrjlzvte1qo5ENG2mslMssLbjwwBb8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=krDJFs9CHs7JrDrN5z7r5njFxtlAim68UdjBIq2Z/Z7e7nvn5Kvx3Q6U/fVriGeUP
-	 366ClWOKyFT1+jlFcbOboFLk40QkcGEVxMRQz6Q3pUdIZ2b0w4HxTAHbA+SAOeRgUK
-	 jNIS5/VPBellolOpUBc/tuTlvmPfaXEorb62nXsyqAD0omA7rjs0lB9kTgmemhgo6l
-	 Ap9cPlsgWqoKctV1ctrrGd3Fs4FeGBJUEAJAQG1RpFBunxYN4mLlxAPEdSn36vQtAT
-	 kR764b5oCncHUL6hQBU9H6e3kudxuweRAAwoE96jg6fm+JziOjeuhvkDxg8ZbmhJpd
-	 hmSkmJqdwkiOQ==
-Subject: Re: [PATCH net-next v4 2/6] enic: serialize V2 VF mailbox requests
-From: netdev-bot+sashiko@kernel.org
-To: satishkh@cisco.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
- aradhana@cisco.com, rfaucett@cisco.com
-Date: Tue, 01 Dec 2026 14:04:48 +0000
-Message-ID: <179613388882.3146.17579339315974208420@kernel.org>
-In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-2-5858d5a9ecb1@cisco.com>
-References: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-2-5858d5a9ecb1@cisco.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796133915;
+	bh=Y0N8UDZonSz6MX0lVfwTJ8t7N/ARKRVgokplGQDg/yo=;
+	h=Date:From:To:Cc:Subject;
+	b=UuAPfR6uGWF1etaSP9yVzB5pxoFwk2w4ErelpXrToYfJurfp3y/pHObuj7zJoZTZd
+	 c3U0x/+lTbxVC2A/46kQ9esItIYSHbrH8ru6qpRNXu71HoJ98rO9yQy2kKqVQg7uOa
+	 vd7T7mkKmOYlW2y1fwKbpI8DNFqgihpskrrQo9Ie4KeOvNQueyv+L/2LHw8/6xR+zF
+	 EuuZl7mWb223ZAPYJE9NGiGHcO1eAH3Vv6jO0TcD8b2ezk9ZCsQYx9CeXvj9nSlyJZ
+	 N88Kbr+pk43aThML8GYpaH3xXQp/CJ/wcIDAzFtGlsjEPM3vznim4+N5bVIpfshjM7
+	 EyleLH1tUp/Kw==
+Date: Tue, 1 Dec 2026 14:05:11 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Subject: linux-next: manual merge of the v4l-dvb tree with the origin tree
+Message-ID: <aw7UF_B-0o-fahDE@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,120 +59,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="l5U2ab3COyuMgwNQ"
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
+--l5U2ab3COyuMgwNQ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-- [Low] The commit message describes a race that cannot happen at this
-  commit: "If two VF control paths issue requests at the same time, the…
-- [Low] The commit message says the patch will "Clear pending state on
-  send failure so a later request cannot inherit it".
+Hi all,
 
---
+Today's linux-next merge of the v4l-dvb tree got a conflict in:
 
-enic: serialize V2 VF mailbox requests
+  drivers/media/platform/verisilicon/hantro_drv.c
 
-This commit adds a VF-only mutex, vf_mbox_request_lock. The mutex is held
-from before a mailbox request is armed until its reply or timeout has
-been consumed. The commit also rechecks vf_registered in
-enic_mbox_vf_unregister() after taking the mutex, and clears the expected
-reply state when a send fails.
+between commit:
 
-> The VF stores one expected reply and uses one completion for mailbox
-> requests. If two VF control paths issue requests at the same time, the
-> second request can replace the reply state for the first.
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
-[Severity: Low]
-Can two VF control paths actually issue requests at the same time at this
-commit?
+=66rom the origin tree and commit:
 
-The only VF request senders are enic_mbox_vf_capability_check(),
-enic_mbox_vf_register() and enic_mbox_vf_unregister() in enic_mbox.c.
-Their callers in enic_main.c already appear to exclude each other:
+  bab651b8635cb ("media: verisilicon: Remove useless internal fields")
 
-  - enic_admin_chan_reopen() is only called from enic_reset() and
-    enic_tx_hang_reset(). Both hold rtnl_lock() for the whole reset.
+=66rom the v4l-dvb tree.
 
-  - Probe calls the capability check and register back to back. This
-    happens before INIT_WORK() for the reset works and before
-    register_netdev().
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-  - enic_remove() calls disable_work_sync() on reset, tx_hang_reset and
-    change_mtu_work before it calls enic_mbox_vf_unregister(). The probe
-    error path is single threaded.
+diff --cc drivers/media/platform/verisilicon/hantro_drv.c
+index 3734ea701145a,5c962847fdf5e..0000000000000
+--- a/drivers/media/platform/verisilicon/hantro_drv.c
++++ b/drivers/media/platform/verisilicon/hantro_drv.c
+@@@ -1073,10 -1101,9 +1101,9 @@@ static int hantro_probe(struct platform
+  {
+  	const struct of_device_id *match;
+  	struct hantro_dev *vpu;
+- 	int num_bases;
+  	int i, ret;
+ =20
+ -	vpu =3D devm_kzalloc(&pdev->dev, sizeof(*vpu), GFP_KERNEL);
+ +	vpu =3D devm_kzalloc_obj(&pdev->dev, *vpu);
+  	if (!vpu)
+  		return -ENOMEM;
+ =20
+@@@ -1092,19 -1119,10 +1119,10 @@@
+  	if (ret)
+  		return ret;
+ =20
+- 	/*
+- 	 * Support for nxp,imx8mq-vpu is kept for backwards compatibility
+- 	 * but it's deprecated. Please update your DTS file to use
+- 	 * nxp,imx8mq-vpu-g1 or nxp,imx8mq-vpu-g2 instead.
+- 	 */
+- 	if (of_device_is_compatible(pdev->dev.of_node, "nxp,imx8mq-vpu"))
+- 		dev_warn(&pdev->dev, "%s compatible is deprecated\n",
+- 			 match->compatible);
+-=20
+  	INIT_DELAYED_WORK(&vpu->watchdog_work, hantro_watchdog);
+ =20
+ -	vpu->clocks =3D devm_kcalloc(&pdev->dev, vpu->variant->num_clocks,
+ -				   sizeof(*vpu->clocks), GFP_KERNEL);
+ +	vpu->clocks =3D devm_kzalloc_objs(&pdev->dev, *vpu->clocks,
+ +					vpu->variant->num_clocks);
+  	if (!vpu->clocks)
+  		return -ENOMEM;
+ =20
 
-So the new recheck in enic_mbox_vf_unregister() does not seem to guard
-against any overlap the current tree can produce:
+--l5U2ab3COyuMgwNQ
+Content-Type: application/pgp-signature; name="signature.asc"
 
-	enic_mbox_vf_request_start(enic);
-	if (!READ_ONCE(enic->vf_registered)) {
-		enic_mbox_vf_request_finish(enic);
-		return 0;
-	}
+-----BEGIN PGP SIGNATURE-----
 
-The mutex seems to become necessary later in the series. That is where
-more enic_mbox_vf_request_start() users are added for the MAC add/del,
-packet filter and recovery paths.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO1BYACgkQJNaLcl1U
+h9AEoQf7BU1/GEY8E9h7KCdphN4xcJkFGOgwtoTub8FajwQi6DIN3fR1+gVB5YGK
+IyrZp+nvcL/Ea6iMLBmV7wPwclZ1mGQfIeB9OhBq06w1x4LQElhgMX4UASGysESc
+0Uuh7GW4QnvtleDBFp4CwKG5fSZznKPXDVXIELe5z2HOyJstqiWa5WNaEHfnpnLK
+H+ckiH8EcBHX7xH5HnqyV2sHUbix5h3Alr+vZQVrx2lBtVKTVf9PpiabeIbHTdny
+NHOCse2lvZ+Zu49kVDhWC1libY9/lykCyWUbP6+9RgnMdj9d1H6mJG98DF3mCwXD
+Un7EqG882N+A4LvkLssXGlNjLJ1bZw==
+=qHft
+-----END PGP SIGNATURE-----
 
-Could the commit message say this is preparation for those concurrent
-request paths? Otherwise it may be read, or backported, as a standalone
-race fix.
-
-The comment above mbox_comp in struct enic in enic.h also still says:
-
-	/* MBOX request-reply state.  Existing request callers allow only one
-	 * request in flight.  [ ... ]
-
-Should that comment be updated together with the new
-vf_mbox_request_lock?
-
-> Add a request mutex used only by the VF. Hold it from before a request is
-> armed until its reply or timeout has been consumed. Recheck registration
-> in the unregister path after taking the mutex. Clear pending state on
-> send failure so a later request cannot inherit it.
-
-[Severity: Low]
-Does "Clear pending state on send failure so a later request cannot
-inherit it" describe new behavior? enic_mbox_send_msg_id() already clears
-the armed state on its unlock path:
-
-unlock:
-	if (err && reply_expected) {
-		spin_lock_bh(&enic->mbox_state_lock);
-		if (enic->mbox_expected_reply == expected_reply &&
-		    enic->mbox_expected_msg_num == msg_num) {
-			enic->mbox_expected_reply = 0;
-			enic->mbox_expected_msg_num = 0;
-		}
-		spin_unlock_bh(&enic->mbox_state_lock);
-	}
-
-That covers the two failures that can happen after arming: the
-dma_mapping_error() -ENOMEM and the send -ETIMEDOUT.
-
-The earlier exits are the -EINVAL payload size check, the -ENODEV check
-for no channel or sends disabled, -ENOSPC, and the kmalloc() -ENOMEM.
-All of them return before reply_expected is set, so no state was armed.
-
-enic_mbox_vf_request_start() also zeroes mbox_expected_reply and
-mbox_expected_msg_num before every request. Because of that, the clear
-in enic_mbox_vf_request_abort() repeats what already happens:
-
-> +static void enic_mbox_vf_request_abort(struct enic *enic)
-> +{
-> +	lockdep_assert_held(&enic->vf_mbox_request_lock);
-> +	spin_lock_bh(&enic->mbox_state_lock);
-> +	enic->mbox_expected_reply = 0;
-> +	enic->mbox_expected_msg_num = 0;
-> +	spin_unlock_bh(&enic->mbox_state_lock);
-> +	mutex_unlock(&enic->vf_mbox_request_lock);
-> +}
-
-Could the commit message be reworded so this is not presented as a fix
-for an inheritance problem?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1%40cisco.com
+--l5U2ab3COyuMgwNQ--
