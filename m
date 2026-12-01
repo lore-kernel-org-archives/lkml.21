@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138553;
-	b=gB/uQ8RSNMtJL2Bih0AnlbPYhlvI4f1oCIzqMUKy2e60ckYnLvwNjKRthOonO9P/hnd/
-	 2TnPUSwksKRRA87rzzOAeBUyQ3aT4rhsT+zvCjUlfr2b2R4Rr9WfQ4MkkAeQ8yCK3sWyZ
-	 r0TTGlXLv7ft3BlWD5c+1wVrFt6BJfzyECSURdn9bG/m2GAMzoqoht/8MgZk722LSux82
-	 lrWYkkl93NS6QENaKGBGDUEjpJ1d5delUsTJJWMthNo/KdlZFovAF7L10k8ETxr7xeMTL
-	 tNgHKaKlNwVk2PjkQU8N03Lgn6BTYudY2V1P30SwEzCfyCOIT2oX+EXSiTW7kswcn5w==
+	t=1796138597;
+	b=299bUzoGyIVtJpsFeUpaWCHQ8RBKGiPh/3Iq+AU4Uw5V5v0CwrfKq+gwWZ+z5NWV1v0K
+	 NJoIA8w6hh3LxAHduMb8dR+on2VeuEnObrXv0e9bihun2kEamTPXJ54ZAaTQACGNDAUSA
+	 SwEYhPYVx0ZvYjk1nxt+yFGULlHdbvje3ZmDi+Q9o8GNefGUC7AsMBLEVtv+5anlmvheP
+	 BgrpATyWUUMz5vX9c085gZslyN9hFioD94WDwRfZtHBi7MA4lgaHPqX5p8lpF0hggQbLx
+	 h0ABfcJnUpMjkutjrYO8RsHAD/ju4rF6+0LgQsRi/FHBQSqeCwXLIlMc3b4ZkInzuzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138553;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-B4-Tracking:X-Change-Id:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+Zn++mrrq91JvSeYzaGTyY6PksngOCof8ydp2fgFTyk=;
-	b=YBQu/DrHkbIv3xATZHUMYFwezrKsf0tz/Mzy89EBROWKe6TuyMuZK1T5myQMyNBa3yWm
-	 BJ3yNwPjVa4m0yHR1m5xtPrag2w7EjBow6FJJ55Icb+6Y08uFgsQ+16y0+TORobVP63P9
-	 MABZWivv4dRKR+2zv/5mWhN7oqIK1Tvg+9JQb2ZPbOKR38mEyT4VC9q0MfpXKsXVk6Bnb
-	 pc5Bf+2TvH9a7KQR10zQa4kwHJhs/qgvOJ9wF/e0f2pHSzJlJ2WoSzIdgsRYDOcdjH76N
-	 5YsVsqnHfSSU64ZtDaXH3/ozag7RNmOI76yuin7VxHDOecsmHGptHWqrn8lrdKlwIDQ==
+	bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+	b=0sRczE3WCRNUtyWmubyEVW1M62eTueARycc21457iupnmn7c1wEopK7Uvyy5CSzlZksL
+	 Wg47ahnmPqQ+nJOKh2G4YmqDbw/xyToevKkh1dRyw6axW46DXOcIXNJ0+R5OaLE+OEHyP
+	 zUjFhT8MKGUngSPmHh8D5zFHD6xpl8GSfDVcgY18RbN1vL5q+w7jZDfergykh0hRypjLu
+	 Jr3HrzNajJw99hESciRXzNbsnyxf13KjF7YbYRWNidzsrRxhcTacDEaEJumN1GEtfDIJx
+	 aXsaa2K8+jf1n7jAj5OgK1LXXjy2Kaj/dcOnP4p05owSy62IOB8GLKMGjXNnEideqvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=i0HDaIFm;
-	arc=none smtp.remote-ip=79.135.106.121
-Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDvdeBAP;
+	arc=none smtp.remote-ip=209.85.218.72
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D08606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:22:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6EA606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:23:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6EA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ptosi.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=i0HDaIFm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796138543; x=1796397743;
-	bh=+Zn++mrrq91JvSeYzaGTyY6PksngOCof8ydp2fgFTyk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=i0HDaIFm5z44m+e2l7tvco6nALQMs88985PfD+V4vwVW5aeuJrCPPuOOiPYem547D
-	 9UHBZ+k5p4DbAuLw5kvoQL5rDam9KZZJnHB2eY4S94cK9yn4RCaSvldcgcNF4xtg76
-	 iJe0bviiTqnMb8TKDKPR7mJSdcV8z4meBPMQiAtS6n9OA4xhkR3383H7patx6mWoi2
-	 dPw5rzhgUpcZgLu7aJ/VevwFMmkiuGJ11SDTQFV3PZ3qOItE2vewQIpcPhqiM5GpmO
-	 y8Pn9XB/YQxYZYHGwzMqPTlM+J/Rhbb8rgtVxNlatfrpVPDjDzZlA67I1FtDxVqT0N
-	 OVU5YM42T+p/A==
-Date: Tue, 01 Dec 2026 15:22:18 +0000
-To: Jason-JH Lin <jason-jh.lin@mediatek.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, Project_Global_Chrome_Upstream_Group@mediatek.com, Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, linux-mediatek@lists.infradead.org, stable@vger.kernel.org, Chen-yu Tsai <wenst@chromium.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/1] soc: mediatek: mtk-cmdq: Fold the PA low half in write_pa helpers
-Message-ID: <hwOiSB3BdSJBZKrhT0G5pSjdztGu_UV8Oc-Klj2MGbY0P7lK1rnl_SRYPbX2qe_Xdhcrm7JOW1haqXfae21RpSqSgPkph_0fipl-AsMjnZ8=@protonmail.com>
-In-Reply-To: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
-References: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 48b63bd819e16d072e039aa0fb3d798114ce2a05
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cDvdeBAP
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c5095dd1514so1082604666b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:23:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796138595; x=1796743395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+        b=cDvdeBAP8VMZuZdEDpGCXarKSWfRjxjSO92Tok+N8D42L3HzoubH39KjzH14sXedMy
+         oIR9j7U+Rv79CPHAC7suzM7quhOBFFm4uAAr/UxDlVXMyy/XA6OrGzNdJ0dl4w/xcG95
+         HI1qSTlKXByQles5T8pgj29OpCWOpL+vLB6+olYHDOzbAqL44w96CuIn5iMA+Nc5hClS
+         vRsa4kPKOdCUYja8TX6qI3qh9z+5AanLRV9WD2KSRB8OefkSRve5G/y3i6zXxzchO7So
+         1dybB1bCHehWgfIZBbrpKZzA6PTW+UFF4Fcq6R6ju8PJjmWkqHJ4vrYe8JGufzWx4a2A
+         7t+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796138595; x=1796743395;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2yxmTGel6peJtwcM9GNCvgxrlEnRY0QJMPwRdQHUnwM=;
+        b=qwuVM8IDiRQxEilvRSX4sDZxYoePc0Irqmlrs7GLMkMw+797PNzf5Y5hP5b1GshUM2
+         tbNK0+598pg6IsGYfupP4uwaa13aATznz3g6M/2VT3Q8/PND38X86rrJSMYsOeR6DYvj
+         aiQVaBbeY5MYjGII1hqEvA5/LsEqTyL0CMikYGvEmoGbAKt6X9A7LilvCgOszeYy8W8C
+         0jEnxbUQpY8D2UEGbVzW/qCKA/1pgayJCppkN1WjwGcAny146qcOUj0gNIOkU8dcv0wN
+         eSDXpjsbxo1+t4zigNJVocfCSdyUASMYA/SgMKPqihIkU2fq8j2iY0NqIkte+WDJQBTn
+         Cjog==
+X-Forwarded-Encrypted: i=1; AL+hErE1mxqJDpedA/jQgajbUMBJraOspsPbVLgz9WFfG1l9Yxt3ctkClcwCJdbX8gRVjZyCeKtyufns3mZD9eY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DhtuD0XpHp/jLdzpzQpi7pBiourjSuc5MBOiSPcZG2tnPf5EZ
+	2nguBF5fthaVqqRQssjybStPveKv92YkhQe5UvS5ObN6ePLqHfENG0nWSwX6DTwsTSsLPKUj1+9
+	nyQ==
+X-Received: from ejgp6.prod.google.com ([2002:a17:906:1b46:b0:c3a:a8e2:413f])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:9c84:b0:c40:80eb:c541
+ with SMTP id a640c23a62f3a-c513a4347e4mr3119334166b.2.1796138595072; Tue, 01
+ Dec 2026 07:23:15 -0800 (PST)
+Date: Tue, 01 Dec 2026 16:22:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,35 +77,130 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAETmDmsC/x2MUQqAIBAFrxL73UIKGXSV6MPqVQuaohCBdPekz
+ 4GZKZSRBJnGplDCLVnCVUG1Da2nvQ6wbJVJd9oopQfe5WEPH0NwnJCtjw4M2xu1WBiDnWoaE6r 3b6f5fT8VIArwZgAAAA==
+X-Change-Id: 20261127-fix-mempool-resample-ea561bae66ef
+X-Mailer: b4 0.14.3
+Message-ID: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+Subject: [PATCH] kasan: fix resampling of mempool page unpoisoning
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Marco Elver <elver@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, kasan-dev@googlegroups.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+With CONFIG_KASAN_HW_TAGS and kasan.page_alloc.sample > 1, alloc_pages()
+tags sampled allocations with a random tag while skipped allocations
+are marked with KASAN_TAG_KERNEL.
 
-On Tuesday, December 1st, 2026 at 1:25 PM, Jason-JH Lin <jason-jh.lin@media=
-tek.com> wrote:
+When a page-backed mempool caches an allocation in add_element(),
+__kasan_mempool_poison_pages() already skips unsampled pages. However,
+a later remove_element() ends up rolling kasan_sample_page_alloc() a
+second time, from executing __kasan_unpoison_pages() through
+__kasan_mempool_unpoison_pages().
 
-> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
->=20
-> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() build the WRITE_S
-> target address as SPR << 16 | (arg & ~BIT(1)), but only load the SPR
-> with CMDQ_ADDR_HIGH(pa_base) and pass only the register offset as the
-> WRITE_S argument. When pa_base is not 64K aligned, its low 16 bits are
-> lost and the write lands at (pa_base & ~0xffff) + offset, while the
-> packet still runs to EOC without error.
->=20
-> Fold pa_base + offset into both halves, so the SPR gets
-> CMDQ_ADDR_HIGH(pa_base + offset) and the WRITE_S argument gets
-> CMDQ_ADDR_LOW(pa_base + offset).
->=20
-> Fixes: 40dc5bbad63b ("soc: mediatek: mtk-cmdq: Extend cmdq_pkt_write API =
-for SoCs without subsys ID")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-> ---
+When remove_element() rolls a "no-sample" on an element previously
+sampled by alloc_pages(), it skips unpoisoning and the region stays
+tagged with KASAN_PAGE_FREE while page_address(page) is tagged with
+the random tag. Any subsequent access to the allocation (or returning it
+to the mempool) triggers tag mismatches and false-positives such as
 
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
+    "BUG: KASAN: double-free [...] Pointer tag: [fd], memory tag: [fe]"
+
+during mempool_free(), under
+
+    kasan.mode=3Dsync
+    kasan.page_alloc.sample=3D2
+    kasan.page_alloc.sample.order=3D2
+
+Note that in this illustration, mempool then drops the element (as it
+should for genuine double-frees) which leaks its pages, permanently
+shrinking the pool's reserve.
+
+Therefore, skip unsampled allocs in __kasan_mempool_unpoison_pages() and
+remove the double-sampling, as likely originally intended.
+
+Fixes: 44383cef54c0 ("kasan: allow sampling page_alloc allocations for HW_T=
+AGS")
+Fixes: 9f41c59ae316 ("kasan: introduce kasan_mempool_unpoison_pages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+ mm/kasan/common.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/mm/kasan/common.c b/mm/kasan/common.c
+index 4187606a88cf..0c198ad895b4 100644
+--- a/mm/kasan/common.c
++++ b/mm/kasan/common.c
+@@ -137,22 +137,28 @@ asmlinkage void kasan_unpoison_task_stack_below(const=
+ void *watermark)
+ }
+ #endif /* CONFIG_KASAN_STACK */
+=20
+-bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool in=
+it)
++static void unpoison_page_alloc(struct page *page, unsigned int order,
++				bool init)
+ {
+ 	u8 tag;
+ 	unsigned long i;
+=20
++	tag =3D kasan_random_tag();
++	kasan_unpoison(set_tag(page_address(page), tag),
++		       PAGE_SIZE << order, init);
++	for (i =3D 0; i < (1UL << order); i++)
++		page_kasan_tag_set(page + i, tag);
++}
++
++bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool in=
+it)
++{
+ 	if (unlikely(PageHighMem(page)))
+ 		return false;
+=20
+ 	if (!kasan_sample_page_alloc(order))
+ 		return false;
+=20
+-	tag =3D kasan_random_tag();
+-	kasan_unpoison(set_tag(page_address(page), tag),
+-		       PAGE_SIZE << order, init);
+-	for (i =3D 0; i < (1 << order); i++)
+-		page_kasan_tag_set(page + i, tag);
++	unpoison_page_alloc(page, order, init);
+=20
+ 	return true;
+ }
+@@ -527,7 +533,15 @@ bool __kasan_mempool_poison_pages(struct page *page, u=
+nsigned int order,
+ void __kasan_mempool_unpoison_pages(struct page *page, unsigned int order,
+ 				    unsigned long ip)
+ {
+-	__kasan_unpoison_pages(page, order, false);
++	if (unlikely(PageHighMem(page)))
++		return;
++
++	/* Bail out if allocation was excluded due to sampling. */
++	if (!IS_ENABLED(CONFIG_KASAN_GENERIC) &&
++	    page_kasan_tag(page) =3D=3D KASAN_TAG_KERNEL)
++		return;
++
++	unpoison_page_alloc(page, order, false);
+ }
+=20
+ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
+
+---
+base-commit: 130b10745521b04ea857b9ac33580c9cb421143b
+change-id: 20261127-fix-mempool-resample-ea561bae66ef
 
 Best regards,
-Roman
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+
