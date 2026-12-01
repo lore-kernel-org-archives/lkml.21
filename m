@@ -1,110 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796117083;
-	b=IOIKJ7yhdBaarxibUIy5DwYR4c4P74pQ34x3DpixwAcrrVDuQlMFg5+3IPAtE9vI3xgg
-	 ltKOwgqjJNfsJRqLn1CGrcxtSuwWQS+Limc2uPUnuM1nckhi2utjYSooHTLOWiKRQ5TiW
-	 /YrcKMATsh5rCythk77daWs/DMwYyt755Z72XLqBod/tBY1/+csHHwad9v73et24/2p/g
-	 vw1PDh1FHHEvxHKQ1Bi5ZPDPT62Q80hKWRaxbMCWDK3nys+4d5NPPYt5Vsf3+fnSVowug
-	 sD9Y9YfKmADfAllvfcYRt7yMnQ9+XvBDXbY+jVZjdDvx1Aurzx68hhBhJ+GACmo9O6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117083;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yzqSAQNUEQ6eZ7cJyJ2NhrpWIIrU4oQL5yUSi+1cKhU=;
-	b=Et3H94qBYTJ+l1OOjycZvbhMJpq8e1fpu122fPsyyuWanV5/irOzoobP9VyzlYzVduxo
-	 REIMKQLWCApHdeGbIShXdXDSYyCM8kU1RIp2htXY8OAEXh48OBZDasuK3eNdzWWYk+UPG
-	 EGdRC8QdmK7lP5bcJA89pRKqtLzHpSSzIqCG5bCSq3g3IwH7YH3QBzkILGPqA+cM2lex7
-	 jumCaeDWze7qKkrIJ6XccNnwVTedLWVvH1o9qgm9YB5nwZXIO6mavgSaw0Wds5IvkoO04
-	 nqIc3uJV5n2uTDw4nTVsc28bWwBsx7FYFACLKJWDKa+oLpRniDfkDEtbSuR7e2PblYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.93
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023093.outbound.protection.outlook.com [40.107.44.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117109;
+	b=zkkkZ8wg6i2WwKEY0I7UNKS56NTfIjK6LsM0Z4O1CN6PaxKYWy0fJdP1h4DEgeHDwLgH
+	 +zFwvHr+G25BATq023XGr2EfRifoPns83UECSPj6tiYJ1exlD/iYQITbs19tfPhKjmbkN
+	 /R+7adx/Mz8wrrBCM3wmrfQ9usCJceRZftZWK3gjkQ2ehrMoozS6+iKoxihESoziEHSUO
+	 TdsRtl6I+TVadBLuDCAlDaFkpZrtJoa5FYXl+95WyhU+hXUwlbfxIdQZCXXCC+56c68dx
+	 FSCSGDCJEEv3N+E65QeVgg1HsyGG/LZWhmuQhw8EwxYs3YJ+6FfSVeymPD9VJmfmw0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117109;
+	h=DMARC-Filter:DKIM-Signature:To:Received:Cc:From:Subject:References:
+	 Content-Type:In-Reply-To:Date:Message-Id:User-Agent:X-Original-From:
+	 X-Lms-Return-Path:Content-Transfer-Encoding:Mime-Version;
+	bh=Jy5ex3zi47ymjcdNf1gs/PbG7sYdkjdospEkPJVbeeM=;
+	b=LGcPkYks9VD0TpnN4/VUSbblvEdNjKm20bK/hpKLxhJj1XTXzpOn7XlAPxeBVeOwDeJi
+	 tD/Eo7XIG8ee1w3aZPKyIjOdjDsSKBEZNgJ/Tmzjt4qnLxAZMvVIoF3o6aT+p538sUz04
+	 7ddeF1bOlWZeYNrvpOL1R38/0AKmnSvXAaHgDEPf8IP/Lz8b2F0+CafXnnAX+MfP/EYwU
+	 YNLlzVOoQUB4sIlQWnMgXHzQ5sOSJOFvF3X9mBO9MRiS02H7lfpWBPSHSiaMaLbgiyCF3
+	 zN2/UHVqM/Vu1w4ba2ceobG449n5N4x2gGrUvgr6yBSeakcQ7tLeIkQd4FEYk+I90oA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yunsilicon.com;
+	spf=pass smtp.mailfrom=yunsilicon.com;
+	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=IWnQarPu;
+	arc=none smtp.remote-ip=209.127.231.35
+Received: from va-2-35.ptr.blmpb.com (va-2-35.ptr.blmpb.com [209.127.231.35])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED0E606A685
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:24:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AED0E606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mXmFYYE4Y2p/6WF5pQQnbToy1bUHN5/ztvvukaXhlYkaPA2bkpEVPLv5U3vKAQY+xJLmPCFZVQIBDuYzrnH4uJ7pPT+ArIZI8ZLyJ6DjpOYXRxtZcuIaHRZYj0vcQXUqggC/xp+K0Mj0qvZNga/8TS4VMfBUgETf9xWeF5gLKUbohMM2w9HpN9vyK8dIaRwgpJYeTCFksJKj1Y0W357/6twyoIgyn61AZjcrqk7XDK52kJEKmuBxN7HHUr92MadxtfpV9snkB2BCWsvuqjP+i3iTUXt9vfDGhkZBN9SYiQhxGlcxrq/rA3pXfppxU590nIgQN586rXNGLBL3kh4zbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yzqSAQNUEQ6eZ7cJyJ2NhrpWIIrU4oQL5yUSi+1cKhU=;
- b=r3+pLJF+otmCtZcEsqs76xqeh8IUsW5eQmv4Pb/sEr/jykS+L9hdVhBHXCaWPRaOgZFZwgwAtSNdV9wEii7IdhD+2K/c3bokBUKU/HPn9DHJIHMP7pJuXL/opoPhl1ZzzZQNVuoywWqAr6fecproe8RT1h5ogbDYpnKcd0rm/eNBINhojLdhiVQ2sSAvgZBrbGPjOZnc8r65ksQJQdAAVYePpjV+tgEgaP02qZ5T5txLJlLjG4kEia3gBabEZLtqidoGdjZwCK6kY4wCXoBkoGU02kpmCiE3F0DTybUvBYAitZIDSK1y+wzU5mIgdx6fu+gvrVI0e7RPEgDLlJ3oQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from JH0PR04CA0019.apcprd04.prod.outlook.com (2603:1096:990:78::29)
- by SEYPR06MB5790.apcprd06.prod.outlook.com (2603:1096:101:b9::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.4; Tue, 1 Dec 2026
- 09:24:35 +0000
-Received: from SG1PEPF000082E1.apcprd02.prod.outlook.com
- (2603:1096:990:78:cafe::10) by JH0PR04CA0019.outlook.office365.com
- (2603:1096:990:78::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 09:24:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E1.mail.protection.outlook.com (10.167.240.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 09:24:34 +0000
-Received: from localhost.localdomain (unknown [172.16.66.33])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id D7AB940920E2;
-	Tue,  1 Dec 2026 17:24:32 +0800 (CST)
-From: Luo Liu <Luo.Liu@cixtech.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	dri-devel@lists.freedesktop.org
-Cc: Ayan Halder <Ayan.Halder@arm.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	Wuyi.Shen@cixtech.com
-Subject: [PATCH v7 3/4] drm/komeda: Use the bridge connector
-Date: Tue,  1 Dec 2026 17:24:31 +0800
-Message-Id: <20261201092432.387696-4-Luo.Liu@cixtech.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201092432.387696-1-Luo.Liu@cixtech.com>
-References: <20261201092432.387696-1-Luo.Liu@cixtech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9E9606A680
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9E9606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=IWnQarPu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2403070942; d=yunsilicon.com; t=1796117102; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Jy5ex3zi47ymjcdNf1gs/PbG7sYdkjdospEkPJVbeeM=;
+ b=IWnQarPuPKMn+tV9TFQP3ItFtEo0U0grczK0p0ZPptNHgoosrLGxjsbfedqXF8H1yE5Kz0
+ 0uhZfK/AP4eOIzaIA6razCiR0z2xmd4mlPt0P8BAFr148WXIkAJwS6tae0FF5K/wdlkp74
+ pg8IvmFrqrzzXrw4AhkYq0qaf7+wG8nmvfR12H9J+HegFf05eGYpK+uEfiVw7egn3UAjNl
+ lRjmI5Ia0vr+FeAvDgSNznWvJJ0qkeuEa8Vvke6kn8wYXeGdsowEYo7J6dCM6uXQD8p3S4
+ Q8PZiW63WEMTH8aOWobDwaHL0HNAeWjHEkleBgkA1Hm6lWcLMsZblw9ffGrhag==
+To: "Jason Xing" <kerneljasonxing@gmail.com>
+Received: from [127.0.0.1] ([183.193.56.176]) by smtp.feishu.cn with ESMTPS; Tue, 01 Dec 2026 17:24:59 +0800
+Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@google.com>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, 
+	"Leon Romanovsky" <leon@kernel.org>, 
+	"Junxian Huang" <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
+	<linux-rdma@vger.kernel.org>
+From: "Xin Tian" <tianx@yunsilicon.com>
+Subject: Re: [PATCH v2 04/11] net/xsc: query HCA capabilities and reset function
+References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145721.70868-5-tianx@yunsilicon.com> <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
+Date: Tue, 1 Dec 2026 17:24:58 +0800
+Message-Id: <132cbf05-a194-4e2e-bc36-6dc27d70a6c2@yunsilicon.com>
+User-Agent: Mozilla Thunderbird
+X-Original-From: Xin Tian <tianx@yunsilicon.com>
+X-Lms-Return-Path: <lba+26b0e926c+a16ba9+vger.kernel.org+tianx@yunsilicon.com>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,110 +72,114 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E1:EE_|SEYPR06MB5790:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 318c3940-ab58-4690-2301-08df4f8ce9e8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|42112799006|82310400026|376014|1800799024|7416014|36860700016|22082099003|18002099003|56012099006|261009220027099003|261021121427099003|261022075727099003|261009221227099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261009221727099003|261102123227099003|261009223327099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	V+jmOxWyF9V8wV3KpkOzVwMlhN4ZNq5kpXS01ufVZqwOgWrgnhKNR/gsFkZEf9pqYLtCrfIlyngnf6GY1EBjVBIafsNYJ4+HJTR2c035iBgbHBgnxk6YgYUeBGsArAvAA+M3XzIzpAIQGt4+7347cirKPYN7LRXw+f0oaHafgaBRAKnPhWw1i4wTlccUQ1llhtoFzJpWdgkA/5aIVo3Kc6w8bYx3JCU2LImqj3sKqfZ1tDfaMg6PrAaSgqY+dEPfXx7hEwPyZnY5kflFbQ3AHoyTiMQ8zQ4W4DCtkZkn900BWTkajI4dqMr5edhbVRlDumh18owwN20MbT0UOaruMpfsf28ky6NiWoQi5WwNU8jz/70P3tm5VOEqLYRK2DFmtlG5yzHh2yBobVhNaoXnAHLR7pisq3CERzdCIkcUIeg8W4k3DEuWWoWuH/MACxa2VS8d4RzrTI7DxCS6q7fd1wDmGM7JWR/tNfhRBz8UtXHFBCUui0Hql3mEwvc7pB/JRhIYo/xCGzY24SI7JmNI9bXIXUerRQ4kxEtnCqBZzfZodf66fICtU1a125qUxL7sQR91nvHGJ+JdxUOsLViIgk3UEN8oREy57jYXdpy48yqxskGM3PQZ+dVpj9J7RH3UP8n9T+fFPazNhsAgWH24WACuPG6e2GptUZpZSuVxcyFORV332DubGeCPa4ThY+kIr79K3PpN9IKtrkvS2/wCuQ==
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(42112799006)(82310400026)(376014)(1800799024)(7416014)(36860700016)(22082099003)(18002099003)(56012099006)(261009220027099003)(261021121427099003)(261022075727099003)(261009221227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261009221727099003)(261102123227099003)(261009223327099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	A5WdXZQvBPH8t3k34j02Qw4gDwKPVcqyreVzRq80l52XF0aqApdlkYIJBGUutnE09eV1bxRKDE628m1sYgr33d0soIHcPfDcZoGAVBDKD1HOgz365QJVK5GQBQUzYpM1d/vNCSTpEKeDiXsdnAXwBYpzF2CL/0V6aEDEk9iskVAwTdSjmGCDiwVvJpnhdQwF9Z1qBsDMWfKUtxfBncb4bSWuXLVeszZk98B5CFesiC5Wt05dF1XamSz4gMu7hEUTU4ZvmQT/I7rNYyVOuggm4WicLN7WbMzHrTbWBQcs3/+yEPrAIdl01HopTR0f5bZ1hoLPXdcAGf+dODCm1gNKirSr5mhhHTpH0WVDy1WSMBjEmxHrOwZfL5kBp+a8wlV8pjzlJ87vs0wH0TfGcB9z+NdSwv0TzLXgxbHkNVnriMl2ZDCcpCcluLLfqP2npFrC
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:24:34.6544
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 318c3940-ab58-4690-2301-08df4f8ce9e8
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SG1PEPF000082E1.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5790
+Mime-Version: 1.0
 
-Bridges following the new DRM bridge model no longer create a connector
-themselves: the display driver has to attach them with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR and create one connector for the whole
-chain with drm_bridge_connector_init().
+On 11/29/2026 3:48 PM, Jason Xing wrote:
+> On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> =
+wrote:
+>> resources
+> Please say more than one word :)
+>
+> I just saw you CC'd the kernel mailing list. Please trim it in the
+> next revision.
+ =C2=A0 I'll reword the subject into a complete sentence and drop the
+ =C2=A0 linux-kernel CC. The split subject you saw was a send-side folding =
+bug
+ =C2=A0 in our SMTP script (not git send-email); already fixed on that side=
+.
+>> Query the firmware HCA capabilities needed by the ethernet driver and
+>> reset the function resources during probe.
+>>
+>> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
+>> ---
+>>   .../ethernet/yunsilicon/xsc/common/xsc_core.h | 18 +++++
+>>   .../net/ethernet/yunsilicon/xsc/pci/main.c    | 70 +++++++++++++++++++
+>>   2 files changed, 88 insertions(+)
+>>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/dri=
+vers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
+>> index a6f0149ed..1ffbc2daa 100644
+>> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
+>> @@ -24,6 +24,18 @@
+>>   #define XSC_PAGE_SHIFT_4K              12
+>>   #define XSC_PAGE_SIZE_4K               (_AC(1, UL) << XSC_PAGE_SHIFT_4=
+K)
+>>
+>> +struct xsc_caps {
+>> +       u32             max_cqes;
+>> +       u32             send_ds_num;
+>> +       u32             recv_ds_num;
+>> +       u8              log_max_qp_depth;
+>> +       u16             msix_base;
+>> +       u16             msix_num;
+>> +       u32             nic_caps;
+>> +};
+>> +
+>> +#define XSC_CAP_MAC_PORT_MASK                  GENMASK(15, 8)
+>> +
+>>   struct xsc_cmd;
+>>
+>>   struct xsc_core_device {
+>> @@ -33,6 +45,12 @@ struct xsc_core_device {
+>>          void __iomem            *bar;
+>>          int                     bar_num;
+>>
+>> +       u8                      mac_port;
+>> +       u8                      pcie_no;
+>> +       u8                      pf_id;
+>> +       u16                     glb_func_id;
+>> +
+>> +       struct xsc_caps         caps;
+>>          struct xsc_cmd          *cmd;
+>>   };
+>>
+>> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/ne=
+t/ethernet/yunsilicon/xsc/pci/main.c
+>> index 9b08580f5..42c5a1bae 100644
+>> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+>> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+>> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
+>>          return err;
+>>   }
+>>
+>> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
+>> +                                struct xsc_caps *caps)
+>> +{
+>> +       struct xsc_cmd_query_hca_cap_mbox_out *out;
+>> +       struct xsc_cmd_query_hca_cap_mbox_in in;
+>> +       int err;
+>> +
+>> +       out =3D kzalloc_obj(*out, GFP_KERNEL);
+>> +       if (!out)
+>> +               return -ENOMEM;
+>> +
+>> +       memset(&in, 0, sizeof(in));
+>> +       in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_QUERY_HCA_CAP);
+>> +       in.cpu_num =3D cpu_to_be16(num_online_cpus());
+>> +
+>> +       err =3D xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
+>> +       if (err)
+>> +               goto err_free;
+>> +
+>> +       xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
+>> +
+>> +       caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
+>> +       caps->send_ds_num =3D out->hca_cap.send_seg_num;
+>> +       caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
+>> +
+>> +       caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
+> xdev/caps is allocated via kzalloc, so caps is already zeroed.
+>
+>> +                        FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
+>> +                                   out->hca_cap.mac_port & 0xff);
+> mac_port is an u8 field. 0xff should be dead code here?
+>
+> Then 'xdev->mac_port =3D out->hca_cap.mac_port;' is fine.
+>
+> Thanks,
+> Jason
+Right, I will just assign mac_port directly and drop the dead mask/field.
 
-Convert komeda to that model, so it keeps working with bridges that
-have moved to the new one.
-
-Select DRM_BRIDGE_CONNECTOR for drm_bridge_connector_init() and
-DRM_DISPLAY_HELPER, as the bridge connector is only visible when the
-display helper is enabled.
-
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
----
- drivers/gpu/drm/arm/display/Kconfig              |  2 ++
- drivers/gpu/drm/arm/display/komeda/komeda_crtc.c | 12 +++++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/arm/display/Kconfig b/drivers/gpu/drm/arm/display/Kconfig
-index 415c10a6374b..d88fdd3808be 100644
---- a/drivers/gpu/drm/arm/display/Kconfig
-+++ b/drivers/gpu/drm/arm/display/Kconfig
-@@ -6,6 +6,8 @@ config DRM_KOMEDA
- 	select DRM_CLIENT_SELECTION
- 	select DRM_KMS_HELPER
- 	select DRM_GEM_DMA_HELPER
-+	select DRM_DISPLAY_HELPER
-+	select DRM_BRIDGE_CONNECTOR
- 	select VIDEOMODE_HELPERS
- 	help
- 	  Choose this option if you want to compile the ARM Komeda display
-diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-index fad278d6ec18..2f277aef0237 100644
---- a/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-+++ b/drivers/gpu/drm/arm/display/komeda/komeda_crtc.c
-@@ -15,6 +15,7 @@
- #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
- #include <drm/drm_bridge.h>
-+#include <drm/drm_bridge_connector.h>
- #include <drm/drm_panel.h>
- 
- #include "komeda_dev.h"
-@@ -616,6 +617,8 @@ static int komeda_attach_bridge(struct device *dev,
- 				struct komeda_pipeline *pipe,
- 				struct drm_encoder *encoder)
- {
-+	struct drm_device *drm = encoder->dev;
-+	struct drm_connector *connector;
- 	struct drm_bridge *bridge;
- 	int err;
- 
-@@ -625,11 +628,18 @@ static int komeda_attach_bridge(struct device *dev,
- 		return dev_err_probe(dev, PTR_ERR(bridge), "remote bridge not found for pipe: %s\n",
- 				     of_node_full_name(pipe->of_node));
- 
--	err = drm_bridge_attach(encoder, bridge, NULL, 0);
-+	err = drm_bridge_attach(encoder, bridge, NULL,
-+				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (err)
- 		return dev_err_probe(dev, err, "bridge_attach() failed for pipe: %s\n",
- 				     of_node_full_name(pipe->of_node));
- 
-+	connector = drm_bridge_connector_init(drm, encoder);
-+	if (IS_ERR(connector))
-+		return dev_err_probe(dev, PTR_ERR(connector),
-+				     "bridge connector init failed for pipe: %s\n",
-+				     of_node_full_name(pipe->of_node));
-+
- 	return 0;
- }
- 
--- 
-2.25.1
-
+Thanks,
+Xin
