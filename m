@@ -1,125 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130819;
-	b=NsB8/s7nItblYz98Is7X9UzarHa0yHQdFExEZBcbxD/PBsRXp3wB7seyrBFfpxY1OfS0
-	 OzEMUGWS/8zuu1lRTPHBNoRcUTXIL65lypnaSIz0d8JCIn4xoWoVLyULybuP2i/Pd4qoT
-	 XGBz9E2gncj4r8P7J3vZJXJbITlak6p1j85CPT4DeEYG+YiubSjwvKKDYf5HmpFB81vxt
-	 /J0WOLzvL26kAeXWRSrIQEsBxPv0uVTqSOm3+nOPxu/Nz7t1fwB5+jQZYYs1yaaio7Koy
-	 UMjOFUAZTcvkZ7KDsLh2Kgg3ps1BxEL+Ab+J17bpq0TsitkUAHoFm+v9CP15JrwuHjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-	b=QZnEA/j3sVrvdmIM0eVrfx7BeSlRdCGbOHDO3/S0lZPPN9/fF44G052KpDXSq3MwOdH+
-	 RQucKRq5VVgRL5ZQtkgPT0dc9BJC63+Nm5p72lLycb8cNs+CWFblqbfJvCnSv6TD8B2R7
-	 q2KMw/ENWhrHCO9X5uSiiCxGbq75KkYnEVXHI5vzuOzaFn0LJmwWc3eCu8euWKOIrMf6y
-	 l/eG8rRW04fIU6I+aeNyAXgbjaRjYT1oPeH4sGEAC5qKNVcnXy5HkahjI5r+l3cP/oeqH
-	 nvswbjExIUnY2dwPZJSJM+Nx0+gtJqBXPqGYH8JzPkud6tcp3nToKYV3ar9aMud7Teg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HOlHCUgv;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796130863;
+	b=MmTscJ5xeqVwjH4wN9q5j7PLMzYx2udd6jm9LwG1C66c82m+U3IKKiReu+vm3Xi6lFmf
+	 0eUvoRl74IDdniRGk5s4wQGHSGbX+9T2zCT8akKH9UGJNPS6jLC8IFChrCWb3bDtQMDLz
+	 RUUHT1ocE4ZN7BYj1JZ34LLSxAPVXSyDcrot0qtaHtoZCrDAy/1LQfGhnU8c0ofkFH4UT
+	 f2IcQu0kw+HsaDMl19+jEORgMUwuNqZ40sHgwNlsJprS/gBzum9aVEhu/crU4FpActY2I
+	 QhTr6OdrxQcvFyHvvNntF1GyA6dIyDi49Gl+PKWg4SvKyHpNxBkNjh8OItIQ5ZIPR2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130863;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0oW6F0e1flNpon3v4IKhE/ScG3dz00IaOe4/cEHsNSI=;
+	b=1B7hqxNb5SqpVxx+hy3tXEryhCj/+QGm7M2STx+8dJMTB5uSSg5hv2QFsZnvuakS5nem
+	 QTgTlIVQPutlvFb//UeLvSym+OVn4mIvZg5dW9XzOxaqFMqR4ZUbHTJr/deFaV7yCjzkM
+	 KW+dfJy+25AWTifnYwncAC6pjy72o1pvNc4rxggcbkHhK9qOS1M1dCiay+pU9KyPGtg+3
+	 oAxvlXqBCQ+XLZpU1iX7m4v4F16Hbjcsq/WvPZqEnvZTVBDD99GNLoRDtzEfORiDr3uBD
+	 phDLtUEPo+HaYmhKUHyar584qJn8PRNQEiE4mTAx7W68D/o7uzdCQWzIBY1UHPOE0wQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jR3jmC3j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636CF606A31A;
+	Tue,  1 Dec 2026 13:14:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jR3jmC3j
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796130863;
+	b=dhkHT6Ze4LsZLPF9695d0BlD8JD8xIM1lZqqpDvS/YEQFj9kPRzyEga9SGUt3tN+RITX
+	 Q22MOsBUMKU+G9xkAFuuWq8e4jNn9cZtR+BUVgB0f7VdogYxe6d8iqb5huuzvyfyUsS3n
+	 gg6LNn/ETJoGGI6nr40cQEuFEx2/86kyvt7PV6Bdow1b7swelrrRuouqE9Qf1lodEc8l2
+	 XGw89pFdZwL0YJvvDp8/9lpNlvpsHx8XziWyMTi7CP8wAAKd6IPluEyS+SvjkXou29sa5
+	 jfiZUHcP0I8P7e67taBqcFk2QJwUlGgxhid15+YKgZ1ea73pPzWdPBy5xlD3cb2t0bA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796130863;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0oW6F0e1flNpon3v4IKhE/ScG3dz00IaOe4/cEHsNSI=;
+	b=gEwg/hGO+/hQLa1PcoYf9q8djjobrItNvyKO2JlgVhVuW0TjwfcELJe2WoaO+wDT41YK
+	 Ju7boLS0j8xwjuzyNEV07k1cZTBv4BjrrN/yi+NWCjvMs46Y3U4MnDI2ksfr9XJd39on3
+	 AKVoP++Ij+aCXCWewthblKDDfBVAqw8ktAnjgvoJST1fktH5dsHvJBdwrNSJjbvkGYxFv
+	 skuOrABK36d4kdacbIdmOP3+64rskkZT1fTTvzazfrrrYsTH+9C9UG6MLBXNRS1c4HX3W
+	 UsVEYq0bMkW7itXl5eCQ6MCQ0f2VqlR7yAhc+l+2o/Gkc2byieTnELU7Ii4HipBkwAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD25606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:13:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HOlHCUgv
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f11b4d6484so5453635ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:13:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796130818; x=1796735618; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-        b=HOlHCUgvqOPoXNNrwodRYqYvrd97ab9gsu7LvCZvgamp+zOtAA5XQSzcIyuR3xNL1A
-         n0Wny6P0zstKazawR6H3hTkgXak21R0nXhAaxJXviFYGcjsCimH6u3+8fv1Geimb5BY7
-         ziSio6la6Jz4BfeJL7hdJ69FjtNWOrSsw4jRV079n0OSQzDgoNvJB29putQuiSwYhxtB
-         qTuSJoygGXDuFYGmSktRP17/P/Nrs+eoRS5C57q4yQhRDjbjksOwuJmTuDGh9kdzGcb/
-         N07IHVn4xqGyeUXaKVw/58s0Ur38hFDjS6XW7JT8I+ovMBXK8JScQ6rBj73k4loBk8bl
-         YB9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796130818; x=1796735618;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2b+r4U0F9VXUGY+X+XFeC9ej2DIUz8PL3pS5Rc16ue8=;
-        b=wL/g/vuYGQBUKKojmVc/oCVrJ+vy5rWsVAMBGltBQWliXYZNNdZJYqjE3PxsmOu0RJ
-         dRekTZCYctqF8omgg7guonK3mUi81Wxly9VbnMT4hX4Lc3Rfoc7/qm08IV3ZYtcyReLt
-         VCh6aY+K+bxFXyEPVO7Bi94Q4NuFIJYCID5S1BGhzOWva78XTZm+4ybAwVYYNyeeWd1f
-         BJEgZ+66Cbd1/oq2t6SQnU6t0J9nKbjjSrkIY9b/+kMsujnMGVSTi54s9akXxwOqnfW+
-         Qg6uhx49PQlstuBWIrkfc7I4EtpOioXpx9Qhh33mKQTafetviRak2UokERW+XeRtDexX
-         ACVg==
-X-Forwarded-Encrypted: i=1; AL+hErEg4pCdvdTWEo+NY6KLuIik4ycaCRlhkRrOKeQMlQ1VwdVKMREkW3GRGIBVmjsVl/pL5DrjfEnfaUGzPLA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lxa87i1M2lO3uCLw9ib7fSD8huqj8iHX4IdHvVVod5kNcuwHQ
-	2Ryj7rmZIR0kXRrpAbqUdyO5NC3Uz4yy6El/pl3okuufiVgKKqfiue4q
-X-Gm-Gg: AZFdTZcQrmZwZJHrI1dyur7EOeFTO4SCOA5CjnhNajuODbmPtRn07/8oAU+Y9G9dN4/
-	WBOZRN7MTeicmP+MkZPEJip2mE5IoiT8fUcTltSj+VJb2uJ5KDMa9ti097Ue8EWjYapmkMf7Kno
-	vqlzEbvzC9Z2Xd/I26qHnX7O0YNSbCcJTUKdC8DdtIdWdrR6mfabgSRjSAL6p1WfHmoU9l9GTAF
-	meoX7mPH2ah3ChRo50JawJdn63jzeZywC0YnMt7NiNNwIp29QI/0go0efNv4j6F3Ziq5yY7cQrM
-	J6rq7ZPGBKJLUv3oYHOJT0qB4P6eUAegInxCUdmHwZflzWPx17Lqc+TExTE8pBG4lgx83XifCKt
-	7iDejXZM2Pb5mW6gTJV8gmohjF0RighAigoFNBddZq0oR8JBOagZ6bdgXG/PFVDznyheacOcVs1
-	RVmffwsNKyzBIh6swWkF3+szLvU0rEp5eAI/9WRpQxybWz9uAfe4PgudIhYdPVoTBaanP4wf1MH
-	Z7zm/d5xguFGtgfww4c9Up78gqM3oMcJ0QNDPv4H4IEG+wa1l8+486amWEa4BOAqdfgqMSWlesV
-	myTr8KSho4NbYPx5nMFGxt7KhveHXET5+5lqxeVC24B1+yA=
-X-Received: by 2002:a17:902:d2cf:b0:2ef:da10:beaa with SMTP id d9443c01a7336-2f03ef6f937mr567104585ad.1.1796130817686;
-        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
-Received: from localhost.localdomain ([129.126.148.243])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe7f9d1asm84313995ad.54.2026.12.01.05.13.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:13:37 -0800 (PST)
-From: Chuanhua Han <hanchuanhua802@gmail.com>
-X-Google-Original-From: Chuanhua Han <hanchuanhua@xiaomi.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
-	Michal Hocko <mhocko@kernel.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Yu Zhao <yuzhao@google.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	Chuanhua Han <hanchuanhua802@gmail.com>,
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: [RFC PATCH 5/5] mm/mglru: update the docs for the per-VMA lock walk
-Date: Tue,  1 Dec 2026 21:11:35 +0800
-Message-Id: <20261201131135.2914944-6-hanchuanhua@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 08E0E1F00893;
+	Tue,  1 Dec 2026 13:14:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130863;
+	bh=0oW6F0e1flNpon3v4IKhE/ScG3dz00IaOe4/cEHsNSI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jR3jmC3jcdMT8DZYMMQTHL6PJ4gKtb8AGoNlF3ingnKLnfyc9WrociygMaVr9vxx0
+	 qr/O70zIWu0UgxbL+ER/BEzpzaxfRXLf49FNoKfipxCHLQ3ycOUrrlau4b12jnU+fD
+	 3umxgBBMJvqU6f0vek15rghBFXvao2hRh3Yb5dSX1GjADKriBG3xyEkwAoyXxhpnJw
+	 uxFE9oPhW8CXjyUPkIU4NVVwjK7Ka7/5hMRHIFkRKDZD22FYLcHu3iSTILNb5DUzjc
+	 tc8TTkb1QpVnzuodI8YbgFxXKBnqLXjWT48uYkE9gt0DIrkbn3q0BL+lIC5ULRt20c
+	 j1ijtxiANF65Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5C51E4EDC5;
+	Tue,  1 Dec 2026 13:14:20 +0000 (UTC)
+From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
+Date: Tue, 01 Dec 2026 13:14:19 +0000
+Subject: [PATCH] ksmbd: refuse to write to a handle that is not open for
+ writing
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,76 +83,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-ksmbd-write-fmode-v1-1-2848c4e5b36b@aclaesson.com>
+X-B4-Tracking: v=1; b=H4sIACvIDmsC/yXMPQ6DMAxA4asgz7WUZKCEq6AOhJhiUAKK+ZMQd
+ 2/ajt/w3gVCiUmgLi5ItLPwHDP0o4BuaOObkH02GGVKbZTGSYLzeCReCfswe8KqavXTWeWtsZC
+ 7JVHP5+/ZvP6WzY3Urd8R3PcHOxybMnUAAAA=
+X-Change-ID: 20261201-ksmbd-write-fmode-88a17b90d929
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Tom Talpey <tom@talpey.com>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
+ linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796130859; l=2835;
+ i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
+ bh=vcAlWtzrEiL36yYSNM8HQbZOblWoIQTgeCTZkMrYlxg=;
+ b=PBcVRCX+D4xbl7xQe0LVa1TGo+NX9xGKkVlO+p6T8H4Pck0QuyPUGsX30ABZ3F1PnyV3umJzq
+ ee9uljGBzGICFYytA419E4XczrgtiSFgZiGsTA25tQDB4mlCkACc+aS
+X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
+ pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
+X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
+ auth_id=1465
+X-Original-From: Andreas Claesson <andreas@aclaesson.com>
+Reply-To: andreas@aclaesson.com
+Content-Transfer-Encoding: 7bit
 
-The aging walk no longer takes mmap_lock, and walks each VMA under
-its per-VMA read lock instead.
+From: Andreas Claesson <andreas@aclaesson.com>
 
-Update the design doc, which says the walk calls walk_page_range()
-with each mm_struct, and describe the VMA lock handoff. Drop the
-warning in the admin guide that the page table walk can worsen
-mmap_lock contention, which no longer applies.
+smb2_create_open_flags() opens block and character device nodes with
+O_PATH, whatever access the client asks for, but the open still grants
+the requested access. A client that opens a device node in a share with
+FILE_WRITE_DATA and then sends a WRITE passes the access check in
+ksmbd_vfs_write(), and kernel_write() is called on a file without
+FMODE_WRITE:
 
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+  WARNING: fs/read_write.c:608 at __kernel_write_iter+0x7ad/0x9a0
+  Workqueue: ksmbd-io handle_ksmbd_work
+  Call Trace:
+   kernel_write+0x1f4/0x680
+   ksmbd_vfs_write+0x30c/0xcc0
+   smb2_write+0x1000/0x2050
+   handle_ksmbd_work+0xff6/0x2a30
+
+__kernel_write_iter() returns -EBADF after the warning, so nothing is
+written, but any client with write access to a share that contains a
+device node can trigger the warning.
+
+Check the file mode before the write and return -EACCES, as
+ksmbd_vfs_read() does since commit 2fd145f8865b ("ksmbd: refuse to read
+a handle that is not open for reading").
+
+Fixes: 8e2f6a0e2dc9 ("ksmbd: fix open failure from block and char device file")
+Assisted-by: Claude:claude-mythos-5-2
+Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
 ---
- Documentation/admin-guide/mm/multigen_lru.rst |  3 +--
- Documentation/mm/multigen_lru.rst             | 22 +++++++++++++------
- 2 files changed, 16 insertions(+), 9 deletions(-)
+Found with syzkaller, using local descriptions for ksmbd.
 
-diff --git a/Documentation/admin-guide/mm/multigen_lru.rst b/Documentation/admin-guide/mm/multigen_lru.rst
-index 9cb54b4ff5d9..5bab313284ed 100644
---- a/Documentation/admin-guide/mm/multigen_lru.rst
-+++ b/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -37,8 +37,7 @@ Values Components
- ====== ===============================================================
- 0x0001 The main switch for the multi-gen LRU.
- 0x0002 Clearing the accessed bit in leaf page table entries in large
--       batches, when MMU sets it (e.g., on x86). This behavior can
--       theoretically worsen lock contention (mmap_lock). If it is
-+       batches, when MMU sets it (e.g., on x86). If this feature is
-        disabled, the multi-gen LRU will suffer a minor performance
-        degradation for workloads that contiguously map hot pages,
-        whose accessed bits can be otherwise cleared by fewer larger
-diff --git a/Documentation/mm/multigen_lru.rst b/Documentation/mm/multigen_lru.rst
-index b532ce961371..f7d01ca152fc 100644
---- a/Documentation/mm/multigen_lru.rst
-+++ b/Documentation/mm/multigen_lru.rst
-@@ -118,8 +118,8 @@ generation when it finds them accessed through page tables; the
- demotion of cold pages happens consequently when it increments
- ``max_seq``. The aging uses page table walks and rmap walks to find
- young PTEs. For the former, it iterates ``lruvec_memcg()->mm_list``
--and calls ``walk_page_range()`` with each ``mm_struct`` on this list
--to scan PTEs, and after each iteration, it increments ``max_seq``. For
-+and walks the page tables of each ``mm_struct`` on this list to scan
-+PTEs, and after each iteration, it increments ``max_seq``. For
- the latter, when the eviction walks the rmap and finds a young PTE,
- the aging scans the adjacent PTEs. For both, on finding a young PTE,
- the aging clears the accessed bit and updates the gen counter of the
-@@ -163,11 +163,19 @@ An ``mm_struct`` list is maintained for each memcg, and an
- ``mm_struct`` follows its owner task to the new memcg when this task
- is migrated.
+Tested on ksmbd-for-next (87ff512becd4) in QEMU with KASAN. The
+reproducer opens a character device node in a share with
+FILE_WRITE_DATA and sends a WRITE; a second one does the same with a
+block device node.
+
+Without the patch both give the warning above and the WRITE fails with
+STATUS_INVALID_HANDLE. With the patch there is no warning and the WRITE
+fails with STATUS_ACCESS_DENIED. A WRITE to a FIFO, which is not opened
+with O_PATH, succeeds as before.
+
+I also sent FSCTL_SET_ZERO_DATA, FSCTL_SET_SPARSE, FSCTL_COPYCHUNK_WRITE
+and FLUSH on a device node handle. None of them reaches kernel_write()
+and none gives a warning, with or without the patch, so WRITE is the
+only path I found.
+
+I did not add a stable tag. The warning is the only effect, as nothing
+is written. Please add one if you think it is worth it.
+---
+ fs/smb/server/vfs.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 35d449ee3dae3..7340691609f9e 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -564,6 +564,12 @@ int ksmbd_vfs_write(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		goto out;
+ 	}
  
--A page table walker iterates ``lruvec_memcg()->mm_list`` and calls
--``walk_page_range()`` with each ``mm_struct`` on this list to scan
--PTEs. When multiple page table walkers iterate the same list, each of
--them gets a unique ``mm_struct``, and therefore they can run in
--parallel.
-+A page table walker iterates ``lruvec_memcg()->mm_list`` and walks
-+each ``mm_struct`` on this list one VMA at a time, calling
-+``walk_page_range_vma()`` on each VMA it locks to scan PTEs. When
-+multiple page table walkers iterate the same list, each of them gets a
-+unique ``mm_struct``, and therefore they can run in parallel.
++	/* A device node is opened with O_PATH, whatever access was granted */
++	if (!(filp->f_mode & FMODE_WRITE)) {
++		err = -EACCES;
++		goto out;
++	}
 +
-+A page table walker holds the per-VMA read lock of the VMA it walks,
-+not ``mmap_lock``, so a writer to an ``mm_struct`` only waits for the
-+walk of the VMA it modifies. It skips a VMA that it cannot lock
-+instead of waiting for it, and a later walk ages its pages. Within a
-+page table, it hands the VMA lock off to the next VMA in that table:
-+it locks the next VMA before it releases the current one, so the
-+page table stays valid.
- 
- Page table walkers ignore any misplaced pages, e.g., if an
- ``mm_struct`` was migrated, pages left in the previous memcg will be
--- 
-2.34.1
+ 	if (!fp->is_posix_ctxt) {
+ 		err = check_lock_range(filp, *pos, *pos + count - 1, WRITE);
+ 		if (err) {
+
+---
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+change-id: 20261201-ksmbd-write-fmode-88a17b90d929
+
+Best regards,
+--  
+Andreas Claesson <andreas@aclaesson.com>
+
 
