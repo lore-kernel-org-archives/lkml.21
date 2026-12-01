@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138530;
-	b=SxRWhKbWLMSRCHAwfi4k4aOWJx64si5uaTojSQmqCaRpX9a9b7L66LMtkKHflyJAsGZt
-	 VOMmp+w0Hh+k+dmeiqIzycgLlLOFG7hKUY0wYtZezpYSoxD4FGKz4iA0CoNPcqwr9XTYH
-	 L1YbW8P9+UVp6WryaCC/JO/BDfQvi9dbkUKe0ikX1YH4l9gkugtbKCaY7J8v9oLUrpW4/
-	 3HaIKCCwNU1oP3ambABiDu9uWRJP+9ydpO2me/VNzwPoxOmJtm3ukSthEwC+cglNPpWd8
-	 Ih+gIx5qHktBH0DawMy8da0WVSBOQMkjfbdSWS2Gs/HwPP/5rz7Twp0MQdX2GLrlEEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138530;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=;
-	b=F91o8abeIPXAn2U37H5A2ca56i6b4pXHDp1YCHiAH624xYdpvJ2nh8CFgh8m0Okc/94U
-	 Mh9iUD4goVA4JspqJE135Dwt9zno9weF401fO9fKEqbfN2+7anQHParLr1DBLax7YW33l
-	 BGzkexsle4PeaM0wFCzTRvPvCfbXZfyhfDyS4VbikpufYti2SyKENVFtni+Wooq40Qajj
-	 Y2YQEYpt/ygW2h1LgbKfztxgfOWp1E6a8picAGhZwgpFgxklALfGQJPXgTpQj38OyItmR
-	 b2jyLilLX0osE9K3KZoeTc6X4PDShKHRxJ/0wvUCk1iBcEamtjWoweQ9x3Mn0Bmezpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GE96qB3g;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796138553;
+	b=gB/uQ8RSNMtJL2Bih0AnlbPYhlvI4f1oCIzqMUKy2e60ckYnLvwNjKRthOonO9P/hnd/
+	 2TnPUSwksKRRA87rzzOAeBUyQ3aT4rhsT+zvCjUlfr2b2R4Rr9WfQ4MkkAeQ8yCK3sWyZ
+	 r0TTGlXLv7ft3BlWD5c+1wVrFt6BJfzyECSURdn9bG/m2GAMzoqoht/8MgZk722LSux82
+	 lrWYkkl93NS6QENaKGBGDUEjpJ1d5delUsTJJWMthNo/KdlZFovAF7L10k8ETxr7xeMTL
+	 tNgHKaKlNwVk2PjkQU8N03Lgn6BTYudY2V1P30SwEzCfyCOIT2oX+EXSiTW7kswcn5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138553;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+Zn++mrrq91JvSeYzaGTyY6PksngOCof8ydp2fgFTyk=;
+	b=YBQu/DrHkbIv3xATZHUMYFwezrKsf0tz/Mzy89EBROWKe6TuyMuZK1T5myQMyNBa3yWm
+	 BJ3yNwPjVa4m0yHR1m5xtPrag2w7EjBow6FJJ55Icb+6Y08uFgsQ+16y0+TORobVP63P9
+	 MABZWivv4dRKR+2zv/5mWhN7oqIK1Tvg+9JQb2ZPbOKR38mEyT4VC9q0MfpXKsXVk6Bnb
+	 pc5Bf+2TvH9a7KQR10zQa4kwHJhs/qgvOJ9wF/e0f2pHSzJlJ2WoSzIdgsRYDOcdjH76N
+	 5YsVsqnHfSSU64ZtDaXH3/ozag7RNmOI76yuin7VxHDOecsmHGptHWqrn8lrdKlwIDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=i0HDaIFm;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0DE606A325;
-	Tue,  1 Dec 2026 15:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0DE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D08606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D08606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GE96qB3g
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2B8FD200033;
-	Tue, 01 Dec 2026 16:22:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796138523;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=;
-	b=GE96qB3gmRDkHdIBaYe3W+Ovq/9jYebGR0SEEt79XM1IZlTK2TN+BibRw0bsSFW6mv1mok
-	W7pcfNHAIsrOBE+QEwMKXzV2dwyLS+r5LAKjpHF/UwFNK+z9gQBsP9vhttzmfpM0IgiBki
-	O8PYBB/ISsy/qVQLMmPYFg25nIQzWEOeMO41c6tzOC7pv/hq2ihMtKWSbXoZyePLLgCGFZ
-	7Nw+64eyvOs2su8Wz+7RTkYsc7kv+H/coXl9YsTiFn1pRjhLK7fpQCJIWimasBVoIz37Y9
-	ru9WuWSKWRAvC/cEZahApAqFFdxnZvQ0qK8U/38Zx1bxzIX3zB2yWL4k7ZMDnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796138523;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=;
-	b=Nm3bY9jsIuzJrbuCF/1PEoFL/JHrHbfhXtulWTilo7hyZnF4p16H4QkoykFhPM7Tx8mqMx
-	wr6AsSqdj4L5PyU8uTtmq76cqJCQ+2W5aiTENyTM5aKbpKayRrnXC38CsnsndrfbEgqCZn
-	ENmxBDpovOBC32D48PHXuHDDecpHBHkTmuPMtAE7ng7gPcBCeVNRqH1g81O+tLkZJTuNEf
-	iPkRaI1hwlU69svHlxbm0XZ60/QwgqeNvu/oFjL5tfpPaVfBBf2KlQGSK4dUDGmz6IVCbk
-	KwIGRyI3+wd8lxGW9mtp+cu0CKXm7h4pqes60HzRRhZRud2pi/wMI/8tMlYXGA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796138523; a=rsa-sha256;
-	cv=none;
-	b=JQDD9PhEFs18fSPk4YxqjVi1oXB2XDjkwM1Lquu+lS6BWG75e3QBGRo7PLHPndqHzS7cvt
-	Nqz0PQhi22aiZGdwe5aacWcY4VI9K/XhKJ8f21tYwMb8U+NKNAccCMV1sTC95ntnWjHHDb
-	wi1m8R6zrl0ScaVvxRZAEFr5IivIXRko4EahvJ+cF+/NTJhF9iH2pXV+OG1bKumgoRfnVo
-	+/STcM3XtMNb/lXbylEUyF/eq4P0p1fQN5NezlGYYj/55BzuB5n/uou4NzcVv3zU5Ftqbp
-	EtDyv5pfwYjLk3bmbUtwJv8HXP0n7KcTSzvapXq2+qVP+maJklsfaqDpyh6cFA==
-Message-ID: <1edc1d929eef012db0ef006b693a027fcf3883fc.camel@pengutronix.de>
-Subject: Re: [PATCH v2] reset: Remove ARCH_HAS_RESET_CONTROLLER Kconfig
- symbol
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Andrew Davis <afd@ti.com>, Russell King <linux@armlinux.org.uk>, Catalin
- Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark
- Rutland	 <mark.rutland@arm.com>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>,  Paul Walmsley	 <pjw@kernel.org>, Palmer
- Dabbelt <palmer@dabbelt.com>, Albert Ou	 <aou@eecs.berkeley.edu>, Alexandre
- Ghiti <alex@ghiti.fr>, Arnd Bergmann	 <arnd@arndb.de>
-Cc: linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 16:22:03 +0100
-In-Reply-To: <20261120174751.49247-1-afd@ti.com>
-References: <20261120174751.49247-1-afd@ti.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=i0HDaIFm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796138543; x=1796397743;
+	bh=+Zn++mrrq91JvSeYzaGTyY6PksngOCof8ydp2fgFTyk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=i0HDaIFm5z44m+e2l7tvco6nALQMs88985PfD+V4vwVW5aeuJrCPPuOOiPYem547D
+	 9UHBZ+k5p4DbAuLw5kvoQL5rDam9KZZJnHB2eY4S94cK9yn4RCaSvldcgcNF4xtg76
+	 iJe0bviiTqnMb8TKDKPR7mJSdcV8z4meBPMQiAtS6n9OA4xhkR3383H7patx6mWoi2
+	 dPw5rzhgUpcZgLu7aJ/VevwFMmkiuGJ11SDTQFV3PZ3qOItE2vewQIpcPhqiM5GpmO
+	 y8Pn9XB/YQxYZYHGwzMqPTlM+J/Rhbb8rgtVxNlatfrpVPDjDzZlA67I1FtDxVqT0N
+	 OVU5YM42T+p/A==
+Date: Tue, 01 Dec 2026 15:22:18 +0000
+To: Jason-JH Lin <jason-jh.lin@mediatek.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, Project_Global_Chrome_Upstream_Group@mediatek.com, Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, linux-mediatek@lists.infradead.org, stable@vger.kernel.org, Chen-yu Tsai <wenst@chromium.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/1] soc: mediatek: mtk-cmdq: Fold the PA low half in write_pa helpers
+Message-ID: <hwOiSB3BdSJBZKrhT0G5pSjdztGu_UV8Oc-Klj2MGbY0P7lK1rnl_SRYPbX2qe_Xdhcrm7JOW1haqXfae21RpSqSgPkph_0fipl-AsMjnZ8=@protonmail.com>
+In-Reply-To: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
+References: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 48b63bd819e16d072e039aa0fb3d798114ce2a05
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,41 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fr, 2026-11-20 at 11:47 -0600, Andrew Davis wrote:
-> Many ARCH_HAS_* symbols change some behavior based on what an ARCH
-> supports, but ARCH_HAS_RESET_CONTROLLER is used only to set a default
-> for RESET_CONTROLLER. Those ARCH symbols that select this can skip the
-> middleman and directly select RESET_CONTROLLER, and many already do.
+Hi,
+
+On Tuesday, December 1st, 2026 at 1:25 PM, Jason-JH Lin <jason-jh.lin@media=
+tek.com> wrote:
+
+> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
 >=20
-> Replace all selection of this symbol with a direct selection of
-> RESET_CONTROLLER when it is not already in the selection list.
+> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() build the WRITE_S
+> target address as SPR << 16 | (arg & ~BIT(1)), but only load the SPR
+> with CMDQ_ADDR_HIGH(pa_base) and pass only the register offset as the
+> WRITE_S argument. When pa_base is not 64K aligned, its low 16 bits are
+> lost and the write lands at (pa_base & ~0xffff) + offset, while the
+> packet still runs to EOC without error.
+>=20
+> Fold pa_base + offset into both halves, so the SPR gets
+> CMDQ_ADDR_HIGH(pa_base + offset) and the WRITE_S argument gets
+> CMDQ_ADDR_LOW(pa_base + offset).
+>=20
+> Fixes: 40dc5bbad63b ("soc: mediatek: mtk-cmdq: Extend cmdq_pkt_write API =
+for SoCs without subsys ID")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
+> ---
 
-This part is what makes the "minimal builds without reset support"
-(mentioned further below) impossible on those ARCHes. I'm not sure if
-that is an issue for anyone or not.
+Reviewed-by: Roman Vivchar <rva333@protonmail.com>
 
-> When
-> RESET_CONTROLLER is also already selected we can simply remove the
-> ARCH_HAS_RESET_CONTROLLER without changing existing behavior.
-
-Ack.
-
-> Some ARCHs "select" this symbol when they actually "depend on" the
-> RESET_CONTROLLER framework to build, in those cases the indirect select
-> could lead to broken randconfig builds.
-
-How so?
-
-RESET_CONTROLLER is boolean and has no dependencies, so selecting it
-instead of depending on it should not make any difference.
-
-> In cases when it is not needed
-> for building the ARCH code, these selections can be removed to allow for
-> minimal builds without reset support.
-
-"... again."
-
-
-regards
-Philipp
+Best regards,
+Roman
