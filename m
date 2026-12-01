@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796117730;
-	b=2gcyGYuFxj93fVXGbv6Ghyx8KNfD5XDBWdPRAwzLAGVYz7DYhOftM1vRw5YK24v2Minj
-	 Br4RZtDSfYOT6kG/2Gqo0N4rtjDpN8pabCmewlht2htAuYv2JS07tT+4rnDuPgwJ1KPjj
-	 4PcaQQekjQtKAhn3+WxKnwFpliicqi6MoS2BNJYZLJAOvzi2Z8ILn307kW4PFHcB6aOBy
-	 eiodbNL09ODJlb7zt/2XhHTZMQ5CCzrnsLXgoFY/h/tu6XxYzuJQQ2utC39fx8NdtpIwt
-	 rq4lY0nq0Pf3DZ8B0DGekRiejtc6/g7URJaGz4im8DYSGOLSejwQcM1/irCX++hboPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117730;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=jYq+dxzPaWXZ/rsd/DdZDuUiegoGccvKIZHeSP3otWIatJs0kWhwfoAPQWz0RxITGvTb
-	 AXPeJUuFaOTJRN4SWKol7MULsZpcOSZ/Okb8wUHTX90q1t6Creh9IQQp0krr+fq5pacG6
-	 HfyFsN1MUj8kTAcd3CWfj/OHngGY98PxIX6xYEElwq6+VnTiDT12yv5WZXhl9gO05zUpL
-	 zg9gexjx7q4ijie7GtSrPFBVHyXw/WHUyjulc7FOA5BB40DnvAi7u8dbssJXv4hRKaB0x
-	 K2P1pOPqEi1NUPFVO/18T4/7x2jz9M162XUn/+9zJAzGFjQOOl1eVlXfn1k1GV2OH8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="Mw4Rsa/w";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117729;
+	b=zt2tM7q3GLujUYbivihhLz87dvscByobLuq6kHG7kKRoHNKcW6fwFqku/vyL4gi1kzI3
+	 QgOYBUrs4JTgTHLPdOoQfeyQD4kFHZTU+gGBiYmd9sXC59Hjy/dhRLF+BOc+s18SkADaE
+	 HsN7ZVw1wUzUcaJg0/N/pb8O59JKuwB035Yx2xQH7zWijA4uOIDA6rORvGm4nUxO1KE9n
+	 /hoX8ap2xic3V1iXPf5Pd7qh4+sqjIG/jiDQPYwRsRzXxHmeuR5PnoQ7EREsgM+99Hrbx
+	 XRYyHiZVJTO719BejbG+hzun9GXlawK98b2Ph22LjdtOjt5F01wmxXDRNGeqfQcko9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117729;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8aelul2aOqoOpTgeE6cvyXE+pjT+3ec4nRO+eYkbv28=;
+	b=nRbsAENbrMjE//tHQ0oTpJp1g7h0Rg13dYDqiqH+GSLE+1dgGar3FOAr3f0sK8hljs62
+	 eM0NxG2rFchdyR7D2rGkgnCaJyrYiaY24S9D1lLe7TLAJ5rjJxRobWQmM+Slk3Ky+P9vJ
+	 QaBDeg9uFM6yNCpEmOo3kDuCUsuNp5+PaQshIDJwaTrWt9UE4WCP3ipUJPGiufWI+uzaR
+	 olABzfWUCh7UWpC5bo2WKOq/AvY1kicdS1k2YKvwunNXjioP8gg9J7870i36AKBppLmi/
+	 vYWofDCoX3j3B73rf4FRie2nBuUI/iDI3Or7GgUIZiQE5ozrdgwBfkK95Sxs/Iiv4XQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JVH4r6ZY;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762DE606A325;
-	Tue,  1 Dec 2026 09:35:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762DE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EA8606A31A;
+	Tue,  1 Dec 2026 09:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Mw4Rsa/w
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6D4B9201B44;
-	Tue, 01 Dec 2026 10:35:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=Mw4Rsa/wvzicmdTSyyO2UzKJQCjOPBTyv3cbFn41hVogEEwlg4tpIatqMS4pDDqxcadm0l
-	QuovS+HUqLYKScKj7fLZb9QQ2LGKikS+gJ1/IyC/DtMufKcg4Jj4QFj0UCoFw7fP5ugG1X
-	WmNcWvZAKgu4k+qBeXE8w6AUgOWFFFw43o1FMVnaWZa5Pg0asZm9FEoFsDg+RBj1TwIkup
-	GK17RyOEjiexHQulNOdbDY8hZgLgkHNkFYv+EPqZFiqs6/wD2AFo3WzrLbUvlGupaUaGyH
-	fGrgwCHMvhVmyIiUIeJ1qdqXZPhY8H4DnCNib8RBNxlr+EAGjjwYHuBFA73uUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=cI6l3LC43fN9ZQlmh4RHhpB6lOJjruskeIrXcRdHa8JPC6FwvLaa7DDspn8Rn47TMxbRHK
-	5PERB2/dEVXh22eocCXiFPQ2FZhpFuJXZtDuP4mMqvSi4CrESdqFr3L6YMCfspdfkTXUB7
-	wIff0cr4/ophO6otuntI/xM614w2EOjsYPQC4DUqfI3k+sAUdG2sNvoEnhY/J2IpfZtyAS
-	lFlInJRNmCgaJCTTaQem3Rg09dGesefIfVbOfMyGa9kCH9ZAiDGelekB0sajbvEfVIWvg6
-	vtTFso58swEsAspq44UfPlLt3AkSdDzcpBSpfKZHYJbspaaT4sQ4Gkks260c/g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796117727; a=rsa-sha256;
-	cv=none;
-	b=SqeVlprvAe95edQoPu58mpxIRBZj4K5Hm+nEFATZt2lwgSkDIypiXwmlVkH8etLRHgPBsf
-	FOhiyNMYIGJx2Od6J8slNRPtHLw8dH9Nn1IP66vRkuQpK4oHaJxTiha7vSLNc1yPchNZBe
-	K61dGeCVoZsXlD+Ikv9FTUcRkIK2o0KTWUAstaOip92an/wSaUQKVMemGNETsoFTSE5gfm
-	lU/BDSnAe5zYW7IteubN0zv201z9yZRrtrb9Jv8U2lqntrHRnb8IHQQlqa5xUMzIcEvY2N
-	RDbrSfsGoSFFQg3yKrfMlYjeG7fC6eR66+3qyb+qYGI7umAp3UfQrljTgBQnmg==
-Message-ID: <2207b7c56435ea79eef57fb2b2152cd5cbbabf3e.camel@pengutronix.de>
-Subject: Re: [PATCH v8 6/9] phy: rockchip-samsung-dcphy: Name the
- transmitter helpers and ops
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jason Yang <jason98166@gmail.com>, Vinod Koul <vkoul@kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Guochun Huang	 <hero.huang@rock-chips.com>
-Cc: Michael Riesch <michael.riesch@collabora.com>, Sebastian Reichel	
- <sebastian.reichel@collabora.com>, Bryan O'Donoghue
- <bryan.odonoghue@linaro.org>,  Quentin Schulz <quentin.schulz@cherry.de>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:35:27 +0100
-In-Reply-To: <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-References: <20261127-dcphy-rx-v1-v8-0-9ddfef99221d@gmail.com>
-	 <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JVH4r6ZY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796117729; x=1827653729;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=8aelul2aOqoOpTgeE6cvyXE+pjT+3ec4nRO+eYkbv28=;
+  b=JVH4r6ZYT465530w9WON7QqlUNiESJ1g2uYN2xPM+nV6Yw16aUx2mvyj
+   oRoWsvUpsuSile7GmkKadl0CH+wZvebUxIEP8gEezZbYqu6mvpO2Plr/I
+   tKJ/JreNU3whMzrfwMf+f6uWpuXymthv1Q3w9OofihFV2L0C0+1RzfFCL
+   6X1PbCOBhtsqrWOWDyKeMn069NZ4A1RSQZIkxICLdkbTZxSpVappy7Ile
+   Z/8pYZQAINKns+JaUYDLVflO0QrmOlshfC5h/zOqCsT00qLVvpr8l5mxu
+   ZlkLgfUBmBOPfxQXlLQ01AQogr8kObjX2mO916PhhOjPCVEVDNNW+uHko
+   g==;
+X-CSE-ConnectionGUID: +fzhgmo7R0aE8H388pzKXA==
+X-CSE-MsgGUID: f2g6+0TpTaiW3pcmwLWwSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4838621"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4838621"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 01:35:28 -0800
+X-CSE-ConnectionGUID: L5+8u2DVTQC/YFM7zdk7YA==
+X-CSE-MsgGUID: 99oIVS2LSqmI+37P0us9Nw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13359628"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 01:35:24 -0800
+Message-ID: <52cf1381-d759-490e-aff1-b824372a77fe@linux.intel.com>
+Date: Tue, 1 Dec 2026 17:35:21 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,48 +72,505 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 18/18] KVM: selftests: Add Topdown PERF_METRICS test
+To: Zide Chen <zide.chen@intel.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+Cc: kvm@vger.kernel.org, Jim Mattson <jmattson@google.com>,
+ Yosry Ahmed <yosry@kernel.org>, Andi Kleen <ak@linux.intel.com>,
+ Stephane Eranian <eranian@google.com>, linux-kernel@vger.kernel.org,
+ Mingwei Zhang <mizhang@google.com>, Das Sandipan <Sandipan.Das@amd.com>,
+ Shukla Manali <Manali.Shukla@amd.com>, Xudong Hao <xudong.hao@intel.com>
+References: <20261124213901.120572-1-zide.chen@intel.com>
+ <20261124213901.120572-19-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261124213901.120572-19-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fr, 2026-11-27 at 15:47 +0800, Jason Yang wrote:
-> The block is a combo PHY: it exposes a transmitter and a receiver, and a
-> later change registers one struct phy for each. Prepare for that. Give
-> every helper that programs the master lanes a tx_ prefix, and move the
-> phy pointer, the lane count, the master reset and the PLL state, which
-> only the transmitter uses, into a struct samsung_mipi_phy that the
-> receiver can have one of too.
->=20
-> Name the phy_ops and its callbacks after the transmitter as well, so
-> that the receiver can bring its own rather than share these.
->=20
-> No functional change intended.
->=20
-> Signed-off-by: Jason Yang <jason98166@gmail.com>
-> Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-> Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 =
-2-lane IMX219, CSI0 2-lane OV5675+DSI
+
+On 11/25/2026 5:39 AM, Zide Chen wrote:
+> Add a dedicated selftest to verify Intel Topdown (PERF_METRICS) support
+> under the mediated vPMU.
+>
+> Verify across PMU versions and capability combinations:
+> - Positive Topdown counting.
+> - RDPMC Metrics Clear Mode.
+> - RDPMC (native and FEP), RDMSR, and WRMSR access to PERF_METRICS.
+> - Behavior when fixed counter 3 is absent.
+> - Behavior when PERF_CAP_PERF_METRICS is unadvertised.
+> - Host userspace save/restore via KVM_SET_MSRS and KVM_GET_MSRS.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
 > ---
->  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 193 ++++++++++++----=
-------
->  1 file changed, 103 insertions(+), 90 deletions(-)
->=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-dcphy.c
-> index d6acc3e2d448..7a62db810d4b 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-[...]
-> @@ -1596,9 +1608,9 @@ static int samsung_mipi_dcphy_probe(struct platform=
-_device *pdev)
->  	if (IS_ERR(samsung->pclk))
->  		return dev_err_probe(dev, PTR_ERR(samsung->pclk), "Failed to get pclk\=
-n");
-> =20
-> -	samsung->m_phy_rst =3D devm_reset_control_get(dev, "m_phy");
-> -	if (IS_ERR(samsung->m_phy_rst))
-> -		return dev_err_probe(dev, PTR_ERR(samsung->m_phy_rst),
-> +	samsung->tx.phy_rst =3D devm_reset_control_get(dev, "m_phy");
+> v10:
+> - Move Topdown metrics tests to a dedicated file to avoid bloating
+>   pmu_counters_test.c.
+> - Add coverage for RDPMC Metrics Clear Mode, host MSR access, and
+>   capability permutations.
+> ---
+>  tools/arch/x86/include/asm/msr-index.h        |   2 +
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  tools/testing/selftests/kvm/include/x86/pmu.h |   6 +
+>  .../selftests/kvm/x86/pmu_perf_metrics_test.c | 391 ++++++++++++++++++
+>  4 files changed, 400 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/x86/pmu_perf_metrics_test.c
+>
+> diff --git a/tools/arch/x86/include/asm/msr-index.h b/tools/arch/x86/include/asm/msr-index.h
+> index 18c4be75e927..851f5c6b9ade 100644
+> --- a/tools/arch/x86/include/asm/msr-index.h
+> +++ b/tools/arch/x86/include/asm/msr-index.h
+> @@ -331,7 +331,9 @@
+>  #define PERF_CAP_PEBS_FORMAT		0xf00
+>  #define PERF_CAP_FW_WRITES		BIT_ULL(13)
+>  #define PERF_CAP_PEBS_BASELINE		BIT_ULL(14)
+> +#define PERF_CAP_PERF_METRICS		BIT_ULL(15)
+>  #define PERF_CAP_PEBS_TIMING_INFO	BIT_ULL(17)
+> +#define PERF_CAP_RDPMC_METRICS_CLEAR	BIT_ULL(19)
+>  #define PERF_CAP_PEBS_MASK		(PERF_CAP_PEBS_TRAP | PERF_CAP_ARCH_REG | \
+>  					 PERF_CAP_PEBS_FORMAT | PERF_CAP_PEBS_BASELINE | \
+>  					 PERF_CAP_PEBS_TIMING_INFO)
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index be5eb2dd85aa..71e0b36089e2 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -106,6 +106,7 @@ TEST_GEN_PROGS_x86 += x86/nested_x2apic_test
+>  TEST_GEN_PROGS_x86 += x86/platform_info_test
+>  TEST_GEN_PROGS_x86 += x86/pmu_counters_test
+>  TEST_GEN_PROGS_x86 += x86/pmu_event_filter_test
+> +TEST_GEN_PROGS_x86 += x86/pmu_perf_metrics_test
+>  TEST_GEN_PROGS_x86 += x86/private_mem_conversions_test
+>  TEST_GEN_PROGS_x86 += x86/private_mem_kvm_exits_test
+>  TEST_GEN_PROGS_x86 += x86/save_restore_pf_stress_test
+> diff --git a/tools/testing/selftests/kvm/include/x86/pmu.h b/tools/testing/selftests/kvm/include/x86/pmu.h
+> index c06ac78db01f..8ffb26a1d824 100644
+> --- a/tools/testing/selftests/kvm/include/x86/pmu.h
+> +++ b/tools/testing/selftests/kvm/include/x86/pmu.h
+> @@ -50,11 +50,17 @@
+>  #define INTEL_RDPMC_FAST			BIT_ULL(31)
+>  
+>  /* Fixed PMC controls, Intel only. */
+> +#define FIXED_PMC_SLOTS_IDX			3
+>  #define FIXED_PMC_GLOBAL_CTRL_ENABLE(_idx)	BIT_ULL((32 + (_idx)))
+>  
+> +/* PERF_METRICS enable, Intel only. */
+> +#define GLOBAL_CTRL_EN_PERF_METRICS		BIT_ULL(48)
+> +
+>  #define FIXED_PMC_KERNEL			BIT_ULL(0)
+>  #define FIXED_PMC_USER				BIT_ULL(1)
+>  #define FIXED_PMC_ANYTHREAD			BIT_ULL(2)
+> +/* Fixed counter 3 reuses bit 2 for METRICS_CLEAR_EN (Intel only). */
+> +#define FIXED_PMC_METRICS_CLEAR			BIT_ULL(2)
+>  #define FIXED_PMC_ENABLE_PMI			BIT_ULL(3)
+>  #define FIXED_PMC_NR_BITS			4
+>  #define FIXED_PMC_CTRL(_idx, _val)		((_val) << ((_idx) * FIXED_PMC_NR_BITS))
+> diff --git a/tools/testing/selftests/kvm/x86/pmu_perf_metrics_test.c b/tools/testing/selftests/kvm/x86/pmu_perf_metrics_test.c
+> new file mode 100644
+> index 000000000000..07a6c948e4cd
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/pmu_perf_metrics_test.c
+> @@ -0,0 +1,391 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Test for KVM Topdown Microarchitecture Analysis (TMA) and PERF_METRICS.
+> + *
+> + * Copyright (C) 2026, Intel Corporation
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +
+> +#include "processor.h"
+> +#include "pmu.h"
+> +
+> +/* Number of iterations of the loop for the guest measurement payload. */
+> +#define NUM_LOOPS			10
+> +#define PERF_METRICS_TEST_VAL		0x12345678ULL
 
-Please don't use devm_reset_control_get() anymore. Use
-devm_reset_control_get_exclusive() directly.
+The sum of 4 metric fields is 0x114, which is far away from 0xff. Could we
+change it to an available value?
 
-regards
-Philipp
+
+> +#define SLOTS_TEST_VAL			0x12345ULL
+> +
+> +static void guest_test_rdpmc(u32 rdpmc_idx, bool expect_success, u64 expected_val)
+> +{
+> +	u8 vector;
+> +	u64 val;
+> +
+> +	vector = rdpmc_safe(rdpmc_idx, &val);
+> +	__GUEST_ASSERT(expect_success ? !vector : vector == GP_VECTOR,
+> +		       "Expected %s on RDPMC(0x%x), got %s",
+> +		       expect_success ? "no fault" : "#GP", rdpmc_idx, ex_str(vector));
+> +	if (expect_success)
+> +		GUEST_ASSERT_EQ(val, expected_val);
+> +
+> +	if (!is_forced_emulation_enabled)
+> +		return;
+> +
+> +	vector = rdpmc_safe_fep(rdpmc_idx, &val);
+> +	__GUEST_ASSERT(expect_success ? !vector : vector == GP_VECTOR,
+> +		       "Expected %s on FEP RDPMC(0x%x), got %s",
+> +		       expect_success ? "no fault" : "#GP", rdpmc_idx, ex_str(vector));
+> +	if (expect_success)
+> +		GUEST_ASSERT_EQ(val, expected_val);
+> +}
+
+There is a similar guest_test_rdpmc() helper in pmu_counters_test.c. Better
+move the helper into a common header and then avoid the duplication.
+
+Others look good to me. Thanks.
+
+
+> +
+> +static void assert_rdpmc_metrics_cleared(u8 vector, u64 val)
+> +{
+> +	__GUEST_ASSERT(!vector, "Expected no fault on RDPMC(0x%llx), got %s",
+> +		       INTEL_RDPMC_METRICS, ex_str(vector));
+> +	GUEST_ASSERT_EQ(val, PERF_METRICS_TEST_VAL);
+> +	GUEST_ASSERT_EQ(rdmsr(MSR_PERF_METRICS), 0);
+> +	GUEST_ASSERT_EQ(rdmsr(MSR_CORE_PERF_FIXED_CTR3), 0);
+> +}
+> +
+> +static void guest_test_no_perf_metrics(void)
+> +{
+> +	u64 metrics;
+> +	u8 vector;
+> +
+> +	/*
+> +	 * When PERF_METRICS is not exposed to the guest, all accesses
+> +	 * must fault (#GP): MSR_PERF_METRICS, GLOBAL_CTRL bit 48,
+> +	 * and RDPMC of metrics type.
+> +	 */
+> +	vector = rdmsr_safe(MSR_PERF_METRICS, &metrics);
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	vector = wrmsr_safe(MSR_PERF_METRICS, 0);
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	vector = wrmsr_safe(MSR_CORE_PERF_GLOBAL_CTRL,
+> +			    GLOBAL_CTRL_EN_PERF_METRICS);
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	guest_test_rdpmc(INTEL_RDPMC_METRICS, false, 0);
+> +
+> +	/*
+> +	 * If RDPMC Metrics Clear capability is set without PERF_METRICS,
+> +	 * setting METRICS_CLEAR_EN in FIXED_CTR_CTRL must still #GP.
+> +	 */
+> +	if (this_cpu_property(X86_PROPERTY_PMU_NR_FIXED_COUNTERS) > FIXED_PMC_SLOTS_IDX) {
+> +		vector = wrmsr_safe(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +				    FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX,
+> +						   FIXED_PMC_KERNEL | FIXED_PMC_METRICS_CLEAR));
+> +		GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +	}
+> +}
+> +
+> +static void guest_test_no_slots_counter(void)
+> +{
+> +	u8 vector;
+> +
+> +	/*
+> +	 * Without fixed counter 3, all metric fields are reserved: reads
+> +	 * return 0, writing 0 succeeds, and non-zero writes #GP.
+> +	 */
+> +	GUEST_ASSERT_EQ(rdmsr(MSR_PERF_METRICS), 0);
+> +
+> +	vector = wrmsr_safe(MSR_PERF_METRICS, 0);
+> +	GUEST_ASSERT_EQ(vector, 0);
+> +
+> +	vector = wrmsr_safe(MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	vector = wrmsr_safe(MSR_CORE_PERF_GLOBAL_CTRL,
+> +			    GLOBAL_CTRL_EN_PERF_METRICS);
+> +	GUEST_ASSERT_EQ(vector, 0);
+> +
+> +	vector = wrmsr_safe(MSR_CORE_PERF_FIXED_CTR3, 0);
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	vector = wrmsr_safe(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +			    FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX, FIXED_PMC_METRICS_CLEAR));
+> +	GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +
+> +	guest_test_rdpmc(INTEL_RDPMC_METRICS, true, 0);
+> +}
+> +
+> +static void guest_test_full_perf_metrics(void)
+> +{
+> +	int retiring, bad_spec, fe_bound, be_bound, sum, loops;
+> +	u64 global_ctrl, metrics, val;
+> +	u8 vector;
+> +
+> +	wrmsr(MSR_CORE_PERF_GLOBAL_CTRL, 0);
+> +	wrmsr(MSR_CORE_PERF_FIXED_CTR3, 0);
+> +	wrmsr(MSR_PERF_METRICS, 0);
+> +
+> +	/* Enable fixed counter 3 (TOPDOWN.SLOTS) and PERF_METRICS. */
+> +	wrmsr(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +	      FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX, FIXED_PMC_KERNEL));
+> +	global_ctrl = FIXED_PMC_GLOBAL_CTRL_ENABLE(FIXED_PMC_SLOTS_IDX) |
+> +		      GLOBAL_CTRL_EN_PERF_METRICS;
+> +
+> +	GUEST_RUN_PAYLOAD(MSR_CORE_PERF_GLOBAL_CTRL, global_ctrl, "", NUM_LOOPS);
+> +
+> +	/* Check test results. */
+> +	metrics = rdmsr(MSR_PERF_METRICS);
+> +	vector = rdpmc_safe(INTEL_RDPMC_METRICS, &val);
+> +	GUEST_ASSERT_EQ(vector, 0);
+> +	GUEST_ASSERT_EQ(val, metrics);
+> +
+> +	retiring = FIELD_GET(GENMASK_ULL(7, 0), metrics);
+> +	bad_spec = FIELD_GET(GENMASK_ULL(15, 8), metrics);
+> +	fe_bound = FIELD_GET(GENMASK_ULL(23, 16), metrics);
+> +	be_bound = FIELD_GET(GENMASK_ULL(31, 24), metrics);
+> +
+> +	/*
+> +	 * Be conservative: the measured payload definitely retires work, so
+> +	 * Retiring should be non-zero.
+> +	 */
+> +	GUEST_ASSERT_NE(retiring, 0);
+> +
+> +	/*
+> +	 * Each level-1 Topdown metric is an integer fraction of 0xff.
+> +	 * A +/-3 error margin is chosen for a loose sanity check.
+> +	 */
+> +	sum = retiring + bad_spec + fe_bound + be_bound;
+> +	GUEST_ASSERT(sum >= 0xfc && sum <= 0x102);
+> +
+> +	/*
+> +	 * Burn some cycles; MSR_CORE_PERF_GLOBAL_CTRL is left zeroed after
+> +	 * GUEST_RUN_PAYLOAD() returns, so PERF_METRICS is not counting.
+> +	 */
+> +	loops = NUM_LOOPS;
+> +
+> +	__asm__ __volatile__("loop ." : "+c"(loops));
+> +
+> +	/* Confirm PERF_METRICS did not advance while counting was disabled. */
+> +	GUEST_ASSERT_EQ(rdmsr(MSR_PERF_METRICS), metrics);
+> +
+> +	/*
+> +	 * Only use the 4 level-1 metric fields (bits [31:0]), which are present
+> +	 * whether the CPU supports 4 or 8 Topdown events.
+> +	 */
+> +	wrmsr(MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +
+> +	/* Force a VM-exit to verify KVM restores MSR_PERF_METRICS on VM-entry. */
+> +	GUEST_SYNC(0);
+> +	GUEST_ASSERT_EQ(rdmsr(MSR_PERF_METRICS), PERF_METRICS_TEST_VAL);
+> +
+> +	guest_test_rdpmc(INTEL_RDPMC_METRICS, true, PERF_METRICS_TEST_VAL);
+> +
+> +	/*
+> +	 * Test RDPMC Metrics Clear Mode if supported, or verify that setting
+> +	 * METRICS_CLEAR_EN injects #GP if the capability is absent.
+> +	 */
+> +	if (rdmsr(MSR_IA32_PERF_CAPABILITIES) & PERF_CAP_RDPMC_METRICS_CLEAR) {
+> +		wrmsr(MSR_CORE_PERF_FIXED_CTR3, SLOTS_TEST_VAL);
+> +		wrmsr(MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +
+> +		/* Enable Metrics Clear Mode for fixed counter 3. */
+> +		wrmsr(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +		      FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX,
+> +				     FIXED_PMC_KERNEL | FIXED_PMC_METRICS_CLEAR));
+> +
+> +		/* Confirm RDMSR does not clear either register. */
+> +		GUEST_ASSERT_EQ(rdmsr(MSR_PERF_METRICS), PERF_METRICS_TEST_VAL);
+> +		GUEST_ASSERT_EQ(rdmsr(MSR_CORE_PERF_FIXED_CTR3), SLOTS_TEST_VAL);
+> +
+> +		/* RDPMC of PERF_METRICS must return the value and clear both. */
+> +		vector = rdpmc_safe(INTEL_RDPMC_METRICS, &val);
+> +		assert_rdpmc_metrics_cleared(vector, val);
+> +
+> +		if (is_forced_emulation_enabled) {
+> +			wrmsr(MSR_CORE_PERF_FIXED_CTR3, SLOTS_TEST_VAL);
+> +			wrmsr(MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +			vector = rdpmc_safe_fep(INTEL_RDPMC_METRICS, &val);
+> +			assert_rdpmc_metrics_cleared(vector, val);
+> +		}
+> +
+> +		/* Restore FIXED_CTR_CTRL to normal counting. */
+> +		wrmsr(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +		      FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX, FIXED_PMC_KERNEL));
+> +	} else {
+> +		vector = wrmsr_safe(MSR_CORE_PERF_FIXED_CTR_CTRL,
+> +				    FIXED_PMC_CTRL(FIXED_PMC_SLOTS_IDX,
+> +						   FIXED_PMC_KERNEL | FIXED_PMC_METRICS_CLEAR));
+> +		GUEST_ASSERT_EQ(vector, GP_VECTOR);
+> +	}
+> +}
+> +
+> +static void guest_test_perf_metrics(void)
+> +{
+> +	if (!(rdmsr(MSR_IA32_PERF_CAPABILITIES) & PERF_CAP_PERF_METRICS))
+> +		guest_test_no_perf_metrics();
+> +	else if (this_cpu_property(X86_PROPERTY_PMU_NR_FIXED_COUNTERS) <= FIXED_PMC_SLOTS_IDX)
+> +		guest_test_no_slots_counter();
+> +	else
+> +		guest_test_full_perf_metrics();
+> +
+> +	GUEST_DONE();
+> +}
+> +
+> +static void run_vcpu(struct kvm_vcpu *vcpu)
+> +{
+> +	struct ucall uc;
+> +
+> +	do {
+> +		vcpu_run(vcpu);
+> +		switch (get_ucall(vcpu, &uc)) {
+> +		case UCALL_SYNC:
+> +			break;
+> +		case UCALL_ABORT:
+> +			REPORT_GUEST_ASSERT(uc);
+> +			break;
+> +		case UCALL_PRINTF:
+> +			pr_info("%s", uc.buffer);
+> +			break;
+> +		case UCALL_DONE:
+> +			break;
+> +		default:
+> +			TEST_FAIL("Unexpected ucall: %lu", uc.cmd);
+> +		}
+> +	} while (uc.cmd != UCALL_DONE);
+> +}
+> +
+> +static void test_one_perf_metrics(u8 pmu_version, u64 perf_capabilities,
+> +				  u8 nr_fixed_counters)
+> +{
+> +	struct kvm_vcpu *vcpu;
+> +	struct kvm_vm *vm;
+> +
+> +	vm = vm_create_with_one_vcpu(&vcpu, guest_test_perf_metrics);
+> +
+> +	vcpu_set_msr(vcpu, MSR_IA32_PERF_CAPABILITIES, perf_capabilities);
+> +
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_VERSION, pmu_version);
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_NR_FIXED_COUNTERS, nr_fixed_counters);
+> +
+> +	run_vcpu(vcpu);
+> +
+> +	kvm_vm_free(vm);
+> +}
+> +
+> +static void test_perf_metrics(u8 pmu_version, u64 perf_capabilities)
+> +{
+> +	u8 nr_fixed_counters = kvm_cpu_property(X86_PROPERTY_PMU_NR_FIXED_COUNTERS);
+> +
+> +	pr_info("Testing Perf Metrics, PMU version %u, perf_caps = 0x%lx\n",
+> +		pmu_version, perf_capabilities);
+> +
+> +	/* Test with full/supported fixed counters (fixed counter 3 present if supported). */
+> +	test_one_perf_metrics(pmu_version, perf_capabilities, nr_fixed_counters);
+> +
+> +	/* Test with fixed counter 3 absent. */
+> +	if (nr_fixed_counters > FIXED_PMC_SLOTS_IDX)
+> +		test_one_perf_metrics(pmu_version, perf_capabilities, FIXED_PMC_SLOTS_IDX);
+> +}
+> +
+> +static void test_guest_perf_metrics(void)
+> +{
+> +	u8 pmu_version = kvm_cpu_property(X86_PROPERTY_PMU_VERSION);
+> +	const u64 perf_caps[] = {
+> +		0,
+> +		PERF_CAP_PERF_METRICS,
+> +		PERF_CAP_PERF_METRICS | PERF_CAP_RDPMC_METRICS_CLEAR,
+> +		PERF_CAP_RDPMC_METRICS_CLEAR,
+> +	};
+> +	u64 advertised_perf_caps;
+> +	u8 max_pmu_version;
+> +	unsigned int i;
+> +	u8 v;
+> +
+> +	max_pmu_version = max_t(typeof(pmu_version), pmu_version, 5);
+> +	advertised_perf_caps = kvm_get_feature_msr(MSR_IA32_PERF_CAPABILITIES);
+> +
+> +	for (v = 2; v <= max_pmu_version; v++) {
+> +		for (i = 0; i < ARRAY_SIZE(perf_caps); i++) {
+> +			/* Ignore unsupported features. */
+> +			if (perf_caps[i] & ~advertised_perf_caps)
+> +				continue;
+> +
+> +			test_perf_metrics(v, perf_caps[i]);
+> +		}
+> +	}
+> +}
+> +
+> +static void test_host_perf_metrics(void)
+> +{
+> +	u64 advertised_perf_caps;
+> +	struct kvm_vcpu *vcpu;
+> +	struct kvm_vm *vm;
+> +	u64 val;
+> +	int ret;
+> +
+> +	advertised_perf_caps = kvm_get_feature_msr(MSR_IA32_PERF_CAPABILITIES);
+> +	if (!(advertised_perf_caps & PERF_CAP_PERF_METRICS))
+> +		return;
+> +
+> +	vm = vm_create_with_one_vcpu(&vcpu, NULL);
+> +	vcpu_set_msr(vcpu, MSR_IA32_PERF_CAPABILITIES, advertised_perf_caps);
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_VERSION, 2);
+> +
+> +	/*
+> +	 * Case 1: Fixed counter 3 present and PERF_METRICS exposed.
+> +	 * Host can write 0 and valid non-zero values to MSR_PERF_METRICS.
+> +	 */
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_NR_FIXED_COUNTERS,
+> +				FIXED_PMC_SLOTS_IDX + 1);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +	TEST_ASSERT_EQ(ret, 1);
+> +	val = vcpu_get_msr(vcpu, MSR_PERF_METRICS);
+> +	TEST_ASSERT_EQ(val, PERF_METRICS_TEST_VAL);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, 0);
+> +	TEST_ASSERT_EQ(ret, 1);
+> +	val = vcpu_get_msr(vcpu, MSR_PERF_METRICS);
+> +	TEST_ASSERT_EQ(val, 0);
+> +
+> +	/*
+> +	 * Case 2: Fixed counter 3 absent.
+> +	 * Host writing 0 succeeds (for migration/probe), non-zero fails.
+> +	 */
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_NR_FIXED_COUNTERS,
+> +				FIXED_PMC_SLOTS_IDX);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +	TEST_ASSERT_EQ(ret, 0);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, 0);
+> +	TEST_ASSERT_EQ(ret, 1);
+> +
+> +	/*
+> +	 * Case 3: PERF_CAP_PERF_METRICS not exposed (even with fixed counter 3 present).
+> +	 * Non-zero writes must fail. Writing 0 succeeds as KVM allows
+> +	 * writing 0 to advertised feature MSRs for compatibility.
+> +	 */
+> +	vcpu_set_cpuid_property(vcpu, X86_PROPERTY_PMU_NR_FIXED_COUNTERS,
+> +				FIXED_PMC_SLOTS_IDX + 1);
+> +	vcpu_set_msr(vcpu, MSR_IA32_PERF_CAPABILITIES, 0);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, PERF_METRICS_TEST_VAL);
+> +	TEST_ASSERT_EQ(ret, 0);
+> +
+> +	ret = _vcpu_set_msr(vcpu, MSR_PERF_METRICS, 0);
+> +	TEST_ASSERT_EQ(ret, 1);
+> +
+> +	kvm_vm_free(vm);
+> +}
+> +
+> +int main(int argc, char *argv[])
+> +{
+> +	TEST_REQUIRE(kvm_is_pmu_enabled());
+> +
+> +	TEST_REQUIRE(host_cpu_is_intel);
+> +	TEST_REQUIRE(kvm_cpu_has_p(X86_PROPERTY_PMU_VERSION));
+> +	TEST_REQUIRE(kvm_cpu_property(X86_PROPERTY_PMU_VERSION) >= 2);
+> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_PDCM));
+> +
+> +	test_host_perf_metrics();
+> +	test_guest_perf_metrics();
+> +
+> +	return 0;
+> +}
