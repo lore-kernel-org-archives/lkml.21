@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.191.205
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796169311;
-	b=OfeVibFqrey5oH2PhoXH2d5+pjiNL9FxV8zm6WPjtb6zAvfcMTxTrvappDg05+gnE3iC
-	 9JD5JQXFo5ASL1mgBBRwuZv7NlaRaRgfWiJ9BeXwCVRfApoJTEUzsJ9i/EhAfZXiJ22AA
-	 vuHzwUxudPvmm5VDtncSFIsWABVI7tXTTRG5KvW/CCOiZylN3o73NJ29dCtPBUS6k7cbf
-	 IxIIWG2fMSyo4zQpcSxIwZ3MW6fmnxYai6vEoWqx4gZA/OTDLkh8gt3vad/jCCUMzhj6Z
-	 yObE4Zt+zYDB/KJz7RO62xoVWeEPNL8efN4eAJO6GZOrqVISnymEhGSCPvu5htxnHzg==
+	t=1796169346;
+	b=MUppt0OBY11+NfTAxA5B1h3x5CYcy0fUVs1TNPTgS6po/D8uIYqtvjYeNwV8fxB+ejI+
+	 vFVS7c87cuAbdl2yS3FizJRJDTKd/jRFcKLJuSrroU79qPwH1D128XKE4tSOEPA+F6id+
+	 Q2pEd9AkGHzM5TbM+21xmTgqXrdqWquM8iJ0e4Ym4dZRSWVwV4UpnuufMJZlT4BtFXRnr
+	 ZvY8Qmnxr1z0GPAX7AP1R8LNcO7+ILcDt/XfyTkU9trqvx9EwGkpDLssPbA8QIfPStUd/
+	 X4eoI7bWj5dTlC3e9962QbkZ5WPNdf0XKXIjv1JSuVVLsd46L9oOHvMb8EOxs3+ocNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169311;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U+QAgXZe5EZtyrXwBVSjO523eeyE5bmliC+vlsgH5U0=;
-	b=s1vk0GkIoJKLiey2h7nngiGZkzg58Sv28ZFKz8DvIdRroKme5/+ovs8/5sp6Uz3vHjJ8
-	 dJIphaJ38dX04GLWlCCC+3yS8bANdJ0Qnl+lEtoeCUhJ5pDXUXZGF7GbEFI7t5iIPY9fp
-	 ++oH6UBwy4ROcrF2s2t09kGUys8ultUTW29wt46/2+2mPE7nBbjgg8thO9WYH6M6PI6Jx
-	 oRKpi+7P65Fcwn6lSeRwq0fW7sTHrzKrc8OKiqYCosPuT/4hKtUq1uaIay8BL0kz9yL5z
-	 9GI7Koae0VUHzs1p+88p+9j/SF/y9F3PjS22BUB58j2f0TDcUuY+p+Bm4vCRJWKI1tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169346;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=3xItWhvUCyX2XnSyb/fhGXtgCw2R0S/zyADUYWsWIVg=;
+	b=ut0mWHcrmt8BygnMZYiLE9Kg0o9k+0pVdbtcs8i3Xnm3LJnH8Y3XuZ/FRWXG1Covl28g
+	 OMXYsSnKznTHb9xxIgP06I6Tpy9S+YE/fh6w/NCJeEQn0cSABi6RKj0cmVmIJcYuG6UzZ
+	 Mv0h3shdT39OokVUOPUlJ3FO+7M8us2PFl6CyBoJRCv58z1zJaPXny4x05h4I/F+afBJV
+	 KGGd8R+oEH7+Voct7CUM0SqWPvgR8dIEPoc/SVritrvK8rfc5hCEdAkSKDsLkoOijVqvr
+	 HYSH04qB2QJeoaYuEvg2Kj9Pq7+4DsBMZcNxIqgefmtKBB2274r7gClqxrCjBzfrb7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFng0hzG;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=XuiRI9fF;
+	arc=none smtp.remote-ip=66.163.191.205
+Received: from sonic312-24.consmr.mail.ne1.yahoo.com (sonic312-24.consmr.mail.ne1.yahoo.com [66.163.191.205])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4B2606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:55:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE4B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BDC606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BDC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFng0hzG
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso17298774eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:55:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796169310; x=1796774110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U+QAgXZe5EZtyrXwBVSjO523eeyE5bmliC+vlsgH5U0=;
-        b=fFng0hzGVlCKAM4G830eLd/jf/XWaGGALoOpmKhMjEsFIEK11ZuNNDJzziRleVQDVx
-         4owZeHRAp3DYyqNG+qS49ATdfPlFQEalsBooZ9CBQX3951/Iqt72mAeWKSL2+FynuS4A
-         pbdU6YIjq0eiN1WdI0ZJYPEoQzSsPyoheGX/iVpZmrbT4OLr1OlGoz+IL/P+MwFvHid9
-         Q/ADls6inw3DQSTY2Wr1Nt8SljNnxBnXlu6iRE1NCWkt8rXyZsYSXNkLQiwsJFJh6CR/
-         DMpbAEjcsTcne7kDD+xUQS1X2750vtn3cV7vMZhmqzPAdD5zwUaZMyY3Qc346H7XfLJW
-         1o8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796169310; x=1796774110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U+QAgXZe5EZtyrXwBVSjO523eeyE5bmliC+vlsgH5U0=;
-        b=TXRVJBj+U84XDsedKEZzh9cwifDTP12eby5Vu0yOmcX87jTlBMNq9oQryAjiV5JkL7
-         +mAPSNyjck9sMRY/10L5mWUNazKlmzuTTLz8gzgr/G/Tqt9bk7u90NBpM6DZ6zWXuFqU
-         wZ6s0kquCz4Lbot1iJP+VlyGRvh7m4SMX8sk+EY2aSrnSN45/nO+r4eZko/gXLm6UL4F
-         /KSVU7X+eHvnbCk6bhM07rWVSjT7w59UWv4bbp8MGxax2VoVysLCaW9QkqYPrmRfJmaQ
-         AXh2jobwV9aJMmeEe76qQVAnTHrN7W0g9hUxKBe/iw2Iwh8jEiolhfmnFY6B+B5IACXN
-         Urnw==
-X-Forwarded-Encrypted: i=1; AL+hErEF9Xlx5pN6unuY7/6qj2JBHQQXdytG4KNd7osR4UppoToJ4QLMwjgWoFRaUDCBLbBCEqJ+GlhSrs0YXx8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RR1GG0Xstm6Tk5kYYU32n5aNTKiixviAGh7A3Z7AMVaJcI/xG
-	fJmmFpU0Kkp8VkW6YDZ+UuU+NHYOt0H9Da1QIPKAkhKRpvIS2p1xtjNd
-X-Gm-Gg: AZFdTZc3vEXyZFlXJyiUYhIRANCNcB0LOSB2sXnPEoM2y/Txii1RvxB6io8DwSxhrm5
-	am5iaCZyjaTxROOeobPuWHdC0JhMtkDGoybZp25thasYLeXWOBnCt6Q6FtEWiHsjmz1stcS9s3w
-	a+HIznFEvQM79vupIHskh/6i4GvRNGOOSGNUBRCoHvNwOVjDy/KiDe5uD9fds7933gB/txJfU8g
-	oZwq9XMbrMH2aqO+sb6rVCWwihnH1E7gwlASbsi7pRsHRLLk/4iQBNT+U6S4UNhIKXvZ+0JA77v
-	tUmFNy4FyJZbtGmkqunsge1TXYIV6dtYnoqm5tX0DTkHTH4p4OTd7//lYQtwQ0ml9MDWD2N8Luz
-	LLU4/K4s6vh41ak7WMqiTO0e+sUc8QWDdQtgflCNzTC+IdYP/d0i/+IoQkeWHnLrS3UyEd5EKeu
-	yEK0c9llgwvXmZyatG71Z6AGF+EYJZ5lGUCicrl107NUlbU+UUifwBH6OKEra7ZzlhpD/WwhIkc
-	i9Vs3sPxfCkL06G8ef3hSEz3Iz3Z1SytCHvy2qqIfzCYXZb/6Y8mHMKdAJpan1w1p1excgGsfEe
-	ICjqb8N2NfQhzXncX7XU
-X-Received: by 2002:a05:7300:ce11:b0:361:167c:2364 with SMTP id 5a478bee46e88-3856f148c9emr39978328eec.8.1796169309339;
-        Tue, 01 Dec 2026 15:55:09 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm36379461eec.12.2026.12.01.15.55.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:55:08 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v11] perf stat: Refuse a group mixing tool and kernel events
-Date: Tue,  1 Dec 2026 23:55:04 +0000
-Message-ID: <20261201235504.2534857-1-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201140836.2320511-1-takano32@gmail.com>
-References: <20261201140836.2320511-1-takano32@gmail.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=XuiRI9fF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169345; bh=3xItWhvUCyX2XnSyb/fhGXtgCw2R0S/zyADUYWsWIVg=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=XuiRI9fFiXrA1vr/uDwGK6FAOGkW1Bsr1mb/do5Nrys6y75Nh/TGz+7jssYc9JPX3dRmLoS90MMg/SjGiPYNA5ylrdIQoQ7P4hazzOaZ6UDANCapSltnIWz4ah5sU+aYgdiAJe868Q5B/wAUMO5mBRqe8z190UYl1zdfghK3C2XoNPBdo7gwUQQTb3xchRwTmg3dhaXhPmSSluUTdmCRMfLSP/ZrxqAWE1s2YEkvCDFTLTppgPhzd/5kw7mpqd1+Ui3xpzX/l+rAHx35rVncaSmB/HpO2LvWizWn/iFKlHe4qwcrZzGjcswUs/P76d8/YQ9Plunl6R12oKpawGVU1w==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169345; bh=aU+3KkBPHuTu/jh6QJ+8C+DKqzAtp+83/cvKd/q6u+p=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=I2dH0sH51uvQYtdOdsTH5NExMt8PgJ4L5sZOr6nAfk7v0tYvXA2RL4F/suuRhlxgi20GxucbX60JJ31xutUwxzlJfrIffgjnNrKrgv0pj/N8X3oAhOcL7otvsyNHQ0FWOAqZk35pCg6YlJf2RpbbVPzzr1dY4iB822K5LXZdzInXC6yfK+yPvenKn5WWslS7Q7n+U5abSIZ4CWmiPCLqIURKKmmCceB3YAyzboy5aPlKrCiwYOaHHTXqLjILoTZY/h9cFPgflx4Q55w1SUKXfA1VFD+U7YiU6L2bCeHGLsDKtNJohKTuI5cznCYgCwvasIjWlvix1sXI6NCKBFStYQ==
+X-YMail-OSG: ns9wt3MVM1lTS79cykjUwe.JPysOTyVAbyBRwzlAvnnKbfmCtW9fyGFX9vON06T
+ U8pX_aJmxx2A719MRoSLw4ufnfY6gq7tAnrDkOAYrar976pIeeJUSgLdRKxoicxPkWY_k08.mfvT
+ OnzBp6z.OwVbZUht_hKMQYx5Oz7leQuKema.0J2VdGi.jUzGQ7BIfzwB_Gw8YV6q3rs05jZYenAu
+ rgERwkEB_6c7WpD2PwcgFHga94vQJO2s7XBmaWTqmommZ5g7IuMkMO0j.eryEbr98Hv7iJozBKLL
+ QrOjD0PZXNu1WS8WnhxgrTYmjRgGDYTiTR3h2CnTm6_wQVK1ylcog_BflqHfXZUo0E9j6aKKAqCT
+ bOAEXl0QtMsK7S_n9tNiT1Ymz6z7x0Re8D_H68BMwSm.MPoqYcPk6a7iveOiquN2aEY6wJCMgDmN
+ JNwo5_rZrMyoD4ZIFCZrYtKV4oKKhfAbY8eO_WBoqDbokp8p8OlFYNxvvisWXLu604KBhUbMiQHF
+ gVURvdmNlOYwvGvcRB5mK2Ombc43PpXW4HCjvBMpap_BRd4XMM771y9K7XQV.91XPxPGLl6c_TMk
+ zF3aAOE4_jU4haH0hH7lwApOLarpoaw4hf1eAMwtqpbLrfxxB7JaHvBe6EM0vTCqLFd3ukBmAhKo
+ qUVrEQoT3guSOI7VK9t8Apd7O59sWscZJ669qLgQ88BrvPEh9u_NzrW3ZYSn.fA8hBdcPMIAFIwb
+ GNvErb04E_Kmhs4ZWaFAI.Ohnj.MMUK3E_KsH0L_wO.eVEUtKmB3WDXMeoOY67kDgkbbt_oVhQBL
+ 3BFrx6roRML3K9nXHWozt5FrbbvH3Mk_u8OceyT06Zz9Ej2mhVXYvB2D01cRwRiU01tFWbB4wUVx
+ XzbydXqI9v2dx_6fqCGxv8L9dX6CNg40PaYQL3A12Gj_TdbmLw1PUxr.p9kzNphTdsjL8ydfI0ZC
+ 4dgPYwIADpVscDIqrMlJXyTC06k.3fHNgH0_4x7A4gPs171PhAk3fbhF5AZa3Y79e2G7G6Guob3T
+ ZZ_NRvHU6T5VqQqBeRwNINDh5E0.MMgxvA35J65lv33WsvlcsRX.Vx_YgtMzbwulwNknC57_4NA9
+ oatXmjOxvyP2RMOex2ji9DzvacQ1IgaAoQysDNjXf8u3TCrcC9a4XjYQF1gU7yFaGMC1etRg0uGT
+ idWaCBqynIJgMr.ofkw252vsjP2W8156BgwAGMWwIJGwqqJRB__up_EcptErgpT7Nx.rxz.xFEIG
+ OmQuxfnUPJH7340Zgra3Yc.87.ugcIJoKuw9czXmOB0T8vOrYFxW_Ndo.clHqSPCpdV4D5kJBuHq
+ CtYr5CdXGBtJXJ4EPvEKBzhZ_YIjkpjjmEo.5d_PQI7CZYm1fkNcYUR_YhP8IPbMFVwnf6ADf_2E
+ YsEkb01VQb936V3HnFmRVAaC5ZlRTlsdzWFp1nNsXnpXMkhHZzIuGczKw9WWOMorLgPH60aYtEVz
+ 5rpgDLV5w32zWsxH5OgB76676W3bgHbpccgmOIwxM1bVqAKUNZg7ouldYbB5sSS4X30jad3mR3fV
+ CLFx.L4r3ys8TF2qy_F6fYCf9WP_aKjemXk8KckhxQtdHBbLqL8W3hn89JTRXKjp4qhWz1An2pyq
+ C2Yhv6y65QedEx0RhXwGVVReDhrsi7gefJHloN8QeJzrV67eXAhJMPOS58ollmXtwKdA3jWxU8om
+ ffHOsNxGeWsbHaW2tkahovPozGwAf_Imf3ePhuvkPKvjpUV53x65LMX5Ni_fR1pMC_YtUfE.RyFB
+ wqRYeKowjC8y_Wl.gUxebZQ36lm2Qr2ThcLYy1Dy1xi46_Dys5BKeLfAOvd4oLjgkuF66dFUy_UV
+ b0GhlpVgzEXVsc9cfqMJbEm_G8CCgdgcfYldB_Z02d4CffMcOMqXV4D8sD.knIlEo_f2yoweqBM0
+ Ykle1JM0h9VYTKbLqDqNNjZJi8SXhHjnbWf7RAHkjDTGkABGlKnc60ytpL4VsAtvrI4TZCz3ScUJ
+ fDgYO_YfTD6ww0CzkfY8sAqTEIIfQ3ornHfASGS9TfEQZZnQwHD38kzUt0TXKkJa_j5gNNHWJnb9
+ 6xwj9hZEwfd_5ZZ0t7bI0vnhCUWSa28Nst8O9MEX4V9S9XYL8q4vWKb0ApM1gajcjW7kYZK.2aVL
+ DFR5lrfiRCtH_UseislHp8gzfZsCn5w4l0TNU8f5LnLPju0itVJ9NIYRF9YTBev_wa1LQ9cd2S4k
+ B4exsGLIK89dNRF7V9r7B9f_uhgujXTz84YpwsJLu6lcxHheM12pDNjaALMwDfsbe5hWfQ.6gLEe
+ X83FuA1ZreKUcYNURYybbM672ThezPLmoaSgiFbMkrJBtEIY-
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 59bf907a-2116-44ab-a7e1-76dc4caa72e1
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 23:55:45 +0000
+Received: by hermes--production-ir2-7c4859dc89-8w8b5 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6ccf6a48e43262c93511329ff595c16d;
+          Tue, 01 Dec 2026 23:55:41 +0000 (UTC)
+Message-ID: <1930e5c1-8026-4b16-98c4-8f447429770b@yahoo.com>
+Date: Wed, 2 Dec 2026 00:55:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,790 +84,339 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH net-next v18 09/15] net: dsa: realtek: rtl8365mb: use raw VID
+ for PVID on family D
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
+Content-Language: pl
+In-Reply-To: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-A tool event has no kernel counterpart: user_time and system_time read
-/proc/stat, or /proc/<pid>/stat for a workload, and duration_time keeps
-its value in perf itself.  perf-list(1) says events from different PMUs
-cannot be grouped except for some software events, and the tool PMU counts
-as software, so a tool event stays in the group the user wrote.
+Family D has no working VLAN member config (MC) table. Its PVID is a raw
+12-bit VID in a per-port register at 0x0700 + port, whereas family C
+stores a 5-bit MC table index, two ports per register, at
+0x0700 + (port >> 1).
 
-A group of a tool event and an event from a different software PMU, such as
-cpu-clock, is split by the parser, and evlist__check_cpu_maps() removes
-members whose CPUs do not match the leader under -a or -C.  hwmon and drm
-are not software PMUs in that sense, so such a group is refused rather than
-split.  What is left is a group that cannot be counted.
+Running the family C code on family D therefore reads an MC table that
+does not exist, and writes an MC index into the VID register of port
+(port >> 1) instead of the one of the port being configured.
 
-Before this change, with user_time or system_time as the leader,
-get_group_fd() handed the procfs descriptor to the members and the kernel
-rejected each with EBADF.  With duration_time as the leader there was no
-descriptor, so the members got -2 and failed with EINVAL, "broken group
-leader" appearing only in the debug log.  A DEBUG=1 build asserted in the
-BUG_ON(fd == -1 && leader->supported) below first, and the early returns
-above now make that BUG_ON unreachable on these paths.  Either way perf
-stat printed the tool event and "<not supported>" for the rest of the
-group:
+Add the family D implementations of the PVID helpers,
+rtl8365mb_d_vlan_port_get_pvid(), rtl8365mb_d_vlan_port_reset_pvid(),
+rtl8365mb_d_vlan_pvid_port_set() and
+rtl8365mb_d_vlan_pvid_port_clear(), which skip the MC table. They keep the
+family C frame filter handling and rollback on error. The shared code
+reaches them through the vlan_port_get_pvid, vlan_port_reset_pvid,
+vlan_pvid_port_set and vlan_pvid_port_clear pointers in struct
+rtl8365mb_family_info, so it needs no is_d() check.
 
-  $ perf stat -e '{user_time,cycles}' -- sleep 0.05
-                   0      user_time
-     <not supported>      cycles
+Also clear the family D PVID registers when the VLAN support is set up.
+Unlike on family C, where VLANMC index 0 is the neutral PVID, the
+register holds a raw VID, and after a reset it keeps its hardware (or
+EEPROM) default. Without clearing it an unconfigured port could report
+a stale PVID from rtl8365mb_vlan_port_get_pvid(), and
+rtl8365mb_port_vlan_filtering() would accept untagged frames into it.
+rtl8365mb_c_vlan_port_reset_pvid() does nothing on family C.
 
-Before this change too, with a kernel event as the leader, the members did
-open, but the group read failed with ENOSPC.  perf sized the buffer for
-leader->core.nr_members entries, which included the tool event, while the
-kernel filled in one entry fewer; readn() then asked for the remainder
-with a count below the kernel's read_size, so the rest of the group came
-out as "<not counted>".  That was the shape of
--e '{cycles,instructions,duration_time}', which had not been counted since
-commit 6828d6929b76 ("perf evsel: Refactor tool events").
+No functional change for family C.
 
-Counting such a group means moving the leader to a kernel event and
-letting the group read skip the tool members; that is left to a separate
-series.  Splitting the tool event out and warning, as
-evlist__check_cpu_maps() does, would let the kernel events count, but the
-tool event would lose the group's window and the warning is easy to miss
-in a script.  The braces are the user's explicit request, so perf stat
-should not quietly reinterpret them.  Ian's "perf pmu: Don't treat tool
-PMU as a kernel software PMU for event grouping" splits it in the parser
-and this check then has nothing to refuse; Hang's patch opens the members
-with group_fd = -1 instead, which this check preempts.  Only one of the
-three should be applied.
+Nothing points to the new functions until the family D info is added
+together with the chip table entry in the last patch. They are
+non-static and declared in rtl8365mb_vlan.h because struct
+rtl8365mb_family_info in rtl8365mb_main.c references them.
 
-Refuse the group before the workload is started:
-
-  A tool event cannot be grouped with kernel events: user_time
-
-That is followed by "Put it outside the braces", as in
--e '{cycles,instructions},duration_time'.  perf stat used to leave the rest
-of the group uncounted and exit 0; it now exits 22.  Namhyung Kim preferred
-the refusal to counting the events one by one.  A leader whose fd array is
-NULL is no longer a bug: BUG_ON(!leader->core.fd) is gone, and a leader
-that has no perf_event_open() descriptor, such as a tool event, a hwmon or
-drm event, or a retire-latency event, returns -2 before the array is read.
-
-A group of tool events only is accepted, as before.  A weak group led by a
-tool event is left to the weak group handling, which splits it in the open
-loop: get_group_fd() reports that no kernel group can hang off a tool
-event, and the loop splits on EINVAL before any member is enabled.  Any
-other weak group that mixes them is refused like a strong one.
-
-The check itself asked evsel__is_tool() only, so an hwmon or drm event
-went through.  Those PMUs are not opened with perf_event_open() either:
-hwmon reads a sysfs file and drm reads /proc/<pid>/fdinfo, so the group
-fails the same two ways.  The parser does not split
--e '{cpu-clock,hwmon_x}' because the software side adopts the other PMU's
-name, and with the hwmon event as the leader get_group_fd() returns -2,
-leaving the members "<not supported>"; with cpu-clock as the leader the
-members open, the kernel fills one entry fewer than
-leader->core.nr_members, and the rest comes out as "<not counted>".  The
-check now uses the same predicate as get_group_fd(),
-evsel__is_non_perf_event_open_pmu(), and says which kind of event it
-found, so the message is not a lie for hwmon or drm.
-
-Sashiko's review of v5 found that the split was skipped for a leader that
-is a tool event but still has an fd.  user_time and system_time do have
-one, a procfs descriptor, so fd == -1 was false and that descriptor was
-handed to perf_event_open() as group_fd.  Under -a with
-perf_event_paranoid > 1 the member cycles:k failed with EACCES, which is
-not a split condition, so it stayed in the group while its fd array was
-freed; enabling the group then dereferenced NULL:
-
-  $ perf stat -a -e '{user_time,cycles:k}:W' -- true
-  Segmentation fault
-
-get_group_fd() now returns -2 for any leader perf does not open with
-perf_event_open(), with or without an fd: a tool event keeps a procfs one
-or none, hwmon keeps a sysfs one, drm keeps none, and none of them can be a
-group_fd for the members.  The same change gives every -2 it returns an
-errno, so a weak group whose leader was skipped is split as well, rather
-than keep members that then have no fd to enable.
-
-Where the core PMU covers only part of the CPUs (hybrid x86, big.LITTLE
-arm64), evlist__check_cpu_maps() takes the tool event out first under -a,
-so no mixed group is left to refuse.  Sashiko's review of v4 had already
-raised this, together with the NULL dereference that the get_group_fd()
-change above prevents.
-
-The test no longer requires cycles to be printed when no hardware cycles
-event can be counted: the evsel falls back to task-clock or is renamed,
-and the group output is still checked.  A weak group led by a tool event
-under -a is now run as well, so the crash above stays fixed.
-
-Sashiko's review of v6 found that a weak group led by a tool event is not
-split when the member that keeps no descriptor is a retire-latency event:
-evsel__open_cpu() returns from evsel__tpebs_open() without a descriptor and
-without asking for the group fd, so the member keeps core.fd == NULL and
-stays in the group.  Enabling the leader walked into it, and so did
-disabling it, which -a and -p always do around the workload:
-evsel__enable_cpu() and evsel__disable_cpu() now skip a member whose fd
-array is NULL, and the guard is on evsel__enable() and evsel__disable() too
-so that the next caller of those does not have to rediscover it.
-
-get_group_fd() returns -2 for a retire-latency leader as it does for a tool
-leader, instead of reading the NULL fd array.
-
-The test's "<not counted>" check was too strict on a hybrid machine: an
-unqualified cycles expands into one evsel per core PMU, a per-task run uses
-one core type only, and the other PMU prints "<not counted>".  The test now
-skips a group that counted at least one event and fails one that counted
-nothing, which is the regression it is for.  The retire-latency case runs
-under -a, without which the workload starts with enable_on_exec and the
-group is never enabled or disabled here.
-
-I built perf, ran tools/perf/tests/shell/stat+tool_group.sh and
-checkpatch.pl --strict.
-The -a segmentation fault above was reproduced here before the guard;
-with the guard the command exits 0 and prints <not supported> for cycles:k.
-The EBADF and the group-read failure were not re-observed: kernel events
-cannot be opened here (perf_event_paranoid=4).  The hybrid skip was
-not exercised: this machine is not hybrid.  The retire-latency group runs
-here without crashing, but this machine has no PMU that reports retire
-latency, so the member is read as zero rather than measured.  The hwmon
-and drm paths were read, not run: this machine has neither PMU, and the
-test covers tool events only.
-
-Fixes: 6828d6929b76 ("perf evsel: Refactor tool events")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-227849@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-231330@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-232396@kernel.org/
-Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Link: https://lore.kernel.org/all/20261111-tool-pmu-leader-v2-1-3faa0fb98c51@gmail.com/
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
-Link: https://lore.kernel.org/all/awC_aZXD5FBGu4mO@google.com/
-Link: https://lore.kernel.org/all/awTXdgY38s2bijW5@google.com/
-Cc: Ian Rogers <irogers@google.com>
-Link: https://lore.kernel.org/all/20261123071913.653315-7-irogers@google.com/
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 ---
-v11: Sashiko's review of v10 found the man page still said such a group is
-    split by the parser.  The paragraph lists tool, hwmon and drm, and
-    perf_pmu__is_software() is false for hwmon and drm, so a group that mixes
-    one of them is refused instead.  The man page now says which case is
-    split, as the commit message of v10 already did.  Nothing else changed.
+ drivers/net/dsa/realtek/rtl8365mb_main.c |  11 ++
+ drivers/net/dsa/realtek/rtl8365mb_vlan.c | 201 ++++++++++++++++++++++-
+ drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 +
+ 3 files changed, 217 insertions(+), 1 deletion(-)
 
-    v10: Two things Ian Rogers asked for after testing v9 on a hybrid Intel box.
-    get_group_fd() now sets errno = EINVAL only for a weak group, so a strong
-    group whose leader failed with EACCES keeps the perf_event_paranoid
-    diagnostic instead of turning into "Invalid argument" (
-    -e '{cycles:k,instructions:k}' under -C 0 with paranoid=2).
-    The commit message no longer says the parser splits every such group: a
-    group of a tool event and an event from a different software PMU is split,
-    hwmon and drm are refused because perf_pmu__is_software() is false for them.
-    Rebuilt and ran stat+tool_group.sh: 5 skipped, no failures.
-
-    Written with Hermes Agent, an LLM assistant; the author reviewed the diff
-    and ran the tests.
-
- tools/perf/Documentation/perf-stat.txt    |  21 ++
- tools/perf/builtin-stat.c                 |  76 ++++++
- tools/perf/tests/shell/stat+tool_group.sh | 305 ++++++++++++++++++++++
- tools/perf/util/evsel.c                   | 111 +++++++-
- 4 files changed, 499 insertions(+), 14 deletions(-)
- create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
-
-diff --git a/tools/perf/Documentation/perf-stat.txt b/tools/perf/Documentation/perf-stat.txt
-index 8ea17da89976..0869f17d5a57 100644
---- a/tools/perf/Documentation/perf-stat.txt
-+++ b/tools/perf/Documentation/perf-stat.txt
-@@ -65,6 +65,27 @@ report::
- 	Multiple PMU instances are typical for uncore PMUs, so the prefix
- 	'uncore_' is also ignored when performing this match.
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+index a521eb6..7500ea9 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+@@ -2479,11 +2479,22 @@ out_unlock:
+  */
+ static int rtl8365mb_vlan_setup(struct dsa_switch *ds)
+ {
++	const struct rtl8365mb_family_info *fi;
+ 	struct realtek_priv *priv = ds->priv;
+ 	struct dsa_port *dp;
+ 	int ret;
  
-+	Tool events such as duration_time and user_time are read by perf
-+	itself and have no event in the kernel; an hwmon event reads a
-+	sysfs file and a drm event reads /proc/<pid>/fdinfo.  None of
-+	them is opened with perf_event_open.  A group of a tool event
-+	and an event from a different software PMU, such as cpu-clock,
-+	is split by the parser, which warns that events were regrouped;
-+	-a and -C split a group whose members do not share the CPUs of
-+	the leader in the same way.  hwmon and drm are not software PMUs
-+	in that sense, so a group that mixes one of them is not split.
-+	A group that is not split and mixes such an event with an event
-+	the kernel opens is refused, as in -e '{user_time,cycles}',
-+	instead of printing the event and leaving the rest of the group
-+	uncounted.  Put it outside the braces instead, as in
-+	-e '{cycles,instructions},duration_time'.
-+	A group of tool events only is accepted.  A weak group (:W) led
-+	by such an event is left to the weak group handling, which
-+	splits it when a member fails to open with EINVAL or EBADF; a
-+	member perf stat does not open itself, such as a retire-latency
-+	event, keeps no descriptor and is skipped when the group is
-+	enabled or disabled.  Any other weak group that mixes them is
-+	refused like a strong group.
++	fi = rtl8365mb_get_family_info(priv);
+ 	dsa_switch_for_each_available_port(dp, ds) {
++		/* Put the PVID in its neutral state, if the chip needs it */
++		ret = fi->vlan_port_reset_pvid(priv, dp->index);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to reset PVID on port %d\n",
++				dp->index);
++			return ret;
++		}
++
+ 		/* Disable vlan-filtering for all ports */
+ 		ret = rtl8365mb_port_vlan_filtering(ds, dp->index, false, NULL);
+ 		if (ret) {
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+index c3c55b8..974e7e0 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+@@ -44,6 +44,10 @@
+  *
+  * VLANMC index 0 is reserved as a neutral PVID, used for standalone ports.
+  *
++ * Everything above describes chips that have a VLAN membership configuration
++ * table. RTL8365MB_FAMILY_D chips do not have one: their PVID is a raw 12-bit
++ * VID in a per-port register, and no VLANMC entries are allocated.
++ *
+  */
  
- -i::
- --no-inherit::
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 37752d6bfef4..4fa3958c4cf3 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -2469,6 +2469,77 @@ static int parse_tpebs_mode(const struct option *opt, const char *str,
+ #include "rtl8365mb_vlan.h"
+@@ -123,6 +127,12 @@
+ #define   RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_MASK(_p) \
+ 		(0x1F << RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_OFFSET(_p))
+ 
++/* Family D: the PVID is a raw VID, one register per port */
++#define RTL8365MB_D_VLAN_PVID_CTRL_BASE			0x0700
++#define RTL8365MB_D_VLAN_PVID_CTRL_REG(port) \
++	(RTL8365MB_D_VLAN_PVID_CTRL_BASE + (port))
++#define RTL8365MB_D_VLAN_PVID_CTRL_MASK			GENMASK(11, 0)
++
+ /* Frame type filtering registers */
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_BASE	0x07aa
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_REG(port) \
+@@ -174,7 +184,7 @@ struct rtl8365mb_vlan4k {
+  * This structure is used to get/set entries in the VLAN membership
+  * configuration database. This feature is largely vestigial, but
+  * still needed for at least the following features:
+- *   - PVID configuration
++ *   - PVID configuration (family C only, family D has no VLAN MC table)
+  *   - ACL configuration
+  *   - selection of VLAN by the CPU tag when VSEL=1, although the switch
+  *     can also select VLAN based on the VLAN tag if VSEL=0
+@@ -1222,3 +1232,192 @@ int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
+ 
+ 	return fi->vlan_pvid_port_clear(ds, port, vid);
  }
- #endif // HAVE_ARCH_X86_64_SUPPORT
- 
-+/*
-+ * An event perf does not open with perf_event_open has no event in the
-+ * kernel: a tool event like user_time is read from a file such as
-+ * /proc/stat or computed in perf itself, hwmon reads a sysfs file, and
-+ * drm reads /proc/<pid>/fdinfo.  A group that mixes one with an event
-+ * the kernel opens cannot be counted.  get_group_fd() has no group fd to
-+ * hand to the members when the leader is such an event, so the members
-+ * cannot be in a kernel group with it; with a kernel event as the leader
-+ * the members do open, but the group read is rejected as the kernel
-+ * knows only the members it opened.  perf stat used to leave the rest of
-+ * the group uncounted in both cases, when the CPU maps had not split the
-+ * group first; refuse the group instead.  A group with no event the
-+ * kernel opens is left alone, as perf reads each event in it.  A weak
-+ * group led by such an event is left to the weak group handling in the
-+ * open loop, which splits it when a member fails to open; any other weak
-+ * group is refused like a strong one.
++
++/**
++ * rtl8365mb_d_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
++ * (family D)
++ * @priv: realtek_priv pointer
++ * @port: the port number
++ *
++ * On family D the PVID is a raw VID in a per-port register whose value after
++ * reset is not defined by the driver (it may come from the hardware default or
++ * from an EEPROM), so clear it to 0.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
 + */
-+static int check_unopened_in_group(struct evlist *evlist)
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
 +{
-+	struct evsel *leader, *evsel;
++	return regmap_update_bits(priv->map,
++				  RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				  RTL8365MB_D_VLAN_PVID_CTRL_MASK, 0);
++}
 +
-+	evlist__for_each_entry(evlist, leader) {
-+		struct evsel *unopened = NULL;
-+		bool has_kernel = false, weak = false;
++/**
++ * rtl8365mb_d_vlan_port_get_pvid() - Retrieve the port PVID (family D)
++ * @priv: realtek_priv pointer
++ * @port: port index
++ * @pvid: pointer to store the retrieved VLAN ID
++ *
++ * Family D has no VLAN MC table: the PVID is read straight from the per-port
++ * register.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid)
++{
++	u32 data;
++	int ret;
 +
-+		if (!evsel__is_group_leader(leader) || leader->core.nr_members < 2)
-+			continue;
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &data);
++	if (ret)
++		return ret;
 +
-+		/*
-+		 * The members of a group are not necessarily adjacent in the
-+		 * evlist: evlist__check_cpu_maps() makes a removed member a
-+		 * leader of its own without moving it.
-+		 */
-+		evlist__for_each_entry(evlist, evsel) {
-+			if (!evsel__has_leader(evsel, leader))
-+				continue;
-+			if (evsel__is_non_perf_event_open_pmu(evsel)) {
-+				if (!unopened)
-+					unopened = evsel;
-+			} else {
-+				has_kernel = true;
-+			}
-+			weak |= evsel->weak_group;
-+		}
-+
-+		if (!unopened || !has_kernel)
-+			continue;
-+
-+		/*
-+		 * A weak group led by an event perf does not open is left to
-+		 * the weak group handling in the open loop: get_group_fd()
-+		 * returns -2 for such a leader, the open fails with EINVAL,
-+		 * and that is what splits the group.  Any other weak group
-+		 * does not get that far, so it is refused like a strong one.
-+		 */
-+		if (weak && evsel__is_non_perf_event_open_pmu(leader))
-+			continue;
-+
-+		if (evsel__is_tool(unopened)) {
-+			pr_err("A tool event cannot be grouped with kernel events: %s\n",
-+			       evsel__name(unopened));
-+		} else {
-+			pr_err("An event perf does not open cannot be grouped with kernel events: %s\n",
-+			       evsel__name(unopened));
-+		}
-+		pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+		return -EINVAL;
-+	}
++	*pvid = data & RTL8365MB_D_VLAN_PVID_CTRL_MASK;
 +	return 0;
 +}
 +
- int cmd_stat(int argc, const char **argv)
- {
- 	struct opt_aggr_mode opt_mode = {};
-@@ -2947,6 +3018,11 @@ int cmd_stat(int argc, const char **argv)
- 
- 	evlist__check_cpu_maps(evsel_list);
- 
-+	if (check_unopened_in_group(evsel_list)) {
-+		status = -EINVAL;
-+		goto out;
++/**
++ * rtl8365mb_d_vlan_pvid_port_set() - Configure a port's PVID as a raw VID
++ * written to its dedicated register (family D)
++ * @ds: DSA switch instance
++ * @port: port index
++ * @vid: target VID
++ * @extack: netlink extended ACK for error reporting
++ *
++ * Reads back the previous PVID and frame filter first so both can be
++ * restored if enabling the new PVID fails partway through, matching the
++ * rollback behavior of the family C implementation.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack)
++{
++	enum rtl8365mb_frame_ingress prev_accepted_frame;
++	struct realtek_priv *priv = ds->priv;
++	u32 prev_pvid;
++	int ret;
++
++	lockdep_assert_held(&priv->vlan_lock);
++
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &prev_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++	prev_pvid &= RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++
++	ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++						  &prev_accepted_frame);
++	if (ret) {
++		dev_err(priv->dev, "Failed to get current framefilter\n");
++		return ret;
 +	}
 +
- 	/*
- 	 * Initialize thread_map with comm names,
- 	 * so we could print it out on output.
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-new file mode 100755
-index 000000000000..453570e416a8
---- /dev/null
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -0,0 +1,305 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf stat tool events in an event group (no_mlock)
-+
-+set -e
-+export LC_ALL=C
-+
-+out=
-+stderr=
-+err=0
-+skipped=0
-+
-+cleanup() {
-+  rm -f "${out}" "${stderr}"
-+
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+
-+# A tool event has no event in the kernel: perf reads it from a file such
-+# as /proc/stat, or computes it in perf itself, so it cannot be counted in
-+# a group that is opened with perf_event_open().  Such a group used to
-+# print the tool event and leave the rest of the group uncounted, so perf
-+# stat has to say what is wrong instead.
-+
-+# Whether this kernel lets the user open a hardware event decides whether
-+# the accepted cases can show a measured value at all.  An event that is
-+# not supported prints a "<not supported>" line even when perf stat exits 0.
-+kernel_events=1
-+if ! perf stat -e cycles -o "${out}" -- true 2> /dev/null ||
-+   grep -q "<not supported>" "${out}" ||
-+   ! grep -q "cycles" "${out}"; then
-+  kernel_events=0
-+fi
-+
-+# CPU-wide events need root or perf_event_paranoid <= 0, so -a can fail even
-+# when a per-thread event works.
-+syswide=1
-+if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+  syswide=0
-+fi
-+
-+refused() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat refuses ${group} $*"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" = 0 ]; then
-+    echo "perf stat accepted ${group}  [Failed]"
-+    err=1
-+    return
-+  fi
-+  if [ "${rc}" != 22 ]; then
-+    echo "perf stat failed with ${rc}, expected 22  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -qE "cannot be grouped with kernel events: (${tool})" \
-+      "${stderr}"; then
-+    echo "perf stat failed without naming ${tool}  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat failed without saying how to write it  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+}
-+
-+# The events named after the group have to show up in the output.
-+accepted() {
-+  local group="$1" name rc=0
-+
-+  shift
-+  echo "Testing that perf stat accepts ${group}"
-+  perf stat -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 0 ]; then
-+    cat "${stderr}"
-+    echo "perf stat failed for ${group} (${rc})  [Failed]"
-+    err=1
-+    return
-+  fi
-+  if grep -q "cannot be grouped with kernel events" "${stderr}"; then
-+    cat "${stderr}"
-+    echo "perf stat refused ${group}  [Failed]"
-+    err=1
-+    return
-+  fi
-+  for name in "$@"; do
-+    # When no hardware cycles event can be counted, cycles falls back to
-+    # task-clock and the evsel is renamed, so it need not appear.
-+    case "${name}" in
-+      cycles|cycles:*|instructions|instructions:*)
-+        [ "${kernel_events}" = 0 ] && continue ;;
-+    esac
-+    if ! grep -q -- "${name}" "${out}"; then
-+      echo "perf stat did not print ${name}  [Failed]"
-+      cat "${out}"
-+      err=1
-+    fi
-+  done
-+  if grep -q "<not supported>" "${out}"; then
-+    if [ "${kernel_events}" = 1 ]; then
-+      echo "perf stat could not open an event in ${group}  [Failed]"
-+      cat "${out}"
-+      err=1
-+    else
-+      paranoid=$(cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null || echo unknown)
-+      echo "perf stat could not open an event in ${group} (paranoid=${paranoid})  [Skipped]"
-+      skipped=$((skipped + 1))
-+    fi
-+  elif grep -q "<not counted>" "${out}"; then
-+    # A hybrid machine counts only the core type the task ran on, so an
-+    # unqualified cycles or instructions has one uncounted copy next to a
-+    # counted one.  That is the machine, not the group.  A group that
-+    # counted nothing at all is the regression this test is for, so count
-+    # only the numbered lines that are not the footer or a tool event.
-+    if [ "${kernel_events}" = 1 ] &&
-+       awk '$1 ~ /^[0-9][0-9,.]*$/ && $2 != "seconds" &&
-+	    $2 !~ /^(user_time|system_time|duration_time)/ { found = 1 }
-+	    END { exit !found }' "${out}"; then
-+      echo "perf stat counted only one core type of ${group}  [Skipped]"
-+      skipped=$((skipped + 1))
-+    else
-+      echo "perf stat did not count an event in ${group}  [Failed]"
-+      cat "${out}"
-+      err=1
-+    fi
-+  fi
-+}
-+
-+# The tool event as the leader and as a member, a common group that puts
-+# the tool event last, and a weak group led by a kernel event, which is
-+# refused the same way.
-+refused '{user_time,cycles}' user_time
-+refused '{cycles,user_time}' user_time
-+refused '{duration_time,instructions}' duration_time
-+refused '{cycles,instructions,duration_time}' duration_time
-+refused '{cycles,user_time}:W' user_time
-+
-+# The tool event in the middle of a group, and the first of two tool
-+# events, which is the one the message names.
-+refused '{cycles,user_time,instructions}' user_time
-+refused '{user_time,system_time,cycles}' user_time
-+
-+# The leader is the event perf stat does not open: a retire-latency leader
-+# keeps no fd array at all, and a strong group is refused before the open.
-+# On x86 the parser sorts the retire-latency event after the leader, so the
-+# case there checks that it counts as a kernel event either way.
-+refused '{cycles:R,user_time}' user_time
-+refused '{user_time,cycles:R}' user_time
-+
-+# -p keeps the any-CPU map of the plain case, but without enable_on_exec perf
-+# stat enables and disables the group itself, so the refusal has to come
-+# before the open.
-+refused '{user_time,cycles}' user_time -p $$
-+
-+# evlist__check_cpu_maps() takes duration_time out of this group (it is
-+# read on one CPU only), which leaves cycles and user_time apart in the
-+# evlist; the tool event has to be found anyway.  On a machine with one
-+# CPU there is nothing to split, so either tool event can be the first.
-+# When a core PMU covers only part of the CPUs (hybrid x86, big.LITTLE
-+# arm64), -a gives the leader a subset of the CPUs and takes the tool
-+# event out of the group as well, which leaves no group to refuse.  The
-+# command is then counted instead of refused, and either way it must not
-+# reach the tool event through a member with no descriptor.
-+rc=0
-+perf stat -a -e '{cycles,duration_time,user_time}' -o "${out}" -- true \
-+  2> "${stderr}" || rc=$?
-+if [ "${rc}" -ge 128 ]; then
-+  echo "perf stat crashed on -a  [Failed]"
-+  err=1
-+elif [ "${rc}" -eq 0 ]; then
-+  if [ "${syswide}" = 1 ] && [ "${kernel_events}" = 1 ]; then
-+    # -a opens every evsel on the CPUs of its own PMU, so a hybrid machine
-+    # does not leave a copy uncounted here the way a per-task run does.
-+    if grep -q "<not supported>" "${out}"; then
-+      echo "perf stat could not open an event on -a  [Failed]"
-+      cat "${out}"
-+      err=1
-+    elif grep -q "<not counted>" "${out}"; then
-+      echo "perf stat left an event uncounted on -a  [Failed]"
-+      cat "${out}"
-+      err=1
-+    elif ! grep -q -- "user_time" "${out}"; then
-+      echo "perf stat dropped user_time from -a  [Failed]"
-+      cat "${out}"
-+      err=1
-+    fi
-+  else
-+    echo "perf stat counted -a without full access  [Skipped]"
-+    skipped=$((skipped + 1))
-+  fi
-+elif [ "${rc}" -eq 22 ]; then
-+  if ! grep -qE "A tool event cannot be grouped with kernel events: (user_time|duration_time)" \
-+      "${stderr}" ||
-+     ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat refused -a without the full message  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+elif [ "${rc}" -ne 0 ]; then
-+  echo "perf stat left -a with ${rc}  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+fi
-+
-+# A group of tool events only is read by perf itself, a single event in
-+# braces is not a group, a tool event outside the braces is not a member,
-+# and a weak group led by a tool event is split by the weak group
-+# handling.  The member of such a group must never be enabled through a
-+# descriptor that was freed; that used to crash under -a when the open of
-+# the member failed outside the split conditions.
-+rc=0
-+perf stat -a -e '{user_time,cycles:k}:W' -o "${out}" -- true \
-+  2> "${stderr}" || rc=$?
-+if [ "${rc}" -ge 128 ]; then
-+  echo "perf stat crashed on a weak tool group under -a  [Failed]"
-+  err=1
-+elif [ "${rc}" -ne 0 ]; then
-+  echo "perf stat left a weak tool group under -a with ${rc}  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif ! grep -q -- "user_time" "${out}"; then
-+  echo "perf stat dropped user_time from a weak tool group under -a  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+# A retire-latency event is read by the TPEBS reader rather than opened with
-+# perf_event_open(), so it keeps no descriptor even while it is a member of
-+# the group.  A weak group led by a tool event is not split when such a
-+# member fails to open, so the member stays in the group, and enabling or
-+# disabling the group used to walk to it and dereference the NULL
-+# descriptor.  -a and -p walk the group around the workload; a workload
-+# that starts with enable_on_exec does not, so this case needs -a.  Only a
-+# crash counts as a failure: the event needs a PMU that reports retire
-+# latency, and the run is otherwise free to succeed or to be refused.
-+rc=0
-+perf stat -a -e '{user_time,cycles:R}:W' -o "${out}" -- true \
-+  2> "${stderr}" || rc=$?
-+if [ "${rc}" -ge 128 ]; then
-+  echo "perf stat crashed on a retire-latency member in a tool group  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif [ "${rc}" -eq 0 ]; then
-+  if ! grep -q -- "user_time" "${out}"; then
-+    echo "perf stat dropped user_time from a retire-latency tool group  [Failed]"
-+    cat "${out}"
-+    err=1
-+  elif ! awk '$1 ~ /^[0-9][0-9,.]*$/ && $1 + 0 > 0 && $2 ~ /^cycles:R$/ { found = 1 }
-+	      END { exit !found }' "${out}"; then
-+    echo "perf stat read no retire latency here  [Skipped]"
-+    skipped=$((skipped + 1))
-+  fi
-+fi
-+
-+accepted '{user_time,system_time}' user_time system_time
-+accepted '{duration_time,user_time}' duration_time user_time
-+accepted '{user_time}' user_time
-+accepted '{cycles,instructions},duration_time' duration_time cycles instructions
-+accepted '{user_time,cycles}:W' user_time cycles
-+accepted '{system_time,cycles}:W' system_time cycles
-+accepted '{duration_time,cycles}:W' duration_time cycles
-+
-+echo "Testing that a tool event on its own is accepted"
-+if ! perf stat -e user_time -o "${out}" -- true; then
-+  echo "perf stat rejected a tool event on its own  [Failed]"
-+  err=1
-+elif ! grep -q "user_time" "${out}"; then
-+  echo "perf stat did not print user_time  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that the default events still work"
-+if ! perf stat -o "${out}" -- true; then
-+  echo "perf stat without -e failed  [Failed]"
-+  err=1
-+fi
-+
-+cleanup
-+
-+if [ "${err}" = 0 ] && [ "${skipped}" -gt 0 ]; then
-+  echo "perf stat tool event group test [Success] (${skipped} skipped)"
-+elif [ "${err}" = 0 ]; then
-+  echo "perf stat tool event group test [Success]"
-+else
-+  echo "perf stat tool event group test [Failed]"
-+fi
-+
-+exit "${err}"
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index d060fca8090f..ff8e8e322858 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -1922,7 +1922,22 @@ int evsel__enable_cpu(struct evsel *evsel, int cpu_map_idx)
- 				 * group leader. We must manually enable them in
- 				 * userspace.
- 				 */
--				int mem_err = evsel__enable_cpu(member, cpu_map_idx);
-+				int mem_err;
-+
-+				/*
-+				 * A member the kernel never opened keeps no
-+				 * descriptor, and one whose open failed has
-+				 * had it freed.  A weak group led by a tool
-+				 * event is not split when such a member
-+				 * fails, so it is still in the group here:
-+				 * there is nothing to enable for it, and
-+				 * passing its NULL descriptor to the ioctl
-+				 * would dereference it.
-+				 */
-+				if (!member->core.fd)
-+					continue;
-+
-+				mem_err = evsel__enable_cpu(member, cpu_map_idx);
- 
- 				if (mem_err)
- 					return mem_err;
-@@ -1957,10 +1972,20 @@ int evsel__enable(struct evsel *evsel)
- 				 * group leader. We must manually enable them in
- 				 * userspace.
- 				 */
--				int mem_err = evsel__enable(member);
-+				int mem_err;
- 
--				if (mem_err)
--					return mem_err;
-+				/*
-+				 * A member with no descriptor was never
-+				 * opened, or its open failed and freed
-+				 * one.  It has nothing to enable, and its
-+				 * flag is updated with the rest below.
-+				 */
-+				if (member->core.fd) {
-+					mem_err = evsel__enable(member);
-+
-+					if (mem_err)
-+						return mem_err;
-+				}
- 			}
- 			member->disabled = false;
- 		}
-@@ -1991,7 +2016,19 @@ int evsel__disable_cpu(struct evsel *evsel, int cpu_map_idx)
- 				 * kernel when disabling the group leader. We must
- 				 * manually disable them in userspace.
- 				 */
--				int mem_err = evsel__disable_cpu(member, cpu_map_idx);
-+				int mem_err;
-+
-+				/*
-+				 * A member with no descriptor was never
-+				 * opened, or its open failed and freed
-+				 * one.  A weak group led by a tool event
-+				 * keeps such a member, so there is
-+				 * nothing to disable for it here.
-+				 */
-+				if (!member->core.fd)
-+					continue;
-+
-+				mem_err = evsel__disable_cpu(member, cpu_map_idx);
- 
- 				if (mem_err)
- 					return mem_err;
-@@ -2031,10 +2068,20 @@ int evsel__disable(struct evsel *evsel)
- 				 * kernel when disabling the group leader. We must
- 				 * manually disable them in userspace.
- 				 */
--				int mem_err = evsel__disable(member);
-+				int mem_err;
- 
--				if (mem_err)
--					return mem_err;
-+				/*
-+				 * A member with no descriptor was never
-+				 * opened, or its open failed and freed
-+				 * one.  It has nothing to disable, and its
-+				 * flag is updated with the rest below.
-+				 */
-+				if (member->core.fd) {
-+					mem_err = evsel__disable(member);
-+
-+					if (mem_err)
-+						return mem_err;
-+				}
- 			}
- 			member->disabled = true;
- 		}
-@@ -2371,23 +2418,59 @@ static int get_group_fd(struct evsel *evsel, int cpu_map_idx, int thread)
- 		return -1;
- 
- 	/*
--	 * Leader must be already processed/open,
--	 * if not it's a bug.
-+	 * Leader must already be processed/open, unless it is one of the
-+	 * events perf reads itself: a tool event keeps a procfs descriptor
-+	 * or none, and a retire-latency event keeps none.  Both are refused
-+	 * below rather than treated as a bug.
- 	 */
--	BUG_ON(!leader->core.fd);
--
- 	cpu_map_idx = evsel__hybrid_group_cpu_map_idx(evsel, cpu_map_idx);
- 	if (cpu_map_idx == -1)
- 		return -1;
- 
-+	if (evsel__is_non_perf_event_open_pmu(leader)) {
-+		/*
-+		 * A tool event has no perf_event_open() descriptor, or has
-+		 * only a procfs one (user_time, system_time); hwmon keeps a
-+		 * sysfs one and drm keeps none.  None of them can be a group
-+		 * fd for the members.  builtin-stat.c decides on the weak
-+		 * group split from errno.
-+		 */
-+		errno = EINVAL;
-+		return -2;
-+	}
-+	if (!leader->core.fd) {
-+		/*
-+		 * A leader that was never opened, or whose open freed its
-+		 * descriptor, has no group fd to hand out.  A retire-latency
-+		 * leader is read by the TPEBS reader rather than opened, and
-+		 * a weak group keeps it, so report it the way the open loop
-+		 * expects instead of reading the NULL array.
-+		 */
-+		errno = EINVAL;
-+		return -2;
++	ret = regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK,
++				 vid & RTL8365MB_D_VLAN_PVID_CTRL_MASK);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID\n");
++		return ret;
 +	}
 +
- 	fd = FD(leader, cpu_map_idx, thread);
- 	BUG_ON(fd == -1 && leader->supported);
- 
- 	/*
- 	 * When the leader has been skipped, return -2 to distinguish from no
--	 * group leader case.
-+	 * group leader case.  Set errno the same way the two refusals above
-+	 * do, so that the open loop splits the weak group for either.
- 	 */
--	return fd == -1 ? -2 : fd;
-+	if (fd == -1) {
-+		/*
-+		 * A weak group is split on EINVAL, but a strong group must
-+		 * keep the leader's errno: an unprivileged open that failed
-+		 * with EACCES has to keep reporting the perf_event_paranoid
-+		 * diagnostic rather than turn into "Invalid argument".
-+		 */
-+		if (evsel->weak_group)
-+			errno = EINVAL;
-+		return -2;
++	/* Changing accept frame is what enables PVID (if not enabled before) */
++	ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++						  RTL8365MB_FRAME_TYPE_ANY_FRAME);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port frame filter\n");
++		goto undo_pvid_write;
 +	}
 +
-+	return fd;
- }
++	return 0;
++
++undo_pvid_write:
++	(void)regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK, prev_pvid);
++	(void)rtl8365mb_vlan_port_set_framefilter(priv, port,
++						  prev_accepted_frame);
++	return ret;
++}
++
++/**
++ * rtl8365mb_d_vlan_pvid_port_clear() - Remove a port's raw-VID PVID
++ * configuration (family D)
++ * @ds: DSA switch instance
++ * @port: port index
++ * @vid: VLAN VID for PVID
++ *
++ * Reads back the previous frame filter first so it can be restored if
++ * clearing the PVID register fails.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
++{
++	enum rtl8365mb_frame_ingress prev_accepted_frame =
++		RTL8365MB_FRAME_TYPE_ANY_FRAME;
++	struct realtek_priv *priv = ds->priv;
++	bool filtering;
++	u32 cur_pvid;
++	int ret;
++
++	lockdep_assert_held(&priv->vlan_lock);
++
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &cur_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++
++	/* Port is not using this VID as PVID. Nothing to remove. */
++	if ((cur_pvid & RTL8365MB_D_VLAN_PVID_CTRL_MASK) != vid)
++		return 0;
++
++	filtering = dsa_port_is_vlan_filtering(dsa_to_port(ds, port));
++
++	/* Changing accept frame is what really removes PVID. But only do
++	 * that if VLAN filtering is enabled.
++	 */
++	if (filtering) {
++		ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++							  &prev_accepted_frame);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to get current framefilter\n");
++			return ret;
++		}
++
++		ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++			RTL8365MB_FRAME_TYPE_TAGGED_ONLY);
++		if (ret) {
++			dev_err(priv->dev, "Failed to set port frame filter\n");
++			return ret;
++		}
++	}
++
++	ret = regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK, 0);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID to 0\n");
++		goto undo_set_framefilter;
++	}
++
++	return 0;
++
++undo_set_framefilter:
++	if (filtering)
++		(void)rtl8365mb_vlan_port_set_framefilter(priv, port,
++							  prev_accepted_frame);
++	return ret;
++}
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
+index b5b56ae..270f88b 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
++++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
+@@ -34,6 +34,12 @@ int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
+ int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
+ 				   struct netlink_ext_ack *extack);
+ int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid);
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack);
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
  
- static void evsel__remove_fd(struct evsel *pos, int nr_cpus, int nr_threads, int thread_idx)
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
+ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
+ 				 u16 *pvid);
+--
 2.53.0
 
