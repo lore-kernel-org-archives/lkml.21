@@ -1,109 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144130;
-	b=S9PGIE/RRn90+MYOv5L4Q8XUg/anZ3T4WpLigsuCehmMxr5zAG2ig+wjPwyJlNKT+5LS
-	 v/81UgqdlwnPhhzMZwafWEwLSjSJAGzfCF/rxM1WfzF6U5Y50AKSbuCD3OSlpRSBv709v
-	 PwaV5kHTLVom3uGMN8fa7DkKV8UTBsgY7qvswJ0HazgNMqQJIqUz06DD7eTDe/JjY5uDJ
-	 U6kALlPoHfzrFTl7BBVVgZtRT3+VxQH9Kcfeb0NZO+B3loj0MwJN2pqxFA8dyHUwJbxQs
-	 aZxXU0eM7gf4ZxP4CZJJrosL8/HkbiE4ev5TybypV3Rmy4xhOqHtO2xe/VgBwCdj68A==
+	t=1796144127;
+	b=RYJ/6d2yhlnSALiT2oRkUewHy9mqdh93lRRWaARs3+G5bApM75p9ByP73ur5t7s7pJF5
+	 WqbPk1scIdeQxGeHIuFIsZ4izKRJ4jOaL6DovcetNnfZ5LBDY6DbRRD+XbpkIGJ6K6DPq
+	 KSFBHa8D55fC1lzJfMrHRkyFnRvUz7gRqSEpLvS/BZoic96BmrsvExhduA0zSs2dI9uwa
+	 +R4zmEv9PAJgc5u9+mssE2NqMQ0tX956dtDcuF4qwtJYVfsBYrsfa6akbMOeHFtIAQTlx
+	 8WOjufZdYzbG3EbzFq4cFNOzbaOuc91IgfXh9LBSXqoEJ53ijEIxrrYZmWUhigsBeLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144130;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-	b=P/6YKJw4bodbEhdcXlUjHeiGRVdqA4gmUxJCGQoiCMa1NGID7dhm2+3cm0ipWTzLbhPx
-	 cF5Q6dPh4cc8xK7lqkPdU6rQsxQdZzIiXVpbGEmDKDVwc6DtleMfW2thVaXl3tXA7y6W+
-	 an6qQmfBao1Gug8q4w0qVCzkVivUgcQvaYQPgpjuGVmD63ZuZYhShBpiWemEon2Q8KPxr
-	 iozy8WxOSzlzMizyOx0LoMWs24PEduOv0n/MBYGp5RijRAw6tfewmxclGEad1wv39Ydj6
-	 VhHl/fWgSy5BTv4N1vtt29/ByKN5sl/h3zO/bGPHT6i9icO0mSwi+GO8ahlJ762y0xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144127;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:cpgsPolicy:
+	 X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
+	b=D8Lh13KlOble9xMOHmpp/js1zle4FSFpqJTaGfHlnmepBc/vcmaE0KerD93VIowqtu9q
+	 paSuEj+0if4rwsdRGZKv6LZZEyrPxP+skvfNlI3N6robo1x1/mJVzEoieIi4H8NJtNJjM
+	 X6rPdwrxAGC9BuS7svQshfcasAFJP3xeAlMg0s0DBLIJJgU6proy+I60HYhYTZfahTZFo
+	 tYGjg1wXkhADoTc8mNcLipQYQcC23TgVaKVpqTOLblrwLEqMDSc4c0pP+aJlpAQiE2xRN
+	 mRqTzRpJGNMJB6kWvePTcDF8LbwUNT4jVViWfCt8AMfl2TxMGod+wqU7/RYGYQ0dSAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8M8z6nC;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28AA60A260F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:55:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B28AA60A260F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC30E606A68F;
+	Tue,  1 Dec 2026 16:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC30E606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8M8z6nC
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so7683119a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:55:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144129; x=1796748929; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-        b=T8M8z6nCmk0ZOed8Rt9GgsGzNyZeCYO9L/en0VIU0vgi1RtGdbMJAEtPGHfuKQKWZG
-         SCpquRLij7579P/rCYXx58IZaVK9ESLhWXJom+KWjuSq01Uzv4a7tq0qM1x4tKmOcXxB
-         JrAMIewFfne/C4PUoihkpLpX8y/M7a2ha9DSgsVfO/kQcj3XmmfRN4tQ7IwiUoTObdlS
-         XcrATv2PYhwe4z82B3tZs/wzWYolqrmbjp5wD47Vh9zqXoJs+ET6pZa1MuQOgi80ajZ/
-         C7dtdrZNTBQ5c3kaK3vFH6lH75KDyajynzzebjs2QF/Us1WqnKRU9trA5laknl+q/ZWn
-         37VQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144129; x=1796748929;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1TM4I69yvvmWjCJqZLD5ta5VdIAfZbpVKAEW1xg3N4w=;
-        b=uTnx/s8kMx59hWwZyG6XtGXoDI5EyOk7TilBqetOzIIlbyPG4zPgGuo7gFzPqnuPuc
-         aqyj8I2NyXtDIE59FZLZfzVovgLKmnn+c9By6lKCZMMzaASTo+BZLBQ8+HUBi9wihhCg
-         F0lqJavHG3NcewAekcb5QjzPvSTuF5jfKz5lF4CPBxzdNPH+SnDQg9BpPGmo7bNHN8yN
-         sHeYHN7Z/kZc4fTmABMX8LFODdHDUsF3U714UdnrjFeaF4LOIBVscV24OCtGJpzxGdol
-         nsmLHEpXWfYDueFS3rn97VK8iOC1E6HJcgW694v0cSIwvtgBFofV1MSwNPN0hUFrK8Nq
-         cKYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHufHHTPAJTwPJU9NRKmfNTu6Dhx2xdmqbn4L9qDuHdBK3P5TP/aNnLnD9bRzdwQqAcXqWDECRs/LeI7Gw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+binlze6KMjW6kx0OMoOmpVx9mCzVUu+wwdQezHWnZe+ReOVX
-	RoMr3wMJFoQGvhjlMHqs7yVy/VvBn6hsyDCddNqIEoI+zwh+bV5devX6
-X-Gm-Gg: AZFdTZdE/ekX9uAj3tawEfpMLqu/6COVRz87HbCujOGk6e7Z3rnuggs5PXq6lScdmKB
-	v4aCydnLUus5Ccs9DDz4NgGlRMxJJr+BLUtIjJet93dIVZdKA/fvADVMSrsgporRfx7aNiXgzkS
-	vQpD8hmIYliG7A/dKNWtopvesNEAhPYW2TJtBN6H7XzDxosazqbVQOur92EpgT6GaOXgLiiDzxm
-	ABJuQdXHs7fY9bSuY7lp6ssjPBz6ktBjKdpfMmPxEuRilJrXWSjlpUi8gJtTPN8zM6pcEcXPPJQ
-	VIoZjdHwKaZ6b0WOlAnyy8ug3B21sdfTGWXic2HvaO+0lbpQ1MrSpUYu3VwEXzXDZNkjcvPSNbj
-	saNOoXLeOP9P4vXkEVygwh7K6f8V2Ujwxm/VAj7f//XQGUO52D8CaltsviCD4+/dtlpTKyZ+Efi
-	QgVefq6v7QxPIKD+3hzTUDQJ5dMOvFxE6BCxHHl8wHagD/TtBrUD7hQB8zkjpVaHEs2NU8dcAXV
-	tvIzF0t06FJcMVFPAsvFX/8J+0zRK0PG/iOSzE0nDlC5DSrjk5pWUX2ADQm/8ptdnw4a5nd5ylH
-	UXdIqs32AnCCa+Z9oA83XR5iXKV4Tqcxal+65DGDNT4VdiJ7Luii2iiLwg6xaKqhQka4
-X-Received: by 2002:a17:90b:4c07:b0:3b4:f92:ade7 with SMTP id 98e67ed59e1d1-3b41cb20eb8mr39928047a91.52.1796144128512;
-        Tue, 01 Dec 2026 08:55:28 -0800 (PST)
-Received: from localhost.localdomain ([36.68.98.203])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:55:27 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Shuai Liu <847807867@qq.com>,
-	linux-iio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v8 2/4] i2c: rust: implement SMBus access via IoBackend
-Date: Tue,  1 Dec 2026 23:55:06 +0700
-Message-ID: <20261201165508.39336-3-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
-References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=r3wEAJbG
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k;
+	Tue,  1 Dec 2026 16:55:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261201165524epoutp04631ac9715a3bdc95721d315a073cefa6~tL5CYlxi12520125201epoutp04k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796144124;
+	bh=sZpm6y4QhMdxX9E58sfZmJGtaGD4hs9isEA0xc3/MDI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=r3wEAJbG4skXiRKCTrCfSeCuvjY1WfK6d/x3+vEiN2Ap+oV9rr6BaeoiSiGVHfY2O
+	 u9CYW5l0CT0TuEaeIYlwg+hjtWhDbKmdPlah6iZkQWza3cRwcksa9g+1KyrLeNOxnA
+	 qa2UmadUnGPgLSRvLeXYfrJduoortU1ez2vvq66U=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261201165523epcas5p1af0c24ed76e1c5683fbde21487160bf2~tL5B0fifU2536225362epcas5p1T;
+	Tue,  1 Dec 2026 16:55:23 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.92]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jf6T715PVz2SSKY; Tue,  1 Dec
+	2026 16:55:23 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a~tLL8ShxYy0377203772epcas5p32;
+	Tue,  1 Dec 2026 16:03:45 +0000 (GMT)
+Received: from green245.samsungds.net (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261201160340epsmtip124f7cc41561b707a4ab9b1f788c7e590~tLL37B0q50877208772epsmtip1f;
+	Tue,  1 Dec 2026 16:03:40 +0000 (GMT)
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Christian Brauner <brauner@kernel.org>, "Darrick J. Wong"
+	<djwong@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Jens
+	Axboe <axboe@kernel.dk>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Dan Williams
+	<djbw@kernel.org>, Matthew Wilcox <willy@infradead.org>, Jan Kara
+	<jack@suse.cz>, Alexander Viro <viro@zeniv.linux.org.uk>, "Theodore Ts'o"
+	<tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li
+	<libaokun@linux.alibaba.com>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh
+ Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>,
+	Carlos Maiolino <cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: gost.dev@samsung.com, nitheshshetty@gmail.com, Mengmeng Zhao
+	<zhaomengmeng@kylinos.cn>, Li Wang <liwang@kylinos.cn>, Anuj Gupta
+	<anuj20.g@samsung.com>, Nitesh Shetty <nj.shetty@samsung.com>,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
+	nvdimm@lists.linux.dev, linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
+Subject: [RFC PATCH v3 13/13] ext4: support dma-buf registered buffers for
+ direct I/O
+Date: Tue,  1 Dec 2026 21:29:33 +0530
+Message-Id: <20261201155938.3028275-14-nj.shetty@samsung.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261201155938.3028275-1-nj.shetty@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,307 +96,173 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a
+References: <20261201155938.3028275-1-nj.shetty@samsung.com>
+	<CGME20261201160345epcas5p39334498d8a77a3defc4a12ab8962d49a@epcas5p3.samsung.com>
 
-Implement fallible SMBus byte and word access for bound I2C clients
-using the generic I/O backend infrastructure.
+From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
 
-I2C transactions may fail due to NACK, arbitration loss, or timeout, so
-use FallibleIoCapable rather than the infallible IoCapable interface.
-Propagate errors returned by the I2C core to callers.
+Implement init_dma_buf_io_ctx and dma_buf_io_tag for ext4, using s_bdev.
+Inodes that can't do direct I/O without the page cache get no tag,
+namely DAX, encryption, verity, inline data and data=journal.
 
-Provide smbus_io() for byte-addressed register access and standalone
-word helpers for layouts not represented by the Region-based view.
-Also provide smbus_read_word_swapped() for devices that transmit the
-high byte of a multi-byte value first.
+Refuse dma-buf iterators in the buffered and DAX paths.
+A short direct write is returned as is instead of falling back to
+buffered I/O.
 
-Restrict these operations to I2cClient<Bound>, ensuring that bus I/O is
-only available while the client remains bound, and implement Sync for
-I2cClient<Bound> since its exposed SMBus operations serialize through the
-I2C core bus lock.
-
-Suggested-by: Shuai Liu <847807867@qq.com>
-Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
-Suggested-by: Markus Probst <markus.probst@posteo.de>
-Link: https://lore.kernel.org/all/947615fd284c416891ac6de5d16cdd00ec5267ab.camel@posteo.de/
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
+Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
 ---
-Igor reviewed this patch in v7, but since I added `Sync` on
-`I2cClient<device::Bound>` and updated some docs afterward, I did not
-carry his `Reviewed-by:` tag forward. Another review would be
-appreciated.
+ fs/ext4/ext4.h | 10 ++++++++++
+ fs/ext4/file.c | 45 ++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 52 insertions(+), 3 deletions(-)
 
- rust/kernel/i2c.rs | 243 ++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 242 insertions(+), 1 deletion(-)
-
-diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
-index b4ff25c830fc..25a8fa2f6329 100644
---- a/rust/kernel/i2c.rs
-+++ b/rust/kernel/i2c.rs
-@@ -13,8 +13,15 @@
-     devres::Devres,
-     driver,
-     error::*,
-+    io::{
-+        FallibleIoCapable,
-+        IoBackend,
-+        IoBase,
-+        Region, //
-+    },
-     of,
-     prelude::*,
-+    ptr::KnownSize,
-     sync::aref::{
-         ARef,
-         AlwaysRefCounted, //
-@@ -520,9 +527,15 @@ fn as_ref(&self) -> &device::Device<Ctx> {
- unsafe impl Send for I2cClient {}
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a1..5e622175df97 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -4402,6 +4402,16 @@ static inline bool ext4_inode_can_atomic_write(struct inode *inode)
+ 		ext4_dio_alignment(inode) != 0;
+ }
  
- // SAFETY: `I2cClient` can be shared among threads because all methods of `I2cClient`
--// (i.e. `I2cClient<Normal>) are thread safe.
-+// (i.e. `I2cClient<Normal>`) are thread safe.
- unsafe impl Sync for I2cClient {}
++/*
++ * Encrypted inodes can do direct I/O, but it may go through the blk-crypto
++ * fallback, which copies the data through the CPU.
++ */
++static inline bool ext4_inode_can_dmabuf_io(struct inode *inode)
++{
++	return !IS_DAX(inode) && !IS_ENCRYPTED(inode) &&
++	       ext4_dio_alignment(inode) != 0;
++}
++
+ extern int ext4_block_write_begin(handle_t *handle, struct folio *folio,
+ 				  loff_t pos, unsigned len,
+ 				  get_block_t *get_block);
+diff --git a/fs/ext4/file.c b/fs/ext4/file.c
+index cfb22d0d5728..c35ce9eecd39 100644
+--- a/fs/ext4/file.c
++++ b/fs/ext4/file.c
+@@ -30,6 +30,7 @@
+ #include <linux/uio.h>
+ #include <linux/mman.h>
+ #include <linux/backing-dev.h>
++#include <linux/blkdev.h>
+ #include "ext4.h"
+ #include "ext4_jbd2.h"
+ #include "xattr.h"
+@@ -66,6 +67,14 @@ static bool ext4_should_use_dio(struct kiocb *iocb, struct iov_iter *iter)
+ 	return IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter), dio_align);
+ }
  
-+// SAFETY: `I2cClient<Bound>` exposes only thread-safe `&self` operations:
-+// SMBus transfers serialize via the I2C core bus lock and read only immutable
-+// client fields (`adapter`, `addr`, `flags`), and dereferencing to
-+// `I2cClient<Normal>` or `AsRef<Device<Bound>>` inherits their `Sync` impls.
-+unsafe impl Sync for I2cClient<device::Bound> {}
++static ssize_t ext4_buffered_read_iter(struct kiocb *iocb, struct iov_iter *to)
++{
++	if (iov_iter_is_dmabuf_map(to))
++		return -EOPNOTSUPP;
 +
- /// The registration of an i2c client device.
- ///
- /// This type represents the registration of a [`struct i2c_client`]. When an instance of this
-@@ -573,3 +586,231 @@ unsafe impl Send for Registration {}
- // SAFETY: `Registration` offers no interior mutability (no mutation through &self
- // and no mutable access is exposed)
- unsafe impl Sync for Registration {}
-+
-+/// I/O backend for SMBus register access via I2C.
-+///
-+/// This backend implements only [`FallibleIoCapable`] and not
-+/// [`crate::io::IoCapable`], because I2C/SMBus transactions can fail
-+/// regardless of address validity. The infallible [`crate::io::Io::read`],
-+/// [`crate::io::Io::write`], and [`crate::io::Io::update`] methods are
-+/// therefore unavailable for this backend.
-+pub struct I2cBackend;
-+
-+/// An SMBus view associated with a bound I2C client.
-+///
-+/// The pointer encodes a command offset and is never dereferenced as
-+/// memory. Its type and, for dynamically sized targets, metadata describe
-+/// the extent of the view.
-+///
-+/// # Invariants
-+///
-+/// The view is derived from the client's SMBus command region.
-+/// Projections preserve the bounds of the source view.
-+/// `client` remains valid and bound for the lifetime of the view.
-+pub struct I2cView<'a, T: ?Sized> {
-+    client: &'a I2cClient<device::Bound>,
-+    ptr: *mut T,
++	return generic_file_read_iter(iocb, to);
 +}
 +
-+impl<T: ?Sized> Copy for I2cView<'_, T> {}
+ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	ssize_t ret;
+@@ -88,7 +97,7 @@ static ssize_t ext4_dio_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 		 * taken.
+ 		 */
+ 		iocb->ki_flags &= ~IOCB_DIRECT;
+-		return generic_file_read_iter(iocb, to);
++		return ext4_buffered_read_iter(iocb, to);
+ 	}
+ 
+ 	ret = iomap_dio_read_simple(iocb, to, ext4_iomap_begin);
+@@ -119,7 +128,7 @@ static ssize_t ext4_dax_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	if (!IS_DAX(inode)) {
+ 		inode_unlock_shared(inode);
+ 		/* Fallback to buffered IO in case we cannot support DAX */
+-		return generic_file_read_iter(iocb, to);
++		return ext4_buffered_read_iter(iocb, to);
+ 	}
+ 	ret = dax_iomap_rw(iocb, to, ext4_iomap_next);
+ 	inode_unlock_shared(inode);
+@@ -146,7 +155,7 @@ static ssize_t ext4_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ 	if (iocb->ki_flags & IOCB_DIRECT)
+ 		return ext4_dio_read_iter(iocb, to);
+ 
+-	return generic_file_read_iter(iocb, to);
++	return ext4_buffered_read_iter(iocb, to);
+ }
+ 
+ static ssize_t ext4_file_splice_read(struct file *in, loff_t *ppos,
+@@ -362,6 +371,9 @@ static ssize_t ext4_buffered_write_iter(struct kiocb *iocb,
+ 	if (iocb->ki_flags & IOCB_ATOMIC)
+ 		return -EOPNOTSUPP;
+ 
++	if (iov_iter_is_dmabuf_map(from))
++		return -EOPNOTSUPP;
 +
-+impl<T: ?Sized> Clone for I2cView<'_, T> {
-+    #[inline]
-+    fn clone(&self) -> Self {
-+        *self
-+    }
+ 	inode_lock(inode);
+ 
+ 	/*
+@@ -696,6 +708,13 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 		ssize_t err;
+ 		loff_t endbyte;
+ 
++		/*
++		 * A dma-buf iterator can't go through the page cache, so return
++		 * the short write instead of falling back to buffered I/O.
++		 */
++		if (iov_iter_is_dmabuf_map(from))
++			return ret;
++
+ 		/*
+ 		 * Buffered I/O provides no torn-write protection, so never
+ 		 * finish an atomic write through the page cache. iomap must
+@@ -740,6 +759,9 @@ ext4_dax_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 	bool extend = false;
+ 	struct inode *inode = file_inode(iocb->ki_filp);
+ 
++	if (iov_iter_is_dmabuf_map(from))
++		return -EOPNOTSUPP;
++
+ 	if (iocb->ki_flags & IOCB_NOWAIT) {
+ 		if (!inode_trylock(inode))
+ 			return -EAGAIN;
+@@ -1059,10 +1081,27 @@ loff_t ext4_llseek(struct file *file, loff_t offset, int whence)
+ 	return vfs_setpos(file, offset, maxbytes);
+ }
+ 
++static u64 ext4_file_dma_buf_io_tag(struct file *file)
++{
++	struct inode *inode = file_inode(file);
++
++	if (!ext4_inode_can_dmabuf_io(inode))
++		return 0;
++	return bdev_dma_buf_io_tag(inode->i_sb->s_bdev);
 +}
 +
-+impl IoBackend for I2cBackend {
-+    type View<'a, T: ?Sized + KnownSize> = I2cView<'a, T>;
-+
-+    #[inline]
-+    fn as_ptr<'a, T: ?Sized + KnownSize>(view: Self::View<'a, T>) -> *mut T {
-+        view.ptr
-+    }
-+
-+    #[inline]
-+    unsafe fn project_view<'a, T: ?Sized + KnownSize, U: ?Sized + KnownSize>(
-+        view: Self::View<'a, T>,
-+        ptr: *mut U,
-+    ) -> Self::View<'a, U> {
-+        // INVARIANT: Per safety requirement.
-+        I2cView {
-+            client: view.client,
-+            ptr,
-+        }
-+    }
++static int ext4_file_init_dma_buf_io_ctx(struct file *file,
++					 struct dma_buf_io_ctx *ctx)
++{
++	return bdev_init_dma_buf_io_ctx(file_inode(file)->i_sb->s_bdev, ctx);
 +}
 +
-+impl FallibleIoCapable<u8> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u8>) -> Result<u8> {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_byte(reg)
-+    }
-+
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u8>, value: u8) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 1 <= 256`, so `addr()` is at most
-+        // 255 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_byte(reg, value)
-+    }
-+}
-+
-+/// The `Region<256>` view is byte-addressed. Consequently, its generic
-+/// 16-bit operations reject odd command bytes and command byte `0xFF`.
-+/// Devices whose command bytes each select an independent 16-bit register
-+/// should use [`I2cClient::smbus_read_word`] or
-+/// [`I2cClient::smbus_read_word_swapped`] directly.
-+impl FallibleIoCapable<u16> for I2cBackend {
-+    #[inline]
-+    fn io_try_read<'a>(view: I2cView<'a, u16>) -> Result<u16> {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_read_word(reg)
-+    }
-+
-+    #[inline]
-+    fn io_try_write<'a>(view: I2cView<'a, u16>, value: u16) -> Result {
-+        // By `I2cView`'s invariant, `addr() + 2 <= 256`, so `addr()` is at most
-+        // 254 and the `as u8` cast is lossless.
-+        let reg = Self::as_ptr(view).addr() as u8;
-+        view.client.smbus_write_word(reg, value)
-+    }
-+}
-+
-+impl<'a, T: ?Sized + KnownSize> IoBase<'a> for I2cView<'a, T> {
-+    type Backend = I2cBackend;
-+    type Target = T;
-+
-+    #[inline]
-+    fn as_view(self) -> I2cView<'a, T> {
-+        self
-+    }
-+}
-+
-+// SAFETY: The bound client borrow remains valid when the view is moved
-+// between threads. The view exposes only SMBus transactions, which use
-+// the I2C core's bus locking, and pointer projections that never
-+// dereference the encoded address as memory. `T: Sync` preserves the
-+// shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Send for I2cView<'_, T> {}
-+
-+// SAFETY: Sharing a view permits concurrent SMBus transactions, which
-+// use the I2C core's bus locking. The bound client remains valid for
-+// the view's lifetime, and the encoded pointer is never dereferenced
-+// as memory. `T: Sync` preserves the shared-view restriction.
-+unsafe impl<T: ?Sized + Sync> Sync for I2cView<'_, T> {}
-+
-+impl I2cClient<device::Bound> {
-+    /// Returns an I/O handle for SMBus register access on this I2C client.
-+    ///
-+    /// The returned handle provides fallible read and write methods for the
-+    /// SMBus command byte range (`0x00..=0xFF`). A command byte is a data byte which
-+    /// often selects a register on the device. The 7-bit device address is handled
-+    /// separately by the I2C core.
-+    ///
-+    /// [`crate::io::Io::try_read16`] and
-+    /// [`crate::io::Io::try_write16`] on the returned handle reject
-+    /// odd offsets because the [`Region`]-based bounds check requires
-+    /// `offset % 2 == 0`. This model does not cover every SMBus register layout,
-+    /// including layouts where auto-increment or auto-decrement results in command
-+    /// bytes that appear unaligned. Use [`Self::smbus_read_word`] or
-+    /// [`Self::smbus_read_word_swapped`] for word access at an odd command byte.
-+    #[inline]
-+    pub fn smbus_io(&self) -> I2cView<'_, Region<256>> {
-+        // INVARIANT: The view borrows this bound client and covers the 256-byte
-+        // SMBus command region.
-+        //
-+        // The provenance-free pointer encodes a command offset rather than a
-+        // memory address. Its initial address is zero, and the region metadata
-+        // supplies the length used for bounds checks. Projections select command
-+        // offsets; SMBus accessors extract those offsets without dereferencing
-+        // the pointer.
-+        I2cView {
-+            client: self,
-+            ptr: Region::<256>::ptr_from_raw_parts_mut(core::ptr::without_provenance_mut(0), 256),
-+        }
-+    }
-+
-+    #[inline]
-+    fn smbus_read_byte(&self, reg: u8) -> Result<u8> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_byte_data` accepts any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_byte_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u8)
-+    }
-+
-+    #[inline]
-+    fn smbus_write_byte(&self, reg: u8, value: u8) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_byte_data` accepts any u8 command byte and value.
-+        let ret = unsafe { bindings::i2c_smbus_write_byte_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
-+
-+    /// Reads the 16-bit SMBus word value returned for a command.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data`. The `reg` parameter is the SMBus
-+    /// command byte (`0x00..=0xFF`), a data byte which often selects a register on
-+    /// the device. SMBus transmits the low byte first.
-+    ///
-+    /// Use [`Self::smbus_read_word_swapped`] for devices that transmit the
-+    /// high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    #[inline]
-+    pub fn smbus_read_word(&self, reg: u8) -> Result<u16> {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_read_word_data` is safe to call with any valid client
-+        // pointer and any u8 command byte.
-+        let ret = unsafe { bindings::i2c_smbus_read_word_data(self.as_raw(), reg) };
-+        to_result(ret)?;
-+        Ok(ret as u16)
-+    }
-+
-+    #[inline]
-+    fn smbus_write_word(&self, reg: u8, value: u16) -> Result {
-+        // SAFETY: `self.as_raw()` returns a valid `*mut struct i2c_client`
-+        // pointer as guaranteed by the type invariant of `I2cClient`.
-+        // `i2c_smbus_write_word_data` accepts any u8 command byte and u16 value.
-+        let ret = unsafe { bindings::i2c_smbus_write_word_data(self.as_raw(), reg, value) };
-+        to_result(ret)
-+    }
-+
-+    /// Reads a 16-bit word from an SMBus command and swaps its two bytes.
-+    ///
-+    /// Wraps `i2c_smbus_read_word_data` and applies [`u16::swap_bytes`] to the
-+    /// result. The `reg` parameter is the SMBus command byte (`0x00..=0xFF`), a data
-+    /// byte which often selects a register on the device.
-+    ///
-+    /// SMBus transmits the low byte first. This method swaps the returned bytes
-+    /// for devices that transmit the high byte of a multi-byte value first.
-+    ///
-+    /// Returns `Err` if the bus transaction fails, for example because of a
-+    /// NACK, arbitration loss, or timeout.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```no_run
-+    /// use kernel::{device::Bound, i2c::I2cClient, prelude::*};
-+    ///
-+    /// # fn test(client: &I2cClient<Bound>) -> Result<u16> {
-+    /// // Read a word from a device that transmits its high byte first.
-+    /// client.smbus_read_word_swapped(0x0c)
-+    /// # }
-+    /// ```
-+    #[inline]
-+    pub fn smbus_read_word_swapped(&self, reg: u8) -> Result<u16> {
-+        self.smbus_read_word(reg).map(u16::swap_bytes)
-+    }
-+}
+ const struct file_operations ext4_file_operations = {
+ 	.llseek		= ext4_llseek,
+ 	.read_iter	= ext4_file_read_iter,
+ 	.write_iter	= ext4_file_write_iter,
++	.init_dma_buf_io_ctx = ext4_file_init_dma_buf_io_ctx,
++	.dma_buf_io_tag	= ext4_file_dma_buf_io_tag,
+ 	.iopoll		= iocb_bio_iopoll,
+ 	.unlocked_ioctl = ext4_ioctl,
+ #ifdef CONFIG_COMPAT
 -- 
-2.50.0
+2.47.3
 
