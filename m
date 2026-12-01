@@ -1,93 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143749;
-	b=QKPB7OB8G9v9sHjeM02EAb/zNIc+6I+ob8m2W+Av3qGjECqQPDjcLfn0ZFGDfjsxqCgy
-	 MXkeHRvhnt/av6nBb2jRPlKehw63BWnWaB2VP0P9RjTFt+B3AMTse5Lq8OVgiAd7pvmcM
-	 Bko3nhIWVXsyfYYib3edkoMEGUOdT/tY99HUHHlQp32QVUD1VClJeTo0VXG2LBJEE5HVc
-	 mF68X1YJOinzpgP9rMItKpIgUWlErNP2IQuwaswZV8uIMdvFnr9DTaefjOj/Y26B5rfCb
-	 uKCApVjKeIPU0Iobo/ATXMgu2ulAoaSTRo760eWUVARjEk+BW8PGK3PO0PrgRTztBQg==
+	t=1796143775;
+	b=WO1fu7U16I+r8tX0dNspZ+gq1mJxfBL1sxJIhawGwbZWALxzBvKGd2pcdUlPjd04l1AS
+	 mZG3a1jUWLSZ7YcI15BFwuAoV5f3xUIDnesPENXGPIpT8mL+sTqsecX7TvVLZq24ROzfI
+	 HpLGVJHeNwVThYce5JbI+nlI9Hae/d39bi6ENPd6RQRsPzBF2eu9Wpz5eCS/jQRqlL0IF
+	 FIffO2bQpY1p6w4lpJK4/Hfhz+DSnBLKTbLoW8NulPCE2nnLxFKhagyLyuINj3ARdRo35
+	 iHjJ4P19a6jj9Q/YEBQEtf4yIDufUfsZNFQVePxdEWOzPbHhstUkk6MZihYHW0qqpWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143749;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ezD7iHPI6egYn2zIK9m+Ltj5YWBoJQg64zchsO6wZ+k=;
-	b=S3gCWeAe/dDv+UstxTsdsZ/2IgRpIi8rfRvBUmARPRJUfTiSw/VTZo1Kk0NoyC1lJmPe
-	 sSjopmfSTQje5IKWxm6EvrLNw+DeX+fP4KxtOnGoz+2GOU9ZzbrVyERxnDivZbgYywZjn
-	 ZBF8ImDWikFCAL9B7iMt+O9W+brG68gVSyuG6NcoMTyD9U9OufC7fLhgYDM5dbxWbOu5K
-	 jSrlbw7/UtQgugeic3SYHf6rKlXg2xO9uUT+/dCxk8KfR1tK9O5oDn/NvA2bdP2+4yRkp
-	 OmtXghsFXrLdUs1nH6jFn455XVhHOZ/HeJqo+F4DOKFQhjrsi+PcCpCCbsf4MwN7w2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143775;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=jdY5zd7JYHjZxgqgN/GhOk4Q2r3jZMyJAb9+8hQ5Xck=;
+	b=aa/JBsF3N3cxdoDH+u95/AilQfVeowkbLJyyEN+1mtzdSNUPpdg6hSFZXTqKf4/Lh6uk
+	 8eC9HkMAJ1Ymes2xdO4t2/dfJpgX5iK1Pk2m7Lfx4iVVsmiMBY8YmAgQA20sLor23j2vS
+	 +WGlGiivifh4fwo/qruePEFfLSBmupen+c8DpZ3D9j80R0YGCVyGABVDjgQHm1jXub8tm
+	 O3SKZqAbJ7UszyrJXlFQ9AhcbfzhnqH4dqpjTOokX86OGiHB6yjdvSlGjUguF+R7P+Dzs
+	 7xQqWvzzgkuvC4iP2FOTHLdBYDFoXidxtZdwetsT9z3BM7OvnQ7h7uLodTS8ZZG93uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C4C7606A31A;
-	Tue,  1 Dec 2026 16:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us7Qo5LN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEEF606A31A;
+	Tue,  1 Dec 2026 16:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C9E3719F0;
-	Tue,  1 Dec 2026 08:49:05 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1319B3F86F;
-	Tue,  1 Dec 2026 08:49:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143748; bh=Puzsh3vA1l/TDN1MUa7oGbBgUI+wtcPTwleRFmSyhE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=q34jO64cyCD1vHQnFzQaOi++EvjLlAHwwHdyJ5h1P/1lGjqq8tVcoEEyTJASx+S6e
-	 EAi8LezbQFW+pbLFXYz3Phhn/gTPxz8P8xPAHFH5w6Q5Czw7oe8Wd6UMpp/fNpEmFu
-	 4po5p+N6cCv3MgOmnDJsEprVsV9s3Ou1Fqkgb9v0=
-Date: Tue, 1 Dec 2026 16:48:59 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw76e57W80dV15AJ@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
- <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Us7Qo5LN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535031F00899;
+	Tue,  1 Dec 2026 16:49:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796143774;
+	bh=jdY5zd7JYHjZxgqgN/GhOk4Q2r3jZMyJAb9+8hQ5Xck=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Us7Qo5LN3pHBo73uwxvYEKQ8xyGYRSLPrOLO22kEvepZA18sg46WtUgsPzmFDX1we
+	 Nsc2ESxt+q8b25kMWQnQTx+lRTh6issOaaobbIMerToZiXsoBNb1DqOnnfFusXH601
+	 DM325bf8faTUiHnxEWJeTuFqiiqEua3155oAlrUj6hMqZ40yfyTtn+0FCh52Lp27Jz
+	 qq8D1oOvvgdVcu9R+/hmauH3414JY6jVXOLCpLAj8YyUL0jaIxJgoZHExFHmiWyyiA
+	 zK/PmenIJ7XBIWiEmIFw2jb7tS9keSit+xQD1kQBD+wyJn41YoyCzkvAbS6x9pJ+hv
+	 WpdpAMNEdIEyg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,45 +49,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] clk: stm32: add support for a parent table in the
+ muxes
+From: Brian Masney <masneyb@kernel.org>
+To: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, linux-clk@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261127-ups_mp13_clk_rng-v1-1-86bef8c05ce9@foss.st.com>
+References: <20261127-ups_mp13_clk_rng-v1-0-86bef8c05ce9@foss.st.com>
+ <20261127-ups_mp13_clk_rng-v1-1-86bef8c05ce9@foss.st.com>
+Date: Tue, 01 Dec 2026 11:49:24 -0500
+Message-Id: <179614376442.410917.2485422085660533165.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2052; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=+e4qO/IMO9G4CSrhZzaEZn5Xfyr/wSzMS0v7f9E0Zic=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLL5fk1t6Qt7x+iqpudeffWG9tp/keqzRdLTazqUDQTvd
+ +8/PuV3RykLgxgXg6yYIsuSXKOCiNRVtvfuaLLAzGFlAhnCwMUpABNpC2b4p2H8LLmuKoX5Xcb1
+ 9dwOgpZi9xS+xL5iKrjxag4/w84kBYa/YnmcGw48Uj4hyvDR9ZNHgM636fvPnYyM6jxXWtbUtj2
+ OHQA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-On Tue, Dec 01, 2026 at 12:21:46PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 18:18, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
-> 
-> We should adjust the title to
-> 
-> 
-> mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
-> 
-> > 
-> > The default helpers fallback to pud_offset(), passing a pointer to the
-> > stack value.
-> > 
-> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> > pointer to the stack value like the default handlers would.
-> > 
-> > With this patch, Drop the arm64 custom variant that did that. As it documents:
-> 
-> s/Drop/drop/
-> 
-> > 
-> > 	Note: reusing the original pointer means that it may be
-> > 	dereferenced the same (live) page-table entry multiple times.
-> > 	This is safe because it is still only loaded once in the
-> > 	context of each level and the CPU guarantees same-address
-> > 	read-after-read ordering.
-> 
-> That's not the actual comment we had in there ;)
-> 
-> 
-> All things I can fix up.
+Hi Gabriel,
 
-Thanks!
+> Some muxes have values of their selector field that are reserved and
+> must not be selected, so the parent index can't always be taken as the
+> register value.
+> 
+> struct stm32_mux_cfg already has a table member that is not used by the
+> muxes. Use it to translate between the parent index and the value of the
+> selector field, as the generic clk-mux does. When no table is provided,
+> the behavior is unchanged.
+> 
+> A value read from the hardware that is not in the table is reported as an
+> out of range index, so the clock is seen as an orphan by the framework,
+> and setting a parent index not in the table is refused.
+> 
+> Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+> ---
+>  drivers/clk/stm32/clk-stm32-core.c | 35 +++++++++++++++++++++++++++++------
+>  drivers/clk/stm32/clk-stm32-core.h |  3 ++-
+>  2 files changed, 31 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/clk/stm32/clk-stm32-core.c b/drivers/clk/stm32/clk-stm32-core.c
+> index e921c25a929c..2e42ff17ad3d 100644
+> --- a/drivers/clk/stm32/clk-stm32-core.c
+> +++ b/drivers/clk/stm32/clk-stm32-core.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/device.h>
+>  #include <linux/err.h>
+>  #include <linux/io.h>
+> +#include <linux/limits.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+>  #include <linux/slab.h>
+> @@ -105,11 +106,20 @@ static u8 stm32_mux_get_parent(void __iomem *base,
+>  	const struct stm32_mux_cfg *mux = &data->muxes[mux_id];
+>  	u32 mask = BIT(mux->width) - 1;
+>  	u32 val;
+> +	int i;
+>  
+>  	val = readl(base + mux->offset) >> mux->shift;
+>  	val &= mask;
+>  
+> -	return val;
+> +	if (!mux->table)
+> +		return val;
+> +
+> +	for (i = 0; i < mux->num_table; i++)
+> +		if (mux->table[i] == val)
+> +			return i;
+> +
+> +	/* u8 return type: report an invalid index (>= num_parents) */
+> +	return U8_MAX;
+
+You can probably simplify this with clk_mux_val_to_index(). You should
+be able to also drop the num_table field.
+
+Brian
 
 -- 
-Sincerely,
-Yeoreum Yun
+Brian Masney <masneyb@kernel.org>
