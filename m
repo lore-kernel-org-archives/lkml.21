@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147469;
-	b=p0t6g75bLm9qOdgt8dL3WYQgZQM3iBejQ6ZCYkLYvpJD9Cu83Ou/mLE/ys+eR5Dwb3w+
-	 /jS394VVUde2IWCjSANwlXsTWwLgPvyuuGXYcPwngTMVNyJdoNelioIGA+HYPQtZ+sbU0
-	 REcDJ9hQSiUdZ7L6yN0YX1XsTLXMDJmP/kEXMP8e+RwrH6T2ZvOWFL4TJqfhVZp3YeNnW
-	 VuvLSa7T5TpbJ4A1ng0tyKdJ2fgdMcKMXTowxcOVahjbtAXnzEhhPrQvnmd65sT5omWfD
-	 vz5TT2q3Csgj1cc9qdN0xO4aLYKq7nHxedKd18+X44wnBb7MPUCkUoQ0DD0GEKmPL/g==
+	t=1796147492;
+	b=xTbCwRnV0R+c3/Gr1qSXFBV2FhGxRaUbGT9jLO5UpGXoGL9nOx4cjwHTIZCBe3qjBN6n
+	 gk4HTZC/JldI5eNnu0cjnxnn25bHfUvBAD+Wu64JRPfMtx4uiF5Wkl8hEbGIA3TAru4eM
+	 oDT1XEHmCODD4DNHPJT6myG/5aF3gNN7GUeEEr+iUUHfJoMAuImRBAoeTkjnMxmqD8rwX
+	 VViDBJOKXjgQUPJvVLdrgnR7afkshFj70J4eqhZUDayBNjh6mt6uMlkt+JWzmBhiutW+g
+	 SnlVnYtjYKOnrO/YI0S+wEFl4MQPIuiqtcL976Yx/lMkYeH5udNwYzHl/IQlQdNS1mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147469;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	b=ahFW+JzgSmXzwQ/9m17M4Y2KlvvluO8NSdFs7w2ONj3WqlTZrddtKpQZVHeCuHAEueAq
-	 4SbrBJAyUCcbUhSzR8utNypSeRD9GzsBSVRnFWA/hxTcERZR/Rsqp8UEHR+ajURBVZxKa
-	 JfyRcHkhhW34P0L8s1EXX98NqZN2bA4mwPd0iRL26pM8YanSD7pBPu2K1Gh+cdqsInH3q
-	 y0VNT0gAgDQO31MkyJQLeOQVEUf3NuZArbs0UF2D0ow3MFnVVuWAgE2zkhWZE3N40XFyu
-	 glBa8eLC4jS3EHo3mSqoy0e6dQKlrL6vTiyw0gYSNMUaUE4w/MiWnYVTRMk+lBz+yVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147492;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
+	b=IxwwK3V3qUBBfJ2npEhWeK6OrsgMTn3XCNoZo/BFx01e+LvEHiUxdY2oPIVYVQT+fojv
+	 7qWCwbzFBXn0T1SAeEm9vhpxtpyBWSvSNmr23XY/3CVPFVr4unYFcb2p/1JxK8CugZZq4
+	 j7LjLUVebtkwddPp+04jIY4NzSmTQN8AlXCk5diKvnb5WfO72IThO0Ap8ppDW2kTyRijm
+	 U+K5GBj0ikhNRlX551eS6dJjg/aeseNreBaeGZYWNu/iaV00z7jPD3aHnJSM6eMaG3QCO
+	 pxGQoxfdQk6XhhBuoWxpUq7zbphHvy8pwrYzvqqEs9qC74HIpLF6sgCgCYbyzKb7s1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VgAtxuw7;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E34606A31A;
-	Tue,  1 Dec 2026 17:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C122606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C122606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412641F000C1;
-	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147468;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZSidkZAZrw7ugj0flvxo9xTivQTTJI4V8v5HgQ37ZDw54kJXZYcuJlfSKNOLCoBam
-	 XOEzz4FAzI5CwhW5H8bk5vGX3DrDPFkM4COxgLkTabuLvLS73IlcyOB7bGVi271ACw
-	 +4l+RQ7+xMvq4aDbPMsN7JCKuL6vwdiKTrgRk3krJj2dllcMxPMeG1g9bnNZfRolQx
-	 NsowC295UJN66IThyhpJQgsZbhzffUpQG330G5aBMkfD6qJnp6/4g6h1JxrrYjrYjJ
-	 wzMa1dJmh2+uieXoFBGpczbMbuR8Bw8OW0htj8A/G31Rb4DrQaBspqrXwqcuGsN3qQ
-	 Wil15qgn+ulAg==
-Message-ID: <2e59f6bf-d24c-481f-bf06-3065c4cb51d8@kernel.org>
-Date: Tue, 1 Dec 2026 18:50:49 +0100
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VgAtxuw7
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cded697ba49so2036403a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:51:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796147491; x=1796752291;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
+        b=uvpRG5c9bULYkPsLEByrg8xvoEEA2zlNTDSfsqA/wKtI5T23gyoUP+QLIVji155/gB
+         yb/sEPp7Qahaz2laompP9aVkGWStZd/dppEcFepMlLVYZE4J33OoTrI4nysVA4ehaSwL
+         6GfAjoM1mjfj2mfNjaqKj//hZSwHV1IUPp7H8u/fpajsbVoCxyMSULXkgQSgrDoTFX1N
+         exJBJbSJACcBxSWd4HCxkQhC0mipSAqLO6ZOcfBCzEJKGJe3pGrQdbTjOfW3i3wwG1GE
+         q9EY/pvAhomm/xGuJwk2JXiyjUY08qxGvHdYGrk1hRtltMKPs6yy1oRaXh5zN0vDliiv
+         2T7A==
+X-Forwarded-Encrypted: i=1; AL+hErGwdoWTHsl1+Cl85rQaelCrWO7q07ZAS/46NWStuvJX3Xf1e7oqN/eyUjT3c4eFYnjd+jksGN8vj9QXa8U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZtHAAsKAnqJR7F0KMqsmw0hbKsIPI2vRKIHtEXrhCxKdLvhLR
+	dplCW5RZPM2spEda8p6J6DH73fpxeLYxNOS1IsQXIGFCoePRCfHxiA7Xe8DFaUgYZxyPVs7nWn3
+	dTV62L6LB61HUXCN2ISsU1QEc2P4T90chFBfKPOWOLe3BskGB9XzqZySUWldkQoCwLaTpAsqmVO
+	jx+7sojm1dt4XGiipePUqNwrV4+wQmPNDjRAqwL8bLLmle+JBxbFQurWcR5jdFAx2P3qtm3q/DP
+	Xu4HNxFkV8CI0KweTZol4a5
+X-Gm-Gg: AZFdTZc/P7mKrbH9AQCwhk5ZlICc9ii9MOfBfgJYkXYQO/YlSeZ8QElnaArYeY0RtH4
+	SK9PFZ8byNntFfnCRvaeDVxzzej7yw3kVhDU8poxogGPuqOVj7/mEIDQ1xAC8Dx8rLrFpP0hZqB
+	26RFF8A9Do8UOgwnxR2rqi/EhalMFhoSzM5fnguoF3c6iw3WTOjiDT5F7T9bkTvixSurkPCK5Xt
+	M7dQFz7wjBRTrvUt0TKGK1B+lyGVsmKkG/s5gjfNaUsRbu1BLJ24w9MEFwrzrinE+wIJI/Aol/+
+	EzvzmexU48fPh0VE4DW19pfvFu/Nn0IftcAR113tfS5Qk42M5DVaj04BzPVv3EBtsJAZWuX7ns9
+	M7lWoR7idAPjHYeIafgmt1XYJuqymLeQdn+IxlpeMoroMqwY15LGXkPfQg+UCbRcIjQva3lht/Q
+	iIH2rB+V7IpshOKL/sGqMRpdRljLwPRZBTVP70EDi9sao=
+X-Received: by 2002:a17:90a:e7d0:b0:3b4:127a:2bbd with SMTP id 98e67ed59e1d1-3b41c8dc6e2mr36617796a91.10.1796147490610;
+        Tue, 01 Dec 2026 09:51:30 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ae59fa2sm23473431a91.8.2026.12.01.09.51.29
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 09:51:30 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f2c0e6653so1031331285a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:51:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796147488; x=1796752288; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LoOcghS/lmKF4CTpBJboJdRhTb6FMLieU39beppyPR8=;
+        b=VgAtxuw7iljgd1G0iPrNC+HJt8zDY2bn6JFS1YgiEUL7hDpPhFtB9K6OnlFVFEHGI/
+         8h7gvos/28Cj3bfN1/n0LSbdtST9N/nwAnF6GmX1IoJuRkmAjaT0SLu3/Rae5zxjiyRf
+         LY33toi9A9BgIXriAqZJBDBZhYd/+XmworXuI=
+X-Forwarded-Encrypted: i=1; AL+hErEH9PDE2zIs4s6wHK2Ea+YbD2IRYInvkgmZugXawKsrku2YX35qm1EGQJa3LWLeWCm3YWqrLgdL6pqJWQk=@vger.kernel.org
+X-Received: by 2002:a05:620a:f0f:b0:949:57b4:388b with SMTP id af79cd13be357-949bab0eb6cmr7414563085a.41.1796147488315;
+        Tue, 01 Dec 2026 09:51:28 -0800 (PST)
+X-Received: by 2002:a05:620a:f0f:b0:949:57b4:388b with SMTP id af79cd13be357-949bab0eb6cmr7414555685a.41.1796147487707;
+        Tue, 01 Dec 2026 09:51:27 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3ba04bsm2913344985a.24.2026.12.01.09.51.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:51:27 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: linux-mtd@lists.infradead.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	David Regan <david.regan@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v2] mtd: nand: spi: fmsh: add FM25S01 support
+Date: Tue,  1 Dec 2026 09:51:20 -0800
+Message-Id: <20261201175120.3131416-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,106 +113,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Muhammad Usama Anjum <usama.anjum@arm.com>,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/1/26 18:07, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
+From: David Regan <david.regan@broadcom.com>
 
-I just sent out Sashiko stuff. You sent out v4 just before the embargo ended,
-should have checked there.
+Add support for the FM25S01, identified by device ID 0xa1. It has the
+same manufacturer ID, read/write/update cache variants, 1 Gbit array
+organization and 1 bit/512 bytes ECC requirement as the already
+supported FM25S01A, but has a 128 byte OOB area per page instead of 64
+bytes.
 
+Unlike FM25S01A it exposes an ECC OOB region (64/64 split with the ECC
+bytes in the upper half). This is the same layout as FM25G01B, so reuse
+fm25g01b_ooblayout.
+
+Signed-off-by: David Regan <david.regan@broadcom.com>
+[florian: commit message]
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+Changes in v2:
+
+- re-use fm25g01b_ooblayout rather than create a new one
+- update commit message description to be more specific about the
+  device's geometry
+
+ drivers/mtd/nand/spi/fmsh.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/mtd/nand/spi/fmsh.c b/drivers/mtd/nand/spi/fmsh.c
+index 6352e9c9e502..a2bdf3a44503 100644
+--- a/drivers/mtd/nand/spi/fmsh.c
++++ b/drivers/mtd/nand/spi/fmsh.c
+@@ -216,6 +216,15 @@ static const struct spinand_info fmsh_spinand_table[] = {
+ 		     SPINAND_HAS_QE_BIT,
+ 		     SPINAND_ECCINFO(&fm25g01b_ooblayout,
+ 				     fm25g01b_ecc_get_status)),
++	SPINAND_INFO("FM25S01",
++		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xa1),
++		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
++		     NAND_ECCREQ(1, 512),
++		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants,
++					      &write_cache_variants,
++					      &update_cache_variants),
++		     0,
++		     SPINAND_ECCINFO(&fm25g01b_ooblayout, NULL)),
+ 	SPINAND_INFO("FM25S01A",
+ 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xE4),
+ 		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
 -- 
-Cheers,
+2.34.1
 
-David
