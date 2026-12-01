@@ -1,53 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.141.101.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132523;
-	b=pf/anZ9f+NoGSAGqzoeJpsN5fQzYzsE8xUYZhfV5QWPkUCEiG3QqWx3e/mKBzBZUAW0u
-	 aFX4ZfNIRuJhUWItRErLWSdSAT37WA6Vk0cxdUwGnRANSbSFEkbb/IOEWPBwMPIbP+b68
-	 9kLA1x1gT6WjbObiZvP9wPVXtu5kgKSaFjZ5ishKIDkuB3n97lQpBpZs/32Zr/8jyT7vj
-	 X8RV1s0MCs8w/2gTMaPOdvHwuawKZPK+sftSkcv68eSx8zl9kiOdPblpe/ZuQp6HBYbcB
-	 6xLYr7wI7Hw4bo1PfcgDikPF6nJPqky+aiZxvNRknQODz4iXFJiZmDAY1wlCZv7HZXA==
+	t=1796132571;
+	b=QCwvxd60ZxiOIIXDtlSOweZeS/rPCR3Vn8jyiDDU2EsVZHSGXuj7SerJFptn5viZVS8a
+	 7uMarv/PioDvUOIC5XLnRhoxDfhnBvyxyT4y3qg2jwXKhOYmepw0nJDIhfAdo/8n8eudK
+	 /s+tOIwuBeBC80G6/knb1r2eIcGKFM7cHrZ7J4TkObCctHiNb1Dd3cRwUQ0LrCMpwF4VY
+	 Yr3z6qrdVyzk+vdeoBxlNu811RFYy+y1KWAgBIr1I4EmeSaSsCb2EqFrhXWG87YI9lxVO
+	 qNV1OODCocEiPNM5MHnjqixavFhHLrOLjtmVS6D8FY5RDBMnqQ99EE6YEHm1iPZS32Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132523;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OuX2GbDKgSTU5EKCtZIAgiZFwCgvmQnE9Nc9WEy3gEk=;
-	b=r3FCigSv5k06JwhKeYCmOlTiraQX04qu52AwqNZ2M7m6avA+7uJTegnxgC0EE8lzea2M
-	 kDGy47QUXlYOuE7G6RDLh4RToqG775d0UYbqVuvQtm0No5ClasGHR0Fh34/m7w2NJ9uEf
-	 +t0f3GT4tYx3Dr6L2FbVY6+uEB1SBOA38dl4yUQ7EnxW1LCKwcWqrXZvHx9XRDzCKjfgf
-	 AEZnhlGn+ARK3OnqY5jt5dqNVtRhDwHOnbSVlziQUDNri0tlCFVtm4ReUx6pZf/AliuOO
-	 Ott71PbCd+bk8GZuCU3nyDSOAz4T/KD+1I8Lhdj2kjzDuc0b8A99+uey63twhbxLu2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132571;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZM5+3bweoy3x0T6XC0D94fp9rlQvx6TRY4yz+Vtr1w=;
+	b=WQ6kGFFdH0o7b05DKfw9hMXEvuzt3TXNZugWiJ0tVvnfvnwFTmLEc+Wsn+xjv9jM5p2K
+	 O2nLKjZXm8yyto2rXYSoZqgEHWSqmDmqLbXnqUfgKDjHAbTABVmQ8rKZ4cSHWK4Lx3va9
+	 Urr6w+MRnyRl8p1x/U91Qlogvf9XY7XB/NFXhPMA+rxDpaL9JQXfpRMwNBCp3/dBUyxWw
+	 k4ECgJ8KFKam8+J3Ry0Ex3Ed2EdHgduCBJmlAkxYw0dtEhxbiqvD34wAnDBZ5liWt4DZ8
+	 7wYONzJ20FXrxENUM3L0S/mryIdLpZpyn3rNj4yEEPxKUPoq4cslMhSO1cUnYv6CO4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=trvn.ru;
-	spf=pass smtp.mailfrom=trvn.ru;
-	dkim=pass header.d=trvn.ru header.i=@trvn.ru header.a=rsa-sha256 header.s=mail header.b=C8bYKle5;
-	arc=none smtp.remote-ip=45.141.101.25
-Received: from box.trvn.ru (box.trvn.ru [45.141.101.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Snh2EIEp;
+	arc=none smtp.remote-ip=95.215.58.169
+Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21AF3606A329;
-	Tue,  1 Dec 2026 13:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21AF3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=trvn.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trvn.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC97606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC97606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trvn.ru header.i=@trvn.ru header.a=rsa-sha256 header.s=mail header.b=C8bYKle5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=trvn.ru; s=mail;
-	t=1796132514; bh=ricu3ezbiIPallcEIdbz9jG/X9FR8AD6vu2+Yb02FmY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=C8bYKle5arR5z6iMU4GAOSjifIOffLDkoxt/NK7cvhSkdxteTNmxmy1Lc6cJftVEp
-	 IZvgGdG1UJb9kwaqZDcuBkP3LyVbxbRhi4rbVD2LCxPiZjqmZ470qQZOuke8EuvLVB
-	 X8Jok9Q7ZXASgVD8Q9bkyAFlC8pEWgULf6zfloUx+MBwsQXlrZKhwVIk5l/2wZxcIO
-	 CiXAFa/sgIGJ2lIqyC5SWt7hx6DvkhaiuKGIVd13Cri5LS/fJgYj1v4TyVyu2ANFe9
-	 DAsEXiYUQdOQrLtmPELx1Q6NABOph6bJHjpxsCUoLvBLTuXVW5H3njgUpfCx4lwnB8
-	 EzLS/hJBv/YWw==
-Received: from authenticated-user (box.trvn.ru [45.141.101.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by box.trvn.ru (Postfix) with ESMTPSA id A1C3852130;
-	Tue,  1 Dec 2026 18:41:54 +0500 (+05)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Snh2EIEp
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lUuLkuE0jQjqiJx9dzztjsLvEFJYoX8EOpB4iHl419g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796132568; v=1; x=1796737368;
+ b=Snh2EIEpPK5IKiG21Upe1rT+CqBe2aE2hCn2VlT9T4I2WxdlfpMLE5bopjg6aB0Y51aW8jFo
+ pph0Gc+WO/w13jPSEJ/DxBI26qn99jZ49ukyJDouYSEe2fDuwZXUDuE/8oNguOxnksEE7l9ymD7
+ ep434FZUux0A7q0QIAYz1R24=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 455ae7c41d332bef;
+	Tue, 01 Dec 2026 13:42:47 +0000
+X-Mizu-Trace-ID: 455ae7c41d332bef
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 1 Dec 2026 21:42:39 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org,
+	Xu Yilun <yilun.xu@intel.com>
+Subject: Re: [PATCH 0/2] regmap: Fix bus context frees on init failure
+Message-ID: <aw7Oz_PKMcZFz8wq@fedora>
+References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,92 +69,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 18:41:54 +0500
-From: Nikita Travkin <nikita@trvn.ru>
-To: Vladimir Bely <vlwwwwww@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio
- <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephan Gerhold
- <stephan.gerhold@linaro.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: Add Samsung Galaxy A3 (SM-A300F)
-In-Reply-To: <20261129001334.988276-4-vlwwwwww@gmail.com>
-References: <20261129001334.988276-1-vlwwwwww@gmail.com>
- <20261129001334.988276-4-vlwwwwww@gmail.com>
-Message-ID: <f000471c29351b76da4ae9b68714c1e4@trvn.ru>
-X-Sender: nikita@trvn.ru
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 
-Vladimir Bely писал(а) 29.11.2026 05:13:
-> Add devicetree for the Samsung Galaxy A3 (2015) SM-A300F (a3lte). It is
-> hardware-identical to the SM-A300FU (msm8916-samsung-a3u-eur.dts) except
-> that its modem firmware uses a smaller reserved memory region
-> (0x5100000 vs 0x5400000, freeing 3 MiB of RAM on a 1 GiB device).
-> 
-> Include msm8916-samsung-a3u-eur.dts and override model, compatible, and
-> &mpss_mem. Tested on SM-A300F (display, Wi-Fi, audio, modem).
-> 
-> Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
-> ---
->  arch/arm64/boot/dts/qcom/Makefile                 |  1 +
->  .../arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts | 15 +++++++++++++++
->  2 files changed, 16 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-> index 193108793..c48c4463c 100644
-> --- a/arch/arm64/boot/dts/qcom/Makefile
-> +++ b/arch/arm64/boot/dts/qcom/Makefile
-> @@ -118,6 +118,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-harpia.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-osprey.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-motorola-surnia.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-mtp.dtb
-> +dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a3lte.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a3u-eur.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-a5u-eur.dtb
->  dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-samsung-coreprimeltevzw.dtb
-> diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
-> new file mode 100644
-> index 000000000..7d402948d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3lte.dts
-> @@ -0,0 +1,15 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +
-> +/dts-v1/;
-> +
-> +#include "msm8916-samsung-a3u-eur.dts"
-> +
-> +/ {
-> +	model = "Samsung Galaxy A3 (SM-A300F)";
-> +	compatible = "samsung,a3lte", "samsung,a3u-eur", "qcom,msm8916";
-> +};
-> +
-> +/* The SM-A300F modem firmware uses a smaller region than SM-A300FU */
+On Mon, Nov 30, 2026 at 08:21:20PM +0000, Arun Iyengar wrote:
+>Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
+>context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
+>old behaviour. Patch 2 fixes the mmio context leak on init failure.
+>
+>Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
+>finds the mmio leak, and with patch 2 alone KASAN reports the double
+>free. With both patches, no reports. spi-avmm and sch56xx were not run.
+>
+>Developed with Claude (Anthropic), which wrote the code and the commit
+>messages. I reviewed every change.
+>
+>---
+>Arun Iyengar (2):
+>      regmap: Don't free the bus context when devm init fails
+>      regmap: mmio: Free the context if regmap init fails
+>
 
-I'm a bit confused by this... Per my understanding the firmware size
-in part depends on a specific android version the blob was taken from,
-and some distros (i.e. Nura) deliberately load the firmware from the
-modem partition (thus depending on whichever android was there). So
-it may happen that a device has a version of modem firmwrae that in
-fact needs those extra 3MiB...
-
-A lot of work was done in downstream/distros to avoid having those
-problems that stem from vendors like Samsung having firmware 
-differences (like different pk hash) in device variants that are
-otherwise fully compatible hardware wise. Thus, while a3/a5 was
-upstreamed before that work (and thus had a specific name from the
-abundance of caution), it was treated as "all a3 hardware" downstream
-for a long while. I'm not sure 3MiB are worth going down the madness
-of supporting tens (hundreds?) of regional variants for those
-devices as separate models when there's no actual hw difference.
-
-Is adding a new dtb actually warranted here?
-
-Nikita
-
-> +&mpss_mem {
-> +	reg = <0x0 0x86800000 0x0 0x5100000>;
-> +};
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
