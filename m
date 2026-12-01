@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155833;
-	b=vp0/xQx1HSAx/ZWYcKVS+DyUXCzrFRHUbAreXnUqlsXF9MnwcRXngfTC/bbcoPXbxynP
-	 t8A9x3Dx2+u5OEfWJGkY6d42FH5qaO24ooxT4aD2bWRfRyyiNQTRxPon5SKZhtnDDp5FO
-	 8TOILkRciv+l41OGvzzB9EV78K56lXuaf8Hr6FylNLFa6/5s612GliRaCM2LeIqJZUrc9
-	 +GIWlXHt/s1QPkimVqE1Bt/Hb+GN7ZH3TkVU81qSnUbe8CEBQrL9n8sip9kGt/cDbUUcw
-	 xLQIHEop9GzTAgG790Z6vfLhPC88GB1dTe7F4n1KAyMAcqMLKfjh8a4F6OZbraYPgeA==
+	t=1796155957;
+	b=YQb1x77Dd45wafH0+knqYvMe1YaEjzQIS1uQyF0XRSZPED8RSx3teL/1/2QgZCjZ0vqG
+	 UKgl11qoSeDv7NS+JkT+zR0HZQhPOc0RVDPm5bHIVlf/r4mRcsljchESClT6MSsu0k/sS
+	 232xbk6fTG0nZMV40qK9+fyhfYt59drp0kABrdIUVKnCv1xgBiLdj7wCg9tDyk9DLl38V
+	 S4ty/cGZ5rnxtX/K4AzVDRA/Uq7RMM6ya9+M6sBGm9FM4lu7Sy+7kEr/J5j3pTpujiwgA
+	 PPeuUZxnlnr9jcPWbrkFxYrg5ydZvmSdA37Aiy33/FHh2eLgKG/DpCyMfRcgd6clWfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155833;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-	b=q26MhmtwMucPwjlo+CaMz1ftWdkVf8dQYJUD931p5JrpBVHDlmoZUxV0Zs0KLrI0Uc8W
-	 oWBvg0JXb9YQDiIlXMxjRp8ktxe1k6kNG1Qv4KwyG9O/nvQ7wWcETk2sidsKory6PnmHA
-	 LP01oCKWmysV8mlakZLKH3lDxt6c0bL6L/ZSMJe8uxUS2QSRaJZJhscHI6TnXWbSW69uH
-	 TT0Pr1rcfzZ/nHxdhXPDt48OmR2yKNquLcS4pLwP+N7MmQ3iHrd6MWKAqzFYKIKHV9kuR
-	 Sag03s0DGpl7Yb6we7L0PzbNpR8PGC1YQNqMvYIOO0a/jU3qY/CydIqo26RALpJLEpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155957;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
+	b=A4zH3L9DEgQb9XVGXvTxNlqLUz+89a7w5gMwFXLRMi49D5gqwxKTRuRHB4KkBKq+IM1l
+	 kZNxRDcIiSpgo+ITMtoOoidTjEIaDmhybaqoVXPjahp1iPRlaKWLTugc1mORTZ58h4aBn
+	 GBF3ur/xU9l6sJtNHjrTmqVEtSYPioe3cUWcal2FecxM5jINfN1EMgsw6rJLTlzJHTqxQ
+	 QR6nmrQTxyQi8+GUxPaF/XbN39eRkJb3g+Mi9vJiD2KQq5B64rry4/mpKbFEl0nyLQ7Y5
+	 5KsprvvRdAFkI0gHnqyhkI2nSQrC/QfuRQO37z3sy98kMBc7yGHQ3rk8sdC4xy82LeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1GQXiI4;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CBUeQ/Ih";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407B8606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407B8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0AD9606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1GQXiI4
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c513a854320so1015798966b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:10:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796155832; x=1796760632; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-        b=e1GQXiI4JsH0pG8yXAAXQsQRc78POgH4p052xmzEdmWeXQQWhoFD5bZVJEobjl6LHK
-         FhQSsI875Exv/R7lCJDPpYJON/w1m+dd6MXl/5qC4rNjmGDR9LfoBILubGTJvibE9ccb
-         FpQHPuCiSp6zwltFsEHAxhnQIkTLaPg3gJozkV68tEYcG9q4Zdkczw7eZRd1VJoQlQjI
-         QNjkgZyehdjMFbN6mmJkPNN+YwhhpA2381GDXYxjekuWselbOGJA25BKqt8JfTNlgO+p
-         5trJGwVM79vZBNJCA34tTqXYxQ0MP8w20O7C9m4jmxPDemNyQpnjl47OAF8c0yA39//z
-         jjPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155832; x=1796760632;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=COg8Xo6GNeFtOD20I+PiuO2oMB07PuQ5m8kKC49qnDg=;
-        b=EMT/ZstIADLXT8wfJvs90axa6h6OEuCvi56WwDupnQGvoTPG2y/jM9NaJFyB0u01ER
-         YG1E8FfHMIdeL36Cbo7R+hgDRqoU7wnReQrq69JQ5whYfARFdrN7aXSZOJW+t2Arf/4G
-         sBJY01WJBeo5sVtnHMA3KUwqPpxSjOzL5mBRwLxDgZIiK++ZDvJ+Czr/eAztNzeJHRVj
-         qKXY4X7HzDYQtv9O+L6ocuZOYfCj6N6FSJYIHMG/82NwdUChIaTrI08FyQ4PB0E/aCIm
-         s7zhOPkXmWPCsvRdA1NLdxE5Bu5vvss5lgBgpO410chhixdvREfhGzQ3kNWANo3w36/P
-         PiPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaypnvc1OV3NHv2c8QKjkNPUpxgDa8qiO6hk3Idi3GIOetmPBPNAXMA2RFSLrO7g6XFT1rhv8GtvzK3cc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IW+D1wDhazy9aCaFEXWVavEPYLpvzCbL8uGkOiTkE2fKe0t0y
-	f61Z6MXX6qm35H8PRrkdgByR/MnsTu7iLzZqaybD1tXnadhUZGFSQUPb
-X-Gm-Gg: AZFdTZck1Lb9AicM9BSeNv+cDiYcqh2B3tpdKqGnoSNo5SmNTJoPZqvxWeMn0PLm+PL
-	2aApr1+LQx5P48peHI7J4nQ5MpcRrphUhcmn5tel7UTKMbasz4z8bxqNeXgTMXmEQ+0h1XzVz1B
-	H93saYRqnuMsZCI7eN0fISlyMZwPx5dRCa2IzgTaDskv69fAfWui+F8B7cCm7U+7ij+NI3L0k41
-	UnIuARcM0WQd5mIe8dnLrWBgTrXp8PUf6QooDIfCTqZWmcwmv60wNEPgo66ISgHxFR62RAUTaaf
-	ResV+aWbM8LD0zaFYGq3bRXzjV+dEx6rxeZSuRjTb7mb9xbOCGv4O7/jCzK+Dl231U6BFjZhX7+
-	YJPI//ROFmhoGoJdXADM9b8kUl7Gm3LmAaGrQnX/jbgf8arENknog5PUOhyJZpltkWkLkP/xZfO
-	TWa+ekvtN91TOfUmOCHUQCXxUhiTXplX35rUWY663R+GU2xhnbCDm+HCp/rfvkczxtn7WeCqDoJ
-	9m4JSMQu5nsFoawblqk/iEv6B+UlPHsK/xHivSdaHEHL439vq3soJUwLs8sdvI4Of5h5DyZQxc6
-	WcNVUVoZd6h7V9agmiLAgJsA8lgMND7XkL8pAiIgdkBKhnDKGITqrsIFEpf5QMUz5Q==
-X-Received: by 2002:a17:906:9542:b0:c46:a607:6922 with SMTP id a640c23a62f3a-c513a99e9e0mr2466601366b.25.1796155831648;
-        Tue, 01 Dec 2026 12:10:31 -0800 (PST)
-Received: from [192.168.1.100] ([163.245.50.13])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fd431524sm299863466b.32.2026.12.01.12.10.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:10:31 -0800 (PST)
-From: Alexander Letuchiy <asalde.le1@gmail.com>
-Date: Tue, 01 Dec 2026 23:10:09 +0300
-Subject: [PATCH v4 6/6] arm64: dts: mediatek: Add Xiaomi Poco X4 GT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBUeQ/Ih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22B1F00893;
+	Tue,  1 Dec 2026 20:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796155956;
+	bh=viDGvX49h+GArHdACwxrYEmq6wkl/v3hW8VlEsOt4so=;
+	h=Date:Subject:To:References:From:In-Reply-To;
+	b=CBUeQ/IhRUTzf9bL6kBo0apXFm9IWxwhGM5SdRQfCd9dZmnvoyYsg5DzhhT7g/hIe
+	 pLvjfUEH+hhJWuULMozlOGfuShrfxhE7MdmpbH/SaDCTvvbkN6HciNFDLpYEAMg1cl
+	 j3wb22DYqfv9q6mFdl4EbEXcVbi+7jWIoQuT9qVK15x83Eirf1ZZP9mPXkJMma8gqn
+	 sV/TvILeycfoWysXqmePGU9WJa/TnQBzZt9xA99tRQiwz/r57p/isOQypPKrlbNea1
+	 AUkaUmNx7gVE3EGHwqqQrph6qUetFtHmLc+pxQ5e97nbFwKdPo6W3U7hNvpIWMfXB2
+	 FC9ywgcYPsTgg==
+Message-ID: <acd04edd-0f97-43ad-92c9-326f0272519a@kernel.org>
+Date: Tue, 1 Dec 2026 21:12:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,154 +51,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/17] MAINTAINERS: remove inactive migration reviewers
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Youngjun Park <youngjun.park@lge.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+ <20261201-cleanup-inactive-mm-maintainers-v1-5-a20c7610600e@kernel.org>
+ <20261201193049.294531-4-joshua.hahnjy@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261201193049.294531-4-joshua.hahnjy@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-initial-mt6895-v4-6-a7079f1d94db@gmail.com>
-References: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-In-Reply-To: <20261201-initial-mt6895-v4-0-a7079f1d94db@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Kees Cook <kees@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-serial@vger.kernel.org, phone-devel@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-Add a device tree for the Xiaomi xaga board, which is sold as Xiaomi
-Poco X4 GT, Redmi Note 11T Pro/Pro+ and Redmi K50i. It enables a serial
-console on UART0 and the volume down key on the SoC keypad. The power
-and volume up keys are connected to the MT6363 PMIC, which isn't
-supported yet.
+On 12/1/26 20:33, Joshua Hahn wrote:
+> On Tue, Dec 01, 2026 at 06:58:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+>> Over the past 12 months 282 series touched the migration entry, drawing
+>> 1,328 replies (182 series, 772 replies over the past 6 months).
+>>
+>> Byungchul Park - no replies.
+>> Joshua Hahn - 5 replies.
+>> Matthew Brost - 23 replies, 3 over the past 6 months.
+>>
+>> Remove all three as reviewers.
+> 
+> Hi Lorenzo,
+> 
+> Yeah, I think I was definitely not reviewing as many migration patches.
+> I've definitely been more active in the numa placement section
+> (migration and numa placement used to be one entry) so this makes sense.
 
-The DT only describes the memory that Linux itself uses, which is the
-ramoops region. The bootloader updates the /memory node and adds the
-firmware carveouts to /reserved-memory, so their addresses are not
-hardcoded here. This DT must not be booted with a bootloader that does
-not do this, as Linux would then use memory owned by the firmware.
+I think I just recently split these:
 
-The ramoops zone sizes place the console zone at the offset where the
-bootloader expects to find it.
+commit 711d886fe76e28854814759f51ee175e279ef8c7
+Author: David Hildenbrand (Arm) <david@kernel.org>
+Date:   Fri Sep 18 18:34:24 2026 +0200
 
-Signed-off-by: Alexander Letuchiy <asalde.le1@gmail.com>
----
- arch/arm64/boot/dts/mediatek/Makefile              |  1 +
- .../arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts | 87 ++++++++++++++++++++++
- 2 files changed, 88 insertions(+)
+    MAINTAINERS: split up MEMORY MANAGEMENT - MEMORY POLICY AND MIGRATION
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index a86fb313b1a9..d73489149ab5 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -6,6 +6,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-x20-dev.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt6895-xiaomi-xaga.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-rfb1.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-bananapi-bpi-r64.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt7981b-cudy-wr3000-v1.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts b/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts
-new file mode 100644
-index 000000000000..66f101a81535
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dts
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2026 Alexander Letuchiy <asalde.le1@gmail.com>
-+ */
-+
-+/dts-v1/;
-+#include <dt-bindings/input/input.h>
-+
-+#include "mt6895.dtsi"
-+
-+/ {
-+	model = "Xiaomi Poco X4 GT";
-+	compatible = "xiaomi,xaga", "mediatek,mt6895";
-+	chassis-type = "handset";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:921600n8";
-+	};
-+
-+	memory@40000000 {
-+		device_type = "memory";
-+		/* The size will be filled in by the bootloader */
-+		reg = <0x0 0x40000000 0 0>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		/* The firmware carveouts are added by the bootloader. */
-+
-+		ramoops@48090000 {
-+			compatible = "ramoops";
-+			reg = <0 0x48090000 0 0xe0000>;
-+			no-map;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x10000>;
-+			pmsg-size = <0x10000>;
-+			record-size = <0x10000>;
-+		};
-+	};
-+};
-+
-+&keypad {
-+	debounce-delay-ms = <32>;
-+	pinctrl-0 = <&keypad_pins>;
-+	pinctrl-names = "default";
-+	keypad,num-columns = <1>;
-+	keypad,num-rows = <1>;
-+	linux,keymap = <MATRIX_KEY(0, 0, KEY_VOLUMEDOWN)>;
-+
-+	status = "okay";
-+};
-+
-+&pio {
-+	keypad_pins: keypad-pins {
-+		pins-col {
-+			pinmux = <PINMUX_GPIO107__FUNC_KPCOL0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			input-enable;
-+		};
-+	};
-+
-+	uart0_pins: uart0-pins {
-+		pins-rx {
-+			pinmux = <PINMUX_GPIO88__FUNC_URXD0>;
-+			bias-pull-up;
-+			input-enable;
-+		};
-+
-+		pins-tx {
-+			pinmux = <PINMUX_GPIO89__FUNC_UTXD0>;
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pins>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
+[...]
+
+    Let's split it up into MIGRATION and NUMA PLACEMENT.  The latter is a
+    better fitting description for mempolicy.c.
+
+    Make a best guess about which pieces existing reviewers are interested in.
+    Move the split sections to keep alphabetical order.
+
+Maybe my "best guess" was bad ;)
+
+But it highlights one thing: we have to be careful with reviewers just added
+recently haha
 
 -- 
-2.56.0
+Cheers,
 
+David
