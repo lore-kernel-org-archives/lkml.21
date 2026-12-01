@@ -1,52 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144964;
-	b=4GHOHOYqFc3F4Os8X7+KTvGHm7/FsCzgfnwbFWDMRfpXcRjNN0pQ7WOMI+vl7m54CdsW
-	 D8L/Bj/FTbtre2zQMjI5Y6q2hT0VIyqgf1qhWPIFMLGMGjqMwME1tOOdx5rGLHCA88OQI
-	 64Lmo0oL4APCJ842g+fssvM08JIBCdGjgaXqo13fyXSwH9do8Q2hTZPdovWV2PSCFkdLY
-	 TlItAKsCWHkZCtOVUT7xXPpWfbS7vqCaqUqY8ORyXjNpJdg5dI205QZ1CnpFCiON2vs0Y
-	 3GY3F7a5gpEq/FcNa+5sWk7AyF/B+qrJgQmrJ08sxlhO4tWQ/Z0Ww2ZXMAz88FNDWWg==
+	t=1796144970;
+	b=sIMhRCOKtb0+lW6UFImnGSn66//PZm3HicC6lYEJCSE130uhtkiKoONx0WDdDZCup9qJ
+	 CpZzPoEvn0/dITCXX314PLUSm5ljrbdCO6iJSr5D2BPVIKf20ddFOMIYpxPuKLKBIedXZ
+	 fmOHeUZ/WUUDfbK31ecIll+0ldhfMc3dUJ5gkAxvXPRUEZDB9NdyFfI3PgeeTMwvvTQ6O
+	 ALv69K56YmM82oN8uqjnSoF6lfF3EecDCbTwrULnZjKcVq/dqbW/a/4MoNZLUzomqYcDD
+	 K+irdcUUn6QIpVmS2bCUCng7Gw7RmZ8U2QzdQbCt6rpqRe+Rkj9N+i5C2JJdzm6dRDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144964;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=w6Q5hOLXVjxeRbYqCU5SE+51fGuPFXOOhHvHmbpNXHo=;
-	b=GNfhEsQSP/xTQ8Nv1O0rbWIUm0TtkuVCMlx9ahvRvRun7xni/CxUpCO3DD40pi1QJcaR
-	 JPmdnWRzDiQu6MSF6PRIITgsKwMq2Sb2TJj86Lk0FFuVPxY9BmRWmy2pc62t8cs8DJ0o1
-	 Wa5vzAwRz2smOK6//G93G+42MdykgHcIuz6TPAgGcxaxQSung7ZPKmoYD2Rr+7xnaK+Zf
-	 ZJApHr8qY0NU294ReKmZohU1BuiyUPoTA8Vh3TgzgN8zs707veQi4snr+hL20J1kA3UsH
-	 At3rljIJz6jKR4rBWl8bPevXioG3qIBeSfZojyHdypgQFCXHLjaH5k27PDu/WIK+Grg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144970;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
+	b=w3RrDLYhC5ZfpuTvrnyegrmMxXUxDebt9ojzz+EDinOGXmKSt70gqnFnWmItgNWbMeJv
+	 QdeSqrQb75GQ59H8G0r3Ib8c0mvOdR/1lTSHDODHZ/zOSpd1aTFxRJ1l8gcx0TQFK4dUy
+	 Ex8X5cYqsiFR70a4AlMoGouTyVGPeE1FTh6o9X5EVfdOpBXQsRyf1aZZHCizeVP9HcM8O
+	 eXEov6UUiJLv59ctuBUETl2UkbZo3zwkHoxW9UwyOcMyPumJgCZXGnRmhW46OJ7VdVacS
+	 3cHEhzUYKFV1AhJ/cYqpDYat2Fb9M7nM4fQNdZjqHYf/Tzd+qly+BCPU13Y26QxSAKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vbTHIv5F;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFA34606A31A;
-	Tue,  1 Dec 2026 17:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8G0s2mq;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C06606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C06606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vbTHIv5F
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8D5E81BB2;
-	Tue,  1 Dec 2026 09:09:20 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E85833F8C6;
-	Tue,  1 Dec 2026 09:09:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144963; bh=NWLpvYTeGOaqDuEEEml7I9m6/P8Ggb8cvIFClENirok=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=vbTHIv5FxPmmR3w8p+hzLZl0+P+8v9ozcPl9Q76AZa4KkSMGuiDcqFVcwWMfG9f6J
-	 46nYxEgI2J5TPWlLICCDFZjh0OnmLbz9pPvkjlgEiHTPalJgXVmT1pUSDC9jkdqqG5
-	 hjfeoQpY3+VWIoQwmwDfqsQ5ayYkec5qsgP+HDoo=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:20 +0000
-Subject: [PATCH v4 18/20] mm/pgtable: disallow pXd_page() and friends with
- folded dummy values
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p8G0s2mq
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so84448205e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:09:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796144968; x=1796749768; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
+        b=p8G0s2mq59NFvIli63ZKQ5l/no1cHC0rQOv4Dj5tnXs32Y/yyEj63VmVWJMr/U5nu/
+         FYFW4cTp/77VKNalgmacvfoapw3LqS4ismCEPWzEG8tMLvk8qYEc38wXI2mFQCu9aQaQ
+         xqy4WqLO7FYEWA8LlNqPuEK+4Mcofnaja3c9t3AvNkRIl2EKakBK9ZUWw1hbH/K76kDq
+         CVXTAfnWigvk/j69m9oy/BbYq5VQ313V5HmzzxILb4oTwjx12bK5zCCpoxPWAuIWdWs1
+         n3mMOl0YmIfHUy2C/DJL+8cBMDUsD4dO2R/0XjASjrPuAnfRGKMlLFCuEf1R9Djnb4wR
+         rcCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144968; x=1796749768;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9vtKgl5Nw/cgbqHN0T2GSJVZxmYka9Xsw1DHvbjDeI4=;
+        b=nF38lg2d8f7omWoKA3AxcJsTeBBDv/Yo91+Cz6JM7wtcShhL/PoVjrOiWb6FibQTH2
+         qc62KIHwvNylRyKUo4wpgfw3d85Krvc8QNsL4S9pbET3hl4stNZPlfhvq63mtF16PZxn
+         +1wofym/W4oHK2YBkNtTcl+FKQ+Y59IQ9YkhV/1qSOxU0utrbBxPwyUP7IKilFoybSDQ
+         KXeL71yA1cI6na4fSjYWxyPUyhOI0LajxwWG2SWKtR84WeASgATJXiR2JwCxM7LECB55
+         eQTMUBkVud+6La1Fsu57JKCr5hyi996pxeVqytTFVVw/v6xazMbkMCXv2IUm9BqCVaZu
+         8xFA==
+X-Forwarded-Encrypted: i=1; AL+hErGJBkllHUFA+vza6sOCFzebi/TiEuZQ5p/2S0JB/6x9oIw/J8K/ChTP+0vh8ETQc907jcI+eDkMZGDQtUs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vwPJ/MJAW9NVvuUc/qiXDH3ClFEmqEw47LZItT4vEQotsquKt
+	lVekz7RMEoMTGc1hQZoFJAOgiIK6/3HEPS9YrJTD1Rwjc9MHqGQ7zFQc
+X-Gm-Gg: AZFdTZcbBZhKWl9sEge5UbbqGs5YZ+cZl0NRpeml4dURkJZsjgtsB3akF3FBPBSbaty
+	fsqInmi6XlcYLbydeM/LrlKuKAN9KtoTbpGGAlERj5pEsm2dFC1WgFOQt7DdO7JtVPU6gk73HbD
+	w/Mfqv290BKshp5sqJzYuZrtOylZFj04Ch/RH9Dqt7WxzvnI2zuy8w619Xso4ruQhiw5pbnZ5x6
+	MzL6+CKWrgLinzNAlXrSjxn7gMdlYRW1KzyZjC1MYIXISWgfsImSvBthURf5tR+lpAotJqMKDHi
+	/30gJD2nrcNCO17aWhNFETcEbB1bc9HRje7VX7ChlZS2s48sJU3mAblJ08LD5c0fs5jUv6rCcgN
+	VBaf5FYoeA7GTICoerhPmpaV9fugQTh0bdApyNXOc99BIgI6K2bhS2Wly7sK7efQs1YfA87V8nV
+	PLMee6H6TbyfxSqRQ8iv2PaUdge1SRSf4fpr4H0/HZkfxLAlTRVfd+5JgFXnGIE1Bv+XCUboQIJ
+	6murvs5tEWEAKHsRVddo/sdRx8DgtoXHN2gVBpB6xnqB3bUn75fnAjOVPX9pwtxwhgBjOcd5XiU
+	oE39kMejKpy9vYYQxFg27+pwvWUo9kQLOAFv0MiifTHpnykwsMJPBeI+lJNf0g16
+X-Received: by 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr703765285e9.32.1796144968034;
+        Tue, 01 Dec 2026 09:09:28 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm75755120f8f.29.2026.12.01.09.09.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:09:27 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:09:26 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Nysal Jan K.A." <nysal@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Jeevitha Palanisamy
+ <jeevitha@linux.ibm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan
+ Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>,
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261201170926.39183e2a@pumpkin>
+In-Reply-To: <20261201145831.7d897df2@pumpkin>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<20261126112714.021a3e66@pumpkin>
+	<aw7LJHdBGG1IOY5S@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+	<20261201144804.6a0270d5@pumpkin>
+	<20261201145831.7d897df2@pumpkin>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,136 +113,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-18-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3413; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=X0YASUP0SPMteJF6vN5HvlysY2bkfoT0lSM9IpNVM8A=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7CWWk48zqBj7xLKWFuqr1N2RpK1gy9i0n/z
- XaPaNWySWuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wgAKCRBt1cPRWsUx
- M0XRDAC+YFwWIKHpLWRvo6FnE7G1zbmChVRe/PfTIPTOtuN3SU/jgytHTEeCA6zPGglCQ/A9CZd
- Hcb2YWVbQvRDQB4dnw6R683y5eHiMMvQkrhHErkldEaqWqmZDDBiEAXN/FJZsy2smJ4tlqzWYUd
- YpOEjrXFiKaSeFQFrpFniDtJxKV0TBs3P6aUM764cP4E+U0iaJs90v5oNyC8Q9yVJqBaIlbWx6S
- AiqUHsDN2Av5oVWmzRL9iDmEVFheM2G2m9bjBTPBsh77OWJlOXLO2zeIaxfbEv/eIvGroerClEP
- iEet0uqKwSCN4+PjMfsgxNdJry+J7Glm/+8JFahhm/ots5IEX0Y4b0PZAQ/Tr2amXLpqnD5eq0N
- Yuid53AS+Jk3VpaOA6yI2QZDX6I4CnAjradEWkrlLCgvbuSFu9ae4mcQ0SxSPRwhijCR9mkPZAd
- Gsmv/a5JEnJ4qQXgtHeNDTvjZRzml4yBk/On2YH/vyu61Q6IGfUhNdeHL6T2gnYMRWGF8=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+On Tue, 1 Dec 2026 14:58:31 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-These helpers silently fall back to the folded helpers. With e.g., pgdp_get()
-returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
-differently than pgd_page_vaddr(*pgdp).
+> On Tue, 1 Dec 2026 14:48:04 +0000
+> David Laight <david.laight.linux@gmail.com> wrote:
+> 
+> > On Tue, 1 Dec 2026 19:22:06 +0530
+> > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> >   
+> > > On Thu, Nov 26, 2026 at 11:27:14AM +0000, David Laight wrote:    
+> > > > On Wed, 25 Nov 2026 23:10:22 +0530
+> > > > "Nysal Jan K.A." <nysal@linux.ibm.com> wrote:
+> > > >       
+> > > > >  
+> > > > > +#ifdef CONFIG_HAVE_CMPXCHG_DOUBLE
+> > > > > +union __u128_halves {
+> > > > > +	u128 full __mode(PTI);
+> > > > > +	struct {
+> > > > > +		u64 low, high;      
+> > > > 
+> > > > There seems to be a mismatch between the register order that PTI
+> > > > assigns and the one that C uses.
+> > > > It might be less confusing to swap low and high in the above
+> > > > and only use 'full' (probably renamed) in the asm statement.
+> > > >       
+> > > 
+> > > I can swap high and low here to indicate that it maps to the big-endian
+> > > register layout if that makes it less confusing.    
+> > 
+> > But AFICT it doesn't (if I believe the AI from google for "ppc64le lq word order".
+> > The high bits (from EA + 8) end up in the even register and the low bits
+> > (from EA) in the odd register.  
+> 
+> But that doesn't match a test I just did on godbolt.
+> If the order is backwards then you do need to swap low and high
+> and only use 'full' (aka full_partially_be) for the asm constraint.
 
-Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
-dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable().
-This will catch most abuse of dummy pXd values at compile time --
-so far there were none, and it better stay that way.
+I'm getting more confused. I don't have a cpu to test this on either.
+The above AI says you can do (reg + reg), but godbolt's gcc 16.2.0
+will only assemble (reg + const*16).
+See https://www.godbolt.org/z/KParbvPa7
+(and fiddle with what is assigned to [v])
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- include/asm-generic/pgtable-nop4d.h | 8 ++++++--
- include/asm-generic/pgtable-nopmd.h | 8 ++++++--
- include/asm-generic/pgtable-nopud.h | 8 ++++++--
- 3 files changed, 18 insertions(+), 6 deletions(-)
+I also found this comment in a patch to qemu:
++    /* Note that the low part is always in RD+1, even in LE mode.  */
++    lo = cpu_gpr[rd + 1];
++    hi = cpu_gpr[rd];
 
-diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index 2d84fb1cdf3ae..1c076c4dbca0b 100644
---- a/include/asm-generic/pgtable-nop4d.h
-+++ b/include/asm-generic/pgtable-nop4d.h
-@@ -69,8 +69,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
- #define p4d_val(x)				(pgd_val((x).pgd))
- #define __p4d(x)				((p4d_t) { __pgd(x) })
- 
--#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
--#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
-+#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
-+#define pgd_page_vaddr(pgd)						\
-+({									\
-+	pgd_check_dummy(pgd);						\
-+	(unsigned long)p4d_pgtable((p4d_t) { pgd });			\
-+})
- 
- /*
-  * allocating and freeing a p4d is trivial: the 1-entry p4d is
-diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index 03f19dfa8e1f3..f3979cd878bd4 100644
---- a/include/asm-generic/pgtable-nopmd.h
-+++ b/include/asm-generic/pgtable-nopmd.h
-@@ -79,8 +79,12 @@ static __always_inline pmd_t *__pmd_offset_lockless(pud_t *pudp, pud_t pud,
- #define pmd_val(x)				(pud_val((x).pud))
- #define __pmd(x)				((pmd_t) { __pud(x) } )
- 
--#define pud_page(pud)				(pmd_page((pmd_t){ pud }))
--#define pud_pgtable(pud)			((pmd_t *)(pmd_page_vaddr((pmd_t){ pud })))
-+#define pud_page(pud)				({ BUILD_BUG(); (struct page *)NULL; })
-+#define pud_pgtable(pud)						\
-+({									\
-+	pud_check_dummy(pud);						\
-+	((pmd_t *)(pmd_page_vaddr((pmd_t) { pud })));			\
-+})
- 
- /*
-  * allocating and freeing a pmd is trivial: the 1-entry pmd is
-diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index 1f81ade2c3d5b..1f89eddf56943 100644
---- a/include/asm-generic/pgtable-nopud.h
-+++ b/include/asm-generic/pgtable-nopud.h
-@@ -76,8 +76,12 @@ static __always_inline pud_t *__pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
- #define pud_val(x)				(p4d_val((x).p4d))
- #define __pud(x)				((pud_t) { __p4d(x) })
- 
--#define p4d_page(p4d)				(pud_page((pud_t){ p4d }))
--#define p4d_pgtable(p4d)			((pud_t *)(pud_pgtable((pud_t){ p4d })))
-+#define p4d_page(p4d)				({ BUILD_BUG(); (struct page *)NULL; })
-+#define p4d_pgtable(p4d)						\
-+({									\
-+	p4d_check_dummy(p4d);						\
-+	((pud_t *)(pud_pgtable((pud_t) { p4d })));			\
-+})
- 
- /*
-  * allocating and freeing a pud is trivial: the 1-entry pud is
+So it might be that gcc is actually getting it wrong.
+Needs testing on a physical cpu.
 
--- 
-2.43.0
+David
+
+> 
+> David
+> 
+> > 
+> > I suspect (as in the other email I just sent) that when you do:
+> > 	u128 x;
+> > 
+> > 	asm(... : "=r" (x))
+> > you are getting the register that holds the low bits of 'x'.
+> > But you want the one containing the high bits so that you can use L[]
+> > to reference the low bits.
+> > The code might appear to work because on a function call the lower
+> > register contains the low bits; so, if the register isn't reused,
+> > L[x] will be the high bits.
+> > 
+> > You might be able to tell which registers gcc thinks are 'live'
+> > by adding one to the clobber list.
+> > You can't add one that is in use; so it should force an alternative
+> > register allocation.
+> > 
+> > David
+> > 
+> > 
+> >    
+> 
 
