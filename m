@@ -1,143 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146845;
-	b=wn0sIqV9/7xedTUd++hdERtUFYwqdTzWnL0g/Hs0h1csVvD6YrisJiaZjh18IjCgQs2m
-	 WdWf1QK28qHQ7Zy7B3g57hu6Xq3+DYQjuKFiUw7E8Py01x3U7UYaCvtjB5pI4oX+RrIdN
-	 /KgooWOqLVx3y772QMGpybreG6AXj1pVEumoGgePzf5arzDdZszGhXnq7PMfnna8aV/C8
-	 IO/sQzOUVkOLES7TEDs/54kEgvd5Q7fKFhX/jCOojTyf/Ti85BhXxVhrHQgJDE5NWo3fE
-	 MycUUYnCrUyMUYUQBQekM65VNO+wF2VleCMOfZSTEj0x4Hd28CzQQos2uri2xOsytpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146845;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:To:In-Reply-To:
-	 References:Subject:Message-ID:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3QXVsfJWZS9RusVinvHPYkcgrlaXHoSJ4cD8AYeNTD0=;
-	b=UMZ5n9yqNyCq6sY4KGj6eGXqpAi6HcBBLW4ZdPI3YeIhfzq7ltyf+O1e2Ncdntdmmk/T
-	 vaANN/AmmRY0g192z9iN8gFVdIEXCIljwFzKXXFhBdJcDmExVq5BDsQFVIZWvg3NCQH8r
-	 n4sQvy9iBABki/Uzeo1xYMJJVQHaqv7kaBfethjCAezwu9Vi2CDEjKwd+wVlIbqGVEwEq
-	 GpIf3LXZpmL65Q+xQT0wXmLZqAOYGNCmQem1/1WMl3gpMPcl91uWqo7eSoch8kJ7iffHL
-	 eTfUJmG2aBXIwTTUN5sK9YJo56YKtl305lWyiAMQxNvBHGUvV1mb/647njCYk/gdfnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b="jYWr23f/";
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hwh4actU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796146867;
+	b=2z2COh+sHoQ3Tf26ewOOEROmnif3jC5jZI94MM/wx6NtfOhepJr/awX+QNDtfHOkz+JM
+	 5ECyIXqgayN91FY+1Ry98Amj6YCtzeNalAEEJo5aKMT2vqGNn+22kxYb8AB2kqXi9ajz3
+	 t0nBJXmXzphfJxBFa5LJ8ae6gWWIQrItmVYme1zc6ywbEoOEO7LTtOJ7lv7TwWrJXnJc9
+	 HUIIAGjnkHaL9Jv0EzNxqg7aYbmxQXv2r91R6zfjo9h3Eiw4O7yMf5K5HZK8q9cThmT+I
+	 3Z5sXGgkwtNEjJOTMCvjDaO3t3+sK1zLTWyJr0gXsokEqMojQUjYsRC8nEhgKMdixPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146867;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
+	b=Md1aHQppqMY6KePKOyoAZJbeWjXTSJMq1exKKTPY0+cNQY1A2eYUmGDjtKHlwJBsqG/x
+	 EpZ+zv2cJmZYlnWaBfAIL2axEd3rT82htBa8dA78sf4W1Jaz2Ej9XFroaKn1dP0l3+zi9
+	 NytXHGdZMPHvZcIiAZflbNOUvYt1PBYBpW1Sf8EY5AOnfGHg0VE7sgjahJw84C5wjERRD
+	 e1PRpOE4/g/ijS4rYMeLRE5AnTQy65RM0qKfg5yg0L1y5XXyk1FwNM2WMlYGWK/0lSxTq
+	 P0iHHTJMJgiwCHSKKSiJLnzsklt+5FtxnekKZOR6mBMZWKaCBd7CfiR9In+5jxhKGxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE41606A31A;
-	Tue,  1 Dec 2026 17:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083B1606A6AE
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:41:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083B1606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=jYWr23f/;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hwh4actU
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1G6cPF281931;
-	Tue, 1 Dec 2026 11:40:10 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=
-	content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=3QXVsfJWZS9RusVinvHPYkcgrlaXHoSJ4cD8AYeNT
-	D0=; b=jYWr23f/riUDraACLXjLIWxSRfSxGI9gkGEbjM/M2l0ds8RGVhrQTlysO
-	5pMAOcEFpaQ+z8/x1tltmuInRT3ycxY2EvtHoY5EHsguNVCDkm1C5/Q10bYrzzGD
-	0LkzyJVpmUqHrWX0rx6woLLYTOZYJCNPvqNlK6fppZiwNBO1tJAntOo7W/8Opy5J
-	HREZDvf9Kp0GZVYx1HxockjthzOzLirRsqhm9E3P/tDdqbo9mf1RNC6k89yZUdOO
-	gfG8dWcxmImD/LnGkrOyiKJ6yAGz8e8XEmvGG/Vftw3/QS2z89jUEd9MGCkyfKf+
-	KlsJZbwEKrbPNvi5zFzzfnpJqRsQA==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010023.outbound.protection.outlook.com [52.101.46.23])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4j9q36c94p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:40:10 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NB56wkp4442B/HYuIfsem0QGv9ashZ9MJ+taE13HJcz232cFkRMh1PNAXLIoSWZn2g6lLZBvkp68prvnMpPFdGWbHKRH8TdSlfjRo2E5flup96dSc0dxzBCe7C+r1c2CZvhsaXTLtKHr38qrR4kcDuK4w4fMhyTaoXx7L89GAVfqQbVF6KTT+QEEse949JMLxq6HN2QOlVWJ5VhEEXC+BrR7IdF+QiiWo1+3VFRUy5zqAo/6SYu32r0ikoRwftDgj8TI/PZnXXKR00asj7bW1t9kjJF0QGlGypS4V+ZZ9GnwyoX4M81e2ZC70+ht7VlnHOE5lu5Wcj+3IqnpzrJNmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3QXVsfJWZS9RusVinvHPYkcgrlaXHoSJ4cD8AYeNTD0=;
- b=v2Dq0hNUskVxlse2uRjmNmKUt6kyzBzGivRBtHR+3nmvUEVHsUjChTqs48Z2AkhRDH0xbGO6+Ujbf/ogHPzxcM+MDqx0XfkyackYK5NrsrCrKOHC+ntWiEMiJaPZwF7Ke+AYhJw3X5ixu0wbtGn20agJV3RiC+6NwBahCYcbC9dAByhIw4RNSAymM/BYsq/0AU08Sf92eX3Htbz2k5MCbkCHzxpgdkLD7tVB5YNjXyYp7/k+2rSD4hfgiC75wCP3muSD8b4JVOjNB/3ifxAbU7e7o6+4Hj4iS3Rg97GUueStzjnjNE8+9OickrKxpxqfgXlx6Lj1g6Y2nax8i2DOCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=kernel.org smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3QXVsfJWZS9RusVinvHPYkcgrlaXHoSJ4cD8AYeNTD0=;
- b=Hwh4actUanl0GeN8U1OWaSRRrHN8D8PfWpuIefIYceh6PRV3FQgw8YMDR8LM8Qabg1xGUsrkSfNhW1M7a7+iK29FUA6RqpesrzFiZ4hksKiS9kmRF07T+eTZmD2iLexA6zS39c//HmoY2UD6FOOMvI64fJ48r2Lh0GUT9O4Njqk=
-Received: from MW4PR04CA0390.namprd04.prod.outlook.com (2603:10b6:303:81::35)
- by CH3PR10MB7777.namprd10.prod.outlook.com (2603:10b6:610:1ad::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:39:53 +0000
-Received: from SJ5PEPF000001F0.namprd05.prod.outlook.com
- (2603:10b6:303:81:cafe::22) by MW4PR04CA0390.outlook.office365.com
- (2603:10b6:303:81::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 17:39:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- SJ5PEPF000001F0.mail.protection.outlook.com (10.167.242.68) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:39:53 +0000
-Received: from DLEE205.ent.ti.com (157.170.170.85) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
- 2026 11:39:23 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE205.ent.ti.com
- (157.170.170.85) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
- 2026 11:39:23 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 1 Dec 2026 11:39:23 -0600
-Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B1HdKDS3876424;
-	Tue, 1 Dec 2026 11:39:21 -0600
-From: Vignesh Raghavendra <vigneshr@ti.com>
-To: Nishanth Menon <nm@ti.com>, Tero Kristo <kristo@kernel.org>,
-        Rob Herring
-	<robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
-	<conor+dt@kernel.org>,
-        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>,
-        "Krzysztof
- Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261113185249.182956-2-krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261113185249.182956-2-krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH] arm64: dts: ti: k3-am625-var-som: Correct missing
- space
-Message-ID: <179614673184.798392.437109286020821400.b4-ty@b4>
-Date: Tue, 1 Dec 2026 23:08:51 +0530
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=eKC1qJbD
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id 43110240028
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:40:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796146859;
+	bh=WptSph7+Kfi0tr9CtN6nxh627RTgrZdyAcDbeS7YcDs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=eKC1qJbDut2S5H/AoYNM8EHaLpGbm+nLc8jbRCOBbM+wK4ccETbQJKxbMUO0g3CMb
+	 Ux83cjTDXflF3MQsA/cMW4emaAOtdXQRmSY6pZXq1j53qR8ONxoJRiPI92A5H4xEH4
+	 7+Ghtr7bq6mR14EZxJ5CUqZ/PtAqdzqH7uq28w2f7y5ZiCuyV10a4lcH8vsPFDx7Lo
+	 DxyRvlhBP8784zZ7XAOYC7QkUjEUOpDpfnmHFNhK5yutuymi6KhSw5YPx+mQBf648g
+	 JjQUhIjxKBrNktnrL2pwDxbBj5Az0pdoK39IZPwthxq+StrkldwDH/pxHdiDS/ZdJm
+	 BbqKGv8eFE10Q==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jf7Th5d1sz6v4W;
+	Tue,  1 Dec 2026 18:40:56 +0100 (CET)
+Message-ID: <11115845d6cf228b1d9cc5ae629ea3a27dfe0550.camel@posteo.de>
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+From: Markus Probst <markus.probst@posteo.de>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Jonathan Cameron
+	 <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Igor Korotin
+	 <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=	
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Andi Shyti	
+ <andi.shyti@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>, Joshua
+ Crofts <crofts@kernel.org>,  Shuai Liu <847807867@qq.com>,
+ linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 17:40:58 +0000
+In-Reply-To: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+	 <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-u8T5H15PbDNXOJNzl1RC"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,79 +123,234 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16-dev
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001F0:EE_|CH3PR10MB7777:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d2a39b7-8b04-462c-3d67-08df4fd21b75
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|18002099003|261009223027099003|13003099007|22082099003|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	xglI8MX2w5ve+NClUyuxjdFDpuVBpVVFLRp5f4jKZbwWNaG7Ha9K/fa7+JU17xJahZhdaIKirsUhlTP7xP1DoNBRkSwKJdrog1n/Cvd7ChxvXFvKjmVuHB27cLYNcCsakcW3xp4FVU5XGyT2GuaWsw7hhTIJ0ER7Up7m7klUrGfSbtvDQGDKiCHfl5Jfbtbx22mLIpcy39Lr9Y7WQPKsZYQbX1Cb0Ks4d88EZ0sK1W51OigwKCPZz+BKmHaDNJ413wkr1ce7wLSqisOH/PlIIacNToVijZTMvRp0o2SzG5TX4C0cYI2CYzPODO5ErB8/DyX5xApPWR3Z+vEsK3ahLaVqkg473PxGuaKMnTHXcs3qQMx8M4NMq4nOHYAi+EVQ/ZR4s7pLtxn7jbn34LNa/DnHCEINiDkXriFM1FxrL9qOK2QrINXtIJeW4QJpSABMHUD84NI5nC2lGPyl8uFAnz/Z9JC1J2O3R8XtNTvPML5BUr+qQkbjUCVIorWKmU0iibfVtVKdHXb1/P7+yAhpwQr898KiDMYAp+awAmABFpfp96LbLd1drs6OVRg3ibnH+btWWM+417XJoLuu65aUO91tSFqiz8vt47K5uvJ8o6GNlAULDaVcU8QyifJA3VnlyRkHDyyNzqLodR8xSfNTcw==
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(18002099003)(261009223027099003)(13003099007)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	CpIMrHgWKRt929saVMna1YZcG8YN0+Yg//AeHnvsPh9b0n5A5HafuoUOE7MTqFRlb6BhBPt+D7rXzR0mRBKhODkhYqLwRqRM2ey3ez21Eesu+jD+cpcDbXdtMrpUNW72qfd7egeoFEkH4Nbz/p0m5uZsjm5ky0HNF86nRd2kaMqmQendfWDokFsNYxqg2oDKG/5pFzohk5N3H7xvejiz85+XDQ9wuO5y5Pi4jsC8W3eYAh1w355MF5M5O4N5vJy6CHbJXMWXyMfoyjJHEm7bewIA+e6/eZBnQGVRezk5juVi7ubiodWfs+k6egbQ63BnyZLV5YpOkLAjE5tNhLL90kakuXXuHEU7GBjbLEokVxYq24tkXo5DlE2Pj1MIq0bfEoLFqi+SGtwMLHQNLq6rp2vL/VYAS1Vd392q33O8WvPsYONkJzGqf/ZOHGoT5VEr
-X-Exchange-RoutingPolicyChecked:
-	mTawzYf8Z34yvPbwcc6nk9DKszuFhHs6eU004nLtwEzTikLHCqzPmB1VAsMeNDqf5EWqs57s1uNZUToEAy071GFZqqUMiV10aHBI5gya/S9HlAGxded6+zuFAt7htXOqJlGbFbfljQxVKf+x+Bh7QmY3cjB2yHR30u03hn+GU4XDGjXwhFa2mmcfjUxQ+nHC3h6k2SynZA12EFwMPZuG9mQJ+HlFa/eGFM/H31y+qIOSlwiMiegRC2Y0cfV+WBZ85kwRDahrMm7y72e1KYGXbzKXyncu1jSrbVMlqvtAByoB2pKCqbfJYOk2iBY3MyV3ImBlXlP9oS9Jwgc8JkXjOg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:39:53.0881
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d2a39b7-8b04-462c-3d67-08df4fd21b75
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001F0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB7777
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX+iIX5XMyNFLf
- kVqt4Cy+EWigLAxzJvZwkWS0wzwmdOj+fXFCmPty5lFUXDyL0MKfxnQ3iDqrwvnpjEFlw+3BQaU
- bJYN8e1PQnuOYxeGq6vBcuIQNp+yr/zgWVboMnOxda3V/zd9lZ3DNNzZ9Us4gK65sbDPyzb1a1B
- niCN1AkPzS/CeWZJIp8+0BNFuN/HmoE1Pml5aaJF3mFK7E2iKZPXLmiMUZSAy80jq4wuim+eOOF
- 76fiOLM+O92zr2veWczmFobOpdZiECPv2HzMn25uUSHbixbNzfz9aUbgWzFmlbWKDpRhMoO5tdz
- Mch5MurWiEbq6QGoRAncc260WD43r6YvYd/FG/i7S9BuCfhEoUrLXfgc8tTpFAjo2My6Q5AYa9g
- yUE0zy6MaZyLq+WFDAx8NpTd2UaXEAK89e2OKWV/LMbFPW8FqRZxRzAhwttDJSsuHoejnRp/G+P
- ukiADikF+lRvmaxuK9g==
-X-Authority-Analysis: v=2.4 cv=G62JgNk5 c=1 sm=1 tr=0 ts=6b0f067a cx=c_pps
- a=f30+ahQCdjj2/zPB7vFTLg==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=uBsx77wIxCp2eNyvnakA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfXxkopntXghOgI
- WjKnS/0dff8wXc/6bKlNDzRLPTX+idtmFNAnHOM6FiGfwnWEp6aIQVWugIJSBpF0wUSBFoUysNZ
- EOUFMT9pRjTAxKE5gu76u4YakgI9Th8=
-X-Proofpoint-ORIG-GUID: uV87BynTVvIX4axT3iYl9ruWz7FvOEp8
-X-Proofpoint-GUID: uV87BynTVvIX4axT3iYl9ruWz7FvOEp8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 lowpriorityscore=0 impostorscore=0
- suspectscore=0 clxscore=1015 spamscore=0 phishscore=0 adultscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010070
-
-Hi Krzysztof Kozlowski,
-
-On Fri, 13 Nov 2026 19:52:50 +0100, Krzysztof Kozlowski wrote:
-> arm64: dts: ti: k3-am625-var-som: Correct missing space
-
-I have applied the following to branch ti-k3-dts-fixes on [1].
-Thank you!
-
-[1/1] arm64: dts: ti: k3-am625-var-som: Correct missing space
-      commit: ba9109477610256ddd231ef0bf336a73d0149f63
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
---
-Vignesh
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
 
+--=-u8T5H15PbDNXOJNzl1RC
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Tue, 2026-12-01 at 23:55 +0700, Muchamad Coirul Anwar wrote:
+> Add a fallible I/O capability for backends whose accesses may fail
+> independently of address validation.
+>=20
+> Route try_read, try_write, try_write_reg, and try_update through the
+> fallible capability. Provide a blanket implementation for infallible
+> IoCapable backends so existing users retain their current behavior.
+>=20
+> This allows transport-backed implementations such as I2C to expose only
+> fallible access while keeping infallible operations unavailable.
+>=20
+> Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
+> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+> ---
+>  rust/kernel/io.rs | 62 ++++++++++++++++++++++++++++++++++-------------
+>  1 file changed, 45 insertions(+), 17 deletions(-)
+>=20
+> diff --git a/rust/kernel/io.rs b/rust/kernel/io.rs
+> index a877df11a03e..b93a540c28da 100644
+> --- a/rust/kernel/io.rs
+> +++ b/rust/kernel/io.rs
+> @@ -356,6 +356,31 @@ pub trait IoCapable<T>: IoBackend {
+>      fn io_write<'a>(view: Self::View<'a, T>, value: T);
+>  }
+> =20
+> +/// I/O backend capability for operations that may fail independently of=
+ address validation.
+> +///
+> +/// Infallible backends implementing [`IoCapable`] also support fallible=
+ operations. Backends
+> +/// implementing only this trait cannot use the infallible [`Io`] access=
+ors.
+> +pub trait FallibleIoCapable<T>: IoBackend {
+> +    /// Read from `view`, returning a transport error if the operation f=
+ails.
+> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T>;
+> +
+> +    /// Write `value` to `view`, returning a transport error if the oper=
+ation fails.
+> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result;
+> +}
+> +
+> +impl<B: IoCapable<T>, T> FallibleIoCapable<T> for B {
+> +    #[inline(always)]
+> +    fn io_try_read<'a>(view: Self::View<'a, T>) -> Result<T> {
+> +        Ok(Self::io_read(view))
+> +    }
+> +
+> +    #[inline(always)]
+> +    fn io_try_write<'a>(view: Self::View<'a, T>, value: T) -> Result {
+> +        Self::io_write(view, value);
+> +        Ok(())
+> +    }
+> +}
+> +
+>  /// Trait indicating that an I/O backend supports memory copy operations=
+.
+>  pub trait IoCopyable: IoBackend {
+>      /// Copy contents of `view` to `buffer`.
+> @@ -759,7 +784,7 @@ fn copy_to_slice(self, data: &mut [u8])
+>      fn try_read8(self, offset: usize) -> Result<u8>
+>      where
+>          usize: IoLoc<Self::Target, u8>,
+> -        Self::Backend: IoCapable<u8>,
+> +        Self::Backend: FallibleIoCapable<u8>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -769,7 +794,7 @@ fn try_read8(self, offset: usize) -> Result<u8>
+>      fn try_read16(self, offset: usize) -> Result<u16>
+>      where
+>          usize: IoLoc<Self::Target, u16>,
+> -        Self::Backend: IoCapable<u16>,
+> +        Self::Backend: FallibleIoCapable<u16>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -779,7 +804,7 @@ fn try_read16(self, offset: usize) -> Result<u16>
+>      fn try_read32(self, offset: usize) -> Result<u32>
+>      where
+>          usize: IoLoc<Self::Target, u32>,
+> -        Self::Backend: IoCapable<u32>,
+> +        Self::Backend: FallibleIoCapable<u32>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -789,7 +814,7 @@ fn try_read32(self, offset: usize) -> Result<u32>
+>      fn try_read64(self, offset: usize) -> Result<u64>
+>      where
+>          usize: IoLoc<Self::Target, u64>,
+> -        Self::Backend: IoCapable<u64>,
+> +        Self::Backend: FallibleIoCapable<u64>,
+>      {
+>          self.try_read(offset)
+>      }
+> @@ -799,7 +824,7 @@ fn try_read64(self, offset: usize) -> Result<u64>
+>      fn try_write8(self, value: u8, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u8>,
+> -        Self::Backend: IoCapable<u8>,
+> +        Self::Backend: FallibleIoCapable<u8>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -809,7 +834,7 @@ fn try_write8(self, value: u8, offset: usize) -> Resu=
+lt
+>      fn try_write16(self, value: u16, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u16>,
+> -        Self::Backend: IoCapable<u16>,
+> +        Self::Backend: FallibleIoCapable<u16>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -819,7 +844,7 @@ fn try_write16(self, value: u16, offset: usize) -> Re=
+sult
+>      fn try_write32(self, value: u32, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u32>,
+> -        Self::Backend: IoCapable<u32>,
+> +        Self::Backend: FallibleIoCapable<u32>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -829,7 +854,7 @@ fn try_write32(self, value: u32, offset: usize) -> Re=
+sult
+>      fn try_write64(self, value: u64, offset: usize) -> Result
+>      where
+>          usize: IoLoc<Self::Target, u64>,
+> -        Self::Backend: IoCapable<u64>,
+> +        Self::Backend: FallibleIoCapable<u64>,
+>      {
+>          self.try_write(offset, value)
+>      }
+> @@ -958,9 +983,12 @@ fn try_read<T, L>(self, location: L) -> Result<T>
+>      where
+>          T: AsReprMut,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+> -        Ok(io_read!(self, try: location))
+> +        let view =3D io_project!(self, try: location);
+> +        Ok(T::from_repr(Self::Backend::io_try_read(io_view_as_repr(
+> +            view,
+> +        ))?))
+>      }
+> =20
+>      /// Generic fallible write with runtime bounds check.
+> @@ -991,10 +1019,10 @@ fn try_write<T, L>(self, location: L, value: T) ->=
+ Result
+>      where
+>          T: AsRepr,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+> -        io_write!(self, try: location, value);
+> -        Ok(())
+> +        let view =3D io_project!(self, try: location);
+> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
+value))
+>      }
+> =20
+>      /// Generic fallible write of a fully-located register value.
+> @@ -1037,7 +1065,7 @@ fn try_write_reg<T, L, V>(self, value: V) -> Result
+>          T: AsRepr,
+>          L: IoLoc<Self::Target, T>,
+>          V: LocatedRegister<Self::Target, Location =3D L, Value =3D T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>      {
+>          let (location, value) =3D value.into_io_op();
+> =20
+> @@ -1071,12 +1099,12 @@ fn try_update<T, L, F>(self, location: L, f: F) -=
+> Result
+>      where
+>          T: AsReprMut,
+>          L: IoLoc<Self::Target, T>,
+> -        Self::Backend: IoCapable<<T as AsRepr>::Repr>,
+> +        Self::Backend: FallibleIoCapable<<T as AsRepr>::Repr>,
+>          F: FnOnce(T) -> T,
+>      {
+>          let view =3D io_project!(self, try: location);
+> -        view.write_val(f(view.read_val()));
+> -        Ok(())
+> +        let value =3D T::from_repr(Self::Backend::io_try_read(io_view_as=
+_repr(view))?);
+> +        Self::Backend::io_try_write(io_view_as_repr(view), T::into_repr(=
+f(value)))
+>      }
+> =20
+>      /// Generic infallible read with compile-time bounds check.
+
+Tested-by: Markus Probst <markus.probst@posteo.de>
+
+Thanks
+- Markus Probst
+
+
+--=-u8T5H15PbDNXOJNzl1RC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsPBqMbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSzFAP/j/VGMB2AV5WQwN8+Fez
+hurFynCS4y5flwZyqmHUeWZ6qD19YOEOWMTsksuwofTq/5SmttDkqYS+9S0SYV1O
+Dawq02U5LL22UjYw6/VRDqvV9TC3b9NSvlEOEGzZIszFzNdxze6HCFvOVzQZPLuj
+MPk76xw+XLq+HxtId5EcknpygEswh+XLLJP2Q9yUNOhorl5DSOMb30/yWcucmUO9
+LgTyAkDSjnsu6rFOHCRNZk2/xwJXIJDOYw+U8yvq4xIr7fLVlNFf9aYDhnBEBjeL
+K5j+V9d2bB1yUrdoLVYrc3W6EOezLVPWEUEMVx6iB7JqlNBbjOiDmYccIhGe56M3
+HIYupnuhl2JvbUfaj9kwpcdjKy/50N2Ig9dd3lqHyrP8ghGPGsKaBwki86jS9nDf
+e1okNyIk82GY+nJ0uWZ9iAWHFVnTvUxKb0OBtJ89E/YGeYzylfGX+hqnWWcGYeHA
+KQGch9IbEo4dZadBjfofN6mOToc6whyNXrfk9kRqsvnm3VmFLzNW+OAfVOldyqrw
+NzZDo3IfP3LEIca+u1B7uBqU4tVgXM0EP6Rx7p6PYmhNY7xlm4AKkYRqEuOaWwnB
+j+nZfWzVFXaJxRLpw+JLMdoRIRRBrdB53NP3Wyedd+bFx7zwqLMUdpBH7d67jFfI
+r42cdcC1MYtu3Q/yapGrEYy6
+=Jxla
+-----END PGP SIGNATURE-----
+
+--=-u8T5H15PbDNXOJNzl1RC--
