@@ -1,98 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106439;
-	b=000jX4cHuE5ANJiVxG6iO95GKR4aM2/dBxwY8YmIzFaFQlTemNCfzuG/3rgn523PcK3A
-	 Z1W1cKcddWyuyUn0ffLrLQO0iZPTtUrnNIpcvakZ+nbsvkKL7rj+bJWCfQX2hrvlbl7kJ
-	 8BU3VyWth2S780mttZp8V6zlw3COotmmMPfhWl21lWM4OhGu5WhBpyyQcnyJyWlSXr1i0
-	 xjVG8Fy5d7gHtclSyhaViOxZMGA7J5XTDQykogregjTYj5YvoBAVngaXVaQomxVrDJb1L
-	 h7gNTm/mqVrLs49aHXz1MVQP00jXpXrFIKusrS8P8kVVepMZRT4aqY+vu1jtUUmGECA==
+	t=1796106460;
+	b=0KBgKeaf5C3gIoXs9l0/1Ut9to4oSsVaTNwO/upOJTPwvtxGnN7sSjp51Lev3lNTxjvz
+	 c8wsfJFf+RsrCZ98WROlxpln2tFLWbh7SXhWmgulKFqEBucAWvsm9dsG7f2IPylTqO4KI
+	 2V6Nn9bOXwaPJ1t8MclSzfVfx9AxHtkXP7peflC1ID/S+wQQpdtw7fxUKfTfg7DO+uGqk
+	 Fqjx+VKbPnv88iDsRNjJtozCOqEHluQN6p/2mYmUrJSF8fQzOR6YjzlwY4L+vAo852Qfc
+	 kt8ODX/MbWAOiRbb55rEcQb8IIlZqgqQ1xaf9Juiy591a1/3ITzWD1ECrwBGsCzxNhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106460;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fVv3qHZxukDLwd7jKTBWOKcKBgGhQsSrZoVDKD8Ek9w=;
-	b=aXPxEL9B4fDd07uzsRZx4gEwgg3EmAXYcnEuRXsrkGZTxhINoIi10vfPy7eb2yEiaS6M
-	 Q76DSkhUe4JsBb5RVjGwmhdYMXYMzXpEJ6VmUBLVT8FBeCsvfkmTi051WgkiL87MBn6Nv
-	 mDs8hZA3rFm2uHs+0atqQxNKLk2fYyjsB4WYuwn+6q1JVmpCZeg7/EZ2GWz/DRmhsitFw
-	 E9/ZM8aojnzMWveELyOU/RZw58PGvGM88oZnXUii3SD+njXVsiXrObrpk2WLkgAq1DkEl
-	 COD+fq05LUSH9bBTp5p5cye+Ndl1QgU3rrhVMKZrpPbJqwe+hynynL9vPWtpFZWLOMQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gaAdMvsQJ+ltnMOeIcImOwzh1HYapS4i4XHJCw+1vQI=;
+	b=TppASYIVhZenXsfXoo4mwMk4/v6RSNHdJEVbuYFsQzwp/CAH7dlHw1wIooKVj6aZbph7
+	 mUt6Y27qpfXaMp1sfl5JUvdUZjzo1iEk1/zJibkt2e9MlQUwyN5E4p3e+o+g/O+zK9Xjh
+	 UX7+YQVJRSzi+uI2pfc7lzGaJwJs9v+aLW42eV5/Sj+DTK53dJ2izX50EEgR3uH2YgUNJ
+	 g/4GeNznFVMm8mJuiiAbexORd5hLRahO23TgZsW/iFOcOlZ+1lxsJstBmnVmljFegJFN6
+	 7Qg1N6J7cQ1siaMQGdmB4LqaQamorgSvD0YeJ+cBMsgwRciOWmIhakVKDC7HQ+Wfp0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWvDGGGm;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b7WIT1nX;
+	arc=none smtp.remote-ip=74.125.82.70
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1567606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:27:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1567606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E428606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E428606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWvDGGGm
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a070781f63so5404796b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:27:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b7WIT1nX
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b59dfe467eso2098386c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:27:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796106438; x=1796711238; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fVv3qHZxukDLwd7jKTBWOKcKBgGhQsSrZoVDKD8Ek9w=;
-        b=nWvDGGGmefH7DCAnCdnoK0K3G5/DlbjWhBu3avtIhsVDSiOapjp8jRQK+cx6LO99f4
-         f/9O2TYTFg34o6ReeovIYKtYIlYDArAjyqo/APf6czDul40ABpEosYn3F7zBonHeDCs6
-         EZHEXq+vljFyo/1gWI5CjdTCaSqGXOde/v3G7KyHjSWDX9XVpuzRgaGRiYhoQkHvfCoa
-         Ix8Xojcl/jxD4/uRTuGy/meqy0GPEBYjwlpHhpHXN+M7smVUMJac75R247NCbelY8PLc
-         Uj6dFEesIzb/N7KY49WIhjDghoruwXFnPHVe1rNFqSwv3GmIV8yC+WTECllCHCInhDY1
-         QUkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796106438; x=1796711238;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1796106459; x=1796711259; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fVv3qHZxukDLwd7jKTBWOKcKBgGhQsSrZoVDKD8Ek9w=;
-        b=CjKBurfv6XGQ62imstbp72izSqgQ7ldaRuBbSiP/IWi5Or3+W7v0gzKoeR4I8OyL9m
-         PGNuAR/vW6K3SUYTgQenJ9wr7/5+BL2D/PBYD3cmKylJPNFIXGV7fEDU0XDVW+A4czPt
-         gNAbanr7sVi4Y19VdJ3hSqHkVQPcFapWzg43xFGiuSW4pAlD2ji2VIP5gtRAXAl25ldF
-         9VEcJ9DgpPKHwMY2Vs1x4vUyyIQkC0qUOM6USPfCZioIC2jyXoSFIE6T+3hOz3nEfZ9j
-         CbiA02FRtkDQxKIIEctlU2WKQDHgFR47ZL+g/bwPAGOIvhEmh1G8WeWgSCVy7t1ttG5K
-         AxuQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7IsccyB8lfJpufHEmgfmxeOCsKOhQGw67X1GmuNmEe0Ry+Q+ZxZnHoPtV352tyDA9CF0WEBJIPR7ciA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cG2IJvEh5vJj6MGuug8tNzTa5oimBF0GEIgM8XLJrvwKghVUI
-	EHFQCrXc3KmPvnfGWoPLTH72XW1bz/8tGeJApssCO1zyFtbxJwuKQdPi
-X-Gm-Gg: AZFdTZcFgdfWQrbKKPrO60sRW7cW4xnvBIyGUH6Y0btSHF0hNj77YQRaEj37p5rp/hs
-	Ipcvciow1lUVPd2JsUr7CfItqP4XB01y3y8QWf7WKHuii08jVL2e4tnxLBRwdu661zubNMHl065
-	37KvNC07XRSI5SXb3gP2IlbmtilL+8qZtfhMN4aMa8hGo5Fv0w9kR+m/eVZgNezTVop2lcviORL
-	fffK+BS9JLPhJKCs+L71bTAW9KwhSWYim81B9atmdVhLFxRRsVoKEOYCCVUfP8dIvc/edu8O9au
-	udMUU0pmeTnwUPYz0MEKr6bdno7/+bU3o2oiM8dgSbl88EwJ+952ZgP2TfyqVv5R0WhpwWF1JrZ
-	1xQyZI2+rOPYrMmJT1pJmaIVzT+EgkcvINhSdvGLbaDRCgAA73/LVwlJTpeBchiooxw3s6ETOEE
-	6mawSG9vA7Cqk0szxtJ2Ry+St9pCnOtUMv98tFLIY1PSpBuzecHsgZjL81tXgmDoW29mjvBry+r
-	YuqCCP46Jpd8+CuazMh9QbjLz3e9nfLiaBN7HqfxsfGWyKse19tM9XG8opm8d4lZUeTcbBh2SA5
-	YFfdz9t+F7Wv1NnCNNHTwrNYVuBJlwqZUJmVfHFCF0ho3N7zOy0Ps520Groshhjtx35f6Nr8yIW
-	5E5QzDSR/eEpUmxdzDQ2gFWj/HyHCtjNPsF8=
-X-Received: by 2002:a05:6a00:35cf:b0:891:6aeb:84fc with SMTP id d2e1a72fcca58-8c87bfa810amr32495985b3a.22.1796106438199;
-        Mon, 30 Nov 2026 22:27:18 -0800 (PST)
-Received: from lenoq.localdomain ([49.43.113.125])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1e2f3sm18719736b3a.54.2026.11.30.22.27.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:27:17 -0800 (PST)
-From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>,
-	"Yann E . MORIN" <yann.morin.1998@free.fr>,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Subject: [PATCH v2 2/2] kconfig: randconfig: validate KCONFIG_SEED and add tests
-Date: Tue,  1 Dec 2026 06:22:10 +0000
-Message-ID: <20261201062210.88995-3-singhpriyanshu9838@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
-References: <20261201062210.88995-1-singhpriyanshu9838@gmail.com>
+        bh=gaAdMvsQJ+ltnMOeIcImOwzh1HYapS4i4XHJCw+1vQI=;
+        b=b7WIT1nXggmI1FxuE5pEoqrJ/T3CcfrCI04IXj9cFP5t2x2LDwR5QP+ql25glHF7ad
+         Bi8VgmrSaf1k6sqoV3BA2o7zkvfH2AUZ6imb9LpJYuc3EKZINjylTCfdNYaNxhVYqzvm
+         D7IFvHljHySv0NxL4Nq5s65gbYoa2MvbMygEfYpEqHiaIrD50XlwWC+Eyd1K65TrzCxL
+         IEjAfs6abde3OPbnI5e3OfThsvlGUU673BxR+HxtZ6AGQ981PT4Wn/DLQwy/mdSmd8LR
+         eB0ASUIF/SjqElGQ8BZxKf9poVUPO7HghHkXqGtULRDP7tshriARN4sWke2DqGp69R5u
+         j4mQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796106459; x=1796711259;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gaAdMvsQJ+ltnMOeIcImOwzh1HYapS4i4XHJCw+1vQI=;
+        b=0eIag5zdCsff87vQx6J7B/usY19U5zhYHI/Uv19J8ddpKCal5wPk2DlUTChxjGJD4O
+         Etq78OsMyEakhpRi0Gu2UJfOhmmSGuhZuszJd8JxCMHxVw1Np8J8GVqQAwtfI/X4w+eE
+         NkeO8nIA4cqjSH2J9uGdJNoWzeOsL6Ib8a3eIKARP27h1o+3zC59k3CuqV9odWdHgfqz
+         QU4TBH9xq+va79UKHL/jieEmVZFNt0pqGy515591syRw68/wo5NphZa2PgxexyPpjDC+
+         pFLD6wWI++Xtv7b4rnen+fMTHANbA+u9CkL6dGx9FDNed9Jd2/hhc5WiveTR8F1OHoHD
+         EUSA==
+X-Forwarded-Encrypted: i=1; AL+hErG3sCIb1AKYtqlFwZfdunvT6AkoNBx5GN7qhwDr1xJH0zI4e3ZKr3uzXDC+qGcp9wRsRBadNFHArs4jmn4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z965dVpq7d6HU3h0v0OyyHqNpPFe+y80Eh1LZ1o9Z+h+NEFMk3u
+	XdaLobIcp1TO9TcDfKirtAhNLKBHWS4wQsGK2d0mbc4Ip0aHUkO3OqSEi9RdGUeJiAIDQKrh+pp
+	YqDVcFDaAKzTYSB6rAw==
+X-Received: from dlbpv3.prod.google.com ([2002:a05:7023:903:b0:199:f7f6:16f2])
+ (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701b:2810:b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b5568650b5mr30814912c88.11.1796106458991;
+ Mon, 30 Nov 2026 22:27:38 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:27:27 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,254 +75,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201062738.1047159-1-penghuang@google.com>
+Subject: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
+ high-priority waiters
+From: Peng Huang <penghuang@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Peng Huang <penghuang@google.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-set_randconfig_seed() uses strtoull() without validating where parsing
-stops or checking errno, so non-canonical or invalid inputs such as
-trailing whitespace or garbage strings silently fall back to a
-time-based seed with exit status 0, bypassing KCONFIG_WERROR, while
-leading whitespace, signs, and > UINT_MAX values pass silently.
+Hi,
 
-Emit "warning: KCONFIG_SEED has malformed format" when KCONFIG_SEED
-deviates from a canonical unsigned 32-bit integer:
-- leading or trailing whitespace
-- negative values or an explicit '+' sign
-- values exceeding UINT_MAX or overflowing unsigned long long (ERANGE)
-- unparseable input or trailing non-whitespace characters
+High-priority threads (e.g. UI/render) can stall for tens to hundreds
+of milliseconds on shared rw_semaphores like mmap_lock or i_rwsem when
+preempted low-priority or SCHED_IDLE readers block a writer.  Outside
+PREEMPT_RT, rwsems have no PI, Proxy Execution covers only mutexes,
+and read-owners are anonymous.  This hits both servers (/proc/pid/
+cmdline, background MADV_COLD) and phones (nice -10 UI vs. background
+MADV_PAGEOUT on small cores, where we found it).
 
-When KCONFIG_WERROR is set, exit with status 1 before writing .config.
-When KCONFIG_WERROR is unset, consume trailing whitespace and preserve
-modulo 2^32 conversion for non-negative parseable 64-bit integers
-(including leading/trailing whitespace, explicit '+', and values
-exceeding UINT_MAX), while falling back to gettimeofday() on negative
-values, unparseable input, or ERANGE overflow.
+This RFC raises the fair load weight of contended rwsem holders:
+- Patches 1-2: per-task tracking of up to 4 held rwsems (no atomics);
+  btrfs untracks i_rwsem before cross-task io_uring completion.
+- Patch 3: pack top waiter priority into sem->count bits 3..8 (no
+  struct rw_semaphore growth).
+- Patches 4-5: apply boost in set_load_weight() (p->prio and PI
+  untouched); re-check queued holders on enqueue, preemption, and
+  tick; drop on unlock.
+- Patch 6: KUnit suite (16 cases, 20 tests).
 
-Add regression tests under scripts/kconfig/tests/randconfig_seed/.
+Opt-in via CONFIG_RWSEM_SCHED_BOOST; disable at boot with
+rwsem_sched_boost=0.
 
-Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
----
- scripts/kconfig/conf.c                        |  33 +++++-
- scripts/kconfig/tests/randconfig_seed/Kconfig |  44 +++++++
- .../kconfig/tests/randconfig_seed/__init__.py | 112 ++++++++++++++++++
- 3 files changed, 186 insertions(+), 3 deletions(-)
- create mode 100644 scripts/kconfig/tests/randconfig_seed/Kconfig
- create mode 100644 scripts/kconfig/tests/randconfig_seed/__init__.py
+Questions for this RFC
+----------------------
+- Is per-task tracking + weight boost acceptable for readers, or
+  should this wait for Proxy Execution to cover rwsems?
+- Track readers and writers, or readers only (leaving writers to PE)?
+- Raw pointer slots (+56 B/task, explicit untrack) or a hash table?
+- Reweight via set_load_weight() (stays in cgroup share, moves PELT)
+  or a floor on flattened EEVDF weight (crosses cgroups, skips PELT)?
 
-diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-index 11cf158c8b4e..d80a24e76f67 100644
---- a/scripts/kconfig/conf.c
-+++ b/scripts/kconfig/conf.c
-@@ -92,11 +92,38 @@ static void set_randconfig_seed(void)
- 
- 	env = getenv("KCONFIG_SEED");
- 	if (env && *env) {
-+		const char *p = env;
- 		char *endp;
-+		unsigned long long val;
-+		bool erange;
-+		bool warned = false;
-+
-+		while (isspace((unsigned char)*p))
-+			p++;
-+
-+		errno = 0;
-+		val = strtoull(p, &endp, 0);
-+		erange = errno == ERANGE;
-+
-+		if (p != env || !isdigit((unsigned char)*p) || *endp != '\0' ||
-+		    erange || val > UINT_MAX) {
-+			fprintf(stderr,
-+				"warning: KCONFIG_SEED has malformed format\n");
-+			warned = true;
-+		}
- 
--		seed = strtoull(env, &endp, 0);
--		if (*endp == '\0')
--			seed_set = true;
-+		if (*p != '-' && endp != p && !erange) {
-+			while (isspace((unsigned char)*endp))
-+				endp++;
-+
-+			if (*endp == '\0') {
-+				seed = val;
-+				seed_set = true;
-+			}
-+		}
-+
-+		if (warned && getenv("KCONFIG_WERROR"))
-+			exit(1);
- 	}
- 
- 	if (!seed_set) {
-diff --git a/scripts/kconfig/tests/randconfig_seed/Kconfig b/scripts/kconfig/tests/randconfig_seed/Kconfig
-new file mode 100644
-index 000000000000..28d5cb225b04
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/Kconfig
-@@ -0,0 +1,44 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+config MODULES
-+	bool
-+	default y
-+	modules
-+
-+config BOOL1
-+	bool "Bool 1"
-+
-+config BOOL2
-+	bool "Bool 2"
-+
-+config BOOL3
-+	bool "Bool 3"
-+
-+config BOOL4
-+	bool "Bool 4"
-+
-+config TRI1
-+	tristate "Tristate 1"
-+
-+config TRI2
-+	tristate "Tristate 2"
-+
-+config TRI3
-+	tristate "Tristate 3"
-+
-+config TRI4
-+	tristate "Tristate 4"
-+
-+choice
-+	prompt "Choice"
-+
-+config CHOICE_A
-+	bool "Choice A"
-+
-+config CHOICE_B
-+	bool "Choice B"
-+
-+config CHOICE_C
-+	bool "Choice C"
-+
-+endchoice
-diff --git a/scripts/kconfig/tests/randconfig_seed/__init__.py b/scripts/kconfig/tests/randconfig_seed/__init__.py
-new file mode 100644
-index 000000000000..0008e4fef7b1
---- /dev/null
-+++ b/scripts/kconfig/tests/randconfig_seed/__init__.py
-@@ -0,0 +1,112 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+"""Validate KCONFIG_SEED handling in randconfig."""
-+
-+import time
-+
-+
-+def test_valid(conf):
-+    groups = [
-+        ('0x0', ['0', '00', '0x0', '0X0']),
-+        ('0x2A', ['42', '052', '0x2a', '0X2A']),
-+        ('0x80000000', ['2147483648', '020000000000', '0x80000000']),
-+        ('0xFFFFFFFF',
-+         ['4294967295', '037777777777', '0xffffffff', '0XFFFFFFFF']),
-+    ]
-+    for expected_hex, representations in groups:
-+        expected_cfg = None
-+        for seed in representations:
-+            ctx = 'seed={!r}, expected={!r}'.format(seed, expected_hex)
-+            env = {'KCONFIG_SEED': seed}
-+            assert conf._run_conf('--randconfig', extra_env=env) == 0, ctx
-+            assert conf.stderr == '', ctx
-+            assert 'KCONFIG_SEED={}\n'.format(expected_hex) in conf.stdout, ctx
-+            assert conf.config is not None, ctx
-+            if expected_cfg is None:
-+                expected_cfg = conf.config
-+            else:
-+                assert conf.config == expected_cfg, ctx
-+
-+
-+def test_malformed_preserves_config(conf):
-+    pairs = [
-+        (' 42', '42'), ('42 ', '42'), (' \t0x2a ', '0x2a'),
-+        ('+0', '0'), ('+42', '42'), (' +42 ', '42'),
-+        ('4294967296', '0x0'), ('0x10000002a', '0x2a'),
-+        ('18446744073709551615', '0xffffffff'),
-+    ]
-+    for bad, good in pairs:
-+        ctx = 'bad={!r}, good={!r}'.format(bad, good)
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': bad}) == 0, ctx
-+        assert 'warning: KCONFIG_SEED has malformed format' in conf.stderr, ctx
-+        assert conf.stderr.count('warning:') == 1, ctx
-+        bad_out, bad_cfg = conf.stdout, conf.config
-+
-+        assert conf._run_conf('--randconfig',
-+                              extra_env={'KCONFIG_SEED': good}) == 0, ctx
-+        assert 'warning:' not in conf.stderr, ctx
-+        assert conf.stdout == bad_out, ctx
-+        assert conf.config == bad_cfg, ctx
-+
-+
-+def test_malformed_falls_back_to_clock(conf):
-+    targets = [
-+        ('-0', '0x0'), ('-1', '0xFFFFFFFF'), (' -1 ', '0xFFFFFFFF'),
-+        ('-42', '0xFFFFFFD6'), ('-0x1', '0xFFFFFFFF'),
-+        ('-4294967296', '0x0'), ('-18446744073709551615', '0x1'),
-+        ('invalid', '0x0'), (' ', '0x0'), ('+', '0x0'), ('-', '0x0'),
-+        ('0x', '0x0'), ('08', '0x0'), ('42foo', '0x2A'), ('10 20', '0xA'),
-+        ('18446744073709551616', '0xFFFFFFFF'),
-+        ('-18446744073709551616', '0xFFFFFFFF'),
-+    ]
-+    for seed, forbidden in targets:
-+        forbidden_line = 'KCONFIG_SEED={}\n'.format(forbidden)
-+        matched = True
-+        ctx = 'seed={!r}'.format(seed)
-+        for _ in range(3):
-+            env = {'KCONFIG_SEED': seed}
-+            assert conf._run_conf('--randconfig', extra_env=env) == 0, ctx
-+            assert ('warning: KCONFIG_SEED has malformed format' in
-+                    conf.stderr), ctx
-+            assert conf.stderr.count('warning:') == 1, ctx
-+            assert 'KCONFIG_SEED=0x' in conf.stdout, ctx
-+            assert conf.config is not None, ctx
-+            if forbidden_line not in conf.stdout:
-+                matched = False
-+                break
-+            time.sleep(0.002)
-+        assert not matched, 'seed={!r} stuck at {!r}'.format(seed, forbidden)
-+
-+
-+def test_werror(conf):
-+    seeds = [
-+        ('42', 0), ('0xffffffff', 0),
-+        ('invalid', 1), ('42 ', 1), ('+42', 1), ('-1', 1),
-+        ('4294967296', 1), ('18446744073709551616', 1),
-+    ]
-+    for seed, status in seeds:
-+        for werror in ['', '0', '1']:
-+            ctx = 'seed={!r}, werror={!r}'.format(seed, werror)
-+            env = {'KCONFIG_SEED': seed, 'KCONFIG_WERROR': werror}
-+            assert conf._run_conf('--randconfig', extra_env=env) == status, ctx
-+            if status:
-+                assert ('warning: KCONFIG_SEED has malformed format' in
-+                        conf.stderr), ctx
-+                assert conf.stderr.count('warning:') == 1, ctx
-+                assert conf.config is None, ctx
-+            else:
-+                assert 'warning:' not in conf.stderr, ctx
-+                assert conf.config is not None, ctx
-+
-+
-+def test_unset_and_empty(conf):
-+    for base in [{}, {'KCONFIG_SEED': ''}]:
-+        for werror in [None, '', '0', '1']:
-+            env = dict(base)
-+            if werror is not None:
-+                env['KCONFIG_WERROR'] = werror
-+            ctx = 'env={!r}'.format(env)
-+            assert conf._run_conf('--randconfig', extra_env=env) == 0, ctx
-+            assert 'warning:' not in conf.stderr, ctx
-+            assert 'KCONFIG_SEED=0x' in conf.stdout, ctx
-+            assert conf.config is not None, ctx
+Known limits
+------------
+- Weight is not PI; only runnable holders benefit (not I/O-blocked).
+  Queued holders wait up to one tick; at most 4 rwsems/task tracked.
+- Waiter priority is sampled on queue (so rwsem-to-rwsem propagates
+  when a boosted holder queues, but not across mutexes or futexes);
+  concurrent readers share the boost.
+- Under FAIR_GROUP_SCHED, boost stays within the holder's cgroup
+  share; a boosted SCHED_IDLE holder still yields to non-idle wakeups.
+- Under Proxy Execution, a fair task running for a non-fair donor is
+  linked only on its next enqueue or preemption.
+
+Results (mean high-priority waiter latency)
+-------------------------------------------
+- KUnit (UML, nice +19 reader + 4 nice 0 hogs, nice -10 writer):
+  1813 -> 50 ms (-97.2%, median of 3; control 1.77-1.81 s).
+- QEMU x86_64 -smp 4 (TCG), mmap_lock, same setup (10 runs):
+  445.8 -> 8.7 ms within one image (-98.1%, max 14.9 ms, 0/200 > 16 ms;
+  BASE 394.4 ms, TCG shifts up to 20% across images).
+- ARM64 phone (older 6.18 backport), mmap_lock, nice -10 vs. 7 hogs:
+  46.95 -> 8.89 ms (-81.1%) unpinned, 229.5 -> 19.4 ms (-91.5%) mid.
+
+Costs and non-results
+---------------------
+- UML uncontended fastpath (boost=0 -> 1, median of 3): read 16.9 ->
+  20.2, write 17.1 -> 19.8, nested read 16.9 -> 21.8 ns/op; boosted
+  holder cycling an unrelated rwsem: 28.5 ns/op.
+- Tick scan: walks up to 16 queued holders per tick under rq->lock
+  (round-robin, up to 4 sem->count reads each); not measured alone.
+- Waiter prio rescan: O(1) when waiters share priority; losing a sole
+  top waiter rescans remaining waiters under wait_lock (O(waiters)).
+- QEMU (boost=0 -> 1, 10 runs): madvise +2.4%, mprotect +1.4% (+0.4%
+  median); equal-priority contention -4.3% mean, -5.6% median
+  (196-240 ms on vs. 195-268 ms off).
+- ARM64 (same backport): madvise -2.2%, mprotect +0.2%; boot-time
+  hackbench +6.6% and pipe +0.2% (settled -8.7% and -0.7%);
+  equal-priority contention -10.6% mid-pinned, -2.8% mean / +12.1%
+  median unpinned.
+- Browser warm launch from zRAM (same backport, 22 vs. 23 runs):
+  +2.4% (p=0.45); holders spent 91-96% of inversion in D state (I/O).
+- Reader count loses 1 bit (22 bits on 32-bit, > PID_MAX_LIMIT).
+  Memory: +56 B/task_struct, +16 B/rq.
+
+Changes in v2
+-------------
+- Boost fair load weight only (leave p->prio, static_prio, PI alone).
+- Pack waiter prio into sem->count (32 B rwsem); lockless drop check.
+- Move all hooks into fair.c; drop idle-balance pull; handle Proxy
+  Execution donors and delayed dequeue.
+- Split into 6 patches, opt-in Kconfig, fixed 4 slots, 16 KUnit cases.
+
+Based on tip/sched/core (74ce3843347b).
+v1: https://lore.kernel.org/all/20261119224954.196990-1-penghuang@google.com/
+
+Tool disclosure (Documentation/process/generated-content.rst): an
+LLM-based coding assistant (Gemini, via Google-internal tooling) helped
+draft parts of the code, changelogs, KUnit tests, and this letter, and
+ran review, refactoring, and test passes.  I reviewed and edited all of
+it and take full responsibility for the series.
+
+Peng Huang (6):
+  locking/rwsem: Track held rwsems per task
+  btrfs: untrack i_rwsem before io_uring encoded read completion
+  locking/rwsem: Publish the top waiter priority
+  sched: Apply rwsem holder boost to the fair load weight
+  sched/fair: Boost rwsem holders with contended high-priority waiters
+  locking/rwsem: Add KUnit tests for scheduler priority boost
+
+ .../admin-guide/kernel-parameters.txt         |    5 +
+ fs/btrfs/ioctl.c                              |    7 +
+ include/linux/rwsem.h                         |   46 +
+ include/linux/sched.h                         |   34 +
+ init/init_task.c                              |    6 +
+ kernel/Kconfig.locks                          |   15 +
+ kernel/locking/Makefile                       |    1 +
+ kernel/locking/rwsem.c                        |  387 ++++-
+ kernel/locking/rwsem_sched_boost_test.c       | 1468 +++++++++++++++++
+ kernel/sched/core.c                           |   92 +-
+ kernel/sched/fair.c                           |  326 ++++
+ kernel/sched/sched.h                          |   59 +
+ lib/Kconfig.debug                             |   17 +
+ 13 files changed, 2442 insertions(+), 21 deletions(-)
+ create mode 100644 kernel/locking/rwsem_sched_boost_test.c
+
+
+base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
 -- 
-2.53.0
+2.56.1.839.g22a8290db9-goog
 
