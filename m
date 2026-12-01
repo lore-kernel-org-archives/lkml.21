@@ -1,113 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145626;
-	b=lNCCrUmFw74S5GH2eEpuZEbxjtPWmFmPRvYlCOmtGTKkDMWJzVnQ8O+/x+IJ5K0Jb/Dh
-	 sLgQmayGxpkUebfwSIoOWiUH7hUS3WZeMRJPIREIbggQXSO4qGRHZpvldKfMfVE6qJI4G
-	 sR8iGM9XUJyYYxG0dLuvue/YW8lnZwAf36Ab+coOpBuGeQm0SFRxMCy90W2C138yB9q0k
-	 w7qSc7TPhv4PDIwy2xs0javn9ii2PivlgVKcmuTlM4CzmRKnlLC31EXCZ/3dfgr8PuGrx
-	 lMBc/j6NQv9SIy+SYkt1Y/w1B8iEd8TNV/VkBBpmlOj+MHAMtC05hVN3FqibTySerrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145626;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-	b=QlPmPcZlWQtwLcIMtFxbl7PXqQr1HYJqvIaMGKqQmDCNP5udORs2RHRriQItR79A9Mh+
-	 4qgcIbju9S31n8MocLhhSJyGh895tqWomN1uzW2CzzBrOBRMYwejs2xymGKRSDU8effO7
-	 +dTvlesHSZbLdxJiysmImWKnh0XHM4xPMB7pQu0CQpGkMbFKn1MOr+DhtPCESy5gRaXrd
-	 DqxEf7v8riTfvmfudzZqv/7bvdCA0LMkEm9H1yml2YSvALp+WjKkUE+pheWDz98X1IujS
-	 jGpmzRqX+qrbrA2MZAc8gpHu6Eg59DwwBB05VtpF3K4g514lMShb2wTikR18e4LeV+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sOp/4dmq";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145668;
+	b=z9wxxbAnJxAM8Paif5huqb8/dbSinP7zxyf8h26Bx4moOOKIxKrzbH2k5qhD7XY9Q4K1
+	 K/rrOqeJVXsA0tabQJywBBsTNgd+r7Aqcv/liU3lw/8MNmjSc4P1BMLejHplr/ug0XLLL
+	 Y03FwHr2TsNArtwIaqnefrtA0aZQMiozcyUa+8kqWadmu5TPMOXC6pCYPLGr9YmqHFxsl
+	 qxz3OP2NBrSk70H9E7O3uetbpqwnhH44jGN41r12QfMNnvP8mxGYoKrKf/n+K3sVOhG3A
+	 OpXP/x6eRDTUkT8LV3O2UkHfqiFl8rgP++AsFS+Ecyd1vVn4vKm0fIH4j4T4/00KVuw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145668;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FBJHK4wWCVMTqS60/cAlGOZc2CgNrV2iq78x2LlR5q8=;
+	b=S/L+bapOtufb0dwCMB2pkPXXrpz5UiXoSvkvDVOpS00wttbwZBSSb5WuM/iLxEp8qiZM
+	 zHZSGGPKKXbvg06FwbMF3H1KDXVa0SBpx6MvIzXYYicyZlyeziP51qLng04bsm3sY/IT8
+	 TwSt9BqPTP8ptzKdssD+CBI9dftVGvyEWWxyp/ZJCEhQTJiurMK4O9wRzekSO+eGVkXfi
+	 UsgvbCicZRlcqE894ECSBHjvG6u13nG6SHTWEAYMDbXNl9XEEkhU31+9S03wpSEBvIbBt
+	 buEsngdzjgN29UGSKT/A3fgwfcwVCsZf0828VlYpFXw/ep9I/OR1oLiQwKDsEhvRXkA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VFOTGVVE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.28
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011028.outbound.protection.outlook.com [52.101.52.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD9C606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:20:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD9C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CA2606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38CA2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sOp/4dmq
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so108586215e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:20:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796145624; x=1796750424; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-        b=sOp/4dmq1H4YndczQI0VU4c+vB5Enq2t/BSfxbLHTWpGjCePquF5cUNiGOQxbJikIT
-         xyX7HmhFimys6pLkM4BA+ezTmBeiIhzO/7REBPOdu/XIE7ugURVvcp1A1nSpyhQDHYcU
-         PMsFf564nFpMUNkr+Sra6roxrkfF48ypDFvbLVuCFACEkjl8UsjsEq2E9Vk9awtKBsHs
-         i2bXlUC3MTbBpPC8xmlzhnPabs8ALWz6xRt6wo1CHEK2eUGov/BXpPUsTzoUvsYtfOdq
-         zxwHVrZS3Y76GRtRazW9Qeb1ALw8nF2A3upBEThZpPB0dEtryOvXkQABHcoxqrV8Alqp
-         O4sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145624; x=1796750424;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ztmzmNWSCTK98dcm1KTJ1ymZPtG40h+U8rv+VbsbiQ=;
-        b=Z/S29xwXyB30XJApyfIBb1BsTqJlhPgAB+ILHY2PCkL7MjIt1wM/oaMELS0q00kwe6
-         HNXnAqoxRqMjeM6gXPlSgNRI7ZHzzvT44qneyRR1DXiRGo4rt6ia0qX0JvhsMNbBeB5I
-         4B/buP5Swzn2y1GcF/yor45D9GvZJVgeGuegTC6MN4lprgarwoEEXFc5QI/aOWQf/Osh
-         tKB2rokarqVtJzWfO4NmvI5N4WGuCDyMPg5c/+xj3eIzaXV8fVcxR4gcJtIIyG1SZos4
-         1lJuoE51d8/hOybI5K0or1leYbEp097rBVBEdPyO6+UTB2N8t6irxFlsDTfeekWpBJG+
-         LGdw==
-X-Forwarded-Encrypted: i=1; AL+hErHYOXbL4th6NmI4K6KvaC/jfbsMQXSmqstLF2OJUCc2bxaXQLN3JFnbsGTkadhbmqqL8jcnfVmkFO08Kgc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9pyNN0Y3HFc6LXcBwGtPhdxYM+Hd+/UscIg+UE3915lpGFyaY
-	RI1LNFjm2dzFf28fj6HWWYPtV7YRMZCnkNSxZZe/l5gqJkL9ZRvZddMQ
-X-Gm-Gg: AZFdTZd5ZezbTXgvyC2hd6pM+89vn+AOOQwovipAs1bRrz+oEjpZyghnV7v7gkGESea
-	x5oEkq2oZ6WnVogJ0hpHd+keOpNTxSG/WMvJVNAn1PBwKZqsdqvdtx53furtaIUkDvpcIPoxrb5
-	94i1zHVR79sSX54A39xyXzn2hfR72Ftlq5aBm17zYGcL9uQi2Ddx3hP6w7CJC9mmXh9sjkCi1rN
-	0aKDKsWM0WQlflyBZEvmtpNQCTt9P8A7sMd46gFnXiUr6oxutpWDoneXwFDN/h6pS1u+4N/NU5x
-	c/DbF8uqfk7gudrviLYHWSbenF0keNcKcB8nGpV86cKgKyUTje03iHtybPzHxRZsX22BtkBcDgE
-	lC4ESSFaCxln8zWIZImXHzcrp1k1A5z11eTSSDs1GwnCKOPrG2uhvy7ylfwaBflWy+esg12olkn
-	VwZNJwpyBuWillPWJkd/Lvbm+xtGxb5zJXJN3/ivfQleG9EMmWcYU+AM963gXXsohtb+NDJJ1g5
-	v024iOZzaM1yyXREhCH5en1pyZgQd1QyopUnLvpM2I1GKks7EakKOMIoXzmacubr8sDMRpTKydr
-	bwBoekwrfGmNiuUkiX2yu+515DCK6LjoipPvVtT1yoBRFBNLwCh0fNhekJJ9d89K
-X-Received: by 2002:a05:600c:3103:b0:4bb:69d8:3e92 with SMTP id 5b1f17b1804b1-4bb8881f095mr784553825e9.29.1796145624154;
-        Tue, 01 Dec 2026 09:20:24 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm74503265f8f.31.2026.12.01.09.20.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:20:22 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:20:20 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
- longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
- to 32 bits in __dl_add/sub()
-Message-ID: <20261201172020.6e28cf8c@pumpkin>
-In-Reply-To: <3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
-	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-	<20261130141225.1e78e5f2@pumpkin>
-	<777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
-	<20261130181642.23d46e0a@pumpkin>
-	<f05cca75-04e1-4b54-973d-fa4eb5e9dbaa@efficios.com>
-	<20261201161454.61083505@pumpkin>
-	<3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VFOTGVVE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LjYZQxTeep5WwnBfMgH/6tv9xEPJkhPhft6JnFdhaOl5Qr+ch/fa66QG/hG8TwuCu7YGv7yLIaHv9daQBzsPfHMvtnJWo8KP8voUTdUVIoRsqJO1nn4TzYZDXtdag6tvXpUOjihat8oUQ7kbvqGV1TezqUJBmzckiV2WmyMgYHg28EkwGk1FIIfeF1RFVZqbm/Vh1bZiHJ+ZVqVeBzNffFUfjBzgfURq0zXa8sajZuRW0brdQ2Jg5JozOf4G6jYNx6Ic0s2/7BQnUOYGn56p5HRb02GxoeD35c+1YNwVpqezojnK6xNxhVy6JPFp/eG4RugfvqMvt8cr0EI0qTdOrw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FBJHK4wWCVMTqS60/cAlGOZc2CgNrV2iq78x2LlR5q8=;
+ b=Ra9n4mMh2CHrU+RNoujRpHoZXUVFpuzG2vGySJMF3RKpeJQE8WIt2oS90Bl3wR2RjrHV/984/CXvRsfbr0YXFHkEZFd/uIqGda9njtt9crEarcdhDzNSp9BL8JUhtVbXP1hH9NYiB8Lqni70Tj7tpEJKh66bFS+BoAFaFUe4H+guA86kaodlAdPWudv/+sVR2QyCjl8YozSvvLI1Av/sVfXyfXDSC6rLFMTRa1pl/YGyb10CExo7fQ1iCv3CN753+XunK+3llhe9GDrebaSYr/i7PtaicLVhBWil2t28F6FIsgBMheVF0CSlKsKBdIaNZK+7mTJWyunQVRLmYV3nlA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FBJHK4wWCVMTqS60/cAlGOZc2CgNrV2iq78x2LlR5q8=;
+ b=VFOTGVVE+uJkkvZVcW/nKh/RRFbPXtb4ar49Zx59FfTLRNK5Ws8ETX73kWNeufrm5CCmXOH17ZUz5NUrtgP/rFihz0kikLKUEQxYk8L/t4M6tDdJaOmHuYXu8E9w72byqmFPBuVLBiT/jSnIA4fB3TnI3LHqe6KGgOfxeDqqPmo=
+Received: from CY5P220CA0001.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:ed::12)
+ by SN7PR12MB6861.namprd12.prod.outlook.com (2603:10b6:806:266::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
+ 17:21:02 +0000
+Received: from MWH0EPF000D894C.namprd05.prod.outlook.com
+ (2603:10b6:930:ed:cafe::87) by CY5P220CA0001.outlook.office365.com
+ (2603:10b6:930:ed::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 17:21:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ MWH0EPF000D894C.mail.protection.outlook.com (10.167.249.212) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:21:01 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 11:20:58 -0600
+Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 1 Dec 2026 11:20:57 -0600
+Message-ID: <23dbf227-0b1e-5a77-4086-baea491968a1@amd.com>
+Date: Tue, 1 Dec 2026 09:20:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,60 +101,335 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH V2 4/5] accel/amdxdna: Handle AIE4 firmware notifications
+Content-Language: en-US
+To: David Zhang <yidong.zhang@amd.com>, <quic_jhugo@quicinc.com>,
+	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: Nishad Saraf <nishad.saraf@amd.com>, <sonal.santan@amd.com>,
+	<mario.limonciello@amd.com>
+References: <yidong.zhang@amd.com>
+ <20261130225904.1103363-1-yidong.zhang@amd.com>
+ <20261130225904.1103363-5-yidong.zhang@amd.com>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261130225904.1103363-5-yidong.zhang@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D894C:EE_|SN7PR12MB6861:EE_
+X-MS-Office365-Filtering-Correlation-Id: 31927d70-b7cc-45c4-fd9f-08df4fcf790d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|1800799024|4143699003|261009223027099003|18002099003|22082099003|261028144727099003|11063799006|10067099003|5023799004|261026121527099003|261021121427099003|261026140227099003|261022105027099003|56012099006|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	uV/4y/SRBoJzSG1Gn1GNP6hb1vdqSIYLiveVGaGtwpEdU+YReKk5q0KvfFKTtf4cn31MnSHO4tQmS1fdc4AQdLxoZYAYEUmKtQBRfsQfSJY6LgdGf/gt25nAPrFG75PLHXlQBjN6IlrjMHIM7Yszv5RfgJ87Omg3YfuBoxbg5UttrkSqo3ql2i2GBQCfO487b24+L1ennTJo/yz9ywQTP2Ql7b1culzYfJPVbuiKnQ6A1qalTXxF4UIbs7EX51cnoyuOZkVMK4X2wvFzIYDBAbm4PKS0CdZSOxQwuApAxevAKlfJwO5gvtB3vTqCQ5pSWHEfyhJhC1n9g+wwboWam3S4X0HbdEPLJD84lR8BMcopEhNhxbm0O1Q8ORvensdTDOv3LKlsgwp1NHnsw8JZvKmPjEgaCPAZjWwbtxubD5e0/KwL1LyXRnxy77l0eBW6JNz2HWO68ilUg2FvIHYHyTmv+qF6Gj6C2f2CBkZo2LVtxNS42KYe/BgRrJjHw1ZOdfKXLYNYGvM92ySk2VtpopgKvcG8PIOuuX91CVqAbnm0NnM3oWZtDx86vzIqdhEowGeFNksYnuenecpOoUVWgMDTq2VrrpXslToL8zNc1oU2gGdUUlSc0PeJFnjJsV2yOWZamgD4C19krl4yNgdlt6NUSuI/G/7ViRR25kuVqVHclSd1ypDGCVylva9PDWyHMr8CCFdCBj8eJCfHWUQpzQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(1800799024)(4143699003)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(11063799006)(10067099003)(5023799004)(261026121527099003)(261021121427099003)(261026140227099003)(261022105027099003)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	3Ue8a32dEEmxRqgKhJdyVn7dyFPJmZl9u09GILeGQzhuBYGGA0ywZl26kq7jpk8ndLuDG8qDRXlk5tSusQ/ucJieNR9f+UvLwpZfn3/m/dUppiFS8vi31l3S4qoqpazJVo8mepvgste7SgZX0Wm4wEolZGOG0QAPHNCprE/Tw+B5kPfvDyxLy5S8qmZjMXEd+oRHP/wE60PjZj1O2FDV2FQF3rBcYJ4NzAOcpKoHY1gM7ev59Wx3NBhbG/s2sFjqEZMbVRCUweGjFkpfxUyJfdZbbXQMeGK14T1rDK2gu3EOILSOa9GqW2cM4/BdCXbjUhPZqLTz+SXSm86wCmNVydtqXzo8vMBuJrBquBBzvq3rFw6EEqCr90h4CmICwLFU0RzognHpqG0pBt2zomdMOCzVGYfkoanJ5RUEp41zO28X6aw2Isu8wvN8WCmVxK8L
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:21:01.5151
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31927d70-b7cc-45c4-fd9f-08df4fcf790d
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D894C.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6861
 
-On Tue, 1 Dec 2026 11:27:55 -0500
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
 
-> On 2026-12-01 11:14, David Laight wrote:
-> > You need to get the casts in the right order.
-> > The quotient needs zero extending to 64bits before being negated.
-> > eg -(s64)((u32)task_by / cpus)
-> > or 0LL - (u32)task_bw / cpus.
-> >
-> > Although that is still only right for 4096 cpu.  
-> 
-> Right, with that order the negation is correct. The patch already
-> negates in that order, after a 64-bit divide:
-> 
->         -(s64)div_u64(tsk_bw, cpus)
-> 
-> It divides on 64 bits because of the limit of 4096 CPUs. A cpuset
-> attach reserves the sum of the bandwidths of the tasks it moves. That
-> sum can pass U32_MAX on a machine with more than 4096 CPUs. v13 will
-> keep this code as it is.
-
-I should stop arguing :-)
-That is only a 64 by 32 divide.
-My brain flags up people adding 64 by 64 divides because one of the
-build bots doesn't like a type and they haven't even considered the
-domain of the value.
-
-David
-
-> 
-> > There is also the RCU_LOCKDEP check.
-> > rcu is usually used lists (or similar) that are followed often but
-> > relatively rarely modified.
-> > I've not even tried to see what that is about.  
-> 
-> The check asserts that the caller is in an RCU-sched read section. That
-> keeps the root domain alive while __dl_update() walks its span. It does
-> not stop two CPUs from writing the same extra_bw at once.
-> 
-> > If this code is only executed when cpu 'move' then I'd have thought
-> > there would be minimal contention from a single global lock.
-> > This code would then hold the lock.  
-> 
-> __dl_update() runs at each change of total_bw, not only at a CPU move.
-> It runs from __dl_add() and __dl_sub(), on the paths listed in my
-> first reply. Two calls of __dl_update() can only meet on a CPU that
-> moves to another root domain. v13 will not fix this race.
-> 
-> Thanks,
-> 
-> Mathieu
-> 
-> 
-
+On 11/30/26 14:59, David Zhang wrote:
+> From: Nishad Saraf <nishad.saraf@amd.com>
+>
+> Firmware sends notifications, such as context errors, as messages with
+> ID 0. Add an optional mailbox handler for ID 0 messages, and use it on
+> the AIE4 management channel to reset the context on a context error.
+>
+> Signed-off-by: Nishad Saraf <nishad.saraf@amd.com>
+> Signed-off-by: David Zhang <yidong.zhang@amd.com>
+> ---
+>   drivers/accel/amdxdna/aie4_error.c      | 104 ++++++++++++++++++++++++
+>   drivers/accel/amdxdna/aie4_msg_priv.h   |  31 +++++++
+>   drivers/accel/amdxdna/aie4_pci.c        |   2 +
+>   drivers/accel/amdxdna/aie4_pci.h        |   1 +
+>   drivers/accel/amdxdna/amdxdna_mailbox.c |  18 ++++
+>   drivers/accel/amdxdna/amdxdna_mailbox.h |  17 ++++
+>   6 files changed, 173 insertions(+)
+>
+> diff --git a/drivers/accel/amdxdna/aie4_error.c b/drivers/accel/amdxdna/aie4_error.c
+> index a56bf5891bf1..9ca99af3e2c1 100644
+> --- a/drivers/accel/amdxdna/aie4_error.c
+> +++ b/drivers/accel/amdxdna/aie4_error.c
+> @@ -407,3 +407,107 @@ void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev)
+>   	if (events)
+>   		WRITE_ONCE(events->gen, events->gen + 1);
+>   }
+> +
+> +/*
+> + * struct aie4_async_note - context error notification from firmware
+> + * @work: worker that resets the context
+> + * @ndev: device handle
+> + * @events: pool owning the workqueue
+> + * @gen: @events gen when the notification arrived
+> + * @ctx_gen: device context generation when the notification arrived
+> + * @ctx_id: firmware context ID
+> + */
+> +struct aie4_async_note {
+> +	struct work_struct		work;
+> +	struct amdxdna_dev_hdl		*ndev;
+> +	struct aie4_async_events	*events;
+> +	u32				gen;
+> +	u64				ctx_gen;
+> +	u32				ctx_id;
+> +};
+> +
+> +static void aie4_async_note_worker(struct work_struct *work)
+> +{
+> +	struct aie4_async_note *note = container_of(work, struct aie4_async_note, work);
+> +	struct amdxdna_dev_hdl *ndev = note->ndev;
+> +	struct amdxdna_dev *xdna = ndev->aie.xdna;
+> +
+> +	mutex_lock(&xdna->dev_lock);
+> +	/* Skip a notification left over from a previous channel. */
+> +	if (note->gen != note->events->gen)
+> +		goto unlock;
+> +
+> +	/* There is no report, so record it like a job timeout. */
+> +	aie4_record_async_error(ndev, AMDXDNA_ERROR_NUM_KDS_EXEC, 0, note->ctx_id);
+> +	aie4_reset_hwctx_by_id(ndev, note->ctx_id, note->ctx_gen, NULL);
+> +
+> +unlock:
+> +	mutex_unlock(&xdna->dev_lock);
+> +	kfree(note);
+> +}
+> +
+> +/*
+> + * Called from the mailbox receive worker for each message firmware sends on
+> + * its own, so defer the context reset to the async event workqueue.
+> + */
+> +int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size)
+> +{
+> +	struct amdxdna_dev_hdl *ndev = handle;
+> +	struct aie4_async_events *events = ndev->async_events;
+> +	struct amdxdna_dev *xdna = ndev->aie.xdna;
+> +	struct aie4_async_note *note;
+> +	u32 event_id, type, ctx_id;
+> +
+> +	if (opcode != AIE4_MSG_OP_ASYNC_EVENT_NOTE ||
+> +	    size < sizeof(struct aie4_msg_async_note))
+> +		return -EINVAL;
+> +
+> +	event_id = readl(data + offsetof(struct aie4_msg_async_note, event_id));
+> +	switch (event_id) {
+> +	case AIE4_ASYNC_NOTE_CONTEXT_ERROR:
+> +		ctx_id = readl(data + offsetof(struct aie4_msg_async_note,
+> +					       context_error.ctx_id));
+> +		XDNA_ERR(xdna, "Firmware reported context %u error", ctx_id);
+> +		break;
+> +	case AIE4_ASYNC_NOTE_REPORT_DROPPED:
+> +		type = readl(data + offsetof(struct aie4_msg_async_note,
+> +					     report_dropped.async_event_type));
+> +		ctx_id = readl(data + offsetof(struct aie4_msg_async_note,
+> +					       report_dropped.ctx_id));
+> +		/* An AIE error also sends CONTEXT_ERROR; reset only for this one. */
+> +		if (type != AIE4_ASYNC_EVENT_TYPE_CTX_ERROR) {
+> +			XDNA_ERR(xdna, "Firmware had no async event buffer, type %u context %u",
+> +				 type, ctx_id);
+> +			return 0;
+> +		}
+> +		XDNA_ERR(xdna,
+> +			 "TDR or uC error on context %u without a report",
+> +			 ctx_id);
+> +		break;
+> +	case AIE4_ASYNC_NOTE_POWER_ERROR:
+> +		XDNA_ERR(xdna, "Firmware reported a power sequencing error");
+> +		return 0;
+> +	default:
+> +		XDNA_DBG(xdna, "Firmware notification %u ignored", event_id);
+> +		return 0;
+> +	}
+> +
+> +	/* The PF runs no contexts. */
+> +	if (!events)
+> +		return 0;
+> +
+> +	/* Called from the mailbox receive worker, which must not block. */
+> +	note = kzalloc_obj(*note, GFP_NOWAIT);
+> +	if (!note)
+> +		return -ENOMEM;
+> +
+> +	note->ndev = ndev;
+> +	note->events = events;
+> +	note->gen = READ_ONCE(events->gen);
+> +	/* Contexts created after this notification are not the one it reports. */
+> +	note->ctx_gen = READ_ONCE(ndev->ctx_gen);
+> +	note->ctx_id = ctx_id;
+> +	INIT_WORK(&note->work, aie4_async_note_worker);
+> +	queue_work(events->wq, &note->work);
+> +	return 0;
+> +}
+> diff --git a/drivers/accel/amdxdna/aie4_msg_priv.h b/drivers/accel/amdxdna/aie4_msg_priv.h
+> index f8c94cf316fd..7a0f89150bff 100644
+> --- a/drivers/accel/amdxdna/aie4_msg_priv.h
+> +++ b/drivers/accel/amdxdna/aie4_msg_priv.h
+> @@ -16,6 +16,8 @@ enum aie4_msg_opcode {
+>   	AIE4_MSG_OP_ASYNC_EVENT_REPORT               = 0x10004,
+>   	AIE4_MSG_OP_SET_RUNTIME_CONFIG               = 0x10007,
+>   	AIE4_MSG_OP_QUERY_CERT_FIRMWARE_VERSION      = 0x1000F,
+> +	/* Sent by firmware with message ID 0; no response is expected. */
+> +	AIE4_MSG_OP_ASYNC_EVENT_NOTE                 = 0x10012,
+>   
+>   	AIE4_MSG_OP_CREATE_VFS                       = 0x20001,
+>   	AIE4_MSG_OP_DESTROY_VFS                      = 0x20002,
+> @@ -402,4 +404,33 @@ struct aie4_async_ctx_error {
+>   	struct aie4_msg_app_health_report app_health_report;
+>   };
+>   
+> +/* Events reported with AIE4_MSG_OP_ASYNC_EVENT_NOTE. */
+> +enum aie4_msg_async_note_id {
+> +	AIE4_ASYNC_NOTE_FW_LOG_WATERMARK,
+> +	AIE4_ASYNC_NOTE_FW_TRACE_WATERMARK,
+> +	AIE4_ASYNC_NOTE_DEBUG_MODE_ACTIVATED,
+> +	AIE4_ASYNC_NOTE_CONTEXT_ERROR,
+> +	AIE4_ASYNC_NOTE_REPORT_DROPPED,
+> +	AIE4_ASYNC_NOTE_POWER_ERROR,
+> +};
+> +
+> +/*
+> + * AIE4_MSG_OP_ASYNC_EVENT_NOTE: an event small enough to fit in the message.
+> + * @event_id selects the union member.
+> + */
+> +struct aie4_msg_async_note {
+> +	__u32 event_id;
+> +	union {
+> +		__u32 reserved[4];
+> +		struct {
+> +			__u32 ctx_id;
+> +		} context_error;
+> +		/* A report that firmware had no async event buffer for. */
+> +		struct {
+> +			__u32 async_event_type;
+> +			__u32 ctx_id;
+> +		} report_dropped;
+> +	};
+> +} __packed;
+> +
+>   #endif /* _AIE4_MSG_PRIV_H_ */
+> diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
+> index a45c6bb21aaf..78a739573ad3 100644
+> --- a/drivers/accel/amdxdna/aie4_pci.c
+> +++ b/drivers/accel/amdxdna/aie4_pci.c
+> @@ -250,6 +250,7 @@ static int aie4_mailbox_start(struct amdxdna_dev *xdna,
+>   		XDNA_ERR(xdna, "failed to alloc mailbox channel");
+>   		return -ENODEV;
+>   	}
+> +	xdna_mailbox_set_async_cb(ndev->aie.mgmt_chann, ndev, aie4_async_note_cb);
+>   
+>   	mgmt_mb_irq = pci_irq_vector(pdev, ndev->aie.mgmt_chan_idx);
+>   	if (mgmt_mb_irq < 0) {
+> @@ -491,6 +492,7 @@ static int aie4_vf_hw_start(struct amdxdna_dev_hdl *ndev)
+>   	/*
+>   	 * A VF registers no async event buffers, so firmware keeps none of
+>   	 * its memory across a VF reset or driver reload.
+> +	 * Firmware reports VF context errors with notifications instead.
+>   	 */
+>   
+>   	ret = aie4_restore_power_mode(ndev);
+> diff --git a/drivers/accel/amdxdna/aie4_pci.h b/drivers/accel/amdxdna/aie4_pci.h
+> index b24865c9ebc8..6da2810c3fb4 100644
+> --- a/drivers/accel/amdxdna/aie4_pci.h
+> +++ b/drivers/accel/amdxdna/aie4_pci.h
+> @@ -161,6 +161,7 @@ int aie4_async_events_alloc(struct amdxdna_dev_hdl *ndev, u32 num_events);
+>   void aie4_async_events_free(struct amdxdna_dev_hdl *ndev);
+>   int aie4_async_events_register(struct amdxdna_dev_hdl *ndev, u32 num_events);
+>   void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev);
+> +int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size);
+>   
+>   /* aie4_message.c */
+>   int aie4_query_aie_metadata(struct amdxdna_dev_hdl *ndev,
+> diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.c b/drivers/accel/amdxdna/amdxdna_mailbox.c
+> index 967f6f1eb764..2d6cce06ecf6 100644
+> --- a/drivers/accel/amdxdna/amdxdna_mailbox.c
+> +++ b/drivers/accel/amdxdna/amdxdna_mailbox.c
+> @@ -66,6 +66,8 @@ struct mailbox_channel {
+>   	struct work_struct		rx_work;
+>   	u32				i2x_head;
+>   	bool				bad_state;
+> +	void				*async_handle;
+> +	xdna_mailbox_async_cb_t		async_cb;
+>   
+>   	/* Pre-allocated message buffer pool */
+>   	void				*msg_buf;
+> @@ -302,6 +304,15 @@ mailbox_get_resp(struct mailbox_channel *mb_chann, struct xdna_msg_header *heade
+>   	u32 slot;
+>   
+>   	msg_id = header->id;
+> +	if (!msg_id && mb_chann->async_cb) {
+> +		ret = mb_chann->async_cb(mb_chann->async_handle, header->opcode,
+> +					 data, header->total_size);
+> +		if (ret)
+> +			MB_ERR(mb_chann, "Async handler for opcode 0x%x ret %d",
+> +			       header->opcode, ret);
+> +		return 0;
+> +	}
+> +
+>   	if (!mailbox_validate_msgid(msg_id)) {
+>   		MB_ERR(mb_chann, "Bad message ID 0x%x", msg_id);
+>   		return -EINVAL;
+> @@ -549,6 +560,13 @@ struct mailbox_channel *xdna_mailbox_alloc_channel(struct mailbox *mb)
+>   	return NULL;
+>   }
+>   
+> +void xdna_mailbox_set_async_cb(struct mailbox_channel *mb_chann, void *async_handle,
+> +			       xdna_mailbox_async_cb_t async_cb)
+> +{
+> +	mb_chann->async_handle = async_handle;
+> +	mb_chann->async_cb = async_cb;
+> +}
+> +
+>   void xdna_mailbox_free_channel(struct mailbox_channel *mb_chann)
+>   {
+>   	if (!mb_chann)
+> diff --git a/drivers/accel/amdxdna/amdxdna_mailbox.h b/drivers/accel/amdxdna/amdxdna_mailbox.h
+> index 7f4a40b4230b..cf06bc8c6c09 100644
+> --- a/drivers/accel/amdxdna/amdxdna_mailbox.h
+> +++ b/drivers/accel/amdxdna/amdxdna_mailbox.h
+> @@ -9,6 +9,10 @@
+>   struct mailbox;
+>   struct mailbox_channel;
+>   
+> +/* Handler for a message firmware sends on its own, with message ID 0. */
+> +typedef int (*xdna_mailbox_async_cb_t)(void *handle, u32 opcode,
+> +				       void __iomem *data, size_t size);
+> +
+>   /*
+>    * xdna_mailbox_msg - message struct
+>    *
+> @@ -102,6 +106,19 @@ xdna_mailbox_start_channel(struct mailbox_channel *mb_chann,
+>   			   u32 xdna_mailbox_intr_reg,
+>   			   int mb_irq, u32 n_msg);
+>   
+> +/*
+> + * xdna_mailbox_set_async_cb() -- set the handler for firmware notifications
+> + *
+> + * @mb_chann: the handle return from xdna_mailbox_alloc_channel()
+> + * @async_handle: handle passed to @async_cb
+> + * @async_cb: called from the receive worker for each message with ID 0;
+> + *            must not block. Its return value is only logged.
+> + *
+> + * Call before xdna_mailbox_start_channel().
+> + */
+> +void xdna_mailbox_set_async_cb(struct mailbox_channel *mb_chann, void *async_handle,
+> +			       xdna_mailbox_async_cb_t async_cb);
+> +
+Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>   /*
+>    * xdna_mailbox_free_channel() -- free mailbox channel
+>    *
