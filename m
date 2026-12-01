@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796090828;
-	b=Dppvs8mBeBTwENfFEiwxX5mnibmUqT93yOcem70qHmPtzpwM0sMYMfp2E+Mppws8EltV
-	 LwlkprPU6vMCbbZMjiKAi2e4TdA3SbOpiXLrBpXXTTRLV4zc86wC3RjipBVW+0etbJO07
-	 XQMyE0nbDcU61tCQ9mhi4B4S98ZGTtu76yAlmHTqmF7wCxzQT2djEwYUu8/DFEsCdHEmQ
-	 1g5ioqadmMWiVm/JsGlYT4p72dsHLeRpV/NylA/kUc54Hn4OxR+763Hggx7LK8SfzfHsw
-	 SxNVmGjGdtvWMjd0swhiir/w9f4u6M6CHgxbyl8O6eaJxB54nL+vM7GyDV61fDYuMiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090828;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-	b=xIm+PImkrfERyqxl3yzIP6yKKW+vpD/p+IkXvfp3K6oagtjKqxAW1lnRXZUDjbgq3yT3
-	 t/z7NXwmptgIoYZaevzF/uXnjk0E1/Qrt7kSTk4HJrbuYIaLCLhe6vmCSSdGh17B1E95c
-	 DHujb4KACOZ12ff0zYgepW0BJZH1lFd9tVxTzYL2+w0QlRosDBod9DR+rIILQ1ZBk2DdA
-	 McynhUJQNgWKmFpTIUrzV6WuRpe7kZPry+yjIiz8wFwHrDWU7aMZsjh74G0r+tO86ijmS
-	 /QGeCgXv/Qe0yLbaavWBPPtMtRXvdSGBlLWbOf/DOUvknEUuIqtsOtLRs5+netR7ohw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KawCCXuY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.134
-Received: from mail-wm2-f6.google.com (mail-wm2-f6.google.com [74.125.225.134])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.160
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796090862;
+	b=YcFsE1tLmXF7Kf7N+7zILtJvEmnpgLUij8IHTWyXiWI1wL63KKL3oKgotuJWuaRfyikd
+	 vPGLj1QIF5txYgpwxSHidPr1eCnDbvU0/eqJFbgor1bLfNDiROEYHOj+e8TYRLce/sXIj
+	 sGqvrqSy65TI9SYVHrrgKRKPJBSx/fpsNSNTz0EdyaqDpKa0HhDp3Gl2Va8RCg3/6NWnj
+	 P9IrO3/2OqiGioHHbvYOfFhB9pOl4ZBWO/h4bnoXXZ5t87mu6pVzEp0G8tWMjyAuENJv+
+	 bkfQfWNT5t4gF70MetncKr82WEMehQ3wt7XJra6/8XnM1oILbxGPYrhZeaFlLfBG5vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090862;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6Ud7tipF1bW6EUTwpYqTm0774kIA0+XGgHsmwXezI2U=;
+	b=d2k5OGcgpB7Flsf2D+dlMLoMU8JdULJGgHFXmfngynTgGmq+3dVJhdyMjgoh4iZyjWr2
+	 NINJohGUtHFa9JqALJYOC5VVJZlWW+DRtvQO16OIx69nf3mpzIpFioOTDblJGhhOg8ld8
+	 TTjPKtSC3oOYKAJiNo7qpLzQP3A/4RLq3GvlTO9P7SfgpWJA7FeDlTFd5lmEQ1lBM0so1
+	 ZfpedxetF7aGWTzhxX7pZuipubRQhR4VCtJ5E1uKRhMltpHRZCATY64J7lDzXuDA3yDyW
+	 G37k7SqHGCNlCuUZdDXstPzeHF0KLCBWP/IBaldFTfGsPtcLwL2tyOXPwlo4oonlJNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xoU6MxLp;
+	arc=none smtp.remote-ip=95.215.58.160
+Received: from mta1.migadu.com (out-160.mta1.migadu.com [95.215.58.160])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8825D606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8825D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4AA606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KawCCXuY
-Received: by mail-wm2-f6.google.com with SMTP id 5b1f17b1804b1-4bbb6342717so4793805e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:07:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796090827; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N8+hdbmTeU0yVX3O97g/kpRmmfR5W/M94X9pO9DrNt6M4SXhF5Yl6jw/vUw3IML2K8
-         7dFpsdyHBDCMMqwfqdQ/Vzxfdu+tfEJ9vwK4MwxYWONH+hSZeTKjowcitTv9QUwfl79a
-         Bm1LfKua+nZTv7tNy6DZ4oWDhhHzqJEFOsL7sFelPXLZxrZMa7nkgwIss088lyl8Fd5R
-         9ebC3p8QG2lBddle0JuSoJqGMBQQbZK12SWqxU7HrYzAJwtSyZOUMbNkuE8HfejPm5UR
-         UQv6azSjHNMRd8VoBCdxmiaCT5V0tPKKXBgM3z6S5WIctNFSAyb4ocwIBp1e/OB+vJOQ
-         S0JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        fh=sRjTgEV6Es7m6TJPkSQolcD0LAk3bg8Pr60uKxE7474=;
-        b=SDqWRHXvz45ECgAFCgPHJrYfIZsccQtp3mmf5VQGgQzXC64bdEg40EFR256yyo/w0h
-         VILt70ZZQQ8rol27Sf3aOuSpL7rnByIJVLDwC7TZizVg+s1qxyiE+Es/PoQdAzW7Auwp
-         e8vE6IY7fjYc3624Gtrxa/uT41bGr3h4CS1I8TWYaqsU45q/V6M/JNPHyABYA0MK2S4d
-         bkxKrytKHP3ZQyVUHno6es5OfzdLCUZfwYUVwW27abNMfLjY2XYmUPc3PhqGtDuH0bkI
-         06zcz0hUY/QUACQkMjmcyDzwzvAaUnIexCBYEwhYTQ5RUF0HBKVDZQyN1GK9CKudGJq2
-         YhHg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090827; x=1796695627; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        b=KawCCXuYW2OO3TRWcYm3Zz9wO1JY0UZyEXSJRx3zx+SW8ISxTEvScf4z2Ivi9WjrAl
-         cmqt1vEHq8zj/yt+7U8BJYhPuoqSHY+ut4tqJwpYEswjLP7uwQNblruR0fHiMxPMjqyz
-         ZlxiH7zMXKFATlVG0hp/R7WRaKv51ytHiykwEb9S4Z/tv3GwzJNsJPmXTT7dNVX+fHhc
-         LsUULyWiUtsqK2bFEB+DrtbeVV48KoP574uB+IZtT8ogNOmfC+ATH3ckpSmmfchSWkUf
-         nOD0I7dy3+o0BguNMUWWNEO+CJTGMaLWMiYcjRYM+I6Y5zvDtPkXFJZPuqmQxyoWlmnv
-         Dx3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090827; x=1796695627;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EKbkSWIxocp/9d6hX0Gxd661wQYJnRc4Iuaj7LYMZTg=;
-        b=XcJ3gkPbp4pi4R2p4CHoJXhAfhSG7o8CleDUdORlcy5IDIqU4UipgDajHk4dJjdenU
-         N4RMS0QNUYKDOW4NZOb5Xg3mCPTxtwFB0BGOIKjGNBeF0XgKUjEHHO9mRxVqbpuQSHmZ
-         VLNx3bWG9nYCT7FtlHYtxsVLlLX12E5kqDYuSntnpw9ivfRFMsq0k3pNsJbkVHMRe4qo
-         4DWLP6+Wz3q34wPnMr72w8xql2e6mKImlu0gem9W6+Z7qz1Yq0JrKajIx5f3Mqt+/fxm
-         rPta4FUY1ljALLz62qyT1NK9RN9Jv1Uho5zS1MYDKAPiCLeaYbs9I45FVUyltr2W2iGI
-         xl0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEiJB78591o6/qY3Hr+dGNx8grl1Vu1IRpBfi6EkeOVGFvwntdd5GHgZ5e0jcepQuuUQU7XBF7QQ9kZ6ek=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GCbomgnqE4lHSSjNRT0gTU4jQgsTOEWXmCRKc1QbmnoXUikjC
-	IiB6y7zTTjTEJKp5fT5ZJFz43rsZcPjWlilumf9dggFIjri1AWR2VpSTkCEOA0GZt5wIE+o28Id
-	LIXXHVOhVtJ4Jdd8knYPR7GAVWZYE0No=
-X-Gm-Gg: AZFdTZduEQ3dR/lL0FPMSvgBAFj11O+C4ghr9zuTC9JJ2tsw47gnTrYemHxUUtYcrJ4
-	tQ94RMW6bXi0L1yWH5JNmq9DXEtiZJfLRVkaENp5euvWiPciVaYs557vWxWxf8pSjQSpygyH+uc
-	F2lD4fru4Y1wdwyl1zc+3LXRmlhunWMsW8XcmVKBhe7NR/eOY06NClEQs1KoXhYIGg+ZNVLZg8I
-	CnTRVtMtMiglsvy6zxl5dP5dyQ/79EpDuBDLoi0QnLphdejCXMNvxYo9G92hePOMipeoEph8GJL
-	l3G0aA0E1bX7RhPc2dK5gctIBcOSgVsn2hdn5UmfX5IBSJ/iP1tEbnqpTJAXDbOjVCE/JdKZtGD
-	/aZwoXFrjv87z3o2ACj4yQm2xu7VLD7YpujCgEqHfMkXFUtSsbYMfsSMWaS9f9+BL8kL+dj/N4M
-	Hwa6YJTQ3pK6sNsyjqktbT1FSfxsrthoGYzANNp6KqeXlYgeCJBKEM62OL
-X-Received: by 2002:a05:6000:4304:b0:4b7:6d41:f12d with SMTP id
- ffacd0b85a97d-4b76d608a13mr45687596f8f.27.1796090826657; Mon, 30 Nov 2026
- 18:07:06 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xoU6MxLp
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6Nc3rrWvi6iit6WbC3StOcsN41tw0MtrqHc0fa9MC0U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796090859; v=1; x=1796695659;
+ b=xoU6MxLp8TT0KOcrhx6mEdYx+/vDDE4moQw1RolqjvxKleiTv2fxPq9/G5V/sE2P0suTVzdW
+ vhI0uWevatHoteH2QvPpXd9L7Q3Ev6vqLMaxoUU0mkRhAdIZhRBQkXvD0a1afPj1L1+3lh1keKc
+ 0sarLO48Hog08Gn1etAILVbg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4e15bc0457909a03;
+	Tue, 01 Dec 2026 02:07:39 +0000
+X-Mizu-Trace-ID: 4e15bc0457909a03
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <13fc687a-5573-4359-8410-1127112787f3@linux.dev>
+Date: Tue, 1 Dec 2026 10:07:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,109 +58,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261009024925.3169077-1-memxor@gmail.com> <20261009024925.3169077-2-memxor@gmail.com>
- <df69ab5d-bc97-4651-8668-a2b3e4bb272a@app.fastmail.com> <DN437OYZ5FGP.20VLV7ZEXQ5YY@gmail.com>
- <5f46d1c1-fdce-4f3b-9d56-675a822b2d65@app.fastmail.com> <DN4X9KVYMONH.VHKD1QED1BUQ@gmail.com>
- <03275761-8de2-41be-92fd-8e3012a87eeb@app.fastmail.com> <DN5K8Y9824AE.3GPOE0WP9ELFN@gmail.com>
- <DN6GS9V7A3HS.1COD0JUQQDHQ@gmail.com> <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com> <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
-In-Reply-To: <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Date: Tue, 1 Dec 2026 03:06:29 +0100
-X-Gm-Features: Aa3M54rYlSHdyV49MHWY3xqG-yXHjEFTe9XHdJSA7OFnlojq_vYxExo8M1EXyS0
-Message-ID: <CAP01T74XuUQ7+SNJYAQGxhekcXDxXjPguMzj3tn3dTCrRS=0mQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v1 1/3] x86/mm: Resolve BPF exception fixups for
- user address faults under SMAP
-To: Andy Lutomirski <luto@kernel.org>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	Puranjay Mohan <puranjay@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, kkd@meta.com, kernel-team@meta.com, 
-	"the arch/x86 maintainers" <x86@kernel.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mm/vmalloc: drop VM_DMA_COHERENT from
+ remap_vmalloc_range_partial
+To: Uladzislau Rezki <urezki@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Ye Liu <liuye@kylinos.cn>
+References: <20261029-vmalloc_remap-v2-0-c4705cbf26c2@linux.dev>
+ <20261029-vmalloc_remap-v2-1-c4705cbf26c2@linux.dev> <awMMuDowZKcMYc-8@milan>
+Content-Language: en-US
+From: Ye Liu <ye.liu@linux.dev>
+In-Reply-To: <awMMuDowZKcMYc-8@milan>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, 1 Dec 2026 at 02:49, Andy Lutomirski <luto@kernel.org> wrote:
->
->
->
-> On Fri, Nov 27, 2026, at 5:55 PM, Alexei Starovoitov wrote:
-> > On Sat Nov 28, 2026 at 1:48 AM UTC, Kumar Kartikeya Dwivedi wrote:
-> >> On Fri Nov 27, 2026 at 1:18 AM CET, Alexei Starovoitov wrote:
-> >>> On Thu, Nov 26, 2026 at 09:30 AM Andy Lutomirski <luto@kernel.org> wr=
-ote:
-> >>>> Okay.  So maybe there should be a nice patch set to *fix* it.
-> >>>
-> >>> [[...]
-> >>>
-> >>> The main point that it's orgonal to this patchset.
-> >>>
-> >>
-> >> I was wondering whether one concrete improvement could be to emit BTF =
-type tags
-> >> for __iomem annotations in the kernel, then reject accesses on BTF poi=
-nters
-> >> formed using such walks in the verifier, so such programs would fail t=
-o load.
-> >>
-> >> I think in practice, at least for BPF users, this will close the issue=
-.
-> >
-> > That's a great idea. Much better than Andy's 1-3 options.
->
-> Alexei, I've genuinely tried to engage with this patchset in good faith.
->
-> If you believe that the BPF verifier can statically verify that a BPF pro=
-gram doing a PROBE_MEM access is referencing a valid (or maybe only mildly =
-stale) kernel address, then I encourage you and Kumar to drop all of the x8=
-6 patches you keep sending, remove all the code that BPF emits to avoid tri=
-pping over SMAP, and be completely confident that the kernel will never OOP=
-S or otherwise malfunction as a result.
->
-> If you don't believe that, for example if you think a program might do x =
-=3D a->b->c where the *a cannot be proven to still be alive and intact at t=
-he time that a->b is read, then I don't think that __iomem will save you, a=
-nd maybe you should not believe anything in the previous paragraph, and may=
-be you should rethink this.
 
-Hi Andy,
 
-I think that part is clear to me, __iomem based rejections are useful
-but not sufficient to prevent the problem you mentioned. I should have
-been clearer in my earlier reply.
+在 2026/11/22 23:39, Uladzislau Rezki 写道:
+> On Thu, Oct 29, 2026 at 05:19:07PM +0800, Ye Liu wrote:
+>> From: Ye Liu <liuye@kylinos.cn>
+>>
+>> No caller maps a VM_DMA_COHERENT area through this path: such areas
+>> come from dma_alloc_coherent() internals and are freed via vunmap(),
+>> never through remap_vmalloc_range[_partial](); all 13 callers pass
+>> vmalloc_user()/vmalloc()-backed addresses.
+>>
+>> The flag was added in commit fe9041c245196 ("vmalloc: lift the arm
+>> flag for coherent mappings to common code") as a mechanical
+>> translation of ARM's VM_ARM_DMA_CONSISTENT.
+>>
+>> Drop it so DMA-coherent areas can never enter the path.
+>>
+>> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+>> ---
+>>  mm/vmalloc.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+>> index db669103dc66..a888eca016a8 100644
+>> --- a/mm/vmalloc.c
+>> +++ b/mm/vmalloc.c
+>> @@ -4894,7 +4894,7 @@ int remap_vmalloc_range_partial(struct vm_area_struct *vma, unsigned long uaddr,
+>>  	if (!area)
+>>  		return -EINVAL;
+>>  
+>> -	if (!(area->flags & (VM_USERMAP | VM_DMA_COHERENT)))
+>> +	if (!(area->flags & VM_USERMAP))
+>>  		return -EINVAL;
+>>  
+>>  	if (check_add_overflow(size, off, &end_index) ||
+>>
+>> -- 
+>> 2.43.0
+>>
+> I think we should really clarify why а remap_vmalloc_range_partial() should
+> no longer accept VM_DMA_COHERENT mappings, because this change explicitly
+> disallows a previously supported behavior.
+> 
+> Could you please clarify why we should disallow this now?
+> 
+Hi Uladzislau,
 
-That said, some of the options you outlined would be too expensive
-(like walking a table at each access) and would just make tracing
-programs prohibitively slow due to potential overhead. If you look at
-the cover letter, some programs consist largely of probe reads, and
-are often used in performance critical paths for observability and
-statistics collection.
+Thanks for the review. Sorry for not making this explicit enough.
 
-Taking a step back, we agree that ioremap() pages are also a problem
-for every user of copy_from_kernel_nofault(). My impression is that
-exploring a region based approach, so we can isolate ioremap() regions
-in a range and using a range check to cheaply work around those
-addresses would be the best fit. I haven't spent time exploring this
-option, but I'm happy to follow up separately.
+The key point is that "previously accepted by the check" is not the same
+as "previously supported behavior". No in-tree caller passes a
+VM_DMA_COHERENT area to remap_vmalloc_range[_partial](); all 13 callers
+use vmalloc_user()/vmalloc() areas with VM_USERMAP.
 
-However, it seems like a bigger change that will require more discussion.
+VM_DMA_COHERENT areas come from dma_alloc_coherent() internals and are
+freed via vunmap()/dma_free_coherent(), so they should not enter this
+remapping path at all. The flag was introduced by fe9041c245196 as a
+mechanical translation of ARM's VM_ARM_DMA_CONSISTENT, not as an API
+requirement.
 
-At the same time, getting rid of the user space address check which is
-feasible when SMAP is enabled, and closing the case where __iomem
-tagged pointers are rejected from the verifier, both seem useful
-additions to me. They do not fix everything we discussed but are
-orthogonal improvements to the status quo, reducing overhead and
-preventing potential mistakes.
+So this change removes an unused/accidental allowance rather than a
+supported behavior. I can reword the changelog to make that clearer if
+you think it would help.
 
-Even if we have to keep instrumentation for the ioremap() range (since
-we don't have potential ways to cheaply activate hardware protection
-on such accesses), that will still be much cheaper (perhaps a single
-branch) than emitting a longer sequence for each load instruction, as
-we do today.
+> Thank you!
+> 
+> --
+> Uladzislau Rezki
 
-Does this seem reasonable to you?
+-- 
+Thanks,
+Ye Liu
 
->
-> --Andy
