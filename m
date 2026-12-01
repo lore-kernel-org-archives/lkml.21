@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135250;
-	b=JkGMRByl7dzD7TVPP5EE4LYbK4+0/FhsgHeJpZiOzSPAtPtSvsRy2CVaf4pSlSbcvSrQ
-	 R/NMhTsZiAA9r003sA4bJk65JGSFL+feT7DUz+8JeOOMpQ6cbDWgQvjhiG2Kbi0I7OuLf
-	 JAeI95U3Uqw3Qu4KlxC5LGaHEApIyvRnU6YAoWqjr1nuORiTx2EgAv0vxa4v55Ss+O3yL
-	 jaO1qRt/QrYPHfGeor1FBOtZ4tdlB4WQ/64jglP8yoQZAaEpLa2e/76VwyqB+4MbaTO01
-	 H/8TCZWsRd+uWlHS3tv3woGO8J2pwwSgkIfgf1GOmkboWwP6eV9wvKYZzjFTNbx2FCQ==
+	t=1796135247;
+	b=3dYvlI2khqvbDZzlmPZeE1Km7lD6StmHBjBgN4gCOMi4t7Xp60LAYEXokbMLb/6g0Tt5
+	 mTsxWxQEnM7TlnUrupqupYHA0LAhKhag6QeZ1y0vRgHzvz1J7LbJQb8DR+ucDl21nKhi4
+	 tBTksFCZNAFb5ze9lFCgDT0xPzEz3XCCU6c/9qAuj77WaOR9to2j2/QQEYFa/3x5ezq0t
+	 RZLWzsqP1SXlslrQkK/Kn0XcKXGfpL5gjYLL4MuGnETthBIvc/ecpGjE4QknulGPtMe5x
+	 49wVIcVU9boCJg1B8swXWf3vEGJLP2qG+oCBOJ0WdMyChtSCBILMrJf+ql8Rejmfnwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135250;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FUzgBSI5w4h85FKz54kLsr+2Zp2n3q6D6gYvpdogqYg=;
-	b=5VknZlNn4d1y/Z0j18pqV7ERmt1XbSG7bb/d+XN633g/P+sa50jPAN/QBlP+DDoyhnxr
-	 hdOwToX2KNk3/oeBLco/fv8gWrNoWbas6JHvupbtZWwlNQjKSFbS4k/cHuSl/3/OpcO9i
-	 bh6fnKO8VGu8y6Wl5V07guokkISSWJ+Znsju5fNSybOfZcDDEGZn6NTvqOfHpXt3Rj2XA
-	 ZAWwd6cbI4xISG6eR+HtQeu/CR8IhfprfXusqylK1w/SZdinJFPcs0tiB6KGdxTCZgblx
-	 oAqfpur09OAViZr/hI9Ms77/oqdGetyLYDpCOvK4cjiRLPHWnCCuZhPLw+STz7aUYaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135247;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pLTnJzocCQhHimBbxOnNH6wURHHp3YttDYUy8FAVbFQ=;
+	b=t9JWt3CojeoYlck8ULeoHVOt+7x1cm/EgAkYleEneqSjZr57jgj5f5na2ScNWRdp0viK
+	 nG2hDH16xBlWxLu9G65yUbkM6/cjxn1njmyrD2a9RKuMZfzjd9jxlwhQgJgxcS5ubtiVe
+	 nUznvf0HqZ3HIxon7C85jXZXx4FJJB2kblg0FdXAxfDp86oMyKqfIgNmjc/dhGqDk5l06
+	 HbuvhCP3a+t6lfAcb1IbjkF7K0JziYQSUQauEgk+Vooz2KMh4GBC82IKvFYxX8Nf35gYO
+	 zeAlAi9i0Nbohi2yR0EbmUY/3onK/oWYjDyQBxt0ZQ369mopDl9OlwToHynkKd8eusQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgxE1yW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5BD606A687;
-	Tue,  1 Dec 2026 14:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5BD606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYOpD-000000000x2-2xKE;
-	Tue, 01 Dec 2026 14:27:19 +0000
-Date: Tue, 1 Dec 2026 14:25:40 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Paul Kocialkowski <paulk@sys-base.io>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Marco Felsch <m.felsch@pengutronix.de>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Detlev Casanova <detlev.casanova@collabora.com>
-Subject: Re: [PATCH 02/14] media: uapi: Add H.264 stateless encode support
-Message-ID: <aw7Y5HKZhk6F7iKy@makrotopia.org>
-References: <20260522101653.2565125-1-paulk@sys-base.io>
- <20260522101653.2565125-3-paulk@sys-base.io>
- <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C916E606A68D;
+	Tue,  1 Dec 2026 14:27:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgxE1yW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC03F1F008A0;
+	Tue,  1 Dec 2026 14:27:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135247;
+	bh=pLTnJzocCQhHimBbxOnNH6wURHHp3YttDYUy8FAVbFQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UrgxE1yWOKnh06eeJdxlDtUY6uMHS2PYLGQCA6Vt1ODN1tvUe+EQ+0dUEqax8tXZT
+	 hrkIVuapqTD05WpiWFmqunWKxJohDTW5JYHpx3MTmPPsXjBPmgmLnzZKgQEFX6+hUR
+	 8f5AGqhJEbbWBv30rizqpZ9P/6rytHGDdomeqF7jCthSlt2bSxKJo10DV88aWVUHtN
+	 mdv77HHdGpp1lVk6xshEIaKnXDTOtDeAa5OmbXxskmir5sbGF3Xl/3N8Y0WWB/kahm
+	 GdSsNeBYJ82VW3Rpkn741qDr5RKpIdns792mKQjkScUOy4bqr2gNQq+X/ABj0H/af4
+	 l14DvjXtr/eZA==
+Subject:
+ Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside encap_tbl_lock
+From: netdev-bot+sashiko@kernel.org
+To: ziyuzhang201@gmail.com
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com,
+ baijiaju1990@gmail.com
+Date: Tue, 01 Dec 2026 14:27:26 +0000
+Message-ID: <179613524627.3146.8229945560228350466@kernel.org>
+In-Reply-To: <20261130140215.66953-1-ziyuzhang201@gmail.com>
+References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,143 +65,211 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a1feaf854e6e1c34af468b7501988f2cf68ebca.camel@collabora.com>
 
-Hi Nicolas, Paul,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Some input from a second encoder of a different vendor, as Paul asked
-for in the follow-ups thread.
+Critical: 0 · High: 2 · Medium: 1 · Low: 1
 
-Two weeks ago I posted an RFC for the Rockchip RKVENC v1
-encoder of the RV1126 ("vepu541") and RK3566/RK3568 ("vepu540") [1].
-It is stateful for now, but its hardware back end takes a per-picture
-description without V4L2 types, so I went through this uAPI and the
-review with that hardware in mind. It is Rockchip's own IP, not a
-Hantro/Verisilicon derivative.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-What matters about the block here:
+- [High] The flow's extra-split post-action rule (flow->extra_split_attr)
+  keeps pointing at the encap entry's freed pkt_reformat, and the live-…
+- [High] Lost wakeup when the flow and the neighbour waiter use different
+  eswitches: the neighbour worker can sleep forever in…
+- [Medium] The new waits only finish when every flow on the entry or
+  route is ready at the same moment, and nothing guarantees that moment…
+- [Low] The commit combines three separate fixes under one Fixes: tag.
 
-- The driver writes SPS and PPS (and VPS for HEVC). The hardware
-  writes the slice header and the slice data from registers. The
-  H.264 slice header registers take nal_ref_idc, nal_unit_type,
-  slice_type, pic_parameter_set_id, frame_num, idr_pic_id,
-  pic_order_cnt_lsb, cabac_init_idc, disable_deblocking_filter_idc
-  and the alpha/beta offsets, plus copies of the SPS/PPS fields the
-  slice header syntax depends on (log2_max_frame_num_minus4,
-  log2_max_pic_order_cnt_lsb_minus4, entropy_coding_mode_flag,
-  transform_8x8_mode_flag, pic_init_qp, the chroma QP offsets,
-  deblocking_filter_control_present_flag). For this class of hardware
-  the slice header fields are register inputs to the driver, never
-  bitstream the kernel writes itself.
-- It writes pic_order_cnt_type 0 slice headers (pic_order_cnt_lsb is a
-  register field), so unlike the H1/VEPU1/VEPU2 case Arun described it
-  does not need POC type 2.
-- One reconstructed picture is written and one reference is read per
-  picture. My driver alternates two slots with sliding window marking,
-  which is what this uAPI assumes today. I have not investigated
-  long-term references on this block.
-- My driver codes one slice per picture. The block has slice split
-  registers that I have not characterised. If the hardware splits
-  slices by itself, first_mb_in_slice and the header fields of every
-  slice after the first come from the hardware, so a per-slice array
-  in the uAPI would have to allow "one entry, hardware decides".
-- The bitstream buffer has a start offset register, so the CPU can
-  write the parameter sets at the head of the CAPTURE buffer and the
-  hardware appends behind them. On 32-bit SoCs that matters: only the
-  CAPTURE buffer needs a kernel mapping, OUTPUT frames are imported
-  with DMA_ATTR_NO_KERNEL_MAPPING, and 4K streams fit the vmalloc
-  space.
-- A bitstream buffer overflow raises its own interrupt and the picture
-  can be encoded again.
+--
 
-On your review points:
+net/mlx5e: Wait for flow setup outside encap_tbl_lock
 
-> > +	__u8 nal_ref_idc;
->
-> This is fixed in this implementation, and will be derivable with
-> support for other reference model. I'd remove.
+This patch replaces the per-flow init_done completion with a bool and a
+per-eswitch waitqueue. Neighbour and FIB updates now sleep with
+encap_tbl_lock dropped until every flow on the affected encap entry or
+route is ready. It also processes encap entries that have an empty flow
+list, and removes post-action rules (including the extra split rule)
+before signalling del_hw_done.
 
-Fine for RKVENC v1, as long as the core hands the derived value to the
-driver: it is a register field here.
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
+> index e1ebc9b2d061d..1522458213bff 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
+> @@ -103,6 +103,9 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
+>  	if (encap_connected == neigh_connected && ether_addr_equal(e->h_dest, ha))
+>  		goto unlock;
+>  
+> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_encap_flows_ready(e),
+> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
+> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
 
-> > +	__u8 slice_type;
->
-> I think we should do like Vulkan here though. They split the frame
-> invariant (StdVideoEncodeH264PictureInfo) from the slice parameters
-> (StdVideoEncodeH264SliceHeader).
+[Severity: High]
+Can this waiter end up sleeping on a different eswitch's waitqueue than
+the one the flow wakes?
 
-The split works for this hardware too. It has a single set of slice
-header registers, so its driver would constrain the slice array to
-one entry through the state constrain callback of the core, or to
-"hardware split" once the slice split registers are understood.
+Here esw comes from priv. mlx5e_rep_neigh_update() derives priv from
+e->out_dev while it holds rtnl_lock:
 
-> > +	__u8 colour_plane_id;
->
-> I'm not aware of any HW capable of != 0 here, so I'd be keen on
-> dropping.
+mlx5e_rep_neigh_update()
+    rtnl_lock();
+    ...
+    while ((e = mlx5e_get_next_init_encap(nhe, e)) != NULL)
+        mlx5e_rep_update_flows(netdev_priv(e->out_dev), e, neigh_connected, ha);
 
-RKVENC v1 has no separate colour plane coding either.
+get_route_and_out_devs() can return a peer PF's uplink as out_dev.
+mlx5e_is_valid_eswitch_fwd_dev() accepts it through is_lag_dev() or
+is_multiport_eligible() in multipath/LAG or MPESW setups. The encap entry
+and its e->flows list, though, belong to flow->priv's eswitch.
 
-One constraint for slice_qp_delta: for HEVC the slice QP in the header
-register has to equal the QP the picture is quantised with, so the
-core must not report a slice QP that differs from the QP it hands to
-the driver. Arun already noted that the encode params are published
-before rate control sets slice_qp_delta; with this hardware that
-mismatch would be visible in the bitstream.
+The flow side only wakes the waitqueue of its own eswitch:
 
-Resolution-dependent restrictions, which the state constrain callback
-or format negotiation has to be able to express:
+__mlx5e_add_fdb_flow()
+    smp_store_release(&flow->init_done, true);
+    wake_up_all(&priv->mdev->priv.eswitch->offloads.encap_flow_wait);
 
-- H.264 P pictures are coded wrongly unless the picture is at least 3
-  macroblocks wide and 2 high (1x1 works); the driver codes those
-  sizes as IDR only.
-- HEVC P pictures of a single 64-pixel CTU row decode wrongly.
-- H.264 pictures at most 2 macroblocks wide and more than 1 high hang
-  the encoder and have to be refused.
+mlx5e_tc_del_fdb_flow()
+    if (!READ_ONCE(flow->init_done))
+        wake_up_all(&esw->offloads.encap_flow_wait);
 
-Rate control. Nicolas wrote in the VEPU510 thread that the in-kernel
-rate control is the part to share between interfaces. The RKVENC v1
-driver has frame-level CBR in the kernel with the hardware row rate
-control off. It has run in RV1126 IP cameras streaming RTSP since
-October, and these are the lessons from that:
+Suppose a flow on PF0 is still being set up, its out_dev is PF1's uplink,
+and a neighbour update for the tunnel nexthop arrives. Would the worker
+then stay in TASK_UNINTERRUPTIBLE with rtnl_lock held until some
+unrelated flow on PF1 happens to be added?
 
-1. I and P pictures need one QP state. With separate I and P QP
-   histories a static camera scene showed a once-per-second pulse: the
-   P QP settled at 24-26 while the I QP stayed at 33-37. Deriving the
-   I QP from the mean P QP of the previous GOP minus a fixed delta (4
-   for HEVC, 2 for H.264, the defaults of Rockchip's MPP library)
-   removed it. Arun named the separate I and P QP histories as one
-   cause of his VEPU2 results too.
-2. A per-picture P QP step of 4 turned into a 32/36 limit cycle on
-   skip-heavy pictures. A step of 1 with an exponentially smoothed P
-   complexity removed it.
-3. The I/P complexity ratio of static scenes is large: 37 measured at
-   720p. A clamp of 16 starved the I pictures; 64 works.
-4. A bitstream overflow is a normal event, not a fault. CAPTURE
-   buffers are sized well below the worst case (half the pixel count,
-   for the vmalloc reason above), and a camera starting in the dark
-   drives the QP down until the first bright picture overflows. The
-   rate control needs the buffer size and has to re-encode the picture
-   coarser.
-5. Error reporting belongs in the spec. When an encode fails, the
-   CAPTURE buffer comes back in the ERROR state with a payload of 0.
-   GStreamer 1.28's V4L2 buffer pool treats an empty CAPTURE buffer
-   from an M2M device as the legacy drain marker, ends the stream and
-   posts no error, so the pipeline stops silently. The stateless
-   encoder spec should state how a failed encode is reported and that
-   only V4L2_BUF_FLAG_LAST marks the end of a drain.
+The old per-flow completion did not depend on which eswitch the waiter
+used.
 
-If any of this would be easier to discuss against code, the back end
-of [1] is in rkvenc-vepu541*.c and the rate control in rkvenc-rc.c.
+The repeated mlx5e_encap_flows_ready() walk also runs under the peer
+eswitch's encap_tbl_lock, not the lock that protects e->flows. The
+existing list walk in this function already had that problem, but the
+rescan loop makes the window larger.
 
+>  	mlx5e_take_all_encap_flows(e, &flow_list);
+>  
+>  	if ((e->flags & MLX5_ENCAP_ENTRY_VALID) &&
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+> index 4f9f8beffbc8d..59fb5c15c875e 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
 
-Cheers,
+[ ... ]
 
+> @@ -1594,8 +1627,6 @@ static int mlx5e_update_route_encaps(struct mlx5e_priv *priv,
+>  		LIST_HEAD(encap_flows);
+>  
+>  		mlx5e_take_all_encap_flows(e, &encap_flows);
+> -		if (list_empty(&encap_flows))
+> -			continue;
 
-Daniel
+[Severity: Low]
+This isn't a bug, but the patch seems to put three separate changes under
+one Fixes: tag:
 
+  - replacing the init_done completion with a bool plus a waitqueue
+  - removing the list_empty() skip here
+  - deleting the post-act and extra split handles before
+    complete_all(&flow->del_hw_done) in mlx5e_tc_del_fdb_flow()
 
-[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
+The list_empty() skip came from 8914add2c9e5, and the extra_split_attr
+handling was added by 16bb8c613379. Neither comes from the cited
+8300f225268b.
 
+The last two changes fix problems that occur even without an init_done
+waiter. Could they go into their own patches with matching Fixes: tags,
+so they can be backported, bisected and reverted separately?
+
+>  
+>  		if (mlx5e_route_entry_valid(r))
+>  			mlx5e_invalidate_encap(priv, e, &encap_flows);
+> @@ -1704,6 +1735,12 @@ static void mlx5e_tc_fib_event_work(struct work_struct *work)
+>  	if (!mlx5e_route_entry_valid(r) && !replace)
+>  		goto out;
+>  
+> +	/* Setup and error unwind both need encap_tbl_lock. Rescan the route
+> +	 * after waking, before changing any of its entries.
+> +	 */
+> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_route_flows_ready(r),
+> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
+> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
+
+[Severity: Medium]
+What guarantees that this wait finishes while new flows keep attaching to
+the route?
+
+mlx5e_route_flows_ready() and mlx5e_encap_flows_ready() walk the live
+r->encap_entries, e->flows and r->decap_flows lists. While
+encap_tbl_lock is dropped, other __mlx5e_add_fdb_flow() callers can
+attach new flows with init_done == false through mlx5e_attach_encap() or
+mlx5e_attach_decap_route(). Flower offload on reps does not take rtnl.
+
+Each publish wakes the waiter, which can then find another unready flow
+and go back to sleep. Consider a steady stream of inserts that share one
+tunnel, for example OVS offloading many flows to the same VXLAN remote
+from several handler threads. Could this worker then hold rtnl_lock in
+TASK_UNINTERRUPTIBLE for as long as the stream lasts?
+
+The new wait in mlx5e_rep_update_flows() follows the same pattern.
+
+The old wait ran under encap_tbl_lock, so the set of flows it waited on
+was fixed.
+
+>  	err = mlx5e_update_route_encaps(priv, r, &flow_list, replace);
+>  	if (err)
+>  		mlx5_core_warn(priv->mdev, "Failed to update route encaps, %d\n",
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> index 011741553f5b9..1688f8951581e 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+
+[ ... ]
+
+> @@ -2079,6 +2089,11 @@ static void mlx5e_tc_del_fdb_flow(struct mlx5e_priv *priv,
+>  		else
+>  			mlx5e_tc_unoffload_fdb_rules(esw, flow, attr);
+>  	}
+> +	/* An encap update may free the reformat object once del_hw_done fires. */
+> +	list_for_each_entry(post_attr, &flow->attrs, list)
+> +		mlx5e_del_post_act_handle(flow, post_attr);
+> +	if (flow->extra_split_attr)
+> +		mlx5e_del_post_act_handle(flow, flow->extra_split_attr);
+>  	complete_all(&flow->del_hw_done);
+
+[Severity: High]
+The commit message says the post-action rules, "including an extra split
+rule", are removed "before signalling del_hw_done so the update can
+release the reformat object safely". That covers flows being deleted.
+What about live flows with an extra split rule during an encap update?
+
+extra_split_attr_dests() struct-copies the dests after split_count into
+attr2, including pkt_reformat and the encap flags:
+
+	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
+		esw_attr2->dests[j] = esw_attr->dests[i];
+
+attr2 is offloaded as its own post-act rule. It is stored only in
+flow->extra_split_attr and is not linked into flow->attrs. Both
+mlx5e_tc_unoffload_flow_post_acts() and mlx5e_tc_offload_flow_post_acts()
+only walk flow->attrs.
+
+On a neighbour down or MAC change, mlx5e_tc_encap_flows_del() calls
+mlx5_packet_reformat_dealloc() on e->pkt_reformat.
+mlx5e_invalidate_encap() does the same on a FIB event, and with this
+patch it also runs when the flow list is empty. At that point the extra
+split rule is still installed and still references the freed reformat.
+
+mlx5e_reoffload_encap() then updates only
+mlx5e_tc_get_encap_attr(flow)->esw_attr->dests[]. The extra split rule
+is never rebuilt with the new e->pkt_reformat.
+
+Take a rule with split_count > 0 (for example a vlan push) that has both
+a plain uplink and an encap mirred after the split. Would the mirrored
+copy then be sent through a released reformat object? In HWS/SWS modes
+another tunnel could reuse that object.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130140215.66953-1-ziyuzhang201%40gmail.com
