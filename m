@@ -1,69 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144405;
-	b=yEEZoOnZuP6rr2CidiIsRdDKlEgjGnDRVoxafw0meO0FZRa+xY57nRvtcvuctbQf/sS/
-	 OXvPBEKm3GSEKMrw/kcFMyykus9WAANcy3IxPartZYVZAMwBG1KZSDMbZdjVIwvTNgckN
-	 jp1d9REkzmAuNAW12Cmtz2gTLDl0wXYb/90duzE9HlHBAtt38d2i8QfO8Zsbj5h6rIazH
-	 3GJ1FZTGIUEweY8bg0AVgaXbfCQ8Oz5dPstYE74iDKlUiw1h1lj0h6QPsj255zWC2aHEW
-	 zK/LxsmF8FOz+r4GJeHrOnRDBY2EecbNIkvVSm3I+0JA+2JH2bDvFb0aiBQFclLTnqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144405;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 References:X-Priority:X-GUID:X-Has-Attach:X-Mailer:Mime-Version:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=yxbWGES3B+cf47NK7ZhaMv9E3ehPSjArNaHCYxyEqN0=;
-	b=Qm+c9PwOgjlJGjO1wZYtwmGgWpAIY4/K6jM7Mw3YfrPdDdeCVq2HJiamAfbF/10InL8t
-	 S63u5fHHE4GOX6FQFKvKgFZqRAl61zGEkaJZs8ZEQZpq1hEkuauRAgaHj55eu2GnvM6q0
-	 rOSTj6qlRUjfqc00/kWMYl0yawI0LBNyqWqNTj0NIe5OWq3h4NwZwB8pqzZXphoBlB4rg
-	 mU7eKmyCZWLljLgC1X6PbfOkXlCibSo2ityvmbycgpTVLulri0RAVxYxuAt5r3bHrp4Q9
-	 WDNPZTRM0eWXByyj4OKqOPIO6VB+WJgo4NjNbIV9UprxMYxY1a2k+0oxtU2eNlFpoeg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="ftgzFVw/";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796144427;
+	b=dwsSQc8Jkti7R1s/I2p25x27RbyI2qjfnDL6ovyV1Nc0J1uRjm8Db0kbA8yo5M18qUoY
+	 DVSSwVQt78OkjNVO/oKVSDWIpn2edNrTSJ5bY9V6Gx6OzdxIYlddENhU8+ysrrhjfpI2+
+	 /RMSqqo5jT4XG3FG9vanpzahvo4KR7NJvW44p06M2EZQb+lZNStd9OvOUWQPISIqcBBpi
+	 CCubTivs1L2KK2ByNMVSLB6ODTwKrX9T6Q5ZWkUGojmitYPbiBZPD6HK7EmDLFSEaKxDe
+	 hFuAAkaJUubuJ/I38z3Fl+L8OSfx7cusKuX/a0EGAq3enByHTjcBLMXheizJKi1VIAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144427;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=fN5BmEod71XFuFYu4GrtefdJ8v/bCcxRB4rqJjntTQY=;
+	b=T+r++nfhdqI++cKf9THAGxQi+56x10/z1utWfTM3yg/2clvdoiZ8oXxWPZNXGoozmu7y
+	 G3nryc+ik2tm593qPFhfQZQdc6VQHKvjJwmr5iPIBvF2qAyJA6xUBTa04fOzw3NnGSxV8
+	 vI0/uEm+SqYVyLF9miT6aRiOvid13I362bGhXRNG2ZjrjBhP17AjAYMh9ManBQuVbVhjp
+	 yEpMuYCV/Lm1tRXQ7HT2X2SBEVAq0dz/0WhSFep3HekBYoVkGGbk4KRUmFecfpuIPB+DI
+	 PArJDKUXr5tFbkk7/VRLHEDIihiabL/BwdTdLCXgdhjuSLXR1HJ8kvkXJQhMSiLmDkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FZsgP4et;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F1D9606A31A;
-	Tue,  1 Dec 2026 17:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F1D9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A16A606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A16A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ftgzFVw/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Mime-Version:Message-ID:
-	Content-Type; bh=yxbWGES3B+cf47NK7ZhaMv9E3ehPSjArNaHCYxyEqN0=;
-	b=ftgzFVw/cZ1PjAtF5nZMs4JYpS+j9u+ZBRUHh+fB5pwRKfIH48h77f3rpmY7kv
-	g0R6UUIMBjAz9DxV6O/0ZXg0nVH5zG5RzE1ef6vk1Rn3E+JV31AvyG+UAfqWDavN
-	8oRbtEYbROsbvfc4fD1siX4RLsn9WtLMz8K2YkiRzMGfY=
-Received: from roberpc1 (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAXnNjj_A5rgTWcKw--.2587S2;
-	Wed, 02 Dec 2026 00:59:16 +0800 (CST)
-Date: Wed, 2 Dec 2026 00:59:15 +0800
-From: "roberhu001@163.com" <roberhu001@163.com>
-To: jernej.skrabec <jernej.skrabec@gmail.com>, 
-	wens <wens@kernel.org>, 
-	samuel <samuel@sholland.org>, 
-	linux-sunxi <linux-sunxi@lists.linux.dev>
-Cc: robh <robh@kernel.org>, 
-	krzk+dt <krzk+dt@kernel.org>, 
-	conor+dt <conor+dt@kernel.org>, 
-	mripard <mripard@kernel.org>, 
-	devicetree <devicetree@vger.kernel.org>, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
-	linux-sunxi <linux-sunxi@lists.linux.dev>, 
-	linux-kernel <linux-kernel@vger.kernel.org>
-Subject: Re: Re: [PATCH 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-References: <20261129172027.2410-2-roberhu001@163.com>, 
-	<quIurHd-R0WRtNR-ot2NWA@gmail.com>
-X-Priority: 3
-X-GUID: 74063672-02EB-4B5F-A2DC-AE03F9425E2E
-X-Has-Attach: no
-X-Mailer: Foxmail 7.2.25.375[cn]
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FZsgP4et
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6BF4620101E;
+	Tue, 01 Dec 2026 18:00:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796144420;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fN5BmEod71XFuFYu4GrtefdJ8v/bCcxRB4rqJjntTQY=;
+	b=FZsgP4et4a+scS6bb3aN6PT4XMCgGGoKiLGI9ZqAO+mGpu2oeyfBY8DHRhSLXhSn82cTEn
+	EyMWmIO5yGs/vhErLg8RuCI0bBIAyRGSAjl4rUU5LbHNhZIYxSEKidlrhLWDdzwXKIkVWn
+	Hn4Ewvfv+yxVLpDjgy8kVZ6Jd8C8Kz8ITZe2pIbaAKmDSSHxma6I1zP7fiY7JWNbKS8Tav
+	xAU6S6fUh13MUQ/TXl8zdO9OTE+NrZZd3P594V6r9Uze//+MVEBEW/7CeyZwc0416+FjAV
+	0u+KuGZJNea5FpxJBmB2lfwMb/BJXkjtRfGAk7lfDms+RQMNaINKhpuNLyuTcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796144420;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fN5BmEod71XFuFYu4GrtefdJ8v/bCcxRB4rqJjntTQY=;
+	b=AQjOzQIlDIHDHI9HTRUKdNWzgpcK31bfrTE10Tk68sAV/V9f/2n1zTMCLrhliy3On4633U
+	EIJi96AgW/adA9JVsokhuyBTbStTYrEJTq5fFAq+0QHkcY2vTu1i0l/avX1nLGVmC76QkG
+	laPb+fgmRyiJlFttw8NOkswSORB/ZIvqWOfqox1iEt8kXFFpf1lfFLUNUmYoc2pnhfSpu2
+	RKusiIT/DlyWXhSzZ4vNPqy92T4IaanBAKWhIiTCBhCRN8s95kE1Ro3m2OvGwV7kWb1FB4
+	gX01eNGJE4MDnPtzOChZ39/Ceed92ntCmJGD3ZAQd8R72zaSx7xgQTpiDl90mA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796144420; a=rsa-sha256;
+	cv=none;
+	b=HadHqXlY+pswjpvGYCMDbERTrdAEQod0ElIgKOzXTRe8RtusrF3Y/iNiOxhjSSZAst3I35
+	fPddOy8dgDZ0kaiPfVAvmvpcen7Q2U8z1HYzO35pnJXlFSFGf6JxA3MqDMYLFKMhEfUaxh
+	ymMJSJw8dJ79Qf38LC6iD1CbKcRJTmmxBMwlNu9K9cKa7llg9FWvpT2UQg6pKaQ8Bnblta
+	uNET6akXLmjNUqCNrAVJJCylALmyVAp7CO9j00liVvot3sE/l3AeIsu6ZhxriBgaxBR+Dz
+	m81+e4DhG22YmuA8nKeln76FDTPUjpXmcJqNCiEArmITAQhDuXjfBEHc2Xl2tw==
+Message-ID: <38c0035e32bc6bccf5e04b929a7873270e30d969.camel@pengutronix.de>
+Subject: Re: [PATCH] reset: gpio: Parent the reset-gpio device to the GPIO
+ controller
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Bartosz Golaszewski <brgl@kernel.org>, Abel Vesa
+	 <abel.vesa@oss.qualcomm.com>
+Cc: linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 18:00:20 +0100
+In-Reply-To: <sb5jpqtpvrtghyo5ainfsr6flrcooaavg4whvp6qog2baovu3p@efgy6u57tcbw>
+References: 
+	<20261026-b4-reset-gpio-parent-to-gpio-controller-v1-1-11549e6ea930@oss.qualcomm.com>
+	 <sb5jpqtpvrtghyo5ainfsr6flrcooaavg4whvp6qog2baovu3p@efgy6u57tcbw>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,77 +94,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Message-ID: <202612020059155300100@163.com>
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-X-CM-TRANSID:_____wAXnNjj_A5rgTWcKw--.2587S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFW5GF18Xr13Zry7GF48JFb_yoW5Zr47pF
-	ZakF18tFWFqw1a9397W3WxCr15XryUXa1YkFWDXr92qrs8CF1FgrsIkwn09a4UAr48ZFWF
-	9F409w1Fkr1vv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRPfH8UUUUU=
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6AbWcmsO-OasdwAA3u
+MIME-Version: 1.0
 
-SGkgSmVybmVqLAoKVGhhbmsgeW91IGZvciB0YWtpbmcgdGhlIHRpbWUgdG8gcmV2aWV3IHRoaXMg
-c2VyaWVzLgooUmVzZW5kaW5nIGluIHBsYWluIHRleHQgYXMgbXkgbW9iaWxlIGNsaWVudCBhY2Np
-ZGVudGFsbHkgaW5jbHVkZWQgYW4gSFRNTCBwYXJ0IGVhcmxpZXIuKQoKVGhlIE1SLURIVjMgVjEu
-MCBpcyBhIGNvbW1lcmNpYWwgZW1iZWRkZWQgYm9hcmQgbWFudWZhY3R1cmVkIGFuZCB1c2VkIGlu
-IENoaW5hICh3aXRoICJNUi1ESFYzX1YxLjAiIHByaW50ZWQgb24gdGhlIFBDQiBzaWxrc2NyZWVu
-KS4gQmVjYXVzZSBpdCBpcyBhbiBPRU0vQjJCIGJvYXJkIGRpc3RyaWJ1dGVkIGRvbWVzdGljYWxs
-eSBpbiBDaGluYSByYXRoZXIgdGhhbiBzb2xkIG9uIGludGVybmF0aW9uYWwgRW5nbGlzaCByZXRh
-aWwgd2Vic2l0ZXMsIGl0IGRvZXMgbm90IHNob3cgdXAgb24gR29vZ2xlIHNlYXJjaC4KCkkgaGF2
-ZSB1cGxvYWRlZCBhIGhpZ2gtcmVzb2x1dGlvbiBjbG9zZS11cCBwaG90byBvZiB0aGUgcGh5c2lj
-YWwgUENCIGhlcmUgZm9yIHZlcmlmaWNhdGlvbjoKaHR0cHM6Ly9maWxlcy5jYXRib3gubW9lL25t
-NWdtYy5qcGcKCkFzIHNob3duIGluIHRoZSBwaG90bywgdGhlIGV4YWN0IG9uYm9hcmQgY29tcG9u
-ZW50IG1hcmtpbmdzIGFyZToKLSBQQ0IgU2lsa3NjcmVlbjogTVItREhWM19WMS4wCi0gU29DIChV
-MSk6IEFsbHdpbm5lciBWM3MgKFI0MDU0QkIgMjc0MSkgd2l0aCAyNE1IeiBtYWluIGNyeXN0YWwg
-KFkxKSBhbmQgMzIuNzY4a0h6IFJUQyBjcnlzdGFsIChYMSkKLSBTUEkgTkFORCBGbGFzaCAoVTYp
-OiBXaW5ib25kIDI1TjAxR1ZaRUlHIChXMjVOMDFHViwgMUdiaXQgLyAxMjhNQiBTUEkgTkFORCBj
-b25uZWN0ZWQgdG8gU1BJMCkKLSBTZXJpYWwgQ29uc29sZSAoSjEyKTogMy1waW4gaGVhZGVyIGxh
-YmVsZWQgUlgwIC8gVFgwIC8gR05EIChVQVJUMCkKCklmIGhlbHBmdWwsIEkgY2FuIGFsc28gYWRk
-IHRoZXNlIGhhcmR3YXJlIGRldGFpbHMgaW50byB0aGUgY29tbWl0IG1lc3NhZ2UgaW4gdjIuIFBs
-ZWFzZSBsZXQgbWUga25vdyBpZiB0aGlzIGxvb2tzIGdvb2QgdG8gcHJvY2VlZCB3aXRoIHRoZSBy
-ZXZpZXcuCgpCZXN0IHJlZ2FyZHMsClp1bnlpIEh1CgoKcm9iZXJodTAwMUAxNjMuY29tCgoKCsKg
-CgoKCkZyb206wqBKZXJuZWrFoGtyYWJlYwoKCgpEYXRlOsKgMjAyNi0xMi0wMcKgMDI6MzgKCgoK
-VG86wqBDaGVuLVl1IFRzYWk7IFNhbXVlbCBIb2xsYW5kOyBsaW51eC1zdW54aQoKCgpDQzrCoFJv
-YiBIZXJyaW5nOyBLcnp5c3p0b2YgS296bG93c2tpOyBDb25vciBEb29sZXk7IE1heGltZSBSaXBh
-cmQ7IGRldmljZXRyZWU7IGxpbnV4LWFybS1rZXJuZWw7IGxpbnV4LXN1bnhpOyBsaW51eC1rZXJu
-ZWw7IFp1bnlpIEh1OyBadW55aSBIdQoKCgpTdWJqZWN0OsKgUmU6IFtQQVRDSCAxLzJdIGR0LWJp
-bmRpbmdzOiBhcm06IHN1bnhpOiBBZGQgQWlMaWFuIE1SLURIVjMgYm9hcmQKCgoKRG5lIG5lZGVs
-amEsIDI5LiBub3ZlbWJlciAyMDI2IG9iIDE4OjIwOjI2IFNyZWRuamVldnJvcHNraSBzdGFuZGFy
-ZG5pIMSNYXMgamUgWnVueWkgSHUgbmFwaXNhbChhKToKCgoKPiBBZGQgdGhlIGFpbGlhbiB2ZW5k
-b3IgcHJlZml4IGFuZCBkb2N1bWVudCB0aGUgTVItREhWMyBWMS4wIGJvYXJkCgoKCj4gY29tcGF0
-aWJsZSBzdHJpbmcuCgoKCsKgCgoKCkJlZm9yZSBnb2luZyBpbnRvIHJldmlldywgd2hlcmUgY2Fu
-IEkgZmluZCBhbnkgaW5mbyByZWdhcmRpbmcgdGhpcwoKCgpib2FyZD8gR29vZ2xlIGRvZXNuJ3Qg
-ZmluZCBhbnl0aGluZy4KCgoKwqAKCgoKQmVzdCByZWdhcmRzLAoKCgpKZXJuZWoKCgoKwqAKCgoK
-PgoKCgo+IFNpZ25lZC1vZmYtYnk6IFp1bnlpIEh1IDxyb2Jlcmh1MDAxQDE2My5jb20+CgoKCj4g
-LS0tCgoKCj7CoCBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlh
-bWzCoMKgwqDCoMKgwqAgfCA1ICsrKysrCgoKCj7CoCBEb2N1bWVudGF0aW9uL2RldmljZXRyZWUv
-YmluZGluZ3MvdmVuZG9yLXByZWZpeGVzLnlhbWwgfCAyICsrCgoKCj7CoCAyIGZpbGVzIGNoYW5n
-ZWQsIDcgaW5zZXJ0aW9ucygrKQoKCgo+CgoKCj4gZGlmZiAtLWdpdCBhL0RvY3VtZW50YXRpb24v
-ZGV2aWNldHJlZS9iaW5kaW5ncy9hcm0vc3VueGkueWFtbCBiL0RvY3VtZW50YXRpb24vZGV2aWNl
-dHJlZS9iaW5kaW5ncy9hcm0vc3VueGkueWFtbAoKCgo+IGluZGV4IDI4NDM3YzQ3YWMwMS4uZjkx
-YzdmNjE1OWYwIDEwMDY0NAoKCgo+IC0tLSBhL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5k
-aW5ncy9hcm0vc3VueGkueWFtbAoKCgo+ICsrKyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9i
-aW5kaW5ncy9hcm0vc3VueGkueWFtbAoKCgo+IEBAIC01NzksNiArNTc5LDExIEBAIHByb3BlcnRp
-ZXM6CgoKCj7CoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdpbm5lcixtazgwOGMK
-CgoKPsKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgLSBjb25zdDogYWxsd2lubmVyLHN1bjdpLWEyMAoK
-Cgo+wqAKCgoKPiArwqDCoMKgwqDCoCAtIGRlc2NyaXB0aW9uOiBNUi1ESFYzIFYxLjAKCgoKPiAr
-wqDCoMKgwqDCoMKgwqAgaXRlbXM6CgoKCj4gK8KgwqDCoMKgwqDCoMKgwqDCoCAtIGNvbnN0OiBh
-aWxpYW4sbXItZGh2MwoKCgo+ICvCoMKgwqDCoMKgwqDCoMKgwqAgLSBjb25zdDogYWxsd2lubmVy
-LHN1bjhpLXYzcwoKCgo+ICsKCgoKPsKgwqDCoMKgwqDCoMKgIC0gZGVzY3JpcHRpb246IE1TSSBQ
-cmltbzgxIFRhYmxldAoKCgo+wqDCoMKgwqDCoMKgwqDCoMKgIGl0ZW1zOgoKCgo+wqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoCAtIGNvbnN0OiBtc2kscHJpbW84MQoKCgo+IGRpZmYgLS1naXQgYS9Eb2N1
-bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvdmVuZG9yLXByZWZpeGVzLnlhbWwgYi9Eb2N1
-bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvdmVuZG9yLXByZWZpeGVzLnlhbWwKCgoKPiBp
-bmRleCA1NDcxYTA2ZjkzZjEuLjgwMzE1ZmQ4NjBiOSAxMDA2NDQKCgoKPiAtLS0gYS9Eb2N1bWVu
-dGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvdmVuZG9yLXByZWZpeGVzLnlhbWwKCgoKPiArKysg
-Yi9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvdmVuZG9yLXByZWZpeGVzLnlhbWwK
-CgoKPiBAQCAtNzYsNiArNzYsOCBAQCBwYXR0ZXJuUHJvcGVydGllczoKCgoKPsKgwqDCoMKgwqAg
-ZGVzY3JpcHRpb246IEFlcm9mbGV4IEdhaXNsZXIgQUIKCgoKPsKgwqDCoCAiXmFlc29wLC4qIjoK
-CgoKPsKgwqDCoMKgwqAgZGVzY3JpcHRpb246IEFFU09QIEVtYmVkZGVkIEZvcnVtCgoKCj4gK8Kg
-ICJeYWlsaWFuLC4qIjoKCgoKPiArwqDCoMKgIGRlc2NyaXB0aW9uOiBBaUxpYW4KCgoKPsKgwqDC
-oCAiXmFpcm9oYSwuKiI6CgoKCj7CoMKgwqDCoMKgIGRlc2NyaXB0aW9uOiBBaXJvaGEKCgoKPsKg
-wqDCoCAiXmFsLC4qIjoKCgoKPgoKCgrCoAoKCgrCoAoKCgrCoAoKCg==
+On Fr, 2026-11-06 at 11:02 +0100, Bartosz Golaszewski wrote:
+> On Mon, Oct 26, 2026 at 02:21:55PM +0200, Abel Vesa wrote:
+> > The reset-gpio auxiliary device is a child of the GPIO device providing
+> > the reset line. That GPIO device is unregistered when its controller is
+> > unbound, which removes the sysfs directory of the reset-gpio device wit=
+h
+> > it, while the reset-gpio device itself stays registered. When the
+> > controller is bound again, probing the reset-gpio device fails:
+> >=20
+> >   reset_gpio reset.gpio.0: really_probe: driver_sysfs_add failed
+> >=20
+> > and so do the consumers of its reset line. This happens for example wit=
+h
+> > the LPASS LPI pin controller, which goes away together with the ADSP.
+> >=20
+> > Make the controller the parent instead, which stays registered while it
+> > is unbound and gets a new GPIO device when it is bound again. Keep usin=
+g
+> > the GPIO device if it has no parent.
+> >=20
+>=20
+> I believe the commit message is a bit imprecise and mixes up the naming
+> of actors.
+>=20
+> We have the "GPIO parent" - the optional[1] device that's bound to a driv=
+er
+> and calls gpiochip_add_data() - and the "GPIO controller" device which is=
+ the
+> device we register (and optionally bind to the GPIO stub driver) which is=
+ the
+> one exposing the lines.
+>=20
+> I'd reword it to:
+>=20
+> "The reset-gpio auxiliary device is the child of the GPIO controller devi=
+ce
+> providing the reset line. That device is unregistered when its parent if
+> unbound, which removes (...). When the parent is bound again, probing
+> reset-gpio device fails: (...).
+>=20
+> (...)
+>=20
+> Make the parent of the GPIO controller, the parent of the reset-gpio
+> auxiliary device too (...)."
+>=20
+> I still need to test it and Tyler's fix with my reset-gpio +
+> gpio-shared-proxy setup.
 
+Acked-by: Philipp Zabel <p.zabel@pengutronix.de>
+
+for this to go in via the GPIO tree. I'm also fine with the rewording.
+
+regards
+Philipp
