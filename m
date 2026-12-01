@@ -1,61 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115994;
-	b=stz1F0z8ab+6ocGQdvUSPN6a0Iygv0I91y+4BhBbsjpTSnbyPj06aLgHFBhade4a1Tiz
-	 KHYhe1bHx6SVq6cLS77tl2bfYRFaQK3WNeW+LzhoMvDAEN6xbI9dcgBtfOgYyVBBvjVHe
-	 HbsZmNFg+LLRjR6Nnaq6AUmlvvgkGmwRYDlBg9jvvJWq9+RTeMdaBIykX5vj0xtvOvgZl
-	 87VJ5/J4L0Yi1genZcqfScM6zTobMHOlAXmLn4yYnUkZzFmKyj36L066fVScRCHksJE4h
-	 XXD+Yy4uY+gAfY0r3VZV4twfv5bOec5UpZXxtvlC1JedOJgigDVJf/JE0wTwsDup9kQ==
+	t=1796116003;
+	b=wtoBp7c0nX8Pw3cHbMsr9Vs3BeQ9xtS5VymSNDOlQC+c5RLJU4B9EgBVlAgN5TwRZlEu
+	 slpqDpJwcd+XrCTt9OBdwVO6BsORDCqJ8NxCoIO6qNvppYxtKOvM9k0Fj7M3feF5YyKZy
+	 IQ+/s9eYpye/M5e8lAC24sq3+FOhTJfOYMMc95xtnm7UjD/OxQmg79iyd15OS7VKD//0+
+	 0HwdH1WuhTgc5QgtpOzG038ibNzl05fi0IP0Kd7P9ohOEtvZ1RgA0cb4bGxPbyVde7xCW
+	 hAmLykpONLNecyAG+W3gDdPkBOyNaWD2+Fq+3x/s6GoM+WygIDLZz4QXaf++DSWVzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115994;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0jwNsdnsTJHchczxXPVu2iSH0lqk42fXdxo7jMIl5Z8=;
-	b=gedZX9zz7wJxGXkMcbkshSvLDxA7dy/pmwCuKr14ZF14g4XKfT6IM+pz248SRWbmrH9I
-	 na56DcRJPy/eHY22nWDAVWmO7eLfnwPYTGa2CyxnRBYBSVKvrSIAw8LNWyXXbI5I2c/hk
-	 mXlCf6j+a119vCqHqUM6zgzZVVIj1b8+VGSa0ciMqwNvgeoDnvFnOgk+qM/oIiWDWo1km
-	 SSonM6oLwsk3nMwCDE+ANnPNCMHm0FDjX8McKrx58jfyahG4jx3CFzoiKSnNkus+fjnoT
-	 YL3Df+8gofwzwd+nG9vjPxdhawVE+8Aw2vgjuQUqsP8Ku5QkoMNg2cu1xRJFLmdZvfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116003;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+	b=i1nQCrAPYOY3CNDCeRIAlpQGduWoKbdLfXOllWrkFs6JTmLTZh0JWHqQr6Pre8Qx37mS
+	 V5gefHNqs3fxPX+NNcQBmIJfAdQLWSVb6SUIURWI8yjqC2mnuJXsYNurYq4y5HnusM3qI
+	 N7j24LGk5ReLNxUShpRZemR/ljW0vY+gEuyW4LNoKdxeBujQglr8B33zgmUC9hQ89IqCt
+	 vhqO4HSAB3hMiqpFQy+0gtABBVyHBF6xyCE/6b++kLG3jRsWANj7GNmZ0pLvrLV6b8iUT
+	 ahAa1QqK1AbIGL1SoUnpLmNLG7dazn2QmXJNSFB0OBrfzRztE0/4m2iIj9/zNnTZrJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpOduwSD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMHzxgDr;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686EC606A31A;
-	Tue,  1 Dec 2026 09:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D05606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D05606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpOduwSD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8381F00897;
-	Tue,  1 Dec 2026 09:06:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115994;
-	bh=0jwNsdnsTJHchczxXPVu2iSH0lqk42fXdxo7jMIl5Z8=;
-	h=From:To:Cc:Subject:Date;
-	b=MpOduwSDjutoU1KfrTy0rETzbu0kUDdA88a3iyc5+fuxC0ttcEyrpCOgnJG0fBpzn
-	 fyhHsKgqPdAAC0PoCNrutcHQJzbjp1+iPFdRXimZdZ1v/xakH0zB4U7UKYs1ATU3m+
-	 3f+QN7TTr4B7OUzCTIAhRt7ZtrJl/2OkiJM3PmpSIVsCckFkXWZQZWSWunvfsXpVhd
-	 CQY9+hxAzmgj/Gdl9wIIh9yA6cleNf5LdrhnjVJwBvSfA5JQOBnPkQ0ZEM8dTDRhEz
-	 R7eZJuyxLoPDGtKBwdGC39LvuUlMXxJ4PXYDFHJrpFr0tNNUdPTVUOJ4NVNueqRA9I
-	 XbZVhmIbJEtjg==
-From: Arnd Bergmann <arnd@kernel.org>
-To: Kees Cook <kees@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] seq_buf: avoid clang section mismatch from seq_buf_terminate optimization
-Date: Tue,  1 Dec 2026 10:06:16 +0100
-Message-ID: <20261201090627.699022-1-arnd@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMHzxgDr
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-380c28f9e35so12322326eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:06:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796116002; x=1796720802; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+        b=iMHzxgDrUkz2Cho3NaJojpf4pv+sF0TBiIWXIWgCOAF2qdtSevXG+vuNVs5xYU3y+q
+         EN0jgkN3HGKyi82fNMS6LfSAfqTontloctmhG29vYAr8Vnga0Yx6XyeBHrX1W80HXa4P
+         j96zUPku9UTv2gu96TFXZ60HDJfTP6Ua3q4rv5EOSeqGz1PuoMmFy28Phfr865p5THjO
+         A4736anAKezPELP/ygzVIYXOpHUXh5aiD7SXilCLUdQwsy+e7hpXleqQTV8MmXsEX125
+         N0Ex+z9jgNYM9kUPm4UqJaamTWGLeYYZnyYtijW2tSpNIh206eGIdABJ2oTm2EdAR09D
+         98CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796116002; x=1796720802;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Gd474KIc5BbpgIP1z2jc2Z9+wmYBfJXVqRIvlnqo7tM=;
+        b=Qfvkth6YxbEZY4fp4+Ij/HKthjJeiL0DE5uk+xFYJh5Ywni2eV2jMVF+MfHmaDjiVL
+         56fTGEbhvA844eWsJYDw25ry5Zq64VsMa74NM//DSkYOSAQbXuUXbpsY/2Nm7/Up4OnW
+         0Y3Gdyc77osJsIH7edXk9bkaknRh+f2r3gWlBsfaPkdyA3Rs7oRcUI898QcY2YSuSJXO
+         wFFyNwteVo0ClreLMWM69P2u0Q8ob/SXU/26tf52kIxnCXf/scXazukr2E1q/Kz93F28
+         ZIkgLp7+dxeuZzkbo6ctNojYAqszNtQwQHuFhebKUTwhSeb2Otk5lID+76R/LD2s+Vpq
+         Ewwg==
+X-Forwarded-Encrypted: i=1; AL+hErERoL3wJ1SmF3kRCNVtuyvCLX6+zyN4pi+vxsipo5w+ECvwkehv/pLzK4zRXErSPIUSbFqGbC852tGSOnA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mGZL5J4/EwADt3PNPAAKK8yJuN8m63fUsKEsDN2zviPMoc+CR
+	3ybOAC2axTwaLlrQd5L/J5iTiMjtziFE+uBF9cfQi419pzGTMdCPo60V
+X-Gm-Gg: AZFdTZd5EJjmImfY6UkQ775WBSmfoNOBmXdmQXJ/dutOJw7uVq4iJSggdL2lK6fBW8T
+	SHkjBbjNEU14qBd6uDAK4mrH3C/XCjKogkLUXDqXcxiiV7vEImfH3Er3g4ZZQWCw1Dsx9RpnUU1
+	CosuDfgESNgxKZDXGALwVKbf4VOKBGArYmpRHIey89zN3w2qc8/gnBayXMDFlWjxM337bLc1iD6
+	VgPaYuTyQZiDc6+wgdsoOYT9xxdL6DJI/YFN2cxMxslj4NreKNUBL97DImixbNQ8hNinjTYI0TS
+	IjmfKx1tiRDqiYiKy5phImMil9ipvnK3dsZwUNy9M3ieAg0zVNvkhxlxRimsQE3zmX+xgM62L7s
+	NMXO6Q1mcSMzfVVV3oO0fqXXt/S9rhd/UHVhu5lnoSVl0VfmeB+HbnoYaBm3Zn8tdj6OT3YCJXJ
+	Ol0cHtCPGMqa8/Js9VqTwxuMEpJ6xix2vcTzsDutr6mW0AWfFZ+FT+i4R4grGbPRX8xr9MldRFy
+	+DvY74ep9GEbvmqST+DrbGDpTHlSyboKY7gFZjQCLSWiqYChifxviJQvtZ8WHhWoCiFBmkorwgd
+	qxPiJmeyda5hB05I7shpnZMGQ9aI5DYw5pafbB4U3Eg=
+X-Received: by 2002:a05:701b:4213:10b0:185:6c8c:d860 with SMTP id a92af1059eb24-1b5568aac8emr34877200c88.5.1796116001570;
+        Tue, 01 Dec 2026 01:06:41 -0800 (PST)
+Received: from 10-86-27-207.ban-spse ([165.204.217.251])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm81253704c88.15.2026.12.01.01.06.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:06:41 -0800 (PST)
+From: Gokul K <gokul02k@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	kvm@vger.kernel.org
+Cc: Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Gonda <pgonda@google.com>,
+	Jing Zhang <jingzhangos@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] KVM: selftests: Fix three leaked resources
+Date: Tue,  1 Dec 2026 14:36:29 +0530
+Message-ID: <20261201090632.2482795-1-gokul02k@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,72 +101,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Arnd Bergmann <arnd@arndb.de>
+Three resource leaks found while auditing the selftests, all on paths
+that run normally rather than on error paths.
 
-I observed clang-21 create a specialized version of seq_buf_terminate()
-that hardcodes the 'bootup_event_seq' argument since all callers pass
-the same one. Since seq_buf_terminate is not marked __init, it does
-not get inlined into the caller if that is __init, but the __initdata
-argument does get referenced from the specialized version, causing a
-section mismatch warning:
+Patches 1 and 2 are both /dev/sev descriptors. The first is the one that
+matters: every SEV VM opens /dev/sev into vm->arch.sev_fd and nothing
+ever closes it, because x86 never provided a kvm_arch_vm_release(). arm64 is the only architecture
+that overrides that hook today. The second is sev_init2_tests.c opening
+the device once per KVM_SEV_INIT2 ioctl and keeping none of them.
 
-WARNING: modpost: vmlinux: section mismatch in reference: __seq_buf_terminate+0x13 (section: .text) -> bootup_event_seq (section: .init.data)
-WARNING: modpost: vmlinux: section mismatch in reference: seq_buf_terminate+0xda (section: .text) -> bootup_event_seq (section: .init.data)
-ERROR: modpost: Section mismatches detected.
-Set CONFIG_SECTION_MISMATCH_WARN_ONLY=y to allow them.
+Patch 3 is unrelated to SEV: kvm_binary_stats_test.c loses the id string
+when the kernel reports no stats descriptors.
 
-I'm unsure whether this should be considered a bug in clang or the
-kernel, or what the best workaround is. The two options I considered
-are:
+Compile-tested and run on an AMD host without SEV, so patches 1 and 2
+are compile-tested only - the paths they touch need an SEV-capable
+machine. kvm_binary_stats_test passes 4/4 before and after patch 3. Nine
+x86 selftests were run with and without patch 1, which touches the
+library every x86 test links, and gave identical results:
+set_memory_region_test and x86/state_test fail both ways, as this host's
+kernel is older than the tree, and x86/kvm_clock_test skips.
 
- - mark bootup_event_seq as non-__initdata to avoid this one instance,
-   slightly pessimizing this the runtime memory usage and possibly having
-   the same situation elsewhere
+Gokul K (3):
+  KVM: selftests: Close /dev/sev when an SEV VM is released
+  KVM: selftests: Close the SEV fd opened for each KVM_SEV_INIT2 ioctl
+  KVM: selftests: Free the stats id string when no stats are defined
 
- - mark all three functions in the call chain as __always_inline, forcing
-   an inlining decision that the compiler would perhaps not make, but
-   preventing other instances of this issue as well.
+ tools/testing/selftests/kvm/kvm_binary_stats_test.c | 1 +
+ tools/testing/selftests/kvm/lib/x86/processor.c     | 6 ++++++
+ tools/testing/selftests/kvm/x86/sev_init2_tests.c   | 5 ++++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-This is the second option.
-
-Fixes: 7b8cd26b6aab ("seq_buf: Mark a seq_buf overflowed when terminating it loses a byte")
-Link: https://lore.kernel.org/all/20261118171346.FH6VoALE-lkp@intel.com/
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
----
- include/linux/seq_buf.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/seq_buf.h b/include/linux/seq_buf.h
-index 6b915c67d235..43bc067c82cf 100644
---- a/include/linux/seq_buf.h
-+++ b/include/linux/seq_buf.h
-@@ -74,7 +74,7 @@ seq_buf_has_overflowed(struct seq_buf *s)
-  * seq_buf_str() terminates it, so clear whatever was not written: a writer
-  * sets len to how much it filled, and anything past that was never adopted.
-  */
--static inline void
-+static __always_inline void
- seq_buf_set_overflow(struct seq_buf *s)
- {
- 	if (s->len < s->size)
-@@ -134,7 +134,7 @@ static inline unsigned int seq_buf_used(struct seq_buf *s)
-  *
-  * Returns: the offset of the NUL.
-  */
--static inline size_t __seq_buf_terminate(struct seq_buf *s)
-+static __always_inline size_t __seq_buf_terminate(struct seq_buf *s)
- {
- 	size_t end;
- 
-@@ -240,7 +240,7 @@ static inline size_t seq_buf_strlen(struct seq_buf *s)
-  * After this function is called, s->buffer is safe to use
-  * in string operations.
-  */
--static inline void seq_buf_terminate(struct seq_buf *s)
-+static __always_inline void seq_buf_terminate(struct seq_buf *s)
- {
- 	if (s->size == 0)
- 		return;
 -- 
-2.53.0
+2.51.0
+
 
