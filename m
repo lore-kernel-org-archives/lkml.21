@@ -1,63 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129153;
-	b=UDXh0LqQ2A5W0OGp2zKy0kKcm3kFkZ4xV+IPWlCt9RRc6N1k48eC8u+UhLNaz6xvGvRc
-	 x6cQd5ivcaUttLnoqgQ71zjy7IrXNgbKEEgMDtWtlasTldWrbHkhi5lYHUDcVJ/cIcHLY
-	 R5tV54kbZXaBF4Tx3vSd9eiqxNs1/ymG+if3BOnezEFoLCFIez6TYkhX5OixGJ/24BI6A
-	 CI863dAIoNwMFPeaDHLO8+qjs+WFGBBzF9A0SBzZg9JIP20Pn13PiR4yd7PlP2qKiTeLE
-	 1RtoU2Vwx4nlVQNhtocAgFhhybvComU977TF1yVIuzTvAX1zjhvJxSLa11MUyuYvjsw==
+	t=1796129206;
+	b=zr74i4uTQsBpA/eFykkseNnZP5N+akSld238u5+lOoZCG2v9s+Er/SaGcAoXr4vCer04
+	 Cb10gIIPX2nnr54v8F6Sttji8G5vsWA7sxCKesvRvEJhRAXis8SohpkPjYQSIw/TW2Quy
+	 Ht8lBuObQXkw87neOZOczCKsmYdmO/OD1JaGYIVQ1oMHDCuaKVIfZ5bumo/fw/sUSJzN1
+	 CH88xw+TT7vEzVWMpbxErLb1BB6N0MK6dffdocoTv+tZQG1mZMpaGbtWnbtd+Q8vtfl6J
+	 np/ji0xRJoR6WzFakH/ETo/i9weUePYzRWAQKILPZsBcx8VEAf/OLP/dY9bRudmNhrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129153;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=rkiBvn9ypFuUFKOQgASU9ci+tR4BzyTLSRunUmn9Fwk=;
-	b=YpmjYeNCYPZJ8/h4tasaUixofz74/Bsd81D2DDKVUG7A9yBf61jnK84VN+PmWgzvqJ0X
-	 vsBk7khnBy+v1pcroSbxvshRjvDy7lwTtB0F6qsWSkag12R6zTxjG5DKlNpKRZa09JieP
-	 0iNEBv/WE+ttNz0sSEi5MELvHfv8cV9B6N+JhmR+rtd1ABDCF/JU5nfGnCDRCm9lg5Bod
-	 +JpnT7OkwhLWRwZhQi1d24v43IPVws/UGaZIP0JDD5JUBIbNOAW1RQyYM/HqrkK9jIvVt
-	 TaxLwaNEHQrQproD0GXj1ccGjPB3dZFZqbaRUW8zgC5o52sYrvtowTmry+RCJ49ZYkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129206;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+	b=Q7HLhVsE+iz3jqP9awXZB9CoRdwi5JBgKYx9sHCG89xJHoHbRUsAGV+xJp6hd6mr/y0T
+	 9rfLJ4S4rEzOR4gXd1SkUCWHTYwSbQamyP/0vWNig65Xw8ivsOhxopqb7M78tgBbD+mS4
+	 7d9ECC7fAH6pq59MC2hjTw7oeSeOJQ4qpODH7S85DdDKWY+OeBAdH7XqsdwC9s1AqRPAq
+	 a8ID2MaXpormgXScfD5wpVTso9j8VWtFS6gdgYS175BJLaPKLfO20k7BEF+P3oonkNVbU
+	 Y3/PwZ4R/u9Z5YM9bkN7MK/Sswi808f1vTuZwMeDPy72DCWLOJKHFRpCt64h8BaHooA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjxwwBLY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFcpSWKo;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F306606A69C;
-	Tue,  1 Dec 2026 12:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D5A606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D5A606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjxwwBLY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C311F00931;
-	Tue,  1 Dec 2026 12:45:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129152;
-	bh=rkiBvn9ypFuUFKOQgASU9ci+tR4BzyTLSRunUmn9Fwk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OjxwwBLY6ot2oKEOR9VH8DaUN+pCzj/0ykPRQUD5cr7c36m9mLjWLi9pfhdhMbv9S
-	 DYGag0Ic8hvQ6LdpHiJdVqnesmJX2bPTXdZHQsz6vrySC48ACumnRE/N2tqa30O9wk
-	 u+/w++QIKqdV0dj+KEQd2cCuhFTQiwpl9vhI/PjArcsCNfXn0D2nEkfj4AmBYB6PU0
-	 dg5YV0NjJJWRa32H6KT/Kbk5L1jFVuKU8euRRmspH9/ghPqahSA+7kU/RqBherW6cr
-	 TW+GeI0Cho+lyKWHOmOKdcaq1i0OipTPtOSEPfjYKSuI6xRRsthwgcFJVJwlX+CyiO
-	 uoRCN8NhwJGmA==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Daniel Jeong <gshark.jeong@gmail.com>, Daniel Thompson <danielt@kernel.org>, 
- David Heidelberg <david@ixit.cz>, dri-devel@lists.freedesktop.org, 
- Helge Deller <deller@gmx.de>, Jingoo Han <jingoohan1@gmail.com>, 
- Jin Park <jinyoungp@nvidia.com>, Kiran Gunda <quic_kgunda@quicinc.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- LDD MLP <ldd-mlp@list.ti.com>, linux-arm-msm@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, Samuel Ortiz <sameo@linux.intel.com>, 
- Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>
-In-Reply-To: <20261104183935.1214630-1-lee@kernel.org>
-References: <20261104183935.1214630-1-lee@kernel.org>
-Subject: Re: [PATCH 0/6] backlight: Fix Critical and High issues reported
- by Sashiko
-Message-Id: <179612914737.39566.10206665198013677362.b4-ty@b4>
-Date: Tue, 01 Dec 2026 12:45:47 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFcpSWKo
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso2408452c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796129191; x=1796733991; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+        b=gFcpSWKowiG4dlbm/VCx9xEqGam6j6I5LEHdLwSQgZsj4JfNeZEw+bQ8kUgBBSnl+x
+         3nwjJbeN5dVR035OQhCtb32g1b17+OZg6+Z1CTWcQ/6qX+H9nStZVOJwcv3ytsfVGx5D
+         A+i9ewVKUsFDB3dqRQ2ip+uaAwm9RR0z3j0lK9pAVvwcmhUnNG0oskxRiZIx/PCJuRW/
+         JiCj55/94fQTW3nE4rtPyKVmFDC9cyDnRJ8kYgMUFgNJoJMbWfDPWZ0N+rLPAD56SFX2
+         mviZVyMpIPnHDjZi35c+m9He1csh7GDPKZVmHp/zRX3ah6fBXFytiMBQ9wUV/BVjGTSI
+         4scA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796129191; x=1796733991;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
+        b=Msr8iJEfsavPJtCWmhH1qP6aBYXJB0C+nrnl9A1sCqSOUmYT+TxWymqG+h/3WYFZRd
+         z6jaYfrvk+racJbXv/mv7Yt527ILF12cDO8LR8EnNNVlysTJX5iJe6KbIE2m/pfp1EBh
+         EbB8x4K7lJh2MRKXADtaBSnQ/0cDY7aZzIuVzfay266bK3OJR15Gctr0LnLtW+vXX0e+
+         rKmabAqZpP2ItyQAwLVcbWnWt5rUrMnVgkNAIixnwW+KlmM/5fI0RfdyjSordPnc0fNr
+         i3Rk4pHtF5/iG7x8hkcq++Oonen8x7cGStOi0oyMLCo/NRRlK5h5dChknm9+lgKdIfbo
+         GMdw==
+X-Forwarded-Encrypted: i=1; AL+hErGlSWFLQePubztxDITwPZuCCMgQuqfDD2Z7ZuXJG7t13HCfugXYnE15xNevEBkM+7AFLFCkJEkL7J9mqvM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CqQZX/XQvhYgixKndmjVewczXVrf28LgN7Xrs6XyO++cd2pFp
+	jpn+50vPOjbXBM7vBkytOnBubsIMTvwOORgTgroGRhHdK896dbAZcG73
+X-Gm-Gg: AZFdTZekSDJOJqLAtyl0s8ONxrUVMgFuSqaCbpXGBlbRLEkXOTmlUyrPgDsvm+Vm7LJ
+	Gyp4r0BCh+1paH8iLZI/SxwuiDBLi4SfnEVpf2tg9Ol2QZZFyyikcI2U/7mXLcsFjLU/7+ds5RH
+	emsBXXNPHrSNb/Ly7VBYQVoPoUj+As7mqO5Jr3Zj7OwrMC6Iew+YBuRZpcenCHgSP1OmPLY2elQ
+	M4gne8wedAoc0+RErgyeCiHImFMhqnA5CmG1l3W+UKjf3pvcLZW4iQrhgbSBQoxi91/kxUiBMsz
+	Ok/kX7vXINnkx9Ffcl9HIDN8QDmBAhDtbIfQxAhFHDz1K5MF/0hBfb2XGLbdym1ZN63KRYdD14q
+	UwVfESCgiYE1d3IOt1J40X9BY8liC6F4YzoSfG4qXFMPts39vBlAL0d19SdYZjT7UJBRd24JFLi
+	FZPMvjziGSA0uSOXp4JmGYp9SeXvsrCANS2BdfAseIydvBm7lUCceFi48s0xUBlRp8RyAtYm2P8
+	7zVjbFt3TaquegAymgGYdIXjv01Lc91TrU9zD2PPtwpNGch1ljjzrAOdGTo4VA/BybM126bkM0u
+	Tu4MFPMDdU3+CJDGxsephsTivA2rErJRau2wOVMoSSqeXHY/RgpVnw==
+X-Received: by 2002:a05:7022:282:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b5bcb72228mr1913590c88.16.1796129190644;
+        Tue, 01 Dec 2026 04:46:30 -0800 (PST)
+Received: from localhost.localdomain ([103.177.252.234])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm84282918c88.1.2026.12.01.04.46.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:46:30 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: tiwai@suse.de
+Cc: johannes@sipsolutions.net,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	perex@perex.cz,
+	sreekuttan2156239@gmail.com
+Subject: Re: [PATCH] ALSA: aoa: Return ENODEV when no sound card is available
+Date: Tue,  1 Dec 2026 12:45:59 +0000
+Message-ID: <20261201124559.2996-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <87h5gx1lyz.wl-tiwai@suse.de>
+References: <87h5gx1lyz.wl-tiwai@suse.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,55 +101,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
 
-On Wed, 04 Nov 2026 18:39:01 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series resolves the open Critical and High severity bug reports
-> identified by the Sashiko AI analysis tool (https://sashiko.dev) across
-> the Backlight subsystem:
-> 
->   1. lm3630a_bl: Prevent a NULL pointer dereference in lm3630a_pwm_ctrl()
->      when PWM mode is enabled by requesting the PWM device before
->      registering the backlight device.
->   2. aat2870_bl: Prevent a NULL pointer dereference on platform_get_drvdata()
->      during devm_backlight_device_register() by populating driver data and
->      scaling the initial brightness beforehand.
->   3. qcom-wled: Cancel wled->ovp_work on probe failure via
->      devm_delayed_work_autocancel() so a scheduled OVP work item cannot
->      fire after devm_kzalloc() frees struct wled.
->   4. qcom-wled: Manage wled->lock via devm_mutex_init() and remove
->      wled_remove() so devres unwinds the backlight device, threaded IRQs,
->      delayed work, and mutex in strict reverse registration order without
->      calling disable_irq() on unconfigured negative or zero IRQ numbers.
->   5. qcom-wled: Guard against calling a NULL
->      wled->wled_auto_detection_required() callback on WLED3 hardware when
->      an OVP fault interrupt fires.
->   6. qcom-wled: Avoid an AB-BA deadlock between wled->lock and the
->      threaded OVP IRQ handler by using disable_irq_nosync() in
->      wled_module_enable() and verifying under wled->lock that the module
->      remains enabled before running wled_auto_string_detection().
-> 
-> [...]
+Hi,
 
-Applied, thanks!
+Thanks for applying the patch!
 
-[1/6] backlight: lm3630a: Request PWM device before registering backlight
-      https://git.kernel.org/lee/backlight/c/f31b0837556b
-[2/6] backlight: aat2870: Initialise driver data before registering backlight
-      https://git.kernel.org/lee/backlight/c/92253b8e7ef7
-[3/6] backlight: qcom-wled: Cancel delayed work on probe failure
-      https://git.kernel.org/lee/backlight/c/a8a270c1d0a9
-[4/6] backlight: qcom-wled: Manage teardown via devres and remove wled_remove()
-      https://git.kernel.org/lee/backlight/c/61452c274da0
-[5/6] backlight: qcom-wled: Check for auto-detection callback in wled_ovp_irq_handler()
-      https://git.kernel.org/lee/backlight/c/d59e610662b0
-[6/6] backlight: qcom-wled: Avoid AB-BA deadlock in wled_module_enable()
-      https://git.kernel.org/lee/backlight/c/01d9ef166490
-
---
-Lee Jones [李琼斯]
-
+Best regards,
+Sreeraj
