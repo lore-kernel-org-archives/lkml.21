@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167679;
-	b=n4M6hIvdo3/1TbY24yO/WhKbaMTXN4WY+CcUqv8A7ReTo6DJwads1XOnuUmew7lIjY9j
-	 I3x5yl0rAlUxgFkIT4LkiM4w4HSqibHSuTyNhe/xncA/hUQYG7srx0cu2F88bUPBilcnJ
-	 VeJbrHmXRamznRm4AGXvhgfBOgcGEccaG09LyhCHdqiUmTbBQxiA6m0eDS6ZtcFdm6jUh
-	 ixYNtCW9VHaTPCsXJCAQXuMp/nmJwXYlgw8qLnHUPH0YTSMXpBiyckHeNutrRE9wukVp8
-	 lIxeGsACPO+QyjhnfgbflN5tZLm+AD7scB29jOoZojkmZMV91nZqlJ9tdPLJCBeh49w==
+	t=1796167680;
+	b=BitPDDOWJIxRvrWNh9fIE2DDthGS2vidlabsnOq05y2xb96H0JcvfKr9Y7AazND/fwUh
+	 6biSDAD2QL4P8/5LgOlIZ8jjImejli9OqBN7YYFNrz2GQdjSDnpTIhsQqDMqvRBmxGJ47
+	 3P2TENyjnSq13DoPCLUcP0Ew+4JRQp/LXtPh2yyRxU4XC0KAqk89Uozna+2NqFNknqhUz
+	 DG0Ulq0so5AWejDB2+a+gx4Irln8QVePwYuOCPeuQ94eT6QeVR/mN9n2YvZGJzWkaLFSn
+	 8a5poSLAZh2G306iOPq/3PIu5efwJIony2lrdfEWzN5lbvX9GR+mBHwBOQDyaqxBf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PhgW5o2IAKRrHtJPfmktr03bCv+vV3fushMOgOaDfKM=;
-	b=Oi0zspWLmaoBXbBN16yl+Q+xUot5L9UX75QFgOBWDjWn1LnbqWs12DQGFhYWVucz++TK
-	 FowMtzKywUTOSETAY2U3Ro2r1Yl8Wv9uffd1PfqskqEibXYQnfihSwdVc++UF76CabwE3
-	 +ECKNQ9NK2yTyILBWUdvJo30R0HZUG+t0+Svkg1BCgJWdVy3n8vETSXQqkbN5Ku0u2dEa
-	 JU+y68d3iQCzEGoMPx5Uyt8rSwuJFHKlGzmTIdOeMULO7YQ2qHrIe1EtywS/sPEqQ+JaE
-	 dMqsC3ZBR9CQRplusWexwKCwIRfiJHCDdPOei4hQ9CkR0Fa+eFINexMCW1rWrU/MFmA==
+	bh=/nh3lvZqJlwb7ivaTUOFErsB7ThH004/nYus52lOCQ4=;
+	b=LMV/zkr/VYK9+c2plWeSHGCvSkpe8zA8QwG/qh6PBFUQwgPDIklYe/cH7rguL9U/802W
+	 NaZ8wElLAhrcCkoVPCFr9goSG55Bi15poTlu7zuloY5RV8H9uSc79TMg7F32n0Ykli0/2
+	 DAN2yjnfv8SOYBYBInT2uzSmomxrmZMlOX+t2VEm1MeDhyp6Wb0JicBhzGsJTK1izUo7k
+	 ye3WWTIJui931K+nIhtPxjBJsMPxpedGpiQ2jTsyw0I3dtZJ+lNwmdQHvLM274ak45cAr
+	 Lj4VMvI7NwmNDt7BAEuJ7AfkScbqIJKDwhn/Hw7+SifD2rSjsziLdhylMmqgnbkjPYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt817MUB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsMhNzKH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDF2606A6A2
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE0C606A684
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:28:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt817MUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949121F00897;
-	Tue,  1 Dec 2026 23:27:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsMhNzKH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A2A1F0092C;
+	Tue,  1 Dec 2026 23:27:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167678;
-	bh=PhgW5o2IAKRrHtJPfmktr03bCv+vV3fushMOgOaDfKM=;
+	s=k20260515; t=1796167680;
+	bh=/nh3lvZqJlwb7ivaTUOFErsB7ThH004/nYus52lOCQ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nt817MUBod1poVkmfH/GuCf5WudRCvTcIcc2Rv05bgg3zyHTtgJlSTdRy0AQwHxOs
-	 4mfMg/gm8D4WPkbn5lphQmLuOJK/GlQcnY7LESacvdkQalXl3eu5uZEnoSZ9a1GP/q
-	 87MlNLdkcy/sCxrp9Y4/HaUQ6Z74As44qA8ft6ySrWVmSpOA6E3hNSHckAreaMOr9Q
-	 YzbjMVc3Y1cQ/9bSQXuMIEcOfUJEX7Exb5mPL56wWIzFplj+w1JwO0i3LFoJrzPAdW
-	 X3zfKz7R486+IohKqUjBZvnohQhein7Fn7C0zCopRJoG5J4x/rjsok9TuZWw+KJevj
-	 l1BAboVQ4foOw==
+	b=AsMhNzKHsCNE+8nAOz2pQA3cmoVJR9/8TMBdFP6zwKj7Kk3ZfUhduc0P1NFb4stgH
+	 0215WKhpo1zGkiJYhbmmEcId8O33+eJu/72tJBnAhv1g1ltbtmWW+pyfSHPIolI75R
+	 zAGRdCgBE8Df8mS2+iyecr0SET3GlnOBuF3TnSQP+zvTScHOnLXWVoksSbHViGc4yV
+	 9RepI4d2U2o2T1ncedB0cYxJwYo0W+BOzPUhFTtaqcS8VoBB7CtCQdjOpZLQ5ZBk3P
+	 jUQSrZwSpEd6UBbxhdrTbtR6KB1s3YPO2u+ZsOlly3a0IwZmpDnNYjPpPz2gc42IiC
+	 UoIOlG7obNDPQ==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	Thomas Bourgoin <thomas.bourgoin@foss.st.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 5/8] dt-bindings: nvmem: st,stm32-romem: align patternProperties regex on nvmem-deprecated-cells.yaml
-Date: Tue,  1 Dec 2026 23:27:33 +0000
-Message-ID: <20261201232736.537847-6-srini@kernel.org>
+Subject: [PATCH 6/8] nvmem: don't use devres in subsystem code
+Date: Tue,  1 Dec 2026 23:27:34 +0000
+Message-ID: <20261201232736.537847-7-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201232736.537847-1-srini@kernel.org>
 References: <20261201232736.537847-1-srini@kernel.org>
@@ -63,41 +61,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-The patternProperties key only matched node names of the form
-"name@address" ("^.*@[0-9a-f]+$"). It did not match nodes using the
-extra unit-address index used to disambiguate cells sharing the same
-reg, e.g. "trim-rd-cc1@1e8,4", causing dtbs_check failures such as:
+Using device-managed APIs at sub-system level can cause issues due to
+lack of a strict API contract, especially when relying on managed
+resources being freed on device release. Devres should only be used in
+drivers, ideally only when it's bound to a driver.
 
-efuse@44000000 (st,stm32mp25-bsec): Unevaluated properties are not
-allowed ('trim-rd-cc1@1e8,4', ...)
+In nvmem, the release of the memory allocated for sysfs attributes,
+happens when the last reference to nvmem->dev is dropped, not in
+nvmem_unregister(). This means that consumer holding references to nvmem
+devices keep the memory around after sysfs files are gone which happens
+in device_del().
 
-Align the regex with the one used in nvmem-deprecated-cells.yaml
-("@[0-9a-f]+(,[0-7])?$") so both patternProperties definitions apply
-to the same set of node names.
+The rest of nvmem/core.c manages resources explicitly, while using
+devres in sysfs registration hides the details of what goes on and is
+inconsistent.
 
-Signed-off-by: Thomas Bourgoin <thomas.bourgoin@foss.st.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Switch to non-managed interfaces exclusively in nvmem core.
+
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
 ---
- Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvmem/core.c      | 60 ++++++++++++++++++++++++++++-----------
+ drivers/nvmem/internals.h |  6 ++++
+ 2 files changed, 50 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml b/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-index ab4cdc4e3614..a9988b1d63f5 100644
---- a/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-+++ b/Documentation/devicetree/bindings/nvmem/st,stm32-romem.yaml
-@@ -31,7 +31,7 @@ properties:
-     maxItems: 1
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index d976c0d6603b..afe9d3d66914 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -478,12 +478,7 @@ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
  
- patternProperties:
--  "@[0-9a-f]+$":
-+  "@[0-9a-f]+(,[0-7])?$":
-     type: object
-     $ref: layouts/fixed-cell.yaml
-     unevaluatedProperties: false
+ static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
+ {
+-	struct attribute_group group = {
+-		.name	= "cells",
+-	};
+ 	struct nvmem_cell_entry *entry;
+-	const struct bin_attribute **pattrs;
+-	struct bin_attribute *attrs;
+ 	unsigned int ncells = 0, i = 0;
+ 	int ret;
+ 
+@@ -494,43 +489,72 @@ static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
+ 
+ 	/* Allocate an array of attributes with a sentinel */
+ 	ncells = list_count_nodes(&nvmem->cells);
+-	pattrs = devm_kzalloc_objs(&nvmem->dev, *pattrs, ncells + 1);
++
++	const struct bin_attribute **pattrs __free(kfree) = kzalloc_objs(*pattrs, ncells + 1);
+ 	if (!pattrs)
+ 		return -ENOMEM;
+ 
+-	attrs = devm_kzalloc_objs(&nvmem->dev, struct bin_attribute, ncells);
++	struct bin_attribute *attrs __free(kfree) = kzalloc_objs(*attrs, ncells);
+ 	if (!attrs)
+ 		return -ENOMEM;
+ 
+ 	/* Initialize each attribute to take the name and size of the cell */
+ 	list_for_each_entry(entry, &nvmem->cells, node) {
+ 		sysfs_bin_attr_init(&attrs[i]);
+-		attrs[i].attr.name = devm_kasprintf(&nvmem->dev, GFP_KERNEL,
+-						    "%s@%x,%x", entry->name,
+-						    entry->offset,
+-						    entry->bit_offset);
++		attrs[i].attr.name = kasprintf(GFP_KERNEL, "%s@%x,%x", entry->name,
++					       entry->offset, entry->bit_offset);
++		if (!attrs[i].attr.name) {
++			list_for_each_entry_continue_reverse(entry, &nvmem->cells, node)
++				kfree(attrs[--i].attr.name);
++			return -ENOMEM;
++		}
++
+ 		attrs[i].attr.mode = 0444 & nvmem_bin_attr_get_umode(nvmem);
+ 		attrs[i].size = entry->bytes;
+ 		attrs[i].read = &nvmem_cell_attr_read;
+ 		attrs[i].private = entry;
+-		if (!attrs[i].attr.name)
+-			return -ENOMEM;
+ 
+ 		pattrs[i] = &attrs[i];
+ 		i++;
+ 	}
+ 
+-	group.bin_attrs = pattrs;
++	memset(&nvmem->sysfs_group, 0, sizeof(nvmem->sysfs_group));
++	nvmem->sysfs_group.name = "cells";
++	nvmem->sysfs_group.bin_attrs = pattrs;
+ 
+-	ret = device_add_group(&nvmem->dev, &group);
+-	if (ret)
++	ret = device_add_group(&nvmem->dev, &nvmem->sysfs_group);
++	if (ret) {
++		i = 0;
++		list_for_each_entry(entry, &nvmem->cells, node)
++			kfree(attrs[i++].attr.name);
+ 		return ret;
++	}
+ 
+ 	nvmem->sysfs_cells_populated = true;
++	nvmem->sysfs_attrs = no_free_ptr(attrs);
++	nvmem->sysfs_pattrs = no_free_ptr(pattrs);
+ 
+ 	return ret;
+ }
+ 
++static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
++{
++	int i;
++
++	if (!nvmem->sysfs_cells_populated)
++		return;
++
++	device_remove_group(&nvmem->dev, &nvmem->sysfs_group);
++
++	for (i = 0; nvmem->sysfs_pattrs[i]; i++)
++		kfree(nvmem->sysfs_pattrs[i]->attr.name);
++
++	kfree(nvmem->sysfs_attrs);
++	kfree(nvmem->sysfs_pattrs);
++
++	nvmem->sysfs_cells_populated = false;
++}
++
+ #else /* CONFIG_NVMEM_SYSFS */
+ 
+ static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
+@@ -541,6 +565,9 @@ static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
+ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
+ {
+ }
++static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
++{
++}
+ 
+ #endif /* CONFIG_NVMEM_SYSFS */
+ 
+@@ -1085,6 +1112,7 @@ void nvmem_unregister(struct nvmem_device *nvmem)
+ 
+ 	nvmem_sysfs_remove_compat(nvmem);
+ 	nvmem_destroy_layout(nvmem);
++	nvmem_sysfs_remove_cells(nvmem);
+ 	kfree(ops);
+ 
+ 	device_unregister(&nvmem->dev);
+diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
+index bc7a99f5aefb..b461ec6a0e86 100644
+--- a/drivers/nvmem/internals.h
++++ b/drivers/nvmem/internals.h
+@@ -7,6 +7,7 @@
+ #include <linux/nvmem-consumer.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/srcu.h>
++#include <linux/sysfs.h>
+ 
+ /* Hold pointers to callbacks owned by the nvmem provider module. */
+ struct nvmem_operations {
+@@ -37,7 +38,12 @@ struct nvmem_device {
+ 	struct nvmem_layout	*layout;
+ 	struct nvmem_operations __rcu *ops;
+ 	void *priv;
++#if IS_ENABLED(CONFIG_NVMEM_SYSFS)
+ 	bool			sysfs_cells_populated;
++	struct attribute_group	sysfs_group;
++	struct bin_attribute	*sysfs_attrs;
++	const struct bin_attribute **sysfs_pattrs;
++#endif /* CONFIG_NVMEM_SYSFS */
+ };
+ 
+ int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np);
 -- 
 2.53.0
 
