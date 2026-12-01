@@ -1,117 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089980;
-	b=R4kW72xXgL8LfrccAIMyONDUzTWYmNjJTUkIa8ulOq3C3IA1fgIKirE22mYXfxcT7iLy
-	 hpvb+ysTt5w/qwJMU3W93bcI/SmaLf2OhcAkcsPNJvcqi+v6y+8jEWzz+y0fn1klGgFmZ
-	 2lnNUpBX6By6A4hjnbta+CtB0qQ47hZljXEJuwGUlRGaR41n1Qu79q+cETJj0J2pgo4bq
-	 q4daZBhTnYlERqceRcy9Gs3M34ta1u6DZw2oR7J6IwxtvkaW6z0puOaD3sdthayl6VPu2
-	 txwIv8aa3vUHK7/ZWNwYTw3KDjRc/HluNnQjPM4YGLiraZKiHWOOkZJ/xHtHG7okySw==
+	t=1796089987;
+	b=dhwCfY3DgFtkTa3h0bw0j7Dc9umK3zMtpJhEnccOgaBbK6KYJl5y45bmGzn3Dq6pC1NC
+	 bmZNsY/LDv4YmLjHGLqMsXaQPSzsCgIuFucTdXt/4FJ12gujMLnEFxsCPKsbEYgAIjgEw
+	 PjjLqmRpl0omw3xMGujlzh876xKaXpKOXaTSHs+gUwhO4RhOeCV83Uz7kx1NpWyjJ5WUo
+	 kNMqUIoBc2chcNh1VJEArMIVdLZ07N+PedjA1/kuQNs4ukUJbHbegH8IcA5H754k1Jqcv
+	 fj3DgygqZW4JlysbKqg7SUZkp25x6OsOxp8cal/DpKFxnCT39yzLnRiH8ky8FC5ZEgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UOk8WqKw3dNzDIhyg79OJ5O9B11pdpwZkNvz2sz4XAI=;
-	b=SMpnIIU4azcYnlmws428ztXHkH4QhapXvc/z3YWDviDeoAoRD0PZByZVzosyKOZfO5x1
-	 NuXX13y0jhQhCI6bW6Bk/54jq029suBygS79gqpu0Mq0fGFXEsWhS7szdLabzNbkXU850
-	 QTZ/ICveGRk/wLyTKuJDgYaUWF8Xoiq79rBdebLo9SeuPdc+XSkP5hweVjIz2wwZgHli7
-	 rocwxM6/+99v+iCDdCVs9UmYmb4ubeVBV3yfy1QZhx/LpFUOmaWQgw+vAH/IxDOpH2g1C
-	 8SOLGosUoGNElbRGaedxEOuPYP+5t9ubY+8A9EsDwZSxwS6RN9eq6RYzvMc8QwyyKEQ==
+	bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
+	b=2Kiqbt6x0jn3IiC8bkITfOr4TFWt4ZXPuaycQt37gkDor41s0d8nrckzpcEu70DEsfQB
+	 iJMz35iGzYvn1Hb+Ui8x0MUhCwXGygxSdZwADtzYYN/Yh4RqF0y1FU8fLVikOw4KnVnXu
+	 QGS6uHiSqbrPazOK2TUw/J8h+SfV4RRZKzNvreUOP8AVHJCZSD6zZBmxU1TbXlAo41+s4
+	 6zjiapgencAkHppOfxUDXo4Dw/1GSoK7pyKxBywcPctbOFmahlRO2azFhZ7kX/gLvxk1a
+	 9/pAL2eGr0z2vS/+/sKH3eBT0SEk/u4GNaYruh56KIm1IkQKTbOq++pMOXusRp/NUfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fb+1e2OW;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdkMYV5m;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA34B606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:52:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA34B606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E03B606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E03B606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fb+1e2OW
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb61185057so70918735e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:52:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DdkMYV5m
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso7097777f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:53:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796089978; x=1796694778; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796089985; x=1796694785; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UOk8WqKw3dNzDIhyg79OJ5O9B11pdpwZkNvz2sz4XAI=;
-        b=fb+1e2OWUDaxROIZtD1RY8U9L+D1GnK+yA68RYcpo/loXwoD5FnX+rTacJZ8qe+Zxb
-         MyN7W7XRPqSph69gdzznEdjS3waBwlqxFnZcX0WRg3ThyZ/lSqzD96XGxMC+xhkUeoK2
-         zRKXNe3jl9AqDZjU9F4pKPRv0w1dzzuceLWK9Rg9IYk4z0R7IqXswRXCTEDvuG1fjZyv
-         16HWIL61KmvmmkVGinhu7spxdhwkG4grFC2XGHGnonNAGPfsDSOEp9KS9iKg6cGhMJ16
-         f8oV8215YEGCMJq++xqvQrdxwxpZlMkWS6joYU3iVYCCGCIq8u7l+7aKjPrRt4CVBqUs
-         BC6w==
+        bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
+        b=DdkMYV5m40UJozcN0aM40Qrujc+YUAH4IOmPmQ9uQl3WdhWcFXIYfC4xIHvRGN5rA3
+         3vVlhzD7OrrnorjQ2h54iQYPRFa3oYd29jUwGWblsPfnSN2KWnsp1LfEXAERYP3GOLH8
+         qdcqUCK5KceK4xBSbnhbCabl81euN5VStR4IUXaHQdBjdGssizYtH8yaO4V/2Q2MBp58
+         nyPjrXYKz9RKiPvJGbrMT9oZC1PV4D/o5gkxvSWj3x+5ab8syDvZ7HN4BCz5PNQrYVvn
+         TfssdFDzVv+xLGCKnuoIOF1u3pDCqRnSLwB9+Ms1lriFq8wfqc4Bi0MW+0tVh8fSXVO+
+         yDyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796089978; x=1796694778;
+        d=1e100.net; s=20260707; t=1796089985; x=1796694785;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UOk8WqKw3dNzDIhyg79OJ5O9B11pdpwZkNvz2sz4XAI=;
-        b=Hju879mne0PBj7SmFqPN8sG+h1YTFevGGfkEiiEq4vnlcrMXTIYOYhupAoD1G+sGUJ
-         o9g6bta4eq2o2e/TGuCppdlOv+ok+GlpSo6SBdA56+WR5P7vc7HxQEMt2b+LgEIgfYHb
-         dNyjWgntL9q/IYX+QZAhCuUJD871M7QQ47V8hrMd3elFUPhtz2CSI8/ZLN2B8rKLMuAZ
-         86gX1oEIReS5vK5sc8HBqlzBre6dZJIm4+dANYCwJR2RM9Ei2Gxes69CtxFPwk4BTtJv
-         tSNKSq4Y5koQyK7jmIa1rc5H3r+v9h/Wo1SyCJoV13Fiv9E3C3Ada5ReLk5u24tmGEH1
-         blXg==
-X-Forwarded-Encrypted: i=1; AL+hErGtfR1CG7iWhnl+Z/03Tviv1mLK1AQh8rDPpES4NBT5ULAOHGwFa5QHmS0wkktmN9xNy5Sk0kNF3lriNbE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91nurbr/s2S17M5C553/oPJtBswX9g+hA4Z3zrqLxCnYS/aC3h
-	tF8RnmSJkU9HFmLwI/Wqe+8c+3SZpNwcdaS0tNMlO4xx3+0jj1X/DUH3
-X-Gm-Gg: AZFdTZcrf3AX7uYIJTufFhCqBgSrvMN/NoDDRenwmqkktEqHXvMhOSWHWShfM5nE4qb
-	N/QP5fEVyIPquGboPj4n0e23VtXEujzb5nFvdDZWncf4GOpB9sgtf4lU3wSYDoEXVkjx5Kt8YBs
-	Yxl7FvAJC/Q2n8U1ZKzOYeMwRce0SJLkMHD86+lqHjuDERhEw9z7pbquofuHeTSHhvdszaoiFj5
-	Mohme/CQPol9T8XgohJ2JJb4jQbHXuTUc1010a6vvS0FHa0Ik19qQcyONXK449nEF1Zgxk2FVgh
-	6IvupLwzdIaUlHhO02Z9dDKjtieVX90frVSA9qccu65+nmbjbTlcXmoQh0CGKgp4qbRTc23dumn
-	/TEGBpZUcbP1YGa+++2rMQrkO07N0AQRbzfrAnkgeIqQCPwWWcDR3VXx95GZ4A8ajKtBO2U8znX
-	TT+dvu1EfhN8T+kRiLwzS5e8sonm4GwmQ8N/mHHR6AYJCdVLxWgBC+xRfUV5t1grCIb/FGu+RQs
-	kVN+AqsZRfyI80Hj6VXgXZEuGbtsBw+4RIZt/W0k0XsR0cv2sxYduY5ozNB5XY2nx5Em2WfB2Dg
-	u3kuC5R9l384qR56xXtqgIu9W+W2i0Wo0iRLlw==
-X-Received: by 2002:a05:600c:8210:b0:4bb:6a2d:b438 with SMTP id 5b1f17b1804b1-4bb88786c81mr697835255e9.0.1796089977931;
-        Mon, 30 Nov 2026 17:52:57 -0800 (PST)
+        bh=9vI8ls9jrvEFnixI6xW6OZY7nDIy3o2C/43v7WOmz38=;
+        b=q4R/rkJaeV3RqXO+a4J7c0x1BdYC7UbGMeYKFSUU/J8S1CXk3UOeRvFe3hAakMrKUj
+         9VP0Tt0S9PWhSSCegLymZGnvxe7iPGZSgkc8OfI1ooTyItdz8PhA9vWZD5Skax3McIbY
+         5HkudSxQxq+RgoLmVqjKxEJxZLB/MeP8WBWhDbibzudprQFRUKaOlkJtNlVIZyBMXjm7
+         63BGkzrTtIfBecVZ0FQUrDq+U+1ynjrCEdEaRZc3uSZ4I/Bfj1UIIPtEtQITkGmixOcr
+         jlyDqh5eJX4akXHG/DpUOCHv/pb9agX+KXrSOL00WvNoRoK0snZW7DDRD/46ldJWak4M
+         dFDg==
+X-Forwarded-Encrypted: i=1; AL+hErHkGgy7/yV9/rNdN8OzngEr35gydxKfDaiiXRGJNGenm/APKqEq1rNbiEE6JcK22q7M3uFAGhF0BGX0xX8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OTg0cXIRSSXS5jRAOQ71CME9UIBXefXQsmbR/Dt+9LTNduySd
+	j637yOBkybZlnVG23GNLO0QHewL1ZmNFTeo9BghQS30joJpq3CyVPh5i
+X-Gm-Gg: AZFdTZdy1FXqb/hHoND6g2/d9DvOm1l1WWh6C2tYgKurGLMC3CKLzoHGB/wXrkC4dIF
+	rrP2su0CTMLU4mdXT6Kdv+S3T50KDjcDy84zVlGQgXht+IkiTIGUd1vwG13L6kkrTBOTYg20PHs
+	SVyr1FMMuzrpR0OgJWZO+UroMhFYO6sg6ifKqrtO4M8fAwJYKAjCjOLjjhN9OqjltNoA8BlTROQ
+	jqSSYTSo9H/uVy/eZ87JA9CUsfQOMRelEsJLAiUWJg3Yf59sLZeoyrAot+2aKh7+d9fIFlB+hh4
+	wU67AV9C0qDDNmG+rCIPxWPLjtHHeW9ZYVNApqzl7Wnq7l9Hazx/mOnFvPDTI7yM7hfwHM4Uq5O
+	6eUrSuMFJWqu0csXW4a2KLJ2LXgmog4NJ37ocxHSFoptpFSR9Qh0f0AFkwCCohGH5UMz9s5GFw0
+	C00jCPe2CulF3y6f5T1eNC3+L6qxXeVFhLwqxy0lq4g3js1QiMcyzTnGWqfFSDFk/qU5rSmePVl
+	dAbF5eeHSfwH/7WBJxVb0vjYBz1clv0OBcTlyXIVf64H+VrqAdY4gOmUy82jJjATdSJ4kHBze6t
+	30wLYDslPt5YUcgDGzx1EMGvV1hVTx/z+TKFHw==
+X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr663445765e9.27.1796089984732;
+        Mon, 30 Nov 2026 17:53:04 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:52:57 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:04 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Ingo Molnar <mingo@redhat.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Kees Cook <kees@kernel.org>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Alexander Potapenko <glider@google.com>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	kasan-dev@googlegroups.com
-Subject: [RFC PATCH v2 07/43] fork: Permit boot-time THREAD_SIZE determination
-Date: Tue,  1 Dec 2026 01:51:39 +0000
-Message-ID: <20261201015240.1017259-8-ericcurtin17@gmail.com>
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 11/43] perf/core: Handle a boot-time PAGE_SIZE in format attrs and mlock
+Date: Tue,  1 Dec 2026 01:51:43 +0000
+Message-ID: <20261201015240.1017259-12-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -128,222 +112,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-THREAD_SIZE is the size of a kernel thread stack. It has been a
-compile-time constant, but with vmap stacks it must be a multiple of
-PAGE_SIZE, so with boot-time page size selection it can no longer be
-fixed at build time.
+With boot-time page size selection PAGE_SIZE is not a compile-time
+constant.
 
-Defining THREAD_SIZE for the largest supported page size would waste
-memory with smaller pages. For example, arm64 needs 16K stacks, but 64K
-pages with a vmap stack require 64K; paying that with 4K or 16K pages
-would waste 48K per kernel thread.
+In the PMU_FORMAT_ATTR() show function, compare sizeof(_format) against
+PAGE_SIZE_MIN in BUILD_BUG_ON(). The format string does not depend on
+the page size, so checking it fits the smallest page is sufficient.
 
-So allow THREAD_SIZE to be a runtime value. Add THREAD_SIZE_MAX and
-THREAD_ALIGN_MAX, defaulting to THREAD_SIZE and
-max(THREAD_ALIGN, THREAD_SIZE_MAX), and use THREAD_SIZE_MAX to size
-init_stack, thread_union and the init stack in the linker script.
+Define sysctl_perf_event_mlock, whose default is derived from PAGE_SIZE,
+with DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR() so that it is initialised at
+boot for boot-time page size builds.
 
-In fork.c, replace the compile-time split between the page allocator
-and the kmem_cache based stack allocator with run-time checks of
-THREAD_SIZE >= PAGE_SIZE, and make thread_stack_cache_init() return
-early when stacks are page based. The weak stub in init/main.c is now
-conditional on CONFIG_VMAP_STACK. KASAN's init_task_stack_addr() uses
-THREAD_SIZE rather than sizeof() of the stack array.
-
-No functional change when THREAD_SIZE is a compile-time constant.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Acked-by: Vlastimil Babka <vbabka@suse.cz>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 13e7b56091910f3533cee539b7c1ef857f61fe4d)
+(cherry picked from commit 6e83c7d00396aa8d86ae2a50b6f7ce156c01d7cc)
 ---
- include/asm-generic/vmlinux.lds.h |  6 +++-
- include/linux/sched.h             |  4 +--
- include/linux/thread_info.h       | 10 +++++-
- init/main.c                       |  2 +-
- kernel/fork.c                     | 53 ++++++++++---------------------
- mm/kasan/report.c                 |  3 +-
- 6 files changed, 35 insertions(+), 43 deletions(-)
+ include/linux/perf_event.h | 2 +-
+ kernel/events/core.c       | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
-index 2a86599cb620..4df6c8fd38cb 100644
---- a/include/asm-generic/vmlinux.lds.h
-+++ b/include/asm-generic/vmlinux.lds.h
-@@ -56,6 +56,10 @@
- #define LOAD_OFFSET 0
- #endif
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index b52348eca6ef..e09498c9379e 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -2098,7 +2098,7 @@ _name##_show(struct device *dev,					\
+ 			       struct device_attribute *attr,		\
+ 			       char *page)				\
+ {									\
+-	BUILD_BUG_ON(sizeof(_format) >= PAGE_SIZE);			\
++	BUILD_BUG_ON(sizeof(_format) >= PAGE_SIZE_MIN);			\
+ 	return sprintf(page, _format "\n");				\
+ }									\
  
-+#ifndef THREAD_SIZE_MAX
-+#define THREAD_SIZE_MAX		THREAD_SIZE
-+#endif
-+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac78e..41c372980e0c 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -496,7 +496,8 @@ static __always_inline bool is_guest_mediated_pmu_loaded(void)
+ int sysctl_perf_event_paranoid __read_mostly = 2;
+ 
+ /* Minimum for 512 kiB + 1 user control page. 'free' kiB per user. */
+-static int sysctl_perf_event_mlock __read_mostly = 512 + (PAGE_SIZE / 1024);
++static DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR(int, sysctl_perf_event_mlock, __read_mostly,
++					512 + (PAGE_SIZE / 1024));
+ 
  /*
-  * Only some architectures want to have the .notes segment visible in
-  * a separate PT_NOTE ELF Program Header. When this happens, it needs
-@@ -428,7 +432,7 @@
- 	init_thread_union = .;						\
- 	init_stack = .;							\
- 	KEEP(*(.data..init_thread_info))				\
--	. = __start_init_stack + THREAD_SIZE;				\
-+	. = __start_init_stack + THREAD_SIZE_MAX;			\
- 	__end_init_stack = .;
- 
- #define JUMP_TABLE_DATA							\
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index e4f6323d7855..2b649bbd668a 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1998,14 +1998,14 @@ union thread_union {
- #ifndef CONFIG_THREAD_INFO_IN_TASK
- 	struct thread_info thread_info;
- #endif
--	unsigned long stack[THREAD_SIZE/sizeof(long)];
-+	unsigned long stack[THREAD_SIZE_MAX/sizeof(long)];
- };
- 
- #ifndef CONFIG_THREAD_INFO_IN_TASK
- extern struct thread_info init_thread_info;
- #endif
- 
--extern unsigned long init_stack[THREAD_SIZE / sizeof(unsigned long)];
-+extern unsigned long init_stack[THREAD_SIZE_MAX / sizeof(unsigned long)];
- 
- #ifdef CONFIG_THREAD_INFO_IN_TASK
- # define task_thread_info(task)	(&(task)->thread_info)
-diff --git a/include/linux/thread_info.h b/include/linux/thread_info.h
-index 307b8390fc67..73d0a77a3c2c 100644
---- a/include/linux/thread_info.h
-+++ b/include/linux/thread_info.h
-@@ -89,7 +89,15 @@ static inline long set_restart_fn(struct restart_block *restart,
- }
- 
- #ifndef THREAD_ALIGN
--#define THREAD_ALIGN	THREAD_SIZE
-+#define THREAD_ALIGN		THREAD_SIZE
-+#endif
-+
-+#ifndef THREAD_SIZE_MAX
-+#define THREAD_SIZE_MAX		THREAD_SIZE
-+#endif
-+
-+#ifndef THREAD_ALIGN_MAX
-+#define THREAD_ALIGN_MAX	max(THREAD_ALIGN, THREAD_SIZE_MAX)
- #endif
- 
- #define THREADINFO_GFP		(GFP_KERNEL_ACCOUNT | __GFP_ZERO | __GFP_SKIP_KASAN)
-diff --git a/init/main.c b/init/main.c
-index 3d619be281aa..2a44990521eb 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -849,7 +849,7 @@ void __init __weak smp_prepare_boot_cpu(void)
- {
- }
- 
--# if THREAD_SIZE >= PAGE_SIZE
-+#ifdef CONFIG_VMAP_STACK
- void __init __weak thread_stack_cache_init(void)
- {
- }
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 5a0db5a89615..87c102ea8d62 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -393,45 +393,15 @@ static void free_thread_stack(struct task_struct *tsk)
-  * Allocate pages if THREAD_SIZE is >= PAGE_SIZE, otherwise use a
-  * kmemcache based allocator.
-  */
--#if THREAD_SIZE >= PAGE_SIZE
--
--static void thread_stack_free_rcu(struct rcu_head *rh)
--{
--	__free_pages(virt_to_page(rh), THREAD_SIZE_ORDER);
--}
--
--static void thread_stack_delayed_free(struct task_struct *tsk)
--{
--	struct rcu_head *rh = tsk->stack;
--
--	call_rcu(rh, thread_stack_free_rcu);
--}
--
--static int alloc_thread_stack_node(struct task_struct *tsk, int node)
--{
--	struct page *page = alloc_pages_node(node, THREADINFO_GFP,
--					     THREAD_SIZE_ORDER);
--
--	if (likely(page)) {
--		tsk->stack = kasan_reset_tag(page_address(page));
--		return 0;
--	}
--	return -ENOMEM;
--}
--
--static void free_thread_stack(struct task_struct *tsk)
--{
--	thread_stack_delayed_free(tsk);
--	tsk->stack = NULL;
--}
--
--#else /* !(THREAD_SIZE >= PAGE_SIZE) */
- 
- static struct kmem_cache *thread_stack_cache;
- 
- static void thread_stack_free_rcu(struct rcu_head *rh)
- {
--	kmem_cache_free(thread_stack_cache, rh);
-+	if (THREAD_SIZE >= PAGE_SIZE)
-+		__free_pages(virt_to_page(rh), THREAD_SIZE_ORDER);
-+	else
-+		kmem_cache_free(thread_stack_cache, rh);
- }
- 
- static void thread_stack_delayed_free(struct task_struct *tsk)
-@@ -444,7 +414,16 @@ static void thread_stack_delayed_free(struct task_struct *tsk)
- static int alloc_thread_stack_node(struct task_struct *tsk, int node)
- {
- 	unsigned long *stack;
--	stack = kmem_cache_alloc_node(thread_stack_cache, THREADINFO_GFP, node);
-+	struct page *page;
-+
-+	if (THREAD_SIZE >= PAGE_SIZE) {
-+		page = alloc_pages_node(node, THREADINFO_GFP, THREAD_SIZE_ORDER);
-+		stack = likely(page) ? page_address(page) : NULL;
-+	} else {
-+		stack = kmem_cache_alloc_node(thread_stack_cache,
-+					      THREADINFO_GFP, node);
-+	}
-+
- 	stack = kasan_reset_tag(stack);
- 	tsk->stack = stack;
- 	return stack ? 0 : -ENOMEM;
-@@ -458,13 +437,15 @@ static void free_thread_stack(struct task_struct *tsk)
- 
- void thread_stack_cache_init(void)
- {
-+	if (THREAD_SIZE >= PAGE_SIZE)
-+		return;
-+
- 	thread_stack_cache = kmem_cache_create_usercopy("thread_stack",
- 					THREAD_SIZE, THREAD_SIZE, 0, 0,
- 					THREAD_SIZE, NULL);
- 	BUG_ON(thread_stack_cache == NULL);
- }
- 
--#endif /* THREAD_SIZE >= PAGE_SIZE */
- #endif /* CONFIG_VMAP_STACK */
- 
- /* SLAB cache for signal_struct structures (tsk->signal) */
-diff --git a/mm/kasan/report.c b/mm/kasan/report.c
-index e804b1e1f886..7b170efd224b 100644
---- a/mm/kasan/report.c
-+++ b/mm/kasan/report.c
-@@ -366,8 +366,7 @@ static inline bool kernel_or_module_addr(const void *addr)
- static inline bool init_task_stack_addr(const void *addr)
- {
- 	return addr >= (void *)&init_thread_union.stack &&
--		(addr <= (void *)&init_thread_union.stack +
--			sizeof(init_thread_union.stack));
-+		(addr <= (void *)&init_thread_union.stack + THREAD_SIZE);
- }
- 
- static void print_address_description(void *addr, u8 tag,
+  * max perf event sample rate
