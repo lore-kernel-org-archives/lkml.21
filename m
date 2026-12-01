@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126521;
-	b=iqH0g0y0uH4PspsTX69TgDi3FDARZSNam5qnI5E/JpjvX33KZO+ieVIedUFU/m4xp9yZ
-	 dXfid/RNxXWslWk/8jmChZv14/jfUhSy0TL5/fKDrTXbbfzbg/ULVPGE4tET3ZentppsV
-	 aO9lMCMkyytVcluJXKuQUBbGCIFp1NmyICdTJerMLIaBJHK2jefCp+l2CZhA9Zy0TgEeq
-	 KxcUH4Bad3/T08qHXxovRVDA4FhNz66K9rD4kl+kKpmf4YKij6H34Njfy8Dt5nLHxxVi7
-	 mWS2Yb9BufXvdraHVw2hEVQ3BoHcE7mXmaUr6UIyi/vm24owm0R3LYiutBvwYlFWN6g==
+	t=1796126522;
+	b=AAspcfB8rc+RmxlNSMxuv6j8l4+50Y5ZJXwR7MwJW/JMD7/tJEk8zXZFl0qu4X2JQn/9
+	 ZXmsru9gVqfeJrzw9bcw2ozfESDuDMArn516cel+DfrcYSMiJg9nB283sstHYi6kozHlJ
+	 KoYD2f/ho/z3SbiCC4vJwjHIDieXpZDX5cMCKJfgUKqG9N6IVCvvXB1Ep0whVKLyjdOK1
+	 ZufpPLxaTn2qrgNKiivaXxAR68VwcZu5HBIo3W79IrE13SgmDzhgRS82+LkMnZf2vjbw4
+	 d8V3/OCIyQdc6ftTLq9naANbMMRejjTVmI00ZFYXV+aNg7x4PxmKfbq8gKjh2n0Ta6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126521;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate:X-purgate-type:X-purgate-ID;
-	bh=V+6qK7Adl+7IFD24OGOYjD9iMw6vWoUxxf+SbigfbYs=;
-	b=cpB0xu9nX5Bl0tCQ1eJacWwE/9R0X5pa9N5EW/TqTWncwr/7pVVfMAptDhb94j5BxYSN
-	 5IwaYgTie5+EwuLNC6q3gazhTHgxgPF5t6bjdy5VaCyuGu927L8HtUoy25bsEgwgY1/Gu
-	 X62qqfpxIeaxljgBMfzNrn6A/AiExT+kaVFV9HAbxyy2LY+J5TzrUw4uUwLwE9Z0iSXCc
-	 hh7LSAgYlzCfEo4YWXxorliceMT9IFBJf3p71nZ3fdDdxPKZq9nQzxFaiLyz2lu8YaMLt
-	 WhSv9WwABKxwLHsU6QdYnpRYkoiYhlhdT9Y7vG+aDz2i6Aos7JVGYtYyiNg1E+qPoXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126522;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=rVmBBnY8fOZZV1m7VC5Mm1bEdJNp/39BxEAywYOz9/U=;
+	b=ItsLSZTiKUnnvgHr2NFACl02KaJCDCTQB31w8V3MxkPAlHWLb3p7J4MnF6kqgoNa1x5X
+	 /2Cos6iqVarHixnxCHWC1ObRO8HF2bs7NyeGD50f6uExWVSL3qGIPH37GkRJwDCRPZHLO
+	 94oJqMY1fU/AbUBD7PTe+n+RuoxI3n1We4Y2kEDuoQvXYdACP5DIx4SVC96D49EqwMBDD
+	 LTrqWG+Ubs197XhmbbUrjROct0L8aJOx8mVYukZIe2wF4tKQ8ClBTOjlmP8VEVL/Znff+
+	 W8LYXzzj8K1cHfm/ytVXd6N0jppjYrgYIx5cSxRsEL09H+96TqzxttxnH7YWO97f3yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rfBhv+Rk;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E506606A327;
-	Tue,  1 Dec 2026 12:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E506606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rfBhv+Rk
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYMYC-009MbB-L4; Tue, 01 Dec 2026 13:01:36 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYMYA-00ENCl-UQ; Tue, 01 Dec 2026 13:01:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796126494;
-	bh=V+6qK7Adl+7IFD24OGOYjD9iMw6vWoUxxf+SbigfbYs=;
-	h=From:Subject:Date:To:Cc:From;
-	b=rfBhv+RkpIP+O3DtlcjTnwcEKVh02a9EYWBbhkzNQj5KcoDFUo0dFWwHnDXKFDsXm
-	 c2kM9uq2KWbj60sI/Jqyc9nFSOMP/7/qR2swz6PjVfE1S6LDVS3Cst2T5ZmIkh62XX
-	 PIX6ThnaWTxh7Jt7xrDLn4NCEBS9AIWvXXUeS/UV9el1gADvCm19BmYFMPNkVoqNfI
-	 XNtS+rywMj8mh8a5NS11NJoI5Ie+wQMxAScCF11nokwpH5OiFwXFPrHdDyWSxLPc7d
-	 RRUDfMercMpHpVAuL++78tE6fOe9UbHUlrt/4pl1Zqb8GOxJPkwrJxF25i3cOGE49H
-	 ljvq44vzGTLrg==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 370B1240041;
-	Tue,  1 Dec 2026 13:01:34 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 1C541240036;
-	Tue,  1 Dec 2026 13:01:34 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id AA46F2B315;
-	Tue,  1 Dec 2026 13:01:33 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Subject: [PATCH net v3 0/2] net/x25: don't call lock_sock() from softirq in
- x25_kill_by_neigh()
-Date: Tue, 1 Dec 2026 13:01:22 +0100 (CET)
-Message-ID: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 957FA606A339;
+	Tue,  1 Dec 2026 12:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957FA606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
+ (Coremail) ; Tue, 1 Dec 2026 20:01:57 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 20:01:57 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: ALSA: control: find_id()/find_numid() kerneldoc claims they
+ take  controls_rwlock internally; the FAST_LOOKUP implementation is a
+ lockless,  unreferenced xa_load and several in-tree callers use it unlocked
+ (UAF)
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <3f8860d4.44a6.1a22fe6f690.Coremail.xuhx@hust.edu.cn>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+ <3f8860d4.44a6.1a22fe6f690.Coremail.xuhx@hust.edu.cn>
+X-CM-CTRLMSGS: =?B?pcX0sziH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,145 +59,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIABK3DmsC/22NwQqDMBBEf0X23JVkbRV76n8UDzVZdanEkoSgi
- P/eID32+GaYNzsE9sIB7sUOnpMEWVyG6lKAmV5uZBSbGUhRrTVdcaUbvmWesd/QsYwTUt+ooba
- 6bWsNeffxPMh6Op/gOEKXw0lCXPx2/iQ6q5+y+aNMhApNY6wx7aArUg/LqYw2lpahO47jC8Wjl
- 6y4AAAA
-X-Change-ID: 20261124-x25-kill-by-neigh-2b70f6d19961
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
-	Duoming Zhou <duoming@zju.edu.cn>,
-	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796126493; l=5204;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=t0ZC4/wnXaTKyKmJOLDjj+/f9jB26w1bKs/PYuHpVzY=;
- b=6TCU4HhHp9BQOpm7tbAR3iwISpfKYWerAWhzz9iPopGEhd7oTURzsXhl8wzTrvkdzkEbl8O5Y
- AqRq34xX4pRCQDRg+ZqbBt1xepvB9KVCFHRssJ8gGDzQfpsTCiR+yyy
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate: clean
-X-purgate-type: clean
-X-purgate-ID: 151534::1796126495-CF680872-E975476E/0/0
+Message-ID: <6e07612d.4b32.1a2317ba8cc.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IAEQrMCGzs81tw5rNNo0AA--.13083W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAgIIB2sOUCoq8QALsA
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-x25_kill_by_neigh() takes lock_sock() on all sockets of a neighbour,
-but it also runs in softirq context when the link layer reports a
-disconnect or the peer restarts the link. syzbot hits this on mainline,
-net, net-next and the LTS trees. A plain "ip link set lapb0 down" with a
-connected peer is enough: LAPB sends a DISC, and the peer clears its
-calls from softirq.
-
-Patch 1 is based on Nguyen Ngoc Thang's fix [1]. Sockets that are not
-owned are cleared right away under the socket spinlock, owned sockets
-are flagged and cleared from a new release_cb, and NETDEV_DOWN still
-waits for owners. A flagged socket no longer matches incoming frames and
-no longer transmits, so a new call on its LCI after a restart reaches
-the listener, and child sockets do not inherit the flag. v3 addresses
-the AI review of v2 [6]: the flag is only cleared once the socket's LCI
-has been reset, and transmissions in process context and the backlog
-processing take the socket spinlock, so that an owner cannot send
-frames of the old call after the restart has been confirmed.
-
-Patch 2 fixes a pre-existing NULL pointer dereference in x25_sendmsg(),
-x25_output() and x25_recvmsg() after they retake the socket lock. The
-AI review of v1 [2] pointed out the first two, Krystian Kaniewski found
-the x25_recvmsg() case and reproduced all three at runtime [7]. It does
-not depend on patch 1. The AI review of v2 also notes [8] that a
-reconnect on the same socket while x25_output() waits would pass the
-new check; that is a separate, pre-existing issue that this series does
-not address.
-
-Deferring the whole cleanup to a workqueue [3][4] also avoids the
-splat, but the restart is then confirmed while the old calls are still
-bound to their LCIs. [5] had the same design as v1. Both have been
-withdrawn in favour of this series.
-
-Tested in QEMU (single CPU) with lockdep and DEBUG_ATOMIC_SLEEP, using
-two lapbether devices on a veth pair. A sender stalled in x25_sendmsg()
-via userfaultfd keeps the calling socket owned during the link event:
-
-                                       unpatched  v1    v3    wq [4]
-  1  link loss, calls idle             splat      ok    ok    ok
-  2  link loss, caller owned           -          FAIL  ok    FAIL
-  3  restart, caller owned, then a
-     CALL REQUEST on the caller's LCI  -          FAIL  ok    FAIL
-  4  ip link set lapb0 down            splat      ok    ok    ok
-
-In test 2, the old call brings the link back up (SABM) before it is
-cleared. In test 3, the new call does not reach the listener, and the
-old call sends a DATA packet on the reused LCI.
-
-Tests 2 and 3 were not run unpatched, as that kernel would sleep in
-softirq. With v3, lockdep reports nothing in these tests, including the
-new uses of the socket spinlock. Krystian tested v2 with the syzbot
-reproducers of both reports, also with the PREEMPT_RT config of the
-second one [7], and Shuai Liu tested and reviewed v2; their tags are
-kept for patch 2 only, as patch 1 changed. The two races fixed in v3
-are not covered by a test.
-
-Changes in v3:
-- clear X25_KILL_FLAG only after x25_disconnect() has reset the LCI
-- take the socket spinlock around transmissions in process context and
-  around the backlog processing
-- update the comments of __x25_find_socket() and x25_new_lci()
-- patch 2: describe the runtime reproduction, add Tested-by and
-  Reviewed-by
-- Link to v2: https://lore.kernel.org/all/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320@dev.tdt.de/
-
-Changes in v2:
-- skip flagged sockets in __x25_find_socket()
-- no transmission from flagged sockets in x25_kick() and
-  x25_write_internal()
-- clear the flag in x25_make_new()
-- add the current syzbot report
-- new patch 2
-
-The changes on top of v1, patch 2 and the tests were prepared with the
-help of an AI assistant (Claude, Anthropic).
-
-[1] https://lore.kernel.org/all/20261001150118.128470-1-ngocthang2710.1999@gmail.com/
-[2] https://lore.kernel.org/all/179121364205.434549.10310203820251738113@kernel.org/
-[3] https://lore.kernel.org/all/tencent_F7C2DC0FA42B5866E5C39A9E70D3C52C2609@qq.com/
-[4] https://lore.kernel.org/all/tencent_8BA4FF587EE5579AB67149C5062618DC7109@qq.com/
-[5] https://lore.kernel.org/all/00f667e3-a158-4fb5-84a3-9ecda4718ce8@mail.kernel.org/
-[6] https://lore.kernel.org/all/179585053119.3135.1065383095936227619@kernel.org/
-[7] https://lore.kernel.org/all/5ad2c46b-4ed9-4689-950f-93753fa1586e@gmail.com/
-[8] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-x25-kill-by-neigh-v2-0-c7cdcc9f1320%40dev.tdt.de
-
----
-Martin Schiller (1):
-      net/x25: re-check x25->neighbour after re-acquiring the socket lock
-
-Nguyen Ngoc Thang (1):
-      net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
-
- include/net/x25.h  |   1 +
- net/x25/af_x25.c   | 123 +++++++++++++++++++++++++++++++++++++++++++++++------
- net/x25/x25_in.c   |   7 ++-
- net/x25/x25_out.c  |   9 +++-
- net/x25/x25_subr.c |   4 ++
- 5 files changed, 129 insertions(+), 15 deletions(-)
----
-base-commit: d73525e6950b982fb67c74a1a64163529305a003
-change-id: 20261124-x25-kill-by-neigh-2b70f6d19961
-
-Best regards,
--- 
-Martin Schiller <ms@dev.tdt.de>
-
+VXBkYXRlOiBwYXJ0aWFsbHkgZml4ZWQgaW4gNy40LXJjNSAtLSBnZXRfYXZhaWxhYmxlX2luZGV4
+KCkgYW5kCnNuZF9jdGxfYWRkX2ZvbGxvd2VycygpIG5vdyBob2xkIGNvbnRyb2xzX3J3c2VtLCBi
+dXQgdGhlIHR3bwprZXJuZWxkb2MgYmxvY2tzIHN0aWxsIGNsYWltIHRoZSBmdW5jdGlvbnMgdGFr
+ZSB0aGUgbG9jayBpbnRlcm5hbGx5CmFuZCBzbmRfdXNiX21peGVyX2FkZF9saXN0KCkncyBkZWR1
+cCBsb29wIGlzIHN0aWxsIHVubG9ja2VkLCBzbyB0aGUKc3RhbGUtZG9jdW1lbnRhdGlvbiBhbmQg
+cmVtYWluaW5nLWNhbGxlciBwYXJ0IG9mIHRoZSByZXBvcnQgc3RpbGwKc3RhbmRzLgoKVGhhbmtz
+LgoKCj4gLS0tLS3ljp/lp4vpgq7ku7YtLS0tLQo+IOWPkeS7tuS6ujog5b6Q5pmX57+UIDx4dWh4
+QGh1c3QuZWR1LmNuPgo+IOWPkemAgeaXtumXtDoyMDI2LTEyLTAxIDEyOjM5OjU1ICjmmJ/mnJ/k
+uowpCj4g5pS25Lu25Lq6OiBwZXJleEBwZXJleC5jeiwgdGl3YWlAc3VzZS5jb20KPiDmioTpgIE6
+IGxpbnV4LXNvdW5kQHZnZXIua2VybmVsLm9yZywgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9y
+Zwo+IOS4u+mimDogQUxTQTogY29udHJvbDogZmluZF9pZCgpL2ZpbmRfbnVtaWQoKSBrZXJuZWxk
+b2MgY2xhaW1zIHRoZXkgdGFrZSAgY29udHJvbHNfcndsb2NrIGludGVybmFsbHk7IHRoZSBGQVNU
+X0xPT0tVUCBpbXBsZW1lbnRhdGlvbiBpcyBhIGxvY2tsZXNzLCAgdW5yZWZlcmVuY2VkIHhhX2xv
+YWQgYW5kIHNldmVyYWwgaW4tdHJlZSBjYWxsZXJzIHVzZSBpdCB1bmxvY2tlZCAoVUFGKQo+IAo+
+IFdpdGggQ09ORklHX1NORF9DVExfRkFTVF9MT09LVVAsIHNuZF9jdGxfZmluZF9udW1pZCgpIGFu
+ZAo+IHNuZF9jdGxfZmluZF9pZCgpIGFyZSwgb24gdGhlaXIgZmFzdCBwYXRocywgcGxhaW4geGFf
+bG9hZCgpIGNhbGxzIG9uCj4gY2FyZC0+Y3RsX251bWlkcyAvIGNhcmQtPmN0bF9oYXNoIHRoYXQg
+cmV0dXJuIGFuIHVucmVmZXJlbmNlZAo+IHN0cnVjdCBzbmRfa2NvbnRyb2wgcG9pbnRlciB3aGlj
+aCB0aGUgY2FsbGVycyBpbW1lZGlhdGVseSBkZXJlZmVyZW5jZQo+IChlbGVtX2lkX21hdGNoZXMo
+KSwgY29udHJvbC5jOjg1NSkuICBCb3RoIGtlcm5lbGRvYyBibG9ja3Mgc3RpbGwgc3RhdGUKPiAi
+Tm90ZSB0aGF0IHRoaXMgZnVuY3Rpb24gdGFrZXMgY2FyZC0+Y29udHJvbHNfcndsb2NrIGxvY2sg
+aW50ZXJuYWxseSIKPiAoY29udHJvbC5jOjgxNiBhbmQgODQxKSAtLSB0aGF0IGlzIHN0YWxlIGFu
+ZCBmYWN0dWFsbHkgd3JvbmcgZm9yIHRoZQo+IEZBU1RfTE9PS1VQIGltcGxlbWVudGF0aW9uLCB3
+aGljaCBvbmx5IHRha2VzIGNvbnRyb2xzX3J3bG9jayBpbiBpdHMKPiBmYWxsYmFjayBicmFuY2gu
+ICBUaGUgcmVtb3ZhbCBwYXRoIGZyZWVzIHRoZSBvYmplY3Qgd2l0aG91dCBhbnkgZ3JhY2UKPiBw
+ZXJpb2QgKF9fc25kX2N0bF9yZW1vdmUoKSAtPiByZW1vdmVfaGFzaF9lbnRyaWVzKCkgLT4ga2Zy
+ZWUoKSwKPiBjb250cm9sLmM6NTg4LzU5OC8zMzEpLCBzbyBhbiB4YV9sb2FkIHRoYXQgcmFjZWQg
+YSBjb25jdXJyZW50Cj4geGFfZXJhc2UoKSBkZXJlZmVyZW5jZXMgZnJlZWQgbWVtb3J5LiAgVGhl
+IGNvcmUgaW9jdGwgcGF0aHMgaG9sZAo+IGNhcmQtPmNvbnRyb2xzX3J3c2VtIChyZWFkKSBhcm91
+bmQgdGhlaXIgbG9va3VwcyBhbmQgYXJlIHNhZmUsIGJ1dAo+IHNldmVyYWwgaW4tdHJlZSBjYWxs
+ZXJzIHVzZSB0aGUgdHdvIGZ1bmN0aW9ucyB3aXRoIG5vIGxvY2sgYXQgYWxsOgo+IGdldF9hdmFp
+bGFibGVfaW5kZXgoKSBpbiBzb3VuZC9jb3JlL2N0bGphY2suYyAodGhlIGRlZHVwIGxvb3AgdXNl
+ZCBieQo+IGV2ZXJ5IGphY2sta2NvbnRyb2wgY3JlYXRpb24sIHJ1biBmcm9tIGRyaXZlciBwcm9i
+ZSBvbiBhbiBhbHJlYWR5Cj4gcmVnaXN0ZXJlZCBjYXJkKSwgc25kX2N0bF9hZGRfZm9sbG93ZXJz
+KCkgaW4gc291bmQvY29yZS92bWFzdGVyLmMsCj4gZmluZF9taXhlcl9jdGwoKSBpbiBzb3VuZC9o
+ZGEvY29tbW9uL2NvZGVjLmMsIGFuZCB0aGUgZGVkdXAgbG9vcCBvZgo+IHNuZF91c2JfbWl4ZXJf
+YWRkX2xpc3QoKSBpbiBzb3VuZC91c2IvbWl4ZXIuYy4KPiAKPiBXZSB3YW50IHRvIGJlIGV4cGxp
+Y2l0IGFib3V0IHdoYXQgd2UgY291bGQgYW5kIGNvdWxkIG5vdCBkZW1vbnN0cmF0ZS4KPiBUaGUg
+cmVhZGVyIHdpbmRvdyB3ZSBwcm9iZWQgLS0gZ2V0X2F2YWlsYWJsZV9pbmRleCgpIGR1cmluZyBh
+biBIREEKPiByZWNvbmZpZyByZXByb2JlIC0tIHR1cm5zIG91dCB0byBiZSBtdXR1YWxseSBleGNs
+dXNpdmUgd2l0aCBhCj4gdXNlci1zcGFjZSBFTEVNX0FERC9FTEVNX1JFTU9WRSB3cml0ZXI6IHNu
+ZF9oZGFfbG9ja19kZXZpY2VzKCkKPiAoc291bmQvaGRhL2NvbW1vbi9jb2RlYy5jKSByZWZ1c2Vz
+IHRoZSByZWNvbmZpZyByZXNldCB3aGlsZSBhbnkKPiBjb250cm9sIGZpbGUgaXMgb3BlbiAoIlRo
+ZSBjb2RlYyBpcyBiZWluZyB1c2VkIiksIGFuZCBhbgo+IG9wZW4oIi9kZXYvc25kL2NvbnRyb2xD
+MCIpIGluc2lkZSB0aGUgcmVzZXQgd2luZG93IGZhaWxzIHdpdGggRU5PREVWLgo+IFdlIG1lYXN1
+cmVkIGJvdGggb24gNy4zIChuZWdhdGl2ZSBwbGFuIGF0dGFjaGVkKSwgc28gdGhlIHVzZXItc3Bh
+Y2UKPiB3cml0ZXIgcGFpcmluZyBpcyBzdHJ1Y3R1cmFsbHkgY2xvc2VkIGFuZCBubyBkeW5hbWlj
+IGhpdCB3YXMgcG9zc2libGUKPiB0aHJvdWdoIGl0LiAgVGhlIHJlbWFpbmluZyByZWFjaGFibGUg
+d3JpdGVyIHBhaXJzIGFyZSBkcml2ZXItc2lkZSAoYQo+IHNlY29uZCBjb2RlYyBvZiB0aGUgc2Ft
+ZSBjYXJkIGJlaW5nIHJlc2V0L3VuYm91bmQsIG9yIGNhcmQgdGVhcmRvd24pLAo+IHdoaWNoIGEg
+c2luZ2xlLWNvZGVjIFFFTVUgZ3Vlc3QgY2Fubm90IGJ1aWxkLiAgV2UgdGhlcmVmb3JlIHJlcG9y
+dAo+IHRoaXMgYXMgYSBsb2NraW5nLWNvbnRyYWN0IGRlZmVjdCAod3Jvbmcga2VybmVsZG9jLCBs
+YXRlbnQKPiB1c2UtYWZ0ZXItZnJlZSwgdW5yZWZlcmVuY2VkIHBvaW50ZXJzIGVzY2FwaW5nIGlu
+dG8gbG9uZ2VyLWxpdmVkCj4gc3RhdGUpIHJhdGhlciB0aGFuIGFzIGFuIGFjdGl2ZWx5IGV4cGxv
+aXRhYmxlIGJ1ZywgdG9nZXRoZXIgd2l0aCBhCj4gcGF0Y2ggdGhhdCByZXN0b3JlcyB0aGUgY29u
+dHJhY3QgYXQgdGhlIHVubG9ja2VkIGNhbGwgc2l0ZXMuCj4gCj4gVGhlIGRldGFpbGVkIGRlc2Ny
+aXB0aW9uOgo+IAo+ICogVGVzdCBlbnZpcm9ubWVudCAvIGFmZmVjdGVkIHZlcnNpb24KPiAKPiAg
+IExpbnV4IHZlcnNpb24gNy4zLjAgKGdjYyAxMy4zLjAsIEdOVSBsZCAyLjQyKSAjMyBTTVAgUFJF
+RU1QVF9EWU5BTUlDCj4gICAtLSB2YW5pbGxhIG1haW5saW5lIDcuMyByZWxlYXNlIHRhcmJhbGws
+IEtBU0FOICsgQ09ORklHX1NORF9DVExfRkFTVF9MT09LVVAKPiAgIGVuYWJsZWQsIFFFTVUvS1ZN
+IHg4Nl82NCBndWVzdCB3aXRoIGludGVsLWhkYSArIGhkYS1kdXBsZXgKPiAgIChDT05GSUdfU05E
+X0hEQV9SRUNPTkZJRyAvIFNORF9IREFfR0VORVJJQykuICBzb3VuZC9jb3JlL2NvbnRyb2wuYywK
+PiAgIHNvdW5kL2NvcmUvY3RsamFjay5jLCBzb3VuZC9jb3JlL3ZtYXN0ZXIuYywgc291bmQvdXNi
+L21peGVyLmMgYXJlCj4gICBieXRlLWlkZW50aWNhbCB0byBtYWlubGluZSA3LjM7IGxpbmUgbnVt
+YmVycyBiZWxvdyBhcmUgZnJvbSA3LjMuCj4gCj4gKiBNZWNoYW5pc20KPiAKPiAgIC0gRkFTVF9M
+T09LVVAgcmVhZCBwYXRoOiBzbmRfY3RsX2ZpbmRfbnVtaWQoKSBpcwo+ICAgICB4YV9sb2FkKCZj
+YXJkLT5jdGxfbnVtaWRzLCBudW1pZCkgKGNvbnRyb2wuYzo4MjUpOwo+ICAgICBzbmRfY3RsX2Zp
+bmRfaWQoKSBkb2VzIHhhX2xvYWQoJmNhcmQtPmN0bF9oYXNoLCBoYXNoKSBmb2xsb3dlZCBieQo+
+ICAgICBhbiBpbW1lZGlhdGUgZWxlbV9pZF9tYXRjaGVzKGtjdGwsIGlkKSBkZXJlZmVyZW5jZSBv
+Zgo+ICAgICBrY3RsLT5pZC57aWZhY2UsZGV2aWNlLHN1YmRldmljZSxuYW1lLGluZGV4LGNvdW50
+fSAoY29udHJvbC5jOjg1NCwKPiAgICAgMzcwLTM3OSkuICBjb250cm9sc19yd2xvY2sgaXMgb25s
+eSB0YWtlbiBpbiB0aGUgY29sbGlzaW9uL2ZhbGxiYWNrCj4gICAgIGJyYW5jaCAoY29udHJvbC5j
+Ojg2MSkuCj4gCj4gICAtIEZyZWUgcGF0aCBoYXMgbm8gZ3JhY2UgcGVyaW9kOiBfX3NuZF9jdGxf
+cmVtb3ZlKCkgZXJhc2VzIHRoZSBoYXNoCj4gICAgIGVudHJpZXMgKDU4OCkgYW5kIGtmcmVlKClz
+IHRoZSBrY29udHJvbCAoNTk4IC0+IDMzMSkgZGlyZWN0bHk7IHRoZQo+ICAgICBYQXJyYXkncyBp
+bnRlcm5hbCBSQ1UgcHJvdGVjdHMgdGhlIGFycmF5IHdhbGssIG5vdCB0aGUgb2JqZWN0Cj4gICAg
+IGxpZmV0aW1lLCBzbyAieGFfbG9hZCByZXR1cm5lZCB0aGUgcG9pbnRlciIgYW5kICJrZnJlZSgp
+IGFscmVhZHkKPiAgICAgcmFuIiBjYW4gb3ZlcmxhcCB3aXRoIHRoZSByZWFkZXIgYmV0d2VlbiBs
+b2FkIGFuZCBkZXJlZmVyZW5jZS4KPiAKPiAgIC0gVGhlIHdpbmRvdyBpcyByZWFsIGNvZGUgZGlz
+dGFuY2UsIG5vdCB0aGVvcnk6IGJldHdlZW4gdGhlCj4gICAgIHhhX2xvYWQoKSBhdCA4NTQgYW5k
+IGVsZW1faWRfbWF0Y2hlcygpIGF0IDg1NSB0aGUgd3JpdGVyIGNhbgo+ICAgICBjb21wbGV0ZSBi
+b3RoIHhhX2VyYXNlKCkgYW5kIGtmcmVlKCkuCj4gCj4gICAtIFVubG9ja2VkIGNhbGxlcnMgKGFs
+bCB2ZXJpZmllZCB0byBob2xkIG5vIGNvbnRyb2xzX3J3c2VtIGluIHRoZWlyCj4gICAgIGNhbGxp
+bmcgY29udGV4dCk6IGN0bGphY2suYzo0MSAoZ2V0X2F2YWlsYWJsZV9pbmRleCBsb29wLCBqYWNr
+Cj4gICAgIGNyZWF0aW9uIGR1cmluZyBwcm9iZSBvbiBhIHJlZ2lzdGVyZWQgY2FyZCksIHZtYXN0
+ZXIuYzoyOTgKPiAgICAgKHNuZF9jdGxfYWRkX2ZvbGxvd2VycyksIGhkYSBjb2RlYy5jOjE2NDUg
+KGZpbmRfbWl4ZXJfY3RsKSwKPiAgICAgdXNiL21peGVyLmM6NTkyIChzbmRfdXNiX21peGVyX2Fk
+ZF9saXN0IGRlZHVwIGxvb3ApLgo+IAo+ICAgLSBSZWFjaGFiaWxpdHkgYm91bmRhcnkgKG1lYXN1
+cmVkKTogcmVjb25maWctZHJpdmVuIHJlYWRlcnMgY2Fubm90Cj4gICAgIHJ1biBjb25jdXJyZW50
+bHkgd2l0aCBhbnkgY29udHJvbC1maWxlIGhvbGRlciBiZWNhdXNlCj4gICAgIHNuZF9oZGFfbG9j
+a19kZXZpY2VzKCkgZ2F0ZXMgdGhlIHJlc2V0IG9uIGFuIGVtcHR5Cj4gICAgIGNhcmQtPmN0bF9m
+aWxlcy4gIERyaXZlci1zaWRlIHdyaXRlcnMgKHNlY29uZCBjb2RlYyByZXNldC91bmJpbmQKPiAg
+ICAgb24gdGhlIHNhbWUgY2FyZDsgc25kX2N0bF9kZXZfZnJlZSgpIGF0IGNhcmQgdGVhcmRvd24p
+IGRvIG5vdCBoYXZlCj4gICAgIHRoYXQgY291cGxpbmcgYW5kIHJlbWFpbiByZWFjaGFibGUuCj4g
+Cj4gKiBUcmlnZ2VyIG1vZGVsCj4gCj4gICBMYXRlbnQgZGVmZWN0OiBuZWVkcyBhbiB1bmxvY2tl
+ZCBsb29rdXAgaW4gZmxpZ2h0IHdoaWxlIHRoZSBzYW1lCj4gICAob3IgaGFzaC1jb2xsaWRpbmcp
+IGNvbnRyb2wgaXMgcmVtb3ZlZCBjb25jdXJyZW50bHkgLS0gcmVhbGlzdGljYWxseQo+ICAgdGhl
+IGR1YWwtY29kZWMgSERBIHJlY29uZmlnL3VuYmluZCBwYWlyaW5nLCBvciBjYXJkIHRlYXJkb3du
+LiAgVGhlCj4gICBjb25zZXF1ZW5jZSBvZiBhIGhpdCBpcyBhIHVzZS1hZnRlci1mcmVlIHJlYWQg
+aW4gZWxlbV9pZF9tYXRjaGVzKCkKPiAgIGFuZCBhbiB1bnJlZmVyZW5jZWQgZGFuZ2xpbmcgcG9p
+bnRlciBoYW5kZWQgdG8gY2FsbGVycyB0aGF0IHN0b3JlIGl0Cj4gICAoZS5nLiBzbmRfY3RsX2Fk
+ZF9mb2xsb3dlcnMoKSB3b3VsZCByZWdpc3RlciBhIGZyZWVkIGZvbGxvd2VyKSwgcGx1cwo+ICAg
+d3JvbmcgZGVkdXAgZGVjaXNpb25zIGZyb20gcmUtdXNlZCBtZW1vcnkuICBXZSBkaWQgbm90IG9i
+c2VydmUgYQo+ICAgZHluYW1pYyBoaXQgYW5kIGFyZSBub3QgY2xhaW1pbmcgZXhwbG9pdGFiaWxp
+dHk7IHRoZSByZXBvcnQgaXMgYWJvdXQKPiAgIHRoZSB2aW9sYXRlZCBjb250cmFjdCwgdGhlIHN0
+YWxlIGRvY3VtZW50YXRpb24gYW5kIHRoZSB1bmxvY2tlZAo+ICAgaW4tdHJlZSBjYWxsZXJzLgo+
+IAo+ICogUmVwcm9kdWNlciAoYXR0YWNoZWQ6IGZ3bXJfdGVzdC5jKSBhbmQgcmVzdWx0cyBvbiA3
+LjMKPiAKPiAgIFRoZSBhdHRhY2hlZCBtcjA2c3Rvcm0gcGxhbiBpcyB0aGUgd3JpdGVyIGhhbGYg
+KEVMRU1fQUREL0VMRU1fUkVNT1ZFCj4gICBvZiBhbiBpZmFjZT1DQVJEIHVzZXIgY29udHJvbCB3
+aG9zZSBuYW1lIG1hdGNoZXMgYW4gZXhpc3RpbmcgamFjawo+ICAgY29udHJvbCwgaS5lLiBzYW1l
+IGN0bF9oYXNoIGtleSkuICBUaGUgbWVhc3VyZWQgbmVnYXRpdmU6IHRoZQo+ICAgcmVjb25maWcg
+bG9vcCdzIHJlc2V0IGlzIHJlamVjdGVkICgiYmVpbmcgdXNlZCIpIG9uY2UgdGhlIHN0b3JtCj4g
+ICBob2xkcyBjb250cm9sQzAsIGFuZCBvcGVuKGNvbnRyb2xDMCkgaW5zaWRlIHRoZSByZXNldCB3
+aW5kb3cgcmV0dXJucwo+ICAgRU5PREVWIC0tIHRoZSBwYWlyaW5nIGNhbm5vdCBiZSBidWlsdCBm
+cm9tIHVzZXIgc3BhY2UgKGxvZyBleGNlcnB0Cj4gICBhdHRhY2hlZCkuICBUaGUgZHVhbC1jb2Rl
+YyBwYWlyaW5nIG5lZWRzIGhhcmR3YXJlL2d1ZXN0IHRvcG9sb2dpZXMKPiAgIHdlIGNvdWxkIG5v
+dCBhc3NlbWJsZS4KPiAKPiAqIFN1Z2dlc3RlZCBwYXRjaAo+IAo+ICAgUmVzdG9yZSB0aGUgZG9j
+dW1lbnRlZCBjb250cmFjdCBhdCB0aGUgdW5sb2NrZWQgY2FsbCBzaXRlcyBhbmQgZml4Cj4gICB0
+aGUgZG9jdW1lbnRhdGlvbjogYm90aCBrZXJuZWxkb2MgYmxvY2tzIG5vdyBzdGF0ZSB0aGUgdHJ1
+dGggKHRoZQo+ICAgcmV0dXJuZWQgcG9pbnRlciBpcyB1bnJlZmVyZW5jZWQsIEZBU1RfTE9PS1VQ
+IGlzIGFuIHVubG9ja2VkCj4gICB4YV9sb2FkLCBjYWxsZXJzIG11c3QgaG9sZCBjb250cm9sc19y
+d3NlbSBvciBwcm90ZWN0IHRoZSBvYmplY3QpLAo+ICAgYW5kIHRoZSB0aHJlZSBzdHJhaWdodGZv
+cndhcmRseSB3cmFwcGFibGUgY2FsbGVycwo+ICAgKGN0bGphY2suYyBnZXRfYXZhaWxhYmxlX2lu
+ZGV4KCksIHZtYXN0ZXIuYyBzbmRfY3RsX2FkZF9mb2xsb3dlcnMoKSwKPiAgIHVzYi9taXhlci5j
+IHNuZF91c2JfbWl4ZXJfYWRkX2xpc3QoKSAtLSB0aGUgbGF0dGVyIHJlbGVhc2VzIHRoZSByZWFk
+Cj4gICBsb2NrIGJlZm9yZSBzbmRfY3RsX2FkZCgpIHRha2VzIHRoZSB3cml0ZSBsb2NrKSBob2xk
+Cj4gICBjb250cm9sc19yd3NlbSByZWFkIGZvciB0aGVpciBsb29rdXAgc2VjdGlvbnMuICBmaW5k
+X21peGVyX2N0bCgpIGluCj4gICB0aGUgSERBIGNvZGUgd2FzIGRlbGliZXJhdGVseSBsZWZ0IG91
+dCBwZW5kaW5nIGFuIGF1ZGl0IG9mIGl0cwo+ICAgY2FsbGVycywgc2V2ZXJhbCBvZiB3aGljaCBh
+cmUgcmVhY2hhYmxlIGluIGNvbnRleHRzIHdlIGNvdWxkIG5vdCBhbGwKPiAgIHZlcmlmeS4gIEEg
+ZGVlcGVyIGZpeCAoa2ZyZWVfcmN1IGZvciBrY29udHJvbHMgKyBSQ1UgcmVhZCBzZWN0aW9ucykK
+PiAgIGlzIHdvcnRoIGRpc2N1c3NpbmcgYnV0IHRvdWNoZXMgdGhlIHJlbGVhc2UgcGF0aCBvZiBl
+dmVyeSBjb250cm9sCj4gICB0eXBlLCBzbyBpdCBpcyBvdXQgb2Ygc2NvcGUgZm9yIHRoaXMgZmly
+c3QgcGF0Y2guICBUaGUgY29tcGxldGUKPiAgIHBhdGNoIGFnYWluc3QgNy4zIGZvbGxvd3MgKGFs
+c28ga2VwdCBhcyBwYXRjaC8wMDAxLWZ3LW1yMDYucGF0Y2gpLgo+IAo+IC0tLS0gcGF0Y2ggYmVn
+aW5zIC0tLS0KPiAtLS0KPiAtLS0gYS9zb3VuZC9jb3JlL2NvbnRyb2wuYwo+ICsrKyBiL3NvdW5k
+L2NvcmUvY29udHJvbC5jCj4gQEAgLTgxMyw3ICs4MTMsMTEgQEAKPiAgICoKPiAgICogUmV0dXJu
+OiBUaGUgcG9pbnRlciBvZiB0aGUgaW5zdGFuY2UgaWYgZm91bmQsIG9yICVOVUxMIGlmIG5vdC4K
+PiAgICoKPiAgICogTm90ZSB0aGF0IHRoaXMgZnVuY3Rpb24gdGFrZXMgY2FyZC0+Y29udHJvbHNf
+cndsb2NrIGxvY2sgaW50ZXJuYWxseS4KPiAgICovCj4gIHN0cnVjdCBzbmRfa2NvbnRyb2wgKnNu
+ZF9jdGxfZmluZF9udW1pZChzdHJ1Y3Qgc25kX2NhcmQgKmNhcmQsCj4gIAkJCQkJdW5zaWduZWQg
+aW50IG51bWlkKQo+IEBAIC04MzgsNyArODQyLDExIEBACj4gICAqCj4gICAqIFJldHVybjogVGhl
+IHBvaW50ZXIgb2YgdGhlIGluc3RhbmNlIGlmIGZvdW5kLCBvciAlTlVMTCBpZiBub3QuCj4gICAq
+Cj4gICAqIE5vdGUgdGhhdCB0aGlzIGZ1bmN0aW9uIHRha2VzIGNhcmQtPmNvbnRyb2xzX3J3bG9j
+ayBsb2NrIGludGVybmFsbHkuCj4gICAqLwo+ICBzdHJ1Y3Qgc25kX2tjb250cm9sICpzbmRfY3Rs
+X2ZpbmRfaWQoc3RydWN0IHNuZF9jYXJkICpjYXJkLAo+ICAJCQkJICAgICBjb25zdCBzdHJ1Y3Qg
+c25kX2N0bF9lbGVtX2lkICppZCkKPiAtLS0gYS9zb3VuZC9jb3JlL2N0bGphY2suYwo+ICsrKyBi
+L3NvdW5kL2NvcmUvY3RsamFjay5jCj4gQEAgLTM4LDYgKzM4LDEzIEBACj4gIAlzaWQuaWZhY2Ug
+PSBTTkRSVl9DVExfRUxFTV9JRkFDRV9DQVJEOwo+ICAJc3Ryc2NweShzaWQubmFtZSwgbmFtZSwg
+c2l6ZW9mKHNpZC5uYW1lKSk7Cj4gIAo+ICsJZ3VhcmQocndzZW1fcmVhZCkoJmNhcmQtPmNvbnRy
+b2xzX3J3c2VtKTsKPiAgCXdoaWxlIChzbmRfY3RsX2ZpbmRfaWQoY2FyZCwgJnNpZCkpIHsKPiAg
+CQlzaWQuaW5kZXgrKzsKPiAgCQkvKiByZXNldCBudW1pZDsgb3RoZXJ3aXNlIHNuZF9jdGxfZmlu
+ZF9pZCgpIGhpdHMgdGhpcyBhZ2FpbiAqLwo+IC0tLSBhL3NvdW5kL2NvcmUvdm1hc3Rlci5jCj4g
+KysrIGIvc291bmQvY29yZS92bWFzdGVyLmMKPiBAQCAtMjk1LDcgKzI5NSwxMCBAQAo+ICAJaW50
+IGVycjsKPiAgCj4gIAlmb3IgKDsgKmxpc3Q7IGxpc3QrKykgewo+IC0JCWZvbGxvd2VyID0gc25k
+X2N0bF9maW5kX2lkX21peGVyKGNhcmQsICpsaXN0KTsKPiArCQkvKiBmaW5kX2lkX21peGVyKCkg
+cmV0dXJucyBhbiB1bnJlZmVyZW5jZWQgcG9pbnRlcjsgcHJvdGVjdAo+ICsJCSAqIHRoZSBsb29r
+dXAgYWdhaW5zdCBjb25jdXJyZW50IHJlbW92YWxzICovCj4gKwkJc2NvcGVkX2d1YXJkKHJ3c2Vt
+X3JlYWQsICZjYXJkLT5jb250cm9sc19yd3NlbSkKPiArCQkJZm9sbG93ZXIgPSBzbmRfY3RsX2Zp
+bmRfaWRfbWl4ZXIoY2FyZCwgKmxpc3QpOwo+ICAJCWlmIChmb2xsb3dlcikgewo+ICAJCQllcnIg
+PSBzbmRfY3RsX2FkZF9mb2xsb3dlcihtYXN0ZXIsIGZvbGxvd2VyKTsKPiAgCQkJaWYgKGVyciA8
+IDApCj4gLS0tIGEvc291bmQvdXNiL21peGVyLmMKPiArKysgYi9zb3VuZC91c2IvbWl4ZXIuYwo+
+IEBAIC01ODksOCArNTg5LDEzIEBACj4gIAlzdHJ1Y3QgdXNiX21peGVyX2ludGVyZmFjZSAqbWl4
+ZXIgPSBsaXN0LT5taXhlcjsKPiAgCWludCBlcnI7Cj4gIAo+IC0Jd2hpbGUgKHNuZF9jdGxfZmlu
+ZF9pZChtaXhlci0+Y2hpcC0+Y2FyZCwgJmtjdGwtPmlkKSkKPiAtCQlrY3RsLT5pZC5pbmRleCsr
+Owo+ICsJLyogc25kX2N0bF9maW5kX2lkKCkgcmV0dXJucyBhbiB1bnJlZmVyZW5jZWQgcG9pbnRl
+cjsgaG9sZCB0aGUgcmVhZAo+ICsJICogbG9jayBmb3IgdGhlIGRlZHVwIGxvb3Agb25seSAoc25k
+X2N0bF9hZGQoKSB0YWtlcyB0aGUgd3JpdGUKPiArCSAqIGxvY2sgaXRzZWxmKSAqLwo+ICsJc2Nv
+cGVkX2d1YXJkKHJ3c2VtX3JlYWQsICZtaXhlci0+Y2hpcC0+Y2FyZC0+Y29udHJvbHNfcndzZW0p
+IHsKPiArCQl3aGlsZSAoc25kX2N0bF9maW5kX2lkKG1peGVyLT5jaGlwLT5jYXJkLCAma2N0bC0+
+aWQpKQo+ICsJCQlrY3RsLT5pZC5pbmRleCsrOwo+ICsJfQo+ICAJZXJyID0gc25kX2N0bF9hZGQo
+bWl4ZXItPmNoaXAtPmNhcmQsIGtjdGwpOwo+ICAJaWYgKGVyciA8IDApIHsKPiAgCQl1c2JfYXVk
+aW9fZGJnKG1peGVyLT5jaGlwLCAiY2Fubm90IGFkZCBjb250cm9sIChlcnIgPSAlZClcbiIsCj4g
+LS0tLSBwYXRjaCBlbmRzIC0tLS0KPiAKPiAKPiAgIFBsZWFzZSBrZWVwIG1lIGluIENjOyBJIGFt
+IG5vdCBzdWJzY3JpYmVkIHRvIHRoZSBsaXN0cy4KPiAKPiBSZWdhcmRzLAo+IEhhbnhpYW5nIFh1
+Cj4geHVoeEBodXN0LmVkdS5jbgo=
