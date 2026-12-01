@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136325;
-	b=i7oNoR2BpoD0k09Q5YwjMtz5cgfcbqgJ7eOZ3WX7D0VSvF8CTL9q4s09/uVpNsLQODXK
-	 J+3PZj7ti9c7QX/rs4xQlHXHxu4ABfHiWn2oRaO9VF+MT70prRSn79T4N0hFWV3Mh+35E
-	 AGoS1FTYk/MQyTlV/nJbAKkVGY0As4yAKmIOwy3tDMRT+GbRjCApX90X2CQoqgknx3NGg
-	 ZO56FmV9cmko8uUjDSHOqG4jXY9IT8o51Fr9jI5L9tUoTXvVjDIl+ioTZ/+XKcL3kD7dd
-	 yDvahyDnjCEJ+7ad1iBq3v2CK8cLZ2Q/7DgmrOZg4iVNofm9jDzf++WmHoU6OF6XyYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136325;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=qBXf/E1jHbY4uEISp1EJwri+2yTFN/R32X7mY4BlIawGJq+w7fM/x0VptRJJBlhT5a5W
-	 hkdzsMvX1USZ6+QFlok/eOHusjrI3RHQwWCbXjRaUIKqsCSWMNWCzAvmktPRHP6Ea4RF/
-	 e2rr3lRGUyM5c6fOTIaFJTRqULqYqYSAp8MyFt/MMjDAxi9jnkXZCAm+ALEwQsHw24gOb
-	 DvLxMNuS8jr1bbT7glVY+TbuwAS6SsQO15NXLFo4ndNnl1yf40Ri0FatzeMqSygrARS2U
-	 INn7MjZkZN/lH/vpGqg1Ke3KSbZziY1VwiRAnbHV+Dg+gFe6FaEWEjjM2mT97KxEZ9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZkEuKf9N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136374;
+	b=ILiz+EF7HWzUaNvFfewkLunFUdzGxZnCdj+MuLoBJOk1CleFvi4jT3N5egvCGetQtTnO
+	 2KT+c0gH5Wbavr/mtg7QM7SzuXS7H/0B5prw3CN+gRkcTHlBwb1RIBjbaWk7T9mkwieFd
+	 Dmuj/3yEfDjsDViIkkp7eMMS1NktyBhRyKQA9vzrZNkLgyg7lBY2fH8s2xKHMHkuSVRmL
+	 NgSLjNWrEMuTJVNXz4mKQFvuaYeqKRrID0cCWvWmPr2HMGJPlfhQ5rPkzKxP7cShklpOS
+	 SHxhS4ejPbGalbQTPZ/WiyD7sABU9klv+btxdD+S+qZfbC6KFm4zO0hNdgPG07dTkqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136374;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=gSUCwVsAIf4h2ioCm4mVKWxIwSKm//Okiov2htZEqyI=;
+	b=B2v06AT3XWPj7FK8dnIa7JH13mjVGF1TCkKcqyenaqQfNNtVhUY7+KolBQrLMP7AzMFZ
+	 u0MezrQ+I+ip2km7I+d5JcwJcDj5N+chExaix+kodpTioS43/eDOhzpPOTUK6cAIJUWNU
+	 tjF4lvBT0g3MLxyLsxC+ihgfUqtAhDZYYQmghypctm2Gr3oKjt6sxHeNNCIGD7Tmbsrvy
+	 NhnAw4x4hZkHfREQ0cet5dNdk/DWtMDpAm4AM5FpWIL/37MRrEBngQVUNAaU9/PfDV+Hk
+	 JnmyvrZ3YjM0JHlGs56tSc9CdcJh5V1HWPNF25d/R259L3pEdk1cgbiLODQ+y/65WAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=e1UkEJJw;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E17A606A690;
-	Tue,  1 Dec 2026 14:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E17A606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408E7606A31A;
+	Tue,  1 Dec 2026 14:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 408E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZkEuKf9N
-Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
-	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8E4EB202860;
-	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=e1UkEJJw
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jf3c139wlzMlsd;
+	Tue, 01 Dec 2026 15:46:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796136369; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=ZkEuKf9NZzSw9cEzyBmURJu+i6OD4KmIrQzs9e3u1v9Ji5x/oxft7edYWoNW7eSCwlGx2t
-	RFSDFVT5NWWxoAMNNC5Sqc60w2RSXNFIr79n268iRRXwYHD3gNuJVFgvut3CCexdY1deYl
-	pi4tVl16SwIvdpVZtl4RG7rvinTivoj9QYe6Q30IkmdUS2FQ46UWvDYLUS6wZP43MTEGMd
-	wDe2tOKRQjcMDM1wFSshjqAmUM1lcB+U/vibosTJA+dQ4DtQbl+sTp5nkGj7azdkfCbFVe
-	38CNQbwvC1uiyORvMS0ao7bkK70kUt/5oojtqwlmqxNp0jSwNtK3Z5bVPqsWiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tdCvgEKdafYXKchlhcACzt7PPi3+ce/HBqmtTvWnWOY=;
-	b=hDS0BG3vFckd+qeJX0oneOxwFHhsflwloscJXMzDvUIH5XE2/UObsWwLbQBxAb5I61iIZe
-	yphJRUAEu0sZaroAGY7i0FsYhgCustKi23JdJAV0Fo67aoziC2pbxRq5ecPrYWz+L3m5Bh
-	FokDncIdWwwpaSoJ/EDwH6JkjT2cv+2wdRDGGfVvfE89NIoZKKx96jdIh6notu3tNklUnH
-	IJsMSQxgj4Aue0vZ6rRjzEs/rMp4cCLMPWXBUWKdijKZONm1N4xe+857Y/T6x4wD5gpOxl
-	jjUHPy3PSsK4omvSvjx/NnJDWfDjQSK4KQlrB1+jHnv9xvBxRvPDdIJec2TpUg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136318; a=rsa-sha256;
-	cv=none;
-	b=QFHb5E6pwTAgaZlHErKHu6jNedkATlML6z5a2tTWWlmJ4sCAFknD54KCOf0M5apW3/STx6
-	MLy8CTHm3Px0wnk4+KSa8IdtoGfaxCE2P8QMxYryT2YzgjkwmmLwjaGkvW8ZM7VIpaSlgX
-	ukKRp8V1YPcdF+wJ2X7vciF7hHnCgbpPgosd/vUAUtA7aVwIGC2wURvd4djVgfeGD11Wj1
-	pOmEPBrS8hu6isqzDODAUPOPmmnzw2ozDEiP7xonZn9bhtKJohR6j66mO/NfWMTo4QmiuS
-	qwHukJ8MqZRnXYshome9BBMFJecNHeJc+Mt99iwhQjaRlxzAho/B+OhXwRlVbA==
-Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 740AA740E2B;
-	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
-From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Date: Tue, 01 Dec 2026 15:45:19 +0100
-Subject: [PATCH 2/3] arm64: dts: ti: k3-am62-wakeup: describe DEVSTAT as
- syscon
+	bh=gSUCwVsAIf4h2ioCm4mVKWxIwSKm//Okiov2htZEqyI=;
+	b=e1UkEJJw2unYkfCw7W10CMtoqumPswaoNV2w5JD5FrzRLMQZuYVzvyyacpYDiBDS5icoje
+	QxuzArs4O+jY4CkB7uQu8o/A6nEUMVBpyWI4ShI4reVNABWQ5TNHw0KvqTGpEL7hdi1HIU
+	A876Pw2iJvz7Zce+jV9Xj/kbSIqv1tXYlRY44mOjnKWNqidXPvF/07i+IBsC9KHGksi3Hy
+	BVvH9VVcxtDFxZJ0IvMg+vv5M09WSrsDEMhUhyGYt7Qieyhc/wVNiNcuhnubzADq/5Xa91
+	9/4YyLnjWeFkf5adOXykk/N4maSK4Q7zLZcjsUryBBE8CVLEumr/QCFsKBYGBg==
+Message-ID: <5a133e6a9173715422baf2ad30e5036c9f53d70f.camel@mailbox.org>
+Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, Christian
+ =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Alex Deucher
+ <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Matthew Brost	 <matthew.brost@intel.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko
+ Ursulin	 <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
+ <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
+ <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
+ <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>, 
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 15:46:05 +0100
+In-Reply-To: <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
+References: <20261201091712.716354-2-phasta@kernel.org>
+	 <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,52 +86,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-am62x-devstat-v1-2-f4ad99454fa2@pengutronix.de>
-References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
-In-Reply-To: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Ahmad Fatoum <a.fatoum@pengutronix.de>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- kernel@pengutronix.de, f.diener@pengutronix.de, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+X-MBO-RS-ID: c1165d344891bbe40f0
+X-MBO-RS-META: wkubt6rqfasfqufctfecg8ba5yg6orfu
 
-The mask ROM code of the AM62x reads the boot mode from the DEVSTAT
-register at 0x43000030 on every reset. It can be rewritten by software
-prior to warm reboot to change the next boot's medium, e.g. to SD or DFU.
+On Tue, 2026-12-01 at 15:36 +0100, Danilo Krummrich wrote:
+> On Tue Dec 1, 2026 at 10:17 AM CET, Philipp Stanner wrote:
+> > =C2=A0 - Avoid "hotfix" rhetoric. (Danilo)
+>=20
+> This wasn't about terminology. I'm questioning why this is needed as a la=
+te
+> cycle fix.
+>=20
+> You pointed out that this gap already exists for a very long time and we =
+don't
+> have any reports for this causing issues in practice.
 
-Let's describe the register as syscon, so a syscon-reboot-mode node can
-be placed below it. The reboot modes themselves are left out:
-Board device trees can describe their own or the bootloader can fix them
-up as barebox already does if it finds the parent syscon in the kernel
-device tree.
+Yes, I have understood that already.
 
-Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
----
- arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi | 5 +++++
- 1 file changed, 5 insertions(+)
+This series is about: this is a problem, so let's merge into into drm-
+misc-fixes, some time in the near to mid future.
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi b/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-index 75aed3a88284..d7eaba599d03 100644
---- a/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62-wakeup.dtsi
-@@ -27,6 +27,11 @@ opp_efuse_table: syscon@18 {
- 			reg = <0x18 0x4>;
- 		};
- 
-+		devstat: syscon@30 {
-+			compatible = "ti,am62-devstat", "syscon", "simple-mfd";
-+			reg = <0x30 0x4>;
-+		};
-+
- 		cpsw_mac_syscon: ethernet-mac-syscon@200 {
- 			compatible = "ti,am62p-cpsw-mac-efuse", "syscon";
- 			reg = <0x200 0x8>;
+This is not intended as a "late cycle fix", just as a fix.
 
--- 
-2.47.3
+> Additionally, you mention below that you work on a proper solution that y=
+ou will
+> post soon.
+>=20
+> So, why do we need this as a quick late cycle fix? Why can't we just go w=
+ith
+> your proper fix? What does the proper fix look like?
 
+https://lore.kernel.org/dri-devel/20261127101812.2706432-2-phasta@kernel.or=
+g/
+
+
+> Now, of course the regression potential of this series is surveyable, but=
+ given
+> that you say it is temporary and you send a proper fix soon, it seems
+> unnecessary.
+
+
+It's small and easy to backport.
+
+The "proper solution", linked above, once again might not be so easy to
+roll out, because (surprise /s):
+
+- fence lock and fence context lock are shared, for example in
+  sync_file.
+- Some parties call dma_fence_timestamp() from a fence callback,
+  thereby deadlocking because the fence callbacks are called with the
+  lock held. I guess these we *might* be able to port to just
+  ktime_get().
+- Users have ossified the API, most notably i915. It could be that
+  removal of the TIMESTAMP bit would have to be reverted should i915
+  regress.
+
+
+So same story as always. The toughest nut to crack for a cleaner
+solution would be sync_file, which doesn't use inline_lock right now,
+therefore is condemned to a manual test_bit().
+
+I currently am inclined to think that dma_fence_timestamp() should work
+with manual barriers for now, then the broken users be ported, and then
+one day dma_fence_timestamp() can be locked. Maybe together with the
+signaled-bit, depending on how our discussions there unfold.
+
+
+Clear now?
+
+P.
