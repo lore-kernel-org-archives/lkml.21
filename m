@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118141;
-	b=hmDcJRVnlzgCfIifd0aRHrSxhzdsEvBkojdjweC5v2zfy3njF5xJxQ+y/uNTJ5FkflDN
-	 t4mSRt8yRqGnziGFOAVQa9cw623QeY+wp3ckgS9N3rqzxHJQgfpD6A573MRvgXv2f2Nfz
-	 Vsb1Kqb+OlqwkAbt9marDZHEQZ/fVzSNHuon/FVQJNZ1oeQh3/Kjn/IsZ0GMp7Z9g+gWP
-	 Pno7FFc4QAZCfvfZmWNMaA6PUj0hQSfwSPG12JmwPdTgN27zu9ZEvhI6t1IECUrBkJBLK
-	 H+YhrOhygheP2tc4OCmfRkis3Kb5QgqWWBwAsVjdNKxOaHx2vOnJ1d5cbkts0Q49RxA==
+	t=1796118154;
+	b=dtz7mGNGpjIQRRXn89z2V3sEhNNAFcftGY4eIJg6wTV89kbM18DqMbQTR1aZpHTeFWXd
+	 DRHxJ1+WJzl/yv8opIC2zo7HtMSTK2txXYn8tHqeq93Fi+7/orwKAH6oxiMcZHPLGzCkX
+	 5/ACKElkdtkcNQiYmeeGfP3F4oUpvH5rGgATtpyRUp/oV4m2MTeYPH/vQAQKDvOkygTlf
+	 +VxJaP3npFwGmo0FtK6m0cSCVxl/atyJF+pKhje5HW5TEjUfWtHpbjXp4oiIZYlGsKlFJ
+	 RYviEaRjQ5dI/ODR8CUFvGnVLrWqGdKaNfRZoelgqeuhd+5o0zcGtnptQT19F0gkWYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118141;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=rvRWo6dqGXMe89+3JrZryLztGAtqp7HKO+XlafHV3aw=;
-	b=0DABEilj5fVCYJpbr3lQZmw84j5hxcTZR98aEyWfEYA9iJQBUlA0wDrOLIec12qCJu6W
-	 Idd0/2W37naG6i+2oQtiOZlOfvXnx1Uu2X7Cvt+sH4UvV0iDuYj3F0ClOhLSfMohipCVD
-	 UQpMpK/juAKxu6FsiSELGTh78UYOnmHLU/JAfb5eMUwOe+aJRm8t6YcFBoPq8dNjDUxxH
-	 26rGLubROA9S2rQg1D4KkI0rwL+BeKEEVDucNQaz5VNLdV38D4ncNMOWRRYni2FNbDrIw
-	 DZpwT4iDE8XFzSoXFCYb+30OR0trfGhsqMUFblGW0HjnLy35FTbgaq7A7bgHEeyacJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118154;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tqICkVXQSRhhGjys89mHAdujm05FnpCGCRERI2E6w5E=;
+	b=IZLGQX4dTxbB33x46txe9sEy48YBR9N/dcbW6hW4e0Q2KW6O5XRpQz9V8A5yoHIVJuJ/
+	 KweRKFh26WZQWng8hUuWTx+WQNjw43j+E0cCJZH7T3uhxduM9uIsL8QaeetilEDJWPFeP
+	 ul12FUqBiendbmbP3f4rFOf1jRCIEdg1MEypyUhkCGTkFgB+ZhqqbVUCORQ2vB0BANe8q
+	 VAhxIl3UbPSN8RuRDywjkgj5+z30rUrI0o4jPCeFDvt43WRuBOdTsUHysWGa/Z8E73N/4
+	 KehrdyKkWRjq77e8JUi9OcllXS27BXmt/y87WGj8zD6ruMCv/LNZJ8waJDfldJzOxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b6kr1ut5;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R;
+	arc=none smtp.remote-ip=95.215.58.234
+Received: from mta1.migadu.com (out-234.mta1.migadu.com [95.215.58.234])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8DD606A31A;
-	Tue,  1 Dec 2026 09:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AFF606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5AFF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b6kr1ut5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2BFE24E417EF;
-	Tue,  1 Dec 2026 09:42:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F1DA3603CB;
-	Tue,  1 Dec 2026 09:42:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3811F11EA0B38;
-	Tue, 01 Dec 2026 10:42:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796118134; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=rvRWo6dqGXMe89+3JrZryLztGAtqp7HKO+XlafHV3aw=;
-	b=b6kr1ut5+5Ytxy/Y5fRhBuAYhOd3vyMzVZf/qleZQLqfksKBHeZAtSFNRUWXQIRmEEn0gS
-	a2Db1e3OCAQHqVROCgFApPTI6K8cScXuTtXBWKIZ1lI8yC9aw7YCbJRv7fS8aNwo3IUw93
-	l9IijLVci+1SsSVKAOHOCce141rv4YYrf/kiDofla7XLH1lbPx0kBivNLSBFDvqLRsziwC
-	lIYpCW49jUVrv0avCIJIBV5KU0344h4NQI+1yhFwty1UR6a6sQYOOEaOEZPBWTD3AHpXME
-	+tk5FOktGozTNMhR4WEsA1i/UhTmyrHV3JPfK6iX7sPseGy9mcztZjZn6E3GhQ==
-Message-ID: <0cbf3fdb-3e8c-4bec-afcc-203a5ebaa786@bootlin.com>
-Date: Tue, 1 Dec 2026 10:42:04 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=fR0Uxz8R
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gs3WCXp6mTQu7tNAIGyTnp+psB9VLnDZi2g+WXtkRDc=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118150; v=1; x=1796722950;
+ b=fR0Uxz8RaR7w/Fe4IQhzhcr0G5jMt448OKqteb3PmiWZZQFurdSZo2NyWSF2rd1v0TTaLX1N
+ gGiWJZnRo98SryNd8WOTQ72QKWTITIjrZBrUmJiD9K76UWzJaDZw32E3YOETMoMCV/HKGsPobeH
+ ivVm0xst+M1sCllBBpcrnbCE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id df96065ac6f939be;
+	Tue, 01 Dec 2026 09:42:30 +0000
+X-Mizu-Trace-ID: df96065ac6f939be
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 1 Dec 2026 10:42:26 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: Re: [PATCH 2/4] clk: samsung: exynos5420: add VPLL rates for
+ 650, 700 and 750 MHz
+Message-ID: <20261201094226.GA817@localhost>
+References: <gab995302678.0.1795335886363@nirvanahyj.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,49 +72,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-4-21e6f1c816a0@telaak.dev>
- <692d8ade-7578-4c76-98f0-8329d4226500@bootlin.com>
- <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <gab995302678.0.1795335886363@nirvanahyj.com>
 
+Hi Young-Jun,
 
-
-On 12/1/26 10:24, Joseph Telaak wrote:
-> Hi Maxime,
+On Sun, Nov 22, 2026 at 05:24:46PM +0900, Young-Jun Hong wrote:
+> Hi Henrik,
 > 
-> On 12/1/26, Maxime Chevallier wrote:
->> I haven't looked too much into that part yet, but this seems like a shortcoming
->> in phylink itself. Can you look into why phylink behaves this way, and
->> if there's no justification, maybe address this in phylink ?
 > 
-> I looked, and it is on purpose. When phylink gained EEE management in
-> 03abf2a7c654 ("net: phylink: add EEE management"), it kept the old
-> behavior for MACs without the LPI operations, since those may still
-> handle EEE themselves and pass get_eee/set_eee straight to the PHY.
-> Disabling EEE in the PHY would break them. The same commit describes
-> providing the operations with no LPI capabilities as the way for a MAC
-> to say it has no EEE, which is what this patch does.
+> Thanks for the review, and sorry for the slow reply.
+> 
+> On Fri, Nov 06, 2026 at 03:45:36PM +0100, Henrik Grimler wrote:
+> > What you mean with "using the same P/M/S style as the APLL rows"?
+> 
+> That wording is too loose, sorry. Let me explain how the rows were
+> chosen.
 
-Ah alright, thanks for looking this up then :)
+[ ... ]
 
-Maxime
+> > Was it tested by a human?
+> 
+> Yes. The code was generated by Claude Code, but I set the direction of
+> the experiments, looked at the results myself, and repeated the runs on
+> my ARTIK 10 board until the results held up.
+> 
+> Some background: I am evaluating the ARTIK 10 (Exynos 5422) as a
+> small compute board. Starting from its factory Fedora image, I moved
+> it to Debian and tuned it for benchmarking, with Claude Code writing
+> most of the scripts and configuration changes. I defined the
+> experiments and how to validate them, analyzed the results myself,
+> and accepted a change only after it reproduced across repeated runs
+> on the board. For this patch, that means the clk_summary readings and
+> the fixed-clock GPU runs described below.
+
+Thanks for explaining.
+
+> > Do you have any references, like vendor kernel sources, to back up
+> > these choices of dividers and scalar?
+> 
+> Not from a vendor kernel for this SoC: the ones I found for the Exynos
+> 5422 (Hardkernel's ODROID-XU3/XU4 3.10 and 6.1 trees) also stop the VPLL
+> table at 600 MHz, and the mainline VPLL table (b92981de92cb, 2019) does
+> not say where its values came from.
+> 
+> The closest reference is in mainline. clk-exynos5260.c (d39e55e06371,
+> Samsung, 2014) has one table that it applies to all pll_2550 PLLs of
+> that SoC, including its G3D_PLL. It contains 700 MHz = 175, 3, 1 (the
+> same row as here), S = 1 rows from 633 to 1200 MHz (VCO 1266 to 2400
+> MHz), and the 1300 and 1500 MHz rows (325, 6, 0 and 250, 4, 0). So a
+> Samsung-written G3D PLL table on the same PLL type already runs the VCO
+> at 1300 to 1500 MHz with S = 1. The vendor 3.10 tree for the 5422 also
+> uses S = 1 on other pll_2550 instances (IPLL 666 MHz = P 4, M 222,
+> S 1; SPLL 800 MHz = P 3, M 200, S 1). I do not have the user manual,
+> so I have not checked the rows against its PLL limits.
+> 
+> On the board, clk_summary reports fout_vpll at 650, 700 and 750 MHz,
+> and GPU throughput follows the clock: between a fixed 600 MHz and a
+> fixed 750 MHz, an OpenCL mad4 loop goes from 31.1 to 38.7 GFLOPS and an
+> fp64 loop from 11.2 to 13.9 GFLOPS (ratio 1.24 for both; 1.25
+> expected).
+> 
+> In v2 I will change the 750 MHz row to 250, 4, 1 (the M/P of the
+> 1500 MHz row of the pll_2550 table): same VCO and output, Fref 6
+> instead of 12 MHz, so all three rows reuse an existing M/P pair. I ran
+> that row on the board: fout_vpll and the GPU clock read 750 MHz, the
+> fixed clock results match the old row (fp64 13.8-14.0 GFLOPS at 750
+> MHz, 11.1 at 600 MHz), and a devfreq run between all OPPs showed no GPU
+> faults. The 650 MHz row (325, 6, 1) passed the same test (fp64 12.0
+> GFLOPS). The v2 changelog also describes the clock path and where the
+> values come from.
+
+In my opinion the values should be backed by some usermanual, or at
+least get some sort of ack from Samsung, to try to ensure the values
+will work in all edge cases. It is great that you have tested it, but
+I do not trust that values generated by an LLM, if it cannot provide
+references.
+
+Best regards,
+Henrik Grimler
+
+> Best regards,
+> YJ
+> 
+> -- 
+> Young-Jun Hong from Hiworks
+
 
