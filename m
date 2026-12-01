@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796127006;
-	b=ykrv1ipqWyZbKkdC8tM2WHH1qk73JnSwXVkhS4/UsNiF0u5cXG3rB9SebpaG6oPlV0OH
-	 BstMUtVttwAfHH+o3/bewgdZ6IpI2hPrIE0rFKDicwj7OFmcSjTLypIpRxgqfXFctP92z
-	 +mK+Wyd3J4i0ZXeksdJRwbbnKuVNS3CJWl8ffJyJkMVhU84k4Nk+NAnrlJVwAP0+dcNze
-	 IHVbQVNjIS6EviXo2T2oQhJ/cF0Nq4hA62VGI6O+Bh/vZjYelpEB35pAfMClCOnklwvQs
-	 aN7BPL5hLXPP8Tm8WNEuDFiLr6a8iijKb0WOZgZo6B3YKxRCEglNL0DrH7Jwlpx5PYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127006;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796127042;
+	b=qIoimF53RoLBsuDxChPd4inmBlcoId/eVa97I+z+tCqKHrMhKp7qpZrWUPqF1p5DXlif
+	 QxctR1hjJQpzsxJImFdqsCYWmgIwGttd8e1Ks+MupMwEr1CjD2ErLaxSqBaMRE7LN9CAN
+	 EWxzMw6jBKfrEh1ldQ6TqpAcbQHN6xHXrIdyhBalsYj8V3MtnoB0cQ6xNUnPm6mLFrdk7
+	 kn1s23Wrfiz73G22D+SgHeJmMZyn5Oq0BoUj5m+PBS5Tnh38ude8AdkEBTlsNxdEpFuDM
+	 NrZFgBpa4rQPKgb+H3fkYSzLqU7VwevwEao+wKpjtrknhzePWFvs3KLMYm/19wfSc2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-	b=yYAVt9wXyVg7aBDcbjeUDaeaoTYIWJzXNdpp68stAeySUmECJY4ycrZEITAAdlHUYCwi
-	 A6V8a2KPta3on4dr2KDO8aecXb/Hd2h+C3PVf1jh8hO6IBCrvyjRi8/QQafhfmpIUjArw
-	 1jYi+Bpe6qBcTcfJ+Bl7Mn9K8ameuYz25R/RxeyZlsFwD/DPVkVmB1s9Jq5tJVqeu4bI4
-	 17/eghJ6ucj1Hx/4tS3jMuisbTY1K0ENSz8Rcdd6StvG7TC2IwVh3YMkbWeJYcfZnHspW
-	 jCfgJELidQxvp/IfC/Bu8QAzRdlF/qIjZmW451CcZvNKl2d6GU8DS64Mah231wo376Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=HDk2SkOs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
+	b=ATwK2ODmeu4virUJXmS7jXAXu5EtdPUnKLHp5i1BECHRgzMI4mX0FDXcJUkKkmnI+Wo6
+	 yA6qgx0pISDJu3CcWcE5cTY/f+FIADYyimXmz24N6as+Cd5Z0LVbfEW7fjDv/vewFXhdx
+	 HH6gTwVVTGutBZjWB4SH2jpbI69F65tVPUMA2Aigb8y4HyF1RH1pW7HucWw5Jz4jnaPxv
+	 bc9mPZdH8XmKQqTyU234QKvfReE9XRbbRByEUsq2ztHM7YzSuelCe1RxCvtIQeDUN0P+l
+	 ASH8apGB6Vw0k5fclw582vFYL/I48HLcegYh085JcDuIbo0z+27rBHgTgeF3Ylse/5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzcMfHWo;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09956606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09956606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D75E606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D75E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=HDk2SkOs
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b887ca9f5cso16762206a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:10:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796127003; cv=none;
-        d=google.com; s=arc-20260327;
-        b=He0RH2AY3HLhUZYbhYiDgiLcD3mTOMVi83Vp2b/cFGDNVaQBgTDakTEIdeCcmMQGZK
-         3iv+33XeaHqEhNKvCCXcy4hE41IhX8Ggiwn0NHf9Wk9IMOTQR5X+nXEh0p5vWppno0Vp
-         rzLhbd11JkClogPf3B1qStjTibobhHp3CuYJ9J7w3Blz/7x4cgifVGXJIDhREiXWifSw
-         4jXS0cId31y7PXv9wRsjpUzlpNuj5phcnt76cocaWrWtj1AIkM3zVo0zRTBG3avcxva7
-         WWfJ6n9UX+yGWd8wxGIG8SXwuP5uoLOt8cGadcaQAhoVHQfLdSjP0UF+f9nO3SWNfrcI
-         taeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        fh=/KF9w15JkR40vdvwmKDuhyvtXAkDL7wHIlSikpV8aRY=;
-        b=Bgflw4s8dqjpFU9/REchpIMk41jj3PjNhvvX9XocNDaXO1d7o7lI1CjPHPzcAX7z2s
-         Qg+tDDORni7XyxEup7QO09QUpd0yIVAN5jc0Nb8kNCG8lsb4DreZJkLgqUNKC4/SapiB
-         AIrEYBdDBongt2aZg884j+AveIBwBwfL5AWNB7Trblv1s3ayy4oD830F5PjRTuVpdwce
-         yih9Wht0gROdknUgpXmg1Nco/z0NUt8b5+jIzuZNw624fu8MmRWrpoxvi2n1zmOJBsRS
-         /ibh6TqwgtaNbOYytvnbi0H1m5qTN14KWti1oLVEQTYoeSipKj+awV+9q8RPfPlzzWtG
-         snFQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzcMfHWo
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5198302d38so1165699566b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:10:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796127003; x=1796731803; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        b=HDk2SkOsT4Fi2/6AWxoXrfTN7G6H9b4Q4fpUJkbWm5LMH47T/wjtWkdbd1whdBt00B
-         7MfG2EqhRH2d50Z3nOIUsckzhLz6iXypuF/LW6TBsfUIjfX31z+ObTukAtKjCTHcHzL0
-         92FFD3Xf60TJsQFTAvDuCdPIjzBLxVcX0D+MU=
+        d=gmail.com; s=20260707; t=1796127040; x=1796731840; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
+        b=NzcMfHWonscx6m4b4fGcjvR7KfMm8iZf8pqRAMRdfWxPOqpHOs2Fj6KyDLNbDtIMH0
+         HIfquPhg0G+CHdrRXaNVg4VfSpQ9nOVc04lNjeIbxcchgZMxV48LmDey0aecC6+BkiY7
+         F/RufPuVG3U98INYa4YjxC62a/VwCqQgrIiBwtQbQkrTK3SemveledvG+b+OcmAuxBSE
+         44psvKt7ZLNyn3cEMn2TR80kDfMo2BHANJ0uWTB36Guz7r+5WO/EO1eb1NzdMhPMHPCF
+         tasZDpslhDKFussQmYYh1Lp6A2CkV58f9x+Qt248wfcKTZDmox0OskuZWCnsgx/3W7+A
+         BxeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796127003; x=1796731803;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        b=WcuRiwBPusp9o4NsJS15Qn/7kFOqlxrNI2iVt2MBiNhZK0jmu7bZQqIDqL7jjicTtK
-         NyU7yek2DUM5XAWAwr6iwr/EzkHek5uQ3V+9fleWyK/DKx831pc+dSgVMQxuv3Eozsfp
-         cnbFn/1OXYTzFhiPMS1EmRBKUwMNBd2EWYdE9wfS8PaVf/LqC2FFqRWfmBgmGzzrNJsq
-         XrEXyZ1P+YX8Ov8kBBjrQMHwzCOuJOPZACYmIpqum+j456fl1gCsMbS8yJivIcp7JKZ4
-         YQsOyYgsTVDUgjI6XNfUkPdVwRJhfwxjq+W4226LuaBGfeghaKdUwe3Zk8KQbqRTvgwS
-         GA2w==
-X-Forwarded-Encrypted: i=1; AL+hErFwsQC/iIKKZtjO8H2gCuLCP0diC9WLOjdIGaLovjGPXer+LbqshHKJKZEKcQt8jzdER7a/duVIjDKabgw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cDV199sUnbxoaAW9ibOv0KzpUhPojPA40Qov+POfKXAcKYp0r
-	OZ6G4ZuEaX+79vOOKgO3UmiVxv/6DLxhMTsNO1d1oZlmKOCnj2gR9hE43YNqHlwpIT02TxMW/eM
-	tMIrwuyYcVBt0Z12zVwXpc8iNXqoCR45l+IY/C9F80v4f8dSLmRV/8YBTsKXr
-X-Gm-Gg: AZFdTZfgTkhxJUXGVHrRheEqsBAXn5HAX0yaOA5Hkcp71Nj4Yfms/savw/+LdT1Brd9
-	tJct1xPcNDM0EVGMoj3zKdo2USKKStbSxCkPxohq+2hRTpKlLS6HJZp+MrfOnMoX24e2mX02lkH
-	4muRjOMcaihAv3wLIF43XNvrVWMGiGt1+v2cpmoAVCy2DU4DHlsunc8N/rgmVdhlq78m/mIGlnd
-	+/h0YMKqIS2zDcpqB7/3AofGt6bKdpwczpPXMUDt7kmDc58vt5iiGBblQ38VnrkQ4PXpuSCJEiX
-	pA6AX8GHOT7MhPiY/agepw2Knyu5cGhCYe+nNebKUHlZFjiBHfBbIi1C1dn+r7qkYpJpbiB/Ev1
-	bA0tJViKdDoQfJmCpFe25u7rUMnHiM9Gj8KpTwjztLZM3berm2PkliTpqVbiRFULe8gZ6RY3/Wx
-	iWdhtXkexupkbbhUSvFkWYDk+vRP9WrKVozCueqkdpmkFVEUveifjWURONo59QEQ3FcL6nYC6be
-	x+7
-X-Received: by 2002:a05:6402:4585:b0:6b7:63b7:4e7c with SMTP id
- 4fb4d7f45d1cf-6ba37e8f6cbmr27178037a12.17.1796127003349; Tue, 01 Dec 2026
- 04:10:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796127040; x=1796731840;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
+        b=aDLJ5FbO3xjOe7DrJDfoMfZx/niUco/QUODu2AFnNrw0i+BO9wsc6IWiUVOZ0+4yjr
+         bjON3Ka2gu38zFDK0eUbuyb98Qpbcud9BdUtpw81bLPdqW8lWJoAZikwwyEEEG9Oh0PN
+         egXNRwnAJcrFV+AjhSgPdSyzDPz47paqnc3cFW6gF9vyeWOCdQrqS+y1JbZlN135+E8F
+         Pwc5BN7Jmm+ZVD7aArH2+GdlXicRiAvCWzlkF7AtYsERGsBy02LYv2RgurxML/oJ6zcM
+         ZsGotaxP/fwk2pbeeCwM0GKepq8f1eXK+XLXOhUndalujnMNq5o95odGvL7kM8iE/IP7
+         /SlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFKNBq5vACQgnp/9dXsDpVMMiv6U9SzAft6ZDCZ5H+wAGR8lXBXSzgRT4bvNovsWtvopQzGZm7sA3FZ60M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Pnb6+uotvaF2Of3rPPU5MueMqb6Ocj4zrq1QMFVmRIKdajixj
+	7GWcCLKv0NBYDxmd/QzoanQza20NoHmFj6l0T24FTqrCPjTwi51ZMHxy
+X-Gm-Gg: AZFdTZdd3Ka7bmSmzjoKPBCB4lyWEVE1nxZFNRvLwXgWApHAlWA9lopcgqsGUJCXEiN
+	I9G3fhpLGG9imOueyDruesMmMIAoVZGTa0OEYuWFTfyrT2zh2oY/vFHSe/PYJ/kGYL9H903/7ua
+	nqStSao+NwP88Dr+XrqXc8aGnqbMud13YWqWGgdB4YDCE2vScY6H4plOmN6XQqeJTU3ZiMmmnh6
+	hM4s0d352KQbgZXepTyUY+M2LrNaVFwNpQW/He6ML7YgobYHSF9zYSq7366mZ9Fcr0HqU2FC1B1
+	nvetVQPorP8iJPLOzKR+l35y/vQCtWxnVYI0XXG9Sue4TLVBjca4WiVfp3MYaV1COlfniz4tc18
+	kF1A/WZzVc/1M8Jlk7HybaryU6MErqt4CjY9/z6IzGXeTQNBPSuVDUtZKXhOH+2Ijm0smjrghxV
+	1PGlIhFftFH8Poi2Lgg37hnypPYnZcVwx2Dd+c3n5WySpDFnf+1/o3NvCFtzxuqtbSm7NSw0Gs5
+	oXE+lYvH4qUKFrvNyFEguEQfxrM5iK+3Dg6DWm7UtRU+RM+bQP+7Te5cOjX0QMBa6SUqPbIUtJo
+	twl1+97P+vBHc6m38zoOD/iJ+VgKQtVVyDV3/n235PXZKFA=
+X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2338950866b.31.1796127039676;
+        Tue, 01 Dec 2026 04:10:39 -0800 (PST)
+Received: from localhost.localdomain (luna.k.pl. [193.239.59.185])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef9244sm624517166b.28.2026.12.01.04.10.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:10:39 -0800 (PST)
+From: Kyrylo Biryuk <illofspeed@gmail.com>
+To: dm-devel@lists.linux.dev
+Cc: agk@redhat.com,
+	snitzer@kernel.org,
+	mpatocka@redhat.com,
+	bmarzins@redhat.com,
+	dlemoal@kernel.org,
+	shinichiro.kawasaki@wdc.com,
+	hare@suse.de,
+	hare@kernel.org,
+	song@kernel.org,
+	yukuai@fygo.io,
+	magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	john.garry@linux.dev,
+	abd.masalkhi@gmail.com,
+	linux-block@vger.kernel.org,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/1] dm-table: dm-zoned refuses md RAID1/RAID0 as its regular device
+Date: Tue,  1 Dec 2026 13:10:36 +0100
+Message-ID: <20261201121037.366367-1-illofspeed@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,240 +109,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128033737.467966-1-piyus@iiitd.ac.in> <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
-In-Reply-To: <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Tue, 1 Dec 2026 17:39:50 +0530
-X-Gm-Features: Aa3M54o4xENfTii2VGw90u_6a85ByQoR_KD06bYYj-WL6zf1wWpLKCQZs0-RfhY
-Message-ID: <CADq=QSxU5z03R4Ej-TMyFDQkdrb=1Coy3Vf63WOhB2O1x4yK-A@mail.gmail.com>
-Subject: Re: [PATCH net] net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Allison,
+Hi,
 
-Thanks for the review! We have submitted a new patch that addresses
-the issues mentioned in your review. Kindly check.
+dm-zoned can no longer be set up with an md RAID1 array (since v7.3 and
+7.2.y) or an md RAID0 array (since v6.17) as its regular device, next to a
+host-managed drive with 256 MiB zones. The table load fails with
 
-https://lore.kernel.org/all/20261201120335.3527546-1-piyus@iiitd.ac.in/
+  device-mapper: table: 253:0: zone sectors is not consistent across all zoned devices
+  device-mapper: core: Cannot calculate initial queue limits
+  device-mapper: ioctl: unable to set up device queue for new table.
 
-Best regards,
-Piyus Kedia
-Kapil Vaswani
+I think the problem is in dm_calculate_queue_limits(), not in md, and
+patch 1/1 is a proposed fix. I first hit this on a 7.2.10 kernel with
+real drives (an md RAID1 of two SSD partitions as the regular device, a
+host-managed HDD with 256 MiB zones) and reproduced it on vanilla 7.3.6
+and 7.4-rc5 in a VM.
 
-On Mon, Nov 30, 2026 at 11:49=E2=80=AFAM Allison Henderson <achender@kernel=
-.org> wrote:
->
-> Hi Piyus,
->
-> Thanks for the patch. The Sashiko review for this one didn't get mailed o=
-ut, so you may not have seen it:
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128033737.467966=
--1-piyus%40iiitd.ac.in
->
-> Comments below:
->
->
-> On Sat, 2026-11-28 at 09:07 +0530, Piyus Kedia wrote:
-> > rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
-> > clears ic->i_cm_id afterwards:
-> >
-> >       rdma_destroy_id(ic->i_cm_id);
-> >       if (ic->rds_ibdev)
-> >               rds_ib_remove_conn(ic->rds_ibdev, conn);
-> >       ic->i_cm_id =3D NULL;
-> >
-> > rds_ib_remove_conn() takes locks and can sleep, so the pointer is left
-> > pointing at freed memory for a while.  Both FRMR paths read it with
-> > nothing that excludes this teardown - rds_ib_get_mr() from sendmsg()'s
-> > RDS_CMSG_RDMA_MAP handling, and rds_ib_unreg_frmr() from the MR pool
-> > flush - and the NULL test in rds_ib_unreg_frmr() does not help, because
-> > the pointer is not NULL, it is dangling:
-> >
-> >   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
-> >   Read of size 8 at addr ffff888022d67010
-> >    rds_ib_unreg_frmr+0x119/0x860
-> >    rds_ib_flush_mr_pool+0x685/0x9f0
-> >    rds_ib_flush_mrs+0x57/0xc0
-> >    rds_release+0xc9/0x220
-> >    __sock_release+0x65/0x160
-> >
-> >   Allocated by task 37:
-> >    __rdma_create_id+0x48/0x4f0
-> >    __rdma_create_kernel_id+0x3c/0x80
-> >    rds_ib_conn_path_connect+0xfa/0x320
-> >
-> >   Freed by task 9508:
-> >    kfree+0x1c7/0x660
-> >    rds_ib_conn_path_shutdown+0xc2b/0xd30
-> >    rds_conn_shutdown+0x3ca/0x940
-> >
-> > The same dangling pointer reaches the registration side, where a fuzzer
-> > found it posting a work request to the QP of a cm_id already destroyed =
--
-> > rxe reports that as "qp has been destroyed" from its own
-> > WARN_ON_ONCE(!qp->valid) and then faults on qp->state_lock.
->
-> The rxe "qp has been destroyed" crash doesn't look like it comes from the
-> freed cm_id. rdma_destroy_qp() frees the QP and clears id->qp well before
-> rdma_destroy_id(), so that post went through a live cm_id. The new check =
-in
-> rds_ib_post_reg_frmr() doesn't close that. So please either drop that cla=
-im
-> from the commit message or fix it separately.
->
-> >
-> > Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
-> > rather than freed memory, and check the pointer in rds_ib_post_reg_frmr=
-()
-> > the way rds_ib_unreg_frmr() already does - it is the one FRMR site that
-> > dereferenced it without a test.
-> >
-> > This does not serialise the two sides: a reader that has already loaded=
- a
-> > non-NULL pointer can still be preempted before using it.  Closing that
-> > would mean giving the registration path the exclusion the other users o=
-f
-> > ic->i_cm_id have, which is a larger change than this one.
-> >
-> > We found this with a syzkaller-based fuzzing harness driven by an AI to=
-ol.
-> >
-> > Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registr=
-ation mode")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
->
-> Nit: as written, the sob chain says Kapil handled the patch before its au=
-thor did. If
-> Kapil co-developed this, his Signed-off-by needs a Co-developed-by ahead =
-of it.
->
-> > ---
-> >  net/rds/ib_cm.c   | 12 ++++++++++--
-> >  net/rds/ib_frmr.c | 12 +++++++++++-
-> >  2 files changed, 21 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> > index 16bfeaaf3b97..17d748f08607 100644
-> > --- a/net/rds/ib_cm.c
-> > +++ b/net/rds/ib_cm.c
-> > @@ -1077,6 +1077,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
-th *cp)
-> >  {
-> >       struct rds_connection *conn =3D cp->cp_conn;
-> >       struct rds_ib_connection *ic =3D conn->c_transport_data;
-> > +     struct rdma_cm_id *cm_id;
-> >       int err =3D 0;
-> >
-> >       rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
-> > @@ -1178,7 +1179,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
-ath *cp)
-> >               if (ic->i_recvs)
-> >                       rds_ib_recv_clear_ring(ic);
-> >
-> > -             rdma_destroy_id(ic->i_cm_id);
-> > +             /* Clear the pointer before freeing what it points at.
-> > +              * rds_ib_unreg_frmr() and rds_ib_get_mr() read ic->i_cm_=
-id
-> > +              * without holding anything that excludes this teardown, =
-and
-> > +              * rds_ib_remove_conn() below can sleep, so a pointer lef=
-t
-> > +              * behind here is one they dereference after the free.
->
-> rds_ib_remove_conn() doesn't sleep, it only takes spinlocks, so the "can =
-sleep"
-> part should be reworded here and in the commit message. Also, the load an=
-d NULL
-> check are in rds_ib_post_inv(), not rds_ib_unreg_frmr(), so this comment,=
- the one
-> in rds_ib_post_reg_frmr() and the commit message should refer to that ins=
-tead.
->
->
-> > +              */
-> > +             cm_id =3D ic->i_cm_id;
-> > +             ic->i_cm_id =3D NULL;
->
-> Since the readers are lockless, please use WRITE_ONCE() for the store and=
- a
-> single READ_ONCE() snapshot in the readers (rds_ib_get_mr() currently loa=
-ds
-> ic->i_cm_id twice). Also, the same free-then-clear ordering appears on bo=
-th
-> error paths in rds_ib_conn_path_connect(), so please apply the same chang=
-e
-> there.
->
->
-> > +             rdma_destroy_id(cm_id);
->
-> >
-> >               /*
-> >                * Move connection back to the nodev list.
-> > @@ -1186,7 +1195,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
-th *cp)
-> >               if (ic->rds_ibdev)
-> >                       rds_ib_remove_conn(ic->rds_ibdev, conn);
-> >
-> > -             ic->i_cm_id =3D NULL;
-> >               ic->i_pd =3D NULL;
-> >               ic->i_send_cq =3D NULL;
-> >               ic->i_recv_cq =3D NULL;
-> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> > index 8397aa4a17ac..09e732ac2324 100644
-> > --- a/net/rds/ib_frmr.c
-> > +++ b/net/rds/ib_frmr.c
-> > @@ -124,6 +124,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *i=
-bmr)
-> >  {
-> >       struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> >       struct ib_reg_wr reg_wr;
-> > +     struct rdma_cm_id *i_cm_id;
-> >       int ret, off =3D 0;
-> >
-> >       while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
-> > @@ -164,7 +165,16 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *=
-ibmr)
-> >                       IB_ACCESS_REMOTE_WRITE;
-> >       reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
-> >
-> > -     ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-> > +     /* Check it the way rds_ib_unreg_frmr() does: the teardown clears
-> > +      * ic->i_cm_id, and nothing here excludes it.
-> > +      */
-> > +     i_cm_id =3D ibmr->ic->i_cm_id;
-> > +     if (!i_cm_id || !i_cm_id->qp) {
-> > +             rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
-> > +             ret =3D -ECONNABORTED;
->
-> This should return -ENODEV like rds_ib_get_mr() does, so that sendmsg() g=
-ets
-> -EAGAIN and a reconnect is started.
->
-> > +             goto out_inc;
-> > +     }
-> > +     ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
-> >       if (unlikely(ret)) {
-> >               /* Failure here can be because of -ENOMEM as well */
-> >               rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
->
-> Lastly, the CI shows a conflict with commit 5b61d9aed8f6 ("net/rds: give
-> cm_id->context a reference on its  connection") in net-next. This patch t=
-argets
-> net, but we should mention the conflict below the --- in v2 so the mainta=
-iners
-> know to expect it.
->
-> Thanks for working on this!
-> Allison
->
+What changed in md: commit 86d801e895b8 ("md/raid1: restrict atomic
+write limits and handle runtime constraints", v7.3-rc1, also in
+linux-7.2.y) makes raid1_set_limits() start from lim.chunk_sectors =
+BARRIER_UNIT_SECTOR_SIZE (131072 sectors, 64 MiB) before it stacks the
+members' limits, so an md RAID1 of ordinary members reports 131072, and
+commit 4b8beba60d32 ("md/raid0: set chunk_sectors limit", v6.17-rc1)
+sets it to the chunk size on md RAID0. Any regular device whose
+chunk_sectors is non-zero and not a multiple of the zone size fails in
+the same way: tested md RAID1, md RAID0 with a 512 KiB chunk, and
+dm-linear on top of md RAID1; by the same mechanism, not tested, md
+RAID10 and RAID5, dm-stripe and NVMe namespaces with NOIOB.
+
+Where it goes wrong (7.4-rc5 line numbers):
+
+ 1. dm_calculate_queue_limits() stacks all devices of the target into
+    ti_limits via dmz_iterate_devices(), regular device first.
+    blk_stack_limits() combines chunk_sectors with gcd(), so
+    gcd(131072 (md RAID1), 524288 (256 MiB zones)) = 131072.
+    BLK_FEAT_ZONED is inherited from the zoned device.
+ 2. dm-table.c:1819 stores zone_sectors = ti_limits.chunk_sectors, i.e.
+    131072. This happens before the target's .io_hints runs, on purpose
+    (see the comment above dm-table.c:1866).
+ 3. dmz_io_hints() (dm-zoned-target.c:1008) sets chunk_sectors back to
+    the zone size and clears BLK_FEAT_ZONED, so the assignment from the
+    final limits at dm-table.c:1872 is skipped and zone_sectors stays
+    131072.
+ 4. validate_hardware_zoned() calls device_not_matches_zone_sectors(),
+    which compares bdev_zone_sectors() of the zoned device (524288) with
+    131072 and fails (dm-table.c:1767).
+
+On a zoned device chunk_sectors is the zone size, but on a regular
+device it is only an I/O boundary, so the gcd over all devices is not a
+zone size as soon as a regular device carries a smaller non-zero value.
+dm core already reads the zone size from the zoned device everywhere
+else (device_area_is_invalid(), device_not_matches_zone_sectors()), and
+so does dm-zoned (dmz_fixup_devices()); the patch makes this one place
+do the same: it takes the zone size from the first zoned device of the
+target. All zoned devices of the table must still have that zone size,
+and tables whose final limits are zoned (linear, crypt, flakey and the
+other DM_TARGET_ZONED_HM targets) still take it from the final limits.
+
+Why not elsewhere: a dm-zoned .io_hints change cannot work, because the
+value is captured before .io_hints runs, and changing md alone would
+leave RAID0/10/5, dm-stripe and NVMe NOIOB. A dm-raid (LVM raid1) LV is
+not affected because raid1_run() calls raid1_set_limits() only if
+!mddev_is_dm().
+
+Results before the patch (x86_64 KVM guest, Debian 13 userspace,
+vanilla kernels from defconfig plus md, dm-zoned and null_blk as
+modules; start of the dm-zoned target with the regular device first):
+
+  kernel                       md     md      plain  LVM raid1  dm-linear
+                               RAID1  RAID0   loop   LV         on md RAID1
+  Debian 6.12.118 (cloud)      ok     ok (*)  ok     ok         ok
+  7.3.6 (kernel.org tarball)   FAIL   FAIL    ok     ok         FAIL
+  7.4-rc5 (torvalds snapshot)  FAIL   FAIL    ok     ok         FAIL
+
+  (*) on 6.12.118 md RAID0 reports chunk_sectors 0.
+
+The patch, on v7.4-rc5 with KASAN (generic, inline), PROVE_LOCKING and
+DEBUG_ATOMIC_SLEEP, same kernel with the unpatched and the patched
+dm-mod in a KVM guest; zoned devices are zoned null_blk, regular devices
+loop-backed:
+
+  case                                          unpatched  patched
+  dm-zoned + md RAID1 (256 MiB zones)           refused    starts, I/O ok
+  dm-zoned + md RAID0, 512 KiB chunk            refused    starts, I/O ok
+  dm-zoned + dm-linear on md RAID1              refused    starts, I/O ok
+  dm-zoned + md RAID1 + two zoned devices       refused    starts
+  dm-zoned + loop, LVM raid1 LV, or md RAID1
+    with 32 MiB zones (controls)                starts     starts
+  dm-zoned on one zoned device only             starts     starts
+  dm-zoned, zoned devices of different sizes    refused    refused (a)
+  dm-linear, zoned devices of different sizes   refused    refused
+  dm-linear, zoned + regular device             refused    refused
+  dm-linear, not zone aligned                   refused    refused
+  dm-linear, dm-crypt, dm-flakey on a zoned
+    device: zoned model, zone size, nr_zones    = device   = device
+
+  "I/O ok": ext4 on the target, 256 MiB written, suspend/resume while
+  mounted, remount, checksum equal (the controls passed this on both
+  kernels). In the cases started by the reproduction script (the first
+  three rows and the controls), the same table was then loaded again and
+  resumed; the target's limits stayed chunk_sectors = zone size, not
+  zoned. dm-crypt also wrote and read back 16 MiB
+  through the zone write pointer.
+  (a) refused by the dm-zoned constructor ("Zone nr sectors mismatch")
+  before dm-table checks anything.
+
+No KASAN, lockdep or might_sleep reports; the kernel stayed untainted
+and lockdep stayed enabled in both runs. checkpatch --strict: one
+warning, for the quoted kernel log line.
+
+Not tested: md RAID10/RAID5, dm-stripe or NVMe as the regular device,
+real NVMe members with atomic write limits, stable kernels at run time,
+blktests and the dm-zoned-tools tests, and a table where the changed
+line itself refuses (the dm-zoned constructor refuses mismatched zone
+sizes first).
+
+Reproduction, on a disposable test VM (root; kernel with null_blk, md,
+loop and dm-zoned; mdadm 4.4, dm-zoned-tools 2.2.2):
+
+  modprobe null_blk nr_devices=0; modprobe loop; modprobe dm-zoned
+  mount -t configfs none /sys/kernel/config 2>/dev/null
+  d=/sys/kernel/config/nullb/zt; mkdir $d
+  echo 32768 > $d/size; echo 4096 > $d/blocksize
+  echo 1 > $d/memory_backed; echo 1 > $d/zoned
+  echo 256 > $d/zone_size; echo 0 > $d/zone_nr_conv; echo 1 > $d/power
+  w=$(mktemp -d); truncate -s 4G $w/a.img $w/b.img
+  A=$(losetup -f --show $w/a.img); B=$(losetup -f --show $w/b.img)
+  mdadm --create /dev/md/zt --run --level=1 --raid-devices=2 \
+        --bitmap=none --assume-clean $A $B
+  M=$(readlink -f /dev/md/zt)
+  cat /sys/block/${M#/dev/}/queue/chunk_sectors  # 131072
+  dmzadm --format $M /dev/zt --force
+  dmzadm --start $M /dev/zt                      # fails as above
+
+The script I used for all cases (RAID1, RAID0, plain loop, LVM raid1,
+dm-linear on RAID1, with cleanup) is available on request.
+
+Workaround until then: an LVM raid1 LV (dm-raid) or a plain partition
+as the regular device, as long as it reports chunk_sectors 0 or a
+multiple of the zone size. A dm-linear over md RAID1 does not help.
+
+Questions:
+
+ 1. Fixes: patch 1/1 names 2d669ceb69c2 ("dm table: Fix zoned model
+    check and zone sectors check"). That commit introduced
+    DM_TARGET_MIXED_ZONED_MODEL and made the zone size check skip
+    regular devices, but kept the stacked chunk_sectors as the reference
+    zone size, which is the logic the patch amends. This is from reading
+    the history, not a bisect; please say if another commit fits
+    better.
+ 2. Stable: "Cc: stable # 6.18.x". The md RAID0/RAID10 and dm-stripe
+    triggers are in v6.17 and later, md RAID5 in v7.1 and later, and md
+    RAID1 in v7.3 and 7.2.y; the patch applies to 6.18.y, 7.2.y and
+    7.3.y. On 6.12.y (it applies there too) the only trigger I know of is
+    an NVMe namespace that reports NOIOB, which I have not tested, so I
+    left it out; say if you want it widened. Older trees need a separate
+    backport (different context); I can do one if wanted.
+ 3. FYI for linux-raid: independently of this fix, is chunk_sectors the
+    right limit for raid1's barrier unit? It makes a mirror report a
+    64 MiB "chunk" to everything stacked on top of it. The dm fix is
+    needed either way.
+
+Based on v7.4-rc5; the patch also applies to linux-dm for-next and to
+current mainline.
+
+I used LLM coding assistants (Claude Code for the root-cause analysis
+and drafts of the code, the changelog, this report and the test
+harness; OpenAI, Google Gemini and GitHub Copilot models for reviews).
+I reviewed the code and changed it where needed, and I am responsible
+for this patch.
+
+Kyrylo Biryuk (1):
+  dm-table: take the zone size from the zoned devices of a target
+
+ drivers/md/dm-table.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
+
