@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796116656;
-	b=on++G5MIylydTpc2SU3b34spP8tQLK4ucX2KFWh7bFwvDY9hb0pMv5Q5RDUWdZS0yZnb
-	 w5BFsVjGijd3FJoAkwtk5MN/AFayd06truAkKmmt8fRBYQRwjZdf+eCM5NAiI3uBaLDED
-	 Id04t3YGzXr8bepW2v1EuIJDM/FAwpy+pvS+RTliPNgbTM33sVC4sfIk1lUGTwky46iEN
-	 IWSXgoVtkL+c0Q/b4NtL5kBzMv0+YovZl2nt7Y1T//LUnnOHxgTWFvt510JCISQ98S8/b
-	 vkZj7vO0zghf2G5JpSRIL+OWp/5W/210BVO3JTEcFFRoLoh6wfp9DQ5C8Xz5PjUNWXw==
+	b=q5Lk0Bvd8XQVYdMDheM7TtCEFo3nYx8ab+oU7+tX0sKY7K1QUvY9OaEqmH0/XA1Agv4b
+	 deDzVhOa5c9YLjLD9F2jl06L7GDqRJHkhcZDtd4ksMO3n8qxnzYqNh3PrY2t8bLtJF0Xt
+	 OjW7Dgy9Oqx8WuJEz9Fmj2gfdfHfqL6X8Q2SKSbDJrvONbvUSGx9XONjWzvMQF0fW8WTm
+	 6YcupPC+TTONenSUGik4SnBDDUmzWfZTiMtdNuydzYmrF/DvYZ8i/WOn4BpLSunF6e6Gb
+	 u8YV4uZieJxJt1kENc0xz1wvpcqhhFbHU/qJQQuO/T9mSQhdRdLzTqpteJLAS896BTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796116656;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RA5cRfvLgjxyN8MOK5tPDXfq4Uk3r/GIQo4k9uPncH8=;
-	b=2Uu5tOtG9TM+yvChKuQkSvvGKTsT/TQwK1oys+kNLdWb0ThBzlhyE/THGpuMUFJBeJJR
-	 pfvDakVN8Nxhtfs/kbz4s2dN0iqJuxjNcVuORWtGGRRgpEzRBfrFuhwxMNWKMTTs0jjjx
-	 0Vct/C/X/nuqVO6by8/CgUQGsb/elFXXP7PUgEQJGBe4vF6Di1ZYmkaQdl/qORaaz6tG8
-	 m0qAQNIKY3CkqIDc70gSrqm8LRCd+UGF8Xp+tdXf34ThekIe1hFE6CHVpQxSRjxad5mZD
-	 P6cLSOqUu/mYy0tp3RV6c6MpVYDUMv590ODSKPyz+6cVb+9f1MlImLc4dKNwPtWfPRQ==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SjjrfTUSQ+cIbuqyCBLSPfpuG2I+MpcYL/bSAKke3H8=;
+	b=18WZbIeNnIA5cb5RvUWa+n2+OW0f4cF3J7fLj8jjA67r+6BRpAan9xVB0L6jXPDg7Og5
+	 VtFQp3NQXeNX9I0cjku2ttrT4qIRvmgfGKdmgYhQrxX2WtTKeeYYv5hfTxrz5wYeP8bJl
+	 D8d03RR7elIfcA+Gnp/shXOWineiMdKRXIVFID5cn/0dbzph3gijqpg1SZDtrNcBRa1R9
+	 hg0JBK7s5ZNhSXVIbzLU5IdZFu2ddYkXr+57bHn5StEmo2WuJsaaC2nMpsIvn7n1JLO4d
+	 1dz3+/vDGMbY6DbTNidqYepnL6KEkLYrF/grPruKX8ke+sXqgYkeJ2lxT34uJnq/vdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="U4/TUEpU";
-	arc=none smtp.remote-ip=115.124.28.4
-Received: from out28-4.mail.aliyun.com (out28-4.mail.aliyun.com [115.124.28.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQg26dtI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2B6606A329;
-	Tue,  1 Dec 2026 09:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2B6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A556606A69B;
+	Tue,  1 Dec 2026 09:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U4/TUEpU
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796116646; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RA5cRfvLgjxyN8MOK5tPDXfq4Uk3r/GIQo4k9uPncH8=;
-	b=U4/TUEpUqlf8TtHTzJxnUAjB3nmg8Wqt5/8STNT067LlL6AFU1HsIGTommasScL3Rrk27J2fratTkB/7EEzC1BonVk4JbNSuNkj2ZLDXfDPjgNxNeVG1MRKP/B6Ow7F3Vaik/d/FoUgOMPL8e7uw2kJTUbM7GaVS8PxQ3cS5ak0=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04534032|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00746372-0.000417409-0.992119;FP=3725831658881942771|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kE3zImN_1796116645;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3zImN_1796116645 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:17:26 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	jasowangio@gmail.com,
-	eperezma@redhat.com
-Cc: stable@vger.kernel.org,
-	fan.jiaming@hotmail.com,
-	xiongweimin@kylinos.cn,
-	xieyongji@bytedance.com,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
-Date: Tue,  1 Dec 2026 17:17:22 +0800
-Message-ID: <20261201091722.46805-3-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201091722.46805-1-fangxy@xiaopeng.com>
-References: <20261201091722.46805-1-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQg26dtI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689F51F000C1;
+	Tue,  1 Dec 2026 09:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116656;
+	bh=SjjrfTUSQ+cIbuqyCBLSPfpuG2I+MpcYL/bSAKke3H8=;
+	h=From:To:Cc:Subject:Date;
+	b=DQg26dtIaQBHzFvDvRKIMPuHlXJ0znRS0lueHwJz8H6qxcc/y/R4JKM+J/f3QqiYP
+	 /T+r7MlfxdfKQX+iTFwqO2eqL6ZhskmBQrLoxNnFPdB3V89V9FU7DLprwIK9nriWg/
+	 47axI63y+nN2kcvSrul1bHbyP4mkPhOWPVeVUwy2asR9X5RbX8XtRtAMMk1Jlkze2J
+	 9wdM4oZSjUyDk66eiO9/8hI33mIYW7iMLOvF4bMHLqo1mjNaE1X6/gwmcAfSZk64br
+	 cMjN9Flso0noEWNosXYxJ2sQ0fikIijz7oAItqIk+AluXeAItd4vOp7aRH8a+AJ8Iq
+	 Rm/oYa/14ghnA==
+From: Philipp Stanner <phasta@kernel.org>
+To: Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+	Shahyan Soltani <shahyan.soltani@amd.com>,
+	Ruslan Vagner <rusya92266@gmail.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Gustavo Padovan <gustavo.padovan@collabora.com>,
+	Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org
+Subject: [PATCH v2 0/3] dma-fence: Properly order timestamps
+Date: Tue,  1 Dec 2026 10:17:10 +0100
+Message-ID: <20261201091712.716354-2-phasta@kernel.org>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,93 +77,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-find_vma() returns the first VMA whose vm_end is past the address and
-says nothing about vm_start.  When uaddr lies in an unmapped gap,
-vhost_vdpa_va_map() uses that VMA anyway: uaddr - vma->vm_start
-wraps in u64 arithmetic, so map_file->offset becomes a file offset
-that belongs to no VMA, and map_size counts the gap towards it.
+Changes in v2:
+  - Expand commit messages. (Tvrtko)
+  - Avoid "hotfix" rhetoric. (Danilo)
 
-Measured on v7.4-rc5: a request whose uaddr lies in a gap below a
-file-backed VMA reaches the parent as dma_map with
-offset=0xfffffffffffff000, and vhost_vdpa_map() has already added the
-range to the IOTLB at that point, so the address space ends up
-mapping bytes that no VMA backs.
+I propose stuffing these hotfixes into the stable kernel / misc-fixes
+while we move on on misc-next with a more proper solution. I'll post a
+series for that soonish, too.
 
-Use vma_lookup(), which returns a VMA only when it holds the address:
-unmapped bytes then fail the request with -EINVAL, as they do on the
-physical address path, where pin_user_pages() cannot pin what no VMA
-covers.  When the first lookup fails, map_iova is still iova, so the
-rollback calls vhost_vdpa_unmap() with size 0: that is what the
-previous patch of this series closes.
+P.
 
-Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
-Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-Base: v7.4-rc5.
+Philipp Stanner (3):
+  dma-buf: dma-fence: Fix timestamp misordering
+  drm/sched: Prevent overwrite of non-existing timestamp
+  drm/amdgpu: Fix timestamp misordering
 
-Changes since v2:
-- use vma_lookup() instead of skipping the gap, following Jiaming
-  Fan: skipping leaves a request with a hole in the middle partly
-  mapped, and userspace has no way to tell that from a request that
-  was mapped in full.
-- drop the check for a gap covering the whole request, since
-  vma_lookup() cannot return a VMA starting above uaddr.
-- the zero-size rollback is no longer left to another thread: it is
-  patch 1 of this series and it has to come first.
+ drivers/dma-buf/dma-fence.c             |  9 +++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |  4 ++--
+ drivers/gpu/drm/scheduler/sched_main.c  | 15 +++++++++++++--
+ include/linux/dma-fence.h               |  6 +++++-
+ 4 files changed, 29 insertions(+), 5 deletions(-)
 
-Boundary analysis:
- - vma_lookup() returns a VMA only for vm_start <= uaddr < vm_end,
-   so uaddr - vm_start stays in [0, vm_end - vm_start) and cannot
-   wrap, and map_size = min(size, vm_end - uaddr) is between 1 and
-   size: the loop still advances on every iteration.
- - a VMA that begins exactly at uaddr is returned, so a request
-   spanning two adjacent VMAs is still mapped as two segments, each
-   with the file offset of its own VMA.
- - the lookup runs under the mmap_read_lock that the function
-   already takes.
- - for a request that lies inside one VMA nothing changes at all.
- - behaviour change: a request whose remaining bytes fall in a gap
-   now fails as a whole with -EINVAL instead of succeeding with the
-   gap left out.  Measured on v7.4-rc5 with patch 1 applied: a one
-   page UPDATE with uaddr 0x1000 below a shared file-backed VMA was
-   mapped at file offset 0xfffffffffffff000, and a three page UPDATE
-   spanning VMA-gap-VMA was mapped in two segments, the second one at
-   that offset; both now return -EINVAL, and the segment mapped
-   before the gap is rolled back with its real size.
 
-Testing:
- - QEMU/KVM, the same four vhost_vdpa.ko states as in patch 1: the
-   underflowed file offset (offset=0xfffffffffffff000) shows up in
-   the parent's dma_map calls twice without this patch and not at all
-   with it.
- - a request that spans two adjacent VMAs is still mapped as two
-   segments, each with the offset of its own VMA, unchanged in all
-   four states.
- - patch 1 has to precede this one: with this patch alone, the
-   request that fails on a gap takes every mapping of the address
-   space with it, which is what patch 1 prevents.
- - the defect is silent: the states without this patch show it with
-   no WARNING, BUG or Oops, and the fix adds none.
-
- drivers/vhost/vdpa.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index 6cddd50..ac67e7e 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1152,7 +1152,7 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
- 	mmap_read_lock(dev->mm);
- 
- 	while (size) {
--		vma = find_vma(dev->mm, uaddr);
-+		vma = vma_lookup(dev->mm, uaddr);
- 		if (!vma) {
- 			ret = -EINVAL;
- 			break;
+base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
 -- 
-2.50.1
+2.56.0
 
