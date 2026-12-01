@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096510;
-	b=XR+HSOaQ0mtZ3wjT6E+WAahyfnN+OpoZdad1eyi79Z7VGpgmG5laZO34t68EJpMjJbxo
-	 ZMzBThSln4mbzAfnKQWGEUfkfEaQPjL1aZVF2T8MwfiMlc0IohplL2GDf495DKwz2zzDj
-	 HFIEQ6/+GxOUucAoQgL769nBKJBXTyWYJ4LhAAUHuiCE21+3twWgWjqIqYu9XEpGYjod1
-	 Ic537XCWRw0YXbyqqQAGj2KydcXpiWMFFtPRga9TCxCMAWtHdyK6xbr5kM7yG2l95OHJK
-	 FUt5qMAY9gnnrMmulbnmCngzDovyiQat3xTm+26UyPTqcDqCWyAaZ/qzxdDmNKb3KFg==
+	t=1796096511;
+	b=1sGOx590uQmivQacnpzU5stDu0j5Je7EEANVXplXwOHAHlw1zeRGCzARLDU4sBEW5h2S
+	 jrpuqAwLT4gCivXcL+tYoCm7AftQAKDoGjt3lu0Nkbv7WhHhdWTQQN2dWiF1k4iwj7IgN
+	 cFv7jLwrpsplDunKsBiv/DnaIsmTgKQSRqZhhbWr0H+ZuREVFNiPb86gwBAefCDweUcjR
+	 QfoIYTubIJottCEGIj78gPeFidlQDF+fbf+INBERhIC6a+ZTR7O3lwhrj6plOYNgPQWKv
+	 AuVS4xj0LdUAD8o/0OsmUK8dW+GTqbxcEvGTCOHqTfuAgBpE7R3TRzdA9j9PBC8f74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
-	b=Qxvd8Rhp2Ji0FXbgUzbG4yWMkzZjykDw1xR5FIv/dT9E+Rl3s1UzF7jZW9NfPb9KbRBq
-	 yiRiIXHn1YBeMBEIxFtjurENmbJB72EEbonLmPr+HuPsG/QLyHUyabPDSlEz2X9ZFC5Mf
-	 dBtIVFxobv+OGGZ2cFm+wyXMCIS34/gOPdG1cauZdBrK5LKVmefPDJkjsWZEwjxwJMYsX
-	 Qdygb8hwb5fkhTrHazOjWqzCALpcvGo9NX7AH9wbyJSFVxaG5//almmEfA1srMW9h6hvd
-	 iYePIs6HJvFYRiSRuy32QwrARcwmGrnzeECquR5QVTQirrwq1VVNGiqBKprX0MpxoUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	b=q9ox4qP09/zUK9t6xmzn8D8cW9+vlC2JLEOgtaLNKtYxP6koOVLNTtFm6qZW/meNfJX2
+	 ltnWwAc3ZrgV/563TufBPrtmIHzItkJxpGdOEFHzwIwvzxjcM7qnMbej41CiEbuqvwXjv
+	 +nQKGIwiLW0BwJJr95rzgIQ32MQPEjPRmLwUAD2GO4Sl1md2QSOOXY3g5se/S73/ZI/5s
+	 AtqMUCQjEPdgHqhfi3IBLHbpOWQOGO5gKzC8fxlk4Z5/QGdH1UZLLKFl9tjxZbFmWb25Y
+	 B8goZbuNhf+EhjuKvFEc42FZNDtfkdPXBK9GTjvY+48+wZP1LYmuux6ZENypZJZjMEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZpIfLb4;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cvf/ljam";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2500F606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2500F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D77F606A331;
+	Tue,  1 Dec 2026 03:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZpIfLb4
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b2566b798so1030231eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:41:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796096509; x=1796701309; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
-        b=iZpIfLb41svIw22k9Iu9rdSSldzxWTkqFTzVGo19EjZxWF14SbU75kItQNmgVTNl6v
-         kLWghX3lLLUtnzS5pJJ9UF0n2Hp67hnihWHYvYCeYM9cCFmlawMDQVpML6PGSYz2+6oA
-         ujZcFewD1mftCtewjssUUXGP+4G36A6WYi0dmaJ+vUr3Ldtw+DmfstmoGjdMkoD8xwB2
-         WuDuUPsKdeaPyQGCxA2A3Uv90SO52ixgizpleYNqHF12llCPh1FLushXJpvPehSVGq4Y
-         saNGUwvwvlcEw/rplFgglZgCk7fWdHuMCHOdND6RQtS5x+Y8xaYix7dQ8JwPf+vyohd3
-         WYFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796096509; x=1796701309;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
-        b=UQCnyjOduqlfW8BoFWM6Ws26h2yLYqxU+Zi83iojUNTaV1ZM31Hx4jSNuH42Qf61Id
-         4+JRxE2TeiDlSJuHZjFVykq4nDDeeF3UokVNw0rTYpdvvXi6UK4u3sLzIfDus1l+nF8U
-         6QFHQJzmDYtow8FILAWN2H837kdycaqv+nOUYfv24NbKlRQPTDkcU0m58eHFsRZMY1Ja
-         akiT+QZ5tFTVnThcVgsEuVPLcT7cB927CJ4B6sdA3GS5UwEY6I6NVk2MvZV9/duQ32lp
-         1affba9gEwjmWRoiFWSfclZfwqcr1NFVjBFzMyvKpBp64LlIfunnMX0jxfhaiLjXP8SR
-         ZO8g==
-X-Forwarded-Encrypted: i=1; AL+hErGYDlB1kwhm0dw2DbBGyPvYLZ3m2i3jPp9Zv2egtB7uRfvQCM0Gk96FczqNShJmXVoxXbL3YC0ghapimbc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OTp7s5uvqmzFfDJ8zGnXf4Jq+clagEer5m6ow+Ef+BlCRfAXj
-	arRIMsk/V++9YhVk8u7SHNLb8lvM5UHE+p79AOtz9ydqO5x142cqgnOe
-X-Gm-Gg: AZFdTZdBDxJ+AIZrbVA091RobFIhELRfBLLT2cHQ5tA0oB7NOY45df1pSi9j1K89gXg
-	EaXtB8uvdDQXLDyL4t/N1OEB06Owg7l5uqW4A6f9rnMwkX74xLD2sqyzOWS7FRpjWHk9BzBtxZl
-	hV1wuT7mWAG+ljR1IWmoYS3nlqdEhjK817lZf6tX3ztWGEmj9QtMzPQzUAgso/DPrS6ssCOpri5
-	SRIBaSx3lYEF4X3N6Hh1gJ6/DU5XVMGDkYIS65j4n8wVioObd+N2MLH2OnHGSW+jIHaqI3ZJRUd
-	DfOO/wt1kbzfZhmJ+1FanOoV12CqGB99IgyINfkkgVaooNIn6RWDEft/RjgDfikFwaUm33vBIVU
-	9VltCVMpAO8n1C0+xO6w243bJXybIIbmXH400ituN/wrrQ27LEAnXvs1qZVcPsQ/OwDIbNNzuip
-	IHyM3vvM8vGy0QiNi2CH9MvRpdnZ9V54cx5GG5PkVWojOCSXlTof1fpUrFBpfgYa0IkkBSVqcLp
-	jGvpu3XkU1y61euDlYo99T/1wxIZmaa3z2zMTVLeJ9zqgyoCAQrJJihXf0kb6lR7tYKm7Y4JULo
-	CciSU6cXZieVsLop32YXJekVG8U6Ysh8Z1UDGlQANaz7ut6+LiO2Trk7KDzQZHwbhgRmoWKSGyC
-	R6GvpKRX/KVuwqjvCWedYv1sERheVI41qAe5/6kFzyUDhRZBnYEkDs74G5Jw=
-X-Received: by 2002:a05:6820:a749:10b0:6dd:bc51:888d with SMTP id 006d021491bc7-71bc246721fmr1932857eaf.87.1796096508904;
-        Mon, 30 Nov 2026 19:41:48 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5a::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631682200esm24519798a34.2.2026.11.30.19.41.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:41:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvf/ljam
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6ADB1F00919;
+	Tue,  1 Dec 2026 03:41:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796096511;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cvf/ljamnK+QSmhFtXrUUUgKgVXO6D1fpF6Yh8DpNqMIMDUZbrisaPsfoc+SatTcW
+	 DhmGdK77P9kXYy2xQS1SY9Y/vPEzpcQgNBicFpENvwPbalNKFWVJ/SrJY8KcremZ9v
+	 jJhi4ugNIGSduMXKMEtdCDLjIUWT+x04uLw8wnStfeacIRKm89gfX4R+iFpd30juC9
+	 +wODcXrlnIyulpHk379sokBcdyVCREvfr+aZa4yFthPYDT03F70gLucI/drz/ENWiW
+	 DoVPoNvzQ3jAmiJrYfRW+FUzaWN7FcCUyg7jzFDztfPzfmK2j+uMtaTo7uLoUAtGwk
+	 ps6D37DiqfTHQ==
+Message-ID: <sashiko-outbox-242460@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 05/10] genirq: Reapply unmanaged IRQ affinity on
+ isolation changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kris Pan" <kris.pan@intel.com>
+Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130033709.2704805-6-kris.pan@intel.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <20261130033709.2704805-6-kris.pan@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 03:41:50 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,172 +60,282 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 04:41:45 +0100
-Message-Id: <DN932NX9YHGW.1S2WTU00TNYIV@gmail.com>
-Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Thomas Gleixner"
- <tglx@kernel.org>, <x86@kernel.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [BUG] bpf: hard lockup with ringbuf used from NMI and
- sched_switch on hpet clocksource
-From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-To: "Tom Roozen" <rzn.tom@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261128001825.38905-1-rzn.tom@gmail.com>
- <DN6FH90QBQNL.3TQOK2LID5S8D@gmail.com>
-In-Reply-To: <DN6FH90QBQNL.3TQOK2LID5S8D@gmail.com>
 
-On Sat Nov 28, 2026 at 1:47 AM CET, Kumar Kartikeya Dwivedi wrote:
-> On Sat Nov 28, 2026 at 1:17 AM CET, Tom Roozen wrote:
->> Hi,
->>
->> A BPF ring buffer written from a perf_event program (NMI context) and
->> from a tp_btf/sched_switch program hard-locks my machine within about
->> a second when the clocksource is hpet. On acpi_pm it doesn't hard-lock.
->>
->>
->> Environment
->> -----------
->>
->> - AMD Ryzen 7 7735HS, Lenovo ThinkBook 14 G7 ARP,
->>   BIOS P6CN22WW
->> - Kernel 7.3.3-1-default (openSUSE Tumbleweed), x86_64,
->>   PREEMPT_DYNAMIC (full), HZ=3D1000
->> - The TSC is marked unstable at every boot, so the kernel selects
->>   hpet:
->>
->>     TSC synchronization [CPU#0 -> CPU#2]:
->>     Measured 5354294254 cycles TSC warp between CPUs, turning off TSC cl=
-ock.
->>     tsc: Marking TSC unstable due to check_tsc_sync_source failed
->>
->
-> This is a known limitation. In general, we rely on ktime_get_mono_fast_ns=
-() to
-> be safe in NMI context in a bunch of places, rqspinlock is just one insta=
-nce of
-> this pattern. In case of hpet, we definitely have this problem of a deadl=
-ock.
->
-> Maybe the documentation for ktime_get_mono_fast_ns() should be updated to=
- stop
-> claiming it is NMI safe.
->
-> Technically, the lock only needs elapsed time on the local CPU, so I thin=
-k the
-> simplest fix may be to stop reading the clocksource for the timeout on x8=
-6 and
-> use sched_clock() instead. It reads the TSC directly, also when the TSC i=
-s
-> marked unstable, never calls into the clocksource, and is already used fr=
-om NMI
-> (perf, printk).
->
-> That takes read_hpet() out of the waiter path, so the queue head or pendi=
-ng
-> waiter can no longer block on hpet.lock.
->
-> local_clock() does not work for this, since with an unstable TSC it is cl=
-amped
-> to one tick past the last tick, so it stops advancing while IRQs are off.=
- The
-> clock ticking with IRQs off is mandatory.
->
-> Other architectures keep can ktime_get_mono_fast_ns(). x86 also keeps it =
-when
-> the TSC frequency is unknown, because sched_clock() is then based on jiff=
-ies,
-> and would stop advancing. I don't think we can do better than that, even =
-if that
-> still falls back to hpet.
->
-> Untested pseudocode:
->
-> /* arch/x86/include/asm/rqspinlock.h */
-> #define res_clock_ns() (__use_tsc ? sched_clock() : ktime_get_mono_fast_n=
-s())
->
-> /* kernel/bpf/rqspinlock.c */
-> #ifndef res_clock_ns
-> #define res_clock_ns()  ktime_get_mono_fast_ns()
-> #endif
->
-> with check_timeout() calling res_clock_ns().
->
->> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] genirq: trapped auto-placed IRQ not moved in
+  irq_reapply_affinity()
+- [Low] genirq: dead and inverted trapped checks in
+  irq_isolation_needs_reapply()
+--
 
-Tom, could you try the patch below? It's not supposed to the final thing
-intended for submission, but to double check whether it fixes the deadlock =
-you
-are currently seeing.
+commit 14a3c1ca3828631268f1df40b6be7e180646bfa2
+Author: Kris Pan <kris.pan@intel.com>
 
-Thanks
+genirq: Reapply unmanaged IRQ affinity on isolation changes
 
-diff --git a/arch/x86/include/asm/rqspinlock.h b/arch/x86/include/asm/rqspi=
-nlock.h
-index 24a885449ee6..12e3421ba7a5 100644
---- a/arch/x86/include/asm/rqspinlock.h
-+++ b/arch/x86/include/asm/rqspinlock.h
-@@ -28,6 +28,16 @@ static inline int resilient_virt_spin_lock(rqspinlock_t =
-*lock)
+This commit tracks changes to the runtime-isolated CPU set and walks active
+unmanaged interrupt descriptors to reapply their requested affinity masks w=
+hen
+affected by an isolation update.
 
- #endif /* CONFIG_PARAVIRT */
+> diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
+> index af7244ce181a4..4ff45da90f909 100644
+> --- a/kernel/irq/isolation.c
+> +++ b/kernel/irq/isolation.c
 
-+#include <asm/tsc.h>
-+
-+/*
-+ * Reading the clocksource may wait for another CPU (see read_hpet()), and=
- that
-+ * CPU can be queued behind us for the lock from an NMI. sched_clock() rea=
-ds the
-+ * TSC without going through the clocksource. It is based on jiffies when =
-the
-+ * TSC frequency is unknown, so keep the clocksource in that case.
-+ */
-+#define res_clock_ns() (tsc_khz ? sched_clock() : ktime_get_mono_fast_ns()=
-)
-+
- #include <asm-generic/rqspinlock.h>
+[ ... ]
 
- #endif /* _ASM_X86_RQSPINLOCK_H */
-diff --git a/kernel/bpf/rqspinlock.c b/kernel/bpf/rqspinlock.c
-index 14d379833589..ca1ecbec2f23 100644
---- a/kernel/bpf/rqspinlock.c
-+++ b/kernel/bpf/rqspinlock.c
-@@ -29,6 +29,7 @@
- #include <trace/events/lock.h>
- #include <asm/rqspinlock.h>
- #include <linux/timekeeping.h>
-+#include <linux/sched/clock.h>
+> @@ -221,3 +239,248 @@ bool irq_isolation_widen_mask_full(struct irq_desc =
+*desc,
+>  	return !cpumask_empty(out) && !cpumask_subset(out, mask);
+>  }
+> =20
+> +/*
+> + * Return true when @changed contains a CPU which left a runtime-isolated
+> + * partition and is part of @affinity.  Such a CPU was filtered out befo=
+re
+> + * and is a valid target again.
+> + *
+> + * Must be called under RCU read lock.
+> + */
+> +static bool irq_reapply_restores_target(const struct cpumask *changed,
+> +					const struct cpumask *affinity)
+> +{
+> +	unsigned int cpu;
+> +
+> +	for_each_cpu_and(cpu, changed, affinity) {
+> +		if (!housekeeping_runtime_isolated_cpu(cpu))
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +/**
+> + * irq_isolation_needs_reapply - Does @changed affect this interrupt?
+> + * @desc:	Interrupt descriptor, desc->lock held
+> + * @changed:	Old/current difference of the runtime-isolated set
+> + *
+> + * A change may isolate a CPU the interrupt is running on, take a CPU out
+> + * of the requested mask, return a CPU to it, move the programmed mask, =
+or
+> + * leave an emergency fallback outside the request while isolation is
+> + * going away.  Only the interrupts where one of those applies have to be
+> + * re-applied; everything else keeps its programming untouched.  A CPU
+> + * which enters isolation while it sits in the request changes the policy
+> + * mask even when the chip already targets another member, so a register=
+ed
+> + * notifier has to run and the reverse map has to drop it.  An automatic
+> + * placement which sits outside its request is in the emergency fallback;
+> + * its mask follows the housekeeping set, so every change reaches it.
+> + *
+> + * Returns: true when the interrupt has to be re-applied.
+> + */
+> +bool irq_isolation_needs_reapply(struct irq_desc *desc,
+> +				 const struct cpumask *changed)
+> +{
+> +	struct irq_data *data =3D &desc->irq_data;
+> +	const struct cpumask *eff, *affinity;
+> +	bool restored, trapped =3D false;
+> +	bool unaffected, needs_restore, notify_changed;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +	WARN_ON_ONCE(!changed);
+> +
+> +	eff =3D irq_data_get_effective_affinity_mask(data);
+> +	affinity =3D desc->irq_common_data.affinity;
+> +
+> +	rcu_read_lock();
+> +
+> +	/*
+> +	 * An automatic placement may be stuck on an isolated CPU, or
+> +	 * parked outside its request after the isolation went away.
+> +	 *
+> +	 * While isolation is active, an automatic placement which sits
+> +	 * outside its request is in the emergency fallback: its programmed
+> +	 * mask is derived from the housekeeping set, not from the request,
+> +	 * so every isolation change can change it.  Converge it even when
+> +	 * the change does not touch the current CPU.
+> +	 */
+> +	if (irq_affinity_is_auto(desc)) {
+> +		if (irq_isolation_active())
+> +			trapped =3D cpumask_empty(eff) ||
+> +				  housekeeping_runtime_isolated_intersects(eff) ||
+> +				  (!cpumask_empty(eff) &&
+> +				   !cpumask_intersects(eff, affinity));
+> +		else
+> +			trapped =3D !cpumask_empty(eff) &&
+> +				  !cpumask_intersects(eff, affinity);
+> +	}
+> +
+> +	/*
+> +	 * A CPU which left a runtime-isolated partition is a valid target
+> +	 * again.  Hand the full requested mask to the irqchip again even
+> +	 * when the current effective mask still intersects it, so a chip
+> +	 * which can place the interrupt on another target includes the
+> +	 * returning CPU, and so that the notifier and the IRQ threads see
+> +	 * the restored request.  The request itself is never changed.
+> +	 */
+> +	restored =3D irq_reapply_restores_target(changed, affinity);
+> +
+> +	/*
+> +	 * A CPU which enters isolation changes the policy mask even if the
+> +	 * chip is not delivering on it: the request loses a target, so a
+> +	 * consumer which follows the programmed mask has to be told.
+> +	 * Only the notifier consumer needs the update, and only it gets
+> +	 * the chip reprogrammed; an interrupt without a notifier keeps its
+> +	 * current target and does not pay for a hardware write.  While a
+> +	 * move is queued, the pending mask carries the newest request and
+> +	 * is the mask the notifier reports.
+> +	 */
+> +	notify_changed =3D desc->affinity_notify &&
+> +			 (cpumask_intersects(changed, affinity) ||
+> +			  (irq_move_pending(data) &&
+> +			   cpumask_intersects(changed,
+> +					      irq_desc_get_pending_mask(desc))));
+> +
+> +	rcu_read_unlock();
+> +
+> +	/*
+> +	 * A CPU which just left a runtime-isolated partition must pull back
+> +	 * an interrupt that was displaced away from it, even while other
+> +	 * partitions remain active.
+> +	 */
+> +	if (cpumask_intersects(changed, affinity) &&
+> +	    !cpumask_intersects(eff, affinity))
+> +		trapped =3D true;
+> +
+> +	/*
+> +	 * An empty effective mask means the chip does not report its
+> +	 * programming; treat the programmed placement as unaffected here
+> +	 * and let @trapped, @restored and @notify_changed decide.  A
+> +	 * change which does not touch the effective CPU and does not
+> +	 * change the request leaves the chip alone.
+> +	 */
+> +	unaffected =3D cpumask_empty(eff) || !cpumask_intersects(changed, eff);
 
- /*
-  * Include queued spinlock definitions and statistics code
-@@ -86,6 +87,10 @@ struct rqspinlock_timeout {
+[Severity: Low]
+Are the two trapped assignments in irq_isolation_needs_reapply() doing what
+their comments describe?
 
- #define RES_TIMEOUT_VAL        2
+In the irq_affinity_is_auto(desc) block, starting the OR chain with
+cpumask_empty(eff) makes the later !cpumask_empty(eff) check dead code and
+marks every automatic interrupt as trapped on chips that do not report
+effective affinity, which conflicts with the comment on unaffected below.
 
-+#ifndef res_clock_ns
-+#define res_clock_ns() ktime_get_mono_fast_ns()
-+#endif
-+
- DEFINE_PER_CPU_ALIGNED(struct rqspinlock_held, rqspinlock_held_locks);
- EXPORT_SYMBOL_GPL(rqspinlock_held_locks);
+In the second trapped check:
 
-@@ -205,12 +210,12 @@ static noinline int check_timeout(rqspinlock_t *lock,=
- u32 mask,
-        if (!ts->timeout_end) {
-                if (check_deadlock_AA(lock))
-                        return -EDEADLK;
--               ts->cur =3D ktime_get_mono_fast_ns();
-+               ts->cur =3D res_clock_ns();
-                ts->timeout_end =3D ts->cur + ts->duration;
-                return 0;
-        }
+	if (cpumask_intersects(changed, affinity) &&
+	    !cpumask_intersects(eff, affinity))
+		trapped =3D true;
 
--       time =3D ktime_get_mono_fast_ns();
-+       time =3D res_clock_ns();
-        if (time > ts->timeout_end)
-                return -ETIMEDOUT;
+any CPU in changed & affinity that left isolation already sets restored =3D=
+ true
+via irq_reapply_restores_target(changed, affinity).  This check therefore o=
+nly
+changes the result when every CPU in changed & affinity entered isolation, =
+and
+because it also omits !cpumask_empty(eff), it triggers a reapply for explic=
+it
+interrupts without a notifier when eff is empty or was previously displaced
+outside affinity.
 
+> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+> index 25f42256aeabf..76c8cb679f4cc 100644
+> --- a/kernel/irq/manage.c
+> +++ b/kernel/irq/manage.c
+> @@ -354,6 +354,66 @@ static int irq_try_set_affinity(struct irq_data *dat=
+a,
+>  	return ret;
+>  }
+> =20
+> +#ifdef CONFIG_CPU_ISOLATION
+> +/*
+> + * Reapply the requested affinity after a global isolation change.
+> + * Does not set IRQD_AFFINITY_SET.
+> + */
+> +void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *c=
+hanged)
+> +{
+> +	struct irq_chip *chip =3D irq_desc_get_chip(desc);
+> +	struct irq_data *data =3D &desc->irq_data;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +
+> +	if (!chip || !chip->irq_set_affinity)
+> +		return;
+> +	if (!irq_isolation_can_filter(data))
+> +		return;
+> +	if (irqd_affinity_is_managed(data))
+> +		return;
+> +	if (!irqd_can_balance(data))
+> +		return;
+> +	if (!irqd_is_activated(data))
+> +		return;
+> +
+> +	/*
+> +	 * The caller holds desc->lock, so the query sees a stable request
+> +	 * and effective mask.  Skip interrupts which cannot be affected by
+> +	 * the changed set; the pre-check in the caller is only advisory
+> +	 * and avoids taking desc->lock for clearly inactive descriptors.
+> +	 */
+> +	if (changed && !irq_isolation_needs_reapply(desc, changed))
+> +		return;
+> +
+> +	if (desc->istate & IRQS_SUSPENDED)
+> +		return;
+> +
+> +	if (irq_can_move_pcntxt(data)) {
+> +#ifdef CONFIG_GENERIC_PENDING_IRQ
+> +		if (irqd_is_setaffinity_pending(data))
+> +			goto pending;
+> +#endif
+> +		irq_try_set_affinity(data, desc->irq_common_data.affinity,
+> +				     false);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Can an automatic interrupt that was redirected to a fallback housekeeping C=
+PU
+remain trapped on that CPU when the fallback CPU is later isolated?
+
+If all online CPUs in desc->irq_common_data.affinity (say CPU 2) are isolat=
+ed,
+irq_isolation_select_mask() redirects the effective affinity to a fallback
+housekeeping CPU (say CPU 0) while keeping desc->irq_common_data.affinity as
+{CPU 2}.  If CPU 2 is then taken offline, migrate_one_irq() sees that the
+effective mask {CPU 0} is still online and leaves affinity untouched.  When
+CPU 2 leaves the isolated set and CPU 0 enters isolation,
+irq_isolation_needs_reapply() marks the interrupt trapped and
+irq_reapply_affinity() calls irq_try_set_affinity() with {CPU 2}, but
+irq_isolation_select_mask() returns early because {CPU 2} no longer interse=
+cts
+the runtime-isolated mask:
+
+kernel/irq/isolation.c:irq_isolation_select_mask() {
+    ...
+	housekeeping_runtime_isolated(out);
+	cpumask_andnot(out, src, out);
+	if (cpumask_equal(out, src)) {
+		rcu_read_unlock();
+		return false;
+	}
+
+	auto_placed =3D irq_affinity_is_auto(irq_data_to_desc(data));
+	if (!cpumask_intersects(out, cpu_online_mask) && auto_placed)
+		irq_isolation_fallback_mask(data, src, out);
+    ...
+}
+
+irq_do_set_affinity() then intersects {CPU 2} with cpu_online_mask and fails
+with -EINVAL (or skips the -ENOSPC widening path because prog_mask =3D=3D m=
+ask when
+affinity is online but out of vectors), leaving the interrupt programmed on=
+ the
+newly isolated CPU 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033709.2704=
+805-1-kris.pan@intel.com?part=3D5
