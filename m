@@ -1,58 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133560;
-	b=lyl6p8+eS7iJDY/qrjqNCq4/0uCLVdsXIDnPEVCCuYnjbuLA9RVqKL5hwRDgQ1rGLoVf
-	 qHv3WdO2lfwKyaGuaCwVVXH4QPKnKOAJFAAayncP0/WmOmG+XXtsWQxWs1ttmV7RqL0Po
-	 HRUsca+8E3HypHrAqMkXvF4oGTEoAzecqL997gorKx1ak0VTDhL8OT1s9YTCowmuEJu7t
-	 h2T0NPK9r0spsp+yB2PtAZ89oyw7Rlx71q/3asJ+zj4+nPQyzzMkF1xMfAbwCQKzdTR/F
-	 Ld0AwBvJ1q9o55KO/k5N1KVagz2xPxAzqjHH3VSzDlkmi6BQ4lTt/NQCpX1TghU/fvg==
+	t=1796133601;
+	b=Hmt3+yuOwPoB4BB9wEHC3SokE6NKHyOXKyc1+aOU/pUzop9gJfd8PS67Ej8tgnWGF+Tg
+	 sjcWJELpBkk0Q+/v392IYR0PYfKZiriSr/oOqOhIrgkkQ8pR1zB9jQDZ+vFKspx6kdoUM
+	 QWroWMPbGduNFLnHPAXCOFoM0lJ8/qxEnYEGCULCgZNZ6nxXfRWACMIasltYQd2DlX+5D
+	 CcemLQyY00RIfGxUibQR1xgk1aLOUO0kvGHqRUJ6/BY35dyGolNHDlWB45RGfsa5L5G+E
+	 4YaBNyVvt4/3GS7GrXBosTcS+AR6NU3T/AtBLYbvQzwUL2IqxYsxyhLqQofsbLbmxJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133560;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=srhADzVR4PgV3TESJAuFEaacztaOI94p+DZU6Jb6OUA=;
-	b=EYPs4zQ4Ei6H5mUtsWfMaJDt9nxxTKKHzHhNuGhNcZv+JgJKaZNNa0UQBHHeIr0Xg6G5
-	 um9m86IvXC9usUQMPHls8Dy60n+w1fK1KTPS2XZKycwMoK2ghL9wcj8nVwzmjaYIIV6Tt
-	 m+OaTpHDgfg70xcZ7uYOd6ffY1IY8FeZU3gsmUlZbjfT3FVgoYb3PHCuWGMMLqe08GzmN
-	 9oXmSyahnKdGAthBqt0dFSSOc0jBQC6xzTOhK2r1hCejwArwSSl1bVcR/hJImiCFde1DH
-	 fWBTOulKAzTg5xKuHlYeVgrEvhm+5m++NzJOm1huM3FWizgwH1am0m0YA5yk3yja6Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133601;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
+	b=Wd2rA1D+Bj/78wqUjbhZKCVbwXD14sTL58reaecmNFuc7h/iakYC+mYEmn7erXkcjQtv
+	 4UFPLlzRBEY4xpqoDWBeJgpS1jge5w7GUKyxBMxHGu1wkamYo2gIXQaIZld26WClbmI/8
+	 DQH5Tk7VordfGkLkPPYhTH792FB0pcy0TL8ywMYVc41NuG3rIpcKdBDZ909SOR+MrujuB
+	 DTqtZ2zrwHe2Fx07KBhaOdZncTddMaTZnMEL5wKiMEuPvSt7X1XOHuPiK1y0YEuuI83um
+	 PtD2QGEnXKBbNv3agFRsa+mixvMS40X7Sp5Sq7jA95hcStxbCKyJyOlZEVK06mqF+7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=G5m4c+Xy;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="JsHh/d26";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y8svGKCg;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14F8606A31A;
-	Tue,  1 Dec 2026 13:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14F8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DF6606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6DF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=G5m4c+Xy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796133558;
-	bh=iYIoYFqYahOms1w3VDvoe6yrN22EZkz8NPLhm+Z8dbg=;
-	h=From:Date:Subject:To:Cc:From;
-	b=G5m4c+XykucEF4SHYxyeH9WMLhLzZYStcmBjBEETsaJHUxzx31T1IaPfNLpdSWxwL
-	 3vVmd8gb+R8sDommh/5Wa3V6vLHK4q06xCsfJnb68X0a50p3cQ1Y/ofEDr+2Mm9R4c
-	 DwvcNlGwg4xj2ORBls1+YnmSfCXUMxMUx1mSoRO358fSyQLLrMemP5ji6ZAykiTEWO
-	 JDN0JfIaKph8Z5Vp9c5SZoyl9dFCOPwGVd1RnI9miT1tLzdAcM6FajjT2kfEQUaIPB
-	 xEn12nneNx/ojF4BwVdmqzOPAoxBnFjqyKiqB1ZJeWMOKoaRt89rBnuudNlp+xm+pX
-	 AW/TUaiWg15wg==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2E1C617E0648;
-	Tue, 01 Dec 2026 14:59:17 +0100 (CET)
-From: Boris Brezillon <boris.brezillon@collabora.com>
-Date: Tue, 01 Dec 2026 14:58:53 +0100
-Subject: [PATCH] drm/panthor: Skip job dependencies when we can
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JsHh/d26;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y8svGKCg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796133599;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
+	b=JsHh/d26fQS7uaf4B6eQ+0zn6IF6iQrUigHrkZ89ndKPun1F0B5g82P8qUlKg63n/sHr8j
+	oNgs1JYGjdVPLkGDW209nT3gKN7VVJzcQt/w88IpqQBKa44yeezSZwbf5rWNAUjGVfwA8l
+	1xtYqDHLOJ0rNyn7ARuSU0ukuGcy7Ys=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-98-Ifep60EoNqib6Xv_FZQwzg-1; Tue, 1 Dec 2026 13:59:57 +0000
+X-MC-Unique: Ifep60EoNqib6Xv_FZQwzg-1
+X-Mimecast-MFC-AGG-ID: Ifep60EoNqib6Xv_FZQwzg_1796133597
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4ad3d35e899so96435195e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:59:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796133596; x=1796738396; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
+        b=Y8svGKCgaufyWRPAZGgwhOr+tARNVmnpH+CphoJE0C26esiy04ibfKXtAcC35WnbId
+         bBRN34s2a5dlVkkJQ/6Oiy/B5LvXB8jSqWJt7h4Ih3AO1llRclbY7TLs2byfDgzBQQsr
+         Kh1ngZEvBqxlM8DmF3C+aExu90+u+00FH09cx3xZlJNlrLM2LlLQPM8gpWhYIiXPoaND
+         ZPKC2anBgxIjBnYUgThdZUDHFiURdrketCRRROlG67B9w8VhsntTJKYMofqt6SmrEMjc
+         n0ROzirrp5Ozw4XGBE29HPLyMmb9hJDvyh36QOn1RZPS463J/HSy93cp3M8HjoJiRRyR
+         DbwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133596; x=1796738396;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XsNY3wCr8T4vlwYYw1QbEMAQNcNf7Ac/go2uvWi6MI8=;
+        b=I8VGo36BM+CWmCfYxuAMXqpcJPiQTcDWvt+6rspAXXPpNE330TOjOcOAfrvS8GAfv7
+         2W8vTsLPDxd9QxBs8NViU15nh1yXSijm0EHIKCU/M9aCkgM40PKMeRmT4420aWmB0qgy
+         ijwbXYHWB8U8K2YxBBPb4Cush2wSXfhO9kKAsfSSOKXyDtnm93ASqxsCax5cUt5AyzUA
+         nfzcSOewEosyC9sNmV9ALlUSruz0cSSW62oSy9+75eVROXdAq30ckVYuwmCmJXPq/9u3
+         Nv6tAn10lBmdZtrNQEO/FgrynvJhgGp0YAxL1nkoHL4KB3oPqjconDMtmNP5BUYfAsL7
+         GRRA==
+X-Forwarded-Encrypted: i=1; AL+hErF89sOAvXBK4t2dRunPEW8bXsNyy+kSujiMXIzexmmDtr/XXmY/ZrwqPfjol/q6F7SXz1WEive3FIm4QmI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+09/1iBpF1gy1A+2u8iWM2BO7+Y2dLsdHMlT9jtjgcvnoTxO1o
+	RI5r1+V2eC6OJ7JO91svvaCGH+6xlfL8JKCfXezr4uN4knFbJzTBnw8Yuql4paWn6Y00i/hNJcH
+	5CjWLtJCHY3krUHAZNKAI+Gd2k64uTzeaLxzwZN1hhZKB9iVQGqsg1VJBDxvenL668A==
+X-Gm-Gg: AZFdTZcRaDUrvseAs+0MvULsGvuygM8Ezu7QiUSbGGzlLfvvkB47l9U17TPvJSa67Ot
+	7wyZ0a5CCiEygSXiXk8H6/HcG7V23g2imLpMGhKB9VtMR6pOuSFAWXN0a9CzuJPmyiSXqe3E82O
+	B/AcrWVjTO2Gc5yyqbnm9r8zfc8W55j7tSmnVuYQeGY6XiyOQiTGjszs10i+YYKS3kUoyPXw/bL
+	1lomiQSyMZDhytHy+RBsjeDjSkgDrKnr8qJPTFDB0f3jYoVcQPlxQN6sQGyE2mdG8gNJ7N8FjkK
+	Rv2Hg4xXnXVqVUCldzKjJiIpo9o3agJd+fWW79R4/oZKH0PLen8z9+9N/XnYjjjZHrAWrA3KEIK
+	gbGJYUSd/6I6J8R8nzt2gdpSJkRzTPUg/SDPMeB9sN8VNAJLVGwKgF9lflt/kI0edaw3oAqqMhK
+	LuZ9iAX3rfpH9BZHHMPpxMnKOM5PJFP2KpRbEOoTw=
+X-Received: by 2002:a05:600c:64c8:b0:4bb:68e5:b952 with SMTP id 5b1f17b1804b1-4bb88819be1mr686745165e9.16.1796133596276;
+        Tue, 01 Dec 2026 05:59:56 -0800 (PST)
+X-Received: by 2002:a05:600c:64c8:b0:4bb:68e5:b952 with SMTP id 5b1f17b1804b1-4bb88819be1mr686744195e9.16.1796133595531;
+        Tue, 01 Dec 2026 05:59:55 -0800 (PST)
+Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm355998195e9.4.2026.12.01.05.59.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:59:55 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Joey Lu
+ <a0987203069@gmail.com>, Han Gao <gaohan@iscas.ac.cn>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Icenowy
+ Zheng <uwu@icenowy.me>
+Cc: David Airlie <airlied@gmail.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Subject: Re: [PATCH v3 3/5] drm/verisilicon: nuke planes' atomic_enable hooks
+In-Reply-To: <20261118153448.375639-4-zhengxingda@iscas.ac.cn>
+References: <20261118153448.375639-1-zhengxingda@iscas.ac.cn>
+ <20261118153448.375639-4-zhengxingda@iscas.ac.cn>
+Date: Tue, 01 Dec 2026 14:59:54 +0100
+Message-ID: <xlv1wlptp0dh.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,128 +121,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqAIBAFwKss77uFNCjyKtGH2FZLYKIRQXj3o
- DnAvCiSVQocvchya9EzwpFpCGH3cRPWBY5gW9sb2xpOPu7XmXmRxOXQxGPofSd2HUIY0BBSllW
- fv5zmWj99+ampYgAAAA==
-X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
- Lukas Zapolskas <lukas.zapolskas@arm.com>, 
- Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Xianzhong Li <xianzhong.li@nxp.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796133557; l=2920;
- i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
- bh=iYIoYFqYahOms1w3VDvoe6yrN22EZkz8NPLhm+Z8dbg=;
- b=9Y/zeGWIfTVHQm5GHcWXKAgbhMc5ufAS19v1fmYhEx5l09X3FLrTPS3VavinSWA1cEG5dxZGN
- uT7BtReZOTmCRM/EAf0HmobvgziMfpiNoe9RlvGQXnP9ls2Ll1wkou9
-X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
- pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
+Content-Type: text/plain
 
-If a job is passed a dependency that's coming from the same queue the
-job is targeting, we can get rid of the dependency because of the
-implicit serialization provided by the queue. This will allow us to take
-benefit of the pipelining provided by the ring buffer (no extra
-MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+Icenowy Zheng <zhengxingda@iscas.ac.cn> writes:
 
-Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Xianzhong Li <xianzhong.li@nxp.com>
----
-Some recent effort to improve job pipelining [1] showed that the
-MCU <-> CPU round-trip that lets us signal job fences adds a
-non-negligible overhead, and this problem seems to be easier and
-more systematically fixed if it's addressed at the KMD side, so
-here's a patch doing exactly that.
+> The atomic_update hooks of both planes are just bailing out early when
+> the planes are invisible, so it's reasonable to just remove these hooks
+> and update the enabled state in atomic_update.
+>
+> This fixes the problem that invisible but enabled planes won't be
+> shown when made visible, as pointed by Sashiko.
+>
+> Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+> Fixes: 8c4ae2189125 ("drm: verisilicon: add support for cursor planes")
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
 
-[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
----
- drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 
-diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-index dc8d0191aef4..cfffb9e2dec8 100644
---- a/drivers/gpu/drm/panthor/panthor_drv.c
-+++ b/drivers/gpu/drm/panthor/panthor_drv.c
-@@ -7,6 +7,8 @@
- #include <asm/arch_timer.h>
- #endif
- 
-+#include <linux/dma-fence-array.h>
-+#include <linux/dma-fence-chain.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/of_platform.h>
-@@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
- 	}
- }
- 
-+static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
-+{
-+	if (!fence)
-+		return true;
-+
-+	/* This fence comes from our queue, and the serialization happening at
-+	 * the queue level makes it so we can skip the CPU wait.
-+	 */
-+	if (fence->context == job->entity->fence_context ||
-+	    fence->context == job->entity->fence_context + 1)
-+		return true;
-+
-+	if (dma_fence_is_chain(fence)) {
-+		dma_fence_chain_for_each(fence, fence) {
-+			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
-+				return false;
-+		}
-+
-+		return true;
-+	} else if (dma_fence_is_array(fence)) {
-+		struct dma_fence *sub_fence;
-+		u32 index;
-+
-+		dma_fence_array_for_each(sub_fence, index, fence) {
-+			if (!can_skip_dep(job, sub_fence))
-+				return false;
-+		}
-+
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
- /**
-  * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
-  * job dependencies.
-@@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
- 				return ret;
- 		}
- 
-+		if (can_skip_dep(job, fence)) {
-+			dma_fence_put(fence);
-+			continue;
-+		}
-+
- 		ret = drm_sched_job_add_dependency(job, fence);
- 		if (ret)
- 			return ret;
-
----
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
-
-Best regards,
 -- 
-Boris Brezillon <boris.brezillon@collabora.com>
+Best regards,
 
+Javier Martinez Canillas
+Core Platforms
+Red Hat
