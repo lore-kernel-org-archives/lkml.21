@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796122320;
-	b=mDj4QkvxZU2Rp8exzV7i4oOnDbqGSKF2GdlHdmiD/W8OdUeUMoPDY7sFweLeflneigOd
-	 mXKDN4p1O4meB056/Fjg9XXFmyq0qwKswITT0kYa58XirmATbtZpgcAvzANWyqh1JnpAQ
-	 75wkTiUZchnU8BMikJf/e07VKC3WS3+aB2kaljVKJZNdr+JOZQFlakzF3Ut5KFWqc5Mo3
-	 /uYwszd3tJpY5ChK7eepSWR7A9Nb+j7azkQqWLktu4/D+L7Q7GevLRzvGhF8Sx4JNYXF7
-	 wAybkZpnrciuYj4gCQEB9toRUXG/qkQbAwIJYonFkbhXi1CuJIyo9vs1lZ3Rhk6A3GA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122320;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796122326;
+	b=3E22WxSLjYWxUVYOG1TOuDjz7lcqgmasGE1+OCWuH5QB78oQEgSDTxPzlGMNFiWYJCaa
+	 9NiCl1Afgni4IrKzalaDeagMc7nO0eeCKkUFaKHwRXj5FnHPfXERH0zjCTSpDaxEik3yd
+	 B2iwLBFyc4ILsC+NMYST8ft6VZCIr/5JyDA9PO9iVBGTolCA90A3uyHKcHFQItHS0I8Tc
+	 Q0zQQdNWdL3dqTilRYDWDHCKZFsvTSdCOdDQHEtaySSlVsijCH3IueYmb0ctYjBhyfFzP
+	 6N46mc232NloDeY+vXXTrT19ClPuFC97DiFSZwjuR4F7bAbhL/djsYSdvVnIeGIqhVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
-	b=ePpAoQ0lYr8Q26AFXNj0QtGgZp8U7+ubK/S0HW3/WKNGrJ+8/px+kbhrGX5P1xfwLXV7
-	 ScF5hKDWp7AvqTk5z90/+IM9O2a//simBQoiiBKs3TA7OZwzluk3upcESY6n0qOkqk0xL
-	 +7m7Ks74mIUb9e6j99yblS9S7KsPKWuJ4zDi1jui4kY+Iveb5c0XapYcy/IgJh9smhUbS
-	 ri6VbnBxUNP6w6/u5Ha7ZI2BoQ5rhKiFyafojPLG1fjE3LyIJYGjfz1zaG+m0UqhQjejY
-	 s/VIWrhAgp/pZH6DDeVMt/QLT2i41R7AYrDHtDn1dTKZ4ZlhR654kFMGQuvclSpRdAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
-Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+	b=y9HkNFFyHh0MCDGipw+gaYF86zq1hLMQzTqdKfUFqKwc9P0y50x3PPznp5/YxRgIoTWu
+	 1SezDyJ/Y+4QOJKCRWQielM4XAlxR9xmNClpOVl/dggRrbL0+ugXXKvDmhC56BQozRbmk
+	 z3unNwKV1ZSTjQW32IadLtkf6HU/2l1mPNaLixPFeQzuoHLn432v+ZOV7RdXcXiQhUbgp
+	 xHxRoZylIwEcHlBsG/jRxJqqNotLLfTVWc1NX0+dXdL7kKBI+gM+rLu20RzKqOfgnUFB8
+	 JtU3E9PTRPhVP/9UCI4UD98ihj/bOBFAZFmTq55QUWx4UuzF0wB6AoXQer754NMo9cw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arduino.cc;
+	spf=pass smtp.mailfrom=arduino.cc;
+	dkim=pass header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b="AsUjQ/ig";
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A980C606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A980C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B332606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B332606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arduino.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arduino.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO
-Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-53ec9237600so5277507b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:51:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122319; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y15KFDl3kbS7q3D2u5utvDAyvYuj2KTrxIY9nULq9Qt7yWmM+IqnOH+ji+AI0d1IC8
-         LWqwDhEmR4GgKG4Hs6grIS6PFXknNK4gS64HRyACxjcs6XP6IX3EmX+nOGU88q08sw1s
-         PbXOTh9IVQ+THDECQQxyElF4JCHS1E+tHcbrchB/Iyy3LVHMaAyvN2eNN5iKWjqZ0iGI
-         jRMKwSMF19IhoqADbDplHOBpv+q22GJoAnuRatggqsJih2dY5PTVfouRoUS95fz8dNkN
-         wVcmxpI+Hrhiaf3P0Rs4+Zc9ZIo3RPnlinvSKVHOZzXWW5dvTAecHCfks3NekR4K/F4f
-         bbJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
-        fh=f5msOYEd/gAUnoyokrrJmUZbbTo2u9F1M/dwedQxzyM=;
-        b=UF3i0pqim7wbrNUHH0gqDlriCcTqUDqMD1M6e4rOVcOHWWP+zDeLrvzOyc4SW+kn1R
-         wTj5ALNy6zIFXgD3CK+7B/3JIQQDiBqdMQkVB8DdcfL6VChWF2SlXGhkK6cOFUUfMoRW
-         z9AuUE1qZfhlm8uaXf20fBNfCXjaZZmIoh0kZZUyHPvzBYWkxm3/Igu/rzdRx6WS5koU
-         S9Hn+4Ysh8ALYRiJ8shfp7J73y//7nLUZN+IEJiLhAXFQf6ljE6EyLqNey0hWg2sVpVi
-         hk5WC6On5vssMsnv5UXSMOZ89Rfmzh/VVXzuB2BKJOTcBkEp4RfYs6j0Vs4X9DrJfeIG
-         gDTw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=arduino.cc header.i=@arduino.cc header.a=rsa-sha256 header.s=google header.b=AsUjQ/ig
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a42b34e930so10242835f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:52:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122319; x=1796727119; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
-        b=RXLFszeOJFN7ws8RqTRZC9ocsdjOoTRu2bFevEohamiXNRRsbdfN29tMdvyQpnKizH
-         lbwTuSyhxPt6kSF0WgOcw06XXj/1bGyZ0PV5erLsz8wKuKkVxvOPNyj8OrIofCDvUNbe
-         TJHScfAZtdnfWwKZsNcbH1L5UZ0kF/e8gNFuhErKlh3ziPTf77KUX5hwCrmNP/McKpU4
-         prs0vgcJ92rH28nqpCbB6qOI52Zgzqv94cSKmvK4F05fFpCXEfu2nHDFXG4ky+wLpIan
-         RPvPDmw42ZYq01FJ9s9hayHb2AbjcFiyD06jA/h+fqoBQxSsy33OX5Bo9Tm7JgjJN8o5
-         Lujg==
+        d=arduino.cc; s=google; t=1796122325; x=1796727125; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=AsUjQ/ig8Qsa2ZeANpd7zRw9riHRwui2af++Zx4ET73lkvQFPz+Lnh6pJpwQu0REM0
+         dMs5pP32Oj3mssUe+y4GlM7KZxxT5bTULBN6oEgMq1QrfURArHqSHMtYkMsFDHGy9xxz
+         823GCtDLmNydFlqky8wslGyRLJlmUUWt3nsxE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122319; x=1796727119;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
-        b=1Rz9R2pNNKxKrJh+Jf5D2Ev+x+dnhWaIho3FCBwqcZ/SOIzAFQkmx1z2RusAR0e/ap
-         O9yrawR5HEGQKy1BYw+/Fn4/IXWiSUH1lPmUXvGZxm1pKRvFjJmBLX2wrY4M023WGAPS
-         IyoZG8SH3i61AXfmnrWDcoGYwfqFJtq4gbNhGdF4krsHV/fQQ2zbo9k2BmzXdxjz8Nil
-         6YcCYAya9bopHboCEdV2r/KVA9LtKJey+GCsBeVjtSu3JPlzQCQH6FWeidSKfSeTESFw
-         Hn/gj8fYcejR6XDG3TmpfSV+20Za4Iba5opLCZfiKTr+QdHqsqdZlnRdzOacJ1dlngCm
-         HOVA==
-X-Forwarded-Encrypted: i=1; AL+hErFvl3tV+saIYpXk5W5T0xsRk7Xx3+SSU9UIqYE+te5ZtWtoIMPlq1uZ34lnZ9wo+ccKW4KwpIFAmWhKt5s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nkASgHexrg8Qn9eumJ0WX8AWpaF3ECtZD9o0ai2yJGogRXYI/
-	96/Grsz/q/HN2dbHfQapMcY1f5/HfBRqxwDUWg1RKEIvDw5HnPhuIMUDpQ8dsp4SzXQzF7/mmcO
-	2RIYwY7dAwfw/e5C/EjnespARrPXAxTg=
-X-Gm-Gg: AZFdTZfWrLpFRMYPWnJjqa9zNuomS/Nf+Yp53hcSCyJQ1OW9SnkFa+uhSyN5B0/uAkG
-	afgdY1tYEsLL88ZH4ijBpRAW/C4DMdhBvpuWPnLDPzOTreONcbkQLkzoFt84sBeEu4I3zU+HPst
-	H3OOKh2tZGFozNOk961iMhbV15aW1wVCHlSsxLf0qxfRBiSzThlW8JPggKGTVRLRUydR9rWC8v2
-	HtT/2bxxO2HOsntD4D1S2A4IV2mov353vSqk90iZoa5a8uB/QZtxvGJdCx+BQiPfQu86ZxnLtL1
-	mTLSB00JX8Y3od1yfIMgdwzUWvbFGkPYE7+el+SxaivaK5ZbPou4gP82nWPD+dIMeGRR68Hw5iN
-	CjGQR+mgBb5h6AQ8z+JQamV4t66HJxXvLj+lBMdT7ls5cKq7sZ12JZMECOObD8IYOcw==
-X-Received: by 2002:a05:6808:3193:b0:4cb:f21c:a794 with SMTP id
- 5614622812f47-57a0ac257d3mr39795770b6e.28.1796122318680; Tue, 01 Dec 2026
- 02:51:58 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 05:51:56 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 02:51:44 -0800
+        d=1e100.net; s=20260707; t=1796122325; x=1796727125;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yo4/FtwI6FCP7+LJW7dtsD3QRgMYJ8EIBe90X5oA7ZA=;
+        b=J5okMRE+hemhYmLxhKfD/PWM/p+of4Y2wQINhz/UwQ7KxKBnj3PMM/d7Up5n6u5xZE
+         gMUXaHgjzaV7cNTdYfiVhsR9VFH7s91/yYUIxsJHRObFF8MblMPAcvQWMsNUDM+Q1yUs
+         P6t3l6F5RL5Emx7VfbVrckACg139WFN1k/6Uz2YmDFN9cjIzICt7C75eR96YVnSw6TIj
+         9vFQCzF4tVT8LRDq9X+jqwFxcTxHk41Ijohdpl0UWrbaQy6zvxp0Oa+7RrmH4yQKHjTL
+         TAbVauYNXXaIh+OEDJL01fpEscze/8QTwDAjX9pThdkAn84ug9W1qH+QaDVHKANqjTpN
+         6arQ==
+X-Forwarded-Encrypted: i=1; AL+hErGx5Vr5XwfxNQ4fendABdP0ypb+9+l9eYPSbuYLdV6m+Dil2Yf7mmj/FDF/Nq8ys+fFOFhBkyl9OvULkv8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+RcWV+ONaX0C4Mrtyyjxz+eKOX3QqFhF8IhWuOyvCkBB5MYJsQ
+	2U5ayBTBlFoWIMIKjAK3m4qWn5S54miPw2BWS42lCFDj4cJQwNz5bxaogOvpuU3Dxqa3amI1PLZ
+	LK3DWPEAVtNvpw7KlFnG4EHMOim87jhSVdUJ3lIyJ7uGo5CrbSr9Y9U4r2+Y=
+X-Gm-Gg: AZFdTZf4SlbC2DUfXqjHzSyoDi4jm6TJA8LpvkuEK64UIQ6kQg92DHaah5VOsWcSq+g
+	b55/7hoXBqITGgYeMAMnz8pkiOcJhSc0UTf/kH/U6AsOdOUYnPej4c5ApYu2A0oDNpLr8WT2coM
+	lr7cZmsiOMcMHDMxdSSE71XO8PVdZDhDFl3yTmucxGdDvzQ11wOhjoTuXl2IbfDk6qsgwZESfYF
+	FyG57vlUQxiwtVfWz8U/xvN77f7bjkMyxL6BSRyFv/D14qrszDD/YCIjhT46hodvVMQnLHbBRYD
+	zYrgb2/02/lFCdRdj4uC4O4ORoEonMpLCWBv+dXLhh3Y5yPQEN8pzu9p71nEgO21DwUwobVa8gE
+	EB7mX4k5DAVoi1ZaWGMBHcn7lJUfum88BGcof7dNDAqBiYBO2QlqGLLQTOzh9/rW1BevRaa7ToN
+	9GKLHzzILtnA0Gvtsq6Oqb2+xZEZ6395BWmDtuhPnyuPLpOHCP5P25kPfE89s9GKPXjEZcm7bVR
+	WbicyDlE9lOoFLJkHr5EEumYmowT4b5Nsy1UfbtZb3cdWu6OqSpqPWqRVFbxt2VmXsbV/1hF5QB
+	yGf1i1Umwv29pSHlHCzz5ov3eiiwXu6qzYFNkYA7Z5dHI1AIdLG2DS4RlMms7g==
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr70817815f8f.29.1796122324872;
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
+Received: from riccardo-work (public.toolboxoffice.it. [213.215.163.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm80377311f8f.14.2026.12.01.02.52.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 02:52:04 -0800 (PST)
+From: Riccardo Mereu <r.mereu.kernel@arduino.cc>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+	Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] ASoC: qcom: q6asm: fix 24-bit PCM level via media format V4/V5
+Date: Tue,  1 Dec 2026 11:52:02 +0100
+Message-ID: <20261201105202.143108-1-r.mereu.kernel@arduino.cc>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261126115738.1765949-2-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,76 +104,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Lee Youngjoon <getfeus@gmail.com>
-Date: Tue, 1 Dec 2026 05:51:56 -0500
-X-Gm-Features: Aa3M54pivJnHO7ePPmprNgaqqP3t_iOPvscedcgBJjkIt5ez7U0HqvnY6aG6R98
-Message-ID: <CA+m4KrCh1XOQ7GzVYtUYaZ43TzXbQBf7tzhypxwVi4Mr24qYmA@mail.gmail.com>
-Subject: [PATCH v3 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
-To: Pengyu Luo <mitltlatltl@gmail.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="US-ASCII"
 
-Hi,
+Hi Srinivas,
 
-The Huawei MateBook E Go EC reports connector changes (0x21) and USB
-port updates (0x22) on the same threaded IRQ. A failed port-register
-read can cause an empty acknowledgment. Waiting for a USB event inside
-the connector callback also blocks the IRQ thread that delivers it.
+On Thu, Nov 26, 2026 at 11:57:37AM +0000, Srinivas Kandagatla wrote:
+> Both the V4 and V5 multichannel PCM media formats carry the sample word size
 
-Pengyu pointed out that the proposed EC acknowledgment fix used a fixed
-port count while the UCSI driver read the count from the EC. In v3 the
-UCSI driver validates the initial D3 count against the register layout
-and uses it to select the port. The parent writes the resulting mask
-to D2. This uses the existing D3 read and preserves the zero-mask
-acknowledgment for a genuine empty USB update.
+I see Mark has already applied both patches, so just a test report for
+the record.
 
-Patch 1 replaces the PAN ACK patch in the platform series [1] as well
-as patch 1 of the previous USB series [2]. Please drop the earlier
-PAN ACK patch if taking this version. The separate short-I2C-transfer
-fix [3] is still needed and applies independently. Both in-tree users
-and the EC helper change together in patch 1. Patch 2 retains the
-two-second deferred recheck for each connector.
+Tested on the Arduino UNO Q (QRB2210), on next-20261127 with our DP
+audio patches on top. ADSP firmware ADSP.VT.5.4.1.c4-00013-KAMORTA
+(Debian firmware-qcom-dsp 0~20261019).
 
-Changes since v2:
-- Derive the active port count from D3. Use a single byte stride to
-  bound that count and index the port data.
-- Construct the ACK mask in the UCSI driver and pass it to the EC
-  writer. The EC driver no longer needs a connector index or sentinel.
-- Rebase onto usb-next. Keep both patches marked for stable.
+The ADSP reports ASM API version 2, so this board takes the V5 path for
+both playback and capture, on every frontend and format (bps/word size
+16/16, 24/24, 32/32), with no DSP errors. The 8-entry channel map in the
+V5 structs works fine on this firmware.
 
-I cross-built the arm64 Image and modules at each commit. To exercise
-the firmware interface without reconnecting a cable, the host test
-supplies D3 replies at the I2C boundary and records the actual D2
-frames. For a one-port reply, mask 0x02 produces no D2 write. For a
-two-port reply, mask 0x02 acknowledges the second port. A real event
-with mask zero writes zero, while a timed-out recheck with no matching
-update sends nothing. The tests also cover changing port counts and
-pending timeout work. The short-transfer case was tested separately
-with [3] applied. I have not run this revision on hardware.
+DP playback (MultiMedia4 -> SEC_MI2S_RX -> ANX7625), checked on the I2S
+lines with a logic analyser (32-bit slots, BCLK 3.072 MHz, WS 48 kHz):
 
-OpenAI Codex assisted with source inspection, implementation, the mock
-tests and drafting this series.
+  format     left marker   right marker  bit walk
+  S16_LE     0x40010000    0x20020000    15 bits, slot 30..16
+  S24_3LE    0x40000100    0x20000200    23 bits, slot 30..8
+  S32_LE     0x40000001    0x20000002    31 bits, slot 30..0
+  S24_3LE,   0xbfffff00    0xdffffe00    sign in bit 31
+  negated
 
-[1] https://lore.kernel.org/r/CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com/
-[2] https://lore.kernel.org/r/CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com/
-[3] https://lore.kernel.org/r/CA+m4KrCviR01-RnsX2RkaCUr_iXHbQjObtdiUmRfZm8ooOGWYg@mail.gmail.com/
+All bit-exact, and S16/S24/S32 have the same loudness on a DP monitor
+(before, S24 played about 48 dB too quiet). Headphones (codec DMA) play
+S16_LE, S24_3LE and S32_LE without plug conversion, at the same level.
+
+Headset mic capture (MultiMedia3 <- TX_CODEC_DMA_TX_3): S16_LE and
+S24_3LE are now within 2 dB of each other with the same speech and sound
+clean; before, S24 capture crackled. The low 8 bits of S24_3LE are
+always zero here, but that is expected: the codec DMA backend runs at
+S16_LE, so the DSP only pads.
+
+PipeWire, without our S16 workaround, now opens DP and headphones at
+S32_LE and the headset at S24_3LE, and all sound right.
+
+Also fine: 20 open/close cycles in a row, 44.1 kHz S24_3LE resampled to
+the 48 kHz backend, and DP plus headphones running at the same time.
+
+Tested-by: Riccardo Mereu <r.mereu@arduino.cc>
+
+Two nits, if you touch this code again:
+
+> + * uses V4, which the QDSP6 firmware has supported since its introduction. (The
+> + * old V2 format, which lacks the word size, is no longer used for playback.)
+
+Capture moved to V4/V5 too (__q6asm_open_read() and
+q6asm_enc_cfg_blk_pcm_format_support()), so "no longer used" without
+"for playback" would be more accurate.
+
+After this patch ASM_MEDIA_FMT_MULTI_CHANNEL_PCM_V2 and
+struct asm_multi_channel_pcm_enc_cfg_v2 have no users left in q6asm.c.
+
+Unrelated to this series, but found while testing: since commit
+55207a5b6959 ("soundwire: qcom: add multi-master support") every boot
+on this board hits the WARN_ON_ONCE() in qcom_swrm_port_target(), on the
+first prepare of the codec DMA path. qcom_swrm_compute_params() leaves
+port_params zeroed for ports whose qcom,ports-word-length is 0xff
+(agatti.dtsi has several), and qcom_swrm_port_params() then writes
+0xffffffff to DPn_BLOCK_CTRL_1(offset, 0). The write itself is old, the
+WARN only made it visible. I've sent a small fix that skips those
+ports: "soundwire: qcom: skip DPn_BLOCK_CTRL_1 for ports without a word
+length".
+
+https://lore.kernel.org/r/20261201104714.142340-1-r.mereu.kernel@arduino.cc
 
 Thanks,
-Lee Youngjoon
+Riccardo
 
-Lee Youngjoon (2):
-  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
-  usb: typec: ucsi: gaokun: Defer missing USB events per connector
-
- drivers/platform/arm64/huawei-gaokun-ec.c     |  16 +-
- drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 147 +++++++++++-------
- .../linux/platform_data/huawei-gaokun-ec.h    |   4 +-
- 3 files changed, 97 insertions(+), 70 deletions(-)
+-- 
 
 
-base-commit: 9357829ac604c28510b71b154cb6630af81226ff
+
+
+
+Privacy and Confidentiality Notice: This email and all attachments are 
+confidential and for the designated recipient(s) only. They may also be 
+privileged. If you are not the intended recipient or among the intended 
+recipients, you may not use, read, retransmit, disseminate, store/copy the 
+information in any medium or take any action in reliance upon it. Please 
+notify the sender that you have received it in error and immediately delete 
+the entire communication, including any attachments.
