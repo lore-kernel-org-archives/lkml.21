@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147079;
-	b=D8K/zfJGBljTBPyaVCOC4h4lJDCz/olAkuGavJ6fruCgUf/y8vJe1ZPZ8zW3jDcxPkAZ
-	 hFkfomE1nVtWMWAXYxUdow/juKKB8pybgheLqg+eOD8QV2nTsTXNz7/vsenU42iyG3cVk
-	 Tk0jHX1GgsOmmUHuHkaPFGHaBKVDbrtsP8+FlRpKW6k0kGWIO1xVk9ZxhFYkqPFV9lhJ4
-	 AWsAoyKrn5s5+jNB9srlvdgG4QSwZmHHWhpOCb5vs7hRarqTc9NktuYHSZVfKYPFWwBbG
-	 hiEHEsBRB7n+S6XbTIGAQVua7c4+w/voy6X/m5MQfcTj1JLfB3uNTRJ1+2bip6gJKYw==
+	t=1796147086;
+	b=zH9LMDRaCpa8vuJlQFNBhR1m7x/UOCUz6OV7Zy4x///ukXvY7pCGScIo/7Tfcl4vHDxa
+	 b57UG1MuDwJSOVtXwDzRrG0F9aLSE8+B9r8B7zFPvwIZSioGGRtXO8L0ryuku4ECFMhze
+	 u47fiWHYx3udtCFZKMEvfjvPMkFx7AsbydCiUV5SKrWdTPn0+1u1Hi2F5mepkofdM+yvA
+	 YcuI6C4duTYmWi/OyhLfMfshwuAaaGupXjTCweWmF6pvT/JfLTrqXQGmMkhAVr0+oZHei
+	 FyGZ72gqnZgvXGho0FH4NtSyqmG7aT5t1Vfcvae6UDIFdCYmq4bTI2u0UPr7Euyb3QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147086;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9XJpzYCppjJfvC2OlZO5xPEffjp12HsN1KuQgNHNsSc=;
-	b=ms8sfVGcAhv3FXn8jNz6R7EVh8rASTbRC5yw+YX8YpfwGqPnibGnKQP6fdyBnvJeWZ0M
-	 5yyh2dPoNDX4bEPg3cgStZZw9tZ/vWXfVhPysK1ZDAi1+DJRlJT7E1J7w9et1Iv9rK+AU
-	 tY6+pI2wy8DDYlWoyTpL0qaEiYwluRUlhvvUIv9bfWUKIF7eK2rogj8SOEavVtT8zoOKc
-	 QE8r7kpdxvZRLScXB4j5bFljH5LK9TpdrfGkwCJDDrCVsINr9N3zKNXRWnbf+V8oTyCga
-	 tbYTVc1ex8m+kBbe18t8nrzMRwRzOGkexlVcZA6WFNbgwLRQIe8vuk9eRzaE1vzqQCA==
+	bh=QfF7L2yUnlHgFi4DU7BXiUN4mEKoUb928kRlIMaSWPE=;
+	b=OYh1BnU8YQEwn9KcR0LRqkUxNZ7FPnCRfEv+QRalmmvgaiRgf3X7BiGKCa4VZiYFskSE
+	 rv2Epq2z1a0ZYG9X6UVbne3Y7d/r9olhehs9ERbSiA0PnvTCdt8CEiZTtqSg8jzrjNGSV
+	 GNmgB4GbHCH9iyIcTz5xaoW1JVOX9rEwrayDAWuueTIPdxMwHQuWSEI7potdpihhl84I/
+	 yUqLVNhI3DE8SCxMakWmuo7bpUakFk+XEaottb5WQdjVHJgzj5mF66YLnYuRdOHGK5X3J
+	 cKQB0INN8SJSxAg51bLELX5fqY9yAGKe0otTuNq8J5m9TBhi0MakYlkTdxRrIAo634A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Q28B2YM5;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Gv7CUcOU;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3893660A3816;
-	Tue,  1 Dec 2026 17:44:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3893660A3816
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E0D606B651;
+	Tue,  1 Dec 2026 17:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E0D606B651
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Q28B2YM5
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Gv7CUcOU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147076;
-	bh=9XJpzYCppjJfvC2OlZO5xPEffjp12HsN1KuQgNHNsSc=;
+	s=smtpout1; t=1796147079;
+	bh=QfF7L2yUnlHgFi4DU7BXiUN4mEKoUb928kRlIMaSWPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Q28B2YM5Fgpz1fRlW6NpFzG5PJAxvGmy4iM7ky2MToDDGLSUvr7wfmz7B/BEmF7y1
-	 iKGAwYfakKWhct4zOzOT379FxKEBBmLukflfRxI56dm3y/8opQFOX875oMr+5D4y2j
-	 dIVm6znVVdHyM6K4Z6Es5PLRmlzTAIgj0GCuTAy+0ffT9gfiGOe6GDT/oHLYwwoDKx
-	 otIohcVEH8FTHawcdABnahYwK9Tkz4h4rPPjmKqlo2SWf2FDVzTos/LYzcGtVLnX1/
-	 OWJeWONPpR8kNkc2DC4XT4HZ3sfka3DRIMfDC4aHS5tLf3lYu+WzwEmoJN+vDNUSSA
-	 /KmRqd6U77X7Q==
+	b=Gv7CUcOUqO2ODsadB27o9ZaT/WDt5hyLKq+3EWjQZ/DdwR+QektG6czutaOIYeAsO
+	 q0jzVuw1BbeuddP/AoauRtzDs37JzUG65sXMtf3x9uOKkcptbRp4SrEIE0NfihDfBh
+	 xnL4UX5pwPmRaXEjU8fTjHr7tSyaVMdvGqH0GwmOVXQA+FrpFdgLmSRs6A0wtnHOx2
+	 EHVIbvA3bUEeO4ved60Pq/rmrvQ0rmG6IFQuXsjmmEjShEvn7jUKojU1XuliFTRpap
+	 fIydSDRPTgBpy356JswHt9loYlogRrBLiu6EPpYfP1HR7vwt4OSEdFjJJx0QWq73C6
+	 QDcz3I0xJi7QQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yw3XbQzXlq;
-	Tue, 01 Dec 2026 12:44:36 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yz40BszYQh;
+	Tue, 01 Dec 2026 12:44:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
@@ -81,11 +81,10 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v13 18/36] sched/deadline: Make a rebuild count a task in the root domain it runs in
-Date: Tue,  1 Dec 2026 12:44:12 -0500
-Message-ID: <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org
+Subject: [PATCH v13 35/36] selftests/sched: Test PI against hotplug and rebuilds in deadline_bw_test
+Date: Tue,  1 Dec 2026 12:44:29 -0500
+Message-ID: <e61bc31fa01c8c19e29db0067c9d4a9882fdbd54.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,221 +99,577 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rebuild of the accounting counts each deadline task on the first
-active CPU of its cpuset. Commit 318e18ed22e8 ("sched/deadline: Walk up
-cpuset hierarchy to decide root domain when hot-unplug") made this
-choice. It relies on the bandwidth check to keep such a CPU active.
-This guess would go wrong in three ways:
+Add two cases to deadline_bw_test. The comment above each case gives
+its scenario. Each case fails without one fix of this series:
+- pi_departed_offline_boost. A task leaves SCHED_DEADLINE while its
+  root domain still counts its bandwidth. Then the CPU recorded with
+  that bandwidth goes offline. The rebuild of the accounting that
+  follows drops the bandwidth. A deadline waiter then boosts the task
+  back into the class. The case checks that total_bw counts the task
+  again. The fix is "sched/deadline: Count again a departed task that
+  a boost brings back". Without it, the case failed in every run.
+- pi_deboost_during_rebuild. The timeout of a deadline waiter deboosts
+  a task while a rebuild of the accounting walks the task list. The
+  case checks that total_bw still counts the task right after the
+  rebuild. The fix is "sched/deadline: Count a task that departs while
+  a rebuild walks the tasks".
 
- - A cpuset, like the root one, can hold CPUs isolated by
-   isolcpus="domain" beside housekeeping CPUs. If an isolated CPU comes
-   first, the task would be counted in the default root domain.
- - A task confined to isolated CPUs can see them all go offline. The
-   rebuild would then find no active CPU, and hit its BUG_ON().
- - dl_task_offline_migration() moves a throttled task, with its
-   bandwidth, off CPUs that went offline. The rebuild would count it in
-   its cpuset, not where it moved.
+pi_deboost_during_rebuild tests a race. It runs rounds for 25s, and
+fails at the first round where total_bw misses the task. A filler
+process of 1000 threads is forked before the task. The walk meets
+these threads first, so the race window is wider. Without the fix, 35
+of 43 runs failed.
 
-In the first and third cases, a root domain would admit deadline tasks
-beyond its capacity.
+pi_departed_offline_boost needs 4 housekeeping CPUs, two of them
+hotpluggable. pi_deboost_during_rebuild needs 5. Each case skips
+without them.
 
-Fix this with dl_task_rebuild_cpu(). It counts the task where it runs
-or will wake up. It takes the first active CPU in this list:
+With the whole series, both cases pass in every run. No kernel warning
+is logged.
 
- 1. The CPU the task is on, if it is in the task's mask. Also the CPU
-    the task is queued on out of its mask, if the bandwidth is recorded
-    there. Without admission control, dl_task_offline_migration() can
-    put the task there (third case).
- 2. dl_bw_cpu, the CPU recorded with the bandwidth, if it is in the
-    mask. A task moved asleep is not on its new CPUs yet.
- 3. A CPU of the mask, a housekeeping one first (first case).
- 4. With no active CPU in the mask: steps 2 and 3 on the CPUs of the
-    cpuset, from dl_get_task_effective_cpus(). A partition change sets
-    the task masks before its rebuild, so the mask is up to date.
-
-For the second case, leave out a task with no active CPU, instead of
-the BUG_ON(). dl_bw_gen then keeps its release from removing anything.
-dl_task_offline_migration() now counts the task when it moves it. A
-departed task is not left out: it is still counted on the CPU recorded
-with it, if that CPU is active.
-
-Also make dl_get_task_effective_cpus() read the CPUs isolated at boot,
-HK_TYPE_DOMAIN_BOOT. HK_TYPE_DOMAIN also leaves out the CPUs of
-isolated partitions, and is updated after the rebuild. A CPU that just
-left such a partition would still look isolated.
-
-A task that select_fallback_rq() moves to another root domain still
-runs where its bandwidth is not counted. The next patch moves the
-bandwidth with it.
-
-The Sashiko AI reviews of this series found these cases. The case
-rebuild_record_taken, added to deadline_bw_test later in this series,
-tests the rule for a task with no active CPU in its mask.
-
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
-Fixes: 318e18ed22e8 ("sched/deadline: Walk up cpuset hierarchy to decide root domain when hot-unplug")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 107 ++++++++++++++++++++++++++++++++++------
- 1 file changed, 91 insertions(+), 16 deletions(-)
+ .../sched/deadline/deadline_bw_test.c         | 487 +++++++++++++++++-
+ 1 file changed, 481 insertions(+), 6 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index f618fee64f5b..4b3c73c2a0d3 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -999,8 +999,8 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 	 * The bandwidth of @p is counted in the root domain of the CPU
- 	 * recorded with it. That is not the root domain of @rq if @p was
- 	 * moved to another cpuset while it was not running. If a rebuild
--	 * dropped the bandwidth, there is nothing to move: the next rebuild
--	 * counts it.
-+	 * dropped the bandwidth, the source root domain has nothing to give
-+	 * back.
- 	 */
- 	scoped_guard (raw_spinlock, &dl_departed_lock) {
- 		if (p->dl.dl_bw_gen == dl_bw_gen) {
-@@ -1011,14 +1011,20 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 			__dl_sub(dl_b, p->dl.dl_bw,
- 				 cpumask_weight(src_rq->rd->span));
- 			raw_spin_unlock(&dl_b->lock);
--
--			dl_b = &later_rq->rd->dl_bw;
--			raw_spin_lock(&dl_b->lock);
--			__dl_add(dl_b, p->dl.dl_bw,
--				 cpumask_weight(later_rq->rd->span));
--			raw_spin_unlock(&dl_b->lock);
- 		}
-+		/*
-+		 * Count the bandwidth in the root domain the task moves to.
-+		 * Do it also when a rebuild left the task out, for want of an
-+		 * active CPU. A rebuild that reaches the task after this finds
-+		 * its dl_bw_gen current, and leaves it alone.
-+		 */
-+		dl_b = &later_rq->rd->dl_bw;
-+		raw_spin_lock(&dl_b->lock);
-+		__dl_add(dl_b, p->dl.dl_bw,
-+			 cpumask_weight(later_rq->rd->span));
-+		raw_spin_unlock(&dl_b->lock);
- 		p->dl.dl_bw_cpu = later_rq->cpu;
-+		p->dl.dl_bw_gen = dl_bw_gen;
- 	}
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index bca333d5498c..e68d9437580f 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -40,15 +40,16 @@
+  * hotplug cases, and the cases with no_hp set, which take no CPU
+  * offline. The test skips the hotplug cases if no CPU can go offline. It
+  * still runs the no_hp ones.
+- * death_zombie_hotplug takes CPUs offline too, but it is in p_cases[]: it
+- * needs the cpuset setup of those cases.
++ * death_zombie_hotplug and pi_departed_offline_boost take CPUs offline
++ * too, but they are in p_cases[]: they need the cpuset setup of those
++ * cases.
+  *
+  * The server cases change the fair server of a CPU through debugfs, and
+  * the test then puts it back.
+  *
+  * The test needs root, deadline admission control and 3 housekeeping
+- * CPUs. Some cases need 4. Most also need the cgroup v2 cpuset
+- * controller. Some need debugfs or CPU hotplug. Twenty-nine need
++ * CPUs. Some cases need 4, one needs 5. Most also need the cgroup v2
++ * cpuset controller. Some need debugfs or CPU hotplug. Twenty-nine need
+  * isolcpus="domain" at boot.
+  */
+ #define _GNU_SOURCE
+@@ -8338,8 +8339,9 @@ static int random_mix(void)
+ }
  
- 	set_task_cpu(p, later_rq->cpu);
-@@ -3950,8 +3956,14 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- {
- 	const struct cpumask *hk_msk;
+ /*
+- * CPU hotplug, from the main process, with no P. Two cases below run with
+- * P instead: death_zombie_hotplug and pi_departed_moved.
++ * CPU hotplug, from the main process, with no P. Three cases below run
++ * with P instead: death_zombie_hotplug, pi_departed_moved and
++ * pi_departed_offline_boost.
+  */
  
--	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN);
--	if (housekeeping_enabled(HK_TYPE_DOMAIN)) {
-+	/*
-+	 * Use the CPUs isolated at boot. HK_TYPE_DOMAIN also leaves out the
-+	 * CPUs of isolated partitions, and is updated after the rebuild. A
-+	 * CPU that just left such a partition is then in a new root domain,
-+	 * but HK_TYPE_DOMAIN still says it is isolated.
-+	 */
-+	hk_msk = housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT);
-+	if (housekeeping_enabled(HK_TYPE_DOMAIN_BOOT)) {
- 		if (!cpumask_intersects(p->cpus_ptr, hk_msk)) {
- 			/*
- 			 * CPUs isolated by isolcpu="domain" always belong to
-@@ -3970,6 +3982,62 @@ static void dl_get_task_effective_cpus(struct task_struct *p, struct cpumask *cp
- 	cpuset_cpus_allowed_locked(p, cpus);
+ static int hp_cpu = -1;
+@@ -8928,6 +8930,163 @@ static int pi_departed_moved(void)
+ 	return ret;
  }
  
 +/*
-+ * Return a CPU of the root domain where a rebuild of the accounting should
-+ * count the bandwidth of @p, or nr_cpu_ids if there is none.
++ * Q is a partition root of CPUs X and Y. The owner is a deadline task of
++ * 200ms every 2s in Q. The steps:
++ * 1. The owner takes shm_lock, runs 180ms and sleeps on X. Its 0-lag
++ *    time is about 1.6s ahead.
++ * 2. The case switches the owner to SCHED_OTHER. The root domain of Q
++ *    keeps its bandwidth until the 0-lag time. The kernel records X with
++ *    that bandwidth.
++ * 3. The case pins the owner to Y and wakes it up. It runs on Y, then
++ *    sleeps there. The record stays X.
++ * 4. The case takes X offline, which rebuilds the accounting. The
++ *    recorded CPU is no longer active, so the rebuild drops the
++ *    bandwidth of the owner.
++ * 5. A deadline waiter of 5ms every 50ms, outside Q, blocks on shm_lock.
++ *    It boosts the owner back into the class.
 + *
-+ * Prefer the CPU @p is on, if it is active and in the mask of @p. The
-+ * task runs, or wakes up, in the root domain of that CPU. A mask can hold
-+ * CPUs of two root domains: housekeeping CPUs and CPUs isolated by
-+ * isolcpus="domain". When every CPU of a mask goes offline,
-+ * select_fallback_rq() can widen it to both. It moves no bandwidth.
-+ * Prefer that CPU also if @p is queued there, out of its mask, and the
-+ * CPU is the one recorded. Without admission control,
-+ * dl_task_offline_migration() can put a throttled task and its bandwidth
-+ * on any active CPU. The task runs there until it blocks.
-+ *
-+ * Else prefer the CPU recorded with the bandwidth, if it is active and in
-+ * the mask. It is in the root domain that admitted the bandwidth, or that
-+ * its last move put it in. A task moved asleep is still on a CPU of the
-+ * root domain it left, out of its mask. Else take the first active CPU of
-+ * the mask, a housekeeping one if there is one. If no CPU of the mask is
-+ * active, use the CPUs of the cpuset instead of the mask. A task on
-+ * isolated CPUs that all went offline can have no active CPU at all.
++ * The boost must add the bandwidth of the owner to this_bw of Y, and to
++ * total_bw of Q. Once the owner and the waiter are gone, past the 0-lag
++ * time, total_bw of Q must be what it was at the start.
 + */
-+static unsigned int dl_task_rebuild_cpu(struct task_struct *p)
++static int pi_departed_offline_boost(void)
 +{
-+	struct cpumask *msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
-+	/*
-+	 * Read the record once. The last schedule of a dead task clears it
-+	 * under its rq lock, and the caller holds only the pi_lock.
-+	 */
-+	int recorded = READ_ONCE(p->dl.dl_bw_cpu);
-+	unsigned int cpu;
++	int cpu[2] = { top_cpu(3), top_cpu(2) }, x, y, ret = KSFT_FAIL;
++	long long base, bw, off, boosted;
++	long this0, this1, running;
++	pid_t owner = -1, waiter = -1;
++	char cpus[32];
++	cpu_set_t set;
++	uint64_t t;
 +
-+	/*
-+	 * Look at the mask of the task first. A change of the cpusets sets
-+	 * the mask of each task before its rebuild. If no CPU of the mask
-+	 * is active, ask the cpuset. The task wakes up on one of its CPUs.
-+	 * Take the CPU recorded only if it is one of them: a partition root
-+	 * can have taken it since it was recorded.
-+	 */
-+	cpumask_and(msk, &p->cpus_mask, cpu_active_mask);
-+	cpu = task_cpu(p);
-+	if (cpumask_test_cpu(cpu, msk) ||
-+	    (cpu == recorded && cpu_active(cpu) && task_on_rq_queued(p)))
-+		return cpu;
-+	if (cpumask_empty(msk)) {
-+		dl_get_task_effective_cpus(p, msk);
-+		cpumask_and(msk, msk, cpu_active_mask);
++	if (ncpus < 4 || !cpu_hotpluggable(cpu[0]) || !cpu_hotpluggable(cpu[1])) {
++		ksft_print_msg("needs 4 non-isolated CPUs, 2 hotpluggable beside P\n");
++		return KSFT_SKIP;
 +	}
-+	if (recorded >= 0 && cpumask_test_cpu(recorded, msk))
-+		return recorded;
-+	cpu = cpumask_first_and(msk, housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
-+	if (cpu < nr_cpu_ids)
-+		return cpu;
-+	return cpumask_first(msk);
++	snprintf(cpus, sizeof(cpus), "%d,%d", cpu[0], cpu[1]);
++	if (make_partition_cpus(cg_q, cpus)) {
++		ksft_print_msg("no partition root Q of CPUs %s\n", cpus);
++		remove_partition(cg_q);
++		return KSFT_SKIP;
++	}
++	base = total_bw_of(cpu[0]);
++	if (base < 0 || rq_bw_of(cpu[0], &this0, &running)) {
++		ksft_print_msg("no total_bw or this_bw in /sys/kernel/debug/sched/debug\n");
++		remove_partition(cg_q);
++		return KSFT_SKIP;
++	}
++	if (shm_lock_init()) {
++		remove_partition(cg_q);
++		return KSFT_SKIP;
++	}
++	bw = (ZOMBIE_RUNTIME << 20) / ZOMBIE_PERIOD;	/* as to_ratio() */
++	mv_state[1] = 0;
++	mv_state[3] = 0;
++	owner = fork_child("the owner of the lock");
++	if (!owner) {
++		signal(SIGUSR1, no_op);
++		if (enter(cg_q, getpid()) || pthread_mutex_lock(shm_lock) ||
++		    set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PERIOD)) {
++			mv_state[0] = -1;
++			_exit(1);
++		}
++		/* 20ms left: the 0-lag time is 200ms before the deadline. */
++		spin_ns(ZOMBIE_RUNTIME - 20 * NSEC_PER_MSEC);
++		mv_state[0] = 1;
++		while (!mv_state[3])
++			pause();
++		mv_state[1] = 1;
++		for (;;)
++			pause();
++	}
++	if (owner < 0 || child_up("the owner of the lock", 0))
++		goto out;
++	t = now_ns();
++	if (wait_for(100, proc_state_of(owner) == 'S')) {
++		ksft_print_msg("the owner is not asleep\n");
++		goto out;
++	}
++	/* Step 2. Asleep, the owner departs from the CPU it sleeps on. */
++	if (set_other(owner)) {
++		ksft_print_msg("the owner cannot leave SCHED_DEADLINE\n");
++		goto out;
++	}
++	x = task_cpu_of(owner);
++	if (x != cpu[0] && x != cpu[1]) {
++		ksft_print_msg("the owner sleeps on CPU %d, not in Q\n", x);
++		goto out;
++	}
++	y = x == cpu[0] ? cpu[1] : cpu[0];
++	/* Step 3 */
++	CPU_ZERO(&set);
++	CPU_SET(y, &set);
++	if (sched_setaffinity(owner, sizeof(set), &set)) {
++		ksft_print_msg("the owner cannot be pinned to CPU %d: %s\n", y, strerror(errno));
++		goto out;
++	}
++	mv_state[3] = 1;
++	kill(owner, SIGUSR1);
++	if (wait_state(&mv_state[1], 1) || wait_for(500, proc_state_of(owner) == 'S') ||
++	    task_cpu_of(owner) != y) {
++		ksft_print_msg("the owner did not move to CPU %d\n", y);
++		goto out;
++	}
++	/* Step 4 */
++	if (cpu_online(x, 0)) {
++		ksft_print_msg("CPU %d cannot go offline\n", x);
++		goto out;
++	}
++	off = total_bw_of(y);
++	if (rq_bw_of(y, &this0, &running)) {
++		ksft_print_msg("no this_bw of CPU %d\n", y);
++		goto online;
++	}
++	/* Step 5 */
++	waiter = lock_waiter();
++	if (waiter < 0 || wait_state(&mv_state[2], 1)) {
++		ksft_print_msg("no waiter\n");
++		goto online;
++	}
++	sleep_ns(50 * NSEC_PER_MSEC);	/* blocked, boosting the owner */
++	if (prio_of(owner) != DL_TASK_PRIO) {
++		ksft_print_msg("the owner is not boosted: prio %d\n", prio_of(owner));
++		goto online;
++	}
++	boosted = total_bw_of(y);
++	if (rq_bw_of(y, &this1, &running)) {
++		ksft_print_msg("no this_bw of CPU %d\n", y);
++	} else if (now_ns() - t > NSEC_PER_SEC) {
++		ksft_print_msg("the steps took over 1s: the 0-lag time may be past\n");
++		ret = KSFT_SKIP;
++	} else if (this1 - this0 != bw) {
++		ksft_print_msg("the boost adds %ld to this_bw of CPU %d, %lld expected\n",
++			       this1 - this0, y, bw);
++	} else if (boosted != off + bw) {
++		ksft_print_msg("total_bw of Q: %lld boosted, %lld expected%s\n",
++			       boosted, off + bw,
++			       boosted == off ? ": the owner is not counted" : "");
++	} else {
++		ret = KSFT_PASS;
++	}
++online:
++	reap(waiter);
++	cpu_up(x);
++out:
++	reap(owner);
++	if (ret == KSFT_PASS) {
++		sleep_ns(ZOMBIE_PERIOD);	/* past the 0-lag time of the owner */
++		off = total_bw_of(cpu[0]);
++		if (off != base) {
++			ksft_print_msg("total_bw of Q past the 0-lag time: %lld, %lld expected\n",
++				       off, base);
++			ret = KSFT_FAIL;
++		}
++	}
++	remove_partition(cg_q);
++	return ret;
 +}
 +
- /* From dl_rebuild_rd_accounting(), under the locks it asserts. */
- void dl_add_task_root_domain(struct task_struct *p)
- {
-@@ -3977,7 +4045,6 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	struct rq *rq;
- 	struct dl_bw *dl_b;
- 	unsigned int cpu;
--	struct cpumask *msk;
+ /*
+  * The bandwidth of a fair server must leave the root domain with its CPU
+  * and come back with it, whatever its size. Probe the housekeeping root
+@@ -12596,6 +12755,320 @@ static int affinity_vs_setattr(void)
+ 	return ret;
+ }
  
- 	raw_spin_lock_irqsave(&p->pi_lock, rf.flags);
- 	/*
-@@ -3992,12 +4059,20 @@ void dl_add_task_root_domain(struct task_struct *p)
- 		return;
- 	}
- 
--	msk = this_cpu_cpumask_var_ptr(local_cpu_mask_dl);
--	dl_get_task_effective_cpus(p, msk);
--	cpu = cpumask_first_and(cpu_active_mask, msk);
--	BUG_ON(cpu >= nr_cpu_ids);
--
-+	cpu = dl_task_rebuild_cpu(p);
- 	raw_spin_lock(&dl_departed_lock);
-+	if (cpu >= nr_cpu_ids && list_empty(&p->dl.dl_departed_node)) {
-+		/*
-+		 * No active CPU can count the bandwidth of this task. Leave it
-+		 * out of this rebuild. dl_bw_gen then keeps its release from
-+		 * removing anything. A later rebuild, or
-+		 * dl_task_offline_migration(), counts it again. Do not leave
-+		 * out a departed task: the code below counts it on the CPU
-+		 * recorded, if that CPU is active.
-+		 */
-+		goto unlock;
-+	}
++/* A deboost against a rebuild of the accounting */
 +
- 	/*
- 	 * Skip a task whose dl_bw_gen is current. Either
- 	 * dl_clear_root_domains() put it back as a departed task, and
++#define RACE_T_RUNTIME	(20 * NSEC_PER_MSEC)
++#define RACE_T_PERIOD	(200 * NSEC_PER_MSEC)
++#define RACE_W_RUNTIME	(5 * NSEC_PER_MSEC)
++#define RACE_W_PERIOD	(50 * NSEC_PER_MSEC)
++#define RACE_FILLERS	1000
++#define RACE_SECS	25
++
++/*
++ * The state that pi_deboost_during_rebuild() shares with its processes,
++ * in shared memory. T and W are the threads that its comment describes.
++ * go and w_go count the rounds of T and W. t_ready and w_done tell the
++ * case that a round of T or of W is done.
++ */
++static struct race_shm {
++	atomic_int go, t_ready, w_go, w_blocked, w_done, w_err, fill;
++	_Atomic pid_t t_tid, w_tid;
++	_Atomic int64_t w_abs, w_ret;
++} *rs;
++
++/* The priority inheritance mutex of T and W, threads of one process */
++static pthread_mutex_t race_m;
++
++static int64_t realtime_ns(void)
++{
++	struct timespec ts;
++
++	clock_gettime(CLOCK_REALTIME, &ts);
++	return (int64_t)ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++}
++
++/* Wait for the futex @f, in shared memory, to change from @val. */
++static void wait_change(atomic_int *f, int val)
++{
++	while (*f == val)
++		syscall(SYS_futex, f, FUTEX_WAIT, val, NULL, NULL, 0);
++}
++
++static void *race_filler(void *arg)
++{
++	for (;;)
++		pause();
++	return arg;
++}
++
++/*
++ * W: become a deadline task. In each round, block on race_m until the
++ * time rs->w_abs, CLOCK_REALTIME. The wait must time out: T holds
++ * race_m.
++ */
++static void *race_w(void *arg)
++{
++	int i = 0;
++
++	rs->w_tid = gettid_();
++	if (set_deadline(0, RACE_W_RUNTIME, RACE_W_PERIOD)) {
++		set_flag(&rs->w_err, -1);
++		return arg;
++	}
++	for (;;) {
++		struct timespec ts;
++		int err;
++
++		wait_change(&rs->w_go, i);
++		i = rs->w_go;
++		if (i < 0)
++			return arg;
++		ts.tv_sec = rs->w_abs / NSEC_PER_SEC;
++		ts.tv_nsec = rs->w_abs % NSEC_PER_SEC;
++		rs->w_blocked = i;
++		err = pthread_mutex_timedlock(&race_m, &ts);
++		rs->w_ret = realtime_ns();
++		if (!err) {
++			pthread_mutex_unlock(&race_m);
++			rs->w_err = 1;
++		} else if (err != ETIMEDOUT) {
++			rs->w_err = 2;
++		}
++		set_flag(&rs->w_done, i);
++	}
++}
++
++/*
++ * Fork the process of T and W, in the cgroup @cg. T, its main thread,
++ * takes race_m and starts W. In each round, T makes itself a deadline
++ * task, runs most of its runtime and sleeps. Return the pid, or -1.
++ */
++static pid_t race_t(const char *cg)
++{
++	pid_t pid = fork_child("T and W");
++
++	if (!pid) {
++		pthread_mutexattr_t a;
++		pthread_t w;
++		int i = 0;
++
++		if (enter(cg, getpid()) || pthread_mutexattr_init(&a) ||
++		    pthread_mutexattr_setprotocol(&a, PTHREAD_PRIO_INHERIT) ||
++		    pthread_mutex_init(&race_m, &a) || pthread_mutex_lock(&race_m) ||
++		    pthread_create(&w, NULL, race_w, NULL)) {
++			set_flag(&rs->w_err, -1);
++			_exit(1);
++		}
++		rs->t_tid = gettid_();
++		for (;;) {
++			wait_change(&rs->go, i);
++			i = rs->go;
++			if (i < 0)
++				_exit(0);
++			if (set_deadline(0, RACE_T_RUNTIME, RACE_T_PERIOD)) {
++				set_flag(&rs->t_ready, -i);
++				continue;
++			}
++			/* 2ms left: the 0-lag time is 20ms before the deadline. */
++			spin_ns(RACE_T_RUNTIME - 2 * NSEC_PER_MSEC);
++			set_flag(&rs->t_ready, i);
++		}
++	}
++	return pid;
++}
++
++/*
++ * Fork a process of RACE_FILLERS threads that sleep. Return its pid, or
++ * -1. It sets rs->fill to the count of threads it made, or to -1.
++ */
++static pid_t race_fill(void)
++{
++	pid_t pid = fork_child("the filler");
++
++	if (!pid) {
++		pthread_attr_t at;
++		pthread_t t;
++		int n;
++
++		pthread_attr_init(&at);
++		pthread_attr_setstacksize(&at, THREAD_STACK);
++		for (n = 0; n < RACE_FILLERS; n++) {
++			if (pthread_create(&t, &at, race_filler, NULL))
++				break;
++		}
++		set_flag(&rs->fill, n ? n : -1);
++		for (;;)
++			pause();
++	}
++	return pid;
++}
++
++/* Toggle Q between a partition root and a member. Return 0, or -errno. */
++static int toggle_q(int *q_root)
++{
++	*q_root = !*q_root;
++	return write_file(cg_q, "cpuset.cpus.partition", *q_root ? "root" : "member");
++}
++
++/*
++ * A rebuild of the accounting clears the bandwidth of the root domains,
++ * then walks the task list and adds back each deadline task. A task can
++ * leave the class in the window between the clear and the walk reaching
++ * it. It must still be counted until its 0-lag time.
++ *
++ * R is a partition root of two CPUs. Q is a partition root of one CPU. T
++ * and W are threads of one process in R. T holds race_m, a priority
++ * inheritance mutex. Before T and W, the case forks a filler process of
++ * RACE_FILLERS threads that sleep. The walk meets them before T, which
++ * makes the window wider. In each round:
++ * 1. T makes itself a deadline task of 20ms every 200ms. It runs 18ms
++ *    and sleeps. Its 0-lag time is about 160ms ahead.
++ * 2. W, a deadline task of 5ms every 50ms, blocks on race_m with a
++ *    timeout. It boosts T.
++ * 3. The case switches T to SCHED_OTHER. The boost keeps T in the class.
++ * 4. The case switches Q between member and partition root. This
++ *    rebuilds the accounting. The case times the write so that the
++ *    timeout of W falls in it, at a random point. The timeout ends the
++ *    boost: T leaves the class before its 0-lag time.
++ * 5. Right after, total_bw of R must count W and T.
++ * 6. Past the 0-lag time of T, total_bw of R must count W only.
++ *
++ * The rounds run for RACE_SECS seconds. The case fails at the first
++ * round where total_bw of R misses T.
++ */
++static int pi_deboost_during_rebuild(void)
++{
++	int cpu[2] = { top_cpu(4), top_cpu(3) }, q_root = 1, ret = KSFT_FAIL, i;
++	long long base, bw_t, bw_w, tb;
++	char cg_r[PATH_MAX + 32], cpus[32];
++	pid_t filler = -1, proc = -1;
++	uint64_t end, d, dmax = 0;
++
++	if (ncpus < 5) {
++		ksft_print_msg("needs 5 non-isolated CPUs\n");
++		return KSFT_SKIP;
++	}
++	snprintf(cg_r, sizeof(cg_r), "%s/deadline_bw_r", root);
++	snprintf(cpus, sizeof(cpus), "%d,%d", cpu[0], cpu[1]);
++	if (make_partition_cpus(cg_r, cpus) || make_partition(cg_q, top_cpu(2))) {
++		ksft_print_msg("no partition roots R of CPUs %s and Q of CPU %d\n",
++			       cpus, top_cpu(2));
++		ret = KSFT_SKIP;
++		goto out_cg;
++	}
++	rs = mmap(NULL, sizeof(*rs), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	if (rs == MAP_FAILED) {
++		ksft_print_msg("mmap: %s\n", strerror(errno));
++		goto out_cg;
++	}
++	memset(rs, 0, sizeof(*rs));
++	bw_t = bw_of(RACE_T_RUNTIME, RACE_T_PERIOD);
++	bw_w = bw_of(RACE_W_RUNTIME, RACE_W_PERIOD);
++
++	filler = race_fill();
++	if (filler < 0 || wait_for(10000, rs->fill) || rs->fill < 0) {
++		ksft_print_msg("no filler threads\n");
++		goto out;
++	}
++	/* The longest of 8 writes to Q sets the range of the timeouts. */
++	for (i = 0; i < 8; i++) {
++		uint64_t t = now_ns();
++
++		if (toggle_q(&q_root)) {
++			ksft_print_msg("Q cannot change between root and member\n");
++			ret = KSFT_SKIP;
++			goto out;
++		}
++		d = now_ns() - t;
++		if (d > dmax)
++			dmax = d;
++	}
++	if (total_bw_of(cpu[0]) < 0) {
++		ksft_print_msg("no total_bw in /sys/kernel/debug/sched/debug\n");
++		ret = KSFT_SKIP;
++		goto out;
++	}
++	proc = race_t(cg_r);
++	if (proc < 0 || wait_for(2000, (rs->w_tid && rs->t_tid) || rs->w_err) || rs->w_err) {
++		ksft_print_msg("no T and W\n");
++		goto out;
++	}
++	sleep_ns(100 * NSEC_PER_MSEC);
++	base = total_bw_of(cpu[0]) - bw_w;
++
++	srand(getpid() ^ now_ns());
++	end = now_ns() + RACE_SECS * NSEC_PER_SEC;
++	for (i = 1; now_ns() < end; i++) {
++		int64_t abs, lead, w0;
++		struct timespec ts;
++
++		set_flag(&rs->go, i);
++		if (wait_for_step(1000, 100 * NSEC_PER_USEC,
++				  rs->t_ready == i || rs->t_ready == -i) ||
++		    rs->t_ready != i) {
++			ksft_print_msg("round %d: T cannot become a deadline task\n", i);
++			goto out;
++		}
++		if (wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->t_tid) == 'S'))
++			continue;
++		/* Leave W 20ms to block, then time out within the write. */
++		lead = (int64_t)((double)rand() / RAND_MAX * 1.2 * dmax);
++		abs = realtime_ns() + 20 * NSEC_PER_MSEC + dmax;
++		rs->w_abs = abs;
++		set_flag(&rs->w_go, i);
++		if (wait_for_step(100, 100 * NSEC_PER_USEC, rs->w_blocked == i) ||
++		    wait_for_step(100, 100 * NSEC_PER_USEC, proc_state_of(rs->w_tid) == 'S')) {
++			ksft_print_msg("round %d: W did not block\n", i);
++			goto out;
++		}
++		if (set_other(rs->t_tid)) {
++			ksft_print_msg("round %d: T cannot leave SCHED_DEADLINE\n", i);
++			goto out;
++		}
++		if (prio_of(rs->t_tid) != DL_TASK_PRIO) {
++			ksft_print_msg("round %d: W does not boost T\n", i);
++			goto out;
++		}
++		ts.tv_sec = (abs - lead) / NSEC_PER_SEC;
++		ts.tv_nsec = (abs - lead) % NSEC_PER_SEC;
++		while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &ts, NULL) == EINTR)
++			;
++		w0 = realtime_ns();
++		toggle_q(&q_root);
++		d = realtime_ns() - w0;
++		if (wait_for_step(1000, 100 * NSEC_PER_USEC, rs->w_done == i) || rs->w_err) {
++			ksft_print_msg("round %d: the wait of W did not time out\n", i);
++			goto out;
++		}
++		tb = total_bw_of(cpu[0]);
++		if (tb != base + bw_w + bw_t) {
++			ksft_print_msg("round %d: total_bw of R %lld, %lld expected%s\n",
++				       i, tb, base + bw_w + bw_t,
++				       tb == base + bw_w ? ": T is missing" : "");
++			ksft_print_msg("round %d: timeout %lldus into a write of %lldus\n",
++				       i, (long long)(rs->w_ret - w0) / 1000, (long long)d / 1000);
++			goto out;
++		}
++		/* Past the 0-lag time of T: R counts W only. */
++		if (wait_for_step(1000, 5 * NSEC_PER_MSEC, total_bw_of(cpu[0]) == base + bw_w)) {
++			ksft_print_msg("round %d: past the 0-lag time of T, total_bw of R %lld, %lld expected\n",
++				       i, total_bw_of(cpu[0]), base + bw_w);
++			goto out;
++		}
++	}
++	ret = KSFT_PASS;
++out:
++	set_flag(&rs->go, -1);
++	set_flag(&rs->w_go, -1);
++	reap(proc);
++	reap(filler);
++	munmap(rs, sizeof(*rs));
++out_cg:
++	remove_partition(cg_q);
++	remove_partition(cg_r);
++	return ret;
++}
++
+ /* The tables of the cases, and main() */
+ 
+ enum where {
+@@ -12614,6 +13087,7 @@ static const struct p_case {
+ 	{ "pi_unlock_running", pi_unlock_running, MEASURED_IN_P },
+ 	{ "pi_chain_two_owners", pi_chain_two_owners, MEASURED_IN_P },
+ 	{ "pi_departed_moved", pi_departed_moved, FROM_OUTSIDE },
++	{ "pi_departed_offline_boost", pi_departed_offline_boost, FROM_OUTSIDE },
+ 	{ "params_asleep", params_asleep, IN_P },
+ 	{ "params_non_contending", params_non_contending, MEASURED_IN_P },
+ 	{ "params_switched_asleep", params_switched_asleep, MEASURED_IN_P },
+@@ -12703,6 +13177,7 @@ static const struct p_case {
+ 	{ "params_swap_overload", params_swap_overload, FROM_OUTSIDE },
+ 	{ "random_mix", random_mix, FROM_OUTSIDE },
+ 	{ "move_normalized", move_normalized, FROM_OUTSIDE },
++	{ "pi_deboost_during_rebuild", pi_deboost_during_rebuild, FROM_OUTSIDE },
+ };
+ 
+ #define N_P_CASES	((int)ARRAY_SIZE(p_cases))
 -- 
 2.47.3
 
