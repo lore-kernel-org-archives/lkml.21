@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147039;
-	b=SvpWiHEBi1fBkQQX7BwENsOKnOFeoaRx8Hf/qD0I1IX49PvkFG4A5iuWqzjwOFbCUVBi
-	 YDDxyI2EfqQIU4ta1bSUoC2l/ZRdD3mTKkWrKW5WOLikDLYkFXEvOzZiyKFbqAvn8R/PK
-	 iVM8s6AG9CgN/oQ52noZGj2j3UBzA+JPKKXo2YLDRzYpwmDthAnvkMaQ83ByxGQDuwNNZ
-	 73fzBCcOlv46CkV/P0RddqkahqMf167MjeyHOPZRUYWI4yah8v/6dLD332lvcB5vTwMXh
-	 Ns92Nq5r0eLbUrKoNaUfMIfGYH1AgV/EoLdR5vRQnUwsb/RBDQz6m5f9IeIPprd2H4Q==
+	t=1796147064;
+	b=Zb39mrk6dFTlbPkeK71IPjaIwalqn8Jpen1zo0k6oDJaSdF03JwfFcXytz0LdApfUdXg
+	 O2KLq9plyv9xXOdzN71Q9GRkNmadL62ppPzUGANSOkKhAjSkqclwk0CP4BTux2FtaJksN
+	 3U9HDmnUoLTVFU77vJQCzIkD8wd/rPY8XLbBH91pv8cyXGBTa4MnS3djF7Ja+rlHghTwK
+	 f+5vrbdvZsoj+hPxplIk17/AKYPe9pBUgwY2JfmOdHcgMGqSYsy248vszEt4xT0s8Uhvy
+	 heLwvxIKX1C9YqQw039f7TfHTfAhZqgCFIcoedsT4U1e+au+eiB3cgGVYPSOtR60Edg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
-	b=EhPWZIHrZyVQGcYHdWYijbMMwa6ciduNuatJizfTS69acwt/3DwuLnP1Qs89w09CdH5k
-	 nYj7QIrtAhYHZgYle4LLTzRNEUVk3ftcB939MV+w+kuM9SBz1FdQc8xcJs37557ldASgo
-	 ewcZFAODXcmaqz4Dbzuz5pDKUYjfdj0EM4bTxtGLzxoP0699OSaBmtaX6K7CMcotC6GjV
-	 W+bVKY3pVhpC2iVhhfNOLCD5ssqthJ78GeMZ0/wOYRxTSeB5ff24CxgwSyfYzaUD4gc+D
-	 5B+JjaPaitOxIIq4CTmFPs0EwgZFEryRjuojktuak1PZU92lKKCeJH9jn/8IYT1IMEg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=NhjSNVKbD5dktwTyRpn/qk0mjBa+Cwbh5qlsqTgRxNk=;
+	b=v539L02O1NRk6XMMbglLw0ijAkEFe8pHWCrrKVLZxs1g28lUfJdxmXJJYHDYrzl2YX6L
+	 3ViN3Rgn+qJRp0o3aOF1uqCyXnmkD2GhVWwMN2WcyL78ueYDyn7KleMQfWxjJOZV7ZaSE
+	 jJUhnCq4GXh68lsMIPHgABFS1MHw6MwoUKUg3icF7p6ymkqci92QRAZcHhcIEJoXEcUod
+	 jnrc9ZWlPj2Z6OkF0QtEDuMh+eVGXKHHirrk6rnHZ77k2RmINMk/xg4rXZBS3wwx2JIoP
+	 LZr7jyhUGhT9Qrxko5LHdfsdA+zejmamwFN9ASXS4WaAJPLp3kBUvp8EsNMtBmhLGzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzGx3W2J;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J92cG4ay;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D7606A690
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D7606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DC4606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62DC4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzGx3W2J
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso120264811fa.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:43:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J92cG4ay
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so16562559c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:44:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796147038; x=1796751838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
-        b=NzGx3W2JtARQlv5rz5YG93xNaW0DTVsyicUBci2tPfZaM3xey7+qqdeoD1h2ciE31S
-         sgraMAlgkfhFxUaBlV5go283WAxpPHFlcGp3W+5IGj5zpeeDuuDSLzuMPKlxJkWQQbdv
-         aZRL5LU7ORhuP02YbsSskKZc+D0QWC9QrK5nW6wS56GGrKOTviLIQizR89bwP96caDD5
-         Qws7YshYEnlDem3BDEkiHrTI204lj2e879V+jff+kkGRvVt9/CBCkit/EleqX3aHeSXZ
-         mfJFYoNwqKVLg9uMXj89owHNm+iEHLkSQKHAszc0FqKDwwqTO9mACYB9B7IjTX/0CM8P
-         VdmA==
+        d=google.com; s=20260707; t=1796147062; x=1796751862; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NhjSNVKbD5dktwTyRpn/qk0mjBa+Cwbh5qlsqTgRxNk=;
+        b=J92cG4ayg1FvfOqLot+WqEjTfGS/SFzQMz3h0mEZNqb/oCD2APwJ5XWPPFrL2GsJ95
+         GHEywO9hOuw8hRamCAGsTMMsKwUpH0tIN4YBuBGB+xuG3UG0OjVIzIAbdSzbxYGIQKnl
+         lwqLab+sqnmqf0MIHiC0mvg9oO5oB/vvCirAldVBFKLQOVWGXmmDo37WrlBxr+Sx6a4h
+         gdi/6pcms/SNzUy2H33tGlc5hH0a8USxVOvMmC9y3UpNctiyYAtu3VKnmi08qCFup8LL
+         c6uutcjtQVDOrVgbU7zZ3mbTVCqeBAsR3kJ/IZdF4QK8FmzdEBjXThRiRW+yhTXdnDJQ
+         93tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147038; x=1796751838;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F2PJFf4WfqXxB1k0B05Txy6f1J8jTGdt+SmEEMsG0AY=;
-        b=V78pWSdstIarfszU7nCnRZ463paLMAMMmHzkDgRDIK4UjaCYru8TO0/DSbgu8H8xl3
-         hJfAeWpqXrHyLXl2VbPkWhPj+wPWBLUVDELpFLiOELvMJizHmz6KMEVpXevatE5XfhgC
-         gMHfKBaijApM61neYTaqRrvWKUkpUFmj8T1gXHZWtBqXat9xfgksiVJNem4KglLyul5M
-         osmIHOb3Ln5GfodVct9MArqh5pS7opiCP8OZMy9yf2DZWI1FUTXRJtq73jYftRlRhcsv
-         RfUQrhZz/hq0Dnzlicaq/iqHmbGG95cJCbL8zI1XEoKvwGv79b7YjEbmHWJq6hUwxmMS
-         n9FQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbpsGPxqoJw8fqyijdgsfvku0ILf/zUgdjJ5ua1+A+psiIlJXu4mhBQ590ayQ7af/HAYVaL31VnmUi6lQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/synvUqDdxXXl0RhUA2rH59r2gtIBCSq3X2o9omBsIiAFVTlWg
-	T3EusH/zPkXQft9TBIlzYzOyHSl6WUC6YflE98+c+zxUOvew0tionA4e
-X-Gm-Gg: AZFdTZd28KpJL1w0QQ3ZZ0CuDPBzXUtJRPcvuok3CfXETSnyzUB430YDVvpMo7pcRrj
-	WwGUTTVohKAK2VFnaM/JKVGFM3p8Vwi9U0CSMXQ3t9UO8qhI+DZ0/54FepWo9uURIb6zfiM8jkR
-	cIu61MWsO8nlc7C/5WT2+wChF7rDMZaB1FHpQaEQaRqpoY2udavDDSQybync0nDUVia953fhIHm
-	93RFHG0+qUsHI5YinvSsIjWM+ysDSC7U3mo6lFGdcNT0G4cOQIcyfsN+ymCL4/nuP9boDGy3zbC
-	unBgCYc4i1nOhoiuv0WOdlpa+RVW0FkCQh582fsv63cjMrJfWt++wi1Tgi4rJmEoK08wh8hFzP1
-	+N229S6zkTUztgC1kr83GUmx/eDHEgYXRc4ZPZhLnpgdRMqF+M3YiCuuXk3YHmuLQ4GgrLeGNLn
-	UvxLq/3v/F+SNxRWE4dqZ9nfp/XQJKLOMbubDhcqXVmcggZ0DmPLlHx3rGrFy3tVz/+DPmnYffX
-	krnPCjsCmGu5tTIUO4lEJQLpFJOeATHipKH0vRZaMA9xVEcbvthEHhOfJb2ajgGFOjIoR1jMH5S
-	CmZIFbKwVD5fv3lM7cVGiS7tTwM8xxwtGdYjV41bENEMABTt3WQU8c7G0b1xzWU5D8xY1IjfnIe
-	ug8MHZ6Hh3SCux9vE+IZhfI740EuPAg==
-X-Received: by 2002:a05:6512:a819:20b0:5c3:182f:bad2 with SMTP id 2adb3069b0e04-5c3182fbc8fmr5664836e87.0.1796147037399;
-        Tue, 01 Dec 2026 09:43:57 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0419c2sm8962364e87.52.2026.12.01.09.43.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
-Message-ID: <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
-Date: Tue, 1 Dec 2026 19:43:55 +0200
+        d=1e100.net; s=20260707; t=1796147062; x=1796751862;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NhjSNVKbD5dktwTyRpn/qk0mjBa+Cwbh5qlsqTgRxNk=;
+        b=wDF6HQyZ3mu3vU+/mvhOc/tFmNwrNcta707EJQShmyKYdVNF72t7pWko5zzOoScsEV
+         UXvFbXTACw9FO1/rwvjI7ZQYZsSFq9/QLYLqakStFlHxMZ0hJbAlDyiBBWOzHYInSkRP
+         nyUTtuxeMxK92m6fkWNs5fpIBVVSSLBUTzFhScntCkdlCB0ZBqKPWKLp7MCoyGCazKAF
+         siprkcE/6snO3Ql2GVktUP1lloY8cfTE+47UcubdAnpJ3XuKSK1mZg4iTPU5A+/bwGBm
+         zB8CQyUqQYoI4IjuBTAew1MP0upoi496wHWMLPR1H/AEvBH5hMcwKUNYlU7nzcqKTeIr
+         mMLg==
+X-Forwarded-Encrypted: i=1; AL+hErEDumD3LRwWcSWX+Q/cb580oRVV5GyLoVHClZktGypcp/yfI9+JGXQrRUEX9VtazqFypE6HlzoquLWcx+E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PeBUZ57TehGyZ05j32YQW/uXgbGfaOz7LxC92YaFz13kiAh0U
+	G3Q9n5hhXcvDAVFqy6A54EyFXMs6HMlcVFfL9SQmYAKcA0HliLWIgL0B9IUECti9nYmOeYv70/8
+	uCx5a6jnhUg==
+X-Received: from dlgw6-n2.prod.google.com ([2002:a05:701a:cc86:20b0:1b2:5589:f43a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:1103:b0:1b3:b3de:9232
+ with SMTP id a92af1059eb24-1b5568a15aamr32026577c88.9.1796147061944; Tue, 01
+ Dec 2026 09:44:21 -0800 (PST)
+Date: Tue,  1 Dec 2026 09:43:25 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,103 +75,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
- watchdog_ops
-To: Ian Rogers <irogers@google.com>, Guenter Roeck <linux@roeck-us.net>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
- Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
- llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
- Lee Jones <lee@kernel.org>
-References: <20261130225410.98349-1-irogers@google.com>
- <20261130225410.98349-3-irogers@google.com>
- <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
- <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
- <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201174325.1434854-1-irogers@google.com>
+Subject: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp request
+ fails in xmit
+From: Ian Rogers <irogers@google.com>
+To: Horatiu Vultur <horatiu.vultur@microchip.com>, 
+	Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 01/12/2026 19:19, Ian Rogers wrote:
-> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
->>
->> On 12/1/26 00:03, Matti Vaittinen wrote:
->>> On 01/12/2026 00:54, Ian Rogers wrote:
->>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
->>>> watchdog driver module from being unloaded while /dev/watchdog is open,
->>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
->>>> try_module_get(NULL) succeeds without incrementing any module reference
->>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
->>>> while the watchdog character device is open.
->>>>
->>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
->>>> require_explicit_initialization attribute.
->>>>
->>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
->>>> Signed-off-by: Ian Rogers <irogers@google.com>
->>>
->>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
->>>
->>> Thanks a lot!
->>>
->>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
->>>
->>
->> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
->> or by moving ownership out of watchdog_ops (no idea though if/how
->> that might work, and it sounds complicated).
+When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+skb, and lan966x_port_xmit() returns that negative errno directly from
+.ndo_start_xmit. Because dev_xmit_complete() treats negative return
+values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+is never freed or requeued, leaking the sk_buff and its socket
+sk_wmem_alloc accounting (which can eventually stall the sending PTP
+socket once its send buffer fills).
 
-I was thinking something like renaming
-devm_watchdog_register_device() to
-__devm_watchdog_register_device()
+Free skb with dev_kfree_skb_any(), account the drop with
+dev_core_stats_tx_dropped_inc(dev), and return NETDEV_TX_OK on failure.
+Using dev_core_stats_tx_dropped_inc() ensures the software drop is
+included by dev_get_stats() alongside lan966x_stats_get(), which reads
+hardware counters only and ignores dev->stats.
 
-and adding a macro
-#define devm_watchdog_register_device(...)
+Discovered by compiling an x86_64 allyesconfig kernel with Clang's
+-Wimplicit-int-enum-cast and verified by code inspection of
+lan966x_ptp_txtstamp_request(), lan966x_port_xmit(), and
+dev_xmit_complete(); Gemini assisted with auditing the warning and
+drafting the patch and commit message. The issue was not triggered at
+runtime and the fix is compile-tested only (LLVM=1 W=1 -Werror) because
+Microchip LAN966x hardware is not available.
 
-which fills the .owner with THIS_MODULE and calls the 
-__devm_watchdog_register_device().
+Fixes: 77eecf25bd9d ("net: lan966x: Update extraction/injection for timestamping")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
 
-Not sure how big of a hassle that would be though.
+Notes:
+    v2:
+      - Use dev_core_stats_tx_dropped_inc(dev) instead of
+        dev->stats.tx_dropped++ so software drops are visible alongside
+        lan966x_stats_get() (Sashiko AI review, Daniel Machon).
+      - Drop the netdev_tx_t ret cleanup for fdma_xmit/lan966x_port_ifh_xmit
+        so Daniel can carry it in his upcoming PTP TX series (Daniel Machon).
+    
+    v1: https://lore.kernel.org/r/20261119170729.1524516-1-irogers@google.com
 
->>
->> It might be simpler to just add a check into the watchdog core
->> and ensure that the owner is set when a watchdog is registered.
+ drivers/net/ethernet/microchip/lan966x/lan966x_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-I was considering this but if I understand it right, omitting setting 
-the .owner is legitimate when driver is built-in. I couldn't figure out 
-how the core could check if driver doing the registration was built as a 
-module.
-
-> 
-> Hi Matti, Guenter,
-> 
-> Thanks for the review and for applying the series (and fixing up the
-> extra Fixes tag on patch 1)!
-> 
-> For preventing missing .owner in struct watchdog_ops going forward:
-> __must_init (wrapping Clang's require_explicit_initialization attribute)
-> just landed in driver-core-next / linux-next for v7.5:
-> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
-> 
-> Once that reaches v7.5-rc1, adding __must_init to
-> struct watchdog_ops::owner will catch any driver that omits .owner at
-> compile time on Clang 20+, including built-in or unprobed drivers where
-> a runtime check on registration wouldn't catch a NULL owner. I can send
-> that one-line follow-up patch once the macro is in mainline.
-
-Does this work if there are drivers which can't be build as modules, and 
-which are omitting the initialization (assuming that's allowed)? If yes, 
-I am all for it. Do you know if there is a gcc equivalent?
-
-Yours,
-	-- Matti
-
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+index b8696fc7e9b9..d0cc10cc0507 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+@@ -404,8 +404,11 @@ static netdev_tx_t lan966x_port_xmit(struct sk_buff *skb,
+ 
+ 	if (port->lan966x->ptp && skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP) {
+ 		err = lan966x_ptp_txtstamp_request(port, skb);
+-		if (err)
+-			return err;
++		if (err) {
++			dev_kfree_skb_any(skb);
++			dev_core_stats_tx_dropped_inc(dev);
++			return NETDEV_TX_OK;
++		}
+ 
+ 		lan966x_ifh_set_rew_op(ifh, LAN966X_SKB_CB(skb)->rew_op);
+ 		lan966x_ifh_set_oam_type(ifh, LAN966X_SKB_CB(skb)->pdu_type);
 -- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+2.56.1.839.g22a8290db9-goog
 
-~~ When things go utterly wrong vim users can always type :help! ~~
