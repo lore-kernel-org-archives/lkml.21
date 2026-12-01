@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146286;
-	b=RobLQU2IqPJqn63HLIxsKh/7jtukd2B/GdWdMVoxjfyRQvcN3NXXOBTrU2suHvxyf7Ea
-	 j0pXUKtJt7GRyqEtWmFgi07dI6+mBF5v+Lo8RVh9cSKOxAEjSbjXa5rzXeBvYSpap4g/U
-	 U56Znmwb4/d5kMWdVMHyZSv2HP3mRYDzSzTLk0n2dz5Qc4KBCzrBbyzBnfTN9KryPTb8w
-	 xqCsUOCkw8dhZU+P2eaVcYPLWhseN/g6OcHzlrdlQKN4ri3/fSzROv+khQmAmsV/t3pYv
-	 KJJUQIfF55i7lsczj+5tfrgPaSJnLPuqEm6BeBty00xaaiS6NkqYX1zLgh43h0gAoiA==
+	t=1796146395;
+	b=VluH525jy80pbyjH/2yMgoloXgeQyaxaxNF+9wZ65AbgTRH64zKOQ3q/sVEfIJygMwEp
+	 RIiypNAvFlEhMco+dG0QpEKbRyB/WQH0k42NLlVgDfg3gSYzBKfLsqvUTQ5IBvh/bFtOm
+	 wjK0D2gaEo7Cxk9HR6v2AmnKQ8vRiepSsp/dh7WL0wFEktjQd5ropgyR+7SgAU183jnVx
+	 22zPVxcoKn5r+iVO3267hACu2jEWnlj9xTMr33f/Lsg6Y9ECkdAbBzH+7SAOUjDE+2mjB
+	 O8ut+QwH83sZBOfcgCtJWsnu5Q2LC3KbKfPge9CFFq80H4f9gs0fkv/cDVo6cJnOayA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146395;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=ivYBvp9Gv7+800c5tCDgz7BzBUr5k3RDs2OTa9ifN3k=;
-	b=Ui1P4LsWutg0awFQi/YldrrUDWjcOJU6nb2/vnHETTFDerzD2ftSce8GjXcSocloHom6
-	 VmQfZkjuRNy0ONUXYlkwwTPrudMRr2jAvjgiHGjYbl4ifRBxYuFFyB14PctYqHFHVmZPj
-	 yc6rcI1gS5lXSmPHWm7FuzgFyiFV9OHeOR4ggVbes6Yp2zxNSw/l7Y3MSQOxe0FVjJn9i
-	 9cEK73cS6km7m/8lR2/KdnI6JM5meLsBJ1oemh75puMpaLSLSoPBIZDULxOuSqLzE8deY
-	 MlqD4Pjein169L8mm1aCuWTs98BzpEgYVKzADuVQ9AnkIsT4q+UnRQeYVSa+/KfUeLA==
+	bh=pAqRzrWUcvmLyIeM/f5+NC2/60LW5DJ9TQLKAz7E49w=;
+	b=sRI8cdCn299L0RdBs1dqvdKttFCeY9fn5u9b+fvwTlwLmZB9pksIXo8F7Oy7GMmI0BZJ
+	 /yjNnIFo2rUKhJl+jTxvj+caGQT0HPDWgifxwT0jxL067Xf3+WwXJBfs9YE/LzLH0lyH6
+	 q4vhZ3vBsAqrZqccifBBISqDZAOgBWhbabTSs7ocur1UqeTSaaKQoXUHI2ukhV8UibKmM
+	 OLjH/KGuhQBDpbiyqxQaHY+ZgErb8zvLgO8hkxpxpKJJYoIfFbAL6QWUdPtpDwl4l6khX
+	 2bn30Tv1ISSDz51l7BJkRNXBAnvstQYlVsD8G9eqIJFPgGufwUq07Cfgxhivay4UMNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=edZBeBVA;
-	arc=none smtp.remote-ip=95.215.58.97
-Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p864QHcI;
+	arc=none smtp.remote-ip=95.215.58.180
+Received: from mta1.migadu.com (out-180.mta1.migadu.com [95.215.58.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B29606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B29606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56063606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56063606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=edZBeBVA
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p864QHcI
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V71PK3hcdhg1LksDh0RiWfFhzs8rXva+b+p+7ciwbKk=;
+DKIM-Signature: a=rsa-sha256; bh=pAqRzrWUcvmLyIeM/f5+NC2/60LW5DJ9TQLKAz7E49w=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796146283; v=1; x=1796751083;
- b=edZBeBVACOzDeByZa4//tZBlyJAQommNHVQqEHc1UgQJuFOcjBIatvGE60yOlP/L+HlgC24E
- oslbeg8zw05kMDXkAEY7r2JMC/MExwEuAsS9BuLda3SfF5Aa7eOBqoIv2diew5J+aCDmgpQX7r+
- EtTi73ce4j8mdlDjddGWpl+U=
+ t=1796146392; v=1; x=1796751192;
+ b=p864QHcI/PJ07pPmkEOSOoLOby4qJFI3GhQAIwL7h24t+OzynzWjdFP4wNu6mQFo1TplhUnK
+ odoKGUugPv8FhhMR0sAKgZ34YoGDW+Kkg4LgGIkYwjuFZPrp3XhPsxH6Am/7cUlyanGXGAzA39+
+ +lkeAMjgcbA/skvMrquWndSs=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 47f1110ef5d21794;
-	Tue, 01 Dec 2026 17:31:23 +0000
-X-Mizu-Trace-ID: 47f1110ef5d21794
+Received: by smtp.migadu.com with ESMTPS id 7861cec59207f709;
+	Tue, 01 Dec 2026 17:33:12 +0000
+X-Mizu-Trace-ID: 7861cec59207f709
 X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c35549daeaso18995e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:31:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEdC4nYpAP1t0Drg/rjRGSI5U3wt4AKN2Z5F50uFLVvfby2Cc4/CgG6Uphj1GsJ4/qe9fqA/hZyRyGMp/8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VKbztnq+R6M39pJubyHDQ2NEZJwh1lROoyMMgQgRWOCRRg3xV
-	VRu5nyNaHrN0mUxHxuB5kV5yUhzYArefmtBsydpGoMDK+ut+CnHmlo4Myfa5CkdYkDVyfMAOcTM
-	hyjwb088hK+EKFlZlRxv/iOYGd6wz5edOvugCb9v7
-X-Received: by 2002:a05:6512:2557:b0:5c3:1a61:abfc with SMTP id
- 2adb3069b0e04-5c31a61b5f0mr987020e87.2.1796146277656; Tue, 01 Dec 2026
- 09:31:17 -0800 (PST)
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso25890e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:33:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG64vo2j3r5Omp2t9N0dFAQ0VVa0OKCkBTHbDesbrLsORG4gBHEwLrhe1zh0UsSsEG5DroYSDUnM+cuDv4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Lk2inzykgPPORxiQ6s8ajbrhTcCJu+FUtcmO47jai6ySdmkzZ
+	fXP4QJxiMO1uHVIh8eV1RDvJefg8wfEHIk5WbWBDeq3o123GB2UxdlFe4MisNcXwS6FDka4ulLZ
+	TpOcIPdVG4Dohs2Li50PUVvDIckj/zVfMQ9TgIXoQ
+X-Received: by 2002:a05:6512:1325:b0:5c3:48ca:9591 with SMTP id
+ 2adb3069b0e04-5c348ca9617mr449610e87.8.1796146391027; Tue, 01 Dec 2026
+ 09:33:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,15 +66,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com> <20261201-vgic-rdist-index-v1-1-1a2264239600@gmail.com>
-In-Reply-To: <20261201-vgic-rdist-index-v1-1-1a2264239600@gmail.com>
+References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com> <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
+In-Reply-To: <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
 From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Tue, 1 Dec 2026 17:30:41 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxnt0kh8_kynbMT=XXpf6k6tD+_w-ZwVDUHtWKvRRtxcw@mail.gmail.com>
-X-Gm-Features: Aa3M54qXWm93EVkNM5KI4JOsULXWsfmuTqd3m9TLdLx3Zux0F-Nkz0JrUkXaIjk
-Message-ID: <CA+EHjTxnt0kh8_kynbMT=XXpf6k6tD+_w-ZwVDUHtWKvRRtxcw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] KVM: arm64: vgic-v3: Don't truncate the redistributor
- region index
+Date: Tue, 1 Dec 2026 17:32:34 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTzvc6D43PkCBWAyo-X4W7=-WTK1VFJo9zdFncH7EaOLAA@mail.gmail.com>
+X-Gm-Features: Aa3M54pN__OVCcjACT6HJpjXzOWbsfOaOmRWcsiQ-It60s4nXD_N3SkKwnxhUJI
+Message-ID: <CA+EHjTzvc6D43PkCBWAyo-X4W7=-WTK1VFJo9zdFncH7EaOLAA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test redistributor region
+ indices above 255
 To: raffaele.tranfaglia@gmail.com
 Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
 	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
@@ -94,29 +94,20 @@ On Tue, 1 Dec 2026 at 08:30, Raffaele Tranfaglia via B4 Relay
 >
 > From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 >
-> Keep the index of a KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION attribute in a
-> u32 instead of a u8.
+> Check that KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION uses the whole 12-bit
+> index field: registering the first region with index 256 must fail with
+> -EINVAL, and reading the characteristics of the non-existent region 256
+> must fail with -ENOENT. Before the fix, index 256 aliased index 0 in
+> both cases.
 >
-> The index field of the attribute is 12 bits wide, and the redistributor
-> region helpers take a u32 index, but kvm_vgic_addr() stores it in a u8.
-> Indices from 256 upwards therefore alias indices 0 to 255:
->
-> - reading the characteristics of region 256 returns those of region 0
->   instead of failing with -ENOENT;
-> - the first region can be registered with index 256, and is then
->   recorded as region 0, although the first region must use index 0;
-> - region 256 can never be registered, as its index is checked as 0.
->
-> This was found by an AI coding assistant during a review of the
-> KVM/arm64 ioctl paths.
->
-> Fixes: 04c110932225 ("KVM: arm/arm64: Implement KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION")
 > Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-Tested on QEMU, running vgic_init in VHE and nVHE.
+nit: you could also test the third case in patch 1's message,
+registering region 256 once regions 0 to 255 exist, which is the one a
+VMM with more than 256 regions hits.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
 Cheers,
 /fuad
