@@ -1,69 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114147;
-	b=HQ22qiQrno3WtpcUD40EOPFa7nkYqo0FHnoSVZAz0z5Rs0eEzo2/QF97zyfJGjOuqNQi
-	 KdbuFcA5o3kAKmLV1S1vWGEq1bvZJ5r2PDP6xlR0zthVur5GCW8zfvM6I0InCzI9296fe
-	 89F3e4SwXszFMJbUUAa+4axrqotfmjf949fsZ6IiYVSfkGFqZgeiaVmTW1aC15yJIpU+H
-	 73geMpiZkepAKoDKLiGSSe4w8BD06Bpag0m6BkFbeew8/2ccNQcGboPcimfom7nYzzDHI
-	 FV2yOQgFlKNL9zVqCYncfuA4qzZi2yKFqOnU1jBeNxDJvc8acYslPfEHWHtFvwacB4w==
+	t=1796114155;
+	b=GL+T9vfppb3tNEXp/6egqgyLpDVCdsdoxfV0KDv1tSsouwfpIjaRsmbY3FXqApb75543
+	 PGzM9sS5b6/CoiiQWwZKAdm0cog/gVDzffw7yTSusyv703PJ4/yi9T3aMTBIe6tnCD16F
+	 jPaaV8eCPCs82BJZhxsJeLeYxCtqiFHDbQk0pwsAmMpGM2sXFMw63sj7I94VBmgVIh6lV
+	 /QhRwI3eQWLQof8QejmrBrW6DO9OmgYUkRqScSwyMjcUGOaxqTkKFjlAs7VrolkY+BNiw
+	 j/9BKIsfGrDUZbsLs87+7XXjcKwm769hZI7+LoM+/7NCJUj5sEDA1AjtnAmRuJ0Q7gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114147;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=y/ObUVc9JjU91NTA2Nuqo9AFXEXwVcv9jh7nu44O95I=;
-	b=JXTqU4/EpKUVhm3gE1Tw8JOZbLI3Kn7zF0YPlEfyDQSqfsEzU4GmpQ75ZdxOJq2N5Hwn
-	 cXFdcQ8Kb89EuDI6RiycwEdFlOmW0odPjhoF5SnGZ8icBk32Ea+hLiSbAaXo2gKPXzUk+
-	 9VMTMknVCnQq4lnKg9qPoiowKdqJB5ALDNlllnGelZTPMEHvMh0dyugLaOwH1NNiOhbAV
-	 TDwLUFKE4WS7XbN7z7B9HKC7MpJ8S9p7dP72tjmQuumq9l5XFx/NzeSdGGPI0puYyyVcl
-	 Hyy57GrqI3kLDFbAdXGDvW+RmyIIAzaxbpp6RHkE05WeyYtQtOYiS7x9JKwb/DwfNRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114155;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2Iq/kc9nyGcArBtrGRBFnoJyRnCjWdC8i9t+Cc+TTds=;
+	b=GbkSGSYOwsZRlbWmNRzX8gqjTqSIeONRTkntaLco3M55ysMjM14gYyrUIg9WoWfsmTNR
+	 ACX5RuvhTRM2sBEcxL+lPmqKlL3Wv2IQjHzzx0tnl1CSUxEzG51b9jH8sDWSDbVf501Us
+	 mOfm1lIt3ELJahq78fQ4ILcMdP7WqrT8Tc2i1XVRAnipC6PkQHatiWZigsNRCLJsOZ/da
+	 Qzd+DIM+g/0VnN1dugwjfIehtts+5jpCGmgM6RREfjdoEaibsmJc5YbA/pD2CDaq4XFOT
+	 q9cKsEmEFjMvfpYw5kBRH/+QwERFND/Bq/KfGEkt6HGwCRh3B3UcBoNmanXKe/18oRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=SGdu+lYC;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 72262606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72262606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdtp4K+M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0781606A325;
+	Tue,  1 Dec 2026 08:35:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=SGdu+lYC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=SGdu+lYCgEZqnlvw5f6uoREpiFiraFPStPTVFxaQbNx3VPrq0jHQq49OhXdswC2TvMEdDbiD7GB35
-	 NBF6wTa9OT2TvrqAAUGzdfMBq42SORk/qNAR+gPp1WUxsfIulN1eZSW/X+9FwqtCBJCHjOQDsVZ3iC
-	 zr0+LLqPcFSYc3jU=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0e86df25a-50841;
-	Tue, 01 Dec 2026 16:35:45 +0800 (CST)
-X-RM-TRANSID:2ee36b0e86df25a-50841
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.27] (unknown[223.104.153.115])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b0e86dffe1-17965;
-	Tue, 01 Dec 2026 16:35:45 +0800 (CST)
-X-RM-TRANSID:2ee16b0e86dffe1-17965
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
- heiko@sntech.de, p.zabel@pengutronix.de, ayaka@soulik.info, kishon@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, yana06070@163.com
-Subject: Re: [PATCH] phy: rockchip-usb: fix reset control leak
-In-Reply-To: <179578788741.13164.8538367481844332594.b4-reply@b4>
-References: <20261115042640.426517-1-yanxia@cmss.chinamobile.com>
- <179578788741.13164.8538367481844332594.b4-reply@b4>
-Date: Tue, 01 Dec 2026 16:35:43 +0800
-Message-ID: <20261201083543.50160d227cb63d84.reply@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gdtp4K+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E500D1F00899;
+	Tue,  1 Dec 2026 08:35:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796114155;
+	bh=2Iq/kc9nyGcArBtrGRBFnoJyRnCjWdC8i9t+Cc+TTds=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gdtp4K+Meaj7Ai94GRPa2SfrjjAoxMP1SS053FNPPdcldRQEmcJQ5i8Dsnpwpg/5z
+	 uTtfdDWRzriioFaLwHklu9FUnx6Ccuxnk7iqNvvrFluidDVZ4CeWluMv0CwyzaEbIu
+	 CtRDIPeCVmQwa9wiYWJU5BE/20uA7fk9eDsjQGWgkHo6GuAnt0P9IswDQBfBOBwqLn
+	 nayew3TlW6BjkS3DsNcAcnP865VBMhEThuYUu8w3rleS0svwfmtgkZxnY4SzMnB2rW
+	 3kz90pWHPYkAwSoF1nlrNupfO7U3tWRvT9qWJR2rfNq4oJoKfpSeIEUEt3kiJqItyX
+	 EfGdswooiRVPQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xYJL6-00000003blL-1NNf;
+	Tue, 01 Dec 2026 09:35:52 +0100
+Date: Tue, 1 Dec 2026 09:35:52 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Dave Ertman <david.m.ertman@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>, driver-core@lists.linux.dev,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] firmware_loader: Annotate mandatory fw_upload_ops
+ with __must_init
+Message-ID: <aw6G6CQgLel_5j07@hovoldconsulting.com>
+References: <20261130225340.96859-1-irogers@google.com>
+ <20261130225340.96859-4-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,26 +69,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130225340.96859-4-irogers@google.com>
 
-Hi Mani,
+On Mon, Nov 30, 2026 at 02:53:40PM -0800, Ian Rogers wrote:
+> firmware_upload_register() requires prepare, write, poll_complete, and
+> cancel in struct fw_upload_ops and returns ERR_PTR(-EINVAL) if any are
+> omitted.
 
-> Stop CCing stable list for these minor fixes, please.
+And same here, as you cannot drop the sanity checks during registration
+yet, even if I guess this may aid a developer while writing a driver a
+tiny bit (i.e. before the first test run).
 
-Understood. I have dropped the stable Cc in v2.
-
-> Why not devm_reset_control_get()?
-
-You're right. devm_phy_create(base->dev, child, &ops) associates the
-PHY device with the child node. v2 moves the reset lookup after that
-call and uses devm_reset_control_get(&rk_phy->phy->dev, "phy-reset"),
-keeping the lookup on the same child node.
-
-This also removes the custom put action from v1. Lookup errors are
-still converted to NULL, as before.
-
-v2: https://patchwork.kernel.org/project/linux-phy/patch/20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com/
-
-Thanks,
-Xia Yan
-
-
+Johan
