@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115878;
-	b=x3Blf2uNITBMCD8hSr/XgYQGTjfWWGD34ER93ljUbtOb6bEK/9wO+ZE1Fyl4p31ntBpl
-	 7jDV7wpbyUGjtY8bBs588SIWAW3oZmchC3m7Y3ViF4/hNZrRFBvlx4aJwW90xDiIXKk1r
-	 dnvYLN9pytXYK1p8+S2lxCs9fATTY+s59oK70zVrJxZXxx4badk+7eiX5TnXhL/tP/W+S
-	 EHoJ99kdnEI8LWECpcdb/hT5ZVkBeF9l6NiioOzkorHGaNBwuwhj4z0lXj0lx6ETT1RK9
-	 tSlG+B6UzkJSCZBgHE72j8jjDxKXljpFSOi5cVg5Q5zA7HUj8SawnZXp74/eBY3kxBA==
+	t=1796115882;
+	b=ePP5vYb7nqvXnQ+rYizs4NzEhDlq8+gyt7+kJIgkIr8AcJtLLN4J8WPxqDLxtHn5GsRH
+	 VCTj2g0unMhJ5FQYpUjUSViP+DPtps5Qtl8x2oTLzU8H/zKNyRPigz8f+btWvORzJQE0d
+	 pgwVIa2ZgIJptA9BVVBtTFl3NfpzVjwB8C2TmWDxzh0wVIvWBqTPy1OIE33urvHIXfhw3
+	 HjSBTAG/TfUhO5/hZAcTKoTI3HQAsyN2kf0PuVlK7Kg2mlyDWaZhDmcZcODkhypjw4YL8
+	 YGTe/lOkrwUHQHXTtV88ebiY167beWcp9e9hrcCim+pOiIb5ncnhNkg+5ZZSw8ACo8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115878;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=ySG6FOkvP37EcWVOPD3RuBWheJLv4Ve4WYxhYp+UH9Q=;
-	b=lmaJqIn/CdSiyZrfo8oEMMqkidFa8m5l9o5VnlOW8i1bC2tZKCh/gcfRgSHF9FefWUIj
-	 mvvS+Z148cVYqVR8FZ5avGfebPDfjLWM1bP7oFpwDK/RY/Pe/4B0DPY/UtY60RL8z9vq6
-	 Z7gk6jyy+6i1N9G4DfsZAO4S0Q6z/gyVR1XvjFlCvho3LwGA4IlZn+uW8a7u2TPJZNH0q
-	 LoLTayI8lWmtZBdpshJli8dRdIixDp/YMRNdpNJ9HNwrQvhswcmEyOMOrP3K3OhjHd3Az
-	 GA4HfOsZby4VXaMdT1z1B3ACKjCxRS2me0cGIwJKaNkhWx7Pt80VRERgpzDVItey8Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115882;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=z/Dv15CNV9R/cYnuFgDv5yRYXb9hY1AI4RplqLy73wU=;
+	b=fvgYPPtqasgnMshOi7cv21qBmZBjfq6lSO72dywYduAnXvHGl1ptFWGvQtmKwE0AVdzi
+	 9p9UgeyxvJ3xFP2Y1ql34peCrfLIVzvgYbqsYTAu9ISy8Juj18sGQ06tX2NUOMiZLVfqa
+	 1dWTPs9Ig1Qg6IELobu7FBTXH2xfKGySO6qIdsgkvfb/FvfZ43X4z1PRutMZuIo5oA7GT
+	 5WnYBjp6wBRnLvsUZO7ELNQ34OhhJbhdlGXW17KmrDCcds44Y2wbh5byjjiWLMk+g2G4q
+	 hX2L/iPCokH4WExTg234Y/v6/UzQFq9RlxbYGUsocybkG5dlw556xseS9a5/1Aisu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NMpqazg7;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3IGW3iQ;
+	arc=none smtp.remote-ip=91.218.175.161
+Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1135606A325;
-	Tue,  1 Dec 2026 09:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1135606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885AD606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 885AD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NMpqazg7
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 570F0C2AC7D;
-	Tue,  1 Dec 2026 09:04:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D8313603CB;
-	Tue,  1 Dec 2026 09:04:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37B9811EA09C2;
-	Tue, 01 Dec 2026 10:04:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796115874; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ySG6FOkvP37EcWVOPD3RuBWheJLv4Ve4WYxhYp+UH9Q=;
-	b=NMpqazg7A9Hv39d39ESG4yvnrFrOs3LzrHiKVOpCuXxB9YG/CabmE6LNz2WYeJ0XUBSQsF
-	/opuVCv4q0c7YP7yqDJdWMRMVq/AKBGu3M/SZAU3lA+71sGniX4gnPgwSgPOasLMNQfEng
-	NGecarQrkZA+/s+P6KKTdgudGLaQIbfeO3Nw+dX+qjk09OlcACsMuNpPzilK3dtXKEet+t
-	6YKdy1yEpTXkxr0n/PSZfooarXpzeNBhqjsNeLuzQALBl0KBkseDCmp+PTzQaPEAxyKc7/
-	5SB+tpAJ+qfTv33jHriKpXnkoENQ6Un5TeP8qAwTRsGOOeytWrXtjvAjUKXvqA==
-Message-ID: <692d8ade-7578-4c76-98f0-8329d4226500@bootlin.com>
-Date: Tue, 1 Dec 2026 10:04:28 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u3IGW3iQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wEdXiNu6rxTQJuY+dieiR9/DxQzF2Xov1dEJSoRPVzY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796115879; v=1; x=1796720679;
+ b=u3IGW3iQ0lQSE1Nt/cZyja4s7ARxZ7w/PE5q0HvV+j4BWrU91JoeX/BBWL9o2rJD3Nma39tl
+ 82CpVECq/qKUh3VpMzUHHXM9OTSvnUXiQ8CVz+RybQEQbVYu1/2GV/OLV8XpO/6SXakG1FZtQ6R
+ kQzaNVkWwNXF7o2Ck6I3H258=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aedcc49bcf4f893f;
+	Tue, 01 Dec 2026 09:04:39 +0000
+X-Mizu-Trace-ID: aedcc49bcf4f893f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <672d7d54-a485-4e5b-9d5e-d2fd87fe292f@linux.dev>
+Date: Tue, 1 Dec 2026 17:04:25 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,43 +59,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
-To: Joseph Telaak <joseph@telaak.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-4-21e6f1c816a0@telaak.dev>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase BLK_DEF_MAX_SECTORS_CAP" (6.17-rc1)
+To: Bart Van Assche <bvanassche@acm.org>, Lu Baolu
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>
+Cc: 70sp <70sp@protonmail.com>, Laurence Oberman <loberman@redhat.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>,
+ Tobias Laas <tobias.laas@posteo.de>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, regressions@lists.linux.dev,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen> <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+ <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+ <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+ <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+ <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+ <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
 Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261201-e1000-phylink-v1-4-21e6f1c816a0@telaak.dev>
-Content-Type: text/plain; charset=UTF-8
+From: Baolu Lu <baolu.lu@linux.dev>
+In-Reply-To: <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
-
-On 12/1/26 08:21, Joseph Telaak wrote:
-> The MAC has no LPI support. phylink only disables EEE in a PHY when the
-> MAC implements the LPI operations, so the PHY keeps its default EEE
-> advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
-> once a second while the link idles, and a link LED offloaded to the PHY
-> no longer shows the link state.
+On 11/26/26 07:27, Bart Van Assche wrote:
+> On 11/25/26 2:51 PM, 70sp wrote:
+>> as I mentioned in the referenced regression thread I reported, the
+>> patch I sent out was basically an example to show that it works for
+>> my use case. I wrote that I don't think the patch is ideal (in fact,
+>> I think it's an absolutely terrible solution to fix this). This is
+>> also the reason, why I just sent it as a snippet of code.
+>>
+>> Please take a look at the code before the regression started to
+>> occur. It was implemented universally. These vibe coded patches are
+>> horrible compared to the original code. We are literally making an
+>> exemption for a specific CPU in a place where it shouldn't be. The
+>> actual correct solution would be to make a patch which works
+>> similarly to the pre-regression state.
+>>
+>> If we are going to merge something that is made by a LLM we should
+>> at least make it good. Ideally made by an actual human.
+> (+Lu, Jason and Joerg, signers/reviewers of the patch mentioned in the
+> Fixes: tag)
 > 
-> Implement the LPI operations with no LPI capabilities, so that phylink
-> disables EEE in the PHY.
+> Is a better solution possible than the patch "iommu/vt-d: Disable
+> superpages on Haswell with integrated graphics" I posted here:
+> https://lore.kernel.org/linux-block/ 
+> uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf- 
+> TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com/T/ 
+> #mc147f250c5356e3742ab3d30ccf6b4a3a8c4196b ?
 
-I haven't looked too much into that part yet, but this seems like a shortcoming
-in phylink itself. Can you look into why phylink behaves this way, and
-if there's no justification, maybe address this in phylink ?
+I noticed that there is a similar fix here
 
-Maxime
+https://lore.kernel.org/linux-iommu/20260929151832.80069-1-johnathanc@novasilicon.dev/
 
-
+Thanks,
+baolu
