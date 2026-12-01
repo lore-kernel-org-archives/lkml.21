@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115049;
-	b=FnIkUZ7PSP0QO0RahiEeVhSuZbq4YNA71q7+1EJyRNsLqes1ifRdWjwuF4Q8yDazhNbS
-	 93KRigAD8OBzwI/zyz97CNsoqV603dqz+ewPydINfFg53GILl5VTJoVGpjg67ZADKy7a6
-	 jVghY4JB/qMa5lLP4eekhB5YmRvRjYKubPv7O5hGfoBCB9ofbrWDojsvTGeOgr1My/R0r
-	 Wzs7l6yz51Gl7+KG2Wpj4SfEJkNu1I8T7+ZaRwOhd25Gf3UjhpBKQ6p387LRJSuOHc2Se
-	 dykbsUB2ewfMXhzAT/cY/63FyB0cWyLHKpTWYnQfxjYdBpWVBAFWD20AmOlywf0/UKQ==
+	t=1796115125;
+	b=tDuKI69NVtMXpdyJ4u3GcaY8vTCS8B53rXq/IhsHE2u/SZJQLCB5FYX9puFYqq6HNc7/
+	 jaAh0K7oOILNqEGkn39kbhMzp3/nk6kpAEu7YbMzPtiAvAiVaKm2UadoT0+Sjnr/qtoMY
+	 xBBuI4iOhdDbnRuEQ2lhCQ8NFcE07kzWYG5s/LJHdYZy0JhMd+jBCu8brenMmg9DXfTtG
+	 o8N3a5F3lWikAM2EPoBP/8ZnHPMTguoGRjfLFBn19n1R020o5f/+NYc8uiYwN+2WQRvwy
+	 fKFF/rPrsqygcBQEx1N2ulqBSUnk7DOYEKu6LWyh06i2W0dzIXPOc3WqA9I/LdJsf2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115049;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=wNDQOGAni1JubFArjd6Q1dOiOPTV98EoX0ezYUnEMyI=;
-	b=VSJ0+2pN+wcz6OJx+bIdUdiFoAqexMvFmxvXsQLj4rJZl3AclmfP04aO5yXvX7guZjSc
-	 b2n+LTTH9HW8uyQcv51uMzHbYLwORYmCUoOqc4IaCxDNg5t5gTlyHBP/PwfEtd5asOqm4
-	 wUfe8r4/HmsftFVydTRaM9OZj2r9hNerOG0YFFOzdfrp8UQvZywK9rcEOplaCah7XKhiC
-	 w30vCL6ny05MxkIR3LRFZSIDEC3JqjfSrUWvltYiwnNFHPOV5d4SfhAl/iQWgoMnSxW4L
-	 3pLOz/IGE4QB9gaeE+rAA4Sen9evdmphOzP9nl7xSBssR2fY8s4VxL2AGuyf3bjRP/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115125;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jQNCokqHYeBsNgLPq3LqKlmyNbk9mT0SSnjB9aym4zk=;
+	b=Q+nW7sBC3D9YDxkBkUb3NGJyAZ2xaFkbWzuUxo5jHb3NsLp5qbvwIIKXNlHoXTS16x7N
+	 4p6sHSz7UIH1TAYqhf2OM493V9TbCQMVkZYmIEUvxP16/KTh5oZ//cDMrzrHVy7pbV47i
+	 ef0kZ02euhH1idkUGJnaoGElZM+WkvBfxiXc+f/n42ZPygfYxm28m8JDboKoVFqIrQVTS
+	 EgrOU+rcNWLr0g7KvT4+8ALobzAcSCPf57I60nlFyqPj6i1WEZOpyrftq9x1qDC/c8sgc
+	 UntQmPrgstetvL72vRb6ekLwIVfnEdE6LsI+WII5trHkMVyxgKG4zLL7t+39OWwcHEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=4BVS0GVg;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hygIbZ27;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9807F606A31A;
-	Tue,  1 Dec 2026 08:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9807F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4D6606A31A;
+	Tue,  1 Dec 2026 08:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=4BVS0GVg
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AEC95A012B;
-	Tue, 01 Dec 2026 09:50:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796115038; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wNDQOGAni1JubFArjd6Q1dOiOPTV98EoX0ezYUnEMyI=;
-	b=4BVS0GVgvm7CnbyK4TAZ4Mr2W4yamfiasUgcCUWRNmPKZJRntC+b97CUk8vlt0W8B0Mpzm
-	Qbkk50OyM0+zLo3jEbtDesWLlffRlSNCEIQJWsnM5T+/ZVARKiG9JQfizrTfd3wTT83Heo
-	PLDtENR3/xOL4ycXsgFeuSjSmzFvqsHzQZCvYjyF2no7UWsgODRsKCMWM7jprLUZjzJrQk
-	198wGWAAhf195wkEn7nLIToMKkoMr5X8uUXe33UJpu0X/gyJ+4sCOfDr81RMW6Bdlc6ksb
-	WReHAsL1ABj+7AKjEc2x4fPWDPJTUMExy9gOfV5C06Vl8x0oytiZZVk5I/pFBQ==
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hygIbZ27
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796115125; x=1827651125;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=jQNCokqHYeBsNgLPq3LqKlmyNbk9mT0SSnjB9aym4zk=;
+  b=hygIbZ27SN6duuRyKOmScXABGJoSaKCcAMiW48CqyOPuyi3KIMy9AO9s
+   1bj1fgtoEOyQYiHVnHfXvdd2rlPTU8yoMxMrG9rtDadztGbtnFNlAwD/e
+   WBJAECHa4JOb9rPvptNpZwE0Vx9QWXR57r0mYGKka2hshifdIz0DewGUE
+   /H10jollGFc6fJXCxNj6H308YIo3wKfqSMkmJxMgLPWK8SaqFCAfbHIe9
+   SP+VNTeWBCKvkrpg5Sa3t2LtXVKJ5PVTbW4nN1FsYLVRdSFJ8XlquCD2j
+   3bPpLV9aAWlGtqxmLfkgusb32p6UBfpLMdNJ1mdlCSG2OvELI6nfk/Le/
+   g==;
+X-CSE-ConnectionGUID: xGuouI3ORseZejuGdjnRbg==
+X-CSE-MsgGUID: gvE0OeomRqGFwek6f1EbJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4984456"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4984456"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:51:55 -0800
+X-CSE-ConnectionGUID: 2+uvVGCcR5e9ysVEEi++5w==
+X-CSE-MsgGUID: JkaT/OJPRt6KP56vxrCJ7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="12994290"
+Received: from gaojianf-dev.sh.intel.com ([10.112.106.68])
+  by orviesa005.jf.intel.com with ESMTP; 01 Dec 2026 00:51:54 -0800
+From: jianfeng.gao@intel.com
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Li Yifan <yifan2.li@intel.com>
+Subject: [PATCH] usb: typec: tipd: mask interrupt across suspend to fix IRQ storm
+Date: Tue,  1 Dec 2026 16:46:50 +0800
+Message-Id: <20261201084650.3697134-1-jianfeng.gao@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,113 +79,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 09:50:34 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: Javen <javen_xu@realsil.com.cn>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <vladimir.oltean@nxp.com>,
- hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org
-Subject: Re: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
- timestamping for RTL8127a
-In-Reply-To: <a25da8faf3a644f7b73f283d1498f858@realsil.com.cn>
-References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
- <20261125090217.1198-1-javen_xu@realsil.com.cn>
- <20261125090217.1198-4-javen_xu@realsil.com.cn>
- <20261125090217.1198-4-javen_xu@realsil.com.cn>
- <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
- <15f473435a41440da45c6d070edc1128@realsil.com.cn>
- <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
- <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
- <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
- <a25da8faf3a644f7b73f283d1498f858@realsil.com.cn>
-Message-ID: <d6e37f9025e047d73b684c184673c122@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi Javen
+From: JianFeng Gao <jianfeng.gao@intel.com>
 
-On 1.12.2026 06:50, Javen wrote:
+When tps->wakeup is false, tps6598x_suspend() left the IRQ enabled because
+disable_irq() was gated inside the "if (tps->wakeup)" branch.
 
-> [...]
+During hibernation the parent I2C (designware) adapter suspends right
+after the child's freeze callback, so with the IRQ still enabled and the
+type-C line still asserted, tps6598x_interrupt() keeps re-firing. Its
+register reads now fail with -ESHUTDOWN, the handler bails with
+event1/event2 == 0 and returns IRQ_NONE, so the line is never acked and
+the handler loops, flooding the log with "failed to read ..." errors
+until the noirq phase finally masks interrupts.
 
-> There are two places in ethnl_set_tsconfig() that block it:
-> 1. The entry check returns -EOPNOTSUPP before the provider attribute is 
-> even parsed, since there is no ndo_hwtstamp_set(), no default PHY and 
-> no hwprov yet.
-> 2. Before switching the provider, the current source is disabled with a 
-> zero config through dev_set_hwtstamp_phylib(). With no hwprov and no 
-> default PHY it goes to the MAC path and returns -EOPNOTSUPP, as there 
-> is nothing to disable.
-> 
-> With the change below, the request is only let through when a provider 
-> is given.
-> 
-> net/ethtool/tsconfig.c | 17 +++++++++++------
->  1 file changed, 11 insertions(+), 6 deletions(-)
-> 
-> diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
-> index 2db0e7ba8b9f..9c983666a1b0 100644
-> --- a/net/ethtool/tsconfig.c
-> +++ b/net/ethtool/tsconfig.c
-> @@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct 
-> ethnl_req_info *req_base,
->  	struct hwtstamp_provider *hwprov = NULL;
->  	struct net_device *dev = req_base->dev;
->  	struct nlattr **tb = info->attrs;
-> +	bool has_hwts;
->  	int ret;
-> 
->  	if (!netif_device_present(dev))
->  		return -ENODEV;
-> 
-> -	if (!dev->netdev_ops->ndo_hwtstamp_set &&
-> -	    !phy_is_default_hwtstamp(dev->phydev) &&
-> -	    !netdev_ops_lock_dereference(dev->hwprov, dev))
-> +	has_hwts = dev->netdev_ops->ndo_hwtstamp_set ||
-> +		   phy_is_default_hwtstamp(dev->phydev) ||
-> +		   netdev_ops_lock_dereference(dev->hwprov, dev);
-> +	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
->  		return -EOPNOTSUPP;
+Mask the interrupt unconditionally in suspend and re-enable it in resume,
+keeping enable_irq()/disable_irq() balanced. The wake-source arming stays
+conditional on tps->wakeup.
 
-Looks right. My gate (036778a4fad1) only covered the default PHY, and
-tsconfig_set_hwprov_from_desc() already refuses a NETDEV source without
-ndo_hwtstamp_set, so this can only select a PHY.
+Fixes: 481735d64794 ("usb: typec: tipd: Support wakeup")
+Cc: stable@vger.kernel.org
+Co-developed-by: Li Yifan <yifan2.li@intel.com>
+Signed-off-by: Li Yifan <yifan2.li@intel.com>
+Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
+Tested-by: Munirah Izyani Mohammad Amin <munirah.izyani.mohammad.amin@intel.com>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+---
+ drivers/usb/typec/tipd/core.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-> 
->  	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
-> @@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct 
-> ethnl_req_info *req_base,
->  		/* Disable current time stamping if we try to enable
->  		 * another one
->  		 */
-> -		ret = dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
-> -		if (ret < 0)
-> -			goto err_free_hwprov;
-> +		if (has_hwts) {
-> +			ret = dev_set_hwtstamp_phylib(dev, &zero_config,
-> +						      info->extack);
-> +			if (ret < 0)
-> +				goto err_free_hwprov;
-> +		}
-> 
->  		/* Change the selected hwtstamp source */
->  		__hwprov = rcu_replace_pointer(dev->hwprov, hwprov,
-> 
-> Is this the right way to fix it? If so, I will add it as the first 
-> patch of v5.
+diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
+index 02539378ffed..aba000a36a06 100644
+--- a/drivers/usb/typec/tipd/core.c
++++ b/drivers/usb/typec/tipd/core.c
+@@ -1973,12 +1973,19 @@ static int __maybe_unused tps6598x_suspend(struct device *dev)
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct tps6598x *tps = i2c_get_clientdata(client);
+ 
+-	if (tps->wakeup) {
++	/*
++	 * Mask the interrupt before the parent I2C controller is suspended:
++	 * otherwise a still-asserted level IRQ keeps re-entering the handler,
++	 * whose register reads then fail with -ESHUTDOWN, producing an
++	 * interrupt storm until the noirq phase globally disables interrupts.
++	 */
++	if (client->irq)
+ 		disable_irq(client->irq);
++
++	if (tps->wakeup)
+ 		enable_irq_wake(client->irq);
+-	} else if (tps->reset) {
++	else if (tps->reset)
+ 		gpiod_set_value_cansleep(tps->reset, 1);
+-	}
+ 
+ 	if (!client->irq)
+ 		cancel_delayed_work_sync(&tps->wq_poll);
+@@ -2004,12 +2011,15 @@ static int __maybe_unused tps6598x_resume(struct device *dev)
+ 
+ 	if (tps->wakeup) {
+ 		disable_irq_wake(client->irq);
+-		enable_irq(client->irq);
+ 	} else if (tps->reset) {
+ 		gpiod_set_value_cansleep(tps->reset, 0);
+ 		msleep(TPS_SETUP_MS);
+ 	}
+ 
++	/* Balance the unconditional disable_irq() in tps6598x_suspend() */
++	if (client->irq)
++		enable_irq(client->irq);
++
+ 	if (!client->irq)
+ 		queue_delayed_work(system_power_efficient_wq, &tps->wq_poll,
+ 				   msecs_to_jiffies(POLL_INTERVAL));
+-- 
+2.34.1
 
-IMHO yes.
-
-Note that rtl8169_close() disconnects the PHY, and phy_detach() clears
-dev->hwprov. So user space has to select the PHY again after every
-down/up.
-
-> [...]
-
-Thanks,
-Nicolai
