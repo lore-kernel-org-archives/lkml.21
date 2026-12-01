@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118250;
-	b=RayGP+5XR3TuV8l+2yX3E8+uhHPqvai+MeU+qtCkM44OqPx3kJSgC3WzrzxHdZotOcv/
-	 LKQgqRCXFIacpoO8OtOUAmT4u6RlAphveRq5/AGC6l7rqo7gJK+fwfVMNyewsmzOJhF1v
-	 UvcFXenLhJJXu8ar0pFo1/NKrV6KFrc+aViiY/R+RWIUxXe9nUWImf/++i7LJXLPkJau4
-	 YIfFviOm3FSPKpP4HW+qOL9khrtrex+jpCeWWgRl3c5bL4velCKPR8lN93XKYXcBKHyAz
-	 ckbfb/SPSbp4QnlULyRi+MvgTL0ZGDIqJij/Q5z80wBdI1uZvRVgXbsf+Erqwk9HViw==
+	t=1796118258;
+	b=hd1iMOfVQOcg9wK/q9iJis6ALCmjCoesfsfM11LGxu/v8igmiMjKQiZVNnORjW2rQK05
+	 Xt+JYMWs7l05gOFd2a3IrMski3l68DK9g54lRdPzx0mDTlN3wUm53WLTsMoRTsfjyXABp
+	 HWe5CyesyqhR8XD3Wx4tA3VgY1Ghk+cM76Lufvwu1yXOBW2RMPvmc5osCHE0KjzyTwesM
+	 zy/QNcTProqwwR9lPaPDDo66XNoAngDnMzNg+yawF58N2ej2cSlYqqyLzLyo0SYKVi5xY
+	 DjzNS+QGiuna+isv2nrGoDYvBQnKAypl7a3g9OoQQJKbKJKOxqFd1grzRr4iCHpT/qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118250;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Ge6IgmvfaZKBeXkUszBtxbg65nM09+aixjAq97gRySg=;
-	b=Lv2d77OqocHNiz7cI/0jc0t7wKdjZxvcO5bWv6y1xyx7bTpeWelb25U4JL81wkdKmj/l
-	 ue0H4Rudb6rEpChTeXpMwjhe2deMdaCfnLEp0bGYqwNS/UeNfZ/EYle2hcruPxG6W4JS8
-	 Ew18YcOIzTTPu3rBVbprXUv0vzXRkfPbS0qot8Rn8/muuuGKPWBgxsp8GsR5cBKb8oHQj
-	 NqaeJg8/aQWjl2FCprcKgcYph4Y34vgGu0rS3LgwVG95gDwnHwL6nPVjYIMP9t5gpKt/8
-	 a3pyaDX7IzWIziEnvpDCAy/eHMcpsFy+g/DclpWOtA8QyZ+14JWEsc5wEBgYiqaxWiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118258;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ofStxoao7VML5UGWLc3cpKcV8O9+FkGh+NfPSIa7qwU=;
+	b=gDG2DU2u2Ngxg4qocgctnFxzpJso2Si7y8KcZH9o5yeY17yiH0goace/C7InzDkVh6N1
+	 EN7Aevxoik0FIqOnieODC3P/FTTF14fRlYwv9ilIWA6L/hcqRSxPdV9ibWSXh6ORQuJu2
+	 FY6eggF38ipn/PTCjhUmnperse8aHxf8L7DT64m2I9RKMSc0gLbXo8HoIv2xS3jOa5fDb
+	 7oOALYu/J8OjpBEN7qR6IwaecI0d9nqDle26atQa5JqDVREzgYWchHyxVzfxSTY83YE8V
+	 RODJo5aN/tmcxPUgciBulzmzd74zNUULMUvw/MBynYS8MXf/c46UwA9V1NCGCvMsehA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab3ViTvM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.53
+Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE540606A31A;
-	Tue,  1 Dec 2026 09:44:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab3ViTvM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04D3C1F00893;
-	Tue,  1 Dec 2026 09:44:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118250;
-	bh=Ge6IgmvfaZKBeXkUszBtxbg65nM09+aixjAq97gRySg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ab3ViTvMljvJ2hn/dcTFUFgvo0iw1UtkTljAE1vkYWeoCphVcySa3bu+wmAjvUprn
-	 wVZ2CrSZVL9fgZ7gjdCKib3OKmMlyueEGWgwLc6Q3fPFk7mLfPdJsOy3QW+3332xPl
-	 wKzhvmu5iFPSFODBVazU58QMr4jMs5tUI9ui2zy9zFrjyGuNlhT5x45NXsqzsVuWdX
-	 4gAj/P9Nt8DNEm82TivtgvIdiY7xxaPpQGps2L7ArCR9aq/Ww0eHQkVWpDLZEJGnmR
-	 lC4Du2rtTB38kzNHePxox9ZUY5daZLacwBkPN62fB4eTQtSTEk87RlJ0+4VtAy2DOj
-	 q+QX9R9nwk//g==
-Message-ID: <039af3ba-5e7b-431b-93ab-099e0525c405@kernel.org>
-Date: Tue, 1 Dec 2026 10:44:04 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D23606A31A;
+	Tue,  1 Dec 2026 09:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06736001|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6980782540147139701|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRqL_1796118245;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRqL_1796118245 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:44:11 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm YT8824 PHY package
+Date: Tue,  1 Dec 2026 17:44:02 +0800
+Message-Id: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,84 +65,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
- XPS 16 Creator Edition
-To: Mario Limonciello <mario.limonciello@amd.com>, Brian Mak
- <bmak@nvidia.com>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>
-Cc: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
- Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
- Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
- Armin Wolf <W_Armin@gmx.de>, Prasanth Ksr <prasanth.ksr@dell.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
- "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261123230905.13899-1-bmak@nvidia.com>
- <efd2b44c-9503-4b48-835c-75364069fa48@amd.com>
- <7a2e98b4-cee3-48eb-a885-d70f2eae2a41@nvidia.com>
- <1d9bca11-0f0a-42a0-bcd7-fc912c6e0444@amd.com>
- <692be2f7-634f-46cf-845f-40beea1fa07e@nvidia.com>
- <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <8f0b88fc-02ab-4af8-9087-0b6d1e590225@amd.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Add Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+describing the Motorcomm YT8824, a PHY package containing four PHYs,
+built on top of ethernet-phy-package.yaml.
 
-On 30-Nov-26 23:32, Mario Limonciello wrote:
-> 
-> 
-> On 11/30/26 15:53, Brian Mak wrote:
->> On 11/30/26 13:49, Mario Limonciello wrote:
->>> On 11/30/26 15:46, Brian Mak wrote:
->>>> On 11/30/26 13:14, Mario Limonciello wrote:
->>>>> On 11/23/26 17:08, Brian Mak wrote:
->>>>>> The Dell XPS 16 Creator Edition (DX16263) is an ARM64 laptop based on
->>>>>> NVIDIA RTX Spark. Its firmware exposes the same ACPI-WMI and SMBIOS
->>>>>> interfaces as Dell's x86 laptops, so existing Dell platform drivers
->>>>>> apply to it as-is. Today, they live under drivers/platform/x86/ and are
->>>>>> gated on X86_PLATFORM_DEVICES, so they can't be enabled on ARM64.
->>>>>
->>>>> They work as is?  How is that possible?  Is something emulating the SMI
->>>>> and SMM mode?
->>>> There are two backends: SMM and WMI. The SMM backend is x86-only and not
->>>> used here. The firmware on the Dell XPS 16 Creator Edition handles the
->>>> WMI calls with FF-A messages. This makes the necessary drivers, like
->>>> dell-wmi, work mostly as-is (minor tweaks in subsequent patches).
->>>>
->>>> Thanks,
->>>> Brian
->>>
->>> OK, but the dcdbas and rbu code is being moved too.  That shouldn't stay
->>> in drivers/platform/x86?
->>
->> All of the x86-specific mechanisms should be gated behind CONFIG_X86 (or
->> similar). I moved everything together, so the Dell platform drivers stay
->> together. If there's a preference to maintain two separate directories
->> (one for arch-independent and one for x86-specific), I can do that too.
->> I'd like to hear other's thoughts on this too.
->>
->> Thanks,
->> Brian
-> 
-> Ah got it.  Thanks for clarification.
-> 
-> I don't feel strongly on the eventual location.  It should be up to Ilpo and Hans to decide.
+The binding introduces a new vendor property, motorcomm,package-mode,
+to describe whether the package operates in internal or external mode.
+This is new DT ABI.
 
-No strong preference from me either, but I do believe keeping everything
-together. Otherwise e.g. grep-s need to be done over 2 subdirs when
-grepping in a specific dir.
+The binding also specifies that the package reg property gives the
+address of the shared top extended register block, which is different
+from the usual ethernet-phy-package.yaml convention where reg is the
+first member PHY's address.
 
-Regards,
+In addition, add a new M: entry for Kyle Switch to the existing
+MOTORCOMM PHY DRIVER section in MAINTAINERS, and list the new binding
+in that section's F: entries. Note that this makes Kyle a maintainer
+of all existing Motorcomm PHY code (drivers/net/phy/motorcomm.c and
+motorcomm,yt8xxx.yaml), not only the new binding.
 
-Hans
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ .../bindings/net/motorcomm,yt8824.yaml        | 100 ++++++++++++++++++
+ MAINTAINERS                                   |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
 
-
+diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+new file mode 100644
+index 000000000000..1065e5382670
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/motorcomm,yt8824.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MotorComm YT8824 Ethernet PHY
++
++maintainers:
++  - Kyle Switch <kyle.switch@motor-comm.com>
++
++description:
++  Motorcomm YT8824 Ethernet PHY is a PHY package of 4 PHYs.
++
++$ref: ethernet-phy-package.yaml#
++
++properties:
++  compatible:
++    enum:
++      - motorcomm,yt8824-package
++
++  motorcomm,package-mode:
++    description: |
++      PHY package can be configured in 2 modes:
++      - internal: YT8824 is embedded in the switch, using
++        an internal interface to the MAC. The member PHYs are
++        fixed at MDIO addresses 4..7 and the shared top
++        extended register block is at address 9.
++      - 10g-qxgmii: YT8824 is a standalone external PHY,
++        connected via 10G QXGMII. The member PHYs start at
++        the base MDIO address and the shared top extended
++        register block is at base + 4.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [ internal, 10g-qxgmii ]
++
++  reg:
++    description:
++      The absolute MDIO address of the YT8824 shared top extended
++      register block.
++      For internal mode, this is fixed at 9;
++      For external mode, it is the base MDIO address of the four
++      member PHYs plus 4, where base is typically 0x0.
++      Note that this is NOT the reg of the first member PHY.
++
++required:
++  - compatible
++  - motorcomm,package-mode
++  - reg
++
++allOf:
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: internal
++    then:
++      properties:
++        reg:
++          const: 9
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: 10g-qxgmii
++    then:
++      properties:
++        reg:
++          const: 4
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy-package@9 {
++            #address-cells = <1>;
++            #size-cells = <0>;
++            compatible = "motorcomm,yt8824-package";
++            reg = <9>;
++
++            motorcomm,package-mode = "internal";
++
++            ethernet-phy@4 {
++                reg = <4>;
++            };
++
++            ethernet-phy@5 {
++                reg = <5>;
++            };
++
++            ethernet-phy@6 {
++                reg = <6>;
++            };
++
++            ethernet-phy@7 {
++                reg = <7>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..bcd50f16f062 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18927,8 +18927,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+ 
+ MOTORCOMM PHY DRIVER
+ M:	Frank <Frank.Sae@motor-comm.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+ F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
+ F:	drivers/net/phy/motorcomm.c
+ 
+-- 
+2.25.1
 
