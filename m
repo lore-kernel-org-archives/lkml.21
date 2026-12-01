@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098775;
-	b=d8itCGl19R3XdM2twDJaGouwjbiR/nW/PmaODp1PtuS5tDTjo1ugx+q8WK22F9yOwTv6
-	 vs+HtxbG2VHrhS9mwK7Uan69p+7lyygMP7WnErI8FVPyOq3y2hoiMvOxaNYxaWzb1H4D/
-	 fqLtlNyfIfa5YDuPUxlRjo37Cxnv7rUpokKS8DO3enqBNkoLhm/7pQuqGDRcSwFf1rjcd
-	 CEoNQoPs9mskcOK/Aq30gZpux/Y/BxxeknKMi+ZIsEL5SC8+FXGCrMALIqGu6gFLRe01u
-	 vxDgjHllk+D1KSHdgFlooRvlBxVtTQ+kQClYN6BENiEoLPr5RNH0Dwg/+Vy06HbrX2w==
+	t=1796098776;
+	b=E7uaYjW4peu7V6eJUI4b7knX/VTIIC03Led48Ju632K5N9PKFvt+xB1e9ezZ8dne65Es
+	 t60wZZdIeA8hzlkkXxhwvCy4oKJDzSoKY7VV2urpOTeQ20/Je3S/LpQIW7ocRE+3JYGNi
+	 MCBiM5kevtdQResyOlOMUZVtniU3FZVgYSGv1ZhAgOE+TvCCdD/Kuoi7JmoL1LjfIkeZZ
+	 etklQBhE9/901K3gIbr3IPAzKGyq8nISdrfxmy3pC2EQn3dGurc7RULdeRoZUqwZt10wY
+	 vFhI+txOdfU5vXbhbbw85sUT9YeZI3y14WbVffnARGT41MWLdbllSIxZvGRpxL45hIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098776;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=IuVPT0NooWLEGuhknl+hI/ACwKjNPofr7O0ohOW5PGU=;
-	b=hdeubqANo/WyDYtCQpFiRNLhtT6TPR8XjK5/vCw6JjybE1ldwMKnfo6RbPouys0FOx6n
-	 tY4TeqeRmt4ni3sIT7YBBDMnUStWOqs1VbbQI//16AcWRRIA5Jpy0zhiy62ixw3BRztxr
-	 WAmueMAT4TtWI2VVmaDhvALvWRYqUJAdFLuVcgNisVuUHqgMO04lx53cx5XKPUbN2xziy
-	 GyTZ3f6Cpsf5ZoEkNmOnFI1l1IrseicMwNI2E03g2X1btrkx9Mo/M7RVw8BPBYY5F0BtD
-	 QZfpS2aBgiFK0J84/Fi889FbESFlAIG4olyHpD55Zei9E9YXI0pLM2CFBYozNyJRpOw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kRC39BuigG9FG5V/UUuMl7xliddc44quTUNp8b03qiE=;
+	b=m7rqASXDby32Y/Wk348AML5PGds/s96/oxHHo/sGNURlSVpGWh2xxRKnWS5eJz0aRiNh
+	 HlZXnuoKc4xhNYtZtqO7az5efj2fg5xRUA7ZjXMFBl0va4pIypQjlj6VEUNCS7ihQlu/F
+	 QkRffxqLjJu75mRBaXtWEAlOpz8rrl6/hyH38rfejkHMkoYD6e+20iHV4Uqdekhv5DpHH
+	 9uQfPjMVNVdxy4akrhEaw9Lvu66aVh7vihNnFt465gRTKpkwoJNnPO16mCIJjHK0i7kGK
+	 W561nIgNrG7dKTtgUxuVNZ7xkhKvORzGw3Ohflt3U9aEr/nMae/RFRJittTLrG/+0tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDG7dpwa;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xswC/YAc";
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F81C606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F81C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761CC606A32E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761CC606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDG7dpwa
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04244c3d0so87252325ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:19:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xswC/YAc
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0634667aaso43688035ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:19:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796098774; x=1796703574; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IuVPT0NooWLEGuhknl+hI/ACwKjNPofr7O0ohOW5PGU=;
-        b=FDG7dpwaYfOLo2Bxz19v8rMvipJVWw3xXBaXvGPMpO8ejdNg6wNz3ydEOk9pEIZ3Uy
-         1Wgrj/iv9mlPWu/lIwfDvVCMpifNpHRlGDmDBAlKli41c0OxThapJx7T0+kax6bXnuql
-         rNdq6zc5kDlf6sLOgCx7sTSxM7hjRKd/+cbNAqbsgHbV7k5yYUjxewKHwj4wtBeNUcM3
-         MypePfC8+rYL0UzGAGlNiOosI1i3Fw71N2gHjAqJ0o9rcDQhqb27pSpSwDr73fBSL9CW
-         27r9x0z0fIuEok04kkjZIJ8CgkAgwDRqqhaGo00S3HwuDnngYBY5+RcLKFL5fKybOEiP
-         iOLw==
+        d=gmail.com; s=20260707; t=1796098776; x=1796703576; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kRC39BuigG9FG5V/UUuMl7xliddc44quTUNp8b03qiE=;
+        b=xswC/YAct2Srr2bw4SP3aPZ3hmp0gxeqoKBAKEke20JXvg2cnAWq+B/9ol7CweMd5+
+         KJZDl5/31BoO7zSudg1hGcshjuU3nEcbX2wPgdb5lGEKo5s3JMZ6Qq6lfwD3XUBdxatY
+         Mq1J+GLnLPXCswg1VpkkfQ6qC5E4T59cp0WO8ZQ9+i/SnkMFHZavV7p9L0svOfrcVNZv
+         0t8QAO/HeK7//kuEkWUi6mcJjHJzGjHPe+3YjVDi+GuYJNPcVIzA3Mn6hRRDwbhN8VCg
+         D6pS14ouSOf8vCFaK9xRdjWT/AzXo89gnaN+vsJFTG/PzWbxTh8rf66qGM/LbZxa4bqo
+         KFpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796098774; x=1796703574;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IuVPT0NooWLEGuhknl+hI/ACwKjNPofr7O0ohOW5PGU=;
-        b=QtMDRncvLOrPyThmL8yfcJ7+UM24EUIaNJ6U71psUty4RT9Q61xxuwEENw16qUgENP
-         wI3oHdcVuQvz8Ghxn+kAqtWnWcpXm0epjfEByFf4BuwqMB6w0libDloJwp3G0TQ0+iCu
-         3GLB/6APEd/Qo+yr9pNhv187B22Tvo15bzyKg/nXqTxqkdHsYWROZBw6uVKh2pQDtbQw
-         VBuMsEmaevFuy/d3AKDeT5jdw5vYfIjIQwrBitFEv2HX5R8H7nAK+KmqWFuD8rXm3cCT
-         /TfuPghy5vxasqSt5JLhXFtv/KNXTt+5T+tcovNubu2oeSOKwiM48Wy9GKKLMrT8rjKN
-         T5pg==
-X-Forwarded-Encrypted: i=1; AL+hErH4GQk7EoCek89Lz/jD1bhtW4Mh78FzWQIcna4tA731SrSxOIlIBYbPhCliWO0Gplyy31yAR+HibynAQ2g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dI3BFSjBPny7491Ddiw6R3THPTxKqhlg8cUpt+D01cottgct+
-	7AQKpJ1qCIIhjUsZDWdm/30z+ngTz/QJS23C/RQVeuOs7+cPvokOpj4/
-X-Gm-Gg: AZFdTZd9JyNT7dIz95gd9USZwAkd+DO9kuJ9d8wMKxDFoVsytCWphEelN18K+bSCQJ4
-	O6vvRu+Bm+gvpWu33JreE7RbY7FJj7wWLh7tsCGtFaH8GxWCXhFY+ta2S4KIb14YJzfh8/nfmXG
-	zQuG6cQKHGqjMKuzaT+k3mcrX/tcdwg2wKomZ1ge+06707mAsSWbfGh2zyyGd/1IDC4dT/si3pv
-	+ZoZbPn/hFOJqbvd4g4U82g38bdt6y6EpM5Fha2Sqp8kEJaMJM2MnVpBBpv4ebS9VXLnoZPjlte
-	6n4GjC85I5fZ0JyhPvm1w1COOgH1K/YhfetHj3qPEo+9eJAAJNThVEkiZfe7W4J9prnVnhSWXWz
-	c2SDmLJiDdLIIi3xv1FROLRwGQ8uzL/1x0v6E8LdlA5Og0/fGgY28HkKExjqfWDH7hb0HXEUdF5
-	WKpXm4i3qIS2iEOWF8BMXktAhExcGTzNIZBK/3AkwZYYJPuLra41l6lnzUA4cFxqZbFo+V8HRIC
-	zuPaAAn6fzdPuDHTXLOgHJxsCl/MkKUKEBEwyhfi2Vtaxjb2NWpq0Xb44WAIhvGHPwDpNL2Enxu
-	Vo+h2JuDE8KtOj7cVA==
-X-Received: by 2002:a17:90b:17cb:b0:3b1:3598:f881 with SMTP id 98e67ed59e1d1-3b41cb20b9amr37110345a91.53.1796098774245;
-        Mon, 30 Nov 2026 20:19:34 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b53479b149sm21732030a91.6.2026.11.30.20.19.33
+        d=1e100.net; s=20260707; t=1796098776; x=1796703576;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kRC39BuigG9FG5V/UUuMl7xliddc44quTUNp8b03qiE=;
+        b=EId3CcBbyn3nistHKorxQKv9VPrCv3gjKbqaOLgAnmHBev/PhvubImb4VrIO62Qrr+
+         t4rYwsnJGLXogrXt8ykrxVdEwTe/IphUb1wslM1FKlrFHirS5fvqWdFcR+iYlfu9VRZ1
+         s04pVH2xpXnQiTNhXaS8cvdV0H+BZ87EKYP33JxCv8YhcvBgLEbj0zwKh3eUZzXNeKOH
+         +v0FiEt5MM+HuiyqBpp4pKDTfdC40JGZxXUDZ4KRsU/cyTRrBCkFQDbFLOaPU4v+MEoz
+         8pzEDmjqY2XNLoC2Zp4tqoiu42LUD0dV5yxDvOJgiAMQKaKHxWwrl1ffLtrN8ob+Rfic
+         I4/w==
+X-Forwarded-Encrypted: i=1; AL+hErHMwCGXzKmMS3PQN14ac4kthYnzmc12h34wFdmSX2a8oPPZoyk1G5cUMTnmL087bGevN+xMVubUlmdGmwE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eOkjhFM+kNSpq2qizA30IiogCteqhNGrVoExsCL5LhRyQbngM
+	3bzvl5wZWmQn/JmPYOH70jiy5AhL+zfON0Y4ozrmzIecgySpkbPb4LVw
+X-Gm-Gg: AZFdTZcxTeKdsOT4Qwc1HxKNbe590yz6CbYY80Pv8VlpK5hNB12rI1ZII4qvyUr9W2a
+	bYELiCHLhtCZtlnABUHqxwccmhw4S9kV/Nd6AhJwej8tRl8DK6xg7qk+UdT+3TFqFHDnt+VOV8q
+	KcMeq82hW0FXC5rgdhsS0OHiBTprccTEvvEkOSlLzP9gNne471CJNEfe24ljtD1DETfCsh5xSB2
+	ewPpluZNm8G4OdBZ6gC9Sxqx4PbiKF0/ugzUM5hDxGglmVcm72GPKjNPEqqopGx2V02Hlpm3qVI
+	MF8xXtbWBqZDjolhCcLKHBMoAZY4mUjYudtxqfHuCBwICOTleREXMaHfVetGJ70gqUtN+GZtdS2
+	Su/dMYRHwqiKwZQ1LbkzXEC4xOBryv0heKsZF0oWN3dswuqGRPkdEpedC+5EmeTngF16GusyRfJ
+	MUG6BSUcfaU7kFM2BM5NunEIFRfCNxQoeluvMHfZpNTLQ3IXMa2pBlt/MxH48JkRZKLoEZG1XOb
+	woU0/xQRgWlgK/leO201b+eCofnISCtmI3ffXxPvDcfUA1ENXa54Mc9dyFf4Ik71+GsEYnuLgK4
+	WyVlsPxpLxVLLv/5Bnhl2sFfquI49SEOHBOcm0d48uL88Pg=
+X-Received: by 2002:a17:902:f54c:b0:2e3:643:279b with SMTP id d9443c01a7336-2f03f1ed636mr265654625ad.31.1796098775663;
+        Mon, 30 Nov 2026 20:19:35 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84364sm178067075ad.5.2026.11.30.20.19.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 20:19:33 -0800 (PST)
-Date: Tue, 1 Dec 2026 13:19:31 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: dd <zhongling0719@126.com>
-Cc: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
-	liubaolin12138@163.com, ntfs@lists.linux.dev,
+        Mon, 30 Nov 2026 20:19:35 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 1/6] ntfs: mark the record dirtied by a resident
- write at iomap begin
-Message-ID: <aw5K0_-WbAcR09dq@hyunchul-PC02>
-References: <20261125073547.154150-1-zenghongling@kylinos.cn>
- <20261125073547.154150-2-zenghongling@kylinos.cn>
- <awfxklnX3OVrMoom@hyunchul-PC02>
- <3badf580.6efb.1a217323192.Coremail.zhongling0719@126.com>
+Subject: [PATCH v2] phy: mapphone-mdm6600: cancel delayed work on probe error
+Date: Tue,  1 Dec 2026 11:19:28 +0700
+Message-Id: <20261201041928.3163542-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,71 +97,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <3badf580.6efb.1a217323192.Coremail.zhongling0719@126.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 05:31:35PM +0800, dd wrote:
-> 
-> 
-> 
-> 
-> At 2026-11-26 16:45:06, "Hyunchul Lee" <hyc.lee@gmail.com> wrote:
-> >Hi Hongling,
-> >
-> >>  
-> >> +	/*
-> >> +	 * The record holding a resident attribute can be an extent record.
-> >> +	 * Mark the record the lookup found dirty here, while the search
-> >> +	 * context still points at it.  The writeout of the record cannot
-> >> +	 * overtake the inline copy: it is serialized by the mrec_lock held
-> >> +	 * until iomap_end.
-> >> +	 */
-> >> +	mark_mft_record_dirty(ctx->ntfs_ino);
-> >> +
-> >
-> >If the write fails before the data is copied into the resident
-> >attribute, the MFT record is still marked dirty and may be written back
-> >even if its contents have not changed.
-> >
-> 
-> That can happen, but it is harmless.  The mark only sets I_DIRTY_DATASYNC
-> on the base vfs inode (__mark_mft_record_dirty()), and the record is
-> written out by __ntfs_write_inode(), which takes the base mrec_lock
-> before touching any record.  The write path holds that lock until
-> iomap_end, so the writeback cannot see the record mid-copy: in the
-> failed-write case it writes one record with unchanged contents, in a
-> write that is already failing.  The base record already gets the same
-> treatment: ntfs_write_iomap_end_resident() marks it dirty regardless of
-> how much was copied.
-> 
-> Deferring the mark to iomap_end would have to carry the inode of the
-> record there: begin releases the search context before returning, and
-> iomap_end only sees the base inode.
-> 
-> Thanks for the review.
+phy_mdm6600_probe() queues bootup_work before it can fail, and the
+status IRQ and runtime resume queue status_work and modem_wake_work.
+If a later step fails, nothing cancels them, and they can run after the
+devres-managed ddata is freed.
 
-What I am concerned about is the writeback of an unchanged extent record
-on the failure path. mark_mft_record_dirty() sets NI_Dirty before any
-data has been copied.
+Use devm_delayed_work_autocancel() for the three works. It is set up
+before the devm IRQs, so devres frees the IRQs first and cancels the
+works after, and the IRQ handlers cannot queue them again.
 
-I also think carrying the extent record inode is not difficult.
-iomap_begin() can store it in iomap->private.
+Fixes: 2ad2af081622 ("phy: mapphone-mdm6600: Improve phy related runtime PM calls")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+Changes in v2:
+- Use devm_delayed_work_autocancel() instead of cancelling by hand in the
+  probe error path. The devm IRQs can still queue status_work after a
+  manual cancel (Sashiko review of v1).
 
-> 
-> --
-> Hongling
-> >>  	a = ctx->attr;
-> >>  	/* The total length of the attribute value. */
-> >>  	attr_len = le32_to_cpu(a->data.resident.value_length);
-> >> -- 
-> >> 2.25.1
-> >> 
-> >
-> >-- 
-> >Thanks,
-> >Hyunchul
+ drivers/phy/motorola/phy-mapphone-mdm6600.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/phy/motorola/phy-mapphone-mdm6600.c b/drivers/phy/motorola/phy-mapphone-mdm6600.c
+index ff364a990187..cbe05f8984e8 100644
+--- a/drivers/phy/motorola/phy-mapphone-mdm6600.c
++++ b/drivers/phy/motorola/phy-mapphone-mdm6600.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/err.h>
+ #include <linux/io.h>
+ #include <linux/interrupt.h>
+@@ -561,10 +562,21 @@ static int phy_mdm6600_probe(struct platform_device *pdev)
+ 	if (!ddata)
+ 		return -ENOMEM;
+ 
+-	INIT_DELAYED_WORK(&ddata->bootup_work,
+-			  phy_mdm6600_deferred_power_on);
+-	INIT_DELAYED_WORK(&ddata->status_work, phy_mdm6600_status);
+-	INIT_DELAYED_WORK(&ddata->modem_wake_work, phy_mdm6600_modem_wake);
++	error = devm_delayed_work_autocancel(&pdev->dev, &ddata->bootup_work,
++					     phy_mdm6600_deferred_power_on);
++	if (error)
++		return error;
++
++	error = devm_delayed_work_autocancel(&pdev->dev, &ddata->status_work,
++					     phy_mdm6600_status);
++	if (error)
++		return error;
++
++	error = devm_delayed_work_autocancel(&pdev->dev, &ddata->modem_wake_work,
++					     phy_mdm6600_modem_wake);
++	if (error)
++		return error;
++
+ 	init_completion(&ddata->ack);
+ 
+ 	ddata->dev = &pdev->dev;
 -- 
-Thanks,
-Hyunchul
+2.25.1
+
