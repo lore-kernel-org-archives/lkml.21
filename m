@@ -1,97 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164044;
-	b=amtWG4ak/y7KTy5bKg5ZhcPrflrPhpz0jzT3gU9+NK8Ru8+LZ9/la1hAbWL/v+5j2mPc
-	 ATbaUhkTczlf/iRBjMqY1OU1IqPMUDwys1usM4xFE50KkTmFNjqq/U4vcskxaOTqH80F5
-	 Oi73gNTrNK3iRQDj8R4MC7bZatVGPX/xXQc3HWWVw07YdKkGP7dfhwqnqqsIGgb6IX/Mh
-	 L5/wTZcYgaZUD1x75vywvhClx0YsgpCwjwSrSRsXQjU92tG2b5nMWFGHWRhsQT080GOP2
-	 cHOTvLyv6ORiJwCWy7vsSEQMFeLKPDOK17KPQCV0MyKBNUxFPqZot7DzncwhIVhpXXA==
+	t=1796164074;
+	b=mEaZvLj/9Ag/W5F3vhtC+OYLcDDaDeoVnGaUDbRHENuOxVdf0aJLnfFcHiCfQfcCSJ0C
+	 MbMFTF3IMJpajuwQbxnQ0FzTT6lGHwpmj2O2vQCF8JtmKrEdFnkZp23zw2HZNfI1Jj3MW
+	 /bcCoeW54kgbNUNnwfqjgNIjA0kn9+RqVXaKsGCwmKfRFT7Qt5AOqEcrhqF/BX7iVJc9H
+	 9lUJOWSSmmTbduwOnMHrKE/qkwORtSqe7fX8UNCRcRN6Q5DFgWNf1loZxySIv2JW5tuJU
+	 TqL+kWZNcq2c6Ow7MYGKe0cki1tMYcQZ++8y1tfmrpKe3Un/g7Ljf8v49XmtIYkBosA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=h+VbPS7ECE2TfI6nd+2wimYhC0LSXQy4auyTFoi2OhI=;
-	b=dPlZqfSreOFFlnCeKQHv/YdS88ao/MkJETefc93561d7QIpk1X4ovC72pjSngJhOpDIt
-	 PjCJEGV/8Qk9E6twzLIIcLTupeelq+G6MrADCwrZd/MXh0q/Hz4lLenZ47mzg525UVYG6
-	 DU3SFbDGQCHpnjq/svpJ4fJY8BXDoSGqG09V842+sWck3QragvsY11L23HaZNS8uA5eHc
-	 HE5C5/nCyK01w523d/KVu5etnhXgygPug9d0zp9oQZCFrlcX3ThJUGS1gXpT0zFDWTkJ0
-	 8YQ2CJ6K+nxtPmE0zVlN04rUNIchCsUeEq1PMyGsuk/f9vmU3o39CCG2Jd9iKADr9tg==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+	b=3HCNI3s1NCVJvh+AjNcJlF3knqMMIkT26MIft8qnrmLrKcagRcU3eCRyrOPdPxqFgNCY
+	 4Av5Lzzr+VRWXP4SNzgMC/AAK4qzlv9AvPnQ9i7PLBLrohFL2EPIZsHCk8gwg4K/cuGbk
+	 Zpm1x8yL5X4RlmdsBHf1S2L4JCThrxA5dd5IOdtc8hXdEFVt2U3bStNkggz8IUEZT8b5X
+	 EjsOGzF7G8eFuuaonm30OV2jieEnLc7wEy6+23sds+0ryO9yuVut7Cd6C831RQeNAsQIR
+	 bKDIMXL726AcP20zLSDW/wdWjk8Pzxrl5mEu4thIJtbx7eGTdSRNyHEmMzKIIvDpkfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=Ziw99j2r;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2CB606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2CB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3FE606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=Ziw99j2r
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso151727755e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:27:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7ateiUw
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so10720933f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:27:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1796164042; x=1796768842; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796164072; x=1796768872; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=h+VbPS7ECE2TfI6nd+2wimYhC0LSXQy4auyTFoi2OhI=;
-        b=Ziw99j2r8M5Amt0Qyoyc/JkRYwc+AXP2F1fcrlTdlLwunnhISubqGKraMIXJcI5Mb0
-         iZzi59rhicQfsYGcgC6rIfk7H0eLVehIWTvtB0PFACTGuj9gKTwt/9485+LT8XBMHgZ0
-         2X9PCDX/afOul0Jw2cD33tgFgy7T+zLH2BouoWeexou4nDDZrNXGROYqdWreTk3w/Fn7
-         GdZdn3hGbUeywFusIQMXvaMMmTfYd1KL4lpvKDeRj5t6/ko126XOS1cHVDcnTpIObP6q
-         eQ0Kj3/nSYaAV1KyUb81MAcQU4o6pBMaFVV8pkRerLeIwWBLfmp5ItMr/Th8s4txm2m+
-         0+fA==
+        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+        b=W7ateiUw/FUsAdT4l8ZZDCo6yXOsUnbWw9sScsflcQXdy1sXI0letnYUT7YeUybec1
+         Qis0kb6FLlE/+GAWEycv0ioDDrXdFY0UpG3LElk6bwC7910ksLvreHaubkJ/4WGte4Td
+         Odj197C/Hpt3p0bbl1hkHwmizw53c9YAhaWlBfexxrbc+mCN0TimiVQC6XYxNW6c3T3m
+         KFpRUSOmZPrGnMDl2hieKFxPRMsYIoDxSB3xRqAF+afmdAoyDx6aw1XYCWsra//o+154
+         Oy0x559mw4xf/2Ywll3B6MnRmdW274rFzZN4jTfEZOiQyQngkcRbTRB3yD7NGRgjcaUq
+         8Wgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164042; x=1796768842;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796164072; x=1796768872;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h+VbPS7ECE2TfI6nd+2wimYhC0LSXQy4auyTFoi2OhI=;
-        b=mBIpJ4hVhpVrMWDMoNTdgkVdggrYQjE3lCnVQnllI1JeyzQ7kTEkttdtuRLYRh6veL
-         QInfdjrfKybc+NEj1UrT7ihPvWVF77AUEeNfDog+zOnMNUNEMttLwLivVGRnW99qGC9O
-         R/On3o9YUG8eNSh+69b2DbTlUlbklCPjaEIkHae1qNM/Ch9nnVXXGIRDKfaUV9DfdoC5
-         0tNdvVDY+FpNRl0DbUGGPIN5CTC+Cq/7W6p0KTcXez3p381PEfHme8+eOeQd72flM+xc
-         Qv4hX2rtopnqt20M/KvisMKeOl1unH3dUpkqZvVtplT6kMFjjtestdhr1UgGlywc5dPZ
-         l2qQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOLxdkzSlQaZ73LJ2bugGPyASfRTv910s7oDjhynYQRUkE21XCTooHm1JVJzfT5f54ofkwoFsrQICm7Hk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+axfjjIWDdjhO15PvpB93bKvwMMJsRYkPPzwmhBZozYJG7FmxT
-	O6v6seQGJqmTIBkKwQc4lOZY+hBN6+RhEu6gpgJKPGqFKnsPY59G/9nJpiCsZ9Zy9AE=
-X-Gm-Gg: AZFdTZdO4R7KSbexaxndnnX+lve34hXwwFlorTVX0MBjcf0IcJPk2TmLN0b/I+NCIdh
-	6NYT71Gpso13b72ui+671oueu5NPPV6DjTUQJM3TXYAJr7I020PkjgzIfsOC5xz/HklXPRb/XA5
-	fzDI7sxMOiZrWX4Vl5S+uiE6UaqfF4hpIh3TMiI/FUQ9ER3pDhS1BoVrVewC8E4usgwPWyLeCB0
-	pV9+JSE3Gea1vo7PbYYeHX4Z4JFVZBsGS+AUPVWsJyutXvjc1Si1og2KP43sNjHSDvd8gLRFCyv
-	mSm9xMm/pHg3y35iSSZPa1/lqtyhyVENItlDqyCWacczFMIDNuDk4LlgJJ19+UYYupPHPw216OD
-	L4JNXGw8jzDTb8vT7UtzJR2yrmjqlaXkIrK4muH05VFa8q/LixWYETC4YmigWjwwm4sYhfFNOQv
-	Nw0CV8IZWTQckwbmFv7EqcMqcDs1ae1gYzVwISJUGt4VzypFBEaPC5ckHmOeWMslIYCp8AHwtuR
-	B+rH6Np5xScCWPVQeS7tGlvGXuxj8eJrduqi6gLbKsdJQVHe7uh8QbriSLvGRAQDhmxi+5ylLX3
-	aYH1ssovNe1+JDVo4oQi7CktLilwDVt7vRhzZPIuPjACY+gau3VxJjY/m4uJ5uxcI4rp6Q==
-X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr754245135e9.3.1796164041395;
-        Tue, 01 Dec 2026 14:27:21 -0800 (PST)
-Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm75913097f8f.11.2026.12.01.14.27.20
+        bh=wbj5JqWWV4jdn+f1XdTY4XISElhgx/9zPO0xmRUXTuw=;
+        b=VXZR/B894IaDPiBfWNYgQpT/cN/ayFhnK6v6GTm05Fp+kt70HnensEuWpUL2WJi4Nf
+         zSux2nwzBCKEhqNNny8Uhnv4mSm36nmY2Hp75uS6C2XNcQHIl8Ithb9hOLoeTER2aR9S
+         TwFwtvZwD8p5dVwR9kGmYNQ6vawvC5K4b+kPJ0ErAPeZi76Zjr34eRTbjJNPyqjMAMKb
+         nP1ccfWsBgfz6JQ3fICVpdlXPC1oZKz+DSDuthnEkRIJKhF4kAvBad8MBSR5wuu57bD5
+         sQZfne2Qup+ducZY07TKlkaYVoeAuzTNxYWFAlgdqnITCORaifD36n/H0SA+zYOSdJ2n
+         xQQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbM+Q+6YvXfcWYxD2ORslVOdzqMVsWpYQEVRpujfbPplFu46PLA18V0K7HzmH7ndAQ4pzPZepooZ6v/cY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b16IzmAlK+aFWoyqjaOCrYqnT2GRJoXgbJrHQoNYdR6OlbVeS
+	kE3ghwIzcri3NPuewl+VzaBEhu5aQQY7hOGdChtIR13an2EkTrUl34+N
+X-Gm-Gg: AZFdTZe4flbakQ7PWbhB2CXZZZiE4dj742xMzdCNUekxTPCYVPc1PUa1NlWnQicTGd5
+	EK4F1H14yllh37ZMhpby14VxPe7RuZf9lokSO/90Yklg8rQiIva6eHOsaJxRPLOGzGwAypFA0SA
+	/+SLIZGDfKnsLWFDxdY9E4pW4STUeCJG7UWyubttA4vFL62bRhVLlpVny/2+fLLwEHv8UuU+Gcl
+	B5taKJ9wSNBuu07S4yM9Pn+V8ii1hc+2rWQ7UtvPzQnhEomSjnoxgbH1mcqDlPgf7vfG45VxIod
+	nlBprhjcSiAvQD/xadLHhg0VuppJ5cytb12qMbIoqqV18u16px26VIWm5UeTNJ+r/9i89duRUUk
+	DFws1NXQhNl0Tl4ZiC5IP3hSLSC5BkCk8cHOvp45iJQlKIubgRLhLIwE8lx33FEC/Ek4VUKhfel
+	mC0zpHk1l7t8SYrsRkGNs5GTS43ZTixpahj6RTlOMFkS4tiBmcs4JTeA3dYydmJHpk9q+kFchil
+	ag5LZXedEOaRzqS6E8MrKOT2CHeK+oJAPKkGVmkHcut/5fymocFLcJhD7JQ8vVHh9sVpBqulaW9
+	koQoWGhM3WigjIdYgYaQ+CH5M7pLHluAfwMuT2Vz3Qmn5NVlfNL9zdrQZ/X0eAUp
+X-Received: by 2002:a5d:5d10:0:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4abaa9769demr80962224f8f.6.1796164072148;
+        Tue, 01 Dec 2026 14:27:52 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61e53asm80687526f8f.59.2026.12.01.14.27.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:27:21 -0800 (PST)
-From: Richard Weinberger <richard@sigma-star.at>
-To: linux-mtd@lists.infradead.org, David Woodhouse <dwmw2@infradead.org>,
- Richard Weinberger <richard@nod.at>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
- Artem Sadovnikov <a.sadovnikov@ispras.ru>, Kees Cook <kees@kernel.org>,
- linux-kernel@vger.kernel.org, Michael Bommarito <michael.bommarito@gmail.com>
-Subject: Re: [PATCH 2/2] jffs2: bound summary entry walks against the payload
-Date: Tue, 01 Dec 2026 23:27:20 +0100
-Message-ID: <mOV3A8U8Q0mjokJUCPhaWA@sigma-star.at>
-In-Reply-To: <20260415124813.246588-3-michael.bommarito@gmail.com>
-References:
- <20260415124813.246588-1-michael.bommarito@gmail.com>
- <20260415124813.246588-3-michael.bommarito@gmail.com>
+        Tue, 01 Dec 2026 14:27:51 -0800 (PST)
+Date: Tue, 1 Dec 2026 22:27:50 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ bpf@vger.kernel.org, rostedt@goodmis.org, mhiramat@kernel.org,
+ mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+ frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+ will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+ npiggin@gmail.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261201222750.5f97992a@pumpkin>
+In-Reply-To: <c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
+	<20261201111333.2bc36726@pumpkin>
+	<c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,51 +109,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-On Mittwoch, 15. April 2026 14:48 Michael Bommarito wrote:
-> jffs2_sum_process_sum_data() iterates summary->sum_num times, reading
-> the next entry's nodetype from the current sp and dispatching into
-> type-specific handlers that advance sp by a fixed or nsize-dependent
-> amount.  There is no upper bound on sum_num from the writer side, and
-> on read the scanner trusts the on-flash value unchecked.
->=20
-> A crafted flash image can therefore set sum_num > (actual entries
-> that fit in the payload).  Once sp runs off the end of the summary
-> buffer the nodetype read at summary.c:407 lands on adjacent slab
-> memory.  If those bytes happen to decode as one of the known types
-> (JFFS2_NODETYPE_INODE / _DIRENT / _XATTR / _XREF) the handler calls
-> sum_link_node_ref() with offset / totlen pulled from whatever slab
-> neighbor is next to the scan buffer.
->=20
-> Reproduced on v7.0-rc7 under UML + CONFIG_KASAN=3Dy with a crafted
-> image carrying one real INODE entry and sum_num=3D2:
->=20
->   BUG: KASAN: slab-out-of-bounds in jffs2_sum_scan_sumnode+0x6bd
->   Read of size 2 at addr 00000000621fb000 by task mount/31
->   Located 0 bytes to the right of allocated 4096-byte region
->=20
-> The matching sum_num=3D1 image (same bytes, honest sum_num) mounts
-> without a KASAN report, so the OOB is sum_num-specific.
->=20
-> Pass sumsize into jffs2_sum_process_sum_data() and bound sp against
-> summary + sumsize - sizeof(struct jffs2_sum_marker) before every
-> nodetype read and before every type-specific field access.  If the
-> advance would leave the payload, warn and fall back to a full scan
-> via -ENOTRECOVERABLE.
+On Tue, 1 Dec 2026 23:03:55 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-I fear this is not correct. If you return -ENOTRECOVERABLE you have
-to undo first everything what the summary code did before.
-See the existing -ENOTRECOVERABLE case, it resets the counters and
-calls jffs2_free_jeb_node_refs().
+> Le 01/12/2026 =C3=A0 12:13, David Laight a =C3=A9crit=C2=A0:
+> > On Mon, 30 Nov 2026 20:21:39 -0800
+> > Song Liu <song@kernel.org> wrote:
+> >  =20
+> >> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+> >> functions"), every function marked inline is also notrace. When the
+> >> compiler does not inline such a function, the out-of-line copy cannot
+> >> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+> >> be livepatched. =20
+> >=20
+> > That seems entirely reasonable to me.
+> > Anything marked inline is really expected to be inlined (even if the
+> > compiler decides otherwise). =20
+>=20
+> Obviously not, see commit 60a3cdd06394 ("x86: add optimized inlining")
 
-Thanks,
-//richard
+That is just because some things are marked inline that really shouldn't be.
+And they are still marked inline, and the code author probably expected them
+to be inlined, that patch just lets the compiler not inline them.
+It has also forced a lot of other code be marked always_inline=20
+I remember the sheer amount of object code that some large (too large)
+nested #defines generated on the SYSV kernel - inlined bloat isn't new.
 
-=2D-=20
-=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
-=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
-ATU 66964118 | FN: 374287y
+David
 
+>=20
+> Christophe
 
