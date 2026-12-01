@@ -1,54 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127316;
-	b=rjl644mOzkyqEcb3Liw34lZICvyingJQnmDGXT541H04r+Z3z9OWfriWxlpSfgLbh0Ke
-	 moQ56tevvxHOr0tjKoDUsBrXRxNEKTj2W+cFTVmBZUQEASRAMGR7vH38AYazbvSEXB9iy
-	 ZxPjE4gm4K3oTgxBZO0s4CzGtgX+jGY5hU598yEYDn7dBX8EzYjI3nhdf2BuUNJnyVIfD
-	 cUdNWKqbRmj0YxPv/JUvw53moSLlvYFn+6YFAfLWuMX9fXlh+DNhWgJAT61yPsNwd408P
-	 wEMfExCRVKO3F2+g9c/ETFj7rOf5L+5pzxOvwbmvH8hooXe1zamK7h+QyzUlDTcblGA==
+	t=1796127327;
+	b=NAzZteeprWFK39tcDn7u2lVVqb4BjrkeIUkX/k1qh9UP9mQ0n3XGlXo6vQ4BF0zrsTX0
+	 XlPgM2AS023nC7NZ9QMLRgQSK1VY/i9A6xbHv+GF+xTdvR59SiY4L5qvycYny7KqJy5yL
+	 b8vzhP9FB/vzokZTiJ+P50dOhAAYR5Xs4qtpuCUhEfGHFtVRM5sDcU9d1BBMZMD0XJGb2
+	 IIY1Y32bLEaJaXpbkuHbIYjhR5F6KE5abDgR9O25yAmCdPTCX4HF0ERc3OL/lULPAcn9V
+	 rMQMXIKE83Jk5rNIB739YIq3yrcemY+mcWGpVhgsQ+mOlFJgWDumB3mxpkT3zAAM21g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127316;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
-	b=Mm2nqSEt68G25q0PgRypoRLzA3l/Ux2pKn6C/o7gN1Y5bRbYsO/muyygW3Bbsk4rXbOV
-	 9ZiUVWAMUBBnPyT+rmlApdtoW/cH0qUhVhIy2Lcs2WN5mb2GUVADC/gRaLJCXLjsiGCkv
-	 1z1qIHbNFhlABEPSdNU6mHLL0RhCaDRRus5ZfJ09oN9UhVOL8ZxSHmJy+NIWVAd8j7j57
-	 B4G3XD251S6CB7/N2TrTLHNOB5G/xhPU2xMpZv11O4KbrdTHL6zR+sYIYniN/7JxGPaKs
-	 6+y1XU1H2cliclT7uMRw73L4y7v7UW0NiemH3d8KD+iRDdEpiKThmWLa8te2TPJsGkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127327;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=xvzaKzQCkFnTpmZXRl4qeE/P2wydk1NlyEcBLXADxUw=;
+	b=BNDcTuvolSIP/vgyUaTyMWQJqMd+Vguw/O9+alS7kWxSukiizGFFkIbqOKlgmcmbzVtz
+	 yGQEZVE7YUk/EPE+Zv0T5lqGXIkdenc11ioOFYTx8pIR/CtPYgvUjLHd2G6uqG67V62on
+	 6clDrij7iyxZRi9WdXU7V5o32yrzEiUKX7OKbbFPqQLLGC+ZbalNGukojZ5AcpLOVlGRp
+	 ilCQrJfJT5kDRcbV/qR/yzLstUpxhO1exx9zOW8V9By13pNs1d7c+4IpoEkM0gKLK+C5y
+	 3+JD1k73nsZftFj2bqoJwVT0zOJkv5nROF557eMs3PtoP5vpx+TeR+VKUayvM2D5jcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zW7SNtS9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iTTU48yn;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zW7SNtS9;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iTTU48yn;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5F5606A329;
-	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9346606A325;
+	Tue,  1 Dec 2026 12:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9346606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBlWXVEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3016E1F000C1;
-	Tue,  1 Dec 2026 12:15:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127315;
-	bh=uQvgZkBJRSEBaA6VYgAr3q85yjQPL2qSPCFHwt1/Ksk=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=nBlWXVEqxDcO3RcSxBBJO6pT/gTeKAJeDoyW8EPJGsrV7sxv5QezNCZLfOoijKj/p
-	 4+qrDhf6ev7k51Bw5FQTs8fzD964yHpQzltMhtB225kJ6zi+oeCCxaag8/9HKkFRCQ
-	 Kl7PKTp8HnPstF44Zng8XlCwI0r2+O5bSl/4kftyBjgkXxrck3eF0Dg/E/vjciTa2a
-	 d9L9AF0glBtQrdVHnlYEstal+Ak4jsyKWffJqsWzIuvQZTwFTUGieCEU6oRnmIyNsF
-	 6csJRM5qKXWLts9vx5qYOHLL5YirimoECLtIo6+aGeV3A+J02iZKZ3Iih74NEi3pMa
-	 gpe2xx3vSvzXg==
-Date: Tue, 1 Dec 2026 13:15:13 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Liang Haowen <nbg2974@gmail.com>
-cc: linux-input@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: add ALWAYS_POLL quirk for YJX-CHIP EWEADN a8a4
- units
-In-Reply-To: <6ae75618.320b261f.106342.b1ef@mx.google.com>
-Message-ID: <0523q024-13r4-696o-165p-o4q027rr2o58@xreary.bet>
-References: <6ae75618.320b261f.106342.b1ef@mx.google.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zW7SNtS9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iTTU48yn;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=zW7SNtS9;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iTTU48yn
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 77F7A222A3;
+	Tue,  1 Dec 2026 12:15:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796127324; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xvzaKzQCkFnTpmZXRl4qeE/P2wydk1NlyEcBLXADxUw=;
+	b=zW7SNtS9WynbKMa7IzKRhDLnoC1AszAEWKqbn876+1G0fplVLp8JWxwpLMgMulEuY1sBJd
+	lNwyk0yoN8GCffCxPAx3agCrfgt047IxxCzn7gkXbYbeDZWGsxURw9z3ce7Jw6bblJ+Yl+
+	2rjjp+07KHheDxHcQIOLqQYZDFpG6pk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796127324;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xvzaKzQCkFnTpmZXRl4qeE/P2wydk1NlyEcBLXADxUw=;
+	b=iTTU48ynu4Cv14zeKe2PCOWs0deSweLorLFgk7hB6VizblN60seFE50szmQm2EUPfEhfDX
+	LdMowTq3Gfh2cvAQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=zW7SNtS9;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=iTTU48yn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796127324; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xvzaKzQCkFnTpmZXRl4qeE/P2wydk1NlyEcBLXADxUw=;
+	b=zW7SNtS9WynbKMa7IzKRhDLnoC1AszAEWKqbn876+1G0fplVLp8JWxwpLMgMulEuY1sBJd
+	lNwyk0yoN8GCffCxPAx3agCrfgt047IxxCzn7gkXbYbeDZWGsxURw9z3ce7Jw6bblJ+Yl+
+	2rjjp+07KHheDxHcQIOLqQYZDFpG6pk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796127324;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xvzaKzQCkFnTpmZXRl4qeE/P2wydk1NlyEcBLXADxUw=;
+	b=iTTU48ynu4Cv14zeKe2PCOWs0deSweLorLFgk7hB6VizblN60seFE50szmQm2EUPfEhfDX
+	LdMowTq3Gfh2cvAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4196C134E9;
+	Tue,  1 Dec 2026 12:15:24 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id o+3ZBly6Dmv1PwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 12:15:24 +0000
+Date: Tue, 01 Dec 2026 13:15:19 +0100
+Message-ID: <87ik1dyz6w.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: =?GB2312?B?0Ozqz8/o?= <xuhx@hust.edu.cn>
+Cc: perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] ALSA: emux: fix use-after-free of soundfont
+ zones/samples  between snd_emux_note_on() and soundfont removal paths
+ =?ISO-2022-JP?B?GyRCIUobKEJVQUYbJEIhSxsoQg==?=
+In-Reply-To: <6c60fc92.4b13.1a231764560.Coremail.xuhx@hust.edu.cn>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+	<2026102727-data-sequel-ce41@gregkh>
+	<bb6a84c.4393.1a22f9ff9a2.Coremail.xuhx@hust.edu.cn>
+	<6c60fc92.4b13.1a231764560.Coremail.xuhx@hust.edu.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,28 +122,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=GB2312
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 77F7A222A3
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.51
 
-On Sun, 1 Nov 2026, Liang Haowen wrote:
-
-> Replacement receivers with VID 0xa8a4 first appeared here in
-> October 2026, and the mice themselves use the same VID when
-> connected by USB cable. The interface layout and endpoint match
-> the original 0xa8a5 units, and the endpoint carries the same
-> 9-byte report 0x02 payload, so extend the quirk to keep those
-> pointers alive on boot and replug too.
+On Tue, 01 Dec 2026 12:56:04 +0100,
+ÐìêÏÏè wrote:
 > 
-> Link: https://lore.kernel.org/r/20261012154240.33221-1-nbg2974@gmail.com
-> Cc: Jiri Kosina <jikos@kernel.org>
-> Cc: Benjamin Tissoires <bentiss@kernel.org>
-> Cc: linux-input@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Signed-off-by: Liang Haowen <nbg2974@gmail.com>
+> Update: this use-after-free no longer reproduces on v7.4-rc5 -- snd_emux_note_on() now holds sflist->lock across the whole zone-consumption window, and the same harness that produced 133 slab-use-after-free reports on 7.3 ran 33k+ soundfont removals against the note_on hammer with zero hits, so I consider this fixed in 7.4-rc5 and drop patch 2/2 (patch 1/2, the emu10k1 .sample_reset for the dangling-voice variant, is kept as a separate hardening suggestion). 
 
-Applied, thanks.
+OK, then could you submit the first patch in a proper format for
+upstreaming?
 
--- 
-Jiri Kosina
-SUSE Labs
 
+thanks,
+
+Takashi
