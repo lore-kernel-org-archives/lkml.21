@@ -1,75 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160656;
-	b=yB15ptkLiQSoqsPYNB+nk/qxRJh7MALeQx/WV5El//v2cGl5Dh8pWKsVf6BgNhmeU+Um
-	 puWytMpbq+zIUuYmw9OIlHSX9TGTJvdTJtt2mVNB7ABVCUpR1DYMHo5kfauM8kM7jOkTd
-	 FAsK7EdNdfv67xqfbwH2w49RJVp0BUaHImjmUvHchNtazA1pIulYV7wdPPB8/r8p9g72E
-	 de0yPLVgIdEGR7vuqDgJDHKVoKW8GolcQKg0e2f/FYEOXVoXDsMlXLISImQPjHW0i4paH
-	 lo72hpyUEw21zdT5rJE8R+5AdtT+kKG4w/f6rT26pv7mitwQxTsM8xSZMuDCGUduiRg==
+	t=1796160711;
+	b=giRIua9q3CKJSMl/VAHQOf9/YnpzfteauaMyr2SxujMCJ5RQRKPyZHFkWLw74fUA1EU0
+	 3kHCGD1+ffYt3j6pcq9WP7zcPmcSQpUOMFYkKEuzG41F3IsFm+BCUo/iUpkzXsylgtso0
+	 DDwp7xD7bN4ihsXw/MZQTAGdJ/W3MXv4uC9wuMRYu5C9Q6Yi9TFvdoOdFeBQ8zs+nXmie
+	 r5VY7wsv9MtmkgLhftlYZh7IXCvleXRi/iz+5ob+s3BBaj9EKYmc8taQKULienR6xn0tM
+	 0zJKM7fDvGAchuKHeJLRWzDV2L0qVFQLUYuPJB7wn4Ae9V4YTJMPRbQYVdY+PqStrNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160656;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=fDZNe1Rm22jdfgIdl5ZRPN0yzpsCmNx2dxhoi2mKCK8=;
-	b=X+5QkpZbhJl/nIegefGf+b1J+xQSTiMDtVoSc6MRQBVo+KT1pMxjd0ozlmAoBfmEG7f3
-	 4gJ/VHv7pdwrRCPgEe/URKO558hPg8z3qG8gVjWCjDTQpg4ycnlG299BT7MYvuZyK0J1Z
-	 1w+woPQhp2mH7ZQ06fUqmsJQtbjNfYM40pNfWJ7vLT2rtA20dZR62BiGsIriI+eKJWr5l
-	 Ag7t1F5IPY5p51EH+EoXELKweHLH21TgDQJ4f8lSlHwxBb1kehp/0IMaSqGuS7XmmDb01
-	 /pZviAXKPuwaROjM0hvvq464WIGVGfYgWOiqZw9l8fKRWJcXC8LoFyToU4jWjQABsLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0kFOBN3KRAwjCugB2fYQLp3cmFV0PUfLQg6pTqABUDM=;
+	b=dlUrlEfcnNi69rOmjxbd+lreb9DQYWfXeVA+pCMRhtn+iToP7CbeVsupDBHG5CQQYy/u
+	 +AyynRxBVTz7Dm7GEUQh1dQWw+C+GOVRaLyf/AyzYpjoMgYEFhm4E8fo1QmpQ1I6P79St
+	 qX9vSmWq/G50wcLCXCAicVtEzMijfJqvaTme8r3CEneF0PLyGxEi2v/Jx/UfYlbhERczw
+	 dhTG4owPkVQKxWnJy3yIW69n/Dq30cJfVhjd5u3n8tb5EsYsrfKwkmR6xKuwQoAeP+9mO
+	 s4V8lj2VZ2YFdbYzriuektxZCrA8mUFdG+DrL/21SQSkQSoYNLxUOsrqA94WlBAClfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e957iG0Y;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IL5tKCGK;
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D27606A31A;
-	Tue,  1 Dec 2026 21:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A548606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:31:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A548606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e957iG0Y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IL5tKCGK
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3afa1c39cbdso67721391fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:31:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796160656; x=1827696656;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=fDZNe1Rm22jdfgIdl5ZRPN0yzpsCmNx2dxhoi2mKCK8=;
-  b=e957iG0YK/dLn2r6zdibHZrFbd1yVPfgR2llfd9PCMUxtTgC80DkrDYs
-   dR0GQHnoYU0SPoRi66zHLNw3Iso0kGpQLhyAJtTw8XN6MNtYG+iyXxTIf
-   ToGoFmh2FWG8vNryZsMxm7cNWfq6A2trW9NZBouyhGXplfM3Kg7VRAvYM
-   ENTsdTmmSNPXvRslpGMRT9QhllRf6wCC29Wb5zhYkkdSR61CluQ/Ekd2o
-   LnB3ynKQC4wkVGeKOXxB6CZpt7kjhHz2FZepueglCYkIYJbcRODR9YkCR
-   20alGHsVqURBXuGs/eGkzpBAUDa0O1LXYHyOVRPtbXa0xcAwgBSEM4fHY
-   Q==;
-X-CSE-ConnectionGUID: DjlHHD+tQcqjzPmxiZiofw==
-X-CSE-MsgGUID: fBHOlEBhQd6MtkhbWxRy+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5061223"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5061223"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:30:55 -0800
-X-CSE-ConnectionGUID: xvdVcNJiQXmR1IW5Gti3xg==
-X-CSE-MsgGUID: qrT8lzC6Tsqv8zEKeEnUIw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13212912"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 13:30:51 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 23:30:48 +0200 (EET)
-To: Armin Wolf <W_Armin@gmx.de>
-cc: matan@svgalib.org, Hans de Goede <hansg@kernel.org>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    helian.caumeil@clever.cloud
-Subject: Re: [PATCH] platform/x86: lg-laptop: Fix input of super key
-In-Reply-To: <9cd03c55-16f5-4b95-b95f-0d6a5690d302@gmx.de>
-Message-ID: <c0bdcaae-e369-3595-ca91-33219c17bd8f@linux.intel.com>
-References: <20261103180750.228116-1-W_Armin@gmx.de> <179613662297.15932.14333263867872409175.b4-ty@b4> <9cd03c55-16f5-4b95-b95f-0d6a5690d302@gmx.de>
+        d=gmail.com; s=20260707; t=1796160709; x=1796765509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0kFOBN3KRAwjCugB2fYQLp3cmFV0PUfLQg6pTqABUDM=;
+        b=IL5tKCGKIU5EX26ZnV4Cnk/vCToY5jpgN0MdcBjkPhF/aFb26ffWiiwlHBUR8AqyHP
+         ZQZVYlf5SKQKKmvp69jlJ5eMbFPUCMC7cZZIT3M6jSGO7NZd3R4Bd9M2jBkx1eDL0FBm
+         vysRAOsLVbAW3NJxRFBA5xPKy6yr5anYS442Crn8JihK/X71mFvbRgPKgGQWy4zoRXfk
+         JZ2Jl+aTWSnB+i2tKHEaLdIaCx0RPZJqVtgxelZV64WuMKEOnL1sKeKe6vztGhKJM9Y+
+         NePvum9ZeK5MHfbMqR7t30As2IzLGtkLxmaWiBXh0PJx59gW53ke12X8nlkT7fHzcs1w
+         P4nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160709; x=1796765509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0kFOBN3KRAwjCugB2fYQLp3cmFV0PUfLQg6pTqABUDM=;
+        b=dcUdru8Lb1IAz+rDyWmv0icPLhDjeeFbbPydbVDiiNaRBpeIOX7skr+0csr8opr2OZ
+         duw8T0Ixgc2Z9H0lleW34NyeZWJ5EyXty07+8Ib+6JVVZdMAeYY/MxwNulTNMjatLaWE
+         yP089EK/ZOuu/Gkz24siR+l5alfyFWUnLbC2ivqByHkNfbkVcX9BphC9/XcxLM1d3vAC
+         H4y+EhlJGSnl6HxPoyzLI9tfLLDSneJ4b2LjE02zHRcrvhWGhbdbD/4FjsTnDYbLVXtY
+         Vj5qhj+HTnvY94NOlfj5xjKKHZLsSh6mWe5q3iTSfLCxgDtxx6TRrpRrleciTTh8/EP3
+         A85A==
+X-Gm-Message-State: APuU4Z8S9fDsGtzvzXPvkMJPReUddMXe09VZbE2VYVYkMkUex2XcDiXK
+	fqq+GxFy9vHBnOFcZ7KrAq+muPYmpOsWbCWTPJYrgM2/4Eb38RzX4k31QHZ5JmUELdA=
+X-Gm-Gg: AZFdTZcBlKdxMS8CRsqlGRfyJcIJRmPxdPPbxHBLzPz6lhpo74j4dma6I6V9XD72QNA
+	HEeFLtXaMOfmndFMFc10Wm87A3Mq+tgv564OLTlYnID+NU/NrpTpMKMVI3adx9uA4gY/2TmoZKv
+	v/BGEasvIKNStuTWjXMNaNoVvvO+sY+2gD308hemy4yMDPlYRr0X0bKD7wfqOF791q695gpgpPx
+	8mZC3Vk5s5Y3FYMifwSBPPToe7p18qSLjg/2FzfuGpZtsQh4Q5+V4g4GQemPfvkwr5ozvruLFfF
+	NDGLLmFHQAcTb/b9L+spcjPnGmx56u7HXPuS09ZwpiFV6sdWn6WRZlXUMModNHiIuPO7n+jxB9f
+	UaM5Lm7EprcIffL0yB1mcjL8BaJtvmE9x3wbRkOWnsZXanxZrMLsTrKMLFfCduCFYnTfmavLQEA
+	d8xN+Io+N2qrWI5alJ+c6Ar6vSeJ1pFvy744yXbGrfROb2V4RIYFr0xg9XXCD1tWASTwQfRrOwv
+	sr5q6Fnj/7HVLqB709OZ1958bv3XnBKXRpk7Vj1+gEEc9T1+pHjqBZt5Ekk4mf+sE3qKvEYytAO
+	ShZimaEHKGMb2aYXcZtM8vvs+lOGaoTA8QhGkTkc+2KNhqdIRQs8UNiGuAwXXBjjPts1a16XdNy
+	YqQ==
+X-Received: by 2002:a05:6512:2354:b0:5c3:480c:9908 with SMTP id 2adb3069b0e04-5c3480c9c59mr4256059e87.4.1796160708441;
+        Tue, 01 Dec 2026 13:31:48 -0800 (PST)
+Received: from fargo (0x573d5d96.static.cust.fastspeed.dk. [87.61.93.150])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8044e3c4sm93708171fa.4.2026.12.01.13.31.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 13:31:47 -0800 (PST)
+From: "Jesper B. Christensen" <jaytersen@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: linux-input@vger.kernel.org,
+	jikos@kernel.org,
+	bentiss@kernel.org,
+	"Jesper B. Christensen" <jaytersen@gmail.com>
+Subject: [PATCH v3] HID: asus: support the Zenbook A14 (UX3407RA) keyboard backlight
+Date: Tue,  1 Dec 2026 22:31:12 +0100
+Message-ID: <20261201213143.5377-1-jaytersen@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,53 +95,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1249285780-1796160648=:1168"
+Content-Transfer-Encoding: 8bit
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+The ASUS Zenbook A14 (UX3407RA), a Qualcomm Snapdragon X2 Elite
+(Hamoa)-based laptop, carries its main keyboard on an I2C-HID device
+with the ID 0B05:0220. Its Fn/media hotkeys are emitted as vendor-page
+(HID_UP_ASUSVENDOR) usages on report 0x5A.
 
---8323328-1249285780-1796160648=:1168
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+In addition to the the standard I2C keyboard quirks and the keyboard
+backlight quirk, a few new have been added:
 
-On Tue, 1 Dec 2026, Armin Wolf wrote:
+  QUIRK_KBD_REPORT_SIZE: The UX3407RA seems to only accept 64 byte
+   reports
+  QUIRK_KBD_OOBE: Refactor existing Out-Of-Box mitigation into a
+   quirk.
 
-> Am 01.12.26 um 15:50 schrieb Ilpo J=C3=A4rvinen:
-> > On Tue, 03 Nov 2026 19:07:14 +0100, Armin Wolf wrote:
-> >=20
-> > > Some devices emit special event codes when the super key is pressed.
-> > > Mapping those events onto KEY_UNKNOWN by the sparse keymap seems to
-> > > confuse userspace, causing duplicated super key input events.
-> > >=20
-> > > Prevent this by ignoring those event codes.
-> > >=20
-> > >=20
-> > > [...]
-> >=20
-> > Thank you for your contribution, it has been applied to my local
-> > review-ilpo-next branch. Note it will show up in the public
-> > platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-> > local branch there, which might take a while.
-> >=20
-> > FYI [if applicable to your patch], as per Linus' policy change, also
-> > fixes are mostly routed through for-next unless the fix is for a
-> > commit introduced in the most recent cycle or is clearly a regression
-> > fix.
->=20
-> Thank you :)
->=20
-> Could you please route this commit thru the fixes branch? I think this wo=
-uld
-> be justified in this case because the underlying error causes a
-> regression in functionality (super key issues) on existing devices.
+The keyboard backlight is software controlled. Since WMI is not
+available on Snapdragon based platforms this change registers a
+separate led device that sends hid reports to the Embedded Controller
+(EC).
 
-Hi,
+Signed-off-by: Jesper B. Christensen <jaytersen@gmail.com>
+---
+ drivers/hid/hid-asus.c | 74 ++++++++++++++++++++++++++++++++++++++----
+ drivers/hid/hid-ids.h  |  1 +
+ 2 files changed, 69 insertions(+), 6 deletions(-)
 
-We're now at -rc5, so that would win approx 2 weeks depending on how slow=
-=20
-LKP is, doesn't seem a big difference.
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index f8339740b9ba..93d90ac5655e 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -68,6 +68,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define ASUS_FAN_CTRL_KEY_CODE 0xae
+ 
+ #define SUPPORT_KBD_BACKLIGHT BIT(0)
++#define EC_KBD_MAX_BACKLIGHT 3
+ 
+ #define MAX_TOUCH_MAJOR 8
+ #define MAX_PRESSURE 128
+@@ -102,6 +103,8 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define QUIRK_ROG_ALLY_XPAD		BIT(13)
+ #define QUIRK_HID_FN_LOCK		BIT(14)
+ #define QUIRK_FILTER_CAMERA_COMPANION	BIT(15)
++#define QUIRK_KBD_REPORT_SIZE		BIT(16)
++#define QUIRK_KBD_OOBE			BIT(17)
+ 
+ #define I2C_KEYBOARD_QUIRKS			(QUIRK_FIX_NOTEBOOK_REPORT | \
+ 						 QUIRK_NO_INIT_REPORTS | \
+@@ -176,6 +179,7 @@ struct asus_drvdata {
+ 	bool battery_in_query;
+ 	unsigned long battery_next_query;
+ 	struct asus_hid_listener listener;
++	struct led_classdev kbd_led_cdev;
+ 	bool fn_lock;
+ 	struct asus_xgm_led *xgm_led;
+ };
+@@ -585,10 +589,19 @@ static int asus_raw_event(struct hid_device *hdev,
+ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
+ {
+ 	int ret;
+-	u8 *dmabuf __free(kfree) = kmemdup(buf, buf_size, GFP_KERNEL);
++	size_t alloc_size = buf_size;
++	struct asus_drvdata *drvdata = hid_get_drvdata(hdev);
++
++	if (drvdata->quirks & QUIRK_KBD_REPORT_SIZE)
++		alloc_size = (buf_size > FEATURE_KBD_REPORT_SIZE) ?
++			buf_size : FEATURE_KBD_REPORT_SIZE;
++
++	u8 *dmabuf __free(kfree) = kzalloc(alloc_size, GFP_KERNEL);
+ 	if (!dmabuf)
+ 		return -ENOMEM;
+ 
++	memcpy(dmabuf, buf, buf_size);
++
+ 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
+ 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 	if (ret < 0)
+@@ -598,8 +611,8 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
+ 	 * The report ID should be set from the incoming buffer due to LED and key
+ 	 * interfaces having different pages
+ 	 */
+-	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
+-				 HID_REQ_SET_REPORT);
++	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, alloc_size, HID_FEATURE_REPORT,
++				  HID_REQ_SET_REPORT);
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 	return ret;
+ }
+@@ -706,7 +719,7 @@ static void asus_kbd_set_fn_lock(struct hid_device *hdev, bool enabled)
+ 		hid_err(hdev, "Asus failed to set fn lock: %d\n", ret);
+ }
+ 
+-static void asus_kbd_set_brightness(struct hid_device *hdev, u8 brightness)
++static int asus_kbd_set_brightness(struct hid_device *hdev, u8 brightness)
+ {
+ 	const u8 buf[FEATURE_KBD_REPORT_SIZE] = {
+ 		FEATURE_KBD_REPORT_ID, 0xba, 0xc5, 0xc4, brightness
+@@ -716,6 +729,20 @@ static void asus_kbd_set_brightness(struct hid_device *hdev, u8 brightness)
+ 	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
+ 	if (ret < 0)
+ 		hid_err(hdev, "Asus failed to set keyboard backlight: %d\n", ret);
++
++	return ret;
++}
++
++static int asus_kbd_set_brightness_cdev(struct led_classdev *led_cdev,
++				    enum led_brightness brightness)
++{
++	struct asus_drvdata *drvdata = container_of(led_cdev, struct asus_drvdata, kbd_led_cdev);
++	u8 level = (u8)brightness;
++
++	if (level > EC_KBD_MAX_BACKLIGHT)
++		level = EC_KBD_MAX_BACKLIGHT;
++
++	return asus_kbd_set_brightness(drvdata->hdev, level);
+ }
+ 
+ static void asus_kbd_wmi_fan(struct hid_device *hdev, struct hid_raw_event_data *data)
+@@ -996,7 +1023,7 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
+ 	if (!(kbd_func & SUPPORT_KBD_BACKLIGHT))
+ 		return -ENODEV;
+ 
+-	if (dmi_match(DMI_PRODUCT_FAMILY, "ProArt P16")) {
++	if (drvdata->quirks & QUIRK_KBD_OOBE) {
+ 		ret = asus_kbd_disable_oobe(hdev);
+ 		if (ret < 0)
+ 			return ret;
+@@ -1012,10 +1039,29 @@ static int asus_kbd_register_leds(struct hid_device *hdev)
+ 	drvdata->listener.brightness_set = asus_kbd_backlight_set;
+ 	ret = asus_hid_register_listener(&drvdata->listener);
+ 	if (ret < 0) {
+-		hid_err(hdev, "Unable to register kbd brightness listener: %d\n", ret);
++		if (ret != -ENODEV) {
++			hid_err(hdev, "Unable to register kbd brightness listener: %d\n", ret);
++		}
+ 		drvdata->listener.brightness_set = NULL;
+ 	}
+ 
++	// Non-x86 architectures do not have WMI, just register a led
++	// device directly
++	if (ret == -ENODEV) {
++		drvdata->kbd_led_cdev.name = "asus::kbd_backlight";
++		drvdata->kbd_led_cdev.brightness = 1;
++		drvdata->kbd_led_cdev.brightness_set_blocking = asus_kbd_set_brightness_cdev;
++		drvdata->kbd_led_cdev.max_brightness = EC_KBD_MAX_BACKLIGHT;
++		ret = led_classdev_register(&hdev->dev, &drvdata->kbd_led_cdev);
++		if (ret < 0) {
++			hid_err(hdev, "Unable to register kbd brightness led: %d\n", ret);
++			drvdata->kbd_led_cdev.brightness_set_blocking = NULL;
++		} else {
++			asus_kbd_set_brightness_cdev(&drvdata->kbd_led_cdev,
++				drvdata->kbd_led_cdev.brightness);
++		}
++	}
++
+ 	return ret;
+ }
+ 
+@@ -1499,6 +1545,9 @@ static int __maybe_unused asus_resume(struct hid_device *hdev)
+ 	if (drvdata->listener.brightness_set)
+ 		asus_kbd_backlight_set(&drvdata->listener, drvdata->kbd_backlight_brightness);
+ 
++	if (drvdata->kbd_led_cdev.brightness_set_blocking)
++		asus_kbd_set_brightness_cdev(&drvdata->kbd_led_cdev, drvdata->kbd_led_cdev.brightness);
++
+ 	return 0;
+ }
+ 
+@@ -1636,6 +1685,9 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		}
+ 	}
+ 
++	if (dmi_match(DMI_PRODUCT_FAMILY, "ProArt P16"))
++		drvdata->quirks |= QUIRK_KBD_OOBE;
++
+ 	/* Laptops keyboard backlight is always at 0x5a */
+ 	if (is_vendor && (drvdata->quirks & QUIRK_USE_KBD_BACKLIGHT) &&
+ 	    (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID)) &&
+@@ -1676,6 +1728,9 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+ 
++	if (drvdata->kbd_led_cdev.brightness_set_blocking)
++		led_classdev_unregister(&drvdata->kbd_led_cdev);
++
+ 	asus_worker_stop(drvdata->worker);
+ 	hid_hw_stop(hdev);
+ 	return ret;
+@@ -1691,6 +1746,9 @@ static void asus_remove(struct hid_device *hdev)
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+ 
++	if (drvdata->kbd_led_cdev.brightness_set_blocking)
++		led_classdev_unregister(&drvdata->kbd_led_cdev);
++
+ 	asus_worker_stop(drvdata->worker);
+ 	hid_hw_stop(hdev);
+ }
+@@ -1813,6 +1871,10 @@ static const struct hid_device_id asus_devices[] = {
+ 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
+ 		USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD),
+ 	  I2C_KEYBOARD_QUIRKS | QUIRK_FILTER_CAMERA_COMPANION },
++	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
++		USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_A14_KEYBOARD),
++	  I2C_KEYBOARD_QUIRKS | QUIRK_USE_KBD_BACKLIGHT | QUIRK_KBD_REPORT_SIZE |
++	  QUIRK_KBD_OOBE},
+ 	{ HID_I2C_DEVICE(USB_VENDOR_ID_ASUSTEK,
+ 		USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD), I2C_TOUCHPAD_QUIRKS },
+ 	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK,
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 61c1c6673de1..fc6d93338fec 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -222,6 +222,7 @@
+ #define USB_DEVICE_ID_ASUSTEK_T304_KEYBOARD	0x184a
+ #define USB_DEVICE_ID_ASUSTEK_I2C_KEYBOARD	0x8585
+ #define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_KEYBOARD	0x4b42
++#define USB_DEVICE_ID_ASUSTEK_I2C_ZENBOOK_A14_KEYBOARD	0x0220
+ #define USB_DEVICE_ID_ASUSTEK_I2C_TOUCHPAD	0x0101
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD1 0x1854
+ #define USB_DEVICE_ID_ASUSTEK_ROG_KEYBOARD2 0x1837
+-- 
+2.53.0
 
---=20
- i.
-
---8323328-1249285780-1796160648=:1168--
