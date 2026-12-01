@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119064;
-	b=AXaesz1mfvXMbfFuVjTzqbCczJ88u2peij6PADrj6w/uN9QUECHPZ9ME4zV/Vaww9xdK
-	 nCKnZoBXBowzZreBam3oj1vaApx3gjI0ByNeuuOn0gwh3t7/Fq4DfFD/okr0QY9T80lUQ
-	 b+rmEiADUTPNUHu+Ax3m9xvqea1RD+1pMnem3vMQxMk6p2yQuGv4YrNETHjs4pweeUcUi
-	 FqNhV+21EYnms/X04EN51bWeL+xbuEKMGRqOSOykhEuyrGXn1OCqrL1qCLtqdleOUwiSH
-	 0yQO2yORb0do+fwVigE616fwquiplO+nXhBfwSAmwXSvEWPVoYE+bF3EFfRwqLJbuEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119064;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=DZ/aEZFRjQJA9Wm1UHOgHGa52smYUz1Lj4Y5BTkPIN1PKFTEzD/7l9S3Bv/Tpoc3t/BS
-	 +0NDUS0LLNrdnXdNfqB3Or357OHPSD3YxIgX6V1J5UcE4TZ6yi5rowBsfC9xKoXz5AV7S
-	 VT0kiI0aUKKjsj9W0RgmLYQQOivaUOcZKcyfMJ7dnkVNa+qScaZMndgTE3wKCouzJPuna
-	 GpfpCk6XwAtKDLStvcM6HWerWuTwqqUb/pcKdHzN9qzuXQw2rtTowMLP2AJbTTJA1K3ZB
-	 wK255D8DcIznsusfTUv/4XHVA3aU7Rveb01fx3FIItcmba92lfyk2bMVc/ut4PlAInw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LIk2kO1K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119072;
+	b=vsQANxcisya8EGJNxNB/vtMOGIc+l6G0ODrIpZhzB2evfZi1RSXaN+GmQUeSx3XB+rrs
+	 YH9CH7E478bmtwl0UJP5kQ2DZ3x0XJhSqf5OXjE/y+/aaa8QK1pmGN33whFh6mbZYeYJa
+	 /aedTpsdIrWP3iLJmwImZJxrURtchLsemyUlf4Tx5C6jJ9gzRaAwpD+5NdQYjb7eET8qo
+	 se61NEQcVfxnz7r+4nmhQVmyvdjVEZiJwTqIkGOuqG4YwWPrcNJy/ftOrfFcukgqobxG/
+	 NQ4aIgr8KJZUv+4airOk57RLohY1pqurr61Z/ap27Kcf7YMxNeYxdtPEdekK1eiJprw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119072;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
+	b=0UIqwjUJeJKvFXmmMYqrkoG6KH+v6Oe/+LXsCg0QC5jmcMUvuKs+FjZA6IxTYWp/FgaE
+	 F2khKj5fm8HZUs4G0IjR5l2YIjvsWALFe+QzUx2LClMuZHwYuUwY9vQ5lvDz4vesVezFs
+	 iKeMt20xOrlTHsCJ0qq2OtsblZnJwFVylCO7qydZox2VWCR8rvH+FG5I0sXD0BogwhCfA
+	 NdV3MwIBn7Dk4fHsfn6AzlxCYr9IJ81LaCgG5bS9OcXkFO+4n4WExbVWVS3eHehbaOJW6
+	 4Sgo/Td3PoEO2BM7EbBM9lFRGIaM/ALz4uODgxx57Sc9n4dLYt79WDzcJgvAnFKAj4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCAF606A31A;
-	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCAF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD84606A31A;
+	Tue,  1 Dec 2026 09:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LIk2kO1K
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DE7F4201010;
-	Tue, 01 Dec 2026 10:57:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119060;
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=aJE9bvK8
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9B01553403FE;
+	Tue, 01 Dec 2026 10:57:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796119067;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=LIk2kO1KN6nWioeT39PH8kwU6+WGIw0717kCPWkPIvvDQMIAIjT8uOldaxVHF3TLblglFx
-	/diS8sEKQmXW6GSY5SYgCvwI4F/Pnpsl//VFuijpxdeYXesrSIb7c3CR9NiOhmn4S/hyf+
-	Q3ByuZ3HUDLOBy7uqrea1YjlvdrfWz0MG0SE1mg1WRq9g+J5CIIljVthCEF0opAZXDzf4h
-	Dsrz5urKB2pYEwGrm5C3J200nBlH/aeznYmYBA4dstw83d85fT22cPDdufdwnoASeFHSbJ
-	HQr3ehFpoms9c6qlWwQzW6hclaMJ44vgmsW4zkIb5EKh0XqAFt9isA5UitBWnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119060;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=gCfS9BEcxwWT6H6nicpJ35EV7310jwV+BmwgQdu3qgQDGwcWFylkPVVM5ASnWvzp/KDkCg
-	hColI42hzwmLlKhvr1UHhXGFKWkCPnEgnh/rJgz66fMerXPoV+jmym3PlM2Tpi+92NwZ8G
-	g9NWeyLImv69ZTO87NeFU9A+cKaU3ZhMZnB8lzm1yIY3ZupHFCZZum0KiLZGkA4X1zDQPo
-	K+lYsLsTyERlFKPlbKAzSdxq9V3TGCZOuEW9jEaBMqSKqndTFbLEyqtcmOvPMAVGq3EgxV
-	jy6scW+czUUTsLisqBdj0eyPZh/fDfDB1i484qqhNPRXUTSJI0Dl2a0F7zbhkQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119060; a=rsa-sha256;
-	cv=none;
-	b=FJlykpFGMY64VGIAGACodLiofKIwnbL6q5DO5bYkTpWJNyh5COWMxF5th9Yc6PptPqC1cR
-	mJzG/O/Xjq042zM/rIcxp3qAEAayIFpzIPcCla9fjyhJCGBLF6wvRQxnFD/yge1NJnJUJK
-	dG2/xQYqMY4exLYzD3AlltMiNkija+O/XJfdnOusCAjIHqM5OeFDepNXq81Qh0R6l2di5M
-	Z0Ua4a+MZH3z/czIpK3LNG4UOsJNCK2XEmrzkOQqxqm7hxifnCPv/ajI+0ZqFcJx29nXqB
-	Xhhq2ykZpg6SQkMGzaySvB8St7976APQhghadXAohy+0KIynRpsKUMQWQtDkAg==
-Message-ID: <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, Linus Walleij
-	 <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
-Date: Tue, 01 Dec 2026 10:57:40 +0100
-In-Reply-To: <20261128165814.740455-1-cyan2254650260@gmail.com>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=iH5oAxT21MSj8si1DOEpqsQN7bc6DUs29qwyd2FkYBY=;
+	b=aJE9bvK8EofNdzcAmEodJz21v015XYnOUv+Pjh/6ybdHrnPoh96j8IlSJrPznuftJVZI8m
+	hyWZd0XtH75Qu00R0R230OO9W3PKY5Bnl0AQ6SaI2WjNL/K28UUMi272EVxzRHhgCvNqGO
+	p7VD1MqLsVn7tQj8h8kDWoTxVFYnEp0=
+Message-ID: <fc9d0000-5a7f-4b1e-8ec9-3cefd185350f@ixit.cz>
+Date: Tue, 1 Dec 2026 10:57:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,105 +60,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998
+ haptics driver
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ phone-devel@vger.kernel.org
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+ <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz>
+ <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <e2198b0a278df12f939c0264cdf6be2b@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Cc: Linus, Bartosz
+On 01/12/2026 05:48, Dmitry Torokhov wrote:
+> Hi David,
+> 
+> On Mon, Nov 30, 2026 at 01:13:50AM +0100, David Heidelberg wrote:
+>> Add a driver for the haptics module in the Qualcomm PMI8998 PMIC, based
+>> on the downstream qpnp-haptics driver and using the input force-feedback
+>> framework.
+>>
+>> Both linear resonant actuators (LRA) and eccentric rotating mass (ERM)
+>> motors are supported in direct and 8-sample buffer play modes.
+>> FF_RUMBLE, FF_CONSTANT, FF_PERIODIC (FF_SINE and FF_CUSTOM) effects and
+>> FF_GAIN master gain are supported, with requested strength scaled
+>> linearly between 116 mV and the board's qcom,vmax-microvolt and timed
+>> effects stopped automatically after replay.length ms. For LRA actuators,
+>> the module's auto-resonance measurement is polled while driving to track
+>> resonance drift within the configured variation bounds; ERM actuators
+>> disable auto-resonance and use the configured sample play rate. Active
+>> braking and short-circuit fault handling (which shuts down the module if
+>> shorts persist) are supported. Audio and PWM waveform sources, overdrive
+>> and multi-set waveforms are not implemented.
+>>
+>> PMI8941, PMI8994 and PMI8996 carry a similar block; they can be added
+>> once tested.
+>>
+>> Based on work of Casey Connolly.
+>>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+> 
+> Thank you for the driver. Please also mention PM660 in the commit
+> description since the driver adds support for qcom,pm660-haptics.
+> 
+> The biggest issue here is that the driver grew to over 2000 lines mostly
+> because it uses input_ff_create() and implements its own asynchronous FF
+> scheduler (effect array, request queue, spinlock, and multiple work
+> items). Since this hardware has no autonomous effect memory or replay
+> timer, please switch to input_ff_create_memless() like the other
+> vibrator drivers in drivers/input/misc/. That gives proper handling of
+> replay.delay, repeat counts, FF_GAIN, envelopes, and effect combining,
+> avoids hand-rolling partial FF_SINE and FF_CONSTANT support, and drops
+> the custom queue and work races (including the work()/erase() race
+> Sashiko pointed out).
 
-On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
-> In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
-> firmware nodes, the code assigns:
->   offset =3D args->args[0];
->   flags =3D args->args[1];
->=20
-> However, this assumes a direct mapping between the devicetree GPIO
-> specifier argument and the driver's internal GPIO chip pin offset. While
-> this holds for controllers using the standard simple 2-cell binding,
-> it fails on GPIO controllers that implement a custom of_xlate() callback
-> (such as Tegra's tegra186-gpio, where GPIOs are addressed as
-> TEGRA186_MAIN_GPIO(port, pin)).
->=20
-> This leads to two issues on such platforms:
-> 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
->    translated through chip->of_xlate, the GPIO hardware offset passed to
->    PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
->    causing the driver to request the wrong GPIO pin or fail with -EINVAL.
-> 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
->    through chip->of_xlate(), preventing drivers from translating or
->    validating custom cell flags.
->=20
-> Fix this by looking up the gpio_device from args->fwnode earlier,
-> retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
-> an OF node. The resulting translated hardware offset and flags are then
-> used for subsequent reset-gpio device registration.
->=20
-> Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared=
- reset-gpios")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-> ---
->  drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
->  1 file changed, 30 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> index 1ae7ca1e8..ce524820b 100644
-> --- a/drivers/reset/core.c
-> +++ b/drivers/reset/core.c
-> @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fw=
-node_handle *fwnode,
->  	offset =3D args->args[0];
->  	flags =3D args->args[1];
-> =20
-> +	struct gpio_device *gdev __free(gpio_device_put) =3D
-> +			gpio_device_find_by_fwnode(args->fwnode);
-> +	if (!gdev)
-> +		return -EPROBE_DEFER;
-> +
-> +#if IS_ENABLED(CONFIG_OF_GPIO)
-> +	if (is_of_node(args->fwnode)) {
-> +		struct gpio_chip *chip =3D gpio_device_get_chip(gdev);
-> +
-> +		if (chip && chip->of_xlate) {
+Hi Dmitry.
 
-Please, not more poking into gpiolib-of internals.
+What about our waveform buffer the HW has, I wouldn't be able to utilize it with 
+ff-memless, if I'm correct. While I currently dislike the extra complexity, the 
+problem why I went with this approach was mostly because ff-memless couldn't do 
+much.
 
-This should be a function in gpiolib and also address the TODO above
-(#gpio-cells > 2) and the FIXME below (GPIO flag matching).
+> 
+> As a heads up, I am looking into reworking the FF core and ff-memless to
+> better handle suspend, resume, and "slow" (sleepable) memoryless
+> devices. There is no need to wait on that work, though: a slim driver
+> built on the existing input_ff_create_memless() with a single
+> work_struct will be straightforward to adapt once those changes land.
 
-> +			struct of_phandle_args of_args;
-> +			u32 of_flags =3D flags;
-> +			unsigned int i;
-> +			int xlate_ret;
-> +
-> +			of_args.np =3D to_of_node(args->fwnode);
-> +			of_args.args_count =3D args->nargs;
-> +			for (i =3D 0; i < args->nargs; i++)
-> +				of_args.args[i] =3D args->args[i];
-> +
-> +			xlate_ret =3D chip->of_xlate(chip, &of_args, &of_flags);
-> +			if (xlate_ret < 0)
-> +				return xlate_ret;
-> +
-> +			offset =3D xlate_ret;
-> +			flags =3D of_flags;
-> +		}
-> +	}
-> +#endif
-> +
->  	/*
->  	 * Later we map GPIO flags between OF and Linux, however not all
->  	 * constants from include/dt-bindings/gpio/gpio.h and
-> @@ -1086,11 +1116,6 @@ static int __reset_add_reset_gpio_device(struct fw=
-node_handle *fwnode,
->  		return -EINVAL;
->  	}
-> =20
-> -	struct gpio_device *gdev __free(gpio_device_put) =3D
-> -			gpio_device_find_by_fwnode(args->fwnode);
-> -	if (!gdev)
-> -		return -EPROBE_DEFER;
-> -
->  	guard(mutex)(&reset_gpio_lookup_mutex);
-> =20
->  	list_for_each_entry(rgpio_dev, &reset_gpio_lookup_list, list) {
+If I go for the memless, are there planned at least some changes to, f.e. use 
+the waveform buffers, e.g. opposite of memless?
 
-regards
-Philipp
+Thank you
+David
+
+P.S. I won't mind if you use your own wording instead of LLM replies, as I 
+remember these were historically just fine.
+
+[...]
