@@ -1,113 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131990;
-	b=wRT8R+YZ2oI2yhXcHcLVsdI07NoHss+q2tT3tiPJ+slo/JX7TNOye9oRQ6EKmp5VxknF
-	 TXjbsiN/I7p+C+TUnVAyxODl2Ud1bxUVpoU0zyvxBhGMlDB/WtFaIJFnuwVbWwJBHzGql
-	 1zpS9IUy+tD+yi3XFMD6MdLhk2bK1WQErnOm2V6cP4HVpB7K+swrPQswN8UIqa12t18PJ
-	 Qm0tSPcV9sgSSXbrtkm/5uv/g/HWsN60lA2mw+entVxBnXZ11otnTy4s1cUuV9u4tpZHk
-	 TOkv8Cm8sdLengWimH6A5FzbP93vwPTI9lp1kHTLa18Sj3Rcjg7vVRzWB5s9ZpsnSxQ==
+	t=1796132012;
+	b=4ICl1b6R6xIPngU4lNz2psu69EqevI/jDfJass4F7k1nvBejkecXyfEFGdsgGkOlj6I/
+	 6hLqgMAIozjiQyAsGXNltxPvt64Rqo79frCicajgza7PnrJjmOBYdDYf9xtONZddXf07y
+	 hz9DY+gQAmTTsCylDeQedQQodIJyEurqX4ZoWBXqoM3KsDXEDuwOVc4kWd2HXJGReZKmv
+	 VToLo51p5QNjNdJg5EhqtdVCAZnESt63vGoNITkUKu3sP7jY6nmVa+JPAoyRE/EJCSetO
+	 aEBicg+WSDpKtYeYOqhlhGdkg4DKkMkpzuM5Se/ipA1mPFC2xyzzTyhuorMRdMztEcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131990;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-	b=GC+gf5CtlWbxmfGP/rimL40rfTa8SCDw3cGtxUCR7zJf2J+PxK63eVR+tDMLk+p+u8Z9
-	 wIbZ2rzQYwxwX+dvvlzf6ERiQkqAcLDiZIv/E44aJxY43+3tlR9g44koqHNMXKc+k9WKZ
-	 Hcp+Ni3jP+eYLrqSiTJu/SkQf7waIc7TyR7nFr1MTx58PlXjCZeP6IUB6I8MsskGm4RnZ
-	 l071VG3DyX5BrjQCxM/qqRd+gXo3m33Rg7aRs2wigfwr6tdaoZ8rL6P9OB2G+zYn4WgLK
-	 4B8XhTSuzc9SaXuU9nNqV0EOkmnrkkiJthheUGhMggZYGEmWukVvXJV6IITSk6n+dLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132012;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VYgQnyW91SAIqn6GEY7XwGQQvO37u4DsgBAXlDgxiik=;
+	b=1nB2DTGIl+bpcxXxWh2ccaobYuC+RZn2MJVk4a/YIwp14p1HeQ5D9qVrb/AHqejRviGf
+	 fO0pyLtXQjsNIo5K4evOd8chSDyzCKrJ7zEtZ8hwMLfeX5yI5UAmccI49iQs4jHeNFpNO
+	 VP6Na1DJAjxZLbV4oDb2DNnX9ePlHg0gN7vFWWuFjlgAW5s8ttUglae9ZluNqSXOA+BUH
+	 5qqFI31Yjh53gA/pf/lwY497abrymMpxYrEIGctaUDlkN9A0hSYl9YkvhZ3J/eUHJr3+1
+	 AzwqXV9ri/gYdMyZftIcXPMe7cKrXONwVaQaF++4BHHnL34ABAENg52sz5CpiEAPZLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woT7OPEG;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkywrqNt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6FC606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6FC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEA4606A327;
+	Tue,  1 Dec 2026 13:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=woT7OPEG
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso5426315a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:33:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796131989; x=1796736789; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-        b=woT7OPEG6KJAmmwThqOscpWZROHTyFDv5by9l/xi5J+ZjRgz/6eXaa59MQb+45Xx+G
-         n2xYGtriD0iOQ/ZAlhD5dHvHAM02Ca0ppA6uTr+dpD6mJsX/Cr9znePLFwMOQqWQfeeO
-         Q2mf4lFnzQsfu0xPtmaiV/6DIKp8ZapvsIZt1NIDBTocbC3ZBld7gwb62nwSshEoHYps
-         iWvGMvRtE6SKwf7puekYzXvIJOgx1HxrJzwev+I4eQSGpY2Q/m2wYwzaSz6go0x3up9t
-         OUjB2A7Esd0Nyt/SRMYVLuExWwt0bnmyJNSPD2enF8SW0r8O/HNPX6SOKUNBjK5n7u2U
-         hTkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131989; x=1796736789;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JRRgB7zfTIcWX7HCgC422yprlLfplEAeiJhhYKGDyps=;
-        b=RiW4GxyXYEy7PLfpS6s5255eWmg9uj3JsOcmblY1FPp+rM7J0xfDv2eB4QndHq/KaQ
-         VQSMtEs4zwrNeKkpwetKieTjyjv/HlI2ydkJLB2YztC8fI9bD2Unc+Bquj+oNld31p2u
-         G+WnN2XRVLUgD1KoVKizTWvIQmjCu5CfLyCoVKg3aczkfyOAn3SEehBwbXE3A3vRqMo+
-         L/wjY5SCSKiSUGKPYABnNUjMizQ+eHHX4OCE3jsB/8mI2M/FX84I+RE3yTj9nhYVdmog
-         R/6q7znkUS0OsGDOlf15L0ZkzanRW5Q62VdFIuXFyZZqqNaFRG0OURS4yiCrkHChz+GP
-         4csw==
-X-Forwarded-Encrypted: i=1; AL+hErH7YeJYx2Ml20sRLAOQjLZ+qKjjGRqUhYwzf3Pg3Q1WsT15Y7QluIYpIfnbnP95UDiMciIt/yTFE0KFL2s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Qsa6x5yfPLviSBQP8UILPEF6Us9uUR61Fhhx03F/Zr8yNxBkC
-	wueukDBRp/kFBq92EAyjYrBXzwoh0wDQaEco5/+/nLK/JH+YSI+3yxcV
-X-Gm-Gg: AZFdTZfmrN6UwCHYnyCfaM15DAE8aQ6BvVQN6S38ImXSmBrg1Fgxdd8NjVVgKlvAEW/
-	eFgGsUEx64h0otY9tzbcXszXRrcPP3Rnh4gQwQA7L84JkXiAR/goOGN0QFk9tRVsEVsn02jjaMV
-	CKCnOHl24WWdllGmGtFJkPHbc9t1C4ShTadHpMYw4/X6Fgt227AX9Q9O3ZMbXUfHIi4zyPn+VCe
-	lKW21E7Y5i7aMT9Vty/16dqikhK0xfItUvEP0AFBzyIdmqmORLQ8DoKE6wrncht4tk9LEN0TRwd
-	jm/iVZO3O/Is0x93MUThRHPZH5f/fQ+KyeMuH3UbFAq/V6jqnQNhMVLFeB5gs5FVyQZzHZIXTwI
-	Fh5Aj0+Nv3cAiWit8YWW84c08uNuZlIId00VwEhJ1+Rnj/NOaolXgFd60nZdrPGd+87iOVGAGXr
-	tX5oMKL6WbNNCoF1mL2ZmXsur4VopBANVxNm4evDY4iU2Xn7TvgN1a4atxsH0h3zgj038XXTcH1
-	dKiI4NeG4a6MF0soRMoWqLT17vQg/r24rzshNR7DBAElm5oFmw1867h8iJ+Y/gjDJ5w1Zazjfkb
-	RlcUSJ4gqHLzOpJFckwyagPSdzMh6vnEsSiZbQ==
-X-Received: by 2002:a17:90a:d607:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b41c96129amr22845754a91.35.1796131988969;
-        Tue, 01 Dec 2026 05:33:08 -0800 (PST)
-Received: from localhost.localdomain ([211.76.56.82])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm38952879a91.17.2026.12.01.05.33.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:33:08 -0800 (PST)
-From: Richard Li <r7568436@gmail.com>
-To: devnull+git.younes.io@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	brendan.higgins@linux.dev,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	david@davidgow.net,
-	gary@garyguo.net,
-	git@younes.io,
-	kunit-dev@googlegroups.com,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	lossin@kernel.org,
-	ojeda@kernel.org,
-	raemoar63@gmail.com,
-	rust-for-linux@vger.kernel.org,
-	skhan@linuxfoundation.org,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev
-Subject: Re: [PATCH v2] rust: doctest: fix line numbers after crate-level attributes
-Date: Tue,  1 Dec 2026 21:32:51 +0800
-Message-ID: <20261201133251.4088946-1-r7568436@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261107-rust-doctest-line-fix-v2-1-a66528f0a7c3@younes.io>
-References: <20261107-rust-doctest-line-fix-v2-1-a66528f0a7c3@younes.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkywrqNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9001F0089A;
+	Tue,  1 Dec 2026 13:33:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796132011;
+	bh=VYgQnyW91SAIqn6GEY7XwGQQvO37u4DsgBAXlDgxiik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FkywrqNtBJw1dkezaWAJTCQ2m1iHrqrdbm6X6ozwapyO7ApGvcwXOZjvo1aB7SaN7
+	 csZppYzI68SpQxK4h5Y67YnYnROxP6mIG3c0g2La0Kf1+mFyk2dJcXVGmj/E+xCFPy
+	 nHbarG6YuOFvY+Wy5tox3sr3v2m+M7MIj3dOgvbEb9IS6BOJua8znpejB6rbakEu0a
+	 e/Gp3q0dADLAsRyJxQ51TniFN55w9rXusFsIcDzOuxBMr/Oygv1Ob9dJ2vTd9wmqTx
+	 FWwKIhAJo4FVFylBgHXIE5LR5We9UGR4nuef18VhPyGyejaDJsk5Qc60qMXxQeAZN3
+	 ak4ZOv4eHRJmA==
+Date: Tue, 1 Dec 2026 13:33:27 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: chenglong ma <longpareto@gmail.com>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Xie Yongji <xieyongji@bytedance.com>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] vduse: don't set VM_IO on the domain file mapping
+Message-ID: <aw7MYSW65vDbUyhM@gremlin>
+References: <20261126062915.209-1-longpareto@gmail.com>
+ <20261130095135.862-1-longpareto@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,13 +59,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130095135.862-1-longpareto@gmail.com>
 
-Hi,
+On Mon, Nov 30, 2026 at 05:51:35PM +0800, chenglong ma wrote:
+> Commit bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page
+> fault path") set VM_IO on the domain mapping to keep vhost-vdpa from
+> importing it. Since 99fd6bf43d5d, the MM rejects VM_IO on mm-managed
+> mappings. As a result, mmap() of the domain file warns and returns
+> -EINVAL, breaking VDUSE userspace.
+>
+> Drop VM_IO so that userspace can mmap the domain file again. This also
+> makes shared mappings of VDUSE domain files eligible for import through
+> vhost-vdpa. The existing file pointer comparison rejects the target
+> domain's own file but allows a file belonging to another VDUSE domain.
+> Each imported entry holds a file reference, so accepting another
+> domain's file would allow the two domains to hold references to each
+> other.
+>
+> All VDUSE domain files use vduse_domain_fops. Check the file operations
+> at import time and reject any such file before taking a reference.
 
-This is my first Tested-by contribution to Rust for Linux. I reproduced the issue and verified the fix on x86_64 using QEMU/KVM. Regression testing also passed with all 363 Rust doctests.
+Now it seems like you're doing 2 fixes in 1? Why are you doing that? That's
+not how patches work, you don't just shove everything into one patch?
 
-Tested-by: Richard Li <r7568436@gmail.com>
+Can you please just send these separately and reinstate my R-b on the VM_IO
+fix?
 
-Thanks,
-Richard Li
+Thanks.
+
+>
+> Fixes: bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page fault path")
+> Cc: stable@vger.kernel.org
+> Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Closes: https://lore.kernel.org/r/awWOpS3HR_2FTN3I@gremlin
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: chenglong ma <longpareto@gmail.com>
+> ---
+> Please consider this for the 7.4 cycle. The mmap() regression prevents
+> VDUSE userspace from accessing the domain mapping.
+>
+> Changes in v3:
+> - Reject imports backed by any VDUSE domain file, as pointed out by
+>   Sashiko during review of v2.
+> - Drop Lorenzo's Reviewed-by because the import check changed.
+> - v2: https://lore.kernel.org/r/20261126062915.209-1-longpareto@gmail.com
+>
+> Changes in v2:
+> - Move the hotfix request below the cut, add stable and Lorenzo's
+>   Reviewed-by, and update the sign-off name.
+> - v1: https://lore.kernel.org/r/20261125152800.485-1-longpareto@gmail.com
+>
+> Tested in QEMU on v7.4-rc2. The domain file could be mapped and a
+> coherent vring page faulted in. Imports of both the target domain's
+> file and a different domain's file were rejected, with no entry at the
+> requested IOVA. An ordinary memfd mapping imported and shared data.
+>
+>  drivers/vdpa/vdpa_user/iova_domain.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+> index 28a977248a0d..8acd0672fd30 100644
+> --- a/drivers/vdpa/vdpa_user/iova_domain.c
+> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
+> @@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+>  	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+>  	     map = vhost_iotlb_itree_next(map, start, last)) {
+>  		map_file = (struct vdpa_map_file *)map->opaque;
+> -		if (!map_file || map_file->file == domain->file) {
+> +		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+>  			ret = -EINVAL;
+>  			goto err;
+>  		}
+> @@ -588,7 +588,7 @@ static int vduse_domain_mmap(struct file *file, struct vm_area_struct *vma)
+>  {
+>  	struct vduse_iova_domain *domain = file->private_data;
+>
+> -	vm_flags_set(vma, VM_IO | VM_DONTDUMP | VM_DONTEXPAND);
+> +	vm_flags_set(vma, VM_DONTDUMP | VM_DONTEXPAND);
+>  	vma->vm_private_data = domain;
+>  	vma->vm_ops = &vduse_domain_mmap_ops;
+>
+>
+> base-commit: 44293796526f4343639f87b2acc53811c78b5d54
+
+--
+Cheers, Lorenzo
