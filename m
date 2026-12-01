@@ -1,103 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114938;
-	b=mZtYk7ua9+NUcsmp6qFt41swzxH5BZqdr9o6gIfKODWDTm+Z7x1nQjz2iB8T4Xgtu1iw
-	 7ddmwQUOwns51fG060zCrxtIxylf3XTnsTxIwWxaH4iFE5VFRtqstC7RjgxCELPX3tZyj
-	 PNrhJuVrAHDsC1DqUqczJXbn3FVh3D9xJ038oF1M0fN4gFXrpSGK1uQNHMERvGQKlwPsr
-	 ApcQFFSq4Iyv2+jeytqSJ3s+UkFB231pAvR6dfBv+PgmrZRPWdR/pkHNCXiFMFr7HVkXS
-	 qEWvOY3HflaMAgl7pwEHI+Plqldc8tp6U1PuOa/fP49qPuTG8m/0tASh350ZZRPL0eQ==
+	t=1796114941;
+	b=kxdQb3bX1OzwS/f5Q/y5OPdBxPNED+qqg0BquxMn8zd4euArCEVuOFdCl4QWuhMXrFHM
+	 vFHvtLMIrffGdzcozl06cwD4By0BLNWY30Yo7HzlnMW/ZtXxsuFornGb6cfIXOwHC9JzG
+	 o5iFxmXLBt7FR77Xm9gOj6y/abBWOGcePFjVkGbCmhjnTEKOkLNCUx9sinAmrU/flX/mP
+	 qnSzVvq5KO1+otAyv9wujygXP5QhjFS2C4+Jb8rHjucCLjTWxOeQHZ6+/irhwZ+KbfGhQ
+	 8MSkvuxLWYAq3qSyIqcbdZxq1D1gmeLLbWKwKtTrXTdCJMze70nYLmyvKxGUvqGmLng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114938;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
-	b=OeDxpVxOurmd9hMlkSH4ir8uV0YKyDpcqzosoOqaPBKB0Ko5KozvY66f/Qp8wIOuxDhE
-	 ElIpxNmGVODHyiNMa7U3Y4UAunaad059mLkT05kmaB+O2Wo15xEZwKU/aW8UdbdX9umq8
-	 eFsaO65jbtzoLguSrPwHxsFbTdNnX4GQl9G7GGIyzuNLLg248ufz2lxAdCwDlylMSYl+P
-	 7YB4biP1tO+q4OzFQEDHQDJIVM4WJ3AyZIW7s/cPjV1jb0DhEMZUeNe+V8xJZFDh8wYNx
-	 z4+SgE97fpxAewS9UErl1gv59mp+z2W5fY9XKYZMj1uXWGXUYBer+Gwu1YV1sLj1mIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114941;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:From:To:Cc:References:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aS7TeQM97Lpg1uL4wkBEii51wEmXh7Lt9qf+IKhcVUk=;
+	b=ICeqMvU7ZwMV6oHGglNFUV8iRcyrtRZeHN7eMgYQz0sk3FqypWlJ3RxosfOrqsApxaAN
+	 RhKDHTRFqDkQKMAtxpDc3NIofxpre3S6sfUr+5XoJQWQyBDs7IksyvggZgrihAeA6QvZ7
+	 VVM1u/2cTA7MfZp0fhqrsEMHBLAt7HWZZYatKEKPecsPl8JaoVR2kyyVTkSAsj2k8kMwS
+	 /VYi5wfWjCnomvOThvnFpDLHFlWVXnKS8+zleaa4+LUiHu3eIjk3h1HCqEclMsKxlX0zw
+	 1rLmGWlfJrk4XM/7MylSMetG2i5SNc0PqcVTfJUpIJkh+kdkHLcvq4W1QLs20gBuvWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04H2FOi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B05606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03B05606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE12606A32E;
+	Tue,  1 Dec 2026 08:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YMWRC8H
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9B61322383;
-	Tue,  1 Dec 2026 08:48:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796114935; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
-	b=kTl+SXPeXcwX5PJh8ua9spKSOY4MiXcGA/Mb5+sImtzfb5JLnmCnYlA5riH2S5R3UJZJ7e
-	w+syLHgTkU4JON9pM8TjXNtWGe3rx/8LFFeHhISFvuFCmpU7WHXC60KZSCm1LcCnFH5x+Y
-	9kFfU6xLPLbxxC5BbqOrHs8NGewJTok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796114935;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
-	b=6YMWRC8HNWKfhqOgs1W+Vg1BwqCptQQY0TjNxaoEuNmjo57zoD9rf14CJrH9PX5Arcv2LJ
-	owj7tyzzTZpwrCAA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kTl+SXPe;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=6YMWRC8H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796114935; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
-	b=kTl+SXPeXcwX5PJh8ua9spKSOY4MiXcGA/Mb5+sImtzfb5JLnmCnYlA5riH2S5R3UJZJ7e
-	w+syLHgTkU4JON9pM8TjXNtWGe3rx/8LFFeHhISFvuFCmpU7WHXC60KZSCm1LcCnFH5x+Y
-	9kFfU6xLPLbxxC5BbqOrHs8NGewJTok=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796114935;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=X9HihZ2W42kAAmGIfNNSmeKsmcKT7JtsxG+jn7lFCqs=;
-	b=6YMWRC8HNWKfhqOgs1W+Vg1BwqCptQQY0TjNxaoEuNmjo57zoD9rf14CJrH9PX5Arcv2LJ
-	owj7tyzzTZpwrCAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CBEE5134E9;
-	Tue,  1 Dec 2026 08:48:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id f1FDHvaJDmsWZwAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Tue, 01 Dec 2026 08:48:54 +0000
-Message-ID: <7d14c4fb-cf18-4e67-aa37-ac0522f5d731@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I04H2FOi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D541F000C1;
+	Tue,  1 Dec 2026 08:48:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796114940;
+	bh=aS7TeQM97Lpg1uL4wkBEii51wEmXh7Lt9qf+IKhcVUk=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=I04H2FOik76Mhb79KfZ4CUdS0tXSABna2MhqsW7cKWPSDxYxL7gNlCzxJW5l9lbtG
+	 eZf1WYKAYfLru/dwT+4g9zsOtQqmjr+lsxzTVH7rtpX+LFReZsJb+rOzxaXgsV1pvt
+	 U62iRXStw3hkoQXbS5VRkv80LP3fFjptrW3LkgJTvCriPJvE9I67uRLkePh+xZb0xO
+	 9Q6VyoX6Cf3rlnH7nTWM8IpLdlaMocrd1nM5KoJJ+AinNBQrzupc+bkQUZQZeS9JLk
+	 yFFTjtnTGMT9GxxcrqUAYDL+pYECwZcodoKL5ihLCXHKLLguu+seQi+pLvK6pvUfMi
+	 nVpsrPbgPVhGg==
+Message-ID: <34c66d15-bb8b-4f64-88ce-16a09a35b4e1@kernel.org>
 Date: Tue, 1 Dec 2026 09:48:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -108,229 +51,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 1/9] drm/lease: Add a helper to tell whether a lease
- was revoked
-To: Maxime Ripard <mripard@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>,
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>,
- Harry Wentland <harry.wentland@amd.com>,
- Jocelyn Falempe <jfalempe@redhat.com>, =?UTF-8?Q?Jonas_=C3=85dahl?=
- <jadahl@redhat.com>, =?UTF-8?Q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>,
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>,
- Victoria Brekenfeld <victoria@system76.com>, Xaver Hugl
- <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org>
- <20261120-drm-reset-state-flag-v12-1-42d63d7417fc@kernel.org>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261120-drm-reset-state-flag-v12-1-42d63d7417fc@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v5 00/12] amt: add an IPv6 outer transport
+Content-Language: fr
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Omar Ramadan <omar@blockcast.net>
+Cc: Taehee Yoo <ap420073@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Simon Horman <horms@kernel.org>,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>
+References: <20261130064249.1874523-1-omar@blockcast.net>
+ <9454d280-d0b0-4474-897a-4625c6312dee@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <9454d280-d0b0-4474-897a-4625c6312dee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	FREEMAIL_TO(0.00)[kernel.org,linux.intel.com,gmail.com,ffwll.ch,bootlin.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.de:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DWL_DNSWL_BLOCKED(0.00)[suse.de:dkim];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:url]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 9B61322383
 
-Hi
+Hi Omar,
 
-Am 20.11.26 um 14:10 schrieb Maxime Ripard:
-> drm_lease_held() only answers whether a given object is part of a lease,
-> and the answer can change from one call to the next. Code that needs to
-> look at several objects in a row has no way to tell whether the lease it
-> has been checking against is still around by the time it is done.
->
-> Add a helper reporting whether a lease has been revoked, so that such
-> code can bail out instead of acting on a lease that went away.
->
-> Signed-off-by: Maxime Ripard <mripard@kernel.org>
+On 30/11/2026 18:27, Matthieu Baerts wrote:
+> Hi Omar,
+> 
+> On 30/11/2026 07:42, Omar Ramadan wrote:
+> 
+> (...)
+> 
+>> The iproute2 support is a separate iproute2-next patch, now at v2:
+>> https://lore.kernel.org/netdev/20261126004258.2133805-iproute2-omar@blockcast.net/
+>> The selftests skip when iproute2 or the kernel lacks the attributes.
+> Thank you for that. Please next time also include a patch in this series
+> with the update of the UAPI headers: this patch can be removed after the
+> sync, but at least it is easier to test your modifications while the
+> kernel modifications are still WIP.
+> 
+> @net maintainers: the CI should now stop skipping the new tests.
 
-Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+It looks like the new tests are very unstable on the CI side:
 
-There's a style comment below.
+https://netdev.bots.linux.dev/contest.html?remote=virt-net&executor=vmksft-net&test=amt-v6-sh
+https://netdev.bots.linux.dev/contest.html?remote=virt-net-dbg&executor=vmksft-net-dbg&test=amt-v6-sh
 
-> ---
->   drivers/gpu/drm/drm_lease.c | 30 ++++++++++++++++++++++++++++++
->   include/drm/drm_auth.h      | 11 +++++++++++
->   include/drm/drm_lease.h     |  2 ++
->   3 files changed, 43 insertions(+)
->
-> diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
-> index 5d2cf724cbd7..f2370a9a18fc 100644
-> --- a/drivers/gpu/drm/drm_lease.c
-> +++ b/drivers/gpu/drm/drm_lease.c
-> @@ -145,10 +145,38 @@ bool drm_lease_held(struct drm_file *file_priv, int id)
->   out:
->   	drm_master_put(&master);
->   	return ret;
->   }
->   
-> +/*
-> + * Checks whether the file is a lessee whose lease has been revoked. A
-> + * lease is always revoked as a whole, but empty leases can also be
-> + * created on purpose, so the revocation is tracked explicitly in
-> + * drm_master rather than inferred from an empty lease.
-> + */
-> +bool drm_lease_revoked(struct drm_file *file_priv)
-> +{
-> +	struct drm_master *master;
-> +	bool ret = false;
-> +
-> +	if (!file_priv)
-> +		return false;
-> +
-> +	master = drm_file_get_master(file_priv);
-> +	if (!master)
-> +		return false;
-> +
-> +	if (master->lessor) {
-> +		mutex_lock(&master->dev->mode_config.idr_mutex);
-> +		ret = master->lease_revoked;
-> +		mutex_unlock(&master->dev->mode_config.idr_mutex);
+Please have a look and fix this.
 
-Style-wise, I'd use a scoped guard here.
+pw-bot: cr
 
-Best regard
-Thomas
+(side note: you might need to tell your LLM to avoid long/useless
+comments, and very long descriptions in the changelog, commit message,
+cover letter, etc. → straight to the point, and comments only when needed)
 
-> +	}
-> +
-> +	drm_master_put(&master);
-> +	return ret;
-> +}
-> +
->   /*
->    * Given a bitmask of crtcs to check, reconstructs a crtc mask based on the
->    * crtcs which are visible through the specified file.
->    */
->   uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs_in)
-> @@ -315,10 +343,12 @@ static void _drm_lease_revoke(struct drm_master *top)
->   
->   		/* Evacuate the lease */
->   		idr_for_each_entry(&master->leases, entry, object)
->   			idr_remove(&master->leases, object);
->   
-> +		master->lease_revoked = true;
-> +
->   		/* Depth-first list walk */
->   
->   		/* Down */
->   		if (!list_empty(&master->lessees)) {
->   			master = list_first_entry(&master->lessees, struct drm_master, lessee_list);
-> diff --git a/include/drm/drm_auth.h b/include/drm/drm_auth.h
-> index 50131383ed81..b1962f197b05 100644
-> --- a/include/drm/drm_auth.h
-> +++ b/include/drm/drm_auth.h
-> @@ -118,10 +118,21 @@ struct drm_master {
->   	 * Objects are leased all together in drm_lease_create(), and are
->   	 * removed all together when the lease is revoked.
->   	 */
->   	struct idr leases;
->   
-> +	/**
-> +	 * @lease_revoked:
-> +	 *
-> +	 * Whether the lease of this drm_master has been revoked. Since empty
-> +	 * leases can be created on purpose, an empty &leases doesn't imply a
-> +	 * revocation, so it has to be tracked explicitly. Never cleared once
-> +	 * set: a revoked master cannot be leased anything again. Protected by
-> +	 * &drm_device.mode_config's &drm_mode_config.idr_mutex.
-> +	 */
-> +	bool lease_revoked;
-> +
->   	/**
->   	 * @lessee_idr:
->   	 *
->   	 * All lessees under this owner (only used where @lessor is NULL).
->   	 * Protected by &drm_device.mode_config's &drm_mode_config.idr_mutex.
-> diff --git a/include/drm/drm_lease.h b/include/drm/drm_lease.h
-> index 53545b4ca9ef..03f7ea36c37c 100644
-> --- a/include/drm/drm_lease.h
-> +++ b/include/drm/drm_lease.h
-> @@ -18,10 +18,12 @@ void drm_lease_destroy(struct drm_master *lessee);
->   
->   bool drm_lease_held(struct drm_file *file_priv, int id);
->   
->   bool _drm_lease_held(struct drm_file *file_priv, int id);
->   
-> +bool drm_lease_revoked(struct drm_file *file_priv);
-> +
->   void drm_lease_revoke(struct drm_master *master);
->   
->   uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs);
->   
->   int drm_mode_create_lease_ioctl(struct drm_device *dev,
->
-
--- 
---
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
-
-
+Cheers,
+Matt
