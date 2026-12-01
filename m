@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142017;
-	b=13SLD69kT+PujGYhYTPgZita6DCGBkryO5RCjSUcIDLZAkwOel4kZ8GACS/bhLeD6PFK
-	 pcrm8jEHCwvAQdXhZ1/bG/BtyVKHEsWrmKlztSKSDgrlKuiCyZ/7hdpZ2i0iw02RuID9d
-	 N96j5IgXTFA39kg3pfVnvsHP9KGW5vJXznxk+fkjOl5NxAspAzgOQdnkIpacVt7nhN6R/
-	 Ncvfw5XZZ68AxRZbPwswFvCYWYhatGDxEIo0T2D0SkhR9madkUKQDVFU/DNVbcyGBPoqe
-	 B6CO/9OfpzKFC5lMKA3LP0qrwrT92iS+Dil/COBOIjGozEcP+hLb0AYd/4g+Utr3k4w==
+	t=1796142019;
+	b=eIOcOOpa/9aC6CZ8I9BryPwm0FIxVeF90EchUKr7nibnWZta0SMOiIf+LdFpMZ9EpOt7
+	 prxo0lcQRKB54m7xc3m5V4gB/E2Xyb3FaAWBu22lKNgr0yUaWhNW8ue/GwJftWmZVoPYC
+	 pHp91KvqNuF4xCuNwxcElikdh+KZTt3IWT4A09q8XVk2g4tIT6SK8dIJrUFJw5gHoFHDL
+	 9M+X07P/C3GRowpIfTGvT6AfugDymtx95WmvWoP3rFwn1PSRaCsHLidx0oHq2WoXiiuLR
+	 cqLAE8Q4sL+scdi8Fj8VgdVqFLjZcj11+PIn/39dIjrGtcEQ21gImMGfbq4lLgF/KsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142017;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h+u9nSUlVU52AVYkagtTlvjwvzBauOctKP6q6Xa4t68=;
-	b=AMpMFRiiyeTBc3dD/Kkq4RuPniogHspj+ej4jupM/Wx+/nK1thlI4xJFOL+T2/xEYkHz
-	 y0fLHcY0va4gcViclbGoSwsfgvCQg/XccovYc1LzMGFP/a4e1QhZBAZNYkTt7CiDBcH9Q
-	 E5BafzIFDKYm886ONQ4/TerVRq+RF9LqC4Pehk6y24T7U6Y9V/aov0rDEvVR8GVu7lRhc
-	 HT0l9c2rzR1mBRjdN0kTqhCySKkPLRmOT0QNG5Si7KnCuSZ9/nNt3RRyFANdXpBkMOrQT
-	 AV77wTsfLSB5MGiOy0tbbFQDIYwQPMqF8dxlL8cZIl0qqsuvMGKCIK3Di7AFaYyUwBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142019;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=;
+	b=ICSp6GqqVsHDe/oBmxA7iVYFdkId2N47kCGF6Wu0IF/iSz9e0llKCLO+Rd5YLs08f/wq
+	 LmiKeqV82IdRifWOcAAwMJOB2rkZ/vFOtlO3dtec+dET0z+8bz1Pn+aaMrdkqIhMsMTFg
+	 av6ksT0sfpObbe2Z9+iiG1NFFr0u7Kly67EgfCRh1n/iD8lRdal+5gSOxLMEOPMvan6Yw
+	 nml2Mglf0ZEUcs6HcZL50jq8+dRYvORasfmPOvcntQC7PfhhcImLQjzdfHNiREokzN1K/
+	 EClm9rBLzrFU8vq+DlS0nqu5NtI+U9OxUODyETggOjEVYLmYb2uCL5CA2Q5IPeaLm4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4dt2v+y;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8098606A6B8
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8098606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272F9606A6B7;
+	Tue,  1 Dec 2026 16:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272F9606A6B7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4dt2v+y
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38699cf08dfso16583780eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:20:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796142016; x=1796746816; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h+u9nSUlVU52AVYkagtTlvjwvzBauOctKP6q6Xa4t68=;
-        b=F4dt2v+yvzMdd4DEX/1tGPGulsAmQC3t2jYKZT6mD5w6kRNZnaIVzOUT/WAjTncMvW
-         u9eu7UYagFe/6XN9fzEef3o5a1H/0WiNgp1xCrVeSJrtSswuYQywCD/6dgcziSKepWpG
-         yGim6L5U65jLgvUSp4TO904yEc1gF5CbCruPPGwRV7z9P+Crszo2UAF5TiFqB91Isfuy
-         LOteT3VSmh7shdoc1n47Auw+g51Fef5TIle96/3VU0eCyu5xXRJXrlJmc3iRkLFiJrKz
-         tzZ5cvUUszzMQsQXR4K0WCS4HLj2wzc6MfZcFhfaelV7evSNYGSt82WPXlJBjxF5rYkI
-         3mGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796142016; x=1796746816;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h+u9nSUlVU52AVYkagtTlvjwvzBauOctKP6q6Xa4t68=;
-        b=LnGLPvzV/ZWW+mixqaVqxE7ULJ2VqmB+OPTaSSNS+5cZcUflESNZqwKcQAdNteXGjh
-         Q+vR7Kqe6R2DTHBx0qJME2YId5HnrJ1ngHuMHjI9bFS9MEsqj0tufeX1BSrYKk3JsP2O
-         uZPwp+dspYECA4II7z9YGc7Na7e7iT8r48QUxu4Ir+/uF1HCNMhteEfTQL2SeMO2oi5/
-         CrJz4Mn2HQDPWJVDL7Gl+MIuCtgPuzgl4gmagq1Xn9X9duG+jWW3jk+kV75LKUDvsEu5
-         drQC5IuU9VH0KV0aSwzMZEM+xu0dsPfvAD6EZL4XMJaDDBPLLa2sGEp51AGe5v6EMk2g
-         rDPA==
-X-Forwarded-Encrypted: i=1; AL+hErH3ZWplI9Yl0xK8BLvscv98F1XJ+ku5vB4i5uaRy8h4BZd3ZH8BQIq2c5nooS6qHtuFfuuRquTxM01qkPA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+2YEAU9zPJtiOanw3Vhm+7usvszAzvM8bD8e3qwfyX8l/aQS7
-	QMA94mqFThpngLEG9h9pPDpUUDTy/4Niju963F4J+RY3ERZHw8etwUsE
-X-Gm-Gg: AZFdTZfhMXyAi65uuKvRTwwG3FCfD8htlH2MrCeBselx+CqQLzGmkaXg71fsqp9RuXW
-	K+0l9ml9OV5IHWvlCBrEu30Llze1Ukt74Ot2WtZU9Fl5+Gfqy2dOYpgNz2UTKAbKpG0c8aNlXRO
-	G2h4Lhn5QNGA2VzZB4TI1zQIeJ4R13DF+SragrH5btOfIvrJBSvoFsLehSZ2kMbgPwKeaBbrhAB
-	ztauw3gF3C7WaIZKpRso1GhAyYtKAAUgOUg4vuTyaBWVSAtwg4ybbFizZAqYYL6bgM5k4RMeU3U
-	7Xb43IT3qbRqp/VZEi7fld80Sgk+7wnAjEDGNS7W/Qra5PYYhONVER8WNkmwgEdJGzdvJq9PIti
-	46n8aillSD2vDFR2p0gWI61Uh8bBnp1wAK1Dzt/7IuyAK7DT2U+YncTBE8nHMzCWiJAsr2gN15W
-	+UHG/IEP38mzDBptPM5WF9Cq6Wjt7rdzgF3AreyL4qKRDjA1YKuvq+rBlP+ZemmjHFQSeVuvFzG
-	igS58b2wkIH+ogzozzOohuPRaUXtk+sU4QXpxjGyqeLmQlMMu8h19kFdqFnOzgjcd7yCOtESHEy
-	Ba1UYn5bAKvJunNWpNIyUy9UAA255efz4DCOU3P17hiDeXd7ijKxvNeoBksGoGr4212HHGE0L/t
-	hJiD7q8I=
-X-Received: by 2002:a05:693c:880e:20b0:386:b26b:d67a with SMTP id 5a478bee46e88-386b26be80fmr27040379eec.12.1796142015213;
-        Tue, 01 Dec 2026 08:20:15 -0800 (PST)
-Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.20.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:20:14 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	rcu@vger.kernel.org
-Cc: dwmw2@infradead.org,
-	jiangshanlai@gmail.com,
-	josh@joshtriplett.org,
-	work@onurozkan.dev,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	dave@stgolabs.net,
-	jfern@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	boqun@kernel.org,
-	urezki@gmail.com,
-	qiang.zhang@linux.dev,
-	puranjay@kernel.org,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 14/17] rcutorture: Test NMI summary field validation
-Date: Wed,  2 Dec 2026 00:18:12 +0800
-Message-ID: <20261201161815.1637481-15-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYQaN-00DLib-El; Tue, 01 Dec 2026 17:20:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=; b=wjDs2XKXcUit3dOCGccp1945Rr
+	Qwu2L59r+PmZ9GGqAHYbjfabQ94zajQMj3Blnpxn5QtEEayZZWd2IA8OcJUIJl4YAczGO3o1S1/G4
+	EPv8z6fYE6nkTodXDn1rlmWzZTq5mFAU27DX8NoGZxCOQW2dmMVB2CmsPuI3fo0bZiBa0Tbbmrpua
+	qShEGfc5D+wCRAcKvOhduqBef7UGd6GIQRlMW4lt3vOpqlWe+BvG/avVGgnUfpKkWxjBQdfwQHbXy
+	Ij33ZkxzDMoS7W93PQ29ZktfMdSIs3+IRfTcHb6wYjRpDdTZvWVNL8z/hKiztE6oopBSZMxvaMAp/
+	GUAmVU4w==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYQa0-00069G-L5; Tue, 01 Dec 2026 17:19:44 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYQZo-00DPam-SA;
+	Tue, 01 Dec 2026 17:19:33 +0100
+Message-ID: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+Date: Tue, 1 Dec 2026 17:19:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,68 +66,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Check summary field syntax, sample totals and callback counts,
-including decimal values beyond awk's exact numeric range.
+On 12/1/26 02:06, Bobby Eshleman wrote:
+> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> + * device does (see virtio_vsock_reset_sock()).
+> + */
+> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> +{
+> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> +		return;
+> +
+> +	sk->sk_state = TCP_CLOSE;
+> +	sk->sk_err = ECONNRESET;
+> +	sk_error_report(sk);
+> +}
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
----
- .../rcutorture/bin/kvm-recheck-nmi-test.sh    | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+...
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
-index 5a3acea8c60b..2a37d9a25747 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi-test.sh
-@@ -73,6 +73,47 @@ srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=0 callbacks=1
- srcud-torture:--- End of test: SUCCESS
- EOF
- 
-+check missing-callback-count 1 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check duplicate-field 1 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=0 calls=2 callbacks=2 calls=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check malformed-counter 1 calls <<'EOF'
-+srcud-torture: NMI coverage: reads=broken samples=3 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check negative-counter 1 readers <<'EOF'
-+srcud-torture: NMI coverage: reads=100 samples=-1 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check invalid-too-old-flag 1 both <<'EOF'
-+srcud-torture: NMI coverage: reads=3 samples=3 too-old=2 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check excess-object-samples 1 readers <<'EOF'
-+srcud-torture: NMI coverage: reads=1 samples=3 too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+
-+# Adjacent integers across awk's double-precision boundary.
-+exact_count=9007199254740992
-+next_count=9007199254740993
-+check large-callback-count-match 0 calls <<EOF
-+srcud-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=$next_count callbacks=$next_count
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check large-callback-count-mismatch 1 calls <<EOF
-+srcud-torture: NMI coverage: reads=0 samples=0 too-old=0 calls=$exact_count callbacks=$next_count
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+check large-sample-count-exceeds-reads 1 readers <<EOF
-+srcud-torture: NMI coverage: reads=$exact_count samples=$next_count too-old=0 calls=2 callbacks=2
-+srcud-torture:--- End of test: SUCCESS
-+EOF
-+
- if test "$nfailed" -ne 0
- then
- 	exit 1
--- 
-2.43.0
+> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
+> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
+> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
+> + * the device's CID.
+> + */
+> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> +				struct genl_info *info)
+> +{
+> +	struct netlink_ext_ack *extack = info->extack;
+> +	netns_tracker old_tracker;
+> +	struct net *old;
+> +	int ret;
+> +
+> +	mutex_lock(&vsock_register_mutex);
+> +
+> +	ret = -ENODEV;
+> +	if (!transport_g2h) {
+> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EOPNOTSUPP;
+> +	if (!vsock_net_assignable(transport_g2h)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded guest-to-host transport does not support namespace assignment");
+> +		goto unlock;
+> +	}
+> +
+> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded host-to-guest transport cannot check the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EADDRINUSE;
+> +	if (transport_h2g &&
+> +	    transport_h2g->has_remote_cid(net,
+> +					  transport_g2h->get_local_cid())) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "a guest in the target namespace already uses the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	ret = genlmsg_reply(msg, info);
+> +	msg = NULL;
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	old = vsock_g2h_net_swap(net, &old_tracker);
+> +
+> +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> +	 * connecting sockets.
+> +	 */
+> +	vsock_for_each_connected_socket(transport_g2h,
+> +					vsock_g2h_reset_unreachable_sk);
+> +
 
+Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+fix all those lockless transport resets. With this version, instead, we're
+introducing more lockless socket state writes.
+
+thanks,
+Michal
