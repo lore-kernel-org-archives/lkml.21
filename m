@@ -1,45 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087576;
-	b=F4jXvdQ373BM0jGR9R+yKPylDTG6B8nXJ/XrYLdC2YrNxJX7VNQzTWfJWPrp7qxoXCGr
-	 hHJFgww2rsYNflJae/lZ3TVT3kI1ieUtjV8Yl+aP8/J0HwK1ocpN7oshTfKjEKZ97xQ3V
-	 E309XE5qAFVJQFqcFumF7FLlv/KH1ZnE7fCgjdzd1orBT5hVpvXzCDBvW95uSHwnL8SPv
-	 pe0kc0Pwe3cmzW3PNypt0IhgJNYMAn8KRfbXf0N/r8IGfpSKLgDnWme+YrRhCNB0igyJr
-	 0l69fetVB5fAaSZlxoCX/zTA0SEiSk6XE9AugcfjIushFybKYc220ui6MJzx+9uDk+g==
+	t=1796087596;
+	b=jhmPWw/w3h6M02y8VHzT34KZPLbrXCMcE3X0A9S8TtNn07B6LkWxn/aN9ZPV+8/+PM2s
+	 +SLJa5QI8UIClnGzNXsIqjyV74whWho0teMrMy8cZ3b55hWR5Qjx0pedeB+IKk0JxmNat
+	 nAIlKNesbO9Kw8ABxtEHAjKz4Fy1tSNYKysY1c5YFPn7l8W3LVARGH4JQ1h1hNpO/eZNc
+	 xnWgGcWYnl+s2uVfdYQjqdtx+kyMlzAyJWirygwtxrqLgGh0kjWWSKUzsfoXcMJF35Rry
+	 IZBDHxPsG+jzEKrxL1IhUAiRr8Bv2MG9OAKBXk38bpg2iMTFXdv0lNmNnhVNN+ikiwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087576;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=y7P5NhICRqKG52vi6LY8jaGOUs8MHzyRsPR2XtQJnFg=;
-	b=5IvEdVs7ZcuErOptUT/G5zcjVksYU5e6swnpC4FUSBRWrQLVkVqteFFOmWzR/3iCHUcy
-	 sCRDTDmzKeDLM7A7jt6rns7d2GezjONt/oSrh7IJDJpN8jOkbnA4GDcFYWK0AtrUHZKdR
-	 0riPCwRGPDc9tQm5+AIF+yYuBsL4EnBkXuyfLZ8lSvQ1rucVXaowqRgdv5i64MGuTjgN1
-	 oyp3kD7LKVci5Y+9nwPKSpezMFJuudbrib09xuoN32AYUi8qukGHVMqR/S+Bnvp9Ys5PN
-	 FNC613zP6IiDMzGecQpaIvuGM+4F0QAletpmvLiwGOCQbips62BnAIqoIX6essOSwuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087596;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=l5rQR+Z6ZQwwm7t12ehHKZKq1c4xCYzK8SFRCMeuDmI=;
+	b=EWY85cv1LRxy5dWLkmNVYMCYaksUU78lVk2DTo+SNYi/qTXEPzOnqvFS3QOO8SsHpgmq
+	 FCedNrqZNuop+4h1+4YIApFlcU1a1C4fijTxtLsWjPAfftaIHi8OP0pbLzHoSj4vX2mVd
+	 2yll6od85yLw5WDD8YhStYDJUi/2RrirKaqjqF/BJmrXuLbgsYTHnAGQJzh8DYC0SS5Xg
+	 iFmC0pM7bl8NduJXBHgzma0rIH/29ynz69p45PyIREQocoybdORYEFLc8sMZaQKTd/06o
+	 qW27uU/FRzAolWcUKY/lZHr6H3YG8+qrmkkHfNDhNvVcKvpiopAOH1A36VkBWAOEKIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OReXMyoS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B1F606A327;
-	Tue,  1 Dec 2026 01:12:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90EE21F00893;
-	Tue,  1 Dec 2026 01:12:55 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id A9A63180BB6; Tue, 01 Dec 2026 02:12:53 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Sebastian Reichel <sre@kernel.org>, Hang Nan <2122295973@qq.com>, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261129-power-supply-epc-lockdep-key-v2-1-0aeb53501340@gmail.com>
-References: <20261129-power-supply-epc-lockdep-key-v2-1-0aeb53501340@gmail.com>
-Subject: Re: [PATCH v2] power: supply: core: give each supply's epc_sem its
- own lockdep class
-Message-Id: <179608757368.474244.5839104220828717898.b4-ty@b4>
-Date: Tue, 01 Dec 2026 02:12:53 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86C5606A31A;
+	Tue,  1 Dec 2026 01:13:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OReXMyoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8F81F0089A;
+	Tue,  1 Dec 2026 01:13:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796087596;
+	bh=l5rQR+Z6ZQwwm7t12ehHKZKq1c4xCYzK8SFRCMeuDmI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OReXMyoSM9RPjD467zR4i97+5Ir1S4AnjV/59vN3oXyEuDYIEoVQE4FF0yXPOhw8G
+	 WPJy9Zjvrw5EVcYHBmPrrrmcOGd544uI1oSmVY+vWYIC7pNPKnMrzLB1bNyJDOPl/9
+	 UGYyXY2iduaumWsTAerCGf5/CNuzhaOWhNbChNLIEA7T+RKkoalAUVY6gdesnfIEGP
+	 4LqloJdE6b4mej+qMZjSB+R+HI9HIzR0NhMOKVkoZz7ChAJeqRAWOMEczM9/zqGM9W
+	 NoUvFbpfq3zzz1kcdTMs7Ir5sStelN46KaXp99sKR08N/IC1Gk6NB3eP0GA9BkEEg8
+	 ceZWww7mVtxHg==
+From: SJ Park <sj@kernel.org>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: SJ Park <sj@kernel.org>,
+	rppt@kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	dmatlack@google.com,
+	kexec@lists.infradead.org,
+	pratyush@kernel.org
+Subject: Re: [PATCH] MAINTAINERS: add irc channel for live update and kexec
+Date: Mon, 30 Nov 2026 17:13:08 -0800
+Message-ID: <20261201011309.120094-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130195743.2953832-1-pasha.tatashin@soleen.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,31 +64,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
+On Mon, 30 Nov 2026 14:57:43 -0500 Pasha Tatashin <pasha.tatashin@soleen.com> wrote:
 
-On Sun, 29 Nov 2026 23:19:43 -0600, Ryan Brue wrote:
-> Since commit 9f7f7a859451 ("power_supply: serialize property access with
-> unregister"), power_supply_get_property() takes the target supply's
-> epc_sem for read. Every supply's epc_sem is initialised at the same site,
-> so they all share one lockdep class.
+> Add the #liveupdate irc channel (irc://irc.oftc.net/liveupdate) to the
+> MAINTAINERS entries for KDUMP, KEXEC, KHO, LIVE UPDATE, and PCI LIVE
+> UPDATE.
 > 
-> A driver that reads another supply while holding a lock that its
-> get_property() callback also takes is then reported as a circular
-> dependency, even though the two semaphores belong to different supplies.
-> sc27xx_fgu_get_property() does this with data->lock and the charger, and
-> a fuel gauge driver in preparation did the same with its charger:
+> This came out of a discussion at the Live Update upstream meeting to
+> help sync the Live Update roadmap.
 > 
-> [...]
+> Signed-off-by: Pasha Tatashin <pasha.tatashin@soleen.com>
 
-Applied, thanks!
+Acked-by: SJ Park <sj@kernel.org>
 
-[1/1] power: supply: core: give each supply's epc_sem its own lockdep class
-      commit: 7eea980e2fcc3c45235804c4824b88a1c0ddc3bd
 
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+Thanks,
+SJ
 
+[...]
