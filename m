@@ -1,123 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083477;
-	b=h9GzjZ3/t2483daHr7PCy9mfYZdMMXX2NCOaY7tjHX/X6mm7Dfr5dWif0WFDwiVGSrz5
-	 NDwCZW7W6B/6aH0gnJXaT6lgJzN/RC73xyYWKomdw/it8AoB5nEIFDOjE91TkBtMEpWYZ
-	 PM1ZBKgH/2BBobzn+jjmXbvuC+25YSEtZhfb6JyFXTnkl3vM8abZyflHoBS7pllWY0E1T
-	 LywzPFDdo7VQxw6CDlUgJKgH6/cMDtkfj1y1evVEvPfhoMXhw2Qpz1ob2nL0rzlQxSjs/
-	 fcg0u9pVmCBtqOo5q2bzvEESAmDkNFxizC0yQ3Um6IvsdZ/u8jzYpJvrDx1KE/ms6BQ==
+	t=1796083516;
+	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
+	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
+	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
+	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
+	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083477;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=qQB08N8nhku/+LIqYU6102gZCt12LndZBamzO3OC+xs=;
-	b=byoeGfM3fHWJogfxOTS17TljSRAM2jPkQgvTf98bZkrVaPtX1RUu9DVj22dgKfF3DLde
-	 h1DBkgZv/oQQxzjurunJeM06B2C3VaqgEWkPn8YAO18Try2OGz2rcroECD4de5JnvX5B7
-	 Rf8WqPu+58GlKO0VasmlXbrjhU9Paypj8gqviuWKqE0nyM6vj/rNbFGkkDWt0wFYnf9+d
-	 h97h4opqmqYuA3YYSUFhetLZtTlu2IC3wxPrprmoHe/+rDZvIPS0rzDCNmkGoiCeomicj
-	 SF3EBeCw8KGlymzzmsK7PD6yaWhYVLZ1GSSvH1nVduuVjX9tg2jSeKhgiGu6yI8rp1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
+	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
+	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
+	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
+	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NTDBAoF3;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SXNa2S79;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B91606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B91606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
+	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NTDBAoF3;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SXNa2S79
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796083475;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qQB08N8nhku/+LIqYU6102gZCt12LndZBamzO3OC+xs=;
-	b=NTDBAoF3dmAduyMAPZ0Z66Mw5MFKbbwuUv39bLq1Yb7b5eRCX39RS+2Kx8L8IGvQTrUm1I
-	gG9GKYQvronLArhfstNKACoHcYJuowL/4EU2cZiHlqnR11R86Q2ZxuzsnsDpUCodPXfItc
-	fj7rtbgsmlziHmgQi3RDFWn4hofKAxA=
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-349-gt4ICfuPPxO2086eIwn_5g-1; Tue, 1 Dec 2026 00:04:33 +0000
-X-MC-Unique: gt4ICfuPPxO2086eIwn_5g-1
-X-Mimecast-MFC-AGG-ID: gt4ICfuPPxO2086eIwn_5g_1796083473
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55c5caceee8so181810731cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:04:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
+	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796083473; x=1796688273; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=qQB08N8nhku/+LIqYU6102gZCt12LndZBamzO3OC+xs=;
-        b=SXNa2S79WuPbZLTzL6t8bT+C6KeF684Q/mo4u0mbgEzLJ1g4PNgrxDXOHmzJRZU1Cg
-         XclLrfaPTWP0XeZHFyvI3ktF2cc7HGh3D4u7fIcj5bAoVzpz1PhOKbtcv97BSuOHc8dK
-         l2RWlBANjwv9VglCyRDlrmKhX8oZeGqBlYYllIq7h/gRQF7fQ88g17SW5eO5n4r2YdgB
-         zfWy6emwRiueeAXHC5aEsm+7nYnufKqZ5L4ymPEtd8syZY2T7sR4Rbnoq0heEfANzvuK
-         RN66I51GknqKU6y6CEv6jpwFzHH+fb+9ro0TGTikTdBCrHFRZURsIH3xNBSTTPFnqiu/
-         aMbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796083473; x=1796688273;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qQB08N8nhku/+LIqYU6102gZCt12LndZBamzO3OC+xs=;
-        b=TG0NXjC/aIFFAsgDyeaGJ/BUUZ7p16uwGXUxx/b/Qr4jQtBWayViQl8RgE4Qys7YwG
-         Ek5tmlvYB+RxcNLh5WTTCOiYx0YdoeKGCUGQG9QVSYGeQhw1TiSRkTK4PjmskiWmUvyg
-         bdDXLVv1zu3Bqw1u2AkkqmWc693aMzFtjh0TGSCw7LCPcRPBc1h5elIIsvXShkQmPX9D
-         0pdYfl7LAGwL6trjcTc0lpG8hyFH84y95dXjl1RQet+pgmH7xmj9XSvcRXlZhKASnlo6
-         BDQeKCDeviOd/JV7kpgCdxQZ8gHm25/dCZUZQOU4bJs0byb9wognUVd2dLH4FmtfRjBM
-         BXGA==
-X-Forwarded-Encrypted: i=1; AL+hErHtHV1EPAu1xz94wxLy+euCqNlkd7myUKN0dCF6ytsk0HEL2lFf+PpxG4OlAED3kIUzBN7J10Qyj14BKYI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9f/TjsQkRXUtdqZ3e7zjvGWrjBknnrCsHH/75pA7qSJGhK7WEX
-	PouVDpS+mT8BAuqwDp8lofle6Qfg5SeEISLPFVPe1N4zjZRGU3yTb3BANc6jlj0hNUvWIgTu0Tt
-	60Gj7Xlk5iXZo61S3yCQgmz3mz8nxKXa5XMhamv1t0UM+fgaFvnnqElicxOSY9U/Chw==
-X-Gm-Gg: AZFdTZcrgZOBga4va35V3iP8Wv7mWTMAxccHxzrYGMM8uVJL/7RS78BotUIIb1rRQvN
-	nTa7SkFAofN2pP/KNr7Tg63WD3fu5lMNGUw1bEGER3hNGOfPVH4V79TSeEGx9gVei1FpWfZUaI0
-	cCAlMs5li2/RrcbfWaSkBkLhCBI4kNZCnOBf82S9uIdveb4Cqgj2K2PCr52TpK5MN0UbJ4x1t1P
-	8vXxIKnCLWRJ43fGRKjRSveImdmU4skSd8rzYxGuW1omV/tmUFuhKFOCs5gHVjZjlmzaCpzkgQ/
-	DeWXPY/Rj/8SgnZmXyAZtzUeiK6acCNSRgUkP8RE7FVOYbBKnbAmQFt0UGEUWiOxY8rQi2q/1t0
-	RN+vq2gFni2TRW+cQnPY3YUuX8+ddeA3TQ40Ydpdc3WWa8rgdRKJ9MpV8FCECBQHPIAxmXJhj5/
-	E=
-X-Received: by 2002:a05:622a:2587:b0:55d:2c25:9c77 with SMTP id d75a77b69052e-55d76a8793fmr662219651cf.48.1796083473148;
-        Mon, 30 Nov 2026 16:04:33 -0800 (PST)
-X-Received: by 2002:a05:622a:2587:b0:55d:2c25:9c77 with SMTP id d75a77b69052e-55d76a8793fmr662219261cf.48.1796083472658;
-        Mon, 30 Nov 2026 16:04:32 -0800 (PST)
-Received: from [192.168.5.11] (pool-108-49-8-79.bstnma.east.verizon.net. [108.49.8.79])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78812968sm296016381cf.9.2026.11.30.16.04.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:04:31 -0800 (PST)
-Message-ID: <b428ecca73fe06438bbf676e8ef1176999308fb7.camel@redhat.com>
-Subject: Re: [PATCH 1/2] drm/nouveau: Handle NVIF_CONN_TV and fix error
- cleanup in nouveau_connector_create()
-From: lyude@redhat.com
-To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
- <elkin@google.com>
-Date: Mon, 30 Nov 2026 19:04:30 -0500
-In-Reply-To: <f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com>
-References: <cover.1795106937.git.irogers@google.com>
-	 <f0db7ca640d19d1021b4031b08be426532425095.1795106937.git.irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	d=linux-foundation.org; s=korg; t=1796083515;
+	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
+	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
+	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
+Date: Mon, 30 Nov 2026 16:05:13 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
+ Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
+ <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
+ <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
+ <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
+ <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
+ <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
+ <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
+ Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
+ Bonn <jonas@southpole.se>, Stefan Kristiansson
+ <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
+ <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
+ in compile-time folded pgtable
+Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,76 +82,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-11-19 at 09:03 -0800, Ian Rogers wrote:
-> In nouveau_connector_create(), the switch translating nvif connector
-> types (nv_connector->conn.info.type) to DCB connector types omits
-> NVIF_CONN_TV, even though nvkm_uconn_new() maps DCB TV connectors to
-> NVIF_CONN_V0_TV -> NVIF_CONN_TV and the rest of nouveau_connector.c
-> handles DCB_CONNECTOR_TV_0.
->=20
-> Furthermore, the default branch returns NULL without destroying
-> nv_connector->conn or freeing nv_connector, whereas both callers
-> (nv50_display_create() and nv04_display_create()) check only
-> IS_ERR(connector) and immediately dereference connector on NULL.
->=20
-> Map NVIF_CONN_TV to DCB_CONNECTOR_TV_0, and clean up nv_connector-
-> >conn
-> and nv_connector before returning ERR_PTR(-EINVAL) in the default
-> branch.
->=20
-> Found by enabling Clang's -Wswitch-enum on an x86_64 allyesconfig
-> build,
-> with AI coding assistant help to audit the warning and prepare the
-> fix.
-> Build-tested with Clang; not runtime-tested on NVIDIA GPU hardware.
->=20
-> Fixes: 8b7d92cad953 ("drm/nouveau/kms/nv50-: create connectors based
-> on nvkm info")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-> =C2=A0drivers/gpu/drm/nouveau/nouveau_connector.c | 7 ++++++-
-> =C2=A01 file changed, 6 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c
-> b/drivers/gpu/drm/nouveau/nouveau_connector.c
-> index cc3caf8de64b..51580824df36 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-> @@ -1394,6 +1394,9 @@ nouveau_connector_create(struct drm_device
-> *dev, int index)
-> =C2=A0
-> =C2=A0		switch (nv_connector->conn.info.type) {
-> =C2=A0		case NVIF_CONN_VGA=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D DCB_C=
-ONNECTOR_VGA;
-> break;
-> +		case NVIF_CONN_TV:
-> +			type =3D DCB_CONNECTOR_TV_0;
-> +			break;
+On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
 
-Make sure that the formatting of patches that you send matches the
-formatting of the lines around it
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
+> 
 
-Also, this should be split into two patches.
+lazy drive-by comment:
 
-> =C2=A0		case NVIF_CONN_DVI_I=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_DVI_I; break;
-> =C2=A0		case NVIF_CONN_DVI_D=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_DVI_D; break;
-> =C2=A0		case NVIF_CONN_LVDS=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D DCB_CONNEC=
-TOR_LVDS;
-> break;
-> @@ -1403,7 +1406,9 @@ nouveau_connector_create(struct drm_device
-> *dev, int index)
-> =C2=A0		case NVIF_CONN_HDMI=C2=A0=C2=A0=C2=A0=C2=A0 : type =3D
-> DCB_CONNECTOR_HDMI_0; break;
-> =C2=A0		default:
-> =C2=A0			WARN_ON(1);
-> -			return NULL;
-> +			nvif_conn_dtor(&nv_connector->conn);
-> +			kfree(nv_connector);
-> +			return ERR_PTR(-EINVAL);
-> =C2=A0		}
-> =C2=A0
-> =C2=A0		nv_connector->type =3D type;
+>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>  arch/arm/include/asm/pgtable.h              |  2 -
+>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>  arch/mips/include/asm/pgtable.h             |  2 +
+>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>  arch/x86/kernel/cpu/common.c                |  2 +-
+>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>  arch/x86/mm/init.c                          |  2 +-
+>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>  21 files changed, 369 insertions(+), 140 deletions(-)
+
+afaict, this series is an unquantified speed/.text improvement?  That's
+a lot of churn!  What actual benefit are we getting from it?
