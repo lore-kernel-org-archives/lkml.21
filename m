@@ -1,113 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139173;
-	b=yHazoy7f1uxAaDC5q26M0E93k6/TU7qtlYoSNvZ5PRW+VZ+eD7izsSxGz9hIhg5mqB2b
-	 cdARNe0qrJv+Tbht995ZsZrgSrLJwWGxcWUrnOvzRqtsWbViHeVqK9OZsArw+oUfNBuU2
-	 t5yAtWLxaXeugqIVVjDX5Hjy1RPZQ1fu3hJvPITSgKKWhgqvAnezFSn3sWBpuRqUa+0qA
-	 tIm5bzZysdb1YnjBypn7BI3dTthHmY4jLdhrDdKoH2pjdaWFOLurZlNXX49VYcRf1Xtuq
-	 ZP2Xt5TwxCuwGPMvosLc+vXPfovdqDxCsJYF+y1LC3ySjIwKgngj+JXtMNp8UbLtDEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139173;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0scP7WOHMoR2uqPU1jCV2/yH7AQF6QZQBtPWwc5mB9U=;
-	b=5UI+wlWiT9WzvP4v04d4SZFGhHhiKU5/bqEdbCEhGdhanGJe2uf4HILI1Bk/ftuUEjM7
-	 R7kMszPSQwBCohGPeEeYA+Fl3uovA1KqXZ4eaAdZHoSATDpNYQL37LqS8rrhToPlhjVpY
-	 Lzr78Kuf9qUzS0rJqRoJOJl6O/SyqdrjJVGmPHMWF3iYyavp+sB9acm/1ovEpS5/VHcCG
-	 ipFQhgYjQfsomorpgiwjl3ixFDin8lbVDBnOCgEoheICIsGNtFQAZm3kPb4/AWV2ojfxw
-	 AlKTQIvj/VSqnvSzCa/E4iK29v1O1/Fn3IOozLd7K0+AtQrnuB2kAK6woDEYKMNTgkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="L/2/X+YP";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V3QdHFvq;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796139180;
+	b=rdznQAAOXSBLyoGfUpuzUeN8WNdHbh+y6+CK6iGMmSemrKuipqmBK4Gg3dwi1yLA660K
+	 EgsSWbhs2YcMP/ET0OOIxmeAeZioTX8bGpZ0AsAujOBShBY0GztnvRQs44g/tcqVkKnME
+	 /jI7GDbal6m+IZ/TyKGQ6BMTQBXbVQ9BGzJUfxAdXoZJ1vlQKzxNVE6ZhnrWI0ApSofBW
+	 FWSFCF/u8BlZYvtygFjiUyUjEzN7Ae1bM+BjIiVXlU5ohLYukwUUtgID8tkB6ySs83jYf
+	 C+5I8ini89mBYM8WYXa4GCB+Rk2xYe1xvsii97P0Gu7L8GcJxz/YeuBH+R8shz0KeKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139180;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=L4HE85hFnu+2Q5GxJfsE4qf6v6eCnwrlneVgDEXXzeE=;
+	b=ZhYcZkGsQyq86NhRcwxB/SZlAMXoGGhRPVG9AZmBIHJ0rDnVoFNAe5+Yd2+UHrvhxrDH
+	 JmR3TJWsNN/ZQvq/Gu1T4o4YadAalN8zAUTFg6n762TjJjwBzJDb9jWzOP1hsxZRZ5db8
+	 xGscFHvh7yrJexYGKK50M6sQuMugkAghy1ubyflmmla5s/qAzNvVfG+j2g5ylx6uGWAi7
+	 SxgQznPymS+wnYOpXOkuED02zWkn/WOqB6wLXDLi6chebIN2/nMrNV6Qmm7F5fGGrxZFs
+	 N13RRgKKLWZZJpzEb9oudByuE0Fon7kh8+9IvOEkjVpgyrO5JuhyNPMuUKIPKS1m2cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoKC7kzl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE04D606A327;
+	Tue,  1 Dec 2026 15:33:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EoKC7kzl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796139180;
+	b=jWiBdwq6znuaR2AV+8FmFQeoepQf7je1s/2l7mOJfpE0e2yHT3wejyly6gIxRSPX1i1l
+	 nt/awNZnOT+gl6cww4tyoms61HXzs6RiXwvCD7BrSgbanCP5PooRchODeJAm0/HGrYwjc
+	 jnK2B2D1/zpEcZCwrN9PR0QQkMKxmx6k71lM7NUOplg4+3NiPGg1Lh8knetDf9f6pNAsV
+	 eKZvzJgGXi95yDhJeHYtQbTWvXs1KjUtHukhLXiqOOCm/gqpfiRb0vn/QzEBc2h24xtmP
+	 5KUeKoiD9jbaT+Y77KIIcmh/ZYK/LvUtxyo0CXDf8zgFi2ZCi36Iu1AjmjXXXtZ19mg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796139180;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=L4HE85hFnu+2Q5GxJfsE4qf6v6eCnwrlneVgDEXXzeE=;
+	b=WmCFIs8EovnohdO8I6Se+pPinv/SOqORuiQbc8p+aKIv54qbUaIm+pojn7VuiSLAofTk
+	 SvaCWf6Zi/BOGJsExr7uHcvEPyVAvDGxOF7fFfKYlxhWjj4aYnT34wZtdxwEO8v7yNIo1
+	 v+6geNwvPedjlXz/LBPhSpsYzqFS/el8QPsiktUPkc5vfD+Am1rvo2hkCJrSu7i4ZbbdR
+	 lHkii5TwhcuRSyZNZ8FJYeroUBOgbt+imdC5lAHqFlb/70P4ElG1NF5fxqciwKHbnoSqL
+	 yVTyL9gbtDuL2AFSlvVMNGkM7Lm5TNRepos5Wg+SOS1UOP46uSEmprNqiqu6W3C9G7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC5D606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:32:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC5D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L/2/X+YP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V3QdHFvq
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F7WEm283864
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 15:32:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0scP7WOHMoR2uqPU1jCV2/yH7AQF6QZQBtPWwc5mB9U=; b=L/2/X+YPD8JJ+o7H
-	ueh+KpguQUWn6pykUvkh2bJPC+S3GCaueXsBbiMFnFY3xcMe1+nTRxFj6taRHlyJ
-	O9zJMBKHxIeOI1KLrwyK6bgZUpCqh9VSijPhs2gxHaxDtlnwAjwgQ4ctFkTh/NN4
-	0x2oAdE9aGF6oTAFZHieVAobm57tItfQN4leOgDmNUK5iChVygOJ3whDDSxMJzZe
-	Vt6z1Rw5dca4icmshLAFE/zLYt0bMCCjLW/UMUCe7GjbyWoh+8xe11/moTlK4aVL
-	a+jOQ6/yMiFrOys+PFDa4AJ5ch+ad+mhBU1rx8Baw3ktf5qom4kn1PxfoUTyGj4q
-	cc211w==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng1tcy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:32:52 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so11283745eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:32:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796139172; x=1796743972; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0scP7WOHMoR2uqPU1jCV2/yH7AQF6QZQBtPWwc5mB9U=;
-        b=V3QdHFvqeJjqiF2gcY3/QFWjRuyLanRE7+bnDm89WMAGtw/o9gLKOubeZP+7aqEJS9
-         BU9nxNclL2Bd6iNHK7ks4hQdgDxSruqWgYGYCQAo8i4SWrdugFd3wgRGRztjXPwKfZct
-         Rt8dg/DlPjoZdCVGCDJO7qYb9L3fCn+CvCweSQoNWbCJGw4NHdkY2JVSU1qvEqKCGAV8
-         6nw0SZrZ88dGDq5fyAuHD7Zwy8+WU/iz5wVA7dJs3bkfVYtm20eMSQLzxTRjfPsoWGVy
-         yeVntz8WoYEdcB0YPpCq584Pj0NVuiBm/opAb3WET/tWS4TYbDTNaWazur85RIXQoYOs
-         ND6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796139172; x=1796743972;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0scP7WOHMoR2uqPU1jCV2/yH7AQF6QZQBtPWwc5mB9U=;
-        b=L7xpwczyqndHI0LXFQzjHu8oHeGo9GxUs5aIKs2IXcJngdXR0KbOuTHH2P4hMqV1Tz
-         l9sfGqpXiFRi5HxLXVTixrMu4DMPiHmWVCBOtRBZxH7D/O3y8+kuvSA/GhsQxVAKDLAA
-         yemdJGIMMkJ0flxO+6FCTxIxFxSLk441ttckGxJR0OJVR2YOLLZCKeEFn/CrHJRgE272
-         DQRWdl+2YZNdfokq4idge4d2WWF90bktmcZJQ2MMn7RSmHQILXZWBKXeJH4Rq98+wLwI
-         61JyA92XDf7x5oCB3OeLOuqsx1CwUg8FiVFuSvd+GiAbqTZKPgl6tp95vepWnmvPQqAt
-         qQvg==
-X-Forwarded-Encrypted: i=1; AL+hErGgrO1JcST8Lgk/Gt4YOceNqz4ZAcQzKKJ7kbR+Fru0kHyf4t8AWn/0rbClHySldog558kIjDbIkm1qZO4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bbzryNlGP1PUNOeuNrQcL1Sl3S3ZzF/aSjZLWBmA6bkRPJqLe
-	9STP8DCvvEbZJYJaJ1O3tLPwcVQryrfsvuxzHoPImmNUEPTNFiFP3KwdLU55WJrjRAlN872E2XL
-	ToaD1G3v837IBOSITfj0OtuFLM3mkszp+5n7NlZW6I3dG9DCaDFfQiNnCOY6ZYr220MY=
-X-Gm-Gg: AZFdTZc/ald818a+eTJmBIAr+rQmIRk3Z8rdy9AZuA1new3Y3tkEIucV8LdgWwMDjtt
-	vgwuIaHhCdEtwWq5VzgqfhygefSOHRb2HjbyWrJxwIrRKgn1a1OfhcB5kpJDWv79CbFavPKjsTO
-	hZ8NWhFPfA7Sklcd8e0PdTAlU8OR18Uf+HmxtbQgMVzRoai1oUqppKSHw6YGvimuXjsiZAkmMPB
-	+Q8WwOxr54QbSCCa2vvJTvC2DHR0l+YEL6mqpLHbe8mN1BuY/Jzj8uo6/G+1xPKfgYgHpDrgj3O
-	YApDnPT9figlzcaF5fBgd0KsREW/3EZVnBytPCyEVKZjkeaUmRPjFugJeKA3BFrBfcZ3jTVplAe
-	C+fLFNDBzcqZrWcOOAAO7PtKbQXFabWUblV1KO0WfizQAMKWS2eZu5lpO/VeskPSZTS7zjFl6pE
-	AgXXtC
-X-Received: by 2002:a05:7301:1a85:b0:36a:79cd:12df with SMTP id 5a478bee46e88-3856fe5ae43mr36595217eec.9.1796139171518;
-        Tue, 01 Dec 2026 07:32:51 -0800 (PST)
-X-Received: by 2002:a05:7301:1a85:b0:36a:79cd:12df with SMTP id 5a478bee46e88-3856fe5ae43mr36595196eec.9.1796139170826;
-        Tue, 01 Dec 2026 07:32:50 -0800 (PST)
-Received: from hu-bibekkum-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm188496439eec.3.2026.12.01.07.32.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 07:32:50 -0800 (PST)
-From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 21:01:38 +0530
-Subject: [PATCH v5 08/21] arm64: dts: qcom: sm8250: Add GEM_NOC
- interconnect for adreno SMMU
+	by smtp.kernel.org (Postfix) with ESMTPS id 259861F00927;
+	Tue,  1 Dec 2026 15:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796139180;
+	bh=L4HE85hFnu+2Q5GxJfsE4qf6v6eCnwrlneVgDEXXzeE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EoKC7kzlDR6U0r1PbWXRNm27b18XGf4F8MWq52C85F9e64SwTAdXc/ZxQcILRRgwe
+	 lEk3eYhnWqKE/TzIF/5CkxBczqYA3WlwiEbk8hZdaJi0EN/ggNdzkXjy+fQm1kU2No
+	 Z9o3FChDqANjlLcxHYCq2fVHaxNEm52D/oxMz8DUKXmPRk1mWH8jqE++ovKxMHDKAG
+	 h1wSQZvV6XqcMAvubLHIt/tg76PT6ncIzSP3/LZyEV9eWdAnNZf2kCZO+Ik5jBUAyX
+	 X/nMxOZgzsOsKPM4U0xqLJ+U8UnhvGhubbVL8FVQKv3q+K4Frpgzv47yiP/hp4ZCBt
+	 CdWy5ldEvfvBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 700954EE74;
+	Tue,  1 Dec 2026 15:32:33 +0000 (UTC)
+From: Mike Bazov via B4 Relay <devnull+mikeba.sentinelone.com@kernel.org>
+Subject: [PATCH bpf-next v5 0/5] bpf: Check recursion per task for
+ preemptible programs
+Date: Tue, 01 Dec 2026 17:32:11 +0200
+Message-Id: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,88 +86,179 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-smmu_interconnect_addition-v5-8-4d22c4b85e30@oss.qualcomm.com>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139108; l=1147;
- i=bibek.patro@oss.qualcomm.com; s=20260617; h=from:subject:message-id;
- bh=GbBlFzcl0RbfTAgNexak/oyEDWu/ctyD5mqyQhwg3ko=;
- b=3RahCnBuYdgIbUKldEJGWwnWw7cHX+uTO5SHJSGNXbji+LTYjwAgO8ZsOfAtdzaKInyKP9C3w
- kF0XTfI3zaqBL62tl1ffzD9GnllOL6RyTNacA6EMtrOXfA9nAwqaE/s
-X-Developer-Key: i=bibek.patro@oss.qualcomm.com; a=ed25519;
- pk=DkrbE5dhskZJmBAKR5LygWRsAydEOSN+T0/YxNYxDLM=
-X-Proofpoint-ORIG-GUID: 6j2ynBgMw6RFKvkqPi0O3VCoPA-mYGT7
-X-Proofpoint-GUID: 6j2ynBgMw6RFKvkqPi0O3VCoPA-mYGT7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX99z1rS9V2ctc
- 8ed+h8zerXwQ7TAWbFpteA3vZog+BoJdXzTzlcb+aoO4gOj8vqUhGOQVql+brEEHR6+SqrzrVUA
- ypaik/LW6XoV1/29ef6S59fiYBRqNHzTiAMyLhW+OsX2Rt2BBscOmTx2BEB08HqHj1HGU+y6y0l
- 4fT6ogdjc8oiCexOCBaVEC/3lsouFJV9/F7aKS0Mnf4VXCWXvgCaZ7YpX+KOwnQIw7iMXci6b+j
- SItnYUJnqlJCLL2L1avMzrEHND+LwBNZQF49Bu/pwHhI5QQ1ta50F03EmgtUz1cv3Md6d+9i4Mn
- Nk6z2VlsDIsGhBLDw+CNrQ/Pxw0vgAuGEY6rKGaT7fZ+zPFyz1U3L9+EhYYFdXf137w0kFBYTKS
- tteAILlyh8o8UdDDI2XmXtVW7y9deWdT99aeJ25fZq+xPcSZNKOSE15c5yYsrrcOWFFU0BdW8JJ
- aXHePSJo3+PQ7V38j3A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2MSBTYWx0ZWRfX7qfGUPBTIqcm
- w8GaVPTrZ3dNqg2CYzjbQV58IGq/PiewM+jctznyUK4V7Qb627WevOb0/6OGmjJA0FgdKQqiTim
- wmkXnRZZ9LoSZQrrlg03W/NcEfn9fjs=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ee8a4 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=IeQ55TmpMpvzCWFLjAoA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010061
+X-B4-Tracking: v=1; b=H4sIAHvoDmsC/33OwQ6DIAwG4FdZOI/FgaLstPdYdgBbJsmGBoxxM
+ b77qieTuXEgacv/lYkljB4TuxwmFnHwybeBiuJ4YHVjwgO5B6qZyIQ60+G2c7yLiK+u54PgUXC
+ nnTYZWCggZ5SjqfPjat7Y8jzg2LM7TaxJyG00oW4Wk+JLZ8k0PvVtfK/fGMSa/LOR7oxrqJyyu
+ hAGxDVh6H3AZxvwVLevddsgt06550hyikrJUmEtVfnDyTeOzPacnBwLopKVBgcq/3bmef4A5ir
+ 6FWwBAAA=
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mike Bazov <mikeba@sentinelone.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796139152; l=7063;
+ i=mikeba@sentinelone.com; s=20261022; h=from:subject:message-id;
+ bh=ZAqVTPLDszRvVzEpzvZ9FeGJ1zhBzOpjIDSiz86cAV4=;
+ b=AJfEqFS5KyX8PeGr+ya5LfDAg583jpviC5GhzrX3Eixbg5JFpukung82ZAnLY8HSqwmGbHTji
+ KCy3Z8XzspYAGyjVRkPEPNADdM4ObzgyBoeLjCKY2VPV3lC2l6ErHiz
+X-Developer-Key: i=mikeba@sentinelone.com; a=ed25519;
+ pk=DBXcQ0qoCkgacRsRwT1JU7oOWpWSYuTyLiXMfNLcP+A=
+X-Endpoint-Received: by B4 Relay for mikeba@sentinelone.com/20261022 with
+ auth_id=1284
+X-Original-From: Mike Bazov <mikeba@sentinelone.com>
+Reply-To: mikeba@sentinelone.com
 
-On SM8250 the Adreno SMMU GPU TCU is a separate hardware block with a
-dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
-interconnect bandwidth vote, the GEM_NOC path to DDR can be left
-unvoted during sleep/wakeup transitions, causing intermittent SMMU
-register access failures.
+fentry, fexit, raw_tp and syscall tracepoint programs can be preempted
+while they run, but their recursion check is a per-CPU counter:
 
-Add the required interconnect to ensure reliable register access.
+  task A enters prog on CPU 0       prog->active = 1
+  task A is preempted inside prog
+  task B enters prog on CPU 0       dropped, counted as recursion miss
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Nothing recursed, but B's event is lost. Since 7.0, x86 and arm64 have
+only lazy and full preemption, so this happens on stock kernels. Our
+fentry/fexit probe on inet_sendmsg() and inet_recvmsg() loses 8,572 of
+8 million runs under HTTP load on a 4-CPU VM. With the series it loses
+none.
+
+The series checks recursion per task instead, and removes the per-CPU
+counter: a program is recursing only if the current task is already
+inside it.
+
+A program that keeps per-CPU state relies on no other run of it
+starting on the CPU while it runs. The verifier marks such programs,
+and they run with preemption disabled instead of dropping other runs:
+
+  - per-CPU maps, bpf_this_cpu_ptr(), bpf_per_cpu_ptr()
+  - bpf_get_smp_processor_id(): the CPU id often indexes per-CPU slots
+    that the program keeps itself
+  - tail calls: the target runs in the caller's run
+  - a private stack (struct_ops that request one)
+
+That also keeps apart programs that share a per-CPU map, which the
+per-program counter never did.
+
+Trade-offs:
+
+- A marked program can't be preempted until it exits, and a program
+  that tail-calls is marked.
+- A sleepable program with per-CPU state gets no protection; it has to
+  use bpf_preempt_disable() itself.
+- Every program that calls bpf_get_smp_processor_id() is marked, also
+  one that only records the CPU id. Per-CPU state that the verifier
+  doesn't see at all stays unprotected.
+- A run that preempts another one inside a timed may_goto loop can
+  renew the other's 250 ms budget, as it already can for lsm programs.
+  A fix for all prog types belongs to may_goto and is left for a
+  separate series.
+- Tracing, raw_tp and tracepoint programs lose the private stack
+  (patch 1). It is already unsafe for them: two raw_tp programs that
+  tail-call one handler let two tasks share its stack today. A program
+  with two 2000-byte frames no longer loads.
+- A marked freplace program can't be attached to a raw_tp or tracepoint
+  program that is unmarked or sleepable: -EINVAL.
+
+  1. bpf: Avoid per-CPU private stack in preemptible tracing progs
+  2. bpf: Mark programs that keep per-CPU state
+  3. bpf: Check program recursion per task via bpf_ctx
+  4. bpf: Remove the per-CPU recursion counter of programs
+  5. selftests/bpf: Add preemption recursion test for tracing programs
+
+Testing, x86-64:
+
+The selftest pins two tasks to one CPU and makes B enter the program
+while A is preempted inside it, 20 rounds per subtest. With the series
+all 25 subtests pass. On bpf-next 21 fail: B is dropped in every round,
+or in two_dispatchers runs the shared handler inside A and corrupts
+A's stack, and the freplace attach is not rejected. Only the four that
+check true recursion pass on both. On v4, timer_cb and ext_attach fail.
+
+The bench ran on an idle bare-metal x86 machine, used only for this
+test, to avoid the variation of a VM: there, the same kernels moved by
+up to 2% between boots.
+
+bench -w3 -d9 --prod-affinity 5 --trig-batch-iters 1000 trig-<x>, M/s,
+median of 3 runs, change vs bpf-next. Every run is within 0.1% of its
+median.
+
+               trig-fentry      trig-fexit       trig-rawtp
+  bpf-next     46.92            38.18            47.88
+  series       47.06  (+0.3%)   38.23  (+0.1%)   44.34  (-7.4%)
+
+Every trig bench program calls bpf_get_smp_processor_id() to index its
+hit counter, so with the mark they all run with preemption disabled.
+Most of the raw_tp cost comes from that, see the v4 thread.
+
+Changes in v5:
+
+- Enter and exit follow Alexei's suggestion in v3: the frame of a marked
+  program is linked and unlinked only while preemption is disabled, in
+  every runner. v4's split layout is reverted: the order of linking and
+  preemption has to stay in one place because of scheduling.
+- An async callback links a frame of its own on the stack, per
+  Alexei's suggestion in v4, so a program that the callback runs into
+  is checked against the frames below. bpf_async_run_ctx is gone, and
+  the async patch is folded into patch 3, which drops the v4 trade-off.
+- The freplace check is done in bpf_tracing_prog_attach() without the
+  helpers, rejects sleepable targets too, and logs why.
+  RAW_TRACEPOINT_WRITABLE isn't listed: bpf_check_attach_target()
+  already refuses to extend it.
+- A sleepable struct_ops program no longer gets a private stack: it
+  can't run with preemption disabled.
+- __always_inline on the run context helpers.
+- Selftest: new timer_cb subtest, and ext_attach covers sleepable and
+  marked targets.
+- Rebased on bpf-next.
+
+v4: https://lore.kernel.org/bpf/20261130-bpf-preempt-v2-r2-v4-0-bd28389dfd64@sentinelone.com/
+v3: https://lore.kernel.org/bpf/20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com/
+v2: https://lore.kernel.org/bpf/20261111-bpf-preempt-v2-r2-v2-0-9d8f6b952ad2@sentinelone.com/
+v1: https://lore.kernel.org/bpf/20261025-b4-bpf-trampoline-preempt-v1-0-198dcdc0c6ac@sentinelone.com/
+
 ---
- arch/arm64/boot/dts/qcom/sm8250.dtsi | 2 ++
- 1 file changed, 2 insertions(+)
+Mike Bazov (5):
+      bpf: Avoid per-CPU private stack in preemptible tracing progs
+      bpf: Mark programs that keep per-CPU state
+      bpf: Check program recursion per task via bpf_ctx
+      bpf: Remove the per-CPU recursion counter of programs
+      selftests/bpf: Add preemption recursion test for tracing programs
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-index 992284e64d38..3a368ef7c22a 100644
---- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
-@@ -3089,6 +3089,8 @@ adreno_smmu: iommu@3da0000 {
- 
- 			power-domains = <&gpucc GPU_CX_GDSC>;
- 			dma-coherent;
-+			interconnects = <&gem_noc MASTER_GPU_TCU QCOM_ICC_TAG_ALWAYS
-+					 &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>;
- 		};
- 
- 		slpi: remoteproc@5c00000 {
+ include/linux/bpf.h                                | 160 ++++++---
+ kernel/bpf/core.c                                  |  12 -
+ kernel/bpf/helpers.c                               |   5 +-
+ kernel/bpf/syscall.c                               |  15 +
+ kernel/bpf/trampoline.c                            |  29 +-
+ kernel/bpf/verifier.c                              |  58 +++-
+ kernel/trace/bpf_trace.c                           |  11 +-
+ net/bpf/test_run.c                                 |   9 +-
+ net/ipv4/bpf_tcp_ops.c                             |   6 +-
+ .../selftests/bpf/prog_tests/may_goto_priv_stack.c |   6 +-
+ .../selftests/bpf/prog_tests/timed_may_goto.c      |   6 +-
+ .../selftests/bpf/prog_tests/trampoline_preempt.c  | 383 +++++++++++++++++++++
+ .../selftests/bpf/progs/may_goto_priv_stack.c      |  14 +-
+ .../selftests/bpf/progs/test_global_func3.c        |   9 +
+ .../selftests/bpf/progs/timed_may_goto_user.c      |  16 +-
+ .../selftests/bpf/progs/trampoline_preempt.c       | 382 ++++++++++++++++++++
+ .../selftests/bpf/progs/verifier_private_stack.c   |  81 +++--
+ .../selftests/bpf/progs/verifier_stack_arg.c       |  38 +-
+ .../testing/selftests/bpf/progs/verifier_unwind.c  |  33 +-
+ 19 files changed, 1101 insertions(+), 172 deletions(-)
+---
+base-commit: 595782f6799a3eeed50b3dd1fb954cc8ce3689ac
+change-id: 20261111-bpf-preempt-v2-r2-f9f9a0dbd5d4
 
+Best regards,
 -- 
-2.34.1
+Mike Bazov <mikeba@sentinelone.com>
+
 
