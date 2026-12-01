@@ -1,78 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120898;
-	b=Q5Gqq9cRDDUJV5IoxXAFYhCDj2Bl7JvAywoljQmLLAS6rzlM64fgciCw4jJ17yB6iuSA
-	 8/u/aHbsLqRQtX75U2JlWLMvsYa6uatAS0cgL0p4SFJGUZ7tGismfoxNNdz7sVoPvYRHQ
-	 xNh2suXhnWwAhZm9aXluqsOnhdCd1LT0LC8Y+O2F72YFpXyjhseP9UoAfDLOK5SL84qEV
-	 2rpJswQhkEE+gE885bW+Gy6lTn8NFRSZ3CjQpwneZ3CoHU/J4zpOy2zLAXQKgj/fHLqkT
-	 eqbKF4igqARQlKFVR40JEPnAbW5g1dX56OdMlULEDCOijP3mhzTd33Acu15r4gEZIIw==
+	t=1796120900;
+	b=dnur51MhRfEc9xAiucpE4PHTOgBoMamA1MchDrxD+Pwmw63JP9VA2xwF7r3nUBs4a6Xi
+	 +PPwVggLPU+P+Nyu1qR+Cz5DNw9gSyql6Kw2hdTHHl7510VpJfl4PJQdymHZozzDgmd97
+	 OmRmamrEsXeX4nxNBPxeQQ5PucBb2dKuWuuQOTyv/P5INP5glDu760WdBXDrSH04YCPbM
+	 pvRUFXp6mGMGRRZn3mNqSq8zIw0P109FiNwIRk6EiJpi5jOOXZi1LjckcJbyTEtgq13tf
+	 lPzcZlKMHbW7rp2BTXkE0pGlPnUUXzPRB8Go8R0sIrGDuxlneuolDzugLXqDo7LIN/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120900;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=w4xrv3V2cl9oY+Tb13PKW1MZpxbKJFmVTuO59SqXRu4=;
-	b=BIyzZer2O86fWn39Dqo39pXw1ZryDWszy3LOvLvzhsP1H+XaavAMdcfZ+uyb7M4C4T0V
-	 0I9QycoE9sgwB1GV/yNkDHzHSPDIcO5DCYwPvPjo0DvhWygl0e2naZ3t/TrVgJTfLb+5D
-	 4+QiWKmXMTsn7IYzWVkr8jP5x41uI/LCFckSbsNmdi3egueHw6W/FS7okaRwv2ug1p2rL
-	 tIvTbmVn7iXVaJ+0a8YIgkNwqEnoTKCg6HLMHCtTeiroLFp7ueT3wlNE93aQT8sMVLIkz
-	 dvwx/GxgUUFhO+CD+uWQdrwNW6Cj71SY7NMv0gpxWdr503YpJ8C5l+BdU2TXczUeh6Q==
+	bh=KmG4uTv8p0dSd8insT2kNkv12q0sa5r5Dy61DzMAMhA=;
+	b=g85NPvS/WcjEiT6dOAGXeWBh1b9CIxVdaiLo1UJTxPOv1JZf2TwHAyWYfutfmTnfMssm
+	 7wKzhPRllXyQQ8nUFHJDuTJoC+ASwEokHxwaFWh5M4YimSf+xvsgQEVGtWNInolFC+zUb
+	 GfRUsUNKR+uxglWJ38deDpHj0IubVcnc5qwRUQF8K5a8JCfSiNEh3iOZNje69eGJjQ/1r
+	 NIVWd5oACK4BWOmRI6zlqrj50vZfx5GVll80bC86ZlbKM/nDanVHnUBPsihrInqTK60XF
+	 GdRl/bS7frm6PM5k8NYW4vna4mwElIY+sV8FIECopoowQYJpFY81+QE64w8n/8UOg6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gfnUSjt0;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RnU2L6bO;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PVu79bYa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fXwH2qpJ;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018F8606A32D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 018F8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC777606A33F
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:28:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC777606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gfnUSjt0;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RnU2L6bO
-Date: Tue, 01 Dec 2026 10:28:13 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PVu79bYa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=fXwH2qpJ
+Date: Tue, 01 Dec 2026 10:28:14 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796120895;
+	s=2020; t=1796120896;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w4xrv3V2cl9oY+Tb13PKW1MZpxbKJFmVTuO59SqXRu4=;
-	b=gfnUSjt0UvvZIkQdbEYD7VQCRO82NgOM/Eq1XHATq+EAUQiSJ5ufVwu1+RzlvoZ3j7Uqop
-	VgO+hkJZWMBRLgjFhaaThEx2LEUyYy6IcukGJgdC66Pr3Q+8stqsoHXbjNz0DY5lHOi4t1
-	tmkpjx6kmmpwObigRcZWSe7iGryOgaR5aMhWLdWdvrum/mb31RKvGrLwdnx5Mw4+KuxD0w
-	EWYQMJPoPCaW9yhHdz+zXRqBJimIOMFyyh1pDy24RHG9jvhgyFMxHCuThT/ATfhE4bFdax
-	my1voairSddZyH5iK5YdBPB6Z2/SU+3c6hH7eTqDBaaIOb06PSI/tRDTrgj40A==
+	bh=KmG4uTv8p0dSd8insT2kNkv12q0sa5r5Dy61DzMAMhA=;
+	b=PVu79bYarbq1Mb6HuG0YxyFQEsoZb15OuN1oH1ODcSDuWD82Y5XjxcUDxc+YKm8Q+tVNj8
+	zH0fSRZrJGG/ybBzYZ/IO3/RSe6T+rlHLE9uESpVtJuRVPZZjmyeNJZ8sU8nTnPJQowT4I
+	WaDAVALOPyjTsR6BZWJzXVmRNSgJW+IF5xVk7IR25vH7euWinm8i3vUHvvYBnH6yZkLBRV
+	SXLQIVv7ZTOo6N08o1VZFIo3qMX/LjQqmnzES+yNWBTpudQ4NnJweJ9X/kiyA5cMCcV04Z
+	8UVCuHIJJK0vEzIcoLOjQ/6Jvx8U2k8gNbIaarH6FbUW1VZUzwLVuTdMGoU6Xg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796120895;
+	s=2020e; t=1796120896;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=w4xrv3V2cl9oY+Tb13PKW1MZpxbKJFmVTuO59SqXRu4=;
-	b=RnU2L6bOp6Bn9IneQ87BmiyOdt7N8f6eBYvVfif59wjHtNnKMn8nhKyJq/GCcTsVKGzUul
-	5X78tl0n3oIVuzCg==
-From: "clocksource-bot for Ryan Brue" <tip-bot2@linutronix.de>
+	bh=KmG4uTv8p0dSd8insT2kNkv12q0sa5r5Dy61DzMAMhA=;
+	b=fXwH2qpJyI0QrMQqqFv1VKSSs7hAplZptzDDOZknSFQ0kEPgC0pVOBYEozSp5gTxyfXFnM
+	SoqOnCUK6DFq33DA==
+From: "clocksource-bot for Alexander A. Klimov" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-kernel@vger.kernel.org
-Subject: [clocksource: timers/drivers/next]
- clocksource/drivers/timer-mediatek: Enable the GPT irq before registering
-Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- "Chen-Yu Tsai" <wenst@chromium.org>,
- Luca Leonardo Scorcia <l.scorcia@gmail.com>
-In-Reply-To:
- <20261125-timer-mediatek-gpt-irq-order-v2-1-e9e793bd87d4@gmail.com>
-References:
- <20261125-timer-mediatek-gpt-irq-order-v2-1-e9e793bd87d4@gmail.com>
+Subject: [clocksource: timers/drivers/next] clocksource/drivers/clps711x: Fix
+ clk refcount leak
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+ "Alexander A. Klimov" <grandmaster@al2klimov.de>
+In-Reply-To: <20260526184105.18962-2-grandmaster@al2klimov.de>
+References: <20260526184105.18962-2-grandmaster@al2klimov.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,7 +78,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179612089344.1190409.2623314923819189935.tip-bot2@tip-bot2>
+Message-ID: <179612089488.1190409.9359008194861443091.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -93,68 +89,58 @@ Content-Transfer-Encoding: quoted-printable
 The following commit has been merged into the timers/drivers/next branch of c=
 locksource:
 
-Commit-ID:     805b1cae4d3d8f21baf1fef68b29b833001c969b
+Commit-ID:     c08ff564ac1fcbfd33aa3a14e3768b879df56c4d
 Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
-/linux.git//805b1cae4d3d8f21baf1fef68b29b833001c969b
-Author:        Ryan Brue <ryanbrue.dev@gmail.com>
-AuthorDate:    Wed, 25 Nov 2026 23:13:50 -06:00
+/linux.git//c08ff564ac1fcbfd33aa3a14e3768b879df56c4d
+Author:        Alexander A. Klimov <grandmaster@al2klimov.de>
+AuthorDate:    Tue, 26 May 2026 20:40:57 +02:00
 Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
 CommitterDate: Tue, 01 Dec 2026 11:10:12 +01:00
 
-clocksource/drivers/timer-mediatek: Enable the GPT irq before registering
+clocksource/drivers/clps711x: Fix clk refcount leak
 
-Since the driver probes as a platform device, the GPT clock event is
-registered late in boot, when PSCI CPU idle may already have put CPUs
-into a state that stops their local timer. Those CPUs wait in the
-oneshot broadcast mask on the hrtimer broadcast, and
-tick_install_broadcast_device() arms the new broadcast device to expire
-at once so that it wakes them.
+Every value returned from of_clk_get() is supposed to be cleaned up
+via clk_put() once not needed anymore.
 
-mtk_gpt_init() sets the timer's bit in GPT_IRQ_EN only after
-clockevents_config_and_register(). The forced event fires while the bit
-is clear, the status register stays clear, and the waiting CPUs are
-never woken. On an MT8173 tablet with the CPU_SLEEP_0 idle state in
-use, this hung the boot in 20 of 40 boots; with this change it booted
-16 of 16.
-
-Enable the interrupt before registering the clock event. The IRQ line
-stays disabled until enable_irq(), so the handler still can't run before
-the clock event is set up. With the bit set, the timer that
-mtk_gpt_setup() leaves running could latch an interrupt that
-registration doesn't acknowledge, the kind of pending interrupt that
-commit fc686d0037d7 ("clockevents/drivers/mtk: Fix spurious interrupt
-leading to crash") acknowledges in mtk_gpt_enable_irq(). So stop the
-timer before enabling the interrupt, until the core programs an event.
-
-Fixes: 7a097aba7255 ("clocksource/drivers/timer-mediatek: Convert to OF probi=
-ng")
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Fixes: f0b7fabec327 ("clocksource: clps711x: Add CLPS711X clocksource driver")
 Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Reviewed-by: Chen-Yu Tsai <wenst@chromium.org>
-Tested-by: Luca Leonardo Scorcia <l.scorcia@gmail.com> # MT8167 Sony PSC Mini
-Tested-by: Chen-Yu Tsai <wenst@chromium.org> # MT8173 Hana (Telesu)
-Link: https://patch.msgid.link/20261125-timer-mediatek-gpt-irq-order-v2-1-e9e=
-793bd87d4@gmail.com
+Signed-off-by: Alexander A. Klimov <grandmaster@al2klimov.de>
+Link: https://patch.msgid.link/20260526184105.18962-2-grandmaster@al2klimov.de
 ---
- drivers/clocksource/timer-mediatek.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/clocksource/clps711x-timer.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clocksource/timer-mediatek.c b/drivers/clocksource/timer=
--mediatek.c
-index 764c30c..48a9ebf 100644
---- a/drivers/clocksource/timer-mediatek.c
-+++ b/drivers/clocksource/timer-mediatek.c
-@@ -352,10 +352,12 @@ static int mtk_gpt_init(struct platform_device *pdev)
+diff --git a/drivers/clocksource/clps711x-timer.c b/drivers/clocksource/clps7=
+11x-timer.c
+index 63ae3a6..2fa7ce0 100644
+--- a/drivers/clocksource/clps711x-timer.c
++++ b/drivers/clocksource/clps711x-timer.c
+@@ -76,7 +76,7 @@ static int __init _clps711x_clkevt_init(struct clk *clock, =
+void __iomem *base,
+ static int __init clps711x_timer_init(struct device_node *np)
+ {
+ 	unsigned int irq =3D irq_of_parse_and_map(np, 0);
+-	struct clk *clock =3D of_clk_get(np, 0);
++	struct clk *clock;
+ 	void __iomem *base =3D of_iomap(np, 0);
+ 	int ret =3D 0;
 =20
- 	/* Configure clock event */
- 	mtk_gpt_setup(&to, TIMER_CLK_EVT, GPT_CTRL_OP_REPEAT);
-+	/* Stop it so that nothing is pending when its irq is enabled */
-+	mtk_gpt_clkevt_time_stop(&to, TIMER_CLK_EVT);
-+	mtk_gpt_enable_irq(&to, TIMER_CLK_EVT);
- 	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
- 					TIMER_SYNC_TICKS, 0xffffffff);
+@@ -86,6 +86,8 @@ static int __init clps711x_timer_init(struct device_node *n=
+p)
+ 		ret =3D -EINVAL;
+ 		goto unmap_io;
+ 	}
++
++	clock =3D of_clk_get(np, 0);
+ 	if (IS_ERR(clock)) {
+ 		ret =3D PTR_ERR(clock);
+ 		goto unmap_io;
+@@ -103,6 +105,7 @@ static int __init clps711x_timer_init(struct device_node =
+*np)
+ 		break;
+ 	}
 =20
--	mtk_gpt_enable_irq(&to, TIMER_CLK_EVT);
- 	enable_irq(timer_of_irq(&to));
-=20
- 	return 0;
++	clk_put(clock);
+ unmap_io:
+ 	iounmap(base);
+ 	return ret;
