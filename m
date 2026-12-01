@@ -1,54 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137351;
-	b=3VBrZbnqsNrSc1fKoPGyl1FpI98/9aw4aHU7iDN9R/s97jMZwbWdzhzcIm2zIZokflPE
-	 2JDa7H66m8l92Pap1bFDE0ufhyTNNt5mxm2AtistNkzTERQhS8sIOz9TIBHEmX+M2AHqz
-	 r5ThSFXr9vqYGRU8wmk1PeVmpMNO7NctWK4wOWP9acBUPr7xoEhomBt7o+PzTePv6/E0V
-	 LLwyeResY84av32qKdQ++8xwGFRMJGj56DeunsnAQ84m2pMZA56trMpDNprODMlRcEkTk
-	 STBLB2nPg+ycsKeEd6iyXCjTb27AJOC4FziCPTTh/u0/nMFwARk0cOTQ5MACHltoAUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137351;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=;
-	b=hQgRT8rmve8W2vA/W3necJypQc17qkngypTba/1QctVmT6zDg+jRumFuRHY0oWK05iKi
-	 Z1KRgu5FXdwCRqClWswKzTdY7a3AxKa6KdZu+LTGTw/KJAPLHLNpX++ROwCrZ4lLOdac8
-	 Vc1VKJYMILdo06rTso9IxRJJWUTTSjTJ9WW1AnZaKIAiUn5Sn9tnj/KZ0PEuvUs8Hrrs2
-	 g9JA7FzFN9Un40Kk4UZJOrp2BnRI7VL4m3T7OprxGa8m1Q20gbvZiVANlziwFXsAQ+I4z
-	 SNwODIMrUHPpu//yHl7aVs99WcbqfzOqfqXMnJ4J8UysZySEaqSBEIOEASh6ZAjHLKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h62EuWi5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796137354;
+	b=hddXkZekVh6MujqoP2n/Wq/jx2KOZ116wQlPTd+qmUkd5/xaSIlg/eH4w9G3UnFVsvVL
+	 TJfubkFcw/MG+Rh3Hfjx/38aCfdyhxoZVI9dsLMKdhw6cCY2iX7rPmwSG6c0g78PJnXvb
+	 /cW51zdPwpdH5pO1pEDGp4yNlIXGyRiNhFmxsBWDDMVSX6bJjE2+n6RBsf+Dt8q+rwWe9
+	 vkygdGVcLtLQAqCrqgRyDvXBc6ZQQqEhWfqYtBVBn7U9ImJ30AZGCrGA052dj6695/Jrk
+	 r1oEMTqvkfZESzE7oDnRSHaWw38RcbkzliR6qaVbec5zXr/GlwJyFr1uBWfvPcjMS3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137354;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=cEbkUq3u5dINq75+nl9lemBZuc+avZVGGNBHVztKkck=;
+	b=LfTVUueijIXbdD0oZyhEQDYikoFTfE8zxfIo51tBYVjqNinUWItDSs7gDZgx4h6g4y7L
+	 Bwo7VAjwKPOtEAhDWtX1io9P7XUP5lvGzqijdF/6Tn+d2eIS/LFaXMAIcVyc8EW9Mw7Bm
+	 g4v7SYqKdiISRM/R51L3KKiK0Z/0UCmS8t35Wr4Zrvi2pQk2rvmtnZyvXZGttDJTt2eGU
+	 JC4HBaHUilWpALdGC9hHXHExC4azdlPUtp58ukGJeMIrXxCmoqlAXB0HsjBLJSJTqsWFG
+	 cHWIEXrSAkw4aPhUF4GuaLh5twHK4rUQcy0d4qoKSSsB5wt65BjNDHc4D57zfg4yASQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=NbWgDIUA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FlBaZGxV;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9000E606A320;
-	Tue,  1 Dec 2026 15:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9000E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D2C5606A33A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D2C5606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h62EuWi5
-ARC-Seal: i=1; a=rsa-sha256; t=1796137319; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=lm/chbWzPzsp/4wYyuwVzkc5nB2cAxO3KuGKfgvOR9nqjRbprOf4NDa6YFRJdbA1Gn3/9tI50j9/V4fniBrzUcPaYcezRMOC7RfFm53PKKWr9Z+lKEpCffakW95ELtpkfL0YtlS+lLxOpm3CLflWnNha8Cpys3h8p1xB9N7TJ5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796137319; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; 
-	b=AnqI31l4Wee0GBBqnAJrCNSO11xt88PjMAn0qVGktlwrFDtlIc2xvZC/f/QwTtopXGPHtIlTNYbZNUReRmXE2P6kcye6v/ujGRI0PjND5IxFy8ayFcNjxnvEt9WNIJ0RoNy+SdE56ezShYFLloNIMxT7zi6Zsn58Y22aBNl/m1E=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
-	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=h62EuWi5SOALjtcHNlCPqfEmYyybIjB6jJNYzmwVhhOCjNT3KNsyQn0w7YpEd/q4Yl8f9C5O9JlePXO71J6n7Hb9BavaEGmUmOnlVH2JG2z14+rD3yrRZ+kGQL9ifgwNQpD9FcUCMmrYo936HrXVRZ4X6rcAOV56GYhLM4KlXoA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=LDN3q+g2db5nsQeAX54RyeenFS0QpTJ6ME5QS8mUzDM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796137315715389.57474457209366;
-	Tue, 1 Dec 2026 07:01:55 -0800 (PST)
-Message-ID: <11818069-341b-44df-8810-7c539c7e4c85@collabora.com>
-Date: Tue, 1 Dec 2026 16:01:51 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=NbWgDIUA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FlBaZGxV
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9D496EC0C66
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:02:32 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Tue, 01 Dec 2026 10:02:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796137352; x=
+	1796223752; bh=cEbkUq3u5dINq75+nl9lemBZuc+avZVGGNBHVztKkck=; b=N
+	bWgDIUAeimlpmXLPPqpwRYXuWk/zPRhIprUtL1YZpbH8tsjHzdPebIHx3N3gdEkn
+	E1fpD6Yh85cyGReD+9CIG3TSHcpAtBUcL2OaAGT9ss1bQwy9L4SZgHz4RoJxXCQC
+	XLbaDDph1EZz8UYfneqHRszf+nDIqS2jslrB1LySeljf3F3DHEdFtW3bLks5FDnm
+	9rJWq2dgVsfLMFipzEhIAzsdMBefI/4JNzv/IJQapdm/sNA6G42+OFn5ZAVcbr+l
+	BPG44dM+r5fQvweTWkVk/b5pFb3+6ywrIY7pb8qZ3JQZgTeSP5cx0Qm8I1p5zWmS
+	BKBoQ0BKINQ+Cv2Z3cGFA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796137352; x=1796223752; bh=c
+	EbkUq3u5dINq75+nl9lemBZuc+avZVGGNBHVztKkck=; b=FlBaZGxV27abhH0iM
+	Rqn1mo0p/drKJensbR3Ofp8RnMEc5rm4rb2Z+fVVMb7Ijb9gEIYX9Z3eWOvu7KXS
+	q1SGrzi/HFpEwdZv5mbVkyEPv9Sw3QoCQLb0RUgt8VSmBrEu2dLbbat+dqTQ3FFg
+	WBkwWkUku8eOXfT7RsGCYQIuM9HRmJ1EC8x1SVNpkV4oAZ8WhV3PuaCpevvZnHYz
+	6rCjTnQkBrQTwBcI3SM/t2oG+HRNdVwtKNCp3ip8e94sElUzk8STwvebmbCfT5wp
+	uRIDa70jz2C6Oio6ns9xEQ2OKFgeC20ypUDROrAQv28oVIN6nbMDZWAGMLr2z3oR
+	Cieng==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796137352; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:fj3tIc4f+XAbNUPXOFJAKkI/LRTGq+e5UQTlsle/D5RFo2J
+	33FmY7ERyWBQTsNO3s+an3LGDoMImc2pvM+Cwi95kKzCAxUNtoj+Lw8rLrj9Zc8U
+	47tXxQhRYId+YumVoQutm9c3ymyhoQ0wMZ6289dARR4h1JV8F2UwXK1xr2feDNl8
+	THrpMKMZ2QKbIwfpowg1aQhbVt6T8z++CGmtPlNqEmahQsiP0riSi/U6fPgcKSGE
+	GJrdzjKdrqF78JuwLFxacEu1yjIYUed1ihEV/czWvSCOzAG7lPmZU/R58Re2aHtw
+	FrjVjY4euHSzbiouJCQi6aj6hmpaKyS3JExlb6A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ubYiRmFVWoDjMtnA+6tOuFrXqvbZH56Hs4QnWOIwaZI=:cEbkUq3u5dINq75+nl9lemBZuc+avZVGGNBHVztKkck=;
+X-ME-Sender: <xms:h-EOa6dPn372poSv4LLUBmS5TZhfOVzeKljuocfJjNYn9SvBubrR5A>
+    <xme:h-EOayd60a2rewzi31dfz4H0aACeac4OJBs2ud2uMlnYlBI9nAHq5-AxeGHZ0LUC7
+    viGpDzpmsCvRaCZLsJwbsLfR_FnTsTbEoQLlN6cjmAj4cm3__7MksBp>
+X-ME-Received: <xmr:h-EOa01QMptdjO0nAtnX-RMhkdlUyB7Y-BxrLex2fQh1AELn_iLBg0TmQajbI_Be>
+X-ME-Proxy-Cause: dmFkZTFGcYYafCUWmV8iZGs1vTdq+To3yrvuNf5BT2b5uzVsN4U/ei2W5UHhUTYSPOHvRj
+    8yMMFWXStudgzj7mf0lE4EGyGbfUaltAEHSziVVZfBreCA98uRegSYsVZIA5qS/fpnGHFl
+    s+f2P7979fRH9xWS93A0PawLP2+OQK0+zXLsR3DGVlsUE37EMTjNGvzt38B6sG1LCPKiK3
+    dDPsG/ZtFsIQVELTjRiJPNo2JSjqJ0WDRq2VHV5YhhgPKW+cNPUz7wOZzjpp2QT8oiIOu4
+    KkS+mhUMumKp+aM9Se0lNOitKsIguCcaGcKUhbXHtHz8xPrvJQLCR+ELm7yTSiYpwCRHoo
+    TFUwGwm1Fb4syyKZ2DE6X+H4IPdE+GCBv+9GvQZZFwfvdu8nADMB6Z3uCwzQbaxxj0s59H
+    C5SysQ2FikyOEn+VjlMjMtjCEIqhPx1bpNT+25niwzKqbVCf/FH+8xgHtIhg/IWaYfqOCf
+    iX9qKPS4msutDDUYtaDjtzooXChFR9NAET48aDvRtlXsP6bekIUcdOX2QyH8SMMgrrgJPj
+    VhfF0IrEGR3ZR9QRLgPjv58zF2L8d+Mrq+y50mB/b/HRzq7vGkvsEfYm8tFJvmyarB3Qyt
+    axzQMXWtGE+SHRXEozlj/Wx8Zaz74o+oR+3VWC9IZIjBmkbVNfDQw5E3drqQ
+X-ME-Proxy: <xmx:h-EOa68xcgxUNxOHelWV_H_cLIOORDfJZD4LNBD9LZH20ORKnY28Ew>
+    <xmx:h-EOa558YUS6DdsfPWd1zEM_ynn4H7bGMDnCk3eG0D-s5Jn2p2dCMg>
+    <xmx:h-EOaytuUVZyQepv7Z-Z8wKgDjALe1MQDP_my3BZ-rRM0mxfh-hz9w>
+    <xmx:h-EOa73Dm4tQAUhtmbogAGohw5-nrPYPITPDB0qo9ZhKr5u0HyMGjQ>
+    <xmx:iOEOa4yjUI-P5EIg8_uWJeRv8AC_XhVOPTPzr5w_zituYXrWmlQX65Iw>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 10:02:30 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: huiwen.he@linux.dev
+Cc: linkinjeon@kernel.org,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	tj@kernel.org,
+	jiangshanlai@gmail.com,
+	stefan.chulski@broadcom.com,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH 0/4] ksmbd: allow request dispatch on an unbound workqueue
+Date: Tue,  1 Dec 2026 09:02:22 -0600
+Message-ID: <20261201150222.2224133-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
+References: <20261201032749.2224354-1-huiwen.he@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,116 +133,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: verisilicon: av1: Fix the reference scale register
- order
-To: aiyengar1990@gmail.com, Nicolas Dufresne
- <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-Content-Language: en-US
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-In-Reply-To: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+I tested the series on ksmbd-for-next 87ff512becd4 with the v2
+ksmbd-tools patch, on x86_64 with KASAN. Most tests ran on a kernel
+built with the series, so ksmbd used the new workqueue exports.
 
-Le 01/12/2026 à 08:28, Arun Iyengar via B4 Relay a écrit :
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->
-> The horizontal scale field is bits 16-31 and the vertical one bits 0-15.
-> The driver wrote the width ratio into the vertical field and the height
-> ratio into the horizontal one, so references whose width and height
-> ratios differ were scaled with the wrong factors.
->
-> Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Each server start used the queue that ksmbd.conf selected. The
+selection worked for "percpu", for "unbound", and for an older
+ksmbd.mountd that does not send the mode. The unbound queue showed
+the CPU affinity scope in sysfs. Unloading ksmbd removed the sysfs
+entry, and loading ksmbd again added the entry back. Writes to the
+sysfs attributes worked while the server handled requests. When the
+setup of the unbound queue was made to fail, the server reset and did
+not listen. The next start of ksmbd.mountd brought the server up.
+smbtorture gives the same results as on the base in both modes, and
+KASAN reported nothing.
 
-Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-
-> ---
-> Tested on RK3588 with five libaom streams whose references scale
-> differently in x and y: bit-exact with libdav1d, wrong before.
->
-> Developed with Claude (Anthropic), which wrote the code and the commit
-> message. I reviewed every change.
-> ---
->   .../verisilicon/rockchip_vpu981_hw_av1_dec.c       | 28 +++++++++++-----------
->   1 file changed, 14 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> index f143df99cdb5..3dcbd8095938 100644
-> --- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> +++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-> @@ -86,44 +86,44 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
->   	case 0:
->   		hantro_reg_write(vpu, &av1_ref0_height, height);
->   		hantro_reg_write(vpu, &av1_ref0_width, width);
-> -		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_height);
->   		break;
->   	case 1:
->   		hantro_reg_write(vpu, &av1_ref1_height, height);
->   		hantro_reg_write(vpu, &av1_ref1_width, width);
-> -		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_height);
->   		break;
->   	case 2:
->   		hantro_reg_write(vpu, &av1_ref2_height, height);
->   		hantro_reg_write(vpu, &av1_ref2_width, width);
-> -		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_height);
->   		break;
->   	case 3:
->   		hantro_reg_write(vpu, &av1_ref3_height, height);
->   		hantro_reg_write(vpu, &av1_ref3_width, width);
-> -		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_height);
->   		break;
->   	case 4:
->   		hantro_reg_write(vpu, &av1_ref4_height, height);
->   		hantro_reg_write(vpu, &av1_ref4_width, width);
-> -		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_height);
->   		break;
->   	case 5:
->   		hantro_reg_write(vpu, &av1_ref5_height, height);
->   		hantro_reg_write(vpu, &av1_ref5_width, width);
-> -		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_height);
->   		break;
->   	case 6:
->   		hantro_reg_write(vpu, &av1_ref6_height, height);
->   		hantro_reg_write(vpu, &av1_ref6_width, width);
-> -		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_width);
-> -		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_height);
-> +		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_width);
-> +		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_height);
->   		break;
->   	default:
->   		pr_warn("AV1 invalid reference frame index\n");
->
-> ---
-> base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-> change-id: 20261201-av1-ref-scale-3d240f01b6db
->
-> Best regards,
-> --
-> Arun Iyengar <aiyengar1990@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
