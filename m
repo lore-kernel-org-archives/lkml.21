@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128366;
-	b=v/vobvaNjRtuw4rc2jA4clrf0CdzTbOMqPC27JOye5YVewXDqewc7URvdsl7p/bfUAq7
-	 IMSFxp+kZgPoEzX1ecSoOn+qi5cxIN/5wOtUkaHvHUGZWnTJ5PkHE3WbvtdgakcbUPwP+
-	 pAnefllJPIrrHMPFfAEsMTDRO0tpK970uxkvlgV8Y6ip0SP9cKX2SIpRuVgPFcvT1a2xX
-	 L3yCYtcGX/QV3Osk7fAK1vzA94frToQ2WNRkdhDuhstfR9yFDiHMPsSqdYV1XucQYPAik
-	 P02dIUOchTN65ZZoeEM5IPaOngpHhgE9CkTtImIdOQP6TaioVKDhpdo8W1wo+Ov35Ow==
+	t=1796128600;
+	b=Q4Yvwn3HZw1XoEDPk8/LBulE+/xmM7CTU2so5eWXAeFwQ5r2T7pg8DFM+qYhNgHULqC/
+	 lYEt7+ijSdZ/88/dYCDVQ9OmttIJ7mrAtsAU3Uj5dHqCHlGOCx8gSKtjMcTrCEOhrsvBl
+	 ye/UdrjXZF3h9QGKl1TsAeajTZOckn1MZTFAQhN0neeIGnpJmLlaU6qhM/rf1htlPG5PO
+	 8VZ/ji6iRmRFmLr68UM6hpefhLEH4/4HMYcBYXNkhG8r1gI80KzN3yYFNnmMgoMJPopPZ
+	 3e1dmN/kjo0ZNNv/fdppncNAXYp3Uf/zzTAh+L5mez8yhijJL2ZjjLAxe8q66v4N68A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128366;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:Mime-Version:In-Reply-To:To:
-	 From:Date:Content-Transfer-Encoding:Subject:X-Mailer:X-Original-From:
-	 Content-Type:Cc:X-Lms-Return-Path:References;
-	bh=Bhwjuej1W7Wsg97pB3QngbNpUfRKMXdlJXMWWcO0Evw=;
-	b=3zuTTuw09I1fRujplrP1qT35kgN9DrP3sOKFV4FLB0C4O3P/htnm5avONlCaYGyEjC0h
-	 g1HUhM+QNUrdI2FOvsrpvWZOp7ZSBUswLkG38XDkc7evD+0IoaueNuvi6gzk7qkbYEE4q
-	 BsUG16dt3aK4Zcz6xLZmauSrJNTHIlFZraFMyhqLbVF/+RA0u6ooNKIxjvo8hh3WzM6vs
-	 ZBzWM1jZJPPhiKl05ssWfryx8JeZc/ZFDoTLU/xL4ouIM7V4Jq8Kl9uDi2mY7nnbKHmd/
-	 al/pVZqnNQN3AqUeFKbRH7Bfql5LFSec4btrkYsw9zm0S6l847+uV3m8JGCo/T4iRhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128600;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=rcWo4fBDaVZVkkRbzgg4BljCZhyaZTTTs2lzzIWK3RqvrDzfPLaLxEeK/2S9o9eV+bSK
+	 rKcDBUvTDbaW5K1Uz3UAm+xDZe5h+ts1FGMgdQVpaAHWM98wVlLEcqrhjrLu6DoMKNP1w
+	 dKD/+elT8kX6tk+/SmKJIIzW9xzci5+exD8VvIaDwCnffPC5hGZomjSmsYNuqeOPoh3Fc
+	 wpA2enqti06G3hOvy+CFUjLVYN9zTf10KW7AyZpGSITdRBJrXCHd57bLSH4zR+cQFG7qh
+	 OAPztUncV91Bu6CljbM/eCkaFHna4yLXqdKd2WA4JCWA95reObHBX3+w8E03dqIeJqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="EUmiLB/p";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B87606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B87606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB440606A31A;
+	Tue,  1 Dec 2026 12:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB440606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EUmiLB/p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796128361; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Bhwjuej1W7Wsg97pB3QngbNpUfRKMXdlJXMWWcO0Evw=;
- b=EUmiLB/pbkLKEkoEoWXjZ+G3R0vus67vg9i800hkB2BTZ8c65/qMLBOkkRYaprdQ/AWxXL
- FbbvMGZfac096J9pzQiC356cH1XcQgk//JyXTXwU5YrQyPS+PWEANs/UBKxdbGJWamyPYL
- ++JONAiekFkmIoOX8EEZPJ86FmHeNOwaCx8wOnY9F3rWF3+JBramxt6pdSvyZPWkoAofsz
- k0HjrJzW+EiskuMOUCINqgI0icUtoPlHVS/HG/v9W/s9Y7ruNaom0tGl6Cw4dD2KZBJyC3
- m89Dn2Pfijl8B14rJ56srlm/T7cjKAE0ELgy8QIG4o17br4ekl2iRBk8z6eFWQ==
-Message-Id: <20261201123234.85345-1-zhujia.zj@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=athIkcmn
+Received: from [IPV6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e] (unknown [IPv6:2a02:830a:f787:8f00:d622:eaa3:3dd6:8f5e])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 122C3534030F;
+	Tue, 01 Dec 2026 13:36:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796128597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=asbt3oDGjp6tpEVexhb2h85ioG5b5yUp2llE6JLy//0=;
+	b=athIkcmnjOZn8tgCwmqFEqjftHOxD8Pl4f7CfAQSo7UuVVXULYQJRubRpZTECno7zETYNl
+	uirkd2yok1FDBoX1cZfX5F7u5ToEUb4PLtgIOXe8mB0rsIhUCZsreHwsW4pllOaJko+yii
+	wAGrdTqXD3TluWOPiVr4pSLjXRs3kzE=
+Message-ID: <27873012-04b4-49e5-b8c7-48389d0d6b29@ixit.cz>
+Date: Tue, 1 Dec 2026 13:36:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,79 +59,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
-To: "Jan Kara" <jack@suse.cz>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Date: Tue,  1 Dec 2026 20:32:34 +0800
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/9] dt-bindings: display: panel: s6e3ha8: Adjust to
+ reflect the DDIC and panel used
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Dzmitry Sankouski <dsankouski@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Marco Mattiolo <marco.mattiolo@hotmail.it>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Petr Vorel <petr.vorel@gmail.com>, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20261125-crosshatch-panel-v4-0-120adc58e737@ixit.cz>
+ <20261125-crosshatch-panel-v4-1-120adc58e737@ixit.cz>
+ <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261201-annoying-mega-gorilla-cddeec@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN abort
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Theodore Ts'o" <tytso@mit.edu>, <linux-ext4@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Christoph Hellwig" <hch@lst.de>, 
-	"Zhang Yi" <yi.zhang@huaweicloud.com>, <stable@vger.kernel.org>
-X-Lms-Return-Path: <lba+26b0ebe67+9a8cf7+vger.kernel.org+zhujia.zj@bytedance.com>
-References: <20261201073538.33788-1-zhujia.zj@bytedance.com> <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
 
-On Tue, Dec 01, 2026 at 11:29:06AM +0100, Jan Kara wrote:
-> Thanks for the fix but I think instead of this special-casing of shutdown,
-> we should just modify jbd2_write_superblock() to properly detect dead
-> device and stop doing IO to it. In fact we have there such check:
->
->         /* Buffer got discarded which means block device got invalidated */
->         if (!buffer_mapped(bh)) {
->                 unlock_buffer(bh);
->                 return -EIO;
->         }
->
-> but it doesn't work for this shutdown path because invalidate_bdev() gets
-> called only after ->mark_dead() callback is done. So just enhance this
-> check to something like:
->
->         /*
->          * If buffer got discarded or gendisk is dead, the device doesn't
->          * exist anymore.
->          */
->         if (!buffer_mapped(bh) || !disk_live(bh->b_bdev->bd_disk))
+On 01/12/2026 07:05, Krzysztof Kozlowski wrote:
+[...]
+>>   properties:
+>>     compatible:
+>> -    const: samsung,s6e3ha8
+>> +    oneOf:
+>> +      - const: samsung,s6e3ha8-amb577px01
+> 
+> Just make it an enum already, to avoid changing the same lines twice.
 
-Hi Jan,
+Thanks for the review(s), sent (hopefully) final revision incl. change to enum 
+early :)
 
-Thanks for the review!
+David
 
-My concern with !disk_live() in jbd2_write_superblock() is that on an
-orderly removal of a healthy disk, disk_live() becomes false before
-the final sync:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
 
-  __del_gendisk()
-    bdev_unhash(part)                      /* disk_live() is now false */
-    blk_report_disk_dead(disk, false)
-      fs_bdev_mark_dead(bdev, false)
-        sync_filesystem(sb)                /* disk can still do I/O */
-          ...
-          jbd2_journal_commit_transaction()
-            if (JBD2_FLUSHED)
-              jbd2_journal_update_sb_log_tail()  /* retval ignored */
-                jbd2_write_superblock()          /* -EIO, no abort */
-            /* commit succeeds with on-disk s_start still 0 */
-        sb->s_op->shutdown(sb)
-
-Recovery could then treat the journal as empty and skip that transaction.
-(GD_DEAD isn't set until after blk_report_disk_dead() either.)
-
-Checking disk_live() also misses blk_mark_disk_dead() (which doesn't
-unhash part0) and EXT4_IOC_SHUTDOWN(EXT4_GOING_FLAGS_NOLOGFLUSH) on an
-unresponsive device that is still live.
-
-Fixing this in jbd2_journal_abort() instead avoids touching
-jbd2_write_superblock() at all.  When the journal has not been aborted
-before, there is no prior error recorded in s_errno, and
-jbd2_journal_update_sb_errno() would only convert -ESHUTDOWN to 0 and
-write 0 again.  If an error abort already happened first, the existing
-JBD2_ABORT branch still writes 0 to clear that error.
-
-Would you be OK with keeping the fix in jbd2_journal_abort()?
-
-Best regards,
-Jia
