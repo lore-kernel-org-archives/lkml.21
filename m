@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140276;
-	b=4Y+t2y7A6AwFgtfR56xru9E+3Va93aYpwgiLAas7PW+b7V6elah52gJY/vDEw/M3I5S2
-	 HdcUOeCvL686+V05NvHRGU8T4dQKEPH1mwxYU7QZbGEiPdYYMIZK8rY7c3Xfb27Q/rEn0
-	 PypQadze6irc9Z5qvDLzTVzULGf6fHf3m9p39jhtVE/YliVCcyzB5eXFF+pqY3SfwsOGO
-	 PtnMHmb1AMVQ9+u8O5Ni8gjQ6k/jdpkTnJqgSYMEKq3k1bpfE3SnrYXcHnn5U5MA3C624
-	 vC2WmgcVA9twNHOw1/343iauTJPY2yx7b6poCsHtphYZ13gG8mwJkjJDlt4IU0OxVOQ==
+	t=1796140334;
+	b=PVBrsgpMyPR31npt41a1OfNhGmtqRZ5jLMlQIik8EnTdQ25To3sLnU6Q+usFOiE0Yw5K
+	 YBgXwCqhTS5UcAKe2PGuQrsbnyBLPzOvaR+DZcCC0WVtvhPxQ75iaCtxcjB+iqC+4HEI4
+	 bDTW84gUmTGH6cQu2Yc4B2Fu6pQvoPT25QdNXAj7ARn5ps8tkvOWgh5uwV4Iu5nd8Jpu7
+	 zQie+yfRvoFJb4Q+tWu8Erw48ChlDRbwBVxZ6T9giGbnVacA4VnZWpHa47WAnSQu/73+M
+	 2HZ/HzawaAJV/584gSx/fxDDr6Ov8NzKv9UM4+x4A1GYMT04leI5+AyN43839Ll9QRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140276;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=mizxMracGmStkxn78hFoH2Qo0ftl9rikJRv5qqulYks=;
-	b=ewfVUKYnBKdO7rBntubXX5432m4lrzYEzdmS2AQzrhX3F6ZN3OdCJsgJgtIoPoFYwq7Q
-	 GkFOo8LvnUgcZ2UatPvZkFsJisC53FRYaLD7LFtnTs8L/6/0TFCM+dkTVaKoxaPXvXRXF
-	 tjDMMIRCFTQPN2mJX5ijFQsP/v9rmAdxlXZcis5i88CSLyNgzF3OLnTNsIzIE10qN8ZZ2
-	 So9uVncG5W0MnLB2LId3Wplgeq8Gc27Txk0mULLaP1MR5yAnFs0uYIcBDN6Jjkv6ieLbr
-	 +aZDX/yNsBM0Il/ExnDLSe9v1PNafV7vss69yOWaPkbv6i0mV0DXMeN52S4nVDAwQew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140334;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oVmajTje4c7jelyS5hWJFfvNcyr2zv1QkqdYS41/9p8=;
+	b=4Fuwz7QY1xDIcVvP0HgKqP4ycepYhpg2PVABh6/qfOsd7U3qMCfEItdbOhF8DbUmVI4P
+	 NQeF1xvPOsLbdBuE/LxVox0OryQmRPWoI1N4ZGV6niySUvpg+qFnFdKaPcG2A9qHPwMFM
+	 G1nAIZVB1zy2TFmaOTs9B1ZccvLQ9fBj8ju2V34s3jzot6/D/ZuHl7CdLK9bVRWXwefA4
+	 OUlHPppkdqTjrLeaaRA4czc0yrtbkF99jV1Vj3G+HkIhQPvsFGdKB7mpIOzFZiv8ncUtk
+	 qX9aMb0nylT2q1JYTaWPhA5Szuq2YTNcUB9Gb3p3VOBRLpN31oIzcNKVIaiJ/LGSDlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac+ApwsN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="imq6/40H";
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE57606A31A;
-	Tue,  1 Dec 2026 15:51:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5789E606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5789E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac+ApwsN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285181F00893;
-	Tue,  1 Dec 2026 15:51:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796140276;
-	bh=mizxMracGmStkxn78hFoH2Qo0ftl9rikJRv5qqulYks=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ac+ApwsNwTHPpLrHUPFs3gtYku/fsTVgEQMQFP2KxBgt3+FB2dX8xyTqFHHsOM+/x
-	 VgABSH1sPYNTp48jL56YrjLRkeCPri6OeU+dN7GuA9CNbYqw9L+/zn+X0+IXpp93uJ
-	 5oXhvWJG7k9We1/dHJGfYovstZ5P+zVovqFfxhzrbIZfRNqp18Gg6Jxp/MJue+jdLh
-	 maVwjUklmUV/sBhIhO+1NQAAuGxsRgandjh0w791nfxG2ix5nSnINSEwdAJiiGl4mM
-	 Vny4sYPXfDIgefyY4O+S4Jcl6GwU7fJuN8InyFiumCXvYrb65M1e72AHpQddJzBgOR
-	 4vVUstGCevhGg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>,
- Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
-Subject: Re: [PATCH v4 2/2] irqchip: Add Cortina Systems CS75xx peripheral
- interrupt controller
-In-Reply-To: <20261117-cs75xx-intc-v4-2-0a678f35e5f3@gmail.com>
-References: <20261117-cs75xx-intc-v4-0-0a678f35e5f3@gmail.com>
- <20261117-cs75xx-intc-v4-2-0a678f35e5f3@gmail.com>
-Date: Tue, 01 Dec 2026 16:51:12 +0100
-Message-ID: <87mrqpov7z.ffs@fw13>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=imq6/40H
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oVmajTje4c7jelyS5hWJFfvNcyr2zv1QkqdYS41/9p8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796140331; v=1; x=1796745131;
+ b=imq6/40H9WPtLkB+VdlUprAlLk7kReOJqxZb+O3LQ9BCSGUSSlY+gq21S+Veh5RflwFOGHgT
+ e8bl2OuJnHw0UxNVcCVQ1J2AM0P2ybzfleH+cI1Fau7bymAmobFYL8FPZ5rBlDuMir3Xva18c2e
+ b06kCCJnDTYQKhZB8otrKMlk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b0c2709493f47483;
+	Tue, 01 Dec 2026 15:52:11 +0000
+X-Mizu-Trace-ID: b0c2709493f47483
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Ahmet Zeren <niko3x@proton.me>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Martin <martin@rfdeck.de>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 1/2] wifi: rtw88: use the rate, bandwidth and GI of injected frames
+Date: Tue,  1 Dec 2026 16:52:06 +0100
+Message-ID: <179614018753.510251.8580890911440773532.rtw88-v3-patch-1-followup@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <_-jqafj9upA_HGgDB7W69DAhBDhHL5LZsPmEyBUIiKcAj8ZjOz87zHROwhuzaO_fpMHK5F3n2Cs4fjwYGhOtvv3yPm0WDbx4mtyCKFuTUF8=@proton.me>
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-1-d79a5bd7f7b5@proton.me> <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev> <_-jqafj9upA_HGgDB7W69DAhBDhHL5LZsPmEyBUIiKcAj8ZjOz87zHROwhuzaO_fpMHK5F3n2Cs4fjwYGhOtvv3yPm0WDbx4mtyCKFuTUF8=@proton.me>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,79 +70,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 17 2026 at 23:29, Fil Dunsky via wrote:
-> +static void cs75xx_intc_handler(struct irq_desc *desc)
-> +{
-> +	struct irq_domain *domain = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct irq_chip_generic *gc;
-> +	unsigned long pending;
-> +	unsigned int hwirq;
-> +
-> +	gc = irq_get_domain_generic_chip(domain, 0);
-> +	chained_irq_enter(chip, desc);
+Hi Ahmet,
 
-        guard_chained_irq()
+On December 1, 2026 3:12:41 PM GMT+00:00, Ahmet Zeren
+<niko3x@proton.me> wrote:
 
-> +	pending = readl(gc->reg_base + CS75XX_INTC_STATUS) & gc->mask_cache;
-> +	for_each_set_bit(hwirq, &pending, CS75XX_INTC_NR_IRQS)
-> +		generic_handle_domain_irq(domain, hwirq);
-> +
-> +	chained_irq_exit(chip, desc);
-> +}
-> +
-> +static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
-> +{
-> +	struct irq_chip_generic *gc;
-> +	struct irq_domain *domain;
-> +	void __iomem *base;
-> +	int parent_irq;
-> +	int ret;
+[ ... ]
 
-        int ret, parent_irq;
+> Yes. I'll send a separate mac80211 patch so that
+> ieee80211_parse_tx_radiotap() also rejects the MCS, NSS and bandwidth
+> combinations that 802.11ac doesn't allow, like
+> minstrel_get_valid_vht_rates() does.
 
-> +	base = of_io_request_and_map(np, 0, of_node_full_name(np));
-> +	if (IS_ERR(base)) {
-> +		pr_err("%pOF: unable to map registers\n", np);
-> +		return PTR_ERR(base);
-> +	}
-> +
-> +	/* Mask everything before the chained handler is installed */
-> +	writel(0, base + CS75XX_INTC_ENABLE);
-> +
-> +	parent_irq = irq_of_parse_and_map(np, 0);
-> +	if (!parent_irq) {
-> +		pr_err("%pOF: unable to map parent interrupt\n", np);
-> +		ret = -EINVAL;
-> +		goto err_unmap;
-> +	}
-> +
-> +	domain = irq_domain_create_linear(of_fwnode_handle(np), CS75XX_INTC_NR_IRQS,
-> +					  &irq_generic_chip_ops, NULL);
-> +	if (!domain) {
-> +		ret = -ENOMEM;
-> +		goto err_dispose;
-> +	}
-> +
-> +	ret = irq_alloc_domain_generic_chips(domain, CS75XX_INTC_NR_IRQS, 1, "cs75xx-intc",
-> +					     handle_level_irq, IRQ_NOREQUEST | IRQ_NOPROBE, 0,
-> +					     IRQ_GC_INIT_MASK_CACHE);
-> +	if (ret)
-> +		goto err_domain;
-> +
-> +	gc = irq_get_domain_generic_chip(domain, 0);
-> +	gc->reg_base = base;
-> +	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
-> +	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
-> +	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
+Ok thanks, one note: the radiotap parser can also accept 160 MHz VHT
+requests. Minstrel's groups stop at 80 MHz, so I think the common check
+should cover the 160 MHz combinations too.
 
-This sequence is racy because the interrupt domain becomes visible
-_before_ the chip has been allocated and initialized.
-
-See lan966x_oic_probe() how this can be avoided.
-
-Thanks,
-
-        tglx
+Best regards,
+Luka Gejak
