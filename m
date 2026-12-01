@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138669;
-	b=HP43YeP3Fk9cC/wjUtQcj/vw0EX1SzVbLRxazGsCBdjLlPeXm1QrT6d9oKN/sHHPvreU
-	 OleNun/BQjMc334XVBPkuKBxDUY6Enntp3yJfv5FZzwXyMDPsAIw8UxyeVUL+aK46T8m5
-	 E1EcjrbpI5hQAn/2Ans0MOOe6gDWYF+HC+XR/NhRB9dapZYZLMDLU1i/CDyuKz/O1q777
-	 9F/qRE9V0yOyVDxkrs/F3VlGGpAzygkAlxvVV/+VF99SOYujro7qybdMTmk9LcTaJ12SV
-	 VeywI7mT2Vl3Sx6+o3R0k+kypkYL+C1NuzpVw4ctlmYKrt9AGTXIPtnFOmmaPMYJXEA==
+	t=1796138682;
+	b=AADx1/6UUf0NV3mLnybn9jBvbfPFwCF/OUBz+Wai83afiD4dFVSXBSB06RVDkPF6k9LE
+	 1CLB7y9SKV1SqfBpG19A0eD4uLcsMTyVa7M3LURNHEXPyE/DrR48YYGXE8VCrIW6cOCj9
+	 TpntTdWjhm4AytMKVPZv5pB59U6Psd4EEUSnLdkhOY5Cj1ZwGWrGwMVhWddni9gE0PxbV
+	 zwUL+nFWIYhkC1kSnyeynoHtPEr5xGJ4REVkDnXM0+VCqBl+p+87mv3VCxdXYb/s8HpxD
+	 qGTXLI4g5GVLqg/UowyZjyYcI8Gdh7ge67Ryxh5upeZkgUyaai8uD10QdnMKrYpzJeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138669;
-	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
-	 References:Cc:Content-Transfer-Encoding;
-	bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=;
-	b=VeHll0sFJfnZptgvWOENG6EMzQmrszGd9FkTGrE2VzubFjdM5v/rdfmHOBqCiWSNhhtr
-	 V95fzF8dyJg9DCZ3rasfqFzalPbXsa9erRiZJDqK4O+G5QXA2EZ7+C/aKcqSqLWFiAQGK
-	 9+PN3aAp/zVoNeiIlODLMO7BHorjj5uZt+mwiFdIy9eWT53wTwC27nz91C6bCMATyjEzb
-	 YJS8akGCw3u/pFNb2PhaOqqI1bdWDDegMhjcWmYzwctEu7cA2bCdFovc4rAtgiJ2vYj6x
-	 pCbXjwn4B/UZtmFIeT5HPVNhkULPfEsRncXRDdkIANkjJic6Qze+5SOKJix+YypCqHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138682;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=pdyDvoykDkIuPzuEYKl1/GPMzJKwAqPI3P95POtmGDw=;
+	b=kfETZyXqDnR9e9rYEWSg5j7oZ48/SdR4bVDGGM0O5BhH3KaawHvL8VOD0CED98SS4CDi
+	 K0wr70q2z+wCU0hYQPFLMwR1hcxUuRvJpqwCpEAX3C7D0xtKqko4rJtW5iAsPW2mzotEy
+	 Bvy/A8b8VyhFso+A8Q7VubuAyULeGfZ1ONEqbbmRIQQK75CdESrYTlw0aFu3LOvHadeEu
+	 rV4RnLlJT3WABuJpPOIR396ztdVzJ8g0S4V08LmFbge2atHlFBdAbIdX/7Eix1cns7g9l
+	 pNbFhWxyBNzDtr7KSLZF8Le/I8chinsIgU1e5PG8appOWzoDB82Vg5+gh6w34mhjrfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX+US10u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=gHpUfgr1;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E508606A31A;
-	Tue,  1 Dec 2026 15:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C482606A31A;
+	Tue,  1 Dec 2026 15:24:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C482606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX+US10u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6721E1F00899;
-	Tue,  1 Dec 2026 15:24:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138668;
-	bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=PX+US10udgsBS5Jh2S7Ck/RghUfGWzE2xgHkIYoL8Vm50nue3bxnB3QGONBjDsoMc
-	 cixbsu1GvzGwf39MV8UWvt/N4rHiHNVY+EVZNdRmP27h75RyOQgCtdIvkzJu7DaA7d
-	 MU2BHZFRMz6Acx1+ZBt31/z0ljts1gP+zzXSnzja43Uc4NeMs67OVjGngCBoxApHHl
-	 1nON5MC2eGmWk6AUfjmX25K5X8I8eEunHv8kfxgE/NE8kR2dz1eMYky39ZjYODxcGN
-	 M7OB4a6zP5WNqZr6DXbP1tLzWFk9vVLMFEGwlgsX2rUAmPALa5MteF6RmTHrXjgVzK
-	 Lk5sx2q0SOLYg==
-Message-ID: <e060b62979964ff9432a75c2daf1172f@kernel.org>
-Date: Tue, 01 Dec 2026 15:24:26 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 29/32] drm/bridge: clear bridge->encoder on detach
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
- Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
- Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
- Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
- Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
- Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
- Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=gHpUfgr1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1796138672; bh=ZlRot+calxk1JQwij3D0Dd6TRMLb9Nxooe5JlddeVCU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=gHpUfgr1CIt3PUB+Mx2ejiWPzlsJh4WF9pACeTZ7kSF0AKCX1f6XU0+OaCkHPfave
+	 jX8KpD3b7cWMFFamCHoczusnGMQg1L4uL/lOs350dhZYx0+mwzPMdt+s+P2z7qFr1X
+	 qE+tnKbTOAQ0FcQrj2+ZdKffty7+KcMlKk/XXFZD7rvagAjbXzFXsDCAH1i9Wg93lM
+	 0uneq8gY5ru3YaqvR7Z4zQQuE3dJyV0R8cMTKUSuHSW/IzrFg6ApBfuR4R7+0eXQ1p
+	 mkLceJbMYIdYGmAazrV1N0Av2pqbtn3xGFFiaZvS+LDooas3xKB4jwhPUds/JDnOcO
+	 sYh1dPVkdnl3w==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 09C025FB; Tue,  1 Dec 2026 09:24:32 -0600 (CST)
+Date: Tue, 1 Dec 2026 09:24:31 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Serge Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	stable@vger.kernel.org,
+	Ozan =?utf-8?Q?A=C4=9Fdepe_=28NullSecurityX=29?= <agdepeozan@gmail.com>,
+	Forest Huang <foresthuang3@gmail.com>
+Subject: Re: [PATCH 0/4] namespaces: close two ways out of a chroot
+Message-ID: <aw7mr86BeyAbq64P@hallyn.com>
+References: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,17 +65,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
 
-On Wed, 25 Nov 2026 18:50:42 +0100, Luca Ceresoli wrote:
-> Attaching a bridge to an encoder rightfully sets bridge->encoder to point
-> to the encoder. It also sets it to NULL in the error management path.
->=20
-> However drm_bridge_detach() does not set bridge->encoder to NULL.
->=20
->=20
-> [ ... ]
+On Tue, Dec 01, 2026 at 01:37:24PM +0100, Christian Brauner wrote:
+> CLONE_EMPTY_MNTNS lets a chrooted caller with only CAP_SYS_ADMIN reset
+> its root to the empty root of a new mount namespace. That doesn't make
+> any files reachable but afterwards the caller isn't chrooted anymore and
+> can create user namespaces again. setns() requires CAP_SYS_CHROOT for
+> the same thing. So require it here as well if the caller is chrooted.
+> 
+> Ozan pointed out that joining a user namespace never got the chroot
+> restriction that creating one has. A chrooted task without any
+> capabilities can setns() into a user namespace owned by its uid that
+> some unchrooted process created and chroot() its way out. That one is a
+> lot older. Refuse it unless the caller has CAP_SYS_CHROOT in its current
+> user namespace, i.e., unless it could chroot() its way out anyway.
+> 
+> A task without CAP_SYS_CHROOT that setns()es into a user namespace from
+> inside a chroot gets EPERM now. Creating one there already fails so I
+> don't expect anyone to rely on that.
+> 
+> Both come with selftests.
+> 
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+> Christian Brauner (4):
+>       user: don't let a chrooted task join a user namespace
+>       mount: don't let an empty mount namespace undo a chroot
+>       selftests/namespaces: test joining a user namespace from a chroot
+>       selftests/filesystems: test empty mount namespaces from a chroot
+> 
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+Looks good, thanks.
 
-Thanks!
-Maxime
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
+
+Only thing I noticed is it might be nice if enter_jail() didn't need to be
+duplicated in both tools/testing/selftests/namespaces/userns_chroot_test.c
+and tools/testing/selftests/filesystems/empty_mntns/empty_mntns.h .
+
+>  fs/namespace.c                                     |   9 ++
+>  kernel/user_namespace.c                            |   9 ++
+>  .../empty_mntns/clone3_empty_mntns_test.c          |  36 ++++++
+>  .../filesystems/empty_mntns/empty_mntns.h          |  18 +++
+>  .../filesystems/empty_mntns/empty_mntns_test.c     |  85 ++++++++++++++
+>  .../selftests/filesystems/failfs/failfs_test.c     |  38 +++++++
+>  tools/testing/selftests/namespaces/.gitignore      |   1 +
+>  tools/testing/selftests/namespaces/Makefile        |   4 +-
+>  .../selftests/namespaces/userns_chroot_test.c      | 124 +++++++++++++++++++++
+>  9 files changed, 323 insertions(+), 1 deletion(-)
+> ---
+> base-commit: a63f17c4cacafcc9ff8c88651b42cd62b936d729
+> change-id: 20261201-work-mount-empty_mntns_chroot-7372785b88f6
