@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165069;
-	b=Gwgxf8qL38MhsivaRc65GwpXJCqDVZ6btueeH0MMlkAxgjOAv+VegmZvycuCEJdSrx/U
-	 +U5Az5UvEq5NSJ3K5CfeXiw2/EARxaaA9hqJ5RBuNjffJ8oNjOIW7vARtNfRthQya/zUa
-	 5xI3lvDAyGq06pf/gbTdUKuPC2Vt5T7lWjgBNMIvhG5surLeJBYStAyWsrn2jiPvSiRac
-	 g96x6ZbZH9dfU2k1mfYF4MaJYXZoF8LXff33Id3i+LYAgcRBTVjV03H8O+yMSb/PjOIBd
-	 HMCUuiFQRckNLs3tnU6JLvwhdRxxHku7bAEJyLxAdnBuvTggiwD9HS55RRUQ07Zsy3A==
+	t=1796165118;
+	b=Z3JQemchoXOV6tYEJaGD4b4h6yEwfZ/wJE96Nev9Amfo89hwdmOfuTLGsBCAupd51cK/
+	 Ym/I0NSPWklCM3x1m5v1B8aX5+kj2ROXDjee72kH2dSZpnO52RdqVfxWNyc5QUc8TP996
+	 9cFkzf9kEDk+YS7+FJHm022pXjhvDAmrdPQreV0KyPU7670Ratnk3GnVWfVlIgIMBufcd
+	 w4hm+CbUsykZpBBX4PXzmEtQrfeCpoVYwCjQkqDQ7d/rfJR0+mQkkHPW46uozPTHLKGa8
+	 /b/AeTwz6HliXRa6EhZnskqBwZzJFfdq8xS5C8pv0ujQP4ZxJ84lgQTU9fip+FyJC+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165069;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pqfquJnr0OleDMSEwE6eu9xkXZNrze3aBNG2ETj6zsk=;
-	b=WGhX+/1m8DQ/IaukmSt7saxCjrJiitgaqIiGi2xIeiuudYZa3WEOIVHuL0jx7HrjETmT
-	 5exL1Ia/0Dd9idneWM0BJSCeUWs/cr2mIWKXGABhyJtGb7vqIPg4OYxas8NPLuYMMJAfg
-	 ITARPfoxDqdmP4HD/Yo/E/18+XN9WSKTgR5LTmpg29gwQ/MOAto3RZbsB7xj2R7vcw5CO
-	 4O9edTCe27U30e5oLvUhzc6OS+sgRb9y5rc3nR4FTIH3Yndy9r5cgaalcK3GU7JrJAomP
-	 2tnXNYSvbANPBEBwyQ4D16TeCbvi4FgakV2X6Zlyv9jn4tu2lUErLWuxFi2NJJSkFZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+	b=LFr/UXVLFNzvH54gkGcDQKP9FpZ3VlyiGotmxqzRRAmKS8NpmCOnvChLBhhzE5qic+lB
+	 nJC7LJaL/qlDV7ORUlE0RihjJmw0zcGzSldwDibw0cRJB1BvFA39af8t3muVSF60EmyGK
+	 UxseOdgGc5QLyEh6YbpBcOmBFkc+tMwrYIjXHwAAYGxybSMLoIyZOg97vWeIHuZnyTEx9
+	 ldwYi+g7lnlNCeRMP3H9lqawPqQ+TPqZxWcv7jvNtGa+8S4IUsV+y1OcZHFrIaW8GXxN1
+	 6HCRSRF6tYxFQN/Mb/w6rQhQM5zCKYQGrJIpm/Sj+gKbQnx8BJ/VrkFRKvB6+UHOiBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki2DaNBA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=ntJ2vrzH;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD23F606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C1F606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ki2DaNBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8B01F00897
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:44:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796165069;
-	bh=pqfquJnr0OleDMSEwE6eu9xkXZNrze3aBNG2ETj6zsk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Ki2DaNBAqqE062gl9jstjGuy5kHPnvSf6Qtjn7GTblAMb4byCo5yfflG2b9E+cleB
-	 No+5QEFbqyusZOToHz8vrXQ9Iz8H+w+gugGbfaXPk1KlL02Fx7OBODxxI294K/e/0V
-	 DAF8SUwDjbKFuhvUHTUfbV9puSCcrqElufQJgYLKM9jJBnEz9ze27Z1io/G+4bRZXG
-	 0GYUH/zCV7u8VLXK+IJpTDurAjaLNDtBA20Z6y6RF8VI1Xt53uPh3Tz6WB+cyla+6w
-	 SAEFoHdDEEANDufwJ7F+NHGshWasMNfxGTnDCJVuwRIJCk+3r+vxyWMChv8/eWrriG
-	 O5IvszW58YlIw==
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so2205539766b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:44:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFyxIK7hTx4HyInN6ODW6xw3+eESs2HL3N8B5JRE+PYdWWu6N0KFpSckrggO9Jdo5kFygvm3W0wUjJ0zTM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AP5ecp3uX8rJLti0BTbwqywxvvzA0OgKMet4H9HyrfvZyZ6EJ
-	acwqs6VequQUH4WLzFlYCjjCOvbkw7OjGVEfkPPO911hAZi8lvP7BabY0w1yikAl5fCsTlPG71i
-	yBdgmAac3CW0fp7I8i3JZTxEnG3TAvtI=
-X-Received: by 2002:a17:906:4fd1:b0:c46:7de7:e41d with SMTP id
- a640c23a62f3a-c51318a03d9mr3183736266b.18.1796165068012; Tue, 01 Dec 2026
- 14:44:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=ntJ2vrzH
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb61185057so78167015e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:45:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1796165116; x=1796769916; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+        b=ntJ2vrzHb12eomE8TweoBPvz73f210r7aewzQBFmUl+TV0T6SXFE14Z6pe9wOI2rL8
+         DjUuRBYpITUBu6liDTVWD7Z62M8JcE9hLH+wXIxPlpjNZpphEqPQGHschreoebn1qCar
+         lwxHXIKDqzRrWmAewYIMEYDRoXKa4DfZjm58rolRXnFdvssgWB03DQJSEu0dCl6lE0cA
+         kTqT10jZXGaKHyDWeO/z46amPaGvNs0dCD3jOxa1p5dYn+F7YutWm2qKQTBsyBL1kXkg
+         6Y+paHihKpAJSAoO0U+h7CqCGOXLzmY1Zg+tFADAHwIi0uTF8T46KSMwHZJdw5EA4HdZ
+         fhYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796165116; x=1796769916;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+        b=eBAcpiBeh7Hccp55OijIM7gnJwTl321HpFEtx8UH1g+dr0Jesnfvjufpi194lwbM6o
+         h7VVbK7UNWN9x8u+pjExHtebSirT8zFrvVqRUayYCziqggzlpyCNOFKwJ3qvhJC+GszL
+         cRp9nKVMaPbbXUToLF4DZvH4npB4vSsllwzQpQpGr9bi4XN74c9c7tcFckri6P42lTUN
+         ModUKTl5P4o6ItQUUZ6JBUZedkGPsdkYQDnC0pO6EkD3wB8aRQVhb07dVYDq5HkQqYCF
+         a1+NK2/m8pA+B4FZE8kFuXMjmlPQAvdxE40AYaGVsOtkdy1HMb9VfznF58PNAoB7HBfP
+         kQUA==
+X-Forwarded-Encrypted: i=1; AL+hErFvz3yUPRnmwWX+DiOeVMzShbL8XKYmxQv+FlIVXIiISIrr3eacmEw9LD/HE7+4yZ0q8Wtr5mB9bW9JWAI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rKLjAGHYHw/gEXp+r3PaE6e/TPgxfs2dK0t/yEyPXFNq6CdRc
+	O2mHCbuCinoKjHmE3HPZJhmdLHjbNG2ZwfQIrutb3MWrU5isytX0UUib6kFx/A8zXRg=
+X-Gm-Gg: AZFdTZcd/0SoGlfkIDfsbt2sEzWOgaDmrg13j5Tj90a3K9swf+oiAAEjE/ZYakoJGyb
+	C+iTEzi5aiYp9IdpMelIHTPFncx2DylKCu4/I3YFai+0PxVu54MKl70UUOkLOgfR60uTvPrpnzy
+	r8QPfqR4Qw08ezVXI26mNQj6nlTlfLp6RDFPOvXfJXKl7ya9evWK+x0f+UmWNEsrSpXVpPUA6U4
+	XoyRmDQ/c/poQDxHl7o3yuldYuL5Nx+EiLmI08FgzMD/ftnt5A7eL8mGaISqziN6uf8GeffUVn7
+	mXjsbdcM3yK3Tv7u5cWMTzx/+kx/jbPpMa9oXGaFFGaPbHAtnZEqXNcMttQWATaUc9kGBPcuM7z
+	NimZRNlMxEQglboO4AMUFO0XrE8Y3KhN7S/gj96hWqevRW6wbbH6WI2YwG3ittpFnJLfFGooMaH
+	49GpNAY6o6B64V/SqtVEgn5r/Lob1qqwImXQxUHeGEkNG0MlF80tciNi97qGBwK7UnWn+a1KbGJ
+	iYvsJegJ3ZVdi2vTMHdr8u5YG5iD4ZqGvd5W2pV+zKOQ6EG3qx4WF8odECN1o263Y1OD2BEhEGX
+	BYHxuLmwbNoturf7QBv4MQ4ByvNG1wwpLGWPKJmkes8OOELaX8/XvUYVlEJQ4xb8QWQ8Vg==
+X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr725564475e9.26.1796165113221;
+        Tue, 01 Dec 2026 14:45:13 -0800 (PST)
+Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm1014413825e9.5.2026.12.01.14.45.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:45:13 -0800 (PST)
+From: Richard Weinberger <richard@sigma-star.at>
+To: David Woodhouse <dwmw2@infradead.org>,
+ Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>,
+ syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
+ Tristan Madani <tristmd@gmail.com>
+Subject:
+ Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache instead of
+ BUG_ON
+Date: Tue, 01 Dec 2026 23:45:00 +0100
+Message-ID: <5hmscKuSR3ughce1aoesBg@sigma-star.at>
+In-Reply-To: <20260501110246.50647-2-tristmd@gmail.com>
+References:
+ <20260501110246.50647-1-tristmd@gmail.com>
+ <20260501110246.50647-2-tristmd@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,85 +104,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201032749.2224354-1-huiwen.he@linux.dev>
-In-Reply-To: <20261201032749.2224354-1-huiwen.he@linux.dev>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 2 Dec 2026 07:44:15 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-OQwWb8fH7bAposYZU97qrwLeNGrauJURfFGyzVzv=ug@mail.gmail.com>
-X-Gm-Features: Aa3M54rh3HM9g6zBuebJCA4WThXM7ScXPkQNPONGtMPDQKogObTCtJ0FbVV2Hyw
-Message-ID: <CAKYAXd-OQwWb8fH7bAposYZU97qrwLeNGrauJURfFGyzVzv=ug@mail.gmail.com>
-Subject: Re: [PATCH 0/4] ksmbd: allow request dispatch on an unbound workqueue
-To: Huiwen He <huiwen.he@linux.dev>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	tj@kernel.org, jiangshanlai@gmail.com, stefan.chulski@broadcom.com
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 1, 2026 at 12:28=E2=80=AFPM Huiwen He <huiwen.he@linux.dev> wro=
-te:
->
-> From: Huiwen He <hehuiwen@kylinos.cn>
->
-> ksmbd currently dispatches incoming requests to a per-CPU workqueue.
-> Pipelined writes on a single connection can leave the receive thread
-> and workers competing for the same CPU. An unbound workqueue lets
-> workers use other CPUs, but the cost of cross-CPU handoffs can outweigh
-> the gain from parallelism.
->
-> Patch 1 fixes a race that can let ksmbd accept a new startup request
-> before reset finishes restoring the server defaults.
->
-> Patch 2 handles startup failures in the current control work item, so
-> recovery does not depend on allocating another one.
->
-> Patch 3 exports the helpers needed to set CPU scope before sysfs
-> registration.
->
-> Patch 4 lets ksmbd.mountd select the workqueue for all incoming SMB
-> requests at server startup. With the companion ksmbd-tools patch,
-> administrators can set "server request workqueue =3D unbound" in
-> ksmbd.conf. The default is "percpu".
->
-> Single-channel fio throughput in MiB/s on tmpfs (schedutil, 128 CPUs,
-> 16 jobs, iodepth 32, mixed 50/50 read/write). Both unbound scopes are
-> non-strict (shard =3D cache_shard); delta compares unbound (cpu) with
-> per-CPU.
->
->   Size     I/O     per-CPU     unbound     unbound       delta
->                                (shard)      (cpu)
->   ------------------------------------------------------------
->   4 KiB    READ        294         182         243      -17.3%
->   4 KiB    WRITE       251         178         177      -29.5%
->   4 KiB    MIXED       263         146         199      -24.3%
->
->   64 KiB   READ       2583        1791        2171      -15.9%
->   64 KiB   WRITE      1640        1882        2013      +22.8%
->   64 KiB   MIXED      2194        1503        1834      -16.4%
->
->   256 KiB  READ       3119        3012        3127       +0.2%
->   256 KiB  WRITE      2183        3155        3233      +48.1%
->   256 KiB  MIXED      2906        3213        3239      +11.4%
->
->   1 MiB    READ       3398        3259        3413       +0.5%
->   1 MiB    WRITE      2047        3032        3091      +51.0%
->   1 MiB    MIXED      2859        3367        3416      +19.5%
->
-> The October RFC explored using an unbound workqueue for selected
-> WRITE requests [1].
->
-> As a follow-up, I am looking into an adaptive mode that weighs the
-> benefits of parallelism against the costs of spreading work across
-> CPUs. The goal is to outperform both fixed modes on most workloads and
-> become the default.
->
-> [1] https://lore.kernel.org/r/20261022092514.2590010-1-huiwen.he@linux.de=
-v
->
-> Huiwen He (4):
->   ksmbd: keep server in RESETTING until defaults are restored
->   ksmbd: reset the server directly on startup failure
->   workqueue: export attribute and sysfs setup helpers
->   ksmbd: add request workqueue mode startup option
-Applied them to #ksmbd-for-next.
-Thanks!
+On Freitag, 1. Mai 2026 13:02 Tristan Madani wrote:
+> From: Tristan Madani <tristan@talencesecurity.com>
+>=20
+> jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
+> entry still has xattr references.  This can happen during unmount:
+> generic_shutdown_super() calls evict_inodes() before put_super(), but
+> jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
+> only clears xrefs when pino_nlink =3D=3D 0.  For inodes with nlink > 0
+> at unmount time, xrefs survive past eviction, and the subsequent
+> jffs2_del_ino_cache() hits the BUG_ON.
+>=20
+> Replace the BUG_ON with a call to jffs2_xattr_free_inode(), which
+> walks the xref list and frees each entry without writing delete markers
+> to flash.  This is appropriate during unmount since the flash state
+> will be reconstructed by the next mount scan anyway.
+>=20
+> jffs2_xattr_free_inode() already exists for this purpose and is used
+> by jffs2_clear_xattr_subsystem() in the put_super path, but that
+> runs too late -- after jffs2_del_ino_cache has already been called
+> from evict_inode.
+>=20
+> Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D44664704c1494ad5f7a0
+> Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version 5)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+> ---
+>  fs/jffs2/nodelist.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/fs/jffs2/nodelist.c b/fs/jffs2/nodelist.c
+> index b86c78d178c60..9af269b78b241 100644
+> --- a/fs/jffs2/nodelist.c
+> +++ b/fs/jffs2/nodelist.c
+> @@ -459,7 +459,8 @@ void jffs2_del_ino_cache(struct jffs2_sb_info *c, str=
+uct jffs2_inode_cache *old)
+>  	struct jffs2_inode_cache **prev;
+> =20
+>  #ifdef CONFIG_JFFS2_FS_XATTR
+> -	BUG_ON(old->xref);
+> +	if (old->xref)
+> +		jffs2_xattr_free_inode(c, old);
+
+jffs2_del_ino_cache() can get called under a spinlock, but jffs2_xattr_free=
+_inode() down's a semaphore.
+
+Thanks,
+//richard
+
+=2D-=20
+=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
+=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
+ATU 66964118 | FN: 374287y
+
+
