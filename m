@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796140140;
-	b=JpM9YKtK/hNZScgtkypPZxhFeTZBLII1EoAXrHbwrVnB8A2dYIAsGQoixCYy5BuxomMh
-	 xyFEVonQrUPasOI5RHAuP+qTZHAMolnb8DxGrDBvPpwv7oFzpPpPtunWtZ+CxfK77B3eZ
-	 tQkPZwjz/knwjVDHGChmifV9x60mKl1x/06OOlQ+x6ZWgiWK6ve4V6z79YuGI+mUowo3D
-	 hP6kcdexHc5dYbLU7p0fmPHixnSqUyaQpQfKocEq0zl593dQev0acCnxUEN7QUUAwNdll
-	 gNGKZ1TNA0NFysjFqhtzHKXqwhbbHOMicTR5WC87fnCFeXbdO7wYs4RZcZ+BqTYM6ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140140;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796140192;
+	b=OzaUhAE2hjQT1V+9cR1VZWZrF9SCiUfQwQW3juOkSaBrt1/azHUeiXdg+b3XaAboiyBc
+	 mAKC1Ax+hLPO9P/BAtufD80QszDjqJI2Wkw1TQBrKJnC9/zJyhwa6mJTeOZVD625ROVBc
+	 j5+eXoG4+OGhgM92axazQ1GxUFhPUFe+UX2NiriHg+fTj8+jtpoCmBAIHcGcXtzofMGU1
+	 zUmmHy22WLXsdrqovgpepFgipk7lgDQ0Ah/wz8FrBgUN9fpMPiZdXtILq1hyoOJEwOR5r
+	 KBnRLbCM9QDI8qp9KO2ZLViUo+nxRrB6fiqITYzrOWWW+BSXW0Yl4AxdGUeJtZHti2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-	b=Wvt0kFLML2Sk3pbApYLLWBbX5qS5rcE+bCmbgsI+TvplzKuFFiYWZj9K8Xb6jXUB3SD9
-	 MywhquvEeV2YOMzvlx/NqkDKAVFl8BsR4vgqOGPXArOX2qpTRdURcg7GLx5Bpy/M9T1g9
-	 S4NHVvlfAA5d20/AzURM0zbLhSXkx3KxmABlzqb+nV4PMBVaUaPN96blBMW4EAVsZiDIH
-	 VYI9Skc1MUhAcsjFjN9A7RRGyODClbHQxyVJjANJjSLZe/HmC/TyZXvzeFDR1ZyiqbGcQ
-	 +f3eMsHjCUZCy5rjl6sUMRR8a8YNnoL6Hsb6V/rxMAfIW8zHBtKHXziB3mUdTyncg5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+	b=xZP+tlo2TKDH0bYxx5mB4Cx9dz11He2WM8vBpsoB9wIePVu7TcB3x7OHycjJjPOM8p02
+	 u3JCPArs0Khzb2sAzg7LPeFBHMeXF6/+wP8aXF5ZKgeuVeYG4GbaXwUutHhoPbxKt8GkL
+	 SnEi7xaZpe3MoswNKi8t1hKI6Z4I2Jk9kdfmA7uG0UZiZdWefym7A14KcMu/TT8M7s15i
+	 EBYtG5+AQMsVR1tSA1QKAewRkYC10By1JK0M9ARER8Kb7IIGz+BdKpBaTTbfNdQRiNyyC
+	 k33pSDe46+YzeTj0Fxcyz5KQjvIeisGC7w8l2tQUAYjGuEEG01WxMlezibF34egCjfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9qHKZZH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyGRDh0O;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E469D606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E469D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE88606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE88606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9qHKZZH
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so15999522a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:48:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796140137; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YMd3lpG7Btp8rngmPhyhhoDsuEJk8Wb/DC0t02V54kPCMqBMLIdgUlVE2vNPQlBYUD
-         IO0U8gJtWIEJ56Oi6UAm3ktEGJeSKupG5d+ta4ZKYN9oSCbHrhdytxK9WLwmix6iyLkY
-         3N82NxyykjDakvtEKXS+tH6i0F1WEcNSo5nHQMkH3biJN2OXJ+spHs/2Tec+8zd7kT0z
-         F4M6P64DikQ/YQIdTFp17bZyOfYbfE7E8RiDwELeOzitHYPLsamIdr38jhHqaCvSKwCG
-         Q1IW7lSOJF8tUopjFTUr8V1N3KJXmWSrFpXlgs8l59pE/U8DeP8vxF/KzkzugdGTxYb/
-         bfJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        fh=YZrpvE7IRzwa+ckt+lzzN9RkySJgKhClGMKW/6pPEwU=;
-        b=ESb0znMiKPazXZ7PFpfxEvz4DyDw+TngctOsCIQ1BeJjhoXW+2Y97/6aC14yqajqmi
-         8W4S4152hE58opG99AoQnXUvQ0dhxMZVG7+HaUMLgyN9E66VKaeHlyuWk03u/6pFJGa+
-         TkraeHvZtwm00tM54glZ7xnoGpZxwGLHJPKNH68Rm8UO5jAlGwwO/m48UotH79Y0gaTc
-         U/6o86UFgd2rQR9GSrd78LWsml/hzUZgOnr/pylo0BnJVAiXfBFYXF1VetRPf8VR8TnR
-         mV64GD1Ao3SuQeQtMHMg/+KKcR9spLGSunOz7yyp1Mpl64HrBenoIbsiKHHalROqLhIr
-         p4qA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyGRDh0O
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so3045902a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:49:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796140137; x=1796744937; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796140191; x=1796744991; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=b9qHKZZH9AKIqaePOXLXkRXQ/2XqBa+w4vi7Ye8eZa9tVs0iLtMLO4moiTnvgr7y6g
-         8F4kcg18WKrwdvCDDYfNErQu4Q7YtukGqCgomrRIC7Iqr+475nVk59+q3HYH86FidS6Z
-         eI8rTqJETMXvc5JmiVLbtExHnnwtUTG05G3nzJWoCtOIciqmDpW/EBwArvDrT6nrrGkW
-         M5n9EXjyLT3/3P25zqDE5ujaxjeQkoxXb6ONCDSz/8zmyy3UrqSChm+Dd1256Gqigt/e
-         cMZJSdGOrRHCV1NgicG6nVXgU0iQn9LRXpHGldlFFtmd/jp0jPxRvCIGaSAhpEiC0AMA
-         0eNw==
+        bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+        b=jyGRDh0OpECx3Eq1thxoG8UakTd2OkBUCgNPvImi1UF1RVuv9qTeamcpzMR6Y0D0YE
+         wdcHsZGwv1H6WkHPxTJ1dHc1sEhOBowIxNqmQsbU8Uo0XrUJ2Wt7evFdrDkgnILHZTzP
+         0XhnrK4kaogC12oUK8bqqvGNRe3TprmuUdPfAVud9qJBXuBiCOW/XbFCovR0yniNMZS/
+         n7Q2nYiteMUEs3cPCTKvcmO3fWAxNqc4Dp8QunqarZTFZPFkY+daqvgWvWAQEXsNgGs0
+         Y8rUBuqhZCDbpmz2Mij2Ad7NLqQgtBXoXr5Nq2Ht9w7h7fn06adj4A2hvne6pB+t25J/
+         i1Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140137; x=1796744937;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=zXpRXMvSY5zsgDpUjk65FsnjalYiw7C6BwYEyc/A3A8HJ+diBND502+ZZ2lD9AzWwm
-         VLXWJLcJ7AWmlfFZapPBfWtlvij3tlOYs79amPrseiAiseOClj+tKuWcCI/SnvLXrQhz
-         XKGFiBibNiHSx4GQPnjCAoRjvSmO15L2mN6TBdzyUrb7+mi1u/i5jboaSVzgZvJs13b2
-         40w8i/tUtjc7WRtRdSvnjq4jm6t14Zj+UmbUhDD3mz3iNb7A5830KTZyZFkRFPfQAysY
-         2t6wUMbxz2t8MJFTosHUxEGvOPzk6NYQzTVLVlA0gNfsZauKwjvDR73WPXKeGm7GPfT1
-         GcUg==
-X-Forwarded-Encrypted: i=1; AL+hErFCL5oO8F51hSKbhYdVvXr7//qjdEpzYaXkJO8h01C21BvcTKJCSNCW/XOgsAUecE4UOgCuiFyOCQdBwLw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FSQM+9DwdXmDp1CaTOH0WaSA7bXJxlmHuX80cFaRYKstMPG02
-	hmvisNtauw/d5p4Ygy3dzDH4IXdn1aKFgjv8QFffq+p6zpFjakCNi/mKcx6Pwuc6k3P8ybvx82Z
-	6sbBM89fhhzkoHkRCUApBpBABHLblwTs=
-X-Gm-Gg: AZFdTZdV+ZwGO7JQqOO/8VwLt74t6xt1sKuV5+G14ZR+uAaWYXBcLUKJ0tBc5xtEwzS
-	sWltRoPwktarqkAQYvSYaE226u0PjBUq1a5trVufMO8joJPXLGR48dxl3uDClsCV9eRb9ZhVeY5
-	rflP78SczArJNKv+MJdGpkf6U5nt4EHyq9xysYltcgvJ5tI0PE5vc056xDqb5UjKXTs2/jpYdZb
-	vWGElNAvVqRJt80TqsgoDF+oFuI+yFurS4dsCyWoH+Blh5YrkUJ1Svg8i07FlscbD6z5/PBeSZE
-	WgSN40ziXtPQ4Wx3SOw0vRLWwQYivO1Rxgc5zFs67XTO9Zbtc/drsCb4y3L688UYOw8t5Eah2Bz
-	AozzXt0BM7PyivRU1LJJJiXYDedsetjnJjVGxDOLW9lIRX/BrG+PEdD2I
-X-Received: by 2002:aa7:db4b:0:b0:6b3:c089:5806 with SMTP id
- 4fb4d7f45d1cf-6ba37c7bea7mr18823509a12.4.1796140137370; Tue, 01 Dec 2026
- 07:48:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796140191; x=1796744991;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y5FU9oF6DrQU3ZcjCD1DpHY5GMURPSIZ4zsBM1NONh0=;
+        b=qt/mQA65ryT0Wn36HENZ3L9QMfl0aQK2LHjyFRCM+XQ0uumrqbucQ7Iq3PZ0wfefzW
+         boljEDLvkDfRWrGwrke6olDtSJaSLtVMME2R6/HxIH5xAGlJRSvLGstVvSmVz+5GPdLJ
+         rZXWdVC2DqaSoC/LJCVK6kRgGZOUmOXg0R+EaP2MpL/BpLvcF7f/exho0wo53jTDMVtc
+         JNmfyheoUHFkX0a45UYV43xLqki4jZkm2/x4tY4Hz1YtUCC1jbrEtEpj58D5tO9mFRSk
+         a3w5s8S/ik/OLWEaet6K4nqdYQs306ULKOHSEu8GhZvnTDLI9fXzO1JfrwCpCRXP541d
+         shDQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1f5FJSSXRXUeetV5fWYcNwWfaN4F2GMtCUqSndYZTLTFLES4oRxvgv9/BpPT7viUu8E6WYIJQxX3uOnw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Oq+ZlaNTekAZdJQMuqZcQi7RQ6lBIgVtXLIXxH6px0AxMgKxC
+	seitHPxbs8ghwBM4teLun/wxkUZesgBSybT+ANLwgJSN6NNncLViv6St
+X-Gm-Gg: AZFdTZcHEPy7uoH7nNR7EKm1MTdSyVJyaQAmHb07fnsLlFKLnnyxFVhSUlgGRWqy74i
+	yLp3a57mHyaab1dfteKkO7W1NxzkAgr0+EUm2TEFoHqrxAc7+TGjD8IF3wB3FnwLTSD8OfOobfo
+	26IaazwuT3Vu0+3vvG4qeX4fD7mR8Z5Fyonil3o25lmgkuQQb4MZeatIwr2yJ263p1CVOBwb81X
+	Mr6B01ho1hFuL8ckOqfQV5xsNEdB6rvqaCwH7OZXkRM4zmxk9ouiHyG/yrevQPHFpwY7RL8qbPP
+	D48IoURDiiLqxu88TeFco4CPt04bamxRbIixuvpgMUQr/DUHVMibtHNDWKOQq/Y5mC6bO7fyPRP
+	eOxCoXkGN8jF51NWnT8lKwM4rvOxvdQVT+8/F8hwnDa9UypCa0wAWfjl6AHAU38X9COzOxr5Z5d
+	RbsPN/g8YyIq4L/DcLHPvhyuUxOwHbZzq1uLSONM43nONFSZWGP4HGPKOrOFQyL7g7cv2YSxxlb
+	RK7LX2tVCa7dQrQcUHbEHsQpAF9t6mQPRMaosjMeHF1Q6U9zVppHAavCwe0BPEAUbEf8zUhjiax
+	COVkbdb2+vHzChurIYHTIEyrijyCdzDsz+1ZFUxQCtCvL8DjoQiwsbmFg5x4VrJSchF39WOOL3r
+	BBPnAWcjb6WVJ2Ol1NG1Cr3ir+bzv
+X-Received: by 2002:a05:6a21:4eb2:b0:3e1:a402:680c with SMTP id adf61e73a8af0-400ad778159mr30927299637.21.1796140191123;
+        Tue, 01 Dec 2026 07:49:51 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d002a77sm19814444a12.16.2026.12.01.07.49.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:49:50 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Changyul Lee <lcy8047@gmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: iio: trigger: hrtimer: use-after-free when the trigger is removed while a buffer uses it
+Date: Tue,  1 Dec 2026 23:49:46 +0800
+Message-ID: <20261201154946.904264-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,137 +100,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
- <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com>
- <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-In-Reply-To: <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-From: Anand Moon <linux.amoon@gmail.com>
-Date: Tue, 1 Dec 2026 21:18:39 +0530
-X-Gm-Features: Aa3M54r5Fj_kTFXof30h4-4Olweua9OHWb47UKVSSb3Cx0_If3yCoWgWm9WOlzg
-Message-ID: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
-Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
-To: Igor Velkov <iav@iav.lv>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Igor.
+Hi,
 
-On Thu, 19 Nov 2026 at 13:33, Anand Moon <linux.amoon@gmail.com> wrote:
->
-> Hi Igor,
->
-> On Thu, 19 Nov 2026 at 11:54, Igor Velkov <iav@iav.lv> wrote:
-> >
-> > On Thu, 19 Nov 2026, Anand Moon wrote:
-> > > It looks like we aren't disabling all the PCIe regulators (0.9V, 1.8V,
-> > > 3.3V, and 12V)
-> > > during suspend and re-enabling them during resume.
-> > > Shouldn't we power down all of them on suspend and bring them back up on resume?
-> >
-> > This patch keeps the rails as they are: suspend_noirq() already turns
-> > off only vpcie0v9, and the other rails stay on from probe to remove.
-> > The 3.3 V and 12 V rails power the endpoint; cutting them in suspend
-> > loses the state that the PCI core and the endpoint driver expect to
-> > keep in D3hot. Doing that would be a separate change.
-> >
-> Makes sense. Thanks
-> I will check the disable and enable regulators to help with this issue
-> and will update you.
-> > --
-Since we tear down the clocks and PHY on suspend, we should also assert PERST#
-before cutting endpoint power and clocks, and disable all PCIe
-regulators to keep
-their enable reference counts balanced across suspend/resume.
+Removing an hrtimer trigger through configfs while a device's buffer
+is using it leaves the device pointing at the trigger, and the
+trigger's iio_hrtimer_info is freed under it. This is with
+8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on configfs
+release") from fixes-togreg applied, which fixes the plain mkdir/rmdir
+case. Without that commit, the buffer disable step below gives the
+same hrtimer_active() reports.
 
-Could you give this patch a try? My RK3399 dev board is currently broken,
-so I can't test it myself.
+Reproducer (QEMU arm64, KASAN, iio_simple_dummy with buffer support):
 
-$ git diff drivers/pci/controller/pcie-rockchip-host.c
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c
-b/drivers/pci/controller/pcie-rockchip-host.c
-index 5b071bdc4f90..ef5626c145d6 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -841,6 +841,16 @@ static int rockchip_pcie_wait_l2(struct
-rockchip_pcie *rockchip)
-        return 0;
- }
+  cd /sys/kernel/config/iio
+  mkdir devices/dummy/d0 triggers/hrtimer/t0
+  D=/sys/bus/iio/devices/iio:device0
+  echo 1000 > /sys/bus/iio/devices/trigger0/sampling_frequency
+  for f in $D/scan_elements/*_en; do echo 1 > $f; done
+  echo t0 > $D/trigger/current_trigger
+  echo 1 > $D/buffer/enable
+  rmdir triggers/hrtimer/t0          # succeeds
+  cat $D/trigger/current_trigger     # still "t0"
+  echo 0 > $D/buffer/enable          # 5 KASAN reports, hrtimer_active()
+  echo 1 > $D/buffer/enable          # 22 more, from the timer interrupt
 
-+static void rockchip_pcie_put_vpcie(struct rockchip_pcie *rockchip)
-+{
-+       regulator_disable(rockchip->vpcie0v9);
-+       regulator_disable(rockchip->vpcie1v8);
-+       if (!IS_ERR(rockchip->vpcie3v3))
-+               regulator_disable(rockchip->vpcie3v3);
-+       if (!IS_ERR(rockchip->vpcie12v))
-+               regulator_disable(rockchip->vpcie12v);
-+}
-+
- static int rockchip_pcie_suspend_noirq(struct device *dev)
- {
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-@@ -857,13 +867,17 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
-                return ret;
-        }
+After the re-enable, the freed hrtimer is started again and the timer
+interrupt walks it:
 
-+       /* Assert PERST# before cutting endpoint power and clocks */
-+       gpiod_set_value_cansleep(rockchip->ep_gpio, 0);
-+
-        rockchip_pcie_deinit_phys(rockchip);
+  BUG: KASAN: slab-use-after-free in timerqueue_linked_add+0x2d4/0x344
+  Read of size 8 at addr ffff0000117036b0 by task swapper/0/0
+   timerqueue_linked_add+0x2d4/0x344
+   enqueue_hrtimer+0x1bc/0x480
+   __hrtimer_run_queues+0x5fc/0x8e4
+   hrtimer_interrupt+0x320/0xb20
+   arch_timer_handler_virt+0x48/0x6c
+   ...
+  Allocated by task 102:
+   iio_trig_hrtimer_probe+0x4c/0x25c
+   iio_sw_trigger_create+0x100/0x200
+   trigger_make_group+0x38/0x80
+   configfs_mkdir+0x3a0/0xc60
+   ...
+  Freed by task 118:
+   kfree+0x1e0/0x590
+   iio_hrtimer_release+0x14/0x20
+   config_item_cleanup+0xf4/0x174
+   config_item_put+0x84/0xa8
+   ...
 
-        rockchip_pcie_disable_clocks(rockchip);
+As far as I can tell, iio_trig_hrtimer_remove() unregisters and puts
+the iio_trigger, but the consumer still holds its reference through
+indio_dev->trig, so the trigger outlives the removal while its
+iio_hrtimer_info does not. Disabling the buffer then calls
+iio_trig_hrtimer_set_state() on freed memory, and enabling it again
+re-arms the freed hrtimer.
 
--       regulator_disable(rockchip->vpcie0v9);
-+       /* Disable ALL PCIe regulators (0.9V, 1.8V, 3.3V, 12V) */
-+       rockchip_pcie_put_vpcie(rockchip);
+I am not sure what the right fix is: refusing the rmdir while the
+trigger is in use (drop_item can't fail, so this would need something
+like configfs_depend_item() when the trigger is attached), or keeping
+iio_hrtimer_info alive until the iio_trigger itself is released. I
+have not checked the loop trigger in the same way yet. I am happy to
+test patches.
 
--       return ret;
-+       return 0;
- }
+This was found with a configfs/sysfs fuzzing script; the analysis was
+done with the help of an AI coding assistant (Claude), and I ran the
+reproducer above.
 
- static int rockchip_pcie_resume_noirq(struct device *dev)
-@@ -871,16 +885,18 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-        int err;
-
--       err = regulator_enable(rockchip->vpcie0v9);
-+       /* Re-enable ALL PCIe regulators first (12V -> 3.3V -> 1.8V -> 0.9V) */
-+       err = rockchip_pcie_set_vpcie(rockchip);
-        if (err) {
--               dev_err(dev, "fail to enable vpcie0v9 regulator\n");
-+               dev_err(dev, "failed to set vpcie regulator\n");
-                return err;
-        }
-
-        err = rockchip_pcie_enable_clocks(rockchip);
-        if (err)
--               goto err_disable_0v9;
-+               goto err_disable_vpcie;
-
-+       /* Re-initialize PHY, release PERST#, and train PCIe link */
-        err = rockchip_pcie_host_init_port(rockchip);
-        if (err)
-                goto err_pcie_resume;
-@@ -899,8 +915,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        rockchip_pcie_deinit_phys(rockchip);
- err_pcie_resume:
-        rockchip_pcie_disable_clocks(rockchip);
--err_disable_0v9:
--       regulator_disable(rockchip->vpcie0v9);
-+err_disable_vpcie:
-+       rockchip_pcie_put_vpcie(rockchip);
-        return err;
- }
-
-> > Igor Velkov <iav@iav.lv>
->
-> Thanks
-> -Anand
-
-Thanks
--Anand-
+Thanks,
+Lin Tzu Yang
