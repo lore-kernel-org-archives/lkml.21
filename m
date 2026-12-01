@@ -1,86 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125884;
-	b=QdemH113LxXb0NbjmOC7WnzpqqCBvRIyb7rqM/JUCQM/o97G0F7wc8zyN/U4qLl1k1rF
-	 Ecxl1XNeSuAT+qUxwZT3C81mSp2btVGpAn8SF+gYXPpVsM8/JlV5orX+krJc5OckMOBWG
-	 EYgDy8qGpvmyE4oSf/Eu15t0+LlpbtOEFdaR2ArHNeB5VzWjag1RVLHwrpY6hosJkU+Wv
-	 PiJf8yjoc6KYp3xxkCWLZIFwwscVYX5PvwyAAeHlig3UmFaL+2g2zqFCgaDwVyT2/lKyR
-	 qpmTex1DUlSUq0ec9FsRYegcV2zyUhJFpqV0ywmgyeQtIWFOm1+/70PHRCilTO7irlw==
+	t=1796125926;
+	b=IbmwH8ZdIvqDWApWAxZIV9qH2RtlCHZ4mLo/czCfGEpZVf3WigTNvj6evoO/HsNHSJSK
+	 +ntbKnJ8ZvqnXp157B2IY3hIvyjeeOQDHIpq6GpRKFyIgF7b4Aqfzrbxm5smWkss90EMc
+	 kY8KK+Ygq3EPyuLHupaOjSfStHAha9mP9rF7S+dt/QOmP7hdiKoyBMMbx4LiKG63CWhy/
+	 wja6sKBzAiFGbrK7OC8FAS1W84NAMgdAbnbC3Vj/qkI5cUeyi05w5rpf8/i40YIUkWJF+
+	 Sl5KQJnzLs7Oz2EPGhdou4iKsV6cRyZfqaPeOqzYPaCP2IgW3IRNJXhQ9NU9pHpSm6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125884;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cUY/uoZruIjey/m2o6ncGikEUZ9tnHk3cD+JH9EPwxk=;
-	b=LDYpKv6i83hJhgTFP8BForfuJXXtyBYYIoAX2+qZM7AtC6t7TAjwFwEagTxOWiLc/Z7O
-	 I8VAN76FyNXdygD36fs0EE0+P0U5/2EQvmQXIczR2ZU8MCxipbjpTxUfA6MnG6JumkpZh
-	 yNl/2ILJezG6BoD+DJ8QqVs5WEK/Zc4DBYjElh+d4ThwsR7eMPUogq3Necmo7+eoQYwtY
-	 9lME7Qxg9APPzr/jY3225BAJaHr+XF+jhXK4l6tEcKLUxMKbmPz7Y9tYar92SX5y3tgMU
-	 ENbtKQNcDlWJoAGbTOMSg8xp2Ia86xNiLpQSsthaFoI1Hn32wGfQxaad/Epa0tiOmQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+	b=uVDqD0WOaDlkvTSH21khBhPp6cYDxii1owRu+gpXdy5IUDP+23HmKjq8wcMJR4KiCfGm
+	 jFERolNmo2PtgDJS5CSma3hHbuHl7V/GfrJMYKaRXSXZXOzAuGok/gAniHm+QsaeafjvK
+	 3znBk0mbjLJeVEWEL62rzSq0VxmuvceQPuAO44mlQIks2sQ6IxrHXRTbfqV4RQgvoalRT
+	 JxRDKFZqK4bQ+4tSHARx2r7kPt2jQB7H0QCgw76M3LRFyluS6lclfkgKhZWKPFGgYPX1N
+	 679CJTSvzCYXBstHuOSqAHdR/bLBEOMwtDZlee2vYNxwvF4QktVhAl4fK/lZk7gio+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jN4SOZsX;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bq4r41TZ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8175F606A31A;
-	Tue,  1 Dec 2026 11:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8175F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB2B606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB2B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jN4SOZsX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bq4r41TZ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so109388815e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:52:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796125885; x=1827661885;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=cUY/uoZruIjey/m2o6ncGikEUZ9tnHk3cD+JH9EPwxk=;
-  b=jN4SOZsXzx+N3SOhPdOOuZKhr2fzkdZcbiBAGTcnszA+CSqhLNeaZA9e
-   UUZfsM7asiE6JHNa4DCyptccay12ijwqXYEouOzc/KDSwiWWPtJLrNrDN
-   5ddaToZ1FX1Y2SKmCBZoc7zkwYBDDm6eThxRL4KT7jX1wGmPe8efj3QHr
-   dGa00ZkXpb0eVwDFoavan4Yuhw+hsfhi7qm5OmT/yXmg2WjsemAvvXNP2
-   BMGXCkKAoTHFvUZyvgIEbDBxwC0kQ5G1gPBUQzympFGfWruZx6rg+8bIX
-   EYcRCW2bebFjkxN1hg7CC5pkRNMuJWj4qvfSSo1ODqYdkABGMSi4UAI71
-   g==;
-X-CSE-ConnectionGUID: lV9zRB8oQtmcVDISq6ircQ==
-X-CSE-MsgGUID: IhcHT5sUQyqh2wOc313c9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4906385"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4906385"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:51:23 -0800
-X-CSE-ConnectionGUID: kTKKOODYSbuw5R9M9NMgaA==
-X-CSE-MsgGUID: dWgnz7gtTtaKOiFZH9pSWg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13794767"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa010.fm.intel.com with ESMTP; 01 Dec 2026 03:51:05 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Dan Williams <djbw@kernel.org>,
-	Ruoyu Wang <ruoyuw560@gmail.com>,
-	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
-	Changyul Lee <lcy8047@gmail.com>,
+        d=gmail.com; s=20260707; t=1796125924; x=1796730724; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+        b=Bq4r41TZDb5hqj0/0r7RBHwB2AcMUURvI0wh/3hEaHqN4JNaw4XSOoY0WAgPRCntrj
+         Y0ycsvDcsS4pK13IeD/k1eoAQ6nPdRzo1Mv9f+AvycL/VvIWF8zbOTgl7v7HLZEuKHIt
+         TYoj71GoHFvHvkwBT73cBnUqIYZFAQc/mj8ByMBI2uQxNqXAxUwkU8KkmAZgxgGgaOsK
+         D5hl9EEREDvIdju8IgoiDlqi8j+D/SRO8x2VdrvQkvtVpD23/S/RS+ZKOUXwLcbThp/v
+         o/udE/Ifb1ajzkyLd894d1wJDgj8FFSFpS/DIW4UhsiqyLhWmMt5wKEOD3VMVrvZ/S56
+         dJQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796125924; x=1796730724;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DMdpAuiMJbWe/PxsfvLt1Z2oBHvDK69v8JcEv9NJ6LU=;
+        b=Gs7f++UzIT+sS20eLnIaV/Yfw+XrkhPAZUYEOCCD6YfdS9jHQFQlgCPAh8tf+L1VqB
+         hBQrGfw0+DMhF1Qi/g0u+bMm1kb0eoitQU/rV18vcfUIXt1BNu12SEVF5RqwZDHGsrvv
+         sYREZADqwCEXTQg9etktEZrGXpTzXvhnYycA6wf/Nliieay19GtzU+PtYvbe6JfKRoUK
+         5jikriGA8k1kUN4qTNn0qV3+v9y/gEt1ybT48MccRvDGXF9FtXOeVnSRkA4++wBNx6zk
+         FFuOpFP6iGd0W+HXeSa/dgstOfuI4zsoo8chvR9s38VEaCYi4jZhoU0+6dSBg846Wt7m
+         RbVg==
+X-Forwarded-Encrypted: i=1; AL+hErFZ5GK9zhPeyWhfRHq02PqSid1z15YmpUDEu0+etSSE0BvWgoiU3WYw8JDIGjdrnsoMsGg+lC+X9UUDm7g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RtRHxlYZCL5Qdch2MGPvrO0EYxTm7LupiejZFCU9dgaQhaHSR
+	C1BGTewNTfxDfZ34hGj0df9l02XqbLzs00mPGiP7KyRiOi7rPo4rKvqV
+X-Gm-Gg: AZFdTZdJL6r77ADNytv3fxuWu84BzVvBMpQ4cwez1ORqGOXotGjWWpLEnwy4Gwew579
+	6uKXJMmMBGSJAQkH2Y4ZDv7hZXTCu9Jcyi4OyjcvFQriIXO/jLttjXVOM0po5SbD3dk7G5h0+rN
+	Oj10KaLxhsQQEI7pzEg/Ee4HrruZozQRH9o+HAnzoK9fzpbAJxyh7Kbhv8ooCkUggqamzUmy7oD
+	mw2Czzwtjrx+c0jea+nB1+UPOUeZ/JIUWU+3rlhD4zIyU/6i+mlpQA7ImTDFvebphQsiwAmhBxG
+	5fYscu0aWINe0yVhC4FR7we0plNX9g6TradHHx4EedvsRb/I6eKVhjmllngYj1AwFxGyDIMFKat
+	Oyh7pjpYJxKdiJZ1XwG01Ryfun91bvx26etDti0SE7pRNZqqtEmWM0bN6USi4+3L40PdQTCDD98
+	raV+FK/YEPEui5eCbe/+yJ9DrmbyTnyZw58zqiFhc8YdHiHV+q3p7mlofwG9X0qt+H1h0Jt/OFY
+	ua0Dv0sq3TyaV7xNSbQaBQbLHdwRZ9kk2MBhnLQqXUbEEXNy+bBConN2kEsZV90+M+Y52dfV4Ye
+	zO9fc+QHJN/DWTEHndtb/GsJI9ingEa+Q0a/xjvvJXgzBaYT5OVQgOEbyprf8teuem+rW1JcDML
+	f27mNADet5XNHRs530Ola33wp
+X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr449581555e9.9.1796125924177;
+        Tue, 01 Dec 2026 03:52:04 -0800 (PST)
+Received: from windows (mm-184-41-213-37.mogilev.dynamic.pppoe.byfly.by. [37.213.41.184])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm72731185f8f.20.2026.12.01.03.52.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:52:03 -0800 (PST)
+From: Gleb Titov <dexield.community@gmail.com>
+To: gregkh@linuxfoundation.org
+Cc: dan.carpenter@linaro.org,
+	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] dmaengine: idxd: unlink a channel under dma_list_mutex before removing it
-Date: Tue,  1 Dec 2026 03:44:51 -0800
-Message-ID: <20261201114451.2065309-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aw3rZp3Oz_ZsOZmn@SMW015318>
-References: <20261130195203.1901143-1-daniel1.byrne@intel.com> <20261130195203.1901143-4-daniel1.byrne@intel.com> <aw3rZp3Oz_ZsOZmn@SMW015318>
+	linux-tegra@vger.kernel.org,
+	ac100@lists.launchpad.net,
+	dexield.community@gmail.com
+Subject: [PATCH v2] staging: nvec: use dev_err_probe() for reset control error
+Date: Tue,  1 Dec 2026 14:51:57 +0300
+Message-ID: <20261201115158.1271-1-dexield.community@gmail.com>
+X-Mailer: git-send-email 2.56.0.windows.4
+In-Reply-To: <20261130193540.1510-1-dexield.community@gmail.com>
+References: <20261130193540.1510-1-dexield.community@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,11 +104,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 21:32:22 +0000, Frank Li wrote:
-> combine dma_async_device_channel_remove() and _add() to one prepare patch.
+Simplify error handling in tegra_nvec_probe() by using dev_err_probe()
+instead of dev_err() when failing to get the reset control. This makes
+the code cleaner and properly handles deferred probe errors.
 
-Yes. v3 will have one preparation patch with both helpers, and this
-patch and patch 2 only convert idxd.
+Signed-off-by: Gleb Titov <dexield.community@gmail.com>
+---
+v2: Add commit message description.
 
-Thanks,
-Daniel
+ drivers/staging/nvec/nvec.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/staging/nvec/nvec.c b/drivers/staging/nvec/nvec.c
+index b4ad6cb27..7f3b39e7a 100644
+--- a/drivers/staging/nvec/nvec.c
++++ b/drivers/staging/nvec/nvec.c
+@@ -823,10 +823,9 @@ static int tegra_nvec_probe(struct platform_device *pdev)
+ 				     "failed to get controller clock\n");
+ 
+ 	nvec->rst = devm_reset_control_get_exclusive(dev, "i2c");
+-	if (IS_ERR(nvec->rst)) {
+-		dev_err(dev, "failed to get controller reset\n");
+-		return PTR_ERR(nvec->rst);
+-	}
++	if (IS_ERR(nvec->rst))
++		return dev_err_probe(dev, PTR_ERR(nvec->rst),
++				     "failed to get controller reset\n");
+ 
+ 	nvec->base = base;
+ 	nvec->i2c_clk = i2c_clk;
+-- 
+2.56.0.windows.4
+
