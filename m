@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796142749;
-	b=zYWFKJ8gqoXcN2e2EaVmNN4vvychEcX9twuk09ievgInbN55sdjk5Hm7uKK/33jOoeG7
-	 LzYkEs3ykeAxocRjOzjhDivmyfG20BjELvKlYubzxAH/nNST0N7kvTOS41piTe7WxXGmJ
-	 kdQY47W81P31UUlRsja2JcpMisIT6aTc9y3ZHAc9FhfhReoE35A9JAO7l4SsV2js7n5PB
-	 XM1KJm+gjY4YOrddwZW3iblBNSZYmYxfPbUX7dC9EhraMRhPFH6M/aDLT6EJ+eKTlS5Yu
-	 JtN2zdtTTgkIqQiTyrJiz21RndqyIh7UwdLcNebYFEbQOuJEu9cJIaOCIMvsSDt8xRw==
+	t=1796142750;
+	b=4CWxAMZEcxQhAKqBLwj4UajD3sUC57B4odEwyt58wbNVgDCG2kB6x8Y3jBSqq1DSTROv
+	 oKV+M7NygPOKjz47rRvf0trWG6FanFsvmOjgKAJyJ5M6u5BslEFWulruzacFSMfxxvhP5
+	 mxMiAdY/iJ2ApLNjr+Yl2Z76+L7aKj7zqywuxrDdlgigDZ0SXxTW1kl3YLz33kKqWC22L
+	 4n4HG5hc5YHxIL1IKJrkQOKWtZcXqDfIFqJ/EQS3KUjXcxKkSHxITlzQ2Gc/IKuS23jSu
+	 nukmEaM5gHQjisToQPsRu8waWkLp+5CBnBTLwPPNS5kUd95aMmEdyiuGb7B49asDbXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142749;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FUdfTvjFotaJhIBvMVJ2IIuyxnJ5GRP7fs3lvvoi9wc=;
-	b=jo69CZREq2vXjImY5fi/DCeLRrazwfw8O5aGUUyUp7W/Y1Exo1rpSh6hvuTjTYRJFwJ2
-	 RhGoz+jq7x39dHTltZpkoC8+A42Th7w2FoCZ9Utm7JJ9CSpwfqZpZ0zij8s+unHZ0JVis
-	 +Wb+e686iLm0aEV9zsXu9NDR2Qo5QQV4K+bnc8pkwBISbZGYj9bu2za2quF7o1EjK2Xd3
-	 g59nSoOIXy/eBrosISmLm26p4PM/St8W9WHRF2QUrMPNEjiGO28iE3kbp/y1JzwyJPWlj
-	 5V9r4+O4CuZGslzt0IO8+gGANTJJTG5DIYse2kPAroJTop4dnk1FN1rSregmcQqt7ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142750;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y3dDJi0mhxTM9YncifB+qJ95bcErfSSkTlJZj5dPmeA=;
+	b=er1L50KDaDAA6ivNF4/qFiWHPE/HXEccrcXyM/U11jp3lXbNKMuqEbYHjFJn/Ci/mSyx
+	 lJQma8G034N34TsGIAge4e6UHg5kOVSTr4up5ou6r3CDD/pp0LcJwO1VWeiHJDwpJpSLn
+	 3r0A7i11MlwqC4uoqZCMaNt65/iqgQyqO/cysyRSxZMxv26WhbqHQx89B7hNA44oyEcND
+	 mwrZ1SKzQutfzLIP+gqYIlRskOKpQANvKwUfBgOoTO10uVxflnEcMqjiM5wpYDScjeUrk
+	 s2bCrdgX0rhmQ4qYB+eBYfvnGA9yBVtauP7f2hjsZAUaXMfm8WnqX+qcWflSj1x7AFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGoc5l+q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZ3eZbFm;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CC3606A329;
-	Tue,  1 Dec 2026 16:32:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A10606A337;
+	Tue,  1 Dec 2026 16:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGoc5l+q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZ3eZbFm
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142748;
-	b=RM7CsSg/+hGOj6T7otbcrtG6E/0e1iSL6mADS4D+w4sdujjxGPGb+9oKdE6h+BPwdHFp
-	 dNaG5Usktcyz7Hl5tU4D2g38336ygfZvUWZzH8lEFj4xfFkrAvh3c4dj2fNSHojffuI5L
-	 GgHTCSRBXcvaBuVlZ822KYV5SgWi6lwTq31H06BAj7d0eEyUhpCG6GAp8vVcs/lhesU0w
-	 mUqmkPf+GZdUP0BpZG4ic3ZYtqfPyAeUjDa7Fvi3D0xM53d3fU9saQThUZWw7ldamwf6P
-	 GfFuvZu0pNwJ3GJa2NSG+L9T4CGTNtmc7W6vG9mUBemO+C8Z5MsyusJDPQrODdL3Fhg==
+	t=1796142749;
+	b=RfD2GzEm1OmIf73SUOIRRp+ADKOI7i1c13Q3SYi0qc7qZE7M9THkTY3HaPhz5KTOZtnI
+	 Drmu/yvmRx74P9APKXEseCcVquR/71z7cNC22EBdqn+f02IfaQrgB5IwQX2kNKD1tp8Ih
+	 ztb2T0tyQmof+TJX5fOy/oBmuZdi4Tsl2C8ScelUh3AMXLAsRuYDWuPeN/OIkcm+9CAVt
+	 uDuo4lLpvH7z9omt3tZx0/FpIh8Z2u4FOnTt6cE4YpYnc/A/G6t0usBWVl9ATjYpy6kcC
+	 7w++XbyO/PMokmSSO3ypS4wTqHMxdeLPHYAEZgHinQWPKzUZjYkeg/Up/29pMOAQGPg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142748;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FUdfTvjFotaJhIBvMVJ2IIuyxnJ5GRP7fs3lvvoi9wc=;
-	b=U9QsWLyJAPv1+d+3vE8XJS+ox2U7mlITGJLLON3B4HqBKzkKugLEVSdxXcvEw4pLJEyh
-	 VlBkmbiaB/z2Q0Y9BNbtHWyn6gf+/8p7b0tLoXW407oZ928ieLZvpCJpc/1GfWHiC+Gyl
-	 1jGG/hQDgMGzDHYeKuNkA2zXukf6I14uk2p2XIqgpcMJzHXk2votsm7NA1hCp3yObnC3r
-	 xV+xONWIvuASmOCpqkcF43dKtBONOWnZCVyaIvUKERY2QERq1LXZZ0pPdY8bHLFOOmrdi
-	 4/cgBs8vCdRfZSrTxSCR7raLQpANZNvKrBFsHp7yUKe4w64nQmrinO/P2AjGD6iWxMQ==
+	c=relaxed/relaxed; t=1796142749;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y3dDJi0mhxTM9YncifB+qJ95bcErfSSkTlJZj5dPmeA=;
+	b=12RXJByNmEaF+JnGuJK6bHLx/H4HTf0J8mt8jVtEN2wdJyPwBQmAjNlzg4l5G0sC4MGo
+	 ynLSjOGhPoehXNbZaSm/7MA6le6ScKsPKV66KSpyRgoSSGjFpZ4ljtiSORVLWYwbcKoft
+	 evY6zE+ZJ7UUvO/EmX0sSBfOYuDxVmwrQXCyBvGFoQS1ANCPvY7Px3uVrT5I/7JBIQ8gH
+	 sUUVpwyVCSYBKkvEA+vRx0AqeIvbBJUGy6VhZuzS7I99KUKIVqwBi8HVcZ0C2udYvPQpd
+	 mvk0U7v4sYCBAfTCA1QE/vDNIF42jA40Hb8wnxuZm+gFmLEJtlioLl//YbVZ2KFXt0A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C6281F00898;
+	by smtp.kernel.org (Postfix) with ESMTPS id BD77E1F00899;
 	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142748;
-	bh=FUdfTvjFotaJhIBvMVJ2IIuyxnJ5GRP7fs3lvvoi9wc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VGoc5l+qsq141tUIOjXJ5MkrFeEHkA96ac8ogmHwGyMQpRLqNhSzYLEOeRlDX6KMT
-	 IN5dFrYG8b719yJwHb3TdAPDfKhWy4CEGX1+eskTL+t6C2DoNTrsMgcOiTqUOR63eu
-	 stv0JR5XfVXfhbnIxGBogvl9aX+UTY2/+9Vn5HM0btrWuWdhPLZjKvB9cl8dC+PNXZ
-	 HhndLS7vmFmfzkYU37wz0eiQ7Vcm96Kwvgr0KDEifJKReZhWPf3lbSWkpDiVQhyDDy
-	 TMYcNShD6XVdkuj+hyBRyA9RSnDWUgD6WSqjrE0vOZRBgGh62byR0RTTWJ4hsXwElW
-	 5o8GhkU5JL8cw==
+	s=k20260515; t=1796142749;
+	bh=Y3dDJi0mhxTM9YncifB+qJ95bcErfSSkTlJZj5dPmeA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mZ3eZbFmAVEJRL9t6Upqm9HTumkyBiVExl9wAYPTnI7hiUL7GUt+tRiQeHIHRUW6y
+	 1YwINg1rYTM1G29MDnV0LBfSrRbAQ5Xe3IhmzGeATLWyl7VTZcfjXe2yTiuzrOI0NF
+	 0ESJpU9JGKbZj6z3FumTQi+xrsChuUXLOwwta6C5BH7RHT7G9SJgWZD4K8m+Zs/Zfk
+	 PQ0ggyFCW2UwjGLXIVkENTN/MQH2pbNM4ldUL5Yn5u9pGj2qyCRpX+9/52zHJeDZz4
+	 Aan+geY+0Cv+HS/TFAP8NlGM6ekDxCwJ0o2nHSNvOdgyet5in/szW8dvVHwmW9jO9q
+	 b+MhSSTsEhVww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED8CA4EEA0;
-	Tue,  1 Dec 2026 16:32:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4531A4EEB1;
+	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v6 0/2] irqchip: Add Cortina Systems CS75xx peripheral
+Date: Tue, 01 Dec 2026 19:32:27 +0300
+Subject: [PATCH v6 2/2] irqchip: Add Cortina Systems CS75xx peripheral
  interrupt controller
-Date: Tue, 01 Dec 2026 19:32:25 +0300
-Message-Id: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,114 +84,222 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNQQ6DIBQFr9KwLg2gX2xXvUfTBeJHaao2YImN8
- e4F3ehykjfzZuLRWfTkdpqJw2C9HfoIxflEdKv6BqmtIxPBRMEZB6q9hGmith81rXIhSsa1VFC
- TaHwcGjuttcdzY/+tXqjHlEiL1vpxcL/1LuRpt5U5l4dyyCmjTBWyNBkgmOzedMq+L3roSCoH2
- LmCHV2IrhEVStCAV6n37rIsf2BWvez0AAAA
-X-Change-ID: 20261015-cs75xx-intc-b422801c7a5d
+Message-Id: <20261201-cs75xx-intc-v6-2-bcd0a80afd62@gmail.com>
+References: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
+In-Reply-To: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142745; l=4029;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142745; l=6359;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=E2YvHSY1k1Patu6IYM4v4YLj94n2/c1gfOU9641g0Zc=;
- b=iG0NGeR9s83AqW+fAMiHLn4Dbaz8gSYUHi84m+qCVwyHnxyz47tjvUu/RYf8EmVyfclltjVMX
- /bA8JuWKLKQD4XR6rlmKNWM6YHVdMLyIzLCIgKlUhf9v2+NYMtjY6hX
+ bh=kC63pygCBRRsZRngFigEtRzccoF/P+1+zldAEOMUvPA=;
+ b=7hvzuTXTfMpOPUGcDLE7BU8kJmHbLZuLkLQOxTwgdgMZ28uojD47ChJpTCA55V5T6AmEfotre
+ b9vGqROmyIuBz63+sHvdUY18txKgP2gGizDV/G7FJY9raWRji3rObKK
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
+
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
 The timers, GPIO banks, I2C, MDIO, SPI and a few other low speed
-peripherals of the Cortina Systems CS75xx ("Goldengate G2") SoCs share
-one GIC interrupt. This series adds the binding and a chained driver for
-the small controller in the peripheral register block that reports the
-level of these 15 sources and masks them; each source is acknowledged in
-its peripheral.
+peripherals of the Cortina Systems CS75xx SoCs share a single GIC
+interrupt. A status register shows the level of the 15 sources and an
+enable register masks them; there is nothing to acknowledge, each source
+is cleared in its peripheral.
 
-There is a second status/enable pair right behind it whose purpose I do
-not know; it is not described.
+Add a chained driver using a generic chip on a linear domain.
+The driver depends on OF and HAS_IOMEM and can be enabled independently
+of the CS75xx platform support.
 
-The driver used to be part of a series with the GPIO, I2C and watchdog
-drivers and the device tree changes. That series is now split per
-subsystem. The driver depends on OF and HAS_IOMEM, with no dependency on
-the platform series [1], which is under review separately. The device
-tree nodes will follow with the other CS75xx dts changes once the
-platform is merged.
+Use irq_domain_instantiate() to allocate and initialize the generic chip
+and install the parent handler before the IRQ domain is published.
+A consumer can then only map an IRQ once the chip and handler are ready.
+Use guard_chained_irq() to pair chained entry and exit.
 
-There is no public documentation; the register layout comes from the GPL
-vendor kernels and was checked on a Securifi Almond+ (CS7542), where the
-GPIO and I2C interrupts of the board are delivered through this
-controller. The v5 IRQ flags and normal initialization path were checked
-in RAM with PROVE_LOCKING; MMIO cleanup on initialization failure was
-reviewed but not fault-injected on the board.
-
-[1] https://lore.kernel.org/all/20261122-b4-cs75xx-v9-0-1fc1b90bd097@gmail.com/
-
+Link: https://lore.kernel.org/all/87mrqpov7z.ffs@fw13/
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Changes in v6:
-- Instantiate the IRQ domain with its generic chip and parent handler
-  initialized before the domain becomes visible (Thomas Gleixner).
-- Use guard_chained_irq() and combine the two int declarations.
-- Base the series on tip irq/drivers, which provides the chained IRQ guard.
-- Cross-compile the corrected driver for ARM. Check the publication order,
-  cleanup and dispatch with a host test using the driver source.
-- Link to v5: https://patch.msgid.link/20261120-cs75xx-intc-v5-0-f2be75c5e97c@gmail.com
+ drivers/irqchip/Kconfig      |  12 ++++
+ drivers/irqchip/Makefile     |   1 +
+ drivers/irqchip/irq-cs75xx.c | 129 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 142 insertions(+)
 
-Changes in v5:
-- replace the ARCH_CORTINA_ACCESS || COMPILE_TEST dependency and
-  architecture default with OF, retaining HAS_IOMEM, so the driver can
-  be merged without the platform series
-- build built-in on ARM and x86-64 with COMPILE_TEST=n and without the
-  platform series; check that OF and MMIO dependencies gate the option
-- require HAS_IOMEM for COMPILE_TEST builds
-- mark child interrupts as level-triggered and keep them non-probeable
-- release the reserved MMIO region on initialization failure
-- Link to v4: https://patch.msgid.link/20261117-cs75xx-intc-v4-0-0a678f35e5f3@gmail.com
+diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
+index aafd2e625f..afe426e628 100644
+--- a/drivers/irqchip/Kconfig
++++ b/drivers/irqchip/Kconfig
+@@ -187,6 +187,18 @@ config BRCMSTB_L2_IRQ
+ 	select GENERIC_IRQ_CHIP
+ 	select IRQ_DOMAIN
+ 
++config CS75XX_INTC
++	bool "Cortina Systems CS75xx peripheral interrupt controller"
++	depends on OF
++	depends on HAS_IOMEM
++	select GENERIC_IRQ_CHIP
++	select IRQ_DOMAIN
++	help
++	  Support for the interrupt controller of the Cortina Systems
++	  CS75xx SoCs that combines the interrupts of the low speed
++	  peripherals (timers, GPIO banks, I2C, MDIO, SPI) into a single
++	  GIC interrupt. Say Y if you have a board with such an SoC.
++
+ config DAVINCI_CP_INTC
+ 	bool
+ 	select GENERIC_IRQ_CHIP
+diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
+index eb539d4125..b37a55d7f7 100644
+--- a/drivers/irqchip/Makefile
++++ b/drivers/irqchip/Makefile
+@@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
+ obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
+ obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
+ obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
++obj-$(CONFIG_CS75XX_INTC)		+= irq-cs75xx.o
+diff --git a/drivers/irqchip/irq-cs75xx.c b/drivers/irqchip/irq-cs75xx.c
+new file mode 100644
+index 0000000000..5c60290d79
+--- /dev/null
++++ b/drivers/irqchip/irq-cs75xx.c
+@@ -0,0 +1,129 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Cortina Systems CS75xx peripheral interrupt controller
++ *
++ * The low speed peripherals on the register bus (timers, GPIO banks, I2C,
++ * MDIO, SPI, ...) share a single GIC interrupt. A status register shows
++ * the level of the 15 sources and an enable register masks them; there is
++ * nothing to acknowledge, the sources are cleared in the peripherals.
++ */
++
++#include <linux/bitops.h>
++#include <linux/io.h>
++#include <linux/ioport.h>
++#include <linux/irq.h>
++#include <linux/irqchip.h>
++#include <linux/irqchip/chained_irq.h>
++#include <linux/irqdomain.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
++
++#define CS75XX_INTC_STATUS	0x00
++#define CS75XX_INTC_ENABLE	0x04
++
++#define CS75XX_INTC_NR_IRQS	15
++
++static void cs75xx_intc_handler(struct irq_desc *desc)
++{
++	struct irq_domain *domain = irq_desc_get_handler_data(desc);
++	struct irq_chip *chip = irq_desc_get_chip(desc);
++	struct irq_chip_generic *gc;
++	unsigned long pending;
++	unsigned int hwirq;
++
++	gc = irq_get_domain_generic_chip(domain, 0);
++	guard_chained_irq(chip, desc);
++
++	pending = readl(gc->reg_base + CS75XX_INTC_STATUS) & gc->mask_cache;
++	for_each_set_bit(hwirq, &pending, CS75XX_INTC_NR_IRQS)
++		generic_handle_domain_irq(domain, hwirq);
++}
++
++struct cs75xx_intc_setup {
++	void __iomem *base;
++	unsigned int parent_irq;
++};
++
++static int __init cs75xx_intc_domain_init(struct irq_domain *domain)
++{
++	const struct cs75xx_intc_setup *setup = domain->host_data;
++	struct irq_chip_generic *gc;
++
++	gc = irq_get_domain_generic_chip(domain, 0);
++	gc->reg_base = setup->base;
++	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
++	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
++	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
++
++	/* The setup data lives on the stack and is only needed before publication. */
++	domain->host_data = NULL;
++	irq_set_chained_handler_and_data(setup->parent_irq, cs75xx_intc_handler, domain);
++	return 0;
++}
++
++static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
++{
++	struct cs75xx_intc_setup setup;
++	struct irq_domain_chip_generic_info gc_info = {
++		.name			= "cs75xx-intc",
++		.handler		= handle_level_irq,
++		.irqs_per_chip		= CS75XX_INTC_NR_IRQS,
++		.num_ct			= 1,
++		.irq_flags_to_clear	= IRQ_NOREQUEST,
++		.irq_flags_to_set	= IRQ_LEVEL | IRQ_NOPROBE,
++		.gc_flags		= IRQ_GC_INIT_MASK_CACHE,
++	};
++	struct irq_domain_info info = {
++		.fwnode		= of_fwnode_handle(np),
++		.size		= CS75XX_INTC_NR_IRQS,
++		.hwirq_max	= CS75XX_INTC_NR_IRQS,
++		.ops		= &irq_generic_chip_ops,
++		.dgc_info	= &gc_info,
++		.init		= cs75xx_intc_domain_init,
++		.host_data	= &setup,
++	};
++	struct irq_domain *domain;
++	struct resource res;
++	void __iomem *base;
++	int ret, parent_irq;
++
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
++
++	base = of_io_request_and_map(np, 0, of_node_full_name(np));
++	if (IS_ERR(base)) {
++		pr_err("%pOF: unable to map registers\n", np);
++		return PTR_ERR(base);
++	}
++
++	/* Mask everything before the chained handler is installed */
++	writel(0, base + CS75XX_INTC_ENABLE);
++
++	parent_irq = irq_of_parse_and_map(np, 0);
++	if (!parent_irq) {
++		pr_err("%pOF: unable to map parent interrupt\n", np);
++		ret = -EINVAL;
++		goto err_unmap;
++	}
++
++	setup.base = base;
++	setup.parent_irq = parent_irq;
++	domain = irq_domain_instantiate(&info);
++	if (IS_ERR(domain)) {
++		ret = PTR_ERR(domain);
++		goto err_dispose;
++	}
++
++	return 0;
++
++err_dispose:
++	irq_dispose_mapping(parent_irq);
++err_unmap:
++	iounmap(base);
++	release_mem_region(res.start, resource_size(&res));
++	return ret;
++}
++
++IRQCHIP_DECLARE(cs7542_intc, "cortina,cs7542-intc", cs75xx_intc_init);
 
-Changes in v4:
-- rebase on v7.4-rc1; update the platform reference to v7
-- split out of "Cortina Systems CS75xx: interrupt controller, GPIO, I2C
-  and TWD watchdog" so that each driver can go through its own tree; no
-  longer based on the platform series
-- declare the variables of the chained handler from the longest to the
-  shortest line
-- do not wrap lines that fit in 100 columns (Thomas)
-- collect Reviewed-by tags
-- Link to v3: https://patch.msgid.link/20261013-b4-cs75xx-s2-v3-0-181bb0d23f4c@gmail.com
-
-Changes in v3:
-- rebase on v6 of the platform series
-- Link to v2: https://patch.msgid.link/20261013-b4-cs75xx-s2-v2-0-94f8c0a90cda@gmail.com
-
-Changes in v2:
-- rebase on v5 of the platform series
-- Link to v1: https://patch.msgid.link/20261012-b4-cs75xx-s2-v1-0-8a7641b7b79c@gmail.com
-
-Cc: linux-arm-kernel@lists.infradead.org
-
----
-Fil Dunsky (2):
-      dt-bindings: interrupt-controller: Add Cortina Systems CS7542 peripheral interrupt controller
-      irqchip: Add Cortina Systems CS75xx peripheral interrupt controller
-
- .../interrupt-controller/cortina,cs7542-intc.yaml  |  57 +++++++++
- drivers/irqchip/Kconfig                            |  12 ++
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-cs75xx.c                       | 129 +++++++++++++++++++++
- 4 files changed, 199 insertions(+)
----
-base-commit: d4673c92ff7f50ef7de22c887f0909b837c2a34a
-change-id: 20261015-cs75xx-intc-b422801c7a5d
-
-Best regards,
 -- 
-Fil Dunsky <filipp.dunsky@gmail.com>
+2.53.0
 
 
