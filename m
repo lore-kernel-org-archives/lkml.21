@@ -1,80 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796168198;
-	b=zgaqgxAERjGg3P96uWYJb1BEShUVn98e4eCrap3aiZCAcrlNol/mohZ+chJBcewdwNp1
-	 EWuWYX//RP8wAresnEFiZBVGdqUjo6psUBkd2AzOuEHbz61ucIzh7Sx4Qtz2FEm/ZBCXj
-	 doiosEVlwDRFlDvi4DOqHznzgqe8NhVqFdwaULgErdF61Qj5WrqaU/wXDgIdkhVLCCvn5
-	 N0ur45OQpCKvfDlU9mWbb1H02hkrQmjnEE9hvGSmkpnf2GSfHddPCEqX2NNVfOTC8en+a
-	 ScZVVTNgSf7CoP63CjJTLBm2LSI2uk4RWUmrVMR0eC2IYdpO2CQujbCEYG/FjlOoV+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168198;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=BKWRUkmaAj0c9ogzp/Ik3xFs7lk5rL2LBuFOSoo8Qds=;
-	b=yf9ohFmkDkWvwUfbReURaD+ebu2rxavCUucIpNyrD50VY9164G+5skKmJROUC5vNmxTX
-	 KjDZVbnfV4gtE/QBBlqQmO9KV2bwo2wBM9tuB7NBqJCyRnAPJbfSCbK5zAtbOKqBzgILU
-	 D3B857qx9g9U5R/8oF7uUImnA/HrDL26cd4a6QCqnAYijTB1Q3aRy/AWROCJbw8An42uP
-	 tJ/cOrfXI/AJJ7Z/QN+PEk/kvV2VTMLRJQJPaP+Dqt66gC9A2vt7AONNrSnjBuqon4LTR
-	 FblJqzhVmAEDSjY5rb+91CPrTq7f4ABoLkExLUGSGkwglUS2IE4q1WueSjdLv0q8lqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBKvL0pf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78C9606A330;
-	Tue,  1 Dec 2026 23:36:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GBKvL0pf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796168198;
-	b=FwTYktjxYqK84H9TIyTOVMjqPoEmNXdCOoXhN6kJGYwNQSr3hqMo6cHGIEblYmROnlId
-	 5KQblKAk5DgBnHoQo4fHGIVsi5aoFMzUmOuK1BWQ26Dl6x5Or5vSUTONVqaIsgn3RNmv1
-	 xzSXS3+gRSKTCpr+KEq7GQuNZa2FbzqdVIJ0Kjpw5CvHwWzzHe7Nw9bKTRZ2Nw3LkCgkz
-	 So85lfP3n3xH5A1UQW9vChdb0mHn9F5uO+nnK8NPYYIgncY7d9nOD8IybLRVxOyzVE9dP
-	 gthvXGbApu98+GTV4RsEVm2Sx5EZlTMUIfle1jJLSCN8StQzIYOwFM65B1kH4riNKkA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796168198;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BKWRUkmaAj0c9ogzp/Ik3xFs7lk5rL2LBuFOSoo8Qds=;
-	b=m5SAQzFPZfFkfFBo7Qxl8hsMYewj0V+2D8kszRulHiToRSiIy5bs+MvZ0jHXAdAde27s
-	 y8WTkPiejldNCKYLcm2OT2u+lUrGq3LRsNR84t+arLd0H+P3Kde1/50RTTvw+klAzRX7u
-	 n71WVGO8tcdvRASQHIVzhP3qVxqi9TFXjI/vEDRqne3zojkYRhpybmoxV8GUhtfzvR2YU
-	 mKTqaFDqN/HOk/nXI5mUiqj5Hs6Aajtt93ehYgz9cstb4rlW2+BHXPIuneY6r8mWyrb5L
-	 gjda8TuboIrCSNnkkQa/QArnZsEwY0VsukzjfWfZNOUAmmYJ5FnqkbNWY1VLyH0gKdA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796168213;
+	b=1DkgHdjKAV7eFyKNMN3R43PR6tBeNaqznyaDEuhpu+S6sCAt64l9HPXdt+G1qo3Pc0Z+
+	 t0cGp6evziN2NKf02gUhWDjHCHhgkLEFRsSyfaIcEipC0gc+KMYuc6ivrDlyww7mBuJ1O
+	 r10E4x0snYXzeiFlTLwlp0Un6nOlQjfphpgQxqLfcNuIuaNpojH+qn1g7II35Id2ma5yA
+	 CH1jn+6X0mnKQhiO+0cgj9XZdlrz4/zPNdm27hmOE68Z8bthbpcHu9RhCe0iHNpcuiN+d
+	 mk+3BEeVDjLorADBvMxhvZaevaTYyz9Jm1lhdG1pmlFZjGWSOBXkt8KqHGrJBanfaFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168213;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=aXFedIOowDrC9LajYV37sgSIKjojOD1AZ/uOdUDUv1w=;
+	b=qwZimK6V6cQKN/VkiEDQnlGszsUjEoChtsl8gxla5+m5yWmG2tnCk0M2N1xAkVGl1Tf5
+	 PcGOCxzIX5c7AFLW5pg5ibDOkr1XksOTdzfAWlEiL2TQTSfOqV4fakb+kvrF+ji5zYEAN
+	 6QVcO4FwTIjVQIf19GZdpUMdkDiXbBit4n6iNCFudBa9bwIKstailYGRGN1a7RLL0lTNJ
+	 bjFCswynDQ6bcLjpEyh0j2gC5L060/DJ7X03fSRAojLcgq0j7qj3XmqdGqTH//HS5clL3
+	 I7/JgV99LCYE+kybO3o+nGJDpv67yDzPoWEsRcdlMQ5h9zW2d+Swmbha8CB1Klp1j7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bGHOmIQr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OiUy8uvn;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0EFD31F00897;
-	Tue,  1 Dec 2026 23:36:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796168198;
-	bh=BKWRUkmaAj0c9ogzp/Ik3xFs7lk5rL2LBuFOSoo8Qds=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GBKvL0pfM3OHgBJjvb+WaGcmYKAf3Yh5oFNNv7iXYqOIjUYSh0ieRpQjcsS34J/LK
-	 9+Xl0rObAzKdewGfr9zu4mkJ6MPtZMHxoCViuR4KXlvvMI3/lOXaEMqhxiN8nrP2e+
-	 8v0FPmjOWbVcy0BYwrR5XCTdcfv71mW5tTCxM3XddNRLlzjoUcY2E11H0ljKl/gHm8
-	 ZQ4nVv6NuGKRzKsTaVu6n0GEyfAObwncd/HKngIPRqkNsOhf8/iGvD/D3ilfijtTM3
-	 PgehCvp7xftRwtOpb+0yFnybEKx3CCzM8C9/JV6uKBUaGwfr3ctq7nS8/tqwk++kgu
-	 h0hF/Gw1/HH3A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 64E994F165;
-	Tue,  1 Dec 2026 23:36:36 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH net-next v6 0/3] Add Cortina Systems CS7542 network engine
- support
-Date: Wed, 02 Dec 2026 02:36:34 +0300
-Message-Id: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7414B606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:36:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7414B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bGHOmIQr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OiUy8uvn
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NW2362601032
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 23:36:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	aXFedIOowDrC9LajYV37sgSIKjojOD1AZ/uOdUDUv1w=; b=bGHOmIQrSqjZ9lot
+	5NPh/4hO4R8i+EgqZ8UUjlYwBJJUIZiTrbD0QckNEHADaVwqEYYGcjzwV9HuTA9q
+	lFw1D8nPFGSkmrvCXmhAYPUDwW1V73zhDct++6pfq5DdtxDo1+8SqOemgv1rodMy
+	AUWEWARTdSWFL9zM9dptoJC9VpH1Oom/nQULouwxkNObOtMlNPx/HQB4lfGYrCsi
+	i7az6j5eIR6XqiFmS7+jKfHAUXsuxvPBOxAA3MIdUDPPzaFEbmQmha/fhb+Q0wEE
+	2XfTXkXsU6jFkhrjHW7TF3G2Upk+RzpGPHRZuFncfVCwBNDnVDwmSCbdBk4kEBbF
+	1YDjJw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj13sc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:36:51 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d322fbso1674759585a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:36:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796168211; x=1796773011; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aXFedIOowDrC9LajYV37sgSIKjojOD1AZ/uOdUDUv1w=;
+        b=OiUy8uvn1QFQl6MkGGeFKo4U2Z/2naQHznlbYO7QAuKyUcepcTRvlpMK1YJn0qDG6v
+         Ch5x/uRrFWjKsM9dEBmoockOA12a2KI2pPKR1zkdbOqUCIY+RQZgfC9jnoCl1dzJ+doQ
+         n+oE8sMsnWH/Xl8umo2OrWMflwyQeZ0Qo5p96ZtSX1Ja4nG0s4lMd7ACpVCXFHqD3HHf
+         yD+CQFRHkKAWxck3+IBeiQDvrHF9doyhw8JLXTFjenKf9cZrcgE6Xsu8b3Rr5OtbZ0lz
+         zPfTyAfsSb+T04PdcbH9GxEQ62TrQEPg4toZtBbqLq4l3oH24zXdV3ryg52WxLgI50d9
+         q+EA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796168211; x=1796773011;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aXFedIOowDrC9LajYV37sgSIKjojOD1AZ/uOdUDUv1w=;
+        b=ht0Lz8lFWRu+WHrKSncKLUx2VbenE31KAZdIPW3SfG9c8kxDusutyTMQF3WbryLJVB
+         w5aqgoiDxxC7D48Kd3/LaOAl5q1JVJQXDbMXhJD5YFlsPgqOIVpcbKfScuunWN+hGm1v
+         km7zSTR1/Tg9TkLJ8AAyhjZtoiNshFzms0IzVs9VaGvUcn3PI25+rGjuTViVCf0ZPnXK
+         fPRIqaVtoNvIO4KVpa18xCuKc+evKHTKOpQHoEhL465qaNuaLOV4K5oyPTZAMeSTv57a
+         ZlaT7eFn0Bu2a+5oOtdj1De+d81vkRzIkG+h2N7ZeoIzuDOkit2ScC8HE2am51LfocyA
+         QCog==
+X-Forwarded-Encrypted: i=1; AL+hErGr+e8+JIZopBIFbFpx742o5Q2rV6ksCll3E2vQBGSDutP1PLQzNgrekgYr7ud1zDWRn0kPS+rH0lfWdhU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8cAc+zSiQgjRvsfxnsM8nQmJhULdS4Zk8BPY2xGkQxXYppr1Ec
+	TbrgC2wQILgSRXq+gjAOJMQLDgezKmOhmrKuTMgD3Rbe/iXUi3v7Sz9fE0vPXXyIqhwZgOrwKOu
+	XUXlDjUseDziudnldvKlu0Plr2NTO/eqefnDGFNJel+IgGY8I271zHWVOxozrHE69oPI=
+X-Gm-Gg: AZFdTZdYWp5+D4Aleje3wJag3V0fFz0UG7uFldSXLUQ68CmMFsAFONFXPBMpXCQc1xi
+	sBofTMQWZIuM0N576vYpSuOBgSBy5PvtojVOZESQL7gDm8jCzqq5NlMwQErYqDw+NpdlAPB+NQP
+	OotGRy6zws/lG7V28oKa8W1kNHAyAJOze0vJ7zkvqldCqmXHiYLBUXH5Fx/0p0x5SF0Z+p4G4o8
+	ZmrEkyOGGa/+DGnI2rsAp4Mw0UGBpjTMenjxNC8pPqZSnNNETo2rS/kDywQxUmbUMM68bCDLlqN
+	vBtVPauccl1GwtUnGGYjMMsUgD/eHrOPwVTR8QRw30M9EjMikDaMAK0kjhiXgsYPMHWWU/bmRsh
+	eS/oogvimd29yTO5BT0TPyLqgXND+3eY7T/8OedNBfPg4XHK3qmfBep+b3ghbgBa6dgDHUF0QhK
+	pd
+X-Received: by 2002:a05:620a:2956:b0:949:70ec:7e76 with SMTP id af79cd13be357-949ba80f78dmr6731887785a.1.1796168210512;
+        Tue, 01 Dec 2026 15:36:50 -0800 (PST)
+X-Received: by 2002:a05:620a:2956:b0:949:70ec:7e76 with SMTP id af79cd13be357-949ba80f78dmr6731882685a.1.1796168209929;
+        Tue, 01 Dec 2026 15:36:49 -0800 (PST)
+Received: from [192.168.68.120] ([5.133.47.210])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1926932275e9.4.2026.12.01.15.36.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 15:36:49 -0800 (PST)
+Message-ID: <1dbe1208-dd21-42be-a005-f2cf4744e12f@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 23:36:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,161 +114,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33Q207DMAwG4FeZck1QzkknhHgPxEXiOFsRbaHpq
- k3T3p20DK0aFZdW7M+/cyYZ+xoz2W7OpMexznXXlsI8bAjsfbtDWsdSE8GE4VxIGhSFbLUSFIc
- 99i0OVFfAdQxg0SIpg589pvo4o69kamjxOJC3n5d8CO8Iw2Ree3v8OpS9w3Ug+IwUuqaph+0mG
- F8lLxWg4s5CMFWUoJ3zKoSUQHLAstmliWowZz8H3m6ernmr37D5lKFr6Wgoo1rLCAoYV4a97Bp
- ffzyWfc9zwn2dh64/zf8x8jnQf6ePvHgpBo0ORNTM3byZG8WS0KuEKERk6CUYDNLqe0IuCbNKy
- OmqkiJKK5CHeE+oJWFXCVUI9Co6iAYT/3OIvhGC8VVCF4IBs1WqwAUelsTlcvkGAzaou2wCAAA
- =
-X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
- Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796168195; l=6329;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=7+0ZeE8NPv6L2kOPIsoaiuGQCP9ZJynHrL2gSFv1oA8=;
- b=8wmB15BVQHqvxsqSRB89kebb+PZ1O1QhgfHJCTSIIJK1dnsZ7oxmGNSrj2Q3JseRij5dOh+cb
- 6YxZCYn6qWbDGq+KQuN5nun44+qiVuqMHA35RzgOm2TjzELVI5hKkjR
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/2] soundwire: multi-direction stream API
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Vinod Koul <vkoul@kernel.org>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: Sanyog Kale <sanyog.r.kale@intel.com>, Mark Brown <broonie@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261130224018.20359-1-srinivas.kandagatla@oss.qualcomm.com>
+ <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <15407490-13c6-432a-80f6-ceb8acf5112f@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0f5a13 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=FRUnuQ5PnN9o9O2sSL4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: Ctbern_KWbXaupfO1ohFbAIuW4jrnHZX
+X-Proofpoint-ORIG-GUID: Ctbern_KWbXaupfO1ohFbAIuW4jrnHZX
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfX5EqBGSwj8Rfd
+ nI0hbTTOy03CyxRtFU+cpdOkd8+kwA5LZXAA+tg+/iqP11G7rVvY9C+0taXMqIQFl3/4mIc5T5k
+ vZ2Xq3SwMGQqcyBCey9r4zVWUxpJcuM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfXzudx2XIztbc4
+ JcaJHzGXayF6ZEKw4hRYWUyarPSdDllY2fgeZbmTkQ1GP2jhhYi77Ag6n+jDDZ3BHfy7GR1Fcjf
+ yMv1aOnhYfMqrnM8KKbpeySl93bgHj6LHfA9kxNLzG44Dgt+dqkfz7URpwRLw+0gUGGMe/THllN
+ SzO6PphZrwMQh1DAGjHnrzH6yqKyyWXXJTcGWVZpyqd4da2MCJaCLI2fTF3eMKMHj9L2QTRRhP4
+ fnrV5gQ+uJFTol+JKpV9bALP2raaVG/jrUrbc27wDg7TpeK0xZBHEnYykk52uPKso+IyUmJWAmg
+ MOjBFVHEUpMxVhXR0BDqmW7h+VLYCY9TCD5EM/3LPD8jf0IKCW+YwntIpaskyYQqzlhwvYlE0DO
+ JJflNuNZhtxX6UdLfCgtpxAK0/DD0iuKTluNrDGHjfEbTwaw9wnNQNvC/TYWKABdQuWK6OELtPv
+ mnMPY6JxcGWUocoBRFA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010094
 
-Add the CS7542 CPU network datapath with phylink for three GMACs.
-Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
+On 12/1/26 4:44 PM, Pierre-Louis Bossart wrote:
+> 
+> 
+> On 11/30/26 11:40 PM, Srinivas Kandagatla wrote:
+>> During Speaker Protection patches for Qualcomm SoCs, Pierre suggested
+>> that we should add support to multi-direction in sdw_stream.
+>>
+>> This patchset is to start that discussion on how these apis should look
+>> like.
+> 
+> Thanks for starting this!
+> 
+>> Some SoundWire codec-codec links drive more than one direction on the
+>> same BE and the two directions are coupled on the bus: they share a
+>> bring-up sequence and want to fail or succeed together. The first
+>> in-tree case is WSA playback plus V/I-sense feedback on the same BE
+>> (DSP speaker protection and thermal/excursion feedback).
+> 
+> Humm, maybe before we start looking further, can you clarify if the
+> feedback has the same format as the playback PCM? I vaguely recall that
+> some amplifiers use custom formats, e.g. 10bits, for IV sense. The
+> resolution doesn't need to be as precise as for PCM, does it?
 
-This series depends on the combined CS7542 global controls v6 series,
-posted separately against Linux v7.4-rc4. The consumer acquires the NI,
-FE, TM, SCH, QM, DMA and NI-XRAM reset controls exclusively. Board DTS
-support is separate. The verified 64 MiB no-map queue-manager reservation
-is required. NAND uses PIO; a separate SSP DMA consumer cannot run
-concurrently with the shared DMA reset domain.
+For dai links with multi-direction flag there is a fixup callback where
+we set the format constriants for VI in our speaker protection dai-link.
 
-Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
-parameters. Support scatter-gather TX and multi-buffer RX, bounded
-initialization, tracked DMA ownership, shared NI register serialization
-and protective reset before freeing active mappings. No checksum/NAT
-offload or performance capability is added.
+> 
+> I initially thought that we could combine all ports for all
+> 'constituents', but if they transport different data formats we do have
+> to stick with the rule 'one stream - one data format'.
+Not necessarly because the format for codec-to-codec like in this case
+is not necessarily same, VI module only supports fixed format.
 
-The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
-Use the network core's 64-bit per-CPU totals and preserve the existing
-error and drop counters. Load the low four MAC bytes as an unaligned
-little-endian word so the upper byte does not enter a signed shift.
+> 
+> The second question is whether the goal is to only deal with the
+> direction problem, or if we want a way to 'link' or 'bind' data streams
+> that need to be prepared together and later activated together. In that
+> case you could simplify the API to 'sdw_multi_stream' and forget about
+> the direction?
 
-The driver compiles for ARM with warnings as errors. The new changes
-were checked on the host.
+Its both. That is good idea.
 
-Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
-protected-data transfers and automatic watchdog return to normal OpenWrt.
-Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
-448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
-matched; unrelated concurrent settings activity was excluded from any
-unchanged-settings claim. These observations predate the new retry/context
-fixes and are integration/functional checks, not throughput or offload
-results. 
+> 
+> The feedback in your example does flow in the opposite direction, but
+> for companion amps the data comes from the main amp. SDCA also has a
+> concept of a DSP-generated 'enhancement' stream that would flow in
+> parallel to the main playback stream.
+> 
+That should not matter I guess, in that case codec-codec without any
+multi-direction flag should work.
 
----
-Changes in v6:
-- Keep zero-budget NAPI polling limited to TX completions.
-- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
+> One important point is also that the concept of multiple streams is
+> 'hidden' below the ASoC dailink level, where I don't think we can work-
+> around the direction. This API would only be for low-level data that is
+> not exposed to userspace, ever. 
+correct.
 
-Changes in v5:
-- Use the network core's 64-bit per-CPU packet and byte totals.
-- Pack the MAC register value with get_unaligned_le32().
-- Update the global-controls dependency to v6.
-- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
+IOW the Linux drivers would provide
+> configuration capability but no PCM devices/DMA support for those
+> auxiliary streams.
+true.
+> 
 
-Changes in v4:
-- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
-- Schedule NAPI with bottom halves disabled from process context.
-- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
+>> Today callers like sound/soc/qcom/sdw.c hand-roll that: call
+>> sdw_prepare_stream() / sdw_enable_stream() per direction, open-code
+>> rollback when the second direction fails. The branching lives in
+>> every driver that wants a multi-direction codec-codec link.
+>>
+>> -- DO NOT APPLY THIS PATCH ---
+>>
+>> This RFC proposes a small first-class object for the concept, so the
+>> coupling is expressed in the type rather than left to caller
+>> discipline:
+>>
+>>    struct sdw_multi_direction_stream;
+>>
+>>    void sdw_multi_direction_stream_init   (struct
+>> sdw_multi_direction_stream *md,
+>>                                            const char *name);
+>>    struct sdw_multi_direction_stream *
+>>         sdw_multi_direction_stream_alloc  (const char *name);
+>>    void sdw_multi_direction_stream_release(struct
+>> sdw_multi_direction_stream *md);
+>>    int  sdw_multi_direction_stream_add    (struct
+>> sdw_multi_direction_stream *md,
+>>                                            struct sdw_stream_runtime
+>> *stream);
+>>
+>>    int sdw_prepare_multi_direction_stream  (struct
+>> sdw_multi_direction_stream *md);
+>>    int sdw_enable_multi_direction_stream   (struct
+>> sdw_multi_direction_stream *md);
+>>    int sdw_disable_multi_direction_stream  (struct
+>> sdw_multi_direction_stream *md);
+>>    int sdw_deprepare_multi_direction_stream(struct
+>> sdw_multi_direction_stream *md);
+>>
+>> A group with one constituent behaves exactly like calling the matching
+>> sdw_prepare_stream() / ... directly, so callers can use this
+>> unconditionally instead of branching on dai_link->multi_direction_codecs.
+>>
+>> prepare/enable do all-or-nothing rollback: on failure at step N the
+>> earlier streams are torn down in reverse order. disable/deprepare are
+>> best-effort (first error returned, all entries walked) so the bus
+>> always ends up quiesced.
+> 
+> sorry, I am confused by the prepare/enable notation. Did you mean that
+this notion is exactly same as what we have with single stream.
 
-Changes in v3:
-- Include FCS in RX buffer recycling and retry transient descriptor ownership.
-- Validate the shared MAC prefix and reject sibling-clobbering changes.
-- Drop the RESET_CONTROLLER select from the Ethernet consumer.
-- Rely on reset provider error propagation instead of redundant status reads.
-- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
-- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
+> all streams are prepared in all-or-nothing manner, and separately that
+> the enable is also all-or-nothing? we're not combining prepare and
+> enable, are we?
+> 
+> edit: the patch2 does suggest combining prepare and enable in the same
+> routine, that's how I understand
+that is how qcom side is implemented i guess, that does not mean that it
+has to be done together.
 
-Changes in v2:
-- Use the common parent provider and all seven exclusive reset lines;
-  remove the virtual reset child, duplicate provider and consumer hook.
-- Assert and verify every line without protective-assert rollback;
-  retain active DMA allocations on any error and deassert in reverse order.
-- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
-- Remove module parameters and unused internal-buffer mode; retain the
-  previous default external-DDR initialization policy.
-- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
-  retain the lock-protected publication and stopping gates.
-- Serialize shared NI RMW and stop on the first scheduler command error.
-- Keep MAC preflight before hardware cleanup registration and preserve
-  a late NVMEM probe defer instead of replacing it with a random MAC.
-- Recycle bounded RX fragments also when the frame is dropped.
-- Poll already queued RX after open and retain safe closed-port TX reaping.
-- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
-  temporary BM initialization bypass clearing follows the vendor sequence.
-- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
-
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>
-To: "David S. Miller" <davem@davemloft.net>
-To: Eric Dumazet <edumazet@kernel.org>
-To: Jakub Kicinski <kuba@kernel.org>
-To: Paolo Abeni <pabeni@redhat.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Hans Ulli Kroll <ulli.kroll@googlemail.com>
-To: Linus Walleij <linusw@kernel.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-
----
-Fil Dunsky (3):
-      dt-bindings: net: Add Cortina CS7542 network engine
-      net: cortina: Add CS7542 CPU network datapath
-      MAINTAINERS: Add CS7542 network engine support
-
- .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
- MAINTAINERS                                        |    7 +
- drivers/net/ethernet/cortina/Kconfig               |   13 +
- drivers/net/ethernet/cortina/Makefile              |    3 +
- drivers/net/ethernet/cortina/cs752x_fe.c           |  477 +++++
- drivers/net/ethernet/cortina/cs752x_ne.c           | 1967 ++++++++++++++++++++
- drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
- drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  688 +++++++
- 8 files changed, 3330 insertions(+)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
-prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
-prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
-prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
-prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
-prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
-prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
-prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
-
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
-
+> qcom_snd_sdw_build_multi_direction_stream()
+> This isn't how the Intel/AMD implementations work, see sound/soc/
+> sdw_utils/soc_sdw_utils.c. There are different callbacks for prepare and
+> trigger, not sure how they could ever be combined.
+>> sdw_multi_direction_stream_init() exists for callers that want to
+>> embed the handle in their own state (dai_link drvdata) and avoid any
+>> allocation on the PCM hot path; _alloc() is kept for callers that
+>> prefer a heap handle. Both expose the same lifecycle entry points.
+>>
+>> Patch 2 illustrates the shape at the call site by converting
+>> sound/soc/qcom/sdw.c. qcom_snd_sdw_prepare() and _hw_free() lose their
+>> hand-rolled rollback and funnel single-direction and multi-direction
+>> links through the same code. Patch 2 depends on the WSA
+>> speaker-protection series for the multi_direction_codecs dai_link
+>> flag; it is included here to validate the API shape and is not
+>> intended to land through the SoundWire tree.
+>>
+>> Open questions
+>> --------------
+>>
+>> 1. Future: coalescing the bank switch.
+> 
+> I think you mean that all 'constituents' of a multi_stream would start
+> at the same time on the same frame boundary?
+Yes.
+> 
+> I wonder how difficult that would be - in theory it's a broadcast write
+> command that doesn't depend on the number of ports, directions or
+> configuration.
+> 
+> One could push-back and argue that a single bank switch isn't really
+> needed, given the internal delays inside the peripherals and the lower
+> resolution of those additional data streams. Another point is that no
+> one will have a test rig to check if the synchronous start is actually
+> happening.
+> 
+> Ironically I think the prepare case is more complicated. One could have
+> a first pass to configure the bandwidth needs for the regular stream,
+> then a second pass for the next constituent. If that requires a clock
+> scaling or the use of another data lane this could be interesting to
+> unroll.
+> 
+> At any rate, this is a very interesting extension indeed, thanks again
+> for starting this thread.
+> 
 
