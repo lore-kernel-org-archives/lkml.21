@@ -1,59 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124518;
-	b=da1OT6OKiidO20mR03XLDxwRX7YPaPm18Emhwh811KxNUa+5erCHxwRGZXGX55N6LnRS
-	 YTEpxlQHxJAJPw8fXemWQQ6LiHYZxTDBBI2v4pEyOBIz6UQypUFo6m6lBaiVZSPH/wjsh
-	 pgA4d8A3vt1lkDkPn0IM3BGuEczzPU7skIL1fAqdVVmf42SL93cqSXCM7PAxqr4R+SiuC
-	 PvKGnMCFZBIMhP5mcPfB3LlKCqhuX0+Y39a+dZb0/TrdsfrrnCTPEqHWjeZImfbeDQCIL
-	 TOMZgXgajDdsI0RqhCFiTQkoxsgIHzT4dZzbx1RMjO4D3rKSK/nEbpqR6nzHPPXrMcQ==
+	t=1796124550;
+	b=FeQY2r0axEs77MfJV0hb0167uLixcIV8bybtyxFthNgIGrU+2VLiNcocCxrDgcvFtT55
+	 aUnIJKc4P7rt1noNQ1RhGlHCKbMXfPAW6Sg4FZ5jOKefZwE4AYAZKOiuotJCSSBaYbMh3
+	 aet3OKvCugS4C/9Pe9gOYXNHXDVmFFk3an5c22i1wK1fqXZakrs996u0MM5UHTxJd7TEr
+	 fT8OfoDRKxZH8nkqOUZdk6LsfyyS/eHHNp7ZnACIJDnqUBqHDoUI9berasZDkWnHTY2KT
+	 LXdvLW232IkEOT6Pjj0Ar8OhVkJ/tudMNI4m2G8NoJrBkpix9jZLEabcklGZuuh+SAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124518;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nUavYgBKlrneAjPnods9iziPyW8kBv5xQ3+WxkT2R80=;
-	b=emV6eRQjHy+rG4IK/UPNVRLbugablwkK/0ioSWcHXn60pDEyaTFIDhTJWmfRVqOF2KlF
-	 6PAG0F1Jh2Q/K3CALQ/6yloQmwp46Ar9iqLgC+wd+4eX7Hd7LzyFIZ9XCTHcx6y9nPs1K
-	 oxf3Eab8uh/L+vrxWwy1wNOipNHBqMM5ZBqehcuj/glEbUpJZdxu8e/egKGi3/iWYAfHP
-	 sNKLN2nVSD7LZUO17lQ34DgtuCeLtuoP89QGvFUSlAjVgdj3tq121D3ErBFG0tVRJSCew
-	 wmvXiz+A8xjcr5NP7KafTbnT2L+UveIVBNMrdAVoK7P5Fy+9fghPhySgIQaPaIFB6Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124550;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=eHrdQkcXd4SnRaP65wuGQ7ptZn4mcji8EiSWvwZ2Z/M=;
+	b=bnCJE+YNphqg0Ymzox+/VF/rSsoNBu7Cdf1m5oCcGwtg7NcfpF3iuo16dfZOoJpACCfz
+	 f+nDJlY6wBR+JMm+qwz2XDjjQQoPCteE9zznb25dQK4eaeFQGnORwgHdggq6XttQpCTHR
+	 UUW4NSFJLcbPtvUrMsQBIEl7N2LEjLLc5mnJAepUG5PSLy3FAWVb4Oi+I950mG2n8HJGt
+	 xQV4Q2V/DoelZ0A6WTH4+03zGJBLeFMH/oL8iYICNQE1ymHnXv4OvMcrY3OisbEy34mY+
+	 rVIUF9kSUewt3JipL6e6GQaKZnr3aEO3UMLKG31qEQOaG5sJKmM+swhTFoPCTLHb65w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MxPVyZ6Q;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84435606A31A;
-	Tue,  1 Dec 2026 11:28:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84435606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF577606A31A;
+	Tue,  1 Dec 2026 11:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF577606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MxPVyZ6Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1796124507;
-	bh=ZrNlMSLpWkzivb6KS2HylQCSsGRr4/FbVlqqllpZDAM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=MxPVyZ6QD5gMb93RtLY7Cg4aPBHoDGcLFaMU3LBp0kfPqB4e5YPAZnv4V+wIbYk3w
-	 r0VatawW7B2MFoJmcm9w5tN9KEuexOwSoOqys8a+62EfMPw0eO/9hHjbn4SK75DAeX
-	 u6T9T+x3kZ1lAuGczczOXwZUTm06yzAhHR6PnfOA=
-Date: Tue, 1 Dec 2026 12:28:27 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, x86@kernel.org, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-arch@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
-Message-ID: <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
-References: <20261201102410.44071-1-fangxy@xiaopeng.com>
- <20261201102410.44071-2-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OEX5GcoT
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQG9s827437;
+	Tue, 1 Dec 2026 11:28:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=eHrdQkcXd4SnRaP65wuGQ7pt
+	Zn4mcji8EiSWvwZ2Z/M=; b=OEX5GcoTD+MQv5Zdu6C2bxm76+RgXNBQXMVmgMpw
+	ruQp9sLtluKLhzyMx/EtrseBmNhfVIP/JPRjcQn1qY4b1TJ65O/c5EmRZRLbvQYm
+	zf3gQen9nhJTLFwveOHToVtV6/xh+hiKBO9ogktqZCtBcu+koR7WqA4BYhZPmIN/
+	k2d3h9PfyJ43NPufIDZZaLvpxpodSNT4u3UmSoMqfoiL0FHu44MztDMNdHGaV/e1
+	+A7/GVGLbsvLmIKXOLT7B9BaVQMDCF++FWcmbLDNfmD8Z/ed5fevAiLKYehdR4cO
+	LyIAUBemu/v8leJFv3BpepDDidopOnL5UdeG7bv9kVI+7w==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts1s37-4
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:28:34 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1BGtRL065257;
+	Tue, 1 Dec 2026 11:16:55 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-bibekkum-hyd.qualcomm.com [10.147.243.199])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B1BGsYZ065251
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:16:54 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4253010)
+	id F0B3B5FF; Tue,  1 Dec 2026 16:46:53 +0530 (+0530)
+Date: Tue, 1 Dec 2026 16:46:53 +0530
+From: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH RESEND v4 19/20] arm64: dts: qcom: hawi: Add GEM_NOC
+ interconnect for adreno SMMU
+Message-ID: <20261201111653.s2pfjakcnmkwpslm@hu-bibekkum-hyd.qualcomm.com>
+References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
+ <20261120-smmu_interconnect_addition-v4-19-be30526391d9@oss.qualcomm.com>
+ <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,109 +90,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-In-Reply-To: <20261201102410.44071-2-fangxy@xiaopeng.com>
+In-Reply-To: <6yjftfrc3e5xsxqpzpab53x745utqey7ivz3hws3l34qmlxdho@jbcmzbhdq4aj>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfXwOmkk0fyWPuE
+ QxGi//PyQ2lXzMu+IcMYNMyinHl2+WSGxczV0VBkfbtOGcFel9s30Hf0Ija0ZH+vkhegjkgm8bk
+ nEYnH1/k2br6KTVXJyNAZwV5NfsxFz1HJYWZz9oAcsABd99WSBQ/m44EG/PxXHsDwjg3GosmMik
+ Rqwb5TWI6eR+RWng+qDtXlM4HzgozOW8HMUtc9Bt1EDwkQyhMKc6rX80XWYBqRApBczSfvX8+NJ
+ aBOQW0GUJ6IdOoihUqRJscqZ+Pz4ZVnYhrxNpMeg+HbEH1qLPty9lp2za/0fFFkzOepqVI3kPbI
+ upZwR48+N8/lXskd7sxKhUI3FncbZAePVMbDgCtD9bOkzKwEX+72CkMkhXlPvSMwx2u2+ffghTY
+ j+bit5sodmSJ/DaGLWbGSPSs3/6M9nUL5VI0FvB0VQTmXeWP4tqS7WfreXqlZJKH3SXA/k2bM24
+ kaXY/YQYLuTbxfTU9fg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0NSBTYWx0ZWRfX0/a3C/ntkuy9
+ wFUACX9DUsEtI69RW9VutGp96Sadk4UCZbObZc/sn+kan/xnTHFBQS2+v/w8+JuozHWGYB3IPsm
+ cvQeJX5L9rj+u3MsWSwS0WuhVYsZLEc=
+X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0eaf62 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=y26n0vliR8c25vmWeE8A:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-ORIG-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
+X-Proofpoint-GUID: kTDwbzM4fJ6FKWDxeHsxeDZG6RTAsIlR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010045
 
-On 2026-12-01 18:24:06+0800, Fang Xieyan wrote:
-(...)
+On Nov 23, Abel Vesa wrote:
+>On 26-11-20 19:11:50, Bibek Kumar Patro wrote:
+>> On Hawi the Adreno SMMU GPU TCU is a separate hardware block with a
+>> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+>> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+>> unvoted during sleep/wakeup transitions, causing intermittent SMMU
+>> register access failures.
+>>
+>> Add the required interconnect to ensure reliable register access.
+>>
+>> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+>
+>BTW, can you please check Eliza SoC as well?
+>
 
-> ---
-> The new header has no users yet, so this patch alone cannot affect any
-> build; the x86_64 and arm64 builds in this series verify the consumers.
-> A clang -fsyntax-only sparc64 probe that mirrors the include sequence of
-> arch/sparc/vdso/vclock_gettime.c (<linux/compiler.h>, <linux/types.h>,
-> <vdso/types.h>) compiles cleanly; hardcoding __kernel_suseconds_t as
-> long instead fails there with the expected 'long' vs 'int' typedef
-> conflict, which is why the type is not mirrored.
-> The __kernel_long_t guard is inert in the current tree: no vDSO build
-> installs an override (the x86 x32 vDSO objects are objcopy'd from the
-> -m64 ones, and no vDSO .cmd file in the x86 or i386 object trees uses
-> -mx32, while under __KERNEL__ the x86 uapi posix_types layer is not
-> visible), so it only preserves the UAPI convention for a future
-> override.
-> checkpatch --strict reports 0 errors (the new-typedef and _Bool
-> CamelCase warnings are inherent false positives for a types header).
-> 
->  include/vdso/types.h | 109 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 109 insertions(+)
->  create mode 100644 include/vdso/types.h
-> 
-> diff --git a/include/vdso/types.h b/include/vdso/types.h
-> new file mode 100644
-> index 000000000000..9afaaf22688e
-> --- /dev/null
-> +++ b/include/vdso/types.h
-> @@ -0,0 +1,109 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +#ifndef _VDSO_TYPES_H
-> +#define _VDSO_TYPES_H
-> +
-> +#ifndef __ASSEMBLER__
-> +
-> +/*
-> + * Sanitized subset of the UAPI types for vDSO code.
-> + *
-> + * The definitions below mirror the UAPI integer and time types
-> + * (asm-generic/int-ll64.h, asm-generic/posix_types.h and the clock IDs
-> + * from linux/time.h) plus the plain u8..u64 aliases and bool from the
-> + * kernel-internal type headers, but they are provided here without
-> + * including any of those headers: when building the kernel, those
-> + * headers resolve to the kernel-internal include/linux and
-> + * include/asm-generic variants, which vDSO code must not depend on.
+Ah yes, I see Eliza also would be needing this interconnect field,
+since it's MMU-500 variant. Should I make it a part of same series?
 
-I am really not a fan of all the duplication.
-It would be much nicer if we can avoid pulling in the non-UAPI headers
-when building the vDSO. (And have a compile-time check enforcing this)
-Also this current version still defers some important questions to the
-future without any hints on how they would be resolved.
+Thanks & regards,
+Bibek
 
-Maybe you could start by chipping away on the header dependency chains
-pulling in kernel headers from the vDSO builds. These will need to go
-away in any case. And when they are gone the problem will have become
-simpler and easier to discuss.
-
-The same goes for the usage of UAPI types over kernel types:
-size_t -> __kernel_size_t, clockid_t -> __kernel_clockid_t, etc.
-
-> + *
-> + * The time structs (struct __kernel_timespec, struct __kernel_old_timeval
-> + * and struct timezone) are not mirrored here: the vDSO build still pulls
-> + * in the UAPI time headers through other kernel headers, so defining them
-> + * here would conflict. They continue to come from the UAPI headers until
-> + * those remaining dependencies are isolated.
-> + *
-> + * Keep this header self-contained and in sync with the UAPI ABI.
-> + */
-
-(...)
-
-> +typedef int __kernel_clockid_t;
-> +typedef __kernel_clockid_t clockid_t;
-
-While we are at it, the vDSO should just use __kernel_clockid_t instead
-of clockid_t.
-
-> +
-> +typedef long long __kernel_time64_t;
-> +
-> +/*
-> + * Mirror the generic UAPI definitions, which derive from
-> + * __kernel_long_t. That type is architecture overridable in the UAPI,
-> + * where a macro sentinel guards it so that an architecture can define
-> + * the type ahead of the generic one, as x86 does for x32. The same
-> + * guard is kept here, although no vDSO build overrides the type today.
-
-So this type is broken on x32 now? I am aware that we don't really build the
-x32 anyways and x32 is on its way out. But this is a very brittle pattern.
-
-> + * __kernel_old_time_t simply follows __kernel_long_t; the UAPI has no
-> + * separate override for it. __kernel_suseconds_t is deliberately not
-> + * mirrored: no vDSO code refers to the type name, it only appears
-> + * inside struct __kernel_old_timeval, which still comes from the UAPI
-> + * headers (sparc64 overrides it with 'int').
-
-What is the longterm plan here?
-
-
-(...)
+>Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
