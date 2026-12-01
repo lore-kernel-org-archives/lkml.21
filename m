@@ -1,64 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117678;
-	b=YVDhG350zYaLpv1a9J7GDRzj6kFWousIfkYMebGVyO2waFpHVeHU6dHPjKgzQJNjRR5R
-	 zY4a8mnlBrepxTRqBeCwUsHiSBPcbONNbH2+uJ2k5RF22sxV1I2L9iGOuqUP7L7C1JBL+
-	 OUR/fbSNIy18ELmgidFopBH8Ul2NqFzpx7syp7BWxoNLmrO/VikI/MrOM/oAYX9fvEsBm
-	 3+SquI14ooHJTblOCJLPkoN3YyDGAhQd2qcB7e2chzvFHw1d3KEvn0xKqeMsKhUQ2ct9H
-	 mdJh5TDJiGL8Na8XZDeopJ+/nqrI1lTUL5LwqUgYC8nuDZm2/erHEAkMw1xFKjbAdZA==
+	t=1796117699;
+	b=vYE1U8cDeA+73yHvJLLxhrwr9dauIu2qd2xIkiNcfTiQIBAHlICMvObXJ0ytQWY0jqnr
+	 s/Iu71TrAlnBlMkaRBbRge/ehuQB12EKFpjcKbzS/ozfey+DxlVCnjCnfzFGseAr7mHir
+	 oZKXXW0Q0MhjcfjpJqK8UxkYup7IC56Ag0FEZv+yaPIzcFx3aK620Owo6tDYKYDme5TTt
+	 hXyx1ljqpk0zKgCUytySaicjjRdXThMe3a+BcRMote1j2a+B/6eOGdI2OXJOP6LsiE1py
+	 rZZHwQn1GMjF2RdIrrszrkJgYqWjIERuREds4XJBmiCgRW0a2dDtVbH5dJfuo5p0t5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117678;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kTaa2WGYvnKPycfafYEYCeVKIvcfMJtuCpZdt4hh3Ik=;
-	b=QbYkkDvRc2+RbiATjHDOI8TTlB/37xOQZBoVBeOTmNDJYzF9TlVP8VRHKoEYTO+PjPXN
-	 leVh0J2Ab6tLRxY/Upil5EC5wzjLiWNOU2BSez6TfvU/imFjI3Teez9pv3VAvOOTLAFsX
-	 DgcLMj4QXZ16QJc/G8T68C6I+r//4KbMT7ftbwfme6D8DAo6PqIJmcdp2r9CZGP14SNQg
-	 lVi3VE0HHg1cx+3Dkvo6VwVd009lVY/yBt0dJHs4sLvacmivSwD3kE5wwwlEBIFbw6WyR
-	 HPASIUPcAoAZxQi2wP58xM3SUkYWCvTnTR/katXUnNffUIWyB7diHfgl3ztoBnNoWKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117699;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tinjVqJDLg7H5R7QgPnbxCvV9vfEJTlgz9r1sECiBZo=;
+	b=SJnE8oUFgU3MBOSuaqG3S/EEpwqeknKfBnm3iMw7/N8qN/ePFAAvkX7mPEHVNCzjSwtS
+	 01xvEhrY+M+q8kg6YvqEKuSXEJktqGCvh/BXQYk6znVNbRl3OBJ9DG2MOk4PeIjfcEQdW
+	 HtOePTwWvzqwsQ4c5IeoJDe8oXP7Hs+1yMPjbI2rvIsegUKwBvrBBviaI2XQadn0atbPq
+	 0ZaoTJc2mqbW0pF4c5ApffgsuS2T+WSl4FtPaPNKr9pEh1mX7scdx6eUocnynJGbXCWFr
+	 FWtYMCrDc2Gmx/b5Fp3Uy1AR/+nu6VyZ8OhJ+riJmJgVB8rQXACU7UomhCePLjLfNXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6yMhdLM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpaeVZfg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93527606A689;
-	Tue,  1 Dec 2026 09:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6FA606A31A;
+	Tue,  1 Dec 2026 09:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6yMhdLM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DDF1F0089F;
-	Tue,  1 Dec 2026 09:34:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FpaeVZfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867EC1F0089A;
+	Tue,  1 Dec 2026 09:34:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117677;
-	bh=kTaa2WGYvnKPycfafYEYCeVKIvcfMJtuCpZdt4hh3Ik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V6yMhdLM3wZvaBFA5VUQ1UoQd+UGLiJNxckilVBod1MdngJLjgZqb6K+spZ7XiBd4
-	 g/YVvMa/X6nff9QC1h9RPr8Pu/WN3xsswnyVWgmK7eWa2shZ1brsxzj/7zlLJ/orEI
-	 M4gLA9m4p76a02XQGhdVCccksCBMUlgwDNpfhn8wQE1sUQDPvyV7GJKkXFkxKKYk04
-	 7f48Swa+LjUPVDh3mBkicIxBhwWry4gqF9DL6szbmKsvT6hCzQKnFNJVIB6OqsXp1b
-	 WacvYQg2xzJlvJ61iMv4QE7JGxYhpdV0KNXlDm7T/yohQCC7of2zqrXl0JhIXlLyQu
-	 1qDRTESOgSLIQ==
-Date: Tue, 1 Dec 2026 09:34:31 +0000
-From: Will Deacon <will@kernel.org>
-To: Leo Yan <leo.yan@arm.com>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	coresight@lists.linaro.org
-Subject: Re: [PATCH 1/2] perf: arm_spe: Order padding before publishing AUX
- head
-Message-ID: <aw6Up9Vkx6XQU1b8@willie-the-truck>
-References: <20261015-add_barriers_for_perf_aux_output_skip-v1-0-5847d0578859@arm.com>
- <20261015-add_barriers_for_perf_aux_output_skip-v1-1-5847d0578859@arm.com>
- <awnPG6QADpRAgEzx@willie-the-truck>
- <20261127211413.GH861809@e132581.arm.com>
+	s=k20260515; t=1796117698;
+	bh=tinjVqJDLg7H5R7QgPnbxCvV9vfEJTlgz9r1sECiBZo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FpaeVZfgy5dc0QkzOMWk67Kne47IPSp9bin5e2NAih/eRx7Rbpfod/Kxc3Qwli9bn
+	 MOpjMvgHqBWYiyg173Yyn60tSJA1kqNb3X+k5v0UHcx3pPPubL8GEyML84vcfkd4bj
+	 K3W5BcorACcI5krYB3vc4Av45lA73IplC8ayOQDT5bq6Yxrymz3qxjl6FEl0NHtl+j
+	 9/oFP5yP0JRz+klwatromWbmGwz+N0d1B7yGn5pGFo8thqXwb6U7lvn9InKQbR9Oqz
+	 nKRoDGLAu4jTQaLP6jEu4KM6HyrW+aK2ZE/GkMZshMlHYCQ12ul4JQskIIUew+UT57
+	 DVXVWMo4n0KfQ==
+Message-ID: <ef888a1d-4efc-4424-b940-ede3254309f5@kernel.org>
+Date: Tue, 1 Dec 2026 10:34:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,35 +51,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127211413.GH861809@e132581.arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] media: s2255: validate transfer size, payload, and
+ offset in save_frame
+To: Elkin Cruz <elkin@google.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
+References: <20261125222102.1430675-1-elkin@google.com>
+ <20261125222102.1430675-2-elkin@google.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261125222102.1430675-2-elkin@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 09:14:13PM +0000, Leo Yan wrote:
-> On Fri, Nov 27, 2026 at 06:42:35PM +0000, Will Deacon wrote:
+On 25/11/2026 23:21, Elkin Cruz wrote:
+> In read_pipe_completion(), pipe_info->cur_transfer_size is never
+> updated from purb->actual_length, so short USB bulk transfers leave
+> save_frame() scanning and copying up to 16384 bytes of stale data.
+> In save_frame(), marker scanning in S2255_READ_IDLE reads 20 bytes
+> (up to pdword[4]), but the loop bound only subtracts 12 from
+> cur_transfer_size without first checking cur_transfer_size >= 20.
+> In addition, skipping by DEF_USB_BLOCK can advance past the buffer,
+> payloads smaller than PREFIX_SIZE underflow vc->pkt_size - PREFIX_SIZE,
+> and frame offsets past cur_transfer_size underflow copy_size.
 > 
-> > > @@ -487,8 +487,11 @@ static void arm_spe_pmu_pad_buf(struct perf_output_handle *handle, int len)
-> > >  	u64 head = PERF_IDX2OFF(handle->head, buf);
-> > >  
-> > >  	memset(buf->base + head, ARM_SPE_BUF_PAD_BYTE, len);
-> > > -	if (!buf->snapshot)
-> > > +	if (!buf->snapshot) {
-> > > +		/* Order the padding stores before publishing the new aux_head. */
-> > > +		smp_wmb();
-> > >  		perf_aux_output_skip(handle, len);
-> > > +	}
-> > 
-> > This looks correct to me, but I wonder if it should be handled by
-> > perf_aux_output_skip() instead? arm_spe_pmu_pad_buf() is called from a
-> > bunch of places in the driver, including in conjunction with
-> > perf_aux_output_end(), which looks like it already has the necessary
-> > memory barrier. So doing it here seems weird inconsistent to me.
+> Record purb->actual_length (bounded by max_transfer_size) in
+> pipe_info->cur_transfer_size on completion while submitting URBs with
+> max_transfer_size, require cur_transfer_size >= 20, bound the loop by
+> cur_transfer_size - 20, cap DEF_USB_BLOCK skips against remaining
+> bytes, reject payloads smaller than PREFIX_SIZE, and validate offset
+> and frm->lpvbits before transitioning frm->state to S2255_READ_FRAME.
 > 
-> As I mentioned in the cover letter, the choice of barrier depends on the
-> CPU memory model and the trace hardware. Perf deliberately leaves that
-> choice to the AUX driver [1].
+> Fixes: 38f993ad8b1f ("V4L/DVB (8125): This driver adds support for the Sensoray 2255 devices.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+>  drivers/media/usb/s2255/s2255drv.c | 51 ++++++++++++++++++++----------
+>  1 file changed, 35 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/media/usb/s2255/s2255drv.c b/drivers/media/usb/s2255/s2255drv.c
+> index ba717cdf31ad..9ddc13c99a81 100644
+> --- a/drivers/media/usb/s2255/s2255drv.c
+> +++ b/drivers/media/usb/s2255/s2255drv.c
+> @@ -1714,17 +1714,21 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+>  	idx = vc->cur_frame;
+>  	frm = &vc->buffer.frame[idx];
+>  	if (frm->state == S2255_READ_IDLE) {
+> -		int jj;
+> +		u32 jj;
+>  		unsigned int cc;
+>  		__le32 *pdword; /*data from dsp is little endian */
+>  		int payload;
+> +
+> +		if (pipe_info->cur_transfer_size < 20)
+> +			return -EINVAL;
+> +
+>  		/* search for marker codes */
+> -		pdata = (unsigned char *)pipe_info->transfer_buffer;
+> +		pdata = pipe_info->transfer_buffer;
+>  		pdword = (__le32 *)pdata;
+> -		for (jj = 0; jj < (pipe_info->cur_transfer_size - 12); jj++) {
+> +		for (jj = 0; jj <= (pipe_info->cur_transfer_size - 20); jj++) {
 
-No it doesn't. The padding is written using store instructions from the
-CPU, so they are ordered just like every other store instruction.
+Make a define for this magic value '20'. And explain in the comment what that value
+20 is derived from.
 
-Will
+This patch series also makes a lot of changes, so I want to test it first on my s2255.
+
+Regards,
+
+	Hans
+
+>  			switch (*pdword) {
+>  			case S2255_MARKER_FRAME:
+> -				dprintk(dev, 4, "marker @ offset: %d [%x %x]\n",
+> +				dprintk(dev, 4, "marker @ offset: %u [%x %x]\n",
+>  					jj, pdata[0], pdata[1]);
+>  				offset = jj + PREFIX_SIZE;
+>  				bframe = 1;
+> @@ -1737,8 +1741,9 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+>  				/* reverse it */
+>  				dev->cc = G_chnmap[cc];
+>  				vc = &dev->vc[dev->cc];
+> -				payload =  le32_to_cpu(pdword[3]);
+> -				if (payload > vc->req_image_size) {
+> +				payload = le32_to_cpu(pdword[3]);
+> +				if (payload < PREFIX_SIZE ||
+> +				    payload > vc->req_image_size) {
+>  					vc->bad_payload++;
+>  					/* discard the bad frame */
+>  					return -EINVAL;
+> @@ -1747,9 +1752,12 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+>  				vc->jpg_size = le32_to_cpu(pdword[4]);
+>  				break;
+>  			case S2255_MARKER_RESPONSE:
+> -
+> -				pdata += DEF_USB_BLOCK;
+> -				jj += DEF_USB_BLOCK;
+> +				if (pipe_info->cur_transfer_size - jj - 20 <
+> +				    DEF_USB_BLOCK)
+> +					jj = pipe_info->cur_transfer_size - 20;
+> +				else
+> +					jj += DEF_USB_BLOCK;
+> +				pdata = pipe_info->transfer_buffer + jj;
+>  				if (le32_to_cpu(pdword[1]) >= MAX_CHANNELS)
+>  					break;
+>  				cc = G_chnmap[le32_to_cpu(pdword[1])];
+> @@ -1806,20 +1814,28 @@ static int save_frame(struct s2255_dev *dev, struct s2255_pipeinfo *pipe_info)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (frm->state == S2255_READ_IDLE) {
+> -		frm->state = S2255_READ_FRAME;
+> +	if (offset > pipe_info->cur_transfer_size) {
+> +		frm->state = S2255_READ_IDLE;
+>  		frm->cur_size = 0;
+> +		return -EINVAL;
+>  	}
+>  
+> -	/* skip the marker 512 bytes (and offset if out of sync) */
+> -	psrc = (u8 *)pipe_info->transfer_buffer + offset;
+> -
+>  	if (!frm->lpvbits) {
+>  		dprintk(dev, 1, "s2255 frame buffer == NULL.%p %p %d %d",
+>  			frm, dev, dev->cc, idx);
+> +		frm->state = S2255_READ_IDLE;
+> +		frm->cur_size = 0;
+>  		return -ENOMEM;
+>  	}
+>  
+> +	if (frm->state == S2255_READ_IDLE) {
+> +		frm->state = S2255_READ_FRAME;
+> +		frm->cur_size = 0;
+> +	}
+> +
+> +	/* skip the marker 512 bytes (and offset if out of sync) */
+> +	psrc = pipe_info->transfer_buffer + offset;
+> +
+>  	pdest = frm->lpvbits + frm->cur_size;
+>  
+>  	copy_size = (pipe_info->cur_transfer_size - offset);
+> @@ -2072,6 +2088,9 @@ static void read_pipe_completion(struct urb *purb)
+>  	}
+>  
+>  	if (status == 0) {
+> +		pipe_info->cur_transfer_size =
+> +			min_t(u32, purb->actual_length,
+> +			      pipe_info->max_transfer_size);
+>  		s2255_read_video_callback(dev, pipe_info);
+>  	} else {
+>  		pipe_info->err_count++;
+> @@ -2083,7 +2102,7 @@ static void read_pipe_completion(struct urb *purb)
+>  	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
+>  			  pipe,
+>  			  pipe_info->transfer_buffer,
+> -			  pipe_info->cur_transfer_size,
+> +			  pipe_info->max_transfer_size,
+>  			  read_pipe_completion, pipe_info);
+>  
+>  	if (pipe_info->state != 0) {
+> @@ -2111,7 +2130,7 @@ static int s2255_start_readpipe(struct s2255_dev *dev)
+>  	usb_fill_bulk_urb(pipe_info->stream_urb, dev->udev,
+>  			  pipe,
+>  			  pipe_info->transfer_buffer,
+> -			  pipe_info->cur_transfer_size,
+> +			  pipe_info->max_transfer_size,
+>  			  read_pipe_completion, pipe_info);
+>  	retval = usb_submit_urb(pipe_info->stream_urb, GFP_KERNEL);
+>  	if (retval) {
+
