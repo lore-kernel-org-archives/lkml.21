@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157067;
-	b=bV2MpmmdxOScZzgjSEIiAEYPtUWaV/sk9deEQRKv/afsJxe0dZ+99KZetvuiGzZvXna/
-	 96INJRi+C0jyiR41i9sqnqy6bKAvLsh62ImEhT0F73RqL5FpOBLSrLHw9LvHkfhtrURBK
-	 Vprw83DTLV4YCed04z+TJ3p/HoWYCh5wc/gzk8O8CDNim3aBnzjDk4ljFXtELlYmgSor1
-	 t9jJz3YcQlo1rVyRtEcYpkOylvlCB6E0S68l8pSAgf89wcqtFbgaXXFCvULRvvKT2rSf6
-	 GAalNbfXAAYHg5/CGYyynQG4Un+3JrUbcKgiud3w8btBaIGX/vrQRMvRf5fb2Z5ha2A==
+	t=1796157093;
+	b=cUFqTnd3TIoqbK3gkD6F8c9g3VsXcEtins4haRWlMKMIvW1q69HrrshzHEoATRd+yGzx
+	 LrGC+paGgxgCkRI1NperLqRjBrI34Di35AStl47eFqtYosztcBlgXJb+AJcAufO80NtdX
+	 Ih6ZC/5NjrZnom+39SCQXAK03x+1TPO8HIdwkNnWLl8gWXgC6BS4ER75TiMeYn0cfnKEu
+	 mtXclO8lp6jvO+3ChYl9JpH+mN2KMiQ3EOHBHncKmO4vBLQVFN7zoZCmLl27kgvB1M94p
+	 yWSw2mtxUrg6zrVBpy6rRZp4PhMaQu5hgSc7bNeOnInKreq6Pfhd8Bi75HCUcPS6bJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157067;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=;
-	b=bubwDZI5VMTt9MpZuAy8zM3F++ferIV+9CR3SGP8t1WxeFWoVZyfprCxwlb1dbWAhAGL
-	 ZCSIcHr2j13XKs4FasqnCUJjsBax3hvwA7XO1mVdVcj2z06bmPfvFXLAL8j3aUrqgSetV
-	 p6487kEDgcdFJ0z0HJubFVzs/Tb/rmZLHgOCQM5VBGWuQN2EyLeifHr2dOQBXpuTJCIG8
-	 AM3PbdGr/KPI52A2E2QjQf188zvYg8AB4keJbjucXjAnZbiTycJIhAaCQlfmJ8bjYT4nz
-	 atG3AFQJAOh4gNuCVIskpJveWuF4kZp5vX/xn3hSsbi9fKoJwgMRSj6+7pEd+34KIMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fV9gSzwZcKaFVdA3c0e94V2nBc2gxx4Kml5tD8Td3Eo=;
+	b=iLneIkyyhRzH6epNnZY01NGQbRe8jTjEsHdQXuXhNbvqy3WhZuD3EZrKFMowJoLUeKpq
+	 32oHn9UWlQcJUVa45dOZiHsi0KpMZu2xgGPxg9sWs6KJnLFBMj+JYHnXOja4hJqY91pFM
+	 93BQT/wk11NRETMhlX8hE9FOvdZ9yN9kNaLkvIVtPhF62GDGhjgzOVTW9qaAwKXLWI7CG
+	 NG8r1/sQtrwP5Yq9eO5uUS+zICV8HTGQqKdevMZkS77ELXKaACgf9ekQ4RIkb+0l3OaLp
+	 XeUPrflAlDCxJL08JvriEES3mXFawJfeHeaTrvI5mgFwmrDo+nhJZSKxEWlvVni5Hnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHNlz9zF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9007F606A31A;
-	Tue,  1 Dec 2026 20:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9007F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25D8606A31A;
+	Tue,  1 Dec 2026 20:31:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xHshdCha
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id DF30041041;
-	Tue,  1 Dec 2026 20:30:57 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id C62D820027;
-	Tue,  1 Dec 2026 20:30:55 +0000 (UTC)
-Date: Tue, 1 Dec 2026 15:30:54 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, kernel-team@android.com,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 00/21] tracing/remotes: Add printk, dump_on_panic and
- boot parameters
-Message-ID: <20261201153054.0d4089ff@gandalf.local.home>
-In-Reply-To: <aw2VWByW1hJel7MC@google.com>
-References: <20261124152845.2233401-1-vdonnefort@google.com>
-	<20261125160106.01c468e2@gandalf.local.home>
-	<awiSEPZdfQog3o-k@google.com>
-	<aw2VWByW1hJel7MC@google.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHNlz9zF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE851F00899;
+	Tue,  1 Dec 2026 20:31:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157093;
+	bh=fV9gSzwZcKaFVdA3c0e94V2nBc2gxx4Kml5tD8Td3Eo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AHNlz9zFbsjHy8m80L5DsD1ELRl/yI9Bjowxv2VJEmaTW53Rbk56PPJJcQCiM3A3Y
+	 YnhL74lFiBils+R+AG1NWC/pSfUtc5tQehnJta8MXJkgWr09vdfMk2lpBbf+9G8tP5
+	 2CS/eZ8xQwqaDG/STrGRQb4UqZqtHgxKWFa1PP6DPdFY52MhAX3oZxKyw0euoLzEXH
+	 yAqZkGBto9mCAygNmUsngEuaZSjB4vdfMDoBGiWDvKEYjLSVodMlYCGyyqSZkY6NP+
+	 /t5+H3bHwWhDEGcyaJbh50b/TeiduJ4XIIVzsZ+jXk+iRuV0aDb/8L4bRr3QVC84nB
+	 8LcPCHQtyW98A==
+Date: Tue, 1 Dec 2026 13:31:26 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org,
+	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/7] kbuild: build the userspace tools in tools/ with
+ the kernel
+Message-ID: <20261201203126.GA3615491@ax162>
+References: <20261112195427.3411746-1-sashal@kernel.org>
+ <20261116182426.3440056-1-sashal@kernel.org>
+ <20261116193513.GA1037705@ax162>
+ <20261201023512.GA2264386@ax162>
+ <20261201175052.733351-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,34 +75,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 556gr1rai16dq8ma94i43iwgf54o6tc1
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: C62D820027
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+2FoqJqBE+071MQxhdCc3OUcbHiHIP5VQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=60mspwL0xluomcwGcBRdO1MT8PK3+QtT6g0vBtTGEGE=; b=xHshdChaBL+Nj6P64yBjnNDdx4Nc9ZI7ptINAouPVp6TAUWZyHhFaZtJIpQ8b6R58gxNa0vG4K51BNvJfZDIkkcFb45XtBIq7wEWyXP9qRutOJjR06+B/vadNQJOb73Uuhyhrip24+3k+BZaYEZq1YRzzExMqDYjsWR7nK0ic1I=
-X-HE-Tag: 1796157055-289809
-X-HE-Meta: U2FsdGVkX1+55J6PF+6eMH32FW91NsUDKBGCD0AA0XUAt6psfH/zKOnteYktuRxpOcal1ls/fr4M3w7zV0JFYlQxWkAYH2vSoeNCjhdSfWnbb3g9xWR0mqs7FO2qIhF7d/8teAX9UAQLSdzEWQXwP6oZ0Dq+yAKw3cSyrt2ArOWkTyyOlmkQbPRUiHdE4xc/WIGE+UBasJGtUVvbsAsZneD4Yk+pgpU8ac4SkD+J8G+aLHEIScibt4eU4rOxFpQY3qU92q/F4wVI9YRxoZafWGvEv3KItlUX/JfJWlFvfL9HdVJBCtKha1txbfEE2s96l0B2Mc5/hRTz4rV6+vIwp0Smf72s12t8tfNM48L4klzEB0R0V8dIbA==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201175052.733351-1-sashal@kernel.org>
 
-On Mon, 30 Nov 2026 15:25:12 +0000
-Vincent Donnefort <vdonnefort@google.com> wrote:
+On Tue, Dec 01, 2026 at 12:50:52PM -0500, Sasha Levin wrote:
+> One question while you're here: param_test.c marks loop_cnt_1..6 as
+> "used" and only reads them from inline asm on x86, and clang 23 still
+> says "set but not used". Is that intended? "used" does silence
+> -Wunused-variable.
 
-> I have sent the fixes separately [1]
-> 
-> [1] lore.kernel.org/all/20261130152335.2304881-1-vdonnefort@google.com/
+I doubt that is intended. I submitted a fix for this on the LLVM side,
+we will see what they say:
 
-Thanks, but after looking at the entire series, I changed my mind ;-)
+  https://github.com/llvm/llvm-project/pull/247775
 
-The series looks fine to me. I think this should be your first test of
-putting together a pull request.
-
-I have a few patches in my ring-buffer queue that I'm going to start
-running my tests on, and when they finish, I'll push it to the
-ring-buffer/for-next branch. Then you can base this series off of that for
-your own pull request.
-
-Thanks,
-
--- Steve
+-- 
+Cheers,
+Nathan
