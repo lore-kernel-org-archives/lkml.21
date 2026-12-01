@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137696;
-	b=tD/TEbxlLwNbAbQHJoSZzFnmgwXJtWzymdEFLy7QhwclIjkZ5tt2u+c0k1hrpEkXPVYo
-	 LshkKcMGGRHihQNOSEeh4YPvdxx4Aj/PzEZvKbiBYzC0DRAkACvoBWe6OPbTvrRhQ8iJj
-	 Z75d3jNuJY3h8+K9eBpkui0SUe2J/XmAVIQOAvG5yiCnwwjdKbKW6pRXo920zC+OR6+IL
-	 vZ3BBJQdQLexYjveqZ/2rfes8oOCzKV5i3AX1nni8Dq/fwtfm6nMTCfaidhiFS4mGXUBR
-	 OfQ7CBENNCp4JAEg1XXUz0069KTh8GmMTjiGMo2JyxvQP4LlsolhAQ20sxFJ3ke40fw==
+	t=1796137697;
+	b=Hq3uN39Ouu8AGLcAqXrINR+NRo83kquEe+aRR9zdimXRFnySsDaCp12uJqwktsaDf55s
+	 Ic/B3J7WCH6Dj3t9L39OIUys3hAlXg7EuV+FujYx7Ec6xQQ3iJ+oySuvahng5iAG1Cx5m
+	 8GyieeQ7j9xqOv7IyRX8VM/40Ir9KcuM6Hfn1dPZIFCzuinVzJTwaLBP40iircwL+ETXm
+	 lk89qDqm8ceNfNV908D8HdQXqffFyjYqtlfl275yyGohrcjDFylEbJqY2r76dFRuN7v6o
+	 F1iHivsn2RGjWH0gwHryXGUSF6CiH466xTOEfcVMI4rdJqUdLjtmiZx047mvSmgzrOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137697;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=PIKCAwzB8bRauv+TLzB1vFIBGfWwAmtPsw5bNH64b0w=;
-	b=xMRarKTi8lp24OJqPdZADm2EpPaqnS+6qkRJ54zZLqW2BkTpErpiKhkleUMGnJ0jv2b5
-	 VW9HcKC+kVM86o2eg/AOpgcU4tvQ1QzinGSU6tOnyb6f03SJiIXeULaXeaw4OEmPz9MYA
-	 W4UImE7s5KEVvDVpw/e3lepVOygzWl60KcEmjrYHIc5zLKrZPwhi9Tir4DbPZ2x+oeAgq
-	 gy8Sz6G7XfdxsLM7YJ5Q0X+PvU7A4StUKxzvxCwHwiTCsLpbu3qlc+FpRVMLN0a9TnUnF
-	 3Ze/E9L+GeWD2Dxw2A+MS0DZKE8f2f3IpbJgZNcmnHoimKrq5fj7VsVKZlFeKuYLJrg==
+	bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=;
+	b=oiwBzuYJK2OKWEFkzSWoPopUbvAfAlITpDIPXp3nGpl7I3uzmkfHRF6qdNmlIdp6J1I7
+	 4y6zs3QD2aSzSV5vhPLRQia3PMIBYi+AYBPM4sQftMLFpoYE8etOTVhnqXH4eKlqQ/F9O
+	 gs6Lb6E3ioCSSein4xpTkPV1pZxaDSwsRslmxrsuyI6/ihEwizvLpZ7K2pJX6OSxhpOfN
+	 XMXDMoYqyDiA7I89ixIWlQ+9IQECEkTJ/vQNXXepocPOvwReCwEdCpLtjjRvI/60zS6sr
+	 JN+x/WCRKij0ZexvNsRE0pyQ1oGDbnnbt62DwgvP3CZf22P/kegaIIGZMH0VrqMJADg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIhtwAdQ;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FzMCt7BK;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890E960A2605
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890E960A2605
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6DB60A2617
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6DB60A2617
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QIhtwAdQ
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so713325a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FzMCt7BK
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2efa9aea3c0so159500375ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796137696; x=1796742496; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PIKCAwzB8bRauv+TLzB1vFIBGfWwAmtPsw5bNH64b0w=;
-        b=QIhtwAdQZvv/nwHehBVqo6+TNPQn31B2oexdAWknEp9aEgcH0P8C6ca4A/Ij8Q/GUw
-         fQ5Tiz0x5zHTRPCE8/ygoBKtQIP7z3/GYx8jRGkvGK9Hh7hK1h0t9eWlLhmaQTnajVAd
-         H43FD6zzu2LrD+HCoGUyr3ubzM7hQSIs1y7kWY8F56Qet/tL2fb1MQ9O2cG8av6nCrP8
-         yehOIdW2VhTKH+0+Nfdl9CkopW1dpQXjojrDT/V9OhsVz2gWlxoI/qaNNS3JxHGu0E1B
-         ucLYSqWZGLuajdNjFN5IAFhBPQdICCEF3h5q53NKxP1vCVCHF9YCcHoLe58ktWUcfy6i
-         oYDQ==
+        bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=;
+        b=FzMCt7BKyj0EEmYNJ/vNwqYtxvw9CpZCZRrK2weT5xgVEEGaRB97bjqyuPqSG276x/
+         nk2/l4teQxAN3cBwkdH3H49252/JVFnaNPpqba5mFMKq6qPsyAz++Ts8q3ghj7EhAekb
+         DSn25DdwXlnQyjuZRxo3dpylAPS6MPuM3JeRIYDJz9YCPbgZ+a6cLfAtE+CfpWMgOzmj
+         b8xoDSEmnHb3WCnvXwVx44QJXEsJDSuPd9IG3mZRWJJ6CAqbP6hN8E7YDG8yYdZKoB0v
+         AQayTTKcl/lm3fOmxBC5ZDA0ViIjFUNoLMbJzyXkyVAprl/7fySWB2RHN2+etjFRUe1Q
+         ycPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796137696; x=1796742496;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PIKCAwzB8bRauv+TLzB1vFIBGfWwAmtPsw5bNH64b0w=;
-        b=CXfsv5MBCQpqmQkYVvzLye/89pn809yVj09jwdx4Qy5N/VDTNgt0wJW//ByzpzlXNe
-         UTnO1OqHty1Q+gcXz87dOyOjfXV38tGJ12q2iZhmrs8WZHju2KNUpdObWuBKQnSmLfUE
-         m5ZbnpTQxAXORpDS5AYTjsvR32jcVjtLO5QlvuDdgjNsQX5sP/j3aw/Y5/de+rSwWn77
-         lOfcfajh21/XkGT/dfLv7u/ltxEVz8m2hqFSUGP7xyAXKs5sCoOYwu39It2ktDrq+wPm
-         aRaxLL4vSy07vhbGyf/jVgj30eS57vvn4pDB1kXVImTr630+IbAKhHz0EvSnMCuPFdy5
-         a81w==
-X-Forwarded-Encrypted: i=1; AL+hErE2Hc7Laj19f7XvcTuVmpU2uQVoNxQWCJJ03WrFPi8YcLLif4/FkjCATrqoRUj3wsxPR2D9tyvs9YSptgw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/eUfEQ3AvtCqCcKZBkgVePXvrhOdbv7i4Plasb1Z8ze7Y91iaT
-	QsKggujPVQGTo5WfTVczH6t/EW1wm4dHhzXB7XMYWUnN9SxhW/wv857AOI/axwAd+03D2gyvZwZ
-	yrEOObfOxEHNB3ymRyDUx6A==
-X-Received: from plje1.prod.google.com ([2002:a17:902:ed81:b0:2ed:4e53:853d])
+        bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=;
+        b=inlDeFR1B0LgJyXIV40b5Tl+yTdsh+IU6p9XwR9YAYC3jb9Ug8BsBaH6koV5mfzUlC
+         ZHAUYBV8ObpdYbgDHcZV5Svoz+WD00/a3HJl61QCbmEqsy/hYCnChRMUxKt2sMHjlmcV
+         R3UQsoL73Iwx/MyEic/kYCyfdZ2KUic/W7/C7dNsbgm13CwWr3snLxexNT8slJThUZOR
+         VbnMwvT32jtzxBUYcGklMs5zNqVYw9rpqBdUFRwFxEjHy3uUHYTaxGwCaV7GAjaPVj3a
+         RwylH0UsZ2MdWm9aRtgBFLm/qVzDOUX4V2OlklIpX3w4m44lz940oTBqNyI8GBcQN0SX
+         H3rQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRIdkuipHDcnujAraC9u8u2X1pKGvW8DbqBdqZE8HbSKKDnO/a9NuUMN5ep8BBF5C5K/HasIa1sISYY4w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qKSYmYb9yNSJYves12TpwqpOaZNjT0OdCdHi2l082dFhPtIeL
+	rMwV5VAoIeysGEC5T6FqjycM5YtJV6RoIvMHI91QXyJhHlhzq01XzAZ+qr8D+nH9AimUIj07ZKC
+	7x+eoynwQe3/uJ5zDj49cTQ==
+X-Received: from plge8.prod.google.com ([2002:a17:902:cf48:b0:2e9:5b68:4b7d])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:fd8c:b0:2f0:7f99:e46b with SMTP id d9443c01a7336-2f07f99e585mr326523095ad.47.1796137695470;
- Tue, 01 Dec 2026 07:08:15 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:51 +0000
+ 2002:a17:902:f683:b0:2f1:1e93:9f23 with SMTP id d9443c01a7336-2f11e939fd7mr141170995ad.49.1796137696242;
+ Tue, 01 Dec 2026 07:08:16 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:52 +0000
 In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-10-jthoughton@google.com>
-Subject: [PATCH v4 09/18] arm64: Implement vmemmap_update_pte using the AF trick
+Message-ID: <20261201150801.2239894-11-jthoughton@google.com>
+Subject: [PATCH v4 10/18] arm64/mm: Align vmemmap to maximal folio size
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -96,110 +96,71 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-vmemmap_update_pte() must modify vmemmap PTEs without introducing a
-time window where other CPUs on the system might fault.
+With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() derives a tail page's
+head by masking its address. This requires the head struct page of every
+folio to be naturally aligned to the folio's vmemmap size, up to
+MAX_FOLIO_VMEMMAP_ALIGN.
 
-Normally a break-before-make sequence is required to avoid conflicts
-with cached translations. However, if we can guarantee that the existing
-translation cannot be cached, a BBM sequence is not needed.
+On arm64, the vmemmap is offset by memstart_addr, which is only aligned
+to ARM64_MEMSTART_ALIGN: as little as 512M with 64K pages, where 16G
+CONT_PMD hugetlb folios exist. VMEMMAP_START itself is sufficiently
+aligned for all supported page sizes and VA sizes.
 
-Translations with the AF unset may not be cached (see Arm ARM Rule
-DWZCQ); the implementation of vmemmap_update_pte() on arm64 takes
-advantage of this fact to replace a PTE without BBM and therefore
-without leaving a window open where PE might fault on this translation.
-
-Of course, if some CPUs on the system do not support HW AF management,
-clearing the AF will introduce potential faults.
-system_supports_bbm_through_af() will return false if any CPUs on the
-system do not support HW AF.
+Raise ARM64_MEMSTART_ALIGN to cover MAX_FOLIO_VMEMMAP_ALIGN, and assert
+at build time that VMEMMAP_START is suitably aligned. This is a no-op
+until arm64 enables HVO, which selects CONFIG_VMEMMAP_OPTIMIZATION.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/pgtable.h | 60 +++++++++++++++++++++++++++++---
- 1 file changed, 56 insertions(+), 4 deletions(-)
+ arch/arm64/mm/init.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index 4285b7e7a6a7..199ca086b430 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1249,14 +1249,24 @@ static inline void __pte_clear(struct mm_struct *mm,
- 	__set_pte(ptep, __pte(0));
- }
+diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
+index 4e7682dfe366..c3e937b842aa 100644
+--- a/arch/arm64/mm/init.c
++++ b/arch/arm64/mm/init.c
+@@ -35,6 +35,7 @@
+ #include <linux/kmemleak.h>
+ #include <linux/execmem.h>
+ #include <linux/arm-rsi-cmds.h>
++#include <linux/vmemmap-optimization.h>
  
--static inline bool __ptep_test_and_clear_young(struct vm_area_struct *vma,
--		unsigned long address, pte_t *ptep)
+ 
+ #include <asm/boot.h>
+@@ -92,11 +93,22 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
+  * in the virtual address space.
+  */
+ #if ARM64_MEMSTART_SHIFT < SECTION_SIZE_BITS
+-#define ARM64_MEMSTART_ALIGN	(1UL << SECTION_SIZE_BITS)
++#define ARM64_MEMSTART_BASE_ALIGN	(1UL << SECTION_SIZE_BITS)
+ #else
+-#define ARM64_MEMSTART_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
++#define ARM64_MEMSTART_BASE_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
+ #endif
+ 
 +/*
-+ * Atomically clear the Accessed flag. Return the old value of the PTE.
++ * With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() masks the address of a
++ * tail page to find its head, so the head struct page of every folio must be
++ * naturally aligned to the folio's vmemmap size. The vmemmap is offset by
++ * memstart_addr, so memstart_addr must be aligned to the largest folio size.
 + */
-+static inline pte_t __ptep_clear_young(pte_t *ptep)
++#define ARM64_VMEMMAP_OPT_ALIGN						\
++	PFN_PHYS(MAX_FOLIO_VMEMMAP_ALIGN / sizeof(struct page))
++#define ARM64_MEMSTART_ALIGN						\
++	max_t(phys_addr_t, ARM64_MEMSTART_BASE_ALIGN, ARM64_VMEMMAP_OPT_ALIGN)
++
+ static void __init arch_reserve_crashkernel(void)
  {
- 	atomic64_t *pteval = (atomic64_t *)&pte_val(*ptep);
- 	s64 af_mask = PTE_AF;
+ 	unsigned long long crash_base, crash_size, cma_size = 0;
+@@ -218,6 +230,8 @@ void __init arm64_memblock_init(void)
+ 	/*
+ 	 * Select a suitable value for the base of physical memory.
+ 	 */
++	BUILD_BUG_ON(compound_info_has_mask() &&
++		     !IS_ALIGNED(VMEMMAP_START, MAX_FOLIO_VMEMMAP_ALIGN));
+ 	memstart_addr = round_down(memblock_start_of_DRAM(),
+ 				   ARM64_MEMSTART_ALIGN);
  
--	/* Atomically clear PTE_AF, checking that it was set before. */
--	return af_mask & atomic64_fetch_andnot_relaxed(af_mask, pteval);
-+	/* Atomically clear PTE_AF. */
-+	u64 oldval = atomic64_fetch_andnot_relaxed(af_mask, pteval);
-+
-+	return __pte(oldval);
-+}
-+
-+static inline bool __ptep_test_and_clear_young(struct vm_area_struct *vma,
-+		unsigned long address, pte_t *ptep)
-+{
-+	return pte_young(__ptep_clear_young(ptep));
- }
- 
- static inline bool __ptep_clear_flush_young(struct vm_area_struct *vma,
-@@ -1921,6 +1931,48 @@ static inline void clear_young_dirty_ptes(struct vm_area_struct *vma,
- 
- #endif /* CONFIG_ARM64_CONTPTE */
- 
-+#define vmemmap_update_pte vmemmap_update_pte
-+static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
-+				     const pte_t pte)
-+{
-+	const int max_attempts = 16;
-+	int attempts = 0;
-+	pte_t old_pte;
-+
-+	if (!system_supports_bbm_through_af())
-+		return -EOPNOTSUPP;
-+
-+	/* This routine is only to be used for valid-to-valid transitions. */
-+	if (WARN_ON_ONCE(!pte_valid(pte)))
-+		return -EINVAL;
-+
-+	old_pte = __ptep_get(ptep);
-+
-+	do {
-+		if (WARN_ON_ONCE(!pte_valid(old_pte)))
-+			return -EINVAL;
-+
-+		/* We should never get a contiguous PTE here. */
-+		if (WARN_ON_ONCE(pte_valid_cont(old_pte)))
-+			return -EINVAL;
-+
-+		if (pte_young(old_pte)) {
-+			/* __ptep_clear_young() returns the overwritten PTE */
-+			old_pte = pte_mkold(__ptep_clear_young(ptep));
-+
-+			flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-+		}
-+	/*
-+	 * Translations without AF cannot be cached, so we can replace
-+	 * them without BBM.
-+	 */
-+	} while (!try_cmpxchg_relaxed(&pte_val(*ptep), &pte_val(old_pte),
-+				      pte_val(pte)) &&
-+		 ++attempts < max_attempts);
-+
-+	return attempts == max_attempts ? -EAGAIN : 0;
-+}
-+
- #define __HAVE_ARCH_VMAP_PTE_SET_HUGE
- void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
- 		       pgprot_t prot, unsigned long size);
 -- 
 2.56.1.839.g22a8290db9-goog
 
