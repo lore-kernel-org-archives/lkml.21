@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151643;
-	b=q8KKOeNLAxE/mkclxRcZ1LdkCdBGn4fUXGJ1lEjf0cMZwAxhQJsAZYwbDBPHx05o3mvO
-	 kqh1/LpdNPQT/O97MuZChMbtyeeWBK3Naf4sYoXhdkV+1d0EeSoG6jWyenhyzlceH16/7
-	 keSlyqrne4yT/MXmztyFufDoCozMxU+G3dIlpiMK1VmbwJBhLkBT/e4cHl5oJChiguBzc
-	 Q8W9msANJkCvk8feApDg4JmbuAesiVd5ovZ5pm1xrL5zCy+3pjvthCyOIIn1K1kNZt7xR
-	 zXG85e1vL8QoQsgSMUZXRaS6cPlmdU9i21FtytSOt1fxigpJY8e1JBX9OVontr4jTcg==
+	t=1796151658;
+	b=YO+RmF2DNxbyOD2o3C3Avfc2kdSxojRlIzBAFMLlguoT4L1gbzFhG7IX4Bkf7tWKvruB
+	 iwUxx8TZXp7SbdBDtVfqq6Emxu7HH0KO41EjtrVkFEV/NOMZcfGpMiHCuKTYHaZGAQOqL
+	 zVUF4IkU1qFjsSeg2e6TrbSzeO1eYv2J6grh6YNsmKvTy60bY1k5gPt01KDKJbytSrYPp
+	 Q3S9JKBYDWosmhy8yFrxvQTni2qczTX4dC/9H2vEuk/MaU/RU/r2H5y8gsUGmg2P4Wdpi
+	 Lvrd+bmgAoSISCla1/ajIJVC5Cvsp8VhDR6RywvY3SLMy5kH1NHXeJQm40cxDp1LEAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151658;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QEgByBJn2FnuLVYyyFyidPX3fJeZmq+G67oYEZMaZxA=;
-	b=5HlbwVK+ajMaFuiHdAJpEeqMvoyj6LcxKaUfwswOsYLNyxeRzs5+KXwaOHBsieJNC5Ih
-	 k2K9XMWdyDztQhsJdyI7BO9HzBnBUyU/kx1ht2HUtsZFOpz8eJ3vj6l2+0OXZ79Okdame
-	 4I0wTCJYT6OO1JbqlrZP2ZdYy6QGcXZZfCn7Lc+30NtnJ/YDO0C+Cpjmn67bUsUPFYwpC
-	 uolvqFSiLU3NI4KWTgo2RHfd26WOs33PhNpYJppQHZm39UJamh8Av5iQEY2Os4p/lTjsq
-	 Vzm+hJjenJM0qAO0U/CiE9X4og/1xW/rdC48drc3Eg8iQmeR0TBFYrRH05icUShNnbw==
+	bh=a+7WiMAR/kUmaY8YZ8s6GR+Xf7ZIZIT0y9G+ItAUjSE=;
+	b=soOuNmsHxRz1tNX4K+avc2zyFderkrvqpIA/o46jSHcinPHJL9PofKQtZHueC44etYuz
+	 gLUtc5XNHzJvuDJrcsf+gBLZe03VzHGkzw4C05qebIlgJwomWR9OZcVDSN2x9/Qrnlv4H
+	 Lsa50Q5B65u+HI9/vpgaqrJJ1vMlVEe9Qh17WN48Z/eYIYZ1PNBTCbbgKv56QETv6Mtwr
+	 BTO9fRemzCruVfxyfiNx1+zXKBlf+TYtQIo5WKoA/w7oEIXls+RHdZpvuK/UWH6mbECBp
+	 T8IRyEHxmIK+nXhHTZPy6VwzaIGlwl1i1rFPzhX5YkiiayihM5fc5lIT0R98cKzFVdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRFDFdgN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHI7+N0m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CF0606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB5A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRFDFdgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68281F0089A;
-	Tue,  1 Dec 2026 19:00:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHI7+N0m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BA61F00893;
+	Tue,  1 Dec 2026 19:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151643;
-	bh=QEgByBJn2FnuLVYyyFyidPX3fJeZmq+G67oYEZMaZxA=;
+	s=k20260515; t=1796151657;
+	bh=a+7WiMAR/kUmaY8YZ8s6GR+Xf7ZIZIT0y9G+ItAUjSE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NRFDFdgN5HVGMeMYNzzsSazW/xzLuZAGnK0dMKX6Rnxs0//W+wvb+DzgVkqXzDhRK
-	 BrSmx2mN05IKkdGto453KFTDDnk8/b8s1HN8Fui1CZFpjPNn7+c2lnwWJizx6KXzfD
-	 R0XgKgIPRdR3s5GmuPYKnCKs7mipFIMmah/pShc0CcLVLEejFuYKLvfiKXC4sCmdfv
-	 ZkPBPpzJUhKxyPPlQbZBF7Vmhlx2dAMb9oEqeadQ/k1KwRhKerc4rEOxv66mOg6UML
-	 pFcQp0yJs29On4XOuJDByIZZ1h3JI7X+1tNqOcyznsxwONAJjK3eeNW8KKaEZ2QvCh
-	 gJ99TmF3jv6kg==
+	b=cHI7+N0mMzD8INEY0kZPkmIUlRbKxWbqrbBW9/ht2qLa0IanFK0GpomECDhe04iz/
+	 t0CKysZ3VaQZ8eeoirqGfzq5q3grGDuiYICfEpOizWd8vcfyD2sbnR75UMUMt4P3f/
+	 yhJIrXqqjSBdmQwmx3/8PIZwDECX3gP12NjY978+5tHUJQhFXc0Sb75HrM56RDEDal
+	 lJ2u9d02aYPT08sgyzN5AYhSza2xUmQypN6Mu75LtUCs2E+EKonpOChrkDPuznyypU
+	 Y5Tco2cCBOH6BS+ecVT5H8USAJjKsqH9kXZt2I6/tHk1ANBlxzcDSImy0gaNkspsa5
+	 26XviZj4FR3Lg==
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 01 Dec 2026 18:58:58 +0000
-Subject: [PATCH 06/17] MAINTAINERS: remove inactive MGLRU reviewers
+Date: Tue, 01 Dec 2026 18:58:59 +0000
+Subject: [PATCH 07/17] MAINTAINERS: remove inactive swap reviewer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-cleanup-inactive-mm-maintainers-v1-6-a20c7610600e@kernel.org>
+Message-Id: <20261201-cleanup-inactive-mm-maintainers-v1-7-a20c7610600e@kernel.org>
 References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
 In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -93,43 +93,39 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=934; i=ljs@kernel.org;
- h=from:subject:message-id; bh=kJgxDXeMPaO/4T9N2jaRCTrnhh303rNzv8iHN4fwuUw=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLL5Jf7M5Lnu/vLBisenw1IWnVlj0xJcMGGmS2PpY/aDQ
- gpWOjYRHaUsDGJcDLJiiizPv4jvDxIJm9d5wd8NZg4rE8gQBi5OAZhIYTwjw8o17Sr82cJd9uzJ
- 6Vpz7UzMb8SUGy8Qu3YjlmcS868HixkZ/u1qMxefsVp8/o33HJ3Pv2v3S93u0c92PLvIRHBPdKk
- FMwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=715; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=a05KaPUdhVMQVCz3WRZ+Gw+vpdQs5Dn2dllt2qq1C4Y=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLL5Jf5Umc9f+FaJr9buZVG/ZW2xwYbks0V5x5TzncwjJ
+ KetLTHuKGVhEONikBVTZHn+RXx/kEjYvM4L/m4wc1iZQIYwcHEKwES+fGJk2GnxpEZKcGVcboCK
+ y5yrXP5PNnjx3XwgqXOp6nr95/tpDowMGysXnn/GfST0gGpf2r+E7V4f89bkLZwRcC3HKagsit+
+ FGQA=
 X-Developer-Key: i=ljs@kernel.org; a=openpgp;
  fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-Over the past 12 months 651 series touched the MGLRU entry, drawing 2,756
-replies (397 series, 1,620 replies over the past 6 months).
+Over the past 12 months 354 series touched the swap entry, drawing 1,568
+replies.
 
-Wei Xu - no replies.
-Yuanchu Xie - 6 replies.
-Axel Rasmussen - 14 replies, 1 over the past 6 months.
+Kemeng Shi - no replies.
 
-Remove all three as reviewers.
+Remove them as a reviewer.
 
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- MAINTAINERS | 3 ---
- 1 file changed, 3 deletions(-)
+ MAINTAINERS | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 64d95ecca4a0..f18bc3cf07e7 100644
+index f18bc3cf07e7..09c169c86b72 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -17625,9 +17625,6 @@ M:	Kairui Song <kasong@tencent.com>
- R:	Barry Song <baohua@kernel.org>
- R:	Qi Zheng <qi.zheng@linux.dev>
- R:	Shakeel Butt <shakeel.butt@linux.dev>
--R:	Axel Rasmussen <axelrasmussen@google.com>
--R:	Yuanchu Xie <yuanchu@google.com>
--R:	Wei Xu <weixugc@google.com>
+@@ -17874,7 +17874,6 @@ MEMORY MANAGEMENT - SWAP
+ M:	Andrew Morton <akpm@linux-foundation.org>
+ M:	Chris Li <chrisl@kernel.org>
+ M:	Kairui Song <kasong@tencent.com>
+-R:	Kemeng Shi <shikemeng@huaweicloud.com>
+ R:	Nhat Pham <nphamcs@gmail.com>
  R:	Baoquan He <baoquan.he@linux.dev>
- R:	Baolin Wang <baolin.wang@linux.alibaba.com>
- L:	linux-mm@kvack.org
+ R:	Barry Song <baohua@kernel.org>
 
 -- 
 2.56.1
