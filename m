@@ -1,113 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796153393;
-	b=L8MnBXrS75vyqEd3hyxI/jZpXrI3OLPZXVas2AE7TaKpiwQ2b0SlzLHB6Mj8mfgvurlf
-	 gcItHd8yVW89HKKP3o/Ni74XUkcnSRLQofLTAzJcVqVF818wfP3cmPlMTgLV6EqROW2Qo
-	 u3i+yY+KxbuO4zrE/GSpPwXnAvTg/3F9GD9dumlpGO/Zd2FQcLFnKYOGa3Efdfpc714HE
-	 nU+S5A4QmyvSnEPSvRFp+t6tr4tzI7mrbwJ4XMy6k62mWgvJbCGBz1bi17sVdIdhA6ooh
-	 V7LLaEsRK7caNjZU4twiT7+/KllMmWjw9Mb2X8B4ahAhcS/LHXyILNErqWzwB2erFUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153393;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	b=CJNVaU1e3D1RD8VzGFmlVshKD43JcW3NVgy/9e4lURxW+9nTrlLQf2hrps+na4wJVsrk
-	 ggBCnVUz2mu+kkBfKTmyDYyyq+sWZwSmSXi12BjTHfbyYYrBepCYfVpFeONC1oB7eLL4s
-	 yrHq5ho0qNcw8u0GbvXJRujqDvP99VWkhxGI+5Pzu2eDyDengqZP622BKgvByy/NBOCDP
-	 yxeEVN/lION7EpYyzkie4s7i2ml99BiHnId+CHat2/f+eP5SYwt2VOOpneg3MQTez6mvq
-	 uDWu5kRZiTSJtlJCMIggxXLic3X2EQ3S/o/zz4Np8qDjSSy6ANjj+tyihy7ZWcoqiqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796153401;
+	b=xrNVlLwI5W/jqJSIdTeSEuaGX4yYNIzMPGQxrIiXtpUMbftyt+FW8Rfg1vg33VBQ5F60
+	 fVy19Jvnr6CJVe/dulILGOc5u0D7HPdy1PIb5GURzTEcROAOxriLh8AFl+tkmoULm0lta
+	 zAe42O8EUT16K4j41cdMMdw9Rs8nD5QxfQUieGt4B6zVbZgjNK8FzKl45c5+842Jkz5VG
+	 0L9sb0LBuAt4m1/g40KkmQAUqIeAwsOESCqUCrOVF2qL+F8kJ9FXg8ad6SXTcBXZJYt5B
+	 tp8ueXCSlqgX0Rz9KWPxB12xFJXY3x+PnSOT2BOOnZJvIkomsNerMFiKK1bDhLG4JSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153401;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=bk350zJo2JoGZiHrGq21mNal9AX6RWth5nDhsC+Cl1M=;
+	b=KeKVdtBennEiJ4ZRT581xtEX9imb14/BmxAnP0yDOyae6enNFpjMSrPRB+xBwQmkHcp+
+	 rW4hq3QmVm6M03OL+uH9wUpcK/id7MtVZQefKhzrjtbBhqkAkImQjyMvOBQ28fxWWxOQs
+	 eaIZTm3eF50Mv63pBSepXstT+yjzhBB8Y9Gp6iNZmkkuK22RMc3ti6NRsqxeidhXKbU3/
+	 Ez0ZNo5+a7fDOkbdSzxFJvVV4LeZ2DVcK/m5gTxB0JrBChC8dkCj0JXEJA91h8aRCBKoF
+	 h5elkh2rrM1nbXFNKIDuo3JWSb1W+CRA5dy1vsK/khbtrETS4hD+5/igX5VL29fXm5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1kN9P5i;
+	arc=fail smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2EE3C606A320;
-	Tue,  1 Dec 2026 19:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8DF606A33C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8DF606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIOGfXSv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 435A31F00893;
-	Tue,  1 Dec 2026 19:29:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153393;
-	bh=KJrcDNy9lf99MCMp3Vg7r+Q2gCjYwF2jExXylRFNa78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nIOGfXSvxbAr+KJUQtHdmNpfYtwtzzcwguAq9P0p5A2x5PGrxvokqmRntRRXjat92
-	 CKbHtye0kyWJRbtxnl51vwNrrfKXN2/3Iav2JIBHULNrEBXjbddcdXwvLkeL/VlnNb
-	 /Xbn/uYDAuDkrcf/Y1lo0q0mXjK/6fJxs3m0HXexpmAtm09AGfipNWeERr5qI9olSh
-	 6irfUDORffcFzptgsxAh4WJDqEHZhKUqh4c1mRKh8AntuTgAXRDKf7zATfRjdpyfQY
-	 MDYurt2iLLszomJqV9wz0+Okyh9+37r4EjiO72l/srTiHCILbTGpJ8MbPQDolPuMfI
-	 ED9TCcojKnR6g==
-Date: Tue, 1 Dec 2026 21:29:49 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8gLX1GWGqcUI7h@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O1kN9P5i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796153400; x=1827689400;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=bk350zJo2JoGZiHrGq21mNal9AX6RWth5nDhsC+Cl1M=;
+  b=O1kN9P5ieIOQ/osVPx7wO9rz/TqmwMpmvmeHes6gdU+kP5jsbD+W1ggJ
+   hjosp3LBfJXwjNQhtLwELc6HP6Qz6dreYQvDp9Twei9dUQO7abh2eoCAY
+   PgVRIPyNaotE2DrFyqR28OteyPoFLM2A1ezX2n4W/WjfrNPKXbRmpSTdH
+   aBIE/ysfiBW0iNOBluXtwfSlg0uNEZwMq0Vcdm20xEkSCa0FKd9MEY7jf
+   zw4ToUI9fZkyww27s5jAcCNHyTFVcBRWFBcFcRFFCrwKnHfh+Ky+bLBnK
+   7mTWEL+WAFgLxYRPoL6flojslr1WQeCwD6bXg6AuDA4hs/TO5IXpXapOU
+   Q==;
+X-CSE-ConnectionGUID: 2VtIEYzASYGDY0Bxxh8dXA==
+X-CSE-MsgGUID: pKBEnSSGSWWaldlxnJBjvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5066574"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5066574"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:29:59 -0800
+X-CSE-ConnectionGUID: m+zvo638Q2SsfeYoHY9ARw==
+X-CSE-MsgGUID: Me5aQhKnT7mL3kEo76loqg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13614358"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:29:59 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 11:29:59 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 11:29:59 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.53) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 11:29:58 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CTRqYBH+LZTAJT+RK7z8rbQNyjnY1O9BsR7+PsTwQHcqV0nZ8GymYln4lLe7JA7fO/On9zN1SvV91wDa2tBzXj84MsT6Pp1/gA+3/lg5fzDfLMtS4a2bCE4k1j6SE7wTMmINQRQqwLmfKO8Eyr+IBS2dEO5sL2wgpFbZbqctnWb7rPxi0wSJFTV0yX+qInSApBOEMhDFm8bIpLQ5C9mQ4YH1cZ3TXcIFi66EUmK1Mn+UvcD5t7hlFdwYu86HyjoYFJykhs8x8JmtP8g2U/KFq4lBVBtfp1jHXwsEWQW9ZISaspzUfZvCgw0Q606UV9L/l/ESQHi2dgPeU3VV9t/Yig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=b+snFRi/2JvxRDO/qFcANArPMyBXeK/dDeGQi66Zaj4=;
+ b=tSxlj9cqpmxr4oyp+X0FR14irR6Ew5RgZLPeMTByUFFrmiPLeHWeFaWBFPf7bT1yB8sEAJ+DJQnTQVnGzzgTO7KWZrmTyk+2qz6diSPydH5ZLpW5tIuuaEFaB+UbAVd6M8WB4iZq849hCZSNdWFQvftCJQwVstM1JooBxbMQm+HcGZTG62U5Ql6YWmjVC3r2B9fHC8yzSHKNuOCvJgk/pLC1TzNjfUed1tEr3VFmakEzqQzNA4KD68T6RkwCcEmNrdnO1UIKvlTax4Y96HgW0MZ1HCWrsEbYPZhyYSXYsnGsaQvHltvx4ishrk7xNLIGYYtF/SpNYqKeo6c5GxHFiw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by IA1PR11MB8176.namprd11.prod.outlook.com (2603:10b6:208:452::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 19:29:49 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 19:29:49 +0000
+Date: Tue, 1 Dec 2026 11:29:46 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
+ =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v3 27/33] drm/xe: Add IOVA-based xe_res_cursor variant
+Message-ID: <aw8gKoeLBaxJj2+1@gsse-cloud1.jf.intel.com>
+References: <20260711025619.2540575-1-matthew.brost@intel.com>
+ <20260711025619.2540575-28-matthew.brost@intel.com>
+ <avaqidD422qjvpLV@nvishwa1-desk>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <avaqidD422qjvpLV@nvishwa1-desk>
+X-ClientProxiedBy: BY1P220CA0020.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:5c3::7) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,48 +140,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201031002.593830-29-jarkko@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB8176:EE_
+X-MS-Office365-Filtering-Correlation-Id: ca48ecc8-9a61-4947-15b0-08df4fe176f2
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261021135927099003|261021121427099003|261102123227099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: kumtnpJjoF8YPTt16lpdjT225xuXeaaLYNjbN/hB0yaI25/sPZmUbUAGKjbK5jvpVWX8i58cB2+Zjma+qwd26hkk5Q2ut67ehrjoBcKIBb/tv5BtI/uBg/DZuVzuZEGlTHyby+IuG4p0tCqbXOXv0jgBMUVsa6Ukgl/Yx4VlIA2QzKil1jK5+6mrJDM1zrpTZHDh1kMS2wKyBNtpHxB/VDVD1ciwfTcr4faD1mdETKmm7VuIU5bxlV5umL60YUA8i8ALrdU8mkS13aMiXSsMa4D0+bKur+54V2FvOlttILdArxR6jmSKWCo1gq20RMo3HQVfky9OowOlk8DKKZgj2rUMHkwrmELBbnRYVhVIqjG+GgcKTuhOeNLNsoX28Gxa1/+UzVAtrFlHmrsQqPB6F0UTrXGZsZwy47nxjTyGqP1oNN58P28/xozRmcwSszCcSpLZYSiKe7dLrQzjuIz782Ahn8psdY9N93xauTkuqWgwXPHcdSZgSKy9UP/sY3PqwpLwFJe1E5xfj9ZXdBvtqQ5KGXgJc3eKHGdelCvqoNB0vvOY+3pAoygyCL5iq6nb26UEpH7aGVLESw9nQ2H8+WGNZoOSmVgExi+tr2MPs7xD8lSl+J052VIC7MbeQFEGZEvDea5DbvNN0QEYZSipjR8s8s0WCPx0rjeIHHofFcM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021135927099003)(261021121427099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?nH1M8Ye56ry55DiIogPrfp9E3SyeOQJBXdNN9xz7PGtctz1AWNCfu5BT3f?=
+ =?iso-8859-1?Q?u18HwH5KFh/LQCOEW5mjrT848a7h73gAl1KUMZYYowUrFnTDJM7s5+/YJ/?=
+ =?iso-8859-1?Q?5Br3zwmV5eaToKaSRzP0aTlcVcXrVoSFHxQhuv+3Fac3qyC5mQJ7I62+NT?=
+ =?iso-8859-1?Q?gp0iYZrmITT3SaHcuqY/dc2cakrbLlwx/Ozel83ze8EGIDzX7jqlWVS3GM?=
+ =?iso-8859-1?Q?v6kvNKbNRUXMRda/2mgYIBd2vdeFO6w6lXavtsEW1yq93z8ws9F+Yr9m6K?=
+ =?iso-8859-1?Q?Jgne+hEfua4bxuPjYTHT9BiENaOQso87xIT/GtT99H7wW/amYL3dxYrll1?=
+ =?iso-8859-1?Q?ZXYQaaYP0l4WeE2xbTJdMssXV2ePNgwFw+TyAgNxTvmBcjgi6pPX1rGxc5?=
+ =?iso-8859-1?Q?OVVBdOUAcNb2/O4pe/zcA+kaIYB+YDYVCd1EehESNfEd1Ivo1tGZc7doak?=
+ =?iso-8859-1?Q?QK8hv7SceH2YRrtw0qyXlvFIoov0MonJ9Mme3SZxqcyTQeA4Z3ymcxrWrh?=
+ =?iso-8859-1?Q?KjSVX8JE47Kna60IUfqFkvL/1Z/C7Qi9H8MTlMjekLV+ig5dCUEnXTkGAw?=
+ =?iso-8859-1?Q?DtY+txhwFsDyIfkbCeKZb6gMceBWIXMeFsjRB1a1Fi6XeOOaXfHazXcOSQ?=
+ =?iso-8859-1?Q?lY+XypItuOI1CN9lz5cqv5CnsPmR5odixvm313bFALveTXqrTmDnJxbLVH?=
+ =?iso-8859-1?Q?2gIK4MBWRqK8Ny4e/d0+s4Tdi+JHxwwP85TTvLOlvU5sb7cIKj1HhjCBQo?=
+ =?iso-8859-1?Q?2XFBTpbpvh6m6dFkgCm0Vj9evgZ9/IU6I/BIsHKLJc8oyLzQX1epYiEcGp?=
+ =?iso-8859-1?Q?uTK/cPWteb68RLbeWvy4n6TL7DftNl6ShXwXaFSkoDAm3olcrxIVZKVyOE?=
+ =?iso-8859-1?Q?1qEr0kMkjH9Jx+r7fM3TjdcUysTIgCIk2014v/2Lv9g0wCjvq3qQgAL3tp?=
+ =?iso-8859-1?Q?TgTqKOZq8spKEOwzhMJ44nG2kbCnHQ4dekwDEGC/X92htsNGnIGcJ5fGfF?=
+ =?iso-8859-1?Q?9qUIlpm/2weyqjVZmk1FElmpWgTNx7l+NycMbKXrRYP8c8ErRUuLKQdq55?=
+ =?iso-8859-1?Q?9F9kUNBgwsLyVv942lEx2LDCQhT6AkvQlSlXv+et1DaAqSvecDSPtVEqMS?=
+ =?iso-8859-1?Q?rKVKmv8RDoFr3xJFg1aicwkt4F93k89fIflZ4wims04VFU0iASAr4Lshy4?=
+ =?iso-8859-1?Q?8U8yurbOcTB3ZYc0AEI3wCV6Gg88eTVsrvTSfbnkAvzcuWl66K0Fq7JSNu?=
+ =?iso-8859-1?Q?ne98XVMAkdwC5BRPb537w99uugazYvXE5cgdnaztqaG3fTGWmF5XBLXQcV?=
+ =?iso-8859-1?Q?11iwBYtmRgLQfrRta8U0Z/IO4bWnhSmSFbvSDgDB9qsqJKr+MA3YitxgNn?=
+ =?iso-8859-1?Q?78B2O5/K1zggI3QNTZH5ouZJkmwDM7HJmjkRMdxSwKtnNvzbe6QsMfcC/X?=
+ =?iso-8859-1?Q?AXpwVfcij8D4P/qcsxKI2Coudq2fZ6ZnDDYY2DXsafZsf7QRLaxN7+/oVT?=
+ =?iso-8859-1?Q?lHWoEo4GlY+qzD3vvpX+U27GWRCdf0Jk1Tymu7XQdl285dtopNgbWO3K91?=
+ =?iso-8859-1?Q?gk5hhRb1sbCpb7D7E160YE5zKVVUs98fGxcMpigcQWz9Tqayf4+BIpicpo?=
+ =?iso-8859-1?Q?G59a5T73nMZF8t7sVWBqiU91qBc5V+/zblMN6BJCv35oIbq1EL7iwQI1JC?=
+ =?iso-8859-1?Q?6O1/BigIUQRPSqjwRKZXa8fic7MRPY9tuCPiZ28SDFjW2mDY/Py1pmrlxg?=
+ =?iso-8859-1?Q?fcQma7ZoWdCh0W6fbSGR3X5P+VGg4kLYmuNHQpUUSf5WFsoyiAdBZbtAfe?=
+ =?iso-8859-1?Q?JdHrfqwJEF7neWUv3OLe0n42S7F+BmI=3D?=
+X-Exchange-RoutingPolicyChecked: huOx/QW585ZcboL2kIXzRHu8QjobDaHfS9UU/OINldrseq/pNyLk6jnjSm7Qgs5R7ggBeYoA6dmFPzAVIsOHlL0vW2DOxcPz6UJFnhXvILgVzRaLAfZvHgSyzh9zVa8wM6mmuk/d98Q5t6/TssL+6gkYwVcPB+qR4/6m2AZoI+BpivxkjbzFKlg0QbBM8eM4kw4prM3S2LdJuicT3Ajr8fehD+d+ihQhyRHVYxwW8O/ZBgz7ur/pl3KkH8qSe3NuLQ7lNWXJXdb9bzB0S6A0H84xy+3aMSOb1dXYsR/wxiIq8gY7Is6JxVc+Sps0OjQAt1bmS5Mdwze/0ClxRi8rSg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: ca48ecc8-9a61-4947-15b0-08df4fe176f2
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:29:49.3318
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dCkQNxle+GiKU+qb0bDxZ+IzodLYi4S4RQ3us9bHo5aCY+J/A1BwGCMsFc81JaYOv/ic6Ax3pyWtYlYFbSb5xQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB8176
+X-OriginatorOrg: intel.com
 
-On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> Add a model-based stochastic kselftest suite for nsexec_open(),
-> NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> mediation.
+On Thu, Nov 12, 2026 at 10:14:23PM -0800, Niranjana Vishwanathapura wrote:
+> On Fri, Jul 10, 2026 at 07:56:13PM -0700, Matthew Brost wrote:
+> > Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
+> > the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
+> > is described by a struct dma_iova_state and is a single contiguous IOVA
+> > range, so the cursor walks it as one segment.
+> > 
+> > Add an is_iova flag to struct xe_res_cursor to distinguish this case.
+> > When set, xe_res_dma() returns the IOVA backing the current position
+> > (state->addr + cursor offset), xe_res_next() advances within the single
+> > contiguous segment, and xe_res_is_vram() returns false since IOVA
+> > mappings never point to same-device VRAM.
+> > 
+> > The flag is explicitly cleared in the existing xe_res_first(),
+> > xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
+> > values cannot leak into the new path.
+> > 
+> > Cc: Carlos Santa <carlos.santa@intel.com>
+> > Cc: Ryan Neph <ryanneph@google.com>
+> > Cc: Christian Koenig <christian.koenig@amd.com>
+> > Cc: Huang Rui <ray.huang@amd.com>
+> > Cc: Matthew Auld <matthew.auld@intel.com>
+> > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+> > Cc: Maxime Ripard <mripard@kernel.org>
+> > Cc: Thomas Zimmermann <tzimmermann@suse.de>
+> > Cc: David Airlie <airlied@gmail.com>
+> > Cc: Simona Vetter <simona@ffwll.ch>
+> > Cc: dri-devel@lists.freedesktop.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+> > Assisted-by: GitHub_Copilot:claude-opus-4.8
+> > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+> > ---
+> > drivers/gpu/drm/xe/xe_res_cursor.h | 56 +++++++++++++++++++++++++++++-
+> > 1 file changed, 55 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
+> > index 0522caafd89d..f0f1d699e16e 100644
+> > --- a/drivers/gpu/drm/xe/xe_res_cursor.h
+> > +++ b/drivers/gpu/drm/xe/xe_res_cursor.h
+> > @@ -24,6 +24,7 @@
+> > #ifndef _XE_RES_CURSOR_H_
+> > #define _XE_RES_CURSOR_H_
+> > 
+> > +#include <linux/dma-mapping.h>
+> > #include <linux/scatterlist.h>
+> > 
+> > #include <drm/drm_pagemap.h>
+> > @@ -67,6 +68,12 @@ struct xe_res_cursor {
+> > 	u64 dma_start;
+> > 	/** @dma_seg_size: Size of the current DMA segment. */
+> > 	u64 dma_seg_size;
+> > +	/**
+> > +	 * @is_iova: Whether the cursor walks a single contiguous IOVA
+> > +	 * mapping described by a struct dma_iova_state. When true, the
+> > +	 * DMA address is @dma_start + @start and never points to VRAM.
+> > +	 */
+> > +	bool is_iova;
+> > };
+> > 
+> > static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
+> > @@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+> > {
+> > 	cur->sgl = NULL;
+> > 	cur->dma_addr = NULL;
+> > +	cur->is_iova = false;
+> > 	if (!res)
+> > 		goto fallback;
+> > 
+> > @@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
+> > 	cur->dma_addr = NULL;
+> > 	cur->sgl = sg->sgl;
+> > 	cur->mem_type = XE_PL_TT;
+> > +	cur->is_iova = false;
+> > 	__xe_res_sg_next(cur);
+> > }
+> > 
+> > @@ -255,6 +264,41 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
+> > 	__xe_res_dma_next(cur);
+> > 	cur->sgl = NULL;
+> > 	cur->mem_type = XE_PL_TT;
+> > +	cur->is_iova = false;
+> > +}
 > 
-> Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> Landlock scenarios from a seeded choice stream against a reference uAPI
-> oracle. Each case is a pure function of the seed, scenario, and case
-> index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> NSEXEC_CASE replay both a failure and its minimal trace.
+> Assisted-by: LLM
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> NIT..Instead of defining and clearing is_iova flag, would it be better
+> to define enum defitions for different cursor types?
+> 
 
-I'm dropping this if there ever will be a new patch version (no need
-for new for the time being, it's as good as it gets for PoC).
+In general would should cleanup all of the cursor code, but let's do
+that in a follow up - also we have another cursor type being added for
+some dma-buf changes.
 
-What I'm doing now instead is a separate project called ucellsd. It's a
-daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-Cells kernel uAPI and offloads the syscalls to the daemon.
+It would be nice to have single *first* call which correctly sets up the
+cursor, a well defined way to fish out the address, and single next
+call.
 
-The daemon provides both stock kernel and nsexec code paths for the
-sake of enabling tri-comparative testing.
+When we do this refactor we can look at adding a enum.
 
-This way can leave this patch set as it is while at the same time having
-tools for testing issues reported for Cells patch set against my
-implementation.
+> > +
+> > +/**
+> > + * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
+> > + *
+> > + * @state: struct dma_iova_state describing a single contiguous IOVA mapping
+> > + * @start: Start of the range
+> > + * @size: Size of the range
+> > + * @cur: cursor object to initialize
+> > + *
+> > + * Start walking over the range of an allocation that was DMA mapped using the
+> > + * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
+> > + * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
+> > + * calls to xe_res_next() advance within that range and xe_res_dma() returns
+> > + * the IOVA backing the current position. xe_res_is_vram() always returns false
+> > + * for such a cursor.
+> > + */
+> > +static inline void xe_res_first_iova(struct dma_iova_state *state,
+> > +				     u64 start, u64 size,
+> > +				     struct xe_res_cursor *cur)
+> > +{
+> > +	XE_WARN_ON(!state);
+> > +	XE_WARN_ON(start + size > dma_iova_size(state));
+> > +
+> > +	cur->node = NULL;
+> > +	cur->start = start;
+> > +	cur->remaining = size;
+> > +	cur->size = size;
+> > +	cur->dma_addr = NULL;
+> > +	cur->sgl = NULL;
+> > +	cur->dma_start = state->addr;
+> > +	cur->dma_seg_size = dma_iova_size(state);
+> 
+> NIT...looks like cur->dma_seg_size is never used, but should be fine.
+>
 
-The other option is to let this just rot, which would be viable if I had
-to take extra length maintaining this but with the new daemon I can
-gradually improve with a low effort.
+Yes, let me drop that.
 
-For the sake of full transparency I'll also write down the lore links of
-addressed issues and add them to the next version of this patch set;
-just in case if there would be a next version.
+> > +	cur->mem_type = XE_PL_TT;
+> > +	cur->is_iova = true;
+> > }
+> > 
+> > /**
+> > @@ -283,6 +327,13 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+> > 		return;
+> > 	}
+> > 
+> > +	if (cur->is_iova) {
+> > +		/* Single contiguous IOVA segment. */
+> > +		cur->start += size;
+> > +		cur->size = cur->remaining;
+> > +		return;
+> > +	}
+> 
+> This code never gets executed. Probably remove it and add an assert
+> if we reach here with cur->is_iova set (or add a comment)?
+> 
 
-It's an asymmetric advantage but on fair grounds as it inherits from the
-author-chosen complexity and fluidity properties.
+Yes, let's delete and assert here.
 
-Br, Jarkko
+Matt
+
+> Niranjana
+> 
+> > +
+> > 	if (cur->dma_addr) {
+> > 		cur->start += size;
+> > 		__xe_res_dma_next(cur);
+> > @@ -334,7 +385,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+> >  */
+> > static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+> > {
+> > -	if (cur->dma_addr)
+> > +	if (cur->is_iova || cur->dma_addr)
+> > 		return cur->dma_start + cur->start;
+> > 	else if (cur->sgl)
+> > 		return sg_dma_address(cur->sgl) + cur->start;
+> > @@ -351,6 +402,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+> >  */
+> > static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
+> > {
+> > +	if (cur->is_iova)
+> > +		return false;
+> > +
+> > 	if (cur->dma_addr)
+> > 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
+> > 
+> > -- 
+> > 2.34.1
+> > 
