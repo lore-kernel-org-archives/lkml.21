@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167677;
-	b=Fg+8shE1h5TYwPIhfs0hH6IY+VMemdw+7klW6uO8SY7mZalMCgWcglsA722Fcu9d/T38
-	 OJdKVlP4bt/mVFAe64XP9K2QKVE3rFqFBhznFetaw2o9WIybAzmmjfro2NN0b8a4RD8aQ
-	 yNTa/ElQs0WTL/wUjvd8ErdgSux6+ou6cn5sJ8msddexbnceJPm9jlunrPZTYdBlqza2+
-	 RCn+PifckKQzr6lsGQpD4PgxtGPq73cHj6ka//IQnMigLVrbO57LcAr/NvODI3FNWyQTc
-	 sMV7N9qpaYLQEm+Ju4/lbV/QmZR+pXwaxUj7wJZZBLs+yow6aCt43YQuzs5Eefdb16g==
+	t=1796167682;
+	b=rVapaAs/+KSUtDvkEtuQoIMsNetzYSAnMBE4U5kB5MIPLcQi+CVybz+SPIdZlsvXA83X
+	 0FwlJ784TLMtrAUgjDqxd1eJoYLm+SQ/2NsROGFZV/K6B55PLZWUkpAcNsfWhEi4V3qnL
+	 UvmXJXOtGBsJtyBulc7BrE7RHgetIPhRQ2xYLs7hMgVWUu9fTdZcvoF75l4ET7LO7UmlJ
+	 2opUquyhZYgcFQcevsp52v+cUPUos9PIsBQ/YDQj1E1yYkA9HK2607InjEeLcdOINViMh
+	 HeTGPyPO33lv3lYCToC2PrlrW8ATMO1HtcrE5SV2coBtQ1kcDPA6VNh2LLuZpiUkhuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M+dSpRPdUZ6a/LbqtlVMaKw/HWVFiCkTyOSwa26SWnc=;
-	b=ryFlMGKe2VX9vfDWgH+ZZ3TmsLYwXuxZSfHpidA2Q5oTU7aRnoBGNIQ9BNsWihJaFcFI
-	 WQh1YQZhRN/qT1Aa79WUzSG6p6vpmNQYaeKFcF/scx/ZMXM/Pwwp+OtjQFGav7OiSGPh4
-	 OVMWl8UMTuo34CTm7Allwo+OaBpynum8Q3SOZV3FxE4tzFAG2LdU8S7KQGlBO/X1954Fl
-	 bHJ0mYF3M5QRAS17ZmRVZThHx6XTftEijIBj4Buob2wp0OmORXpGC7unz3u0l+RdunSqA
-	 lbuThEePkDauMZU8NrTHlhS8vvzzzFLClKNSNqURfiE9lTrLcVhtNzlnNTD2UHiWGEw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QEoD3QlqSggpFvwY1n/YoqKddsckF7ZsG8q7gvRfgPY=;
+	b=Id7LVvo5UkzcaQc3RDSI/FU1a5QZXbes4urzDvO/p7d/VkLwmgtqTPjpWazH+mePSfgU
+	 Fr0ZwPHXH1BcVPGE1+HnaO2h+YL7ThrN9iyh6i81z+HgtpkPtb138f/tAM51X8/or6tR4
+	 ocdkUaPnFnk4gqJKeHDM0ksmjcO2BmwpN+qdIN/HhEOUOcewPhzzKk3WP/Z6sSZqNyOQr
+	 SpnQPV9iLFe2USvVj3HsHB9x2YQ8DFntuJ9rO44N1iP8QfEBY+hGbGEweMNIhoKgi5YH/
+	 7ZE1A64PmUOwdsnC0AswJFKQ8TY1E2Y7EyF7+emlfrbzexGzhuvwb+lg0b83liSmMCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6hFvjhq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+YGTDqW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47713606A698
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7306606A692
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6hFvjhq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386321F00926;
-	Tue,  1 Dec 2026 23:27:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+YGTDqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25CBE1F000C1;
+	Tue,  1 Dec 2026 23:28:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167677;
-	bh=M+dSpRPdUZ6a/LbqtlVMaKw/HWVFiCkTyOSwa26SWnc=;
+	s=k20260515; t=1796167682;
+	bh=QEoD3QlqSggpFvwY1n/YoqKddsckF7ZsG8q7gvRfgPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n6hFvjhqZm08Zg+YdTT8eNRiTASsbl7+40byIxcv13LymzR9r1UE2BZPq3pQSF3RG
-	 /u9IcF8dWSPXAAs1zEPJGWwWi95GS9XF37JDxL2IyINO18ab61wOm20QllqsthhtC6
-	 3BBMcwOBrn21Qs/vkl1eiYpFkoBuThhNLvRys3nqdikFpUOs2Zt4OTXsC6FG4a5U7X
-	 32Ux6vJ7Cu7yvHPQRLsx9ZTC/PQHbexNaDa53uc3DZ2jCRw9pkBK8iH3y4eWBaqd8d
-	 UD9OVzKTdwPVf0qZbKkDL89KWhUrkKxjNjib6faANQ4tmr4pGfF7T7S7lD87z/gq3w
-	 fNn2dmih4wqkw==
+	b=l+YGTDqWahjvSl4/KwYXjTv9hyS0JKuJ0SNiIaHEVOd50MMVcx4qMbJ9GAnanKnbW
+	 QdpqLqHelVmL5gp3x6TZvE+p5RcSm/VvRkGKpU+EvLx5jS8083znWYUy5xzZP96mu8
+	 pmlUgH7933Tift2lq+Hd/9aUkjho7lNY6ecTyjN9zGRvAIbJgDF6Iw3gP10vwcJ8h3
+	 9/jg1aHbIkuCKsi97/lE05rgSiIsGa/qp3sEQGbvqVNZcyalJ03ZzbibsXtA8g+CNO
+	 z6dDsQjTiGGkdsdvy2nJGBGz5QvQN+EM9Sdcv8B+mdWI/K/WnMk/vtxOZ/K105TKHE
+	 X02ynya7F7M1Q==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
-	Andrew Davis <afd@ti.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 4/8] nvmem: m24lr: Remove use of i2c_match_id()
-Date: Tue,  1 Dec 2026 23:27:32 +0000
-Message-ID: <20261201232736.537847-5-srini@kernel.org>
+Subject: [PATCH 7/8] nvmem: use const APIs for legacy sysfs attributes
+Date: Tue,  1 Dec 2026 23:27:35 +0000
+Message-ID: <20261201232736.537847-8-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201232736.537847-1-srini@kernel.org>
 References: <20261201232736.537847-1-srini@kernel.org>
@@ -59,62 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Davis <afd@ti.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-The function i2c_match_id() is used to fetch the matching ID from
-the i2c_device_id table. This is often used to then retrieve the
-matching driver_data. This can be done in one step with the helper
-i2c_get_match_data().
+Replace the deprecated non-const sysfs attribute APIs with modern const
+variants.
 
-It also checks for device match data, which allows for OF and
-ACPI based probing. That means we do not have to manually check
-those first and can remove those checks.
-
-Signed-off-by: Andrew Davis <afd@ti.com>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
 ---
- drivers/nvmem/m24lr.c | 19 +------------------
- 1 file changed, 1 insertion(+), 18 deletions(-)
+ drivers/nvmem/core.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/nvmem/m24lr.c b/drivers/nvmem/m24lr.c
-index 04bec3a5b138..769996f40128 100644
---- a/drivers/nvmem/m24lr.c
-+++ b/drivers/nvmem/m24lr.c
-@@ -468,23 +468,6 @@ static struct attribute *m24lr_ctl_dev_attrs[] = {
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index afe9d3d66914..cce034865085 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -193,24 +193,25 @@ static struct lock_class_key eeprom_lock_key;
+ #endif
+ 
+ static ssize_t type_show(struct device *dev,
+-			 struct device_attribute *attr, char *buf)
++			 const struct device_attribute *attr, char *buf)
+ {
+ 	struct nvmem_device *nvmem = to_nvmem_device(dev);
+ 
+ 	return sysfs_emit(buf, "%s\n", nvmem_type_str[nvmem->type]);
+ }
+ 
+-static DEVICE_ATTR_RO(type);
++static const DEVICE_ATTR_RO(type);
+ 
+-static ssize_t force_ro_show(struct device *dev, struct device_attribute *attr,
+-			     char *buf)
++static ssize_t force_ro_show(struct device *dev,
++			     const struct device_attribute *attr, char *buf)
+ {
+ 	struct nvmem_device *nvmem = to_nvmem_device(dev);
+ 
+ 	return sysfs_emit(buf, "%d\n", nvmem->read_only);
+ }
+ 
+-static ssize_t force_ro_store(struct device *dev, struct device_attribute *attr,
++static ssize_t force_ro_store(struct device *dev,
++			      const struct device_attribute *attr,
+ 			      const char *buf, size_t count)
+ {
+ 	struct nvmem_device *nvmem = to_nvmem_device(dev);
+@@ -222,9 +223,9 @@ static ssize_t force_ro_store(struct device *dev, struct device_attribute *attr,
+ 	return count;
+ }
+ 
+-static DEVICE_ATTR_RW(force_ro);
++static const DEVICE_ATTR_RW(force_ro);
+ 
+-static struct attribute *nvmem_attrs[] = {
++static const struct attribute *const nvmem_attrs[] = {
+ 	&dev_attr_force_ro.attr,
+ 	&dev_attr_type.attr,
  	NULL,
+@@ -339,7 +340,7 @@ static size_t nvmem_bin_attr_size(struct kobject *kobj,
+ }
+ 
+ static umode_t nvmem_attr_is_visible(struct kobject *kobj,
+-				     struct attribute *attr, int i)
++				     const struct attribute *attr, int i)
+ {
+ 	struct device *dev = kobj_to_dev(kobj);
+ 	struct nvmem_device *nvmem = to_nvmem_device(dev);
+@@ -412,10 +413,10 @@ static const struct bin_attribute *const nvmem_bin_attributes[] = {
+ 
+ static const struct attribute_group nvmem_bin_group = {
+ 	.bin_attrs	= nvmem_bin_attributes,
+-	.attrs		= nvmem_attrs,
++	.attrs_const	= nvmem_attrs,
+ 	.is_bin_visible = nvmem_bin_attr_is_visible,
+ 	.bin_size	= nvmem_bin_attr_size,
+-	.is_visible	= nvmem_attr_is_visible,
++	.is_visible_const = nvmem_attr_is_visible,
  };
  
--static const struct m24lr_chip *m24lr_get_chip(struct device *dev)
--{
--	const struct m24lr_chip *ret;
--	const struct i2c_device_id *id;
--
--	id = i2c_match_id(m24lr_ids, to_i2c_client(dev));
--
--	if (dev->of_node && of_match_device(m24lr_of_match, dev))
--		ret = of_device_get_match_data(dev);
--	else if (id)
--		ret = (void *)id->driver_data;
--	else
--		ret = acpi_device_get_match_data(dev);
--
--	return ret;
--}
--
- static int m24lr_probe(struct i2c_client *client)
- {
- 	struct regmap_config eeprom_regmap_conf = {0};
-@@ -502,7 +485,7 @@ static int m24lr_probe(struct i2c_client *client)
- 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
- 		return -EOPNOTSUPP;
- 
--	chip = m24lr_get_chip(dev);
-+	chip = i2c_get_match_data(client);
- 	if (!chip)
- 		return -ENODEV;
- 
+ static const struct attribute_group *nvmem_dev_groups[] = {
 -- 
 2.53.0
 
