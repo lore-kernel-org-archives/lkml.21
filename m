@@ -1,90 +1,227 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141362;
-	b=e/sxQJjHUIIKC9jXKzq7iscnN/fIqeNwozDERX/PxNWj3g1CjQjKWTcM0ws9rCKhFEYw
-	 +LYr95gYN74mLgO/9NQJ1yjSeIhibjQKL/lnHgHk6wupR9iMko+dJTpFizIuHwOq0tWxm
-	 K41QYb70UK9BFf9afB6SVcXIlLgvoNp6i4cURLCZ5d+3KutALrhDb167F/fd6myswD4gF
-	 paKJIDEMIYGSL88PEqWDZAec3wpxVm0IZc7e/OOaRbHODDLoe0CryRgXhVRZHYea3Dg2R
-	 TWJKoBAu7d9VZK9ZtEw2edeRpv5eqWzLpuTL+0TzIh/fNJS4evkx8kYFw5nFkO+TejA==
+	t=1796141372;
+	b=0qCI8/lrYUkTTuxQ4wrmcBiHDKGP3KoLVWoid/eS8Im6FiCl7twblG1cw1dnlg77g8Ba
+	 hx1EJOgli+Xps89Beovuj8xPcDPqD5mcKafYIbv0MiOnf95S3eW/aOFI79EKn5bfSD2xb
+	 gevfKbwFgFNfJn7X36GBmlqw0wfo4D+Ru/8k+SmRHEvilfi9CyWyOUlUYHUCYKjFC3jdk
+	 O1ehuweZ6wYQUw8ZQ1/rPJFVeSh6XC+A8/patI7fs5B9XDsaX9++HeTyWqky3iv3RQZ6V
+	 BjF/yRz1NNKsuKbUteAw6h1OiWHTFH5eXvJBb9cCVq3i97TEXGGk/I4O8F5BcLA4ORw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141362;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=;
-	b=5GVc0NPT1ymERBcc8IZ5nLZMBziCPinDSLo4b1XQKSRqO5JYVdABGL3LLzbrDp+jqyi6
-	 AQGUznTS8WodudvQjBR4lsDrTW+znjWxKbV0vIp/wkfXNINwdZnBhqlRvp5kJ/WTb43X0
-	 SA3lZiiE9Ul53eTnvvOdEnMf38KJDBdkWFT7lxBZwXGJzn8V/N1zv+KMxGb4/xVml2Hym
-	 NTzGJYHyHcLFiF6RtHwS7sFe1drjCQ8126mGGU5sXg1Ap15X5uTStnlOnDnVi0K/koD5Y
-	 eQaaSIkyjVJzpKYgs9QMQPWJiBKaeUYhYIYMg4/bzdmEawE8HWSJufRcLUyqVRSm7Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141372;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
+	b=ifXtIBQYp7TeoeVcAEvQlAyNeTK1UGBo8GnGmv9zCgdxuKoycaA3J5VGqZqNR0xwkeQl
+	 PEH+CIoVn7JtwFLbpo6BEqdwslMhV1sAVwvzpUEpJ5A58gBp3vp4uvMSDyjt1PB+4Mr2F
+	 WUqY/bYrN7z/MFrS1cT6SZDFcza2U/mYVvlahSZRLx0KCok62K/NvR5nGzhG/9f/6ZrEU
+	 um+ZDscXU1yB+AitWOV8bY3DfoVFzb0qT6QHeXiyxXyBXByZ2Ccx5k3N5lAOwFDPbveoP
+	 jomQUvdKRBCSl94Z5KhZDSXtxM9kn2F97t0BRHOIzC8CfCBoNo/k8CGjNs0fuVgVt9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA;
-	arc=none smtp.remote-ip=106.10.242.210
-Received: from sonic304-20.consmr.mail.sg3.yahoo.com (sonic304-20.consmr.mail.sg3.yahoo.com [106.10.242.210])
+	dmarc=pass header.from=cs.cmu.edu;
+	spf=pass smtp.mailfrom=andrew.cmu.edu;
+	dkim=pass header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b="HdzInz/M";
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBE3606A68D
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBE3606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E37606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E37606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.cmu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrew.cmu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ffydfLWA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=i3JjWonwAGruw21W0PASNsqw8Gwl50omaIvXWqQHyt4=; h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type; b=ffydfLWAL5Xcj1OT4ypwesihd7zVUIUJVR9FBi/FsvrMCqUnt0uIcziTkHWraqD37rfLF85SxTeHhkP3n31U/bRDhvb2BWvMgHbA6GyUab9ND5za4K+A9XGzGWVeXRwDaglh2ALfN2Nsq7O1ssb7+xZil+9fG0iWlMOQw3g0smm8n1xgHPv4lGeVsAYQwMg49PuC3fnXIRMOxdeutpo8soRcx4AfEfPGaO1Q4JSsEsrcgm+Qa10AGsRVP3VO+hz2N2aDy5J7hETWc+ATFUBwFAAuWvBqgHOY7gMJq4gjDTBhjE808JtYBDrbbPWe8for6XZ/MUzNPjfc9gQG2ifihg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796141359; bh=fkB7b0Vgd9abJWNmd0hUrM8KMeh5aNcGiIyieaCXZhK=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=Ah2++DrVbU+c0V4tFwlkJoyz9dQOWeMG1jBBfMxr2Wm+lPE0O7i3xNM083kpEmTkcJ3GjAJoclDjP/c8mpYPLONDdZsiVxXjuRYPxdQx+PZxp9FdT6MGQMDZKCHLqrttELp2O4D7HcJLIlw2I4zKjMJEkUi+RTDoc0F3UM5Pg2tQxQYOd6h/hocl/eeHVcZQGHWlWX2m5DrQ34+2sET3Z+K14tC2MAenHXknONy7Ez/coXdR0cGRIrtuQ1gvh+wpqpgYPpo+Hmv2E1PzN1k36UgZIpbMj7hAWzytdBaF5KWleAxUcUbZAZjS2rA7gUnVEon2yp/frEsceIbq1gemPw==
-X-YMail-OSG: sU7FylgVM1m8ZcHM8RUKzUHiEx8JD3zLdxnx2aa1FbLZdSgQCSkV_ZiPU8C9Uo5
- jBMHXc20NucuGztbiKg7ntol79jHO6JKexL2kq4sSmOTjdNwHDfe17ThWMIB39UlX43inD.Zavrr
- D6bGYxyvYPCN5xNaWaGXhCkrHfPA7VKj6uTavgda1D9cckqmrpoZNDbDkhKzbis.TArRZ4ye5sYb
- M6BVCFZhKlrAUHxIGzzMHZqdA2jLby_3Y3na2HThz1e7htSRNrlUZnA.7BYfrOj_n9gYnVby8Z3X
- 3dQvbS7BptU6NuHEFL9ypZyNHYtimeVLXLpy2czb4TYpjc4EwpoXHde5UlN3d_qlbdo_jJx1zlzg
- of_uYTnfNULq2kL0P4JqqDLIDzNqHMGlBsm9tIpUcPGnsRPqr1EJ2iue.LcCncnPBm0Y79qW_Mjf
- qsV1zWxslYovuLb50OeDK4Hhy3s2_pmsE8sE5v6gx7RLIr3WCE1ISfDK7pypgivtt7hpIy5Tqhth
- SMF8WEtUpHjM1mOo8yRoAaUws1ZoxIwR_f0huxU4TbCONkIVtM7ch2lJ1k4IRtoOxCWgZERomK8S
- D7Mxem6GaOu7QLJ45Knwf6WxWTFtNIVl8DKa7X6kSwQsgoH4RPbpx2bJFaTI4rYZQ82GCBx.Vw1g
- eRMzlkbJNjv_tyBh41iMrN.Nw0Xd0CCllurAOdCWy7XYcO1ZdLVx30dO8UTGkydrml6IGJgYQhSe
- nl0KGvSKON7rniw_j2KPAtvt7s7Gfm.YeAnG9biaEcgb51rERm8m8fnUtSofgzQsEbdLhmg7TbHM
- 4zMLjK.0miyCOEfpnb6qKMOUjlTGzO8E3WWzohBY5_divQZW_345x5yZKB3spzWvWIYdbyY.O1ZT
- KcVULbSI91YTs8KEZ2owg8nz6swcua1o001RdLQX6l9..U0zgH0LhfbAiTagupNLZUMCm2HGPgcn
- Vmm4RUXAqbpwMdyj7.45vhsb__u6KJMr_cV7akr9teptD8K2PpGHkeH3YwLzBbBfuSclnDT8KbI7
- Cqi444UkXXR8yZc72LrFLA2OxpN6bUKJLFVSmw1qOhREG9uxdHYfmuV0wEJ2okN0uWwYTQdrv5Fo
- 1s30XtWfCuclKIszXXLRhkS6kj7RosFYh9LnsJoJL6.qEy2Fp4LNIJCHNSzL5OkeocCOHmgVgHz6
- OkX.IGe.Fe6HbceaIuSPvFWwEY_Hfl9KnXOV21VG5UBXeAb4SEKfeABCP4el5S_V2goRrp3hGBko
- ULU9tERWE4MK5cCS6WVsADwq5P7D05yFPqUpY8jkTA6CYmvmZyssvPtgFQzZKqytu3SBHQGRCEPe
- zytUDfMZ6T6_Po4RLM7dk9mDu3b9QpC6AXZzfiEHFgR_Plm1dU.VZuKi6RT264aBA6L.sTMw.WXa
- ZXI.BOsdVY3ttr.3SxI1Yi2zi2QK0.ot4YiJEXW9Wj7C2giVrksksngcjd_liaKO8ETCYndFFjC7
- TCasx8VWFzCFTpZ6SG1xPhSp_VkVDbVUx.9o8_8PUfKm5g9ocIgobajAa75uomJasI0yMzgj_3Jm
- 6E3n6KuxqD9oC4YqRGB8PkUqKKJ.YqPd_Vl1s7kfvd7a48kYui_MutqrwDgZp7o9_0OuXs.VeRxf
- llGf0ZMHWYYg58YKWZSvzaJFKVQfVVgOCKJ7ciEI7Sl8LPvFspS3So7nAvaFdDkVwXZK626cRIpe
- bn4PGdg22NerjOWoOdEZuyqUh4We9K1oslMFQdn6Cp9XZi3MkMAKbb_hF8.qWymDptQCwG3urxLh
- YUL9gYb_gg_ohkvI604gM66Z6HZFZZWSyiQ42HkpdUL5c.5YK490S_prGsF2sljSEl0DddhQ7jef
- DIlTQHVamWev.feDQeoTX1eU8vI4A8OYdYWNEE.SPMp4syJACBz2RfpcmVebxIlj4kJa967IyxTh
- Ui6SYGen.fhiucUtomt4FWJsVy6ctoZA1ijdPANhjvUpTeTy0UhUIz3RDo0Gs3FVfZPi7Ytcs0qE
- mCPPJony0T9hj9Q1HuFdfUw8RENYNG3IBrlPGtSFqkr4NtLz1ygc.pOd0M_uQrrt6d6Y7AnZZpiP
- U.9.XjVhNr7BrBenC3f7MhTkxEcUV9oBli_K_6geJJOMMFH03zN5VpnIdXjq6bHBomTKFThLGMjH
- rW.h3xifEqTDtHcAcvfJ7FzxdLRb_dUsV1IonJ.bpJ7_nmr1LDsbUTYkuK3zi7FHQkdnAkvmD2_o
- 1rrXZflYRQy0eL3WxsVMdS.Abu2Qvge.m0RmnbXhpZhQ-
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 10558898-4f48-44e1-90fe-0e2b2980f1ba
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Tue, 1 Dec 2026 16:09:19 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hlwwr (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID ad54adfc369060ad62232fc58c9eb06f;
-          Tue, 01 Dec 2026 16:09:14 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sebastian Reichel <sre@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joonhoe Kim <26rote@gmail.com>
-Subject: Re: [PATCH 1/2] power: supply: qcom_battmgr: Apply a USB input current limit set early
-Date: Tue,  1 Dec 2026 21:38:52 +0530
-Message-ID: <20261201160910.169252-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
-References: <20261116-vantage-battmgr-v1-0-7b59157377b7@yahoo.com> <20261116-vantage-battmgr-v1-1-7b59157377b7@yahoo.com> <f86abf69-8e3c-47d1-ab73-b6847963142a@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=cs.cmu.edu header.i=@cs.cmu.edu header.a=rsa-sha256 header.s=google-2021 header.b=HdzInz/M
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f2f2edb19so985006485a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:09:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cs.cmu.edu; s=google-2021; t=1796141369; x=1796746169; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
+        b=HdzInz/M8T6drG1Y3AxHPVeue+JSWJeKUg9xuUCU4KBWt0smboarftEfPXaB/PYbyT
+         6+hkWVIKj+B2ioUttITnMN5Xh+WePmLvRqYSyN0vMRHlfucpps7thxJNqPDDNZGgD3ys
+         m7R2J63RlErey4xkS8tjoW8TpWPmIE5XHR+Pc7wnSBE43HxllgFDYe0TMUtw4uptq6Zm
+         +DaBcBhPTcRKhntoC0F8qyCgjbGkBHg4CJwr2napRSHWVNMutkGffOXK2BvpskY+DxSS
+         TwwJ6H0IKEegbrTDLqmbDfAUKHtCt/6k4oFF8eq5lC1feYXfm8tO7MxATiOc+1eYpO9s
+         Ao8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141369; x=1796746169;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MMOd9xb92tLoxvL6HAjaXaVJp7PZ8PX3kLDNd7KmqKc=;
+        b=x6MilSgARoClHFYyWnDeJgqj+qbfgxZPfiIfgfu7O4KQJhHag07r8M6b1QIu1u/7GH
+         xvE01lsCssMh8GKaCGPfWRi6fO66MwsHVNxEUMa/mNNXMakw91fTghf6cwPY6be5XRwQ
+         hsfNr3+FBkzOuV1XCG9s9DAr6A1lpQKzFKy7b6qrhgeCyYsl9TO/60x74sJpyy5ylM1z
+         PyPyBgZ8OGUTEoqvz//kTXFgUaAnNqSoXPiYRHsJzo/4Jy/UzMJLK9N5fqV9/9bsHrOd
+         nTq6MihQoOFueJNRHs59BIN90LlLpy/y7td50cLhzFyiiD8zhK+x/ZRy4anWh+CD2JBU
+         djVw==
+X-Forwarded-Encrypted: i=1; AL+hErExlxPkNjCEnIKMWYk8Ws9CWdDT1LVCMbJIg8DzuraGxzhb0GfuOpxDT1BJaTRkxR2DVgwh5oA1hCvlxtU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tgyy3DpcXv92VZyuCC1uPuVk8CWt/++03s7ENJqA47+nC9UIC
+	1nOJ9O332FlVTkEMLXwDKBBGj+K/wNpiRpcs+O5jUjsUdY0SoYh5GshapgtkrzDaaw==
+X-Gm-Gg: AZFdTZdtyGOFUG4BlzNmi1w9NvTvUZpCkwoRSxa0KIDUsH4w2p51pUOGL33r1zB8NC8
+	VD9/+U4jVXZErj8WjKJo2R0ZCr1pjxlcg3d0FYqrzd4o4bICxsqu1Rze/kUEFwvsT8jKv87GI9z
+	Nr10Up11dOZ7Zs2n00qzrIyFbqgFGfttZZHecU8Q4GmBP7NVCHJKN/FBGR6Mhj1l7KarTogVe14
+	dqGihZA9p952Ws4XS83ugrmwfX2ahYuP2hAH6uwuAD6dFUTLd60fgW6mP6BR2RAz6hLNm+Q7bFd
+	8MpRmTCIpjk3lZcKiOkGblvwENbkmhlqn2uuiDAXqdEPF1ZVNmHQeFfvp1LONeimmvXp9mfw4HD
+	9YMoRgF0lNEIhy7Mv58QBZZ2ZPj1+1ZhKK/PZdcAXoClT889GJAbLs8zMwk5Cgi8EEznlkavwe9
+	a+FsklRNOAoVqElQDSWyK4ap8qMSYEjnGOvLNCPtCfyY9r6Wzzd8+j14EJQq57tdr7k1HznbPir
+	LBG6uqhA6xhGnR1JCW5MSx8wOjZ1QSDqKFnrEI3z2a3+0WgqwaKUZ8jloMPk/GkhCtNJ6/xbLj/
+	+J4XF5WwlygQuq06tAtyRbXllmfwgP4HzLH2xYX8pkfH44Tx
+X-Received: by 2002:a05:620a:46a3:b0:93e:84e5:3c66 with SMTP id af79cd13be357-949bab0e65fmr7451719985a.40.1796141368393;
+        Tue, 01 Dec 2026 08:09:28 -0800 (PST)
+Received: from cs.cmu.edu (tempest.elijah.cs.cmu.edu. [128.2.210.10])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41c105sm2887919985a.39.2026.12.01.08.09.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:09:27 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:09:17 -0500
+From: Jan Harkes <jaharkes@cs.cmu.edu>
+To: Konstantin Adzer <info@massivetech.ru>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>,
+	David Sterba <dsterba@suse.com>,
+	David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Luis de Bethencourt <luisbg@kernel.org>,
+	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
+	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Mike Marshall <hubcap@omnibond.com>,
+	Martin Brandenburg <martin@omnibond.com>,
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Phillip Lougher <phillip@squashfs.org.uk>,
+	Zhihao Cheng <chengzhihao1@huawei.com>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Johannes Thumshirn <jth@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/3] fs: return ERR_PTR() from iget_locked() and friends
+Message-ID: <20261201160025.lhxmopbtoo25pjil@cs.cmu.edu>
+Mail-Followup-To: Konstantin Adzer <info@massivetech.ru>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>,
+	David Sterba <dsterba@suse.com>,
+	David Howells <dhowells@redhat.com>,
+	Marc Dionne <marc.dionne@auristor.com>,
+	Luis de Bethencourt <luisbg@kernel.org>,
+	Salah Triki <salah.triki@gmail.com>, Chris Mason <mason@kernel.org>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>,
+	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
+	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Chunhai Guo <guochunhai@vivo.com>, Jan Kara <jack@suse.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>, Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Mike Marshall <hubcap@omnibond.com>,
+	Martin Brandenburg <martin@omnibond.com>,
+	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Phillip Lougher <phillip@squashfs.org.uk>,
+	Zhihao Cheng <chengzhihao1@huawei.com>,
+	Jori Koolstra <jkoolstra@xs4all.nl>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Johannes Thumshirn <jth@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <cover.1796132090.git.info@massivetech.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,79 +231,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
 
-On 12/1/26 4:14 PM, Konrad Dybcio wrote:
-> On 11/15/26 9:20 PM, Venkat Yadlapati via B4 Relay wrote:
->> Assisted-by: LLM
->
-> This tag is no longer valid, please switch to linux-next/master as
-> your base and run checkpatch
+On Tue, Dec 01, 2026 at 04:34:50PM +0300, Konstantin Adzer wrote:
+> iget_locked(), iget5_locked(), iget5_locked_rcu() and inode_insert5()
+> return NULL for a failed allocation and also for an inode under
+> creation, which find_inode() and find_inode_fast() report as -ESTALE.
+> Callers read NULL as -ENOMEM. As reported in [1], open_by_handle_at() on
+> ext4 then fails with ENOMEM, and nfsd returns a jukebox/DELAY error, for
+> the handle of a deleted inode whose number is being reused. Following
+> the discussion in [2], this series makes the helpers return ERR_PTR().
+> 
+> Patches 1 and 2 make fuse_iget() and hfs_iget() return ERR_PTR(), so
+> that patch 3 can convert the four helpers and all their callers at once.
 
-Thanks for the review. That line is already gone in v2 [1], which is
-based on next-20261120 and otherwise has the same code as v1, so the
-comments below apply to v2 as well. v3 will be on a current linux-next
-and checked with checkpatch again.
+(I had to remove a bunch of addresses from the CC list because Google
+was not allowing me to send my response to 'too many recipients'. sorry
+to anyone who got excluded)
 
->> +	mutex_lock(&battmgr->lock);
->> +	ret = qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
->> +					    USB_INPUT_CURR_LIMIT, icl);
->> +	mutex_unlock(&battmgr->lock);
->> +
->> +	return ret;
->
-> guard(mutex)(&battmgr->lock)
->
-> return qcom_battmgr_...
+I don't like this change because this is an API used by external file
+system modules and they are expecting a NULL instead of an ERR_PTR.
 
-Will do.
+Jan
 
->> +	if (!battmgr->service_up) {
->> +		battmgr->usb_icl = pval->intval;
->> +		battmgr->usb_icl_pending = true;
->> +		return 0;
->> +	}
->
-> This is the easiest workaround, but I fear this may spiral out of
-> control, as the same would apply to essentially any parameter
-> that's writeable.
->
-> I'm thinking about whether we should perhaps defer the
-> registration of the power supplies until the service first appears.
-> I'm not sure of how much collateral damage that would cause. Upon
-> a "service goes down" event, we could keep the "return -EAGAIN"
-> behavior
-
-Agreed, and for the dwc3 case it looks like the cleaner fix. dwc3
-already copes with a supply that shows up late: since 7c87ef27af79
-("usb: dwc3: avoid probe deferral when USB power supply is not
-available") it waits on the power supply notifier instead of deferring
-its probe, and when the supply appears it sends the current it has
-stored in the meantime. So with the supplies registered from the first
-SERVREG_SERVICE_STATE_UP, the limit reaches the firmware without any
-caching in battmgr, and dwc3 is not held back while the ADSP boots.
-
-The other users I can think of (the userspace battery tools, power
-supply links from other drivers) already have to deal with supplies
-that appear later, but I may be missing a user on the laptops.
-
-I would do that in v3: register the power supplies from the
-enable work on the first "up" notification instead of in probe, keep
-returning -EAGAIN while the service is down after that, and drop the
-usb_icl_pending caching from this patch.
-
-One thing I noticed in the current version: the pending limit is
-applied right after the notifications are enabled, and with 2/2 the
-charger type is read at that point. It can still be unknown then, in
-which case 2/2 rejects the limit. The downstream driver sleeps 200 ms
-before re-applying the limit for that reason. With late registration
-dwc3 sets the limit only after the supply is registered, but the type
-may still not be known yet, so I will look at that in v3 too.
-
-v3 will take a while, as the phone is going in for repair and I
-don't want to send it untested.
-
-[1] https://lore.kernel.org/all/20261123-vantage-battmgr-v2-0-03a419078d0a@yahoo.com/
-
-Thanks,
-Venkat
