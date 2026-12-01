@@ -1,64 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130622;
-	b=d9oxSg/FQ2bpdDz/ZhJF9t2XWvjNigTZHTdRPwW2VIlAPc/HQK7pO/n1M/gX8kR7uv1C
-	 lmyNjlr9z3+17e2hbCLPzRA+YBRjQWVRxb3aJlEaV7XNrT8bgH/snIjFSnMoDXv53q/Lm
-	 XqtZeSbVrLInsVNKVxAEoS+yHWlVZqybgNehPwoYZQfKWLK+Y5bDi6XyoXug/seHkdsBV
-	 9tkV2KlyNKduGo8RihHxopOntqATo4m4kCCQTMoawTSiSjNhvrV84hwtuhVfyCKIvi3OR
-	 bDRE6badjpDYX/LGS6N26FukP2HkAIHjMlFH1fVI67mj2nNl8EjYGEjj8mUMOFlJCkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130622;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1MQpttziBFjx69tmJnWlPIOtDGiPf5sCcsWEWN2nz4g=;
-	b=FlV0v65fzpRzF8YRya5J/AKezKzAUuvgnlX26MLgFgQD4vF/teSZ4E7+nwL6u0iQoexK
-	 FvgEHKMEGOapI4d8w6vr4mcRNA4lQCKEjsglui6vPAp9WKqfrYgh/1/q/euS7XGNIz9uC
-	 UcIEWXkzxUlDZMwADT4PUDXgO3PK2tmgJS2I5cHMnEueggxt64ziX0+SQnZac1aIPAEUj
-	 JDQAqak/2GR3oE6ft4xB6zr1TkbDJIQy6jcbm1E7ibrrAx+sBsW8Spd+kf0x5zGA/c3O5
-	 hKi915GQykzk/3HL4il5SugJYMXi3TdgJEpr/dCMB9sn2lWnBLQ8NXac2aUm7uO47bQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6+QRPJS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796130663;
+	b=K6hu74LMBYW+1SNQsbIeiQvQKGu4lg68rVYiSH0XtTmXU55gFKrQTrdzJi2fAzpUIRqK
+	 QfXdS4fD9iu0S7R2/LHkMa7PMur3YkNWBoXPg1HqralFkhs7T5OpBgaaaOLYdyX7om99D
+	 dkXFdEWQ/NYaDh7MtzXOhyaIAsW7VhEmfQWa52XsaawyfPa/vHMMRL74jsyms9sZpC8/f
+	 Nh7R+2G9hc5/sPf+qwrmZHRBbiBBKro39jIeJxOe7QilFKM2ZLvZSMJZ5+zeT7g+gc1H6
+	 9nOZ0uwZFNJXh1tz6tOB+N48kbq9sWQ6sKwp30xhiMIexWigOnJMDh4kVsqMhkGdn9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130663;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=;
+	b=tQdz1x9v9YjAPl98/HfU3p1wZ8EPodll7EiY4in/1GZlefjCj+AusM6SmU3xtn/L1aC4
+	 3xHnb54K4WjN1TLWGngzmgxrFKjdG4dzyljq92kUxN2iV1vks/nRajaFZZ1KLYwnooerx
+	 Pbm/hm0UPyVxNezkRQ62cf8EdVN/2QoOmwb2V+FqiNIaAXx8tp+A5BG1hay+Ufxgfd1QD
+	 W2ZKN3l8AZWcywmsXTrdCadOCPI0CrXSwxz08pmtXnpN+3ciy3uB6V1uODoOjzjC+QJze
+	 yU4ecr+48Ox0U7ZZlSRLd9DbHRGX2IK5Jew5Rw45rkJRWPWpuLxiYjQXfEtSMaopiNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F301F606A31A;
-	Tue,  1 Dec 2026 13:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238AE606A31A;
+	Tue,  1 Dec 2026 13:11:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 238AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6+QRPJS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A15011F00899;
-	Tue,  1 Dec 2026 13:10:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130621;
-	bh=1MQpttziBFjx69tmJnWlPIOtDGiPf5sCcsWEWN2nz4g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=e6+QRPJSg4Y721lCnRHwg6TeWd5yPQiaporzdXL2I4EZH8IcS0+fvTwy6sEl93z1I
-	 z1T6UMNhLsBM4DQHZXxn16q3DDjglbxSR6xwUCC7/JixqFy1HWkMzy63cIkojw7nQJ
-	 0GzMYz2nxRuuEUUFGvwS7Ru5pkf7EM6ORITFcvet8skKF30zk/gMqiiWHk4L7j1YpN
-	 vBppc/3+otS9xegzt0BjZTVSolw1e70sQwfsXnJ8YVWqp4WUTjqEPMucY54X8rBNE8
-	 yqE4hi4cPC0EXEoxWcjOJXjNGNduMYHyY0x8xnVvzPhOamJ/DgiNGs79muACNGg9kC
-	 z7uWaC1Kmalbw==
-Subject: Re: [PATCH net-next v5 1/4] tcp: export CE count in rate_sample
-From: netdev-bot+sashiko@kernel.org
-To: chia-yu.chang@nokia-bell-labs.com
-Cc: emil@etsalapatis.com, martin.lau@kernel.org, ast@kernel.org,
- kafai.wan@linux.dev, bpf@vger.kernel.org, willemb@google.com,
- horms@kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com, davem@davemloft.net,
- edumazet@kernel.org, kuniyu@google.com, ij@kernel.org, ncardwell@google.com,
- koen0607@gmail.com, g.white@cablelabs.com, ingemar.s.johansson@ericsson.com,
- mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at,
- Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com,
- Jeff_Howe@comcast.com, srichard@netapp.com
-Date: Tue, 01 Dec 2026 13:10:19 +0000
-Message-ID: <179613061918.3146.18307347617095764135@kernel.org>
-In-Reply-To: <20261130125658.20292-2-chia-yu.chang@nokia-bell-labs.com>
-References: <20261130125658.20292-2-chia-yu.chang@nokia-bell-labs.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR
+ARC-Seal: i=1; a=rsa-sha256; t=1796130632; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TqHS0Nzg5e9LISW6WvR6JE41TFmbvQUUqeIzOWUo8uVKEeRW8tKKNMYlo6EZ8p6wKwyXDGBREp+XhvBn2ZAPXc3F5/xL/h5rRI5Bl8HVwN+5Rlty4/e4kttsCy/N8tTkDpXcDmyPTPK66LJRZG8B5Sc49VkMXiXFPuXay8gU1Tk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796130632; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; 
+	b=WEWQiUa97mPrzGy0bKQdKyMm6XJ0NK4XBeTh2jqbNEVMKIhryfSgs3MqvQFXgR3xmM0QSCBB05BmspIdcOWi/5RvGfbxitBPSe8YTOgf3U/jMxj1vSUpIVtmbEkonj0XWgB1d5TwuNsa+ap9hzMTI1vXGARSuLlrAWs13r3LILg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=a8cn6KFRMF9L7Jqs805BFRXhlCIUWKoP4Q/xiNudedbJCL2iml8dJwviIaUJZt2lYlybIFTlfSkUmvbLBewh+Hz9HFNcBQ9/QqInHueSi1Amz9Ah0+IkTaFkTqWaBdAZbaDUNco0ZCAutWWMdgSCviurqS0rWOFF6LQlgAMW1lU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961306303421005.939790372208;
+	Tue, 1 Dec 2026 05:10:30 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>,
+ Moudy Ho <moudy.ho@mediatek.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Tue, 01 Dec 2026 14:10:25 +0100
+Message-ID: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,90 +73,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Commenting as someone with some experience with the hardware
 
-Low priority / nit picks for your consideration:
+On Monday, 30 November 2026 15:19:30 Central European Standard Time Alexandre Mergnat wrote:
+> No mainline driver reports the temperature of the MT8196 GPU, so a
+> thermal zone cannot throttle the GPU when it heats up. This series
+> takes the temperature that the GPUEB, the microcontroller managing
+> the GPU power and frequency, reports to the kernel, and makes it a
+> thermal sensor that a device tree thermal zone can use.
+> 
+> The usual way to get this temperature would be to extend the driver of
+> the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+> the value that the GPU firmware reports instead, because the firmware
+> already reads these sensors.
 
-- [Low] The new comment on struct rate_sample::acked_sacked_ce
-  (include/net/tcp.h:1372-1378) calls the field the "Number of packets…
+Makes sense. We also have to do this for clocks here iirc, and the
+shader-present efuse of course. While it would've been nice to have
+the "real" source of that info, proxying it through the GPUEB firmware
+is the most reliable path since we don't know what other clocks and
+things it uses to get those ready, much less the addresses.
 
---
+> Any read clears the flag that marks a new
+> measurement, so this flag cannot be shared by two readers: a read by
+> one makes the other miss that a new measurement is there. A prototype
+> Linux reader of these sensors often found the flag already cleared
+> without having read it.
 
-tcp: export CE count in rate_sample
+Okay yeah that's extra lovely then and reinforces the need to do this
+through the firmware.
 
-This commit adds an acked_sacked_ce field to struct rate_sample. The field
-holds the number of newly ACKed/SACKed CE-marked packets, for use by
-upcoming congestion control modules such as TCP Prague. In RFC3168 mode it
-is set to the delivered count when FLAG_ECE is present. In AccECN mode it
-holds the delta derived from the ACE field or the AccECN options.
+> On the test board, the value that the firmware
+> reported stayed within one degree of the average of these sensors.
 
-> diff --git a/include/net/tcp.h b/include/net/tcp.h
-> index 68a60268d19da..12129ae8b06b5 100644
-> --- a/include/net/tcp.h
-> +++ b/include/net/tcp.h
-> @@ -1369,6 +1369,13 @@ struct rate_sample {
->  	long rtt_us;		/* RTT of last (S)ACKed packet (or -1) */
->  	int  losses;		/* number of packets marked lost upon ACK */
->  	u32  acked_sacked;	/* number of packets newly (S)ACKed upon ACK */
-> +	/*
-> +	 * Number of packets newly (S)ACked associated with congestion
-> +	 * signalling upon ACK.
-> +	 * For AccECN, this is the number of newly CE-marked packets.
-> +	 * For RFC3168, this equals acked_sacked when the ECE flag is present.
-> +	 */
-> +	u32  acked_sacked_ce;
+Is any sensor compensation already done as part of the GPUEB firmware?
+Usually hardware has some factory calibration fused into OTP registers,
+though I don't know whether that's the case specifically for MT8196.
 
-[Severity: Low]
-Does this comment hold for the AccECN case? It describes the field as a
-subset of the newly (S)ACKed packets, which implies acked_sacked_ce never
-exceeds acked_sacked. The AccECN path doesn't seem to guarantee that.
+> 
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+> ---
+> Alexandre Mergnat (2):
+>       pmdomain: mediatek: mfg: Expose GPU temperature
+>       thermal/drivers/mediatek: Add GPUEB thermal driver
+> 
+> Moudy Ho (1):
+>       dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+> 
+>  .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+>  drivers/pmdomain/mediatek/Kconfig                  |  1 +
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+>  drivers/thermal/mediatek/Kconfig                   |  9 ++++
+>  drivers/thermal/mediatek/Makefile                  |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+>  7 files changed, 109 insertions(+)
+> ---
+> base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+> change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+> 
+> Best regards,
+> --  
+> Alexandre Mergnat <amergnat@baylibre.com>
+> 
+> 
 
-__tcp_accecn_process() keeps going on timestamp progress alone, so
-delivered_pkts can be 0:
+ACK from me for the general approach, as for implementation I haven't
+looked too closely at it but am wondering whether this also means I messed
+up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+having a clock provider driver suckling on an auxiliary bus there. Any
+thoughts on whether that should be refactored, i.e. if there's a benefit?
 
-net/ipv4/tcp_input.c:__tcp_accecn_process() {
-    ...
-	if (!(flag & (FLAG_FORWARD_PROGRESS | FLAG_TS_PROGRESS)))
-		return 0;
-    ...
-	corrected_ace = tcp_accecn_ace(th) - TCP_ACCECN_CEP_INIT_OFFSET;
-	delta = (corrected_ace - tp->delivered_ce) & TCP_ACCECN_CEP_ACE_MASK;
-	if (delivered_pkts <= TCP_ACCECN_CEP_ACE_MASK)
-		return delta;
-    ...
-}
+Kind regards,
+Nicolas Frattaroli
 
-Take an ACK on the slowpath that doesn't ack the SYN. Here delta can be
-1..7, taken from the peer's ACE field, even when delivered_pkts is 0 or
-smaller than delta. tcp_accecn_process() then stores it without any clamp:
 
-	rs->acked_sacked_ce = delta;
-
-Later, tcp_rate_gen() sets rs->acked_sacked = delivered without checking
-it against acked_sacked_ce.
-
-The ACE bits are set by the peer. A peer can therefore make
-acked_sacked_ce larger than acked_sacked, including when acked_sacked is 0.
-This can happen maliciously, or simply because the peer counts CE-marked
-pure ACKs or retransmits, which RFC 9768 allows.
-
-The value is also visible right away to BPF struct_ops cong_control
-programs. A consumer that trusts this comment and computes acked_sacked_ce
-/ acked_sacked could get a ratio above 1, or a non-zero numerator over a
-zero denominator.
-
-Nothing in the tree reads acked_sacked_ce yet, and the stored value has the
-same meaning as the old ecn_count. So this is mostly a mismatch between the
-comment and the code.
-
-Could the comment say that under AccECN this is the ACE/option-derived CE
-count, which is not bounded by acked_sacked? Or should the value be clamped
-to the delivered count?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130125658.20292-1-chia-yu.chang%40nokia-bell-labs.com
