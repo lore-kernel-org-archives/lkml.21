@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131563;
-	b=YaM9Y2gW6ReFZ6MRaBGHyhwBYR+EGEsnTJzFZr7YyNb6DB1uJCTesQ6Slk5rTIwamErq
-	 h8nQVxv7UCL5B8p1cJXx9alGhcLR+kG+KQE7ywWiQCEm9iYsX4b2M+gpgRzx0YWln2c5f
-	 868xUdMaAbzvoWHP+GvuQxcyF7Tcjh/Xh5LUsXFIcfYKn5K8hSOz6cIj8LOpp5NujXh8w
-	 /3YGyZiJzKWvbK1tVqTC3RX+MTwX/c+MdYItmMNxxzT7htmDCJOSFXDKoxh+HmHvFV1BI
-	 H9o0OoZM6qkSwLOakjCJiXn94iLWYuAS+mruXGDD3vZDesYwVKZH/uFNeM3CaMB0u6A==
+	t=1796131581;
+	b=MNx3LAGwtQTfAbVQvApNa+v5tHlPayIn0dC9ZjyaMRtXVEntkPrjbTt0J60Pgav4Snpd
+	 dk8De5MPquJBHtLdHJTIgg9g1VWfBEdotDEhSkQRepR1DnphX/Guv2Gw0uTDYfFu22zUv
+	 8O7X2ZGHzFChxMVxYOCl+u207TxspKDb5zTtoqiHNvZjhT4NFoSMv7hGfua/CxIpf+ZrR
+	 KUYw1kGvqcOh1kbytk+GvTR/z9x1ObDIat4wpAu+edQmoqklso7n3yD87RbwY68hHmxbP
+	 pOMQsQ79QV1FwA6Kq+/VqSOttcS1ElGyDaoWfnwpxRCQ8RkHeygR0shPFB/5yGTDhNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131563;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hVI8aFKq1v3TNZ4B78iGK7NQhS8Wx98vzbFtzAL1UqQ=;
-	b=46X0wtQ91LFXbMMT1lxL3ma9d6EDm8BD+yL2RjZbpwTLK8Do2eH7il8m57R/kOTOF6n/
-	 6uWmGjgWlg6UCTRtjAFTD5wfL8Pv3jdX1Fz5e3qksH09yp1m9SnsIjgm5yHOsJhP36Y+q
-	 GcP+i43+pEPFBLiTuM5VoFWJbVDyhcsl+dhTGgsVfPDpv0xeheB0OMV2OxyI7NwtpMfgg
-	 qC7ryAUl3P2HS/qRUPyuPJJqgvOz0C2zWAf9YB1s1utbh6WjdrtX2AyW3ZfMewAhCt1BW
-	 SwrZ7oV0aT4J0G0THKAQeEuMj7HRT3Bo3hQkY7XwS55nrqS5JNPSXg51SmeQN9xjFeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131581;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KS96HcN0cp6Ak3rpHZGQ2zHtHCULt+6KccFteCRwYAs=;
+	b=OrRrUT2X7pFOBouO4ncVpV22k7tbntnXnEAwRWoO8C+byVNf9nVEPFZCK/UYV5Bd7kHJ
+	 EztdgsrldM/PIAUF2uzMok1aPezLe8zdJnaQJtTyCzeWgIBUm6vCKqh9gNGxnZP7u+L1F
+	 CjEFDqTU+RdtmBVD3OS/tnOEZ5RU+kRatzfzEG9Ay9VbMYWj1/osteCLuY43W4fROo0+K
+	 0RycQACjzdjnWkDjVGBg4IHtxsbAOfhV2zKXRMvCybrUJkFdUDCBu0+ru6Thd/L6IW1d8
+	 vA4KJm/Ew4GyYXxuYLzR2u0fMcquGDsD0ZS1Tke38pCWsZrQ6K9w7YC/JsIhY3i3I5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lj/eAt8b";
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYzCQwN7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E33E606A329
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E33E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DD5606A31A;
+	Tue,  1 Dec 2026 13:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lj/eAt8b
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso21526614a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:26:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796131561; x=1796736361; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hVI8aFKq1v3TNZ4B78iGK7NQhS8Wx98vzbFtzAL1UqQ=;
-        b=lj/eAt8bW+Lxt0rF166BFo4gjZGocMh55VIBYdoKuR1qrjNWNh0i99rNhmp3GHq96N
-         TIZXLwVRi6nwhm8cfE5jVvRHXtygD3sjL7vTbcsOCwdpxY5q/3GM+VnaI377clnngJa/
-         2LbTH+g6J67kigYgjrx279ADmnT4K2yaYNWSF8kqNM9e/elqigef3ckuyTeNlj58rUsv
-         i9B93tvi5uJe5RoBvf3Y5lDuX/l9/Wr4JKbegx+lbW7gVQq0IZxRdrYjxvPsQkljcgQu
-         BhKxs2r+hiQ+ZulvLPTRB+7yRLs3ezuAMQBimJw8jXbpaRC8KGGc75Lah85FeHZMb/3V
-         bTBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131561; x=1796736361;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hVI8aFKq1v3TNZ4B78iGK7NQhS8Wx98vzbFtzAL1UqQ=;
-        b=yaxDZiG5Xe/OpYQYJDPD4B2YWV1NKhOcpZ99Klca46PxRr2w7GFY9gU+7BlkogL1IA
-         hIapd9sTUuketu5EV4mmf7um3NE/ztdHurtOR51v0X3956fqSOL1QmPNcQtW16g+G/8f
-         /n4RbuUkSMWuTrwGb30/FCsjmDFmYmRtYlX2LW+OD3iQtYFTbXxVnvZ1KQZZG0TTsn8D
-         fVb5rJB4bvLGtu1ZxcGSqHvca/RlLxADEPIuxOO1oKSINKpuWhT2I9yCQDa4WN7uIDEf
-         zptgHBgSyJaAI1bC0DFMLH8HqgCgVYiAmy2Mku4Ym9/keeljHAHqKTqZt/5sFTck0y5O
-         uAMw==
-X-Forwarded-Encrypted: i=1; AL+hErE06L7rZxm8mhRNOXXjVXXppWYXdVqrKao3gWGOsodAzJgb/EJwmW+z+8qVPDXA9aZd0Z3zUeiRXq1fFjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Tt6MbML6zGQJMBbmHelGOmh3i4D5U6envlQxLQyK/2Ga7UC4s
-	JJD7u4nvc/S5OvE6QImqYv6LMjwbQKru9aYCRxIS6mFzl05Yb1dWdLP7
-X-Gm-Gg: AZFdTZcA4rnEIs9wOs4oql5OO7/B6t/aDWCkk9liCvId1irwf3H0Ab7jjqiIWVK0HCz
-	XAku2P+beLh5GcTNyR7BehLEjHWEKGuFSGDyPpZhKAhdHedP27Tk47pmUThY1yJDbKW6X9Eyuqk
-	uIVVFr7FufD+2FN4iS80n5N6ll/74Z7DPmrHa2Aj/0PpqoDb+k330Wm/sHR3zBn3yKalUDZl6sq
-	bAktvKaplQxhoPtjFbsbbl+N5ekBnu63Lw5nTaStoLu6sKHsGfk6fK/1Dh8d1d+OuKMstWrKzzO
-	WBRMyZlHYJNveaxOoXYv04soMB91ZT/F9D51mth8WeIsUjWe/hWGQo+fqAqg3h4BwWxEn6CYRax
-	wd96Sti7GiXGu/rEEBpjpg2G2bl2tUyfJIAqSHrKI8lE/yosTfSHLKXKru3BREyqs5dPScuTJnD
-	VWZFfcom4ZEEs2C7UIEj294WbIJ8ETy64X3VT9wz7yCLdm8zjDgJQ/irxXyXcUAMmiOa1hZ4603
-	LyjjGxzR+5UT4dXEal1/qF7lNOUDAgl3R0fKEySBbbbllKsx/arEqjbAKXKWL3QhifrwJ80hNjw
-	o03O7AAdpCePTyFOIYZC5F655/dqe31TUmQmzoTKCimyfLq+Tmfybmk21/N9sR/fv0YYAj/Tta7
-	Hv5jL4M+CMwpjUThgZ1fR63LW9jR+YO1vXv4yTbNJprkA3kM9Rg==
-X-Received: by 2002:a17:907:9301:b0:c46:78af:6150 with SMTP id a640c23a62f3a-c5131585160mr3275395866b.2.1796131560614;
-        Tue, 01 Dec 2026 05:26:00 -0800 (PST)
-Received: from DESKTOP-IR7J1S9.localdomain ([154.121.28.27])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea31e4sm1270593866b.39.2026.12.01.05.25.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:26:00 -0800 (PST)
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-To: Tyler Hicks <code@hicks.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Thorsten Blum <thorsten.blum@linux.dev>
-Cc: ecryptfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jan Kara <jack@suse.cz>,
-	Seth Forshee <sforshee@kernel.org>,
-	Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ecryptfs: freeze protection fixes for ecryptfs
-Date: Tue,  1 Dec 2026 14:25:56 +0100
-Message-ID: <20261201132556.11138-1-drifabdelmalekmohamedsaid@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYzCQwN7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F771F0089A;
+	Tue,  1 Dec 2026 13:26:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796131580;
+	bh=KS96HcN0cp6Ak3rpHZGQ2zHtHCULt+6KccFteCRwYAs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NYzCQwN7HDhqg22CyfogoQgtpvFi4djiiBy4ApdxD+tZNTklzveMVwnecpoiKbFU4
+	 3SnSUvrFHon/Jevo2gtKMACrstd6QicK//v9XQPxAHeO2g5bDcuN+AAVhviuQUEPgJ
+	 ujybgYSi/JcvHrrGMDWBgUvF4YMbi+CW4hYDxu/Jz03kWBRLIeh852jAPkY0X4WQIS
+	 dGHKiPo17lZ1/Z8l5ZQeAG9jjzWezV7BOFqahS9aGDKkqbIirUZulIIMa0S/kgjAB7
+	 WDhTawCSafd7TBinrIGl6RlU8Q45dpl/q8wpi3+jCeSZarsT8W4mLIARn6vMLpADUF
+	 +mCNQv0MsAKOQ==
+Subject: Re: [PATCH net-next v2 2/2] net: dsa: realtek: rtl8365mb: offload ETS
+ strict priority scheduling
+From: netdev-bot+sashiko@kernel.org
+To: o.rempel@pengutronix.de
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, linusw@kernel.org, luizluca@gmail.com, andrew@lunn.ch,
+ olteanv@gmail.com, alvin.sipraga@analog.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@pengutronix.de
+Date: Tue, 01 Dec 2026 13:26:19 +0000
+Message-ID: <179613157942.3146.15452909686182465491@kernel.org>
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
+References: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,439 +64,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The VFS only takes freeze protection on the eCryptfs superblock.
-Operations like mkdir, rename and chmod can still change the lower
-filesystem while it is frozen. On ext4 this can trigger a warning in
-ext4_journal_check_start().
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Add helpers to take and drop write access on the lower mount. Take it
-before locking the lower inodes and drop it after unlocking.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Use one helper for the lower notify_change() calls in setattr and
-truncate.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Use mnt_want_write_file() when writing the inode size xattr. The lower
-file is already open.
+- [Medium] In drivers/net/dsa/realtek/rtl83xx-qos.c,
+  rtl83xx_port_setup_tc() keeps only one ETS handle per port…
+- [Low] rtl83xx_setup_tc_ets_replace() in
+  drivers/net/dsa/realtek/rtl83xx-qos.c accepts TC_ETS_REPLACE and…
+- [Low] The commit body, which is the part that stays in git history
+  (everything after the first '---' is dropped by git am), describes the…
 
-Keep the new holds separate from kernel_write(). It takes its own freeze
-protection, and taking it twice on the same superblock can deadlock
-if a freeze is pending.
+--
 
-Fixes: eb04c28288bb ("fs: Add freezing handling to mnt_want_write() / mnt_drop_write()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
----
- fs/ecryptfs/crypto.c          |   4 ++
- fs/ecryptfs/ecryptfs_kernel.h |  15 +++++
- fs/ecryptfs/inode.c           | 121 +++++++++++++++++++++++++++-------
- fs/ecryptfs/mmap.c            |   9 ++-
- 4 files changed, 124 insertions(+), 25 deletions(-)
+net: dsa: realtek: rtl8365mb: offload ETS strict priority scheduling
 
-diff --git a/fs/ecryptfs/crypto.c b/fs/ecryptfs/crypto.c
-index e67119b6029c..52fa02ed0fba 100644
---- a/fs/ecryptfs/crypto.c
-+++ b/fs/ecryptfs/crypto.c
-@@ -995,12 +995,16 @@ ecryptfs_write_metadata_to_xattr(struct dentry *ecryptfs_dentry,
- 		goto out;
- 	}
- 
-+	rc = ecryptfs_want_write(ecryptfs_dentry);
-+	if (rc)
-+		goto out;
- 	inode_lock(lower_inode);
- 	rc = __vfs_setxattr(&nop_mnt_idmap, lower_dentry, lower_inode,
- 			    ECRYPTFS_XATTR_NAME, page_virt, size, 0);
- 	if (!rc && ecryptfs_inode)
- 		fsstack_copy_attr_all(ecryptfs_inode, lower_inode);
- 	inode_unlock(lower_inode);
-+	ecryptfs_drop_write(ecryptfs_dentry);
- out:
- 	return rc;
- }
-diff --git a/fs/ecryptfs/ecryptfs_kernel.h b/fs/ecryptfs/ecryptfs_kernel.h
-index 58165928ed1e..aae51cb465c0 100644
---- a/fs/ecryptfs/ecryptfs_kernel.h
-+++ b/fs/ecryptfs/ecryptfs_kernel.h
-@@ -22,6 +22,7 @@
- #include <linux/fs.h>
- #include <linux/fs_stack.h>
- #include <linux/hex.h>
-+#include <linux/mount.h>
- #include <linux/namei.h>
- #include <linux/scatterlist.h>
- #include <linux/hash.h>
-@@ -463,6 +464,20 @@ ecryptfs_superblock_to_private(struct super_block *sb)
- 	return (struct ecryptfs_sb_info *)sb->s_fs_info;
- }
- 
-+static inline int ecryptfs_want_write(struct dentry *dentry)
-+{
-+	struct ecryptfs_sb_info *sbi = ecryptfs_superblock_to_private(dentry->d_sb);
-+
-+	return mnt_want_write(sbi->lower_mnt);
-+}
-+
-+static inline void ecryptfs_drop_write(struct dentry *dentry)
-+{
-+	struct ecryptfs_sb_info *sbi = ecryptfs_superblock_to_private(dentry->d_sb);
-+
-+	mnt_drop_write(sbi->lower_mnt);
-+}
-+
- static inline void
- ecryptfs_set_superblock_private(struct super_block *sb,
- 				struct ecryptfs_sb_info *sb_info)
-diff --git a/fs/ecryptfs/inode.c b/fs/ecryptfs/inode.c
-index 48e520960d66..4bd767b4bd95 100644
---- a/fs/ecryptfs/inode.c
-+++ b/fs/ecryptfs/inode.c
-@@ -149,9 +149,14 @@ static int ecryptfs_do_unlink(struct inode *dir, struct dentry *dentry,
- 	struct inode *lower_dir;
- 	int rc;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	lower_dentry = ecryptfs_start_removing_dentry(dentry);
--	if (IS_ERR(lower_dentry))
--		return PTR_ERR(lower_dentry);
-+	if (IS_ERR(lower_dentry)) {
-+		rc = PTR_ERR(lower_dentry);
-+		goto out_drop_write;
-+	}
- 
- 	lower_dir = lower_dentry->d_parent->d_inode;
- 	rc = vfs_unlink(&nop_mnt_idmap, lower_dir, lower_dentry, NULL);
-@@ -166,6 +171,8 @@ static int ecryptfs_do_unlink(struct inode *dir, struct dentry *dentry,
- 	end_removing(lower_dentry);
- 	if (!rc)
- 		d_drop(dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(dentry);
- 	return rc;
- }
- 
-@@ -273,8 +280,12 @@ ecryptfs_create(const struct mnt_idmap *idmap,
- 	struct inode *ecryptfs_inode;
- 	int rc;
- 
-+	rc = ecryptfs_want_write(ecryptfs_dentry);
-+	if (rc)
-+		return rc;
- 	ecryptfs_inode = ecryptfs_do_create(directory_inode, ecryptfs_dentry,
- 					    mode);
-+	ecryptfs_drop_write(ecryptfs_dentry);
- 	if (IS_ERR(ecryptfs_inode)) {
- 		ecryptfs_printk(KERN_WARNING, "Failed to create file in"
- 				"lower filesystem\n");
-@@ -436,9 +447,14 @@ static int ecryptfs_link(struct dentry *old_dentry, struct inode *dir,
- 
- 	file_size_save = i_size_read(d_inode(old_dentry));
- 	lower_old_dentry = ecryptfs_dentry_to_lower(old_dentry);
-+	rc = ecryptfs_want_write(new_dentry);
-+	if (rc)
-+		return rc;
- 	lower_new_dentry = ecryptfs_start_creating_dentry(new_dentry);
--	if (IS_ERR(lower_new_dentry))
--		return PTR_ERR(lower_new_dentry);
-+	if (IS_ERR(lower_new_dentry)) {
-+		rc = PTR_ERR(lower_new_dentry);
-+		goto out_drop_write;
-+	}
- 	lower_dir = lower_new_dentry->d_parent->d_inode;
- 	rc = vfs_link(lower_old_dentry, &nop_mnt_idmap, lower_dir,
- 		      lower_new_dentry, NULL);
-@@ -454,6 +470,8 @@ static int ecryptfs_link(struct dentry *old_dentry, struct inode *dir,
- 	i_size_write(d_inode(new_dentry), file_size_save);
- out_lock:
- 	end_creating(lower_new_dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(new_dentry);
- 	return rc;
- }
- 
-@@ -473,9 +491,14 @@ static int ecryptfs_symlink(const struct mnt_idmap *idmap,
- 	size_t encoded_symlen;
- 	struct ecryptfs_mount_crypt_stat *mount_crypt_stat = NULL;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
--	if (IS_ERR(lower_dentry))
--		return PTR_ERR(lower_dentry);
-+	if (IS_ERR(lower_dentry)) {
-+		rc = PTR_ERR(lower_dentry);
-+		goto out_drop_write;
-+	}
- 	lower_dir = lower_dentry->d_parent->d_inode;
- 
- 	mount_crypt_stat = &ecryptfs_superblock_to_private(
-@@ -500,6 +523,8 @@ static int ecryptfs_symlink(const struct mnt_idmap *idmap,
- 	end_creating(lower_dentry);
- 	if (d_really_is_negative(dentry))
- 		d_drop(dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(dentry);
- 	return rc;
- }
- 
-@@ -511,9 +536,14 @@ static struct dentry *ecryptfs_mkdir(const struct mnt_idmap *idmap, struct inode
- 	struct dentry *lower_dir_dentry;
- 	struct inode *lower_dir;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return ERR_PTR(rc);
- 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
--	if (IS_ERR(lower_dentry))
--		return lower_dentry;
-+	if (IS_ERR(lower_dentry)) {
-+		rc = PTR_ERR(lower_dentry);
-+		goto out_drop_write;
-+	}
- 	lower_dir_dentry = dget(lower_dentry->d_parent);
- 	lower_dir = lower_dir_dentry->d_inode;
- 	lower_dentry = vfs_mkdir(&nop_mnt_idmap, lower_dir,
-@@ -535,6 +565,8 @@ static struct dentry *ecryptfs_mkdir(const struct mnt_idmap *idmap, struct inode
- 	end_creating(lower_dentry);
- 	if (d_really_is_negative(dentry))
- 		d_drop(dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(dentry);
- 	return ERR_PTR(rc);
- }
- 
-@@ -544,9 +576,14 @@ static int ecryptfs_rmdir(struct inode *dir, struct dentry *dentry)
- 	struct inode *lower_dir;
- 	int rc;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	lower_dentry = ecryptfs_start_removing_dentry(dentry);
--	if (IS_ERR(lower_dentry))
--		return PTR_ERR(lower_dentry);
-+	if (IS_ERR(lower_dentry)) {
-+		rc = PTR_ERR(lower_dentry);
-+		goto out_drop_write;
-+	}
- 	lower_dir = lower_dentry->d_parent->d_inode;
- 
- 	rc = vfs_rmdir(&nop_mnt_idmap, lower_dir, lower_dentry, NULL);
-@@ -558,6 +595,8 @@ static int ecryptfs_rmdir(struct inode *dir, struct dentry *dentry)
- 	end_removing(lower_dentry);
- 	if (!rc)
- 		d_drop(dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(dentry);
- 	return rc;
- }
- 
-@@ -569,9 +608,14 @@ ecryptfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
- 	struct dentry *lower_dentry;
- 	struct inode *lower_dir;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	lower_dentry = ecryptfs_start_creating_dentry(dentry);
--	if (IS_ERR(lower_dentry))
--		return PTR_ERR(lower_dentry);
-+	if (IS_ERR(lower_dentry)) {
-+		rc = PTR_ERR(lower_dentry);
-+		goto out_drop_write;
-+	}
- 	lower_dir = lower_dentry->d_parent->d_inode;
- 
- 	rc = vfs_mknod(&nop_mnt_idmap, lower_dir, lower_dentry, mode, dev, NULL);
-@@ -586,6 +630,8 @@ ecryptfs_mknod(const struct mnt_idmap *idmap, struct inode *dir,
- 	end_creating(lower_dentry);
- 	if (d_really_is_negative(dentry))
- 		d_drop(dentry);
-+out_drop_write:
-+	ecryptfs_drop_write(dentry);
- 	return rc;
- }
- 
-@@ -616,9 +662,12 @@ ecryptfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 	rd.mnt_idmap  = &nop_mnt_idmap;
- 	rd.old_parent = lower_old_dir_dentry;
- 	rd.new_parent = lower_new_dir_dentry;
--	rc = start_renaming_two_dentries(&rd, lower_old_dentry, lower_new_dentry);
-+	rc = ecryptfs_want_write(old_dentry);
- 	if (rc)
- 		return rc;
-+	rc = start_renaming_two_dentries(&rd, lower_old_dentry, lower_new_dentry);
-+	if (rc)
-+		goto out_drop_write;
- 
- 	rc = vfs_rename(&rd);
- 	if (rc)
-@@ -631,6 +680,8 @@ ecryptfs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 		fsstack_copy_attr_all(old_dir, d_inode(lower_old_dir_dentry));
- out_lock:
- 	end_renaming(&rd);
-+out_drop_write:
-+	ecryptfs_drop_write(old_dentry);
- 	return rc;
- }
- 
-@@ -718,6 +769,22 @@ upper_size_to_lower_size(struct ecryptfs_crypt_stat *crypt_stat,
- 	return lower_size;
- }
- 
-+static int ecryptfs_notify_change(struct dentry *dentry, struct iattr *lower_ia)
-+{
-+	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
-+	struct inode *lower_inode = d_inode(lower_dentry);
-+	int rc;
-+
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
-+	inode_lock(lower_inode);
-+	rc = notify_change(&nop_mnt_idmap, lower_dentry, lower_ia, NULL);
-+	inode_unlock(lower_inode);
-+	ecryptfs_drop_write(dentry);
-+	return rc;
-+}
-+
- /**
-  * __ecryptfs_truncate
-  * @dentry: The ecryptfs layer dentry
-@@ -732,7 +799,6 @@ upper_size_to_lower_size(struct ecryptfs_crypt_stat *crypt_stat,
-  */
- static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
- {
--	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
- 	struct inode *inode = d_inode(dentry);
- 	struct ecryptfs_crypt_stat *crypt_stat;
- 	loff_t i_size = i_size_read(inode);
-@@ -820,9 +886,7 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
- 	lower_ia.ia_size = lower_size_after_truncate;
- set_size:
- 	lower_ia.ia_valid |= ATTR_SIZE;
--	inode_lock(d_inode(lower_dentry));
--	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
--	inode_unlock(d_inode(lower_dentry));
-+	rc = ecryptfs_notify_change(dentry, &lower_ia);
- out:
- 	ecryptfs_put_lower_file(inode);
- 	return rc;
-@@ -873,7 +937,6 @@ static int ecryptfs_setattr(const struct mnt_idmap *idmap,
- 			    struct dentry *dentry, struct iattr *ia)
- {
- 	struct inode *inode = d_inode(dentry);
--	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
- 	struct inode *lower_inode = ecryptfs_inode_to_lower(inode);
- 	struct ecryptfs_crypt_stat *crypt_stat;
- 	int rc;
-@@ -928,11 +991,7 @@ static int ecryptfs_setattr(const struct mnt_idmap *idmap,
- 		struct iattr lower_ia;
- 
- 		ecryptfs_iattr_to_lower(&lower_ia, ia);
--
--		inode_lock(d_inode(lower_dentry));
--		rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia,
--				NULL);
--		inode_unlock(d_inode(lower_dentry));
-+		rc = ecryptfs_notify_change(dentry, &lower_ia);
- 	}
- out:
- 	fsstack_copy_attr_all(inode, lower_inode);
-@@ -1000,9 +1059,13 @@ ecryptfs_setxattr(struct dentry *dentry, struct inode *inode,
- 		rc = -EOPNOTSUPP;
- 		goto out;
- 	}
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		goto out;
- 	inode_lock(lower_inode);
- 	rc = __vfs_setxattr_locked(&nop_mnt_idmap, lower_dentry, name, value, size, flags, NULL);
- 	inode_unlock(lower_inode);
-+	ecryptfs_drop_write(dentry);
- 	if (!rc && inode)
- 		fsstack_copy_attr_all(inode, lower_inode);
- out:
-@@ -1066,9 +1129,13 @@ static int ecryptfs_removexattr(struct dentry *dentry, struct inode *inode,
- 		rc = -EOPNOTSUPP;
- 		goto out;
- 	}
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		goto out;
- 	inode_lock(lower_inode);
- 	rc = __vfs_removexattr(&nop_mnt_idmap, lower_dentry, name);
- 	inode_unlock(lower_inode);
-+	ecryptfs_drop_write(dentry);
- out:
- 	return rc;
- }
-@@ -1084,7 +1151,11 @@ static int ecryptfs_fileattr_set(const struct mnt_idmap *idmap,
- 	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
- 	int rc;
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	rc = vfs_fileattr_set(&nop_mnt_idmap, lower_dentry, fa);
-+	ecryptfs_drop_write(dentry);
- 	fsstack_copy_attr_all(d_inode(dentry), d_inode(lower_dentry));
- 
- 	return rc;
-@@ -1105,8 +1176,12 @@ static int ecryptfs_set_acl(const struct mnt_idmap *idmap,
- 	struct dentry *lower_dentry = ecryptfs_dentry_to_lower(dentry);
- 	struct inode *lower_inode = d_inode(lower_dentry);
- 
-+	rc = ecryptfs_want_write(dentry);
-+	if (rc)
-+		return rc;
- 	rc = vfs_set_acl(&nop_mnt_idmap, lower_dentry,
- 			 posix_acl_xattr_name(type), acl);
-+	ecryptfs_drop_write(dentry);
- 	if (!rc)
- 		fsstack_copy_attr_all(d_inode(dentry), lower_inode);
- 	return rc;
-diff --git a/fs/ecryptfs/mmap.c b/fs/ecryptfs/mmap.c
-index 07a6c8448100..8daba46907fd 100644
---- a/fs/ecryptfs/mmap.c
-+++ b/fs/ecryptfs/mmap.c
-@@ -375,8 +375,8 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
- {
- 	ssize_t size;
- 	void *xattr_virt;
--	struct dentry *lower_dentry =
--		ecryptfs_inode_to_private(ecryptfs_inode)->lower_file->f_path.dentry;
-+	struct file *lower_file = ecryptfs_inode_to_private(ecryptfs_inode)->lower_file;
-+	struct dentry *lower_dentry = lower_file->f_path.dentry;
- 	struct inode *lower_inode = d_inode(lower_dentry);
- 	int rc;
- 
-@@ -391,6 +391,9 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
- 		rc = -ENOMEM;
- 		goto out;
- 	}
-+	rc = mnt_want_write_file(lower_file);
-+	if (rc)
-+		goto out_free;
- 	inode_lock(lower_inode);
- 	size = __vfs_getxattr(lower_dentry, lower_inode, ECRYPTFS_XATTR_NAME,
- 			      xattr_virt, PAGE_SIZE);
-@@ -400,9 +403,11 @@ static int ecryptfs_write_inode_size_to_xattr(struct inode *ecryptfs_inode)
- 	rc = __vfs_setxattr(&nop_mnt_idmap, lower_dentry, lower_inode,
- 			    ECRYPTFS_XATTR_NAME, xattr_virt, size, 0);
- 	inode_unlock(lower_inode);
-+	mnt_drop_write_file(lower_file);
- 	if (rc)
- 		printk(KERN_ERR "Error whilst attempting to write inode size "
- 		       "to lower file xattr; rc = [%d]\n", rc);
-+out_free:
- 	kmem_cache_free(ecryptfs_xattr_cache, xattr_virt);
- out:
- 	return rc;
+This commit adds ETS qdisc offload for rtl8365mb user ports. Installing
+a root ETS qdisc with one strict band per queue switches the port from
+the default equal-weight WFQ scheduler to strict priority. Deleting the
+qdisc, or a refused offload, puts the port back on WFQ, and the priomap
+is not offloaded.
+
+> Offload the ETS qdisc so a user port can be switched from the WFQ
+> default to strict priority. With WFQ (weighted fair queuing) the
+> switch serves all queues of a port in turn, by their weights. By
+> default the driver sets equal weights, so no queue is served before
+> another. With strict priority a higher queue is always sent first.
+> Deleting the qdisc puts the port back on WFQ.
+
+[Severity: Low]
+Is the last sentence accurate in all cases? With hw-tc-offload off,
+ets_offload_destroy() returns early on !tc_can_offload(dev), so deleting
+the qdisc leaves the port strict. The comment in the TC_ETS_DESTROY case
+says so, but the commit body does not.
+
+A few other user-visible details appear only in the Q&A below the ---
+line, which git am drops:
+
+rtl83xx_port_setup_tc() returns -EOPNOTSUPP for TC_ETS_STATS on purpose.
+So qdisc_offload_dump_helper() never sets TCQ_F_OFFLOADED, even while
+the QTYPE register is set to strict. Nothing reports whether the port
+runs strict or WFQ.
+
+If a replacement root qdisc fails after its REPLACE was accepted, the
+port goes back to WFQ while the old strict qdisc stays root.
+
+Could these details go into the commit message itself?
+
+> diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
+> index f294222987eff..d2b21521b6de4 100644
+> --- a/drivers/net/dsa/realtek/rtl83xx-qos.c
+> +++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
+
+[ ... ]
+
+> @@ -208,3 +209,110 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
+>  					   ARRAY_SIZE(trust));
+>  }
+>  EXPORT_SYMBOL_NS_GPL(rtl83xx_port_set_apptrust, "REALTEK_DSA");
+> +
+> +static int
+> +rtl83xx_setup_tc_ets_replace(struct dsa_switch *ds, int port,
+> +			     struct tc_ets_qopt_offload_replace_params *p)
+> +{
+> +	struct realtek_priv *priv = ds->priv;
+> +	unsigned int nq = ds->num_tx_queues;
+> +	int i;
+> +
+> +	/* The qdisc must have one band per queue. */
+> +	if (p->bands != nq) {
+
+[ ... ]
+
+> +	/* The switch does not use the priomap. */
+> +	return priv->ops->qos_set_port_sched(priv, port, nq, true);
+> +}
+
+[Severity: Low]
+Should a non-default priomap be refused here, or programmed into the
+switch?
+
+rtl83xx_setup_tc_ets_replace() checks only p->bands and p->quanta[]. A
+priomap that sends every skb->priority to a single band is accepted,
+and the port still switches to strict priority based on the switch's
+own traffic-type-to-queue map.
+
+ksz_tc_ets_add() in drivers/net/dsa/microchip/ksz_common.c programs the
+priomap into the switch's priority-to-queue map
+(KSZ9477_PORT_MRI_TC_MAP__4). This chip has a per-port qmap
+(rtl8365mb_qos_set_qmap_qid() and rtl8365mb_qos_set_port_qmap()) that
+might do the same job.
+
+The commit message documents this limitation, and the qdisc is never
+reported as offloaded. The hardware scheduler still changes, though.
+
+> +
+> +/* Forget the offloaded ETS qdisc of @port and put the port back on WFQ */
+> +static int rtl83xx_setup_tc_ets_restore_wfq(struct dsa_switch *ds, int port)
+> +{
+> +	struct realtek_priv *priv = ds->priv;
+> +	int ret;
+> +
+> +	priv->ets_handle[port] = 0;
+
+[ ... ]
+
+> +	switch (ets->command) {
+> +	case TC_ETS_REPLACE:
+> +		/* sch_ets keeps the qdisc when the offload fails. Put the
+> +		 * port back on WFQ so an earlier strict setup does not stay
+> +		 * active.
+> +		 */
+> +		ret = rtl83xx_setup_tc_ets_replace(ds, port,
+> +						   &ets->replace_params);
+> +		if (ret) {
+> +			rtl83xx_setup_tc_ets_restore_wfq(ds, port);
+> +			return ret;
+> +		}
+> +
+> +		priv->ets_handle[port] = ets->handle;
+> +
+> +		return 0;
+> +
+> +	case TC_ETS_DESTROY:
+> +		/* sch_ets offloads a new root qdisc before it destroys the
+> +		 * old one. Put the port back on WFQ only when DESTROY carries
+> +		 * the handle that was offloaded last. The new qdisc can fail
+> +		 * after the driver has offloaded it, for example in its rate
+> +		 * estimator. In that case qdisc_create() destroys the new
+> +		 * qdisc. Its DESTROY carries the handle offloaded last, so the
+> +		 * port goes back to WFQ. The old qdisc keeps running in
+> +		 * software.
+> +		 *
+> +		 * With hw-tc-offload off, sch_ets sends no DESTROY, so the
+> +		 * port stays strict.
+> +		 */
+> +		if (ets->handle != priv->ets_handle[port])
+> +			return 0;
+> +
+> +		return rtl83xx_setup_tc_ets_restore_wfq(ds, port);
+
+[Severity: Medium]
+Can this leave the port on WFQ while an accepted all-strict root qdisc
+is still installed?
+
+Only one handle is tracked per port. So a DESTROY for a new qdisc that
+failed after its REPLACE looks the same as a delete of the active
+qdisc.
+
+Consider this sequence:
+
+  1. Root ETS qdisc 1: with nq strict bands is offloaded. The port is
+     strict and ets_handle[port] = 1:.
+
+  2. tc qdisc replace dev lanX root handle 2: ets bands N strict N ...
+
+  3. qdisc_create()->ets_qdisc_init()->ets_qdisc_change()->
+     ets_offload_change() sends TC_ETS_REPLACE for 2:, which is
+     accepted, and ets_handle[port] = 2:.
+
+  4. qdisc_create() then fails in gen_new_estimator() for TCA_RATE, or
+     qdisc_graft() fails in tc_modify_qdisc() and calls qdisc_put(q).
+
+  5. ets_qdisc_destroy()->ets_offload_destroy() sends TC_ETS_DESTROY
+     for 2:. That matches ets_handle[port], so
+     rtl83xx_setup_tc_ets_restore_wfq() clears the handle and writes
+     WFQ.
+
+The tc command fails and qdisc 1: stays root, but the port now runs
+WFQ. Nothing sends the REPLACE for 1: again. A later DESTROY for 1: no
+longer matches the cleared handle, so it is ignored.
+
+The comment above describes this outcome. Could the driver remember
+the previously offloaded handle and put the port back to strict here?
+
+The two cases look different from the driver's side. On a successful
+replace, the old qdisc's DESTROY arrives after the new REPLACE. On a
+failed replace, the new qdisc's DESTROY arrives and the old qdisc is
+never destroyed.
+
+[ ... ]
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499%40pengutronix.de
