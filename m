@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083516;
-	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
-	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
-	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
-	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
-	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
+	t=1796083628;
+	b=1LuXrDpOLQYEh8FPZIvkpw8/XIypIUPqq+bT8KCswYyVzpLdKNvpy2l6LVqFvrGNuNC6
+	 lRr0Y4/jHZdsJxrt32KllnSPnAM3vydl3JEv4qWWctWCGQShzemIApqnKtiHpAY7WUec4
+	 EiTQH3VoEzxkc42u1RRM7qUbXT+OdvGJHICvuWZskgUIrgINPYQuNhei55S/vEfm0O0On
+	 vmDOF0J68IXY17GqaGLtSaCTTN3iUsXjfIEUbFTeVZhQsN9T4itRNJYXliLmDoFP+VN0D
+	 HTRfg0n8E5mBbDvz61uc7ywfWc+P9cqbQhJ0OFFczjR0XdEev9c0hvc7DN+uGyheQKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
-	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
-	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
-	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
-	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083628;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+	b=tdz47rY1/ICQBCwvT7x+BiRXnvnywJi/hThXM5818iQLiYYIN/flk5l1BAq2ob73LOcC
+	 wXTgxkNWeqpCVUvXl9xHiE52CpHp/CrxtoLCB1BbYDthuCAFsTHhjcbJLnHAw6N6XVb3H
+	 2phiMLApqdfcc3E2qg8kmNnpdpuq8dU2E7zOxEFvgBbtpuBb+AQ2uIVf45dIoOCUFujN9
+	 qSdioAE8mJKNfK/0G+fzpocmREcCjIlQfmmBNdMVa1hbgD3zwFANsULqtabVjFmGn1sIk
+	 5ja6liLwGlt6vGwfKODjBmzFg4hV4w882OAVDgnuhAJZjU80poi/qoJznouzmYit/ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=uukMF24N;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RV8ZWxmr;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
-	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34697606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34697606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
-	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796083515;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
-	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
-	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
-Date: Mon, 30 Nov 2026 16:05:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
- <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
- <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
- <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
- <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
- <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
- <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
- <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
- <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
- Bonn <jonas@southpole.se>, Stefan Kristiansson
- <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
- <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
- in compile-time folded pgtable
-Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=uukMF24N;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RV8ZWxmr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796083626;
+ bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+ b=uukMF24NTTlNb4l9wtXGOQGwnp0+tv6tMIA2FxczCoH0s8ooX2lFVZrB4awA5krVQeodizHZJ
+ +G4LE8YFsBJzhosTr3Dr1nMOv2l37LXj6IoZx4ft0Xp4hIg0BndIEI9yAP1B1PF4haMOEYYz2Db
+ dIP08XyzM6dVpiOXA0k334U=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796083626;
+ bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
+ b=RV8ZWxmrkNBaotugtwSEXFqYfhVPhEpMRCopJCE+Y8e44BG6Gs2KBVUSpGbg9YCPaESh9gkN9
+ epMyQBqpyqHLVjbEjBf04AQ+1qzcfKK+UwhvxfkQcKtL4nIyzY8IEG8x0uL7UPqqKycprd8A0oV
+ iYfGYugPoLId6LJW5c+iNVQ=
+CFBL-Feedback-ID: 6b0e0f9f6969532758fc499e:7eada4d189622b9ee889428334236436
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b0e0f9f6969532758fc499e
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.40
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <dddb8c0cd9922773e19446d32f15953305c72cdd.camel@maintainer.cc>
+Subject: Re: [PATCH 2/2] drm/nouveau/kms: Initialize primary_crc for RG CRC
+ capture on GB20x
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
+ <elkin@google.com>
+Date: Mon, 30 Nov 2026 19:06:53 -0500
+In-Reply-To: <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
+References: <cover.1795106937.git.irogers@google.com>
+	 <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,42 +90,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
 
-On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
+Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
 
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-
-lazy drive-by comment:
-
->  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
->  arch/arm/include/asm/page-nommu.h           |  4 +-
->  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
->  arch/arm/include/asm/pgtable.h              |  2 -
->  arch/arm64/include/asm/pgtable.h            | 23 --------
->  arch/loongarch/include/asm/pgtable.h        |  2 +
->  arch/loongarch/kvm/mmu.c                    | 20 ++++---
->  arch/mips/include/asm/pgtable.h             |  2 +
->  arch/openrisc/include/asm/pgtable.h         |  3 --
->  arch/riscv/kvm/mmu.c                        | 20 ++++---
->  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
->  arch/x86/include/asm/pgtable.h              | 14 +++++
->  arch/x86/kernel/cpu/common.c                |  2 +-
->  arch/x86/kernel/machine_kexec_64.c          |  2 +-
->  arch/x86/mm/dump_pagetables.c               | 18 ++++---
->  arch/x86/mm/init.c                          |  2 +-
->  arch/x86/mm/pat/set_memory.c                |  6 +--
->  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
->  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
->  21 files changed, 369 insertions(+), 140 deletions(-)
-
-afaict, this series is an unquantified speed/.text improvement?  That's
-a lot of churn!  What actual benefit are we getting from it?
+On Thu, 2026-11-19 at 09:03 -0800, Ian Rogers wrote:
+> In crcca7d_set_src(), selecting the "rg" CRC source passes
+> NV50_CRC_SOURCE_TYPE_RG, hitting the default case without
+> initializing
+> primary_crc before packing it into HEAD_SET_CRC_CONTROL's PRIMARY_CRC
+> field.
+>=20
+> Initialize primary_crc to
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE
+> in the default branch, matching crcc37d_set_src() where RG CRC
+> capture
+> leaves PRIMARY_CRC set to NONE.
+>=20
+> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
+> build. Verified by building
+> drivers/gpu/drm/nouveau/dispnv50/crcca7d.o
+> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
+> runtime-tested on NVIDIA Blackwell (GB20x) hardware.
+>=20
+> Fixes: 6cc6e08d4542 ("drm/nouveau/kms: add support for GB20x")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> index 912f59aebe87..02db81e5c8a3 100644
+> --- a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> +++ b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
+> @@ -65,6 +65,7 @@ crcca7d_set_src(struct nv50_head *head, int or,
+> enum nv50_crc_source_type source
+> =C2=A0		primary_crc =3D
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_SF;
+> =C2=A0		break;
+> =C2=A0	default:
+> +		primary_crc =3D
+> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE;
+> =C2=A0		break;
+> =C2=A0	}
+> =C2=A0
