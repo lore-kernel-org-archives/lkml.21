@@ -1,77 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156847;
-	b=zFsYn21LF+k/s65jT9NJosE0TaLjFTtkCaH5QuQmrBmTd4gbZvtgrOXemCqgeY1CQDN7
-	 18xH8GN7BxAzTM0Aw0CtNMmenkqnyMIcvRJf9FYRUha6atFL8a9FvlPhgQo+jbJEqDYUd
-	 rT5i7+/uDpKa7Yz7L4aICAl1snpTUruG2f3zwVvP6CrF1Lb9tlYY8az23P0FPGZIfftFX
-	 sobTWMAOCmjBvCnbrZM4V9JoFox65sCfzXYDxoztQru9cMbgvy0E36M/JlaQwJk5dQkAd
-	 y5bw409pSryLmQyTs2871YiTzlYvkRDYCIL+gqVIc8e7ObTb5SUWOq6NZlsk1Olt3zA==
+	t=1796156859;
+	b=KOGnh2xPqVDuOXtUWJ0rDI5A7xQFf/IrGmSsfbw+bJ98VJtS5A829SCgMIZoiIk5Hn2e
+	 LWkzP7WjRqejWUOt8hH8WGYwiEGx4VS53n5RdlT8w6JanYKdm5mmUwmFwXWxeqyYUGug1
+	 nN6+KHyevz86RBb0F51iRdAy7lkeku6rb9kZpOwWJ+/uoP0DqMUL4etZ08j0b21dKhqUE
+	 B9wOj7vwAjkfPuPLRSQ4DyAWd9/jHcT4+hMdwDVdDHCVDm4eSWgFOAKPQfQZp8s3o1XT3
+	 gozb7XHFbmwvB3hZFgKPzEs9Obp5XduOjvtaHfSBKgNl1DwCA9zSTfVg+vIS5De6elg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156847;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=LpcULmHiCDVtSXorJe8tph/Sei+V9Idfw77XnsluUcU=;
-	b=wS7roJQJIGyaToDoOfEhQisEC6WDOWzoL2rDpAyjjw+JebDs+SLnXr/dCfyqsyhxIYZJ
-	 hY052lj0greePXXAI95wZFI8wfALGgxchJ0YXoGANK48LOMTBXjGWKi1HXhfOF7S8lCgy
-	 BFod5LPAV3n7cXhqsvJnNNWrl5/skLPvyOvcv4p0tfS4fppSAN0+w3TXD0ixZ9XMdhl0T
-	 34bD8z/lS5RfstztL5pL5tOyxOwFoRLYWcVzVZQ/zcX5BBn/q9NlFLyToZ5jVDbV+QwGG
-	 xNB5EJD3M2vHEDIS946FQILMOYW4QGsEFKuSyv+zW2DFRq4I80UfGhOXZAvh7g9eMCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156859;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EWC8sQZlpAC5d8mg6wAUiMPP1TAvEHhxN6Xp0aoaMTs=;
+	b=a+1t+LF61Hiu9BMrwU4EJpjkGcsBLM9OXnLfdN7ApqvqBRlnSQ0IpBx9WI9mTaBYFJI7
+	 XkHHBq4bW6wL8YiOTtRLEzl+mXU5v+BqW+XiaZ4B+TsaW+qbRMCzyPf7cswwVg58ZMh1G
+	 ZF/D957Y8LmDtMH0yP0FtUnzlXZXgMWO/L/M0bd0mi/aE3IHuhMAlLlFcpxQkCLtD9cuJ
+	 PnGV8nA/204Uc6uox9jmUMpbeJmiOvQslTRG93oXywzSn8wuNu5z58z7JQiTgOXxWeemM
+	 Vgx0nJ9498ICjz2wY9PwjLWJSzU7Oq4uEs7uoEWBJ44g6Vvw592aIgR/GGskZVMJ8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.com;
-	spf=pass smtp.mailfrom=gmx.com;
-	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=lrOA6CRj;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="YwUrM/3j";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BIvlP2ym;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A833C606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A833C606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F060F606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F060F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=lrOA6CRj
-DKIM2-Signature:  i=1; m=1; t=1796156844;
- mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.com;
- s=s31663417:rsa-sha256:jRw8zldQCV/yAxSTj1bYC2CGhgCb
-   +BBnBL0+uJkz4bDjhiZ0zNaxbdSWJWyrUPPg5I+zi6tFFzpo7Zz5fDdoxwejQhvCqXzEiHbyCxp
-   YI92+mVjAw5U7JXLBYWuJpvj4puHX8rmMXT6KZCaklBfNO2Cq1+xL10qhOWXqTnLnDwGs0Qa1EW
-   oRJUWL8Ebk6lCC4vlsq6or2VBEKg6sDxpr26osRjAuuC895rKltaNBGdyj1Xz6Jz3Lr/FdThAhn
-   9EW4yREUkPjJl9PGvhBXShFReyfrE+qYvnNZjFfDNLAUTrZL/bmMBatWhTJZBBYHcuoVi4U+pgb
-   Uq6LRpPql8hrEw==;
-Message-Instance:  m=1;
- h=sha256:
-   IvAY6PMAAWqi8SUhDsLnQMKQQKwzBpk3Qk7CwxG0a9U=:
-   59O1CC7xbsvLk2hsqnEUaDpeTj+wILpxg4xvSki8bto=,
-  sha512:
-   AP8g2ddjX/Ssf8q8asfZGzW7QVqVUolYKrdMxGbdhrVM6XbTMR/eeQuIgQHF2gHB+qaS+MhvSnjfvB+nif7AOg==:
-   manLBKpc5heF/3JOivjUXvqeG/vjrQb9tuztipVey3zCXZFndELiv8bWUNZxrnUSToPoXcQ+OoaBQSdgs0LWpQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
-	s=s31663417; t=1796156831; x=1796761631; i=quwenruo.btrfs@gmx.com;
-	bh=LpcULmHiCDVtSXorJe8tph/Sei+V9Idfw77XnsluUcU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=lrOA6CRjKx5Bv3IkABimPIyKpoaK2K0bJuLvm7RPboXoQxNIZy6q8fYTExdASbTZ
-	 eWrNwsXURlC7/GJvWtJPuCEyFsEM9wSo8D7ho6NP7eX7SzOFsSYxeY1j+IBcIFnNv
-	 +yD2+y3bnDl+O5XiBYAMWmlimXJbakyJm1NtZFMvVKa67lcRxGXZQstJyQP4wZWt4
-	 2JS+4hoLhVoLA0sIWTNuns53KTjukhEn3XvixxuDqVKK67mYDKRB/j0BrmVO8m9Mx
-	 rgHyxOu+PpqyQkkz9SUjlzn9v54ncyfRI+6ZiNxpoX2XE5iIpcyC2Emh895Qsw/zM
-	 hrJ4789fnVOOPS90VA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MpDJX-1yGs0g203L-00h1DJ; Tue, 01
- Dec 2026 21:27:11 +0100
-Message-ID: <fdcf86b0-4003-4f9b-a0fb-b02b1d11f441@gmx.com>
-Date: Wed, 2 Dec 2026 06:57:02 +1030
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=YwUrM/3j;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BIvlP2ym
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id A8692EC125E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:27:37 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Tue, 01 Dec 2026 15:27:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796156857;
+	 x=1796243257; bh=EWC8sQZlpAC5d8mg6wAUiMPP1TAvEHhxN6Xp0aoaMTs=; b=
+	YwUrM/3j+BfAL89DgUimBEKFhinZ50AoByPzsbsThxA71twO7EaJcWj8naoAQSrc
+	qf7c/ADTVTt7KOU2h8etb02AbUfT0VCMfNeZrAZcS+3xcTC4FbM87THtOPqUPj6C
+	imtEl6jLu+Z4lr7OXsgEJ0yy+v3m2weHAUHdN4dYBfW1PG7IYMElknu0VZlBweyr
+	Gfdl9eDfb+UaX2966REi9MvkwAzaqtU1oes9XnJPgauN6DkFTiGHtxntIPuf3KqV
+	9QEshiH2i1oMGCNwn74/two77ze1MJoj8EZZxMURCU3LsK/86S7oN9tEVGA4hDLN
+	Z3VlIcJHvwflf8XQCqdc0w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796156857; x=
+	1796243257; bh=EWC8sQZlpAC5d8mg6wAUiMPP1TAvEHhxN6Xp0aoaMTs=; b=B
+	IvlP2ymBQgdGFWqZb3finrl//rCOF0IBUCxs8+kr2nZHHhnythZtFB1aVZ4k5gF3
+	NLGH63RPtpEguMdxzSYm5ytJ1Jc0uwFAKf7Xp3DeM+7YnSoyw3oS9qv7fSZ3Z+eU
+	WmU8Hjplo8daw5fFHtF/S8hm6M0tGTdnJJ/AfQzOw3Gs3SR/Mby7mXjLbUCKEAMo
+	iORceLHW6k8mBmowSk6CfQprSvG8+khd9Oi2by4ETnrDL3ppg+7ydRZxWAucR0Yt
+	5TFGQ5W4zblJzMoZuYO2yXhhe2J1g+CDyfLSFj4ZQ39zNgSL8Bf1TjUI6OAZirJq
+	6Bb/DKggETg7sbO17p17w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796156857; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:gS0iLlYUnea890Xu2NvruKcJ099Hx0xNzBnTVF6h/X23fFD
+	d6gMyyISxYmIBXs81d1eIhhXBynPExRd/Nim5lYdgmRmRrT3VH68Pc343UiF+zEd
+	zh6715ggOgKSZAjC3JHEku/aJTl+fukK6JFqhRLHvUywdCXYdk86NxKsWKpiOqGU
+	n1DmDMI/0b2hW5O4BiC7b1eFj11sRy22k7pwMcrQlwVIJ5xPsZekgRjZitKQ15j9
+	vyjO31zQfmeCafCcYKaZwSThNTAliTB/ZFXU2CbduoHeAf8MOOWzFhlmQhF+vSK1
+	kRnS/ptRh07oTd82YYcQ7B6kr23q6y1PtSHbsmA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZK4DpjceqZm8UhNrt52tGIf33SVyGHE9jvDcQ1aheDI=:ZSJrm2Ji7rgRH6o5YtA5UH08ZbcCZGRWt2uGP59l4U8=;
+X-ME-Sender: <xms:uS0Pa662q31khlr6-BwqW3eNCesVLrvADXQfV4Z4rovSmSsdNEbyCw>
+    <xme:uS0Pa0rrGnuBOa73Y6dqWW5uau750OBEWGlui295RPoEWkt7vhOsIgnwhd172BaLx
+    EOFvKIFjt2XsF1S_9rszFhIBX-nekgyldjpMjkyZf2CfkL63V9BPmM>
+X-ME-Received: <xmr:uS0Pa1nJQj0mP7Pc5bJU1aSroCA1n6PprVHp-XGgnvWRA7Jijckt4uhOsZ1kSw>
+X-ME-Proxy-Cause: dmFkZTFswG2d+kJ/LSUH8UWOpELRNilzB577v2Q+LVs/lemEbJYR3GfBOq5ao+dAXk1VnZ
+    FzNJBZMaH1G9aD6qUYWpPPKBDSjbMij8JSUk54f3HtExnwyFqStso7YH5KrXhDz8gncs2Z
+    pLb092CjACv59ItiiEl+YTQIsckq1mrqysLTkCsMrpQaoNAU40CVU7aNV6tTc/q1RdN8Cn
+    RZ4ej/+Oz3xlwkjCmOCwiaFiCYvgKn2YAZ6jRGJP5kgU4dEUGuXortOFWa8hkkFEwHhs5f
+    wmZVm5274J3wBkRLWs4yItqY308A7abyHHOcU8tkm9V4duFevtiUhIE95zzDokpcXZXbk4
+    lYqzZZuB/I9EwaNKzCMi+OfL/qqskyy1WwGBuNfZh3Yq084Fb8U6bsky0ZKguKOlKFz0Vd
+    0TrVBp+sTa9zDBzDryMUb0jFtYz0A7bVz7ON9qt7fEu3h2IyMhVl/nMuTu1iWvGCKwETo0
+    Q/w4/lN7G8hM2qcrtcTEYINnrL8ZgI/kru2Y1YtoGn2stKIjl3L/jnk0IDeorE34M9wrM/
+    QKQgR0GVlnZ6XgCcGbjbVSKB9VwfFku5Za/U+jR8N8oxmPLnHpSA5f4d3r09uFXqbTGGE1
+    pMQ5rTIn0XdQxQgntrkcZDRqOMhZT9rYosz/cPZKCMuv98vTYujKSP2HAV/A
+X-ME-Proxy: <xmx:uS0Pa4MnavCHcuBXqhuXltIKY2O4Bmm3K5xw3aQshMWEFw6zvrEQtA>
+    <xmx:uS0PaxOJRMJchod3J8XVvmfe-BE38Bg4CgKvwTQ_3c76yagmA6xShQ>
+    <xmx:uS0PaxhLHQ0DFMbYfZSs-N1VTGN8xCpslqdtvEEycuFYZdERl8PG4w>
+    <xmx:uS0Pa2v3v39WajbtHn6Zfzr4mmwAK5P10sqOfTlldKX27-4wc4-7mA>
+    <xmx:uS0PaxGviH7WwQaJ5wD44qo6cXU3newocTTFcj2FN7uzqFMpaSuWmomL>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 15:27:36 -0500 (EST)
+Date: Tue, 1 Dec 2026 13:27:35 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Cc: shyckless@gmail.com, tpearson@raptorengineering.com,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH] vfio/spapr: Check the whole IOVA range in
+ VFIO_IOMMU_MAP_DMA
+Message-ID: <20261201132735.1ace637e@shazbot.org>
+In-Reply-To: <20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com>
+References: <20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,227 +126,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: don't invalidate beyond-EOF folios without private
- in extent_writepage()
-To: listout@listout.xyz
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, clm@fb.com,
- mason@kernel.org, linux-kernel@vger.kernel.org,
- syzkaller-bugs@googlegroups.com,
- syzbot+d6f123d4060990f0f3ff@syzkaller.appspotmail.com
-References: <6ab2d179.e8212013.2d060.0001.GAE@google.com>
- <20261130182637.468143-1-listout@listout.xyz>
- <38aa11f8-b9c2-4f3e-a7fb-ac385cee42ce@gmx.com>
- <20261201131410.2434793-1-listout@listout.xyz>
-Content-Language: en-US
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <20261201131410.2434793-1-listout@listout.xyz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ijCwq85pWAvH/K3/gfJWXKeOExLr/lWPMyzyvC8DGr/GSDSPiiJ
- 5lIgo52htM3LiBI3VFqTVmE8oA1qtLy98aIDbjaI+vF9/u1bct2lqkTxPbMJCXmO0aOkU9/
- M0Wn80SJqGlJAM0g5xxejmwpTNeLKfKizCC3GnPpu0hqX17Emo1ONZgqgT67r/aOTkjPuF1
- CSLN0DnYR518grhtJWxIg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Me8U8YimKIE=;w6u4LH+rtCMDUGcjR+OVpBRoj3/
- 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
- JgPCk34lA==
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Fri, 13 Nov 2026 00:47:28 +0000
+Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
 
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
+> which only checks one page against the DMA window:
+> 
+>     #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
+>             (iommu_tce_check_ioba((tbl)->it_page_shift,        \
+>                             (tbl)->it_offset, (tbl)->it_size,  \
+>                             (ioba), 1) ||                      \
+> 
+> tce_iommu_ioctl() then maps the whole size:
+> 
+>     ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
+>     ...
+>     ret = tce_iommu_build(container, tbl,
+>                     param.iova >> tbl->it_page_shift,
+>                     param.vaddr,
+>                     param.size >> tbl->it_page_shift,
+>                     direction);
+> 
+> tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
+> entry + i for i up to the page count, and nothing below them checks the
+> index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
+> to pnv_tce(), which for a single level table ends with
+> 
+>     return tmp + idx;
+> 
+> where tmp is it_base. So a mapping that starts inside the window and
+> runs past its end writes TCEs past the end of the table. Each of them
+> holds the host physical address of one of the caller's pages plus
+> permission bits. v2 also stores the caller's userspace addresses past
+> the end of it_userspace, through the same pnv_tce() lookup.
+> 
+> To get there the caller needs an enabled SPAPR TCE container with a
+> group attached and valid memory behind the whole range (preregistered
+> for v2), which is what QEMU sets up for device passthrough.
+> 
+> VFIO_IOMMU_UNMAP_DMA already checks the whole range. Do the same for
+> MAP_DMA. This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the
+> overflow validation in iommu_tce_check_ioba"), before which
+> iommu_tce_check_ioba() ignored npages, so stable trees need that commit
+> too.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Compile tested only, I don't have a PowerNV machine to try passthrough.
+> ---
+>  drivers/vfio/vfio_iommu_spapr_tce.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
+> index 1c0eec228cc6..bf0df5a74963 100644
+> --- a/drivers/vfio/vfio_iommu_spapr_tce.c
+> +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
+> @@ -952,6 +952,13 @@ static long tce_iommu_ioctl(void *iommu_data,
+>  		if (ret)
+>  			return ret;
+>  
+> +		/* The check above only covers the first page */
+> +		ret = iommu_tce_check_ioba(tbl->it_page_shift, tbl->it_offset,
+> +					   tbl->it_size, param.iova,
+> +					   param.size >> tbl->it_page_shift);
+> +		if (ret)
+> +			return ret;
+> +
+>  		if (container->v2)
+>  			ret = tce_iommu_build_v2(container, tbl,
+>  					param.iova >> tbl->it_page_shift,
+> 
 
-=E5=9C=A8 2026/12/1 23:44, listout@listout.xyz =E5=86=99=E9=81=93:
-> On 2026/12/1 Qu Wenruo wrote:
->> Mind to explain this a little more? On exact which path the folio's
->> private is cleared?
->>
->> Better with a calltrace showing the situation.
->=20
-> Unfortunately the console log doesn't show where private was dropped, an=
-d
-> syzbot has no reproducer, so I can't give you a trace from the actual
-> crash. From code reading, a pinned folio can lose its private but stay i=
-n
-> the page cache in two ways:
->=20
-> 1) Partial invalidation in btrfs itself. For a range smaller than the
->     whole folio, btrfs_invalidate_folio() calls btrfs_release_folio(),
->     which only checks dirty/writeback:
->=20
->     truncate_pagecache()
->       truncate_inode_pages_range()
->         truncate_inode_partial_folio()
->           folio_invalidate(folio, offset, length)
->             btrfs_invalidate_folio()
->               btrfs_release_folio()
->                 __btrfs_release_folio()
->                   clear_folio_extent_mapped()
->           folio_split_or_unmap()
->             folio_split()   <- fails, folio pinned by an in-flight O_DIR=
-ECT read
->=20
-> 2) Any failed large folio split. __folio_freeze_split_file() calls
->     filemap_release_folio() before folio_ref_freeze(), with no pin check=
-,
->     so a split failing on a pinned folio leaves it without private
->     (reachable from truncate and from migration).
->=20
-> When the O_DIRECT read completes, bio_release_pages() -> folio_mark_dirt=
-y()
-> -> btrfs_data_dirty_folio() re-dirties the folio. If it's beyond EOF by
-> then, nothing is attached and we get the reported crash. If it straddles
-> EOF, btrfs_subpage_set_fixup_dirty() would dereference the NULL private
-> instead.
->=20
->> Can we fix the bug by ensuring even filemap folios beyond EOF will have
->> proper private set?
->=20
-> Agreed, that's better. For v2 I'm thinking of making btrfs_release_folio=
-()
-> refuse to release while folio_maybe_dma_pinned(),
+This seems rather redundant.  The cut-off lines above the diff are:
 
-Would that race? E.g. at the time of btrfs_release_folio(), the folio is=
-=20
-not yet pinned, but after the check, GUP pinned the folio, resulting the=
-=20
-same folio private cleared problem.
+                ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
+                if (ret)
+                        return ret;
 
-I'm wondering if we can re-attach the private structure during=20
-btrfs_data_dirty_folio() to close the loop?
+As you note, this function is just:
 
-Thanks,
-Qu
+#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
+                (iommu_tce_check_ioba((tbl)->it_page_shift,       \
+                                (tbl)->it_offset, (tbl)->it_size, \
+                                (ioba), 1) ||                     \
+                iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
 
-> so any folio that can
-> still be re-dirtied without btrfs knowing keeps its private. That covers
-> both paths above.
->=20
-> The remaining case is the full invalidation extent_writepage() does on
-> beyond-EOF folios, which clears private unconditionally while the folio
-> may stay in the page cache until truncate removes it. Would you prefer
-> to skip that invalidation for pinned folios, or to re-attach private
-> there before invalidating?
->=20
-> Thanks,
-> Brahmajit
+So we check the first iova, the gpa, then with the patch above check
+the iova range.
 
+Why wouldn't we open code the iommu_tce_put_param_check() to include a
+length, so it does the check for the whole range (better), or extend
+iommu_tce_put_param_check() to include a npages parameter (best).
+We're the only caller of this macro, so it doesn't seem controversial
+to extend it.  The iommu_tce_clear_param_check() macro defined just
+above this one already includes an npages arg.  Thanks,
+
+Alex
