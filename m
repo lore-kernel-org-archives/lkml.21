@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112777;
-	b=sS3/Qxlcku2tNEkQ0SKBxQqT1ew6CKQYV100tm5g/CiLKUw+7cejdMne+GzWNiCsZb1E
-	 iBTfM7TAdEu3AMJYVPDouTVH8av2DXH7l1TB1n3Fy2Ow1OuqQCMRMt/ABBEoeH21jU5bL
-	 CvrdUmDWd/5G82C3+Wl2fWH1bN1o/aAHVL6v52OQ0eCz7+4S80xuPXAsCvfNYfhifQQqb
-	 RZ5MA+Coy70MHWMBWHIlcsnK2ngOH5RipGdNPwNV5iWrCF5CA4E47wsz++tdVZaG+7Tpj
-	 +JXuV0p+xruwqGT39fkYkXhMgTSNckotLsYpdHGcjkMsJ+B6a+s2o95j9vUE95000zw==
+	t=1796112849;
+	b=L8aIcDGzI08PZMIEigfAGXAJGVXv5w2N520cVlW21VHpeQVjY/b+nlqtC0Jy7ADvW/2N
+	 9UmtNgzWV7ti7bAyuKeY3WwcIR8bt+9sEOIPuMe+RCZuQpN9bBh9fr8ETLsfgAxnrUv0O
+	 E7c3gqFX8gqnJlLGSgGna9VLcC60Kbz4mk5nPezjFkCVuc4YWv5J8PwBZ8Kgzbs01Tcsp
+	 NpQT0Ra1qm6zxd6xiDVV8x8he1va+ulY+57lvXIyyqwRE2Hhvy9xMpLyZFUykHXTZonnT
+	 9YLvTXTZYbILwKbiUIOX+3JkQ1q41ZthaXsBPYF6E8hH7IRDKG77Fgv1U9s+6qEmHAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112777;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mU+jqEd1PQhzeWJmqxGtMJANDCtUkqxYN+zj/RUBeeM=;
-	b=mLRM4fldcf1s/c7qONYt4i7Qg03jAy50anibXlaGPY1C9CUNGIEJnTUTr/0hIufnktL1
-	 of9UuKzBROx0y+89b7Iyo55g83X1NVBQX8FhTpN91ykSKP9yv+SyBd9xS1axd1P8hpYFR
-	 3hXEl29yqt7sonCGlpwWeTP5Uzt7VNgkC5vZb+iZ5l/V1k4VbSJHBTI0vXFjXdiJENXJT
-	 Jhu2W3u6AcpDxHgPdPFntVyS2vNUa6IOCbVx3vsGjQElGdYJtugLd8sZ2pIuTLYVJ0n76
-	 /oOjZYU/Yy2UneL1B64/PaMXcNaoxaqRCbVCWzo651bc6AXOvZm/D9bP+6eyYmXwmqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112849;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Date:MIME-Version:Content-Type;
+	bh=u2rsbRFn8VAKTQTkaxo+ucw7lavAwTLYlgnEDm4g7Y4=;
+	b=WnAj3misNyhTgNO7CKz8aAFLOI/ZGH7YgkM53CqNM2GFCYjO5KZWDx4c0aIgp2UIbaYY
+	 n2FXpEOteU/MJbyHZD917zojiCoZ+4/jostlcB/Asy2FdPvt9R5BIm5HUEiSSnphBXzCi
+	 llOOK1d5v4TQNTTIRA7bQkN8XIX2qDrXiHhbaEfOPChHkX9Fu416GAwfefuzXpBOmg2uu
+	 gidJlB0bdjFCFbxJB0OaElTgbZvStmfAwPqpPxO5OaOWl6SKabYxBR4HmCht4RtigIZ/u
+	 GjhbHRyrxkYVV+ANMZ6OBMa8GWGwXT2CiCML7vXdxrc2WY015UZeWdqfvdUmnhzZkVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkpnQW2h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h+gUV0Ki;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA13606A31A;
-	Tue,  1 Dec 2026 08:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D6D606A31A;
+	Tue,  1 Dec 2026 08:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D6D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkpnQW2h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28A01F00925;
-	Tue,  1 Dec 2026 08:12:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112777;
-	bh=mU+jqEd1PQhzeWJmqxGtMJANDCtUkqxYN+zj/RUBeeM=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=YkpnQW2h0UR/Co4pswXoGa3rVXHJtr98FMrgeIh/eotXHA/Q5ec0B//TwuCx0sz35
-	 8u3hsfur+MDi8YNm5orPkNQeK5yON+kq2JawuIP1u2Vt/5EOYBQ2TiPKw8NvFpO+6V
-	 rchq1YhXe7eBP+QAiZwkp31PG54Jmk4DTTuFnPC+e4QX5GRwyWk7imxOoTaHjJ6JKB
-	 DJz3bSKfkqx5jTWxWsLNhEKBx2VBE0uQiNEk3ZI3WIJYh8AmFmWLnRRLMkcQnazIJL
-	 6nyDu7evATD/B7pH5wf2yYwMuU3hxnjfrtztKpH9V3zBqrahtCoQbV3VgXpEUY90EU
-	 OJp6v5Tg3QCnQ==
-Message-ID: <c2b767f2-e237-4a21-88a9-039342a8e2d0@kernel.org>
-Date: Tue, 1 Dec 2026 16:12:54 +0800
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h+gUV0Ki
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18DURY04089741, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796112810; bh=u2rsbRFn8VAKTQTkaxo+ucw7lavAwTLYlgnEDm4g7Y4=;
+	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
+	 MIME-Version:Content-Type;
+	b=h+gUV0Kiwmnmx76rsFYUmCBj8TDOJTDVqPgQ5UEWt279poMHqSeoOMBFI2tBjHJhM
+	 xN/QLZlEs5zwo97PlHsvY4winAIgmHWYlCfqmedwAdLVf+X8LCjIuKF01oFDWVfKFE
+	 h1RwB45W3F51CgX5SsrPMAvGd+rkTPu2LC2guW2NZ0D9kAlEmJkwWGRxk0dutFqOTN
+	 8Fux/cFk3Jsr5S1DbfpqCqEszFLG0mmHgaGqdonthialEdD81j3KiRzGSQwrAxYLKI
+	 hSO0YHRasWvSQSiLYgaKzgLi3BjosMMQu8rEMmeRLtmJ29LYmTXHMyrlTce8QQbwSe
+	 t78btRSBwD1TA==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18DURY04089741
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 16:13:30 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 16:13:30 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 16:13:30 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
+ Transport; Tue, 1 Dec 2026 16:13:30 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Mehmet Fide <mehmet.fide@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
+CC: Luka Gejak <luka.gejak@linux.dev>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Zong-Zhe Yang <kevin_yang@realtek.com>, Tzu-En Huang <tehuang@realtek.com>,
+	Yan-Hsuan Chuang <yhchuang@realtek.com>, Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>, Brian Norris
+	<briannorris@chromium.org>, <linux-wireless@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <mehmet.fide@screeningeagle.com>
+Subject: Re: [PATCH rtw-next v4 1/4] wifi: rtw88: free the reserved pages of an interface on firmware recovery
+In-Reply-To: <20261121191528.591334-2-mehmet.fide@gmail.com>
+References: <20261121191528.591334-1-mehmet.fide@gmail.com> <20261121191528.591334-2-mehmet.fide@gmail.com>
+Message-ID: <d0a9ebed-77e6-411c-92ed-3a10f06478cf@RTKEXHMBS05.realtek.com.tw>
+Date: Tue, 1 Dec 2026 16:13:30 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,44 +82,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, yangguikun19@qq.com,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- zhanxusheng@xiaomi.com, stable@vger.kernel.org
-Subject: Re: [PATCH] f2fs: don't BUG_ON an inconsistent node ino in
- roll-forward recovery
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, jaegeuk@kernel.org
-References: <20261125073956.2927907-1-zhanxusheng1024@gmail.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261125073956.2927907-1-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 11/25/26 15:39, Zhan Xusheng wrote:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> do_recover_data() asserts that the ino in the NAT entry of the node it
-> recovers into matches the ino in the footer of the fsynced node block.
-> Both are read from disk and nothing checks one against the other
-> before, so mounting an image with a wrong ino in that NAT entry hits
-> the f2fs_bug_on(): a kernel BUG with CONFIG_F2FS_CHECK_FS, and without
-> it a warning, after which the NAT ino is written into the footer of the
-> recovered node.
-> 
-> To reproduce, create a file, sync, write and fsync it, crash, and change
-> the ino of the file's entry in the NAT journal of the checkpoint pack.
-> The next mount gives:
-> 
->   kernel BUG at fs/f2fs/recovery.c:698!
-> 
-> Fail the recovery with -EFSCORRUPTED instead, as the ofs_of_node check
-> right after it does.
-> 
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Closes: https://lore.kernel.org/all/tencent_5CEF90115E2715D386A8349FCA28D7D4D607@qq.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
+Mehmet Fide <mehmet.fide@gmail.com> wrote:
 
-Thanks,
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> 
+> After a firmware crash, mac80211 adds the interfaces again without
+> removing them first. rtw_ops_add_interface() then reinitializes the
+> reserved page list, and the pages allocated before the crash leak:
+> 
+> unreferenced object 0xffff0000cbe22c60 (size 96):
+>   comm "hostapd", pid 25545, jiffies 4296463067
+>   backtrace (crc cbdc21c4):
+>     kmemleak_alloc+0xcc/0xe4
+>     __kmalloc_cache_noprof+0x234/0x3bc
+>     rtw_add_rsvd_page+0x38/0xa8 [rtw88_core]
+>     rtw_add_rsvd_page_bcn+0x30/0x58 [rtw88_core]
+>     rtw_ops_add_interface+0x144/0x2cc [rtw88_core]
+> 
+> mac80211 zeroes the driver data of a new and of a removed interface, so
+> track in struct rtw_vif whether the list was initialized, and free the
+> old pages when the interface is added again. Until then the pages stay
+> on the list, so a download before the reconfiguration, from the beacon
+> update work or a WoWLAN suspend, still finds them.
+> 
+> Fixes: 5c831644e1f4 ("rtw88: handle and recover when firmware crash")
+> Suggested-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+
+4 patch(es) applied to rtw-next branch of rtw.git, thanks.
+
+b22d61136fb1 wifi: rtw88: free the reserved pages of an interface on firmware recovery
+c1e968259147 wifi: rtw88: report the frames purged from the TX report queue
+4d66515a5974 wifi: rtw88: do not drop stations when collecting them for an iteration
+22b34799f8b7 wifi: rtw88: reset the stations outside of RCU on firmware recovery
+
+---
+https://github.com/pkshih/rtw.git
+
