@@ -1,97 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110197;
-	b=cw8EW+DROjVo/078t9wU7Aa8SH0WW4LmGpP5cevGEBUyVpiWfKlL2Zpdpzlh1v4GigWd
-	 bMaeTCjcfc615mQBw5kKSIZk6w4gzxnawncRRmBvNzXwKo7m5wbanSAhAVOjJf4EYtHTN
-	 JonKq28TwAAdtgSlR44GrP4vGCu1pSx000ByVnczujsjtuTiR8pTJTZSfLTww2ZVxw5us
-	 lNjMXJ3sbkIDZ3KQ+RsejRIaS1hIaI2MsySHQ0KcDtRuyBFMNXH3hjiqFCqpGtwSAhqeR
-	 JWZ/hF1hWIChZpC3c8n3VfTYTjP2+Npp/xKWa22KDmGEDdiflTLbOc/t+Wt4T63yCgg==
+	t=1796110210;
+	b=WfGSldyH9zVNd2jQr6xss3X+XPfgRNHWBOhqvreA7/pnuBzuhPAtDVyAe2kbwW5QmRhb
+	 RUmOwYPyeynleRqYGW373bMEINGg187Zntdq4ZYH3I/NCUjUWTiGmit8LKruBGDTWOFi8
+	 cZ9vXzPuJC2DvE/dSDD7kWaBNnV3jsnuttdCOwQ9dZHdPYKm0Nnjiu2IZMa+kVWmYlrX6
+	 OeXu9zQEn8lu5BY4YMuZp4dJFeWRYbfTGHtYSvIgl2fNWhhV+9LlNDnH9CEXdY5gnxIgD
+	 zhwvebv9pbAgZZFRkImnJn2O5UEGvhJUlEcWyUCbzKD2UcslvDz08EEtzqVVfjPrWww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
-	b=qfdGSr2sOAKXEptA1brpVrOoqMrvIaZaMWOBhDNqsDnfvBd8Bwwkgk4VXMuyp9Uj8yAi
-	 0o8Wh48IN09SbqIfZ8+XyckYjK19bkR/6k5Ps/WiaGz0+Z8vulor0yHEnMj8Y+CRZRJn7
-	 fVaLb6VhKeMFgfIoKS/5u1juN2adLLmwhkQWug6ySNu2yINV6P71XPV0LzpyWdAlZnMFY
-	 RAdHQyIpnGiuGhoQxPI8cc4QMf0jjR/Q1lqs39+rr9djTPgZcGCWu3OqYnPcYILELcAMW
-	 qnNGmxU4nzPvhxlypNGcjYY+CKMiJDuRzyLyDUF+A9oCzJEXr4+cjpteEsGG+pg8vNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110210;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Autocrypt:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=dxFUS2e/jkilpvSyewvetZeuVvDrBWsa/vMQBwEpDVc=;
+	b=Bsa8vSTf0YMEVzzckWGo7zmCxedl6eXToWIwoMwZkHnwewwpdA/jLivy6rGSfEwMuBES
+	 ygmC8114fmlKqAd3OdVKa9+shdpAcXbLCQC2PiChZ1PWdXVEpQClheaLxNyXESQvp+Cmb
+	 G5vsE2BibBHC4DBVuE0hRdnQPEO+18Xf7WmQDuBHi2ZzieW3569Aqt5gq7at4Kpb0qe1o
+	 gNXOUFbT11Fv9PhLu17CW8YXmHDYXbe2B0HNSlFZtiRlK8grtKSrSDl3d8pLXj5F6xjfN
+	 qCPn6Caami8iXYoY9Zju8idKRNNsNM397Y4+nHPpHQKXwdY88uZdEIZVgudIGnAQ6EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7jm8H6f;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HeqGDTxU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OumKw98h;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A3E606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A3E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F03606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F03606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7jm8H6f
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cded48a6a1fso275631a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:29:54 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HeqGDTxU;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OumKw98h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796110209;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=dxFUS2e/jkilpvSyewvetZeuVvDrBWsa/vMQBwEpDVc=;
+	b=HeqGDTxU5xaBBBXo7LWYDxv8ggTR5A2m6eTJjjaqtQbJTKQLcpSmZ+1SCP34+b8JlfIyjl
+	6cDDNIUNM7/VyRpKCCae51EVHCtfVoKjn2qqaW52g3RBvu3HaOZ52FJBJ+NY87AJwUoZKX
+	puYOpsem+vvKP/ZtV+9wLpg6JRM7lGI=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-377-zhuzO4gyPRukSOrDUFjwvg-1; Tue, 1 Dec 2026 07:30:07 +0000
+X-MC-Unique: zhuzO4gyPRukSOrDUFjwvg-1
+X-Mimecast-MFC-AGG-ID: zhuzO4gyPRukSOrDUFjwvg_1796110206
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a80bd45e1cso62718125e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:30:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796110194; x=1796714994; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
-        b=i7jm8H6f/ooPtZTj1dyIl3WStFO2pFUOMAq+lsqkK6cA5aAzBU+b9LpITQD8pAigw2
-         ILnmuNl2+wAsDNmCVnsZ8AO1yYrHy1oyoY8UYonQh6S1U49XEL5Y6ZXwg48wwQDXRNo6
-         v6KzWX/wPisorXImqar5Nr5uWdxYTr3dnNPWsBAvmvpX+G1SifRmA2Ncg8W4F9hdx4Ia
-         C6k8pS0zIjDWYODRWO726vT6syR0QFctLco1JNE+rbmyftPZYNphSdPPDiUkjj9sM7S1
-         1lAbYXHIvdX/dgQMeArHh5GmUiGAAtF/NZMddbJw3zGh+ZVimUyfyqJ+4aaEYnOlb0tC
-         b4jw==
+        d=redhat.com; s=google; t=1796110206; x=1796715006; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dxFUS2e/jkilpvSyewvetZeuVvDrBWsa/vMQBwEpDVc=;
+        b=OumKw98hAmtRt86O0WMrk8LNkCEM8VRQNAlWszXw6fnWFGYKePNR96EI2TWtHJGRcO
+         Dc+zulliA6DqwlxJ9ixzddZfZlv0CTpc26nDkwPAos7w0H8zLfoflEZsuA++ZdgIx6Bh
+         aXixSOj5W/qV4wBrjG1OPpsuDPYV4AN3t4+/qkov942UYxSmt9E4WUHJUIaimlRRjSUS
+         bD2ClwAAqZR0axA3IPYbfSST3Movzp9rJoQIz0Xh0SZN1lNvaPh3AAosOTef+ukl0of+
+         Rf7NIpojChLrRMc964lAyYHJsBL2iKn+eFTveN4keRRo7n/y+KR+M6ba5FZvzfOLBWCA
+         x9tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110194; x=1796714994;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2kckUWA1mwNK0q6ktC+1BzSfly+AgF5c2jnOKJ1DRds=;
-        b=vwZQCWUkrXDyF0o8QGVDqJtQHlPbHcr6AKxD7HFBKbkt0dggFkSbcLgs637CTCjD3j
-         M/QfJ3QtVE/C9TQ0XPTBX79lhTPV/QAgkWtJGZ1c/6Jyn+hitg/7nNInEbWNSjFaOJhw
-         5dT5SYdm2W7w2BppIazF56xpvAaMAPH0QOgJgm8qIrhXLGezHyF4zDcvdF92Tpezsrsf
-         qEoUc/F3QRRYyMBFyPmtqCUEPKS/LFVqmbGZznTHciqJbmHF+EWS2hH6LLPM5V/xmp4/
-         4DgfAMWb1UEgw5a5maGs0VPmlxqNA6MupUcJPjyJ+gGyf97Kr2gdRfgQbPw4pWBuzKNW
-         X3vg==
-X-Forwarded-Encrypted: i=1; AL+hErHU56GjsSTw+B8lzeckcWeTRlq5RcqIstEPvTgK3XCldgu8uy/d7zc1vGVQCdZcHnLcFYUBHQNp/jYKAtw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+cMeAtKWqatwHBcDxIg1AJ3Xftun8IP1iDushzJCuEL79E8HHQ
-	xZwSq0SVswjGNNOPSkNsVd5H8N8RpmwUQFgCfUvDUv9UxCQR6eT86RNK
-X-Gm-Gg: AZFdTZeDikzGHDUdOw5rT8jBv5yfvhsOTbeBQxAoMy86a1VibzZWhEuXy7q60aIwRE9
-	igq/lRyxIGHhWpXAw74L8hBqdvv/qcKHr1+gjUUIu+joZgRfFF9uVUTPptJBlFo0VdKTf9UPpdV
-	fq1QBEgUaQUmtCbvPUSMcXsrf/zMqRtXUubKcZ3ZcqisumYg5PHN9Rg7D6esGtn1XCJZyJQkgDI
-	z/34swT6A0FKKXQ+LXlEpUnSBLZxJ2cMcUvptfgTHbeWUz9LC2rxxiBQQ6Ia0Kd/OjCk0ErDLS1
-	uQKfNAMAt4rbPjvqWHzPVYYfpc8XANsyDjXgwjk069nJa1vQXMSt2c0zopIt7kLw7NmakPZ67l3
-	zoqhvz0RQ7i7tKNNEtJpAPTIxfzGLRj6Zx4uUr5DxX7tPzMvGSHmgJLUnORD1UJX+idaXrLqFXR
-	l4rlyrS5OrNOeIMPw34pgt4gB4Xf/2a5PsLP1uP7/rwa4tNe9/FDgVUvrMCPw7QN/iAhKm/Au0A
-	qrrvu1DBZQ3SzpmgwilEJ8AyUZFUMMdrOLTcubfibUmwz5IEVyY3HY/Q6SPUZlePONrI042J6mM
-	7DgGTxE3sSpIWTbsh4psuouPBrEJHFWWcKXJJYkRgGY+
-X-Received: by 2002:a05:6a20:cd58:b0:3fc:7f4f:ba46 with SMTP id adf61e73a8af0-4014ae7675fmr38906692637.2.1796110193810;
-        Mon, 30 Nov 2026 23:29:53 -0800 (PST)
-Received: from gmail.com ([1.202.120.172])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cbe173453dsm15947291b3a.25.2026.11.30.23.29.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:29:53 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
-To: rafael@kernel.org
-Cc: pavel@ucw.cz,
-	lenb@kernel.org,
-	gregkh@linuxfoundation.org,
-	dakr@kernel.org,
-	johan@kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-usb@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1796110206; x=1796715006;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dxFUS2e/jkilpvSyewvetZeuVvDrBWsa/vMQBwEpDVc=;
+        b=ii6EsAD6Bd/en4lHxCQo2ky1alhbNW7PxIbxLoGr+vmM1hHaQSSNR4J7Bz2OT/6SBJ
+         pazw5bWgolR/Em8gGMeLV3tfdXLZrdUCt3sL83EV1A6KgQVTzcWcTnsMIyJ5BwYQ+mSW
+         VZGzc0uiXwxQRqxg9x5d+z0adw4To4sCO8hVnZs8kILlkuqVNnMQ6iDO6R4XXFDxRqC0
+         CDCLLu0REM/MgxMjf2DOOC7zAPTzyQo9Bkv53LykO4KVK+gtuqN3S/jZ7m7saS0vAG+t
+         i30hrDGFDN1agw5tPTs/sYl2REZHaQgf12zejd87Nq9JWkfilBG+iDXc5WJOsh2WWbkb
+         C4Ww==
+X-Forwarded-Encrypted: i=1; AL+hErFEKc5ROjq53oWUPiCuD47hAnGBhX+CeQnZ5qIvba1z6O2OgxNKUP0r3uAz6Uh7XDlbQYeL+sqTx6pxdMs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tUG4Da+/NnfIeZdtCQJdqSwI15Fp0F6PQzbLiTkJWiab2mghY
+	1BWLIWl4pWYCuSY0ZslEH/ff+2jiwdSlVbsTBBoKhscWyugrGJpeFjzF8HiNIhB0AHC8LEltlOz
+	5lBgJARDx40qcTQTIeEDCeD7W83ksuzgMcCE3MFc3PIi29835bxh9m5esr4MSLabEUg==
+X-Gm-Gg: AZFdTZerY6OKatZSESqQAmuyriVJ4dGdluPpZevm9EhHxAEslj9b5uEsbNufxZyUie9
+	OEJLFxmYwO7HWh/fqkaD+rziljjqNSKuaC0O55RdDBSSLdHa8c0eh8j8/2wwrKfm6zeOSdpfPeb
+	WVLaiVSzRXs2v78zCz+N8RljYlsFfTGT8xWXZlFSkELuZnthLNBUqCqZ013c8lD7B0FJl7Bt4Ia
+	UnbyfsZC+d9Kz/GOwpCkMliqbh9/+jJc+O2l14hvqnohxXnn0T9oiGYopVL+x5m+KbFbol6I+Vk
+	MvZsljZwfVeFxzXndWUCJYLdn5eUWX9eKoG5ZquFCCXVEiVAT3UTDHLlB5KNdjhRtIvecgWX7Vr
+	Usa6Fw1WbKUoqjrzwukBVrpDwVuvcn6dX+p3CIPUYOL84ofq2Fp8o/ifmwjLkJzq3dHijMax4T2
+	ccpQ==
+X-Received: by 2002:a05:600c:470a:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bb8893071fmr695053385e9.24.1796110205865;
+        Mon, 30 Nov 2026 23:30:05 -0800 (PST)
+X-Received: by 2002:a05:600c:470a:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bb8893071fmr695052745e9.24.1796110205347;
+        Mon, 30 Nov 2026 23:30:05 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm984228845e9.2.2026.11.30.23.30.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 23:30:04 -0800 (PST)
+Message-ID: <a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com>
+Subject: Re: [PATCH v8 04/14] rv: Disarm HA timers on the storage free path
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>, Wen Yang <wen.yang@linux.dev>
+Cc: Nam Cao <namcao@linutronix.de>, linux-trace-kernel@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] PM: core: Do not wait for a device's own completion
-Date: Tue,  1 Dec 2026 15:29:44 +0800
-Message-Id: <20261201072944.73205-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Date: Tue, 01 Dec 2026 08:30:03 +0100
+In-Reply-To: <20261130044335.31832-1-kmehltretter@gmail.com>
+References: <cover.1793900349.git.wen.yang@linux.dev>
+		 <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
+		 <20261130044335.31832-1-kmehltretter@gmail.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,75 +132,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-device_pm_wait_for_dev() waits on the completion of @dev when the
-subordinate has async suspend enabled.  That completion is signaled only
-after the PM callback of @dev returns, and dpm_resume() reinitializes it
-when the phase starts, so passing the same device twice waits for a
-callback that is still running:
-
-  resume of D                      device_pm_wait_for_dev(D, D)
-  ----------                       -----------------------------
-  device_resume(D)
-    device_lock(D)
-    resume callback
-                                     dpm_wait(D, async = true)
-                                       wait_for_completion(
-                                         &D->power.completion)
-    /* returns only here */
-    device_unlock(D)
-    complete_all(&D->power.completion)
-
-The wait has no timeout and device_resume() holds D->mutex across the
-callback, so the resume never finishes and D stays locked for the rest
-of the transition.
-
-ehci_platform is the only caller in the tree that can build this pair.
-ehci_platform_resume() takes the companion of its controller from the
-device tree and passes it to device_pm_wait_for_dev() together with the
-controller.  A "companion" phandle that points back at its own node
-makes both arguments the same device: of_parse_phandle() returns the
-node and of_find_device_by_node() returns the platform device that is
-being resumed.
-
-Return without waiting when both arguments are the same device.  A
-device cannot depend on a completion that is signaled only after the
-callback it is running returns, so there is nothing to wait for.  The
-other two callers, in usb/core, always pass two different devices.
-
-If two EHCI controllers name each other as companions, their resume
-callbacks can still wait for each other's completion because the device
-pointers differ.  One option for ehci-platform would be to skip the
-wait when the companion is another EHCI controller that points back to
-the first.  This would preserve the existing resume ordering between
-EHCI and OHCI companions.
-
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
----
- drivers/base/power/main.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/base/power/main.c b/drivers/base/power/main.c
-index 88a31e09e4f3..16506c1fac8b 100644
---- a/drivers/base/power/main.c
-+++ b/drivers/base/power/main.c
-@@ -2401,9 +2401,15 @@ EXPORT_SYMBOL_GPL(__suspend_report_result);
-  * device_pm_wait_for_dev - Wait for suspend/resume of a device to complete.
-  * @subordinate: Device that needs to wait for @dev.
-  * @dev: Device to wait for.
-+ *
-+ * A device that resolves to itself is not waited for: its completion is
-+ * only signaled after the PM callback that is running right now returns.
-  */
- int device_pm_wait_for_dev(struct device *subordinate, struct device *dev)
+On Mon, 2026-11-30 at 05:43 +0100, Karl Mehltretter wrote:
+> On Fri, 6 Nov 2026 01:49:04 +0800, Wen Yang wrote:
+> > @@ -607,6 +631,7 @@ static inline void da_monitor_destroy(void)
+> > =C2=A0=09 * pending, we can safely assume no concurrent user.
+> > =C2=A0=09 */
+> > =C2=A0=09hash_for_each_safe(da_monitor_ht, bkt, tmp, mon_storage, node)=
  {
-+	if (subordinate == dev)
-+		return async_error;
-+
- 	dpm_wait(dev, subordinate->power.async_suspend);
- 	return async_error;
- }
--- 
-2.34.1
+> > +=09=09da_monitor_free_hook(&mon_storage->rv.da_mon);
+> > =C2=A0=09=09hash_del_rcu(&mon_storage->node);
+> > =C2=A0=09=09kfree(mon_storage);
+> > =C2=A0=09}
+>=20
+> da_monitor_destroy() also needs rcu_barrier() after this loop so
+> in-flight da_kfree_cb() callbacks finish before teardown returns.
 
+In theory, yes, but I believe that's only relevant for RV monitors as kerne=
+l
+modules, since after return they can be removed at any time.
+
+Currently, we do not support that.
+It doesn't hurt to rcu_barrier() unconditionally here, but I'd say we can h=
+ave
+some cleaner and common solution once we support monitors built as modules.
+
+Or am I missing something else here?
+
+>=20
+> > @@ -551,6 +553,12 @@ static inline bool ha_cancel_timer(struct ha_monit=
+or
+> > *ha_mon)
+> > =C2=A0static inline void ha_cancel_timer_sync(struct ha_monitor *ha_mon=
+) { }
+> > =C2=A0#endif
+> >=20
+> > +static inline void ha_monitor_free_env(struct da_monitor *da_mon)
+> > +{
+> > +=09if (da_monitoring(da_mon))
+> > +=09=09ha_cancel_timer_sync(to_ha_monitor(da_mon));
+> > +}
+>=20
+> A handler that already passed da_monitoring() can rearm the timer after
+> da_destroy_storage() clears monitoring and cancels it. The RCU callback
+> then sees monitoring disabled, skips the final cancel, and frees the
+> storage with the timer still pending.
+>=20
+> A local stress test with 800 deadline tasks hit "ODEBUG: free active"
+> three times in each of two runs with a 300 us delay around reset and
+> once without it. I tested v8 patches 1, 2 and 4 on 7.4-rc5 with KASAN
+> and DEBUG_OBJECTS_TIMERS (up to five debugobjects reports per run).
+>=20
+> Could we initialize the timer at storage creation and cancel it
+> unconditionally before freeing storage?
+
+Storage creation only exists for PER_OBJ monitors and is trickier with PER_=
+TASK
+(the storage is shared with the next monitor).
+
+The issue isn't trivial though, since there is no way to distinguish an act=
+ive
+monitor (where it's ok to start a timer) and a monitor that was active once
+(where it's ok to destroy a timer).
+
+I'm thinking of another solution to track both separately that would
+keep all monitor types happy, it isn't exactly trivial.
+
+A simple thing would be to store some more bools in da_monitor (there's
+a hole in the struct anyway) and track whether the monitor was
+initialised and/or is being destroyed.
+I'm going to send a new patch doing this, I'll make it an independent patch=
+, so
+you're just going to need to use the right function in place of da_monitori=
+ng()
+after rebasing on it.
+
+Thanks,
+Gabriele
