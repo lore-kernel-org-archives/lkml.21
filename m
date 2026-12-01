@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134322;
-	b=GdDeLGzY7NKnyZsElAm+5qET7L2spC6LfJvC2Mr7iJmtHCaB+ksw524kYvHw7tHgBjma
-	 Ox98QfRPvoKFsfk/DbugfIaLQEr2pxQjVbZ4OVuPQJ51sK3c+t2nlJ1d6L4M9BvHc7jRz
-	 g0oofN8u7/rCM2SMyRibaeLzOf7kH2GQFuFnVqyfnYJs3mlZj64KHaIpg5L9YNf6WRVhv
-	 k5Xjlvh/NoPYamol+GrRcgscDlqqTmY+1y3xWkJpz/XI7P8QIQwTmH7UE4pggGR1zfFl3
-	 VcZPi1+3EptOkT9ht6RpaTVG1FLNKzVd0WhmT/3hYlHrVAqtXlZjYcYcuKpCqC74qsw==
+	t=1796134310;
+	b=eyxKiJ/0wjUi0x024dYc/OGjjgX6FZ6oQ/hOZgFre6Q5ATXM+h7sZlYpR9lGhAgum97k
+	 zVhKGAbX0IlMtSYMyveVj9rjSHJwXU7NRvOO+Pp+4Xi9U/MS+PQZ8/f5R6P4PdeTwzTMG
+	 qc5Z1YwePSfpWXapuvGgxXxCsfCgDozp6jZjCfH4tyxn38b2VpfEngmm6h8S7VJUEgmxc
+	 CDnPtREucQUeSfnFJhvxR5JvCFUSDeoLFG6kBMibMg9sbQaEKOS+mMNXQAoZtIWulvRsC
+	 PFiHHpdGdMPQq4VQ1WrfH5vVlSFlHu188yB9ipm6XX/lJ1xS4/d/CxQbBZcHnbVEugQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134322;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6VI39g7sAeZICqyV/ZmD7qTbJ/a1esjGMalG5O9gt1E=;
-	b=XVZlb2DKzZh4h4reV0BKYMxTjTitoLdAGtVV8DZfH32be/X3WpwG4xb5qxwQI1fNveKy
-	 97aNAeS4t3t9CxJnLABahinoLYxp+Y4ag79G5ASOR6NLhItzvkehMQcVUWwUMP3CTkeOk
-	 jywF++S7JFK5IbFsn4MAYypzBCm4+XSRHsatmzDuWNEd0SbCFmyHORl8YXaDvLmw1MXjd
-	 6cYeCdn3aUo4BC0iA6g3dQ9QlObmjbfcfXg/iehjk7cLNw98kKhNg9ZNa+r98hf347QNm
-	 97lqEfnVi0n2b/FBmcPcTbnMIT+MwONHOG3ZEpviA9J9FJ+1GGI+GAaOp0BH9teNo9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134310;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
+	b=LOW6JVY7A1vmxuwXW/RrbKQEo0olUxKBFjBHbzaK9aHaK4GqdVAuArHMMDNVurritkTo
+	 stYDWupaQyvYYE4YlUoPqWNUmPimXiFMIlESjoj4qRXKyiZtMHgPpR8N/HylwfwLoNS4V
+	 Xfd+sO75aFPdF868yY0F2/sfPj0A14wnk2CewkhIRITyMxC/eSlAwMmESA8T+6yIZHKRw
+	 4JhoLI6xajt95zADFON5+DoZV/N02nNqYIlkANSVnsdVdx9Klia7yIudNuuK5GHu1QLW2
+	 1fJvc6uvQRqV4PqXFEiVG/EEaN4OEfi6//F56c00gdpTtMXi+YZprHkAl/PlN/Uqx0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nJD9lcbI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="z/AJLfiI";
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A55B606A335;
-	Tue,  1 Dec 2026 14:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD885606A339;
+	Tue,  1 Dec 2026 14:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD885606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nJD9lcbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7F31F00897;
-	Tue,  1 Dec 2026 14:11:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134322;
-	bh=6VI39g7sAeZICqyV/ZmD7qTbJ/a1esjGMalG5O9gt1E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nJD9lcbIJ1nApPVvRJ8HbNvHTCQhC1h3fAVCrh4y+J4VPsxVKLDFacHcVwYoSTPKh
-	 a5S79SoYiePvSMo2MpNlfd3P7Qr73233XsXV0miyXC4y/gxGtQzgdSwgsuhK3Ys85M
-	 cvBY4+lqSBL3dmPLge6TiND4ijWjLYkLj4+yUIL5cOCJri1KE9ZHYxYRp7lnY58cRG
-	 Fu8ahYp6pG6wFpj2UVnTgPumElZIzvlMbm9pinI/JmEx4VpgcdezSRAmE9+8iiv7Tg
-	 cOMWQPunT6DJoLO6/pMgHYxYhEbdINKiK66RpZ3B4BKmwgx0KmL7X7/kO6xH2Q0Ere
-	 EbT/mfwykUGJg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>
-Cc: Jinchao Wang <wangjinchao600@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Thomas Gleixner <tglx@linutronix.de>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Ian Rogers <irogers@google.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, x86@kernel.org
-Subject: [PATCH v21 02/11] HWBP: Add modify_local_hw_breakpoint_addr() API
-Date: Mon, 30 Nov 2026 02:02:54 +0000
-Message-ID: <20261130020252.32126-3-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261130020252.32126-1-mhiramat@kernel.org>
-References: <20261130020252.32126-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=z/AJLfiI
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jf2rK2xVhzZy;
+	Tue, 01 Dec 2026 15:11:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796134305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
+	b=z/AJLfiIfNLkYbSJCTo6rqaYJ7Ujvihsh4V8NMYHjrPfpEp1701sInwJgelKNXibZ6VSCe
+	Pf2kT8m7Uq4hILlW1LwzLjVKlfwJU5EMUjSpSFcZ1bGu8QpOi/x4ut/2M+tXocP2lDaHBv
+	ksFioWCBocaOH2LGwaQgNyaFIxyRnq1B68kLH4PxWOi0aDjRCdNz11BJq5s/YweXW0Wscp
+	dghTVWC15sLvJjFMV/8L4dZf/n+XxsorucpLZ7OjdZ28eh0U57nqvv4Pz5G0x2XIz3HOOR
+	BncBCWunSB4UXkWcGUdrrevwERrZ/Zr9pQ2fsptYlKarzlA3U/3oNm+muyPP9Q==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	netdev@vger.kernel.org,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	cratiu@nvidia.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-rdma@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
+Date: Tue,  1 Dec 2026 15:11:31 +0100
+Message-ID: <20261201141133.1747734-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201112031.2657332-1-dtatulea@nvidia.com>
+References: <20261104195241.1883539-1-antonio@mandelbit.com> <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com> <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com> <20261125215233.3422038-1-dtatulea@nvidia.com> <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com> <20261201112031.2657332-1-dtatulea@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,161 +91,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jf2rK2xVhzZy
 
-Add modify_local_hw_breakpoint_addr() to update only the watched
-address of an installed hardware breakpoint on the local CPU without
-releasing and reserving its hardware slot. This is available when the
-architecture selects CONFIG_HAVE_MODIFY_LOCAL_HW_BREAKPOINT_ADDR.
+Hi Dragos,
 
-The caller must provide an installed local event and a valid address,
-and update other CPUs separately.
+On 01/12/2026 12:20, Dragos Tatulea wrote:
+> I was trying to reproduce this and am not able to see such a large diff.
+> Any steps on how to reproduce this?
+>
+> I ran 3 ovpn tunnels over a single queue, one TCP stream per queue and
+> was a very small diff.
 
-Link: https://lore.kernel.org/all/f9c49dfa49bdc57ba8c0574bc9981c1e581acf92.1785067572.git.wangjinchao600@gmail.com/
+Thanks a lot for trying ovpn out :-)
+I re-measured today and found why: my numbers were taken with the ovpn
+code we are working on, not with the ovpn in net-next, and the two
+behave very differently herei (we are testing GRO/GSO and other
+techniques to squeeze every single Bps out of it!).
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Jinchao Wang <wangjinchao600@gmail.com>
----
-Changes in v15:
- - Use WRITE_ONCE() for counter_arch_bp(bp)->address and bp->attr.bp_addr
-   in both update and rollback paths to prevent data races with concurrent
-   readers (e.g. NMI handlers).
-Changes in v13:
- - Add comment to modify_local_hw_breakpoint_addr() clarifying the early
-   update behavior of bp->attr.bp_addr during the NMI race window.
-Changes in v12:
- - Update bp->attr.bp_addr and counter_arch_bp(bp)->address before
-   calling arch_modify_local_hw_breakpoint_addr() to prevent race
-   conditions during interrupt handling.
- - Restore counter_arch_bp(bp)->address and bp->attr.bp_addr if
-   arch_modify_local_hw_breakpoint_addr() fails.
-Changes in v11:
- - Check return value of arch_modify_local_hw_breakpoint_addr() and
-   return error on failure.
- - Update bp->attr.bp_addr and counter_arch_bp(bp)->address only after
-   arch modification succeeds.
----
- arch/Kconfig                  |  8 ++++++
- arch/x86/Kconfig              |  1 +
- include/linux/hw_breakpoint.h |  6 +++++
- kernel/events/hw_breakpoint.c | 48 +++++++++++++++++++++++++++++++++++
- 4 files changed, 63 insertions(+)
+Same setup as before (Ryzen 9 9950X, ConnectX-5, MTU 1500, stock ring
+and coalescing, one RX queue with its IRQ on a dedicated CPU, AES-GCM,
+mean of 3 rounds), Gb/s:
 
-diff --git a/arch/Kconfig b/arch/Kconfig
-index 1163736de1f9..ce6fe06838ea 100644
---- a/arch/Kconfig
-+++ b/arch/Kconfig
-@@ -474,6 +474,14 @@ config HAVE_MIXED_BREAKPOINTS_REGS
- 	  Select this option if your arch implements breakpoints under the
- 	  latter fashion.
- 
-+config HAVE_MODIFY_LOCAL_HW_BREAKPOINT_ADDR
-+	bool
-+	depends on HAVE_HW_BREAKPOINT
-+	help
-+	  Select this if the architecture can modify the address of an
-+	  installed hardware breakpoint on the local CPU without releasing
-+	  and reserving its hardware slot.
-+
- config HAVE_USER_RETURN_NOTIFIER
- 	bool
- 
-diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index 3159852fd6b3..c9e3325f2970 100644
---- a/arch/x86/Kconfig
-+++ b/arch/x86/Kconfig
-@@ -248,6 +248,7 @@ config X86
- 	select HAVE_FUNCTION_TRACER
- 	select HAVE_GCC_PLUGINS
- 	select HAVE_HW_BREAKPOINT
-+	select HAVE_MODIFY_LOCAL_HW_BREAKPOINT_ADDR
- 	select HAVE_IOREMAP_PROT
- 	select HAVE_IRQ_EXIT_ON_IRQ_STACK	if X86_64
- 	select HAVE_IRQ_TIME_ACCOUNTING
-diff --git a/include/linux/hw_breakpoint.h b/include/linux/hw_breakpoint.h
-index db199d653dd1..bf65c7fffd99 100644
---- a/include/linux/hw_breakpoint.h
-+++ b/include/linux/hw_breakpoint.h
-@@ -81,6 +81,9 @@ register_wide_hw_breakpoint(struct perf_event_attr *attr,
- 			    perf_overflow_handler_t triggered,
- 			    void *context);
- 
-+int modify_local_hw_breakpoint_addr(struct perf_event *bp,
-+				    unsigned long addr);
-+
- extern int register_perf_hw_breakpoint(struct perf_event *bp);
- extern void unregister_hw_breakpoint(struct perf_event *bp);
- extern void unregister_wide_hw_breakpoint(struct perf_event * __percpu *cpu_events);
-@@ -124,6 +127,9 @@ register_wide_hw_breakpoint(struct perf_event_attr *attr,
- 			    perf_overflow_handler_t triggered,
- 			    void *context)		{ return NULL; }
- static inline int
-+modify_local_hw_breakpoint_addr(struct perf_event *bp,
-+				unsigned long addr) { return -EOPNOTSUPP; }
-+static inline int
- register_perf_hw_breakpoint(struct perf_event *bp)	{ return -ENOSYS; }
- static inline void unregister_hw_breakpoint(struct perf_event *bp)	{ }
- static inline void
-diff --git a/kernel/events/hw_breakpoint.c b/kernel/events/hw_breakpoint.c
-index 7a606213f33d..ece65de6d19d 100644
---- a/kernel/events/hw_breakpoint.c
-+++ b/kernel/events/hw_breakpoint.c
-@@ -888,6 +888,54 @@ void unregister_wide_hw_breakpoint(struct perf_event * __percpu *cpu_events)
- }
- EXPORT_SYMBOL_GPL(unregister_wide_hw_breakpoint);
- 
-+/**
-+ * modify_local_hw_breakpoint_addr - update a local breakpoint address
-+ * @bp: the hwbp perf event for this CPU
-+ * @addr: the new address for @bp
-+ *
-+ * Update only the address of an installed breakpoint on the local CPU without
-+ * releasing and reserving its hardware slot. The caller must update other CPUs.
-+ * Return 0, or -EOPNOTSUPP if the architecture does not support this operation.
-+ *
-+ * Note: bp->attr.bp_addr and counter_arch_bp(bp)->address are updated before
-+ * modifying hardware registers so that interrupt/NMI handlers and CPU entry
-+ * paths observe the new address during the transition. If an NMI hits the old
-+ * breakpoint address before the hardware register update finishes, the event
-+ * handler will see bp->attr.bp_addr already pointing to @addr. If the
-+ * architecture update fails, both are rolled back to the previous address.
-+ * Callers must be prepared for this behavior.
-+ */
-+#ifdef CONFIG_HAVE_MODIFY_LOCAL_HW_BREAKPOINT_ADDR
-+int modify_local_hw_breakpoint_addr(struct perf_event *bp,
-+				    unsigned long addr)
-+{
-+	unsigned long old_addr;
-+	int ret;
-+
-+	lockdep_assert_irqs_disabled();
-+
-+	old_addr = bp->attr.bp_addr;
-+	WRITE_ONCE(counter_arch_bp(bp)->address, addr);
-+	WRITE_ONCE(bp->attr.bp_addr, addr);
-+
-+	ret = arch_modify_local_hw_breakpoint_addr(bp, addr);
-+	if (ret) {
-+		WRITE_ONCE(counter_arch_bp(bp)->address, old_addr);
-+		WRITE_ONCE(bp->attr.bp_addr, old_addr);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+#else
-+int modify_local_hw_breakpoint_addr(struct perf_event *bp,
-+				    unsigned long addr)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+EXPORT_SYMBOL_GPL(modify_local_hw_breakpoint_addr);
-+
- /**
-  * hw_breakpoint_is_used - check if breakpoints are currently used
-  *
--- 
-2.43.0
+                                   off     v2   v2 w/o shinfo
+  net-next ovpn, 1 tunnel         17.8   17.9      17.9
+  net-next ovpn, 3 tunnels        18.0   20.5      19.7
+  ovpn perf branch, 1 tunnel      33.0   44.9      37.5
+  ovpn perf branch, 3 tunnels     30.8   41.3      38.1
 
+("3 tunnels" is your layout: 3 tunnels over a single queue, one TCP
+stream each.)
+
+With the net-next ovpn the sender is the bottleneck: without GSO, every
+packet is encrypted in the sending application's context, which caps a
+tunnel at about 18 Gb/s. The receiver gets cheaper with v2, but that
+doesn't show as throughput. That's the small difference you saw.
+
+Our perf branch adds UDP GSO/GRO batching to ovpn (Ralf Lici's series on
+openvpn-devel) and other RX/TX work, which makes the receiving CPU the
+bottleneck. There v2 gives +34-36%, also with your layout. The
+skb_shared_info line is worth +20% of that with one tunnel and +8% with
+three; my earlier "+4-5% without it" came from an older version of our
+GRO code and is outdated.
+
+If you want to try it: the branch is antonio/ovpn-perf-next at
+https://github.com/mandelbitdev/ovpn-net-next (4a8182fa1798). It needs
+its own kernel (it changes UDP GRO too); the tunnels can be set up with
+the ovpn-cli of its selftests.
+
+The quickest way to see the throughput effect without ovpn is plain TCP
+with several flows on one RX queue, the application on another CPU:
+
+  receiver:  ethtool -L <if> combined 1
+             echo <cpuA> > /proc/irq/<mlx5_comp0 IRQ>/smp_affinity_list
+             taskset -c <cpuB> iperf3 -s
+  sender:    iperf3 -c <receiver> -P 4 -t 20
+
+That gives here, mean of 3 rounds:
+
+                                   off     v2
+  TCP, 4 streams, Gb/s            56.1   89.8   +60%
+  RX CPU cycles/packet            1172    664   -43%
+  TCP, 1 stream, Gb/s             50.4   49.5
+  RX CPU cycles/packet            1176    663   -44%
+
+With 4 streams and no prefetch the RX CPU is saturated and drops (about
+10 million TCP retransmits per 20 s run, 130 thousand with v2). A single
+stream stays at about 50 Gb/s either way, so there the gain shows only
+as RX CPU time.
+
+I can share the scripts I used for both if they help.
+
+Ah, one last note: for convenience I run my tests on a single host, with
+the two ports of the CX5 connected to each other and two netns that set
+them apart (but as long as you have enough cores, this shouldn't make a
+difference for us).
+
+Cheers,
+
+--
+Antonio Quartulli
+
+Mandelbit Srl
+https://www.mandelbit.com
