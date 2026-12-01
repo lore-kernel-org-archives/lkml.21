@@ -1,82 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122480;
-	b=E90QkP21dBIV+uPu5oNWOhPXkanqCJr8hXum1r5rQhc3t4n9Vq7yBBBsXI37Nkz58zj5
-	 y4CRpISOtHpsfPwl1T7ldhcGtqODi/vPoJdJ6ePVdwwNqrt9MvGxW8oRlQQGbEKW4Xwnh
-	 Ymt3RmVXcQO8s3q+KGYhTJ3iyak+Fdwy1+DErDTb2/L/XDxFq+mnWbXagtOG/rzpNo8V5
-	 0txlUVYst3ISj4snt9wX1lm9qTpzshWmMRZxA/hLkjTg3Frwsg0buvEmjtDbao6SSuRaN
-	 TYmQ35nhTuGBiGU9duJN2wtn4KConCLP7jzfCbZ5Eo9Bbn3ofnpAhX6U4U4HkUQXgMQ==
+	t=1796122527;
+	b=xL5pk8+8ZFAMEo+CJBtrTR0CmQzvGhZvtFGHnqlzvWIXnr2CxUDWNkOWtsk/TC7xMjLl
+	 vsGfZZfV1Z6VflB+67rH4uNr7ccR9IHtHQndyOY9s70sfAr7L8o+FHFdl8nbY+BOzjQbe
+	 mtitB3sXtknRlPi7VgLSWNZMyxviYbcLsR79u1DFvRgzAI2AmRIgitjUm7gSqQ9vbwibf
+	 vPGlaeBak2l1VQWXS05mYsH7YrNIOH7/ak20gKq0Tuz1vhD+LS0uNAtNfaHRs0HugEGDT
+	 WihM648npvHJIxtSfRIngjrn9a9YB5N/BR/A7SNFymodRf+lTglf62wY1a2wRFPbV5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122480;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hpTFI0fOkXITolRx5fQv5ZN8ZN5vSVZfXWbbBNS8kuM=;
-	b=gd3s3Mwca7flhgakqXhS524CJyxyuvBRnSrYJymUQaUth5J/Kl9aQus+XB24CLWtA70o
-	 o6yKGS+WOVq16cmCTjsFGD1puZ/tpFYAYAKdLR9RGF85/hOoVcoJ/4M8md1ZNjroyipc1
-	 Ia80Q3qgiI7oNidRvNMyV6RMqGiFF0/PkjJ7XtgQCUEoH8Cu9dUv1r2IqIctKJjo21GCO
-	 d5LqQuRLU+Ik2BFHAurMTjdWFZ1GFeQKc+NCzbeg/7q2f54QCVSvOgIEV8YOXROyAgxfK
-	 7oBnPXhHT5dO8IC482nW223+V33x+uOGP/WZeD0vpfA9pqFRw8NuaZ6Rqbd3Vj3M27w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122527;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LF/YpVFaPCLqhiWxY3FJ0YdOK88p0WMidBzOX2SH4Zs=;
+	b=guok/Nf18savUmCerCPFHukfI7EZi8im5pEmYWpHjgoq9q6k/W0Hn9Tv35ST5ELREE4F
+	 K96IhBZGodh6e4cds26SR3WLjvm428RhvULA2IBmY4mAvp6+tQSs0zhCrIqFYp2tmJWmj
+	 i5GYBN/kIq/+EL5JuZ4/K+KQIFEf0BX30OkNpsLFZC2d0mptiGRpMeVyeS0pIzfETlkkt
+	 owNRuV7M/bV4yofhew/M/fTBgpSp8Kg1dxmDfKUjwSi/1avIvtXSlGJJUzMKFloSLdgJc
+	 AWaPFxcug9WtiOWTPc4DQRtr/nc/aUmpzbwaSVfOYnXNipMyjbltcseyCiH6W4SO4vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=caDkCy9h;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxVxX0hP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C70606A31A;
-	Tue,  1 Dec 2026 10:54:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C70606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD3A606A31A;
+	Tue,  1 Dec 2026 10:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=caDkCy9h
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYZ0E1586012;
-	Tue, 1 Dec 2026 10:54:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=hpTFI0
-	fOkXITolRx5fQv5ZN8ZN5vSVZfXWbbBNS8kuM=; b=caDkCy9hVMpeePZJJsnH9l
-	3OLlMZIgIXkcCtrzX/BwbLejsH7e9Z1TNQHS12JaccmkRQddN1DEedg36opSRibw
-	q8P1gR7LQEoeGCB6QFbwH+uSfx/u0v3d18JbMmBV+4QeyVkqyMZEGNQkW1UcWVRg
-	iZ31XjWS2GpkyAYGI8IubIOhSVrB7v8xbW/9KlHUITqqV7f2biT3yVmNxGS4mylt
-	4iC4Isl776Tn58ghmZrR7L5S8M+7h/4T0G8C1O/HwRVN4gfmtZMiop99K8dgNQgn
-	9qdBT65mu4caY/KWwayElDS7+fCsT9T4kdzKq988Tx9OpPPXfYTeT0Bgvn2oZFQA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5v90f-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:54:19 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYOOE717026;
-	Tue, 1 Dec 2026 10:54:18 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvgwt2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 10:54:18 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1AsHJh11993638
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 10:54:18 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C4ECB5804E;
-	Tue,  1 Dec 2026 10:54:17 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 059505803F;
-	Tue,  1 Dec 2026 10:54:14 +0000 (GMT)
-Received: from [9.61.17.248] (unknown [9.61.17.248])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 10:54:13 +0000 (GMT)
-Message-ID: <b890e4d8-a1fe-48f5-b578-4d4332b16dc6@linux.ibm.com>
-Date: Tue, 1 Dec 2026 16:24:12 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxVxX0hP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9271F00893;
+	Tue,  1 Dec 2026 10:55:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122526;
+	bh=LF/YpVFaPCLqhiWxY3FJ0YdOK88p0WMidBzOX2SH4Zs=;
+	h=From:Subject:Date:To:Cc;
+	b=IxVxX0hPrgPh2zpqcLFvxshwUcKZgJjaNnZ03uiA4aMNcDkMQ7BS3mbjK4ISgBlL6
+	 LWf6eZxv4lMHIYoI2d5VhsM6tnNhtjXuWVtdQAaLrQg1ZiloiEaMj1pCiggsqzd9El
+	 zYORjp8nmjsZMLHr7oU5b7KevKuUoUSN0Vsykl49adAbCQfOslOnZ0jrEXjhI+Hbes
+	 rHRvDXyIolNIvcxAhMvABEnOR9b1SUcIyWeoS6OpTkbGAkf9Mqw4Mf6TtM9Z35QlHJ
+	 CMRTxpaDNl9PzurcNpFVjpHuWjkVzucIY/dVr1oP2T1v+ZJf8vvwzdt7DMddbwkhb+
+	 LqKaoSYMn1c7w==
+From: Yixun Lan <dlan@kernel.org>
+Subject: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
+ logic
+Date: Tue, 01 Dec 2026 10:54:39 +0000
+Message-Id: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,82 +54,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] blk-mq: take quiesce_lock when removing a queue from the
- tag set
-To: Mani Tofigh <mt4022@columbia.edu>, Jens Axboe <axboe@kernel.dk>
-Cc: Mohamed Khalfella <mkhalfella@purestorage.com>,
-        Keith Busch <kbusch@kernel.org>, Ming Lei <tom.leiming@gmail.com>,
-        Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>,
-        Josef Bacik <josef@toxicpanda.com>, linux-block@vger.kernel.org,
-        linux-kernel@vger.kernel.org, tz2294@columbia.edu,
-        stable@vger.kernel.org
-References: <20261103-blk-mq-del-quiesce-lock-v1-1-04aa29a481f6@columbia.edu>
- <b7d03393-79a1-4457-8ddf-e0d141e4b3e9@linux.ibm.com>
- <c0a08333-c236-4e41-867f-d94bc34ede6b@columbia.edu>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <c0a08333-c236-4e41-867f-d94bc34ede6b@columbia.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: UMBwzWMNcJt2WC5r78kH0AE8aPIyLkoW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX4hfcCPlgq+jv
- /78VUgAKDWa+3Dctl4JdVP6xfaNJ0V38GKqDPZC1RLy9EaloeYdS62AsZDyVwtmDmAY4f2TcWHD
- 9P4Aqfhw2WnUyc6OPIePtCrn+k8H7XA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MiBTYWx0ZWRfX9/MvTX8DJwZs
- nhkeU7tfSlkk3phTUXNWh0PMTpsliPdu5G3gRnFXPVHiiF0kJ5n67P1K/Gq2CmLLA4hQqfUfPMa
- el/Hp3dsUQDXK4uiBQaUZ5psAPLhz9K5Vd76LWTMLpGMi2RCXrkuRWrn2UUb9ATUAemKxtulX0y
- 3yg4vN9AcBV8QhtA850Tqql2GlpawqpEXKvRuvixQOhKGNbrSdH+f97MHV/VbH76Au2FgPAY7WY
- yFSaSXpIhkcL2iSwD5Cdzj6JZj75PNA/LVWZiHO7tJ2GiyRFb/gJHk5SgcZPHX8mm2q9BQ6q6KL
- z9X6rIIsf/N8uTpoDoQHbdXPC9FkC1fyRyAxvn2t4JmKkSMUSkpcKs2XL1im4KPkBooeHld9ojC
- up/6Z4Um8Nwtl8GZ086DJwUNoxzWQO33pn15O4R9ZTLDacZrQ/GOljUZQPaL+jhSDhuaxs3G7lU
- xEshvzw/evH26cxRhyA==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0ea75c cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=tfcsQkEWQEu4_Em8WawA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
-X-Proofpoint-ORIG-GUID: sNNwgezwa5t3-yNzCqSZ1UVQuJ2Dkm0j
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010042
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22QMQ+CMBSE/wrpbE1bKIiTg6wOOhoG2z6kYkBba
+ DSE/24BY2J0vMu97y6vRxaMBovWQY8MOG11U3vBFgGS5ak+A9bKa8QIi0lKKCYJrkJsVSk1LvQ
+ DS+BJoqgSiYiRv7oZ8PZEPKJ9dsh2W5TPvu3EBWQ74sZkqW3bmOdU7eiUf7ewnxbni7GgXHJFi
+ jgq1KYCU8N12ZjzhHfsA6Dsz0znmZiHqeIpicOIrr4AwzzQwL3zH2jn9fkwvADN10KuHwEAAA=
+ =
+X-Change-ID: 20260901-07-k3-sdhci-fix-ce577d1db7b6
+To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: Long Wan <long.wan@linux.spacemit.com>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Hung-Chun Tseng <alan.tseng.cs@gmail.com>, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ Trevor Gamblin <tgamblin@baylibre.com>, Vincent Legoll <legoll@online.fr>, 
+ linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ Yixun Lan <dlan@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1549; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=btsMh3oSeW8GpmEk7q+l/56lXfnZPnFviW+LOrxyEUc=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrDqd9gtyh28/xbIwoQMIy1aokSt0mQHUIpRS02
+ AXjwPZZRBaJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw6nfRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+0seg//YmCQVGgIv8CSmTIm2Jc7j+Uh9FT/bkYwIp0alag1D9btnmLjW/Yts
+ 8BN9QpMrrUS2oweN4bUZD89P04t1Rg6ckzgyrokIOGiRhcvGTIklJEHv7nKr7D/fpxyxfGH1JqI
+ gg9Q71uQNykBbgSdD8oSVFtrYAZ0cdwAXYNyMDSv62HIAIE1DO0NmqAMPTbUZwQvl/yPU23H6Jp
+ GPTlqWNy7s+bXqF05CSY3tRHMTaZV5Eq9eRC5QFeJtcC/9Qz8IsY1lku861xfPWDzNT1ty/EHen
+ 1Xi9fuAY/A1op1QuS0cgj1Q2BKsQ/hMynPlplgT/IeEa5FB8QnpWCaKQ36iYlXJPr26ZohukRO0
+ M0zAc1f55l2cddQ4tw5NYLtU/UDUbzinH5GJxFgUAYBHzi8KesGsRPVaV6FTkVNIkBW5zSQCKrD
+ a1lp1uwbsLDOv/7h2goDopKoQZqISSwkOAKRJo/HZ1dQ/hZUVXtUv6VAL5BNVBzRxIjxs86skVQ
+ /0E57053FWc4uDEtceHJ3zqNCCas2Pxtvv7qte91KdjKX/e8pCTjslCGRgVYUP6anx/lcU/yaLb
+ 4mJy9718Smaguuse8+X2Op/rZeJyKPQ6jY7Z5IuHMv5pgODXEmsE9f3gAh0iq8Jhrr6BAjeoxib
+ QnJemQDlzRVGAo7myba8LpvL2aE3Rc=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-Hi Mani,
+This series includes some bug fixes and improvement to
+SpacemiT SDHCI driver, which relate to pinctrl, PHY,
+clock, tuning logic. Most of them are quite independent,
+but put them together here for people to easy review.
 
-A gentle reminder...
+Reason for the RESEND:
+ Rebasing on top of "Introduce tx delay DT property" [1],
+it would make sashiko bot fail to apply [8/8], so decouple 
+the dependency and resend base on tag v7.4-rc1.
+ 
 
-On 11/6/26 9:47 PM, Mani Tofigh wrote:
-> 
-> 
-> On 11/4/26 8:19 AM, Nilay Shroff wrote:
->> Now that set->quiesce_lock serializes both traversal of set->tag_list
->> in blk_mq_[un]quiesce_tagset() as well as modifications in
->> blk_mq_[add|del]_queue_tag_set(), do we still need RCU protection for
->> this list?
-> 
-> 
-> I don't think so.  The quiesce walks are the only users that don't
-> hold tag_list_lock and I didn't find any other reader of the list in
-> block or drivers.
-> 
-> 
-> I'd like to keep this fix minimal for stable though.  I'll drop the RCU
-> and add the __guarded_by() annotations as a separate cleanup.
-> 
+Link: https://patch.msgid.link/20261125-07-k3-sdhci-dts-v2-0-a069659ba025@kernel.org [1]
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Changes in v2:
+- Fix clock defer probe error
+- Fix pinctrl state check
+- Add macro for tx_tuning window limit
+- Link to v1: https://patch.msgid.link/20260902-07-k3-sdhci-fix-v1-0-b15c5d0f64fd@kernel.org
 
-I just saw that now the changes were merged upstream as well as picked up
-for stable, are you planning to address the above comment? or if in case
-you're busy, I can help fix it. Let me know.
+---
+Long Wan (6):
+      mmc: sdhci-of-k1: No pinctrl state switching
+      mmc: sdhci-of-k1: Improve power control
+      mmc: sdhci-of-k1: Configure PHY mode
+      mmc: sdhci-of-k1: Use finest delay granularity for RX tuning
+      mmc: sdhci-of-k1: Improve RX tuning window
+      mmc: sdhci-of-k1: Implement SD clock gating for voltage switch
 
-Thanks,
---Nilay
+Yixun Lan (2):
+      mmc: sdhci-of-k1: Handle clock probe deferral
+      mmc: sdhci-of-k1: Drop duplicated voltage settings
 
+ drivers/mmc/host/sdhci-of-k1.c | 84 +++++++++++++++++++++++++++++++++---------
+ 1 file changed, 66 insertions(+), 18 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260901-07-k3-sdhci-fix-ce577d1db7b6
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
