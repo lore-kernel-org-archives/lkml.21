@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155135;
-	b=BFy/5mSU+6bzFJuSLUkqKbISPHYwppa3ITQpXEhdcLIYUWsHXSRZoYe+AFwI0MMwsxFv
-	 eCpFzEDBy+5GQytppM5GTU5Q0xOCD2WU14HSG8qhhFdfspdc3pB5PxcAajf0khtHMLzA+
-	 JaTytcygobyWZkD+gBy9FVALXfFcRO/vNDbQvOGD5owezMUlJCeBKfy+HLGVMII1t/wo2
-	 FsgUcZhZRyczuIZ+u5LZ7af7ZcjgTXDEcARzIKtsLODmk2tTb5RZk1ZIPXRZXqHrI6Qox
-	 5kvHx7fZlQJLbOylGdlkudXmdrNOq9Ku+b6frWYI4wi++Je5WgwwndihZCCnQGnhMHA==
+	t=1796155203;
+	b=vjKXO1ooHovWOVABtK5Ux4GCalwe1uAax1w8cDbBqT1NXHRj3mWAOhP7yTOAmPJmlJhG
+	 pQyTw7SpjnMpRX71bKPp+2QcO5JpU4a2f1SFfzBjT9cwhMNSR3zlk6kcvy2Kt4bUh+2an
+	 ObLiuMtSQB5ry2KtJ1gws6OKTFjpl4u5KhBtopJCiIt/AUjyfYucx63inQiYiGDdTc4gz
+	 z1a7WcsFThwLFObDi7a2LUXTk+MwnGvS2NMniAAIZJTEsHSoH+yFcpWoUiZHbYGnli6Fb
+	 /MvVVMAU6j3c23mP01adgcsG8Q7qsgeSZyvOntkQ43HnAP9KM1yi0QSdXOiL3TcT7HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155135;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IBsdw042TwdwMMCXsiAJIOgGI/BJqZTt/1yVWIuT8yY=;
-	b=L21HFutw8ULzDBoJ7slt/NoA2ZabrUmOuEfpyJ9z02rvOA3F9PPRvqLEFy52p1UABBBE
-	 3TnLGpRj7N5s91q3CTYheO+C4BUud1HEkeDID5kxU5++Jt4NZea/IzSEEZ4LwgOp6Y1Di
-	 2tpBXQsiJH8tzHlrEJBGpi0qFabfXpGfe56SjbR3AgEjXpah8LmR9mpNHsiH4f/apPP+Q
-	 jTm5Xoc+Wc3zlwjmNUu4rtrtSvgMFnBeOXdm2wevD6t3/7Hxr4b417/Bj67F3++Ppv4oK
-	 oChgQB70S84hronsXt82UoXmqYmlXqFZQDCvPu/TVUsNKPuqasVxdMTf/nYo3PjX0QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155203;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=BVu6WuYHmXWqFG6rmJrh5qNjygWvWFc6aRHpzYRzMrA=;
+	b=OhqXfXYlAhugeJUr+a+Mmt9Ul5MRjSl4XXIZfqbzzlrtMhGe9UKu3dIH7csoc1PM7cGv
+	 aCxEq047UzZ8L2cz1LRRAwf2tdIjiPgvI72MrZhazTS9F5PJmMzcqiMdDJQId/qWd4eMw
+	 3reesAgYq7tsHv0ApdDCsBne9z4nYiM8z8oYLVfMy02xgL8wJv6qNu7UWS6Q9lbUgONnr
+	 +Tq+3PPP+5y4m4HkNnNuMcDZpTZNNh1NtKq8j2s7wICY1Yzwh6xREVYTJs5x53P0R6OXX
+	 j5bbDz6W/dmkJzRBDmbGfmNSigSbZwgfgYNaVrmDpDalDkUlbcu9Qn8bjZj47JLuOUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogQSAyJj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sMPEt1+Q;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D3D6F606A31A;
-	Tue,  1 Dec 2026 19:58:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474DF606A322;
+	Tue,  1 Dec 2026 20:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474DF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogQSAyJj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4D2D61F000C1;
-	Tue,  1 Dec 2026 19:58:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155135;
-	bh=IBsdw042TwdwMMCXsiAJIOgGI/BJqZTt/1yVWIuT8yY=;
-	h=From:To:Cc:Subject:Date;
-	b=ogQSAyJjPiXu9UH/onHxPTE368t76Sv6AOjmTdlnvMg++5SzieALzhMVjy31Ylz78
-	 qZNSRK/R8h+onkoC4NZMfEA3CY/ydlNOlN7KePG2jJu/zvTFakoscX9Gy+ZejD7Sq7
-	 ppfwrWIx2wUzJO/iYP2kJAndgAANvFQ685xLVS4m/5NLEgNDNAk6zU2bhiRPTA1oHD
-	 x2dClCOti7MUwym4zBgrpX5n48RdxM3kNZM/f6/t+DYYpnBqCjwWe081VXAgMYVVXi
-	 UoVA44bp91+TNxv2gizv2SQ723nLQ54UDgXGKjnw7q9zoUc6OYrDwdIC5LY11PqWgo
-	 8SRZLz5/iKY1w==
-From: Joel Fernandes <jfern@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-Cc: Joel Fernandes <jfern@kernel.org>,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH v2] rust: rbtree: remove redundant comparison in find_best_match
-Date: Tue,  1 Dec 2026 14:58:47 -0500
-Message-ID: <20261201195847.3692425-1-jfern@kernel.org>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sMPEt1+Q
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 2E9C240E6C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796155202; bh=BVu6WuYHmXWqFG6rmJrh5qNjygWvWFc6aRHpzYRzMrA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=sMPEt1+QvHDmhd6B57NpT9fXZ2tYtV3YkktirPthj145g+FM2tRfjq6Z6zarOpG4d
+	 h6dU4fMM8aJblj+hVcy6i9TViumxNBmZ1NceL+y4Wc+6Aty7eaIKX+BVa4lGqXmbVt
+	 ZvTj09kmW6oHbPKTm8AQkHyRwviIm+8WCknU+kuStFhnx2UFpxcMrPkl7DOZ9ohEpJ
+	 dD/r4YmDDiEeC4NvIJkB+OwMJP49TqzbIRPsh14JItiSNPN+7MD1TUNMME8EwwXSYt
+	 O0vtQug+4/JEPL3o5/VAaEX9LGVVZ2UDID6nqo7+GcnNSCp2CX7EK6GLh2K4azjwhZ
+	 ZH2368/jXxt0Q==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 2E9C240E6C;
+	Tue,  1 Dec 2026 20:00:02 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Kayra Cizmeci <kayracizmeci@gmail.com>, peterz@infradead.org,
+ mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+Cc: dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] sched/docs: Rewrite sched-eevdf.rst
+In-Reply-To: <aw8gKE2wbs2GD1cu@scheduler.schedules>
+References: <20261114183618.56111-1-kayracizmeci@gmail.com>
+ <aw8gKE2wbs2GD1cu@scheduler.schedules>
+Date: Tue, 01 Dec 2026 13:00:01 -0700
+Message-ID: <878q28g4am.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,57 +70,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-In the Less arm of find_best_match(), the current node was recorded as
-the best match only if its key was smaller than the key of the best
-match found so far. That test can never fail, so remove it. It saves a
-comparison and reduces lines of code.
+Kayra Cizmeci <kayracizmeci@gmail.com> writes:
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
----
-Changes in v2:
-- Add a one-line comment explaining why. (Gary, Miguel)
-- Collect Alice's Reviewed-by.
+> Gentle ping. Peter / Corbet or anyone that is willing to answer.
+> Ugh, even pinging makes me feel bad. If I did something wrong on the
+> patch please let me know :-).
 
-v1: https://lore.kernel.org/all/20261121131618.909529-1-jfern@kernel.org/
- rust/kernel/rbtree.rs | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+I'm happy to apply the patch, but really would like an ack from somebody
+in schedulerland first...  They are probably as busy as everybody else
+right now, so patience is warranted.
 
-diff --git a/rust/kernel/rbtree.rs b/rust/kernel/rbtree.rs
-index 6fbd579d4a43..662485efa8e0 100644
---- a/rust/kernel/rbtree.rs
-+++ b/rust/kernel/rbtree.rs
-@@ -493,7 +493,6 @@ pub fn cursor_lower_bound(&self, key: &K) -> Option<Cursor<'_, K, V>>
- 
-     fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
-         let mut node = self.root.rb_node;
--        let mut best_key: Option<&K> = None;
-         let mut best_links: Option<NonNull<bindings::rb_node>> = None;
-         while !node.is_null() {
-             // SAFETY: By the type invariant of `Self`, all non-null `rb_node` pointers stored in `self`
-@@ -515,15 +514,9 @@ fn find_best_match(&self, key: &K) -> Option<NonNull<bindings::rb_node>> {
-                     node = node_ref.rb_right;
-                 }
-                 Ordering::Less => {
--                    let is_better_match = match best_key {
--                        None => true,
--                        Some(best) => best > this_key,
--                    };
--                    if is_better_match {
--                        best_key = Some(this_key);
--                        // SAFETY: `this` is a non-null node so it is valid by the type invariants.
--                        best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
--                    }
-+                    // Keys shrink as we go left, so no comparison with the previous best is needed.
-+                    // SAFETY: `this` is a non-null node so it is valid by the type invariants.
-+                    best_links = Some(unsafe { NonNull::new_unchecked(&mut (*this).links) });
-                     node = node_ref.rb_left;
-                 }
-             };
+Thanks,
 
-base-commit: 18b332441bbf59fa537929fe390238e137a6caff
--- 
-2.54.0
-
+jon
