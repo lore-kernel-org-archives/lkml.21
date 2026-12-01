@@ -1,92 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149957;
-	b=iYbvhKe5qlZLksQwfEtr/fJ2Fig7zdwx59VSHJCCskA4OEUVo5jv7PsYKI6l50X/8zmE
-	 7UTuYg8C4jlOJJNLxMTbujCuEHBZ21IaB7tA+iTt/h/3L5phRTU4SSEuDz5z2/wH0hF+t
-	 RGLoPNjJtEAh8/q7v/IiWMULthBGSK2sb7ajQHGdGw2jgsEIBBp559080DEpA8pLtv5FU
-	 34BiiOpxNPrtJu+2V2bHE+/NBH3a6pW9oRyGtNuura+aDtDa4jQgQfODyZPOGEfEkzh0u
-	 iPpGPtmxM1QKvVDHhv43B+FJ0ljSP9wthTMIHoozd6NvSOVUcuxQH6GLzPOOb7PlZhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149957;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796150039;
+	b=shtM4jSIWWQEdfYRmrGS0TaL2zPrjTMygAvdlxunm0W83XQr5JvPdQye1Na8rjROk07R
+	 jBudBgNBl2KQUuQnVvynq9iZos0jIuHZ4E/kClzZ8KwWZRr7+cAXeNXuX1OpDLFat6bDn
+	 co+VVsvGQbN2kf/Y2tq5+eS7MDfb3ZriEnDhtBfBsmhOe3cPbDqcQXyzi8KqqVwYB1rfj
+	 B3N9+M72g945+IMYiKmruBqP6uay+Y6EF37tdNjFfmW+ef2QriG/gPhph0Jm11TyDXP70
+	 IHSsAG8ufYKvXonuP3jzXGMETaCSD3eNxRBI/Kb4ozv47thqxNRIYUZaUU//Tg97iDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
-	b=37CHkK0cugJSz5msmG570kjdPTYaIYj+I5IxWVFUUhL/qGlCFDcwvHVPSVUYdrz91M0t
-	 486OqKpDnCy3MWLjtnJno4DTnnTIPYOe9frYUB4te6xG0sujyZtu4ldI32m6tjOKEYfUI
-	 drBBnSQW0qBMubiQnmYUKjNV5Dcm1lEV73rLOdi3fhCc03cQZCC8J/eeS2bzbGmCUgJgE
-	 QdVOiFwTdvo5dhqE6LxF2NcKwfrxmF5DZFUkaiNXKPKw6WEZinBOrk4a4qQA51R+39maw
-	 dObbhpQ0n5+jF1OtAHnOS7RXR6DASQFOcDBv6VYX0XcwJVBCWdPEWpv9GIM+Hj8RciA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
+	b=Tf0IWx/WxaNCLdc4NZV5LTvsdnUv4H2sEiQLnpf65pb+Aytqjqa73fIdIFYqAPRv1L1F
+	 bqibTO396zg0Y1qhrwb4qsyQP3mOrarMsNaf/tz/B2vEgYlP46qigNGc9pztc5toysIIp
+	 ePjO2WVpWXiC6AOAhAPLGOukJXPrRWMdUrtjgCG7pR6N5FKnb6hrIUhrpKuI/VtI98Ngr
+	 1e/GTkQML8DacZS3Urwtv+L2NR5osCyh8OMfyrvPPLJO19R53QSeuNpl9vfERl4sCk6Vy
+	 u7y7kap4s/h5Y4duNG1JRTDSPnHl4Pk0xMA+Dp522sHq9jLBkRjr7kSEJsf/6MAJczw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8;
-	arc=none smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwlSuF4Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF732606A331
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF732606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D425A606A331
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D425A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2dbc0a8d4so4056882137.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:32:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwlSuF4Y
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4c8472c01so7651917b3.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:33:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796150038; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TyENjcUXbnH7SrjZzS3U+KJYEIV8QDBbQLKDV6ROo7Xj8/l5B5fqefRyjULpWDvnsg
+         9soqrtOC3Rz3dWggekvURKj7etkPlIWg1ElcDHtOEKKPY+Po0qaIzpFsk43OsIv7gERD
+         /BIp4IP+0+syCqR2i9wbsFaI7/MwvOL0HTnSVanFlNTiA6qLw4qiHl+nTFK4i8oLQ2ND
+         h+c1sjg8YQ8XxU7lSoEJeBW0T0l0TPAXklyd8BIveXHE4sKdwaBErzi0UW+NSegsI7Ll
+         9bCmMqjKMft5uyEzuHRr2j2ul6IOMjhtaoqjwjHMtHUjTG+tMVkdPWp+DX79bwYD7Vds
+         S3zw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
+        fh=U/AQ5DNfmtK9IQz4V8h1JE9ERNFBPdUZ+m/DqoB1wMI=;
+        b=fTlpKAAMd1CFPVvtFctY4nabVsldrgd+g8LqkvHqFblhx2fuTYSGt7JWpgjCzY6zCi
+         YTdriDNtd3xerluBTAa2UIBjbMGYRLAlOg+BrjmupuHU5GMvPET6SoKqAbc6pxAWTwKV
+         CQwX+3KW3zjnlB5gbM0wD4E48QfqnxPFlnE7Cdv8PZ7sMUnra27UGrKGb/VpTcwqNeBp
+         aLDKg+54DeWeSUdTpd3oA2pYq0Qqz+NNnP860zsyUDAUw2g3ryHfhXZc1H6nvZzl8spM
+         PAQYH1MgCp/odSwRF093cOnFcx8xAp/NuNlRLBlwWqWbqAUpQUMc6EhCTq8nZe1lJYy6
+         Y4BA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796149956; x=1796754756; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
-        b=fqFFfPC8srDfkMa+ipXrz6Ovrgdlrc9+Jd02QEl2N7efIXdJBFHVD3cT8XdtFZnfV0
-         P2E8FqRikBbN3XxL/zIskIJsenf7qVA3IRg98tNBHsUJGHFA0oYYTh6JyxbgS2i0/Rvm
-         VBSPCXADlxtA+CZWzw0ng+VpNe4vnSAjMAzj7nxxWDI/td2UC390n5ziCVb7JU100Ikl
-         aE+lrYbEM59AAzVfIUp1/5sZ3iiXv8S5RpcxdA79n07CSdW5vXJlNRbRfNbKzYELYG8g
-         I4c4F3SBkFOKeWFQ489dZ9vVnUC7/+/U7bCB9dwRoshluigW52jmYzTF/+y5Bp63fG9w
-         pfZg==
+        d=gmail.com; s=20260707; t=1796150038; x=1796754838; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
+        b=lwlSuF4Yr3CBt3G2IqezRpgMbSMb4M2E+sYgy2ujLZMpqeLIPvh44TO95W/R/qUgD0
+         sq2h0ZxAKLjPmTP04x8itu0izmae4r3H79gEay5PP54vxWTglfOgcZQhYS+F7T7ExjDm
+         +UnlhqSCXzpi1wHS7+lbqUg7yQ/0ycgdbPkTWfHWIErVFytxatZyeKTh9Rq1NiV5MuSF
+         02C3GHL3RA3BZQ5dfcv3ODzV6s7C5XZiylEXRtqR2VegPZiYrSGQupQeQJAbQzD5R0ND
+         +MDa4kFmxuO4syC2ol490Q+j0NnXw2r/aQt2KvOUIGP1FdNt9JUFNdsrHc0q9vtet1jm
+         rlXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149956; x=1796754756;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796150038; x=1796754838;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
-        b=B6qNUzwapSvD4smN5fEYYuryBP4HgL7NJltlcsZdoh+HEO8duk3GioZeXYycKvdWH2
-         kthvA3ZKOkrsxI5ihwAZYSLipgRVYMBcE0rYF+dBLM5ps3M99f7z3fgNmWuXVImE1iC1
-         G/IkHRzdhxSbeXPwaMkmY78Sm0gUjgnLDeg+EpDcUSZa6G+8+qFO6F7nFVhfbCFRsKvG
-         Xz4ewKo8RfpAtmtG/5PoAbn/GrzB6jeffJAF09TMfqeC6hycbbbcHaMaZm/cwIVzerJC
-         j7NSPhFo1mP58L6jKU6sRsotsMRRGCbECUoQhk4YCWCK/SMpUzwuiFZ2cFWIscqgFc7g
-         HoPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFqXR/ebx9GRpesdp1p6+aEo+tNMEeIg2Q+LijUbWoy3nonu5R4nR5IxMubN6KdsWfDz2HyGEBj8MOWs3I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2wOTD5ggWQge4hfgNgiln6UWNHIN8U0vzEPkaUm0UICmMTZK/
-	QL/+ZblPWSlcnUf+FCGeLFYjmxQTcY1K/W6VVXYYd7YrpHB98itFS+Hm
-X-Gm-Gg: AZFdTZf6GcPUOFCAelMmrZHbM9susB6VbmhwP41xOh35SwX766Ujgv8ZGboQQnJi3IV
-	uieBiQTOKSmpPOvO0MmogMn7Uko/IoP/nx3tpeESNN3z8afC1UF8Uap1Nrw744jzuFYzNsKDQcu
-	FeyvQufbNM1ibujRpXCKVmTtIUkVaWMoy7mI+9NmJ4nS7q24x7txjUEuQdNTWhY9KYc6KZ/G2t+
-	zxMQZ/L7l0xntEKec7pRO5wa+cbzs91oODdCI8ludEAfNo8SfI8n36I0NKHXOIBKR5F6xZiSm5b
-	TDEk4sx9gF1CG+XHfTtu+k4qenS1+pnJv6AnihEEsrNlUR0/eDn8D7rgdG8B/LRyisP4KclAgiq
-	anNrecXap6A6Iwu5aPcYeGHtg48vpsWTgeR9cc8CpDi/SM3yXNNfKmKkPRypTQzvga2y5FBE/pc
-	FSXU/+MnBMVsj9n6kV+xmlLYEHgI9TKguBdNGgHMcZxw1C2SFOLXGR+y/RbvCjmySsTbt2OLHhh
-	06N3Zhkb21vQ9hnj1ktrGmEbhteEzmQ0TmCSJ3QPRz6NVwprqBprg26PZN6HYr3vu74+5kLUWMR
-	Pl2+PqXtwGbC+4khQP57AF9sQVryKvPiVRSB8A==
-X-Received: by 2002:a05:6102:374a:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7d7393a45bamr21522503137.7.1796149955627;
-        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7d76b74sm38968958137.1.2026.12.01.10.32.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>
-Subject: [PATCH] ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
-Date: Tue,  1 Dec 2026 15:32:31 -0300
-Message-ID: <20261201183231.34279-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
+        b=QLqYz1W+iAHlCb2gvPY4ui5nxcBSaH5Jr39R7QUTOmswChfbyHhtdE8wluBMYNk2yp
+         W5WrzFGUuHna1U4hsnUH2yutcCQeKmpBF76gVXzoMgM9sevIh7qOMliaWKcnYy4crsJW
+         0D+qswBUgZ0I0KhVYbCgqnpymgkBoAxkQZRQpvb7VQXAHr6znuFYEH7RubnY0QfBbIen
+         uqFRd4aayCNCkWP9agd7jpTMrZRjXIyoYZWuWxcw15TeRo0s/jjVZjggtRKOwwiObgFs
+         X6dmNx9zzZjtvvrTeljT5eZdad35A07fHs74pwMe9o1vk6RSdWHZIVUj6EBogEfCwpz8
+         joDA==
+X-Forwarded-Encrypted: i=1; AL+hErEfXkx0tlW8J+8aJ3L1z/YzZ370KuMKlnyhnRRrhmPh2xMgjKyFwJQ4pCCZJ7G0/ubZ8jMpJjRARZY1z94=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+eE3KCzpa8PjwgAPBYWIc0mFRFnOJhNxhTmb7t4hBUlTVKcLDv
+	CsMM7B6ES5DCpKf739uNcqLfmyEm58Qz0TPv7u3AJpoPGn3rsUU//Dd44if1I26f6R0fB3syLNC
+	wADa3RHN9muIm8MPGlZKEHqioVNjcH3k=
+X-Gm-Gg: AZFdTZelskiW0afCes/Duz67djX9UUwZiJYqljsNhcZs8GKfTDeUf/EAn8rUMYZOXe2
+	+zwrEjH27gOqxOXqsHzzmx3liYL/YROhXePa94ljzLaE7fV59gXWBfH5CT4nnBJjUTAjc73gJGr
+	oDmYcXTJ99sEw9WRtlrU2LyM4qEZvMIP+OFjwyPHHELGxJ5JQZ2OZubd3c7MCqxxZkKBE5jhQxi
+	9mkoXDFq1RXzIChYg7a07eHtaWyVLsmijDcKW2WZHlJ608L6EGCgdhLGqzz6KpVij46a8iWsjOW
+	qjxEUaMwVBeLl2zsoKB0LvJVKky43VNdnc9pW3Kz8otRrrcuUX8LSQNmHgml1jPsQAv8yE4Dd21
+	krklIBdpvX+p27npShFtopGvDjb4vT0QdBlM=
+X-Received: by 2002:a05:690c:e1d2:10b0:8b5:35e0:62f4 with SMTP id
+ 00721157ae682-8b5d1dd6f08mr21146217b3.3.1796150037624; Tue, 01 Dec 2026
+ 10:33:57 -0800 (PST)
+Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 12:33:56 -0600
+From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+In-Reply-To: <20261123033111.2349160-2-jeffxu@chromium.org>
+References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,36 +108,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 1 Dec 2026 12:33:56 -0600
+X-Gm-Features: Aa3M54p9br_xuffLYcZkUrnlvOgLyTJH_Cfg95cLx74BsMwT563Q-xAgLwfuMK4
+Message-ID: <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
+To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	Marco Elver <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>, Dev Jain <dev.jain@arm.com>, 
+	Ian Rickards <ian.rickards@arm.com>, Jann Horn <jannh@google.com>, 
+	Jeff Vander Stoep <jeffv@google.com>, Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>, 
+	=?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>, Will Deacon <will@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Allison Henderson <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, 
+	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
+	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
-(0..24 dB) and resolution 1, triggering:
+Jeff Xu <jeffxu@chromium.org> writes:
 
-  Warning! Unlikely big volume step count (=6144), linear volume or
-  wrong cval->res?
-  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
+> Move __GFP_SKIP_KASAN from GFP_HIGHUSER_MOVABLE to GFP_HIGHUSER so
+> non-movable userspace page allocations also skip KASAN tagging on
+> allocation and poisoning on free under CONFIG_KASAN_HW_TAGS.
+>
+> GFP_HIGHUSER_MOVABLE already skips KASAN because user pages do not hold
+> kernel data structures and tagging every 16-byte MTE granule on
+> allocation and free is expensive. GFP_HIGHUSER has the same contract and
+> differs only in being non-movable, used mainly by DMA-BUF, DRM/GPU
+> buffers, and non-movable HugeTLB.
+>
+> On an Armv9.2-A device (6.12 kernel, kasan.mode=sync), this reduces
+> 32 MB /dev/dma_heap/system alloc+free latency by ~80% (~59% alloc, ~98%
+> close) and improves an app-loading OpenGL benchmark by 15-23%.
+>
 
-Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
-resolution step (16 steps of 1.5 dB across 0..24 dB).
+The changelog describes this as a performance change, however for at least the
+HugeTLB allocated with GFP_HIGHUSER case this looks like a fix for a
+false positive.
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+Since the 25c17c4b55de ("hugetlb: arm64: add mte support") can be
+mapped with PROT_MTE.
+Anything that can be mapped with userspace tags shouldn't have
+in-kernel KASAN tags,
+otherwise it would lead to false positive.
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 4ec1f2a0b359ad..03f32af1d697d6 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2827,6 +2827,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
- 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
- 		   QUIRK_FLAG_DSD_RAW),
-+	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
-+		   QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
--- 
-2.56.1
 
+> Callers that access GFP_HIGHUSER pages through kmap_local_page() or
+> page_address() (such as ramfs, pipe/FUSE buffers, kexec, and RDS) lose
+> HW_TAGS checking on those pages. None of them store kernel structs
+> there; this matches the trade-off already made for GFP_HIGHUSER_MOVABLE.
+
+I think the main reason GFP_HIGHUSER_MOVABLE skips KASAN tags today is that is
+because userspace might use tags and has nothing to do with not storing kernel
+structs there.
+
+> Generic and SW_TAGS KASAN are unaffected.
+>
+> Signed-off-by: Jeff Xu <jeffxu@chromium.org>
+> ---
+>  include/linux/gfp_types.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/include/linux/gfp_types.h b/include/linux/gfp_types.h
+> index c1331bf0b239..bb54c7abfb02 100644
+> --- a/include/linux/gfp_types.h
+> +++ b/include/linux/gfp_types.h
+> @@ -376,8 +376,8 @@ enum {
+>  #define GFP_USER	(__GFP_RECLAIM | __GFP_IO | __GFP_FS | __GFP_HARDWALL)
+>  #define GFP_DMA		__GFP_DMA
+>  #define GFP_DMA32	__GFP_DMA32
+> -#define GFP_HIGHUSER	(GFP_USER | __GFP_HIGHMEM)
+> -#define GFP_HIGHUSER_MOVABLE	(GFP_HIGHUSER | __GFP_MOVABLE | __GFP_SKIP_KASAN)
+> +#define GFP_HIGHUSER	(GFP_USER | __GFP_HIGHMEM | __GFP_SKIP_KASAN)
+> +#define GFP_HIGHUSER_MOVABLE	(GFP_HIGHUSER | __GFP_MOVABLE)
+>  #define GFP_TRANSHUGE_LIGHT	((GFP_HIGHUSER_MOVABLE | __GFP_COMP | \
+>  			 __GFP_NOMEMALLOC | __GFP_NOWARN) & ~__GFP_RECLAIM)
+>  #define GFP_TRANSHUGE	(GFP_TRANSHUGE_LIGHT | __GFP_DIRECT_RECLAIM)
+>
+> base-commit: d12eccbcb79a4fa35c3aa588eb79056af62eb859
+> --
+> 2.56.1.750.gf70dc682cf-goog
