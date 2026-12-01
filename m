@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158578;
-	b=4RZ8zdRxxOHelODV8UNYIRxUXu25f2hdag40Evw4YtVsAeEMSeLNsMe5u/k/PPxBEhRF
-	 V7FHwAA5sdB77NGRdx/VC1yFwk2OUTVnWx/UwBQykvysyMtikrcijQ/ilUpweQb8FjAtx
-	 oOP7cN/kOT77vg4HHnFSSTcj/D4B1KZtzhh0uSJdW2FT69BsrwevLpmQfYSdbyqR2m5/U
-	 fUA8o6lFkYdlUCfo3jZ73iSUj/eZJaJJEXcmY2834adzIhAeHn4VCNqufeVMQ4mJyE6Ml
-	 yIyo5j/U6xmDj0crRYR9PRkKkGP9ye2NDnWU1o1yrrQ1c4r3AsZ1d1pH7+0lnQDNriA==
+	t=1796158623;
+	b=I4DEiHefKPiA1NjJ8RZXgnFx9wS/VB55fR/Ket+B1Y0ten5U3S4fMw2cWhHAdXp3qz2T
+	 Sw6CIqCAlHnwuwyvIJSB2YLzfZWwid+ZdCoTc1UgoUUZL9frE2PCobyIo9mTw+/cg12Ga
+	 qYEsTflJInn+lLrzZ7xU6UjnIvDmTlkDkNf4FYu6EJGITEsrD4kSiyEbPw1myWPxzFL+t
+	 qf2yauc8TAH45jvWiTLMNpq2RIW3tUS/Yt9T8r/9r+tiTwwPsJZi7itqQvRcYOOesL1Ii
+	 b/zidKuYxgZ+XMn17nFZlp+Q1IfB9WqpSTHTPQ8vwMUYMXKzCleFuNgCvvNE1cS4yRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
-	b=a9sOHQ4yBVG+mll/5kvTvG9bda5BrYJCWIAb9ywOwisrFWcwvkLvimj8XP8FcZZQKr0x
-	 r+HHcIIvlTd7bKtVICTeKRMFEYcRT/TARD4VwGLGzrOcEZYY+C01RNcletnaZ0FDFp5Wj
-	 fSPb0QgqPU6fVsh4VDQhitPv688+EG4GVVO1k3VKB2/5gOgRPkQGP13dvTjY0uAcJYRTD
-	 2JAOtCp3R+lFG3yK0xlj89nTgERXedYVQBFhoqykaPGMr3NSunUdb7xVvTJjwcM57fG7K
-	 4xdTuFi+n+rTLiLllgHuMgWaxJoG1uHKt2VdWwq4gYc9yeAEZWdN/pvm/a8Ksr/HRDQ==
+	bh=FqdkZfMjHFE6WfQ3oiIgxbdO9LqG5jnK0aq6/+F9Qxs=;
+	b=mV1NCKQvshAtjkeVnu31vdtrhH9gt5m1iWTdkv4mWUgej/PD15aKuzVGc4NjCatV0xxP
+	 DM0jOuJ2DzlenCo1U2fsSEtEVB1xVtV9uNdWfzY+PJzh11ihyMFaDNl+astPOqNVmUoPW
+	 Z7ceKhx4ZZRewCNWl+w6oGK/smade+/4vK+7Os1mb8GfnA6cldbV6++aBi3qX7Gwo1iI5
+	 1D3xzuhTKJgxiVJ0GIZep8Czp+QaqGbGOaPzdgsz9e22xNUpBQ1Y6PBjTlT8Ga1Imm4cd
+	 ENqu0jLBd07jf54JR+vTf4DoUL6vDNEvNvCtcOiy1t1DW9x0wK9Q7ERvi3rX6ANSRyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02q7oTxS;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3krEvu;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB59606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB59606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6C9606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD6C9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02q7oTxS
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso4994083a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:56:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yk3krEvu
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso6434710eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:57:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796158578; x=1796763378; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796158622; x=1796763422; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
-        b=02q7oTxSTcTifw+iSrWSVUz6s6M7ZrHVIK4APhQXLNvfYPVqocjZOmu+0JV8EgUYau
-         j+X4N0PM2CJsP4/XgqbpvHjMdCZnTqLDiOCkgklv+NfjsTJs2UC/ORRvWSYtsd3sPCR2
-         ix6ScvHGAnbcWcfzOhb8Gk3deo1yaxxRjnX8BekyeX2S2CT+h6ddAKxngA42nTZbCCgD
-         eBGcGaSWGeTMbwchJtSrlgK1HYJaAeyOQwHNUR4T6zWsWQSVCCyopJNZJNF/7a7WeIIf
-         BYTcw1saaCknfzf7Rd3MMPGaJ9eczJpXHVwWmZfTUAfegFcmrKWB0DlPK2iOo3ZtHBE3
-         zRrA==
+        bh=FqdkZfMjHFE6WfQ3oiIgxbdO9LqG5jnK0aq6/+F9Qxs=;
+        b=Yk3krEvum1LIEVeLVzVksE/JvlK7OCJ2mqhtEe2uHVnJwE4jOuRWRW673C3UgpDcDs
+         hb9/Pdwzwun0VPKy2Y4s/bjfJqHHxFMIqwaRjGDTu7+YJSFCw7IUCCn3v8lmy2hI9C5b
+         UP0bSQsFsZ8gPq4yMDO/ireUI7U657LQDDpxzn4YiRuZU6eRTZLlaXyTMe3QhjJslE/n
+         HR4tQK06ZhcZx9QXNTfkddEFXWp4Tbb6bB8sNoZ+gkp9ndfFN3fmBknGwS5q+k2GyMgM
+         2YiQd1CZ2un9AQcMLuFjtP+IkZzwaSZ3YisJ5ivIo3Cs6TXlo4vR4YpTOO047C2ndwZP
+         ASQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158578; x=1796763378;
+        d=1e100.net; s=20260707; t=1796158622; x=1796763422;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
-        b=ec/a97cMvBirdnpz18KtkzsGRNwLR4qVrqDJrYYSDe2uT4rKYTKGsUwr7CzFxLJGQd
-         MIrRXLvkNwaVUbVDHDHjIpOuqXo80G4gJIrPe1Xd2F3s7ahg3YgqkElMt9Vrjn8p+zqA
-         uuOxOUAKQC/KWT+Uudyvsm1pi7mxrXiselkr2IgVx9T+cRQydA6BsZCrEJOkxD+FC+l/
-         gWV6v0cTmijgpavJCkusjr7NyGEAYjucQfdYoxxGNmyJAxdodJ4rDKPJr4jFa8EFLK2a
-         gRBCfrFKibd8W1IoQXa1l07NH40t/vpxipDZRkeb3ezq4AHBrPLVfQFvFuYg5jiOu5LF
-         1/TA==
-X-Forwarded-Encrypted: i=1; AL+hErFiENVaPaBC3mO10G/B9Sd7umKIfmCsdVFUUESIHGgMLGJtmyhCIp1BcHD4M1UMtwAHB2j0IxRNmUlS9s8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5sc7ckCc/XM296mrF4KHynNTP0NCAM96JoI/sYKq7+hqbI5yc
-	c4hhmJMyJC3fTWlXvvhrlqqAgE/ibZcDg/khaxsNwdOHsPHUmh24TNkD
-X-Gm-Gg: AZFdTZfKb7d15optWs8TB+sE2vIKHarV21mIMWp315c3mUsuM5ZK2m6ty3+HjEdB5fr
-	HOqm5vX4Tw4aI2ztTf5PiaIGDM15XdZqyTIBEYsn4PMy5Me/LCt0pwPjNFLWAVSOTLQJHjV5daM
-	PHoi2VpQyozLtlsp5oouvpZ2KJ9YPiJty6J1dcYowIjm9KMQBe+8GZbFRhHDJA2MftRguaYEEao
-	VGymSkqprs/cau9Mt/V8O7nklVKKmYzx+Rz7+OIuHnTA4R2bOQJ2z+cPApkFaPCMAvoLlDvQXfu
-	dMrKHH5jCusibXdWk7N4Lk6OhdKbssUoxDmtRZz9ft+NKmclTqLeY2Od9HvdIILa/VHzWkh8kSK
-	1pVdzCy1veX8F0aNs2xKjfY/7lxNJZ7l7So6HBU2xnKYyeE/Hs84VZcJVM/zjPDErmqM03FJMVX
-	76f9GjAVfQr1Q0AX3tOVEOZLkQmIBqacX5fXxBSiaSflCrsWM8dfpbAo5lad2u67UYUFVH3+4vC
-	joHbIF/lwfvbO1/8kiYu3GZS+FPpZs6KH9B7WeFyH4F+ilpZj3vwwsNPf9MynntAvo+w6f1vts4
-	9Tay9EESX36RajgEpgpfdmMBRWssLPfVxlLlXBTEeTA3BiKySawaGvkIxVMkNpsuYRa+fY4Squ7
-	p1oTKRigLF4yWpvhKQdIYNPQ7gznw+LYpeJF8Y88JvnFY4QRuBXiWFqGdNelcdA==
-X-Received: by 2002:a05:6a21:6448:b0:40d:5157:fee9 with SMTP id adf61e73a8af0-40d515808f5mr11227766637.3.1796158572886;
-        Tue, 01 Dec 2026 12:56:12 -0800 (PST)
-Received: from localhost.localdomain (bb121-7-41-33.singnet.com.sg. [121.7.41.33])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm19984276b3a.26.2026.12.01.12.56.10
+        bh=FqdkZfMjHFE6WfQ3oiIgxbdO9LqG5jnK0aq6/+F9Qxs=;
+        b=m7NSmL6LdSuObQiXmzFa3eFh8N/Xwc1IVs78wgQw7lgSCg6hM3zJv+evZ7agMUG4VI
+         PFWCLiGdD1pmUFYluKo8jLaXkJZGGi/qiRs1GvI4RaiiyT/1ta1J+t3SYow5sKrrdfxB
+         +Y1xn2/2WcpmH4kgDTeTK2D2vU7JwBrp3oLazcOuvub+PRuLT33k0GZfzBMrEpnRLUtM
+         i1PKUUg/nI6tCZQRMQ7X5zS8P+GLVgisNk2Crn559KOmTsh2sPg63yv/oES9Hhkcnk4X
+         ieU5NOciBCJUzOd+G2Nr2QXZigzvY71opMExcf/7gs2B9v3LLI8Kn/1ubBGaXQymd3o4
+         istg==
+X-Forwarded-Encrypted: i=1; AL+hErFCMyrm28W07p/0cVGPuDj/HeR5XOBrnJUlRpMX4ptGqXYp4309paFG3QzbFSJuXFrEMzTd09b87Lj7OyQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AwDMkgeSnkSPanO/D5ku3ZGvnvlo/Rr2vQHsmHs4b5NCEhFG1
+	QS5dgzDflFNr32KSvWtzKnPw2LCoV2sfk1zKvrk5pEv93YjRLYJTG2AL
+X-Gm-Gg: AZFdTZfDIP6g1VFldUuegCRU6jOY+1FxBe55X3TN9IZ2l432Bow2Vcv9XIclAn3pNH6
+	p99UDb+mKFURlKv3x9fHZpw7xUimWHTB9tHMg7TQvQCN1PNHpE9+W0ZlonE+aQywqwXA28iO1mJ
+	APAbuvaREyECwuLSjkJuzjYOWYM5zYc4ZglrQJdE8f4ghbu7M+/6oCRGkSVRend97RBpgBzCGs/
+	scrPlmvmHP+9c023N7myNKt/kK1Gv5mWv5eP6+3M0N+sWZzJZ9yPZd7+HSV/PL4egwX6EO761OR
+	y5REkozLxShn/acZ2tEF9kg9JKJwkoQkZQ2a8CF/CJnkdTDzGZadijEienKCeakfy5OAn+N0T9z
+	5qyU/meQvztTOv/OC2+Y+tiGXuzIZdkGiQHdt/+Gn03borUk8GbcUlT8ibjU2YEKelkFiHii/qs
+	1d4D1F81C0V7NfpVlJuf1NLqKn9CkF99609qsVwz4FgPC/u/eAOHYo/siHqgryZrBrQyc3nQ2hc
+	6U2Skunq7naKxaPmbfb0fsGK/x0LB14PQlqG24Kth7/M+mAHEeBp4rpk1LDIRmHuO8piw0NSvp9
+	aorP12ZQXAT/Ex7q6tRpUpVUAlUOjmOJpdH0D5IGLdt6F4oVBtaPrNp0149jJjoaM/MLTi/u8LS
+	waKHTKBN6A1khkqnAbgpYLG0ePU9i5P4QVL28BddolN4=
+X-Received: by 2002:a05:7022:f509:b0:1b3:ad88:b9c5 with SMTP id a92af1059eb24-1b5568b7e07mr38739107c88.24.1796158621706;
+        Tue, 01 Dec 2026 12:57:01 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm103208079c88.6.2026.12.01.12.57.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:56:12 -0800 (PST)
-From: Suyuan Wang <shyckless@gmail.com>
-To: alex@shazbot.org,
-	tpearson@raptorengineering.com
-Cc: maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] vfio/spapr: Check the whole IOVA range in VFIO_IOMMU_MAP_DMA
-Date: Wed,  2 Dec 2026 04:55:58 +0800
-Message-ID: <20261201205558.1318-1-shyckless@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+        Tue, 01 Dec 2026 12:57:01 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: vikash.garodia@oss.qualcomm.com,
+	dikshita.agarwal@oss.qualcomm.com
+Cc: abhinav.kumar@linux.dev,
+	bod@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	mchehab@kernel.org,
+	hverkuil@kernel.org,
+	stefan.schmidt@linaro.org,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v3 0/3] media: iris: add missing packet size checks
+Date: Tue,  1 Dec 2026 20:56:39 +0000
+Message-ID: <20261201205642.32436-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,106 +106,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+venus got two fixes in May 2025 for packets that the firmware sends
+through the shared queues:
 
-VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
-which only checks one page against the DMA window:
+  49befc830daa ("media: venus: Add a check for packet size after reading from shared memory")
+  06d6770ff0d8 ("media: venus: Fix OOB read due to missing payload bound check")
 
-    #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
-            (iommu_tce_check_ioba((tbl)->it_page_shift,        \
-                            (tbl)->it_offset, (tbl)->it_size,  \
-                            (ioba), 1) ||                      \
+The iris gen1 code has the same logic and has neither of them.
 
-tce_iommu_ioctl() then maps the whole size:
+Patch 1 rejects a packet size that is smaller than the size field itself.
+Patch 2 makes sure that the size field of a packet did not change while
+the packet was copied out of the shared queue. Patch 3 uses that size to
+bound the walk over the properties of a sequence change event.
 
-    ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
-    ...
-    ret = tce_iommu_build(container, tbl,
-                    param.iova >> tbl->it_page_shift,
-                    param.vaddr,
-                    param.size >> tbl->it_page_shift,
-                    direction);
-
-tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
-entry + i for i up to the page count, and nothing below them checks the
-index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
-to pnv_tce(), which for a single level table ends with
-
-    return tmp + idx;
-
-where tmp is it_base. So a mapping that starts inside the window and
-runs past its end writes TCEs past the end of the table. Each of them
-holds the host physical address of one of the caller's pages plus
-permission bits. v2 also stores the caller's userspace addresses past
-the end of it_userspace, through the same pnv_tce() lookup.
-
-To get there the caller needs an enabled SPAPR TCE container with a
-group attached and valid memory behind the whole range (preregistered
-for v2), which is what QEMU sets up for device passthrough.
-
-VFIO_IOMMU_UNMAP_DMA already checks the whole range, as
-iommu_tce_clear_param_check() takes a page count. Give
-iommu_tce_put_param_check() an npages argument too, and pass the number
-of pages being mapped. tce_iommu_ioctl() is its only caller.
-
-This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the overflow
-validation in iommu_tce_check_ioba"), before which
-iommu_tce_check_ioba() ignored npages, so stable trees need that commit
-too.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested only (powerpc64le, powernv_defconfig, W=1), I don't
-have a PowerNV machine to try passthrough.
+Changes in v3:
+- Patch 3: end the walk at a property type that is not known instead of
+  reading its payload as the next property type (Bryan)
+- Pick up Reviewed-by tags
+- Link to v2: https://lore.kernel.org/r/20261126212904.27207-1-dennylin0707@gmail.com
 
 Changes in v2:
-- Extend iommu_tce_put_param_check() with an npages argument instead
-  of adding a second iommu_tce_check_ioba() call (Alex).
-- Cc powerpc folks, the macro is in arch/powerpc/include/asm/iommu.h.
+- Add patch 1. A packet size of 1 to 3 was accepted, so the check in
+  patch 2 could compare bytes that were not copied (Konrad)
+- Link to v1: https://lore.kernel.org/r/20261117204946.21359-1-dennylin0707@gmail.com
 
-v1: https://lore.kernel.org/all/20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com/
----
- arch/powerpc/include/asm/iommu.h    | 4 ++--
- drivers/vfio/vfio_iommu_spapr_tce.c | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Hungyu Lin (3):
+  media: iris: reject packets that are smaller than the size field
+  media: iris: check the packet size after reading from shared memory
+  media: iris: fix out-of-bounds read in gen1 sequence change event
 
-diff --git a/arch/powerpc/include/asm/iommu.h b/arch/powerpc/include/asm/iommu.h
-index eafdd63cd6c4..33583dfca9e8 100644
---- a/arch/powerpc/include/asm/iommu.h
-+++ b/arch/powerpc/include/asm/iommu.h
-@@ -306,10 +306,10 @@ extern int iommu_tce_check_gpa(unsigned long page_shift,
- 		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
- 				(tbl)->it_offset, (tbl)->it_size, \
- 				(ioba), (npages)) || (tce_value))
--#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
-+#define iommu_tce_put_param_check(tbl, ioba, gpa, npages)         \
- 		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
- 				(tbl)->it_offset, (tbl)->it_size, \
--				(ioba), 1) ||                     \
-+				(ioba), (npages)) ||              \
- 		iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
- 
- extern void iommu_flush_tce(struct iommu_table *tbl);
-diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
-index 1c0eec228cc6..f92db3c2f02d 100644
---- a/drivers/vfio/vfio_iommu_spapr_tce.c
-+++ b/drivers/vfio/vfio_iommu_spapr_tce.c
-@@ -948,7 +948,8 @@ static long tce_iommu_ioctl(void *iommu_data,
- 				return -EINVAL;
- 		}
- 
--		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
-+		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr,
-+				param.size >> tbl->it_page_shift);
- 		if (ret)
- 			return ret;
- 
+ .../qcom/iris/iris_hfi_gen1_response.c        | 75 ++++++++++++++-----
+ .../media/platform/qcom/iris/iris_hfi_queue.c |  4 +-
+ 2 files changed, 58 insertions(+), 21 deletions(-)
+
+
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
 -- 
-2.55.0.windows.5
+2.43.0
 
