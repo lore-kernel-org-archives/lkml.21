@@ -1,111 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129558;
-	b=2gifVFncgUEkkHty0KrbtMlWJCg3tyaU+/HK8kI1nMarBHmWZ8m0yRanfFAlnsvcD5sl
-	 KL0GSCDk6/hUVDyAeK97KnJDxFXbkRHcO4Yvxad8XEPHxeO6X6XW4tJv3gYToHIGEWwxT
-	 PLSNhYa7pFfi96IPOWShzFoiD5/zruZBOT5VcHejrJkzJ+p5nPh+lP0Hwt19ODhdz9DYL
-	 c3m9ZCaXoixpY+ft2zKJaVH2r2Dd2M9CJx+Qm7uyAubG04+ImZ6AgLDByi6/5Ue06DMS7
-	 ROefQVb4AN1+m2qaYT9VJM/iycanwH2sEc8WgABSNwQrQnFl++ehM6Eb0kLvbKSVhkQ==
+	t=1796129570;
+	b=ipl8db7sd1mkxcugXQ6tliNzNCT/jUk6yZ3+MoTE3S8HjSJrPQe1RxtlqbBiei/YFmBW
+	 9ejsOumVzjM+4KLLROfgBeMslFxl5f+aM7aAWxGMJRLmJ8MMuS08t2i+I3muFcwJPKRs1
+	 2MwFpImztRCCSCS9/h5IDS8E+Df4N+Ak5co9GipqL8B73O4xbRGUbCbbZ9F2QinCvhxNY
+	 F+ulPHo/BUbgYwl06vCG2nvRUTBcIn0dIF0ymlSKRMqg7YXhaM8SrXsEM9optuKNJfb/0
+	 AvtNdWpjBNFD8Rrt7nDhSv94K4vQfLrLFClEPjKCOTD6WnMeef9poHVbS/RExGGb7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129558;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-	b=Fl+uwZTa2BREcyM2BF7S8rY2vm2kJFk3STttWyCVWmmihdiDzQQ54NfQ0Vmm3DKdZoqY
-	 fjJy/qnWvGkkdJloGu/5N1huG0H9HeZtUxdpTEXwdRRL//VmLkeFbLRW32c06qDZxiIQG
-	 nATqraCioDD4FWVJxIFlndGMhgblavt3WzzAiVHmpNfavdOPopKVcZHCdc1PDss0fCqkh
-	 KcjLqYl3Mlqfrvs9y2eFCKzjDM2dVvu81bRFLaoVGT5/DEAyvSxHvUJA6Cg4A5cChnGe/
-	 75y7LpExUo1s7c976lrkfrFfYXi7SFisZcOdGKB6BadMjee03Lmy8R80NYRlftjopmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129570;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	b=fL22CczelEGuUUjiZuACPRO4+rciXxcZNqZxLW5bXDmjD0AiW+Y1lVWRckTJMmqVgvkq
+	 ElNKzNiR5JaoQpPQYScbGfZ0KzWYzGR7qfKRYBnUFdvtdZewelnUlKY2QCkCxNDiU61Wv
+	 NIW0wrWAsTp7+6eKxrAAcEMYVZMa7WuZf7Y1pxQrDYTnnojfB1uzadfat35yYYeWfeR/7
+	 289nDGIGHUmXJaUCD8piqLuP1NBBHggXksXfb59LKSEuH5S5TmXPnQJtzrrBzt6n59Ym2
+	 h8M9gH23QiVmQf1fqqWYdlVokw50fYaSgFFeIxy90/O5NNOZFRJ/MICG36qaoLIj+LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mzlcraqP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2BuEgkQ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F62C606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F62C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C0A606A31A;
+	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mzlcraqP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2BuEgkQ
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQ7T03856881
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 12:52:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=; b=mzlcraqPhhrH/Wzw
-	bhtkxVXUjnKvQLCt0TmLuB3huDdYhXftKy3KqnYc4N62K1rU5PmQthRsKqnZPuEl
-	Qp+2i4Y4W4dlK7TXaY+76rqN4y+celRxLLKMs4AEHvfz5ZT26MFukbnv1ge0r7CV
-	NAYg7yLaIppLU63eZsOSxgACGX0UbZOyXrhogx7SsSQcvFw9r+UchToNqTkGxOfO
-	wDogWBeXBEOkAN+jmXzRGiRUPKEJHoscrX8HZxKkg8f6USuetqJZXCjGcze/F6Ua
-	fFJsrSr2/qULYfuc1U/w134bYecTdCIxy6/moYfmi/SIFamZsFS/OsnBZKxFqVy1
-	zalbZg==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng1561-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:52:37 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d2cabc2086so394650137.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129556; x=1796734356; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-        b=W2BuEgkQv0hALDxQZ2hz666710Y7F9InAmo2vOBkDpW1cXPVM7hBzoSo8vLZAfSZST
-         T9GPttN6IBLI6SNyqXVoCaqWsJnH8tVFaA7qz3m/7JmmvtUoyUWIrviF8O9TbU4X/e68
-         JBtMCW6gktVTJms3iypVESWAdCHThpN2Anb7ZfOu1K0yB/4+2BQ8TjGVAuyqcYFLC1xg
-         Bj+je/V8bVKBcpHwFi9d5aTsqJ2QVGQqEqnsl58hqDPhD6SC37g+qpZj47SxwV0j10F6
-         D72yEYkIoqI8TV8j5nupWFA5j13elyOA6tEhDdZ4iw/2Pbt9IY/Z174cpQQbNoBMhCOR
-         Agrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129556; x=1796734356;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dh7NsCb+571A4Fnk0+4TlmgR18HGQMsLI9xbrfwOR34=;
-        b=I01SsAKDEcJyGAncSE3gBls5ROBYGIyecF2U9oitNj1tzcHkM2fUZ2K7PYOV5A0KNc
-         RtovG+aYhwDL/f5iIwD0kkmGuQKRuE+OTwC3aPvFe/QC4b+EV44FoJ7jGc5opOTZl+N7
-         SxEJiSw9GmhZl1vQhPltM010xt8vC89EhzUYwdw8YMU/auu1mBwyHaiEsJUWH1p9V270
-         e2uKo2KkVP20khxFdM2mUiI9ulaM8JML2WrxRqA8QPgwMryvIIETsmJkHtZoSv364n5G
-         nX9XJ3jN/LNdEj2X2P8OY8zDJN8krPWNzkXDDs0K+8CAMfAfk8QzbpRDGe95/NR9HKcI
-         LZgw==
-X-Forwarded-Encrypted: i=1; AL+hErF5xq42wrG6ik/DRQO7YnXTPu7Lm4jCOQGaAvZwICNiZglZgLIuNm6jKUb9W5qZXgZmcE7N7r89iYxVHgk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nG7RL3LbTmANTu1dQhtMXXZMcKEjqmLFn67aiL97jZjPWhhZc
-	pk7ePysICXGJJqc7R8UzUAY03nzY27T4wbc8ORtvgfEXtYhsbLJWw0iq++XROE4i8WgvNSVm4H1
-	I0dl+AQg2BBJO5trOcLxM3HQ4g4R5z1AmTQSqgWLX3s4IO1Skwantt0GClZjel1rfbKM=
-X-Gm-Gg: AZFdTZeLfo3+vOxghec0604UUbMQUkePGrEdYBQTSlA0fTtVi7LbT8+eaXaoCE8yhXA
-	eEiixJfMU/u/PkWHGZ9j30nLkyrsenKytBmFVNVqqBjTcpGY5BCncBwCzYRIK5LdOlJyBcPZ1o4
-	K1G64fx4Sfi1w472ttg3n/yVZvzNRvFQwjXT2NimsH3saU8mTIDbY5yRVIyv888fZZxtHojuZ5f
-	SgVZxtguuvwFVW4uBgNqja+H5O77SfFwjhgcoIyrCGU9NnjyRoIP760LF79CvivJsEZqfJkf7Pp
-	bJLmEFILibXhBoi2wf91SGIfVyYAssfCJ9GlBLfBOC/Uu2ezNU6r7IzTEs0zzKZUIAvC0e4cENz
-	MNj2N/QTB6jTUjzoU+odwWweDaL4hcuHxBm/ql7jKWO5sOWP4YEscRHySeG/XtI/AtmtH3w==
-X-Received: by 2002:a05:6122:553:b0:5e9:2e3c:2f5 with SMTP id 71dfb90a1353d-5ee8ae12633mr35109503e0c.2.1796129556527;
-        Tue, 01 Dec 2026 04:52:36 -0800 (PST)
-X-Received: by 2002:a05:6122:553:b0:5e9:2e3c:2f5 with SMTP id 71dfb90a1353d-5ee8ae12633mr35109486e0c.2.1796129556029;
-        Tue, 01 Dec 2026 04:52:36 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea31e4sm1264669766b.39.2026.12.01.04.52.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:52:35 -0800 (PST)
-Message-ID: <5a9f6516-fcfa-4dd0-a810-5bd0d31a20a5@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 13:52:33 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
+	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129569;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
+	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
+	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
+	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
+	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
+	 VBxzymvlZ2lpA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
+Date: Tue,  1 Dec 2026 13:52:22 +0100
+Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,70 +112,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/7] arm64: dts: qcom: glymur-asus-zenbook-a16: add
- DisplayPort audio DAI links
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        andersson@kernel.org, abel.vesa@linaro.org, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261126183806.172485-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261126183806.172485-7-srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261126183806.172485-7-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: JyRi_BZ-tCYrjRd7QFYrxtAOTrkFesHF
-X-Proofpoint-GUID: JyRi_BZ-tCYrjRd7QFYrxtAOTrkFesHF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX/WRpVXR8DFgP
- j5nFZJVSB0/sH+VcRbdc5Ouhj7hdjWjOQ7d+esTBLslRSTfxfiHmkQ48GKNlewSHcLrHYxfgEud
- WgtbTUGW3epEhsG+AhhsGl7hL37lSx/Pw/a4o/sgz4BxgQxcI8bStzOw6/JzIp5SXBn6go1YGiJ
- zl8/4FNcvW+cmcV6IwThXsdnA3kyV3EW2KouDSl4VkCCm5ql89TxBXpn2SWgHkfC8zCS36+NSuM
- JOPEqywGV8GAudlkTznG7KhCqXmBCgUVlPI3a25H3V6UOwmR/GWCwgG8R15s59cVM2pi52Kub6H
- PMYcvdcZVy6krXDL9F+wdsB1zd8OKWcsS9H/LtS3Gj2I2oTYPkPntN4R3PnGzuh6O45ZNBTf1yG
- ujNWhdoR4J0osd2w9L9C3UoidKh9EDUVuyFVhcmixk0u/DnvAdw3DeUQkm2SzwzCvDBw1ujnPNw
- dJF1poUU+GDa3hvkmug==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfXxwSU9lSiPlAL
- Jx/siCsD7tE5UM5LJL0EDUkpeGJ2HdW6Vz7Bx/Dqvgq7nm2D1bR69OMnbSbeceGRDkN7WTbLjEP
- nOrSd4uc4uiO1oqoBXHB0AJ1YvcChbg=
-X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ec315 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=aKY4WPG4Hn56_u6L_AsA:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010051
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On 11/26/26 7:38 PM, Srinivas Kandagatla wrote:
-> Enable DisplayPort0/1/2 playback DAIs on the ASUS Zenbook A16.  All
-> three DP controllers are already enabled on this board.
+On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 > 
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> ---
->  .../qcom/glymur-asus-zenbook-a16-ux3607oa.dts | 48 +++++++++++++++++++
->  1 file changed, 48 insertions(+)
+> This issue was recently reported by Christophe Leroy [1] for ppc32
+> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> and the same behavior can also be observed on arm64 when built with
+> 2- or 3-level page tables
 > 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> index ca035f10dc6c..70efda9ba2b2 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-> @@ -343,6 +343,54 @@ platform {
->  				sound-dai = <&q6apm>;
->  			};
->  		};
-> +
-> +		displayport-0-dai-link {
+> [...]
 
-Please keep the entries sorted
+I fixed up all things I reported (commit messages, cover letter in merge
+commit, smaller fixups) and pushed it to a topic branch to give it
+some exposure in -next.
 
-Konrad
+Levi, it would be good to send an official v4. You can see all the fixed
+up commits on the branch below.
+
+tree: mm/core.git
+branch: core-7.5.folded
+
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+        https://git.kernel.org/mm/core/c/6564cc97
+[02/20] ARM: mm: make nommu pgd_t a scalar
+        https://git.kernel.org/mm/core/c/28d66222
+[03/20] ARM: mm: make 2-level pgd_t a scalar
+        https://git.kernel.org/mm/core/c/4a240a55
+[04/20] ARM: mm: remove custom pgdp_get()
+        https://git.kernel.org/mm/core/c/e84a1737
+[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/6f717fc7
+[06/20] MIPS: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/e20c807c
+[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
+        https://git.kernel.org/mm/core/c/296a08f0
+[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/bfa25acc
+[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/f9d6060a
+[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
+        https://git.kernel.org/mm/core/c/616c8b83
+[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
+        https://git.kernel.org/mm/core/c/6097176c
+[12/20] x86/mm: Introduce helper for checking direct map 1G page support
+        https://git.kernel.org/mm/core/c/bc54d4d3
+[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
+        https://git.kernel.org/mm/core/c/c7fbc5e3
+[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
+        https://git.kernel.org/mm/core/c/a330dee4
+[15/20] openrisc/pgtable: drop __pmd_offset()
+        https://git.kernel.org/mm/core/c/0a90b8ae
+[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
+        https://git.kernel.org/mm/core/c/cb108376
+[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
+        https://git.kernel.org/mm/core/c/3410e8df
+[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
+        https://git.kernel.org/mm/core/c/c0611c1d
+[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
+        https://git.kernel.org/mm/core/c/2276a877
+[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
+        https://git.kernel.org/mm/core/c/20280c60
+
+-- 
+Cheers,
+
+David
