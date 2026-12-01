@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105000;
-	b=gBRfJaGFs3vwzHBnO/LZhJ//1SYTuz+jKz05hOb+6xRQRzYvFHVLPNGPug6RAgFfB4xX
-	 k8XdxEOjt2dgbaGhuZxRlVwg7+L6KpqbQh3M6XPdteWJZnUndcpJ21uQko1dBQnBCV28Q
-	 GthtUu99HI01hYZYH+bYtoDKjoFqZz8GfR4mAuhu4RtllM3t/4vcCoX/2Hm3C6cTcl1J6
-	 jaRKgQggNZjQAkplUJEQJGcwsx+xh2ik/Pk2CZuZ9rC4xRWUTIalJYt6Mpv2Krdtp2nb3
-	 z9+gKg9ApTs2o+SFPr5yYD/8XREQqNm0SGM9vYCj+/n1sSP1idjWL72KWnBSJzT9uzQ==
+	t=1796105008;
+	b=mJObS2+MKipOVKHfDXScU3LreGMffQwUEgPZZYfe1hSKFnrLDDxWvWNoqE2qyvdbwH/T
+	 q2GajdSzCxlNZu/mGrwjcMt4vcW9P4g8yJfsLhkNTdYyyllrBGAeKlvGVcgG0tl3xCbbT
+	 CZSsF2roN6jYNX4GDQdQB1wTpkUe80I/wO9ON/e4TlgHlVBxbeTSr8PysKA/RAqB9wCDL
+	 L707J1AeG4cnfFIFu+eZ/1g/gJ+U/QnQmAB7EeAXBQR5C4uEaq8kX2Diqn3CpmEn6t2m9
+	 XakrY0EuGYAl3wFRxQtYpWMjaWz9YFf5QECTI9iGuUwy2a8slBQZ2zY+dWWnGTKrluQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105000;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hgfzxLeGmvmRRR3hfFjF6YQOe+bJVDBo3RzpaDR68BE=;
-	b=umnvGOlxT5qhOTOxHJjfq7D8jM7AjiijB9HSnV9zBapDwMcBJNPYIEDEmOE3glK651r2
-	 ndGbryK5nntuEHw/iYHbcZZGBLE3eRUyTVSd53rBbAVF7j6EB88L16z8a8fHWwLB6Qd1u
-	 7HWO8gAdRn+2pSkofwv6DTUiTGHUYlXY+PxZJXvUeP7ORblCnBng6dpxsx4DuR/DML4Ln
-	 YhA44et8JcKdDeVqRor1Uk76P3ILf/iRwsw1E27pn6fnlYPQJ1sqQpglrWRuTdZLN4d9L
-	 HCUyzc8DdkxL0ia0bAOVm6hKKmrwLoULkJr17Ixhtq4bVZsK4txx8adp903X+Axok1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105008;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=Udh0KePVPz2P+KEgRFK46HCNnvuPc04sotWantSTAnA=;
+	b=kxMVP8NK+QhaTY5LoyTPe0xLRXutMfXpLydTcHMdc1NcLQDdMvIATySiao0VYtoiVbav
+	 kcnQ1qBxsYb7l6xP3TURoceblIsyzP60JPCaX2avh79LoSA0aiZPkJhAh+PHrZ7ya/hah
+	 qOom4TU0m+joEXaK/dRR8Wx+w6/cMmsd6CQUpqZaQewLb/8ZN05QcsxdzT1NpjJxrpQ2y
+	 8irESktFUf3MKT+tY8j3JLj6SG2twFabDtL1GFMDpyZgPEIUScweWr85A3osN1DuWfFOZ
+	 A+WgP5JEcsXsUmy7ZRbyLkWJsSjT62zFFiVjmGv1QvUPzhDXbdai7WAipwEl0vhMaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J33tmCQ9;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YAA0KzQV;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F2C606A32E;
-	Tue,  1 Dec 2026 06:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F2C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9892606A31A;
+	Tue,  1 Dec 2026 06:03:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9892606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J33tmCQ9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796105000; x=1827641000;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=hgfzxLeGmvmRRR3hfFjF6YQOe+bJVDBo3RzpaDR68BE=;
-  b=J33tmCQ9IMdB0zFiiO7jfpFBfMgiv9YAi/zVjhUiqDufhW/poisY8CR+
-   rp2lflAQi5opVsCSOvZ8/nLa8Dt8ym++zOiXekP6PZBVNfUc4kdBs5V1n
-   xNaczDWpFxuchp9bHXPcU7DnOTp40oUyVTFMK9UoiWQVUlFDwi6uMjzNo
-   SU0ax1FqeR9aea+d8cec1UY5ZkKhZygQnpYJpLkHF0u1+Vw/dhXnUhc/X
-   yd0ElsHbo/1lupOXhiRGPEUy7974JAFeyBHbzPT5jbnqEs44n3J/d8bj0
-   wJmwqViJC+/5g3wPOAmMHs/YFY1mVlJajkPiRYLjSOz//e9wG2N5brNBt
-   A==;
-X-CSE-ConnectionGUID: 4AHIY0mIRM+q3mL/2LrSZA==
-X-CSE-MsgGUID: JoB6zYrJRoqGAjzRymnQyQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4952776"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4952776"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:03:20 -0800
-X-CSE-ConnectionGUID: vy7phOAhSfC/zyQ4V8efYQ==
-X-CSE-MsgGUID: MecqoAnQRI6QmZFejv2Ntg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13140158"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:03:17 -0800
-Message-ID: <68b2e657-e1f7-40e3-9709-74828c5f8bb6@linux.intel.com>
-Date: Tue, 1 Dec 2026 14:03:14 +0800
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YAA0KzQV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796104940;
+	bh=Udh0KePVPz2P+KEgRFK46HCNnvuPc04sotWantSTAnA=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=YAA0KzQV1oyz1s+kBSdP9pTYSLj6JR+XP1RKxk7YSwTycC+6o+N/At3xhfh6PV4ur
+	 znwW3E+/S7i+LTbtP6bzSt0/tXrSu9smyFgNFA7Vlud1nQcTWLDmqtvwJ5a8aDTe+7
+	 ghO+IYw6ZDllTQbnwYiDMC0Ovps8DchFByrC7B1E=
+X-QQ-mid: zesmtpgz7t1796104932taca65fbb
+X-QQ-Originating-IP: MS52KnJRYmU0B3+3FFxARVnk3dWTMdr4pc0rKq72y9c=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 01 Dec 2026 14:02:08 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 4550521981940924734
+EX-QQ-RecipientCnt: 19
+From: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Date: Tue, 01 Dec 2026 06:01:37 +0000
+Subject: [PATCH v4 4/5] riscv: dts: spacemit: Add the K3 APB timer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,66 +63,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 04/18] perf/x86: Expose perf_capabilities to KVM
-To: Zide Chen <zide.chen@intel.com>, Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: kvm@vger.kernel.org, Jim Mattson <jmattson@google.com>,
- Yosry Ahmed <yosry@kernel.org>, Andi Kleen <ak@linux.intel.com>,
- Stephane Eranian <eranian@google.com>, linux-kernel@vger.kernel.org,
- Mingwei Zhang <mizhang@google.com>, Das Sandipan <Sandipan.Das@amd.com>,
- Shukla Manali <Manali.Shukla@amd.com>, Xudong Hao <xudong.hao@intel.com>
-References: <20261124213901.120572-1-zide.chen@intel.com>
- <20261124213901.120572-5-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261124213901.120572-5-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-spacemit-soc-timer-v4-4-738bd5a1f8ec@linux.spacemit.com>
+References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+In-Reply-To: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
+To: Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1594;
+ i=troy.mitchell@linux.spacemit.com; h=from:subject:message-id;
+ bh=7/IY874s/sYEZO78iYDi7Jrey4zx4KW/QQs4LHu1slo=;
+ b=owGbwMvMwCU2g/N9w09jE33G02pJDNl8ScdDrm1Z73n36MI5K7k1jhQam6f/vnmm63Dx8VOi7
+ /42i/ts6ihlYRDjYpAVU2TpfsCzrcAnyrZAoNAXZg4rE8gQBi5OAZjI2zyGf6a/f3fY/xVLuscj
+ oDZpTtnHRdPzNxo0Gs/IaHQ+1BGvz8zI8ONrXvFU5+nbfwtd3P2Pqc4tImHLAdWtQpFfnTLeN73
+ 35gQA
+X-Developer-Key: i=troy.mitchell@linux.spacemit.com; a=openpgp;
+ fpr=3FE5535CF1B0E658E57DB59BAE1C2FBEA7DB42E1
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: ObFHHlrAm4402bIyQrGT6st6w0fivSEd1nUyVWw5xW5f+yj6xOw1JSBo
+	azlYVsYqAariFoo9B+PIRrSQ7aAA14vn0mgE6HyllUTc7dwxyol/Lc9h3bF4uOmQVWMHmPS
+	LI0w71jA2sUxKK/ebDq8YIcBlJKS+il1q7vHIxYppflIZEyU00JSRL8jUlEuI1Jbg4JHA7D
+	2aHjzVs/9ugO58G/iSZPsQQ84a57ypNy+mXC1pF+jI+5G81nkbuiKKQ/cYynq4Qp9Z36/6s
+	Z0+fZwp4ee+SyunuuyTf6R1wfWb21wH6cAqmjGyzBqtkNacMCffh+0AFfxtZQBAsH4FycUG
+	fn84l1L57HTK6JzzKTWDYxQFphySREtzLfF/COJ7n2oUSremzPaEFZr8SLcVCukqEP/TGpU
+	2BqNEsoYJBN6Z4NLtjwMyqaH9E/o7sIYcLr9Hsu7Ss8Ucjh54fAXBGystdVyDQOKiivsMjM
+	MLyfkbBT8JCGTDmx2Z5ZT3xaQwfwW0UY/Is4fnB2fOP/lHyKzBwYxh0hALSfgR/EkBQwTln
+	TGl1tfpfKVFRJZ+AH5Ye9/LSOQYZ1Il77MKhC0p3y2P20/qq41a0xRtauP/Wc1SGOkdi1Xc
+	L5qgLyY1gHP4crQqXwIPI3vJbzfkAnT+40afCXH6E2rBtnCo0594b+DJG8AOCAhx7j4eQ5f
+	YmJlGiOiY5xZzKymhvTZBmxkvogMThrep7HRffibYynDqZjNvPlwzR0FefkWaqRndLsx83+
+	KAFu/G6GoCGI4i5gqGwTwfMbvsHLbWj3oesb5uHU2g4TJ/3NsMexCcgfokxtqv0U4BFjbhk
+	C3sjIS/r/IlcD/w1m5zjXywoYxcyNYUi0R4BAMxaiq0IWpTHuT4byAy5zagDhryLnCIDceB
+	hF4q8mCMwPBZI9gPibDERCt3yVY+9UqizJ19dmx3UPFpjbKBLPssc6gXZDjVWtRLitlppVs
+	sfIRQXzh7Ms5vJGFbGuTl4K+gAH1KG3hYKtCOnFBVt+Nex77EfjgrWHUWQ1PHRzfRkw6q4V
+	8AYObsCFyTFJeKjq2RTHIRUhvcPAFx+NnMmpzjs+sRYZKxoaIy5QhaARj1ZMyjnwx9CeLHR
+	gjjMw9RbzaOmk8yG8YA4dA=
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Describe the APB timer at 0xd4016000 and its counter 0 interrupt so it can
+provide a shared clockevent. Select the oscillator-derived 1 MHz input
+and connect the functional clock, bus clock and reset.
 
+The register interface is compatible with K1, so use the K1 fallback
+following the K3 compatible.
 
-On 11/25/2026 5:38 AM, Zide Chen wrote:
-> perf already applies model-specific errata (e.g. RPL018 on RPL/MTL)
-> and sanitizes contradictory values (e.g. clearing pebs_baseline when
-> the PEBS format is < 4). Reading the MSR directly in KVM bypasses all
-> of that.
->
-> Add perf_capabilities to struct x86_pmu_capability, next to the
-> counter counts, bit widths and event masks it already exports, so
-> that KVM can use the validated value.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> ---
-> v10: New patch.
-> ---
->  arch/x86/events/core.c            | 1 +
->  arch/x86/include/asm/perf_event.h | 1 +
->  2 files changed, 2 insertions(+)
->
-> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-> index 8b3ea0adb965..770ca960fa6e 100644
-> --- a/arch/x86/events/core.c
-> +++ b/arch/x86/events/core.c
-> @@ -3164,6 +3164,7 @@ void perf_get_x86_pmu_capability(struct x86_pmu_capability *cap)
->  	cap->events_mask_len	= x86_pmu.events_mask_len;
->  	cap->pebs_ept		= x86_pmu.pebs_ept;
->  	cap->mediated		= !!(pmu.capabilities & PERF_PMU_CAP_MEDIATED_VPMU);
-> +	cap->perf_capabilities	= x86_pmu.intel_cap.capabilities;
->  }
->  EXPORT_SYMBOL_FOR_KVM(perf_get_x86_pmu_capability);
->  
-> diff --git a/arch/x86/include/asm/perf_event.h b/arch/x86/include/asm/perf_event.h
-> index ca630bc282fb..a68cb7c79d8b 100644
-> --- a/arch/x86/include/asm/perf_event.h
-> +++ b/arch/x86/include/asm/perf_event.h
-> @@ -308,6 +308,7 @@ struct x86_pmu_capability {
->  	int		events_mask_len;
->  	unsigned int	pebs_ept	:1;
->  	unsigned int	mediated	:1;
-> +	u64		perf_capabilities;
->  };
->  
->  /*
+Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
+Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+Reviewed-by: Anand Moon <linux.amoon@gmail.com>
+Tested-by: Anand Moon <linux.amoon@gmail.com>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+---
+ arch/riscv/boot/dts/spacemit/k3.dtsi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
+index e89d2cc5ca8c..7c78fce0ebec 100644
+--- a/arch/riscv/boot/dts/spacemit/k3.dtsi
++++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
+@@ -777,6 +777,18 @@ syscon_apbc: system-controller@d4015000 {
+ 			#reset-cells = <1>;
+ 		};
+ 
++		timer1: timer@d4016000 {
++			compatible = "spacemit,k3-timer", "spacemit,k1-timer";
++			reg = <0x0 0xd4016000 0x0 0x100>;
++			clocks = <&syscon_apbc CLK_APBC_TIMERS1>,
++				 <&syscon_apbc CLK_APBC_TIMERS1_BUS>;
++			clock-names = "func", "bus";
++			assigned-clocks = <&syscon_apbc CLK_APBC_TIMERS1>;
++			assigned-clock-rates = <1000000>;
++			interrupts = <26 IRQ_TYPE_LEVEL_HIGH>;
++			resets = <&syscon_apbc RESET_APBC_TIMERS1>;
++		};
++
+ 		uart0: serial@d4017000 {
+ 			compatible = "spacemit,k3-uart", "intel,xscale-uart";
+ 			reg = <0x0 0xd4017000 0x0 0x100>;
+
+-- 
+2.56.0
+
