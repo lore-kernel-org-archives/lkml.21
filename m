@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126340;
-	b=R2FGfJzaUChGkZ4qtvpQCeXfK1S2mIdf1q1fAfGIkzZ19PAwLqpN1rfoEwFr58Wd8EyP
-	 4jVrKlJcYs5RGbkN114nYnHwLDwXPKbiO9UiHDeKcteCFdqU2/fGw7vqxxnRbHrd1sKuR
-	 zVJJNIruaq9lswC15phL2ThgTauIxvEDYoqlzl5kuADm6YZ7ltMy4HldL1ealh52Xlx7k
-	 75y+L9WhMiR6niyBxFoNl9s52ID+x14Dr38eHib+Y/KyQ3MUuo8hjq6CZaizFFW5rg/bU
-	 iA2x5JFX1C+Ct3hfhxzBmLi5dckzOlxKNI2J+fSGxXVI5ATKFkrMOrk7c/kSYKjbdkg==
+	t=1796126369;
+	b=gLQ8/S0V4j+0yLXaFQnxmvg29ccJRQ7a2K+g7JgfSW0VPRngQmKQeBJr/f7UIbq+TEVt
+	 gg45zj4C4g1kl3hMnRHAtK1HFLQrt/PNNbXvCVKmVRLgWi6rOxoXdZt90FJJTM59iH5Bz
+	 rT9DT6Y90+cJhls6irpoK7IJK1YCevTDPlxXUOhJ4C6a0AmOcB7zP+LcO9snVwQ5RXdky
+	 B2Gs5wPWXzravUdpOBp7K7uhXktkOabMVL69VJXZ1oYHcMKl0JTnqGy6xsGlGjA0Sfa8u
+	 0L/12fJCCRGKukZVjulabB6sNJOMZveBeiZnxnoIpBReo9CS5gRXUzIr5bJ63uvk0VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126340;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
-	b=n5i67w3qTIeppkX9KBtMj9D0I1y6py9+uoRJJW3JaKso7CudesEmJEUn+bYaLGVtAWIZ
-	 AS9yFhrUub+8xKdyHu8fFD9pjEdGozXXRa9n1zMbu+ANv2T5e+Zo4XWqcdWo4suFpbuhN
-	 XK5WMgMqrm7dmIDu2NEBi2Ka/DBbG0nFW2/w1Jb28xLv0hFulzJwpVDYLlxwK05VDBnsU
-	 EviojfInwlkdIwceke2kBA8gaPnhOvq0Lxudk5Cyl2tJXig9BhvllfLZLAC5BUstbtG32
-	 bZdJvJrMk2Vs3cHYXHsC9JOoOhe7jJthA/HOucWwEXvtF6kpeAYMqVSZzUJ9WK69quQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126369;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=AoAYlI8eqKAZOcq1M4V4HTLHZMMvlCXsbj8I9on47KQ=;
+	b=DtssDO2ktQwYzqBkxgqIGC2SHPDnr2DmnGJfpQdnOVHNGvCf0M6fjxTqt7IAeS7Gttgw
+	 EoXuC1pV3qVJSuSheFRsuDuDd4zOcXZcUseHHgHJIuV/Wb3QvYxFBL9IefkEn94zNhJdo
+	 2l4uZGtsKl4pxy9JiMwcfpWgVQGJR4j2Jr2fPLcXq1NASAoSnRWSPGJ9/JtSy1PPntL5w
+	 kYq83ZJlaKS4Jl+6PrRR4SQkSpWb4obgVQ5fKnevxUN7VyKVJT4rPLqqy5kWvkP2EZ0ZF
+	 qeRkJjywmpw5UC/KGtDAcyO6VCoCD2KvzStcRzwngTXnKRyiYUzD9ku56gFBoCrcNuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZySd0Hpi;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C278606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:58:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C278606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33645606A31A;
+	Tue,  1 Dec 2026 11:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33645606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
-	b=IeosE12eV1D39TmxAQIZnJ+nIBCW4sVVNkb63Et24xTwUdZ6yPe/d9MB5HBN5yH0GHyYTrr30
-	6y8KUfcatJ+FhSbTVh+k4LVcraX8jUpW56IBw/slD7tO65dHa9ExYtRJd23P4rgaUJAAw75aNuV
-	IuH13zP0ZOafxACB8vpvHy4=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdztV28RTz1K9Vq;
-	Tue,  1 Dec 2026 19:58:26 +0800 (CST)
-Received: from kwepemo200010.china.huawei.com (unknown [7.202.195.178])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0DCCF40578;
-	Tue,  1 Dec 2026 19:58:48 +0800 (CST)
-Received: from [10.174.177.203] (10.174.177.203) by
- kwepemo200010.china.huawei.com (7.202.195.178) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Tue, 1 Dec 2026 19:58:47 +0800
-Message-ID: <6de2f988-e6f5-4a25-a51e-d7c4a5e55248@huawei.com>
-Date: Tue, 1 Dec 2026 19:58:46 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZySd0Hpi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796126369; x=1827662369;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=AoAYlI8eqKAZOcq1M4V4HTLHZMMvlCXsbj8I9on47KQ=;
+  b=ZySd0HpisMXsilAaUbNxIVjIdnY4lshj0WObEICwbWzIv8UC/GdKhs7T
+   qSDEGv4ymodHkEyPPV6N66QCTxihhs5W/51y8E7Ibd9CZ7zmh/z1Apo3b
+   W52MEJDtadqGIWf1SB40M3zLXPHEycUpkPkeMcKg87p3eVPrFeb82nM6K
+   Vu3usd0cnUTuA5q2y4ydb3OnuTd3ZazazXo6whpPwD03PeQWK6Kpfq0qK
+   r5pp5N5iiWdDdAYXZjP9d1aubXkPmj7p8sudWOUTDCs6lT9VWWxbcJZ//
+   Ew57MUnHf1K9A+wdecrdINMik6/B8gi3KrriSkXCfcC3Nmif099MUEpz/
+   Q==;
+X-CSE-ConnectionGUID: yr+bc7StRb6yFezo4mU7dw==
+X-CSE-MsgGUID: VNpPU5CXR9iPfMP/nuqGNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5016874"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5016874"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:59:29 -0800
+X-CSE-ConnectionGUID: uW0kt7Z9R6mw8tQ59bQqmg==
+X-CSE-MsgGUID: nIVcOTkqRMKzHTPcixdksg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13200672"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:59:25 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 13:59:22 +0200 (EET)
+To: =?ISO-8859-2?Q?Filip_Go=B3a=B6?= <filip.golas@3mdeb.com>
+cc: =?ISO-8859-2?Q?Micha=B3_Kope=E6?= <michal.kopec@3mdeb.com>, 
+    Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+    linux-hwmon@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    Guenter Roeck <linux@roeck-us.net>
+Subject: Re: [PATCH v4 2/3] platform/x86: dasharo-acpi: Add fan mode and PWM
+ write support
+In-Reply-To: <20261127084910.3355833-3-filip.golas@3mdeb.com>
+Message-ID: <b6ad8bb3-17da-c41c-3a57-f10ce2b9d4a1@linux.intel.com>
+References: <20261127084910.3355833-1-filip.golas@3mdeb.com> <20261127084910.3355833-3-filip.golas@3mdeb.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,90 +81,280 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] arm64: speed up __arch_copy_from_user() for large
- copies
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Ben Niu <benniu@meta.com>, Jinjiang Tu
-	<tujinjiang@huawei.com>, <wangkefeng.wang@huawei.com>,
-	<sunnanyong@huawei.com>, Qi Xi <xiqi5703@163.com>
-References: <20261116072512.1323883-1-xiqi5703@163.com>
-Content-Language: en-GB
-From: Qi Xi <xiqi2@huawei.com>
-In-Reply-To: <20261116072512.1323883-1-xiqi5703@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemo200010.china.huawei.com (7.202.195.178)
+Content-Type: multipart/mixed; boundary="8323328-891785402-1796126362=:1168"
 
-Kindly ping.  v4 has been up for two weeks now -
-any suggestions?
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Qi
+--8323328-891785402-1796126362=:1168
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-On 16/11/2026 15:25, Qi Xi wrote:
-> From: Qi Xi <xiqi2@huawei.com>
->
-> Based on Ben Niu's "Faster Arm64 __arch_copy_from_user and
-> __arch_copy_to_user" work [1], this series continues the optimization
-> for __arch_copy_from_user() only, following Catalin's review of v3 [2].
->
-> For copies of 4096 bytes or more, __arch_copy_from_user() uses
-> privileged LDP instead of LDTR and toggles PSTATE.PAN for the duration
-> of the copy, together with an offset-addressed 64-byte loop added to
-> copy_template.S.  Smaller copies keep the original code.
->
-> copy_to_user() is deliberately left alone.  Clearing PAN and using
-> privileged STP there puts the PAN update in the middle of the user
-> store stream, which breaks hardware write streaming; on Kunpeng 920
-> the resulting regression outweighs the gain from paired stores.
->
-> Performance improvements measured on Kunpeng 920:
->
-> The ku_copy microbenchmark [3] (a kernel module that measures
-> copy_from_user throughput across various sizes by copying 1GB of
-> data in each test):
-> copy_from_user throughput change (positive = improvement):
-> 8B-2048B: ~0% (not covered by this optimization, no regression)
-> 4KB: +2.0%   8KB: +19.1%  16KB: +29.8%  32KB: +36.5%
-> 64KB: +38.0%  128KB: +57.9%  256KB: +71.2%
->
-> Real-world workloads:
-> - iperf3 over virtio-net/tap in a two-level PVM stack
-> (L1 send to KVM L2 guest):
-> Throughput improved from 38.5 to 50.1 Gbps (+30%).
-> copy_from_user hotspot in the QEMU main-loop thread reduced
-> from 68% to 55%.
-> - meshproxy:
-> 256KB request latency reduced from 0.91 ms to 0.78 ms (-14%)
-> at 16 connections / 16k QPS.
->
-> Changes since v3:
->   - No global PAN disabling.  PAN is toggled only around the
->     new fast path, so LDTR/STTR remain the default for every
->     other copy and keep protecting against user-controlled kernel
->     accesses, as Catalin pointed out.
->   - Fault semantics fixed: every load in the 64-byte loop has its own
->     exception table entry, and the fixup advances dst by the number of
->     16-byte blocks that were actually stored.  A fault in the middle of
->     the loop now returns the number of bytes really not copied instead.
->   - A 4096-byte threshold is added; from there on the new path is
->     used, since toggling PAN also has a cost.
->   - copy_to_user() is deliberately left alone.
->
-> [1] https://lore.kernel.org/all/20251018052237.1368504-2-benniu@meta.com/
-> [2] https://lore.kernel.org/all/20260316123100.82932-1-xiqi2@huawei.com/
-> [3] https://github.com/mcfi/benchmark/tree/main/ku_copy
->
-> Qi Xi (2):
->    arm64: copy_template: add an offset-addressed 64-byte loop
->    arm64: copy_from_user: use privileged LDP/STP for large copies
->
->   arch/arm64/lib/Makefile             |   2 +-
->   arch/arm64/lib/copy_from_user.S     |   8 ++
->   arch/arm64/lib/copy_from_user_opt.S | 114 ++++++++++++++++++++++++++++
->   arch/arm64/lib/copy_template.S      |  35 +++++++++
->   4 files changed, 158 insertions(+), 1 deletion(-)
->   create mode 100644 arch/arm64/lib/copy_from_user_opt.S
->
+On Fri, 27 Nov 2026, Filip Go=C5=82a=C5=9B wrote:
+
+> Allow switching fans between automatic control by the EC and manual
+> control via pwmN_enable (1=3Dmanual, 2=3Dautomatic), and setting the duty
+> cycle via pwmN. The EC refuses duty cycle writes in automatic mode.
+>=20
+> Fan mode control is only exposed for fans on which the firmware reports
+> support for it.
+>=20
+> Signed-off-by: Filip Go=C5=82a=C5=9B <filip.golas@3mdeb.com>
+> ---
+> Changes in v2:
+> - The capabilities of each feature are packed independently, so channel N
+>   of DASHARO_FEATURE_FAN_MODE will not necessarily be the fan of PWM chan=
+nel N
+>   if the two fans have different capabilities.
+>   Use dasharo_fan_channel for looking up the fan mode capabilities by
+>   comparing the group and index.
+> ---
+>  drivers/platform/x86/dasharo-acpi.c | 146 +++++++++++++++++++++++-----
+>  1 file changed, 119 insertions(+), 27 deletions(-)
+>=20
+> diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/d=
+asharo-acpi.c
+> index 13d97eb43511..85f88b11fcf9 100644
+> --- a/drivers/platform/x86/dasharo-acpi.c
+> +++ b/drivers/platform/x86/dasharo-acpi.c
+> @@ -15,6 +15,8 @@ enum dasharo_feature {
+>  =09DASHARO_FEATURE_TEMPERATURE =3D 0,
+>  =09DASHARO_FEATURE_FAN_PWM,
+>  =09DASHARO_FEATURE_FAN_TACH,
+> +=09DASHARO_FEATURE_FAN_POINTS,
+> +=09DASHARO_FEATURE_FAN_MODE,
+>  =09DASHARO_FEATURE_MAX
+>  };
+> =20
+> @@ -54,6 +56,16 @@ static const char * const dasharo_group_names[DASHARO_=
+FEATURE_MAX][MAX_GROUPS_PE
+>  =09=09[DASHARO_FAN_GPU] =3D "GPU",
+>  =09=09[DASHARO_FAN_CHASSIS] =3D "Chassis",
+>  =09},
+> +=09[DASHARO_FEATURE_FAN_MODE] =3D {
+> +=09=09[DASHARO_FAN_CPU] =3D "CPU",
+> +=09=09[DASHARO_FAN_GPU] =3D "GPU",
+> +=09=09[DASHARO_FAN_CHASSIS] =3D "Chassis",
+> +=09},
+> +=09[DASHARO_FEATURE_FAN_POINTS] =3D {
+> +=09=09[DASHARO_FAN_CPU] =3D "CPU",
+> +=09=09[DASHARO_FAN_GPU] =3D "GPU",
+> +=09=09[DASHARO_FAN_CHASSIS] =3D "Chassis",
+> +=09},
+>  };
+> =20
+>  struct dasharo_capability {
+> @@ -143,10 +155,45 @@ static int dasharo_read_channel(struct dasharo_data=
+ *data, const char *method,
+>  =09return ret;
+>  }
+> =20
+> +static int dasharo_write_channel(struct dasharo_data *data, const char *=
+method,
+> +=09=09=09=09 enum dasharo_feature feat, int channel, long value)
+> +{
+> +=09u64 arg =3D value;
+> +=09u64 ret;
+> +=09int err;
+> +
+> +=09err =3D dasharo_call(data, method, feat, channel, &arg, 1, &ret);
+> +=09if (err)
+> +=09=09return err;
+> +
+> +=09/* Non-zero status from the method means the EC refused the write */
+> +=09return ret ? -EPERM : 0;
+> +}
+> +
+> +static int dasharo_fan_channel(const struct dasharo_data *data, enum das=
+haro_feature feat,
+> +=09=09=09       int pwm_channel)
+> +{
+> +=09const struct dasharo_capability *fan;
+> +=09int i;
+> +
+> +=09if (pwm_channel >=3D data->caps_found[DASHARO_FEATURE_FAN_PWM])
+> +=09=09return -EINVAL;
+> +
+> +=09fan =3D &data->capabilities[DASHARO_FEATURE_FAN_PWM][pwm_channel];
+> +=09for (i =3D 0; i < data->caps_found[feat]; i++) {
+> +=09=09if (data->capabilities[feat][i].group =3D=3D fan->group &&
+> +=09=09    data->capabilities[feat][i].index =3D=3D fan->index)
+> +=09=09=09return i;
+> +=09}
+> +
+> +=09return -ENODEV;
+> +}
+> +
+>  static int dasharo_hwmon_read(struct device *dev, enum hwmon_sensor_type=
+s type,
+>  =09=09=09      u32 attr, int channel, long *val)
+>  {
+>  =09struct dasharo_data *data =3D dev_get_drvdata(dev);
+> +=09int mode_ch;
+>  =09long value;
+>  =09int ret;
+> =20
+> @@ -162,6 +209,17 @@ static int dasharo_hwmon_read(struct device *dev, en=
+um hwmon_sensor_types type,
+>  =09=09=09*val =3D value;
+>  =09=09break;
+>  =09case hwmon_pwm:
+> +=09=09if (attr =3D=3D hwmon_pwm_enable) {
+> +=09=09=09/* hwmon: 1 =3D manual, 2 =3D automatic */
+
+Remove.
+
+> +=09=09=09mode_ch =3D dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE,=
+ channel);
+> +=09=09=09if (mode_ch < 0)
+> +=09=09=09=09return mode_ch;
+> +=09=09=09ret =3D dasharo_read_channel(data, "GFMD", DASHARO_FEATURE_FAN_=
+MODE,
+> +=09=09=09=09=09=09   mode_ch, &value);
+> +=09=09=09if (!ret)
+> +=09=09=09=09*val =3D value ? 1 : 2;
+> +=09=09=09break;
+> +=09=09}
+>  =09=09ret =3D dasharo_read_channel(data, "GFDC", DASHARO_FEATURE_FAN_PWM=
+, channel, &value);
+>  =09=09if (!ret)
+>  =09=09=09*val =3D value;
+> @@ -174,6 +232,35 @@ static int dasharo_hwmon_read(struct device *dev, en=
+um hwmon_sensor_types type,
+>  =09return ret;
+>  }
+> =20
+> +static int dasharo_hwmon_write(struct device *dev, enum hwmon_sensor_typ=
+es type,
+> +=09=09=09       u32 attr, int channel, long val)
+> +{
+> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
+> +=09int mode_ch;
+> +
+> +=09if (type !=3D hwmon_pwm)
+> +=09=09return -EINVAL;
+> +
+> +=09switch (attr) {
+> +=09case hwmon_pwm_enable:
+> +=09=09if (val !=3D 1 && val !=3D 2)
+> +=09=09=09return -EINVAL;
+> +=09=09mode_ch =3D dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE, ch=
+annel);
+> +=09=09if (mode_ch < 0)
+> +=09=09=09return mode_ch;
+> +=09=09return dasharo_write_channel(data, "SFMD", DASHARO_FEATURE_FAN_MOD=
+E,
+> +=09=09=09=09=09     mode_ch, val =3D=3D 1);
+> +=09case hwmon_pwm_input:
+> +=09=09if (val < 0 || val > 255)
+> +=09=09=09return -EINVAL;
+> +=09=09/* Refused by the EC unless in manual mode */
+> +=09=09return dasharo_write_channel(data, "SFDC", DASHARO_FEATURE_FAN_PWM=
+,
+> +=09=09=09=09=09     channel, val);
+> +=09default:
+> +=09=09return -EOPNOTSUPP;
+> +=09}
+> +}
+> +
+>  static int dasharo_hwmon_read_string(struct device *dev, enum hwmon_sens=
+or_types type,
+>  =09=09=09=09     u32 attr, int channel, const char **str)
+>  {
+> @@ -203,6 +290,7 @@ static umode_t dasharo_hwmon_is_visible(const void *d=
+rvdata, enum hwmon_sensor_t
+>  =09=09=09=09=09u32 attr, int channel)
+>  {
+>  =09const struct dasharo_data *data =3D drvdata;
+> +=09bool has_mode;
+> =20
+>  =09switch (type) {
+>  =09case hwmon_temp:
+> @@ -210,9 +298,12 @@ static umode_t dasharo_hwmon_is_visible(const void *=
+drvdata, enum hwmon_sensor_t
+>  =09=09=09return 0444;
+>  =09=09break;
+>  =09case hwmon_pwm:
+> -=09=09if (channel < data->caps_found[DASHARO_FEATURE_FAN_PWM])
+> -=09=09=09return 0444;
+> -=09=09break;
+> +=09=09if (channel >=3D data->caps_found[DASHARO_FEATURE_FAN_PWM])
+> +=09=09=09break;
+> +=09=09has_mode =3D dasharo_fan_channel(data, DASHARO_FEATURE_FAN_MODE, c=
+hannel) >=3D 0;
+> +=09=09if (attr =3D=3D hwmon_pwm_enable)
+> +=09=09=09return has_mode ? 0644 : 0;
+> +=09=09return has_mode ? 0644 : 0444;
+>  =09case hwmon_fan:
+>  =09=09if (channel < data->caps_found[DASHARO_FEATURE_FAN_TACH])
+>  =09=09=09return 0444;
+> @@ -228,6 +319,7 @@ static const struct hwmon_ops dasharo_hwmon_ops =3D {
+>  =09.is_visible =3D dasharo_hwmon_is_visible,
+>  =09.read_string =3D dasharo_hwmon_read_string,
+>  =09.read =3D dasharo_hwmon_read,
+> +=09.write =3D dasharo_hwmon_write,
+>  };
+> =20
+>  // Max 24 capabilities per feature
+> @@ -283,30 +375,30 @@ static const struct hwmon_channel_info * const dash=
+aro_hwmon_info[] =3D {
+>  =09=09HWMON_T_INPUT | HWMON_T_LABEL,
+>  =09=09HWMON_T_INPUT | HWMON_T_LABEL),
+>  =09HWMON_CHANNEL_INFO(pwm,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT,
+> -=09=09HWMON_PWM_INPUT),
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
+> +=09=09HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
+>  =09NULL
+>  };
+> =20
+>=20
+
+--=20
+ i.
+
+--8323328-891785402-1796126362=:1168--
