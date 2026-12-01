@@ -1,86 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168996;
-	b=wiDKfMeOE0yO9o/GSXTwpxCWL5Q4XuJmazGyTVN8ZojCinRnbNoqzhdgBL23RrdnNrFr
-	 SFw8FJHIMl8FSg8qlPc5jwH2NyHzrAfIzfsef4UwTgZB2W1Oz/6VDZVV8SadmyU78gqUm
-	 2HJCpzKaBkp9O7XzcSpE+3fD8B6dQQc/Q6kgXIZchdIXMH8DjQpuJO5ebyXD2e+0Z8DQp
-	 mS+rSz8Ifgo4TpbRFzN9Y8n4jhnZNbHKfmvCFQlvHMAW+JseUbXajLluKm6cYwMMOXixn
-	 MYr6kx2sXj1Gvfic9DJGlqOtCxVX6Ch1xIt52Pu/T72UNqf04pRaoArx8NopeaQ+1jg==
+	t=1796169004;
+	b=URjykjOoLBfSdRuzD2mTAoGKaFnugh0G3YLe6hb7iT14jKeIIxdtgibx//19TojriKJ1
+	 HOPn50+unZQ6OBWhNz64zqwdBtXWs1SgOLTOVVWxzZ0Xt5L+66aay9bSVZ055vRwAXyac
+	 +DmffpouFFU87wzgT7YNXxIxcU4sfW3Km9KXUMsum/HL4u6+moFig2iucfWrzSHiwSIg1
+	 G7yP9Cj5sysnaP/ahsM622wEQ90c7DVxB5vHcVn17MNpEUVVqMo7oQHR9kxSHNLsZeHmk
+	 VQlNzXb7nUSPidPlzuKVq+KfXeJ2Uwp+XSKHrfO0jxSO3tOjlzN2sZ2uWwj/jmkDgKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168996;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ArxrVXWxaadbNs4gUz9TQ3wXRvUnTi5zPkRqi/epxC8=;
-	b=k7PglgKNdhrfGT9V6UpkkYrT2EO7z6qIbcHolv3yEqY9j98Hops1Q6v8gruF+9NrLusa
-	 we8PLsv4z7dqhTJhz6JSoywLIAfPM0BwOxDq0c9MLtGWhcejY8NuGgy4ZWaF3IhrjQegz
-	 jnQc9DetWE3WHlwvyQmDhKBGaMdvi5ewm11QGT8eBlc37uO30QJ/sXu2qagJSXSxM6oJT
-	 NeKCg1vgD2/aKzxhlZHnA5f3mlOwYh+XgKGOPFt+wfQgsDP64x/78kXb0Q5LjxwzPdVzU
-	 s7j292L57F/pF5c4Q4ljRmLJTIBsTWgeNxOVE4pPNJlGWPpr2IZRhsCdWs0LtTQZK6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169004;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KbKWVhOCYdQVFGilIVUoJSbC0eQxgpcCLy3NFmjCWWo=;
+	b=vXjzsJEySsD/k5RMHotYVJE8FjCdh55hnc0lRGEXWbmyo2msIHiDLQWWxI21G4iuhJtj
+	 XYgOzVCCMtFAmchMN/dcUqdVy/S9A3ggFWUqi1ydL2Zs+hH6pNQC0gBIPJraPnRdeBkgb
+	 t8N1eTXvCm18Zmu6W5wc2QdBGQJlR/sdkZ2/sIseL014jl21YvWahRB2vCIIDGAbEfERk
+	 F8eNGlJfDUTGZ8uxA5krswaABvEdUzW4RbkcWuDJb6trRRElBTOkubGEouSaAHdnfAlo8
+	 JK8IDxsxrBMv/UT3yweET1neVK31ebSUSdePOqzOA5dLMHJXDKSR2yHpnS1CkncBLUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SHs1i4kb;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D80R2O8E;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30C2606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F30C2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36F7606A69C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A36F7606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SHs1i4kb
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D80R2O8E
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f052777c7cso127794475ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:50:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796168996; x=1827704996;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ArxrVXWxaadbNs4gUz9TQ3wXRvUnTi5zPkRqi/epxC8=;
-  b=SHs1i4kbIPUkOkQVh1TCElExn0c+S1txWmm2GKt0vrQyO44ECzBDNQ4O
-   aTEiHb3T/KBCGSxiX+BVZNVM2vWA+gDzj7fknTklYqxPw7CBA03LweqaG
-   nIKvh7yHax9s5y21sET3GOleHRcHO8rk7Gbi9eQ/6ioVcZjf6QW5ds71A
-   hNUrIsV++4dJzmh4087ICSbR5mRqZAwyJ3OSWwmDhc4z5P0DoUA7nw4I9
-   QMHQD5kEIOsddOpPh7fmNAXnvzbXhdrmRs3tYNT7fcKG1nRbTP8sytwAD
-   AJlkegqN11P12zyerHU4EsUXL9DOQaaNeqK4V3zvoU+KvsTWNN3au0Z7k
-   w==;
-X-CSE-ConnectionGUID: hAY41VhpR8mkePW0WXwb8w==
-X-CSE-MsgGUID: 8MC0u24zQ12dvM3sBPtYIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5074647"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5074647"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:55 -0800
-X-CSE-ConnectionGUID: r8sxDUGzRsWpAOM7mTZKSQ==
-X-CSE-MsgGUID: mj24ccFaR1iUoA/xAz/kKA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13744571"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 01 Dec 2026 15:49:52 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYXbZ-00000001e5Z-2MbP;
-	Tue, 01 Dec 2026 23:49:49 +0000
-Date: Wed, 2 Dec 2026 07:49:00 +0800
-From: kernel test robot <lkp@intel.com>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Vinod Koul <vkoul@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] spmi: Drop <linux/mod_devicetable.h> from <linux/spmi.h>
-Message-ID: <20261202074637.oWbgMqCi-lkp@intel.com>
-References: <20261201120410.687584-2-u.kleine-koenig@baylibre.com>
+        d=google.com; s=20260707; t=1796169003; x=1796773803; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KbKWVhOCYdQVFGilIVUoJSbC0eQxgpcCLy3NFmjCWWo=;
+        b=D80R2O8Em/+CiAc0p9r4Mf0hNfzcK8JIK2dHWelFJ3wpeMrqdO3iUH1ooXV1i7/6zP
+         ZdPihZn9fqvszg61FlKJcAJ1TTSqwegprUR/MNpWhWITD5jt86NRP2nmWiO78rKEr9XZ
+         DAOrLSkQyaaDn2pvKtoacdslKLTDEgvSlIZM5dBYaCS9exya8ljTq8YfZo00EmTgXR9D
+         rlvW/Q46H+uTOlxfkfV8+0J7hnhYs/V7nQb/r4p7n+N3WlHRtK24dzX9z89WR/h2vmUH
+         mAxw2KwxCCg7Wk0KimdXjIevL8EiPBZfN2Zhz46c/BoP4Dzsf+gjGknGs1tQshBCceri
+         UtwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796169003; x=1796773803;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KbKWVhOCYdQVFGilIVUoJSbC0eQxgpcCLy3NFmjCWWo=;
+        b=D0cmPQKcbEQrBn0Inl3LJez3BiutWsUM741B9jaqDcp+JE/VYbSX3TuZvcTO3X2EWj
+         wg3z0dSH/CX4anqSUXHjYeXa2mFUL05nyoNd4513283QZEMOy4qnWRFjBQLaEDqdFp8n
+         /M90o3djO/VHz8RYOhM9O72FoUVY+xIRRgwtUp76IVmEMgogYCSvdH4awbo4uRQ/tWYY
+         gLJyGmz6xeNt3JqvcTdg48DrZAsfSE3xNPoSg4ipvZ4kBwxYjTpkco4DG7W1YA0/xtT+
+         8T4sWtn/uiGId7a9AoJYg5cnwfqcHwRQi86Y9OaGMrit0NuyJPI2PeDRaOpPo8fWs6Q1
+         VAMw==
+X-Forwarded-Encrypted: i=1; AL+hErE4RTQg38meY45iq7NDVnIi301af+6y3QEHRqaydVujMNSXQRwEMrmMpgVGpFKjkIo6Zepy9NEgDPjnJAA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Giokz1guZ7PJQJlM0GQv+eyvG11NPHluHOz6WXNecvqOzP8Kt
+	kp2jzmWt/ZzESJSk4igEiub+Y60B1AQN1PVWS5AdR0ewQfrKRF6y03xRzVkg91JIUw2+9F+x79n
+	IHNeRvw==
+X-Received: from plbaz1.prod.google.com ([2002:a17:902:a581:b0:2ef:d0d7:afa3])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ea01:b0:2e5:98d7:8202
+ with SMTP id d9443c01a7336-2f03f1cf4f1mr411083955ad.13.1796169002632; Tue, 01
+ Dec 2026 15:50:02 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:50:01 -0800
+In-Reply-To: <20261201171413.2289887-3-yosry@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,56 +77,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201120410.687584-2-u.kleine-koenig@baylibre.com>
+Mime-Version: 1.0
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+Message-ID: <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Hi Uwe,
+On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+> switching to guest LVTPC. Otherwise, the host perf NMI handler may set
+> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+> through __intel_pmu_enable_all()). 
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 253f86660c1f882fbf554db5eaa34bc5d66dc7e8]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Uwe-Kleine-K-nig/spmi-Drop-linux-mod_devicetable-h-from-linux-spmi-h/20261201-130410
-base:   253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-patch link:    https://lore.kernel.org/r/20261201120410.687584-2-u.kleine-koenig%40baylibre.com
-patch subject: [PATCH] spmi: Drop <linux/mod_devicetable.h> from <linux/spmi.h>
-config: arm64-randconfig-1003-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202074637.oWbgMqCi-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202074637.oWbgMqCi-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202074637.oWbgMqCi-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/spmi/spmi.c: In function 'spmi_device_match':
->> drivers/spmi/spmi.c:68:11: error: 'SPMI_NAME_SIZE' undeclared (first use in this function); did you mean 'SI_MAX_SIZE'?
-              SPMI_NAME_SIZE) == 0;
-              ^~~~~~~~~~~~~~
-              SI_MAX_SIZE
-   drivers/spmi/spmi.c:68:11: note: each undeclared identifier is reported only once for each function it appears in
-
-
-vim +68 drivers/spmi/spmi.c
-
-5a86bf343976b9c Kenneth Heitke     2014-02-12  60  
-d69d804845985c2 Greg Kroah-Hartman 2024-07-01  61  static int spmi_device_match(struct device *dev, const struct device_driver *drv)
-5a86bf343976b9c Kenneth Heitke     2014-02-12  62  {
-5a86bf343976b9c Kenneth Heitke     2014-02-12  63  	if (of_driver_match_device(dev, drv))
-5a86bf343976b9c Kenneth Heitke     2014-02-12  64  		return 1;
-5a86bf343976b9c Kenneth Heitke     2014-02-12  65  
-5a86bf343976b9c Kenneth Heitke     2014-02-12  66  	if (drv->name)
-5a86bf343976b9c Kenneth Heitke     2014-02-12  67  		return strncmp(dev_name(dev), drv->name,
-5a86bf343976b9c Kenneth Heitke     2014-02-12 @68  			       SPMI_NAME_SIZE) == 0;
-5a86bf343976b9c Kenneth Heitke     2014-02-12  69  
-5a86bf343976b9c Kenneth Heitke     2014-02-12  70  	return 0;
-5a86bf343976b9c Kenneth Heitke     2014-02-12  71  }
-5a86bf343976b9c Kenneth Heitke     2014-02-12  72  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
