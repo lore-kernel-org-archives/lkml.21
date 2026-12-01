@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117676;
-	b=auMNK4CR2sROJF28ZDLgz+NXFLegeZ9dgLPWEb+a7myo781qSUHKQBcSpH7a3aNp9tfb
-	 2nqcUVTXkCsLM+on0eUJcD/rok/I/9BFmRVczaG42aSsnIqblznZzBfu+qUAS00cRMXcz
-	 xWOn3/DbV5o7dZKHLBgC2Bz9gwlXfcP6dLS/J6DN+sbuyEHlI5ce0jvL9yGqvNbcvFP89
-	 svRZ/rcUauewfmywdAJowPdNqHleTLAd5qIdJiBpK/0bgdG8vUakBrl4jO2aWr1R3vitD
-	 seUDCWoSSA8JJ2Nga27oal2ID4ahN9TGuqR9N2LFKYUAB/MqjM5PwAMQGEOPb3TxNBA==
+	t=1796117678;
+	b=YVDhG350zYaLpv1a9J7GDRzj6kFWousIfkYMebGVyO2waFpHVeHU6dHPjKgzQJNjRR5R
+	 zY4a8mnlBrepxTRqBeCwUsHiSBPcbONNbH2+uJ2k5RF22sxV1I2L9iGOuqUP7L7C1JBL+
+	 OUR/fbSNIy18ELmgidFopBH8Ul2NqFzpx7syp7BWxoNLmrO/VikI/MrOM/oAYX9fvEsBm
+	 3+SquI14ooHJTblOCJLPkoN3YyDGAhQd2qcB7e2chzvFHw1d3KEvn0xKqeMsKhUQ2ct9H
+	 mdJh5TDJiGL8Na8XZDeopJ+/nqrI1lTUL5LwqUgYC8nuDZm2/erHEAkMw1xFKjbAdZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117676;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5njv+gAXZJPlyVieki68FhQDKYjUg4vKVuYnRt7Yzxs=;
-	b=yE5mFAZdpjE3Lf5i04IMaQPOnC4QzVLSCmyF0Xpp4PYyalp0jCnjfSPB5NKnkh51lhlu
-	 BdecCgTxCT89gVPYtju3d8LcSWUP+oxYCQMsV6x4tEkIcT+YaM7/BR+sMMi+RoYLOsd5L
-	 /YOpCYlG2NkJsVy3X/FDkHCc/tzUbKyIBDoDkHqgyJ0SAZJnZwFIKttiCgi7c87p204LS
-	 kGT3GsE+yJatfUC8UFLYEXgjri6oT4DLS29W6tW76Uavvo1In5TSGTkF+l743C4BibKbP
-	 aXx1LXclWIkq279F3aS3roX03cMQI7vnZWJs2tkzFrQRN0zNGPce1z9dcfzeOfXbSBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117678;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kTaa2WGYvnKPycfafYEYCeVKIvcfMJtuCpZdt4hh3Ik=;
+	b=QbYkkDvRc2+RbiATjHDOI8TTlB/37xOQZBoVBeOTmNDJYzF9TlVP8VRHKoEYTO+PjPXN
+	 leVh0J2Ab6tLRxY/Upil5EC5wzjLiWNOU2BSez6TfvU/imFjI3Teez9pv3VAvOOTLAFsX
+	 DgcLMj4QXZ16QJc/G8T68C6I+r//4KbMT7ftbwfme6D8DAo6PqIJmcdp2r9CZGP14SNQg
+	 lVi3VE0HHg1cx+3Dkvo6VwVd009lVY/yBt0dJHs4sLvacmivSwD3kE5wwwlEBIFbw6WyR
+	 HPASIUPcAoAZxQi2wP58xM3SUkYWCvTnTR/katXUnNffUIWyB7diHfgl3ztoBnNoWKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y89sxbv+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6yMhdLM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A43B606A33F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93527606A689;
+	Tue,  1 Dec 2026 09:34:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y89sxbv+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03C91F00925
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:34:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6yMhdLM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DDF1F0089F;
+	Tue,  1 Dec 2026 09:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796117675;
-	bh=5njv+gAXZJPlyVieki68FhQDKYjUg4vKVuYnRt7Yzxs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Y89sxbv+vKm5shpCeO5fk61lE3/5JNWtWJIKkmcFR2/4Op/wClU2hsTWi+jw39Aop
-	 HHL6a360WR2GPQRwjyiKlmeYsOg6Mxv/Ssup34UUKLFsaRlPBcn5BsOlF5SYLy0akq
-	 t96iFlrGdhnvgMZIgSGR3tj89kGDAEzX4idPKtZ5Vv11MWYQOgjTQ+8NtiGulpo8lJ
-	 PQixyaf5Ru+SWoo9q7RnC1WgVfbkor0EZJK9k5xJb0VWA0PBoeQKo9B/dv6F5hG60X
-	 xhrLOsUNkvJMstvMRpNl/LqYC0ozNulVbb8GJyWqCLEbVmBqBDedzUp3fSv4trhQSv
-	 1/ynPbLD/tAgw==
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso13984113a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:34:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEYeK4FbyoxFB+1KpOJEpybcgFTCRVQz9yBNUREG9HTLziPj9Gmj4sFnRcUG54Mc/QUxgMeoZu6F6S68jU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lpZ7+l7mARA0BDq/s1cjfJtyVJnD0PV0PayByVAdYvskg97Wg
-	++pXPe7+3Ee4Qf/GmzL9HUJ3Fi9NYiXXZQFpPOrIvMpwaJ13ZBIF0J2h5mGhNNWektmp8XPLjbN
-	LDFs9L87rtw+/K7LE6qB8kBW77d1GL4U=
-X-Received: by 2002:a17:906:c10f:b0:c51:b21d:72f4 with SMTP id
- a640c23a62f3a-c51b21d76b4mr1694866966b.36.1796117674266; Tue, 01 Dec 2026
- 01:34:34 -0800 (PST)
+	s=k20260515; t=1796117677;
+	bh=kTaa2WGYvnKPycfafYEYCeVKIvcfMJtuCpZdt4hh3Ik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V6yMhdLM3wZvaBFA5VUQ1UoQd+UGLiJNxckilVBod1MdngJLjgZqb6K+spZ7XiBd4
+	 g/YVvMa/X6nff9QC1h9RPr8Pu/WN3xsswnyVWgmK7eWa2shZ1brsxzj/7zlLJ/orEI
+	 M4gLA9m4p76a02XQGhdVCccksCBMUlgwDNpfhn8wQE1sUQDPvyV7GJKkXFkxKKYk04
+	 7f48Swa+LjUPVDh3mBkicIxBhwWry4gqF9DL6szbmKsvT6hCzQKnFNJVIB6OqsXp1b
+	 WacvYQg2xzJlvJ61iMv4QE7JGxYhpdV0KNXlDm7T/yohQCC7of2zqrXl0JhIXlLyQu
+	 1qDRTESOgSLIQ==
+Date: Tue, 1 Dec 2026 09:34:31 +0000
+From: Will Deacon <will@kernel.org>
+To: Leo Yan <leo.yan@arm.com>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	coresight@lists.linaro.org
+Subject: Re: [PATCH 1/2] perf: arm_spe: Order padding before publishing AUX
+ head
+Message-ID: <aw6Up9Vkx6XQU1b8@willie-the-truck>
+References: <20261015-add_barriers_for_perf_aux_output_skip-v1-0-5847d0578859@arm.com>
+ <20261015-add_barriers_for_perf_aux_output_skip-v1-1-5847d0578859@arm.com>
+ <awnPG6QADpRAgEzx@willie-the-truck>
+ <20261127211413.GH861809@e132581.arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +68,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
-In-Reply-To: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Tue, 1 Dec 2026 18:34:22 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9r35AogmMA9ZWcssffXOtgXgufiCsKJ4d4M+5ASuZkUw@mail.gmail.com>
-X-Gm-Features: Aa3M54rIGzFIfad99PA83mdQKfYfQ1nd6yh8cSg62Teq2ZpOEUxAP75ooqzHfcY
-Message-ID: <CAKYAXd9r35AogmMA9ZWcssffXOtgXgufiCsKJ4d4M+5ASuZkUw@mail.gmail.com>
-Subject: Re: [PATCH v12] ntfs: trim the sizes after a short write
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: hyc.lee@gmail.com, ernest.borowski.git@proton.me, liubaolin12138@163.com, 
-	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127211413.GH861809@e132581.arm.com>
 
-On Fri, Nov 27, 2026 at 12:11=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmai=
-l.com> wrote:
->
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
->
-> ntfs_file_write_iter() moves the data size and, for a non-resident
-> uncompressed file, the initialized size to pos + count before the copy.
-> __ntfs_extend_initialized_size() only zeroes [old initialized size, pos),
-> so the range [pos, pos + count) is initialized only by the copy itself.
-> When iomap_file_buffered_write() copies less than count, it returns a
-> positive short count and the error rollback at out: does not run.  The
-> file keeps the size pos + count, and [pos + ret, pos + count) reads back
-> whatever the freed clusters held before, also after a remount.  A local
-> user can read the old contents of freed clusters this way.
->
-> Run the existing rollback for a short write as well, and roll the data
-> size back to the end of what was written, keeping the clusters that were
-> allocated on disk before the write, such as space reserved with
-> FALLOC_FL_KEEP_SIZE.  Keep the initialized size, as a page fault through
-> a shared mapping may rely on it while the write is stalled on its
-> source, and zero what the write did not reach, up to the end of the
-> block holding pos + count.  Only if that fails, take the initialized
-> size back to where the zeroing started, if it is above that.  A writer
-> killed during the copy also leaves a short write, but iomap_zero_range()
-> then fails with -EINTR, so zero from a worker when a fatal signal is
-> pending.
->
-> An asynchronous direct write that fails after submitting bios returns
-> -EIOCBQUEUED, and the rollback does not run for it either.  Wait for a
-> direct write that moves the initialized size, and fail a non-blocking
-> one with -EAGAIN so that it is retried blocking, as ext4 does.
->
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Applied it to #ntfs-next.
-Thanks!
+On Fri, Nov 27, 2026 at 09:14:13PM +0000, Leo Yan wrote:
+> On Fri, Nov 27, 2026 at 06:42:35PM +0000, Will Deacon wrote:
+> 
+> > > @@ -487,8 +487,11 @@ static void arm_spe_pmu_pad_buf(struct perf_output_handle *handle, int len)
+> > >  	u64 head = PERF_IDX2OFF(handle->head, buf);
+> > >  
+> > >  	memset(buf->base + head, ARM_SPE_BUF_PAD_BYTE, len);
+> > > -	if (!buf->snapshot)
+> > > +	if (!buf->snapshot) {
+> > > +		/* Order the padding stores before publishing the new aux_head. */
+> > > +		smp_wmb();
+> > >  		perf_aux_output_skip(handle, len);
+> > > +	}
+> > 
+> > This looks correct to me, but I wonder if it should be handled by
+> > perf_aux_output_skip() instead? arm_spe_pmu_pad_buf() is called from a
+> > bunch of places in the driver, including in conjunction with
+> > perf_aux_output_end(), which looks like it already has the necessary
+> > memory barrier. So doing it here seems weird inconsistent to me.
+> 
+> As I mentioned in the cover letter, the choice of barrier depends on the
+> CPU memory model and the trace hardware. Perf deliberately leaves that
+> choice to the AUX driver [1].
+
+No it doesn't. The padding is written using store instructions from the
+CPU, so they are ordered just like every other store instruction.
+
+Will
