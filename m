@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089768;
-	b=APbeImPkX0VrJ0rbBnDCMR4vzK9VcLEQGF9uJHHh2pbMkhchAEyp+9nCLtRkU/lZMK6l
-	 blVhvapNDpKD//YJyJ0teb6Jqz1Hgk5H4Xwchq/ISCNbR9tuZTNAuFQRQbtChktJDWoNQ
-	 yZEsUgJSh6rhD/28ecKgrfn1j6aGoxlrPzjsGA1ubq/ZidiW9qNF0eHkiOTlqFMy3CctU
-	 1CRHQ1b9+9u0In8CQHg0QeP270KwUD0WoDC091VdhgRow+KttlUd+YM5fw9mgu9g43/7O
-	 XHOGSGvuhf3SgioHB8OKHO5hpJBrmGcBSty5BChJXeUh51WV4eHJmPkNGsAYiC+/FQg==
+	t=1796089777;
+	b=ipX5xAaqsaxNzuWD9JbfxybyfcBzlAFdINGkImtFUvDnERFHQ+orDaoqDSwgPrjTN7Bc
+	 37aPFZW3VlFnOszKJkwhk1qrfdzlnWmT7WNJ4z5+YfdWIfsAyXeCRecEP8m3bNr92GbJB
+	 ZKVEwYeGAyjE0dABgh7MtqJwCBiUZ5FMSp/NJn0YtybxXJHEN5qp7edCFnPMqq2S5W5rK
+	 KKeWUVxmvMV9HO2Y279p5AoLPgsdxbMwOmwMUH1WB+WbFuHaTYqti4H29hmyzHTjtY/Qd
+	 SSFPR6Wx0yPhLN0wvQFIs7kd6W2kj6T9fFNzEKF/q+zR2Bm7EJarQwcIwILcnNgjiXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089768;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OSxMnabbHLFQ3Bz/KsSDTmdFUxVL4lG8ObU8rPyzwho=;
-	b=mzOUls8TMA6OF014VMjqEv80FnBqbOaGYZ0lYS16kOM6qtSPAQKrAeUC2lwkEHSmM3Ye
-	 OaxAsBcw8CiE5tZBv3um+7mf4vxhMn6+Pbl3mm4Rxrj55uPBMPC3O1PqdvK1HYAiSXWfe
-	 4i6OiBEtzOVK6XxKFO2S0F7IPyuUlSyWYj9dQqCubTeybd3xM6lF6pFHLJ2Q92Q89Jg69
-	 O9euZtUD0Ig+wj5yarxCJ62enlr00hIZF3+i5a6zpUyOjyONClFHtGPzA/eb9oRnz196U
-	 ACaFWtc0PRAR74OkbpndTPuO6VIj8a8VtCNYaIpH4YVc1lWjwGXYvDQ1WUQ/NF3k1ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089777;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=x4o7vwPy42rki1ATgfTEsC0juLQ+QBDMm18vTMdOVI8=;
+	b=BDs+T03VYzGFwwjE2smD3rC9Fklfx6xTRksWLowvs/Y1fgRy5/RbW874iMA2ZbX7sUXD
+	 tdXdZr1sc4xNIJLKlm9eVQP15TxPj5OcYeZpr9xBCT+WRRR1kMqs/dfSQdAcFs50Rzr8m
+	 ZEZ7GvV78WFNJdCZzMAHM5p/ZbJi9syLUmpe5x5NqiWFMJscCbIWhssv/MZSdI0QabhnO
+	 pwVTLUcAOXRwg1Ew7HhljKdhbXlpejoodIzbcJmAcwhLaa/CSjDFBOGx9dzPlqMnWofE6
+	 ZzqQa2LEOuuZRGYyw9fIMJnUM9YUeVJTqSgrYMAM6W33/dAD2/X6Yctv+AL68NJTJxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZx+Pge+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="O/lrtAyH";
+	arc=none smtp.remote-ip=95.215.58.39
+Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A7D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B30E606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B30E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZx+Pge+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250531F00898
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:49:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796089768;
-	bh=OSxMnabbHLFQ3Bz/KsSDTmdFUxVL4lG8ObU8rPyzwho=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=mZx+Pge+KoUPDKV2w6aNI9zXtGx1BZw1Bm4Ple/2YOriG5/OxK4bOqPpJPX6u4igl
-	 HTHkmdC3CD8IWUCnHtRxEOr1K22Jvpjvf+yK+riEiIZpGI05YfWDT2TOXgWiZp+2N4
-	 IMJ3lEqhHbFnzPfnnTXAXz3yTrgKJ/Vc8frcBsWvolQ+SuORVKji5PlOrrW2wnbEvK
-	 lU8LnSIzKS64yrkhxkV3SbI3Hm9DZo/pGgQXbNhGT8s/TjqOto/RVL7tbH0w94Ge9w
-	 60+lBbMCiYlf3QUvDdO1lFv/5oMJzbyuwmZPjiNKCZCOFh3RaODn17dG+MEe9q8RYM
-	 qR6lwaCDbz/KQ==
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 341C7F40066;
-	Mon, 30 Nov 2026 20:49:27 -0500 (EST)
-Received: from phl-imap-02 ([10.202.2.81])
-  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 20:49:27 -0500
-X-ME-Sender: <xms:pycOa5EGtYY-pvl3yJu6B-YrJh93dAeNkmqEqF1m9kdAQTuU4O_jAQ>
-    <xme:pycOa5LlNKaiRYrp75A_2gK6ta3GpE9X23mH-6Km0_hZiBbOhn2rq9YsnBoVO5_yo
-    am0t2g10tAN1PFF-2p_HaAISUj501XHaU9hErvr2cbg0iquyA2JrFzw>
-X-ME-Proxy-Cause: dmFkZTFFCW8/2ggklujMArOfeg9o/e93i/r1rk3cYgQExTxKJJcjSQOdmibF/aSjwzvPt2
-    VHzBocnnW/uNQBfaeqLQCAz4Y4v9CcU7F4QekfmiKxdpS9C1czpeAS7cfXbSIucLZ+9HIq
-    GMOQk4nG2KEiLXjyuce5Ziw1gwtKSyMfM8yLyWhDYA3DJaCtotLtMafnpn72I0MVIl8GZZ
-    MLi0NOFaEy81ddpt60LgPKrvmTJTiOl2fphSFMTQ5396wq1I7Irjn1jclt6YZz75LnjBPf
-    ADJNjfQM9vLLx6IE7kTUcXOhuXMgCUnQY8LrjmPVJWQTAbt7HklvMUAiDypGAx/j1jJtnu
-    ENtLKCAQCijRHocBxpxq58SIMd1Z8XUefxgjRsciGP8Mrj2YFAQNELtYu4GjbP5PRXlWDK
-    cFnhhLpCF4oR4eW+GkQT3XuEAa4ZHrMs8xesU/c0RchrkrtJXfhdcGE4j0OlRWdD1emwlm
-    VIB3fe71GCWl+sGBySs+0iaj5jjFZqNHQsMiFgfi/oUyjN1lif/jYCerjEtUAlWSTKPop8
-    Rd0dcY/0E88wW/LURddbHNOsarN0d3jBe7XB7UTlayDGQrSgIzFHbSEypfRnsbRn2NyjYe
-    2ltlEbURCl4WC3G31+DGJW8HVbJ49xLku+DSWwcJw83/MNY8D/Y6lepMrXeg
-X-ME-Proxy: <xmx:pycOawrHQM-Odc0NCx1YbiCJTn3Nhp-wKl6OU1woNGzJOAsa-CWa3Q>
-    <xmx:pycOa_ZWyDe1BO2afCJ1oACoLtPP3CHZ4ug89ZXVtjX50XdhhSYgbw>
-    <xmx:pycOaz4q1YfByt4WGkWUwDsPInqqu4YAlqhZ4LobGyyK5CTlcrkFqw>
-    <xmx:pycOa6RH-XBsAmEWKeQazN2QhtyUaVdxQFu_f9wQKd7nF7CF_1a3Fw>
-    <xmx:pycOazuYZ-8SfcuQSboBncZjbaXMXnye5hErMS8sm-mwe_p4840yFAKW>
-Feedback-ID: ieff94742:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 09028700065; Mon, 30 Nov 2026 20:49:27 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=O/lrtAyH
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AbEoh0NKwriFsLzfSdtFjvhiLJRCI/fPwiC9EGdz7f0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796089774; v=1; x=1796694574;
+ b=O/lrtAyH3KSCZ0p+duy41rOKtx8DYVSXy8J+YogCccJHYmbTulHIJT2ViQjwgexXq1TR5rM1
+ J6RjPcIu10l0Lzy2BLpOKZPZhZ08evQ8eCvtlPKod42eKSyQ6oqL8oqh4oocX/ANrtrXJAf+8VI
+ wm0S04sptZ67/H0tnszTaKgI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 05fffc626c996430;
+	Tue, 01 Dec 2026 01:49:34 +0000
+X-Mizu-Trace-ID: 05fffc626c996430
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev>
+Date: Tue, 1 Dec 2026 09:49:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,64 +58,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AisSLPdYCdlo
-Date: Mon, 30 Nov 2026 17:49:06 -0800
-From: "Andy Lutomirski" <luto@kernel.org>
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, bpf@vger.kernel.org
-Cc: "Puranjay Mohan" <puranjay@kernel.org>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>,
- "Dave Hansen" <dave.hansen@linux.intel.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>, kkd@meta.com, kernel-team@meta.com,
- "the arch/x86 maintainers" <x86@kernel.org>,
- "Linux Kernel Mailing List" <linux-kernel@vger.kernel.org>
-Message-Id: <1ba7d551-32e1-4020-b898-502cd9ab8fb7@app.fastmail.com>
-In-Reply-To: <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com>
-References: <20261009024925.3169077-1-memxor@gmail.com>
- <20261009024925.3169077-2-memxor@gmail.com>
- <df69ab5d-bc97-4651-8668-a2b3e4bb272a@app.fastmail.com>
- <DN437OYZ5FGP.20VLV7ZEXQ5YY@gmail.com>
- <5f46d1c1-fdce-4f3b-9d56-675a822b2d65@app.fastmail.com>
- <DN4X9KVYMONH.VHKD1QED1BUQ@gmail.com>
- <03275761-8de2-41be-92fd-8e3012a87eeb@app.fastmail.com>
- <DN5K8Y9824AE.3GPOE0WP9ELFN@gmail.com> <DN6GS9V7A3HS.1COD0JUQQDHQ@gmail.com>
- <DN6GXEDDDMGG.16VXQP61BMM2P@gmail.com>
-Subject: Re: [PATCH bpf-next v1 1/3] x86/mm: Resolve BPF exception fixups for user
- address faults under SMAP
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] cgroup/cpuset: Skip sibling checks for v2 members
+ without exclusive CPUs
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, longman@redhat.com, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+ <7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On Fri, Nov 27, 2026, at 5:55 PM, Alexei Starovoitov wrote:
-> On Sat Nov 28, 2026 at 1:48 AM UTC, Kumar Kartikeya Dwivedi wrote:
->> On Fri Nov 27, 2026 at 1:18 AM CET, Alexei Starovoitov wrote:
->>> On Thu, Nov 26, 2026 at 09:30 AM Andy Lutomirski <luto@kernel.org> wrote:
->>>> Okay.  So maybe there should be a nice patch set to *fix* it.
->>>
->>> [[...]
->>>
->>> The main point that it's orgonal to this patchset.
->>>
->>
->> I was wondering whether one concrete improvement could be to emit BTF type tags
->> for __iomem annotations in the kernel, then reject accesses on BTF pointers
->> formed using such walks in the verifier, so such programs would fail to load.
->>
->> I think in practice, at least for BPF users, this will close the issue.
->
-> That's a great idea. Much better than Andy's 1-3 options.
+On 11/30/2026 8:04 PM, Chuyi Zhou wrote:
+> Changing cpuset.cpus on a cgroup v2 member calls validate_change(),
+> which walks all siblings under cpuset_mutex to check CPU and memory
+> exclusivity. The cost of changing one member's CPU mask grows with
+> the number of children under its parent.
+> 
+> Skip the walk when the member's cpuset.cpus.exclusive stays empty.
+> An empty exclusive mask cannot intersect a sibling's exclusive mask.
+> The check for a sibling whose allowed CPUs are all in the member's
+> exclusive mask applies only when that mask changes. Only the top
+> cpuset is memory-exclusive on v2, so the walk can also be skipped
+> when changing cpuset.mems on these members.
+> 
+> On a dual-socket Xeon Platinum 8582C with 240 online CPUs, the target
+> cpuset contained one sleeping task. A writer pinned to CPU 1 alternated
+> its cpuset.cpus between 2 and 2-3. Each table entry gives the median
+> latency of 256 write() calls.
+> 
+>      Children    Before (ns)    After (ns)
+>             1            861           859
+>            64           1425           856
+>           512           5184           855
+>          2048          24056           853
+> 
+> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+>   kernel/cgroup/cpuset.c | 12 +++++++++++-
+>   1 file changed, 11 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index fb2c08b31b53..fb6359d72b68 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -805,12 +805,21 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+>   	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
+>   		goto out;
+>   
+> +	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+> +
+> +	/*
+> +	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
+> +	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
+> +	 */
+> +	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
+> +	    cpumask_empty(trial->exclusive_cpus))
+> +		goto valid;
+> +
+>   	/*
+>   	 * If either I or some sibling (!= me) is exclusive, we can't
+>   	 * overlap. exclusive_cpus cannot overlap with each other if set.
+>   	 */
+>   	ret = -EINVAL;
+> -	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+>   	cpuset_for_each_child(c, css, par) {
+>   		if (c == cur)
+>   			continue;
+> @@ -820,6 +829,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+>   			goto out;
+>   	}
+>   
+> +valid:
+>   	ret = 0;
+>   out:
+>   	rcu_read_unlock();
 
-Alexei, I've genuinely tried to engage with this patchset in good faith.
+Hi Chuyi,
 
-If you believe that the BPF verifier can statically verify that a BPF program doing a PROBE_MEM access is referencing a valid (or maybe only mildly stale) kernel address, then I encourage you and Kumar to drop all of the x86 patches you keep sending, remove all the code that BPF emits to avoid tripping over SMAP, and be completely confident that the kernel will never OOPS or otherwise malfunction as a result.
+Thanks for the patch. I think the condition can be simplified, and
+the sibling walk could be restructured a bit.
 
-If you don't believe that, for example if you think a program might do x = a->b->c where the *a cannot be proven to still be alive and intact at the time that a->b is read, then I don't think that __iomem will save you, and maybe you should not believe anything in the previous paragraph, and maybe you should rethink this.
+Since commit 85ad3963de96 ("cgroup/cpuset: Remove CS_CPU_EXCLUSIVE
+handling code from v2"), the v2 part of cpus_excl_conflict() only
+looks at trial->exclusive_cpus:
 
---Andy
+xcpus_changed && cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus)
+cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus)
+	
+If trial->exclusive_cpus is empty, neither of them can be true,
+whether or not exclusive_cpus has changed. The subset check also
+requires a non-empty sibling->cpus_allowed, and a non-empty mask
+cannot be a subset of an empty one. So !xcpus_changed is not needed.
+
+cs_is_member(cur) is not needed either. Nothing in the loop depends
+on the partition state of @cur. For a partition root, conflicts with
+siblings are handled by compute_trialcs_excpus() and
+partition_cpus_change(), which invalidate the partition instead of
+failing the write. Dropping the check would let partition roots with
+an empty cpuset.cpus.exclusive skip the walk as well.
+
+On the memory side, mems_excl_conflict() never fires on v2: only
+top_cpuset can be CS_MEM_EXCLUSIVE there, and it has no siblings.
+
+So the v1 and v2 sibling rules no longer share anything. How about
+moving the walk into one helper that hands v1 off to cpuset-v1.c and
+does the v2 checks by default, with the empty check as an early
+return? Something like:
+
+
+In cpuset.c:
+
+```
+static bool siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
+{
+   struct cgroup_subsys_state *css;
+   struct cpuset *c;
+   bool xcpus_changed;
+
+   if (!cpuset_v2())
+	return cpuset1_siblings_excl_conflict(cur, trial);
+		
+   /* An empty exclusive_cpus cannot conflict with any sibling */
+   if (cpumask_empty(trial->exclusive_cpus))
+		  return false;
+		
+   xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+   cpuset_for_each_child(c, css, parent_cs(cur)) {
+	if (c == cur)
+		continue;
+	if (xcpus_changed && !cpumask_empty(c->cpus_allowed) &&
+		cpumask_subset(c->cpus_allowed, trial->exclusive_cpus))
+		return true;
+	if (cpumask_intersects(trial->exclusive_cpus, c->exclusive_cpus))
+		return true;
+   }
+   return false;
+}
+```
+
+In cpuset-v1.c:
+
+```
+bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
+{
+   struct cgroup_subsys_state *css;
+   struct cpuset *c;
+
+   cpuset_for_each_child(c, css, parent_cs(cur)) {
+	if (c == cur)
+		continue;
+	if ((is_cpu_exclusive(trial) || is_cpu_exclusive(c)) &&
+		cpumask_intersects(trial->cpus_allowed, c->cpus_allowed))
+		return true;
+	if ((is_mem_exclusive(trial) || is_mem_exclusive(c)) &&
+		nodes_intersects(trial->mems_allowed, c->mems_allowed))
+		return true;
+   }
+   return false;
+}
+```
+-- 
+Best regards
+Ridong
+
