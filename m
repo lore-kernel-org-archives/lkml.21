@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085317;
-	b=twtenONqmK4d8xCC8RTTdhw5IMTLSDL+fSaxUuQgQTqK2JX0wARUkQQ2eho71GzvPRWC
-	 5+bjco2p2MpBTumT8MFgqZhaum3apRa9hDpN7fWrTBNn2Gzntb0uFKlugeIJmfyHlT3Xs
-	 EABJjZ253jZuWg6VdNODZsvS1X+pRjYGF7/7Z0ZYlVKo+VJAuoHQfB9u3VsSxySOCQ5pn
-	 NheAkT3jywGPrY60CKte5RajjoRDHEGvTEIRRJkYv514sfozITIuBPu/1AuynRAN+aI1L
-	 jxreCngfp1rNm+wB1Q4EUkGz33TW123IXNGr/IeCJR/qHhGKJPvkYiXLCUUU6fBRTOQ==
+	t=1796085331;
+	b=AmEG61H5NQ3v5JELhUeNG2jJR/mQMdAMMP6Rowf1oA7TcG1Ew2UyN9TABB2MkJQ/UFTu
+	 78o1Fnh7SEctrCfT8EMJ7EtPsbLRuhE97M3JhI+OV5i99Iie4LRH4HBQTnJXnYlRYtvql
+	 I0oN8lg8Ir17fOPiNNwYe5KwQUbw0ERDjntQ0ofhT8SQrSfJmYlLC6nMxhJ+P9xX4a7Z8
+	 KINL1hOgDX0AbVp4fUHUAcKKxGyuSJuh9Cf9nXGPaftRL+f0WE/piRZbtYlLt+2dh6zwn
+	 cxVZ91ef5fakmbDh/NNVi94Z1ZCGWmsE5FWTIzhEnyapd3lBst0cBmXxfqKIAYIZvvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085317;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=NfzU5O0pXCPucBTa7AWhVzU32cZNjStJSPJ36yOTjvU=;
-	b=4mltfVVEcMQ6a9KP/rAACBBoc3AEQnBEiKSdNDZaNA0iBtzJOKs/NBUnufLK6SVqdicS
-	 sKqS/KSys0VUuLlNbCd8nxYbxc06AVWw4XEQo/pweXuxtttbKSHsg8Iq6hyG93HJF+I/k
-	 KyUl8LZtUebt7/kjELf3oTAfMtDG/kNPprIWuPTS3eRhU9pTjQ5gecYqExrxMWXNeJXhI
-	 WsHtk3SUVcN723VHPveX9NalxIq/fLTPAkwA2xOhI5KM0lVxNshL8f41CITEQY/YZcV5p
-	 dnyf8KM1TAtQy/w1dwRT3lVlyG0mEHpiFhh0zQfvC/h/oKOnDtiOzxdPZ2EroLwq9IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8ZICGci+XQAiMsFh/4Pv/hjGvTyNMwVBoWSugVcl/tY=;
+	b=E14KnyJ9N4I0ibOumblpoPg8tirHdcMcv5rND3qSURaLkFHuCd6jafCd6g6V2ToavCgU
+	 o7DrZdFdXAKNpg6XuSO/0w3ZFguzGqlXmAFvGGWoAr8eP/w+dO34pQS0OnKRFm/8mfhfb
+	 dNxFXeVHDVqraZjLV0a+8xoSzr013ascPOsffitQuiYTutWQFongY9tBCGXzb9eYJuaoP
+	 uRyuqHQTjx/NVTqtmdxTIpC3YR5F3aQe663ThJmwz2D6NLeKhUNGcVOlsTre0boPvmByE
+	 MR+brS6B3nL8qDtYbzWv24UOabArG6N0MEJ853xdxoqa6XVvXD3nf/3d02T1FxI3ObA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QoJGPIyr;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXFXRZWK;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7363606A33C;
-	Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7363606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132960A260A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5132960A260A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QoJGPIyr
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jdhk90Nb1zKm48;
-	Tue, 01 Dec 2026 01:35:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796085313;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NfzU5O0pXCPucBTa7AWhVzU32cZNjStJSPJ36yOTjvU=;
-	b=QoJGPIyrUnFiLaDz0TSKscq9HM4zRMfqenpgHNG5CgFmWxomLYaN5cDav5HFpwFUJoHCZ8
-	HR8GToojCxnRnsUuw74aKAU0ZrE/sAq0x3NkViIXgSuPzAlx/Jc1bKDtJlILRVNh/a2eXP
-	y3ts357+yyzL4vvv0mgTyRDOFGRRq1TWAVNJ8BMlYW+3q9dEEVwcGkE+N78MJ5Vr3C4iHm
-	h0878Kf7YvMO2qyApqBoR7KlHw6MlHCG61836BHKNl6vjppUm93XGVV9HwyI16I+6b5jW5
-	yyTGEweQTy3F7gOtEkx12Oydqu9F+JOeoJ4AqkQtNE916QXhTaZ+3cK3UztaNA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: Omar Ramadan <omar@blockcast.net>
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Taehee Yoo <ap420073@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	michael.chan@broadcom.com,
-	pavan.chebbi@broadcom.com,
-	saeedm@nvidia.com,
-	leon@kernel.org,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	brett.creeley@amd.com,
-	sgoutham@marvell.com,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	intel-wired-lan@lists.osuosl.org,
-	Ido Schimmel <idosch@nvidia.com>,
-	Satish Kharat <satishkh@cisco.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 3/9] amt: offload group object, desired state and reconciler
-Date: Tue,  1 Dec 2026 01:34:50 +0100
-Message-ID: <20261201003458.3731956-4-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-4-omar@blockcast.net>
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-4-omar@blockcast.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXFXRZWK
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0621eec70so80345255ad.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796085330; x=1796690130; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8ZICGci+XQAiMsFh/4Pv/hjGvTyNMwVBoWSugVcl/tY=;
+        b=gXFXRZWKYWCn6aSMjsBz7WQrSM5WChXN3vyHwa6krQ2SzF88wInGVDPjbtFKrbrJDl
+         NYjpdo2tC3hq7XovR1ErMSElsmq+3wSRaQWJXBhhZHFP6r6hKHXeWjNyJ6qWm0tSXwf3
+         Uk48bZ7k0POMd4ljkKEaYaloLrs5fBKlHvT2TZ/ALi0TNbQs3hTv3KrOCRta7YDquVQp
+         FDfqUbbW2aac6W3acAwgPGLEQCxLfRDBHAxLPOsfYFPuTWyc+e/NK5F3+1eeu/2kgrIs
+         i+TkfuioPMvD7/NklHewFKc5TzA8E/DNLNdfwV2HR+0/mEJhoa+OVrptFzEySt38MWOm
+         aKww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796085330; x=1796690130;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8ZICGci+XQAiMsFh/4Pv/hjGvTyNMwVBoWSugVcl/tY=;
+        b=ff1MPMNRF02stXu5bgcDlpMS3A5zMSQVoAtBBKtSJJo8GaohZ72gT2bVJMtzAkGkQ9
+         Ibpqu+ieZzJkYELCB3daMr9MaRp7p0I97Q+M1UKsYq1C2yxBwyug9pe8e7orBbtQSDjQ
+         Se7guEGMlhuH3HqF01yhdalx+0Ox5dBf1l7E2hv1UVXenFSlVte6xO8zheQOZZMurcAh
+         JdYJ0UuC5sSfmbOXMSG09ms84nqX9cB1thMjpth0Hfcus2B57w6n9CgzrY1yIQyzbp/y
+         gbnx+EHG8l6cuKL5LgRyaACsd0s6B30R3DkGeUZXc5uuaDt4yHk9FZC5V+37swG/cd/E
+         KU3g==
+X-Forwarded-Encrypted: i=1; AL+hErHCZklHkXnSUuC67VamIdVNh5pTJEKHgD5iYiA60ISFZfwCuLBA6ZAs2Mr8i3/r+xN1iAwmDOY3eeAaIX8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ihoUcWWVxKB+fDAh4PScO5VN0eEYzCnY3/50YwyeP3DiOMRCe
+	vTsAuBwL+oUwEasK8enDwx0g7BdBm6MSc7A2bLDbMblCVjoF1SX4WDFa
+X-Gm-Gg: AZFdTZelmcSRHAet0FTGcmQ97p0Uioeh91fsdZLCG2HwY+INNmgEtxEySXKLXBb8wHa
+	2+jasOy3WvaGFo/m6FVpzxRC4oL+cX4Zke3C+H/x0MhzQo89WxPqxYJCZfFSJ/KIqkrOzo4k2A1
+	cy/nYoPCQLWqlEKK8jHFdrCjogMdKKcJ0YKFhPZChAYsP5yH9UTIVBW50kKBM1kWNlUxdTq1T2Q
+	iGSII+O1mQetehCwIzdb87gYABN3RgRskzOdWj+QUSBTZTGok7iJeJUqUs04/JHLu/kqMW0ZmZU
+	RVSCZW/cTO3AmY4rHsu6QcGvs6yIYFyQDSMYWqsoP/IEOotd8SAJpm4A/VYPPsDaZ+xHR6VjG39
+	cWrhunp8I0R/YsKeznx++4zNul3CyLpr7MLB1HBp4EDiZUl6c8fAypBQDfBLxlCWzozYbxfXPF/
+	hCUzKvOSCVDF5qeqpmLBApE15Znl9tABms9RoYnF7SMwOxWmH8KPp7dV7iNbj6IFPrwz374a4wb
+	/RWCt3YqDhhKr3xrK12/2mh+N1ry4OQOw88Qb8nc1ScfaCciKyKyjA/fG+xrEWsBKfqxgpP6BwB
+	clbI9TUOaW5SbzxEFA==
+X-Received: by 2002:a17:903:2342:b0:2f0:313b:3fa0 with SMTP id d9443c01a7336-2f0d7061982mr233101625ad.45.1796085329375;
+        Mon, 30 Nov 2026 16:35:29 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f105b76sm174891055ad.50.2026.11.30.16.35.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 16:35:28 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:35:26 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: linkinjeon@kernel.org, ernest.borowski.git@proton.me,
+	liubaolin12138@163.com, ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v12] ntfs: trim the sizes after a short write
+Message-ID: <aw4WTiSNWO7JYxww@hyunchul-PC02>
+References: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,116 +98,606 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhk90Nb1zKm48
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
 
-On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
-> +static bool amt_ofl_op_overran(struct amt_offload_bound *b, ktime_t t0)=
-=0D
-> +{=0D
-> +	u32 tmo =3D b->caps.op_timeout_ms;=0D
-[...]=0D
-> +	return tmo && ktime_ms_delta(ktime_get(), t0) > tmo;=0D
-> +}=0D
-=0D
-This runs only after the op has returned, so it can't detect a wedged=0D
-provider:=0D
-=0D
-- Hung op: the reconciler keeps st->mutex. amt_offload_teardown() then=0D
-  blocks in mutex_lock(&st->mutex) with RTNL held, so any ip link del or=0D
-  unregistration of the lower stalls RTNL system-wide.=0D
-=0D
-- Slow but successful op: amt_ofl_reset() flushes every object and=0D
-  requeues every group. If the provider is consistently slower than=0D
-  op_timeout_ms, the first replayed op overruns again, and the cycle=0D
-  repeats with no backoff. Offload never engages. Selftest case 6=0D
-  converges only because it sets stall_ms back to 0.=0D
-=0D
-Please drop the timeout and the reset/replay machinery (see 1/9).=0D
-=0D
-> +static bool amt_ofl_op_done(struct amt_offload_state *st,=0D
-> +			    struct amt_offload_bound *b, u64 epoch, bool overran)=0D
-> +{=0D
-> +	if (overran)=0D
-> +		amt_ofl_reset(st, b);=0D
-> +	if (b->pub.epoch =3D=3D epoch)=0D
-> +		return true;=0D
-=0D
-The ops are serialised under st->mutex, so the epoch only changes=0D
-through the reset just above it. "Stale" is therefore exactly=0D
-"overran", and the stale counter always equals the reset counter.=0D
-I think the epoch is adding nothing here, no?=0D
-=0D
-> +static void amt_ofl_desync(struct amt_offload_state *st)=0D
-> +{=0D
-> +	if (st->desync)=0D
-> +		return;=0D
-> +	WRITE_ONCE(st->desync, true);=0D
-=0D
-Nothing ever clears desync: not teardown, not rebind, not provider=0D
-re-registration. So one failed GFP_ATOMIC allocation in=0D
-amt_ofl_member_add() keeps the relay in software until it is deleted.=0D
-Meanwhile offload/bound reads 1, and a required-mode relay keeps=0D
-carrier up. As your nomem comment already suggests, rebuild the desired=0D
-state from the tunnel walk in process context, then clear the flag.=0D
-=0D
-> +	if (!st->enospc || !st->enospc_at ||=0D
-> +	    st->hw_objs + max(st->enospc_at / 8, 1U) > st->enospc_at)=0D
-> +		return;=0D
-=0D
-The hysteresis can park groups forever:=0D
-- Every error parks a group (-ENOMEM, -EINVAL, -EIO), not only -ENOSPC.=0D
-=0D
-- A refusal with nothing programmed leaves enospc_at =3D=3D 0, so that=0D
-  group is never retried short of a reset or a rebind.=0D
-=0D
-- On a steady or growing relay, hw_objs never falls by an eighth.=0D
-=0D
-- Endpoints added for the refused group stay programmed and keep using=0D
-  the table that was full.=0D
-=0D
-- hw_objs mixes endpoints and groups, so endpoint churn can unpark=0D
-  groups that were refused for a full group table.=0D
-=0D
-Retrying -ENOSPC on a timer with backoff and rolling back the unused=0D
-endpoints would fix it. Better still, leave this policy to the driver.=0D
-=0D
-> +	hlist_for_each_entry(m, &tunnel->offload_members, tun_node) {=0D
-> +		if (!memcmp(&m->grp->key, &gkey, sizeof(gkey))) {=0D
-=0D
-Every join and leave walks the tunnel's member list under st->lock,=0D
-which is shared by the whole relay and taken with BH disabled. With=0D
-max_groups at its policy limit of 4096, a gateway joining all its=0D
-groups costs about 8M memcmp() calls with BH off (!)...=0D
-Storing the member pointer in the gnode should make this O(1).=0D
-=0D
-> +static unsigned int amt_offload_op_budget =3D 1000;=0D
-> +module_param_named(offload_op_budget, amt_offload_op_budget, uint, 0444)=
-;=0D
-=0D
-Please drop the module parameter.=0D
-=0D
-The budget also doesn't bound teardown. A teardown waits on st->mutex=0D
-for a running pass, which can still issue up to 1000 group_disable=0D
-calls from its gone list, or an unbudgeted release after desync.=0D
-Teardown then issues one op per remaining object, all with RTNL held.=0D
-Calling ->flush() once at teardown would bound it.=0D
-=0D
-> +static void amt_tunnel_unlink(struct amt_dev *amt,=0D
-> +			      struct amt_tunnel_list *tunnel)=0D
-> +{=0D
-> +	list_del_rcu(&tunnel->list);=0D
-> +	amt->nr_tunnels--;=0D
-> +	amt_ofl_tunnel_gone(amt, tunnel);=0D
-> +}=0D
-=0D
-You list the tunnel-lifetime windows as inherited. In software a gnode=0D
-added after amt_clear_groups() is harmless, because the fan-out walks=0D
-tunnel_list. Here it becomes a member hanging off a freed tunnel that=0D
-no later tunnel_gone removes, so the provider keeps replicating to a=0D
-gateway that has left until the relay is deleted. That makes the net=0D
-series a hard prerequisite, and member_add should refuse a tunnel that=0D
-has already been unlinked.=0D
-=0D
-Regards,=0D
-Antonio=0D
+On Fri, Nov 27, 2026 at 11:10:53AM +0800, Zhan Xusheng wrote:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> 
+> ntfs_file_write_iter() moves the data size and, for a non-resident
+> uncompressed file, the initialized size to pos + count before the copy.
+> __ntfs_extend_initialized_size() only zeroes [old initialized size, pos),
+> so the range [pos, pos + count) is initialized only by the copy itself.
+> When iomap_file_buffered_write() copies less than count, it returns a
+> positive short count and the error rollback at out: does not run.  The
+> file keeps the size pos + count, and [pos + ret, pos + count) reads back
+> whatever the freed clusters held before, also after a remount.  A local
+> user can read the old contents of freed clusters this way.
+> 
+> Run the existing rollback for a short write as well, and roll the data
+> size back to the end of what was written, keeping the clusters that were
+> allocated on disk before the write, such as space reserved with
+> FALLOC_FL_KEEP_SIZE.  Keep the initialized size, as a page fault through
+> a shared mapping may rely on it while the write is stalled on its
+> source, and zero what the write did not reach, up to the end of the
+> block holding pos + count.  Only if that fails, take the initialized
+> size back to where the zeroing started, if it is above that.  A writer
+> killed during the copy also leaves a short write, but iomap_zero_range()
+> then fails with -EINTR, so zero from a worker when a fatal signal is
+> pending.
+> 
+> An asynchronous direct write that fails after submitting bios returns
+> -EIOCBQUEUED, and the rollback does not run for it either.  Wait for a
+> direct write that moves the initialized size, and fail a non-blocking
+> one with -EAGAIN so that it is retried blocking, as ext4 does.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+
+Looks good to me.
+
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+
+> ---
+> v12: move the rollback into ntfs_write_rollback() (Hyunchul).  No
+> functional change.
+> v11: ntfs_attr_get_search_ctx() returns an ERR_PTR() on failure, so
+> check it with IS_ERR() in ntfs_attr_set_data_size() (Baolin).
+> v10: an asynchronous direct write that fails after submitting bios
+> returns -EIOCBQUEUED, so the rollback did not run and the file kept the
+> size of the whole write.  Wait for a direct write that moves the
+> initialized size, and return -EAGAIN for a non-blocking one (Baolin,
+> Ernest).
+> v9: for a writer killed during the copy, iomap_zero_range() fails with
+> -EINTR, and the fallback then took the initialized size back and lost
+> what was stored meanwhile through a shared mapping.  Zero from a worker
+> when a fatal signal is pending (Ernest).  Baolin's Reviewed-by on v8 is
+> not carried over, as this changes the code he reviewed.  After patch 6
+> of Ernest's delalloc series, ntfs_zero_range() makes the same call as
+> the new helper, so whichever of the two lands second can reuse the
+> other.
+> v8: when taking the data size back without truncating, mark the file
+> name dirty as ntfs_non_resident_attr_shrink() does.  If the inode was
+> written while the write waited on its source, the size in the directory
+> index otherwise stays at the extended value (Baolin).
+> v7: when taking the data size back, keep the clusters allocated on disk
+> before the write instead of truncating, which freed space reserved
+> with FALLOC_FL_KEEP_SIZE; a failed write already did so before this
+> patch (Hyunchul).  Holes and delayed allocations past the data size,
+> such as the preallocation of an earlier extending write, are freed as
+> before.  Baolin's Reviewed-by on v6 is not carried over, as this
+> changes the data size rollback he reviewed.
+> v6: cap that fallback at the current initialized size, which a failed
+> extension before the write can leave below pos (Baolin).
+> v5 (Baolin):
+> - start the zeroing at pos, not at the old initialized size, which
+>   overwrote data stored through a shared mapping below pos
+> - do the same for a direct write, instead of truncating the page cache
+>   and taking the initialized size back
+> - if the zeroing fails, take the initialized size back to where it
+>   started, instead of skipping both rollbacks
+> v4: for a buffered write, zero the unwritten range instead of
+> truncating the page cache and taking the initialized size back, which
+> dropped data stored through a shared mapping during the copy (Baolin).
+> v3: clear the cache up to EOF, not up to the extended initialized
+> size, which left the rest of the block holding pos + count (Baolin).
+> v2: also clear the cached tail of the last block, which v1 left in
+> place when the write stayed inside the old data size (Baolin).
+> 
+> v11: https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com/
+> v10: https://lore.kernel.org/all/20261125051247.2880928-1-zhanxusheng1024@gmail.com/
+> v9: https://lore.kernel.org/all/20261124025932.2360848-1-zhanxusheng1024@gmail.com/
+> v8: https://lore.kernel.org/all/20261120023504.4134966-1-zhanxusheng1024@gmail.com/
+> v7: https://lore.kernel.org/all/20261119022715.3636699-1-zhanxusheng1024@gmail.com/
+> v6: https://lore.kernel.org/all/20261117082021.2947603-1-zhanxusheng1024@gmail.com/
+> v5: https://lore.kernel.org/all/20261116091121.2547497-1-zhanxusheng1024@gmail.com/
+> v4: https://lore.kernel.org/all/20261113050148.1466682-1-zhanxusheng1024@gmail.com/
+> v3: https://lore.kernel.org/all/20261112093233.1118469-1-zhanxusheng1024@gmail.com/
+> v2: https://lore.kernel.org/all/20261112030815.982026-1-zhanxusheng1024@gmail.com/
+> v1: https://lore.kernel.org/all/20261111093459.660484-1-zhanxusheng1024@gmail.com/
+> 
+> v8 was tested in a VM on ntfs-next 4862a81576e3, with all free space
+> filled with a known pattern first.  Short buffered writes of 4M, old
+> data readable after drop_caches and after remount, 3 runs each:
+> 
+>                                     unfixed    v8
+>   fallocated, ends block-aligned    3137536    0
+>   fallocated, ends inside a block   3141332    0
+>   fallocated, unaligned start       3137536    0
+>   same, pos + count in that page    -          0
+>   append                            3137536    0
+> 
+> Marker stored through a shared mapping at 64K while pwritev() is
+> stalled on a userfaultfd source page, state after remount, with and
+> without fallocate():
+> 
+>                                           unfixed  v8
+>   buffered 4K at 128K, EFAULT             lost     kept
+>   O_DIRECT 12K at 0, EFAULT               lost     kept
+>   buffered 12K at 0, short 8192           kept     kept
+> 
+> 1M reserved with FALLOC_FL_KEEP_SIZE, then a 12K write at 0, 512-byte
+> blocks after remount:
+> 
+>                                           unfixed  v8
+>   short, 8192 written                     2048     2048
+>   failed, EFAULT                          0        2048
+> 
+> A short write past 8K reserved this way frees what it allocated beyond
+> the 8K and keeps the 8K.  A store into [pos + ret, pos + count) itself
+> during the write is zeroed, as that range belongs to the write.  With
+> iomap_zero_range() failing (injected -ENOMEM), a 32K write to a 16K
+> file that returns 12288 leaves the size at 28K with no old data, also
+> after remount.
+> 
+> In the 8192 case above, with syncfs() while the write waits on its
+> source, the data size in the directory index after remount is 12288
+> with v7 and 8192 with v8.
+> 
+> fsx (buffered, no-mmap, O_DIRECT and mixed), compressed files,
+> fallocate, insert/collapse range and punch hole give the same results
+> with v8 as with v7.
+> 
+> A 32K pwritev() at 0 to a file with 1M fallocated, its copy stalled
+> on a userfaultfd source page after 16K.  A marker is stored at 512K
+> through a shared mapping, then the writer gets SIGKILL.  State after
+> remount:
+> 
+>                                          unfixed  v8     v9
+>   marker, 4K clusters                    kept     lost   kept
+>   marker, 64K clusters                   kept     lost   kept
+>   old data in [16K, 64K), 64K clusters   16384    0      0
+> 
+> The tests above give the same results with v9 as with v8, on
+> ntfs-next f674e4b6c315.  No lockdep or KASAN reports.
+> 
+> A 6M O_DIRECT write at 0 into a file with 6M reserved by
+> FALLOC_FL_KEEP_SIZE, its source unmapped after 4M, on a volume whose
+> free space held a known pattern, 3 files each, after remount:
+> 
+>                                   ntfs-next     v9            v10
+>   io_submit(), 4K clusters        size 6M,      size 6M,      size 0
+>                                   old data in   no old data
+>                                   1 of 3
+>   io_submit(), 64K clusters       size 6M,      size 6M,      size 0
+>                                   2M old data   2M old data
+>   pwritev()                       size 0        size 0        size 0
+>   RWF_NOWAIT 4M, reserved or      written       written       -EAGAIN,
+>   empty file                                                  size 0
+> 
+> The other tests above give the same results with v10 as with v9.  No
+> lockdep or KASAN reports.
+> ---
+> 
+> The short write, killed and stalled writer, KEEP_SIZE and partial
+> O_DIRECT tests above give the same results with v11 as with v10, and
+> all of the tests above with v12 as with v11, compressed files included.
+> 
+>  fs/ntfs/attrib.c |  37 ++++++
+>  fs/ntfs/attrib.h |   1 +
+>  fs/ntfs/file.c   | 290 ++++++++++++++++++++++++++++++++++++++---------
+>  3 files changed, 275 insertions(+), 53 deletions(-)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 6ee6b6bcac1d..c192333be83c 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -2457,6 +2457,43 @@ int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
+>  	return err;
+>  }
+>  
+> +/*
+> + * ntfs_attr_set_data_size - set the data size of a non-resident attribute
+> + * without changing its allocation
+> + *
+> + * The caller holds mrec_lock.  @new_size must not be below the initialized
+> + * size or above the allocated size.
+> + */
+> +int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size)
+> +{
+> +	struct ntfs_attr_search_ctx *ctx;
+> +	struct ntfs_inode *base_ni = ntfs_base_inode(ni);
+> +	int err = 0;
+> +
+> +	if (!NInoNonResident(ni) || new_size < ni->initialized_size ||
+> +	    new_size > ni->allocated_size)
+> +		return -EINVAL;
+> +
+> +	ctx = ntfs_attr_get_search_ctx(base_ni, NULL);
+> +	if (IS_ERR(ctx))
+> +		return PTR_ERR(ctx);
+> +
+> +	err = ntfs_attr_lookup(ni->type, ni->name, ni->name_len,
+> +			       CASE_SENSITIVE, 0, NULL, 0, ctx);
+> +	if (err)
+> +		goto out_ctx;
+> +
+> +	ctx->attr->data.non_resident.data_size = cpu_to_le64(new_size);
+> +	ni->data_size = new_size;
+> +	/* Update data size in the index. */
+> +	if (ni->type == AT_DATA && ni->name == AT_UNNAMED)
+> +		NInoSetFileNameDirty(ni);
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +out_ctx:
+> +	ntfs_attr_put_search_ctx(ctx);
+> +	return err;
+> +}
+> +
+>  /*
+>   * ntfs_make_room_for_attr - make room for an attribute inside an mft record
+>   * @m:		mft record
+> diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
+> index 9d6bf0320219..0415f817dcf5 100644
+> --- a/fs/ntfs/attrib.h
+> +++ b/fs/ntfs/attrib.h
+> @@ -102,6 +102,7 @@ int ntfs_attr_make_non_resident(struct ntfs_inode *ni, const u32 data_size);
+>  int ntfs_attr_set(struct ntfs_inode *ni, const s64 ofs, const s64 cnt,
+>  		const u8 val);
+>  int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size);
+> +int ntfs_attr_set_data_size(struct ntfs_inode *ni, loff_t new_size);
+>  int ntfs_attr_open(struct ntfs_inode *ni, const __le32 type,
+>  		__le16 *name, u32 name_len);
+>  void ntfs_attr_close(struct ntfs_inode *n);
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 7d93a520566e..39b49d36d069 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -22,6 +22,7 @@
+>  #include <linux/overflow.h>
+>  #include <linux/security.h>
+>  #include <linux/slab.h>
+> +#include <linux/workqueue.h>
+>  #include <uapi/linux/ntfs.h>
+>  
+>  #include "lcnalloc.h"
+> @@ -761,12 +762,13 @@ static const struct iomap_dio_ops ntfs_write_dio_ops = {
+>  	.end_io			= ntfs_file_write_dio_end_io,
+>  };
+>  
+> -static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
+> +static ssize_t ntfs_dio_write_iter(struct kiocb *iocb, struct iov_iter *from,
+> +				   unsigned int dio_flags)
+>  {
+>  	ssize_t ret;
+>  
+>  	ret = iomap_dio_rw(iocb, from, ntfs_dio_iomap_next,
+> -			&ntfs_write_dio_ops, 0, NULL, 0);
+> +			&ntfs_write_dio_ops, dio_flags, NULL, 0);
+>  	if (ret == -ENOTBLK)
+>  		ret = 0;
+>  	else if (ret < 0)
+> @@ -843,6 +845,206 @@ static int ntfs_expand_for_write(struct ntfs_inode *ni, loff_t end)
+>  	return err;
+>  }
+>  
+> +/*
+> + * End of the last run of clusters allocated on disk.  Holes and delayed
+> + * allocations past it, such as the preallocation of an extending write,
+> + * do not count.  Falls back to the allocated size if the runlist is not
+> + * fully mapped.
+> + */
+> +static loff_t ntfs_allocated_end_on_disk(struct ntfs_inode *ni)
+> +{
+> +	loff_t end = ni->allocated_size;
+> +	ssize_t i;
+> +
+> +	down_read(&ni->runlist.lock);
+> +	if (NInoFullyMapped(ni) && ni->runlist.rl) {
+> +		end = 0;
+> +		for (i = ni->runlist.count - 1; i >= 0; i--) {
+> +			struct runlist_element *rl = &ni->runlist.rl[i];
+> +
+> +			if (rl->length && rl->lcn >= 0) {
+> +				end = ntfs_cluster_to_bytes(ni->vol,
+> +						rl->vcn + rl->length);
+> +				break;
+> +			}
+> +		}
+> +	}
+> +	up_read(&ni->runlist.lock);
+> +	return end;
+> +}
+> +
+> +struct ntfs_zero_work {
+> +	struct work_struct work;
+> +	struct inode *inode;
+> +	loff_t pos;
+> +	loff_t len;
+> +	int err;
+> +};
+> +
+> +static void ntfs_zero_workfn(struct work_struct *work)
+> +{
+> +	struct ntfs_zero_work *zw = container_of(work, struct ntfs_zero_work,
+> +						 work);
+> +
+> +	zw->err = iomap_zero_range(zw->inode, zw->pos, zw->len, NULL,
+> +				   ntfs_seek_iomap_next, &ntfs_iomap_folio_ops,
+> +				   NULL);
+> +}
+> +
+> +/*
+> + * iomap_zero_range() gives up with -EINTR when the caller has a fatal signal
+> + * pending, and a writer killed during its copy is one whose short write must
+> + * still be zeroed: zero from a worker then, which has no signal to see.  The
+> + * caller holds the invalidate lock, which keeps page faults out meanwhile.
+> + */
+> +static int ntfs_zero_range_unkillable(struct inode *inode, loff_t pos,
+> +				      loff_t len)
+> +{
+> +	struct ntfs_zero_work zw = { .inode = inode, .pos = pos, .len = len };
+> +	int err;
+> +
+> +	if (!fatal_signal_pending(current)) {
+> +		err = iomap_zero_range(inode, pos, len, NULL,
+> +				       ntfs_seek_iomap_next,
+> +				       &ntfs_iomap_folio_ops, NULL);
+> +		/* the signal may also come while it zeroes */
+> +		if (err != -EINTR || !fatal_signal_pending(current))
+> +			return err;
+> +	}
+> +
+> +	INIT_WORK_ONSTACK(&zw.work, ntfs_zero_workfn);
+> +	queue_work(system_unbound_wq, &zw.work);
+> +	flush_work(&zw.work);
+> +	destroy_work_on_stack(&zw.work);
+> +	return zw.err;
+> +}
+> +
+> +/*
+> + * Both sizes were moved to the end of the write before the copy, so a short
+> + * write, like a failed one, must take back what it did not write.  @written
+> + * is what the write returned, a negative error if it wrote nothing.  The
+> + * caller holds the inode lock.
+> + */
+> +static void ntfs_write_rollback(struct kiocb *iocb, ssize_t written,
+> +				loff_t pos, loff_t end, loff_t old_init_size,
+> +				loff_t old_data_size, loff_t old_alloc_size)
+> +{
+> +	struct inode *vi = iocb->ki_filp->f_mapping->host;
+> +	struct ntfs_inode *ni = NTFS_I(vi);
+> +	struct ntfs_volume *vol = ni->vol;
+> +	loff_t new_init_size = old_init_size;
+> +	loff_t new_data_size = old_data_size;
+> +	int init_err = 0;
+> +	int data_err = 0;
+> +
+> +	if (written > 0) {
+> +		new_init_size = max(old_init_size, pos + written);
+> +		new_data_size = max(old_data_size, pos + written);
+> +	}
+> +
+> +	/*
+> +	 * Like ntfs_setattr_size(): __ntfs_attr_truncate_vfs() expects the
+> +	 * invalidate lock held across the size updates.
+> +	 */
+> +	filemap_invalidate_lock(vi->i_mapping);
+> +
+> +	/*
+> +	 * A page fault through a shared mapping may have used the extended
+> +	 * initialized size while the write was stalled on its source, so keep
+> +	 * that size and zero what the write did not reach instead.
+> +	 * [old_init_size, pos) was zeroed before the write.  Past end, zero the
+> +	 * rest of the block that a buffered copy may have read from disk,
+> +	 * unless such a fault already moved the initialized size past end and
+> +	 * zeroed it.
+> +	 */
+> +	if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+> +	    ni->initialized_size > new_init_size) {
+> +		loff_t zstart = max(pos, new_init_size);
+> +		loff_t zend = ni->initialized_size > end ? end :
+> +			      round_up(end, i_blocksize(vi));
+> +		int err = 0;
+> +
+> +		zend = min(zend, new_data_size);
+> +		if (zend > zstart) {
+> +			err = ntfs_zero_range_unkillable(vi, zstart,
+> +							 zend - zstart);
+> +			/* A direct read must not see the old blocks. */
+> +			if (!err && iocb->ki_flags & IOCB_DIRECT)
+> +				err = filemap_write_and_wait_range(
+> +					vi->i_mapping, zstart, zend - 1);
+> +		}
+> +		if (!err)
+> +			new_init_size = min(ni->initialized_size,
+> +					    new_data_size);
+> +		else
+> +			new_init_size = min3(ni->initialized_size,
+> +					     zstart, new_data_size);
+> +	}
+> +
+> +	/* ntfs_attr_set_initialized_size() rejects a resident one. */
+> +	if (ni->initialized_size != new_init_size &&
+> +	    NInoNonResident(ni)) {
+> +		struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+> +
+> +		/*
+> +		 * Only reached when the zeroing above failed or did not apply.
+> +		 * Drop what was cached past the new initialized size, as
+> +		 * __ntfs_extend_initialized_size() does.
+> +		 */
+> +		if (ni->initialized_size > new_init_size)
+> +			truncate_pagecache_range(vi, new_init_size,
+> +					max_t(loff_t, i_size_read(vi),
+> +					      ni->initialized_size) - 1);
+> +		mutex_lock(&mrec_ni->mrec_lock);
+> +		init_err = ntfs_attr_set_initialized_size(ni,
+> +				new_init_size);
+> +		mutex_unlock(&mrec_ni->mrec_lock);
+> +	}
+> +	/*
+> +	 * The shrink clamps the initialized size to the data size, which can
+> +	 * sit above the old initialized one and expose the uninitialized tail,
+> +	 * so skip it unless the rollback above restored that size.
+> +	 */
+> +	if (ni->data_size != new_data_size && !init_err) {
+> +		struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+> +
+> +		truncate_setsize(vi, new_data_size);
+> +		mutex_lock(&mrec_ni->mrec_lock);
+> +		if (NInoNonResident(ni) && !NInoCompressed(ni)) {
+> +			/*
+> +			 * Only free what the write allocated, not clusters that
+> +			 * were there before, such as space reserved with
+> +			 * FALLOC_FL_KEEP_SIZE.
+> +			 */
+> +			loff_t keep = max(new_data_size,
+> +					  old_alloc_size);
+> +
+> +			if (ni->allocated_size > keep)
+> +				data_err = __ntfs_attr_truncate_vfs(ni,
+> +						keep, keep);
+> +			if (!data_err && ni->data_size != new_data_size)
+> +				data_err = ntfs_attr_set_data_size(ni,
+> +						new_data_size);
+> +		} else {
+> +			data_err = __ntfs_attr_truncate_vfs(ni,
+> +					new_data_size, new_data_size);
+> +		}
+> +		mutex_unlock(&mrec_ni->mrec_lock);
+> +		/* Like ntfs_setattr_size(): stay on the durable size. */
+> +		if (data_err)
+> +			i_size_write(vi, ni->data_size);
+> +	}
+> +	if (init_err || data_err) {
+> +		/* The failed sizes stay in the dirty MFT record. */
+> +		NVolSetErrors(vol);
+> +		ntfs_error(vi->i_sb,
+> +			   "Failed to roll back the size update: %d",
+> +			   init_err ?: data_err);
+> +	}
+> +
+> +	filemap_invalidate_unlock(vi->i_mapping);
+> +}
+> +
+>  ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>  {
+>  	struct file *file = iocb->ki_filp;
+> @@ -853,7 +1055,7 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>  	ssize_t count;
+>  	loff_t pos, end;
+>  	int err;
+> -	loff_t old_data_size, old_init_size;
+> +	loff_t old_data_size, old_init_size, old_alloc_size;
+>  
+>  	if (NVolShutdown(vol))
+>  		return -EIO;
+> @@ -880,6 +1082,21 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>  	if (ret <= 0)
+>  		goto out_lock;
+>  
+> +	/*
+> +	 * A direct write that moves the initialized size waits for its I/O
+> +	 * (see ntfs_dio_write_iter() below), which a non-blocking one must
+> +	 * not do, and a resident attribute is written through the page cache
+> +	 * or made non-resident first.  Have the caller retry such a write
+> +	 * blocking before anything is changed, as ext4 does for extending
+> +	 * direct writes.
+> +	 */
+> +	if (iocb->ki_flags & IOCB_NOWAIT && iocb->ki_flags & IOCB_DIRECT &&
+> +	    (!NInoNonResident(ni) ||
+> +	     iocb->ki_pos + ret > ni->initialized_size)) {
+> +		ret = -EAGAIN;
+> +		goto out_lock;
+> +	}
+> +
+>  	err = ntfs_file_modified(iocb);
+>  	if (err) {
+>  		ret = err;
+> @@ -901,6 +1118,10 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>  
+>  	old_data_size = ni->data_size;
+>  	old_init_size = ni->initialized_size;
+> +	old_alloc_size = ni->allocated_size;
+> +	if (NInoNonResident(ni) && !NInoCompressed(ni) &&
+> +	    old_alloc_size > round_up(old_data_size, vol->cluster_size))
+> +		old_alloc_size = ntfs_allocated_end_on_disk(ni);
+>  
+>  	if (end > old_data_size) {
+>  		ret = ntfs_expand_for_write(ni, end);
+> @@ -922,61 +1143,24 @@ ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
+>  		goto out;
+>  	}
+>  
+> +	/*
+> +	 * The sizes were moved to end before the I/O, and only the rollback
+> +	 * at out: takes them back if the write fails.  An asynchronous write
+> +	 * returns -EIOCBQUEUED once it has submitted bios and reports a later
+> +	 * failure, such as a fault on its source or an I/O error, only on
+> +	 * completion, which would skip the rollback.  Wait for such a write
+> +	 * to complete.
+> +	 */
+>  	if (NInoNonResident(ni) && iocb->ki_flags & IOCB_DIRECT)
+> -		ret = ntfs_dio_write_iter(iocb, from);
+> +		ret = ntfs_dio_write_iter(iocb, from, end > old_init_size ?
+> +					  IOMAP_DIO_FORCE_WAIT : 0);
+>  	else
+>  		ret = iomap_file_buffered_write(iocb, from, ntfs_write_iomap_next,
+>  				&ntfs_iomap_folio_ops, NULL);
+>  out:
+> -	if (ret < 0 && ret != -EIOCBQUEUED) {
+> -		int init_err = 0;
+> -		int data_err = 0;
+> -
+> -		/*
+> -		 * Like ntfs_setattr_size(): __ntfs_attr_truncate_vfs()
+> -		 * expects the invalidate lock held across the size
+> -		 * updates.
+> -		 */
+> -		filemap_invalidate_lock(vi->i_mapping);
+> -
+> -		/* ntfs_attr_set_initialized_size() rejects a resident one. */
+> -		if (ni->initialized_size != old_init_size &&
+> -		    NInoNonResident(ni)) {
+> -			struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+> -
+> -			mutex_lock(&mrec_ni->mrec_lock);
+> -			init_err = ntfs_attr_set_initialized_size(ni,
+> -					old_init_size);
+> -			mutex_unlock(&mrec_ni->mrec_lock);
+> -		}
+> -		/*
+> -		 * The shrink clamps the initialized size to the data size,
+> -		 * which can sit above the old initialized one and expose
+> -		 * the uninitialized tail, so skip it unless the rollback
+> -		 * above restored that size.
+> -		 */
+> -		if (ni->data_size != old_data_size && !init_err) {
+> -			struct ntfs_inode *mrec_ni = ntfs_base_inode(ni);
+> -
+> -			truncate_setsize(vi, old_data_size);
+> -			mutex_lock(&mrec_ni->mrec_lock);
+> -			data_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
+> -					old_data_size);
+> -			mutex_unlock(&mrec_ni->mrec_lock);
+> -			/* Like ntfs_setattr_size(): stay on the durable size. */
+> -			if (data_err)
+> -				i_size_write(vi, ni->data_size);
+> -		}
+> -		if (init_err || data_err) {
+> -			/* The failed sizes stay in the dirty MFT record. */
+> -			NVolSetErrors(vol);
+> -			ntfs_error(vi->i_sb,
+> -				   "Failed to roll back the size update: %d",
+> -				   init_err ?: data_err);
+> -		}
+> -
+> -		filemap_invalidate_unlock(vi->i_mapping);
+> -	}
+> +	if (ret < count && ret != -EIOCBQUEUED)
+> +		ntfs_write_rollback(iocb, ret, pos, end, old_init_size,
+> +				    old_data_size, old_alloc_size);
+>  out_lock:
+>  	inode_unlock(vi);
+>  	if (ret > 0)
+> -- 
+> 2.43.0
+> 
+
+-- 
+Thanks,
+Hyunchul
