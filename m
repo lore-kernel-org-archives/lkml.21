@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127390;
-	b=1m74fwDHxjfY4E+e23spq/FqurjLeRiymf9YiH7lAZJF/8mGGUvhyTtQKMGFcZYZD9pj
-	 GbiKmdWnUV7Rf4w7tuX7m53T6zUkZ0cmNvFx2zdG/JQwywZ4uo7LfJ07WnUZ0KFdcJ2NM
-	 +Y+ADvmiu4Ut31E2mV2s4aVwrds9ByRFURZWi9EN8BVlLRD0un+O8ulqQnKATNa0KxbUp
-	 nPFIANXKLQcKBfEtt1MQqAzzF7sHXPMNI/AIDmV2M7KeUPV16OtZku3PC/bNXdZq1ugj2
-	 /BLEKAoAaKsGejqm/LKmxXms9DldcZC5hydfG/Nh8MY2h+AlbWXeykmbjJoJOmvyvXA==
+	t=1796127461;
+	b=OUx4FCKUpwAb1lcHFDOvUbq8KoT3b1+ye2kL1bdY+ut8qFmuv+NWHqAtt+rhx5HQOdeB
+	 p7l67g2A/qdud17GVWXeO3TNOiSsvMtMzoApfm+tAwR+85QTHf7Vyyn0KKV1r/yjpUHDK
+	 Rj2ZuyxBcvE3I58EsdDg22DmuuJiZZBgza3CG0s4Dh9vxaZnnBFjhAnYffIPYVZzRmuZx
+	 JCd4w0xnO1MTA7X05d91XUHsGCjLt2pKBLJEj3sEuGV6pyDKWNiDtHcEujAdBPjlytN0W
+	 quIfJddOcXvWj1cgy3UbObHzvWzZA6JlJf+rnaUMaAdIgWfC3ZaF6dxnyvNyUJwRaWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127390;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eHsOEvWzaDnhAQMPXADt5R38AEe6BJM4ssa8mJsKaxw=;
-	b=T33ztx1rmoBZBalMLDKTc4zSt4vn8XFx4QJt1SK4DiPZ0kfTlk9juB67LDPl222YqeCV
-	 XGbz1ZtZenPBEZCAT2I4VjJ8kIOdQzQRree1r6sO2LNyAVolaFFgRGYe/XRjqEtMs/JsJ
-	 ajiXcz31Xkl2jLPqBEuOZFQpmzRR4PVJlKrM01R3tpE2kxHdr50T5IX/KgqVpJCJnrnmX
-	 wjHbyunq//6nYfpxeYD8D3YVuYMRbiKu+anL0x77HKR3jPQDswnDZ8OCU4zUpdPiomEjL
-	 xF3UWx+rOm7OdLPOO38lU1BuTvOcr2AFGP3/wnkzEtj4n+mUVc/DxOCx7SJbN/TSX1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127461;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=cL5KUjW56hiT8nitwluRHNhHoEx5a0AvsW81Su1utnY=;
+	b=2zbFwSfLwVvEkgV8KcEWUPfkOfXnMY4/w3utlOPxw1pyZt8CvDNTT9brPP8XQpn/A588
+	 mnbnK10irSfDQmUEonCGKcsO4aon76h/+vMaadQRmAv8UlJFE0zsmb7vE8WBg+9z3MvjM
+	 8uYSdxhhu4s9PRmFoALl4hEhIQRItsJaTajdzRy5CcTzav5z9APEonJ72dG52oSKuD8yz
+	 w4q13qF8VT7Bl1jgZsFEwpImfsWum14Idnf451TCfsvVo0Q5ZoNMY1mJkyOwDtL1IfD4u
+	 m4HFN+CjNoLR1DTUSR58pMKEPg7LV3Px4HJHQQBzVz/co+iSylvd2dEEr35rQ8ybCmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dT4cn5qo;
-	arc=none smtp.remote-ip=95.215.58.63
-Received: from mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRES2El3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BF4606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BF4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80171606A31A;
+	Tue,  1 Dec 2026 12:17:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dT4cn5qo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JHOfaKZmW4NfPvc0PtZwgDOqA8PshhPBdRwKb0tdFH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127387; v=1; x=1796732187;
- b=dT4cn5qosmCvJlQdasV19C/qrY3vH0DZmM/+XDGEEHCZEB8F2Khx4VIRWEbbF+mvDK6WO7IX
- w5aLjuhQ8/iI04O7UPxgBFa6i2kSrzukfDgV+8kbbshCgm+Rlk+b+hXXilfhPoWEX9PCuYegIOB
- 25mveD1CCJBNMi750RbyXhXs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6dd35cfb75b2f49d;
-	Tue, 01 Dec 2026 12:16:27 +0000
-X-Mizu-Trace-ID: 6dd35cfb75b2f49d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <426e0dfd-358b-4931-91bb-d75bcf212c24@linux.dev>
-Date: Tue, 1 Dec 2026 20:16:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRES2El3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48941F00898;
+	Tue,  1 Dec 2026 12:17:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127461;
+	bh=cL5KUjW56hiT8nitwluRHNhHoEx5a0AvsW81Su1utnY=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=NRES2El3ICtr1MeYkkfHpRUFO5wxAwzyw47dcoBMNzFs09/RF64bEafghKacadUzn
+	 NgWUsVNnhkP1lqRDURup8hhDt5DD9/Qt7wawQTEugiFeOvYS7pmdpwOG9hYj/qy7Uv
+	 CIzBkWMY7CSOjsKGPVvGSxg6E02kk7qC5o0ij4shP7fr/AeOGf5k3ujDGCtxE1cSfG
+	 lmgeOpYj7G06/ZMt2hMDOSFVJkzUY3jvEX7cKtiAc4O+iw8ARKZGZethC9xsITQQxn
+	 AHV9a7bjbLy0ll3FuRFfMHZEA1cZgGIh+96OUpesTK+eKP8DAGblvgs7Dagfj9Qeh7
+	 p5abXJSJWaLUw==
+Date: Tue, 1 Dec 2026 13:17:38 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Jaret Varn <jav26122@gmail.com>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, Sriman Achanta <srimanachanta@gmail.com>, 
+    =?ISO-8859-15?Q?Erik_H=E5kansson?= <erikhakan@gmail.com>, 
+    Martin Oberleiter <martin.oberleiter@netixx.it>
+Subject: Re: [PATCH] HID: steelseries: Add support for Arctis Pro Wireless
+In-Reply-To: <20261102-hid-arctis-pro-wireless-v1-1-109500e36f5b@gmail.com>
+Message-ID: <8n1q1r9q-0287-0818-r3oq-r90nno1462sq@xreary.bet>
+References: <20261102-hid-arctis-pro-wireless-v1-1-109500e36f5b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,176 +59,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 05/12] cpuset: use partition_disable() for remote
- partition disablement
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261129024431.2485721-1-ridong.chen@linux.dev>
- <20261129024431.2485721-6-ridong.chen@linux.dev>
- <abfd2add-4391-4de5-96ae-30c2a61e2f04@redhat.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <abfd2add-4391-4de5-96ae-30c2a61e2f04@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
+On Mon, 2 Nov 2026, Jaret Varn via B4 Relay wrote:
 
-
-On 12/1/2026 11:16 AM, Waiman Long wrote:
-> On 11/28/26 9:44 PM, Ridong Chen wrote:
->> From: Ridong Chen <chenridong@xiaomi.com>
->>
->> Now that the partition_disable() helper is available, replace the
->> existing implementation for remote partition disablement with this
->> centralized function to unify the disablement logic.
->>
->> remote_partition_disable() is removed and its callers call
->> partition_disable() directly. The new partition root state is passed
->> in by the caller instead of being derived from cs->prs_err, as only the
->> caller knows which state the partition is going to.
->>
->> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
->> ---
->>   kernel/cgroup/cpuset.c | 58 ++++++------------------------------------
->>   1 file changed, 8 insertions(+), 50 deletions(-)
->>
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 895e8aa455c1..f31512de9667 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -1774,9 +1774,8 @@ static void partition_enable(struct cpuset *cs, struct 
->> cpuset *parent,
->>    * A valid partition gives its CPUs back to its parent (top_cpuset for a
->>    * remote partition), and the change is propagated down the hierarchy.
->>    */
->> -static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
->> -                         enum prs_errcode prs_err,
->> -                         struct tmpmasks *tmp)
->> +static void partition_disable(struct cpuset *cs, int new_prs,
->> +                  enum prs_errcode prs_err, struct tmpmasks *tmp)
->>   {
->>       struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
->>       int old_prs = cs->partition_root_state;
->> @@ -1928,48 +1927,6 @@ static int remote_partition_enable(struct cpuset *cs, 
->> int new_prs,
->>       return 0;
->>   }
->> -/*
->> - * remote_partition_disable - Remove current cpuset from remote partition list
->> - * @cs: the cpuset to update
->> - * @tmp: temporary masks
->> - *
->> - * The effective_cpus is also updated.
->> - *
->> - * cpuset_mutex must be held by the caller.
->> - */
->> -static void remote_partition_disable(struct cpuset *cs, struct tmpmasks *tmp)
->> -{
->> -    WARN_ON_ONCE(!is_remote_partition(cs));
->> -    /*
->> -     * When a CPU is offlined, top_cpuset may end up with no available CPUs,
->> -     * which should clear subpartitions_cpus. We should not emit a warning 
->> for this
->> -     * scenario: the hierarchy is updated from top to bottom, so 
->> subpartitions_cpus
->> -     * may already be cleared when disabling the partition.
->> -     */
->> -    WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
->> -             !cpumask_empty(subpartitions_cpus));
->> -
->> -    spin_lock_irq(&callback_lock);
->> -    cs->remote_partition = false;
->> -    partition_xcpus_del(cs->partition_root_state, NULL, cs->effective_xcpus);
->> -    if (cs->prs_err)
->> -        cs->partition_root_state = -cs->partition_root_state;
->> -    else
->> -        cs->partition_root_state = PRS_MEMBER;
->> -
->> -    /* effective_xcpus may need to be changed */
->> -    compute_excpus(cs, cs->effective_xcpus);
->> -    reset_partition_data(cs);
->> -    spin_unlock_irq(&callback_lock);
->> -    cpuset_force_rebuild();
->> -
->> -    /*
->> -     * Propagate changes in top_cpuset's effective_cpus down the hierarchy.
->> -     */
->> -    cpuset_update_tasks_cpumask(&top_cpuset, tmp->new_cpus);
->> -    update_sibling_cpumasks(&top_cpuset, NULL, tmp);
->> -}
->> -
->>   /*
->>    * remote_cpus_update - cpus_exclusive change of remote partition
->>    * @cs: the cpuset to be updated
->> @@ -2045,7 +2002,7 @@ static void remote_cpus_update(struct cpuset *cs, struct 
->> cpumask *xcpus,
->>       return;
->>   invalidate:
->> -    remote_partition_disable(cs, tmp);
->> +    partition_disable(cs, -prs, cs->prs_err, tmp);
->>   }
->>   /**
->> @@ -2663,7 +2620,8 @@ static void partition_cpus_change(struct cpuset *cs, 
->> struct cpuset *trialcs,
->>       if (is_remote_partition(cs)) {
->>           if (trialcs->prs_err)
->> -            remote_partition_disable(cs, tmp);
->> +            partition_disable(cs, -cs->partition_root_state,
->> +                      cs->prs_err, tmp);
->>           else
->>               remote_cpus_update(cs, trialcs->exclusive_cpus,
->>                          trialcs->effective_xcpus, tmp);
->> @@ -3210,7 +3168,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
->>       if (disable_partition) {
->>           if (is_remote_partition(cs))
->> -            remote_partition_disable(cs, &tmpmask);
->> +            partition_disable(cs, PRS_MEMBER, PERR_NONE, &tmpmask);
+> From: Jaret Varn <jav26122@gmail.com>
 > 
-> As noted by sashiko, this code path can be reached either when changing 
-> partition state to PRS_MEMBER or failing a partition state switch. So the call 
-> should be
+> The Arctis Pro Wireless base station (USB ID 1038:1290) answers status
+> queries on HID interface 0, but the driver does not know the device, so
+> the headset battery is not reported to userspace.
 > 
->      partition_disable(cs, new_prs, err, &tmpmask);
+> Sending 0x41 0xaa returns the connection state in the first byte: 0x04
+> when the headset is connected and 0x02 when it is switched off. Sending
+> 0x40 0xaa returns the battery level on a 0-4 scale. The replies do not
+> echo the request. The second byte was 0x02 in every connection reply
+> and 0x00 in every battery reply, including while swapping the headset
+> battery and the spare battery in the base station, so use it to tell
+> the two replies apart.
 > 
-> In the case of failed of partition state change, we have to negate new_prs too.
+> The base station keeps reporting the last battery level after the
+> headset is switched off, and reports 0 if it powered up with the
+> headset off, so only update the level while the headset is connected.
+> No unsolicited reports were seen on either HID interface, so rely on
+> the existing periodic status polling.
 > 
-
-Hi Longman,
-
-Thanks, you are right. When a root <-> isolated switch fails, the
-partition should become invalid. With PRS_MEMBER/PERR_NONE, it is
-set to member first and only becomes invalid later in
-update_prstate(), so userspace may see "member" in between.
-
-I will change it in the next version to:
-
-	  partition_disable(cs, err ? -new_prs : new_prs, err, &tmpmask);
-
-The same call is added for local partitions in "cpuset: use
-partition_disable() for local partition disablement", so I will
-update it there as well.
-
+> The base station drops a query that arrives while it is still
+> answering the previous one: sending the two queries back to back left
+> most polls unanswered, and the base station then stopped answering at
+> all until it was reset. Wait 100 ms between them. The connection reply
+> arrives within 3 ms, and a 50 ms gap was already reliable in testing.
 > 
->>           else
->>               update_parent_effective_cpumask(cs, partcmd_disable,
->>                               NULL, &tmpmask);
->> @@ -4158,8 +4116,8 @@ static void cpuset_hotplug_update_tasks(struct cpuset 
->> *cs, struct tmpmasks *tmp)
->>       if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
->>                          (cpumask_empty(&new_cpus) &&
->>                       partition_is_populated(cs, NULL)))) {
->> -        WRITE_ONCE(cs->prs_err, PERR_HOTPLUG);
->> -        remote_partition_disable(cs, tmp);
->> +        partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
->> +                  tmp);
->>           compute_effective_cpumask(&new_cpus, cs, parent);
->>       }
+> Add USB ID 1038:1290 to the driver's device tables.
 > 
+> Signed-off-by: Jaret Varn <jav26122@gmail.com>
+
+Applied, thanks.
 
 -- 
-Best regards
-Ridong
+Jiri Kosina
+SUSE Labs
 
