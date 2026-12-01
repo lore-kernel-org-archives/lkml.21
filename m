@@ -1,48 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122010;
-	b=G+zn5zhSa8bqipvzIUHO7vSkvUj2TcYhvXFsNZtUNbkCWPvr0Q/AMEgMJNj3barYiMgD
-	 SIxxHjEa/j1HHqZpBtBYHmTATw5RlCl4qLC7xeuoUC0jxrt0gZVf8QejkF2n5c0xSzGeU
-	 Q92V+o8yksDC4isSsr/OshIfc2Y2oImwRMp2N7LHGGGb80q4ejsRNOr9ikG8pwh6PswCU
-	 dR9m6csPK024nmXcTQj4FK24rheA4eWoBYe8gmde0Bak6uhiXztJg2/Y2cx5k73xcXtO3
-	 xiFcYzsAhgzYSh7CKBcB/cErabdPxR/ne/yHKTixfgcyoMnHfOmeAz9c93I6bkdK31Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122010;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3OzQJ3r5Pwq7jLrW480m49ALGanYcmeYRFBjTFI9hY8=;
-	b=L86nrjT+O7AwihaQ2kPPC8QZYB/InuESrtadhkUEKSRWFev3VrV9KuSye7RMoTS/i7Qs
-	 gDEbmfI9816NLZRzOPKOwH3UCvdg/fzOt4IGqv9/FNq5AX/ubZMz+Ke/l26FaqBUN+bqJ
-	 5r5RHLQEoxSN+X3JqldJHcm3i0C6Mrlf5pXUaVH9+gOtLP3CVBaxcwPAV0I183KJEsm4l
-	 ue1hdj8GX3ouf606aOykK7JmCJ714XiyQgS+tQ241mxqOO8iA+8bOhOoZBHXtQpE86KbA
-	 0LRE4Q/hskPmxGHxKRlkxRexQCXLeVqnfMSx2yOYmxf4x1cevw7t6ORoSpD4Akuv5Xw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQbHmGPE;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122015;
+	b=wBTHt/Mj/7PGpmk4oM9wS+oQc+CfwI/8k+RMlGH/ESi95XM3pB6fO8RJM83zbAPZ4xgQ
+	 sCAerKUcfPSAc06dqTsuYZu/DODHVFW9bJWjDvuhcIQhLDwhDvncC9m52SoJaImoMQTLd
+	 VDjUcUMeFUByMrLgXoAoe5Fg6REoK7S9uCWhb+t05D0wqFpDgy4dg15crjlJmeTA4LGot
+	 HSUHdhkYUOXKgjeAl3wR6XZuwBpzCMShHRy8DC2QcO0lDKEhowu2E9HZR83b/cMCRCGfa
+	 z7mMffwl3vrSGthbj1QT9GbeBhNzSFrZvdtxEcoCFMINX7wihJ5iQB/GUUFnK9/9RPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122015;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	b=dXBxQjSZVU+U6EXx0zpm8QgL0AlIlfWwrpIOQS0qAU5JsrrTsLx3PByw6cvsm/0u6Mz+
+	 +V6Fy4dFCPow+kvgscKqAyxW/ZgIZHh98/LAw1wKLGrs0tFUbUp/KhfoefzOYdMDIs7bA
+	 bqRjMhbVFMMyFNnhLyxveMds/Y1YvnL76Js2vcRyIYTj5Nsw7i9HkyHlfkSG6OEDK9tUk
+	 eW0k6sDtzj7n1IPqZtpPqyqoF+g/Hi3XNCchv1QcYBiQC3HnkP15+BykJbq2vwUj+aqzM
+	 yea2YTsanvBd4IohlwqcG8B7bhn37vzYEwKIqSYOw9WIO2nTCmUlggIfisVQdUehL3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZJTo/hQm";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF61606A31A;
-	Tue,  1 Dec 2026 10:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7EE606A31A;
+	Tue,  1 Dec 2026 10:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQbHmGPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08D771F00897;
-	Tue,  1 Dec 2026 10:46:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJTo/hQm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796122015;
+	b=3AST4QlEbmJErWiGRRP/JNgz9TYVu3HrKvW+/Rgev5K+Y34ReMzhHK7NgfifPXDmCl3Z
+	 nulfflbCXR2fT7tcccQEASKESk76J7bIXOo5yE6VAYXKIcknIZJk4h1Nom2G3xDL/HwyQ
+	 LynziRL/ScnPpW+cnTRcbIWT6LZ2YVW4dKzP4PAVjBu4VQn74R6nTOGMdIsJf/ic7P3L7
+	 hBNwKuIXnSLmZO+czDAR/KMUxURlAjnseTGxMxWm2rbXlBnw6We+LPCHsvtgvVxSvHq0b
+	 fPbCCBP3I/5O907U9E6UW/WEpTPHskUwXUh4Ne1HVKWhAfxVioN6qKI/2MLgviZ8I0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796122015;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	b=SZxPkF4y7wBCwDKqVF525X37oECZdsIlKdoyqatStRg7zZ4KYATjyqGIVWcrsUSQOCXG
+	 cjYturWGBKB1Ned7OQotywZc6htkOHho766JF7jYqCXTXpvK5jnw2R5GM0/4UuChMp6JC
+	 TUeepMS3/fzOHzVqi70lU/LPHt+5SyhQck7tK1Dt95pa5FcBrHYEgbe6r/L8zNZ//8n9O
+	 v37PgYzQQCWWJAIXh3c0/SKyR0+nSKJihDTnOB9hpq6OC+taW4PzoBpgehjReUWOERUbT
+	 fZep52porayQIqOTrmvJGtxdmW2oOuGlTTLJIqvSR17DPm5LIewqk0Lt+Vg5bZ6aqbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A41501F000C1;
+	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122010;
-	bh=3OzQJ3r5Pwq7jLrW480m49ALGanYcmeYRFBjTFI9hY8=;
-	h=From:Date:Subject:To:Cc;
-	b=cQbHmGPEi19oIMPQogaGrs8qzYOxbJjveDRrwh8Ag12dLFK5XpCD3FSXm/DCSJFco
-	 cE3iwvT3lSj3LdM1IocgLN5924yQUMRbQB+BlFyG04P9peKJ/jRR2bgk6AUOKWu6u6
-	 xtiFU0j89nPIC/w46n9RhtL4u6xVYHYlejb/iQ/ESuITILnCYBjMHv7E8WlDE+7XSY
-	 ZEB0Nhnh8T1CJyzSiwgbTcs9r2i89D72khHr4kxoTWlbf4ySSzwBjQdntKJnPniihK
-	 Ly8/IK5TSV6FPMI+/bm7L8mPI25nhgYIy/IFOlAbDR//SPESWcS4yrtD+FvU/Yf/Xj
-	 /DaEpY6qSIWKQ==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 01 Dec 2026 11:46:07 +0100
-Subject: [PATCH] proc: fix data-race in proc_invalidate_siblings_dcache()
+	s=k20260515; t=1796122015;
+	bh=h4XA391/L5Xyk9+SxTWIdbmGbnoXotNNaZx9d3Gc11o=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ZJTo/hQmjiasY3BHev77FQs0GcZA2EizEO9wIt1zQfTfv0kqdHWAyKYl69O1cAtv+
+	 AnEwmOer0HKgoOmxLMTcrhId6f8TWq1zn8WYCxWdU6i5Z2QwxFb5yf2AAMDcAgLqMb
+	 VF2qc0sWIQ8PVzFGX28jUSCA6uq5Q603Bu60nOrKkiMhTE2doa3K1KU62FXHhmmYHA
+	 IzGjFjHsfqOujSVWXGGGeyj7xkGHwGizV15YjsF9H/XUr8g/C7/Hx7kaaHc5tuLA/+
+	 LzCUbjFNTZYdJ4QIu4NJtLWGRu5ZXRUQ67OS42YvIxHNBbdMWl4eaU98QMsX6g27AY
+	 sQxFcBqB2uAfQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 035E44ED2B;
+	Tue,  1 Dec 2026 10:46:54 +0000 (UTC)
+From: Long Zhao via B4 Relay <devnull+longzhao.ambarella.com@kernel.org>
+Subject: [PATCH 0/3] i2c: add Ambarella IDC master for CV75
+Date: Tue, 01 Dec 2026 18:46:37 +0800
+Message-Id: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,90 +85,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-work-procfs-kcsan_siblings-v1-1-5b6de990d05d@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1XMywrCMBCF4VcpszalyaKoryIiyWTSjpWkZOoFS
- t/dxK5c/ofDt4JQZhI4NytkerFwiiX0oQEcbRxIsS8NpjO9Np1W75QnNeeEQdSEYuNN2D04DqL
- cyXuPxz6gRSjAnCnw54dfrnvL090JlyrWh7NCymUbcaxTtdvdbv/ttj5h2744zgTGsAAAAA==
-X-Change-ID: 20261201-work-procfs-kcsan_siblings-b9dddc86fcac
-To: linux-fsdevel@vger.kernel.org
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- linux-kernel@vger.kernel.org, 
- syzbot+c477bc599c896b5de237@syzkaller.appspotmail.com, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3002; i=brauner@kernel.org;
- h=from:subject:message-id; bh=gC9UxiEwBv/LH/jBK9TJzxwPRkeVY5GbbeUXehrEUX0=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzLZ3a62HbWFd3MOz8Weuk254Z1+X21Oc32e3Y6Wbw/
- fCi8mNrOkpZGMS4GGTFFFkc2k3C5ZbzVGw2ytSAmcPKBDKEgYtTACaSdI7hnyLHDTZO7fV9Lp4u
- OxjvVIe9KRBhP7xUObxjRSLr76tzvRj+B656fCSZk11X/kr0J5OJ96N19GaVpJi/sL2+ovxxdvw
- 7PgA=
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-B4-Tracking: v=1; b=H4sIAI2lDmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyMT3eQyc1PdTKNk3UTDJKNk4xSTVNM0MyWg8oKi1LTMCrBR0bG1tQD
+ W+b/+WgAAAA==
+X-Change-ID: 20261124-cv75-i2c-a1b2c3d4e5f6
+To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, 
+ Long Zhao <longzhao@ambarella.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122012; l=1579;
+ i=longzhao@ambarella.com; s=20260730; h=from:subject:message-id;
+ bh=sjkc4BEIIpL0AWZ9Lr6A6XnEzRqNV5V1Aj8r41Njoa4=;
+ b=/mg8+FgDBf/KsMYX5jcP9oxvEG1Cvw+xdVFjnXEBVZNk73HReBmUkpsepQfCi7UhH47ELdsnz
+ cforfSfw/PFADl7cCf1afPo+Xl2AMSmu34BzgKsFxXbz1AMaj6NFCRJ
+X-Developer-Key: i=longzhao@ambarella.com; a=ed25519;
+ pk=/xGhPTOX0/eYsyTWzyjjgAIW1Z/YD+IlnOnvcdRozow=
+X-Endpoint-Received: by B4 Relay for longzhao@ambarella.com/20260730 with
+ auth_id=903
+X-Original-From: Long Zhao <longzhao@ambarella.com>
+Reply-To: longzhao@ambarella.com
 
-proc_invalidate_siblings_dcache() reads the head of the sibling inode
-list without holding the list's lock while an inode on that list can be
-evicted and removed from it at the same time:
+Add the Ambarella I2C master binding and driver used on the CV75.
+The driver supports standard, fast and fast-plus modes, 7-bit and
+10-bit addressing, and repeated start.
 
-  BUG: KCSAN: data-race in proc_invalidate_siblings_dcache / proc_pid_evict_inode
+Please take this series through the I2C tree. The CV75 SoC and DT
+are already in linux-next; this series is the I2C binding and
+driver only.
 
-  write (marked) to 0xffff8881048a01d0 of 8 bytes by task 6951 on cpu 0:
-   __hlist_del include/linux/list.h:1045 [inline]
-   hlist_del_init_rcu include/linux/rculist.h:238 [inline]
-   proc_pid_evict_inode+0x7c/0xd0 fs/proc/base.c:1918
-   proc_evict_inode+0x45/0xa0 fs/proc/inode.c:41
-   evict+0x301/0x570 fs/inode.c:829
-   iput_final fs/inode.c:2036 [inline]
-   iput+0x44f/0x5d0 fs/inode.c:2085
-   dentry_unlink_inode+0x29a/0x2b0 fs/dcache.c:510
-   dentry_kill+0x135/0x4f0 fs/dcache.c:857
-   finish_dput+0x9f/0x1d0 fs/dcache.c:1032
-   dput+0x43/0x50 fs/dcache.c:1073
-   proc_invalidate_siblings_dcache+0x1e6/0x2c0 fs/proc/inode.c:143
-   proc_flush_pid+0x1d/0x30 fs/proc/base.c:3457
-   release_task+0xa0c/0xba0 kernel/exit.c:292
-   exit_notify kernel/exit.c:781 [inline]
-   do_exit+0xd64/0x1530 kernel/exit.c:992
+The SoC support, including ARCH_AMBARELLA and the RCT clock ID
+header used by the binding example, is in the arm-soc immutable
+branch:
 
-  read to 0xffff8881048a01d0 of 8 bytes by task 5112 on cpu 1:
-   proc_invalidate_siblings_dcache+0x2a/0x2c0 fs/proc/inode.c:114
-   proc_flush_pid+0x1d/0x30 fs/proc/base.c:3457
-   release_task+0xa0c/0xba0 kernel/exit.c:292
-   wait_task_zombie kernel/exit.c:1285 [inline]
-   wait_consider_task+0x1131/0x1630 kernel/exit.c:1512
+https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git/log/?h=ambarella/common
 
-  value changed: 0xffff8881071611b0 -> 0xffff88810718e530
+Tested on the CV75 EVK via the local cv75-mix branch: the board
+boots with CONFIG_I2C_AMBARELLA=y and the four I2C controllers
+probe.
 
-That's benign. Proc inodes are freed after an RCU grace period, the
-list entry is removed under the lock so a second hlist_del_init_rcu()
-is a nop, and igrab() fails for an inode that is being evicted. But the
-head is an RCU protected pointer that we read under rcu_read_lock(). So
-read it with rcu_dereference() like hlist_for_each_entry_rcu() does.
-That also gets rid of the sparse warning about assigning an __rcu
-pointer to a plain one.
+To: Andi Shyti <andi.shyti@kernel.org>
+To: linux-i2c@vger.kernel.org
+Cc: Long Zhao <zl020895@163.com>
+Cc: linux-kernel@vger.kernel.org
 
-Reported-by: syzbot+c477bc599c896b5de237@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c477bc599c896b5de237
-Fixes: 26dbc60f385f ("proc: Generalize proc_sys_prune_dcache into proc_prune_siblings_dcache")
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
 ---
- fs/proc/inode.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Long Zhao (3):
+      dt-bindings: i2c: add Ambarella IDC controller
+      i2c: ambarella: add IDC master for CV75
+      MAINTAINERS: add Ambarella I2C controller
 
-diff --git a/fs/proc/inode.c b/fs/proc/inode.c
-index 02aa3e5f8c930..7c402acad6692 100644
---- a/fs/proc/inode.c
-+++ b/fs/proc/inode.c
-@@ -115,7 +115,7 @@ void proc_invalidate_siblings_dcache(struct hlist_head *inodes, spinlock_t *lock
- 	struct super_block *old_sb = NULL;
- 
- 	rcu_read_lock();
--	while ((node = hlist_first_rcu(inodes))) {
-+	while ((node = rcu_dereference(hlist_first_rcu(inodes)))) {
- 		struct proc_inode *ei = hlist_entry(node, struct proc_inode, sibling_inodes);
- 		struct super_block *sb;
- 		struct inode *inode;
-
+ .../bindings/i2c/ambarella,cv75-i2c.yaml           |  63 +++
+ MAINTAINERS                                        |   7 +
+ drivers/i2c/busses/Kconfig                         |  11 +
+ drivers/i2c/busses/Makefile                        |   1 +
+ drivers/i2c/busses/i2c-ambarella.c                 | 469 +++++++++++++++++++++
+ 5 files changed, 551 insertions(+)
 ---
-base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
-change-id: 20261201-work-procfs-kcsan_siblings-b9dddc86fcac
+base-commit: 34cf6dafc47441dfb6b356a095b89c3585a93714
+change-id: 20261124-cv75-i2c-a1b2c3d4e5f6
+
+Best regards,
+--  
+Long Zhao <longzhao@ambarella.com>
+
 
