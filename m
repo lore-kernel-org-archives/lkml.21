@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138767;
-	b=syrONBtX5woe+Yg9j13ynqsCWyuD3gkBc2eBTOnKZ+JkEvg7tqpQ6nyreAxdElnA8Jun
-	 YFIdGF9ECJoF6Eh1i+LdnIGtT1UAp/yJs9NldcAzt2uuzYE55PQWyCIsaVf+2G6Q/FDvG
-	 mDNDPaPxi0+kS0jeU6ddII6LUXFkK2ct4lr9hKjhAHD9vxwkAI8P8dTH0gAFf3d2dGXIc
-	 g7wL2O+x6GdluAZVVbQgDDaHeCHBJGygQ97YMrJArKRUDL5vsG4NZkTxLh2XbkXD5maIN
-	 kydyYDHRkCOBk16oZ95PYyErtpycNRVAUJZFRdzqZ0o0RANXwpKYCO40JUWodE1s0Tg==
+	t=1796138781;
+	b=DbLdDpsTgY8mFloOF/xomYHj0JPR3DZNQy3PruNnx4BwcH3oED7jvB5V7Ox8wdHQfpax
+	 O22EPR4kp+a1cyT3cKAgeRvUqObypDk5kWbDR0/Fp97U5xar8iXALgTeuzoja5Wp5G8xr
+	 SFiI+BUtztWft+AGTe8+Y0XRitEI7JSdEBdSZQJiI7p77aVQJoGTd9PiQdb5HARUYempn
+	 akn6VZMd6B6nSFqlpVJYFGTM23i3cNJE4Vwu68ylDN7PhAqnybJQKp/wKT/n7FYS6xhI4
+	 MlVMbmUa/i2mM2jlgtiTZFFN5SW7SnXrolFgwp19ctqlgQn5VKkby4RZqfvSUZglhIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138767;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
-	b=GTFYd+Dm710h5nllRq2Ei7UuX9n3oriSDNefbeI38ZcsBF/WsICHV8xEZcR3pNP/YUkc
-	 cNipnv6sWykdlPMGNAET2zoUIw7sPD1LmRE/hsMJ+zzdJ5tavbFqScAo6CyRySWmCwSaI
-	 cqPpjXr32UrqKm7CDcmWVV9SPVoKKQpSy3Aq7mvvykNWg0MftsxXJjcEw2b0t5DqyWw5r
-	 3gxx89+DVVbOqqeH+fi5D9JZu98Pe/fMRyn9JbvwD9d4dOxOuEOUXDt9NbUzvGO8TVwfa
-	 VKOeN3WAODxgv62z2fPhHM5aDlFxYTuBk9eTPgbWRF0xAk5dj6qS0K2JnnybrxVW+kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138781;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MCw+EZ6DxSTzyxXJoyyl4xslvXejYd9wao5fX60LImU=;
+	b=WuCiiQaCdbc0ak7uJMyOtvFgx5PaSRa+ahip6haCc1EflizPoEyvBEmOXx5NXBcQLR9Y
+	 zyGt6NfXlVwVMaz++4uLPeCMSLXlgVgztC9gd2BdyRsOxITak0iZqWz0kaJ9DELfCJ1Nj
+	 CijvOho3TrKRHEUd56wBmNeglENMApZDzxrh5ExUl/pQocyn1+s9vU/EZSmBbsQLtiXdr
+	 CqxOmiVqFVT+SNaCAE3zVz41Bz3kn4Yl7PPmR/1bX5Grd3GBJIevuWuLI4DDvTVOmVtQv
+	 an7G3SZ94X93e7WqLFne5mG/rTohgD99WoP/cgbT4JCh71PsThTncblf/POpB/v+IJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I0dEH/E7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77AC606A31A;
-	Tue,  1 Dec 2026 15:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B163606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:26:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbQkBRoA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4A461F00893;
-	Tue,  1 Dec 2026 15:26:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0dEH/E7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF59E1F0092A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:26:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138767;
-	bh=vxyrPnGJYo2/uRZUuIlob5dPhu8zTFU0TwhT9numrYs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BbQkBRoA1+oct8rBZKcHIGYqmVHgwGozcH31sC4cEKR+nlYw7V2dwT6eP1fhjPnTl
-	 mYOIhG4dDPDx4Fol3gvrutDr6CFlJW810ZBB9TLMiqiTaYXtzNDWy/0BX10bqwwYbm
-	 XLPFcU6U8QDSpfOhWtySZoOvoA0PrqjYCxDDbPcHgSriIzeTL7gcM4BQi1KA0BF9W8
-	 EOQgSKNCkP5OxOHGwTZ3hGl2PxH9ZZBrpA9p49eFk7/6wq1f1+ST8he6abDwNQFEok
-	 yOua7lpBTakQizhaunwToV30XJU9IHi86uyCncY/D1aGe1I8s8b+wFuAsBsPOx0YTI
-	 M+Y7Z6Btigq0Q==
-Date: Tue, 1 Dec 2026 17:26:03 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Ziyu Zhang <ziyuzhang201@gmail.com>
-Cc: sagi@grimberg.me, mgurtovoy@nvidia.com, jgg@ziepe.ca,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] IB/iser: Fix blocking connect hang and endpoint
- double free
-Message-ID: <20261201152603.GF31440@unreal>
-References: <20261124090121.77115-1-ziyuzhang201@gmail.com>
+	s=k20260515; t=1796138780;
+	bh=MCw+EZ6DxSTzyxXJoyyl4xslvXejYd9wao5fX60LImU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=I0dEH/E7VX5IImIEZ/wpIhyAeBqqBROjVpH6RC8we4gOyy2/ZBy4sawjwkwVYVd+L
+	 pmd3AaZlpgwwlwCpVEc8lmC8oulS6wKKrv33YFUt8cjRplH3ANuVBUka29oqkyvvkj
+	 soXuoo1j+pPLR58pt/fPgQFfowBa5rNkqPCxVOJwnUCxRwv4k+bexQV6W7UkM/JBtQ
+	 LqVNGEqpV4TDFr1h7N9+kGTCrwBHfQz943JdcoE2wrR6LcWbpOLKGH/yPXMiAUiil9
+	 jiu9cYzMy8tMKZERP3/GRazC3O/9n+9d9fm7A0e3g+256QTIuL3jxzgnovUKqh/rUi
+	 e7VgcqeJfcNgA==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so95472531fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:26:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErERWQDLhhhte3AUBuO5BYvv5OD/RAE/vXGPDEz05ePtDObq1WTwN5eyGg3cJ55D8+74OrDGjBVNNEdLhrU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lTPiEJ+yts5edPvM14QnoFnwFGfsm+FBXfZGZvqdxbkb9s90I
+	+WCWQYUEr2IQZJgFXPo8fsvrxM6W7EZ/H2JtMOe761H9hfiMaxyccfnESNtW+e2Ml2MzkKvHREE
+	SmPMflaYFcJY7luXIbL9rpRo14qzLuIw=
+X-Received: by 2002:a05:6512:3f03:b0:5c1:4bbc:45d2 with SMTP id
+ 2adb3069b0e04-5c1bc80745emr11717280e87.17.1796138779468; Tue, 01 Dec 2026
+ 07:26:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,76 +59,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124090121.77115-1-ziyuzhang201@gmail.com>
+References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-3-hjf3108@gmail.com>
+ <CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
+ <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
+ <CAD++jLnfgAk3=G1vwZfGshs=89akrwrMEPAqy=PJOOG8gH168w@mail.gmail.com> <CABOQOSVMBQHnZRzr38pe8we9QReYgPvx5v3=JgxGwy4LyeJAGA@mail.gmail.com>
+In-Reply-To: <CABOQOSVMBQHnZRzr38pe8we9QReYgPvx5v3=JgxGwy4LyeJAGA@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 16:26:06 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
+X-Gm-Features: Aa3M54pw4CwdSaRYa7IwUvmLgve18CdlNMCXqfb1xLyc7uaiSJ0fCYcNMVuuU4I
+Message-ID: <CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
+To: Jie Feng <hjf3108@gmail.com>, Marc Zyngier <maz@kernel.org>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 05:01:21PM +0800, Ziyu Zhang wrote:
-> iser_connect() waits for up_completion while holding
-> iser_conn->state_mutex.  The RDMA CM callback that advances the
-> connection state machine needs the same mutex, so a blocking connect
-> can never finish establishing and the wait only returns when a signal
-> arrives.  The caller then sits there with rx_queue_mutex held, which
-> stalls the iscsi netlink path for the whole daemon.
-> 
-> Dropping the mutex around the wait is not enough on its own:
-> up_completion is only completed on RDMA_CM_EVENT_ESTABLISHED, so an
-> address, route, connect or reject error still leaves the waiter asleep
-> forever; complete it from iser_connect_error() as well.  The cleanup
-> events are the other way an attempt can end without an establishment:
-> DISCONNECTED, ADDR_CHANGE, TIMEWAIT_EXIT and DEVICE_REMOVAL reach
-> iser_cleanup_handler() with the connection still ISER_CONN_PENDING,
-> where iser_conn_terminate() does nothing because it only acts on an
-> established connection.  Terminate a PENDING connection there and wake
-> the waiter, leaving the established-connection cleanup unchanged.
-> iscsi_iser_ep_poll() must then look at the connection state when the
-> completion fires, otherwise a failed attempt is reported as a
-> successful connection.
-> 
-> Finally, the failure paths left the connection in ISER_CONN_PENDING or
-> ISER_CONN_TERMINATING.  iser_conn_release() destroys iser_conn->ep when
-> the state is not DOWN, and iscsi_iser_ep_connect() destroys the same
-> endpoint again on the error return, so the endpoint was freed twice.
-> Terminate the connection and mark it DOWN under the state mutex instead,
-> so the endpoint keeps a single owner, and so that no handler can keep
-> operating on a connection that is being torn down.
-> 
-> DOWN is terminal: iser_connect() drops state_mutex before the cma_id is
-> destroyed, so a late CM error event can still reach iser_connect_error().
-> That handler used to move the state to TERMINATING unconditionally, so
-> iser_conn_release() destroyed the endpoint first and
-> iscsi_iser_ep_connect() destroyed it again when iser_connect() returned.
-> Leave a DOWN connection alone there.
-> 
-> Fixes: 504130c039f9 ("IB/iser: Protect iser state machine with a mutex")
-> Fixes: 9a3119e4b787 ("IB/iser: Release the iscsi endpoint if ep_disconnect wasn't called")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
-> 
-> ---
-> Changes in v2:
-> - Wake up the blocking waiter on connection errors and on cleanup events
->   received while the connection is PENDING, including device removal.
-> - Check the return value of wait_for_completion_interruptible() and
->   propagate signal interruption errors.
-> - Terminate the connection and set its state to DOWN under state_mutex
->   on connect failure, leaving endpoint destruction to the caller.
-> - Keep DOWN terminal in iser_connect_error() so a late CM error cannot
->   trigger endpoint destruction in iser_conn_release().
-> - Check the connection state after a positive completion result in
->   iscsi_iser_ep_poll() to distinguish successful and failed connections.
-> - Expand the commit message to explain the failure wakeups and endpoint
->   cleanup ordering.
-> 
-> v1: https://lore.kernel.org/linux-rdma/20261123144440.65441-1-ziyuzhang201@gmail.com/
-> 
->  drivers/infiniband/ulp/iser/iscsi_iser.c | 11 +++++-
->  drivers/infiniband/ulp/iser/iser_verbs.c | 50 +++++++++++++++++++++++-
->  2 files changed, 58 insertions(+), 3 deletions(-)
+On Tue, Dec 1, 2026 at 3:49=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wrote:
 
-Sorry, but I’ll have to drop this patch. The commit message is long but
-says very little. The code appears to be AI-generated, with no meaningful
-human review, and I suspect you don’t have the hardware needed to test it.
+> > Yes? And it wakes up the secondary core targeted by that IPI,
+> > right?
 
-Thanks
+> And all the other secondary cores too. arch_send_wakeup_ipi_mask(CPU1)
+> wakes up CPU2 and CPU3.
+
+Aha OK that's unfortunate :(
+
+> I tested what you had suggested, write
+> secondary_startup_arm into the mailbox before the IPI and the router
+> crashed on boot up.
+> The reason is because irq-gic's gic_cpu_map is 0xff, so IPIs get sent
+> to all CPUs. I am not sure how to solve this without a holding pen, or
+> bypassing irq-gic directly writing to the GIC registers.
+
+Actually I think it is 0xfe when we get here.
+irq-gic.c initializes each gic_cpu_map[] entry to 0xff, but CPU0 then
+discovers its own interface bit from the banked GICD_ITARGETSR0=E2=80=937
+registers and clears it from every other entry.
+
+But yes it has the same effect that IPIs from CPU0 will get broadcast
+to CPU1, 2, 3. The idea is for CPU1 to mask itself from the mask
+once it starts, and if the IPI has the effect of sending a broadcast
+to all three secondary CPUs this causes problems of course :/
+
+We ask Marc Zyngier what is going on here and how
+to fix it.
+
+Marc is there a good way to direct IPIs to a specific CPU for
+secondary CPU startup in the arm,cortex-a7-gic? Or do we need
+to use the "pen" method of putting the three CPUs to a spin wait?
+
+Yours,
+Linus Walleij
