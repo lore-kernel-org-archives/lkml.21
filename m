@@ -1,94 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129546;
-	b=mZKrpIfcABXMA/skgQjEzr0EN8GJbN523Y2meRVLwf2Rbx1g30/EHZeXsUBSKJKfsn7U
-	 yuCF2e9DmueH6duyMy/0xv1pzDx2+uP0LaBUyR+itZ/80ablm5w7yBXnXA9ksustd+mjz
-	 S5lJSPrjbGWUlflfJPjEnDDhOihPJBQzWXPg/Ndv5zeF9Ro561L5VDkJuLqVf+HHMbq0n
-	 o3vmWZNs92ReMjFW9kl8LqlT6DQO+V92i2G2c0UvWDoOH1BdHKJDdoPSFqHgbrF4UJwBK
-	 r1DGQNb2W+F2J2x5jw+PsAHguyl67kB+S5TOIkCDIHA7c+P789cBx14KK6g2d8OQQBw==
+	t=1796129549;
+	b=u0tTGcAEJNpFEjvRHGHjQh0f0kFlFkxXPA3lwounT+am3UnyTkZPkoXo9n/1zUllZDmB
+	 6r5cLY4Nc7Jjl8wE5z7nON71rx/NdOc/nr4aBkkoKhLPGf44JkjNhtMUDV/DB8Oj2SVtW
+	 H/LrE/dMXA6HhyAKFuaMqpWnF9t6FxiyrAKl8xrcdyItdmfAygOusr+9hYHIiEhpsBqDH
+	 JLgaW01hXtGa+lj8BBrU/VtEC6UvHDQEJjINiGEk+GJKWv09mI1TAMiSuIuoa7ttWOrzW
+	 Cii0x94Yym7FWSgqQTRNkJNIGrNnOI5oVkMMWUdXQ1WRLXVtRNR1lq2/9i7CsWlII/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129549;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-	b=zFIECuxOcKxhK27Xljrwtyd8khOhXmWx0jA673dl2dVWjGimuYDB7sGonInqJ6fOelWs
-	 6YL9+S66M5bZfpwLJAXLqTYJvVW1O9DatGWbVvQu/p5TmNaO/BWVyKfQxaipZRg06SKHD
-	 oTu3hv/XV5fLiL85NhXaWJSj0jxOyuoCgoECcGDQnI0qUF/3E459lETrDDn2p1q18ViZB
-	 6kfYKE5fPACEgEEWbsVUlRHgmfYoAx3z/l+gdoKXAnYb5Z7dpUEYz5epBWrMElXjni0Ib
-	 2aEWNzuZjrbP97v867K450G7XyAHg/00cfApWSRgq37JbRmA1tsstmUXry561JYaMdQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+	b=Y6o0n3rRITjGHCGA8apwLgkxm5UCDvl7xNZ1mCXbssQnTZABPSccIPDgvQfqd3/f5Xdy
+	 44G/oAo52roWvqlTSsytSATtNMlehqbvIm/ydKXvH/b4SaLy/YrHbxRtM3XINSjpXAEO/
+	 Jw/16LLjHxFOfg/2BQ1kO00VbXes2PTpQ9GUKBMye4D6RWvY3s2C3NP6GkH9Qlj9itbiu
+	 LOkBa55WInAuQSYw0MMyqCk5PpNqATV11HY1NaMjgUyMxb0k9mkdOrS6CM6vN5kFUOcDv
+	 i+efDu0S32YSpt0s9VHQ4bKADnD93GhcDFZczXNo9UMrnfDhs+d1uuAIS/GjaJnjcrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMdOfwcv;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62740606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62740606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D33E606A33E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D33E606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMdOfwcv
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-14394530ec6so7190261c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:52:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c513a854320so931032266b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:52:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796129545; x=1796734345; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=eMdOfwcve7f0kAJeNayc8Vo48GagllkO0Rx5hfez8FZhJIDzDKMa7bf+fVhVhkVDcL
-         xxklJLMA2TuugJPltbHxWC4S78qckT37YOpPkBCJcw7ddgHlxkN8VAobVNDcHyu3jmxo
-         G4BTb55VbGotr1J9mqG+b7lMeAMjfqwPaHL7WsKmn8y59IsExJB5dqRdb37/2yBGZAQv
-         gjXcS2BWJ2fvekkraLZ9OquqZvy/3MypBSDyvAeZzrvK94pYcyRY/jkuiNqPuoMw6rLc
-         cLrQ/vYaMRweUGibwrvscPBbirU/UGxmmqW/eplYfZ3584DvWxite+avFe5RFxTbSEpY
-         RzwA==
+        d=fairphone.com; s=fair; t=1796129547; x=1796734347; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+        b=i8ggl1tBEp7xiH4CSbKFa7BaQiEh0JbjV019gSPzBqNnzlyT8BHU1e3+p6qyUlUyec
+         tEV8lDywJcltqcg9yXGhh5YXLULVNq06mDQcjMGCCjy7Ge9zRLhktwrYqQfKwaOZs4mt
+         5qBxwAGe2iuu0Zaq4GQHPE9KagJNPQQGaTXoQN7VbXi9PSNONYOq+PjgAMgMJC8ohIDD
+         EjEADbaAnLrTtvBsAZiivnMShdhrOGqN1USd+Lluef9BJ01LTHfmPo77zozR46p0eILm
+         90iJ0PfAloEnJyzTjnjzz0zlKJMxZSZbR8xRla5pHtu1Yrpo8W1o0mRHuGSfuU0/P2Je
+         TXiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129545; x=1796734345;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yKYud9p8+aP8cT7V12zkUbmCop1ErkdHEczU+hWaU/k=;
-        b=vrxp5mFYtf/qAe5mYuGgAICTrF2TrBOvNGJ2NdP3js96MK/u0oSYst0lZpVqDHTkYP
-         p5SKXmFy0GHNQ2hauN8QcHHCl9+bBywuQzLgPoslYjFftftQi67nOw27BEIDWqIfe7Hj
-         bOa7U03L5jPIJYYndR2BwP9AXZ/CQaZgXCUnVu7fJ5/82Y/jcu3mIMB/f/49gwrHWqGO
-         ji/REHMhvRKEZbgLguk980y/9eAFH8RGI70GX3Dnxb3/7fVrcNN0oBQ6I84qSuGX4AC7
-         FFTDkSnDs2qdYIZ8Uj1LzfSOr0OTQns6t6RGNtFzz7SL6zhZjLTijpqE/xC3rUOW43YA
-         7WnQ==
-X-Gm-Message-State: APuU4Z8/Pd6XbSRIJ4rypvuM+5YkiK0+65pYV1leKavbygt3ceN2rah7
-	URRlTqsaEr+/0nc6Y5jGUCQXjAt5N2LJG3DeGT+hOad5KRtkmT0NXFwn2YIiVg==
-X-Gm-Gg: AZFdTZeqB5c4L55LjQlg4e7svZmx0kg9nbQ3AvUsisZiCBG6RxHgT6CMtbFCR9n8b1B
-	Ye3JylGVB/WZ7oZl6Y/iwg6cNPQQGILW0EdEyJs3szHHwUDfd9XcOZm76qKBTfXfozvIckXNGtR
-	3/Go75LhQJktNtcfiY4jdOh9cUyo+itOpnRl+F8fnNmLA2ctxd7jam1E3at2+9xOtuGLsws0Umb
-	Sf0JruQf3LZe9txbPs6/mLe6iEu4oSRUtrtkUL4hjLo82Tpl+ecOCUqEKBwtvsSH2AJqOyyJYN2
-	RF9hw5YqYgynHH/gQgpOG/f1kw49lfc+5qUBZukpWT05PcU+pUC+ITE3zscHLEZu1+IC4Q2u77c
-	RR4eV9j7FEt4CyemPOHonbJ/Ina3t588cmZRLSKorTY6RTioiXi7cuD9KvMAmYgPX84eY+epekm
-	8IIs9xkP5LXpq3OFusjfeCME8VwJrURVn/M8Hu/P/Om9Fe1/gNElcEAxtoe3esbrgM/Cong6Kat
-	V+DtSUaAKKNSmPJ8dSgTGIg49RrWhGDsQPyUYJG7GrGFBNID/DK5PC5haluBM3MfdaFZ6V35bXt
-	zXX8tlstgieu5Fk3Nzsv3ti5y4xEUN3EkNrlaQwtJ0E2KNrv61OA
-X-Received: by 2002:a05:701a:cccb:10b0:179:a1d0:be39 with SMTP id a92af1059eb24-1b56b709cfbmr28783852c88.29.1796129545420;
-        Tue, 01 Dec 2026 04:52:25 -0800 (PST)
-Received: from localhost.localdomain ([103.177.252.234])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm95184784c88.13.2026.12.01.04.52.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:52:24 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH] ALSA: vmaster: Retry follower initialization on failure
-Date: Tue,  1 Dec 2026 12:51:49 +0000
-Message-ID: <20261201125149.3193-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87y0a9zax9.wl-tiwai@suse.de>
-References: <87y0a9zax9.wl-tiwai@suse.de>
+        d=1e100.net; s=20260707; t=1796129547; x=1796734347;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+        b=NDvNv2H4/ZEKhLG4SXkdobYDDyMaCL1qZ8LbrjpCP5IzFkIIepjxzErkjYKJoPhFiT
+         sMiQY4asawVWQ0j/uGTz9O4UZbel1fv5D1XnnUQauKh6+8ycz8RUPRgXTbUIwMcYHgSH
+         N5TizOWd8saijyMPKpHkGIU3yUFBY6c0TV9aK0M/aMLRP1pDgV3ZUwXPrbH40wKqatgX
+         4z5oRoax//WPnE4y2av2vFJynteRunid5pqjVTPEIcgFc0qGh6zafPZks9tWy1/g6SFe
+         NVsC2mbEj+CpNdDISf7aJDyjnGBilrhhQmwqPGJG0ZNxMb/7bQNMrpsczeUFtYhzIhHI
+         lDzw==
+X-Forwarded-Encrypted: i=1; AL+hErG36xllL2V4Xy9a2xnvxCSjJZ/Y8w3DWfqzv7NpM4R+0MxouTWvxzu+QYlayA++rRbc6jFwMrygkue0k4A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9g2nS3I4SuE2r8oVkqbLa9KFka4iCvMDbYOHSi3THm+aX7P06T
+	yC/HzrdS4piXxuZPwicOPfL3cF8C1342rqK1jt6aDUb8YEAknhBw7RiVCp2r98akAT4=
+X-Gm-Gg: AZFdTZfh+FtZ43gPUPFFD7KoXrNCID2SbqLNBgZ2nJp9ijzoBirHNBj8fAEcPpvke/f
+	XCsqWCdM9vstN6H13Uvi+ttgZUovscdf+eqCxUJZjvoZ1vnOba5Ml9lW2647tI/Gm839IMJuTsi
+	YoqTzsslIuPzVsUSlEoMGEhx3cm1zoYRyywotRZ/nX4ARzjLHdZdalnMtQ/v2HIpJi+0yaG4GX3
+	1AiBzYlNPowjXEf5A6IHPhPMZpjjmLsFAz7aBAxF7xSFMjqizM1j+4CwLWodOlxBxY0OZr0HDwj
+	LOUjBncry7Rlm5iq0ClMB2OpjcwNK5dY+alGY7zqrBSygyccMUlsn07Kk6zoEp9ohFGdq4JVZJv
+	K8sRuk6cCyXDfiq95+OZNkTAFn6NGCcPW/lJO5KYcpEJHT6z8Z8D5VDQPLW7dNNhuTOxcDlvivT
+	lMp9ZekSufxRtFzSMgL6Vg3/s5C/SnHO176fCH6ddnVvIjBr/tlHTAem/diNaE1CYhL1w8T3ua0
+	yDi6N0anN5AE1pq2gSdru9c68MZXZaIeeQQ0MMnEGLER56iJRMZ0+ufEZl+d8WUvFicetkI3cBL
+	4+3moPI8rY+exF87InoBfoltgvdiw+fS7uMwjP5fNPUrnm8ddTZOTfdPYCi3acj/fR52LCsdvFc
+	=
+X-Received: by 2002:a17:907:bb48:b0:c2d:c98f:4824 with SMTP id a640c23a62f3a-c513a9af930mr2726444066b.30.1796129546688;
+        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm335580566b.52.2026.12.01.04.52.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,12 +88,103 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 13:52:24 +0100
+Message-Id: <DN9ES9WQ5M0A.14IHQ8U8RREL9@fairphone.com>
+Cc: <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <quic_fenglinw@quicinc.com>, <linux-arm-msm@vger.kernel.org>,
+ <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/3] dt-bindings: leds: qcom,spmi-flash-led: document
+ battery supply properties
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, <lee@kernel.org>,
+ <pavel@kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
 
-Hi,
+On Tue Dec 1, 2026 at 1:04 PM CET, Qianhui Xu wrote:
+> The driver (drivers/leds/flash/leds-qcom-flash.c) already consumes three
+> DT properties that the binding does not declare:
+>
+>   - "power-supplies" (qcom_flash_get_battery(): fwnode reference used to
+>     locate the battery power supply that backs flash operation),
+>   - "qcom,battery-current-limit-microamp" (read at
+>     leds-qcom-flash.c:248, clamped by FLASH_BATTERY_CURRENT_MAX_UA),
+>   - "qcom,battery-voltage-min-microvolt" (read at
+>     leds-qcom-flash.c:256).
 
-Thanks for applying the patch!
+All of these three claims are completely bogus. Either your LLM is very
+badly hallucinating or you run this on a completely different source
+tree.
 
-Best regards,
-Sreeraj
+Regards
+Luca
+
+> DT nodes that wire these properties therefore fail dtbs_check with
+> "do not match any of the regexes".  Document them, require the two
+> qcom,battery-* limits whenever "power-supplies" is present, and forbid
+> the limits on their own.  No DT or driver change.
+>
+> Found while auditing a board that enables qcom,pm8550-flash-led with a
+> battery-backed flash.
+>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
+> *** AI-assistance disclosure ***
+> This patch was prepared with the help of an LLM coding assistant.  The
+> author reviewed every line, checked every quoted claim against the tree,
+> and ran the gates recorded in the send report; the design decisions and
+> any errors are the author's.
+>
+> diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.y=
+aml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> index 3bfa24ff5..e65630d8d 100644
+> --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> +++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> @@ -36,6 +36,35 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  power-supplies:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Provider of the battery supplying the flash controller. If the pro=
+vider
+> +      exposes multiple power supplies, exactly one must be of battery ty=
+pe.
+> +      The battery must supply open-circuit voltage, current and internal=
+ resistance.
+> +
+> +  qcom,battery-current-limit-microamp:
+> +    description: Maximum battery discharge current allowed during a flas=
+h.
+> +    minimum: 1
+> +    maximum: 4500000
+> +
+> +  qcom,battery-voltage-min-microvolt:
+> +    description: Minimum loaded battery voltage, including the required =
+droop margin.
+> +    minimum: 1
+> +
+> +allOf:
+> +  - if:
+> +      required:
+> +        - power-supplies
+> +    then:
+> +      required:
+> +        - qcom,battery-current-limit-microamp
+> +        - qcom,battery-voltage-min-microvolt
+> +
+> +dependentRequired:
+> +  qcom,battery-current-limit-microamp: [power-supplies]
+> +  qcom,battery-voltage-min-microvolt: [power-supplies]
+> +
+>  patternProperties:
+>    "^led-[0-3]$":
+>      type: object
+
+
