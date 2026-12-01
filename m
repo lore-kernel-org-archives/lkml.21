@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168054;
-	b=iis9Q+i6aGQpVq1aIqNr2jywTTfKlcg9E9TXurH+YWt+e5BA1Ef4m6z9TWzBHhR2AbhL
-	 B495T3RosN+8DvoGtNskoLR7eJIrxbfzErJko6Lu7a5i6cIVLb5a+fldNfsmRdYa0WNMc
-	 TkIRFKcdbMIP8LUtRWQntWAR2tVMqoXdvqehA8q7PPlNjDdApzMUn7YaU9zPYcrX1kZrN
-	 hdojev2JrZaQSUzx6yU2SDnDyYLfHcnvnv6ZtW2ahMARroITkkM9lKE68SjR1JzcC7Qg8
-	 0RUdjgG5XUG9T9V3zvvOnkbYQR+i1eLTmWm37WNGN3L6+QTVNiJnA5ciVZ4+tcao9Iw==
+	t=1796168056;
+	b=rpw2MK6SXNvHCBEig/cODMWT9/tRMW3tosVZ9n1wuMSNcPcqYC6uMYb7SJsAHKVvwgdF
+	 nRAw+B4ywyXpcBlMaLJDnWPFwqGJypxHhuGAnKbpwPfH5ls3gbr4n+1sNV6zcBtMxx7Ym
+	 vRNqtH1YVtUQHjKVEA3/T3PegKqFLfJXkHBJAGOHzx0WCg0USyvPUjqMimhEK1JyjVdr5
+	 qf0D8Ce7dNB0gwe+KDZt4u7DdiASCqPDuwYF9PISuUJNNXt0C+SxqIBRVMisA7riPDL5J
+	 VIBMEvEu4fLUIPlnqOyKYtRY35lj+oN5Tq/XMiYk0WFU+HqCMxonXFKsRkMYqh62rhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168054;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=;
-	b=GeDChEySCbRjATmoqQTezqHYUKL1PEbp6+nsx7plpyZUDycPxJ2ze4ofqP8U0xEqiaHE
-	 J1zjK5WRGbi5PcLtGZnicXqhJNxzucyECDl+WlHqSiGSRvJZhaT1qislMEBb8vy1gbua9
-	 8EdCjQ625RmEWQNl0n16W05PHQfKRzM4RcfWtPa34RycBItGVzSA5xqSPHITA96+dQPO/
-	 ODwtGXQVAcuPFemwsExSi1aHVFHphs+rk/5CSdpzuPl+tCMfzJUzTlyq0aeC7gz+PbJp2
-	 JIrRNrqRqubEPkcgPs3a22Z9LAZZ2pyRP7BEOgk0IQ6eFCJqPY1NNcGoWrvLZs7UcKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168056;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=iSeFX/GG4jR2J9HSbtZcJE7aGhpHBluT0QMRk4o3i8w=;
+	b=XkPJ09PNS6huhDzMSFkhCqMitwdG7/m+sqPE4U2NhaIjCt04aS1H1/F4t5En8erYlkUI
+	 YMYey3zKNPazGsiWKEnTp/j565cYzWPxzOAiGZo1lix4liB79Lp6d9cAb4N5OmPxXG2UB
+	 OEVJdGRLRTG1GW+/3cnNtjFDypKCJpUf5fsQX3kyYIVkWdjT0bX5o34/vWTjT9AXnDgJJ
+	 KrnieJk16lkkBDA12JOujyaYyW1grOG1Z2HNqCverJ9KsWBTRd7lrO48DiuvQKh8zDodE
+	 1J35a9ycnvFjOxw+1tghVLP5tZ81uMYwut1f1Jz5pZ/imcJWlSGrM96B5MYL2F/cHOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jvNbW3dt;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rv0x9fOf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F63606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F63606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4401606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jvNbW3dt
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id YRFBxxCQ0yb4YYXMTx2ALj; Tue, 01 Dec 2026 23:34:14 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YXMTxn22KuJrPYXMTxLv9s; Tue, 01 Dec 2026 23:34:13 +0000
-X-Authority-Analysis: v=2.4 cv=WLZ/XmsR c=1 sm=1 tr=0 ts=6b0f5975
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VVlED5B4AAAA:8
- a=pGLkceISAAAA:8 a=_jlGtV7tAAAA:8 a=qVoiNCW14dbGUCm32G0A:9 a=CjuIK1q_8ugA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=; b=jvNbW3dtEm6QON/3w0w4RXJs4f
-	TGkkOEcLzWkcm9U+trMaFHLwPkdsJc9aPc9YuOj5elcd0a3PvK5/VtpnmVRxjKEjJgnhGbeRYz38l
-	jjwcDYkyoxwpjX/YbGpZYUij0nZPbcZ4zR7CGMrHDbfxvKVfY4yLq2bEF1DO0uTFmr67atau/IBV/
-	PwDB4oGKD5IaTJH+5F8fNpsiTA+da1bnumwZafgHJfhqI88ACEkSMDT8i56pGFbjVErlecTlPbFq6
-	FJtfwPRpr9gdE//5lnP+w+o7S9ZmPZ5OFJ3Zq0gVex6N2pz+V6r7FqgZW54cQKZ9+jGSZ+NGwl8rz
-	XWtjXKYw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41194 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYXMS-000000032ks-3NC7;
-	Wed, 02 Dec 2026 05:04:12 +0530
-Date: Tue, 1 Dec 2026 15:34:11 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Sander Speetjens <sander.speetjens@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Stefan Wahren <wahrenst@gmx.net>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
-Subject: Re: [PATCH v7 3/3] hwmon: add Raspberry Pi PMIC driver
-Message-ID: <509a19ea-9e78-4c5e-85ef-cbbaeb3b44aa@roeck-us.net>
-References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
- <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rv0x9fOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A67851F00926;
+	Tue,  1 Dec 2026 23:34:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796168056;
+	bh=iSeFX/GG4jR2J9HSbtZcJE7aGhpHBluT0QMRk4o3i8w=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=Rv0x9fOfqtG4VTCzWXZO8b26pkaI6GnVcZqUs/0C260wBWusPMApwRsQ0PubWjU3/
+	 cjLu6RxgrWDhL8Yo1MheqXOPu1+6Z/i0WueKbp1sA/mZOV3rAT11Db7jeFrGHzgWId
+	 X1kdEfL8WoNBO+YR7q+TRJhu4GffIpchtO+stzQRBHJp1PBixFmkiWCk/zvWU61gwG
+	 aveG2/VfG15uWK/Hoxy342qdABBluOJ7lOV4fBKrBF/ghsh4VBVozsVdYqXFwp2C16
+	 XkAYbR1j5nTfG0BlJ7r/fgNW11ybLT6hvJhQUnU6IBryEMN7d2OlWZ/VG74pCZowkf
+	 5qFV0EpbWWPBw==
+Date: Tue, 1 Dec 2026 16:34:15 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Anup Patel <anup@brainfault.org>
+cc: Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, 
+    Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
+    linux-kernel@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+    linux-riscv@lists.infradead.org, Andy Chiu <tchiu@tenstorrent.com>
+Subject: Re: [PATCH 3/3] RISC-V: KVM: Decouple vector prctl state from VM
+ ISA
+In-Reply-To: <20261007085126.222688-4-samuel.holland@sifive.com>
+Message-ID: <339ed7fc-99e0-3c1e-516a-12037dc04ffd@kernel.org>
+References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-4-samuel.holland@sifive.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,50 +60,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYXMS-000000032ks-3NC7
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:41194
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 29
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHfvysEGjTYPZf2GbrZW6yyz+wRYuQ1fZ1ZFjH7lsEIeJpGVLC+QXraITgtjSJuhUzbjB5Uv7qt8qx5l2Q6k/jyn8fGZSm9eldAaTQjSi/fQ7W25RUJX
- Y5XHV+6XYEhUpaW1SMxgtXcERpinDncRoUNea5JrbwUJoGroY8QgOAk5Cxt241rhF5tKaITo7MI+o2AIKxoMkbPSjzw4m/X2PZUZHEFk3UY94B+KlOAvZCAs
+Content-Type: text/plain; charset=US-ASCII
 
-On Tue, Dec 01, 2026 at 08:40:53PM +0100, Sander Speetjens wrote:
-> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
-> The PMIC exposes voltages, currents and temperatures exclusively
-> through the VideoCore firmware mailbox interface (property
-> 0x0003009f).
-> 
-> Requires a sufficiently recent Raspberry Pi firmware that
-> implements the structured PMIC ADC property.
-> 
-> The driver:
-> - is instantiated at runtime by the raspberrypi-firmware driver
->   (same pattern as the Pi 5 RTC driver)
-> - reads all channels in a single batch mailbox call
-> - uses a short refresh-on-read cache
-> - exposes the sensors via the standard hwmon sysfs interface
-> 
-> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
-> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+Hi Anup,
 
-Acked-by: Guenter Roeck <linux@roeck-us.net>
+On Wed, 7 Oct 2026, Samuel Holland wrote:
 
-Thanks,
-Guenter
+> The ability to prevent userspace from executing vector instructions was
+> provided as a escape hatch for software that was broken by adding vector
+> state to the signal context. This was hooked up to KVM so a process that
+> could not use V in userspace also could not create a KVM VM with V in
+> the ISA.
+> 
+> Remove this connection as it does not really help with any compatibility
+> concerns. A VMM that does not understand V will not include it in the
+> virtual machine's ISA.
+> 
+> Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
+
+I'd like to queue this one up for v7.5 along with the rest of the series.  
+Please let me know if you have any objections -
+
+
+- Paul
