@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113534;
-	b=mS3MGwAC0Awl63RpKcz4FadY8UdHbTekYBV7hpl16R89BUxB4KylbJonBgoXiHzJ7m3G
-	 ceGmnvlTXmcakSeff6MllUQFm1kKoJH1die/isnVluvgsIvjwwmT+5KGHwqfP0OifVQ/L
-	 3lDUjwmDf9BnQJaoeat2edzA19C0jQG2rRpwg2htkwr2LeUKJ8TiEpPJWhagEySxwYBAa
-	 88jsH3KZ2RvlDCWk0/X9Xv9x7G6cdkPlN03U2VMKbmX++PagJNLc4rd0lejF8id68R+gN
-	 W7f3gau6oLWY3GO1+B+6FRBxaiCWK5cQ99ZXnSB/+FIzQhAcybWTXxYU4H8tSw6WzAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113534;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=ZK6jr57JdwKlxQXMueUtj0YXxwvuXKoTgm3FhALJVDY=;
-	b=ijE6WU6vxEXqnh26EIQel2dOXb7tBhf1p/8gKdY9Bb7y0DT16jcLzLkSfS9oz+JMdMZd
-	 7faYFabJpEI/lBOyaYOfqqxf4mjcTLPzkDBly+qjgvtQ7hkkoIel8iL+crBeLLGKntE3t
-	 U4JrcQ/RsjBe68SQDeyzBFbBjI2+40kLQoJKVRLgpgg8sczpcTOnUz5DVjC2TqTD2v5me
-	 lUKIAsIy4NTmyz7fakGt0+but7C0W0Hl/yz4pxmVATER39pz4eDxgQf41zlVcw8G6kE9H
-	 cg2zGve32WfHS7arEHxTTS9N6Ltt1dEkuwzdjOzaNumSXdcss2EgjLpKWWnI9/jqxLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dFW9JkMa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796113566;
+	b=a28QZ3+AbyFpcaaubaonYJQDUjBu/pkpb0LxZSpKCoGVQxVCUkYlydj2+L3G85VRLfXx
+	 MdkXhLI3FNqrjyEladJIekVgfp8OiEztQMLekR5/SPBwMwHBBkBYKRmAvzm6BWvdawzj/
+	 EsVGxkk3PoPkToLrolYum9OZt+NiZqw05ctwGs1vdLijSGYiHi6BISRpAa0i9uE7urEaw
+	 tXiN/SOsh7RewMZvwH9CXOAeWwddGTh4rlm+oyWQhgqw4NVnDcBqimjinUNtmqvGznmc0
+	 uvhLeW4Dp1G3cJ9oWZaiC361n0R2RA6zt76+8robzpYogy7ZXQzekEtGLYEDkvjZgjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113566;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
+	b=I3AqYv9z4K1S+xhFNX0YRUiABHz40m5s2bO4af2koPzVDwjznWD0WrUGB579ghhCF0yq
+	 TkP2a1bYrZ7QLkOKUxWLAcQDxiEdGqdmWg2QCrOBaoKUyPVstHswSP8bVTyIBp93t2X21
+	 a9sYO9gu8PjuLah0cD82My+C3OW5M7wQ6Dpl5a9wYWUZFSU990y01Zn1NO0bODqjua/R0
+	 iDeuOTUu7w/W2eAbrnyyTi/tfaguH37PQEF3NmIcVut/2Q/OzRvKqB9vfMwDJIdwNowZc
+	 MhgEyC937zT8AjLBFxsxrWFe5hTNDNODE/P07i051G2QTYKZGoYwV8Ya7qrAH6Jcsvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et998ekY;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0680C606A33C;
-	Tue,  1 Dec 2026 08:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0680C606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBEC606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEBEC606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dFW9JkMa
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A9D5F201BD1;
-	Tue, 01 Dec 2026 09:25:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796113530;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZK6jr57JdwKlxQXMueUtj0YXxwvuXKoTgm3FhALJVDY=;
-	b=dFW9JkMae9NO992Q8hgzGqQpoPb8/UDb8HapBCl/J1G/sZba1XqV5mNOQK++xKeTXfuV6P
-	JQfqlaSLQbDZErICQlTxeNnStXnZIq7Dl+9B2ykeOczTvHcYvZEvElByADZ4IH9g+wK+fj
-	m+RL/I3BpIZe4DlETkwmedXyShPLVUjQJeZp/j2CQ84+F6Qp78p4CjHAW+dxXnfTQrbCMI
-	0ShgR1f0c5stWsiYA4SpUmfoR56ZYUBqx4q20zbcza0KEeZArGrVkhMQ0+0gmNz3csto5r
-	sR5508dwAg7LqvGJaf0neUHVnOS1ciLoHkgjj3fP5+9Y/jRd1alcRAd0PCl09w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796113530;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZK6jr57JdwKlxQXMueUtj0YXxwvuXKoTgm3FhALJVDY=;
-	b=IUFiXGPjFu51VOP4S2KXNsiz46ax5HMZbDp1FIY69iqe9ZoGf/4SfzC8xCCY3By24jolIt
-	rdZGtWOQLbd+uFMn5svjtXawbAVODzmnzMLLHjpzoqrBbY9LZbfX4c1WCKLsXX5bGxpF9U
-	mExv1GBDLWf46Y8LAamZ6irABE4NnEf/xxqUpjjSLMGu4CvCHvSp2V+YGyuVcQJgByZ9UF
-	aIhjiMQk6I1XOHwNYq4XpunI9p8WATH+oQOdCq5Gq2dx1QF1v8v35pb3n24F7O/Z2VPep3
-	wgeN2UFl9ufiw9PXSJr3AhWSIp9qPIOk01hOta7KX7JmCRFB0cH9uV2AIazBXA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113530; a=rsa-sha256;
-	cv=none;
-	b=QPwkPqWlzv8ZG+vhLoy+NsKMYg9d4KlwGFSnb2NSmL/dGW1qq2abxKOAAMICjd/k6gBZ7E
-	+ZjR5Sh2hdy1gKTnvkd83S1bePe4FRirhSZIzn54QeakZqFyBfcpKDUASTeM/O803o8vKt
-	DohJekavliA11E73gO6f8OFxeQ+UxJHGzMQn/b1snyhOaY5uY4lZQV29ysGo3OvsmIvDv2
-	ky65SC1U1aivcpcP4MA39El2xFjStgN3AshZoLI+QP84BSj7kS2Ts/88E84ZAtdN43Kw73
-	Ex/PKwiCCT6yEA6wi0kT2h+jmL8RNYDQIlG4/LmYpw4gdg4Rl1mjBbLNfo4UAw==
-Message-ID: <4d3f900e2ad2cfb142c2572ad6c645bdd43fe4a5.camel@pengutronix.de>
-Subject: Re: [PATCH] media: imx-pxp: select REGMAP_MMIO
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Pengpeng Hou <hppiscas@163.com>, mchehab@kernel.org
-Cc: Frank.Li@nxp.com, s.hauer@pengutronix.de, kernel@pengutronix.de, 
-	festevam@gmail.com, linux-media@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 09:25:30 +0100
-In-Reply-To: <20261130132932.84604-1-hppiscas@163.com>
-References: <20261130132932.84604-1-hppiscas@163.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Et998ekY
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso81193025e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 00:26:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796113564; x=1796718364; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
+        b=Et998ekYGdmDILY0fkmVeQV/ZtCRNniMcOoE3x4DAR6waDgZBs8fcUIsZaq+a3jLw+
+         hTiA0tyyEGkDXNnAGsTxJ+9RS1izsjLh7adVO0LQgUDr4qmobN8T9s+ixBgrWKCTzYK+
+         zI/cBr51TCCIq9IxBPsvOms8Qf3HKLuN8WDXe0UPD0MSzzp46u6f1RO3kYm59+Beg5i2
+         fBK/e/m7ynUQtiWYr7IMlE92tp9QVwqI8IwUm10+HvGprnN72trH/IFEbL1fe/gk5cXz
+         x4FWsrLf9JbivnYPqQKceLmEGveEUZ5OTrdUuBzadL59h074Mcnm/ILDFH2VsBjy113p
+         i0QQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113564; x=1796718364;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yq5jvqt6oCIvJtzkzG5wgG4SgUynLkMAlVOGL3qorBI=;
+        b=U/GwSv/CcCIXoltuT21SumVbNvShzZREVPNtrf+H5qbJU7OKkgbZTudub7pxzjgfjp
+         qyemT1/254JBL5JSfvN2FI9w/RQBCoruM8Wrw+XZqkAVJc1XR7RVqlBo1oHf9l1pjXhW
+         19L6Q2C2onJ6KNeXuqh3rnyao38wXkNJDUQj11HMl6hFVgdC8hY6uuhtGfIon0KH0oAP
+         aoAqh9aAneM3EJePVN7jr2Nwy2NGlrgbkmk4+wjtQsG1tFza8jZRyFKOJZ35jF7Bd1nY
+         tvQF4iJJUOw9WhxObComQ5JfbRDNe/3X+HV9dB3Mq4vzOjDmzzHw/RVncCDO7xrU1ZWw
+         IDVg==
+X-Forwarded-Encrypted: i=1; AL+hErGtyDN8eqtugNz+3H71vw5Wu1k/D8aif7N1EVMbrJ43jESajw1DtRprxsV6/OVFxSzx6Qw9I/fOkze6eZs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94K98NvOoptB0D8BEGSX6CBVMlPnUgd6agdyFL2HTwIDMOAcfl
+	W42PTWNJ6O4w5yW+f0IO3rQwyM+tQpfkIv9sEBx5Mj9dnA51I427Mzc8Qi7LG7nu
+X-Gm-Gg: AZFdTZcubbIOokqaRoWz2rf+9MFxPkG7byxUdaDwcwl/YTks4DR2Uw/ov4gwszsBAJT
+	a/th+KmH7I3qd9pIeoBWEf8z9OBlC3EJKDU3IehAoVdcLJJtaBaiTuWufs6Vs6FY8Y3pasT8UJR
+	eSaFZkBSb/5x97uSQgsqf5xDRMbpoLwgv5xAdkwEikvwefV12m0qSDQLf7J/VgeHeYwJRDtzE4j
+	3ZPW3BzxhdUKHIT/edSKlF/tCF5uetcgR19XsZBKWYn/ZQLb1dY6SA9blxwBB/K0kA3gfVyIr6t
+	g1HH/qspmoDk1loBxgw6eG1fySvUQy+OAGAUO0QKGflhyaH50enjtjwPvsVC4q8P8AiE4hgblAE
+	hhrRPhY9hseFz7XNxjYzdlWs4w/lqJmuZwUmoqrAuIIgZqzIYsrkR4OJtsB/yRWl4Rh1j/dy8ml
+	QBgleXDVuz5eLKo6E+HzWrCFhJpBE5gB3qLMdCesf3ScJvyyabP4uj+m5iWi9xzZDAb+tHFkOgb
+	8byiwn4ATmESNMQj6niGPD5NFGwQAqj2QzDl6vlm4s6gpUJU2JLOeQox/0mCHppKFDomqzaP7bo
+	oX4pURCL7vJCsI9aqCMfoCaUw4OXuhBnytkwBB2viAJqUJRJFJ31xdExXyAMmbGEZFnBNF3UZKK
+	Hbk54V85EYRM=
+X-Received: by 2002:a05:6000:299c:10b0:4ab:7c3:105 with SMTP id ffacd0b85a97d-4abb00d6ed6mr49666942f8f.22.1796113564216;
+        Tue, 01 Dec 2026 00:26:04 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm66220514f8f.26.2026.12.01.00.26.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:26:03 -0800 (PST)
+Date: Tue, 1 Dec 2026 08:26:02 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Coly Li" <colyli@fygo.io>
+Cc: "Wentao Liang" <vulab@iscas.ac.cn>, "Kent Overstreet"
+ <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when
+ cache_alloc() fails
+Message-ID: <20261201082602.1fcb676d@pumpkin>
+In-Reply-To: <aw5FNwRfcGa0PI1u@studio.local>
+References: <20261103094627.1289665-1-vulab@iscas.ac.cn>
+	<aw1tfczkIurBvyEr@studio.local>
+	<20261130182515.5a196fe3@pumpkin>
+	<aw5FNwRfcGa0PI1u@studio.local>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,23 +104,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mo, 2026-11-30 at 21:29 +0800, Pengpeng Hou wrote:
-> imx-pxp.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-> but VIDEO_IMX_PXP does not select REGMAP_MMIO. The driver can
-> therefore be enabled without the required register-transport
-> implementation and fail to build.
->=20
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
->=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: 4e5bd3fdbeb3 ("media: imx-pxp: convert to regmap")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+On Tue, 1 Dec 2026 12:23:48 +0800
+"Coly Li" <colyli@fygo.io> wrote:
 
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+> On Mon, Nov 30, 2026 at 06:25:15PM +0800, David Laight wrote:
+> > On Mon, 30 Nov 2026 23:08:20 +0800
+> > "Coly Li" <colyli@fygo.io> wrote:
+> >   
+> > > >  	kfree(ca->prio_buckets);
+> > > >  	vfree(ca->buckets);    
+> > > 
+> > > For the above 2 lines, also kfree() and vfree() checks NULL inside,
+> > > normally I would suggest to check the following checks,
+> > > 	if (ca->prio_buckets)
+> > > 		kfree(ca->prio_buckets);
+> > > 	if (ca->buckets)
+> > > 		vfree(ca->buckets);
+> > > Then the extra function jumps to kfree() and vfree() can be avoided.  
+> > 
+> > I'd only do that if the common path has NULL pointers.  
+> 
+> This is not a common path, it is on failure handling or cache stop
+> code path. So it should be executed once for days or months, even for
+> frequent failures, it is once for several seconds. The code path is
+> definitely cold, and branch prediction contributes little here.
+> 
+> > Otherwise you are optimising for something that doesn't happen and
+> > stand a moderate chance of a mispredicted branch (and likely() may not
+> > help) - that might actually cost 40 clocks.  
+> 
+> Yes, I see the cost of mispredict. But I doubt it may happen here.
+> This is a very cold code path, for this specific condition, considering
+> kfree() and vfree() will be prefetched while the if-check, so extra cost
+> of the extra if-check can be almostly ignorable (0~3 cpu cycles).
+> 
+> > With luck (and a following wind) the test inside kfree() will be
+> > predicted for 'not NULL' - so you only get the penalty in a (usually)
+> > error path that passes NULL (you might get a mispredict on the next
+> > non-NULL call, but that is really part of the penalty for the NULL).  
+> 
+> In such cold code path, if ca->prio_buckets is NULL, the cost of branch
+> mispredict is just short jmp and prefetch kfree().
+> 	if (ca->prio_buckets)
+> 		kfree(ca->prio_buckets);
+> Without the above if-check, directly call kfree() for a NULL pointer
+> ca->prio_buckets, will do a long jump into kfree() then a long jump back
+> with a false if-check for the NULL pointer inside kfree(). This is more
+> expensive IMHO. I guess x2 or x3 more.
+> 
+> In common cases, your opinion works well. But this is very cold code path,
+> the pipeline of speculated execution is quite short for branch prediction.
+> False condition in if-check doesn't have so much penalty as hot code path
+> does.
 
-regards
-Philipp
+Right, so code size wins and you don't have the extra conditional.
+
+David
+
+> 
+> Coly Li
+
