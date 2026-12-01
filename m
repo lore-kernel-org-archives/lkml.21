@@ -1,66 +1,153 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796090396;
-	b=ZzkIxd60F1GISy450o0KnlEKNfzhQpVLwhWrmo3ysS3XYN7DyBvEd9sikw9A71G+TzeM
-	 J9zD1RdXhgqDp2g/ZcRtS4UtQIg3p9WW1ktRYID96euD2VZv7tuyDB8MV7q63RuPTlBGm
-	 IrAvJmaKlMzXQfStaU66RM6M7/7rgJqqnHCrYsHVRVUfvk6jVyFhERoOJrB263JxZZf5Q
-	 XfC4pPEtwzSIf3d9sfEoB7GNOy6dMnmaSKJzm3ww72zIhU0BX1V5OXgUDK+XSr0fClCZB
-	 oPnTLd4jUHzsSishjHxLe+ZRX/mGNYaBDx/heacBmhJHWCO4y/tq5DLI/OWCuv+xSQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090396;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BKPJSuHqmW6I4X80dHHUrlMX9XSx7GMbSWElgtz3wGk=;
-	b=yX8SnGhFKL60Y/WRaC5ksVGvhnyH3jk2G7953/rl9ZpP6tw5VoXv9GuyCcwc2GOkXEBK
-	 ZUsVSVccslfNrUCM4h8ugLc9kT4t9gzvsYCn+RqMEjft4XvHg4d3xxstpJ3543EHo8Dnx
-	 +NEmppR8OBC/0Yc73gbnj+IMs51lxIZ3mbuXicLXWLn9xpHQv4J22WQFX6KmNYYtb6dmY
-	 RnV+qmIC2s3eUWIv55B1+gSjGF5mVvDpZNDsroru8rJzjUvUl/tqmsvZoamq2SWY6cQI9
-	 OIEA6lwwn6gXxmRrVSaRasaeHDmlKGHa4WM3wSLPXGS9O0gFlEh6pQRxzyiUcqTFWHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=I0J1dpCk;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 04034606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04034606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796090439;
+	b=KxbBBDjjx02WSUaDAlYxV4a1svTIMNqA7oycrhZSqRsoyvK0YYtsx29geDiypK6657MP
+	 NjpAic7NZiFLfE59sej6PBBpiYRbOuLJJaL1UZASnT3Dzd0kLIMZ4R3hix42Duy5btUa3
+	 eLKfQvYbTK524IgNdEqGMTbKYh043wag85jQVoQ+mWHXuvWIHQzOCWlez6+THIQ9axa0U
+	 JYbWTKS1KLTniUbsiOG7CMYTxGx4+agcsN3aGc+OMoGCnpRzW2TbJ788Ak2FktgtNKjfB
+	 btmrfJHHf/ncutApsNe4K/Zix95wZCkdqM1wZNtjcxrFQIo9Lx6A+VfWzSgGjOM5kDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090439;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
+	b=um7vSLuAoia08eSFP3FaOc+rztZ1ZxylGP3shIE8rQMc/gC60zui8tCFcj/vKdSlZt8o
+	 sZNru3h/IaXOu6Kn7TW4aVMD6iHOx43VqjETQzChgRFUohvD4B+EBTuZ8eyuqqa1gy7q+
+	 jXu7XODfrXreLUxTC+PU4yox41jJmwXdtKssltH4MQzFycHOEDy+QoOUV8GRA1AS3ayDg
+	 oLdmFwImMD6zb1xTQCKbjfhwigCxhDmr72OWJMWD6dzQnDjysH5ZuUnKEQ1Db677MRtJi
+	 2jKcxbeBKsuzfA0KXSGXJBWLu5hUct+QtFFeCkUZW9yAMaOo24VJuximUfl8Nw3BI/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=BON6EgJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.61
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013061.outbound.protection.outlook.com [52.101.72.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BA0606A31A;
+	Tue,  1 Dec 2026 02:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BA0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=I0J1dpCk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=I0J1dpCkV5sm3a2fXe2MeqUTrQSQf6aMbYMiRKVI7BDUZ3MF8qDU1Z2DJax/CX/+h9x+R+oFZ93nI
-	 S6K7AJWmafLFkyAkNU0Vw6S1/vXlMl/f82RxTW+4Lt0D/+x0HraiZEPk3x2MGP6OYHEnrLzQtkknZf
-	 3qLM8qspLODVE0Rg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b0e2a16819-5c9fb;
-	Tue, 01 Dec 2026 09:59:53 +0800 (CST)
-X-RM-TRANSID:2ee16b0e2a16819-5c9fb
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0e2a17a23-0a151;
-	Tue, 01 Dec 2026 09:59:53 +0800 (CST)
-X-RM-TRANSID:2ee86b0e2a17a23-0a151
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] soc: dove: fix OF node leaks in dove_init_pmu()
-Date: Tue,  1 Dec 2026 09:59:49 +0800
-Message-ID: <20261201015950.949-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261130033828.1607-1-zhaofeng2@cmss.chinamobile.com>
-References: <20261130033828.1607-1-zhaofeng2@cmss.chinamobile.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=BON6EgJz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zHdDz4q8WKmNt1yFdxVF7ru+ArENMeUgdRbnUe+3x+M+AKBt9sUPG8Bw074yIgWEWo4fHxcmiHg0uVPCmNYb/O4RGOGnPueMVTPuQpDAV4riZldqvrNBQVTISRW5Q8YJM7m1VqPhNXrwzvLtidmLBikAq1yffzii443QqddDQN1h6F9prcFgFZFtgBUaY2zqR/vhdLhLxSVHc1qpx1ruBCDYRRf5tHLtO1MnDinQ2jPpiQCG0XD/aAuoZNX3Y2bI2EbaifIhW+G+1k3y/gHPwFK0b8H1U/6adEZb9CWSdvjUG5zzuXkXsuCAd0RyggL4w7srX1rmxxkPovYcq6S56A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
+ b=N57LJphqqUlYJM/4/EyIB0hKMaUlw3I1siCbv7SCki91zS8rO1sFj71sKtEtw7XL+KzYGk3f9+C5ZZRjeuqxzaSmiP9i+2Y9a9ANkGVr/CpOlNtjEnt6QGeDBw2zFhoqaLVBNS5dHGYjJQzBIMCB4Hxu6V1+dToQBwWri6v5UAF6ivUMDUvVKR4cY5X5ijm/moTJRIRLnQWEZd0yowxyqOXc73vhvkR4PD/qiD/rruFGhqDu5FRr6OlEoj99QTKcRm8ieOONliQ+9ynX598udlIi64dQfQpRADfZVcySRdtsIpToXduz2Md6R9q1sfxob4dr04M5esAUUAzqBM/umw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
+ b=BON6EgJzMk0qMLqs2P6VkjkzYX8+nQYIzDn6XvjXDoksBkexXg89PgPFeUFoJg3t5nC1OssoBEsrgAU01BUB+UwDGX184TdSgw4JjfoiUskilw/cJDzk5w/SVB/Fc4A8HjyoA1AAh0x+iioWwv36LR8oL51pG/VkQ9agIJh8Ab4H3RlJZeA6Pq0AFVOW4PaI78ZhVKRVK1Cqb1iHTCiT5ThaMsaHFxWN0BSxued2qyRx5z7Xk+9NAhpaMSfKIthVs1ca/icZCQqibMqAovsorgMHYvPd1vGXkwOKLO9cZ3xxqTCPWIiTsSwaxty1wEaiSe0BVNtILuWsZL5lJ9nfSA==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by MMZPR04MB12604.eurprd04.prod.outlook.com (2603:10a6:190:10f::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 02:00:36 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 02:00:36 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Cochran
+	<richardcochran@gmail.com>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Clark Wang
+	<xiaoning.wang@nxp.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)"
+	<daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
+	<frieder.schrempf@kontron.de>
+Subject: RE: [PATCH net-next V2 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Topic: [PATCH net-next V2 4/7] net: enetc: add i.MX952 NETC blocks
+ control support
+Thread-Index: AQHdflSt6oeSF3XxMEqvuESzMa96GLdHcVRg
+Date: Tue, 1 Dec 2026 02:00:36 +0000
+Message-ID:
+ <AS4PR04MB93386AAFEF068C4FFB63B727884D2@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261127094729.1061755-1-xiaoning.wang@oss.nxp.com>
+ <20261127094729.1061755-5-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261127094729.1061755-5-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-01T01:55:09.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|MMZPR04MB12604:EE_
+x-ms-office365-filtering-correlation-id: 16b35193-8a7e-4622-3f9d-08df4f4ee427
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|19092799006|38070700021|10067099003|11063799006|56012099006|18002099003|22082099003|4143699003;
+x-microsoft-antispam-message-info:
+ n+Qp+dV+J4Z6YrbRzV4MdorwyY9rpvDaceDq+wALgvI+X+6OjDDOLFLarKqEx2bFEpXtg0cJTBeG8pQxoL77WNmOupubUpSBvlW+xRCsuBMJ8SSX7loLvPpCWTquOubKywcT6zfD9VoJ3s98LmRdeTrj1iZGM5ohkDVH7Y9iQDlKh8prKwwvHMA7k79Q4PSRrOLh/KgEtOKR8LAQpKWUtqWYrBowguMO4kQSckdURzfBD614QfCZ68o3UtuntOmOlr5dVqVpaxgbcWF5q6as4xt6fgy9VyDh3cTM/PkVHJy1wTeAjc7NHvcTexzeKcuCy6uVUIQLBjhxs0AnmsXRYVkNtn7g9UZK8Uoa5Zear+qn6qiXjwynFnWV2U1OK7+ShCc4QImvDX9tiF0Dv9DWuF36CE6avErqdjI/IJe7NJGHO89XmGdR0yTsoX2WJKk/wNC+AngJnNDQ1WOaSDZYnd0PjRPOaUEjpxi41oWdsQzkeS2EgyZDbud5p65zy5bmqR3vGFUuKlQZJKIhvsyQA8DwYi0e+hFuKHb1+6BRopli1uNjnBnTZv8nOlGvTuqFTRSE9JX5FMhyGzI9iPCpLdU2rZoXc0ZnT+CJ+MXzNWw3eILFCHN51VIxcCJhF2pQdPPQkot1ZTFCOlKWFMCyjD6l080rT/we9kTd+8NGYad2FyipRB9Zgap9nFWoOKEQzqfmEAjV2IqoEJQWJdMOmQSj1jyJt/sobu/ubajTrFY=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9338.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(19092799006)(38070700021)(10067099003)(11063799006)(56012099006)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?A6XgGKS83e0cUWkipDL6GT8/6mBdXjSCA1aEg+xteK3RKlQPljv2wG9BMUll?=
+ =?us-ascii?Q?855ZfX0Uq+JF2DfBYWXQ/Bokevyqub7ytUBwFE5kC0dA1xhbudUJcs7mjnK8?=
+ =?us-ascii?Q?0XdeXllX0JKkDiPwtTrdLzDwy9iz35aFvi6G4fSbEkmzkTieGQk8IabL8e63?=
+ =?us-ascii?Q?8//n8IcV1DM1bPcBUxt2ZPIfFK1DvCtOlSsGBwpw1PZPf00Q9xAiNKH8juf8?=
+ =?us-ascii?Q?APzCUsdI6SJNYLl7gt9WMhkcC7YtfHckffJjvjbfF4Kt8njLY4wJm+h6nb9j?=
+ =?us-ascii?Q?bjhHeJ0tQhqNCjuM4J4ECHNP6N8BCe9r5avJyc7M/kmgSTURrBYDhQrY8NHy?=
+ =?us-ascii?Q?epcQ2HwLA9vMOv8RgXo1yCu0r0RqeBNWMHEO+J8ApWWQc+ujmQTU7rd7cL+B?=
+ =?us-ascii?Q?uapwkM/EBqKjxe2834cP1lIyq8mYwBl2aIXZ052GbKlkTbX1BF3mZEBUnwKs?=
+ =?us-ascii?Q?VfmJp/j6+vZkI0TcUl5ApqE0tRrYCqbtsyt63Xg+4ZlZGspNtv7EfmSNKIDy?=
+ =?us-ascii?Q?HPBwcB7HuNqErNZDwaQjWsyV875G5YPJHbA+sMhNSUhoI8Wt98jrHN2bKLwj?=
+ =?us-ascii?Q?6hHiAJaUwzYld2b9cRlvjNrbP35DfomMubwV306ecFE6RQ0rlmKx2NK55atv?=
+ =?us-ascii?Q?BZghu2XpBaR+aKb8QiSlPNO8TI9g7gJ/zL0NmT0R0SUKrSsKSnKtQNHGKN0K?=
+ =?us-ascii?Q?wDk0gfdhxqG0iKp6h+zD1XYyEFl3jZVKrwYxo6LqTvrhI/blPG66pBNdLEhZ?=
+ =?us-ascii?Q?lQcEzY4jn6mr5PYAgPgLxTR4ambyqm9bwJwxKv2COV5hhlUDPmN2Kas+GJZI?=
+ =?us-ascii?Q?jo9ep9GIe3bRERz8x5FxB5fc94fX+rDqZUuXzUOTSF831XPk23Zm/jWSYP5X?=
+ =?us-ascii?Q?IcOd9vpyAtBAGhl7mdV4fVV2Aiogc9QAz5FkJTtGsR9C0rJ1Ymlac7p3jRc5?=
+ =?us-ascii?Q?i7onqK9IvkE766NDNwCs+w2BG0bm0Gp1M2PmR46CNl3/6zd3H40Q82uPTqbu?=
+ =?us-ascii?Q?Y4cmZxwG7WpbbP2CLetQqsp1D3CQPT2EDW7a8VnoP9qz7UqEOwBcgMHOFD1i?=
+ =?us-ascii?Q?Otmxpx1GHVR1kf+SluDX8FS5ZX49pAHvv5xOLFZg78QScAbdHltiyC79kTO3?=
+ =?us-ascii?Q?3+AFZWUi2GaYBDOWI+Q91r1UdGTfntqmtWT3SyehDP3OpYjp3029NhitKNkC?=
+ =?us-ascii?Q?7vbruWdAfgomksolM/T3gEK8GfLdQh8s2Rv9+3sekknRi/CgJnaXK/ixrl7G?=
+ =?us-ascii?Q?I8ZnkVTdDKXKZz2IxKrYmpGBKxMkSGxsJ/BFdAjYY8v45zcvlK+Dxw1/RbwY?=
+ =?us-ascii?Q?UDJIwW77FioCp4VxHAnXuuHHICk4wHVGj+Cf8OeXp6yimAlKc6KYeGVa8cif?=
+ =?us-ascii?Q?JCOEBgIx9T+SMBny06NEiDTp7bZkpU8E3zG88tOFaCH0cCprSyxXJcdWQDPZ?=
+ =?us-ascii?Q?GHRVNZdyjp1y6gXjzlp7mVCOqX4+bK8w8HyW4ytESnMXYNBxQU9gwt8SqyUW?=
+ =?us-ascii?Q?SOXT0ld0SepKYXkoF2Kfo3Z7gEYGaDgHpl/i4XSXeTNB+a8aM9xoifxb7cIu?=
+ =?us-ascii?Q?W3KxMMFhi6D6QDHlQuGzFfgI/fEFYZr05kRSi75N9mLaKBKXQXyWSrWjUGTx?=
+ =?us-ascii?Q?/2KLt9YWi9rbR+8wJ6qyHw0Dn5he+MWmrz9Ho8xwsaH1KlwdHVn6t+K2kjdd?=
+ =?us-ascii?Q?etATGPcTUaIFsxXFHnlDyxsmcdFAFjs+lqDEmdp1jxAiek9H?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,79 +157,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 16b35193-8a7e-4622-3f9d-08df4f4ee427
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:00:36.3370
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: cJIzlhObG+g3zHxy3c8pIt1/kjEE2FSSzFj6e7AaS3DT8HcStMhDEFs05ozRw8corezqDmN0jHuMsaWYPL3/0w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB12604
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+> +#define IMX952_ENETC0_BUS_DEVFN              0x0
+> +#define IMX952_ENETC1_BUS_DEVFN              0x100
+> +#define IMX952_ENETC0_LINK           0
+> +#define IMX952_ENETC1_LINK           1
 
-dove_init_pmu() takes two OF node references: np_pmu via
-of_find_compatible_node() and domains_node via of_get_child_by_name().
-On success np_pmu is transferred to the long-lived pmu_data
-(pmu->of_node), but several paths leak references:
-
-- missing domains node: np_pmu is leaked;
-- pmu allocation failure: np_pmu and domains_node are leaked;
-- of_iomap() failure: both are leaked (pmu is freed, dropping the
-  only holder of the np_pmu reference);
-- success: domains_node is never released after the child-node
-  loop.
-
-Drop the references on all these paths.  The np_pmu reference on the
-success path stays with pmu->of_node, which lives for the lifetime
-of the system.
-
-Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
----
-v3: drop the Fixes tag per Andrew Lunn - this is a one-time
-    __init-time leak of a few node references, not worth a stable
-    backport.
-v2: rework against current upstream master, which restructured the
-    driver since v1 was written (kzalloc_obj(), scoped child-node
-    iterator); the leaks themselves are unchanged.  Also fixes the
-    odd trailing hunk Andrew noted in v1 - the of_node_put() is now
-    a plain insertion before "return 0".
-
-Verified against current upstream master.  Leak found by code
-inspection (OF reference-counting audit of dove_init_pmu()).
-
- drivers/soc/dove/pmu.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
---- a/drivers/soc/dove/pmu.c
-+++ b/drivers/soc/dove/pmu.c
-@@ -383,12 +383,16 @@ int __init dove_init_pmu(void)
- 	domains_node = of_get_child_by_name(np_pmu, "domains");
- 	if (!domains_node) {
- 		pr_err("%pOFn: failed to find domains sub-node\n", np_pmu);
-+		of_node_put(np_pmu);
- 		return 0;
- 	}
- 
- 	pmu = kzalloc_obj(*pmu);
--	if (!pmu)
-+	if (!pmu) {
-+		of_node_put(domains_node);
-+		of_node_put(np_pmu);
- 		return -ENOMEM;
-+	}
- 
- 	spin_lock_init(&pmu->lock);
- 	pmu->of_node = np_pmu;
-@@ -399,6 +404,8 @@ int __init dove_init_pmu(void)
- 		iounmap(pmu->pmu_base);
- 		iounmap(pmu->pmc_base);
- 		kfree(pmu);
-+		of_node_put(domains_node);
-+		of_node_put(np_pmu);
- 		return -ENOMEM;
- 	}
- 
-@@ -450,5 +457,7 @@ int __init dove_init_pmu(void)
- 			pr_err("dove_init_pmu_irq() failed: %d\n", ret);
- 	}
- 
-+	of_node_put(domains_node);
-+
- 	return 0;
- }
+Combined with patch 2, for NETC without a switch, the enetc link ID
+and ENETC ID are the same, so we only need to define a common
+macro and try to avoid defining similar macros for different platforms.
 
 
+NXP Confidential
