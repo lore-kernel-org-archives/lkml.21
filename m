@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112466;
-	b=WIgN28Ooo3gBkke5BbD4e7soC+/JgtyD0BYAmPAwrN3l41kV64e4ozH4TITL3NDEkZIB
-	 nStinEimEljwms0r1s1Glqs4G3hhnpOLwCbLlQ9xL590taRb/h0rS7FJfuqHTSs4jaZuj
-	 nbOjz98J0DNkAB3bOXi7j9h0esIj/hFZ3lIqxdyNy2fyR89tqhEkBLz4L2ufSPvw8q4PG
-	 C+iFSmzEdZFuOAEFmshCyBp7TQKM3n/CLoAFMwfdl5KqYiQkIDS2AS/TIuKOFdRGe0esi
-	 ouutQocxe4ZBlzLHOVJmnytqyaGY1r4S2nCguOqozRka5P3A4O6rmXuVLaBjEj57ytQ==
+	t=1796112499;
+	b=CuC0HvhfGjLiXD0U5VSTVUBtTmn1C8z+s3Ujz+DrDAZ2iCJRUb17OGkiMVc3zBlym5mX
+	 BB8TytislMYGOzUU5kED4GHdH+8Cd4j43ue/gZPUj9+ensnwBtmnQKFhgcEcJSmpjQhBb
+	 2I3hVhH7TeyuiORygBK7+n36LAtnZc6VEuGaWMaeaNT4qCy7HBHfDKOapx1SuYnUYrZ8J
+	 /ObFgkGpOqiRxVdeakw/1kr48chRRoxVA5DbxzDld0shzUjHJO/WRPRKxFoVbqxSXeF3h
+	 yZzCu2vKiSlgynCk7dr7QAVC2eplfnHhqrne6gBKzXn457BFtqvj6tNsWKK94Aj23yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112466;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QDo5bmVjrx5T4JYHn3njKayNWyHCugalvbiIwYBUuwI=;
-	b=t9KhfBQx1nICFDd5h6T9EUFKxAHo08Lni1nOhOwjQjDMzI5nXaTXJyjzw6H/U0cCYwlD
-	 EmmvQoo9G96MxDYi13gym4fSNErPwnuBYCr3NMIlweOaeApwI6R6nSkNcBvHUC+TiUb1E
-	 VBkoLdssq1BHKibC9vtAuwO7mcaG0bSl21bxUhXd1fNesHGJ2aj4MbIM1q279Jt2MSbhg
-	 ZCnKBRGAcv2XASCfurgSPyVatE3u10l57hB6SusoYCNAQCaxUQ89c0gA111gKlcw2o++6
-	 a99sfOvzDbz+WDXwfZvwOaOW+PnTjRMDkxzDYO2q7Gx+Z01mNoprt0XgoLYiGBAw1xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112499;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gPMCzbY0hIu1dWm17rqm/SfRqKLdpkkykwPeqsxdC4E=;
+	b=ithBifnuqifYqc38axBSgF59scvdGCQM2Cv3KkPBNQI3uM1c8ANf1I6qpq8XaN3UZImz
+	 hnnByAkhVfKqCWGttZsBtvva2meaNDVCHOQ9rD1uLjVFnRdJ0S5d073nlrYYwzCcE9PyB
+	 RzYcXmmXWpWIBziS8QLw2E/P8LAa332wxAkWHw1f8fSXnsiCu5AAM5M+HYd8oYCVqrOol
+	 GDBDhv6JAQ+OKGg0Hw+HotusnBKHyKssnlQ20faPv755Y3WDEyBy9YimQ24KBrDlzMneF
+	 OIshkqsmB1EN2dvtjxzaRDiTvxqyMMIh2Lv5ELUxu9YjdoTZ72rxpAEcd9OGZMuiq0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6vRu5w+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OwdgKvXm;
+	arc=none smtp.remote-ip=95.215.58.93
+Received: from mta1.migadu.com (out-93.mta1.migadu.com [95.215.58.93])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE514606A31A;
-	Tue,  1 Dec 2026 08:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2A6606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2A6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6vRu5w+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088911F000C1;
-	Tue,  1 Dec 2026 08:07:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112465;
-	bh=QDo5bmVjrx5T4JYHn3njKayNWyHCugalvbiIwYBUuwI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=R6vRu5w+uKQBQvTaOdtunbtLDQsiekrZ6Iub+Pzq/PjE7ExIpAcAufDwhlfjrLSMQ
-	 pC0bPelRKDJr6lCRmX352Xdfc/KAUZEK1A1QET6w3vy6F3FLodKueIhxJM2HhxWoVV
-	 p2LG78Db5v1z3hw9EJhL/OcNu5taqqc2qwV/YRpBxYZxq3LQJUfNEi+KJwCgYC8/FZ
-	 OfYgr38ERNzMoAk3U0uXxWS+MabG6ms80/hWWzZLI8pU8HT3aHetEztxBh4izhsa2Q
-	 ZgBuN3cEbu3je0Fy6YoMDKFxs/8R7nf46SxS+asxI4JGuXZVD98b+lFT3deNBZ8hrQ
-	 qaqS3jH60ZwAQ==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Stanislav Fomichev <sdf.kernel@gmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, edumazet@kernel.org,
- shuah@kernel.org, sdf@fomichev.me, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v2 0/4] selftests: replace iperf with kperf and
- add RR
-In-Reply-To: <20261130174609.314114-1-sdf.kernel@gmail.com>
-References: <20261130174609.314114-1-sdf.kernel@gmail.com>
-Date: Tue, 01 Dec 2026 09:07:42 +0100
-Message-ID: <87bj75zanl.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OwdgKvXm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=a9a6UwrNiATbVoeiPiwE3Gg0Enu8CZH+aj7a2kcysLE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796112496; v=1; x=1796717296;
+ b=OwdgKvXmVGNsrja7KzY2TJ+8ziqizwpN0HkNY6Z4FngO2zOR7HgiMGwgJhM2SaCgXW1mMzbU
+ Xq3ENNcjdl9jtX7pg61/iD10HoAwjktoTZwZ7+79y9h5pzg8/nCvUO9W/zhPP7BbounY4tKUXmQ
+ JzWs0OrFgiTOCeQyxM9BIxNQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8d186b89f7793da5;
+	Tue, 01 Dec 2026 08:08:16 +0000
+X-Mizu-Trace-ID: 8d186b89f7793da5
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: yangtiezhu@loongson.cn
+Cc: sashiko-reviews@lists.linux.dev,
+	chenhuacai@kernel.org,
+	hengqi.chen@gmail.com,
+	loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/5] LoongArch: BPF: Add support for exceptions
+Date: Tue,  1 Dec 2026 00:08:03 -0800
+Message-ID: <20261201080803.282502-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-234712@kernel.org>
+References: <sashiko-outbox-234712@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,45 +70,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Stanislav Fomichev <sdf.kernel@gmail.com> writes:
-
-> From: Stanislav Fomichev <sdf@fomichev.me>
->
-> Recently added iperf throughput runs (918696-924166) have not been stable:
->
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508=
-305201279}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816=
-851430006}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795=
-621872379}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863=
-365714747}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.3815=
-7195808748}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137=
-239021106}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.7357=
-8035463773}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304=
-223077422}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.7953=
-6587818043}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843=
-017237692}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885=
-187718259}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323=
-033205535}
->   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284=
-599832805}
-
-
-Nice getting RR stats in! Curious; the kperf copy runs, are they as
-stable as the devmem runs now?
-
-For the series:
-Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+On 2026/11/26 03:59, sashiko-bot@kernel.org wrote:=0D
+> Do build_prologue() and __build_epilogue() also need to save and restore=
+=0D
+> LOONGARCH_GPR_S7 and LOONGARCH_GPR_S8 when is_exception_prog is true?=0D
+>=0D
+> In the LoongArch C ABI, s0 through s8 are callee-saved registers.  JITed =
+BPF=0D
+> programs normally leave s7 and s8 untouched, and any called C function sa=
+ves=0D
+> and restores them in its own frame.  When bpf_throw() unwinds the stack,=
+=0D
+> however, bpf_throw() and its callees never run their epilogues; the excep=
+tion=0D
+> callback restores only the boundary frame and returns directly to the=0D
+> boundary program's caller, leaving s7 and s8 clobbered if any unwound C=0D
+> function used them.=0D
+=0D
+Yes, this is a real issue. The JIT does not save $s7 and $s8 because it=0D
+never uses them, but the C functions between the boundary program and=0D
+bpf_throw() may use them, and their epilogues never run. So the caller=0D
+of the boundary program can get $s7 and $s8 back clobbered.=0D
+=0D
+Will fix in v4: reserve two more slots below the $s6 slot for the=0D
+boundary and callback programs, save $s7 and $s8 there in the prologue=0D
+and restore them in the epilogue. The callback reuses the frame of the=0D
+boundary program, so its epilogue restores the values saved by the=0D
+boundary program.=0D
+=0D
+Thanks,=0D
+George=0D
