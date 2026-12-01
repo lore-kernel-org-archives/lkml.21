@@ -1,52 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144931;
-	b=Sec2xSkz6Rf39nQTuqI/JbOAyy14uS/sTM1kFYVsW0QXWofP4duYooxdBs7TvrIQXLcc
-	 5QBQmqeaHBLe2cTPsx5rQE5onIw3owaWj4u8qkH/YQbSBACeIFtYbwKMBbAjq8KJzhlJv
-	 Q7sZCqn8eFZDaDYd6uC8jHrhwO0IMzPayRKtdvbzjq7OZZM0NGP5VmRRP/MIBTfQIdVDf
-	 M/b4maLpO44ej6LldliCjtXn1v+5bqQxi4CLs4d8FuZnI0/s2lFK40bIdzEwW2QqaAV6S
-	 ZxEfnC5kBpHPmP5+WG1XcgO/Jw89fduD+Oy46Smtg4cF/RsNPF0I0tI8l0cbrMJPWxg==
+	t=1796144932;
+	b=m7rHAQjNR17UYdj8Z/vE63g1VdrZPqKiTFYtweAG1sbt7Gz4qHwzc3y5Du4zCrb+1qJK
+	 Ao3rLladoeTMC/R+C1bajyv7ZqvboX4XvN4Cp9yAM8EHSaRJdcyC424IttOpgNBb2WKfs
+	 t1/gYofajwNi2XwBsMqbIWFDEMhrpUfjEUHydWyNru29A6E16+P4Fm1ScwWKGkdW3AaJL
+	 90eBuSahmtSl5SpmpmeQw9g8hWhu8Lur5NauYWez3R4gVykOGFctCmIYZKZoZJohQk0lU
+	 aMNje56lRn7W3vPPR5fu+RJhx+TyAwQwG4bq94NaG8RRS//qWHPhJ+WrjkhOSLdmYoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144931;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=/agqu0GgUlytCY8Ns/j1PFhbPtJTUXxDKgeihgGRYVc=;
-	b=cccXUEYP3aC/OUFq9PF5k1EbUK7cDeEWqy+tUXArp+JdjqXWRE5bJgbd2pXXoZBY/Jkj
-	 hswujFoP0NonNWGNhIlL4B6MyjEPlnrIc31Ae0tWLM5f7K+CLrViqY7Nzjf7OYYogKcGk
-	 m6vHxOxz/RBP2IjUM9tsUzSSPIcCSSDmBNw7VpySJ0LZTaJSWQit+gPBaf3RwmtRrQfCx
-	 U3h6MxKofRW0iI0xzrSXhTg4bWLzX8AM98KJvsFH7T/fgvvB6c9PLBqntl3VYMk7RvduT
-	 Pq+9Z7P/WB0rkc71n7Q0448b+thgdFcvFrXIDZ1M5TIHlxWadMzi5/jqS/JnE/cI77Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
+	b=Vjx3S6xrV+chm8GuRAZG5+ZNmFO/m6IvQ6hThzLssGnpFSxeI5FwiZ70DqxJMXHrQ/5S
+	 O63XyH3fiziObdBOH24kC7LMk5DnxE8lA1Mi3K607fHz2dfHfIEaVhP9oHSzpikCBP164
+	 U7r/gNuH4gWkzo3WTCKHiNUAMqKgWLrYXRp76KFLei1f9soQUZrMEenWdpUDn9lfiENdr
+	 b0SsRD449oTvvMtVDHujBiGH1BAVyDlpXHPd1DRLr+LQw3FVzNd0Tz++atcuWGDZR5fEh
+	 rvOZM9agTMrrwa3rfHeS9tmsjpVPde6LWajWFkAoLKtLCFnAMUMXLsu2Hl6j7TFwrXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0D09606A329;
-	Tue,  1 Dec 2026 17:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D09606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ojWCLD2Q;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79ED606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B79ED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 36B361BB2;
-	Tue,  1 Dec 2026 09:08:47 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 926EB3F7D8;
-	Tue,  1 Dec 2026 09:08:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144930; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=I0yGdOdSRNtYt3zSBTl2x80BWKArq+oYYkjctUibkV60dJKfnHSbL3sFiSK7bu750
-	 XuqEDcCidpFiZShBrCmV7fPBaYUZiNmH8kzcB1yjjuyT4XcFSwVwSo7cxShnppwMct
-	 rNnPROPHFRg5unBQzFT06HVRnSwm3wQeVYGTjtBQ=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:15 +0000
-Subject: [PATCH v4 13/20] x86/mm: Use pgtable_level enum in
- effective_prot_pXd()
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ojWCLD2Q
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b691cf0eeaso14039335b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:08:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796144931; x=1796749731; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
+        b=ojWCLD2Q16WJWHtnoospaMnHYpygLfHtXyWWfThNkuagGAcY0NQDsgyQIY8mIDf5K2
+         IuM5JcRdSCBDZWa0uA43bYSuG1FQzCGfRkDZPZKd7+zjI6oGWUY+mlW2vUlVuwTEX6eX
+         2bHWv9sMf2FqRjEyGz+9n/BkXGTHTCnPVVIiiGIa0WsjsiUSg+Q8x4KEAG8H/edRO4mT
+         rXxxDz2SzoKtKq6WgJSn1hfQ8J4XL+dOJBsoC6XnbBSscZGa+NoX2Y9XTWkiHEY0SXq5
+         r089htrltqmXWjX0uItFcF7S2v5KPxFh4hy2InrvAwDlPgMIPQ50hdvz95U8Mml/8UFN
+         CfrQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144931; x=1796749731;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
+        b=E3eDOfQgGqbGUM12b9oHsc0VgqTWMnRuXgohjcZWaI/IzKYalrGQw5zmDQD9ecY8Ze
+         VVaThkSqyxuwYHg0+yQOZJ/J7xO2Bdzz7O1we0oji1iDRmMoAFUMOfVaXgpqz5ng3SjO
+         plvk+8tB5y3ePxOoj3A06V+cgAgkC6Nu2rCRyTijq4Fk52OxHXFIlKwM/htKYang34DA
+         fqEZ2W1mP56Rtf2KD8alxZzb6JtlqYPumjn9xBRKg5NCqZXF9eYP9xDCLpQTshEAAlrp
+         mo9ZDu8xAGib5dvizMR3qzWkXJNpJAAn5Z69g3eHFh1NQvqFys6ex5SYPfoUp6eJQvuV
+         n1HA==
+X-Forwarded-Encrypted: i=1; AL+hErGbYIDkK9birolRqmVS+lVCM4r6AJBnKbt0O1X2z5y4FyWcyThePSmkZ0w4WB/5o1g2JUoUoFH4pplI3gs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DOOi7dAQab/G4jVaQwXgIqCciK1s/8UOe8XZSOSXUgidvJD/A
+	qU0KjxewkCI3QNqwo/zmotItdsAnTGTW9OjOiNre0dqdWT25Sfs4aZ1raQ8+C4rzwImeG2uSVdu
+	1w5yS0Xej
+X-Received: from pfak11.prod.google.com ([2002:aa7:92cb:0:b0:891:b886:dd4b])
+ (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:2e91:b0:8b5:f313:9f40
+ with SMTP id d2e1a72fcca58-8c87d322aa5mr35992202b3a.49.1796144930659; Tue, 01
+ Dec 2026 09:08:50 -0800 (PST)
+Date: Tue,  1 Dec 2026 17:08:47 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,130 +75,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-13-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2640; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7A79ZYuoF7R0KrxXEnMxqK5rwgj0BBwSrgZ
- 5OpuFrpCNiJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
- M2TODADUeeLbdb8YsKX/gzQd7Y6kbLS7V3e8l7RmxlUgALCGJRnVPRZ0Ybmcdsy/drQX2qafnuS
- PeVNz4CzhxktS1jlfpAVBkPVIbSlV0ltRtI2px40mDb/LqxkNtpjTE6tH4wUUCiAjX6HamU1EHY
- 4WGOTZIJt4jxB+CO1wBFXqC7+68I+5VFcwylGYpeIN8qONzOOk6ZqB5k7DDz2Gu/yo+ccOwcs+l
- ibjAWjpS46I40A5/flaAWFTSn5TmBzVwA0ThXbsheYAb5t99Cwu5O5eFzSuWxaipghE4aIWG3V+
- /kjZ+FH59ENHjaOG4W8P+x6xZa16StYJNoXKhpNXUr+W2Gg13lI474Nr/0T3Gws78mS/3rxvl/o
- APejGMgWuCef2sGdjaXHVfMwYei1RJ2oxA44vXBmY+OeNPXWkjwI4Ubp/kcmc7q+akMrY+iY4Wp
- CVrN59sbd1gihktHGWmK4mCCwRh3cm2NzjM7EvRtUo0r45D4Ab6uhDdOozs2vjzJRxq/U=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201170849.296378-1-jrhilke@google.com>
+Subject: [PATCH v10 0/2] vfio: selftests: Find supported devices for testing
+From: Josh Hilke <jrhilke@google.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>, 
+	Vipin Sharma <vipinsh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Instead of using hard-coded integers in effective_prot_pXd(), use the
-page-table level enum so that architecture code does not need to know
-the numeric value of each page-table level, while also providing type
-safety.
+This series makes it safer and easier to find and set up PCI devices
+that have a VFIO selftest driver:
 
-This also prepares for using generic MM helpers, mm_first_pgtable_level()
-which use symbolic names for page-table levels rather than integers.
+- Patch 1 makes setup.sh refuse to unbind devices bound to a driver
+  other than vfio-pci unless -f is passed, and adds -h.
+- Patch 2 adds list_supported_devices.sh to find devices on the host
+  that have a VFIO selftest driver, showing their selftest driver path
+  and current kernel driver binding, and updates vfio-selftests.rst.
 
-There should be no functional change.
+Changelog
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
----
- arch/x86/mm/dump_pagetables.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+v9 -> v10:
+- Add patch 1 to require -f in setup.sh before unbinding a device bound
+  to a driver other than vfio-pci, and add -h.
+- Print the current kernel driver binding via lib.sh get_driver() on
+  each device line in list_supported_devices.sh.
+- Print "No devices with a VFIO selftest driver found." to stderr and
+  exit non-zero when no devices are printed, including under -q.
+- Add -h to list_supported_devices.sh to print usage and exit 0.
+- Use disable_denylist=Y in print_denylist_note() to match
+  is_denylist_enforced() and vfio-selftests.rst.
+- Add "Keep in sync with" comments on DEVICES and DENYLIST.
+- Refactor list_supported_devices.sh main() into format_device_line(),
+  scan_devices(), and print_devices().
+- Document setup.sh -f and list_supported_devices.sh in
+  Documentation/driver-api/vfio-selftests.rst.
 
-diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
-index 2afa7a23340e9..a18a61e732c3d 100644
---- a/arch/x86/mm/dump_pagetables.c
-+++ b/arch/x86/mm/dump_pagetables.c
-@@ -248,13 +248,13 @@ static void note_wx(struct pg_state *st, unsigned long addr)
- 		  (void *)st->start_address);
- }
- 
--static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
-+static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level, u64 val)
- {
- 	struct pg_state *st = container_of(pt_st, struct pg_state, ptdump);
- 	pgprotval_t prot = val & PTE_FLAGS_MASK;
- 	pgprotval_t effective;
- 
--	if (level > 0) {
-+	if (level > PGTABLE_LEVEL_PGD) {
- 		pgprotval_t higher_prot = st->prot_levels[level - 1];
- 
- 		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
-@@ -268,27 +268,27 @@ static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
- 
- static void effective_prot_pte(struct ptdump_state *st, pte_t pte)
- {
--	effective_prot(st, 4, pte_val(pte));
-+	effective_prot(st, PGTABLE_LEVEL_PTE, pte_val(pte));
- }
- 
- static void effective_prot_pmd(struct ptdump_state *st, pmd_t pmd)
- {
--	effective_prot(st, 3, pmd_val(pmd));
-+	effective_prot(st, PGTABLE_LEVEL_PMD, pmd_val(pmd));
- }
- 
- static void effective_prot_pud(struct ptdump_state *st, pud_t pud)
- {
--	effective_prot(st, 2, pud_val(pud));
-+	effective_prot(st, PGTABLE_LEVEL_PUD, pud_val(pud));
- }
- 
- static void effective_prot_p4d(struct ptdump_state *st, p4d_t p4d)
- {
--	effective_prot(st, 1, p4d_val(p4d));
-+	effective_prot(st, PGTABLE_LEVEL_P4D, p4d_val(p4d));
- }
- 
- static void effective_prot_pgd(struct ptdump_state *st, pgd_t pgd)
- {
--	effective_prot(st, 0, pgd_val(pgd));
-+	effective_prot(st, PGTABLE_LEVEL_PGD, pgd_val(pgd));
- }
- 
- 
+v9: https://lore.kernel.org/kvm/20261120012553.3745742-1-jrhilke@google.com/
+v8: https://lore.kernel.org/kvm/20261118064309.219592-1-jrhilke@google.com/
+v7: https://lore.kernel.org/kvm/20261106051726.3964374-1-jrhilke@google.com/
+v6: https://lore.kernel.org/kvm/20260602222941.3133236-1-jrhilke@google.com/
+v5: https://lore.kernel.org/kvm/20260602185615.3025904-1-jrhilke@google.com/
 
+Josh Hilke (2):
+  vfio: selftests: Require -f in setup.sh to unbind a bound device
+  vfio: selftests: Find devices that have VFIO selftest drivers
+
+ Documentation/driver-api/vfio-selftests.rst   |  25 +-
+ tools/testing/selftests/vfio/Makefile         |   1 +
+ .../vfio/scripts/list_supported_devices.sh    | 306 ++++++++++++++++++
+ tools/testing/selftests/vfio/scripts/setup.sh |  41 ++-
+ 4 files changed, 363 insertions(+), 10 deletions(-)
+ create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
+
+
+base-commit: 076d7e989cb69f6ded7d60f2a080eb909930061b
 -- 
-2.43.0
+2.56.1.839.g22a8290db9-goog
 
