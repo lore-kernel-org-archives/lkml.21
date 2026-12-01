@@ -1,38 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118258;
-	b=hd1iMOfVQOcg9wK/q9iJis6ALCmjCoesfsfM11LGxu/v8igmiMjKQiZVNnORjW2rQK05
-	 Xt+JYMWs7l05gOFd2a3IrMski3l68DK9g54lRdPzx0mDTlN3wUm53WLTsMoRTsfjyXABp
-	 HWe5CyesyqhR8XD3Wx4tA3VgY1Ghk+cM76Lufvwu1yXOBW2RMPvmc5osCHE0KjzyTwesM
-	 zy/QNcTProqwwR9lPaPDDo66XNoAngDnMzNg+yawF58N2ej2cSlYqqyLzLyo0SYKVi5xY
-	 DjzNS+QGiuna+isv2nrGoDYvBQnKAypl7a3g9OoQQJKbKJKOxqFd1grzRr4iCHpT/qg==
+	t=1796118266;
+	b=klqbi/ZNqgzmWEkt362wd+v+uRFdrPw5qgM0UnZ0RW8T4m8Sfw+2/ZUN6jpcQTMdxALI
+	 kUaoKAHxLzaWcXXMM+EQeiDyYNLU+Z6bdpyeyDPDlEXxaIRh7DtpbGjH+BZNBAkp+mjV4
+	 jQKY4JENZOVXcW3zT4bqe54e/yf5751r7CGhz/1nUob9mmmWoOgna75R62N3ETWL3wr2f
+	 004gfLJX54d5ck1TtqWkb6nhQbfnWmwIBtcgW/VgvHtfQ4eDXh84phK2R82w50XyZQdho
+	 YAnGns/roKSmQyOCsRQtf8XEwHZxyFBd1sFCu+UmuWr0hY5gxhsEdI5ngcbIkfdOrUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118266;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
 	bh=ofStxoao7VML5UGWLc3cpKcV8O9+FkGh+NfPSIa7qwU=;
-	b=gDG2DU2u2Ngxg4qocgctnFxzpJso2Si7y8KcZH9o5yeY17yiH0goace/C7InzDkVh6N1
-	 EN7Aevxoik0FIqOnieODC3P/FTTF14fRlYwv9ilIWA6L/hcqRSxPdV9ibWSXh6ORQuJu2
-	 FY6eggF38ipn/PTCjhUmnperse8aHxf8L7DT64m2I9RKMSc0gLbXo8HoIv2xS3jOa5fDb
-	 7oOALYu/J8OjpBEN7qR6IwaecI0d9nqDle26atQa5JqDVREzgYWchHyxVzfxSTY83YE8V
-	 RODJo5aN/tmcxPUgciBulzmzd74zNUULMUvw/MBynYS8MXf/c46UwA9V1NCGCvMsehA==
+	b=JQR6SJbXan6CfXmvOlQQdq6h4/xMvbIfmzblzkPjes8My3+9oqCkS8/gP9ws5Jm1lM9o
+	 FX5GaSE1AQ8Qm5LIta36UMOWqiEtH8eoagDdWUmI3h/1J2iY89s49eZudW4SZ8wNXG8AS
+	 8hRRBABTDnN8nC5qCeD5aeovyLpd8zK55CSfZSVLdOFX5gG8Z8zSxr6KwETD4VAkMa6P2
+	 EdYDwDBrvwHZsd0Y0aAkzziIa0MIj7Ee6oX7UmLdG7V6P6BEr7gTx04kxnfElhsM6ahPQ
+	 NzI68LjYVP/bMs52gOWqf+hv5+sBcmBOb64scnqTr7RcThzasikTT5w1ogt7XIwKt1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
+	arc=none smtp.remote-ip=115.124.28.147
+Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D23606A31A;
-	Tue,  1 Dec 2026 09:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D23606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6523606A33C;
+	Tue,  1 Dec 2026 09:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6523606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06736001|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6980782540147139701|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRqL_1796118245;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRqL_1796118245 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06736001|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6980782540147139701|1|1|9|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRwT_1796118252;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRwT_1796118252 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:44:11 +0800
+          Tue, 01 Dec 2026 17:44:13 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
 To: andrew+netdev@lunn.ch,
 	davem@davemloft.net,
@@ -53,9 +54,11 @@ Cc: ming.xu@motor-comm.com,
 	xiaolin.xu@motor-comm.com,
 	jianmin.wang@motor-comm.com
 Subject: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm YT8824 PHY package
-Date: Tue,  1 Dec 2026 17:44:02 +0800
-Message-Id: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+Date: Tue,  1 Dec 2026 17:44:03 +0800
+Message-Id: <20261201094405.3036391-2-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
