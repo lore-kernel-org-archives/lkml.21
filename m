@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.109
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137583;
-	b=16FV/1BiZzfZYiPu8Qa3OOWpR7/zKCV4xUE6CXmJ+OUTaWRNmbQr4bPKgwqaRHBf7XTP
-	 xJKKxFrS1v+fSKf5eND2pvd9eGJbu319uikuypjPl1K8faNs2ti/UBwX/75g95cQyGYZ4
-	 GQzDzP60bIS3C3NVmuI/2Qg++wf9cknpzAVYgc2rMfwQkFLo7Mymn9BoCabjZ4xNw7vf4
-	 eyZHgrjTppYQ8R62Un+LB9aWeHCqTABJ4rZuo3jYOcTUTZnGE48uJQhiT3GA3O7fFOkiU
-	 z2JLkMuBMmX/TsdGhCuTXkJNUFLMVMJn7kevOayPDs9qBHwB9Jeqx+xn+B4rrpOJaTA==
+	t=1796137592;
+	b=YS/AZ7pfRlmAuffu6h1bLDIWz7KJSAoc1ek06357QUbpBmN/H5JN69ScV/v1yMtP56ny
+	 Hy5E+vA+cWQhfdNBF9q1koxUV0Wzo+UsfVZmO4V1ocqfuhSmcqQGTSUrFQ1IHWlM4toA0
+	 McJ9o09r4kJsr3PSLmbiijIzH/qB5TbV/7WV77yDY2cBkxll/RcPx2Hs+InDkiYZI/4rp
+	 jzulOcpg8oHibkpeCcg2aKvPXC9wEF4eK2Rciz0Zwqism3o9ZS/ARTZBKrtjOVgmTSNj9
+	 U0FLYiSlDlyswMyHsbEsX96j5eqVQfnFQ4IXCR0usRD2ljinroIMKVveZbGgCY9UU5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137583;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137592;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -24,90 +24,81 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
-	b=2PiAtSlzEO7kIXQ+kX9T5pHDGbpDC/7OARqd32Np4wnrtbtOAd4Mbcu+tk1t85fPukSS
-	 qCzI+4EVNM7EzbFD864IAmixyAOE7PWVbz9+JIjwOVbcIDc246HDGsxRu6S2BEG27olyT
-	 pre0sHBsM/mke0mQLfr9wj4CkEQYEmQcoDzZnrAXB5DkLhOSJS9HQ7H8ACU4KD+WYx7XL
-	 m6lojPYtDXIZQs2KTpm5024SCAaUM7gDRbGAqFD50KMtL8s2UOD2iqbU3aB609MasUUZk
-	 pU4l9t68pcKqOEILshI3bhiDWCstuwoLmT2hrJXX3bH4Yu/VxowT9eRPOBiYc+F8tPA==
+	bh=8mguk/ENmK3affSLfmm4lbsj+g4Eo7d9gdXYQgAZ1IE=;
+	b=lNSvgGI+TGZkvICGZRYusrNlu/rx26ps0Qh30eK2uQ1XUir7wJtvDlzP+Jo0+geHxeyQ
+	 FMczXoqeAAAZfoueZgQwWf0p49faGWupzwVie0UB1cLy/Qy0IUNU0l3j9kN9t458USobH
+	 ki2lpMBMWKF5ibrbdwJALq+0WpX0km0vYJ/HjRk4nxlDhaNrn0txYtkNmgT8Qh+wpk5Z8
+	 FBAyNr+f5tBhNfwwH1b8u0pNy0lE2iayYoJHWT70R6xUqNBsZc6i8Qd4wSS2+KZx8E/9M
+	 dlhLM+qIoFwMYmwq4lyXr4/leZEfAk8KLw6mSE/kzNKqYa8xtHVau0NdNoD+PXVSSfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SlhqFMKk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.5
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012005.outbound.protection.outlook.com [40.107.200.5])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JaemHMsB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.193.109
+Received: from YT6PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11022109.outbound.protection.outlook.com [40.107.193.109])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D432606A336;
-	Tue,  1 Dec 2026 15:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D432606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6B0606A31A;
+	Tue,  1 Dec 2026 15:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SlhqFMKk
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=JaemHMsB
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uupZmY0gffuaDy/BHs706S9HHjyB7NnNF2xX9N0gDtC1lzQfQK+8mhINFqwmXfp7rEG2NFk0a3ZxHfnzle3r5B6uDIrhrJkd+TC/Ncp0Jd1bCnu2D9tijjtdDAkABHQogXGrmqEWz/QvLr6Ug70l/qNdS28sAX66TM3ZoHN/vkp4YpDYCPTlODQHBNeCXtU+0hrUGNq8ROBpcZC5SAQRvbKqlDHC9Kckdu22Ksj1TYYwtjZ3bx588PzGv5W9WY88OE7mf0g32VltHxkZaxqgB3XB3+PV+0kVeTl44CCNfnxio2ytaYvepYGcFrNDjYAHsUkzEh978AD/90r3egFRoQ==
+ b=A5V9txAUnx9ob5vhM/yF1FsHUM5Xe67ExvnyQY5a1ejB1n4vitpvEHIH+Hxe1c6erkwWBrFl1heqgyTCtBn+lqoCMTCU6ux/EgYyiwI+pTC232HSVq3ndyTDGoGwQrhKsTjVz5RkUYIrQ1uRKzeFHVa23dM/oYd6KQ/BUh+eXSM3xC9wUiRqq4w62RApbb6HMggz+jabW6Wf2EY485Q8uiWOTCXXl53dNaxM0mLTmQ29VXfRNqZv2KERovgoKge3CkmlCIf0Y5hfplDiNLhbsuDXBeM7EUW20GHIMmXJbAoh5q2qw/Uqv3Fk0tVIgcfUc7jmMj7u3czlyXdsCqnzYw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
- b=snTwr1r1OF2svtr2KHWWmV3GMFrk6u99BTWbtNzmRuQmF9n2xtP7DHGHeymMzS3N6/znvUb7LlfkxDcbwtao0O1MbWYWBbikeNXvJvbOPCvbOlkRg0AbdpoXeKfwS6dTtMB5sSPnXmB7OWhxNjZJEt4IghI4uM55FVJXzOYjmuUXG4AYSwqTbbhWkzgXTfJjI01F8vR9vDAvgoiY3PZ0NHYk97vI/So3tH9fIk0ODZUAwsf2mfjvkiCGnXw+fsSnzdS3R3nsZks7EK1q2UKrwq6K+lBBkOqbMdFLNEXGso5j+7q9VIT+CaQaX7qBH3BxCqnO+r1oWzzNnFmR02dBhg==
+ bh=8mguk/ENmK3affSLfmm4lbsj+g4Eo7d9gdXYQgAZ1IE=;
+ b=SP2w5mhcNzAhleADnpPFFhodfZGJQ1BA/NZInt9G5Xf2KkCfBMy9aAuIGMopZ6Lxhuz0WDSNw7DRKiyS5NjGB3Z6wuFA9rsmvt4/acNaFDGuVBUlORcr+/u98wCOCNkMRQznA6l7IMrQV5F0DzTjlc58VUMa4JJV/cZhy4P3jYWFNNpzcyfLAoHIi+ZY0wGMDbP4CRz4C+5XnfMDXnujlqp4mvQbfS7R3HhzAea/miiZUCO8ViHrtK2O0SwQy7EWldlWo09Vt7gY41UvdlZtOYYdQVnGC9Js4UaTjrLLEByMt9MzD378zGPaJJz7UeBF2gtqCjYielOwSkv3l9eATg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xUdCEoXO1GHs9R1HkH1+3VedJmswNcQfgfAGxzcnfzs=;
- b=SlhqFMKkdF+hmes3MfAW627wSl8OnzaqMUs46RSCDu3tmFzFvFxHQZ/SeVycUJjxCOloZxVAW7SDutAEsEGrrVJCx5E8TJW5hQeJRw8yfYFgYK8cs6UOJ25kWxjvrg0I5yKmwNGN12/bFxOsEuuauJ8Y6gjw+Cj3y6dNhm4AoRH1FcrMOaJfQ/xxOwG6EwlndVIvXGH5lqVlUkml76vUadcd8DrDtOSTwV+rPFOzeuxgHT8u/r18RjinLJUPfkCxStJaG/plGP9tgWeIDHDbXmpQkv2kYa8I+lMMEkvumXkqY0qa799XQJmxHq7r6eNhUFoOOKIcpa/uJZPlSPRRTg==
+ bh=8mguk/ENmK3affSLfmm4lbsj+g4Eo7d9gdXYQgAZ1IE=;
+ b=JaemHMsBVyQmcbLHCR8Vs1rUqPOyPLb5m+cqDrz7BZ2Nd2WxpkRQ82Br3iPijjf5BeBjvbbXvLVyUrHP9Hk6Umw3tOzLSGy3uo1zQ3bDRo19kXIEL92xhoEbWE+uonn655rpZpuCHAq5gpjmqIOlJ6kIlFDPFU1w5XcKdpRK1wPFh+78yK8wOiESoPvHUAUz/efBTd5ua07zm9DIeC9PUQCVFWZPRW2arj7we7w7Id8hbCDeMLpG8IOlrjYiioDgCTLMcBpcoyw94VW+mnYmDW5ETMrjxBpEDIzuM4KKH//2oujPzesnqAbfB2BSjs39oS2BIRnwDqfWk00bloYPsA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by DS0PR12MB8018.namprd12.prod.outlook.com (2603:10b6:8:149::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 15:06:14 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 15:06:14 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, linux-s390@vger.kernel.org,
- Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH for 7.4-rc2+ 4/7] s390/mm: always clear
- _SEGMENT_ENTRY_READ in pmdp_invalidate()
-Date: Tue, 01 Dec 2026 10:06:11 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <6FC6CDE1-3A57-4546-8C1C-6E68352D3499@nvidia.com>
-In-Reply-To: <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
-References: <20261015-anon_vma_uaf_fix-v1-0-7b977303b42b@nvidia.com>
- <20261015-anon_vma_uaf_fix-v1-4-7b977303b42b@nvidia.com>
- <0dcaca2f-7669-4b20-9204-68ed13d77ffb-agordeev@linux.ibm.com>
- <6EB52D7C-F253-4698-9A4C-B649E87AC603@nvidia.com>
- <ecaafbe5-f02f-4dba-8200-c66c26e5710c-agordeev@linux.ibm.com>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BN9PR03CA0567.namprd03.prod.outlook.com
- (2603:10b6:408:138::32) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT5PR01MB943537.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1b8::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 15:06:28 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 15:06:27 +0000
+Message-ID: <f897938f-65a0-418a-b1dd-360291185102@efficios.com>
+Date: Tue, 1 Dec 2026 10:06:26 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 00/43] sched/deadline: bandwidth accounting fixes and
+ selftests
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+ tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+ mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
+ tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <aw2vPl8O-LffQ-33@jlelli-thinkpadt14gen4.remote.csb>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <aw2vPl8O-LffQ-33@jlelli-thinkpadt14gen4.remote.csb>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQZPR01CA0015.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:85::20) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,200 +109,207 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DS0PR12MB8018:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0b47da32-1c65-465f-3661-08df4fbca460
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT5PR01MB943537:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1fd04138-7088-4c0f-10ba-08df4fbcac89
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|4143699003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	yhV2r/vY+4UVz4G2IOy56OubyBDbvEsgue7R8LQX/0EdDP8gw+HiD72Qm24mmhisfzEr2ivS87qssjNN4zVjpkI566SUMTkvmAK5sLZQc9Op9wnCYSWQfcwQ73gWrAiAzKWrMl+z0bLq0nRnc9R02P2vs0sSMzgD+76ipbUZq+j5Hy1sdcUXbcPLtdzsIINJUcLITiyVrACeihlFjlaxDzK2ArDhiy2neWCzG11ZpQG5bwAq6PtNG9nXaclptrurgTW9inoZPdsbO4zQB2gZJV/FX5LIw+Sp0qa8QlomJ+sN2+eOVuCb7omCVaonJbFcjR27fMgW7otWYcy+jJ7xRqgILwb6QLmmnLQJ7s4/ZeZknWklS9Ztf+25sguRuw+EBK9fh6DWYAi9h58RX0ObT9Okd/7Njp18QGCVU/J71JVD7bOTj+MJjXregunzxY4Opn35kgwB/TEhnJvIMZ1btuQodksNzZRO8ruWB+gypGv25xcDMiIkjOC6wJaXC/cjLpjh1eZeGjCWavI+FhwyCGb+YwqAmgoH3LNBA6yru59r+YUS/S2Qxs2xQadxz+U5LsCqDCJXS2yNe5KAAcztOLieBmUK0qBwcS6bmV1bxWRaOVshP/isULBNCcJXi/799jY7OkrQK0TDQPte3YBKrSXwE4FoKPkVvd/DaDZzIgA=
+	PPGRsHJXWy8coXBtO9hYOlJoe74BiYqUCUPrdROcaJ+jN2CmVbD06xjwF2R7Qi36xnHFM62UG9GjoKA8PmwIRgIs5zX7TnQVa0ohvcUSCBaMgZgTTinigioGfo96fHqeelP8YNhbK8B1iH5gRtVYLP0wpwcj+yGMSVeNCOajZg/ZWwPFdBxJaSOdM0O0Wykdk4iP+tdE++ckQIaSrD6WaRHd0MHyYE6x73/SYYEGiJyrVMV7bqgnmIrR+InypxdP+i9BUpgYRCcUE2oSVyfdtDEGG8qug2MWCQ99eQRBqwubLr8n/uIjcgaiNw5l5PODrxnWMZdG1ZRtBArBCZVsjo0EY2puBUB6vcvuh3bDSRf5uuHbJSrC0K+PEI6TVKHUuLEGs4IvIZzlvK6cSzE0hcIpx50fLeXmN93pU40ySREXGSUKQALx31iuTReEM9iylsjSFQL8TA8wOOAr5zPgzbzybWw65WWHHcvzGCuu+OPKXe9t251UiOZQRQay9AO2UKx7NFeyVgVLXG7bteGb/GEL/iXxG4CH7A0TJp3t/vPOLO1FDjD28GKmWIqgKSC89DE0iVs7Z+6OW+CKTzXHCprY7uYeeOB8n7vxCmBH8U8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FMf++OBa2Df80OwslJdUHTwC4RuntLTcxY9+iVOFBWJ28fwHwwivGnZgDJIU?=
- =?us-ascii?Q?QDfihbfQViHIbjhyQL7u3QedlPhSvpyrMe7Tmtwva0kj7dWhnmNFgFOgtze3?=
- =?us-ascii?Q?m1LRv3X2XPNKTrhrs6EtoUq8/NjYcSxmxJ7B8fZHmb11mCIxk7zBWadmnVQX?=
- =?us-ascii?Q?IiRDVW6Jvmhb37Ys7YNPcUmtCMbctHs8jscfH48rPWPnsaXXrnTbRlUgjNsz?=
- =?us-ascii?Q?EI3togm3M8KKRUYMHXh6I8/VJQkA5TCgWqV4kZLoUlZsEnxnkY5EOgGS2o2j?=
- =?us-ascii?Q?aHaYT3GMR5eOlQkL4mpnYSc5j4hCSf8fabRPhXzgszYWxvH+GmLefyPOlf4l?=
- =?us-ascii?Q?7mRHSw2ICTLloGRLy2YQli1OIbk3iT7Kjso+rhAMPLQ05c/R0KsQES/k0XNL?=
- =?us-ascii?Q?6T51+vuvus45WzgfPSkgEd4S9epr/L1jnRh4Ia6jNCx/ti/fDbSOxpacyhuH?=
- =?us-ascii?Q?9J8qKmD6Bjw2FqrmgYLVoZotJdqwPtM6T1RBTpkBB2b4YlPAyMKOdTTPHdBC?=
- =?us-ascii?Q?Dr87gISlU4wB7nbFSNWZybz1bv5RdkQOmCuJfLGzPbMGVx0Ajsxj6wOAWHnt?=
- =?us-ascii?Q?5ShCK9r9eqiYtRw3PtVshj5Zi1Rn8gAMRDyCmvv5z+DU5K9RY5KkswBZE8H0?=
- =?us-ascii?Q?zdZatMddA1RGGnDmHPdz/5tVv7rVsWj9TV2A1Dq0QG3QUkK7C8qKf16KvlDt?=
- =?us-ascii?Q?W/Pcxo9+6Eh/bin0qREOzI4RqfcR5Q/c4uWuUnYEKs/rxlDrY13eGMwtO9cZ?=
- =?us-ascii?Q?9k03SkGkLzFZWkioEHfqaKxS9nYH3Ai1EAFwG+jY2TN2KDNOJDrkkBWMkYq+?=
- =?us-ascii?Q?NwEj+7Q0xjJjJvgYMTc23zpSe5gdxokl9i+2UiPRcy8FDaSF8wm4xWWmvIcH?=
- =?us-ascii?Q?DL//brJTcP4Dejzbym0IabJLqNzZs+7r5gsrRoNJqLJJXhuHjFr+w1eC6q+/?=
- =?us-ascii?Q?T4GXTV9xQmtzsBebGEPpuq/i/CdCsGHARMnyOOaMoeEsuXHN8fa3J5d0FiS4?=
- =?us-ascii?Q?2ZhBQFVD0qpFPWJU6kAdYmUb9CUD+crU7/dIUnK4waUhT9VhBJA3GVWEuVAv?=
- =?us-ascii?Q?2V6Po8ADWB9euXXLr57BnYZt1UBHmuVFP8gE7tGXpS3kRScD+oJ3FllUivMb?=
- =?us-ascii?Q?SYBHQtyJLCuU88mcdFcvqqIX/5wBryqeMjqH0DFK8o9uVuk8iYmMbpiouQW/?=
- =?us-ascii?Q?X0em9M0I6OKYy+bpL/Gw1jNbwk5uevEgrnXgOwf6bSsB9rEad1EYz4SqVVaL?=
- =?us-ascii?Q?Fp9G/Tm1dssjqpldTYhQvN3XowCEwdNyVby1MHcAWNO3WAAdDj6DUcjrqEiR?=
- =?us-ascii?Q?wQPUFIsJ2RaUs7TKIw2zXRX8Rw4FJtnp0Tsnjp2GcfFjbGcixleefU3176yg?=
- =?us-ascii?Q?CEno+D8Whm9TnHymxjtBs1b4SARLt3jlVUISNTJyBllZblQZqNWSc9MLpA+m?=
- =?us-ascii?Q?SxCTGDIrG/wIteqdO1yleudHk3zupUqW5hedfgJI12Tq1qkbRzBXIBMElObN?=
- =?us-ascii?Q?z9Zziw+1ilNZqL8bw1humqtkyceoKylMgW6hln7uJ/Nkg4QGWles6UMfjcYg?=
- =?us-ascii?Q?Yd17Llbq9pg6430GycNQ7d5w6NNjIC2jdACGLjrQ1fczGr/fABEqEHEBMWdg?=
- =?us-ascii?Q?MHODo0esRnh79LtR34ccdgwUrWBvH/7SY+Ou1skeJXXHfvuwf9sKxFAOp+12?=
- =?us-ascii?Q?zgEElQpcKwOXtT5D42SoRm7vECD4gEfXcPGsQxW8ctsw/aUR/59D6TA1eBrp?=
- =?us-ascii?Q?zyVMH71ekQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b47da32-1c65-465f-3661-08df4fbca460
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+	=?utf-8?B?eDUxMFNuZDVyRVVvazYzc1Q2Rmc3L2FKTlMreTJhaXdkMlE2OW9wcm1GSUxD?=
+ =?utf-8?B?bjQyUys2aVZxS3Q0ZU1QZ2QwTTM0MjlxRDh2UjJpa0Zma2NtUGo4bFBIYlJs?=
+ =?utf-8?B?R2hnc1BsTDU0RUVES2h0RWsva3JjbGpETlk4WlNMN1FEdGNMNkhHQ3lxdjcz?=
+ =?utf-8?B?ODdjVzFaUW11MTNQbHg5dktXemVLK21IVW5nU0FYNjhnU2k0dUlXV0VzRURI?=
+ =?utf-8?B?SFk3M0VmcG04UGNGc3R3dlJFZk1mWGIrRzdkZ3l1ZmZGcklJaWR0WTlTdC9m?=
+ =?utf-8?B?NnZrT3pLZmdjWXJ1ZDNVV2hqQzVuY2dTbkxwWDBWSEZXV3d0bjlBcSt5akNI?=
+ =?utf-8?B?OTdMVWFmamlqRzZuVjdXZXQyRFAyQ0t4RDM1Y1FFZ25xenZScjRDNktyRWw4?=
+ =?utf-8?B?Qi8rSExmLzNlSzhYU1Y2WmxaTkpKanJhNVB6ZUR3a1lvUWZ0UGhNYmhkeFBp?=
+ =?utf-8?B?bWdqTitJMytwbVRHNjB3TWlNbkt1RVdzbEQ4akNnRXIzRFVQWWJjVXZaZnIz?=
+ =?utf-8?B?cTYweHFlUG9UNHpGanZncGZ4MmpiYU9IcDBvWFJjM04wcFpvdllYZWJVcWVJ?=
+ =?utf-8?B?ektER0RYZmw0RzREOTY4aVhscjQ3YjZ4U1h3YUhZaHdZOU9RTmdpanNWZDND?=
+ =?utf-8?B?UnRERXduRTQrZXNld3YySUNoUVpuWU8xd1pFNit2UGJpMUJCeGZvWUM1ODNE?=
+ =?utf-8?B?cVhKQU0zR1BOTWRMOFk1dUVDK2IxN1hsZ1ZHVDZPaWduZmhaeWRVU2Uybm5r?=
+ =?utf-8?B?aU0vcGlOcTFwODJqQVR4Nld4aytzL0ZsdXEvYzRJdThvZG0za2cvQVNRKzFK?=
+ =?utf-8?B?c1FseWdRL3FyaDU3QWNkYzUyUmxZYm9xTEc2RDdqSE9xdUVQZWkzYkxmVTVJ?=
+ =?utf-8?B?b0RaVnhtajEwbkEvSTM3QTg4ZW12bVBpRWh2cjZTT0lzaGNOd01rcWdkRzRn?=
+ =?utf-8?B?SXJpb2pzdDhTanR1T1V5U0I4Wkg5WWo3U3JhTjE5YytBQkRWVWhkSkNnbEZh?=
+ =?utf-8?B?dlBPVW45UkpCY0FJQTZkVFl6cHM1c0czSGJHbHNudmR3N2VSK1N5SmhiRzlr?=
+ =?utf-8?B?UXVYWGF6ODVPdVk3T2J4RkNRdVdhbnVpVExwYVVFKytyZUF4aXQrcEhlTmUv?=
+ =?utf-8?B?S0hBM1F6RzBoMVdnMEUrY1BzTFgvWXc3Vnp3b0ZsSWdMdm9YVzJIYVRrVDJI?=
+ =?utf-8?B?aFJWWWtKTXYwbTdPZkVKanA1N2M2MWs1Z2lMZERWOVhQRk0rSEEwbTgyZWNV?=
+ =?utf-8?B?dlR2STBtbnFJeWJicWswRVV5a01abFcwZUVUd1FjaER1S1ZubWljL1lpSXdP?=
+ =?utf-8?B?dEJHYUFTYlJuYjBoSk9NaWEycEo4Y2ZPZjdkNGVJZkhFTUMzUjcrOGVQaVBz?=
+ =?utf-8?B?OTUvSEZZb0krM0ZtWTNMbGJvVk0ycHRSc0J6U25BTExOU0FzZnFuejRGQUxH?=
+ =?utf-8?B?VGVOVm1laTZSQUVxNlh1ZkZsZWx6dnc5Tmt0QmtFeTgvc28rSUtlempwSGlm?=
+ =?utf-8?B?ZTZremJncGxxQWpvSExlNVNMeVBMcmVOMXQzOEtjM2ZVM1Jiait5NFpjWVJx?=
+ =?utf-8?B?bElPUk9Wa0tmU0RYZnM3VjB5ZTlRL1BYb1NqVTBHaXJtYitoSmk3a296aFU4?=
+ =?utf-8?B?OVE2eTBNQWhqUFNKWWoyQzh1WEoyMExnMHhlMnBOTStmb1lPNnRyOC9WSnNP?=
+ =?utf-8?B?d1YzYnBxTUhoMm5nSWlBcTFZYmFrQnprbi9DTG9uSDNlR3JzNkIxMDN0d3RW?=
+ =?utf-8?B?UlR2VytoVUl6OXdzdHRsTVlINm16ZEpOWmxqUFVWUU9tKys1OE5RVVZ4SjFj?=
+ =?utf-8?B?ZUdQTXlHK1pzdi9YWlQwbld6bzlYR05kb2s2akJSV1ZPTHBtRGwxQ1IyRWtY?=
+ =?utf-8?B?UXI2NlhSVjBNK1ZranExOGpTcDk0MThjZWNoWDh2ZmJNOS9laFIyNVJnc2h3?=
+ =?utf-8?B?bGJRdVdvWG9xY09DOXo3ZGdTeGM4azFyUzRMOTUvSTk4dGVLL0poeFFiMnVG?=
+ =?utf-8?B?V0FkS0JsR1hkdXRRTCt1ZjJrZVJlNGx1aFE5VVk2VnA2QkFMeTM0UlBqWkJr?=
+ =?utf-8?B?N3N1SWtMNU5sWXZLaUZ4TGxzcFVSRktOTjYrdjhwS0xzbHBSdlJCZjZRK1Bw?=
+ =?utf-8?B?WjBPcGc2TkZwek55d2lHNm9MN0NJWUp6eWF6TUZYSXNDQVI2Nmx5T1RpbFRp?=
+ =?utf-8?B?cEQ5RkdjNUhhaGRPUkNqN3lJdkM5VG5ZUzFSSjJheVdFVitKYkI4c0dYa3lo?=
+ =?utf-8?B?bGVNRDJYaVlSZVhHUnovR2hwb3B5eEx5UkR6M0FtNjd6bUxtYzI5MkNNbEx0?=
+ =?utf-8?B?Ti9Wd0NPbktXZUNhM0lXNmRiaElyMGRVUTNKdDNtWW9rUWZxWDJmM1BiZHpt?=
+ =?utf-8?Q?Wn/nGCkSpv7F3xK0=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1fd04138-7088-4c0f-10ba-08df4fbcac89
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:06:14.1688
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:06:27.8074
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZSodNrm2RV64Gn4OzsagoTKzaQaVXmo8QVeoZN29APgcOzDycWz65/11AjCMlAL5
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8018
+X-MS-Exchange-CrossTenant-UserPrincipalName: rdyHImwC4KRtd5XVnMYvtrBOpu1lsvAyVeuY6wqf0Bjt2suj/ohKJzpTxuGRsstsMRtbLYwWuRIT5302NJOK2eRPXCxZVwm4Sm8QZVMQV28=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT5PR01MB943537
 
-On 1 Dec 2026, at 4:20, Alexander Gordeev wrote:
+On 2026-11-30 12:15, Juri Lelli wrote:
+> To set expectations: I have roughly a week's worth of work left before
+> the holiday break :)), and I'll probably spend it on what looks highest
+> priority, the crash and hang fixes (23, 27, and 20 with them) plus 25
+> and 26 for the first series.
 
-> On Mon, Nov 30, 2026 at 11:06:11PM -0500, Zi Yan wrote:
->> On 16 Nov 2026, at 3:06, Alexander Gordeev wrote:
->>
->>> On Thu, Oct 15, 2026 at 02:13:04PM -0400, Zi Yan wrote:
->>>> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but on s390 that bit
->>>> alone also marks an old (not young) PMD, which is still a valid mapp=
-ing
->>>> that GUP-fast follows. Without CONFIG_PAGE_TABLE_CHECK, an invalidat=
-ed
->>>> PMD is therefore not pmd_protnone(), so GUP-fast can grab a referenc=
-e on
->>>> the folio and, as the PMD value doesn't change until the caller
->>>> finishes, the recheck after taking the reference passes too.
->>>
->>> I do not quite get how where pmd_young() (or whatever) participates i=
-n
->>> the scenarios you described. If you meant something else, then the
->>> wording is rather confusing.
->>>
->>> In my reading it is the notion of pmd_protnone() decisive for GUP, no=
-t
->>> old/young.
->>
->> How about:
->>
->> pmdp_invalidate() sets _SEGMENT_ENTRY_INVALID, but that bit alone does=
+Thanks, that helps. v13 starts with the five patches of your list. They
+come in your order: 23, 27, 20, 25 and 26. They apply on the first
+series alone.
 
->> not make the entry pmd_protnone(). Also clear the _SEGMENT_ENTRY_READ
->> bit to achieve it, so that GUP-fast can no longer grab a reference on =
-the
->> folio mapped by the invalidated pmd.
->>
->> Code can invalidate a PMD and then based on folio refcount decides
->> whether it may drop the mapping. That relies on GUP-fast backing off
->> from an invalidated PMD, as it does on x86, arm64, and powerpc.
->> For example, lazyfree THP discard is about to use pmdp_invalidate() to=
+> The rtmutex/PI part makes me a bit nervous. Beyond the memory safety and
+> hang fixes, it grows DEADLINE PI quite a bit (held boosts, donor
+> periods, an irq_work calling rt_mutex_setprio() from hard irq context),
+> while proxy execution is meant to replace this code. I'd rather keep
+> changes there to what is needed for correctness and weigh the rest
+> against that, and it will need Peter's and Thomas' eyes anyway.
 
->> prevent GUP-fast before dropping a lazyfree folio.
->>
->>
->>
->>>
->>>> Code that invalidates a PMD and then decides, from the folio refcoun=
-t,
->>>> whether it may drop the mapping relies on GUP-fast backing off from =
-an
->>>> invalidated PMD, like it does from a cleared one. x86, arm64 and pow=
-erpc
->>>> already make GUP-fast reject invalidated PMDs.
->>>
->>> Why the code change itself looks fine, I would love the commit messag=
-e
->>> to provide bit more details.
->>
->> See the second paragraph above.
->>
->>>
->>>> With CONFIG_PAGE_TABLE_CHECK, pmdp_invalidate() already clears
->>>> _SEGMENT_ENTRY_READ, which makes the entry pmd_protnone(), so GUP-fa=
-st
->>>> does not follow it. Do that unconditionally. As noted in commit
->>>> 7b4dde5e40ad6 ("s390/pgtable: Add s390 support for page table check"=
-),
->>>> an invalidated PMD that is pmd_protnone() is fine for the remaining
->>>> pmd_protnone() users, which run under the page table lock or are
->>>> lockless walkers that should not follow it anyway.
->>>>
->>>> Assisted-by: LLM
->>>> Signed-off-by: Zi Yan <ziy@nvidia.com>
->>>> To: Alexander Gordeev <agordeev@linux.ibm.com>
->>>> To: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
->>>> To: Heiko Carstens <hca@linux.ibm.com>
->>>> To: Vasily Gorbik <gor@linux.ibm.com>
->>>> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
->>>> Cc: Sven Schnelle <svens@linux.ibm.com>
->>>> Cc: Jason Gunthorpe <jgg@nvidia.com>
->>>> Cc: John Hubbard <jhubbard@nvidia.com>
->>>> Cc: Peter Xu <peterx@redhat.com>
->>>> Cc: linux-s390@vger.kernel.org
->>>> Cc: linux-kernel@vger.kernel.org
->>>> ---
->>>>  arch/s390/include/asm/pgtable.h | 8 ++++++--
->>>>  1 file changed, 6 insertions(+), 2 deletions(-)
->>>>
->>>> diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm=
-/pgtable.h
->>>> index 2d5c2ab06de98..fe1ba746203ab 100644
->>>> --- a/arch/s390/include/asm/pgtable.h
->>>> +++ b/arch/s390/include/asm/pgtable.h
->>>> @@ -1781,10 +1781,14 @@ static inline pmd_t pmdp_invalidate(struct v=
-m_area_struct *vma,
->>>>  	pmd_t pmd =3D *pmdp;
->>>>
->>>>  	VM_WARN_ON_ONCE(!pmd_present(pmd));
->>>> +	/*
->>>> +	 * _SEGMENT_ENTRY_INVALID alone also marks an old (not young) entr=
-y,
->>>> +	 * which lockless walkers like GUP-fast may follow. Clear
->>>> +	 * _SEGMENT_ENTRY_READ too, so the invalidated entry is pmd_protno=
-ne()
->>>> +	 * and is not followed, and page table check does not count it.
->>>> +	 */
->>>
->>> Could you please remove this comment in favour of more descriptive
->>> commit message?
->>
->> How about putting the comment below right above clear_pmd_bit()?
->> If you still does not like it, I can remove it.
+Understood. The rtmutex and PI changes move out of v13, into a new PI
+series for Peter and Thomas. I will post it next, on top of v13. 40
+moves with them, since it must come after 38 and 39. One test case of
+the PI series also needs 22, which goes to my rtmutex series (see
+below). Of the PI changes, v13 keeps only 23 and 27, the memory safety
+and hang fixes.
+
+Each fix that moves out fixes a bug. Its message names the test case,
+reproducer, model or reading that shows it. The bugs are of these
+kinds:
+- A task runs on more than its reservation. Other deadline tasks can
+  then miss their deadlines (28, the part of 37 for a boosted task, 40
+  and 41).
+- A deadline waiter waits for the next period of an owner that cannot
+  run, and can miss its deadline (38 and 39).
+- A waiter with a deadline of 0, or one that has passed, takes the lock
+  before waiters with earlier deadlines (30 and 32).
+- this_bw or total_bw counts a boosted task wrongly. A warning fires,
+  or sched_setattr() refuses a task that fits (29 and 31).
+- In a lock cycle, rt_mutex_setprio() can make a task with no deadline
+  policy its own donor. The task would then not run again until its
+  priority changes (part of 38).
+- A chain walk stops too early. The owner at the end of the chain keeps
+  an old donor, with a later deadline, while a deadline task waits for
+  it (21).
+The held boosts and the donor periods are what the fixes of 28 and 38
+need. The irq_work is what 39 needs. The code that throttles the owner
+holds the rq lock. rt_mutex_setprio() needs the owner's pi_lock,
+which nests outside the rq lock. If you or Peter would rather leave
+some of these bugs to proxy execution, I will drop those patches.
+
+> 22 also
+> looks like an old RT priority bug that might be worth sending out
+> separately?
+
+Yes. It does not need deadline tasks. With SCHED_FIFO waiters, an owner
+further down the chain keeps the old RT priority. I will move it to my
+series "locking/rtmutex: priority inheritance fixes and tests", with a
+SCHED_FIFO test case.
+
+> On the accounting side, I've been playing with a different approach:
+> keep the bandwidth of each task in a per-CPU sum (on the CPU recorded
+> with it), so that a rebuild only sums the CPUs of each root domain.
+[...]
+> It's
+> still WIP; I'll try to post it as an RFC, most likely in January, so
+> that we can compare, if you are up for it?
+
+Yes, I am. The test cases of deadline_bw_test and
+deadline_rebuild_test should help to compare the two.
+
+v13 adds three fixes that are more cases to compare. They are in the
+departed list and the rebuild:
+- v13 patch 31: a task leaves the class while a rebuild walks the task
+  list.
+- v13 patch 32: a boost brings a departed task back into the class,
+  after a rebuild dropped its bandwidth.
+- v13 patch 33: a task is reaped before its last schedule.
+In each case, total_bw would miss the bandwidth of the task for a
+while. Admission control could then accept too much. Reading the code
+and a Spin model of the accounting found them. v13 patch 35 adds test
+cases for the first two.
+
+> > Ingo, Juri, a question on patches 25 and 26. Would you rather have
+> > them in the first series, after its patch 10?
 >
-> No worries, please ignore this request.
-> I am going to pick this patch for in a couple of days.
-> I will adjust the commit message.
+> Either way works for me, as long as they come right after it: as I said
+> on 25, at the top of the next version (with 23 and 27) is fine too. I
+> think 26 first needs a fix for the race Sashiko reported (its first two
+> findings on 26 look right to me).
 
-Thanks. What is the plan for upstreaming this? 7.4-rcX or 7.5-rcX?
-I would like to keep track of it for V2, since Patch 6 and 7 depend
-on it. In addition, I will need to convert 3 more places in V2 to
-use pmdp_invalidate(), so V2 will take a while.
+I agree, and v13 fixes both, in its patch 5. In both, the handler of
+the inactive timer is running, so the timer cannot be canceled:
+- The first finding: the new flag dl_inactive_pending tells whether the
+  handler will still release the bandwidth or restart the timer. If it
+  will, task_non_contending() leaves the task to the handler.
+- The second finding: the restarted timer can fire after the task came
+  back to the class. The next task_non_contending() cancels it, as in
+  v12. If the timer fires before that, the handler now leaves the task
+  alone, since dl_non_contending is clear. This also fixes the third
+  finding, the bandwidth left in running_bw and this_bw at exit.
 
+26 no longer calls dl_task_depart(), so it needs none of 1 to 19. With
+the fix of the first finding, 26 leaves some departing tasks to the
+timer handler. 1 adds the departed list. It now comes after 26, as v13
+patch 6, and puts these tasks on the list.
+
+> > Peter, Juri, a question on patch 37. Would you take a follow-up for
+> > tasks with an implicit deadline?
 >
->> Clearing _SEGMENT_ENTRY_READ makes the invalidated entry pmd_protnone(=
-),
->> so GUP-fast rejects it.
->>>
->>>>  	pmd =3D set_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_INVALID));
->>>> -#ifdef CONFIG_PAGE_TABLE_CHECK
->>>>  	pmd =3D clear_pmd_bit(pmd, __pgprot(_SEGMENT_ENTRY_READ));
->>>> -#endif
->>>>  	page_table_check_pmd_set(vma->vm_mm, addr, pmdp, pmd);
->>>>  	pmd =3D pmdp_xchg_direct(vma->vm_mm, addr, pmdp, pmd);
->>>>  	return pmd;
->>>
->>> Thanks!
->
-> Thank you!
->
->> Best Regards,
->> Yan, Zi
+> I think so, it's what the XXX in sched_dl_overflow() asks for.
 
+Thanks. v13 does not include it.
 
-Best Regards,
-Yan, Zi
+> > Peter, Juri, a question on patch 37. It is large: it adds about 600
+> > lines. [...] Would you like it split?
+>
+> I'd find it easier to review split, yes. The period_start /
+> dl_next_period() part, for instance, looks like it could stand alone.
+
+OK, v13 splits it, as patches 28 and 29. But dl_next_period() cannot
+count from period_start in the first patch. That change alone makes
+three cases of deadline_bw_test fail: wake_after_deadline_shrunk,
+period_shrunk_no_burst and constrained_after_job. In each, the task has
+run in its period when sched_setattr() lowers dl_deadline. The job that
+ran counts as a job of the new parameters, released at
+deadline - dl_deadline. Its next period starts one dl_period later.
+The deadline still comes from the old dl_deadline, so this is later
+than period_start + dl_period. The rule that keeps the debt gives this
+later start. Today's formula, deadline - dl_deadline + dl_period,
+happens to give it too. So the first patch only records period_start.
+The second applies the rule, and computes dl_next_period() from
+period_start. The part for a boosted task goes to the PI series, since
+it builds on the held boost.
+
+Thanks,
+
+Mathieu
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
