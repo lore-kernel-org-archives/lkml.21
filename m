@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796122979;
-	b=bnFfCMK72+qtgxioJlqN0/NM9jMLZcEl2tAtfpQrMX1gQYfx5n41lrgMr1i7qBGbH4oh
-	 N2iB4Zc37fiwWj97NRz8495N/RDIeAsP13jy1c4vS0CPfKRVOH5UF3BGLizWP7C5QiSn2
-	 cGDP6iDiLYgEj5DecEj+39/qDlmRwlvnDTV4wscHgnH+Sy9NcrMF8ufl6ckAdjkN8+C0D
-	 iw4qqNwzdQx4E9yKqHGrogmjWSN0XXU1NRvcz0orp/KC0odj2xy2Q/r3s9DjIc7QRQJEQ
-	 gDNm/XQJR3UTEIQjqUbqWN014lSsp2imeFB08teCLQvu1DaCLJgWLxsFnBds4oDuz9g==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122982;
+	b=oJ1IwXFLdYv9yRIhjO/gbsdQ6YqjVAsYp9a9+30bO3J3inOyytzmsCawz39tTdMG780/
+	 F4dBAEhOxrIJ5HZOOhVgnwR78HvAjkLV1MuS5ckiRyi9W7lXAPg2NQEYAxrZNDca4UKfv
+	 lSVcLpyePxrKtL4MQ0C9NZXXtpjngJDQGhBnACGd+pakJUfYQ8uyKi5NV/jZ3ehC9G3St
+	 l2UcPjxNlwRi1EU4QEdC7BS8cfg4bwz4bOzzDnEhqKpmzYCVU50gDiaMVL4UhtP58kv0F
+	 j3+B7hWf7H3xYA6IFuRM6WeK41lvPlGoh5YHwEAWPmce6GRJ2cGsFCow1fIaXByjCYQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122979;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-	b=qX6wW/EOkdnMbAPne6g+XA3/OWKS1R4cn/UTgvUZH7rlbWaZTT5V3cvV+TLiPhs5jxuD
-	 7HlSz7ZsKMm5+6JB2wy8JDfapCL22EmnKEUSeNK2PjsggRjMk6Qg8qIRNRNYTfXh/OqLa
-	 jNOKDsx4gNEZ/TBlJ1xJ5+UJTdZSnmpjpjG7Da+MmcQBfQduA9CJx+no3bMKvHOxxltGf
-	 FOzVSMpnfVgUu4QgRJUjrWsRzLx/bYm/cXI89jRUgKQBbIShMm7LDWmTrz6MJygr49eHx
-	 COAvV5UvfB4cjsSwKHL1gjPamja7ySnEPu5aez//0rW4zqiy84pcw+VQjy8mKZ0n4ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122982;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
+	b=3aiwr/F6U78QYbGQAyzR+mHYoJ9xICT2uHtK6CYu05mHz3idwN/xuTHxcv9wvvsu4Edj
+	 b8s9s4jDP/M3fQP+epeQI/5/O1wKi+08eR90StHo6NkQO9JF1BHPiEeXnB7xcarMZrJ3V
+	 XD2NczHaOCDfl0MW2QwXADDhCgdGErX2AIgmd1nRk/Jc2r8ZBBeior5fvnytUaMYmwLGj
+	 /Rawm7xCsXv9lcMkrGQwDdLKx8cZ/D7baZ+fCgMTPWReqt2cNweCKUwdZIochlFrXc83d
+	 QcWiH7DXQMzudxWSS0xztMHIerpc3eQYl/rNqKI9qfA7lcNA84jbVU1eiw0Ol1diEwA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbA0EmJ6;
-	arc=fail smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxGbaI6d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC24606A31A;
+	Tue,  1 Dec 2026 11:03:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxGbaI6d
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796122981;
+	b=LptWGa28yIVa0diiQjLJPsoKtdnZCaOiRC+JUZraC4cL5ifN0ZIh6lI8TuTW9UIWqe/a
+	 EUyNTotbva3kMB+GYMsVNPhA/Ah9ZSMcPGse8Oxjazr7E1U7FtYXSUxKv54z4OH6WLM9a
+	 C+YwuEm38nDirot8fnha5i/jCYZ1REsrOnI5qaLd7Q4eQqbdKyCWAgqGMtudm1ax9kvPe
+	 l7uZ0KFoCPZEe9Cd+0tXRojTU1X2VN9a+YC93jKAWFFjMECT91RI3qmbE0LUaOcSm1rOi
+	 e1OKyrrEB/Ya5WOnxXNDUTdB8k4rUrlmxQfAvpcwDxfDq8cweNAAJgmcRrp33SB1sYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796122981;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
+	b=M1qSzwH4cz0IBpkX4Tc2+EmNSiE1+FU8x3wP8qph5PZY5lu/UcZKRoQpaVZTL7rsDgHt
+	 c9Suw5SFKoXoit16rvXO8ZknsymPuDoh2VDABsktn5VyuinLoDbcUXmKzJ/ktfyW+Y5Qd
+	 hLKyisFfY3JFHA+8d+dx6WDzI0K1UVeqz9qaOec7a3wcET+AEKrJHy0WAUEHeyATmvAtg
+	 /ChNKQa1BnoVRfS5ezuG6qrOyj/JRhhIPEJw9z20Y1Lyp1p6NkDIEYTlv4HskRzMCvL46
+	 0s1Nx7MWn0xieiqlCUdEuvcc3zQvQ9wyIfEmuU5jaCMt6PLgOm3L4w+NPlOSVmE64ZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF06F606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF06F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbA0EmJ6
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db35e7953so11566316d50.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:02:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122978; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SAUgVXa+onkIrrBIfAlclzKxVa7pPM++eOKvt0x2gLrmCQ2p8rWCQfCgqJ463Rzuzx
-         NdXaF1XehAH8aQzSzOklU/CvDALqfIfVsDLDNaAAofJM/zc8aMNJBruVxmVmavkrj1t8
-         XywHbjvIWY/vilCMcDQIx7mIfdZyI/7cgA1aXTK1qbPqxu+4UtdWMocwtWEFxVCxmZGo
-         EDMCVLQCaOtqS62YoqKg8QxOndozX5gX4c10whtpPnIZzcz+g/RugNyX2FbqCrlgMtxP
-         PPgDsoaUL+bQCSYFK8XQEW0kSy0z2QvrBVFM3w2CqMF8hOPVvhq/w31RLL09AcMgIph2
-         BDIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        fh=Jsx0/Ur2FPvM8ko9N7kI9Lo9F2v9G/h3o46EPRr67kE=;
-        b=RgUTlofUN71tuFfDFWppP9P4TS7ABz6SoIkEAa+GGhxQ8nj3DoP6X1dpZyaMbjp6BB
-         dv6Poqw8WlObT/e9UTMsGx0cshqhSd0K6GqI1y+vYNJ5pnxOAY6/1/58JdxdXykULm7T
-         xuC9UfvTKh80aWcpepOSnPhAQKuTS3wf/4B5oPVPnwnOJ9TyONsUt+9WK7cjRKBQLVu8
-         r9M5s8IVd78xKzbVNW2CLcZmGOuuoBT5vw9oiC2+cf3JijKmd/3O+xev1sCMJMyyExtV
-         0xjaRobT7Ajx4Qr6MC9nd+PkA062yR82/SaTj8JWpAQHgYWpRozHjnLFg54lVsEf/PoA
-         S9Iw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122978; x=1796727778; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        b=MbA0EmJ6SqlAY9Sz/XKzDJdANYdPLOOkzA6EbEJ/V9P2xA3OmdLCQDv3RdUwcJpcSS
-         Ofh9Who8lwazBtwYwl3p6QGHjLAvANVOxdT0i6MQX/h29ms5mm89/GNVB2ljRC9xtI5q
-         0CdBXUJ5rvkvlWsGm0genyeubL/8ilTEHH9C4P8zZqVtYo20/ZoT37G0P2zNvXsFvOj0
-         p5sE0eA23mQ/qa9sHMbp8QRWzLsZGqvzEh7bkawzbUewPuxXm6vbTRQpV4N6p0h4+apY
-         4OO1ZzOwGB8asHCGkXm1mj6ldlFUJxZ/LcPoW4/tn18GFSiS4VVnX6GFn4qcdDcCVRnH
-         dvZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122978; x=1796727778;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        b=egqazGFGiCV//c2qDDPpQjR9cP3OUPsGKs95LT7O/NK8JoGu9w/zJfpYrgcdxB9iBv
-         COJw+t9JwLQEPdDe4/jdS1ojfg4nPjEXKcNICFKElJUimiQoAuLhKy2MUgc0+xhPOcOf
-         i7yakeoSHguvChTn11049JQdhqsKQkRURlA8xt3Tq77m+kFKNMjfhBfV5iyyo41wxOBT
-         YnUW2Wi8L4F46R1+4QTIviYLD4yvQFodux/iuSwO+DP2R/ORnZJmWDMoHAahCcqzXEiw
-         cDlhE1TnPMeettOrKz1EGHt2rEK0u7xxth7jkvMPpfg6O1gvjXzSKB4TAW70zhy8fiN0
-         BYQg==
-X-Forwarded-Encrypted: i=1; AL+hErEA6TQh0FnSGNaC9QUkxwSEE6R/d7MPzPKVUmXyXMDMf5axXKUlhuuARgEFabWG1MoGuzbsC7nQS3N1aHw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8MRwCJ+mDbpwKBLMxXEoIJfM7f1oSzibcnt/ImtBHDJ3I5jews
-	+eSZqIehpO9Pt8rc1DFTCajhZHN/vYIDr5QBabKQ84SOxEA4N+ujQ+tdEZobdorLSKDZP5BxJaV
-	jZBLkqR3MvvMovKBofHb2KWvMDWsnY+M=
-X-Gm-Gg: AZFdTZet73I3wZL6waVFSPE19+pM36kc9BNiEaWQ7k/DfugZd9S2x+wgQSQXVMMqvFf
-	TtF4hO2qNYTxE75oZqQfOBSnL57MKB1+2V1Zdp5E+YIoIpjEI0zxYegrew3vHSucv8Pqrc0bB3j
-	QDe+HMsNvMfM3ys4nrwmrJI5vEKp5Zq5eOgMbXIMYuFws9ScO88WI0R5AvBFOXwDUBIFolz9yJh
-	+2VNB88+URj5zlMz/xNfQrQ4I/ZH/fLOQP57XIeo3rwi2C8VuHGUANZRd8oMoht/ScPJxrAYf89
-	VfuCRo1ny/F0o3HdFTVJveGmTtmWtl6WF5L0q6Kze2RZwdqtRbm5SBebQhKp+oOkbpz/HVbgrEJ
-	K9M/+MfVs+qBd9lxZHPPnojCI/iEQx9ksiI7dZBgNXaR269Usn8RH2MubaJBcsEFvgn0k5EiFgz
-	SR+IkaEpdQGbZuFLgXta5FJKEUX7qeKfW0DSM2CmS2hbvrr6oChuaaf1Bm5FbS1+0th4701lcxi
-	iTO4brcBH0KsRjWDnznyeto44QzjAGgHxJZJgeE++wbBk9n3Bb1ytEG74fmXg==
-X-Received: by 2002:a05:690e:47c8:10b0:67c:3a93:628d with SMTP id
- 956f58d0204a3-67df442315fmr8213298d50.26.1796122977886; Tue, 01 Dec 2026
- 03:02:57 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF2391F00897;
+	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122981;
+	bh=oL0VVeUAMS/cAYw5aae+AnVEUFV+4AZfMFXvaIb7Mos=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VxGbaI6dysmQeCkX827QDSLPhoG2c83IS4BY5oHL1G+F8XJB+nOLwl1aOcIKH3nIs
+	 y8AvbCoq2mH9mJaZsyjbetvthKesvr4x6z220GtL1hD0g0RBMJTLeBBz/xh5cXPB3I
+	 eJ632ggmme045F/lc4ZRhsUForkNMwNc2JrXt9MrGoVgOS1BW59yqtRXKjk5RnCRvh
+	 +tS+fDUsR/caRghVdIPfa0GpAxOv8XBjEAV/0zOcY4n68ra8TUVryz3EANy2xUQbF9
+	 89Ssj3emIKieTIgQ7trMo25Uc50kI/ybh4z4vMwfKWgGNm9UhBzWdqDblcFCZCdN4U
+	 JmTSMNmy16nlA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 769AF4ED3B;
+	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 11:02:59 +0000
+Subject: [PATCH v2 1/2] media: rkvdec: vdpu381: Compress the co-located
+ motion vectors of H.264
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,76 +83,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
- <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com> <20261201104214.GX953667@black.igk.intel.com>
-In-Reply-To: <20261201104214.GX953667@black.igk.intel.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Tue, 1 Dec 2026 13:02:20 +0200
-X-Gm-Features: Aa3M54rxH9-yr4vow5s0f03sKz-EcMdlpr6lbnWpUZKs-GT-7K5lK-ZANPwwmF0
-Message-ID: <CAHp75VcuZwh9_VGbX5vaDDARPS+Uwuy3C79PtN9qtW2J5mTYXg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Shubham Paralikar <shubham.paralikar@mediatek.com>, 
-	Andy Shevchenko <andy@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Sean Wang <sean.wang@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Arnab.Layek@mediatek.com, 
-	Fred-WY.Chen@mediatek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-rkvdec-colmv-v2-1-8ba3e18eab46@gmail.com>
+References: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
+In-Reply-To: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122980; l=2917;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=xUcDexkDvXpP9NvQ7Yeaxf7cUJh7BnBc4mUP/T8FmOw=;
+ b=HrrWiJNMgiZEVuv40t6tdVgnXESAgrshJK4XbPHzx42nyz/kSEEADci/xU0TuPdEuNIA/VEC0
+ uKzLMfD3wwrAYTEbWhMElNsRbf/7Vlxxn9DYbWs52A5vw8ZThcS/r2d
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 1, 2026 at 12:42=E2=80=AFPM Mika Westerberg
-<mika.westerberg@linux.intel.com> wrote:
-> On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
-> > On Fri, Nov 20, 2026 at 5:59=E2=80=AFPM Shubham Paralikar
-> > <shubham.paralikar@mediatek.com> wrote:
-> >
-> > > MT8901 and MT8971 boot with ACPI firmware and both describe their
-> > > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> > > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> > > SoC gets pin control, GPIOs or EINT interrupts.
-> > >
-> > > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
-> > > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
-> > > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
-> > > data to the helper, which reads the "ChipId" from the controller's
-> > > vendor _DSD and returns -ENODEV when the device belongs to the other
-> > > SoC, so the matching driver binds.
-> > >
-> > > It also extends the shared Paris, common-v2 and EINT code for ACPI an=
-d
-> > > for these SoCs: resources mapped by index, ACPI _AEI event interrupts=
-,
-> > > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
-> > > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias=
-.
-> > >
-> > > v4 reworks the driver structure following AngeloGioacchino's review o=
-f
-> > > v3 and fixes the problems reported by the Sashiko AI review of v3. Th=
-e
-> > > full changelog is in the patch.
-> > >
-> > > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
-> > > firmware) is still under investigation.
-> >
-> > Interesting. It would be great if the ACPI experts (Andy, Mika) could
-> > have a quick look at it at least.
->
-> I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
-> the custom _DSD parsing. MediaTek really should be using the device
-> property UUID but if that's not possible (e.g the systems are shipped out
-> there already to customers) then you should add them to
-> drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
-> use the regular device property functions to parse it. Then you may
-> possibly get rid of the pinctrl-mtk-acpi.c completely.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Thanks, Mika!
-I would urge MediaTek to admit that they made a mistake with that and
-they have to fix it in the next version of firmware / platform.
+The VDPU381 can store the co-located motion vectors compressed (reg012
+colmv_compress_en). Enable it for frame-only H.264 streams, as the
+vendor code (MPP, hal_h264d_vdpu34x.c) does. On RK3588 a 4K stream
+decodes at 68.4 instead of 65.4 fps and a 1080p one at 234 instead of
+214 fps, with identical frames.
+
+Compressed, a 64x16 segment takes up to 1 KiB plus a header byte, twice
+the 128 bytes per macroblock reserved today. Reserve that, as the vendor
+code does: 8.3 MB instead of 4.1 MB per 4K CAPTURE buffer, also for
+HEVC.
+
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c |  2 ++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c              | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
+index b961fddc8583..afc7f5b49b1d 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c
+@@ -242,6 +242,8 @@ static void config_registers(struct rkvdec_ctx *ctx,
+ 	 * with some frames, it will try to use the address set in the register.
+ 	 */
+ 	regs->common.reg012_secondary_en.scanlist_addr_valid_en = 1;
++	regs->common.reg012_secondary_en.colmv_compress_en =
++		!!(run->sps->flags & V4L2_H264_SPS_FLAG_FRAME_MBS_ONLY);
+ 
+ 	/* Set IDR flag */
+ 	regs->common.reg013_en_mode_set.cur_pic_is_idr =
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 6cd7445b18c4..6bbb6c065e8b 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -20,6 +20,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
+ #include <linux/pm_runtime.h>
++#include <linux/sizes.h>
+ #include <linux/slab.h>
+ #include <linux/videodev2.h>
+ #include <linux/workqueue.h>
+@@ -93,6 +94,15 @@ static u32 rkvdec_colmv_size(u16 width, u16 height)
+ 	return 128 * DIV_ROUND_UP(width, 16) * DIV_ROUND_UP(height, 16);
+ }
+ 
++/* Compressed H.264 worst case: a header byte and 1 KiB per 64x16 segment */
++static u32 vdpu381_colmv_size(u16 width, u16 height)
++{
++	u32 seg_w = DIV_ROUND_UP(width, 64);
++	u32 seg_h = DIV_ROUND_UP(height, 16);
++
++	return ALIGN(ALIGN(seg_w, 16) * seg_h + seg_w * seg_h * SZ_1K, 128);
++}
++
+ static u32 vdpu383_colmv_size(u16 width, u16 height)
+ {
+ 	return ALIGN(width, 64) * ALIGN(height, 16);
+@@ -1719,7 +1729,7 @@ static const struct rcb_size_info vdpu381_rcb_sizes[] = {
+ 
+ static const struct rkvdec_variant_ops vdpu381_variant_ops = {
+ 	.irq_handler = vdpu381_irq_handler,
+-	.colmv_size = rkvdec_colmv_size,
++	.colmv_size = vdpu381_colmv_size,
+ 	.flatten_matrices = transpose_and_flatten_matrices,
+ };
+ 
+
+-- 
+2.55.0
 
 
---=20
-With Best Regards,
-Andy Shevchenko
