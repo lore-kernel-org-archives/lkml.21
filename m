@@ -1,73 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166816;
-	b=iisQhBp5lTLDPEOGSpDJ7V54Lzhv0B8h/IOwYcU7a8V0eTlTuT8n8JspsuapZFjpQSiH
-	 ZYxOYdfaTAx6VxNm41ByAwduzgZzroYcqGeDC4uGw3gnbg6eBKnXsmBa/41Fm3ClusXDQ
-	 7g3YkFJbeB4z6rtvT1mSgtnnJA5bo0keuSjOC3rz30MWTCLh506oeP6aZO/07a5cnfbr1
-	 xc9IQII46znxfw6Krd+49Ch9ehF6IOlCkPOfkuYJ26YCCym+uT4EkP/g85qmbU8nsQEEZ
-	 utpZ0DrYb5RhAcldO5qZRMUo17qXRJpY5iq93i2IBcRptCw1o97adnM3MVI07UM5TKQ==
+	t=1796166843;
+	b=thmDns4Wkak9OYGdr7xW363hC4mWcN/7R54kj80aR33U14rJ7cckN7k6jlmOtrRR5Xh+
+	 SLxJ5cE3dOKHlPGeCB1AxPxeZCODoKlxbWBh8CdbJ2a7bOl4KIS7H7UR8/r+ND4s3t/Ch
+	 xYtX41aisMstbuaOnwAb5KLyez0XZIboZAfyfgR8aoyrxd+saiQl/Oje3HvDJYmtRopXc
+	 IgJq2itC+7QESl/DE9XrFIQ+jiY7AO5wI9FV7kWZSVSNbHcrvQai9LerrMKTNNYK+lEV7
+	 y4Qt3GBlJuG26skWSL2DMoJdlbCCPPSSR6t8h02s4ewQUQ3XLCg4TapOC4pUe9fnkfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166843;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
-	b=CVzPlKZUZ5LBugVnEATtKwX8pD/e/iDq6GBtypEjQxH2KTXGFMd7m4YTM2TuZeR/YH9a
-	 i4ywn5bkz8NAsFciahSVO7B/4rRIfiEEcVMn2K+86woM0vXRHDnZUpYDQVR89uQXzEVK3
-	 qU+DY8oXLI4uID6IGxtZMJLJY7i1U94uuBxu1sznjGGMButu8v9FVN8O1so+2k/7p9A20
-	 D4iQag9JxhivIVig2DLTplzAbV9yWq661Fjbx65SSW94HEB46jiotCv2iuFY5wHHllvfD
-	 OWpB7pZ+mlRlTifgvdjrAhO/hhyfaHzXHUAGBSYoxLohFiuuPRFrpSbksOM055utUdw==
+	bh=8omVw135jWpwSsAZoMH+0yvrpfZmbpJV22uE9vHu5po=;
+	b=mxeton5s3dDHm2n+18Mk6Yd9p+evMcTj+XkzkRwHzrDXf6ntTfBtpT8qH8mIxVy5hGC6
+	 TlNL2g+oCDt2LJcs8c+CUwYM30P7nx5QTCrJRQznq53XIWfRn+CD3GbiBt8J1EOdsbRVe
+	 B6Gfv4UytS3QuCdrluqMdoruE0GThsZaVUSRq3VLxJxVSLtnnClLxdYWbC5+4uHocwzxU
+	 +DBJkQfGASCLqZ6S5Es197lztHibB2mDoC4NoCXp9UKZcFSFFid5oCuw++3Vfigr/YLQg
+	 QAqlk8MSwRqt2JTnyAOLKL05qF4otBepQyOAgPeKeK7qRDrGUQPdTlab+sskLgnunhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4Z8fa3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22725606A31A;
-	Tue,  1 Dec 2026 23:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD99606A31A;
+	Tue,  1 Dec 2026 23:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD101F00893;
-	Tue,  1 Dec 2026 23:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4Z8fa3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745331F0089A;
+	Tue,  1 Dec 2026 23:14:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166816;
-	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
+	s=k20260515; t=1796166842;
+	bh=8omVw135jWpwSsAZoMH+0yvrpfZmbpJV22uE9vHu5po=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OFQDjrKM6X7aumwGnX3Sk6H7DOwJRcOxmU9p05TrqLyMdY5f520e7OExcwe7OzklD
-	 lJO+5fU/5WapR6eQZMdIJfTbmGv9VXh9hM2NoGgg5A9kLYKiOYgMvRdJvt/5a/z/i+
-	 X0QBsjeAvvCTO98hU0qSVLo6ycFIwIe+FW1+cdhZ9mPG5g6BrM8URQut5zoJ0RFvXL
-	 VbYsEEAWqimBajliugsTa7tQmegZ8tq8nXFk6gcrOy0TsTo/Rt1tqGgSPBxJyFmt+E
-	 be37GnCXzR8+7YU6NHiKfPllfjw9wzNJYCVS4aByeUXXN0jXDS/4uQwizr12lqO9Cd
-	 tK2I7A4uMZHlg==
-Date: Tue, 1 Dec 2026 17:13:33 -0600
+	b=kV4Z8fa3a78KRXK6HnIv4E8GIPYctT8S4coTrAH31oWGlpkNz16WDWYh8cNMq7h7Q
+	 4fnzgA6PlTFFR4wxk8BXyknPpiG35GrKPE5ygUTilLwD5yK0jEClzlKr2sbwqT/6u1
+	 dcuA0RxIXdc44nuA1kXgW6fklxhhamWJFEzi7HwMkGXcgymCm+7noWmFU5r7+f6QH1
+	 p7gx6k41jmEieoI1DhS4Mg46Ij17nR47uPAd+zeu2wUtesYi6J0/7kvN3D3DVI+pXH
+	 XovAgd5pIAS8k9DeUT54lvWv4HKhW3Wbi3lEhHIXq/WCQks3Fmea7HSVA/saDHD9Fx
+	 Kkk2qkUF6z1GA==
+Date: Tue, 1 Dec 2026 17:14:00 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Michal Simek <michal.simek@amd.com>, Han Gao <rabenda.cn@gmail.com>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	Anup Patel <anup@brainfault.org>, linux-riscv@lists.infradead.org,
-	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Paul Walmsley <paul.walmsley@sifive.com>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
+To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Drew Fustini <fustini@kernel.org>, devicetree@vger.kernel.org,
-	Radu Rendec <radu@rendec.net>,
-	Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Jiri Slaby <jirislaby@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>,
-	Vivian Wang <wangruikang@iscas.ac.cn>
-Subject: Re: [PATCH v4 02/13] dt-bindings: mailbox: add Zhihe A210 AP to E902
- mailbox
-Message-ID: <179616681320.518235.8303667816665137565.robh@kernel.org>
-References: <20261121-a210-scmi-v4-0-4a795a0a9fc9@iscas.ac.cn>
- <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
+	Konrad Dybcio <konradybcio@kernel.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: add ASUS Vivobook S16
+ S3607QA
+Message-ID: <179616683954.519759.496205002010418048.robh@kernel.org>
+References: <20261120201127.90969-1-ingo.kubbilun@gmail.com>
+ <20261120201127.90969-2-ingo.kubbilun@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,25 +63,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
+In-Reply-To: <20261120201127.90969-2-ingo.kubbilun@gmail.com>
 
 
-On Sat, 21 Nov 2026 03:15:48 +0800, Han Gao wrote:
-> The Zhihe A210 has an E902 management core next to its application
-> processors. Each side owns a mailbox block and rings the other side by
-> writing to its slice of the other side's mailbox.
+On Fri, 20 Nov 2026 21:10:52 +0100, Ingo A. Kubbilun wrote:
+> Document the ASUS Vivobook S 16 S3607QA, a laptop based on the
+> Snapdragon X X1-26-100 (X1P42100, Purwa).
 > 
-> The application processors ring E902 through their slice of the E902
-> mailbox. E902 rings back through the application processor mailbox and
-> writes INFO0 or INFO1 there to say which of its two doorbells it rang.
-> The doorbells carry no data, and clients such as SCMI keep their
-> messages in shared memory.
+> Developed with the help of an AI coding assistant (Anthropic Claude),
+> which drafted the changes from the Windows ACPI tables, existing device
+> trees and test logs; reviewed, built and tested on the device by the
+> submitter.
 > 
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> Signed-off-by: Ingo A. Kubbilun <ingo.kubbilun@gmail.com>
 > ---
->  .../bindings/mailbox/zhihe,a210-ap-mailbox.yaml    | 67 ++++++++++++++++++++++
->  1 file changed, 67 insertions(+)
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
