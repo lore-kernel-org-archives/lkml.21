@@ -1,80 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143868;
-	b=jJJYcldrzAp7WGkcf6RCda/VS3ilWl66xsZARkk12jpyr9kMfvgYYNQhirsJLq/laK8E
-	 cTzHaqkd0zPoWxqPtNOZQkpoFj4TD/deIga0okEt3UYCdUvVa3ljElAhfQfxLNCxa1sGN
-	 vIGKIUYFYw3q+aQRU/DUqf+Q0CxkF67rbwkushbmOi71+RLXTYST8LtIYHq4u1C0fBSO8
-	 KYR7mwxP6DIrrw4ai+xo/He/YcKPbGC82R16wQYG3wTdPdPLSqwr4DmL8z9zRvun5R7HH
-	 ipQOtiZWWVkc59E1cgiAFccsRREBXqCOeyog0zKwf9n+TJphb5FJKtvUsWReJKaE47g==
+	t=1796143873;
+	b=2Vg039QaKZS6kFqcqnt+mG/pkTbUcSMUNK0k4zzJfHUG0XwINkyqbIEPeDd8GjKFQmXE
+	 z9PaAOkU8fRGQnNIhwcTn3Nw6/Bz3IN8wGnOVSLUSYRahdoD4uxPLrciaDzJ6PBAZDELR
+	 foBIWK1eKPtU8C0acpJ/N94k+hxwj+j9zzmBCRKqBXx2HTIZAlvYOme2bBF66X/CzfWav
+	 VsgOoQxT+dZ1tNWxGtf2FjzLIibTjsch5v+uC0xcp4OIHa67jzjyc2wfOvNXNzDpbPX8q
+	 DxZxes913ENn14g1FPWuUaFLu2B0Y71d2JorMRmoEJSigc3ImuOVQdi0/YBJaWoOO0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143868;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
-	b=vyDv/LsgU+E5UyuGNGAtdw57LP8jmdaqj/mw3I/8h2SmbOfWhVG9QejfdIsKDBo17RwM
-	 3Z3jDmllukcBrucTpsLVy4oQduKVKNc5CQUKBClXscn7/PbXp1CeeUgRdPkX+GLkS8286
-	 E9VD+7ylNfQMy0obCh5KT55bhBKS/K9PjUxPfCaCjCsi2LXUv2euDRsMOmFL16n1oqC2N
-	 Rebo3AcHKfIXJnujRVC1m29FYvd/d/0p2D+JhPshbBE78gjhLcv3MXJ1CLKlcad7rVQG+
-	 D8z9N9RVCF/8cb4Bww9ZNzXb+L0bV87z8Et+rDWqLkJD1c1EWTf5CchYhJN9+4sRh1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143873;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mXsWg1TRI76EkiomLQ4mgVws/LcoeTfbgpZaZwxfuVA=;
+	b=VO8meelO6Qqhy49RVFzovznRU1w9MwxatGf4pIuhnXGYLVnlSQJqND+yqCLFeUaDo0Oz
+	 IN95wBtp8OH/lEPVnPEQbLvJSyObG8t8NZQTfUd6acpjQUBaIOBIRnSPrUukWly0MoMgU
+	 LcaGgMu0z8dnIkrN8gG5U0m4jrnaz6rHhF7qnXDj0jKVz83vdqbu9nnmmisAy9qKSG72W
+	 y7I4wgT+Ib2QGwT5THjFvQuEDCQ1lpjBnhuEfSH20yeQXKbvcUdjugqEm1BizpTalem2U
+	 +l3L6PT1OKmK9U3n3/U20oFVlyXS7EqAKQfKXjIY2QqOLCZDZiqcndkkd3ksQrHO2Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=mSiqpjSk;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E972A606A32C;
-	Tue,  1 Dec 2026 16:51:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30BC606A322;
+	Tue,  1 Dec 2026 16:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VS2IdoEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1351F000C1;
-	Tue,  1 Dec 2026 16:50:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143867;
-	bh=r5unxtt2h6rr3rG0oZgON/vsAIw+9JRnvSsCJDMSD6c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VS2IdoEiEG0KLswXz6tEe2NE2xsC6rZVHzLLC7jAF4JmXxL+KOmpj+bPO7kTw1CLl
-	 p0TE1LItFrI0QL0r/oZXFCsTasSEqfebvMVo6UeFH3iipSI/itp12eLohfnEiEjOFo
-	 IQt+cnXbYqEsd55KDOJg+nMB8oxm931uOUa/hM+DblF7ecnZcDJdMVPuXy34j91G8L
-	 tWMaiFJAm0dmHrDUixqYP9ZjOJTo8z/M00nvot+sf/XXveypubFtphRHGks8uSNXhk
-	 CwpLTBDYEv5nMVp//2V13cafjo06QMZHCi4Wjby79uO7KgcAaoXNDkwdwogLxdvikN
-	 G6DZAGAeE4/Tg==
-Date: Tue, 1 Dec 2026 16:50:51 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
-	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
-	Alistair Popple <apopple@nvidia.com>, Wanpeng Li <liwanp@linux.vnet.ibm.com>, 
-	Andi Kleen <ak@linux.intel.com>, Kenneth W Chen <kenneth.w.chen@intel.com>, 
-	Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
-	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
-	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
- for PMD sharing
-Message-ID: <aw7zsnRt4sNq3Hqn@gremlin>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=mSiqpjSk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=mXsWg1TRI76EkiomLQ4mgVws/LcoeTfbgpZaZwxfuVA=; b=mSiqpjSkx8VNP3FmzDmBOfNs8I
+	QkUIifGnbas5ahfEPsYqIU+twZVgd/hNnz+Qc4LFvLWzdcU9ptvks2X3OMITj6j2sLvSpKCDkkdT1
+	GixvSpaL5KtxP3KIoLBMwy9LVxMOSpqzUV57i31Dycw4Wy3ZT0OccBpSF3MoCPS7XDRl/VY3EZZZ8
+	D0bY1FsEfjTv/GKos8PsvRX5raxLYoNsYFZaw+KxTnVFo/8S4RJU48tpEmHpfzoBJbjVG9BnJc5rd
+	5Z2LUqgwAn2GlOZ4gz6NmEAGCR799ju3mAJ7J7Ml3godrPfFQLLhrDTfdUhD5yFFsF938oGMAd5tu
+	7m1ZjmF4VAtBGEFUf9CzeTYiZWhr6o9NSvlhYtKeyvZ8j3elXhAF7XP+Gi2f5xGLTF+NUbvOZff71
+	GEZlnHXWbJ8wdjfeutAccPoS39c1ZA7WeLBjqAvkJB5juwEMik5h4EVn58lEsYowjpH+DMUL6lu93
+	M5EtCP2j2/TMlXRJYqfB6tWN;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYR4P-00000000Mdn-0WfK;
+	Tue, 01 Dec 2026 16:51:09 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/5] smb: client: wait for pending mids instead of sleeping 46 seconds
+Date: Tue,  1 Dec 2026 17:50:43 +0100
+Message-ID: <e339c8cb35afd070271bed3b47f323beb9f1078f.1796142565.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796142565.git.metze@samba.org>
+References: <cover.1796142565.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,58 +75,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 11:33:17PM +0100, David Hildenbrand (Arm) wrote:
-> huge_pmd_share() currently only shares the page tables of another VMA if
-> it can read-lock the mmap lock of the corresponding mm. That refuses
-> sharing whenever that mm is write-locked or if the mmap lock is
-> contended.
+If there are still mids on pending_mid_q after the demultiplex thread
+shut down the others, clean_demultiplex_info() did msleep(46000) in
+order to give the waiting threads time to exit, even if they removed
+their mids much earlier.
 
-Is this much of a problem really? I'm not sure this change is really worth
-it?
+Wait on server->response_q for pending_mid_q to become empty instead,
+still with 46 seconds as maximum. delete_mid() and
+cifs_sync_mid_result() wake it up once they removed the last mid
+while the server is exiting.
 
->
-> mprotect() holds the VMA write lock while changing the flags and the
-> page table entries, so let's read-lock only that VMA instead. As we hold
-> i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/client/connect.c   |  4 +++-
+ fs/smb/client/transport.c | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
-Ugh lord :)
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index fa2bfab5e77b..c2999f12af4a 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1187,7 +1187,9 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
+ 		 * response and going ahead and killing cifsd.
+ 		 */
+ 		cifs_dbg(FYI, "Wait for exit from demultiplex thread\n");
+-		msleep(46000);
++		wait_event_timeout(server->response_q,
++				   list_empty_careful(&server->pending_mid_q),
++				   46 * HZ);
+ 		/*
+ 		 * If threads still have not exited they are probably never
+ 		 * coming home not much else we can do but free the memory.
+diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
+index ea1f4fe42ee5..621acb2a47fe 100644
+--- a/fs/smb/client/transport.c
++++ b/fs/smb/client/transport.c
+@@ -113,6 +113,20 @@ void __release_mid(struct TCP_Server_Info *server, struct mid_q_entry *midEntry)
+ 	mempool_free(midEntry, &cifs_mid_pool);
+ }
+ 
++/*
++ * clean_demultiplex_info() waits for the pending mids to
++ * be removed once the server is exiting.
++ */
++static void
++cifs_wake_up_mid_queue_empty_locked(struct TCP_Server_Info *server)
++{
++	lockdep_assert_held(&server->mid_queue_lock);
++
++	if (READ_ONCE(server->tcpStatus) == CifsExiting &&
++	    list_empty(&server->pending_mid_q))
++		wake_up_all(&server->response_q);
++}
++
+ void
+ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ {
+@@ -121,6 +135,7 @@ delete_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 	if (!mid->deleted_from_q) {
+ 		list_del_init(&mid->qhead);
+ 		mid->deleted_from_q = true;
++		cifs_wake_up_mid_queue_empty_locked(server);
+ 	}
+ 	spin_unlock(&server->mid_queue_lock);
+ 
+@@ -804,6 +819,7 @@ int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server
+ 		if (mid->deleted_from_q == false) {
+ 			list_del_init(&mid->qhead);
+ 			mid->deleted_from_q = true;
++			cifs_wake_up_mid_queue_empty_locked(server);
+ 		}
+ 		spin_unlock(&server->mid_queue_lock);
+ 		cifs_server_dbg(VFS, "%s: invalid mid state mid=%llu state=%d\n",
+-- 
+2.43.0
 
->
-> Add vma_trylock_read(), a variant of vma_start_read(), that does not
-> require being called with the RCU read lock held, and will also not drop
-> it itself.
-
-(As discussed off-list)
-
-Hmm you're not adding a variant on vma_start_read(), you're creating a
-completely distinct API for obtaining a VMA read lock, without a fallback.
-
-And one that relies upon the caller getting things right re: dependent
-locks.
-
-And given what we've seen in BPF recently, it turns out people already find
-ways to open-code things to be broken so I fear what they might do with
-this.
-
-Also note that all VMA read locks are trylocks (yes I know a lot of the API
-stuff here is a mess :)
-
-Right now lock_vma_under_rcu() is the way (TM) to get a VMA lock without an
-mmap lock already held. For now I'd like to maintain it as that.
-
-So overall can we drop this patch? It doesn't seem critical and hugetlb
-screwing itself over by being built as a series of hacks-on-hacks seems
-like a hugetlb problem :)
-
-This seems like a perf optimisation rather than a bug fix so I think it's
-safe too.
-
-(Also not really all that worried about making PMD page table sharing less
-likely, that is a cursed broken thing in itself :P)
-
---
-Cheers, Lorenzo
