@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148808;
-	b=D1CkEhf8yrGliu7jXhznKbENaAkZhxnt7a7wDFCjHo7814h2koa4+Pe7AlHLH/rIQ18+
-	 kvXP1auD2F5vkU+Fb3SPmtxT1UglQa4pGXN715xDOuuXQPEydU84LXAt2TZgx/wwCBuJ/
-	 ePjBXGzCipp7HgnwSS0JkVdvN5kt5RvgUJVqwiy1Ruu1b+rmZ3qkTDh9QeVCSc5dMIAd4
-	 GbN5R8qZZgKJA5FAlrgZJzdT7UiLDNBkRR7ooSiAy3KXnCjUENKTRCQ7qZJ8yu1UDKMh0
-	 37O02uM/yiEqAH2EKAAeUjUzWwLjDVPBZajKP91kHNn5L3aD6NEt/1qtnOgndtEjJRw==
+	t=1796148818;
+	b=1s0Snq7WeSB2ALlYE9FD8U3vVkvV6b8krMvZPZ+1R52U3KHGsELxDesmkeVb9v/U6JJK
+	 yT9Sk+AWczbDrWwwM9Lm5AWugCk1t+VAFEq7kF0Sm9GUX35WsJGLKqItxuBSNHdiqPzZU
+	 7rcM8IzODT+gFJaDqFSgDg/o9O7ttVIfW8TMF5cqXJsP9GMxneUuvT1uORxCOCH95H73L
+	 ii8KdanskvR21zg1W5B/Hto+6cGDBHgjX3EgXARltpwphuVYq2jQFrtSiDQRUwlxa5y9j
+	 VNYcLAc/1maSBuSEYiHyPoXngPicPHpoauHmqm4B14cMa0OkL2+9ZwnPrN18lo9JspQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148818;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PLygvvVEjB+mUr3KyL5mNMMqAMP2Z8oCF9sdpoDtDVQ=;
-	b=Lo5tE0bgFsNSkQI3TUqle8MbuNabuALJA6y9JmIxHNFiBHoK6Ve3tZ+zOcEGVzu3TgHa
-	 6+aCCJxep18xTUyWLi7eDaTYhEHOdS91vnfQW8W4Wsx2yypdLY54sO9QA9p7LuXRicgUz
-	 nQu0ZfftdND28CUKYKHYTb6/vKQq9BMxDs/wATm1Ka03F/Xmznd8sphYseA9VjB+5ClhK
-	 V2azo0Wa6+u9wnabvwBP9gJ2FRGoe1YWfza800cch6PvT2SEo27LKu0ZfYmue9X0L/JGm
-	 EEbV0f4DNmJrOsfv7AacDC3hemb/zAmBEK7E35TN3yTAuIdPmz2XS1QheqYLCkoP8+g==
+	bh=BamQN0Ehqf+6AnxhkEeUne8fJ47Ez8kHC6lXRvcbLr0=;
+	b=zhjvQ3TU2mnUtLR+m/ua0qPs3yn0yrCMvHgQ0OFFrKJylZVn6osMj2clMh6g563P8UQU
+	 pRTF4+pqyWqouS54q2RNtVSMq25CiigRQh4f9yeJBbU0NobTu5qFRzWyiC1qlDBQbyXZU
+	 r7FCfWfmqddRU0J/8olfnc3/OcWfkQKCf8DxoI939urO6gN5sOx4VO+mCDK2STBQb0kiH
+	 cUsZLZUBbXF5Jc+1OERfZUkj0MQ9JHP7s+ir6oCnlQm+j8YxlQF8SK3U2MZgXSdnMMjGl
+	 qu2GrCfrqHCjKzvxBibdqm5X+PGp3O7CuCJ4SbzIgrTB5sRWohZTfeAlK7FZ2EDrwWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQsJseI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="guo/3wCQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0827C606A31A;
-	Tue,  1 Dec 2026 18:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E8CFE606A31A;
+	Tue,  1 Dec 2026 18:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chQsJseI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C543A1F00898;
-	Tue,  1 Dec 2026 18:13:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guo/3wCQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DDD561F000C1;
+	Tue,  1 Dec 2026 18:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148807;
-	bh=PLygvvVEjB+mUr3KyL5mNMMqAMP2Z8oCF9sdpoDtDVQ=;
+	s=k20260515; t=1796148817;
+	bh=BamQN0Ehqf+6AnxhkEeUne8fJ47Ez8kHC6lXRvcbLr0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=chQsJseI/yPn97+tYP5wJu3cj5epoMAdL7ckL/y1iGFTGt4ba/BRxT2JwZ0/M/VhD
-	 /3UDwCa1mT1Bon4pmuS1RyKYgwjDgTA7jjSmcclw5I04haRKkoMYzq8SztwVZfPkr0
-	 0Wzm6dwQ1QxnZ5/MHGtlc6f48C1tvbQorJpZrOSaHmSsgfYphHCaeznJd9KPXLWvs9
-	 8nLXujfnydl8sH0bWne/2apdpDlYoepGGt/27OghiWRq5N/qjb9y+53ftavnC3topn
-	 BNEjTnZcJEPYfhus4lltAn22ihebIe6XLi4Irhzmlj6IwWcUqdR16zwQT6cLbkDZ7L
-	 N10AVfeCYC4/g==
-Date: Tue, 1 Dec 2026 18:13:23 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Charles Perry <charles.perry@microchip.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Romain Caritey <romain.caritey@microchip.com>,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: interrupt-controller: document
- Microchip PIC64-HPSC/HX NVM intc
-Message-ID: <20261201-civil-scrap-ac3460e2623c@spud>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-0-e87ed786dc1b@microchip.com>
- <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-1-e87ed786dc1b@microchip.com>
+	b=guo/3wCQ/BPk1tc852HvoPn7ollxau7pVKG9sKlYPHhWi067VFnRWQ5Rm2RhnJG8o
+	 enONB9C/+AsG9jYjhXsULodBpdWp8tkiEHtsV8CzIMXrfpr635vTWxKI0kJDYa0xrE
+	 7+ci6AlXQvsrzbkyC+SRpXH1DN3IIPZHwZKInM1zeGyySw+oobwyvGBs/wbgwhrsOq
+	 LSMtNeq0Y6OOQWaIUts5TCIIAf6NvipGi8ro9ShBgoorLLwH/haTHGvX7+75M6w5PS
+	 s9mHbmyGv/M18nz6wzbaZ0D0cXKl36YBhfmzdZ/JXwMx+OV2Y4t4+8QMSqrJrRp65R
+	 YLQQFSQFUKiEQ==
+Date: Tue, 1 Dec 2026 20:13:33 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: Jens Wiklander <jenswi@kernel.org>, linux-arm-msm@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org,
+	linux-integrity@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>,
+	Sumit Garg <sumit.garg@kernel.org>, Peter Huewe <peterhuewe@gmx.de>,
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Subject: Re: [PATCH v5 0/3] Add TPM support via Qualcomm TEE TPM TA
+Message-ID: <aw8OTXExfMRw3xPs@kernel.org>
+References: <20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com>
+ <9823faad-5ead-4a20-aa30-d887b2b6cc63@oss.qualcomm.com>
+ <aw2nAsAvYvMolv3X@kernel.org>
+ <6a053fc8-d646-418c-b885-23876b617921@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,126 +62,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="AN1FvCT+igARDRkM"
-Content-Disposition: inline
-In-Reply-To: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-1-e87ed786dc1b@microchip.com>
-
---AN1FvCT+igARDRkM
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <6a053fc8-d646-418c-b885-23876b617921@oss.qualcomm.com>
 
-On Tue, Dec 01, 2026 at 11:06:26AM -0500, Charles Perry wrote:
-> Microchip PIC64-HPSC features 4 NVM subsystems, each composed of a NAND,
-> xSPI and pflash controller. PIC64-HX features 2 NVM subsystems, each
-> composed of the same controllers as for PIC64-HPSC, with the addition of =
-an
-> eMMC/SD controller.
->=20
-> For each of these SoCs, the interrupts of each of the NAND, xSPI and
-> eMMC/SD controllers go through a local NVM interrupt controller which then
-> connects to the APLIC.
->=20
-> Document PIC64-HPSC/HX NVM interrupt controller.
->=20
-> Signed-off-by: Charles Perry <charles.perry@microchip.com>
-> ---
->  .../microchip,pic64hpsc-nvm-intc.yaml              | 59 ++++++++++++++++=
-++++++
->  1 file changed, 59 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/interrupt-controller/micro=
-chip,pic64hpsc-nvm-intc.yaml b/Documentation/devicetree/bindings/interrupt-=
-controller/microchip,pic64hpsc-nvm-intc.yaml
-> new file mode 100644
-> index 000000000000..3c5241a6724f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interrupt-controller/microchip,pi=
-c64hpsc-nvm-intc.yaml
-> @@ -0,0 +1,59 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/interrupt-controller/microchip,pic64h=
-psc-nvm-intc.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Microchip PIC64-HPSC/HX NVM interrupt controller
-> +
-> +maintainers:
-> +  - Charles Perry <charles.perry@microchip.com>
-> +
-> +description:
-> +  The PIC64-HPSC/HX NVM interrupt controller is an on-chip controller th=
-at
-> +  aggregates interrupts from the xSPI, NAND and eMMC/SD controllers.
-> +
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: microchip,pic64hpsc-nvm-intc
-> +      - items:
-> +          - const: microchip,pic64hx-nvm-intc
-> +          - const: microchip,pic64hpsc-nvm-intc
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  "#interrupt-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-controller
-> +  - "#interrupt-cells"
+On Tue, Dec 01, 2026 at 10:45:18AM +0530, Kuldeep Singh wrote:
+> >> Hi Jens,
+> >> FYI, The dependent series[1] and this series both are now in ready to
+> >> pick state.
+> >>
+> >> [1]
+> >> https://lore.kernel.org/lkml/20261105-qcom_uefisecapp_migrate_qcomtee-v6-0-c7d68ce05c51@oss.qualcomm.com/
+> >>
+> >> -- 
+> >> Regards
+> >> Kuldeep
+> >>
+> > 
+> > I thought that I ack these and they get pulled through tee tree? Not
+> > sure what is expected but this looks TEE patch dominated.
+> 
+> Hi Jarkko,
+> Yes, you R-b'ed series[1] and this is expected to be picked from TEE
+> tree due to the dependencies. Likewise you highlighted in older
+> thread[2] too.
+> 
+> Jens will be able to collect your R-b tags while picking the series as
+> b4 will auto populate it. If needed I can send next rev with tags added.
+> 
+> [1] https://lore.kernel.org/all/awBEwJf3CIjTvtid@kernel.org/
+> [2] https://lore.kernel.org/all/athuhfkfGPZp_YXT@kernel.org/
 
-Is this block actually unclocked? Otherwise, it seems fine to me.
+OK, just sanity checking :-) Great.
 
-Cheers,
-Conor.
+> 
+> -- 
+> Regards
+> Kuldeep
+> 
 
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +    bus {
-> +        #address-cells =3D <2>;
-> +        #size-cells =3D <2>;
-> +
-> +        nvm_intc: interrupt-controller@4001c020000 {
-> +            compatible =3D "microchip,pic64hpsc-nvm-intc";
-> +            reg =3D <0x400 0x1c020000 0x0 0x518>;
-> +            interrupts =3D <80 IRQ_TYPE_LEVEL_HIGH>;
-> +            interrupt-controller;
-> +            #interrupt-cells =3D <1>;
-> +        };
-> +    };
->=20
-> --=20
-> 2.53.0
->=20
->=20
-
---AN1FvCT+igARDRkM
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8OQAAKCRB4tDGHoIJi
-0vaYAP4/NKbv4lfUrK8B8BkPJx06sOQ3+DslkrB77Yi72GUQwgEA/HZodFWKCH3e
-xpV8jwqe8bk+e4jEZXkXJKQXFNXfyAI=
-=1S3Z
------END PGP SIGNATURE-----
-
---AN1FvCT+igARDRkM--
+Br, Jarkko
