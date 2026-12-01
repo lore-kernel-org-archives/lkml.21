@@ -1,83 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116568;
-	b=JOXtfND4LTi4qihhYC5QFESDI2hX1rOA6pJ0JpUdvIz2dIaun1Oc0KdA9jZGZjMPsaBV
-	 cCwAyuzoExWj985XhhJFU4XnJvHLR+zeXIikeiBP63HvT7Q4JSpngfN4neMgkCtvBFq6+
-	 qqiIKz2eA7TFOid94oxmvEXiHPSY+j6u6RDaFGAZIK/A3Ia2PRtGYlDEhL5vTVFKcXqeH
-	 Bjw6CuJ+FWhHqfEDoIvbMJE308UVoypw5cRrw2JgZlgWd8RCcJPwW2y2JnDFihG8ShEu7
-	 Bt3l3HLqXKZsc7r+otau7eG/1w/Sz6azEKRTqhV2rRL/ZzkxH384+tlW66i+Xv907MA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116568;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7DhQ/kKyxzT2Zlg0fWpuH3tsqsdQjpZQ5/L8mkxIfDc=;
-	b=Bk7c0yQBnyXIB8JewvUGVdNTZqDelDGm/t9jyAjBgc8qiNnxqYMckxEuXuKRqCog7wXn
-	 t51VwOOWOltOdLU5jyavuYjhlNN7LY5kRQ+XJnoxCCliIRSaDE+llQwRaeQu4KI9lFhq+
-	 0iNvRgbRjWCsl86IVK5tCdB0U/QzlEfBks5yJsXm7+XCbjDV3xtSeMwohlsio0QWxoCCQ
-	 fcJPqzcwCbenH7zuLTsrJvEWO44ha8cZzHtbuRBO0zN1i5kyC/f5fTejbM27r9wex0Sno
-	 XNCt4JSmgQoDl0x3H0tDy0O6Dx52Ibz1ZZKmam6+B06LXkHpMz6ZmolrND7mNknPaJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redadmin.org;
-	spf=pass smtp.mailfrom=redadmin.org;
-	dkim=pass header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b=eJTE1bmd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=222.228.43.154
-Received: from www.redadmin.org (bc043154.ppp.asahi-net.or.jp [222.228.43.154])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.134
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796116582;
+	b=ZNRLdSlunEpD3V/TAk+Jqcb6xddDTJ14KF7xA3qvBZD4esrYJ/WEJlea2H/gUJOMCoWX
+	 orGF34xSvil2OxZfG1ozALhDno01PiFl5FODje48pADm3z+k8+nF3GRZ8I+IaoDA7DFAf
+	 t68m/vvRMOxRViGYtOyJLNkrx2gePDcyRsTnrgBKkPJsOcPApTCIsHGUU0zY687JQ/avk
+	 9P3twDlRX2cyCD9dNLC8/sUeQxkMwJvjci7dyj/dJzgmM5lkJbClNHrCKD+9JY7E7y+I6
+	 WtifBp7nlazezR7k0PYNcmQ0Kc7wcyl0QX4T96kRdTdEi/fuhv97VikeOv5RZpOZbNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116582;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=D0dpUx6vDT/OelfUY4jm3A/MzYDbXPGa7qA+5Juk+HA=;
+	b=HP0c2c5ETyk6CAxsDeGbNG3qWbR4DLUE0Nza33EDMEPsZUzoKUK5Dc4Drp8dYWDiagPF
+	 vX42iWkEnd2yL84hhLm0Z80RBk+Or2pOeXB0dCCplVzgd7LxgJQKeeMXyMy/gVknsMrrD
+	 a2aEMJfoFQnofz0Sl2x5fuK472sTtnBNbigu/WjhG/2mW4Cl0gsd07wT9VLs7A/Zs8rei
+	 yeLwPVkRBWIKXQB6ASxDCAHZ/87pEB0vdmwUFDVPJHgytmAg6/UMZPD/59rUHmycm7tnc
+	 i85NpDYnZlAvmwbVxXM8YMFyoZnGJLcFWmZ7jRWU9ARx43+RXG+8VhWIEjsY3UlvvOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=easystack.cn;
+	spf=pass smtp.mailfrom=easystack.cn;
+	dkim=pass header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=SuAZY1xt;
+	arc=none smtp.remote-ip=103.209.128.134
+Received: from mail-m128134.netease.com (mail-m128134.netease.com [103.209.128.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32171606A320;
-	Tue,  1 Dec 2026 09:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32171606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=redadmin.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redadmin.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CF1606A329;
+	Tue,  1 Dec 2026 09:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CF1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=easystack.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=easystack.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redadmin.org header.i=@redadmin.org header.a=rsa-sha256 header.s=20231208space header.b=eJTE1bmd
-Received: from localhost (localhost [127.0.0.1])
-	by www.redadmin.org (Postfix) with ESMTP id 3231C109F2891;
-	Tue,  1 Dec 2026 18:15:59 +0900 (JST)
-X-Virus-Scanned: amavis at redadmin.org
-Received: from www.redadmin.org ([127.0.0.1])
- by localhost (redadmin.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kGP7A6x39fYe; Tue,  1 Dec 2026 18:15:55 +0900 (JST)
-Authentication-Results: www.redadmin.org; arc=none smtp.remote-ip=127.0.0.1
-ARC-Seal: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256; cv=none;
-	t=1796116555;
-	b=Ie3sIqMAYhvr03xGM5oYV5K1+iFGF3TADa95KJw6WdO0cgY77mMQoD8o13LORwvRjxkQ
-	 STFLKsBD3VmURrUrgJCYHfCbTtYpkHgkNEeOa0O/bmKKH6/S/8u/Qw9ZiXV6hnApx5jSa
-	 5vPdSfkrny2jj/M59uQiOxJ9Jh4ZRerDqg=
-ARC-Message-Signature: i=1; d=redadmin.org; s=20231208space; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796116555;
-	h=DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7DhQ/kKyxzT2Zlg0fWpuH3tsqsdQjpZQ5/L8mkxIfDc=;
-	b=szavecopHMncYzRNIG2Av+/n6Ehe2YCIyt4Ax7BaOw3wPng+5ReE675CfZJnpDbQtMUr
-	 dB+3G7A4qDzx9muNOyKc5k5nVODf+yf2AzghiyZxts55BqpsAnGDyDQtEP7zYXuf2ws5n
-	 7eIMyLJeAk4VzFwbpX3vGtHKMA/ITvSy3E=
-ARC-Authentication-Results: i=1; www.redadmin.org; 
-	arc=none smtp.remote-ip=127.0.0.1
-Received: by www.redadmin.org (Postfix, from userid 1000)
-	id 8D103109F288D; Tue,  1 Dec 2026 18:15:55 +0900 (JST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 www.redadmin.org 8D103109F288D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redadmin.org;
-	s=20231208space; t=1796116555;
-	bh=7DhQ/kKyxzT2Zlg0fWpuH3tsqsdQjpZQ5/L8mkxIfDc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=eJTE1bmdYdH2itP8Yl0qHY1zUdPDKes0m5ZGtkrZe7NCLFkMmT913JQfzBP9I6xqs
-	 86OF0kQX0ppVOrZMvSZqdbDMVDAepEcjemP2yUrzwYHXZdrjh+EGp4wIDiovgSlVba
-	 tpVjXHfqI/XUO3UsqH/poksUXauEVRBMeqU4j4/8=
-From: Akiyoshi Kurita <weibu@redadmin.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Akira Yokosawa <akiyks@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-doc@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=easystack.cn header.i=@easystack.cn header.a=rsa-sha256 header.s=default header.b=SuAZY1xt
+Received: from chenfan-ThinkPad-P1-Gen-4i.. (unknown [218.94.118.90])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 265414dfe;
+	Tue, 1 Dec 2026 17:16:09 +0800 (GMT+08:00)
+From: Chen Fan <fan.chen@easystack.cn>
+To: colyli@fygo.io
+Cc: linux-bcache@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Akiyoshi Kurita <weibu@redadmin.org>
-Subject: [PATCH v1] docs: submitting-patches: fix literal block markup
-Date: Tue,  1 Dec 2026 18:15:52 +0900
-Message-ID: <20261201091552.1462625-1-weibu@redadmin.org>
-X-Mailer: git-send-email 2.52.0
+	Chen Fan <fan.chen@easystack.cn>
+Subject: [PATCH v2 1/1] bcache: fix use-after-free when waiting for dirty-init threads
+Date: Tue,  1 Dec 2026 17:16:02 +0800
+Message-ID: <20261201091602.3003132-1-fan.chen@easystack.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,42 +54,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa230e3dd920229kunmea96aaba26084f
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFJQjdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGRlLVhlNQkxIH0JNQ0JJTlYVFA
+	kWGhdVGRETFhoSFyQUDg9ZV1kYEgtZQVlJSkNVQk9VSkpDVUJLWVdZFhoPEhUdFFlBWU9LSFVKS0
+	lPT09IVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=SuAZY1xtwH47OsJv2jey+TrgvKMsP/4XwbPZxOBKBStp5CQudvWUFfa3w7BR7JorDE86Hy4CXK30woEL/vgGlxWc99Zn5xqMvs7wKfEa7FfgXUYN5YOXKsCGNpqzKSUzlkiWizjFJ2bzWvQsr/CpZCOgppjHUD9q5EAZNam8Qr8=; s=default; c=relaxed/relaxed; d=easystack.cn; v=1;
+	bh=D0dpUx6vDT/OelfUY4jm3A/MzYDbXPGa7qA+5Juk+HA=;
+	h=date:mime-version:subject:message-id:from;
 
-Use double colons to introduce the two literal blocks in
-the From Line section.
+We use multiple threads to count dirty sectors in parallel (read-only).
+bch_sectors_dirty_init() waits for the last dirty-init thread to set
+state.started to 0.
 
-This makes the code examples explicit reStructuredText
-literal blocks, as suggested by Akira Yokosawa.
+However, after the last thread sets state.started to 0 but before it calls
+wake_up(&state->wait), bch_sectors_dirty_init() may observe started == 0,
+return from wait_event() directly, and free local variable state.
+The subsequent wake_up(&state->wait) then accesses freed memory, because
+bch_sectors_dirty_init() has already exited.
 
-Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
+Fix this by using a completion to wait for all dirty-init threads, so that
+no dirty-init thread can still access state after the wait completes.
+
+This issue was triggered in our environment with the following stack:
+------------[ cut here ]------------
+[30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+[30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Tainted: G  6.6.0-98.0.0.90.aarch64 #1
+[30433.718972] Call trace:
+[30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+[30433.729401]  __wake_up_common_lock+0xbc/0x118
+[30433.735050]  __wake_up+0x20/0x38
+[30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+[30433.746169]  kthread+0xf0/0x108
+[30433.750583]  ret_from_fork+0x10/0x20
+[30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+      ---[ end trace ]---
+
+Signed-off-by: Chen Fan <fan.chen@easystack.cn>
 ---
- Documentation/process/submitting-patches.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/md/bcache/writeback.c | 38 +++++++++++++----------------------
+ drivers/md/bcache/writeback.h | 10 +--------
+ 2 files changed, 15 insertions(+), 33 deletions(-)
 
-diff --git a/Documentation/process/submitting-patches.rst b/Documentation/p=
-rocess/submitting-patches.rst
-index fbd549fc6a5d..23b63882b6bf 100644
---- a/Documentation/process/submitting-patches.rst
-+++ b/Documentation/process/submitting-patches.rst
-@@ -725,7 +725,7 @@ From Line
- ^^^^^^^^^
-=20
- The ``from`` line must be the very first line in the message body,
--and has the form:
-+and has the form::
-=20
-         From: Patch Author <author@example.com>
-=20
-@@ -736,7 +736,7 @@ the patch author in the changelog.
-=20
- The author may indicate their affiliation or the sponsor of the work
- by adding the name of an organization to the ``from`` and ``SoB`` lines,
--e.g.:
-+e.g.::
-=20
- 	From: Patch Author (Company) <author@example.com>
-=20
---=20
-2.52.0
+diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writeback.c
+index 4b237074f453..450685115670 100644
+--- a/drivers/md/bcache/writeback.c
++++ b/drivers/md/bcache/writeback.c
+@@ -12,6 +12,7 @@
+ #include "debug.h"
+ #include "writeback.h"
+ 
++#include <linux/completion.h>
+ #include <linux/delay.h>
+ #include <linux/kthread.h>
+ #include <linux/sched/clock.h>
+@@ -904,8 +905,7 @@ static int bch_root_node_dirty_init(struct cache_set *c,
+ 
+ static int bch_dirty_init_thread(void *arg)
+ {
+-	struct dirty_init_thrd_info *info = arg;
+-	struct bch_dirty_init_state *state = info->state;
++	struct bch_dirty_init_state *state = arg;
+ 	struct cache_set *c = state->c;
+ 	struct btree_iter_stack iter;
+ 	struct bkey *k, *p;
+@@ -953,12 +953,7 @@ static int bch_dirty_init_thread(void *arg)
+ 	}
+ 
+ out:
+-	/* In order to wake up state->wait in time */
+-	smp_mb__before_atomic();
+-	if (atomic_dec_and_test(&state->started))
+-		wake_up(&state->wait);
+-
+-	return 0;
++	kthread_complete_and_exit(&state->done, 0);
+ }
+ 
+ static int bch_btre_dirty_init_thread_nr(void)
+@@ -975,8 +970,9 @@ static int bch_btre_dirty_init_thread_nr(void)
+ 
+ void bch_sectors_dirty_init(struct bcache_device *d)
+ {
+-	int i;
++	int i, launched = 0;
+ 	struct btree *b = NULL;
++	struct task_struct *thread;
+ 	struct bkey *k = NULL;
+ 	struct btree_iter_stack iter;
+ 	struct sectors_dirty_init op;
+@@ -1014,9 +1010,8 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+ 	state.total_threads = bch_btre_dirty_init_thread_nr();
+ 	state.key_idx = 0;
+ 	spin_lock_init(&state.idx_lock);
+-	atomic_set(&state.started, 0);
+ 	atomic_set(&state.enough, 0);
+-	init_waitqueue_head(&state.wait);
++	init_completion(&state.done);
+ 
+ 	for (i = 0; i < state.total_threads; i++) {
+ 		/* Fetch latest state.enough earlier */
+@@ -1024,23 +1019,18 @@ void bch_sectors_dirty_init(struct bcache_device *d)
+ 		if (atomic_read(&state.enough))
+ 			break;
+ 
+-		atomic_inc(&state.started);
+-		state.infos[i].state = &state;
+-		state.infos[i].thread =
+-			kthread_run(bch_dirty_init_thread, &state.infos[i],
+-				    "bch_dirtcnt[%d]", i);
+-		if (IS_ERR(state.infos[i].thread)) {
++		thread = kthread_run(bch_dirty_init_thread, &state,
++				     "bch_dirtcnt[%d]", i);
++		if (IS_ERR(thread)) {
+ 			pr_err("fails to run thread bch_dirty_init[%d]\n", i);
+-			atomic_dec(&state.started);
+-			for (--i; i >= 0; i--)
+-				kthread_stop(state.infos[i].thread);
+-			goto out;
++			break;
+ 		}
++		launched++;
+ 	}
+ 
+-out:
+-	/* Must wait for all threads to stop. */
+-	wait_event(state.wait, atomic_read(&state.started) == 0);
++	/* Wait for all threads to finish accessing state. */
++	for (i = 0; i < launched; i++)
++		wait_for_completion(&state.done);
+ 	rw_unlock(0, b);
+ }
+ 
+diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writeback.h
+index 31df716951f6..1ebd7e26ed25 100644
+--- a/drivers/md/bcache/writeback.h
++++ b/drivers/md/bcache/writeback.h
+@@ -28,22 +28,14 @@
+  */
+ #define WRITEBACK_SHARE_SHIFT   14
+ 
+-struct bch_dirty_init_state;
+-struct dirty_init_thrd_info {
+-	struct bch_dirty_init_state	*state;
+-	struct task_struct		*thread;
+-};
+-
+ struct bch_dirty_init_state {
+ 	struct cache_set		*c;
+ 	struct bcache_device		*d;
+ 	int				total_threads;
+ 	int				key_idx;
+ 	spinlock_t			idx_lock;
+-	atomic_t			started;
+ 	atomic_t			enough;
+-	wait_queue_head_t		wait;
+-	struct dirty_init_thrd_info	infos[BCH_DIRTY_INIT_THRD_MAX];
++	struct completion		done;
+ };
+ 
+ static inline uint64_t bcache_dev_sectors_dirty(struct bcache_device *d)
+-- 
+2.43.0
 
