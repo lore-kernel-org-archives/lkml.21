@@ -1,170 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132161;
-	b=uDMG8BQc5SJplfUA+zzWd9HrWMxjG2pL8YuA6zhqMR5wBa1/57XusBbS0y7B1bzj8T8B
-	 Z5eDaalMLtZ9Gdq7FzcIRIfwi2YR+eqvBBS+XgTrrmkpd+KYDpO2xerMDYA+y0eVKuTi8
-	 YWqAbTrxAzD1UcxN48M1GoMYyIRQ564tOmJz6s/O7IwAsU4Bq4TB1ZNsFzqyNWZpHjSyl
-	 zooTMzZMvKYyB59W2Nw0AHuycezQMC8iTyWSoqDd/7ot8Lj1DNTku1Bpa/6AQIe2X3yaO
-	 WUa7aaP57ti6cozg2G8i3aZ71zuHpvrOtAUDKQyGDfPkFSW1UTO+FKD0GjkergUK9Ww==
+	t=1796132167;
+	b=M3rghxAsY+9SY+X5Edw6V0sKgGbKe6mrty0+WCrnSC0v4/Yteew5cxg2qaxVfjINgpf6
+	 3T/Yu9tWnO8L8GJV0CLpceqW2XIKvSlqqgZzLItTzp4eAOXFo56+cnX3Zo+75Rik/aifN
+	 HZFVUm1Kp+5peixwT69f3wW2O8qjO6ncI1NTQOCiDsgdcZeQzo3tQ5tig8C72bKbRCg0/
+	 jZnHwqa/rdx/1SiKCn7iXWDixQL7Lk23Iv6f0BDwL96Uk3g9pOqtF/3cgCBrZnX+S5k9h
+	 wyGHUx6iclg9xpx/zKwEEkDxncXHAXq5lX6x1E4gQC44MWLLqJeGPCNb47eg5LTxOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132161;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:In-Reply-To:
-	 References:From:Date:Subject:To:Cc;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=;
-	b=b5mD0D1NC7SZni4cuqTwkCllwNf5yJPHdN93vcQJ02H0joVqGVh9im83MvDRcGwe8oQA
-	 URNUVDTL0T0jlLmOAlO7H+fK++Q+Wud8MyZ5JFucG5gk0WTA5iP30pNXgb/NuIeBbUuGz
-	 OfHsqAGuRUgZmic2UBEYNJrp8zDou/ltRq6UKFty6g5awv2FyEw3mTBNLjfkHri6gh0dy
-	 5jdy4pvE44RNRwCnLMclPDlxg3THM41m6lx2JUJyGUocHEbT0A2cs5s7TrkMSyW/35Dus
-	 7btliHng4GX8P7p39OHE22IuDwV0oYokCjDtA4RGacOV3Smo5g/z5RDz8qJWmf1RP9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132167;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rQfR7vpC9pV4yOhF9yGvTDzX6J78SuIeCTcDBof+DLY=;
+	b=LVEBGkBOv9W6CdJDajoNh7+0WdisLijDt1jO1EvxgoKLREjUKfTs3/35yCLiDSz5Vz2d
+	 YVoQICJJlW+A8oSZ/DtCm5piR9i1RsMX6Im/C7CxaKQzdxght4TERBLWyscnrjZFeB3aS
+	 b7REcm563apiy6P8rO+3whbkGYqv3aPaZL76ynPaXzVA+mRuoSjaCtjWRsDY+GFMl7SCn
+	 fLD2u0uXdAs8YXJLpZ0aa7uZvlaGQFxaV5Qk374GylNgUKZM4Km5UL3u1ZQ6cH/7ynGUI
+	 6d2mRHqc3qMPrbkb2/WClOXBDrx+1zA+XXDmcRHOIuK8U/o9iUeIqimUbgj3g7f2RDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TV6KGYix;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7888606A33B;
-	Tue,  1 Dec 2026 13:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7888606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660AD606A69D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:36:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
-	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
-	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
-	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
-	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
-	FPUs0tFg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHn-1JYi;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:10 +0300
-Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TV6KGYix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46F11F00927;
+	Tue,  1 Dec 2026 13:36:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796132166;
+	bh=rQfR7vpC9pV4yOhF9yGvTDzX6J78SuIeCTcDBof+DLY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TV6KGYixnSVbAfo4WjZdLtPayObnhLhzCKANb5VOIDu0j9666yNdV+/wX7c2SWbE4
+	 qt9XW1hnx25jilv47ex37a6+397cJjt3HbAqABbshemvaN1ePerCdbpl3LBQqurXwM
+	 LgQaEZNVA75CZHexoKG47jfNgeAax9iQiR6VshIn+upy8oC65YSfLRvc59lhDYLXhz
+	 q+yftZFGYu32YR7PGNk7c8tYwXRWk9jpTqblw/keNtAOOLLnt/oC24TYEc1KLLtNrV
+	 /LpHwlh+YKxOfGg5HCQms9o41VEtzHw39YdIZ82MphAcPjtnMUCuC7hcRWTjkbpXvN
+	 +Sw9w4Kdeh1kA==
+Date: Tue, 1 Dec 2026 13:36:02 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 RESEND] mm/secretmem: Keep locked memory accounting
+ until inode eviction
+Message-ID: <aw7M4utOwkNBLBFX@gremlin>
+References: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -173,81 +57,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
 
-hfs_iget() returns NULL both for a catalog record that is neither a
-file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
-that into -EACCES and hfs_fill_super() into -EINVAL.
+On Mon, Nov 30, 2026 at 12:20:21PM +0900, Baek Kyu, Kim wrote:
+> A secretmem inode can outlive its original file. An O_PATH descriptor
+> opened through /proc/self/fd keeps the inode and its unevictable folios
+> alive after the mapping and original descriptor are closed. The file
+> release path nevertheless drops the locked-memory charge, allowing the
+> same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
+>
+> Move private-state and locked-memory accounting cleanup to inode eviction,
+> after truncating the page cache. Keep secretmem_users active over the same
+> lifetime so the hibernation guard covers retained secret pages.
+>
+> Initialize private state after creating the secure inode. The filesystem
+> root and an inode evicted before state attachment have no private state,
+> so skip private cleanup in those cases. Once state is attached, iput()
+> handles file-creation failures and releases the user reference on eviction.
+>
+> Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
+> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-Return ERR_PTR(-EIO) for the unexpected record type, the error
-hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
-failed iget5_locked(), and pass the error on in both callers, so that
-hfs_iget() can forward the error of iget5_locked() once that returns
-ERR_PTR().
+Looks reasonable so:
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
----
- fs/hfs/dir.c   | 2 --
- fs/hfs/inode.c | 8 +++++---
- fs/hfs/super.c | 4 +++-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
-index f6b97da19788..b6b8945712a9 100644
---- a/fs/hfs/dir.c
-+++ b/fs/hfs/dir.c
-@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
- 			inode = ERR_PTR(res);
- 	} else {
- 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
--		if (!inode)
--			inode = ERR_PTR(-EACCES);
- 	}
- 	hfs_find_exit(&fd);
- 	return d_splice_alias(inode, dentry);
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 7e590e1308ea..b836b2f8d544 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
-  *
-  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
-  * the catalog B-tree and the 'type' of the desired file return the
-- * inode for that file/directory or NULL.  Note that 'type' indicates
-+ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
-  * whether we want the actual file or directory, or the corresponding
-  * metadata (AppleDouble header file or CAP metadata file).
-  */
-@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
- 		cnid = be32_to_cpu(rec->file.FlNum);
- 		break;
- 	default:
--		return NULL;
-+		return ERR_PTR(-EIO);
- 	}
- 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
--	if (inode && (inode_state_read_once(inode) & I_NEW))
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
- 	return inode;
- }
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 7abc0e61a222..809da672fb0f 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	res = -EINVAL;
- 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
- 	hfs_find_exit(&fd);
--	if (!root_inode)
-+	if (IS_ERR(root_inode)) {
-+		res = PTR_ERR(root_inode);
- 		goto bail_no_root;
-+	}
- 
- 	if (is_bad_inode(root_inode)) {
- 		iput(root_inode);
--- 
-2.56.1
+> ---
+> Resend: the previous v4 delivery wrapped the diff; no code changes.
+>
+> Link to previous v4: https://lore-kernel.gnuweeb.org/lkml/CAGDrb2WMTPt2Aj30TtUPyWn_VtUaaTmpmphERgdWLY-9zY80NA@mail.gmail.com/
+>
+> Changes in v4:
+>   - Restore private-state allocation after secure inode creation.
+>   - Explain why inode eviction can encounter a NULL private state.
+>
+> Link to v3: https://lore-kernel.gnuweeb.org/linux-mm/179586776810.146060.16432032400935006500.c113-v3@gmail.com/
+>
+> On arm64 QEMU/KVM, an 8 KiB RLIMIT_MEMLOCK allowed the original kernel
+> to fault a third 4 KiB secretmem page while O_PATH retained two pages.
+> This patch rejected that fault until the last O_PATH reference closed.
+> Injected security-init, state-allocation, and file-allocation failures
+> returned the expected errors and released attached state at inode eviction.
+> The hibernation guard remained active while O_PATH retained the inode.
+> W=1 used KCFLAGS=-Wno-error for unrelated GCC 16 warnings; secretmem.c
+> had none. KASAN, lockdep, a full hibernation cycle, and long-running
+> concurrency were not tested.
+>
+>  mm/secretmem.c | 30 +++++++++++++++++-------------
+>  1 file changed, 17 insertions(+), 13 deletions(-)
+>
+> diff --git a/mm/secretmem.c b/mm/secretmem.c
+> index b3f79ad56..706ef6e1b 100644
+> --- a/mm/secretmem.c
+> +++ b/mm/secretmem.c
+> @@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv(struct inode *inode)
+>  	free_uid(state->user);
+>  	kfree(state);
+>  	inode->i_private = NULL;
+> -}
+> -
+> -static int secretmem_release(struct inode *inode, struct file *file)
+> -{
+>  	atomic_dec(&secretmem_users);
+> -	secretmem_destroy_inode_priv(inode);
+> -
+> -	return 0;
+>  }
+>
+>  static int secretmem_mmap_prepare(struct vm_area_desc *desc)
+> @@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_struct *vma)
+>  }
+>
+>  static const struct file_operations secretmem_fops = {
+> -	.release	= secretmem_release,
+>  	.mmap_prepare	= secretmem_mmap_prepare,
+>  };
+>
+> @@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(struct inode *inode)
+>
+>  	state->user = get_uid(current_user());
+>  	inode->i_private = state;
+> +	atomic_inc(&secretmem_users);
+>  	return 0;
+>  }
+>
+> @@ -296,7 +289,7 @@ static struct file *secretmem_file_create(unsigned long flags)
+>  				 O_RDWR | O_LARGEFILE, &secretmem_fops);
+>  	if (IS_ERR(file)) {
+>  		err = PTR_ERR(file);
+> -		goto err_free_priv;
+> +		goto err_free_inode;
+>  	}
+>
+>  	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
+> @@ -309,11 +302,7 @@ static struct file *secretmem_file_create(unsigned long flags)
+>  	inode->i_mode |= S_IFREG;
+>  	inode->i_size = 0;
+>
+> -	atomic_inc(&secretmem_users);
+> -
+>  	return file;
+> -err_free_priv:
+> -	secretmem_destroy_inode_priv(inode);
+>  err_free_inode:
+>  	iput(inode);
+>  	return ERR_PTR(err);
+> @@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned int, flags)
+>  	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
+>  }
+>
+> +static void secretmem_evict_inode(struct inode *inode)
+> +{
+> +	truncate_inode_pages_final(&inode->i_data);
+> +	clear_inode(inode);
+> +	/* The root has no state; failed setup can call iput() before attachment. */
+> +	if (inode->i_private)
+> +		secretmem_destroy_inode_priv(inode);
+> +}
+> +
+> +static const struct super_operations secretmem_super_ops = {
+> +	.statfs		= simple_statfs,
+> +	.evict_inode	= secretmem_evict_inode,
+> +};
+> +
+>  static int secretmem_init_fs_context(struct fs_context *fc)
+>  {
+>  	struct pseudo_fs_context *ctx;
+> @@ -342,6 +345,7 @@ static int secretmem_init_fs_context(struct fs_context *fc)
+>  	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
+>  	if (!ctx)
+>  		return -ENOMEM;
+> +	ctx->ops = &secretmem_super_ops;
+>
+>  	return 0;
+>  }
+> --
+> 2.55.0
+>
 
+--
+Cheers, Lorenzo
