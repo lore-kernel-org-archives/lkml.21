@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168966;
-	b=ieJ0aFuh6w/JXX0MBaKiFkWPWUApWJT/Y5ImQZ0k/fGy5zWxSRVFpvbrMtkvlWeA1y3F
-	 bEBJugU8ds0kPP+CES/I4AnEcNf4oZytpRsH5fuLLT+pBJGqd53bP/YSZ5a+SN1DGezJI
-	 4boVFzNN884/K8FbkDO0Dyp1C54I1LMkhVPcqjUJ8DSTtTZ6KQc4jFH3cuYHeN3NXvocn
-	 hjEkNyW36UX/i/0Hqmti9di0cHrOXrhewX/WvmJdzM7/tIqk0HiMORKb81E8XLgwJBLdI
-	 MD+8piuwbcY04J+tERRFngbKwE7bKwaT9WirhlDxasuaF1xmKAFXL0sgMDfAEjQ5gOg==
+	t=1796168971;
+	b=Cv+9YGEdQSJJyDJELvPoAF/K3w2s2Z8vUxIDRfKhovjtQfltNgoylwrkWoFG3XCD/Te/
+	 PM8hWTA8lO98J80jMfUrUKz3RdA5x9BmQ/PqyzGA7jyQ83UAja2b8SVIC1GeNC+Qx7aMU
+	 J1YN3jYo6OZSdYatu8xftX596JYclApF/25lkfjzYORvqO5kHF0kt0Jp8LUtGzSICmvQS
+	 1Eb4msh8hMKdfOaGmHpY5F8j+eYxy9uTVK3sT9+kZTeM6KJHe1OvZ+4glFqR3x3P8PCDd
+	 IXz42sfJFpBJdtKd+QvL2xOs17QrghillWkPsZ2uTZ4MrwGtpBvOyC7Cf/gH0gs/vzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168971;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=uXSuhDCVV1+5V0qj3BfcycTFj0BCtv48EuotmLh+86o=;
-	b=NhKdro2hRImDC8ijQEHqTOXOmjLCB+GFv0SUYJI118XBeANeXcEGONAPk+Fu9upThabx
-	 OXxSwUEzTt9SZNmaY6fA0e2q4ifcSDaPOgwpJs6dzOMwmz6bULBVVCynWb0uCVNHjgXh0
-	 DYocy4ZelBajPO4bv0zwa2GnSGQgbhjSiI8GV4M7S+QUpiEKhRyd6XZl/V0rrfTrdza7P
-	 gT63CnMkahbgsJLDAdLtSZZ19V1GjKfPHpbgrcCm8Mav5K3hwCIHtV52xHi7KYgsdkyIt
-	 6QPk7+sHPK/Gu/jyhA6ABSePfLfjbWQNkJz6x27dyVi9T8mG9pJbM3VeQ1yKyTdIp/g==
+	bh=qg7NlZIkzXR18d81KfAij/LfralrvY78htS1r5sdt98=;
+	b=Xt9l3nlFSxSYQGEre9Zt9SwH5fNiF5Mn7yDsxFSRxSMubmkDWQxoXNspKa0DvbghHKlW
+	 ZhPO5nSqTYmr/4qutBwDbNP7MSAu1/ToEgUBC31vzL/BccFvg6R3/VSdpjcWoNvr/EU2b
+	 hL1MjqhQbiK6IaqEoGzC8aBSRHEZwyHeokc6JGyvPpOHxGjrORP6OxLIxRpiJY/OicN2d
+	 TccW8jRifq7ug48/5pYpxiYkD6cMAXeB0SJMDYslx3d51w9yNL5mzw2rWFcXmplyLWf48
+	 +kTcAcRtap/hf+XluPMpoRCeW7KN3Ucto8Pbao1DBcVQgKfORmPu6qQbRfcWGnZK2gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FA6kMK0o;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d55UBDxH;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD54606A6AC
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD54606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C508606A686
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C508606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FA6kMK0o
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d55UBDxH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796168966; x=1827704966;
+  t=1796168971; x=1827704971;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=uXSuhDCVV1+5V0qj3BfcycTFj0BCtv48EuotmLh+86o=;
-  b=FA6kMK0osCQF4064Etld1wPRx7dh5PVq4mSpxTY63EBN5S3yJV81LC+i
-   A7CIoI/bAZchcKnJg4uBALx6lB+5sLis2V/X6JQITqBU1RXHyM8dY7WAF
-   FKXngSVepoDWu/jX/Bfb1e2Qlh4+K9Nhss5H0GqH7K2LR5N+V1HvU5RtD
-   UB87DPfFjMJiN9nNjSxV2iHecFnFolfRUxgInI7nu3iUBGRc+V9X4rxe/
-   zO6uayDtEW1fgp/n/lSlQdeBVsS1dpxyN9mrqGOKpu/ALYiVHXr6E5PvH
-   bJvjA4VFjOJpxmbYiBKMcH4MH/LmaEOuuUr8CFObwz53y+JjjX0Opdbcj
-   g==;
-X-CSE-ConnectionGUID: FRKbrDHuQPaQCtPfcRWn+w==
-X-CSE-MsgGUID: lW6T7mJRT+yccL5XdTi3Bw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977436"
+  bh=qg7NlZIkzXR18d81KfAij/LfralrvY78htS1r5sdt98=;
+  b=d55UBDxHBojrtx1NiptBPTAQzctj7upFG0HV1ulJ4Kn/q2pUz/F4E3hc
+   eo9fJcvkDvJfSYUqIWuim5Y+IcDiiQIIPTTcKRrMoM4bBFj126UeGwFY8
+   vFTBDS9uU2CYYTGPCa8E9rQOr1iHD32xjwDARYjuTz0hmoodF0ZasRFS2
+   RPWWn7+Pp4Hs5P5NFJKuuw1PE5j2zhx8d7auFf60HGhgfZoeURJ7O7oDb
+   ZKy2m+2k5mShlWPtOiiXFH9/c0D5hLJGG9W5EDK03hcSd2pxND23a7zlk
+   u8rVFVrrMtL58qCk/vZoWNaSQHZ06LYkgST/MWlstOq2eHSdX4G9H3i+N
+   Q==;
+X-CSE-ConnectionGUID: zfdaRi+nSta0+0Y0+Okzeg==
+X-CSE-MsgGUID: eXoQ06hHSGOxbCyuGvLKGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977527"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4977436"
+   d="scan'208";a="4977527"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:25 -0800
-X-CSE-ConnectionGUID: oiwwUCixTDKcheOgU2mzbQ==
-X-CSE-MsgGUID: AIECfzyTTeKjpsyNEHFOoQ==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:30 -0800
+X-CSE-ConnectionGUID: eGuMIkt/Q5mBO1nOKs+yeA==
+X-CSE-MsgGUID: 6lUyJtbKRT6gqcG3njkJVw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13919942"
+   d="scan'208";a="13919983"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:25 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:30 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -76,9 +76,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v4 14/33] drm/xe: Track BOs backed at a sub-optimal page order
-Date: Tue,  1 Dec 2026 15:48:56 -0800
-Message-Id: <20261201234915.3305331-15-matthew.brost@intel.com>
+Subject: [PATCH v4 24/33] drm/xe: Add tracepoint for xe_gem_create_ioctl
+Date: Tue,  1 Dec 2026 15:49:06 -0800
+Message-Id: <20261201234915.3305331-25-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201234915.3305331-1-matthew.brost@intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
@@ -94,32 +94,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add per-device tracking of BOs whose backing TT pages were allocated
-below the pool's beneficial order, as reported by the
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (read via
-ttm_tt_is_beneficial_order_failed()). These BOs are future candidates for
-a defragmentation pass that reallocates their pages at the beneficial
-order.
+Add a xe_gem_create_ioctl tracepoint to help profile GEM creation, in
+particular the cost of populating a BO while holding the dma-resv lock
+versus the total IOCTL cost. This is useful for evaluating the
+out-of-lock preallocation path, which aims to shrink the time spent
+under the lock.
 
-Add a mem.defrag sub-struct (lock, list, atomic count) to struct
-xe_device and a defrag_link to struct xe_bo, initialised at BO create
-and device init. Membership is updated from xe_bo_move() via
-xe_bo_defrag_update(): a BO is added when it is a populated, needed,
-non-pinned ttm_bo_type_device object flagged
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, and removed otherwise. BOs are also
-removed on pin, on purge, moved to dontneed, and at destroy.
+The tracepoint records the BO size, the requested placement mask, the
+CPU caching mode, the VM asid (0 when no VM is bound), the total time
+spent in the IOCTL, and the time spent under the dma-resv lock (the
+xe_validation_guard region where the lock is held).
 
-Only ttm_bo_type_device BOs are tracked.
-
-Defragmentation is disabled on a VF with CCS save/restore enabled
-(IS_VF_CCS_READY), where reallocating BO backing would interfere with
-CCS metadata migration (currently broken for VF migration);
-xe_bo_defrag_supported() gates such BOs out of the tracking list.
-
-v4:
- - Drop defrag count in favor of only defrag sets reclaim bits
- - Call xe_bo_defrag_update on CPU fault (Niranjana)
- - Add comment about dma-resv to __xe_bo_defrag_remove (Niranjana)
+The asid is captured at VM lookup time rather than at trace emission,
+since the VM reference is dropped before the tracepoint fires.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -137,308 +124,108 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Assisted-by: LLM
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 136 ++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_bo.h           |   1 +
- drivers/gpu/drm/xe/xe_bo_types.h     |   6 ++
- drivers/gpu/drm/xe/xe_device.c       |   2 +
- drivers/gpu/drm/xe/xe_device_types.h |  14 +++
- 5 files changed, 158 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c       | 17 +++++++++++++++++
+ drivers/gpu/drm/xe/xe_trace_bo.h | 31 +++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 920b7b609458..0351079eae64 100644
+index ed34ab5aeb1e..a3f5d204cd9d 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1086,6 +1086,9 @@ static void xe_bo_update_ttm_priority(struct xe_bo *bo, int priority)
- 		ttm_bo_set_bulk_move(&bo->ttm, bulk);
- }
+@@ -4493,6 +4493,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	bool have_prealloc;
+ 	unsigned int bo_flags;
+ 	u32 handle;
++	ktime_t ioctl_start = ktime_get();
++	ktime_t lock_start = ktime_set(0, 0);
++	u64 lock_ns = 0;
++	u32 asid = 0;
+ 	int err;
  
-+static void xe_bo_defrag_update(struct xe_bo *bo);
-+static void xe_bo_defrag_remove(struct xe_bo *bo);
-+
- /**
-  * xe_bo_set_purgeable_state() - Set BO purgeable state with validation
-  * @bo: Buffer object
-@@ -1125,6 +1128,7 @@ void xe_bo_set_purgeable_state(struct xe_bo *bo,
- 
- 	bo->purgeable.state = new_state;
- 	xe_bo_set_purgeable_shrinker(bo, new_state);
-+	xe_bo_defrag_update(bo);
- }
- 
- /**
-@@ -1171,9 +1175,116 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
- 	/* Commit the state transition only once invalidation was queued */
- 	xe_bo_set_purgeable_state(bo, XE_MADV_PURGEABLE_PURGED);
- 
-+	/*
-+	 * The backing store is gone, so the BO no longer needs defrag. Drop it
-+	 * from the defrag list here so the count stays accurate even for purge
-+	 * paths that don't pass through xe_bo_move() (e.g. swap_notify).
-+	 */
-+	xe_bo_defrag_remove(bo);
-+
- 	return 0;
- }
- 
-+/**
-+ * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
-+ * @xe: The xe device
-+ *
-+ * Initialize the list, lock and count used to track BOs whose backing TT
-+ * pages were allocated at a sub-optimal order.
-+ */
-+void xe_bo_defrag_init_early(struct xe_device *xe)
-+{
-+	spin_lock_init(&xe->mem.defrag.lock);
-+	INIT_LIST_HEAD(&xe->mem.defrag.list);
-+}
-+
-+/*
-+ * xe_bo_defrag_supported() - Whether background defragmentation is usable
-+ * @xe: xe device instance
-+ *
-+ * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF with
-+ * CCS save/restore enabled this interacts badly with CCS metadata migration
-+ * (which is currently broken for VF migration), so disable it there: gate BOs
-+ * out of the defrag list and skip the up-front reclaim backoff that assumes a
-+ * later in-place upgrade.
-+ */
-+static bool xe_bo_defrag_supported(struct xe_device *xe)
-+{
-+	return !IS_VF_CCS_READY(xe);
-+}
-+
-+static bool xe_bo_needs_defrag(struct xe_bo *bo)
-+{
-+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+	struct ttm_tt *tt = ttm_bo->ttm;
-+
-+	xe_bo_assert_held(bo);
-+
-+	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
-+		ttm_bo->type == ttm_bo_type_device && tt &&
-+		!xe_bo_madv_is_dontneed(bo) &&
-+		ttm_tt_is_populated(tt) &&
-+		ttm_tt_is_beneficial_order_failed(tt) &&
-+		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
-+		!xe_bo_is_pinned(bo);
-+}
-+
-+static void xe_bo_defrag_add(struct xe_bo *bo)
-+{
-+	struct xe_device *xe = xe_bo_device(bo);
-+
-+	xe_bo_assert_held(bo);
-+	xe_assert(xe, xe_bo_needs_defrag(bo));
-+
-+	scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+		if (list_empty(&bo->defrag_link))
-+			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+	}
-+}
-+
-+static void __xe_bo_defrag_remove(struct xe_bo *bo)
-+{
-+	struct xe_device *xe = xe_bo_device(bo);
-+
-+	/*
-+	 * dma-resv optional version, should only be directly when BO being
-+	 * destroyed
-+	 */
-+
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+	if (!list_empty(&bo->defrag_link))
-+		list_del_init(&bo->defrag_link);
-+}
-+
-+static void xe_bo_defrag_remove(struct xe_bo *bo)
-+{
-+	xe_bo_assert_held(bo);
-+
-+	if (list_empty(&bo->defrag_link))
-+		return;
-+
-+	__xe_bo_defrag_remove(bo);
-+}
-+
-+/**
-+ * xe_bo_defrag_update() - Update defrag list membership for a BO
-+ * @bo: The buffer object
-+ *
-+ * Add @bo to the device defrag list when it is a ttm_bo_type_device BO resident
-+ * in XE_PL_TT with a populated TT whose pages were allocated at a sub-optimal
-+ * order (ttm_tt_is_beneficial_order_failed()) and it isn't pinned. Otherwise
-+ * ensure it is removed from the list.
-+ */
-+static void xe_bo_defrag_update(struct xe_bo *bo)
-+{
-+	xe_bo_assert_held(bo);
-+
-+	if (xe_bo_needs_defrag(bo))
-+		xe_bo_defrag_add(bo);
-+	else
-+		xe_bo_defrag_remove(bo);
-+}
-+
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		      struct ttm_operation_ctx *ctx,
- 		      struct ttm_resource *new_mem,
-@@ -1426,6 +1537,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
- 		bo->lru_stamp = jiffies;
- 
-+	xe_bo_defrag_update(bo);
-+
- 	return ret;
- }
- 
-@@ -1542,6 +1655,15 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 	if (lret > 0) {
- 		xe_ttm_tt_account_subtract(xe, bo->ttm);
- 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
-+
-+		/*
-+		 * The pages are gone, so a tracked BO no longer needs defrag.
-+		 * This shrinker purge path frees pages without going through
-+		 * xe_bo_move(), so drop any stale defrag list entry here. Ghost
-+		 * bos are never tracked, so guard for real xe bos.
-+		 */
-+		if (xe_bo_is_xe_bo(bo))
-+			xe_bo_defrag_remove(ttm_to_xe_bo(bo));
+ 	if (XE_IOCTL_DBG(xe, args->pad[0] || args->pad[1] || args->pad[2]) ||
+@@ -4571,6 +4575,7 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 		vm = xe_vm_lookup(xef, args->vm_id);
+ 		if (XE_IOCTL_DBG(xe, !vm))
+ 			return -ENOENT;
++		asid = vm->usm.asid;
  	}
  
- 	return lret;
-@@ -2184,6 +2306,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
- 		list_del(&bo->vram_userfault_link);
- 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
- 
-+	__xe_bo_defrag_remove(bo);
+ 	have_prealloc = xe_gem_create_prealloc(xe, args, bo_flags, &prealloc);
+@@ -4584,6 +4589,10 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			if (err)
+ 				break;
+ 		}
 +
- 	kfree(bo);
- }
- 
-@@ -2259,8 +2383,11 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
- 
- 	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
- 		err = xe_bo_wait_usage_kernel(bo, ctx);
--		if (!err)
-+		if (!err) {
- 			err = ttm_bo_populate(&bo->ttm, ctx);
-+			if (!err)
-+				xe_bo_defrag_update(bo);
-+		}
- 	} else if (should_migrate_to_smem(bo)) {
- 		xe_assert(xe_bo_device(bo), bo->flags & XE_BO_FLAG_SYSTEM);
- 		err = xe_bo_migrate(bo, XE_PL_TT, ctx, exec);
-@@ -2702,6 +2829,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
- 	bo->ttm.base.funcs = &xe_gem_object_funcs;
- 	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
- 	INIT_LIST_HEAD(&bo->pinned_link);
-+	INIT_LIST_HEAD(&bo->defrag_link);
- #ifdef CONFIG_PROC_FS
- 	INIT_LIST_HEAD(&bo->client_link);
- #endif
-@@ -3464,6 +3592,8 @@ int xe_bo_pin_external(struct xe_bo *bo, bool in_place, struct drm_exec *exec)
- 
- 	xe_bo_pin_account(bo);
- 
-+	xe_bo_defrag_remove(bo);
++		if (lock_start == ktime_set(0, 0))
++			lock_start = ktime_get();
 +
- 	/*
- 	 * FIXME: If we always use the reserve / unreserve functions for locking
- 	 * we do not need this.
-@@ -3520,6 +3650,8 @@ int xe_bo_pin(struct xe_bo *bo, struct drm_exec *exec)
- 
- 	xe_bo_pin_account(bo);
- 
-+	xe_bo_defrag_remove(bo);
-+
- 	/*
- 	 * FIXME: If we always use the reserve / unreserve functions for locking
- 	 * we do not need this.
-@@ -3548,6 +3680,7 @@ void xe_bo_unpin_external(struct xe_bo *bo)
- 	xe_assert(xe, xe_bo_is_user(bo));
- 
- 	xe_bo_unpin_account(bo);
-+	xe_bo_defrag_update(bo);
- 
- 	/*
- 	 * FIXME: If we always use the reserve / unreserve functions for locking
-@@ -3578,6 +3711,7 @@ void xe_bo_unpin(struct xe_bo *bo)
+ 		bo = xe_bo_create_user(xe, vm, args->size, args->cpu_caching,
+ 				       bo_flags, have_prealloc ? &prealloc : NULL,
+ 				       &exec);
+@@ -4594,6 +4603,8 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 			break;
  		}
  	}
- 	xe_bo_unpin_account(bo);
-+	xe_bo_defrag_update(bo);
++	if (lock_start != ktime_set(0, 0))
++		lock_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+ 	if (have_prealloc)
+ 		ttm_pool_prealloc_fini(&xe->ttm.pool, &prealloc);
+ 	if (err)
+@@ -4626,6 +4637,12 @@ int xe_gem_create_ioctl(struct drm_device *dev, void *data,
+ 	if (vm)
+ 		xe_vm_put(vm);
+ 
++	trace_xe_gem_create_ioctl(xe, args->size, args->placement,
++				  args->cpu_caching, asid,
++				  div_u64(ktime_to_ns(ktime_sub(ktime_get(),
++							ioctl_start)), 1000),
++				  div_u64(lock_ns, 1000));
++
+ 	return err;
  }
  
- /**
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d2904..4ec3a2dbaf68 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -231,6 +231,7 @@ void xe_bo_unpin_external(struct xe_bo *bo);
- void xe_bo_unpin(struct xe_bo *bo);
- void xe_bo_pin_account(struct xe_bo *bo);
- void xe_bo_unpin_account(struct xe_bo *bo);
-+void xe_bo_defrag_init_early(struct xe_device *xe);
- int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
- 		   struct drm_exec *exec);
+diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
+index e21aa96d9d6f..1ebfd3026e5a 100644
+--- a/drivers/gpu/drm/xe/xe_trace_bo.h
++++ b/drivers/gpu/drm/xe/xe_trace_bo.h
+@@ -146,6 +146,37 @@ TRACE_EVENT(xe_bo_defrag_one,
+ 		      __entry->ret)
+ );
  
-diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
-index beae25d3ad4b..dc5b12316bf0 100644
---- a/drivers/gpu/drm/xe/xe_bo_types.h
-+++ b/drivers/gpu/drm/xe/xe_bo_types.h
-@@ -78,6 +78,12 @@ struct xe_bo {
- 	struct ttm_bo_kmap_obj kmap;
- 	/** @pinned_link: link to present / evicted list of pinned BO */
- 	struct list_head pinned_link;
-+	/**
-+	 * @defrag_link: link into @xe_device.mem.defrag.list for BOs whose
-+	 * backing TT pages were allocated at a sub-optimal order. Protected by
-+	 * @xe_device.mem.defrag.lock.
-+	 */
-+	struct list_head defrag_link;
- #ifdef CONFIG_PROC_FS
- 	/**
- 	 * @client: @xe_drm_client which created the bo
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 781324ef950d..67d648833030 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -549,6 +549,8 @@ int xe_device_init_early(struct xe_device *xe)
- 	if (err)
- 		return err;
- 
-+	xe_bo_defrag_init_early(xe);
++TRACE_EVENT(xe_gem_create_ioctl,
++	    TP_PROTO(struct xe_device *xe, u64 size, u32 placement,
++		     u16 caching, u32 asid, u64 ioctl_us, u64 lock_us),
++	    TP_ARGS(xe, size, placement, caching, asid, ioctl_us, lock_us),
 +
- 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
- 						       WQ_MEM_RECLAIM);
- 	xe->rebind_wq = alloc_workqueue("xe-rebind-wq", WQ_UNBOUND, 0);
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index f00fc544d21c..0d09cb5bd2d5 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -324,6 +324,20 @@ struct xe_device {
- 		 */
- 		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
- #endif
-+		/**
-+		 * @mem.defrag: Tracking of BOs whose backing TT pages were
-+		 * allocated at a sub-optimal (smaller than beneficial) order.
-+		 *
-+		 * Such BOs are candidates for a future defragmentation pass that
-+		 * tries to reallocate their pages at the device's beneficial
-+		 * order. Only ttm_bo_type_device BOs are tracked.
-+		 */
-+		struct {
-+			/** @mem.defrag.lock: Protects @mem.defrag.list. */
-+			spinlock_t lock;
-+			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
-+			struct list_head list;
-+		} defrag;
- 	} mem;
- 
- 	/** @sriov: device level virtualization data */
++	    TP_STRUCT__entry(
++		     __string(dev, dev_name(xe->drm.dev))
++		     __field(u64, size)
++		     __field(u32, placement)
++		     __field(u16, caching)
++		     __field(u32, asid)
++		     __field(u64, ioctl_us)
++		     __field(u64, lock_us)
++		     ),
++
++	    TP_fast_assign(
++		   __assign_str(dev);
++		   __entry->size = size;
++		   __entry->placement = placement;
++		   __entry->caching = caching;
++		   __entry->asid = asid;
++		   __entry->ioctl_us = ioctl_us;
++		   __entry->lock_us = lock_us;
++		   ),
++
++	    TP_printk("dev=%s, size=%llu, placement=0x%x, caching=%u, asid=%u, ioctl_us=%llu, lock_us=%llu",
++		      __get_str(dev), __entry->size, __entry->placement,
++		      __entry->caching, __entry->asid, __entry->ioctl_us,
++		      __entry->lock_us)
++);
++
+ DECLARE_EVENT_CLASS(xe_vma,
+ 		    TP_PROTO(struct xe_vma *vma),
+ 		    TP_ARGS(vma),
 -- 
 2.34.1
 
