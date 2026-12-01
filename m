@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096968;
-	b=V1aN71Fh5HlmfLiE5pPSwboEYEt7NgVBa1d8xzwGKMLe6depUu0u3v7SHTvi9LijQTdQ
-	 QJM6DcT0gZn6G+ubazSs10/MNhsqNyjwIVLgE1Y4bGL+GOs7pX7d+tldIq6hC55LBjUkR
-	 9PTZ1A+V6hxR1epHhkFBf7IE/ABYcF15ALaIa175pvuxYm/mOWvyK8I2ptUMkwj+dx4oy
-	 pK6OUyIFKiKkSlX+mOVxlR6TO37gQ0u1/K6N1M2o0JhxQ35SIXmL4yE8HAT5FPG/EYGE/
-	 ObJCCFyxKgEpKm9i8xZpmNniM9DT313MWw70zFxm+oODkBrcaZ4XyxzQC9y+8r5I3ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096968;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=9pi/pDuQj7RFUa8kMg5rILmyTquBel9Qxakt/kLABww=;
-	b=amhLVHMUMt2DrGaB3DtYoJZDum5zpkTgIY4XqRrpG8aRSMG8yIRtgLiehIPXOnWEpfpc
-	 PAxHJNIMbpEDv21CAOtLyag7NZIeHkJ6MyfeoZNX9TJyS+Daik6843yi/g6r3Y3HjCQRk
-	 GP/kuqpNJiRzU/LzSN4huczA7koelKQig28tWXTC8QVq6NxHL0z8gU45vW2/amyAnfTDp
-	 zePDoz5JEg+qir730kCzlE13tKomJetAac76i6wrm6nzibJdm7XOEdvLVn58v/gy9/XWX
-	 ZVafQarYR/rCbW6wQeO4MNQTvbDIbQL+NKAEyCc6dGrfNPX1L2Qr2G5i/Mpid9/T2kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=N4nXd2S4;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796096991;
+	b=Jt4GIac2uV2kVTfOFIzs+WOxHIxsZhsjswEnmgDkQejN4A+++gpaTwKsBbY3m4z4Mj5S
+	 FnnUvWKARbGcmLfqnndrRI9Oa1E1838JzzMWS+FjP5XPb0t5PULZYfRRNVAQ1vRwpWvyL
+	 UUNbO/unk9TRXjAO0yaGGHH8EBMy9tpmROEAG9rjBvTKhDsxU+n9wsOSy98FnHyWQffnr
+	 agkL2P7P00iFu7DtexfOAbZh9FamFlfGXr6x4uCgQvGuE2OIKD2gk/iWJZRiCs6US4M7z
+	 RjAWRvK8ztKuFZ9pxlkej7/1/VLHG9UxGbYWuUbeowOdSXEFS/pmQ4J9RIoM6fT04UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=6SUd7fe7aW6UcSm2HFPLUxdPwUo12jpcW/SR1ancVtA=;
+	b=Bq98ffJ50IJW2NIAtI0uydiPy4x+g89N8dJvsdYLMqE5h9NSkctSgW+cYu4FyLp+5xTX
+	 RRXftPiZwhOm25Vv6zfUHcLb3G+vT4FlhAYtVsUHIQ5hLkg3uim6uX1Bvj2I12+ysx6/W
+	 LKRkr2PoZkg1fLzBTZhydUB6CA1jY4256XUV+nFU/FTNn9xFBWSUtiEj8CI59PY+HUYWU
+	 CSGb7LDMJGVeYVAZwwal4n8wtMkHReISAciUCOUiWKL67xfuyq5eDF30eMKq+cXSeuMRg
+	 7RqqvgKLBV3NtfHLDl2yAzaz79pMn1RuI6NYcMwQ+3n+ByWnHVEhGEaSy2vf7zgnFqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNES4Rn8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84186606A333;
-	Tue,  1 Dec 2026 03:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84186606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26902606A32A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26902606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=N4nXd2S4
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 6ABEA4B0;
-	Tue,  1 Dec 2026 04:46:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796096808;
-	bh=GIFzjfeZgeaWW7Be5TEOBg/uVHv2FS24QXDl3RYNcWQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N4nXd2S4hTOtj7EmV2alMk8uguc+BykchINUnCXwCKGE5+JwSbpKNLGwsLrbuFYaa
-	 RCBXpmPhFw6j7jp5TPt4kXRO13ZJXCK3jr/PHGLV4bG8LZGOH29rVaPKIB5Jbp1E3X
-	 TKOuFV8JAey2QhmkjHK8FXkcQrxztXHHacUZ1p2g=
-Date: Tue, 1 Dec 2026 12:49:20 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Shiyan <eagle.alexander923@gmail.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v7 02/18] media: sony-starvis2: Reorder link frequencies
- to remove lookup
-Message-ID: <20261201034920.GP24781@killaraus.ideasonboard.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
- <20261029-media-starvis2-v7-2-b33a1332fdfc@raspberrypi.com>
- <20261130024407.GC4286@killaraus.ideasonboard.com>
- <CAPY8ntC=fkPetn7DTzCt1LSwWV6ub_CA5++go3rZAxCUfM30Lg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aNES4Rn8
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55d2d380f6aso120543441cf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:49:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796096990; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pdN03s9TC0BvVQzpiTo2Em2GKV8z29ZomMpZ38dabQjDfsGjluqv92kMsEZrmVu1/n
+         6HkB/lrciga0DfJyRMoZ/jwoUZq+OhDse1LP4FDFbra6qGRoOR9RJZNyj/tH4ntAUrMl
+         5zFnr8Otd43+WsRiOQZz5OvvQZ1l78Ch3YxRlaKju/MT8pS9EDJvoWryDtOTtkBZwQ9o
+         L1yngufrkffoe5hmVT9FFpbV/fEzk646qpsrj0TRQZhIln5rtLWpxeEKlG31Se+z2iwv
+         YcFsjO71WcDIFMiNvr7ms4+e8BotHhUDbffbX1jh5CZe6UWvtUqEy2+l+Fe7Gfrzxx0p
+         yWzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6SUd7fe7aW6UcSm2HFPLUxdPwUo12jpcW/SR1ancVtA=;
+        fh=qDKH26gclSAO+x0qDu8hroXY0Xcbc0jMmunB5m757KM=;
+        b=gavZ2rS+Vn+kUeXEp9JgSxWt06F1MiPWWYSy4ShwaF8qnT2lwZxEGkymRgtjCUbqqb
+         QdG7JJCGFurzTTGjPv/nNaMOMhaCes4oh6t0X+EcOljYsxToW6aQ8DJRSJCVnQ8pdRO7
+         pBStrua8327GVNhnKaEmj6xz7e74swq0TiS+wkDbG8pTOcSuZ3by0LkIKcUu2C1Nzlmt
+         hwwTLoJv2NYesH+MtV988p4c+JUt55nmh/yUMIOtcqp0qjuufkfNSSFnkO4OnedNhFLb
+         aC2n62ydWq6UWJ8oN3ABihTA+N+zs5iwwMf1kqy/5vjJSaib0ASpffseW7PHwUUzcvbF
+         x1Sg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796096990; x=1796701790; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6SUd7fe7aW6UcSm2HFPLUxdPwUo12jpcW/SR1ancVtA=;
+        b=aNES4Rn8dXqCwNTRk0yqhjolb8VRhKOQEIT6Suo2HXGdcMW8ly0gzxcgX+cRiFGNM3
+         o9w5n5rh0seSc4F58Ro7ztFVAyR2m/PNBFXGNQwK+U7luXAu2G4Dxfrw4lDecE3PA9Ew
+         n6mk3glodCxb0aO0/t1XnyZ3AlOGbUKSl9f0YFlkPOT57RCUrertHIxqK3yBfPNICC/C
+         xoLrnBTbEFmRh/o0ACSi2MiJ/R/0dtkNasdfAyoj/DLIAvuiFOIK1tBCkXRnnn+G3rEs
+         1dcJfWDlOeBBLwatIsKDxUtt8+wAq0hDVh+sSYtIuoXV4nVNmuYl5MiMUtg6xHQRicfk
+         sapg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796096990; x=1796701790;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6SUd7fe7aW6UcSm2HFPLUxdPwUo12jpcW/SR1ancVtA=;
+        b=hSdoVMy/L7pGIK25PNQQJBZT/sk8Jdq+m6blfisqFG2LQHXjqRwVCBwulLW/cdv8rY
+         7D6+7m0ZeFn1qNBAH+03qbu6TrWrMOJKEVZIdhG4zHjS4o9+68iFSyxtzQg14lhgAj+B
+         MceTJE55m/NPXgjh6imcGJ0MJxW8rKujAkfn0g6or9NtR7nfNStZRbevQw8CkOVBz6m5
+         WKLAPm3kUEssk5Oe4aSfzqvhYwK+7ELoZQcrnEEGgA7NgqcqzkNNW4GOvqK3dqYZlYtP
+         zhsXAvqKoC4lspmmf3s9VRNEoEGqzWSBvGT1+c2+VPJvooTQ1Gd/I+oMV3hfJjm788j0
+         nygQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpZxgvQslfuAOJdXgeELMOurlHugwY8blQhdjLsUMqsc77KxAktJXPnXV4pT9CKMYx4QBGInU8c9SjEP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RunFfD0GmHcYmnRQB1l7pYA5iOup5IEfGiv9QKHhDqAlBzCj7
+	tf9Vd9DJFNKsdcJQ9ntagS5PId6bcxjvY/iMN3VhdRZYwrtYpluvpjeR2HiI8ZbxqzG2q3h8T0D
+	VKof0VDG44Od0oLbLCb9ehjkKY6+IcMayLw==
+X-Gm-Gg: AZFdTZcqE8FOcGbCqmYuwv0Zhyp2xybMrdPUrl4fZmxwmdNpQZvtBUP+2JwLK1vtupr
+	rIFL/ESF6tVIRYxkm3Lp2q4mdQdSs7vQ2zDzd5fwMGx3YmIeEdK0Z9zgNQ4M5uEZzexNGuAKztl
+	RaSv83Rh4w/ZjRlAdZpnALXTHNYaO5N0VHbvXTk4vbLyMm+thiimxhZnu0WgOJLCbJihNQgtNDk
+	NzxH6oBMlgNQDGmAMsoN7GNCVml7t2tPRuGTau++dm2bkqpGGu6pektxS41Si9c8VWrkqYZQTTg
+	jZV1EFlUBBAxhd22jeePvUnntbFrZLMdA+bRYoTYc5ZpFBid7zTP2jbHo9T262c5f1MimjkyiTC
+	T+45eeRJ+LVEyTRgg6IAijYmyyP88LTy+Y/V27VwgCYUhQD0YURtYn/y7Qxm7HVyEncOkt1ScbQ
+	m5swZHjx+MDmCJH3YSVYV/5Q==
+X-Received: by 2002:a05:622a:5916:b0:536:5004:6347 with SMTP id
+ d75a77b69052e-55d769e11c6mr651794931cf.25.1796096990005; Mon, 30 Nov 2026
+ 19:49:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,121 +104,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAPY8ntC=fkPetn7DTzCt1LSwWV6ub_CA5++go3rZAxCUfM30Lg@mail.gmail.com>
+References: <20261130224525.188618-1-lyude.paul@maintainer.cc>
+In-Reply-To: <20261130224525.188618-1-lyude.paul@maintainer.cc>
+From: Dave Airlie <airlied@gmail.com>
+Date: Tue, 1 Dec 2026 13:49:38 +1000
+X-Gm-Features: Aa3M54oaNW_NliOALc7IwlUNBqBOG-vfiQMMw8MKjYgfHyz1DT0lzoZ5YxGR_YM
+Message-ID: <CAPM=9twjcT-eZpfSoZP_2Z+Nsbr+Zfmu2OW+SUSH=5Y+zuJ_PA@mail.gmail.com>
+Subject: Re: [PATCH] drm/nouveau: Update my email in MAINTAINERS
+To: Lyude Paul <lyude.paul@maintainer.cc>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	nouveau@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 02:16:37PM +0000, Dave Stevenson wrote:
-> On Mon, 30 Nov 2026 at 02:44, Laurent Pinchart wrote:
-> > On Thu, Oct 29, 2026 at 02:18:23PM +0000, Dave Stevenson wrote:
-> > > link_freqs_reg_value is table that just reverses the order of the
-> > > link frequency enum.
-> > >
-> > > Reverse the order of the link frequencies so that the table is
-> > > redundant, and remove it.
-> > >
-> > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > > ---
-> > >  drivers/media/i2c/sony-starvis2.c | 31 ++++++++++---------------------
-> > >  1 file changed, 10 insertions(+), 21 deletions(-)
-> > >
-> > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
-> > > index e62cde583324..134fececac5c 100644
-> > > --- a/drivers/media/i2c/sony-starvis2.c
-> > > +++ b/drivers/media/i2c/sony-starvis2.c
-> > > @@ -187,25 +187,14 @@ enum starvis2_lanemode {
-> > >
-> > >  /* Link frequency setup (DDR: lane rate = 2 x link freq) */
-> > >  enum {
-> > > -     STARVIS2_LINK_FREQ_297MHZ,
-> > > -     STARVIS2_LINK_FREQ_360MHZ,
-> > > -     STARVIS2_LINK_FREQ_445MHZ,
-> > > -     STARVIS2_LINK_FREQ_594MHZ,
-> > > -     STARVIS2_LINK_FREQ_720MHZ,
-> > > -     STARVIS2_LINK_FREQ_891MHZ,
-> > > -     STARVIS2_LINK_FREQ_1039MHZ,
-> > > -     STARVIS2_LINK_FREQ_1188MHZ,
-> > > -};
-> > > -
-> > > -static const u8 link_freqs_reg_value[] = {
-> > > -     [STARVIS2_LINK_FREQ_297MHZ]  = 0x07,
-> > > -     [STARVIS2_LINK_FREQ_360MHZ]  = 0x06,
-> > > -     [STARVIS2_LINK_FREQ_445MHZ]  = 0x05,
-> > > -     [STARVIS2_LINK_FREQ_594MHZ]  = 0x04,
-> > > -     [STARVIS2_LINK_FREQ_720MHZ]  = 0x03,
-> > > -     [STARVIS2_LINK_FREQ_891MHZ]  = 0x02,
-> > > -     [STARVIS2_LINK_FREQ_1039MHZ] = 0x01,
-> > > -     [STARVIS2_LINK_FREQ_1188MHZ] = 0x00,
-> > > +     STARVIS2_LINK_FREQ_1188MHZ = 0x00,
-> > > +     STARVIS2_LINK_FREQ_1039MHZ = 0x01,
-> > > +     STARVIS2_LINK_FREQ_891MHZ = 0x02,
-> > > +     STARVIS2_LINK_FREQ_720MHZ = 0x03,
-> > > +     STARVIS2_LINK_FREQ_594MHZ = 0x04,
-> > > +     STARVIS2_LINK_FREQ_445MHZ = 0x05,
-> > > +     STARVIS2_LINK_FREQ_360MHZ = 0x06,
-> > > +     STARVIS2_LINK_FREQ_297MHZ = 0x07,
-> > >  };
-> > >
-> > >  static const u64 link_freqs[] = {
-> > > @@ -914,7 +903,7 @@ static int starvis2_write_common(struct starvis2 *starvis2)
-> > >       cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
-> > >                 &ret);
-> > >       cci_write(starvis2->cci, STARVIS2_REG_DATARATE_SEL,
-> > > -               link_freqs_reg_value[__ffs(starvis2->link_freq_bitmap)],
-> > > +               __fls(starvis2->link_freq_bitmap),
-> > >                 &ret);
-> > >       cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
-> > >                 &ret);
-> > > @@ -1177,7 +1166,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
-> > >  {
-> > >       struct v4l2_ctrl_handler *ctrl_hdlr;
-> > >       const u32 hmax_4lane =
-> > > -                     min_hmax_4lane[__ffs(starvis2->link_freq_bitmap)];
-> > > +                     min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
-> > >       const u32 lane_scale =
-> > >                       starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
-> > >       struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
-> >
-> > As far as I understand, the driver hardcodes usage of the lowest link
-> > frequency. The LINK_FREQ control is initialized with
-> >
-> >         link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
-> >                                            V4L2_CID_LINK_FREQ,
-> >                                            ARRAY_SIZE(link_freqs) - 1,
-> >                                            __ffs(starvis2->link_freq_bitmap),
-> >                                            link_freqs);
-> >
-> > which I think should also be updated, otherwise the control will report
-> > the highest frequency.
-> 
-> Potentially, but rendered irrelevant by patch 6 "media: sony-starvis2:
-> Allow runtime control of link frequency" which removes this hard
-> coding of which link frequency is chosen.
+On Tue, 1 Dec 2026 at 08:51, Lyude Paul <lyude.paul@maintainer.cc> wrote:
+>
+> I'm not using my Red Hat email for patch submission or review anymore, so
+> let's update this now that my maintainer.cc address is finally working.
+>
+> Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
 
-Yes, I noticed that when reviewing patch 06/18. The issue is only
-present in the git history, nobody should notice unless they try to
-bisect issues with the driver.
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+> ---
+>  MAINTAINERS | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 0afa391498d0e..9965093264303 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -8574,7 +8574,7 @@ F:        Documentation/devicetree/bindings/display/panel/novatek,nt51021.yaml
+>  F:     drivers/gpu/drm/panel/panel-novatek-nt51021.c
+>
+>  DRM DRIVER FOR NVIDIA GEFORCE/QUADRO GPUS
+> -M:     Lyude Paul <lyude@redhat.com>
+> +M:     Lyude Paul <lyude.paul@maintainer.cc>
+>  M:     Danilo Krummrich <dakr@kernel.org>
+>  L:     dri-devel@lists.freedesktop.org
+>  L:     nouveau@lists.freedesktop.org
+>
+> base-commit: 89e6c97edc99949b51aad91072caf61b07bfde66
 
-> > A side effect of this patch is that it reverses the order of link
-> > frequencies exposed to userspace in the LINK_FREQ control, from highest
-> > to lowest. The order isn't defined in the V4L2 specification, but I
-> > wonder if it could cause breakages in userspace.
-> 
-> V4L2_CID_LINK_FREQ is defined as a read-only control at this point, so
-
-Sure, but the reversed order is preserved when making LINK_FREQ
-writable.
-
-> what is userspace going to do with it at all?
-
-I don't think it's an issue, but I'd like Sakari's confirmation that he
-also doesn't see a problem.
-
-> The likely only consumer that is going to do anything with it is the
-> CSI2 receiver, and that will just read the menu entry indicated by the
-> current val.
-
--- 
-Regards,
-
-Laurent Pinchart
+> --
+> 2.56.1
+>
