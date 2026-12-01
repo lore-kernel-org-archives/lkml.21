@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.242.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130281;
-	b=QvrgCrsRv9TmA6XvSJLljtjB5Wly+QFYwFBZhZx2W5lzgQ/lj+1UVFMy5gKNpnn/iBxp
-	 BxT1fo5YSb0mL0doy/G7BI+EmG8LmbVCUN8746zbKro7Bk2QgOV9cKZFSYY3vgBYg8En/
-	 0UkihMlZp1oZ6QYqLhXxPglvD8/2mDjJ24bpfh2IJzZzKJEoHAnVx/5bnZ5kbK9DmPc0A
-	 xmwAmbsDdF7nRsQwzUMifMwRZweM8tU0linW095XrK1xryj3KYOYCjgVj6n7pHr+op7/7
-	 aWH8zvJnN3QKuQhNJAmHx2JZllsGkVfW1Q4WN1OnYyLgsyv3f8qlMdnguSMUylN960A==
+	t=1796130294;
+	b=ekEWV+/u6W9MY1zQzs86nnofJAEQutDg0Su35Pt9X4Krc3vRPMNYez06IV9mVjSe+LF+
+	 qcVF1AfdLI5IJ3zWvSXKEeSTF55IpOHBx//yJdPK/TC2VKYWaLU8txSLRH+YLoyu4jSnY
+	 C2WYA7w5x3naCHAIoIG6h7nxqZ8o1W8FvzMRPYPd5hquiG5s99l3MIE8A4OQnv9obOwq6
+	 PcZARVScq0HVClJ6mz0mR3pHbj2ZJh+WVXASmHt0sQ/PjHcGgPsrDbJhkWaU2QR02VaQr
+	 C3LA6sz59AcjujN0wRF60qAmnVqCvJr4QKysbGQsQXDdxRRrH238YyOL0q5Q8ZD/9lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
-	b=fbmRBTIfrQg3VdM2qI3iafEEUcD7MOjoo9CAWdrOy1Ioo0nsuughnziZugzaEWx/uzwq
-	 HZZ8xvmS9K3mO3XAZ7QBXyS61X/EuSCw60EWMp7iljJfcFnw3wckIGwyodb8fDzphxSF2
-	 GiWLsw8S/77W8v3Ojw8ExHJ0UtPYwQhNQWoP5tHel7D9GYN7Ho0gu915O3dQAslg5Stup
-	 2gm1WzSQKbeEvkpEw2PlkiRHnJA8BbDy1X+QWgQNo9dV7AFvaBQW23OahDzM4T4G9Nv3k
-	 g6Mi2sR0cTdC6SUgWuIA5Z3WsyY7galJRV7vD+8HKC7PcDyQkAkkEYYXCeiIz0zBO1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130294;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9dVc57O9hmhf4iudk5XJ+7pKsaKQKCAQOFNHcNuOoh8=;
+	b=YEHTnHAzoDZ6U3W0s5oM69o5sTzY8XESE0zgiu7NG/Wygf4AqsRykLftmy8k0RXibAtw
+	 +Lqs96+rPhWEA2Bht/xPEi6kj5bmvqOO6PWfY6GY40XfZQpSXmaJhcA6WafjSMUiyUX9E
+	 uezGWefCbD0dakXfzOlr5Lv9LQSfzmB6bkvDidLCInN8SS+xwefq5ZrOt2rpTijWzvnRD
+	 qG/I0ny9ZN7XQlhjskub48db0ucmsKtJnReJ31LJ3VY2sx6U4j8SOB90xmX+T9+mv3aAX
+	 19J/rTePcHgE0PeW3mt3jJf4hbPOzjtTpMiyBS0pbEAOdRNoaoeaE2ed99yspEwQZmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=davidgow.net;
+	spf=pass smtp.mailfrom=davidgow.net;
+	dkim=pass header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=NW562I+3;
+	dkim=pass header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=AqMSJz5a;
+	arc=none smtp.remote-ip=203.29.242.92
+Received: from sphereful.davidgow.net (sphereful.davidgow.net [203.29.242.92])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B20C606A31A;
-	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B20C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C794606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C794606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=davidgow.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=davidgow.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796130281; x=1827666281;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
-  b=A+fzLvsK+vUZMQGe9tS70f7ZovN7C3+X9r0zKZ8shepQwbSx13PggKUe
-   WTytJ6GiwFcEoDGeabwmFJkgce/DEJCr4vvjQsjdvxbmOnvX3hfXVCYo4
-   au9MfCznD4gT19vxki9A33DmT62wasYikaP/1kaiHjqQwT0p/3NceoJ25
-   1a5H/QmcffopAkxN6VyIhVWhuHtXIwW7cCQt0OGApK8HHAOKRGDNzvAm/
-   n/OuIsP49Y3hRMCizc4pS06vtEwFmQb9bNqYRpwRd0sjMV5eni7zSrdxP
-   9xXyGtjmmzPeHGYAlmw1KrOXA2VfCCZXJ7v8ln2nZforgDgqvpH9KaugE
-   Q==;
-X-CSE-ConnectionGUID: P42amMToRT+HEftG59FnLg==
-X-CSE-MsgGUID: EONLW9iPRruRMLVSnk3Tqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5009983"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="5009983"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:40 -0800
-X-CSE-ConnectionGUID: gEDjoRVTRtaxuQQdsbIERQ==
-X-CSE-MsgGUID: iAUiVyZ4Q9Gl6mkkmyia8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4694071"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:35 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 15:04:31 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
- capability via MLCG
-In-Reply-To: <20261130131252.80436-6-kmatzkaczor244@gmail.com>
-Message-ID: <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com>
-References: <20261130131252.80436-1-kmatzkaczor244@gmail.com> <20261130131252.80436-6-kmatzkaczor244@gmail.com>
+	dkim=pass (4096-bit key, unprotected) header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=NW562I+3;
+	dkim=pass (4096-bit key) header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=AqMSJz5a
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=davidgow.net;
+	s=201606; t=1796130284;
+	bh=9P+w2ZHjMx/Cmo2vVMigROoIh2K7u5TforzNEX9GzVM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NW562I+3KZjUCWevkQ9gsWjmriaqlGVb1g5CLw/HJgEku4OlljgHN/ICcha/MASGT
+	 mp7AYEUPPS6Mo6pDZrqtyPimQDj2AnwQvRyfek87/eooj1IM8XG8DihMDmcyLK4kgU
+	 2pcIo3fzSnaU4zhBuxNrUYxG0T4GucfS4908zKolQc+NO1ZTB+mQyJZp24WrfI49Fw
+	 JIaB/Myxp2rPdxqC4meJ9XLPThacH8fpSx9/1Afir2oB0ucNG7ZfVtFvBKDM/pFyye
+	 PkiiNLJRmzhZ9aBXbHLEYV9TvlTgy0ZDmD5T71l63XAFkbfdQ1/NxwQzxXT7zPHnaS
+	 WcNlxfB6XvYH7kIjA5eSnTK1cNYmCgXpr8RA0Dtepf1Vh3eLhzUAQeeWwAc/vdCR0H
+	 6VI5B1r2pz0MTggY5mB0HXh8pkhNkHClsh1Oawwu2OO/seZ+Itwe/KgidXDEnng1tR
+	 08RMQiU9BbeNt4nNtbDl8lwSDBWOmXQzKSwdu97Gs05P8MXEIqxL64p3KtTmXewRwh
+	 8EWnDj5Sf74IybTM1sNuqQ92jhjMBcknXWFc3TyPFjVhsBTgP75uMDUfdpX4ph3YxL
+	 ycSDy1aseS0AhQm5erafff7j1JDnStNY1BaeaBpqD6XTPSWct4eNpIKSdvFg/oD8qy
+	 d3OtrY7YWuXDTW5JDhVXLs/A=
+Received: by sphereful.davidgow.net (Postfix, from userid 119)
+	id B888A200D79; Tue,  1 Dec 2026 21:04:44 +0800 (AWST)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=davidgow.net;
+	s=201606; t=1796130282;
+	bh=9P+w2ZHjMx/Cmo2vVMigROoIh2K7u5TforzNEX9GzVM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AqMSJz5acBz1YQ+jM5roxM46+CvSpIgfTWZwyIlKsUJ0qjJq6TaM593roWCbVGlDZ
+	 PMNsWVFRAin8vsYljiGBRYkMeuo20VpLVbHCw6ZqeLfIUHaqYW1uwXgu+M0H1ZKjff
+	 PN2UnM9Dn9Z6WkvZ4tvgcdDCF+mrkjg46hWQ6oPFqkIBPLJr/I7Fv1cuCPy2vzy3m6
+	 GjUu9koteiBNX88AYsKycqCy9i3T+qMNnjHKJoNeQC+7lU0tAtCHWGe0tzUCAGCzTp
+	 1YBAn9t6oSwLoyR7H042NqDAUdEdsZvd45GQ2Oltc2HzakLwR32dC2tx+uoRN/zBHn
+	 4R7ZZtGn5JUr4R2981sH7SAOaK59yDOAv83xkdg+d86oy4Q+YCZQZiLe8ckNWhc+sS
+	 Z3Y/7lUnaFgHBP94qecOQpdr42x+YiiIdN7m/c+DuINYCG8RmGLySE4rrSL8LciAuQ
+	 s/HJVdsD6Kf3m1JI+18P3sfLOSq6Y9dt3JfRogNgwb757nizB4Vq5m5FSM2zo1pqFD
+	 PFFj/Df/3XsFbrQhk/KjsU3yn4fXYH1ymZeEAJjYbZLnrLgzWOGmncN6IGPWHLgOF/
+	 Wk2v3avehdHtTCAcZFPn7EK3vt9PJlE8w3dkcV2mz2WmFQpXsAcNw03DAvGzrmRjBE
+	 ohXWgKz+rs8sDtYrcHzyHvfk=
+Received: from [IPV6:2001:8003:8802:7000::41b] (unknown [IPv6:2001:8003:8802:7000::41b])
+	by sphereful.davidgow.net (Postfix) with ESMTPSA id A7C12200D72;
+	Tue,  1 Dec 2026 21:04:42 +0800 (AWST)
+Message-ID: <b7c89511-efbf-4ac7-8de8-7ef9af6bb4f4@davidgow.net>
+Date: Tue, 1 Dec 2026 21:04:40 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,62 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] genirq/test: Release fake irq descriptors after KUnit
+ tests
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>, tglx@kernel.org,
+ radu@rendec.net, briannorris@chromium.org, linux@roeck-us.net,
+ davidgow@google.com
+Cc: linux-kernel@vger.kernel.org, geert@linux-m68k.org,
+ kunit-dev@googlegroups.com
+References: <20261130104426.1384855-1-wangxiaolei01@kaihong.com>
+Content-Language: en-US
+From: David Gow <david@davidgow.net>
+In-Reply-To: <20261130104426.1384855-1-wangxiaolei01@kaihong.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026, Qiling Zhu wrote:
-
-> MLCG bit 20 indicates whether the EC supports the auto mode of the
-> keyboard backlight (0 = manual levels only, 1 = auto mode available), as
-> defined by the firmware.
+Le 30/11/2026 à 18:44, Xiaolei Wang a écrit :
+> Each of the four irq_test_cases cases allocates a virtual interrupt via
+> irq_domain_alloc_descs() in irq_test_setup_fake_irq(), but only calls
+> free_irq() at the end. free_irq() releases the irqaction, not the
+> descriptor, so every run of the suite leaves 4 fake irq descriptors behind.
+> Each leaked descriptor keeps its debugfs node alive at
+> /sys/kernel/debug/irq/irqs/<N> ("chip: fake"), and the nodes accumulate
+> across repeated runs.
 > 
-> Record it in tp_features.kbdlight_auto, for use when registering the
-> auto-mode trigger in a subsequent change.
+> kmemleak does not report this because irq descriptors have a kobject/rcu
+> lifetime, but the descriptors are never returned to the irq_desc radix
+> tree and the debugfs entries are never removed.
 > 
-> Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2mrE_42j4cXsXZQ@mail.gmail.com
-> Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
-> Reviewed-by: Rong Zhang <i@rong.moe>
-> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+> Register a cleanup callback with kunit_add_action_or_reset() immediately
+> after the descriptor is allocated. On test exit, including an early abort
+> on a failed assertion, it frees any still-registered action and then
+> calls irq_free_descs() to release the descriptor. The _or_reset() variant
+> also cleans up when registering the action itself fails.
+> 
+> Fixes: 66067c3c8a1e ("genirq: Add kunit tests for depth counts")
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 > ---
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+
+Tested-by: David Gow <david@davidgow.net>
+
+Cheers,
+-- David
+
+>   kernel/irq/irq_test.c | 17 ++++++++++++++++-
+>   1 file changed, 16 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> index 764b1efa6..c81f36775 100644
-> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> @@ -363,6 +363,7 @@ static struct {
->  		TP_HOTKEY_TABLET_USES_GMMS,
->  	} hotkey_tablet;
->  	u32 kbdlight:1;
-> +	u32 kbdlight_auto:1;
->  	u32 light:1;
->  	u32 light_status:1;
->  	u32 bright_acpimode:1;
-> @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data = {
->  /* EC level that selects the auto mode for the keyboard backlight */
->  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
->  
-> +/* MLCG bit that indicates whether the EC supports the auto mode */
-> +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
+> diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+> index e2d31914b3c4..283fe32bf39a 100644
+> --- a/kernel/irq/irq_test.c
+> +++ b/kernel/irq/irq_test.c
+> @@ -41,14 +41,29 @@ static struct irq_chip fake_irq_chip = {
+>   	.flags          = IRQCHIP_SKIP_SET_WAKE,
+>   };
+>   
+> +static void irq_test_free_fake_irq(void *data)
+> +{
+> +	unsigned int virq = (unsigned long)data;
+> +	struct irq_desc *desc = irq_to_desc(virq);
 > +
->  /*
->   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All state
->   * tracking compares EC levels; the auto mode is translated to a
-> @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
->  	}
->  
->  	vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", status);
+> +	if (desc->action)
+> +		free_irq(virq, NULL);
 > +
-> +	tp_features.kbdlight_auto = !!(status & BIT(TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT));
-
-Why the BIT() isn't in the define?
-
+> +	irq_free_descs(virq, 1);
+> +}
 > +
->  	/*
->  	 * Guessed test for keyboard backlight:
->  	 *
-> 
-
--- 
- i.
+>   static int irq_test_setup_fake_irq(struct kunit *test, struct irq_affinity_desc *affd)
+>   {
+>   	struct irq_desc *desc;
+> -	int virq;
+> +	int virq, ret;
+>   
+>   	virq = irq_domain_alloc_descs(-1, 1, 0, NUMA_NO_NODE, affd);
+>   	KUNIT_ASSERT_GE(test, virq, 0);
+>   
+> +	ret = kunit_add_action_or_reset(test, irq_test_free_fake_irq,
+> +					(void *)(unsigned long)virq);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+>   	irq_set_chip_and_handler(virq, &fake_irq_chip, handle_simple_irq);
+>   
+>   	desc = irq_to_desc(virq);
 
