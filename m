@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158429;
-	b=PuElIwq8OZpJz2O+qkKPJdQ62Tdv7y1OCgQcLxhYZAOZUp4VPk3kPyjaCT19Pts2AgxI
-	 qz026Ns4G/jBikYGSnlsGHYnYS/TTA/RO/WMgA03llYt6vLiwIY1d5V+jYavXrTxA2wQU
-	 5MOxXjqO5A0c0RQzgpA15nEjxOPZhJ3PxpSeYAQkMP5DLdwoMVWpm5EtuQ4hF4SWVIbZy
-	 PM+az26t2MS1K0XQKzvqHBJrNy7CLmFtg84yyMdv+v15W5CnKSre+6lLxOJtVM860Z7Hw
-	 g/VqZCG8g9ufTyKxeqTHZJV/MbzrVgyjQiPB1pk9Dal3qxlJvcdxaexFLbDHzCs2BRg==
+	t=1796158455;
+	b=HK/vQmAh+LtU9KYXWtQdbfCAG2LFRwfWallvU2R+jXEApRL5c8IBmBKHVnxAFhjqabYw
+	 2yMkihAxXSkyq1eiTHriLVVIIihm9k6u7Jy5rkiwGRbVdzd7lXiOtnkadaJeb4muTmZOw
+	 x9sWph8AEcrvZVm4edckFRLuxEN3wXEryrYsH4Elt1umRGd/LxleTPxhn4rcN/Ohj2Ry/
+	 f7HezTYGKf6QGxWHKH+mlabFKkYPJJszax6BAtdi+L9tygdbAFEyB0jXO/vnzwnlIGeLG
+	 K8PbpgfifoVP2EjDyGXcKVw8MY7aRWnkK9xCJUs+VPV1kwudbqs1Nf0qHMN+8JDJWEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158429;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TCwAzLmBHBkPS/9Ye+3Kbfqzu0FLQ04+ileEGo+bEmE=;
-	b=apo4NHbi5L9frpCEu85pUH+kevvTZlQn53SlTzGPGB9BNwRk4KOFEnQ9ZYVpUfi6xQVN
-	 Qixv+Kluv7VzvDP2wF214+vcRabkV0NzgAjjIWUhjywXyRZdVzHDsGU0Ot5bSKKQGBY9L
-	 6QoquP0meZq7Rj+V9V7g5ZNXpedOOIQg8InfXi0dd1isxgCgRS9/2Px9Oc/5cJxsNuZTS
-	 H8ajOteK8BNtUqTwCrNW0yTpf+2Yn/UPzocmQLRvse3LaMrlbu4z4BQvoI2mEuFwLmW3Q
-	 e66h1NZ+xlIdjAXTEmMZgFhnQDRuhwdiGsrZ1EQkZZn7uG4HLCLEbMblcrvQlHaAG9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158455;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=OEYW+5CrWT1yZPqfFmkCEoD+aavWTS3F0USE2eNBceU=;
+	b=u1bfHp06NAmYsNEnb2AbZ8iuK5q4/R714788ZVbRAHpxRQKhWKmRKtyBfFF2eR3u2VTB
+	 7j5CVann6PQJ4svkxvL2Tojhk6m8VlJZk3v7UGGnNDoAmPNQ+0b2NRtUZ+tuEi3yCfRwQ
+	 DMBs4Sq11nlquNwe1fspmeROnmMMfnvhQucoPI9iaoEEno8r3yqq70aKUfe8WvIshXci/
+	 uJxgoiB1s4oEd1yP+qvOcSihAdGkoqWgsIobWl9OwoelG2iUiLfc/y+L65hXh0mOIHgIX
+	 hfveEXO12CCCPjVBDPqA07V+rY0mkJ86ZTQskbazTYS5u+3eDUTmVDggGn3ZjfFUoDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evaXUYa+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E676606A31A;
-	Tue,  1 Dec 2026 20:53:48 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SKGwMcob;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C5FA606A31A;
+	Tue,  1 Dec 2026 20:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evaXUYa+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E36E1F00893;
-	Tue,  1 Dec 2026 20:53:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158428;
-	bh=TCwAzLmBHBkPS/9Ye+3Kbfqzu0FLQ04+ileEGo+bEmE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=evaXUYa+5OVlr/Bj+RRd96urXr/oBydqepm41r8XBi0B9T7KUvm4yCZ1N17uFHOKQ
-	 U/4V4ckTw0lwvZsSQtBWX6sTVD67gKvZ6wCG/2qNcyd3If5N73+y0l0JjAHm5pBREY
-	 V+xscRVCz5GfF/x2BamQWyifqnZKozEZ62wz5aOfmp00Ye8TbFEHnsc7QXJHu4Eyg2
-	 WWSpaV/ozb7xrUq83eCSLFrE5CxeNQNJCXI/EkfKdKbtumORfa/9GwYN3jmmgIrIMY
-	 9W/s2NasN5f4zjMYXbYQO7uy+FQOCRn1GFMaf2QxlwrYJS0tu92lZ4DI4k0aO5ktLq
-	 IWvjAE7paC4gA==
-Date: Tue, 1 Dec 2026 14:53:42 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Joy Zou <joy.zou@oss.nxp.com>
-Cc: imx@lists.linux.dev, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>, Jacky Bai <ping.bai@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Conor Dooley <conor+dt@kernel.org>,
-	Ye Li <ye.li@nxp.com>, Peng Fan <peng.fan@nxp.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Pengutronix Kernel Team <kernel@pengutronix.de>
-Subject: Re: [PATCH v2 1/3] dt-bindings: arm: fsl: add i.MX937 FRDM board
-Message-ID: <179615842234.3869171.12917778925433950083.robh@kernel.org>
-References: <20261120-b4-imx937-frdm-v2-0-5e27ceec02df@oss.nxp.com>
- <20261120-b4-imx937-frdm-v2-1-5e27ceec02df@oss.nxp.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SKGwMcob
+Received: from [192.168.1.66] (unknown [4.194.122.144])
+	by linux.microsoft.com (Postfix) with ESMTPSA id DD01520B7166;
+	Tue,  1 Dec 2026 12:54:11 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DD01520B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796158454;
+	bh=OEYW+5CrWT1yZPqfFmkCEoD+aavWTS3F0USE2eNBceU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SKGwMcobL7+edDJrVEPg70xaMpG1uos8spx5nenq8eS0qTOhczx3/op6VRLkhqd03
+	 /YmnSssyhQSQcPxzY1vxFNWRn/Tt7obQ6ycU+Hxs2vobB144R0HbEMriXuR1LicDZ2
+	 UeSs95Lbz3pqZEJxi+YBDbIlhGLjgaJ4HKByQTSU=
+Message-ID: <b49440ae-d6a4-4138-b759-ab0321d632c1@linux.microsoft.com>
+Date: Tue, 1 Dec 2026 12:54:13 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,29 +53,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-b4-imx937-frdm-v2-1-5e27ceec02df@oss.nxp.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/mana_ib: support enhanced connection
+ establishment
+To: Leon Romanovsky <leon@kernel.org>
+Cc: kotaranov@microsoft.com, snsanghvi@microsoft.com, jgg@ziepe.ca,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261120010851.616472-1-snsanghvi@linux.microsoft.com>
+ <20261124124519.GQ14811@unreal>
+Content-Language: en-US
+From: Snehal Sanghvi <snsanghvi@linux.microsoft.com>
+In-Reply-To: <20261124124519.GQ14811@unreal>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 11/24/2026 4:45 AM, Leon Romanovsky wrote:
+> This is not the correct way to extend udata support, it breaks backward
+> compatibility. Before this change, users could provide udata with four zero
+> bytes of provider input and no provider output:
+>
+> struct ib_uverbs_attr uhw_in = {
+> 	.attr_id = UVERBS_ATTR_UHW_IN,
+> 	.len = 4,
+> 	.data = 0,
+> };
+>
+> Now, ib_copy_validate_udata_in_cm(..., ece_options, 0) requires eight bytes
+> and returns -EINVAL if fewer are provided.
+Hi Leon, thanks for catching this.
 
-On Fri, 20 Nov 2026 19:09:48 +0800, Joy Zou wrote:
-> Add DT compatible string for NXP i.MX937 FRDM board.
-> 
-> Most software on the i.MX937 is compatible with the i.MX952
-> including SCMI and pinctrl.
-> 
-> Add the fsl,imx952-frdm compatible string to reuse the existing
-> support and avoid code duplication.
-> 
-> Signed-off-by: Joy Zou <joy.zou@oss.nxp.com>
-> ---
-> Changes in v2:
-> 1. add description explaining why the i.MX952 compatible string is included.
-> 2. remove document for imx952-frdm compatible string.
-> ---
->  Documentation/devicetree/bindings/arm/fsl.yaml | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
+You're right, the previous helper accepted zero-filled provider input of 
+any length. In v2, inputs shorter than the original ECE request retain 
+ib_no_udata_io()validation and output clearing. ECE parsing and response 
+copying are now used only when the input reaches the end of ece_options.
+v2: 
+https://lore.kernel.org/linux-rdma/20261201203432.136760-1-snsanghvi@linux.microsoft.com/ 
+<https://lore.kernel.org/linux-rdma/20261201203432.136760-1-snsanghvi@linux.microsoft.com/>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
+Thanks,
+Snehal
