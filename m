@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116175;
-	b=Hkyz3lCpBbzQPs7U9k+JWhEXcVcol1HvuNSBCNd5ylQLLWXIDJyytctXGH79TN9N9INH
-	 3VKa8NovjjmgRQyIcHOuFtsKtc/eYEd/zenq105UrqfjV1WD+7rZZMOGSIGWvnJdEe9nX
-	 vD0yzZ76RAiRAvjTKAywSGSGQWi3iY080MULzF9UOkWCngAcfseSc+f8Q4AGwmDNIzmQf
-	 zFAZ6QdZou66kTXMx/7Cz79LUQn4YMBCI/vQ52W5BdqU12OIOYGFNMEMwsATO68koKZGl
-	 0F0dwjcGX8B7cTp9JaxXY0+tqP/E5sWGSOwmhjGxgPvfCCn+8u7VLo7WL4YS1x9CM2Q==
+	t=1796116181;
+	b=bBErZJMgg/jKL/yBMBCjzFNC9pWlsKFfWVp+KRQL7ptqaygIAVZ8NY/Y3Nh9nP/Qe4af
+	 Hi4BuU7GxppgmY7/uEVi3v/wG8DHUz+iyje/mDjiudIsZZe2cxnvrM6HI9tR8p2TyB089
+	 mp289gj3jDrou/PVlEOQo1wWIVtFcnE5+xc5F+44e72hzsRr+aZvkOyFzWRZ4YAnSf9ol
+	 MYKQFJcR9OncMocHzoPb7yprBJBixHn+8S4WKmp42zU61Egh7qhBBVXvhN7pfEglvHNNG
+	 1G28Ke+wfuqtScjbfAXRYwgb7fgK86OMHNyXsAC3cT5nfMDWNpSslRjvyFFqDI7nsng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116175;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=fjGtWmM8KfnG5TilMProjjN086a2DMj9QEEoduKc4wE=;
-	b=ig5NodiCOjf9yCRJb/2Vf4W+Ub1nQrcq7/y1hzl6lcCsjTgqHmik9EOypaUtmVSAXdN8
-	 Yo/sMnyCYS67WHEVqKKevOnwnc0HBlGX++7K1xDwJaRUOYb5X1IF7Cx+nhvoZY7gMO0HG
-	 4uYTag3D5k9X4a7K9SB7mSS2+dhhNJS9DbP0Xzzr0g1BAJ5/B1kxJWpS3bqsDOK3G26On
-	 z2vCc1fgunoF5AHt5rPPA12VyEDoMSmNCDiIoZHpOCtqVQODxPE+05zqJqiuyUOGqrArX
-	 ec9r4u2nyXR84mliwJhvpVTE/EJWhBei8tgUpdboPMD3bUELlwJzWvS54n1G07YGNLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116181;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	b=Da2VXwWnHPInAi7R/0Mae8jhnIiQopU2uNSPA5UNeChi4P4m5RgrG7+udMPsgRS2bb8d
+	 WvMAOsdMFLN4t6KhkhUkqukFMBwvEUDg4EDvpIMPXMPPvXKS56W/5Eh3+fFN37EKLfM1J
+	 ucq/9JsLRUyvCPuBe10r//2rA3uogARBLnD3VhtsASmfopV5YJ5z38f9KUAx39loRbzmr
+	 JB7lnvk7yKvC7CgRnWXzR6p43IG9FcA1+FXCeykHjMCtJl08y7xkT6od5paA/7a5+rP2u
+	 +X68sjl48eqGgd0ChfPl7+VM1CLN9rFsL4BkjO2bpbFo3Kgb9VyV6KuztV2gZw3KWhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wCFAt4Lw;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="BQFKq2/E";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44813606A33D;
-	Tue,  1 Dec 2026 09:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44813606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0F8606A325;
+	Tue,  1 Dec 2026 09:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wCFAt4Lw;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BQFKq2/E
-Date: Tue, 01 Dec 2026 09:09:31 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796116173;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjGtWmM8KfnG5TilMProjjN086a2DMj9QEEoduKc4wE=;
-	b=wCFAt4Lwf+fs5Fda9UnSPID0xxmDdN+hgpA2qYCquInxCpV+nhDGoeyC6rlJTrfJYHsTt1
-	OL5Y0dA+HZlnrPjLhSbxFOZliM9INDJDPMcyCc4qfqy/mZFEKCx9mZQiCTwRxAdcVtkchU
-	ZFBTuCLCquAKZ1CimiQEjUMuyx0ORjIVGMZRHOLYg9VmbETj+MewarF6pxTS0N3qfRfSXc
-	e5+HpYWkH5bZy6RUhkScxYyxtgGjk7LXVlBbyztvNiNfgWYQioEnCEuVvJJKRA8YsmSsS8
-	5Pi7ICwNcle/yUkjV9vrOjRwunu+suclw3DswVSpDZFgBGvkMvGwbgoWvxJzQA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796116173;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fjGtWmM8KfnG5TilMProjjN086a2DMj9QEEoduKc4wE=;
-	b=BQFKq2/EkcK+PeHFJoU3HgwvHyXJn3nIXQ+O0QAl+duiM46qneJXulwxEy+KTsHmlKZec2
-	wL7XZjCmjXUMcYDw==
-From: "tip-bot2 for Peng Fan" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/imx-mu-msi: Fix MSI dispatch through the
- parent domain
-Cc: Peng Fan <peng.fan@nxp.com>, Thomas Gleixner <tglx@kernel.org>,
- Frank Li <Frank.Li@nxp.com>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261115-imx-mu-msi-v1-1-8beb58854ca4@nxp.com>
-References: <20261115-imx-mu-msi-v1-1-8beb58854ca4@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f72j8zx1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3AA61F00898;
+	Tue,  1 Dec 2026 09:09:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796116180;
+	bh=++WCVuJnXNYhhDqbxZZZ/keKheQ2acOS0oQziX9Jrkw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f72j8zx1MyxeTZAxgtOqYdcdvmcKkTLltNqspTlGFylmNLW8sLozXeE9DdLj/FoH6
+	 gnyfLjno5O3OrY2UKrbmUBkqe41wCUhVamSNxGTo02eN5dYzn8hWFLOF5dVKPJ78OM
+	 3QCWJRUXqvTi1X+LaHeOIhbEcHVS4f3hm70JOhBFok6W7aFVmVCe/MxMB/khAj31xA
+	 RSQbEXdKtY48/1gYVtH/0+eKXinmKHmWo6cuU43YG7VJkbzV0coEJElVWDqwMu73w5
+	 3O6yQfjl12qEkzROOcLnabBuQBkK6cUd3GPNSdiL0HiPjF9NAAdd/iVAv3Jsh54jrO
+	 42bJXCSvvP4eQ==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xYJrm-00000003ue5-1MD1;
+	Tue, 01 Dec 2026 10:09:38 +0100
+Date: Tue, 1 Dec 2026 10:09:38 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Manuel <naranjo.manuel@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>, linux-usb@vger.kernel.org,
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org
+Subject: Re: [PATCH 0/2] Remove obsolete AIRcable USB serial driver
+Message-ID: <aw6O0uxqk6jC4TK4@hovoldconsulting.com>
+References: <20261129100353.3055950-1-naranjo.manuel@gmail.com>
+ <aw1NUZlvl3cQdsfJ@hovoldconsulting.com>
+ <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,58 +67,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179611617183.1190409.5228197620919649402.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAE+Q+yncTc-9wppuu-vzYUWKFFx+SB9syEbB6hkm9uXyt-hy2A@mail.gmail.com>
 
-The following commit has been merged into the irq/drivers branch of tip:
+On Mon, Nov 30, 2026 at 11:44:21AM +0100, Manuel wrote:
 
-Commit-ID:     f4d1b28288245264ee6b8c15d7a119ba609e027d
-Gitweb:        https://git.kernel.org/tip/f4d1b28288245264ee6b8c15d7a119ba609=
-e027d
-Author:        Peng Fan <peng.fan@nxp.com>
-AuthorDate:    Sun, 15 Nov 2026 22:11:25 +08:00
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Tue, 01 Dec 2026 10:05:24 +01:00
+> Because I was part of the company back then and it wasn't a sales success,
+> it was used pretty much by us and a few other people who were not really
+> Linux people.
+> 
+> I'm fine with it staying in the kernel as long as it doesn't create any
+> maintenance work for you.
 
-irqchip/imx-mu-msi: Fix MSI dispatch through the parent domain
+Ok, thanks for the details. I think we can keep it for now, but it's
+good to know this in case anything changes.
 
-Since commit 7b2f8aa005bc ("irqchip/imx-mu-msi: Switch to MSI parent")
-the driver creates the MSI parent (NEXUS) domain in
-imx_mu_msi_domains_init(), but never stores it in msi_data->msi_domain.
-The chained interrupt handler therefore calls generic_handle_domain_irq()
-with a NULL domain, which resolves the hardware interrupt against
-irq_default_domain instead of the MU domain. Depending on the platform
-this dispatches an unrelated interrupt or drops the MSI completely.
-
-Save the NEXUS domain so that the handler resolves MU channel numbers
-through the domain whose reverse map was populated when the MSI was
-allocated.
-
-Fixes: 7b2f8aa005bc ("irqchip/imx-mu-msi: Switch to MSI parent")
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261115-imx-mu-msi-v1-1-8beb58854ca4@nxp.com
----
- drivers/irqchip/irq-imx-mu-msi.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/irqchip/irq-imx-mu-msi.c b/drivers/irqchip/irq-imx-mu-ms=
-i.c
-index 54e8d15..3366fc4 100644
---- a/drivers/irqchip/irq-imx-mu-msi.c
-+++ b/drivers/irqchip/irq-imx-mu-msi.c
-@@ -237,6 +237,7 @@ static int imx_mu_msi_domains_init(struct imx_mu_msi *msi=
-_data, struct device *d
- 		return -ENOMEM;
- 	}
- 	parent->dev =3D parent->pm_dev =3D dev;
-+	msi_data->msi_domain =3D parent;
- 	return 0;
- }
-=20
+Johan
