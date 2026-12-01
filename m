@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796108429;
-	b=OgCdHt6N45KvJWahfadG3/ec85AM96irQtHg0yIDikJP9TFhGPS9YYS5PDp8lyO0zN9J
-	 eBaN9mgwC8AUjYXKJCngEPtJOVwb0jS6jcY4psNtMMIbvX9jW/TYYNEBUPe/k0O3dGapY
-	 hP2kjd1JA8/x7iiSB7FoeQ2sXxteCmLQ0m7TxkLWc5AkhxnedW41yTc7Y+QxuSDzpxEVf
-	 yt+pM+mXtFlXz1rn67oMJSFfFxoEK7sB5gDeTG7yyCYJ7Dn7FaSyZle/j+aN027MeuyiC
-	 v3KpZpOz0Lh5VwFLrZQpU1ZMzslwA47oc0RTnVyao1lVKFxafR3XK2tjw7OWDUurNIg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796108456;
+	b=RVdzmIh7C9MFHXKLRyaeF5756oI0OPAVparkR1BGdP+eazdzwmK61vvY9IPdIc/o2mLA
+	 zrwmjhoAEMKkkwE93bQoQLAP/yBxd706jBBDdKG/ZLjcZ1bsjaiOSaeWVMxRaV4VWcqGt
+	 ZSwuElxXrFfXbfQsHfRBhI27NHjJ7KeFmVxf75QR2nQhB4tHcQgCmUU9+iOnGMnkZPs+Z
+	 3rEg2/+LFNbXoqNdStzgTaUy/+F1yKZyEZKn9cjrJmgw2niM3c99+XDqseDYI8wK1OgJZ
+	 Nit/6eAs/IwUGEPLk83yPkAW8+5Nt0wZsZms32BGaiE1lp/tDBITz6WXJ4Wj09ipRZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108429;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MSPr7y2+vb74gXoqOe0TlQTo9HJ/G3A02K+drsXrD5Q=;
-	b=np+vWTSUWfJ92PKhBqE622VMHYw3VeJXCsFA5GRmxroak64jIKxV3TjqIg/4/pVJOATL
-	 p6mVEWKvRt165ZPXNqgycZMnp27otsgsceV4OOMJzWMqP66hVFzhVF1VJyrc1HbKobIip
-	 uSPnnNiPcY7e7hhw7LG8wLhwmx7U8x7ud6a3Rlg/K6+otBQS+uJ7wY9dOcwH8IFOEWnHv
-	 79YkOJPnrIkopEHAZ5MBCI2gfFvA2fPzCUYefdUOrPFfJezo25xdZUSaCS5/R21Fh17Hi
-	 Kj29XnB/rwjybZLMCjC8nA36InoJ3IUxO5aHKfC/n3us/ZpcdPmB8onsB10dctYybJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108456;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FDr+5xd+srehx6KuQgOGJbXhfNMgouTN+87SbhezSP4=;
+	b=f+ALWyl/1kdN3JLkUnsZg7YtaKpRVQOWb+yfP1xaholA5KTrNTISBEiskPa2UNU/tzoD
+	 CJNndo6FOZrRX2lbqy0MB+5IYCX0OiG4AagkXkoNtlYf5PBB1dvLa7VPUcFgLI11wlSeY
+	 zAJXJ5ydkn60hyK7kBYO+4buXIgkzcqXxGRtbHbfCXjq0qrlcqP2PokO9QrqJvSF4iT9i
+	 Ozs0JEllrUbxTxMXrceFhdPLK/K3WCszV9aLbvJGneG63VZzwvY5LXmHjlq4CWaACUTzK
+	 ffp9cz44kRVUGnzhg3RRrBT8zrsICzcEYoydh7oJ5+4ZIXNpS2eqCQdqpd7tNXF7z+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAmbLU0W;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gyd4ZO67;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.5
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010005.outbound.protection.outlook.com [52.101.85.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330C1606A689;
-	Tue,  1 Dec 2026 07:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF07606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF07606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAmbLU0W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796108429;
-	b=LhjMK6i6PWPiIpB2/wDffeoYbnuphQP0tsHGJhf5+0SMy6OJOTawxQR/8TXZrkJPj617
-	 6Za2qG0mhfFiycful8bABrYhkZrQVTIVumbJlcqOX1FwnGt64LMLe5lblJJCt5FqLkRXz
-	 nkHGs3lAwMVuXMZFVa3QiDNUNLEctd9Cy4myvj5U2hp70Qizgil7mw1wusCxGlxvDLlEB
-	 d8JYJs/B/lyy48ADwejDzO/60tSGjxHYGx5FhM2zy3NlwNorlV5QXti46ropxzkOJasHQ
-	 mD92falqOaalRbHaRv98e/uz0v+AO8lAWy37a7kGIF8tVAzpgmZQLNPMcPkk9/chhJA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796108429;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MSPr7y2+vb74gXoqOe0TlQTo9HJ/G3A02K+drsXrD5Q=;
-	b=Mos2dhrX5ltjPvs7YttwP0Rrd+Km1F9Ax+W4Wv4/G4S+2YxoBgUJY1sIliNdmH1hNPkf
-	 ppZb74CplC2SvFrbsa98qJV+6EZJX8wBu1AoU/TvSCixfp7Ok8TECpEuvegO/COVG2J2p
-	 rRWNvLSiuCpnsrf5kZ27GZvEjJ25z+dY/GNmZOdJFYwppiamxLA3WnTuZouurOw8x72OI
-	 pCWv3Fms/pTnSTKIWTcLAMoZNMqq4w+M8IrLvFKOqXxHDCuZBzRN2I0Nc/dCdzT+64Qoq
-	 cDFsnGIYTcYfQjLmjvPKijeQWGbNhfPDbhL0yv3rtSNcHr0F8bOnM6+bo1nObC36low==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2D75C1F000C1;
-	Tue,  1 Dec 2026 07:00:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108428;
-	bh=MSPr7y2+vb74gXoqOe0TlQTo9HJ/G3A02K+drsXrD5Q=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=eAmbLU0W/oe7P0zsqiCP5YpfetqKfRdkUJzsoRTQ6frqaT1VPDh4FVCjhoVo9S8Uh
-	 TUsoVlNTuLTfrJMOBI8hTWtfT2mtNVa3JuMB1CI3S6ccKjoc65P/ga6OpPD601jzOJ
-	 aHvRL8OJ0Jm1bPnjzkRQxBrFZdWX2DTLyQgUxUVbaIPr8bF+qnvesIKFdmFYeMCDMG
-	 EdsVXeYjWIHCdXeZh/ymiQc7hv8A+ldxtzElh7Bc88pyV+l21PFfqpHxAIkr0auqbH
-	 GnV8Ghq/nuJHLkveXQU8P53uhgIeevg19Z+rtQH9XMkmNHDCaZv5EPNxHH9iLd2LmU
-	 mIvYX5rOuYeZA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 847764EC1D;
-	Tue,  1 Dec 2026 07:00:27 +0000 (UTC)
-From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
-Subject: [PATCH net-next v2 0/3] net: stmmac: Add the Siflower SF19A2890
- glue
-Date: Tue, 01 Dec 2026 02:00:24 -0500
-Message-Id: <20261201-sf19a2890-gmac-v2-0-8d2c513db496@telaak.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gyd4ZO67
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=apwcPOKKV0BYOETKGfkvYNrixjK+JYrm72SFwqsC2WBmjcAyh7xy5sgzAkzJVPnU4YqOa0zMPtxrvPl8yx5fB+1zWJvOUt4lGoITheDyednnBSyP0wjnJdJpuCAFVtegGfvZhiq9hBSKT59XMXqGvqz8ADDdyDDrdqsXleuPhlDdsSEoYT49rwjuf4uetPX31SCOahmyB53TIMTMYj2ccc/194XPwz+SbmVi6doMBO2teT4mwYOydnnsnNs4HDK4uZtnoHtyC0t0CusPl9IPcaGvYm/R3AFbe6gaAVyAnZyx50tMZn3jeQ/cjIAgfM1ukEHJERX+Z4g4eqGF/ih4Tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FDr+5xd+srehx6KuQgOGJbXhfNMgouTN+87SbhezSP4=;
+ b=j1IROpO30VAgI4w0gMYmuykgk+tcvxuMgfezsbaNssjTjkc61V0btaT/yX53B9jy6eN7ZIrSHA18V+zBK3tRQ90EaYtp7w4Vd3IMS7t7rk+zRvRrvS3mRQXF3IlZRZsMFsZKOnsF2wL5c+T7WEWq7OAM0iPB8fTvUkPAWghqZFQLBxdUCq4cMKxXpLs29THIzn0CI25qV/rhkjjzWvFZiRzt6Z+HyxykZR7UpyacZkW6f7FMmITpCsWRjZNVnUHTQLqn5dUW5JePaMQU5NoMjVEKH0P/jf3ECioRcJUvzi9VGCL5/Y1cLxBn0+Dv50S8htVkl0RstZZADVpAs0LTYw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FDr+5xd+srehx6KuQgOGJbXhfNMgouTN+87SbhezSP4=;
+ b=Gyd4ZO67WNnGUfmn+oPwGu3UOy7SJdE3DooOTTVV10AY3PzI6ciugPXWppt6GsIXjPz+BmzX/11TKz7okQ6mtVofmqd+y1UhHazigFHjPYcSSAc+emmU+/EBXHqO65xcnpIS/jcxYpdOCWMXE+uvh8XtMhqKdR9EX1qvtY1/zJjArjVUy5hTV7PFEsaK+mINuSUxh0jiNinNR+r+Pf16krjW9UzPPHHLLQrQ3cudWZQii5/M+C4WSLKHMhDmKfenv64WrtyXrqn/mc5I1BQ7JkL7GCUZd2qobQ4GGfJ7RWkD4qUEM8bXXqkpAwyA97g16UDoT1dx82eQOrouIqBqSw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS0PR12MB7971.namprd12.prod.outlook.com (2603:10b6:8:14e::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 07:00:49 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
+ 07:00:48 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 16:00:45 +0900
+Message-Id: <DN97B0T16740.9FV6IKYVGVEP@nvidia.com>
+Subject: Re: [PATCH v3 00/11] gpu: nova-core: gsp: preparatory patches for
+ the r000 firmware
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
+In-Reply-To: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0220.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c5::20) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,156 +102,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIhwDmsC/12Oyw6DIBBFf6WZdWmAoIWu+h+NC8RB6UNbQGNj/
- PfiY9Xlzdx7zkwQ0DsMcDlM4HFwwXVtCvx4ANPotkbiqpSBU54zRjkJlinNpaKkfmlDhC2FpNL
- KXBlIo7dH68YVeIMWI2lxjFBsl9CXdzRx4e1dj58+OeM2WGqNC7Hz3/Whga2Y3S3+3QMjlGiWq
- TzTQmVncY341PpxqnCAYp7nH1xPi+XeAAAA
-X-Change-ID: 20261102-sf19a2890-gmac-4fb4808f869c
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Jose Abreu <joabreu@synopsys.com>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Chuanhong Guo <gch981213@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, linux-mips@vger.kernel.org, 
- netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108426; l=6235;
- i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
- bh=t6t1ru5VaVb5Q5TCh0IcBf3h4I1iawP4xAYxXAeXo0M=;
- b=CBPmD+OxM7zcdsiNc76ByDZw6wTcY0MNMKQ1TelyThUOqZqoUZ1eatshIFA/XD7PeMowBkpfQ
- TZ4q8EjGNctBs2QegS21Ajcs7cm9CgEfjh0mbUlJFarVmDyQSzQb6ov
-X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
- pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
-X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
- auth_id=1404
-X-Original-From: Joseph Telaak <joseph@telaak.dev>
-Reply-To: joseph@telaak.dev
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS0PR12MB7971:EE_
+X-MS-Office365-Filtering-Correlation-Id: c33398ff-eb87-4baf-2e84-08df4f78d40b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|10070799003|23010399003|22082099003|10067099003|56012099006|261022075727099003|261021121427099003|261102123227099003|11063799006|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	DZRcdq8Sog7Gh7L7YDv8GrVDyrb/frLtxAhvYPCv/lN7rqlzUOVNZgUGDNPioFQvm7v5ibv5MrArVTQ/zTO6hTMsc76SqTG7JXF0lji9c5wPyh1jrgUHoVIhaTGwNYKmO1kf3oAhn814HbGy1zbM0emXwEi2iC6kufNd85lpr26ri9JDZSlX0MVMDRme1ccNx07AC7WYPPvYYQ0m299VnNAAQsZ5nLp7M9eYoufMTB7PLk9w4FA4JX4XZCKvMlRgB8vw+n1fDJtnNaGhIK+GLcBx1elktUW/Nyy8TQWHaTRGsPw7IfTSBZCxmB6jh0+F8lLyZWw1vuEHaPR4t7DuOj2sciz+g47mueFLb+kXKJOUEKWpeNBNL4O3d4wpAlFZC5297jawMrk3lYaBnMvjUJJL/lTOlT52dS8UpQt3GjSFYdyycucZJ41UEEigKjO+uJ9T3OeirY9bLwiz662/U5m1cOrgYB2MMAxHA340dOHCyQidxEaoeBcpwziHR0Aqlcx+Ltl11JDxSEUhIm9O3ZFAKfrtPdo6ggun/M/qnueE5/EzCbaOb2WteU+wTDecnMPF4F/kSk5/8e3LmzZ79Fs6fV2h5c08l4+lPlJXZO5zLhYBJVuIe2X4jk20iSXAVktEaXU0F2Hrnwxt+7SmUjf6ZHE+gyLAUl4Kk/1g1BQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261102123227099003)(11063799006)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Y0UwcDZ0NFVNbmFhVFE3NWFTS0RMaXhEc25sSkpMRWlacHBiNWJqb1ROY00r?=
+ =?utf-8?B?eE5VZVlxRkx0TlRvNUFjemVZNFNqL1J5WFhKcTZvNkN5Y0ZwOGZ2MVZQM3NT?=
+ =?utf-8?B?MDk2aTM2KzJmN3AwY3ZXcW5zWno4MXgya3lSdVBiZHFEMStFU3owRVNEN1dZ?=
+ =?utf-8?B?OG10NXA2OGdLU2UwMTZ5M0pSYUc2aE9tb2dPQkxVRURSMzRtajZ5U2pBdm1O?=
+ =?utf-8?B?OFhyY1BjOFZRVkwza21sV29HYWRqbjIyUWcwbjkrSHpaMTkyWU56bXUwZ3hP?=
+ =?utf-8?B?K25WY1Rna0hnc2lFbG5Oa0xWNjM0cThBU1BvbzM4Rzk3TVBiK0pnWEdSNDcy?=
+ =?utf-8?B?Q2tFWWhxTjhzUGhzaVVxSEJzUWpMdHhiOFNyT0Z3MDFGUWxWK2huU1dhb1h5?=
+ =?utf-8?B?WitSQjBwQ1dwd243U3FOMVJVenRuV1JycjdQRVFRbFBzYjl4MzUydjdhWDc1?=
+ =?utf-8?B?NWNZUC9FWDF0ZGNGSVJuWEtMNFQ2aEpJM0pjaCtSSGVJSXZuWGpYNmNFNW10?=
+ =?utf-8?B?YkZERC9xY1hPSkw2RFBpOVpiSnl5VWtMbERKMnZ4aG41Tk92T3VCNmsxSWZC?=
+ =?utf-8?B?a0VMR2R3U2NTQXc3WEl0NC9QNWZpZzVZSzkrR0VMOEpwWXdoSXNPOEU1TTlU?=
+ =?utf-8?B?WFR4REdxQTRQcVFuUFM5MmV6cDNHbUhoV0dGSjNzYnl0Y1JwU0xsUHMwVy83?=
+ =?utf-8?B?KzBQSGUyZ3hiQzcyS281Q3IyOGc3Qk1jdVBFWXZSMEhid2d2Uzdac1B2Um5N?=
+ =?utf-8?B?Vll5dXhKOXR1clVuYXRlWG53WUZNOVo3dWVRT3B1K0N0YUpPMnh0WkZ0Vk9L?=
+ =?utf-8?B?SCtyQldsb0JSalhsY2xRendLQUkya2cwN2lKNVFDUklka0QzS0svRXpLakdE?=
+ =?utf-8?B?dDRxbjRnL3htUnFBZVVhOWFnSlV6TXUzcEJVKzhKTFBmQmJwS3k1VG5EL0NW?=
+ =?utf-8?B?SEV6Qy9DQm56eHo1T0tJYUlFN3c0RjJhd3FvNDVUeDdKMlBxcTJnVFY4am9H?=
+ =?utf-8?B?Yit4b2Y4U3NyZE1MVlZqNnFOTjlnazI4Q3ErMUFmc2lZcU9pbW56SzdUaW9s?=
+ =?utf-8?B?NVNMNUJNQXpTeHVFOWR1MnFNZGRYSkJQTERXaHFITGZCS09qZ1pkQTBNMm9W?=
+ =?utf-8?B?VEZjS1BuWmJFOVEwTDgvc0thdko2REROS1h6SVBUOGkwVWh2QUNIdUZLZTYw?=
+ =?utf-8?B?UkJDL2J0QWVOOGFTekdvVno2S1pldlJDU1VRTGV1b3lYZEhsRFU2dW4zZE9J?=
+ =?utf-8?B?eXhvY0NIN2J3c3RvQkNZMExjeHdqS25hSHN5V3p6SGdqcWUvZDhpRmY1ek1i?=
+ =?utf-8?B?V3ZJTjJ4cUFtby9jcWVxem13a2pKaUlpeHlrcEdBZzJmSVJ1RXJ3UEI3ZW04?=
+ =?utf-8?B?dUgwa0I2cmRIRldvdno3QUh3dnRWWmRmMmNOVThQek53blVYaFg1VTB5ZGxH?=
+ =?utf-8?B?WWhNVlBVakl5VGcxUFM4N0ZRdEloL1ZRRFRHRy9ESkNYS2dMYTd2N1M0Y0xk?=
+ =?utf-8?B?TU83ZGV6ZG5Wd1IrN0dEYjVNOU9BL0ZLUnd3dUFoNHVoTVBDZ2l1ZVkwaUZY?=
+ =?utf-8?B?dTVJN2M2aUt0RlRRWmFPejRuT3h1bVJXTS9wbTZwekpubEV4WVZlUHpCTmFa?=
+ =?utf-8?B?NEFQbjRlVHFQRHo0cFUxRGhJNE9MREZYRzMwYmhyMG5vQitZdnY3emJOWUtp?=
+ =?utf-8?B?dStKVkZQV0tGY3NmNXZDbzlpM2NFbkdHKzlLOWZYR0gzZmtNVDZUUjVnT1J5?=
+ =?utf-8?B?TFhYYXFjUXgzSVEyQkJnMXZTYWtRbHBjZldZUVoxb1hnZERXMzFzM0Jpakk4?=
+ =?utf-8?B?emVrOUxoUUwrenFTSlQ3RGVWWXAyYWZ2OW41eDlQR09vWDdWcEhTenQ2Y0hE?=
+ =?utf-8?B?ZFJLdjFURVF3bktSYnVYSm4zdk9TckhQdmVSM3IwMXVFZm0vU2VtRFU2cytW?=
+ =?utf-8?B?emFWUERIZGpKYTJzRkt4R25WaFByRE5tUmUzL1NueHRtZ2RGK0xtWTVFUXh5?=
+ =?utf-8?B?VDloMVhtb0xOMHBBZEdiM1J5VFh0aEF1ZnFkZVErWTgvS3BtMG9MbnpOb0ZE?=
+ =?utf-8?B?QXJKNmhDY1lraytrTDZrR3BFOGswaFliWWxNbDY5ZDE0QkRPV21pMXNxQ3Mr?=
+ =?utf-8?B?a1QwWEpDOGZ0OTZuVTlKRFg4MGJFWDM0Ykd6TnpXSUE5VC91QmcwSlViL0xC?=
+ =?utf-8?B?TkJUN0FYWkcwRDJVemp3bGlCdTlBNjU3Mzk3TlEwcHg4NDh5TUdwNzRDYmFu?=
+ =?utf-8?B?TzB1L0cza2RCZ0VQMlR3cEFZa3hkU3JwVnlLTksyenJ1WTlRd0hNZW1vZFh0?=
+ =?utf-8?B?d09LNkF1UXYveEFkeXZzeWtSWFZ1RkttRkpTbmZRQjcwYUdUeGp1dUVRUUNl?=
+ =?utf-8?Q?69lljuHW1fa+UDkKv7u3QXpRComMvQHMXLE9tnaqqS5/s?=
+X-MS-Exchange-AntiSpam-MessageData-1: OiG4A8lHVOChUA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c33398ff-eb87-4baf-2e84-08df4f78d40b
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:00:48.5437
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yrJxkAHb34D/tELSTogb6buXtAKFPPSCsadpLY5ETGWB6D39dDh5p6zf9FsM7PSUu+mQk3zP60pCy9CSK28kcw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7971
 
-The Siflower SF19A2890, a MIPS SoC for home routers, has a DesignWare
-GMAC 3.73a. Its interface type and RGMII clock delays are set in a small
-configuration block next to its clock and reset manager. This series
-adds a binding and the glue.
+On Mon Nov 30, 2026 at 5:42 PM JST, Alexandre Courbot wrote:
+> Alexandre Courbot (2):
+>       gpu: nova-core: gsp: cmdq: reduce visibility of gsp-level constants
+>       gpu: nova-core: gsp: take all the msgq layout values from Cmdq in M=
+sgqTxHeader::new()
+>
+> John Hubbard (9):
+>       gpu: nova-core: gsp: rename and move the static configuration type
+>       gpu: nova-core: gsp: return the static GPU configuration from boot
+>       gpu: nova-core: gsp: add the short name and GID to the GSP_INIT rep=
+ly
+>       gpu: nova-core: gsp: compute the msgq entry offset in MsgqTxHeader:=
+:new()
 
-The SoC support itself (MACH_SIFLOWER_MIPS) comes through the MIPS or
-the clk tree, both of which carry its patch; until then the glue builds
-with COMPILE_TEST.
-
-v1 took the delays in picoseconds from rx-internal-delay-ps and
-tx-internal-delay-ps. Andrew asked whether a TX delay of 0 really adds
-nothing, and that cannot be established: the TX delay line has no
-bypass, Siflower publishes no timing for the SoC, and its own material
-gives 40 ps per step where a sweep measures 55 ps. So v2 does what
-Siflower's and GL.iNet's firmware and Chuanhong Guo's driver, which this
-glue is based on, do. Siflower calibrates both delay lines of each unit
-at the factory and stores the settings, in the lines' own steps, in the
-factory partition; the glue programs them from that nvmem cell, and
-without one it leaves the lines as the bootloader set them. Nothing in
-picoseconds enters the binding, which rejects rx-internal-delay-ps and
-tx-internal-delay-ps.
-
-Andrew also suggested making the glue depend on BROKEN, so that device
-trees could be broken once the delays are understood. v2 does not,
-because the device tree no longer holds a delay value: the board's tree
-says only where the unit's calibration is stored. If the delays later
-need handling differently, only the glue changes, and existing device
-trees keep working.
-
-Patch 1 lets ethernet-controller.yaml take a second nvmem cell after
-mac-address, named by the device's own binding. Today it allows only
-mac-address, and every MAC binding includes it, so no binding can add a
-calibration cell.
-
-The measurements behind this, on the GL.iNet GL-SFT1200, where the GMAC
-is the CPU port of a MaxLinear GSW150 switch over RGMII:
-
-- Sweeping each delay register over 0-255 at 1000 Mb/s, the working
-  windows repeat every 145 steps (TX) and 144.5 steps (RX), one 8 ns
-  period of the RGMII clock, so a step is about 55 ps. The TX eye is
-  about 3.1 ns wide and the RX eye about 1.75 ns.
-- With every programmed delay at 0 the link passes traffic, at the early
-  edge of both eyes. Sweeping the switch's own delays with the MAC's at
-  0, switch to MAC works with 0 to 1.5 ns added and fails from 2 ns, and
-  MAC to switch works with 0 to 2 ns and fails from 2.5 ns. The RX delay
-  line at step 0 adds at most about 0.25 ns over its bypass.
-- The GSW150 datasheet, which is public, says that with its delay
-  register at 0 the switch transmits with clock and data aligned to
-  within 0.5 ns and needs the clock 1.0 to 2.6 ns after the data. So the
-  MAC's input samples about 1.1 to 1.3 ns earlier than an RGMII v1.3
-  receiver, and the RX delay it needs, about 0.7 ns, is its own. For TX
-  the datasheet only bounds the MAC's step-0 delay, its output skew and
-  the board together to -0.24 to +1.23 ns.
-- The two units I have read 0x11/0x0a and 0x10/0x09 from their
-  calibration cells. GL.iNet's bootloader programs 0x17 for both lines
-  on every boot, which leaves RX about 0.25 ns inside the edge of the
-  measured window, so the calibration is worth taking.
-
-Tested on a GL-SFT1200 with the GSW150 driver:
-- each of WAN, LAN 1 and LAN 2 links at 1000 Mb/s full duplex and
-  passes iperf3 both ways (160-205 Mb/s out, 262-273 Mb/s in, well
-  under line rate; I have not looked into where the limit is);
-- 10 GB each way through LAN 1, after which every CRC, alignment,
-  error, drop, overflow and underflow counter on eth0 and lan1 is 0;
-- 50 link down/up cycles, after which the link and traffic recover;
-- the MAC address from the factory partition, and ethtool reporting the
-  link without the STMMAC_FLAG_HAS_INTEGRATED_PCS that the OpenWrt
-  driver needed;
-- v2 on a second GL-SFT1200, whose bootloader leaves both delay
-  registers at 0x17: the glue programs the unit's calibration, 0x10 and
-  0x09; 50 of 50 pings of 1400 bytes; iperf3 201 Mb/s out and 288 Mb/s
-  in with no retransmits; and every CRC, error and drop counter at 0.
-
----
-Changes in v2:
-- Patch 1 (new): let ethernet-controller.yaml take a device-specific
-  nvmem cell after mac-address.
-- Patches 2 and 3 were patches 1 and 2 in v1.
-- Take the RGMII delays from the unit's factory calibration, the
-  rgmii-delay nvmem cell, in the delay lines' own steps, instead of
-  rx-internal-delay-ps and tx-internal-delay-ps, which the binding now
-  rejects (Andrew).
-- Do not depend on BROKEN: the device tree holds no delay value, so
-  later changes stay in the glue (Andrew).
-- Pass the device to the delay helper instead of storing it (Maxime).
-- Add a MAINTAINERS entry for the glue and its binding (Maxime).
-- Set has_internal_tx_delay and has_internal_rx_delay where the MAC adds
-  the delays, so the same delays are not asked of the PHY.
-- Probe with devm_stmmac_pltfr_probe() and drop .remove.
-- Say in a comment that the RX delay line is bypassed while RX_DELAY_EN
-  is clear (Andrew).
-- Describe the measured delays and what the GSW150 datasheet and
-  Siflower's firmware say about them.
-- Link to v1: https://patch.msgid.link/20261104-sf19a2890-gmac-v1-0-a15965a49574@telaak.dev
-
----
-Joseph Telaak (3):
-      dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell
-      dt-bindings: net: Add Siflower SF19A2890 GMAC
-      net: stmmac: Add Siflower SF19A2890 glue
-
- .../bindings/net/ethernet-controller.yaml          |  11 +-
- .../bindings/net/siflower,sf19a2890-gmac.yaml      | 119 +++++++++++++++
- .../devicetree/bindings/net/snps,dwmac.yaml        |   1 +
- MAINTAINERS                                        |   7 +
- drivers/net/ethernet/stmicro/stmmac/Kconfig        |  12 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile       |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c  | 167 +++++++++++++++++++++
- 7 files changed, 315 insertions(+), 3 deletions(-)
----
-base-commit: d35a725a7c96504f7deece4dfaa83bee6a98fe0e
-change-id: 20261102-sf19a2890-gmac-4fb4808f869c
-
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
-
-
+These 6 patches, pushed to drm-rust-next! Thanks, I'll respin the rest
+with one additional patch that I forgot.
