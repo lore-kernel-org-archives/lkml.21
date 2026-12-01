@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151395;
-	b=NwQtN3zRMsh6H6fP2ExxO8TCz/lB+ZZkPPdX6L3g6ziPCgqGXqQaIbJwwQPFS70RVYGX
-	 hvofV56VhAf0GH5GhTRuUP07A7UlKm9157dTnUkFBLRtmhjUrBBL6rYo3i3jZlr1f4u72
-	 /urwH8IKPpsM+pQzDkzvbMIWAdr/c+3zAsvA6QoFmgOP0r/yO/2nNIjbTqG1phRoM6f1x
-	 V97TxLScaaolNoplFWUEbnfGWCq7P/IAtrhCuCwtxuxiKX7+Av6VGXHuRDpFPoWUJ18Rv
-	 h9FkCw+FW+5wlyokLb9mhjCBPeowTkBhGTKuLKChyuZU0NvD2fuuikGi9cjYUcCQx7w==
+	t=1796151499;
+	b=ZI+qg4GeNIqHg8PYZ/e8fgwX5PvUPsXnly9ZhCLcIKLjKxeJMOoeG27pKaae2JA2E10H
+	 bOIUp38+h/qG2n7vb6nokxQNrRBdFo+EIPsXUqjJE60rGTOserr6B+E/nePQxxhnHfxgI
+	 WO6h5nxzKGGyw7LHSQMYfoly/OgVVWtK6nk8U14j/lHxT2YIGFar2XDEcyQewlc2Ao8s8
+	 VJT1zG8oKcosib5Nk+qDRX+vteqO6nmm2UqmIboVjwq/71UMjfpIV5K4in1m/9OIKEY/5
+	 Bl0P4Hx1dcu6Ur0Hx04ko1v37aw9La5fhaUHptRUUVFeCqMMfh0KigA8JUxaz3MQEuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151395;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=efBc4oRI2B1Zn0ND19jpnoiUisVJ4X4vHZrIcaPUZL8=;
-	b=pNMGhCVUpGJUpJH/F2mLAKqqJQxkLJym0DXzJtu2g6FVr2Zi+JVLALSa0VxWwMARnXcd
-	 8pk+nhdM+i6THSos1u4e4+3JBVg2Tz4FslXfTXsGXkXVVq5a9FWBvKNuseLLhYtOZgpR4
-	 5+29U+RFpuoC7QJECyKwTq+VFH8eRJj6lrP8JqKjTzisB2Zfu86m3w+Nx3jpI6uLFqzHX
-	 QP/UyUVbaI9lILYG+p74NmoIrqJY60ZQ7UW4XO0J/pu5hteAHLhskLnWjvPMD9myddx3B
-	 Fs3JQma2m+1ZPexQ1NqBW7i0y8tPkBmM+XDlSdOAE8IzbTCFk076VVOuO8ghxBn4z+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151499;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U8p6owqpKfhfHoddTLBqvpMGgMt086BDtr0gV4m09us=;
+	b=qItwrFZqwB4ZORpfeyteUbiHZ0HWF6FF7gqBU/0BM5E1ZHybxx2LnSxNEHzz0thnmyvV
+	 sd2iN5bX37ijhnpXU9qEIH10w0nCrDtVlMI3SuvoLFbjzCvMgIl/tY2UHp1U/fYH7Dsgu
+	 oAyKp+0UYBHqZEI/dmzQ5vZ4lhrhrEQ6n73KSfQSvpk55qJiu6GGmVegnzQPB6io4R8IO
+	 oMTg+KLD1Gwcy2uvzrS1AE8Gttf8VgSPoKPjgX/+xy5b6NXFd2F35lILYWTz7iImAMaY+
+	 IVbExNPTxkT3bVzMvj+ZeOGjlv1LEc39RyBmwm/6w1WI7iHzGdPzdjVlzt2S4TeC2+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=YJuPgzlP;
-	arc=none smtp.remote-ip=117.135.210.7
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.7])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwfGPZiB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA33606A320;
-	Tue,  1 Dec 2026 18:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA33606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95153606A31A;
+	Tue,  1 Dec 2026 18:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=YJuPgzlP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=efBc4oRI2B1Zn0ND19jpnoiUisVJ4X4vHZrIcaPUZL8=;
-	b=YJuPgzlP73xa4YAiewRmrtLZ4HzoUUWzvfSXxkJiorcyE+bnul7uirFiXK68ym
-	OYNYNWJPoIgB3+mrc5R4heTHNJGZYfhspmbyHaRjYZyJuDh14FrV8AQEoUc769kC
-	TXuCSxHfPBzOORnXIcPHe/zAtbhVqh463ryRq9i6QkW54=
-From: Bilal Hashim <AeeSec@126.com>
-To: Damien Le Moal <dlemoal@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] zloop: log new device before marking it live
-Date: Wed, 02 Dec 2026 02:55:21 +0800
-Message-ID: <179615132148.19728.4925137631421296369@126.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CwfGPZiB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03AF1F000C1;
+	Tue,  1 Dec 2026 18:58:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796151499;
+	bh=U8p6owqpKfhfHoddTLBqvpMGgMt086BDtr0gV4m09us=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CwfGPZiBmQL1AG67lX6dbVik9Twkmy/g/zQ4UKfhkokLjx/BaTOuzuTa9XM4yDMWN
+	 1TOtF+LBKi9Hz4sidwwagvzBhLPKUkKdK5lleMXqR5QqqE77RG9ja8tQ1E8ssjOz4W
+	 OJCoFeLjXdIVNDoVl0SgFvBbdvD16ZXK1fSfOFX1TaRtjxLrNT/m4rTMSlnM/FbJk7
+	 RFTMfxCGOx165h2zA2vpreG0voP5p8eIsRZo3FC9oFASjwR4k+4UfD1J1x9/PjkPLI
+	 +1jHfBHfExM5Hbu8xyzolaOrW5gZPXWNt7hTO1awrOI55aGcCCIatQWLE0cuFbX1ST
+	 CakfX88YhUZJw==
+Date: Tue, 1 Dec 2026 18:58:15 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Jiawen Liu <1298662399@qq.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Andi Shyti <andi.shyti@kernel.org>, linux-riscv@lists.infradead.org,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: microchip-corei2c: remove clients before disabling
+ clock
+Message-ID: <20261201-pastime-spectator-b8f82c0ab40d@spud>
+References: <tencent_202F54A564BD43D13D24892EA0133020D806@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,62 +59,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PikvCgB33+weGA9riCkoEg--.44977S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7trWkuryUCryUWF45WF4xtFb_yoW8Zw1xpF
-	1rWFyUGFyrKan3XF12q3yxurykKw1UWayxurykCw1a9ayYkFsIvFW7A343XrZFqryxJr45
-	ZFs8Ar4UWF1jkrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jhdbbUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQW1UGsPGEV5cwAA3+
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="HAVNLkhwGOZRvivW"
+Content-Disposition: inline
+In-Reply-To: <tencent_202F54A564BD43D13D24892EA0133020D806@qq.com>
 
-In zloop_ctl_add(), zlo->state is transitioned to Zlo_live and
-zloop_ctl_mutex is unlocked before logging zlo fields with pr_info().
+--HAVNLkhwGOZRvivW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Once zlo->state becomes Zlo_live, a concurrent zloop_ctl_remove() can
-remove the device and free zlo via put_disk() -> zloop_free_disk() before
-pr_info() reads zlo->id, zlo->nr_zones, zlo->zone_size, zlo->block_size,
-zlo->ordered_zone_append, and zlo->zone_append, resulting in a
-slab-use-after-free read.
+On Sun, Nov 29, 2026 at 04:49:59PM +0400, Jiawen Liu wrote:
+> mchp_corei2c_remove() disables the controller clock before removing the
+> adapter. Adapter deletion synchronously invokes bound client remove
+> callbacks, and those callbacks can issue transfers through their existing
+> client handle.
+>=20
+> Keep the controller clock enabled while clients are removed, and disable
+> it after client teardown has completed.
+>=20
+> Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers=
+")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
 
-Move the two pr_info() calls before transitioning zlo->state to Zlo_live.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
----
-Changes in v2:
-- Drop the out_cleanup_disk change from v1: disk_release() only invokes
-  fops->free_disk() when GD_ADDED is set (at the end of add_disk_final()),
-  so put_disk() on blk_revalidate_disk_zones() / add_disk() failure does
-  not call zloop_free_disk() and the fall-through cleanup is required.
-- Narrow the patch and commit message to the pr_info() use-after-free
-  read race only, and drop Cc: stable.
----
- drivers/block/zloop.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Cheers,
+Conor.
 
-diff --git a/drivers/block/zloop.c b/drivers/block/zloop.c
-index 9666674..a26021a 100644
---- a/drivers/block/zloop.c
-+++ b/drivers/block/zloop.c
-@@ -1360,10 +1360,6 @@ static int zloop_ctl_add(struct zloop_options *opts)
- 		goto out_cleanup_disk;
- 	}
- 
--	mutex_lock(&zloop_ctl_mutex);
--	WRITE_ONCE(zlo->state, Zlo_live);
--	mutex_unlock(&zloop_ctl_mutex);
--
- 	pr_info("zloop: device %d, %u zones of %llu MiB, %u B block size\n",
- 		zlo->id, zlo->nr_zones,
- 		((sector_t)zlo->zone_size << SECTOR_SHIFT) >> 20,
-@@ -1373,6 +1369,10 @@ static int zloop_ctl_add(struct zloop_options *opts)
- 		zlo->ordered_zone_append ? "ordered " : "",
- 		zlo->zone_append ? "native" : "emulated");
- 
-+	mutex_lock(&zloop_ctl_mutex);
-+	WRITE_ONCE(zlo->state, Zlo_live);
-+	mutex_unlock(&zloop_ctl_mutex);
-+
- 	return 0;
- 
- out_cleanup_disk:
+> ---
+>  drivers/i2c/busses/i2c-microchip-corei2c.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/bus=
+ses/i2c-microchip-corei2c.c
+> index e5fa28f20228c..7e772893f4a4b 100644
+> --- a/drivers/i2c/busses/i2c-microchip-corei2c.c
+> +++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
+> @@ -620,8 +620,8 @@ static void mchp_corei2c_remove(struct platform_devic=
+e *pdev)
+>  {
+>  	struct mchp_corei2c_dev *idev =3D platform_get_drvdata(pdev);
+> =20
+> -	clk_disable_unprepare(idev->i2c_clk);
+>  	i2c_del_adapter(&idev->adapter);
+> +	clk_disable_unprepare(idev->i2c_clk);
+>  }
+> =20
+>  static const struct of_device_id mchp_corei2c_of_match[] =3D {
+> --=20
+> 2.34.1
+>=20
 
+--HAVNLkhwGOZRvivW
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8YxwAKCRB4tDGHoIJi
+0uO/AQDcN+c50lvi64pYTXok0BSUtHW3wPanqt9fUu0hNtW4OAEA5Jd5tXS1SoeH
+b4TU3/NOuDMKBgeDrPsOvEFKffNJwgI=
+=z1sl
+-----END PGP SIGNATURE-----
+
+--HAVNLkhwGOZRvivW--
