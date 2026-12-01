@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796157615;
-	b=hdf8kKN61yJqlRn0cW7O48V1GydSg4pzwyuYeImUFiH8AiSyksWcLUL5MsPCsx+sUVT6
-	 guDE0GPiFYyRBK+rks6XtC7lBHuigozpN+g6PIIStaRRBJNyBkwOM1RtZRjESFO8VheKF
-	 H3CxXr4YRAN/FgkCB5irbTT972w0YJ9hp6A/Hohod0xWvgWYOxSdKIYz+Yu2yMd1UZA7C
-	 19pZCz2aJj7QzQDKnRNh/PUAZCcP5Yrsf6kBED/thX52VGmrmdLhaIvMUa/hQggOVYW+W
-	 HwpBTR9ZPbpsAfPxp+F5luinSAcHWr0ZS0a84lOMs0VEDgRKwdBA4tfB/HjHA+bSInQ==
+	t=1796157651;
+	b=1oZ+cJdBAEH4rAot++vixACbwZebeff3yotpnoM9rKksRUGUViWj+PNrlgj/pi8EXjkY
+	 4706vKd0H3RLJKKUInDEgrUKFn5bCmDLwZGQttLh8upywi+avkMiDHeK/LrYd/1K932LN
+	 L1IyKBsSsCjzxfSxCCMnUAdiezHMKfRZonUkl4tEMmj11e4dX+TAWIjL0INzKvw4a04Uq
+	 pzTPShTD7RkKv3fAyPccqBkKOKJ3xy8z/MQkecLbgexKtZTvKNhoCO4fUiwL2AHsMmWbN
+	 9csj2q3Sq6FZrXtYdn4rKJNp1fZb0cWkrxhAvnoJLrR6eL1szYlTw3Be4LE/6ZVNPKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
-	b=EzEctGKRc2l60Gsz8oQjspjkx+onIoW0FMPMQg99FX+AAQP3IYrjNRNWA6vzQAFL/Sfx
-	 QC/rBGUWXYUYwFJ2QMq9TdTYcYckg6oYhaNDEJZR/0wjFxi8px29zQI0cv2jm7JmzGKhu
-	 3mgX2nLGl3JtPWx3veUzPH0kAz5yw3zgPBPNMtNi0WtPznilp/dq57WxsLH9ZuObutHGL
-	 KhQajvEjZAo/HjggUym0jreW9lcKpKcDCFiTzCEMRbblaxYZIAISfZoPvXn3SGG4xPTjH
-	 JM0Qnbx1OabBVnDxk78LMi5l2UBD5PR6qvncc0GjL47HN6QTq209gMwbEZeJC2AUqjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157651;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L28M+ylvVUuLn5HCO+RKk4QvHd3oqjnc9WmzegKCpoQ=;
+	b=3ff9SqYR1z2sVUDXxRCtfSWuaTZRm8330RjBkewj3C0rw9TTaSk4Ey3BERQoPDVrYemb
+	 /bTt7m7NZbbuK45RejPzc3hxLU0ml+NzeoWyC2J4Qw4Y3tVITDB1d64c1QDh00gHR6m7z
+	 +bA3P36gwVuuDjed4HvmEZ4ac/36aIsF3dcRd/Xo8RXWA7dAAWtAgGs/tHn14Ztll+92S
+	 gy2H4HRXzr3yiTCLIvRl6GLVbpK+Bsyrm3xbKRSkp0ewMWcR4Ol8gpyCj0d7N7s4aqT3P
+	 YIIHl8Aer4vPMqXTUV8etsU9emm6OIJVXqfjsYVDtY2X7ZixxQrl+7Z7tY5RCaIHrnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZOiFIbz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fCj6Znmc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.54
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013054.outbound.protection.outlook.com [52.101.72.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8DD606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:40:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622B0606A31A;
+	Tue,  1 Dec 2026 20:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZOiFIbz
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a9be758734so7811847f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:40:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796157614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ghvRybGvzd15lvI0QhCh2vkemAyEGnc9i6gA3ZOoT3ZOgMKOP0n0jNFfMxo5ppNH0s
-         TuWc+AvRB+Pr2bv8ZD4RsNQ0YXQh8J7bWc1KJmvJTkJ8tn0c52HT6xF+TUDVC9ZrBZvk
-         Eylf6s77wkAhxLV7NfuPeJXF9HOjBFdLwQ426SRAdl0rnmQ7uUhctW6/IEF5CvfVmOgj
-         OhO3tsjDC8JrOiOtxYHhS3FCcPTw7g5kC08yUw7bD3gVSyA5BKAunQk7ul+SIwKXDcJr
-         IdftSsNOOEarcF6f29GnFUcdikvUJiv98aIm5gdb480qwu6NB8obIJo1+J6VFkpQ348X
-         EUnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
-        fh=TH2jY+mqx0SfIaOxrVx9jKoA0NABJIPXZbqxVMe/3Ws=;
-        b=Hx/BQrA0O/FD7pQOfCOiKfCKo7U4XTVrm/3Wj9EzFlpOFKC8/Xw0VMedY/JvT8dVr1
-         54KnvJ9I12mpvQYQxjjNth2+L2Mfr3UdczEvQI9WPrW8SfaKaizHzI72QCYpluG8/Qas
-         vbFEG44/Y6V9Jm3ffj/llaOGr7vXzko97lzMQ7XF3PFdj9FcV6+fYY+42jwnSF0Keuqs
-         qSTLs/Ld33nGPtIdmwfUq+eYbr+vxZG3/P3arKVj2K7LlrDK7WEg1S7jZOWvdxaAXRK0
-         e9Yk95a6BK4VR9hSLHcy9a7qM5gCeYldaCqF+HWihKOH1thhGUrIsX9c8qRWEaEbpuX1
-         j8Lw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796157614; x=1796762414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
-        b=EZOiFIbzsLCVmuNHjJ19EgoSB4cdKe4DYTJEIYz2dZG+mMMFXYFYnVD9UMVoK4iuY4
-         rITXu76EkvEpKJ7WKyyDBZuZsMARIu/2ALsoZdRvZUme7nNzFxU1pB0dg97v9XX/WOFe
-         VQgfBK/v0l0VljTjXQQsEPTfdUU0qWxvbX1gq06cqMdeUvQRwyG3CUrzX9RWbEDVoGvy
-         1j3vSWJnBZ2L1exzRwSxRPPioB0eK3ux85SBk9icuKPxodiCJg8vqibXdsklslQg2fP8
-         OD0iRmftEXZb/MBs7hf29uj7tRU1DjzQPeUr5Y6d8JYhfuVUxlBadeI+4DqAAxyS/Td4
-         uGhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157614; x=1796762414;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fGcdbq2MU585fsQDFkKWwGoPVu4cnD8DI037pTg9CKk=;
-        b=z8/6dc1oFrmVFb53CsL07YNaJla95zNKWIoSBh92yzQ/Zzp+Pr8QAYQWiL8ksIT/Wt
-         fS2V07IAWj9DVpvii9Koaly5zdTEVJFzT4edIIyoqB92arwe/TIk25VRddZiDFyHS2Vg
-         Lu+njWJhPfZEnOcW+g93CxF3q5fl5jO6+p9U3kT7UhwI3gFO5JxTXKuyiJOibuoneK0D
-         wYOcYN2gVfJoaUb+IwXiP7Wc04fGMWuG9Iw6afBTJEm3KL23q9vmeiTPMGPCJn+Gbvrs
-         tGsmkCEOtcyGmr4K7qJgbsa6H0sx9HbfijsDedF6Rw+vv9jGBCLkIT8kVyurVpGqejBU
-         RdLw==
-X-Forwarded-Encrypted: i=1; AL+hErGMLjJNJBEJ3s0REr3TtmOzROmXthIDbac+9Eyq0d65lhSdauXoarQ5o3LXvcd3Gy1zsmsRauy1T1gLH2Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mosdzVOO/v983kIvOhyZ40VTJxhB+Y9eqLHPgB4i3FvMnllF5
-	ODI6r7q1r7JcfoOXfYEL6U36reHyYR1CFDOi+BOB9xx0N3cWa5tiostNY8w3knNY+Hv/BLveaQL
-	14Sfz4lrjwvSvEw2fLKi9hmiOV3lJGqI=
-X-Gm-Gg: AZFdTZfHY9PXLJfRYPEaPKJzK6qAoubEbMC6ILgqg6vg2eccqxb4oAYkfAyfim8Oozz
-	9olXFmCYmrqCWYRTe2+a5Foz3U0x0qKCv0DUHR81oDheWwupqd83Lm060K2fOLjkkPKJTZL/J9y
-	mM3DGjxgxPRszWB0NG+Z+92humF0CN0XChhITl+iZkoVnk4MMSyWLmu2QePaCk/dBZrcxFGN2OY
-	ftZaV8vdNzIMowHlN4UDszYimePQhLvYKhbyPy+OnyXqNUwsgHY256XaSDTETdbWP6f7v2hfIiV
-	ip2OLYJ6X9G/0Q2qpxEqVzvqhoNF2NnsEEIP8vSOhRrSVsHbwcvGqrRFHl6I4pZVGh/o2UrB0de
-	rnPL92Xb//8UFSdZHrAz1oK9vF9Sl2CGHL9Wmeo05ma6ak+aX2nhjjlZhcshZJthr7WB4z+uSoQ
-	yNccK+p7hEXpYagIbJFmjLVIe7Uxkw1xC69Kw=
-X-Received: by 2002:a05:6000:2c13:b0:491:fd47:5df3 with SMTP id
- ffacd0b85a97d-4abab02d216mr72153527f8f.7.1796157613642; Tue, 01 Dec 2026
- 12:40:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fCj6Znmc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aYyAVeQzb5BX1z53GpVWG3HVznwFNTjvOzKt7lT1KAZKTsqaXmNs0jgP6Z7wWJ623RUaDsAVJ8uJPF1a3pLE5ucET/+2Xi8Dp66jRM4ibpuCZduHFQLgfXvFUy4gEk486EHUO/yzMiusLGIOKIeBAny95FakoTQD7xSWhSU+CXv9YKcmFeK1ChEaD8EAPmXZjVZtyaytEptJGftLEKujMY2tNFDYlB8IAuiADt2W0+5FNrHlc9vSreWjfGBKePH0gRhVSetijNdRf/G8GSJSLs3MVN5Ids3ohEsQ2VSi8PU0PvigrOgYVvMShYMdvnDVBoCxVlPR2jeXjppSiPcnOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L28M+ylvVUuLn5HCO+RKk4QvHd3oqjnc9WmzegKCpoQ=;
+ b=ovbYlIFkNCU1vBfXybVgtazc0bo3lpMB3BhRJMQjLE8O4JZ19H25ucnGSA+INpAOz6zPLNLdgeezmRv4/xvFu0RuIOVIHlqwI78WxGPTvb0MHnmXn3fKMxdP4UjvVSdMPChJe+sslTOJQXc56KAJF8h+xYb0McfwKZD9KqKtRMIj2d7AMGP1eTwvuKeID2cB02sxvixPgLG3IzoM/A8lh10ljGWKlmwCxQkJSzH6XaOEP6YTouO8MxpZm9kcsI7y74xvZGnv6cOJAERF9N8Eo94k9j2G5G9wRyXCimw/KSdO2ufrZKtkE2ttg5NmuIINhEgiDqrGgWb76UeNpxSSGw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L28M+ylvVUuLn5HCO+RKk4QvHd3oqjnc9WmzegKCpoQ=;
+ b=fCj6ZnmcA0bOsxKz0ZjYTWlgS1FUJRYqzLPLa2ALCnjlNGYufPIQ+JAob1brTtbb743/OrFYCgDG7ITEbR9UK1jDdvNAdyjI1ZgZVTlL3IV5Rlax6CFr7ak/j4WBhv34SH7GuFA6sxuGBqXOEkjHVWkvJG5LRV/3GURtcK/O8j+kd6Ri/6f+79yOWMr/JDwU3y9Ck9hupEEEOswLXq/c/yA9Y7Yf/BCOLPOJ+JkayKIAdP3XSvMZr1ME0ZONqjWuvKzjC/U7rAoLezjUpLZ9Xny24PmgxHrV5Ge4qF/1WuN+3rrP7XNKYFnu6yccDcQ7qOi1oGz7RTxRcGSJKaDXLA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB11381.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
+ 2026 20:40:47 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 20:40:46 +0000
+Date: Tue, 1 Dec 2026 15:40:41 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Peter Yin <peteryin.openbmc@gmail.com>,
+	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i3c: master: mark OF bus child nodes OF_POPULATED to
+ avoid legacy I2C rescan
+Message-ID: <aw8wyQt2FTZ1MDJk@lizhi-Precision-Tower-5810>
+References: <20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-i3c-master-of-populated-v1-1-29d2a6a5509c@aspeedtech.com>
+X-ClientProxiedBy: CPBP307CA0008.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,145 +96,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130122035.1586780-1-dwindsor@gmail.com>
-In-Reply-To: <20261130122035.1586780-1-dwindsor@gmail.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Tue, 1 Dec 2026 13:40:02 -0700
-X-Gm-Features: Aa3M54rdT2stOTbDPzB3xcwUcuHEhWC6BY8CJF21EA278Y9gvnFm__pnWi2lQQ8
-Message-ID: <CAEf4BzbBxNWrT+VNwXKFwgjqid9xWACxD1jzwE-=FyOJ9wHVOQ@mail.gmail.com>
-Subject: Re: [PATCH] uprobes/x86: Recognize user ENDBR64 without kernel IBT
-To: David Windsor <dwindsor@gmail.com>
-Cc: peterz@infradead.org, oleg@redhat.com, mhiramat@kernel.org, x86@kernel.org, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	hpa@zytor.com, andrii@kernel.org, jolsa@kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB11381:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e83c73e6-f20e-4005-ba92-8e133223a20b
+request-id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
+X-MS-Office365-Filtering-Correlation-Id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|19092799006|10067099003|11063799006|56012099006|261102123227099003|261021121427099003|261009223027099003|261021123027099003|261009221227099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261026121527099003|261026140227099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	Tl5pguNss/yJH6Qe7M1kAjbcYd5ErAz7dn41Aqg4NGxWVLktomeAamp+aGJp6XoNuh7biJWUrJB3ZXd4QlKIfhhdOjXHBnbb7r3PdL7iz6j29FA8j1wrAISAE7xckN5JeyrC/gmqDvaqLpainUpSc429H/ZKJJYHBbjSddmprW55R3JfmbvBQKkyyVBEktTWSFFsineqHy6sf3sa/IIg//Jr77uoS1aajHEhyS/HfcW9IWB3MMK28LrOrb+VapBqvBeSnyp7UNw4FhExzhTI+IU/KWeIQoNLIAMQUreuxgn+e1rtUalpojcvvu7PHP9oUJgkZIa02dhWH6BC0SLoysIL87QQtJgUy1vj9AbcIjZou3LFe7okkX46nUGT0e2t9Nj73AdYYZYyQjGydqveq8utmPWMzx56WgXtUmwK6f43y8d7XG9SeB6LR0m0bGrB4g7lf78dBfTiHkUqkTz86NaNmV68BMrCmG03ULxfEonya+CfOA01FfcFTtdx8NePDzerTUD2IvqAYYfQMbjz5JO7nB2hFLMPUoOTYdYLsjHFRSZpj2hbI4fXrdgYwV/jeSdoH301Eh/D5avbsz9CI8lG6/sOTnoHwYHpLraDD3IFI/gpBf/zLwaX3uR2k+ScT6nwUk9WZUCFm3G8DL1W5/8vfvYy+7y3cM8Gu76+pyU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(19092799006)(10067099003)(11063799006)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261021123027099003)(261009221227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261026121527099003)(261026140227099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?BFGl9dxyGI+/XnpWOA7OPsTc5NrQ0xScYnBjsi6katNxBchKVideJu3h0SZK?=
+ =?us-ascii?Q?2+lVr3bKDro7gewDDAOW+glvOLlwiFADdO7tLE50lkfcBS2EgLNq438wIH1K?=
+ =?us-ascii?Q?Co0ZwtSG1R1Ym0HDwfVA4StgdC7wFXYrDA78QIRW1hy45KoKGVFT3DoeOycf?=
+ =?us-ascii?Q?HJvq2a0tjBzrQgXOsd0t7+lfW/TSRY+1Sf918c1f31VXb/pZjmWw5CUsRaQ+?=
+ =?us-ascii?Q?rU97U0TriPaugaQtObDywZ5k59iepbH/GJ1+izhInJhR3jp0WweCPG117o6t?=
+ =?us-ascii?Q?mJrS7orfx7FECE8ELxvftEoGnja1dsTvWwJJDZdrVDKM6318xagaROcPsJmK?=
+ =?us-ascii?Q?PT9MlS53FtDxT1OuIuItkmBjOvvMlW5+laRkCTunkSZP8/z/obyDZxDroSbM?=
+ =?us-ascii?Q?1XOeb0xzOuvXWJ2aZvdOMG38XCdZL6fmAKFSpSQ7G4QqeapKSdBAS6Gg++za?=
+ =?us-ascii?Q?29YjDCvniHuQf4Aeh9vKoRrixwrpbte/SsSIfwoHDZIfsepZFMYMq+iKS25p?=
+ =?us-ascii?Q?FQ6u7aaNXhojGMfoaghxpLAG3axgX4XnL6I+59b3dv1bUjqLLlrFz3NdLvCZ?=
+ =?us-ascii?Q?SCBJ4El5IpboSh/at3nISBFrt02LSkVrG1ffays271OUY/+2XxZX5cK+1bR9?=
+ =?us-ascii?Q?ZZAufPIJBLNVh9L1lHbjvmKi6esVRj8kk9eGNtmCPUzlFwebMVX89+WXq39Z?=
+ =?us-ascii?Q?/gA3o2bMSu7lwgZFFaJEAQmLlgj9PIvYybTVSOiBq8JZa2D8rEkUn/3/G9mi?=
+ =?us-ascii?Q?kg61tudVmff4FAv8H8yyTOKvMKmNJr/x4a8M47ADdh/kWdL7ZDksYwOAulqW?=
+ =?us-ascii?Q?zHKpwAZBe3e0SWV4wXI8SMx6/IHjoswsNsvw2UV4hioX4njLGi+VdamVM0sf?=
+ =?us-ascii?Q?W1y45Hduo7RuOa3Vgb/018FILOWp7QqJKiU5rZVU5OvsHNclSKMU+I9bUE9r?=
+ =?us-ascii?Q?Hjnpn44XZOGqVwU3RH+1RRwvTxHCiC83IYHEIlZf8DUbHM/cRPNt4mEeBmDP?=
+ =?us-ascii?Q?ex5qLIGimZSLrughtJXjfsXlfKJf/wKTLnAYtq7l4uh7VRb5aplbqmL0/5qo?=
+ =?us-ascii?Q?rsa5D6jAWdtv2VyHiMkwpU1RSmmw6LNfmv6a97jEZZwT1SSaMsuGPKUzB3MC?=
+ =?us-ascii?Q?zoqzifZc+/tZjgMS+tl4zjiS3hP8iOA9I/gl5zC1SrE5rcfwYP7jPb72v6L5?=
+ =?us-ascii?Q?QzA2DZwGY2V54LlXrLj013VIZPpV9sHuxWeyfI2NSn1s2H0pM3O1h24mtOuK?=
+ =?us-ascii?Q?4VtB9kAukozrHXCFZkeM/3vyDw2vjp1hU7H8VF6nuVBYW99gfufXbaRP6hU1?=
+ =?us-ascii?Q?r3agzSYjPVeRG5jP/PuqSBeUw+/A9qKAiF/NX6TzpZQA1sE0fPl2JUmivJ6F?=
+ =?us-ascii?Q?Qg3Kn70I26O9hjJjvkBtJmUG0zX7HG8KWlN+YD0r1c7stmOwflLP8yvBMGbw?=
+ =?us-ascii?Q?morSfuBLJAGesPi7Lz7gkFV7JibmucP5nRnUWSKtV/8iGm0zUE//7XthSwj4?=
+ =?us-ascii?Q?F8wlUCSqw0lFg+dP1Oe9qboXSjjpFIiQC1fIybIEJYfSTRshjhxtgCpJmQdA?=
+ =?us-ascii?Q?GfL5/kQ2ApKzNbUWUO3CGwWK7qwWTO46V9A3s4EIiakFVXYXkZnN8ttMC5yJ?=
+ =?us-ascii?Q?9+q2tSRmfZQu3xa11ld3EMLE6Ja4ugR7t/xrl2XYo+IcoMJQiX3uPnoMufvd?=
+ =?us-ascii?Q?A13u6VUtBqoHunXeZZSRnhdL5HMW6CylD2abpdtGGbW+j+Y0VCaLzDVWdb4v?=
+ =?us-ascii?Q?tMYU4yoJ/uUk7CMZQ3X/4Xyu3h8aKPJWHblKElK20iCqvWF9tuTV?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4cf9724b-cf29-4094-fc9b-08df4feb60af
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:40:46.8773
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zUOafE8f4AocAHxPXOuBcSOuhM0222GrAdWj0iDwt/G86DrilptfjMcB27mL6WJDKh/ZWuBs9yShfR9+nOznFl/qgM7Zrl3D/PGnZAPBvWH1d/ORmL2vGovTv7/auyuT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11381
 
-On Mon, Nov 30, 2026 at 5:20=E2=80=AFAM David Windsor <dwindsor@gmail.com> =
-wrote:
+On Fri, Nov 27, 2026 at 02:20:02PM +0800, Billy Tsai wrote:
+> Commit f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for
+> virtual I2C adapter") made the DesignWare I3C master's virtual legacy
+> I2C adapter reuse the I3C bus platform device's of_node, so consumers
+> can resolve the adapter by phandle. i2c_register_adapter() reacts to
+> any adapter with a non-NULL of_node by unconditionally calling
+> of_i2c_register_devices(), which walks every child of that node and
+> requires a "compatible" property to build a modalias.
 >
-> When a uprobe is placed at the start of a function, the prologue has not
-> run yet and the return address is still at *regs->sp. To capture the
-> caller, the unwinder checks is_uprobe_at_func_entry(), which looks at
-> the probed instruction for a push %rbp or an endbr64.
+> The I3C core already owns and fully parses every child of the bus node
+> via fwnode_populate_i3c_bus()/i3c_master_add_of_dev(), for both native
+> I3C devices (no "compatible" needed per the i3c.yaml binding) and
+> legacy-I2C-under-I3C devices (registered explicitly through
+> master->boardinfo.i2c in i3c_master_i2c_adapter_init()). Since neither
+> path marks the node OF_POPULATED, the generic of_i2c_register_devices()
+> walk that now runs afterwards treats every child as unclaimed:
 >
-> The endbr64 check uses is_endbr(). On a kernel built without
-> CONFIG_X86_KERNEL_IBT that is a stub returning false, so a uprobe on a
-> function starting with endbr64 is not treated as a function entry and
-> the caller is missing from the stack trace. Most binaries start their
-> functions with endbr64 since -fcf-protection=3Dbranch is on by default.
+>  - native I3C-only nodes have no "compatible", so of_i2c_get_board_info()
+>    fails the modalias lookup and logs "of_i2c: modalias failure" /
+>    "Failed to create I2C device" noise for a device that is already
+>    correctly registered on the I3C bus.
 >
-> Whether the user binary contains endbr64 has nothing to do with whether
-> the kernel was built with IBT. Compare the probed instruction against
-> gen_endbr() instead, and move gen_endbr() out of the HAS_KERNEL_IBT
-> block so it is available without kernel IBT. is_endbr() is unchanged.
+>  - legacy-I2C nodes do have "compatible", so of_i2c_register_devices()
+>    silently creates a duplicate i2c_client for the same address that
+>    i3c_master_i2c_adapter_init() also registers from boardinfo.i2c.
 >
-> Fixes: cfa7f3d2c526 ("perf,x86: avoid missing caller address in stack tra=
-ces captured in uprobe")
-> Signed-off-by: David Windsor <dwindsor@gmail.com>
+> Mark each OF bus child OF_POPULATED once i3c_master_add_of_dev() has
+> accounted for it. ACPI-described children are left untouched, since
+> OF_POPULATED and of_i2c_register_devices() only apply to the
+> devicetree case. fwnode_populate_i3c_bus() always runs before the I2C
+> adapter is registered, so of_i2c_register_devices() sees the flag
+> already set and skips these nodes entirely, without disturbing the
+> of_node propagation from f26ecaa0f0ab.
+>
+> Fixes: f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for virtual I2C adapter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 > ---
->  arch/x86/include/asm/ibt.h | 39 +++++++++++++++++++++++---------------
->  arch/x86/kernel/uprobes.c  | 11 +++++++++--
->  2 files changed, 33 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/x86/include/asm/ibt.h b/arch/x86/include/asm/ibt.h
-> index 5e45d6424722..c0cf481d50d5 100644
-> --- a/arch/x86/include/asm/ibt.h
-> +++ b/arch/x86/include/asm/ibt.h
-> @@ -17,6 +17,30 @@
->   *
->   * When all the above are satisfied, HAS_KERNEL_IBT will be 1, otherwise=
- 0.
->   */
-> +
-> +#ifndef __ASSEMBLER__
-> +
-> +/*
-> + * Not dependent on HAS_KERNEL_IBT: userspace can contain ENDBR64 regard=
-less
-> + * of whether the kernel itself is built with IBT.
-> + */
-> +static __always_inline __attribute_const__ u32 gen_endbr(void)
-> +{
-> +       u32 endbr;
-> +
-> +       /*
-> +        * Generate ENDBR64 in a way that is sure to not result in
-> +        * an ENDBR64 instruction as immediate.
-> +        */
-> +       asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> +             "not %[endbr]\n\t"
-> +              : [endbr] "=3D&r" (endbr) );
-> +
-> +       return endbr;
-> +}
-> +
-> +#endif /* __ASSEMBLER__ */
-> +
->  #if defined(CONFIG_X86_KERNEL_IBT) && !defined(__DISABLE_EXPORTS)
->
->  #define HAS_KERNEL_IBT 1
-> @@ -41,21 +65,6 @@
->         _ASM_PTR fname "\n\t"                           \
->         ".popsection\n\t"
->
-> -static __always_inline __attribute_const__ u32 gen_endbr(void)
-> -{
-> -       u32 endbr;
-> -
-> -       /*
-> -        * Generate ENDBR64 in a way that is sure to not result in
-> -        * an ENDBR64 instruction as immediate.
-> -        */
-> -       asm ( "mov $~0xfa1e0ff3, %[endbr]\n\t"
-> -             "not %[endbr]\n\t"
-> -              : [endbr] "=3D&r" (endbr) );
-> -
-> -       return endbr;
-> -}
-> -
 
-would anything break if is_endbr() detect endb64 instruction even if
-!HAS_KERNEL_IBT?
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-
->  static __always_inline __attribute_const__ u32 gen_endbr_poison(void)
->  {
->         /*
-> diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> index fc07bcd0f462..bbb71ec44c6a 100644
-> --- a/arch/x86/kernel/uprobes.c
-> +++ b/arch/x86/kernel/uprobes.c
-> @@ -15,9 +15,11 @@
->  #include <linux/syscalls.h>
+>  drivers/i3c/master.c | 24 +++++++++++++++++-------
+>  1 file changed, 17 insertions(+), 7 deletions(-)
 >
->  #include <linux/kdebug.h>
-> +#include <linux/unaligned.h>
->  #include <asm/processor.h>
->  #include <asm/insn.h>
->  #include <asm/insn-eval.h>
-> +#include <asm/ibt.h>
->  #include <asm/mmu_context.h>
->  #include <asm/nops.h>
+> diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
+> index 01e05bad8661..f025c9e9a046 100644
+> --- a/drivers/i3c/master.c
+> +++ b/drivers/i3c/master.c
+> @@ -3353,15 +3353,25 @@ static int fwnode_populate_i3c_bus(struct i3c_master_controller *master)
+>  		return 0;
 >
-> @@ -1928,8 +1930,13 @@ bool is_uprobe_at_func_entry(struct pt_regs *regs)
->         if (auprobe->insn[0] =3D=3D 0x55)
->                 return true;
+>  	fwnode_for_each_available_child_node_scoped(fwnode, child) {
+> -		if (is_of_node(child))
+> +		if (is_of_node(child)) {
+>  			ret = i3c_master_add_of_dev(master, child);
+> -		else if (is_acpi_device_node(child))
+> -			ret = i3c_master_add_acpi_dev(master, child);
+> -		else
+> -			continue;
+> +			if (ret)
+> +				return ret;
 >
-> -       /* endbr64 (64-bit only) */
-> -       if (user_64bit_mode(regs) && is_endbr((u32 *)auprobe->insn))
-> +       /*
-> +        * endbr64 (64-bit only). Compare against gen_endbr() rather than
-> +        * is_endbr(): the latter is a stub when CONFIG_X86_KERNEL_IBT is
-> +        * unset, but userspace can contain ENDBR64 regardless.
-> +        */
-> +       if (user_64bit_mode(regs) &&
-> +           get_unaligned((u32 *)auprobe->insn) =3D=3D gen_endbr())
->                 return true;
+> -		if (ret)
+> -			return ret;
+> +			/*
+> +			 * Claim the node so that i2c_register_adapter(),
+> +			 * called later for the legacy I2C adapter sharing
+> +			 * this same of_node, does not also run
+> +			 * of_i2c_register_devices() on it: every child here
+> +			 * is already fully accounted for, whether it ends up
+> +			 * I3C or legacy-I2C boardinfo.
+> +			 */
+> +			of_node_set_flag(to_of_node(child), OF_POPULATED);
+> +		} else if (is_acpi_device_node(child)) {
+> +			ret = i3c_master_add_acpi_dev(master, child);
+> +			if (ret)
+> +				return ret;
+> +		}
+>  	}
 >
->         return false;
+>  	/*
+>
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261127-i3c-master-of-populated-2ef07c2bb743
+>
+> Best regards,
 > --
-> 2.53.0
+> Billy Tsai <billy_tsai@aspeedtech.com>
 >
