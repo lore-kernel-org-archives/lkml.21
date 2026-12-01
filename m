@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141305;
-	b=RohcEOuYBBJ0J4zt8cRAJZF1zjfOnklGeCA+0yBRJeNeTIwOfRx2OXaqTH3stn1qax91
-	 xxpfjrtzoSYjaG80wHo197jMkCB+GsQ8afGsb5/LptNcbPOyJ17XuAskzfV8KyLh9v9Kz
-	 uDdBfSEA3+GXCg6yfj1rRNLy25CaXWpLOZIPLO4dxDTnhjYkIkltbRCe8A+pexcKOEXs2
-	 6UwLM9BJum7jjKg9arZN4N+ApwFdDwqdcyk+XI1CZ15iy69Tg19sMszk8S/srEglNfMZ7
-	 x1HBEyzDD5xyeOfNUgq/k+vM4Z9utmABE3sfg0TW+Re5qMm1Sxg/nzs+7aXUocUuLAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141305;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+UBV4o84GyFvrpc1EdbLKtC9+OikWPChymj8dXu6cqY=;
-	b=LAx1v8Q3dmXmXnNPwcdXJLNynYVWJrhWh6TiQRWM6Xh1pZro2mB5AKnzAgyLeEg4bOum
-	 B4D6rAVMChPM9X+K/FBBNoweeALmxBwvHn9WzhQH7tPB64Q1puJWHPYlbyQ4n5vM9dwBF
-	 8pyJNa8auuk/5Glv2wIR3O4qi5+Gfb4a1CIPiKEufG82h30X56cLtX1zxhQolN455mpCV
-	 QfzioZMeGNGl8vC9kV38U1D+qztsgQadf3UG7YwpthV68JThi7KV4/y4fdZl2IKtQnNeZ
-	 ZZ8wWtK/rrtlSwsZodDtMT29A+H2dW2Y821ZeyM2rbaADbvgCDNeQdBmtoxxejjsMtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=T+02DCpr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.48
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011048.outbound.protection.outlook.com [52.101.52.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141310;
+	b=I4c3Ky9WmKADsdn068/n5bSFcB+Ly1mCx54cJWFg+GhLOAOJzX1rzltlZiyj//zqGvxl
+	 BGD3dUwnl6y/+3i82DGS/ZTsGvXCJpyKsZv28juq4QUeb8EN6a5fwUF9xu0glWItJlNHE
+	 uxUg7QLg0hcNpVDWrAckrp1J2lRx+johJctVP/JUEN7+V6nShVLfRV1HFF4zAsrCGYdCq
+	 PyjjV81s7OX5I4JD3eNAxr91tBj4jKAiCqsfrM11Wqd2FW28+2EBN2DN9o6Tnpy2pBEhF
+	 XdpM0V3pgk+/F3N+N6nxxr5LSjztZpB3kdfhtTxtHIVqVr97gT2S9bZZZDPOpmiSUPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141310;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=f86Usu0hCtCLzTiB9DD+kCE//Jian+hgbG1s1Asw6I0=;
+	b=IS9xJh8IqwUe8OglkXx5b80k4f4dXDNWByTZf010/ioIFh7n15e895NRYFXvaFjCDpjI
+	 s3rA/NMXLlxHmnA/um84Q2V7S4NP92qAyHB2BR9I2w5QeiVJRi7c5TAmc2yKmNJUBnWdL
+	 pN8nPWY3RPn7Qkc/+aezYBIDkq5+95PfuSogQKWkgK7R7jowIk07Ix7NattqA6qMZm1tB
+	 QTj3USysgJzyHJSFxyyp2lh7etYMGhkkvv4+ZX8ASnX2z59lq6FoLkOj2xB9ohCpB8Bpi
+	 DrLJnZ3fXMQYPqiQhnsZbNdikByx7mEX0mkY76sRcm9YwQ22/xPF8/Ypcq9tbxU5Jww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HCJ+G7bG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f6KWKF9N;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F0F606A6AA;
-	Tue,  1 Dec 2026 16:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F0F606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601B5606A68B;
+	Tue,  1 Dec 2026 16:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 601B5606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=T+02DCpr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z1I0o+hP8CCZnuZY+5xHVE788PyypluMAbVqkrbQJN6IWu+4VJZwidsonY2yVkpxjbXYVlQhfHiihPvUA0JuKeOp5rIdsbwoyh1sFI5SEkhh6885N0mYlkFDY0X6SNJP5gy9ekfGnJSKu70vyQl5UaJevHqhnFkA5+Twltq2UfAvE87jn4DWNzn2xa+oQVrSk9mlmPcJHQU1NUhPL3S5+F2lVVB5ZSYnmj5mDAgR8URh1vVlKugQ80NscdNom1u2MB23Yps7UtHA9RuwWUhqKgYZqhJvL3x9KXNprue3/CBf/+XLqPxiy0Z0RCZpGOnD3dx2KC2SLJc01vnBd13ySw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+UBV4o84GyFvrpc1EdbLKtC9+OikWPChymj8dXu6cqY=;
- b=Wwq1a8NreQCcnUm3I17kZMFnkfbWjwOpPIOPMM5yKLvC7j8R8vXCK8gLLtDAWIkVjsx4JnbZF/kinuInoWyvTbE8qlYhsm4NClFtXJXNFswyD/OM/UdUcVNFZYWTlUfz/dtg+UeOxwy3leJD8JsZKr55RqmZmFAcUjL268iNsUqQyUR6PupNtUFX6NfW35gRPjrBprfWQIuJnJBKSndsyQK9O3d3KHscBzd/2fKuTNdtpFuZ+bnoOhbeLt4QeKb/WohtphK3SwKYeynnkxZjqVWQTlQAkoFZ9JObQAqAx6ja+cwGtvCL3lTdfyU02fQTfzjX952opP5N7ONwM4YB4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+UBV4o84GyFvrpc1EdbLKtC9+OikWPChymj8dXu6cqY=;
- b=T+02DCprRgfVnLu20tWFQcjYzmTguKVX+3q6IXVqBkRX1YkNOWZ2SXvT2AzIPrvGwfu/cYCbaz8pQaen5YOi6rOIlvJf6XY3d4VRDMpLQrWlSocHNVsZ/8Ej9N24qHqSFdbpCJus4HhsZVMPn0L8TyV0xgUAqCtOTjxzsiaf03MgHDreleOsc2jxPo/u08orN3oO5yXf2qFHRDJhSqF0Om9kk45MVSZJdoRNbSK63MPQjw+Pdug2AosFJ01y/GMAY7VVOayHAnlMMEr17/3Bqz/jKk+pTFyABG3nR5rs1tOBZXBDzWeY6A0DOKy9njerPKLaXkqqnSIic62KOkE5mg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA3PR12MB246477.namprd12.prod.outlook.com
- (2603:10b6:208:70e::7) by SN7PR12MB6714.namprd12.prod.outlook.com
- (2603:10b6:806:272::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 16:08:17 +0000
-Received: from IA3PR12MB246477.namprd12.prod.outlook.com
- ([fe80::624e:d5ed:7112:bd07]) by IA3PR12MB246477.namprd12.prod.outlook.com
- ([fe80::624e:d5ed:7112:bd07%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 16:08:17 +0000
-Message-ID: <f493a40b-4202-4d81-8a29-49d528adaf19@nvidia.com>
-Date: Tue, 1 Dec 2026 10:08:14 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/filemap: bring a folio uptodate if all blocks below
- EOF are uptodate
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: willy@infradead.org, jack@suse.cz, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- John Hubbard <jhubbard@nvidia.com>
-References: <20261130181703.836051-1-csoto@nvidia.com>
- <20261130152437.b31acd84e6baabe58d23eb9e@linux-foundation.org>
-Content-Language: en-US
-From: Carol Soto <csoto@nvidia.com>
-In-Reply-To: <20261130152437.b31acd84e6baabe58d23eb9e@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR03CA0275.namprd03.prod.outlook.com
- (2603:10b6:303:b5::10) To IA3PR12MB246477.namprd12.prod.outlook.com
- (2603:10b6:208:70e::7)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HCJ+G7bG;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=f6KWKF9N
+Date: Tue, 1 Dec 2026 17:08:27 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796141308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f86Usu0hCtCLzTiB9DD+kCE//Jian+hgbG1s1Asw6I0=;
+	b=HCJ+G7bGa8ghM2wgmg/1SyoWzcvC2A1CjQKCCUKOextfcd1+iDiC7ZJAUyLQ1WF3bEJAnJ
+	iK01z+ITTbE5wkQjWLuhPVi4yN9gQHTk6LVm7aixcvx4rJXL6NOA57rtYc0NvIrURXeMYc
+	xirm+VjvmNV6pA78+U8JfmlrHN8rdl88MVtf20lL7Ni0eI0GY6zjCf7HEXUZKng3N/zqPn
+	PZVdfgE5gEZzoHvg1coKCcukUPtBXBRRGeJRnCcWBzujjVAhDl430xDHp5yPcfkPI9ROTc
+	sInZ6f4+yfbNuHrmIQOnZHcQvRi0/k/s6/BNQ+35jvUPkCCPgODmxdbT7wEDdg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796141308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f86Usu0hCtCLzTiB9DD+kCE//Jian+hgbG1s1Asw6I0=;
+	b=f6KWKF9N38MZgr5haRrRqJqequr+i4ejrYvVPj+EqZlc5jxd6Hl4zwxbWw6bG/Zb8ecbZK
+	0p9TF+vYfjfdn5AQ==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Cassio Neri <cassio.neri@gmail.com>, linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms
+ of time64_to_tm()
+Message-ID: <20261201165908-9d82d04d-5a57-402e-87bc-6009567d930a@linutronix.de>
+References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
+ <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
+ <20261130202232ce193cec@mail.local>
+ <20261201100019-fbb75e1d-0447-44b9-bcd4-b46c0df1a64e@linutronix.de>
+ <20261201150447766c968f@mail.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,224 +79,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3PR12MB246477:EE_|SN7PR12MB6714:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2f4cb5ae-d24a-48ee-c6a5-08df4fc54f8c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|261022113327099003|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	S9KnU6y1MEo0GEnn7cNGBeXckVe7VCfoTX2uxrmwaZekpQJlK0f4LV4DNX8zSBBbehdumxDnou5FIsfK+2BC6/Ty8UcUXgx9ToDffwl/BvJYa++Eh0BJBgkL0rtj8zPQqJT0qXFmPUpRKpoEYlRxJUQMgy8tkcutC94rvyI1im5gj27wCWMXDSgLgtPuE2z4JAaIQw5PrQf2ldPR+tbTOCPQWkv2bDzMQC4WIZd4uwpBjQjsdT6fpZwvX8D4FRhHPBkQJa7GOmFjSJATqWL6z7R+hvJod8+6W8MPnznzxpBdV8hneNz9qDQZFWez/GzSK/d0Q+bc2M71IrnJTmDv4a69YCtHh7pAbHV16BE3pCxID14rKWXBTScfIWdiYncsjLn2c24k5UZmxWtaIakJ20qC73Ifms9oEkgfyWbfeg2qm721kP/R9T2hw7DaCB03kqMlYDRs2ZmdmRaNJPeyLePd/QqmYd4gr/u1t58puNl0ESZ4Nq1GjxbIj6/AwDjgKq8+DqFmnHES+8G7F+PQIE8YxWJFcUX5F9eTjjohJGZnlOgA0ZdNnrOVLoL18SmFSIbOE+GMJ7r19tPTGAF2N5kq+RHCLnQdOpg+BYlC0X6rSgsEtmxfOUvcupuyoBamOG2E8Zg+crZnV8T9AlCdx0Jn8+FNuCTn3liEYGsJCII=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR12MB246477.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(261022113327099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d1dCOFEybHJUeWVoV2FrMmZOY0tFK1VQN2I3U3AwaTMyQklHMlNWcHFoR1NP?=
- =?utf-8?B?TG0yRnAvUWR1elByYWJrTjdzNlU4bTI1OEczclFDUEhhRnE0VmRIc056RGtB?=
- =?utf-8?B?RXM1WjV4NENueVFvTktsTm05dHBRZlRtTHR5bk5KMTNZcnZPV1JIWmc2U1Vl?=
- =?utf-8?B?cHp3Yk5SSDZPVVlYMFJsOVJOV1ZYT0ZPdlFpZ2ZRSFBnNlNyaWU3b3cxYW5n?=
- =?utf-8?B?VXhRbFRmaG9TbVZBZjZ3VTRMeEhDaDViSW54aVU3MzFOSDVJVXBsUm4wMER2?=
- =?utf-8?B?RTZhM2MvZktNdGw0SXVvVUpRc3FjR0ovR0h0VXliQzhXOHZpMXJucTNDTDhz?=
- =?utf-8?B?MVpESVp1K0Z2ZTBDb1ZIVXQrQWFKbWZWZTZDeU5zT3ZMc3lVNzYvVmlXaVkx?=
- =?utf-8?B?UU5KaXhxd0p6OUVwNHVGazVCTVR0c1Ewd1lLUDhwVE80aDRMRnRzeU9xZUJW?=
- =?utf-8?B?Q0RhTzlORUR4NC95aWNDRi84bHdSUHEzSmMrSUZkbWMzYmNaK1UyT3JGSThW?=
- =?utf-8?B?R2wweTU1cTJWRGtSL1RaZGhCLzNXZlA5Mk1RWU8xTFhuNWNnOURQQW55blhw?=
- =?utf-8?B?VE1BNjNOSUlYdWNSZDJ4L3h1MHRQZThPalZ1RTJ5Y1NpV25VRkduMkNQMVhz?=
- =?utf-8?B?NG0vb1FWeCtId01pM05pL1BCR1NMbUxDZTdjay8wZlBQbFZyNlNHczJQZzQ4?=
- =?utf-8?B?RnRTZm16VWRaOWhIdGJjaEx1UW4rWDNiMDZaMWpONFE0ZFJPUFRZVzhjdk05?=
- =?utf-8?B?aU1DUXhyWWdQMEdpekI3dWFFZjNpM0VXL1dDTE40TnNTY2NybXZjSmhrMWlH?=
- =?utf-8?B?d1VDbnpDQnZXeS9iWThMaHowTlVESy9PaVg3VXcrTFk4RlRJVXNXSzBXZGFD?=
- =?utf-8?B?Yy9nL1p5ME1YM21mWDkwckF5VEFuZHFFVk81WWtzYnBsbWw1VXZGZHZaQUVz?=
- =?utf-8?B?UzZoQ3VuekdIc3VCZTRiS2cvdGw1RFp3STBJdEhTUmJhMlJ1c2RmNXNKWEVh?=
- =?utf-8?B?bFVVQlpLM25paFlMM3NhSU52b1lsUXdyc0RKaVN2VFZQQk9makE1T0dJcG1q?=
- =?utf-8?B?UExrNll3TlBHb3FrU2dKOEpVd1UwNHltRE9rMzc1aUtZemwycDU0eTlIc0x3?=
- =?utf-8?B?cW9HWHVYdHMvdlFSQ3VYdHhIVFpIRFhONW1SclErSmZvZzJEMGFOMGM2WHls?=
- =?utf-8?B?MlU1aXdKRTJEaC8zcU5hRUFSUGZ2ME01RG5PeWlsbnZvMVFlRUpoVXE2U2NI?=
- =?utf-8?B?dkFWVEhWdFdhK0FRSXNMVTVocHdmRk84QkR3Rk01YWhYS2lkTm85ZGRFNVJ6?=
- =?utf-8?B?Y3ZJcGhhQ2ZERVlEWXhSTWZrTmJQd0UzOStuSm1SMlZPMmUydDFjMW9zVUNr?=
- =?utf-8?B?UVRqSWZJT25na2VxUFBCcVVKODFvZmd4U3Rid2VqK3M1S05QeXE2Ym56NzM4?=
- =?utf-8?B?ZlA4bVVHWGFHdkhiWUl5RVJYcTZiU2lXVEh4anllNmV4SFo2aGg3dElKWE82?=
- =?utf-8?B?eVhXenNlK1FlNXhHeXo0YUZoNWFFTEg3Sm40UEFTeTdPa29INlNDL0k4Vk8y?=
- =?utf-8?B?YXRhWFBWNmVnRnAvbkdSQ2lzVFp5R3JxR083VFY1YysyWnlnenpxelRtMG1N?=
- =?utf-8?B?dGF0b0xIZThoY3hlTEVNVHJZZVJSK2FwN0pwb0xobjZOT1E0UmRLTFh4RTVJ?=
- =?utf-8?B?OXFSMG1jTW1qTXA2VkMxK09uSlV5S2oySHBXNTJjajJ4WWRkK3NMVEJzaith?=
- =?utf-8?B?bUNDNWtLL2xkSDhKL045WmxDclBjK1ovdG5TeG13RENyeU5lbnpKUi91NDFD?=
- =?utf-8?B?QnQrY2tZTVNoblN2cTA3UWc5UlhPbUhMeWhzb0RoYkhWcHZIS1VkWTE4N3VW?=
- =?utf-8?B?YWNvSVV5UlNkL2VIb2NSYkx1N1FKS2RJUnAxYTlLRXZJWnJnWCtVNHdrTEM2?=
- =?utf-8?B?NTAyOFB3b3hIaFFsZVpEK2w0Ym9zOS82L1ZoVWUwV3RYV3hERTJ5RFd4Y1hE?=
- =?utf-8?B?dDIyVmtGVmlxNEVncHZBQitrQVJjaVJmU3hCL0Q5U005V1JOSnh3MmlIdHFG?=
- =?utf-8?B?OHhmYk1SZnJKZ1pxa0w1Ynh1c3ZUc1RXdUN6cE9iVWp3ekhjSlFFVE9WYjhG?=
- =?utf-8?B?OENjeUlTa3pQNERIKzYwdEk0TDhwVVRUSmdTdlhEQ3pKMC82RzRER3I2MFB3?=
- =?utf-8?B?TmRoa1I2eVFSblpQazNpSm56WXEybHpOREtkZUNnZlEzUWloYXhveXp4R2pE?=
- =?utf-8?B?WVoxV3RKWVpob3ZNcG5tdXNIWW45VFFWZFpkTStUajhmUXlPV3BJQWtVbWE5?=
- =?utf-8?B?RGdWWFhjbEFGUzZiV09xSlBFM0twait2OEk1dnhNZFY3c3VOTUczUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f4cb5ae-d24a-48ee-c6a5-08df4fc54f8c
-X-MS-Exchange-CrossTenant-AuthSource: IA3PR12MB246477.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:08:17.2522
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DtGZpy2Cy+OJil7r8vq0ny6ehtIkFHYqVeVkOLxyE4r+bOHlvkAiReDbcHyY15w0XkSKiSy/h5bmfG/tlObZWQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6714
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201150447766c968f@mail.local>
+
+On Tue, Dec 01, 2026 at 04:04:47PM +0100, Alexandre Belloni wrote:
+> On 01/12/2026 10:05:36+0100, Thomas Weißschuh (Schneider Electric) wrote:
+> > On Mon, Nov 30, 2026 at 09:22:32PM +0100, Alexandre Belloni wrote:
+> > > On 30/11/2026 15:20:49+0100, Thomas Weißschuh (Schneider Electric) wrote:
+> > > > The core timekeeping code already provides a function to convert seconds
+> > > > since the epoch to a 'struct tm'. This can be reused for a the
+> > > > 'struct rtc_time' conversion.
+> > > > 
+> > > > time64_to_tm() can handle a larger range of dates. It is also
+> > > > 20% slower, but this function is not a hot-path anyways.
+> > > > On the other hand this saves ~600 bytes of .text.
+> > > > 
+> > > 
+> > > While not in the hot path, this is actually time sensitive which is why
+> > > I always hesitated doing this change.
+> > 
+> > time64_to_tm() has been optimized by Cassio recently.
+> > So the absolute performance should be much better than the original
+> > rtc_time64_to_tm().
+> > 
+> 
+> Well, rtc_time64_to_tm was also optimized so I don't get your point here.
+
+My reasoning was that apparently the old version of rtc_time64_to_tm() was
+already good enough. The optimization from Cassio looks to be a drive-by commit
+because he could and was not driven by a specific real-world need to make the
+function faster. So if that original version was good enough then the new
+one should be, too. Faster would be better, but I didn't expect anyone to care,
+so I didn't spend the effort.
 
 
-On 11/30/26 5:24 PM, Andrew Morton wrote:
-> On Mon, 30 Nov 2026 10:17:03 -0800 Carol L Soto <csoto@nvidia.com> wrote:
->
->> When a filesystem block is smaller than a folio, a write that ends
->> before the last block of a new folio leaves the folio partially
->> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
->> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
->> file is such a write.
-> So the write which makes all blocks which are inside EOF uptodate
-> doesn't bring the whole folio uptodate because the parts which are
-> outside EOF haven't been zeroed?
->
->> A read of that folio takes the folio lock and checks the blocks in the
->> range that the caller asked for. If one of those blocks is not uptodate,
->> the read calls ->read_folio(), which brings the whole folio uptodate.
->> If, on the other hand, all of those blocks are uptodate, then the read
->> copies its data and leaves PG_uptodate clear.
-> But does that read zero out the outside-EOF page contents?  Seems not.
->
->> For the 1280-byte file, an
->> 8 KiB request is the first case and a 1280-byte request is the second.
->>
->> A reader whose requests are all in the second case never brings the
->> folio uptodate, so every one of its reads takes the folio lock.
->> Concurrent readers of a small, newly written file therefore end up being
->> serialized on the folio lock.
->>
->> Fix this by making a blocking read bring the folio uptodate in the
->> second case as well. If every block of the folio below EOF is uptodate,
->> the read calls ->read_folio(), as in the first case. The call does not
->> issue any I/O for the blocks below EOF, because they are already
->> uptodate. The filesystem zeroes each block beyond EOF,
-> ah, there it is.
->
->> or reads a block
->> that holds fsverity metadata, and sets PG_uptodate. Every later read
->> then finds PG_uptodate set, so it does not take the folio lock.
->>
->> The read path calls ->read_folio() and does not zero the folio itself,
->> because only the filesystem knows whether a block beyond EOF is zero.
->> The filesystem also keeps an uptodate state for each block, and iomap
->> requires that state to agree with PG_uptodate.
->>
->> A read with IOCB_NOWAIT, IOCB_NOIO or IOCB_WAITQ set is not allowed to
->> start I/O and wait for it to complete. A ->read_folio() call may do
->> both, so the read path never makes that call for such a read. The fix
->> keeps that rule, so such a read still takes the folio lock, as before.
->>
->> The fix provides a 4.32x speed-up for the test case, which runs 48 nginx
->> workers on one 1280-byte file. The test ran on v7.4-rc1, on arm64 with
->> 64 KiB pages and ext4 with 4 KiB blocks: three nginx instances of 16
->> workers each served the file over HTTPS to 16 wrk threads per instance.
->> Each figure is the median of three 90-second runs, in million requests
->> per second:
->>
->>      How the file was created                Before    After
->>      1280-byte write                          1.255    5.417
->>      1280-byte write, fsync, FADV_DONTNEED    5.041    5.169
->>      64 KiB write, truncate to 1280 bytes     5.369    4.949
->>
->> In the last two rows, the reads never find a partially uptodate folio,
->> so the fix does not apply.
-> OK.  Seems a rare case - is any real workload known to be affected?
-
-So far, we have observed this in the nginx benchmark described in the 
-commit message; the reporter has not identified a separate production 
-workload.
-
-The reporter found it while profiling folio-access costs and 
-investigating discrepancies between machines with different 
-configurations. The affected pattern is a short buffered write that 
-leaves a partially uptodate folio cached, followed by concurrent reads 
-of valid ranges. Those reads repeatedly acquire the folio lock.
-
-Other applications using that access pattern could encounter the same 
-contention, but we do not currently have measurements beyond the 
-benchmark. Evicting the file after fsync, or writing a full folio before 
-truncating, avoids the slowdown in our tests.
-
-Iâ€™ll also incorporate your suggested comment and declaration changes in v2.
-
->
->> --- a/mm/filemap.c
->> +++ b/mm/filemap.c
->> @@ -2535,8 +2535,10 @@ static int filemap_read_folio(struct file *file, filler_t filler,
->>   
->>   static bool filemap_range_uptodate(struct address_space *mapping,
->>   		loff_t pos, size_t count, struct folio *folio,
->> -		bool need_uptodate)
->> +		bool need_uptodate, bool can_read)
->>   {
->> +	loff_t isize;
->> +
->>   	if (folio_test_uptodate(folio))
->>   		return true;
->>   	/* pipes can't handle partially uptodate pages */
->> @@ -2557,6 +2559,18 @@ static bool filemap_range_uptodate(struct address_space *mapping,
->>   	if (pos == 0 && count >= folio_size(folio))
->>   		return false;
->>   
->> +	/*
->> +	 * If only blocks beyond i_size are not uptodate, have a caller that can
->> +	 * read the folio bring it uptodate, so that later reads do not have to
->> +	 * take the lock.
->> +	 */
-> "a caller that can read the folio" is a head-scratcher.  How about
->
-> /*
->   * If all blocks below i_size are uptodate, complete the folio now
->   * so later reads need not take the folio lock.
->   */
->
->> +	isize = i_size_read(mapping->host);
->> +	if (can_read && isize > folio_pos(folio) &&
->> +	    isize < folio_next_pos(folio) &&
->> +	    mapping->a_ops->is_partially_uptodate(folio, 0,
->> +						  isize - folio_pos(folio)))
->> +		return false;
->> +
->>   	return mapping->a_ops->is_partially_uptodate(folio, pos, count);
->>   }
->>   
->> @@ -2564,6 +2578,8 @@ static int filemap_update_page(struct kiocb *iocb,
->>   		struct address_space *mapping, size_t count,
->>   		struct folio *folio, bool need_uptodate)
->>   {
->> +	bool can_read = !(iocb->ki_flags &
->> +			  (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
->>   	int error;
-> nit:
->
-> 	bool can_read;
-> 	int error;
->
-> 	can_read = !(iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ));
->
-> avoids the 80-col party tricks and creates a convenient place for adding
-> an explanatory comment (not that I think one is needed in this case).
->
->>   	if (iocb->ki_flags & IOCB_NOWAIT) {
->> @@ -2597,11 +2613,11 @@ static int filemap_update_page(struct kiocb *iocb,
->>   
->>   	error = 0;
->>   	if (filemap_range_uptodate(mapping, iocb->ki_pos, count, folio,
->> -				   need_uptodate))
->> +				   need_uptodate, can_read))
->>   		goto unlock;
->>   
->>   	error = -EAGAIN;
->> -	if (iocb->ki_flags & (IOCB_NOIO | IOCB_NOWAIT | IOCB_WAITQ))
->> +	if (!can_read)
->>   		goto unlock;
->>   
->>   	error = filemap_read_folio(iocb->ki_filp, mapping->a_ops->read_folio,
->> -- 
->> 2.56.1
+Thomas
