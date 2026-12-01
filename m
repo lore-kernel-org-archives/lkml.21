@@ -1,121 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796132647;
-	b=xcYuK3yv2EC1lTER95Oljg9oFri6iGfm+pkrep3IvyW5BvkZ2JOqwCKrx6nlVO21sPMw
-	 gZiywb92C3TXb0iIer0Ra2gBcl0hPgbud+R5QaXuV168qknf50d+wmvkHsxd5pUhsGpp+
-	 wTClOfE1/vm5uk+GmIswNs2ZwSiLfjCx9afd6VQ4kzhF6eV1fGA17WDv82QjPOov+bz91
-	 TcQSqHngkQNFWV5JAENTsZ79t8kOOZ+ivnr4SyazYSa2krVy4JfvudBhsTUktAUFo7PA3
-	 2q7pcX/zHMc8vZ718RG8is/F/Y6VjdbTKLEvt1f1lTvc8e+nixV4aAOFX8YCcKV/ugw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132647;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
-	b=JRq/Xru/ArRmFzI2inrRpCgbj36UBqVWa3Ai59OUZ25mwWk0m9vWhDVNIQfYaRvQbRT4
-	 t2yo45PWBVcrNSG/y18e6SglWKkVbaMIiJbFugyG+byqnM2nhv7eenkZRnqUBAj7rKKcc
-	 KTfaJ3TAWyfzjO2BRa8k3k2oiSw4i/U6FgKACCqNkAkK5y/Ldsz0avH319T8Lh9wfDGKI
-	 VUHH11EoToGCc4zaZuJl3wZ7nFDlKaCZQUaI+t9NcVxfzCaljILsi6rLGFH3zQx/Rl6AW
-	 38n3Xb3W4wznD/QOKNHc+NN9h2MTaFaJ7CrSiqg3FDPc/unWFmdLMwSLyPCHAbDuIzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tt7nVQu2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rFEEEPgD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796132649;
+	b=xExLhaLleq+sUO1aO93dALj77hj3JXQcE4f3duUyhvWN7HRyng5oXDfUkYO6O3M8+WYJ
+	 9GmAfngxx/afpJ2/M9Mhmv1S9T8StzogVY58hXg/kSFoy/V6lKgI+77AwVPlkz28g1PNZ
+	 GBSdepmZey5VCGdKfMt/Gyv1eg6PnG0EDPLvZYOFo0WDwjuwREPTiWAx6uBlKWhsk60rQ
+	 myEipQtCDeXsYWX0Bhcl5U4qp35CJDCIzSVZ1y8Ru5GsmE3AKaPI/ZuR90TQ6FeKZRy2R
+	 qqc9kJEaXKFDbc/J/su7lD/qJKwRI29ZWWuup29XWeNUhdGzoHu/PKcYexCEPB82CLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132649;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=6GsR+ki/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=;
+	b=AO15o6egD0ekVeT9MyC2pnjsIcV4RPeifQleIJToka/QZhO1rFuC9hSC4GTntEpaPsnI
+	 EtyONDtOJZfQ/+t8BXwi1Xgwb4Vhh8lYl/5e/Dh+xjY+key37MjO79nCWzApUX1lFm0gL
+	 n4GzE4KTdDXPwO4rt5lRpOwMUi8T1DXjQIn/jcA4MgXNzJMQryFX7uP3UYhMiWKaSWot4
+	 SyRnA8b0yc+/tLNNeYsiiaTwNkP6wrFfRmRiV5wMOVhyh6TEwZ+b4dUo312ZXcAL5YL1q
+	 eMl7lTcOBKnTIFXe35hmyM5Na0Daiaty04vfEHhOB7YnF5v4DP7sn/xKdNL5m4lJ8uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DD30606A33F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DD30606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3D1606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B3D1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tt7nVQu2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rFEEEPgD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796132645;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
-	b=Tt7nVQu2egv3OKYeQ7ae5H2KyFZDYWf5i5ymTtnCiZPYkznIWoQBykh8kiFiP6hL09P6wr
-	oomysdIIis2LysS6tolK+Q2MBh0TKgaXM/Ntz1C+VKtkmrgXRhkRZRjPH+WwqQrwpMd2nS
-	HnN9eIBe9xkiWJvM5q0flZlWXNDENiM=
-Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com
- [209.85.208.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-586-rj_GZVIJPrWW5xCqcP8keA-1; Tue, 1 Dec 2026 13:44:03 +0000
-X-MC-Unique: rj_GZVIJPrWW5xCqcP8keA-1
-X-Mimecast-MFC-AGG-ID: rj_GZVIJPrWW5xCqcP8keA_1796132641
-Received: by mail-lj1-f200.google.com with SMTP id 38308e7fff4ca-3ab32495d61so62834921fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:44:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796132641; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O3u22inHGseD1XGalBIXoasMS7JkNek/gSF1GC6YxORocR1Lyj5FFKwEbUZeyk0Zf7
-         SohJRntbDrKk1EU76I+XlduMqkO8OdFYWovQ/eZXbCdCxNrV10QxngX9JoiqeI1ZZ2WZ
-         OQyMd4k6ToZWhc+p1JY9M0zA0ObxoFSzHpABbfa4KsG5UbFOP2jqXPRu3Sds9MD1W31D
-         HTzQfMi8Z8FUEN/Pt5w2HV6K0RHJzNKsuNURlU/HBxyHL5hlJtI5f7YgBlYYpe1Ar2Yd
-         0vaHtBTc4n88k7PIGp53pdfCugu75wEyc9fPSg19gF5tjeKCNa2CCYT08QSUrTPtK/wS
-         Zhow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
-        fh=QkBEFbSZbgxGhjzRIQnO0hjM2eHPCTX183zVvzblE8k=;
-        b=SY5mToqVjtmAi0cEGio1TychmLYfFGmVitrISzTKeHSgiwLWcgpcmcePHslsQur6g3
-         +fcNaJQAcERakbYUw14oHbkdnwcwcUH+19R8qwnxQgmUX2u/mXDy1K7k+j/Vqkwa2tUc
-         DdiVHAxLCRmHSAa50LFkXy77x/PiN8Ft9NVhxDIp4NiyhepB3EdEg/EoEeATdU1b44ek
-         VcSylFMvStrxxhgdy+IsF3W30P4xhcQf+lMd6n7MArDESdKB8hFWrCIMONSalFKRGmIP
-         aBwfKsiAEEMJRm4Q72CiNvF5iA3RWzxaoUSTiNmF8AGnu6vJlQFvgXMqksD9pENy0wPR
-         oOBg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796132641; x=1796737441; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
-        b=rFEEEPgDWaK6Py5dqcj8wsioCZmiC1+rl2aU9sYPQSXhJSrwYLjV2u4guqeOENMLCX
-         w8PfMJ1oaxnIcuZB6Fveib87Tg0ZWkfxnOR2QYebOOJuF67LLl8s+z7uiTVYLVmSIH4+
-         lcg51jZKEF72v3vtSWKjKm24CjI7+onQRpdAMWUNvgnm3ExUtGvbQ2yGMO/l2x9QPmhJ
-         ymMG2NlBzBMEOroXwKAMwf+Dx+DUiiEvBwKoKVA4Qx4ozzgjudp67HrCgTcQGtzH6dks
-         3vqmqUCnbxiv4nX6ga7BIllC1ZZGBo06zf0KOESGLmgLCCGMTKTIz3WTl1xo9TnlKNQn
-         gOnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132641; x=1796737441;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
-        b=s6UCbys3GErSa3LSxR0nCvwRkUIt704CMVnOHQ5AotUchJLL+9zSVYv+HGOtHyBnyj
-         U1YzbdeLe+WGGtM6JYQKKgFYtapCifDQeq28L3YfwV2L/5+Y3TeuUMsiI8d64UQ8my8R
-         i1becF3y4a6exCucmhaenSpM88qUfkdrnQQ01SAvPQB6MByxcj+Vh2kUD/T8/S8vOj82
-         4TjiFgczOftUXknCj9Xf7XMnhCnvGA5YWEQxHaSDkMHuqozHBgpaDED59IQzE/iMuH8I
-         IrRK/3Dcn/zmpp/NgQIiaRxPH/SSD8sMd/6XA4xB8B5P6Mqhj2s0ND3wvwfXIBn7xtLt
-         Hbzw==
-X-Forwarded-Encrypted: i=1; AL+hErFazUJSL1FOCSpgrTwIZMrVSQ3J6Ic0XHtGVydmFEw9Jd7BUjpIAyR7JHaP3d3a/zfU3DM7PJHJeK1jwd4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8e9Fwksy9xV6PMwjUPT5BvpWuLchWZXYZDN5pSz0gYJ2w0YFFF
-	1CtPy6RRwEDhn4pszT4zTyYYRBI4P2uRiQJjpKp8lO2qSUbHKYsuZMOU0RlTCAA0iUpXLEaB6qk
-	YUOBeekAWARtHPDzjeYJRxNpgidb49pVaUzolHrMmyyE+4aA3E0rk5qzyRDZdma1qnhxdHVVKjc
-	rLz8IiTF04afmDwzJfVKkrCmquL9Ft+8NfvH0bIS8=
-X-Gm-Gg: AZFdTZf1iY5ATbZnmOAGyjcDUHdA+Qm5H1qbJIJjfr5/9BGLywcmb9oe1kqfd0ZCPLV
-	V0n774/hs9PXuDD/v0IRxR9qDebvA3j15GrZ5y5pdRTSHKTqzoW/wI4FhTibCl1rUVCjUTAbURd
-	gTg8eITivYXAlI/tpK2a2K11g36SeHm6q2Sj3vnOMKFTj8NVlDtE4i5CVj8fhWn7CGp717cRTDE
-	UX0J0q7mwG6yXElYpBuVE4DLouuvCf9gfWR7ebsnhyk11g4jaM=
-X-Received: by 2002:a2e:a98d:0:b0:3ae:7eee:15d2 with SMTP id 38308e7fff4ca-3ae7fa63ad1mr119760951fa.18.1796132641461;
-        Tue, 01 Dec 2026 05:44:01 -0800 (PST)
-X-Received: by 2002:a2e:a98d:0:b0:3ae:7eee:15d2 with SMTP id
- 38308e7fff4ca-3ae7fa63ad1mr119760831fa.18.1796132641104; Tue, 01 Dec 2026
- 05:44:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KzhCRYGR
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4eHd1876088;
+	Tue, 1 Dec 2026 13:43:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=6GsR+k
+	i/GBSAjlnsFnJGCFw4Xuua+c9pwggeyRgaXBM=; b=KzhCRYGRNS/KqFLf0VvUOr
+	hOXJlz44rAXpZW2m+w+qwqf243bGyNjdXJtilLoBA1S/M73fP7GtvbKZuS4LULpA
+	xgpsbnsiJo2uv+BtQMaxzqfqCKjvuKk3m0Zp9v6plEOHJC7fZ2DTUhm/IaCN2Kx9
+	bKxu9tAVlkjd+Y0tsazu6+HRwWJlWzKqpIyjoBQW4NZsRrNsShp1NkG7wIyWfBHJ
+	56iDP2/lOco5jfRljxZYRA7E8O6zz6wqLOQSCPke68DXFUa2N/0cNLhecCqNL881
+	JJpQ9oq1CN3omhXiqJahYuImuOAyMQhp0ZW4M6rug9VqL6/1LxqKGSFtQjmFO3QA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku497v-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 13:43:41 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D4JRL879884;
+	Tue, 1 Dec 2026 13:43:40 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvhetj-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 13:43:40 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1DhYIk47841652
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 13:43:35 GMT
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A791120095;
+	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4280220086;
+	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
+Received: from localhost (unknown [9.43.118.134])
+	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 13:25:34 +0000 (GMT)
+Date: Tue, 1 Dec 2026 18:55:33 +0530
+From: "Nysal Jan K.A." <nysal@linux.ibm.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        linuxppc-dev@lists.ozlabs.org
+Cc: David Laight <david.laight.linux@gmail.com>,
+        Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        "David Hildenbrand (Arm)" <david@kernel.org>,
+        Yeoreum Yun <yeoreum.yun@arm.com>, SJ Park <sj@kernel.org>,
+        "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+        Kevin Brodsky <kevin.brodsky@arm.com>,
+        Usama Arif <usama.arif@linux.dev>, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev
+Subject: Re: [PATCH 2/3] powerpc: Implement 128-bit cmpxchg fallback
+Message-ID: <aw7Gz8tLvyDbUK2j@li-398ad3cc-28e7-11b2-a85c-e030a5b10d54.ibm.com>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-3-nysal@linux.ibm.com>
+ <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,57 +111,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130182704.2728591-1-den@openvz.org> <20261130182704.2728591-3-den@openvz.org>
-In-Reply-To: <20261130182704.2728591-3-den@openvz.org>
-From: Ming Hung Tsai <mtsai@redhat.com>
-Date: Tue, 1 Dec 2026 21:43:48 +0800
-X-Gm-Features: Aa3M54pLY3YHeaB-Fy831fC2b_BeRlMXpZDLrg4RASiYVWotydjj9q2SWz2PgIM
-Message-ID: <CALjSBEvjx1AJCiEp2pvY_9uU0HNsCd1SoRwMUfGwmVpCCq84jg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/3] dm era: refuse metadata rpcs once the target is suspended
-To: "Denis V. Lunev" <den@openvz.org>
-Cc: agk@redhat.com, snitzer@kernel.org, mpatocka@redhat.com, 
-	dm-devel@lists.linux.dev, bmarzins@redhat.com, thornber@redhat.com, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20ce451a-6dbe-4b49-a553-7cceca56f94f@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0ecf0d cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=PByWAWtelPJXN9hsVrQA:9
+ a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX1U+NDxSfaE9F
+ DaMiFtnJUvvT9gKnl/gBhJbFnjsD+WrJcF4TLynA/xOqoN+aJtQDdHKJXpNnYXw46qykHJvb699
+ f6tqJsRULSSvfgroB3cjmRLmnyJiLdYs8Uy+JoOviz2WQOnA7F/aYkL+EPYCDS+Kp4NeSDQqUw4
+ EuIwt3wkLhpe9YdjJRtOTV74FJ0ibZ2Zu7XSul0mGpPfrxqqKcH0GA9OrD89zhlHAyHW8rsZVcA
+ t7hmkLxgidHrzIdnbpvw/YaYXNDBhnAsvFMH+Ab9Va2gL5/S5TIXOmsXRRY6bneTA9aqMDh7ygS
+ ucwV7/XnJiPVRHezYpqBBN/cxysA/IM99MlzIljLOkUwMLgsz3WKjNvJB1ZZsaRSFTdIC03bnfo
+ F9Ej2gi9aR7N/0iINecwam1TSLzMcfW4opJx5XdWqLiy2Md1tVAQc9fWOOlXOYjJWMMQ6ydmN0i
+ YdZZ4ogaBrTiXAI0Jtw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NCBTYWx0ZWRfX5M2FMSEW/0zX
+ MCsxxFUsvNHqpbIBSkI55P7Vt9BjqNbMN5Ga0SxTIrLXNA39UGCp7wNTddyHcrLZP+ye7b62St7
+ K1Ys8BUvxbp5Y0z6ZY8FrVYzI/shqHA=
+X-Proofpoint-ORIG-GUID: cdQqh_rotwCkmOJosdYRwtE-LzYjaczN
+X-Proofpoint-GUID: zJO-1iH5J2dE5BaM2J0Gry_iOOkI4vYB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010054
 
-On Tue, Dec 1, 2026 at 2:33=E2=80=AFAM Denis V. Lunev <den@openvz.org> wrot=
-e:
->
-> From: Denis V. Lunev <den@openvz.org>
->
-> An rpc reaches the worker in two steps: the caller puts it on the rpc
-> list, then wake_worker() queues the work unless the target is
-> suspended. stop_worker() raises that flag and drains the workqueue with
-> no ordering against either step, so an rpc can land on both sides of
-> the drain.
->
-> An rpc queued before the flag is raised, whose wake_worker() runs after
-> it, is never served. The caller waits for a completion that only the
-> next resume can deliver, and it waits holding the table srcu, so a
-> reload blocks in dm_swap_table() and the device can no longer be
-> reloaded or removed.
->
-> An rpc whose wake_worker() read the flag as clear can instead queue the
-> work after drain_workqueue() has returned. The worker then commits the
-> metadata beside the commit era_postsuspend() runs in its own thread.
-> Both commits allocate from the same space map and take the same block,
-> which corrupts it, and every commit after that fails:
->
->   device-mapper: space map common: unable to decrement block
->   device-mapper: era: metadata_commit: pre commit failed
->
-> Add the rpc and queue the work under the rpc lock, take that lock to
-> raise the flag, and refuse an rpc that arrives once it is raised. An
-> rpc that made it onto the list is then queued before the drain waits
-> for it.
->
-> Userspace sees one change. A status query on a suspended era device
-> used to block until the device was resumed, and now reports the target
-> in error.
->
-> Fixes: eec40579d848 ("dm: add era target")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Denis V. Lunev <den@openvz.org>
+On Mon, Nov 30, 2026 at 07:55:06PM +0100, Christophe Leroy (CS GROUP) wrote:
+> 
+> 
+> Le 25/11/2026 à 18:40, Nysal Jan K.A. a écrit :
+> > +	union __u128_halves tmp, r, o = { .full = (old) },	\
+> > +				    n = { .full = (new) };	\
+> > +								\
+> > +	__asm__ __volatile__ (					\
+> > +	entry_mb						\
+> > +"1:     lqarx   14,0,%[ptr]\n"					\
+> > +"       xor     %[tl],15,%[ol]\n"				\
+> > +"       xor     %[th],14,%[oh]\n"				\
+> > +"       or.     %[th],%[th],%[tl]\n"				\
+> > +"       bne-    2f\n"						\
+> > +"       mr      17,%[nl]\n"					\
+> > +"       mr      16,%[nh]\n"					\
+> > +"       stqcx.  16,0,%[ptr]\n"					\
+> > +"       bne-    1b\n"						\
+> > +	exit_mb							\
+> > +"2:     mr      %[rh],14\n"					\
+> > +"       mr      %[rl],15\n"					\
+> > +	: [rl] "=&r" (r.low), [rh] "=&r" (r.high),		\
+> > +	  [tl] "=&r" (tmp.low), [th] "=&r" (tmp.high),		\
+> > +	  "+m" (*p)						\
+> > +	: [ptr] "r" (p),					\
+> > +	  [ol] "r" (o.low), [oh] "r" (o.high),			\
+> > +	  [nl] "r" (n.low), [nh] "r" (n.high)			\
+> > +	: "r14", "r15", "r16", "r17", "cc", "memory");		\
+> 
+> Would probably be better to declare some local variable as asm("r14") and
+> asm("r15") instead of using clobber, something like:
+> 
+>   register u64 pair_hi asm("r14");
+>   register u64 pair_lo asm("r15");
+> 
 
-Reviewed-by: Ming-Hung Tsai <mtsai@redhat.com>
+Makes sense, can add them in the output operands instead of clobber.
+
+> Also, why using non-volatile registers, forcing GCC to save them and restore
+> them ? Why not use r10/r11 instead which are volatile ?
+> 
+
+I'll make the switch.
+
+> And do we really need r16/r17 at all ? Can't we reuse the same pair as lqarx
+> ?
+> 
+
+Did you mean reuse tl/th or r14/r15 for stqcx.? tl/th might not be consecutive
+even/odd pairs and r14/r15 contains the value from lqarx that we have to return.
+
+--Nysal
+> > +								\
+> > +	return r.full;						\
+> > +}
+> > +#endif
+> >   __CMPXCHG128(, PPC_ATOMIC_ENTRY_BARRIER, PPC_ATOMIC_EXIT_BARRIER)
+> >   __CMPXCHG128(_local, ,)
+> 
