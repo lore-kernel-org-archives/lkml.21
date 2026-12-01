@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087521;
-	b=jkiBl9k0kCq+g4++GejEU70CT7SpwsLiEO4v3TwCNiwZdLZXKPmyEbZRAbAcC8VJ54yj
-	 YN5iWT/jz7y56MtXOaLCMV9jKjKS63gPmDdbRqOdoADOLL8q8z8xq3GqJNcbei392fYeC
-	 wWMVQLncAdloqgWE7VdE9iKC0ImRza6a99SluLxTAKiswKLtx1tkxdWm0QAgAL4fB97Pk
-	 8wDh/DPgJbBJD7TIjjkvy7FSl0Lz4mkK7xRgelZk/pht6K+JNoZauraeO6769XS4qVn6I
-	 ndoTWICFLiF9Cl3SDX8TQW9C9NsroNUMbxAuTq7iKi6VKFvtxiYiwNk/xMAQ0MFkBJQ==
+	t=1796087561;
+	b=JfjZJGfDlHAfCd7wjI9cFIPylboz6W1ne2Xue2fGYGxE/1UQr8yFu1SWO/tlug9Eb8Lq
+	 BoCsWe1f/QnjxZPFOrQay+72OoupSbjaX2kVx8MpbBBnWg8rj/gWAMQziy5YnsQS0BvqV
+	 upce9cnU5h15NFRTAIWksA6SLd+Uw6jS/zxhlXJeIFJA6mnpoxDwsZ/xt7UXZywcmp5Tr
+	 FeChBC/tsRgF3JKFugU1ZW93dOE3fHMtE7i95pdNlzsLWDFF/sERYKdxwgRgwfPEMXnbR
+	 HRCZ+S9B+SIiRcQUZG6jrE4J11KDyP2qNF3Ukoap3YDfJohW4fNiwmnU1dW+NzK7QmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087521;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nXm6GIo8dYW6QRzx3TP7g4nqGXrjS7ZfHWK1nj2tGWU=;
-	b=VV74G0vqjmtR6WMB4jskyu5txd9xfcAvdiGRTfAdC2e3uQarZLVOyYTYrGAAZVrOaWa2
-	 Ju0R2WLLlxn5+zkhehrC+ZJOHWopYEYVjwoEHhT4WfF8bPJTlqTJcoDr4rX9VnYCYfl9z
-	 MxjKwdq+w/btUaUWvAgneOiDOLRqPtkho+WtXxq+LNfFwr+XnyRpOf5pzSo1TVRSqSxBC
-	 OQHll34RtiEaBg/J80BraQosTBmTZxINus0pcsvaVOVC3jnacmsJW2SgtIoiBJFe5uSMI
-	 U8HL/vGVsCmuOCOLQDjgejyPrMkKN/Mq8NVDyGfyT8JxPfRgC45mOz9GVrptGQi0hXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087561;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=WMYWBNo3zulihR53UX/fIC2mpW6e0K6CV3Q9FBokGg8=;
+	b=VgaF+LLXnR+OpXBqXGYoZpNiVKpy15J5gXQAgfEkr3jgdQEI3yRg84knIMLkPdjaaTVY
+	 TgEWXTbVbAudUNKCofx27RyL6vMqjkRFGWr9IFqk1Oj3s8M6+MhcXaSgf46PaVDZJkc1j
+	 sdVtK9FeUDr+hd786jviCRvmfwFvtzQCTEM5tODH+ZoTczYnZy3aFZfQBCdbvZlFKhLPW
+	 TnjGgrq/t53XEj9UsI4RCECFLNCOvAdnazCf7n3knDKiZEy7cfIyF6VgU06lnYONaf9jW
+	 vDCsLUgyKKaS5dxMrIHpiA3lwkA2bJ57RvW1sm8+VghBvxDAMh+36XaYS8HNQK893Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7zWwG+S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=Kiq0ziHh;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB163606A31A;
-	Tue,  1 Dec 2026 01:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B69F606A31A;
+	Tue,  1 Dec 2026 01:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B69F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7zWwG+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F721F000C1;
-	Tue,  1 Dec 2026 01:11:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796087521;
-	bh=nXm6GIo8dYW6QRzx3TP7g4nqGXrjS7ZfHWK1nj2tGWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f7zWwG+S1LvLdUJAMP+KBLI1gX0fJsy52j3nano58wYY40oIPk4goX9gxRKfgFA3+
-	 4e4BC30wD6Gzgb/frvU4+2aCJ4DOZAdhsAXY91shd9/l2sEyqcxlucC0pbt5Oa40rd
-	 dLh4pOZgdk2TKdyn+VE6cKMUhO4tjKPjBRwQYmXvGPMKKpxETANlEldwkla0ymmyEA
-	 qUlB/3OrRT7mQ/hMduZZRUG/AKILSpkEubMH3xfEtVeRa6VFL+/qrRUGMHspM8pPqV
-	 s63J1EwVbOFrSAlJGz3BWEqU2j1HVUssfusD6/tJymZiJKSOeDpXmp8Sg4QQs5SjHd
-	 e16cTf9kBB2jw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Andrii Nakryiko <andrii.nakryiko@gmail.com>, Oleg Nesterov <oleg@redhat.com>, Keenan Dong <keenanat2000@gmail.com>, Keke Ming <ming.jvle@gmail.com>
-Cc: Andrii Nakryiko <andrii@kernel.org>, Reza Ghanbari <ghanbari.reza94@gmail.com>, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH] uprobes: clear extra_consumers before pooling return instances
-Date: Tue, 01 Dec 2026 10:11:55 +0900
-Message-ID: <undine-1796087515677170493-e3c1b6ccbff40b1e@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <CAEf4BzanZC0Zwf2FDVUjv7JxDvL3dQ3MKvJ=_Wz5k1aADD4y+g@mail.gmail.com>
-References: <20260408100247.2065245-1-keenanat2000@gmail.com> <awRRgnRmeMDUvUWz@redhat.com> <awR4plQC_oIvoc2R@redhat.com> <CAEf4BzanZC0Zwf2FDVUjv7JxDvL3dQ3MKvJ=_Wz5k1aADD4y+g@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=Kiq0ziHh
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796087557;
+	bh=WMYWBNo3zulihR53UX/fIC2mpW6e0K6CV3Q9FBokGg8=; l=1282;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Kiq0ziHh2xr3mRRMJsKPuc1spRO7besWubs9b9xh811NLiM5dW262ZTiwckauNVP1
+	 zwtDY5Bn3JF9uxa9/XwFn83Jv2KbAnFxJSSM1XvU1/kUqwwEvNC0lEMB8+TY27xVGx
+	 +S3RivQGzF4fU/VtgmzwQel61KmHbb3ziiCNbSbx2ekPnXqTIGIKCZGl6LR2CUhGIo
+	 ahmKjvoejHdCbOI6u9toaOpGr4IKiKIpk7GAwBB2n/ZvdNN4zAKrBu3KDONe6hNMbP
+	 7IMAbr5jLpDgQlN8iwO8cC4dbnzQEdDgGuf/KhBHAIlT4BYfZONkrOQAHuxzcZxHbw
+	 nM6j6dzIyf+Wg==
+Received: from 192.168.10.47
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325302:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Tue, 01 Dec 2026 09:12:16 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex6.rt.l (192.168.10.47) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Tue, 1 Dec
+ 2026 09:11:55 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Tue, 1 Dec 2026 09:11:55 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH v2 0/2] hwmon: pmbus: Add support for Richtek RTQ2886B
+Date: Tue, 1 Dec 2026 09:11:50 +0800
+Message-ID: <cover.1796086905.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,59 +85,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Tue, 24 Nov 2026 12:14:53 -0800
-Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-> On Mon, Nov 23, 2026 at 9:32 AM Oleg Nesterov <oleg@redhat.com> wrote:
-> >
-> > May be this has something to do with dup_utask() -> dup_return_instance() ?
-> >
-> > If cons_cnt = 0 but ri->extra_consumers != NULL, then
-> > dup_return_instance() -> kmemdup() will copy old->extra_consumers, but
-> > but kmemdup(old->extra_consumers) won't be called?
-> >
-> 
-> I think all we need this just this:
-> 
-> diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-> index c47b1ee266d5..f265527e6897 100644
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -2118,6 +2118,9 @@ static struct return_instance
-> *dup_return_instance(struct return_instance *old)
->                         kfree(ri);
->                         return NULL;
->                 }
-> +       } else {
-> +               /* old->extra_consumers can be a leftover buffer from
-> ri reuse */
-> +               ri->extra_consumers = NULL;
->         }
-> 
->         return ri;
-> 
-> cc'ing Keke Ming who was going to send this as a stand-alone fix
-> earlier this summer.
+The RTQ2886B is a PMBus-controlled single-output synchronous buck
+regulator.
 
-+1. UAF/double-free happens when fork() shallow-copies a reused
-return_instance with cons_cnt <= 1 in this function.
+The RTQ2880B and RTQ2882B are register-compatible derivatives of the
+RTQ2886B and are supported through the same driver.
 
-Clearing ri->extra_consumers = NULL in the else branch directly fixes
-that aliasing without losing buffer reuse on the hot path.
+This series adds the Devicetree binding, PMBus driver, regulator
+integration, and MAINTAINERS entry for these devices.
 
-Note that I also just replied to Keke's v2 thread [1] asking to split
-this dup_return_instance() fix out into a standalone patch with
-Fixes: 8622e45b5da1 and Cc: stable@vger.kernel.org. When sending that
-standalone patch, please also credit Keenan (Reported-by:) and Reza
-(Tested-by:) from this thread.
+v2
+- Document the rtq2886 variant
+- Move the default config into probe
+- Remove weak MFR_ID identification
+- Directly pass the rtq2886_info into pmbus_do_probe
+- Add named initializaion for i2c_device_id
 
-[1] https://lore.kernel.org/all/20260822150906.528208-1-ming.jvle@gmail.com/
+ChiYuan Huang (2):
+  dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+  hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
 
-Thank you,
+ .../hwmon/pmbus/richtek,rtq2886b.yaml         |  60 +++++++++++
+ Documentation/hwmon/index.rst                 |   1 +
+ Documentation/hwmon/rtq2886b.rst              |  58 ++++++++++
+ MAINTAINERS                                   |   8 ++
+ drivers/hwmon/pmbus/Kconfig                   |  19 ++++
+ drivers/hwmon/pmbus/Makefile                  |   1 +
+ drivers/hwmon/pmbus/rtq2886b.c                | 100 ++++++++++++++++++
+ 7 files changed, 247 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+ create mode 100644 Documentation/hwmon/rtq2886b.rst
+ create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
 
