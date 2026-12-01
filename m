@@ -1,50 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131462;
-	b=g3MArLFuZLKeMf/LhQICuLxwL6Hg3QltAkPUzNEGuxk0HV//R5sx78A9JoYJBui1vnJL
-	 6/TVn4IcwdbgNcjccXYw/BZFmLYxeX5kcFn0C4uPGm8Yq0T8o1n1PBqaTrnhK4zHEuJA/
-	 BPah/KCFNIas5cYk31NS4f9DehuzZyfKzELFu6OClToxGJ2mdEchdEXlo3HGJLUifHKxJ
-	 //Fbskj9UmQ0/0HodosbVaCCAQI7+Ra9ABFmShs/EcEWa4iIdf36QHyX+moO00EsQUF10
-	 wXrZrhTrNXkpkdLgloTQYvAogmw3VLdCXfdXRK47E2WItPAid3M6YcUxKlezIe4ynUQ==
+	t=1796131473;
+	b=oLdFYR+xq3psY65SvziqDmGs/H4ZtWflB3MOmGM9OlUC82GfEP3EwUuE8AELxHiA/1yK
+	 5iJUkIhhXqyo2AKJ9coVn9wLGJ7tlki+j3elevHM47C8/pwlVbYyi0Khh+VEfS54yOlVW
+	 IpT1tqL/U1rgHcalrtKfZEYqXDCiD5CPZVFCCZONUIheVIH+8+1g7XE4yIwFHbE6wT4sp
+	 fKqSFmk9Uu9G9ASqdSWxBwYW0PaNFLZ4m7fWg7WTrwXeFJRKBnJxU1EYQQJTtahN+V/mc
+	 qwJGEybMtKc0tUYoCYW1/py8vVvZ32g415liBzdYmxVUmIpuFwX/C9BRVu1pbzDoKpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131462;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=rrovevgIg3cicX5e5pKQQyf04rlNi4RrguzBB3oH60I=;
-	b=wk6x+MBOthDRoFzEBA4vVNW4XBzmTudvPh+lHm4LB0IwuZbsYosVU0vk1mX7GEFI1uOz
-	 IsS2L0xKxheKoyUeIMWuh+0c/XrB9fyvh3RIUovRlrUwsaLGkDlky308K4STr12hm/KEB
-	 r7LF9zzO9gJvasWXiLT2shwN79TpsL3UrR59giCIX9GGRK+3COSaN89TMGsnzPrlIBAkF
-	 0dpVqvj6KQV9bvHaHwrZcBcD3Lxpp2BXxo+TQKnFIaENCUMaAdDGOqa/ti84r4Sgsw/cA
-	 267TpGUqJ5BiXbDBc9vIqfHF9vnV6y3fikUk2fXbxYWBMtrjatNe7c//nuFsdu97Dhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+	b=LlXrRTJIAYjvZ+iV76c6TZ3seWXl8JOAVAeqtt37zeRliaAtnS8dIw0D8YMyue2RUfwX
+	 Yf404erq6oHzxKD97BEFK9tds4FqYOiQ0SZN847IDqJwE5Gp0Rk/EaDQr5ubDfpV7Goxc
+	 l4hMDiHACmMzTt9OddtwlxHaOz0BY8SiPINev2nXj1kcrl2cZN1A4czlZ2H9xrBU5gfbB
+	 FwsAtTjbfUfkvoQi2H3QEUTC3w+byjxyAvOc/729pC5RJEVgOJ1AiLt/uotoU3789/3Cn
+	 Vh0JKooa6v/GonG03WKIrv7eURhXVnKQidKqxv8e6uJDMKjRnaCDcSWzZffKrWrgPZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8In56Zk;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E49D5606A31A;
-	Tue,  1 Dec 2026 13:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E49D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C88606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01C88606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W8In56Zk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=rrovevgIg3cicX5e5pKQQyf04rlNi4RrguzBB3oH60I=;
-	b=W8In56ZkTdJR/WTC8PiQWpkw20zJW0mhlPukyzvN02FhMWSkmW8A//rIJqMplL
-	3euwCXgnP+jyZguN4TIDk2K6BUEGSqTXijuFT31rVLQ6LiqnyTFX20ZhIgI6Mq4g
-	+F6lK2T5MoWkBP0BBmNmVUJweRgcTe6f5fl3Z4M6H+3WI=
-Received: from [IPV6:2409:8900:1ec4:9e84:760f:95b0:7eb1:cfb2] (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3n4dcyg5rPPwMMg--.60090S2;
-	Tue, 01 Dec 2026 21:23:42 +0800 (CST)
-Message-ID: <c44357a6-e687-44c5-b9b0-2dfb33d14e8d@163.com>
-Date: Tue, 1 Dec 2026 21:23:39 +0800
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=GR4U+Bae
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94961bfe1a0so740576485a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796131472; x=1796736272; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=GR4U+BaePDaabNS4hO99tAfufjfEadpfJcMHQUWq/oqoT+uH2te/qXddRUBTTwyIOh
+         TuvNEs9KodpgdLq43rTirVRtokePju7mv4qeCbm199Bg+wotESEJgc/YEl5IRuGCX9WX
+         42nNC1VQqpvOK5BQOMk9l/+RfP2m0JPQpb3ttnOLxy5+qSYvOnp8JIjzgt14CurETnP2
+         WZ9FlhLKeq9hFdgV0+Cx1oIC8TEk5dAZvmd6XW1YNAIDyFaDIl8qjdDZztLhs5FmH9Sf
+         xgXrqBtLMRbNz9FBxb4qog9jakDmuYW1QsKGWs6Dt1hx8d1wAIqaoat9Y6caH5I2/eQv
+         3FjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131472; x=1796736272;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+0AN+k3KFG5+TuYxgcISwe5nlP2KfXWea/xa7z27Syc=;
+        b=adpmfLtSSgawmjH0vmS0HlECPhtedK0Dz0Sxn1VmaG5Qo280PUJHISn3PapLnZcFza
+         kxwjEEI6BfAQTLbw8eX8GOfxBXr4d5jhYYsXN/DorKJqwPp66JEp61ZFz56HaM4JYwFt
+         Aj6XW4zUFNyVTmjSN7TJIReXbCCrMkP4bGFi4prWDd8G/GlNia0zxeNekrxSIgm8Lc57
+         VnQSQS34UOVoNXtr9AQ5pH9d0J/UiaW+VQNFlNHMmd7RNdlP9RX2AyXx1h9eFGcWSriy
+         1aF4xsz9s2kavPPH3OXY1x6XDTeYjte+Wv33U/uWAtcceiR9ioZc7sk5rDbjjlnKdbZO
+         nVFg==
+X-Forwarded-Encrypted: i=1; AL+hErEj6upLDSv79zmmMG4E0lKwuo4bUb3n8+HCd+AKf0PozipTeFP8i6T8rPS6PzAN9ZFeHZS1aabBDblDcCY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5NX8bNg8dzCYF10dRFUL+qg1tXKaH6WYYWF2J19b0Xq7wU5g1
+	BV1NNbiDXMfR3rctaikjsAk2cXPFWY8OOEOJ4vsLa+AEg46g8MmkBQpbH84gSF7usfM=
+X-Gm-Gg: AZFdTZcP6z5shlgs/D34EPu7r3/jRPSopQ3q7elTRryBYxNJ0ITssHMaxbv/RVl8oZp
+	v0e0PLYW/ZSKipr0iQjz7Feh/k/g6he/g4NcK+SKjW0706/ZGYepgRk9Tt+CAXJX7hJiA5TkFzR
+	lBt6YEYhZdo/Ft+WbDJs8bCJnKdsVzol980U2VqqIKWAeeglF16f6e04rNgtesSpXNr/OjbAYA6
+	4Hb095Mw1C8vugzQqXPig8SipKG4CkBsfDKaZHR7/6g1IOzkP41WFe1VQRDu4Sx3BYfgaevp/tp
+	W6qzjODQg3oLg3ryPVJ9s39dKZaJMDvD4oYe0BTLGQUw0MSD5jY/C/7v6HvJeBJjjmtVkYbKNd6
+	fhTznnWeDMjOtc/PjiDDyS3eb6v5TFj22RAzQmUG/cBQ1eHvk74/vCG61fPs2KrzLOqrL8ftKPd
+	pJ1JxxSwTXb6GBNEmcIbRi9Zrw9RD2/Rmu2wRKEOKCx5Kf0FxXCrZLHB/drujER8YHhjDYT84zn
+	Tmj/8rRRn5xR4HF7+Cja+i6WI++oGuQEoBpazdbivscbxauV/QG+TInWKoabBbv+ZTVLiEX3ukn
+	msy9dg==
+X-Received: by 2002:a05:620a:29c5:b0:93f:2f37:2e5f with SMTP id af79cd13be357-949ba9e35b0mr6696002185a.30.1796131471871;
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a09477acfsm1592752885a.32.2026.12.01.05.24.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:24:31 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYNqQ-00000000nGO-2rq5;
+	Tue, 01 Dec 2026 09:24:30 -0400
+Date: Tue, 1 Dec 2026 09:24:30 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
+ attestation provider
+Message-ID: <20261201132430.GD1856591@ziepe.ca>
+References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
+ <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+ <yq5abj755g1o.fsf@kernel.org>
+ <aw7HFiB-fgaf69_R@e129823.arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,141 +120,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes
- writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, stable@vger.kernel.org
-References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n4dcyg5rPPwMMg--.60090S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1DWr1ktr4rXw4fXFW7twb_yoWrtrWrpr
-	ZI9Fs8GrWv934UGrna93ZYq3WFgw4fJr4UCryruw12y3yktr1vgFWUtrWrWrs2qrZYyF15
-	tF4v93y7C3WDX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UsTmDUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6h4o8msOyl5zrwAA3D
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw7HFiB-fgaf69_R@e129823.arm.com>
 
+On Tue, Dec 01, 2026 at 01:09:42PM +0000, Yeoreum Yun wrote:
+> > Could you make the above a helper that can be called from
+> > arm-cca-guest.ko instead of making it an SMCCC driver?
+> 
+> So IIUC, Do you want to move the abovce not under driver/attestation
+> but under driver/virt/coco/arm-cca-guest while keep one smccc device?
 
+He is suggesting to just use function calls instead of creating more
+struct devices, but I rather like your solution and think it works
+better overall..
 
-在 2026/12/1 20:51, Zhan Xusheng 写道:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> 
-> A page fault that makes a page of a shared mapping writable moves the
-> initialized size to the end of that page.  If the page starts past the
-> initialized size, nothing zeroes the range in between, and the
-> allocated tail of the cluster holding the old initialized size becomes
-> readable with whatever the disk held before.  This needs clusters larger
-> than a page.
-> 
-> For example, with 64K clusters, write 4K to a new file, map it 4M
-> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-> through the mapping.  After msync() and a remount, [4K, 64K) reads back
-> the old contents of the cluster.
-> 
-> Zero the gap with ntfs_extend_initialized_size() before the fault takes
-> the invalidate lock, as a write past the initialized size does.  A
-> truncate can shrink the file between the fault and the zeroing, so have
-> ntfs_extend_initialized_size() check the file size under that lock, or
-> the initialized size ends up past the end of the file.
-> 
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> ---
-> v2: check the file size under the invalidate lock, as a truncate
-> between the fault and the zeroing left the initialized size past the
-> end of the file (Baolin).  The check is in
-> ntfs_extend_initialized_size(), so it also covers
-> ntfs_file_mmap_prepare(), which reads the file size without the lock as
-> well; that path is not tested.
-> 
-> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@gmail.com/
-> 
-> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
-> with a known pattern first.  The example above, bytes of old data in
-> [0, 64K) after remount:
-> 
->                     ntfs-next  v2
->    4K clusters      0          0
->    64K clusters     61440      0
-> 
-> With a test-only msleep() before the zeroing, the store at 2M waiting
-> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
-> both versions.  After remount, v1 leaves "initialized size 2097152,
-> data size 65536" and the inode cannot be read; v2 leaves 65536 for
-> both.
-> 
-> Shared mappings made writable with mprotect(), the killed and stalled
-> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
-> the partial O_DIRECT cases give the same results with and without the
-> patch.  No lockdep or KASAN reports.
-> 
->   fs/ntfs/file.c  | 15 +++++++++++++++
->   fs/ntfs/inode.c |  9 +++++++--
->   2 files changed, 22 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e05..213a867dd2a4 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   	struct inode *inode = file_inode(vmf->vma->vm_file);
->   	struct address_space *mapping = inode->i_mapping;
->   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
-> +	loff_t pos;
->   	int err;
->   	vm_fault_t ret;
->   
-> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
->   		file_update_time(vmf->vma->vm_file);
->   	}
->   
-> +	/*
-> +	 * Making the page writable moves the initialized size up to its end.
-> +	 * If the page starts past the initialized size, zero what lies between
-> +	 * first, as a write there would, or the tail of the last initialized
-> +	 * cluster becomes readable with whatever the disk held.
-> +	 */
-> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +	if (NInoNonResident(NTFS_I(inode)) &&
-> +	    pos > NTFS_I(inode)->initialized_size) {
-> +		err = ntfs_extend_initialized_size(inode, pos, pos);
-> +		if (err)
-> +			goto out_error;
-> +	}
-> +
->   	/*
->   	 * Serialize against truncate/fallocate which hold the lock
->   	 * exclusively while invalidating pagecache and changing extents.
-> diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-> index 3aac1d7d310f..84762691046e 100644
-> --- a/fs/ntfs/inode.c
-> +++ b/fs/ntfs/inode.c
-> @@ -2647,10 +2647,15 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
->   int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
->   				 const loff_t new_size)
->   {
-> -	int err;
-> +	int err = 0;
->   
->   	filemap_invalidate_lock(vi->i_mapping);
-> -	err = __ntfs_extend_initialized_size(vi, offset, new_size);
-> +	/*
-> +	 * A page fault or mmap() looks at the file size without the lock, so
-> +	 * a truncate may have shrunk the file since: don't initialize past it.
-> +	 */
-> +	if (new_size <= i_size_read(vi))
-> +		err = __ntfs_extend_initialized_size(vi, offset, new_size);
->   	filemap_invalidate_unlock(vi->i_mapping);
->   	return err;
->   }
+But you don't need to do this once my other series lands since you
+will just extend the existing arm guest attestation driver for MR. It
+isn't a new driver.
 
-Looks good to me.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-
+Jason
