@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106622;
-	b=TfQELmWTZ1yhK4NyjNYV/+n36Rl47uS3JtltL0UzdFCDcxKsEWV/UMcqNh2UTXoO9FzR
-	 J5F5rjSI0fpF5qNOWbLVjbaamXDb1AzZTraXURh8R8sj1RaikH5EcTQwY4wna9l7BnpRM
-	 mRBKuT9Y2pOqU1UuHBeSHQrmi8p3OdL4kKCOEteSqUff10UYg0Y5RxE9KQfluAdKcW+fH
-	 82QVdEYclMjK2NWdCUarUCC364yLXwAMoRK165rYTkZjL3xlrqpjbQ6WXlsp5eIOrghIH
-	 c/ih8+B+FOexsybuoM7iqQlwZ/SNCWk62NyBidOLGyn7r0D7rzO7CdrVpjIlbO64mDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106622;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
-	b=giK3hb9b3XoJvauPW0M/tX2Ic8JhPPxgzFKRjknYjw6QHWhDpXeqWfE9lSok2r/lXgeT
-	 rCaqFiS2bLqFnyIAGTqy3qzE2wmkAzfZfqhIe6+kAulAcDNOUwGEZEGyB+gd6sp11LiMK
-	 /UW8P/nsYz92/5a37i/tkft8v2ePrMdzTVgjDpsLYZP97pSAxZruObbBma6b0JCOUZISp
-	 MQ9Il7VYK+LCCMKycckD+3ngYUSTr83fiXkGkiVCNl0eWVu+CGYWF3Qev6xFO5eCu1vym
-	 w6ED20vLY5UOnXMiG+hOz/F6vPQhtCuG22NRKe2PwnUNDle5LmcGE+EkaE8wa2bO0BA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796106665;
+	b=SGOF0zCeUR5xUxThY41S6K6GIxuOFaYo+mVMhdcEqQAUDbdKKVSZIMLbaYMI1GbEnT2i
+	 owUAON0T2oAU98PPMD7EXZdUjpGmmI9R5ufrSvA0hJ6+7Ar1iR0TcyLvCf8CuE8PNmq+a
+	 LfFKX3rss/ssjKyVTarv/WJcCj3704B9CA9lpMLfogRQiqpRDzVzaldzrhLS8aOAEIaam
+	 OX6YWjTNvaysgMBWInL9WvvJmSbbRUB6jvRnQMtOce4iQOh1Tkrgyup6JHoArJjcovsra
+	 Hldtsc1jc3quR7/f/ZcHdXJOx4M430vB7lMEsWehu7FRSKCkHi7nXBPnYh8UCq5wwJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8J87eJINjD1E1fb9ROQQNXgS02BfumjEM0qugY23vZA=;
+	b=4lqWQharhHsuGvGla+uaziZYyAcVv4mQqm1DvZU7CKnjXNHSF0AZMf08+P/TovdSuO/R
+	 Xt3rGQ0IoSRAUYLgolbQm8DwXu19H6CmDzWUKvWkDPK6L1zCGvkRZkqH/7VnD88ZMiMPd
+	 r4wqb66gBkJSpv9/NiRZPzroj7cMVV0gqjjShGe0gguRI+RHh4ySAM6oJrypGF9SNvGVU
+	 KvkENNOnA553FwJwUre1jlhljmOTTMDodRDnjULoyO/CkfJyaQKOnKNm4CInpvAPOTNZx
+	 tN6g9rU58HEw1bRxyLczX6CF/BSA+zHGYq+wI7tNrd+Efj1NU/cDbpm2b1McaFP7gVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Raf2ZW8z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FDA606A325;
-	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3C7606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 06:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBDE1F000C1;
-	Tue,  1 Dec 2026 06:30:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106621;
-	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FIZggVmut9VklagkKWuGKEJVyN7zCqrKGAxr08F2DqLPZDoX6sTnkDTZH24X8k/3v
-	 ZI1IXuR1VrSE/qRkiChSDNrDFo43zE5gPMKAsGZzfGmd9uqJljW/seA770P34eLDHG
-	 8bw89w5d9jaTQ0j+dJ8m97d5lVQy/hpmb7/nkVZ/b6hgqmemqYY+4glzaNjU8im7I7
-	 JMuIJTm9OiJ89fgMDGho+mJJGAkhwanYwLPP5Ji2Ga8GGJgiRaWGv7yQ0/dUBwQRBQ
-	 ub47HTTekF5MMsNdtsYyMKQ5l/YFu6/dgfg7iUypKpeCGJcy6OUjqkAiHaUYmOR36w
-	 XCXZPYmgAc4GQ==
-Subject: Re: [PATCH ipsec-next v4 1/4] nfp: reject unsupported IPsec
- encryption algorithms
-From: netdev-bot+sashiko@kernel.org
-To: his1415@pribit.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
- csh0052@gmail.com, oss-drivers@corigine.com, linux-crypto@vger.kernel.org,
- netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 06:30:20 +0000
-Message-ID: <179610662054.3146.46804203861944222@kernel.org>
-In-Reply-To: <20261130062722.7504-2-his1415@pribit.com>
-References: <20261130062722.7504-2-his1415@pribit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Raf2ZW8z
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55df91cf1e0so406791cf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:31:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796106664; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rqSKc+10hWG3uAB/ytayuMpxMo6DLjcu2Gb7ECbJkG1m9VW6oAQjPI1mprt//k77Jh
+         h0Jf38+s3uTVtFIurUWc5nyDO6bia4tViN63kYL/DRHQ1p4J3HBIytvqTQke4NpWVaVS
+         2SbQJXgJHjiimbNQK7GYkKEM8S7Tfc49Lv9ntOOucQNBUriRLiNlgQduk4eFRNxAc9y+
+         54ZPfxG3yUggGfq5o8yOBON5S+et8Ho87Yl7VrfKetZl3hiCkZkoUCgcdRl8Mt/+eClU
+         KpHCjBmqgbYZ52VFoKWV3Z+C499L1CgyQvg4i+jGS49+XX2oykv/URLaWI8LtJkMRJVP
+         e+1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8J87eJINjD1E1fb9ROQQNXgS02BfumjEM0qugY23vZA=;
+        fh=hiN0+t0CNm++b3dID/xCAbjXE+nTSztmUfnDDvB20kE=;
+        b=Qvb2P8lbLk3SlNGMvdwrCOwIIHMlIlV18Oi5bOjm/XGKsfUVkaWKaeMiXhsQ7cc7Gr
+         qSvoUVV2LiXaMPno+z05kJqCkwE9XRU9Zze8crjpATTuiyy40UKEmiiwmBJqjr+Kw3ir
+         /RnLJgq9DWxcQi2KdAPENErIPC1wLam7nWVYKi/ff1vTUYOTEb+Yre+vyDOaknXr/4le
+         nxgxczgLRGZp4x/yKfj9PClkHS54sBTroovWrLSbnu9kq3RKQx9QrDMFHr0Dr311G3xq
+         /kq5exHdIs0JMaAax39X3IPYGvBKY0pGPiHeHKSkp2TDgp91HSUHX8O7lM4E2VjIZ7Gx
+         ybfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796106664; x=1796711464; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8J87eJINjD1E1fb9ROQQNXgS02BfumjEM0qugY23vZA=;
+        b=Raf2ZW8zC/v7p1eVumgtG4SLDYzUJKeXy65LO6u7Y6/vKwcq5F+3Ehom9/Vb7dA5li
+         aIRYLS0SoiISe1uVqBFQsCPcOMxjOxgP47bKdGFLH1acWFSnp9NS6I4RDCQ32ihCVkoQ
+         5OA/fNcHDtoysVi6KtypSPaEO+yD39NV8a8NYxP0Qu55XS9G0QTictiIjyfdR8e68Iwo
+         zPmYEezfyae+Vvh1jRqEnjy5qN0BdWdY+zSDp2y0ZtfBVTVJfe2lcnKZmG3TSyZIuLjV
+         jGIOtlvf87fP38K8ddWnwv2Z2bkWdNkVIG6EKBXYQUoVTRGhA20tMX8t/YzIcZ2Vq5Hs
+         ohnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796106664; x=1796711464;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8J87eJINjD1E1fb9ROQQNXgS02BfumjEM0qugY23vZA=;
+        b=dyX6Mr113VHlfHydkO/EcQ7UuAUAPgoV/dpnkt02Eczu6l20PHNs6JVKgQirh6+9l4
+         LkqsdOBv9LY197DRnmfMopNRExr4uikbTR/4QGGenAY225Ak+KgLlU68ZorMaOvOhddt
+         T581t8kDvUlyIWc+hLZKOtgs7hkyebuekovrLUtODdLaeCNlwBmM4hT0htFnun7Qvzga
+         brntbk6EM8XuqAPUW2J6dNo8Kj5TRmhlhhn6+1wsb43+CDUCHtfo7AXRSd2wEEu+Edcx
+         uKeTFJ0ZSRDW49l10xjlmzk/hIt1LJilkSKUE4zk0Dz/vJltg+JwKT13v0ktldo5IkTO
+         o7VA==
+X-Forwarded-Encrypted: i=1; AL+hErGzW+x1jt7uODIXX1CbCNUKub32ZonhWtZm+VfLG8poicUijHjALqGO4WH2iLxVCBSYKlZZCoAj+OD6ZIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XW0s8kXM/yRMmb3Ud5CXLgdPwRo4cM+9U0PDw1RXv/aDHItuZ
+	818/HcAUJ+CJAlA/Af5Ix3fxtechYh/NbFt6xg8ebvpBtJ2NndRyJa7Bu9swawQtAaZKQMY4YTi
+	uXK6Ne3qL0oE5LFLO2FoDNJbifVDUuFaAPxrDDohR
+X-Gm-Gg: AZFdTZfpJrYpDmMSsbxfgCVbh5UxXOcB3s6pgtRNlukwYtDcOmBNRtE6kbCMKYhkj27
+	nehxeZIEV+lXwPDKl1vYSgMRzSBwUAgoIh7CA1udPdtCkfD1X7d1Dl/2ZkyaSZyGyBWwqowkvvT
+	AaosVqiX/JJ48+wlTGpIrHtcwdNPSW57SpVHF9fP+dcsoaBQLBSTkJnj0959iTZqJl4Bu2ZlGEn
+	0SG3eY+dsCiX5fp/w9a56bIEVl7ky9hPjPFwFiaw3TeYvJOsXQUntm9bDOLdp4AQOZXBc7hOWzR
+	YfgNyEJtroMPebT+EinrpTLND4y+tPWVG5i5KNuzTll4sCKFA0vrVmBGB6cRnS2DIQja7/BTcA1
+	YvamZwefBAPtRnnUJ5jRZgczUcy5gFS7OWZAB
+X-Received: by 2002:a05:622a:124a:b0:535:bb33:6351 with SMTP id
+ d75a77b69052e-55d87fcff29mr191581361cf.1.1796106663246; Mon, 30 Nov 2026
+ 22:31:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,94 +104,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261201003708.1806748-1-dapeng1.mi@linux.intel.com>
+From: Ian Rogers <irogers@google.com>
+Date: Mon, 30 Nov 2026 22:30:52 -0800
+X-Gm-Features: Aa3M54oqp1umxS5pAV74agYzyDjl3aIaDG57-ChOYAEEvtIKpILcjesDmzQNdMQ
+Message-ID: <CAP-5=fUX29ngSrguyQMdoyYXt4pmiwyHKNsA5tqS9Z3zbT_hfw@mail.gmail.com>
+Subject: Re: [Patch v2 00/16] perf/x86/intel: Fix multiple sampling and PEBS
+ bugs (Part I)
+To: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Andi Kleen <ak@linux.intel.com>, 
+	Eranian Stephane <eranian@google.com>, linux-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, Dapeng Mi <dapeng1.mi@intel.com>, 
+	Zide Chen <zide.chen@intel.com>, Falcon Thomas <thomas.falcon@intel.com>, 
+	Xudong Hao <xudong.hao@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Mon, Nov 30, 2026 at 4:45=E2=80=AFPM Dapeng Mi <dapeng1.mi@linux.intel.c=
+om> wrote:
+>
+> This series resolves several recently discovered sampling issues,
+> alongside a few potential bugs highlighted during the Sashiko review.
+> - Missing validation for 'bts_active' prior to handling BTS events, which
+>   could lead to kernel crashes.
+> - A lockdep warning regarding a missing 'ctx->mutex' hold during LBR
+>   counter event initialization.
+> - PEBS sampling failures following CPU offline/online transitions on both
+>   legacy PEBS and arch-PEBS.
+> - Missing calls to x86_pmu_update_perf_regs() on multiple PEBS/IRQ error
+>   paths,  presenting a risk of out-of-bounds memory accesses during SIMD
+>   register sampling.
+> - Stale or incorrect counts reported by PEBS events on platforms lacking
+>   counter snapshot support.
+> - Incorrect count and sample period calculations for non-auto-reload PEBS
+>   events (typically used in sample frequency mode) on arch-PEBS.
+>
+>
+> Patch Layout:
+> - Patches 01-02: Ensure 'bts_active' is verified before processing BTS
+>   events to prevent potential kernel crashes.
+> - Patch 03: Address the lockdep warning triggered by
+>   for_each_sibling_event() while iterating LBR counter events.
+> - Patches 04-06: Fix PEBS sampling failures following CPU offline/online
+>   transitions on both legacy PEBS and arch-PEBS.
+> - Patches 07-08: Correct two incorrect iteration boundaries in the PEBS
+>   buffer drain helpers.
+> - Patches 09-10: Ensure x86_pmu_update_perf_regs() is invoked on all
+>   necessary error paths to eliminate the risk of out-of-bounds memory
+>   accesses.
+> - Patch 11: Fix stale counts reported by PEBS events without counter
+>   snapshot support.
+> - Patch 12: Ensure sample records are output to user space for
+>   non-auto-reload events only when the full sample period has elapsed.
+> - Patch 13: Initialize 'arch_pebs_index' to 0 prior to writing the MSR,
+>   preventing a potential #GP due to uninitialized reserved bits.
+> - Patch 14: Restrict programming of the ACR reload value to events with
+>   non-zero 'config2' fields, avoiding invalid reload values from being
+>   written to the matching MSR.
+> - Patches 15-16: Resolve incorrect event count and sample period
+>   calculations for non-auto-reload PEBS events on arch-PEBS.
+>
+>
+> Changes:
+> v1 -> v2:
+> - Split the complete patch series into two parts to keep the size of each
+>   submission manageable, following the discovery of several additional
+>   issues since v1. This series represents Part I (focusing on
+>   simpler/foundational fixes).
+> - Addressed newly identified BTS issues. (patches 01-02)
+> - Added missing calls to x86_pmu_update_perf_regs() on multiple error
+>   paths to prevent potential out-of-bounds memory accesses.
+>   (patches 09-10)
+> - Fixed event count and sample period calculation bugs for non-auto-reloa=
+d
+>   events on arch-PEBS. (patches 15-16)
+> - Applied miscellaneous cleanups to address findings from Sashiko reviews=
+.
+> - Rebased the series onto the latest perf/core branch (targeting 7.4).
+>
+>
+> Tests:
+> - Run perf stats/recording/LBR recording tests on SPR/DMR/NVL platforms,
+>   no issue is found.
+>
+>
+> History:
+> v1: https://lore.kernel.org/all/20260928074309.898043-1-dapeng1.mi@linux.=
+intel.com/
 
-Low priority / nit picks for your consideration:
+For the series:
+Acked-by: Ian Rogers <irogers@google.com>
 
-- [Low] The patch makes nfp_net_xfrm_add_state()
-  (drivers/net/ethernet/netronome/nfp/crypto/ipsec.c) handle…
+Thanks,
+Ian
 
---
-
-nfp: reject unsupported IPsec encryption algorithms
-
-This patch makes nfp_net_xfrm_add_state() reject an SA whose
-props.ealgo is SADB_EALG_NONE when an aead or ealg other than
-ChaCha20-Poly1305 is attached. Before, such an SA fell through to the
-NULL cipher case. The new branch returns -EOPNOTSUPP so the xfrm core
-can fall back to software crypto.
-
-> diff --git a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> index 960d7513aa8dd..5d861e5c46659 100644
-> --- a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> +++ b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> @@ -405,6 +405,11 @@ static int nfp_net_xfrm_add_state(struct net_device *dev,
->  			cfg->ctrl_word.cipher = NFP_IPSEC_CIPHER_CHACHA20;
->  			break;
->  		}
-> +		if (x->aead || x->ealg) {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Unsupported encryption algorithm for offload");
-> +			return -EOPNOTSUPP;
-> +		}
-
-[Severity: Low]
-Should the other sites in nfp_net_xfrm_add_state() that set this same
-extack message also return -EOPNOTSUPP?
-
-Three older sites in the function use the same message but return
--EINVAL. The first is ChaCha20-Poly1305 on a device that is not
-NFP3800:
-
-    if (nn->pdev->device != PCI_DEVICE_ID_NFP3800) {
-        NL_SET_ERR_MSG_MOD(extack,
-                           "Unsupported encryption algorithm for offload");
-        return -EINVAL;
-    }
-
-The second is 3DES on NFP3800, under case SADB_EALG_3DESCBC:
-
-    if (nn->pdev->device == PCI_DEVICE_ID_NFP3800) {
-        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
-        return -EINVAL;
-    }
-
-The third is the switch default:
-
-    default:
-        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
-        return -EINVAL;
-
-For crypto offload, xfrm_dev_state_add() in net/xfrm/xfrm_device.c
-treats these two errnos differently:
-
-    if ((err != -EOPNOTSUPP && !is_packet_offload) || is_packet_offload) {
-        NL_SET_ERR_MSG_WEAK(extack, "Device failed to offload this state");
-        return err;
-    }
-
-On -EOPNOTSUPP the core clears the offload state and the SA is
-installed with software crypto. Any other errno fails the whole
-XFRM_MSG_NEWSA. nfp rejects every offload type except
-XFRM_DEV_OFFLOAD_CRYPTO, so this split always applies.
-
-As a result, algorithms with no SADB ID (such as the ARIA modes, once
-the rest of the series lands) now fall back to software. Other
-unsupported algorithms that do have a SADB ID still fail the SA add with
-the same message. Examples are rfc4309(ccm(aes)), rfc3686(ctr(aes)),
-cbc(camellia), cbc(serpent), cbc(twofish) and cbc(sm4).
-
-Before this patch, all of these sites returned -EINVAL. The commit
-message says "Return -EOPNOTSUPP to allow fallback to software crypto",
-so should the peer sites be changed to -EOPNOTSUPP as well? The other
-option is for the new site to match them.
-
->  		fallthrough;
->  	case SADB_EALG_NULL:
->  		cfg->ctrl_word.cimode = NFP_IPSEC_CIMODE_CBC;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130062722.7504-1-his1415%40pribit.com
+> Dapeng Mi (16):
+>   perf/x86/intel: Reject BTS events when BTS is not active
+>   perf/x86/intel: Check if BTS is active before handling BTS interrupt
+>   perf/x86/intel: Guard leader sibling walk on nr_siblings
+>   perf/x86/intel: Reset active_fixed_ctrl_val on CPU teardown
+>   perf/x86/intel: Reset active_pebs_data_cfg on CPU teardown
+>   perf/x86/intel: Reset cached acr_cfg_b[] and cfg_c_val[] on CPU
+>     teardown
+>   perf/x86/intel: Pass correct PEBS counter mask to no-drain update path
+>   perf/x86/intel: Limit PEBS counter iteration to valid array bounds
+>   perf/x86/intel: Avoid calling perf_get_regs_user() for SIMD sampling
+>   perf/x86/intel: Don't inject fake PEBS overflow for non-guest PEBS
+>     event
+>   perf/x86/intel: Fix stale PEBS count without counter-group support
+>   perf/x86/intel: Check period setting return value for PEBS events
+>   perf/x86/intel: Initialize arch_pebs_index to 0 before writing MSR
+>   perf/x86/intel: Only program ACR reload value for events with config2
+>   perf/x86/intel: Reject ACR/arch-PEBS events with sample_period > 2^32
+>   perf/x86/intel: Fix incorrect count calculation for arch-PEBS events
+>
+>  arch/x86/events/core.c       |  28 +++++-
+>  arch/x86/events/intel/bts.c  |   7 +-
+>  arch/x86/events/intel/core.c | 174 ++++++++++++++++++++++++++++++++---
+>  arch/x86/events/intel/ds.c   |  77 ++++++++++------
+>  arch/x86/events/perf_event.h |   3 +
+>  5 files changed, 241 insertions(+), 48 deletions(-)
+>
+>
+> base-commit: 86a52e8d105ff74d5fa8c1694df53aa026f7dd62
+> --
+> 2.34.1
+>
