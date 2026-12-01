@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136321;
-	b=KjGmmL+dUrAfxmbXqKN62LKK93Xpx39Bh4NcudzssYXjCUHzDdx7YNw+Fn6zLS677GSj
-	 DXEgX1gqtuODnhPct/UbSQqDOHl3txpgO9pkLornlYdDJcFyCS0lLGcdTxEObfR11PVah
-	 zLx+YDuha5RcweONb8CYRkz9tCLuMCrgcJ25NWY8djNo12P81c3ZlO6+qnc1ljrOubft6
-	 HtoUgZbngwBN3RLcoFSsJunm8o12/TAaCil/Ys8W+M4FBPqz7CR+QI6z0vt600z0bjoQH
-	 nGexqnabI5KITSNVh2xFADak3TRojC/xVIhaHqyxX10wFJRq9PecMSsiiIXuRMchwjA==
+	t=1796136324;
+	b=Mh5eiV6TyAVpA15i1nXjrEvAhKx5+KGGrKzytRFEOBq0zD6G7LEYC9HJB4N7mUHTTW9/
+	 IxKQAK3zvHEE59B8Cktda8kLWlQLhVGtVxseBOiYE+gxmWYGKmK29xMSSfUwb3HYzNLfe
+	 5se5fn7R0aDA72fYfStrlDqv209m5dlVUQXPup6AdmakmeRTyaouPzLkVCK0ddL/Hv01p
+	 OhroZK6fa30+rghhwnH08Q9QQwbMUOlv+/FNgjPaYhZyV3PM6TV/beNqqAAe9038eeYV/
+	 WzKLrGl7OHhSiyGPlMBxBVrTlDHAF1XXXSfT12x1LBQPpkl5QTbTPAkrfAEOqXJsxUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136324;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=PZ7OU0SSM1vq5zb26wqA+OBKsjIXy29scSBZ1L4KqSc=;
-	b=h4I4fmahYSj/xkXJDzbhRM/nI2YsBwWqoW9Zd1l1NTh08ZX9wE0gZ/Ef24dS9cPl2Tpc
-	 jJge3G7CtT2kLxBS4rL1pD17/6RqP5Co2ncEuflouPHlVBgt0CzjEHKo3/8W6SUhMjazn
-	 4SyRn7WcAvzlPAgvuB3cizrDTYRl+vyjw6AegY89h+fm+lUil8Xn+jRFKlo/udXhftYe/
-	 ALSd+QwWQWSb10zJFNe/2TnW12uG3zEze25awQtCITAUdXEXmWzG9JhFKOohRAy0y+1yt
-	 CHKN3gaOBj1wnlYlscihUerdvejzJj2Kowwl1oPcQ8G/x9alfwwCxJw7QhJRxUzJt9w==
+	bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=;
+	b=azVZzNYgW3WVF21/ok9zTpHyld1Oa0Pb6RCefbVq/Vwj3bFsPttaa7e8HpmKCJdSBjLO
+	 9htUieMtXzdbHdGqs8jeV0iaHCIL8dnhYObH4BQ5tG+UqZ6axGhLoFkeXeMy3kxmHDlRM
+	 QkOiV+6Tx5j3wqdrIWDqHsTnsIbITu4MO22EmrSmuKfUnUzNDMpr31IL0xBtKtSha5TJO
+	 cky6sRr7iEtW8ReX1a5Js41MPujpf4OLiHnihlRJW9u3edXiJ9K/N3Fnja/rr+7x8a36m
+	 9Cq9XSITxbxppXNIiv4IhsfE68CX6fR7kjb1DCZCS4lMYS2WDNNq1bPUfsDIVvPp4lw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RbHADoFh;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Zb0r6zue;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C0A606A331;
-	Tue,  1 Dec 2026 14:45:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C0A606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E21A606A691;
+	Tue,  1 Dec 2026 14:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E21A606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RbHADoFh
-Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.4.pengutronix.de [10.17.1.19])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Zb0r6zue
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
 	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9827D2029FF;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8AEE22024B9;
 	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796136318;
@@ -43,41 +43,40 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=PZ7OU0SSM1vq5zb26wqA+OBKsjIXy29scSBZ1L4KqSc=;
-	b=RbHADoFhWUMycp6oTb8ktW4yfIVXz1NGjlUZVtICxn6fk0P2BdB72m8uLbMVyf2BrXMnfW
-	RAEwH3npsTPjeUcxevOMX9J9Z+CRkbUsFlSp0fQq6XoRcQZQf22JzC+lQQry3bZkRVtERZ
-	rsXW6xP9Q16JBmyasCioUAFxBBMC/jg15VouV3mwTsjU+Okd/FT9T2hjlJ8RP95CHG9hs9
-	swabZG3TU8My+xurn94BMzOc4w7r7CBjXhUT7zJsaI4RohOJNNa3gX4GZ0zisNXxixFkj1
-	N0Kj/uvhgOPK55JjCwXpM+qh/dOhcLU4ZA10UuTdzQep+n8pRJFYQ6NIvreN3A==
+	bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=;
+	b=Zb0r6zue2xWuWorb7xvyJCs96W9nKv3SG1gJVSaDRO4mkSLtQzQ4wrHzd+NkluMhZr4vHu
+	nAtTpItVR21ckl0PBKWnsUiNn4cJaG8J6N7ZdfEbPJF/Keilt3rtdQf37mi6yFtzC2t7Gk
+	QDbD9NlyP6nkPaJ4qFNjlMXM0cPDwg34S85oRwWiVNW5YYHoPdq28CxTZWP1ziQlcCnrGy
+	wivsyhIIwz0/biIMRVGr4XBlCdmS+2NA+hKEfilZkRMFRfq8COAH2tBwTpzcweJ/XS2yv9
+	cnt+n8x4xn0fOgCE0s+BRpqc8L7ATIKMEkEr2JVEdws6irv2rou3vBVGdRkUbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796136318;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=PZ7OU0SSM1vq5zb26wqA+OBKsjIXy29scSBZ1L4KqSc=;
-	b=BV2SMrHMo6uI6GNaNoQYZ9H+91Vsb2KxCY72RpLoNHJwkuDaqaVGBPUCjbiV0i9pyh8jPY
-	JYp1UtYTzrXTGIP849BRtohN69sl3WVRahPpz2WM3c2r6kLTUusPqVriYNbEahCjUT+jXk
-	PJ73fmTm3UWxtivBKGNNSSkqGtRMMB9K9bHV8wo/LVC5vscUJFlmqRxpHfxRX5XuJtWQiS
-	iUZ0+Ojzi/ZtXvnQIcOlVW2yHsgjbihyanPXXjUfhmOBLLcwsmj2RDD7UcnkKxqSTARl6m
-	Ii0qpuOi7t2FjNVnnN+22zqnjXUI/ah3cYYchbRJJ9XsdmFslDzu4e1hY2WqMw==
+	bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=;
+	b=XhuJYSJ/SRjq8ssG6v7xpbzJnly6/QeP2lJEzFUSiwGNwan8dNbkVAtEDO9cOHV8GNz9ho
+	/5rI98JeWTEjxaGqKHXFn+nufocEmODcpAhpIHyzPMnSDd35zIXkiYh6npXG5cZ1SkOICl
+	++pE46k7BmqgkDwl8wYVGT6bvuVbpQKZRsx3qPVhVNhHZHCgCxzxzRob1o9c7UPdN9RDOl
+	xCqBBbtP+0aeXvup0cEtSsaVvKSk0SU6zbhiOd38SEmPDh5WvBWu4FMKHR9eM+5PSwGJrX
+	ogl91Vhm/ITVjgBcmKTr7A2g4xvKjpQzIxvZ8hsn7i2kUco0T3VZDKS4gaa6Zw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136318; a=rsa-sha256;
 	cv=none;
-	b=aaiWRr2cuz3a8gJs1jDIpR+4KQtOHNw1Z4r/k9GdrydQ1mTtpkiYGe42Fw2G8wzUZZyhoG
-	801r1401wYh/j41nxTVpFNRsGGwHbRzrfcfxP4vIWFX7yN3VQT7a5sin8hQiLrf8OHqlMO
-	7qtEfDw+3wHbGoKgcI0JL0F04CjoJ2vTish3Pq8Ea54Q7JEBNabu7ONBY9AqLNIHTAG0Ls
-	QiBtQ/4LZEQXs/u6aV6QU9Ckel+DXQHJoi7N9XBaYwMkvxIULxS/bGra4qzd4bzCr05gcP
-	hpmiY3yflUvcF4Bb9DoS9VbnXLxvU6skoerwiLcsPAPa0hdqUMtbdpK4up17PQ==
+	b=RaSD2cKTUfO7nqb8DmjllH4MdAL0NaoOQDpRu5kPt2XX4vgUclYlxSLsPGNKjDD+byBgfV
+	c5DXHGShog09j4frgJ6UbrEO8fYdqna9bPa9xnESXwyTR5ajKTiL5KO7OFUPv1vaY2LZJJ
+	wN6k8mgpE75qq2+ObK6FbsK6FRj8M7KqPr+tVEJGvz7tcKVUTEevzTRJdwXZUZGWdjkPJ/
+	HBH1rgdo2XueHDpWHbgGO6AhqnH2jKz/iVikfTDhdYPkytSK+Ql7Lzr68SKMx5m1Pq/DFw
+	TDuCl6sQGMLIGrMaNkg0mwJuOBopf1PF+TweABfmyMhDHijwHQU2yk3Q6jZnJg==
 Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 746AB74176F;
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 73B12740C96;
 	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
 From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-Date: Tue, 01 Dec 2026 15:45:20 +0100
-Subject: [PATCH 3/3] arm64: dts: ti: k3-am62l-wakeup: describe DEVSTAT as
- syscon
+Date: Tue, 01 Dec 2026 15:45:18 +0100
+Subject: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-am62x-devstat-v1-3-f4ad99454fa2@pengutronix.de>
+Message-Id: <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
 References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
 In-Reply-To: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -101,37 +100,88 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The mask ROM code of the AM62L reads the boot mode from the DEVSTAT
-register at 0x43010030 on every reset. It can be rewritten by software
-prior to warm reboot to change the next boot's medium, e.g. to SD or DFU.
+The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
+the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
+configuration that the mask ROM evaluates to select the boot medium.
+Software can rewrite it prior to a warm reset to boot from a
+different medium next time, e.g. SD or USB DFU.
 
-Let's describe the register as syscon, so a syscon-reboot-mode node can
-be placed below it. The reboot modes themselves are left out:
-Board device trees can describe their own or the bootloader can fix them
-up as barebox already does if it finds the parent syscon in the kernel
-device tree.
+This readily matches syscon-reboot-mode, but lacks a binding for
+its parent syscon.
+
+Add a dedicated binding for the register with an optional reboot-mode
+child. syscon.yaml isn't extended instead, because it allows neither
+simple-mfd nor child nodes. The AM62L gets its own compatible, because
+its ROM supports a different set of boot devices.
+
+[1] https://www.ti.com/lit/pdf/spruiv7
+[2] https://www.ti.com/lit/pdf/sprujb4
 
 Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
 ---
- arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi b/arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi
-index b5b70e71a0b7..d37395c9b886 100644
---- a/arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62l-wakeup.dtsi
-@@ -137,6 +137,11 @@ cpsw_mac_syscon: ethernet-mac-syscon@2000 {
- 			reg = <0x2000 0x8>;
- 		};
- 
-+		devstat: syscon@10030 {
-+			compatible = "ti,am62l-devstat", "syscon", "simple-mfd";
-+			reg = <0x10030 0x4>;
-+		};
+diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+new file mode 100644
+index 000000000000..1a9b5d2fc68e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 		usb_phy_ctrl: syscon@45000 {
- 			compatible = "ti,am62-usb-phy-ctrl", "syscon";
- 			reg = <0x45000 0x1000>;
++title: Texas Instruments AM62 DEVSTAT Syscon
++
++maintainers:
++  - Ahmad Fatoum <a.fatoum@pengutronix.de>
++
++description:
++  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
++  boot mode configuration that the mask ROM evaluates to select the boot
++  medium. Software can rewrite it prior to a warm reset to boot from a
++  different medium next time.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - ti,am62-devstat
++          - ti,am62l-devstat
++      - const: syscon
++      - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  reboot-mode:
++    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
++    description:
++      Reboot modes selecting the boot medium for the next warm boot
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    syscon@30 {
++        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
++        reg = <0x30 0x4>;
++
++        reboot-mode {
++            compatible = "syscon-reboot-mode";
++            offset = <0x0>;
++            mask = <0x3f8>;
++            mode-emmc = <0x48>;
++            mode-usbdfu = <0x250>;
++        };
++    };
 
 -- 
 2.47.3
