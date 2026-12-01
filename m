@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105768;
-	b=w8hZhlCH6DkQaDM41f3V52kIOiPW5YfJ4ZC377g2wMXnlSrOAC//9V2jMXzluTL57bbF
-	 0qwl+7C7o+SXAmaImtMZ0q59+2frQh7ZXK9caiXqYsiBlcGsVbXzsxgIRSZFbDMRRE9Ft
-	 m6PyPVMM0JNnHKskoTZlILWLnHPTgM3CH1+OuY7G5ipqUWjVNlOo5hyzBo4LXezqP2L2+
-	 GiJT9zOFX6V38cnHiJNXF2gMi/3JGwyO4T6qXONGWDQJWDWZVkQ4JLYHlIWlsBBcAFpOs
-	 gPZwFgWW5x1haaeBNlr/td75QT72tzRe1dmaei+jb/WLGZmnG5QyHP5MxSjYNTIP6ug==
+	t=1796105777;
+	b=If9j893RXEwnLvKAEfiqfq7MJ9GdagwabS8gNcss0KV+FFmpz/FBBytOcgIHsARTY2tg
+	 KGwGq/gsHhrseaMWvx7CnT6HJ5fCxzTZoJfyGVnZrO0smF7Bj0Rktrebwd5vbbuw0hjZe
+	 vU2ATNGgCuG4/fknQzM9i7qVRILjwa/Ycv1rPF7FUhODM+txV0tzqFrmBWXfCzXbbhjtF
+	 xWcccSjDE+AL3rpJTCsWEthWT/QMTZw6JgsokH5JSnN7ygRfhPlyC1imwDgYqAa1gIxYR
+	 vviYjbVDnG3Wjl4vEl0Re6UUTrIyabkaA06LjcH+K40PVGH4Iz1TXYa2B3LJWzgEwBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105768;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NrTIUuFMzRUbfiQBFrRrCE6ofz6gDhTo2iHY7Dkmb3M=;
-	b=b5M/DJy4MozCL5W6LUPVmqgioc2X2ebE1CGbfuXI5y/vtHTk6rgJtWmJMosD8cKbn2Us
-	 XDxCfVo/DQ5hqCPcbf5e8rl0VSvuMhUzu+fhrekNe9bdaaZbX5fE+Dx8j0Xs9aqhGNz4N
-	 XChKJ+Wejk69/Ae10h+mPU7KLb+Q05Ra8AvdmYb1O3IkC9nmve5LkD2tVUvI8e2950BNv
-	 wA0daTChdAf01gz7118xxFsjR7fvltdrCXDbSM0HMuZ4O9pC+FyqpWXPHrlzDAPjWENF7
-	 fLPAOz/8HTQyNPZFf0Hg9uitizRdxQFEoPiqkP1duY4oX/HEZInfFEHWe420tShATZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105777;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bvkWlHhwtxpXNl+9WBTfzIXNdk/tpfiH+lrg4nOyadg=;
+	b=AMGbjdcOzE8kI9k1QY3cU1mmtmDj3G6T2xyToEDUeOfnQmIxtxefa6HBzKmIOt0Cb118
+	 vjcBnyqNcRuUFiJ2/KG7jEtAWpUB6m9gODbRJPdMsn5+5YqD/aJYvGho1hfF8rzop7V5f
+	 S3D+GdxYnX1oGVQPlyfmH09hYhmYy02Cuzg4ffcHB3jcXVe6d/dSAdL4mnvDvbxtd9Fb2
+	 er5POxYPbt6YqY3j8mmY772ss9Zbw25VhVS9h9BgG0qI6OC1ZA/eeldrHyEFS0VUk6xEL
+	 MMO7PVJQ6N+0wFDiNmFWqbqNO1yehTPA/X+ApU5pLs6wTSHp5+AkVHKfO8B4Ucoxk4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=USr9GHOL;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B490606A31A;
-	Tue,  1 Dec 2026 06:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B490606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=USr9GHOL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796105769; x=1827641769;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=NrTIUuFMzRUbfiQBFrRrCE6ofz6gDhTo2iHY7Dkmb3M=;
-  b=USr9GHOLv1YW8zhfjHvcAanc9TaDimrMhven8Lem5Y0mBn3nqpZSvRMv
-   Tf9ZHkA+7hZYmxIdFM9BA2qSFplqEnxO+w0Hsw/TPwoEqmV+3us33BImS
-   gtA6dlcCUbOwl/q1LE06L+Y2C+QNInoyCcFVWa3yvsGwcPkULCpqA1AHk
-   FknWaMMz/h6TNi3RNpo9l7Z9zehmJQNZjI1Dghrg+IIn2WkO1zidu9CH5
-   7Iy4zIe1J+7J2cK56+sJ41gI6nb/uwFvuTKCpku8l7+W4IJNlVha/I5YE
-   JVYVntb5gX30OnKd67IAieI5Qde1CDHA/nkejtN3HIk6WUsw6YWbRpFwr
-   g==;
-X-CSE-ConnectionGUID: jdIaASlJQI6lKf65mIPgIQ==
-X-CSE-MsgGUID: wW/+1GxWSmuRYW7ZOwb+Yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4967879"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4967879"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:16:03 -0800
-X-CSE-ConnectionGUID: dBRl2A5UTxq01yBgriuIUg==
-X-CSE-MsgGUID: fH5KbWb7RNuAzB+nDhXxRg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4611595"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:15:59 -0800
-Message-ID: <11dedaf5-b7bc-4635-aaa3-10b1ffff3a6a@linux.intel.com>
-Date: Tue, 1 Dec 2026 14:15:56 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481D9606A31A;
+	Tue,  1 Dec 2026 06:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 481D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 9813240E021D;
+	Tue,  1 Dec 2026 06:16:15 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id CEvAzvwQHJAq; Tue,  1 Dec 2026 06:16:12 +0000 (UTC)
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 7F0FE40E0218;
+	Tue,  1 Dec 2026 06:16:04 +0000 (UTC)
+Date: Mon, 30 Nov 2026 22:16:01 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: JianFeng Gao <jianfeng.gao@intel.com>
+Cc: Tony Luck <tony.luck@intel.com>, Qiuxu Zhuo <qzhuo@nvidia.com>,
+	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jie Wang <jie.wang@intel.com>
+Subject: Re: [PATCH] EDAC/igen6: Add Intel Wildcat Lake-R SoC support
+Message-ID: <20261201061601.GMaw5mIcDzKR7q2jS1@fat_crate.local>
+References: <20261201053952.3686899-1-jianfeng.gao@intel.com>
+ <20261201061237.GLaw5lVWS-zUBChJy2@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,70 +62,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 09/18] KVM: x86/pmu: Mask only OS/USR bits when
- filtering fixed counters
-To: Zide Chen <zide.chen@intel.com>, Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: kvm@vger.kernel.org, Jim Mattson <jmattson@google.com>,
- Yosry Ahmed <yosry@kernel.org>, Andi Kleen <ak@linux.intel.com>,
- Stephane Eranian <eranian@google.com>, linux-kernel@vger.kernel.org,
- Mingwei Zhang <mizhang@google.com>, Das Sandipan <Sandipan.Das@amd.com>,
- Shukla Manali <Manali.Shukla@amd.com>, Xudong Hao <xudong.hao@intel.com>
-References: <20261124213901.120572-1-zide.chen@intel.com>
- <20261124213901.120572-10-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261124213901.120572-10-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201061237.GLaw5lVWS-zUBChJy2@fat_crate.local>
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+On Mon, Nov 30, 2026 at 10:12:37PM -0800, Borislav Petkov wrote:
+> On Tue, Dec 01, 2026 at 01:39:52PM +0800, JianFeng Gao wrote:
+> > From: Jie Wang <jie.wang@intel.com>
+> > 
+> > Add one Intel Wildcat Lake-R SoC compute die ID for EDAC support.
+> > 
+> > Tested-by: JianFeng Gao <jianfeng.gao@intel.com>
+> > Signed-off-by: Jie Wang <jie.wang@intel.com>
+> > Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
+> 
+> This SOB chain is wrong, see:
+ 
+Or rather slightly confusing:
 
-On 11/25/2026 5:38 AM, Zide Chen wrote:
-> In preparation for supporting AnyThread deprecation and RDPMC Metrics Clear
-> Mode, mask only INTEL_FIXED_0_KERNEL and INTEL_FIXED_0_USER when updating
-> fixed_ctr_ctrl_hw in kvm_mediated_pmu_refresh_event_filter().
->
-> Masking the full 0xf nibble would cause two issues:
->
-> 1. AnyThread for fixed counters 0-2: When a counter is allowed, copying
->    the full nibble from guest-visible pmu->fixed_ctr_ctrl back into
->    hardware-visible pmu->fixed_ctr_ctrl_hw would resurrect AnyThread in
->    hardware, defeating SMT cross-VM isolation.
->
-> 2. Metrics Clear for fixed counter 3: If an event filter denies fixed
->    counter 3, clearing 0xf inadvertently strips METRICS_CLEAR_EN from
->    hardware. If the guest sets METRICS_CLEAR_EN and executes native RDPMC,
->    metrics will remain uncleared, returning stale data.
->
-> Masking only the OS/USR bits gates hardware counting without
-> clobbering other control bits, matching general-purpose counter
-> filtering which only masks the event ENABLE bit.
->
-> Suggested-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> Reviewed-by: Jim Mattson <jmattson@google.com>
-> ---
-> v10:
-> - New patch split from "KVM: x86/pmu: Support RDPMC Metrics Clear Mode".
-> ---
->  arch/x86/kvm/pmu.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
-> index eef2f792dc9e..dba651d4e449 100644
-> --- a/arch/x86/kvm/pmu.c
-> +++ b/arch/x86/kvm/pmu.c
-> @@ -557,7 +557,10 @@ static void kvm_mediated_pmu_refresh_event_filter(struct kvm_pmc *pmc)
->  			pmc->eventsel_hw |= pmc->eventsel &
->  					    ARCH_PERFMON_EVENTSEL_ENABLE;
->  	} else {
-> -		u64 mask = intel_fixed_bits_by_idx(pmc->idx - KVM_FIXED_PMC_BASE_IDX, 0xf);
-> +		u64 mask;
-> +
-> +		mask = intel_fixed_bits_by_idx(pmc->idx - KVM_FIXED_PMC_BASE_IDX,
-> +					       INTEL_FIXED_0_KERNEL | INTEL_FIXED_0_USER);
->  
->  		pmu->fixed_ctr_ctrl_hw &= ~mask;
->  		if (allowed)
+Jie is the author and you're sending it but then you wanted to say that you
+tested it. I guess... although this should be implicit.
+
+:)
+
+Oh well.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
