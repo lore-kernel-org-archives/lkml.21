@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.90
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143045;
-	b=4JFGBLCGiejCbF0hHR1tyxlX6uCgdVq+ZuJyqjf4oDB56pWUhkJQacoyBMKJAtpdfNTx
-	 bQ74p7vrK9e/rPaPbUT2NUbxfj9lxvGLHjaotIHaRXiDCGy8CrbPT34v5zUq67j4lRqF3
-	 4yvhp2t4aF6yv1G6X56iVwCk+Ye6IsXF/vR0z29wz62QLrxCfUmQKupUYpiZDOc245A1c
-	 Ijkz4pKT2whiNfNOlS3vSA4AQSEhe+07M+X8rOA7W6Y50BA9nSayUaODB8TQaWft9JaXm
-	 wq2wCA7kpUhrLZ5gzgsY6tpAYIrB/mMcfW0Ja0pQkY/z0WzgNx3WbfkAaWOx7Ro0ZFA==
+	t=1796143057;
+	b=4pAtI9WXzs6m6M0jDwf/Y8J5MCE9dGHLCJi9Zz35/EiDIyglPx0rYl/pi9XTaysau/qc
+	 CMZRps5t3VQfN3Gj101SNofm65ZzsKZimXzo01L3hbz29sBbutsJxA8/CwqhLKRFY/ivc
+	 iUsqaznNcusMnuQLYU4YImIhfYLfxol9IVIx0VBRGswofOCjK6jh9BdXuUBLe6sgXe8Kw
+	 ryfgMWNKSuk/DjtLuvVjaFhHQzQsAKueq0e2h+/+myyvBbY3WqpdmFiqTGsoRuXQrdzlE
+	 3YZR6vmiZrVYg9jALd5jb+P2IXlbexS+sKKl6q534L2yAqmB8wGZjORsIYOolvPUdJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143057;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Envelope-From;
-	bh=4UGa9cDQC8I2zTrcXVV2me4BJ/4/xhFqfaL3qUUkQjc=;
-	b=4HWHthO0boZxjGtDlKl5WBVkTcXrtfG758pG4QU6yvRoSaea/hrT5TsaSjGh0TIgwLpk
-	 5vPr5kwrI13HbKjUANjBMMj/6ba//D2nHvpNMhkUiErRfQ3ZVBHXmF8/iEaAT2nDrkXBv
-	 VtEz3S+xwmjWxTl2FeAJuYlyP2Kd3dXpwwVnJglg9f+wih3ZNdsvsEOE8sYiHnBF+sQW0
-	 /lsEqy68lzszB0innR76vBV5/whYQcAzByxFNeFxnHJAINfSHCJY+eu8e9UcQOjNN8Syc
-	 3c2t6tBVMIcoZ+aUtl4WiVhDcOZXQaB9nbmNU4Xncmpt0adBQR60YUQHhJ7u2HW16GQ==
+	bh=DEi7KBLiKyVRUy23bje36mT7DJxn28sueuB/90k3Z8s=;
+	b=vkqAWcKzr9zQkYCitbKEHZXmWhBF0tUEKePFOqDvKItrD6XRN4kyobFrmAaoB64bPkiL
+	 OGdiKyEQvugzOPULKHFBbCDIUAixyAMhsgREwzhm8/vbbjQTbHMRezvmy8FaxbmPG/tR4
+	 YKHYtHe0CoLT9l+swg75Ks8GOkXpSn+ctDZJ+KWdkdeTYUl0Rlcgmk0hPUBu7/LnqoU/W
+	 fx2K4ukmKNTZ84IPdpE2eFgjj+CcQG107AggK8j0a62fxRvAUKUSk0s2qRp127oZIzaUT
+	 3ct7bf2o1cTvoSju2SCVP3uZghl7wzweTVeQ8masrFPHOTFvjrgjcWed5o50Q4e8rCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=tychen.cc;
 	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b="Dc/nZLOT";
-	arc=none smtp.remote-ip=63.250.43.90
-Received: from out-2uec-a90.jellyfish.systems (out-2uec-a90.jellyfish.systems [63.250.43.90])
+	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=UBhm0qgp;
+	arc=none smtp.remote-ip=198.177.127.196
+Received: from out-utut-a196.jellyfish.systems (out-utut-a196.jellyfish.systems [198.177.127.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C52C606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C52C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E863606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E863606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=Dc/nZLOT
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=UBhm0qgp
 Received: from fedora (unknown [151.145.76.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jf6406n24z8sWP;
-	Tue, 01 Dec 2026 16:37:04 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jf64L2XjNz8sWP;
+	Tue, 01 Dec 2026 16:37:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1796143027;
-	bh=4UGa9cDQC8I2zTrcXVV2me4BJ/4/xhFqfaL3qUUkQjc=;
+	s=spacemail; t=1796143045;
+	bh=DEi7KBLiKyVRUy23bje36mT7DJxn28sueuB/90k3Z8s=;
 	h=From:To:Cc:Subject:Date:From;
-	b=Dc/nZLOTQqHNUyIZ9QUr2hIpSi9SoR+U70YemjDYgnaEwzMricqilsHL27CWgSayG
-	 JL3VAzBwCVqabzJ3j3k3jeUOh+1/HsFUO+dasQMWyJ+Mfit8e9YSzi/mUMKXJy/W0m
-	 l8sHNHMefUbAPtWNKTPIdiaceN1VWqGlaodEwxM7pNepT9P2zYnnidLH/h1s7OM7uK
-	 jbtRuo1mvhB/1c2hTo20t4YFurAARuMM6kL9YuYKDfHA2jgrl3tNj56aHtMIBlRGfV
-	 KAi8iBb97I6/2aidRx9D6/G5HnykY38pK+3G6Xc+diRzDSLYFxhrzxuFk/YrPu1lqj
-	 ZbKd9vmuXOFeQ==
+	b=UBhm0qgpQxKNZUbr2tILoPyAmi3mwZ6ismGURrEpLA28SOXG06i/qYI0nC034hurC
+	 jDznG4LgbbKPnaLWMrft/WkztofcoFHKWgTpjaw7jqr8jRuNl37uXehilgkDFAV1h1
+	 CIB/DGl7nQhBfraOuyVfiapt2A+D/OyKTFFqJ049Y0VIS/vJHSbJDMKfIzbe4vClZP
+	 tvH7pySgGK8PVdz4wjDWwEmZcKi/Ih2PUu4VGNodgs6/LRlbI/nNLr3GcntbZj7OqR
+	 uVMr3CUJqISckN6gcegjNSdOBs0+LVFOuZrpK62Wm3IvNF4l/dEMZATk+u5W4kTL7H
+	 RxZ9hYtOMYGHQ==
 From: Tianyi Chen <hi@tychen.cc>
-To: Tejun Heo <tj@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Yu Kuai <yukuai@fygo.io>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	linux-block@vger.kernel.org,
-	cgroups@vger.kernel.org,
+To: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	hi@tychen.cc
-Subject: blk-throttle: does io.max bound metadata writes over time?
-Date: Wed,  2 Dec 2026 01:36:50 +0900
-Message-ID: <20261201163652.467289-1-hi@tychen.cc>
+Subject: ext4: fsync waits for journal credits behind throttled writeback
+Date: Wed,  2 Dec 2026 01:37:08 +0900
+Message-ID: <20261201163709.467333-1-hi@tychen.cc>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -76,21 +76,24 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: hi@tychen.cc
 
-Hi Tejun, Josef, Jens,
+Hi Ted, Jan,
 
-Does io.max have a long-term rate guarantee for metadata writes?
-I understand why blk-throttle lets metadata through to avoid stalling
-a shared journal. What I couldn't tell from the documentation is what
-happens to the guarantee if later I/O doesn't pay back the excess.
+An uncapped writer's fsync slowed down when it shared an ext4
+filesystem with a write-limited group (io.max wbps=16 MiB/s). On
+unmodified f47d223627f8 in one KVM boot, the uncapped writer's fsync
+p95 was 222 ms on the shared filesystem and 3.8 ms with separate
+filesystems on the same disk. The other group's cap was unchanged.
 
-On unmodified f47d223627f8 (XFS, virtio disk, one KVM boot), io.stat
-for a group doing metadata writes recorded 30.4x, 29.7x and 30.7x
-its write IOPS limit in three consecutive 20-second windows. Over
-the minute, io.stat counted 58,068 writes in that group; the disk
-counted 58,297. This did not look like just an initial burst.
+With the default dioread_nolock, I saw 28 add_transaction_credits()
+waits of at least 10 ms on the shared filesystem (12.2 s total), and
+none with separate filesystems. In all 28, the task that woke the
+writer was a kworker just seen entering jbd2_journal_start_reserved().
+This test did not identify the particular reservation or bio.
 
-The __blk_throtl_bio() body is unchanged at mainline 19cc08c1a6a6.
-I ran a conventional I/O check on that tip, not this metadata workload.
+In a separate run on a modified kernel I could follow the flusher's
+reservation until the conversion worker returned the credits. Is it
+expected that a group's pending writeback can tie up journal credits
+long enough to delay an unrelated writer on the same filesystem?
 
 Thanks,
 Tianyi
