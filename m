@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157908;
-	b=lp/tAkI3cB6+qR27st7DzJiudfvM8PU4OJf6B/WMJxLfkE2sqQT6Y/hvmPX//qP7/Rj5
-	 93dQgzScm7PrkHLo7I7KHIurMKPvGkTwOWmP6mp21Zfe/An7u6rjXvvv2fxsK4EGvqF6I
-	 DhXbxLfo6nLNmygH1vcLkzcOzNIYabpk5+QvSaru5OwrHt1e8MBOVq/tdAdRx+gVlCSah
-	 f/5MLtre7ucIm+XmzlNNhs9Xb1JZxV0raSDiGAs5erIh+08j788kMV9ik1Nkp3Y86iHYF
-	 Qu4L6+wFLFbrT2erwewlwN/sUawBj90O0FSEW9vK3Hra4l7FQt1YECjIxEhQnysrkWA==
+	t=1796157910;
+	b=HMG0ob/XzXB1O2XwmsRZGG1gB2WcNtD6/eDzfZKRReuIOvrE/LTShC5eveobRsY4iWee
+	 Jm9hsC/ma7N1K66Bn6kyoimc9X6iMZqmzJvNCpwZmNygG2Nrdna6n9BpiTbvSjBcw/OkR
+	 e2NY3qYuxNcr+qt1Cnemxyrq/eyazDXz3TlXHGRKLlcjd0sCFrJ6Euc72lgkBLOn2j0H3
+	 MIRdv21t8WYo0r3BJt8UFsrD2capODOCySAzpYOoTt9f0iVBR5Nd+GMZgKG3P5Puosnay
+	 dsP2hYDHGh53Bmms7CaMtNtYx53jVyDdzWzAv2117vErkBquD6yntqiNA7/2c4M6ZRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157908;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vPuvgeJ1g0iM7B+NbJ5olHn8bawpqsWaGjpdIJyKA98=;
-	b=VrDWacaiJS1lGeSMrqq4mMkDym5GNo0eCq1e3a3Sn9Qa9e2qMwXvupG9XeD6Qyt6vrWj
-	 sY45cYDbk0NQ9fXukWzuOx4HJlcB6NXqq/8BiXSEiYzqRx+5M+ndeMCR0VQq94Vxiwbew
-	 gjLLThGo7U8coPnNuA2E1seMQx5YpW+SCORmwQ0dVUuNe4m24ODleNml5rLrSVX4qtrn1
-	 NDseNjuQ82DMDODM5om7Ib6/OanmJ27DoZnztVACKACi35aYRG9jp8GLNknVnmbiGPRNk
-	 go8/LIKskFd238KUH2OJslSBA8pW/43/WJlSaqoihVgub0UhZtzprkdGXxPgtX7cwwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157910;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YfWOWX0NBlZYv0GkI2WVTxHccskh6v9enc8LmHtTotQ=;
+	b=E0BuxDxArrnNGc+wmIWYfO0owoA1tdbaDVlrXsBhYNKWundYPl3eBXh4BRgjcBui3iOM
+	 1+XRBR+zL/G5X9F8GPL8P5FAZJWiokVCSglJI4tOThwnMqoDlXygLW1TE3+NZpRKmR8tq
+	 nUc/+aDu2euFe960Uit0oKcnRPej4huILplpI41dk3l3oiP6QpIvq6XRvHq3p9u36a2vH
+	 vhGRxZknUH5bCf7GtbSevlyK0wMoglPnbTIPHjgan3ny7R6Rc14V1VDUnVuVkeeEommYA
+	 HvKbv4hKZdv5o39EYzJZ93G2ByH6BGB5OtKLxfrmJOrNTpsoOsoSSGLhK+70dQCQ/Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=EGiVwNF2;
-	arc=none smtp.remote-ip=79.135.106.99
-Received: from mail-10699.protonmail.ch (mail-10699.protonmail.ch [79.135.106.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn69Pmg4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B28F606A31A;
-	Tue,  1 Dec 2026 20:45:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B28F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A77E606A330;
+	Tue,  1 Dec 2026 20:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=EGiVwNF2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796157902; x=1796417102;
-	bh=vPuvgeJ1g0iM7B+NbJ5olHn8bawpqsWaGjpdIJyKA98=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=EGiVwNF2prHgcK2MHTtEmdVFT2g2TCQj/GBIFQqWeI0A0s/7nVUWiCGmlnj22VsmC
-	 MjQx+BItVhGTyK0fGvEgyNqPFKFFGQ2VfIs6kf9r1g4E9V7b9njkiVXBWqP1XtPZ7M
-	 Cwnn14BxdG4MCTJWoZlOkqAFKsLQ5dLREmW0dOQwPY2L27FY5q7TNEyiCT4MoV62/g
-	 10F6FTKXYP9W+VYznE+gJSV0c2Bq6UwHjCVYgUgUOfue0xQoaEJHKcVSdzR2Jif5UV
-	 bqr8bT4WPK7Wif5zOLPjaYSlJ+2Blc9H8Nu0hi1T21B3UTPbNHphxjly6XE5A4iqDc
-	 O2sAW8Jsbzcog==
-Date: Tue, 01 Dec 2026 20:44:55 +0000
-To: martin@rfdeck.de
-From: Ahmet Zeren <niko3x@proton.me>
-Cc: Luka Gejak <luka.gejak@linux.dev>, Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count and NO_ACK of injected frames
-Message-ID: <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
-In-Reply-To: <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me> <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev> <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me> <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev> <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
-Feedback-ID: 201311995:user:proton
-X-Pm-Message-ID: beea517831b472c7eec9085c354bd960d2071a6f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wn69Pmg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0621F00893;
+	Tue,  1 Dec 2026 20:45:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157909;
+	bh=YfWOWX0NBlZYv0GkI2WVTxHccskh6v9enc8LmHtTotQ=;
+	h=From:To:Cc:Subject:Date;
+	b=Wn69Pmg4RRW/141NN95Xairsvs7ah1Sbg3YoXnnufMbI4jZ20NQE9YNqxNAl6QIfE
+	 SiNerYq1eiV7UvBx5nCf/UCvL+87+iQRZQu/h3/XUFO1xxapRZMH8coDx+FK6H0645
+	 XktSSrEYSCFCegdJOpiwxzLqrDVtU3D76xif1Xn0b2cQJNl1mLZMekBMnWY7fTDhj/
+	 rZ7I+z6cXL4/ybBIo1kqPXykisA2njiBBuU8vOgcSoTY930rkKXZgyOmiLYDyvtFFQ
+	 a+xGktheo4XUfv1OvKSlkdIT2MDWI/Y8RgzixfD+kcaGIXwFelK8n9Zhavc1XC0zO6
+	 Xj4IuIs099lcQ==
+From: Oliver Upton <oupton@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Neal Gompa <neal@gompa.dev>,
+	Radu Rendec <radu@rendec.net>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-perf-users@vger.kernel.org
+Subject: [PATCH 0/4] KVM: arm64: Fixes for guest-only PMU event overflows on Apple Silicon
+Date: Tue,  1 Dec 2026 12:44:58 -0800
+Message-ID: <20261201204502.1813335-1-oupton@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +82,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Martin,
+A rather annoying detail of the Apple CPU PMU is that the FIQ appears to
+depend on the event filter configuration / value of HCR_EL2.TGE. Events
+that filter out the host ELs do not appear to drive the FIQ line when
+HCR_EL2.TGE=1.
 
-Thanks a lot for all the testing today.
+This manifests when using the vPMU for sampling inside of a KVM guest,
+as the overflowed PMU generates a storm of FIQs that are no longer
+pending by the time interrupts are unmasked.
 
-Your --retries 1 and retry limit 0 runs earlier show that the 80 MHz
-problem was that one run rather than a retry limit of 0, so I'd leave
-v3 as it is there.
+This series performs a rather disgusting hack to work around the issue,
+forcing a pending FIQ by performing a self-IPI when exiting due to a FIQ
+and the PMU is in an interrupt condition. The mitigation works on all
+implementations that support PMUv3 traps as the 'fast' IPI feature (IPIs
+taken as a FIQ) long predates vPMU support.
 
-> - Its V1 reports look like "0f 08 4N 00 00 RR CC 00 SS 40": N is the
->    retry limit from the descriptor, RR the requested rate (04 for
->    6 Mbit/s, 34 for VHT 1SS MCS8, 47 for VHT 3SS MCS7), CC a small
->    count (1-2, 5-10 with a retry limit of 3), SS the sequence number,
->    and the status is 0x40 for every frame.
+Applies to 7.4-rc3, tested with various perf record invocations in an L1
+KVM guest.
 
-That also confirms that an unacked frame comes back as retry drop
-(0x40) in the V1 report, which v3 had only taken from the format.
+Oliver Upton (4):
+  KVM: arm64: Track IRQ and FIQ exceptions separately
+  perf kvm stat: Add new 'ARM_EXCEPTION_FIQ' exception type
+  KVM: arm64: Let the irqchip provide a fixup for FIQs taken to EL2
+  irqchip/apple-aic: Work around FIQ storms upon vPMU counter overflow
 
-> So on this chip neither the status nor the rate in the report shows
-> whether a frame was on the air.
+ arch/arm64/include/asm/kvm_asm.h              | 12 ++++---
+ arch/arm64/kvm/arm.c                          |  5 ++-
+ arch/arm64/kvm/handle_exit.c                  |  1 +
+ arch/arm64/kvm/hyp/entry.S                    |  6 ++++
+ arch/arm64/kvm/hyp/hyp-entry.S                |  6 +++-
+ arch/arm64/kvm/hyp/include/hyp/switch.h       |  4 +--
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  2 ++
+ arch/arm64/kvm/vgic/vgic-init.c               |  6 ++++
+ arch/arm64/kvm/vgic/vgic.h                    |  9 +++++
+ drivers/irqchip/irq-apple-aic.c               | 33 +++++++++++++++++--
+ include/kvm/arm_vgic.h                        |  4 +++
+ include/linux/irqchip/arm-vgic-info.h         |  3 ++
+ .../kvm-stat-arch/arm64_exception_types.h     |  2 ++
+ 13 files changed, 83 insertions(+), 10 deletions(-)
 
-As far as I can tell the report only says what the MAC did, so the
-driver can't tell more from it. The silent state also happens with the
-stock modules, so I'd treat it as a separate bug. Ping-Ke, have you
-seen the 8814A or 8812A stop transmitting on 5 GHz after the monitor
-interface is set up again on the same channel?
 
-Thanks,
-Ahmet
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
 
-
-
-Sent with Proton Mail secure email.
