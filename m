@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163471;
-	b=A5dh+l+a++YrzwjWUuYNWLiHjcZ+I/OvadzyF16MzVJBHTtnjBpOwpL/TdQ2xLQvQ4Qe
-	 SNO66SMaSqx3AthEhKstDa/Pp+KMSHuNMty7ew5JMAmhsmqXT/XZGQEWOBBAIw0InJzS2
-	 XeBQKekOLpXdk5Yjvs8RtK6KxuEaYKiM3ILtNSDddnOxkVlolLQO/SFFbGb4hH0+tzPzg
-	 MAN3CwJGAy9qa8dtEwnxcR7nCpGG/kRFckD5DNIfCsQOTu3IPvTtBByImFidP2pofqhl1
-	 Nnr9VFu8NOLZylMPnPNXPttHF2+u6UBUEZT5s8I2CKLPl+a46LMYTbrrmJn5CARgPkw==
+	t=1796163480;
+	b=LA3oFNapMQSfsFrN7wvlN1JTAecV1EWj0yvMQifnqrrK83L9P78jbFSNKVsXmkDFQwY7
+	 x7pqLuJZQT2xe2xjEb8Ah+eUuUTJ68gHLAQxnojV1MNWPQLW2Q2DhzLwLSprGMSXzdVRK
+	 ZmJm6EDM0VaiWuUirdp45qVqwsVn1uuD++KibuPi1tLKrxGnRPEAz4uJnOGR0pOcvFCp+
+	 atVJp6PiXEnFP9+UQYX5dgyBxvVsb7LdvtTe0GuDMjlxf4s90AfLOJJhKK6h/IXto539T
+	 PnVw0wm0WCdELFtMqy31ORuu0a7bKkA0IqG9X6cZiJE98iF5ZHLvqcrGymRotn3e+aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163471;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yZU7tq4FymITNoDT8hOLvlB9rbj4c3r5wn2U/qGbuFg=;
-	b=x34d4JdG7LsAIqXT46mq0d3oGI2HTaHRrxvq0PF2xvYSQ3DNmQQUO1cs+ElZZWqE4nXg
-	 cgcpgfLsEqawV67OIcp+aEny2z88IH2FzwKQLYXjAaNbBidRtjsH0fo7jcKTSty84OUze
-	 4corlTpCtL7poAcGEYINii0n8Q2V1x0XZqiy31qjJgupYA2PWDwV2LHEclyUMzpQ4RAYJ
-	 FVGq6gFx5vFQ3ZxKtNzTyWUR5DA5FNawTH9XeF97LMN7BfR2U5QHkOf7W1cPbc0UCekKq
-	 G615BbAPI3ozmdvP/lUGl7xkRGEgrAiTqjPk8xQIo4YxBbzdPvVTO1eiiWSvvAOf/Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163480;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=KuLUpUfWzfN1TCERRpQjxldciBjqMqDdDo3XHIvIA14=;
+	b=Vkcw2RmEPVtwIMBhQGgoHC3rdqU4q8KEFxDZAW3wL4EdeTAM88OViFufMKA2auKCI7PR
+	 Gee1U36DOvWYjIxBUGwdMAo2fPnw0e6574BRThZ1IliFmTRZdqNypB2L4iNdACpsAV8TX
+	 QorcAKmzbmRVhdFG+ct8ySc/sNZS6XfK9107nbAIyGKI9Yln/NrH9F/kgykPH+VTcJHwx
+	 IY1tbwlP1JgLQ+y9SJKIU4LkxzxMy/9H9ePaG0F45BxLJ4RDHKvMOVuOQyxwDRbNPE5lW
+	 2TgxxWwtiPCPJ9VzhJK+t5BhqIdb+z38JfkNueuXi57b1OgOXM2k/6IW0+v5zdBdP2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfvI6fri;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="iBKwKU/4";
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42BBB606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBC9606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBC9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PfvI6fri
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE69F1F0089A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:17:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163470;
-	bh=yZU7tq4FymITNoDT8hOLvlB9rbj4c3r5wn2U/qGbuFg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PfvI6frikLlq7kZcEboecg1Ic3JEsMTNtOW3T1ZvHlqQf76Kf3zae0yI4iD88JcMU
-	 nMvGLYm1LJ7dRviRs7n9n6f6NfB2wXEs6wDczLHrk9NCyQzoG/0XpFVP4nCV1PfSVY
-	 EJfixxoGt6ugkH7m6/+mjUAHyi6IK+uSsin7ib4o4/TbUYDT5Sx/vroLfOGC4XMg+h
-	 qtmX0roxjTJrY1ZCAAngXpNduO8/pkEZpCIWeCzUgY263KH9IlKy2gtCrTd/i4N5bH
-	 SaFMPrPYBBH1ha4MzE77Msek/oAJ0Qk8gZrnUnTYDboVJ0Is7X5dCox0dF4L5lvpnf
-	 ECLaLsaf1Z1Cg==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3afa1c39cbdso68091161fa.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:17:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGnn/QGElVB1dqFdXECGU7hJ3CiP/IPDzlO0nZEAmtePGcpWHoa9eD934cXxThrxa9DgnzkRY3E4ZhLZUI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rW+mmAf+U47YunpOE1yS7j2UycDDNMOnRvkue3hkJBsRIW3q1
-	gpizpk+RqGt7hVHAVPpbcNOyN96IiKcqf8wY0Wlntho7XNngb7Gn0XHX+KTBcnuwrZKw8t5VEGZ
-	iXt42WyueUE6dkyWGiPzlrjDsQDE++iA=
-X-Received: by 2002:a05:6512:6687:20b0:5c1:53b5:92c9 with SMTP id
- 2adb3069b0e04-5c1bc7d109fmr7541924e87.12.1796163469709; Tue, 01 Dec 2026
- 14:17:49 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=iBKwKU/4
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 822C1C10FF;
+	Tue,  1 Dec 2026 22:17:57 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id D934E20025;
+	Tue,  1 Dec 2026 22:17:54 +0000 (UTC)
+Date: Tue, 1 Dec 2026 17:17:53 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Arnd Bergmann <arnd@kernel.org>, Kees
+ Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andy
+ Shevchenko <andriy.shevchenko@linux.intel.com>, Randy Dunlap
+ <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH] seq_buf: avoid clang section mismatch from
+ seq_buf_terminate optimization
+Message-ID: <20261201171753.575cd2ee@gandalf.local.home>
+In-Reply-To: <CAKwvOd=iZDq83GPddPLQSf6nxOaDORnAtrkxzn-BA_Nyv-3S-Q@mail.gmail.com>
+References: <20261201090627.699022-1-arnd@kernel.org>
+	<20261201101314.233335f6@gandalf.local.home>
+	<23f85d0b-5d9e-4728-a969-5c083a1b33f2@app.fastmail.com>
+	<CAKwvOd=iZDq83GPddPLQSf6nxOaDORnAtrkxzn-BA_Nyv-3S-Q@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +67,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-s2p-asoc-bind-v1-0-2f9fb8031225@mbzuai.ac.ae> <20261201-s2p-asoc-bind-v1-4-2f9fb8031225@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-asoc-bind-v1-4-2f9fb8031225@mbzuai.ac.ae>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 23:17:37 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkBoXZS6qBGHXQgixSMW0+SZajdYpfPp_nLF+z64V73MQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rcKAWdd9YRQ76VIOsHtGupJyeBjeAx8tKXzP3MCwMDvZK_5T97IDEDSgo
-Message-ID: <CAD++jLkBoXZS6qBGHXQgixSMW0+SZajdYpfPp_nLF+z64V73MQ@mail.gmail.com>
-Subject: Re: [PATCH 4/4] ASoC: ux500: Do not allocate the DMA data on every
- DAI probe
-To: arina.kharlamova@mbzuai.ac.ae
-Cc: Lars-Peter Clausen <lars@metafoo.de>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, linux-sound@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: qfw773q4y4kupfx4k68n87r5pkknwp7u
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: D934E20025
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/q73lkIvkh+EAm5TcOWzz+CXP7l/hRnwg=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=KuLUpUfWzfN1TCERRpQjxldciBjqMqDdDo3XHIvIA14=; b=iBKwKU/4VkKQnhHb0cWuQ5HdEjfv+GZ4WtWq3oEUpG9bGfPaZsiRwY3+QYe3qge57b47StPJMDCEdvmFezB30Nwlo4NJ94mS5CMlooBOifYrvqnLv/m2BB+hr8ZArRUYXX3RQzvs8HkLOru1UuybD54CJrOiWfr6HX8qWG5YrQE=
+X-HE-Tag: 1796163474-880553
+X-HE-Meta: U2FsdGVkX1+N3asQkB8/NXhDu+XkpMayPM6ydNxgVa1QZhhiigoCb+wCCZCuTTXOSREJpJY/TJ7zRrSEV9JY5XmxOMx0e5pZ5SyQNkeIgpZ8QZxEVUM3gzoW65xu8FvJ52UlSpQ3r6FB+f/bCt3fRD6V2xXRBiZE6aAN/i49ZJGjQSfzxjIBfvI8erkXfN5chaKOcn2TbwmketWAkSOMnCkQx3E87syP5oKHEi3R5c6/EoXrogdfZ0mD49L93sIQBCooy2fWjeXYvEn0C/axuJjhOP4AVIu7gZFMGCWnAhiNVUIc5b1FKTYQLLaRNESAtmDpETkttW52bfoRzY3l5+NuhFeS32YHZS/PFscHybzeslz9vW3+oRQT6iytjxyXNeCcaeUiZ/8DC+14GcWSD8cSsL9Ug/SIyfJCUUq0VEM=
 
-On Tue, Dec 1, 2026 at 8:12=E2=80=AFPM Arina Kharlamova via B4 Relay
-<devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
+On Tue, 1 Dec 2026 14:05:00 -0800
+Nick Desaulniers <ndesaulniers@google.com> wrote:
 
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> ux500_msp_dai_of_probe() is the DAI probe callback and runs every
-> time a sound card binds the MSP DAI. It allocates the playback and
-> capture struct snd_dmaengine_dai_dma_data with devm_kzalloc_obj() on
-> the MSP platform device, so the two allocations are released only
-> when that device is unbound and every card bind adds two more.
->
-> Keep the two structures in struct ux500_msp_i2s_drvdata, which lives
-> as long as the platform device is bound, and only fill them in the
-> DAI probe.
->
-> Fixes: f382acbe163a ("ASoC: ux500: Store DMA data in the DAI differently =
-in the pdata and DT case")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> On Tue, Dec 1, 2026 at 1:54=E2=80=AFPM Arnd Bergmann <arnd@arndb.de> wrot=
+e:
+> >
+> > On Tue, Dec 1, 2026, at 16:13, Steven Rostedt wrote: =20
+> > > On Tue,  1 Dec 2026 10:06:16 +0100 Arnd Bergmann <arnd@kernel.org> wr=
+ote: =20
+> > >>
+> > >> I'm unsure whether this should be considered a bug in clang or the
+> > >> kernel, or what the best workaround is. The two options I considered
+> > >> are: =20
+> > >
+> > > It's definitely a bug in clang. If it created a specialized version o=
+f a =20
+>=20
+> I saw this thread earlier and rolled my eyes. This wasn't a compiler
+> bug back during the countless other modpost warnings we've fixed in
+> kernel sources.  It's still not.
+>=20
+> commit 2780860eddec ("include/linux/list.h: mark list_add and
+> __list_add as __always_inline")
+>=20
+> commit f9d2ee3f51d6 ("riscv: Always inline bitops")
+>=20
+> commit d5fd042bf4cf ("x86/resctrl: Annotate get_mem_config() functions
+> as __init")
+>=20
+> commit 1ec2362084a0 ("ARM: imx: Annotate imx7d_enet_init() as __init")
 
-Looks reasonable:
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+My question is, if this wasn't an inline to begin with and was just a
+static function in that file, would it still warn?
 
-Yours,
-Linus Walleij
+What exactly did the kernel do wrong?
+
+If we had:
+
+static void seq_buf_set_overflow(struct seq_buf *s)
+{
+	if (s->len < s->size)
+		memset(s->buffer + s->len, 0, s->size - s->len);
+
+	s->len =3D s->size + 1;
+}
+
+static struct seq_buf bootup_event_seq __initdata =3D {
+	.buffer =3D bootup_event_buf,
+	.size =3D sizeof(bootup_event_buf),
+};
+
+static __init int event_trace_enable(void)
+{
+[..]
+	seq_buf_terminate(&bootup_event_seq);
+[..]
+}
+
+Is that a legitimate section mismatch?
+
+I'm OK if we take this patch to convert to always_inline, but I do not see
+it as a kernel fix but simply a workaround to the section matching issue,
+as it appears to be as side effect of optimizations and nothing more.
+
+-- Steve
+
+>=20
+> > > function and that version is now causing section mismatches, that's a=
+ bug
+> > > in the compiler. The kernel did nothing wrong. =20
+> >
+> > Not sure I understand, do you mean clang should skip the FunctionSpecia=
+lization
+> > in interprocedural constant propagation altogether when building the ke=
+rnel,
+> > or do you think we should teach clang about the kernel's concept of what
+> > functions are allowed to reference .initdata?
+> >
+> > Is the clang behavior fundamentally different from gcc here? It seems to
+> > me that gcc just didn't hit this issue because unlike clang it does
+> > inline across sections. =20
+>=20
+> Asserting "clang does not inline across sections" is a _false_
+> assertion: https://godbolt.org/z/7TTnxo9Wb (i.e. observe baz jmp'ing
+> to bar because foo was inlined, despite being in .woof rather than
+> .text).
+
