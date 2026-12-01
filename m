@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105216;
-	b=kR6rg4tfj8Oo64xumQ8kyYsUS+mko9StQUql1c4F4KFmQmabicNpE70Em/3JMpq5/7he
-	 M3fFVSwIG3ZfymfOClqedu7WTLIbowvaFqR4K2GG557SmLsF92fRQ9g2KabLjicapbiMr
-	 001PWKTaSX4Fpvnd9zSbtciB/qC6aIUgQ54nX9a/DEm2yCQzaPDdk3Mn60fzrLKvOEb7Z
-	 VAwEinRmBBqy0LY7VDtPIlPNHZ4M66PWp49NQ2ezN+W7WeRN4k/CoZBsfH5GPVo0J6cd1
-	 Odv4Q7bzG5l6PairysUco3cKTqRYeL9z3bbsZx7FIw1WLbQV1cOKEifSO/cijd7zFfw==
+	t=1796105232;
+	b=gVK0I3Kpltwsjd5Q36ij7NEb9ro0j9Bs6ITolgpLRQN7Y4XTLLTChu5kQnqKmc/Z+SYf
+	 Gwdapjjkafqn5/knC+H8kgLvfOtETRheHin3N42drd0iT6N1+/kb8SfQj682Qa4qCOExI
+	 1OQk+sU3Pfwn4G4UGbz4a8TRNjL5bD3HnCqaYCXb4aahwr2Sr4uYAB63CdCevNxB9KqdX
+	 F0/vaJUBl99Rq47g6EGCjwZJKxmbqPKoG8PJlTJAu+OZRR/V7PN43PE1Gf+hmEiQUvhPg
+	 TH5kXArpAi4OeJN8xM74aosOTUynav80Ws0pBxI6ew14Qd7cyjzALoESbrjkN/5jKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105216;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yLtACPMahxxH/rSP6aBv0O5hf53umDvrvQOExjiHKfc=;
-	b=G+oq1ODs7v3wAAMKbLM9EFNa74WIULAZZChBvKQsXQaY0rQveGGHzoLD/AIbcpSKUk/p
-	 Jjp2274llLRoFaus0WkxjYq9Xa3brOJwzbNbAW8IpyPJoGw4meYta3ZLk2pFLxVoABmZT
-	 Or7EDh71eDzAQ+0zBw2TwQd1TlNeJkDFEDjVMLYFHg4kiCfaWIIzv5dvWg9lQz6WSv4vf
-	 0xwRsID7QFpsWRPyNfF7Sn6VVpUEHhcozb9t16zDKYt95VKvfSWpkwSsJWkVYWPhoAuCl
-	 /3MtBLnx1jB1T1wuYH10NB1UkXgfPF13wpFnNF9UlT3SuxkcGkM42u2SUYnzSMMT/Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105232;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TInVpl5YS2ah9M4Y2Pzd+5LBtJV2UWzimFKU1roUkyw=;
+	b=sK/IRtg5vDOOsX7FOvYiFYsskP0UinYDUoD/Am3dhgHN/JNsTwJuz8A6dK6GwezkIKeq
+	 TMkC2NdvC4cWgcrwosOpPfcPRFXztaN+Hr9GCKhyE6tL1zGb96n/AD4p609vVSRMZWXvp
+	 k1z/8T0vHFHDKzDLmiJGAvsxoD+EH2roMphvjsWqVdTuqKgT/qZaBfzN1Sqeai5+jHfSG
+	 8CfBwrJsFGf2G410m0V+AQ0iftdZL7bYu9k9k5vyI0QhejvFq+IMG2dRjyLzfMsKdSmTu
+	 qYLATRGfTCPO24+7eX2LwPFCVzi5pNIHay4YgzhZGzjrz5HvDnZf1s0RUQlF2kEVfeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SNcDcvrX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ITlxU9fr;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995B6606A338;
-	Tue,  1 Dec 2026 06:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2856606A31A;
+	Tue,  1 Dec 2026 06:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2856606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SNcDcvrX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D151F00893;
-	Tue,  1 Dec 2026 06:06:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796105215;
-	bh=yLtACPMahxxH/rSP6aBv0O5hf53umDvrvQOExjiHKfc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SNcDcvrXtGTqahvg9vV8WLIrlTQcNVMhMpbI6bF4kolxUx4XQ/kHxyc6O2/oUIMJb
-	 8m76GTwIJQAJeORH3Nliigms5J7iP5nULez3M0SrLeGE+xaJ8wc/MtpQHUEFtjTzSk
-	 aY2hPZYI+844qtJ7Ut2jejAIbUVCQudyaHqMO6XI=
-Date: Tue, 1 Dec 2026 07:06:52 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, khtsai@google.com,
-	fangxy@xiaopeng.com, Randy Dunlap <rdunlap@infradead.org>,
-	dbrownell@users.sourceforge.net, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH v7 0/2] usb: gadget: u_ether: fix out-of-bounds read in
- get_ether_addr
-Message-ID: <2026120113-divinity-operate-e1b0@gregkh>
-References: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ITlxU9fr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796105232; x=1827641232;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=TInVpl5YS2ah9M4Y2Pzd+5LBtJV2UWzimFKU1roUkyw=;
+  b=ITlxU9frgCB52ZfVLBqqF9HmpsuIBjptpiXs2LRGq4TRZZdr3Y4WZkrG
+   BLbyHe7pSNm71EW78WE6mEy1OLlLWclo+q5NLQ84tQfzHf8NtnHQFNaVN
+   KRB8PBGvaSfJVH2OiPZ6oY6l8x+Gtaw7nj33daTNUpYYzzVKA/bvUH2Y9
+   6I1mbCzRf62jaCHq++9Sq+FRFoo2Vl1uy7FU1W1HyS/lDDk+6r1fEPOAW
+   UeLWARF3puiAO32Lv0v/o3PXKsxE0PQAs+dwVEMwja9K1WuqVPC8c+/i/
+   5yRoyceiWcKeTWQXk8p7cZ4bSnyr8ZYDO9XfIbqBLqwvgEW8MIk7Xcdc+
+   A==;
+X-CSE-ConnectionGUID: cMO5cbzhT7aIw5TbSqIlgA==
+X-CSE-MsgGUID: 5bLrwt3dTuyvDy+gDo6cGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4966979"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4966979"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:07:12 -0800
+X-CSE-ConnectionGUID: jT9ql42HSc26XKAsLMgfgw==
+X-CSE-MsgGUID: nFqMRqMEQNCieYyrYLk9UA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4610108"
+Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:07:09 -0800
+Message-ID: <f600e3fe-07d1-4450-8480-cf5e91bb0e94@linux.intel.com>
+Date: Tue, 1 Dec 2026 14:07:06 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,28 +72,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 07/18] KVM: x86/pmu: Query perf-reported capabilities
+ instead of RDMSR
+To: Zide Chen <zide.chen@intel.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Zijlstra <peterz@infradead.org>
+Cc: kvm@vger.kernel.org, Jim Mattson <jmattson@google.com>,
+ Yosry Ahmed <yosry@kernel.org>, Andi Kleen <ak@linux.intel.com>,
+ Stephane Eranian <eranian@google.com>, linux-kernel@vger.kernel.org,
+ Mingwei Zhang <mizhang@google.com>, Das Sandipan <Sandipan.Das@amd.com>,
+ Shukla Manali <Manali.Shukla@amd.com>, Xudong Hao <xudong.hao@intel.com>
+References: <20261124213901.120572-1-zide.chen@intel.com>
+ <20261124213901.120572-8-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261124213901.120572-8-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:44:13AM +0800, Liu Chao wrote:
-> Rework of
-> 
->   [PATCH v6] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
->   https://lore.kernel.org/all/20261128080722.1469508-1-liuc63@xiaopeng.com/
-> 
-> following Andy's reply on the v6 2/2 thread: 1/2 prepares a parse_mac_pton()
-> helper in lib/net_utils.c, 2/2 uses it in get_ether_addr().
-> 
-> The two patches belong to different trees: 1/2 touches lib/ and should go via
-> netdev or -mm, 2/2 is for the USB tree.  2/2 depends on 1/2, so it can only be
-> applied once 1/2 has reached Linus' tree.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-That's not going to work well, are you sure this is the only way to
-resolve this?
 
-This feels like a crazy complex patch for an issue that is
-self-inflicted.  Why not just resolve it in the gadget driver alone if
-it wants to handle such crazy inputs?
-
-greg k-h
+On 11/25/2026 5:38 AM, Zide Chen wrote:
+> KVM reads MSR_IA32_PERF_CAPABILITIES directly, which bypasses the
+> errata workarounds (e.g. RPL018) and sanitizing that perf applies to
+> the value.
+>
+> Use the capabilities reported by perf instead. This also avoids
+> reading the MSR twice during VMX PMU initialization.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+> v10:
+> - Re-purposed the patch "Snapshot host IA32_PERF_CAPABILITIES"
+>   to simple references update.
+> ---
+>  arch/x86/kvm/vmx/pmu_intel.c | 7 +------
+>  arch/x86/kvm/vmx/vmx.c       | 8 ++------
+>  2 files changed, 3 insertions(+), 12 deletions(-)
+>
+> diff --git a/arch/x86/kvm/vmx/pmu_intel.c b/arch/x86/kvm/vmx/pmu_intel.c
+> index 8f72a405e737..f916048b9c54 100644
+> --- a/arch/x86/kvm/vmx/pmu_intel.c
+> +++ b/arch/x86/kvm/vmx/pmu_intel.c
+> @@ -775,16 +775,11 @@ void intel_pmu_cross_mapped_check(struct kvm_pmu *pmu)
+>  
+>  static bool intel_pmu_is_mediated_pmu_supported(struct x86_pmu_capability *host_pmu)
+>  {
+> -	u64 host_perf_cap = 0;
+> -
+> -	if (boot_cpu_has(X86_FEATURE_PDCM))
+> -		rdmsrq(MSR_IA32_PERF_CAPABILITIES, host_perf_cap);
+> -
+>  	/*
+>  	 * Require v4+ for MSR_CORE_PERF_GLOBAL_STATUS_SET, and full-width
+>  	 * writes so that KVM can precisely load guest counter values.
+>  	 */
+> -	if (host_pmu->version < 4 || !(host_perf_cap & PERF_CAP_FW_WRITES))
+> +	if (host_pmu->version < 4 || !(host_pmu->perf_capabilities & PERF_CAP_FW_WRITES))
+>  		return false;
+>  
+>  	/*
+> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+> index b341af4c6057..f04f2d3884d9 100644
+> --- a/arch/x86/kvm/vmx/vmx.c
+> +++ b/arch/x86/kvm/vmx/vmx.c
+> @@ -7889,14 +7889,10 @@ void vmx_vcpu_after_set_cpuid(struct kvm_vcpu *vcpu)
+>  static __init u64 vmx_get_perf_capabilities(void)
+>  {
+>  	u64 perf_cap = PERF_CAP_FW_WRITES;
+> -	u64 host_perf_cap = 0;
+>  
+>  	if (!enable_pmu)
+>  		return 0;
+>  
+> -	if (boot_cpu_has(X86_FEATURE_PDCM))
+> -		rdmsrq(MSR_IA32_PERF_CAPABILITIES, host_perf_cap);
+> -
+>  	if (!cpu_feature_enabled(X86_FEATURE_ARCH_LBR) &&
+>  	    !enable_mediated_pmu) {
+>  		x86_perf_get_lbr(&vmx_lbr_caps);
+> @@ -7909,11 +7905,11 @@ static __init u64 vmx_get_perf_capabilities(void)
+>  		if (!vmx_lbr_caps.has_callstack)
+>  			memset(&vmx_lbr_caps, 0, sizeof(vmx_lbr_caps));
+>  		else if (vmx_lbr_caps.nr)
+> -			perf_cap |= host_perf_cap & PERF_CAP_LBR_FMT;
+> +			perf_cap |= kvm_pmu_cap.perf_capabilities & PERF_CAP_LBR_FMT;
+>  	}
+>  
+>  	if (vmx_pebs_supported()) {
+> -		perf_cap |= host_perf_cap & PERF_CAP_PEBS_MASK;
+> +		perf_cap |= kvm_pmu_cap.perf_capabilities & PERF_CAP_PEBS_MASK;
+>  
+>  		/*
+>  		 * Disallow adaptive PEBS as it is functionally broken, can be
