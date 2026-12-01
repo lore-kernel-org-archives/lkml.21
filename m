@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796166200;
-	b=oSKUgaNL/yrIBCjjSfXrw+a09rcMYjO39yHX2hae1UmbhgeJ/r1Qi/+x0yYmpdHsfocA
-	 CKAlOh+UiIgwDCI1sWUCz4BRE2xKb2n0qm9zVNLaEeWvyTXLzw2zQjJLwPaeT9t7WanMz
-	 +ByswR4QX9mYtKlfBCr7jx68Mw/DmlmhZe1ieKvQpGhfJGKrGO3vpUnPGpn4DwdBMfRfT
-	 gKuntejTT49MkQyy+kBhXSomz2IT3ZF/Q8fv1yb5a9S73rquexksN+keDY9duE9Un7wHB
-	 PpaxNmad8gZGW9w6RSt1q6+o3VyRzmievnjlJKQX0ZhsMEYJGKHaWypF/w8RhkZrBGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166200;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eZd+CKwmLAziJu8+jsc8u4JQxno/K9aPdJOD6QwZz5M=;
-	b=4tL/pI3jAezlDlYKjQ2VyRS2Nn+GmplU2yps+21FuDy6gT3dLZZFq2jN5H4Or0IQDh3U
-	 gDKy8cKsyuPMoWOV3aAMifwwmgynJTQiradkM1F7YThZZ5f31dJNKMTjyvC8lpevjriNi
-	 /+jx7WQ2DHioFixf248h//4dwg67g8VKP4D0OzbNVBrm+fHuGeqY0xB8FjCusIX1DS8kH
-	 D+FKknz8+YZmRRpxHr5KU1bCNRhDClcNnuh287cajpcC8jtCwsJP3/twHMO+AuugIrI1V
-	 RM7O9qcviKL7TXbvQOyhgbhGlXek0Mn4abIiG697C5J9tgdJzMD5uKuJKOD5Io2/V1A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsUKdn5c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796166324;
+	b=Wlv+/cGBhcjKAuBp/ffh5cDy8txJe2/yZP3qBYLteU+y7xacnI/QpN9OpEH2+orNkshO
+	 oTJV27JIkrwX2N8pn6rW8KC3rX4n/ooHvDF3drzyDmX311qlo+Zermyscrt0f5uBBf0/U
+	 3W9vVizd9fZb9tvqW645U/DAxknsRyDXQN9kiqPQ18ot6BWb/UChfVtcbFGRYUwosyLo5
+	 yGgq6VH7VVgog1+SNr7szY1RKc1zgFPfUepSo0BiXJsgqZg8x4qDmQ3nRp0JJFoTuUp18
+	 38YakLe3Cmk5RCuAmeV71EtJtlwDbB7YMFqNWJ6PdQ7dESRuk6J5SKh6nVAeysazQqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HcW/2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=;
+	b=3tw+ZqnuCkzuPX8bfxW2xJpIsnQOrNIqXMsiRWEVP09QgCP4M3lWT9ATWif9eUHDwVlu
+	 chyNcjvEzicaZPu4P9JyS60YgPqab2yqW4roBH3IfAOTw+hryPf4xfDgJRFmkEX50xF6j
+	 B/dSesYq06yRuLJUEz0npdCZkNf6uSRariGXJv/hs11r7dLnW2D+BK0PB74lwB62j0iGo
+	 KcT4XqeRMJ0nCwazIRnBcnaYhf2Z5Gw3dBKMI+Ybw5yd7N4cNm/dHMXOMbfBf0Z++E5iP
+	 ZCrjKhVSCwardsGQcVAlFwGANEBD4mUDNRCMG4byxPssZ8v1zZRmr1X0DjUcVoJ+43w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A68F606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A68F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49850606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49850606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MsUKdn5c
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c7445cf85so2441cf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:03:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796166199; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qO/mdJlKsEGDQm2BX1/DfFW5Qwoh1St9ZT54ULZLRLqNlBJqZC0xJ/tBCFCzUxfbkB
-         76vb4pKX0pznYXg5Im5aTeE/SEhn4fSVWP0IfqbiOIHGYQP2DI13MPQTu9zxBtt6R4qK
-         7hdpJ8kigSGbDR1mgr/pf7PzZzh7DbFmFG9wqxl6JKQUNcRuKtlpPNo/hKYIg4FYZyzd
-         jhy6zJx2HxQ8T99Tb7h+clTK2DGTB5mcCTG2jENcGWdCpTLTIC40DD6E7sBOdKMM2JJ8
-         92QGRAXJNvseLq25/ivy3BjtsCmvo52vkb5wiYsicQqHVRfBTmasHbUNr6No9caoHbpV
-         ArsQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eZd+CKwmLAziJu8+jsc8u4JQxno/K9aPdJOD6QwZz5M=;
-        fh=8Xf7YnhAtjphz9eOEqZpoCS+585SHuAiST01+5yLUGA=;
-        b=JAxOL9WObVLQVIMV/COtBPvLu+X7FvE72CeGrPwFXy9XCMVFX3RI4ZfRke9RnJNcdK
-         aMQLg3UxH8hu93+L7q9uS1+BfGNWQMCFv5dMQiVnb8GyQ8eO6J3BGRukLYzZLHfTtm/1
-         T5TjT41rcw7E/bWU2VbAr6g4HmCt6HymfI844m4AYak1/ThZIg2uBnqqbQc7JYKvP/wf
-         VRzPc2URbE1a9TWhZrv4rLAQRHAWlkSRNN2uWbDWQ/0Jk7ZISjFXQKUTvOfraMJ4dTIR
-         ohX8uOnCILAZqHiTeQb1Kafp/lA+irS+O8aCDIMCjzhVReUeOkzpVtKEKi+UKCBziPF6
-         tpAw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796166199; x=1796770999; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eZd+CKwmLAziJu8+jsc8u4JQxno/K9aPdJOD6QwZz5M=;
-        b=MsUKdn5c9hFsso9BafBw0NNpt+yfofuqEnha2Cz4aui5rS8pouaTCIIlc4vFIakXe+
-         g+ouCp0/R1Lk+JGg9PGy1jQ+FEeDpXp62IUcNTawhCIbWt6qBjm4m8Ym8Nu//pROC8uw
-         jr+453048eMtKCJQzawNy+ltG090WL3yMUFBx0plSPwqEqjLwVlVyffBGyyAQeBRmhAY
-         GNDu/PnoZKfyCdi1/pcG9u+bIXtvw1g8e4V4Qj8SOaJxKNgQ19qhch9Zq2mbYps/8sP6
-         QZJkut1dJAQB+RWONuWGPEr2ZwjO9YTSzk7zgkI3zj0dOSaaqZJpFXeCiWJe3gEdS77C
-         muPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796166199; x=1796770999;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eZd+CKwmLAziJu8+jsc8u4JQxno/K9aPdJOD6QwZz5M=;
-        b=H6HiW4bO3OPwgzwdBNfUu8vb1dOtNRl+eAE8Q0KIV4ukUBAZa+7gEDIQT8gYLblLTE
-         Xot1AhdnY36skWMHf5Gv3Ev3EhOCveCFrJBnA7J5q1SgoXyqo72EzUKZ9/ReUk/PfSq0
-         ALRABWAg4N6kBGIydACeXZBpwuVRmYwYN4t5WHTNEHpGW5OI4WqoDhp2CLxTINmu+fXU
-         80kA0M277eCbrCZ+ocotIEovChlttgpSMHF4w3pXVyPVTjN7A0TAXw5RQdR5mN7TIUFD
-         oPHzreAsIn7KD4K7u7YM1OfFCsYd+Advso6mwJ3R2gmD0G/VUrgSxIC7XOYHUATjOp2m
-         qg7g==
-X-Forwarded-Encrypted: i=1; AL+hErHouvVpXOhYnrNrsd670KHvwPzs+WnMNcopVMneaZMrCIbkFs7V8PiYG3ZVRvdYfp9Us+FBaZLwmXWUVzU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SNtxGF11ZX1NMPzSYrEsPXDnhTUN40wPL9aYsO50bONByUR0Y
-	CKvLCWm6B8KIp658tE5TvD+uWrkXRs5olBwlZxuaLyLXSvKdRYPjYFgGEGx/YHxUcogtrNtEeTK
-	LyxM5LsNm17jkf1uyjyjLReYuS1/vHnl8tWLOn+Gv
-X-Gm-Gg: AZFdTZeU6Wf5bMU306M0xNJMioDlB2+N1D1UIhzcbPmJex48+JLFJt8lA4cU1Jk8cqi
-	f7CYoBWzhbPoYswTdUPvz2kJXHRux544NHXGrmQzQZGe60YZAxqNXYcgTs6YZvnYwtctDS29v6T
-	7tB9swD9g2jYBmNsqdSQhrjHhqZmrYTwnz/N5aw3MUmu/z6OCaDqno1VWsU99/AlIOchidrGNjg
-	wcMrbX507QtnuKJAS3rbBZX3DWt3168CzmbhX1HuoyZoZ8v0QFlO3TkWWaw36GR3diwDZ8mGJU3
-	IwG2CuIpfl17bstOT9DN0CacRkZkTR7qOUFRL/FiqH6LhiGHGRc+EicWt1bHhCOuxLIxDxKaYDh
-	wkgPURJPlWCbu9d5zGjYojGjjAdvMdiIpt+dAsHzT7N5Iu7y1SJ6xUekFkYkQGLnD3ey3/xPj
-X-Received: by 2002:a05:622a:4089:b0:55b:ce7e:e65 with SMTP id
- d75a77b69052e-55e1af10c29mr107601cf.12.1796166197939; Tue, 01 Dec 2026
- 15:03:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=HcW/
+	2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=; b=Myr5JBc0Kk/mXD9F8WLA
+	uA/uJAZdFnFNk2WHQ9v6K+iqqT1KLcP+pcc94VM/K/qw3IpI5HF0/uf9PmecKDjf
+	dqRF9vr1MgEAGihg0VYD/cLtwjH5+XdgcOgKQNjjB0bdhDhE5YUp98urro8anPsD
+	3/TNlJy4ErHUaE7MEEYCxND5J0pEgGlqmVmpPaDS4wLg27kjyTQaISo4oDE+5Rzg
+	nyN+d/NGo95luViv1kOF/jt5A6n4vX5FqUPtaheyCGRjpCRTut1HSG0QJZwahVuy
+	OWT+QRcNpXZExaaPiJ2EifJaJqeoVwVGrj2EkG9jSM8vKPgMYfOWasZHAqaetLJR
+	Yg==
+Received: (qmail 486242 invoked from network); 2 Dec 2026 00:05:20 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 00:05:20 +0100
+X-UD-Smtp-Session: l3s3148p1@gel/j5phvqUujnuD
+Date: Wed, 2 Dec 2026 00:05:20 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Chris Brandt <chris.brandt@renesas.com>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH 0/6] i2c: remove redundant
+ pm_runtime_dont_use_autosuspend() calls
+Message-ID: <aw9SsF7wLtCAeOHH@shikoro>
+References: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,117 +76,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org> <aw7zsnRt4sNq3Hqn@gremlin>
- <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
- <b1ccbb99-b796-45fd-8d42-af4a3e0d4788@kernel.org> <CAJuCfpGiQ3ujrcVRRSkHm9rcbWzSWj7bLXrjZ60a0srFJRu5=g@mail.gmail.com>
- <46cdc685-9176-45d7-ab83-ac33cf35b5d5@kernel.org>
-In-Reply-To: <46cdc685-9176-45d7-ab83-ac33cf35b5d5@kernel.org>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 15:03:06 -0800
-X-Gm-Features: Aa3M54paDkMx8rEq-F90lYfvb4BZkhsdjhTf1H67zqb3CF6D5ftnkNNbYgPh8JQ
-Message-ID: <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags for
- PMD sharing
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
-	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
-	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, 
-	Adam Litke <agl@us.ibm.com>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
-	James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, 
-	Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>, 
-	"Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, 
-	"Kirill A. Shutemov" <kirill@shutemov.name>, Sasha Levin <sasha.levin@oracle.com>, 
-	Guillaume Morin <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
 
-On Tue, Dec 1, 2026 at 1:03=E2=80=AFPM David Hildenbrand (Arm) <david@kerne=
-l.org> wrote:
->
-> On 12/1/26 22:01, Suren Baghdasaryan wrote:
-> > On Tue, Dec 1, 2026 at 12:24=E2=80=AFPM David Hildenbrand (Arm)
-> > <david@kernel.org> wrote:
-> >>
-> >> Hi,
-> >>
-> >> thanks for the review!
-> >>
-> >>>
-> >>> Right, it does not block on contention, it is designed to be used in =
-a
-> >>> fastpath with a fallback that would block.
-> >>
-> >> Right ... which is similar to what the hugetlb scenario wants. trylock=
-, if it
-> >> fails give up.
-> >>
-> >> Just like giving up when trylocking the mmap lock fails.
-> >>
-> >>>
-> >>>
-> >>> Completely agree.
-> >>> This patch does not introduce a new trylock functionality. It just
-> >>> exposes an internal function, namely vma_start_read() to the outside
-> >>> world.
-> >>
-> >> I disagree. It exposes a reasonable function for a reasonable use case=
-: try
-> >> grabbing the VMA lock while it is guaranteed to not go away (munmap et=
-c
-> >> impossible). Just like trylocking the mmap lock.
-> >
-> > Ok, you have a point. However, the way it's implemented here isn't
-> > what I would call robust.
-> >
-> >>
-> >> BUT I agree that making this available to other users that might just =
-abuse it
-> >> is not good, and the use case is likely not important enough to optimi=
-ze for
-> >> this at this point.
-> >>
-> >> I'm sure we'll hear about this again if it affects real workloads and =
-I'll let
-> >> all of you figure out a better solution then :P
-> >
-> > Perhaps knowing how the VMA is guaranteed to remain alive in a
-> > specific case would reveal a better API.
->
-> It's hard here: we hold the i_mmap lock, which guarantees for hugetlb PMD
-> sharing that the VMA can't go away.
->
-> That's very very special :(
+On Mon, Nov 09, 2026 at 09:50:01PM +0100, Joshua Crofts wrote:
+> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
+> driver core is now responsible for undoing any
+> pm_runtime_use_autosuspend() calls on driver exit.
+> 
+> Remove the redundant function calls.
+> 
+> NOTE: Some drivers in drivers/i2c/ still keep their calls because they either
+> rely on pm_runtime_dont_use_autosuspend() before pm_runtime_disable() to flush
+> pending autosuspend delays and trigger synchronous runtime suspension,
+> or operate on a parent device rather than the platform device itself.
+> 
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
 
-Indeed, that's quite an unusual way of stabilizing a VMA...
+Applied to my for-andi branch, thanks!
 
-Sounds like this is an outlier and not really a performance-critical
-case (I might be wrong, so feel free to correct me). If we get more
-compelling cases, a dedicated API sounds reasonable. Ideally it would
-include assertions for the proper locks that stabilize the VMA.
-
->
-> --
-> Cheers,
->
-> David
