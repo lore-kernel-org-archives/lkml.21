@@ -1,63 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134730;
-	b=3h2+aMIUaGQmzZ5pbbcuCn8CYpIC/0S9+JafAUeCvbKZSJykgD9qeS1CatJTGR0obNUn
-	 w4LJUaDllAg4AkiQQb2HzqEHHAopTWUnY4u2Z9QxevLvlduH7ODh2Qh5OGutlzWjCb0xF
-	 t1GANmqqD+HDpHz4NTyiKY0+7VecM5DD0Tnz2S/uJiHCRyLG84Nrwkrpf90djL4kJ/EjD
-	 fftwoOFcfESWGdDLMMEnB+lWZ9nIw8o1ap2y5f8gZIjbLB3f3p6SNXMdXapUSosobmqpm
-	 yiSmJZYBOiJuOMZos1hTqggHU798+uskn/1G0oQUpuaIA8desIuP717Gpth34F8GspA==
+	t=1796134745;
+	b=peK53pEOrfqBaM1Hjfcc9ODDPV0GXsw2fwqMq/D0ZEQvWVDC+6fZG2UZShAUTXFdFe2f
+	 DQQhxTT2R11kwpLuEwAwGoQx7H03DUIgA4ewrs3m/ru8neWgZVR/Ome9sNY5cifiYzAUc
+	 u4d8G9GApVJB4d2HblcKslUVfqShFNqLLeDowZqQ/qGzXNMBSn6V9unZqdsQpJMt6VViP
+	 Fk4vizVmhe2W09rIaNW9TG4qt8klt/poefe5O4jeB7Q9vMmM/iTbst1qERvLqenM3AwPR
+	 Z0kmcoiLvkZpclFqxYugy1/pJPu5ZZkwo3NbaR2+/qN6ylkGxTbCKdpH3DPIK9hpayA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134730;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=7fAGQF8oGb5JvrADs58ovvMNZpUkSQAu5OQN6H0aDy8=;
-	b=kpZzmPfDCqJBtAXBnFaLK7AqxnWE2Fyka4fX82Ogo07SDWB0mG2wPORSJYWADXqZMHfT
-	 RIecA1b0aKENEd7urqy5Zptp2JQaeh5UXpjKiegWwr3SL8qtMvbKePjh8nBkw2Rc6x9+9
-	 msDTI7cJY58SoK7Kc0RDik4fUvHj54cJooNvsXrVBZFoduJJNwdXh02to6hDqKwh1D5fJ
-	 B+38UMEgeG6UtQjihrTKFNdyN2oXAuDXe98IqGYOvSoLrnm8M8yHRQJvt4Xt8MVxRiCuM
-	 LhmeJp3ahi8rm5893uh9gj/w+QDx9v3dENgTVwMMMCJiSJVHAy9OcS1pe74h8lExsHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134745;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=QXIPqn37nxMgMkIi+nPXulb89KnhOHp2P9bzW/jHBtFjYAGzOg+VqfU2sRo/UNQt5B+U
+	 deLfSK+i6lkapqx8Xd2PV88FYYdiym2UIUTm0q6GJWf8KFhrrT7G9RfldYZQ9EnAwxBKO
+	 7D+hCrsGCigWQcsHELMfQC+41jO4UAp40xYgXI/lYtRs+0eTxqviUE/SfQlrTJ2UiEp8/
+	 8OdBhfm8FacaEef4DUkI2xIWq2kBadoitvdA6SwmxzosO1NNvKXSrAjXy86xOiSw4fOsr
+	 kxjtU3NG34UXQQGaaNNy3gWY8GtrUjoaEwPgZ8Vce9ZcYWOa2AMJ00LG5zf+VBu4Fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5ED606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5ED606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555DA606A32A;
+	Tue,  1 Dec 2026 14:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555DA606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID; bh=7fAGQF8oGb5JvrA
-	Ds58ovvMNZpUkSQAu5OQN6H0aDy8=; b=TuvsbfjK4+fveA8hY4LNsOaA+pGkFCk
-	rkEPqJd++M7zCNLKjRJWAenjWEWofwwNFKr20Iu5nZxzGTuLYd7BNNlh0NVG7Agg
-	/wkOI5HBgNRecZqzYqllqe5tDlFIGZA7RX4FX95QfGuu5NKf85Z3fMSjyVaxYSkj
-	v06Shis2EiEA=
-From: Shawn Shao <shawnq1@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] exfat: do not free clusters from vendor extensions
-In-Reply-To:
- <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
-References: <20261128082827.3075096-1-shawnq1@163.com>
-	<CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
-Date: Tue, 01 Dec 2026 14:18:15 -0000
-Message-ID:
- <179613469562.187341.7233634806172445094.1796134695.9-1-shawnq1@163.com>
-X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S10
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWruw4kXFy8KrWkJrWDurg_yoW7GF4kpF
-	Z0k3yrWr10qF1UJws7KF48Za45uws5Kr1UG3WDWw17ua9xtr1Iyr1Ik34YvFWku395Wr4F
-	qFWY9a48W3Z8u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3DGnUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzw1fbWsO1y0lgAAA3K
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jf30g45tvzKsk5;
+	Tue, 01 Dec 2026 15:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796134739; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=L282wCmIi3dLX4vGCM2/nnryYgtQxES5zv6zEmiN8EGrtwrCUvOAT+11J57b2aWcUAnAuj
+	B7lr/54ikyClR/0n5mMP4HN9PveAmm3V6Aq7bAnoez1P/Az5ZYMlEsty0Whk+vYgygo4b1
+	GOhDGPhTNP9dy+g9Fg5seb8mhSCB9acJbmnsD4tubIuES79Y/wNW7feHrUVhfJyPQ0nbsk
+	JGLXhJgJbVHRsnvoVCUw1YDTj0eQFsNeNQ32+MX5GOnjHWilX91KUQQbxMCxYB9jOjKDTl
+	ouzuVkWKDNKG9GGhc1BT1Q3bQ1Km0rgWQli8KJQFPlPcNJI8s6zHlG19+eeO4g==
+Message-ID: <8707fa1a4a42139cf0e0e1d6b7d02ace68c824d8.camel@mailbox.org>
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Alex
+ Deucher	 <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter	 <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich	 <dakr@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin	
+ <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
+ <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
+ <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
+ <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Date: Tue, 01 Dec 2026 15:18:54 +0100
+In-Reply-To: <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+References: <20261201091712.716354-2-phasta@kernel.org>
+	 <20261201091712.716354-5-phasta@kernel.org>
+	 <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,119 +87,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MBO-RS-META: 11zbgd6dkzx6u1xdjxrt8sfcr1yc4pqc
+X-MBO-RS-ID: 07862edb557d390d8ec
 
-Hello Namjae,
+On Tue, 2026-12-01 at 15:10 +0100, Christian K=C3=B6nig wrote:
+> On 12/1/26 10:17, Philipp Stanner wrote:
+> >=20
 
-Sorry, I missed your earlier request to use my real name. This version
-corrects the From and Signed-off-by names. The code and the reported
-behavior are unchanged.
+[=E2=80=A6]
+
+> > =C2=A0
+> > =C2=A0	/* When the fence is not even scheduled it can't have spend time=
+ */
+> > =C2=A0	s_fence =3D to_drm_sched_fence(fence);
+> > -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags=
+))
+> > +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->schedul=
+ed.flags))
+>=20
+> That one looks unnecessary to me because we don't really care about the t=
+imestamp value.
+
+You do care, you read it at the end of the function. It's just that
+coincidentally another memory barrier is in between which should do the
+ordering.
+
+I suggest we do this formally correct here.
+Originally btw I wrote it like that because the entire code can be made
+more readable with two helper variables. So this code here could then
+use the new dma_fence_timestamp().
+
+But ultimately your choice, since it's your user whose bypassing the
+API here.
 
 
-exfat_remove_entries() treats every benign secondary entry as a possible
-cluster allocation descriptor.  TYPE_VENDOR_EXT is also classified as a
-benign secondary, but a Vendor Extension entry does not describe an
-allocation.  The exFAT specification requires AllocationPossible to be
-zero for this entry type (section 7.8.2.1):
-
-https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification
-
-A crafted image with a Vendor Extension entry whose AllocationPossible
-bit is set makes exfat_free_benign_secondary_clusters() interpret bytes
-in the extension as a start cluster and size.  Removing the entry frees
-those clusters in the allocation bitmap.  A later file allocation can
-then reuse and overwrite clusters belonging to another file.
-
-The reproducer mounts a small crafted image writable, removes the planted
-entry, creates a replacement file, and remounts the image.  On the
-vulnerable kernel, the replacement data overwrites the original contents
-of /mnt/userdata.  The patch excludes only TYPE_VENDOR_EXT; other benign
-secondary entries retain the existing cleanup behavior.
-
-Validation for TYPE_VENDOR_ALLOC is separate: the malformed entry here is
-TYPE_VENDOR_EXT, whose payload does not describe a cluster allocation.
-
-This requires a privileged writable mount of a crafted exFAT image and
-causes data corruption within that volume.  It does not demonstrate
-memory corruption or access outside the mounted filesystem.
-
-Tested source revision:
-HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
-source version: Linux 7.4.0-rc4
-compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,
-                GNU ld 2.38
-
-console output:
-https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/74a0a85aae35462dfd5cdb8dc1ae87ad9226a32a/console-output.txt
-kernel config:
-https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
-reproducer:
-https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/0f93b4c22ac04f5674776f799e449eef097810b8/poc.c
-patched-kernel config:
-https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
-
-Build the kernel at the tested revision with the attached configuration.
-The reproducer builds its image and attaches it through /dev/loop0.  Build
-it as a static init program and boot it from a minimal initramfs:
-
-    gcc -O2 -Wall -Wextra -static -o poc poc.c
-    mkdir -p rootfs
-    cp poc rootfs/init
-    chmod 0755 rootfs/init
-    (cd rootfs && find . -print0 | cpio --null -o -H newc) |
-        gzip -9 > initramfs.cpio.gz
-    timeout 45 qemu-system-x86_64 -m 2G -smp 1 \
-        -kernel <linux-tree>/arch/x86/boot/bzImage \
-        -initrd initramfs.cpio.gz \
-        -append 'console=ttyS0 rdinit=/init panic=-1 oops=panic quiet loglevel=4 acpi=off' \
-        -nographic -monitor none -no-reboot
-
-To run the negative control, compile with -DMODE_CONTROL=1 and use that
-binary as /init.  On the vulnerable kernel, the trigger reports
-RESULT TRIGGER PASS and /mnt/userdata contains OVERWRITE_PATTERN.  With
-this patch, the trigger reports RESULT TRIGGER FAIL because the original
-data remains intact; the negative control reports RESULT CONTROL PASS.
-
-Do not interpret the fixed trigger's FAIL as a patch failure: the
-reproducer defines PASS as observing the corruption.  The fixed-kernel
-console log confirms that ORIGINAL_USER_DATA_0123456789AB is preserved.
-
-Do not pass Vendor Extension entries to the cluster-freeing helper:
-
-Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
-Changes in v2:
-- Use my full name in From and Signed-off-by.
-
-Thanks,
-Shawn Shao
-
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
- fs/exfat/dir.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
-index 46514b13bebda..3633d33efd5ef 100644
---- a/fs/exfat/dir.c
-+++ b/fs/exfat/dir.c
-@@ -542,12 +542,16 @@ void exfat_remove_entries(struct inode *inode, struct exfat_entry_set_cache *es,
- 		int order, bool free_benign)
- {
- 	int i;
-+	unsigned int type;
- 	struct exfat_dentry *ep;
- 
- 	for (i = order; i < es->num_entries; i++) {
- 		ep = exfat_get_dentry_cached(es, i);
-+		type = exfat_get_entry_type(ep);
- 
--		if (free_benign && (exfat_get_entry_type(ep) & TYPE_BENIGN_SEC))
-+		/* Vendor extensions have no allocation fields. */
-+		if (free_benign && type != TYPE_VENDOR_EXT &&
-+		    (type & TYPE_BENIGN_SEC))
- 			exfat_free_benign_secondary_clusters(inode, ep);
- 
- 		exfat_set_entry_type(ep, TYPE_DELETED);
--- 
-2.34.1
-
+P.
