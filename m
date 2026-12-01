@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088242;
-	b=Ur0gKKC0ncSHYQvHhtYeLFfUdKLvP2oisq0eRP+e/+2i2tjzh/lUgwA/vLmztdHGx8Dr
-	 tde/EXUrZ8ELRyhjSlBwCrbh0IHPxj1tFIlHi/4J/a6krG7n7XrN6hZJwikW9qZPeyCrO
-	 eD1ixFWKo1tYuy45ezTZ3kTf0sqieF5dbVNhenuQoskwroAsP/F9XsT/2cx1lacltUjn4
-	 iMgLn0b+/igDclz4qgJi6Sh63Rc2QCZX40kgaV5S5wNQCZnS9Lv7q3dVWntfLmENr4/Xy
-	 Zt0X6DhsSx0h9KREiWYlfc6XI9ZTeSKJsqJqCYf5CvAduq5c4w4CuWReCEl9b8jaj3A==
+	t=1796088257;
+	b=IMP7LZthd7WrV6JbBBLJpPtBieBdndCk+4FDEMk1Y3bGDbNv8GxMBsDUeWHDl9C/WJd4
+	 obU2p47ONWYTmwRUCMpplD6aIk85ZJ4RKn+deKn+SKzD5U8fl3JhKATk0GudjS9Po+kPn
+	 blNwZtjuMeKJSjEP/OWmZIAjppi3uXnluA7L2CHrG9cxEvT7MfM7ywa0U9Ft56ohKoVeq
+	 1ydCK+5ch/LHS1p6U9AJZywFPLB8dwpYFmK2wNyyb3Fqnt0ZxccMjxpB+hg+iwp897kiw
+	 i3MPvLZ7Ul7T/RBI7rd3bRX2+WcWPnozW2pPnGsfo08+z6BJGEiyMMBz51T0mP861IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088242;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1KMhXL2/woYZ+712uXKqJwFvjJ8XEAnlvjWRoENbHAg=;
-	b=AGJMlO4YvL0z49T6KoZcHHJuhyqSHrtv9wzcyAvJlI+xIR3a8PU72d8NM5iOoksfONJM
-	 hSNzcg1rnMTCBJziFFcJA4B7nyhoLTEK/qaaOYeuB3S3T+/EPpBbXGcT+wkZVxp1uJBuH
-	 I3uMHqg3EalBCSNjLEqnjE6tZwDNYyXe77fU9WYeFR4r/Njz/cRl1pU58irJmBxH/mdSj
-	 nQQcH0AAnfqi99rASE0n7Ubjadou18I8qGg2AI+6Es20FWmmGZW3wpJ6MRIb4xNpuIYwB
-	 YlYmf1hAcxOE/dZLAlagD8ZIE6GvzTH2VT0JfdNI236C8V+q6Z5zTuD7dmekeUEa3Ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088257;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zqtUQroA4E8TXAzbl8ZdxM1+GzPn7tLnvmTuTTpmAyo=;
+	b=brmEneZDZt40uDmrYcnI/vY7m09ZGZHDzep6kJ4hX7ND2vLxAOJ2kNmIx6d/2Jw7yf/V
+	 y1SmJIpZwxVKf/HNacCte6q4Ija7QR3UWlFGsoph6uMOeTf9nLVWA2Rof6yP/+N5c6I0h
+	 zxHFeXkGLgQW2WNhuyNVHBXNTIEmNR01T49fJsaJOyMWGTkxhmCi09kE1eVK5tSQXL6Zg
+	 EiOaKkLcrH5z2BGor0YheDRAW6gef7SZcKYgrH+Ted4SgXtWnDUdjvr6LXgv/c/YRzh66
+	 s4RwwNNAs8HMMFeed2XAT0Ur71m02HjoO3EeO75XwmWS8vOBX2ITQ1ID96761cU9ftw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdsYiW0L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkbNbX54;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACAE0606A31A;
-	Tue,  1 Dec 2026 01:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA35606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA35606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdsYiW0L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE011F000C1;
-	Tue,  1 Dec 2026 01:24:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088242;
-	bh=1KMhXL2/woYZ+712uXKqJwFvjJ8XEAnlvjWRoENbHAg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SdsYiW0LD6DWwWTKJByZSKaChTv6qNqEXmJUaYyxEGgh0t3hgEunj2gRBDiB4C82o
-	 pf4h7ZGm8qbptJTKpV1vC6j+O90d9QUGplu8yO97VDf4aj05w/XlZejdaT+W9a9O6A
-	 zr/9czc0sTdffWVIR7t5VbxC0MZk5xmPJD/5wDQIf623LhH5//jCPYzFN5L9PTmSoP
-	 R3ARMs2hnJCRWZ2r+Wat9jzXQC7+526PygwPu2/7HgsJybBULwF8XSdQEJLObPyWjs
-	 HQpFOB/n4jK60lTHnmMluwnskKkP1JRXH1aHF2cCcZOX+9IAGqufvUkFuYZl82NxAY
-	 cHmNWi4nMtP3Q==
-From: SJ Park <sj@kernel.org>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
-Date: Mon, 30 Nov 2026 17:23:44 -0800
-Message-ID: <20261201012345.120305-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CANOyQmFV+1XDcQhkXuSynXbmqUcnrBNvtRxheVLA_g=nXwUU+g@mail.gmail.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkbNbX54
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BxQlWd/F2BQhMn3VrKHEV6XDgyZT9ZYgDtNRnDv86As=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796088252; v=1; x=1796693052;
+ b=mkbNbX547cScCp7awWxt5wy/1Xo90SHCAgsgxE9L26hU7O5vRdcJhBGZ5aeREar/COA26oQQ
+ u1ABK9Zqv6MEipkSRY/NHBS3cmZk/OXLdK+kk/i+p5upy6R3yy52qe+IF0G+/sxKAk44uHnJufS
+ p8ow5aUm6xbshDtwfeLmjJa8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1c0912320ef521cc;
+	Tue, 01 Dec 2026 01:24:11 +0000
+X-Mizu-Trace-ID: 1c0912320ef521cc
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <60542c18-0231-4473-aa3f-067477f2e945@linux.dev>
+Date: Tue, 1 Dec 2026 09:24:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,42 +58,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] cgroup/cpuset: Drop cpusets_overlap()
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, longman@redhat.com, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+ <ccdf18901e44c405ff5f42475dd901688ecf6f17.1796039668.git.zhouchuyi@bytedance.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <ccdf18901e44c405ff5f42475dd901688ecf6f17.1796039668.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 1 Dec 2026 04:41:01 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
 
-> Hi SJ,
-> Thanks for your reply
+
+On 11/30/2026 8:04 PM, Chuyi Zhou wrote:
+> cpuset1_generate_sched_domains() is the only caller of cpusets_overlap().
+> Call cpumask_intersects() directly on the two effective CPU masks and
+> remove the wrapper from the shared cpuset header.
 > 
-> On Tue, Dec 1, 2026 at 2:53 AM SJ Park <sj@kernel.org> wrote:
-> >
-> > On Mon, 30 Nov 2026 23:25:42 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
-[...]
-> > > So I then tried lower limits.
-> >
-> > What is the lower limits?  Lower minimum age?
-> It's the maximum number of regions.  The minimum age stayed at 120 seconds.
-> > I'm not sure from where "300" regions came out.
+> Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+>   kernel/cgroup/cpuset-internal.h | 9 ---------
+>   kernel/cgroup/cpuset-v1.c       | 3 ++-
+>   2 files changed, 2 insertions(+), 10 deletions(-)
 > 
-> I tried a few limits in this particular setup, and 300 seemed to strike
-> a good balance here.
+> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+> index 5c80f2798825..b1c8f8fc2edf 100644
+> --- a/kernel/cgroup/cpuset-internal.h
+> +++ b/kernel/cgroup/cpuset-internal.h
+> @@ -257,15 +257,6 @@ static inline int is_spread_slab(const struct cpuset *cs)
+>   	return test_bit(CS_SPREAD_SLAB, &cs->flags);
+>   }
+>   
+> -/*
+> - * Helper routine for cpuset1_generate_sched_domains().
+> - * Do cpusets a, b have overlapping effective cpus_allowed masks?
+> - */
+> -static inline int cpusets_overlap(struct cpuset *a, struct cpuset *b)
+> -{
+> -	return cpumask_intersects(a->effective_cpus, b->effective_cpus);
+> -}
+> -
+>   static inline int nr_cpusets(void)
+>   {
+>   	/* jump label reference count + the top-level cpuset */
+> diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
+> index 7c7f2887dfaf..e64bbf181faf 100644
+> --- a/kernel/cgroup/cpuset-v1.c
+> +++ b/kernel/cgroup/cpuset-v1.c
+> @@ -756,7 +756,8 @@ int cpuset1_generate_sched_domains(cpumask_var_t **domains,
+>   	/* Merge overlapping cpusets */
+>   	for (i = 0; i < csn; i++) {
+>   		for (j = i + 1; j < csn; j++) {
+> -			if (cpusets_overlap(csa[i], csa[j]))
+> +			if (cpumask_intersects(csa[i]->effective_cpus,
+> +					       csa[j]->effective_cpus))
+>   				uf_union(&csa[i]->node, &csa[j]->node);
+>   		}
+>   	}
 
-Thank you for clarifying.
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
 
-[...]
-> > To me, unfortunately, this looks like adding too much complecity for unclear
-> > benefit.
-> 
-> Thanks for your advice SJ :)
-> Your opinions are helpful. Looks like blocking merges based on age isn't a
-> good approach after all, and tuning doesn't seem to help much either...
-> Maybe I'll try something else then.
+-- 
+Best regards
+Ridong
 
-Thank you for kindly accepting my concern, and keeping working on DAMON
-improvements!
-
-
-Thanks,
-SJ
-
-[...]
