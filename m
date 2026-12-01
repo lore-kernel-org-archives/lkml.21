@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137692;
-	b=L6yOyvsiMH5PqckxqGQnTJnSJ2VYs9sFHCgx8B6YXN4rMwEJpdzUr7vSwIdZzyxN/0EY
-	 KCwgTTl1PreHyO9y5xLa0G2MKmnminP5uzaB9GRthkyMF8aIR3r+yUobsKDNxlisrlMNB
-	 L1RJJvzJUzYYkZ62KiyV5+dnb/w3imQhC/MBcYFKx9f6PxKXOQL5lCORuZsj8llBfOO6u
-	 +8InjuALfC2VRqs6ruQbqTgcsmJAIFzDLlNc9+6OJL0IIxa/LB+2Zl3qSXOuX7U/8RvVC
-	 UyKq2z38W39i1uL/4tpSCaHZ++T0g/QO4JXQeCffeM9CIhWTKrUbIIglQwuSykXu4rg==
+	t=1796137693;
+	b=o/IsTOhhdLCk4Y7hYOdFldL0H3OprmceyRzjg/UQYt4IirSvWnJm7H/FuNtDOM6sTBZ6
+	 R+eJb1JJsGSseCL2HsUsiEPERQr3CqZRizj9j7xrOo7zOSrmvxaMTI+uO81t826hITUhj
+	 DsdFMcPqROGThsaxyMcxIIPFgfcK7IFN8HJg4rf+901MsWJuWbMnSiTDHYnjKVl5xvsr4
+	 1rSVbStNc4T1VJYEfq6KzTV/OLLP3IIOvmSX3Hi4HrSvEH2p9iwFsp/lK8zfQyWFnui/R
+	 +nuBkB85L1jUknZSOg7UkbdJso7UQBErRZY+GRwLn25Ci9cwfhaVIOZAPYl4Y/dgE9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137693;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=gj+jozYrTzzF5qs/vUxwXgYeGkeqmEb0VemseM0j9zA=;
-	b=ILrXiSRuWykcrwHccPljRzqY6JVREE32kaZhWzvHNHm9cp6KgGc+zdhMsFU66h6BKzsA
-	 xUnSVU9Vm2FnUKBYvkSaL//4Coe1xSkVKEoLznsP9S0CQzV1iRAho4fJXio3amkoGjFev
-	 +ZuJo/+HohHjcx5NZ4XC4yKnYZhAqqnLWBYclyjSVK3nJ4lJosA3TibssmT5oC7pLGojn
-	 yAy5zjiYohewPJaAE+o+6QiavcNJBsNhZm6lzSmqYNaEJoTkLCy6HvDTMFVc9u84KJ7yi
-	 t7nfQr/1FAo3WJS3zWJwOqnivAC2hpiWQzAZ8Iw0O6+HpizyaVFGgySeuBejRsfX6fw==
+	bh=dTaB/lfnKvDQA9HdPQaWb4quIkvC3s2jxOaKawbYZ3w=;
+	b=D4JSm2KvPtTCN4VlQ+ZmS8iFa2N7/r5FloCJDSUVfqF8gUCxtKNtyWSO1C0lKKzZzEIc
+	 xFh1P3GUXd7YoNgxUaEfzLQwlLAeHaTQmkG+20Yl3JUuGQ5JjzIAGdvM4wq8iK9L8HHKL
+	 2n/CPINplbSPwiunUU4nQ2Gmiq+XbbLu87bOwQgNgAXfiQMMCouMYmzAMui4UoNxRXAAm
+	 sDWhve1OrAY3jigxPj84ud5lDfuvTc3vQcB6U+Qw3PYu2hAo9AX35eZdFKHbcBU0Ihewh
+	 sd+c74AEiwHVRfrwMLC+AVrsjiRxnILDJc4UQ+cXCQiD+tT+E3OiHDLDjFwO8gD2A8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ofZwcSXJ;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqLuOo1d;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2C6606A33E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE2C6606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F44606A691
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F44606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ofZwcSXJ
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so9498957a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqLuOo1d
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f074b87307so84369755ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796137691; x=1796742491; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796137692; x=1796742492; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gj+jozYrTzzF5qs/vUxwXgYeGkeqmEb0VemseM0j9zA=;
-        b=ofZwcSXJYgSqC/tVuDFpFdAeUR/EMwP4JwbXLLL2IfuSa+yZcIi0Mj5mOiAdHpC3q/
-         StOiMcp/zbmDLPBetyr8oxapox55o8GoW7O0nWxy/Qgo0GeByUaJp8ZccbkwbWXBJ9dR
-         zKN1RfX5LtbD7RIdyLM4kF31KuO+SsAc/P4qn8RpI45WfS4w0d0EjfdPLCJVSSQQU6be
-         A1WcgEyZZVhNbnRJY4RjIfRVAQszsg+Ww2b+ElRX2TXqPWwuLtZmE0FKlp+Ya3rZPL22
-         a7/24Hn6FJZgmU2j5EqzVvYbYqmnvAGIdXIV80yqgrW7ZrSrCIwwJVzkP9VOMXa0lYhg
-         YYkA==
+        bh=dTaB/lfnKvDQA9HdPQaWb4quIkvC3s2jxOaKawbYZ3w=;
+        b=UqLuOo1dyLK8qFq+dEn0HS7Y700zmbrl3pUCvxSTrDp6CDTPq8b2/jR6rCR8m2FfBU
+         ISYqhb3wQJ2ww+VkvA+1YchMeSPJKOy1FyDzTiXMyUd0Pf19KxTnK/QrRupKnjhrwPop
+         k5UMyGnI2K1f/YJyna+DZWL0eOfOjDI9qq6x739k+XMJy84zkjVPRoQt8urGQGznU+9N
+         jlvJau3GvMt7gL7eq8KG2AkmAGLvQ3XAofl2XJcS8S26VydwN7YPGnaKAq0wVwG02APA
+         xvvko6LL2Ma2acZxv6F3Hd/FNQx+pkd6wUEtZj6GDUq9TUao1fo2Utqe8kOJaQqey2Mo
+         C9FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137691; x=1796742491;
+        d=1e100.net; s=20260707; t=1796137692; x=1796742492;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gj+jozYrTzzF5qs/vUxwXgYeGkeqmEb0VemseM0j9zA=;
-        b=y9/+4Djcs2KeOrE1s1VntiDG4erTBOGvwIGG48MmzOVs+kXKITsOe0EqgpHxc184Lf
-         GhbihqqRg7vJCICJKx6yScur61KHZhESn/r7TpeuGZxDNg80YugKu/+qnCgaGTcmO1+A
-         A4ObVTxxWgnMnfAFir9W8Qa3Qh+ALS13Cr03K+qL3cg9Ide1L8CmKehddmTLzdm/HjuO
-         IzPconGS5IO2Yadw+EWjOf8BWuEc/25nzEH/SGJJyzLAZQFlk4vx2nglXs54qL8cM9Oh
-         ADeywOBZHRdaAAm5AglzpUO43NWXOQsCWgypywPl8kL5MYrajVUwRLI3H6bhslN4DaE8
-         /WPw==
-X-Forwarded-Encrypted: i=1; AL+hErFuHjFg/hZQXp252ETbZ7AMMBR6zNAttIzrYJj6U2LoyQTHqLTuCVLg5L1jIfXlldbju/z4ShHOGCnkN0Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bjcsuMoz9fGttutivE+R1NfVCRCc5Egb4FK+bnu5H2oyPBX7g
-	xb+0YLBRu78zx8v0OBOl7oZgPDXWpjPiN39Q03QdoNguE5JCiS92DQOc4CGz5vqZhuTQZue3yFH
-	qM/bgmkrur0hunqD6SrRzxQ==
-X-Received: from pgak15.prod.google.com ([2002:a05:6a02:674f:b0:cc7:9d5b:c2ac])
+        bh=dTaB/lfnKvDQA9HdPQaWb4quIkvC3s2jxOaKawbYZ3w=;
+        b=FqiqoquyqkxwxHiAPdwgIPKFuY3aMUxQESofWft23qswiVsXuIXLXkzjOBCrvS4XvF
+         2UTuhU9tCwoA58s9XgHpNaXZMM8giFjkcACVSFKduuSPrHjxFx7XgwoTqNmisu4GWnGO
+         QXYfGN7euUwrSIhd+dvIPokxzYG4Gpk2vP5UFSqokcxqevj/Uh5DFvEIRpH3/FXiAXsk
+         CoYLPrRhX7lPu0FXyhgxrabvD00DIIPOuekh5v3VMKbu2pItu0II17fpfAkl0s+QHLp5
+         eR1EZBqHn3AUUYgrvHk1A0OmpDiUFmzqiD+VLoIUl6rzqq8X05xn2T0FH1yBRfrZh8mW
+         dBbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbSTOySCWnZCjAS5EFX3kCUdqpVpXBo9p3l+xmK7IKQ7gxjdUd0zlTsdM8ErUL2d2O7bpyAf1nPkucLU8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PG06VTsDbAH0piyXcUZxcrX72P1PrryToaHJZkJ/sunhTzQCr
+	ttk0lDY+SgXyQ/6iCbeZ4b+lulosGif2ml6Jd9Daf8j6O31uqG4T+vXo8Cmo78HbEp5rGmGiYQp
+	BEnzPNCHUAP2NR6G876UKVg==
+X-Received: from plho3.prod.google.com ([2002:a17:903:23c3:b0:2f0:3f10:25fd])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:8210:b0:3e2:6b5a:fea3 with SMTP id adf61e73a8af0-4014d456becmr42486957637.71.1796137690665;
- Tue, 01 Dec 2026 07:08:10 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:45 +0000
+ 2002:a17:903:3910:b0:2f1:2d37:6e93 with SMTP id d9443c01a7336-2f12d376fd6mr120263225ad.45.1796137691472;
+ Tue, 01 Dec 2026 07:08:11 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:46 +0000
 In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-4-jthoughton@google.com>
-Subject: [PATCH v4 03/18] hugetlb_vmemmap: Leave pages partially HVOed upon
- restore failure
+Message-ID: <20261201150801.2239894-5-jthoughton@google.com>
+Subject: [PATCH v4 04/18] hugetlb_vmemmap: Use vmemmap_update_pte to update
+ in-use PTEs
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -97,116 +97,152 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-When vmemmap_optimize_folio() fails partway through, it rolls back the
-PTEs it has already remapped with vmemmap_restore_range(). Right now it
-is assumed that this rollback will not fail; that is, if we fail to fully
-optimize a folio, it is assumed that restoring the folio's vmemmap is
-guaranteed to succeed.
+set_pte_at() cannot be used to replace in-use vmemmap PTEs on arm64, so
+replace it with a more specific routine, vmemmap_update_pte().
 
-Although vmemmap restoration may never fail in practice, properly handle
-such failure cases now. This will leave folios in a partially HVOed
-state. In a follow-up patch, failure certainly becomes possible.
+vmemmap_update_pte() is used for modifying page table entries such
+that there is a guarantee that no fault will be taken.
 
-In the event we end up with partially-HVOed folios, make sure to:
-  1. Leave the HVO page flag in place. vmemmap_optimize_folio() now
-     returns VMEMMAP_REMAP_INCOMPLETE in this case.
-  2. Free any replacement vmemmap pages that vmemmap_restore_folio()
-     did not consume.
-
-Because a folio may now be only partially optimized, vmemmap_restore_pte()
-only restores PTEs that still map the shared tail page (as returned by
-folio_vmemmap_shared_tail_page()), instead of warning about PTEs that
-map anything else.
+The generic implementation still uses set_pte_at(). Architectures that
+cannot safely update in-use vmemmap PTEs with it must override
+vmemmap_update_pte().
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- mm/hugetlb_vmemmap.c | 34 ++++++++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ include/linux/pgtable.h | 23 +++++++++++++++++++++++
+ mm/hugetlb_vmemmap.c    | 35 +++++++++++++++++++++++++++++------
+ 2 files changed, 52 insertions(+), 6 deletions(-)
 
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index bc1353f03b08..13edae56c7e0 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -458,6 +458,29 @@ static inline void set_ptes(struct mm_struct *mm, unsigned long addr,
+ #endif
+ #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, 1)
+ 
++#ifndef vmemmap_update_pte
++/*
++ * vmemmap_update_pte - Remap PTEs used by the vmemmap.
++ * @addr: Base address of the remapped PTE.
++ * @ptep: Page table pointer to be overwritten.
++ * @pte: Page table entry to write.
++ *
++ * This function is only to be used to update PTEs that map the vmemmap. The
++ * only valid transitions supported by this function are: leaf-level
++ * (PAGE_SIZE), valid-to-valid. The pfn and prot bits may be changed.
++ *
++ * Implementations of this function must ensure that, while the update is taking
++ * place, CPUs will not fault on the remapped virtual address. Architectures on
++ * which set_pte_at() does not guarantee this must override this function.
++ */
++static inline int vmemmap_update_pte(unsigned long addr, pte_t *ptep,
++				     pte_t pte)
++{
++	set_pte_at(&init_mm, addr, ptep, pte);
++	return 0;
++}
++#endif
++
+ #ifndef __HAVE_ARCH_PTEP_SET_ACCESS_FLAGS
+ extern int ptep_set_access_flags(struct vm_area_struct *vma,
+ 				 unsigned long address, pte_t *ptep,
 diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index a4727558cc57..deafbe9b8141 100644
+index deafbe9b8141..8ec80f450123 100644
 --- a/mm/hugetlb_vmemmap.c
 +++ b/mm/hugetlb_vmemmap.c
-@@ -276,12 +276,22 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+@@ -220,15 +220,19 @@ static int alloc_vmemmap_page_list(struct list_head *head,
+ 	return -ENOMEM;
+ }
+ 
++/*
++ * Copy @src into the first page on @vmemmap_pages and return it. The page is
++ * left on the list; the caller must remove it only once it has successfully
++ * been installed in the vmemmap.
++ */
+ static struct page *vmemmap_dup_page_from_list(const struct page *src,
+ 		struct list_head *vmemmap_pages)
  {
+ 	struct page *dst = list_first_entry(vmemmap_pages, struct page, lru);
+ 
+-	list_del(&dst->lru);
+ 	copy_page(page_address(dst), page_address(src));
+ 
+-	/* Ensure updates to @dst page are visible before set_pte_at(). */
++	/* Ensure updates to @dst page are visible before vmemmap_update_pte(). */
+ 	smp_wmb();
+ 
+ 	return dst;
+@@ -250,6 +254,8 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
  	const struct page *page = (const struct page *)addr;
  	const struct folio *folio = page_folio(page);
--	struct page *src = pte_page(ptep_get(pte)), *dst;
-+	struct page *src = pte_page(ptep_get(pte)), *dst, *tail;
+ 	struct page *src = pte_page(ptep_get(pte)), *dst;
++	bool dup = false;
++	int ret;
+ 
+ 	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
+ 		dst = folio_vmemmap_shared_tail_page(folio);
+@@ -257,16 +263,27 @@ static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+ 			return -ENOMEM;
+ 	} else {
+ 		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
++		dup = true;
+ 	}
+ 
+-	list_add(&src->lru, walk->vmemmap_pages);
+ 	/*
+ 	 * Map the shared tail page writable intentionally. A lockless get that
+ 	 * read a non-zero refcount before the remap can still do its cmpxchg
+ 	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
+ 	 * page unchanged.
+ 	 */
+-	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	if (ret)
++		return ret;
++
++	/*
++	 * We successfully overwrote the vmemmap PTE, so the page that was just
++	 * unmapped can be freed, and if we mapped a duplicated page, remove it
++	 * from the list so that it doesn't get freed later.
++	 */
++	if (dup)
++		list_del(&dst->lru);
++	list_add(&src->lru, walk->vmemmap_pages);
+ 
+ 	return 0;
+ }
+@@ -277,6 +294,7 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+ 	const struct page *page = (const struct page *)addr;
+ 	const struct folio *folio = page_folio(page);
+ 	struct page *src = pte_page(ptep_get(pte)), *dst, *tail;
++	int ret;
  
  	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
  		return 0;
+@@ -293,7 +311,11 @@ static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+ 		return 0;
  
--	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
-+	tail = folio_vmemmap_shared_tail_page(folio);
-+	if (WARN_ON_ONCE(!tail))
-+		return -EINVAL;
-+
-+	/*
-+	 * The folio may be only partially optimized, so restore only PTEs
-+	 * currently pointing at the shared tail page.
-+	 */
-+	if (src != tail)
-+		return 0;
-+
  	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
- 	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
- 
-@@ -327,6 +337,7 @@ static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
- 	return vmemmap_remap_range(start, end, &walk);
- }
- 
-+#define VMEMMAP_REMAP_INCOMPLETE 1
- /**
-  * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
-  * @folio:	folio whose vmemmap pages should be optimized.
-@@ -342,7 +353,8 @@ static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
-  * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
-  * the lock must remain held until the final TLB flush.
-  *
-- * Return: %0 on success, negative error code otherwise.
-+ * Return: %0 on success, VMEMMAP_REMAP_INCOMPLETE if the folio is incompletely
-+ *         optimized, negative error code otherwise.
-  */
- static int vmemmap_optimize_folio(const struct folio *folio,
- 		struct list_head *vmemmap_pages, unsigned long flags)
-@@ -374,7 +386,8 @@ static int vmemmap_optimize_folio(const struct folio *folio,
- 		return ret;
- 
- 	end = start + walk.nr_walked * PAGE_SIZE;
--	vmemmap_restore_range(start, end, vmemmap_pages, 0);
-+	if (vmemmap_restore_range(start, end, vmemmap_pages, 0))
-+		return VMEMMAP_REMAP_INCOMPLETE;
- 
- 	return ret;
- }
-@@ -404,7 +417,12 @@ static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
- 		return ret;
- 
- 	guard(rwsem_read)(&vmemmap_remap_rwsem);
--	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
-+	ret = vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+-	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++	ret = vmemmap_update_pte(addr, pte, mk_pte(dst, PAGE_KERNEL));
++	if (ret)
++		return ret;
 +
-+	/* Not all pages may have been consumed */
-+	free_vmemmap_page_list(&vmemmap_pages);
-+
-+	return ret;
++	list_del(&dst->lru);
+ 
+ 	return 0;
  }
+@@ -499,7 +521,8 @@ long hugetlb_vmemmap_restore_folios(const struct hstate *h,
+ 		list_move(&folio->lru, non_hvo_folios);
+ 	}
  
- static bool vmemmap_optimize_enabled = IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
-@@ -528,7 +546,11 @@ static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
- 	 */
- 	folio_set_hugetlb_vmemmap_optimized(folio);
- 	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
--	if (ret)
-+	/*
-+	 * If ret == VMEMMAP_REMAP_INCOMPLETE, the folio might be partially
-+	 * HVOed. Leave the HVO page folio flag in place.
-+	 */
-+	if (ret < 0)
- 		folio_clear_hugetlb_vmemmap_optimized(folio);
- 
- 	return ret;
+-	if (restored)
++	/* A failed restore may have remapped part of the folio. */
++	if (restored || ret)
+ 		flush_tlb_all();
+ 	if (!ret)
+ 		ret = restored;
 -- 
 2.56.1.839.g22a8290db9-goog
 
