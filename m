@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129795;
-	b=rNN45hk++5qAujga2m/w9lZTUyO1C3GeWzows+NTItJRQ8iCkrnF3X9v7enjppX4eREp
-	 X4zhdKvvCSMir97GrvV2FyN8ncr7kxOqTcaCwrnuLcOQp0MhGYUDPxx1fJj/P2/OkWVjD
-	 KRf05dXsuIQjDo99h8JWAmEZqWEnfqvt7EwA29hqF9r8dOHfu/v1GybTtfB5roJMbNoxl
-	 kQYrwxt2fcmBr8msOXnBBpS2MZiqXUlxX947QGIHAX3D/lbfm8Qmi3UGUxakkWIXuI+U3
-	 WvVAbbI18FJEctUfFWc4Q05Jh+cLNRN8GIoAlYjB4EaGex9LOhZ1FcAxS55M7gnfRYg==
+	t=1796129813;
+	b=naLHBiOiE3eBgF9HR2cvvKXIYzTbHyJBWfMv2TUltmi8Kc85UyJjC2odvh3VZFfuOzS4
+	 dy7KhnDawcCu7btGcVL+NfUuh2ujNXYnRrWCJkFWbN3OS3MGonAyT/kO8S9+LKVy+6xH3
+	 HzmjAddmwA53ZEV9m6hrRAe67JCVtWjW/TAF33RAD7anJQ1+q9GHt1qnxGr+Fac0cygH7
+	 CJwyqAUaY09LI0RQ4sbj9GEns+KYWPCCGQhXGVAadGTVJ8QIHCGqhMwkvMBCnP0YGySPH
+	 3ZZB/nXc+1qllyfSIFLcve4wJd2wN13alRFDD//clELfhfx6Q0FBzVh3Ijzo8o08Lrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129795;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cZSqeel/03TSKoXTN+DGqoMjoHwUX3hWXaHKXjpSB+M=;
-	b=g6mGkumVm4Lb05d8Z0chwmD+0eAvI3ybAprBL5ZXnY9X9RiO5xllXH9CgGBGugW3hs5U
-	 OXXNsU/KhtzqJKFrWZUsF1E+NBpTqCS4OeyeWGpB6xBOOZwenCpRKn78XHQlDiziJzFkX
-	 57laT0j4RYC+6C+a9CGh2T0KAxg/ZXFuJokXrpjkWa48QbYZk3/NeeXsGZLCJkz+5Hq3p
-	 YbY0bA75H13B9aRWpibuM3yiMWdpiTh6m2UEkp3sEmTq5UBg81b5B5nU4c4DGNwtUfosu
-	 sjN9vpedJgR6xHYp9u21R4HyuCoa2swWVNA9vdmScoB59S4FdNP10HuOkcTqncu3rxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129813;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=kZMbBrccnLlFq91S5h0HQQAXUkXfARqbz9yPaJ9w0OE=;
+	b=Ni1xvKX/NXHcGjK8sA55wPUZy4wZfnPc4ERZCEhXBKRMSgkBVsHKP4ifgMaHjc5UKM+v
+	 Hs10d+Z4ncpJ9+X4pioMAP0EpMlRUY+R2DG4MQmzDnr049ieHKYs6XlfQekmOR0SLKxI+
+	 /vFGyoQpIJTc17r8BTAjL6dVfMG47rtFb12W7qL34BDk01n+tOHytJ9Axd2Uoaj8xUooE
+	 e2qY0E1e3Yj6Iz2BuPFgsIfXsAYbSTVI2N1+gtxTCh48qAn+gWMhCBsK72UhyA19diLg6
+	 lWM5T1bpfVt0Kq3rqjRVvvT2s8rL0LCcVQyBPSpWGMwChaSHDEwkqyZGOTvEuA8wEPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtmNtgIo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6MuluAE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0029E606A31A;
-	Tue,  1 Dec 2026 12:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A022606A31A;
+	Tue,  1 Dec 2026 12:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtmNtgIo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B61F1F000C1;
-	Tue,  1 Dec 2026 12:56:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6MuluAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869431F00897;
+	Tue,  1 Dec 2026 12:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129794;
-	bh=cZSqeel/03TSKoXTN+DGqoMjoHwUX3hWXaHKXjpSB+M=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mtmNtgIoUdvVXZGQhOVK7XlBo9qpsacw9WVoqBIM+HrQu0nIxPG430io0UkX3tF2l
-	 s60e4mCZK0nhDkg8SEkl8ah/lMZLozm/eS8uiERpS7HC1J7N6KHJhOGCL+YQY8CsPd
-	 NR2b0hWttFXXLusMLwdZrjIqgXUoJQsVlXQEgemxd33Z9rbc01tpHj1rcy8uo64mhk
-	 IX544o4pLRlWuJ82csyhOzmiJMIBtDukfus0wXlZp886HtHYkj89KZ7C8pV6P1ZA3T
-	 rGV+c1ZXvUusQ15gnGfqQwFjp7pfjXK/DYtL5j6IFNcixO4kEUhnvrgROoee7vNCMG
-	 ROyQQ5O1zckOQ==
-Message-ID: <1482eb78-0306-4d3a-9ada-c699c6a32cc0@kernel.org>
-Date: Tue, 1 Dec 2026 13:56:31 +0100
+	s=k20260515; t=1796129812;
+	bh=kZMbBrccnLlFq91S5h0HQQAXUkXfARqbz9yPaJ9w0OE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=S6MuluAEhCqa1dHGG/BsJ5P3/CNIRknPp+Qi71uTvzZcDV+EwJcUEGtR4r5QA+CKq
+	 2gzC7olIhfCnxqxkMXUNAG+HxwV5ACu1o3t9e3gRpJCaofHcDauab06EJgM1s/KqGm
+	 fqydYCZLK4WwJ1dax2FwKx9lSTsTTph46MUCLEnrr7WvDCAylj/cGLGXjgbcKywjQh
+	 wWk6NSU+rdL2FjtYsBdG1l3u6TlvvIK5aKpAPjHZuEpNQ9Sh8+UIiRQ6f2BCYlam1B
+	 1yCsb8CRgrFMlWtHeAXuwFFuHH82HCx/oYDZeHXrf022fX5CnX46TXYOZgegtVGXTP
+	 XrBfxoibub3nA==
+From: Christian Brauner <brauner@kernel.org>
+To: Oleg Nesterov <oleg@redhat.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Henry Martin <bsdhenrymartin@gmail.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261123091329.3658965-1-bsdhenrymartin@gmail.com>
+References: <20261123091329.3658965-1-bsdhenrymartin@gmail.com>
+Subject: Re: [PATCH] signal: initialize k_sigaction in sys_signal()
+Message-Id: <20261201-stadt-beehrt-tarnt-fa3990bfee74@brauner>
+Date: Tue, 01 Dec 2026 13:56:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,55 +59,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] media: v4l2-common: add V4L2_PIX_FMT_Y10 to
- v4l2_format_info
-To: Quentin Schulz <foss+kernel@0leil.net>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Michael Riesch <michael.riesch@collabora.com>,
- Heiko Stuebner <heiko@sntech.de>, Bryan O'Donoghue <bod@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- Quentin Schulz <quentin.schulz@cherry.de>
-References: <20261102-v4l-y8-y10-csi-vicap-v2-0-0a4149d96dae@cherry.de>
- <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261102-v4l-y8-y10-csi-vicap-v2-1-0a4149d96dae@cherry.de>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-04696
 
-On 02/11/2026 21:22, Quentin Schulz wrote:
-> From: Quentin Schulz <quentin.schulz@cherry.de>
+On Mon, 23 Nov 2026 17:13:29 +0800, Henry Martin wrote:
+> sys_signal() builds a struct k_sigaction on the stack and only sets
+> sa_handler, sa_flags and sa_mask.  sa_restorer (and, on sparc,
+> ka_restorer) keep whatever the previous syscall left at the same stack
+> slot, and do_sigaction() stores the whole struct into
+> sighand->action[sig - 1].
 > 
-> Add Y10 format to the v4l2_format_info table.
+> A 32-bit process can read sa_restorer back through compat
+> rt_sigaction(oact), which always copies it to userspace.  The leaked low
+> 32 bits are stale kernel stack content, in practice a kernel text return
+> address, so the two syscalls reveal the KASLR slide.
 > 
-> Co-developed-by: Michael Riesch <michael.riesch@collabora.com>
-> Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
-> Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
+> [...]
 
-Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Applied to the master branch of the vfs/vfs.git tree.
+Patches in the master branch should appear in linux-next soon.
 
-Regards,
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-	Hans
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-> ---
->  drivers/media/v4l2-core/v4l2-common.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
-> index 11ab684024c54..8d5020e3d5e2a 100644
-> --- a/drivers/media/v4l2-core/v4l2-common.c
-> +++ b/drivers/media/v4l2-core/v4l2-common.c
-> @@ -333,6 +333,7 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
->  		{ .format = V4L2_PIX_FMT_YVU420,  .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
->  		{ .format = V4L2_PIX_FMT_YUV422P, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 3, .bpp = { 1, 1, 1, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
->  		{ .format = V4L2_PIX_FMT_GREY,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-> +		{ .format = V4L2_PIX_FMT_Y10,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
->  		{ .format = V4L2_PIX_FMT_Y12,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
->  
->  		/* Tiled YUV formats */
-> 
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: master
+
+[1/1] signal: initialize k_sigaction in sys_signal()
+      https://git.kernel.org/vfs/vfs/c/792614349ea5
 
