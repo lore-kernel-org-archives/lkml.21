@@ -1,114 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154208;
-	b=HvvHo56+BuzKjmQRpwRsaLiwhaRPyLZaZzqeJ56tYZWt6/S5a7vr8VzLJK+MpZYz1Kbm
-	 MhPc4Cne/ksCMfmaJZ8x3pdylS/zy8IdR6Q/s/RpMkU7VBZrxQTyJjTvURk0kgjdrR04e
-	 hlel6z+LxqvzOLoYuXX0hFJAx7sr/a6xHaDFvTGtz/cZUsO/IbdW9W5Q8fIIMPny/FORM
-	 g5TLC/Drl4OwDJz8Jt0E7BhB5yPgLK7Lcbq5FoGTsw4oE1+/J4dl0DgYRiPSCXJIRcDFx
-	 lmRtUpHM+HZbRCoJBfUjA+tjPCZdTRVD2KI0cXoVdQOGgNxgn5nF+kh86hdOYj6RtkQ==
+	t=1796154285;
+	b=TN+ohT499uxqbazcQUXisylE0Mkixs1sOw2GsFRPdSLXaWvYBUaVAfaYbaBDy/bEWuZY
+	 ntabQMAU1iCw0zbHCPuMMYEHeqVJrPhQww/49x8TBpYdF9S9DkpUGu0AQJ8Pdaa0h4nDU
+	 84cNtW08HMlGFLPWeDbTVehKl2kWTak3E0u6ilhgh1dj9sRIe9pe13afBsReYYIIot5hx
+	 pJVt3YsPz2/vhKcvuVjskyewLovvGPgcE1Vhzmh5ULUaHXVDxU2hHTEJHVGIC9WYmNrCz
+	 Q0mrSyJjKwEIbYUAWgSfbkwY+7CoNwEetV41Ww+0qKl8fSd4uPe3JZQ8/5wNQiQmhmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154208;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	b=dgCcqMAukJBkHIkNK8FuZve0+wiCrUuGNODgZ0ebiG3iZQY5vmpVY/A4S1E9ZI1jfR7t
-	 AZHGJwjVIWPQJeAmsjdW9KhVvdKR6GhTCIf7y0YjuMCkzWaOwd4GCpQ6PDPsoA5zFumVx
-	 +6yVvamrhmoTTWTacq34B39aSnc4uA1UCjTmqVb7yDmhfvGgD7ArZh1OyGM4HQoXfKjlV
-	 IYedG2Cxc1YJWxdR4hIvD6+0dGjF9GUpKB615iKa0w35anfzq5XBDelnJ5UhudPw1Zrbu
-	 9B4YwyGm+uhqGP6qhc6qB7CO5u869JNWnzJcPzlXPMSQPC6zVFXjCcDdVak5KC+dF4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154285;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=0HNJQbCiUscf9CGahkTFucuhC1Aa6+UWYRXWkJR/J6M=;
+	b=dsZmq/+YqbzEBlUEWzbNkYDUtk2Ww+PshA6PW0Bfy7Mo+Arbz0tJ3fF2V/rnFPs/ykzy
+	 djpfB8rM1TWfsjbn4AVGWMuseIV2+oFEGTb0EL5sQmQsFgYUwwALAznF5vrPMAOIbkEKE
+	 PJ1S33fD7HWzi/NuS9tvAdGXmhuIrQsNoB02tqNi6tcMiybnrFZfCNF3DOSQxU0E5PuuB
+	 Q500xpDuh7S91IBrKH5nXFKSxFfsi1SDH+KYjtiyVASKpCfzoj77LHeVkQ0kcEWuNQLTy
+	 0yhZoMQMoFoei2TaG4dr6uJQ0dDjv8DpzAJbX+/8IxBVpxjVOI7qRYhRJyM/Arojm9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0SVeqD1w;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AAA93606A325;
-	Tue,  1 Dec 2026 19:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497A6606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497A6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci7T5sfP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9CE4E1F00893;
-	Tue,  1 Dec 2026 19:43:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154208;
-	bh=JW68l1/5MVOhPxBDlZ9oEshxbkYxqyrFGPb/psZAvio=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ci7T5sfPTa6llATWE1224ipHnnJrclApYSznYAkJx/ZTTW63pyOypgTNDRLTvxiHa
-	 OONghuVcG4HYI0iM2wIfpJWdVKpKC3bJpCI7JG//bTMMfYZrcimNvEvyEZpXqVGNCD
-	 sq9XdZhS0Nh/OY0dWHxztRb+a1tuJ0uTOAs/yxIuSaLRyPKbpcVR/j3QvgnkPX0PcM
-	 mrCOe/qKGNrsWDVsQw0Jh9pU833Fj660ku4NYOBYmPq9eLQrpW5AxXAXj1ia+5DA2O
-	 wb0v3VI8fplxOgAt2veLOAHQ9WZKHfXPokWv0EOUkaSkMqnn5pzJA+fEgCDBFGZFnC
-	 MCjO0YEyxxa1Q==
-Date: Tue, 1 Dec 2026 21:43:24 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 28/29] selftests/nsexec: Add nsexec test suite
-Message-ID: <aw8jXJlRe0KG2NAp@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-29-jarkko@kernel.org>
- <aw8gLX1GWGqcUI7h@kernel.org>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0SVeqD1w
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id YT77xa82N4vCDYTmNxKbDc; Tue, 01 Dec 2026 19:44:43 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YTmMxe7g0Sgq1YTmMxx44I; Tue, 01 Dec 2026 19:44:43 +0000
+X-Authority-Analysis: v=2.4 cv=c8KrQQ9l c=1 sm=1 tr=0 ts=6b0f23ab
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=pGLkceISAAAA:8 a=_jlGtV7tAAAA:8 a=FEOlrjFwxOxTNPX0PKkA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=0HNJQbCiUscf9CGahkTFucuhC1Aa6+UWYRXWkJR/J6M=; b=0SVeqD1wFNXF
+	xyxBLmx4fdj57c4NzjEbc93yr+NUJh3Ofmkf5bj8Yl2jniSUL1XZlfeFNEI736LN6JCCPb29dcRcK
+	FIVzpTAmKjOMEuKD6nRjUFAk1Bqzk8w9pcUTENBSQl1SLlnr9a1QnZxJUd9hV87+hc8YgO6Gv+tQf
+	GgDA9Z94WqIoUlvPvajrOYNkN2uYoYGCR/yEMeO6AAfwc6W2sIPOWGBDdIXM0f2lIeJtRE7LYvPOL
+	bdHir1CgUn4zw0OQ1rGbCJgLhe4r3TKL3LTgzfvuTLm3BDmr74KzhEF8Q2qBRLkmOnnHcnDL3N5zR
+	Q4TOMcJz85oGS92QRO1ssQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47052)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYTmM-00000001VES-0hCM;
+	Wed, 02 Dec 2026 01:14:42 +0530
+Message-ID: <0cb20041-13a2-4b10-a019-facefe8d18ee@roeck-us.net>
+Date: Tue, 1 Dec 2026 11:44:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,55 +77,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8gLX1GWGqcUI7h@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Ian Rogers <irogers@google.com>,
+ Matti Vaittinen <mazziesaccount@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+ <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+ <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
+ <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+ <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+ <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYTmM-00000001VES-0hCM
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47052
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 11
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBJYpDP071VB3WivDmTiPcZszXd0XK4OPbP9xQ6S+6/Nj0ticKOAByajmYj2leCjzlaskXutKYtFzDdAtUshmMvVej2OpOMC68+AUMxsT8BpUFS6Tr8b
+ AExWa8/a9VmLTV4cxRI4t/7+3cVd51iakVQ8mriK/Df0KKN7I3byO4YpAhnsjR89USxrfKZFEK0yY24Qt4efzSC5t4KCVmrwAbF06hvNhPvfrsGXK3EBPQ80
 
-On Tue, Dec 01, 2026 at 09:29:53PM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 01, 2026 at 05:10:00AM +0200, Jarkko Sakkinen wrote:
-> > Add a model-based stochastic kselftest suite for nsexec_open(),
-> > NSEXEC_GET_NSFD, NSEXEC_SHARE_NSFD, waitid(P_NSEXEC),
-> > pidfd_send_signal(), userns_set_idmap(), FSCONFIG_SET_NSEXEC,
-> > MOVE_MOUNT_T_MNTNS, CLONE_INTO_NSEXEC, and Landlock namespace
-> > mediation.
-> > 
-> > Drive lifecycle, ID-mapping, mount-tree, multi-cell supervisor, and
-> > Landlock scenarios from a seeded choice stream against a reference uAPI
-> > oracle. Each case is a pure function of the seed, scenario, and case
-> > index, and shrinking is bounded by attempt count, so NSEXEC_SEED and
-> > NSEXEC_CASE replay both a failure and its minimal trace.
-> > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> 
-> I'm dropping this if there ever will be a new patch version (no need
-> for new for the time being, it's as good as it gets for PoC).
-> 
-> What I'm doing now instead is a separate project called ucellsd. It's a
-> daemon with libucells + seccomp_unotify runner. ucellsd traps directly
-> Cells kernel uAPI and offloads the syscalls to the daemon.
-> 
-> The daemon provides both stock kernel and nsexec code paths for the
-> sake of enabling tri-comparative testing.
-> 
-> This way can leave this patch set as it is while at the same time having
-> tools for testing issues reported for Cells patch set against my
-> implementation.
-> 
-> The other option is to let this just rot, which would be viable if I had
-> to take extra length maintaining this but with the new daemon I can
-> gradually improve with a low effort.
-> 
-> For the sake of full transparency I'll also write down the lore links of
-> addressed issues and add them to the next version of this patch set;
-> just in case if there would be a next version.
-> 
-> It's an asymmetric advantage but on fair grounds as it inherits from the
-> author-chosen complexity and fluidity properties.
+On 12/1/26 10:02, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 9:43 AM Matti Vaittinen <mazziesaccount@gmail.com> wrote:
+>>
+>> On 01/12/2026 19:19, Ian Rogers wrote:
+>>> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>>>
+>>>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
+>>>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>>>> try_module_get(NULL) succeeds without incrementing any module reference
+>>>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>>>> while the watchdog character device is open.
+>>>>>>
+>>>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>>>> require_explicit_initialization attribute.
+>>>>>>
+>>>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>>>
+>>>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>>
+>>>>> Thanks a lot!
+>>>>>
+>>>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
+>>>>>
+>>>>
+>>>> Possibly, either by defining a macro such as DEFINE_WATCHDOG_OPS,
+>>>> or by moving ownership out of watchdog_ops (no idea though if/how
+>>>> that might work, and it sounds complicated).
+>>
+>> I was thinking something like renaming
+>> devm_watchdog_register_device() to
+>> __devm_watchdog_register_device()
+>>
+>> and adding a macro
+>> #define devm_watchdog_register_device(...)
+>>
+>> which fills the .owner with THIS_MODULE and calls the
+>> __devm_watchdog_register_device().
+>>
+>> Not sure how big of a hassle that would be though.
+>>
+>>>>
+>>>> It might be simpler to just add a check into the watchdog core
+>>>> and ensure that the owner is set when a watchdog is registered.
+>>
+>> I was considering this but if I understand it right, omitting setting
+>> the .owner is legitimate when driver is built-in. I couldn't figure out
+>> how the core could check if driver doing the registration was built as a
+>> module.
+>>
+>>>
+>>> Hi Matti, Guenter,
+>>>
+>>> Thanks for the review and for applying the series (and fixing up the
+>>> extra Fixes tag on patch 1)!
+>>>
+>>> For preventing missing .owner in struct watchdog_ops going forward:
+>>> __must_init (wrapping Clang's require_explicit_initialization attribute)
+>>> just landed in driver-core-next / linux-next for v7.5:
+>>> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+>>>
+>>> Once that reaches v7.5-rc1, adding __must_init to
+>>> struct watchdog_ops::owner will catch any driver that omits .owner at
+>>> compile time on Clang 20+, including built-in or unprobed drivers where
+>>> a runtime check on registration wouldn't catch a NULL owner. I can send
+>>> that one-line follow-up patch once the macro is in mainline.
+>>
 
-I'll also add Cells in-kernel backend. Then it can six-comparative
-testing, which useful even in the case that Cells for whatever reasons
-is the way to go.
+Please do, and while at it please also mark `start` as mandatory.
 
-I.e, you can compare Cells against Cells.
+>> Does this work if there are drivers which can't be build as modules, and
+>> which are omitting the initialization (assuming that's allowed)? If yes,
+>> I am all for it. Do you know if there is a gcc equivalent?
+> 
+> Sadly there isn't a gcc equivalent yet. With __must_init you can't
+> omit the initialization but you can initialize to NULL, which at least
+> requires a conscious decision that you want to omit the
+> initialization. You can use __must_init on structs in kernel and
+> module code.
+> 
 
-Br, Jarkko
+I am really not concerned about watchdog drivers which must be built into
+the kernel. AFAICS there are two of them. One (MPC5200_WDT) is not using
+the watchdog subsystem, and the other (RTD119X_WATCHDOG) already initializes
+.owner. THIS_MODULE is NULL for drivers built into the kernel, so
+the worst additional burden on driver developers would be the need
+to explicitly add ".owner = THIS_MODULE," to the driver.
+
+Thanks,
+Guenter
+
