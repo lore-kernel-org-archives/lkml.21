@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167585;
-	b=271EPS0eipp16lfMA2Hbrr5YZsMJPlZThaSj7sjBob0KDTwmlhNoZULG6Oc70zmvDt9A
-	 FV8DCZghUGn7e3HKlBwjJt80GsSArRy3HjvQdp3c096YB7JL/PFZlxZhLKR2snEWomJxg
-	 gRXWWjqOUeUK2o7BzmG76LW8t7AJdOHhHxCBcue53Q5QhWHNfQgTVjxljbTl7hCdm3Wzb
-	 LPTRDHUBdPzzDxAJ3f6pKHcfNMahVsKFcX7pVgmR9UrvZUlbjtSupCC9lUX8xrzHXpR2H
-	 Q7wNDt/4BxMyzTMREqEqyE6D17KImAenM0eWuVGctxYFiWrTS0C1HzkuZq6fVlsaphQ==
+	t=1796167588;
+	b=hAF338oTlCG7uZ9ffvlJReMttqsfleBtsc8bugmqOkL0Ax8XwmH3Gu+SS8o6D47/LQds
+	 VDk6w3sAsBqYQE+jOIturHE0HQSFDDnI9sgxjsA//fz31/YqaCmyOOokmDc/U9GhhQwKR
+	 fqSpJm+capOl72zNod6p95aBWFGKHDkoInY1KGWLh4ul1UrtCax+NhoyCU/3WUdEnVU/V
+	 h2rKjXgWZxglE3TwtHJtNVfbXp6/83w/cnWf2fOg+u9Sla7YyCV6WEiXwogYPxvZf8J0R
+	 k3UO9Bmx2qQmZKfxC54ggiokJDuwZUmFBXlB/F/RBPccsqY3X7AG1ZHMiq57Irwe/Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167585;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5zRVrVZ7i27HN42605htVZEPtB9SVDfz6rFgfbAU6HY=;
-	b=3T0isfv8+iSra9aeV9aue3F/1dEYgfhlpWQDWwAqORo4iJVTZj/XUFxxzmqsbKEcsP7A
-	 eAtTG0TRC2mUm/LsHkRL6Yq5NIKi0iWUCjnxPISrFsB7m8+i+il7P/3qG1vHLROl830EI
-	 i8vuVEHtqzeXLv7S0f10Q65AHHabegwEwkqfTLUFmHuplIpfJTVdp4K/mJlr1OjnkBvl3
-	 7wwGhT3uVKcwHGl3tOeYjQN5Bfcf1WqUaN7iDTzmupdl3H/xBVkHJb/rMsvVgpkgIS73u
-	 H15GaXbdlXZUaiXthyXmW64CLRxffOudz3efGha46usKsQ9f1YK+G8zrr650nD3n/Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167588;
+	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:X-HE-Tag:
+	 X-HE-Meta;
+	bh=3mesk48U1rk1hPLVingmtq7cusN4xSNpnaGV8fXlguw=;
+	b=aJlJb3EDd7COJHuKcOiU88BHlu0qcnCqxx79SVVDhhgumgOm5Fvdb8dje4QnBvoPfb+U
+	 LU9x1mTLec3MxEB8R8qmhznTdklFhtOPOyDTCqzXim9Va2sFBlmTZh0r77DE5BTac72GB
+	 M11qYiE/uOaHMDiZHFiI4SchmOTnKWi5ULtrW2SqPNYiYOdATJ4mDEI37/48Q7A+PHUHM
+	 y15Yo7RZkgRJUbf5L8egAcCn3DDlP2tnh+SDnx+PIy+k9RjVYK10hrcH0B1N+OhhVG2YT
+	 IYvEUDLbm3sePrnDfsvBmXwLEJJaNfyYAbcjV9nMYN+wScmbZgmwUG/MwcIcS99vKUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXZi44kK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=perches.com;
+	spf=pass smtp.mailfrom=perches.com;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60E1606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:26:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXZi44kK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647A11F000C1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED300606A69A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED300606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 8FEF012011D;
+	Tue,  1 Dec 2026 23:26:26 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf02.hostedemail.com (Postfix) with ESMTPA id A9CBD80011;
 	Tue,  1 Dec 2026 23:26:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167585;
-	bh=5zRVrVZ7i27HN42605htVZEPtB9SVDfz6rFgfbAU6HY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HXZi44kK8P0O+UQc1I4APx0nWxYY5aUCf5AI+HmZY9iaeTWeEnXxWop6aNQSQiET1
-	 HrV+qnnvbBtJfPTe+XU/isgaQH1R67g6TBx0vWCorYdEQEMPIv/zFuAxgsFQLz8EGq
-	 r13kQwMNiJRKZPH3XEs2d+InrPPZgDcb7bXwat1oudl5Z7Xa0VediLRBFDE8+z5Kwk
-	 YT9fitnd6D2c8JHNowexKP/ddmehKBTEQomF6XjAJh78osjgFDmY74bywaMcazIx2H
-	 /GqyC/Svgk/aDZ/Af37cdTALXyXCXgTRUnvle60ryF0Imel8iPlcwea5JTeCoFAJqt
-	 rsCynAiRjEoyA==
-From: srini@kernel.org
-To: gregkh@linuxfoundation.org
-Cc: linux-kernel@vger.kernel.org,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 3/5] misc: fastrpc: move ADSP duplicate session creation to the driver
-Date: Tue,  1 Dec 2026 23:26:01 +0000
-Message-ID: <20261201232603.537558-4-srini@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201232603.537558-1-srini@kernel.org>
-References: <20261201232603.537558-1-srini@kernel.org>
+Message-ID: <b48558113d26d124b0a9f71349d79b907034ac5a.camel@perches.com>
+Subject: Re: [PATCH 00/10] Make checkpatch faster
+From: Joe Perches <joe@perches.com>
+To: Bart Van Assche <bvanassche@acm.org>, Andy Whitcroft <apw@canonical.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 15:26:23 -0800
+In-Reply-To: <cover.1796165270.git.bvanassche@acm.org>
+References: <cover.1796165270.git.bvanassche@acm.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,105 +57,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: A9CBD80011
+X-Stat-Signature: smy1ogpxfairnqhtwrwzcm1omtih49rm
+X-Session-Marker: 6A6F6540706572636865732E636F6D
+X-Session-ID: U2FsdGVkX19dSXAjSXmBHp3MH4p+5+vRlHEOtmBakss=
+X-HE-Tag: 1796167584-195506
+X-HE-Meta: U2FsdGVkX1+t9IMXAmo+T1zlI6mRmN9vg9S/kCwxSHI4QiPLy6jtxq5tJIYl1BYliZ888kXRcp585U16RTntDqoZ7vVmLlCUG0xYhQLr5cvifrWpOv0COzmaq8lXjf0EanB8+7ZS1+x0Doj+wqFr8KDdIp+zBCEwoyzGk9Bu7jnXxK0nUEga6iifDO5NiQ50osIXThReU2B1vJxkjNHOhekkmMVC9pjfwL4nOeoLcbJhC2CAGbdIab34uXM2sBRxo0Acet3QxLms7bhbxNspEpETHr2XRZWWc24Jp08944wS8SL7D3aRrIpYQq9B71Uo
 
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+On Tue, 2026-12-01 at 14:53 -0800, Bart Van Assche wrote:
+> Hi ,
+>=20
+> LLMs tend to run checkpatch often. This patch series makes checkpatch abo=
+ut
+> twice as fast and prevents that it slows down LLM-based workflows
+> significantly. All then patches have been generated by an LLM.
 
-For ADSP, only a limited number of FastRPC context banks (CBs) are
-available. Each CB supports a single session, which means only a few
-processes can run on ADSP simultaneously. If all sessions are consumed
-by fastrpc daemons, no session remains available when a user application
-starts, causing the application to fail.
+All these?
 
-To work around this, qcom,nsessions = <5> was set in DT to duplicate
-sessions inline during fastrpc_cb_init(). This policy does not belong
-in DT and should be handled at the driver level instead.
 
-Remove the qcom,nsessions DT property read and the per-CB duplication
-logic from fastrpc_cb_init(). After all context banks have been
-initialised in fastrpc_rpmsg_probe(), append FASTRPC_DUP_SESSIONS (4)
-copies of the last successfully initialised session for the ADSP
-domain.
+>   50 recent commits, tree mode:     11.1 s -> 2.4 s
+>   checkpatch -f kernel/sched/core.c:  8.1 s -> 4.1 s
+>   checkpatch -f fs/btrfs/inode.c:     8.7 s -> 4.2 s
+>   checkpatch -f ufs/core/ufshcd.c:    8.7 s -> 4.3 s
 
-Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
----
- drivers/misc/fastrpc.c | 33 +++++++++++++++++++++------------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+Nice.
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 811aeeb181f6..1d4a0d268bf1 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -35,6 +35,11 @@
- #define CDSP_DOMAIN_ID (3)
- #define GDSP_DOMAIN_ID (4)
- #define FASTRPC_MAX_SESSIONS	14
-+/*
-+ * Extra ADSP sessions duplicated from the last CB, as each CB supports
-+ * only one session.
-+ */
-+#define FASTRPC_DUP_SESSIONS	4
- #define FASTRPC_MAX_VMIDS	16
- #define FASTRPC_ALIGN		128
- #define FASTRPC_MAX_FDLIST	16
-@@ -2465,7 +2470,6 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 	struct fastrpc_channel_ctx *cctx;
- 	struct fastrpc_session_ctx *sess;
- 	struct device *dev = &pdev->dev;
--	int i, sessions = 0;
- 	unsigned long flags;
- 	u32 dma_bits;
- 	u32 sid = 0;
-@@ -2475,7 +2479,6 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 	if (!cctx)
- 		return -EINVAL;
- 
--	of_property_read_u32(dev->of_node, "qcom,nsessions", &sessions);
- 	if (of_property_read_u32(dev->of_node, "reg", &sid))
- 		dev_info(dev, "FastRPC Session ID not specified in DT\n");
- 
-@@ -2495,16 +2498,6 @@ static int fastrpc_cb_init(struct platform_device *pdev)
- 	if (cctx->domain_id == CDSP_DOMAIN_ID)
- 		dma_bits = cctx->soc_data->dma_addr_bits_cdsp;
- 
--	if (sessions > 0) {
--		struct fastrpc_session_ctx *dup_sess;
--
--		for (i = 1; i < sessions; i++) {
--			if (cctx->sesscount >= FASTRPC_MAX_SESSIONS)
--				break;
--			dup_sess = &cctx->session[cctx->sesscount++];
--			memcpy(dup_sess, sess, sizeof(*dup_sess));
--		}
--	}
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 	rc = dma_set_mask(dev, DMA_BIT_MASK(dma_bits));
- 	if (rc) {
-@@ -2830,6 +2823,22 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		goto err_depopulate;
- 	}
- 
-+	if (data->domain_id == ADSP_DOMAIN_ID && data->sesscount > 0) {
-+		struct fastrpc_session_ctx *last_sess;
-+		struct fastrpc_session_ctx *dup_sess;
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&data->lock, flags);
-+		last_sess = &data->session[data->sesscount - 1];
-+		for (i = 0; i < FASTRPC_DUP_SESSIONS; i++) {
-+			if (data->sesscount >= FASTRPC_MAX_SESSIONS)
-+				break;
-+			dup_sess = &data->session[data->sesscount++];
-+			memcpy(dup_sess, last_sess, sizeof(*dup_sess));
-+		}
-+		spin_unlock_irqrestore(&data->lock, flags);
-+	}
-+
- 	return 0;
- 
- err_deregister_fdev:
--- 
-2.53.0
-
+Give me a bit to read all the patches but all the
+caching seems good and useful.
