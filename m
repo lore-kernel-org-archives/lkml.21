@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123622;
-	b=T5kJ8Btd+gl/0svVbUb5R4KKXB1iWc4n/hEg73sKqJeJ/jSDnm0KHJ3ABa9ywfD7Wqqs
-	 +EFGlK3yUoYfJIE5q/b8oNKu0s6SWndlYgQXnjlOWyUspttTNa+Rtv/XJy0+ThQhqEeRh
-	 ihQCkY1usUQzLUZ+QUhlNTEcVDBm3rZtAKhMwuNNZ52FUUFZ14dPtlghgjp0pKwXRNIKL
-	 Cnd9WW/Xm2qnZS5uQW5fDCBBTLg4GO3VqAn9ZY/7WY50AJoAKHn8fvWqVY1lykswcsQrI
-	 FUMGlNrWUD1xsHqRIK+N/g1R7IvpZHczQTncbn003R2XiQlHD3grvX3l8BKf9MG3V2g==
+	t=1796123623;
+	b=QiDJ9/l5fq9mHPoUXcq0h35hVuMHaTBCfEW3lGwMCEf7EY+GbuUrgE1P4V1CzK3oiZgB
+	 pKFaa6mBSrd7aigYDRjHdj1Y9ygmE6ORyu6s9/NpM6ExsBgSREKuARmGkNeaxCDpL2eMe
+	 ZwtDtaPbUDwa3Nfmj1xW1duWe5dnQRo96cJsKn8FftN5zoKWGh6uOQLZb0SsEkhDe1qnt
+	 6s3s/65yvO7AMy0+xBicP6KWEDr7THfXh840E3i3KApX7FRHgrraDrNlPvaI3TUK2QRC4
+	 Od4PA1k7u1jN4k0J6hqjKG8wMCfzj6ED46Z/JklzQ52Jp3ee0VEy0Dp/Sh9XQ65CTXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123623;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
 	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pBLNBvEZ3sCiLHSrgX3XbZuK6afzd6sBYVRYsyhW9YM=;
-	b=q9O1Ln/RiRZq2/wSjNpUyUyCdWvneC5YHDJZSwVaxic0YsKbB+pDGktrSp+OftZqnvNr
-	 g3WGAO0MWI52vQfE9VmeJB92t5Ly/St+7YP51IAUsuqOgn0W1Wqs8IjzkBO9fIZa+nxbd
-	 BUbzzbb/BsM8GQC8WYn129GYNoLYFAsrt1rQXIGXCWg/XoOc3N0/phljfCaN2gACuX1Py
-	 nAlfOIci7pzqbKEIhxqcQqoZArLlQhIBzh/6Qi8ocs9gqOG30bPproSTV5KtiX32+obRA
-	 pm4k057miE/7Gjn0ENSDOj4qn7QZTFdfzDXZ3kFzWn6XFoM55t2sAdw5hAquURZFzSA==
+	bh=O6s+0DfZG7l7ISs4Ci7G3f6J9aDSbuYgwyT5qmEZZv8=;
+	b=2yfZ8T9ACfhhrEXwwDyBSe5zwrVzekowLnbxyFHo3SRZfCLTERhytq2ZdIUr9i1NF//9
+	 O/dDymhQDKE47EjAYdieyyynM5N+/7H1WYyhwsMWsCnwi+JLfxBUmJSaTWKxxm2TuX/Dr
+	 iXYpsaVNn/UVLOchoDGMzleU909Wm5QuANuORNUnILVJRmSSYfWfEfzVlSYll9wMWZsk8
+	 go9dU+Ph6U6Y3GHh1nuGg+J7l1uEiHr5bS71n2/yBsE8Yr8cKUu/P2B5aOKtUhqyYWtjv
+	 28V1KJhh//l8brIQTPK/hoqxMtBKfu6HMQl+OC/JWmr6hCtkmnl22/t/UNolIotkUdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,17 +26,17 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7A2606A696
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7A2606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DEB606A6A6;
+	Tue,  1 Dec 2026 11:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49DEB606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3b5829bced7811f19a56ed5b684f684d-20261201
+X-UUID: 3dafe038ed7811f19a56ed5b684f684d-20261201
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5d0846b6-129a-4c90-99bf-1bff82fde3e2,IP:0,U
+X-CID-O-INFO: VERSION:1.3.19,REQID:7f1bb79b-b4d2-482b-8e4b-cf149bc8ce9e,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:35de5483ed54b9b08e58af697dc8ec70,BulkI
+X-CID-META: VersionHash:7db8b62,CLOUDID:c973ddd1c0466df25a9891e523e8bbac,BulkI
 	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
 	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
 	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,12 +44,12 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b5829bced7811f19a56ed5b684f684d-20261201
+X-UUID: 3dafe038ed7811f19a56ed5b684f684d-20261201
 X-User: zenghongling@kylinos.cn
 Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
 	(envelope-from <zenghongling@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 123328377; Tue, 01 Dec 2026 19:13:27 +0800
+	with ESMTP id 639767591; Tue, 01 Dec 2026 19:13:31 +0800
 From: Hongling Zeng <zenghongling@kylinos.cn>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -57,10 +57,11 @@ To: linkinjeon@kernel.org,
 Cc: ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org,
 	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 1/6] ntfs: mark the record dirtied by a resident write in iomap_end
-Date: Tue,  1 Dec 2026 19:13:16 +0800
-Message-Id: <20261201111321.747420-2-zenghongling@kylinos.cn>
+Subject: [PATCH v5 6/6] ntfs: read initialized_size under size_lock in the mmap prepare path
+Date: Tue,  1 Dec 2026 19:13:21 +0800
+Message-Id: <20261201111321.747420-7-zenghongling@kylinos.cn>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261201111321.747420-1-zenghongling@kylinos.cn>
 References: <20261201111321.747420-1-zenghongling@kylinos.cn>
@@ -75,64 +76,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A buffered write to a resident attribute is copied straight into the
-mft record found by the search in ntfs_write_iomap_begin_resident().
-With an attribute list that record can be an extent record, while
-ntfs_write_iomap_end_resident() only marks the base inode dirty, so
-the record holding the copied data is never written out and the write
-is lost on a clean unmount.
+ntfs_file_mmap_prepare() reads ni->initialized_size without the
+size lock when deciding whether a shared writable mapping needs
+its initialized size extended before the faults start. The field
+is published under size_lock, so the read is a data race on the
+protocol the other readers follow: a stale low value causes a
+redundant call that __ntfs_extend_initialized_size() re-checks
+under the lock, and a stale high value skips the extension and
+leaves it to the write faults.
 
-Carry the inode of the record the lookup found in iomap->private, so
-ntfs_write_iomap_end_resident() can mark that record dirty once the
-data has been copied into it.  The base inode the mrec_lock was taken
-on follows from the extent link.  Marking the record after the copy
-also keeps a write that failed before copying anything from writing
-back an unchanged extent record.
+Take the snapshot under size_lock like the other readers.
 
-Keep marking the base record in iomap_end.  The base record also
-holds the standard information, which the write's timestamp update
-modifies and which is likewise only written out when the record is
-marked dirty.
-
-Fixes: 5aec1efb11ab ("ntfs: use direct pointer for inline data to avoid redundant allocation")
-Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
+Fixes: 9c87959601e8 ("ntfs: update file operations")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
 Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 ---
- fs/ntfs/iomap.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ fs/ntfs/file.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..920a1aa917fe 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -691,7 +691,8 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
- 	iomap->inline_data = kattr;
- 	iomap->offset = 0;
- 	iomap->length = attr_len;
--	iomap->private = mrec_ni;
-+	/* The record can be an extent record: let iomap_end mark it dirty. */
-+	iomap->private = ctx->ntfs_ino;
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index f5cad4b043f7..ede31de3cc75 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1232,14 +1232,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
  
- out:
- 	if (ctx)
-@@ -755,8 +756,14 @@ static int ntfs_write_iomap_end_resident(struct inode *inode, loff_t pos,
- 					 loff_t length, ssize_t written,
- 					 unsigned int flags, struct iomap *iomap)
- {
--	struct ntfs_inode *base_ni = iomap->private;
--
-+	struct ntfs_inode *rec_ni = iomap->private;
-+	struct ntfs_inode *base_ni = rec_ni->nr_extents >= 0 ? rec_ni :
-+			rec_ni->ext.base_ntfs_ino;
-+
-+	/* Mark the record the data was copied into, if anything was. */
-+	if (written && rec_ni != base_ni)
-+		mark_mft_record_dirty(rec_ni);
-+	/* The timestamp update dirties the base record regardless. */
- 	mark_mft_record_dirty(base_ni);
- 	mutex_unlock(&base_ni->mrec_lock);
- 	return written;
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+ 		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
++		loff_t initialized_size;
++		unsigned long flags;
+ 		int err;
+ 
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
+ 
+-		if (NTFS_I(inode)->initialized_size < to) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (initialized_size < to) {
+ 			err = ntfs_extend_initialized_size(inode, to, to);
+ 			if (err)
+ 				return err;
 -- 
 2.25.1
 
