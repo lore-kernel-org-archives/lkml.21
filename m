@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144091;
-	b=aB2T52x6tC1+czMKjom/2v1D6kg6y14bdl+Vpr3wnrk/5Ek5ibZq9yfk5qFs/JRtAmFD
-	 A8RDdRToPQVmTeVvBjst6JSHjx0Ih3SKT06Me1P7Mb/NUIpMr9wrYBobRiHu1hham2wVh
-	 x4doP+fJdilBOhgt1qrE0iDI5NSMp4T9+PfxQhU393WF61AwmAWT924qsucqGzpW9Vj8+
-	 76O3wJ96p4NuD3PBSQKGIXrsBWU++3saO3rGcvGvDOYKa+ZYupLl1Jhj4TU1zuVIYU4Gp
-	 mnk0D2ylwNkU7KfCxljPEJVdo+gY/LfTYR7qxh8rktRacIL6Zy8vW70bhDcKMRscGZA==
+	t=1796144087;
+	b=yZoyEiyfOg/9ONSj16UcxTTmZMibm89g1kAtGAAaksXIDTDTve80DEl+nOggRXciKc1g
+	 QoBUATpZqwWGAiRc/yVSjtULscMdfSrZHICRoaXNXVjHLsqxiLsjebDcpiaH6oTE10P69
+	 wPvB8wRQPBo26midb4hwSrOg2AWHyVGZwTBMzZlKfdzWf7wu2yvsmk0eEiqSCA7fYXzWz
+	 s/yMP2PMLZxYsxiELQFv7RbD/e+FGJUZPtwvzW5DPIYifc59hbJ4oHeNoXNfLDFGhpUjX
+	 6Pakwt/aWrQw4rHJc5Uip07BgWHQeRsiS1uk/vN9+oLJ92f43QQmeZFvCqTRJM0yr0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144091;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RvI6PUn01DsFVT7AfZ3zKv2MG+GPEfDg1dxk9ajuNYk=;
-	b=T3Ubon0DRpSMC1kfCOIdbSEwlFF7E1FKN9I7KaBZj8jWKcXDnXwqeoFCWYNcvve88DFO
-	 IEeq53lsvK2QPm90pOAl7btdNzOYHcS3TrvZhk2+WtJTooewF9thUALFrawdIhUCYWxKK
-	 hNofJcjzF60kYXeErN6n3MhRJWbNJBvyycPBMVpjGdQ+1Zj4Wk2q2mkHVCqIOLA4RsCdP
-	 EdGI0/1FXdnZadF/660FET6Z4s0oUEmUtrwAb0zkTHPnEurbgqxPhcTO/OM+q8c3LJL+c
-	 UppC8mKBg9zuBioSwurPEA/2sSJT2JeC0VGAgFuf4AeYh67R+EAXE2ybE26zXb96KCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144087;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qHxk33l36ZzVHvEoLNN8D8ihVgvAQtmi/pbmRO8+zdE=;
+	b=db5C/9jfRDdKGhTQwaEp9wlwUPrtvrTYZAETt2EqRGl0/3EK9z8Hi+h1PVVFijLT/3Wu
+	 pGtXsohCMXk2R293yT0DUyJVvMmEyxK0++gIePYFBj3D8Gf59ROsZWLe+Tbb9V9EN2zOQ
+	 fhJ4V4JU5e/JsOgLLKbiAYsOPtlxvhmG8TH0aiocONByr/z8zyld+FKWacRY7d/v9xw4i
+	 4qkAeNqrp7X9MtSB22NwlAQIXQkltJfqDvDG0fAqNLqkYpaOhnXPj0gZKbje/ZEfAgn6P
+	 P/a8swGFce9ygMooRT6P1fpJKyXnRLdibkjmVja0wsPxXg7B85cdn6H4JeFbG0SWEHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dLoQezXC;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97C0606A327;
-	Tue,  1 Dec 2026 16:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97C0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hXxDoJZi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58306606A32A;
+	Tue,  1 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58306606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dLoQezXC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796144089;
-	bh=CjEB0sUp+qSSqUnfq1FR3uRkHgz+31Fja48NaK3RINE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dLoQezXCl6Lab2OLXaIjRbrQ/aRwrkkINf+l636Bv/EcgPA31vYvmK9Bxk0IwwzGI
-	 5SQ96bctRnBFdO0V47AGjFz13QJgkOR8piKLefoiGp4KxIVVN6u8y10jDro9l1CBKD
-	 ececcXDmn/cETjd5ogR3M3nL2qmwQd31f0P0p+vCdlK3ZLzvEe6SuknW46q3uJSU6+
-	 TzqH6QXTxI8TK6CHCEPyGWQjpsETsvfpFzffRJeG40K1B+25i8zy4YQHT4ATuhtBBL
-	 4KJpaX5WEpeKnVC3v+j8Lp3ALkglJxEEfmurxkt5QRoawINXDV0wY4majGr7ZfxF2e
-	 pA4Lox9qjg04g==
-Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: benjamin.gaignard)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D45EE17E0390;
-	Tue, 01 Dec 2026 17:54:48 +0100 (CET)
-From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
-To: nicolas.dufresne@collabora.com,
-	p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	heiko@sntech.de
-Cc: linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kernel@collabora.com,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
-Subject: [PATCH v1 2/2] media: verisilicon: Get ride of hantro_vp9_decoded_buffer_info structure
-Date: Tue,  1 Dec 2026 17:54:42 +0100
-Message-ID: <20261201165442.235578-3-benjamin.gaignard@collabora.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
-References: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hXxDoJZi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B4CAD1575;
+	Tue,  1 Dec 2026 08:54:42 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1B4F93F86F;
+	Tue,  1 Dec 2026 08:54:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796144085; bh=cFe9TMHh9WtOSGnA4q5C28DXv31d3jsD2yPgnP91ZcA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=hXxDoJZis/nUL3+ytZXmisp33MYjFnwDlVqCluUFniJ+xqnSd72jUqfH74tfUu6e4
+	 JA6fcAwWvcne/3b7Uy9ya+BOu+sFbikVOClLPpqWTFBcFF0SGQSHVJfbbfnGG/QPNB
+	 DZrLlzRGk8JtnRZ3ZjO86kwgpBCh7IEjdZVPwkE0=
+Date: Tue, 1 Dec 2026 16:54:37 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH v3 16/20] mm/pgtable: optimize pmdp_get() and friends for
+ folded pagetable levels
+Message-ID: <aw77zbn3RTJxSOWD@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-16-456081a8ed0e@arm.com>
+ <ba298ae0-6c91-492a-a230-6d1e127df419@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,191 +97,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ba298ae0-6c91-492a-a230-6d1e127df419@kernel.org>
 
-Remove hantro_vp9_decoded_buffer_info structure to simplify driver code.
-Only compute once luma, chroma and motion vectors buffer addresses.
+On Tue, Dec 01, 2026 at 01:06:18PM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 18:18, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > Using pmdp_get() and friends in common code on a kernel config with
+> > folded page tables is suboptimal: they default to a READ_ONCE(), forcing
+> > the compiler to actually read that value even though it will not actually
+> > be used afterwards.
+> > 
+> > This was recently reported by Christophe Leroy [1] and block conversion
+> > of more common code to pmdp_get() and friends.
+> > 
+> > (using pgdp_get() as one example)
+> > 
+> > Most of the code ignores the result from pgdp_get() on configs with
+> > folded page tables entirely, as it's hardcoded:
+> > 
+> >         pgd_present()==1 && pgd_leaf()==false
+> > 
+> > Common code will just treat it as a "this is a page table" and call
+> > p4d_offset() or p4d_offset_lockless() for the next lower level, where
+> > the obtained pgdp_get() result is ignored entirely.
+> > 
+> > So, return a dummy value and avoid any memory reads.
+> > 
+> > There is a catch, though:
+> > 
+> > 1) If code calls pgd_val() and somehow relies on the data, it would now
+> >    see dummy values. The code really must be aware of folded page table
+> >    levels. Fortunately, code usually ignores pgd_val() completely for
+> >    page tables (with ptdump being one exception when calculating
+> >    effective permissions). it's checked + fixed the x86 ptdump mechanism.
+> > 
+> > 2) If code passes the pgd_t to a function that would work on the result,
+> >    it would now see dummy values. The only concern is really passing
+> >    the pgd_t on the stack as a pointer to p4d_offset(). Most code that
+> >    would do that, should actually use p4d_offset_lockless(), which
+> >    handles this properly. it's checked + fixed problematic instances.
+> > 
+> > 3) Calling set_pgd() / pgd_page() / pgd_page_vaddr() with a pgd_t obtained through
+> >    pgdp_get(). There was once such case in riscv code with set_pgd(), which
+> >    is fixed.
+> > 
+> > As an example, this is the generated code for perf_get_page_size() with
+> > PGTABLE_LEVELS=3 on arm64:
+> > 
+> > Before:
+> > 00000000000052a0 <perf_get_page_size>:
+> >     ...
+> >     52dc: d53b4234      mrs     x20, DAIF
+> >     52e0: d50343df      msr     DAIFSet, #0x3
+> >     ...
+> >     52fc: d35e9a69      ubfx    x9, x19, #30, #9        /* pud_offset_lockless() */
+> >     5300: f9403508      ldr     x8, [x8, #0x68]
+> >     5304: f869790a      ldr     x10, [x8, x9, lsl #3]   /* pudp_get() */
+> >     5308: f90007ea      str     x10, [sp, #0x8]
+> >     530c: f8697908      ldr     x8, [x8, x9, lsl #3]    /* pudp_get() */
+> >     ...
+> >     5360: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+> >     5364: 92746908      and     x8, x8, #0x7ffffff000
+> >     5368: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+> >     ...
+> >     5394: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
+> > 
+> > After:
+> > 0000000000052a0 <perf_get_page_size>:
+> >     ...
+> >     52dc: d53b4234      mrs     x20, DAIF
+> >     52e0: d50343df      msr     DAIFSet, #0x3
+> >     ...                                                 /* no pud_offset_lockless() and pudp_get() */
+> >     5318: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+> >     531c: 92746908      and     x8, x8, #0x7ffffff000
+> >     5320: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+> >     ...
+> >     5334: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
+> > 
+> > [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  include/asm-generic/pgtable-nop4d.h | 8 ++++++++
+> >  include/asm-generic/pgtable-nopmd.h | 8 ++++++++
+> >  include/asm-generic/pgtable-nopud.h | 8 ++++++++
+> >  3 files changed, 24 insertions(+)
+> > 
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index 019c3f074b771..acd62ee233536 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -34,6 +34,14 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+> >   */
+> >  #define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+> >  
+> > +static inline pgd_t pgdp_get(pgd_t *pgdp)
+> 
+> I think we should pass const pointers now for all 3 variants.
 
-Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
----
- drivers/media/platform/verisilicon/hantro.h   | 15 +----
- .../platform/verisilicon/hantro_g2_vp9_dec.c  | 63 ++++++++-----------
- 2 files changed, 29 insertions(+), 49 deletions(-)
+Okay. Thanks!
 
-diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
-index bf99187ba7c6..08c85053cebe 100644
---- a/drivers/media/platform/verisilicon/hantro.h
-+++ b/drivers/media/platform/verisilicon/hantro.h
-@@ -323,24 +323,15 @@ struct hantro_postproc_regs {
- 	struct hantro_reg input_height_ext;
- };
- 
--struct hantro_vp9_decoded_buffer_info {
--	/* Info needed when the decoded frame serves as a reference frame. */
--	unsigned short width;
--	unsigned short height;
--	size_t chroma_offset;
--	size_t mv_offset;
--	u32 bit_depth : 4;
--};
--
- struct hantro_decoded_buffer {
- 	/* Must be the first field in this struct. */
- 	struct v4l2_m2m_buffer base;
-+	unsigned short width;
-+	unsigned short height;
- 	dma_addr_t luma_addr;
- 	dma_addr_t chroma_addr;
- 	dma_addr_t mv_addr;
--	union {
--		struct hantro_vp9_decoded_buffer_info vp9;
--	};
-+	int bit_depth;
- };
- 
- /* Logging helpers */
-diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-index 78100d1c7e85..8de51e94997b 100644
---- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-+++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
-@@ -109,9 +109,9 @@ get_ref_buf(struct hantro_ctx *ctx, struct vb2_v4l2_buffer *dst, u64 timestamp)
- static void update_dec_buf_info(struct hantro_decoded_buffer *buf,
- 				const struct v4l2_ctrl_vp9_frame *dec_params)
- {
--	buf->vp9.width = dec_params->frame_width_minus_1 + 1;
--	buf->vp9.height = dec_params->frame_height_minus_1 + 1;
--	buf->vp9.bit_depth = dec_params->bit_depth;
-+	buf->width = dec_params->frame_width_minus_1 + 1;
-+	buf->height = dec_params->frame_height_minus_1 + 1;
-+	buf->bit_depth = dec_params->bit_depth;
- }
- 
- static void update_ctx_cur_info(struct hantro_vp9_dec_hw_ctx *vp9_ctx,
-@@ -129,22 +129,18 @@ static void config_output(struct hantro_ctx *ctx,
- 			  struct hantro_decoded_buffer *dst,
- 			  const struct v4l2_ctrl_vp9_frame *dec_params)
- {
--	dma_addr_t luma_addr, chroma_addr, mv_addr;
--
- 	hantro_reg_write(ctx->dev, &g2_out_dis, 0);
- 	if (!ctx->dev->variant->legacy_regs)
- 		hantro_reg_write(ctx->dev, &g2_output_format, 0);
- 
--	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
--	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, luma_addr);
-+	dst->luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
-+	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, dst->luma_addr);
- 
--	chroma_addr = luma_addr + hantro_g2_chroma_offset(ctx);
--	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, chroma_addr);
--	dst->vp9.chroma_offset = hantro_g2_chroma_offset(ctx);
-+	dst->chroma_addr = dst->luma_addr + hantro_g2_chroma_offset(ctx);
-+	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, dst->chroma_addr);
- 
--	mv_addr = luma_addr + hantro_g2_motion_vectors_offset(ctx);
--	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, mv_addr);
--	dst->vp9.mv_offset = hantro_g2_motion_vectors_offset(ctx);
-+	dst->mv_addr = dst->luma_addr + hantro_g2_motion_vectors_offset(ctx);
-+	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, dst->mv_addr);
- }
- 
- struct hantro_vp9_ref_reg {
-@@ -163,24 +159,20 @@ static void config_ref(struct hantro_ctx *ctx,
- 		       u64 ref_ts)
- {
- 	struct hantro_decoded_buffer *buf;
--	dma_addr_t luma_addr, chroma_addr;
- 	u32 refw, refh;
- 
- 	buf = get_ref_buf(ctx, &dst->base.vb, ref_ts);
--	refw = buf->vp9.width;
--	refh = buf->vp9.height;
-+	refw = buf->width;
-+	refh = buf->height;
- 
- 	hantro_reg_write(ctx->dev, &ref_reg->width, refw);
- 	hantro_reg_write(ctx->dev, &ref_reg->height, refh);
- 
--	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->vp9.width);
--	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->vp9.height);
--
--	luma_addr = hantro_get_dec_buf_addr(ctx, &buf->base.vb.vb2_buf);
--	hantro_write_addr(ctx->dev, ref_reg->y_base, luma_addr);
-+	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->width);
-+	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->height);
- 
--	chroma_addr = luma_addr + buf->vp9.chroma_offset;
--	hantro_write_addr(ctx->dev, ref_reg->c_base, chroma_addr);
-+	hantro_write_addr(ctx->dev, ref_reg->y_base, buf->luma_addr);
-+	hantro_write_addr(ctx->dev, ref_reg->c_base, buf->chroma_addr);
- }
- 
- static void config_ref_registers(struct hantro_ctx *ctx,
-@@ -215,15 +207,12 @@ static void config_ref_registers(struct hantro_ctx *ctx,
- 			.c_base = G2_REF_CHROMA_ADDR(5),
- 		},
- 	};
--	dma_addr_t mv_addr;
- 
- 	config_ref(ctx, dst, &ref_regs[0], dec_params, dec_params->last_frame_ts);
- 	config_ref(ctx, dst, &ref_regs[1], dec_params, dec_params->golden_frame_ts);
- 	config_ref(ctx, dst, &ref_regs[2], dec_params, dec_params->alt_frame_ts);
- 
--	mv_addr = hantro_get_dec_buf_addr(ctx, &mv_ref->base.vb.vb2_buf) +
--		  mv_ref->vp9.mv_offset;
--	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_addr);
-+	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_ref->mv_addr);
- 
- 	hantro_reg_write(ctx->dev, &vp9_last_sign_bias,
- 			 dec_params->ref_frame_sign_bias & V4L2_VP9_SIGN_BIAS_LAST ? 1 : 0);
-@@ -321,8 +310,8 @@ config_tiles(struct hantro_ctx *ctx,
- 	if (dec_params->tile_cols_log2 || dec_params->tile_rows_log2) {
- 		unsigned int tile_r = (1 << dec_params->tile_rows_log2);
- 		unsigned int tile_c = (1 << dec_params->tile_cols_log2);
--		unsigned int sbs_r = hantro_vp9_num_sbs(dst->vp9.height);
--		unsigned int sbs_c = hantro_vp9_num_sbs(dst->vp9.width);
-+		unsigned int sbs_r = hantro_vp9_num_sbs(dst->height);
-+		unsigned int sbs_c = hantro_vp9_num_sbs(dst->width);
- 
- 		if (tile_r != vp9_ctx->last_tile_r || tile_c != vp9_ctx->last_tile_c ||
- 		    sbs_r != vp9_ctx->last_sbs_r || sbs_c != vp9_ctx->last_sbs_c)
-@@ -334,8 +323,8 @@ config_tiles(struct hantro_ctx *ctx,
- 		rows = tile_r;
- 		hantro_reg_write(ctx->dev, &g2_tile_e, 1);
- 	} else {
--		tile_mem[0] = hantro_vp9_num_sbs(dst->vp9.width);
--		tile_mem[1] = hantro_vp9_num_sbs(dst->vp9.height);
-+		tile_mem[0] = hantro_vp9_num_sbs(dst->width);
-+		tile_mem[1] = hantro_vp9_num_sbs(dst->height);
- 
- 		cols = 1;
- 		rows = 1;
-@@ -487,10 +476,10 @@ static void config_picture_dimensions(struct hantro_ctx *ctx, struct hantro_deco
- {
- 	u32 pic_w_4x4, pic_h_4x4;
- 
--	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->vp9.width + 7) / 8);
--	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->vp9.height + 7) / 8);
--	pic_w_4x4 = roundup(dst->vp9.width, 8) >> 2;
--	pic_h_4x4 = roundup(dst->vp9.height, 8) >> 2;
-+	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->width + 7) / 8);
-+	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->height + 7) / 8);
-+	pic_w_4x4 = roundup(dst->width, 8) >> 2;
-+	pic_h_4x4 = roundup(dst->height, 8) >> 2;
- 	hantro_reg_write(ctx->dev, &g2_pic_width_4x4, pic_w_4x4);
- 	hantro_reg_write(ctx->dev, &g2_pic_height_4x4, pic_h_4x4);
- }
-@@ -837,8 +826,8 @@ config_registers(struct hantro_ctx *ctx, const struct v4l2_ctrl_vp9_frame *dec_p
- 	else
- 		mv_ref = dst;
- 
--	resolution_change = dst->vp9.width != last->vp9.width ||
--			    dst->vp9.height != last->vp9.height;
-+	resolution_change = dst->width != last->width ||
-+			    dst->height != last->height;
- 
- 	/* configure basic registers */
- 	hantro_reg_write(ctx->dev, &g2_mode, VP9_DEC_MODE);
 -- 
-2.53.0
-
+Sincerely,
+Yeoreum Yun
