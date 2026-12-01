@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150397;
-	b=rlXq4heXtKsTUDwO7adKgCLmlmoMeER/DICG6eUI8/lj7uJmOglSfG6/SbiPMukJWFgA
-	 JYPmdNvpu8CBYlsHnyg6Cej3W35S6NU8OZWt3KXXXToxeIkh0bS1xNg3OHLRDHZYq88ol
-	 3D+03dp8aGgnQUV7KaX30Qkpcn24Gzt8YjJvDepvws4e4TukI5J/S/YNgkT2rHdCdJHe6
-	 hX/K4MseP3gfk19OqM02dFMzW37/lwAVJT6aQCMQE+NMQbUhXgr4vJjYrSoCJrWSX9kmU
-	 Ro1Ge5RI49YWD55hnwt83Oy4UXtPR5DVjUEDHFgHnHT0TV5I+gvOSYi+q+BwFqKhyJw==
+	t=1796150457;
+	b=BklRa4ayO65FSya/63/fdLbwU6Gd7pwLOVeNLZkSVHfTc8hw64zJUTKwWW0EmCcZIJes
+	 3juHeGaFPEbJQIbdlwgL+Kv2zQIgY7Qaht3ibGGJTOwXRiLdmRtLSsg3gs4z774n+eDW2
+	 31/hKmmOalByII68B1H0MyB89qux/jQiWJDN97e0Kbb1faNyHHzECFThbEjt9nzEuOtXF
+	 BL4ygyHYiJkHMsArcIUjJk7Ux5YQzMLn01750VoCaOziLz3LelKJ0QIVnt/pGB352LsTd
+	 VB2bhnuMRvwp8SgDvkALxFAPZBkYlV1ky/QvQ46cItUAdO3BnjRuZ6/hVHubGqlnY4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150397;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150457;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=Sq6Ly1kqiRZ7hW/4oowINpH/NFiOiCNqEWgU3mqyry4=;
-	b=SRfI7vW7Nuekpvd8ZwwZZh0X+nVse4/NR5ND8Nszxc6hWEV2vmDBts1joaeBI6WAvGQl
-	 ZM+U5SFIbwPRpHSm+CYAlYWgrgVjz3zbVCvmTJ8TH1n3c2S8OQktqwDBc7UbF9sxve3K5
-	 vkY8MsZx4I2PNZ+tu2OxuY9Cz0STWN6Wp9r8yTI4b8FDwc7kP60KesjuKatSnNROxS0jk
-	 4yTHBKX70BUUHk/0XvgkR1VFVt0Mupvg3ScyXq92W8CwTSQKcztqNgoG0dh3yh4f0RzoD
-	 v1Eg1djIGYLqbnsISbp7u60iVqjqmEk+lneRBtAvEMqC7d+aUpFv53fEDFgnBgpzkdA==
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=x5uQ8bGIYBLx739OkBnlISPdVijwdC4yvOqtUaCI0eE=;
+	b=mS+41z1PCNFHR5PLaHH5YvzdKpuDo3I6jL6/CwKVK+iqeZsW8FNor6dgKQoRl4mRSweu
+	 igiuKtiIkbFtMErkR7QPggwx22EGWzDv5UQFZ5r+nfuTf9g1PgDMdvZx5/6CEomLZekZC
+	 1Ebl4n3RDx9wYdGi9JbP1l3yONrXvra90OXDpaha+WZOBmg/xoJgA7mi1MrnlA4iToBna
+	 rYbvnOugzD6TY1yQVLaYrRYoMAwuS5oaOvHs3vhcaehOdFkwx3xJl1c2Yk99ssjvm4/kb
+	 Ac2HfCF7y+wUuWzy4iYxOBlOPgAoM9iXUDm2aWaiP0GDVdFKiIby8J+/KjtbXo3bUSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUXo0CF1;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUcfxxmn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01887606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01887606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048BE606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vUXo0CF1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Sq6Ly1kqiRZ7hW/4oowINpH/NFiOiCNqEWgU3mqyry4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796150395; v=1; x=1796755195;
- b=vUXo0CF1rzJIcUVLZz6sGER+PELofXD291mfMiVQy8dZ3MQf0fPw29Y57rLnfw9urhER5Ft0
- 4/1j4lSxKxKa6PtwiHM1RQ2ZJdj4/bCZvX0YzYEHgakJPc2trzwtLz0J1X2ZtnOnpljpHJT7vdM
- ScgvNPa4jDHTOrivPh0XeRp4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id baac57a84a5be2d5;
-	Tue, 01 Dec 2026 18:39:54 +0000
-X-Mizu-Trace-ID: baac57a84a5be2d5
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso106e87.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:39:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG3odA7FGciJOcNZbaByn+rclYu7Ll3kamlCRneaYEdutJgbpGblPWIbOaYzMiSHKikyIr/rVgL/+3fIG4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Lo6/R1j7bkqtY50ecM9M8z/y3e7pyxxpNBpf74ggjkrGJqvR1
-	t92s2RTW51k49lCG+e/m/gjeE5+Q0rI/ZrP/+yEEDsDBRuCuoOphytNfhQQKCGn5aGh2ubrE4ph
-	RNAKHntM0U9+lYYbNSJg+hKXSd94p2Cz/j/G/Wnup
-X-Received: by 2002:a05:6512:3d1d:b0:5bf:f0fb:2c9c with SMTP id
- 2adb3069b0e04-5c1c8256cebmr1353275e87.5.1796150389585; Tue, 01 Dec 2026
- 10:39:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUcfxxmn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850CA1F00897
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:40:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796150456;
+	bh=x5uQ8bGIYBLx739OkBnlISPdVijwdC4yvOqtUaCI0eE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BUcfxxmnoHE+Ox9l1efcSxVtQ2BDFFKsM19f8EoAeZVKjDr76hTjNhtfnPjfle/p3
+	 2RBh4ECdEJ97krW4lMrA0MZtQ7QQTXtlRT6R2BpWbr2SkO8DQSWubnuOcpglsm4l+z
+	 3x5elbGDkuhRQHTnps/WMKYDHLbluU56wDXo4KwY4SDS4/hVEKZPTJmWhgf6IJsxVl
+	 zrPZWiv7eLqa4DxthSOAktMIDxZrjBOFBeVIXgNWy1LzKqyLFd9/kIM9NDiHPYX/pl
+	 rhNu2FPmlXwDEV7Zsqdrs8hrTgjhNrzV+rbdxl9AeAS3OQNf5GB+fcaxSjP/JJMsk1
+	 fgzuZZ6g3PzwA==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c126f80426so11419711e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:40:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEMRapIzvUGTnv+zfDzxrnq3q8L2+InBYcZ8YMlCFudkTzaRqFZtNLaT//OsEKt86LUhKhe7yv1hNECwZo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kuKkBq3e6Jo2wS+x+mXswmHBG2OWUST7qZf+6LPg2U3gt1GoB
+	bHgU6Muvwv8zoFBYNl7cm/4DY1XEr2xJ15yX/sHT5jBwm+7vJsnpjKJQLUg3dIGnY5WOgaIeKl8
+	4FKM++5NEZ6BIbVOxIyEmrKjLvJnI14M=
+X-Received: by 2002:a05:6512:2c06:b0:5c3:5bd9:4b70 with SMTP id
+ 2adb3069b0e04-5c35bd94fb4mr2261828e87.62.1796150455382; Tue, 01 Dec 2026
+ 10:40:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,46 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130142534.219108-1-steven.price@arm.com> <20261130142534.219108-9-steven.price@arm.com>
-In-Reply-To: <20261130142534.219108-9-steven.price@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Tue, 1 Dec 2026 18:39:12 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxyT-DCnDHhARddsFJhaEBCLFSMERYvCSpzaZiHrnh0vQ@mail.gmail.com>
-X-Gm-Features: Aa3M54re0fhl46CHOrOPVvDfgEa2OEcUR4gLQBQfgYNywCGxgB2Q_ODgskSF9wk
-Message-ID: <CA+EHjTxyT-DCnDHhARddsFJhaEBCLFSMERYvCSpzaZiHrnh0vQ@mail.gmail.com>
-Subject: Re: [PATCH v5 08/11] KVM: arm64: CCA: Restrict Realm memslots to the
- lower IPA half
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261124-b4-initial-upstream-candidate-v1-0-0cb9bde1bd30@arm.com>
+ <20261124-b4-initial-upstream-candidate-v1-13-0cb9bde1bd30@arm.com>
+ <179559694752.14607.4218343265884065337.b4-reply@b4> <1757ee89-1c08-49d6-9a85-e9b516c889df@arm.com>
+In-Reply-To: <1757ee89-1c08-49d6-9a85-e9b516c889df@arm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 19:40:41 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pQAUKAqKhxOmFuER_3IKbB2j3GdrTs_kxYSE_kZ0reCIvua2YvAo1Ps_8
+Message-ID: <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
+Subject: Re: [PATCH 13/24] media: mali-c720: Add Mali-C720 ISP driver
+To: Anthony McGivern <anthony.mcgivern@arm.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Nayden Kanchev <nayden.kanchev@arm.com>, 
+	Konstantin Babin <konstantin.babin@arm.com>, jacopo.mondi@ideasonboard.com, 
+	kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, 
+	dan.scally@ideasonboard.com, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 at 14:26, Steven Price <steven.price@arm.com> wrote:
->
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
->
-> The upper half of a Realm's IPA space aliases its lower, protected
-> half. Restrict memslots to the lower half so a memslot cannot be
-> created in the shared alias.
->
-> Keep the existing post-creation move/delete restriction scoped to
-> pKVM. Protected VMs, including Realms, continue to reject dirty
-> logging and read-only memslots.
->
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
+On Thu, Nov 26, 2026 at 4:54=E2=80=AFPM Anthony McGivern
+<anthony.mcgivern@arm.com> wrote:
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Although the documentation mainly discusses hotpluggable devices,
+> our device is not hotpluggable, so this is primarily to handle
+> the case of an explicit unbind, for example via sysfs. This was
+> added for completeness, but I would welcome guidance on whether
+> supporting this case is necessary or whether we should simplify.
 
-Cheers,
-/fuad
+I think you could simply set .suppress_bind_attrs on the device driver
+to make the AI review tools stop complaining about this.
+It's probably best since unbinding is not intended.
+
+Yours,
+Linus Walleij
