@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135326;
-	b=cLEAiSxJxWHsI7s9SkHBG9oVOz+2pw0I10vQYjV48grFRA286BYrxtsMwCqQI6A7BSTL
-	 EFD5KeH5C7/dkCeBpAp7W12kbfbxCz789j+WJ6rk5v8mb7BgmVn1IZnNTx2JvFFLnQkxq
-	 vRtflflr07mZf2ZgzYt8AdyTas+ZkGc1NSNPxUHvkQ6wf8ZRtb4A98weizR9dH6HGadD1
-	 CuUd5rAjdWRL76kfh3WsYfr+O2NGQRYQEnnDZg5fRBbmocR27o5lq/f9TguD+MP7eRw8w
-	 FT7iUhb1Jn1cDuChyrcekaB6o/te0NGtdqBXoY48BBUfI0jykAs1y2GrwHQaYgExrcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135326;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vCXBMC5uIvHjFe5TwV9CKLUUTdjKTDmGQVmd3QQxMgc=;
-	b=Pdvh82n3g6gVhsS1gyJupDek1NqnCqNGLdi0SN2NjWXdIF4nKYx2VqxO3GuIxC+YsqlS
-	 xOeylKi6qA6P4g6BrQ6sJvmjGBNlzGdWyCNG30dwxaHoi+xvDY1Mu7qeORcpg/SEIQJoX
-	 JjRQnLUACl0ikB//1gQHMlXf7s7jNEqdetEyX98HzC5xGWIU8YmAbJgWQmfiBlKFJPhhL
-	 TLWYkZtXwP2MCUSU89Sy9nisdkeGrFTt+F/Y6G0vp8zMd3dECwyEdGsmDJSq/8fFfvmLn
-	 cHWWI8oSoI9eyqdgmlWLZJ+5BiRMLcUI24OMhmmLDEd5Rwp9Z02t6kdgS3CMngx8dEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VYRlJ/Hx";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796135345;
+	b=YWD+bS2SBR+VQGmRXiPTMvbjKvrLaTcGOj8uib4llDpF6lc2wqB5z2YCWeb0gV7AeXZd
+	 KMDq2MG3K+c9sTWjIRNFmlPPW1OunVw3xhT9I7h69upDh7PWf5asRKRPffUqsRJyKt4dZ
+	 iuWciFBMBwVvNwx/JenB4EevPZ+tHEcioWxM/FHBHFljCKxIUWt7MzIyiNTLACTMHjXNZ
+	 J9xBCjpu+7CEQx8XzOFQ2elFh1qMiWJ/hhmHDkwq+FjAVzZBinsgIjDai0rhkP9ouMnAz
+	 3p++SbB4MVf/Tf6XvN4azoi2uME1Dr0pXspE2FIEGvDQaZhAyrfldCb8D+hqXPPmj1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135345;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+tXL+wLCfJTkZYBp9prWPq7RnBj/66PExDqqVltNLL8=;
+	b=LMSyuSxswXwEgUCtLxm8ak9E3VoA6MEE0pBDSnxRdNfCYYz0np1F/V7+OfIYCDnWZp9O
+	 uIUJA7Lg3wQuh441QN+zTs+O7KL5l1vT39ssqe7HKCLX2pl8qMOAveWkKo18tr5MD/y7c
+	 4+KgeAJhX0n/bo+uQuTppURe1mFsjmljJU8Nc7reSfgUM8+YOI4sxGsbDvPfpTHJT3kyF
+	 chkL7Gg4vOYK/RHMtPDhXoCA5PSr4lvhepKk5/CCkdMjH9wENbqv3w6aphu/e8Hoid2jp
+	 pR2czlwQlH6teNKMWM++c5ouwKnypXIUcqf8IDu5fOif6+fp+LSeR4YLjW83EGrD0fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GfG9CWFa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.31
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011031.outbound.protection.outlook.com [52.101.57.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E04D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D848606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:29:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D848606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYRlJ/Hx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADBA71F000C1;
-	Tue,  1 Dec 2026 14:28:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135325;
-	bh=vCXBMC5uIvHjFe5TwV9CKLUUTdjKTDmGQVmd3QQxMgc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VYRlJ/HxghVkq5AG8uAWgGkSiNq/ajhhZjkq7aeSqyzAmnzOftRofq42Q5qxNeu2h
-	 E7uSMYAha80G/H0RKN0cID8XVIgtpTs5nV5pktde5k54mXfD5VcI5KxXAy4hADFxl7
-	 OvyWoBSa3LwQUn1wpP3IMjTd+3tPl3MsvcuX04cpgkfxYn1I1GOa6D4mDJNFIvnRgM
-	 jogIPZFiJ8YbM4aHz3+6DAU2CdyKp0cNcV1nIwcT2hO3eLdLlVBPUDoOHxkQqtGp6o
-	 wzdf/OWNxG9g+zUIKosp6jPX7HBiiLF2sG6no0Q97JVt8C2BKwpDZvXMx9kLtny2Ow
-	 e2ckkJ7J0Dkkg==
-Date: Tue, 01 Dec 2026 04:28:44 -1000
-Message-ID: <8e5de3f34b131c469ca307486b9c9969@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Marco Crivellari <marco.crivellari@suse.com>
-Cc: linux-kernel@vger.kernel.org, Lai Jiangshan <jiangshanlai@gmail.com>, Frederic Weisbecker <frederic@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Michal Hocko <mhocko@suse.com>, Breno Leitao <leitao@debian.org>
-Subject: Re: [PATCH RFC 2/3] workqueue: Offload WQ_PREFER_PERCPU work from isolated CPUs
-In-Reply-To: <CAAofZF5X2rq0ZOE2vqo+hiCB_7b90QGVp3wwB_ZJnTHoX29HdQ@mail.gmail.com>
-References: <20261126152458.742942-1-marco.crivellari@suse.com> <20261126152458.742942-3-marco.crivellari@suse.com> <61d55bd46d48bcf8ca03aa7ce517d000@kernel.org> <CAAofZF5X2rq0ZOE2vqo+hiCB_7b90QGVp3wwB_ZJnTHoX29HdQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GfG9CWFa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VtrUM0Yzfkps9gu22u7+Offh/KX8EfFA9+4hzPbOpV/7Ud+DaLye77ro4zQPNwb/NXffJ4iK+ibWzZUJ+TpH+16m6HRW0sEwsaP1+OomSUkSvuBfzikKNXgAjfcKM8RG29vExx/EH9cefO4VwMpAC0se6UW1pnKiYeM4jd2VURslLppnbTg8AotdXryXSDYdvWE2zr8+T368ppLEgXgBaG+vTl338wv8k28zeKgB+qo2XD/kazbX1cYB+d900V/R9IFon7Tp2XItavFC5ZtrI2OSA7t5EyxZIxJEOIn39juZm0e4AQ6BbRLuJSna6bQRMv10ysxXeyNIUaJO6FP52Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+tXL+wLCfJTkZYBp9prWPq7RnBj/66PExDqqVltNLL8=;
+ b=fEJCLxpz+3f51WS5vvKYYYQZA48xfVj+hQ1Z/uhyqKAhK8bMQVt2yU+LTEzXxx6lLdNRN0Cy+Hd1xYNtR1bVguW/DUZnwlLU9yYVbJ50U+OjV8ckompqFpEGMIaz8T/48y3qmVrG1SpQU/6cyW/lmfEUfqzuZYU7T6ig9gBuUNkSh/dTL3WCQgoPQT1J1XRTYHQkrZmoOw/cImCQ0paVeD05KH8w4Z+gitROwM/FmuExT8FqsGOoVRAPVMzLOSPCJ2M8pHRoI0etY+Dd+gXgVUbJMWOSLFxVa2TDsnDe80nlCN9D8dsor8z88b/xWM/k113C4x1XguAmY/9oaDDqpA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+tXL+wLCfJTkZYBp9prWPq7RnBj/66PExDqqVltNLL8=;
+ b=GfG9CWFaAfS5YDvJMd1SlKlRw0AtgkJzR/P4zHxRfjDUCArbdX+nh2hZAEEr349Wg8tfplj7mIBX5PqPDx1Y1mrNgvsFyGAgRqTgPq+iZmQHM1ac+EqCdIKrH8OuOjRXWppXB3PbWuADFj7t0kxTz4tCJbRzCYDUvrrcaUo6qn+cOm6/1g7KybnSeEP1w15b64cr+jbbJnwl4+XwwsDHwlrb2li7LU2WdGo0rjxCJU8K9tXIxRLSvfzQtiNN+06ODjBzLvS+PqZsVqk6FmKvZ7OVQzgRCh0Jm7yBO3/3idLNuj4SI+y4MTmZeOQUuYVd4xzqZml/AmeIuzdeA//LJg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by PH7PR12MB7454.namprd12.prod.outlook.com (2603:10b6:510:20d::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 14:28:54 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
+ 14:28:54 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 23:28:52 +0900
+Message-Id: <DN9GU4KCBSW9.2PO91D546XN5@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 09/14] gpu: nova-core: gsp: factor out the core resume
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+ <20261130-falcon-v1-9-cb94f87b5674@nvidia.com>
+In-Reply-To: <20261130-falcon-v1-9-cb94f87b5674@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0256.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:455::14) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,60 +101,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|PH7PR12MB7454:EE_
+X-MS-Office365-Filtering-Correlation-Id: a7f10a97-dd4e-4edd-15c5-08df4fb76d8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|10070799003|23010399003|366016|4143699003|6133799003|22082099003|18002099003|3023799007|261021123027099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261009223027099003|261022113327099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	xx1N0Uejg0D7h64FfqNFewnqFBEHYuKk7e6tTqQmA4PpVaGAX0wq7/K0TWl8q52dns6I80n//XS1li0u966JM9mE4O6lqg96mq5Tv4q6ny2LeUYIk8lWcLNBtZWC7AwQmHGtbMCLCNdh28yOSA/T0W/H1aReL1Jt/ojR0ibvBQ59iToe9FEQiwP6UMPU9tDs/q/OhLQc7cehxNoqEX8pvrQf7Rfx3C0xQxf+PXJPGN4HWcRcis84iH31KI2h0A1dGtqrUHEW+9x8qqNEMDJE+nK61dPAArmtn+ZLJfZqMXVV1egZ6ZlOgiyiJ6b8Z4In0fBtouFgr4KQ+6hThmgv2KxmnGmFMo5Af2M3+7vZzwuGp8CluiStagz9kI8BwcKn9+64qkKXbMOG+bhoST94RNqF4jj2hyvm7IbsDRr4KVo4dpR8NyKxf6ooadHWsDUI5aK/VDY5xhI72OM9g6AuXRibISE+rNb+R7Bn7MJeECVB/rbK53mNIDmOxvtH4CElR150F8ayHWs0fROuCnmlyhLGds4o8TzYhb9yZK5ItAfuMysk7xvRXd33rTVE1r7eLx/QSP+CLon4uW1Wmj0qVu/rsaz1+DsZuBSX2/KPjJHEJz0PZ5zGJtikm2FOTx7Gk2rUteQIfUARaLLCPybMIsD5cc7pIhnqysIpixZ/sTw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(10070799003)(23010399003)(366016)(4143699003)(6133799003)(22082099003)(18002099003)(3023799007)(261021123027099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261009223027099003)(261022113327099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RHBnWHg0RFFrZ3ovZy9ZWVlPMjQ2TmlNZGZJdHp5Ui8zK21wT3UrTFkzaGE3?=
+ =?utf-8?B?MERRcEJ1QU9lMzZpaktIdWRSQitJY3M1NGt4YVltL3FtdXRsQUNnMEhKcGll?=
+ =?utf-8?B?eVFIR1VPUmQ0WENhRnN2VU9iczhIYlpzdSttU2g1Qy8wdXMwWXphZVBHSHVH?=
+ =?utf-8?B?bkRWRWZCMVVOdUQxWDNXRkIyZzNWaXV3SHJyMTdkSGZ4RFVaWFBFeGpzZE5Q?=
+ =?utf-8?B?RzBZN0lQYWs0bVJheTk3Z3RuOHVCTGVMellwbVFEbDdKdDJkTWVvOXU3ZjB0?=
+ =?utf-8?B?d0F6RytxWXZDWGZ5emw2dnVYVjJXWkJBbUpKSU1kcjNEYjVyU3hPUXJzODNQ?=
+ =?utf-8?B?QzlMUCtTbko5SlprWVBwOEhxY0c4MjV5WnE3dXRkT0ZiaEF3ZnVwMGxlcTQv?=
+ =?utf-8?B?SFRrYnFrMzA4anZTSWlzZit6dkIvenJ5YzFBakhtYk13MkNpSGJFNDFsK0dH?=
+ =?utf-8?B?RWlYNy9Iam1QNml4eGc0LzNZbXJDRjJzRFpyNy90VjVzclJFWVhLYzgyMHUr?=
+ =?utf-8?B?SzgxWXNFOHNuNEx1QlJNMUFqU3FzL2tjRzVod2JzTDhGalpCRXNaUDFSQVRK?=
+ =?utf-8?B?TkJsd0IvbnVLSjBjZUc1R1g2OGhCSWNLTWZCREhiZTV2emQ5bUVpNWFMVUwx?=
+ =?utf-8?B?TzVTOXlKb2hCZ0NNZllKcnhVS1FUdTFyMVdGSGRmNjZ3TmxQdTFSNTR3V2Nl?=
+ =?utf-8?B?Nm5tUzFNcDJ5UUx3bFBHTVduM2hYWHJ5L1laazlEdGo0RWs4MFI2UnJFaG9F?=
+ =?utf-8?B?VFZ2VlZuQnN4cWtUTGFnQU1Td2FyM0wrOGlGUDZSdktBbkJsS25CN0ZvbUNa?=
+ =?utf-8?B?c1c1cWFpcHlrUzVpRmdKTVdIUTlzWTdZdWRITTFYYjFiY0hSdjgxcGVFMVRt?=
+ =?utf-8?B?ZmxpQnFSUHgwS1h0K3RpRTRienZxRHliRDMzbE90UEhBS0pvaTdidXZoek1k?=
+ =?utf-8?B?RngwZVRlUjlQdXFKczBEeEEveDRyZzhJR3hGTkZkOFV4ZDdtZXI5QjF4aWJj?=
+ =?utf-8?B?QncxcWl0SEdoVGFKbzlRN3JhV3dnYkFxb29mVlp4OHZFZUtwR3l1RGlnb3ZZ?=
+ =?utf-8?B?YmZ2dGhCdk8vRFJIaWNjSUczV3JNZ3p2SHdYSVdwOXk0cWt5enZER3EwR2xX?=
+ =?utf-8?B?VWtOamw5MzVjeGRRZzdNV3VqYnZQZkt2cENDY3J1a3IwUGQvV21MamxHSU81?=
+ =?utf-8?B?YURsSUxGOURmbzlyKzUyMVRWYU9VWHhNZ2VYb3Z3WTB4NUprcDZkMzJmOCtD?=
+ =?utf-8?B?QW1zRWdydDNLaGVKaW5aRG9yc0NGTFN4bVBYcVpCNGVnRjdHcFJGYUFteEZh?=
+ =?utf-8?B?WWZlM0Rzb3RBV0d0OWh6cGZLVGdBMGF3ZDhUTlIzVXhUSlBjVDdXdU1XMEdY?=
+ =?utf-8?B?SHgxK2lKUTQweTJORVFWNnBtTndEcFF3SEJRQVpjNThrWFQyZk9tcDEvc2p3?=
+ =?utf-8?B?Q1hQSnlWUXh5aW9uU282VWpZNFZLbWNWVmpIdzI5SWV4YjVMWlljcnd6N0Jy?=
+ =?utf-8?B?eHYrNWdTSmhvWnBVUTIxS0FCTFczWDV2d28zTzdVd052ZERmWm00MnFEV1hF?=
+ =?utf-8?B?MUgzU1lYamg2d3FidXVtQlFiTi8xUlJPN0NDMjIyZzRBcmsxamdtbnllOXIw?=
+ =?utf-8?B?eWtXNXZRU2ZiWHRIT1B4ZUJCQndtaFZSbTlHVmhJdjc4MGhqUkQ4RXBtWVAz?=
+ =?utf-8?B?bkZuWnJZWGdVaHJZZ2tBZlZxYzVaOWRVVEpGNHJJSGF4MjByUVFkeEdmR01M?=
+ =?utf-8?B?TWNTd1BKUVlPeEw5ZURRbG9uNmMvTU9mT3FuNWlKUU1INFVSOFlHNHF6eURL?=
+ =?utf-8?B?T3BsaGMvYXp6WXNjRDdldE8rQVNZdERsRVQ2T3lLZHZjYSswcDZYN3NTbjZV?=
+ =?utf-8?B?Zk1qc0tCckhtbzJycUtqZ3RFVmQ1ak5UWGhEVTRnLzE1ZWRpOStCN05EYUJo?=
+ =?utf-8?B?U1ZVcHBsRVdzcE9OSDJPL1lRREpXOWpoNlY0RXV1VVQ1RHFpZkRicU9vcDdI?=
+ =?utf-8?B?bXU5Z3N0ZndiMjd1TVNJK3IwRGdKNVFUZmhPS2tvZytHcFlvaXhKcmVRZTB1?=
+ =?utf-8?B?VTlGSDBMUmtxNnJteG8rZzZMSXdESkpDUjYvNnJ2NjlEcDZTWVRLa1VhYkRi?=
+ =?utf-8?B?VmNzR2JrSXl3QWFtaW1mUCtjNkduNjNrS1hFV2lQbkZzYUEyRVVCeUhBUTh1?=
+ =?utf-8?B?TmlKU0Fpd25lTktJL1crWCtTelNYU2x6WDBNSDZTTEt3SFpSMVhVUFhVWWhS?=
+ =?utf-8?B?RmlJWUN1Ukx1VXl2ZVpoS0wrT2NyQ3puRlJnQ0FHK244eVdLOUV5d1JaTUxw?=
+ =?utf-8?B?K2dtWnl2d1FCVy82YWRjY3ZTYjJ6VTBKZ3QyNmplc1JyT3UycVZmZUROMlFr?=
+ =?utf-8?Q?q7HFj8fr9Xv9q//EToc7RmjE632IeNywyu778BQLTCDh1?=
+X-MS-Exchange-AntiSpam-MessageData-1: ttQYH+Q+5I6IWA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7f10a97-dd4e-4edd-15c5-08df4fb76d8d
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:28:54.7779
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eKb5ZrwJ3URH8L5rlkfObRFnfIC98px+nz+edj1jlTsXRtr9Hs5u0q4TwTsBHNlUZabHMtt4nqu7m+yXYwiLZg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7454
 
-Hello, Marco.
+On Mon Nov 30, 2026 at 6:28 PM JST, Eliot Courtney wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> The r000 boot protocol requires the driver to reset the GSP falcon
+> before running the binary of a load-and-execute event, and to resume
+> GSP-RM afterwards. The core reset and the core resume commands of the
+> CPU sequencer already do both.
+>
+> In order to make the core resume available outside the sequencer,
+> factor it out into a module of its own.
+>
+> No functional changes.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> [ecourtney: factor out only the resume, `Falcon::boot()` calls `dma_reset=
+()`]
+> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/gsp.rs           |  1 +
+>  drivers/gpu/nova-core/gsp/load_exec.rs | 71 ++++++++++++++++++++++++++++=
+++++++
+>  drivers/gpu/nova-core/gsp/sequencer.rs | 42 ++++----------------
+>  3 files changed, 80 insertions(+), 34 deletions(-)
+>
+> diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
+> index 2f1cdf8b7bec..854062112cf1 100644
+> --- a/drivers/gpu/nova-core/gsp.rs
+> +++ b/drivers/gpu/nova-core/gsp.rs
+> @@ -20,6 +20,7 @@
+>  pub(crate) mod cmdq;
+>  pub(crate) mod commands;
+>  mod fw;
+> +mod load_exec;
+>  mod logbuffer;
+>  mod nvkv;
+>  mod regs;
+> diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-co=
+re/gsp/load_exec.rs
+> new file mode 100644
+> index 000000000000..68bca8c87a36
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+> @@ -0,0 +1,71 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFIL=
+IATES. All rights reserved.
+> +
+> +//! The core resume of the GSP falcon.
 
-On Tue, Dec 01, 2026 at 11:28:31AM +0100, Marco Crivellari wrote:
-> Yes, that makes sense. So maybe we can use WQ_AFFN_CPU with strict affinity.
-> Even without CM, users may prefer better locality when the CPU isn't isolated.
+This comment only survives for a few patches before being overwritten,
+let's just leave the module without a comment until its final one lands.
 
-I wasn't suggesting WQ_AFFN_CPU. My point was that the description and
-comments give locality as the only reason, and WQ_AFFN_CPU already covers
-that. PREFER_PERCPU is for users which benefit from concurrency management
-but don't depend on percpu for correctness. Can you update the description
-and comments to say that?
-
-That's also why I'm not sure about switching the pwqs of isolated CPUs to
-unbound pools. Work items queued there lose concurrency management. How
-about staying on the percpu pools and picking a different CPU when
-queueing? When a work item is queued with WORK_CPU_UNBOUND on a CPU which
-isn't in wq_unbound_cpumask, __queue_work() can pick a CPU in the mask and
-use its percpu pwq, similar to what wq_select_unbound_cpu() does for
-unbound workqueues. All work items stay concurrency managed and no pwq has
-to be switched when the isolation changes.
-
-For picking the CPU, maybe round-robin among the CPUs of the same NUMA
-node which are in wq_unbound_cpumask, and fall back to the whole mask when
-the node has none? queue_work_on() with a specific CPU should stay on that
-CPU.
-
-> The Workqueue marked with WQ_PREFER_PERCPU is also WQ_PERCPU. If the CPU
-> is isolated, this workqueue is backed by an unbound pool, and
-> node_nr_active[] isn't
-> allocated there. So the "if" above wouldn't have been taken, which would call:
-...
-> With your suggested approach, this is no longer an issue anyhow.
-> I will drop Patch 2 for the next version.
-
-With the pwqs staying on percpu pools, is_percpu_pool() keeps working
-there.
-
-This is also where the discussion with Breno was heading:
-
-  https://lore.kernel.org/r/ec6c22eddc8ce0b1ef2434ed62acd560@kernel.org
-
-PERCPU becomes its own scope and a WQ_PERCPU workqueue can't leave it. A
-WQ_PREFER_PERCPU workqueue starts in the scope, follows the unbound
-cpumask when selecting the queueing CPU, and can be switched to other
-scopes. So this patch would be the queueing CPU selection part, and moving
-a workqueue to an unbound scope can go through the scope change path.
-
-I haven't tried any of this and these are suggestions. If you find a
-better way while implementing, please go with that.
-
-Thanks.
-
---
-tejun
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
