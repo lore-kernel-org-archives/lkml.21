@@ -1,74 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110635;
-	b=MkBpB0K6Wj43utyty9SvrRZsV17DKENJ8nevyQVs96uXFwVN3nvUiyKIEA6Jcnu1WiqU
-	 m9wIGhTQ+iWFCZsxO85xfa9zc+bouBG9sFDkB3nfwbCMyzzWTQYns3Aj9Yn+LWBgyQZlR
-	 GS+4lTo78S1tN8si1gNwrFHZ885mE64ZCVWM06xmVPTfHkrMGzTy9m8GqmrS0gW46IPww
-	 D+WOFqqEkxJVmL9T6gYhAVagKlnGbbTPRAn8i5HmuVUNVVLgAG8IjpIx1x0RpJ9JUeF1i
-	 mmbTkymtRvH0reWpzB/wuo99z+BPNS3eEXiVk2bmERRx4EpqDwAzUpNZ3xH/JErV41Q==
+	t=1796110809;
+	b=0On8Q0FHyP6UqcxnkaRBRFWAHrmZLnzb4qcT0/wUlXa5LR9YQ0JBQ3dhi61KUO1Hk3Zd
+	 kmJ0milDVgiv/bRNVU5H9+cACFcuDLg6fOwDxYu1VirAvPoA6J/+80FAlLa36E8jsJuYR
+	 TWnVo+uxcgOIe3LviTpnAtkOF9pOROl6L7uPtEchRIH4u4koQrTXjwoiF+5/Xd+wU2WLW
+	 OnRceCeGK2nCT5rtVlxr5n3GbZw69kURQbQQKuflk8Z8weH+cyMm3n7i64UvNw70RTL3R
+	 9orAx30OXoMvxNWF0Tb16bAF7w35RsqxguVJPZlcYSh3zNwxIBqOzxnZPVs3SOzbZvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110635;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=WKa7Or6+ElgGaYPDysTmQCqsdhUD7TpIi9cjxGMkGuM=;
-	b=esTFXRmuU1xb+xHZ3Ikmv1138aiTBxkbzxMFJ/+KnADy16KLc2cvqJWUv9jncGJ3FMX2
-	 w+Dp6MBFz1CFQwNg6ykPe8aIvVEHT0FusVi0PQI2JdD19xZnj/7mUDBW4PxvRkJFJXfFh
-	 F5l2r3NFCe7HbIETLnW/ZpNS4LCcMl8cbISMgKVuphmKESuiq+VH0i1kXNQjJ5DTjJ3jT
-	 UwcSlvNvIktzhYa0LvglJbokhAEOSPxMi4NOBF6h/v8d60i/PkjCjDSaxN4sJv3HN28d5
-	 a+aT2iAzA5pD4fpIQjV5FGx33NXnwvjXYJoylwkZff7YSkMT0oB+zc/nLmtxuYVfTsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RGTwSfrPCEuomjkXn58fzaZLrr7OteDhgcGu+S+t/FY=;
+	b=ZAOkBEd68zPVe0bmdwCMP1jjHlb1I/TIgd8Uum9BKPMS1tK2OPyxXW8a3lg40/WjjGd2
+	 u4goqUlb6CzZz9wZOgbf6SyJVrwoadvduCkPPSnqR8znesVkKfco+XCl1yIRNh0rd7C/F
+	 iaQqnY8h4grCFZ6/P5DpTxgzsTt1NhEKQpr8Xar0npQjlgAQehH8CqHvq3a4yc9Gq9LZv
+	 c7P6H0xA9bfIk9VV+1+Xu41e1q1S8WhXyXUYf09d97fGHpcTkoI1Qo9JbD+PWwW2kM0mU
+	 1c/tZBNTd7b+oJU2I9nZCFTJ4DGOuIR0iqlK+W3FkhtMNUQ9Khre89yighn/qFcGLGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d5fBMl5A;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AVBgzGdM;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1D9606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1D9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB8B606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=d5fBMl5A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796110634;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=WKa7Or6+ElgGaYPDysTmQCqsdhUD7TpIi9cjxGMkGuM=;
-	b=d5fBMl5Aa1DTFY+ss9t9DpbNcpVT2yCSEI35eEQyvrwXM4EHI29DktPQxKMDXBseTZiLiH
-	K1BoVsBzttpr+lOgZogM9Gr7Rb7wJvWUQ3eHUmNxAnQ3Vy1ma1/2DYdKXQUVjnS9SOkNGy
-	K+Zk5OFr4EnTQFZBMdVP8IdMVkPvPqE=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-159-NJPznuGjOfe-ql6_Rcv0TA-1; Tue,
- 1 Dec 2026 07:37:07 +0000
-X-MC-Unique: NJPznuGjOfe-ql6_Rcv0TA-1
-X-Mimecast-MFC-AGG-ID: NJPznuGjOfe-ql6_Rcv0TA_1796110626
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 70110195FE21;
-	Tue,  1 Dec 2026 07:37:06 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 97794300022B;
-	Tue,  1 Dec 2026 07:37:03 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Nam Cao <namcao@linutronix.de>,
-	linux-trace-kernel@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Wen Yang <wen.yang@linux.dev>
-Subject: [PATCH] rv: Represent uninitialised and dying DA monitors
-Date: Tue,  1 Dec 2026 08:34:53 +0100
-Message-ID: <20261201073453.56226-2-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AVBgzGdM
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c4395d31228so1985033466b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:40:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796110807; x=1796715607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RGTwSfrPCEuomjkXn58fzaZLrr7OteDhgcGu+S+t/FY=;
+        b=AVBgzGdMYlAj2Lh4ZfoKEdqBArhBWnCj+pScjpGKzQ4w5jCa0JvP4MtmQRpxdjYpHf
+         MvTmbDW8t0YCwmbLNijxY7Z2ceIQv6bYMxxuCwB4Jf5+GbTvJnEM6jF0DzKXojxF0gCk
+         TxJgq/LoqDWmPbU0kkjW/HtJVUGghRDaioHLHK4eSz0qHILhGFdUlt9gXl1mmXn/tdmu
+         zt54vK9HgAe2GSYUB3P4AIWi1vglZ2dxW1iznkxxUUpF/7LNllTT5e5AKQrnMD2QZMIh
+         DkznwnRCzhk+Vn0yI/KIKFzLYS/ZU6R9ZGX9ih7wN4pYnJ1FsMTAaRjwGMSGkjVD1khB
+         bIqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796110807; x=1796715607;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RGTwSfrPCEuomjkXn58fzaZLrr7OteDhgcGu+S+t/FY=;
+        b=QVzDrVfSQTafdl5/Qh/s0d4CC75SiSVLGaXYxG6KriY5bzssGFMDymGG//XRs/BQ2b
+         5i4AN9s3GHM8EVGmaiRm9WCwgEDxy54/E4NSYUwH+ZvDlvWYtS2ciFes+LPQkbBHJx3n
+         nQRMGG+V2PC1OvBkUTQeXjIuziKIse2EwJj3k7mesHbysIvB41qenluxAl3Ncsq40s9e
+         lL7a0t+xDWI/qEkqkc0IcV8aF77Qn3AUwO53BvxeaiI7ACdheSbDQnKwZi2csPDVN9Od
+         o2SVw9P35cwHsSsuFXlPKq7L8tYpVHHM3LlZW70EKZLDnUxMqfoOBqlRrmbYxfd0cGm7
+         yMYA==
+X-Forwarded-Encrypted: i=1; AL+hErEnwpNOUFeIc4S5YC9amx6GUWcSC0IGm866y/BCKJ1V3H6hQ/DfM2wmgl5l7RkRqeCZDxJFyULkpAad3do=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tkcU5O9yoNXj1+nXtXvaXSifIXxu+m1y0oat8EE+qTzSZd5cA
+	R0Kgmn319lc3zSCp99C0A1fjluoavuqmk4tWKUpdStg03TGbiCN6Qt0imoPxvvrn
+X-Gm-Gg: AZFdTZdVs7HiAOdLzxIdF+q6BzOWbbb9+HDBXlDg/6d1PslzhxQe4qK5bSV/JRDGd7t
+	ex8BnVm97w5sF/2ekwi1Y7eqi8hzV6yjuBt+cR/tdeHIZBR0ylHSDOqoS93ci+xHKlTidAA60oV
+	4z1kPKi8R2SFMn+gqglulzgmJRfzs84zwEW6k9AEGCpL5fU2eP7LgPhU4AFL2A46LtBAHTBwQYC
+	RbD5EMqAsVJvXevxe6uUVB45KQJoxRWqZfKqHhI8sINdTkXmJc5C1ZKqS4S0bDKD23c23R5cnpk
+	IItsbrWpARxF9BqSW+hW9cYr7m/dfTwv2JDuMfdWZ9pizISP0yQdAj+QJj3HeRkpDfoBCDJpLdn
+	5HnOcq6jNfoRtE5VwwNmXbNRkWOOR+dw6BGx4UAOmrKquo/y5PuURfaFCrJGS77YHStz0+4wWKq
+	r5akkeZCG2jnBxVuWdHk8ltXdytzI2pBy8HSXjbobDkytwnXtMEk44QpQXJyaDns4ko/MQPGvlG
+	T+Z4u4wT94XMcdjtAj+pkbyOBQGvn16OVxfdq/Y9b/09fU8r7q91NIvbAGePWJq47GzQ35vuZ4V
+	wERzjn0MdO3SOi3lX7jlhY7h4Bjk+RJybXNX
+X-Received: by 2002:a17:906:b04c:b0:c48:1977:e1c3 with SMTP id a640c23a62f3a-c513a818864mr2403174066b.21.1796110807011;
+        Mon, 30 Nov 2026 23:40:07 -0800 (PST)
+Received: from [10.38.18.54] ([213.255.186.37])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aec5115sm1217960366b.51.2026.11.30.23.40.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 23:40:06 -0800 (PST)
+Message-ID: <37d5e08a-42ab-4a81-9745-2b856f856afe@gmail.com>
+Date: Tue, 1 Dec 2026 09:40:05 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,256 +92,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] power: supply: bd99954: select REGMAP_I2C
+To: Pengpeng Hou <hppiscas@163.com>, sre@kernel.org
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130124436.74649-1-hppiscas@163.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261130124436.74649-1-hppiscas@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-DA monitors overload the monitoring field to represent states that don't
-belong to it. For example, it is used to understand whether a timer (HA)
-was set up and hence needs cancelling.
-Racing events may cause a monitor to reset it's monitoring flag while
-concurrently a timer is started, so the monitoring flag loses meaning.
+On 30/11/2026 14:44, Pengpeng Hou wrote:
+> bd99954-charger.c initializes an I2C regmap using
+> devm_regmap_init_i2c(), but CHARGER_BD99954 does not select
+> REGMAP_I2C. The driver can therefore be enabled without the required
+> register-transport implementation and fail to build.
+> 
+> Select REGMAP_I2C so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 0902f8366491 ("power: supply: Support ROHM bd99954 charger")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Add 2 new flags in the struct da_monitor without increasing it's size:
-* started: the monitor was started at least once
-* dead: the destruction of the monitor was started
+Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
 
-These flags keep their status on reset and allow to understand when a
-monitor needs a timer to be set-up, can cancel an already initialised
-timer, or should stop starting/handling events to avoid races.
 
-These flags don't avoid use after free issues by themselves, but coupled
-with an RCU grace period before freeing monitors (where applicable), can
-guarantee no resources are used after free.
-
-Fixes: 700782ec8f65 ("rv: Add automatic cleanup handlers for per-task HA monitors")
-Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
----
-
-This patch relates to the discussion raised in [1]
-
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Wen Yang <wen.yang@linux.dev>
-Cc: Nam Cao <namcao@linutronix.de>
-
-[1] - https://lore.kernel.org/lkml/a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com
-
- include/linux/rv.h      |  2 ++
- include/rv/da_monitor.h | 62 ++++++++++++++++++++++++++++++++---------
- include/rv/ha_monitor.h |  8 ++++--
- 3 files changed, 56 insertions(+), 16 deletions(-)
-
-diff --git a/include/linux/rv.h b/include/linux/rv.h
-index 541ba404926a..23aca5d57eed 100644
---- a/include/linux/rv.h
-+++ b/include/linux/rv.h
-@@ -26,6 +26,8 @@
-  */
- struct da_monitor {
- 	bool		monitoring;
-+	bool		started;
-+	bool		dead;
- 	unsigned int	curr_state;
- };
- 
-diff --git a/include/rv/da_monitor.h b/include/rv/da_monitor.h
-index 4d479d2bb12d..6f0822fe31b6 100644
---- a/include/rv/da_monitor.h
-+++ b/include/rv/da_monitor.h
-@@ -105,6 +105,32 @@ static inline void da_monitor_reset_state(struct da_monitor *da_mon)
- 	smp_store_release(&da_mon->curr_state, model_get_initial_state());
- }
- 
-+/*
-+ * da_monitor_reset_init - reset a monitor and clear the startup flags
-+ */
-+static inline void da_monitor_reset_init(struct da_monitor *da_mon)
-+{
-+	WRITE_ONCE(da_mon->started, false);
-+	WRITE_ONCE(da_mon->dead, false);
-+	da_monitor_reset_state(da_mon);
-+}
-+
-+/*
-+ * da_monitor_started - returns true once da_monitor_start() ran
-+ */
-+static inline bool da_monitor_started(struct da_monitor *da_mon)
-+{
-+	return READ_ONCE(da_mon->started);
-+}
-+
-+/*
-+ * da_monitor_dead - returns true once the monitor storage is being destroyed
-+ */
-+static inline bool da_monitor_dead(struct da_monitor *da_mon)
-+{
-+	return READ_ONCE(da_mon->dead);
-+}
-+
- /*
-  * da_monitor_reset - reset a monitor and setting it to init state
-  */
-@@ -124,6 +150,7 @@ static inline void da_monitor_start(struct da_monitor *da_mon)
- {
- 	da_mon->curr_state = model_get_initial_state();
- 	da_monitor_init_hook(da_mon);
-+	WRITE_ONCE(da_mon->started, true);
- 	/* Pairs with smp_load_acquire in da_monitoring(). */
- 	smp_store_release(&da_mon->monitoring, 1);
- }
-@@ -165,6 +192,10 @@ static inline bool da_monitor_handling_event(struct da_monitor *da_mon)
- 	if (unlikely(!da_monitoring(da_mon)))
- 		return 0;
- 
-+	/* storage is going away: a stale reader may still resolve it */
-+	if (unlikely(da_monitor_dead(da_mon)))
-+		return 0;
-+
- 	return 1;
- }
- 
-@@ -204,11 +235,11 @@ static void da_monitor_reset_all(void)
- }
- 
- /*
-- * da_monitor_reset_state_all - reset the single monitor
-+ * da_monitor_reset_init_all - reset the single monitor
-  */
--static inline void da_monitor_reset_state_all(void)
-+static inline void da_monitor_reset_init_all(void)
- {
--	__da_monitor_reset_all(da_monitor_reset_state);
-+	__da_monitor_reset_all(da_monitor_reset_init);
- }
- 
- /*
-@@ -216,7 +247,7 @@ static inline void da_monitor_reset_state_all(void)
-  */
- static inline int da_monitor_init(void)
- {
--	da_monitor_reset_state_all();
-+	da_monitor_reset_init_all();
- 	return 0;
- }
- 
-@@ -274,11 +305,11 @@ static void da_monitor_reset_all(void)
- }
- 
- /*
-- * da_monitor_reset_state_all - reset all CPUs' monitor
-+ * da_monitor_reset_init_all - reset all CPUs' monitor
-  */
--static inline void da_monitor_reset_state_all(void)
-+static inline void da_monitor_reset_init_all(void)
- {
--	__da_monitor_reset_all(da_monitor_reset_state);
-+	__da_monitor_reset_all(da_monitor_reset_init);
- }
- 
- /*
-@@ -286,7 +317,7 @@ static inline void da_monitor_reset_state_all(void)
-  */
- static inline int da_monitor_init(void)
- {
--	da_monitor_reset_state_all();
-+	da_monitor_reset_init_all();
- 	return 0;
- }
- 
-@@ -363,9 +394,9 @@ static void da_monitor_reset_all(void)
- 	__da_monitor_reset_all(da_monitor_reset);
- }
- 
--static inline void da_monitor_reset_state_all(void)
-+static inline void da_monitor_reset_init_all(void)
- {
--	__da_monitor_reset_all(da_monitor_reset_state);
-+	__da_monitor_reset_all(da_monitor_reset_init);
- }
- 
- /*
-@@ -384,7 +415,7 @@ static int da_monitor_init(void)
- 
- 	task_mon_slot = slot;
- 
--	da_monitor_reset_state_all();
-+	da_monitor_reset_init_all();
- 	return 0;
- }
- 
-@@ -572,6 +603,7 @@ static inline void da_destroy_storage(da_id_type id)
- 
- 	if (!mon_storage)
- 		return;
-+	WRITE_ONCE(mon_storage->rv.da_mon.dead, true);
- 	da_monitor_reset_hook(&mon_storage->rv.da_mon);
- 	hash_del_rcu(&mon_storage->node);
- 	kfree_rcu(mon_storage, rcu);
-@@ -592,9 +624,9 @@ static void da_monitor_reset_all(void)
- 	__da_monitor_reset_all(da_monitor_reset);
- }
- 
--static inline void da_monitor_reset_state_all(void)
-+static inline void da_monitor_reset_init_all(void)
- {
--	__da_monitor_reset_all(da_monitor_reset_state);
-+	__da_monitor_reset_all(da_monitor_reset_init);
- }
- 
- static inline int da_monitor_init(void)
-@@ -747,6 +779,8 @@ static inline bool __da_handle_start_event(struct da_monitor *da_mon,
- {
- 	if (!da_monitor_enabled())
- 		return 0;
-+	if (unlikely(da_monitor_dead(da_mon)))
-+		return 0;
- 	if (unlikely(!da_monitoring(da_mon))) {
- 		da_monitor_start(da_mon);
- 		return 0;
-@@ -762,6 +796,8 @@ static inline bool __da_handle_start_run_event(struct da_monitor *da_mon,
- {
- 	if (!da_monitor_enabled())
- 		return 0;
-+	if (unlikely(da_monitor_dead(da_mon)))
-+		return 0;
- 	if (unlikely(!da_monitoring(da_mon)))
- 		da_monitor_start(da_mon);
- 
-diff --git a/include/rv/ha_monitor.h b/include/rv/ha_monitor.h
-index 0952a3f161c3..2ad3111142f1 100644
---- a/include/rv/ha_monitor.h
-+++ b/include/rv/ha_monitor.h
-@@ -186,7 +186,8 @@ static inline void ha_monitor_init_env(struct da_monitor *da_mon)
- 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
- 
- 	ha_monitor_reset_all_stored(ha_mon);
--	ha_setup_timer(ha_mon);
-+	if (!da_monitor_started(da_mon))
-+		ha_setup_timer(ha_mon);
- }
- 
- /*
-@@ -201,7 +202,7 @@ static inline void ha_monitor_reset_env(struct da_monitor *da_mon)
- {
- 	struct ha_monitor *ha_mon = to_ha_monitor(da_mon);
- 
--	if (likely(da_monitoring(da_mon)))
-+	if (likely(da_monitor_started(da_mon)))
- 		ha_cancel_timer(ha_mon);
- }
- 
-@@ -249,7 +250,8 @@ static void ha_handle_sched_process_exit(void *data, struct task_struct *p,
- {
- 	struct da_monitor *da_mon = da_get_monitor(p);
- 
--	if (likely(da_monitoring(da_mon))) {
-+	WRITE_ONCE(da_mon->dead, true);
-+	if (likely(da_monitor_started(da_mon))) {
- 		da_monitor_reset(da_mon);
- 		ha_cancel_timer_sync(to_ha_monitor(da_mon));
- 	}
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-2.56.1
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
+~~ When things go utterly wrong vim users can always type :help! ~~
