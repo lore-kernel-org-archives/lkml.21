@@ -1,104 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158624;
-	b=bMqhXiJ32GfV5tFbsq5Szbrmj1AXNJyYBCsHcQFuBuvB/3uP+jksnzH7CiTtxh5LUV/S
-	 dlgLG/GU3gILHmXdZF9rAyC8hySuGZmCl511SDI6FJCwxeKGRQU9BvLvCAGHwHPp90TLd
-	 /PiyZrHMcI7oKxGBAitgj8Zz5dSDMAgoLxdTIBYMiRXApsOPWVoj9dM0lGZE5/0RNfXx4
-	 onLAx6m/pm4Saxn30kmQ1pnwS1UbJKKcDU2qcN8t+SUO+YD1+I+BaJ8xVlup7S8gkzpGv
-	 XGJdWhPuMplk+/LTTDiOyFWDugJTjFKT6kH6rkyIhwDIuM9CACz+L7UIQiwV9JK1p1A==
+	t=1796158685;
+	b=a8YlwHAizz1md28Y3F8mbzPlbUsehyLXPG5P33+yurpsRQO3oLbnuEwIzekj3mfHGk9p
+	 dlJCkNLK8Bani9LJdXTauCh/B84XNAVTXnYDB3OQ96g2U69XIxvkA8RcozOeh3ANqVAKI
+	 KoqfE7bV75TsdQb+bEIjAMVVP6IMXpscRC2SMY3zkAvn4cmgyQ0Z9ptpsMrgpLFWQU58L
+	 kSiMFm8/wY2YPi/0yZUY0Y1pknEggzITjvOI7/i1EZpUGAJl/OOuqCPw8Fn6HZE1EtwcY
+	 CNHWDrL0cMyzVdcUP0jb99WTmDiHTBQRHX5eUdzT47w1Cyvm+9rzD6/2LhqJRv0TQ3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158624;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yj+FoiIJvfRAPJ9B/b+Ai/31jwfuYpb5sVYg50kg2tw=;
-	b=2hZ5z5mYIJwEbdBpmcYkvBK/d6qVTw3qhhzNsjPouNFbDzHuC0kfxP+EvgFmhPx4tYq9
-	 5Qc/vQcVFMCRvy5xd45lnHGNteQhxL9hb2M3p64WOvGplvC1zEza7dmRFthSxUiFO3cOo
-	 6utnOgl7/rUMDUFJBm/eJa8kypBhxxI76NK2ktxwrfo/9EMZKcUYcJan/SwRqtWMK4TYr
-	 9nNrX4mc8MXcWA7aWcSzYidRON+HMLxsnjnKis/ExVFMkLwaAAuolpQGkR3USbR+Zqx6Q
-	 7iAU+xiHe1PU7ZTgvdWQvAf2vE+TFc6bK2cGMx/FaldGbASUKODxdPzRzjFa2sSoFrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158685;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
+	b=tbir2GIaQV2y2BrW/bA5ilB6Yh5qFjEdzXPKlUTSIkJL1HS6uE4QkiSA2Ni1k06FUshq
+	 2ZIPPhSkzYTUp8woffwhvquNM7wr9tnOoFuTsngTkcYNRVSLurY1JwEDGotM2Fyym87k1
+	 fEz+y06qaV5Zo0JAKXqz1yS4Z22FScGlvRB6Chku4S5Ah7ytEQPbWIiN7Ijg0Xu9/iJC5
+	 i6X7H0mwXPqJe300bLrt5w5N3MuHyyZWqErPOBEAXLvkJ/i7gAyXBIQ0Tf+7tIfhZa2RJ
+	 1wD5u15FKSeYZsqs5IMq1FXH633jvr3ceqgVu+mUsnEeu8JoYxUsLIhheCldKIph4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeNEWCyq;
-	arc=none smtp.remote-ip=74.125.229.135
-Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=C8SJwDcg;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC99606A682
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC99606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC13606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WeNEWCyq
-Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso10056352c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:57:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796158624; x=1796763424; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yj+FoiIJvfRAPJ9B/b+Ai/31jwfuYpb5sVYg50kg2tw=;
-        b=WeNEWCyqR4fBbvWyhRhcIW14m+Ej9ZyQIoqkm0b02+LNhnpnZZ5cc4vSaPYYdDgvm+
-         sXO1x/cTkGLbDcMo6gJR3sqj2G1IORx3+sBriw95Mh0kRfE/MLJ+8p6Jt6kinTVFKl8d
-         O8vyR5vm065ieegJMH/NE8bNdDf7BVjCkQqKSZixCV3cPFocrStjBvzv3kVwKEFSgEHG
-         nJFNy/zWcLAKjD/wm3Lg3eM92XW3tUbRsEpuqj3ujuYn71E3z0D+B/GpHDnPi28HW2M2
-         C3xKJoTgTp0g+rIal0zys0ZZxHopmJ+4jcbU42QaOP950x6OEi+9jKYmIzye+nK2wZJw
-         HjpQ==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=C8SJwDcg
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso7988017a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:58:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158624; x=1796763424;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yj+FoiIJvfRAPJ9B/b+Ai/31jwfuYpb5sVYg50kg2tw=;
-        b=rqmvmmjoHnhtP+rFiKkfNHoQBKZKqCkRl5tnQJzIRh87wWlnCOPZWtZ8udFlFDfFvZ
-         p473i9A2eknF4NjHRU+LrMTaCuNRyc+W1nvpwHvaYWJRLGgU/lC8yNOv1VNw2ULKoaP2
-         ZzhPPBj60+vRmtNQ83xY/N+KZzjE/aHg2wN0iAsng92UopU2nQNSuIYFpNw9Xh1dE6QS
-         JEk/31C4kuYYm3O+96NXtJeydnXIioI04EH7rZ4aC2ZV8kDkIcEGEzFe5h8GhwvRGQ8h
-         INm/+nweSEenD4qfUqq1GPNFgM+lY7z+/E2ZcwkP8A2uTT9kDqwHfnpSOWo3ndXInRb8
-         sGoQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnb5zKDmRbBu8OkBqw1jKmof1sGlqIIdlGkocZLt3uv0c4mlfLYkGohPdanw0JTm01VFRi4EBLDKwrsP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GK4zQXPbLawd0PmlpMpsnZeW+jXe8SLHkxz0dDXgKbS73xboh
-	87EbNYE/oLitLttzn08I75xU5GHgq5VhhAdRWy0FsNoaV8zhTbNMKFwY
-X-Gm-Gg: AZFdTZdqv3H1s/YY0+tilyxy2ZW82i0okjvHizSJUlpnIlSmRrDEUTroMjkOa7vGx3f
-	dyfFiPtO9GeRZ+y6s8vLOqqcAmxRrwgJk4T2Wh35jSBA67XkFgGrVL5M+bwsJLwCaPcIWyJ6odR
-	X5ETCn0HIZsFKJlygId4ldEHzVFN16mH76LLxuthJWtFW44qlREKPpjJgb3rrd6c1UyhCVqElXc
-	GmW53mdAXU2LaF/GVxxBC9kyPPT+95Ljnu1hTNyQXp5AIjbRJfyzOS/8EFYH/aXbcH15p2GPufl
-	jWnlxiTbMTNxuhE+QmW2b1d1hFEkwVBkn1eqnJC6/qfxC8/DbacNoBJzIz3uLimjOYLPMl6CIVI
-	DoVnYer3xSLadO7gwFGJRvVxjs33LKnCaTLObNvBaNshtoLXUCJRsH35X0vT2PDIMB86YY57CK7
-	RTp2EyCZAtsD3HC5i2fiSKDilM+Br38/k+0HSX+luFq5LrFHMtA4fuiMGmxewRA8GdCZpnf13Dw
-	4Wn2g7I5DeW7tOZfqlz5sUze3y/9Rz1YT1qiKZONiAM7PmfVKMNXqHNJzeidYUjqEnA3PXkNDKD
-	RrkQ69K09DOH1Lz1dPJi79QvatWrrQjRIzf3L9DHR291IBVF4awBCbeP8pryaRdx/TkcKIxop5j
-	ELwKxzQX4QpCC9YvN8aGOE03dbJpmwmO6hyJKVHv53w==
-X-Received: by 2002:a05:7022:3f0d:b0:1b5:3aca:8116 with SMTP id a92af1059eb24-1b55690bcfemr35420101c88.33.1796158623553;
-        Tue, 01 Dec 2026 12:57:03 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm103208079c88.6.2026.12.01.12.57.02
+        d=1e100.net; s=20260707; t=1796158684; x=1796763484;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
+        b=d/RkqHIMxmPi3L6vzIfACjkANNi8HAchtdFMFadUAQvfTf3sUmFtQCzd+I+BmFcEd/
+         jIpmmzmuhKkx5KAH2LsQnN417ORMpXe2rIMQjh1OFI5ujr4jUfyRpDmhL7PkHiD67CdZ
+         emkOIk/RBKWPdQjWqYBCEi1U9hAzfjUno5obV3DqM7OvUDJ6IcApqeEezPsE0Vdgn/EM
+         OQcwSIs/xcrHWeQnwCzG3JdKMtEYQOAcCj+NqI6cvn5w12gRXkRPCCklTAk+LrmHCKq4
+         zrGZ+V5pBCGf2UHGP7zcThmIsLf7yXolScFwKsme/g1UigkOGZ0lV8imhEqBG38nlQ5m
+         DW7g==
+X-Forwarded-Encrypted: i=1; AL+hErHwMUJ/iRl5N0eMctvI5+IpzGl9wsIpQz/yHTRnl7Ly37lMdroSAVEhfvxarDXi3c0lszRxiQz82HP175k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uDlLIp2Ncnh7qD8WTtbWoyGAEpj3B4GX/Ru+6zo/mTdD3oRvJ
+	6VwVbl5PWZAWohGUo0JY5zQh9IgVecELztGoGmo34ABCaRqJNSGutP7TmNpq3qJLyRNEPxM3GL7
+	9dlX2FmMZ6j0uSU2zNR1z3prE0mXgAwWUMeo6tIakarfP/qStVt1klz147rd9dYH3t2QpFflD3+
+	81AEQ73dnJEOrRbBAM1bm0CG4dK5eX8lk+/jtVKi2RUuZ+j+eSDcBprYg6Uq2uSOhSfGSIvOPmQ
+	JrrOI3YVzC4+dZH9nUuF90m
+X-Gm-Gg: AZFdTZduu4i8o4+OZgpvJNEM0mOYL+pjcY3mv3b9Tvugj+5IDuNbix01iYhwuRa9yDI
+	dpcnZrSpVhr6g4qOraBhpgaVhvp8MIs2xlcOX9a8j6Z4BzVSAU+1GRxgpvmoqjre66LAEw6zNL5
+	TWOJqO8PUcapg5eJKqSDJtnswbZiQ0mt2M/Xty6A2QdrIQsYr5AQTVWe4y2mr46wjjhDBad8cA/
+	+rEV1aDGQFxFVTq+p3jxW/iFmwQzegPS3Fx9O9RfMZ0VVluXNbUL35BTbr/CwtEF9kARTVp3uhs
+	lCuQu6hBiFToEecGmSXUanjCefsLy7UQwKFHS/P6lhzcQJr0uIBURH+c2TvF4f3yfmX2J79Gha3
+	zWvzw6pEBbOj459964PY8biFHuUxf9dcd+SiwqypFSkjRTu2vALAyYFkg84jdz1HvkEoPvvIcI1
+	bsDjgQF8A5o6gKvWwVFX4aOsu4b1/kIBo1YMLDGRaMnag=
+X-Received: by 2002:a17:90b:4c4f:b0:3b1:ae88:5c31 with SMTP id 98e67ed59e1d1-3b41c959673mr39962270a91.43.1796158684555;
+        Tue, 01 Dec 2026 12:58:04 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b54034daa1sm8547207a91.2.2026.12.01.12.58.04
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 12:58:04 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386b8624cf7so68519eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:58:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796158683; x=1796763483; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TmlIsp+6zxiekRWIgatsOMF0220+WqFOKzSdIjuyPIg=;
+        b=C8SJwDcguVfxCg1D8lDtgSUVMYe+tkWV0sOxkn84DN+RLyEbrdtKKG9kErB9QrVniH
+         f7r6I9iTbGKAIk4tGSaoey6DVOqYrVRLVA//F5vNS2J6F6J9fTMGGJF85l6IZvUGdGye
+         FDO1jewBCDic+cdZ2lXVF/q5NRRxvhYJ5tLd0=
+X-Forwarded-Encrypted: i=1; AL+hErHO0GQEPCLuVE/BYlzJqhfzSKWLf7fktZKuypIAz7NDx3wWljWrmzwOE/8JV6bP8oTpIlOcyh7OK7GY0Sk=@vger.kernel.org
+X-Received: by 2002:a05:7301:2022:b0:387:307c:faa2 with SMTP id 5a478bee46e88-387307cfd9emr146214eec.38.1796158682780;
+        Tue, 01 Dec 2026 12:58:02 -0800 (PST)
+X-Received: by 2002:a05:7301:2022:b0:387:307c:faa2 with SMTP id 5a478bee46e88-387307cfd9emr146175eec.38.1796158682104;
+        Tue, 01 Dec 2026 12:58:02 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm93609806eec.25.2026.12.01.12.58.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:57:03 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: vikash.garodia@oss.qualcomm.com,
-	dikshita.agarwal@oss.qualcomm.com
-Cc: abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	konrad.dybcio@oss.qualcomm.com,
-	mchehab@kernel.org,
-	hverkuil@kernel.org,
-	stefan.schmidt@linaro.org,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Subject: [PATCH v3 2/3] media: iris: check the packet size after reading from shared memory
-Date: Tue,  1 Dec 2026 20:56:41 +0000
-Message-ID: <20261201205642.32436-3-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201205642.32436-1-dennylin0707@gmail.com>
-References: <20261201205642.32436-1-dennylin0707@gmail.com>
+        Tue, 01 Dec 2026 12:58:01 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	Anand Gore <anand.gore@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Jozsef Kadlecsik <kadlec@netfilter.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netfilter-devel@vger.kernel.org (open list:NETFILTER),
+	coreteam@netfilter.org (open list:NETFILTER),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH netfilter-next] netfilter: nf_conntrack_sip: tear down expectations on CANCEL
+Date: Tue,  1 Dec 2026 12:57:46 -0800
+Message-Id: <20261201205747.478614-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,41 +120,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-iris_hfi_queue_read() takes the size of a packet from the first word of
-the packet in the shared queue and then copies that many bytes, including
-that word, out of the queue. The firmware can change the word in between,
-so the size field of the copy can be larger than what was copied. The
-gen1 response handlers use that field as the length of the packet, for
-example to walk the buffer requirements in
-iris_hfi_gen1_session_property_info().
+From: Anand Gore <anand.gore@broadcom.com>
 
-venus got the same check in commit 49befc830daa ("media: venus: Add a
-check for packet size after reading from shared memory"). Compare the
-size field of the copy with the size that was used for the copy and fail
-the read if they differ.
+RFC 3261 requires a CANCEL request to terminate the pending INVITE
+transaction it targets the same way a BYE would for an established
+dialog, including releasing any RTP/RTCP expectations created for it.
+Route CANCEL through process_bye_request(), which already does this
+for BYE.
 
-Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Signed-off-by: Anand Gore <anand.gore@broadcom.com>
+[florian: commit message, forward ported]
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- drivers/media/platform/qcom/iris/iris_hfi_queue.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/netfilter/nf_conntrack_sip.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_queue.c b/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-index 12a7fd0982c5..55711f332a50 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_queue.c
-@@ -95,6 +95,8 @@ static int iris_hfi_queue_read(struct iris_iface_q_info *qinfo, void *packet)
- 			       qinfo->kernel_vaddr, residue);
- 			new_read_idx = residue;
- 		}
-+		if (*(u32 *)packet != packet_size)
-+			return -EINVAL;
- 	} else {
- 		new_read_idx = write_idx;
- 		ret = -EBADMSG;
+diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
+index b05dc8858d09..1e649bd2c0d8 100644
+--- a/net/netfilter/nf_conntrack_sip.c
++++ b/net/netfilter/nf_conntrack_sip.c
+@@ -1516,6 +1516,7 @@ static const struct sip_handler sip_handlers[] = {
+ 	SIP_HANDLER("ACK", process_sdp, NULL),
+ 	SIP_HANDLER("PRACK", process_sdp, process_prack_response),
+ 	SIP_HANDLER("BYE", process_bye_request, NULL),
++	SIP_HANDLER("CANCEL", process_bye_request, NULL),
+ 	SIP_HANDLER("REGISTER", process_register_request, process_register_response),
+ };
+ 
 -- 
-2.43.0
+2.34.1
 
