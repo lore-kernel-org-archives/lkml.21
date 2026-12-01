@@ -1,90 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127860;
-	b=xs/9GFXO+Pw4CFPb+iwKfEdkjlze60XMbKyngNn8pLI8HhZuDcOW+3okAn5W6Wk4tKk6
-	 A2pS0zTmJ4Sh1VEFGaCFiYiMLlNwfkmbaAprcsK9Ut5uMBX3DcJEzTaxgq57zg6MqlrQe
-	 nfrcQHxDlEmyeXksHoujRodogmATVEHjbHLrIV/Pjq11c0bgzuIN19xXHKpOE6mLEApyA
-	 emI3CGl8aQdvzbF5GBEcyQO4FunAdgcUFR6I1p6FOGEoR0SQjm9iamygsrDSV9IXWmW5V
-	 +oIC9VdYA1mifPlbxaqkcoG/OJACfwwHkxsT1HNsYvS3OlxuNxwUIOLx9Hl7oXzve0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127860;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KHj92t/+Y+NQ4r+CwcdTMWVsehSiD+u0ML9tZEUBszc=;
-	b=2A9fYtnOfbB/esXlsSEq6UONBQwhJ5cNqzEW1tQ9tEerSqW+0oAobzwdb7oUiZtG9xU0
-	 ED6osjMT1LN4BZ4S4JyolXMKQUeh3KSPQ+bruC0YoAld/bhxQwAbct3X17krjMgkNdM3e
-	 zoxgnipSC2Hm42kI2xdlZK8ty7vzKMG7V48coBbyf4YV5AosprM6rLTXuWQHY64eEf7Ac
-	 pl5pTqN/r98T9tQpbpz1vuYnBPKwSnZh4vPrfwqITalQOcAACzt6EQTKMW1EDLxzVn7Bq
-	 bHJenycpB7v0PEgmb8iL3NaNvLOqiEOtViDtutlwuMv7QzMf4KB7KA5BGkWmWnTJ0TQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m3TR07eu;
-	arc=none smtp.remote-ip=95.215.58.7
-Received: from mta1.migadu.com (out-7.mta1.migadu.com [95.215.58.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796127859;
+	b=c5IC9wx+XBkZrotDEB32rjQpQ/lZk8fQQg/hAebISDfpbDmJxz72A56nWxfod1qVnRQB
+	 0vUOU4YnUyTacQnBITA9kXCLVk30ihxGBoIzDtsZAvIFFWhHFKZWgCuV8fic/dCNyXem8
+	 iBGf7X34Se0YEqL0i5u7OY219fBYrEJWSC9FbfACWbPmjgmYRDs6bxDOczx1wNJVW8znK
+	 BtWHWs6ABiamYlkKJtvt+BGQ/SgqVvHEmQ52P7x/DtfKqmQ9lJC2ehOCqvItxso/9hRdX
+	 QEKY03dnRkZVNfrsi8G67ctK+4sRsgRXfv6in3Ua0dev6wfHbPpcb20KElUB00oRTCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J8jqm4X+EDNEVdZ+SDo8tv/kAlkeWnftTFLX/PYBUTI=;
+	b=YErF3DOYaVkbELBij85+x6ssPHRqw3TAbVroBdPD1oBrGzKtQBSW53Sbb+g8dDbgNPh+
+	 +0RwxQnVyGaPpyHeyxLpY457lAFv97v0EFDCVTXA2TRYExpwCSsmhg7DxGV9htsasEtQH
+	 aMkRFmIYorsVkrTDio9KNlSDdQIpS9lQ1CjSCgoan5yzx5GCvc6GQcoz/kvNZByWuBBMk
+	 YbkjIYSv6PcmDAmpR6+cakgR6p/bgX4ZxcNyOVp+x6fkbPUj8Qczimd64sHQSS5Thn4bO
+	 R1SxkMIy1HCy06ecww8Lv3P6ELPwMPLfL0VBzEF7G3GfpANtpTlCP47G2HBoFVf5nmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l81dnG30;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A461606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A461606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75454606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:24:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75454606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m3TR07eu
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=53wvk6rhXTK5It2FXNhaZiz27y23v2Qn0CZcMBFgZWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127857; v=1; x=1796732657;
- b=m3TR07euVqfnbuRb+ZOVTWOxDXKIIITkMbMlltDtvPSW2xO5mCK1ZTvhTS0RetsDqhzl4cfj
- YQIsTlH2W721yNiWeUvgLDCgUYKUHlvzZWEFM13QMCA/CPVQF12geyRf9Hml10dKGEe4d881O4A
- vWxzJ69rjDshE0ZK3sDRm0R8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a62d7961c5c8f1a8;
-	Tue, 01 Dec 2026 12:24:16 +0000
-X-Mizu-Trace-ID: a62d7961c5c8f1a8
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 07/10] bpf, sockmap: Fix socket lock taken on a child before accept()
-Date: Tue,  1 Dec 2026 20:18:55 +0800
-Message-ID: <20261201122055.269577-8-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l81dnG30
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3597019ceso200053e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:24:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796127858; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UdHeu55pvn9MM2vjAlZ9BkGrdphlFXcUTsy6j22lzaFByiyp13frrNS0RzOBR5RJTt
+         f245t4+AhGNgka7dMHAX8T3DntO0A4ahTNJCr0XGjMJ23D34em43guKaWfTIHvllmsrb
+         anvggv6227g/RARgrv3BRBYtM5maeRjzq54S5VXS7k56SMi1K6JOZ4X+BYgnRGClnRx4
+         mtLtcjvokxrPCecXmu3GSdvz88r7PtFYZfiDIECIB3J/yBhogxFPepsZxwXzgLeAPJGr
+         vzr0BrMq41/by1lnSnscoYdnHDr5NFUXGKNz8aRbIFQwdY69nBxVJim0hl7c/VQe5iKu
+         kKKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=J8jqm4X+EDNEVdZ+SDo8tv/kAlkeWnftTFLX/PYBUTI=;
+        fh=+sSS9Ywu+xtRhEeGUFc45dejIo6LJkSRYUHc2Xw9k0c=;
+        b=FnjtFq1i10zWir1YN9rdHi/CU85ZMHiVFFkp4g3f5sbYxtEqPEiTQGP3syTwAej1f0
+         Z9mjTN4IegRaS2Pf6+Go4s0EcqPPj1erHV0LYIq1KGXBcqHWby53ZiumPQctjS/SfhDl
+         9VEyl62lgxaNPiKsb3ngIewvFXdrWmwcUWYDItJB6IP8KtCXItERmjM0mIxPOod1fUky
+         VTYaN7DVGIMjgHx/aPV6Nf5Kg++4ERbc71pO6KFd6T/hBM2exaSEd27R/8Q2gkNqoIEy
+         B3j/+EUlU7l3JZnteoDj/VQqZ/zAvCsOJEgd5AfExY8MvKR9aclRqt5UvYG3EOxbanzZ
+         8tQQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796127858; x=1796732658; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J8jqm4X+EDNEVdZ+SDo8tv/kAlkeWnftTFLX/PYBUTI=;
+        b=l81dnG30afRfbl4F1/NbrDaW+y1Fvkf0SVyhE/H6ec17iStQMwIGZ8d7eVXbxXMYo2
+         dzuyKT263vKvlP9uG1OLMNOMw+IiQS6KtAo8Q5N7Wr4UmlUrbXabvgINVw61ovZkWoyP
+         CCQKv80c5h1/NvQANkvSizcM9FPYWKkv1G/t0AFTS0W1+b7priO/AI4jdwgUgzwbZGWO
+         NxINn3tcuriER4fJNrrZWn2alaCRasbsHg/S0EikS9SlHrvavNYAUg7zMraF84IvsxjN
+         pH+FUAAWphy8C/ROAuc1IX5la4efAOqnF9Ktaz5QFRT4nMOMuuIFVe/YPI/7UGM+zzBB
+         tniA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796127858; x=1796732658;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J8jqm4X+EDNEVdZ+SDo8tv/kAlkeWnftTFLX/PYBUTI=;
+        b=Z03g0Dtz2Tdy24O8oxmFNV2MAW/IWivGn7/Nx10rl3yETkbJXGqf3Hlx8c41G3uOY0
+         UJrf7OkmLLc099yh90Jlwf1a61DrAWZ4C59waNfD60tH1k4dZBH078h97ZXlbSjPrDpp
+         WY70LVQnCZZ3zSVQ9zrNueByJI/CRCjqhliwPNpILRvODnealZUo7LFo8+BJzKrR3zEt
+         4FMrkMgfThFz76O9VUA563D5kLNPbTA3P2LJutQOGjpd+ZUt1Bjudl85Wu/0Vm0NbwGI
+         y1YYdzt3GWliYqNwtog7nMeuc8xJattbFvvdqwC/H7h77j0G9JI+beEXAtpHjvwxhoSc
+         c36g==
+X-Forwarded-Encrypted: i=1; AL+hErEAMujVRKrsi7PT3R+qT6eE1Q20JS8Nvo0RP/wyyXL/1hR6xrVYbLRgcPLIyZ9jjqXw9VyCGGOpLdAFIqI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xsaLplVDdTekqXdfUW+sun+rWwDFbq0Q7kBtqdIOg+UhZ09mt
+	D688dHw1GCvZRK8VxaVSfpkqBApIe6mqQB1HhuI09fBE2zFJBoqXy/k9ztEI4PfrHca4T5hpWN7
+	AA3wF9K45EK5aoZO9M8IazhoQZxMS4xs=
+X-Gm-Gg: AZFdTZeskxVkoVskWok33vjzu5S804vXkBO9+frQ8HVrbkDLwdDueFZOsbKqGtcEvzR
+	+Fam4ooE40H/9EVGiNCfqv32/WuPSWE7T0nXKeUT07K9NqEtZlc0jdXub/9N5QXrVwHonKakU+I
+	c+4n49n5+4nmWmOr2H4yWfRz5/7DHz4sFfrQy/Df/v/7W7uYJ4V8hq+vUn8zDdrex+rjf36xQDZ
+	d77deFP/2rr1oatgIOMd924yVYownZX6AgCVFt1p8uceHz3483/TmjSybdv4nprW7uyQPw9H/28
+	QMlxErFvqGZIi+ucV8xY/7emIzu+Vht1wGuorMK/cfr2trKP1SBapmlJ0XwhUKgSKssC+pNGr35
+	xiR8Fw2o4TyrQk9Op8MvWqMue3aHg3SDGtQxflgc21EMT15xrtmvYEHQAnqyzjcC2RmSnAmF5u1
+	gnNuB80DO9LBz7xJ1Zv8gNdDJrY3Gk+WRoGQ6+gPmdJMbjAR9ZWIJ7oXEK2GgFoz71ffqSlZuF3
+	H6PFx7HkNP48Pdeq6onJREnkWR5eup6YwLEULyEGXoYqFluIXlai3eOZGUBpvZJvEFwFm6IcMg+
+	XVYqKRv8BVSqD5GwDA==
+X-Received: by 2002:a05:6512:4011:b0:5c3:3a8b:9e9 with SMTP id
+ 2adb3069b0e04-5c33a8b0c3emr5704295e87.4.1796127857478; Tue, 01 Dec 2026
+ 04:24:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,190 +107,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com> <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+In-Reply-To: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 1 Dec 2026 13:24:05 +0100
+X-Gm-Features: Aa3M54ptYY6KzTUqSU2SLgdymXD1157QfSZQ6866yI9yikAyl4yoiNhMz_QA-GI
+Message-ID: <CANiq72ne4Fs37BXwDM0qQvcHB+1k_Nzs1cAXsjPnPgADgOAOjw@mail.gmail.com>
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
+ hid-lamparray helper
+To: Aaron Erhardt <aer@tuxedocomputers.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>, linux-kernel@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	Tim Guttzeit <tgu@tuxedocomputers.com>, Werner Sembach <wse@tuxedocomputers.com>, 
+	Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>, Andy Shevchenko <andy@kernel.org>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-A sockops prog can add a child that is not accepted yet to a sockmap at
-BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB. An sk_msg redirect to this child,
-ingress or egress, takes lock_sock() on it. If the listener is closed at
-that time, inet_csk_listen_stop() hits:
+On Tue, Dec 1, 2026 at 12:27=E2=80=AFPM Aaron Erhardt <aer@tuxedocomputers.=
+com> wrote:
+>
+> Am 20.10.26 um 11:51 schrieb Aaron Erhardt:
+> > Add a new hid-lamparray helper module and integrate it with the
+> > hid-generic driver.
+>
+> Since this has been sitting around for a while without any feedback by a
+> maintainer I think it's valid to raise the question whether this will eve=
+r be
+> merged or what changes would be required to get it merged.
+>
+> In particular, I would like to know whether this implementation is going =
+into
+> the right direction and what blockers there are. If the feedback is that
+> LampArray should rather be handled by userspace, I'd be fine with that. E=
+ither
+> way, I just want some clarity to move forward.
+>
+> +Cc: Miguel Ojeda, Hans de Goede, Pavel Machek and Werner Sembach who wer=
+e part
+> of the original LampArray discussion:
+> https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedoco=
+mputers.com/
 
-	WARN_ON(sock_owned_by_user(child));
+Cc'ing Andy and Geert as well who take care of auxdisplay nowadays.
 
-WARNING: net/ipv4/inet_connection_sock.c:1492 at inet_csk_listen_stop+0x7ba/0xc40
-Call Trace:
- <TASK>
- __tcp_close+0xb64/0xee0
- tcp_close+0x24/0xf0
- inet_release+0x10a/0x240
- __sock_release+0xaf/0x270
- sock_close+0x18/0x30
- __fput+0x360/0xa90
- fput_close_sync+0xe6/0x1d0
- __x64_sys_close+0x80/0xe0
- x64_sys_call+0x2680/0x27e0
- do_syscall_64+0xe5/0x610
- entry_SYSCALL_64_after_hwframe+0x76/0x7e
- </TASK>
-
-Commit 4aeaad1c536e ("bpf, sockmap: Check the target of an egress
-redirect before each send") already refuses an egress redirect to such a
-child, but only after lock_sock(). Do it before taking the lock: a child
-has no sk_socket until accept() has taken it off the queue.
-
-An ingress redirect to such a child works today and the data is read
-after accept(), so it can't be refused. It only queues the data and
-never sleeps, so take the lock of a child with lock_sock_fast() instead.
-The child is not owned then and inet_csk_listen_stop() waits on
-bh_lock_sock(). An accepted socket keeps lock_sock(). Under
-lock_sock_fast() its memcg charge would be atomic and forced at the
-limit. A child has no memcg until accept().
-
-sock_map_free() and sock_hash_free() also lock the sockets in the map.
-They can't refuse, so unlink such a child without the lock, as a delete
-from the map already does.
-
-A child with a strparser is still locked by strp_done() and the
-strparser work. That is in the strparser code and is left for later.
-
-Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
-Fixes: 7e81a3530206 ("bpf: Sockmap, ensure sock lock held during tear down")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
----
- net/core/sock_map.c | 27 +++++++++++++++++++++++----
- net/ipv4/tcp_bpf.c  | 30 +++++++++++++++++++++++++++---
- 2 files changed, 50 insertions(+), 7 deletions(-)
-
-diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-index 282c6a4b2b05f..b86b37dd26e9b 100644
---- a/net/core/sock_map.c
-+++ b/net/core/sock_map.c
-@@ -350,6 +350,19 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
- 	return ret;
- }
- 
-+/*
-+ * The listener frees a child that nobody has accepted yet without waiting
-+ * for the owner of its socket lock. Unlink such a child without the lock,
-+ * as a delete does.
-+ */
-+static bool sock_map_free_lock_sk(struct sock *sk)
-+{
-+	if (!READ_ONCE(sk->sk_socket))
-+		return false;
-+	lock_sock(sk);
-+	return true;
-+}
-+
- static void sock_map_free(struct bpf_map *map)
- {
- 	struct bpf_stab *stab = container_of(map, struct bpf_stab, map);
-@@ -366,12 +379,15 @@ static void sock_map_free(struct bpf_map *map)
- 
- 		sk = xchg(psk, NULL);
- 		if (sk) {
-+			bool locked;
-+
- 			sock_hold(sk);
--			lock_sock(sk);
-+			locked = sock_map_free_lock_sk(sk);
- 			rcu_read_lock();
- 			sock_map_unref(sk, psk);
- 			rcu_read_unlock();
--			release_sock(sk);
-+			if (locked)
-+				release_sock(sk);
- 			sock_put(sk);
- 		}
- 	}
-@@ -1191,12 +1207,15 @@ static void sock_hash_free(struct bpf_map *map)
- 		 * link to sockhash.
- 		 */
- 		hlist_for_each_entry_safe(elem, node, &unlink_list, node) {
-+			bool locked;
-+
- 			hlist_del(&elem->node);
--			lock_sock(elem->sk);
-+			locked = sock_map_free_lock_sk(elem->sk);
- 			rcu_read_lock();
- 			sock_map_unref(elem->sk, elem);
- 			rcu_read_unlock();
--			release_sock(elem->sk);
-+			if (locked)
-+				release_sock(elem->sk);
- 			sock_put(elem->sk);
- 			sock_hash_free_elem(htab, elem);
- 		}
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 37d90ed5d8298..5b4444ee6d881 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -30,6 +30,21 @@ void tcp_eat_skb(struct sock *sk, struct sk_buff *skb)
- 	__tcp_cleanup_rbuf(sk, skb->len);
- }
- 
-+/*
-+ * A child that nobody has accepted yet is freed by the listener under
-+ * bh_lock_sock(), which doesn't expect an owner.
-+ */
-+static bool bpf_tcp_ingress_lock(struct sock *sk)
-+	__acquires(&sk->sk_lock.slock)
-+{
-+	if (!READ_ONCE(sk->sk_socket))
-+		return lock_sock_fast(sk);
-+
-+	lock_sock(sk);
-+	__acquire(&sk->sk_lock.slock);
-+	return true;
-+}
-+
- static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 			   struct sk_msg *msg, u32 apply_bytes)
- {
-@@ -38,6 +53,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	u32 size, copied = 0;
- 	struct sk_msg *tmp;
- 	int i, ret = 0;
-+	bool slow;
- 
- 	if (!msg->sg.size)
- 		return 0;
-@@ -46,7 +62,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	if (unlikely(!tmp))
- 		return -ENOMEM;
- 
--	lock_sock(sk);
-+	slow = bpf_tcp_ingress_lock(sk);
- 	tmp->sg.start = msg->sg.start;
- 	i = msg->sg.start;
- 	do {
-@@ -87,7 +103,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 		kfree(tmp);
- 	}
- 
--	release_sock(sk);
-+	unlock_sock_fast(sk, slow);
- 	return ret;
- }
- 
-@@ -188,9 +204,17 @@ static int tcp_bpf_push_locked(struct sock *sk, struct sk_msg *msg,
- int tcp_bpf_sendmsg_redir(struct sock *sk, bool ingress,
- 			  struct sk_msg *msg, u32 bytes, int flags)
- {
--	struct sk_psock *psock = sk_psock_get(sk);
-+	struct sk_psock *psock;
- 	int ret;
- 
-+	/*
-+	 * The listener frees a child that nobody has accepted yet without
-+	 * waiting for the owner of its socket lock. Ingress doesn't own it.
-+	 */
-+	if (!ingress && !READ_ONCE(sk->sk_socket))
-+		return sock_flag(sk, SOCK_DEAD) ? -EPIPE : -EINVAL;
-+
-+	psock = sk_psock_get(sk);
- 	if (unlikely(!psock))
- 		return -EPIPE;
- 
--- 
-2.43.0
-
+Cheers,
+Miguel
