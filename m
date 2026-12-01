@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088674;
-	b=vX9DL8h4m+ryFygbkE5YLZIhu4aEKuAQi/7LCSXKsdbAmKNhK2hlX26IYMn5ur8ARBHR
-	 +WjretBQq+YtMqmuEEY4DtBsgHULO4rhUDdN+OKLlmEVMcsm/UD9PgX9X3wgSuve/VwH/
-	 z47WaIRrxKF/hBvLlRqR6p0yIlxmNXlzgOqveiO0YOmTMOrnBmCs0frF+o2ExQF97z3Gs
-	 5QaCKPGEW8O+pLWTX4g+qbhhENOFCn5s0ABi0FBmy4RiXqWJEherEu7Svq0Cz+ICmpWSM
-	 Csk1WEgDVVYpWldXIegnv0iyrXaCqi+2UDumLVdGSqOWjHTrB5H+pjctqU3+Apypucg==
+	t=1796088699;
+	b=3l9lDhkW11CYxPr4hU1B4w9X+d1jpByYWrSd9IHRMjiFHs/f81bykfxFmTWro0lUkHGg
+	 QapY+clu5s4N6za3l7dpJZXcJ7h8t8TKwizbYl8o6NXFukfAcFpBOgdQEw6f7KSoZTV6J
+	 OOzcj+oeIkYibiZ4MDy+5HBuRN6JKjYwca82vghuUA7rn8YgsbwjYSKo4y3dR4dLIKNhf
+	 +LYo0aOCUzC7doynK+fVQExVbT6qJdkConvxzJeEhryLIdAckF41cip1dta1cN4+Dzkpw
+	 zJVVJDRAz1xWAThCaoyM6Bt6Hb7QtXFW6iG6TrAqALNJpleKHDrvrl2KqXWtmj38UMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088674;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=;
-	b=YvRjV7o88bsCBfQYfQafWvXwmGcFDuYNqlU+c2FhWcO8T/YAuVwyjmuLEvtpqyCsSuwd
-	 s6neqcpVgb9rPxU9UtDMIqakztgQqZl/mFT0NsCMyw6KrZc63taczcekM2FwslET7oKS0
-	 OwjR7Ivh2fAU8OL2cs7o1V6rCwxNmZNQm9RW+m0fUrYxTYBq4w740ZOcERSUevd8+T9YC
-	 k05ANvqsKCYn5z/AIskq5mkZqPG6UG9rFmMvk7LwQsdnzc/2cL/vQm2o+u8hGQDmcRtwA
-	 u2W7O/nyhztbU7TLI2gDLSZ0S0yuRqd8UJ9d0w/6W30zFbnzNV4qpxwTxvQ1vpCOZ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088699;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=eThAYvstj0dQkoj9CojpiBe5lQEo/oLOgO2hti/DUjQ=;
+	b=2gFqcnx3BgvjOcspSbKPExp9hMSm78mlb16ewK/5MJl05SVA6/ObTULZo/YhgvYJyMnf
+	 X82FkD33WH9D/d2pRm6rxNsTI644tPrE2qD2jVtgpgeHM8s81256n1K6bVWY/tfs0RTSp
+	 Ny8zodIWIEhHkg57KSzdGJMCN0Dmi49IaPILunchK6hO7Y7J4EGr6XB8Rvljd/i4hmq0I
+	 rU2/sVcPbLWsobfQ/G2HTO1sTkkhu/mJkErHqatc0RFfeb+0iKPq5jBNSWYlyJoMxjfRm
+	 C5yh4OK8Kw1vRGsixuVRE18/7/Kf6i5qWdCH8cbTL/ALGNDKmnDrD3FekCAUcxn6jkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vqa8KEHu;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBnwUtla;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04588606A31A;
-	Tue,  1 Dec 2026 01:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04588606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89599606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vqa8KEHu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=; b=vqa8KEHu1SInrrAFVHThLvhMAG
-	j5kRCLZdT4qEA/AAD8aFoGi+NEigZ0gUcNvUrj5fA9o+fm6IbmsMFA3Gqi2JSTs7Rq8UDs5D5VDIA
-	4P2hqiCpzGxLKhuOi42I5mImYWTjwQ1sYQChwMRDjxEaBEND2zTNnT8M7tt4yJ/BSd8k=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYChp-002U2c-Rb; Tue, 01 Dec 2026 02:30:53 +0100
-Date: Tue, 1 Dec 2026 02:30:53 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ryan Leung <untilscour@protonmail.com>,
-	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-Message-ID: <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
- <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBnwUtla
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9561F00893;
+	Tue,  1 Dec 2026 01:31:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796088699;
+	bh=eThAYvstj0dQkoj9CojpiBe5lQEo/oLOgO2hti/DUjQ=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=MBnwUtlarUacMGD8ei1onvEFn8QFMiAajpZxfCREH72e2mINdNl/dTMNd91dNldCC
+	 s+s/T160JCHjya9ek5U8QFdNIy6bV1nM7INHCqN4HZf+bzTtK05JbaEO9mZse4DIYG
+	 crvm0iMsYFUrstJh4HdYmr5+Q+rQQSxWQbVp2J/Cijj5N2yY4j5HnK8xadTc3yK3I7
+	 J8YZq/TC9Ksjpe6JjChZ2WbAs0TvpPnK7E6Hy4LpiaJW2dptnK6LufvQC1vmCXhtVu
+	 +FIZ/a2YPJFB1jPErmRnuIUgY/SdMRgz1EmQ0AjJtlG31bOwKaDQUcRo4uqP0ky0O6
+	 bwVQo2/3xAUOw==
+Date: Mon, 30 Nov 2026 18:31:35 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: Jun Sun <jsun@junsun.net>
+cc: linux-riscv@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
+    aou@eecs.berkeley.edu, alex@ghiti.fr, linux-kernel@vger.kernel.org, 
+    junyan.lin@spacemit.com
+Subject: Re: [PATCH] riscv: cpufeature: remove _RO from use_hcontext for
+ KVM=m
+In-Reply-To: <20260609183250.41892-1-jsun@junsun.net>
+Message-ID: <51dcf7fc-8121-6d46-5d45-19fe9c15f8e2@kernel.org>
+References: <20260609183250.41892-1-jsun@junsun.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,27 +59,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
+Content-Type: text/plain; charset=US-ASCII
 
-> @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
->  	if (!ret)
->  		return 0;
->  
-> -	return of_get_mac_address_nvmem(np, addr);
-> +	ret = of_get_mac_address_nvmem(np, addr);
-> +	if (!ret || ret == -EPROBE_DEFER)
-> +		return ret;
+On Tue, 9 Jun 2026, Jun Sun wrote:
 
-You need to be careful here. There might be devices which currently
-work because they return EPROBE_DEFER here and try again later.
+> use_hcontext is in __ro_after_init but only referenced from KVM's
+> __jump_table. With KVM=m, jump_label_init_ro() never sees it, so
+> it is never sealed. Module load then tries to write to the RO key
+> in jump_label_add_module() and oopses.
 
-Also, none of the other sources of the MAC address in this function
-special case it.
+Looks like this isn't against mainline?  
 
 
-    Andrew
-
----
-pw-bot: cr
+- Paul
