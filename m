@@ -1,76 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.19.12.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123097;
-	b=Afh4SWxd18+FCgc8E4HZFH8SWRluII9RRBz0NMQ2D909A6/o/Eyj6jy2rHZhsw2+3iSL
-	 sffw5BhyU5Hgc55UA239ka6QJbZOJ4IcmgRNl9w3T8Ibl/w8NqPh+R1FdKwehuKc1H6Js
-	 OraRNBUAMVvqISaVYsQXR86GTojqG7CqVOeMjqoSWhi48i2YxVAiE5s+E3yeBHlxLlkae
-	 xjwuQbxAdHXJdnhnWEmsTZZQzJH7XNjKWOp+kyPFdh9bHDP6+IIvVVy/Pj+45qe4ASV9s
-	 Q+9jbjJEk3rxgBqltuOMssA9EJzZBahkWDoLQaqcxSTv1ypDiVXS92aOQgILpOBdhYQ==
+	t=1796123147;
+	b=cfHlSHLF1pmoecd2L25VJr49O6tht75gzvwRKQkZ1qA7fI2ZWR8hYiC4C1jNXxsXXDnH
+	 7pSy/HrR66C/T/dtMvB2VLCm+GCBMGb7Ldp8Lkb+FrXcosHc4PYDPcmv+izFC3pTMp/sm
+	 F//J9Q6xu1jLFNW6yPcS0RFlwnWUYC71ODdEi88RLktDZ/D5KtU4BUXM3k0z4Xjo/Z21V
+	 boMXMmcQo3Tdj/dmp0Zqqp2sXpCq21V5dxxfejjKTVpNX4suOqroUH4g9gV0XZVGyFoWo
+	 B1yT/PlTFPtWKZ1Tkb79T83WusEycvv8gZZHpGAuG6hVbC3MUph5qzI8QrFf80vPB8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123097;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=vRLUaFy1ath78uTKlHKRkk8NAerTNstj2h4DeGV+/jI=;
-	b=5CwYp7yFJfXcItU/jXscv2NKpCbsCAXOOf2tZvm0ANWPrZe3RYUbKkAS3qbxIbLA1cv9
-	 dTu2KaXub/tUSkq6JUZvGobsxW/MQS2yHA3fSn8b0aRA05fXsyBjD1ZX9x/LYnM7Onufz
-	 18A5oM3JWfh4BTZdYou6nTkncE+A4LKOFTj5QSbv+nmyUO7Y50B6fS8KLshOlTSiQMMtF
-	 +FCUIO3tKJ44vDejnLAFeA0figQWcAC7sKbh9QeyV12wBYGPw4pOSDiSnxd69JqxUXFFe
-	 /bGcSEVdi3LIlXIep9nBt+wB/V7ewrsEaorimCi0N9zDG1f8lY/d9S5TryICGJycl/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123147;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7b0jPUt/IBi5yTri314yVljitYgk1npYrptTMsZOYFo=;
+	b=Dotu1mWukia9TPe5CzZCQlbUhyPxW8ilBU5ab8U8tOZm2dpvM9kbnr3Ou1j9tEWsfb67
+	 uFf7Thlt9AQdfo2KeOXZfxM9k80AOFvhY6X0iGaHZb209EgEDZjWqzqSboTdX4Ed54kP4
+	 Ak2y9vPYTP6CYxbnv1yuPb/PFHjiTM1KrtCima5VrgB/EFKo1A3l52KI+nW2I7j38qtnF
+	 kDKlBe2M+SDUkp0YyfF9XGmvjnDUWcsdpAfOu2ai9fEnCC8s0lQ+ZbHEq0VYGpvG8ak6E
+	 HF01RHM3WMf2dUisfAcnnGqH7G0cMFlpfr67F15Hw9KCPHtVwCzkm0vEDOGICsNJ6sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=norik.com;
-	spf=pass smtp.mailfrom=norik.com;
-	dkim=pass header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=QvP3PUsu;
-	arc=none smtp.remote-ip=46.19.12.180
-Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmSqhIQD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C2C606A31A;
-	Tue,  1 Dec 2026 11:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9C2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=norik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=norik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92CDD606A325;
+	Tue,  1 Dec 2026 11:05:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=QvP3PUsu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com;
-	s=default; h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
-	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=vRLUaFy1ath78uTKlHKRkk8NAerTNstj2h4DeGV+/jI=; b=QvP3PUsuCRx8kzjdbh5nnFU7Pj
-	Z1y45GL0FK4qQ0AjsKUTMiRkmZnO/oRXPYkc7QAGUm9+PWRMxt6HDTGVQLiQtH1HEuqp+2vO++U+w
-	QRNngAuPnP/IGPR6hAx9v5UXPgXy4NX5Uhs7J891CHenfmwTO1Q6TIKvjQHRrD8o0CBsYdveK65fr
-	EG0ErHH1S/osqwWICR8FjIWmdNqQxPSPiN4BiH/wDiRvXMRTvHbKR04uL5lEoUAnjA7yI5jKRq+Cp
-	KKHCol/14IyhEy6tbBLIJdEZ5lm5mZY5AoPe5dSfvW6VNTkmbGJSc1x1unxOkUtDeSURzS2w6HuLX
-	8UwxfpuQ==;
-Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:44752 helo=and-HP-Z4..)
-	by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <andrej.picej@norik.com>)
-	id 1xYLfH-00000008rP4-031q;
-	Tue, 01 Dec 2026 12:04:48 +0100
-From: Andrej Picej <andrej.picej@norik.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de,
-	Andrej Picej <andrej.picej@norik.com>
-Subject: [PATCH] arm64: dts: imx8mm-phycore-som: Add CMA reserved memory region
-Date: Tue,  1 Dec 2026 12:04:41 +0100
-Message-Id: <20261201110441.3741481-1-andrej.picej@norik.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmSqhIQD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8A51F00893;
+	Tue,  1 Dec 2026 11:05:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796123146;
+	bh=7b0jPUt/IBi5yTri314yVljitYgk1npYrptTMsZOYFo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bmSqhIQDLhj1Njdv4ds77IwwW21IXnPAkjRlpK5qVS28vQQnKXoSijLKJsEhc5TF8
+	 8iC6gJTJ+obgKc/ErjD9ESi2cNsL8WPJaSQz1l3TFukhsAQaP4jlAXPoH7VshqcGYR
+	 OBhAFz4+f6BbvBS6+OTH8Q3rb+H0E5mOz6+MZJDnD7diTqWC59CEL3vCjSJ6x5Yrqb
+	 Ox4AX2AvQA3FcBeCEpbJhcn5QBvBjzoBWe0caXNkZ4iseoyydsfOb7qVeYjjepYNp4
+	 5hBl9+L7tp4C/HzanBxJHTFhlcbVgRA7iqCablHGBG74JELYXLkGgpCCR/OT5ku0A2
+	 hzVbZBXnjsJqg==
+Date: Tue, 1 Dec 2026 11:05:41 +0000
+From: Simon Horman <horms@kernel.org>
+To: Florian Fainelli <f.fainelli@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jijie Shao <shaojijie@huawei.com>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>, David Yang <mmyangfl@gmail.com>,
+	Herbert Valerio Riedel <hvr@gnu.org>,
+	Danny Kukawka <danny.kukawka@bisect.de>,
+	Mugunthan V N <mugunthanvnm@ti.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	open list <linux-kernel@vger.kernel.org>,
+	Manuel Lauss <manuel.lauss@gmail.com>
+Subject: Re: [PATCH net v4 10/10] net: au1000: reject frames larger than the
+ TX bounce buffer
+Message-ID: <20261201110541.GW804035@horms.kernel.org>
+References: <20261121004809.1690280-1-f.fainelli@gmail.com>
+ <20261121004809.1690280-11-f.fainelli@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,73 +70,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - cp2.siel.si
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - norik.com
-X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: andrej.picej@norik.com
-X-Authenticated-Sender: cp2.siel.si: andrej.picej@norik.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261121004809.1690280-11-f.fainelli@gmail.com>
 
-Without a linux,cma node the kernel falls back to CONFIG_CMA_SIZE_MBYTES,
-which is only 32 MiB with the arm64 defconfig. That is not enough for the
-display, GPU (etnaviv) and VPU (hantro) buffers and leads to failing
-contiguous allocations on phyCORE-i.MX8MM based boards.
+On Fri, Nov 20, 2026 at 04:48:09PM -0800, Florian Fainelli wrote:
+> au1000_tx() copies skb->len bytes into a MAX_BUF_SIZE coherent buffer
+> without checking the length. The copy can corrupt neighboring DMA
+> buffers or run beyond the coherent allocation.
+> 
+> AF_PACKET with PACKET_VNET_HDR can deliver oversized frames through
+> both plain sendmsg() and PACKET_TX_RING. In packet_snd(), a nonzero
+> virtio GSO type bypasses the MTU checks, even when the supplied gso_size
+> is large enough that virtio_net_hdr_to_skb() leaves the skb non-GSO.
+> Genuine GSO packets can also reach the driver as oversized frames:
+> au1000 has no TSO, and software segmentation using a user-supplied
+> gso_size can produce segments larger than MAX_BUF_SIZE.
+> 
+> Drop oversized packets before touching the ring or copying any data,
+> and account them in tx_dropped. Use an IRQ-safe skb free for netpoll.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 
-Thus add a 256 MiB default CMA pool. Allow it anywhere below 4 GiB, so it
-fits all RAM variants of the SoM.
-
-Signed-off-by: Andrej Picej <andrej.picej@norik.com>
----
-
-Notes:
-    Why in DT: the i.MX8MM has no IOMMU, so display and VPU buffers depend
-    on CMA and the SoM should work without a special kernel config or
-    bootloader setup. "cma=" still overrides it. Same approach as
-    imx93-phycore-som.dtsi and imx8mm-tqma8mqml.dtsi.
-    
-    Peak CMA usage measured on phyBOARD-Polis-i.MX8MM:
-      idle / display, GPU load    15 MiB
-      1080p H.264 / HEVC decode   59 / 49 MiB
-      4K HEVC decode             138 MiB
-      4K VP9 decode              242 MiB
-
----
-
- .../boot/dts/freescale/imx8mm-phycore-som.dtsi     | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx8mm-phycore-som.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-phycore-som.dtsi
-index b764f7734868..e5b29fa75b95 100644
---- a/arch/arm64/boot/dts/freescale/imx8mm-phycore-som.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mm-phycore-som.dtsi
-@@ -28,6 +28,20 @@ reg_vdd_3v3_s: regulator-vdd-3v3-s {
- 		regulator-min-microvolt = <3300000>;
- 		regulator-name = "VDD_3V3_S";
- 	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			alloc-ranges = <0 0x40000000 0 0xc0000000>;
-+			size = <0 0x10000000>;
-+			linux,cma-default;
-+		};
-+	};
- };
- 
- &A53_0 {
-
-base-commit: 4fd36177c1281252290436f27a034d4473aa2744
--- 
-2.34.1
+Reviewed-by: Simon Horman <horms@kernel.org>
 
