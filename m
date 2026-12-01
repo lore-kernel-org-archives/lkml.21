@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149065;
-	b=OLGlS1R1jaG6gRMykXNLIb2q2/AapRrXUEaqK4zBEwsAXGreNDvRGdSl23camtvX890X
-	 mpS7T3hF55CYiyfJqht/SZnydaRMAAv9XwfYkeSjmE3BqW18RbwndnAXBIZBay6YU1hn8
-	 pBvTRAeHJpxEws5QH6jN5Q22UwaGe8nunbmfyHmU6bXCRmRSAWbCmcK63LmbGhJUhUbbn
-	 VAqUauAN/zVP0dAWeP1l54OInzz8hwdpNykHbbO6lmVQN+8zbKBWoZrjlA8QVCaj9rYcd
-	 2urlGapLlAQIm5lkJnNeETURllX/IJgeL2eHkl3sqVa96ORe4RZO4GrXnOai05padtw==
+	t=1796149076;
+	b=1HjqKm/5kAy88ZaJfwZt17eSxf0ObyCIzV80MChInd/kfRst2RoPa0C+nyL/kPnWTEay
+	 2yQ4Kq8lHBpNLGbbv5fC0f0PtVIarZDI6ScCkjTG37MMjmrb3moVYcTIkI7uizRvbStuP
+	 cJQ1am8s6Huf0I/NvYp9v7DQDcTAFo85YhIkVc5M0d7I05woL0Zxk2t0iCOefyGKxQYQ6
+	 FHL/P83quO/6kUUCqRTTPfibVHKYWpNTSeF9bLzaUlJD3lcr1u5AaTXiAslt70g0hsFT+
+	 wKsYgfnQuBAsJ/VzJoHPNqIVLWGDmNhnxTjPmN9QE7lLpt8vrspN338HkcXYLhF+QiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149065;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6Q0sR3mIG3a3CWA1rtOtAJTI+QTQVO5MCLbh2yzZ6FA=;
-	b=tCXcsRZ07/xLunTk26c9D2Ouo4/SoM6mfC6ihp+6wkIZm+3+4f52WAnwUfsi4v7URvWi
-	 zCPLjvym3qta5PekO5RsunK6E5X4fiSQ//6/HoHzf/tzwenx/kS/fVqn1JFBIXHgN0qua
-	 sMzLGpazMN2Y+hfHOGIXEAXjfmzOdFxFJRdCzFjDv2frzGeZgwNr8eHMD4XsgWBLBn/1y
-	 UWIkExyZKyNdUg6qYdTGpxWguC1FuntQJXj7cMsQAFLTAQBAjYqNfNzWVi7fZ5kIo0oEn
-	 E60oXrsZV2GW/+9nKyWsSvao1yTDs9joFdOiv5VM5dmStVvwJB8hZnGlpbbRddLL7kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149076;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=HeB6P4Xvh72TiohNSXMrvNlAyJpJGw7OF701hz5Pk7s=;
+	b=GVuemA735wcJksdl+vv+ug86cOBFqmyS1JFxv9guevotsfyshnt01ofO63lDgQFS0MXa
+	 XI9FmAFkDV+TQYYga0s0OclTuLvg8V/3dSj4Nsw9UXI1TdLJA4NbtGM8Q8SE17Xg+mE/j
+	 5W7q0V1makWq5dX7qwhD73Smh29JhUvTHm9FzqHvYg+D1teS+8VmF6V8Y/k0T5S2D3wud
+	 AN/whOAYE0h8CPFYe5nriP5z09hlR5UkMQLPA4hplSoufmWbNdoq0x74btJMheUOvpxhk
+	 3Bn5gYzgO4ki7yZt1MtAE+3AJprjJb8i2xfY/+egoSoxBFSI6ymHfMz8ggKM5f2McEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LYaO8NZv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jNImG46A;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIKN96TF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3098E606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3098E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6E7606A31A;
+	Tue,  1 Dec 2026 18:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LYaO8NZv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jNImG46A
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6pq91079514
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 18:17:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6Q0sR3mIG3a3CWA1rtOtAJTI+QTQVO5MCLbh2yzZ6FA=; b=LYaO8NZv3Eu0PMub
-	pvFdydQGVCJHSXXMxq9JvrK1UcZKKu4NLR5jLrTT4R4mN6ev+mCA9Pg02+BRlXbj
-	ZjYGTK74sK1cPWjzasBfy4DNudTkjF2zE6akvMIGku28oU8A0KSWjikb9AoYDPSn
-	qoYxHXlNU9jwEYIJPq4OlCbE6v517jOdtshGE2eZAP8h+jbSUlzEqRwrwCt6FF3i
-	tu5q4H1S5RO7KJWLDTbG50Thi7pnqpQY9LYBXJ89LfJ6UiMprpeVUt+2RPEzCjcE
-	6rnubJzX44DBbW8gFA8OhywPdUkVg33SkthVAq8VpEhrYCB7sR8Tq7rwTexOJynb
-	ztGNwg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth3bss-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:17:44 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869c59c491so860699eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796149064; x=1796753864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Q0sR3mIG3a3CWA1rtOtAJTI+QTQVO5MCLbh2yzZ6FA=;
-        b=jNImG46AAucq+CpFmyuPypLt984E5Bvq+21lBfV9Py2WzQRl9v9R6fD27EFYgyLzil
-         r92wCKdxY8vT2QcEBxWcFXsuVHlWkB09kxMylja1K8JM+yqa8Op3bX41ATB6/Wl1MRIe
-         6JPv7Oo89Oa6VBvukCYmrgjKcQfsMqS3iXczo2ohn5i+EUlxOhsf1MzrAUgmvYTzefwj
-         P/dbcJCWSMp40hVOdnO2SCvxpzjaCzx1Tvf3FdqRE35NXgWSPeWZ0EbIAYF3s4pmRCnZ
-         LZlhsQxX0pe5MikQv6WehourCobfZ1HM6CfOsSGg3+pPUcwnL3i3zWTFxVZ7Be9T0K2m
-         3dmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149064; x=1796753864;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Q0sR3mIG3a3CWA1rtOtAJTI+QTQVO5MCLbh2yzZ6FA=;
-        b=Q1KfjemIwolluWhgv6FdjTzMf0OWOD9IERLdvui1nHBt4+PJ0lSHrXVbjAVSBn8JPz
-         nJDcqFbL2MqxutDvMyrbTWXGVD5n5GiJlMHXtPBSMDxdu7f+B71jBgsAIfqBAakYum7R
-         MIZyCedEML07vvpP/7KG1mOtumZ3/a6CsaXFgJa73NBYxBTIajHiaS2wCwKODpkzEzuc
-         SQAwNl6ASM4211SOBpMVBOC4TnyC/QBV9xckyu6zklEjwemHhFJTN1Aucwtn2AXVLF1h
-         T8kGjHEiwl2SAvz7jtej6oT9bLc1CFEaJ1R1NDLu2iAyfXasiyh/Gf1/z55YZqKmYvzE
-         iNQA==
-X-Forwarded-Encrypted: i=1; AL+hErF9UF98OTpWlczqlXNDFSX+ZSPQMEjbE0izTgSpLmgmTb8ReWZv0A6hxc9EPOPbi4yKiuuU5i4bwQBQN+0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/S1NNTFzdRmJ2nxoF+euLuiWCEYb2YLcwRm1wJW2WiWsMnTG0/
-	8MtlYDEic/2UjXSjyrJCwUwm1YtfqHLC3IkS63UE242zB4ABIKEHsXB0xM2Jc8BpfnB2OfIEbs9
-	urAEEqIlYdB0u9ZxfidNlvH+nvaTyy52Ndjmvq7ne/94M5oKT9pjopQY6mQJoaQSCZ9A=
-X-Gm-Gg: AZFdTZe1SbGbn/fHg85HowkLV9dNXUlzBnkFVRK9LeBeiqsQdObeTCDdAhJMz3xAFTo
-	PDmsdia2huAc2vqsOU5j9/UbzE9WovWNi7yabeLb4JQCAg6tc0WLlzJWJz7XeqSOtPcfncc7IEs
-	/SXBVFZRiSWvXLJ9+OjEaqtklXN/VWTYAx+2iHRA3KnPCviqsJC2wKeBdFTiAJVNcjgwE9c8PpO
-	+d+vFVO9EnDsGXmKh4qRxNA880wfoDg9p9B8nHf//ZPYbgJ4EGEZ0o/ggoUsAaaC1y6IX1I23mQ
-	r+pcu8mpp+wnU6NGtSBDGqHMIOqQMzc2W8N+gkWcqeSeKavDDQvPOmPA/JI5F4PIIX7DEpZ6zYS
-	v3DJ+yg1YluMvexHuHLKdWErr5Gi7svAS/Ebo8v5cB3ZFP6kLwwXBWrS+YUTlBzsRs/a3myomKy
-	MX3kdwi1HPxASr4ZGclPkmkO7aSlA+kzvlnoU=
-X-Received: by 2002:a05:701b:4554:10b0:1b5:4596:8371 with SMTP id a92af1059eb24-1b5566e72c7mr53515895c88.0.1796149063450;
-        Tue, 01 Dec 2026 10:17:43 -0800 (PST)
-X-Received: by 2002:a05:701b:4554:10b0:1b5:4596:8371 with SMTP id a92af1059eb24-1b5566e72c7mr53515846c88.0.1796149062779;
-        Tue, 01 Dec 2026 10:17:42 -0800 (PST)
-Received: from [10.110.62.177] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm136182668c88.14.2026.12.01.10.17.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 10:17:42 -0800 (PST)
-Message-ID: <1fafc346-d7a0-4fcb-b5f8-1aea9ddd29d1@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 10:17:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIKN96TF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DCB51F0089A;
+	Tue,  1 Dec 2026 18:17:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796149075;
+	bh=HeB6P4Xvh72TiohNSXMrvNlAyJpJGw7OF701hz5Pk7s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mIKN96TFf/APPr9vjF1xMY4fXOaRkyWz9hYOigTr2ZAoGvViWkMhjRWpLzAVZBIvx
+	 qZzwH0A5Vs915jaCgRW+YmIMWIGqV1Iv3oz4JLTHfYmWttbEUfqw49tTMwpKqjTSM6
+	 ytuTLmZl7Zv9cvUmNjuISxJ8snSBQ9L5jnD7E60u7ph/QQBMm1BBqgMbN4S1FjyKzF
+	 qK/H1dTAAcdoJ7bku8qjAhypRMqMnt4CwsXrvvkR6lLz/JVxA39xLPmZyOFbPHSG9s
+	 +1GJa9i7qEzyRDhN6Ddmtuk4GT3WAtb0BuyS6m3mwft24m6xb01VSXNxuG0NFibZ04
+	 QDsL4TQqLr/mw==
+Message-ID: <sashiko-outbox-243957@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained
+ task until its next period
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+ <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 18:17:54 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,124 +60,216 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] media: iris: Skip redundant decoder input config
- params
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Vedang Nagar <quic_vnagar@quicinc.com>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Stefan Schmidt <stefan.schmidt@linaro.org>,
-        Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
-References: <20261125-fix_dec_seek-v3-0-66c9889def2a@oss.qualcomm.com>
- <20261125-fix_dec_seek-v3-1-66c9889def2a@oss.qualcomm.com>
- <c87618ea-a42d-4daa-80a4-26280477b0fd@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <c87618ea-a42d-4daa-80a4-26280477b0fd@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 5k5RyYZYnbhTbeycZ7HIcE2t3A1OGAoA
-X-Proofpoint-GUID: 5k5RyYZYnbhTbeycZ7HIcE2t3A1OGAoA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MiBTYWx0ZWRfX9KqELmxS1B6y
- fQ6ln3g8dRt92NRsGKKypXhdmEbu+QlU4IeW8ZeOj4ctzY7V/tx1L2jiVaaMQOgsHCRHJqbVAp5
- CLka17zMyrMPWFaDrjNuBIRzvu0jb+0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MiBTYWx0ZWRfXxqxLXTa8PRcV
- 4QzlypuXGeeHzzCINZoiQEUWlWglrkubTOeUp2ndNZhOEGWgKTqVLvLtqtQ7XgZsAgk6nOTU2H3
- Vg/d7/AX/JsjakBtZxxBu6MlITif+uVyNqgvEjlArUI6hXD7z/innTKX6sDIxV8U/fceyLpSM81
- zrfjHdZTO3eMfYFZZsMnU987fCchXZRV00yG12Y3AJM+iKRcmKnL5DoW3S99Z97IClkYA793Dwc
- mZiTi5bbSuTLtSJoea5mec14sFpUD1S2GHXV45J+c1to2H7gnoOKlfDgxqH2LNnDc5ePgfkqW3b
- H9rBHiXKTWhnWSEwKAwNCsfXchFGSjpjt2fo4cvoAhMomWv9OXf55IKyY96cHA19CruggaBr0lI
- N7MDOjYtWjGmFF7+Z2Op8R7+pa8CYLNcPz9tEkm+yY5+KOgPVFADg8Hf1j2gjALLHbMejNKgnCz
- IG/GEK0m16MbT++tOEA==
-X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0f0f48 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Epc6dumJ1TQJ2_HeESsA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010072
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] sched/deadline: premature bw release in inactive_task_timer()
+  on pending race
+- [Medium] sched/deadline: extra period wait when dl_task_timer()
+  precedes inactive timer
+--
 
-On 11/30/2026 11:06 PM, Deepa Guthyappa Madivalara wrote:
->
-> On 11/24/2026 9:40 PM, Vishnu Reddy wrote:
->> When a decoder session starts, the driver sends the input configuration
->> to the firmware on streamon of the output plane. This includes the
->> aligned frame size and the default property settings. The firmware
->> parses the frames and raises an input port settings change (IPSC) event
->> if the stream properties differ from the programmed values. The capture
->> port is not started at this stage. The driver forwards the event to the
->> client as V4L2_EVENT_SOURCE_CHANGE. When the client then streams on the
->> capture port, the driver resumes the input port, starts the capture port
->> and decoding begins.
->>
->> On a seek, the client stops and restarts the output plane. The driver
->> sends the same aligned input configuration and the other input
->> properties again on the same session, and the firmware raises another
->> IPSC event. No PSC last flag is sent after this, as the stream
->> properties are the same as the ones already running. The client keeps
->> waiting for the last flag and hangs.
->>
->> As per the firmware, the input configuration parameters must be set only
->> once per session, and not on every stop and start of the input port. 
->> Skip
->> sending the decoder input configuration once the input port properties
->> have been programmed, reusing the existing ipsc_properties_set state.
->>
->> Fixes: 025398e9121c ("media: iris: subscribe parameters and 
->> properties to firmware for hfi_gen2")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
->> ---
->>   drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c | 5 +++++
->>   1 file changed, 5 insertions(+)
->>
->> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c 
->> b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
->> index 388a36ff2b07b..fac61ece177e9 100644
->> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
->> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
->> @@ -668,6 +668,7 @@ static int iris_hfi_gen2_set_super_block(struct 
->> iris_inst *inst, u32 plane)
->>   static int iris_hfi_gen2_session_set_config_params(struct iris_inst 
->> *inst, u32 plane)
->>   {
->>       const struct iris_firmware_data *fdata = 
->> inst->core->iris_firmware_data;
->> +    struct iris_inst_hfi_gen2 *inst_hfi_gen2 = 
->> to_iris_inst_hfi_gen2(inst);
->>       u32 config_params_size = 0, i, j;
->>       const u32 *config_params = NULL;
->>       int ret;
->> @@ -693,6 +694,10 @@ static int 
->> iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 p
->>           {HFI_PROP_AV1_SUPER_BLOCK_ENABLED, 
->> iris_hfi_gen2_set_super_block            },
->>       };
->>   +    if (inst->domain == DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
->> +        inst_hfi_gen2->ipsc_properties_set)
->> +        return 0;
->> +
->>       if (inst->domain == DECODER) {
->>           if (V4L2_TYPE_IS_OUTPUT(plane)) {
->>               if (inst->codec == V4L2_PIX_FMT_H264) {
->
-> Reviewed-by: Deepa Guthyappa Madivalara 
-> <deepa.madivalara@oss.qualcomm.com>
+commit 013654a1a833237d3e6842ffbe9cffc69bd53725
+Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+
+sched/deadline: Keep a departing constrained task until its next period
+
+This commit retains the bandwidth and deadline of a constrained
+SCHED_DEADLINE task that leaves the class until the later of its 0-lag
+time and its next period, and adds dl_inactive_pending to coordinate with
+an active inactive_task_timer() handler.
+
+> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+> index a02975eb91f63..cd7f2ada8cdf3 100644
+> --- a/kernel/sched/deadline.c
+> +++ b/kernel/sched/deadline.c
+> @@ -515,6 +515,7 @@ static void task_non_contending(struct sched_dl_entit=
+y *dl_se, bool dl_task)
+>  	struct rq *rq =3D rq_of_dl_se(dl_se);
+>  	struct dl_rq *dl_rq =3D &rq->dl;
+>  	s64 zerolag_time;
+> +	bool running, pending;
+> =20
+>  	/*
+>  	 * If this is a non-deadline task that has been boosted,
+> @@ -528,13 +529,50 @@ static void task_non_contending(struct sched_dl_ent=
+ity *dl_se, bool dl_task)
+> =20
+>  	WARN_ON(dl_se->dl_non_contending);
+> =20
+> +	/*
+> +	 * inactive_task_timer() restarts itself for a constrained task that
+> +	 * has left the class. If the task came back while the handler ran,
+> +	 * switched_to_dl() could not cancel the timer, which may be queued
+> +	 * again. Cancel it here. A running handler cannot be canceled.
+> +	 * dl_inactive_pending then tells whether it will still act on the
+> +	 * task, once it gets the rq lock or after its restart.
+> +	 */
+> +	if (dl_server(dl_se)) {
+> +		running =3D hrtimer_active(timer);
+> +		pending =3D running;
+> +	} else {
+> +		int ret =3D hrtimer_try_to_cancel(timer);
+> +
+> +		if (ret =3D=3D 1)
+> +			put_task_struct(dl_task_of(dl_se));
+> +		running =3D ret < 0;
+> +		pending =3D running && dl_se->dl_inactive_pending;
+> +	}
+> +
+>  	zerolag_time =3D dl_time_to_zerolag(dl_se, rq);
+> =20
+> +	/*
+> +	 * A constrained task that leaves the class keeps its bandwidth and its
+> +	 * deadline until its next period, if that comes after its 0-lag time.
+> +	 * Back in the class before then, it goes on with its current period,
+> +	 * as if it had stayed. A new period at once would give it more than
+> +	 * its runtime in this period. A dying task does not come back, so it
+> +	 * releases its bandwidth at its 0-lag time.
+> +	 */
+> +	if (!dl_task && !dl_server(dl_se) && !dl_is_implicit(dl_se) &&
+> +	    dl_se->deadline &&
+> +	    READ_ONCE(dl_task_of(dl_se)->__state) !=3D TASK_DEAD) {
+> +		s64 next =3D dl_next_period(dl_se) - rq_clock(rq);
+> +
+> +		if (next > zerolag_time)
+> +			zerolag_time =3D next;
+> +	}
+
+[Severity: Medium]
+Can a throttled constrained task that leaves SCHED_DEADLINE end up keeping
+its bandwidth and deadline for an extra unused period?
+
+When a constrained task is throttled, start_dl_timer() arms dl_se->dl_timer
+for dl_next_period(dl_se).  If the task switches out of SCHED_DEADLINE
+before that period ends, task_non_contending() arms inactive_timer for at
+least dl_next_period(dl_se), so dl_task_timer() expires at the period
+boundary before inactive_task_timer() and replenishes the departed task:
+
+kernel/sched/deadline.c:dl_task_timer() {
+    ...
+	if (!dl_task(p)) {
+		if (dl_se->dl_throttled && !is_dl_boosted(dl_se)) {
+			sched_clock_tick();
+			update_rq_clock(rq);
+			replenish_dl_entity(dl_se);
+		}
+		goto unlock;
+	}
+    ...
+}
+
+replenish_dl_entity() adds dl_period to dl_se->deadline and dl_runtime to
+dl_se->runtime.  That leaves dl_time_to_zerolag() unchanged, but shifts
+dl_next_period(dl_se) forward by a full period.  When inactive_task_timer()
+then runs, it sees dl_next_period(dl_se) - rq_clock(rq) > 0 for the newly
+replenished period and returns HRTIMER_RESTART.
+
+The same happens here in task_non_contending() if a sleeping throttled
+constrained task is replenished at the period boundary by dl_task_timer()
+and then leaves SCHED_DEADLINE while still asleep before consuming any
+runtime in the new period (so zerolag_time < 0, but next > 0).  In both
+cases, the task holds its bandwidth in total_bw for a second period in
+which it never ran as SCHED_DEADLINE, and if it returns to the class after
+the replenished dl_se->deadline in that second period,
+dl_check_constrained_dl() throttles it until the period ends.
+
+>  	/*
+>  	 * If the "0-lag time" already passed, decrease the active
+>  	 * utilization now, instead of starting a timer
+>  	 */
+> -	if ((zerolag_time < 0) || hrtimer_active(&dl_se->inactive_timer)) {
+> +	if ((zerolag_time < 0) || (running && (dl_task || pending))) {
+>  		if (dl_server(dl_se)) {
+>  			sub_running_bw(dl_se, dl_rq);
+>  		} else {
+> @@ -543,6 +581,14 @@ static void task_non_contending(struct sched_dl_enti=
+ty *dl_se, bool dl_task)
+>  			if (dl_task)
+>  				sub_running_bw(dl_se, dl_rq);
+> =20
+> +			/*
+> +			 * The pending handler of a task that has left the
+> +			 * class releases its bandwidth, or restarts for its
+> +			 * next period.
+> +			 */
+> +			if (pending && !dl_task &&
+> +			    READ_ONCE(p->__state) !=3D TASK_DEAD)
+> +				return;
+
+[ ... ]
+
+> @@ -2321,6 +2369,40 @@ static enum hrtimer_restart inactive_task_timer(st=
+ruct hrtimer *timer)
+>  	if (dl_server(dl_se))
+>  		goto no_task;
+> =20
+> +	/*
+> +	 * A constrained task which has left the class keeps its bandwidth
+> +	 * and its deadline until its next period, as in
+> +	 * task_non_contending(). This timer may have been armed for the
+> +	 * 0-lag time while the task was still in the class.
+> +	 */
+> +	if (!dl_task(p) && READ_ONCE(p->__state) !=3D TASK_DEAD &&
+> +	    !dl_is_implicit(dl_se)) {
+> +		s64 left =3D dl_next_period(dl_se) - rq_clock(rq);
+> +
+> +		if (left > 0) {
+> +			ktime_t at =3D ktime_add_ns(hrtimer_cb_get_time(timer), left);
+> +
+> +			/*
+> +			 * The timer is not queued: while this handler runs,
+> +			 * task_non_contending() finds dl_inactive_pending set
+> +			 * and does not arm it.
+> +			 */
+> +			WARN_ON_ONCE(hrtimer_is_queued(timer));
+> +			hrtimer_set_expires(timer, at);
+> +			task_rq_unlock(rq, p, &rf);
+> +			return HRTIMER_RESTART;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can inactive_task_timer() release a departing task's bandwidth before its
+0-lag time when task_non_contending() takes the pending early return?
+
+When pending is true for a departing task, task_non_contending() returns
+early for both implicit and constrained tasks, relying on the running
+inactive_task_timer() handler to wait until the required retention time.
+However, inactive_task_timer() only checks dl_next_period(dl_se) -
+rq_clock(rq) when !dl_is_implicit(dl_se), and never checks
+dl_time_to_zerolag(dl_se, rq):
+
+CPU0                                  CPU1
+                                      T blocks before 0-lag time
+                                        task_non_contending() arms timer
+inactive_task_timer()
+  task_rq_lock(T) waits
+                                      T wakes up at/after 0-lag time
+                                        replenish_dl_new_period()
+                                        T runs and consumes runtime
+                                      sched_setattr(T, SCHED_OTHER)
+                                        switched_from_dl()
+                                          task_non_contending()
+                                            pending is true -> returns
+  acquires task_rq_lock(T)
+  __dl_sub() / __dl_clear_params()  <-- releases bandwidth before new 0-lag
+
+If T has an implicit deadline, !dl_is_implicit(dl_se) is false, so
+inactive_task_timer() immediately subtracts T's bandwidth from total_bw and
+clears its parameters even though its new 0-lag time is in the future.  If
+T has a constrained deadline and overran its runtime (dl_se->runtime < 0),
+dl_time_to_zerolag(dl_se, rq) is later than dl_next_period(dl_se) -
+rq_clock(rq), so inactive_task_timer() releases T's bandwidth at
+dl_next_period(dl_se) before the overrun is paid back.  In either case, T
+can re-enter SCHED_DEADLINE and consume more than its reserved bandwidth.
+
+In addition, unlike task_non_contending(), this check does not guard on
+dl_se->deadline !=3D 0 before calling dl_next_period(dl_se), which can be 0
+if a sleeping task enters and leaves SCHED_DEADLINE with constrained
+parameters while a previously restarted inactive_task_timer() is waiting
+for task_rq_lock().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796146461.gi=
+t.mathieu.desnoyers@efficios.com?part=3D5
