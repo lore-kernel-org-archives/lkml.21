@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158201;
-	b=CM7rnWrcYtZW12LGsJg/tkxDu7Rwd097D4HJ2w5HOEJ7Z8mHI0OqlxIdPdGSdASv3onx
-	 upAFjxY7MGiSQuDWE+S3ZiY3SXMQUF/7GGoqG8Nzlq9TAP0DSNhEifbbT752P6MpPZooV
-	 Ndu2I8pYkMgc+/xz3/UPeUc0eKtufEyu2R5BWVjo5TbuAcSv2WfIJKo+vdcebtCD70BrZ
-	 tfhiumKSHqNvyLdMF3Yoz1TrYH31GmbCLz5A9VwtDY4C66b5jQpAJ6dwbPONM6GePf5Sb
-	 9JJPVb9ABStppIp6xFZhj3hKyJAdt8N+ADAlc38fMEze/Tyl7wcFWnD+3OSldPrpsrQ==
+	t=1796158216;
+	b=N+M7hTp7d+536JH6/fdZtCF+R2Wdj+mXEoYHdKW8IUbTSqStVqL08VLOIjkWBEdGLwhl
+	 dqvevI1J1AItj1nzLyymL4WJbc9+S6xdcoNOW/uv3leaVWUTNublpyASYWyb1L3lQ/Iu2
+	 +ljGI2cy3MSd5TbUK3RwZPn9eEbNwqI7NHG7RC63bDsrlc0Q8bMEbub4pIQiDcf4WbtJK
+	 Pfihlb1TmnrlxOTKQkI/lRS68FctkQ8SMScf878o0CNjMXGj1rFPb/z+IEnx2rmom976d
+	 pdl07C+HJGxvQguOp6Cs9iAzZwsUmnLWnEaAd7r1JjKWQzP/lmo6XxqBYSoF33dtKvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158201;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=GOQxjAiKaAXnRTqI8tlVm1deGlLqUsatfpGuwlFgmxo=;
-	b=1pB+S+IbUPgz/Nr5m1OFdof06zfg5xY8s5oV0E21s8ZJwm5+iqJCN26h0fYvRLKL3bQ7
-	 YHMt00Ro4sdV2Plg/CGZpsI9PhPtqt1/8G93It8oLQWxOlDd/Nksok+5CtUzOjHh36xi8
-	 kph0/yNL63MuVuMwBwdJpm3iZ8brXTh3aOPV9rzDHOfmC20DVf+3hCpQtBRoUKT2+16v0
-	 c31XJ6vBtvQrx5ezeJt8r97H16fdCMN9T3/nx1/bfFM/xKyCW6+DTdaNNLVetquNndLkS
-	 L44C4uoGplO1NowDNSuNcC2i7nG7KS1FtIF2/s7DFi0MutuIet/0AxGtd9+cJHh7XvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158216;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=9O+L3yEDUZS7eaF4oOvOAitU4YcSJMHg6CO7QqaU9fU=;
+	b=bpp0HCaQSIwP/qwJf06+NslREWbVzixszhRhEBckAnY9N6PfG98qIBiJYC9TdQUy4W5f
+	 P6p08WEGcnv4kRVrLWNyRiu3Pfw0NqzJStIwblqjo6B43zfaSuT4tqiDBPAvaBJHWbwLi
+	 kHG9MW9gd88HgOCZf7aT8xuhKmUgeFmkXCMjplC/tK76UntXrnz0o3OSt6QoCQ+IWwTTv
+	 kvav8sWlnc8F5Bx/aIGsQEQS+g2NDwMYMg5NjGG0otslpmsc1Optds1rBkk2XMZsM669L
+	 FBVdOiCEKv3VNYrXqPtWmLLddR443K6xwmkEEvA1BH4ivWH3j7EIA0xqrBqAUAxz+ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KvtvcXp8;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0FbiJ11E;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD367606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD367606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96686606A31A;
+	Tue,  1 Dec 2026 20:50:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96686606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KvtvcXp8
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso7983817a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:50:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158200; x=1796763000;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GOQxjAiKaAXnRTqI8tlVm1deGlLqUsatfpGuwlFgmxo=;
-        b=a8Q7TpygWJXKGgTFfNprAZr9UeYZYIC8LwpNpeAJHDZaWPVTMBupxQuah7AjdeGT9S
-         maiRV7lzqj92aaxxesztc7oFIA+OQiD0aG+ApeTcbIVKe3XK09LVpdgkSzwI5t++EETS
-         +cSHoO9DAsSWA9U1hmTjAzg4IAde1Ym+9Phy6Rlrcy8QXR+BCA7xUWVyFGKdEhxCNB41
-         UmrHbUplPpIgb4XVIXu52We8S9tSyy7JtZqk+9MOX7e6ct0a9x24Mt+Slak2yFz//FwV
-         2m6eqY3HX0dVH2L0S0FTjMAcp/RXNz4e9A13U4+koa5KrEsFp7/y5Xd/rBKJJmoXwgi9
-         3vig==
-X-Forwarded-Encrypted: i=1; AL+hErEznlJS3wfai9wxFd/d80wCoWbd19VjlkvPZ/lBWAtisFCoQUTqifpYDbLRiK20II7onygbkGqw7V4c8h4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8G52GGFezb5wOVzgKcxY/wW44X/hkwRxj2UPNd1EwtLRRu5+R
-	glsyAmWKM22cCbKsKYO/ihftt9KvDfjzCNKBIC0L9hnaaCz87jXTOmOA/V6XYanPqnydtvGdWo5
-	kxZLXwLSHwNZ4Y/MB+We5nvGmGXFMtCbPBeQr9gAGClNKGMv1ae9O/8c5CjTdaSuD28wAdbuO9t
-	V3tke7OnljBG2EusOef+XQN984YygDys+fbZwzebmSAA93IMNAfuYxl2nD/VS3eBs1zwZFMda2v
-	FA70rZyeK9mDZAsvxpi0MVm
-X-Gm-Gg: AZFdTZf7Q+bzu8lhvZQ8amhzRV/2ZrSgdCOqJRXgvZuDmd6AaF7d7CNjUFWVlIk969v
-	I5AHNAjW+syMXuO8EGCyUeOI4BaXuVnC/S3S/AyQrIxiY540bNu3eEtzJKsUNByXOSRNwRfvsak
-	DtMl+Eq3lYQkv+MGpAhJyoXpFIzaW+s/TZE3Qc9PTG9mdrIfhyBvbit4ItrpARGdHvXU+fe2iCl
-	vO4iytOu8DmoVZIa3NYGwGIhhteM3AXn9UNorBjKS/Ehy5Zkvo+L/zqZllVLnvxmQnQD4i7vdtX
-	zdzv7oJ+vC0egWyyS0Y81UX0imZ5AJTPecs0YPQyHf4UliEEXuciln3BtDfYK+8GHblsxzUfmgB
-	1Is5p70CoaXx3xLIzwXkPcKa9iugGiEpFFUIjwbJohap8fqML0bD23i0Jzb1sWkUxoJNcNUJqXB
-	Q7SazaPt4bVzNXRNGpYcsdGkxW2b4y1heHOWMhEenlaMA=
-X-Received: by 2002:a17:90b:3e81:b0:3ad:6090:a190 with SMTP id 98e67ed59e1d1-3b41c9559f5mr36230157a91.41.1796158199990;
-        Tue, 01 Dec 2026 12:49:59 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b420058a4csm12129257a91.4.2026.12.01.12.49.59
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:49:59 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so4879116a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:49:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796158198; x=1796762998; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GOQxjAiKaAXnRTqI8tlVm1deGlLqUsatfpGuwlFgmxo=;
-        b=KvtvcXp8i5FaA2jZ/b9w1z9aJ89wTdGVRbCfm4wzx4PNgm+/BOGYQlaPi82X/SHmdY
-         ASIzipfiEs66fOPlmFYv39tgKv7FPCwJvuLiGwZvuXNhuz1kF9ySiExIct1emKc9gweg
-         l1zxM6YPehMFK6mnmWmvUPvQRhs/DDcY7Ghh4=
-X-Forwarded-Encrypted: i=1; AL+hErFhN6eiS1dR9Tjvhaf5hkOZR0U06wGcRkgg8+3G0aWdB2I1woWCTWTiYTvhTwyNS1Ut1xAXy1g8ohqkQGg=@vger.kernel.org
-X-Received: by 2002:a17:90b:35c3:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b41c959689mr38536587a91.42.1796158198245;
-        Tue, 01 Dec 2026 12:49:58 -0800 (PST)
-X-Received: by 2002:a17:90b:35c3:b0:3a8:c0cd:57fb with SMTP id 98e67ed59e1d1-3b41c959689mr38536573a91.42.1796158197747;
-        Tue, 01 Dec 2026 12:49:57 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm27738721a91.2.2026.12.01.12.49.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:49:57 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: linux-pci@vger.kernel.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	Samyon Furman <samyon.furman@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH] PCI: Add hotplug bridge quirk for PLX PEX 8616/8617
-Date: Tue,  1 Dec 2026 12:48:44 -0800
-Message-Id: <20261201204844.477863-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=0FbiJ11E
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id DA54012104E;
+	Tue,  1 Dec 2026 20:50:13 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id 0FE462002B;
+	Tue,  1 Dec 2026 20:50:11 +0000 (UTC)
+Date: Tue, 1 Dec 2026 15:50:10 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: LKML <linux-kernel@vger.kernel.org>, Linux Trace Kernel
+ <linux-trace-kernel@vger.kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Antoine Tenart <atenart@kernel.org>, Tom
+ Zanussi  <zanussi@kernel.org>
+Subject: [PATCH v2] tracing: Free all event filters after RCU
+ synchronization
+Message-ID: <20261201155010.3f9d268d@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,51 +59,358 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 0FE462002B
+X-Stat-Signature: 446zbnd8sk1rwa6uzhuyio4tjuun1obo
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19KOPivmRqhgWCDwmVI3Pg2i9cV5PS2MNQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=9O+L3yEDUZS7eaF4oOvOAitU4YcSJMHg6CO7QqaU9fU=; b=0FbiJ11Er1qzyx8uqBoyx1hIRddRwRdW/lj994HmbIIdTVL+QpSGE6tqahrfIPVOnd6ISfnhUMJRkUD7vwxAhE+89N35R4HOmtiWltJYZfQQIOUa30pgsYwqLEitfP8OJhftmbrhcsbEU38Mw1lgKrEI46z/WMrxWXCOyE8pxv8=
+X-HE-Tag: 1796158211-180806
+X-HE-Meta: U2FsdGVkX1+c0T4jMPgX+4+ZwGk0nmlTnT5acRufmRMVliJ9TsKoVEr0Z4VfT/je4uF49M9pO0K0wqDjwJdR7ytL9dH/vzhoVrhXvIGTFPg5zgGn5XRGZuUhUpvkHYs7a6KOjRSc0078opbW/D0Dk9skxijTmL9haNwcStNgT/rLBBtGbt/vqkMEr1abq2oMUlJidaDFFiEZ3fa9Egu5phguD6pC3/IKl1YOMtAYAZX6SLW2KxZ/7T+DXS8iai4GMT7O2yP4XSevM963NFgkoAn2XBcV1dHTuSopY+lEJQ/Uf/AqvNEnWoWD44mL3mhlH6zbsr8d9Crumi0+jke1n6Pb6c3hY7KK8cgnnQqYyd1uTLRHiug4tQMxseqxQLUoYOBnKs89EHg4vfP/p6sqmcHvIR8mSrPRrpHIJ2kvNXLbYRyxyyF18JR1shcRuf6zXMLyBpwQKaAD0qY15dFLwVxudZGdNJk/itabykEIIKlpnWE6+B34vspBic2q9keK
 
-From: Samyon Furman <samyon.furman@broadcom.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-Treat the downstream ports of the PLX PEX 8616 and PEX 8617 switches as
-hotplug bridges so that the PCI core reserves resources for devices
-hot-added behind them, the same way quirk_hotplug_bridge() does for the
-HINT HB6 bridge.
+The global functions free_event_filter() and ftrace_profile_free_filter()
+do not wait the full tracepoint synchronization needed before freeing a
+filter. That is, if a tracepoint was activated and disabled, there could
+still be an in-flight reading of the tracepoint that accesses the filter.
+If the filter is freed before that RCU synchronization, it could cause a
+use-after-free bug.
 
-Only downstream ports are flagged. The size of the reservation is left to
-the existing pci=hpmemsize=, pci=hpmmiosize= and pci=hpiosize= command
-line options rather than being hard-coded in the quirk.
+Most of the filter freeing code uses a delay_free_filter() call or uses a
+try_delay_free_filter() to wait for the synchronization period to finish
+before freeing the filters.
 
-Signed-off-by: Samyon Furman <samyon.furman@broadcom.com>
-[florian: Commit message, avoid hard coding hpmmiosize]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+The try_delay_free_filter() allocates a temporary list object to use to
+hold the filters to attach to the RCU and work queue callbacks. If the
+allocation fails, it simply calls the trace RCU synchronization needed in
+the function (causing the caller to wait).
+
+Since filters are only created when used there's no reason to create a
+separate descriptor to hold the RCU and work queue fields. Just add them
+to the struct event_filter structure and then use the filter itself to
+add it to the RCU lists for freeing. This means that the
+try_delay_free_filter() call will always succeed.
+
+Instead of having a separate item and list head descriptor for the freeing
+of the filters, the event_filter itself is used. For freeing a list of
+filters, use the first one as the list_head and attach the rest to that
+filter and send that first one to the RCU function callbacks.
+
+The try_delay_free_filter() is replaced with a free_filter_init() that
+will initialize the filter->list to be an empty list and send it through
+the delay logic.
+
+Now update the free_event_filter() and the ftrace_profile_free_filter()
+functions to use the new free_filter_init() so that their filters wait the
+necessary duration before being freed. This also removes a lot of code and
+makes it simpler.
+
+Cc: stable@vger.kernel.org
+Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
+Reported-by: Antoine Tenart <atenart@kernel.org>
+Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- drivers/pci/quirks.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changes since v1: https://patch.msgid.link/20261201151540.797d15a0@gandalf.local.home
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 3d568e217c15..e4b04299b01a 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -3285,6 +3285,19 @@ static void quirk_hotplug_bridge(struct pci_dev *dev)
- }
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_HINT, 0x0020, quirk_hotplug_bridge);
+- Remove newly unused function __free_subsystem_filter() (Sashiko)
+
+- Initialize the temporary filter_list variable with kzalloc_obj() (Sashiko)
+
+ kernel/trace/trace.h               |   5 +
+ kernel/trace/trace_events_filter.c | 153 +++++++++--------------------
+ 2 files changed, 54 insertions(+), 104 deletions(-)
+
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index ff08474d6e79..0e63332a664c 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1589,6 +1589,11 @@ struct prog_entry;
+ struct event_filter {
+ 	struct prog_entry __rcu	*prog;
+ 	char			*filter_string;
++	struct list_head	list;
++	union {
++		struct rcu_head		rcu;
++		struct rcu_work		rwork;
++	};
+ };
  
-+/*
-+ * Treat the PLX PEX 8616/8617 downstream ports as hotplug bridges so that
-+ * resources are reserved for devices hot-added behind them. The size of the
-+ * reservation can be set with pci=hpmemsize=nnM and pci=hpiosize=nn.
-+ */
-+static void quirk_plx_hotplug_downstream(struct pci_dev *dev)
-+{
-+	if (pci_pcie_type(dev) == PCI_EXP_TYPE_DOWNSTREAM)
-+		quirk_hotplug_bridge(dev);
-+}
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_PLX, 0x8616, quirk_plx_hotplug_downstream);
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_PLX, 0x8617, quirk_plx_hotplug_downstream);
-+
+ struct event_subsystem {
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index 588215f7252f..9f3040f9a62a 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1370,11 +1370,6 @@ static void __free_filter(struct event_filter *filter)
+ 	kfree(filter);
+ }
+ 
+-void free_event_filter(struct event_filter *filter)
+-{
+-	__free_filter(filter);
+-}
+-
+ static inline void __remove_filter(struct trace_event_file *file)
+ {
+ 	filter_disable(file);
+@@ -1393,45 +1388,31 @@ static void filter_free_subsystem_preds(struct trace_subsystem_dir *dir,
+ 	}
+ }
+ 
+-struct filter_list {
+-	struct list_head	list;
+-	struct event_filter	*filter;
+-};
+-
+-struct filter_head {
+-	struct list_head	list;
+-	union {
+-		struct rcu_head		rcu;
+-		struct rcu_work		rwork;
+-	};
+-};
+-
+-static void free_filter_list(struct filter_head *filter_list)
++static void free_filter_list(struct event_filter *filter_list)
+ {
+-	struct filter_list *filter_item, *tmp;
++	struct event_filter *filter_item, *tmp;
+ 
+ 	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
+-		__free_filter(filter_item->filter);
+ 		list_del(&filter_item->list);
+-		kfree(filter_item);
++		__free_filter(filter_item);
+ 	}
+-	kfree(filter_list);
++	__free_filter(filter_list);
+ }
+ 
+ static void free_filter_list_work(struct work_struct *work)
+ {
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
+ 
+-	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
++	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
+ 	free_filter_list(filter_list);
+ }
+ 
+ static void free_filter_list_tasks(struct rcu_head *rhp)
+ {
+-	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
++	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
+ 
+-	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
+-	queue_rcu_work(system_dfl_wq, &filter_list->rwork);
++	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
++	queue_rcu_work(system_dfl_wq, &filter->rwork);
+ }
+ 
  /*
-  * This is a quirk for the Ricoh MMC controller found as a part of some
-  * multifunction chips.
+@@ -1440,43 +1421,25 @@ static void free_filter_list_tasks(struct rcu_head *rhp)
+  * Instead of waiting for it, simply call these via the call_rcu*()
+  * variants.
+  */
+-static void delay_free_filter(struct filter_head *head)
++static void delay_free_filter(struct event_filter *filter)
+ {
+-	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
++	if (!filter)
++		return;
++	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
+ }
+ 
+-static void try_delay_free_filter(struct event_filter *filter)
++static void free_filter_init(struct event_filter *filter)
+ {
+-	struct filter_head *head;
+-	struct filter_list *item;
+-
+-	head = kmalloc_obj(*head);
+-	if (!head)
+-		goto free_now;
+-
+-	INIT_LIST_HEAD(&head->list);
+-
+-	item = kmalloc_obj(*item);
+-	if (!item) {
+-		kfree(head);
+-		goto free_now;
+-	}
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+-	delay_free_filter(head);
+-	return;
++	if (!filter)
++		return;
+ 
+- free_now:
+-	/* Make sure the filter is not being used */
+-	tracepoint_synchronize_unregister();
+-	__free_filter(filter);
++	INIT_LIST_HEAD(&filter->list);
++	delay_free_filter(filter);
+ }
+ 
+-static inline void __free_subsystem_filter(struct trace_event_file *file)
++void free_event_filter(struct event_filter *filter)
+ {
+-	__free_filter(event_filter(file));
+-	file->filter = NULL;
++	free_filter_init(filter);
+ }
+ 
+ static inline void event_set_filter(struct trace_event_file *file,
+@@ -1495,47 +1458,33 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,
+ 					  struct event_filter *filter)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_head *head;
+-	struct filter_list *item;
+-
+-	head = kmalloc_obj(*head);
+-	if (!head)
+-		goto free_now;
++	struct event_filter *filter_list = NULL;
++	struct event_filter *efilter;
+ 
+-	INIT_LIST_HEAD(&head->list);
++	if (filter) {
++		filter_list = filter;
++		INIT_LIST_HEAD(&filter->list);
++	}
+ 
+ 	list_for_each_entry(file, &tr->events, list) {
+ 		if (file->system != dir)
+ 			continue;
+-		item = kmalloc_obj(*item);
+-		if (!item)
+-			goto free_now;
+-		item->filter = event_filter(file);
+-		list_add_tail(&item->list, &head->list);
+-		event_clear_filter(file);
+-	}
+-
+-	item = kmalloc_obj(*item);
+-	if (!item)
+-		goto free_now;
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+ 
+-	delay_free_filter(head);
+-	return;
+- free_now:
+-	tracepoint_synchronize_unregister();
++		efilter = event_filter(file);
++		if (!efilter)
++			continue;
+ 
+-	if (head)
+-		free_filter_list(head);
++		if (!filter_list) {
++			filter_list = efilter;
++			INIT_LIST_HEAD(&efilter->list);
++		} else {
++			list_add_tail(&efilter->list, &filter_list->list);
++		}
+ 
+-	list_for_each_entry(file, &tr->events, list) {
+-		if (file->system != dir || !file->filter)
+-			continue;
+-		__free_subsystem_filter(file);
++		event_clear_filter(file);
+ 	}
+-	__free_filter(filter);
++
++	delay_free_filter(filter_list);
+ }
+ 
+ int filter_assign_type(const char *type)
+@@ -2377,14 +2326,14 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 				char *filter_string)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_list *filter_item;
+ 	struct event_filter *filter = NULL;
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
++	struct event_filter *efilter;
+ 	bool fail = true;
+ 	int ret = -ENOMEM;
+ 	int err;
+ 
+-	filter_list = kmalloc_obj(*filter_list);
++	filter_list = kzalloc_obj(*filter_list);
+ 	if (!filter_list)
+ 		return -ENOMEM;
+ 
+@@ -2413,18 +2362,16 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 			fail = false;
+ 		}
+ 
+-		filter_item = kzalloc_obj(*filter_item);
+-		if (!filter_item)
+-			goto fail_mem;
+-
+-		list_add_tail(&filter_item->list, &filter_list->list);
+ 		/*
+ 		 * Regardless of if this returned an error, we still
+ 		 * replace the filter for the call.
+ 		 */
+-		filter_item->filter = event_filter(file);
++		efilter = event_filter(file);
+ 		event_set_filter(file, filter);
+ 		filter = NULL;
++
++		if (efilter)
++			list_add_tail(&efilter->list, &filter_list->list);
+ 	}
+ 
+ 	if (fail)
+@@ -2623,7 +2570,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+ 
+ 		event_clear_filter(file);
+ 
+-		try_delay_free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		return 0;
+ 	}
+@@ -2646,9 +2593,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
+ 			filter_disable(file);
+ 
+ 		event_set_filter(file, filter);
+-
+-		if (tmp)
+-			try_delay_free_filter(tmp);
++		free_filter_init(tmp);
+ 	}
+ 
+ 	return err;
+@@ -2702,7 +2647,7 @@ void ftrace_profile_free_filter(struct perf_event *event)
+ 	struct event_filter *filter = event->filter;
+ 
+ 	event->filter = NULL;
+-	__free_filter(filter);
++	free_filter_init(filter);
+ }
+ 
+ struct function_filter_data {
+@@ -3145,7 +3090,7 @@ static __init int ftrace_test_event_filter(void)
+ 
+ 		mutex_unlock(&event_mutex);
+ 
+-		__free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		if (test_pred_visited) {
+ 			printk(KERN_INFO
 -- 
-2.34.1
+2.53.0
 
