@@ -1,104 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120500;
-	b=OPhLbV2L/DhyyvEbQOHamljZhmjf1K8tvbW8CUsg8ORAx5J/dA73zTatUU/xobhAvmWS
-	 M8e6lDXZuTZ+tWak9tvmqD8DqmKNGs6NBUomOJyyZsLfeW08vKH7LvEXbFrv2LiQ/lANM
-	 DDGtM12KkvsQAizRjYPE2ntcMGP4ozGW2puae5cVAX78Lzm5UCHhOT7JHxlmWyp+dElHj
-	 oRDvm87NK6tvioMMMBR68pF9XiF4bvnGcpLliWbX9iekCAa6mNJZrq2EyfJN5ZEU5+i5B
-	 2eGMiiHmoCQI+IjdDbOv0SSM1wxWxNtMugIpyDHtpOTU9oCxw2zUQl0FyZKlnZbhqRw==
+	t=1796120502;
+	b=Bq+XF/3/H2dHC898fSsGzR3FVorlGi8o7iLnBug8L0bVmUX4bWdb7TywAiOs8VAB7TlK
+	 nUoWU6v9JWkLU+1IpyrvrV13ipf2a/YD6uKGm7t5SHmP8NLsVBcUmXtZhxyaySAm8DNAm
+	 W+CZ4aD86gAxn3TLr0mje6utIp0t19nvZ79fHslJXiRyIde9KvRaWkY0mKqeMilPNfpsN
+	 SdQporRclAAnMh2SxYvMRqbFsC7Yma34MwzyCd3986IWUwwN5CMGQheb0pVqAACkCW7yL
+	 znxDe/uhbJEkuVY4HsmatKstDRgkT4bfSLtMyS4mCHR3C+AYsES91eTkax5IDUGxv8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120500;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=FwUG8ggvwdfQj+z3Xsw/nXsyJj7aaQPVUkhBfZOIPWazqlgGWExTM+7f9Qsf+vdz/+9a
-	 BeJRsgZNbpT+hOa7348+g/U49xLc/SRFS5PGDHyoX6T1lbChX1HP6w6SlrbGeHzGLyjM1
-	 baCgCc+QIESis4m1GfZfcQcm3rLo+rpxx1QMIORET/Qc9eUnJm9Do6yn4VkDHIcmInSOW
-	 sqI6Yu0kTiPq0pW25sCFXGRfhZ0//WtH/2t5KxGzDEQVgKlU1w6170acH1DhflCYXF6wP
-	 67KaWLLFXyJ/B/pbuFhJErU8RWC9l7N/V9zBXrXzNKHL0GlAG/NhB33CNdHWYva4n+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120502;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	b=BWgpZyG/EfwxviCM3XKinTCo/74HhmpH89sQpxAtXXO+kfINWhfYZWpaBPwJgW3Saf4H
+	 NNeeifx+kva6xfqawOoFJppAU613Mf9oSeIz9DDuemzeD/V5rTjvTwvAgn0tN/9XtQ0+s
+	 +W92JKMe03zD4RlgmtJFqR+1GNI7HEHiuPR+qFx3C+9QajY9X/khi0OYrqu9T8s60d1qr
+	 X+QX/8NIq5QwcvFeGQ5FdPkrJGUl0U+GLPnxfBWPsp/R5yOIE1260qqBZlD4bluQlMGFN
+	 LfNI/M5L7IKauYVPpb80fsEADB58CSdhJ3LMgZcpHmGAofVuFfjIzbUblOy3+OkXH6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6BB606A31A;
-	Tue,  1 Dec 2026 10:21:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C6BB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93791606A32E;
+	Tue,  1 Dec 2026 10:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 97C541F38C;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120483; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=0H9h7v1W6c4iZ4wB6VpnpQF3DrFHdR42Pg3YximoteH+IzMy+k8ojQDVrD+eXy3/jkyV4m
-	e3xvLdG7SUfWCjfBVgCmwGjt2Dl+kXWc8UUp3ELUZhZMvyS0dkkTceglfhg75C5q6OHtce
-	1XtFyBo+fp5H8ail0tjbrnuO2mtv1RE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120483;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=1K6nSqjjJ7XJqVbuxxQtj7MUdkonpBPuHBde0sg2YbRGW4CkLxGuY1+WZW9c6j2A0cCRjl
-	z/rwPdyVOJOKYuDA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=X9Z03d0A;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=BOYSJOAw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796120482; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=X9Z03d0A4OYNvPfAWpIknwRJB9T7zqMyTQqm4PFeuAXljCp/HQjvSxBV6BbxmmxmspzJxs
-	iJXrkFxaBzPqotPqTSz/aWKhMjwXey27wevuZINGUu+w9Ddn+rGKy5DvabimpI4fq0pe7M
-	JBLOeyRgIOVa0ik6z8waTeyOTyz+GVY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796120482;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
-	b=BOYSJOAwXO7gNQOO1EgjiLLNRKS9OEYcYrWPiRv9KACMbyOnLeBbP8AjVSihT8qO3t9FUn
-	EJ1418WEaOURy0CA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 49D03134E9;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UfgeBKKfDmtmRwAAD6G6ig
-	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 10:21:22 +0000
-Message-ID: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Date: Tue, 1 Dec 2026 11:21:21 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1B91F0089A;
+	Tue,  1 Dec 2026 10:21:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120502;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=a2Rv1LIu/JlJB6zPJTHwwZCh+23I0e7aIltbNqfUzlDgvfvy8jOwM+dTVtBq2LkeV
+	 ZU+LFxPvuk4533IkX/cgo4ps6jsUmDHq9JJvIlVWRViJ8M7y2KBqKV8xZ4gVzz/Vys
+	 uX5lQ4Ojm72mmwvnKThINVhvo5ufatSlBIvGrHB1UiRYcf/1+YjPhr6ZhIOzgxVwwt
+	 ioY/Lsd6Sh+SnJKtutEiapUXvbFLWE2Rd6hz1W37VHY96yhthvai9OPCsb/cQHpCSP
+	 TXehqz9n23gct1btq/LsxdUcF+wzGEXCBD5dZ7PhgdA51MBsaPAiaU1Kn2wY1IexcQ
+	 uz6FeA78bObXA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,119 +49,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
- secret
-To: Martin Belanger <martin.nvme.dev@gmail.com>,
- Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
- <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
- <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 97C541F38C
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
-X-Spam-Score: -12.00
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 3/3] media: qcom: iris: Skip register access in IRQ
+ handler after power-off
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+References: <20261120-fix-disable-irq-safely-v3-0-82f9561394cb@oss.qualcomm.com>
+ <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 10:21:36 +0000
+Message-Id: <179612049621.1465785.10396053242614247680.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2318; i=bod@kernel.org;
+ h=from:subject:message-id; bh=RQsyPEDSHkPqu2yksehnCwGFEfC30pqBCA6CbvT1BZw=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDp+wm6Br0ewyj+qST4qJLifCblEu5djwIT1WL
+ Gaavw+ZWWqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw6fsAAKCRAicTuzoY3I
+ OlKHEACAIkYJTJx07mnX68kW7oH4RP1jetIuGZj+RDrK+8djiZ5pDYh7DejvNHDmjHVmqizsPXa
+ ODtSr2hc/3ajcNPYdbGhuZM16xiNCfNXrDHrBZ6b9PohzG6EvMzDRPmRUZqSDVibM2Ri3OxTRlk
+ XIf+T8UrphcyUkmdPuUz/vYofzhntB9rvee2y8n5FIwn2qZCX3f576c/Biv2LgKpqj95z01OezI
+ vuHHyMsEbU/qfujO4W3+CSpDxb9fxEO9xGNivHjlN9yKUe6BMFh9n2AXzpmI/54xhdgMHB+u4vC
+ 4WMe/uVsZrNB9AuxFO8AsMJxJCMZX1C5TSUnNSbmc0exJ0UUO97ds/MOx18S3RMhU7+pvqUSb96
+ AcbCPDUHs11YyC9OPXgClw+1kikmhY2URK2ilf4ajnIrAqk6sst01opXTuukbGq8Vx+lkU14CYK
+ XaCQCDui0fKdMJxUWAvJ+jioG6Hnt0B6lSXKtTYu8G9m3l8VCXgAwnYgzLORr3xo2ayj7YBBnvf
+ nVXXtP7VWufF3Rj4rZ9TrEc3FOzCJY/3KdFfoUFbLKZ+WuoHv4iJ3smeytFJgfwCnZ7gYj5nKzf
+ rvN6yMPxuymkD3bOnH7MnuTXVcG1DY7DHs7n7K6KjYGdBSN8csdHMOOx/Os8VoDHSEFppqnTjFh
+ /GddBU28SiUF0sw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On 11/27/26 3:35 PM, Martin Belanger wrote:
+On 2026-11-20 13:12 +0530, Vishnu Reddy wrote:
+> The threaded IRQ handler reads and clears the interrupt registers
+> under core->lock. Power-off disables the IRQ without waiting for a
+> queued handler. If the handler is woken and queued around the same
+> time power-off is entered, it runs after the VPU is powered down and
+> accesses the registers of powered-off hardware.
 > 
+> disable_irq() cannot be used to wait for the handler. The caller of
+> power-off holds core->lock and blocks in disable_irq() waiting for the
+> handler, while the handler blocks waiting for core->lock.
 > 
-> On 11/26/26 09:12, Hannes Reinecke wrote:
->> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> [ ... ]
->> -     }
->> +     } else
->> +             count = sysfs_emit(buf, "%s\n", key->description);
->>        up_read(&key->sem);
+> Track the power state in core->powered, which power-on and power-off
+> change under core->lock. The handler checks it after taking the lock
+> and returns without touching the hardware when the VPU is off.
 > 
-> In my reply to the v6 cover letter (Nov 25), I asked that a read of
-> dhchap_secret returns the key serial. I would like to change that
-> request.
+> Fixes: bb8a95aa038e ("media: iris: implement power management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_core.h       | 2 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_common.c | 6 ++++++
+>  drivers/media/platform/qcom/iris/iris_vpu_common.c | 2 ++
+>  3 files changed, 10 insertions(+)
 > 
-> libnvme reads dhchap_secret and passes the value back on the next
-> connect. A serial in dhchap_secret would change what existing user
-> space gets from this attribute. Showing the description, as v7 does,
-> is fine there: the kernel accepts it on connect.
-> 
-> Could v8 add the serial as separate, read-only attributes instead,
-> kxchap_key_serial and kxchap_ctrl_key_serial ("%08x", like tls_key)?
-> NVMe Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP, so new attributes
-> could use the new name. libnvme can then use the serial, and it can
-> tell from the presence of the attribute whether the kernel supports
-> keyring keys. Today it cannot, because dhchap_secret= takes all forms.
-> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+> index 468ccb551ec3..ca1a55bec334 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.h
+> +++ b/drivers/media/platform/qcom/iris/iris_core.h
+> @@ -70,6 +70,7 @@ struct qcom_ubwc_cfg_data;
+>   * @message_queue: shared interface queue to receive responses from firmware
+>   * @debug_queue: shared interface queue to receive debug info from firmware
+>   * @lock: a lock for this strucure
+> + * @powered: VPU is powered on, protected by @lock
+>   * @wdt_irq_disabled: IRQ was disabled by the handler on a watchdog interrupt
+>   * @response_packet: a pointer to response packet from fw to driver
+>   * @header_id: id of packet header
+> @@ -117,6 +118,7 @@ struct iris_core {
+>  	struct iris_iface_q_info		message_queue;
+>  	struct iris_iface_q_info		debug_queue;
+>  	struct mutex				lock; /* lock for core related operations */
+> +	bool					powered;
 
-Grin.
-We have been there before with the TLS keys, and found that using
-serial numbers to identify keys is really a bad idea if you want
-to store it in a configuration file.
+Instead of adding flags the thing to do is rework the watchdog
+disable/enable/mask logic so the flags aren't necessary.
+---
+bod
 
-The plan is (and was, before someone asked me to change it :-)
-to have the existing dhchap_ctrl_secret and dhchap_secret to
-return either the encoded from (if it was auto-generated) or
-the key description (if it was pre-provisioned).
-And there's an additional attribute dhchap_key and dhchap_ctrl_key
-which will display the key serial.
-
-To honour you original request of not allowing to rotate
-pre-provisioned keys we could return -EBUSY (-EINVAL?)
-when someone writes to dhchap_secret / dhchap_ctrl_secret
-of a pre-provisioned key, and allow writes to dhchap_key /
-dhchap_ctrl_key for pre-provisioned keys.
-That should cover everything I guess.
-
-And, of course, naming can be changed.
-
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
