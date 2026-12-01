@@ -1,48 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151793;
-	b=OjjDYmWOkhjCWHmpFCfAVa29DNBj41LC0+iQ5sgHH/HUHTgAZcv9AYBsC479AY8S+/5R
-	 9ohMhBpV5lwoekYp2EQeSN8mbkUT9M69f5Y6HqxAOVWDYdhXw//mrh887EUMnD0ky+noV
-	 FO14fxIWHX+VJ7EoMIqk1mF9NoUHYA7BGviBxc91nHrigrxaPOZ9PIJaeNXOA24FC9qTY
-	 fwu0mch61Y0MT5Lhqh2UjYqvpRZqqFQ9vZT8Augb9byGiI7KZbJCzmyemu6VqfEZvGoTG
-	 J4GqFAebKGeN8wGQ1/eE5BrhtoBUQJ7qrplzEg7zkGLkj17LcvwwzO1ILXIQfaeqhvA==
+	t=1796151829;
+	b=lD3vAdJiCvUAuaDAZ9H+Q+lIPMKrjsN5g0nmWKsYwWE0jy//TmCtTIYpxlWr5JizOhmk
+	 ipprsMxZkdjO4uZI9GkJYgS1ZIAAt65MYePacTtfLiPx63EXWSrBuuaKdeWB+5/lCLIjG
+	 S4aax5/FEtab1G2FEDHiqmahQPXjP55PyV01xoKaAZ3e7l+y95Cl2o8sHHZaNTUGCp/PR
+	 XQeALMNthBRn/DAmiwxDKrmNe+gOPv067T0FIcEprbM+9f8XlhwWlnmsb17lYEi7wWFfi
+	 z16ymOGKb89SMT2bkrWg2oT1pH0mvupY0CoC/NcxeeuMuX+EblDRuM1F7ctf7KCa9OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151793;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AMrrTImqkKkVHKgQW312I2rjQHo3T+nXsvQfYu9eG1I=;
-	b=btKOYkDLioLb4E1p4x6vIMeSBgZHIlizD+TZvGBEPCtjKATjuHUTYRY1zINzZD0uUTnk
-	 PEqHf0HbKiPDazxwT9SDG6tIDmPWlHn7dWADfdw5HiBNfocuIXi36ZIK5RY1f09AuWVVt
-	 IvjX3v9L2KkAqRDREvQWFf4TlOWxCC7iqOaXrIVc8TQfJt2ljb0yRrBt7l2ixnQqcfOSS
-	 nNrjzrD8diY7Aylk6ymp6Fw6LYyjPJgkShX6Aeq0PfI4OYDDHdkVaYOKLZ2DWKVQ5Dw1a
-	 zHAjqo62HFS3hfRp+vk/2tnGxtP32KlhSocy4l62xd2TJL8YF0bAD/dyqlzjTDvmFmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151829;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
+	b=nuYngVSJpNUYDSJzrHYupJmVQo/ncuZtjlQRzmHerNCVchGixm39JPfFsh5lJ/39Leak
+	 mubN5ZHYN9tPX8pl8FfwaXoXdzcvLkaJS9CvrbSORcmd+SG80F6qH9JOEQD8CIcswLzUA
+	 Q0767ViOEc+zgWYrihTnWQFnFqOXD9/Jh5tzO7HyKhK4UrvJNZQLhRARwFx3xRUUxsktJ
+	 v8Taq+Av1bND4bujuqTjQdoTrtxeI0VSYzwQiqtDjqK55oMnCVxwYMHWy/XL7YSM9Um4o
+	 71HX52ZMs1KSOr/8CWPGnf3tb13BS7881NA6wylHIs8rpsBS7uC52A63WFqIAENIfYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDIVrgxG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FD3606A32E
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537A9606A320;
+	Tue,  1 Dec 2026 19:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDIVrgxG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466A71F00897;
-	Tue,  1 Dec 2026 19:03:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9391F00898;
+	Tue,  1 Dec 2026 19:03:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151792;
-	bh=AMrrTImqkKkVHKgQW312I2rjQHo3T+nXsvQfYu9eG1I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BDIVrgxGz0OSMeEiLNdlj1iAyK8UjFuY5Kio4wwHCKmT8JS/c89bzX+FFm1zHkQgy
-	 yMEE3Sh5vTyto0TJBi1qq45zNp7AHjxH9YlyUUUgX1lzjG7yZpqpdq7qXJXL5Fg6y3
-	 QJJf2Fv6fz/rjiG6tRStt3yzIDvGnstRkI1lSQh6xKP/9F2NCscACkflSDOQX6fblv
-	 fYs7wui6OOCGIjJk51S855NHFcerXGH5sq1+9ftBnfQSpDBQ4kayMYJa2/J6tsQCy/
-	 r3anuSuuE457VboeeZH2I+HQVgOPcpgJDGd/ffTwbNfvCPXq29HqhGayuierqWpE1C
-	 8ucTz/EELJ5/w==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 01 Dec 2026 18:59:09 +0000
-Subject: [PATCH 17/17] MAINTAINERS: remove inactive rmap reviewers
+	s=k20260515; t=1796151829;
+	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=eSvP4cSOsSHLgn1eK3qNHxQWREMfYsVUSC5/o3PWJFDwhOJYkjPb71ctkYWUXFw7G
+	 9tCHkW3DsX8jVtUrTKT8z3uYsCnve4/J0L/rhHdlG3CHI186CtXNCAuFSZv5IXhhKk
+	 IqRdE44BDvhYjma+LxRcx8Wa8mw6gYgDM63pwt1rfGsOlZaHvG8yY6Ng3XHe8npjOz
+	 v1ah6OTKIND9Nh/GVnV8cFbXEqVt/LcKXj+YZPbP1Lf4TcazPNoVgxPwbXlTlTnMhF
+	 F67A4vTgI5mpP1HomQMmMjSTggpSCLtMm4Y7TJK7IbcGzhg7ESRCgGkd69qdltUfYr
+	 ra9PrO00zowQQ==
+From: Leon Romanovsky <leon@kernel.org>
+To: bernard.metzler@linux.dev, jgg@ziepe.ca, 
+ Cygnus Qiu <eritque-arcus@ikuyo.dev>
+Cc: cel@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
+References: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
+Subject: Re: [PATCH v2] RDMA/siw: don't complete a fenced READ twice on
+ flush
+Message-Id: <179615182438.440683.3345569447219906363.b4-ty@b4>
+Date: Tue, 01 Dec 2026 21:03:44 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,83 +62,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-cleanup-inactive-mm-maintainers-v1-17-a20c7610600e@kernel.org>
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
-In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, 
- Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>, 
- Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
- David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
- Youngjun Park <youngjun.park@lge.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Yosry Ahmed <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
- Suren Baghdasaryan <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=913; i=ljs@kernel.org;
- h=from:subject:message-id; bh=CQHH2AcyCdiM6YQ8J5KrmKjgnWXrhcx15IYIZL7t73E=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLL5Jf7lX1DSdlRJ1Px5f3OEUIFhQZxqgdV54flHD2tGF
- 4bNt7PrKGVhEONikBVTZHn+RXx/kEjYvM4L/m4wc1iZQIYwcHEKwER+/mFk+Py1Ok+Ba2n35W1W
- jnOV7LddCdkeO0OaLWv3Mq9X/DsC0hj+aZ52XHy7XvXyz5ZXchy7Zz3ed+b3ly73qp5zmwtMxR3
- /MgIA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+X-Mailer: b4 0.17-dev-d2b70
 
-Over the past 12 months 224 series touched the rmap entry, drawing 1,106
-replies (139 series, 648 replies over the past 6 months).
 
-Liam R. Howlett - 11 replies, 2 over the past 6 months.
-Jann Horn - 3 replies.
+On Thu, 26 Nov 2026 19:53:04 -0500, Cygnus Qiu wrote:
+> siw_sq_flush() completes a QUEUED READ in the TX slot, assuming the READ
+> is not in the ORQ yet. That holds only while a full ORQ fences it.
+> siw_check_tx_fence() copies a fenced READ into the ORQ when a Read
+> Response frees a slot, and siw_activate_tx_from_sq() copies a READ into
+> a free slot. In both cases the READ stays QUEUED until the TX path sends
+> it, and a flush in that window completes it twice.
+> 
+> [...]
 
-Remove both as reviewers.
+Applied, thanks!
 
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- MAINTAINERS | 2 --
- 1 file changed, 2 deletions(-)
+[1/1] RDMA/siw: don't complete a fenced READ twice on flush
+      https://git.kernel.org/rdma/rdma/c/1710f2bc990a31
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2888332038b5..8c80cb01211f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17796,10 +17796,8 @@ MEMORY MANAGEMENT - RMAP (REVERSE MAPPING)
- M:	David Hildenbrand <david@kernel.org>
- M:	Lorenzo Stoakes <ljs@kernel.org>
- R:	Rik van Riel <riel@surriel.com>
--R:	Liam R. Howlett <liam@infradead.org>
- R:	Vlastimil Babka <vbabka@kernel.org>
- R:	Harry Yoo <harry@kernel.org>
--R:	Jann Horn <jannh@google.com>
- R:	Lance Yang <lance.yang@linux.dev>
- L:	linux-mm@kvack.org
- S:	Maintained
-
+Best regards,
 -- 
-2.56.1
+Leon Romanovsky <leon@kernel.org>
 
