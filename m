@@ -1,123 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119422;
-	b=Zj3wZ/q35VN+KZsI95tuKk0ztk4czoCAB7pA0A56ybk4O4AVvKFJ0kHXxZ17k4A6ByEu
-	 3J38xuI7DJh+S1UWYquXHykOXRrkrZ09BDzJXeYYD+QRxdkpxFnPckM4LO7s10/UIonUS
-	 Si6eIPJAwxfZ46EcNep2ThVpuGKgNiwlX+sknsJw0NA3mlPWuQODhgkHrMmiLuWdtzU7l
-	 c3zHNd83K32XG+tinfLnzKsgQL+Dm2XEzjCaf3ImsTXmJcvhSYeZs9+E8nwAlr2ohAwfx
-	 O/iFOROq+PTqN5HDZLA0lkxkJhpCzo7hS7eN+s5uRCwBObsPLyKL0k9jDZXyj0oeFTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119422;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-	b=bQN/Eh4G7bLKUcf3OfOUlQfKm+m0m8YYrUcWJxiKBf2PJmcFlI9RTzo1N/n28B7TdRrQ
-	 XhSYjlxdOzHybUi8Azr+rqEGfMy/eT6WMF+uR6FguWQNRZlzlb2bWVw6dIZ3OcJGo/Gno
-	 eb5/U7cdfiaX55lCTAI97dmxYXSX6rx3IVhvN1Xi1M0/nX8pYQIa7L9rqMdiZib+yl6nk
-	 /caoboc8f3wGD5Wtk0PnmglAZR9yK5I/LqvKxAnICpwPwEmZ0zu1zbgHkHeBkA5kETcac
-	 Yu1b/4f4Nx/SKn+p6X7ydN1I8Z4eidqDNaxe80goFbzIHAIaSvHy5FruXGSu6HlIR5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WjvzCdIi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j7QgOQFA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.162
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119423;
+	b=CYegOXHsU7ZKkfZ5JKq8sgqrnT23GKkJhPX4x5QEt3Qv6LYuPcdBGdydww81kczSgTwQ
+	 1/zCcRIITxmFNY/s3Qy83oYfDZyH7y4I0ln7rFihdNDLR+4/SOSqUcWEipkMm11N3Og7n
+	 iUH8M5oyghHcfwP5eH5i7xCJe9VNTece8OVY8hDbdWVfFpd+djQlpCn2LljKn1sU2NP8m
+	 yZ6Zo1qCZmGoLz5jHBs9c616z1TKR7gfvCFEVjJmF8A1WQwou5vWmhgptYuWBVdzTfXHl
+	 n6lkURJni8vYnIxTZQzQftgQUAVICrMVtJcU0/iTBlGFd6mRfg25WiDbOMXvyfayH7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119423;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=;
+	b=X6gJJ6hZ4Yq9pMFKEoMvrSEtxQ2BBTh8p5YhBHmxMUxN6cpwOHLS1YbrR2VNpMnvhBgO
+	 eZtj502C++eeLxaKtzZVZF/1IadVoivkowcsFXp6SCuzu3hQoF2i1MFljb90FYooIFx9b
+	 xZ77EnGBz5FsScqBjodA1Klzlz4Vt/W40YVKHFAipWq8CVnBJ3To2U3siG+nIl6s6cgaQ
+	 uANmpC5JoSsIdpwWP2UXr8NKP1Rrqj5zcf+vOj4TlPPhGpePCHaU9dWPUj2+RoxCvMfpV
+	 v6F1HvQ8dlarHIgU+zcttgAAaCqACB90rtaFZzB0nG7ZlMweDHwnIFMfijGS5NP+YKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx;
+	arc=none smtp.remote-ip=57.103.78.162
+Received: from outbound.st.icloud.com (st-2004b-snip4-1.eps.apple.com [57.103.78.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0ED606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:03:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E0ED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF482606A32E
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF482606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WjvzCdIi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j7QgOQFA
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17uuna2693555
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 10:03:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=; b=WjvzCdIiCV3whJJw
-	FKPU1qs0GvY/cF4MDSDTOTT1bqyBlItaEiZxm24fDckNw+nxxH+j4r3PJJt3kNxI
-	RPz9UyMo5GZyq77IoaoZT8P2elwU0BxOCd2EruBol4suCVZ+YdaSNn6nPtkzGWIN
-	8qi3GKO7zIE8pX+IRM89bm4fEF9q9EV7ltt4rfQvGUgqYdJ1IEXTGmKFa9gnJ5lE
-	3qvFcHRrKNuJAKv8febwFqkKhaQjKWqC4yepbu/S9Ya3V9Nlhm6Yc4xMCu2AEgwE
-	9qWd4sq+e4wWJiARmenTDdMlwa8A2VYmouJjj9uAQin48g7Mbxp+ZykX95qftHio
-	u2IXaQ==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ta1ghej-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:03:40 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8a065d0e9deso10030026b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:03:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796119419; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PKquVcQ+KPghdLBL8pEt8R3qw0dTmSHzqdoCaCOTWRFlDOJooKkQp2dq1ByTJmyoTJ
-         eNDBMxa5PCwVKxGtiBqg65EAGJZd0fodHsVMRjrqAGLgg3hkbS7gRh29vf6kjj3lr/XT
-         swgA+UCFIZruODAOTupGqAe8uEVYBjgLd5dXn46J3Uvl6roSAl0DNGLpnK7kQ0y1ll8R
-         FnjP471y3rAZx9r6bCR6dSLXvJ7Ph09vjOFB6qEEO/ZsT/YjxuAabDqf/v1EXlh+7jAH
-         Lmt9SlLaoqS/QE1yMmQnHmcecIW71UDemeG7V3uIQ+hFhd+7qOawmIDszlXTSOO6qkU+
-         RKew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        fh=PNhVL1r1sQ5EwoY7mODBbu3XwbSZsZHyMsHYxRNRYXE=;
-        b=Imt/k9TUzB2rxtNDMXUj6WQUnLstQJIvHITet+Q3liq466vVQlm7uf6bk0ZUOK7QH2
-         ewfQEil6wwhc1zMXcQkylqBo3td5vEc5kTWm+ijmM3Vsj5QVEMuBPdtY3aT8MgWkKgxL
-         RKv2LReGXlSEIaW/oG2wjrWUYU8AnN78lF5ZBb/AtHYSgOT1oQCcynQ83YPA6/uYItnf
-         bEaAHO0qDKVqnHW0ZK1iaMuxgzJlE1gpOrJDfeDXvaW6kP3iVmtAhHtwqvOtbU8fkc01
-         xc63psO2OBtx4t5nbB7iL4moJjGxZKtHt0b2vSiX+yHCppy+XYN/DJqqZVUOMjNjvVAT
-         1KPQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796119419; x=1796724219; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        b=j7QgOQFAPTENj/ylJBApPzSInw5B67RiS/dtYwYpBvDINN1uLDH4QU3EGzcDCpJkA9
-         DlytUeysATPvzsmOY/EvPQCfj/+VyZNHtwHRbU2aA5sVBQOy2wUx0B8k5/UIYwVCdzFJ
-         loVlxmyIl/FwNNQ9j0lRJ3EEzdJpAOLc+FxNVwm4DnueEB/GgDi7rVtYG1DdiDeGRbW/
-         +PnXI1mGj8XZA1CaIePB7HqiscoSoMNEwPqKy4g8FMykUyA9pqug3GLITzU+Uu2KmguS
-         t6Uoxl0PKJ2CRY4KU3cqnH8ep1RkJV2kPpK2LENEtd+sAGZqSssn2NFHG9WH7lpejI5g
-         i7Ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119419; x=1796724219;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J1CO9J15wDxPB1svVngJBPRX96acNtE5RWskusSmX0I=;
-        b=GNF1X0utROq4hYsSNqxCDXsxFbMn2aQDv8o4YztJXlhIWJYwuVmqBzUSUnWlE7W04e
-         LrKXkbzz66WSYiECrGPGm/0SPFGqcsTdIkOmgYWRNNNe/hou0W/1LP9GQBE3mQIA1nfu
-         etHlB/X96oXZFrjsRxWt74pujZX7LiEOEmGT7acI29l1RaddYvpHW3PRsMZWeBeczV4v
-         XxGlpbITZVVDBwS1FeAAEXleYFP2H5S3W9uIhldVF1Qbx9pboTciNKPxF6dmnWrPXmT5
-         779ECVrgw6j2Si9UoRrGNc9YO/EAEd/0F728uR/hc2aCMkov5dN9sg2vvNn8yAOL1u7n
-         jT1g==
-X-Forwarded-Encrypted: i=1; AL+hErG+LYd3FO645h48jXXYeyPEQghcyABWEsIp/SnHa3+PHZArWms3DYj/eIm1F4X9ynklBiwnsCw1xsJMfFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+f0+IAMyPLsFfTj+Jb1oO4tI5jy1C0Ki3GlN94RpTqOz8LhY0+
-	1M1sqHmWMMugAb3pfsXY+1VLwoKL4eOiDZWd2i0V4T9nuGE1gV6anH6CwqeYuTyMGNjSk3zreYh
-	6ESRWM3UctP6k6NnkVmDyo4FFVeven5IDGWJ+RYvs982e2Rjifa26aKkZNI/CpxceISd9bRedYI
-	l1fFmoGErGryO0R9/YX9EpIoHDyI1efPRhcB20R/fFYSzpUe/NLnUC
-X-Gm-Gg: AZFdTZcqz1+FpxDWLpBK/FVvrvV3Oe5QLaIHaEligt8yYRBaEu7AJOoAnb1Vhz8G7FE
-	1L0sBRgHuezMJpIfEOHx0diYqr024DvHOC4dGdwbFMWioucOJMwYTX9Nr5CLvFuCtP35iUvtx3o
-	eoeKB05Tstw3AzAhx5ddORtZh35biNCRoEO/QD4uAQmYKBllSk5LOT0zbr/g==
-X-Received: by 2002:a05:6a00:124f:b0:8a6:8f27:d4d0 with SMTP id d2e1a72fcca58-8c8792b667dmr27545621b3a.3.1796119418846;
-        Tue, 01 Dec 2026 02:03:38 -0800 (PST)
-X-Received: by 2002:a05:6a00:124f:b0:8a6:8f27:d4d0 with SMTP id
- d2e1a72fcca58-8c8792b667dmr27545600b3a.3.1796119418279; Tue, 01 Dec 2026
- 02:03:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ESBiRYJx
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPS id BB94618023CC;
+	Tue, 01 Dec 2026 10:03:39 +0000 (UTC)
+X-ICL-RepId: 01a2310f-5b04-7b73-a8c1-737b6bd76c8a
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796119422; x=1827655422; bh=ykOBiwcT5jOUoAwdVxrJHfTBYZF3nqsnHLG9XkRt5oc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ESBiRYJxl1gdxaOMwhbHOEplOeIRguaMJ974EAnAw4i/HUdUwjlghuhdqjzjXvXPr8/J07r41rUs/GwTADiL1Xt4m+armMczg5nJMLXtGqBBF3W9A6NGfqyBJP77pHkp23PgtMweqTzaSDwwMN7OqUktwAXmIgPSh+SNHI2ZHR1ssmgpYXl4dGIIRY6q59sE3S+rTVp7ytFOGgLFLP5/A4ybxjFruo+0tmTRcH+ETnGkxTTu60Yr6NHahirvm7PUyIATW1h0X2ITFMOhZodr9zPJsuWGCygf6UDXs+udyNpIJ5QRs7mBdlf9ZTpwCj0BCzSTJ7PJmoZ6T8Ol01pggQ==
+Received: from fedora (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-2 (Postfix) with ESMTPSA id DD27118001A5;
+	Tue, 01 Dec 2026 10:03:35 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: joannelkoong@gmail.com,
+	miklos@szeredi.hu
+Cc: fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	jlayton@kernel.org
+Subject: [REGRESSION] fuse: since 6.16 an attribute change takes the write-back error and close() returns 0
+Date: Tue,  1 Dec 2026 18:03:23 +0800
+Message-ID: <20261201100323.2958149-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,266 +63,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127181958.113639-1-patrick.delaunay@foss.st.com> <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
-In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 11:03:27 +0100
-X-Gm-Features: Aa3M54qZHFwVAe8Vzh2jpQRJ1ntXmAvjeftblj02Efk53ohqvLs4wixDj2mqhSA
-Message-ID: <CAPx+jO-Dqw94c5xbT3f10bcwS5pzzsNcsT7RU43KCmp=STpDhQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
-To: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-ORIG-GUID: yGmAgZpRCQHrw98HtpO5StEqgutqacfA
-X-Authority-Analysis: v=2.4 cv=SpkFe/O0 c=1 sm=1 tr=0 ts=6b0e9b7c cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=3WHJM1ZQz_JShphwDgj5:22 a=8b9GpE9nAAAA:8 a=SRIYwMtUNH451uaLisIA:9
- a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22 a=T3LWEMljR5ZiDmsYVIUa:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX/v+bRYnv8kgm
- R+EYmbuDeYds+0nmxYzNlmPn3dyj3ITmeyP/+O2K1bZtcoF2Qx50P5qdylaZmDrHq2mqM5qYFF5
- GZ6bTBDfGw5Ma9NhGFNuQNsnWlE1bnQ=
-X-Proofpoint-GUID: yGmAgZpRCQHrw98HtpO5StEqgutqacfA
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX5qoT8B3BgNd0
- L0RhEvOl2IC5qDfVih/61f3T4z/ylT85O8yyMKSsQFarxVPxAIsGvHmEeAbDbaV15m6lK2poZrW
- YWpBboDvsKmYFC/uOEzH5YH2DtvVBBG5BCB+EWBfRXNp5/uUX0UaMNgwUZ0M0gBHQyWkbJnMms7
- Y5zdODtxFYzOSHxG2Qk0a27SJamMI0/5dDFNKl88V1roU1D3mNTa4pL1QVeWYnGMOqFGp8lZ694
- 5Xyj9juEoyQCHMWtLpygsOGNwCWbaG9T2Rk6YjOtaebOrgVm2k24l2gUpn0MgGastJ08BN2xWn8
- ictbDWTvrscpQ+9KSd2DVX2GpuElaRgyLvWGUUDMORvLtJfCT+ds/L9Id6zKR8e4VaqyFpY4dVw
- KFkjkERFpQ3wdC7hzPjO7xWBUdwi56Hi20HHlJqyf3cQoQ7aOJ48NZB4gzLh3MPH3cVJ+JX3Fer
- TACBwcunYaLAIXPjN5A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0 spamscore=0
- phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010039
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfXy7KVQn3ajVM8
+ KuIGPLXdPyEfF9ac7y0UB5rUROPspqAzD5g0bWDIeLivAo0cvBS6lpRGC+OT900VfcQr/ClUGr5
+ qcjitPJvgDfGT+Z5qmfi5TVpbzvz4Rw=
+X-Proofpoint-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Authority-Info-Out: v=2.4 cv=Q9lHcI2a c=1 sm=1 tr=0 ts=6b0e9b7c
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=AZoGnDOZhPiq548KR6q9:22
+ a=oPt-bpzCUupNiBt5qcZk:22 a=NzJYmlS5TlDOGoGR87gA:9
+X-Proofpoint-ORIG-GUID: VEOmTZLMawXBw6m_EbrBlbHVxXaz5ktP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOSBTYWx0ZWRfX7h6AuNlqKDG2
+ ywdYDXNTRwrzkvUWpdXuAF0cPe/+yzYVdutyEJixKTND2JdHAexxtqWaMQ6N2I+6VvSHb8GLNG1
+ bPRFMDejnwMiwd6yURoNWor7MHkgCeBUqrhJSKMP0UvPTUv6xJgcHCAxwFgyVXbDDfL1iZXCsLN
+ +1GEKi2r3SMbDIT4HDmjR5lputuRCLDmYLjW3VGYpi1Gms1CK8bEUyRbMZPq0bsRa4wyghFVQM4
+ Sg7dbT0N9BW4DbF4r7/fvRI4Ac/mxjizF9swihW1WhMNGLAS2t6Y8MOndenKFIeLHIUjaPSQVuA
+ 4QSvZwZ5PMZydzf+bya9YWGhSbMbdMv47v8LsPfzOT72fq0i8AG0Ln9jbexNLY=
+X-JNJ: AAAAAAABRL8ulAVtVCCUQ9q053TnKp7idGokU6k4Gqmw7g4o+ALzfVEDWwtf/CbOJW8wMP
+ eOFMo9Y3BrNN1DHEAgrmOnsDTfzU20RfSK/7ysrExxCGLJiBLDh1OhFfUAGDsFMa+lKgUp
+ rU95MkNsvLq/t+kEXlA8dVmSg0+Lx2QFRKOcK8QyWcB0hVQgjIBVJazkEyfveDbXI5hq0e
+ W0yd2v/TnsUeA7/X0whXJQi6iUoc6r5fOb7lOvANtQ0GuGK69zvzev3HbhL/eRQB7wcRD+
+ zQJBT/fV5ouyVMxxRbjECw4aSm2XfDLGNfWfjJoCrl+8fl/jjcux2Ut8/0Emt09rKu4Up7
+ P09WNGXXRJyRU1CZ6kBwf3xrXVZVgldAsizbKe1j7+9CnfUbC1VytEpfJJzaXQeYlvdVG+
+ jEyxefYgFiL+h7hmXq0WtfDct01YXuKJyPkRCz3a/iuTRbQaeLmmkvmy3w6PnwmP/iqA/y
+ Tx6//WvWUxGYXSPD47eeIUSz3n4rfNJeQ03vXXt9GJtMdawZJ3HEWlbUzrCJkFjnHRzfMQ
+ M9gMArKrHvlbVDGZrdZQzBtuzGUTberIJo2W5MABkxnhiH0MINwu2PUU9nnZYQuaLjnAnS
+ aBmetna5NpAKHXSjo+nR6YG7sOoP/vZBfWmwO8CF6LkX7Icy/3P8iPXD56uyY6FZxfy1IK
+ qKZ77aS7qDGv10oE9kZechwPInurGy6aAc2dJBYuFSAuGScF06Q02VYHTq4LaRbGpxChLA
+ Hnn+X3o6pFFSeuOPsAiUJ9WTykZumUBekeGBKFsRnYGPFfQdFCweWO/smxGYxnQRyACR7A
+ MD3nhbpi441cP9iQ1fMJ5UI46HUs6d8GHlM2ulVJr8f4bYVxLmzZJAbESTm3eAPEC9+Nm4
+ +fRfCLMHUOAhq5rroCyIJHjERJtMStk44iOMGnlveyVty7LSZHGes/yIgt9iTN4XBBf/Z4
+ c/5FgoLOAaaq6OW7e7mCqwo574VCyg7FkdT2Id3UXrK3mGs5sbj/JXElma81QjqLm8zTOL
+ wOKKIlIWNtkfXlCEbYaqfUahP8LIiHQZVbEMHNzVyMzWNccQi8gzPBaz7dIpkHdoEJP4aB
+ aqvoIuC7DOJM73w3C/nDStcU+yHnpqliD4nf+7PAxfuPJd+G0qTrLpLVA2vhXFq9sqs/Pv
+ /MnsEfDpFxt2Hf0BZqz/vCqVqD/xIbRnUTSag+LAu9i/2IL+NbcpTT5kbi/AUA9cRfeL+e
+ BcCFJHDjYmaebXwvzKX7x7EyaMq8sSd0oNtiQZBhcU9BP6NmFYYZRtd2ygRcd3B2ZR9ZHK
+ akX64f/gmE7f4UDq2fT+v+IPAgM6lUjKU=
 
-On Fri, Nov 27, 2026 at 7:20=E2=80=AFPM Patrick Delaunay
-<patrick.delaunay@foss.st.com> wrote:
->
-> Register the STM32MP D1 functional-dependency domain as a generic
-> power domain below the PSCI cluster domain.
->
-> Devices attached to D1 require the cluster to remain active while they
-> need their RCC clocks. D1 has no hardware power-switch operations and
-> does not propagate active-wakeup constraints; wakeup routing is handled
-> separately by EXTI1 and the retention domain.
->
-> Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-> ---
->
-> Changes in v2:
-> - update commit message
->
->  drivers/pmdomain/st/Kconfig             |  14 +++
->  drivers/pmdomain/st/Makefile            |   1 +
->  drivers/pmdomain/st/stm32mp-pm-domain.c | 128 ++++++++++++++++++++++++
->  3 files changed, 143 insertions(+)
->  create mode 100644 drivers/pmdomain/st/stm32mp-pm-domain.c
->
-> diff --git a/drivers/pmdomain/st/Kconfig b/drivers/pmdomain/st/Kconfig
-> index a77a70211f61..da8a54d44158 100644
-> --- a/drivers/pmdomain/st/Kconfig
-> +++ b/drivers/pmdomain/st/Kconfig
-> @@ -1,4 +1,18 @@
->  # SPDX-License-Identifier: GPL-2.0-only
-> +
-> +config STM32MP_PM_DOMAIN
-> +       tristate "STM32MP PM domain"
-> +       depends on ARCH_STM32 || COMPILE_TEST
-> +       select PM_GENERIC_DOMAINS
-> +       default y
-> +       help
-> +         Enable support for the STM32MP Power Management (PM) domain dri=
-ver.
-> +         This driver implements a generic PM domain for STM32MP SoCs, al=
-lowing
-> +         the kernel to manage power domains for various hardware blocks =
-using
-> +         the generic power management framework. It is typically used to
-> +         control the power state of devices and peripherals on STM32MP
-> +         platforms. If unsure, say Y.
-> +
->  config UX500_PM_DOMAIN
->         bool "ST-Ericsson ux500 Power Domain"
->         depends on ARCH_U8500 || COMPILE_TEST
-> diff --git a/drivers/pmdomain/st/Makefile b/drivers/pmdomain/st/Makefile
-> index 6d8b617eb834..0e8131b7fe9d 100644
-> --- a/drivers/pmdomain/st/Makefile
-> +++ b/drivers/pmdomain/st/Makefile
-> @@ -1,2 +1,3 @@
->  # SPDX-License-Identifier: GPL-2.0-only
-> +obj-$(CONFIG_STM32MP_PM_DOMAIN)                +=3D stm32mp-pm-domain.o
->  obj-$(CONFIG_UX500_PM_DOMAIN)          +=3D ste-ux500-pm-domain.o
-> diff --git a/drivers/pmdomain/st/stm32mp-pm-domain.c b/drivers/pmdomain/s=
-t/stm32mp-pm-domain.c
-> new file mode 100644
-> index 000000000000..1a6393840f56
-> --- /dev/null
-> +++ b/drivers/pmdomain/st/stm32mp-pm-domain.c
-> @@ -0,0 +1,128 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Implements PM domain using the generic PM domain for STM32MP SoC.
-> + *
-> + * Copyright (C) STMicroelectronics 2026
-> + * Author(s): Patrick Delaunay <patrick.delaunay@foss.st.com>
-> + */
-> +
-> +#include <linux/device.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
-> +#include <linux/pm_runtime.h>
-> +
-> +struct stm32mp_pm_subdomain_link {
-> +       struct generic_pm_domain *domain;
-> +       struct generic_pm_domain *subdomain;
-> +};
-> +
-> +static void stm32mp_pm_domain_genpd_remove(void *data)
-> +{
-> +       struct generic_pm_domain *genpd =3D data;
-> +
-> +       pm_genpd_remove(genpd);
-> +}
-> +
-> +static void stm32mp_pm_domain_release_subdomain(void *data)
-> +{
-> +       struct stm32mp_pm_subdomain_link *link =3D data;
-> +
-> +       pm_genpd_remove_subdomain(link->domain, link->subdomain);
-> +}
-> +
-> +static void stm32mp_pm_domain_release_genpd_provider(void *data)
-> +{
-> +       struct device_node *np =3D data;
-> +
-> +       of_genpd_del_provider(np);
-> +}
-> +
-> +static int stm32mp_pm_domain_probe(struct platform_device *pdev)
-> +{
-> +       struct device *dev =3D &pdev->dev;
-> +       struct device_node *np =3D dev->of_node;
-> +       struct generic_pm_domain *pd;
-> +       struct stm32mp_pm_subdomain_link *link;
-> +       int ret;
-> +
-> +       if (!np)
-> +               return -ENODEV;
-> +
-> +       /* The OF node must specify us as a power-domain provider. */
-> +       if (!of_property_present(np, "#power-domain-cells")) {
-> +               dev_warn(dev, "%pOF lacks #power-domain-cells\n", np);
-> +               return 0;
-> +       }
-> +
-> +       pd =3D devm_kzalloc(dev, sizeof(*pd), GFP_KERNEL);
-> +       if (!pd)
-> +               return -ENOMEM;
-> +
-> +       pd->name =3D dev_name(dev);
-> +
-> +       /*
-> +        * Domain based only on PM clk framework, no GENPD_FLAG_ACTIVE_WA=
-KEUP
-> +        * support, the wake-up path is handled by interrupt driver with =
-its
-> +        * power domain. GENPD_FLAG_NO_STAY_ON as domain no required sync=
- state,
-> +        * domain allow low power modes even if devices are not probed
-> +        */
-> +       pd->flags =3D GENPD_FLAG_PM_CLK | GENPD_FLAG_IRQ_SAFE | GENPD_FLA=
-G_NO_STAY_ON;
+Hello,
 
-Do we really need to use all these flags? I can see that the
-GENPD_FLAG_NO_STAY_ON makes sense, but can you elaborate on why the
-rest are needed here?
+On a FUSE file system with the write-back cache, a program that writes
+a file, then sets its times or mode through the descriptor (futimens(),
+fchmod()), then closes it, was told about a failed write-back by
+close() up to 6.15.  Since 6.16 the attribute call returns the error
+and close() returns 0.  Programs that treat a failure to set times or
+mode as a warning now report success for data that was not stored.
+mv across file systems (GNU coreutils 9.10 and 9.12) is one: it warns
+"preserving times ...: No space left on device", removes the source
+and exits 0, so the only copy of the file is lost.  gzip removes its
+input the same way, with its warning exit status 2.
 
-> +
-> +       ret =3D pm_genpd_init(pd, NULL, false);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to init power doma=
-in\n");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_genpd_rem=
-ove, pd);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       link =3D devm_kzalloc(dev, sizeof(*link), GFP_KERNEL);
-> +       if (!link)
-> +               return -ENOMEM;
-> +       link->domain =3D pd_to_genpd(dev->pm_domain);
-> +       link->subdomain =3D pd;
-> +
-> +       ret =3D pm_genpd_add_subdomain(link->domain, link->subdomain);
+Last good: v6.15 (Fedora's 6.15.10).  First bad: v6.16 (Fedora's
+6.16.12), with the same image.  Building 0c58a97f919c ("fuse: remove
+tmp folio for writebacks and internal rb tree") and its parent
+0c4f8ed498ce with one configuration, the change follows the commit:
 
-Rather than using pm_genpd_add_subdomain(), I prefer if we could use
-of_genpd_add_subdomain() for cases like this.
+  kernel        write, futimens, close    write, fchmod, close    mv
+  parent        futimens 0, close ENOSPC  fchmod 0, close ENOSPC  exit 1, source kept
+  0c58a97f919c  futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
+  v7.4-rc5      futimens ENOSPC, close 0  fchmod ENOSPC, close 0  exit 0, source removed
 
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add subdomain\n=
-");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_release_s=
-ubdomain, link);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       ret =3D of_genpd_add_provider_simple(np, pd);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add power domai=
-n provider\n");
-> +
-> +       ret =3D devm_add_action_or_reset(dev, stm32mp_pm_domain_release_g=
-enpd_provider, np);
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to add action\n");
-> +
-> +       ret =3D devm_pm_runtime_enable(dev);
+On all three kernels, close() directly after write() returns ENOSPC,
+and so does fsync().  The change acts while the file still has cached
+data at the attribute call, as when mv sets the times right after the
+copy.  With files of 16 KiB to 1 GiB and 0 to 40 seconds between the
+last write and futimens(), ten runs each: on the parent, close()
+returned ENOSPC in 200 of 200 runs, after the attribute call had
+returned it too in 74 of them (files of 16 MiB and more), and mv kept
+its source in 30 of 30 moves of up to 256 MiB; on 0c58a97f919c,
+close() returned it in 0 of 50 runs with no delay and in 50 of 50
+after 40 seconds, when the kernel had written the file back already,
+and mv lost its source in 30 of 30.  virtiofs behaves the same when
+virtiofsd runs with --writeback: in a 6.19 guest whose shared
+directory was full, mv warned, removed the source and exited 0.
 
-Instead of enabling runtime PM, I suggest we call
-dev_pm_domain_detach() here instead.
+Why: fuse_do_setattr() writes the inode out
+with write_inode_now() before a non-truncating SETATTR (fs/fuse/dir.c,
+around line 2215 in v7.4-rc5).  Since 0c58a97f919c the write-back of a
+page ends when its request has ended, so that write-out now waits for
+the server's answer and returns the error, and in doing so clears
+AS_EIO/AS_ENOSPC on the mapping.  fuse_flush() checks the mapping with
+filemap_check_errors() (fs/fuse/file.c, line 494), finds nothing, and
+close() returns 0.  fuse_fsync() uses file_check_and_advance_wb_err()
+(line 587), which is why fsync() through the writer's descriptor still
+reports.  Before the commit, the write-back of a page ended as soon as
+the temporary copy was queued, the attribute call's write-out returned
+before the answer, and the error was recorded later, for close() to
+find.
 
-> +       if (ret)
-> +               return dev_err_probe(dev, ret, "failed to enable pm-runti=
-me\n");
-> +
-> +       return 0;
-> +}
-> +
-> +static const struct of_device_id stm32mp_pm_domain_matches[] =3D {
-> +       { .compatible =3D "st,stm32mp-pm-domain", },
-> +       { }
-> +};
-> +MODULE_DEVICE_TABLE(of, stm32mp_pm_domain_matches);
-> +
-> +static struct platform_driver stm32mp_pm_domain_driver =3D {
-> +       .driver =3D {
-> +               .name =3D "stm32mp_pm_domain",
-> +               .of_match_table =3D stm32mp_pm_domain_matches,
-> +       },
-> +       .probe  =3D stm32mp_pm_domain_probe,
-> +};
-> +
-> +module_platform_driver(stm32mp_pm_domain_driver);
-> +
-> +MODULE_AUTHOR("Patrick Delaunay <patrick.delaunay@foss.st.com>");
-> +MODULE_DESCRIPTION("ST STM32MP power domain driver");
-> +MODULE_LICENSE("GPL");
-> --
-> 2.43.0
->
+A fix: when the write-out in fuse_do_setattr() fails and the mapping
+recorded a write-back error, leave the error on the mapping and go on
+with the attribute change, so that fsync() and close() report it as
+before.  NFS made the same choice for getattr in d19e0183a883 ("NFS:
+Do not report writeback errors in nfs_getattr()").  The patch in the
+reply does this.  With it, on v7.4-rc5, futimens() and fchmod() return
+0 and close() returns ENOSPC; mv says "failed to close", exits 1 and
+keeps its source; and the writer's fsync() still returns ENOSPC after
+a duplicate's close, a child's close or a child's exit that follows
+the attribute call (9 of 9 runs).  Over the grid above, run on
+v7.4-rc3 with the same patch, close() returned ENOSPC in 200 of 200
+runs and the attribute call in none.
 
-Kind regards
-Uffe
+Another possible fix lets fuse_flush() also check the file's errseq
+cursor without advancing it.  Tried on the same grid, it gives close()
+the error back too, but the attribute call still returns it, so a
+program that checks both is told twice (the attribute call in 138 of
+the 200 runs).
+
+To reproduce, as an ordinary user (fuse-overlayfs, here 1.16, over an
+upper directory on a full tmpfs, mounted in a user namespace; Python 3
+for the calls):
+
+  #!/bin/sh
+  set -e
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  cd "$work"
+  cat > calls.py <<'PYEOF'
+  import errno, os, sys
+
+  def result(f):
+      try:
+          r = f()
+          return "0" if r is None else str(r)
+      except OSError as e:
+          return errno.errorcode.get(e.errno, str(e.errno))
+
+  steps = {"futimens": lambda fd: os.utime(fd, (0, 0)),
+           "fchmod": lambda fd: os.fchmod(fd, 0o644), "fsync": os.fsync}
+  for case in sys.argv[2:]:
+      fd = os.open(os.path.join(sys.argv[1], case),
+                   os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
+      out = ["write " + result(lambda: os.write(fd, b"x" * (1 << 20)))]
+      if case in steps:
+          out.append(case + " " + result(lambda: steps[case](fd)))
+      out.append("close " + result(lambda: os.close(fd)))
+      print("; ".join(out))
+  PYEOF
+  unshare --user --map-root-user --mount sh -c '
+    set -e
+    mkdir low back mnt src
+    mount -t tmpfs -o size=8m tmpfs back
+    mount -t tmpfs -o size=8m tmpfs src
+    mkdir back/upper back/work
+    fuse-overlayfs -o lowerdir=$PWD/low,upperdir=$PWD/back/upper,workdir=$PWD/back/work "$PWD/mnt"
+    head -c 1048576 /dev/urandom > src/file
+    # Fill the file system under the upper directory.
+    head -c 16777216 /dev/zero > back/filler 2>/dev/null || true
+    python3 calls.py mnt alone futimens fchmod fsync
+    status=0
+    mv src/file mnt/moved > mv.err 2>&1 || status=$?
+    echo "mv: exit status $status; source still there: $(test -e src/file && echo yes || echo no); stderr: $(head -c 100 mv.err | tr "\n" " ")"
+    fusermount3 -u mnt
+  '
+
+Output on v7.4-rc5 (x86_64 KVM guest, Fedora 44 user space):
+
+  write 1048576; close ENOSPC
+  write 1048576; futimens ENOSPC; close 0
+  write 1048576; fchmod ENOSPC; close 0
+  write 1048576; fsync ENOSPC; close 0
+  mv: exit status 0; source still there: no; stderr: mv: preserving times for 'mnt/moved': No space left on device
+
+On the parent of 0c58a97f919c the second and third lines read
+"futimens 0; close ENOSPC" and "fchmod 0; close ENOSPC", and mv says
+"failed to close 'mnt/moved': No space left on device", exits 1 and
+keeps its source.
+
+Assisted by Claude Code.
+
+#regzbot introduced: 0c58a97f919c
