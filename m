@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097413;
-	b=sHDb+NrAziwJnUWl2zR8sQVSSloGiWrmxxfyRDWk+egG2cHHBp8iCHF+bxVPDy5sxvJy
-	 T83ieEQgvtUtR8Zqczd4w3wrnfs5rvwGtbNpbLXXx7muPD2tW1VA0oou9PSgvInbGfCYe
-	 IuWaCz7QfBTDXov7HZjrpM8U4CK/bCz4z6n3gNSLXVZIzKviUX4R01KKHf9PaZ+miu3eM
-	 MMj17XyVARlXhMKgxSJIbaoEkCjXIMEQCZu68hyaHOmw8yFXgEWGkml1Soy3iyK8JDCFr
-	 t3Qn67qO2CviTQKEi8PBqzE+zdlffqNRyo/sTNaOzkFxU4gkqr5x/9tvRRdtC9LdNOA==
+	t=1796097483;
+	b=om91LNdLu3mXBTuY0WU2ykOs7HZgmVYicEOVaIKV0GaYy9vurqlA1aENChlt7Fll3kB0
+	 t9xWVfQ5h2kJIweSmSzU/pb/YhojIhLwxCFUXRXocOmYNlLtuDpDCJekDbjCU03hUnZ82
+	 abjSFGBpiJ5aQL6ArCPxev+Zlu9XuNEFfOrGlsUBsXjafMyUlfTteXI2riopY1EUwsLGJ
+	 vcpu0GmZUohHK9dmlEPadZp8grFCrRPd9yKACKMlV47L0agIoMeiAL4mm5UhyiLmaXXg2
+	 dajd1ItKP2J1rNJJ2UfV3p7Fn8UuztQxqsMY318qyLD+Dny3Do0Ztc54yVvXkvyWE9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
-	b=mQl2Zy2lc+4YFryvFwtrPbExnGHVgg8lNa6z+ON7tvaOjjsV0Nslkk3WkxKYi4TzbotD
-	 O/eiVmvW68iUJnsEd3rRpT8+12Z0YkOZhVO2XCfTnnZLrrnCL3mZoF6mGa/eeeLgFVJyM
-	 7zPtP4GGVHHH0xsyabt6cuNiPffSS8lO2GVXoJLL3MIo1b5KcBu4pwLq1hBvixB3iuRBF
-	 cGFRY4y4SGzOCCsEfXxSFNk19f279qPwjKgrca6fWgC4+AIlZthG2/9PBjYVDOALVt7eP
-	 fvv8kPaG98oNdXdSrSdKh4iE567zt0GYObtwMJwdkETvgTy/rlIaCZEL+dqcxeavsRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097483;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
+	b=lAkcTWjRXQjAtQ6XPCQDdWWMrgjh0vxyzMt4CbFtw2qdOJaTkq/+f2w3ZdNgKRXltyqz
+	 /YVTu45nQEn/YUSnCk9ed3LPozSzSHATtDdUNQ+I21VS58lrr0SkHKKgdd8SOnELwZ+oT
+	 my22nHNuCsVnTqrSHB1cgtKdza/CGcJ6AA9/p77cSHnSCd3zV9EMRkF62AK0aHG0pVXMY
+	 FPhft8vOblAnx20S6uAX6AvzF4sWhaGhfz+xX96Eg7jgInPlgAr1T66srrsmMlApDmR+Q
+	 EwYzJFf4tVky/YXi+bam6QHDhiDNvkmq61FnNnRBDnk4s6XhNptx2EH3THbJncfmNMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b7XkPxYH;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D71B606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D71B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E4606A31A;
+	Tue,  1 Dec 2026 03:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b7XkPxYH
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ccca948203aso7633577a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:56:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796097413; x=1796702213; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
-        b=b7XkPxYHopQKSwtg8j2tWON+auk0LcObEgMvcHI5TEVT/XvfbgzB7mQJlFidPpkYzi
-         07A0EOJsxRZYGm4e0Kp9Ls2EATr1LA0hCTqPTYORdPDsuulc7SEhOabLpdViZt0IsM5L
-         fFvxX1yh2PDrsZbA6OPteAIGbrFwc7mtTVgcWZBTIDKlKgOysrO+1CPOTgv9Pi3kQYQU
-         XZsEU+e3be9FqJ+N6FCz93lRo5q+vA/6eUrSn0CeL+Ri63tP9cRLtClwKSR0u6HGOwcO
-         KhmmZhlkyo+ivkpvWaO0P1BOcaVCG7um3DGe6yHrEVpNW8d9Hv+k3qxD2YcenNDdHce0
-         +GfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796097413; x=1796702213;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
-        b=Yv9humzQJqMdyJEloZZROf6PIE4z6rgJjM7NLFv7N4ad58Kvf7SgifFpiukQkelNY6
-         v+JnhS4JaiG4KyOIGuo7J5qvVByV3Fcq0mGU01FXTvjW/oQwDhNtq//xxq0yFDsVItUr
-         ZVupU2ZDjhbpuRbsHP4/Byftfsq4d/5ASI1Ay5hHPSocmAM2HIvFcLJOOwo8iv6svLDu
-         ddcWueDdK+qZNzipln9yKdYhWkHa+LIsRo27u0CoDvtB30g/kQkcjmTB7IUqt8panxcv
-         7froOdt335JtLBvQ4jaUDQ70ygt+gFcnx7gTgpN79GbTYrL0pWG3gBhwHc30DYHg1ErZ
-         0uxA==
-X-Forwarded-Encrypted: i=1; AL+hErGiPddgeluMfh2rfBI9gFNejRHUxc3XJumRhLahCFbxUWqUcxU7sMs8ukiJg2Kx/E6mbt16CigJ0IhEr08=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9K4S8dY6gJriZJSUNME6zfoCptoTOQ9uLRk38a+Kag6UEyYAmR
-	ar20rbKYsL7Ty8gdshjHd6alefHN4H0fPLe7GcnFXkiFQcAzcurHO7KX
-X-Gm-Gg: AZFdTZd/8qiaQxKMGUqKSSDofEQqsh22TlPC9u9Qwqpp1Od5zBAI+h7wz5zPBNnB9si
-	Phj+B/aEOhm7Bec5loTSj/rwspEcrsvGFGvJlqTeEDQErEbb6lzrfAj+h04QgQzFtO53Sz+/d8H
-	LIat+GAbpXS7YIkxVm8wBWqB8k3g/4jaIGKeOTd3aTbWC4Hd+Xlthu/H6Wn7o1MIdx/7mUOoohs
-	B4CkvlPpz8UiAK5zfYDybZ8RciK8YyPrYRVrYmejP/9RuuEeHRMiRmxakvTN8APF2TkjYgNMr4u
-	HbNjzRidbQj6qtYvrIBg8laP2jHg3Gyxu2xTtLzH+QMBMVfdsavzQkdhRWBJqcsY8Oitx+x/gfb
-	pUfVh4XdhZD4ia+iejhkpWwVf3Ci8IpyYTb6dgoLytCuNxjoWt0dFg0339g35Bdf85x7tvujNh/
-	pEwAvI51ffhcDTJ1Q/u7E36+BsQjvbZJhRZ1dLUStSrphnN/Y1kiVagCTn3ffiLodAtlZbZH49Q
-	LrjegDgQAetrw5YiFqLljN4G7ZeHQi4KCnQIqF8/C1c9yS9/yPD4zBXJqC0cRyuWeL5JAX99Kp+
-	V/d/FmWqA+EBt+qcyASZAs4bZGhhXi193vkXkOERtJU81JxSAQi8EoVQcYBMAiql9JtPRDWE1ep
-	SjYZY2CugOZATYJEh0l7qEfIBSHqFtRyeXw==
-X-Received: by 2002:a05:6a21:6f11:b0:3f8:d7eb:1ac1 with SMTP id adf61e73a8af0-4014d456c18mr37532421637.53.1796097412457;
-        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c86d821637sm19299876b3a.0.2026.11.30.19.56.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAD6D1F00893;
+	Tue,  1 Dec 2026 03:58:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796097483;
+	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DD74TTOMuyDFMETYPA/irSpqN2MtanHAX7Vm95cWmnOHkfFuofkTS9IReIYmsmhg8
+	 h6Gr5AaB+lBRls8XnG+0HvVTUa/akWNqJvMydRFI/2/4FO2bbtjdpQ3zzC2Wc6zzno
+	 tooPOXCOWj4BAX5Nvu5dL861M3ys3jH+krN0mgpkssS4WJuGm0ppDuqJUmwG14+Lgk
+	 zf/akWFY1dB0OOwKM9XkyXlJpFE4hZ/dTLSDDAuaS5xMbNDqxobHuvSr2vWnejiuAw
+	 aXnJkapOU29zL3KEb22PRaIQ2A8n5w9BVDxH1XhS9BF132Uhlb1LGMdGesJdeGj3VW
+	 j6Yk1nvOh+Mnw==
+Message-ID: <cb2c3f10-6073-4b3b-99d6-fe6118695dcd@kernel.org>
+Date: Tue, 1 Dec 2026 04:57:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,104 +50,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128081835.366128-1-wyibo6109@gmail.com>
+ <20261128081835.366128-2-wyibo6109@gmail.com>
+ <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
+ <aw3Wy0B5m1J0Fje7@google.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <aw3Wy0B5m1J0Fje7@google.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:56:51 +0000
-Message-Id: <DN93E8440I53.33AUGEGVYCH1A@gmail.com>
-Cc: <linux-riscv@lists.infradead.org>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in
- code comment
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Pu Lehui" <pulehui@huawei.com>,
- =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Puranjay Mohan"
- <puranjay@kernel.org>
-X-Mailer: aerc 0.20.1-355-gf870624f6c37
-References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
- <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
- <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
-In-Reply-To: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
+Content-Transfer-Encoding: 7bit
 
-On Mon Nov 30, 2026 at 12:21 PM UTC, Tiezhu Yang wrote:
-> On 11/30/26 7:56 PM, Pu Lehui wrote:
->>=20
->>=20
->> On 2026/11/30 17:00, Tiezhu Yang wrote:
->>> There is no function invoke_bpf_mod_ret(), remove it in the code commen=
-t
->>> to reflect the reality.
->>>
->>> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
->>> ---
->>> I guess this is a copy-paste issue from other architectures,
->>> because there was already no invoke_bpf_mod_ret() in the initial
->>> commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64")=
-:
->>>
->>> $ grep -rn "branches saved in invoke_bpf_mod_ret with" .
->>> ./arch/x86/net/bpf_jit_comp.c:4552:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 /* Update the branches=20
->>> saved in invoke_bpf_mod_ret with the
->>> ./arch/arm64/net/bpf_jit_comp.c:3524:=C2=A0=C2=A0=C2=A0 /* update the b=
-ranches saved=20
->>> in invoke_bpf_mod_ret with cbnz */
->>> ./arch/powerpc/net/bpf_jit_comp.c:1150:=C2=A0=C2=A0=C2=A0 /* Update bra=
-nches saved in=20
->>> invoke_bpf_mod_ret with address of do_fexit */
->>> ./arch/riscv/net/bpf_jit_comp64.c:1300:=C2=A0=C2=A0=C2=A0 /* update bra=
-nches saved in=20
->>> invoke_bpf_mod_ret with bnez */
->>>
->>> =C2=A0 arch/riscv/net/bpf_jit_comp64.c | 2 +-
->>> =C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/arch/riscv/net/bpf_jit_comp64.c=20
->>> b/arch/riscv/net/bpf_jit_comp64.c
->>> index a7a7d2f9da85..fb58524cd095 100644
->>> --- a/arch/riscv/net/bpf_jit_comp64.c
->>> +++ b/arch/riscv/net/bpf_jit_comp64.c
->>> @@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct=
-=20
->>> bpf_tramp_image *im,
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 emit_sd(RV_REG_F=
-P, -(retval_off - 8), regmap[BPF_REG_0], ctx);
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
->>> -=C2=A0=C2=A0=C2=A0 /* update branches saved in invoke_bpf_mod_ret with=
- bnez */
->>=20
->> I think this is a bit vague. How about:
->> /* patch fmod_ret nops with bnez to skip orig_call */
->>=20
->>> +=C2=A0=C2=A0=C2=A0 /* update branches with bnez */
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 for (i =3D 0; ctx->insns && i < fmod_ret=
-->nr_nodes; i++) {
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 offset =3D ninsn=
-s_rvoff(ctx->ninsns - branches_off[i]);
->>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 insn =3D rv_bne(=
-RV_REG_T1, RV_REG_ZERO, offset >> 1);
->
-> The reason I wrote
-> /* update branches with bnez */
-> is to keep it symmetric with the earlier comment
-> /* update branch with beqz */
-> in invoke_bpf_prog(), and also consistent with the LoongArch
-> BPF JIT implementation (arch/loongarch/net/bpf_jit.c), which
-> uses the exact same phrasing in both places.
->
-> Also, branches_off[] is populated right above this loop with
-> the comment /* nop reserved for conditional jump */, so the
-> context is quite close and clear here.
->
-> I am fine with either way, let's see what Bj=C3=B6rn and Puranjay
-> think, and I can send a v2 if the more descriptive comment is
-> preferred.
+On 30/11/2026 21:05, Dmitry Torokhov wrote:
+> On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
+>>> +      Names the tablet project the pogo port belongs to, which pins the
+>>> +      keyboard generation and the protocol extensions the host may
+>>> +      use: caihong (sm8650 era) supports neither the wake notification
+>>> +      nor a backlight, erhai (sm8750 era) adds the wake notification,
+>>> +      iceland (sm8850 era) adds the keyboard backlight.
+>>> +    enum:
+>>> +      - oneplus,caihong-pogo-keyboard
+>>> +      - oneplus,erhai-pogo-keyboard
+>>> +      - oneplus,iceland-pogo-keyboard
+>>> +
+>>> +  power-gpios:
+>>> +    description:
+>>> +      GPIO enabling the keyboard supply, held high while attached.
+>>
+>> powerdown-gpios, I guess
+> 
+> Should it be a supply instead of GPIO? And then use "regulator-gpio".
 
-Nack this patch and don't send patches like this anymore that tweak comment=
-s
-in the non obvious way.
-Steer your tokens to useful work.
-This patch is not helpful. Pure waste of tokens and human's time.
+Indeed, wording is quite confusing. I assumed this is some internal
+XPWRDN pin, but supply suggests, well, supply.
 
-pw-bot: cr
-
+Best regards,
+Krzysztof
