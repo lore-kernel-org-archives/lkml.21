@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156283;
-	b=BRUvalZm6lzkrHf9Xxk0bA6ToSqYQEjgXrP94frrJNYtGdlStiNSiJpPT2H40nWrHlkv
-	 m9LSo+kmcQSMs9aH8kZ0O1trxFEzi+hAi33esBI7vmt6E+dDUFBXQblrVAue5AJWEiOqU
-	 wbVZRYXiR/CoN9h3CCl4kpxDCJpTlNe8wfkRPXViMXVlonUFZ/lG7FKGsoXw6AXmycere
-	 OllDOyDFHT/SxRpna3Zvs+IJDWrS+oNSLZ5lIdRmIoztKfy1U8JEytcqu4+ngecbiUX5g
-	 BqYdPE0a71Z0tTelDbeioq2Re5erStJQDTUNKbD4ueQwK/ILNETgcJ3OeI58eo/l8pw==
+	t=1796156362;
+	b=Ccxk71WSw91tfLPb6u9aK4RFEg57ETqhO8/+fLTwVEPGtTphMGt5Iz7XpN9Aw0LdIUd/
+	 YGqH1yzWt1bahknRsVEMNEeCKepVYFPsMzGlRL/Vtw3GBecbmRB2gDgipKveRLHWgtsB2
+	 TmRrbb6Tt95kalvTGprYhBTpvLUAENyM10Ehng798ii+BP2YgZu5D1QCDFFkM2/5ESSYE
+	 E4ieECVVGAu/DLbkZHE1kbr/CuexZcRGiqPQNPudHYTKhoFdQF4gjISEZW9qC9c4Xrcnf
+	 RTYKXiyo8QurzXu+6o9JJu/MAix8A95K8OEvZvw2zPrO6JSqmDt3qigOrKwPENH0Rbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156283;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=;
-	b=IgFENNuQ6mTP8/V9LGgV8SywWpLabfmDYm3XcsIAZi6PIg9GZH1ZPiA+e9ZAojQVihWG
-	 iXuAMt54iQl1AbJNayIYNceyOik+WoQO1QD6U15nGB+Hvn6H+5a1SxWOiQz4a+AKt2s21
-	 GJwg9y31BLk/mGgM13QL80oAoNSwZFAmvRzvYE/gY6abMWjNT0bfEe1hSQ8QDfDbknpm0
-	 Qh2ovuo27imtBTuqezCRMWoKhJsXTXJRu8U50WFjI3MSotN3wTQZbcjJbEhjWHG4OAvJi
-	 yod/XBDo8g1+MQH12BFLLUUNtNtPDr6tiULBzclEv/G+lTXlWlTNDGUxJIs5RYMO/Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156362;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	b=kNR/MDQvADsgUQuaVxHXAmy+wl3rMIZq6Rp6bgZrscrMepBLLlcQPGfyG4KlpyKOH5pk
+	 NJUIlYDXuXwGDGze7f1jFq/3cCTXlzaEFKBXGTQdeWQfXtFAOYoj+rk9oerkkqNqSyMcq
+	 4NyRFEz0bZwCanwJD7NMIdAqLOquseW9IBCQOsC95p1sJSJC9+/+0t77TXptQSYuf62V9
+	 GUJFJZR+DDCrpy81sSZrNS1hAqXG2wryv3WiaGVwKCcxbqcAVv2XmkMcsS78uSaTAf+m0
+	 Up9fXoU6lBAWRX2VwaXX0IhF/1ZdZQjKp7E/kaEZoOoKfBiv9jefeF1Ok5lAZxQLfGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L27np150;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.39
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013039.outbound.protection.outlook.com [40.107.162.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEF5hczc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214B7606A31A;
-	Tue,  1 Dec 2026 20:18:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77048606A31A;
+	Tue,  1 Dec 2026 20:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L27np150
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WlFSmlRp7PONEmChkr2JGOykQN7vDDkHEnECtFv2ct4/PYh36GlxkwD4SPX/ysTjhfgk0APDi4tmRohcIjefobAQqAOqC/dNzFesdoRoIF1hN2MXB664ZHAzwMa8x+fIey6GSaYi7xob/pk7H3euxjTmfAB18xZ5h0pMshuI9v97QXmJH3iIbrvv+1qRfEpIxa1qLB+KdVokvBUVPd/U5VauGrKezYgqtgdaxOypR/WKnJY1m/CwxstnOSkS859XnZFUDqY+Ed9CQ4qbNT/qQSiM4fy5tlKh++S6k/2fXBR1H6yP7tOmnTD4tfRvzRNDDxfHDbJryoZQyLXLOfa9pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=;
- b=eZ6slg8/EvlmATQpoq7rVy4U1JUjk+5Up5n82QVca6h0FdgY66ZFndNWSjKJ1DPfv487155ZJedadL//m5GYcASLNOzQGP1pIMkfEkmXabAk4jJIdQZ9bC+aGEU0HcA6M0dB4I5LpjoZBkiLNBnJvqmur8yqw/k37thZ+sUFkjM8Lbc/Uw3Xo7C9dyQfCQCFrawFIhrstExoDdDFMQAuklV0Ebwr0cBprzET41Igs9l9JKuwfNPRIvd0+PC8GMsmVvWjLffK1y3GZltkH9FbnRWwkq7i42td6o7bqkxRZ+VFYz7pFIgz5GiagIUdx/KlmoFCUYtzYKKYYZ1SM9a13A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=;
- b=L27np1505VrAVBcVgU8Em3tYbV+SNjFM4k111VrmE5e6flDjxAnuPzHo5Ep0Nc3rm2PeKlAU6eAhNwnfJE61WSRiDVUnJURCCKOtQML+P2GJVOTCO1XN0LjmvJFqyhOmIjxqCXAj0AS+0jBTupSEmVKdZ+y3UEKc74n3c4oA/KEnH27jMv5O3+soMw4iAuUkDbF7XNT9rm8ju3Mm8jMN7XCyZ8CbPPTSzZK+CK38i1E2Izn4Ce4XbWHldwn2CP4N5pwUEjU14XQql39A5f5OzRoMnYipUDs2MSnuvhvi3bXkcJzrreAi2jBYcVeW0WQPPGxG1My3fK4RCyW9ERYTkA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS5PR04MB11322.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
- 2026 20:17:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 20:17:53 +0000
-Date: Tue, 1 Dec 2026 14:17:44 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] dmaengine: mediatek: mtk-cqdma: fix list entry type,
- channel check, and locking in tx_status
-Message-ID: <aw8raE-BcEerThlO@SMW015318>
-References: <20261130134245.1412154-1-zihengw03@163.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130134245.1412154-1-zihengw03@163.com>
-X-ClientProxiedBy: PH8P221CA0032.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:346::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEF5hczc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796156362;
+	b=tNxl9thKId+l5pdEUxXeR0apLndy5LgohP1I4uMaJ5E03miw2YodPM0G0Jf4wiGJWKPK
+	 RML02tvEuvN9sWvS9LaVcQB0IXcWjNZ5g5dgzPSmVqBSRtgA//P0p2TKvID1VY0S3YbxY
+	 F6vcMBa0zrUVmv4Si/7NxPC2pS/2xt+XoqmQ6W0pU4pK0xJFZgUgOct90EgIK4b/JSHY4
+	 dNnkOlwOpdivlxXA5o1kDlN2eTMEA7feE/9v4pvKWAYbuVY3b+LHFgj4+JAXSFn//kS5S
+	 HgDaRFd7Uxhxe3yBfPO/Mkus+KPi6/NMto1dyXPNn2a8fiIt709F6CDh0RD3XNKtZHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796156362;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	b=UVhRsUYmhvXSjfkorFd07MMQuUBMyDt/T5h8WyICTpl9feStin7mV7h49sW2gX0yNucc
+	 wqUNC6EOmAYr6L7XtUzbgYwSeIfHxCQSCNVt/fBcnh33cl5g3C5rM42VHQN/oiBOlhZ0y
+	 EHgy1oPo39eoK8Oj8H1L4bf0mPuTkax5aOuLuI6K1UqoWOUzye/SKdj+Ym44F1boik6Jo
+	 X96qT+3uRvplX6a2Vtn7PpIPKEgWvLBB8MiJuj0tL4m2V1JZQPDaMsmyQ+EzjLpcHi115
+	 bRYEFySAyOXGAwgIMoox765B9pA60D/NjbN5+24FqVvZGg/YCd95QHI3sIOjvR6wDew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E02BE1F00899;
+	Tue,  1 Dec 2026 20:19:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796156362;
+	bh=uaamTSicmdKYHN+AODa2bR8pUOr8XnCIYuEPLAWayHk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UEF5hczc0yAAPpWqCAVOcjUNALUyrmcABLb1SeM0CUhGVqVRucdp5OL+n8QJmPXhI
+	 DQGjqCh1cT8Jdah5EMRxziq3VknRUZnk3C998f+rhySfM52crDhLMA6h7kGbqmpDdZ
+	 MfjHsCo064tuFd86ZaRuoBFFNaNjjYC+PpRbcePllcPcOnJXjAL0EPx/Z0rhDWT9t/
+	 37AUMgFOt9YJX7xlTmoj7j8ljfAV5rWmmUGe21nobah5Q/y5WhkRuEEv/WjqqY/s3x
+	 DwYBhMfqfh6Y9FIT6uk+1kgpcdL99Qs7LZeEUjmHvuFeU2pvB1/ZnRcT18Heu+Hx+I
+	 9WS+BlG7yzE+w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 667C44F084;
+	Tue,  1 Dec 2026 20:19:20 +0000 (UTC)
+From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
+Date: Wed, 02 Dec 2026 04:18:41 +0800
+Subject: [PATCH v7 01/19] mm/mglru: rename the generation offset in
+ lru_gen_folio_seq()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,137 +83,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS5PR04MB11322:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 51ae6855-a6ae-42a3-8d2e-1d43d7672115
-request-id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
-X-MS-Office365-Filtering-Correlation-Id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|7416014|376014|56012099006|10067099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	mz5qKY4+BLE9k4jVq+9MnUwJCsJNOXGlsaj1oTGORqJIshvcd+byKTmZMV+nXI44EKNWCqJ3KLnwSEQhFkIXCLfRRq3kZ9pq96Y5xLaxB8jrO4KrP+EHwq2IQaCELbIVfT6yGvRnuWoejw+f7omIXpqhnLOHQw99ghFuQYl+nTjYP44gJoSzXsiOwzhWZiwPIH5GJUxdnghAB+DYo7YJCD1o1UwHYPjk4ywJxUrG78KAQQdw+CCo8hKv9R5JLJNTRjpGQGkLesSYqxwGoGHOVG/cmUQHZN/L62pYgMXJ4qstHpeH5iqWTs5TBP9bnNUmXUtCU4raBhGV77gRDdeB8oErkbTaMLsPR0vUEhKlMm2DXWNnwtiifkY2k9WNVnxQVeFzrAg2+f8bOHpMskhdvQ29OGzrZEF47uODH77bVBzUvFdN2AkR7opPLgdlZDqQTXghQzYa74XADjCKPhNDjsNel9PoitveZ26iKtyR/RIl1pQ0tBVfkN+7xzdWiCNHhcLsQZmbGrpyZNQh+6QW5Q/ksWgY9mvSPrkIrS/IwzPgj/CvAeugbYB99WB+onJyZd8lqTFZLw975alZsaz8Ri8d47tFKO0JwXvXx6QoOdV/vX22rULYcBn1EabJJxIoAQWied4XhjdIBcnLob1ZIMIydCI9LSqI3MLSCt0mvmA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(7416014)(376014)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2DbEwtm301FYjqcXYGNyfh0+kYL2DY8YZWoRbdmuJ6SR9WOOlLtjA0Rk8yOO?=
- =?us-ascii?Q?gVrpIRDBSzekyXPwdTpX3XXsmjmbE/J16yQQ4d84CghE8CNYbjkH/5ECB/oc?=
- =?us-ascii?Q?4vx+Axb27Yx87GUwzxkJxLy1wIYEcN4dzAsVy1dohcojobEZTHwrAuNZzO3R?=
- =?us-ascii?Q?WwAAlo3IpaXpyrdBIXS4yYRTlBMmIXpgb+y/x2ivBfGZUMPgi7pmOd4GSUBE?=
- =?us-ascii?Q?nYdzLFuw2JoxrvMChFuJbTpsUr+8PK0XqeVIoZdDCvPsULEpZUnAiEdwJtpH?=
- =?us-ascii?Q?EwxyUQoHah07nl2LwcKrr9HNUWrf/tOzg9XRiVJYi+mLJ47e/psxHf5TaTFI?=
- =?us-ascii?Q?nLnlVhMHFULPtVETFdXDEuwPBIOvw+RXopAGOfgx0nb7XSsvr/np7ObZpvat?=
- =?us-ascii?Q?Hmld49IuNdGdFje12OGC5D7E2KOObc+/hvuA9tCCvZSe9Jv9C3zi3ZgIvM4b?=
- =?us-ascii?Q?jwnPjClGoxq1av+yRenoZlKhbIWF6oSwmmyNB/vnxqEe52OnkZGy6cPaOG+n?=
- =?us-ascii?Q?MjULBl3AhhZs5a6SzuYtgGkVDbBsQEjcIBAhOGuGCOJyCQuhyZsm8HeiI1l8?=
- =?us-ascii?Q?48F5JyWmrsrK9ylejZHdGVVq2lkVqpMlvH+km00zJFdfKL5aD5/o5zguMaz8?=
- =?us-ascii?Q?THo6XK8MNVcfw+l6OvAdgzlQwH2g922i9OxQ8F0w8ZsZL5k1pq5uuqabFPV1?=
- =?us-ascii?Q?T4VVA2Ba12QGI85218dKi6wUAa8yt/KsCnqK3j35ihLWcOC0A+/WrhoxOSgY?=
- =?us-ascii?Q?Mn8PfqLJVVJlMk4zFGxuDduo+flr5qBnXtXXraPNVAvW2rMZzLBDmR5DiJUN?=
- =?us-ascii?Q?+77M9aSQjFnXqNV7aTyVx/TW82lf/hF6JSx2GMvZxkw7Z6cKw3OXxwNpXg7m?=
- =?us-ascii?Q?slVlyI15HTQOgQP8pmorWCwelLt4TSQQPHSsssUzTGBdDycI53lujS0Sn2rM?=
- =?us-ascii?Q?/oazKEsBDFNrQj36U4INdisiSbXuyH0olAtfnp94vkI38jEPtYBoo9QEcLdb?=
- =?us-ascii?Q?2Lu1XrEwSHXYIIMbZzaGxPwxmmk+rPtnh5JIA8zXauTGtWmyAAyCw6Pqr767?=
- =?us-ascii?Q?hSnIqVJseSWwg4tMCR1BQt0DUWtewa5mZXNiKaeXKqYXAg2TO+zGUqy4nJeg?=
- =?us-ascii?Q?Zu027VNn6l+jA8sMGLJvYI6QowcBREmcCsqXoLHRh8VJy/fdW9ztIo4BCBbX?=
- =?us-ascii?Q?9pxE7RIZ1Z1PHwoEznMuGmFERgst0pENM1qxLNTDilx3sYWtaS5c0J1Jw1LW?=
- =?us-ascii?Q?UJFP+sRvI9pyHOgvkJNHEpzn5QMXjSThfVjLF1SJarjMqdslW+4z+eRUZprI?=
- =?us-ascii?Q?ET/jfRGoVQ9XqWjNcvorYq14O25xmYTRhtT41OsUV8IvZBfr07K0OdIpUbch?=
- =?us-ascii?Q?JS+QCoHIXVJsK5sH8ILT1jWh5jtUMu93NeZcFdRULMKxf/CBBcbRDRdTHk5L?=
- =?us-ascii?Q?fIhVVFhaO03xK6mai9LTFxiCvyR84V6eOzS5ny/Q/HLIjOjxJwBoZBoI+Jtp?=
- =?us-ascii?Q?DHol7qDDjN5V0djwdq57vWb++5406sQvuh8JrFzBZ0gdFlY1IVwd7n5rkEFd?=
- =?us-ascii?Q?gKsRfhMxkFXGVrX2rOGMsmSl2mCSvmw7lVl41DNSgW7/Q8v0XFdyiCUEbz9T?=
- =?us-ascii?Q?uhCfinccdKMYSvv6KqZia/VOVJJvBAyMHDuWBI3DfGgQ9OFQpxJip23i4i03?=
- =?us-ascii?Q?n+nzCqUJxEAylmmxMc/hfH5EY46sMOO649XoO99/rDGm1sMFpwsxE1TPnBsg?=
- =?us-ascii?Q?1t3CK1Ic5cLnIaYVXIR8d5/sfsHW86bRgeK3JbDKzUivY2/VrGj+?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:17:53.8798
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LN15iKTvJz7UFRtQiIm1kXPIOZAtUESkPU7tXatJmbE+A7GVUGc0clI4G/dORUD4WjS/HHqugQHbGEGT4qdy0I++mCrX1OBPjI1vgzwwaM86XhnrD9vReIFJqvNsjBWo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR04MB11322
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-mglru-fg-v7-1-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+To: linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+ Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+ Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
+ Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+ Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+ Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
+ Ehab Ababneh <ehab.ababneh@intel.com>, 
+ Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
+ Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+ Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+ Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, 
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=2491;
+ i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
+ bh=sQT4NGWLqFHguKFN8ep21rIdjyxLNfBsDTxllusN25Q=;
+ b=pO2bjRn89ON9wVJxJjljobmVtHEmvceXCXtn7qmQln+ddPGPk7mxbaO42U1FW2LpOzIlWVa3p
+ eZ3RiAywCmaCrD6FZSeYr1FcX2j0aJMT0BjwlLrBdGej3kLAWk/ZePV
+X-Developer-Key: i=kasong@tencent.com; a=ed25519;
+ pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
+X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
+ with auth_id=562
+X-Original-From: Kairui Song <kasong@tencent.com>
+Reply-To: kasong@tencent.com
 
-On Mon, Nov 30, 2026 at 09:42:45PM +0800, Ziheng Wei wrote:
-> mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue via
-> struct mtk_cqdma_vdesc::node, but mtk_cqdma_find_active_desc() walks
-> pc->queue using struct virt_dma_desc::node. This shifts each recovered
-> descriptor pointer so vd->tx.cookie reads the wrong field; if it matches
-> cookie, to_cqdma_vdesc(vd)->residue reads past the end of the allocation,
-> and otherwise active transfers falsely report zero residue.
+From: Ridong Chen <chenridong@xiaomi.com>
 
-how it work previously?
+lru_gen_folio_seq() computes how many generations below max_seq a folio
+should be added to, but stores it in a variable named "gen". Elsewhere in
+MGLRU "gen" means an index into lrugen->folios[], i.e. seq % MAX_NR_GENS,
+so reusing the name for a relative offset is confusing.
 
->
-> Because multiple virtual channels share pc->queue and maintain independent
-> per-channel cookies, matching pc->queue without checking cvd->ch == c can
-> also match another virtual channel's descriptor. Finally,
-> mtk_cqdma_tx_status() reads cvd->residue after dropping vc.lock and
-> pc->lock, racing with tasklet completion and descriptor free.
->
-> Walk pc->queue as struct mtk_cqdma_vdesc, check cvd->ch == c, and read
-> cvd->residue while holding vc.lock and pc->lock.
->
-> Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
-> (slab-out-of-bounds before the fix; 0 KASAN findings after).
->
-> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
-> v1 -> v2:
-> - Also check cvd->ch == c when scanning the shared pc->queue so active
->   descriptors from other virtual channels with the same cookie are not
->   matched (thanks to Sashiko AI review).
-> - Add Cc: stable@vger.kernel.org.
->
-> diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
-> --- a/drivers/dma/mediatek/mtk-cqdma.c
-> +++ b/drivers/dma/mediatek/mtk-cqdma.c
-> @@ -419,12 +419,12 @@
->  							dma_cookie_t cookie)
->  {
->  	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
-> +	struct mtk_cqdma_vdesc *cvd;
->  	struct virt_dma_desc *vd;
->
-> -	list_for_each_entry(vd, &cvc->pc->queue, node)
-> -		if (vd->tx.cookie == cookie) {
-> -			return vd;
-> -		}
-> +	list_for_each_entry(cvd, &cvc->pc->queue, node)
-> +		if (cvd->ch == c && cvd->vd.tx.cookie == cookie)
-> +			return &cvd->vd;
->
->  	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
->  		if (vd->tx.cookie == cookie)
-> @@ -451,13 +451,12 @@
->  	spin_lock_irqsave(&cvc->pc->lock, flags);
->  	spin_lock(&cvc->vc.lock);
->  	vd = mtk_cqdma_find_active_desc(c, cookie);
-> -	spin_unlock(&cvc->vc.lock);
-> -	spin_unlock_irqrestore(&cvc->pc->lock, flags);
-> -
->  	if (vd) {
->  		cvd = to_cqdma_vdesc(vd);
->  		bytes = cvd->residue;
->  	}
-> +	spin_unlock(&cvc->vc.lock);
-> +	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+Rename it to "age", which matches what the value means: the newest
+generation is age 1, and a larger age is an older generation.
 
-Use two patches to fix it. one patch only fix one problem.
+No functional change.
 
-Frank
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+[kasong: dropped the comment table part, the series rewrites it]
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
+Signed-off-by: Kairui Song <kasong@tencent.com>
+---
+ include/linux/mm_inline.h | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
->
->  	dma_set_residue(txstate, bytes);
->
->
-> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
->
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 27c7bba542bc..c6aa1d4b69fa 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -305,7 +305,7 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
+ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 					      const struct folio *folio)
+ {
+-	int gen;
++	int age;
+ 	int type = folio_is_file_lru(folio);
+ 	const struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 
+@@ -322,15 +322,15 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
+ 	 */
+ 	if (folio_test_active(folio))
+-		gen = MIN_NR_GENS - folio_test_workingset(folio);
++		age = MIN_NR_GENS - folio_test_workingset(folio);
+ 	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
+ 		 (folio_test_reclaim(folio) &&
+ 		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
+-		gen = MIN_NR_GENS;
++		age = MIN_NR_GENS;
+ 	else
+-		gen = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
++		age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
+ 
+-	return max(READ_ONCE(lrugen->max_seq) - gen + 1, READ_ONCE(lrugen->min_seq[type]));
++	return max(READ_ONCE(lrugen->max_seq) - age + 1, READ_ONCE(lrugen->min_seq[type]));
+ }
+ 
+ /*
+
+-- 
+2.56.1
+
+
