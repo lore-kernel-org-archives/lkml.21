@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163019;
-	b=s00DmByU1tiHPsD50R/sZYU06rorC5aVQY4dI2ZOCgoWUAuOFI46B6C8WsbNZw+zDQac
-	 FGTdyTCeGSV1Qxmxpa4ORSUxmt48IGXf2PZPikHTE9bIBa5cqOSUVzNm2s3g+7LdybzhD
-	 of8E+eaF2HuKNP+goj77/6m3flffccA9b9wlMcBxXy1h79os5MyKuMGsGg31f++ziKPC3
-	 R05ezMMoieCNTmXnhT7o2PQLPmFYsRJNAdLHSKhWkNa33y/qIWnzT3daOyw0INeDPZZtO
-	 7I6jF6m6vkP2Cg1tUkQczyIsoGg8ICDErEOMXWVGiZguCSX5yPBpBJGlsZJiDhvp+gw==
+	t=1796163020;
+	b=hhwKgJWVNFzMmdPz6af4vgjhkpHtX8eIySZ78THVBz5aIMrmkSnTKrk6p6egdH+ef2PC
+	 elmFj1A8AHEUTVsUv8x4UeLDWVxo0jZGqTgstlO8bmGbDZyZ5ACW8irNien/9qJwNGVIz
+	 bwYOqkoEgctjBvD6D2I5fG5D8VNk3rPQ06zAhQBNZtyD33ekUnQJG75nA9hhAgoObITUu
+	 Q9Ss8XYGmnveBUyRO55b7rBxS2FVMYAKo+vxJ5oC2oOKIcL0qYEU4qjiF3g9iMWkrTaIX
+	 lqaic1mTW/W7bGCyV0s4UGXGcmyKU/QTiQZzsOkFiCnp6B0fP9pBg319JI0iHatfRrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-	b=PMczx57w1vCIPVxOKK4XDNqcioXNIG6ZYn2cKkvjWAt6Di8SXRHplMNCveG8n07KitlZ
-	 Y4rpVfl4JbHgEZ18pTeUpTyhIXRJ8GNQILom+Teg0nGuYXOS6BnxKC3q8NMg5pARb6CBX
-	 fMURETjLmMyHVP+OdHpYpjKQDUv6FdsMEGU50lnaIq4ov8QtmRzCYBz5NAU/u+QqeuV1h
-	 6FoLaln83HFCIuifOr7lMbK81n3pQhrTD1d+slOlpuIBxzsZF8xj8WLqcvFu+iXvdGRlY
-	 FltnEJqHxYXAY9HLvCTY0ovvy1pAfAR++IEG+U1u7KY6Aq15TzVHo+PswFclHm1XwUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163020;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Infomaniak-Routing;
+	bh=9oKwYZFGdi4I6ZSmS3t/mbrvSwDbYTHYz45q2FhKizc=;
+	b=GKWYSrsNJdOFzdb54SpgRXofcJoP24WGEv+670aaNzISrhBzXTvW9YrB6ep/Ig06a0+b
+	 wvJffcTuwOJTi9u3/jnjMbViphJRIIAeSvYZ+WMGeLI4Aj5sb/cIE3KlIp8LJl7GGaGOV
+	 sSBhk66W3sw9powI5qeFtrOo6bohgWhuUUnXv6ckVy2WcLCMVYnA0dRm697/oMtRnMUsU
+	 bHlPvyMeKUCE/Jclh8Hqnt0WYO/yP39cLL7aVcbgZ7gG1l74ZFLXghYhLt0/EunzdXGjL
+	 ClcNr1W8KCFRw4tjWBBy+ZOkFU1odFatf7v7cx02nKrpcTKBlazvy78ZcIQWufs55hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1BEtKk;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=daylightlinux.ch;
+	spf=pass smtp.mailfrom=daylightlinux.ch;
+	dkim=pass header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=AsdpuW3M;
+	arc=none smtp.remote-ip=84.16.66.171
+Received: from smtp-42ab.mail.infomaniak.ch (smtp-42ab.mail.infomaniak.ch [84.16.66.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E85B606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E85B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7347606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7347606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=daylightlinux.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=daylightlinux.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex1BEtKk
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6650486c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:10:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796163018; x=1796767818; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-        b=Ex1BEtKkE5AOdCQlQYdSXXyAH4u/pxWQE3aWn2Fpl/FDJzrJkziUK1iW4J5mTG9xWM
-         X7buiY+0pXQbrAKZ8kOs5RmubbKyGY13GE0aZyLGi3Yiz5qnnr4WyMYjRWqOj/Grbtyz
-         AdId9R5SXSP+4BKYk6LQ+OyJ8f3+YVvXkyd26tTTAzvep4JvngE2cQ5Km14wjUAtXYsq
-         MVeKw6StMcdCwid+3TGwpY3jwoKr0GK0PnaQt3apbtO53zQMMVus5T5TsXjEn5h4x+Rh
-         OaIyar4BAoAcvVXtyQPccPr2YrusPXiigqDUb9CdTrkdr4sRbqsvSUbUDIfRR2qdZW4f
-         qPSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796163018; x=1796767818;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4R6gUEKx7ulRCWksY8hEGjP7NzQtwEI3VKJ24QM1i1A=;
-        b=xbBfvEr9MWf8rQJ77o3t4rjQgOMaRYNvJX5vUd5f/+f79us+jiBsJGebWBPqjICPWg
-         rjPMld9qzdDJPvlVvYyrtLnQBn2zzzVcT8W8bBWW159YUV40pAocvcGVQ3saGIg22v0T
-         Vr4Zpz2ECqo/VoPmCL0gQQKvFvUDy9t19l4EJTUirHBKnNZ5HT0ObAjqcphUUdFMic8y
-         Fp4eiiPcu1fcOkbCq/u04K4YicOv0AH1TSG3FxgQfnKSnHThyylL1e1sfivV2/yAc3ze
-         w7GGvKHopnu7R1chl8MB8f1GoAzmYSjzSMxk19+NMTcd9izbEMi02Ir70GqiRukdzGHM
-         J61g==
-X-Forwarded-Encrypted: i=1; AL+hErH1O1s3P7UvWuRgu7jRkDHgaMs3hjYnbOnKy5RvroiL6BFI2u45gyIdQD4FXTxL1NIk2kWB3dQs8d8QM+c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+aR45/t2QWMQRWjeoIPbVNEuw2mURYVpn9qz2Fh4oNRqysspD6
-	TTP+vhQUHQhd60AW1dH8qVqYF1B0aHW4U5fuJn+7z5teUAt9r8saJ1KB
-X-Gm-Gg: AZFdTZeKwa6E9eGUVTIxgBP1DNeASCE+/VVk/dCHsIBSfgIK9fTM+cVloAOES+6Jf0k
-	PUIUmnSbM7+onJkDUBKpCSrWEtAKwvO5V3IML476aQcLPMxeUkMZzjYLA0Hb3dq/b+Ux0aXo4vI
-	S0QMtUfEuhJQlKzPhGRhgjqG179ljdkYKOwZtga3+4QcirZVFZ05KKM0DVuBf0wW0S46na7zpff
-	EiJTiCJxjeX/1RfU+y9DTjN5XYEh9ar7gTD4tYlD+NRjCsC6yD+0ExeqQCoFIc6JcsounOPITLA
-	qKM+r1IdR7gKP9eJYTwLFm5xaO0uQOzxRiJ6lgyVGnxYJdhtQkd4PzQQDCFrGMcLzqFXMAjQ0Qw
-	+zEdqbwuDII2ci0/189zANPfxhwKmydQBGCPJzxY1ea5xSR4PYppoEnMcMnX83wh2FyUeTNo97L
-	hA6TXLW9opyvdkvno2rxK3sd7q1/hZSCY0qpHull1Qv6B9lMXT+EGCBQhb/xt3DCGr/zYY6WroJ
-	7DyzV3eVkYheYldMW8SkupdnoPylaoVKQAh7rQKBGcRHE2C9pD80if2Ff793DaQwdXCg9+XeVoP
-	hrrIpobmIgineoOqvrEA+8IVOLSbh8OPUySpvsFSgTd0jf6C05RJ/pklTRXc5RcT+MfB
-X-Received: by 2002:a05:7300:a986:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-386c6e458eamr30965261eec.3.1796163017858;
-        Tue, 01 Dec 2026 14:10:17 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:2b2:524a:9b40:57c6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm48425085eec.4.2026.12.01.14.10.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:10:17 -0800 (PST)
-Date: Tue, 01 Dec 2026 14:10:16 -0800
-Message-ID: <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: linux-input@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	linux-m68k@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=daylightlinux.ch header.i=@daylightlinux.ch header.a=rsa-sha256 header.s=20261016 header.b=AsdpuW3M
+Received: from smtp-4-0001 (smtp-4-0001.mail.infomaniak.ch [10.7.10.108])
+	by smtp-4-3000 (Postfix) with ESMTPS id 4jfFSV08HJz1B7p;
+	Tue,  1 Dec 2026 23:10:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=daylightlinux.ch;
+	s=20261016; t=1796163017;
+	bh=9oKwYZFGdi4I6ZSmS3t/mbrvSwDbYTHYz45q2FhKizc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=AsdpuW3M5JkwtDMbc9d3fjLRRqH2oUbCai5QOieBQ4TaTCN3MyML+MHeMK5wJXcYL
+	 JEnCbttn9As5FJexaff9bkCkPzg2oWAW4qZVwzj6nW54t3zpZlhzgZkLtJuJxypwwb
+	 1AxatnMRnsQrZuxoAsm14+qnFipwA/T6CvRmDcZPrhcXVCtI6521xFRhzxNiH3F3Px
+	 sXaI+qKklU4BjQwBaPY9iAAHHXLF/nsxTsvxMUEy0loOJ7JEDNYrDhhBazXiS5zj17
+	 I4znq2ISwde6BO1PLJbatFpLP6rfPZGyRiVLkd/twqX5tnTKwefbjF8DB9+ngqa8rl
+	 TzN4KWfbpgm6A==
+Received: from unknown by smtp-4-0001 (Postfix) with ESMTPA id 4jfFST0w7yzNVj;
+	Tue,  1 Dec 2026 23:10:17 +0100 (CET)
+Received: from unknown by raspberrypi.home with local (Exim 4.96)
+	(envelope-from <info@daylightlinux.ch>)
+	id 1xYW3E-004kgA-2K;
+	Tue, 01 Dec 2026 23:10:16 +0100
+From: Hamdy Abou El Anein <info@daylightlinux.ch>
+To: nathan@kernel.org,
+	nsc@kernel.org
+Cc: linux-kbuild@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-In-Reply-To: <20261201164021.1170152-1-linux-dev@morknet.de>
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
+	corentincj@iksaif.net,
+	mmarek@suse.cz
+Subject: [PATCH] scripts: extract-vmlinux: return failure when extraction fails
+Date: Tue,  1 Dec 2026 23:10:13 +0100
+Message-ID: <20261201221013.16216-1-info@daylightlinux.ch>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,42 +72,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-Hi Steffen,
+When none of the supported decompression methods yields a kernel
+image, extract-vmlinux prints an error but returns the exit status
+of echo, which is normally zero. Callers checking the exit status
+can therefore mistake an unsuccessful extraction for success.
 
-On Tue, Dec 01, 2026 at 05:40:21PM +0100, Steffen A. Mork wrote:
-> Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-> input_report_key(). As a result incorrect key codes were transmitted to
-> libinput and the input event framework, while a remapping was
-> simultaneously being performed for the VT console via
-> amikbd_init_console_keymaps().
->
-> This patch corrects the transmission of these scancodes by ensuring that
-> the proper Linux key codes are passed to input_report_key() instead.
-> Consequently, the remapping for the console is no longer necessary.
->
-> The Atari keyboard driver atakbd.c served as a reference for implementing
-> this fix.
->
-> Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-> Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3000
-> Fixes: 5fa28ea42f28 ("[PATCH] m68k: restore amikbd compatibility with 2.4")
-> Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+Explicitly exit with status 1 after the error message, matching
+extract-ikconfig's failure convention. Preserve status 2 for invalid
+invocations and status 0 for successful extraction.
 
-Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
-console keymaps working, and Roman Zippel pushed back against switching
-to standard Linux keycodes when this came up again in 2007:
+Tested invalid raw and gzip-compressed input, missing and empty
+input, and byte-for-byte extraction of raw, gzip and xz ELF fixtures.
 
-https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@mail.gmail.com
+AI assistance: ChatGPT identified the issue, prepared the fix and
+commit message, and ran local regression tests.
 
-It has been the driver's behavior for 20 years now and changing it will
-break setups still using existing Amiga keymaps. Unless Geert wants this
-change, we should leave the driver alone.
+Fixes: 09d481270d44 ("scripts: add extract-vmlinux")
+Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+---
+ scripts/extract-vmlinux | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks.
-
+diff --git a/scripts/extract-vmlinux b/scripts/extract-vmlinux
+index 266df9bc7a48..947182fff26d 100755
+--- a/scripts/extract-vmlinux
++++ b/scripts/extract-vmlinux
+@@ -63,3 +63,4 @@ check_vmlinux "$img" cat 0
+ 
+ # Bail out:
+ echo "$me: Cannot find vmlinux." >&2
++exit 1
 -- 
-Dmitry
+2.56.1
+
