@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141996;
-	b=OOXtKh3EPW8q5tiCOUxFe0h/J77jLFeSxeuXXUf5cTNgO+ne9Bb7VTsrioNKfnfv50HJ
-	 IJr18eW847teO0pP3fydCEQSGfxcbRwCQa+rDa1VwtZsZS3yJJQ4vZUGrEtd/u3hJUvBN
-	 JZ8DUvAlj553ga/Fs4wSWQDhSUjC+BWxil2McyUwXvVJGVsEcYpCTzQ2AefmC4LaOMHAf
-	 x7cZaVOFQ6A4AfUtlZ2EmjGVJ9RFbBuEJRCDp+5npH4My6yQaNKyGMH+1519Y2Obz37/w
-	 skcU5KgKv16O3uAyNzO6+oy0fXTDLhEbiGOjLlny0cBURvVzjreGl3e0m3/UI7ZWOTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/oTzkDdKjk86EZs6B0Sd0wYpg/YDEHfPPwe42pLuDjQ=;
-	b=Vz9UY6RBoMO8uUnuRho0IPssjyTcGjEOp3fEXDHglZptlacemvdxWt7Q9239N3uGIi/g
-	 WuVgKJ2k7o0igw3he5GyzuMlY9v8uF2SnqEobdj4s0AlAkxSoXuDX92GMu0sqIjt5EHtn
-	 p7a/pm1yl5X7K/aDN/1pe6SoRMDkKXs+0tq4yunp8jnrtTV+vHN58dTG8ZoCrprAT2+Ev
-	 WCOI9aI5T24KEqVfGzOik9TnU6vkaKoskdK6BQg+Ka92tQLp1vjvWKWfnbrOupTf//IZh
-	 FI76ONF2qwfHmQ5dBAEJE2hIWCheRksHR7tDhISAuGecMNSYkLhqjnvw/+IFg8aWhxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vs9THy4C;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796141998;
+	b=S+ZJ4cgnM3T+VcFsGnHOo+0K9wuBBfkgHgaR4kLRzSVhdIEWsco5ECCcDP+dExhO3Had
+	 5f4/EvEQ1Gt0CyaxbR3EqVBkgOAZQLexXyXDIRSTpt70Yf1O8YVKoD6LGCTJ2QhlEVITE
+	 BRS0dqApsXF2ZH0N7BqosxZZF8GPbX8rWEFG1VdW2z7TVolGLinpC5ZafzgSJalfLGORl
+	 iV3XLSEEIobkduekq6RlLLGtKu/lJV0BF+CJVCsnOtrSRSbeVD8xDS65AU1XXZSPStKpD
+	 +qUxaRc023vXPwCKKZcq3/jA44fTDPjVwNE3dJNjsVyBguYA1VPCKDglDaBiS5UbJ+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141998;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TSxsJnjq0o+CeO6bi3gEOBXKeuUd3slNu4fPiIKhZoY=;
+	b=5X64hmzoXFGCygKXxFJp/0HHRyQDAoJ31swP83rynDiY20Nv/uLokqog2ICxLj/CpDZ7
+	 7dVcfNS8IHjiDl/IXOUPrUYI++tQyJV5joNe2AdQ3w9SvEbGaehRffbm1cD5TR+gFSebc
+	 V+zLW031R0KYuwd8FIyCSWVJUECoGAlb/se/dPO7aABKb6kZKOY8MvoB+wZmYbRHgKLnt
+	 +q675hM98wSFHh2M16cFPHzIzc+H9BEc6WahlvsR//nqmovRuNCNNNGCmMZtPrVUXvzxc
+	 T+WdPPG8iKMzUOVWmJJ+J5gHz1cspM0xEo0Tr5k62hiB250OCmt5b2iVhoLUsEqXiUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bIf55BmV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.6
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011006.outbound.protection.outlook.com [52.101.70.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B10606E602
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0B10606E602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F16606E60C;
+	Tue,  1 Dec 2026 16:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3F16606E60C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vs9THy4C
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so1024786eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141995; x=1796746795; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/oTzkDdKjk86EZs6B0Sd0wYpg/YDEHfPPwe42pLuDjQ=;
-        b=Vs9THy4CV0bag9OYNjIVaG3f0r3KM7J8zR8DNZ6Iz4N0UsaI1aOgs0Jqmr6BEcsvRC
-         Frk/iGM8m7oHCVpE1mopnzXoWvdUFNkq4pDvwLsgHIjtV/FsH75FW7JovNPPnsMN/Uhi
-         ZxxS/73XT2nPJYS1nti5uernfAMHrs09ghGOYIg3UsXswkWYgYPpxAwjQLZTdd70zhVc
-         pWMxOZ/6eyZ0kQj9egwowSdAVRrm6K1m76UU+4jq2/5GZNC/mgZ/Bl51qC03dWo57vZx
-         LosoGEpMhylhn6c8MyZXn8ujtVA+bl5iARfP9mPK4NhaY7L1i8/QZ4PyI6skN8zAzF41
-         K+ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141995; x=1796746795;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/oTzkDdKjk86EZs6B0Sd0wYpg/YDEHfPPwe42pLuDjQ=;
-        b=LYQgbzAj4Xdq91GVpOjGLfOjDKbL+kfMuGh1qW22HENwjQtbI4B63mSjt0RyYIRMPh
-         F0X8oX7a8CvT2zxSJ/wbWIy42JHjhELECOmRU+P0GB+iq1FjW/KApb2erWdIHVMNOZ/5
-         SBbfpjw8NnsEp/PYlE2siBOj+VKqA67sBGlH4GLfnpJ+DuFd1tMEUYeWE15oUyky7EC4
-         85cuMRD1aHlQ1ImJFppLRZ3SOUCQoSe0MTgjNQ4cQ8wZUhMKzxOQJk0LgRRYCZf1On6X
-         i1y+JQAcBAyeKMnzmAqOLyqoTB2Hr18gmcCQg+9lOdpTMqlpDh0MzNp68S9KweOQ4Xs/
-         I71A==
-X-Forwarded-Encrypted: i=1; AL+hErEQxA0LSJQEokFLIpgEaBuGcIxp0fWMWC6hkqzVjcUQLxvRyHuTQs/HETKUCeRH+4mk/7ymm4Qg1LKIKZw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ed28dLHDvv5p8v4Afy9QJG6ehQBcP4tUzRx60mIiv4Bsusmo1
-	PX0vT6zlPWWVRyGSk2t85f//+5ebJQOmP6pJshzayCzNVDMF39koIGb0
-X-Gm-Gg: AZFdTZczaeV0wEkaMCYG7og84d7GPVDyTwpjykGofeRghx3BJuiZJhVlM4DEsX8pYAp
-	FB9yf3NCefdsBGwzMpXb2fbW5p7YJrKXrZzj2OofIaHc1hBQHKxDEURjEhjEVHgA1UAHmJdQx3W
-	rdnfp+hb3yQgtKLdbxKA9r4SOcQJ5jdpslYsE0/sviF9Vuy40VtuFFBvTwpEgTh8Xfr9W/To1iN
-	AGBpzCDF8X6q/87NBWY3pQM8FK9CjfAFn9A0+K5P8lG5SgClL4GN7MeYtWv5HiGAKbSgbg4/9ym
-	dbEK8fKYMgs812tLLRBz9BAIJm2RyhkRLIlXf3yB9MRb8rbTeMCwggtNqf3tSuXNZtvm0yU9L5Q
-	KUkXngy8EDgY7uGgK09YeZKmpQ5Jo/2XTfjf0ZrGvPfEYORxHyjUkRw8hQnOy6J1MKvtPaFDAUc
-	iCesg4yuw0sNNS0H2kNdxfvHTaUDnF3EZbuqeFewJuTzex5+Sak+5UHU3L0JTk4Bv1st/4PLdqP
-	NgoqF41J5ShnTzKQG1w/6WqtQWbOX1/R489bO2XfqyV1mpMsnfLwvM41FXFVb/R/w5HpLgL0Z+b
-	gIk2+e7/uWmt4HwbijBJ2PjcDVuEVgXAzjShvU6pPng184Fz5LhwcBPncQHKgSAuFopRfMxhfib
-	tgq0ttV0=
-X-Received: by 2002:a05:7301:460f:b0:386:c850:1f25 with SMTP id 5a478bee46e88-386c8502211mr25178231eec.21.1796141994293;
-        Tue, 01 Dec 2026 08:19:54 -0800 (PST)
-Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:53 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	rcu@vger.kernel.org
-Cc: dwmw2@infradead.org,
-	jiangshanlai@gmail.com,
-	josh@joshtriplett.org,
-	work@onurozkan.dev,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	dave@stgolabs.net,
-	jfern@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	boqun@kernel.org,
-	urezki@gmail.com,
-	qiang.zhang@linux.dev,
-	puranjay@kernel.org,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 11/17] rcutorture: Add consecutive expedited waits per writer iteration
-Date: Wed,  2 Dec 2026 00:18:09 +0800
-Message-ID: <20261201161815.1637481-12-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bIf55BmV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qYqxuk8yoxhs9f2ZPLWvdNwtGyh9PY9kp5ROr/45JioQFvb7XQpMMqhd4M6MZUg7920Snl69uBLc+udxyWHeUX9tDzv5KzhGUMzJFIVHB50NbBJpKDyzTXkrfX9nwNgKl0MRYwGK9E4TJbljCeY01zGwkEEFdP2fbpEXbzeS8c7hWMgTQWO9QUXSKV53G0M9em8g4fadiSRxVEO44IVWsqt8Rg+1PH5q+S1ZPietXZgGPUsfys+XbvJFMMPZXU5Q6c1XR32WNmBGDPnY2ydbBqWAdweDEBZ+I26zWIiQ317wt9O2yZw584AUS3Sn4DTO6UJ+jdFlADyK8Tdy0tOlGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TSxsJnjq0o+CeO6bi3gEOBXKeuUd3slNu4fPiIKhZoY=;
+ b=q99BAAPFC5vtLl8UJB099RPH7aJBJsuhMC0F5KhJMpisXdiUowS4qYvHrlVTRjMczWZFeJUDV2LltZx3LRvYDkiqsDmLTE/Is7jEl2Q7D5G206p10enAoi+XSqe58gj47NIday8Y84fUU1xmu03xAzUfMvJHZBmXWp+oZmjgIwxPsrDbPydXrY4S8wc8Tj4fgfG0trz5LDoQ17Y3RaqQdqtbdZ5LgNV9NTHiAilsT7+A5BuP8u/CT4snelt4wrW83xGaHuS5qUaPjhfqTC4ltAtowq4uKq3N0ylo9mw1qQvnJMT7vgXU6bYy1bzV8OABjG4NBZRYzo1Eb8aZ/sgoaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TSxsJnjq0o+CeO6bi3gEOBXKeuUd3slNu4fPiIKhZoY=;
+ b=bIf55BmVZih9z0NmexKHcFgS3FNYshePZ18Avp3J0R28aFWgqz7YRvWPaa3M3wXodJ6TqrNDDD0BPzxRk4MhyBQdi/rwmjbsjuX7yluWcCBqc5oXuuQZ15+XfirUMQ49BKwTs8mmxVqUCQog/mIPyj2zSSRBznmvWwJcMMeyBrUaEKgD8yoKlE+ITxYxTcQMsV75WkELlK2qPVDUo8vul55hdPwXvnpa1IH5b0Py4k27eCsmqWCxo9B18l+DryffTZUFQp56l6pZDwXOPMFp7ecHqvPP1OYBgl0lBErR5TJv/vR6Rn3nlwFTnq1FTMM7vbsAvwdhOGf99NyVjoKQkw==
+Received: from MA3P292CA0043.ESPP292.PROD.OUTLOOK.COM (2603:10a6:250:46::17)
+ by PA1PR10MB8737.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:451::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 16:19:49 +0000
+Received: from MAD0EPF000008C5.eurprd05.prod.outlook.com
+ (2603:10a6:250:46:cafe::6) by MA3P292CA0043.outlook.office365.com
+ (2603:10a6:250:46::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 16:19:49 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MAD0EPF000008C5.mail.protection.outlook.com (10.167.241.201) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 16:19:49 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 17:20:53 +0100
+Received: from localhost (10.48.86.101) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
+ 2026 17:19:47 +0100
+From: Christophe Kerello <christophe.kerello@foss.st.com>
+Subject: [PATCH 0/6] mmc: mmci: stm32: add STM32MP21 SDMMC address
+ remapping support
+Date: Tue, 1 Dec 2026 17:18:39 +0100
+Message-ID: <20261201-stm32mp21-sdmmc-remap-v1-0-950e0f9abb43@foss.st.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,82 +106,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGbzDmsC/yXMwQrCMBCE4VcpezaQrFRoX0U8xGS0W9gaslWE0
+ nc36m2+w/wbGarAaOw2qniJyWNpCIeO0hSXO5zkZmLPp8A+OFv1yFq4rayaXIXG4iLy0MMj956
+ pfUvFTd6/7vnytz2vM9L6jdG+fwDhpZQpeQAAAA==
+X-Change-ID: 20261201-stm32mp21-sdmmc-remap-aed95e0ed502
+To: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Linus
+ Walleij" <linusw@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Russell King
+	<linux@armlinux.org.uk>
+CC: <linux-mmc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>
+X-Mailer: b4 0.17-dev-79e7b
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008C5:EE_|PA1PR10MB8737:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b6ffc90-06e2-4fe6-97e3-08df4fc6ec40
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	RbXmZbWBYR0GOSiZqbyhH0Jr2Q3xAXKJynlwlKbN5sS8wQ/VAzXyll9T1olGMaqiJ0A0ZGv8ykJwPKcfcABsuV57QUrohYc4vS+/Lq+FK4416C5bZDHTKnuzcgqHaKfb4N3EAV72gpJzYWyY3Xhc/ChmvSNQOiELcdcmW6R1NvcgjfXTpV2zqFY7CoAak6bnkci438hGz6xaseci/UCPbNMdU01IXuSkBHRJ5RumDaNp+B4yS/U52H0y79Qhnfz7EeliwbbXe9gEBgrXcSPJc5tna79KA6dNwl4/Dpiz3+VVSo8KSMoZI5nKmbKOt9MFiHslS1XqHC6FIm54+TyNmFA1JGuyu0As4Q6QB6ni3O3tBF9nzH8O9PQLBx8GxRhheXZfn/L25M9JIi7sGwFvg8FoGJHDCnHOcVj89yLNVw3C1FfMi7r7Y8XXdk8c05HPC5SMMcstCF3d8iYnHa4aqu4pQE4XMR/0U7MX2kk/dVnXA9jZEUjTbEAnmtqO1o9LGGPXnd5j3K5sPmJTkwQiQwZHOb6ufMvY6HVD0m4m0S8t/TZwGYHn6cEY3Dd1xPGseKAP1Qw1Z3HtnCy4WuNS/Ra44tijCDfo1dEzpmJxFibQY5U2UpMm2PIMrJqNWDo4kpHktR8oJp7iix+TD9BY57G8hWk4jjUNkFZfaNK/JYIC8FCjIBbm3y/3iNba9AnX3SOwOp7n8k6qeK90vhNq+A==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	1e6MdytL0436IFuor38H40OMN/TJoDsIGT8fcuGkNqoNJhcPyy2yg8i1LKsmG+2SCs4CmzxegBHibQ3g1U1rT6wZPhGJiGql+Zy0c+V79Gjq/ndbCQ7ujoTKxStFc9YdYvsSSUhSdwaWgRNWien89aY4MPr87S98cUfQ+KaYwKqRYI5/BFiiG9lNZuOqS0ytYfhFavpgAWVuW7Fi0ZoKLwfuqIAc50R+3rDe25HqV/QpF3vf1joxljmvZKjiRT0v5YDymkvgeQfO3ZSOBbzo5jhjCZHjh4cC06/DL6d6kJLC0v7Inzo+jTNVE2RPyDc1w/jt818zRtbju3AaWeseTX3qEdmX98NvwhoyolGB52mYuAVPkkkCquXOJDnJzT34vkrQZCw3MXdDdnqza0qFBGFp4kUfwd0nNsDlaGKLu9CdzSFUU04+OwC6aP8qBvs4
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:19:49.4495
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b6ffc90-06e2-4fe6-97e3-08df4fc6ec40
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MAD0EPF000008C5.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8737
 
-The writer normally delays and publishes a new object between
-expedited waits. Allow multiple waits per iteration, defaulting to
-one. Advance the retired-object pipeline after every wait.
+On STM32MP21, the DDR is mapped at 0x80000000 from the CPU point of view,
+while the SDMMC IDMA can only issue 32-bit addresses, so only the first
+2 GB of the DDR can be reached. The SYSCFG area dedicated to each SDMMC
+instance provides an address remapping register (ARCR) which shifts the
+view of the SDMMC so that the whole 4 GB of the DDR becomes reachable.
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+This series adds the st,stm32mp21-sdmmc2 compatible, which identifies the
+presence of ARCR, and makes the driver use the dma-ranges of the SoC bus
+to find where the DDR starts as seen by the SDMMC, and enable (or disable)
+the remapping accordingly.
+
+ - Patch 1 relaxes the "reg" size constraint of arm,pl18x when
+   arm,primecell-periphid is set, as the SDMMC window of the STM32MP2
+   SoCs is 0x400 bytes long.
+ - Patch 2 adds the STM32MP21 compatible and describes the "reg" entries.
+ - Patches 3 to 5 are preparatory: they introduce a private structure for
+   the SDMMC variants and let the variant init callback report an error,
+   so that the probe can fail when a resource needed by a variant is
+   missing.
+ - Patch 6 handles the address remapping on STM32MP21.
+
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  5 +++++
- kernel/rcu/rcutorture.c                         | 14 ++++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+Christophe Kerello (6):
+      dt-bindings: mmc: arm,pl18x: Relax the reg size when the periphid is set
+      dt-bindings: mmc: mmci: Add STM32MP21 compatible
+      mmc: mmci: stm32: introduce a private structure for the SDMMC variants
+      mmc: mmci: allow variant init to return an error
+      mmc: mmci: stm32: fail the probe if the private structure can't be allocated
+      mmc: mmci: stm32: handle address remapping on STM32MP21
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a49523c52c75..b30a473a35a6 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6148,6 +6148,11 @@ Kernel parameters
- 	rcutorture.gp_exp= [KNL]
- 			Use expedited update-side primitives, if available.
- 
-+	rcutorture.gp_exp_burst= [KNL]
-+			Number of consecutive synchronous expedited waits
-+			per writer iteration.  Defaults to one; values below
-+			one also perform one update.
-+
- 	rcutorture.gp_normal= [KNL]
- 			Use normal (non-expedited) asynchronous
- 			update-side primitives, if available.
-diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 3b01c2e5bb5a..8905abe8725e 100644
---- a/kernel/rcu/rcutorture.c
-+++ b/kernel/rcu/rcutorture.c
-@@ -102,6 +102,7 @@ torture_param(int, gp_cond_wi, 16 * USEC_PER_SEC / HZ,
- torture_param(int, gp_cond_wi_exp, 128,
- 		   "Wait interval for expedited conditional grace periods, us (default 128 us)");
- torture_param(bool, gp_exp, false, "Use expedited GP wait primitives");
-+torture_param(int, gp_exp_burst, 1, "Number of consecutive expedited waits (minimum 1)");
- torture_param(bool, gp_normal, false, "Use normal (non-expedited) GP wait primitives");
- torture_param(bool, gp_poll, false, "Use polling GP wait primitives");
- torture_param(bool, gp_poll_exp, false, "Use polling expedited GP wait primitives");
-@@ -1963,8 +1964,14 @@ rcu_torture_writer(void *arg)
- 				break;
- 			case RTWS_EXP_SYNC:
- 				rcu_torture_writer_state = RTWS_EXP_SYNC;
-+				/* Retire the old object even at shutdown. */
- 				do_rtws_sync(&rand, cur_ops->exp_sync);
- 				rcu_torture_pipe_update(old_rp);
-+				for (i = 1; i < gp_exp_burst && !torture_must_stop(); i++) {
-+					cond_resched();
-+					do_rtws_sync(&rand, cur_ops->exp_sync);
-+					rcu_torture_pipe_update(NULL);
-+				}
- 				break;
- 			case RTWS_COND_GET:
- 				rcu_torture_writer_state = RTWS_COND_GET;
-@@ -3531,8 +3538,7 @@ static void rcu_torture_mem_dump_obj(void)
- static void
- rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
- {
--	pr_alert("%s" TORTURE_FLAG
--		 "--- %s: nreaders=%d nwriters=%d nfakewriters=%d "
-+	pr_alert("%s%s--- %s: nreaders=%d nwriters=%d nfakewriters=%d gp_exp_burst=%d "
- 		 "stat_interval=%d verbose=%d test_no_idle_hz=%d "
- 		 "shuffle_interval=%d stutter=%d irqreader=%d "
- 		 "fqs_duration=%d fqs_holdoff=%d fqs_stutter=%d "
-@@ -3547,8 +3553,8 @@ rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
- 		 "nocbs_nthreads=%d nocbs_toggle=%d "
- 		 "test_nmis=%d nmi_calls=%d "
- 		 "preempt_duration=%d preempt_interval=%d n_up_down=%d\n",
--		 torture_type, tag, nrealreaders, nwriters, nrealfakewriters,
--		 stat_interval, verbose, test_no_idle_hz, shuffle_interval,
-+		 torture_type, TORTURE_FLAG, tag, nrealreaders, nwriters, nrealfakewriters,
-+		 gp_exp_burst, stat_interval, verbose, test_no_idle_hz, shuffle_interval,
- 		 stutter, irqreader, fqs_duration, fqs_holdoff, fqs_stutter,
- 		 test_boost, cur_ops->can_boost,
- 		 test_boost_interval, test_boost_duration, test_boost_holdoff, shutdown_secs,
--- 
-2.43.0
+ .../devicetree/bindings/mmc/arm,pl18x.yaml         |  28 ++++-
+ drivers/mmc/host/mmci.c                            |  25 ++--
+ drivers/mmc/host/mmci.h                            |  10 +-
+ drivers/mmc/host/mmci_qcom_dml.c                   |   4 +-
+ drivers/mmc/host/mmci_stm32_sdmmc.c                | 134 ++++++++++++++++++---
+ 5 files changed, 168 insertions(+), 33 deletions(-)
+---
+base-commit: 10485a3e61bcc427aee52ce73dfc2739b59bcb16
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git next
+change-id: 20261201-stm32mp21-sdmmc-remap-aed95e0ed502
+
+Best regards,
+--  
+Christophe Kerello <christophe.kerello@foss.st.com>
 
