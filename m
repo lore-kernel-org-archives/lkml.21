@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109684;
-	b=boQxu862ARFvXTjx3Zv6H23eSvV0sfiaMAroBdPjGDP700CFcnKNgjUvm6WoPi/2O75x
-	 dbbD+GyDX5NMHp9p6o41JZQNG5jC/+N0dRzSlrQsG+yUt/43MRjFy2hxTdQcNuQ7eEAGI
-	 ilIY3/usDIPIP73SpLt3FX23wFIx8w0eRRk0Gei24X95EQ03a3KUQ0vxB60fsPB0At9mC
-	 mQwwqsIAeMJTQ1tekkbanoJcT7pXDsvAUSAXrZ0mq63vJC1Ce3O/r4h4V92W1AP9NM9CZ
-	 J2OouEfSO6A1YNykSYtHQcErn6k4U67NsO5jceX8CIgks5MZKQ8lJPPKQK+ATwRjFNw==
+	t=1796109688;
+	b=zXk3jR+2dJMqt3xv6SkudBJxpM1HQ1a8miFzTNiFNjEa03xgSnkJILrhZM+Mhebv9+Ha
+	 FW1gFq/NFU6cYDwvxbPs9q76XzVh5Ivprt+pqtZHcnEgEjVfACCDDJxoBTxu6H8F9xJZK
+	 RfKHbkAA620arc/dMJNmJOKdyzWZE7XowWITQaXWnu9EUyexzIpoR1OF3UxBL289xG09r
+	 PpiotOiQA9yeZyQYG34fw5FYokr4Gd/IRBnFeBwy2AnZEbv554hnvo6N590xaKB6iL2VM
+	 D9M4c5Gv9xlYdyEOtwTD/yCUDQwzpX0bzwt75ZNaLGoH0pqJ+DPNslXEinsgWAr5c7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109688;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=IzitqabT4xo8fn0p+sgK+x6+BYhgdHNUAWdDJ8HLQxs=;
-	b=VyphAwQco1xj/DRgd/JOcnsiYToOijKgVQXm+uwYzE7Rhkq2La7dMLZDOeovIxzhHuWS
-	 9xNoViOSOe0wGnfG30OvQlcp1kUulNfk1cYZ84ROwcvvqFYJnODo0i7qGWktdR47VeamE
-	 U2u+LEWnErtFsij00rfnYd93ZCrY0HDIKf6MuDEyBKj9jjTsb6ozPWgChXqNpQXOczX85
-	 A9wGnsMghhYK+5YG7ex760psqlkc7cgmP0qEZKJAmyER0hTu1Xk34xkxXdVmGW+YVaRnL
-	 QEpUFuEy88RZP8+3Eug+++zAGz1wEYMFbrNK7A1MNGBLF1yE1yH8+JpZLnP74PeFe8g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=pmtwH+Tj4EnPT8I69f9BNYADFkI07tF35q4ExoKhLBU=;
+	b=wyEOPEetTYD+F0coEnuDbkg4NbI/+AgEk7+ac8/6JfCATZ/9oWXkVKVJ6f4SO3KXrA/j
+	 0em4znqz0rOVnXp3UdiYuBAirFvxkb7chBLS5E14r1figREE7wEjb+orJS0T4J+323/Jm
+	 btgT02i41ILQBxecwbFZ/CD2vjr0Frp/7t3GVprXxUQHFQXqmFOuMsYEHEEoFVJCCqO0U
+	 rcyrzc02jCq606fy9WE/8loPHj+qJPG6ruJh8dfeTdffFWKcofJxYSa04Df/VJo+qhPJr
+	 W2B6nI3PIGz7L0f+odz+bRRT9f4MrXgr2/1ZjQ1hEwHhp8GuD2rRauj0UguSQJoOTMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19341606A690
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19341606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD961606A682
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD961606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4d86f5328so76186797b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:21:22 -0800 (PST)
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4c685c751so102391877b3.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:21:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109682; x=1796714482;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IzitqabT4xo8fn0p+sgK+x6+BYhgdHNUAWdDJ8HLQxs=;
-        b=z77m6FwATSyM+604IjKMxmsL7UnrA4s9kWEIrWY99y2OcfAskburEdMdsUGiQlyR06
-         BE2W9RO3Sd+71RIcvMMeFR2YyosNEkkRi3SxmvtRekvTTB4t/MRdYvxZaKXgpREcVwLS
-         lhNJwf3NIVGW1VS5JaiPP5kQSxLM5TIhQZdQ61qWxhjx8vOwvzXR8ZH8rNHXrcC0oyMB
-         AD1E4uLLLKAVnonrUcIAsTzIZjtb34TuA/4xmaQTuGCU5sRy2xtQhv/9h9H0bL4QNDR4
-         +9sv4NlZ3uCVIQnofItu5RBU2KiG4LQEcvtvQAhwd7Y6djM6DTDMmYFirZvO6F0Ig7j8
-         hH8w==
-X-Forwarded-Encrypted: i=1; AL+hErEIQIYYwljBIGinS7BNFCFmtv0kporHcyxnM1JBgvUh9OuEjI5tZOP5xTQkMmGnxalN3dXkPzeA4ujK/DM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IpY86v8D5f91O4rVQOd5g0HThmaKzLdaP8+feLkWCeOIgyMmZ
-	BszoyNhwZIYOPbeLqFw4LzD3jLr2hZLZjb4SvKlmNV1pN/6mMJLTQa5D
-X-Gm-Gg: AZFdTZfI2hL6v5ywgaWeCk2Kq+slnWsLHBky2/LnkFJd3Xd3xWuTvr1fFUqrOynpsbQ
-	NW63ENdAXCY3Y/QunwNCUxogbCbfD3286iQWGb3+D0NVPPw8ytL4bEXkDu432GPhvgbi2hPV1JE
-	vpU6slRGB+LACnrjMX54jAjc3LAiDXpz6a4RpHuisMhLM9yT0yzIS5bBli1uNvIauaOt9e2nnAV
-	vMXEqimAZv6dcwqlllPHy+6KNaKnZNaNPkSdsraqKO0vpt+WVGrA9nO7PZmG4/E5AsgK8F7Fpxe
-	Xw7muQnAkyNLY9mIwk03HE3OY8FbbChVCffbN0BAFH/Mv+UDgf6ufzrUGSv0JQZbMC9FA0vWyfH
-	rVybZ/8Hun8ro9Siff4NJUNIFBRIerjLN2VAPDOUsm3Dz2TLlydTvvZ+G08P6GdMNc3US974Zji
-	gq26adab+b/xAO+1WrT4l5D1sm7drSMkLOmKxySqckvOa1zp6u6qerHyDIdmEor2O8gtGrlq7um
-	qJFiR2G6BLckd05vRNA6Sy5DMy27QiKBslYKTTcuetbZ4Dn3crci1wFjbMgctq+m1ArPPSPR1Z9
-	enoQHh/mPzyy7i0ysH5LU5I2p3DZ37l/keaLLLOkSBqRaRHvZLIPyCTY8RRb74ZkzkmU1SLgMi1
-	0sKG4J0h7Q3rPlqEzju9ecG0uGIfdotfvoaRMrzCXQjw2fXJVfgsqGauzdXUvf/jmpg7wNSX00z
-	zCp1zaJDkw6C5sd6IJ7lcfpdE=
-X-Received: by 2002:a05:690c:6d87:b0:88f:ccf7:25d9 with SMTP id 00721157ae682-8b520504b49mr194480457b3.60.1796109682090;
-        Mon, 30 Nov 2026 23:21:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796109687; x=1796714487;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pmtwH+Tj4EnPT8I69f9BNYADFkI07tF35q4ExoKhLBU=;
+        b=hogHdSsn3thfmM8z6Bo/9cJrYNDnHFedv0onFynlZPTn4Q3mtM3cEa5OMLaCTZFq8t
+         TklJixJEm4Wlx4R1nDoeU8c+uQqct9n1rDWme2BSqczykb/6qZBq3cYRjq7sgHAC+vop
+         q4P2yhUA1WODqSm4v6kUvyf7WUaUFgAHOPdUxEOts427o7JU0iqkH1wGIMmAnHfQ5UDO
+         uoOTbtLJu2SAWDxN3s8u0KLGMUgRM2m0tJY6hONDnDuWnY3MEKjdoeI7NvZcn1cQWiL/
+         3TlmBY9ZJND3EBVVFzWECL3nbMujsIulWjneAacfHeTE2RK2sUKDG64FAyCRunAuiaZz
+         +VEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeDlr3RzTlKRYldtcwOfBzX3AmLF1x9MRKNZO+PpdceYwWqKI3ezaSo9kyYtWPngV8AOc1K+ICrMQLcWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+V66i3jwv/8db7M6BKxcK2iwygWRzLJC8vculx6lskzt7xPKT8
+	22RSwcidTh5ru/s5h0V+Wtvcbg61uek8oK7PZqIlr/aRE6obHf+7Q2z6
+X-Gm-Gg: AZFdTZdD39QXW7NJDLyeiDrqrWe3BO0qlf8j5ir4VWO+7Chov5Liq6OZfn1b8whK7jm
+	LVTwrP9MLNssSQdiWk/5lhgvcJRAyPdggFojoZQx+Yg8bSmQIIyXhQYlIy6yRGt0eeI7BS7nwOT
+	JoDG4tYPkCTgMDiT8fmTZLMqp3Guf+de0i5OSAqmu6WhMX5aZIJMIA3aDa0AORGBIh0HPFxa++O
+	46HuPC9e75P0HCFERfbKTk1G9Tbs9MVt4xOIyEfQszFK+pGuJPVtZepstqZc/hcewk7CMdo389s
+	gJSbMfJjkvnKAHmisHOpGoTrvpFmt4OSNDrPOMzCO3z+sq171VhlMXalfYXFnU0sC4Cuxcs2Tfx
+	mxdFk0VYMNm3rKgx3Vh8Zc8REbq2r+keVNhZrVedUm6k+Tm8+VvnJV4SdwYxM83aLkL+qJ1drp2
+	rRdvmX3xaYQ5khLm5CQQD/Y18eesWRaRuEzrtSGcF/XCkGaZ49uLwPdLfT0ackURWCd4VFsVrIp
+	q/bOibcjbCmrDwNI7tbSMBhYjzI2JvaE7YLdcgZpCD9tg6/AOr3n8thybhNXc8sj66QiFWDsD4w
+	Uf4R00iCoi+ZhGwimzvhmjg98pzrXx9WBvz1BV3MZGvVgaqawMoS5Da9Bs5u2TdziyXobmmgsAr
+	xjCvsnC/jJX2wAXnqqy8ECBMbqN4gj468oopPqTE8tPihESG5pTekfTZPEOWCWDkGjh+qBHITK4
+	kP2qyhxi8AtFnS9cKNPU9fzjt0HnQzdzuwgUvaZMwN3440
+X-Received: by 2002:a05:690c:b9a:b0:8b3:398e:7fe5 with SMTP id 00721157ae682-8b52045f900mr122789417b3.39.1796109687040;
+        Mon, 30 Nov 2026 23:21:27 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm141501177b3.12.2026.11.30.23.21.19
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm141501177b3.12.2026.11.30.23.21.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:21:20 -0800 (PST)
+        Mon, 30 Nov 2026 23:21:24 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Subject: [PATCH iwl-next 0/4] e1000: phylink for the Intel CE4100 GbE
-Date: Tue, 01 Dec 2026 02:21:16 -0500
-Message-Id: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+Date: Tue, 01 Dec 2026 02:21:17 -0500
+Subject: [PATCH iwl-next 1/4] dt-bindings: net: add the Intel CE4100 GbE
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,10 +80,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMwQ6CMBAFf4W8s5t0SSTWXzEeYFlglVTSomII/
- 27F42QysyJpNE04FyuivizZI2TgQwEZ6tArWZsZpSsrZq5I2TlH0/AZLdzJt0cR8aem7jxyM0X
- tbNl/F9h7pKDLjOvfpGdzU5l/O2zbF7/KnS97AAAA
-X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+Message-Id: <20261201-e1000-phylink-v1-1-21e6f1c816a0@telaak.dev>
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+In-Reply-To: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
  Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -96,47 +95,134 @@ Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII interface
-and its own MDIO controller. e1000 only handles a PHY it drives itself,
-so a MAC wired straight to a switch port fails to probe, and a PHY on the
-bus never gets its own driver.
+The Gigabit Ethernet MAC of the Intel CE4100 family (CE4100, CE4200,
+CE5300) is a PCI function, 8086:2e6e, driven by e1000. It has an RGMII
+interface and its own MDIO controller. Boards put a PHY on that bus or
+wire the MAC straight to a switch port, which the device tree describes
+on the PCI device's node with phy-mode and a phy-handle with an mdio
+node, or a fixed-link. Document the node so those properties have a
+schema.
 
-This series lets the device tree describe the link. Patch 1 documents
-the node, patch 2 hands a fixed link to phylink, patch 3 attaches a PHY
-on the MAC's MDIO bus through phylink, and patch 4 disables EEE, which
-the MAC cannot do. Without these properties nothing changes at run time;
-E1000 now selects PHYLINK.
+The existing falconfalls CE4100 tree lists the full PCI bus binding set
+in compatible ("pci8086,2e6e.2", "pci8086,2e6e", "pciclass020000",
+"pciclass0200"); only the vendor/device form is documented here, and its
+IOAPIC interrupts do not fit the INTx pin pci-device.yaml allows either.
 
-Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
-(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
-pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
-one wired to a BCM53125 switch with a fixed link (1G through the switch,
-STP). Both also ran with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP, without
-warnings. Suspend/resume and PCI error recovery were not tested; with
-Wake-on-LAN enabled only by the EEPROM default, phylink does not keep
-the link up across suspend.
-
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 ---
-Joseph Telaak (4):
-      dt-bindings: net: add the Intel CE4100 GbE
-      e1000: use phylink for a CE4100 fixed link
-      e1000: attach a CE4100 PHY through phylink
-      e1000: disable EEE on a CE4100 PHY under phylink
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  | 90 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 91 insertions(+)
 
- .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  90 ++++++
- MAINTAINERS                                        |   1 +
- drivers/net/ethernet/intel/Kconfig                 |   1 +
- drivers/net/ethernet/intel/e1000/e1000.h           |   8 +
- drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 +++
- drivers/net/ethernet/intel/e1000/e1000_hw.c        | 135 ++++++++-
- drivers/net/ethernet/intel/e1000/e1000_hw.h        |   7 +
- drivers/net/ethernet/intel/e1000/e1000_main.c      | 325 ++++++++++++++++++++-
- 8 files changed, 591 insertions(+), 12 deletions(-)
----
-base-commit: eacacbbea61ffb13e053f9dca732f007b924ef8a
-change-id: 20261116-e1000-phylink-9d5ccc98baf9
+diff --git a/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+new file mode 100644
+index 000000000000..98b56e9bb516
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/intel,ce4100-gbe.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Intel CE4100 family Gigabit Ethernet MAC
++
++maintainers:
++  - Joseph Telaak <joseph@telaak.dev>
++
++description:
++  The Gigabit Ethernet MAC built into the Intel CE4100 family of media SoCs
++  (CE4100, CE4200, CE5300), a PCI function on the SoC's internal bus. It has
++  an RGMII interface and its own MDIO controller. A board either puts a PHY
++  on that MDIO bus or wires the MAC straight to a switch port.
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml#
++  - $ref: ethernet-controller.yaml#
++
++properties:
++  compatible:
++    const: pci8086,2e6e
++
++  reg:
++    maxItems: 1
++
++  phy-mode:
++    enum:
++      - rgmii
++      - rgmii-id
++      - rgmii-rxid
++      - rgmii-txid
++
++  managed: false
++
++  mdio:
++    $ref: mdio.yaml#
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++
++dependencies:
++  fixed-link: [ phy-mode ]
++  phy-handle: [ phy-mode, mdio ]
++  mdio: [ phy-handle ]
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            phy-mode = "rgmii-id";
++            phy-handle = <&phy1>;
++
++            mdio {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                phy1: ethernet-phy@1 {
++                    reg = <1>;
++                };
++            };
++        };
++    };
++  - |
++    pci {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        ethernet@c,0 {
++            compatible = "pci8086,2e6e";
++            reg = <0x6000 0 0 0 0>;
++            phy-mode = "rgmii";
++
++            fixed-link {
++                speed = <1000>;
++                full-duplex;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..5573e4204746 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -13424,6 +13424,7 @@ W:	https://www.intel.com/content/www/us/en/support.html
+ Q:	https://patchwork.ozlabs.org/project/intel-wired-lan/list/
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/net-queue.git
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tnguy/next-queue.git
++F:	Documentation/devicetree/bindings/net/intel,ce4100-gbe.yaml
+ F:	Documentation/networking/device_drivers/ethernet/intel/
+ F:	drivers/net/ethernet/intel/
+ F:	drivers/net/ethernet/intel/*/
 
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
+-- 
+Git-155)
 
