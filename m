@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120641;
-	b=Ou/4yBrxojCFo/0RfuntF6wIM8cFWm0ew1obvHXDTNTtRM6Uvd0aSRHuBOmVz8o68K5j
-	 QRNFgR9scG9ZY0H0iQv2k+oGuyeu2PGWfA+0MXctfGzC14cmF+1x/DfAtrLKQmdrIm9e7
-	 DwjROsci04R2381bw8xoVLjadHmvUjRYhe4+r+6dkc9XFEN3Q+lBbUAQAJS7knMTSRqBz
-	 awoV5M7YTMK2k8t+IQ3lPdrfe3kY5PvjDkzLKTDNCK/xAovrGtywxLAt7jVFvl/BoZQNH
-	 oqtZw8vcZZKNUHObxLA2uKL5YlABch0f1qBgTsa9N/xstFnO68JIAVLsNm5vNFxp7Tg==
+	t=1796120665;
+	b=bPCd42Z56LBLMRbt//m/IAqoFS/sZsQvhbFdcF/SrkVN079vXmD5c/i66KhL7jW514EL
+	 x7ZwfV2wrsHfWXMlQ46/IhVreLX34yGm3FeiGoTDUX8X6az2p4EXMNnuLxvJqYha1htK8
+	 V9rQTcRy33LDKTEB3yY52AyFMtDiwBW2CAlzrB22zqHXdnb9/BYGQ6RB/GaVhppKFQr14
+	 szHRMA2WQloXSYHzrrT29ftR2eS7a9EEMOALqeXj/9jZBSgQ3rHegu/u/1r5EVOfxKjik
+	 5YhAcc9mpHlTys/rLf+GR30pJ1FDXIg+XEp6DZA1bx8LOYSnNGyRfIpCuL6yTMGgAoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120641;
-	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
-	 References:Cc:Content-Transfer-Encoding;
-	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
-	b=MrpJTSAJe87wuEx2anrSyGb0OraHU1uZT1aM4fX/8yyjuioRuoZ3CxlGiUDvSB2PlWVO
-	 paSJCPRa68pr/2hC9IYcaDSLlPn8NbhDwtOWNrwG8AlmqTnoFiKSbTPbNT7Upc34pk5+Q
-	 qWi4PN3mjvYLFpMloEmD7hIJDGrrSHBLPHzWshN9G+tmrdHXcvEz9+AsL9lW5QPPyBt2W
-	 uPEyF8GRnTxrrfAfp2B2it/2UEaumoXn8beNibZbgVMQXBSFpRgICpSp1kQedV+MWtUEF
-	 P905WJGVe8M4PpCihI9H2drIpGo+TuiLpUrUMCkFObdeByv4lfl2E09ks2jsfgYL1hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120665;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=soUKR1JjLdJCDNSKYY+EbkfRroNmQ6tW1etLLc681/0=;
+	b=cKjdYE3EdWZoxrFKO8mm1nXjHlx2wPscHOaTfSC5fjrQmpBJShpzv1XCQYOldYqqKKv5
+	 xSOTl6bgyVuUaBf6br3ySuLR4MnemNVJnWNDFewtICxLJfUNCmWrO0AdadOa10Lm3dxf9
+	 w3n9aofmjk0FDSD7L0WeZvSNe6PV+RPj68J7Ao7a2BBJa77msFtt0dESPdFHWsdKXKehW
+	 KKdyvrCJEUWYLmo9cmUEhmGAg6Ejmsd6YLCG0G/r8inkCWoImuEXRr07hCktPj7BKk1cd
+	 No+w474UuGnhiIKIobucRhFzQMwEeb22srODVnCgUNCZ/Ot2lCgn8lRwuEhypVzOb5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=eWoCdkOh;
+	arc=none smtp.remote-ip=115.124.28.170
+Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E829606A320;
-	Tue,  1 Dec 2026 10:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933B9606A336;
+	Tue,  1 Dec 2026 10:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933B9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9U8jja0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3C61F00893;
-	Tue,  1 Dec 2026 10:24:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120641;
-	bh=txPs4jkcYOWtGvJFLmAScozHHTtE8xuM2UqmYCNI/l0=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=l9U8jja0ymKxpDuisIhzwUATE/P78HbqjjLMivOyl+wBYg93M206aR1PH8nyRskVN
-	 a+91tq7KK3nrIV3X173Di+Ekl+CD9igHuZYcnXdtsKT6s94Rg1ytsDTlj5iLWqThqX
-	 rs1+IdL7JYZ2nsLEHdRy483NfDmjeyERX1LjcbfvYsAmOZs1VJNpSxk5Fq6cZfmEIU
-	 EI8wmi0rPj12Ng3y1ANpF60s/FLJ8ZG9fePTIPVYrtVtAWkPF9ToLCUqvsxQjhevIR
-	 tKUouMncdrZVUbUh2Agna6rV5zwV8LgEPb1cNEFQNAKymjN+VjkFrKSQNmJGna6j96
-	 5Rj5Lcd32SzGw==
-Message-ID: <5b6e8e55b61644fef9a9fe972b06415e@kernel.org>
-Date: Tue, 01 Dec 2026 10:23:58 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
- resources on unplug
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
- Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
- Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
- Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
- Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
- Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
- Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=eWoCdkOh
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796120662; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=soUKR1JjLdJCDNSKYY+EbkfRroNmQ6tW1etLLc681/0=;
+	b=eWoCdkOhnBf/hsEQTZ/mZPyDeYygLRC2KgiOR1i7o5G6uhGtbxdlFfpM8B9AVaWEHBUxJ1Z8n1txThLXXhZiGQ+74BrtjSFWs0Biwq+hv6tdv8F2/YMqjlws9aa91MpgCAc9PiGG8Mxn/ej2voFJcTsx4ZdyxmReResfmeyY/nY=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1174379|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.131173-0.0431628-0.825664;FP=18285211524196390114|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kE4ydHQ_1796120659;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE4ydHQ_1796120659 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 18:24:20 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	x86@kernel.org
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-arch@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 5/5] loongarch: Drop redundant internal header includes from the vDSO sources
+Date: Tue,  1 Dec 2026 18:24:10 +0800
+Message-ID: <20261201102410.44071-6-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261201102410.44071-1-fangxy@xiaopeng.com>
+References: <20261201102410.44071-1-fangxy@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,17 +76,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026 18:50:27 +0100, Luca Ceresoli wrote:
-> To support hot-unplug of this bridge we need to protect access to device
-> resources in case device removal happens concurrently to other code.
->=20
-> Some care is needed for the case when drm_bridge_unplug() happens before
-> ti_sn_bridge_atomic_post_disable(), so the latter cannot release supplier
->=20
-> [ ... ]
+Patch 3 made the sanctioned headers self-contained via <vdso/types.h>,
+so the direct <linux/types.h> includes in the loongarch vDSO sources
+are dead weight: they are the only thing keeping the internal
+<linux/types.h> -> <asm/...> -> bitsperlong chain alive inside these
+vDSO translation units.
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+The vDSO Makefile already force-includes the sanctioned headers
+(c-gettimeofday-y / c-getrandom-y), so dropping the includes brings
+loongarch to the same shape as arm64, whose vDSO sources contain no
+direct type includes at all.
 
-Thanks!
-Maxime
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Build-tested at this commit (= series tip): loongarch64 defconfig
+cross-build (clang --target=loongarch64-linux-gnu) completes with 0
+errors and still produces arch/loongarch/vdso/vdso.so(.dbg); the riscv
+build was verified green in the same tree state.
+
+ arch/loongarch/vdso/vgetrandom.c    | 1 -
+ arch/loongarch/vdso/vgettimeofday.c | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/arch/loongarch/vdso/vgetrandom.c b/arch/loongarch/vdso/vgetrandom.c
+index d5f258ac4a36..0940972669ed 100644
+--- a/arch/loongarch/vdso/vgetrandom.c
++++ b/arch/loongarch/vdso/vgetrandom.c
+@@ -2,7 +2,6 @@
+ /*
+  * Copyright (C) 2024 Xi Ruoyao <xry111@xry111.site>. All Rights Reserved.
+  */
+-#include <linux/types.h>
+ 
+ ssize_t __vdso_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
+ {
+diff --git a/arch/loongarch/vdso/vgettimeofday.c b/arch/loongarch/vdso/vgettimeofday.c
+index 0885c1f3a89d..8896d77bc66f 100644
+--- a/arch/loongarch/vdso/vgettimeofday.c
++++ b/arch/loongarch/vdso/vgettimeofday.c
+@@ -4,7 +4,6 @@
+  *
+  * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
+  */
+-#include <linux/types.h>
+ #include <vdso/gettime.h>
+ 
+ int __vdso_clock_gettime(clockid_t clock, struct __kernel_timespec *ts)
+-- 
+2.50.1
+
