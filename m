@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122691;
-	b=rcI+FvDovP4HgF61S7KeKvMEVn4PPpD7zHRQNtWm84Myn8GTfiwhPPwQi8vm/6oq7nHN
-	 SHtf6Gmni5anFex6Gvw0HnDh1C6Ess+Vrmm64Wc5NGxqu49Hm9YdUU8Rbla2+IPSyY0cn
-	 SbZAy7Hp7GiC3CazQgVMKrzSAF+1DSfkF8d30o46+t0B0H9vyMOD5r6ILAZ+eRmKg/xes
-	 vQCs+nhiW3A/K+sCpU/Ih+JAdDwm8j1zCZFQ/O+4z/t1trJnldevoQSn5szWm3E9uXEEQ
-	 b7jpGYKA7gKNocNquplFg+CoRtM0G3caPeqfq+Z5gJgy3VR40TbG/hNuVMU+k49bfBg==
+	t=1796122690;
+	b=I87xb+vjabaPPlVbLmbX51Atn/XLBDWPhAZFaswRPwsh9UvkESd/eXOYpcrNzxi6bKgq
+	 Y9dotiTVraH//Az2TPwcEXRrooGtf0Q+EONss2hE9Gbr06AePCx4gb0Z+MFb5liZQWHwb
+	 QWpJheN4awj4D9JK1tVQ6JPEx+lLb01Wpp09i8bCAzKNVU6pvXBidHfvgrHT/+VRPjc78
+	 u/HcwRJB9yWG06OsEzZzkwY43o6ef9e99bgRSYIYOpDJt6AqCq7YtjsLKZ+wxWOwnUwxC
+	 5T+KOBTvCBtXpV2QmBFwmj6wCm9BlN4cwwQUck4vP9u8iNcaH/ZqamknoAYoDQVyhhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122690;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YnNnxMeroWKF/MR8thhUJBIBxfAK7o5u4Na2UXosyWI=;
-	b=Y2LZrn/6JSIh5YJBJCIv0vE9TJfzrSS0rFM7hQgvNQeQMdf88Kyw+/UwFzPAmH/xiQOW
-	 /clrS01tTVdOIFUdeKNE/np/tSrNz+E9xzfYkToVVLIab0CVAaieSl9Co8AoJsVxDRpIn
-	 FHV4QH0QRHP8r6R/BIJnWRoPmklcGVfzIHHLbiMiRAAk1A861ZU16vmwNR/vmIhhByoPz
-	 7VT7y5ghND179finrThUS9p9c+N0OO31Fi97boBuY89UXYgO42wxMfhzNxBXbn8+JWFoD
-	 SASjR6olqkS9LNKgVcoovkwIpAtEynH7/3lcCmm+/KyqGGaLXfC1DmzWwNXNXMzGL6w==
+	bh=bSmfPF7oW7fA1FVgfIxizgN6vFA9Xh37YnDfJqXCdbI=;
+	b=Ass+aa3tikHlixfuy8JaAmekqBTOSbAUs3z2Ob3xGDuqiEhhhKloTwt82kn00CzhylSU
+	 PxrqzCqxmn5Zd3MD8UP3rSInjK7RdBx5cMgcLk7H2zWUB0PT61i9pBCQ7cV29QAOnZJyZ
+	 +opeV9iyXJqMmM4IoG/L5snOpv3pHGh/Lrx9BbcMzH6wNA0N+AZx9yIKOjGjuh3nxbTIK
+	 9RQcdpdFMA36n3BB9lFrXeEzEP55ka6Awg8Ghb3Fnvyn/hvr2eA/nX/lS9JpkspdYxm95
+	 eecx0cbLlrhTIM2Ceg6ypys6iykqKBrMDuiz8wZGDpeMTS2pRpO7f77HmMqdnSSR8ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FB1D+3/6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkz8CPfJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDEF2606A334;
-	Tue,  1 Dec 2026 10:58:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB1D+3/6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91FF1F00898;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CEEA606A320;
 	Tue,  1 Dec 2026 10:58:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkz8CPfJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A2D1F00893;
+	Tue,  1 Dec 2026 10:58:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122691;
-	bh=YnNnxMeroWKF/MR8thhUJBIBxfAK7o5u4Na2UXosyWI=;
+	s=k20260515; t=1796122690;
+	bh=bSmfPF7oW7fA1FVgfIxizgN6vFA9Xh37YnDfJqXCdbI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FB1D+3/6UdPmTHEKNmIz+/Iko2Zz2DUfZXR/oqbLwIP0g4UUG6SjD1XTYUOiLxHna
-	 TETuuoYhbpU+K3rmCntCOqiznMwMkLNyJSomnGOZ/bHi9rAWU3RenCIu2wDz4jzRZw
-	 qlLtQRIXxHzfc5GMYlWxXIIBGLT0vnDD5loTPHH6r9Pl3GGDkTLP6AQ2zWX+Gp7xpM
-	 9TftsZnfYkwG/cU74AdDs2cy8XLuSbi5bj7IecPy1tQ4Hp/YIrq/hRtqxmYQodlBMy
-	 vs1N6gzo5hiFdRpTXnSMl38h8OPU/oQeRCvh1vBGHmyqj6lQxcTCIjSwHTBU1OnzYB
-	 KEsGuBo/vx+Ag==
-Subject: Re: [PATCH net-next v3 2/2] net: phy: motorcomm: add missing trigger
- link for YT8521
+	b=Vkz8CPfJSPbPzf3uk69DYIFPMg7HS9Vi6gyD402zxKdq4H2WyXtDyQyK+K6DSM3VX
+	 CAoH0Ob74Yd7towF1qlWtQ9Y28vaICRi/5K74ucOgh8q4eVU2trUHf4gVQRzLQSWtq
+	 UMByW4wzhlXyrED/XpxeBkjBgYBmqWJn7+RAmvgXXDDps5P1r406R1tCKFQWJgFhqA
+	 oIzCMEhhpF4PjqnbxmTLMHMLzh26FqXTd7/X1+poEz9bjgE8IyaJxvgE24c2a5VdS/
+	 VJNoLZX9d2d4lYqbnyUHn232JM07G6vc6FD9Pu6lXZe4A2lrCPQYv/ily6c4BTb2Qy
+	 Y5PVcQh4iHjSA==
+Subject: Re: [PATCH net-next v3 1/2] net: phy: motorcomm: add
+ led_brightness_set for YT8521
 From: netdev-bot+sashiko@kernel.org
 To: amadeus@jmu.edu.cn
 Cc: Frank.Sae@motor-comm.com, andrew@lunn.ch, pabeni@redhat.com,
  kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
  hkallweit1@gmail.com, linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:58:10 +0000
-Message-ID: <179612269042.3146.16320045925624198098@kernel.org>
-In-Reply-To: <20261130100001.3346131-2-amadeus@jmu.edu.cn>
-References: <20261130100001.3346131-2-amadeus@jmu.edu.cn>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 10:58:09 +0000
+Message-ID: <179612268917.3146.3443593330313080426@kernel.org>
+In-Reply-To: <20261130100001.3346131-1-amadeus@jmu.edu.cn>
+References: <20261130100001.3346131-1-amadeus@jmu.edu.cn>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,130 +75,155 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, yt8521_led_hw_control_get()
-  (drivers/net/phy/motorcomm.c) still sets TRIGGER_NETDEV_LINK_10,…
-- [Low] The commit says it adds a 'missing' TRIGGER_NETDEV_LINK readback
-  to yt8521_led_hw_control_get(), i.e. it fixes an omission.
+- [High] The new LED brightness path reaches the PHY's extended registers
+  without holding the MDIO bus lock.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the existing
+  LED hw_control callbacks have the same missing MDIO bus lock.
 
 --
 
-net: phy: motorcomm: add missing trigger link for YT8521
+net: phy: motorcomm: add led_brightness_set for YT8521
 
-This commit makes yt8521_led_hw_control_get() report TRIGGER_NETDEV_LINK
-when the 10, 100 and 1000 ON_EN bits are all set in the LED config
-register. This mirrors what yt8521_led_hw_control_set() does for
-TRIGGER_NETDEV_LINK.
-
-> net: phy: motorcomm: add missing trigger link for YT8521
->
-> TRIGGER_NETDEV_LINK is available in led_hw_control_set,
-> but missing in led_hw_control_get. Add it.
-
-[Severity: Low]
-This reads as a fix for an omission, but there is no Fixes: tag. Both
-yt8521_led_hw_control_get() and the TRIGGER_NETDEV_LINK handling in
-yt8521_led_hw_control_set() came from this commit:
-
-Fixes: 355b82c54c12 ("net: phy: motorcomm: Add support for PHY LEDs on YT8521")
-
-Should that tag be added?
-
-The subject says "for YT8521", but the YT8531 phy_driver entry uses the
-same callback:
-
-	.led_hw_control_get = yt8521_led_hw_control_get,
-
-So YT8531 behaviour changes as well.
-
-Adding a Fixes: tag would also mark the LINK plus LINK_xxx issue below
-for stable backport. It may be worth resolving that issue first.
+This commit adds a led_brightness_set callback for the YT8521 and YT8531
+PHYs. The callback uses the force mode bits in the LED general config
+register (0xA00B). It also makes led_hw_control_set() clear force mode
+when switching to the netdev trigger.
 
 > diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
-> index e0c6477a53e44..27aee44a420fb 100644
+> index a87e83fdf590c..e0c6477a53e44 100644
 > --- a/drivers/net/phy/motorcomm.c
 > +++ b/drivers/net/phy/motorcomm.c
-> @@ -1919,6 +1919,11 @@ static int yt8521_led_hw_control_get(struct phy_device *phydev, u8 index,
->  	if (val & YT8521_LED_10_ON_EN)
->  		__set_bit(TRIGGER_NETDEV_LINK_10, rules);
+
+[ ... ]
+
+> @@ -1775,6 +1779,44 @@ static int yt8531s_config_init(struct phy_device *phydev)
+>  	return phy_restore_page(phydev, old_page, ret);
+>  }
 >  
-> +	if ((val & YT8521_LED_10_ON_EN) &&
-> +	    (val & YT8521_LED_100_ON_EN) &&
-> +	    (val & YT8521_LED_1000_ON_EN))
-> +		__set_bit(TRIGGER_NETDEV_LINK, rules);
+> +static int yt8521_hw_led_on_set(struct phy_device *phydev, u8 index,
+> +				bool value)
+> +{
+> +	int reg, val;
+> +	u16 mask;
+> +
+> +	val = ytphy_read_ext(phydev, YTPHY_LED_GENERAL_CFG_REG);
+> +	if (val < 0)
+> +		return val;
+> +
+> +	mask = YTPHY_LED_FORCE_EN(index) | YTPHY_LED_FORCE_MODE(index);
+> +	/* 0: force OFF, 1: force ON, same as the value */
+> +	reg = (val & ~mask) | (value << (index * 3));
+> +	if (value)
+> +		reg |= YTPHY_LED_FORCE_EN(index);
+> +
+> +	if (reg == val)
+> +		return 0;
+> +
+> +	return ytphy_write_ext(phydev, YTPHY_LED_GENERAL_CFG_REG, reg);
+> +}
+> +
+> +static int yt8521_led_brightness_set(struct phy_device *phydev, u8 index,
+> +				     enum led_brightness value)
+> +{
+> +	int ret;
+> +
+> +	if (index >= YT8521_MAX_LEDS)
+> +		return -EINVAL;
+> +
+> +	/* clear HW LED setup */
+> +	ret = ytphy_write_ext(phydev, YT8521_LED0_CFG_REG + index, 0);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return yt8521_hw_led_on_set(phydev, index, (value != LED_OFF));
+> +}
 
-[Severity: Medium]
-The code just above still sets TRIGGER_NETDEV_LINK_10, LINK_100 and
-LINK_1000 for each enabled speed bit. When all three bits are set, the
-returned rules become LINK | LINK_10 | LINK_100 | LINK_1000.
+[Severity: High]
+Is the MDIO bus lock held on this path? ytphy_read_ext() and
+ytphy_write_ext() are both documented with:
 
-Does ledtrig-netdev accept that combination?
+ * NOTE:The caller must have taken the MDIO bus lock.
 
-yt8521_led_hw_control_set() writes exactly this register state when link
-is selected:
+However, phy_led_set_brightness() in drivers/net/phy/phy_device.c only
+takes phydev->lock before it calls the driver:
 
-drivers/net/phy/motorcomm.c:yt8521_led_hw_control_set() {
-    ...
-	if (test_bit(TRIGGER_NETDEV_LINK, &rules)) {
-		val |= YT8521_LED_10_ON_EN;
-		val |= YT8521_LED_100_ON_EN;
-		val |= YT8521_LED_1000_ON_EN;
-	}
-    ...
-}
+	mutex_lock(&phydev->lock);
+	err = phydev->drv->led_brightness_set(phydev, phyled->index, value);
 
-A bootloader or hardware default with all three bits set would read
-back the same way.
+The call chain looks like this:
 
-netdev_trig_activate() copies the hw_control_get() result straight into
-trigger_data->mode:
+phy_led_set_brightness()
+  yt8521_led_brightness_set()
+    ytphy_write_ext(phydev, YT8521_LED0_CFG_REG + index, 0)
+    yt8521_hw_led_on_set()
+      ytphy_read_ext(phydev, YTPHY_LED_GENERAL_CFG_REG)
+      ytphy_write_ext(phydev, YTPHY_LED_GENERAL_CFG_REG, reg)
+        __phy_read() / __phy_write()
+          __mdiobus_read() / __mdiobus_write()
+            lockdep_assert_held_once(&bus->mdio_lock);
 
-drivers/leds/trigger/ledtrig-netdev.c:netdev_trig_activate() {
-    ...
-			rc = led_cdev->hw_control_get(led_cdev, &mode);
-			if (!rc)
-				trigger_data->mode = mode;
-    ...
-}
+With CONFIG_LOCKDEP, wouldn't the first brightness change hit this
+assertion? That change can come from sysfs or from a software trigger
+such as heartbeat.
 
-netdev_led_attr_store() then starts from trigger_data->mode, flips one
-bit, and rejects the result:
+Without the bus lock, the 0x1E page select and 0x1F data pairs here are
+not serialized against code that holds only the bus lock. That includes
+phy_mii_ioctl(), other devices on the same MDIO bus, and the
+ytphy_*_ext_with_lock() callers in suspend/resume.
 
-drivers/leds/trigger/ledtrig-netdev.c:netdev_led_attr_store() {
-    ...
-	if (test_bit(TRIGGER_NETDEV_LINK, &mode) &&
-	    (test_bit(TRIGGER_NETDEV_LINK_10, &mode) ||
-	     test_bit(TRIGGER_NETDEV_LINK_100, &mode) ||
-	     test_bit(TRIGGER_NETDEV_LINK_1000, &mode) ||
-	     ...
-		return -EINVAL;
-    ...
-}
+Could the page select change between the select and the data access?
+The write would then land in a different extended register, for example
+0xA000 or the WoL config. A concurrent locked modify of 0xA00B could
+also be lost between the read and the write in yt8521_hw_led_on_set().
 
-Once the netdev trigger is active on such an LED, wouldn't these writes
-all fail with -EINVAL?
+The new yt8521_hw_led_on_set() call in yt8521_led_hw_control_set() has
+the same problem, because phy_led_hw_control_set() also holds only
+phydev->lock.
 
-  echo 1 > tx
-  echo 0 > rx
-  echo 0 > full_duplex
-  echo 0 > link_100
-  echo 1 > link
+Would it work to take phy_lock_mdio_bus() once around the LEDx_CFG
+clear and the GENERAL_CFG read-modify-write?
 
-Only "echo 0 > link" would succeed. Sysfs would also show link=1 together
-with link_10, link_100 and link_1000 set to 1. The store path itself
-never allows that state.
+The later commit "net: phy: motorcomm: add missing trigger link for
+YT8521" only changes yt8521_led_hw_control_get(), so it does not fix
+this.
 
-Before this patch, the same register value read back as
-LINK_10 | LINK_100 | LINK_1000 without LINK. That passes the check, and
-attribute writes worked. Both YT8521 and YT8531 are affected, since they
-share this callback.
+> @@ -1801,10 +1843,15 @@ static int yt8521_led_hw_control_set(struct phy_device *phydev, u8 index,
+>  				     unsigned long rules)
+>  {
+>  	u16 val = 0;
+> +	int ret;
+>  
+>  	if (index >= YT8521_MAX_LEDS)
+>  		return -EINVAL;
+>  
+> +	ret = yt8521_hw_led_on_set(phydev, index, false);
+> +	if (ret < 0)
+> +		return ret;
+> +
 
-realtek_main.c (rtl8211f, rtl8211e, rtl822x) and air_an8801.c use the
-same pattern, but this patch adds it to the motorcomm driver.
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+existing LED hw_control callbacks also access the extended registers
+without the MDIO bus lock.
 
-Could the code report only TRIGGER_NETDEV_LINK, and skip the
-LINK_10/100/1000 bits, when all three speed bits are set? The other
-option would be to make ledtrig-netdev normalise or accept this
-combination.
+The end of yt8521_led_hw_control_set() does:
+
+	return ytphy_write_ext(phydev, YT8521_LED0_CFG_REG + index, val);
+
+and yt8521_led_hw_control_get() does:
+
+	val = ytphy_read_ext(phydev, YT8521_LED0_CFG_REG + index);
+
+Both run with only phydev->lock held, taken by phy_led_hw_control_set()
+and phy_led_hw_control_get(). The netdev trigger path therefore has the
+same lockdep assertion and the same page select/data race. This patch
+copies that unlocked pattern into the new brightness path.
+
+If the locking gets fixed here, should the bus lock cover all of
+yt8521_led_hw_control_set(), including this final write, and also
+yt8521_led_hw_control_get()?
 
 [ ... ]
 
