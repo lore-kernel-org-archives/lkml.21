@@ -1,93 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092918;
-	b=yTc/QtEYDc7CCKuCghZ2noF2WjlOUtmQKhrgJcpPAgzCF8g0YBDZDS6AOXw/J5tEjZfK
-	 RgQM0ea7bZ2v21y/XLkqaKMsdnJh6k41L2fALOOLdAlyn5DwaUeimIdkbiDJLDBX0It0U
-	 Jw+v4xNRGiJDZANuLtm/eHgm1qe/ldU2qLrAZaIFuhQmOO/sgSr9EhIXVQ0UmkFjx1ZI+
-	 MbuWignQEFKUsbxaUBZMsJQSq/bVVWYJcFmg5HzPHLhEaHPoUx6CeUj1IwJ5zCTibOCMe
-	 mDxbqiN+wOqL/LDfELEJpV5GWP87oO+vS0JZBhQu1ylntbKnYN70a4S2OjslF/tqHuA==
+	t=1796093029;
+	b=vXDvm1r9zlNaORlXlkdQV9C5/IkIpN5qSnE46c+SDkOzWsU0JIXa+xGCoGhI+v9jfs/A
+	 PcmmJlXDUOqIVLiP88TIQJMhAwdvgOCZLrIVTipv1Qu2fED7hCOIYNOcTZP30NnXXdOYL
+	 3d6zToBiPZxkq/5B06xFbEuBRXP8aNXJT7n6RNgz4/TruZkMeiIa9mW4Ymmy+lrOklqcw
+	 Gdbzp+Z3/I+vFr8bLPN7sRGIQSYXlpftLHntKJSe+tWdOQdzaA+k3Q1h8GKD1QumsCyfI
+	 69RR+lzZAem70HrSTsHvdFE1fkRfIjoReQ3xW1X7iJKQ1XIsWzWwL7MFyBk9eWx4Waw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092918;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hxwYN8bpxIx6MVNJh/HlVJZxTwVsHRagj8MAt4RDS1g=;
-	b=Ec1jPRFY4Ufl7b0cjhUDPuei0utKZjXwm5kB9EFmwD4FcEFMdE78/gK2vb5ht1SEGaLb
-	 tUoOMRWq6iq/Who1tLLaQHKWGoKdImhlSy71cjIfjcIr+5XryymP2rMRASblTyy8kaprs
-	 hKA4BqnUjYSiULQKjIn7mUrJnie4Cf3g/y2FozfvpzH3ynk8PHkfMESZYTeOPFXwscrxF
-	 B8M4fJbRTDV5JrM5n/xvRfsAL4VVaql/36utoZfw3ARvHWh/v6bVakdLf+PfWwuRBy6VF
-	 bE/Cc06z/cuLAH6VGFCKZ6OpiWMJ9bO6Cl5bjh5BZ59QzrvStmwELaJJ7O1difTYFAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093029;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=9fU3yoQRXVe5iyOp4GRBqVnNJBmTs8/02J/X/rnfVXg=;
+	b=NDMdCVnH16d9kMEGpCVFRfwNlCGyi+uBr3B8KD5WPJBF0Ng41VGoya6h7R0VJDBBwx2o
+	 Vo//lVHyvZDPWKmUSXvVOAJ3oBTOOeUh9zTKue4yQm+r4Cp1DhhvZ2OR3p/6pqsXcTrWw
+	 xCy5P99u/bnm8Mwvy4dLavinJ9AtKlad7z7Pg5jy+PJ+afNw+oKaOFFSisG91lIXFtF10
+	 RmX8YYUD2vqX+t3qB74lBCV2QhNzamozpD8Nes9D74Wlvzg/R/0/klZFAjw46StcPucOm
+	 e3YNPz/KElcb6LcZc8ka81KyYkHP8K+bjO83ul85o0QLHqyHuSHIxuXL37Ujq3GUMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tq+loVJq;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB62606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB62606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tq+loVJq
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so2211487a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:41:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092917; x=1796697717; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hxwYN8bpxIx6MVNJh/HlVJZxTwVsHRagj8MAt4RDS1g=;
-        b=Tq+loVJqq0caP83/tJ3bS7Y44ISJieha/yHbBtoeILLJcTjFAmTWOhlbdELLj8d/Wb
-         y36zdsAIOnTQuC/zsM7eShaUt3tlpdXZ5b6WZpWfrXd+AMGeUwzK9fPp1oI118I/KDxO
-         JRPWn6LfvF61UXqdLy2+gYUFZajgQ64Jwzb1+SGRr3ZIzf6tVAhTId2BemQ5oQCYHZSb
-         eq9q4WTge28ce5Z+V/lMPjpLDQ60zU/V6PY0kzsDJLAsy5XOQ439KSBhZkfrnshRXjM6
-         FkdIq5HoqEGHuJwmXXcXiZC4fyYxEV2cD1iHJnbgSePArfZH9ZdAusR1YKhLknWIgtfL
-         5wqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092917; x=1796697717;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hxwYN8bpxIx6MVNJh/HlVJZxTwVsHRagj8MAt4RDS1g=;
-        b=A3EF1iUTET1cR8DMEi3OP51wBMUTq+d/SGQm9wsIHZfLysY/LJ7wq6IVpJyLyLT9sK
-         3FLClaBvFaSUDsF9EkLyvmOF+p6JbFiuo/BYWvHsQVBvZIB1uUDtqYSUGEJ3VibK5XRt
-         doLk8VMr6UEOLfMWUfY9YXhYBAmdWp9v1MLduJ7Y0KEKspLJZWxaLSyZ2knQu5FxDhPl
-         lYOZatiRW1bXdI9LO3Oo/+OlK1OEff8SdorcEHK1bCp9S5vwwOCcZ++Tk6pPbEsrEcum
-         ERfKkFZ+1tu49H+MGGUNLY+YGWKt9DDTelISJsfZGiSxbbh35IE8yVtikO20sYQ2gBQU
-         uY5Q==
-X-Forwarded-Encrypted: i=1; AL+hErEFZkuOg4EnxQ/nU5Kbu37Lb8IuuAtWKT9dL/eiW+AY74j3uoO1xSHcT7Qn9mZ8YMNt2esxQNHfEvm6OS8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZSOv6SqYVrTCsyP2qgsFxAbCfFBO1wlec1Qqw/Iz7N2OFYaff
-	kGeQyE2U7A+kX3jdaa4kOjoZEnPLF5iuvzzPpDabisWkYyMuHytP6KSS
-X-Gm-Gg: AZFdTZccDI0sbfEt2VA64DM7AlMDeCZfCTWXDUKPAuZZlDTQ8t5VtHdNuEwygSFUGTB
-	55kPPm4+UswqYi5OwJgG6+qZjsCeqsDSXnoRmJRUdyjIOqqu9kO58XlO995T9keTvCl7v9nmkdN
-	TStQQ3yfo/s8JMQFyn6xpxNwbAcqVgBm0Eq4IjoenEen4y2jGqa5zmwTCdcrUmhdEXovqLowxY5
-	zj8TwbWQBZ+x+VH3MP7hLZahPWmR1ZOMmgnwHzsSYApqN1hDW0y6RP1vakLzR7DQJ3cNofgvo/P
-	Rdq1pKcM5hdxCQxTJRg6Fh8k1HWM8lit4x3Crw58rgdsCRjRfMLlvu1U2NUJ12eWdghjEQaw/KU
-	ozZc0Wfio5EyyJZ4QO4kd8uNN2Jca2uiqT3bBu3xSzcphb5JkOyMaxBbs/C5fNpVVRQgK5czKWH
-	xDEByMAIWvii6QRQ6VgXkBqGohI0Uvy5X0SfJNj76yhQ4ySjfyuJ1EO8nftKdqvrl4PRtkYdKSv
-	QEGxZzdeRapq4C4yIQvgwMv7nG1sVELZG0q4ope+ou/G36SIqdKp9RxLqGHv043Ze3TCchfLpz5
-	qHGXA0Lwg/rtgX0HQcuhNxlc35e9nFY4GuAlrgwyz2HFc/QLqkDHZ7LJq3NNyI0iYFBd+llKvqN
-	dXQDsHHTPTzla3p2R6iyisijk2+J5
-X-Received: by 2002:a17:90b:3e81:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b41c92a1cdmr32636251a91.26.1796092916895;
-        Mon, 30 Nov 2026 18:41:56 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde7f91c6f5sm16106124a12.27.2026.11.30.18.41.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:41:56 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: virtuser: fix one-byte overflow in lookup entry key show
-Date: Tue,  1 Dec 2026 10:41:51 +0800
-Message-ID: <20261201024151.872725-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A75BF606A31A;
+	Tue,  1 Dec 2026 02:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A75BF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.102])
+	by gateway (Coremail) with SMTP id _____8AxntJaNA5rVIUkAA--.36989S3;
+	Tue, 01 Dec 2026 10:43:38 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxf89VNA5r_Gc4AA--.47700S2;
+	Tue, 01 Dec 2026 10:43:35 +0800 (CST)
+Message-ID: <b5fa2b84-2d42-4f56-b1e8-4c4bbc69ec9c@loongson.cn>
+Date: Tue, 1 Dec 2026 10:40:43 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,50 +45,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 4/4] EDAC/loongson: Add CS4-7 timeout filter for
+ cross-node access
+To: Borislav Petkov <bp@alien8.de>
+Cc: Qunqin Zhao <zhaoqunqin@163.com>, tony.luck@intel.com,
+ linux-edac@vger.kernel.org, chenhuacai@kernel.org,
+ linux-kernel@vger.kernel.org, Wu sheng <wusheng@loongson.cn>,
+ Wang Jinwei <wangjinwei@loongson.cn>
+References: <20261118030330.25779-1-zhaoqunqin@163.com>
+ <20261118030330.25779-5-zhaoqunqin@163.com>
+ <20261127232542.GRawoRdgSyv0fBqyXb@fat_crate.local>
+ <3e501ed9-799f-4542-b4e0-923ee7ad3de7@loongson.cn>
+ <20261130184232.GCaw3DmLel3MXp5qrr@fat_crate.local>
+Content-Language: en-US
+From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+In-Reply-To: <20261130184232.GCaw3DmLel3MXp5qrr@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxf89VNA5r_Gc4AA--.47700S2
+X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoWxJr4xWr43Xr17XrW5CFykWFX_yoW8JFW8pr
+	13ZFn0ya1kGr43CanxWry7AF1Yk3s5GF98JFWrWas5XwnxXas0yw4xt3WDZr93X3WrGFyU
+	ZrZxCryq9a1UXagCm3ZEXasCq-sJn29KB7ZKAUJUUUU7529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr1j6F4UJwAaw2AFwI0_Jrv_JF1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_
+	Jw1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUXVWU
+	AwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
+	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
+	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU8hmRUUUUUU==
 
-The key attribute of a lookup entry is a configfs simple attribute, so
-its store callback accepts up to 4095 bytes and keeps them in
-entry->key. The show callback then prints it with
 
-	sprintf(page, "%s\n", entry->key ?: "");
+在 2026/12/1 02:42, Borislav Petkov 写道:
+> On Mon, Nov 30, 2026 at 11:25:50AM +0800, Qunqin Zhao wrote:
+>> "Any further SoBs (Signed-off-by:’s) following the author’s SoB are from people 
+>>
+>> handling and transporting the patch, but were not involved in its development. SoB 
+> This says "NOT involved in its development" - "not" capitalized by me.
+>
+>> chains should reflect the real route a patch took as it was propagated to the maintainers 
+>>
+>> and ultimately to Linus, with the first SoB entry signalling primary authorship of a 
+>>
+>> single author."
+>>
+>> Perhaps I should do it this way:
+>>
+>> Co-developed-by: Wu sheng <wusheng@loongson.cn> Signed-off-by: Wu sheng <wusheng@loongson.cn>
+>> Co-developed-by: Wang Jinwei <wangjinwei@loongson.cn> Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
+>> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+> However, you're marking Sheng and Jinwei as co-authors and you're the main
+> author.
+>
+> Does that accurately represent how this patch came to be?
 
-With a 4095-byte key this writes 4095 characters, the newline and the
-terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
-KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
-attribute is read back.
+Sheng contributed the if condition inside read_ecc(), 
 
-Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length
-is truncated in the output instead of overflowing the buffer.
+Jinwei added the handling code inside this if block and prepared the initial patch. 
 
-Tested in an arm64 QEMU/KVM guest with KASAN: before this change,
-writing a 4095-byte key and reading it back triggers the KASAN report;
-with it, the read returns 4095 bytes and there is no report. Normal
-keys and the other entry attributes read back unchanged.
+I added the remaining code and posted the first version of the patch..
 
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-The bug was found with a small configfs fuzzing script and the fix
-was written with AI assistance (Claude); I reviewed and tested it.
+Qunqin,
 
- drivers/gpio/gpio-virtuser.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 5bf5d891c4..6e244982a6 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -1082,7 +1082,7 @@ gpio_virtuser_lookup_entry_config_key_show(struct config_item *item, char *page)
- 
- 	guard(mutex)(&dev->lock);
- 
--	return sprintf(page, "%s\n", entry->key ?: "");
-+	return sysfs_emit(page, "%s\n", entry->key ?: "");
- }
- 
- static ssize_t
--- 
-2.47.3
+Thanks.
 
