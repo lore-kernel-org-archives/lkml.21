@@ -1,95 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120533;
-	b=zv2XTSbFb3+dyjUQcMjKkgd7bZZUQLpegRe6QVrMpStYAvXYDoTWn7b7ND5IH5Z+jxV0
-	 8C8DmnCTPBDUhWX8tFUDsAWNvjKLSfPg0kSE/jsFljIcXtzT/wpHGjfaOr07KbqgLdm1N
-	 hjVqst992t3o1SfG7HSCkwUwAolZcSVG3t5tBlNAbfwNpI+4d3dGYmMfTRVXAZsRoOJjZ
-	 8BVC7F/BhwmVpjcy3xpMpqeD3ljjhsTDY1jzDFoDNPm6LCy+iYHvo2mSaoFzN8AQGr+CD
-	 KP58ZawG97/RIpg/J9nHvnWXM+pWaBFQjhhI0rNI1/2q61tQWxlpl7KfkERQ7YwovAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120533;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
-	b=iDMFmOjg3yxH/JVu5oNhDqftsvMbCCp1hhDFjqkCryVv7rmP1ueV+NNX9AkFFa3R4lds
-	 DROnBZd65pBCBwhtEvdC2clwZ3BZHiDykkGxH+hOJCUM2lFHKH0Fw4saTBBO/ICsSUrp3
-	 f83SZzPfijicKswIGpSsZCU7Vy1u/1kyp6VC83s5zcilVsvpbv5a9Mt/JDucF7SzG0Rhw
-	 ldfoC545+7AK4IQQYANTUJnpa0boAWbhBvs+o4g0JYMVELefBvgILYzb0oH6fhDIUZHbi
-	 0vFhTqYYd4Xkg2f4Y0VzT3QXE+qCN1iUM9+J5r6ogwqz1+0HjgLuYi0tq3HvCFl8MGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZDlJIpFd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796120541;
+	b=COTYLGRZd41fXAIkA/ucs870iHLAM1tFPO/e5Nmsi1pw6fom3yyV7B6Vllm6A0YQlVRq
+	 ZkWy2XIzjyv0/KvN9bmn7REY8vG7bA35JB3DVYde01n/nLGux1AwaDwmXPBHtw4QblDqK
+	 KeIMmZKoei0Fn9Rr0JUVUuFVFN89XN0+7WU1TC+b8D4MpiuAraT/wx1z4XUc7l0A0A4UO
+	 k5cqsE+o710pGEzrqTmYfAclvOKs3TCtQrNRys1qrEPy+G5wTNET9ZnH6dEaFIGk2Jwti
+	 Xt2OHw6w5GZMFSQQ5Gf3hkCNsoBPJI9gA+7ECLjkYeroAJx7p2RcHLbZHYyyeHvPp8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120541;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=Qp2yI+RxngAhBIpIGhNwGfxvsQP8xZrZSnfN6+31O4g=;
+	b=byht9ReVD6RRXeRxLZqsFjX0JZERG2rPC+/Qp4bMTsCZQMgMW4zVFRzdZFtBfTAOdo4P
+	 xrFcEJFkyrNLtn8Ze9ysd1uuLNv25+dtygZalUXjNgW/+TEtc7WzVVu07197+JHYHiBn4
+	 l7Gb3Wiiuuhbhe2PcqbEA7guycDVqhxCNMWHSPTh8iy3KaWOAadK204Fd/9iQmZT/2oak
+	 6VvJm68cT9tncAGct8KuQ+whj+69tRZ+HKB7Lh6EZ5MynHYeXW8klGTsoekbBX8T2PhS8
+	 vVYytJp1FrUtRYkkZJHJ+uvE4zK0Kt6NDUMwGsXbNcAKbsXoi1MNQWsn/w72rW9VqoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Au/U3MmK";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9D9606A325;
-	Tue,  1 Dec 2026 10:22:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9D9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E413606A32D;
+	Tue,  1 Dec 2026 10:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E413606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZDlJIpFd
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BCBBC20200B;
-	Tue, 01 Dec 2026 11:22:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120530;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
-	b=ZDlJIpFdImLsMiXtaIZq3BSzfzKnT/td8shy/aHQY7QwfgoPT+Jmn5lhnSVg/6gqjj4agJ
-	4BY3nVXtlw97/LB3hWQVgbo8A2HiySCS7IjdksDYsSGhs/3lMJjnDKTAnbWEtr9PqBKsyA
-	70mHw7WvKLq+cdX1SEBdJLxlyVBN4cv4J9ORKwOp7E+423Toag6bFUVxKQZJf2XIx5fr+E
-	XN4c+SZX8EOubQVUDItA0lZcHywVAfURp1SyPuEMagJGD7GHyHtvKW6WhytHz8qZXExdmB
-	OeR+LjlIyuo6Bt2GBdSoLA+3a67g3RBM8UQOxTqCwL9RfIkJR3oEeFa6e8tb7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120530;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
-	b=cupblwxoSdKUDoLDWd8S55QK271ZQ81QLZ9QvSP9zqJZkQFSz7lXMycwqHQUmVCQr61pmA
-	86/O9Ei5Xy9MsTrZLftZLD1ZxkWUa0moE8M+5J4rht86VcBymihJbryw4cXKPQsaf0lTHc
-	UC73VPvaEmJLAk8T9c5H9vJ/qT1sjloygl6ldoZ59GF40tTGsJJW+Fooeoxy/mU4/Vd+rt
-	KdiMGpX3cE8YnmdT2KNBAqVnyPbv5b0us61348ONvxAJL/PBxGlz9JIo1nl1izUuB0erXj
-	XyicXCSr3ZSD7udWulJ3Dm87I1RsMJ8a3gNpYv840aFWy5TjhkDoRoeN8p1/7g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120530; a=rsa-sha256;
-	cv=none;
-	b=T+/cMRc2lgqnz+Zj2sfCBU1JKJD424ZTTDjfkDseIID0+ksU0IfEwe08OGiCDG7hiu9T64
-	CjtxWg/3XXwLplsO1m4GL1F6C/FXuVeKdZApWj3GGqBZpEe0pP0+ezMumkIIxP3lydVUYs
-	vNteYiiok/fcC+mnhmKW/JX324AbDS1LME8jwFgEgqDdZInYxBzqkvTIQ5YQxtr/msuHDo
-	YXIDcsNECQ50bawvG8y5ERu3bIlGcJu6z6+Sl+ZmVp5/WVGAYY79rCbQPgDjYIgipKssQw
-	MkJbdEjtezKUnO6jAu+LnXJCVj9qWvgSQTBygRxJqURmEz72OHWaEcL2UxtggA==
-Message-ID: <9ced310aaca0a27c526fe010a66a3e7e7ed87ab3.camel@pengutronix.de>
-Subject: Re: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Wei Fu
- <wefu@redhat.com>,  Drew Fustini <dfustini@tenstorrent.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Drew Fustini
-	 <fustini@kernel.org>, Manivannan Sadhasivam
-	 <manivannan.sadhasivam@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 11:22:10 +0100
-In-Reply-To: <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
-References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-	 <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Au/U3MmK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796120541; x=1827656541;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=Qp2yI+RxngAhBIpIGhNwGfxvsQP8xZrZSnfN6+31O4g=;
+  b=Au/U3MmKyBU4Z0dhXHHVlypL50RJX2+V26MfthrExUe+boxkaS81320t
+   2my2vNIy3WTwg/DA1vAm3OXEjT70ogP738T83YfFfjBFqDJwQ7PSqDHyX
+   kkt8F5jX5CLDsznJMKEl+HEjDfeo4VaIUNeg0K3SuxTxin3y8GYPN/bEU
+   8o0fYkrUAMfflB8aJ8B+ZxFpBM7UzFrAQpilfzOK57s+IRyHI2zVYEOZB
+   CTswXBYvFNwtqJtA0F4288txfc1WLtIs/1+LsGaaHRoA/VODYLGVmw+XW
+   G/uCwJ10APxoxldo3VAvUGs/HDGu6PeU7TiNdu0rWoPcuVIMuj0py1l4z
+   Q==;
+X-CSE-ConnectionGUID: x858fmpyR0qG7GKUQz9ZGA==
+X-CSE-MsgGUID: JvRVa4s4TnmOiz4ZK9dzLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4954673"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4954673"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:22:20 -0800
+X-CSE-ConnectionGUID: 8eUfK0NGQl+szODdrBop1A==
+X-CSE-MsgGUID: ZYs6pxotR1a+M5OC/KLArw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13365738"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:22:17 -0800
+Date: Tue, 1 Dec 2026 12:22:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: GaryWang <is0124@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Thomas Richard <thomas.richard@bootlin.com>,
+	Daniele Cleri <danielecleri@aaeon.eu>,
+	JunYingLai <junyinglai@aaeon.com.tw>,
+	Louis Chen <louischen@aaeon.com.tw>,
+	BillyChou <BillyChou@aaeon.com.tw>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/5] pinctrl: alderlake: add some groups and functions
+ for INTC1057
+Message-ID: <aw6f1_BioMPdn30Q@ashevche-desk.local>
+References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
+ <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-2-2ca1440b4e5c@gmail.com>
+ <aw2w-bvtadKtZfnO@ashevche-desk.local>
+ <CANYHO6qbocc3Os4_vXc1xEo2fjV_6yf-yX0osVD9o7F3NK+MRA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,46 +88,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANYHO6qbocc3Os4_vXc1xEo2fjV_6yf-yX0osVD9o7F3NK+MRA@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mo, 2026-11-30 at 17:07 +0800, Icenowy Zheng wrote:
-> The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
-> some PHY parameters exported as another system controller along with it.
->=20
-> A few PHY parameters have unusable defaults. Add a driver that programs
-> them before releasing the PHY from reset in addition to
-> clock/reset/regulator management.
->=20
-> Reviewed-by: Drew Fustini <fustini@kernel.org>
-> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
-m>
-> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> ---
->  drivers/phy/Kconfig                |   1 +
->  drivers/phy/Makefile               |   1 +
->  drivers/phy/thead/Kconfig          |  12 +++
->  drivers/phy/thead/Makefile         |   2 +
->  drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++++=
-++++++
->  5 files changed, 192 insertions(+)
->=20
-[...]
-> diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
-> new file mode 100644
-> index 0000000000000..ba0ceac54c1b0
-> --- /dev/null
-> +++ b/drivers/phy/thead/Kconfig
-> @@ -0,0 +1,12 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +config PHY_TH1520_USB
-> +	tristate "USB PHY driver for T-Head TH1520 SoC"
-> +	depends on ARCH_THEAD || COMPILE_TEST
-> +	depends on COMMON_CLK
-> +	depends on HAS_IOMEM
-> +	depends on OF
-> +	depends on RESET_CONTROLLER
+On Tue, Dec 01, 2026 at 03:04:16AM +0800, GaryWang wrote:
+> On Tue, Dec 1, 2026 at 1:23 AM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 07:25:35PM +0800, Gary Wang wrote:
+> > > Add ish_i2c0,ish_i2c1,i2c0,i2c1,pwm0,uart0,ish_spi pin groups & functions
+> >
+> > Does ISH have a single SPI interface?
+> >
+> ISH only a single SPI interface.
 
-Drop this, only reset controller drivers need to depend on
-RESET_CONTROLLER.
+Ok. So, does it mean I can take this patch as is?
 
-regards
-Philipp
+> > > in adln_soc_data for device id INTC1057. The pinctrl-upboard driver set
+> > > the correct pin function corresponding to these data.
+> >
+> > Note, I'm going to apply the rest two patches, this needs a clarification.
+> Ok, I've checked with Intel EDS document.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
