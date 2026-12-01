@@ -1,76 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796084048;
-	b=dTEBfmtCA1JmR9OuvJwn2RrwRQVvVD2z0JFBVnZQHojINCyXecwX4JpzNlKN3bXIoczf
-	 wvg7HN4mZpLOn6zYLJkSxmJEA8hDWx9GT8rQKo/suMKzIsTUDmEq1O/36JbRkndO+psAz
-	 P9nK2/18iZoUSSCVZhs9l5gfddwp03axx5erCzCA7W1cucr7fKrQtbXsPZ6dUt5DxtvLZ
-	 6nN3DFdSByPnFPxApC2iN1SgkkZ9k5Nw2NXyPFS9Y0E7Xg+TfjcD1M7SHlnJynXUNZHPA
-	 +VtVXBrftT6iLPeYPGU38eyq8nXsEfzCoEa+Ml+6AFhQX1bXcpKfSpo1VY+XwnVH3dQ==
+	t=1796084104;
+	b=ashJkyaWe5Jb6QSnsthVFt3bnxhUt+AFLhjknFEHFtltBxg6+GPmfzbAl3Rb3yZ8q5vd
+	 QSVzOpGUdDXKarNSxmFFcObjziL6I5x8WGDCqnAeNN91OcJYcwZ/X6FHH2705aP42ViWz
+	 +qXbOfw/8NL+hOknSa3zRyr0GExGkuAqj/fB4zpXnnguKXaRhDe6e3jySOV1diG6yQdd5
+	 x2R9YMYlNFLS1FPxYMUkkmsC629mvwr0n31t/GWy6tEn61VK7MG7df3qfBww7jY4OZ+IC
+	 rdxatp6TShsIgwMXexleLiXk+W5eTpOxw0nz/egZZDOg5unHtpEXT+yOC4+0HA8Yf4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796084048;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=ZpaPDsAiGxhLcxbsNjH+OS7rt9fiLKzcU5fp9TWjrhE=;
-	b=QBKdKxrPpzGYbJpaFT8I9khfR3kyu06xRonnwoVWEggE2jUbgt+otE1AsTuqBO+d5cy7
-	 0lBjrisYCd7aHh3ppONZoiV2vOBndUKJe3kwQrqcgO3g4Wm91bDbww+Vj/x7cp7EeNB+w
-	 8VceFK7w1RgSQ0+uCANLC/zVS4HgE6mWFVlleM/WD8U4wHnK3Z7Jr4xjfXAq5gjmKEeGD
-	 /adQRbGwSzEPoe+jcZhsopqb42O4rltqath6qkTyV7wDxNtRiA6BHFL7NY56JQGx6fzNO
-	 b3lnf1xUxn6i3YijET0zAQw6J1JptQ5cePV/Ym0fWyRXNExYN/mt/7vHVAev62HVrNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084104;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=GDl/7BRcz3F6lD4WXJew69lIrLbYXIeO9TtvJKDuy3edP1SdFqtMVUv3Eg8MPHeQEWUN
+	 5rqn+tmzQs3B+iEOGNAAo6SuPwej3UFRTKwsiiT1xNCHVPSYlUePg6bYuPdzJOYSenDY1
+	 ZSaFtdaogRaNRS1NUa6ailCkfGAzD/xB+8cTAQRv3PW75sOWM6yFo6upemX2RNf2tiwZh
+	 +iez4I5VboC8VBsINJ5ugAmUflNGgchApfEHdKWcTd4uoFkiaUFzAzg1YJCN2xoZE1Mdp
+	 QpZ2tZg+PIcGTsmaA+WIY22fqMTQFKW8b429Wqyu6/0NFnjXF+eKRmzKa7WG7vwhOGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IgCWQ331;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC31606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC31606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=GzM5fA26;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=wLSoLwXs;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 87D71606A329;
+	Tue,  1 Dec 2026 00:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87D71606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IgCWQ331
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796084047; x=1827620047;
-  h=date:from:to:cc:subject:message-id;
-  bh=ZpaPDsAiGxhLcxbsNjH+OS7rt9fiLKzcU5fp9TWjrhE=;
-  b=IgCWQ331knmReOVDBGbR1hq9kkGswTQl2BT98U8jvlN9ZFSLJjgt06Xc
-   pbCHjHLj4ZZeYkLsvtfUqYCP5JvCdLqDpXwICQXTkj6rWQYQwifP79wG7
-   8fGMAQmxBXfU82MTsyB8fVHIpKv/jCGinVFmyP0IoQ4c6EGCtRGQAVR9q
-   8dFrkKwUz8/U69rl3IhVurdBWHJNAm110MOY+6/rwLlm/mVX+34JqY/iB
-   GoXcW+vhyHKyO0OhraRvasxS7+AoX7xR4Bmm5Ow3YRb7zKoz6yCRGstyS
-   +Cm9sSAVetz21GE8vJz1VQTS7Xa2PDchGDYaWeRlTiwnVJ+nRs2d4Ff9o
-   A==;
-X-CSE-ConnectionGUID: d5QwMrNdR4y6zL5MFI4S0Q==
-X-CSE-MsgGUID: 12wGQUVwRy6/OrbS7t+vPg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4827152"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4827152"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:14:06 -0800
-X-CSE-ConnectionGUID: PJ+/qkOGSqCGxuPszmHwRg==
-X-CSE-MsgGUID: AlcpZ5ZUQa2qCG/Dzcfdew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13080927"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 30 Nov 2026 16:14:05 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYBVS-00000001bom-0lM7;
-	Tue, 01 Dec 2026 00:14:02 +0000
-Date: Tue, 01 Dec 2026 08:13:10 +0800
-From: kernel test robot <lkp@intel.com>
-To: "x86-ml" <x86@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [tip:sched:core] BUILD SUCCESS
- 74ce3843347b0fe192e9bf29f46e1a266515defa
-Message-ID: <20261201081310.bYz2hIUy-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=GzM5fA26;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=wLSoLwXs
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B10ERVI012808;
+	Tue, 1 Dec 2026 01:14:32 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id AF34F12030F;
+	Tue,  1 Dec 2026 01:14:22 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796084063; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=GzM5fA269fhhyqLkgNkVRrOZJmho2BmXYmcSlGfMlYDLvqGjVAu5gx79JQssuTl/Ul/n6X
+	RGrGVlmkC3/yf8Dg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796084063; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sI9RofJq10NDhYwg/a0HdQUGKrWQf+bu4k91Pa/0x7M=;
+	b=wLSoLwXsplADi8u2yxdLM1bf1pGse1sREom4CqlxhSMoI9rcC3raU8GhoOd8+wlsqL9af4
+	8g56NZl87PrgYksMhexrnXEW7R6GKA31uxCb8rvQw7ALIakdpbmZQFevXlNK1Ai8PkE1F+
+	xGouPGQEYkO9Ku2nYnEHF+UPbf5nX0ISpPl14zAUduyLf1M57yigUUk9cW4q9rqkqk9+MD
+	f65FCzmRjUJ7m96SFtCM3LQsEuStdXHYDUobR6bmclSbd41bba+/LFVlrIentzk7Lre1pg
+	jIz8wGj2VaHaZszj/h/GMiagyTC4LdyRl7ZT4R2Ad3R4N6DDJnGOG4xpQelfiQ==
+Date: Tue, 1 Dec 2026 01:14:21 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Justin Iurman <justin.iurman@gmail.com>,
+        Stefano Salsano
+ <stefano.salsano@uniroma2.it>,
+        Andrea Mayer <andrea@common-net.org>,
+        Andrea
+ Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+In-Reply-To: <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,724 +93,356 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched/core
-branch HEAD: 74ce3843347b0fe192e9bf29f46e1a266515defa  selftests/sched: Add a test for stuck forced idle under core scheduling
+On Thu, 26 Nov 2026 14:27:27 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-elapsed time: 790m
+Hi Hangbin,
+thanks for the v5, and for all the work across the versions.
 
-configs tested: 704
-configs skipped: 4
+The main points are on the commit message, setup_rt_unreachable() and
+the probe helper. The rest are smaller points.
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Teach the policy helpers about <nodeid:op:act> elements:
+>   - __get_srv6_node_id() and __get_srv6_adjacent_id() return the node
+>     and adjacent id
+>   - __get_srv6_rtcfg_act() extracts the action
+>   - __get_srv6_act_cfg() derives the End.X next hop (nh6)
+>   - __get_srv6_param() takes the behavior parameter (adjacency for
+>     End.X, 0 for End)
+>   - __get_srv6_func() picks the Function for an <act> <op> pair
+>   - build_csid()/get_rt_sid() encode the parameter and adjacency into
+>     the SIDs (e.g. fcbb:0:34a9:: is End.X on rt-3 towards rt-4)
+>   - __check_srv6_rtcfg() validates each element node against the
+>     behavior with a per-act regular expression
+>
+> Reuse the existing psp and next-csid,psp helpers for End.X, and add a
+> consumed-SRH test that inserts the extra SRH on the ingress router,
+> since the End.X policy forces the next hop.
+>
+> Install unreachable routes in table 90 for the next SID of each End.X
+> hop under test, so that a broken End.X that falls back to End fails the
+> lookup while a working End.X still forwards via nh6.
 
-tested configs:
-alpha                              allnoconfig    gcc-16.2.0
-alpha                             allyesconfig    gcc-16.2.0
-alpha                                defconfig    gcc-16.2.0
-alpha                 randconfig-2000-20261129    gcc-16.2.0
-alpha                 randconfig-2000-20261130    gcc-8.5.0
-alpha                 randconfig-2001-20261129    gcc-16.2.0
-alpha                 randconfig-2001-20261130    gcc-8.5.0
-alpha                 randconfig-2200-20261129    gcc-10.5.0 smatch
-alpha                 randconfig-2200-20261130    gcc-14.4.0 smatch
-alpha                randconfig-r2101-20261129    gcc-16.2.0 cocci
-alpha                randconfig-r2104-20261130    gcc-14     cocci
-alpha                randconfig-r2107-20261129    gcc-16.2.0 cocci
-alpha                randconfig-r2302-20261129    gcc-10.5.0 sparse
-alpha                randconfig-r2304-20261129    gcc-10.5.0 sparse
-alpha                randconfig-r2307-20261130    gcc-11.5.0 sparse
-alpha                randconfig-r2311-20261130    gcc-11.5.0 sparse
-arc                               allmodconfig    clang-24
-arc                                allnoconfig    gcc-16.2.0
-arc                               allyesconfig    clang-24
-arc                           axs103_defconfig    clang-17
-arc                                  defconfig    gcc-16.2.0
-arc                          haps_hs_defconfig    clang-17
-arc                         nsimosci_defconfig    clang-24
-arc                   randconfig-1000-20261201    clang-24
-arc                   randconfig-1001-20261201    clang-24
-arc                   randconfig-2000-20261129    gcc-10.5.0
-arc                   randconfig-2000-20261130    gcc-8.5.0
-arc                   randconfig-2001-20261129    gcc-10.5.0
-arc                   randconfig-2001-20261130    gcc-8.5.0
-arc                   randconfig-2002-20261129    gcc-10.5.0
-arc                   randconfig-2002-20261130    gcc-8.5.0
-arc                   randconfig-2003-20261129    gcc-10.5.0
-arc                   randconfig-2003-20261130    gcc-8.5.0
-arc                   randconfig-2004-20261129    gcc-10.5.0
-arc                   randconfig-2004-20261130    gcc-8.5.0
-arc                   randconfig-2005-20261129    gcc-10.5.0
-arc                   randconfig-2005-20261130    gcc-8.5.0
-arc                   randconfig-2200-20261129    gcc-10.5.0 smatch
-arc                   randconfig-2200-20261130    gcc-14.4.0 smatch
-arc                  randconfig-r2100-20261129    gcc-9.5.0  cocci
-arc                  randconfig-r2109-20261129    clang-17   cocci
-arc                  randconfig-r2110-20261129    gcc-14     cocci
-arc                  randconfig-r2111-20261129    gcc-14     cocci
-arc                  randconfig-r2300-20261129    gcc-14.4.0 sparse
-arc                  randconfig-r2302-20261129    gcc-13.5.0 sparse
-arc                  randconfig-r2302-20261130    gcc-11.5.0 sparse
-arc                  randconfig-r2303-20261129    gcc-14     sparse
-arc                  randconfig-r2306-20261129    clang-24   sparse
-arc                  randconfig-r2309-20261130    gcc-11.5.0 sparse
-arm                                allnoconfig    gcc-16.2.0
-arm                               allyesconfig    clang-24
-arm                         clps711x_defconfig    clang-24
-arm                                  defconfig    gcc-16.2.0
-arm                              mxs_defconfig    clang-17
-arm                   randconfig-1000-20261201    clang-24
-arm                   randconfig-1001-20261201    clang-24
-arm                   randconfig-1002-20261201    clang-24
-arm                   randconfig-1003-20261201    clang-24
-arm                   randconfig-2000-20261129    gcc-16.2.0
-arm                   randconfig-2000-20261130    gcc-8.5.0
-arm                   randconfig-2001-20261129    gcc-16.2.0
-arm                   randconfig-2001-20261130    gcc-8.5.0
-arm                   randconfig-2002-20261129    gcc-16.2.0
-arm                   randconfig-2002-20261130    gcc-8.5.0
-arm                   randconfig-2200-20261129    clang-17   smatch
-arm                   randconfig-2200-20261130    gcc-8.5.0  smatch
-arm                  randconfig-r2103-20261130    gcc-8.5.0  cocci
-arm                  randconfig-r2110-20261129    gcc-11.5.0 cocci
-arm                  randconfig-r2302-20261129    clang-22   sparse
-arm                  randconfig-r2302-20261130    gcc-8.5.0  sparse
-arm                  randconfig-r2304-20261130    gcc-11.5.0 sparse
-arm                  randconfig-r2305-20261129    gcc-13.5.0 sparse
-arm                  randconfig-r2305-20261129    gcc-14     sparse
-arm                  randconfig-r2306-20261130    gcc-11.5.0 sparse
-arm64                             allmodconfig    clang-24
-arm64                              allnoconfig    gcc-16.2.0
-arm64                                defconfig    gcc-16.2.0
-arm64                 randconfig-1000-20261201    gcc-16.2.0
-arm64                 randconfig-1001-20261201    gcc-16.2.0
-arm64                 randconfig-1002-20261201    gcc-16.2.0
-arm64                 randconfig-1003-20261201    gcc-16.2.0
-arm64                 randconfig-2000-20261129    gcc-16.2.0
-arm64                 randconfig-2000-20261130    gcc-8.5.0
-arm64                 randconfig-2001-20261129    gcc-16.2.0
-arm64                 randconfig-2001-20261130    gcc-8.5.0
-arm64                 randconfig-2002-20261129    gcc-16.2.0
-arm64                 randconfig-2002-20261130    gcc-8.5.0
-arm64                 randconfig-2200-20261129    gcc-13.5.0 smatch
-arm64                 randconfig-2200-20261130    gcc-13.5.0 smatch
-arm64                randconfig-r2102-20261129    gcc-11.5.0 cocci
-arm64                randconfig-r2103-20261129    gcc-9.5.0  cocci
-arm64                randconfig-r2106-20261129    clang-20   cocci
-arm64                randconfig-r2107-20261130    clang-22   cocci
-arm64                randconfig-r2107-20261130    gcc-11.5.0 cocci
-arm64                randconfig-r2108-20261130    gcc-8.5.0  cocci
-arm64                randconfig-r2109-20261129    gcc-8.5.0  cocci
-arm64                randconfig-r2111-20261129    gcc-8.5.0  cocci
-arm64                randconfig-r2300-20261129    gcc-8.5.0  sparse
-arm64                randconfig-r2301-20261129    gcc-8.5.0  sparse
-arm64                randconfig-r2309-20261129    clang-24   sparse
-arm64                randconfig-r2310-20261129    clang-24   sparse
-csky                              allmodconfig    gcc-16.2.0
-csky                               allnoconfig    gcc-16.2.0
-csky                                 defconfig    gcc-16.2.0
-csky                  randconfig-1000-20261201    gcc-16.2.0
-csky                  randconfig-1001-20261201    gcc-16.2.0
-csky                  randconfig-2000-20261129    gcc-16.2.0
-csky                  randconfig-2000-20261130    gcc-8.5.0
-csky                  randconfig-2001-20261129    gcc-16.2.0
-csky                  randconfig-2001-20261130    gcc-8.5.0
-csky                  randconfig-2200-20261129    gcc-16.2.0 smatch
-csky                  randconfig-2200-20261130    gcc-16.2.0 smatch
-csky                 randconfig-r2101-20261129    gcc-16.2.0 cocci
-csky                 randconfig-r2101-20261129    gcc-9.5.0  cocci
-csky                 randconfig-r2102-20261129    gcc-8.5.0  cocci
-csky                 randconfig-r2104-20261129    gcc-9.5.0  cocci
-csky                 randconfig-r2105-20261129    gcc-16.2.0 cocci
-csky                 randconfig-r2106-20261129    gcc-8.5.0  cocci
-csky                 randconfig-r2107-20261129    clang-17   cocci
-csky                 randconfig-r2107-20261129    clang-20   cocci
-csky                 randconfig-r2109-20261129    gcc-14     cocci
-csky                 randconfig-r2110-20261129    gcc-16.2.0 cocci
-csky                 randconfig-r2304-20261130    gcc-8.5.0  sparse
-csky                 randconfig-r2307-20261129    clang-24   sparse
-hexagon                           allmodconfig    gcc-16.2.0
-hexagon                            allnoconfig    gcc-16.2.0
-hexagon                              defconfig    gcc-16.2.0
-hexagon               randconfig-1000-20261201    gcc-9.5.0
-hexagon               randconfig-1001-20261201    gcc-9.5.0
-hexagon               randconfig-2000-20261129    gcc-16.2.0
-hexagon               randconfig-2000-20261130    gcc-8.5.0
-hexagon               randconfig-2001-20261129    gcc-16.2.0
-hexagon               randconfig-2001-20261130    gcc-8.5.0
-hexagon               randconfig-2200-20261129    clang-20   smatch
-hexagon               randconfig-2200-20261130    clang-19   smatch
-hexagon              randconfig-r2102-20261129    gcc-12     cocci
-hexagon              randconfig-r2104-20261129    gcc-16.2.0 cocci
-hexagon              randconfig-r2106-20261130    clang-22   cocci
-hexagon              randconfig-r2107-20261130    gcc-8.5.0  cocci
-hexagon              randconfig-r2109-20261129    gcc-11.5.0 cocci
-hexagon              randconfig-r2110-20261129    gcc-8.5.0  cocci
-hexagon              randconfig-r2301-20261130    gcc-8.5.0  sparse
-hexagon              randconfig-r2304-20261130    clang-24   sparse
-hexagon              randconfig-r2305-20261129    clang-22   sparse
-hexagon              randconfig-r2306-20261129    clang-17   sparse
-hexagon              randconfig-r2307-20261129    clang-20   sparse
-hexagon              randconfig-r2308-20261129    gcc-11.5.0 sparse
-hexagon              randconfig-r2308-20261129    gcc-14     sparse
-hexagon              randconfig-r2308-20261130    gcc-11.5.0 sparse
-hexagon              randconfig-r2308-20261130    gcc-12.5.0 sparse
-hexagon              randconfig-r2309-20261129    gcc-15.3.0 sparse
-hexagon              randconfig-r2311-20261130    gcc-11.5.0 sparse
-i386                              allmodconfig    clang-22
-i386                               allnoconfig    gcc-16.2.0
-i386                              allyesconfig    clang-22
-i386        buildonly-randconfig-1000-20261201    clang-22
-i386        buildonly-randconfig-1001-20261201    clang-22
-i386        buildonly-randconfig-1002-20261201    clang-22
-i386        buildonly-randconfig-1003-20261201    clang-22
-i386        buildonly-randconfig-1004-20261201    clang-22
-i386        buildonly-randconfig-1005-20261201    clang-22
-i386                                 defconfig    gcc-16.2.0
-i386                  randconfig-1000-20261201    clang-22
-i386                  randconfig-1001-20261201    clang-22
-i386                  randconfig-1002-20261201    clang-22
-i386                  randconfig-1003-20261201    clang-22
-i386                  randconfig-1004-20261201    clang-22
-i386                  randconfig-1005-20261201    clang-22
-i386                  randconfig-1006-20261201    clang-22
-i386                  randconfig-2000-20261129    gcc-14
-i386                  randconfig-2000-20261130    gcc-14
-i386                  randconfig-2001-20261129    gcc-14
-i386                  randconfig-2001-20261130    gcc-14
-i386                  randconfig-2002-20261129    gcc-14
-i386                  randconfig-2002-20261130    gcc-14
-i386                  randconfig-2003-20261129    gcc-14
-i386                  randconfig-2003-20261130    gcc-14
-i386                  randconfig-2004-20261129    gcc-14
-i386                  randconfig-2004-20261130    gcc-14
-i386                  randconfig-2005-20261129    gcc-14
-i386                  randconfig-2005-20261130    gcc-14
-i386                  randconfig-2100-20261129    gcc-14     cocci
-i386                  randconfig-2100-20261130    clang-22   cocci
-i386                  randconfig-2101-20261129    gcc-14     cocci
-i386                  randconfig-2101-20261130    clang-22   cocci
-i386                  randconfig-2102-20261129    gcc-14     cocci
-i386                  randconfig-2102-20261130    clang-22   cocci
-i386                  randconfig-2103-20261129    gcc-14     cocci
-i386                  randconfig-2103-20261130    clang-22   cocci
-i386                  randconfig-2104-20261129    gcc-14     cocci
-i386                  randconfig-2104-20261130    clang-22   cocci
-i386                  randconfig-2105-20261129    gcc-14     cocci
-i386                  randconfig-2105-20261130    clang-22   cocci
-i386                  randconfig-2200-20261129    gcc-14     smatch
-i386                  randconfig-2200-20261130    gcc-14     smatch
-i386                  randconfig-2300-20261129    clang-22   sparse
-i386                  randconfig-2300-20261130    clang-22   sparse
-i386                  randconfig-2301-20261129    clang-22   sparse
-i386                  randconfig-2301-20261130    clang-22   sparse
-i386                  randconfig-2302-20261129    clang-22   sparse
-i386                  randconfig-2302-20261130    clang-22   sparse
-i386                 randconfig-r2100-20261129    gcc-11.5.0 cocci
-i386                 randconfig-r2100-20261130    gcc-14     cocci
-i386                 randconfig-r2101-20261130    gcc-14     cocci
-i386                 randconfig-r2102-20261129    gcc-16.2.0 cocci
-i386                 randconfig-r2102-20261129    gcc-9.5.0  cocci
-i386                 randconfig-r2106-20261129    gcc-14     cocci
-i386                 randconfig-r2110-20261129    clang-20   cocci
-i386                 randconfig-r2300-20261129    clang-22   sparse
-i386                 randconfig-r2303-20261129    gcc-16.2.0 sparse
-i386                 randconfig-r2303-20261130    clang-24   sparse
-i386                 randconfig-r2306-20261129    gcc-11.5.0 sparse
-i386                 randconfig-r2306-20261130    gcc-12.5.0 sparse
-i386                 randconfig-r2309-20261129    clang-20   sparse
-loongarch                         allmodconfig    clang-24
-loongarch                          allnoconfig    gcc-16.2.0
-loongarch                            defconfig    clang-24
-loongarch             randconfig-1000-20261201    gcc-9.5.0
-loongarch             randconfig-1001-20261201    gcc-9.5.0
-loongarch             randconfig-2000-20261129    gcc-15.3.0
-loongarch             randconfig-2000-20261130    gcc-10.5.0
-loongarch             randconfig-2001-20261129    gcc-15.3.0
-loongarch             randconfig-2001-20261130    gcc-10.5.0
-loongarch             randconfig-2200-20261129    gcc-16.2.0 smatch
-loongarch             randconfig-2200-20261130    gcc-16.2.0 smatch
-loongarch            randconfig-r2106-20261129    gcc-16.2.0 cocci
-loongarch            randconfig-r2107-20261129    gcc-14     cocci
-loongarch            randconfig-r2108-20261129    clang-20   cocci
-loongarch            randconfig-r2111-20261129    gcc-16.2.0 cocci
-loongarch            randconfig-r2300-20261129    gcc-13.5.0 sparse
-loongarch            randconfig-r2300-20261130    clang-24   sparse
-loongarch            randconfig-r2301-20261129    clang-22   sparse
-loongarch            randconfig-r2303-20261129    gcc-13.5.0 sparse
-loongarch            randconfig-r2304-20261129    gcc-14     sparse
-loongarch            randconfig-r2305-20261129    gcc-10.5.0 sparse
-loongarch            randconfig-r2306-20261129    gcc-15.3.0 sparse
-loongarch            randconfig-r2310-20261130    gcc-11.5.0 sparse
-loongarch            randconfig-r2310-20261130    gcc-15.3.0 sparse
-m68k                              allmodconfig    gcc-16.2.0
-m68k                               allnoconfig    gcc-16.2.0
-m68k                              allyesconfig    clang-24
-m68k                                 defconfig    clang-24
-m68k                           multi_defconfig    gcc-16.2.0
-m68k                  randconfig-2000-20261129    gcc-16.2.0
-m68k                  randconfig-2000-20261130    gcc-8.5.0
-m68k                  randconfig-2001-20261129    gcc-16.2.0
-m68k                  randconfig-2001-20261130    gcc-8.5.0
-m68k                  randconfig-2200-20261129    gcc-8.5.0  smatch
-m68k                  randconfig-2200-20261130    gcc-11.5.0 smatch
-m68k                 randconfig-r2104-20261130    gcc-14     cocci
-m68k                 randconfig-r2104-20261130    gcc-8.5.0  cocci
-m68k                 randconfig-r2106-20261130    gcc-8.5.0  cocci
-m68k                 randconfig-r2108-20261129    gcc-8.5.0  cocci
-m68k                 randconfig-r2110-20261130    gcc-11.5.0 cocci
-m68k                 randconfig-r2111-20261130    gcc-11.5.0 cocci
-m68k                 randconfig-r2300-20261129    gcc-10.5.0 sparse
-m68k                 randconfig-r2300-20261130    gcc-11.5.0 sparse
-m68k                 randconfig-r2303-20261130    gcc-11.5.0 sparse
-m68k                 randconfig-r2303-20261130    gcc-8.5.0  sparse
-m68k                 randconfig-r2304-20261129    gcc-13.5.0 sparse
-m68k                 randconfig-r2304-20261129    gcc-14.4.0 sparse
-m68k                 randconfig-r2305-20261129    gcc-14.4.0 sparse
-m68k                 randconfig-r2305-20261129    gcc-8.5.0  sparse
-m68k                 randconfig-r2307-20261129    gcc-14     sparse
-m68k                            virt_defconfig    gcc-16.2.0
-microblaze                         allnoconfig    gcc-16.2.0
-microblaze                        allyesconfig    gcc-16.2.0
-microblaze                           defconfig    clang-24
-microblaze            randconfig-2000-20261129    gcc-16.2.0
-microblaze            randconfig-2000-20261130    gcc-8.5.0
-microblaze            randconfig-2001-20261129    gcc-16.2.0
-microblaze            randconfig-2001-20261130    gcc-8.5.0
-microblaze            randconfig-2200-20261129    gcc-8.5.0  smatch
-microblaze            randconfig-2200-20261130    gcc-14.4.0 smatch
-microblaze           randconfig-r2101-20261130    gcc-9.5.0  cocci
-microblaze           randconfig-r2102-20261129    gcc-9.5.0  cocci
-microblaze           randconfig-r2107-20261129    clang-24   cocci
-microblaze           randconfig-r2107-20261129    gcc-8.5.0  cocci
-microblaze           randconfig-r2107-20261130    gcc-16.2.0 cocci
-microblaze           randconfig-r2308-20261129    gcc-15.3.0 sparse
-mips                              allmodconfig    gcc-16.2.0
-mips                               allnoconfig    gcc-16.2.0
-mips                              allyesconfig    gcc-16.2.0
-mips                           ath25_defconfig    clang-24
-mips                   cavium_octeon_defconfig    gcc-16.2.0
-mips                       fuloong2e_defconfig    gcc-16.2.0
-mips                            gcw0_defconfig    gcc-16.2.0
-mips                   maltasmvp_eva_defconfig    gcc-16.2.0
-mips                  randconfig-2000-20261129    gcc-16.2.0
-mips                  randconfig-2000-20261130    gcc-16.2.0
-mips                  randconfig-2001-20261129    gcc-16.2.0
-mips                  randconfig-2001-20261130    gcc-16.2.0
-mips                  randconfig-2002-20261129    gcc-16.2.0
-mips                  randconfig-2002-20261130    gcc-16.2.0
-mips                  randconfig-2200-20261129    gcc-12.5.0 smatch
-mips                  randconfig-2200-20261130    clang-20   smatch
-mips                 randconfig-r2102-20261129    gcc-15.3.0 cocci
-mips                 randconfig-r2102-20261130    gcc-14     cocci
-mips                 randconfig-r2102-20261130    gcc-8.5.0  cocci
-mips                 randconfig-r2108-20261129    clang-24   cocci
-mips                 randconfig-r2109-20261129    gcc-9.5.0  cocci
-mips                 randconfig-r2109-20261130    clang-22   cocci
-mips                 randconfig-r2300-20261129    gcc-13.5.0 sparse
-mips                 randconfig-r2302-20261129    gcc-8.5.0  sparse
-mips                 randconfig-r2304-20261129    clang-22   sparse
-mips                 randconfig-r2305-20261130    gcc-8.5.0  sparse
-mips                 randconfig-r2307-20261129    clang-17   sparse
-mips                 randconfig-r2307-20261130    gcc-11.5.0 sparse
-mips                 randconfig-r2308-20261129    clang-24   sparse
-mips                 randconfig-r2310-20261129    clang-20   sparse
-mips                    sb1250_swarm_defconfig    gcc-16.2.0
-nios2                             allmodconfig    clang-20
-nios2                              allnoconfig    clang-24
-nios2                                defconfig    clang-24
-nios2                 randconfig-1000-20261201    gcc-9.5.0
-nios2                 randconfig-1001-20261201    gcc-9.5.0
-nios2                 randconfig-2000-20261129    gcc-15.3.0
-nios2                 randconfig-2000-20261130    gcc-10.5.0
-nios2                 randconfig-2001-20261129    gcc-15.3.0
-nios2                 randconfig-2001-20261130    gcc-10.5.0
-nios2                 randconfig-2200-20261129    gcc-8.5.0  smatch
-nios2                 randconfig-2200-20261130    gcc-11.5.0 smatch
-nios2                randconfig-r2100-20261129    gcc-16.2.0 cocci
-nios2                randconfig-r2105-20261129    gcc-11.5.0 cocci
-nios2                randconfig-r2105-20261130    gcc-14     cocci
-nios2                randconfig-r2105-20261130    gcc-8.5.0  cocci
-nios2                randconfig-r2109-20261130    gcc-16.2.0 cocci
-nios2                randconfig-r2109-20261130    gcc-8.5.0  cocci
-nios2                randconfig-r2110-20261130    gcc-8.5.0  cocci
-nios2                randconfig-r2111-20261129    gcc-9.5.0  cocci
-nios2                randconfig-r2306-20261129    clang-20   sparse
-nios2                randconfig-r2309-20261129    gcc-11.5.0 sparse
-openrisc                          allmodconfig    clang-20
-openrisc                           allnoconfig    clang-24
-openrisc                             defconfig    gcc-16.2.0
-openrisc                   or1klitex_defconfig    clang-17
-openrisc                   or1klitex_defconfig    gcc-16.2.0
-openrisc              randconfig-2000-20261129    gcc-16.2.0
-openrisc              randconfig-2000-20261130    gcc-16.2.0
-openrisc              randconfig-2001-20261129    gcc-16.2.0
-openrisc              randconfig-2001-20261130    gcc-16.2.0
-openrisc              randconfig-2002-20261129    gcc-16.2.0
-openrisc              randconfig-2002-20261130    gcc-16.2.0
-openrisc              randconfig-2200-20261129    gcc-16.2.0 smatch
-openrisc              randconfig-2200-20261130    gcc-16.2.0 smatch
-openrisc             randconfig-r2100-20261129    gcc-12     cocci
-openrisc             randconfig-r2101-20261129    gcc-15.3.0 cocci
-openrisc             randconfig-r2101-20261129    gcc-9.5.0  cocci
-openrisc             randconfig-r2101-20261130    gcc-14     cocci
-openrisc             randconfig-r2102-20261129    gcc-16.2.0 cocci
-openrisc             randconfig-r2103-20261129    gcc-11.5.0 cocci
-openrisc             randconfig-r2105-20261129    gcc-9.5.0  cocci
-openrisc             randconfig-r2108-20261129    gcc-11.5.0 cocci
-openrisc             randconfig-r2111-20261129    clang-24   cocci
-openrisc             randconfig-r2111-20261129    gcc-11.5.0 cocci
-openrisc             randconfig-r2302-20261129    gcc-14.4.0 sparse
-openrisc             randconfig-r2302-20261129    gcc-16.2.0 sparse
-openrisc             randconfig-r2306-20261130    gcc-11.5.0 sparse
-openrisc             randconfig-r2310-20261129    gcc-11.5.0 sparse
-parisc                            alldefconfig    gcc-16.2.0
-parisc                            allmodconfig    gcc-16.2.0
-parisc                             allnoconfig    clang-24
-parisc                            allyesconfig    clang-17
-parisc                               defconfig    gcc-16.2.0
-parisc                randconfig-1000-20261201    gcc-12.5.0
-parisc                randconfig-1001-20261201    gcc-12.5.0
-parisc                randconfig-2000-20261129    gcc-15.3.0
-parisc                randconfig-2000-20261130    gcc-10.5.0
-parisc                randconfig-2001-20261129    gcc-15.3.0
-parisc                randconfig-2001-20261130    gcc-10.5.0
-parisc                randconfig-2200-20261129    gcc-12.5.0 smatch
-parisc               randconfig-r2105-20261129    gcc-8.5.0  cocci
-parisc               randconfig-r2105-20261129    gcc-9.5.0  cocci
-parisc               randconfig-r2106-20261130    gcc-11.5.0 cocci
-parisc               randconfig-r2109-20261129    gcc-16.2.0 cocci
-parisc               randconfig-r2110-20261129    clang-17   cocci
-parisc               randconfig-r2301-20261129    gcc-16.2.0 sparse
-parisc               randconfig-r2309-20261130    gcc-15.3.0 sparse
-parisc64                             defconfig    clang-24
-powerpc                           allmodconfig    gcc-16.2.0
-powerpc                            allnoconfig    clang-24
-powerpc                        ebony_defconfig    clang-17
-powerpc                      ep8248e_defconfig    clang-24
-powerpc                         icon_defconfig    gcc-16.2.0
-powerpc                  linkstation_defconfig    gcc-16.2.0
-powerpc                  mpc8313_rdb_defconfig    gcc-16.2.0
-powerpc                     mvme5100_defconfig    gcc-16.2.0
-powerpc                       pmac32_defconfig    clang-24
-powerpc                        ppc64_defconfig    clang-24
-powerpc               randconfig-1000-20261201    gcc-12.5.0
-powerpc               randconfig-1001-20261201    gcc-12.5.0
-powerpc               randconfig-2000-20261129    gcc-13.5.0
-powerpc               randconfig-2000-20261130    gcc-11.5.0
-powerpc               randconfig-2001-20261129    gcc-13.5.0
-powerpc               randconfig-2001-20261130    gcc-11.5.0
-powerpc               randconfig-2002-20261129    gcc-13.5.0
-powerpc               randconfig-2002-20261130    gcc-11.5.0
-powerpc               randconfig-2200-20261130    clang-24   smatch
-powerpc              randconfig-r2100-20261129    gcc-15.3.0 cocci
-powerpc              randconfig-r2101-20261129    gcc-8.5.0  cocci
-powerpc              randconfig-r2103-20261130    gcc-14     cocci
-powerpc              randconfig-r2105-20261130    gcc-14     cocci
-powerpc              randconfig-r2105-20261130    gcc-9.5.0  cocci
-powerpc              randconfig-r2108-20261129    clang-17   cocci
-powerpc              randconfig-r2301-20261130    gcc-11.5.0 sparse
-powerpc              randconfig-r2303-20261129    gcc-8.5.0  sparse
-powerpc              randconfig-r2305-20261130    gcc-11.5.0 sparse
-powerpc              randconfig-r2306-20261130    gcc-15.3.0 sparse
-powerpc              randconfig-r2308-20261129    clang-20   sparse
-powerpc              randconfig-r2311-20261129    gcc-11.5.0 sparse
-powerpc                   storcenter_defconfig    clang-24
-powerpc                      taishan_defconfig    clang-17
-powerpc                         warp_defconfig    gcc-16.2.0
-powerpc64             randconfig-1000-20261201    gcc-12.5.0
-powerpc64             randconfig-1001-20261201    gcc-12.5.0
-powerpc64             randconfig-2000-20261129    gcc-13.5.0
-powerpc64             randconfig-2000-20261130    gcc-11.5.0
-powerpc64             randconfig-2001-20261129    gcc-13.5.0
-powerpc64             randconfig-2001-20261130    gcc-11.5.0
-powerpc64             randconfig-2002-20261129    gcc-13.5.0
-powerpc64             randconfig-2002-20261130    gcc-11.5.0
-powerpc64             randconfig-2200-20261129    clang-24   smatch
-powerpc64             randconfig-2200-20261130    gcc-10.5.0 smatch
-powerpc64            randconfig-r2103-20261129    gcc-11.5.0 cocci
-powerpc64            randconfig-r2104-20261129    gcc-11.5.0 cocci
-powerpc64            randconfig-r2104-20261129    gcc-12     cocci
-powerpc64            randconfig-r2108-20261129    gcc-9.5.0  cocci
-powerpc64            randconfig-r2300-20261130    gcc-8.5.0  sparse
-powerpc64            randconfig-r2301-20261129    gcc-10.5.0 sparse
-powerpc64            randconfig-r2301-20261129    gcc-13.5.0 sparse
-powerpc64            randconfig-r2303-20261129    gcc-10.5.0 sparse
-powerpc64            randconfig-r2308-20261129    clang-17   sparse
-powerpc64            randconfig-r2310-20261130    gcc-11.5.0 sparse
-riscv                             allmodconfig    clang-24
-riscv                              allnoconfig    clang-24
-riscv                             allyesconfig    clang-24
-riscv                                defconfig    gcc-16.2.0
-riscv                 randconfig-1000-20261201    gcc-16.2.0
-riscv                 randconfig-1001-20261201    gcc-16.2.0
-riscv                 randconfig-2000-20261129    gcc-13.5.0
-riscv                 randconfig-2000-20261130    gcc-15.3.0
-riscv                 randconfig-2001-20261129    gcc-13.5.0
-riscv                 randconfig-2001-20261130    gcc-15.3.0
-riscv                 randconfig-2002-20261129    gcc-13.5.0
-riscv                 randconfig-2002-20261130    gcc-15.3.0
-riscv                 randconfig-2003-20261129    gcc-13.5.0
-riscv                 randconfig-2003-20261130    gcc-15.3.0
-riscv                 randconfig-2004-20261129    gcc-13.5.0
-riscv                 randconfig-2004-20261130    gcc-15.3.0
-riscv                 randconfig-2005-20261129    gcc-13.5.0
-riscv                 randconfig-2005-20261130    gcc-15.3.0
-riscv                 randconfig-2200-20261129    clang-24   smatch
-riscv                 randconfig-2200-20261130    gcc-8.5.0  smatch
-riscv                randconfig-r2100-20261129    gcc-8.5.0  cocci
-riscv                randconfig-r2102-20261129    gcc-11.5.0 cocci
-riscv                randconfig-r2103-20261129    gcc-12     cocci
-riscv                randconfig-r2103-20261129    gcc-16.2.0 cocci
-riscv                randconfig-r2104-20261129    gcc-8.5.0  cocci
-riscv                randconfig-r2105-20261129    gcc-15.3.0 cocci
-riscv                randconfig-r2106-20261129    clang-24   cocci
-riscv                randconfig-r2106-20261129    gcc-8.5.0  cocci
-riscv                randconfig-r2108-20261129    gcc-8.5.0  cocci
-riscv                randconfig-r2111-20261129    gcc-8.5.0  cocci
-riscv                randconfig-r2111-20261130    gcc-8.5.0  cocci
-riscv                randconfig-r2300-20261129    gcc-16.2.0 sparse
-riscv                randconfig-r2301-20261129    gcc-14     sparse
-riscv                randconfig-r2302-20261130    clang-24   sparse
-riscv                randconfig-r2309-20261129    clang-17   sparse
-riscv                randconfig-r2311-20261129    clang-24   sparse
-riscv                randconfig-r2311-20261130    gcc-12.5.0 sparse
-s390                              allmodconfig    clang-17
-s390                               allnoconfig    clang-24
-s390                              allyesconfig    gcc-16.2.0
-s390                                 defconfig    gcc-16.2.0
-s390                  randconfig-1000-20261201    gcc-16.2.0
-s390                  randconfig-1001-20261201    gcc-16.2.0
-s390                  randconfig-2000-20261129    gcc-13.5.0
-s390                  randconfig-2000-20261130    gcc-8.5.0
-s390                  randconfig-2001-20261129    gcc-13.5.0
-s390                  randconfig-2001-20261130    gcc-8.5.0
-s390                  randconfig-2002-20261129    gcc-13.5.0
-s390                  randconfig-2002-20261130    gcc-8.5.0
-s390                  randconfig-2003-20261129    gcc-13.5.0
-s390                  randconfig-2003-20261130    gcc-8.5.0
-s390                  randconfig-2004-20261129    gcc-13.5.0
-s390                  randconfig-2004-20261130    gcc-8.5.0
-s390                  randconfig-2005-20261129    gcc-13.5.0
-s390                  randconfig-2005-20261130    gcc-8.5.0
-s390                  randconfig-2200-20261129    clang-24   smatch
-s390                  randconfig-2200-20261130    gcc-11.5.0 smatch
-s390                 randconfig-r2100-20261129    gcc-11.5.0 cocci
-s390                 randconfig-r2100-20261130    gcc-8.5.0  cocci
-s390                 randconfig-r2101-20261129    gcc-11.5.0 cocci
-s390                 randconfig-r2102-20261130    gcc-9.5.0  cocci
-s390                 randconfig-r2104-20261129    gcc-15.3.0 cocci
-s390                 randconfig-r2106-20261129    clang-17   cocci
-s390                 randconfig-r2110-20261130    gcc-16.2.0 cocci
-s390                 randconfig-r2111-20261129    clang-17   cocci
-s390                 randconfig-r2111-20261130    gcc-16.2.0 cocci
-s390                 randconfig-r2301-20261130    clang-24   sparse
-s390                 randconfig-r2305-20261129    gcc-13.5.0 sparse
-s390                 randconfig-r2308-20261130    gcc-11.5.0 sparse
-s390                 randconfig-r2308-20261130    gcc-15.3.0 sparse
-s390                 randconfig-r2311-20261129    gcc-15.3.0 sparse
-sh                                allmodconfig    gcc-16.2.0
-sh                                 allnoconfig    clang-24
-sh                                allyesconfig    clang-17
-sh                          ap325rxa_defconfig    clang-17
-sh                                   defconfig    gcc-14
-sh                           lboxre2_defconfig    gcc-16.2.0
-sh                             migor_defconfig    gcc-16.2.0
-sh                    randconfig-1000-20261201    gcc-16.2.0
-sh                    randconfig-1001-20261201    gcc-16.2.0
-sh                    randconfig-2000-20261129    gcc-16.2.0
-sh                    randconfig-2000-20261130    gcc-16.2.0
-sh                    randconfig-2001-20261129    gcc-16.2.0
-sh                    randconfig-2001-20261130    gcc-16.2.0
-sh                    randconfig-2002-20261129    gcc-16.2.0
-sh                    randconfig-2002-20261130    gcc-16.2.0
-sh                    randconfig-2003-20261129    gcc-16.2.0
-sh                    randconfig-2003-20261130    gcc-16.2.0
-sh                    randconfig-2004-20261129    gcc-16.2.0
-sh                    randconfig-2004-20261130    gcc-16.2.0
-sh                    randconfig-2005-20261129    gcc-16.2.0
-sh                    randconfig-2005-20261130    gcc-16.2.0
-sh                    randconfig-2200-20261129    gcc-10.5.0 smatch
-sh                    randconfig-2200-20261130    gcc-16.2.0 smatch
-sh                   randconfig-r2100-20261129    gcc-16.2.0 cocci
-sh                   randconfig-r2100-20261129    gcc-9.5.0  cocci
-sh                   randconfig-r2100-20261130    gcc-9.5.0  cocci
-sh                   randconfig-r2104-20261129    gcc-11.5.0 cocci
-sh                   randconfig-r2108-20261130    clang-22   cocci
-sh                   randconfig-r2110-20261129    gcc-8.5.0  cocci
-sh                   randconfig-r2110-20261129    gcc-9.5.0  cocci
-sh                   randconfig-r2110-20261130    clang-22   cocci
-sh                   randconfig-r2301-20261129    gcc-13.5.0 sparse
-sh                   randconfig-r2304-20261129    gcc-13.5.0 sparse
-sh                   randconfig-r2306-20261129    gcc-14     sparse
-sh                   randconfig-r2307-20261130    gcc-12.5.0 sparse
-sh                   randconfig-r2310-20261129    clang-17   sparse
-sh                   randconfig-r2310-20261129    gcc-15.3.0 sparse
-sh                           rsk7269_defconfig    clang-24
-sparc                              allnoconfig    clang-24
-sparc                                defconfig    gcc-16.2.0
-sparc                 randconfig-1000-20261201    gcc-14
-sparc                 randconfig-1001-20261201    gcc-14
-sparc                 randconfig-2000-20261129    clang-24
-sparc                 randconfig-2000-20261130    clang-22
-sparc                 randconfig-2001-20261129    clang-24
-sparc                 randconfig-2001-20261130    clang-22
-sparc                 randconfig-2200-20261129    gcc-16.2.0 smatch
-sparc                 randconfig-2200-20261130    gcc-14.4.0 smatch
-sparc                randconfig-r2104-20261129    gcc-16.2.0 cocci
-sparc                randconfig-r2105-20261129    gcc-16.2.0 cocci
-sparc                randconfig-r2106-20261129    gcc-9.5.0  cocci
-sparc                randconfig-r2108-20261130    gcc-16.2.0 cocci
-sparc                randconfig-r2109-20261129    clang-24   cocci
-sparc                randconfig-r2300-20261129    gcc-14     sparse
-sparc                randconfig-r2305-20261129    gcc-16.2.0 sparse
-sparc                randconfig-r2305-20261130    clang-24   sparse
-sparc                randconfig-r2309-20261130    gcc-11.5.0 sparse
-sparc                randconfig-r2309-20261130    gcc-12.5.0 sparse
-sparc64                           allmodconfig    clang-20
-sparc64                              defconfig    gcc-14
-sparc64               randconfig-1000-20261201    gcc-14
-sparc64               randconfig-1001-20261201    gcc-14
-sparc64               randconfig-2000-20261129    clang-24
-sparc64               randconfig-2000-20261130    clang-22
-sparc64               randconfig-2001-20261129    clang-24
-sparc64               randconfig-2001-20261130    clang-22
-sparc64               randconfig-2200-20261129    gcc-15.3.0 smatch
-sparc64               randconfig-2200-20261130    clang-24   smatch
-sparc64              randconfig-r2107-20261129    gcc-11.5.0 cocci
-sparc64              randconfig-r2107-20261129    gcc-8.5.0  cocci
-sparc64              randconfig-r2109-20261129    gcc-8.5.0  cocci
-sparc64              randconfig-r2109-20261130    gcc-11.5.0 cocci
-sparc64              randconfig-r2111-20261129    clang-20   cocci
-sparc64              randconfig-r2303-20261129    gcc-14.4.0 sparse
-sparc64              randconfig-r2307-20261129    gcc-11.5.0 sparse
-sparc64              randconfig-r2307-20261130    gcc-11.5.0 sparse
-sparc64              randconfig-r2310-20261129    gcc-14     sparse
-sparc64              randconfig-r2311-20261129    clang-20   sparse
-um                                alldefconfig    clang-17
-um                                allmodconfig    clang-17
-um                                 allnoconfig    clang-24
-um                                allyesconfig    gcc-16.2.0
-um                                   defconfig    gcc-14
-um                              i386_defconfig    gcc-14
-um                    randconfig-1000-20261201    gcc-14
-um                    randconfig-1001-20261201    gcc-14
-um                    randconfig-2000-20261129    clang-24
-um                    randconfig-2000-20261130    clang-22
-um                    randconfig-2001-20261129    clang-24
-um                    randconfig-2001-20261130    clang-22
-um                    randconfig-2200-20261129    gcc-14     smatch
-um                    randconfig-2200-20261130    clang-17   smatch
-um                   randconfig-r2101-20261129    gcc-12     cocci
-um                   randconfig-r2101-20261130    gcc-8.5.0  cocci
-um                   randconfig-r2103-20261129    gcc-15.3.0 cocci
-um                   randconfig-r2103-20261129    gcc-9.5.0  cocci
-um                   randconfig-r2103-20261130    gcc-9.5.0  cocci
-um                   randconfig-r2104-20261130    gcc-9.5.0  cocci
-um                   randconfig-r2105-20261129    gcc-12     cocci
-um                   randconfig-r2302-20261129    gcc-14     sparse
-um                   randconfig-r2303-20261129    clang-22   sparse
-um                   randconfig-r2304-20261129    gcc-8.5.0  sparse
-um                   randconfig-r2306-20261130    gcc-11.5.0 sparse
-um                            x86_64_defconfig    gcc-14
-x86_64                            allmodconfig    clang-22
-x86_64                             allnoconfig    clang-24
-x86_64                            allyesconfig    clang-22
-x86_64      buildonly-randconfig-1000-20261201    clang-22
-x86_64      buildonly-randconfig-1001-20261201    clang-22
-x86_64      buildonly-randconfig-1002-20261201    clang-22
-x86_64      buildonly-randconfig-1003-20261201    clang-22
-x86_64      buildonly-randconfig-1004-20261201    clang-22
-x86_64      buildonly-randconfig-1005-20261201    clang-22
-x86_64                               defconfig    gcc-14
-x86_64                                   kexec    clang-22
-x86_64                randconfig-1000-20261201    clang-22
-x86_64                randconfig-1001-20261201    clang-22
-x86_64                randconfig-1002-20261201    clang-22
-x86_64                randconfig-1003-20261201    clang-22
-x86_64                randconfig-1004-20261201    clang-22
-x86_64                randconfig-1005-20261201    clang-22
-x86_64                randconfig-2000-20261129    gcc-14
-x86_64                randconfig-2000-20261130    gcc-14
-x86_64                randconfig-2001-20261129    gcc-14
-x86_64                randconfig-2001-20261130    gcc-14
-x86_64                randconfig-2002-20261129    gcc-14
-x86_64                randconfig-2002-20261130    gcc-14
-x86_64                randconfig-2003-20261129    gcc-14
-x86_64                randconfig-2003-20261130    gcc-14
-x86_64                randconfig-2004-20261129    gcc-14
-x86_64                randconfig-2004-20261130    gcc-14
-x86_64                randconfig-2005-20261129    gcc-14
-x86_64                randconfig-2005-20261130    gcc-14
-x86_64                randconfig-2100-20261129    gcc-14     cocci
-x86_64                randconfig-2100-20261130    clang-22   cocci
-x86_64                randconfig-2101-20261129    gcc-14     cocci
-x86_64                randconfig-2101-20261130    clang-22   cocci
-x86_64                randconfig-2102-20261129    gcc-14     cocci
-x86_64                randconfig-2102-20261130    clang-22   cocci
-x86_64                randconfig-2103-20261129    gcc-14     cocci
-x86_64                randconfig-2103-20261130    clang-22   cocci
-x86_64                randconfig-2104-20261129    gcc-14     cocci
-x86_64                randconfig-2104-20261130    clang-22   cocci
-x86_64                randconfig-2105-20261129    gcc-14     cocci
-x86_64                randconfig-2105-20261130    clang-22   cocci
-x86_64                randconfig-2200-20261129    gcc-14     smatch
-x86_64                randconfig-2200-20261130    gcc-14     smatch
-x86_64                randconfig-2300-20261129    clang-22   sparse
-x86_64                randconfig-2300-20261130    clang-22   sparse
-x86_64                randconfig-2301-20261129    clang-22   sparse
-x86_64                randconfig-2301-20261130    clang-22   sparse
-x86_64                randconfig-2302-20261129    clang-22   sparse
-x86_64                randconfig-2302-20261130    clang-22   sparse
-x86_64               randconfig-r2102-20261130    gcc-14     cocci
-x86_64               randconfig-r2103-20261130    gcc-14     cocci
-x86_64               randconfig-r2104-20261129    gcc-9.5.0  cocci
-x86_64               randconfig-r2105-20261129    gcc-11.5.0 cocci
-x86_64               randconfig-r2106-20261129    gcc-11.5.0 cocci
-x86_64               randconfig-r2106-20261130    gcc-16.2.0 cocci
-x86_64               randconfig-r2107-20261129    gcc-9.5.0  cocci
-x86_64               randconfig-r2108-20261129    gcc-14     cocci
-x86_64               randconfig-r2109-20261129    clang-20   cocci
-x86_64               randconfig-r2111-20261130    clang-22   cocci
-x86_64               randconfig-r2301-20261129    gcc-14.4.0 sparse
-x86_64               randconfig-r2302-20261129    gcc-13.5.0 sparse
-x86_64               randconfig-r2304-20261129    gcc-16.2.0 sparse
-x86_64               randconfig-r2307-20261130    gcc-15.3.0 sparse
-x86_64               randconfig-r2311-20261129    gcc-14     sparse
-x86_64               randconfig-r2311-20261130    gcc-15.3.0 sparse
-x86_64                                rhel-9.4    clang-22
-x86_64                            rhel-9.4-bpf    clang-22
-x86_64                            rhel-9.4-bpf    gcc-14
-x86_64                           rhel-9.4-func    clang-22
-x86_64                     rhel-9.4-kselftests    clang-22
-x86_64                          rhel-9.4-kunit    clang-22
-x86_64                          rhel-9.4-kunit    gcc-14
-x86_64                            rhel-9.4-ltp    clang-22
-x86_64                            rhel-9.4-ltp    gcc-14
-x86_64                           rhel-9.4-rust    clang-22
-x86_64                           rhel-9.4-rust    clang-22
-xtensa                             allnoconfig    clang-24
-xtensa                            allyesconfig    clang-20
-xtensa                randconfig-1000-20261201    gcc-14
-xtensa                randconfig-1001-20261201    gcc-14
-xtensa                randconfig-2000-20261129    gcc-16.2.0
-xtensa                randconfig-2000-20261130    gcc-8.5.0
-xtensa                randconfig-2001-20261129    gcc-16.2.0
-xtensa                randconfig-2001-20261130    gcc-8.5.0
-xtensa                randconfig-2200-20261129    gcc-16.2.0 smatch
-xtensa                randconfig-2200-20261130    gcc-8.5.0  smatch
-xtensa               randconfig-r2103-20261129    gcc-16.2.0 cocci
-xtensa               randconfig-r2103-20261129    gcc-8.5.0  cocci
-xtensa               randconfig-r2108-20261129    gcc-16.2.0 cocci
-xtensa               randconfig-r2108-20261130    gcc-11.5.0 cocci
-xtensa               randconfig-r2110-20261129    clang-24   cocci
-xtensa               randconfig-r2307-20261129    gcc-15.3.0 sparse
-xtensa               randconfig-r2309-20261129    gcc-14     sparse
-xtensa               randconfig-r2309-20261130    gcc-11.5.0 sparse
-xtensa               randconfig-r2310-20261130    gcc-12.5.0 sparse
-xtensa               randconfig-r2311-20261129    clang-17   sparse
+If I read the setup right, the routes are not for each End.X hop,
+only for the ones on rt-3 and rt-4 from hs-1 to hs-2. These seem to
+be enough, as on these hops the packets take the paths of
+input_action_end_x() without flavors, with the RFC 8986 flavors and
+with the NEXT-C-SID shift. Thanks also for the route on rt-4 for
+(i.c), which is the one for the shift.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>
+> Extend test_kernel_supp_or_ksft_skip() to probe End.X psp as well as
+> End psp. Failures after a successful probe no longer abort the run, and
+> when End.X psp is missing the scenario is skipped through
+> log_test_skipped() so it still appears in the summary. iproute2 already
+> supports the PSP flavor with End.X.
+>
+> Add the packet path to each test section so the route taken by the
+> traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> ---
+>
+> Hi Andrea, The changelog line is getting extremely long. Please let me
+> know if you'd like me to split this into smaller pieces. Thanks a lot
+> for your kind review.
+
+To me most of the changes look tied together. The new helpers are
+added for the End.X elements, and without the End.X scenario their
+End.X parts would have no user.
+
+One part that could be split out is the read back of the route in
+the probe. It also applies to the End probe, which is already in the
+tree, so it could be its own patch, before this one.
+
+Just an idea on the length of the message. The other paragraphs
+already say what the tests cover, how they catch an End.X that falls
+back to End, and when they are skipped. IMHO the list of the helpers
+is the part that could be shorter, for example a few lines on what
+changes in the elements and in the SIDs, such as the adjacency in
+the End.X SIDs (e.g. fcff:3::400a, fcbb:0:34a9::).
+
+> [snip]
+> +# Given the encapsulation action, current router and next hop as input, the
+> +# function will return the action-specific configuration.
+> +# i.e. input: "End.X 2 0", output: "End.X nh6 cafe::2"
+> +#      input: "End.X 4 2", output: "End.X nh6 fcf0:0:2:4::2"
+> +__get_srv6_act_cfg()
+> +{
+> +	local act="$1"
+> +	local rt="$2"
+> +	local neigh="$3"
+
+Nit: as in the examples of the other helpers, the three arguments
+could be quoted one by one, "End.X" "2" "0".
+
+> [snip]
+>  get_rt_sid()
+>  {
+> -	local rt="$1"
+> +	local node="$1"
+>  	local op_type="$2"
+> -	local func="$3"
+> +	local act="$3"
+> +	local func="$4"
+> +	local param
+>  	local csid
+>  
+>  	if op_has_next_csid "${op_type}"; then
+> -		csid="$(build_csid "${rt}" "${func}")"
+> +		rt="$(__get_srv6_node_id "${node}")"
+> +		param="$(__get_srv6_param "${act}" "${node}")"
+> +		csid="$(build_csid "${rt}" "${param}" "${func}")"
+>  		echo "${LCBLOCK_ADDR}:${csid}::/${LCBLOCK_NODEFUNC_BLEN}"
+>  		return
+>  	fi
+>  
+> -	echo "${LOCATOR_SERVICE}:${rt}::${func}"
+> +	case "${act}" in
+> +	"End.X")
+> +		rt="$(__get_srv6_node_id "${node}")"
+> +		param="$(__get_srv6_param "${act}" "${node}")"
+> +		echo "${LOCATOR_SERVICE}:${rt}::${param}${func}"
+> +		;;
+> +	*)
+> +		echo "${LOCATOR_SERVICE}:${node}::${func}"
+> +		;;
+> +	esac
+>  }
+
+rt is not local anymore.
+
+> [snip]
+>  #       cafe::x:yy on the loopback of the host (e.g. 2:e9)
+>  #  $2 - SRv6 router configured for enforcing the SRv6 Policy
+>  #  $3 - compact way to represent a list of SRv6 routers with their operations
+> -#       (i.e. behaviors) that each of them needs to perform. Every <nodeid:op>
+> +#       (i.e. behaviors) that each of them needs to perform. Every
+> +#       <nodeid:op:act>
+
+Nit: "<nodeid:op:act>" is alone on its line. The lines of this
+paragraph could be rewrapped.
+
+>  #       element constructs a SID that is associated with the behavior <op> on
+>  #       the <nodeid> node. The list of such elements forms an SRv6 Policy.
+
+Nit: with <act>, the behavior no longer comes from <op>, which now
+gives only its flavors. "(i.e. behaviors)" and "associated with the
+behavior <op>" need an update, and so does the comment of
+__get_srv6_rtcfg_op().
+
+>  #       For "next-csid,psp", <nodeid> is a comma-separated list of node IDs.
+>  #       The element constructs a C-SID container with the C-SIDs of these
+>  #       nodes, e.g. "4,2:next-csid,psp" gives fcbb:0:40e9:20e9::.
+> +#       For End.X, the <nodeid> includes ">" and the adjacency ("h" for the
+> +#       host), and <act> is "End.X".
+>  __setup_rt_policy()
+
+> [snip]
+> +# Set up an unreachable route on a router so that a lookup of the next SID
+> +# fails under End, while End.X still forwards via its adjacency (nh6).
+> +# args:
+> +#  $1 - router to configure
+> +#  $2 - adjacent router, or a NEXT-C-SID node list (e.g. "4" or "4>2,2>h")
+> +#  $3 - operation <op> of the element (e.g. "psp" or "next-csid,psp")
+> +setup_rt_unreachable()
+> +{
+> +	local rt="$1"
+> +	local adj="$2"
+> +	local op_type="$3"
+> +	local net_prefix
+> +	local devname
+> +	local nsname
+> +	local sid
+> +
+> +	nsname="$(get_rtname "${rt}")"
+> +
+> +	case "${op_type}" in
+> +	"psp")
+> +		sid="${LOCATOR_SERVICE}:${adj}::/32"
+> +		devname="veth-rt-${rt}-${adj}"
+> +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
+> +		ip -netns "${nsname}" -6 route \
+> +			change unreachable "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		defer ip -netns "${nsname}" -6 route \
+> +			change "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}" \
+> +			via "${net_prefix}::${adj}" dev "${devname}"
+> +		;;
+
+This case changes the underlay /32 into an unreachable route and
+restores it in the defer. As in the next-csid,psp case below, an
+unreachable route for the exact address, e.g. fcff:4::2af1, would
+leave the underlay /32 as it is. Or am I missing something?
+
+> +	"next-csid,psp")
+> +		sid="$(build_csid_container "${adj}" "End.X" \
+> +			"${ENDX_CSID_PSP_FUNC}")"
+> +		ip -netns "${nsname}" -6 route \
+> +			add unreachable "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		defer ip -netns "${nsname}" -6 route \
+> +			delete "${sid}" \
+> +			table "${LOCALSID_TABLE_ID}"
+> +		;;
+> +	esac
+> +}
+
+If the /32 is not needed, why not make the function take two
+arguments, the router and the element of the next SID, as in the
+Policies? For example:
+
+	setup_rt_unreachable 3 "4>2:psp:End.X"
+	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
+
+The SID could then come from get_rt_sid() or build_csid_container(),
+as in __setup_rt_policy().
+
+> [snip]
+> +setup_endx_flv_psp()
+> +{
+> +	SETUP_ERR=1
+> +
+> +	setup_hs_lo_addr 1 1 "${ENDX_CSID_PSP_FUNC}"
+> +	setup_hs_lo_addr 2 2 "${ENDX_CSID_PSP_FUNC}"
+> +
+> +	# The same SRv6 policies as in setup_end_flv_psp, except using End.X
+> +	setup_rt_policy_ipv6 2 1 "3>4:noflv:End.X 4>2:psp:End.X 2>h:psp:End.X"
+> +	setup_rt_policy_ipv6 1 2 "1>h:psp:End.X"
+> +
+> +	setup_rt_policy_ipv6 "2:${ENDX_CSID_PSP_FUNC}" 1 \
+> +		"3>4:next-csid,psp:End.X 4>2,2>h:next-csid,psp:End.X"
+> +	setup_rt_policy_ipv6 "1:${ENDX_CSID_PSP_FUNC}" 2 \
+> +		"4>3,3>1,1>h:next-csid,psp:End.X"
+> +
+> +	# (i.a) add fcff:4::/32 unreachable on rt-3 and fcff:2::/32 on rt-4
+> +	# (i.c) add fcbb:0:42a9:20a9:: unreachable on rt-3 and fcbb:0:20a9::
+> +	# 	on rt-4
+
+Nit: "on rt-4" could be aligned under "add" with spaces after the "#",
+rather than a space and a tab, as in the rest of the file.
+
+> +	setup_rt_unreachable 3 4 "psp"
+> +	setup_rt_unreachable 4 2 "psp"
+> +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
+> +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
+
+If the function keeps its three arguments, the exact address could come
+from "4>2" in $2, and "2>h" would keep the two calls in the same form:
+
+	setup_rt_unreachable 3 "4>2" "psp"
+	setup_rt_unreachable 4 "2>h" "psp"
+
+"psp" can stay, as it is already the <op> of the element of the next
+SID, 4>2:psp:End.X.
+
+> [snip]
+> +__check_srv6_rtcfg()
+> +{
+> +	local element="$1"
+> +	local op_type
+> +	local node_re
+> +	local nodes
+> +	local act
+> +
+> [snip]
+> +	for node in $(echo "${nodes}" | sed 's/,/ /g'); do
+> +		if [[ ! "${node}" =~ ${node_re} ]]; then
+
+node is not local, so the loop writes the node of its caller,
+__setup_rt_policy().
+
+> [snip]
+> -test_kernel_supp_or_ksft_skip()
+> +__test_kernel_supp_or_ksft_skip()
+>  {
+> -	local flavor="$1"
+> +	local action="$1"
+> +	local flavor="$2"
+>  	local test_netns
+> +	local policy=()
+>  
+>  	test_netns="kflv-$(mktemp -u XXXXXXXX)"
+> +	policy=(action "${action}" flavors "${flavor}")
+> +	if [ "$action" == "End.X" ]; then
+
+Nit, a style preference: "${action}" here, as on the line above.
+
+> [snip]
+> +# Exit directly if the End action is not supported; return 1 for other
+> +# actions when they are not supported.
+> +test_kernel_supp_or_ksft_skip()
+> +{
+> +	local ret
+> +
+> +	__test_kernel_supp_or_ksft_skip "$1" "$2"
+> +	ret="$?"
+> +
+> +	if [ "$ret" -ne 0 ] && [ "$1" == "End" ]; then
+>  		exit "${ksft_skip}"
+>  	fi
+>  
+> -	ip netns del "${test_netns}"
+> +	return $ret
+>  }
+> [snip]
+> +test_endx_flv()
+> +{
+> +	if ! ${HAS_ENDX_PSP}; then
+> +		log_section "SRv6 connectivity test hosts (h1 <-> h2, End.X)"
+> +		log_test_skipped "SRv6 End.X tests, no End.X PSP in the kernel"
+
+Nit: in v4 the probe exited when it could not set up its netns or its
+dummy device. In v5 it returns, so this message is also printed in
+these cases, and the kernel is not checked. A message like "End.X PSP
+probe failed" would be accurate in every case, as the probe already
+prints the reason.
+
+> [snip]
+> +test_kernel_supp_or_ksft_skip End psp
+> +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
+
+Here the helper exits for End and returns for End.X when the action
+is not supported, but its name says that it skips. In v4 the probe
+was inside this helper, while in v5 it is on its own, in
+__test_kernel_supp_or_ksft_skip(), and returns on every path. Could
+the probe be renamed, for example to check_kernel_support(), and called
+directly by the End.X line, as check_srh_match_support() is? Then the
+helper could always exit when the probe fails, and the test results
+stay the same:
+
+	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
+	# the action with the flavor is not supported.
+	test_kernel_supp_or_ksft_skip()
+	{
+		local action="$1"
+		local flavor="$2"
+
+		if ! check_kernel_support "${action}" "${flavor}"; then
+			exit "${ksft_skip}"
+		fi
+	}
+	...
+	test_kernel_supp_or_ksft_skip End psp
+	if check_kernel_support End.X psp; then
+		HAS_ENDX_PSP=true
+	fi
+
+Thanks again,
+
+Ciao,
+Andrea
