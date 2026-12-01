@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126834;
-	b=0Z3gyyhXZdub6+Z2cl0xmG+W2r9RXrG5dtK+UEPwTSTO8FTxLV0h5KHrs+091gagX4xR
-	 YyHnFjK5oF7iQJY1weczNX3EBtSdyQDfKKT0P0msghCWj+cSCETZUUBpU6I40+huR/zNw
-	 wqIVUVOYszzS+3j+Fie43oy+HxqW7UM9ieXHVaKgKfj/vXf6jG47wy574Wq635EIyqtbz
-	 hWH2OcCT2nW5Tq11yJZ8vq2aWhkQqmTCEgiPyK22PizqQZK0uqE6BPR6PpQGJj5zJ3j2d
-	 JV1jF0mq0CBfs/xj5G4chRrNMJRCm35e8I8IbbEV9Si52LzNbkxS+w+UbCNEGiFUjMQ==
+	t=1796126857;
+	b=HwrTu8aKLifiArcBXgk/47QyqeGf1cQ5woNmdcNJcpQncQ+KYakdLUfHnSlH3z9v+o7x
+	 cbrP7w5mcwmaIfXGiII/aIc0vJlIFask2ft/dfdYhtZJCS/JfqPqalW7pTHLxtQxEKh3N
+	 wg5u8mhe4QRAYEI4vXZTFoaxfhhgd+/W6l6lGDUDmO8t8H5a/02LVUCmZHWPIPLkH/SwW
+	 hf33dnFEwANt6TG5vqlF+O1rDpv+ONYSJUSfOkUbwQGY56jnm8uy5NqxuaOsYzEv7OOqN
+	 PZacoIqZchOjUmLmSNFxqb82jidsU/pqEzJwcsuBa1sLwaHIV/TVa9xTW40cdSE75ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126834;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=OfnzcNbou//GBbNRxNC6vIzJFauonIkkLbtPnzlIdkE=;
-	b=VQW3qJYUO6nYYHXVdO3HjKwgNkb27qjcUtSL7gtHJpJEu5znyIBsMjOO4VOxa8GT8ZDq
-	 1T8qPI8cwBOJRh4tWvSLccJpMCuDFkrAn/CqaygOSjHh2uaU5Z9OaJkju4pxGA3jjOGou
-	 kenw4kgEWjYzC4qAEo0FrAcLwhwcu5rmsWjrcm75oYWaZlhuPJ5P+cri80mzBkUnKQWE6
-	 QdoGAPKFs/zLeXwIOMApybw3hU+pjj2CrYKV58m/NK3OkT8fmTdH2UjiRPvkyae84YH38
-	 VNq8dQArg/S4v+joKH2gJp0GgUkGZFSXhVY5AYf5IbfFfiKVK4YzS87tfbA3hmMy3aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126857;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=YxL26t4UHIFT8m2MMgYV9s5seA3RwKBWSwH3s8Rv7QI=;
+	b=4DD7YLoXviJFjJ2X1fkiNzZkfL5enBPQMf9M5q9aOhVxpKFrvtbc5zFEbvifM2YWYZq+
+	 sHORKvhv2bheXz4ouyKjs1wG3NefzfQYjDS15ftIXrmfJecb8kypuoybG4Ir1Uy0W6QbR
+	 COL6x8snWo3HJwD/4dCeBtSmF6U5mgMbQfpT3QQr57Q12w2IAh8Rcs1P0BHw7VaFz/tuv
+	 QdyP5f4Qo+CCLZYsHUM8P9Laaud5v2VFzdvxkCojpRIF/pBJGPkVmpgzBa1cLSH9dM2H2
+	 1eaUyioXwPcs3/mcouKtOU4U5hfEi4WTvIaJ97JbHfrE2NRo0cOj20VZ1sjcSlWl1/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ggYBA1cq;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BNZ6/XBV";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F90606A31A;
-	Tue,  1 Dec 2026 12:07:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97F90606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F27606A31A;
+	Tue,  1 Dec 2026 12:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ggYBA1cq
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYMdX-002HFS-Ff; Tue, 01 Dec 2026 13:07:07 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYMdW-008Iio-Kd; Tue, 01 Dec 2026 13:07:06 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796126825;
-	bh=OfnzcNbou//GBbNRxNC6vIzJFauonIkkLbtPnzlIdkE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=ggYBA1cqIW4IwkjXWTUqPca1FHmdRXV3KfFnKJEpJpzYTMneuCcjb5xlLxe+qtCiA
-	 UrcJU+j8pvceWIgsCKyjY6b9mUQfbNKAJF3WqHPnYKB42jTlKGaR3GrJN4YIy5npFk
-	 7OnPDlcqrrrWeuZUSS3otstXy6yzxpdsvTyHeBr0I1iaeCWOseUc2Hps7/4WznIOLU
-	 3AAEP4+AxQVQEHnatA/6Np2/0uDXFNi4+WixRPogAmnfv8rD3GBdggTm2TRxZoeLTe
-	 6bs8wgfpTvCY/PGnMf8hdeezI7gcPW+f1QL24EcgoJxmMHznAmPDZ7vgygxLEgKBuX
-	 t4GYag+ZQfK6A==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id CB6B2240040;
-	Tue,  1 Dec 2026 13:07:05 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id C097A240036;
-	Tue,  1 Dec 2026 13:07:05 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 8946C2B315;
-	Tue,  1 Dec 2026 13:07:05 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNZ6/XBV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB47B1F00893;
+	Tue,  1 Dec 2026 12:07:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796126856;
+	bh=YxL26t4UHIFT8m2MMgYV9s5seA3RwKBWSwH3s8Rv7QI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BNZ6/XBVXWNY7L+AoNVB5BS96H45M0uPPiGPuZ+wpN44tQn/HcUKwTBuuhxM1zkdS
+	 ZgWpdox3AQEEZ3EmBQLdWuFwue2PO1e/mjGoW/VIOI9Vaz+gwMJ/2vMtq/MG9ddzJE
+	 jgpWlnUZvutSo/ybiHeR4ylzm74jxx6OeO4AwCf9B1NV/0McMvT1pHkTVw8F4gdMBP
+	 PdUH8FtEiQStQW2q+sXagTN1lJP05qbJYaB3FW6BBeu61P9nQW5g9V9JiQZ69QQkCb
+	 ri51m8CQmQBXT4xIMSWaqAWjDN8WeqiqxECJE/k0qUoNt5+Te/TBTo3zV7g7YBzXG8
+	 rBPK0ABQwCgnA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,39 +49,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Tue, 1 Dec 2026 13:07:05 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Hui Peng <benquike@gmail.com>,
-	linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net: wan: lapbether: validate the frame length
- in lapbeth_rcv()
-Organization: TDT AG
-In-Reply-To: <179612538976.3305.1172327481071345665@kernel.org>
-References: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
- <179612538976.3305.1172327481071345665@kernel.org>
-Message-ID: <7b32a8fc710616b780af9f38127faa13@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796126827-83C12D96-21AA9D8A/0/0
-X-purgate-type: clean
+Subject: Re: [PATCH v2 2/3] media: iris: check the packet size after
+ reading from shared memory
+From: bod@kernel.org
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com, 
+ abhinav.kumar@linux.dev, bod@kernel.org, konrad.dybcio@oss.qualcomm.com, 
+ mchehab@kernel.org, hverkuil@kernel.org, stefan.schmidt@linaro.org, 
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261126212904.27207-3-dennylin0707@gmail.com>
+References: <20261126212904.27207-1-dennylin0707@gmail.com>
+ <20261126212904.27207-3-dennylin0707@gmail.com>
+Date: Tue, 01 Dec 2026 12:07:28 +0000
+Message-Id: <179612684878.1465785.10723484205957573851.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1026; i=bod@kernel.org;
+ h=from:subject:message-id; bh=txBBKWbwCALgJ1B7LX9wjG8bKszje3g8tdIljIV6ktU=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDriAiKCrJCnh/5H11/GFLQkuBJDB+D2CGOp39
+ icQSeB9UcqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw64gAAKCRAicTuzoY3I
+ OsFaEACpiTSp9viGgYz13GRMHzbRcAG8eS3W1Ri6UV57IqB7dpnojp2N9w23X6uvid1RdjkUQFb
+ 3/iumQsmXStgm/hshLFDCNi5PDAYqliIymcrKTMrLlPRTqpenzYhPxgjrf62ZlM7mTknLSZq1Q8
+ hi89cYJJ8vBfqk+QAE2yewhUL89k78SOtL0jXODnkEhe0jTkSNfi90xu/z2XFep8t0KR6cwXOaO
+ TRm7s5+dl+LxXagrItKD2aDW93qIzmqnhrcxYObYxUXcDvVT0e7GC9eG32cGHzR7q/C4eaukkbA
+ WzlmNuUwXqPPP7POhZfIEwXI0p1YXMvACqCG+TRGzElX9swqEuQHn6JxMvy8y4xfu0AjC26jqp7
+ 2BO2QfY6HcTYxEgPSUa4nDudrh6L1amDu3rPzqpyGt026ESFLeJ2H9IKV36k4ejBeHX+0RLwES2
+ P78tsdnoM4cTdNk7U8qfQsLtDfuuc8SthPnoi54ga9zMPCN67/eTNqmy/k7CjV68lgFgILebV5F
+ 7p4w4IfhvaWCOW7M4x42YnXvA/yym+8Bw2bmo8TgD++6ibmynni5/uvIEzJMCxPnKZxIkhXvFmJ
+ 6G+6xRFJmAybhxKpHAKg3kFpd5ubsH+G3WurupzOLP23pDC1oErcirWXJE/kjSi2t4rhDbHIP2P
+ DVnSgxeLy92v3Dg==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On Tue, 01 Dec 2026 12:43:09 +0100, netdev-bot wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+On 2026-11-26 21:29 +0000, Hungyu Lin wrote:
+> iris_hfi_queue_read() takes the size of a packet from the first word of
+> the packet in the shared queue and then copies that many bytes, including
+> that word, out of the queue. The firmware can change the word in between,
+> so the size field of the copy can be larger than what was copied. The
+> gen1 response handlers use that field as the length of the packet, for
+> example to walk the buffer requirements in
+> iris_hfi_gen1_session_property_info().
+> 
+> venus got the same check in commit 49befc830daa ("media: venus: Add a
+> check for packet size after reading from shared memory"). Compare the
+> size field of the copy with the size that was used for the copy and fail
+> the read if they differ.
+> 
+> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> ---
 
-Hui Peng found the issue and posted v1 [1]. v1 does not say how he
-found it; it carried an "Assisted-by: LLM" line, so an LLM was involved
-at least in preparing the patch. I took the patch over and confirmed
-the issue at runtime with the reproducer described in the commit
-message, without kernel changes.
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+---
+bod
 
-[1] https://lore.kernel.org/all/20260919223433.3882618-1-benquike@gmail.com/
