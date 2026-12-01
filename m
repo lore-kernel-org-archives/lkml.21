@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796141954;
-	b=sXb8Sdd5LBosAkoULvbRvelCFvGzYeDfiTrAVLfOYd5NpioB2ggEyPnvaHS/pL3bC26j
-	 Yj2P0rV/oqE7EOl9etiMZsi6uqyALczs+qhN5Q77nr92OSR1uSytZs8qOAttZ/MA3FLbI
-	 jJMFthQcdUZslYZziogI9NsxcZbqPYCapjtOyifEivY0lA8W7aYSjEIV4dPhuCiBUeZ7+
-	 v+0U2pmmj875cW868l6XeWx5tJBp8EL1dJoXsLD+vHES28uy0hFwubaJu7bttUdUFCNUb
-	 JtxpdT134sC0np0MC3bMZhxCyVVSUNUQ5MAlVPOMMsNOAPpQxH3AbBgwZ15I7KLcQvw==
+	b=YynHrINI/mgNHN2Biv+uiUux4ZJyJ7Jl72cQRnD0b91hjgI3QO2MvAfCalVeLzY2VG54
+	 wIBvhP0lXA0CPeFLZl3xKRhmPUG1jkp3tZl4IEF3/xco++1ZMtu7Y4UD9UQSMiEIKCQGC
+	 rt88zMO8y7hjVLLb+g0z57JWPlH+QqnwjaC4q+eXnl21QrA9+tIPT2o/2QJlqA+RUfkUO
+	 qNWR5oh63raMi3dlnkcWohvWxIw/uarrPLQqidYj9iIGV4Yx56buRzUXx22Tc694ZhzKI
+	 w4J2DmVlQIXwU0CQ3k27Z6gIvOivpAzkyUO69yqQ4xhK2miit7J+gdfp9d5ue4jxYuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796141954;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QotMga/74Dui0IqxP8zRpV0+J2FOWgg7ARHmF8nRGTk=;
-	b=HiKHDuzDFuPzSE8jTyq+fnQj8w7ht3a8QhHQgMFwT2VWW6STPoMXROw8byrR7DWgxetS
-	 f32qI1xjNLC48qBPltUNNwp5SO3D/phluoL9DXDjDVQ3CvT5d5ApS5fMHD78Huep2ejER
-	 MCE+yLJPwrfybCghnDOccoT5Nk5UyjouvdqZOPJcKmR/qz4Ma+EnxK8/KM8HPq7raUxQr
-	 QQ+T7IUhCXoZebGmAxNZCFtrG/gkDUuWf5WtBVEEChj7c4u+xuMZnv0KoSLZd0b5JQhOt
-	 boRqjtVVixQIbDOb0SYXd/mkdN2a41aI+nwfrGXZYag04pZOSyvnnIr3t6ZjJsA10ow==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=v33g0jxM30jcc2UeLokiqfRdC+1QgY4RZ+WM71fNRO4=;
+	b=KVinoyAvrWn1E+wQYmxSFCBYkIL5Pf5CFSACFsR1Y4QhKz5tgXNBglDkUDo6GwMjI5fq
+	 r0rfcRtFQp+XVI7navaGKTZq/WBuv3ibipi4FOPnOjbkmSSP7d+wWChAAeg8ypTRQelti
+	 G9c3ht4lU10ClyLjyggBBGhrzYlkyRR67mMNMgr4/P330yvTLSvw8vP1RJ4v/PfzpSKG+
+	 V+Gpekx/yizLNmt3+XIS/coU9NZTF12zby8NQxSpOP+Co/r98ln9K1vmvCSxepWdr9GAZ
+	 iCCRVdhZqek26+6VM8xifJXyiDmDa3SXmFw5aDhecjWAExxBEoKRrTPVd+2TZD/VPlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOqTrhJJ;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=none header.from=thegoodpenguin.co.uk;
+	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
+	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nT8unS8y;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E943260A2614
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E943260A2614
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A1B660A5BDE
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A1B660A5BDE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOqTrhJJ
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38190551625so22415125eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nT8unS8y
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so123610805e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:19:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141953; x=1796746753; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141952; x=1796746752; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QotMga/74Dui0IqxP8zRpV0+J2FOWgg7ARHmF8nRGTk=;
-        b=EOqTrhJJUyaZVeZSarZXjrf50sSvgQrybSUDdKqKbCfB9Amw9WFMxbAQ96cGcedw1I
-         RqgMJYpTr60bd3CHYS3KarWCTbZjOefz202xtQZBiOcTV9w/5u+SXIPh0fddJn3Yk/mZ
-         cAN8hwvQ7sOylXpKyjNoTBB6YWKteK+heWcwdMnSn+xNIS8OcmTVx6qAmI9eTV4iqU2T
-         51cahnrL3jERKyiQaAcLZQSy8NRr2zlEwF7K3+n0kbsxqyR/Yrz92owRU0NDLy1H26PQ
-         gJm+IiZHUzpkeeweTpzuIu7B8SfUxlLZHdLDrcANzr44OSnjB1lQSvI6DmS0USvHurqJ
-         T/yw==
+        bh=v33g0jxM30jcc2UeLokiqfRdC+1QgY4RZ+WM71fNRO4=;
+        b=nT8unS8ytiUqC2SuL5EA4SJlBH6xrDTQFdemoJY15XrwgNLadNu5klq/yDvHL9wCbM
+         LdhkJTMVB6/Bj0IQhSDmiLdiEdTSgIsn17UbR9w2/XxznQUnhaZKpVw+NlnHKorH0at0
+         xMcVJGcwvlVoq4Wnt/6lV+F7frSOyVjv6KYCt5bdVSQSjrs+0LP4vdK4lwXFM5dQhWKq
+         B8+yGFuRnEUcT50KPbs9eT7h0zNPHalkzW5AEMsR6QCEqJyRCZls0lqEFIvQkUkGTWV+
+         8e5dII2uGFBi1QDE9+PTV1BY/BxtruwEFb8IK3s3ES08eio4SkGCOpGGNlbJ9LahuX7u
+         Rryw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141953; x=1796746753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QotMga/74Dui0IqxP8zRpV0+J2FOWgg7ARHmF8nRGTk=;
-        b=Bo+bkDHQCoGFO2eAeFHT7C6ibjxheaDvD/DP25xYg8w68ykJsRH+Ao8V6PJaoIDbN3
-         vHezuVyXlmBkppRUtA2rPb+9I/MzHCmyveq1VwdAoMZwN9wrrVmcitZtX13dLtYO5RBy
-         vut1o0I468TcbpgLia7n09QhxAT3xEnh2qyNjVzOYDy5J2AxYxO31GvXED8Pdb/Bndw3
-         40s7dM/69WouV3SM/2ZysqtFV1Pc3pxI7+DXjJjJ+XoKL15afljNI8hl8oRPbtu2/WYj
-         OfyImKvPIyY36Mfj3wJzylR198W1Y8sLYRvpVz5NIw5TgfXRDN7LNubIK/BSZNEUD6Ew
-         Hg/g==
-X-Forwarded-Encrypted: i=1; AL+hErE4+4VT9H30RJg1pzhHj7ajnErQRnPnwpE7K4byRjKHEodmvY18ZO6NrJHSgzt2dfmBg/jCed4pmKZD8Mo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FJy56qOa7EgOzHv5+6Re+Hlp+2V0A5xmNH5B6Wy6IS2Pt+KzP
-	1ukkTAlUmvgEioR9hkoQP3WVwbQIbws4fhUpD1F7ZJsvwuxt2uTOBFs7
-X-Gm-Gg: AZFdTZd5tO7a3kDQPHYQ7Fo0gMIpEuHnLSSstWrEwXxVjijYZTJCOwaOcCw7z4fZsA7
-	UgyrtXEy93WK6TCmVwu+JtDCBs6di/ToEQuRW3OoFH5j5x1504+029N4zc0hWCkt+TcmPhSOh6W
-	idS6Vb7GGJMix9JqDaUIwJ4WEAzPNWVGWcQeVNGpjj7ENXD17FXQUyB0o8vMHCSKcJu1eE6sJlP
-	SGdz1o1NtcaIui6AARSg1w5wQ/Mn80eCzjvo/8UuQXK/zB/rxVrQ9Xfi4p0M++/PhxsBbGWJga4
-	76/1C4Nov8to8QnNWoz8kX1iAjGFMZ8sMU0YyjyNj3jqQIav9eRZwOem+zWkXCxXQ2PZ4XewwDX
-	NIvzwQ4OWBA46SpqE9JDM6Y90UtS5jIytSBztQMtr6utSPF8mdMkFRdd9axFso1iGdyOYSk3fWP
-	2gL2NJiuAEQPkpIHJ3pUnvTted6jeJJvtSeQjOFki56gA4AEqV8Jxgvow4zbzvjq7duzu/Gnjs2
-	i2goi3PuK4iE7Xwfq0/rY4etr3mbwUQbFLZbUfVYo0eZybGi844g4r+D2SN1HhFl48S5dh5D27H
-	9CgKI8pOGPbqYoUWLIpTywOZkNmXsE0IqKyycRavh6jYcK6I/UgbR0cRxnmG9vUlgjqAVbEjk3x
-	aW4cibkI=
-X-Received: by 2002:a05:7300:2301:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-3856c0c9403mr53237292eec.1.1796141952505;
+        d=1e100.net; s=20260707; t=1796141952; x=1796746752;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v33g0jxM30jcc2UeLokiqfRdC+1QgY4RZ+WM71fNRO4=;
+        b=Eu+5VaPEcluhnvTtcCRp4LKmI8MXlIvDNxjS6N37GXGvDD86ubXzhqeLh1kgz574JL
+         OZLWdKTTs0/VJAJaT4hh1aT6mCDlhr/jV1m3YrOdFEwSI55DYkenM7BvHfsJi/Ta7CZL
+         7kJI+tIe+ySY063yY/xZpOMR9t7CIx2lXGt7Po0FsyAsk7ai2LrxsYjaR75XzIap4bD7
+         Xb1sxCAeYxmQSKOF523JZezgNyPhUNFYH62kKwrVALoJS+668lIcqegOKyhAgVx8s1KQ
+         CIuUxH5y5vdT1H/QKK0D1mN3IE2EbrCqPsLJO0iG7dD0+l7VrV1qdhIjXVLNoXe85U4Y
+         nZ3g==
+X-Forwarded-Encrypted: i=1; AL+hErHgCavvtaQmKbjmqz9YL0BztiTuNKAG69HnIvjmMgMFH7VdP4gJupEMPOfMbRGZFfHRmHB2C1Et3BjRiDs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+v4j50kP1dKf8zPw0IiVr+P1YioHNxEUfZ6JuHosJDsu7rZmpk
+	6788xJ0TuWtl2Eqo4x0cYFD5ewXBpLaXlWhcyNGeeYnk3amprmMfo+3VO51aMUwueFI=
+X-Gm-Gg: AZFdTZcyMfBH6RLz7UF1fHO1QWNtpVlMyNAJgpUJ6mvVD+zlShaHVw+eQiHN8X+n/q0
+	9WMJrpiQhORG2E4snCA3AJRvge44Zqbb4AHAn6ynH+94DgHfJtWSd13HOyVyUivcSFkolvoj4ry
+	5MQ4vAP2zSb2pa3ADfUHiWVhvZTbXuIRl2xDSZivGbaEH5HsE3sj8CBN9C2TljkAlHXXGq3zvGR
+	6xu4Ldm0DhYrZPtsaI9JLjEyHJlV6YhE3utP6ZCx6xyl/AFCUVSMWQ2W2JhgtbCQj18x5SORUnI
+	DXr/dEAthihNYWL0mpHF9KnjfKEJWe8MMJJu14SgGE4HSei5iZYjVDnB2SdshgWEUwJQtmrPizt
+	h3FJOKjD186H6pW7HVfoJ4JeQlc8ag3CdB4q9jt3rl81vt31HssTkT45UbzDFxZIrSToMqX9kh0
+	CyqICDJQ42tjLgehsqOm/IWOEf9nOQA7LIogHNTi7N6/cEofMxcZI+JwxMi3ncFGd8dOwYK6bv6
+	4Jy0nbwocvVhF5+KBmYkB/AthN0PdSPbpvv9Vy6t1goHUL0d0WMG6QfShM1F4+Sy5XpuaidaB7T
+	zCG5asv3b9eE8Y/Yt9CMlQT1Uh0sYGjvSCk8a0W7QbCwDbmwBWnje6oaXjWhhIyb+TRsLNZ1y+G
+	ltykp
+X-Received: by 2002:a05:600d:8449:b0:4bb:8e95:8ce1 with SMTP id 5b1f17b1804b1-4bb8e958ce4mr555004685e9.23.1796141952404;
         Tue, 01 Dec 2026 08:19:12 -0800 (PST)
-Received: from kernel.. ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71632752eec.17.2026.12.01.08.19.06
+Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:12 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	rcu@vger.kernel.org
-Cc: dwmw2@infradead.org,
-	jiangshanlai@gmail.com,
-	josh@joshtriplett.org,
-	work@onurozkan.dev,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	dave@stgolabs.net,
-	jfern@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	boqun@kernel.org,
-	urezki@gmail.com,
-	qiang.zhang@linux.dev,
-	puranjay@kernel.org,
-	shuah@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH 05/17] rcutorture: Add selftests for console writer progress
-Date: Wed,  2 Dec 2026 00:18:03 +0800
-Message-ID: <20261201161815.1637481-6-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+        Tue, 01 Dec 2026 08:19:11 -0800 (PST)
+From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Date: Tue, 01 Dec 2026 16:18:50 +0000
+Subject: [PATCH v2 04/10] mtd: spi-nor: Unify of_device_id list terminator
+ and padding
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,99 +94,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-acpi-mtd-v2-4-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Joern Engel <joern@lazybastard.org>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+ Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
+ Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Liang Yang <liang.yang@amlogic.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
+ Kyungmin Park <kyungmin.park@samsung.com>
+Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, 
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=1769;
+ i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
+ bh=ss0+5uPSZizydN1ueNcDrzY/q+dV2ixRed4qdbzY+v0=;
+ b=1a6b7MVJ8SZQdwJnvNhuYWAZdIjvxHD1Ctb5UGetytEvzPQXeyJxXCTmFaB19NFjh66mp1EI0
+ KlyPuU/FMhxDgYgXiuNQ6jjA0jqrbmUlYssofNnLeQNFbENVq7eg5wL
+X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
+ pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
-Cover legacy writer-progress detection in parse-console.sh before
-changing how it compares or interprets counters.
+Unify the list terminator to have a single space between the brackets and
+no trailing comma. This change doesn't introduce any diffs between
+pre/post to the compiled binaries of the modified drivers and just aligns
+these to the common style with other *_device_id arrays.
 
-Require each parser invocation to exit successfully, then check the
-diagnostic generated for that case.  Clear any previous diagnostic so a
-reused result directory cannot supply a stale expected failure.
+Pad list items to have a single space bar pre/post item.
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- .../bin/parse-console-progress-test.sh        | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100755 tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
+ drivers/mtd/spi-nor/controllers/hisi-sfc.c  | 4 ++--
+ drivers/mtd/spi-nor/controllers/nxp-spifi.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-new file mode 100755
-index 000000000000..bc51b598291c
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console-progress-test.sh
-@@ -0,0 +1,72 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Check writer progress through parse-console.sh and its diagnostic files.
-+# Usage: parse-console-progress-test.sh [parse-console.sh [result-directory]]
-+#
-+# Author: Kunwu Chan <kunwu.chan@gmail.com>
-+
-+set -u
-+
-+bindir="$(cd -- "$(dirname -- "$0")" && pwd)"
-+parser="${1:-$bindir/parse-console.sh}"
-+if test "$#" -gt 1
-+then
-+	t="$2"
-+	mkdir -p "$t"
-+else
-+	t="$(mktemp -d "${TMPDIR-/tmp}/parse-console-progress-test.XXXXXX")" || exit 1
-+	trap 'rm -rf "$t"' EXIT
-+fi
-+mkdir -p "$t/tmp"
-+t="$(cd -- "$t" && pwd)"
-+nchecks=0
-+nfailed=0
-+
-+stats () {
-+	printf '[   %s] srcud-torture: rtc: ffff888012345678 ver: %s tfle: 0 %s\n' \
-+		"${3:-5.000000}" "$1" "$2"
-+}
-+
-+check () {
-+	local name="$1" expected="$2" pattern="${3:-.}" actual status
-+	local dir="$t/$name"
-+
-+	mkdir -p "$dir"
-+	cat > "$dir/console.log"
-+	printf 'srcud-torture: End of test: SUCCESS\n' >> "$dir/console.log"
-+	rm -f -- "$dir/console.log.diags" || exit 1
-+	# The parser reports these console failures through its diagnostics.
-+	TORTURE_SUITE=rcu LC_ALL=C TMPDIR="$t/tmp" PATH="$bindir:$PATH" \
-+		bash "$parser" "$dir/console.log" "$name" > "$dir/output" 2>&1
-+	status=$?
-+	printf '%s\n' "$status" > "$dir/exit-status"
-+	actual=pass
-+	if test -s "$dir/console.log.diags"
-+	then
-+		actual=fail
-+	fi
-+	nchecks=$((nchecks + 1))
-+	if test "$status" -eq 0 && test "$actual" = "$expected" &&
-+	   { test "$expected" = pass || grep -Eq "$pattern" "$dir/console.log.diags"; }
-+	then
-+		echo "ok $nchecks - $name"
-+	else
-+		echo "not ok $nchecks - $name (parser exit $status, $actual, expected $expected)"
-+		cat "$dir/output"
-+		if test -f "$dir/console.log.diags"
-+		then
-+			cat "$dir/console.log.diags"
-+		fi
-+		nfailed=$((nfailed + 1))
-+	fi
-+}
-+
-+check legacy-progress pass < <(stats 106 ''; stats 107 '')
-+check legacy-stall fail 'GP HANG' < <(stats 106 ''; stats 106 '')
-+check legacy-regression fail 'BAD SEQ' < <(stats 107 ''; stats 106 '')
-+check legacy-nonnumeric fail 'BAD SEQ' < <(stats 106 ''; stats broken '')
-+check legacy-initial-zero fail 'BAD SEQ|GP HANG' < <(stats 0 ''; stats 1 '')
-+
-+echo "1..$nchecks"
-+test "$nfailed" -eq 0
+diff --git a/drivers/mtd/spi-nor/controllers/hisi-sfc.c b/drivers/mtd/spi-nor/controllers/hisi-sfc.c
+index 4f6631950a5b..a2a1a8f44b86 100644
+--- a/drivers/mtd/spi-nor/controllers/hisi-sfc.c
++++ b/drivers/mtd/spi-nor/controllers/hisi-sfc.c
+@@ -473,8 +473,8 @@ static void hisi_spi_nor_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id hisi_spi_nor_dt_ids[] = {
+-	{ .compatible = "hisilicon,fmc-spi-nor"},
+-	{ /* sentinel */ }
++	{ .compatible = "hisilicon,fmc-spi-nor" },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, hisi_spi_nor_dt_ids);
+ 
+diff --git a/drivers/mtd/spi-nor/controllers/nxp-spifi.c b/drivers/mtd/spi-nor/controllers/nxp-spifi.c
+index 30fe2d414f07..d7ee409aae9b 100644
+--- a/drivers/mtd/spi-nor/controllers/nxp-spifi.c
++++ b/drivers/mtd/spi-nor/controllers/nxp-spifi.c
+@@ -439,8 +439,8 @@ static void nxp_spifi_remove(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id nxp_spifi_match[] = {
+-	{.compatible = "nxp,lpc1773-spifi"},
+-	{ /* sentinel */ }
++	{ .compatible = "nxp,lpc1773-spifi" },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, nxp_spifi_match);
+ 
+
 -- 
-2.43.0
+2.53.0
 
