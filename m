@@ -1,69 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088629;
-	b=GPovQ5dKDPYCd9h0sfjV/CBmAwLKRyaT+1Kd1GXConFvBpqm3MPu3Fq7sLnrDUNUTbsy
-	 aisaFt6eaKwF0RQLCuGt00nngJcrC3u+4mzotOmOi3U2LJeeI3C05IoWiglfih6dAbBEO
-	 87qjpe16iohpykZOQBKITaSrcGkWWvkN5mTxkQsZa9UcgT8vRACvPpFKgG0EuBCBRKniC
-	 o5Hs9vqKPkhdLiOh5yDbPNcIjwcSN1xDY+n2o+ajZJtiIpJ23XB4a7RQqyrEGt7vJggXh
-	 hVIwWP8dgpdHZIO5UnwB+uNrYPXOBa2DX214FkcJYH4x4YkmJxZ9xAp/iri3tAZ0ZaQ==
+	t=1796088674;
+	b=vX9DL8h4m+ryFygbkE5YLZIhu4aEKuAQi/7LCSXKsdbAmKNhK2hlX26IYMn5ur8ARBHR
+	 +WjretBQq+YtMqmuEEY4DtBsgHULO4rhUDdN+OKLlmEVMcsm/UD9PgX9X3wgSuve/VwH/
+	 z47WaIRrxKF/hBvLlRqR6p0yIlxmNXlzgOqveiO0YOmTMOrnBmCs0frF+o2ExQF97z3Gs
+	 5QaCKPGEW8O+pLWTX4g+qbhhENOFCn5s0ABi0FBmy4RiXqWJEherEu7Svq0Cz+ICmpWSM
+	 Csk1WEgDVVYpWldXIegnv0iyrXaCqi+2UDumLVdGSqOWjHTrB5H+pjctqU3+Apypucg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088629;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 Date:Message-ID:To:Cc:Subject:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gAqOCtDbfCve6Nh3FmyTY7iaBdEpk/ZmyJ0dAASKzWQ=;
-	b=UYLXrdV0CNK7mRBlbnSXvt8misH+ItMIPJNhVus3zx/EVAgAC8J5JmPSwcqLz0uvHdNo
-	 qTKajVwxKPXkdy9HR1678kpglgoKb2c2MWZ/tbHXygqZ104+wCvp3mGCDEk9+SCyXVD4A
-	 bE5QgCPddEdjYtVeALi4TUR+OQH1ksPYtG22EOLTvsSn4IrDZGhrd+MEgzoQcMzg2dts7
-	 Yh24Azh9UGpRH4pGrh3/M+Q1KRpELW1ZlkKxH0RXIwY2Jyxz1anJtYXxFYikuc9nS0t8D
-	 mbiqhRuvFUGDS2Z1Uh0g62WwfKRgLWGEB5jwoz6G+PS9FykAPUR6H8hhnjdemRVe5YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088674;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=;
+	b=YvRjV7o88bsCBfQYfQafWvXwmGcFDuYNqlU+c2FhWcO8T/YAuVwyjmuLEvtpqyCsSuwd
+	 s6neqcpVgb9rPxU9UtDMIqakztgQqZl/mFT0NsCMyw6KrZc63taczcekM2FwslET7oKS0
+	 OwjR7Ivh2fAU8OL2cs7o1V6rCwxNmZNQm9RW+m0fUrYxTYBq4w740ZOcERSUevd8+T9YC
+	 k05ANvqsKCYn5z/AIskq5mkZqPG6UG9rFmMvk7LwQsdnzc/2cL/vQm2o+u8hGQDmcRtwA
+	 u2W7O/nyhztbU7TLI2gDLSZ0S0yuRqd8UJ9d0w/6W30zFbnzNV4qpxwTxvQ1vpCOZ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ezNoEeWQ;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03652606A329
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 01:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03652606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vqa8KEHu;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04588606A31A;
+	Tue,  1 Dec 2026 01:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04588606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ezNoEeWQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ezNoEeWQkdeC/TYSTenW0T9S0TPr8W4DB5sKqNOVAqAo3uGbtUGi8qEe5VGaNQRLl2G6bg6U/AXnU
-	 EbrIKfcE2JjU+aO9Sflnn/f8BjY6HAmeO7o+YlQtg6hAr6xRX9Ag0JNLjn+jtfcxygnSiUjGQHUR6N
-	 p3jaPx1tpC2vUc6I=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0e23314d2-4ba8d;
-	Tue, 01 Dec 2026 09:30:25 +0800 (CST)
-X-RM-TRANSID:2ee36b0e23314d2-4ba8d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.31] (unknown[223.108.79.103])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b0e233061b-08d43;
-	Tue, 01 Dec 2026 09:30:25 +0800 (CST)
-X-RM-TRANSID:2ee76b0e233061b-08d43
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-Date: Tue, 01 Dec 2026 09:29:58 +0800
-Message-ID: <179608859851.20706.4670687392642504600.hisi-inno-v2-review@cmss.chinamobile.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
- p.zabel@pengutronix.de, lpc.li@hisilicon.com, xuejiancheng@hisilicon.com,
- shawn.guo@linaro.org, shawnguo@kernel.org, kishon@kernel.org,
- linux-kernel@vger.kernel.org, yana06070@163.com
-Subject: Re: [PATCH] phy: hisilicon: fix UTMI reset leaks in INNO USB2 PHY
-In-Reply-To: <179578227492.13164.6236523920077624562.b4-reply@b4>
-References: <20261111085942.159625-1-yanxia@cmss.chinamobile.com>
- <179578227492.13164.6236523920077624562.b4-reply@b4>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vqa8KEHu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=; b=vqa8KEHu1SInrrAFVHThLvhMAG
+	j5kRCLZdT4qEA/AAD8aFoGi+NEigZ0gUcNvUrj5fA9o+fm6IbmsMFA3Gqi2JSTs7Rq8UDs5D5VDIA
+	4P2hqiCpzGxLKhuOi42I5mImYWTjwQ1sYQChwMRDjxEaBEND2zTNnT8M7tt4yJ/BSd8k=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYChp-002U2c-Rb; Tue, 01 Dec 2026 02:30:53 +0100
+Date: Tue, 1 Dec 2026 02:30:53 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ryan Leung <untilscour@protonmail.com>,
+	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
+ device ID
+Message-ID: <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+ <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,18 +79,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
 
-Hi Mani,
+> @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
+>  	if (!ret)
+>  		return 0;
+>  
+> -	return of_get_mac_address_nvmem(np, addr);
+> +	ret = of_get_mac_address_nvmem(np, addr);
+> +	if (!ret || ret == -EPROBE_DEFER)
+> +		return ret;
 
-> This is not a critical fix to backport. Please drop the tag.
+You need to be careful here. There might be devices which currently
+work because they return EPROBE_DEFER here and try again later.
 
-Thanks for the review. I have dropped the stable Cc in v2 and added
-your Reviewed-by. I also wrapped the devm_add_action_or_reset() call
-to address the 80-column checkpatch warning.
-
-v2: https://patchwork.kernel.org/project/linux-phy/patch/20261201011859.16873-1-yanxia@cmss.chinamobile.com/
-
-Best regards,
-Xia Yan
+Also, none of the other sources of the MAC address in this function
+special case it.
 
 
+    Andrew
+
+---
+pw-bot: cr
