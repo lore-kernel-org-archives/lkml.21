@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118264;
-	b=XJhghapgqzuMDpqG4a79p35e6Pd1IeoXIys1jWmYJAx9j4HqWXX4GRlObMHLViDMh8Bz
-	 v+AxQFjtYryEOL+6ZkymmRH8UHmBpJGT/1T0zLn8ENXb3fCj8rgXVr+gL/PmSqaFUkVHf
-	 KIfxFFUWQSYCfHkUIAhbxKdPaKyw98oEcKLhRzAA+9KwLCXfnTU3KRoHdy9pGIdSUad+j
-	 2EGSrTobiofb26ikDS0VMV9/E4ZuX/KzME+LXeuaVk5sEJOGWxCrIlHHGUF2mbZ9oob1A
-	 L/9G3XU9LxoR0AGdVwdDUpecFa9flOhMS6h7sISCpm5Aq/zQlHrsryERaHQGMLxZuZA==
+	t=1796118287;
+	b=Ddek54aLNzSbTAiwdseVGbyR6htjhJIcoF2xIWm2vaw7W6h3JEDVkjR3QBSaBDmmGpos
+	 K7CcMVCdsiFgVY/i0HdJZbEz5sVWq9dyltg/pGfxaUyarpMQq3oueC2vhnr9/s3c/wACo
+	 KVm+lkC14A+erxpolMAXsyrbxscQ4T+F62ttyvE61hIco3oa4QdNVPqrv9jTTra7azBXU
+	 aVdkPmgxN4nfkwiy4FXLzy5+oOrvKp4GwbUX4GQzZD4XBWE1+KAy2/+0cPNVOPOhpwUk7
+	 Ombmr6eZC9ZXIcoRI2leM3wgrF19ZxZ+0nOV6KnPowJAzKwqwx9xekj5CN7fyUWjUjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118264;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O4kYBJbVs3fFaSdXjYMh1oJTJwdf1RpjzRLppAfb1W0=;
-	b=D+1vJZYejUo1hCb95FKC7QP074tik8+NJnQCavT+q/ZaJy+yBO7KmRtAU5xLHMLQGezp
-	 svZ5cXF6YXCTGsIR4/QynRKRVUuilGRT70AWcrBYRfipCbcw10b10Qy1+szmGSHtCZp02
-	 czXiR0CkLJWEUvlQiMpELeDnve85Cpx8jdugz/PRq0H2oJ6Ni0MxPtRI9BXNKCh4wgW+X
-	 //FIffX7cZkY2P8K/1L0vieAR4g+Y/F0tcAsHAh8cKEQj1TwSZMCGBZY8JLWyjni3vu6O
-	 tMViJWJHajs1NcdRcu/RmUD2Ey4028KxVtSxZV5fDMcC/oyMXrRrVI8CiL1CWiaCpHA==
+	bh=Npj/TiHdhvzXZfVq3hj3LCEHtfqlSTy6EaSA1NfyM/k=;
+	b=s3Bma5MQjjXyr2B8U690ydpYq+4nstitblPZrkK3CrWWHa9ki2JKwQMx+pFsBytMyRhJ
+	 3eYWBbY9OdAXsb555IodSMrP2A5DCPp/ZxAZ1YEv+e+QLWmxt5rNQ1d02EeIRFj0fphj0
+	 cO9ew94tawF3O4rsyXd/d8NhpcnxGb97MgG9Z8HoV0l875WmOWEJYoYKC9xyEv8hyZoue
+	 WIte6jMLJcUn4nkSxnGPL8LNWa0PCA8+5Rk8ulOCg+RQo/h/67ltBs7Lr+IFoRVwPwm19
+	 3ILkVp+zhyGYCgqeLuT5iKZXKejw8YdO/2vDDEa4fFEPnVLDAMNPC/W4iZLowDjrHeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.74
-Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BWfN5gSm;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2DD606A327;
-	Tue,  1 Dec 2026 09:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2DD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0671508|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.221489-0.0039106-0.774601;FP=18230057788781383602|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRx6_1796118253;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRx6_1796118253 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:44:14 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [PATCH net-next V29 2/3] net: phy: Add support for Template Control register for PMA
-Date: Tue,  1 Dec 2026 17:44:04 +0800
-Message-Id: <20261201094405.3036391-3-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
-References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B01606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B01606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BWfN5gSm
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so7391240a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:44:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796118287; x=1796723087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Npj/TiHdhvzXZfVq3hj3LCEHtfqlSTy6EaSA1NfyM/k=;
+        b=BWfN5gSmZ55/dPveRYBon9cMs6ObB0T82qT2kFHN6y1trluTb8E7UgTF1wE0vET7JC
+         1iF++ttY28ldeSqnnSNKz8E71h+Hzr4YP8MmInO1a6WUGpDcfq3Zc+hp/1moU7xRrcje
+         pL2M4MwlEozpCcdW883G1kqMRopR94I3jRzNusUy/CCjOeeLJMQwlN1dOpNNrWhPAzFd
+         UeBr3fMD+QiZx51mt1UANsPW3PWMs614KOXShxDp7jy6uh7uw+7elPks0CeCey974F2N
+         ndSAHt39NUv+TKZQBgOpXPGezHiX98+mO2mYg9rw7fa2e2aogvjboI6ANHPEFUD0Oco5
+         Xfrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118287; x=1796723087;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Npj/TiHdhvzXZfVq3hj3LCEHtfqlSTy6EaSA1NfyM/k=;
+        b=SNg9zKwFoP0I+MOeTGDuOqGNFxy4H5rv6LLvByGVXHkBJ9VURExm7R4hqW9deW8mEH
+         +fw0YpLeLbFGcirsB3X3hhkRhiaajrkYhUB7DfgcWYU6o1lJ9Kx8Ec7Pc4YsNCrrRcho
+         TVIZG9TJt+speFcM1KFRPA+g7Q6DoPDX8CU+oxtiiT/jufLbzP/C0OLQzyJJkys9yWkA
+         q9wh7qjUcQv2eWz3eCTOWKTdpPRaTpUZAiVAezSNpkWrzHGHcHE3AQTZj6XNgZRtoKTQ
+         r+Pb+vuUB1de6XOdPtU8yrq9dejie2sNxhQL8GMt6N9N0pylpzi8qUr9Ara7fDsR1v7E
+         SXuw==
+X-Forwarded-Encrypted: i=1; AL+hErE4uwixrQ3zA3dwoRoYqnJN0y9Mm9IYAOYR+8FhhrwfsPOTRynR9yGUPFQ3pllHU9TN+dZTAYUx2Mq+PAI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NTxZ0pohe+KAr2EUeyk1tKEz7wObidJcE/O5B/64UW69ZbdVn
+	Jr59qDeBm67zlao5FPzaHe4iP8Z3ucJLHkL54U9uGfwhf3tVhyIgl8zV
+X-Gm-Gg: AZFdTZfC/8Helux/5RENgyvTyT6zq6bGMxJKnSCf0CMMkhOQYlPC6a8SHPxx0SF7MKm
+	G0b9P1oqDJ8bYwJsYxy1oW+OFi0hKtdGIzO23+r5Yp45gWLYyRcxMXbZx3QwoQtKO5qUqDdYiWa
+	672ptj5Z54OcAf+jt+UKwVk6DLUMGeMqre+VyUKuU1EPI3eOZi6Kg6pEKkxoDL9CaQEAT1c8z7i
+	rt9bYXPmUpLgtl4ro4k4UdTK8nAacs/1yYMod1zCvB3k8HU9u2YUYpAfHQYYVJkuCCfQopejh7l
+	CNmcrfb/ZqQ00uaIOsI1B/5cbSRuJzU9eomOLgKqwPM+jnlp4iBgxATDWtYSc280zZwujvaiZw0
+	rFn3T/hGDv/YoDqcGuQfP/feGPWtCnXyatKFP4xXKncwILNHg5iaC4Fun4Lf+ZX+IMLrl+lhP2g
+	tQCH6QYfT5HmNrejPxRSUI5Z1eR8KUXdG/KoUlljUYj++z5fBf7NWXpmJVaLpX2e/drdTAmofGW
+	LBK9i3TxdWX7fxyPWKz+ROQ8AsV8etqv/dwIHYhIhHLky0B+7U8VHTwnB7Z8GH0Lp1bknuY+iTL
+	IjmY6pcjbitXX9Rq4shurGZe7LpnvAIDIhDISb/nZvh1ci3kVh/yIldQV29qGCSIbUogiYm4y98
+	91SR/NoWt9FjvuvVpVs0EGOco3tXMpdO+Ju2q5DionCwq
+X-Received: by 2002:a17:90b:248e:b0:3b5:29e:11a8 with SMTP id 98e67ed59e1d1-3b5029e13e8mr15770222a91.8.1796118286619;
+        Tue, 01 Dec 2026 01:44:46 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4afeaaa84sm41309113a91.10.2026.12.01.01.44.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:44:46 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v2 0/2] ASoC: stm32: spdifrx: Fix resource handling and startup
+Date: Tue,  1 Dec 2026 16:43:41 +0700
+Message-ID: <20261201094343.26675-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,91 +107,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the 10GBASE-T PMA Template Test Mode register
-field, which allows selecting one of eight test modes (Normal and
-TestMode1..TestMode7) used for PHY validation.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
----
- drivers/net/phy/phy-c45.c | 20 ++++++++++++++++++++
- include/linux/phy.h       |  1 +
- include/uapi/linux/mdio.h | 12 ++++++++++++
- 3 files changed, 33 insertions(+)
+Hi all, 
 
-diff --git a/drivers/net/phy/phy-c45.c b/drivers/net/phy/phy-c45.c
-index 828af4c4e9d4..0136727767ac 100644
---- a/drivers/net/phy/phy-c45.c
-+++ b/drivers/net/phy/phy-c45.c
-@@ -1444,6 +1444,26 @@ int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable)
- }
- EXPORT_SYMBOL_GPL(genphy_c45_fast_retrain);
- 
-+/**
-+ * genphy_c45_pma_test_mode - configure the 10GBASE-T PMA test mode register
-+ * @phydev: target phy_device struct
-+ * @test_mode: test mode to select, one of MDIO_PMA_10GBT_TESTMODE_*
-+ *
-+ * Set the 10GBASE-T PMA test mode to Normal or one of Test Mode 1..7.
-+ *
-+ * Return: 0 on success, or a negative error code on failure (e.g. register
-+ * read/write error).
-+ */
-+int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode)
-+{
-+	if (test_mode & ~MDIO_PMA_10GBT_TESTMODE_MASK)
-+		return -EOPNOTSUPP;
-+
-+	return phy_modify_mmd(phydev, MDIO_MMD_PMAPMD, MDIO_PMA_10GBT_TESTMODE,
-+			      MDIO_PMA_10GBT_TESTMODE_MASK, test_mode);
-+}
-+EXPORT_SYMBOL_GPL(genphy_c45_pma_test_mode);
-+
- /**
-  * genphy_c45_plca_get_cfg - get PLCA configuration from standard registers
-  * @phydev: target phy_device struct
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index f1b1ad1dd82f..7b401169ebe1 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -2368,6 +2368,7 @@ int genphy_c45_loopback(struct phy_device *phydev, bool enable, int speed);
- int genphy_c45_pma_resume(struct phy_device *phydev);
- int genphy_c45_pma_suspend(struct phy_device *phydev);
- int genphy_c45_fast_retrain(struct phy_device *phydev, bool enable);
-+int genphy_c45_pma_test_mode(struct phy_device *phydev, u16 test_mode);
- int genphy_c45_plca_get_cfg(struct phy_device *phydev,
- 			    struct phy_plca_cfg *plca_cfg);
- int genphy_c45_plca_set_cfg(struct phy_device *phydev,
-diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
-index 2806f60ed105..40e76bc147be 100644
---- a/include/uapi/linux/mdio.h
-+++ b/include/uapi/linux/mdio.h
-@@ -63,6 +63,7 @@
- /* Media-dependent registers. */
- #define MDIO_PMA_10GBT_SWAPPOL	130	/* 10GBASE-T pair swap & polarity */
- #define MDIO_PMA_10GBT_TXPWR	131	/* 10GBASE-T TX power control */
-+#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
- #define MDIO_PMA_10GBT_SNR	133	/* 10GBASE-T SNR margin, lane A.
- 					 * Lanes B-D are numbered 134-136. */
- #define MDIO_PMA_10GBR_FSRT_CSR	147	/* 10GBASE-R fast retrain status and control */
-@@ -320,6 +321,17 @@
- /* PMA 10GBASE-R Fast Retrain status and control register. */
- #define MDIO_PMA_10GBR_FSRT_ENABLE	0x0001	/* Fast retrain enable */
- 
-+/* PMA 10GBASE-T test mode register */
-+#define MDIO_PMA_10GBT_TESTMODE_MASK	0xE000	/* Test mode control */
-+#define MDIO_PMA_10GBT_TESTMODE_NORMAL	0x0000	/* Normal */
-+#define MDIO_PMA_10GBT_TESTMODE_1	0x2000	/* Test Mode 1 */
-+#define MDIO_PMA_10GBT_TESTMODE_2	0x4000	/* Test Mode 2 */
-+#define MDIO_PMA_10GBT_TESTMODE_3	0x6000	/* Test Mode 3 */
-+#define MDIO_PMA_10GBT_TESTMODE_4	0x8000	/* Test Mode 4 */
-+#define MDIO_PMA_10GBT_TESTMODE_5	0xA000	/* Test Mode 5 */
-+#define MDIO_PMA_10GBT_TESTMODE_6	0xC000	/* Test Mode 6 */
-+#define MDIO_PMA_10GBT_TESTMODE_7	0xE000	/* Test Mode 7 */
-+
- /* PCS 10GBASE-R/-T status register 1. */
- #define MDIO_PCS_10GBRT_STAT1_BLKLK	0x0001	/* Block lock attained */
- 
+This series improves resource management and error handling in the
+STM32 SPDIFRX driver.
+It also ensures the clock is enabled before setting the substream
+pointer.
+
+Compile-tested only.
+
+Link v1 : 
+https://lore.kernel.org/all/20261127092345.12383-1-phucduc.bui@gmail.com/
+Changes in v2: 
+ - Drop "ASoC: stm32: spdifrx: Fix refcount on sync failure" from 
+   the series.
+ - Add Olivier's Reviewed-by tag.
+
+Best regards,
+Phuc
+
+bui duc phuc (2):
+  ASoC: stm32: spdifrx: Use devm helpers and drop remove callback
+  ASoC: stm32: spdifrx: Enable clock before setting substream
+
+ sound/soc/stm/stm32_spdifrx.c | 79 ++++++++++-------------------------
+ 1 file changed, 23 insertions(+), 56 deletions(-)
+
 -- 
-2.25.1
+2.43.0
 
