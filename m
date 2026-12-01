@@ -1,113 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162789;
-	b=nZxarDgPiOllONJKnC/qyNHEgz5XiZESPhCobiitE1J5Jzv8a0NysvOEHa1brcxgJnyk
-	 MVIJCjwBpkLHiM0s9Kwt/fvfIqvxri0GsoIAjTppzzauIrOE+Yfxmo9MStNDPKVjB3CPJ
-	 KU0uL/1y6tuU5tXg/GgL0N/knTOs/rALHiIA/4r3dZwckzx2P/UaHt+kWMIxVpIv3DUC9
-	 rVLIMK3NhtZZgH2ehbj3to78ovJP6/u5BRdojsW4mWA1q1h1z4lGciUb3ZES6XT8IfBoT
-	 0qdHLuSot7cPXQSyZS26koorIF6h0iaC68PSEpo7HdlAsAlz66MQJuPzLX1co70kCBg==
+	t=1796162790;
+	b=iv1z2aglfJdyxgtRhbai4H17JZs23X00835gwbEZJAcQIatkgVm7l1+CNCWsa7Q3/ljO
+	 DfMd6gsQ5e65MD7/rHLdmq8HD6InMeH+SAoNATpPiLqua31xOtz04iB5nq0L6t8/1i/3o
+	 wCfFs2BxRWxThnB8JOAUfgm0vba/I/c+grj8IM7SXM/v/V5+AvLjE4pN0WtI8yQeTP/uh
+	 pjEIMlUvph0LdbMl5oBGzCD+hVrUlZxU4n4gE6mJHS61Pa7XAaWLGta565ZOrGNTRcGIp
+	 6C/eBkrKz4Vt4Z2snAR08VSF5GxUg5NXyv2vbIfuAhA6vL+ww5LImgQglXA7rHEU7Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162789;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
-	b=kpD4eBm0OXsvZImza49hrq0U8oWzKhE1+IIKN6fFTeSwY4sSUiGrYUkSeG6UX6JfAV9g
-	 FuveIB4RzDdJNLtoCIkuvWbh3+8do/WDQ06YR22g7REJKZDPSXhMlzZ54/Yi4nxC5nHBX
-	 QlaUGB3mFjBK9prdqabzuE5v56GLUaOaJRJvlrB4gOVZVCoVh2Lzj3h+5yTPh70MNx+FS
-	 q1IH4kkIwOwOKk5McDMtk2OY1LtZ2jmDcitqHBpESQUc8d9sYn86ITVadmQraxPL4dypV
-	 KDtAmaAoRemJdGQxNqoiiYr8AOfkHI2EqZQo+oDgheqdf75AOHaS/12cjORLIFWdkqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L4Aa2dYnVrcytDNX6Vmgq9HLqCrEveSYwbApzC2x56A=;
+	b=hEEpia+vft+19ZinZ5Rz/W9zT/+Lqg0Yc4iBQcJE9oaslLnoX2gMN97FtKGwiota73Ya
+	 Tlnbaiyw6G2fZfPsWSKvSPTXkzSEuOmEMhpG8/C705whBB6Z+UU9hA79w6LlOPo3MQKio
+	 g/dbmjH7yqRh8aR2ptGUoI7zhAJ1opHGyTisywyCadzNMsWJBl2A37oPL/zCDx68HeOq4
+	 b80MsaT+uO72j6smHYEfFeg4u6d5+fnAeHegTHxIRklAXsJnHMndMGy6bRFxkFBFZRvHO
+	 Pqr2EAcO6Usls26z4+qZtK4MZVTaaCDCE6m3haB3QmeqAmdl6tNZR8PoZ2EfioHtO5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p8DvGSdQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWjt4n+A;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQa08FFE;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3CE606A322
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:06:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB3CE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AE0606A331
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AE0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p8DvGSdQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWjt4n+A
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JeoD63566449
-	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 22:06:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=; b=p8DvGSdQ+Ur4WoSu
-	YBqU1y70M0gMybpcrmeG9xujlHFqI5GEcEK8Np5w53NA/5DU9MFIBSR2BorW6GMG
-	2dAmwjdNySRaTPg0Nrdj8e3cM+3SJtx07rIHEGD3ZPSFjJNkMEH4KXxh9ggQih2V
-	8DGgVCeCl8cAMc8vxVggO0HcpXJbQxxYfDr8OegtggHa3vU9pemBGfDblnhUSRns
-	gRbD6hHfz6BfqKFzd6/hT+ROhvR3rDvOzFVvc5GfvgcceLPOixKdhHU8//X908Ym
-	+Ijz+wlomA9n3ywd1Ntjdl5IhETSXH7ndkBzcV8VN/N7M+nVv1VUtMmoNmckLAWX
-	TlJEpA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4ky8f17-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:06:28 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so4795728eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:06:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BQa08FFE
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-703be215729so5482040eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:06:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796162786; x=1796767586; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
-        b=DWjt4n+AzLjr4ZvhNMZp9WZFOSJejU5g7+JaPA4VK+lMWcI3pw9s9zlRHuKyDo1BpZ
-         Gkttv48hYd2Vkx6vmz4fbwOJ/F4J7R4MnxOwlRAkaix0rArgBaPDOVIoSQHaZmJkG+WT
-         HZHGnRbc4m2qKIW60v3xK5Xb56YSzC05sHz1c1/7N4j+MWldbm9ue3s5MZoHV7+c/N4n
-         PdvN9Wv6X1F63D2MhnOe48yoXSROictvPPqdvLIz5EU80OMzoQcZgJFlgHi8GhGm1Sjm
-         rpeNpkHGApHFi7HZ3lacPVnTmbdRaaIfVHYlNL2CyG3lQscYXVzpcidYkopwgIivxZpa
-         sr/g==
+        d=gmail.com; s=20260707; t=1796162789; x=1796767589; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L4Aa2dYnVrcytDNX6Vmgq9HLqCrEveSYwbApzC2x56A=;
+        b=BQa08FFEgk4Js7dA8hPMDAeEO0LjTAZKJ9R8ui5hwPWDs7i6uOG+je6qhKzfKmVBYC
+         4hi+crPvMKLeqsW5xA3NZ0ic/WHmMncVq/KNDx3XintGHYoG3D+1PkzHQvOvvT7ZmXtf
+         omO+WjAOG1iRds7nvQGw3hd09xMzVp4UsFtyN4R6Yo0T+K10WHcKtxLwhdvGxX9a7G3s
+         WaokaImynwDQNevgOdiz05x/ysxkaf1Q2Li3n0qdyFVFmPgSiGgUl6dPEDIFljw20Sab
+         AFIMyoXpg/CB2rUvf9DeIGC7c7XbcAFwDRSak/PQrTCroD8An1SoXgtx17CIiMC5290H
+         z5bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796162786; x=1796767586;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796162789; x=1796767589;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
-        b=ly74c+dtnwl6D+fRTWKWBQ9qLasuZSMmPrRS/OTTpd0zyBPku62hJGieiKg3DjZbCn
-         WbowIg+9rMMOl1bxgUIGr2WwzQ2cPgC3cmUtrWHwjnVPyQ+El/OiwJRJKhZPq8wmMrty
-         F/41q0mBUAa1KOa76WahP3PfDY5lzx5KryPB7zK7+nbcM3WhDJj+uZDc/Nn9DRKbGZSf
-         UZejbS4Xyjwhkr3YFA5UbgMNjMfQduqyo/sqnEKwPjT8w34/3Zox/vUcsTAtKGVfCnQJ
-         9C2G2CZYfypjeeflIu7/8avyznyCx1r8XD1By12UUN2suSRs/WmHWwXCCagPMK/gOtAC
-         PbZA==
-X-Forwarded-Encrypted: i=1; AL+hErGDvq5+O+aVvVP5vidyiPn0Dii/hz307A7T3zt3dkI5txVSgDFux0ZHFpMwGcxMJFrpwGCQRAcf5XQvZ18=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91fF0bbCFzctufobr5bvPUI6z1K/IkFVf9f2Acj+4IOu5Xzq2M
-	fFLaJWYNrYVz7PlsZRceklbTnSu5zp92ApYEnJ0+K55wL9HvF21fSMMJTQxi7YapTc+c0TOl6r1
-	1AsRuO7Jao9HpBfXAlPux4jbrmnEPQH/nOGOJwFwNNMtm4yBHfge3tg1aXg6o6zFTtAOX6GOFit
-	o=
-X-Gm-Gg: AZFdTZdtBNnpKyV+1FrAItgnyBq+iagMB0BoFedmzAveaIWGdfRQo6DS1675gekhiiF
-	r670iYlK09PGflkvPB5kzM7ad7UdfYJGDLDGRbaOmoYQ/F/CBcWk5QYDrIjRiWdvCmRyW7ew5z3
-	2r8HJXUGiKqyNzHAcNacRO6d8i7TmpHbOwk90H7PxhkIUTSvLiLKuJah2262AwLXfiLeBwBPZSO
-	LZCkS9EArgLEYDEzU6nLuapemPu4NJVnAVNAPhwvO9RRTTB53eyf9wbgLbKWG1w6Y//J7uoi90L
-	5qQx7RHsbDU51rv8idcexrhfGoLfVpVzQ68x0OopkRAS1Wtz5vzR+Dh55kVBFnG4g2jq347MHpu
-	Rg23QP9fon8my6BUk4vLTVRX3nXhdTSLKo4o+efy/jRuyxWMLXWroJwAYzjbwndjthAWinoENge
-	01Oo2787UHoUmZFXYWO/ACFA==
-X-Received: by 2002:a05:7300:26a2:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-386b0ea340cmr28393812eec.40.1796162786247;
-        Tue, 01 Dec 2026 14:06:26 -0800 (PST)
-X-Received: by 2002:a05:7300:26a2:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-386b0ea340cmr28393782eec.40.1796162785556;
-        Tue, 01 Dec 2026 14:06:25 -0800 (PST)
-Received: from [10.226.59.182] (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385f68bc0adsm106573078eec.13.2026.12.01.14.06.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 14:06:25 -0800 (PST)
-Message-ID: <2cc01439-5efd-4c25-bdb9-1accb7f3bb79@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 15:06:24 -0700
+        bh=L4Aa2dYnVrcytDNX6Vmgq9HLqCrEveSYwbApzC2x56A=;
+        b=gs8ds6yITcT+hWZC0arUwTZJZZvMxEZkpOBfA2obvAJJjjsjD25VWdwhggOcZzKYID
+         vxyENn0RKNCnxu/lIjX17UlO7k33I4MHgWtvVik0bWLbFZjYzxQ6JxoguiGW58tpiREy
+         OdikcddDCT8T/9fvEeiwPd9oJe4VZYse9Ve1vieYYVAjkpKr/vJIv1gRDWN2PCZuElLD
+         jrATyREYYVtZFfu1+P1gR1+yQPPLtDojLYS8dPQnrPv2hIU/3LEXndNTZqLQSJpxCfFo
+         SRql1Y7LqP+M6gN5axCa83wgnzPDfDt1iB1vZC19RX8xFw2TfE5iPRcpx32e4TzuqNr0
+         NpWA==
+X-Forwarded-Encrypted: i=1; AL+hErGTmWYwiGMtETBlAQQ4/I9tQeliTF/AGBpnRgVdzF986WD4FxtND4SVEB5p7e6CMTlNB5WBp5+9MbE6+w8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NkAqMLe371MGeXYuqKnhzAkj/XyEYBi+xCRCsuvicJprYJhgy
+	3NyAF+wPoCMPphAaSrv7AW+lvTWLoPGg8riQ1pJH3CJLfH5ab9fxOGFx
+X-Gm-Gg: AZFdTZfJsFxw2t8CKk2wInTw7sYuZoVvSJOxZoBuRytKm/zlD/toZFH4LoO16Fp9Qu9
+	rqACmP0rG9RB7ax5sy7Phc1zCCStyn+PnJqQJSC17JrIO86EuOWEj3Bi+EGF4c2Uw2tHaAsAX2D
+	N5VlEdIxRJR3ZJRpHpqSoO6F6MEMC7k7n+AZePNSNzfYMaOjdpsLBqhcHq0bOIUtqXiXlcnjnnD
+	6/MX91ZSVBL1yfeWgrdRVbRi4BnOSLjvz7Kbd+2NdlwXxrL08cl2R+fJNvn8/JrlwVzw7MxZYpm
+	5whNUWtrc+adAQcLZm3+8+vqeyw4c80f3cgVD0z1vaPOGmAiuGnf0qnqo9P67CUgtIYOI7mcuq5
+	FGT3R1XrIIzxCUXv7LvcbEYL8CFB3LZJOOpNKy4ksM8QDUL9Ae+8j8cB4ET2bW0g4HCB+Gy8NvS
+	N7z/DSTBBEeDTPkQwYuuIe8CKM+IyeVXJr448JSmy7WP5GfM25+BmOJlzKLuobRm56oeEmv5+M1
+	MVZ0jBnStV2m1GkgtBczUNfl/7prvKNb4WrGo+tnWbU9kfOO0XpMupGMMDWaDyUKpCXWpr2lhdi
+	I/oAI/wKECFlJA519BWGK+Klx1fhp8f6jSW0DGztuNhsv7bvq/GG6TVUfIVBRUCtF+s3T5khKpv
+	9P22e7WFQfoX/QCLmnD4i8a3N5BZOoFvieqVFpoyyvNdWXe0=
+X-Received: by 2002:a05:6820:f026:b0:71a:ecfc:4438 with SMTP id 006d021491bc7-71b39438e27mr29191137eaf.24.1796162789079;
+        Tue, 01 Dec 2026 14:06:29 -0800 (PST)
+Received: from Wes-PC.localdomain (108-212-132-20.lightspeed.irvnca.sbcglobal.net. [108.212.132.20])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bbfc14667sm4560280eaf.5.2026.12.01.14.06.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:06:28 -0800 (PST)
+From: Wesley Atwell <atwellwea@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Wesley Atwell <atwellwea@gmail.com>
+Subject: [PATCH] ext4: keep internal quota inode growth out of fast commits
+Date: Tue,  1 Dec 2026 15:06:23 -0700
+Message-ID: <20261201.da276679711b4a31aaa4af05bfcbc1be@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,162 +106,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality switching
-To: Hongxing Xu <xing1989093@163.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, mhi@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
- <20261124124319.2316-1-xing1989093@163.com>
-Content-Language: en-US
-From: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-In-Reply-To: <20261124124319.2316-1-xing1989093@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0f44e4 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=vc3bFuIfw7S4DPCbS6oA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX6XHFKsA8rg0t
- YruIIpEGF56Ae3pWY06n5cLmhSOUS+vEW+6lZzWtM7AGg7Vez2ZGYEeR49oXnwb4UvUUvY87Ulg
- LCKqifxpuDNKkSQIbTCtZE6CDxb95tM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX3P8VnJNOx0SS
- 4Ic0bJRZ8MJEt3mExi564VZd25KL8Nt5EuGQ6ZxdJ79ltxqheJhlMIbCVTedwkJhUUc+EWK/SJg
- t81gLYcDx0XLZXeWluwr7a/6R51OX1Htx0WGOJCd5+xhfQDk3+UQiYtdnO3R/3bWYs7+/6E2YU4
- XH/2rBxx4P1h4ARhrDZe1dnCejRiAKTIxlkNfSLevHA+lk3I/1D392O64JgsBorPomsMU8DWruV
- A/aG80Ua86kUT+CCcXYCG6z2DV8wjPH7OjOapp/597hYpjw6/z1ZFjRt79i61ALqwOxb1GJib/C
- 0oeiHq2NM+XPW2+0aOi73RtB1rafdoePGicP2fNDbQavF2n4IEv+//U3HPB4sxWq5s4K5L9vEo2
- isvrJcIzH2XkHeM/QwQlvwNXKasRHy/7vDlIez/Jv3613ABYZfBlB8naCIydVU9H/J8UpiKV90R
- o8oeXRzNio7hTLPo/UQ==
-X-Proofpoint-ORIG-GUID: NsR1FmWDcUQY7drgQl9KGSdVBlXs6I9B
-X-Proofpoint-GUID: NsR1FmWDcUQY7drgQl9KGSdVBlXs6I9B
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010088
+Content-Transfer-Encoding: 8bit
 
-On 11/24/2026 5:43 AM, Hongxing Xu wrote:
-> Two questions, both pointing into this patch, so answering them together.
-> 
->>> +What:           /sys/bus/mhi/devices/.../debug_ports
->>
->> Why sysfs and not debugfs?
-> 
-> Because this is not a debugging aid. It is a documented ABI that end
-> users and provisioning tools drive on a shipped system, and it has to
-> remain available there.
+Fast-commit replay loads INODE records as ordinary inodes and rejects
+internal quota inode 3. On the unmodified ext4 dev tree, growing that
+inode's quota file followed by a crash made recovery fail to mount.
 
-How is this not a debugging aid? Your patch subject says "Add debug 
-port".  Your commit text mentions a "debug personality" and "debug 
-ports" among other uses of "debug".
+Mark internal quota-inode mapping and logical-size growth ineligible
+before mutation, including growth within an already mapped block.
+Recheck ineligibility after active journal handles drain. If another
+commit was ongoing, complete the ineligible transaction through JBD2
+instead of treating that commit as proof of durability.
 
-I'm confused, debug != debugging?
+In QEMU, quota-inode mapping and logical-size growth recovered after
+the full-commit fallback. Ordinary updates to existing quota records
+remained fast-commit eligible.
 
-I didn't ask this before, but since you are claiming this is not a 
-debugging aid, how does one put the device into this alternate mode? 
-Load a signed APDP (Apps Processor Debug Policy) file?  That is a 
-debugging flow, and not something that is easily done in an arbitrary 
-situation.
+This does not fix lost quota charges. Xing Ma's separate series addresses
+the remaining generic fast-commit tracking and waiter races.
 
-> What userspace gains is the ability to bring up, on demand, a group of
-> ports that a given firmware product configuration does not enable by
-> default: the diagnostic interface, and the same applies to the ADB and
-> AT ports. A single switch that creates or destroys that whole group is
-> what is needed; poking channels one at a time is not. That is why it is
-> described alongside the other controller attributes in
-> Documentation/ABI/stable/sysfs-bus-mhi.
-> 
-> debugfs cannot serve this, for two concrete reasons.
-> 
-> The first is availability. CONFIG_MHI_BUS_DEBUG is a bool with no
-> default, so it is off in the configurations product kernels ship, and
-> it is a compile-time switch: with it disabled, debugfs.c is not built
-> and the calls in mhi_register_controller() resolve to empty stubs. A
-> user who needs these ports would have to rebuild the kernel to get at
-> the control, which is not a usable interface.
+This contribution was developed with AI assistance.
 
-What product kernels are you referring to?  I use CONFIG_MHI_BUS_DEBUG 
-regularly on RHEL and Ubuntu for a variety of device types.
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Link: https://lore.kernel.org/all/20261201013742.1562967-1-maxing.lan@bytedance.com/
+Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+---
+ fs/ext4/fast_commit.c       | 17 ++++++++++++++++-
+ fs/ext4/fast_commit.h       |  1 +
+ fs/ext4/inode.c             |  5 +++++
+ fs/ext4/super.c             |  4 ++++
+ include/trace/events/ext4.h |  4 +++-
+ 5 files changed, 29 insertions(+), 2 deletions(-)
 
-This is starting to look like a niche problem.
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f8..0c072cf800a4e 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -1414,13 +1414,20 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
+ 	 * doing logical-to-physical mapping.
+ 	 */
+ 	alloc_ctx = ext4_fc_lock(sb);
++	/* A drained handle may have made this transaction ineligible. */
++	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
++		ret = -EAGAIN;
++		goto out_unlock_fc;
++	}
+ 	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
+ 		ext4_set_inode_state(&iter->vfs_inode,
+ 				     EXT4_STATE_FC_COMMITTING);
+ 	}
++out_unlock_fc:
+ 	ext4_fc_unlock(sb, alloc_ctx);
+ 
+-	ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
++	if (!ret)
++		ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
+ 				      &snap_inodes, &snap_ranges, &snap_err);
+ 	jbd2_journal_unlock_updates(journal);
+ 	locked_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+@@ -1604,6 +1611,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+ restart_fc:
+ 	ret = jbd2_fc_begin_commit(journal, commit_tid);
+ 	if (ret == -EALREADY) {
++		/* An ongoing commit may not cover this ineligible transaction. */
++		if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE) &&
++		    !jbd2_transaction_committed(journal, commit_tid)) {
++			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE, 0, 0,
++					commit_tid);
++			return jbd2_complete_transaction(journal, commit_tid);
++		}
+ 		/* There was an ongoing commit, check if we need to restart */
+ 		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
+ 		    tid_gt(commit_tid, journal->j_commit_sequence))
+@@ -2726,6 +2740,7 @@ static const char * const fc_ineligible_reasons[] = {
+ 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+ 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+ 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
++	[EXT4_FC_REASON_QUOTA_INODE] = "Quota inode changed",
+ };
+ 
+ int ext4_fc_info_show(struct seq_file *seq, void *v)
+diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+index 2f77a37fb1018..6889161dbe0b6 100644
+--- a/fs/ext4/fast_commit.h
++++ b/fs/ext4/fast_commit.h
+@@ -100,6 +100,7 @@ enum {
+ 	EXT4_FC_REASON_MIGRATE,
+ 	EXT4_FC_REASON_VERITY,
+ 	EXT4_FC_REASON_MOVE_EXT,
++	EXT4_FC_REASON_QUOTA_INODE,
+ 	EXT4_FC_REASON_MAX
+ };
+ 
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d31..eec8cf33a4e73 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -929,6 +929,11 @@ int ext4_map_blocks(handle_t *handle, struct inode *inode,
+ 		internal_handle = true;
+ 	}
+ 
++	/* Internal quota inode mappings cannot be replayed by fast commit. */
++	if (ext4_is_quota_file(inode) &&
++	    is_special_ino(inode->i_sb, inode->i_ino))
++		ext4_fc_mark_ineligible(inode->i_sb,
++					EXT4_FC_REASON_QUOTA_INODE, handle);
+ 	ext4_fc_track_inode(handle, inode);
+ 	/*
+ 	 * New blocks allocate and/or writing to unwritten extent
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index 880f664d6c04b..76d617e023d2c 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -7539,6 +7539,10 @@ static ssize_t ext4_quota_write(struct super_block *sb, int type,
+ 			(unsigned long long)off, (unsigned long long)len);
+ 		return -EIO;
+ 	}
++	/* Size can grow even when the quota inode's last block is mapped. */
++	if (inode->i_size < off + len && ext4_is_quota_file(inode) &&
++	    is_special_ino(sb, inode->i_ino))
++		ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA_INODE, handle);
+ 
+ 	do {
+ 		bh = ext4_bread(handle, inode, blk,
+diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+index 92048da9dae43..f73288d0d6ffe 100644
+--- a/include/trace/events/ext4.h
++++ b/include/trace/events/ext4.h
+@@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
++TRACE_DEFINE_ENUM(EXT4_FC_REASON_QUOTA_INODE);
+ TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+ 
+ #undef EM
+@@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+ 		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+ 		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+ 		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+-		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
++		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
++		{ EXT4_FC_REASON_QUOTA_INODE, "QUOTA_INODE"})
+ 
+ TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+ TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
 
-> The second is capability. MHI's debugfs already exposes states, events,
-> channels and devices, and all of them are read-only listings. There is
-> no debugfs entry in MHI that can create or destroy an MHI device, so
-> this is not a choice between two equivalent interfaces.
-
-I don't know how this is an argument.  What you are arguing for does not 
-exist in sysfs either.  You are creating it.
-
-> There is also a security reason to keep these ports off unless they are
-> wanted. The diagnostic and ADB ports on a WWAN module are a meaningful
-> attack surface, and a module that does not need them should not be
-> exposing them. Hiding that decision behind an interface that is absent
-> on production kernels would defeat the point.
-
-I thought your argument was that these interfaces are inactive in normal 
-mode.  How can they be a security issue?
-
-> 
->>> + * @debug_ports: Whether the debug port personality is active, ...
->>> + * @debug_ports_pending: Latest personality requested from userspace,
->>> + *		 applied by debug_ports_work
->>> + * @debug_ports_work: Applies @debug_ports_pending from the ordered
->>> + *		      high priority workqueue, ...
->>
->> Are these optional?
-> 
-> None of the three can be dropped for this feature to work, though none
-> of them is populated by a driver either.
-
-So every controller must support these?  That's not acceptable to me.
-
-> debug_ports records the personality that is currently applied. It is
-> read by mhi_chan_is_available() on every enumeration, which is what
-> keeps a debug-only channel hidden while the commercial personality is
-> active, and it backs the sysfs attribute so userspace can read back
-> what is in effect. It belongs to the controller because the setting
-> covers the controller as a whole.
-> 
-> debug_ports_pending carries the value userspace has just written. The
-> create and destroy work cannot run in the store function itself:
-> channel devices are created and destroyed by the state transitions on
-> the ordered hiprio_wq, and pm_mutex does not exclude those transitions,
-> because a transition releases it before calling
-> device_for_each_child(). So the work has to be queued on that same
-> ordered workqueue, and by the time it runs it needs somewhere to read
-> the request from. Keeping it separate from debug_ports also keeps
-> "requested" and "applied" distinct while a switch is in flight.
-> 
-> debug_ports_work is that work item. It is initialised in
-> mhi_register_controller() next to the other work items, queued on the
-> ordered workqueue, and flushed by the store so the write returns only
-> once the ports exist.
-> 
-> All three are zero-initialised, so a controller that declares no
-> debug-only channel starts in the commercial personality and behaves
-> exactly as before. I am happy to say so explicitly in the kernel-doc.
-> 
-> Could I ask what you have in mind here? If the concern is that the docs
-> should mark driver-populated fields as optional, these are not
-> driver-populated and I can word it that way. If you would rather this
-> state lived somewhere other than struct mhi_controller, I would like to
-> know your preference before reworking it.
-
-You made a mistake, and I initially missed it.
-
-You document these in the controller config struct, but add them to the 
-controller struct.  That is not valid.  One of those structures is 
-populated by the controller driver, and the other is not.
-
-This will need to be fixed, but I think there are fundamental problems 
-with what you are attempting to accomplish here which should be 
-addressed before this implementation detail becomes relevant.
-
--Jeff
-
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
