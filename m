@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124436;
-	b=H4nCFHFNs5dj3ecnrtGGEpTkAgewZN2S6iHHyY1PYTSAJZRY/gDXuN//d/vVWbiJNgzZ
-	 QFfq3XrGYP2kkw2wEktzoHUS02VuhjutU8RMkvM1gfWC5/cs5xYbgEcCsKGH3FN1VOY4U
-	 pizqYa4yJFAfBrj+LheTWP5JjP/7aHTN+L3jkvS3Tik3AdST2rAbWnABm2pgrvF6bl7kP
-	 CYL8vJJTC3sGvBhVUq79Hyl512V+7PmmXNXx/G4zn0ZHnCGYpF6XSIKjrFbQaUKKTeAIo
-	 nyyVU/2YD6iEeB/dkzo3Kx3of6ZZ7PZJt+UbWCPAYdi1mgEwA+7hT4iCdKezF3DbfBQ==
+	t=1796124455;
+	b=BFpcne9WrP1r+Kyp9LwP8aSaggnsX37E0F8T6ibBAqpw4cbfFAaVfLDUlPQiXKOY/y0g
+	 tbLUhvpcAQ4AcoS3BJSTxYK9tQGIKRPAa1KDc9htHwd6lYsyN9Ak6gB8iKL9sg6xxl+/j
+	 x30SPtkiivLDbgaEFyqoMzdawhv7/5ptuz4REp0tWRZ8VpeR/Vhxu8CvEhLManh3ZGpEn
+	 gUVZuB5fvRwRuCUIluUawCexkCGk4e0PY5pdhQjfFTP96e/2Mx+6YFIw8hZ8m7jekJU1Z
+	 ZfeK1eHGBl+nGshe+SeJX39ER6bb2Y+pyf6NR6yQ8WyQVhRwNLNPISuietVXaLLTcag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124436;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=/BTyU+HtcEDpSs8Bi/6UG0DGimzryWy5qq85P5AzUGU=;
-	b=BQ7p5GQ7gkH+1IAX4k7DxhyQVJMmvQKsZkYf5r5klee11Gm5UWWu1MKUCn6wUo97ApHz
-	 /GYwqlWk2wNkUwHBBibtAqqddTbPZshHKvUs1KPfgthLp4oVh3d9u2ERMONGb8hYQZgQC
-	 1hpxtxMwan2rKXtJw+Yu3BLKIBLzx5bjVj7EytO7k1apv83ItwypYNDZJdOJn6aK+9wev
-	 FQnqgLTRw5/Il4PVGKMvUK4ytqPgltJLjqdg8R6/kHlNUVNB658uQXfudhvbldp5Z6KGE
-	 4z54jLYMZn7L0IO40AO60ULjYNaNFd6/zm3aDTaGXG5/Z5hsgYrWCciu5x1PbnjwXFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124455;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+9nmyU2ZtGUB5k4a5WAWH2KFk5o3UdngW4FsJvFfUb4=;
+	b=KeSd4Ac4KS0PH2tmxQstT6iazUAB69y6McsigqOY0rsVNm3+sibVFNUgcG1WyCiwLyhC
+	 JwpeG9kQlCZ3XjcwwtjDOLQblvBM/nMfbyC1P5cGaPd+plW3r5dhqW6lmeKB4cqwGOnE5
+	 lHH5yxrlmlHx803l9gLIT4U4NizozWzcsfc4YjeOX1vo2vnJ3j0FvcmCkhbHKmsNhQT9/
+	 vtMm0S1D8hu3T8FnUcdHLqMZpjH3O8//+Cugmz7UGL/k1rxCJKv58fkJAM/CiDeVh2UD9
+	 3yZcBqIi5CoaVa/uRyuCRnrHwYG4LV0+lPQIVgQ9WWHFf5NlHgUI4ymKrh8Vvkk4fYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IibGDGUz;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=cArFBz+2;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFBE606A32A;
-	Tue,  1 Dec 2026 11:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BFBE606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD72606A331;
+	Tue,  1 Dec 2026 11:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD72606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=IibGDGUz
-X-UUID: 253262d6ed7a11f1a7aecdb2598be72c-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=/BTyU+HtcEDpSs8Bi/6UG0DGimzryWy5qq85P5AzUGU=;
-	b=IibGDGUzQzVv1XTEY8kq3C26APRt7Huvn2Mo3OuI7fOWf71Re9IZ8knKKpn3qgsBFN9CcUVmED8DyG3gsUqfz2jiL74L5jrfcvz+An2yWQ/YMZD28OL6kWZLgtBeauKMwIdRzqimaFz+6ygaGFC4LcooD8Yn1x6Xv6SlvqIFbP4=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:95a58090-a8ce-411f-bd12-a28f76d1fe34,IP:0,U
-	RL:0,TC:0,Content:100,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:100
-X-CID-META: VersionHash:b0318ac,CLOUDID:1ded4f1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|836|865|888|898,TC:-5,Content:3|
-	15|50|99|100|101|112,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SEMANTIC_ACC
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 253262d6ed7a11f1a7aecdb2598be72c-20261201
-Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw02.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1918282374; Tue, 01 Dec 2026 19:27:09 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 19:27:07 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 19:27:07 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Chun-Kuang Hu
-	<chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: Matthias Brugger <matthias.bgg@gmail.com>, Jason-JH Lin
-	<jason-jh.lin@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao
- Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Fei
- Shao <fshao@chromium.org>, Chen-yu Tsai <wenst@chromium.org>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <stable@vger.kernel.org>
-Subject: [PATCH 1/2] mailbox: mtk-cmdq: Add mminfra_offset to the error resume address
-Date: Tue, 1 Dec 2026 19:26:10 +0800
-Message-ID: <20261201112707.644513-2-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261201112707.644513-1-jason-jh.lin@mediatek.com>
-References: <20261201112707.644513-1-jason-jh.lin@mediatek.com>
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=cArFBz+2
+Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 2F1A52FC004A;
+	Tue,  1 Dec 2026 12:27:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1796124451;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+9nmyU2ZtGUB5k4a5WAWH2KFk5o3UdngW4FsJvFfUb4=;
+	b=cArFBz+2Zvkzgl2gzKB5CxWh9b9J7bi8l1QQ2aEw1v+4bppe+IMmiO3YSXEON6S3Jm60Ab
+	G8v69Es6PnaNPH8jCEt0ZnAEnYU86In9pPwf09zsCl3G3Y1UNjb5Tg+xEAhmXD/IoIraXE
+	DYtPkTwjKRxdl0Br4Wg2YYdZ6hM/T4g=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+Message-ID: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+Date: Tue, 1 Dec 2026 12:27:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,40 +60,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
+ hid-lamparray helper
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
+ Werner Sembach <wse@tuxedocomputers.com>,
+ Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
+ Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>
+References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+Content-Language: en-US
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+In-Reply-To: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+Am 20.10.26 um 11:51 schrieb Aaron Erhardt:
+> Add a new hid-lamparray helper module and integrate it with the
+> hid-generic driver.
 
-After an error, cmdq_task_handle_error() moves the thread PC to the
-next task with next_task->pa_base >> shift. All other writes of a task
-address to CMDQ_THR_CURR_ADDR go through cmdq_convert_gce_addr(), which
-also adds mminfra_offset. On SoCs with a non-zero mminfra_offset (e.g.
-MT8196, SZ_2G), the thread resumes from the wrong PC after an error.
+Since this has been sitting around for a while without any feedback by a
+maintainer I think it's valid to raise the question whether this will ever be
+merged or what changes would be required to get it merged.
 
-Use cmdq_convert_gce_addr() here as well.
+In particular, I would like to know whether this implementation is going into
+the right direction and what blockers there are. If the feedback is that
+LampArray should rather be handled by userspace, I'd be fine with that. Either
+way, I just want some clarity to move forward.
 
-Fixes: ddb5d0c941c6 ("mailbox: mtk-cmdq: Add mminfra_offset configuration for DRAM transaction")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
----
- drivers/mailbox/mtk-cmdq-mailbox.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
++Cc: Miguel Ojeda, Hans de Goede, Pavel Machek and Werner Sembach who were part
+of the original LampArray discussion:
+https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
 
-diff --git a/drivers/mailbox/mtk-cmdq-mailbox.c b/drivers/mailbox/mtk-cmdq-mailbox.c
-index f1eb886368cc..191122b4c94f 100644
---- a/drivers/mailbox/mtk-cmdq-mailbox.c
-+++ b/drivers/mailbox/mtk-cmdq-mailbox.c
-@@ -300,7 +300,7 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
- 	next_task = list_first_entry_or_null(&thread->task_busy_list,
- 			struct cmdq_task, list_entry);
- 	if (next_task)
--		writel(next_task->pa_base >> cmdq->pdata->shift,
-+		writel(cmdq_convert_gce_addr(next_task->pa_base, cmdq->pdata),
- 		       thread->base + CMDQ_THR_CURR_ADDR);
- 	cmdq_thread_resume(thread);
- }
--- 
-2.43.0
+> 
+> While more complex lamparray handling should be done in userspace via
+> hidraw, providing a small module to add basic lamparray support makes it
+> possible for userspace software to interact with lamparrays by simply
+> using well-known APIs of the LED subsystem. One use-case would be to
+> enable desktop environments to support keyboard backlight control out of
+> the box for HID lamparray devices without having to implement the whole
+> HID protocol themselves.
+> 
+> This patch is based on previous discussions:
+> https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
+> 
+> The helper provides basic support for devices exposing a
+> Lighting/LampArray application collection (usage page 0x59) and
+> registers a single-zone RGB LED representation via the LED subsystem.
+> 
+> hid-generic now checks for LampArray support after hid_parse() and
+> optionally registers a lamparray instance. Failures in the helper do not
+> abort device probe to keep the driver logic otherwise unchanged.
+> 
+> LampArray resources are released on driver remove.
+> 
+> This commit was successfully tested on the Microsoft MacroPad reference
+> implementation (https://github.com/microsoft/RP2040MacropadHidSample
+> 1d6c3ad) and in combination with the tuxedo_nb04_wmi driver, albeit only
+> fully functional with a recent fix already on
+> platform-drivers-x86/for-next
+> (https://lore.kernel.org/all/20261007080202.81694-1-aer@tuxedocomputers.com).
+> 
+> Others reported the driver to work on the Acer Predator PT14-52T and the
+> ASUS Prime B650-Plus, with the former requiring some patches on top of
+> v5, which should now be included in v6.
+> 
+> v7:
+> - Use white with zero brightness as new default
+> - Fix measurements in comments and commit message
+> v6:
+> - Read attribute reports synchronously (by Cristian Mazotta)
+> - Raise log level of fatal probe errors (by Cristian Mazotta)
+> - Transfer control when use_leds_uapi changes (by Cristian Mazotta)
+> - Blank lamps across suspend and restore on resume (by Cristian Mazotta)
+> - Add quirk for devices that ignore intensities (reported by Armin Wolf)
+> - Better locking, fixing rare races in uapi registration
+> - Use scope guards for locking and allocations where possible
+> - Remove obsolete calls to led_mc_calc_color_components and
+>   hid_device_io_start/stop
+> - Updated and slightly improved documentation
+> v5:
+> - Proper hardware detection (no quirks necessary anymore)
+> - Add documentation for new sysfs knob
+> - Pass limits of the device to sysfs (intensities & brightness)
+> - More flexible Kconfig (use tristate)
+> - Improved locking
+> - Several memory leak and (de-)initialization fixes
+> - Don't read current color values from hardware (the HID spec does not
+>   offer this option)
+> - Remove redundant report dump functionality
+> v4:
+> - Restrict CONFIG_HID_LAMPARRAY to built-in configurations only to fix
+>   additional randconfig build errors
+> v3:
+> - Squash V1 and V2 into one patch
+> v2:
+> - Fix Kconfig to avoid build errors when LEDS_CLASS_MULTICOLOR is
+>   disabled
+> 
+> ---
+> Aaron Erhardt (2):
+>       HID: lamparray: add new LampArray helper module
+>       HID: generic: add LampArray support via hid-lamparray helper
+> 
+> Cristian Mazzotta (1):
+>       HID: lamparray: blank lamps across suspend and restore on resume
+> 
+>  .../ABI/testing/sysfs-driver-hid-lamparray         |  15 +
+>  drivers/hid/Kconfig                                |  18 +
+>  drivers/hid/Makefile                               |   2 +
+>  drivers/hid/hid-generic.c                          |  70 +-
+>  drivers/hid/hid-lamparray.c                        | 912 +++++++++++++++++++++
+>  include/linux/hid-lamparray.h                      | 118 +++
+>  6 files changed, 1134 insertions(+), 1 deletion(-)
+> ---
+> base-commit: f47d223627f80cb7a1eb14c585fe6cb35de5e984
+> change-id: 20261020-hid-lamparray-6f76a2791e8b
+> 
+> Best regards,
+> --  
+> Aaron Erhardt <aer@tuxedocomputers.com>
+> 
 
