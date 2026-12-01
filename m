@@ -1,139 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796162736;
-	b=4ukWbgv9hiNESkb0kTunOjMiNx/i/DWxWYh5G//s7ot4b8zFjr4Dv96hP2xGZYAEDC3Z
-	 yDkj5wXCIJzM4Xl6U3J7ZRbUQR4HWOGkJtlKpmAiOauBHUuIfl46IdL1lWaRkMCbRqVsc
-	 IxQqgTUbrI1B8u5qanXg0Hb0Nipjwv7vM6+49cmfXlRVanwfoUT0bHemdmHsmbwPX27kV
-	 BH3weNArOqSTOTBeDeHOHMXJ1zMeoNaOeQ+8uktWpCY5H3HlsD1X2vCJ0LKXhTU1IEk8r
-	 lNxycVg0Z/xPoawPYtSnRgLqeaIFzYhJ0y6MY6UPZU5/Oxs6PM2paAUjU5ybRUK+t4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162736;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2QsW017CltnK8tYa67J+Eg92h2PpRNBB/R7x37Cpifg=;
-	b=aw4Mymh7EAimnqgm0MpramUGAImdTdpnh4l63kuc5X5yJkzJc7h26XZboof+1nKvq37m
-	 Os0CsBrjFk7RbWwbq8hphdkBSPiQxxpqU17qq9YyGqEZtR5rhpRnaA3344SL2NmM5H50L
-	 XFEww1U6EETe87diN/VArgeZeX7h4OFvn4DhtVzSs1eq/sH8gjhMp4nC4Qk1+okP6eGBe
-	 630gDEWM1cy1LpEswTN1VpxuojGnHrr4M1sxRVlT8jH11jvg3yAoGNOsu1BzrsVFMkjmB
-	 FAzsAeJkmDLrUy+M8xF8TaydSRPsh2sYqIW5VEExBhPrW5KF2RZ85dzCekUZrQLRxWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="koEXut/E";
-	arc=fail smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796162789;
+	b=nZxarDgPiOllONJKnC/qyNHEgz5XiZESPhCobiitE1J5Jzv8a0NysvOEHa1brcxgJnyk
+	 MVIJCjwBpkLHiM0s9Kwt/fvfIqvxri0GsoIAjTppzzauIrOE+Yfxmo9MStNDPKVjB3CPJ
+	 KU0uL/1y6tuU5tXg/GgL0N/knTOs/rALHiIA/4r3dZwckzx2P/UaHt+kWMIxVpIv3DUC9
+	 rVLIMK3NhtZZgH2ehbj3to78ovJP6/u5BRdojsW4mWA1q1h1z4lGciUb3ZES6XT8IfBoT
+	 0qdHLuSot7cPXQSyZS26koorIF6h0iaC68PSEpo7HdlAsAlz66MQJuPzLX1co70kCBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162789;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
+	b=kpD4eBm0OXsvZImza49hrq0U8oWzKhE1+IIKN6fFTeSwY4sSUiGrYUkSeG6UX6JfAV9g
+	 FuveIB4RzDdJNLtoCIkuvWbh3+8do/WDQ06YR22g7REJKZDPSXhMlzZ54/Yi4nxC5nHBX
+	 QlaUGB3mFjBK9prdqabzuE5v56GLUaOaJRJvlrB4gOVZVCoVh2Lzj3h+5yTPh70MNx+FS
+	 q1IH4kkIwOwOKk5McDMtk2OY1LtZ2jmDcitqHBpESQUc8d9sYn86ITVadmQraxPL4dypV
+	 KDtAmaAoRemJdGQxNqoiiYr8AOfkHI2EqZQo+oDgheqdf75AOHaS/12cjORLIFWdkqg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p8DvGSdQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWjt4n+A;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F21606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F21606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3CE606A322
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:06:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB3CE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=koEXut/E
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p8DvGSdQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWjt4n+A
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JeoD63566449
+	for <linux-kernel@vger.kernel.org>; Tue, 1 Dec 2026 22:06:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=; b=p8DvGSdQ+Ur4WoSu
+	YBqU1y70M0gMybpcrmeG9xujlHFqI5GEcEK8Np5w53NA/5DU9MFIBSR2BorW6GMG
+	2dAmwjdNySRaTPg0Nrdj8e3cM+3SJtx07rIHEGD3ZPSFjJNkMEH4KXxh9ggQih2V
+	8DGgVCeCl8cAMc8vxVggO0HcpXJbQxxYfDr8OegtggHa3vU9pemBGfDblnhUSRns
+	gRbD6hHfz6BfqKFzd6/hT+ROhvR3rDvOzFVvc5GfvgcceLPOixKdhHU8//X908Ym
+	+Ijz+wlomA9n3ywd1Ntjdl5IhETSXH7ndkBzcV8VN/N7M+nVv1VUtMmoNmckLAWX
+	TlJEpA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4ky8f17-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:06:28 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-382af5cfc58so4795728eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:06:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796162736; x=1827698736;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=2QsW017CltnK8tYa67J+Eg92h2PpRNBB/R7x37Cpifg=;
-  b=koEXut/E+c28ml/VP17Y9e0aqZpq2UO2dVwR4GG4vyI9k+meK/J3w1Sh
-   TnH1gndf2I3hj+VjlTdLxcHEM9O2ucCH0SnVIVENBQE2/MWMrE19FTnTl
-   CLsCnEyMH9pufPPL75r5d3+4Sj9601NYWvhisin//Ufox4uvPFQUKxt8A
-   vuc6d9EVFWlyQtSYBZOA+F3etPORtwliLH9G0iayvkh4lh07RyyeQSgEH
-   smoqc2lEDry8cA+5r3nG33EeC95be0KDwgAYZ2Jm31JAJ2u7S9eW4sGei
-   j/+IF4DVY4KjhmQYP9SINVK5u4HYr4NgHUmSg83fpof5au/NF5vCLTuXB
-   Q==;
-X-CSE-ConnectionGUID: foQD9PEcR0uwt1cvpmPKKA==
-X-CSE-MsgGUID: OA1A1Y6bTPGxgpe/Gk5t4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4905434"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4905434"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 14:05:35 -0800
-X-CSE-ConnectionGUID: Ms46PPtoQHKzci+6CTRxCw==
-X-CSE-MsgGUID: lc6nRF/HQmaHz/m7BAj4YQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13598198"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 14:05:34 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 14:05:34 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 14:05:34 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.45) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 14:05:32 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Hawi0QKvy+dc6bP9RxxZ3Kgv8i84GsZ3fkcmS9nzOgD8cBvlk5eDxu7tuNQJUEiR2T4DVZfC9k4ncIddohYv1MzCaxikaApBE208mhdoH0236g8x4MvKLreNeKExAjykDvEZRBYvWfgHGqLOoxImmee1TTqxYpAMPgS97ejd14GcMEjx4GlpHal+cj69amldgGbV3dxhRYCq+yJXE60hcgAvDIFM4KQuvCYD7HtFwFDJ+lAdFIOkdM4JuFTOEbhJNyu3/nPCJ/Be+7UA9p3CtyGCmRGKio/K691sLC/77DAZLiLT3FAcn7P/OlpuKwYeXhgev166whk9e/aLdhskAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7W10ym19ZvcCVDpD2y3FSJph/Z/wlLkK2eO1hI0VPO8=;
- b=Yc54cIBSc8+yY4JGBp4Eq3dn2HU9V5A4w7NHX3WLO0xC4PdFw4hbBtYmx8SDD7WSUXVdVb9Ge54f0kNWl5JVhbyx8CMXpk2t9mTGi+35RqGwDAcRmbOO93sI5OZuimICc4qLVX2sbVN1FOzvMgp9wnlYCIPYICrtMZ4KTAt7qZLjRXY0SrIw5ZRYYR5zvelri1M2EEbsX7m3xoIw4KMF+4SMOAg2zFgtKo+lyb/HwfmWIIC+T4tOCVPSThP9Uy8QzvYH1E46LxR8cexT8yQ7Zwv8i26waPxgK33/BRvgQDPiK/uMObi+ONWHH7xR5WBtDXzo3wPIzztV4JBYdh7T9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by BN9PR11MB5322.namprd11.prod.outlook.com (2603:10b6:408:137::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 22:05:28 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 22:05:28 +0000
-Date: Tue, 1 Dec 2026 14:05:25 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
-	Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v3 29/33] drm/xe: Add per-device dependency scheduler for
- IOVA defrag finalize
-Message-ID: <aw9EpTL54n/NELTI@gsse-cloud1.jf.intel.com>
-References: <20260711025619.2540575-1-matthew.brost@intel.com>
- <20260711025619.2540575-30-matthew.brost@intel.com>
- <ave9z-W4iDPYeYyY@nvishwa1-desk>
- <awX6KuPsG5lFlNAx@gsse-cloud1.jf.intel.com>
- <aw3LYA1a2GXj_cbA@nvishwa1-desk>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw3LYA1a2GXj_cbA@nvishwa1-desk>
-X-ClientProxiedBy: BY3PR03CA0006.namprd03.prod.outlook.com
- (2603:10b6:a03:39a::11) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+        d=oss.qualcomm.com; s=google; t=1796162786; x=1796767586; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
+        b=DWjt4n+AzLjr4ZvhNMZp9WZFOSJejU5g7+JaPA4VK+lMWcI3pw9s9zlRHuKyDo1BpZ
+         Gkttv48hYd2Vkx6vmz4fbwOJ/F4J7R4MnxOwlRAkaix0rArgBaPDOVIoSQHaZmJkG+WT
+         HZHGnRbc4m2qKIW60v3xK5Xb56YSzC05sHz1c1/7N4j+MWldbm9ue3s5MZoHV7+c/N4n
+         PdvN9Wv6X1F63D2MhnOe48yoXSROictvPPqdvLIz5EU80OMzoQcZgJFlgHi8GhGm1Sjm
+         rpeNpkHGApHFi7HZ3lacPVnTmbdRaaIfVHYlNL2CyG3lQscYXVzpcidYkopwgIivxZpa
+         sr/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796162786; x=1796767586;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mylITlndYzn2XfuC+4CG/1TA5KHJnol82mzYHpmFcj4=;
+        b=ly74c+dtnwl6D+fRTWKWBQ9qLasuZSMmPrRS/OTTpd0zyBPku62hJGieiKg3DjZbCn
+         WbowIg+9rMMOl1bxgUIGr2WwzQ2cPgC3cmUtrWHwjnVPyQ+El/OiwJRJKhZPq8wmMrty
+         F/41q0mBUAa1KOa76WahP3PfDY5lzx5KryPB7zK7+nbcM3WhDJj+uZDc/Nn9DRKbGZSf
+         UZejbS4Xyjwhkr3YFA5UbgMNjMfQduqyo/sqnEKwPjT8w34/3Zox/vUcsTAtKGVfCnQJ
+         9C2G2CZYfypjeeflIu7/8avyznyCx1r8XD1By12UUN2suSRs/WmHWwXCCagPMK/gOtAC
+         PbZA==
+X-Forwarded-Encrypted: i=1; AL+hErGDvq5+O+aVvVP5vidyiPn0Dii/hz307A7T3zt3dkI5txVSgDFux0ZHFpMwGcxMJFrpwGCQRAcf5XQvZ18=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91fF0bbCFzctufobr5bvPUI6z1K/IkFVf9f2Acj+4IOu5Xzq2M
+	fFLaJWYNrYVz7PlsZRceklbTnSu5zp92ApYEnJ0+K55wL9HvF21fSMMJTQxi7YapTc+c0TOl6r1
+	1AsRuO7Jao9HpBfXAlPux4jbrmnEPQH/nOGOJwFwNNMtm4yBHfge3tg1aXg6o6zFTtAOX6GOFit
+	o=
+X-Gm-Gg: AZFdTZdtBNnpKyV+1FrAItgnyBq+iagMB0BoFedmzAveaIWGdfRQo6DS1675gekhiiF
+	r670iYlK09PGflkvPB5kzM7ad7UdfYJGDLDGRbaOmoYQ/F/CBcWk5QYDrIjRiWdvCmRyW7ew5z3
+	2r8HJXUGiKqyNzHAcNacRO6d8i7TmpHbOwk90H7PxhkIUTSvLiLKuJah2262AwLXfiLeBwBPZSO
+	LZCkS9EArgLEYDEzU6nLuapemPu4NJVnAVNAPhwvO9RRTTB53eyf9wbgLbKWG1w6Y//J7uoi90L
+	5qQx7RHsbDU51rv8idcexrhfGoLfVpVzQ68x0OopkRAS1Wtz5vzR+Dh55kVBFnG4g2jq347MHpu
+	Rg23QP9fon8my6BUk4vLTVRX3nXhdTSLKo4o+efy/jRuyxWMLXWroJwAYzjbwndjthAWinoENge
+	01Oo2787UHoUmZFXYWO/ACFA==
+X-Received: by 2002:a05:7300:26a2:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-386b0ea340cmr28393812eec.40.1796162786247;
+        Tue, 01 Dec 2026 14:06:26 -0800 (PST)
+X-Received: by 2002:a05:7300:26a2:b0:386:b0ea:3263 with SMTP id 5a478bee46e88-386b0ea340cmr28393782eec.40.1796162785556;
+        Tue, 01 Dec 2026 14:06:25 -0800 (PST)
+Received: from [10.226.59.182] (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385f68bc0adsm106573078eec.13.2026.12.01.14.06.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 14:06:25 -0800 (PST)
+Message-ID: <2cc01439-5efd-4c25-bdb9-1accb7f3bb79@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 15:06:24 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -143,226 +117,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BN9PR11MB5322:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8c6f42c5-a5c6-4fea-f64b-08df4ff73533
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|10067099003|56012099006|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|11063799006|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info: G1uhOZ5DeypmOdnlN6JsnnodOib8VON3U1hBpg8+snNDDoiLGBTCwkTvDrNRE5CQEk/hjFoQpTQp+ttRerMc4yMuRnuHjxEAj4xZSaBkL0RUCbC1bPkVs1XGRIwRkJE7GnNZZUHfhDZvbeQCqzdtky0/kGRtL1bGytOe1P2uZ+VqccTCAl6SglTORVjpE7D+vLm2LxoXZfSSqrPL9f25ukKOybFxFz9RJTDVV7EI2sf2V25owFx7gQ4OYKZtxbnXBdvqEClkW+3jzf4p2sBEmbu0uoksS8W7Gv6tdBmkpIbQ1ptlUMWnxRayw7+1aB3FFUFEyZ6KGSCmlTOJpJPiz6sanMKRdcN1hPENLf/XjEBDfO+Ly7r1A27Yt2ErQ8VSOB3f7dHum7q5ne5fg/nSfM2ArYllQdQ9IJNC/cahTmLzPdeuyLfSo+lWvMiS15rt7L+A4rCTJOmtygREC6wZiSteAURCbub+eJNDA6vJhUCkp+TwPt9PquJqW3Ob3hqoZPBjEiiBDak2JWbL3QQLwrfkPSOWaNIT2u37YHiUzhTukjtlvrqgom3WyH88+EfSnqd9VJW86uGZnvLTvifiQVC4uHUkz216/YfJ0DGxIiA7eWmZ5+UfitzJmMFA4oCrvH4pmRHbSXAnPEEIry3g8KjJkTNv7HZTIVo+IarFz8w=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(10067099003)(56012099006)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(11063799006)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?nnOFm4t2OQ5uKArlNHEHPduR4qh4h3QRTexkq5x/k9CBWm5m1lAtRB0eWT?=
- =?iso-8859-1?Q?Gou4QVp4JNpuasecFULye8/lVFqgzrsWT86+wAM1GtDRnbfoIt+wnP9uTK?=
- =?iso-8859-1?Q?4bhiYvoY8EgPiLcY2hMUOPJHp74nOPztDWROwBADco81PVHY141PhQP1PU?=
- =?iso-8859-1?Q?crHQf88L3VDh0XeZizT/qDvyWINt4Y4LS9yms9+cnPGh6z/hYR2N2mCC0B?=
- =?iso-8859-1?Q?IuPjw38qfw5lhBtDe0M0DxGeFS8m2qo05AzYmpoRcUYlU2mbGMSY4mO9Vt?=
- =?iso-8859-1?Q?bXVDG9VPWGMWQo//4a9CAS6LJqNPrUXJWi/wUHyitRNUhA7Pex7FjOeqGg?=
- =?iso-8859-1?Q?XL7TSEDWaBzjlTzE+h4TtjdiwgCVE+dXEPv9BIwafv7o1c3CgRQcBo2bPR?=
- =?iso-8859-1?Q?KpGyExBJ7Z6jrLrS0d6u6w4ezBR4CZwe/bXePcuKCpGHyKA6PYBBTGIvG+?=
- =?iso-8859-1?Q?z3q/a8j5r2l2R2aeG1Naw/9fU6P7VQtZdzoBLIUHcsu24oivFQ4va/SkvR?=
- =?iso-8859-1?Q?SQ/0xOnlTvanuao5exILGSU1BdIDb/oY9VChGqCJf04sw9N7zEDbLLQA9I?=
- =?iso-8859-1?Q?OzBsENyxFETIIGmgqTjHKp+nwxYUdnToftZrpH/hzSgXqHnHpE9G5FPdHj?=
- =?iso-8859-1?Q?AYnTxXPJvETiz+sDRfH1kQPqwCvoYQoWRS5VGxlSaRnvqZ137XtoC+gNi2?=
- =?iso-8859-1?Q?Uhu/JRMgUo8znS5FPIdS50CSptFGnAFIQstpkBzWlFNE9YZ5XgaRoIAdEJ?=
- =?iso-8859-1?Q?4F+b+s22Cnc8qnD4GKUS1vGgBVwtQkbLQzaK2lz4zAmwvQhCrBnnYFpcOK?=
- =?iso-8859-1?Q?cLIPA6zLcpuuw1KT/n+BoQ5CW5lYVKIwFbWZCq/kpWoGJ+JsnMuQiC0qAr?=
- =?iso-8859-1?Q?Vl+lcvfUiIXiCy2ZdX04i0MvM25cEMMO/wxUBFdseuWaGtxMedrf70Kdch?=
- =?iso-8859-1?Q?lYrYMgHI1OAluYnGhg91r2I+dYu/Z9DdK4wSZwh9ndp324fME3/kZPw88z?=
- =?iso-8859-1?Q?mENcBcZmE0R9MGAhUySJfNUPZAFrksL29YSlWcYWL3rzd989In66uPixEh?=
- =?iso-8859-1?Q?TXd3b3FexZoyEIayNBKg0K2G/PKv3HHf8aMBA0cBZ3gTQkbuJDo6RgRWWq?=
- =?iso-8859-1?Q?fZ/Kd7nUZne/AR+04Sw/9EQlWR29vfO8AEyjNsxvBvLOgoyQhaTJFqnNPV?=
- =?iso-8859-1?Q?+27/YlYybyA758VLu7d7uXk6IELVhP1UAV5Y5kEu9/AX4hWZbPoTaZ2oH8?=
- =?iso-8859-1?Q?YslUNuauakPhQlYyCr9jJnvZ6ul5UuM884X3f+I7y9ntwCdqAThxKzvDpg?=
- =?iso-8859-1?Q?WsodPCE5Dngn2QWc9V7yukWdtUY3Kz/fKjZ9LwxIuTH4uSru1aD1ZCEqnS?=
- =?iso-8859-1?Q?PS2JP8RsnKh8iJlH/7H+uZDh5Uk0T6t/aLwHzBKd3bHmzjuZdPRqmA8zgp?=
- =?iso-8859-1?Q?ygRiaa315CMZbQ+P+cosR1JDk4mB/zMCyU4/K4+lkMJFb2udkovsW1nIvZ?=
- =?iso-8859-1?Q?SAdDNeSHrWY8PV7tJ9Wvz3pyv/7ksWBZRz80L8E+qKjZrluc3AZpNg9EjQ?=
- =?iso-8859-1?Q?dQmndooxubL1G0iGVJK8aVix9ZLGlgX91zarMhjH8jH66zeV4qxwLLlY53?=
- =?iso-8859-1?Q?tlfqADsRl8mPyDPOGFNTQsVxNHT7dFsI1yuAzXzSlBwfaitWiPZKYmADSK?=
- =?iso-8859-1?Q?kO/K2itGMngJEY8fnwu8vAOp2ojNCczbL+2yP30+ihl94l0oBhbcxRN7in?=
- =?iso-8859-1?Q?6COwuO6vA40Z2+KcTLfMR+VEs1hIBAZPw37wqBCTGiN8ARfMJdTP+gJcT2?=
- =?iso-8859-1?Q?5R20DBOlfDiO9SP1K79HoO+YNVIg4uk=3D?=
-X-Exchange-RoutingPolicyChecked: FULue+t9zVovFLFBdV59RTMphLRgNLsjJx+e+CAKPmbAN0a7oQpmSSQrH224xRMIpm9aVIKUYWonVgQN/XDcctKOa9xaSpZY8Wf+mKYnZpKOTuPhAF0HqIozzqVxd3laAz0EaS4AkeyLiWs09YSMIoZrUWdcXsiJEkinHpatt5TM+8D7mL1dTrKxOjtHGj+xno1mGjA0NMb6P1d3uPbgiZqSCkNC71jxXvaGOFsFqMIq3lBxo7F8fCdsz1viw0gm/vCrM0sZD23Hw5+paPqK3xiMlCDVNj5TVQZd3kkPaVMdD673Kakw/cuf5qZmpx7+uNK2z2vvx+bykKB1TeBjIw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8c6f42c5-a5c6-4fea-f64b-08df4ff73533
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 22:05:27.9156
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ITAWNk4FAA7tBzMq8qoCfXgpH/r0TAu3GiIU9enFR/PDpdpI8YfFjjz0Kxw7dMlBp66VPRRvWfqXO45kOJHR6A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN9PR11MB5322
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality switching
+To: Hongxing Xu <xing1989093@163.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, mhi@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
+ <20261124124319.2316-1-xing1989093@163.com>
+Content-Language: en-US
+From: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+In-Reply-To: <20261124124319.2316-1-xing1989093@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0f44e4 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=vc3bFuIfw7S4DPCbS6oA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX6XHFKsA8rg0t
+ YruIIpEGF56Ae3pWY06n5cLmhSOUS+vEW+6lZzWtM7AGg7Vez2ZGYEeR49oXnwb4UvUUvY87Ulg
+ LCKqifxpuDNKkSQIbTCtZE6CDxb95tM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4OCBTYWx0ZWRfX3P8VnJNOx0SS
+ 4Ic0bJRZ8MJEt3mExi564VZd25KL8Nt5EuGQ6ZxdJ79ltxqheJhlMIbCVTedwkJhUUc+EWK/SJg
+ t81gLYcDx0XLZXeWluwr7a/6R51OX1Htx0WGOJCd5+xhfQDk3+UQiYtdnO3R/3bWYs7+/6E2YU4
+ XH/2rBxx4P1h4ARhrDZe1dnCejRiAKTIxlkNfSLevHA+lk3I/1D392O64JgsBorPomsMU8DWruV
+ A/aG80Ua86kUT+CCcXYCG6z2DV8wjPH7OjOapp/597hYpjw6/z1ZFjRt79i61ALqwOxb1GJib/C
+ 0oeiHq2NM+XPW2+0aOi73RtB1rafdoePGicP2fNDbQavF2n4IEv+//U3HPB4sxWq5s4K5L9vEo2
+ isvrJcIzH2XkHeM/QwQlvwNXKasRHy/7vDlIez/Jv3613ABYZfBlB8naCIydVU9H/J8UpiKV90R
+ o8oeXRzNio7hTLPo/UQ==
+X-Proofpoint-ORIG-GUID: NsR1FmWDcUQY7drgQl9KGSdVBlXs6I9B
+X-Proofpoint-GUID: NsR1FmWDcUQY7drgQl9KGSdVBlXs6I9B
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010088
 
-On Mon, Nov 30, 2026 at 11:15:44AM -0800, Niranjana Vishwanathapura wrote:
-> On Tue, Nov 24, 2026 at 12:57:14PM -0800, Matthew Brost wrote:
-> > On Fri, Nov 13, 2026 at 05:47:59PM -0800, Niranjana Vishwanathapura wrote:
-> > > On Fri, Jul 10, 2026 at 07:56:15PM -0700, Matthew Brost wrote:
-> > > > A future patch performs the destination DMA mapping of a defrag move in
-> > > > two stages when the BO is IOVA mapped: a temporary contiguous mapping of
-> > > > just tht changed pages used for the GPU copy, followed by a post-copy
-> > > > finalize stet that tears that mapping down and links the new backing
-> > > > into the (transferred) IOVA reservation. The finalize step must run only
-> > > > after the GPU copy it depends on has completed, so it is dispatched as
-> > > > an xe_dep_job,
-> > > 
-> > > Assisted-by: LLM
-> > > 
-> > > NIT...minor types 'tht', 'stet' and trailing comma.
-> > > 
-> > > >
-> > > > Add a per-device xe_dep_scheduler dedicated to these finalize jobs,
-> > > > created in xe_bo_defrag_init() (after the migrate contexts are up) and
-> > > > torn down in xe_bo_defrag_fini(). No users yet; the job itself is added
-> > > > in a later patch.
-> > > >
-> > > > Cc: Carlos Santa <carlos.santa@intel.com>
-> > > > Cc: Ryan Neph <ryanneph@google.com>
-> > > > Cc: Christian Koenig <christian.koenig@amd.com>
-> > > > Cc: Huang Rui <ray.huang@amd.com>
-> > > > Cc: Matthew Auld <matthew.auld@intel.com>
-> > > > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > > > Cc: Maxime Ripard <mripard@kernel.org>
-> > > > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > > > Cc: David Airlie <airlied@gmail.com>
-> > > > Cc: Simona Vetter <simona@ffwll.ch>
-> > > > Cc: dri-devel@lists.freedesktop.org
-> > > > Cc: linux-kernel@vger.kernel.org
-> > > > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > > > Assisted-by: GitHub_Copilot:claude-opus-4.8
-> > > > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > > > ---
-> > > > drivers/gpu/drm/xe/xe_bo.c           | 15 +++++++++++++++
-> > > > drivers/gpu/drm/xe/xe_device_types.h | 10 ++++++++++
-> > > > 2 files changed, 25 insertions(+)
-> > > >
-> > > > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > > > index d54e69aefeba..c5022c16411f 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > > > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > > > @@ -25,6 +25,7 @@
-> > > > #include <trace/events/gpu_mem.h>
-> > > >
-> > > > #include "xe_device.h"
-> > > > +#include "xe_dep_scheduler.h"
-> > > > #include "xe_dma_buf.h"
-> > > > #include "xe_drm_client.h"
-> > > > #include "xe_ggtt.h"
-> > > > @@ -1306,6 +1307,10 @@ static void xe_bo_defrag_fini(void *arg)
-> > > > 	struct xe_device *xe = arg;
-> > > >
-> > > > 	disable_delayed_work_sync(&xe->mem.defrag.worker);
-> > > > +	if (xe->mem.defrag.iova_sched) {
-> > > > +		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
-> > > 
-> > > LLM suggests adding drm_sched_entity_flush() after calling
-> > 
-> > Honestly I'd rather than not call drm_sched_entity_flush as that a
-> > pretty scary function.
-> > 
-> > We might be able to explode here if iova jobs are in flight but I'd
-> > really have to think one through. Even if were possible it really just
-> > an accidemic issue and no one in practice hotplugs a driver - if we find
-> > accidemic issues we can fixup later. My fix probably would be use ref
-> > counting from jobs -> xe->mem.defrag.iova_sched to make everything safe
-> > (i.e., do what we do for exec queues).
-> > 
+On 11/24/2026 5:43 AM, Hongxing Xu wrote:
+> Two questions, both pointing into this patch, so answering them together.
 > 
-> Ok
+>>> +What:           /sys/bus/mhi/devices/.../debug_ports
+>>
+>> Why sysfs and not debugfs?
 > 
-> > > disable_delayed_work_sync() but before calling xe_dep_scheduler_fini().
-> > > 
-> > > > +		xe->mem.defrag.iova_sched = NULL;
-> > > > +	}
-> > > > }
-> > > >
-> > > > /**
-> > > > @@ -1342,6 +1347,16 @@ void xe_bo_defrag_init_early(struct xe_device *xe)
-> > > >  */
-> > > > int xe_bo_defrag_init(struct xe_device *xe)
-> > > > {
-> > > > +#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
-> > > > +	struct xe_dep_scheduler *iova_sched;
-> > > > +
-> > > > +	iova_sched = xe_dep_scheduler_create(xe, NULL, "xe_iova_defrag",
-> > > > +					     XE_BO_MAX_IOVA_DEFRAG_JOBS);
-> > > 
-> > > Should we be creating this only if IOMMU is enabled (IOVA supported)
-> > > and defragmentation is enabled?
-> > 
-> > This very small piece of memory and I don't think it worth do any
-> > special casing here.
-> > 
-> 
-> ok, but the check seems simple 'if (use_dma_iommu(xe->drm.dev))'.
-> 
+> Because this is not a debugging aid. It is a documented ABI that end
+> users and provisioning tools drive on a shipped system, and it has to
+> remain available there.
 
-Yea ok, will add this as I use use_dma_iommu in different place in the
-code so this is consistent.
+How is this not a debugging aid? Your patch subject says "Add debug 
+port".  Your commit text mentions a "debug personality" and "debug 
+ports" among other uses of "debug".
 
-Matt
+I'm confused, debug != debugging?
 
-> > > 
-> > > > +	if (IS_ERR(iova_sched))
-> > > > +		return PTR_ERR(iova_sched);
-> > > 
-> > > returning early here skips registering xe_bo_defrag_fini. Though it is
-> > > unlikely that defrag worker getting scheduled by this time, it is
-> > > probably still good to register xe_bo_defrag_fini to ensure worker
-> > > is stopped.
-> > 
-> > So call:
-> > 	disable_delayed_work_sync(&xe->mem.defrag.worker);
-> > 
-> > Probably a good idea.
-> > 
+I didn't ask this before, but since you are claiming this is not a 
+debugging aid, how does one put the device into this alternate mode? 
+Load a signed APDP (Apps Processor Debug Policy) file?  That is a 
+debugging flow, and not something that is easily done in an arbitrary 
+situation.
+
+> What userspace gains is the ability to bring up, on demand, a group of
+> ports that a given firmware product configuration does not enable by
+> default: the diagnostic interface, and the same applies to the ADB and
+> AT ports. A single switch that creates or destroys that whole group is
+> what is needed; poking channels one at a time is not. That is why it is
+> described alongside the other controller attributes in
+> Documentation/ABI/stable/sysfs-bus-mhi.
 > 
-> ok.
+> debugfs cannot serve this, for two concrete reasons.
 > 
-> Niranjana
+> The first is availability. CONFIG_MHI_BUS_DEBUG is a bool with no
+> default, so it is off in the configurations product kernels ship, and
+> it is a compile-time switch: with it disabled, debugfs.c is not built
+> and the calls in mhi_register_controller() resolve to empty stubs. A
+> user who needs these ports would have to rebuild the kernel to get at
+> the control, which is not a usable interface.
+
+What product kernels are you referring to?  I use CONFIG_MHI_BUS_DEBUG 
+regularly on RHEL and Ubuntu for a variety of device types.
+
+This is starting to look like a niche problem.
+
+> The second is capability. MHI's debugfs already exposes states, events,
+> channels and devices, and all of them are read-only listings. There is
+> no debugfs entry in MHI that can create or destroy an MHI device, so
+> this is not a choice between two equivalent interfaces.
+
+I don't know how this is an argument.  What you are arguing for does not 
+exist in sysfs either.  You are creating it.
+
+> There is also a security reason to keep these ports off unless they are
+> wanted. The diagnostic and ADB ports on a WWAN module are a meaningful
+> attack surface, and a module that does not need them should not be
+> exposing them. Hiding that decision behind an interface that is absent
+> on production kernels would defeat the point.
+
+I thought your argument was that these interfaces are inactive in normal 
+mode.  How can they be a security issue?
+
 > 
-> > Matt
-> > 
-> > > 
-> > > Niranjana
-> > > 
-> > > > +	xe->mem.defrag.iova_sched = iova_sched;
-> > > > +#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
-> > > > +
-> > > > 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
-> > > > }
-> > > >
-> > > > diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-> > > > index 6e68add4d652..b55d549d5e30 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_device_types.h
-> > > > +++ b/drivers/gpu/drm/xe/xe_device_types.h
-> > > > @@ -38,6 +38,7 @@
-> > > >
-> > > > struct drm_pagemap_shrinker;
-> > > > struct intel_display;
-> > > > +struct xe_dep_scheduler;
-> > > > struct intel_dg_nvm_dev;
-> > > > struct xe_ggtt;
-> > > > struct xe_i2c;
-> > > > @@ -325,6 +326,15 @@ struct xe_device {
-> > > > 			 * @mem.defrag.worker, in milliseconds.
-> > > > 			 */
-> > > > 			unsigned int interval_ms;
-> > > > +			/**
-> > > > +			 * @mem.defrag.iova_sched: Dependency scheduler used to
-> > > > +			 * run the post-copy IOVA finalize job for defrag moves
-> > > > +			 * of IOVA-mapped BOs. The job tears down the temporary
-> > > > +			 * copy-step IOVA mapping and links the new backing into
-> > > > +			 * the (transferred) reservation once the GPU copy that
-> > > > +			 * its dependencies gate has completed.
-> > > > +			 */
-> > > > +			struct xe_dep_scheduler *iova_sched;
-> > > > 		} defrag;
-> > > > 	} mem;
-> > > >
-> > > > --
-> > > > 2.34.1
-> > > >
+>>> + * @debug_ports: Whether the debug port personality is active, ...
+>>> + * @debug_ports_pending: Latest personality requested from userspace,
+>>> + *		 applied by debug_ports_work
+>>> + * @debug_ports_work: Applies @debug_ports_pending from the ordered
+>>> + *		      high priority workqueue, ...
+>>
+>> Are these optional?
+> 
+> None of the three can be dropped for this feature to work, though none
+> of them is populated by a driver either.
+
+So every controller must support these?  That's not acceptable to me.
+
+> debug_ports records the personality that is currently applied. It is
+> read by mhi_chan_is_available() on every enumeration, which is what
+> keeps a debug-only channel hidden while the commercial personality is
+> active, and it backs the sysfs attribute so userspace can read back
+> what is in effect. It belongs to the controller because the setting
+> covers the controller as a whole.
+> 
+> debug_ports_pending carries the value userspace has just written. The
+> create and destroy work cannot run in the store function itself:
+> channel devices are created and destroyed by the state transitions on
+> the ordered hiprio_wq, and pm_mutex does not exclude those transitions,
+> because a transition releases it before calling
+> device_for_each_child(). So the work has to be queued on that same
+> ordered workqueue, and by the time it runs it needs somewhere to read
+> the request from. Keeping it separate from debug_ports also keeps
+> "requested" and "applied" distinct while a switch is in flight.
+> 
+> debug_ports_work is that work item. It is initialised in
+> mhi_register_controller() next to the other work items, queued on the
+> ordered workqueue, and flushed by the store so the write returns only
+> once the ports exist.
+> 
+> All three are zero-initialised, so a controller that declares no
+> debug-only channel starts in the commercial personality and behaves
+> exactly as before. I am happy to say so explicitly in the kernel-doc.
+> 
+> Could I ask what you have in mind here? If the concern is that the docs
+> should mark driver-populated fields as optional, these are not
+> driver-populated and I can word it that way. If you would rather this
+> state lived somewhere other than struct mhi_controller, I would like to
+> know your preference before reworking it.
+
+You made a mistake, and I initially missed it.
+
+You document these in the controller config struct, but add them to the 
+controller struct.  That is not valid.  One of those structures is 
+populated by the controller driver, and the other is not.
+
+This will need to be fixed, but I think there are fundamental problems 
+with what you are attempting to accomplish here which should be 
+addressed before this implementation detail becomes relevant.
+
+-Jeff
+
