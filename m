@@ -1,64 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166757;
-	b=Nrw2BPMEGQDFUclzusi/5tRZyUgCGV8SRnaxf6hd+mAwKBkqzXFGUokwJRobzLaiDU4/
-	 jelabuVV9EcJO/ngNitBSre/33AprNkL/FXb/DdtoRHyLNkafqbssjxaKRaYhzmXOcJw9
-	 P1PXFYAW6nWoYG/6VQg3m9L9I+3fyLt2QBO7kFM7XGlxxQaeOUunpaZthwMAladXWGZ71
-	 SyZ9bGUR4tFsB0pXDKlnc5adjkSzNbSDyiMemsXucZlmXo8SFWeVmO0cWMz/QarQGgCP8
-	 U3uK3bDNoFSv7xpC24C2Tpz7cASq3EWiFZyky29vPC0V8CeqHx0xuzuMVdGtCggTMGA==
+	t=1796166816;
+	b=iisQhBp5lTLDPEOGSpDJ7V54Lzhv0B8h/IOwYcU7a8V0eTlTuT8n8JspsuapZFjpQSiH
+	 ZYxOYdfaTAx6VxNm41ByAwduzgZzroYcqGeDC4uGw3gnbg6eBKnXsmBa/41Fm3ClusXDQ
+	 7g3YkFJbeB4z6rtvT1mSgtnnJA5bo0keuSjOC3rz30MWTCLh506oeP6aZO/07a5cnfbr1
+	 xc9IQII46znxfw6Krd+49Ch9ehF6IOlCkPOfkuYJ26YCCym+uT4EkP/g85qmbU8nsQEEZ
+	 utpZ0DrYb5RhAcldO5qZRMUo17qXRJpY5iq93i2IBcRptCw1o97adnM3MVI07UM5TKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166816;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
-	b=ksoIav5Xp8G+O8W6mXMlxVb/Jez0GcpCj/7uihIXV6nbwVS3V2ZyvfZXQcL7b3wGbDan
-	 UMDdCRgh8i8G8J0SjFcXGMQBlBp/tV7eyJOj5PVOOc4TmzX1vlSehbN0yFwCQc7dm5WqD
-	 MKa/fkrq6v4f3tBiP/mU+Ou+WbsthTl+HrpBo6IHinDaWZPo3Tntuk25ksHBThpibMLGM
-	 fMYW6RV8UiP8hYJ7P0bA8mH6mVuiCFoT2RI+edslXeaUG22h+yg2TLsbjsCpRGruzdBHX
-	 KWmz/XfUYgOV09nCBq1X53y/B2lU+ORB+2mZahdJ/KTVcA5d7ETsMEya/0VImbRyjEQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
+	b=CVzPlKZUZ5LBugVnEATtKwX8pD/e/iDq6GBtypEjQxH2KTXGFMd7m4YTM2TuZeR/YH9a
+	 i4ywn5bkz8NAsFciahSVO7B/4rRIfiEEcVMn2K+86woM0vXRHDnZUpYDQVR89uQXzEVK3
+	 qU+DY8oXLI4uID6IGxtZMJLJY7i1U94uuBxu1sznjGGMButu8v9FVN8O1so+2k/7p9A20
+	 D4iQag9JxhivIVig2DLTplzAbV9yWq661Fjbx65SSW94HEB46jiotCv2iuFY5wHHllvfD
+	 OWpB7pZ+mlRlTifgvdjrAhO/hhyfaHzXHUAGBSYoxLohFiuuPRFrpSbksOM055utUdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD17B606A31A;
-	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22725606A31A;
+	Tue,  1 Dec 2026 23:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E9A1F00893;
-	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFQDjrKM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD101F00893;
+	Tue,  1 Dec 2026 23:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166757;
-	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
+	s=k20260515; t=1796166816;
+	bh=Jyk+NNx43NGTaAjIQofXoAlqCixqtuzUEp0pNu1JB3Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UgatPSI71cF6TQ1FaJaGv+vSj+/4u2i3hbXNLOCbiBBVYhp4SrHU2plSkBsfoGXJ8
-	 SW1hUIKY6o7xWKYLdJWxZ8zJ003JR2nK8OLdaY06WahuKg1F1rDuwfD2O3tvVHSMHi
-	 TX0rpRisrskj5vivD5PV5LhFqgbgOF9oXnpLTiaWTgrp6DRf2EieuB5lJLqoYv+Yo5
-	 QAiT77w3Puzdj+S5iyhrZ7mSdTbvt8iUSMMlACyTY/cK1Ojp9hzJ77llgDCrH0rYzM
-	 hJSMJC59YpqI5s+SMMMSovgHN5WBEQh+EbgpzSVUvJIRurJ6b1TqOt4C24X4aiW3e5
-	 XNA2RBKxzxEXw==
-Date: Tue, 1 Dec 2026 17:12:34 -0600
+	b=OFQDjrKM6X7aumwGnX3Sk6H7DOwJRcOxmU9p05TrqLyMdY5f520e7OExcwe7OzklD
+	 lJO+5fU/5WapR6eQZMdIJfTbmGv9VXh9hM2NoGgg5A9kLYKiOYgMvRdJvt/5a/z/i+
+	 X0QBsjeAvvCTO98hU0qSVLo6ycFIwIe+FW1+cdhZ9mPG5g6BrM8URQut5zoJ0RFvXL
+	 VbYsEEAWqimBajliugsTa7tQmegZ8tq8nXFk6gcrOy0TsTo/Rt1tqGgSPBxJyFmt+E
+	 be37GnCXzR8+7YU6NHiKfPllfjw9wzNJYCVS4aByeUXXN0jXDS/4uQwizr12lqO9Cd
+	 tK2I7A4uMZHlg==
+Date: Tue, 1 Dec 2026 17:13:33 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
-Cc: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Michal Simek <michal.simek@amd.com>, Han Gao <rabenda.cn@gmail.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	Anup Patel <anup@brainfault.org>, linux-riscv@lists.infradead.org,
+	Yao Zi <me@ziyao.cc>, Icenowy Zheng <uwu@icenowy.me>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, Lee Jones <lee@kernel.org>,
-	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Navid Ghahremani <ghahramani.navid@gmail.com>, mfd@lists.linux.dev,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-phy@lists.infradead.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/6] dt-bindings: soc: zte: Document zx297520v3 socsys
- controller
-Message-ID: <179616675409.512727.6767348342744799700.robh@kernel.org>
-References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
- <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
+	Drew Fustini <fustini@kernel.org>, devicetree@vger.kernel.org,
+	Radu Rendec <radu@rendec.net>,
+	Zhiguo Zhu <zhiguo.zhu@linux.alibaba.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Jiri Slaby <jirislaby@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>,
+	Vivian Wang <wangruikang@iscas.ac.cn>
+Subject: Re: [PATCH v4 02/13] dt-bindings: mailbox: add Zhihe A210 AP to E902
+ mailbox
+Message-ID: <179616681320.518235.8303667816665137565.robh@kernel.org>
+References: <20261121-a210-scmi-v4-0-4a795a0a9fc9@iscas.ac.cn>
+ <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,64 +77,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
+In-Reply-To: <20261121-a210-scmi-v4-2-4a795a0a9fc9@iscas.ac.cn>
 
 
-On Fri, 20 Nov 2026 22:20:50 +0300, Stefan Dösinger wrote:
-> The best way to sum up this controller is probably "misc". ZTE probably
-> put everything they didn't bother to put in its own mmio area here.
-> Documentation in ZTE's sources is very sparse and even the blobs only
-> touch a handful of registers.
+On Sat, 21 Nov 2026 03:15:48 +0800, Han Gao wrote:
+> The Zhihe A210 has an E902 management core next to its application
+> processors. Each side owns a mailbox block and rings the other side by
+> writing to its slice of the other side's mailbox.
 > 
-> The controller contains power controls, resets, DMA multiplexing,
-> auxiliary USB phy controls, i2s controls, the proprietary DSP boot
-> address and many others.
+> The application processors ring E902 through their slice of the E902
+> mailbox. E902 rings back through the application processor mailbox and
+> writes INFO0 or INFO1 there to say which of its two doorbells it rang.
+> The doorbells carry no data, and clients such as SCMI keep their
+> messages in shared memory.
 > 
-> For power controls I could confirm that the USB/HSIC and a GSM-related
-> controls work. There are 5 bits mentioned in ZTE's kernel though and
-> there is a second register that is used in a very similar fashion by the
-> LTE blob.
-> 
-> For the Ethernet PHY reset register there are 5 settable bits,
-> but only one of them produces an understood effect. I am using
-> reset-cells=1 because it is likely some of the other bits have an actual
-> meaning.
-> 
-> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
-> 
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 > ---
-> 
-> ZTE uses the name "SOC_SYS" in their downstream kernel. I am not
-> particularly thrilled by that name, but couldn't come up with a better
-> one yet. I am open to suggestions
-> 
-> I do not want to commit to exposing the GSM related bits as power
-> domains just yet, so no handle for them is defined in this binding. They
-> are inside the RST/ISO/PWR registers just like their USB counterpart,
-> but the PWR bit does nothing and the client driver will have to assert
-> and deassert the reset to wake up the hardware. This is easier to do
-> with a reset controller than a power domain. The ISO bit kinda works
-> though, so I can't just pretend they are standalone resets.
-> 
-> The hardware behind the GSM bits has a self-arming watchdog. After
-> 2.5ms it puts itself into a broken state and can only be recovered by
-> asserting and deasserting the reset in socsys. Like almost everything on
-> this board it is enabled on boot, so the client driver needs to assert
-> and deassert the reset before touching it.
-> 
-> How much documentation is appropriate in the binding .yaml? I want to
-> document the identified registers *somewhere*, and since the yaml lives
-> in Documentation/ I put it there. I do understand though if the Linux
-> kernel doesn't want to be a backup SoC datasheet.
-> ---
->  .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 +++++++++++++++++++++
->  MAINTAINERS                                        |   1 +
->  include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +++
->  include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
->  4 files changed, 114 insertions(+)
+>  .../bindings/mailbox/zhihe,a210-ap-mailbox.yaml    | 67 ++++++++++++++++++++++
+>  1 file changed, 67 insertions(+)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
