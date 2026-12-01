@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152982;
-	b=e7UfxjV/h6rF2m5f7/zfrha7v8j2O73PN4hqwXGxSE4CVCDZ6aZFm8qXhKfLZrwSzv4e
-	 QxiCxucSk9dvY80pVznMMUtKmQszgg0HHZLuRgOb3SboBxnvf88Obmx+X+wnppfavV2wS
-	 OATrZ512hDQPd10Pa1XWZH6X9CqzXWd6wbUpzvGYR/Oiip3yDT6W4Lsa811Y9XZ1y+2Fu
-	 JV7l/n8VFB3M8PwIMOEH98yWkOvRZ+4GsXkUmrODi2rid3uNqN4gD5flHWuatD5fYPXw1
-	 eOAlg4i5CoHWOSDTwcLc8eFSDiZsSoeSQFOKacrDYlAuMMtWHawjG69iQ4y7wnOlJzA==
+	t=1796153073;
+	b=2bkRfjNKOGqA6iGcTxWCDw9C01s6q/Zrk2tKSk18Og45gGMR3+RwoL2/qJlYdbLHzFm9
+	 xuBUW+oAVEgLX1O7yverzI26t8Bw1lcPdHc0Iq8NTPW0TotVZPrKWQ0H3eKbkpDNDKlM9
+	 6pYr4AMp+8gpN/5KDDfrdPpexX6Aenv2H6PrDynMy2/S84OTmB8fJX2i4f43Kkg3FqI5p
+	 szCWusEl4gCSeFELieEpDGr7IGKLRMxcKxB9xPvN6e41Nar4exmdzjMt3B9ENcZfYIChV
+	 aupCDqIobxSPntTWaTTagajBJa1mQtNMitWVILoNsdE6M7rcH6NihPwhpvTqdzJGlNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152982;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Y9NE/9yfuKWdlalo+FBcBawk2j4lZFn6lYs1LpY7QtU=;
-	b=AsId/tuR94JgtmMwArhuXtrZ0cguLLz/PuGozbzjSz1sfj1oXO8prbxfN2357zEr2Ytf
-	 e5YlQjwMxM5LKynA6Y64uR7utf5ouj30Pq3/YAj0tL9MtZgjEks6u9bJUJytWrKO0xKoG
-	 056PgvJMYXAp8kqEgm5r1i7Wlpdq6IX4zg2p/dp0whvH5TDmfpPKhNxEtQwAYs/68viCS
-	 Ga5u9pBRYlBWxd9lbA0vAr6XpFc8vI7hb1GTKFuWiG0DpP3UKKmzrnamEJ+JeW66HYaIq
-	 HeNgq/5fX8YgKSgTI4rFq2ajPzLQF1LECbKcB5ivCX5IzljYS8Q8b8+1SomZLKClH/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153073;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
+	b=nS1OFMFdx67yd3Z5NimRl98GsTeEbgsX4WWFriN9Ygf7zYEqK/CJyVp5jSad6Wbn2c0F
+	 TVe7zvv01nMi4B6FgFYYV0uzs3CGKSCM77aPK7hi0qiF5lu5fwnGsF2JMVYFjjZnnXLoh
+	 ysUHjsS7lhBmDldKQCWjSSSTyKPh49Pl7dQE3FmOmL7D4L4Nh6zkqulWHwnugmq+4OvML
+	 xG/ddVGirkjDr3tXgtnxmdIEMdbLDjZJghZO3T6pEpDxa5zQJTVUzICA7GBVzmyDVt2fP
+	 4OAzxE8XH4KSTgDHez6W7Q29Yk0UGmO9zk1FhGvDr1kUzK6zfT0e8wDl+zy02PS1n1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ5+oNvu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A29606A31A;
-	Tue,  1 Dec 2026 19:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5DE606A31A;
+	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQ5+oNvu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69BE1F0089A;
-	Tue,  1 Dec 2026 19:23:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXwjhVWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303281F008A0;
+	Tue,  1 Dec 2026 19:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152981;
-	bh=Y9NE/9yfuKWdlalo+FBcBawk2j4lZFn6lYs1LpY7QtU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OQ5+oNvuAGab1sOUFe9EcWgt5IrBJaouOIg+Ie2FuQ20TuZ1BPvlNfJV7lZ/hqc1X
-	 n5BDn5blaaHnJbKHrdj9QxFhKFXiyRHIIqGeIltIGmSQ3jSF10EM7uhfbh5jGi6DOL
-	 Pz2ZCg+X8A+mk1bGaGN3+yOB+0zxvkQkaZzQ2aV84GhP5Z3cv24nNp/DkrFvhnkuWO
-	 4tjpv249cQKzT3WjO3ONiuYuEYGsz+R0UTzijdoacT71kaTGhc338tueqJ1DnmgCvH
-	 PmLRiSPBuC7sI+8eaps85Ib52peU8OPXI6Eib0nJm2/W3qeoyFRyz//V7dfnGm1E68
-	 HV+BO1uVrqE+g==
-From: Leon Romanovsky <leon@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Edward Srouji <edwards@nvidia.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linaro-mm-sig@lists.linaro.org, Chiara Meiohas <cmeiohas@nvidia.com>, 
- Yishai Hadas <yishaih@nvidia.com>
-In-Reply-To: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
-References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
-Subject: Re: [PATCH rdma-next v2 0/3] RDMA/mlx5: Support pinned revocable
- dma-buf import
-Message-Id: <179615297780.446826.7403965973568984703.b4-ty@b4>
-Date: Tue, 01 Dec 2026 21:22:57 +0200
+	s=k20260515; t=1796153073;
+	bh=oJ+KLyh3jEtoe1J1MrVFlQgurBaqizqyqJ9C1GIXxZI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SXwjhVWLd+qaPe2XDYoRT9/tPN2lo055JL2GjoDmGhhbXOuCxKQFzoI9a7w4/o/S3
+	 28SZa8hIXpllZ8a/C3etIfK6qPsKNJNU7O3y+Qa3r7D8Jw5xtu6NqSdj38iP//XS7Q
+	 zBACZ8OWMmUs5IATOzQM5BKHWyS6FszuteuOn1VxxVzAboOKMo1AOt7V2A82E6+aOv
+	 7CzAmqc4e2drKsR1lbXKdyS7ap49ImwF5hTXWPtupxFneX02H+F0NBa66Za7a9qlI5
+	 XJO93U2C2LZ0dRksgEywZMGYJBtR252qD1URO5jHsOgnB+vrt0y6eiZMaVmPYFPgtF
+	 92rvndn+FoMJA==
+Date: Tue, 1 Dec 2026 13:24:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+Cc: David Airlie <airlied@gmail.com>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
+	Simona Vetter <simona@ffwll.ch>, freedreno@lists.freedesktop.org,
+	Sean Paul <sean@poorly.run>, Bjorn Andersson <andersson@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/6] dt-bindings: display/msm: gpu: Document the CX SMMU
+ aperture region
+Message-ID: <179615306949.2983111.9123834762934555522.robh@kernel.org>
+References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
+ <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,31 +73,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-adreno-scm-fallback-v1-3-e99cdbf3121d@oss.qualcomm.com>
 
 
-On Sun, 29 Nov 2026 17:25:07 +0200, Edward Srouji wrote:
-> Today mlx5 imports every dma-buf as movable. The mkey is sized for the
-> worst case, one entry per PAGE_SIZE of the dma-buf, and an invalidation
-> zaps the mkey and relies on ODP page faults to map it again. This makes
-> dma-buf MRs depend on CONFIG_INFINIBAND_ON_DEMAND_PAGING, and wastes
-> translation entries for exporters that never move their memory, such as
-> when GPU or device memory is registered for peer-to-peer DMA.
+On Wed, 18 Nov 2026 18:38:27 +0530, Puranam V G Tejaswi wrote:
+> The CX SMMU aperture is a register block in the GPU. It holds the
+> location of the GPU SMMU context banks that the CP uses for pagetable
+> switching.
 > 
-> [...]
+> On some GPUs the block lies outside the existing GPU register regions.
+> Add it as an optional aperture region, so the driver can program it on
+> platforms where the secure world does not.
+> 
+> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/display/msm/gpu.yaml | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
 
-Applied, thanks!
-
-[1/3] RDMA/uverbs: Permit dma-buf export to work with pinned importers
-      https://git.kernel.org/rdma/rdma/c/fd94c97b8495c7
-[2/3] RDMA/mlx5: Move dma-buf MR init out of ODP-only compilation
-      https://git.kernel.org/rdma/rdma/c/a460c35a999e00
-[3/3] RDMA/mlx5: Try pinned revocable dmabuf import by default
-      https://git.kernel.org/rdma/rdma/c/bd3cf336bedb1f
-
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
