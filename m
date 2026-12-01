@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116519;
-	b=sMbSj1E03Xer++PolCYUZl+FnGMAkxKnpLs2mMeajuWVcgPBnT+h2A67DNZRr4wgeqQd
-	 9AmdW+rwSfJpIjYZryUfSc585kBlKrLBTrLrFaPbZDQ1+/NKkieYe9SjxnSr8klJm6fJX
-	 ymniGtDT4GHF+CDyPTLQRigrV3adDOw56Qi54fGCE6jU6YR+7jKlihabScEQDyzT4aQiH
-	 3yEacOTTHA7hC/O43e+dFjARY5I+/2Qokf3++B+ocBRDDtPOSjfroAn7lffeSnAxVn0vk
-	 2TFDTuh4oFT0e1Aoxhrq5QoMFKzKXxJEQAXp6/HzrGOa/5JTZzJQ0/TFZ0n2aJ4EOXQ==
+	t=1796116532;
+	b=rqbD/Qf/lrmHytnTQNV0WwY1Um6i2nCalxUyBcuNPwZ1mbNAbgG1mIxrqU567QxkcQnN
+	 VbbOy5USRSbN1t5BP7iGB7vo116wsL/6e+duDeO/tTvEgoIhFNFcHQ3afEnzmay8Acdnh
+	 DMaVfaSF0brsQEleR5yzM5fVEYrObofWYQuPdj5bNarx7XEN3GI2vPz5j/mQss0/OTJM3
+	 ghQWqUydn7qL+xLivH+LwDOS6QltwVhnbmUbfwUo8Ad6SfI6FMiL2vk/G0P+8MZb1uxmc
+	 ANTqvL/Y+46eH0jACjsOR6oM1DE3jKZ4ygVyfULuyTQWNngAV/5DZhonX1tH/eVGjCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116532;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bsXP2n2SxEX4FUhqbTdNt7Gu3fjwrcDquhhfYkBNc8A=;
-	b=SbfuselriyIDGCWwVDBKs3YNkArfTjvdjVlhKbTUNR8K7GB4LvyLkXlwoGyKglhrHHVK
-	 KPVZo3HVarzFZ49rUw1sJyqMIABC3HB0jruGLH4IyLv3qi9PzqPSdMTCRbZyRxms6asFC
-	 Rv/zYKFEXNwede6N9FWgxmxB7Mt0WPY35Z03aEZtEHw2TpJgRm/9KP/P0IAzfFt8yzbQB
-	 B7eIb8SHftZFPjVWBIxVKN3A5u5TTu8iHlNR5Nxq64m7MsjLCYRUVVrjj9fgfSQCwUqO2
-	 LUFJvIF03eLG9sNKLueR9licLJug7SRj2ribroHmjd79ysSXNNMfQPh4ozsSLXse0qw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=t7CUmfenxWfwjDNckvWEqnhs6UrgfIqrLf18UU2i2WQ=;
+	b=WsZ+itRtZzzZEveFHsJY0288ZlrSW8KI1MacY41E3d26KArKKAOH6tyuSvrvsTMijEKz
+	 MvBdXYcadOGi8N1WZyRmHxsm0iz18dZyewo5Fhssn3hToGZyP5s9HpLgRf7RTL5wCJ3qz
+	 J5WVcJ7TXkAEVz37E6Rk9feRBIAxlKLQRq5pebOvDOK/bTbEyAwrYEa8UGKDGNPRyOOc8
+	 DsHA4WyccCnDYNbIzzEe3iGyVLqlXkiYvJwjf4Qp7Rd8xoPYVU7Eyqkcea+lCo1GT4RJu
+	 FyqFP0UhHSKjAFvsg/lamxUjVijw6n3JtTuNr2ndm0FApsumiFFXTxxIqQs24Qoz83A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bS1YRSYs;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Kp/Kg+qd";
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8FAA606A334
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FAA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EBEE6606A332
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:15:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBEE6606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bS1YRSYs
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Kp/Kg+qd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=bsXP2n2SxE
-	X4FUhqbTdNt7Gu3fjwrcDquhhfYkBNc8A=; b=bS1YRSYsB/wV43U29GjgOG2IVy
-	4lN9o6q1/hboFkBBpQreOSklsI5VZwnR9aogOl4EUYa4tgse8deIINwwWutANgmr
-	7SnpgUnDhAoO6fkQTQoz47cVjyXE6DD64++jzNOoLINGMOl2MUyb8lhkLpAAgRL0
-	7669idnooreaynnWs=
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=t7CUmfenxWfwjDNckvWEqnhs6UrgfIqrLf
+	18UU2i2WQ=; b=Kp/Kg+qd3AzAEyC2l42rchrJ9U9OsRrIQjciew8CSKocfaIE4K
+	vy6k/xJBfbhuV0mKEDgZNavCMxJCV7cSveIygeI52uTNZQCPsPzEKHaCEKOibcfr
+	c1S1upAqxyjubNjXnx6+y4WSVXBHVFtnVWscV8EMfjRXYekTAb2dfGQjA=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyQOkA5rXmIWAQ--.949S2;
-	Tue, 01 Dec 2026 17:14:55 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyQOkA5rXmIWAQ--.949S6;
+	Tue, 01 Dec 2026 17:15:11 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
@@ -50,10 +51,12 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] drm/panel: novatek-nt36536: mode additions and lifecycle fixes for CSOT PP8807HB1-1
-Date: Tue,  1 Dec 2026 17:14:50 +0800
-Message-ID: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+Date: Tue,  1 Dec 2026 17:14:54 +0800
+Message-ID: <20261201091454.153619-5-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,84 +67,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDXPyQOkA5rXmIWAQ--.949S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr48XF13ZFWktw1rGF18Grg_yoW5Cr1xpF
-	WFq39xAFWkG34IyanrZw4xXFyfAa1ftrW3tFnxGa4DA3W5ZF10yrW8J34UZas8Grs3A3Wa
-	qF10v34kWayDAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43
-	MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
-	W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5fpnJUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAls6
+X-CM-TRANSID:3pYKCgDXPyQOkA5rXmIWAQ--.949S6
+X-Coremail-Antispam: 1UD129KBjvJXoW7urW7Xr4UAry8uF18KryDKFg_yoW8GF48pF
+	47Jry2yrWkJF1YyFZrAaykXFy3Aan2qFWxKFykCas8AFnFyF4UAa48J3sFkFWrKrWxA3W3
+	tFsrtFy8Way5ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
+	87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU8ov3UUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAps2
 
-This series extends the in-tree novatek-nt36536 panel driver for the CSOT
-PP8807HB1-1 panel used on the Lenovo TB322FC tablet (SM8750, dual DSI).
+drm_panel_prepare() cannot report a failure to its caller, so the enable
+part of the bridge chain still runs with panel->prepared unset. Provide an
+enable() callback that returns -EIO in that case, so the panel is not
+marked as enabled and the backlight stays off.
 
-Patch 1 adds the 40Hz and 24Hz modes the panel supports in addition to the
-six modes already listed; the totals are the datasheet values laid out the
-same way as the existing entries.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Patches 2-4 are lifecycle fixes found while bringing the panel up:
-
-  - Attaching a DSI device can bind the DRM bridge and prepare the panel
-    right away, so both the backlight device and the DSI format/mode flags
-    of the secondary link have to be in place before the first attach.
-    Patch 2 resolves the backlight first and configures all DSI devices in
-    a separate loop.
-  - Patch 3 gives prepare() a single power_off exit, so a failure after
-    the init sequence does not leave the panel powered with a
-    half-programmed state, and checks dsi_ctx.accum_err after the batched
-    MIPI writes, since those helpers only record their error there.
-  - drm_panel_prepare() cannot report a failure to its caller, so the
-    enable part of the bridge chain still runs when prepare failed.
-    Patch 4 adds an enable() callback that refuses in that case instead
-    of marking the panel enabled and lighting the backlight on an
-    uninitialised panel.
-    This is a pattern I have not seen in other panel drivers; the two
-    alternatives I considered were dropping the panel from the chain on
-    failure (not possible from prepare()) and letting the first unprepare()
-    clean up (keeps a powered panel with a wrong state until then).  I am
-    happy to rework patch 4 if the current shape is not wanted, the series
-    works without it.
-
-The series is compiled and style-checked against v7.4-rc5 (fe6ff8d5d675c).
-There is no binding or DTS change.
-
-Changes since the 2026-10-13 internal version of this series (not posted
-before):
-  - rebased from v7.3-rc7 onto v7.4-rc5; no source change was needed, the
-    touched hunks are identical in both trees (only line offsets moved);
-  - author/SoB spelling normalised to "Qianhui Xu" (same person, same
-    address) to match the rest of my submissions; the patch bodies are
-    otherwise unchanged;
-  - the panel mode data, the prepare()/enable() ordering and the error
-    handling are unchanged from that version, so the review questions
-    listed there (scope of patch 3, new pattern in patch 4) still apply.
-
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
-
-Qianhui Xu (4):
-  drm/panel: novatek-nt36536: add 40Hz and 24Hz modes for CSOT
-    PP8807HB1-1
-  drm/panel: novatek-nt36536: finish setup before attaching DSI devices
-  drm/panel: novatek-nt36536: power off on any prepare failure
-  drm/panel: novatek-nt36536: reject enable when prepare failed
-
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 74 +++++++++++++++----
- 1 file changed, 58 insertions(+), 16 deletions(-)
-
--- 
-2.53.0
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 88a003f5a9441..698e7b85a8a76 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -123,6 +123,12 @@ static int novatek_prepare(struct drm_panel *panel)
+ 	return ret;
+ }
+ 
++static int novatek_enable(struct drm_panel *panel)
++{
++	/* The bridge enable chain can continue after a failed prepare callback. */
++	return panel->prepared ? 0 : -EIO;
++}
++
+ static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
+ {
+ 	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
+@@ -186,6 +192,7 @@ static int novatek_get_modes(struct drm_panel *panel,
+ 
+ static const struct drm_panel_funcs novatek_panel_funcs = {
+ 	.prepare = novatek_prepare,
++	.enable = novatek_enable,
+ 	.unprepare = novatek_unprepare,
+ 	.get_modes = novatek_get_modes,
+ };
 
