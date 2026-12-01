@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144189;
-	b=atHsmS+dDCMoIbBWDh4mV+BKnAVb8pNdV3FRYQcKdS8+GmLpO1GZejI3l5itsBf7y+hE
-	 YgfUnvzAwMw09yIWfTzdd2jQLTka/YamU8+D5vVqD4zAia1pyy3yn9IbMZ5NNWnPtx5p4
-	 eANtPiie291eCdl1xG262/jmNzyrJD6xNLgqfLZ9GsgxIEO6v+EJsJHInFQQCd0ZTZOio
-	 hVS55bHLoWBJYJjCRXTpbU2W0YgwTygFeAP4fSn6Qs7emsnC6EPznseuctaVAUR9ZfyAo
-	 SM6pUnNc6xhL5dCYvIrv6jwe9xqT/u6AYqFPgTbDSjd2Lel9JBDYTYwt+eU+/NcQc8A==
+	t=1796144209;
+	b=VFf2CylvlGuxSa3Wzw3GExP7apF7z7OP8v3owVeBnr98Wond0K+zYyRO5u1tzN6r+ce8
+	 qX2LubmwglLX06VUX+SdFNscSluxH+xjP1e/8h95Cp+o/Do6HpMIFwgsiKYuo3B0cmkM5
+	 TuTW561+yttBE1JklX3y5P+ZH59R2MvrtPaT3dtSWzYp20s7uZgdIl3/c3oxBiivaEza8
+	 2iYma0LaijURPWe/H4zUf6leXrNXJvvwTjjFDHbSy22Qc74+gyt9S+nZoBAURehr36efr
+	 CEivKVVc+u2du7jhc3tD/YjVFE7+Bs/NLPTYxRaCBp6aBtmFbeS60HLhXAelyquSWcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144189;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=p2iMvUA5Vw5iJK2R2gammA5hcS3LKWHe1Mkiww5Nf7w=;
-	b=bUurp80KFOwmmPalV7ojCZFETYXki8Vwbmhw654JK3CO4OX9BUkgR4U2E00qig0r4aj/
-	 nAGuiBSHc3V0DpzsOG2lphIliYT/d7hLBg+TpzlPljGWF4RAnnlOFGmNZ0et3cB4t77bW
-	 Ds+Z6/bKBaJiNfvilewR4F3TyognxbPhZ7fi97SAMjAFicUy4GmFoHRdORXGrg31xQhs0
-	 OScYK3gEj0PtKK6HQDK2E/tube4u0hdYaSVS+CtA4D6STbokErOXEkBSz9e804FnuqX6Y
-	 L6dJuHWx6t01O7ihELVJAwdtLXpb3cggQeXxHuKNCpP1JWb+t+2DU4E1JLYIa093d9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144209;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
+	b=pfnbUMOacgdKKRB/zoDAYMwRcFoaS7erCaOmqFPrii39AO+7JS8HhaS/k7mCZFGMyZnT
+	 JDtYLCQWozuHQhOmsD+bXJ0K7IKmHoTjdY/c34qBFLVCixhlTAMGuc791nU8gKK4mavqp
+	 ++K54bFglOyKTcwz6LR2E37t7vBEpKP+EW9VuyGjVU93sEYCAsQxnRfq+qbRokSopanh3
+	 QEXaRBehHKt78F+sy77+i8PmcPBv+GkoP+Tpy7846QsEWZg/T0QrTr9nCJ7cZvEY/OFk+
+	 ec+TEbaK7pdCx5zTxHtSD95ql4pVNu/hwyfBSdd/dU0rL827nzVl1gm6+rIXMjyrsCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kLxbxEK+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE815606A320;
-	Tue,  1 Dec 2026 16:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE815606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9D3606A322;
+	Tue,  1 Dec 2026 16:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kLxbxEK+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 92CD11575;
-	Tue,  1 Dec 2026 08:56:24 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EC7D43F86F;
-	Tue,  1 Dec 2026 08:56:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144187; bh=3bInKBW5u38Eso0NKj+LH2HeR+0/dBGbvM9d0K4dyWw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kLxbxEK+wova674dT2yntUiiGl6ulLkOGsPepgS3csRP1BXj2VQ3FTvyj049d7utw
-	 XKk5fQfs7B4IYWrQPifg7JXr9qveiCQsN+hGs4nJaTGoJNQigtst2ESUQrsyLjbYEO
-	 UjzkZdcNNGBTL1ClG7C0LFpdKzlV2dqtdDpxUxV4=
-Message-ID: <eeb72b6c-1f26-4cb4-8ede-cfd0b3145bad@arm.com>
-Date: Tue, 1 Dec 2026 16:56:22 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2B61F00897;
+	Tue,  1 Dec 2026 16:56:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796144209;
+	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kAbVDCvhATpioMJnX4lFHH/1enwEanD5AfOnvmjV9itlhrEPql2PKL+mez9fyxKMh
+	 edznH6tqfy330c/XABh4B2FFfLIPsRpuaJVTq+5jc9drSTMzUfFq/aubdjsEDnlqi7
+	 oneELhqxlwiR4YVMgw7IX0U2HBYr6BGOG6W6P+0r3+/dD/phL7TZYU6x3emyQEvgDa
+	 Iji5GWiAdhG+fCjiw5fbD6YiYijedsWT0a35gGQuv2mqa08pRM/m5un6d5OThfLx9c
+	 R/a8qB4W1ljZS/uc3Zd5AVi4THpk3k/NouXWM/52mBsE/e+pmXj1y4K/3MhJCv1Vbu
+	 sSzp98U1zxbSg==
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	philip.radford@arm.com,
+	tanure@linux.com
+Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+Date: Tue,  1 Dec 2026 16:56:43 +0000
+Message-ID: <179614406498.2691031.6291895284692435480.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129193702.3730319-1-cristian.marussi@arm.com>
+References: <20261129193702.3730319-1-cristian.marussi@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,42 +64,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/11] KVM: arm64: CCA: Add basic infrastructure for
- creating a realm
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-6-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261130142534.219108-6-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 14:25, Steven Price wrote:
-> Introduce the skeleton functions for creating and destroying a realm.
-> The requested IPA size is checked against both the KVM and RMM limits.
-> 
-> The actual work of constructing the realm will be added in future
-> patches.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+From: Sudeep Holla <sudeep.holla@arm.com>
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+On Sun, 29 Nov 2026 19:37:02 +0000, Cristian Marussi wrote:
+> Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
 
+Applied to sudeep.holla/linux (for-next/arm_fw/updates), thanks!
+
+[1/1] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+      https://git.kernel.org/sudeep.holla/c/37032253839a
+-- 
+Regards,
+Sudeep
 
