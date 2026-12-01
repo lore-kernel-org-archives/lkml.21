@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123335;
-	b=vrO6EV5TiXMWA1YEk++5DsJGVck41eyov/J9bqOl8li9tHnv3iqz1bl+PBYoScCoyKwJ
-	 I7kCPYn7YsJM1TOnp1xC5B+g3caxEvvfH0695JxSyvb89vXMcKGOaTlMiLvUxSB5OmCAp
-	 PAzuENK0hYd886mxvQwFcphze+ri72TVqJqVSDwtYnC0i/ZgisFhm4WwcFp12/cBuoZ6f
-	 GLWIsn3gtiXKsiQA1/ev/afTrGx+M2H7yohSPJI4E9xyu5d5xKwEhPwyovpdDdSpH/Ha7
-	 C6PUQztWUhn7N6hobiqo+mXAMsuYQSicJ0D7tARvxQJFUtDqaAirgy3sZbv5mo4J9Og==
+	t=1796123331;
+	b=htYips24WZpbuTUtAaWi1H4UxhOS2EmnA2m9gVsICtIerdHPBTj+HN3BtSqFZ7XqcRmY
+	 EGysLV7raGITt6QGb45+qLx0x81/+0Dz7muDR32+ijWTsLAY2kOyt4bHVPt2uPZ5ncN42
+	 a0s4K7KwqxNPUgfTd1nYOTw8fH3av1u3woFH5lMcGlJG+Mip73tUEr8MEF5RrT0FbTYzN
+	 ji8yfRPfaaeQspfPvI0Kc7jiPdlvo5NHdtuuPqlSCKYdT3kj5ENrjECvOJPejX7vJ7r3z
+	 TmHPJEEt0OEvvH9gFhCeqtKBu45e4RIb86L+Kva8ifKJjNj7aJrw+6Z9aHpqUe+ktRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123331;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
-	b=AxSZpBIgMLvX+2WrO5k7kIsF0V/8yrP1Kt/9yNJ7yWp+SfJF5ra22JiLJBAn7M5weWiD
-	 A+JXvhJGZj/lQ6tauiTPiY8s7KHiLfM8Duu//ljpAlupXpmAzKN4ymzg+as32kGEML6HY
-	 UDq9oynGqzuIB4BEZcVZuKzAL/upMnWKIvo9ascHfHhiy161WcGNtLhnsCFikgRuj/B2B
-	 Ow1VRcHZOo4YTKatGPQtZcCxl9MqS8UA18Wm6s3xIr5ZUcy9hgCkyvnT03WK/yVwKzoLa
-	 ij2IOZ/DP0yyhaoQfPxXkqOl7vwX9tn8n7c1rMTPGJ2rYXkO247hoEMtkzAfHQVee8Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GsZcNskpnDbZCiB4qmfHi5+z8jh03+qeWxVx4mF3tVM=;
+	b=pPt2arM5E07k/cGM5dX9z2l4UaisUu3SX40B8hkkYqRL2cq+sCxwkhqyF/X7DxZ1ORCU
+	 rCXIQ7KkZAlVWm2besuHhP/InbH1ChVqJPQ34rrSsgTjl8QNmjAakXeEbNpEVmR2BFHfl
+	 /1gExeQelEmd154GVV+zwnyuo+SlGVgcJ/MbuF6ZJDdnHPChM6JqAGPZrU3Q/d2/VLRPW
+	 MsdSBWJI+ZtOuc6fGvdBzcYoqHi3JsczOVjSrSh4e2XMnn3teM4LnF1NnP19JWMmW1Aig
+	 +G3IBdIPsNfZA5WWPEqh8ZYqoMKse84ADnml9JlmVQljuZAU7e8Otk9fT1PqdMgAy5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNM3UYe2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1529B606A320;
-	Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140A0606A31A;
+	Tue,  1 Dec 2026 11:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CF21F00893;
-	Tue,  1 Dec 2026 11:08:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNM3UYe2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5E21F000C1;
+	Tue,  1 Dec 2026 11:08:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123334;
-	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RzjNpboAMVmWRvf5s7z0PYEX9dM3rG7VhoED5UQFl+za2BvZLJp5Plfw39uM4vnid
-	 ASsrk3eM6e0MZq94M0vHOSffIqZaIWHVFMavACLyEm9wqFwmZTUEn44SmwwBR/vcAz
-	 ndLnp5N433Wro0H2NrZohfsggxcoPJt3NVjb7lmkFVIalcn1tG88e0C6mCE8MvE4lT
-	 nHg4HUUFuTtEu1i8mNflXe+1o88SvL7rms+0urTE2mPV4wWld8WaOOmdTgapHSmwe/
-	 wQrXmwKiXlWTHdgYkKs8x6xmRaeRGisDv9F3DUoeumF4w3HsBsVpYEZim7wYMpsf2N
-	 pPWCem0kYazcg==
+	s=k20260515; t=1796123330;
+	bh=GsZcNskpnDbZCiB4qmfHi5+z8jh03+qeWxVx4mF3tVM=;
+	h=From:To:Cc:Subject:Date;
+	b=hNM3UYe2ak4nSGR71eWfx0KaV7GGhH80TBIch66Fbq1HMWxOXkjgNR1LY8VMgjiaA
+	 kGYIdcCLj43Ibunlc7CxSlyivRcGK0/rv1XKloxfORoXKOaB+ck3Gxhskvx1plGtJt
+	 guYYhpk48FmblXlbeCRY/X78JuB9DKm4G+LFkn8JRhHINdmIrYqTTobHlEOui6YEa5
+	 PO2wafWCK6cv8DptxMqhRByWvrUrpz9FOKVLepuKrnIU3yFA/wwxQU8ittxjMRdpCH
+	 Y6bupdZzuTAgZdMOyFhHlkliRDggryuR2r9YZww1R3HFrx+xisFp02zChD4XAMqNC3
+	 WO29mwtgTfubA==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org,
-	Daeho Jeong <daehojeong@google.com>
-Subject: [PATCH 4/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
-Date: Tue,  1 Dec 2026 11:08:46 +0000
-Message-ID: <20261201110842.1825797-10-chao@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH 1/6] f2fs: fix to clear SBI_IS_CLOSE in __f2fs_remount()
+Date: Tue,  1 Dec 2026 11:08:43 +0000
+Message-ID: <20261201110842.1825797-7-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261201110842.1825797-7-chao@kernel.org>
-References: <20261201110842.1825797-7-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,80 +62,31 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
-to zero, and the old i_size is saved in fi->original_i_size. If a later
-write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
-truncate blocks of the original inode beyond i_size, i.e. committed data:
+If f2fs_sync_fs() failed during remount ro, we need to clear SBI_IS_CLOSE,
+even filesystem has already shut down.
 
-f2fs_ioc_start_atomic_write(truncate=true)
- original_i_size = 512KB, i_size = 0
-pwrite(0, 100000)
- i_size = 100000, blocks are reserved in COW inode
-pwrite(300000, 4096)
- f2fs_write_begin
-  f2fs_filemap_get_folio                -ENOMEM
-  f2fs_write_failed(inode, 304096)
-   f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
-f2fs_ioc_abort_atomic_write
- i_size = original_i_size (512KB)
-
-Then, aborting the atomic write, or a crash before commit, leaves holes
-in the original file, or loses the whole file if the failing write comes
-first, while fsck.f2fs reports nothing.
-
-Reproducer (4KB blocks):
-  write 512KB to a file, fsync
-  ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
-  pwrite(fd, buf, 100000, 0)
-  pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
-  ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
-
-Before: 103 of 128 blocks are zeroed, and freed on disk
-After:  original data is intact
-
-Fix it by never truncating an atomic file below original_i_size in
-f2fs_write_failed(), so that only blocks preallocated w/
-FALLOC_FL_KEEP_SIZE beyond it are freed, as for a regular file.
-
-Also round it up to the block size, otherwise truncate_partial_data_block()
-zeroes and dirties the partial block via the original inode, while the
-folio may hold uncommitted data and have lost its atomic flag after it
-was written back to the COW inode, then the uncommitted data would be
-written to the original inode.
-
-For non-replace atomic write, i_size never goes below original_i_size,
-so only the round up applies. Regular files are not affected.
-
-Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
-Cc: Daeho Jeong <daehojeong@google.com>
+Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/data.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/f2fs/super.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index aecedd3a4298..5f6ad38c0de1 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5168,6 +5168,17 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
- 		filemap_invalidate_lock(inode->i_mapping);
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 659b646284b9..c1233800f7ba 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -3032,9 +3032,9 @@ static int __f2fs_remount(struct fs_context *fc, struct super_block *sb)
+ 		set_sbi_flag(sbi, SBI_IS_DIRTY);
+ 		set_sbi_flag(sbi, SBI_IS_CLOSE);
+ 		err = f2fs_sync_fs(sb, 1);
++		clear_sbi_flag(sbi, SBI_IS_CLOSE);
+ 		if (err)
+ 			goto restore_wb;
+-		clear_sbi_flag(sbi, SBI_IS_CLOSE);
+ 	}
  
- 		truncate_pagecache(inode, i_size);
-+		/*
-+		 * The original inode of an atomic file holds committed data
-+		 * below original_i_size, don't truncate it, as i_size can be
-+		 * smaller in atomic replace mode. Round it up as well, so the
-+		 * partial block, which may hold uncommitted data, won't be
-+		 * dirtied via the original inode.
-+		 */
-+		if (f2fs_is_atomic_file(inode))
-+			i_size = round_up(max_t(loff_t, i_size,
-+					F2FS_I(inode)->original_i_size),
-+					F2FS_BLKSIZE(F2FS_I_SB(inode)));
- 		f2fs_truncate_blocks(inode, i_size, true);
- 
- 		filemap_invalidate_unlock(inode->i_mapping);
+ 	/*
 -- 
 2.49.0
 
