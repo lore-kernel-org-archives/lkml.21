@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109143;
-	b=MVasKvSepD6kbt/dt1Z8zh+wXIeKRBJ3OOWJPU7aA4x2RVCNURQForxBz75o3khED9Lb
-	 ZBMMEAApsIhXJx/pwfPfs2E4NrE5Yf/4cW9UygNfIHUtI7Pb7AwecTYmDbP/4h8mX86vr
-	 NRgpDxIrbJrhcEGYUXCk1j5ZCOHbzztBx0FIxcK8FxWoFSdCDKymPh+8ldiNs1vVBzW9d
-	 tjsFGTezSCZqFjY8/SYkjL0+v1PAfzFn2vOhH03LKeQcK3+Rwp9dTIobtYymN2tLc3o0R
-	 GnTDeVQ6EUMJhw0/qPdzgSmuzMTM9tSIksgnwLYk3W1lhFFdCMj9UC/V1+c7INhQxUA==
+	t=1796109155;
+	b=HUk6ixFAEcs2VLS8bnRTzLqw+0oUz2lmu4HKxGfbTpzri4jR9hKTey7maT1BnIJMVMc5
+	 e5PeNhR8WbqhjLRAtiO3AaglXRiQBSKbFSSJ9XubSU+Hxf6unT2ISnL/5fi/k9T1bnCxJ
+	 oPQFO/G+yQ9nTBbhRpqR47Dlfz6aokZl3cZfZP3vqLXJagrseh84Wk2tl85otNBBVLxq1
+	 mmMaYnRy2idYw9ji/wVDgbm36W12WrPBp4WIalUXcuKrhZD+uy3bFKZodvYF9aVIjSeNO
+	 y33W5lrAWiTrXMfk0JRglWcLNXpvPkFKmzdJc+xTos6qHdwu8GhZcew168Se3S2tpYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109155;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
-	b=2oquk+jo4Z84ZgiVBNUsceHQZbpAOwiXLUk7yPygqkaohb94OxOkyHp/RCkVRRGnSLVW
-	 o23vBqLXWDtDJelL2B8aNOJg6IZO2/Lu7BuxhVMYBUt44ei+A8Pa/sTl3JfhT7Z2+CDh0
-	 828158R9D/lGqe8Bmp8RKpENjURZIYFwjeS6rEMO6ClD7/s269xElX7bu53xxR7lCO8cM
-	 OoSQo4IdXUPv0GlnjyXLWqqFic81hfIOzEFbhggTmqVQ8Iu8SxRm+SbiccmcoO5n4MyIb
-	 3j1hUS6FY9SjJFOK/UgGToZ7Rt3OEkpxBPw+gX9iskodjAtaiv7s5MP9naS6QJdVkpA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
+	b=IttyXzo4pAiPGQoj033Kr86K+/OTJwGCtgzWkpddZTrTyET33nsYskoLOzDK6bg3ia1v
+	 dSXMtCVAX+1PaGw4HEU6MUZ8ARKBbvczgCK8vvJMt8/W8T4OZUcaxmF7kc+K2Ff5vdxe8
+	 IBfyDdtDX1P5gMEHmDKSZQ+ip/Ibriz9+Di4Tw+lC0gKY/hflHcU/aZhioN3VFg5mejy1
+	 //LijjCWTxcxBcnpkO6lK94J8BWUmen+BIb7vf+IErxf4RLjkyewFhnkjN8SwUkP+8+30
+	 SPwgRJS4nZthtJMMw/GmOhbyrZsV+RT2tJuB7hsFuOAttLJzd+76SK5QP2T+zC+bs8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E1kKDu/Q";
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVDxuzOi;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB50606A697
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB50606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F8D606A691
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F8D606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1kKDu/Q
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb20f5e97aso958913a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:12:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aVDxuzOi
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c505994e5f5so177641266b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:12:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796109137; x=1796713937; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
-        b=E1kKDu/Q2wP0X6Izf2dIPyspjIoSZRRs45aByriMyx6YXJpYpbX6gQSBrHbWkZLut4
-         v6D/qUnQLrzn0ROM7Q/pKF6Xto7brMVMqFOikwLYv5Fj5M4QuFxB8hsHjk9XyxAaOSIu
-         /tvsjfcQHq0I4dneJFNAT7cYzsV2ZaVfDpUIbp8JUw06iGIgAt++dDVMuCtsEhfq+3ZS
-         YagqDwZASLbzCmRm8E5uqQBnUJZeyf4cT1Jp+GsT3xdnJA9JxLPfpGVosZAGwJRi5w1G
-         1vsk1HDqU2jRUs5mK80UM/5J/TsvGv/rwxnoiFU+nCPVS1BagDrrsHkXM7RdZ/JSl0p/
-         cQnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796109137; x=1796713937;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796109147; x=1796713947; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C/Pg2cqIlCTtgxo4YXnUvLycDq25+RMCWCZP9JnOpjs=;
-        b=s4fLNueGe8/VA+bS92xBhTo4xFWD1ONRKKQdbxN/eI8/HClGXd5+gOCML0qZJcAuyZ
-         ikX+VD2eDO/1UpHJAalp1Y5rOOu8oFJfVT0cgR291mNkTb4yHPQ5aMDSdsBehL28vcCI
-         xFAYzOlO5FcMv0g4eLNED/0QGxR/fQAbFgbAc/ifJ112Uxy5XoYvfD2eLIXqgeRy+/+u
-         lchZcTZlNXa+x+WzNIh+rxRmEi7QLWjLIaOzO6hDOjrOluqXTqQgpR3hyVlEwU+Kj7KJ
-         nixnUiB9QouJds5aRObGfamJP5KH4l3UmmCx8z4muGuqx+YL63nDCDGU20HisNr/rO18
-         ggwQ==
-X-Forwarded-Encrypted: i=1; AL+hErElSSAqYj7S+RM1XPeWwkYM7I72NunDJ6x4UYhBR1JgI1sS47ZwNBuemsKHR1Freqp2Ca3CDW4c0mPXeSM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iwM1fpmAZ3n0pyhKYu68zwUAQ5V2pJEMqQ+h0XbmpJ6ERgRbD
-	vLS+aW9WwD3f8DuzGMuiutdiGQDoZXjdXqPvlRg88/kZ9qJbuBmwj5HF
-X-Gm-Gg: AZFdTZdljKjQ69NTkJj1FpwjLZvgxPMpUJWf2HklqFP/li97eW8/iq5w3zZiMtEyOu2
-	SP3OoOkOM6AJ31p+Zs24v6E/SnEA5NcrH9XjOHz23e98IW396/I6s3KLjwFRhGk/NPMIsfocjtg
-	I5JUvfjVK0hKQVzHb9/rxLZeerkArMocXWLv6tRK9YjePGxtQASC7WR3WeCn7aQIBaNBSMCgfqu
-	/3jrfB8RJ2U/HIyKMUFKTBGhIxGZsd+NmHYF9Rk4sVgXf6doKDmK/lxo8iYO6Lnpd+9yycX/OJb
-	8GN/nCKmFkSKRm+klBBHvHtP2oVx1sTnb801DJK3z3OJaOzeybCuJzqn320Hgk0966ze1k6HcbA
-	M4LWuf4SvrKhx2bWsw01ajCzu2Icyx6v/kA8zS7HqO+FAe8CLCgGY3vhtR1alEKOqvneUxY//Lr
-	5zDylnRmhe1FNFroHiIn+d0YMNxsh84GI4YGFi8RU48ZhWTzi73hikdvP6sle40CnekLcBtTVwW
-	sVnUfZ1HrxLXmP6LiBsGPCKV9hL8Hf2Khf1HbDOmbkCSKJnxImpDYLrTD7u4R2dNyh512UXE1VB
-	IhJo+Q2SoLrYqJbts+QCsqZ2RDJX6/45tHV1ocZFIwjEgdxyybNwSDwO+Ov+RIUi0Kj8S1Du
-X-Received: by 2002:a17:906:bb12:b0:c52:3e7:c1d3 with SMTP id a640c23a62f3a-c5203e7cac6mr572626566b.0.1796109136795;
-        Mon, 30 Nov 2026 23:12:16 -0800 (PST)
+        bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
+        b=aVDxuzOirOl7Ke3QEqoFrdkd/IBIOPmXygCr1TmZhiFa7QB8inlZb+ZjCwVHgTPmmt
+         p4oqG0ytIj3sWhoQVcX+EFoYeYg1FrarbpcG++Tu/RQgTRjWQ0uP2FZ24DGXgc/tOznL
+         sRDGOy+4Qkr1cygeokDG5kY6i8BDrLCnrI3iBiy32gjzVskuXRmutQQZ21ivvRmmTaJL
+         OJut58OsuNp2/78XH1APl30FMgXp3gQMBDYazImUej7R/taWeA3UaKVD/cRpvZplfcIs
+         9lKAf0jiIqxEZwZShWlSZu3VnjvfpVuA1kJDprrMhJAJ+WkI0HIk+hUF7Bs+eWPYOCKx
+         4G0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796109147; x=1796713947;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SCkeh/4SofD8/HNEqXbmQ4GFyT9+MwRxZtwqeib/gbU=;
+        b=QzddtLJuZ+bhj46wBATN7hWzfdhfFwjpm4s6sN0goFsSSgnnsZSI8DCmO/mDdk9OVR
+         qYdU6IPsiZazy8fegsUwhAA2omErP+vhDaXHGMHQYZeSr2HwiNki/qx8FsOB/UqPiD+f
+         OvRGLHZPlW6SCa3zgkl+yU2QZkxNw1t4Vm/EuYEJvKCkfnpqxLHfEbktgQBAXi6vnsSN
+         YNEemz7pA5gGPYskLNoZcnEpd0TrmMN3NoAxNQgnQ/Hd1xcM0m8ZujqYHjI8QxGnyxub
+         qpWQCF0d4X79CfNREA3Hrr5TMOM28eHnFxSUB2nyYDaCcFwZE4pkrS0yZ/U/Tr/6RENd
+         QgOQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9EOgsYLDbXrMbbzSBYbdcDrYBUNJKwcrrboW+jQvIz+gx2aO+hkF8oadltHG0C9JIj+5q5QJhOyysoNo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9VuJT5yu2pgiNTVKS8aC+TaYAT157FXoRL/aRxxqQJD/uOLvdI
+	yv4dZtJ0yNvJZ+MuuMY4XRfJwrV9yQ2pkcTzmsK+hUPgUmCxJ9KVWaxm
+X-Gm-Gg: AZFdTZc5Nql1ysnFjjUMDf2twPqGWUbHr8fY5Wp6UuFBEMC54y0Z72puw2XseYMIv+s
+	zEDCbw7TIB4RVXf/Z93KOLYLTDodhhesG26Q1qH10a6+YWTUV0xIrFPi2uKmdc+I/xY9/4O/6gK
+	GrMWTcbbAnYLrq2zLdLbIx3LOHIITH56y+9leCAD81/DG858D7LxVKUpoOHq2Nq4JWaJVIbgTGo
+	S4G4ZCiZZnzikRi05icCoIJ75wnwHTt0mTPTzp1Lk/hX0LnuHTbVE8n70xz9WYZRddp0PLWEKjT
+	sKFGM8hkyZOt4lD1atnv4feCeQKWP3XkykGbNXZ1GL5jJ5EM0e/PhYtxjjjMELkKJs83QvWGGh7
+	S7RZ61hIudmrZXXyPmRY6N7cCLSPdXH6isN7Md4K+odT6AHfbaA6n7VGc05KQ3NboiquErVvVL0
+	ro1bzxvlYGv8Jx8WJHC0jLeZCIDBLXVMsslIraPtVOm62mmKOlaiOcG4n3NPOx5dKp+gE4FMfZy
+	riQ3XCA/bYihrSWhpM1fkeQ47SGlI3m19o+djRCHQMuMgWKPjBGkXgtoAhW8GWy7Dl9GHHJQxFh
+	Serea5OqpkEIK9xUUNmxK8FoEN4MpP0+bMpH2/kh/IU9/Ty+EqWZJfVsS9mylEnncijc7Q17
+X-Received: by 2002:a17:906:26c5:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c513b84886cmr2562803966b.4.1796109146531;
+        Mon, 30 Nov 2026 23:12:26 -0800 (PST)
 Received: from Nuel20.localdomain ([105.117.39.242])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm593366066b.14.2026.11.30.23.12.11
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm593366066b.14.2026.11.30.23.12.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:12:16 -0800 (PST)
+        Mon, 30 Nov 2026 23:12:25 -0800 (PST)
 From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 To: tianyi@cloudflare.com,
 	hangbin.liu@linux.dev
@@ -99,11 +100,14 @@ Cc: willemb@google.com,
 	skhan@linuxfoundation.org,
 	kernel-team@cloudflare.com,
 	tianyi.gao@linux.dev,
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: [PATCH net-next v8 0/2] selftests: net: veth: propagate check failures to exit status
-Date: Tue,  1 Dec 2026 08:12:04 +0100
-Message-ID: <20261201071206.7311-1-emmaonana18@gmail.com>
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>
+Subject: [PATCH net-next v8 1/2] selftests: net: veth: derive invalid-tx test value from kernel max
+Date: Tue,  1 Dec 2026 08:12:05 +0100
+Message-ID: <20261201071206.7311-2-emmaonana18@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201071206.7311-1-emmaonana18@gmail.com>
+References: <20261201071206.7311-1-emmaonana18@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,58 +119,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four checks in tools/testing/selftests/net/veth.sh report failures
-without setting ret, allowing the script to exit 0 even when a check
-fails. Set ret=1 in chk_channels() and the three "bad setting"
-negative tests identified by Tianyi during review of v2.
+The "setting invalid channels nr" check treats CPUS+1 (CPUS=`nproc`)
+as an invalid tx count, but the kernel allows up to max_tx, for veth
+that is num_possible_cpus(). On hosts where nproc < num_possible_cpus
+(taskset/cpuset confinement, QEMU maxcpus slots, hotplug firmware),
+the ethtool -L call succeeds and chk_channels() reports a false
+failure. With failure propagation fixed, this fails the whole script.
 
-Patch 1 fixes the invalid TX channel test, which used nproc + 1
-to determine an out-of-range value. However, nproc can be lower
-than num_possible_cpus() when CPU affinity or cpusets restrict
-a process, meaning the kernel may accept the requested queue count.
-This could cause false failures on a correctly functioning
-kernel once the propagation patch makes failures honest.
+Query the kernel-reported maximum with ethtool -l (the same parsing
+idiom chk_channels() uses, first match) and attempt max+1, which is
+invalid on every host.
 
-Use the kernel-reported max_tx + 1 instead, ensuring the
-attempted value always exceeds the device's supported maximum.
-Spotted by Sashiko AI review of v2.
-
+Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
+Tested-by: Tianyi Gao <tianyi@cloudflare.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 ---
-v8:
-  - Rebase onto current net-next (no content change); tags retained
-    per Willem's request.
-  - Add Hangbin's Reviewed-by on both patches (thanks!).
-v7: https://lore.kernel.org/all/20261124214025.11603-1-emmaonana18@gmail.com/
-  - Fix [1/2] subject numbering, lost in v6's send (reposting
-    promptly to repair series threading; no content change).
-v6: https://lore.kernel.org/all/20261124211645.5751-1-emmaonana18@gmail.com/
-  - Squash the two propagation patches into one  and add
-    Tianyi's tags.
-v5: https://lore.kernel.org/all/20261121182217.4609-1-emmaonana18@gmail.com/
-  - Retarget to net-next and drop the Fixes tags
-  - Move the invalid-tx fix first, so no commit in the series can
-    report a false failure on a correct kernel.
-  - Fix the subject prefix on the invalid-tx patch, lost in v4's
-    send.
-v4: https://lore.kernel.org/all/20261119003003.40482-1-emmaonana18@gmail.com/
-  - Patch 2: use if/else instead of "&& { ...; } ||" chains, keep
-    lines within 80 columns (thanks Tianyi for the review).
-  - Add patch 3 deriving the invalid tx value from the kernel maximum.
-v3: https://lore.kernel.org/all/20261116084107.6675-1-emmaonana18@gmail.com/
-  - Add Tianyi Gao's Tested-by to patch 1 (thanks!).
-  - Add patch 2 fixing the remaining three checks.
-v2: https://lore.kernel.org/all/20261115214702.50817-1-emmaonana18@gmail.com/
-  - Correct Fixes tag to 1ec2230fc721.
-v1: https://lore.kernel.org/all/20261115212117.48496-1-emmaonana18@gmail.com/
-  - Initial posting.
+ tools/testing/selftests/net/veth.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Omokefe Emmanuel Onanaroghene (2):
-  selftests: net: veth: derive invalid-tx test value from kernel max
-  selftests: net: veth: propagate check failures to exit status
-
- tools/testing/selftests/net/veth.sh | 31 +++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
-
+diff --git a/tools/testing/selftests/net/veth.sh b/tools/testing/selftests/net/veth.sh
+index 9496b599d722c..bd0d19c49b7cd 100755
+--- a/tools/testing/selftests/net/veth.sh
++++ b/tools/testing/selftests/net/veth.sh
+@@ -569,7 +569,9 @@ fi
+ ip netns exec $NS_DST ethtool -L veth$DST combined 2 2>/dev/null
+ chk_channels "bad setting: combined channels" $DST $CUR_RX $CUR_TX
+ 
+-ip netns exec $NS_DST ethtool -L veth$DST tx $((CPUS + 1)) 2>/dev/null
++MAX_TX=`ip netns exec $NS_DST ethtool -l veth$DST |\
++	grep TX: | head -n 1 | awk '{print $2}'`
++ip netns exec $NS_DST ethtool -L veth$DST tx $((MAX_TX + 1)) 2>/dev/null
+ chk_channels "setting invalid channels nr" $DST $CUR_RX $CUR_TX
+ 
+ if [ $CPUS -gt 1 ]; then
 -- 
 2.43.0
 
