@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133894;
-	b=fvWye4fBNo1qUAyiCYlzuNWnBqYDSvQSj3LcDGGQXK7DZcWh2jNk/veJBInc4qpoQAIG
-	 dRs4I5p+rAabWFXUsAqKjUlbLeRWpzXKMi9HapzbOEdkVwc112wkD3Pm7hkByI6dVlkqr
-	 RB6ciByRfcV0xBgT4Um+9vOQKf2YKfLod55/DEWlV1ItR//Fmmixn1/ixHUku7x0PV+Bt
-	 DMkv2Qw7MHWFkQ4IWvsmhyKYTjp+N4dHZUG9BnXDLNRxVLljRQgbBZJfnKD3YhTsaSDbk
-	 TDHCCkhkSWsen91My01on7YmOrFFR1xvd5118+NcVV8wn7wrsZXqjUSU2vF+s4cGmfQ==
+	t=1796133896;
+	b=AcN6zrK91BKZPY5ljoXOrxtUBX5NyxED0SkribF9XboQOvPetgkQe90KmSrU+zvbKj+z
+	 6176Vzu1Oxh2HB550FtiZPInCq61pApVJbJipc5FxxmC0gegkCbBRHmeqLS5vgOePI+DN
+	 DmQbxnO2Dbe972gequmj5Nd5+QhP5enMC8SDbbJjIADoYw3NOxFeth0AF+NDH5i+6ow3V
+	 5z7N9rSYLwnelW99bm8qILIV9UwvKWEQCJWls4S3bfbFelLsjxJvl7KJUuPLjyLPAs+3z
+	 gS2tcC5HKmeNr0LUmXh8V1tGzOPE4CmmQ8Zlk0kTDqTCRQSwOtmaF3wqfhCt7SGN+sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133896;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=mJde8k9PddSfZJvLuBrTkuMeXuvtI0NP3EAtfOhgZOk=;
-	b=IHXxpMkRu/MY+dWb9P5iEwYooRPp2Ukr+A94fvQPwbGvGxyFcgWp2oAZJXyOEz3Xai51
-	 HiN2aRoEz6LLdewxn8XLHmkLCuT6CrWUivXOC3358aCrWV5WpN1vc4ZNvrA8QFOoWTOd/
-	 xu9khI+RiKkc+gVWLqOASBpfceYGY18nKEzrsY33LSWFH/6l1cg4MTM/vK3oH1PAvrFA8
-	 swv9TU6f4TG7kGsfwYUyEKHsnJ9haLUg7HSIH0nuxlRH1cZTbLyD7zK5j9Gur2mHPh7gx
-	 NTaA2xw8t0gIs04vQk8wQ0lftw3pGblUHNf0QoA1Uz/FikIuK9it9bslR6MidcSPz+Q==
+	bh=VPOw44n8c5RKXLhDY3jjfW0NYv6KrfLOtDPw0pRuT3M=;
+	b=gU0EXKecRbNdklVDFGnt/3edZYZb/9VqwQlccJ1NuU1K7EAjLBm5PppSTZsX+5aVct9Y
+	 rXLyfVn+iH0kdTAID4RqdUt0E1LLIsr1VpJM/Cv2cO3Gv0bovtHK2mx8+8bGgxvPoJdbz
+	 20sVD4DV5Jpym2U+IRcgjg6YD6s3U6PJJSyXNxmt5VL58Zds0revn5fnBLXsWo4IaNVS3
+	 8Tygi0A1aDGW3xvjWLDhO44Ovhw+XhoAWYvxtzDhANF9sL3PsbsYWdb1p8H8PS7ZARAWp
+	 zYkoeyWLlP1Jc9FLYUvhQtJvwme6Gwq//uXlvKq0CFTBfwdcWKjjomdEus+dqYmqf8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRQEA5XE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW8fHMSN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00DD8606A686;
-	Tue,  1 Dec 2026 14:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03600606A335;
+	Tue,  1 Dec 2026 14:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRQEA5XE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE33F1F00898;
-	Tue,  1 Dec 2026 14:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW8fHMSN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727351F000C1;
+	Tue,  1 Dec 2026 14:04:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133893;
-	bh=mJde8k9PddSfZJvLuBrTkuMeXuvtI0NP3EAtfOhgZOk=;
+	s=k20260515; t=1796133895;
+	bh=VPOw44n8c5RKXLhDY3jjfW0NYv6KrfLOtDPw0pRuT3M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CRQEA5XEWaQHFXC8l9Yqc70xkQFbovyAU9H2jy9r6x6NiTYSTciXtPQFeJuP3Q/Ua
-	 d2Aterd6TcIv2acqRnD23giRTjwHqq1y2ONwDA1QwHzBvCZKVbV31WhQvq9S8jAEdc
-	 RUJklYg+tpvYGY2g7Pb6rgBGKeZRBfZ8HXuqo6oKiKYgkiMm5hGNexbYFtF7lCfWdw
-	 gAS7bMYsplYLK91l0G0VFYg7NAAnHgFe6G2V2sDMJhu3F3UVtd8ll76JS9Py6M8iK3
-	 yr80z31ns5QJDfgv9/S2jkjxnIw491hGb534w49N+mu26vzN6aN6Y8k930nUgU6kP4
-	 XpukL5V5nXjbQ==
+	b=XW8fHMSNLIKI4fXjtDFGyuVHwO4WzOgxxImKqaoAZ6GFmQv1DP+ftcDZPpXuRLeVe
+	 qPLpxCbv0O7mw7I6mSR0IJwOIUmaPyOclfamuNcIu5jUq6djHvTgORSbyouT3jFn26
+	 3lSDyD1g1vvaFSGgic9H4ENZ6Cg5tcFRuqZ7Des2bWFDBMQ+ggE3zaTup0GXYgEF/3
+	 a4n8dKpVoZmhib4GkfO5JeJIJYJAqSZp3vK+niWeTb5iYRJxkbmntz+F5dOY1TEW/V
+	 GVmqQGsiVI0uLWMmSe24eyF8M1izCNY451iVimw9iGY2Zf1CwdiZ25JBb8gh4azTAT
+	 P9mSKydUujk5g==
 Subject:
- Re: [PATCH net-next v4 4/6] enic: validate V2 VF configuration replies
+ Re: [PATCH net-next v4 5/6] enic: manage V2 VF station and administrative MAC
 From: netdev-bot+sashiko@kernel.org
 To: satishkh@cisco.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sebaddel@cisco.com,
  aradhana@cisco.com, rfaucett@cisco.com
-Date: Tue, 01 Dec 2026 14:04:52 +0000
-Message-ID: <179613389228.3146.12227403577099366046@kernel.org>
-In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-4-5858d5a9ecb1@cisco.com>
-References: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-4-5858d5a9ecb1@cisco.com>
+Date: Tue, 01 Dec 2026 14:04:54 +0000
+Message-ID: <179613389400.3146.4727108812986852753@kernel.org>
+In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-5-5858d5a9ecb1@cisco.com>
+References: <20261130-b4-enic-sriov-v2-vf-receive-control-v4-5-5858d5a9ecb1@cisco.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,99 +71,151 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The warning in enic_mbox_vf_capability_check()
-  (drivers/net/ethernet/cisco/enic/enic_mbox.c) still says 'MBOX: PF…
+- [Low] This patch changes the address-assignment type that userspace
+  sees for a V2 VF with a provisioned (nonzero) MAC, and the commit…
+- [Low] Several new on-stack MAC buffers are plain `u8[ETH_ALEN]` arrays
+  with no `__aligned(2)`.
+- [Low] This patch adds two driver paths that rewrite netdev->dev_addr in
+  place on a registered netdev while holding only RTNL.
 
 --
 
-enic: validate V2 VF configuration replies
+enic: manage V2 VF station and administrative MAC
 
-This patch adds VF-side V2 mailbox operations for MAC filters and
-packet-filter settings, plus the administrative-MAC protocol definitions.
-It validates reply framing, echoed operations, result counts and applied
-filter flags. Malformed replies and registration loss now force a VF
-reconnect, and the patch adds a per-request mbox_reply_status that the
-existing capability, register and unregister callers now check.
+This patch moves the V2 VF station address onto the mailbox MAC
+operation and treats the PF administrative MAC as authoritative. PF
+notifications are handled in a delayed worker, and policy is refreshed
+with CMD_GET_MAC_ADDR after registration. The station address is
+installed on open and removed on ordinary stop, and perm_addr is
+initialized from the address chosen at probe.
 
-> diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-> index 3579d2980a246..5afb45033772b 100644
-> --- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
-> +++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
-
-[ ... ]
-
-> @@ -572,23 +649,21 @@ static void enic_mbox_vf_handle_reply(struct enic *enic, u8 reply_type,
->  				      void *payload, u64 msg_num)
->  {
->  	struct enic_mbox_generic_reply *reply = payload;
-> +	enum enic_mbox_vf_reply_recovery recovery;
->  	u16 ret_major = le16_to_cpu(reply->ret_major);
-> -	u64 expected_msg_num;
-> -	u8 expected_type;
-> +	u8 expected;
-> +	int status;
->  
-> -	spin_lock_bh(&enic->mbox_state_lock);
-> -	expected_type = enic->mbox_expected_reply;
-> -	expected_msg_num = enic->mbox_expected_msg_num;
-> -	if (expected_type != reply_type || expected_msg_num != msg_num) {
-> -		spin_unlock_bh(&enic->mbox_state_lock);
-> +	status = enic_mbox_vf_classify_reply(false, ret_major, &recovery);
+> diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
+> index 9c4b94a949809..a2186f65c74a8 100644
+> --- a/drivers/net/ethernet/cisco/enic/enic_main.c
+> +++ b/drivers/net/ethernet/cisco/enic/enic_main.c
 
 [ ... ]
 
-> -	if (!ret_major) {
-> +	if (!status) {
->  		switch (reply_type) {
->  		case ENIC_MBOX_VF_CAPABILITY_REPLY: {
->  			struct enic_mbox_vf_capability_reply_msg *cap = payload;
+> @@ -1064,6 +1067,501 @@ static int enic_set_mac_addr(struct net_device *netdev, char *addr)
 
 [ ... ]
 
-> @@ -829,12 +1104,15 @@ int enic_mbox_vf_capability_check(struct enic *enic)
->  
->  	err = enic_mbox_wait_reply(enic, 3000);
->  	version = READ_ONCE(enic->pf_cap_version);
-> +	status = READ_ONCE(enic->mbox_reply_status);
->  	enic_mbox_vf_request_finish(enic);
->  	if (err) {
->  		netdev_warn(enic->netdev,
->  			    "MBOX: no capability reply from PF\n");
->  		return err;
->  	}
-> +	if (status)
-> +		return status;
->  
->  	if (version < ENIC_MBOX_CAP_VERSION_1) {
->  		netdev_warn(enic->netdev,
+> +static void enic_vf_admin_mac_work(struct work_struct *work)
+> +{
+> +	struct enic *enic = container_of(to_delayed_work(work), struct enic,
+> +					 vf_admin_mac_work);
+> +	u8 policy[ETH_ALEN];
+> +	u8 selected[ETH_ALEN];
 
 [Severity: Low]
-Is the warning text that follows this check still accurate?
+Should policy[] and selected[] be marked __aligned(2)?
 
-It currently reads:
+They are passed to ether_addr_copy(), ether_addr_equal() and
+eth_hw_addr_set(). include/linux/etherdevice.h documents
+ether_addr_copy() with:
 
-	netdev_warn(enic->netdev,
-		    "MBOX: PF rejected capability request or reported unsupported version %u\n",
-		    version);
+ * Please note: dst & src must both be aligned to u16.
 
-Before this patch, a PF rejection (nonzero ret_major) left pf_cap_version
-at 0. That case reached this warning and returned -EOPNOTSUPP.
+Without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS, both ether_addr_copy()
+and ether_addr_equal() access the address through u16 pointer casts. A
+plain u8[ETH_ALEN] stack array is only guaranteed byte alignment. ENIC
+depends only on PCI, so it can be built for strict-alignment
+architectures, where this can trap or need slow fixups.
 
-Now enic_mbox_vf_handle_reply() passes ret_major through
-enic_mbox_vf_classify_reply(). It stores the result in mbox_reply_status
-and skips the pf_cap_version write. The new "if (status) return status;"
-then returns -EIO, -ENODEV or -EOPNOTSUPP before the version check, and
-nothing is printed at this site.
+The same applies to previous_policy[], random_addr[], selected[] and
+policy[] in enic_vf_admin_mac_refresh().
 
-This means the warning only fires when the PF accepted the request but
-reported a version below ENIC_MBOX_CAP_VERSION_1. The "PF rejected
-capability request" part can no longer happen. Rejections are still
-logged by the "PF rejected reply type %u" warning in
-enic_mbox_vf_handle_reply().
+This patch already adds __aligned(2) to requested[] in
+enic_vf_station_addr_open() and to enic->vf_station_addr. These other
+arrays still lack the annotation at the end of the series.
 
-Should this message be reduced to just the unsupported version case? As
-far as I can tell, the same wording is still there at the end of the
-series.
+> +	unsigned long delay = 0;
+> +	u32 generation = 0;
+
+[ ... ]
+
+> +	changed = !ether_addr_equal(enic->netdev->dev_addr, selected);
+> +	enic_vf_station_sync_reset(enic);
+> +	eth_hw_addr_set(enic->netdev, selected);
+
+[Severity: Low]
+Can a concurrent reader see a torn MAC address here?
+
+This worker runs asynchronously after ENIC_MBOX_PF_SET_ADMIN_MAC_NOTIF.
+It rewrites dev_addr in place on a registered netdev while holding only
+RTNL:
+
+enic_mbox_vf_handle_admin_mac()
+  enic_vf_admin_mac_notify()
+    enic_vf_admin_mac_work()
+      eth_hw_addr_set()
+        __dev_addr_set()   /* memcpy into dev->dev_addr */
+
+The core readers don't take RTNL. netif_get_mac_address()
+(SIOCGIFHWADDR) and address_show() (/sys/class/net/*/address) take only
+down_read(&dev_addr_sem) and rcu_read_lock(). The core writers
+dev_set_mac_address_user() and do_setlink() take
+down_write(&dev_addr_sem) for exactly this reason.
+
+Those two lock sets don't overlap. A reader that runs during a PF-driven
+change could therefore return a mix of old and new address bytes.
+
+enic_vf_admin_mac_refresh() does the same thing when called from
+__enic_open() and enic_admin_chan_reopen(). dev_addr_sem is declared
+only in the private net/core/dev.h, so the driver can't simply take it.
+
+[ ... ]
+
+> +static int enic_vf_admin_mac_refresh(struct enic *enic)
+> +{
+
+[ ... ]
+
+> +		changed = !ether_addr_equal(enic->netdev->dev_addr, selected);
+> +		eth_hw_addr_set(enic->netdev, selected);
+> +		if (!zero_policy || changed)
+> +			enic->netdev->addr_assign_type = zero_policy ?
+> +				NET_ADDR_RANDOM : NET_ADDR_SET;
+
+[Severity: Low]
+Is this change to addr_assign_type intended for a provisioned VF MAC?
+
+enic_probe() now calls enic_vf_admin_mac_refresh() before
+register_netdev(). For any nonzero CMD_GET_MAC_ADDR value, this sets
+NET_ADDR_SET. Probe then copies dev_addr into perm_addr by hand:
+
+enic_probe() {
+    ...
+	/* Record the initial address while preserving how it was assigned. */
+	ether_addr_copy(netdev->perm_addr, netdev->dev_addr);
+    ...
+}
+
+Before this patch, enic_get_vnic_config() read the same firmware MAC and
+installed it with eth_hw_addr_set(). addr_assign_type stayed at
+NET_ADDR_PERM, and register_netdevice() filled perm_addr.
+
+/sys/class/net/<if>/addr_assign_type now changes from 0 to 3 for an
+address that nothing set through dev_set_mac_address(). The UAPI
+describes NET_ADDR_SET as "address is set using dev_set_mac_address()".
+
+Userspace that trusts only NET_ADDR_PERM addresses behaves differently.
+For example, systemd's net_id builtin stops producing ID_NET_NAME_MAC.
+
+With a zero policy, perm_addr is a newly generated random address on
+every probe. ETHTOOL_GPERMADDR then reports a different permanent
+address each time the driver loads.
+
+The commit message does disclose the random case:
+
+    Initialize perm_addr from the selected probe address while retaining its
+    assignment type, including NET_ADDR_RANDOM for a generated address.
+
+It doesn't mention that a provisioned address changes from PERM to SET.
+Could the commit message describe that change, or should the
+provisioned case keep NET_ADDR_PERM?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b4-enic-sriov-v2-vf-receive-control-v4-0-5858d5a9ecb1%40cisco.com
