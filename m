@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167646;
-	b=VSBTn7tt+GoQpRyZqbKO2QaXrrVrTVkNLr5WEROFT4Dn9trtcVNxZVPBdV290Z8DJ2BC
-	 2vKn4WsgDGkpwEGt3D2RK8k36qpO5FHGpNA0I3mhrecQLSbwWboWUv0SBdJN1qhlUqfqE
-	 tQ89K7skJsQ1FiDnJSutAe+1Nk5LmgScrtfrytvzoTBF/pOiBMrKuIwmo2N7k5H3+leqy
-	 2FgIKT6ioVCFXEvisRjQb7ilVPlbkhWv3iZtQBvENpFKFWjkfJOVmSUi5ZI6gCc0ByfzG
-	 RxopKEYhFw9qu8Ly85+Y6zrz/H21Z5Z33YGpow0d0Ne43x+KTO60nYgvh+9lKE1Bo/A==
+	t=1796167671;
+	b=omAvvPUmlOnWUgHmO8bp7xvlxCQGoTMphMssJx9f7/d+J3NNDhL8rxCClxm4WFOOAXQA
+	 kZDvDne9bUcxDHWggetNap59e+Xms7+tRnTQiABEbZO9hSuF4Notaj+/Jqqk2YgOA+31f
+	 yw5KcOv08ERbOws4Je3U4uv05uJmQ1Khr3cogtBqOWMtFZl7ScYw431O2STw/eDZwri9v
+	 rEn+K5LCrQB9pWsAq5Inaf67PG+M3t/7gMqmB+d52qODH4wkhJbW/hrbjLRBralH44gk7
+	 EPsT04NUQnqwOAaFCtrcgOShbRS8sPUAgTKG1JDVbKj2UctC+N07WJ/OJHaF18/nnmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167671;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gJ0nsiRoKyTulzPm1qSbaZao9B68dmGxyX+R5pL5Xag=;
-	b=ho6AONmUymhS6TIVLa8oDCSe/c3SYlmkx0QmuqvtVNcBm/K/TnGeN/3y71hPiwMeQWPz
-	 ZxTWZPzQYW1q3sV6nR/tpDqfkPwWwDrFQO5J7SUmpi3prs8gFQXNcFq/84G4wL2RJnvhw
-	 YxDf9rjVpCFZlfZSw84xt94nR6AL9Ypz+a1GR5iGcEZNA1dS8sqxaZhbTcWjfdPu8xYzl
-	 VRJG9dkB6cmmRk4NCEROYfAog0vbrrwt0dFiTf2kexANtJdVHlJSqLbcNZFokJBz7eRTy
-	 yH7FTZQINBIVIWg0RTgdGRc/s8L09W5CCkwGo8cb09EkhmxmlkQcm1MDcl25AuBAV6w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XyuGUm8teQmF9F2+D9lHVKrYXIVueE3FJUj7mYRXhFo=;
+	b=fkX6rYtkqS/V5NlZstRBC4Wl2eMoBfLOvVkpDcBAU7BUJGGpd4Bg2lTRz2g93GEZVX3S
+	 6IAMJdlTFZJLrOhQA75KhfGaApZ2dSDqjbwVODW8V2FyQ0ekt6i8QN41jb2e4TdYIQ8Os
+	 TU5W/gCRHnCsbF/wd/ztzJY8jdbS2P0of4aPZ1OuFMZoEPeTd6126hZEVFhF4W4LxvFMG
+	 N7T5ftvBZ+SJjN3YnW/y8riZPizIZQwFOvO9wQF2jGvUJQBbuyJe5RvHd85mo/DZue91d
+	 ZauNHZDJigpkOYL8Kc9VVWODOsHKAg9HUVO2x+Fj2SVhf2TGY5vkgRFi4CB1DT4k4DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoJhw3Ba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzsGJeu5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4996606A333;
-	Tue,  1 Dec 2026 23:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FF1606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoJhw3Ba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6B31F0089B;
-	Tue,  1 Dec 2026 23:27:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzsGJeu5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C751D1F00893;
+	Tue,  1 Dec 2026 23:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167646;
-	bh=gJ0nsiRoKyTulzPm1qSbaZao9B68dmGxyX+R5pL5Xag=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FoJhw3BaHO1ug+mHT3I3676NM8CZC6PTainLtjbHSQ7bSH2//k4l0drziCGJqbKoG
-	 CNa8slVWRjp7PSt1gf1YSlEArN02GMOaU5PPZvJA1xJtJ71ktghOkMzqZqTSlMuRUM
-	 JxE/Flpuaz/he9AajmATJz4AjZ+Obz1kzMBsFrwCI8umauWyGYzQi50BOQi5eejiuu
-	 2pqxow6hIbhJd//Hz98G82ulPasSuQi7vMCowyoev7ha7iAF/bgXvlLybU/XaQjMkl
-	 ickt5YvhQutCfHbA4yIX0OqqEKb0H05C+rhtYVumlQgt1+c258+vwjyNPUA3ypI1R1
-	 jyDPPetaDPgmw==
+	s=k20260515; t=1796167671;
+	bh=XyuGUm8teQmF9F2+D9lHVKrYXIVueE3FJUj7mYRXhFo=;
+	h=From:To:Cc:Subject:Date;
+	b=bzsGJeu5ul5sQ6iy+CGBriuHgHWtM3nWBozPZc9kcV+bEUaYn+949GFv5fQZA8165
+	 +dfLcQMa2A0+MrkCkvrioXPlPucJxS6uQ/2CI9+7Bq54yGNpO7zEcty4dfBdanNTDs
+	 ALFHF9FO8iZxwKq4+/DQJF0sJp7vJ37efn0wqgoLPPtjGczrZP+q7PVOfNq3cjtPoM
+	 3IOv3VVCsYz7ajRhC23d0rTed5kutUyrmKItLollyM+5I0IHBBy8W/zMm8L+5MXMQd
+	 P4JeUJxebdnpEPQA0Cm7VFoBczfQtnTF6f9FXtKHR7pWVmZa+tpqise27AnzwmHr96
+	 Gn8HoCJyTs+sA==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
-	Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 09/10] nvmem: core: reject reads and writes beyond the device size
-Date: Tue,  1 Dec 2026 23:26:56 +0000
-Message-ID: <20261201232657.537736-10-srini@kernel.org>
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 0/8] nvmem: patches for v7.5
+Date: Tue,  1 Dec 2026 23:27:28 +0000
+Message-ID: <20261201232736.537847-1-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201232657.537736-1-srini@kernel.org>
-References: <20261201232657.537736-1-srini@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,45 +56,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sanman Pradhan <psanman@juniper.net>
+From: Srinivas Kandagatla <srini@kernel.org>
 
-The nvmem core passes the requested offset and length to the provider
-callbacks without checking them against the device size. The sysfs
-binary attribute is bounded by its size, but the in-kernel device and
-cell APIs are not, so a caller can request a range that extends past
-the end of the device.
+Hi Greg,
 
-Add a bounds check to nvmem_access_locked(), the common entry point for
-device and cell reads and writes, so out-of-range requests are rejected
-before keepout processing or provider access, rather than relying on
-each provider to validate. The subtraction-based test avoids an
-offset + bytes overflow.
+Here are few nvmem patches for v7.5, Could you please queue these for v7.5.
+The branch is based on char-misc-linus as these patches build on top of the
+nvmem fixes series already queued there.
 
-Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
-Suggested-by: Srinivas Kandagatla <srini@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
----
- drivers/nvmem/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+Patches include
+	- new DT bindings and support for MSM8952, SM8350 qfprom
+	  (with keepout regions) and the Allwinner A733 SID controller.
+	- st,stm32-romem patternProperties regex alignment with
+	  nvmem-deprecated-cells.yaml.
+	- subsystem cleanups: drop devres usage in subsystem code,
+	  switch legacy sysfs attributes to the const APIs and drop
+	  i2c_match_id() from the m24lr driver.
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index b334a64b85fc..fe9b8a3a5ea0 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -93,6 +93,9 @@ static int nvmem_access_locked(struct nvmem_device *nvmem,
- 	const struct nvmem_keepout *keepoutend;
- 	int rc;
- 
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
-+
- 	if (!nvmem->nkeepout)
- 		return nvmem_access_chunk(nvmem, ops, offset, val, bytes, write);
- 
+Note: merging this on top of the nvmem fixes series will produce a
+trivial conflict in drivers/nvmem/core.c::nvmem_unregister() between
+the new nvmem_sysfs_remove_cells()/kfree(ops) calls from the fixes and
+the devres removal here — keep both.
+
+Thanks,
+Srini
+
+Andrew Davis (1):
+  nvmem: m24lr: Remove use of i2c_match_id()
+
+Bartosz Golaszewski (2):
+  nvmem: don't use devres in subsystem code
+  nvmem: use const APIs for legacy sysfs attributes
+
+Demeter Barna (2):
+  dt-bindings: nvmem: qfprom: Add SM8350 compatible
+  nvmem: qfprom: Add the SM8350 keepout regions
+
+Fabrice Gasnier (1):
+  dt-bindings: nvmem: st,stm32-romem: align patternProperties regex on
+    nvmem-deprecated-cells.yaml
+
+Muzaffer Kadir (1):
+  dt-bindings: nvmem: Add compatible for MSM8952
+
+Nguyen Minh Tien (1):
+  dt-bindings: nvmem: SID: Add binding for A733 SID controller
+
+ .../nvmem/allwinner,sun4i-a10-sid.yaml        |  1 +
+ .../bindings/nvmem/qcom,qfprom.yaml           |  2 +
+ .../bindings/nvmem/st,stm32-romem.yaml        |  2 +-
+ drivers/nvmem/core.c                          | 81 +++++++++++++------
+ drivers/nvmem/internals.h                     |  6 ++
+ drivers/nvmem/m24lr.c                         | 19 +----
+ drivers/nvmem/qfprom.c                        | 13 +++
+ 7 files changed, 79 insertions(+), 45 deletions(-)
+
+
+base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
 -- 
 2.53.0
 
