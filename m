@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097483;
-	b=om91LNdLu3mXBTuY0WU2ykOs7HZgmVYicEOVaIKV0GaYy9vurqlA1aENChlt7Fll3kB0
-	 t9xWVfQ5h2kJIweSmSzU/pb/YhojIhLwxCFUXRXocOmYNlLtuDpDCJekDbjCU03hUnZ82
-	 abjSFGBpiJ5aQL6ArCPxev+Zlu9XuNEFfOrGlsUBsXjafMyUlfTteXI2riopY1EUwsLGJ
-	 vcpu0GmZUohHK9dmlEPadZp8grFCrRPd9yKACKMlV47L0agIoMeiAL4mm5UhyiLmaXXg2
-	 dajd1ItKP2J1rNJJ2UfV3p7Fn8UuztQxqsMY318qyLD+Dny3Do0Ztc54yVvXkvyWE9A==
+	t=1796097682;
+	b=g88HSAqjoWigYpEJhLJ+DUAq5gkm2wzHx5Px/wvvwdmkTJ6JRHw36yLItup9HehNvGOZ
+	 /5vxpZghwM28ucdxUHjOC01uasECUh/VsgAEWFu7sMF8N8E3hQy1SIGFpknUsucDVMvZR
+	 nrmi3NaWs6lDoHtQ/zQq+BWHUgzXjCKB8OElVxtydY48CkY+FYJnxxAdPE9v2RN4J0jk2
+	 9Dke7BCgY23UvCsc05s/qjAJuDzt9PVCpXAqdWBun5gU5GcwGkRBv8wJCJhcPECwLPu5M
+	 fkxzBfskLHztn/+bO+f6zDewj9icAY1BLDMldY/bPQoNCj7Bz+3OR34P+3+slF1T6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097682;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
-	b=lAkcTWjRXQjAtQ6XPCQDdWWMrgjh0vxyzMt4CbFtw2qdOJaTkq/+f2w3ZdNgKRXltyqz
-	 /YVTu45nQEn/YUSnCk9ed3LPozSzSHATtDdUNQ+I21VS58lrr0SkHKKgdd8SOnELwZ+oT
-	 my22nHNuCsVnTqrSHB1cgtKdza/CGcJ6AA9/p77cSHnSCd3zV9EMRkF62AK0aHG0pVXMY
-	 FPhft8vOblAnx20S6uAX6AvzF4sWhaGhfz+xX96Eg7jgInPlgAr1T66srrsmMlApDmR+Q
-	 EwYzJFf4tVky/YXi+bam6QHDhiDNvkmq61FnNnRBDnk4s6XhNptx2EH3THbJncfmNMA==
+	bh=V3t1mcVWvP9t6a7rpALg2xfy00NR1FlzQv/x7fvcTJc=;
+	b=O10OkgvcVCEP6N3aTyyf1o9k3jvpy5DEadCbtxPteuUG/9CYO5ww5XAjzDhmk3ZYVEbu
+	 PUEpcQleoT/JvRzA8YEC5hZf/fIJ4fdUgvQZpgLqX/LNNXOmDVYmrBMfh8FFY7HcVyXhu
+	 AXmudTrpicHkqch0BwPIPgs7oEeTlJnDltUuPUW0jqj5sXtSh+1DwAj85D3n61zVVLSPw
+	 8u2HcFw1TG/5MeU7nhI5MYGKMl77XGP8R25fougFZCJbyi166PXf78ec9A/kiZx6LD4UE
+	 /mQwvqoBRNPYqVQSAJrOefe4gVUd8ngZMGiBRCVDta3GGrnM/JSvPuzKLb2z2yx/69w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsYnhzqR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E4606A31A;
-	Tue,  1 Dec 2026 03:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61323606A31A;
+	Tue,  1 Dec 2026 04:01:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD74TTOM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAD6D1F00893;
-	Tue,  1 Dec 2026 03:58:00 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsYnhzqR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075621F000C1;
+	Tue,  1 Dec 2026 04:01:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796097483;
-	bh=m02ndyUF5blpiBaKxjOs0cmwRFR8Z1yBPBZTtJ8CRRY=;
+	s=k20260515; t=1796097682;
+	bh=V3t1mcVWvP9t6a7rpALg2xfy00NR1FlzQv/x7fvcTJc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DD74TTOMuyDFMETYPA/irSpqN2MtanHAX7Vm95cWmnOHkfFuofkTS9IReIYmsmhg8
-	 h6Gr5AaB+lBRls8XnG+0HvVTUa/akWNqJvMydRFI/2/4FO2bbtjdpQ3zzC2Wc6zzno
-	 tooPOXCOWj4BAX5Nvu5dL861M3ys3jH+krN0mgpkssS4WJuGm0ppDuqJUmwG14+Lgk
-	 zf/akWFY1dB0OOwKM9XkyXlJpFE4hZ/dTLSDDAuaS5xMbNDqxobHuvSr2vWnejiuAw
-	 aXnJkapOU29zL3KEb22PRaIQ2A8n5w9BVDxH1XhS9BF132Uhlb1LGMdGesJdeGj3VW
-	 j6Yk1nvOh+Mnw==
-Message-ID: <cb2c3f10-6073-4b3b-99d6-fe6118695dcd@kernel.org>
-Date: Tue, 1 Dec 2026 04:57:58 +0100
+	b=WsYnhzqRlocGjjSMP4zXrn3ylFGKZ6fxEhJMRe1TQTIXkxcQa8cvuczG6zYHbRoVe
+	 fi41/7vNIKM0fUOVDV8x6sVn8T9Bn4gdcc0u+moSzEWUcloFggurQwWWuBF9Fxn3rK
+	 qBFxVl9EtDRJSdnKap3tIAJHJrzoDx9I4yQWOyM5lE2p8Sr9YDlYYgia6FIqwEYMx/
+	 0t8DGrktVwcW3vL+eecqbcSpkVdO12Ht2u9wCddNaCmYo54bBQ/UfZkZdAiUP4BZRf
+	 X2HB5QSeVxdknifJsbhqkuQlSErflrLySSZ5i+z22p49LN4cgk3JGGdhrxsxVaNogz
+	 fCUM4X202JZ1Q==
+Message-ID: <1f98e379-0e71-47a7-8ed9-e67c32adadb0@kernel.org>
+Date: Tue, 1 Dec 2026 05:01:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,15 +52,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128081835.366128-1-wyibo6109@gmail.com>
- <20261128081835.366128-2-wyibo6109@gmail.com>
- <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
- <aw3Wy0B5m1J0Fje7@google.com>
+Subject: Re: [PATCH v4 1/3] dt-bindings: media: i2c: dw9800: Redocument
+ DW9800K
+To: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, =?UTF-8?Q?Andr=C3=A9_Apitzsch?=
+ <git@apitzsch.eu>, Luca Weiss <luca.weiss@fairphone.com>,
+ Daniel Scally <dan.scally@ideasonboard.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+References: <20261119-b4-dw9800k_cleanup-v4-0-df26c431595e@fairphone.com>
+ <20261119-b4-dw9800k_cleanup-v4-1-df26c431595e@fairphone.com>
+ <20261121-judicious-vengeful-ant-f9bcb1@quoll>
+ <0cbd841d-dbc0-4937-b9fe-9f6316cc48d3@fairphone.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,32 +115,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <aw3Wy0B5m1J0Fje7@google.com>
+In-Reply-To: <0cbd841d-dbc0-4937-b9fe-9f6316cc48d3@fairphone.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 30/11/2026 21:05, Dmitry Torokhov wrote:
-> On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
->>> +      Names the tablet project the pogo port belongs to, which pins the
->>> +      keyboard generation and the protocol extensions the host may
->>> +      use: caihong (sm8650 era) supports neither the wake notification
->>> +      nor a backlight, erhai (sm8750 era) adds the wake notification,
->>> +      iceland (sm8850 era) adds the keyboard backlight.
->>> +    enum:
->>> +      - oneplus,caihong-pogo-keyboard
->>> +      - oneplus,erhai-pogo-keyboard
->>> +      - oneplus,iceland-pogo-keyboard
->>> +
->>> +  power-gpios:
+On 30/11/2026 16:37, Griffin Kroah-Hartman wrote:
+> Hi Krzysztof,
+>>> +  dongwoon,timing-control:
 >>> +    description:
->>> +      GPIO enabling the keyboard supply, held high while attached.
+>>> +      In LSC mode (252 + value * 4) * divider value in microseconds
+>>> +      In SAC mode (6.3 + value * 0.1) * divider value in milliseconds
 >>
->> powerdown-gpios, I guess
+>> This should use property units, so microseconds.
+>>
+>> Best regards,
+>> Krzysztof
 > 
-> Should it be a supply instead of GPIO? And then use "regulator-gpio".
+> I dont have time to finish the next revision yet, but is this updated
+> bindings more in line with your perspective?
+> 
 
-Indeed, wording is quite confusing. I assumed this is some internal
-XPWRDN pin, but supply suggests, well, supply.
+Yes
 
 Best regards,
 Krzysztof
