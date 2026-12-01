@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119743;
-	b=awo7HqjI7OdCj5wT+RaJocA2sC0RbKQcxeivaR0ekeeyJV4wA8Gz3KFWdAZlryVaCzcO
-	 KHBe+Aa3AdAGnDSJ05n7wi9n13stehIrSeDP96zQMEFfEKDVpwS0pXrCqOlSpvxXLWBar
-	 eRHxyy4ag53dxvh//RVveSqjHhsGRfyUxxEbjgGM4MBCNPnewLb628SPJU85pqniwKkzw
-	 /2aCuSPbF2H5LExC2jg3J1syHwzDFSYn3cmL5qwyHUI9QfEBcU+tXANKF6fb+nlJ0HtoC
-	 UXeA7X0SMuTZK5WvmOZE7UouHW4T1KazXOWrTh8hZ8Bxlu/sVWTi6/NKN1VU7qSkgmA==
+	t=1796119739;
+	b=1XXLeIX73CbmiHVpfEzOuNaUaRqGMocQOhokmF8x5GcPHLlYjhbte1YhgMAllMtX1G+I
+	 wjq1lsxKEllvDVXR47Cadp+1dq13tjhYLj9+XE1SXJz3qymtKi2VWuYaVB39CTb5B7+UY
+	 PxJJtZ+YHBPfSON1L1CRz4cxFmWBbvc/aACviurpSYMk6nxBtEnAn8GZFTvkiV6wYD045
+	 vETtWyF4EJX9sNtA/osaPFFBJz+v+XNuv+te0t3+6Bt9QhVUZgnpFVzT7cLLduJr56jHT
+	 UQqohJS9d45ber/GMaOtlEE2vEdKSLmGZ5EHi9Rn1IsEdJ2I4jKhpjlUnRl/j6pK4lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119739;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ACRjoOpBGyYvYeYZ39Q7FnbQqYwNBBYw8rGyaGb16MA=;
-	b=dBE9xdMPZFghChXOaxucjybDUGTEz0AkcG1J6VQn/+qm9QN3FbRuA/Rw0qh3m0mH9UUF
-	 bIAoxGe5QJPYuFzgoTf5OnD1kAXqrGP5qnoDa18aCMMDuRNcsqLJJLCdKP8xdaU0tJcfI
-	 eYxGWaUUjlxQaFLSa/48kozPX9ohOdhiwkwOGZYhpmgOxQsjSnGV44vYr3W6hzYr6Xyk3
-	 egif/raNVGfnkHxB9/QnLCwEjZJbr3GhjF3YyXzUVMDrC2PTYJz/7jZcHX/Za0uwOi47w
-	 Y0byniYJgrFQX5G8AE+lsgXZPEvHnENFSvvskOHIieeDWj+eiv1mqtJnZ5I1tS+FE7Q==
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
+	b=tti11UV4+r2iS6TEe9XrHm/kjmvpjev6/jlFnSY/6ycmbJ7wa+iis5UdZSWD6BKr8hsa
+	 sDQ+fC05ePbfyK7yC6vjOLlsI0nCaDj3QQZ4VPSS7SiHkz2/hE9NTkFDf+20kAIDq1vek
+	 CSaotZ8tNRn6Dov4qNFi2fYhsTmW/o46iE9OBcde//Uz2ffZLLfB3gPoRlSYBWU5D7jQ/
+	 sGWvGK1hGO+4SFWFiD8db03M8cQsKCrb9MgDnj+gSQfmLVX4/bwSw4lUD+2lugnkVy49u
+	 TS/v8M/GtpANsIkU5qz3+yozJ+N0UjWnE13B1gyfJWWlgjmxpyxmU7kuqaDvR4ekQAA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em3tc0HZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DF2606A32C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171EA606A31A;
+	Tue,  1 Dec 2026 10:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em3tc0HZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGdcBFi3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796119742;
-	b=jo4s3twNQg24KUyseGFvDDKPIZ9qtPmQ68xZGBmSqs8ivySHK9J9Zi37UN2EexpQwcc6
-	 bh2eAhActDbE8NxGEFYGlkIAWtGBw/clIRX6LwFzGNLBMj/YGY4JIqJCjc//rO0Fk8PY6
-	 xva+3y0jocS9/hq6yGyQBSg/fJVEv3oDL/DY/LcC/scd+NuDxtebybMg3OvfgWtau6R8m
-	 VDDvnq6Qk5qg0rdoBKSrnnD05ha1yZxvfecEDgHyNnZd55M+yMDO3vDgLNGW9c1lBL/L6
-	 /jbJ1NjRZITjATtti77I3YH4qaUw7F1qOZn3014Jpb3fp/ePUiqNtc9B2msLMnT5qlQ==
+	t=1796119738;
+	b=Ni2Dmu0tlZCNN0IdpK3nGEiX+mtLKhY+FJAjaye4d7Qff7yp5T/SE4lzy1ktY3IvlPDg
+	 IQYKwRNH8r+flZdItS+6/BzzSesGPIwjW5cE/0OpyMZrvct78NNvHfmi1DrWQLV83YQlK
+	 TGrZ2i3vkXgyzdURYers0PKwJFmHMTdJweVkN+ai2yXcMzi7q4cOPEOcD8CWWx9du/j8O
+	 RVTykO9ZZoYC71Wd0gl7khUI8HMlW9Igc7RX3k/oxXV8CZpDmTa18kPujfUBQX+wz7qnM
+	 0mukxdW7UqfnqV7ga3qG48AUyTUec6m4qCpWt4RVaBgQjB1FNXAFv4oLChdlv+lBf4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796119742;
+	c=relaxed/relaxed; t=1796119738;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ACRjoOpBGyYvYeYZ39Q7FnbQqYwNBBYw8rGyaGb16MA=;
-	b=O/g69JAB5KLGm+Bxtbnv51m85Uy+Ts8I1uEnFSCwf8XBQR7CAjLbV8YYJurfQJKcvDIq
-	 b8ptxaPBF2bIJ1tBK4U85mjUsVXnKqShRuMnYPiptuvAlkrD5FOvml7ZuRBBbV0VCbKOD
-	 UKoTWRfluFl1Rc8YMLuJPrJ0rcs2nmD+kqZn634ExOSKusOVzksJaoCxSbImjX6iGzzPv
-	 /ZnA79n3oMOkHOL4LV7fzKl7HeL5MY9AVaBffeDLFxdaZY/gpE3i+UTb6b0uegsMxPA+m
-	 GlQmHbHTOASSd4uTvnvn/D9EdtL6URLGj7mgPGRxmy3nHy6WjzpliLKmWP/r2GPZ0lg==
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
+	b=GbaAyV8jhpbohIAOVNrrZBfdQlqNIUiLco3BY6Ck8S6dcFuBvOk6XUJLP3SK6Ka+3sfu
+	 81UcElLfosyNmQdZIJjM0Rzhrg7laKYCEMYN9O95FemXzkVNRvToo4SCt9aeXDtRlOZ9Q
+	 lwqa1HkN8v/o9dVQQUp6WObg6UTpgQTfl3BnWd0UnN3fOUDNopVLGzHzcAzAPl4wp+oxa
+	 Ukyo9DgMZ0b0jb7YauiYk2/p/jeKc/1g5j+krHcj61VKxlSrgNS85+/nLg8fglXJf87to
+	 hcfsls9mmckFLCM5mDdL8MHPwM30bp8z2QkWhtjFYUSpA8C4MMEtQHD3uEovONRx6Nw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C986F1F000C1;
-	Tue,  1 Dec 2026 10:08:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 214501F00899;
+	Tue,  1 Dec 2026 10:08:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119742;
-	bh=ACRjoOpBGyYvYeYZ39Q7FnbQqYwNBBYw8rGyaGb16MA=;
+	s=k20260515; t=1796119738;
+	bh=iQvgJk4lTS+uzDzBtxJF9kDzwD7GDDG/0plxpYo9sBY=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Em3tc0HZ+aeHvekMEy82faBWgVGyDSaKQdnriA0PstmDByfUvikGXqxbrr11HGqcz
-	 hdlxvdZbq3kcBP4cmg/bgEjhvp+2Grf/Cl3UlHio/InHMTcqZx9ywqM2R4yueSErta
-	 262XZ/bErqp9Z6x2dND7H4r6RgTTa1ZbxCMlrAx/WNU6LSAU9txvjdZ6a74nMLd78a
-	 MP8viGQo8Z23KdP1wrD95V2lA8svD7PGkK09Y84LqUURZ7p4htSLCIop6uG/Afqj8a
-	 8K/Szzrrsm3Hc/iybUmBvj2zey2f5oKTdO3KGUVaofDnCIWoFT4IgDSlpz/FSM/cJH
-	 fC4RnBHpx6t2A==
+	b=bGdcBFi3KZRVdJuDzDy/zQUCj1XH8Ea2IByoGjx/wVs1dpCrObBMlxqJz9YfQUpvU
+	 ZppVIvE+158M937AaLH5EZAnLH7eauc1tsSHl8xG0XSj8PqqtcgViFe3/Ft4pyrRdG
+	 OlEaU4eMEVhRnKPTtfL2sziYnQLrOyCTzw95g1kl2lJcCOL3ZXz8qDgazTzg5EzYdE
+	 SD0gn+gVsspYLLc0pTNJVtjUglbY90UuQLfrrXwnl1IcJ1UCcTHDdGKuw+kflmbo9a
+	 9fin5qqwmr6yNm/4RricgVjJGFnm2bWAMTAyXqdwvTa1P+NLP/Bt3+X3mnFhy0vnZv
+	 UpO7XhJongzLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A08D4ECDE;
-	Tue,  1 Dec 2026 10:08:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A74E94EC9E;
+	Tue,  1 Dec 2026 10:08:47 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:08:51 +0000
-Subject: [PATCH] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
- timings preferred
+Date: Tue, 01 Dec 2026 10:08:48 +0000
+Subject: [PATCH] PM / devfreq: passive: Use the parent's frequency in
+ update_devfreq()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,23 +84,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-displayid-t7-y420-v1-1-da4e2c15ec3f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDQAxA4atI1gYy41/pVcSFzsQaKVYmtiji3
- R3t8lu8t4NyEFZ4JjsE/onKZ4owaQJuaKcXo/hosGRLYzJCLzq/2008LhVuuSWk4uGICjJ9RxC
- 7OXAv6/2sm7/1243slmsEx3ECaBqXqXUAAAA=
-X-Change-ID: 20261130-displayid-t7-y420-058c00501fb0
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@intel.com>, Yaroslav Bolyukin <iam@lach.pw>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20261201-devfreq-passive-freq0-v1-1-e5e770518abc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CMBBG4Vchs2aSXgSir0JcVPirwwKxo40J4
+ d0tsvwW56ykSAKlS7VSQhaV51xg64qGR5jvYBmLyRnXWusNj8gx4cVLUJUM3mG4a73z9hTOPjZ
+ U2iUhyvf/7a+H9XObMLz3GW3bDwT9kvJ5AAAA
+X-Change-ID: 20261130-devfreq-passive-freq0-7632314a93f5
+To: MyungJoo Ham <myungjoo.ham@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119731; l=2538;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119727; l=3797;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=2KV0f144A8fcF1kPI9sJGsk1CGV+r8YtW1PLRrgqOgM=;
- b=zik5TBCQ2B6RcqwdIY6U+l+tSw3FndrWER8dfBNpe0ntkGFGDXXkNmohpciTd/nTJo476W+ko
- 0xj9FPUUwnUCzAYtwsxvQGkkwrl+u0zny+aPJVeeYsWQtRTMS6paTYq
+ bh=uB8Rd6gISPtJ/noBGvai63w1BSGasILNPze8lHpJk18=;
+ b=L2vfTQcKWvu9Kk2tBWDphXnb4u5KhMH/w8KYB1GKZac0+g9seUKgQQQpyePcRhTEm68bLZJyp
+ E3dcytiViJBAB+jiJNzC8qnEbv0UD4Tv+3x1aWzEqicNGg5ZOZeCtkP
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -111,62 +110,105 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-In a DisplayID Type VII timing data block of revision 2 or later, bit 7
-of the timing options means YCbCr 4:2:0 support, not preferred timing.
-Only treat it as preferred in Type I and older Type VII blocks.
+update_devfreq() calls the passive governor with freq 0, so a PM QoS,
+sysfs min/max or OPP change on a passive device with a devfreq parent
+sets it as if the parent ran at its lowest OPP.
 
-Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
+Remember the parent's frequency from its transition notifier and use
+it when freq is 0.
+
+Fixes: 996133119f57 ("PM / devfreq: Add new passive governor")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-edid-decode reads bit 7 the same way. Local KUnit case: a Type VII
-revision 2 timing with bit 7 set was preferred before and is not after;
-Type I and Type VII revisions 0 and 1 are unchanged. No such display tested.
+KUnit, qemu arm64 (KASAN, lockdep): a QoS change keeps the child at the
+parent's frequency; unpatched it drops to the lowest OPP. No hardware test.
 
-If "drm/edid: Add the modes of CTA Type VII video timing data blocks"
-lands first, I will send a v2 that passes the revision there too.
-
-Developed with Claude (Anthropic), which wrote the code and commit message; I reviewed it.
+Claude (Anthropic) wrote the code and commit message; I reviewed both.
 ---
- drivers/gpu/drm/drm_edid.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/devfreq/governor_passive.c | 22 ++++++++++++++++++++--
+ include/linux/devfreq.h            |  2 ++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index b8f882a17c8f..e171d6fd8377 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
+diff --git a/drivers/devfreq/governor_passive.c b/drivers/devfreq/governor_passive.c
+index d7feecd900f1..b0d2c788c29e 100644
+--- a/drivers/devfreq/governor_passive.c
++++ b/drivers/devfreq/governor_passive.c
+@@ -161,6 +161,10 @@ static int get_target_freq_with_devfreq(struct devfreq *devfreq,
+ 	unsigned long child_freq = ULONG_MAX;
+ 	int i, count;
  
- static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
- 							    const struct displayid_detailed_timings_1 *timings,
--							    bool type_7)
-+							    bool type_7, u8 block_rev)
- {
- 	struct drm_display_mode *mode;
- 	unsigned int pixel_clock = (timings->pixel_clock[0] |
-@@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
- 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
- 	mode->type = DRM_MODE_TYPE_DRIVER;
++	/* update_devfreq() passes 0 */
++	if (!*freq)
++		*freq = p_data->parent_freq;
++
+ 	/* Get target freq via required opps */
+ 	child_freq = get_target_freq_by_required_opp(parent_devfreq->dev.parent,
+ 						parent_devfreq->opp_table,
+@@ -372,11 +376,14 @@ static int devfreq_passive_notifier_call(struct notifier_block *nb,
+ 	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
+ 	switch (event) {
+ 	case DEVFREQ_PRECHANGE:
+-		if (parent->previous_freq > freq)
++		if (parent->previous_freq > freq) {
++			data->parent_freq = freq;
+ 			ret = devfreq_update_target(devfreq, freq);
++		}
  
--	if (timings->flags & 0x80)
-+	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
-+	if ((timings->flags & 0x80) && !(type_7 && block_rev >= 2))
- 		mode->type |= DRM_MODE_TYPE_PREFERRED;
- 	drm_mode_set_name(mode);
+ 		break;
+ 	case DEVFREQ_POSTCHANGE:
++		data->parent_freq = freq;
+ 		if (parent->previous_freq < freq)
+ 			ret = devfreq_update_target(devfreq, freq);
+ 		break;
+@@ -406,12 +413,23 @@ static int devfreq_passive_register_notifier(struct devfreq *devfreq)
+ 			= (struct devfreq_passive_data *)devfreq->data;
+ 	struct devfreq *parent = (struct devfreq *)p_data->parent;
+ 	struct notifier_block *nb = &p_data->nb;
++	int ret;
  
-@@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 	for (i = 0; i < num_timings; i++) {
- 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
+ 	if (!parent)
+ 		return -EPROBE_DEFER;
  
--		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
-+		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
-+						      block->rev & 0x7);
- 		if (!newmode)
- 			continue;
+ 	nb->notifier_call = devfreq_passive_notifier_call;
+-	return devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
++	ret = devfreq_register_notifier(parent, nb, DEVFREQ_TRANSITION_NOTIFIER);
++	if (ret)
++		return ret;
++
++	mutex_lock(&parent->lock);
++	mutex_lock_nested(&devfreq->lock, SINGLE_DEPTH_NESTING);
++	p_data->parent_freq = parent->previous_freq;
++	mutex_unlock(&devfreq->lock);
++	mutex_unlock(&parent->lock);
++
++	return 0;
+ }
  
+ static int devfreq_passive_event_handler(struct devfreq *devfreq,
+diff --git a/include/linux/devfreq.h b/include/linux/devfreq.h
+index 809ef29b9af5..df53adda9951 100644
+--- a/include/linux/devfreq.h
++++ b/include/linux/devfreq.h
+@@ -322,6 +322,7 @@ enum devfreq_parent_dev_type {
+  * @nb:			the notifier block for DEVFREQ_TRANSITION_NOTIFIER or
+  *			CPUFREQ_TRANSITION_NOTIFIER list.
+  * @cpu_data_list:	the list of cpu frequency data for all cpufreq_policy.
++ * @parent_freq:	the last frequency of the parent devfreq device.
+  *
+  * The devfreq_passive_data have to set the devfreq instance of parent
+  * device with governors except for the passive governor. But, don't need to
+@@ -342,6 +343,7 @@ struct devfreq_passive_data {
+ 	struct devfreq *this;
+ 	struct notifier_block nb;
+ 	struct list_head cpu_data_list;
++	unsigned long parent_freq;
+ };
+ 
+ #if !defined(CONFIG_PM_DEVFREQ)
 
 ---
-base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
-change-id: 20261130-displayid-t7-y420-058c00501fb0
+base-commit: e7c25197980f6edcf38a8167996eb4626a0a5c0d
+change-id: 20261130-devfreq-passive-freq0-7632314a93f5
 
 Best regards,
 --  
