@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.159.246.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129701;
-	b=ollfeva/dYD5HdWFI5OE4KgHlL4l0H9x6VTJ60DttFsd/AfCL+2x2aMVWqyez8lOrXH2
-	 7FZKfMzY4kDxj5KEyCq4d/+jc1+EauCzugWgPxk9B83/Br2BvhHDCZjPiwInA+RYEu06O
-	 j+ieD/O+IsR8uObR3Sp6CAO59kkI3+rx6doAso8thORBFVZFtLeMA1+O8tpDxS0dOjtoT
-	 33D85A9VOuHKiZ/U4STryS2lemrwlwBsEhXwHZeHrgL1ZJo2K4cy884skNoYc2Q/Sq02m
-	 hHfYonsTUZ5ZufRLnxVFl6J551wLIaHP3DoRYA1iEl3FrVCIAs1vDGLWTS9fhhX4f3A==
+	t=1796129720;
+	b=oS9hRaXzxLDB2yiIgDWBrsqOCCe2o1VWuLYAlMtOdwjFbF2U2stqnKhScfKE8JJy7HZW
+	 nbIlrzoa7vByPpYbB0+lWOTczrYv70gMI5nZBD74oFtWIH3AGL1hzS40C3s4qGfwPY67p
+	 1QhPUD7YaIoq79j17yda9PfdngeMRGY1AY8W6jLHkBLBCIUVybMoxsSegiSIMEe2qVeaF
+	 zEstKmaAsHHPaLUoCDTVduPCAZuCtebtbxhELndruc/fF+IwKfBa7hcPQ3D6r5bQ1ySEi
+	 Gk2xWElKMxq0ZApBBkfsKQPfjJkPmRuVCubxWtHdJjOLM2lIjx3Meotx+RWyoIi782A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129701;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cv+/0Qqw6J7+e5SQ8nQkrIbIt3M0vV1fFN6bmLBRIsw=;
-	b=do9ZTmuum5XZ5YD6+Las5uKLFdut6NkpZHYg2t2Ce2a+ltbPQjy9yrZy5cMB0mYbmj3W
-	 xu02SgV9hNZQ3+GccoqknNXd9K3qCFRqM85UDCmnkmEBipGnwwPMgCyj1UZKhfzVJsv8n
-	 SZvZu13TOQsnkpJulYUyfXUzJovfWAwsU9dMKl1+GaQGgeydLpPLPpx6lcqwIUUzi0pam
-	 OXdXb76lWT4ytHeFU3//sFKztcSnlvQLgOMC8rbtYW+FkfxNBP/wOv4xg5x1Q/teMwCM4
-	 IB4cLt42ReBPLbtUQAwk4bqnFmqhC8SZCDDUe14MkkRhLSstkPE+Mmzw5QzkGfe5fQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129720;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Transfer-Encoding:
+	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 Content-Type;
+	bh=ymODV0OSMneW3rHY5r48QWdYwVDoJk3CBLQyl9mTMis=;
+	b=dRrXOnOP70xDhBoHzSyhnpXbvejL/3WQc+Bu3TJ57hdG7c2STp+0RMoPou+2XPsbVchR
+	 CyJsBoahY3jzKRdc380gUVJpAK9vfG8TTlzDQmfIpWFlTQrP993YAITYFQmtR53mDoJCD
+	 fD3x3uh33JqvTgWaphlqWJSrIQaI0lXChmUk8kg1JY5Nea5ff7cqaEUtjoPtqtLxpxspG
+	 xxMzd3hq7RqGMlri4bd2M1FDUxJRf2lAQc32IahWnh2oMnbX1SNmTuQfMJ83rUdrsakeQ
+	 ULJNet0IPD7DaEoCuwLHpR1J4CjCPT84XOuAm/V9rnozKuYxwNO6OpZG+P/mOO/74KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dmarc=pass header.from=beckhoff.com;
+	spf=pass smtp.mailfrom=beckhoff.com;
+	dkim=pass header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=anUzpFzX;
+	arc=none smtp.remote-ip=66.159.246.175
+Received: from mx08-0090a401.pphosted.com (mx08-0090a401.pphosted.com [66.159.246.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B62606A320;
-	Tue,  1 Dec 2026 12:54:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B62606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jf17F3hPLz1yXV;
-	Tue,  1 Dec 2026 20:54:33 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id E65EE4056B;
-	Tue,  1 Dec 2026 20:54:47 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgD3L++Www5r50YjGg--.8390S3;
-	Tue, 01 Dec 2026 20:54:47 +0800 (CST)
-Message-ID: <7f08a6ab-8909-48a7-b2e2-b7455d23f49f@huaweicloud.com>
-Date: Tue, 1 Dec 2026 20:54:46 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2193606A31A;
+	Tue,  1 Dec 2026 12:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2193606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beckhoff.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=beckhoff.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=anUzpFzX
+Received: from pps.filterd (m0463075.ppops.net [127.0.0.1])
+	by mx08-0090a401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1BHGVx728830;
+	Tue, 1 Dec 2026 12:54:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beckhoff.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=mail2022r; bh=
+	ymODV0OSMneW3rHY5r48QWdYwVDoJk3CBLQyl9mTMis=; b=anUzpFzXGoB/DpDY
+	iAL5OnZIQvUDJbnUEk2jNbZhxlyRZfGOaLxI+4ijsJzgS6JaLnkbIIrm94D4B9uy
+	+pWVQgRMTTGxAZtTVHnZhwcYjyoyfaw/P4WWePoGwe8XTmImbOQyGBf8H43ji5Zj
+	lHg+xIjWX+jlZOxnqnkyIBg6gqQ1JQwidYEc/atsJD5Skq5qdEzoFNbJxvszFAu7
+	OTnM2ukPBiw7hJbicPzmqhZ/hImSdR3u1OJQPSTpgmLJtnAvGVWfTuBKy7Fc8kNB
+	3/Zm5uOV7rOFsc1ueZ1qo+CAtD4uR2vMit6YSzdh+jGfgNIyhyyZ/d7uUEt+hp+T
+	xOZpcg==
+Received: from ex09.beckhoff.com ([62.159.14.12])
+	by mx08-0090a401.pphosted.com (PPS) with ESMTPS id 4j8afwxu5g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 12:54:56 +0000 (GMT)
+Received: from ex09.beckhoff.com (172.17.6.17) by ex09.beckhoff.com
+ (172.17.6.17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Tue, 1 Dec
+ 2026 13:54:56 +0100
+Received: from ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24]) by
+ ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24%9]) with mapi id
+ 15.02.2562.053; Tue, 1 Dec 2026 13:54:56 +0100
+From: =?utf-8?B?WWFubmljayBWb8OfZW4=?= <Y.Vossen@beckhoff.com>
+To: Mario Limonciello <superm1@kernel.org>, Jean Delvare <jdelvare@suse.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+CC: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "Shyam Sundar
+ S K" <Shyam-sundar.S-k@amd.com>,
+        "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Thread-Topic: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when
+ HOST_BUSY is stuck
+Thread-Index: AQHdgNQ4pQFqR90s8kS60kRJRxfWRLdGtqWAgAFdQrA=
+Date: Tue, 1 Dec 2026 12:54:56 +0000
+Message-ID: <8db7978c30414489894930948e438a36@beckhoff.com>
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+ <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+In-Reply-To: <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+Accept-Language: en-US
+Content-Language: de-DE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,260 +94,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 03/13] ext4: preserve convert pending extents when
- adding unwrit extents to es cache
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-3-4106968e4d15@linux.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261127-ext4-endio-zero-bug-v2-3-4106968e4d15@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:gCh0CgD3L++Www5r50YjGg--.8390S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3JrykKr45CF45Zw1DAr4ktFb_yoW3ZF47pa
-	yUZr15Cry3X340g3yxt3WUur1Sq3W8tFW7ArZakw1SgFW5XFySgF18CFWjvFyFqrWxWan0
-	qF48Kw1UCay2gFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUyvb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
-	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
-	kEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxG
-	rwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
-	vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IY
-	x2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26c
-	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAF
-	wI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1veHDUUUUU==
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
+X-Proofpoint-ORIG-GUID: kEX-6MzWF_U6u_5_cWjs1Uy5WEJ4AWu8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfXyvNv79fSvk0h
+ tyYUg8kZGBAci20F/bwWF3uE0MIup/X1MCpO+qoXw5CTAt43YZ1U0nzpzS3LBrZThLkLhOP5bUM
+ R8YfTWpJpjmKi0e/bH8B4iUoLmmuD+4rFPD4/0+xznI1v8XI3utuX4zdnWenDfu2jo7JgaOCH6n
+ M98gLgsiJavpOZalWY1zw3DyPxiV2ZHNzau4yVEVB8Mt5CMszLsQWSBTO68xeQofCMdeO47p2xN
+ Ri7DoViVNA3DScH28VwDHeDkul/NSxV1kCVHc6w/mvOo4FiYap1t1iT537u2wy4gHClBuZ5ZUTh
+ Qe4/b48K6DoTRoTbpI+OAvTnfi5Lk8oQvzN7hyLDNJ66Y3ExMiOpsGVSXWiuqsgpmosmcaTYCB6
+ 6slCEiGahNx+hbhdRZRZu5nWQNhALmlwiWlJh8Wrd/IHRnKus50Fqy8Lp8JxgQLFSpkYSRAFEaH
+ duCEs6oMqVPTI+v6I+w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MSBTYWx0ZWRfX0VH/KUN68vGY
+ /Teey9NHX56T/U36Ef36sMpYOvPsIOj8UuwwNwQQtO5b06Gk5SAk1XLpdgDG+zk1CKdDZmLaj/O
+ +cknIVAEl4baO7vpu9oGStkXEUMYoVk=
+X-Proofpoint-GUID: kEX-6MzWF_U6u_5_cWjs1Uy5WEJ4AWu8
+X-Authority-Analysis: v=2.4 cv=Vb1ir1p9 c=1 sm=1 tr=0 ts=6b0ec3a0 cx=c_pps
+ a=ZkhbYXbYXnnsONUOWLo3Bg==:117 a=ZkhbYXbYXnnsONUOWLo3Bg==:17
+ a=xqWC_Br6kY4A:10 a=O1aAFaL1pwYA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=a9bgyBvlNMQzFU9Z5g25:22
+ a=pEnWR6l_7HET9bmtpPat:22 a=k-jolHMNAAAA:8 a=u6ovO8EAZMS_hikwrJIA:9
+ a=QEXdDO2ut3YA:10 a=yeu0PtCsVa5VB5VCVbnF:22
+Content-Type: text/plain; charset="utf-8"
 
-Hi Ojaswin,
-
-Thank you for this series!
-
-On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> ext4_es_insert_extent() interfaces overwrites the old range with the new
-> extent type. This can cause a CONVERT_PENDING extent type to be lost when
-> it is overwritten with unwritten extent.
-> 
-> This is undesirable because paths like falloc will call
-> ext4_es_insert_extent() which removes all extents in the range and then
-> adds the new unwritten es extent.
-
-
-I don't understand here. I can't imagine how this happens. A normal
-fallocate() can only insert an unwritten extent entry when it reaches
-ext4_map_create_blocks(), but since I already added an early-return
-path for unwritten extents in ext4_map_blocks() in 7f373083b45757, the
-scenario you described should not reach ext4_map_create_blocks()
-anymore. Am I missing something?
-
-Thanks,
-Yi.
-
-> To ensure this doesn't end up removing
-> pending CONV_PENDING extents, we add logic in __es_remove_extent() to check
-> if we are crossing any CONV_PENDING extent, in which case we don't cache
-> the new unwrit extent.
-> 
-> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> ---
->  fs/ext4/extents_status.c | 67 ++++++++++++++++++++++++++++++++++++++++--------
->  1 file changed, 57 insertions(+), 10 deletions(-)
-> 
-> diff --git a/fs/ext4/extents_status.c b/fs/ext4/extents_status.c
-> index 28528f19be1d..75dd065106e4 100644
-> --- a/fs/ext4/extents_status.c
-> +++ b/fs/ext4/extents_status.c
-> @@ -181,7 +181,8 @@ static int __es_insert_extent(struct inode *inode, struct extent_status *newes,
->  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  			      ext4_lblk_t end, unsigned int status,
->  			      int *reserved, struct extent_status *res,
-> -			      struct extent_status *prealloc);
-> +			      struct extent_status *prealloc,
-> +			      bool *preserve_conv_pending);
->  static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan);
->  static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
->  		       int *nr_scanned);
-> @@ -924,6 +925,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
->  	struct extent_status *es2 = NULL;
->  	struct pending_reservation *pr = NULL;
->  	bool revise_pending = false;
-> +	bool preserve_conv_pending;
->  
->  	if (EXT4_SB(inode->i_sb)->s_mount_state & EXT4_FC_REPLAY)
->  		return;
-> @@ -946,7 +948,8 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
->  	revise_pending = sbi->s_cluster_ratio > 1 &&
->  			 test_opt(inode->i_sb, DELALLOC) &&
->  			 (status & (EXTENT_STATUS_WRITTEN |
-> -				    EXTENT_STATUS_UNWRITTEN));
-> +				    EXTENT_STATUS_UNWRITTEN |
-> +				    EXTENT_STATUS_CONVERT_PENDING));
->  retry:
->  	if (err1 && !es1)
->  		es1 = __es_alloc_extent(true);
-> @@ -956,7 +959,10 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
->  		pr = __alloc_pending(true);
->  	write_lock(&EXT4_I(inode)->i_es_lock);
->  
-> -	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1);
-> +	preserve_conv_pending  = status & EXTENT_STATUS_UNWRITTEN;
-> +
-> +	err1 = __es_remove_extent(inode, lblk, end, 0, &resv_used, NULL, es1,
-> +				  &preserve_conv_pending);
->  	if (err1 != 0)
->  		goto error;
->  	/* Free preallocated extent if it didn't get used. */
-> @@ -966,6 +972,15 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
->  		es1 = NULL;
->  	}
->  
-> +	/*
-> +	 * For now, to keep things simple we don't insert an unwritten extent if
-> +	 * there are conver pending extents already in the range. Hopefully they
-> +	 * will be cached once we finish the endio conversoin, however this can
-> +	 * be implemented later if performance issues are noticed.
-> +	 */
-> +	if (preserve_conv_pending)
-> +		goto skip_insert;
-> +
->  	err2 = __es_insert_extent(inode, &newes, es2);
->  	if (err2 == -ENOMEM && !ext4_es_must_keep(&newes))
->  		err2 = 0;
-> @@ -978,6 +993,7 @@ void ext4_es_insert_extent(struct inode *inode, ext4_lblk_t lblk,
->  		es2 = NULL;
->  	}
->  
-> +skip_insert:
->  	if (revise_pending) {
->  		err3 = __revise_pending(inode, lblk, len, &pr);
->  		if (err3 < 0)
-> @@ -1063,7 +1079,7 @@ void ext4_es_cache_extent(struct inode *inode, ext4_lblk_t lblk,
->  		}
->  		/* Check and remove all extents in range. */
->  		err = __es_remove_extent(inode, lblk, end, status, NULL,
-> -					 &chkes, NULL);
-> +					 &chkes, NULL, NULL);
->  		if (err) {
->  			if (err == -EINVAL)
->  				conflict = true;
-> @@ -1502,7 +1518,8 @@ static unsigned int get_rsvd(struct inode *inode, ext4_lblk_t end,
->  static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  			      ext4_lblk_t end, unsigned int status,
->  			      int *reserved, struct extent_status *res,
-> -			      struct extent_status *prealloc)
-> +			      struct extent_status *prealloc,
-> +			      bool *preserve_conv_pending)
->  {
->  	struct ext4_es_tree *tree = &EXT4_I(inode)->i_es_tree;
->  	struct rb_node *node;
-> @@ -1513,6 +1530,16 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  	int err;
->  	bool count_reserved = true;
->  	struct rsvd_count rc;
-> +	bool has_conv_pending = false;
-> +	bool preserve_es = preserve_conv_pending && *preserve_conv_pending;
-> +
-> +
-> +	/*
-> +	 * Reset it, we will set it again based on if the range had a convert
-> +	 * pending entry
-> +	 */
-> +	if (preserve_es)
-> +		*preserve_conv_pending = false;
->  
->  	if (reserved == NULL || !test_opt(inode->i_sb, DELALLOC))
->  		count_reserved = false;
-> @@ -1540,6 +1567,12 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  
->  	len1 = lblk > es->es_lblk ? lblk - es->es_lblk : 0;
->  	len2 = ext4_es_end(es) > end ? ext4_es_end(es) - end : 0;
-> +
-> +	if (ext4_es_is_convert_pending(es) && preserve_es) {
-> +		has_conv_pending = true;
-> +		goto next;
-> +	}
-> +
->  	if (len1 > 0)
->  		es->es_len = len1;
->  	if (len2 > 0) {
-> @@ -1583,6 +1616,7 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  		if (count_reserved)
->  			count_rsvd(inode, lblk, orig_es.es_len - len1,
->  				   &orig_es, &rc);
-> +next:
->  		node = rb_next(&es->rb_node);
->  		if (node)
->  			es = rb_entry(node, struct extent_status, rb_node);
-> @@ -1597,8 +1631,14 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  		if (count_reserved)
->  			count_rsvd(inode, es->es_lblk, es->es_len, es, &rc);
->  		node = rb_next(&es->rb_node);
-> -		rb_erase(&es->rb_node, &tree->root);
-> -		ext4_es_free_extent(inode, es);
-> +
-> +		if (ext4_es_is_convert_pending(es) && preserve_es) {
-> +			has_conv_pending = true;
-> +		} else {
-> +			rb_erase(&es->rb_node, &tree->root);
-> +			ext4_es_free_extent(inode, es);
-> +		}
-> +
->  		if (!node) {
->  			es = NULL;
->  			break;
-> @@ -1613,19 +1653,26 @@ static int __es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  		if (err)
->  			return err;
->  
-> +		if (ext4_es_is_convert_pending(es) && preserve_es) {
-> +			has_conv_pending = true;
-> +			goto out;
-> +		}
-> +
->  		len1 = ext4_es_end(es) - end;
->  		if (count_reserved)
->  			count_rsvd(inode, es->es_lblk, orig_len - len1,
->  				   es, &rc);
->  		es->es_lblk = end + 1;
->  		es->es_len = len1;
-> -		if (ext4_es_is_written(es) || ext4_es_is_unwritten(es)) {
-> +		if (ext4_es_is_mapped(es)) {
->  			block = es->es_pblk + orig_len - len1;
->  			ext4_es_store_pblock(es, block);
->  		}
->  	}
->  
->  out:
-> +	if (preserve_conv_pending && has_conv_pending)
-> +		*preserve_conv_pending = true;
->  	if (count_reserved)
->  		*reserved = get_rsvd(inode, end, es, &rc);
->  	return 0;
-> @@ -1670,7 +1717,7 @@ void ext4_es_remove_extent(struct inode *inode, ext4_lblk_t lblk,
->  	 * is reclaimed.
->  	 */
->  	write_lock(&EXT4_I(inode)->i_es_lock);
-> -	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es);
-> +	err = __es_remove_extent(inode, lblk, end, 0, &reserved, NULL, es, NULL);
->  	if (err)
->  		goto error;
->  	/* Free preallocated extent if it didn't get used. */
-> @@ -2288,7 +2335,7 @@ void ext4_es_insert_delayed_extent(struct inode *inode, ext4_lblk_t lblk,
->  	}
->  	write_lock(&EXT4_I(inode)->i_es_lock);
->  
-> -	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1);
-> +	err1 = __es_remove_extent(inode, lblk, end, 0, NULL, NULL, es1, NULL);
->  	if (err1 != 0)
->  		goto error;
->  	/* Free preallocated extent if it didn't get used. */
-> 
-
+TWFyaW8gTGltb25jaWVsbG8gd3JvdGU6DQo+IEknbGwgcG9zZSB3aGF0IEkgaG9wZSBpcyB0aGUg
+b2J2aW91cyBxdWVzdGlvbiAtIHdoeSBhcmUgdGhlcmUgdHdvDQo+IG1hc3RlcnMgb24gdGhlIHNh
+bWUgYnVzIGluIHRoaXMgZGVzaWduPyAgQW5kIGRvIHlvdSBoYXZlIGZ1bGwNCj4gY29udHJvbCBv
+ZiB0aGUgc2Vjb25kIG1hc3Rlcj8NCg0KVGhlIHNlY29uZCBtYXN0ZXIgaXMgYSBtaWNyb2NvbnRy
+b2xsZXIgb24gb3VyIHBvd2VyIHN1cHBseSBtb2R1bGUuIEl0DQppcyBhIHNsYXZlIHRvIHRoZSBo
+b3N0LCBidXQgaXQgYWxzbyB0YWxrcyB0byBhIGJhdHRlcnkgb24gdGhlIHNhbWUNCmJ1cywgc28g
+aXQgYmVjb21lcyBhIG1hc3RlciBmb3IgdGhvc2UgdHJhbnNmZXJzLiBJdCBydW5zIG91ciBvd24N
+CmZpcm13YXJlLCBzbyB5ZXMsIHdlIGhhdmUgZnVsbCBjb250cm9sIG92ZXIgaXQuDQoNCj4gSXMg
+dGhhdCBtYXN0ZXIgZm9sbG93aW5nIHRoZSBhcmJpdHJhdGlvbiBydWxlcyBtZW50aW9uZWQgaW4g
+dGhlDQo+IFNNQlVTIHNwZWMgKGh0dHBzOi8vd3d3LnNtYnVzLm9yZy9zcGVjcy9zbWJ1czIwLnBk
+ZiBzZWN0aW9uIDQuMy4yKT8NCg0KTm90IDEwMCUsIHRoYW5rcyBmb3IgdGhlIHBvaW50ZXIuIFdl
+IHdpbGwgZ28gdGhyb3VnaCB0aGUgZmlybXdhcmUgYW5kDQp0cnkgbWFraW5nIGl0IGZ1bGx5IFNN
+QnVzIGNvbXBsaWFudCwgdGhlbiBydW4gYSBsb25nLXRlcm0gdGVzdCBhbmQgbGV0IHlvdQ0Ka25v
+dyB3aGV0aGVyIHRoZSBoYW5nIHN0aWxsIHNob3dzIHVwLg0KDQpFdmVuIHNvLCB0aGUgaG9zdCBj
+b250cm9sbGVyIHNob3VsZCBub3QgZW5kIHVwIGluIGEgc3RhdGUgaXQgY2FuIG9ubHkNCmxlYXZl
+IGJ5IHJlYm9vdGluZywgZXZlbiBpZiBhIHNlY29uZCBtYXN0ZXIgbWlzYmVoYXZlcy4gSWYgb3Vy
+DQpzdXNwaWNpb24gaXMgcmlnaHQsIHRoZSBGQ0ggc2VlcyBhIGNvbGxpc2lvbiBvbiB0aGUgYnVz
+LCBidXQgaW5zdGVhZA0Kb2YgYWJvcnRpbmcgdGhlIHRyYW5zZmVyIGl0IHN0YXlzIEhPU1RfQlVT
+WSB1bnRpbCByZWJvb3QuIFRoZSBwYXRjaA0Kb25seSBhZGRzIGEgd2F5IHRvIHJlY292ZXIgZnJv
+bSB0aGF0IHN0YXRlLg0KDQpXb3VsZCB5b3UgcHJlZmVyIHRoaXMgcmVjb3ZlcnkgYXMgYSBxdWly
+aywgZS5nLiBETUktbWF0Y2hlZCBhbmQNCmxpbWl0ZWQgdG8gYWZmZWN0ZWQgYm9hcmRzLCBpbnN0
+ZWFkIG9mIGVuYWJsaW5nIGl0IGZvciBhbGwgS0VSTkNaIEZDSA0KY29udHJvbGxlcnM/IEknbSBo
+YXBweSB0byByZXdvcmsgdGhlIHBhdGNoIGVpdGhlciB3YXkuDQoNClRoYW5rcywNCllhbm5pY2sN
+CgoKClRoaXMgZW1haWwgY29udGFpbnMgY29uZmlkZW50aWFsIGluZm9ybWF0aW9uLiBJZiB5b3Ug
+aGF2ZSByZWNlaXZlZCBpdCBpbiBlcnJvciwgeW91IG11c3Qgbm90IHJlYWQsIHVzZSwgY29weSBv
+ciBwYXNzIG9uIHRoaXMgZS1tYWlsIG9yIGl0cyBhdHRhY2htZW50cy4KSWYgeW91IGhhdmUgcmVj
+ZWl2ZWQgdGhlIGUtbWFpbCBpbiBlcnJvciwgcGxlYXNlIGluZm9ybSBtZSBpbW1lZGlhdGVseSBi
+eSByZXBseSBlLW1haWwgYW5kIHRoZW4gZGVsZXRlIHRoaXMgZS1tYWlsIGZyb20geW91ciBzeXN0
+ZW0uIFRoYW5rIHlvdQoKRGllc2UgRS1NYWlsIGVudGjDpGx0IHZlcnRyYXVsaWNoZSBJbmZvcm1h
+dGlvbmVuLiBTb2xsdGVuIFNpZSBzaWUgaXJydMO8bWxpY2ggZXJoYWx0ZW4gaGFiZW4sIGTDvHJm
+ZW4gU2llIGRpZXNlIEUtTWFpbCBvZGVyIGlocmUgQW5ow6RuZ2UgbmljaHQgbGVzZW4sIHZlcndl
+bmRlbiwga29waWVyZW4gb2RlciB3ZWl0ZXJnZWJlbi4KU29sbHRlbiBTaWUgZGllIE1haWwgdmVy
+c2VoZW50bGljaCBlcmhhbHRlbiBoYWJlbiwgdGVpbGVuIFNpZSBtaXIgZGllcyBiaXR0ZSB1bWdl
+aGVuZCBwZXIgQW50d29ydC1FLU1haWwgbWl0IHVuZCBsw7ZzY2hlbiBTaWUgZGllc2UgRS1NYWls
+IGRhbm4gYXVzIElocmVtIFN5c3RlbS4gVmllbGVuIERhbmsKCkJlY2tob2ZmIEF1dG9tYXRpb24g
+R21iSCAmIENvLiBLRyAKTWFuYWdpbmcgRGlyZWN0b3I6IERpcGwuIFBoeXMuIEhhbnMgQmVja2hv
+ZmYKUmVnaXN0ZXJlZCBvZmZpY2U6IFZlcmwsIEdlcm1hbnkgClJlZ2lzdGVyIGNvdXJ0OiBHdWV0
+ZXJzbG9oIEhSQSA3MDc1CgpEaXNjbGFpbWVySUQ6eDlkNXUxNDAKCg==
