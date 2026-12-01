@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796152633;
-	b=vgv+pd/Vpe6/qB2LimlYIjeBQ751qDtGAjc9dlqVLULvEMYVh3YxhZuWyUOzkQbzcunQ
-	 YPUBOU7AphH8F0gbSyfW2ONaPoddEWxmgsOM5XqbdBd13vEYfWWjA6etELIVQUiZyEYQn
-	 IlxZnXJcoJ3aQFxo10amF731L+TNFja6bW1Igw8rhgQB7KL3fqU7Z3ukOm6jZx0sj5T+I
-	 GIo7N9yj9QFzgOQdDQ5fpqR7SI7+YsTu3BHh5zHj6F+JBoh2kxnEo4ZPay1HMuZYm0Eqv
-	 SSv29UwLTGM942awzOvtRevXVmIcStILCVmXPZSWyjX7j2BqbjGmzgjncuLEbHKpVbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=q5j8jQ4LXb7OhDzIcIlNVXFwe/xn0FGZYy+kvDGMAQw=;
-	b=VD2cXprfxVKFjCPgKvRlUU11eR7ugU55IClkedFQ2pCYzggSlb1Lvs1wO38k4fzWF8mW
-	 MtAQtUJpu8wLer+WcZtqvDN6QDQggrJPxgsFJs0AU2fP6oHBfrIiSOap6WgUUhe8Gi8qD
-	 oDDTvXeBhtTfC66psPcjwrfeZl4T/pd3+bc2ZwU6Fu7/Jt2FgYFIYRGfkN6fzVy+vrgCA
-	 VjmbsHCgl04jXvorhNKTDgSNai14KNoizUXZeZKHVdVgp+W0/g5O4pB+lF0JjnYPgIy9O
-	 2H1k/KcPPSGbvMEw2vM2U9JsgzZ4O7zxk20s8tOqUbScWzJEsDBOl3m9wzdn9oRkrUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnisEfVk;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796152650;
+	b=OGx9EYIwuii1Ik1ueX+tHfjXIf5xCrRxTbOa5EecS2S7KA8VRO9+tANkazx1Zb1v7gPb
+	 Olh2hnwn5HvhI2PsXAHEU8cDfLih54W5hn2quSnuJbzXAeQvVC2aHJI+0j8WdUKX9qBEq
+	 aVBz6KCgCAn0LucYT2HZjtcn277R9qZGsTPAvK/a4bR5A3iZhaM77xNtxH3mxFlK3Lzok
+	 +VNM0LjLqZ1oHTGURI0j/ds6coUFidZEQ2Z9wAlox6uyULbDaIoKjJg1sAPdK0QbHjE2m
+	 Atd1D49BUk2jYK+UOBnDxwmT4M0iotI3TL8orqLuJbQUGjmbwmjv9RnAj/E/XNBYZ/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152650;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	b=LIZ7mzwnM9a9KsjsXjW/AlIeuXN5QnbNH5t2jWT3R69fWS1dDmcFtCaT8/ytf10t6lva
+	 FlxaQgZYYuyZ28i9IRHK8VDe7pEyfx6kpNVLgqh+gtZUoE/qv2F/maika7xG4e8yWXYzb
+	 iydILruIc++jPRzRUCldQa1OTjhEcxjeINyBySQgeDt1JIm89RkQ3La7wffXZwXyBK8VD
+	 ICV/AFDeJw0R+XTl+3oDAdZba5gV9qeHFWMw7Y1HGsO4X09Ycg0492flfip8/9RlLztIM
+	 chXDqgLeRf0awMOu3qhq90AJiZ/6oSpnuTpJ4GTjmptTnRIQM1QWkWYXDyukfo37JkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRODYfvq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A46606A31A;
+	Tue,  1 Dec 2026 19:17:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRODYfvq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152649;
+	b=iTskm7qByEz60+NsoAd5DtbR971D9vPuizuiRMCGhJDo9ZgRFf47f8lfBFu4jycU1fiV
+	 Pni9itQgAUvXIwvHxaKWBX3FWH3xHI85+ItsejSTYd22LcqfR117MvpVyjAJPXbwYjX42
+	 A3r/lkdbVtilWr39ulmzWRFNgpFOmTYscC1NArJ3CRT2GhDPaujsAtPS/0ATkCytMEvrR
+	 DfjD/u8x4wnZr/dC88i86ZJ5I+MJuHPIa5qHcHYPdUPY5tFgrZmvYInVl86LF85arKT/y
+	 1HrYLP5JJKdYCiOG4nvt6CyM7h9ncLhfdTcnQF+YrhmRPQ5fUvvRLxDFkl5ODah82NQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	b=Vvi5+AvPvKkumh48vrAkhDUGFYnjQ6ujOiPeOmGH4l4Na6xSG8zZIrT6gurdMSjhRBun
+	 N8j3E8ad4h3jF+UWZ2Lc0z8aM0NNr5nXjHe/BzTAz90WLY+z1AhHAUTI+ADpVs2qnBQvA
+	 YtRvstqSmUaqqlT1z6zgke2NOioktjbEynEewgQvcfGDOgz2azjr1qtZf/gp/dMyC3fr/
+	 Ip4K9K3oYImvOI6rZ26wXhwBg1gUovKCJODfi9US83jIIzJBnVHnSzbBk0QWNw8jIYqmK
+	 RljQOQfE4z2OQ8N6rGzqRpyBpAdDqtFGTcnAR2dEsWTEFWHOSPDohtoBcRNCod+ys0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786C2606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 19:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786C2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnisEfVk
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55dc111ae86so45980321cf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 11:17:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796152632; x=1796757432; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q5j8jQ4LXb7OhDzIcIlNVXFwe/xn0FGZYy+kvDGMAQw=;
-        b=xnisEfVkkr9Gbs59edGya1IfRC3fjLc3cgH8zG0gD/WME71n99eA2a4G+cjVSjmjom
-         JiPn0CrMkIsiTryokRrKr9UFXo3HfKDH9Fam8zU9d7lnVKFCDiY69/iCaNfqdNggbhAI
-         y6FrVNH0CSBYGGBABcyYRpRAA6Pix4mg+EH1esRE3NwHhj584ja9q5K/S1mLl1WQva8Z
-         ZT3lElj+IVG1jourEDOpZTrmOHVjN43JPBSvhlavacf4NA7aL1hxLlRwDmHm73gJoqbd
-         gpXi5JbsKdlrvBk7ZtJcJZDL3oJ11ogKvGl6ati9QkYR2gdttGYer2jQ0Z8y3AnF5zPl
-         cBBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796152632; x=1796757432;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q5j8jQ4LXb7OhDzIcIlNVXFwe/xn0FGZYy+kvDGMAQw=;
-        b=0dVQzcF7DpQvbqvvHaOB2PTo+m7tsVkjWu9ROi4yrIlp6E80/hyFT4DxH53ePTKFq8
-         CJNLrVy3CkFOk+o71vAakjkp0fzE+95I5GxuuaPN13z5qkOIGdjfeyYoiemn12HDyTdY
-         4RDTcTrqeOfepG5YuMzP7J7had1gg1uaE9gLVbPMY6nAG6Px+e5QDuUfP6z0PpPyaQbI
-         XgfnBWBKQNi10YD96y5RZfpnH2/I8W423/bnbY5ItNLQq/LJp6e7TCbOAL4fCfzzVsQx
-         UsILgbujc94+/clVageJP5uHMArLqBONYf3ZfPWR2DgtVZu60X1qiQ6vVnhO1WKeMl9B
-         H1lw==
-X-Forwarded-Encrypted: i=1; AL+hErHqmo8PWQ2cfF5QocCkmZOwYbefD70RYNDPfo+6BuVNq5DnIU2hSf/pR1v5uFzzrovPBbxBMFoRsRUEZnU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z98xkuD/vURWZuZ6wE5rBYOVik4eco/H8MA50q/4w3oWQrpERti
-	s8F8op2bskra/royxVt47ABGj6p+clLtjQaWGc9DrDrqrmxFH8j2kNmV
-X-Gm-Gg: AZFdTZfXjNq22HgcKR/4km0nID6g8Z4hpTXkQlqlh5Rqpo8/tgxddlSzFNntDNygIpn
-	/tEj0vhEdjiQ/j9jb5CZPqjJn9jsg6IYrOfOPijxE/VxU4Q/aaWSKsI+5AKFgFFYrwEcLPLOz1Z
-	wOSl4Vahz+YIf3shz4SVT0lcyI7PPMYJZTJKBJUcv/1sJkrfvSwpmM0zhHd+VrDUz4kYxJdprW+
-	Obu9sH7EfIoimnhkMNFR1FLZ4t2BovbuEStOrksgLMcF2+HZTHEb7kNFWz5mUJMpk/4L8a3VMk4
-	bOD8UH7RCbldpf0cEjdXpp3kF0RE9HbZNzhvVMdhp6/RdCMkwPd9mmDutca68hdyIypGGzJPFPY
-	CtuUljG308nMmQEsSyaaSCsm3FnPEXdlgoI2k2l2zIq419rh1TnkVxI0z5gkppI556AqF3olSDZ
-	iLurToxz7tAHvkK0pMXUfGn2CiH2gK8bxKGH9hZyWT1IyecoTdhXnfCFQFbSMFnbaEAFD0WeoBu
-	mGSPV6Nxfq1nFo6T0sGtMI3wUEDbdWE2UYmqdFk8wKxV59PjjwUbZMdeqaBwTeUWQykBavsDdHN
-	Ir/Di2yL02dtnjaoJrcboW1/pS/v/2vZToN6Zkt/lITMrhwPxREqhuZDv4ac0HF+f+YdU5XiVlO
-	CfPP7
-X-Received: by 2002:ac8:6906:0:b0:535:2283:20a3 with SMTP id d75a77b69052e-55d76a1f731mr665960111cf.33.1796152632245;
-        Tue, 01 Dec 2026 11:17:12 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882e2d1sm316147081cf.14.2026.12.01.11.17.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:17:11 -0800 (PST)
-Date: Tue, 01 Dec 2026 22:17:09 +0300
-Message-ID: <a899d2a344a82c437a1aadb81f2bfe96.ndokutovich@gmail.com>
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Xu Xin <xu.xin@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-In-Reply-To: <20261201071530.523346-1-xu.xin@linux.dev>
-References: <20261130173950.41003-4-ndokutovich@gmail.com>
- <20261201071530.523346-1-xu.xin@linux.dev>
+	by smtp.kernel.org (Postfix) with ESMTPS id CF8341F00893;
+	Tue,  1 Dec 2026 19:17:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152649;
+	bh=bvdniZtPVra9DUVE0DZokuYRFGq8oqmjtzZoqCwTvb4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=IRODYfvqYoqc9DwMBtPYHtRpAI/flHundt71rI67PcF2Z4hXhY0EyseCbI2ielPln
+	 4stAIQSX6kzkRy7co3I2AkaVH1Gs9fW49KXoA7nGUj0lJ7NDFKQ/vw7r8SJ6KY4wSn
+	 M3fOCAkw2We0MVDcFcrEfBa1hwpzGbkom8WIfWPBMa/zI+oYF7gW9Va1H83jwY5XLT
+	 gMLoiFxuuu3P2NUjH/wuxTDdvv0QBXcHTnCp8Cpcnz7S9dUtmuLA+QwxN4gTNvXkPi
+	 7owkN7XHoowrwkBseNT9lcEuzwXnTAlIA48zXdFqNWbTf5x/jNuwIHzQZJ8oCguDs5
+	 AvVmTJAnWVT5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 60F8C4EF3F;
+	Tue,  1 Dec 2026 19:17:22 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:17:11 +0400
+Subject: [PATCH] ata: pata_macio: Do not disable the PCI device on suspend
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,10 +82,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d104-v1-1-df4a9ef2b79d@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVpJ6WJq4gFOhgLpINIpHdXL
+ L/kf+8GocAkUGU3BDpZeF0STJ5BP7XLSIp9MqDG0qA2SnBT3mirqMXCWXIW0UHKt0ADX99V3fy
+ Wo5up3989xPgAnl4zNmwAAAA=
+X-Change-ID: 20261201-s2p-d104-ea2574e74227
+To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Philipp Stanner <phasta@kernel.org>
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>, linux-pci@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152641; l=3033;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=j0ZGRiEgB7QV2nLkYBgbZHY9oHs+pcnsO4kzb0X0nKc=;
+ b=j+c3WdohuHnTtGPvPJVRIGRwr7lIqXdsbQGb7Y9oiD8Qcb1xePrCQsspBssVMGS8WarVacBub
+ yXurFcrRkPtCZ1uvDs+HZ7feOdkTCQcoq3USk2s0x+HFr06wfRfcbIe
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Thanks.  v5 goes with the shorter message David proposed, "FOLL_FORCE write
-not available", so the CONFIG hint is dropped:
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-https://lore.kernel.org/all/20261201191644.44219-1-ndokutovich@gmail.com/
+pata_macio_suspend() disables the PCI device with pci_disable_device(),
+and pata_macio_reset_hw() enables it again on resume with
+pcim_enable_device(). Since commit f748a07a0b64 ("PCI: Remove legacy
+pcim_release()") every pcim_enable_device() call adds a
+pcim_disable_device() devres action, so each suspend and resume leaves
+one more action behind. On unbind they all run, and every one after
+the first warns about disabling an already disabled device.
+
+The device is enabled with pcim_enable_device() in probe and stays
+managed until unbind, so the driver should not disable and enable it by
+hand. On suspend, clear only the bus master bit, which is all that
+pci_disable_device() did on this hardware, and set it again on resume
+without enabling the device.
+
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+I found this while checking the other drivers that call
+pcim_enable_device() again on resume, after the discussion of the t7xx
+fix:
+https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
+
+Weidong Wang's patch for ata_pci_device_do_resume() fixes the same
+problem in libata core by switching resume to pci_enable_device():
+https://lore.kernel.org/all/20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu/
+Philipp replied there that a driver should either use only pcim_ and
+never undo it, or use only the pci_ functions. This patch takes the
+first way, so the device is no longer disabled on suspend.
+
+With the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix. Not triggered at runtime. Compile-tested only
+(powerpc pmac32_defconfig), not tested on hardware.
+---
+ drivers/ata/pata_macio.c | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/ata/pata_macio.c b/drivers/ata/pata_macio.c
+index a11a1eae2ae8..ba946a4116c3 100644
+--- a/drivers/ata/pata_macio.c
++++ b/drivers/ata/pata_macio.c
+@@ -788,16 +788,8 @@ static void pata_macio_reset_hw(struct pata_macio_priv *priv, int resume)
+ 
+ 	/* If resuming a PCI device, restore the config space here */
+ 	if (priv->pdev && resume) {
+-		int rc;
+-
+ 		pci_restore_state(priv->pdev);
+-		rc = pcim_enable_device(priv->pdev);
+-		if (rc)
+-			dev_err(&priv->pdev->dev,
+-				"Failed to enable device after resume (%d)\n",
+-				rc);
+-		else
+-			pci_set_master(priv->pdev);
++		pci_set_master(priv->pdev);
+ 	}
+ 
+ 	/* On Kauai, initialize the FCR. We don't perform a reset, doesn't really
+@@ -898,7 +890,7 @@ static int pata_macio_do_suspend(struct pata_macio_priv *priv, pm_message_t mesg
+ 	 */
+ 	if (priv->pdev) {
+ 		pci_save_state(priv->pdev);
+-		pci_disable_device(priv->pdev);
++		pci_clear_master(priv->pdev);
+ 	}
+ 
+ 	/* Disable the bus on older machines and the cell on kauai */
+
+---
+base-commit: d8f7cc53ae072fb64f98d95e1acb7221a5fd6eae
+change-id: 20261201-s2p-d104-ea2574e74227
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
