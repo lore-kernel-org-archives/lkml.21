@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132403;
-	b=lJEVQns9VWBDf0qjFKfmw5aOUNnb2MUa7iThfDrQHgyIeRrUhSfmOo9Ca0LCyYTvhfYJ
-	 2rf8oTbnu+eBj3o5wk+U6xItL3GJv7GUFjoywOp9iWM8B2izr2qoJZRKvKzVrLOZQG4aj
-	 E0+PrggESzP4L7SShMgFPyCReDO+Odq+GqpZQzMOXrGz2Na+Gc1ek2SVNdyII+KlGZSe2
-	 l9omcCRCgnaG8wGqDjqmXayy/jb8he5mqXgMhZKzOB0jGB6SqRC7MmP1h/NpBPZpwISEf
-	 3EMnNIO0U9YRBoLGCrjInndhk2Vd6CtLkvVXLML2rqMvv2b0GCxAAMU1u0sE6eCOwOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132403;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=pE9GMLjrtGEJRUQv0U79UEmhoucGuMi9kCDcVYpKUhU=;
-	b=vQ9YpXM98BW2BRNkuV3JcVj5Y0/to/R9EFi4/UDVEiRPNeoX7f5MbM3gdTgXRWvRRFZB
-	 kMdUW3sYdApm1QzYf+y20E7Z2mdfhAYFYQ/auIi2YUWxElbVXFPiWFC+jUPlnPu/NY727
-	 QudvOM1PZjRH8mDZ64QyqcIU2op/kAneN+PgrW1uN2t/9fl0DYY7RV1AnOf2r55qnsVBe
-	 V6NaU7kf3tLu6WDebRSsAGqw6JUgoxWDsKBw6AxEqpCnlqKvySLxY3jCmBZpDDl1NEeDo
-	 Vux9XuudVa3y4+S+U4ulBWg3n2GoFSh+3e9w4A/I0UaEHjH8C6tswn0EOL9jFWla0eA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WsZYzkMe;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796132422;
+	b=vh7Ocl7POwAgfrQ4sjHdN6F/X4PtLpAesTWb7evJNNiYxOh3g0HQh2MYAGyAJDv8hw/e
+	 oYAHIQX6xpBUyn1U1TEStB5DZ0ZcDJPgjl8/cKDv/M5qNThjg88L3xHB+/Re/CsT47OqM
+	 94xl0Mx9+aj6TYHe1wVNF3+mN1voxM6HZq2L6TbJuxaAY7caz9EBNwV/b4i8bpGpxiUBh
+	 b+rrpe1fywhwal/+ynYmP8dE+t/Yygw6qqhb0XC4vjdotSm0Z5CZmDqxaU6SB4pI4Mss0
+	 1y9u4iCfP5wCJBlHQgYjN81SmyP2BKSp8De1GT5MgrdX8QITMJAJOvmfX6yShXm8cPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2YX0sNTtxr8707ZvJgcaYyIKyi3C3oCBBVaMX0rPyMg=;
+	b=C01Mk9XEmQ0wcJKsco8ayIOg84CoWMXKvbHX2RtYlCbD2HV9ukJyyP9by20j0ink0nV3
+	 28QiX1PpVOkgINcYdCd9JOc8lMA/3ojZ3AToHvzSW5Yo4glb++b4nrxeJYi5tzYD+yNhy
+	 TxpndPd7VaniGyDhpvU5qwuzEg+cHYVJP7eoHDUnxhzUoNrRk1Ik/RlkREmW0qgchV3wU
+	 kik+lwm3AEaj1sGMiBJOig+fNf8n6PoIcvsZWvVo7JR1DJp6Sr41o3p5zMuXVJZQGf/gD
+	 WTzF+l67j5GHP9tt2hcg0pr3Is0hgga0+Dt9NnzB+tWMejAzWdq2fHomMIR8jFOt2mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDcpGjJB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69ED606A320;
-	Tue,  1 Dec 2026 13:40:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69ED606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB27606A33B
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB27606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WsZYzkMe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eDcpGjJB
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92116a3ef3cso134131146d6.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:40:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796132421; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eSjgYBff5zd7kHsjSg+xqG656XvkHCeiVbP4KSDYbhnb4jNhBv+sRfOOnfHSIQllJa
+         36kkvUg1/YHwksDmC9CRJlzcY/Kwh8lQpXNHe0LWvIAa1QqRlQyR+5xvkMbizR2UCQgj
+         XUlcPqFNOHnviCgvpp5U1+KDEP7ag3d02l28ATAosP79nt8FRvOglPsvL2acqpvCHM3C
+         FukPi2l97TYKWVlQbM63cqYApN//Sh5k3wAwl5kekAnrs5iBF8pzM10/slHAGRwvopdQ
+         HTeUAHGEe6Iqkviguvk/JyHYgz2jNl4mQrzQAF259jo131tMIdvLnRnnCcKaKksVo3Ai
+         11Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2YX0sNTtxr8707ZvJgcaYyIKyi3C3oCBBVaMX0rPyMg=;
+        fh=jLN1q1eJxJlMgfzqWkvQP/FTGipR9n23rWsU5u77k5g=;
+        b=XvtahQ01EZgxqACLESEL5Ls75gd/hpJqnWfTJJdzIJ4eQ05tMdVokEBMGAPIV9VWny
+         9ZqFdykXDXGwSQazOfq9+NVDIHOk8L33EiMsR0khiAIRPImrh+WAlmHuegDISS2Miivk
+         hnreu0ifPjmaIFGVqjHtJsKFvfupWdU0z5MlkkpfDyvGO9PrLZlb9V/sReEYdq7Z1UeZ
+         rHY9cLhf0h+MCDQlb9gdmxp2UpTVXG7Sc4AfAP0WKpbms92znbVmP8U1Qr1hGPxf5vSj
+         TT+qZCCHYNImMxGflD+MyWbDrEVMKNeezePgreTgrtr694ULnabvyep7k3nGdX90E4Wv
+         Lv9Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796132403; x=1827668403;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=pE9GMLjrtGEJRUQv0U79UEmhoucGuMi9kCDcVYpKUhU=;
-  b=WsZYzkMemXL65keizw5R0dcLDaMrca+/J1W3etE5q/BcdtdJnMy4fsGI
-   4iE5aDsAIQYCdKL2CYWgega6v35lzKj4kkgS5eYriLQJjRItaRWoHAL6V
-   R1zr0vSmf2M02NjVFEC5YjE9RIU2vGWXEoTCyf/n3hXNHehAas4Vq+Lz7
-   3qnYJTLzOy8HtvQqMYVNDCR7+3k4DEZWIDUN9BM/pJumgkXgEowraljfv
-   5dcPmsTHFrC4A2eRitEwXndZgO3kONhjBu9G/LuqMGeknDXZ6P9j9lw5a
-   G+fm22h/JFhSzdA/O8tfcWGdGkRlaOQPjey/RjrPyO3jyh7vOQJCoYuoz
-   w==;
-X-CSE-ConnectionGUID: LK5DDNFqSfKoBZO1MqKxTg==
-X-CSE-MsgGUID: aTvLP0uISXCLRHg0u4azhA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4895303"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4895303"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:36:49 -0800
-X-CSE-ConnectionGUID: Y8fBO6SFT8OK5YfqrYhW8w==
-X-CSE-MsgGUID: RFdPWXtrSTu6rIlN8YBakA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13229138"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:36:47 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 15:36:43 +0200 (EET)
-To: Denis Benato <denis.benato@linux.dev>
-cc: Ahmed Yaseen <yaseen@ghoul.dev>, Hans de Goede <hansg@kernel.org>, 
-    "Luke D. Jones" <luke@ljones.dev>, 
-    Corentin Chary <corentin.chary@gmail.com>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] MAINTAINERS: Add Ahmed Yaseen as co-maintainer for
- ASUS notebooks
-In-Reply-To: <9d749653-e1f7-4290-a043-c7458c888c9f@linux.dev>
-Message-ID: <4dcfe0bf-49c6-d4ea-f508-db6a8b02a380@linux.intel.com>
-References: <20261126-asus-armoury-maintainer-v2-1-2091821519e7@ghoul.dev> <9d749653-e1f7-4290-a043-c7458c888c9f@linux.dev>
+        d=gmail.com; s=20260707; t=1796132421; x=1796737221; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2YX0sNTtxr8707ZvJgcaYyIKyi3C3oCBBVaMX0rPyMg=;
+        b=eDcpGjJB0j14NPC3qjJdYgVcDHTJcC8pSLjXjohbQT9KFN3TbOSYFLodkLA9uy9fn7
+         h0Kqq2HaTRblf2VvSytjP+QGNPY8OcgNxmswaPu0ipcgPuFl/kWTbaPX5bx9/e2AYcEp
+         t9Hgi8OwtvKagPSblQb+Zgs3uehye9CYb2rFkY0ZR+/1QjBycs2UptJKz65dg6Yxd1VQ
+         3p0qJDLfAa0+4o1SK3Omb2M2PuW/Z2dI0LnRS7Y5SIsxCpfjl8ZR9BwOWmdbOtC2PMny
+         XNN+Z+MH7URUmgM6liBiGvspmmZbKf/s3W6HIiTaZHOvVLi3asPCF7PGx9sscLOoMTSm
+         bFeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796132421; x=1796737221;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2YX0sNTtxr8707ZvJgcaYyIKyi3C3oCBBVaMX0rPyMg=;
+        b=IzWiC0h54fBzuAYuh9YMnCsYi/lwGGhC7H9oESQ2ambcNsbZZBWdOlvG0ucXcWsGjU
+         643AgEvAjqzid8DYfdouicSmqiR13hRDNN46+6XIsXPI3nyfBaPyOF5WLom4KYu6QMKg
+         L/1QUtzqqFSdw8HLX7H87JwSI8GgO2oWrtPJxT1j6u1//07Anmz4tvTCWSvemYVmFW5j
+         JwKCDZHtdGM2vOadaXfnCXWENAICbxHkjHF4e2ZfKmZiAsNLeWeToCCaiLujDMxcObsW
+         M1gddFBaB95LZQXN6TcgdovAdsdO9auSmlGrSm+wvvyZbUMS93mVvqZA3cZbjq6kGe/V
+         /VFw==
+X-Forwarded-Encrypted: i=1; AL+hErEBOJmWe6YTpOwJavUjUK2WCgUJB+ZDbQM3E/Nh22T9Bltfa4GaQ+JJjRm0GRM2xUwAyfnbwxDYnAazhtQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lmKGYYxQjWZsXFvNWFK4LfPWPR3wcReCdHLKbDKW6u1oHNvQa
+	J6UIX2jEcU7dOYE4zt3gtuI/zFiZyOnI0gwGwS5zr4HHcbawLpsepJr5UfCHfOd4Iz6A5q1BHXV
+	esjG07dZmyfdxfhRCtglniGUE7eAKXh8=
+X-Gm-Gg: AZFdTZfuIfHl9zYoILvHZK+1wB4klIvlOnjDJwptDlKtJmxg4Ea5Ouiyc6+60mdP5yh
+	LPUAjWyFEcjqGJ8FPZg5eCParhXBUWncq3fCcwaQ3OWkQf5z9XKZYXsKHMRCiUWn0lEBvMcQXeT
+	M4fgJBVaI9PgksDMHzgTh3T80k1spd5l8rCIhsppUVVsZqwsuU87M1dBMDBsCcFG3U4G7Oce3LR
+	K/s31Lkgs5Nl1OvDjoyHKfz6qO5WH9P7uYTe7cfum17wLz1fTb6Dv1wUEQyGarPFa35xyQEJaOW
+	1ggqGZ7f1x8foGRN5zmxeMH/Xfqx7SO99H6KcvW/AlvhvTt0Vyvl4PIN9MvNohkHzfuxpEygmEK
+	7Vo3Nbgf2AsC4W8ylvgY5hVP0eXOsmyZJ2iry6w==
+X-Received: by 2002:a05:6214:226b:b0:91f:191c:91f0 with SMTP id
+ 6a1803df08f44-92134b88eb0mr651705156d6.23.1796132420625; Tue, 01 Dec 2026
+ 05:40:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,58 +104,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+References: <20261130065719.174405-1-east.moutain.yang@gmail.com> <878a4116-b723-44a0-b73d-4e0b42656427@intel.com>
+In-Reply-To: <878a4116-b723-44a0-b73d-4e0b42656427@intel.com>
+From: Wencheng Yang <east.moutain.yang@gmail.com>
+Date: Tue, 1 Dec 2026 21:40:08 +0800
+X-Gm-Features: Aa3M54oRq533Wsvx2xyeZm0-N0ZEABFG_aR-891dC_s_vunp3RL2M4KUKUZWm04
+Message-ID: <CALrP2iWN2rLSOvJjAnOHvnzF0RvDqmWOKEFiOsKUaCin+s0SHQ@mail.gmail.com>
+Subject: Re: [PATCH] x86/mm: Allow clflush_cache_range() to flush large ranges
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>, Vishal Moola <vishal.moola@gmail.com>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Coiby Xu <coiby.xu@gmail.com>, 
+	Arjan van de Ven <arjan@linux.intel.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 27 Nov 2026, Denis Benato wrote:
+Yes. In my driver, I call clflush_cache_range() with a size greater than 4 =
+GiB,
+which causes the size argument to be truncated and only part of the intende=
+d
+ range to be flushed.
 
-> 
-> On 11/25/26 20:53, Ahmed Yaseen wrote:
-> > Add myself as maintainer for "ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS
-> > DRIVERS" as privately discussed with Denis Benato.
-> 
-> Hi all,
-> 
-> I have no idea if Reviewed-by is appropriate here.
-> 
-> Anyway the gist is he's tha one that has worked on
-> this driver the most (especially with fans), so: yes,
-> thank you!
+I don't see a reason why this API should limit the size to less than 4 GiB,
+as flushing a memory range larger than 4 GiB is also a valid use case.
 
-Acked-by would be more appropriate for these as it's not really
-a technical change.
+Thanks.
 
--- 
- i.
-
-> > Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
-> > ---
-> > Changes in v2:
-> > - Use "Ahmed Yaseen", matching my previous submissions
-> > - Link to v1: https://patch.msgid.link/20261125-asus-armoury-maintainer-v1-1-053e67858be4@ghoul.dev
-> > ---
-> >  MAINTAINERS | 1 +
-> >  1 file changed, 1 insertion(+)
+On Mon, Nov 30, 2026 at 11:02=E2=80=AFPM Dave Hansen <dave.hansen@intel.com=
+> wrote:
+>
+> On 11/29/26 22:57, Yang Wencheng wrote:
+> > clflush_cache_range() accepts an unsigned int size even though several
+> > callers naturally pass size_t values. Ranges larger than UINT_MAX are
+> > therefore truncated and only partially flushed.
 > >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index ba7650cb86b0..c47b29d15d15 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -4223,6 +4223,7 @@ ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
-> >  M:	Corentin Chary <corentin.chary@gmail.com>
-> >  M:	Luke D. Jones <luke@ljones.dev>
-> >  M:	Denis Benato <denis.benato@linux.dev>
-> > +M:	Ahmed Yaseen <yaseen@ghoul.dev>
-> >  L:	platform-driver-x86@vger.kernel.org
-> >  S:	Maintained
-> >  W:	https://asus-linux.org/
-> >
-> > ---
-> > base-commit: 61c0dac952b9308884936d05cce97565a5c89af4
-> > change-id: 20261125-asus-armoury-maintainer-59689b2f2db2
-> >
-> > Best regards,
-> > --  
-> > Ahmed Yaseen <yaseen@ghoul.dev>
-> >
-> >
-> 
+> > Use size_t for the public interface and its internal helper so the
+> > complete range is preserved.
+>
+> Does this cause any practical problems?
