@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099152;
-	b=Dbw8aXrmocJrpbxpoMvi54UWov2GRPypU5gzm4zX2xpdv/WC5x5Bmaa7vi2zJw2RPXs5
-	 ocnt4e4JarB0VFqmwBSWq2+vNx98kxRejcqSj1EkFwsZFb85BpDVBf0O4cnZ0oM87Z0vp
-	 oizQb45zLVU9mQO5rfBSCkk5r/2Y23TU6BltygRqEdDWM6gJcGjEJJeoRIGtUjK+KCI1w
-	 eWvZx79kg3zEtkc58CfzqP64+TrSuh9vsTG822w8bbw5wjisxlRM1pLn78/WrhvKmLtV1
-	 ox+7bLejKWePfqiuFcpyLdU8dHCYCsFOgrHEMx8jJyNtmGZMIk9eqGC6vwH6XAbdmlQ==
+	t=1796099167;
+	b=PpEqjsEosxnovZxJ/CKkJeejpE976RxGPsB+GYv8hUN3vuQBwbzopzguGlCGyBhhURfF
+	 tvVEeuIDLzKfQnjB46+JQ70WSjFPSYNV0bzyb+Dz+xw8oa0uNrF2KjjtSsC4vB+P8qT6p
+	 rxEkFeQo0eKm1OgB4h7LRkvGCItAeLZ3tI3Cd7bf94jzjlp8OooMR66KYzV+51wy5Ee2d
+	 3/l9amUWPscnPehPWPRfrsyiUVebEbVhT3ioQNyhYUCaDbTF+gqJEklM4koTXyibzMwsL
+	 8KC4KMHyur7YoYo/y0VuYVRNL/9NxqBIIR8R2g3ND9Ml6wcasgl2ADh9myQTx5P6mEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099152;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
-	b=VaLB26z3jCwLqUYweLD26KZDpeLyFTX6Fi8N1k9Ax4puqvqbinb4/D1SjlUrEc76Mv6Q
-	 B6QAOybGrVgIWX/irIVse42DmUU82B9xNA8ieXcMU8/e77UugZQ/eUWqqBqn4on7AVILB
-	 XN1ghwvGDR5gifbC4hIejJp/nKyNfdnlPB6SJh61kJRGQemeYkTMy0LrzV2s4Au9uL7Dt
-	 ajYDXj7hK02lr+jk2yRCRGXeqroEjrkUDxZoYu+Jipa3W3plQukKEfYUg7NAsfopElk0Q
-	 3j8JNrn5qnzWr9mdk9OWXXEp9W8lNQvbNeXwjGdGWFkx8Jx45TZqjxqJBLdGJhllO7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099167;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
+	b=cSqXIUEoB3kHquSlTHdeGilHj7ckmbXH8gkwqblyc6Butt6oX6gQtjOXwN+9w0M2fnlT
+	 qLs/Xe+OShnizkz47XU6gocaFc7eRsqlSOVtA0bomC8L+LdV0J2exPCyTjiIeVht0IZeG
+	 97IxJ/z/mwqPiBZr2A4/QOtzwFtzTnfPeDAz4XBMK31r0MpFBqPM01TQ1FDWNe28EkuZg
+	 JJuLC2kVKc0b3nNf7x/+rbfPJPDDNklIMMF7CTmj6C7Dgoy+Mgar4PI7ysmRSLVMHy0LC
+	 SYrRKXcjW+HOMAeti6Wrp6YpbopicRt67OOXt6ENXSIBbWcO+KU0LbzWBkCid2yH3Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=null-ptr.net;
+	spf=pass smtp.mailfrom=null-ptr.net;
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=G6q8QOQL;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F26606A31A;
-	Tue,  1 Dec 2026 04:25:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0718C606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0718C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mtPYVG9g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7E31F00934;
-	Tue,  1 Dec 2026 04:25:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099151;
-	bh=omNodo3OqaII5cJsQOJ4BFSEOZn25YNScoYmPNtWZ0o=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mtPYVG9g915nwnxvZdfY5ZFQ+BbM0bZ1zvfjGc+R0mXfq3guIZc/QfOSJwCN1pGyF
-	 LRaC3cPpBgYheBygx1ycj51+Tu/ov2qIln8J6RO564R346rP/zdyWIUtCCeujaaWpf
-	 H8clpyJpOE6ijuifJ5LPPEcd/SY5O/GpRSGXfXwZGpUKwTZhRNrhK3O5s7BNidDRua
-	 5CSZAVFTXz5cOn6AVIb3IIUatmFyxkzOCHi6bSTFDpC63qdyijrxRX2T+viEDrHV7O
-	 jm9E6A+nRKeet5FRB2x7lYSoudeX8CWc08l7xDdQ666yYvG5zHlBveZ/sYuHQOgxNY
-	 QYdap94GetlCg==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 12/22] tracing: Mark the tracing_gen_ctx helpers notrace
-Date: Mon, 30 Nov 2026 20:21:51 -0800
-Message-ID: <20261201042201.3199928-13-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=G6q8QOQL
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so4375011a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:26:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=null-ptr.net; s=google; t=1796099166; x=1796703966; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type:date
+         :cc:to:from:subject:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
+        b=G6q8QOQLgtIEcElJKRF/9uwlvmSjsp4IN+zwakgKh9kW1bp1OxTjRYsbu0B1wbbddT
+         05aH/ZWEDlLqCyD9vEObbSxbCJ85bMf20ra2MbykTs32KeezxWBzxmLLKRsFuscMjj2E
+         qsPZgo/9luhS0dKZ7qC5Af1yj2yx/De2XKtwWRgGL+RNNdaWE+59fk0g4j/ZY6EcSL9J
+         ABu9CziGXFO8WLOJg/4Vmb3IUrOunC8pRucKiy/C/0Mn/LaO+0Gy7l5hkQVimIxIz2QX
+         x7omdMLWztpviOMz1QL0Gwtf0ms0SkmaUqDAyyYvn5Z94x4UbS+J10ZwIMw80K2VSguD
+         zAaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099166; x=1796703966;
+        h=mime-version:user-agent:content-transfer-encoding:content-type:date
+         :cc:to:from:subject:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=32m8v/xGB1FbmEZ73bD/8oJoQC9xlsiJpFEkCvnRiCs=;
+        b=bYHU3lr/YLjSGL69YdjyTqxy8qKzha6zLxEZEz1U+ODZ+GUtVmAcPUYaYF/5oTbzUc
+         230XyJhcTUThV5bKJmUZ0yn79ZqbVIvwtBuZJ5SjJ9ibZeckSCgabkRgoFn3oJFcvmQf
+         Wsj+w3OzuKQGaiXGh5+8Jj9TmtEvpmNnwk+ZOBxvLSzYcXOauoSICD3kCRpwhVfd3ey+
+         lm1MGQ6gJu+a6aq4TsicDanrl1wRTmloYbvM5AH7zroNl5j/2YwvE24SAY5lAyfDfu4O
+         1UGKV+dx7l30SdCmMOEHo9gEKjoi5C+lM6LE81GJoN1WlcZwEluIseDuH4rSt02mNaKN
+         qBZA==
+X-Forwarded-Encrypted: i=1; AL+hErHRf+FH25ANxzONBjhOjB9Bq5LEgtSwoemV9F1EQdIfcH3Ek4fZmbqq6D+ezxShdVL2e6zTiI32qAl5JXc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rUHskgCKj1pf0C+C/5XZPFQA3EGfmu6bxCNlQJdj0ZWOH6ybk
+	eCCiAxPy13mZOOE2tx1KLpN1iWB0s8YAsbVJeU7c96v+ZB6dcTvFhHNjwPFOGq7NRzbOLfXMwBX
+	WTfiT0vE=
+X-Gm-Gg: AZFdTZdM+fMXGOqx7GqypJs+qn1Lv+egX4yJE3NAkqGvKR+C9rgDMGNaU3N/d5ylVlI
+	ZOU1PF3CQ9MF+VSLQmzrQB0UCQ8yXBP20hJhXoWUNcZEHExs2Dhd5y3ImDBq8acdiECcSw0j0rE
+	TASUk7TjVeN/RZV0iv5oxNc5lAyyu43SQVDr17m/KHuQP9PYSv5RGE/Y5GdukwF9jWwFYCzxcv+
+	+VYQxnovE+vVJexkJRO6qAvUNm1zozn1+5YgorgftrquqIh0QA5Eohy1a2vZiTAAp4zu029Jjkm
+	25YtnZaA5zID2ZYk1L1NdVRthHl9wHYX7gdpQMz6StUlUHJxWnRsXNhFfAnq/P6dX53jSYBsW2q
+	NlkMlNR39Tso3eYLU84VMv+6jN63UEcv5z2Thepo8fh59XjlKTlw9GqbHOCnwa4IOCzG52OZJRI
+	CU8VksQqeoQkx07hiRKN6QSh6PegXq8P4oOge/q6G24URtTYEACZBrqIU7IB1voJUWA7LsBZJoB
+	8U2G2wQN3WtkgQunS24RWdfF29abprtHz2KzgcFKFIhncv6bahPlkjWfrbVwzvNbASyrLZSV6dr
+	ZKj3JjGyMY8lveTsDFzVLXxfq5YWTNerP2b2/+TigkPS0toc+YAEhS1ss8A7+jBTT7NO9kGE7lC
+	LFMWE74NGwg9ENEBb
+X-Received: by 2002:a17:90b:17d1:b0:3a8:a98c:ea07 with SMTP id 98e67ed59e1d1-3b41c8e1735mr31830529a91.13.1796099166207;
+        Mon, 30 Nov 2026 20:26:06 -0800 (PST)
+Received: from ?IPv6:2601:601:600:2b0:23b9:73f7:5a72:1c44? ([2601:601:600:2b0:23b9:73f7:5a72:1c44])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm11978104a91.14.2026.11.30.20.26.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:26:05 -0800 (PST)
+Message-ID: <e3be928630ea2c4f8b97c744cc1ae9380087252f.camel@null-ptr.net>
+Subject: [PATCH] clk: rockchip: pass the mux mask, not its width, for table
+ muxes
+From: Dustin Lundquist <dustin@null-ptr.net>
+To: Heiko Stuebner <heiko@sntech.de>, Stephen Boyd <sboyd@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+	 <jbrunet+clk@baylibre.com>, Jagan Teki <jagan@edgeble.ai>, Elaine Zhang
+	 <zhangqing@rock-chips.com>, linux-clk@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 20:26:05 -0800
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,52 +103,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-tracing_gen_ctx(), tracing_gen_ctx_flags() and tracing_gen_ctx_dec()
-are called by ftrace callbacks before they take any recursion
-protection, for example function_test_events_call() in
-kernel/trace/trace_events.c, which is built with -pg when
-CONFIG_FUNCTION_SELF_TRACING=y. They are plain inline functions, so an
-out-of-line copy is untraced only because inline implies notrace.
+rockchip_clk_register_branches() passes the mux width to
+clk_register_mux_table(), whose argument is a mask. A 2-bit table mux
+therefore gets mask 0b10, and because Rockchip muxes use HIWORD write
+enables, bit 0 of the field is never written.
 
-Mark them notrace explicitly. No functional change.
+The only MUXTBL user is RV1126's rgmii_mode_clk (CRU_GMAC_CON[3:2],
+table { 2, 3, 0, 1 }). Selecting the /5 parent for 100 Mbit/s RGMII
+writes 0b11, which lands as 0b10, the /50 parent. The clock framework
+reports 25 MHz while the MAC's TX clock runs at 2.5 MHz, so at
+100 Mbit/s the link comes up and receives, but nothing sent arrives.
+1000 Mbit/s (0b00) and 10 Mbit/s (0b10) are unaffected.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+Pass BIT(width) - 1, as clk_register_mux() does.
+
+Tested on a GL.iNet Comet (RV1126, RTL8211F): with the fix,
+CRU_GMAC_CON reads 0xc at 100 Mbit/s, and traffic passes at 1000, 100
+and 10 Mbit/s, full and half duplex. Before, it read 0x8 and nothing
+was transmitted at 100 Mbit/s.
+
+Fixes: 30d8b7d43c84 ("clk: rockchip: Add MUXTBL variant")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude Opus 5.5
+Signed-off-by: Dustin Lundquist <dustin@null-ptr.net>
 ---
- include/linux/trace_events.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/clk/rockchip/clk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 7a0aa23825de..6ff256b6655c 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -197,13 +197,13 @@ enum trace_flag_type {
- 	TRACE_FLAG_BH_OFF		= 0x80,
- };
- 
--static inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
-+static inline unsigned int notrace tracing_gen_ctx_flags(unsigned long irqflags)
- {
- 	unsigned int irq_status = irqs_disabled_flags(irqflags) ?
- 		TRACE_FLAG_IRQS_OFF : 0;
- 	return tracing_gen_ctx_irq_test(irq_status);
- }
--static inline unsigned int tracing_gen_ctx(void)
-+static inline unsigned int notrace tracing_gen_ctx(void)
- {
- 	unsigned long irqflags;
- 
-@@ -211,7 +211,7 @@ static inline unsigned int tracing_gen_ctx(void)
- 	return tracing_gen_ctx_flags(irqflags);
- }
- 
--static inline unsigned int tracing_gen_ctx_dec(void)
-+static inline unsigned int notrace tracing_gen_ctx_dec(void)
- {
- 	unsigned int trace_ctx;
- 
--- 
-2.53.1-Meta
-
+diff --git a/drivers/clk/rockchip/clk.c b/drivers/clk/rockchip/clk.c
+index 10df21178ba4..19f737722ab1 100644
+--- a/drivers/clk/rockchip/clk.c
++++ b/drivers/clk/rockchip/clk.c
+@@ -546,7 +546,8 @@ void rockchip_clk_register_branches(struct rockchip_clk=
+_provider *ctx,
+ 					list->parent_names, list->num_parents,
+ 					flags,
+ 					ctx->reg_base + list->muxdiv_offset,
+-					list->mux_shift, list->mux_width,
++					list->mux_shift,
++					BIT(list->mux_width) - 1,
+ 					list->mux_flags, list->mux_table,
+ 					&ctx->lock);
+ 			else
+--=20
+2.47.3
