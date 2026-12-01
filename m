@@ -1,105 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126331;
-	b=3Nx9vAyMaeIIbhSBI9RMqtwQjZw7hWfGwtIoyhCgRs+0wWrG9gJ6hkiSEHyAnmL+VjSl
-	 /9aL1EJpN0KWSCY6L41ubFk2YpsExZQnmYcWQHeUdoRoQQQjeF6VPwTZZfW8Z5zQlf+Xu
-	 tXCm0ssXvk7fyvJaoniIFgJD3BoiJEAorbwsaj+P2zLoaBUNPvybZ6daVK45l48VqoIwb
-	 axv6vEU0Ccr9o9lMhZysLLbf7VQ7itRw16awp01Z7ZVXpGVtTNHogwqC4sv0o7JreGwM5
-	 864TST64ITxWtud9LgqQWs1cjz8eFGECg2T7jI3c84Igo7Bmm0gwSFepkv4RKeEyFew==
+	t=1796126340;
+	b=R2FGfJzaUChGkZ4qtvpQCeXfK1S2mIdf1q1fAfGIkzZ19PAwLqpN1rfoEwFr58Wd8EyP
+	 4jVrKlJcYs5RGbkN114nYnHwLDwXPKbiO9UiHDeKcteCFdqU2/fGw7vqxxnRbHrd1sKuR
+	 zVJJNIruaq9lswC15phL2ThgTauIxvEDYoqlzl5kuADm6YZ7ltMy4HldL1ealh52Xlx7k
+	 75y+L9WhMiR6niyBxFoNl9s52ID+x14Dr38eHib+Y/KyQ3MUuo8hjq6CZaizFFW5rg/bU
+	 iA2x5JFX1C+Ct3hfhxzBmLi5dckzOlxKNI2J+fSGxXVI5ATKFkrMOrk7c/kSYKjbdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126331;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tZu77NL0FmkGZmwHAAU8ZH/YCU52Rg70bP69P+/3yfY=;
-	b=dIPVoUs/6KHdvZw8sNbxXvXtlKQ6G+rkk48NFS0Opetf/XCpDrGxk41k+Ge9lvfPm2CL
-	 TN46+qJuCDLMf4WrHGL1sYy/5BJVufYI8bEiJfmdv7wGaBfqCJ5XsZSfJyTOvDDTEgStf
-	 D4GnWKtr8nDruyPU2NjWQC7kLQVLPg8tPTPYWmePx7x/gPvj+MnH6yrcmcqH7XDaYRoYl
-	 +gOx+RNZYnYt+EUXflsXs9UhAbr3THtw75q3D4EJTD7WMJe46/a+xHHzxgexSdNV0ytM8
-	 v5qJm7ZZLlN0v8iGn+hqf+VI2P6PgQcX80UGoqxGflGtGn42GReiW77ykivFl+r7P+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126340;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
+	b=n5i67w3qTIeppkX9KBtMj9D0I1y6py9+uoRJJW3JaKso7CudesEmJEUn+bYaLGVtAWIZ
+	 AS9yFhrUub+8xKdyHu8fFD9pjEdGozXXRa9n1zMbu+ANv2T5e+Zo4XWqcdWo4suFpbuhN
+	 XK5WMgMqrm7dmIDu2NEBi2Ka/DBbG0nFW2/w1Jb28xLv0hFulzJwpVDYLlxwK05VDBnsU
+	 EviojfInwlkdIwceke2kBA8gaPnhOvq0Lxudk5Cyl2tJXig9BhvllfLZLAC5BUstbtG32
+	 bZdJvJrMk2Vs3cHYXHsC9JOoOhe7jJthA/HOucWwEXvtF6kpeAYMqVSZzUJ9WK69quQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=duqnoHdM;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B153606A336
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B153606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C278606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:58:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C278606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=duqnoHdM
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so2345282c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:58:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796126329; x=1796731129; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tZu77NL0FmkGZmwHAAU8ZH/YCU52Rg70bP69P+/3yfY=;
-        b=duqnoHdMM2SHzR0fs5/ZJ/XEJCEX54LB8dC3CB8HGJc3jn/Vu5Hthdtgx78RtNrNJu
-         3dLuT0xWQWGoOGM4TwoEjoG2di7wxoI4a2yop90HMzqdU8HZyE6NktA3QypfQRPrYN9a
-         9KwXmB8LA4w/zJEN3kbZ0NphzjwysKPjh8lKpAFSXZF+KJbGj56w4n892mSBcfs7cObK
-         /E1UkCQ6j7C7Nht0HGsNhTIdJPeWO4wmz5ZZJQQeK8NuU445AwiSl4UV+iSs6IeNO8US
-         nDdBtSFdnMyU+uUDiv65P7ykL2HAC7+26aSub9CT5Nr/3dXfV7QymNf75F6b+Lf+sdTk
-         EJKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126329; x=1796731129;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tZu77NL0FmkGZmwHAAU8ZH/YCU52Rg70bP69P+/3yfY=;
-        b=rRuITe6UV74gkYPbcQdnBGzpX4hZqDrRdG77qyPnjV0oimNkUlrvBYMKiZIOrvXFD7
-         pJ+azogS0X4ureuV2HvmpH9MDs0dPWsrQXE0Z1GbEALbyu5UKFzAPJh9btbHptpTBYE+
-         WNRT4yTSFYcBpaWCOHgUspihCtRF4u5KT1IORqoh72LW99tp7C9LoupF4pWpXM/6ZzNf
-         YdgQ//hPXhmic+OxXVhJgcmrSTk5wP9VOvoY+XLuadxIotUQrpQxga/7jG3evp9oolds
-         5SScprgaU4yYQ4Sdf72l7nwjW6LJNe+lqInQbJoBNiJW2NM8TpbGMZkYUzvgXWorkMIi
-         +zmA==
-X-Forwarded-Encrypted: i=1; AL+hErHTqGnC2Cw7+pXIi5SNqbtS8JvlJ7mao68L7RcRU60DueYX4qXEXkQoLV2iNjyisoB/AQpkrYm3mnvT29k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Qrd7z0Mny9+Lmh8Jl7p4UE7P55Mylq87iUiaY7CZydc0wo6fM
-	48MtQ+vC14Y7ypRVquciwZqe+ybp8KZ7BXEFgZQfMyCTrtrWpNTz79UA2C75Q4G/Ng==
-X-Gm-Gg: AZFdTZeHxVsuq9Y7itZadsVl7+bb3cnf1OEh1evdcIP6GpHnZd60vvJxjpmBiCT4ZMC
-	JpCYks9tGIH9E8jjwNLN8MoxGCRNMFxucEaY0WpnZ6u7sO/GXtCHVd/gzik6Z6ifpp2fgmIczjV
-	gkeI/B9+DbgM8Xj1vNWiNnReL6WUx60prSOcf+lxZ2ZFbvdnhtZ+fPeYdwUy2WlKGEpVNrSMyhu
-	HKGPr1bVZLZXJrzvetK6fG7aEsvOXjqUC1GwUzcVinAlUJOe9fjIXC+agzan+EgTXQHQ9f+5N5C
-	TQh8TswcroZS1/Fes/XDYEZGfBkJkQ5SeNxYblGcUAfNt1vj7HhqKI0Zy7TjHpyEo7vgbEXGyse
-	LQBreP/pRYbN74Tsq881SpLRHWfa2ohsOq3HI/Q2oHXdds97SZ65aTdNusCv3Z9NgKtuldDrLlR
-	dXUBaPXrB6as46ZxVKYFQSCkR7crq7lbBKqlgDJ55TS4BuXaVAXBPKqOY0lmAjlQWLZdmYVd7lK
-	VPpmEUw9ZipFEvSDho3kOqJsEj1YtBs7L1WsdzcTphtAPigaDoi4iVjRcInKFm3AbVfyu+zyZtQ
-	dcI6Zunjoy3IueCzyFxLfGuBgh5P93/MDXT6JdWkrg9Vc6AxnnUvMz2UzrKZQwJ/HMF3EHIUJUP
-	XbfT4tNtwNX8kPNhSWQ==
-X-Received: by 2002:a05:7022:ea46:20b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b556918196mr34340099c88.39.1796126329454;
-        Tue, 01 Dec 2026 03:58:49 -0800 (PST)
-Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm83957010c88.1.2026.12.01.03.58.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:58:48 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Johan Hovold <johan@kernel.org>,
-	Bastien Nocera <hadess@hadess.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing after the device is configured
-Date: Tue,  1 Dec 2026 18:58:42 +0700
-Message-ID: <20261201115842.3173386-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
-References: <cover.1794018128.git.jjc@jclark.com> <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com> <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info> <2026120143-earplugs-cyclic-e886@gregkh> <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
+	b=IeosE12eV1D39TmxAQIZnJ+nIBCW4sVVNkb63Et24xTwUdZ6yPe/d9MB5HBN5yH0GHyYTrr30
+	6y8KUfcatJ+FhSbTVh+k4LVcraX8jUpW56IBw/slD7tO65dHa9ExYtRJd23P4rgaUJAAw75aNuV
+	IuH13zP0ZOafxACB8vpvHy4=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdztV28RTz1K9Vq;
+	Tue,  1 Dec 2026 19:58:26 +0800 (CST)
+Received: from kwepemo200010.china.huawei.com (unknown [7.202.195.178])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0DCCF40578;
+	Tue,  1 Dec 2026 19:58:48 +0800 (CST)
+Received: from [10.174.177.203] (10.174.177.203) by
+ kwepemo200010.china.huawei.com (7.202.195.178) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Tue, 1 Dec 2026 19:58:47 +0800
+Message-ID: <6de2f988-e6f5-4a25-a51e-d7c4a5e55248@huawei.com>
+Date: Tue, 1 Dec 2026 19:58:46 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,17 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] arm64: speed up __arch_copy_from_user() for large
+ copies
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+CC: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Ben Niu <benniu@meta.com>, Jinjiang Tu
+	<tujinjiang@huawei.com>, <wangkefeng.wang@huawei.com>,
+	<sunnanyong@huawei.com>, Qi Xi <xiqi5703@163.com>
+References: <20261116072512.1323883-1-xiqi5703@163.com>
+Content-Language: en-GB
+From: Qi Xi <xiqi2@huawei.com>
+In-Reply-To: <20261116072512.1323883-1-xiqi5703@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemo200010.china.huawei.com (7.202.195.178)
 
-On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
-> See "On the BeagleY-AI, this results in a probe loop, which has broken
-> booting since commit f918e3804498 [...]" quoted above, which is a
-> 7.4-rc1 commit.
+Kindly ping.  v4 has been up for two weeks now -
+any suggestions?
 
-That's right. The bug in onboard_usb_dev is old, but the regression is
-new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
-because of f918e3804498.
+Qi
 
-Maybe the best solution at this point is to revert f918e3804498.
-
-James
+On 16/11/2026 15:25, Qi Xi wrote:
+> From: Qi Xi <xiqi2@huawei.com>
+>
+> Based on Ben Niu's "Faster Arm64 __arch_copy_from_user and
+> __arch_copy_to_user" work [1], this series continues the optimization
+> for __arch_copy_from_user() only, following Catalin's review of v3 [2].
+>
+> For copies of 4096 bytes or more, __arch_copy_from_user() uses
+> privileged LDP instead of LDTR and toggles PSTATE.PAN for the duration
+> of the copy, together with an offset-addressed 64-byte loop added to
+> copy_template.S.  Smaller copies keep the original code.
+>
+> copy_to_user() is deliberately left alone.  Clearing PAN and using
+> privileged STP there puts the PAN update in the middle of the user
+> store stream, which breaks hardware write streaming; on Kunpeng 920
+> the resulting regression outweighs the gain from paired stores.
+>
+> Performance improvements measured on Kunpeng 920:
+>
+> The ku_copy microbenchmark [3] (a kernel module that measures
+> copy_from_user throughput across various sizes by copying 1GB of
+> data in each test):
+> copy_from_user throughput change (positive = improvement):
+> 8B-2048B: ~0% (not covered by this optimization, no regression)
+> 4KB: +2.0%   8KB: +19.1%  16KB: +29.8%  32KB: +36.5%
+> 64KB: +38.0%  128KB: +57.9%  256KB: +71.2%
+>
+> Real-world workloads:
+> - iperf3 over virtio-net/tap in a two-level PVM stack
+> (L1 send to KVM L2 guest):
+> Throughput improved from 38.5 to 50.1 Gbps (+30%).
+> copy_from_user hotspot in the QEMU main-loop thread reduced
+> from 68% to 55%.
+> - meshproxy:
+> 256KB request latency reduced from 0.91 ms to 0.78 ms (-14%)
+> at 16 connections / 16k QPS.
+>
+> Changes since v3:
+>   - No global PAN disabling.  PAN is toggled only around the
+>     new fast path, so LDTR/STTR remain the default for every
+>     other copy and keep protecting against user-controlled kernel
+>     accesses, as Catalin pointed out.
+>   - Fault semantics fixed: every load in the 64-byte loop has its own
+>     exception table entry, and the fixup advances dst by the number of
+>     16-byte blocks that were actually stored.  A fault in the middle of
+>     the loop now returns the number of bytes really not copied instead.
+>   - A 4096-byte threshold is added; from there on the new path is
+>     used, since toggling PAN also has a cost.
+>   - copy_to_user() is deliberately left alone.
+>
+> [1] https://lore.kernel.org/all/20251018052237.1368504-2-benniu@meta.com/
+> [2] https://lore.kernel.org/all/20260316123100.82932-1-xiqi2@huawei.com/
+> [3] https://github.com/mcfi/benchmark/tree/main/ku_copy
+>
+> Qi Xi (2):
+>    arm64: copy_template: add an offset-addressed 64-byte loop
+>    arm64: copy_from_user: use privileged LDP/STP for large copies
+>
+>   arch/arm64/lib/Makefile             |   2 +-
+>   arch/arm64/lib/copy_from_user.S     |   8 ++
+>   arch/arm64/lib/copy_from_user_opt.S | 114 ++++++++++++++++++++++++++++
+>   arch/arm64/lib/copy_template.S      |  35 +++++++++
+>   4 files changed, 158 insertions(+), 1 deletion(-)
+>   create mode 100644 arch/arm64/lib/copy_from_user_opt.S
+>
