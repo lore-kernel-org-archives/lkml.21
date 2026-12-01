@@ -1,62 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097394;
-	b=pIJu9tYBMDSqYOMJbSbvhDSvXlcrOLXgSEYC6I7MEJLP9AUz5nzJWuiSeKSTvDzRDRnD
-	 0tkaBTGfnhyAuqSefVyHIZDVZIm8sH57lI2FK1sE/fPNMQ9osRTl9sp20LwUQfsh/xB82
-	 XiuOmSFffSVVszKF+u670jQbfY50eyLmjkJP2p/XrIkCdfPNJ1qUAOFuJozgL6UlhVajP
-	 LAPn03QHXLD2DP5Zbi/Y19JPsrMSba4DqbZkoFxKtp06IIHG+9LOwbCTMzAamcpNK712a
-	 64H15aDJMrEuzTZF/bwIAlW++bs76v8CoG33/OBEziz/qn7t7BD3dpNzMvJ7uEJ5coQ==
+	t=1796097413;
+	b=sHDb+NrAziwJnUWl2zR8sQVSSloGiWrmxxfyRDWk+egG2cHHBp8iCHF+bxVPDy5sxvJy
+	 T83ieEQgvtUtR8Zqczd4w3wrnfs5rvwGtbNpbLXXx7muPD2tW1VA0oou9PSgvInbGfCYe
+	 IuWaCz7QfBTDXov7HZjrpM8U4CK/bCz4z6n3gNSLXVZIzKviUX4R01KKHf9PaZ+miu3eM
+	 MMj17XyVARlXhMKgxSJIbaoEkCjXIMEQCZu68hyaHOmw8yFXgEWGkml1Soy3iyK8JDCFr
+	 t3Qn67qO2CviTQKEi8PBqzE+zdlffqNRyo/sTNaOzkFxU4gkqr5x/9tvRRdtC9LdNOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097394;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=mSlz1HqyNR2cEULjCpHCA7fAga87X17sGf8xbuGAz6M=;
-	b=3Wn9A/QWNFyHJ6m2QyE0WaO01oVbot+xJQHWOOiuWTub5TBzI1ayAmWAjNuQCF+xe2cd
-	 Bhng33BG10fD5aMJpqhFOgAGUYEcynXsp2Pv9ENa9R2PX7KhrPCaKMoPcptoWWUO3M14M
-	 J7aoqWjF93VAor8fU/mfiod44FAmdmWU0hr52lZeyn6YrYpTrJ6UA3YvpogStzfRjP5BM
-	 HLrPw0i0ZJkV9N9HKT/PB/D1nT7n3DYB3bptqpe8/hG4GX2JEP/L5qV/hyp3OM216ktBT
-	 4+1vXl8U8PH+HIi8K6OIaVozCJvsEZBQptDjVSHtHJWicu4UFoFGZwaWs2cpbBkdbVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796097413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
+	b=mQl2Zy2lc+4YFryvFwtrPbExnGHVgg8lNa6z+ON7tvaOjjsV0Nslkk3WkxKYi4TzbotD
+	 O/eiVmvW68iUJnsEd3rRpT8+12Z0YkOZhVO2XCfTnnZLrrnCL3mZoF6mGa/eeeLgFVJyM
+	 7zPtP4GGVHHH0xsyabt6cuNiPffSS8lO2GVXoJLL3MIo1b5KcBu4pwLq1hBvixB3iuRBF
+	 cGFRY4y4SGzOCCsEfXxSFNk19f279qPwjKgrca6fWgC4+AIlZthG2/9PBjYVDOALVt7eP
+	 fvv8kPaG98oNdXdSrSdKh4iE567zt0GYObtwMJwdkETvgTy/rlIaCZEL+dqcxeavsRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3fKG16T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b7XkPxYH;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E12606A31A;
-	Tue,  1 Dec 2026 03:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D71B606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D71B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3fKG16T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC2A1F00893;
-	Tue,  1 Dec 2026 03:56:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796097393;
-	bh=mSlz1HqyNR2cEULjCpHCA7fAga87X17sGf8xbuGAz6M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=g3fKG16TgCmFBgjvU0bAkXxwvaeq81ldgMMODv26jLCxQ0qI/gcjiV9gVbLNamsa1
-	 e5cT/4Im6V3C15oHhOuf22rngBroswFpgthcV5EZmjR/L0MJ83PiBjH1Hlpj7g+n31
-	 2U5HnUUJ5eU1WKL4Ma5ifny/yL9Gaci1soanhlDVVZM5jOzMye6bCvTB6c3cWbQSMB
-	 rsbUi9kvjeDeAh+PfS4XSeksG1C2spMpVyXqOUIVGcOu0lhV1kkQepY21aQ1AXBZxb
-	 JhP4xNbhwEc96JMqRyKzOraL6a86J6VvlKZ/xAxhiB/Xdi0irvZmm5cFiKGWyPI/X1
-	 dECfgC87b+6TA==
-Message-ID: <1c10ee0b0af0c0656ca8d6b972d7e077238ac688.camel@kernel.org>
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-From: Allison Henderson <achender@kernel.org>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: jgg@ziepe.ca, leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-  kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org,  linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com,  linux-kernel@vger.kernel.org, hdanton@sina.com, 
- syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
- stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 20:56:32 -0700
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
-References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
-	 <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b7XkPxYH
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ccca948203aso7633577a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:56:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796097413; x=1796702213; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
+        b=b7XkPxYHopQKSwtg8j2tWON+auk0LcObEgMvcHI5TEVT/XvfbgzB7mQJlFidPpkYzi
+         07A0EOJsxRZYGm4e0Kp9Ls2EATr1LA0hCTqPTYORdPDsuulc7SEhOabLpdViZt0IsM5L
+         fFvxX1yh2PDrsZbA6OPteAIGbrFwc7mtTVgcWZBTIDKlKgOysrO+1CPOTgv9Pi3kQYQU
+         XZsEU+e3be9FqJ+N6FCz93lRo5q+vA/6eUrSn0CeL+Ri63tP9cRLtClwKSR0u6HGOwcO
+         KhmmZhlkyo+ivkpvWaO0P1BOcaVCG7um3DGe6yHrEVpNW8d9Hv+k3qxD2YcenNDdHce0
+         +GfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796097413; x=1796702213;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wWu2M6fZPNuVhY4ixCygPV0kdsXUlehVTo+pmbxDmsM=;
+        b=Yv9humzQJqMdyJEloZZROf6PIE4z6rgJjM7NLFv7N4ad58Kvf7SgifFpiukQkelNY6
+         v+JnhS4JaiG4KyOIGuo7J5qvVByV3Fcq0mGU01FXTvjW/oQwDhNtq//xxq0yFDsVItUr
+         ZVupU2ZDjhbpuRbsHP4/Byftfsq4d/5ASI1Ay5hHPSocmAM2HIvFcLJOOwo8iv6svLDu
+         ddcWueDdK+qZNzipln9yKdYhWkHa+LIsRo27u0CoDvtB30g/kQkcjmTB7IUqt8panxcv
+         7froOdt335JtLBvQ4jaUDQ70ygt+gFcnx7gTgpN79GbTYrL0pWG3gBhwHc30DYHg1ErZ
+         0uxA==
+X-Forwarded-Encrypted: i=1; AL+hErGiPddgeluMfh2rfBI9gFNejRHUxc3XJumRhLahCFbxUWqUcxU7sMs8ukiJg2Kx/E6mbt16CigJ0IhEr08=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9K4S8dY6gJriZJSUNME6zfoCptoTOQ9uLRk38a+Kag6UEyYAmR
+	ar20rbKYsL7Ty8gdshjHd6alefHN4H0fPLe7GcnFXkiFQcAzcurHO7KX
+X-Gm-Gg: AZFdTZd/8qiaQxKMGUqKSSDofEQqsh22TlPC9u9Qwqpp1Od5zBAI+h7wz5zPBNnB9si
+	Phj+B/aEOhm7Bec5loTSj/rwspEcrsvGFGvJlqTeEDQErEbb6lzrfAj+h04QgQzFtO53Sz+/d8H
+	LIat+GAbpXS7YIkxVm8wBWqB8k3g/4jaIGKeOTd3aTbWC4Hd+Xlthu/H6Wn7o1MIdx/7mUOoohs
+	B4CkvlPpz8UiAK5zfYDybZ8RciK8YyPrYRVrYmejP/9RuuEeHRMiRmxakvTN8APF2TkjYgNMr4u
+	HbNjzRidbQj6qtYvrIBg8laP2jHg3Gyxu2xTtLzH+QMBMVfdsavzQkdhRWBJqcsY8Oitx+x/gfb
+	pUfVh4XdhZD4ia+iejhkpWwVf3Ci8IpyYTb6dgoLytCuNxjoWt0dFg0339g35Bdf85x7tvujNh/
+	pEwAvI51ffhcDTJ1Q/u7E36+BsQjvbZJhRZ1dLUStSrphnN/Y1kiVagCTn3ffiLodAtlZbZH49Q
+	LrjegDgQAetrw5YiFqLljN4G7ZeHQi4KCnQIqF8/C1c9yS9/yPD4zBXJqC0cRyuWeL5JAX99Kp+
+	V/d/FmWqA+EBt+qcyASZAs4bZGhhXi193vkXkOERtJU81JxSAQi8EoVQcYBMAiql9JtPRDWE1ep
+	SjYZY2CugOZATYJEh0l7qEfIBSHqFtRyeXw==
+X-Received: by 2002:a05:6a21:6f11:b0:3f8:d7eb:1ac1 with SMTP id adf61e73a8af0-4014d456c18mr37532421637.53.1796097412457;
+        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c86d821637sm19299876b3a.0.2026.11.30.19.56.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:56:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,191 +88,104 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:56:51 +0000
+Message-Id: <DN93E8440I53.33AUGEGVYCH1A@gmail.com>
+Cc: <linux-riscv@lists.infradead.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next v1] riscv, bpf: Remove invoke_bpf_mod_ret in
+ code comment
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Tiezhu Yang" <yangtiezhu@loongson.cn>, "Pu Lehui" <pulehui@huawei.com>,
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Puranjay Mohan"
+ <puranjay@kernel.org>
+X-Mailer: aerc 0.20.1-355-gf870624f6c37
+References: <20261130090000.2848-1-yangtiezhu@loongson.cn>
+ <676a79e8-2c68-4d04-85c1-ab94ea7656cf@huawei.com>
+ <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
+In-Reply-To: <0e7d9ed9-bfa2-a66d-c6b5-76427dddcf7d@loongson.cn>
 
-On Sun, 2026-11-29 at 17:42 +0800, Aibing Chen wrote:
-> rds_ib_laddr_check_cm() destroys the RDMA CM id it created while
-> rds_trans_get_preferred() holds rds_trans_sem for reading.  The bind
-> path then takes rds_trans_sem and afterwards handler_mutex in
-> rdma_destroy_id(), while the CM callback path takes handler_mutex in
-> cma_ib_req_handler() and afterwards rds_trans_sem through
-> rds_conn_create().  lockdep reports the resulting cycle.
->=20
-> Queue the destruction on rds_wq instead, so that rds_trans_sem is
-> released before handler_mutex is taken.  The work item is allocated
-> before the CM id is created and owns the id until rdma_destroy_id()
-> has run; if the allocation fails, the address check fails with
-> -ENOMEM rather than falling back to the synchronous destroy, which
-> would bring the deadlock back under memory pressure.
->=20
-> Deferring the destruction leaves each probe cm_id alive on rds_wq
-> until the worker runs.  rds_wq is an ordered single-worker queue
-> shared with the rest of RDS, and each pending item holds a
-> rdma_id_private, a cma_dev reference and an ephemeral RDMA_PS_TCP
-> port, so an unprivileged bind() loop could pin memory, exhaust ports
-> needed by other RDMA users (NVMe-oF, iSER, NFS/RDMA) and delay IB
-> device removal.  Bound the number of pending probe destroys with an
-> atomic counter: rds_ib_laddr_check_cm() returns -EAGAIN once
-> RDS_IB_MAX_PROBE_PENDING (64) destroys are queued, and the counter is
-> released on every error path and in the worker.
->=20
-> rds_ib_exit() flushes rds_wq after rds_trans_unregister() so that no
-> queued destroy runs after the module text is gone.
->=20
-> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
-> Suggested-by: Hillf Danton <hdanton@sina.com>
-> Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
-> Suggested-by: Allison Henderson <achender@kernel.org>
-> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+On Mon Nov 30, 2026 at 12:21 PM UTC, Tiezhu Yang wrote:
+> On 11/30/26 7:56 PM, Pu Lehui wrote:
+>>=20
+>>=20
+>> On 2026/11/30 17:00, Tiezhu Yang wrote:
+>>> There is no function invoke_bpf_mod_ret(), remove it in the code commen=
+t
+>>> to reflect the reality.
+>>>
+>>> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+>>> ---
+>>> I guess this is a copy-paste issue from other architectures,
+>>> because there was already no invoke_bpf_mod_ret() in the initial
+>>> commit 49b5e77ae3e2 ("riscv, bpf: Add bpf trampoline support for RV64")=
+:
+>>>
+>>> $ grep -rn "branches saved in invoke_bpf_mod_ret with" .
+>>> ./arch/x86/net/bpf_jit_comp.c:4552:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 /* Update the branches=20
+>>> saved in invoke_bpf_mod_ret with the
+>>> ./arch/arm64/net/bpf_jit_comp.c:3524:=C2=A0=C2=A0=C2=A0 /* update the b=
+ranches saved=20
+>>> in invoke_bpf_mod_ret with cbnz */
+>>> ./arch/powerpc/net/bpf_jit_comp.c:1150:=C2=A0=C2=A0=C2=A0 /* Update bra=
+nches saved in=20
+>>> invoke_bpf_mod_ret with address of do_fexit */
+>>> ./arch/riscv/net/bpf_jit_comp64.c:1300:=C2=A0=C2=A0=C2=A0 /* update bra=
+nches saved in=20
+>>> invoke_bpf_mod_ret with bnez */
+>>>
+>>> =C2=A0 arch/riscv/net/bpf_jit_comp64.c | 2 +-
+>>> =C2=A0 1 file changed, 1 insertion(+), 1 deletion(-)
+>>>
+>>> diff --git a/arch/riscv/net/bpf_jit_comp64.c=20
+>>> b/arch/riscv/net/bpf_jit_comp64.c
+>>> index a7a7d2f9da85..fb58524cd095 100644
+>>> --- a/arch/riscv/net/bpf_jit_comp64.c
+>>> +++ b/arch/riscv/net/bpf_jit_comp64.c
+>>> @@ -1297,7 +1297,7 @@ static int __arch_prepare_bpf_trampoline(struct=
+=20
+>>> bpf_tramp_image *im,
+>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 emit_sd(RV_REG_F=
+P, -(retval_off - 8), regmap[BPF_REG_0], ctx);
+>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>>> -=C2=A0=C2=A0=C2=A0 /* update branches saved in invoke_bpf_mod_ret with=
+ bnez */
+>>=20
+>> I think this is a bit vague. How about:
+>> /* patch fmod_ret nops with bnez to skip orig_call */
+>>=20
+>>> +=C2=A0=C2=A0=C2=A0 /* update branches with bnez */
+>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 for (i =3D 0; ctx->insns && i < fmod_ret=
+->nr_nodes; i++) {
+>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 offset =3D ninsn=
+s_rvoff(ctx->ninsns - branches_off[i]);
+>>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 insn =3D rv_bne(=
+RV_REG_T1, RV_REG_ZERO, offset >> 1);
+>
+> The reason I wrote
+> /* update branches with bnez */
+> is to keep it symmetric with the earlier comment
+> /* update branch with beqz */
+> in invoke_bpf_prog(), and also consistent with the LoongArch
+> BPF JIT implementation (arch/loongarch/net/bpf_jit.c), which
+> uses the exact same phrasing in both places.
+>
+> Also, branches_off[] is populated right above this loop with
+> the comment /* nop reserved for conditional jump */, so the
+> context is quite close and clear here.
+>
+> I am fine with either way, let's see what Bj=C3=B6rn and Puranjay
+> think, and I can send a v2 if the more descriptive comment is
+> preferred.
 
-Hi Aibing,
-
-I'm presuming this patch must have gone out by mistake since it looks like
-it still has build errors, and doesnt cover the findings from the last revi=
-ew:
-ttps://lore.kernel.org/r/d83709308a038467b3a4849d814978b84328d2bc.camel@ker=
-nel.org
-
-No worries, just send v5 when it's ready.
-
-Thanks!
-pw-bot: cr
-
-> ---
-> v4:
-> - bound the number of pending probe destroys with an atomic counter
->   (cap 64, -EAGAIN above it); the deferred destroy leaves each probe
->   cm_id, its cma_dev reference and an ephemeral RDMA_PS_TCP port alive
->   on the ordered rds_wq until the worker runs, and nothing previously
->   limited the backlog (Allison Henderson).
->=20
-> v3:
-> - allocate the work item before rdma_create_id() and fail with -ENOMEM
->   instead of falling back to the synchronous destroy, which would bring
->   the deadlock back under memory pressure.
-> - free the work item when rdma_create_id() fails and drop the now
->   redundant fallback in the out path.
->=20
-> v2:
-> - move the workqueue from RDMA core into RDS, as suggested in review.
-> - flush rds_wq in rds_ib_exit() so a queued destroy cannot run after
->   the module text is freed.
-> - add the Fixes tag, drop the Tested-by tags.
-> ---
->  net/rds/ib.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 63 insertions(+), 2 deletions(-)
->=20
-> diff --git a/net/rds/ib.c b/net/rds/ib.c
-> index 4ea9838d0..b83220de9 100644
-> --- a/net/rds/ib.c
-> +++ b/net/rds/ib.c
-> @@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, uns=
-igned int len,
->  }
->  #endif
-> =20
-> +struct rds_ib_destroy_work {
-> +	struct work_struct work;
-> +	struct rdma_cm_id *cm_id;
-> +};
-> +
-> +static void rds_ib_destroy_id_work(struct work_struct *work)
-> +{
-> +	struct rds_ib_destroy_work *w =3D
-> +		container_of(work, struct rds_ib_destroy_work, work);
-> +
-> +	rdma_destroy_id(w->cm_id);
-> +	kfree(w);
-> +
-> +	/* Matched by the decrement in this function. */
-> +	atomic_dec(&rds_ib_probe_pending);
-> +}
-> +
-> +/*
-> + * Bound the number of probe cm_ids pending destruction on rds_wq: each
-> + * holds a rdma_id_private, a cma_dev reference and an ephemeral
-> + * RDMA_PS_TCP port until the worker runs.
-> + */
-> +#define RDS_IB_MAX_PROBE_PENDING	64
-> +static atomic_t rds_ib_probe_pending =3D ATOMIC_INIT(0);
-> +
->  /*
->   * Early RDS/IB was built to only bind to an address if there is an IPoI=
-B
->   * device with that address set.
-> @@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, c=
-onst struct in6_addr *addr,
->  #endif
->  	struct sockaddr_in sin;
->  	struct sockaddr *sa;
-> +	struct rds_ib_destroy_work *w;
->  	bool isv4;
-> =20
-> +	/*
-> +	 * Bound the probe backlog: each queued destroy pins the cm_id, a
-> +	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
-> +	 * worker runs.
-> +	 */
-> +	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING=
-) {
-> +		atomic_dec(&rds_ib_probe_pending);
-> +		return -EAGAIN;
-> +	}
-> +
->  	isv4 =3D ipv6_addr_v4mapped(addr);
-> +
-> +	w =3D kzalloc_obj(*w, GFP_KERNEL);
-> +	if (!w) {
-> +		atomic_dec(&rds_ib_probe_pending);
-> +		return -ENOMEM;
-> +	}
-> +
->  	/* Create a CMA ID restricted to IB devices and try to bind it. */
->  	cm_id =3D rdma_create_id(&init_net, rds_rdma_cm_event_handler,
->  			       NULL, RDMA_PS_TCP, IB_QPT_RC);
-> -	if (IS_ERR(cm_id))
-> +	if (IS_ERR(cm_id)) {
-> +		kfree(w);
-> +		atomic_dec(&rds_ib_probe_pending);
->  		return PTR_ERR(cm_id);
-> +	}
-> +
-> +	/*
-> +	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls thi=
+Nack this patch and don't send patches like this anymore that tweak comment=
 s
-> +	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
-> +	 * takes handler_mutex, which the CM callback path acquires before
-> +	 * taking rds_trans_sem.
-> +	 */
->  	ret =3D rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
->  	if (ret)
->  		goto out;
-> @@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, con=
-st struct in6_addr *addr,
->  		 cm_id->device ? cm_id->device->node_type : -1);
-> =20
->  out:
-> -	rdma_destroy_id(cm_id);
-> +	INIT_WORK(&w->work, rds_ib_destroy_id_work);
-> +	w->cm_id =3D cm_id;
-> +	queue_work(rds_wq, &w->work);
-> =20
->  	return ret;
->  }
-> @@ -542,6 +597,12 @@ void rds_ib_exit(void)
->  	rds_ib_sysctl_exit();
->  	rds_ib_recv_exit();
->  	rds_trans_unregister(&rds_ib_transport);
-> +
-> +	/*
-> +	 * rds_ib_laddr_check_cm() may have queued rdma_destroy_id() on rds_wq;
-> +	 * wait for it before the module text goes away.
-> +	 */
-> +	flush_workqueue(rds_wq);
->  	rds_ib_mr_exit();
->  }
-> =20
+in the non obvious way.
+Steer your tokens to useful work.
+This patch is not helpful. Pure waste of tokens and human's time.
+
+pw-bot: cr
 
