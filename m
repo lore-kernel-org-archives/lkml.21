@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126632;
-	b=KPyJcQIPzRkn9MBDD5F3Zlu018mrqko976ojEQ4Lan2Zeit2b89x9Wq3T8cr5ATQZX27
-	 jDKVTM2Mus/VkKh8NAlQcx+q617mhAlLtdkxiYEipDmt3l3sD0Egrdv7Gw1FtuvRrpcO9
-	 2eof2dgFLpHTJp7L8VB7FP1fVMacXgedo2bMf+SnB4mXu9TL7Nqdbz9EEDo0xnNOgnWzj
-	 5XH2k9XIoxK2xtcPqbPWKlNzG/mhIeskDsAPZr0xcuSBIFMIluWWBULW1EaT3bTB0Pbqh
-	 r05s7BG/p+Tq9mUVoHcQn1Wm8vqS35TdDc7zFjts2O7BTBIU6fJs7AV7jlSVRWzjQ1A==
+	t=1796126645;
+	b=q/dgONPmlykZUz9PWkMRwvERC3OzVhhn5EY2zckl35nIe+7N2LXho69IXrZlv7QXFojI
+	 VOWCQRZA1mnb4nql866MtzoCRCb/u2hPXXQHro5Gt1tMzsTGvbIv7tkZG2H+tDQzgVl8c
+	 tPOUkehRDKalyooGBHCuVvo+okyhVSOdIt4LMvGeSNuOyJW7jZwDS2x5dW8nAqaG24fyM
+	 tVY0RPuUqo67wa55AT9QmfNhOsUBU7/xAINMh9ue5zkMonuB8bRB6Z9poX6VXsoDsrWhN
+	 VwTrGiRFoEtI3u7lMoUBi6wbvCjE7Lb4D+GZX6SVt//RTtCBXJiCQRZTK7OJejPActQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126632;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cc4T5n/8LX33z4hKplc8+24xsZKXnIhD0tejrMLfYU4=;
-	b=IUlajqCizbdS4s6rbjy1tiI8zbhEdETBlI7mx7Ovs4JsLifYS02pbth/HvPf2qjFhyPA
-	 MLCHqH0O5c7x9oAoliIHVHXwekASGJ9TlzeWKAIJm2RV27cnZvCukS9Ph1wdFd3MYnhaQ
-	 WPH6wvJf9uRz1E3Kx41g9wQ5fiTPpMO7AWoyJ5ZgF1e3EnWdjugdiTXVl9f87SZHBoYDL
-	 Z3fhQMnoFDaTl/r+NrkjNNyiir+yNONOVMHhRqYDv7vRvGw0Mk0rYH5IAak9+GYb7WN0Y
-	 ztCWnfml/z4ORf2CILN9CnBAFTUS1F6S/LWa0mwyc3rIzEV5Ly3YujlJkj0lANayj4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126645;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yzPR/fiocNkE92MuLr6NBcN/QTeh3EqhJLjLyiMlj5Q=;
+	b=TFIS5Wk0+CQhJQ8c+vCtdUcV20ysFD5HLIxyMRi/kWii75zss8FSwnDJrUYK6voqWKA/
+	 JTnQQUUekP1mqMPFj/JeJD8TJE2aEZ6PiWLtcihweRcitBz4gsOI44TQcGe2iVYNIfSLK
+	 pMtC3LzVKekwgvm89q53iHvWiY2/UhFx6ImkTX7tzxkWS+XFSCLtfD67lZHSNK7/isWgK
+	 8abDCde1qu15FgbOEBbPQ8iGSX0KeK0sZXB2kXp7AmZNQX00oz3k5P8+dw+a9lEQNwq9o
+	 o7ukUONfacTDbAcsRtNLpE9H1mDAPUNM3g6ozqBPupCWrMOkeOvCyCqqeg7/M7DIV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhEfweLP;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0CDC606A32C;
-	Tue,  1 Dec 2026 12:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0CDC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVQNovTp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7148606A31A;
+	Tue,  1 Dec 2026 12:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhEfweLP
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 682AF497;
-	Tue,  1 Dec 2026 04:03:47 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4F1833F871;
-	Tue,  1 Dec 2026 04:03:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796126630; bh=xgfuvZjvhmRoYG6o8Ln2PoWebmzKrhuzdrQtQlWXN7U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=dhEfweLPAHUqVXQ+eELQUjQbFonAza6/aJcqrIlzNubvmQ7GuJlg0yblHIOJGTl/q
-	 Dn5QTj8u13qoj/5zXvn5jf6fVaCehcMwoL6yTWc8xXjxl2KYoAyiT4oR041A8rDlZk
-	 o2SK1k4Iq9d5Nishy3/c/GRRvCCA5g3z2pwixZEw=
-Message-ID: <363b6dd1-a990-41e5-a207-e6492256656b@arm.com>
-Date: Tue, 1 Dec 2026 13:03:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TVQNovTp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985131F00898;
+	Tue,  1 Dec 2026 12:03:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796126645;
+	bh=yzPR/fiocNkE92MuLr6NBcN/QTeh3EqhJLjLyiMlj5Q=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=TVQNovTpdSfUA+U2/ntjqyOfW8yXS7hRbXCZnuHE21iwva2st5FuVt03bvtRHyyTA
+	 YXEnX2uGEWXRQEXsoBsSpftJB0mU88RpTSeRIXL+msx5AOpS3mTkqg+7QJ3kiEIUkP
+	 2Vg9MSFitDCVcrlikw3qfEFVC+xTrujvKeQu/LnFQ8gD/ZwbaUhru19hzA2tC8EttD
+	 HRN0TSw5OzAwbox/Z4ABJKVYq+eIHTFKMe77hQeaqdwo/ArqOI43WbQu6w/5HpkXI4
+	 GcNNJorGijAoPvduyDOOdFwRXLDCUYoUQbZuarYpeuu7/s3/vaJcQlWUws7OipT+8x
+	 fjMKRDI0sbFIw==
+Message-ID: <5466bb7e-d6d0-4a87-8b3e-e5532117a983@kernel.org>
+Date: Tue, 1 Dec 2026 13:03:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,355 +52,121 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
-To: rajanyadav0307@gmail.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- Paul Kocialkowski <paulk@sys-base.io>
-References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
- <20261128-k5c-dt-v1-v2-4-eac2647049cd@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261128-k5c-dt-v1-v2-4-eac2647049cd@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v3 07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for
+ folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130-dummy_ptxp3-v3-7-456081a8ed0e@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi,
-
-On 11/29/26 00:32, Rajan Yadav via B4 Relay wrote:
-> From: Rajan Yadav <rajanyadav0307@gmail.com>
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
 > 
-> The KickPi K5C is a Single Board Computer (SBC).
-> It uses an Allwinner A133.
-> Add a device tree for PCB V1.3.
+> Define (pgd|p4d|pud)_leaf(), hard-coding it to "false". Note
+> that it's missed to define pud_leaf() before, allowing architectures to
+> unknowingly overwrite it.
 > 
-> Features:
-> - 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
-> - the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
-> - HYM8563 RTC on I2C3 (PH12/PH13)
-> - power input: 12V jack or USB-C (5V)
-> - 2 USB-A ports are behind a USB hub, power switch on PL8
-> - blue status LED on PL10
-> - debug UART on PB9/PB10
+> Still use static inline functions (type checking), and while at it, just
+> use "bool" as a return value.
 > 
-> The values come from board schematic V1.3.
-> Checked them on the running board; register reads and the tests
-> (eMMC, SD, USB, RTC, LED).
-
-Thanks for the changes, compared against the schematic those look 
-correct to me. I checked the power supply rails, voltages and pins used.
-
-So with the empty lines before the status property removed (marked 
-inline), this is:
-
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  include/asm-generic/pgtable-nop4d.h | 3 +++
+>  include/asm-generic/pgtable-nopmd.h | 3 ++-
+>  include/asm-generic/pgtable-nopud.h | 3 +++
+>  3 files changed, 8 insertions(+), 1 deletion(-)
 > 
-> Not described yet:
-> - Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
->    this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
->    so left out for now.
-> - Wi-Fi/BT module on MMC1
-> - USB data on the USB-C port (not yet tested)
-> - RTC alarm interrupt
+> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> index 9a912545a7b92..019c3f074b771 100644
+> --- a/include/asm-generic/pgtable-nop4d.h
+> +++ b/include/asm-generic/pgtable-nop4d.h
+> @@ -22,6 +22,9 @@ static inline int pgd_none(pgd_t pgd)		{ return 0; }
+>  static inline int pgd_bad(pgd_t pgd)		{ return 0; }
+>  static inline int pgd_present(pgd_t pgd)	{ return 1; }
+>  static inline void pgd_clear(pgd_t *pgd)	{ }
+> +static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+> +#define pgd_leaf pgd_leaf
+> +#define p4d_ERROR(p4d)				(pgd_ERROR((p4d).pgd))
 
-For those peripherals we have bindings. The RTC int should be very 
-straight-forward to add (PB8 using &pio as the interrupt-parent).
-The USB-OTG looks interesting, we have all OTG-ID, VBUS detect and VBUS 
-driver signals connected, so could describe the proper OTG port.
-The WiFi chip (AW859A) doesn't have a mainline binding, but we could at 
-least describe the MMC port, plus the GPIO used for wake and reset, also 
-the power supply.
-But I guess this should be done in a follow-up patch.
+I think p4d_ERROR etc is gone now, so we should drop all of them in this patch.
 
+-- 
 Cheers,
-Andre
 
-> - display, camera, audio, IR, fan, battery
-> 
-> Suggested-by: Andre Przywara <andre.przywara@arm.com>
-> Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
-> Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
-> ---
-> Changes in v2:
-> - rebased on next-20261127; DTS unchanged
-> - dropped the AXP707/AXP803 explanation (Andre)
-> - corrected Ethernet note: v1 only discussed Maxio PHY,
->    now it also says schematic's RTL8211F (Andre).
-> - moved AI note below "---" line
-> 
-> Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
-> from board schematic (V1.3), KickPi's documentation,
-> vendor's device tree (only for reference values), board measurements.
-> For v2 it rebased the patch onto next-20261127;
-> ran dtbs_check, a W=1 build and checkpatch.
-> I reviewed the code line by line, ensuring correctness and purpose
-> of change. I tested it on my K5C board.
-> ---
->   arch/arm64/boot/dts/allwinner/Makefile             |   1 +
->   .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 228 +++++++++++++++++++++
->   2 files changed, 229 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-> index da39f02252d4..0176de509fb7 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
->   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> new file mode 100644
-> index 000000000000..ce977e9edbd2
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
-> @@ -0,0 +1,228 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "sun50i-a100.dtsi"
-> +#include "sun50i-a100-cpu-opp.dtsi"
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +#include <dt-bindings/leds/common.h>
-> +
-> +/{
-> +	model = "KickPi K5C";
-> +	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
-> +
-> +	aliases {
-> +		serial0 = &uart0;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path = "serial0:115200n8";
-> +	};
-> +
-> +	leds {
-> +		compatible = "gpio-leds";
-> +
-> +		led {
-> +			function = LED_FUNCTION_STATUS;
-> +			color = <LED_COLOR_ID_BLUE>;
-> +			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
-> +		};
-> +	};
-> +
-> +	reg_usb1_vbus: regulator-usb1-vbus {
-> +		/* USB-A port power switch, also powers the on-board USB hub */
-> +		compatible = "regulator-fixed";
-> +		enable-active-high;
-> +		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
-> +		regulator-min-microvolt = <5000000>;
-> +		regulator-max-microvolt = <5000000>;
-> +		regulator-name = "usb1-vbus";
-> +		vin-supply = <&reg_vcc5v>;
-> +	};
-> +
-> +	reg_vcc5v: regulator-vcc5v {
-> +		/* 5V rail, powered from the USB-C port or the 12V DC jack */
-> +		compatible = "regulator-fixed";
-> +		regulator-always-on;
-> +		regulator-min-microvolt = <5000000>;
-> +		regulator-max-microvolt = <5000000>;
-> +		regulator-name = "vcc-5v";
-> +	};
-> +};
-> +
-> +&cpu0 {
-> +	cpu-supply = <&reg_dcdc2>;
-> +};
-> +
-> +&ehci1 {
-> +	status = "okay";
-> +};
-> +
-> +&i2c3 {
-> +	pinctrl-0 = <&i2c3_ph_pins>;
-> +	pinctrl-names = "default";
-> +
-
-Please no empty lines in the list of properties.
-
-> +	status = "okay";
-> +
-> +	rtc@51 {
-> +		compatible = "haoyu,hym8563";
-> +		reg = <0x51>;
-> +		#clock-cells = <0>;
-> +	};
-> +};
-> +
-> +&mmc0 {
-> +	bus-width = <4>;
-> +	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
-> +	disable-wp;
-> +	vmmc-supply = <&reg_dcdc1>;
-> +
-
-Same here, drop the empty line.
-
-> +	status = "okay";
-> +};
-> +
-> +&mmc2 {
-> +	bus-width = <8>;
-> +	cap-mmc-hw-reset;
-> +	mmc-ddr-1_8v;
-> +	mmc-hs200-1_8v;
-> +	non-removable;
-> +	vmmc-supply = <&reg_dcdc1>;
-> +	vqmmc-supply = <&reg_eldo1>;
-> +
-
-drop empty line
-
-> +	status = "okay";
-> +};
-> +
-> +&ohci1 {
-> +	status = "okay";
-> +};
-> +
-> +&pio {
-> +	vcc-pb-supply = <&reg_dcdc1>;
-> +	vcc-pc-supply = <&reg_eldo1>;
-> +	vcc-pd-supply = <&reg_dcdc1>;
-> +	vcc-pe-supply = <&reg_dldo2>;
-> +	vcc-pf-supply = <&reg_dcdc1>;
-> +	vcc-pg-supply = <&reg_dldo1>;
-> +	vcc-ph-supply = <&reg_dcdc1>;
-> +};
-> +
-> +&r_i2c0 {
-> +	status = "okay";
-> +
-> +	axp803: pmic@34 {
-> +		compatible = "x-powers,axp803";
-> +		reg = <0x34>;
-> +		interrupt-parent = <&r_intc>;
-> +		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-> +	};
-> +};
-> +
-> +#include "axp803.dtsi"
-> +
-> +&reg_aldo1 {
-> +	/* AVCC, PLL and DRAM 1.8V */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <1800000>;
-> +	regulator-max-microvolt = <1800000>;
-> +	regulator-name = "vcc-pll-avcc";
-> +};
-> +
-> +/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
-> +
-> +&reg_aldo3 {
-> +	/*
-> +	 * Supply of the PL pin bank. It is not given to r_pio as
-> +	 * vcc-pl-supply: the PMIC is reached through PL0/PL1, so r_pio and
-> +	 * the PMIC would each wait for the other and the boot stops.
-> +	 */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <3300000>;
-> +	regulator-max-microvolt = <3300000>;
-> +	regulator-name = "vcc-pl";
-> +};
-> +
-> +&reg_dcdc1 {
-> +	/* SoC I/O, USB analog, eMMC and SD card */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <3300000>;
-> +	regulator-max-microvolt = <3300000>;
-> +	regulator-name = "vcc-3v3";
-> +};
-> +
-> +&reg_dcdc2 {
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <810000>;
-> +	regulator-max-microvolt = <1200000>;
-> +	regulator-name = "vdd-cpux";
-> +};
-> +
-> +/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
-> +
-> +&reg_dcdc4 {
-> +	/* VDD-SYS, also used as VDD-USB */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <950000>;
-> +	regulator-max-microvolt = <950000>;
-> +	regulator-name = "vdd-sys";
-> +};
-> +
-> +&reg_dcdc5 {
-> +	/* DDR3 */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <1500000>;
-> +	regulator-max-microvolt = <1500000>;
-> +	regulator-name = "vcc-dram";
-> +};
-> +
-> +/* DCDC6 is not connected */
-> +&reg_dcdc6 {
-> +	status = "disabled";
-> +};
-> +
-> +&reg_dldo1 {
-> +	regulator-min-microvolt = <1800000>;
-> +	regulator-max-microvolt = <1800000>;
-> +	regulator-name = "vcc-pg";
-> +};
-> +
-> +&reg_dldo2 {
-> +	regulator-min-microvolt = <1800000>;
-> +	regulator-max-microvolt = <1800000>;
-> +	regulator-name = "vcc-pe";
-> +};
-> +
-> +&reg_eldo1 {
-> +	regulator-min-microvolt = <1800000>;
-> +	regulator-max-microvolt = <1800000>;
-> +	regulator-name = "vcc-pc";
-> +};
-> +
-> +&reg_fldo1 {
-> +	/* VDD-CPUS */
-> +	regulator-always-on;
-> +	regulator-min-microvolt = <900000>;
-> +	regulator-max-microvolt = <900000>;
-> +	regulator-name = "vdd-cpus";
-> +};
-> +
-> +&uart0 {
-> +	pinctrl-0 = <&uart0_pb_pins>;
-> +	pinctrl-names = "default";
-> +
-
-no empty line
-> +	status = "okay";
-> +};
-> +
-> +&usb_power_supply {
-> +	status = "okay";
-> +};
-> +
-> +&usbphy {
-> +	usb1_vbus-supply = <&reg_usb1_vbus>;
-> +
-> +	status = "okay";
-> +};
-> 
-
+David
