@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119684;
-	b=z5EUtiWe6aounBvW4c6wM0o3M0Xu2UBmhtc/iBEqtK27nIEjUNRzRhd19CINWnpWzPCq
-	 nkzrr4HqLTYn+yjOnbEdBtNLlk8Rlg/9Pi9XsSIBfqDAWeJJynAny0shBiqd9I08mFoFZ
-	 6BSt68vxqeSOHPieAdFS31g8oU+xkSTL+Ccci8Tv09JZ7PKDmD16OIz8WUH3VBYYqg4vw
-	 jZxdKdpnQmcXAUj6uCp2Iy68kocpkQacIbLS4TZkXicBOSfmO38JzYjIo9qYUE3Vjnowe
-	 sBRRV9rE4H0yI5obCOvZQg5OUt1hm35xIUldxw121Wml93mVkB8OJs7+7JLMwnS8XXw==
+	t=1796119705;
+	b=vPhEzDtVGOjxU9QIkN340P2DAIcftDdliPrrNV5sm/Ma4Na6d0FfFjFBlTQe57DzoFm+
+	 5F2YGMXO4WemANHXu1ejUXyTQT+o2BD7ltkhQQI4cfNjb5G88anF+AMCMFTndskF+IoDM
+	 aca+A5QPhPQcMYOl07dANrs+LWm5ET39DNH2Y33zhtV0C2n573O9eHh7Ic5hJrw7cndwe
+	 qDZexuhCPQEVmr713HXGbf+Ogko/zAoZh2VVq+6ag9A/EzggXR/Vzytvthu5vXGBf4jfQ
+	 W1tMmcvocsqqs7e2iSnr5d4BvLyVnT+kQ+JNeLEKRXk3YmTWiYMHRiqhavjq/ialMLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119684;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
-	b=fK01OEIUgtiFTN6BYsNyD5Hw8GRxfLaMOt1bcqrJviapa+GxLt/Y5TYeNBa3PFOZja2p
-	 hGSywqSQppbqUlffVhpOk4UApHPDG6ltupu2IU5TxEF6orW6luSke0YkFxH9LF6gY9n1E
-	 2poc5JRo6dzVHsiiKe4Omuo5c6OKHHPum8QsJBSiK+m1n6uxPp7Cuoa2XUttJX3T/iCKX
-	 WOBkRXFGogytFhc1E62CNIvkwCfrst4iwWspBTrwXflHEkEm/wiTEiQ8o4MOHanMiYk0j
-	 lSMGqV0QH8bugSH2m3g1I2zxTfH2mlLzvkPOk0qclNAuDnpw9Hyg2r2v3gE62o6zdEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119705;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kLDDkCPIF1oLGF/k34ctVE5+qy9QEFnfAXqf1etq86k=;
+	b=xv6I/0c0jSeqYyHSRljoPSqQRL105Cdq0ea0ORS9SttCGmJ9xnm9ZAa4iA0bIsSq42GG
+	 ynxOO4RYogBn1zHGNbxLVhnF7FDp18XO1V0HIaQ9Xhq2Ghf2/qZ+NjvOpJDs143e3WHYG
+	 h56T4K9IoCTPsDPhygcVSWChYx8p5IbrtieE0hd0ymbrn4WDrjEtu228n7lkGw4treE0W
+	 0rQLTNJs3U7L8hjv07JwcYJnusCmHskgTK3Ay7av3hCKRcDx1QM9LHsHRD4/p1E7O4Uch
+	 hqpCSAuX3RTJaAqPCc7jZzyfGsqMZR4XNU+i3mcuBi5/ag6tvWZvn1Q3TELBDsr55EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX+4NSLK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD374606A31A;
-	Tue,  1 Dec 2026 10:08:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX+4NSLK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4131F00A02;
-	Tue,  1 Dec 2026 10:07:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119684;
-	bh=dXBYxupmoM4LAzynHVbaItMfTx3JjoSsZCKKpqu7Ad8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RX+4NSLKhy98ANbCUxMLsbdpBmS1pbDtOPG5/t/uRiEh86Zn/yeLRDbncUFXfJY1A
-	 Nfje9x1XoETv/7SnUdJ+cAf77zzVNVoVjj+kJiGHnlSDzW+Cpp+7lsRM6lwJnBk+qL
-	 plLg3Ilyo3U8n9fJNgwtGG6eJ/3WgKUz9qDd9zT1ZASx/U7EqMrK4+pT90yrjKF2oU
-	 8k3DhNgFaNIRHu93Xcpe3M7TpfP/5Md/GLGrpDk8E1yN+4FKVXZyDzDFU9nRzJxF+c
-	 k2dwitON4b7X89DincsY2LlJE3yrCj+pvS+YvGcQexFoqDL0q2tcT3msjrUZQCWGqH
-	 CXa0OzdpzKl1Q==
-Date: Tue, 1 Dec 2026 12:07:53 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
-	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
-	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>
-Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-Message-ID: <aw6cebqic5fw57Uv@kernel.org>
-References: <20261125120301.223907-1-pankaj.gupta@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11B5606A329;
+	Tue,  1 Dec 2026 10:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11B5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 2D5D5C27;
+	Tue, 01 Dec 2026 11:08:21 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id E6E4A6018CC7; Tue,  1 Dec 2026 11:08:20 +0100 (CET)
+Date: Tue, 1 Dec 2026 11:08:20 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof Wilczy??ski <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
+	Frank Li <Frank.Li@nxp.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+Message-ID: <aw6clF7BdEESiMHc@wunner.de>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
+ <awyT2eWWL12bLxcH@wunner.de>
+ <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,72 +69,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261125120301.223907-1-pankaj.gupta@amd.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
 
-On Wed, Nov 25, 2026 at 06:03:01AM -0600, Pankaj Gupta wrote:
-> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
-> memory bitmap before the command line is parsed. memmap= and mem= edit
-> the E820 table only afterwards, so the two no longer match.
+On Tue, Dec 01, 2026 at 10:08:18AM +0100, Paul Cercueil wrote:
+> Le dimanche 29 novembre 2026 à 22:06 +0100, Lukas Wunner a écrit :
+> > Why is it necessary to lock rescan/remove for a reset?
+> > This looks wrong.  I suggest removing pci_lock_rescan_remove()
+> > from pci_host_reset_root_port().
 > 
-> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
-> touch a memmap= hole, which is not mapped, and crashes the guest early
-> in boot. TDX accepts by physical address and does not fault.
+> Manivannan said in the v7's cover letter:
+> https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc25ab@oss.qualcomm.com/
 > 
-> Making the bitmap follow these options is not feasible in current design,
-> as a unit cannot be half accepted. These options are debugging tools,
-> so document that they are not supported in confidential guests that use
-> unaccepted memory.
+> "Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset() as the
+> device could be removed in-between due to Native hotplug interrupt."
 > 
-> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
-> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
-> ---
->  Documentation/admin-guide/kernel-parameters.txt | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
+> On the pciehp side,
 > 
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..d0e9a2c7dddb 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -3930,6 +3930,12 @@ Kernel parameters
->  			in above case 3, memory may need be hot added after boot
->  			if system memory of hypervisor is not sufficient.
->  
-> +			[X86] Not supported in confidential guests (SEV-SNP,
-> +			TDX) that use unaccepted memory. The unaccepted memory
+> pciehp_unconfigure_device()
+>   pci_lock_rescan_remove()
+>   pci_stop_and_remove_bus_device()
+>     pci_remove_bus_device()
+>       pci_destroy_dev()
+> 
+> So if you don't get the unscan lock in the reset path, which can happen in
+> parallel, you risk a use-after-free.
 
-Pardon my ignorance, are there confidential guests that don't use
-unaccepted memory?
+The proper approach to avoid a use after free is to acquire a reference
+on the pci_dev which is at risk of being removed in parallel.
 
-> +			bitmap is built before the command line is parsed and
-> +			does not follow mem=, so memory that is no longer in
-> +			the memory map may still be accepted.
+E.g. in drivers/pci/pcie/aer.c, add_error_device() acquires a reference
+on the error-reporting device and that reference is released in
+aer_process_err_devices().
 
-Do we need the details about the unaccepted bitmap in the user facing docs?
+It's unclear to me which device you expect to be removed in parallel:
+The Root Port?  That can't happen via pciehp.  The Root Port sits at
+the top of the hierarchy, there's no hotplug-capable port above it
+which pciehp could bind to.
 
-> +
->  	mem=nn[KMG]@ss[KMG]
->  			[ARM,MIPS,EARLY] - override the memory layout
->  			reported by firmware.
-> @@ -3971,6 +3977,12 @@ Kernel parameters
->  			Example:
->  				memmap=100M@2G,100M#3G,1G!1024G
->  
-> +			[X86] Not supported in confidential guests (SEV-SNP,
-> +			TDX) that use unaccepted memory. The unaccepted memory
-> +			bitmap is built before the command line is parsed and
-> +			does not follow memmap=. A memory hole can crash an
-> +			SEV-SNP guest early in boot.
-> +
->  	memmap=nn[KMG]#ss[KMG]
->  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
->  			Region of memory to be marked is from ss to ss+nn.
-> -- 
-> 2.34.1
-> 
-> 
+I guess the Root Port could be removed if the user exercises the "remove"
+attribute in sysfs.  But again, the right way to protect against that is
+to acquire a reference on the Root Port.
 
--- 
-Sincerely yours,
-Mike.
+But maybe I'm missing something and you want to protect a different device
+than the Root Port against removal?
+
+I've gone through the review feedback to v6 of Mani's series and I don't
+see anyone reporting a use-after-free, so it's unclear to me why the
+pci_lock_rescan_remove() was added in v7.
+
+Thanks,
+
+Lukas
