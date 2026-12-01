@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120486;
-	b=Vf8c0nD5/YAtZODVn+nG7bg/WOjwCHrR1kVb0ielHER82hcrgPzGZz9IE+I0paO7Fkux
-	 iRgCMQ3AW3jG50Nu8+ecXaBPslpTzYMV7bRrLV4O3k+ulF86FEdLWLQ3XIxxaTEIRTudz
-	 YfbdkAbO8M8LDGOiuax+fzq2CKPKWpZUoOnOym2XJyV23J7UVX7BbUTKvAcXC2H3x5ohr
-	 +PjTiFBCUucTKWeJ0Zt3iPJMJsBvMPvHTGxgdkl5pIkQ1bKDxlUQ2TlW9GKNBFZgFIqUS
-	 YCZ0Se6AvcL9j6V9IlTpPEO4f2BexCCsykRrsNGYwX5Y9uGm1nAYpyIYrwwdf2sDm0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	b=FeJwPxzfFwKtyW+poGbQzvpnLCz+BuUdq3S2Xb11W2Mc999AIw9UkmrLB9HRfDdyw6bV
-	 3tM1cI4+5F5kr8Ea8q3nx3p4cJWsjnyoCP3er3EMMJ9sIx/sWn7an55YEd1M8pwJT7kpA
-	 v1MMhObn5yBcyx8Sj5VttBN+CjwZ8+O+/B3NsokWcENX2t9A7k8n/a8PPgtNrJk3zR36j
-	 Va9tY1P0Y4wOmtDl0Q/XyLLSYJ+hHmIRO9mmtGgAeK9pAz//oQdBNoWb1rCixGach7xha
-	 +QXGkyWo6qem/EBhGQCmaqV5eGw0XWirqBw0j0lcI8tNtCAxUzQDRDZ9JLUUC7c4GAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9871B606A31A;
-	Tue,  1 Dec 2026 10:21:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120486;
-	b=hKJUiDUO4yiOtashhU1kfPeTndHfz6ts/LpoN+dRzROOk9+i1XFqnVvu6MI2s41Dn0HC
-	 km8xdpZecZojAUc9nP6G17Ck1a91UeZw2cxVjnDPFH5GPmZW62KzA/B8Fv32nhHdDn2Nv
-	 Vd3LqLq7JLVWmbDWHoln7oIIrigYPpEM1htUHvIfL6lEejq+xnWnvb5bm1zin1O8BHsy5
-	 HCbQNcMHU7pJ78I4hwhWEcWjsNhnnQe51n8TavZy6F8LBoi2dWPivA99APMHipOT4g7ZW
-	 TJcieVBOoroirtXzUncMAbIKnpw2p9UceDAE75Lvvsbn1vlVQrjAk9ewnfWgAHLU0tQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120486;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	b=eMPDm4W34uTMgpqJrrPEhqjH9EL2KSoM5OD7PdZPbpFvAgfciGEMfUpxXEurFpYI3dBC
-	 cBNSiHWl37DxYdpwsmAiQO/OJOtl3hTwRyRf0ztIWzOvodzPYitYOuS22sTuMbkOzvPy2
-	 hjz5eeULW3F7Hwr3GW1oLkJTeukP3zUZq9KVRH4BqC+g4+giUvtpD1EGy3vvnSfKNBkSL
-	 XbRFlKPtDRIvVBlTLoZYg+5M0WZRRg1SAyFZji0hpJSHk+esM6TDD5o+Ycxnw+vr5KvfP
-	 dOoxqNi6cxPpVuPHSt6TNKda6Pfo+7N1S+VpAC9AWTB+JQ6Q3Rw2Vn77GYIte0y5z5A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796120500;
+	b=OPhLbV2L/DhyyvEbQOHamljZhmjf1K8tvbW8CUsg8ORAx5J/dA73zTatUU/xobhAvmWS
+	 M8e6lDXZuTZ+tWak9tvmqD8DqmKNGs6NBUomOJyyZsLfeW08vKH7LvEXbFrv2LiQ/lANM
+	 DDGtM12KkvsQAizRjYPE2ntcMGP4ozGW2puae5cVAX78Lzm5UCHhOT7JHxlmWyp+dElHj
+	 oRDvm87NK6tvioMMMBR68pF9XiF4bvnGcpLliWbX9iekCAa6mNJZrq2EyfJN5ZEU5+i5B
+	 2eGMiiHmoCQI+IjdDbOv0SSM1wxWxNtMugIpyDHtpOTU9oCxw2zUQl0FyZKlnZbhqRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120500;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
+	b=FwUG8ggvwdfQj+z3Xsw/nXsyJj7aaQPVUkhBfZOIPWazqlgGWExTM+7f9Qsf+vdz/+9a
+	 BeJRsgZNbpT+hOa7348+g/U49xLc/SRFS5PGDHyoX6T1lbChX1HP6w6SlrbGeHzGLyjM1
+	 baCgCc+QIESis4m1GfZfcQcm3rLo+rpxx1QMIORET/Qc9eUnJm9Do6yn4VkDHIcmInSOW
+	 sqI6Yu0kTiPq0pW25sCFXGRfhZ0//WtH/2t5KxGzDEQVgKlU1w6170acH1DhflCYXF6wP
+	 67KaWLLFXyJ/B/pbuFhJErU8RWC9l7N/V9zBXrXzNKHL0GlAG/NhB33CNdHWYva4n+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ECF5D1F00924;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6BB606A31A;
+	Tue,  1 Dec 2026 10:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C6BB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0H9h7v1W;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1K6nSqjj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=X9Z03d0A;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=BOYSJOAw
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 97C541F38C;
 	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120486;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=g+hJLbNQvQCaajPELhGvEbOfvfqP3ybwLRmvAzLUNWpG3eSoUAQA77MFrbDakNOwD
-	 CCs0iEbHa6u8uDBzkeNG1dT79+aF4eYGbKwDIa2y1Wd85fdkmokBkLUrMlrlDq0rpr
-	 j0H44EMBsgNjdSj4V4o1U4yOBEYWg44NgAG4zw7rqAno8QUI0r4auSibB6Uc8ElUZH
-	 3SOa9WUDR4mJI6f3cKFF/bsjCMpzZmBs17QcLJZ261OmFiQ1YyPZSpMNNyXE+TJ60P
-	 lhla5LkuifxW7Km5nVQHJOGah9qvckXkTojo23DszW3hqUhYad1YeMTRrLwDDlN8MY
-	 1F9XS3nKiZQ1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CEA94ECEE;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796120483; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
+	b=0H9h7v1W6c4iZ4wB6VpnpQF3DrFHdR42Pg3YximoteH+IzMy+k8ojQDVrD+eXy3/jkyV4m
+	e3xvLdG7SUfWCjfBVgCmwGjt2Dl+kXWc8UUp3ELUZhZMvyS0dkkTceglfhg75C5q6OHtce
+	1XtFyBo+fp5H8ail0tjbrnuO2mtv1RE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796120483;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
+	b=1K6nSqjjJ7XJqVbuxxQtj7MUdkonpBPuHBde0sg2YbRGW4CkLxGuY1+WZW9c6j2A0cCRjl
+	z/rwPdyVOJOKYuDA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=X9Z03d0A;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=BOYSJOAw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796120482; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
+	b=X9Z03d0A4OYNvPfAWpIknwRJB9T7zqMyTQqm4PFeuAXljCp/HQjvSxBV6BbxmmxmspzJxs
+	iJXrkFxaBzPqotPqTSz/aWKhMjwXey27wevuZINGUu+w9Ddn+rGKy5DvabimpI4fq0pe7M
+	JBLOeyRgIOVa0ik6z8waTeyOTyz+GVY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796120482;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dI9Lk78fpdmWVaJVS2KvtWI+BRn8W2XZX8K9GzTe7aU=;
+	b=BOYSJOAwXO7gNQOO1EgjiLLNRKS9OEYcYrWPiRv9KACMbyOnLeBbP8AjVSihT8qO3t9FUn
+	EJ1418WEaOURy0CA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 49D03134E9;
 	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:21:22 +0000
-Subject: [PATCH v2] media: verisilicon: Only accept formats of the queue's
- kind in TRY_FMT
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id UfgeBKKfDmtmRwAAD6G6ig
+	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 10:21:22 +0000
+Message-ID: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
+Date: Tue, 1 Dec 2026 11:21:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,86 +108,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-hantro-fmt-role-v2-1-58da5029311a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TW2YgVO/ofhAGULa4CatjYaw
- r9b8OzxTWbeLODJMXmosgUcRfZs5wTykIEemrkn5C4xyJNUQgiJKQzOopkCOjsSXvNz18i2LLR
- uIa2ejgy/d+O9/rF/tQ/SYdNsjYF9sO6zX0ax9f7bo0CBdClVp0xeyMLc+qnh8ajtBPW6rl8P0
- cNIwAAAAA==
-X-Change-ID: 20261112-hantro-fmt-role-743da2b98ccb
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120482; l=2238;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=6p1bUOCNg76TSkeJYV4Vwte60DXAbVLia6SQlVHZl5Y=;
- b=qXl6x6O7TdKNthO/Y5Vf2qyb+pPfipRBgkhqWGgRmg5Y7hUcksrXsotMbV3spsH2vpx2KPtSW
- XC0BKjtiFsJBMGPZDt2somhOfb4caavwLDIj31UVPFRVFeCcWQJEVBA
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
+ secret
+To: Martin Belanger <martin.nvme.dev@gmail.com>,
+ Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
+ <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
+ <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 97C541F38C
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[20];
+	FREEMAIL_TO(0.00)[gmail.com,kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,suse.de:email]
+X-Spam-Score: -12.00
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 11/27/26 3:35 PM, Martin Belanger wrote:
+> 
+> 
+> On 11/26/26 09:12, Hannes Reinecke wrote:
+>> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+> [ ... ]
+>> -     }
+>> +     } else
+>> +             count = sysfs_emit(buf, "%s\n", key->description);
+>>        up_read(&key->sem);
+> 
+> In my reply to the v6 cover letter (Nov 25), I asked that a read of
+> dhchap_secret returns the key serial. I would like to change that
+> request.
+> 
+> libnvme reads dhchap_secret and passes the value back on the next
+> connect. A serial in dhchap_secret would change what existing user
+> space gets from this attribute. Showing the description, as v7 does,
+> is fine there: the kernel accepts it on connect.
+> 
+> Could v8 add the serial as separate, read-only attributes instead,
+> kxchap_key_serial and kxchap_ctrl_key_serial ("%08x", like tls_key)?
+> NVMe Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP, so new attributes
+> could use the new name. libnvme can then use the serial, and it can
+> tell from the presence of the attribute whether the kernel supports
+> keyring keys. Today it cannot, because dhchap_secret= takes all forms.
+> 
 
-S_FMT accepts a raw format on the coded queue. sizeimage then stays zero
-and REQBUFS hits WARN_ON(!plane_sizes[i]). Use the default format instead.
+Grin.
+We have been there before with the TLS keys, and found that using
+serial numbers to identify keys is really a bad idea if you want
+to store it in a configuration file.
 
-Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261110-hantro-jpeg-enc-fixes-v1-0-fc4dc7e985d2@gmail.com?part=1
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Sashiko listed this as a pre-existing problem in its review of the JPEG
-encoder series (Closes link); this patch does not depend on that series.
+The plan is (and was, before someone asked me to change it :-)
+to have the existing dhchap_ctrl_secret and dhchap_secret to
+return either the encoded from (if it was auto-generated) or
+the key description (if it was pre-provisioned).
+And there's an additional attribute dhchap_key and dhchap_ctrl_key
+which will display the key serial.
 
-Orange Pi 5 (RK3588S), 7.3-based kernel, unprivileged user in the video
-group. Before: S_FMT takes a raw format on the coded queue of the VEPU121
-JPEG encoder and the VPU981 AV1 decoder, and REQBUFS logs the warning.
-After: both return their default coded format and the log is clean. The
-coded format on the raw queue was not exercised. media next: build only.
+To honour you original request of not allowing to rotate
+pre-provisioned keys we could return -EBUSY (-EINVAL?)
+when someone writes to dhchap_secret / dhchap_ctrl_secret
+of a pre-provisioned key, and allow writes to dhchap_key /
+dhchap_ctrl_key for pre-provisioned keys.
+That should cover everything I guess.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-message; I reviewed and tested it.
----
-Changes in v2:
-- Shorter commit message, code comment dropped. No functional change.
-- Link to v1: https://lore.kernel.org/r/20261112-hantro-fmt-role-v1-1-e596d6f4828f@gmail.com
----
- drivers/media/platform/verisilicon/hantro_v4l2.c | 2 ++
- 1 file changed, 2 insertions(+)
+And, of course, naming can be changed.
 
-diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
-index 8d9545423c65..65eae7293f2b 100644
---- a/drivers/media/platform/verisilicon/hantro_v4l2.c
-+++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
-@@ -337,6 +337,8 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
- 	vpu_debug(4, "trying format %p4cc\n", &pix_mp->pixelformat);
- 
- 	fmt = hantro_find_format(ctx, pix_mp->pixelformat);
-+	if (fmt && coded != (fmt->codec_mode != HANTRO_MODE_NONE))
-+		fmt = NULL;
- 	if (!fmt) {
- 		fmt = hantro_get_default_fmt(ctx, coded, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
- 		pix_mp->pixelformat = fmt->fourcc;
+Cheers,
 
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261112-hantro-fmt-role-743da2b98ccb
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
