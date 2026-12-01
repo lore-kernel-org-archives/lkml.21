@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148442;
-	b=p2fnKIHuChOpvobfHHjUU7alp61b0y9E6oyZmPWOV7yS6Z0UX3fE+333w6huQurbSS6W
-	 wufAVYJ1gfmXft9M3buNl3xaZobru2DQ8hNNBEptdm4GJWt1+kB3wUERo7Y5QF09VNqv6
-	 RTuQKEIY4G3LuUvMWsqt2cNXMt6vSzJiysAycp7enie7EhmwwrylJ+bjwu9t61YeOw2FA
-	 G14f1Z8vMt26i64fg3xwbqZnh3l+eCvEDmSPMHh7vlNHFghgrCRsUfhOKzlyMwzAG0c98
-	 XeIEo89m7uagkb4gG2zIWPFEK5egODdtdza6zJ2HR/VYK6XmLeB9vOmln8wQiyqAlQQ==
+	t=1796148440;
+	b=gW3bN7BKpRKHh3kV60OempfjKI016ZzAgXEIwzLy8NnzQ9zS6a23S/erJCuj51Ry4sxz
+	 m2xHw0WGS4UCmT9qvxOKyAyrlthsDJ2aVXFBHGTk2xP36pj7ool3cKoY845NWv146Z1nj
+	 PH+VSdbgnQ7au8aqH9o5YzJC505H8/qtPF3c8/6Uqe43n2/U+VLDz6m/vq/FZM1U1UNA/
+	 2aqXj4vyapFgA6D7VPkHz7rdJfzVdaOk8S6EA7aVhsKJXpNejAoD8MGzAh34WFzfzc8zR
+	 zOWGkAaXqhM1+NuoT/vrHXzZ/ioE6IJfj3N97ImII2OQWWfLKcESSa3BS+AyUaCf1OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148440;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=4BK0ERxV7qZBBIZ1vUIUgBzV493XS/JfuybR0Bx8w6Q=;
-	b=AxHxweI5tkRHiY62Kob8GIrD+JodhTMnOz49Dw7LKFdiEVIqAynlixRLxXRrUF3Jtt9x
-	 7m6HMRNGZXGeA10JI2B1k2FHQfZBWv9Wyc9hZbHgdH0L4or49/zlLbCkO9gkeqJpIk5yS
-	 KN4yShPZRsyDVFDwC0D0Vu+Gs1ITV+GFr9lia3SXiY0mtk8uA+RgFnK/GbAPAX8bckdtE
-	 wRKFfEYQEzTzbv41y8wYCVPDw956R9AXr+J+NOyA0T4z+OUgWOI3uqAkCYGv8z0D231J4
-	 /oGDW6jLbqX7msHOmZwItpcpnmnmKJ5DhktlK8zsCD+mO9DZA+g1Ee0JIRFI7Y3ziwg==
+	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
+	b=XIh3D5os4N/NOkS05v8MBKdZie5XUPY4sqi70KN+lTwhs4gSTL0Oi31k6L5Ri9zb1QMi
+	 IEWrpBbotwhQuq6l8E0ZoD1Ey4v/2It3xUgdgh+24UY7MmLl+/SF91BYabSRVJhULoLfv
+	 lizJWUdx+IQqbSN1h4cxnNGSPTN8byzpLSulbpZB3C0zWMZu5yFIKBK7hB9bAQzL007uQ
+	 BOwoCEE930EMWtVYa/rfQp3CFPDD0ymnQA7dU0OQkRB9P+puSE7xfdGz8SP9ivaUOf5aB
+	 rYBBrqCMnoqhcBYvRGQQ6YRn7CW8p62rgT8Ce/5xdJ7vNuQpnIcyeRDXXj1RZyvvaIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVjmQ8UM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E56606A333;
-	Tue,  1 Dec 2026 18:07:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVjmQ8UM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6721F000C1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777F0606A320;
 	Tue,  1 Dec 2026 18:07:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257551F000C1;
+	Tue,  1 Dec 2026 18:07:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148441;
-	bh=4BK0ERxV7qZBBIZ1vUIUgBzV493XS/JfuybR0Bx8w6Q=;
+	s=k20260515; t=1796148440;
+	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QVjmQ8UMsaOsNZKonbWN5EjYmmQr3sFtJwND4jutMOokN1NihFSGAr/+1CryLMw/G
-	 /KvW71nAzdoD6ciF8ZOe5K47C2hryeMGabxLbnNBLE79ChdMzPjay7pRWlDA9yjwBZ
-	 daS3YGXRHbj9jfxxRbBU8DwEYIPACWnsb5CkSwXL0qdGYVq7qMHIuyICT9V3LI0/65
-	 FAU63Bbfc5RO4EmB0BhwlxtNVjDNGDpcQmgWIVA9MJIwt0Ha3Zs6j4rCvU8K1nwWhw
-	 qqJbCm9mGIBYy0nXeUWmVEX3bcA2MrN+8sdHZJdq7sllcFz6TNvptH3pAHb/HGT2zM
-	 UUc0YUnjHK2fA==
-Subject: Re: [PATCH net-next v2 2/2] net: stmmac: Add glue layer for Synaptics
- SL2610 SoC
+	b=CDs9zlz07s7mMzAR8n7lAiituyM5pl8YVxWgXE+A813hM+/ujL5qDZS/BM0+kyH5v
+	 jiu+97731+7UjsFarxBijxrZJVj82FpnAP7bq6Ox1s8MZVV3iWIXLFsupFtM/EbhxF
+	 887/PVmocwWWctbpnCikMteGbPNTF5Cvy1VMaz+bQI7zxSOV234t8KZ/aQv9vucv1Y
+	 ogZv+H9O2frg2BdNfM8xwlzd02uvR0gW0NTgVtH5jcIgK/cg/PX4wsFjMoTeRMgpTt
+	 6vqqCQKE9MRjyTYJFMi4+ehm+2mSTO4LOFNw2N+zge0QglPpDf9aZCDoakEX3FFVDs
+	 cxju440+XMZGg==
+Subject:
+ Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
 From: netdev-bot+sashiko@kernel.org
 To: jszhang@kernel.org
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
@@ -51,11 +51,11 @@ Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Date: Tue, 01 Dec 2026 18:07:20 +0000
-Message-ID: <179614844025.3146.16119972185095747974@kernel.org>
-In-Reply-To: <20261130165639.12839-3-jszhang@kernel.org>
-References: <20261130165639.12839-3-jszhang@kernel.org>
-X-sashiko-severity: Low
+Date: Tue, 01 Dec 2026 18:07:18 +0000
+Message-ID: <179614843869.3146.7643212432340611203@kernel.org>
+In-Reply-To: <20261130165639.12839-2-jszhang@kernel.org>
+References: <20261130165639.12839-2-jszhang@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,88 +68,189 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] In drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c, the default
-  branch of syna_dwmac_set_phy_intf_sel() calls phy_modes(phy_intf_sel).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The binding does not say how the RGMII/RMII transmit clock
+  follows link speed.
+- [Low] The example in
+  Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml cannot be…
+- [Low] The 'syna,syscon' property does more than its description says.
+- [Low] The binding defines 'resets'/'reset-names' (lines 56-60), and the
+  example wires a dedicated SoC reset line (RST_SOC_GETH1), but neither…
 
 --
 
-net: stmmac: Add glue layer for Synaptics SL2610 SoC
+dt-bindings: net: Add Synaptics SL2610 DWMAC
 
-This adds a dwmac glue driver for the DesignWare-based GMAC controllers
-in the Synaptics SL2610 SoC. It sets the PHY interface mode and the
-MDIO master select bit through a syscon regmap.
+This adds a DT binding for the Synaptics SL2610 integration of DWMAC 5.20.
+On this SoC the PHY interface mode and the shared MDC/MDIO routing are
+controlled through system-controller registers. The patch also adds the
+compatible to the common snps,dwmac.yaml schema and adds a MAINTAINERS
+entry.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
 > new file mode 100644
-> index 0000000000000..0bc4406065847
+> index 0000000000000..eaa8b86dd358e
 > --- /dev/null
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
 
 [ ... ]
 
-> +static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
-> +{
-> +	struct syna_dwmac *dwmac = bsp_priv;
-> +	u32 phyif;
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
 > +
-> +	switch (phy_intf_sel) {
-> +	case PHY_INTF_SEL_RMII:
-> +		phyif = CTL_PHY_INTF_RMII;
-> +		break;
-> +	case PHY_INTF_SEL_RGMII:
-> +		phyif = CTL_PHY_INTF_RGMII;
-> +		break;
-> +	default:
-> +		dev_err(dwmac->dev, "unsupported phy interface %s\n",
-> +			phy_modes(phy_intf_sel));
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
+
+[Severity: Medium]
+How is the RGMII/RMII transmit clock expected to follow the link speed on
+this SoC?
+
+The binding lists only stmmaceth, pclk and ptp_ref. The example maps
+stmmaceth to CLK_GETHRGMII1.
+
+In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
+syna_dwmac_probe() sets only these two hooks:
+
+	plat->init = syna_dwmac_init;
+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
+
+The glue sets no plat->set_clk_tx_rate and no clk_tx_i. Because of that,
+stmmac_mac_link_up() never adjusts a TX clock:
+
+	if (priv->plat->set_clk_tx_rate) {
+
+Some integrations, such as Rockchip, i.MX or T-HEAD, need software to
+switch the TX clock between 125, 25 and 2.5 MHz. If SL2610 does too, would
+RGMII links at 10/100 Mbps fail to pass traffic? Adding the clock later
+would also change the binding ABI.
+
+If the hardware derives the TX clock from the MAC speed signals on its
+own, could the binding say so?
+
+A separate point: stmmac uses the stmmaceth clock rate as the CSR clock
+when it computes the MDC divider. CLK_GETHRGMII1 may be the RGMII
+interface clock and not the CSR clock. In that case, could the MDC divider
+for the shared MDIO bus be computed from the wrong rate?
+
+[ ... ]
+
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control register.
+> +            enum: [0xa18, 0xa3c]
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode.
 
 [Severity: Low]
-Does this print the wrong interface name?
+Does this description cover everything the property is used for?
 
-phy_intf_sel holds a DWMAC hardware code from common.h, not a
-phy_interface_t. phy_modes() expects a phy_interface_t, and the two
-numberings differ:
+The commit message says "the routing of the shared MDC/MDIO signals are
+controlled through system-controller registers". This description only
+mentions the PHY interface mode.
 
-  common.h:     GMII_MII=0, RGMII=1, SGMII=2, TBI=3, RMII=4, RTBI=5,
-                SMII=6, REVMII=7
-  phy_interface_t: NA=0, INTERNAL=1, MII=2, GMII=3, SGMII=4, TBI=5,
-                REVMII=6, RMII=7
+In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
+syna_dwmac_init() also uses the same offset (0xa18 or 0xa3c) as a MAC
+instance ID. It then sets the MDIO master-select bit in a separate,
+hardcoded syscon register, SYNA_TW_PORT_CTRL (0xa04). It does this only
+for the MAC whose mdio child is present and available:
 
-With phy-mode = "rev-mii", stmmac_get_phy_intf_sel() returns
-PHY_INTF_SEL_REVMII (7). phy_modes(7) returns "rmii", so the log says
-"unsupported phy interface rmii", even though RMII is one of the two
-modes this function supports.
+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
 
-For "mii" or "gmii" the code is 0, phy_modes(0) returns "", and no mode
-is named in the message.
+This works at runtime, because the driver programs the mux before
+stmmac_dvr_probe() registers the MDIO bus.
 
-The caller already logs a correct message for -EINVAL:
-
-stmmac_main.c:stmmac_prereset_configure() {
-    ...
-	ret = plat_dat->set_phy_intf_sel(plat_dat->bsp_priv, phy_intf_sel);
-	if (ret == -EINVAL)
-		netdev_err(priv->dev, "platform does not support %s\n",
-			   phy_modes(interface));
-    ...
-}
-
-Could this dev_err() be dropped, or changed to print the raw
-phy_intf_sel value?
-
-> +		return -EINVAL;
-> +	}
-> +
-> +	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
-> +}
+Could the binding document that the offset also selects the MDIO master?
+It could also say that the controller with the enabled mdio child takes
+over the shared pins through the syscon. This could go here or in the
+top-level description of the shared bus.
 
 [ ... ]
+
+> +required:
+> +  - compatible
+> +  - clocks
+> +  - clock-names
+> +  - syna,syscon
+> +  - phy-mode
+> +
+> +dependencies:
+> +  resets: [reset-names]
+> +  reset-names: [resets]
+
+[Severity: Low]
+Should resets and reset-names be required here?
+
+The example wires a dedicated SoC reset line (RST_SOC_GETH1) for the MAC.
+The dependencies block only makes the two properties appear together, so a
+node with no reset still passes validation.
+
+stmmac gets the stmmaceth reset as optional in
+devm_stmmac_probe_config_dt():
+
+	plat->stmmac_rst = devm_reset_control_get_optional(&pdev->dev,
+							   STMMAC_RESOURCE_NAME);
+
+The SL2610 glue driver does no reset handling of its own.
+
+Suppose such a DT is used and firmware left the GETH block in reset, for
+example on a second MAC the bootloader never touched. Would stmmac then
+access the DWMAC registers while the block is held in reset, and fail to
+probe or fault on the bus?
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/syna,sl2610.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/reset/syna,sl2610-reset.h>
+> +
+> +    ethernet@f7a06000 {
+> +        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
+> +        reg = <0xf7a06000 0x2000>;
+> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "macirq";
+> +        clocks = <&clk CLK_GETHRGMII1>, <&clk CLK_GETHRGMII1SYS>,
+> +                 <&clk CLK_GE1_PTP_REF>;
+> +        clock-names = "stmmaceth", "pclk", "ptp_ref";
+> +        resets = <&rst RST_SOC_GETH1>;
+
+[Severity: Low]
+Do these clock and reset headers exist yet?
+
+Neither include/dt-bindings/clock/syna,sl2610.h nor
+include/dt-bindings/reset/syna,sl2610-reset.h exists at this commit, and
+no later patch in the series adds them. CLK_GETHRGMII1, CLK_GETHRGMII1SYS,
+CLK_GE1_PTP_REF and RST_SOC_GETH1 are not defined anywhere in the tree.
+
+dt_binding_check runs each example through cpp. Won't it stop with a "No
+such file or directory" error on this binding?
+
+If this depends on a pending SL2610 clock/reset binding series, could the
+commit message say so? Another option is to use plain numbers in the
+example in place of the macros.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130165639.12839-1-jszhang%40kernel.org
