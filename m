@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141947;
-	b=t4NlwXnpXCptrRMOZt0d0fjnwUwTWbGiv/g6HLnOAS/xGT+UhguEeabv5wINV+UyDAe/
-	 afDIizWqlwlUBz9G38YDwAtZ9sRu6TTlAc6cTr7c1D16ugYGlvmVbX/aZKs9vgJeoNEQp
-	 DBWswVyIO3PWClB7+KvCiV6qkIW/SQQzcW3k4cs0s54JbQbngaSQMD6wNmN4RGWPXsOKL
-	 yi1kxMOYP47wMZfzQlEzRILY9Fk8CyxQlSpX6lNU2TrY8m/RLfVCMjTCYUOEwBUHxJ16v
-	 lrvboXUfacj+mwiSJxquqbJz+Jp5qvhskew9aoiHBloyKgvR0cax3TLruo8GrKUkLcg==
+	t=1796141948;
+	b=Eu6FjxjK7ck0yvEc+lS9CkxNWEapblTBBef7286tNgc8PijOJirgeviMOT1K+fRTsi5m
+	 HPJynbRFGfH3AjzWAzyX0kf8gbI1xct7wVFriN8h+Ji5BT3rLBJ6owbWrqcxgI1VH2Ip1
+	 uSHlouG3EVKNSIxbDYzvM4y2OYZABiaR1v6VUBwMew9OBnVXKBTexH4LgPEcCMcu9TK56
+	 VNg6YCWGpZVFXc/tmV+Xq5BR0wLrkpjEp7Y5WKbtNN9OGvpb+8+wQrm6y6m5uz3bZKqe0
+	 kUsvl58pdi05wqXZmUap6hGU0Ljhsyi9NBuunWhc2mlZpo9/SAlOfgnK5qm8WP4pSZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141948;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q8TCiINgaylp1eg77KTDTKVmJczsPUaLxJBM3uvHECo=;
-	b=rnJHiql3LXyHJxmT1RJapPKeSCbETP8ivQorQru6/YVT54osILNY/6IXZgq9AeMKAqGA
-	 ihrwh01J+ZpAFuJwt9chb3AnrW+8aNaUoyIbGEUgl4YOEqTjBwIXUZDwO05R3+o3Ot5VV
-	 h97vq+sxU7CkwNuf+FmmvqVaP0ETe1MOk6Zka76eF8LK1Px3T0wMqE9Js9SgFWcuBHsL/
-	 7cyXoCZA5D1vXAsy16tghYNQUaHKIgzcycVaLgF91Cmug4hc0NZZAa6kk4QgFEZVSlpHj
-	 WbECNTU4zgUK+xoiZHwjhFCh8vqYxaKpBYHWOCYHNRnMk/4r7kTFd0m9vpYzhH0eH9Q==
+	bh=cCrHWcmTbpzH4yQFIMUwsee0qU8q42QUoKG2Jc/UThw=;
+	b=WwsjoP1DMwgL8Tdy/NkkrfYgkvWcGSJvi3cQQ3oFqIsCJQ1j0tcq8ki7iC/6ktpSxRyP
+	 iZrsT1J0mqmgXylEWouU24XALNGTZxVIK0bw61QkTI3eXaJXWebkNMdEzvrns/F+HZMKn
+	 cHSaNZ5UiU0szRnXQ37Bxq3cKl3Mhg0F7CX96akWRjIj8v8mjrnaS/YUY4AwJ8nt5KUs5
+	 1LHly+PrU8mRW04WYBsHqBoQ1xrCWRmH5tfbEJBGwIVH3dgyMykQJGXh5Jnu2qJ1qolvK
+	 Ey34IalnzhxbPzGR4v6eyhxy0s4lXtOMwkOxC4o8yRyuA2/mnzcDfqMQMtRwjmF51EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uYkmKo+Z;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UXEuB28E;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7253606A68F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7253606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC17606A6AA
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC17606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=uYkmKo+Z
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=UXEuB28E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796141940;
-	bh=Q8TCiINgaylp1eg77KTDTKVmJczsPUaLxJBM3uvHECo=;
+	bh=cCrHWcmTbpzH4yQFIMUwsee0qU8q42QUoKG2Jc/UThw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=uYkmKo+ZcqPZpgjOWndzz8vEizUgaz27IvUtjPW2UOvcCMuA5bYSjhfK8scWc6cMV
-	 cSRikSVDCBUNOdo4o3I396niE3eqMhMKbnUa0xZLWkx8JRH6Wpv/tIXbxQl/VSf9E3
-	 WHVYj8CaYLVPdF9XnYxYe1SdydCOVUcRmXib9N4ssdk7altHXZxfGYa+5+2V3Y7G1j
-	 I/BlIrRUUKXbbFQ1f4BfwAjspi44Kn2B69+RRTNQharf+kzgKWOa8rMKJStTrTyCVO
-	 CN/8w1oCVZDFxE6JdrdBiYojUPZT94Cu3yvhbtarQYoRaiR2E020KPs5m0MLqSsFro
-	 OPz+DnBAD0h0w==
+	b=UXEuB28EklFOzavaf+88mMwcr47AJob3ARutr6WAYfJLDZZKgIE1K10/sxTzClY4n
+	 +6zrYjOoiUibSvhVxrZiT2clmBCvD4p7zBxD5E69JPvm2tPLfIbdGBCgTh8BECFGoO
+	 9cV16DmLRRKeMad6s328eCh8KhAJW2cX3MAt1WD54vEw8DMgnUkriJzrjsivb56HdF
+	 ZX0USyLwwxVP1bXTKgljK9wE7fIYgbEoNDfzmEVBB9gZCjQm8LNGveMUSch0Qhixsd
+	 Gj+ZNiyyGzfUldMNkrvggLTuEq1wP+EZngP1nL1fqTxeeZS8r52fiOslyGfA29wg3o
+	 ajyWopEhNrshQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g82QWqzXZ0;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf5g85nX8zXZ1;
 	Tue, 01 Dec 2026 11:19:00 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12 01/43] sched/deadline: Keep departing bandwidth across a root domain rebuild
-Date: Tue,  1 Dec 2026 11:18:46 -0500
-Message-ID: <20261201161900.284450-1-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v12 22/43] rtmutex: Do not stop the chain walk at an owner whose top waiter changed
+Date: Tue,  1 Dec 2026 11:18:50 -0500
+Message-ID: <20261201161900.284450-5-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-237715@kernel.org>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <fca1ab7a541ea78376d27e327b472acff2ab6fb3.1795771147.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237715@kernel.org>
+In-Reply-To: <sashiko-outbox-237867@kernel.org>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com> <482c6c8e24d0aec9e9e875b14087fb465034fd6b.1795771148.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-237867@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,37 +71,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can dl_clear_root_domains() charge departing bandwidth to the wrong root
-> domain and underflow cpu_rq(cpu)->dl.extra_bw when dl_departed_cpu is
-> moved into a new child cpuset partition root before the 0-lag timer
-> fires?
+> Does rt_mutex_adjust_prio_chain() also need to reset requeue to true on each
+> retry and step when detect_deadlock is enabled?
 
-Yes, until the 0-lag time of the departed tasks. Until then, the new
-root domain counts their bandwidth. It can refuse tasks with EBUSY, and
-extra_bw of the recorded CPU can underflow. The root domain of
-top_cpuset does not count them, so it can admit tasks before that
-bandwidth is free. At the 0-lag time, each release removes the bandwidth
-from the root domain that counted it. The accounting is then exact
-again. On v7.4-rc2, the rebuild drops that bandwidth from every root
-domain, and the release removes it a second time. v13 does not fix it.
-Its cover will list it as a known limit.
+No. requeue stays false by design, as on v7.4-rc2. Once requeue is
+false, the walk changes no priority. It goes on only to look for a
+deadlock, where a walk without deadlock detection would stop.
 
-> When a departed task returns to SCHED_DEADLINE in the same root domain
-> before its 0-lag timer fires, doesn't releasing p->dl.dl_bw after dropping
-> dl_b->lock transiently double-count the task's old and new bandwidth in
-> dl_b->total_bw and rq->dl.extra_bw?
+A priority change made while task->pi_lock is dropped starts a chain
+walk of its own:
+- sched_setattr() calls rt_mutex_adjust_pi().
+- A walk that changes the deadline donor of @task, in
+  rt_mutex_setprio(), goes on to @task.
+Each of these walks finds the waiter of @task out of date, and requeues
+it.
 
-Yes, for a short time. sched_dl_overflow() adds the new bandwidth under
-dl_b->lock. Then dl_task_release_bw() takes that lock again, and removes
-the old bandwidth. The release cannot run under the first lock:
-dl_departed_lock is taken before any dl_bw lock. The double count errs
-on the safe side. A check that runs meanwhile can refuse with EBUSY.
-
-The admission check also passes old_bw = 0 for a task that comes back,
-as on v7.4-rc2. It does not subtract the bandwidth that the task still
-holds. So a task that comes back before its 0-lag time can get EBUSY in
-a full root domain. v13 leaves both cases as they are. Its cover will
-list them as a known limit.
+This patch will leave v13. It moves to the next version of my rtmutex
+series.
 
 Thanks,
 
