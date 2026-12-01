@@ -1,127 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145704;
-	b=wrG5FhYVJE9gm7sap88kcqXr2G1sqZciSJeivuDU2xgD6XsBN0Kl5oZoZSYRmd+8CEHQ
-	 5xRlNm7saF9NgOf9yYI2vtg/AQ8Sc+kCUf2Ttrytlct+XZBZoLz6ubGaocrDwXqZ3wTrC
-	 /BVj9XQjOmyN5zz5QtNzrO3QS06P6dOUtIVtFBMcSswIxX2spBmYcNoGH+XO2EMV/2hzG
-	 Lp9kS6CZjTYUtURLqYUrVSB8GaxmbHZVoBywYDvsRsBAs47mCINvlID3I6++AzGMi2rF4
-	 RU0ojP9QCqkTiFzJJhFrCtH+/XgVyNzV8sfhNOoL4TWEMqexURNNS2ypaIcPxJqcaPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145704;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=;
-	b=qEDKwc2bXOSzyLrezYs+BjsM7lQf97XSzcNACmKyvAiXR7eVxQuJl3mB831VFdPz8s9I
-	 87En4U5yVnwrMTGjyWq4HtCyw4uOkKVokHN+AVyIrj45aV2QGBkxMizEqOpia3O/HO/YA
-	 z7R4q0nJsnh7pFr8MO2o4kTd005PjgmPV9Ea9M3fFUBzqxuzU2i6nTVWO521pBJdvRYxl
-	 eGfWnUs/TtdLkuTry4WLVP4p2wLWKdFbpl/blxvnOdLZ3efDYi85StnL76tudB/c713vg
-	 RCb7+5Y7HTgGIhsuk5BH/DOmJoQ+WSGpVO59b3RHb1vW4xVYSwPkvWEuu/adEwAT4Gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eastwillow.dev;
-	spf=pass smtp.mailfrom=eastwillow.dev;
-	dkim=pass header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145710;
+	b=Qyw7opZFTjVqpOS3Xp+nWA2LtZO1lbz5ddepIwmZZEcW33MDFeKfGJg+qnMYA0qku3mf
+	 b2TyGFsYb1KBOyIK5C2AJLr07ZF4SZsOgqTC+JrfocIFKVs5Ls2PxafqMWRfsKX7P0Y9F
+	 SK6i8IG2fNeGHT5helysgHiRFy6OapMHUocryKbEDaySGUwQLGm0wTTSEfMzVgo7GQg7T
+	 cDDkMmse0dREy5/URqWl75K2kdc3yKztHcsY4pYxTv5Y/nhJbk/z6RYNstXwSHR+dpm+O
+	 /a2/wv3ELPyEF18fJxLcheqwhzNr7phY1Wb4czPrjJ95B8O0ehUUMhGDoJmvE70++DA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145710;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
+	b=kr6/RjtsgNW3HDuAWwSQDtYF4RVsiIAwNw6O5/rA3cmJWa/bJJSpgVDjCC6iR/nuF9MW
+	 uES7LQFXKTptXSntrCIjrCBfBJhJmhjZPvwKHQ0isGywnk8TOBQPlOYE32nIQuEPM6b7Y
+	 zrhglrV1J2uzEs4ELDRvCA1pl5IxLxIUoiAPi4f7td+RM/vd9RWDi+dZpTJrp1s7b8dlQ
+	 mx/XK5fwHIWL5vf7YqcrBq/A1lbhmcHkEYyLGoHVMX5Uz1oU0aml+KmSlnAflWB/vFCm2
+	 rXZ5H2zZhDCwncZu/NQKg6EnMU9QEVeroKI9f67ypdN611hd2SvjRYPUgo/mZOPB0sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sXUJ0K5T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.57
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013057.outbound.protection.outlook.com [40.93.196.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16176606A32A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16176606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eastwillow.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eastwillow.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A09606A32D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A09606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=eastwillow.dev header.i=@eastwillow.dev header.a=rsa-sha256 header.s=fm1 header.b=U+jT16f1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=cpvpYnWL
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.stl.internal (Postfix) with ESMTP id 4CD531303411
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:21:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 12:21:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eastwillow.dev;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm1; t=1796145701; x=1796149301; bh=o51z6zTlwJ
-	++JbX5evmcwWMxYM6gljfCYaUetRVsZMQ=; b=U+jT16f10XBx+VXRM8a63D5V5k
-	uYpCDquHeXoQUAaleYqcEFG4K2TNRL4wzLkXwY6crOw6MH0lrbUjiiA5dYmvQLL/
-	77XXU64cOspvacmwQ26fM8lCtLW4QdCWAR38SbEKKg1BjBI4N+RH8cqCzaat2SKI
-	vdmj6P+Cm8iY7PpDaszw6PH40MmRFY14Y1WycINcQ4m3VKUE4244Bh5vrEvR/CkX
-	ML3K3VQjMnHNC48mMQm7jJXa14A+sVuR1gMtskCRjMIglQZ0kAdxVk8io6FgwfMc
-	iL5KCjwaz2PeOedn0/RURrvJ9Mc0SyIXcwmbsn19wk5w/N6X2RhnPTFQ1nYg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796145701; x=1796149301; bh=o51z6zTlwJ++JbX5evmcwWMxYM6gljfCYaU
-	etRVsZMQ=; b=cpvpYnWLyY8E2p95ajQASZXLMi4qUQkDJRvUOkoQXXaWAwD8qnF
-	QE/8nbwBQOXV6NMvjnn4nQ31vyRpEPLW31KmR0KHvq7zZ7eWKmNbAV5Tod+00pHH
-	G17ATinEQbtMq036yCOx/VHKiPzeJwN14ppoiSmMESYY3pmDnCKF8r3zZ8yR4rjU
-	TPMDSXRlDuu12NEBqLQn5YUvzh2S9/aUArQ9LvcN66cO1pC1YjnxYTEqszBsZEeB
-	jI+c8IWTgsxP8YlJmSNbISZ0diZu0o6th4O9tZ0WdYgUgD2ZNT/hVKgUvR5Sl/Ur
-	ZIClJDXu21bXpFQGWXZ+yCTHIiOa0RdIC8Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=eastwillow.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796145701; d=eastwillow.dev;
-	mf=PHl1dGlAZWFzdHdpbGxvdy5kZXY+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:VJu1R+M4ut0tDQh/SxaRQxghkdP+A7uKH9zSIllvK8cax9H
-	u77fl4RvdCyjLUZHIG66l67gW5vI9hOArmOCiwZ1O9NF9shGBch6L8Q/B7MGk0NN
-	Nl1Dh5XY4qKmVeYNlnS4wJC8O5Cw14h6EdwiTj8wE9oAf9wpru7OEdweOjQDRnO8
-	FVLc0FK8Lc5GxantkgTCwV/UUfcGvDLwcg8oHnCOecoczHtaie0GFSrl1yW8mZhd
-	7ZSnqYNX7IyOVpwyUSm2B1xxhpCR0Cz/jfEDRVPbnGBcujooP1VTuuG2s8AkBLN0
-	r4QKzfc1Jm9bxXDl0go9o+CPiiDqGbnZc0HJVmQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:NzjOG1SBph2WqIOD7hoKu8V6SYTQilAW14Kuh6NvdFg=:lDwVrjAFSiHhLEJHUbmqcAqNB57Y25YGMRGGO/QttTc=;
-X-ME-Sender: <xms:JAIPayXcBaVZm8yZ0E_jRJ_IUG2KZOnzkjrGl4NJKtY1eLQW48-ikw>
-    <xme:JAIPa7RFDp13HaHs37CdYRw2fO-fZMUj3NnK_p7ZOqV40QB7vgreZakYImo-X1d_E
-    vYDTJZIdiYBiIMweoFlDxphwlPVhg1j9rDN-W0lD9kvnPYWGG7CMvQT>
-X-ME-Received: <xmr:JAIPa6RIkYU4pBPYc5iZL18ga2Y2aC01db0O5KxExfVN2tsAx0spC65qcaCwixYQ-5XAFzhKAmZ8nI-R5QfWeYRuiWi-bxUpJbQZid4>
-X-ME-Proxy-Cause: dmFkZTGrrgczi7Da6PR/Nvch2X0kngM5yObBd+vvOqOdc/ZNJW295FrUr2myPnXZsutdz7
-    DE+aW9ubcCszQz3BRGbwAkW/WbyuyxAYmYyahJDE3oVH/BVESq8d08YErvsAdoLXRTpCjN
-    Gv5JZPqcF4h0Nx8+rCnzkeFjgUuLC+hQQItTeTzsrR4T5nOr9QBrHe2fcdmgC1aIMIfu5Q
-    9/o6i+aca0cT7hPkXRM6wORTFsimc9wxIHTxvcgD8yF8O+biNdiNZSqnEMKKBQzQNkDND4
-    uY4IsXz/qt1cokNuPjEiWV8L8dw1pdGOvTBT6cKRl4cfZ8TvvTtwx3PlSWDakanwg1WeW8
-    0pfeI7Bxf1DWkVgObJ/TC3RTKgRckekO06m5PEyLoLA/Xj5OolSvlCvc2+/DEIvsO/M/a6
-    kpkjF/pPTSidJ0moyaxkX3omdnOAgfwRvIv53EfhhJvOyXKmkmgKZB9KsU69blPTmYsnEc
-    6yoe9CCjGkJ+I8gRku0DwJqlhcBBcdPOmSXTuj6QbUSttlLKvQd9cy+D42FApz0YCesMaF
-    eAVay5dnozXTVd+YUCXHgskotCr0yCu9E+fJexpyIN07mNOnQqUcwA22DigEHRJbfj4WM1
-    RWEl5HMBEvoWqzNM1i8hytBi38piLnxFQolHaAFKzjZ1YcJiI0AdvEK9TeFQ
-X-ME-Proxy: <xmx:JAIPazc5FTN8WYUIrp-0RuiE4EQWJrTWOR6YOONY70sqGkcnbZkFdA>
-    <xmx:JAIPawcUnAlCLz3VYie9G2sCfIZWbjBcxmtz6juVyPS2aD4-tJFzgg>
-    <xmx:JAIPa3YYZwrgbkiuUG-MCZs_wgd4u7ekFevvRrn_kVy34hynfVVOXg>
-    <xmx:JAIPa072EQ69WMm4m76P8R8qyU9_sfP5Exydn1_lKe_aKq_qNjU0Qg>
-    <xmx:JQIPa-eBozQWAyf-YDSKhsbkJKh6RznwfXdhOxihzuAb5H_Ly61hgnKY>
-Feedback-ID: i2ab64a9a:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 12:21:35 -0500 (EST)
-From: Yu-Ti Kuo <yuti@eastwillow.dev>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Yu-Ti Kuo <yuti@eastwillow.dev>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Chuang Zhu <git@chuang.cz>,
-	=?UTF-8?q?Stefan=20Br=C3=BCns?= <stefan.bruens@rwth-aachen.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: adc: ina2xx: Fix capture thread delay math
-Date: Wed,  2 Dec 2026 01:20:36 +0800
-Message-ID: <20261201172037.107305-1-yuti@eastwillow.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sXUJ0K5T
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OeecNH9KqWZ+Enwms89zO95QZWlNeR0CajZ8HeDLeGUd+HF8Tm+8YO1NVuKGEsxNX63JAML/4ayASAVt8wI2asMfXYCiadRevJ1Y8B6urXsKrTRUzoYTlFQ18p9FbRfJk/zu391YWT3KyTQEvgEs61GNwnOCCU1og2OpZ7OPcLk1EpSenccqOQQBazblRbD5m38f83rpODPx3kKl3UGacqCevIgEyYu/Plic/KdDcjLLHwLaOsy4lhe/K4y46LV0UpeCv8T83varT5hZB4pqBENCd8l2EvUBix/HTskCp9fHe0ZWWZN7tcVyCAM8aiIZl1n59Zy2fPcdNjVO4ZLqxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
+ b=RKU2v04cV/Qo5tPmbI2PmchMRACGTS8KvE/BejP8fZ8EiOfkP3981YSIrT1oK+cwTVyGm7D34kLf6nJxZJF1cHXYHnM2dmQ/HhqvAhX+bcAmYYQ45Vm3NV0hRWQ7rPpdMRgEyNnQGxnFTOFp5N3HLVJmXE1fi9yHw/pcp/kY0tcUn6/MnPab0Y91tebZkbwADOqOfD/xW6l9MkrUyOVPvXpHmPizbN1UGewYtmNP0bvWHti++nWOjkU0M1+6iFIKSp30Hybyf5xuPnOd2s6fG2IS74T92BF5vAgJY9LC/KJboGyncPNgNHr6zBtUvkUj7tqfBYLlCMjHSkn+jCuMUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qTFGk4zYwevMixOVDjAkD1H8IKVjM5DaMYWl1hlOjaY=;
+ b=sXUJ0K5TS49rlCHuryUGAkLkPtGv4yXiwS1pptIe2VwfeZ9mx0b/krh1sxGwDuDrNkcuw8mKca/H7W1+ihJGqPG21qKI1sZD68LPR6JDsdODUn//lTtCQsZwGh4rD6fQoEvaZ3USHr05OcP5FHlZumG7m7jA5D6R73ij8TVUVLU=
+Received: from DSSP222CA0011.NAMP222.PROD.OUTLOOK.COM (2603:10b6:8:3d4::10) by
+ SJ2PR12MB8806.namprd12.prod.outlook.com (2603:10b6:a03:4d0::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Tue, 1 Dec 2026 17:21:42 +0000
+Received: from DS2PEPF00006E26.namprd05.prod.outlook.com
+ (2603:10b6:8:3d4:cafe::84) by DSSP222CA0011.outlook.office365.com
+ (2603:10b6:8:3d4::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 17:21:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DS2PEPF00006E26.mail.protection.outlook.com (10.167.23.219) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:21:41 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 11:21:41 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 11:21:41 -0600
+Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 1 Dec 2026 11:21:40 -0600
+Message-ID: <e94dfe10-5012-71a5-eb76-88d424532ea1@amd.com>
+Date: Tue, 1 Dec 2026 09:21:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,79 +104,268 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH V2 5/5] accel/amdxdna: Recover hung AIE4 contexts
+Content-Language: en-US
+To: David Zhang <yidong.zhang@amd.com>, <quic_jhugo@quicinc.com>,
+	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: <sonal.santan@amd.com>, <mario.limonciello@amd.com>
+References: <yidong.zhang@amd.com>
+ <20261130225904.1103363-1-yidong.zhang@amd.com>
+ <20261130225904.1103363-6-yidong.zhang@amd.com>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261130225904.1103363-6-yidong.zhang@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E26:EE_|SJ2PR12MB8806:EE_
+X-MS-Office365-Filtering-Correlation-Id: c8796da9-f3f6-47be-2391-08df4fcf9106
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|4143699003|18002099003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	ILM9nDOEahUdcQ06nslp5xsCY7m1jISa6Yliqb2ZAVLMmZyh+/Y9AkWpAtUq+3a1gZweBYzNDQbtgT41kwKpuO45P+UdANKU5n5tjU9o8q5wzyTxxMF9hhKbgv0ZTWLADg16CZ9Bh5rzv78+FUDi4FcHygNF4xVFPeCWF0+hQ3kBVcuqqmqi47TyzMRCBsM1AxM+G8JY4wlP033XSDtc/RnagCIkl0cStrhrOiS6F+KLdvTxoVGjeV2i7xJRAb8/2EGISgiZ4EZjKQ7CtS9zG5PY6LaREdZq+HQ9EZWwevL4nv/8qM5Y73KszmGTT8cdb1RvGa07FJRzCx5wNH4DIGISTcYxPTpNEgRrFWRZgKzUoETwBzgNvnCyzALgdEdIIQU6fXOtyIOghiBU4TWe/fo9k7prnX+thF4M+BFQ+z4cT0fbNDv+XLbtahPdrZ+DczSaFd6ko86OqjEElJgRto1uSRLI7JAFvwVZ1TxrTxeRS0dLIfaoRhrTB0cjpukGvuI1urtjf1cgmz9unbkxBtLWmVkGV+XKs/fe+v3u57T6O7ugcKvwq9EI6KtTyaHv4K7quQxeDeuD6FWFytoYNH1mvPjWte4FxvA4/ilcYmM08nwSZGzWmxVaGmHAYY7IAid9YcYD/wD7jV3rqsWXOa7y21wc8b34UzHYnp2XYKMXc8xkjjJDyLc3eVcrOTiJeKrmPCrprW8VbTqNcfjUUA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(4143699003)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZPG0zvONWmUUQA191xAI3vaTQQBkZYB/55hY6nDk8tt6klPLHkv4YTQFAk0IJv7vOtTdYh+r24xm7DL0OMBOP/4jv2sTvjOa1CkH36uZHBy6GITa8SRJXZO+5R+1pYI9A3kXfejPtHZv4FKDYODnZ9UrfE+MP9qs7nhpALnUM1JQRmraEsU9DUY1+LYHbIbTbHNiYSEwPnI4wWM2G9ClSF5OQqnqR2Xp0m9qb0i/3ctakPGu4ijJI0bNYhdKZxegktxebzo+fFNOabJyq7t++rsn9jXF1/x8m6eIp5HeW8vMJQ5GR1fh8qwxXY2urDM9mHZixHVT3HuUVqgchhq0Hsbolo/ico7xJVAy6NeFltxvdx+qOJZaKmkFqdjtSyllTdVIeOKrX+s2DFFB3wXzm2RZ4kv7Hdy6mg2FdDxwE8qjtPetZ88ZHzQxA2txzt2Z
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:21:41.9061
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c8796da9-f3f6-47be-2391-08df4fcf9106
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS2PEPF00006E26.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8806
 
-In ina2xx_capture_thread(), 1000 * sampling_us can evaluate to a
-negative 32-bit signed int in two cases.
 
-First, on INA219 with allow_async_readout disabled and both
-integration times set to 84 us, SAMPLING_PERIOD() returns 168 us,
-so subtracting 200 yields -32.
-
-Second, on INA226/INA236 with both channels at 1100 us and 1024x
-averaging, SAMPLING_PERIOD() is (1100 + 1100) * 1024 = 2,252,800 us
-(> 2,147,483 us), so 1000 * sampling_us overflows 32-bit signed int.
-
-A negative int sign-extends to u64 in timespec64_add_ns(). That spins
-in __iter_div_u64_rem() and advances next far into the future, so
-usleep_range() blocks the capture thread and hangs kthread_stop() when
-disabling the buffer.
-
-Halve sampling_us when it is 200 us or less (168 -> 84 us) instead of
-subtracting 200 or skipping the sleep loop. That keeps existing > 200 us
-configurations unchanged while ensuring usleep_range() runs on every
-cycle, avoiding a non-yielding busy loop on non-sleeping adapters such
-as i2c-gpio (notably on CONFIG_PREEMPT_NONE -stable kernels). Multiply
-as (u64)sampling_us * NSEC_PER_USEC to prevent 32-bit overflow.
-
-Fixes: 8ea2a6386951 ("iio: adc: ina2xx: Use a monotonic clock for delay calculation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yu-Ti Kuo <yuti@eastwillow.dev>
----
-Tested on Orange Pi 5 Plus (RK3588), 0 dmesg warnings:
-- TI INA219AID at 0x40 (84+84 us):
-  - i2c-gpio (~100 kHz, allow_async_readout=0): 567 voluntary context
-    switches/s via usleep_range(), stop 1.31 ms (vs 0/s without sleep)
-  - i2c-rk3x (400 kHz): ~2040 scans/s (sync), ~2975 scans/s (async),
-    stop 0.50 ms
-- Emulated INA226 via i2c-stub (1100+1100 us, 1024x = 2,252,800 us):
-  - Before: kthread spun, blocked in usleep_range(); kthread_stop() hung
-  - After: continuous capture + 3x stop cycles returned in 1.86-3.29 s
-
- drivers/iio/adc/ina2xx-adc.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/adc/ina2xx-adc.c b/drivers/iio/adc/ina2xx-adc.c
-index c412f5ed46a1..8ecfa2ab4ad7 100644
---- a/drivers/iio/adc/ina2xx-adc.c
-+++ b/drivers/iio/adc/ina2xx-adc.c
-@@ -806,8 +806,12 @@ static int ina2xx_capture_thread(void *data)
- 	 * Poll a bit faster than the chip internal Fs, in case
- 	 * we wish to sync with the conversion ready flag.
- 	 */
--	if (!chip->allow_async_readout)
--		sampling_us -= 200;
-+	if (!chip->allow_async_readout) {
-+		if (sampling_us > 200)
-+			sampling_us -= 200;
-+		else
-+			sampling_us /= 2;
-+	}
- 
- 	ktime_get_ts64(&next);
- 
-@@ -840,7 +844,8 @@ static int ina2xx_capture_thread(void *data)
- 		 * multiple times, i.e. samples are dropped.
- 		 */
- 		do {
--			timespec64_add_ns(&next, 1000 * sampling_us);
-+			timespec64_add_ns(&next,
-+					  (u64)sampling_us * NSEC_PER_USEC);
- 			delta = timespec64_sub(next, now);
- 			delay_us = div_s64(timespec64_to_ns(&delta), 1000);
- 		} while (delay_us <= 0);
-
-base-commit: 2491ffb7ce9661fca8ecd40c74dd3e0e8dcef646
--- 
-2.53.0
-
+On 11/30/26 14:59, David Zhang wrote:
+> The driver checks for a context job hung in firmware, so that the job
+> does not hang inside firmware. Detect the hang the same way as the
+> passive TDR detection in AIE2.
+>
+> Signed-off-by: David Zhang <yidong.zhang@amd.com>
+> ---
+>   drivers/accel/amdxdna/aie4_ctx.c   | 20 ++++++++---
+>   drivers/accel/amdxdna/aie4_error.c | 53 ++++++++++++++++++++++++++++--
+>   drivers/accel/amdxdna/aie4_pci.c   |  2 ++
+>   drivers/accel/amdxdna/aie4_pci.h   |  6 ++++
+>   4 files changed, 74 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/accel/amdxdna/aie4_ctx.c b/drivers/accel/amdxdna/aie4_ctx.c
+> index 9f61fcd6e518..25c801a89488 100644
+> --- a/drivers/accel/amdxdna/aie4_ctx.c
+> +++ b/drivers/accel/amdxdna/aie4_ctx.c
+> @@ -27,7 +27,7 @@
+>   
+>   #define CTX_INVALID_ID			(~0U)
+>   #define CTX_INVALID_DOORBELL		AMDXDNA_INVALID_DOORBELL_OFFSET
+> -#define AIE4_JOB_TIMEOUT_MS		2000
+> +#define AIE4_JOB_TIMEOUT_MS		10000
+>   
+>   static void job_worker(struct work_struct *work);
+>   
+> @@ -960,6 +960,7 @@ static void job_done(struct amdxdna_sched_job *job)
+>   
+>   static void job_complete(struct amdxdna_sched_job *job)
+>   {
+> +	AIE4_UPDATE_LAST_ACTIVE_TS(job->hwctx->client->xdna->dev_handle);
+>   	job_done(job);
+>   }
+>   
+> @@ -1090,8 +1091,16 @@ static bool aie4_hwctx_take_fault(struct amdxdna_hwctx *hwctx,
+>   	return fault;
+>   }
+>   
+> +bool aie4_hwctx_job_hung(struct amdxdna_hwctx *hwctx, u64 seq)
+> +{
+> +	unsigned long last = READ_ONCE(hwctx->client->xdna->dev_handle->last_signal_ts);
+> +
+> +	return AIE4_HWCTX_CONNECTED(hwctx) && get_read_index(hwctx) <= seq &&
+> +	       time_after_eq(jiffies, last + msecs_to_jiffies(AIE4_JOB_TIMEOUT_MS));
+> +}
+> +
+>   /*
+> - * Stop a context whose running job timed out, so the NPU no longer
+> + * Reset a context whose running job timed out, so the NPU no longer
+>    * accesses the job BOs before the worker aborts the jobs and signals
+>    * their fences. Paths holding dev_lock flush this worker, so do not
+>    * block on dev_lock; if it is busy, wait for another timeout period.
+> @@ -1104,9 +1113,9 @@ static void job_timeout(struct amdxdna_hwctx *hwctx, struct amdxdna_sched_job *j
+>   		return;
+>   
+>   	/* The job may have completed or the context disconnected meanwhile. */
+> -	if (AIE4_HWCTX_CONNECTED(hwctx) && get_read_index(hwctx) <= job->seq) {
+> +	if (aie4_hwctx_job_hung(hwctx, job->seq)) {
+>   		XDNA_ERR(xdna, "hwctx %s job %llu timed out", hwctx->name, job->seq);
+> -		aie4_hwctx_stop(hwctx);
+> +		aie4_ctx_hung_queue(hwctx, job->seq);
+>   	}
+>   	mutex_unlock(&xdna->dev_lock);
+>   }
+> @@ -1214,6 +1223,9 @@ void aie4_hwctx_reset(struct amdxdna_hwctx *hwctx,
+>   		XDNA_ERR(xdna, "Failed to create hwctx %s after reset, ret %d",
+>   			 hwctx->name, ret);
+>   
+> +	/* Give every context a full timeout after the reset. */
+> +	AIE4_UPDATE_LAST_ACTIVE_TS(xdna->dev_handle);
+> +
+>   	mutex_lock(&priv->io_lock);
+>   	priv->reset_fault = false;
+>   	WRITE_ONCE(priv->resetting, false);
+> diff --git a/drivers/accel/amdxdna/aie4_error.c b/drivers/accel/amdxdna/aie4_error.c
+> index 9ca99af3e2c1..56132fc14d46 100644
+> --- a/drivers/accel/amdxdna/aie4_error.c
+> +++ b/drivers/accel/amdxdna/aie4_error.c
+> @@ -148,7 +148,8 @@ static void aie4_record_async_error(struct amdxdna_dev_hdl *ndev,
+>   
+>   /* Reset the context with firmware ID ctx_id that existed at generation gen. */
+>   static void aie4_reset_hwctx_by_id(struct amdxdna_dev_hdl *ndev, u32 ctx_id,
+> -				   u64 gen, const struct aie4_async_ctx_error *ctx_err)
+> +				   u64 gen, bool timeout, u64 seq,
+> +				   const struct aie4_async_ctx_error *ctx_err)
+>   {
+>   	struct amdxdna_dev *xdna = ndev->aie.xdna;
+>   	bool found = false;
+> @@ -166,6 +167,11 @@ static void aie4_reset_hwctx_by_id(struct amdxdna_dev_hdl *ndev, u32 ctx_id,
+>   			    hwctx->priv->gen > gen)
+>   				continue;
+>   			found = true;
+> +			if (timeout && !aie4_hwctx_job_hung(hwctx, seq))
+> +				break;
+> +			if (timeout)
+> +				aie4_record_async_error(ndev, AMDXDNA_ERROR_NUM_KDS_EXEC,
+> +							0, ctx_id);
+>   			aie4_hwctx_reset(hwctx, ctx_err);
+>   			break;
+>   		}
+> @@ -230,7 +236,7 @@ static void aie4_async_ctx_error(struct aie4_async_event *e)
+>   	aie4_record_async_error(ndev, aie4_ctx_error_num(ctx_err->error_type),
+>   				ctx_status, ctx_id);
+>   
+> -	aie4_reset_hwctx_by_id(ndev, ctx_id, e->resp_ctx_gen, ctx_err);
+> +	aie4_reset_hwctx_by_id(ndev, ctx_id, e->resp_ctx_gen, false, 0, ctx_err);
+>   }
+>   
+>   static void aie4_async_event_report(struct aie4_async_event *e)
+> @@ -439,7 +445,7 @@ static void aie4_async_note_worker(struct work_struct *work)
+>   
+>   	/* There is no report, so record it like a job timeout. */
+>   	aie4_record_async_error(ndev, AMDXDNA_ERROR_NUM_KDS_EXEC, 0, note->ctx_id);
+> -	aie4_reset_hwctx_by_id(ndev, note->ctx_id, note->ctx_gen, NULL);
+> +	aie4_reset_hwctx_by_id(ndev, note->ctx_id, note->ctx_gen, false, 0, NULL);
+>   
+>   unlock:
+>   	mutex_unlock(&xdna->dev_lock);
+> @@ -511,3 +517,44 @@ int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size
+>   	queue_work(events->wq, &note->work);
+>   	return 0;
+>   }
+> +
+> +struct aie4_ctx_hung_work {
+> +	struct work_struct	work;
+> +	struct amdxdna_dev_hdl	*ndev;
+> +	u32			ctx_id;
+> +	u64			ctx_gen;
+> +	u64			seq;
+> +};
+> +
+> +static void aie4_ctx_hung_worker(struct work_struct *work)
+> +{
+> +	struct aie4_ctx_hung_work *tw = container_of(work, struct aie4_ctx_hung_work, work);
+> +	struct amdxdna_dev *xdna = tw->ndev->aie.xdna;
+> +
+> +	mutex_lock(&xdna->dev_lock);
+> +	aie4_reset_hwctx_by_id(tw->ndev, tw->ctx_id, tw->ctx_gen, true, tw->seq, NULL);
+> +	mutex_unlock(&xdna->dev_lock);
+> +
+> +	kfree(tw);
+> +}
+> +
+> +void aie4_ctx_hung_queue(struct amdxdna_hwctx *hwctx, u64 seq)
+> +{
+> +	struct amdxdna_dev_hdl *ndev = hwctx->client->xdna->dev_handle;
+> +	struct aie4_ctx_hung_work *tw;
+> +
+> +	if (!ndev->async_events)
+> +		return;
+> +
+> +	/* Runs on the fence-signalling path under dev_lock; do not reclaim. */
+> +	tw = kzalloc_obj(*tw, GFP_NOWAIT);
+> +	if (!tw)
+> +		return;
+> +
+> +	tw->ndev = ndev;
+> +	tw->ctx_id = READ_ONCE(hwctx->priv->hw_ctx_id);
+> +	tw->ctx_gen = READ_ONCE(hwctx->priv->gen);
+> +	tw->seq = seq;
+> +	INIT_WORK(&tw->work, aie4_ctx_hung_worker);
+> +	queue_work(ndev->async_events->wq, &tw->work);
+> +}
+> diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
+> index 78a739573ad3..ebb87afa6afb 100644
+> --- a/drivers/accel/amdxdna/aie4_pci.c
+> +++ b/drivers/accel/amdxdna/aie4_pci.c
+> @@ -499,6 +499,7 @@ static int aie4_vf_hw_start(struct amdxdna_dev_hdl *ndev)
+>   	if (ret)
+>   		goto partition_fini;
+>   
+> +	AIE4_UPDATE_LAST_ACTIVE_TS(ndev);
+>   	return 0;
+>   
+>   partition_fini:
+> @@ -551,6 +552,7 @@ static int aie4_classic_hw_start(struct amdxdna_dev_hdl *ndev)
+>   	if (ret)
+>   		goto partition_fini;
+>   
+> +	AIE4_UPDATE_LAST_ACTIVE_TS(ndev);
+>   	return 0;
+>   
+>   partition_fini:
+> diff --git a/drivers/accel/amdxdna/aie4_pci.h b/drivers/accel/amdxdna/aie4_pci.h
+> index 6da2810c3fb4..6d572c6f9ad2 100644
+> --- a/drivers/accel/amdxdna/aie4_pci.h
+> +++ b/drivers/accel/amdxdna/aie4_pci.h
+> @@ -87,6 +87,8 @@ struct amdxdna_hwctx_priv {
+>   #define AIE4_HWCTX_CONNECTED(hwctx)	(!!READ_ONCE((hwctx)->priv->cert_comp))
+>   /* Set while a reset runs, and kept if the reset left the context dead. */
+>   #define AIE4_HWCTX_HAS_RESET(hwctx)	READ_ONCE((hwctx)->priv->has_reset)
+> +/* Update the time stamp of the last device activity. */
+> +#define AIE4_UPDATE_LAST_ACTIVE_TS(ndev)	WRITE_ONCE((ndev)->last_signal_ts, jiffies)
+>   
+>   struct amdxdna_dev_priv {
+>   	const char              *npufw_path;
+> @@ -143,6 +145,8 @@ struct amdxdna_dev_hdl {
+>   	/* Context switch hysteresis timeout in microseconds. */
+>   	u32				ctx_switch_hysteresis_us;
+>   
+> +	/* jiffies of the last device activity: job completion, start or reset */
+> +	unsigned long			last_signal_ts;
+>   	/* Bumped on each firmware context creation, under dev_lock. */
+>   	u64				ctx_gen;
+>   	/* Last context error reported by firmware, under dev_lock. */
+> @@ -161,6 +165,7 @@ int aie4_async_events_alloc(struct amdxdna_dev_hdl *ndev, u32 num_events);
+>   void aie4_async_events_free(struct amdxdna_dev_hdl *ndev);
+>   int aie4_async_events_register(struct amdxdna_dev_hdl *ndev, u32 num_events);
+>   void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev);
+> +void aie4_ctx_hung_queue(struct amdxdna_hwctx *hwctx, u64 seq);
+>   int aie4_async_note_cb(void *handle, u32 opcode, void __iomem *data, size_t size);
+>   
+>   /* aie4_message.c */
+> @@ -214,6 +219,7 @@ int aie4_hwctx_config(struct amdxdna_hwctx *hwctx, u32 type, u64 value,
+>   int aie4_hwctx_sync_debug_bo(struct amdxdna_hwctx *hwctx, u32 debug_bo_hdl);
+>   void aie4_hwctx_reset(struct amdxdna_hwctx *hwctx,
+>   		      const struct aie4_async_ctx_error *ctx_err);
+> +bool aie4_hwctx_job_hung(struct amdxdna_hwctx *hwctx, u64 seq);
+Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>   
+>   /* aie4_pci.c */
+>   void aie4_hwctx_suspend_all(struct amdxdna_dev_hdl *ndev, int clean_jobs);
