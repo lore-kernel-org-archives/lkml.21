@@ -1,78 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796135904;
-	b=u7EcHcx7yMg2Xf69cmfLHx4++cXhKTHJtTj9Gbp5i7E/8knrq1vmHKqUjiuKffaX8gf6
-	 b0h/IV0RDNa1a+NpkO0oVbn3fLgNpx3/Cwq/iOyEW7GuKg4MpIpzD+a1UhUlQ2bdAF17Z
-	 lA5Jjj+zuTKoe2VmdJ6kPoySsM6wWyV8HanA5X73xCZO2/2rfpErWx/4W4mFrSaw8ZIk1
-	 tbbeDfG+ml9VaULB7Ecv1ygObWzm4OHtHcNNvRF9DP0ChRDEfwaPt2NzyqNQqVJ5X8HDN
-	 m+IYp3KrukKvWxwsmlpYHZA3v3dWcBZbHRnEjiZex9zZzD3WU54Jr/FdZGXOr4iUE7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135904;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=;
-	b=h9XoYtkA5v2U6l46CvInpzSbAmWljoNBCR1CW7b8UkUnN3CW1sj1WUdFaI8z1LbUZQoe
-	 igJKK/FsriOkA+eavpMX74Q3IWpC1COULKLUSwAaWiqwFHWEl4Ig0nw5BT3vRD2AT45Wb
-	 en8t3sWZHBh4naWe+kDnPxpLSM3wVoKZCXfP6YYEdk5ZetnLzM/fuIimPv9oPSaKf3iVa
-	 yIv4tcr39gDCZjzlpS9f/slM35PU+gfgvAi+bEI1yG7fajT3Vs2Ou+i9NWUTLfhHRevFs
-	 bbQ1tyT7jGFLUg2fVIadv4MU5RoaILDfFnN6i9ozoTPsHJKkd2ZglAp1SCEDAa3U+ZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSnEI2b;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97F4606A322
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:38:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSnEI2b
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796135903;
-	b=TE8VJmyQAzcy7i0Z1BMH6/zYHL3Gqmav4ELTl3Ga5cEyA+gqF9xnWmEpGkuBBFrPRqas
-	 8zWurc0oiQqOOm0M+t9vfGefMpIXYGAuZsOSVxXXBiw/yuYUiqq3rDp0aZF7+z8BpHEHb
-	 qBBEtb9tqAFfDYE3Qr+Wurv2yfwqopvlky70+mHq4UloBcEjJpBghziWol3o+P7dsUJ1L
-	 sjirccnT0uG7/zEneIOIFYK2ky2FjAHBqlchBMwET1Gm3t/TD4jCMOi0kfHRUHW8GG70r
-	 9LTIAG7hdojoyfUw7ivBiY6ax9YGjzd1mLFhw694diWd4x/DXIKPsEAXAQRkwXmvAZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135903;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=;
-	b=SMQKB1ibfLJ6dngxyXnRc4qX4iAkrZX4CeewwbRPqSR3+Voy/U4XeUUe5sxomNpQNSw4
-	 hDFEEr3NkaQK0b/tAnCwiKTbuQv/ilbN/aoaInN+576vo3WyZVq3DFmfCAwTSi+jTh1wo
-	 ecilt6sPw/AnKQadvhlxUBReh1y53mtb6uOJ8skMwdXZ8eN9XyGpvebUczinpxwNodOjK
-	 hR9MTf1Ad/Yb4W9X3QqmtScRkSjSyqf+RNAtuqzGmTIGFFRu2IMIfXU/bRD2yjKJUrq2f
-	 m3NVQyA9ti89L5DzQBvZGt0k+ifMeuUqJOaCVBIJyL8ka7aoaYvxVKgnvex6/CvXKyg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796135948;
+	b=LMqK4t5ae46pNQ7j92SXr4CIh+n4ryeENoxR3Jz1qQGkWt3ycWVKJmxc9B3/Y0RsSfvf
+	 3t5i3CnV6Sjv7HWzNDpYOWw7Dejj42hmKgLAqFmcjmOaNwGpQCxWVqM38TXXqrt33A9Vt
+	 s9p/8vvJGs/dsmLMb6BjXI/arWWfJxODjdQ5tZFijySIrnqBYtg55vywHnDso0A9dVcu9
+	 dz2OXHtkMDhC7cGrE+mUES+6UedAaOJlpbTpNY3bwWOlNRTLOW9CQmraxaC+bgcJ/ywe6
+	 GMRZlFekEsE8eFpX5K0hjNIwBjq+bCehkIdCi3SgoCESbRsQ8EsD9tYYvWDqU9AsPsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135948;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:X-Mailer:X-Mutt-Fcc;
+	bh=uW1wcj1K3TMZ7wzATVt4sbvPnyvwWbFdNm1ZKlXessM=;
+	b=34Av2C18qAuG5iVjTL+HapY28MJQqLUjKM6bBgT7smV0EycJ42FIP7KmCAw1Meckm0gg
+	 TysOXWdorSDmQvL1wNlsu8s/MtI7huwIIF71/xJPuASOPhD9UuA/ckmFL58T1H6T1XVSB
+	 WaClcD5HHGf6UuespIBHkStLbHxxCxyOWRs/8iAzPQq4LB1+GEJfvSzmrOt/ENsCu8vC+
+	 2D6cjq1apanToGiBphwzcjF7iKzhpGveBIN/4KVkQlGNhHkRoXRcmYsQ28KSOFpIvfZFa
+	 lGHoX+kJ7gjVzn5xuIwJypkqgjlwj7C7og4xCrPzgYKEDr5GKS3RST+gWIEbDwq8WKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hMfWNN4j;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f978ri1y;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 590A41F0089B;
-	Tue,  1 Dec 2026 14:38:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135903;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=baSnEI2bb+7DyKXLrAjC3dYh0uUfVmULDKC1JjicG6+RJl+JhqbsSsCei/rdkKIof
-	 IGrRRGSfS9fMgvnPcRCfJ5j5ZvbROMz1Wm2pn9LclR//NpeYwyJ2SvzCvQobM4E9yM
-	 vWLk2+sdR4Xp9hQQRJQLNz795V50v+j+rNt2oVyDXwMOcHbl6WxxTaNpl2tleftZ/U
-	 NmorClz9G40TXvj4BEMMa9ZbAfc/LElVz7s060IkhzBw8mB/A9xCHEmazyqt4rRWn8
-	 0PQ2D79g+ZeJAeM9BOWDfC1hcgxFBBkQvKUG1xY84d+EA5I2RiWqoaIvKG8AcVo6In
-	 Z94AxxqIprH7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A54504EE3A;
-	Tue,  1 Dec 2026 14:38:12 +0000 (UTC)
-From: Jens Taprogge via B4 Relay <devnull+jens.taprogge.molex.com@kernel.org>
-Date: Tue, 01 Dec 2026 15:37:51 +0100
-Subject: [PATCH] ARM: patch: flush the I-cache before releasing patch_lock
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A2C606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hMfWNN4j;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=f978ri1y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796135946;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=uW1wcj1K3TMZ7wzATVt4sbvPnyvwWbFdNm1ZKlXessM=;
+	b=hMfWNN4j/De5xB4xT9at7drHUSSjGexl57CSOZe+vIoi+sEErm+kQhitMP9D2vEvElnSC8
+	KsZh4b2aRlKvPd2DWjbJy2C1eyJnF83lVVJjwisN+Cmi4ztzCpKMVGfrLNgBGLOJIXVscM
+	ZeIvkAp3fgQ70V1hN40MJ/G+e2LM7dE=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-251-ed9568JXNguGuiX1npIRZw-1; Tue, 1 Dec 2026 14:39:04 +0000
+X-MC-Unique: ed9568JXNguGuiX1npIRZw-1
+X-Mimecast-MFC-AGG-ID: ed9568JXNguGuiX1npIRZw_1796135943
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a80bd45e1cso65782115e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 06:39:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796135943; x=1796740743; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uW1wcj1K3TMZ7wzATVt4sbvPnyvwWbFdNm1ZKlXessM=;
+        b=f978ri1ygE3bOe46v9yTzSIVxwRsgkJOezqGSIpJtkXMGFnEyQ5PNsw1ZUVfuMVAm1
+         R4Hx6VHrt4rm7HgUaBmDD7lE9KVBBaSI5E2Dc22GXLoj0FeXlSUqZ/eihYLIfrq9jtmO
+         PWAO0m0S8nKkEy9YN5CWEh5CVH9W8lJCupWo6Fu6Db5SSIR5TvdlumGOU92kFeKGdyBm
+         VAqnCxmECY0YXJtBlp4lg1Eiz/18kQtSN6UlcfSMBTZ0f7c9517A6F4hPEbywTLThD8L
+         DmVy2nnIp1Sr2PLX7HOayE/tFxYwi/BiHxY2UTbfjceDlwG+8vPZu8hnxNO3Pj+iqH3a
+         JPfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796135943; x=1796740743;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uW1wcj1K3TMZ7wzATVt4sbvPnyvwWbFdNm1ZKlXessM=;
+        b=mkr4ejNc+ZOvVFUhXgWO0VW9s9NXFeBJvbvK8N2GCEbQqAaLk0TYK4ABRTByAXxnU4
+         I8zgE0sLRe8+zwLxWuwcRonzMEZF71+VQK8EroO7T5shreIG85RCEwJEG6HR/bCGotfY
+         4DE6LjsNq70R5xjcl0NZd4yav7C8PtBV71NHBU+5d/Hi7KEgiPnCLPj8ZSntciYZzG5/
+         MV33+xGhGRuSQX8ELEkoNTHEgWS8jGbgmiGT6Wx2/qJjJ5DT1CeJWxXmsaU+UfHR9gM+
+         /yajq4fZ6R8q0xJ4R3u7DCF/F6C4BdKb/Xx35obqEQBf9JNk4BrmKHDEDBta3cd1aCGu
+         Y5xQ==
+X-Gm-Message-State: APuU4Z9v6diVwi1n9Ev1k9egwI/ZmeOCyRN6JliQCrCZRFC2YLhnC+5Z
+	ZKGAXX3kQGAYCgoSlEgFtz7SOoDnh+9gM7SG79yBfbHXaPieojMGAyLp2mTX7BUl6J36HR4PpK4
+	Yi5tkJWPL7u48v3K4ORTwZI2hJXlMeC1PeCkXSgZoc3644MhLgqgESj03nigsMzUEt7r7+1xWxg
+	Szefcz2ao5PUdx4/doXx+eRHqRJUM1gSKyHwT9MeuLVzw=
+X-Gm-Gg: AZFdTZd04bhF97Kjm4ZIepzLsgKLGzHssNHDCLCdYbROytxuTl5+AfNGuTQg0IiU3Vj
+	/BB7yk9uOPmF5Ho07Od2Tnafr+FcjW3oLayaU3Syf20xvaP3D4c5wr6kTf4zgD3jRjxVwvuOqnY
+	nQ+JhCqcfcH6fmLFv5JjjagvYrWjcPSkjSmMuNG1TROwv222Hot6Dj+KGFLN20Dx+OoAFzYnn5Q
+	qvtrpZ9OY87fXLxZ7UckwCRGSWnF0lJAwrFmTPj2sCAS7ocdcVyq0U3HB8LDtFz+YqcKJK5BxkR
+	yw99hVq8IGnYc4G6jP3b7UCxnE3BCNZ/zZzBLj2sGFZWdlDIXRFi+iRHRGP4YK2e87hOr2Hxrvn
+	RJzXd20YB810qPbGSi6liUBQiEXmnbx1DCZBYm/3uyg==
+X-Received: by 2002:a05:600c:4ec9:b0:4bb:6a5a:782d with SMTP id 5b1f17b1804b1-4bb88925fcdmr758624815e9.17.1796135943249;
+        Tue, 01 Dec 2026 06:39:03 -0800 (PST)
+X-Received: by 2002:a05:600c:4ec9:b0:4bb:6a5a:782d with SMTP id 5b1f17b1804b1-4bb88925fcdmr758624065e9.17.1796135942631;
+        Tue, 01 Dec 2026 06:39:02 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm689321865e9.2.2026.12.01.06.39.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:39:02 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:39:00 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: linux-kernel@vger.kernel.org
+Cc: Andrii Nakryiko <andrii@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: [PATCH] bpf: ringbuf: add wakeup coalescing
+Message-ID: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,157 +118,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-arm-patch-icache-v1-1-07fac14f3f98@molex.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqEMAxA0atI1gbaSgW9yuCixmgj6EirIhTvP
- h1dvsX/CSIH4QhtkSDwKVG+a4YuCyDv1olRhmwwytTaKI0uLLi5nTwKOfKMVFtFQ1PZxo6Qsy3
- wKNez/HSv49HPTPv/A/f9A/8Zs4F0AAAA
-X-Change-ID: 20261201-arm-patch-icache-c650cd93595f
-To: Nicolas Pitre <nico@fluxnic.net>, Rabin Vincent <rabin@rab.in>, 
- Russell King <linux@armlinux.org.uk>
-Cc: linux-arm-kernel@lists.infradead.org, 
- Robert Nelson <robertcnelson@gmail.com>, linux-kernel@vger.kernel.org, 
- Peter Zijlstra <peterz@infradead.org>, Kees Cook <kees@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4813;
- i=jens.taprogge@molex.com; h=from:subject:message-id;
- bh=v5QgiveRlJYVnuRHhcC8SEhBqvEMDyYZiBmzNx0/xCk=;
- b=owEBiQJ2/ZANAwAIAbR25DuIDAGhAcsmYgBrDtvS3exeNIYw8UDts52n8CxXLlWDbP0IC+1H9
- QN9+ziBgpWJAk8EAAEIADkWIQSQpsttUfvLrbH2hOa0duQ7iAwBoQUCaw7b0hsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQtHbkO4gMAaF0VQ//ZLjTrksXoR/QvaZoBMqfkecu8NOGYXJ
- vJ8YO7NT3j2nW85ypspMafl1REVcerRYFep69b4xTzZd4rQIiYY9T8OHkhhKWWAsdKjnqCNOc2s
- RfusyiGUsqeFPSHFEdWhUAw+BI8E/tTxYDgCHfXEUA76P8l9Fxcafu/pb9w+x6fnRmdAnzNwLbk
- vZfLj5UksYfoH5yZP9lpe+hCTjpQ+k7Y7Xr3PmpqmxcAbsbRAsCw3abGsV/Um/VlhbvfFYoM8ro
- U1MLGtOJQj9iRRW8Vl+JmMl0E/qnKbjZeSRivJraaTHQHIQSYFpFkjAXOb+t4c0MGEFegxYNOv7
- ZdVRP59CfyxSLuGabkY53oocf2u79rYgF3QzIp8dCY8Y47iTPnrPwqIb4JLjOvyraVe2XnQnax0
- 5OaZnuiiDDSx8jjis+XBYr/hLhCe1nFk4mUfFVGNXUG4UZ5hBUlhlTb5Poo6yOB52ErSbmPKaxA
- F4uYHwQZy7z1WCFMXq7aXwWwQ59lOG3L6a/ov+EkKYEIXRuTFnvKG9J/+HveNMgIR1n2Iz4siAT
- ZotG3m4Jz+R8Jxu6dmdaP4GgSeleHXMAHMfn+WDqUYRKIvanFhDioacFf5wjP2/6jCUV0vC1Yjp
- 1m+yUvf/TtDqgWGNMWJr9zBSqqqh36stm5UM0JxDzopxEeX48woM=
-X-Developer-Key: i=jens.taprogge@molex.com; a=openpgp;
- fpr=90A6CB6D51FBCBADB1F684E6B476E43B880C01A1
-X-Endpoint-Received: by B4 Relay for jens.taprogge@molex.com/default with
- auth_id=1711
-X-Original-From: Jens Taprogge <jens.taprogge@molex.com>
-Reply-To: jens.taprogge@molex.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
+X-Mutt-Fcc: =sent
 
-From: Jens Taprogge <jens.taprogge@molex.com>
+Currently, bpf_ringbuf_output triggers irq_work_queue on every record
+when a poll is waiting. Under bursty traffic with a VFS monitoring
+script, I observe this driving hundreds of epoll wakeups/s per core via
+irq_work and wake_up.
 
-__patch_text_real() releases patch_lock in patch_unmap() before it
-flushes the I-cache for the new instruction. The unlock runs
-_raw_spin_unlock_irqrestore(), which may be the very function being
-patched: ftrace turns the profiling calls of all functions into NOPs
-at boot, including the one in _raw_spin_unlock_irqrestore().
+Add per-ringbuf pending count and wakeup threshold to coalesce wakeups:
+first record after idle wakes immediately, next ones are batched. This
+reduces context-switch churn substantially under bursty traffic while
+keeping latency low.
 
-With a Thumb-2 kernel, the 32-bit instruction can cross an I-cache
-line. The CPU may then execute the first half from memory and the
-second half from the stale line. On an AM335x this combined the first
-half of the NOP (add.w sp, sp, #4) with the second half of the former
-bl __gnu_mcount_nc into a bl into the kernel's BSS, and the kernel
-panicked in ftrace_init() before the console was up:
+The threshold is tunable at runtime via
+kernel.bpf_ringbuf_wakeup_threshold, nice for tuning on different
+workloads.
 
-  Unable to handle kernel execution of memory at virtual address c1b4f7b8 when execute
-  Internal error: Oops: 8000000d [#1] SMP THUMB2
-  PC is at __log_buf+0x79cc/0x20000
-  LR is at _raw_spin_unlock_irqrestore+0x7/0x34
-  Kernel panic - not syncing: Attempted to kill the idle task!
+With threshold 8, I observe the monitoring overhead going from 14.2%
+down ~1.8% CPU time and system wakeups from 1,100/s to ~140/s.
 
-Whether it happens depends only on the code layout: the call site
-in _raw_spin_unlock_irqrestore() was at offset 62 of a 64 byte cache
-line here, and a build where unrelated changes moved it to offset 30
-booted fine.
-
-The order dates back to the introduction of the fixmap, when only
-kprobes, jump labels and kgdb patched text this way. Commit
-5a735583b764 ("arm/ftrace: Use __patch_text()") in v5.6 made ftrace
-use it for the NOPs it writes at every boot.
-
-Flush the I-cache first, and only then unmap the fixmaps and release
-the lock. Between the write and the flush only the inline and
-assembler cache maintenance functions run.
-
-Fixes: ab0615e2d6fb ("arm: use fixmap for text patching when text is RO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jens Taprogge <jens.taprogge@molex.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 ---
-How the bug was found and the fix verified:
-- An AM335x board (Cortex-A8, Thumb-2 kernel based on 7.3.5) hung right
-  after "Starting kernel ..." and was reset by the watchdog in a loop.
-  earlycon printed nothing. The oops quoted above was read from __log_buf
-  in RAM with U-Boot after the watchdog reset.
-- The torn instruction matches the oops exactly: the first halfword of
-  the new NOP (f10d) followed by the second halfword of the old
-  bl __gnu_mcount_nc (d6fb) decodes as a bl to 0xc1b4f7b8, the faulting
-  address.
-- With this patch applied, a kernel with the call site at the same
-  offset (62) in a cache line boots normally on the same board.
-- Tested on the 7.3.5 based kernel only. On v7.4-rc5 the patch is build
-  tested (W=1, sparse, no new warnings), but not runtime tested.
+ kernel/bpf/ringbuf.c | 28 ++++++++++++++++++++++++----
+ kernel/bpf/syscall.c |  9 +++++++++
+ 2 files changed, 33 insertions(+), 4 deletions(-)
 
-Tool use: an AI coding assistant (Claude Code) helped to analyse the
-crash, wrote the fix and drafted this changelog. I have verified the
-testing. The changes are outside my area of expertise. They do appear
-plausible.
----
- arch/arm/kernel/patch.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm/kernel/patch.c b/arch/arm/kernel/patch.c
-index 4d45e60cd46d..e2b55e73b7f1 100644
---- a/arch/arm/kernel/patch.c
-+++ b/arch/arm/kernel/patch.c
-@@ -60,6 +60,7 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
- 	bool thumb2 = IS_ENABLED(CONFIG_THUMB2_KERNEL);
- 	unsigned int uintaddr = (uintptr_t) addr;
- 	bool twopage = false;
-+	bool unmap_poke1 = false;
- 	unsigned long flags;
- 	void *waddr = addr;
- 	int size;
-@@ -85,7 +86,7 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
+diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+index 35ae64ade36b8..4d71826997c66 100644
+--- a/kernel/bpf/ringbuf.c
++++ b/kernel/bpf/ringbuf.c
+@@ -14,6 +14,8 @@
+ #include <linux/btf_ids.h>
+ #include <asm/rqspinlock.h>
  
- 		if (twopage && addrh1 != addr + 2) {
- 			flush_kernel_vmap_range(addrh1, 2);
--			patch_unmap(FIX_TEXT_POKE1, NULL);
-+			unmap_poke1 = true;
- 		}
- 
- 		size = sizeof(u32);
-@@ -99,13 +100,23 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
- 		size = sizeof(u32);
- 	}
- 
--	if (waddr != addr) {
-+	if (waddr != addr)
- 		flush_kernel_vmap_range(waddr, twopage ? size / 2 : size);
--		patch_unmap(FIX_TEXT_POKE0, &flags);
--	}
- 
-+	/*
-+	 * Make the new instruction visible before calling any function:
-+	 * patch_unmap() releases patch_lock, and the instruction may be in
-+	 * _raw_spin_unlock_irqrestore() itself, e.g. when ftrace turns its
-+	 * profiling call into a NOP. A Thumb-2 instruction crossing an
-+	 * I-cache line could then be executed half old and half new.
-+	 */
- 	flush_icache_range((uintptr_t)(addr),
- 			   (uintptr_t)(addr) + size);
++extern int sysctl_bpf_ringbuf_wakeup_threshold;
 +
-+	if (unmap_poke1)
-+		patch_unmap(FIX_TEXT_POKE1, NULL);
-+	if (waddr != addr)
-+		patch_unmap(FIX_TEXT_POKE0, &flags);
+ #define RINGBUF_CREATE_FLAG_MASK (BPF_F_NUMA_NODE | BPF_F_RB_OVERWRITE)
+ 
+ /* non-mmap()'able part of bpf_ringbuf (everything up to consumer page) */
+@@ -29,6 +31,8 @@ struct bpf_ringbuf {
+ 	wait_queue_head_t waitq;
+ 	struct irq_work work;
+ 	u64 mask;
++	atomic_t pending_cnt;
++	u32 wakeup_threshold;
+ 	struct page **pages;
+ 	int nr_pages;
+ 	bool overwrite_mode;
+@@ -179,6 +183,7 @@ static struct bpf_ringbuf *bpf_ringbuf_alloc(size_t data_sz, int numa_node, bool
+ 
+ 	raw_res_spin_lock_init(&rb->spinlock);
+ 	atomic_set(&rb->busy, 0);
++	atomic_set(&rb->pending_cnt, 0);
+ 	init_waitqueue_head(&rb->waitq);
+ 	init_irq_work(&rb->work, bpf_ringbuf_notify);
+ 
+@@ -187,6 +192,7 @@ static struct bpf_ringbuf *bpf_ringbuf_alloc(size_t data_sz, int numa_node, bool
+ 	rb->producer_pos = 0;
+ 	rb->pending_pos = 0;
+ 	rb->overwrite_mode = overwrite_mode;
++	rb->wakeup_threshold = sysctl_bpf_ringbuf_wakeup_threshold;
+ 
+ 	return rb;
+ }
+@@ -573,15 +579,29 @@ static void bpf_ringbuf_commit(void *sample, u64 flags, bool discard)
+ 	xchg(&hdr->len, new_len);
+ 
+ 	/* if consumer caught up and is waiting for our record, notify about
+-	 * new data availability
++	 * new data availability. With coalescing, we batch wakeups when
++	 * consumer is idle to reduce bpfrb context switches under bursty
++	 * VFS traffic (Falcon).
+ 	 */
+ 	rec_pos = (void *)hdr - (void *)rb->data;
+ 	cons_pos = smp_load_acquire(&rb->consumer_pos) & rb->mask;
+ 
+-	if (flags & BPF_RB_FORCE_WAKEUP)
+-		irq_work_queue(&rb->work);
+-	else if (cons_pos == rec_pos && !(flags & BPF_RB_NO_WAKEUP))
++	if (flags & BPF_RB_FORCE_WAKEUP) {
++		atomic_set(&rb->pending_cnt, 0);
+ 		irq_work_queue(&rb->work);
++	} else if (!(flags & BPF_RB_NO_WAKEUP)) {
++		if (cons_pos == rec_pos) {
++			int pending = atomic_inc_return(&rb->pending_cnt);
++			if (pending == 1) {
++				irq_work_queue(&rb->work);
++			} else if (pending >= rb->wakeup_threshold) {
++				atomic_set(&rb->pending_cnt, 0);
++				irq_work_queue(&rb->work);
++			}
++		} else {
++			atomic_set(&rb->pending_cnt, 0);
++		}
++	}
  }
  
- static int __kprobes patch_text_stop_machine(void *data)
-
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-arm-patch-icache-c650cd93595f
-
-Best regards,
---  
-Jens Taprogge <jens.taprogge@molex.com>
-
-
+ BPF_CALL_2(bpf_ringbuf_submit, void *, sample, u64, flags)
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index 630d530782fe8..a297aef77fd70 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -68,6 +68,8 @@ static DEFINE_SPINLOCK(link_idr_lock);
+ int sysctl_unprivileged_bpf_disabled __read_mostly =
+ 	IS_BUILTIN(CONFIG_BPF_UNPRIV_DEFAULT_OFF) ? 2 : 0;
+ 
++int sysctl_bpf_ringbuf_wakeup_threshold __read_mostly = 1;
++
+ static const struct bpf_map_ops * const bpf_map_types[] = {
+ #define BPF_PROG_TYPE(_id, _name, prog_ctx_type, kern_ctx_type)
+ #define BPF_MAP_TYPE(_id, _ops) \
+@@ -6629,6 +6631,13 @@ static const struct ctl_table bpf_syscall_table[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= bpf_stats_handler,
+ 	},
++	{
++		.procname	= "bpf_ringbuf_wakeup_threshold",
++		.data		= &sysctl_bpf_ringbuf_wakeup_threshold,
++		.maxlen		= sizeof(sysctl_bpf_ringbuf_wakeup_threshold),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec,
++	},
+ };
+ 
+ static int __init bpf_syscall_sysctl_init(void)
+-- 
+MST
