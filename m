@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143136;
-	b=wrzbeW6puPySYuXW7Y9i1kH+CAYY+JTYiRkzsmtUvEym5ruD5UdYfiJmYEERavJtf+Bn
-	 z1bBmUeDlE24gInpZSp3Wxf9jKZGFpQ/YhZGte9qZx1xbrX1DMT61+I8p2sCtMJ0D6AFs
-	 ejhJctQO/B7qIUMhyrCNk/vwe/lsqvpagdAeEsJamL7Hekz2/nzFObwD7m6gLL3Y3HxOR
-	 wrlaxeR3QHbBCUagwluNYIcHXTRgZNTwJPWdyMAgCkhPhpSptOeYZmQ6Azr0QkXqeZIGa
-	 2Klsw3uMpMWT0YvKvpnyEHtn2hdd+/0mSmX+Kg71shXqMCjkoVzfSXcXGTikzcCpmsw==
+	t=1796143191;
+	b=GoT9fIj8gPQ6EPifVZOGvHXZiTYahaxPt8B2/aHVvPXCWeDe63X7O7JXtvmlVpQg2fmB
+	 qw0134tsvDeDswNeEmhWMoq1e0PxzQr9lZG3mWhUblYBhuNOVL++PMZ2hfKTSRJG0MNwM
+	 kmLTXjAKYQYvWwziGKlk/PabTnt9jwVP9Pdkly5kx5lm5vMMbTDN+d1hkbkFfUb66SiH0
+	 hDMq+giW/qLWVagopVukM3R7N9VCsYBZLJg9d5n13wtm8qZCn04T6OKpgSysIsf080EzT
+	 qJIZ51yzEAPe6efx382ZkNJgJh0EdWB2X9L2JHDVGZR+3s7yn+KWEPh/gipEtNL6S8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143136;
-	h=DMARC-Filter:DKIM-Signature:To:Message-Id:X-Lms-Return-Path:
-	 Content-Type:From:Subject:Date:Content-Transfer-Encoding:Mime-Version:
-	 Cc:X-Original-From;
-	bh=YfeFTZCwZInXvy1yeKCkLNv78/Tj+e6GF/P8fhCvvQ0=;
-	b=0BtM0VV8Qcq11lGgSFsYI0Wc36EKW/dDgBKWVd+T+SvWMY1OjFQi1G2rlElCLTEo5Rap
-	 kvgEN46D1ZQiZYohPkDybL0hj8LcyEOLxtniM3QoTGEHJBQTqChoi3Pdq90bOgyP2HxYE
-	 ZnE8R7NY0UvpTX+8BqMxxVNOuEzS0CMWUJ8SIUCokSYpQbvc1GwJt8niTK+oqwS6ZWXdW
-	 C94aYSzeCU3oFFn5Mhbqortn3lO1SNx2ORBoM0ANMaip5bnkM5ak9OdaDZxVkPtQXzoKv
-	 UXhf5UQSz+Jekx6vV1W7bf1V48dWwjgusI0bnaj2xKiwJ/GYzX9QFIoxwzr/UIX1yCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143191;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=+2+6nP70AP5yhFzsmfAtlR00NB1CuUP6cPS2gap44rE=;
+	b=4LjECS0lPw4p8pyKYtjvRNaHY6uELoDRiRt8ta/MCrjBl/rKwEz0MxjFWHrq7CCbMvTz
+	 m6Bi7qvBYjMNGJs0vzgcE8Qucf3/hS599+0oXp6VK+YgRTalufc6Mmv6AfzM0Oyj9rgc8
+	 C0hIFTDWRjE1022er2lXigSdWuEYO9saiOAULyxU9J3O+O+FKHqWStMdqTE/Bo8OA+YcS
+	 jOVi/FVAv3f9uN1QKiHu7ySfHCew3GYBy4d2h9jg4lt9QSUcwRwjUJxMTTjVLu9WRIc8B
+	 aM2Dnpv+Pr4yxVDXKeA5T7f62GYq1HFw9+4rw2yR6di17i8jA3ep31tWqZJM+ompSVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=J70JQDtr;
-	arc=none smtp.remote-ip=209.127.231.114
-Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b="a3/Vfksb";
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91531606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91531606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44138606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44138606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=J70JQDtr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796143130; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=YfeFTZCwZInXvy1yeKCkLNv78/Tj+e6GF/P8fhCvvQ0=;
- b=J70JQDtrMjKT09J1IKNgGnGp1ujD/l+qkOx+kRPIEOjBgOuvL5DoAbSgv67IwI48/JtP/7
- wP/y8/DYzfzEM5PDuIx8WVd50sQACyeUOe+gKMUWmIOwfWDm9JaIK2HWWVSlS7txzC14Di
- U1hyTGtJrN6T1gdEAP8GB7DAPLdxdaIwmRkw8rAy3cT24JMF/+fQWWYNNNQXUjL+xLc+E/
- 03xBVXXDkpA9gXnYkq4ylICtQdRzRaMbGXyJFTAD27tENdabcF5Hhee4NNCcclaWMCSm7r
- D+HVXZPCHixlq1D6jeR4eJ1ipug4wiorA3z4QN+Kru2uT7E5ajXIy4Vtwqxkig==
-To: <axboe@kernel.dk>
-Message-Id: <20261202003837.3486664-1-maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b0ef818+0145b7+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Subject: [PATCH v1] blk-wbt: limit wb_recent_wait() boost under reads and throttling
-Date: Wed, 02 Dec 2026 00:38:37 +0800
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=a3/Vfksb
+Received: (wp-smtpd smtp.wp.pl 12118 invoked from network); 1 Dec 2026 17:39:41 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796143181; bh=+2+6nP70AP5yhFzsmfAtlR00NB1CuUP6cPS2gap44rE=;
+          h=From:To:Cc:Subject;
+          b=a3/VfksblqzXQd/PxJ/DjMOn9j5PW+XxTZogIuXmmkjnnsOnl6rvhcbtz4cicOBbl
+           HRCwyMIkQDRVDWl4JhbDa2bd2JLsUnzra04EQbNc3tPIQpEPI80oQmYHjT5llmryj6
+           0wwLNFwOudrfexREnXaRCfkySgUupxFNTSWMiOmT4uQol+28+SefbQWKzRgSXy+DXt
+           VeiETRLicIhSd+aVGr/m6lDFGfzJvsg2u/eL+IlovMDKBch1v5RFcxGiK7qaMJGiEj
+           lg9w+KDVS64bbelI/J7RHW7JbdoSVXngCEmAaTwrKq6uf1Uu+gBKHxAiYeprbhPgBf
+           Z8sy14t2BRuqQ==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <luob87709@gmail.com>; 1 Dec 2026 17:39:41 +0100
+Date: Tue, 1 Dec 2026 17:39:41 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: rt2x00: prevent txstatus_timer rearm during USB
+ uninitialize
+Message-ID: <aw74TesphbfOjFdW@wp.pl>
+References: <20261126065132.971-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,166 +64,100 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Cc: <linux-block@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126065132.971-1-luob87709@gmail.com>
+X-WP-MailID: 72304e2f11f8298529fa45aff7534810
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [oQMU]                               
 
-In get_limit(), wb_recent_wait() currently shares the REQ_HIPRIO branch
-and unconditionally raises the writeback depth limit to max_depth.
-Under sustained buffered writes (where tasks regularly pause in
-balance_dirty_pages()), wb_recent_wait() stays true almost continuously,
-causing two issues:
+Hi,
 
-1. Competing reads (close_io()) and REQ_BACKGROUND are completely
-   bypassed.  On high-QD NVMe devices (e.g., nr_requests=1023,
-   max_depth=767, wb_background=192), async writeback jumps 4x straight
-   to max_depth, saturating the device and eliminating the headroom
-   between wb_normal and max_depth reserved for REQ_HIPRIO
-   (REQ_SYNC | REQ_META | REQ_PRIO | REQ_SWAP).
+On Thu, Nov 26, 2026 at 02:51:32PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
+> rt2x00usb_uninitialize() cancels rt2x00dev->txstatus_timer before
+> calling cancel_work_sync(&rt2x00dev->txdone_work). Because
+> rt2800usb_work_txdone() calls rt2800usb_async_read_tx_status() and
 
-2. Active latency throttling (scale_step > 0) creates a positive
-   feedback loop: throttling slows writeback, which causes foreground
-   writers to sleep in balance_dirty_pages(), which sets
-   wb_recent_wait() and immediately lifts the writeback limit 4x back
-   to max_depth, defeating WBT's own throttling.
+This is under condition:
 
-Add rq_depth_throttled() in blk-rq-qos.h (with paired WRITE_ONCE() on
-scale_step updates) and a shared wb_recent_wait_boost() predicate used
-symmetrically by both get_limit() and wbt_rqw_done():
+  if (rt2800_txstatus_pending(rt2x00dev))
 
-- Keep REQ_HIPRIO at max_depth.
-- When actively throttling (rq_depth_throttled()), disable the
-  wb_recent_wait() boost on both admission (get_limit()) and write-cache
-  wakeup (wbt_rqw_done()), breaking the feedback loop and avoiding
-  spurious wakeups.
-- When not actively throttling, promote writeback by one tier on
-  wb_recent_wait(): wb_background -> wb_normal under competing reads
-  (preserving REQ_HIPRIO headroom), or wb_normal -> max_depth when no
-  competing reads are present (!close_io()) so pure-write throughput is
-  unchanged.
+which should be false at this point, or I missed something?
 
-KVM NVMe testing (nr_requests=1023, wbt_lat_usec=2000, 4KB randread at
-400 IOPS + 2x 512KB buffered writers):
+Regards
+Stanislaw
 
-- 150 MB/s bandwidth-saturated NVMe mixed R/W: read IOPS 96.3 -> 161.4
-  (+68%), mean latency 82.57ms -> 49.34ms (-40%), P50 55.84ms -> 28.70ms
-  (-49%), P95 223.35ms -> 141.56ms (-37%), peak inflight 28 -> 15 (-46%),
-  disk write 143 -> 143 MB/s (0% loss).
-- Unthrottled NVMe write-burst then read: read mean 4.48ms -> 3.38ms
-  (-25%), P95 30.54ms -> 18.48ms (-39%), P99 64.75ms -> 52.69ms (-19%),
-  disk write 1125 -> 1125 MB/s (0% loss).
-- Unthrottled NVMe mixed R/W: read P99 66.85ms -> 54.79ms (-18%),
-  max 108.63ms -> 88.36ms (-19%), disk write 1144 -> 1151 MB/s (+0.6%).
-- Saturated NVMe pure buffered write (no reads): 167 -> 166 MB/s.
-
-Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
----
- block/blk-rq-qos.c |  6 +++---
- block/blk-rq-qos.h |  5 +++++
- block/blk-wbt.c    | 23 +++++++++++++++++++----
- 3 files changed, 27 insertions(+), 7 deletions(-)
-
-diff --git a/block/blk-rq-qos.c b/block/blk-rq-qos.c
-index 85cf74402a09..8ba06e64e112 100644
---- a/block/blk-rq-qos.c
-+++ b/block/blk-rq-qos.c
-@@ -163,7 +163,7 @@ bool rq_depth_scale_up(struct rq_depth *rqd)
- 	if (rqd->scaled_max)
- 		return false;
- 
--	rqd->scale_step--;
-+	WRITE_ONCE(rqd->scale_step, rqd->scale_step - 1);
- 
- 	rqd->scaled_max = rq_depth_calc_max_depth(rqd);
- 	return true;
-@@ -185,9 +185,9 @@ bool rq_depth_scale_down(struct rq_depth *rqd, bool hard_throttle)
- 		return false;
- 
- 	if (rqd->scale_step < 0 && hard_throttle)
--		rqd->scale_step = 0;
-+		WRITE_ONCE(rqd->scale_step, 0);
- 	else
--		rqd->scale_step++;
-+		WRITE_ONCE(rqd->scale_step, rqd->scale_step + 1);
- 
- 	rqd->scaled_max = false;
- 	rq_depth_calc_max_depth(rqd);
-diff --git a/block/blk-rq-qos.h b/block/blk-rq-qos.h
-index a747a504fe42..799760bef1f0 100644
---- a/block/blk-rq-qos.h
-+++ b/block/blk-rq-qos.h
-@@ -100,6 +100,11 @@ bool rq_depth_scale_up(struct rq_depth *rqd);
- bool rq_depth_scale_down(struct rq_depth *rqd, bool hard_throttle);
- bool rq_depth_calc_max_depth(struct rq_depth *rqd);
- 
-+static inline bool rq_depth_throttled(const struct rq_depth *rqd)
-+{
-+	return READ_ONCE(rqd->scale_step) > 0;
-+}
-+
- void __rq_qos_cleanup(struct rq_qos *rqos, struct bio *bio);
- void __rq_qos_done(struct rq_qos *rqos, struct request *rq);
- void __rq_qos_issue(struct rq_qos *rqos, struct request *rq);
-diff --git a/block/blk-wbt.c b/block/blk-wbt.c
-index 953d400fd013..93f5fe60f4e2 100644
---- a/block/blk-wbt.c
-+++ b/block/blk-wbt.c
-@@ -172,6 +172,15 @@ static bool wb_recent_wait(struct rq_wb *rwb)
- 	return time_before(jiffies, bdi->last_bdp_sleep + HZ);
- }
- 
-+/*
-+ * Only boost writeback limits for a recent balance_dirty_pages() sleep when
-+ * WBT is not actively throttling for read latency violations.
-+ */
-+static bool wb_recent_wait_boost(struct rq_wb *rwb)
-+{
-+	return !rq_depth_throttled(&rwb->rq_depth) && wb_recent_wait(rwb);
-+}
-+
- static inline struct rq_wait *get_rq_wait(struct rq_wb *rwb,
- 					  enum wbt_flags wb_acct)
- {
-@@ -210,7 +219,7 @@ static void wbt_rqw_done(struct rq_wb *rwb, struct rq_wait *rqw,
- 	if (wb_acct & WBT_DISCARD)
- 		limit = rwb->wb_background;
- 	else if (blk_queue_write_cache(rwb->rqos.disk->queue) &&
--		 !wb_recent_wait(rwb))
-+		 !wb_recent_wait_boost(rwb))
- 		limit = 0;
- 	else
- 		limit = rwb->wb_normal;
-@@ -484,7 +493,7 @@ static void wbt_update_limits(struct rq_wb *rwb)
- {
- 	struct rq_depth *rqd = &rwb->rq_depth;
- 
--	rqd->scale_step = 0;
-+	WRITE_ONCE(rqd->scale_step, 0);
- 	rqd->scaled_max = false;
- 
- 	rq_depth_calc_max_depth(rqd);
-@@ -545,12 +554,18 @@ static inline unsigned int get_limit(struct rq_wb *rwb, blk_opf_t opf)
- 	 * At this point we know it's a buffered write. If this is
- 	 * swap trying to free memory, or REQ_SYNC is set, then
- 	 * it's WB_SYNC_ALL writeback, and we'll use the max limit for
--	 * that. If the write is marked as a background write, then use
-+	 * that. If a task recently waited in balance_dirty_pages() and
-+	 * we are not actively throttling for read latency violations,
-+	 * boost the cleaning limit to wb_normal under competing reads
-+	 * (preserving headroom for REQ_HIPRIO) or max_depth otherwise.
-+	 * If the write is marked as a background write, then use
- 	 * the idle limit, or go to normal if we haven't had competing
- 	 * IO for a bit.
- 	 */
--	if ((opf & REQ_HIPRIO) || wb_recent_wait(rwb))
-+	if (opf & REQ_HIPRIO)
- 		limit = rwb->rq_depth.max_depth;
-+	else if (wb_recent_wait_boost(rwb))
-+		limit = close_io(rwb) ? rwb->wb_normal : rwb->rq_depth.max_depth;
- 	else if ((opf & REQ_BACKGROUND) || close_io(rwb)) {
- 		/*
- 		 * If less than 100ms since we completed unrelated IO,
-
-base-commit: 38f76ad44f86d3d70262ebb2777eac459808638b
--- 
-2.39.5
+> rearms txstatus_timer, the timer can remain armed after
+> rt2x00usb_uninitialize() frees queue entries via
+> rt2x00usb_free_entries(), allowing rt2800usb_tx_sta_fifo_timeout() to
+> submit new async register-read URBs and queue txdone_work on torn-down
+> queues.
+> 
+> Because rt2x00lib_uninitialize() clears DEVICE_STATE_INITIALIZED before
+> calling rt2x00usb_uninitialize(), guard txstatus_timer rearming and
+> timer-driven async register reads with DEVICE_STATE_INITIALIZED and
+> cancel txstatus_timer after cancel_work_sync(&rt2x00dev->txdone_work).
+> 
+> Fixes: 6232c17438ed ("rt2x00: avoid introducing a USB dependency in the rt2x00lib module")
+> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+> ---
+> Found by code inspection. Compile-tested on x86_64 with W=1 and KASAN (drivers/net/wireless/ralink/rt2x00/rt2800usb.o and rt2x00usb.o); not runtime-tested on Ralink USB hardware.
+> 
+>  drivers/net/wireless/ralink/rt2x00/rt2800usb.c | 10 +++++++++-
+>  drivers/net/wireless/ralink/rt2x00/rt2x00usb.c |  2 +-
+>  2 files changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+> index 15de3db..57e04c6 100644
+> --- a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+> +++ b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+> @@ -118,7 +118,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
+>  	if (rt2800_txstatus_timeout(rt2x00dev))
+>  		queue_work(rt2x00dev->workqueue, &rt2x00dev->txdone_work);
+>  
+> -	if (rt2800_txstatus_pending(rt2x00dev)) {
+> +	if (rt2800_txstatus_pending(rt2x00dev) &&
+> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
+>  		/* Read register after 1 ms */
+>  		hrtimer_start(&rt2x00dev->txstatus_timer,
+>  			      TXSTATUS_READ_INTERVAL,
+> @@ -142,6 +143,8 @@ stop_reading:
+>  
+>  static void rt2800usb_async_read_tx_status(struct rt2x00_dev *rt2x00dev)
+>  {
+> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags))
+> +		return;
+>  
+>  	if (test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
+>  		return;
+> @@ -164,6 +167,11 @@ static enum hrtimer_restart rt2800usb_tx_sta_fifo_timeout(struct hrtimer *timer)
+>  	struct rt2x00_dev *rt2x00dev =
+>  	    container_of(timer, struct rt2x00_dev, txstatus_timer);
+>  
+> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
+> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
+> +		return HRTIMER_NORESTART;
+> +	}
+> +
+>  	rt2x00usb_register_read_async(rt2x00dev, TX_STA_FIFO,
+>  				      rt2800usb_tx_sta_fifo_read_completed);
+>  
+> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+> index c9fbc37..bfd5a81 100644
+> --- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+> +++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+> @@ -746,9 +746,9 @@ void rt2x00usb_uninitialize(struct rt2x00_dev *rt2x00dev)
+>  	struct data_queue *queue;
+>  
+>  	usb_kill_anchored_urbs(rt2x00dev->anchor);
+> -	hrtimer_cancel(&rt2x00dev->txstatus_timer);
+>  	cancel_work_sync(&rt2x00dev->rxdone_work);
+>  	cancel_work_sync(&rt2x00dev->txdone_work);
+> +	hrtimer_cancel(&rt2x00dev->txstatus_timer);
+>  
+>  	queue_for_each(rt2x00dev, queue)
+>  		rt2x00usb_free_entries(queue);
+> -- 
+> 2.43.0
+> 
