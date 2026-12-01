@@ -1,93 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146652;
-	b=0vNsmc7lnWGG4wqs3ARor8PbuRX1zfmTBxlMNXrza0Hp14nVSe9GmVzYcCuLp++5oQ73
-	 JsK36Jkbk3Syc9PxTqBpZgitjJk59J7xgCpqFKje+AjlCL0wovuFEyw6wY51iocXQV4iS
-	 pnaUNtNaNNpe5G/gxpJANeTHJrFit12YEK6EoxVOYHfJ4XLxRRJM0RtgI2BVeBkI0Q61i
-	 eJsbtkj3bhE+pLjRrZx1wF26bDYJtueQgU8Yjvvvwa82RIGpfk34Is2pW5+ay77hFGfJI
-	 EUclcob72WfILbvoYzWRbvbPFwgkuICmzyhWxEcKZEg3zJisPWMQKYi2dBColYXQeuw==
+	t=1796146690;
+	b=UsKhQlqBo2XZAK7VhOISNzDgj3b2f7nnX5P3MVSPAcsVYJ09OoUjO7bGDi8YLG51tQVk
+	 T1Dl+usTGJ8exU7P2QCr6jV9BC2x+rpQH/+s0G99/SUlOnccd2O68sGBfsAMxwj/RuhNb
+	 OkgwyIxsl0laXOUej9YISJXEuH71wokpDsXGSgB94Ig8TO1hNaXOLBxqnh7aPyt1MktSd
+	 x2PKDgCEE3sP7W1sPqNPXdY6UR20D5IbuulcSg2lVHyEMOaqvz0pQzDst5TWOdQbKm79S
+	 4gZu2zSTzHe12cG6ESqTJ9ba0z2iySMlwjNSH006TLbcuC9o9cGSxuR9Oh4RymTL7+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146690;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9cpKYaL/d8hYDv+z2MdChICjYj+8hZT0odbDvjmCCV8=;
-	b=1HOJ9lQbp+sxmV5K1rpq5mVkUNFL1V+qVzjU/sE+The2IeKIK5D5Awj1pPiD9k1rHILq
-	 T8b+efHD2lMQCJ7tITQYUTNFZjkw/HhziL8IJ61YYyVeLAelAK7JLjcz4dqU0CiWBYXDr
-	 4rHmPdvmTXT8KmkTMg6rII09Hunfx5xtLsym+DDzAodb0R0tB0a5bb0NRBGk20Z2Omj07
-	 I8f/BNnoM9+BUJq478PS+IHAgPaCftJYBc7XDHgSYu+VEKl4tjMGcodTJ9y2zzYHeoVN7
-	 ZaEw4uSJinWFl70cX3PFbGQ8O1RQEG/6IZKknfhqNPgrLIPDA0hg0HAcpBPJv5MJ/4w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
+	b=z/v3n3kdatliAKfSEsA6OD6j0MqKxbUTqf82Hdumb8XEptFNLeVAscM5SVlfoZeCcERT
+	 4KiWzSsZGmzftalwq5cCc74nkYt6Kob9d+qFy8lZ+re4bfwGblB0z+Obsn9ZNm2cZW3mT
+	 KlPNwxWjMMzIoy38zFz4V/xDPlDM+gEZPI5QHigaj8XVjZxkapcpOTEnl3Fi2iMI6eON+
+	 flAeGat5ma0fRuqd2AG3gCObfDc4vetajfHBHTqESP5d36DZmF7lqU7cjT8EJKLC/C/I7
+	 FSXEHgbxNo8jHyUjR/ljuGRN7E1NjIgIN26VmchDpwKP5wa+4dd1iRSGk28qtVtt3yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAW+AG+f;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oKRV/YhK";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B17606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B17606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A434606A337
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A434606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAW+AG+f
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso7962310a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:37:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oKRV/YhK
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-384c78aa0dbso14729613eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:38:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796146650; x=1796751450; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9cpKYaL/d8hYDv+z2MdChICjYj+8hZT0odbDvjmCCV8=;
-        b=TAW+AG+fPFyfDFhtsMKyNA4zYwu4WaD+v2vyX2htpxrk6nctz2hB4Xy69+hTpOTZh/
-         Az8mdLSlOVOXNDHmcuYc08IJPdcCEP0zcc9m81oaBWt+uSbDNXGqyeuqrJLcRe2ymNzb
-         SeQuP77H1SDJ5fPWd3VAHbfB6+f9/Y9GGPo/C/0WnTlUaXd0MzxrYuGD9AAXHdMzfYFE
-         VnGEFxqmF0gp8koYfh2MstdzlyryiYzfNoUlz4qttXCh4LwoHX7nnzNNmlFbB6rokRs5
-         OqpkxQK1De7gJXBMiMFlpUml9jrjg781dm6jc2oM48ba6gWv/Lzuz/J2uowJtkIZtJfX
-         bg/w==
+        d=google.com; s=20260707; t=1796146690; x=1796751490; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
+        b=oKRV/YhKQuWlf5eTa9MK40ysosqnwvKOWEPcjMUGKqgEgROctoBigmeUUPDtRsJPWl
+         COwSlZAzea6kmMPWlTTa3CQ8fX76KQA5DeQkKfwz95SNsD4Wghl0e+kB+Pz5TPj2cOFx
+         oaWPtqHEz5KUKkVHSyh+al5QoJvgJiLKY9PkRmNA+qdPSBNZrQ8ZqvjNb2CUU7W8n0ZU
+         iNy1AOmz+QNgBbsBwrPRYZbp5+ZUz+M/GOgrP8DyTU0XoP7TVLtCqcYtz89+w3c4/RzU
+         b40W/vN8TuAwycnwaIySc8XsESl89Q2DOly4q9ANngbJh1EZeA8PBmWn2qrd7gKheDo9
+         uXVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146650; x=1796751450;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796146690; x=1796751490;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9cpKYaL/d8hYDv+z2MdChICjYj+8hZT0odbDvjmCCV8=;
-        b=r/7PsuDHpapjk0gyLxfdXKCo6csZ/ouMdxuh/IH+xdA5quYdemSkruBZ8A9xk7v6T0
-         FGH6vJ5hkPvuUtj785T55cdlMw2zPR8Dtec1ufGGf7PBv/v4XQ316ET5Obc4fchT/v1M
-         nazhimUvseqHeM8fHdjz5ovqbkcHUFPnj3UmkBxKMagR1EStmVIuH/UCY/KDFYIpTy1+
-         NgdImhQ7KvwHWn2r5PiGZhNVKIBmXOgsLlcKuVQh3sVx0Ki3zQ5NwRdzTC4YkrBeRGrj
-         sBHdj7WRvlqnvws1UU7V3nV9CygxPhwIVqSJsY+RHPH+BXRwtlgwC5xi5kJA12fqLjj9
-         YZIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNtd9TQ2xukZSry64xMY0zBCuB/Jh15i+NsP6AxPd8l37jFEu6NLS1+O7XnghlDG7bVJZENXyR1uJlJiY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QQFGVzKPgUJECl+C7Vy3sVKnc5SnuMSNYM/QPFl4zHlw7uEJP
-	kkPb//WnjwL5qGH1bHB02+T4tdCVtuGHk69Kj/uWgN/bAEcMrvcn17f1
-X-Gm-Gg: AZFdTZcD0xPqPZP6NgDFriWAzuq3mVQcuEQzlsWBFMe9m+Ip6P7rpiZX8J6XHRMya43
-	7yRxBle+0+xCY0QMUIU5dLEtXWR5lL5TRh2OK96c3xpzGCXbxWWjd2Df55xHdbVP6LPO3vJ+9aD
-	JbpVJfE0jQI0Qg5K4ESoq20BNQ+aksD3OpfLAkYfhvzG2biZWdS1B5RmbPfu/YE1fhPjO/Ay+PJ
-	c+BVHsEdxAPDMrCGjxhSUcaUMyvEDGhoIzftwgIBWyFjScRm0U5fYQBZxpOPRDD6P2Fe0bXLKfd
-	I3lRA7DExtUYybmm/MwxWaNfzIaw8F+lVzBlsMIpx8WWCCMbJ2X7+dw1w9uJYv8/M90VS8Jm4nk
-	26Rhho82drPToCara3dJX6VzDmI/qrsW7mdatXv9OqxrAexk56BSMR9koHuCl5E8l5toLrAXL/y
-	pMK49QJXaNbufD/J9dtmnMoyqUBxlDdYpbNVHPMaGw9uq9shPkDrpWTCz5y2N8rwSh0VSbe4VAe
-	d5kATKW6BB4WvCGcA9xsgIk7ox+zX+LjqtUaU/9n6ltnr9GN5p1j8TM68A/ILkgp5rmz99otaUy
-	6JZP93D0W6z4yWQI/3B8
-X-Received: by 2002:a05:6402:90b:b0:6bb:6a9:b1b7 with SMTP id 4fb4d7f45d1cf-6bb06a9ba28mr17506482a12.6.1796146650412;
-        Tue, 01 Dec 2026 09:37:30 -0800 (PST)
-Received: from localhost.localdomain ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc252f10f5sm1583734a12.24.2026.12.01.09.37.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:37:29 -0800 (PST)
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-To: linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Baoquan He <baoquan.he@linux.dev>,
-	LKML <linux-kernel@vger.kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Date: Tue,  1 Dec 2026 18:37:27 +0100
-Message-ID: <20261201173727.90526-1-urezki@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
+        b=Br9Av34msy43cbFbZCAu9XAI/NkSA1vHVhF+DmWaRmUhbpjBCbHKJ4nwQ8BJBQEgqL
+         8dvEyW7+I7EwCGOk2JRT7YiTiLleZg/Sy7Jtdwmh3gbLfDD5Xl8X4+zMAmSirbZlG5BK
+         dxON74Z6eE7tRRtKtH6ci/HwYBnRgMxaVvTFDLokw5ey2vhYYUldJuchOmXw6oRcTlmS
+         TTL8m38Ou+q0wGD8g9eISMEeO2eHd3s91D0sOoznmpZHh/fSEMVOkuJ7Mnk+T8CpIv7T
+         ObZT6m3fJ+1o3cNlcJ8rbWBj4srEo8G4JGgPicCzEJDnmF+cMdhXWEZ2hJbnrpAHx4c+
+         r9iw==
+X-Forwarded-Encrypted: i=1; AL+hErED8rhmceRmWqukO19tGPYPsw75QzViEkDvCiSwNnDJAOavrDw/DrNmSzwGA9aWGVVNg7xDV/G9k2dh2gE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9k/wx4Tcso5fWO5Yqot1n9vmm/aozsadqhUEMQbHZqFAdYkKme
+	4pZRNg5gKevfYjSm6kDg+16mJVTN7hFd9D5gw0FQMz9zrLd1CAAWFckWIdA1fB+yBtSXnOxrwix
+	t6607ANMhdA==
+X-Received: from dyjk39.prod.google.com ([2002:a05:7300:2727:b0:386:f19c:18bb])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69d4:b0:386:5adb:ac25
+ with SMTP id 5a478bee46e88-3865adbb1d2mr29745323eec.22.1796146689394; Tue, 01
+ Dec 2026 09:38:09 -0800 (PST)
+Date: Tue,  1 Dec 2026 09:38:07 -0800
+In-Reply-To: <CADvbK_dWxgqXMjEpAO420-E=d=0HH=jGpef0XL3GHSq0By5dmg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,62 +78,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261119170342.1508789-1-irogers@google.com> <CADvbK_fM=xmwthLnz=j7YqRghc6ncDo8ESVYgWYeR0t_Byubhg@mail.gmail.com>
+ <willemb.10dbd5ae83053@google.com> <CADvbK_dWxgqXMjEpAO420-E=d=0HH=jGpef0XL3GHSq0By5dmg@mail.gmail.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201173807.1423448-1-irogers@google.com>
+Subject: Re: [PATCH net] sctp: initialize new_value in custom proc_dointvec
+ sysctl handlers
+From: Ian Rogers <irogers@google.com>
+To: Xin Long <lucien.xin@gmail.com>
+Cc: willemb@google.com, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-vmalloc() is not allowed to be invoked from the NMI,
-hard-irq and softirq contexts because doing so may
-deadlock on internal locks.
+On Thu, Nov 26, 2026 at 2:17 PM Xin Long <lucien.xin@gmail.com> wrote:
+>
+> On Wed, Nov 25, 2026 at 8:43 PM <willemb@google.com> wrote:
+> >
+> > Returning early on reads (`if (!write) return proc_dointvec(ctl, write,
+> > buffer, lenp, ppos);`), initializing `old_value = READ_ONCE(...)` /
+> > `new_value = old_value` unconditionally on the write path (keeping Clang's
+> > -Wconditional-uninitialized happy), and gating the commit block on
+> > `new_value != old_value` with WRITE_ONCE() avoids both the data race and
+> > stale writebacks on ignored writes.
+> Right.
+>
+> I think you can replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max()
+> with proc_dointvec_minmax().
+>
+> Then apply Willem's suggestion only to proc_sctp_do_auth() and
+> proc_sctp_do_probe_interval().
+[...]
+> With sctp_sysctl_mutex, we don't need the extra old_value variable, unlike
+> in proc_sctp_do_auth() and proc_sctp_do_probe_interval() above.
 
-Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG()
-on BH disabled context") replaced the deprecated in_interrupt()
-macro with explicit in_nmi() and in_hardirq() checks, but
-unintentionally dropped the softirq context check.
+Thanks both for the thorough review! I've updated the patch to replace
+proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
+proc_dointvec_minmax(), apply the early !write return + READ_ONCE() /
+WRITE_ONCE() + new_value != old_value check to proc_sctp_do_auth() and
+proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
+new_value initialization and proc_dointvec() in proc_sctp_do_udp_port().
 
-Example:
+I also reproduced the unpatched stack corruption/-EINVAL in QEMU with
+CONFIG_INIT_STACK_NONE=y and verified the fix under
+CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
+tools/testing/selftests/net/sctp_vrf.sh. I'll send v2 shortly.
 
-<snip>
-vzalloc() in a task
- spin_lock(&vn->busy.lock)
-  <------ Hard irq
-   irq_exit()
-    process softirq on the same CPU
-     vmalloc()
-      spin_lock(&vn->busy.lock)
-       spins forever
-<snip>
+Thanks,
+Ian
 
-Restore the original context restriction including BH-disabled
-task context.
-
-Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so
-invalid callers are reported without triggering a BUG.
-
-Cc: David Hildenbrand (Arm) <david@kernel.org>
-Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
----
- mm/vmalloc.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index a4c22c569b1d..fe5bdb4fde52 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
- 	struct vm_struct *area;
- 	unsigned long requested_size = size;
- 
--	BUG_ON(in_nmi() || in_hardirq());
-+	/*
-+	 * Reject interrupt contexts, including BH-disabled task context.
-+	 */
-+	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
-+		return NULL;
-+
- 	size = ALIGN(size, 1ul << shift);
- 	if (unlikely(!size))
- 		return NULL;
--- 
-2.47.3
-
+pw-bot: cr
