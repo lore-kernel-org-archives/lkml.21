@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128186;
-	b=PLxjUERliGUV/WjM3sFa72l3eh3EzUkT8EY/an0j8NwKELZHBLMGyaBLCu5P0SPKrArF
-	 FgjtbkaS/eQiWbnTZn5bKXMKZ4wnYNOz9Y8Ju0hG/Ad2ywaMZZU0R0m1QAlIFAy0eYuNK
-	 shM/re2nn6UgGkFxCeE7tkA/DsVm+fUXZH/Mg6vWvNoEms+An5wtExeUUyq3TUAt3pfoW
-	 3782SiZaHfaeUPxUwWhkUzlRD2fb+e7NZPeMg0p5933Ia6cwbr9xgkyPloiYptEJfp0Wv
-	 HL2Vv83ARkN+I5dWvkUnzH+w3NE81zWz0j3qa+8hLNwmJu87BTlnL5Dr944TF8rlUJw==
+	t=1796128227;
+	b=1bEhVIPJMHsCga3xCaZnVW1sxhrpP+7AsmObksaqHQ+cHeDjfz3U2tQY6HIXVdac5SJI
+	 5seot1MuBF0W7rfF1tH6lAmvb4br8rNy7MepGSydHnt+M3aqHLdKqiirjsKwuMsTRG/dc
+	 vMHIlTGiiaaJtBlot2nZrmIJAbG5NVtokcqYRNgwMSZtKfynHdgwHxKZPPcvDtjEEidX7
+	 ovX+sh6ZAbL8moIarP7+i9Q81vCIJ4x7uB4F8H1DUW0ukCB30Xm4l7DPMPn8Tp+1N+iDe
+	 tVSiMPt3nOQgwwfVg+PUof6XWxu8LmN2F07PlCbEnFEbu45jdTSrseW4UOCSNyvm9CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128186;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=mmxFq+JqRHoVh3l3r8ZYwFUotRyIMlL79EBp5dW2oDI=;
-	b=QWAo+OMkA+oYGb9jNaorA2ItChaQSQY+yZO97lAPvT49WJTX5Ye1v3SL4ewv6lBZ4jNh
-	 EmUUmFkn02fBRf2ojgShiOBYXPmIuNHcE/msiWOSpFJqxJXu3kCuKUwS/ldg6+g4qY9JU
-	 K8i55Zpd1fTmhcy/mHt04ldXuJOyf4NDEs7HvccTmTAcllXsUHavur6FMRSKobMoc00/E
-	 g+u8aVhffLRx3B5P4sQACSBJ6Tgf6pH1RiNjuwOaHTIFBDZM8CRIkxAO3T5h6ue4Hf1zc
-	 hbylLwKGeNvVPsp34xVMTblbCdHGJ4yLimOo/x279I3x7qxm13MGw9KWOHyxFgCRDJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128227;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=JK2ycLu65Uw4V7VNADG+XhHjvH9i9g8CCC0Oc+XMlVg=;
+	b=OpsnlGTNSQKwW1vymZDTySDX6j4VG0orC6cXGet5lkDZEIq5A5dFVZxzYRmyXuUXZRXI
+	 d7+zfuuYgz2AY8QxVqyY0lQ1lz3PiJuFPsx4/y+d8BtHaszUTVWjqkI/WKE1XXyOTBMG9
+	 bhgWm4yT7cBEZomi7gdiPGp5Nz4l3deWvilh9TaKb1vKKSaNB7IEOYklF5VEDgVLUYu2K
+	 Gr53oFjOKyuCFqX7VZ6JczmoQ0RN6fEymnJh8w/Gfv5kvZpewNbeWhVcHxO5rsuJFa3fD
+	 +VK00juZwdHBXJOgApngATCnLZCrnTz6GYmVVjklBsTpUZ0UR2OVPn/xzvtSREXlimA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="hFZM/FXW";
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEDB606A31A;
-	Tue,  1 Dec 2026 12:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEDB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pJjQS4Ue;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F2CB606A31A;
+	Tue,  1 Dec 2026 12:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFZM/FXW
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pJjQS4Ue
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796128186; x=1827664186;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=mmxFq+JqRHoVh3l3r8ZYwFUotRyIMlL79EBp5dW2oDI=;
-  b=hFZM/FXWGiXNy+kC5kpv3g4yssYX48qLXzQoz0RH+9qM2CLWW8NCOUl9
-   McwbPBT9PQZ7RcO2rbl7MLpXFFUC9jprlUruEvpNdqltXwqp69qyDEj8c
-   wqI9VwKBV69N1lNe7shm7QEWRvYsHh8VDEolNSV322fQLBQg/X/YNVUvA
-   1InsZDDOVowWMYmjUJa6G0RJGUQP8YHP+Ctb68ptTPnju/AnoyeGOU3qI
-   9TWsPOJC34UT6kyrGFddTUQ30wLqBo64s5aNIS45zRJA1SKgrzmbAsjmt
-   mvIX7p7YgkQ6c2Vp0qdUVUH86P5Byz2SgB2sXceUuRTa3W7IXmatQF8kJ
-   w==;
-X-CSE-ConnectionGUID: jT7tnAIxT+a5geFBHUdykQ==
-X-CSE-MsgGUID: 2Sw/IbKCTUaXJoltthUD0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4908292"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4908292"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:29:45 -0800
-X-CSE-ConnectionGUID: HW+PMT0NSByYvcY0onnI7w==
-X-CSE-MsgGUID: P89kTzt2QJCdI4sOdgMWoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13626087"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:29:41 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 14:29:38 +0200 (EET)
-To: Armin Wolf <W_Armin@gmx.de>
-cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, bifangknt@qq.com, 
-    nicokessler@icloud.com, sre@kernel.org, linux-pm@vger.kernel.org, 
-    wse@tuxedocomputers.com
-Subject: Re: [PATCH v2 1/9] power: supply: core: Add
- power_supply_has_property_direct()
-In-Reply-To: <20261110165318.631010-2-W_Armin@gmx.de>
-Message-ID: <1bea8907-a958-0f4c-3340-f7b0bde58435@linux.intel.com>
-References: <20261110165318.631010-1-W_Armin@gmx.de> <20261110165318.631010-2-W_Armin@gmx.de>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=JK2ycLu65U
+	w4V7VNADG+XhHjvH9i9g8CCC0Oc+XMlVg=; b=pJjQS4Ueo/5txyjaA0f/fbfKT6
+	0/UEYhMGwGhreBrosOO4iOZ0NQ4vKAOWijRyH/vBf4yCHl81KXiYPqf5D5Dcp9kD
+	pDxkiITVbiSA49sHBgEhGxxbcDTJA0FFCnhXGVB3FhSWu3pwePBhgMPbFdtyCeXz
+	Sev9nenu39+XPebfA=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyTavQ5rei4XAQ--.1257S2;
+	Tue, 01 Dec 2026 20:30:19 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: gregkh@linuxfoundation.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	balbi@kernel.org,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: usb: snps,dwc3: document usb-psy-name
+Date: Tue,  1 Dec 2026 20:30:18 +0800
+Message-ID: <20261201123018.2965784-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,112 +62,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-2021553085-1796128178=:1168"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDXPyTavQ5rei4XAQ--.1257S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF1UWrWrKF1UAFWrAF43ZFb_yoW8ZFyfpa
+	yak3yqkw1vq34Sv39rKF18C3y7u3yDAF1UKr1DX347Zas8Za10vrWakw15ZFy7Ar97Aa4a
+	9FWagr98Jw1UCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkvb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
+	MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
+	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
+	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
+	W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
+	cVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jzVbgUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwA-sg
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+The DWC3 core driver reads the "usb-psy-name" string property
+(drivers/usb/dwc3/core.c, dwc3_get_usb_power_supply():
+device_property_read_string("usb-psy-name")) to find the power supply
+whose current-limit notifier drives the gadget-side VBUS draw budget
+(dwc3_psy_notifier / dwc3_vbus_draw_work).  The binding never declared
+it, so a board that names its USB power supply (e.g. "qcom-battmgr-usb"
+on Qualcomm pmic-glink platforms) fails dtbs_check with
+"'usb-psy-name' ... is not of type 'object', 'integer', 'array', ..."
+once the vendor binding's unevaluatedProperties: false applies.
 
---8323328-2021553085-1796128178=:1168
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Declare it as a string in snps,dwc3-common.yaml, next to the other
+core-consumed properties.  No DT or driver change; purely a
+binding-completeness fix.
 
-On Tue, 10 Nov 2026, Armin Wolf wrote:
+Found while auditing a board that enables qcom,sm8750-dwc3
+(usb@a600000: usb-psy-name = "qcom-battmgr-usb").
 
-> Providers of power supply extensions might want to check if a given
-> power supply supports a given property in order to select a suitable
-> extension to load.
->=20
-> Add power_supply_has_property_direct() to enable such use cases.
->=20
-> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
-> ---
->  drivers/power/supply/power_supply_core.c | 26 ++++++++++++++++++++----
->  include/linux/power_supply.h             |  1 +
->  2 files changed, 23 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/sup=
-ply/power_supply_core.c
-> index 1cc203f2780b..75b53aec5db4 100644
-> --- a/drivers/power/supply/power_supply_core.c
-> +++ b/drivers/power/supply/power_supply_core.c
-> @@ -1367,17 +1367,35 @@ bool power_supply_ext_has_property(const struct p=
-ower_supply_ext *psy_ext,
->  =09return false;
->  }
-> =20
-> -bool power_supply_has_property(struct power_supply *psy,
-> -=09=09=09       enum power_supply_property psp)
-> +/**
-> + * power_supply_has_property_direct - Check if a power supply property e=
-xists without checking
-> + *=09=09=09=09      for extensions
-> + * @psy: The power supply
-> + * @psp: The power supply property to check
-> + *
-> + * Check if a given power supply support a given power supply property w=
-ithout taking into account
-> + * any power supply extesions registered on said power supply. This is m=
-ostly useful for determining
-> + * if a power supply extension should be registered for the power supply=
- or not.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 
-Please fix the minor errors mentioned by sashiko.
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates recorded in the send report; the design decisions and
+any errors are the author's.
 
-It would save me some time if you'd proactively look at sashiko's=20
-reports for your own work and fix obvious findings without me having to=20
-specifically ask for that. It's much more useful way to spend time when
-than pinging me. ;-)
+diff --git a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+index 6c0b8b6538246..da2bd649f62e1 100644
+--- a/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
++++ b/Documentation/devicetree/bindings/usb/snps,dwc3-common.yaml
+@@ -418,6 +418,12 @@ properties:
+         $ref: /schemas/graph.yaml#/properties/port
+         description: Super Speed (SS) data bus.
+ 
++  usb-psy-name:
++    $ref: /schemas/types.yaml#/definitions/string
++    description:
++      Name of the power supply to track for the gadget VBUS draw current
++      limit, as consumed by the DWC3 core driver.
++
+   wakeup-source:
+     $ref: /schemas/types.yaml#/definitions/flag
+     description:
 
-I'd also prefer the comment is limited to 80 chars.
-
-For the entire series once this is fixed:
-
-Reviewed-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
-
---=20
- i.
-
-> + */
-> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
-er_supply_property psp)
->  {
-> -=09struct power_supply_ext_registration *reg;
-> -
->  =09if (psy_desc_has_property(psy->desc, psp))
->  =09=09return true;
-> =20
->  =09if (power_supply_battery_info_has_prop(psy->battery_info, psp))
->  =09=09return true;
-> =20
-> +=09return false;
-> +}
-> +EXPORT_SYMBOL_GPL(power_supply_has_property_direct);
-> +
-> +bool power_supply_has_property(struct power_supply *psy, enum power_supp=
-ly_property psp)
-> +{
-> +=09struct power_supply_ext_registration *reg;
-> +
-> +=09if (power_supply_has_property_direct(psy, psp))
-> +=09=09return true;
-> +
->  =09power_supply_for_each_extension(reg, psy) {
->  =09=09if (power_supply_ext_has_property(reg->ext, psp))
->  =09=09=09return true;
-> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-> index cce61137aef4..73bcb127d0fc 100644
-> --- a/include/linux/power_supply.h
-> +++ b/include/linux/power_supply.h
-> @@ -934,6 +934,7 @@ extern int power_supply_is_system_supplied(void);
->  static inline int power_supply_is_system_supplied(void) { return -ENOSYS=
-; }
->  #endif
-> =20
-> +bool power_supply_has_property_direct(struct power_supply *psy, enum pow=
-er_supply_property psp);
->  extern int power_supply_get_property(struct power_supply *psy,
->  =09=09=09    enum power_supply_property psp,
->  =09=09=09    union power_supply_propval *val);
->=20
-
---8323328-2021553085-1796128178=:1168--
