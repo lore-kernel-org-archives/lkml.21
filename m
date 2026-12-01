@@ -1,110 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111518;
-	b=eguSZ5fDDwSCHK6WXiyhxS4AGAkGVmla0yesV+Uifs92N54PyYBgYyUmqlp0Nt5lHR1M
-	 hDwXR3cTVpxWUYCJ09SSvvqXdw0rqRLchSq/GMKdBfYj7cWJV95wgmH/9oNN9UQBwlfQX
-	 yAi43pPPs14B39ck/5BsFYiJL2DTMJTtdmHu6wGd72TthGsCYp+r5ygTmJVNscNO/NrDv
-	 q3ZwkEcWmQo7WKIxPVm2XnXiJpSJ75JkE8kDzNEXc8ObyJoTX1gj9lgxurVb8zbyWmA15
-	 PcRFVPT64sJfMSe8/BIKnU4WD8giNiJmctMYtEme2zxtlDo2q5VCWXLM0S388WgXC/A==
+	t=1796111597;
+	b=0hYzg7IvNd5dtj6g71UaJd+i3gvgReHAJRJAzBCRN23dcAzVmkbSbJ5yxWs0ioU7tyDb
+	 5WmKAtNFV4yButqsEHxh1r+9aTuMmxrvYcDtXNuSQXfuxDkKj2BuXDiCNvLvkQpaqxFIs
+	 yS/xcdGUxwRTXiCVCwaxZPBj4rk+Zs5gTFHY/F2a4cRVYsIfpAosOm9RjJbJf5WBBxwdM
+	 ZiI8tE7FCtojCohIGryUbgeLxU+yxnfj717e0W8dQuAcRADjfvqxVuL4xgL3O9+WuDW2B
+	 Y/0MNUpsDW7n916DBHEFQDbW1Z8rSuP0u0IesdG0tBYiDs0HlNZZQ0mtJZxqW8Gj8rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111518;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=O6S8jPFO27plVwH9VeTElq0UktM7bE7tsYoRF5pLaoA=;
-	b=sj/S9W0vE+qtlBbTMrtXNap5VaTE8HbhKR6uZvl74xROMfkf06anChmExNxB/CXQwBKY
-	 eXE2nvbdSkguwLe9rIXHcSd8JxcHZpe2PW6KOgSlKZ1vbW/p0z24QuY8+AcVFl4Apz93n
-	 mQUPdeexmUNi+WF0/VeovmBKJm5N2KgIVyq5FdPtr8BeJVCRV6vLa/GSwLv2N+v0EXIb3
-	 gP7T0M9dwOczwv/Q1nwpsLEZzeScfxdpfALgNqjXP2xQ1cjZQ6S7FOGBBLYoIlbQ685OH
-	 79i5gwOv3xbi2/wOA6/d89ibcuAXtjqfa5Q7IEeE6eWPBKmBsZJPtwE8hg43AGDuhUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111597;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=mRi0+7SWnLBDNSUWyXrf/Kx0g/IYyBzkLPFV+PL/vXM=;
+	b=iTBK51kbffRxUWOVu7wnUSu29ATqBMgAYqhuA8M9/7xZPPLntqg76qICael1uutowUpN
+	 cnD+hdWVe6x15Btswg8j1s1+QiM/Rxsdxd7SdEhOOvQkxQwzzonShn6kWtt/3o8fyAwRT
+	 6Nfj9cL80MRSzn865Dz28HlEfmLNOymB60DljpqVcggf5K7mlYRrH4514ExH8zqkSUXEI
+	 lRPkMbBtTJ61yNWE6GonO2R4DIg7PxPLLzFvFxDZi0rBXTMN1Y19ejLyDMzx72XhrAFKd
+	 bkR0dimDlvOqlkScmeHOr/t8Orr56UaQ7FOx+xd0b7+VVoHGFKigjvSYNulVm0pVdlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D0AQvBl+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s3RFCgu8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D0AQvBl+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s3RFCgu8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X4qT0JxM;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11E9606A31A;
-	Tue,  1 Dec 2026 07:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11E9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91E5606A320;
+	Tue,  1 Dec 2026 07:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B91E5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D0AQvBl+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s3RFCgu8;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=D0AQvBl+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=s3RFCgu8
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=X4qT0JxM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796111595;
+	bh=iYvsnSz6mm0BjHCY2H7Minradpeb54X02jxYlY4Co5s=;
+	h=From:Date:Subject:To:Cc:From;
+	b=X4qT0JxMEkUu/GJ3mO54oBlDr8rG8SvTPqznjBSaDvKUk5/u9Sl4KBQVaXNjxqDrZ
+	 PTqo8tpg46JaQYJ68lC+DKiaMr3MHWSg+yYkF3ypl8NYSEfcrP95KQEL0kKqlXELTz
+	 JUIE5e1LphJSCzssIufbzc8SGiCSX3qTdhMgxqFxgDHh6GFwR+YnVxZoxFiuaMf74k
+	 DDrpSGJQj/SBh0w4bcVdajB511Cs4gpH70txSTnAZvX3VI035gv9hqK6zox9QMt0yE
+	 BhWlXTn7KFKj5th9PLd1qy7pcwwP8ArfYdxCjg0T51Zm88F28tVI9BfD7p6vzilmE0
+	 ROAETlF5BpAPw==
+Received: from yukiji.home (unknown [100.64.0.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 07397223A2;
-	Tue,  1 Dec 2026 07:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111516; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O6S8jPFO27plVwH9VeTElq0UktM7bE7tsYoRF5pLaoA=;
-	b=D0AQvBl+oVh+SH1NnL0nhkNHU6piWOq0aIgG8HcEKEHPjt1y7qV2PHMQ3cI9daHujd6AWN
-	6IqpVijQTTM5Km+X0ZHKPgF0kgdwLArtTQ2HM5npy6sjHw1J7U5Iu0a10lRDnruAzjUX3D
-	w/440VyuwCeVMELaVr1sG+lMPQOxMBI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111516;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O6S8jPFO27plVwH9VeTElq0UktM7bE7tsYoRF5pLaoA=;
-	b=s3RFCgu8b3yq2i4FlyjVzUl0CQ5mYuvBiJIf0p2qDSzs67oQPZZUYh4thhlIyFkmaV0AuE
-	ImZj2vffrr/cVGAg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111516; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O6S8jPFO27plVwH9VeTElq0UktM7bE7tsYoRF5pLaoA=;
-	b=D0AQvBl+oVh+SH1NnL0nhkNHU6piWOq0aIgG8HcEKEHPjt1y7qV2PHMQ3cI9daHujd6AWN
-	6IqpVijQTTM5Km+X0ZHKPgF0kgdwLArtTQ2HM5npy6sjHw1J7U5Iu0a10lRDnruAzjUX3D
-	w/440VyuwCeVMELaVr1sG+lMPQOxMBI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111516;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=O6S8jPFO27plVwH9VeTElq0UktM7bE7tsYoRF5pLaoA=;
-	b=s3RFCgu8b3yq2i4FlyjVzUl0CQ5mYuvBiJIf0p2qDSzs67oQPZZUYh4thhlIyFkmaV0AuE
-	ImZj2vffrr/cVGAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A4166134E9;
-	Tue,  1 Dec 2026 07:51:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id TEjsHpt8Dmt4LQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:51:55 +0000
-Date: Tue, 01 Dec 2026 08:51:55 +0100
-Message-ID: <87bj751lr8.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Kailang Yang <kailang@realtek.com>,
-	SungHwan Jung <onenowy@gmail.com>,
-	Breno Baptista <brenomb07@gmail.com>
-Subject: Re: [PATCH] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
-In-Reply-To: <20261129162120.38166-1-nguyenthanhnhat397@gmail.com>
-References: <20261129162120.38166-1-nguyenthanhnhat397@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	(Authenticated sender: laeyraud)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5FDED17E0390;
+	Tue, 01 Dec 2026 08:53:14 +0100 (CET)
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Date: Tue, 01 Dec 2026 08:53:01 +0100
+Subject: [PATCH] dt-bindings: phy: mediatek,xsphy: Add support for MT8189
+ SoC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,68 +62,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,realtek.com,gmail.com];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-mt8189-dt-bindings-xsphy-v1-1-e56506d0ab47@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQ6DIBBFr0Jm3UkA09Z6lcaFwKizAC1gQ2O8e
+ 0lNl+8n/70dEkWmBJ3YIdKbEy+hgroIsPMQJkJ2lUFLfVOqkehzq9oHuoyGg+MwJSxpnT/oDI1
+ WXaXT9wbqfY00cvmpn/3JkV5bLeRzBDMkQrt4z7kTgUrGfwX64/gC0PYifpsAAAA=
+X-Change-ID: 20261130-mt8189-dt-bindings-xsphy-dbefc150d273
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: kernel@collabora.com, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796111594; l=950;
+ i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
+ bh=iYvsnSz6mm0BjHCY2H7Minradpeb54X02jxYlY4Co5s=;
+ b=r4HhEzRGa2YAJQuKytD8jfcbY5E8TxLxUq7nVgbi/91xYRPg1nekM0wRVV7q3vCf8A7Y6L8Bg
+ 0zgphScrnYkBk/RJSrtJctnJiXPtwM4GQzhv3w3223vKxeaRrPtoBkw
+X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
+ pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 
-On Sun, 29 Nov 2026 17:21:19 +0100,
-Nguyen Thanh Nhat wrote:
-> 
-> alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
-> combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
-> Because COEF 0x45 is not preserved across S3 suspend/resume, the
-> headset microphone stops working after waking from sleep.
-> 
-> Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
-> on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
-> HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
-> 1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
-> pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
-> headphone audio distorted and the headset mic non-working until the
-> headset is unplugged and replugged. Restoring COEF 0x45 first and then
-> pulsing COEF 0x4a BIT(15) restores both cleanly.
-> 
-> Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
-> COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
-> HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
-> PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
-> remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
-> (which chains to ALC2XX_FIXUP_HEADSET_MIC).
-> 
-> Verified on Acer Predator PHN16-71 with a custom build of this tree
-> across cold boot, S3 suspend/resume, and unplug/replug.
-> 
-> An AI coding assistant was used to analyze the codec driver behavior
-> and interpret COEF register values.
-> 
-> Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
-> Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Add compatible for XS-PHY IP found on MT8189 SoC
 
-Applied now.  Thanks.
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+---
+ Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml b/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
+index c00115edf7ab..e779e21a725b 100644
+--- a/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
++++ b/Documentation/devicetree/bindings/phy/mediatek,xsphy.yaml
+@@ -50,6 +50,7 @@ properties:
+           - mediatek,mt3611-xsphy
+           - mediatek,mt3612-xsphy
+           - mediatek,mt7988-xsphy
++          - mediatek,mt8189-xsphy
+       - const: mediatek,xsphy
+ 
+   reg:
 
-Takashi
+---
+base-commit: c38c0dcbcf0d701aa9775b6cdfeb219050efde8c
+change-id: 20261130-mt8189-dt-bindings-xsphy-dbefc150d273
+
+Best regards,
+-- 
+Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+
