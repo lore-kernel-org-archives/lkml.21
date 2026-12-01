@@ -1,59 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147227;
-	b=hB5swFgGWyJzR0ka7AIsL1MZjNlHEWOmKi/14Da+09DMbvfBd8ZbKUpyiUiN4Pjm9Lbe
-	 +HGLKF26XXKwiAgHXxislaAKhiXNRdQgFH+tyBj13Ja6njhoDJ+CS1SLle5Qo1ZCnQcQn
-	 5kYMQnehCCiLH7fz3LIBOi/p9k0iszuRGuo6z9mhETuRJ+wuv6tPz+S6U8m/N1F5//Szc
-	 f6J9D4gYyOIvC0z8c3cIuLgacWq/XMjxxp/bx4OnkPvysY3gHEJZ51ENkkF/vPCr5O8V1
-	 ykQUpoyK0fP3Vj0RktNrzrrBOCQaDF9Wk4RTNz43c67QQMsOUuMPEzHTbibh68M6jHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147227;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qY5Apem8mksxK7dPMnUcl37lssYPLLzGvtxNictF9XA=;
-	b=uT0UjaUn3xUX42kQfL/Zos9PJZwoQDxjZ02azXulPBnHIEK5Qwljj7UgVFXjT9hczbIP
-	 xxmj+v9l0InDVXFjurIYaYdqnIZKYbl/xOYfJy3IvCeBMZhrgEtr8xdinaX1EKABXmD99
-	 DNHg5toyjrPHSAO96IvTYxaBggRNieezH25qe0WegZ5x09uAwxphOrj6oQOMcCNjpHufO
-	 iotq+WzjnjIpnv6aWQO0sKlPWyNVm3rRCW4cmn8ZoQrAq9dwnDgzVv5ku9hGqOCW1m/Wn
-	 0tuR9eGK/Naq0vjlH6b3IV+jeIR/6e20qYndAsQRspRB4rGvmC7YBjOBWrXnY7yzE8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ8ZRc7P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796147239;
+	b=j/5Yw68UlB0AMkhmVnnyT+6POq2XtZn0b2EtotZJFen4Fjdz7cztCnbKwBhUByJ98OpG
+	 qmbJ0ujA+o7VcPkQeHFjOMwri6W5265JTO7Cey+EE/RxBduiWBcJQubHXdPXMPlSv3bDA
+	 BBvpYThzwHYZnX3ANye1oE3IqwXeIW6tT3+GFK+JRsgE/g+uuhs9uXn6spvk05Qr2n1vN
+	 q1wXu+fPPabj7M4n56apcaLf+W19bq1Xcy7nKg8mTgrCSCZiGkVRu8C5CjhaNbhNM9hmK
+	 FY+inDmkZMvazJDkqbKSLLntLu48PiHke5NCNifyYCwxxywQ7m+PQbNwjEA/AiYPTuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147239;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:From:To:CC:In-Reply-To:
+	 References:Subject:Message-ID:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=;
+	b=r6DX2yYGTNza8pdsPKZCjueDPi+MRGGTLmsUt236PA2Y6eMpnHh5niQ70Tj3Izb7UV8N
+	 7KVGscbKMsbF5xC6drZ2gTe8J7CTrAtMSRZoBYX7/cbpKj0OygPyc8Lp1scE/6OHksN1g
+	 pIUqLKnZfXzHC5HgndrOz1Wl8MNjtjY8/ZlTQceeP3woQm2nW+eih1PtiRyVUHjkxWfQn
+	 sCvcRe41z93mHdjcfGCFHF/aJOdDQy5PmZrhcTPDFva0vt8vRjNNeics6Xyhh2xD7GXz1
+	 6uAbooeyeOvqPBJFJ45Kl/GuYD/qaCWXxahEEMpcSvD10i00rzQh2C7U3OmLZCrh4fA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=FVmBSOcE;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=lBQQcqi1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD57606A329;
-	Tue,  1 Dec 2026 17:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA399606A31A;
+	Tue,  1 Dec 2026 17:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA399606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ8ZRc7P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803111F00899;
-	Tue,  1 Dec 2026 17:47:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147227;
-	bh=qY5Apem8mksxK7dPMnUcl37lssYPLLzGvtxNictF9XA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QJ8ZRc7P96qi7kpwHC2/hq/2xI9VRFSXB3ecpkJY4r5mbQxj1kZLXwafEOXTkiic9
-	 zF5KBXNOakz3FkSWGwRte+hyFRiGQSBmlPmBBfb7tTAvhl5OYdNw08x4zfTKyB4wM6
-	 TNHNzUxrPMXAvYlG48XEDCvsa7tMXaG255PXJXzIMuDkRuIlIMQC5EIwrbToSQ4l0x
-	 Ovnt1WeIP34146a2M8Jq3k/rZ0O8X0Rv56/WbAreOxmn1rLlc96Kjgw3Uj7277WHe2
-	 E8nKYSUjm7A/T8av3jWJqmF+fn3DJsVeaNWmrTVUeuplKkGeunL1H1j7QxlwXvmA0Q
-	 5SDHSh1SuK55Q==
-Subject:
- Re: [PATCH net v4 2/2] can: j1939: reject an out-of-range data packet offset
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
- mkl@pengutronix.de, linux-can@vger.kernel.org, kernel@pengutronix.de,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, kuba@kernel.org
-Date: Tue, 01 Dec 2026 17:47:06 +0000
-Message-ID: <179614722601.3142.6142667587633925470@kernel.org>
-In-Reply-To: <20261130033422.2143435-3-piyus@iiitd.ac.in>
-References: <20261130033422.2143435-3-piyus@iiitd.ac.in>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=FVmBSOcE;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=lBQQcqi1
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1G6ZVu270525;
+	Tue, 1 Dec 2026 11:46:59 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEA
+	Mg=; b=FVmBSOcE9v8JrqrF9xv08Sxd9fK7yhlTMeMIqdK1loG74Xo7J7Mj8QMPr
+	yuHG4vfPSBXTj4IEefzK6wIAa2QNNugFXap3mJutRXh1gLw6ASF0Ih0tKUAJfWp4
+	D0CgIzBjg5h7dAeAYmn88Qa4mF3TMKQwh5jufm/2eZdPg+WXbeqV7DrEftJ1QUJS
+	7P/0hzN4lyE2yTtN6E3hbVE56NCOMAYu4yvdNYIvODzKQ/Hs0Xmeq4uSwYPUbG4K
+	GJ8kXKFy7kdZ56WUTK70TX7teWVHa/4p0zW8FFPXrZEcBQPIDPNgobfdLF0J8Avi
+	wvhW0WqP8ST3truLm6+pY8zMY/Gpw==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010065.outbound.protection.outlook.com [52.101.56.65])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4j9wfma9hx-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 11:46:59 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=czpRKoLs5VS9c5PkTVuwfxMc5rCCfTkzgbRI4pRU1wN6djxMadp4Qs5MHJ24CGvcKODQsXw8Ui5ZkpUgQGNYFhdqfxPnobaclXEH8lKS8NNzE+9ccE0eFVfiXoFJ6wX9b6VY5oRHI0nrFlewE9Oncpv2Ol4BzoJ1JhSNxcnbqTDq63I+bdz7uDqOqwP8VlhoGtkagzmsI6wElQ8n5DCr8syYr6VE1zuHFlGvYE05slS9RR5QNXr8Qnem+4p0Hq2dfHN7QatKICiY6jARs30oT8nh99a/RO/M1VL7Xp7TtPzI6e6R7I1HreeDeTWNeTPi94HZPuFMp5SCWNtcsjB+4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=;
+ b=kETPafiQ7PMCVqkreDsReJ/5DJ7XHIni322NeLtQyB7xgBPUp/zEw0VJdYJVAOaLE8CIsYsRu95OizXLRwv8axySg6I4D8YhzhuB4vkr01Qewq5dPydXvqHWm/trxEQQGY4csh8ZdJ2EtSebkCP6uW5IfDiJrDWFXnXhzqMRG9yoeTRvwtTjbY7t0yWDFxnx1FGK7Ts2CRdqT8J+nLOX9b6uEa0J/jI7fzCJUBfUWbSgwNlsTa6Xkg0TZDIEy/5Moj+sErF3npJBDNdsQchokkD2/JXTA3K0sC8ztNa12xB+nudTYRDIXN6QoBo2yNZwKKFmwVINjeHOSzx6ewlN0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=;
+ b=lBQQcqi1rWmoM/5bzhffd8+O/PZnMM05JmWJkRjOt9GEIYgkM8etA7gRsdFfqaDFLrDVH7e9ICloip2pJRlDwllw7CfjhisXDzPB9kbF4jM4Smnws8EFf4iHC9ctR82J5tff6RFyM5NJb3r5iQdp6OeIaIvIQukVvk13eU8sxMc=
+Received: from CH0PR04CA0088.namprd04.prod.outlook.com (2603:10b6:610:74::33)
+ by IA3PR10MB8044.namprd10.prod.outlook.com (2603:10b6:208:515::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 17:45:29 +0000
+Received: from BN7PEPF000000A1.namprd04.prod.outlook.com
+ (2603:10b6:610:74:cafe::74) by CH0PR04CA0088.outlook.office365.com
+ (2603:10b6:610:74::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 17:45:28 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ BN7PEPF000000A1.mail.protection.outlook.com (10.167.248.153) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:45:27 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 11:44:17 -0600
+Received: from DFLE200.ent.ti.com (10.64.6.58) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
+ 2026 11:44:16 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE200.ent.ti.com
+ (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Tue, 1 Dec 2026 11:44:16 -0600
+Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B1HiD9e3882928;
+	Tue, 1 Dec 2026 11:44:14 -0600
+From: Vignesh Raghavendra <vigneshr@ti.com>
+To: Nishanth Menon <nm@ti.com>, Tero Kristo <kristo@kernel.org>,
+        Rob Herring
+	<robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+	<conor+dt@kernel.org>,
+        Francesco Dolcini <francesco@dolcini.it>
+CC: Francesco Dolcini <francesco.dolcini@toradex.com>,
+        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261112151317.178959-1-francesco@dolcini.it>
+References: <20261112151317.178959-1-francesco@dolcini.it>
+Subject: Re: [PATCH v1 0/3] arm64: dts: ti: Add SPI aliases to Toradex
+ Verdin and Aquila SoMs
+Message-ID: <179614703821.894217.16707016350894362128.b4-ty@b4>
+Date: Tue, 1 Dec 2026 23:13:58 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,271 +147,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16-dev
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A1:EE_|IA3PR10MB8044:EE_
+X-MS-Office365-Filtering-Correlation-Id: 88f9c7b1-28ec-4ffe-5cf7-08df4fd2e2ec
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|261009223027099003|18002099003|22082099003|13003099007|56012099006|261026121527099003|10067099003|261028144727099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	dbMiiOLwVgV8wjox024ecurO6quzXEPtPKr7DEp3/I7gFUtCxSqfbnl3NxCbqO4sqnlZR5BJdwteSonbji5KRw5jvhWwxLV87uzMl/rAV7KwFh0Jp3QsoM8PegC1zuYxs4MKQ/Zb7fkUUexL7clzNsvYA3fen4h0P/rGYX+OBotFCve8Kpz3dF6EZlvYEJLK0caIh7CUi0I2XDrkezD32wj1KmVkFmwWEr8mxUc/6qPUwBlJvHuhtvrM7hHtcKPgEuKehwaIcbIzQGWuutHePas1XFMs82QrO7fFvXNyDkwcYIbywwoZ44CCtxdxp8dCEUuCnjbLQfZNVn6T/H7cvvhOde5PmQBDb41V/zg2h5NI2xu96YcBtgUqiQc5Cb24mZIpgPHbSgjAz7fmVIWOvDcd7aQL/h3KYMN5N93Dz1IIDTniZRdylKxxdLF5IWnoQmhElxOLwEus79t185N9s15Lz1wnK+sUezBX77ux71u6SnQnwbB6qcCUuBdhASx9ZILtrQRy1ZvKyupKjN2BGMgLAgOj6b9beOkvw7LYkbmt0J99BlrH70aUCZs5cfFd7zVxwYq3PpjbtIFiXbyg/QQFFEgMYnB8yRwuagGPOAZthwwC2cQIAaGH4pPpwOZzvPCC8/VMaM+tlc97zIVFyA==
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(261009223027099003)(18002099003)(22082099003)(13003099007)(56012099006)(261026121527099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o1PJ33xWpmyg8u0NbKfUzVA0orcZZmGb97DBELahp2DExUhOXDVaGp11Wsbjrr89h3TxBTPv3egB/U8+E0j4nKXylEwT0bbHmV1fmy/CYBli0epWO3DAX1PibLm95sc82n7Mq2sYJjzpiNzGDaIsPEa+jD/NRw83IKER6/pCZkJjz4QiaGIiZzglgm3mGw66zLDBuRbzHv+YxeX9Dq461b2TWrrbjC7CrImBVZ1RpEGfjCCwbyng5QI3Dky7FmRlyVbixmLGhEjnaevq3n+jKvCYSSVAAvKwLiA1hqy7IwjL/xYiDogs3wBdovLbwEKIc4rQzvdw5eInpuKxmunIXKQRLJGuWSKHaZP32OFVeBZhO87bPubwirIOxeBb5o/poaWdTjZbIT62ABGQnyh7YqcwqKvomsq0L6tKZkM2eVE+TPbuY4I86sy6q/wZ9kGn
+X-Exchange-RoutingPolicyChecked:
+	nEZT+eTp17Pht1tTqaAkD3+u3de47RIeyATeHy0ZXQbonkAZAGMAR2Wy2jlNXQyagj53VVvuCYILncoaUlPu4Eq4D/iw3rVgpqsHpTxKNaW8OGpPP5bdGMUwDA543v0AgmADt5ImxC4KZprSsQ0b3/1p/gFkttDD453zJMbuhU5tfhZq/JCye54sWelnorW06ReFi7BPaC9e4ckiX6lqoTOAVW5y3N4BaB5I0xP/EcEaYonPL7BdKMuSO7mIXDLue3CvTSMx9qOyr7bNeQLWIhmenAAANME2xifIncBStv9C8f43ds/R69eDKN9WfK6kp/LXa8TvbxheGhdviMhEkg==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:45:27.7591
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 88f9c7b1-28ec-4ffe-5cf7-08df4fd2e2ec
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF000000A1.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB8044
+X-Proofpoint-ORIG-GUID: kEe2VALVhEE1wezcek5UYl3kj8dm2hUl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX8V1Nx1bNSVsg
+ WDlWKctXwgAy+zxU1rAirw+dFoUm+0POWMQWQu5YaPuH03ckgOeK8Sc6xFeYNiVtSYQCR+qVo7X
+ w5F0vlVPBef0boQFeyP0muB6T9mOQdI=
+X-Authority-Analysis: v=2.4 cv=XcccX455 c=1 sm=1 tr=0 ts=6b0f0813 cx=c_pps
+ a=eQn4vQZDn50HuGbH8T6KOA==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8 a=m8ToADvmAAAA:8
+ a=rKK5nmEsald6e7XP_8oA:9 a=QEXdDO2ut3YA:10 a=kCrBFHLFDAq2jDEeoMj9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX7hRkRPTAN2JJ
+ cfhgWo5KXyqnsH197vbrEGdc1beSsNru/GuRarrfBHB2hwkEt5g2gEU3IaKXnFQ3QbWBRtZ4vzl
+ iAsnoOAfm65dGfE53PJC1cxtrw4YGb+zgu8Xm28MoN+QxlD/ptX6Eawac6/2jOaiMPlSy/RdLwH
+ oBkKrOeNolOGoNZ+leHnkhAqsb8Bp8yDVVwN/fisUUhoiR8kbk7LG7Ie38AUDYcio9Evqli98HG
+ /8kXm0/Czwj7J11yhJf/nfJ1uh0DpekjTyPw334l3PFmMKK9otu3LX0ykKssKs7NpKyvdUHeEKE
+ oAMq3+HZQZk2L01vFhbrq7MZ7FWALbUvpZKaqkRSfjuhovx/XYZzsaNdqr9EdmjYA76gnWvAHad
+ B8RKCWoQ5QVIKTnBFver5nxJkTM2ZW89MMn17ola3CgEKM20k7GTgNULsdOdio6ayoUTmLZYpKt
+ PHV1nPGGkE12haBD0vA==
+X-Proofpoint-GUID: kEe2VALVhEE1wezcek5UYl3kj8dm2hUl
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 priorityscore=1501
+ bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010070
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Hi Francesco Dolcini,
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 2
+On Thu, 12 Nov 2026 16:13:13 +0100, Francesco Dolcini wrote:
+> arm64: dts: ti: Add SPI aliases to Toradex Verdin and Aquila SoMs
+> 
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> 
+> Toradex SoM families (Verdin, Aquila) define the interfaces available
+> to the carrier board and their numbering, SPI_1, SPI_2 and so on, as
+> part of the family pinout. The Linux SPI bus number is instead assigned
+> dynamically, so the bus number in sysfs and the spidev device name
+> depend on probe order and on which other SPI controllers a given
+> carrier board enables.
+> 
+> [...]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I have applied the following to branch ti-k3-dts-next on [1].
+Thank you!
 
-- [High] Once the new DPO rejection has aborted a session, the next data
-  frame leaves that session stuck on the active list with no timers.
-- [Medium] In the new out-of-range DPO path of j1939_xtp_rx_dpo_one()
-  (transport.c:1858), `was_dying = session->state >=…
-- [Medium] Parts of the new comments and the commit message do not match
-  the code.
-- [Low] j1939_xtp_rx_dpo_one() (transport.c:1864) aborts an out-of-range
-  DPO with J1939_XTP_ABORT_FAULT.
-- [Low] The new guard in j1939_xtp_rx_eoma_one() (transport.c:1432) reads
-  session->state without active_session_list_lock, and nothing re-checks…
+[1/3] arm64: dts: ti: k3-am62-verdin: Add SPI alias
+      commit: 6988058ec0b976b471dcc155500789c8101d116a
+[2/3] arm64: dts: ti: k3-am62p-verdin: Add SPI alias
+      commit: 2c43ac139385659f8c944037b6788fe60eddd4d6
+[3/3] arm64: dts: ti: k3-am69-aquila: Add SPI aliases
+      commit: f3bec12a5ff337d6cc936bff1090f875cbd8d867
 
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
 --
+Vignesh
 
-can: j1939: reject an out-of-range data packet offset
 
-This patch rejects an ETP DPO whose data packet offset is not below
-session->pkt.total and aborts the session. A receive session is now
-completed from offset 0. An EOMA that arrives for a session already in
-WAITING_ABORT no longer completes it, and a session that gets a second
-out-of-range DPO while already aborting is deactivated directly.
-
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index fa30273df3263..187a7e6849eb6 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-
-[ ... ]
-
-> @@ -1426,6 +1429,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
->  
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
->  
-> +	if (session->state >= J1939_SESSION_WAITING_ABORT) {
-> +		/* This session has been cancelled and is waiting for its abort
-> +		 * to go out.  Completing it here would hand its data to the
-> +		 * receiving sockets and queue a second RX_ABORT, so leave it to
-> +		 * the abort path.
-> +		 */
-
-[Severity: Medium]
-This comment says that completing a cancelled session here would "queue a
-second RX_ABORT". Is that accurate for receive sessions?
-
-__j1939_session_cancel() always sets session->err. j1939_session_destroy()
-queues RX_ABORT whenever err is set:
-
-net/can/j1939/transport.c:j1939_session_destroy() {
-    ...
-	} else if (session->err) {
-			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
-	}
-    ...
-}
-
-So destroy queues the same single RX_ABORT in both cases: when
-j1939_session_completed() deactivates the session, and when the
-WAITING_ABORT branch of j1939_tp_rxtimer() does. For receive sessions, the
-guard seems to change only whether the data is passed to j1939_sk_recv().
-
-On a related point, the new comment in j1939_xtp_rx_dpo_one() says
-j1939_session_cancel() "is a no-op once the state is WAITING_ABORT".
-However, the was_dying path still calls it, and this part runs outside the
-state check:
-
-	if (!session->sk)
-		j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
-
-session->sk is only set in j1939_tp_send(). For a receive session, would a
-second out-of-range DPO then queue an extra RX_ABORT to subscribed sockets?
-
-Also, j1939_tp_cmd_recv() calls j1939_xtp_rx_eoma() with transmitter=true
-for a peer's EOMA:
-
-		if (j1939_tp_im_receiver(skcb))
-			j1939_xtp_rx_eoma(priv, skb, true);
-
-So this guard also skips completion for transmit sessions in
-WAITING_ABORT. Those sessions are now deactivated, and the next queued
-session activated, only when the J1939_XTP_ABORT_TIMEOUT_MS abort timer
-fires. If that timer has been cancelled, it never happens. Is that
-intended? The commit message only describes the receive case.
-
-Could the comments and the commit message be updated to match what the
-code does?
-
-[Severity: Low]
-This state check runs without active_session_list_lock. Nothing re-checks
-the state before j1939_session_timers_cancel() and
-j1939_session_completed(). What happens if j1939_tp_rxtimer() runs on
-another CPU just after the check?
-
-CPU0                                  CPU1
-j1939_xtp_rx_eoma_one()
-  state < WAITING_ABORT, continue
-                                      j1939_tp_rxtimer()
-                                        hrtimer_start(rxtimer, abort)
-                                        __j1939_session_cancel()
-                                          state = WAITING_ABORT
-  j1939_session_timers_cancel()
-    cancels the abort timer
-  j1939_session_completed()
-    j1939_sk_recv()
-
-Can a receive session then still be delivered to the sockets after its
-abort has already gone out on the bus? The "second RX_ABORT" part does not
-apply, since j1939_session_destroy() queues RX_ABORT on both paths. The
-session is still deactivated, so this only means the guard is not
-airtight.
-
-> +		netdev_info(session->priv->ndev,
-> +			    "%s: 0x%p: EOMA on a cancelled session\n",
-> +			    __func__, session);
-> +		return;
-> +	}
-> +
-
-[ ... ]
-
-> @@ -1831,14 +1846,36 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
->  				 struct sk_buff *skb)
->  {
->  	const u8 *dat = skb->data;
-> +	unsigned int dpo;
->  
->  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
->  		return;
->  
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
->  
-> +	dpo = j1939_etp_ctl_to_packet(dat);
-> +	if (dpo >= session->pkt.total) {
-> +		bool was_dying = session->state >= J1939_SESSION_WAITING_ABORT;
-
-[Severity: Medium]
-was_dying is read without active_session_list_lock and before the timers
-are cancelled. Can it be stale by the time j1939_session_cancel() runs?
-
-CPU0                                  CPU1
-j1939_xtp_rx_dpo_one()
-  was_dying = false
-  netdev_info(...)
-                                      j1939_tp_rxtimer()
-                                        j1939_session_get()
-                                        hrtimer_start(rxtimer, abort)
-                                        __j1939_session_cancel()
-                                          state = WAITING_ABORT
-  j1939_session_timers_cancel()
-    hrtimer_cancel() waits for CPU1,
-    then dequeues the abort timer
-  j1939_session_cancel()
-    no-op, state is WAITING_ABORT
-  if (was_dying) not taken
-
-The session would then stay on the active list in WAITING_ABORT with no
-timers, still holding its skb and its netdev and priv references. That is
-the leak the new comment says this branch prevents.
-
-j1939_xtp_rx_rts_session_active(), which the comment names as its model,
-checks the state after calling j1939_session_cancel(), so it does not have
-this window.
-
-> +
-> +		netdev_info(session->priv->ndev,
-> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of this session\n",
-> +			    __func__, session, dpo, session->pkt.total);
-> +		j1939_session_timers_cancel(session);
-> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
-
-[Severity: Low]
-Should this be J1939_XTP_ABORT_BAD_EDPO_OFFSET?
-
-This file describes J1939_XTP_ABORT_FAULT as "Maximal retransmit request
-limit reached", and j1939_xtp_abort_to_errno() maps it to ENOTRECOVERABLE.
-The enum already has a code for this exact condition:
-
-	J1939_XTP_ABORT_BAD_EDPO_OFFSET = 12,
-	/* Bad EDPO offset */
-
-That code maps to EPROTO. As written, both the peer and the ee_errno in
-the RX_ABORT errqueue message get the generic reason.
-
-Separately, the DPO is only checked against pkt.total. It is not checked
-against the window our CTS requested, and dat[1] is not checked against
-the CTS packet count, even though J1939_XTP_ABORT_EDPO_OUTOF_CTS exists.
-The later checks in j1939_xtp_rx_dat_one() keep this memory-safe, so it
-goes beyond what this commit sets out to do.
-
-> +		if (was_dying)
-> +			/* j1939_session_cancel() is a no-op once the state is
-> +			 * WAITING_ABORT, so it does not restart the timeout
-> +			 * cancelled just above.  Deactivate instead, as
-> +			 * j1939_xtp_rx_rts_session_active() does, or the session
-> +			 * stays on the active list with no timers and holds its
-> +			 * skb and netdev references for good.
-> +			 */
-> +			j1939_session_deactivate_activate_next(session);
-> +		return;
-> +	}
-> +
->  	/* transmitted without problems */
-> -	session->pkt.dpo = j1939_etp_ctl_to_packet(skb->data);
-> +	session->pkt.dpo = dpo;
->  	session->last_cmd = dat[0];
-
-[Severity: High]
-Can the first ETP data frame after this abort leave the session stranded?
-
-The early return above skips the session->last_cmd = dat[0] update. So
-last_cmd keeps its previous value: ETP_CTS from our own CTS echo, or
-ETP_RTS. Meanwhile j1939_session_cancel() has moved the session to
-WAITING_ABORT and armed the abort rxtimer.
-
-The sender's next ETP DT frame still finds the session, because
-j1939_session_get_by_addr_locked() does not filter on state. In
-j1939_xtp_rx_dat_one() the frame then hits the default case:
-
-	default:
-		netdev_info(priv->ndev, "%s: 0x%p: last %02x\n", __func__,
-			    session, session->last_cmd);
-		goto out_session_cancel;
-
-which leads to:
-
- out_session_cancel:
-	kfree_skb(se_skb);
-	j1939_session_timers_cancel(session);
-	j1939_session_cancel(session, abort);
-	j1939_session_put(session);
-
-j1939_session_timers_cancel() cancels the abort rxtimer. Then
-j1939_session_cancel() re-arms nothing, because the state is already
-WAITING_ABORT. Nothing deactivates the session after that, and with the
-new EOMA guard an EOMA can no longer complete it either.
-
-Wouldn't the session then stay on the active list with no timers? It would
-keep its receive skb, its netdev tracker reference and its priv reference
-until another RTS arrives from the same address pair, or until
-NETDEV_DOWN or NETDEV_UNREGISTER.
-
-The commit message says both consequences of the abort are handled. This
-looks handled only for a second DPO, not for the DT frame a sender
-actually transmits after a DPO. j1939_xtp_rx_cts_one() has the same
-pattern of cancelling the timers and then calling a cancel that does
-nothing:
-
- out_session_cancel:
-	j1939_session_timers_cancel(session);
-	j1939_session_cancel(session, err);
-
-Before this patch, a bad DPO followed by two or more DT frames could
-already strand the session through this j1939_xtp_rx_dat_one() path. With
-the patch, a DPO and a single DT frame are enough, and an EOMA can no
-longer recover the session.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130033422.2143435-1-piyus%40iiitd.ac.in
