@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124482;
-	b=aTp7Q/UYobjeL6eGIUeDOX2nYjpGJxQ288oT6oo7nCG3UJBUY63ap3kWkTrgTbu6I3Xb
-	 5jD6PL+jiwRT2WAj4tIdbcnuLGmLhhdtQHgKONSWBNnL7llMbOn8hIaMUF95mlSrirePx
-	 4mH7nlvwdPRtQnvteXDm58FyEZwDPMlGpEUFCW1fyMsDl6+kJeIWS+7/BLZvYu2Wl/zRh
-	 NR1Pt5jMBkrRpB0JY6PQbnmIuh3/IJNwLi4/h0y4dDXkW4EcCH4XEPyE/q6nh5Od8xcYI
-	 C9YwrLBUPrWPQh1tDoRQUO7MpkoDgd7RtTzIZrTMJqMqVtrDAMZDFOmv0AUdxTvFwUg==
+	t=1796124518;
+	b=da1OT6OKiidO20mR03XLDxwRX7YPaPm18Emhwh811KxNUa+5erCHxwRGZXGX55N6LnRS
+	 YTEpxlQHxJAJPw8fXemWQQ6LiHYZxTDBBI2v4pEyOBIz6UQypUFo6m6lBaiVZSPH/wjsh
+	 pgA4d8A3vt1lkDkPn0IM3BGuEczzPU7skIL1fAqdVVmf42SL93cqSXCM7PAxqr4R+SiuC
+	 PvKGnMCFZBIMhP5mcPfB3LlKCqhuX0+Y39a+dZb0/TrdsfrrnCTPEqHWjeZImfbeDQCIL
+	 TOMZgXgajDdsI0RqhCFiTQkoxsgIHzT4dZzbx1RMjO4D3rKSK/nEbpqR6nzHPPXrMcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-	b=J3WgOLO1ImAO/7neqz0yjVN6hymTHIdgyKC6h7Xx/OW/42XeekLHJQ6ndJBKzysPnyW6
-	 +aj1BEgbhJTsHRuFfPvxHFD14OeMxuZCG9+9OfWW1HIucIi0uWcFxmCN0CtrPaY9rOw1z
-	 r71kNteBY1y07t9r8cCnsj4nIaN/DuZS5VlDF0ldikjTHgyGI1GX08qxJRQBGh2twl8pQ
-	 DGtaMlLDY+rjPJ/x8PiOP29ZfmAgyhNc9/qKy8oqZQk/De6QnI+Dk3Doxyn/buXatc3Ay
-	 C465dnefHU0duUY+49r+s1zfRCepNVKerFYRfxij6RCRqcuaF11pmtFG0rh4yPmSIYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124518;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nUavYgBKlrneAjPnods9iziPyW8kBv5xQ3+WxkT2R80=;
+	b=emV6eRQjHy+rG4IK/UPNVRLbugablwkK/0ioSWcHXn60pDEyaTFIDhTJWmfRVqOF2KlF
+	 6PAG0F1Jh2Q/K3CALQ/6yloQmwp46Ar9iqLgC+wd+4eX7Hd7LzyFIZ9XCTHcx6y9nPs1K
+	 oxf3Eab8uh/L+vrxWwy1wNOipNHBqMM5ZBqehcuj/glEbUpJZdxu8e/egKGi3/iWYAfHP
+	 sNKLN2nVSD7LZUO17lQ34DgtuCeLtuoP89QGvFUSlAjVgdj3tq121D3ErBFG0tVRJSCew
+	 wmvXiz+A8xjcr5NP7KafTbnT2L+UveIVBNMrdAVoK7P5Fy+9fghPhySgIQaPaIFB6Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK;
-	arc=none smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MxPVyZ6Q;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057D9606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 057D9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84435606A31A;
+	Tue,  1 Dec 2026 11:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84435606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe6dMndK
-Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67da3aca3b8so5973232d50.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:28:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124481; x=1796729281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-        b=Qe6dMndKInoSNAPkXogt3Q3MHc4/W+RvtuWjcXh3KZikJrL7ULZp6vRXAVuNPRD3n/
-         HiJu9u53jFwf9sX2NIMgS/MAYAquryaEFN42KAQdQDftOLzZq3tIXL6kIt2V6ROxgBef
-         NcsXhlBFah2GokyXr/9V3y8gBhZILgMkJpDKub0gBlxqZSFXUR/64YCRf3ccHqyKzmlp
-         JwY8GuLkS/sF9/9TYYMP75ZurNGzDEWnV9H3XrkVkVP70wdPREortRqWMvwoWMEpgiIz
-         46VX0NUmEmiKpgk5VNxlEq3BU5oM7tjYBhxDGhuqoHkDfMrXAPVniaNnJG+UC+xJv6K/
-         GhjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124481; x=1796729281;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2W3MVfdPSSdbN43H9coNlciJDA/QjymUCPpvcK+ZQU4=;
-        b=tSDLK+vvW8bqI489x1GMFtKgc1nUJEtv5loerzbmGHQSJc9dIdPSuzuIZM6K17wWXc
-         b0d7nsMllYMumCxR34bO4Cl99Y4aFsrOHLO7Z1bnqBHvwfvpLLyqWLNCjrIewkI8631R
-         yHdHm61bJNtKulA13ozHMTqa0uKHxTMpAO6xdpbP6trlQbX3OJs22ZipAXSt+BSp7p6Q
-         5vdnC9BQ674KrtfuRbnR8OrrzJXPBJSkn33lP6h30ia6FwpwyElcIIAdYCp48RsIayJR
-         b4ayq+bA/u3J1iKPOIEVz+MEFzF44HRXIWjvdLSS2xlvRchXlMaXGGnlp98yNUEgNN+x
-         lygQ==
-X-Forwarded-Encrypted: i=1; AL+hErGo5oEkFfiJih1htRAPu18MvtWmACoLoV/UNWMwK+dvsVE+JrYVeHSiBCCL3vlxHYbgSKtrdVDSPaWPKMA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SdV0FNcnyVWMn+56eeqACyMktr7y8I10d2vaqtCPkt2M9ensP
-	qs4FsnUKwRLWr/exWOenNBZe84ozph8dJTZTtSIQXRvT1Tjkmmo+vWy4
-X-Gm-Gg: AZFdTZd/YchsJW3x8CwsH19jWa3Qg+4raZVVdRZnw9O3nigbxilPvFI5MWE0GqBKKg+
-	JhU8XaExqas5Wk6LIXJapQLCGt6qaY/W0/tIbCP+p/Otj8lgaMifo/CaAunuFhdnAgX6Xr4KTXU
-	ceVm+ICIhQdABHMj5aOO5ckC0dqtzEgnwMm5XSkvdWvn3jAKMh+LxUgRkq/VRsnipBEkOtEKEu7
-	Ud1bPNxnn//BKn5S3q4/rOdJ8lIqkph8Susp6vhXfaoJjgxv96s12Ty5UV+xsNKH5HAL1bc+X8G
-	qXJoGnlLJ063Wzq60zWO0ocvJCmOsgmrYPdqANRCdSXZon4VwxlyXXu/tKQHJahrrBmrayF1Mul
-	WtenBrXwOpA+MFm8LRhhCKBZPj2dsdAGyQOjHV+jvy4hZJnm5rxKPdcOy+JDJVKdmfiKWQkDLAQ
-	GJmSazKUGznIb63dYa1JkbxunCTEUAM0Bfwq5wvwv3+k48ITk75hTzriR15ConBkXIpGvh2AjGk
-	IRQaya7EZkhzL09i/a2BkwoGnK0PyP3Es+hx5LlshdSE7tk/WOrjuGWlPtraX0fh+b0r/LvvDr8
-	q3yGVeFQbZf0CzO17umicM55itS1rj28jpg=
-X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr11769299d50.81.1796124481076;
-        Tue, 01 Dec 2026 03:28:01 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3378f59sm15828464d50.14.2026.12.01.03.27.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 03:28:00 -0800 (PST)
-Message-ID: <92bd7230-87cf-42e6-91ba-05e62bd6f2e5@gmail.com>
-Date: Tue, 1 Dec 2026 06:27:59 -0500
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=MxPVyZ6Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796124507;
+	bh=ZrNlMSLpWkzivb6KS2HylQCSsGRr4/FbVlqqllpZDAM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=MxPVyZ6QD5gMb93RtLY7Cg4aPBHoDGcLFaMU3LBp0kfPqB4e5YPAZnv4V+wIbYk3w
+	 r0VatawW7B2MFoJmcm9w5tN9KEuexOwSoOqys8a+62EfMPw0eO/9hHjbn4SK75DAeX
+	 u6T9T+x3kZ1lAuGczczOXwZUTm06yzAhHR6PnfOA=
+Date: Tue, 1 Dec 2026 12:28:27 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, x86@kernel.org, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-arch@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 1/5] vdso: Provide a sanitized subset of UAPI types
+Message-ID: <19a9e94d-0ff4-4461-b3e9-e5b40ef03ceb@message-id.t-8ch.de>
+References: <20261201102410.44071-1-fangxy@xiaopeng.com>
+ <20261201102410.44071-2-fangxy@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,75 +63,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/14] nvme: allow to pass in key description as dhchap
- secret
-To: Hannes Reinecke <hare@suse.de>, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org>
- <20261126-dhchap-keyring-v4-v7-9-ee438ffea527@kernel.org>
- <17a445a0-16ef-452e-a174-5bb09940d3fc@gmail.com>
- <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <2900913f-d7b2-418f-9a1d-4c7c5c8879a6@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201102410.44071-2-fangxy@xiaopeng.com>
+
+On 2026-12-01 18:24:06+0800, Fang Xieyan wrote:
+(...)
+
+> ---
+> The new header has no users yet, so this patch alone cannot affect any
+> build; the x86_64 and arm64 builds in this series verify the consumers.
+> A clang -fsyntax-only sparc64 probe that mirrors the include sequence of
+> arch/sparc/vdso/vclock_gettime.c (<linux/compiler.h>, <linux/types.h>,
+> <vdso/types.h>) compiles cleanly; hardcoding __kernel_suseconds_t as
+> long instead fails there with the expected 'long' vs 'int' typedef
+> conflict, which is why the type is not mirrored.
+> The __kernel_long_t guard is inert in the current tree: no vDSO build
+> installs an override (the x86 x32 vDSO objects are objcopy'd from the
+> -m64 ones, and no vDSO .cmd file in the x86 or i386 object trees uses
+> -mx32, while under __KERNEL__ the x86 uapi posix_types layer is not
+> visible), so it only preserves the UAPI convention for a future
+> override.
+> checkpatch --strict reports 0 errors (the new-typedef and _Bool
+> CamelCase warnings are inherent false positives for a types header).
+> 
+>  include/vdso/types.h | 109 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 109 insertions(+)
+>  create mode 100644 include/vdso/types.h
+> 
+> diff --git a/include/vdso/types.h b/include/vdso/types.h
+> new file mode 100644
+> index 000000000000..9afaaf22688e
+> --- /dev/null
+> +++ b/include/vdso/types.h
+> @@ -0,0 +1,109 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _VDSO_TYPES_H
+> +#define _VDSO_TYPES_H
+> +
+> +#ifndef __ASSEMBLER__
+> +
+> +/*
+> + * Sanitized subset of the UAPI types for vDSO code.
+> + *
+> + * The definitions below mirror the UAPI integer and time types
+> + * (asm-generic/int-ll64.h, asm-generic/posix_types.h and the clock IDs
+> + * from linux/time.h) plus the plain u8..u64 aliases and bool from the
+> + * kernel-internal type headers, but they are provided here without
+> + * including any of those headers: when building the kernel, those
+> + * headers resolve to the kernel-internal include/linux and
+> + * include/asm-generic variants, which vDSO code must not depend on.
+
+I am really not a fan of all the duplication.
+It would be much nicer if we can avoid pulling in the non-UAPI headers
+when building the vDSO. (And have a compile-time check enforcing this)
+Also this current version still defers some important questions to the
+future without any hints on how they would be resolved.
+
+Maybe you could start by chipping away on the header dependency chains
+pulling in kernel headers from the vDSO builds. These will need to go
+away in any case. And when they are gone the problem will have become
+simpler and easier to discuss.
+
+The same goes for the usage of UAPI types over kernel types:
+size_t -> __kernel_size_t, clockid_t -> __kernel_clockid_t, etc.
+
+> + *
+> + * The time structs (struct __kernel_timespec, struct __kernel_old_timeval
+> + * and struct timezone) are not mirrored here: the vDSO build still pulls
+> + * in the UAPI time headers through other kernel headers, so defining them
+> + * here would conflict. They continue to come from the UAPI headers until
+> + * those remaining dependencies are isolated.
+> + *
+> + * Keep this header self-contained and in sync with the UAPI ABI.
+> + */
+
+(...)
+
+> +typedef int __kernel_clockid_t;
+> +typedef __kernel_clockid_t clockid_t;
+
+While we are at it, the vDSO should just use __kernel_clockid_t instead
+of clockid_t.
+
+> +
+> +typedef long long __kernel_time64_t;
+> +
+> +/*
+> + * Mirror the generic UAPI definitions, which derive from
+> + * __kernel_long_t. That type is architecture overridable in the UAPI,
+> + * where a macro sentinel guards it so that an architecture can define
+> + * the type ahead of the generic one, as x86 does for x32. The same
+> + * guard is kept here, although no vDSO build overrides the type today.
+
+So this type is broken on x32 now? I am aware that we don't really build the
+x32 anyways and x32 is on its way out. But this is a very brittle pattern.
+
+> + * __kernel_old_time_t simply follows __kernel_long_t; the UAPI has no
+> + * separate override for it. __kernel_suseconds_t is deliberately not
+> + * mirrored: no vDSO code refers to the type name, it only appears
+> + * inside struct __kernel_old_timeval, which still comes from the UAPI
+> + * headers (sparc64 overrides it with 'int').
+
+What is the longterm plan here?
 
 
-
-On 12/1/26 05:21, Hannes Reinecke wrote:
-> We have been there before with the TLS keys, and found that using
-> serial numbers to identify keys is really a bad idea if you want
-> to store it in a configuration file.
-
-Agreed, and I did not mean that. A serial cannot go into a
-configuration file. It changes each time a key is added to the
-keyring. The configuration holds the key description.
-
-> And there's an additional attribute dhchap_key and dhchap_ctrl_key
-> which will display the key serial.
-
-You are right, v7 already has them, and I missed them. libnvme can
-use the presence of this attribute to detect keyring support. That
-is all it needs. For everything else, the description that
-dhchap_secret shows for a pre-provisioned key is enough, because
-the kernel accepts it on connect.
-
-On the names: I would still prefer kxchap_key and kxchap_ctrl_key.
-These attributes are new ABI. Base 2.4 renamed DH-HMAC-CHAP to
-KX-HMAC-CHAP because the key exchange is no longer only
-Diffie-Hellman (ML-KEM). The same key is used with any of these
-key exchanges. Also, nvmet configfs already has a dhchap_key
-attribute, and there it holds the secret. A host attribute with
-the same name that shows a serial would be confusing. The
-existing attributes keep their names.
-
-> To honour you original request of not allowing to rotate
-> pre-provisioned keys we could return -EBUSY (-EINVAL?)
-> when someone writes to dhchap_secret / dhchap_ctrl_secret
-> of a pre-provisioned key, and allow writes to dhchap_key /
-> dhchap_ctrl_key for pre-provisioned keys.
-
-My request was a little different. A pre-provisioned key should be
-rotated in the keyring: keyctl update changes the payload, the
-serial stays the same, and the next authentication uses the new
-key. I would like that to be the only way to change such a key.
-
-So I would prefer kxchap_key and kxchap_ctrl_key to stay
-read-only, as in v7. A write can be added later if someone needs
-it. Once it is released, it cannot be removed.
-
-Returning -EBUSY on a write to dhchap_secret for a pre-provisioned
-key is fine with me. libnvme only reads that attribute.
-
-Martin
+(...)
