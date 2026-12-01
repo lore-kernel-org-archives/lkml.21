@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123214;
-	b=v9yFJrRqlE29eqVUR1qL4RH+1ZCQXWGsc4ko7fEWCBHcKPEX67w62Vt3BrhtW6jRD3xK
-	 d1g4cGxzHP/jE7aAU9uK7yb4P6HHyS7z+6xa9Vsxjewg2YTINRJYGw2x3FcwlNz518cAp
-	 kGPvc2urcwIpCSPRXyJGWyGgDqPVcTBSKHYc+d9EbPyHNpszrul5l4O9WQhvveekw67N3
-	 qIUC/nFWMaA014v+dAMHx+KgyOKZ15OzuqQhqvdXcG+mr2SS3JQydeYGkr6odiZRxSe6C
-	 wNQWc3vK4NvVq3s5yV83nlDhA9I2G5gbLZ5328lm8lskYbiNd/7eJuEQwsrE1toHGyA==
+	t=1796123228;
+	b=anIY3pX44GIOcJX3PuzNWTw6LyveO/VgMo1PVsOGd3WsbEWjwhJC8rl6rQhV5gSuQJj/
+	 2p8OVrn8J2/nB+grVAvTfeptGsybe3igF5EyVCvMaIEMXpKl41FVxTjmhhrWApIAjkCtH
+	 iNXmylHFxObweOm/TLbRlmB9lBg6Y3peX9Y44ji4FChfUreBixWJYyVxLTb03NtPhhaR0
+	 VNihP2ZKfnVpzus0zBrltNNly0DyzFzhH7+6pOkXBh0LILy+ly/T/qfXsK985UiygHnJR
+	 CNqd4725jqastMTgU8DfV7s7cKh8qn69H+uZW1iBWp6nHe1C0TVra2hL5loHftjde9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123214;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3Vg2/I2S/xC28IlIkViNF7rv2bif2vuZwb0hgxdpkWY=;
-	b=pbUszOEjF4w7Ut62ABo3Ek5kNbFiz0LZ2j4JWQ/9GAViVodyPYMlM+8ckhK3k5wJB1MZ
-	 WIqxoER1SuxedmNQ1YWtWOXdqjl1ukyBaup9AGIUPaDKORDXfGNGFJ1PhN4NtR5MV8Wa0
-	 DbUuI2AcFvDyalEq3n3WVezthV9bnJW8lpiVLVr3sFOQ8GTDzOiqKI9cl9i8aMBxpybN/
-	 nQwxDK0LbSFB1KEgM+dKllBnUaQD3qHqZ1eHcxVMX3EqCfNOAlLCfF536CliEGCn2L6Tg
-	 NPol9vUIi8yPhPnXKhqQZLlwemxAbyOTQtNHIkEqVRUr6AvGdih4LOA24vsKbJfF1XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123228;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=YNWmhV356XP4LuG35vt2h7dikLOsnf0RQF7ZCCksJnY=;
+	b=0PDd9D/vvwgua3Y85lscdTLa5Coon6XyFpEsEzcGulnD9n3coELVbdIRpBd9WNuq+Spc
+	 4oASzj5AS7n74+XnhFKDDQl2MrkMVIxcYrGtq05jbqkQLVof0FOuP/IFpAp82uVtah55D
+	 ktrfRpzgj8v1oMnbFA1XnEwaMxECD3JjbqPmIrsJ9KFaJ4SsupWkJe1v6jhHWmFjwLoK3
+	 PqAoxWWjSCrOX1xI0ifijYkCsis3Aii3Par9HPHp7YYxYnVfj5FVaY6BY2kOqVK+uwf2t
+	 Kj69zW1X50c7c9wUw0z7S2O0phTerxKTe03gw3VTtKulpFgGe0RNTpCY8hVmuZ6J0Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1RgDWmZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d4JdohtR;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16A7606A31A;
-	Tue,  1 Dec 2026 11:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEA1606A331;
+	Tue,  1 Dec 2026 11:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCEA1606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1RgDWmZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB741F00893;
-	Tue,  1 Dec 2026 11:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123213;
-	bh=3Vg2/I2S/xC28IlIkViNF7rv2bif2vuZwb0hgxdpkWY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J1RgDWmZmGZrbKSN6PBMPOZ0o+Bi+cpHL4/vYeLn381yj/HLsBpCrQkEXrT3I3/sd
-	 F8ipJX4qipzImpjugVA0K8veiEOC6pJ9zIVh5uqMciv3zYMOslHR3ZOLezM03B5Gle
-	 chPwNR6hlih69s+yqFu4yPZ/9N2/fDpJ0A18yexVi486aCV4+jTVuErzeeOSBdvNco
-	 W5KcE9X92BVKRbXjLsqjNe6neWHA5jFrANDSvgxqQ4fanSGVYu2PcUi0q5XFgKdmke
-	 W3YlL7YCkMbpaUJSndvRDtp7eFeqw0/cB0sjzEFiDvhlu3J2p4ukdAkjR/GIxxR4Si
-	 1Lo/rrQPGJIIQ==
-Message-ID: <3f39a119-bbb2-40ed-8107-a20f8ea87fd9@kernel.org>
-Date: Tue, 1 Dec 2026 20:06:50 +0900
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=d4JdohtR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0C6CA4E41799;
+	Tue,  1 Dec 2026 11:07:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D28A6603CB;
+	Tue,  1 Dec 2026 11:07:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A99FE11EA0985;
+	Tue, 01 Dec 2026 12:06:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796123224; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=YNWmhV356XP4LuG35vt2h7dikLOsnf0RQF7ZCCksJnY=;
+	b=d4JdohtRzmGdtHMPX4Jc6r70RlZUbTjZ7ckUy+wyTLQ4hDBDQUM6e2A4g1coXEyDKA/Rfj
+	TjZ1DXZagpDgkKQPOPnr7FHKEHPLnAjj8TEZYfieOrhDvEYyJXTcREStnOvH99qBQqen3n
+	aYoP/NXa02k8Piy2hUOBiEt/ezFx+8S9sQfvmN8ulSjBrNkBHfQC+afLybIdk+2bvcR7e2
+	5BYgUqWBPO5fY9Q0VkHag7V1wbd/m0509DMszmyHWgXiVteWUkzCR8uMciW0sv+XZ8XASW
+	rsDJuXR3owVfDzQc1ZrfxZ5bEy7ccKi9o4zH/2qL+07hJTUbrYem9xYinpfM/g==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+Cc: linux-clk@vger.kernel.org, imx@lists.linux.dev, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
+References: <20261120-dcif-upstreaming-v13-0-966ac248773f@oss.nxp.com>
+Subject: Re: (subset) [PATCH v13 0/5] Add support for i.MX94 DCIF
+Message-Id: <179612321600.746409.15285433725024342182.b4-ty@b4>
+Date: Tue, 01 Dec 2026 12:06:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +81,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] dm zoned: handle labels that are not NUL-terminated
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Hannes Reinecke <hare@suse.de>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261201105558.117053-1-x-professor@outlook.com>
- <20261201105625.117301-1-x-professor@outlook.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261201105625.117301-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/1/26 19:56, Yingjie Wang wrote:
-> If the label in the superblock uses all 32 bytes, it is not
-> NUL-terminated.  It is copied to zmd->label, which has the same size and
-> is used as a string.  With CONFIG_FORTIFY_SOURCE, the next call of
-> dmz_check_sb() crashes:
+
+On Fri, 20 Nov 2026 12:50:35 +0000, Laurentiu Palcu wrote:
+> This patch-set adds support for the i.MX94 Display Control Interface.
 > 
->   strlen: detected buffer overflow: 33 byte read of buffer size 32
->   kernel BUG at lib/string_helpers.c:1044!
-> 
-> If the label does not match, it is also printed directly from the
-> superblock, which can read past the end of the block:
-> 
->   BUG: KASAN: use-after-free in string
->   Read of size 1
-> 
-> Add space for the terminating NUL byte to zmd->label, and limit the
-> length of the label that is printed.  dmzadm does not create such
-> labels.
-> 
-> Fixes: bd5c40313a14 ("dm zoned: metadata version 2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
-> ---
->  drivers/md/dm-zoned-metadata.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-> index 64e0edaa0044..04ae8e2b3627 100644
-> --- a/drivers/md/dm-zoned-metadata.c
-> +++ b/drivers/md/dm-zoned-metadata.c
-> @@ -145,7 +145,7 @@ struct dmz_metadata {
->  	unsigned int		nr_devs;
->  
->  	char			devname[BDEVNAME_SIZE];
-> -	char			label[BDEVNAME_SIZE];
-> +	char			label[BDEVNAME_SIZE + 1];
+> Thanks,
+> Laurentiu
 
-This alone does not guarantee that the label is NUL terminated either. Who says
-that this was written with dmzadm or that a chnage in dmzadm introduces a bug?
-So the strlen() call below can still crash.
+Applied, thanks!
 
-So in addition to this change, we should check that the label has a terminating
-NUL character and reject the device as broken otherwise.
+[1/5] dt-bindings: display: imx: Add i.MX94 DCIF
+      commit: d1768e57aed2739702092e6bb77b22842893f528
+[2/5] drm/imx: Add support for i.MX94 DCIF
+      commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
 
->  	uuid_t			uuid;
->  
->  	sector_t		zone_bitmap_size;
-> @@ -1026,7 +1026,7 @@ static int dmz_check_sb(struct dmz_metadata *zmd, struct dmz_sb *dsb,
->  		}
->  		if (strlen(zmd->label) &&
->  		    memcmp(zmd->label, sb->dmz_label, BDEVNAME_SIZE)) {
-> -			dmz_dev_err(dev, "mismatching DM-Zoned label, is %s expected %s",
-> +			dmz_dev_err(dev, "mismatching DM-Zoned label, is %.32s expected %s",
-
-With the above suggested additional check, this change will not be needed.
-
->  				    sb->dmz_label, zmd->label);
->  			return -ENXIO;
->  		}
-
-
+Best regards,
 -- 
-Damien Le Moal
-Western Digital Research
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
