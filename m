@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119141;
-	b=kgqThCkDhNWfJYtSA7WElABcqRx8ACET9H1//DPkDh6blxZVeNjCiTGHhW55EXgBP6n3
-	 3Vn/Fge+KtjXrU42Tmya1JYCVcyZ63jgwa5QBTmtzYytgOa4HNoQzLft0/NHLHVJAizp5
-	 ik4ZjVl+fSQwyahogvjb6cBuO499R+6rHnivptPU6gDj/UwgJ3Gpc0EnRXlYdz0A+mjO9
-	 VsmVHAJ+pWLpHiN6N0Qzn+EgOCLCErOwc+Z6PyVD584O++fF308OC7sUbvEYUbRtafBHU
-	 tkcG0EZf9LrUWvM8A2r8iD1q3D1I6zNedmJKGkMVuOs2Sxg4Y0z8cq8EE8jLk51Np/A==
+	t=1796119273;
+	b=W0BPGtht6ql7Ifu8D+vKHAbWh5K37OVVW0mrA9pgDoDioLDti4rPyV1rY+qkcIU/UpfA
+	 CnYuLLPaweD7RTZ4E1LDqaWVV9ea70RK679h7p1wKXxTtN/a4g4rsBrmQRun6kwF37AUg
+	 A2LARuptwIKWqSrcHrQS+do2aJUySX0eI/y1aJrYdE+T8cb67KWmeZgAAEbbWC7IylAov
+	 rXMb0Vua4UI933lOK/LT2bKqg7zFtD4Y3Euduw/Wl2B5HBw+GB7Q+RITaFVWCBK2UnJr1
+	 K8Belyel7AG8AB/rbYBSrrWoTARQrBP9q3InnbXHlD4aEDbNl2bPhycaygHreD6NRtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119141;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	b=pMDv2C3ttcv3WQdkOK3mzxiaS/2BeF91QoMBQlonMwiYriQwzAd9m3aiMGRX/M3t0rdP
-	 19xzVkA8H2GX9fq9VSw08Ijnzgb7X4Blj3/bHkvotd0bymz800CcSWnK81b/F56L25bkO
-	 q3jTzEMYIPeT7ywbGgDeGDexWN3LvEJg7Dr/bUjoqmSosysXRTSF5UO7Fm7UZd2mLfy7f
-	 FdHJYorrydGpY8IRjj1ISD9Og26ZEPz6NZWbmY2h/MiDLCKXyIHtMft/A1yhzt3566CpO
-	 oQlG0018P9t0/o0urCJhuhMXUFHi4heImPO973/bm6yRNCbr3m/B7F0y+oFY+bccDoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119273;
+	h=DMARC-Filter:DKIM-Signature:Cc:Date:X-Mailer:References:
+	 Content-Transfer-Encoding:In-Reply-To:Subject:Mime-Version:
+	 X-Lms-Return-Path:From:Content-Type:Received:To:Message-Id:
+	 X-Original-From;
+	bh=OGN49AimjI63mV5dJwFyD3HLpmXZIwD2hFy1x4DQwd0=;
+	b=Q7S2o5ytEo8TCmmTpeg2BWTWDx80+t78aa2DhoUdP9Z65vxGKahCpEz954+PsPqN3OYk
+	 xnxJ8QK1+btPj1ubgHRw0JG6B7S5SVF63HTU2FMns6Qox+EipEkJiQlWTtoM2ONiuLusv
+	 5kOyp+m1nOe6MhfIc1UNWk7nRmdYfiPIApWyk+7haDI0H+dMS3jW3tGjzFSFFD/IzbRpN
+	 J7UjWl8bSVbV6GHQt/5gZRQiAT/LyFAZwIiWRC1s3sZcprSAaW+LSLg2NRdrLgLcTRuTf
+	 2hcqc2qj38BeJFOh8tkmTKlfYJrOneo8Mq88BD8C+Ty7IKX1bkiufGnvx+OlePDunAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=BfZMuhI7;
+	arc=none smtp.remote-ip=209.127.231.44
+Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49522606A31A;
-	Tue,  1 Dec 2026 09:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B146E606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:01:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B146E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7pR65jU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3DD1F00919;
-	Tue,  1 Dec 2026 09:58:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119140;
-	bh=wySsMzTqDLYbWTlz/ZoFIGq6/hBt5Bd3SkOrT7G0hto=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=B7pR65jU2cILI+GRvj7qrkNaDlmFBe3wvyYzY+Q8/sHaIGUyNmBP4z+oIBT8yXbbv
-	 5Q+F9TYDsW16Hp1ZOOTUu81a6R0vRg0kZCpPbwVXOAmoYGssJtVlPGJJ33soJPwcbp
-	 94rWz2KyWl2UoHh22WTqpL88jLbdFzsST17o9BdMJrL/oMwp4CBBFNeToPrfV/rNH8
-	 5/Qq8jHANFh7PXNpin96fJgo4C3NSzlErGtXvLgbYAbRwXC5EjswWmDNNVsl4rMmX6
-	 pY5FY5T+4VT0P0je+qs2/zolacoKhiGKc3Zvycsd0hu0wyOATcofHRAgZIlUAicjgE
-	 lNiWMb1neVutA==
-Message-ID: <c40cfeb4-5891-49fd-b6c6-6de43bbd3fa9@kernel.org>
-Date: Tue, 1 Dec 2026 10:58:31 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=BfZMuhI7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796119264;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=OGN49AimjI63mV5dJwFyD3HLpmXZIwD2hFy1x4DQwd0=;
+ b=BfZMuhI7lABVnECMApnA70DOquAyGIdH78eqxURS8LKmj0x7t1G5ULb4746BQh6LlXh19Q
+ B+UbgzMMRKOidGDl8JMVuWinih6byowwiDBFelee4HBhGseY1UzqGKHedFOcas/UypuWuK
+ 1fY3OrSQovS2jOIQQeDAnO2/eheMQDLCeIlmSEvZ2+QBZC9ZRAV6xwzn9vQeMYHLH8YSe8
+ +vQ11KopfXqjtkn9fqvcsYmA8Ha4L8W1CnmJStPDvVUNlI9tCWNbF31kwSBJ5a8se9uaiY
+ pyeq7tuhomL1QFmBinjyYAHBsX6yelrHBVthbTQb3ke0cU1zrwZOx6ZXaJaLZQ==
+Cc: <kent.overstreet@linux.dev>, <linux-bcache@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+Date: Tue, 1 Dec 2026 18:00:28 +0800
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+References: <20261105131954.1195428-1-fan.chen@easystack.cn> <A7BF631D-A5E8-47D0-B265-73C220200424@fygo.io> <3126316d-0f5b-406f-acc1-3f28f2fbf49d@easystack.cn>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <3126316d-0f5b-406f-acc1-3f28f2fbf49d@easystack.cn>
+Subject: Re: [PATCH 1/1] bcache: fix use-after-free when waiting for dirty-init threads
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,99 +60,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/11] mtip32xx: switch next_online_node() to runtime
- nodemask length
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
- Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Linus Torvalds <torvalds@linux-foundation.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
- <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-9-ynorov@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261127230128.111933-9-ynorov@nvidia.com>
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0e9aca+1640ef+vger.kernel.org+colyli@fygo.io>
+From: "Coly Li" <colyli@fygo.io>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Received: from smtpclient.apple ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Tue, 01 Dec 2026 10:00:41 +0000
+To: "chenfan" <fan.chen@easystack.cn>
+Message-Id: <A8A08E76-D26C-4916-8BF4-373F07F3754F@fygo.io>
+X-Original-From: Coly Li <colyli@fygo.io>
 
-On 11/28/26 00:01, Yury Norov wrote:
-> In preparation for switching nodemask API to runtime nr_node_ids,
-> update the boundary checking condition.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
+> 2026=E5=B9=B412=E6=9C=881=E6=97=A5 17:22=EF=BC=8Cchenfan <fan.chen@easyst=
+ack.cn> =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> Hi Coly,
+>=20
+> please see inline.
+>=20
+> =E5=9C=A8 2026/11/26 19:35, Coly Li =E5=86=99=E9=81=93:
+>> Hi Chen Fan,
+>>=20
+>> Nice catch!
+>>=20
+>>> 2026=E5=B9=B411=E6=9C=885=E6=97=A5 21:19=EF=BC=8CChen Fan <fan.chen@eas=
+ystack.cn> =E5=86=99=E9=81=93=EF=BC=9A
+>>>=20
+>>> We use multiple threads to count dirty sectors in parallel (read-only).
+>>> bch_sectors_dirty_init() waits for the last dirty-init thread to set
+>>> state.started to 0.
+>>>=20
+>>> However, after the last thread sets state.started to 0 but before it ca=
+lls
+>>> wake_up(&state->wait), bch_sectors_dirty_init() may observe started =3D=
+=3D 0,
+>>> return from wait_event() directly, and free local variable state.
+>>> The subsequent wake_up(&state->wait) then accesses freed memory, becaus=
+e
+>>> bch_sectors_dirty_init() has already exited.
+>>>=20
+>>> Fix this by using a completion to wait for all dirty-init threads, so t=
+hat
+>>> no dirty-init thread can still access state after the wait completes.
+>>>=20
+>>> This issue was triggered in our environment with the following stack:
+>>> ------------[ cut here ]------------
+>>> [30433.391386] Internal error: Oops: 0000000096000047 [#1] SMP
+>>> [30433.585804] CPU: 54 PID: 48242 Comm: bch_dirtcnt[1] Kdump: loaded Ta=
+inted: G  6.6.0-98.0.0.90.aarch64 #1
+>>> [30433.718972] Call trace:
+>>> [30433.722722]  native_queued_spin_lock_slowpath+0x33c/0x420
+>>> [30433.729401]  __wake_up_common_lock+0xbc/0x118
+>>> [30433.735050]  __wake_up+0x20/0x38
+>>> [30433.739575]  bch_dirty_init_thread+0x1c0/0x1f8 [bcache]
+>>> [30433.746169]  kthread+0xf0/0x108
+>>> [30433.750583]  ret_from_fork+0x10/0x20
+>>> [30433.755425] Code: 91002020 8b040284 f862d8a5 aa0403e2 (f8256841)
+>>>      ---[ end trace ]---
+>>>=20
+>>> Signed-off-by: Chen Fan <fan.chen@easystack.cn>
+>>> ---
+>>> drivers/md/bcache/writeback.c | 31 ++++++++++++-------------------
+>>> drivers/md/bcache/writeback.h |  4 +---
+>>> 2 files changed, 13 insertions(+), 22 deletions(-)
+>>>=20
+>>> diff --git a/drivers/md/bcache/writeback.c b/drivers/md/bcache/writebac=
+k.c
+>>> index 4b237074f453..e74457a8c952 100644
+>>> --- a/drivers/md/bcache/writeback.c
+>>> +++ b/drivers/md/bcache/writeback.c
+>> [snipped]
+>>=20
+>>> diff --git a/drivers/md/bcache/writeback.h b/drivers/md/bcache/writebac=
+k.h
+>>> index 31df716951f6..e6c74be20fc6 100644
+>>> --- a/drivers/md/bcache/writeback.h
+>>> +++ b/drivers/md/bcache/writeback.h
+>>> @@ -31,7 +31,6 @@
+>>> struct bch_dirty_init_state;
+>>> struct dirty_init_thrd_info {
+>>> struct bch_dirty_init_state *state;
+>>> - struct task_struct *thread;
+>>> };
+>>>=20
+>> After this change, struct dirty_init_thrd_info has only one member state=
+,
+>> I feel you can totally remove struct dirty_init_thrd_info, and move stat=
+e
+>> directly into struct bch_dirty_init_stat.
+>>=20
+>>=20
+>>> struct bch_dirty_init_state {
+>>> @@ -40,9 +39,8 @@ struct bch_dirty_init_state {
+>>> int total_threads;
+>>> int key_idx;
+>>> spinlock_t idx_lock;
+>>> - atomic_t started;
+>>> atomic_t enough;
+>>> - wait_queue_head_t wait;
+>>> + struct completion done;
+>>> struct dirty_init_thrd_info infos[BCH_DIRTY_INIT_THRD_MAX];
+>> You may think of changing the above line into
+>> struct bch_dirty_init_state state[BCH_DIRTY_INIT_THRD_MAX];
+>=20
+> I notice that in bch_dirty_init_thread, where the wrapper only care `stat=
+e`, so I think we can remove it too.
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Can you describe the idea with more explicit details?
 
--- 
-Cheers,
+Thanks.
 
-David
+Coly Li
