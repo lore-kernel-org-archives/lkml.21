@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796162643;
-	b=v8c6Jn1mU0+a5l0+NoXWNSXw+4ivydvVN6RtP33rWOyHFChPjgU2H0rMVCvHfrdKPbzd
-	 ktUlPDc4C6mHdAuMh6xO1qOcuLgIIlICHpmhw3ZAMLQ40VI6NsWdySQslu10/U8f8reHv
-	 Ep6f6t39fUZ2/E24NL1kO3cRyn9yapjmm7K/Dx/r9ANMn8XqnPMPiyuWYOQDIhVPMz08N
-	 L7wYRDIx4hHlatRyvHVm2tN9MvS773H/BQRkRcHjbbQzQQUcew8zBCvooyzBxewpYcOOm
-	 bLY6Vl9WYXn2rYL8crkT/c4R5RSuEG3/zsWSaAwLw4/iTgeqS2DUt1vUYpKzc6XPEsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=iLJqTZwX27ylKAPHrAPdNRabiA+f7y7a7QTAcIVhzB4=;
-	b=kxq3Ovsj/Zj2XXE/FKR46aG5Bc+kfKpkJBVkAcdxfPyeF4kN8Li3UjpqBdwPmxmsxxY2
-	 GLkq2z/QZPbJGpIcxl7vGE+wLsN9w+lC44i7z1C39dXXmG0ySNJSa01hCi2UIUnNZ89nZ
-	 /DkEs/MFoZyu9gA1WGGk4hwkXZhlq1VzQLZLTfQ8aJiynvF2Of73kRQ8k1xxv/AK9NDnp
-	 9BvpUbqCpZYoioCKgBh/lQzNwLTkjoUXmY/hoEKl8TNtUIjZXy8qskHSl+HYHuBQCzC+X
-	 N1M4AztaBIUlKBF+sVBQ3gfFv/jiRjMFz+dztKeRM1ha0q1ux4lvrT8QWsTe4hzqy5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ogevcgt1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796162647;
+	b=cBIAapO1X+4hTGVuGGAIWJ0m2DLYvgx9wy2mPRPOg9kjc8SzeddeGly+G/FxxV/oeXw0
+	 4CpghnxpRP9ADIacaGJOU88zBLXqh0zxgHd8jjSEwwv9i3wiLhAJLsgF2FSJp1JltQZa6
+	 bwF86QBzwEvZuvvIBUa0sVTWLm+yerES3DOefN3+3xuZfJUB5PydPqeNCEXSbgsOtD9u7
+	 sbb5ynpHxdEcDx50Ra3YeA8N0324m7zaJ3RVAOGnlb8DErYa9o3uaQr9VBaT5xY+5nz3a
+	 7oZJ7fPAcX9lwTW6zvXQ1WfBNz3RHGEhtfrdz5vkewMEk/2xUkiog8NZPYXMry/SXyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162647;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FN2umM8zjAz66itW3jMwJlw7SwcBCSPkNsV5cL8dMns=;
+	b=k/a1HEktgLWhWsOV97n7sF54WCAIjFmYduNxo2kqKRzKVzzTEq4IBKRGdZCv7zs7ZyEv
+	 Wrb0ulY8azwhj8lmtD6DkHNHHaNkEkDG1eZX8ezEWZ3zU/+TgK3fEChxpVFmpbi0Yc1vS
+	 gLPsE41u80peh+jcC663G8n3Jz6ho//SeSA4RpIR/poFUshk9y/LQn1Qo2p930uC1OkDU
+	 wKiGyJhAGhRaoftuyDxrox0+iSgiLl58QkaoDcJVSmyWbuUbxwrnDXAqOAGnSfAVcKTBo
+	 hMJxb2ZBVjpiMJeOGjXL6x+gaR6hSEtgW9p0MWn8JMXFxFkU3ms6Z+FLI3Eqd2h2d9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEY2Y9xT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C47606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 22:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B150D606A31A;
+	Tue,  1 Dec 2026 22:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ogevcgt1
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b589050416so5848735c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 14:04:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796162642; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X5yIzynTqQjhmC79gz/2bul6qpFdgS4iCxh4wbQLX7lAxS1xNsA+GesWxLKIMOMmmj
-         xkUZ3YeE110et7uCZ0XYyNPqnfwXTYOxgcHOm4Z8j22I6HhgJjWr9wylYWb7LBKOAgGm
-         Imjls9XTVSr0lvS9cj9ZeQAK2Co2nOYDqj8IDjXnX8loMr4MypaRYS1E+YsgPN0jAaeP
-         OHFh2+oXEiiCVMx8bSzsIp8UOY1zF0TU0vcJfiUnYbXgi0QlWDi5b0egqJdESVQKRzR3
-         BBBFf8kB3zU0+mhWfhq5WX6vPqPpZ/r7IWGFI8LAvhE3WqW6vYhsgwAQtsdFE3AyP1RT
-         qkOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=iLJqTZwX27ylKAPHrAPdNRabiA+f7y7a7QTAcIVhzB4=;
-        fh=R4bwze6k0nDP5uON2L4punFKLQrw0sdIR3bJp2wBAUw=;
-        b=e0C7LsRxulsiyQ0kBv9FnOnFpFizyzSb3qpCPROia3+taqGv6WxzHOwdmqovQmwWKP
-         rrpCnw/JS+feC4DbKy2mv86a5elzyJdA/XBTer8j6OgyIea3W+x2YSNe/VOIivPSKnen
-         NW1oWAbR/eDZbtLhrXb+rOww/NH6/wBXPbE64u6O5EDWlZqb24CLyw4kx6iHcADLyopK
-         Cq9OdWXHPoaghgY3xkpMvGUAYnUzeN19bPqsIW68+3BaZ+j+Wh3lzTvRX1QBmYHsw2cf
-         4HmeMIYUAbSesB/WfoQdau+WOxdBC9pSP3I+xEP9A9C/mmSH2cQB1HdIVYDL4+CwWGyl
-         CDkA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796162642; x=1796767442; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iLJqTZwX27ylKAPHrAPdNRabiA+f7y7a7QTAcIVhzB4=;
-        b=Ogevcgt1zAJndKG+PWb7jhJPUCWK1UN/aOODjsYuwG7ZU+YsKCTHE0yLbH6njpAZ+Q
-         xWY2cYfJ25vrBHx340DpSC5YBSyrkzxoZx4Wzuyjwu5g6ZbL4Xg/HDE6G3zss0oDwIco
-         OCZfypSxQ1XbF63OKZdNhf0zMbrQ54fsGbF7cDvgqF27SHcc04h+PD4nQcyws0gzQPBB
-         8Y8kJm5ZRDm7orScvtG2v8+/1N6WzRLcjnwYgbhWAA5gPUiVsEUTsBHtGDJngeG9Wyd8
-         QKV9Ut5453xAd03avF0z/Ajvt+rJLiL2FJmbFszZ6swlZXpjRbVWf+WQ50bbIShfFmq1
-         6rLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796162642; x=1796767442;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iLJqTZwX27ylKAPHrAPdNRabiA+f7y7a7QTAcIVhzB4=;
-        b=DfQFd59MXs/KJa+M5ql6mJOSOCyHIHgecV+zU5EuFQ8DYx5wm7QxAria1zoS2mTtmi
-         IjyUj3kMxizVHBwAHko7Nmng9V82uwno7QmPZphRfAtPrqDJgnoZJmdXl5xvuRuy8cC5
-         EXYKb7EYot8Plp20LP0V9PTUok89IVynQrYdpXuZavY/eYM7vgOY0R/SxlfU2/ONRVJB
-         MFVE6LyezF+C2jWXUJVgCWosL6ltLqKs122a1InhVlNTBJm8b5Qaqlw3QWdm1XiPJeHV
-         6lhSBhZQaHSkPjsI11k8DSitlWioaLoM9Gd/OmGiYvc+Cl4GcMK+MfGW1FjceN/6LBQs
-         BYmw==
-X-Forwarded-Encrypted: i=1; AL+hErE1Q+8AxCGjxXDniTMZzmSWpMIakpdzbsyNZ3Tj8nMJPN92TT9jZt5nVzus5BLCJ6Et0mjQejDVaJ+Hgok=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5mrfga8dFXmbAQsYwZoEPkByr/y5lgNMLzqPgYbrrMUmxm5SL
-	9ytmDbNQ4mS4VF0bFRB25DnSoHVjtqTaovuPwHlUgAGF3l/zdyt17K3tTTsOKFndXiYkK7GUjc9
-	wtsqnm61WNRJotl7yEhTb83V3LF0A/Kk=
-X-Gm-Gg: AZFdTZf6UrMsrX9BDgGCdFSxz92jPmlC9oI0VpYHuU8/OjEv+6ikIup70Jcer3gJ3RR
-	nZbeoXFcC1Ecz7o5uLPKx3zCdR9nrCRjr5QBz8i0PSm4giDaththkOly8Tk8/Q0J3+eZMMyudsi
-	tYu+wo7/ZNcOgAd+McBMkZJ2lYkWOd4UNUQBmDWwBUlzgnblZNjBMZxD3bsf/wEnxs5xBfar14U
-	ozFicqNwDSe4dkDfLq3N7yo+NQQLf9YGNdWigxWJrgRYRPeoXN5hpp3AVBMCN2pYdUVebyDS+r3
-	Uni/3fWlol6pc2VMOIvgjAoRWwA7uLDZVJ6rabTYXwaB3d9kBaDlNenMGN1i4Y+TqH6VCiD8k1d
-	LkjGG9CZ6jfx23oIMYH+lxOezuF0ihwru76cP
-X-Received: by 2002:a05:701b:4503:10b0:1b5:86ea:6c01 with SMTP id
- a92af1059eb24-1b586ea6dcemr21494526c88.5.1796162641862; Tue, 01 Dec 2026
- 14:04:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEY2Y9xT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 180CF1F000C1;
+	Tue,  1 Dec 2026 22:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796162647;
+	bh=FN2umM8zjAz66itW3jMwJlw7SwcBCSPkNsV5cL8dMns=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YEY2Y9xTC37bkPjJIxJZYsPABFSFbOCk67Y4ERe7Ni0UWFpNyEQ11jxl6+5EQZps2
+	 7sRmSJMFXsQmFWK5sryK9KHk3XwKwMN9k5J7rDR4kHa00Q2aqU/ICtB9t8l3B0gqNz
+	 E1MOdbooSxG9lsyt37jYZFHABXfIyaYMGtMqaisV7P2rXtArk9cti0qhOFJULK/cwb
+	 t4hTjJnI53BteT7f4aqYhiq66Go0lu1SP6NvdbkUDlax3NlxmsX8gHkYr/vzu8MQe4
+	 V9F3YYeuCliK0BZQdttmR47OOETjDcmsaa4ZMotM3fZ4Zu39ZmoQbaVryXxLGfHlj/
+	 jpgOg8n82zWeA==
+Message-ID: <c031cef6-6796-47a1-8465-9dcf2198b479@kernel.org>
+Date: Tue, 1 Dec 2026 23:03:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,25 +51,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127-legion-lighting-rfc-v3-0-15c55d9f15b7@gmail.com>
- <BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com>
- <CAPKD0HfNGqFcf8CwMDX=XnXRmrpcxM-bfy3n+HHu=3=Dpjjs+A@mail.gmail.com>
-In-Reply-To: <CAPKD0HfNGqFcf8CwMDX=XnXRmrpcxM-bfy3n+HHu=3=Dpjjs+A@mail.gmail.com>
-From: Ciro Pedrini <ciro.pedrini@gmail.com>
-Date: Tue, 1 Dec 2026 19:03:50 -0300
-X-Gm-Features: Aa3M54pjbsnyIn_hRhy_HAQ2FzJkflNRbsxfhJiFqXC6rx4AloWKdNYe1tjccB8
-Message-ID: <CAPKD0Hdt+VKAM==UJt+3tn8YzSdio7xzdvxCKfnmSq7MgaiZ-w@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] Keyboard backlight for the Lenovo Legion Pro 7 Gen 10
-To: Marco Giunta <marco_giunta@outlook.it>
-Cc: devnull+ciro.pedrini.gmail.com@kernel.org, aer@tuxedocomputers.com, 
-	bentiss@kernel.org, dcemin@nvidia.com, derekjohn.clark@gmail.com, 
-	hansg@kernel.org, i@rong.moe, ikepanhc@gmail.com, 
-	ilpo.jarvinen@linux.intel.com, jikos@kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mpearson-lenovo@squebb.ca, 
-	platform-driver-x86@vger.kernel.org, wse@tuxedocomputers.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: David Laight <david.laight.linux@gmail.com>, Song Liu <song@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org,
+ mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
+ catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+References: <20261201042201.3199928-1-song@kernel.org>
+ <20261201111333.2bc36726@pumpkin>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261201111333.2bc36726@pumpkin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Sorry, the v4 link above is wrong. The right one is:
-https://lore.kernel.org/r/20261201-legion-lighting-rfc-v4-1-02acc82bc0b6@gmail.com
 
-Ciro
+
+Le 01/12/2026 à 12:13, David Laight a écrit :
+> On Mon, 30 Nov 2026 20:21:39 -0800
+> Song Liu <song@kernel.org> wrote:
+> 
+>> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+>> functions"), every function marked inline is also notrace. When the
+>> compiler does not inline such a function, the out-of-line copy cannot
+>> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+>> be livepatched.
+> 
+> That seems entirely reasonable to me.
+> Anything marked inline is really expected to be inlined (even if the
+> compiler decides otherwise).
+
+Obviously not, see commit 60a3cdd06394 ("x86: add optimized inlining")
+
+Christophe
