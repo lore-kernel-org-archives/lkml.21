@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117603;
-	b=5K2y/GUvpWDUN6BfIbtozV1RPtNRYjl78zQrwC/FG6UoPbVNGPUCOC0gWg3jwMLl5/ny
-	 2jhT0OMdXlSFSZZD1LuDYGWtGmCmc0HqorT8KHhXPPYC66D5bGp6Iz10ZO5kWykMeoD4V
-	 KwgSml7FHY/HvITMb/cqNnH7lDcxl+S3Hl/ekoUHZenXU1cFDGkd8eCbhjitK9jA2qhOV
-	 RY60Hqt1Gb95x4vxiuCFi4xFQp2h4L4bSG73Mf6tw6CQHu6pPOZtFi6lBWPBTzCg/KAPU
-	 9JBZzHvIXCiDXrXB1LjlvUpv1WhJIMplGi9bAQS7F2eEKdOBPcI8KGNCPiH9do+GvuQ==
+	t=1796117647;
+	b=VIdvG1rEbJX5cgjZnYV2w5aENPPVII8t5vggKYAhS4q4O4XJb2KV2v8Sr4Z2dMsOGODv
+	 V2IHut/cexR9kzvj1EvgA+ySQMQzvRbTsWsiaCPCW2UHiGyeA/oaCw2+B9bJMkJE6olp6
+	 aZV+f59oueY+vNiLZYDGMhOmVMcVX05IV+cZzGZIHp5i4BMyDSmjL0BBUFl+rjcug6guh
+	 BdXkPTbQULCrrHjyq4UJSy9Q2xme5V8zxK25xZX7ITHoqCQZwS/XYUqnz14ipnfCYms7+
+	 lLVeme+G+Cwg95dJyW4OQsOHUReXqdtbyT+8t4i455rUUh1NnsvAHUC4Y/AkboqQzAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117603;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=dq+ID7FAtdcljZ4POSlCeUgAZFqcMYg/JPsUedQ4tyI=;
-	b=Fp7iZ7Za5lpC3/xcglRghj1hQcaPC1t3hC5fwMqa8dcpU0NZ/zB2aoR415MghWqGQdI9
-	 KrENODFelXDKaBoqCdWMB5FtrF6LrxQh+egumQ6SC1O3c+V9k47/m/44TQc5DD0wsxbTl
-	 fSVXcsTHIJV3PpgKzARMf0Q3AzRwI0pnvGJxPQ1Hhhrmysec9TBwSufraOSSjcx+a2xSA
-	 J78WQghQN0Ppbp3vZP/4u72nw7NPG3xv8LJkMNd+DwlCTROAcPAq88U8wBRPMgs4BmcEy
-	 aL7tsypm5PL6sgoY9L4MIcniVn9ll/z8Wp65XsF5x7bZ1ezOPWM8m28UEj0BPEd/SaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117647;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zWeTdTz0Drg/LU9V2CbDVlI3YK5upj0qW/jha4oUgXg=;
+	b=iMEKzBILlMxebW6eI/YqzlSN7qFsRKERdVq46B0sBN44mtfhHtLjMbkmcKDMx3PKFlHq
+	 OxHC16K/NQEIvWJFUqO6oaJ0K3O1HfbSw8CvbraW3PtUZtcouA7fF1XvKrCPL1Fvgq0js
+	 JYQN6DKBzNEPHBT9tNYpi3OyfJ9d0akN0TRHkrwnWwio/E2EM4GoLTnjJNoMgGmJ25SmB
+	 43/kicjtaHeTWul/K+L5xNjJZCEBKD529qnnG3VUm1NwYaqaK6hUXyxApDz/CYcj41C2Q
+	 9vR5ocW1MTM0DS2cefis0YpZw83qDZZvHS7hpOGxinwqh0yURV5cWS1nXIEvti86Xeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.48
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com [209.85.210.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mO+Nh2Hf;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEB3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:33:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BEB3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-843cf077f10so15834625a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:33:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796117602; x=1796722402;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=dq+ID7FAtdcljZ4POSlCeUgAZFqcMYg/JPsUedQ4tyI=;
-        b=Q+ILj3We7l7T1ILndCYzUWIBP/8QZEflyWhyzB9tvBRZ0ERBSHLxo6gOzNsIpYqle4
-         tujG7xy5W3ea8ncvrkBWwLmYVDOzAlZIWa7bfL4YxTSojc4iQT2hsgyglCoegT0xy3Gp
-         assVyxAHyf0uxlcwYFPC8bDGazQtZf/kprARaxYHSt3TP1qji+lvLoqUihSRE/weRYd2
-         7N3rmidfIKTOiS1bDaotIOyqjcO2nJs7bLqr7bm/1yVXGs87GYTik8LPy1egx7eySS6G
-         4z9KNLsyVim6Zmp4Wn3J1/7V1kXZS7UpfSsA/hundN6wL5fqyGNjoEvxuX8sqqcpMeb/
-         ZaFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGh9tXKweRLKXsFrjC8tlRBcqiI+TgrAB5Q7CmHDZp2SU6odwKlihe2SGJxQ2o1lYSyXsz4FyoQzA7ypZU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9N3wQnuIZf1nkDXjECwcKBz8v6Zwn5ZbkZrZvIFiO0WnqOxR81
-	VuOQV6ykYXc6GmYWSRzYN+ydDNNB4JTeheQJi6pycPEyyluleaUqSXanfQ6z1aLI
-X-Gm-Gg: AZFdTZcMw9KHHspBkRplZmJOg9WMhvfG6XQ5rhjT4Ztthdz8GWe8mbb7Xwyw6m9JUe+
-	kaBfWmiLL/1G5y5kpU0AWa+OYaD8QaoRd7wl5ve52v2QJ2TkvPP6ELZz1eR07Kqe0Qds8c3v1qA
-	JDUiefA6vYY5C0vpJM0P6mX1mfqCFRPpnVg85v2tKuEJziImRLHpzYW3XOCFkxKIO4k8VapGHgf
-	JRqePvsnmu2RLf0/u+pZsb7dbuY+3D10JsjR5uhREuII4nB23X4hFj6un0tTPvPlEqceUeodBC2
-	IZPsvKwBe3wmcsvCGDZuDFG6vo4nssvh8ylX8zJY2CWsp2di4t1lK1VsTovJGNUC+34ZXAAxD3v
-	ytnvCOt/L+KnJLgK6XLc9ujpbaX/MWUTj1K0PdILZT2Yq+p3Eu0F6cne8GkB3x1LQc6YxTtvGd+
-	u7WL/JA6HGEZqYzWvDXPuutfN8L4Nhg6t41tTCPF1iStbTbExZP6/Nl3KgHP1L9pQsedm5YwNlT
-	R/O/QYqvpQucMAE5C+39cW+Ku77eyRhpZon5S++w8wwhAu3yiOAuZZVqH0i2cOL/SHHHUuxIoQm
-	mdNXPLNMZ8ZFIX+TmBv2SQsTXcObuuqLMGTysmB4gUowKyS+B04nHDS6wdoXYWoDUI3xaSTFYro
-	1bQ9PQ9bGwP6CwXVPysSoSjvBiNwasT8lBTKknce73hUqe5k=
-X-Received: by 2002:a05:6830:34aa:b0:862:ac8c:2078 with SMTP id 46e09a7af769-8631562224fmr42658189a34.9.1796117602553;
-        Tue, 01 Dec 2026 01:33:22 -0800 (PST)
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com. [209.85.160.47])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f3964sm25471330a34.14.2026.12.01.01.33.21
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 01:33:22 -0800 (PST)
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-490d838b425so4867586fac.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:33:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEn+GNvxKbhdsHuXqbHMApeCfbCQVK+K/b7LBEz5CzU6VUaiDpdIgB/ZUIjpYIbeQxXoKu1ZD1evFwFWLg=@vger.kernel.org
-X-Received: by 2002:a05:7301:c00f:b0:387:7d6:a91e with SMTP id
- 5a478bee46e88-38707d6aaecmr7246716eec.6.1796117103856; Tue, 01 Dec 2026
- 01:25:03 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BBA606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BBA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mO+Nh2Hf
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 9378D4E41781;
+	Tue,  1 Dec 2026 09:34:05 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6046C603CB;
+	Tue,  1 Dec 2026 09:34:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C83111EA0BC4;
+	Tue, 01 Dec 2026 10:33:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796117640; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zWeTdTz0Drg/LU9V2CbDVlI3YK5upj0qW/jha4oUgXg=;
+	b=mO+Nh2Hf/r/35WaEQcBuV+28fg8RdstrK2zHbCgozGTx0iWXe4ADssfnS6z6T8QHp/6+pP
+	IobDNdaKqH6gaC4xmoXHfmaZobZSJ3RtnIHyUE96yMKAMpIAn2Ep4ZQ/J7/F6zrWdF+kae
+	91KD80SnHcHEbWvKc+ZufFpxCg64DPUkXMaEFBUsEZ8/8iWeQ6hYqrNJAVf2zDGwcbGqZb
+	u5dplTnbWYLxjqflH7PAQyVu2ItTzptkFdsJI8Lj/EELI7ASfa8kYCIwFiYlUl0G4pWJn0
+	4lm7+qIDxUUCqXmxMnZXs3vDxXQl72TLEBV5Usbs0ucXFazsR75ks7ZzrsHR7Q==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-iio@vger.kernel.org,  David Lechner <dlechner@baylibre.com>,  Nuno
+ =?utf-8?Q?S=C3=A1?= <nuno.sa@analog.com>,  Andy Shevchenko
+ <andy@kernel.org>,
+  linux-kernel@vger.kernel.org,  Jonathan Cameron
+ <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH] iio: adc: max1027: complete the EOC wait when using an
+ external trigger
+In-Reply-To: <20261129000907.64a444b8@jic23-hlaptop> (Jonathan Cameron's
+	message of "Sun, 29 Nov 2026 00:09:07 +0000")
+References: <20261115204551.2783884-1-jic23@kernel.org>
+	<874idfn30h.fsf@bootlin.com> <20261122195249.13ee9686@jic23-hlaptop>
+	<87mrr0ue10.fsf@bootlin.com> <20261129000907.64a444b8@jic23-hlaptop>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 01 Dec 2026 10:33:57 +0100
+Message-ID: <87o6b51h16.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,40 +77,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-4-21e6f1c816a0@telaak.dev> <692d8ade-7578-4c76-98f0-8329d4226500@bootlin.com>
-In-Reply-To: <692d8ade-7578-4c76-98f0-8329d4226500@bootlin.com>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Tue, 1 Dec 2026 04:24:52 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-X-Gm-Features: Aa3M54piLGfsUZiVGYRGgG0UxIZPAp_tFvd7hj2a3w5ycBdf4GzlYmKfipy463w
-Message-ID: <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 4/4] e1000: disable EEE on a CE4100 PHY under phylink
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, intel-wired-lan@lists.osuosl.org, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Maxime,
 
-On 12/1/26, Maxime Chevallier wrote:
-> I haven't looked too much into that part yet, but this seems like a shortcoming
-> in phylink itself. Can you look into why phylink behaves this way, and
-> if there's no justification, maybe address this in phylink ?
+>> > That is indeed more natural so done what you suggest and applied.
+>> > We are fairly late in the cycle so I'm not going to rush this in.
+>> >
+>> > Applied to the testing branch of iio.git, so targeting next merge
+>> > window.=20=20
+>>=20
+>> At -rc4? There is still a month before the merge window, for such a
+>> small change located in a driver, I would not bother delaying it :-)
+>
+> I'm getting a bit more paranoid about this as some push back from
+> Linus on large fix series.  + I think this is under the rather large
+> tree I'm working on for some more significant refactors so this
+> is making my own life easier too ;)
 
-I looked, and it is on purpose. When phylink gained EEE management in
-03abf2a7c654 ("net: phylink: add EEE management"), it kept the old
-behavior for MACs without the LPI operations, since those may still
-handle EEE themselves and pass get_eee/set_eee straight to the PHY.
-Disabling EEE in the PHY would break them. The same commit describes
-providing the operations with no LPI capabilities as the way for a MAC
-to say it has no EEE, which is what this patch does.
+I din't got you right. fixes is indeed not the right branch (anymore)
+due to the fixes flood; next is. Sorry, the confusion was on my side.
 
-Thanks,
-Joseph
+Cheers,
+Miqu=C3=A8l
