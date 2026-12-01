@@ -1,125 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096483;
-	b=oU03JwijGuA17vHTnN/Jr95VOV3NmlktrS523lu1PwLfFxjcD/IKRF7l/1AQZ5VRntY8
-	 iwuQ/ZHOl+qZjT80LzqUkSXKGTlsLKDHOm8bGhRnfZJ7RvMg5wQXgNc3GPMdY44MO2nPB
-	 XAHTrLxX/g1fndyhG0eS1oUs+a2TM64QwtjkA5FwLLEaHlc4xmsz31twBj8mJVYhoxhnJ
-	 sv4XBFzAtxC695HMHd8OPqsrcYSgFqb52LlOBnL/wk5GEPrXhCHm7D3bbdJrmDADJAoL8
-	 RdZdFTxUM6Q12xnGOgftYMtx7z1QKzV37PJXsA2/MI72i/duLl+w34emQnUvC28lcyw==
+	t=1796096510;
+	b=XR+HSOaQ0mtZ3wjT6E+WAahyfnN+OpoZdad1eyi79Z7VGpgmG5laZO34t68EJpMjJbxo
+	 ZMzBThSln4mbzAfnKQWGEUfkfEaQPjL1aZVF2T8MwfiMlc0IohplL2GDf495DKwz2zzDj
+	 HFIEQ6/+GxOUucAoQgL769nBKJBXTyWYJ4LhAAUHuiCE21+3twWgWjqIqYu9XEpGYjod1
+	 Ic537XCWRw0YXbyqqQAGj2KydcXpiWMFFtPRga9TCxCMAWtHdyK6xbr5kM7yG2l95OHJK
+	 FUt5qMAY9gnnrMmulbnmCngzDovyiQat3xTm+26UyPTqcDqCWyAaZ/qzxdDmNKb3KFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096483;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=Fvmp2ScpTyKF/lU2XlG2XIsL5ah6sZiIaiAr8m5vFxE=;
-	b=jOWeeAz/BOllq+x8BhB5UT4icxqO9JrhrMkpCwFx3Kgg2U8TnydmgvrkjDL0cOlkgDt1
-	 PBixtsaxjyWymkAga0wOrf7BGj/EetnGcstX6tnK6Be7uu6gO30SI1iT2h7JCzO1nKnen
-	 ZNSAEJP2cbVmdtdhYSH4Ub0o4KfZvDi/JGBcfMyWbfKCY9B86atcEDXT99aEwFKCyqjXA
-	 PAHSaUbVqAkaKD6FlYb+T4WP+vMFA56SCAk518v+6KokiohPm4pt/7ZNv4qTMtLzeC/DX
-	 lANlq225OJZr0iOOfTs2y6M1Kl//GLjMeSg7vyTvpLmFwgHWncIGIdlj5aZw8NC0DCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096510;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
+	b=Qxvd8Rhp2Ji0FXbgUzbG4yWMkzZjykDw1xR5FIv/dT9E+Rl3s1UzF7jZW9NfPb9KbRBq
+	 yiRiIXHn1YBeMBEIxFtjurENmbJB72EEbonLmPr+HuPsG/QLyHUyabPDSlEz2X9ZFC5Mf
+	 dBtIVFxobv+OGGZ2cFm+wyXMCIS34/gOPdG1cauZdBrK5LKVmefPDJkjsWZEwjxwJMYsX
+	 Qdygb8hwb5fkhTrHazOjWqzCALpcvGo9NX7AH9wbyJSFVxaG5//almmEfA1srMW9h6hvd
+	 iYePIs6HJvFYRiSRuy32QwrARcwmGrnzeECquR5QVTQirrwq1VVNGiqBKprX0MpxoUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=I+kHiD8s;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=C5jAxyTi;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZpIfLb4;
+	arc=none smtp.remote-ip=74.125.231.128
+Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F51606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15F51606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2500F606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2500F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=I+kHiD8s;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=C5jAxyTi
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 33D201400920
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:41:21 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 30 Nov 2026 22:41:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796096481; x=
-	1796182881; bh=Fvmp2ScpTyKF/lU2XlG2XIsL5ah6sZiIaiAr8m5vFxE=; b=I
-	+kHiD8sZ7ZYag0BU+Cc0qt5noWwdgddaZPsPvsyaLfsu22D1lB3INTeGw7GdjbwG
-	MOi3jigPvt5jzXuDDuSzB9WYJi6M+JMxGhUZx7zMFnV3eGv8jpHgVBmpplQ2JZmZ
-	fO/YVhCy+8psxM12RNBYpjO7fvrwwioPONM5uZPn/qbff34ibwbV8aUbug4ufL2X
-	CUQljGiPEWRKZ73m91lJOG33edj71+fcj5+L/OBxAMGNmedfodef/PQplC8F4O5t
-	ElHHTtvNVuEoN2kPhaCfteanTrrYtBb9z1cnH5/lzDkcDo2wJ/YHsoFaX2Ctx78M
-	/nbLAz/dhcxgnnB+t/xBw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796096481; x=1796182881; bh=F
-	vmp2ScpTyKF/lU2XlG2XIsL5ah6sZiIaiAr8m5vFxE=; b=C5jAxyTiMa1qqPaIQ
-	ZRZ8V10ASnow74kVlMZxiR8vSFUjivynxMlt+w8KZor+zhpCgV1TKZKsUOadnuUj
-	4m5BZJXgJi+HvI1Z6YQF6x2HfPGFJD2fcgSx/GzbWDzbUVZPaw0vI+IHVKqsK5Ms
-	22AHs7dtjaOO3e21U0NBMOYRcj3hBJ6aExG8b2z/TUZ3cnfEpsfnlK1dT9RzlDP3
-	x+OfdQtvPvW70RkDJviQ4A5/tssy2zaG937wGHfFES0TR9c/+tmwCmCBgVf1st+A
-	ZenxDJRvuzauoClRBbnC5HMPi9Dlgb19RodSMKlLW711YbBcVxSUqSoLFA1cVSPi
-	TBKxA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796096481; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:UjgMeq8HluaYO68Igkj98PfJb+f3U8+iSuBBigoe5v9m/qu
-	zwhlwHkrg1eZULOS9QMnAFoH4I3dPiDd9ixGB9laX/x1iAe+8b/bKhZ+fJAzS127
-	GN9ZPe/bGHLSmoaEn3ctEJrjSJH9+n4Ql0JhlcV2w+LXv289G8nBMl03Ja5VcaPI
-	J671h1Qquuo/f/OK628FW+K3KWWOWnaQ+bOx9YHOX1TFR6O/QleqlGBisRGM1bpW
-	Zgr4a+DNcWOuxiFt/P03ZgloJfQT5tXI/jhd1rmrMrG2+JUf49BJSQ/KC/a8GOvT
-	dlDVNgsfRIW4K8aqZz2haX79GM4ji72zzC18Ehw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:v1UAp7Bwhvh1YhK9GpXDtmh5HXGeD4FytLKP83Pj54w=:Vu9Bau0K+R+Hym27y2mcdxjGLlXkzFA3pacBtjrJrzY=;
-X-ME-Sender: <xms:4EEOa_61oEE00tE1FORmtpnnOTyraEumxrJxPPf31pNSr-N1cPkDdA>
-    <xme:4EEOa1kfx-3MXliEvNYSC0clbO-wvzKlFJW1I1nLBg2w6ubdc-wSrxxPtzYBxwHME
-    npVX_xr9uuKOdKBJ1L9X1n6it1XFZd596EC7rt15x7m8KX_DgbL4Ds>
-X-ME-Received: <xmr:4EEOa0ojs38W1rvAp1sEXt2BtEZq1Jm1ctLu-JIPzdpOS9LT7WAsJuIW11JefL_G>
-X-ME-Proxy-Cause: dmFkZTE5vRUmRVqt3sOoIAA1Zy0L64F6Cv5BAK2srAnfnaCEeq/8e+beponwNpp1UXP9Iz
-    Oyz1JZjRujb+hIDV2YfGKSkhnS3NtGi4BmL6nZslVyeLBNJKmhmW1NdeC2DwPh5BAPZETn
-    UAedHNNsGm5QQdzxsdISP2p1Wytpw826c/yOfb5pvmXdWC8YyQS7oWduZrse3exw2C0X9i
-    E+RYi1Sx32+q76cq/HuPiHNVFvNUuPuCRZVoXLDycYjjXI/e50CRjql9xL+IfVNY37clGG
-    IU3nuoFsFKMS3UoVLebox+3llKY3+TpqOEt8bPUKSpuKiKZ4/660Mmt9MElt60URJK3soG
-    uFY1lb5lqTrpj6DX989xTNzd+dsyvsHlq5Yd/e8i275MK0WP7IotFNQLlvGRY/KYVvu5yf
-    8zUH2aAhaj6FuPwm8HgTV6zXiS5UlVuPfev2QMbIYrgydXT39a4kDoTdSzUp7aLF1SJbrH
-    inGHcipB5UO+mM/3VuJsHnM+qz9eNuGHLFpTJMszVMhnSJSf8kg47HF9WERlzvo4aGSesy
-    QvhHikO2yg+sUBeFcQvg9oyQ7hnKAe4ipRlgeSA4pMfFlZxC801XxoKeHBCWQOyDvKZkP0
-    HC9bsABex5B0bE2+rehcVN8/106feB+3o6uSpmxQUY8n7GJszn12Wqf9mi6Q
-X-ME-Proxy: <xmx:4EEOa0vif1duPaI3roDeYygMUQu0z22nE6ljqEwem8Rt0J51MhnZtQ>
-    <xmx:4EEOa5EXwUG8nHSf61WdQtC2ZeCMtEFeyVHNLe0rs0g83YPojILg4A>
-    <xmx:4EEOa9ZJeIBV2bXedfKh4m4qMhOxuSRlf0POrWaK-pT0wnafBFqYZw>
-    <xmx:4EEOaxVyYv6ZRM-MF_NfuX4dUY97fVlmS3mv4ff8dv1A-Q68-9ucYQ>
-    <xmx:4UEOa_ciV12Nz9hggZHmZ2BCN5Kvs9mMHYBD4ID3n2skPuL46zzczC9s>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 22:41:19 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH v2] ksmbd: fail FILE_CREATE of a named stream that exists
-Date: Mon, 30 Nov 2026 21:41:07 -0600
-Message-ID: <20261201034107.2178270-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201022248.2167102-1-icb@fastmail.org>
-References: <20261201022248.2167102-1-icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZpIfLb4
+Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b2566b798so1030231eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:41:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796096509; x=1796701309; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
+        b=iZpIfLb41svIw22k9Iu9rdSSldzxWTkqFTzVGo19EjZxWF14SbU75kItQNmgVTNl6v
+         kLWghX3lLLUtnzS5pJJ9UF0n2Hp67hnihWHYvYCeYM9cCFmlawMDQVpML6PGSYz2+6oA
+         ujZcFewD1mftCtewjssUUXGP+4G36A6WYi0dmaJ+vUr3Ldtw+DmfstmoGjdMkoD8xwB2
+         WuDuUPsKdeaPyQGCxA2A3Uv90SO52ixgizpleYNqHF12llCPh1FLushXJpvPehSVGq4Y
+         saNGUwvwvlcEw/rplFgglZgCk7fWdHuMCHOdND6RQtS5x+Y8xaYix7dQ8JwPf+vyohd3
+         WYFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796096509; x=1796701309;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ToTBuwarG5a0QjVq4/eVkq+geSMRG42NR7N4EgkINCI=;
+        b=UQCnyjOduqlfW8BoFWM6Ws26h2yLYqxU+Zi83iojUNTaV1ZM31Hx4jSNuH42Qf61Id
+         4+JRxE2TeiDlSJuHZjFVykq4nDDeeF3UokVNw0rTYpdvvXi6UK4u3sLzIfDus1l+nF8U
+         6QFHQJzmDYtow8FILAWN2H837kdycaqv+nOUYfv24NbKlRQPTDkcU0m58eHFsRZMY1Ja
+         akiT+QZ5tFTVnThcVgsEuVPLcT7cB927CJ4B6sdA3GS5UwEY6I6NVk2MvZV9/duQ32lp
+         1affba9gEwjmWRoiFWSfclZfwqcr1NFVjBFzMyvKpBp64LlIfunnMX0jxfhaiLjXP8SR
+         ZO8g==
+X-Forwarded-Encrypted: i=1; AL+hErGYDlB1kwhm0dw2DbBGyPvYLZ3m2i3jPp9Zv2egtB7uRfvQCM0Gk96FczqNShJmXVoxXbL3YC0ghapimbc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OTp7s5uvqmzFfDJ8zGnXf4Jq+clagEer5m6ow+Ef+BlCRfAXj
+	arRIMsk/V++9YhVk8u7SHNLb8lvM5UHE+p79AOtz9ydqO5x142cqgnOe
+X-Gm-Gg: AZFdTZdBDxJ+AIZrbVA091RobFIhELRfBLLT2cHQ5tA0oB7NOY45df1pSi9j1K89gXg
+	EaXtB8uvdDQXLDyL4t/N1OEB06Owg7l5uqW4A6f9rnMwkX74xLD2sqyzOWS7FRpjWHk9BzBtxZl
+	hV1wuT7mWAG+ljR1IWmoYS3nlqdEhjK817lZf6tX3ztWGEmj9QtMzPQzUAgso/DPrS6ssCOpri5
+	SRIBaSx3lYEF4X3N6Hh1gJ6/DU5XVMGDkYIS65j4n8wVioObd+N2MLH2OnHGSW+jIHaqI3ZJRUd
+	DfOO/wt1kbzfZhmJ+1FanOoV12CqGB99IgyINfkkgVaooNIn6RWDEft/RjgDfikFwaUm33vBIVU
+	9VltCVMpAO8n1C0+xO6w243bJXybIIbmXH400ituN/wrrQ27LEAnXvs1qZVcPsQ/OwDIbNNzuip
+	IHyM3vvM8vGy0QiNi2CH9MvRpdnZ9V54cx5GG5PkVWojOCSXlTof1fpUrFBpfgYa0IkkBSVqcLp
+	jGvpu3XkU1y61euDlYo99T/1wxIZmaa3z2zMTVLeJ9zqgyoCAQrJJihXf0kb6lR7tYKm7Y4JULo
+	CciSU6cXZieVsLop32YXJekVG8U6Ysh8Z1UDGlQANaz7ut6+LiO2Trk7KDzQZHwbhgRmoWKSGyC
+	R6GvpKRX/KVuwqjvCWedYv1sERheVI41qAe5/6kFzyUDhRZBnYEkDs74G5Jw=
+X-Received: by 2002:a05:6820:a749:10b0:6dd:bc51:888d with SMTP id 006d021491bc7-71bc246721fmr1932857eaf.87.1796096508904;
+        Mon, 30 Nov 2026 19:41:48 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:5a::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631682200esm24519798a34.2.2026.11.30.19.41.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:41:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,110 +88,172 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 04:41:45 +0100
+Message-Id: <DN932NX9YHGW.1S2WTU00TNYIV@gmail.com>
+Cc: "Andrii Nakryiko" <andrii@kernel.org>, "Thomas Gleixner"
+ <tglx@kernel.org>, <x86@kernel.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [BUG] bpf: hard lockup with ringbuf used from NMI and
+ sched_switch on hpet clocksource
+From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+To: "Tom Roozen" <rzn.tom@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261128001825.38905-1-rzn.tom@gmail.com>
+ <DN6FH90QBQNL.3TQOK2LID5S8D@gmail.com>
+In-Reply-To: <DN6FH90QBQNL.3TQOK2LID5S8D@gmail.com>
 
-An open with FILE_CREATE of a named stream that already exists
-succeeds, and the client gets a handle to the existing stream. The
-stream lookup ignores case, so a name that differs only in case also
-opens the existing stream. A client that uses FILE_CREATE to make a new
-stream cannot tell that the stream existed, and its writes change the
-existing data.
+On Sat Nov 28, 2026 at 1:47 AM CET, Kumar Kartikeya Dwivedi wrote:
+> On Sat Nov 28, 2026 at 1:17 AM CET, Tom Roozen wrote:
+>> Hi,
+>>
+>> A BPF ring buffer written from a perf_event program (NMI context) and
+>> from a tp_btf/sched_switch program hard-locks my machine within about
+>> a second when the clocksource is hpet. On acpi_pm it doesn't hard-lock.
+>>
+>>
+>> Environment
+>> -----------
+>>
+>> - AMD Ryzen 7 7735HS, Lenovo ThinkBook 14 G7 ARP,
+>>   BIOS P6CN22WW
+>> - Kernel 7.3.3-1-default (openSUSE Tumbleweed), x86_64,
+>>   PREEMPT_DYNAMIC (full), HZ=3D1000
+>> - The TSC is marked unstable at every boot, so the kernel selects
+>>   hpet:
+>>
+>>     TSC synchronization [CPU#0 -> CPU#2]:
+>>     Measured 5354294254 cycles TSC warp between CPUs, turning off TSC cl=
+ock.
+>>     tsc: Marking TSC unstable due to check_tsc_sync_source failed
+>>
+>
+> This is a known limitation. In general, we rely on ktime_get_mono_fast_ns=
+() to
+> be safe in NMI context in a bunch of places, rqspinlock is just one insta=
+nce of
+> this pattern. In case of hpet, we definitely have this problem of a deadl=
+ock.
+>
+> Maybe the documentation for ktime_get_mono_fast_ns() should be updated to=
+ stop
+> claiming it is NMI safe.
+>
+> Technically, the lock only needs elapsed time on the local CPU, so I thin=
+k the
+> simplest fix may be to stop reading the clocksource for the timeout on x8=
+6 and
+> use sched_clock() instead. It reads the TSC directly, also when the TSC i=
+s
+> marked unstable, never calls into the clocksource, and is already used fr=
+om NMI
+> (perf, printk).
+>
+> That takes read_hpet() out of the waiter path, so the queue head or pendi=
+ng
+> waiter can no longer block on hpet.lock.
+>
+> local_clock() does not work for this, since with an unstable TSC it is cl=
+amped
+> to one tick past the last tick, so it stops advancing while IRQs are off.=
+ The
+> clock ticking with IRQs off is mandatory.
+>
+> Other architectures keep can ktime_get_mono_fast_ns(). x86 also keeps it =
+when
+> the TSC frequency is unknown, because sched_clock() is then based on jiff=
+ies,
+> and would stop advancing. I don't think we can do better than that, even =
+if that
+> still falls back to hpet.
+>
+> Untested pseudocode:
+>
+> /* arch/x86/include/asm/rqspinlock.h */
+> #define res_clock_ns() (__use_tsc ? sched_clock() : ktime_get_mono_fast_n=
+s())
+>
+> /* kernel/bpf/rqspinlock.c */
+> #ifndef res_clock_ns
+> #define res_clock_ns()  ktime_get_mono_fast_ns()
+> #endif
+>
+> with check_timeout() calling res_clock_ns().
+>
+>> [...]
 
-Fail an open with FILE_CREATE of an existing named stream with
-STATUS_OBJECT_NAME_COLLISION, as an open with FILE_CREATE of an
-existing file already fails.
+Tom, could you try the patch below? It's not supposed to the final thing
+intended for submission, but to double check whether it fixes the deadlock =
+you
+are currently seeing.
 
-The handle gets its stream name before the stream is looked up, so a
-failed open of a stream is closed as a stream handle. When another
-handle of the file has delete-on-close on a stream, that close can
-remove the stream that the failed open named. The new failure would
-then delete the existing stream. Make the handle a stream handle only
-after the stream is opened.
+Thanks
 
-Suggested-by: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
-v2: Make the handle a stream handle only after the stream is opened,
-as ChenXiaoSong suggested. Sashiko found that the failed FILE_CREATE
-could remove the existing stream when another handle of the file has
-delete-on-close on a stream.
+diff --git a/arch/x86/include/asm/rqspinlock.h b/arch/x86/include/asm/rqspi=
+nlock.h
+index 24a885449ee6..12e3421ba7a5 100644
+--- a/arch/x86/include/asm/rqspinlock.h
++++ b/arch/x86/include/asm/rqspinlock.h
+@@ -28,6 +28,16 @@ static inline int resilient_virt_spin_lock(rqspinlock_t =
+*lock)
 
-Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
-sent FILE_CREATE of an existing named stream in several forms, and the
-other dispositions, to the base and to the patched server. Each
-FILE_CREATE of an existing stream got STATUS_OBJECT_NAME_COLLISION and
-left the stream as it was. The others gave the same results as on the
-base. A second script held delete-on-close on one stream of a file and
-then sent a FILE_CREATE of another existing stream of the file. With
-v1 the existing stream was removed. With v2 the existing stream was
-kept. smbtorture gives the same results as on the base, and KASAN
-reported nothing.
+ #endif /* CONFIG_PARAVIRT */
 
-This patch was developed with LLM assistance.
-
- fs/smb/server/smb2pdu.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 89aad1acb370..0e0946bd5684 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3689,6 +3689,7 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
- static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 					       struct ksmbd_file *fp,
- 					       char *stream_name, int s_type,
-+					       struct stream *stream,
- 					       bool *created)
- {
- 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
-@@ -3703,8 +3704,8 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 	if (rc)
- 		return rc;
- 
--	fp->stream.name = xattr_stream_name;
--	fp->stream.size = xattr_stream_size;
-+	stream->name = xattr_stream_name;
-+	stream->size = xattr_stream_size;
- 
- 	/* Keep the existing xattr's case for subsequent writes and removal. */
- 	rc = ksmbd_vfs_casexattr_len(idmap,
-@@ -3712,7 +3713,7 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
- 				     xattr_stream_name,
- 				     xattr_stream_size, xattr_stream_name);
- 	if (rc >= 0)
--		return 0;
-+		return fp->cdoption == FILE_CREATE_LE ? -EEXIST : 0;
- 	if (rc != -ENOENT && rc != -ENODATA)
- 		return rc;
- 
-@@ -5370,13 +5371,23 @@ int smb2_open(struct ksmbd_work *work)
- 	}
- 
- 	if (stream_name) {
-+		struct stream stream = {};
++#include <asm/tsc.h>
 +
- 		rc = smb2_set_stream_name_xattr(&path,
- 						fp,
- 						stream_name,
- 						s_type,
-+						&stream,
- 						&stream_created);
--		if (rc)
-+		if (rc) {
-+			kfree(stream.name);
- 			goto err_out;
-+		}
-+		/*
-+		 * Attach the stream only on success, so that a failed lookup
-+		 * or creation cannot delete a stream when fp is closed.
-+		 */
-+		fp->stream = stream;
- 		file_info = FILE_CREATED;
- 	}
- 
++/*
++ * Reading the clocksource may wait for another CPU (see read_hpet()), and=
+ that
++ * CPU can be queued behind us for the lock from an NMI. sched_clock() rea=
+ds the
++ * TSC without going through the clocksource. It is based on jiffies when =
+the
++ * TSC frequency is unknown, so keep the clocksource in that case.
++ */
++#define res_clock_ns() (tsc_khz ? sched_clock() : ktime_get_mono_fast_ns()=
+)
++
+ #include <asm-generic/rqspinlock.h>
 
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
--- 
-2.47.3
+ #endif /* _ASM_X86_RQSPINLOCK_H */
+diff --git a/kernel/bpf/rqspinlock.c b/kernel/bpf/rqspinlock.c
+index 14d379833589..ca1ecbec2f23 100644
+--- a/kernel/bpf/rqspinlock.c
++++ b/kernel/bpf/rqspinlock.c
+@@ -29,6 +29,7 @@
+ #include <trace/events/lock.h>
+ #include <asm/rqspinlock.h>
+ #include <linux/timekeeping.h>
++#include <linux/sched/clock.h>
+
+ /*
+  * Include queued spinlock definitions and statistics code
+@@ -86,6 +87,10 @@ struct rqspinlock_timeout {
+
+ #define RES_TIMEOUT_VAL        2
+
++#ifndef res_clock_ns
++#define res_clock_ns() ktime_get_mono_fast_ns()
++#endif
++
+ DEFINE_PER_CPU_ALIGNED(struct rqspinlock_held, rqspinlock_held_locks);
+ EXPORT_SYMBOL_GPL(rqspinlock_held_locks);
+
+@@ -205,12 +210,12 @@ static noinline int check_timeout(rqspinlock_t *lock,=
+ u32 mask,
+        if (!ts->timeout_end) {
+                if (check_deadlock_AA(lock))
+                        return -EDEADLK;
+-               ts->cur =3D ktime_get_mono_fast_ns();
++               ts->cur =3D res_clock_ns();
+                ts->timeout_end =3D ts->cur + ts->duration;
+                return 0;
+        }
+
+-       time =3D ktime_get_mono_fast_ns();
++       time =3D res_clock_ns();
+        if (time > ts->timeout_end)
+                return -ETIMEDOUT;
 
