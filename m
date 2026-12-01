@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168965;
-	b=sAiGu+VZmfrvoeY9tzvteZYNRRXAmmmNVCFF77JFtMNlJoymAdtIKlkcUyGFdOTj4ydG
-	 H8V5+pcgY7ChDN+dfDTFC+Q4AK/wKpdb98yTZfva5il+IyP8CPqr21QVfku3zMBv5tx6A
-	 jDNAZFZvq+2OrMXGWMt+rRb3oHy4ivs3zrDATxo5WsEu1rHdRCLwdf625VqpA5T8lbJmQ
-	 +wxrqJ6zZKInWP7KC9DQ+gLPmfwzTS4cMpech1v3KEliSPMB5pvwmQ4aZfWLuvuavp8pJ
-	 KAXVaCM50VWTv2of6DmOn2E0+GsKlMTmE46uBeUukOIjJh5Fk+oc3ZNC51JzpkN98Dw==
+	t=1796168966;
+	b=AuwVKW7xqjHdUf8ABfzwLpQaUIoL1vH/BEv5/s4ehWGt84zDCowXW+ZyNOJBEZFOPmQ6
+	 6xwTU14xTlkizVR/WeOGnmQ+sVmcqYVpUPVXiYJcCPFtnlWbVd+fIdjaNFTL6II5RuBet
+	 zkd2EyQ/a6izGx/B4/f6eSJxxO3/vepMi3kUs7Q6XrmLWEPepwGKIpVmtP6XwZTNvokmb
+	 RZ7i4sTwuxXpPvYVWFMF4DkQa90oi204vS7izPzC7QuwOE++z3WtH/EY1H5/b8p7UdJ71
+	 Xd1MpkcImrWXyA5f6CO7i4BLf7cDntMI7KoVUHxfJp6bxxs0wVqausESJ0mATfVH2Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168966;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qc3JgOcw9uF6n3rvNyMoVU6dUG4yKIunGhPjcTkQgS8=;
-	b=Ex6IlD6jfArCchktM4eERJTW0WGYQ7j06faTRtYXnS0oLs1qficO4ftkjP5iY5rOzvyr
-	 341sL+bj49ZtuFPgEMABzHh+qN8SriCScfWeIazqyyE4aesGPpQt66dSUa0eRvZGoREbl
-	 WoGsR5v92aSeX4cbhonYUPXjl7ReW2usJvNygcMRmm6LsH12oMdUJmR18NtpUD1V0sCAc
-	 3gU6N9OhstCD79lXaZwzcNfmrnfzOaz7AwYVf/hTZJ38b/3bnRXcDTMIzodCMp9Rl2O5+
-	 pzrfxx9wjS4bgSr/zkPseHq3uxhhkluvyCmpQ0uyfAsfPGocAg0CSbWYPELZMTB5ELQ==
+	bh=np4BrbjaLtzUtHkkFYxysybeAKTQjnp64X28mkjw/R8=;
+	b=jJXMWxGQKWULMILiCc+ivLicE0ggr74Z9KXvlMedU39SEQgJ34qBpA3zeSz5KG1LymVU
+	 BAJwDoyDqzPrrWsbuPCtK4RvFmZaSlc+zwtFwkizGnwpsJW662fpWw6CHYrGhOdB/YRLF
+	 eDyjOr8D2Hytah2uQVfS2Qmqjc3xpuA/a9vea/Wd1es5DEuUymp+2C6wmAlUZtEng9r+I
+	 diaXehN+crWOz2lGRTpW1bIskitsATMjJ29JEHGV9xD6C/23iJlW6FUfOym/xYouF2iue
+	 hTLMMgvMhJPseJf5eNUW8SNSAfZBZ5AKkQiyDQ5/dpzeBJdCjHTv2rWsNjCBm9DMLQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e7cx3wXo;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idx3vtZq;
 	arc=none smtp.remote-ip=192.198.163.12
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1577E606A693
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1577E606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0BA606A6BE
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0BA606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e7cx3wXo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idx3vtZq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796168965; x=1827704965;
+  t=1796168966; x=1827704966;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=qc3JgOcw9uF6n3rvNyMoVU6dUG4yKIunGhPjcTkQgS8=;
-  b=e7cx3wXoIsTRyquZS5h2x9QnCi0+TtCZ2CXHBHuH/Lxt+H2eqOXo9i0t
-   sedFyLh5NwePf5C/rcL/hiqZNc9qmHhmylHBZekNJ+/6ctD1s8c5IdetQ
-   CQoo3PZBSraUB7Pg9dmXYWKJ6Vvtxz4yYxnKUtBD083pS3R3L1TU7UPBK
-   lO/5Ou+yMi9MowFBPT1Y2d+0bOTTWnJyDjFX5rZUBto7mg+yt9LVXGEVh
-   R20xv8CiQj/xO7TeFGovcE8QWyw9IkQ6H3q08JmJqkuHiAAQbqNIVJkX4
-   Dhym/BMPgOGSAQHK+I1tuhdZdhKLtXCZfQ+VqKiL/jG82/MYUmIFsB4dZ
-   Q==;
-X-CSE-ConnectionGUID: SoH0lRuDQb+zVRY3gUzKKQ==
-X-CSE-MsgGUID: vVYbDUcZSN2SKMzgQpnaQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977408"
+  bh=np4BrbjaLtzUtHkkFYxysybeAKTQjnp64X28mkjw/R8=;
+  b=Idx3vtZqVNfbEW/DiqVP+vv/oR+VGV6KztCRk2AX/07sgrz2cz2eQNd8
+   4nSVMB2hxH/M7Pbb0qoPI6nShsir5ed82yzM30nUFHzTLS2rK2r8F/sp5
+   lHgdY1xl4I3yq6mNdTlgR0l2T6ndmDoo3vE77f5ODfsSm7KEka4kVZxPu
+   zCJaALeOpQVje8TZeaqWi6t0p7xHAu0unPwut4qizR5jQXy888uJgowpH
+   uJzRVcCim2uz4yJ4sXcjYNlMU27NPTTAesUAHLgpwJptTihakAvvV+2bQ
+   grf6Wj4CZGiszv+hSApdB2eJJVUbKbNSv2uOazc/lvuJ9sKsjhp8Smfrc
+   w==;
+X-CSE-ConnectionGUID: st/8UnfQSUKFWYqnjNot4Q==
+X-CSE-MsgGUID: A/4lpCluS7aziSPn/Pqqpg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4977445"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4977408"
+   d="scan'208";a="4977445"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:24 -0800
-X-CSE-ConnectionGUID: EsXZCL+bR9y+6YV8/2O20Q==
-X-CSE-MsgGUID: GBuQTBi0T+mU+5n3TnY5xg==
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:26 -0800
+X-CSE-ConnectionGUID: pyTMWkCDTtiekHZGFTnT6A==
+X-CSE-MsgGUID: p+Itv+SWTxmGa0A2vEKLOw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13919928"
+   d="scan'208";a="13919945"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:24 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:49:25 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -76,9 +76,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v4 09/33] drm/ttm: Preallocate beneficial-order defrag pages outside the lock
-Date: Tue,  1 Dec 2026 15:48:51 -0800
-Message-Id: <20261201234915.3305331-10-matthew.brost@intel.com>
+Subject: [PATCH v4 15/33] drm/xe: Add xe_migrate_copy_defrag() for on-GPU defrag copies
+Date: Tue,  1 Dec 2026 15:48:57 -0800
+Message-Id: <20261201234915.3305331-16-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201234915.3305331-1-matthew.brost@intel.com>
 References: <20261201234915.3305331-1-matthew.brost@intel.com>
@@ -94,37 +94,37 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Defragmentation moves reallocate a BO's backing at the pool's beneficial
-order. On a fragmented system those high-order allocations frequently
-stall in direct reclaim/compaction, and they run under the BO dma-resv
-lock, holding up concurrent rendering. The defrag worker does not care
-how long the work takes; it only cares about minimizing locked time.
+Add xe_migrate_copy_defrag(), a copy helper for the upcoming page
+defragmentation path where a single BO has its backing reallocated at a
+more beneficial page order and its contents must be relocated from the
+old pages to the new ones entirely on the GPU.
 
-Add a preallocation bag so the expensive allocations can be hoisted out
-of the lock:
+The contents are relocated in up to two passes:
 
- - struct ttm_pool_prealloc carries beneficial-order pages preallocated
-   outside the lock; ttm_pool_prealloc_fill()/_fini() allocate and
-   release them. __ttm_pool_alloc() consumes them via ctx->prealloc.
- - Apply the requested cpu-caching to the bag pages during fill, so the
-   set_memory_*() cost is paid outside the lock too; consumed pages are
-   already cache-consistent and leftovers are restored to write-back on
-   free. Bag pages are never highmem so the kernel mapping is always
-   valid for set_memory_*().
- - Record the exact number of sub-optimal pages on the tt
-   (nr_suboptimal_pages) at populate time so a defrag pass can size its
-   prealloc precisely instead of guessing.
- - Once a defrag move exhausts the prealloc bag, harvest the remainder
-   of the old tt rather than entering reclaim under the lock, and flag
-   the tt sub-optimal so the driver re-queues it for a later pass.
+ - Data pass (always): copy the data pages verbatim. The pages are
+   mapped without the compression PAT, so the (possibly compressed)
+   bytes are copied as-is rather than being decompressed and
+   recompressed, and no CCS aux copy is appended.
 
-This keeps all reclaim/compaction stalls and cache mode changes out of
-the dma-resv critical section: lock-held time then tracks only the bytes
-actually copied.
+ - CCS pass (need_ccs): copy the CCS aux (compression) state. Both the
+   old and new data pages are mapped with the compression PAT so the
+   copy engine accesses the aux state indirectly, issuing one
+   indirect -> indirect XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
+
+The two passes are issued separately because they require opposite
+compression PAT settings on the data page mappings (cleared for the
+verbatim data copy, set for the indirect CCS access), which a single
+mapping cannot satisfy. Both passes run in order on the same migrate
+queue and are captured by the returned fence.
+
+The source pages are passed explicitly via an sg_table argument (the
+old, still populated backing) since they no longer match the BO's
+current backing. The boolean arguments to __xe_migrate_copy() are replaced
+by a single enum xe_migrate_copy_mode, since the copy variants are
+mutually exclusive.
 
 v4:
- - skip p->count check in ttm_pool_iter_defrag_exhausted (Sashiko, Niranjana)
- - Adjust nr_suboptimal_pages kernel doc (Niranjana)
+ - s/struct xe_migrate_copy_flags/enum xe_migrate_copy_mode (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -142,504 +142,264 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Assisted-by: LLM
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 244 +++++++++++++++++++++++++++++++--
- include/drm/ttm/ttm_bo.h       |  11 ++
- include/drm/ttm/ttm_pool.h     |  29 ++++
- include/drm/ttm/ttm_tt.h       |  18 +++
- 4 files changed, 288 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/xe/xe_migrate.c | 133 ++++++++++++++++++++++++++++----
+ drivers/gpu/drm/xe/xe_migrate.h |   8 ++
+ 2 files changed, 127 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 9e95e368ff82..7dcc79458b5e 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -97,6 +97,9 @@ struct ttm_pool_dma {
-  * Pages harvested (borrowed) from the old tt are free and do not count; once
-  * this drops to zero the allocator stops upgrading and harvests the remainder.
-  * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
-+ * @nr_suboptimal_pages: Number of pages backed below the pool's beneficial
-+ * order. Recorded by the pool allocator after populate; a defrag pass reads it
-+ * to size its out-of-lock preallocation exactly.
-  */
- struct ttm_pool_alloc_state {
- 	struct page **pages;
-@@ -105,6 +108,7 @@ struct ttm_pool_alloc_state {
- 	pgoff_t remaining_pages;
- 	enum ttm_caching tt_caching;
- 	s64 defrag_bytes_remaining;
-+	u32 nr_suboptimal_pages;
- };
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index 23575f9dc651..0f469942ae6e 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -1292,16 +1292,50 @@ static bool is_devmem(struct xe_bo *bo, struct ttm_resource *res)
  
- /**
-@@ -803,6 +807,7 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
- 	alloc->remaining_pages = tt->num_pages;
- 	alloc->tt_caching = tt->caching;
- 	alloc->defrag_bytes_remaining = 0;
-+	alloc->nr_suboptimal_pages = 0;
+ 	return true;
  }
- 
- /*
-@@ -868,7 +873,8 @@ static unsigned int ttm_pool_defrag_old_order(struct ttm_pool *pool,
-  * pages stay owned by the old tt until the move commits.
-  */
- static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
--				 pgoff_t off, struct ttm_pool_alloc_state *alloc)
-+				 unsigned int beneficial_order, pgoff_t off,
-+				 struct ttm_pool_alloc_state *alloc)
- {
- 	pgoff_t nr = 1UL << order;
- 	int r;
-@@ -903,6 +909,9 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
- 
- 	alloc->caching_divide = alloc->pages;
- 
-+	if (order < beneficial_order)
-+		alloc->nr_suboptimal_pages += 0x1 << order;
-+
- 	return 0;
- }
- 
-@@ -951,7 +960,8 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 		    round_down(off, bnr) + bnr <= num_pages)
- 			*suboptimal = true;
- 
--		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
-+		r = ttm_pool_harvest_page(old_tt, order, beneficial, off,
-+					  alloc);
- 		if (r)
- 			return r;
- 
-@@ -961,6 +971,173 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 	return 0;
- }
- 
-+unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool)
-+{
-+	return ttm_pool_beneficial_order(pool);
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_order);
-+
-+/*
-+ * Build the gfp flags used for the high-order, possibly reclaiming, beneficial
-+ * order page allocations, matching the in-line defrag alloc path.
-+ */
-+static gfp_t ttm_pool_prealloc_gfp(struct ttm_pool *pool)
-+{
-+	gfp_t gfp = GFP_USER;
-+
-+	/*
-+	 * No highmem: prealloc applies caching in bulk via set_pages_array_*()
-+	 * on the kernel mapping, so the pages must be permanently mapped.
-+	 */
-+	if (ttm_pool_uses_dma32(pool))
-+		gfp |= GFP_DMA32;
-+
-+	return gfp;
-+}
-+
-+/*
-+ * Apply a tt's cpu-caching to a batch of freshly system-allocated (write-back)
-+ * prealloc pages in one shot. @cpages is an unpacked array of @ncpages
-+ * individual 4K pages (the constituent pages of the mixed-order chunks, expanded
-+ * so set_pages_array_*() sees one entry per page), since the packed prealloc bag
-+ * holds multi-order chunks. Prealloc pages are never highmem (see
-+ * ttm_pool_prealloc_gfp), so their kernel mapping is valid. No-op for cached
-+ * pages and on non-x86. Returns non-zero if the caching change failed (the
-+ * caller drops the whole bag and falls back to in-line allocation).
-+ */
-+static int ttm_pool_prealloc_apply_caching(enum ttm_caching caching,
-+					   struct page **cpages,
-+					   unsigned int ncpages)
-+{
-+#ifdef CONFIG_X86
-+	if (!ncpages)
-+		return 0;
-+
-+	switch (caching) {
-+	case ttm_cached:
-+		break;
-+	case ttm_write_combined:
-+		return set_pages_array_wc(cpages, ncpages);
-+	case ttm_uncached:
-+		return set_pages_array_uc(cpages, ncpages);
-+	}
-+#endif
-+	return 0;
-+}
-+
-+/* Expand an @order chunk into its constituent 4K pages for bulk caching. */
-+static void ttm_pool_prealloc_stage_caching(struct page **cpages,
-+					    unsigned int *ncpages,
-+					    struct page *p, unsigned int order)
-+{
-+	unsigned int i, nr = 1u << order;
-+
-+	for (i = 0; i < nr; i++)
-+		cpages[(*ncpages)++] = p + i;
-+}
-+
 +/**
-+ * ttm_pool_prealloc_fill() - Preallocate beneficial-order pages outside any lock
-+ * @pool: The pool to allocate from.
-+ * @tt_caching: The requested cpu-caching for the pages allocated.
-+ * @pp: Prealloc bag to fill; @pp->order is set to the beneficial order.
-+ * @count: Number of beneficial-order chunks to attempt.
-+ *
-+ * Allocate up to @count beneficial-order chunks, parking them in @pp for a
-+ * later __ttm_pool_alloc() defrag move to consume under the dma-resv lock. May
-+ * sleep/reclaim freely as it runs unlocked. A short fill is fine: the pool
-+ * falls back to in-line allocation for the shortfall. DMA-alloc pools are not
-+ * supported (count stays 0). Returns 0 (release with ttm_pool_prealloc_fini()).
++ * enum xe_migrate_copy_mode - Mode for __xe_migrate_copy()
++ * @XE_MIGRATE_COPY_NORMAL: Regular copy of data (and CCS aux state if needed).
++ * @XE_MIGRATE_COPY_CCS_ONLY: Only copy the CCS aux state, aliasing the
++ * destination data mapping to the source (used when the data pages are shared
++ * between src/dst).
++ * @XE_MIGRATE_COPY_VRAM_RESOLVE: Decompression (VRAM -> system) resolve;
++ * always uses the compression PAT index for the data copy.
++ * @XE_MIGRATE_COPY_DEFRAG_DATA: Defrag move pass that copies the data pages
++ * between two distinct page sets (old @src_sg pages -> new pages) without
++ * touching the CCS aux state. The data pages are mapped without the
++ * compression PAT so the (possibly compressed) bytes are copied verbatim
++ * rather than being decompressed and recompressed, and no CCS aux copy is
++ * appended; the aux state is migrated separately by the
++ * @XE_MIGRATE_COPY_DEFRAG_CCS pass.
++ * @XE_MIGRATE_COPY_DEFRAG_CCS: Defrag move pass that migrates only the CCS aux
++ * state between two distinct page sets (old @src_sg pages -> new pages). The
++ * data blit is skipped (the data was copied by the
++ * @XE_MIGRATE_COPY_DEFRAG_DATA pass) and both the source and destination data
++ * pages are mapped with the compression PAT so the aux state is copied
++ * indirect -> indirect. The two defrag passes need opposite compression PAT
++ * settings, which is why they cannot be combined.
 + */
-+int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
-+			   struct ttm_pool_prealloc *pp, unsigned int count)
-+{
-+	unsigned int order = ttm_pool_beneficial_order(pool);
-+	gfp_t gfp = ttm_pool_prealloc_gfp(pool);
-+	struct page **cpages = NULL;
-+	unsigned int ncpages = 0;
-+	int r;
-+
-+	pp->pages = NULL;
-+	pp->order = order;
-+	pp->caching = tt_caching;
-+	pp->count = 0;
-+	pp->used = 0;
-+
-+	/* Nothing to gain without a beneficial order or for DMA-alloc pools. */
-+	if (!order || !count || ttm_pool_uses_dma_alloc(pool))
-+		return 0;
-+
-+	pp->pages = kvzalloc_objs(*pp->pages, count);
-+	if (!pp->pages)
-+		return 0;
-+
-+	/*
-+	 * Every chunk is a fresh write-back system page of @order that needs a
-+	 * caching change; collect their constituent pages into an unpacked
-+	 * scratch array and issue a single set_pages_array_*() after the fill.
-+	 * Cached tts need no change (and non-x86 handles caching at map time).
-+	 */
-+	if (IS_ENABLED(CONFIG_X86) && tt_caching != ttm_cached) {
-+		cpages = kvzalloc_objs(*cpages, (size_t)count << order);
-+		if (!cpages) {
-+			kvfree(pp->pages);
-+			pp->pages = NULL;
-+			return 0;
-+		}
-+	}
-+
-+	while (pp->count < count) {
-+		struct page *p = ttm_pool_alloc_page(pool, gfp, order, false);
-+
-+		if (!p)
-+			break;
-+
-+		pp->pages[pp->count++] = p;
-+		if (cpages)
-+			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-+							order);
-+	}
-+
-+	/*
-+	 * Apply the requested caching to every collected page in one shot. On
-+	 * failure the pages' caching is indeterminate, so drop the whole bag
-+	 * (freeing restores write-back) and let the consumer allocate in-line.
-+	 */
-+	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-+	kvfree(cpages);
-+	if (r) {
-+		unsigned int i;
-+
-+		for (i = 0; i < pp->count; i++)
-+			ttm_pool_free_page(pool, tt_caching, order,
-+					   pp->pages[i], false);
-+		pp->count = 0;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_fill);
-+
-+/**
-+ * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-+ * @pool: The pool the pages came from.
-+ * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by the tt.
-+ */
-+void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
-+{
-+	unsigned int i;
-+
-+	for (i = pp->used; i < pp->count; ++i)
-+		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-+				   false);
-+	kvfree(pp->pages);
-+	pp->pages = NULL;
-+	pp->count = 0;
-+	pp->used = 0;
-+}
-+EXPORT_SYMBOL(ttm_pool_prealloc_fini);
-+
- /**
-  * enum ttm_pool_iter_action - Outcome of a per-order allocation phase
-  * @TTM_POOL_ITER_FILL: A page (@it->p) was acquired; proceed to fill it in.
-@@ -991,6 +1168,7 @@ struct ttm_pool_alloc_iter {
- 	const struct ttm_operation_ctx *ctx;
- 	struct ttm_pool_alloc_state *alloc;
- 	struct ttm_tt *defrag_old_tt;
-+	struct ttm_pool_prealloc *prealloc;
- 	unsigned int beneficial_order;
- 	gfp_t gfp_flags;
- 	bool defrag_capped;
-@@ -1006,16 +1184,20 @@ struct ttm_pool_alloc_iter {
- };
- 
- /*
-- * Defrag move budget exhausted: the upgrade can make no further progress this
-- * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-- * entry.
-+ * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry: the
-+ * upgrade can make no further progress this pass. Snapshot @defrag_capped is
-+ * set only when a byte budget was in force at entry.
-  */
- static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
- {
-+	const struct ttm_pool_prealloc *pp = it->prealloc;
-+
- 	if (!it->defrag_old_tt)
- 		return false;
-+	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0)
-+		return true;
- 
--	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
-+	return pp && pp->used >= pp->count;
- }
- 
- /*
-@@ -1072,7 +1254,8 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
- 		return TTM_POOL_ITER_FILL;
- 
- 	it->order = harvest_order;
--	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order, off, it->alloc);
-+	r = ttm_pool_harvest_page(it->defrag_old_tt, it->order,
-+				  it->beneficial_order, off, it->alloc);
- 	if (r)
- 		return r;
- 
-@@ -1084,11 +1267,13 @@ static int ttm_pool_iter_reuse_old(struct ttm_pool_alloc_iter *it)
- 
- /*
-  * Acquire a single page for the current order, leaving it in @it->p (NULL on
-- * failure). Tries a same-order pool page, then a fresh system allocation. Fault
-- * injection can force the beneficial-order paths to "fail".
-+ * failure). Tries, in order: a beneficial-order page preallocated outside the
-+ * dma-resv lock (defrag), a same-order pool page, then a fresh system
-+ * allocation. Fault injection can force the beneficial-order paths to "fail".
-  */
- static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
- {
-+	struct ttm_pool_prealloc *pp = it->prealloc;
- 	struct ttm_pool_type *pt;
- 
- 	it->p = NULL;
-@@ -1103,7 +1288,18 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
- 		it->beneficial_order && it->order >= it->beneficial_order &&
- 		should_fail(&beneficial_order_fault_inject, 1);
- 
--	/* First, try to allocate a page from a pool if one exists. */
-+	/*
-+	 * Defrag move: consume a beneficial-order page preallocated outside the
-+	 * dma-resv lock instead of allocating one in-line (which may stall in
-+	 * reclaim/compaction). Falls through once the bag is empty.
-+	 */
-+	if (pp && !it->fail_beneficial && it->order >= it->beneficial_order &&
-+	    pp->used < pp->count) {
-+		it->order = it->beneficial_order;
-+		it->p = pp->pages[pp->used++];
-+		it->page_caching = it->tt->caching;
-+	}
-+
- 	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
- 	if (!it->p && pt && it->allow_pools && !it->fail_beneficial)
- 		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
-@@ -1183,6 +1379,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		.ctx = ctx,
- 		.alloc = alloc,
- 		.defrag_old_tt = restore ? NULL : ctx->defrag_old_tt,
-+		.prealloc = restore ? NULL : ctx->prealloc,
- 		.beneficial_order = ttm_pool_beneficial_order(pool),
- 		.page_caching = tt->caching,
- 		.allow_pools = true,
-@@ -1212,8 +1409,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
- 		/*
--		 * Out of defrag budget: harvest the rest of the old tt as-is and
--		 * stop (the tt is re-queued if the remainder is still
-+		 * Out of defrag budget/prealloc: harvest the rest of the old tt
-+		 * as-is and stop (the tt is re-queued if the remainder is still
- 		 * sub-optimal).
- 		 */
- 		if (ttm_pool_iter_defrag_exhausted(&it)) {
-@@ -1230,7 +1427,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		if (r == TTM_POOL_ITER_RETRY)
- 			continue;
- 
--		/* Acquire a page (pool / system) for this order. */
-+		/* Acquire a page (prealloc / pool / system) for this order. */
- 		ttm_pool_iter_acquire_page(&it);
- 		if (!it.p) {
- 			r = ttm_pool_iter_lower_order(&it);
-@@ -1262,6 +1459,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			alloc->defrag_bytes_remaining -=
- 				(s64)(1UL << it.order) << PAGE_SHIFT;
- 
-+		if (it.order < it.beneficial_order)
-+			alloc->nr_suboptimal_pages += 0x1 << it.order;
- 		it.alloc_count++;
- 	}
- 
-@@ -1326,6 +1525,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	/* Report the unused defrag budget back to the caller. */
- 	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
- 
-+	if (!ret)
-+		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
-+
- 	return ret;
- }
- EXPORT_SYMBOL(ttm_pool_alloc);
-@@ -1378,6 +1580,15 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 
- 			if (ret)
- 				return ret;
-+
-+			/*
-+			 * __ttm_pool_alloc() counts each freshly (re)allocated
-+			 * chunk against nr_suboptimal_pages, but a chunk whose
-+			 * backup copy was interrupted and is finished here
-+			 * resumes past that loop, so account for it directly.
-+			 */
-+			if (restore->order < ttm_pool_beneficial_order(pool))
-+				alloc.nr_suboptimal_pages += 1U << restore->order;
- 		}
- 		if (!alloc.remaining_pages) {
- 			ret = ttm_pool_apply_caching(&alloc);
-@@ -1387,11 +1598,16 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			kfree(tt->restore);
- 			tt->restore = NULL;
- 
-+			tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
- 			return 0;
- 		}
- 	}
- 
--	return __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-+	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, restore);
-+	if (!ret)
-+		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
-+
-+	return ret;
- }
- 
- /**
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 4ab67d6a926e..b473fdafc1cd 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -237,6 +237,17 @@ struct ttm_operation_ctx {
- 	 * @defrag_old_tt is set.
- 	 */
- 	s64 defrag_bytes_remaining;
-+	/**
-+	 * @prealloc: Pages preallocated outside the dma-resv lock for a defrag
-+	 * move. The pool allocator consumes these instead of allocating fresh
-+	 * beneficial-order pages under the lock, moving the (potentially
-+	 * reclaim/compaction stalling) high-order allocations out of the
-+	 * critical section. NULL means allocate in-line as usual. The pool
-+	 * silently falls back to in-line allocation for any shortfall. The
-+	 * allocator consumes it for beneficial-order chunks of any populate;
-+	 * drivers only set it for a defrag move.
-+	 */
-+	struct ttm_pool_prealloc *prealloc;
- 	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
-diff --git a/include/drm/ttm/ttm_pool.h b/include/drm/ttm/ttm_pool.h
-index 429f4f987a19..3f2e51151af9 100644
---- a/include/drm/ttm/ttm_pool.h
-+++ b/include/drm/ttm/ttm_pool.h
-@@ -81,6 +81,35 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		   struct ttm_operation_ctx *ctx);
- void ttm_pool_free(struct ttm_pool *pool, struct ttm_tt *tt);
- 
-+/**
-+ * struct ttm_pool_prealloc - Pages preallocated outside the dma-resv lock
-+ * @pages: Array of @count beneficial-order pages (or fewer if a fill fell
-+ *         short); each entry is the head page of a 1 << @order chunk.
-+ * @order: Page order of every preallocated chunk.
-+ * @caching: CPU caching applied to the pages, so leftovers can be restored
-+ *           to write-back before being freed.
-+ * @count: Number of valid entries in @pages.
-+ * @used: Number of entries already consumed by the pool allocator.
-+ *
-+ * Defrag pages are interchangeable, so only a count of beneficial-order chunks
-+ * is needed. ttm_pool_prealloc_fill() populates this outside the lock and
-+ * __ttm_pool_alloc() drains it; any unused tail is released by
-+ * ttm_pool_prealloc_fini().
-+ */
-+struct ttm_pool_prealloc {
-+	struct page **pages;
-+	unsigned int order;
-+	enum ttm_caching caching;
-+	unsigned int count;
-+	unsigned int used;
++enum xe_migrate_copy_mode {
++	XE_MIGRATE_COPY_NORMAL,
++	XE_MIGRATE_COPY_CCS_ONLY,
++	XE_MIGRATE_COPY_VRAM_RESOLVE,
++	XE_MIGRATE_COPY_DEFRAG_DATA,
++	XE_MIGRATE_COPY_DEFRAG_CCS,
 +};
-+
-+int ttm_pool_prealloc_fill(struct ttm_pool *pool, enum ttm_caching tt_caching,
-+			   struct ttm_pool_prealloc *pp, unsigned int count);
-+void ttm_pool_prealloc_fini(struct ttm_pool *pool,
-+			    struct ttm_pool_prealloc *pp);
-+unsigned int ttm_pool_prealloc_order(struct ttm_pool *pool);
-+
- void ttm_pool_init(struct ttm_pool *pool, struct device *dev,
- 		   int nid, unsigned int alloc_flags);
- void ttm_pool_fini(struct ttm_pool *pool);
-diff --git a/include/drm/ttm/ttm_tt.h b/include/drm/ttm/ttm_tt.h
-index 55c35bcf134d..6e82d0309b05 100644
---- a/include/drm/ttm/ttm_tt.h
-+++ b/include/drm/ttm/ttm_tt.h
-@@ -135,6 +135,13 @@ struct ttm_tt {
- 	enum ttm_caching caching;
- 	/** @restore: Partial restoration from backup state. TTM private */
- 	struct ttm_pool_tt_restore *restore;
-+	/**
-+	 * @nr_suboptimal_pages: Number of pages backed below the pool's
-+	 * beneficial order. Recorded by the pool allocator after populate; a
-+	 * defrag pass reads it to size its out-of-lock preallocation rounding
-+	 * up. Only relavent if TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
+ 
+ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 					   struct xe_bo *src_bo,
+ 					   struct xe_bo *dst_bo,
+ 					   struct ttm_resource *src,
+ 					   struct ttm_resource *dst,
+-					   bool copy_only_ccs,
+-					   bool is_vram_resolve,
++					   struct sg_table *src_sg,
++					   enum xe_migrate_copy_mode mode,
+ 					   bool intr)
+ {
++	bool copy_only_ccs = mode == XE_MIGRATE_COPY_CCS_ONLY;
++	bool is_vram_resolve = mode == XE_MIGRATE_COPY_VRAM_RESOLVE;
++	bool defrag_copy = mode == XE_MIGRATE_COPY_DEFRAG_DATA;
++	bool defrag_ccs = mode == XE_MIGRATE_COPY_DEFRAG_CCS;
+ 	struct xe_gt *gt = m->tile->primary_gt;
+ 	struct xe_device *xe = gt_to_xe(gt);
+ 	struct dma_fence *fence = NULL;
+@@ -1317,10 +1351,13 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 	bool src_is_vram = is_devmem(src_bo, src);
+ 	bool dst_is_vram = is_devmem(dst_bo, dst);
+ 	bool type_device = src_bo->ttm.type == ttm_bo_type_device;
+-	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe);
++	bool needs_ccs_emit = type_device && xe_migrate_needs_ccs_emit(xe) &&
++		!defrag_copy;
+ 	bool copy_ccs = xe_device_has_flat_ccs(xe) &&
+-		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo);
+-	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram);
++		xe_bo_needs_ccs_pages(src_bo) && xe_bo_needs_ccs_pages(dst_bo) &&
++		!defrag_copy;
++	bool copy_system_ccs = copy_ccs && (!src_is_vram || !dst_is_vram) &&
++		!defrag_ccs && !defrag_copy;
+ 
+ 	/*
+ 	 * For decompression operation, always use the compression PAT index.
+@@ -1331,6 +1368,12 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 			    xe_device_has_flat_ccs(xe) &&
+ 			    GRAPHICS_VER(xe) >= 20 && src_is_vram && !dst_is_vram);
+ 
++	/*
++	 * The defrag CCS pass migrates the aux state from the old pages
++	 * (@src_sg) to the new pages with both sides accessed indirectly, so
++	 * keep both src_is_pltt and dst_is_pltt set (no direct staging side).
 +	 */
-+	u32 nr_suboptimal_pages;
- };
++
+ 	/* Copying CCS between two different BOs is not supported yet. */
+ 	if (XE_WARN_ON(copy_ccs && src_bo != dst_bo))
+ 		return ERR_PTR(-EINVAL);
+@@ -1339,7 +1382,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		return ERR_PTR(-EINVAL);
  
- /**
-@@ -201,6 +208,17 @@ static inline bool ttm_tt_is_beneficial_order_failed(const struct ttm_tt *tt)
- 	return tt->page_flags & TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
- }
+ 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
+-		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo), 0, size, &src_it);
+ 	else
+ 		xe_res_first(src, 0, size, &src_it);
+ 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
+@@ -1348,7 +1391,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		xe_res_first(dst, 0, size, &dst_it);
  
-+/**
-+ * ttm_tt_suboptimal_pages() - Pages backed below the pool's beneficial order
-+ * @tt: The struct ttm_tt.
-+ *
-+ * Return: Number of pages a defrag move would (re)allocate at beneficial order.
-+ */
-+static inline u32 ttm_tt_suboptimal_pages(const struct ttm_tt *tt)
-+{
-+	return tt->nr_suboptimal_pages;
+ 	if (copy_system_ccs)
+-		xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
++		xe_res_first_sg(src_sg ? src_sg : xe_bo_sg(src_bo),
++				xe_bo_ccs_pages_start(src_bo),
+ 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
+ 				&ccs_it);
+ 
+@@ -1399,7 +1443,8 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		}
+ 
+ 		/* Add copy commands size here */
+-		batch_size += ((copy_only_ccs) ? 0 : emit_copy_cmd_len(xe)) +
++		batch_size += ((copy_only_ccs || defrag_ccs) ? 0 :
++			       emit_copy_cmd_len(xe)) +
+ 			((needs_ccs_emit ? EMIT_COPY_CCS_DW : 0));
+ 
+ 		bb = __xe_bb_new(gt, batch_size, usm, !fence && intr);
+@@ -1411,13 +1456,15 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		if (src_is_vram && xe_migrate_allow_identity(src_L0, &src_it))
+ 			xe_res_next(&src_it, src_L0);
+ 		else
+-			emit_pte(m, bb, src_L0_pt, src_is_vram, copy_system_ccs || use_comp_pat,
++			emit_pte(m, bb, src_L0_pt, src_is_vram,
++				 copy_system_ccs || use_comp_pat || defrag_ccs,
+ 				 &src_it, src_L0, src);
+ 
+ 		if (dst_is_vram && xe_migrate_allow_identity(src_L0, &dst_it))
+ 			xe_res_next(&dst_it, src_L0);
+ 		else if (!copy_only_ccs)
+-			emit_pte(m, bb, dst_L0_pt, dst_is_vram, copy_system_ccs,
++			emit_pte(m, bb, dst_L0_pt, dst_is_vram,
++				 copy_system_ccs || defrag_ccs,
+ 				 &dst_it, src_L0, dst);
+ 
+ 		if (copy_system_ccs)
+@@ -1426,7 +1473,7 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
+ 		bb->cs[bb->len++] = MI_BATCH_BUFFER_END;
+ 		update_idx = bb->len;
+ 
+-		if (!copy_only_ccs)
++		if (!copy_only_ccs && !defrag_ccs)
+ 			emit_copy(gt, bb, src_L0_ofs, dst_L0_ofs, src_L0, XE_PAGE_SIZE);
+ 
+ 		if (needs_ccs_emit)
+@@ -1513,7 +1560,64 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr)
+ {
+-	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, copy_only_ccs, false, intr);
++	return __xe_migrate_copy(m, src_bo, dst_bo, src, dst, NULL,
++				 copy_only_ccs ? XE_MIGRATE_COPY_CCS_ONLY :
++				 XE_MIGRATE_COPY_NORMAL, intr);
 +}
 +
++/**
++ * xe_migrate_copy_defrag() - Migrate a BO's backing to a reallocated page set.
++ * @m: The migration context.
++ * @bo: The buffer object being defragmented. Both @src and @dst belong to @bo.
++ * @src: The source TTM resource (the old backing).
++ * @dst: The dst TTM resource (the freshly reallocated backing).
++ * @src_sg: Scatter-gather table of the source (old) backing pages.
++ * @need_ccs: Whether the BO has CCS aux state that must be migrated too.
++ *
++ * Used by the defrag path where a single BO has its backing reallocated at a
++ * more beneficial page order. The contents are relocated from the old pages
++ * (@src_sg) to the new pages (the BO's current backing) entirely on the GPU,
++ * in up to two passes:
++ *
++ *  - Data pass (always): copy the data pages verbatim. The pages are mapped
++ *    without the compression PAT, so the (possibly compressed) bytes are copied
++ *    as-is rather than being decompressed and recompressed, and no CCS aux copy
++ *    is appended.
++ *
++ *  - CCS pass (@need_ccs): copy the CCS aux (compression) state. Both the old
++ *    and new data pages are mapped with the compression PAT so the copy engine
++ *    accesses the aux state indirectly, issuing one indirect -> indirect
++ *    XY_CTRL_SURF_COPY_BLT; the data blit is skipped.
++ *
++ * The two passes are issued separately because they require opposite
++ * compression PAT settings on the data page mappings (cleared for the verbatim
++ * data copy, set for the indirect CCS access), which a single mapping cannot
++ * satisfy. Both passes run in order on the same migrate queue.
++ *
++ * Return: Pointer to a dma_fence representing the last copy batch, or an error
++ * pointer on failure.
++ */
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs)
++{
++	struct dma_fence *fence2, *fence =
++		__xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				  XE_MIGRATE_COPY_DEFRAG_DATA, false);
++
++	if (IS_ERR(fence) || !need_ccs)
++		return fence;
++
++	fence2 = __xe_migrate_copy(m, bo, bo, src, dst, src_sg,
++				   XE_MIGRATE_COPY_DEFRAG_CCS, false);
++	if (IS_ERR(fence2))
++		dma_fence_wait(fence, false);
++	dma_fence_put(fence);
++
++	return fence2;
+ }
+ 
  /**
-  * ttm_tt_create
+@@ -1522,7 +1626,7 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+  * @bo: The buffer object to resolve
+  * @res: The reservation object
   *
+- * Wrapper around __xe_migrate_copy() with is_vram_resolve set to true
++ * Wrapper around __xe_migrate_copy() with XE_MIGRATE_COPY_VRAM_RESOLVE
+  * to trigger decompression if needed.
+  *
+  * Return: A dma_fence that signals on completion, or an ERR_PTR on failure.
+@@ -1531,7 +1635,8 @@ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res)
+ {
+-	return __xe_migrate_copy(m, bo, bo, res, res, false, true, true);
++	return __xe_migrate_copy(m, bo, bo, res, res, NULL,
++				 XE_MIGRATE_COPY_VRAM_RESOLVE, true);
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_migrate.h b/drivers/gpu/drm/xe/xe_migrate.h
+index 0bf94f5b388d..70451392e0a7 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.h
++++ b/drivers/gpu/drm/xe/xe_migrate.h
+@@ -11,6 +11,7 @@
+ struct dma_fence;
+ struct drm_pagemap_addr;
+ struct iosys_map;
++struct sg_table;
+ struct ttm_resource;
+ 
+ struct xe_bo;
+@@ -59,6 +60,13 @@ struct dma_fence *xe_migrate_copy(struct xe_migrate *m,
+ 				  bool copy_only_ccs,
+ 				  bool intr);
+ 
++struct dma_fence *xe_migrate_copy_defrag(struct xe_migrate *m,
++					 struct xe_bo *bo,
++					 struct ttm_resource *src,
++					 struct ttm_resource *dst,
++					 struct sg_table *src_sg,
++					 bool need_ccs);
++
+ struct dma_fence *xe_migrate_resolve(struct xe_migrate *m,
+ 				     struct xe_bo *bo,
+ 				     struct ttm_resource *res);
 -- 
 2.34.1
 
