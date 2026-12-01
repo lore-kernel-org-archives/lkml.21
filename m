@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796142513;
-	b=ldKDFyNu0vCdfjnJx79Bn2Y/pZ6BdOrZEnfCoGzU+x5e44m2g3O9yOJog+Bzo2PSfclH
-	 zzIIZyGjlf3L3QwcpFwcuYIcTjKxpJEzK5uLoTmVmaiAMolU0b+TUOFu54bI1IuFUewZ/
-	 wPCYVUtbwIcWUBoMRQJxlJAJJA6Uy+U2yMN6o+6IZdfONMBjmQBTeHxQTdabgGKtUlYc/
-	 dvnA0uKihLrF3edMsnkpDzKz+rxRoRZ4r07TfjaGiwuCpC9StNAJmkwYOXobnUcVUxZZr
-	 hd+VyrGN4qFa890HEQgGnVQDEQT8ggSkIieNZkLCt1lmN+8NbCx/kIeT81+2VllaZjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142513;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mu5QR16aeSELcnenQZe6shnkGcVDXAtjUU+zZTU/kqQ=;
-	b=p0D1lapU4qzOOqN1r1WvXVXyo6QFT6tIFXC3xBJfOQK9i7+7suQiujl6ETbflxRgT7Kd
-	 ZqTbWJkPgMuT7xo8DIArArxmgLCkFJcXAgFpHWN/cf0RAwqbHUIZXLusNIAO5N/7p/Ykt
-	 u/liFtSKsmLj6KvEO4KTrSj3q9HIjQA3HkteUJUAa2TlnXT4llTNVk0Rc9dYRRf9EvCj3
-	 Dfs9cjuaDiJJtClQrTBUvv+JgbkmFkQyzvLLhDCw4/7OYIJkHQWz3GpeHbgmkWo6Nebnh
-	 XAi52BMXCJrdmNLXDgr+bV9OERvRRMjpsCsUNiyJxFp+SXHzA2gRMYEZOUU6O0vfXcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+aHJIKJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2BF606A33E;
-	Tue,  1 Dec 2026 16:28:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+aHJIKJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142512;
-	b=CjvRFzeEr7aAqkrSlrHkWkYn1K/rtr8ADjdVbyQ89yp+bzAYmab9y49oISjjFpRtLj2V
-	 zDAHzCkjbZ/lu7m1Ji5AW6EHSSPp3bBCp/6QQem5oOrboRztQZk9VZ7W2FEStQjDUaHCq
-	 j1pd3wNFMxMNWZva7QEi9Y8v3KkjYOFqKIFCu7DNv4Wm9AvvaxBYf4mQoHD8MeS0xo46B
-	 FwZbzduQ4mZA6aMT7lJTrkCDQKpcc6OyuKQk6YR06TPcEA9xzS177m0nGm+tPicRGIFtV
-	 y2SYYcJF7iw6j763GRk4388HIs5a+tge4I4e7Iif7XZra3cefPxTwlH9AjoMWg7CtBw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142512;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mu5QR16aeSELcnenQZe6shnkGcVDXAtjUU+zZTU/kqQ=;
-	b=MthCfC/sBkYZI73bDZvcP8dizPFrNgTUtaIGRDEiwErKgOv39YHklJrOYjb/Hz+WioNg
-	 pgQZ9pDPsTcIteSK/exFROwfxjts7X/McLSHK+k0OL74i2AK4dVK5BLWXS4w+hS5WHUwZ
-	 bVarmTolxNwBuV1VhlUymPhXx/JGJqPwj/6G1UMZqoBywfj4ZtZTfWTtMGu/9SY/xH3LL
-	 O03tXOL/gkqON3k3Tz+wMPuqzWO+XHudRNKIqLObEqMB5jwCAr3NnRrUuwDHT1U03ZySq
-	 A+EB11O0jRfTM6kg0w9t332v5gmZV5DtgjGyCuEZEbrtD20JcmvoPspcg79YeJsewfQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796142542;
+	b=EUgnOMn7+NUIrVqVNGjWGYs1Ms1XTSq1Y3Z/UpxZkmDoWL647WOUJ1dIE9nr+tWWb3Jl
+	 bCu2C85wJDF0+RUpk2LnmcXURfZHu7dW7VRY1A47vAFtkKfsWAg6V2q0yym7t9KImUQl3
+	 WjT6j8AD42V5wnGvHKlAC5HjUlRIQhkqK+HsyeSFNJhlvfMyH8DQR2pExezg5JMc6ga48
+	 xj1B1QWdg1mlMz2wp4VY2cZxxWlSewBxbXqXccZ9qFnOaQ1kUcK7pO6I0+Lq1MqUPGJzy
+	 1gdSIFxCV7tzZTosI1oPmmFHGTRhFAhMvlbeQUKPFaDyYlTcwktI4cCj5fE4MvC+fiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
+	b=kwBcOE0goOGDJiFQ/ITcXg5Exg2HldM0ymuGA6/MhtDN3JI0UlC48ESbdxAXsVyaCbV/
+	 GImB1M86fVHMnc6za8QRfnnUWgqvFLVoURVshZqPnnyuEIWNbxHxu7BQKGTKH5b6EO8yr
+	 yA4VfW58d7o4ELdK05i3o2Tzb3V+jyD3fLFuCl+PSuGpZITxAyAjFtvhdrpy4eObz/aO+
+	 aIzFdxbkw0FY/mhPzu2RK574Pkc3LKvX3PqU9Ki9eSEXZTwXla7pXiLXVLq1wd0rrTket
+	 maQmTfFMHxioEV8Jk80SEh/TLtM6UZqa2s1QLZ7zi0EBt73o/kQSve3HOiYddZXMqlg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ursulin.net;
+	spf=pass smtp.mailfrom=ursulin.net;
+	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=N92dHW8p;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 928271F00931;
-	Tue,  1 Dec 2026 16:28:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142512;
-	bh=mu5QR16aeSELcnenQZe6shnkGcVDXAtjUU+zZTU/kqQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Z+aHJIKJ1YWF7fVO8yNlQKAL1Zxf34Ym+5osjm/RBw0p1q0WFXtmt0cPXyHLAm62T
-	 m1SWdvDKwL7rLU7TlulRy2YWBZRtBsDP9h5CsMaPZnps3SJMn/u13wnsiJ5xBCMkZI
-	 ekOF9ukvkPZRHVFGELEvPCbsZJ3xHb9xd+0DJEbnwWSlZ4VmelcvrH64QRY4zlIt15
-	 UlFsDyJqZ38KULQ7MOjapG6aJsD9mOimMpHKAoPuZ8UBhpZ0rIKvmEYX3yAI+CM91t
-	 kouTy2/DDqxRB9r44pj+hVXTXybZJGo+5/Vcof90HTTV1knqiYPsbxx/oYGZwG62SV
-	 qP/9k08SrFB3A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 191934EEA8;
-	Tue,  1 Dec 2026 16:28:10 +0000 (UTC)
-From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Date: Tue, 01 Dec 2026 17:28:10 +0100
-Subject: [PATCH] reset: gpio: Keep reset-gpio device under the GPIO
- controller device
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E7B606A337
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:29:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E7B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=N92dHW8p
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-492f0a1b685so8667500f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 08:29:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ursulin.net; s=google; t=1796142540; x=1796747340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
+        b=N92dHW8pZ5je5+W/e/cOdLJSX4OvciJQldtWOBrrdViuq8KloNxHQ2D8AdNZi1W2ci
+         z/RhzC9r4tfKL2yWbbIEFeEBU1hmyUKR9bKPa6nwmuE+K/TFQdL+P+fnZ3CbpyZV+UIq
+         1+0G1UCV24Pf1LDhVf1Ov8o90nMMJzGdwrufoUOGWUOpECrK75tVVzz9c5hOcvrIoio4
+         f6iZeI4xSs0866BHNJ9OhinCGpMNjaW8z4p5ImPA08ki3RqfXz4rPDf0LB37lHHI8uyo
+         ADyj5cvP/YrN8YBYgQsm7xaZC6vtsFUgr9rLtKp4SgsLzLTrjTiNUK+/VXm223mFA0IG
+         lxGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796142540; x=1796747340;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9Js5o51dG5LtKrq2hStADtn2jeIXUbSmrwTpbVtP/Rc=;
+        b=jhfurNUWBkgn44Cr5RnbF0yDVKtWqhr0UGsf1n49577yubmh2N4SDKB2UIBkCDRv4q
+         MlGItAJstbWqI4Ng5+JeU51FFTrtJ0ftHNUbAq9n0jyKJBLJyIauEAmszMIKWl8XCIDv
+         89uaOVgmE435in6LZ7gYAhRi6oRIImGrf3nSZyH2GJvpKyL/wz/SHF7BKFG7rIfGHCwO
+         bG5L80UIzp3IAHx8HzVCJWiDlwNVMFVim3iCoJ11Ls72zGAjrINxsgudp1Pm2JJyInmX
+         1jBn3kAW8P7SWRgZk0fihthdfwuv3SsjJtZ27yVzm+Lb3YRvl97jHpC0RigsmyiBRnBX
+         yKLg==
+X-Forwarded-Encrypted: i=1; AL+hErFyQy2LSwPu5QFHloc2BPAfZq4POyExe9s5JUYQnSt7A1lvGl9s6FlUMyMlmePgrsu4i8TP0y1PG+VD7WA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iu5bWHfwINJ562UPfaGOWoRxVF1dDOgytQoXguXHg4vRpl6Xy
+	nUjbw464bzSBVoWDkdKIs3wNuX32t/hZ++FGqFF2QfV1ARqOghk9t4GDMSt1FO/Y2tY=
+X-Gm-Gg: AZFdTZcs5nHkNp3Z+mnYRkRlaqVFXIia0S54xlrbggOGREbyqHIMRjF28psUqJTPl2r
+	1bOtAAiXa1z86t+4Lds29NixsHvtfTRNXuSzOB5BuwIGMQqAYVfJylDG3fvtavwyu+Oib3SGYha
+	hTVFGGJcaMBu1YyNHFEtsxxkW6UMTjMZzx/Zpu6u/3aMSSx77Kl5rpZf7W++S9zeuOcqmgMH0p9
+	feQWm25hlwAtPhQzKiBSk+6zSgMABlg7Y8hdcTTBMO7pq4jpPZKNFdP/fGrdqPT96D0yreQvIHM
+	0g93c90xOXA3CgmvEcvnW2fxQgkX3P0WO+01lZiLOsmm0WuFszjW8XBZspZIqNBd2eCHuEXZUZg
+	b6bVwup5QJ4CIbCUiFO1iDDz0dMsgapXX9GOg1rG6+1vfvXO+ieA4yBkRi4JVyv3WCnEA3d7YNc
+	Mra/jP86JnxVS042KxmvizhNdnF/jBoNMk1bAO1vbWA3a8/C+eA+cn3dBSwwbDq+r9RAzcDRXJU
+	z5MQmbMhOyrnlC/x/zEkwEYoNFgpIn9/VoTI3ELDo457dzxg3GvfbOIg9wt3O7cLlKU2Uy+zg8X
+	YAMGBRIZuyiOw6P2XCBDwSJ7ObN+Vei7Lz6sc6rEU4tH
+X-Received: by 2002:a05:6000:4a15:b0:4ab:97ca:c110 with SMTP id ffacd0b85a97d-4abb2ecfb9dmr72251941f8f.27.1796142539733;
+        Tue, 01 Dec 2026 08:28:59 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm71646083f8f.10.2026.12.01.08.28.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:28:59 -0800 (PST)
+Message-ID: <39c6db02-b9c0-4542-bb71-da0ca3efc166@ursulin.net>
+Date: Tue, 1 Dec 2026 16:28:58 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,121 +92,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-reset-gpio-parent-devlink-v1-1-5195e8b377c4@pm.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTvQCbGgVxEXafu3jkoaJrEIp
- Xc36vJbvLdRhikynZuNDKtmXWKFHBoabiHOYB2rybWuE9cKGzIKz0kXTsEQC49Ynxof7HsRf/L
- SheNEtU+GSd+/9+X6d371dwzlO6R9/wBJsEjFfQAAAA==
-X-Change-ID: 20261201-reset-gpio-parent-devlink-4b1149416a5f
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-gpio@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142489; l=3944;
- i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=Jy6Qj+Svj+2We+FjyYmBKbYbZonWWIMReoQ3bWKkhvs=;
- b=WOL9RDNOC3UAKzNBPBqXNaMpwFF9S0e626TH1HGGk2xSyx3+Qh3O9/cCnINbnJRZ9zHhR23UN
- EGsPRhQTsIPAsTWm1Lo2R8xKARP5jn2B/0Dv5tdT5mh8nLXi3WK4t7z
-X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
- pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
-X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
- auth_id=1710
-X-Original-From: Birk Skyum <birk.skyum@pm.me>
-Reply-To: birk.skyum@pm.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/panthor: Skip job dependencies when we can
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261201-panhtor-dep-skip-v1-1-432f313dea0f@collabora.com>
+ <e8831f94-a948-41c0-83c2-6e006731493a@ursulin.net>
+ <20261201171438.504a0ccd@fedora1.home> <20261201172039.00326c32@fedora1.home>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261201172039.00326c32@fedora1.home>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Birk Skyum <birk.skyum@pm.me>
 
-reset-gpio auxiliary devices are persistent subsystem devices that are
-never removed, but they are created as children of the GPIO device
-(gpiochipN). That GPIO device is unregistered whenever the GPIO
-controller's driver unbinds and recreated when it binds again.
+On 01/12/2026 16:20, Boris Brezillon wrote:
+> On Tue, 1 Dec 2026 17:14:38 +0100
+> Boris Brezillon <boris.brezillon@collabora.com> wrote:
+> 
+>> On Tue, 1 Dec 2026 14:11:23 +0000
+>> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+>>
+>>> On 01/12/2026 13:58, Boris Brezillon wrote:
+>>>> If a job is passed a dependency that's coming from the same queue the
+>>>> job is targeting, we can get rid of the dependency because of the
+>>>> implicit serialization provided by the queue. This will allow us to take
+>>>> benefit of the pipelining provided by the ring buffer (no extra
+>>>> MCU <-> CPU round-trip to have the job pushed to the ring buffer).
+>>>>
+>>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+>>>> Cc: Xianzhong Li <xianzhong.li@nxp.com>
+>>>> ---
+>>>> Some recent effort to improve job pipelining [1] showed that the
+>>>> MCU <-> CPU round-trip that lets us signal job fences adds a
+>>>> non-negligible overhead, and this problem seems to be easier and
+>>>> more systematically fixed if it's addressed at the KMD side, so
+>>>> here's a patch doing exactly that.
+>>>>
+>>>> [1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
+>>>> ---
+>>>>    drivers/gpu/drm/panthor/panthor_drv.c | 41 +++++++++++++++++++++++++++++++++++
+>>>>    1 file changed, 41 insertions(+)
+>>>>
+>>>> diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
+>>>> index dc8d0191aef4..cfffb9e2dec8 100644
+>>>> --- a/drivers/gpu/drm/panthor/panthor_drv.c
+>>>> +++ b/drivers/gpu/drm/panthor/panthor_drv.c
+>>>> @@ -7,6 +7,8 @@
+>>>>    #include <asm/arch_timer.h>
+>>>>    #endif
+>>>>    
+>>>> +#include <linux/dma-fence-array.h>
+>>>> +#include <linux/dma-fence-chain.h>
+>>>>    #include <linux/list.h>
+>>>>    #include <linux/module.h>
+>>>>    #include <linux/of_platform.h>
+>>>> @@ -591,6 +593,40 @@ panthor_submit_ctx_push_fences(struct panthor_submit_ctx *ctx)
+>>>>    	}
+>>>>    }
+>>>>    
+>>>> +static bool can_skip_dep(const struct drm_sched_job *job, struct dma_fence *fence)
+>>>> +{
+>>>> +	if (!fence)
+>>>> +		return true;
+>>>> +
+>>>> +	/* This fence comes from our queue, and the serialization happening at
+>>>> +	 * the queue level makes it so we can skip the CPU wait.
+>>>> +	 */
+>>>> +	if (fence->context == job->entity->fence_context ||
+>>>> +	    fence->context == job->entity->fence_context + 1)
+>>>> +		return true;
+>>>> +
+>>>> +	if (dma_fence_is_chain(fence)) {
+>>>> +		dma_fence_chain_for_each(fence, fence) {
+>>>> +			if (!can_skip_dep(job, dma_fence_chain_contained(fence)))
+>>>> +				return false;
+>>>> +		}
+>>>> +
+>>>> +		return true;
+>>>> +	} else if (dma_fence_is_array(fence)) {
+>>>> +		struct dma_fence *sub_fence;
+>>>> +		u32 index;
+>>>> +
+>>>> +		dma_fence_array_for_each(sub_fence, index, fence) {
+>>>> +			if (!can_skip_dep(job, sub_fence))
+>>>> +				return false;
+>>>> +		}
+>>>> +
+>>>> +		return true;
+>>>> +	}
+>>>> +
+>>>> +	return false;
+>>>> +}
+>>>> +
+>>>>    /**
+>>>>     * panthor_submit_ctx_add_sync_deps_to_job() - Add sync wait operations as
+>>>>     * job dependencies.
+>>>> @@ -637,6 +673,11 @@ panthor_submit_ctx_add_sync_deps_to_job(struct panthor_submit_ctx *ctx,
+>>>>    				return ret;
+>>>>    		}
+>>>>    
+>>>> +		if (can_skip_dep(job, fence)) {
+>>>> +			dma_fence_put(fence);
+>>>> +			continue;
+>>>> +		}
+>>>> +
+>>>>    		ret = drm_sched_job_add_dependency(job, fence);
+>>>>    		if (ret)
+>>>>    			return ret;
+>>>
+>>> Alternatively you could do:
+>>>
+>>>     dma_fence_unwrap_for_each(..)
+>>> 	drm_sched_job_add_dependency(..)
+>>>
+>>> And no can_skip_dep would be required.
+>>
+>> Yeah, I guess unwrapping things before adding deps works too and avoids
+>> open-coding the is-this-the-same-queue logic. Thanks for the suggestion.
+> 
+> It's a bit of shame those are not eliminated before being inserted in
+> the Xarray, but that's good enough for me.
 
-On a Lenovo Yoga Slim 7x (X1E80100), the WSA884x speaker amplifiers
-share reset GPIOs on the LPASS LPI pin controller. Because that
-controller depends on clocks supplied by the audio DSP, it unbinds and
-rebinds whenever the ADSP restarts (such as after crash recovery,
-driver reload, or resuming from hibernation). The reset-gpio auxiliary
-devices are then left attached to the deleted GPIO device, subsequent
-probes fail with "really_probe: driver_sysfs_add failed", the speakers
-never acquire their reset line, and the sound card cannot return.
+I cannot guarantee I am not forgetting some gotcha, but from the top of 
+my head I can't remember a reason why we couldn't do that. On balance 
+it's probably cheaper to do it straight away. Send a patch? :)
 
-Parent the reset-gpio auxiliary device under the GPIO device's parent
-(the GPIO controller device, which persists across driver unbind/rebind)
-when available, and add a DL_FLAG_AUTOPROBE_CONSUMER device link to it
-so the reset-gpio driver unbinds with the controller and probes again
-once it returns. Tested on a Lenovo Yoga Slim 7x across ADSP reloads
-and five consecutive hibernation cycles.
+Regards,
 
-Fixes: 46dae84a90f9 ("reset: make the provider of reset-gpios the parent of the reset device")
-Signed-off-by: Birk Skyum <birk.skyum@pm.me>
----
- drivers/reset/core.c | 28 +++++++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 38e189d04..09bb7784c 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1015,7 +1015,7 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	struct property_entry properties[3] = { };
- 	unsigned int offset, flags, lflags;
- 	struct reset_gpio_lookup *rgpio_dev;
--	struct device *parent;
-+	struct device *gdev_dev, *parent;
- 	int ret, prop = 0;
- 
- 	/*
-@@ -1070,9 +1070,20 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	}
- 
- 	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
--	parent = gpio_device_to_device(gdev);
-+	gdev_dev = gpio_device_to_device(gdev);
- 	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
--	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
-+	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", gdev_dev->fwnode, offset, lflags);
-+
-+	/*
-+	 * The reset-gpio device is never removed, but the GPIO device goes
-+	 * away whenever the GPIO controller's driver unbinds, for example the
-+	 * LPASS pin controller when the audio DSP restarts. A reset-gpio
-+	 * device left under the old GPIO device can never bind again
-+	 * ("driver_sysfs_add failed"). Put it under the device that provides
-+	 * the GPIO controller instead, which stays, and link it to that
-+	 * device below so it follows the controller's driver.
-+	 */
-+	parent = gdev_dev->parent ?: gdev_dev;
- 
- 	/* Not freed on success, because it is persisent subsystem data. */
- 	rgpio_dev = kzalloc_obj(*rgpio_dev);
-@@ -1097,6 +1108,17 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	if (ret)
- 		goto err_del_swnode;
- 
-+	/*
-+	 * Unbind when the GPIO controller's driver unbinds and probe again
-+	 * when it is back, so the reset controller never holds GPIO
-+	 * descriptors of a removed chip.
-+	 */
-+	if (parent != gdev_dev &&
-+	    !device_link_add(&rgpio_dev->adev.dev, parent,
-+			     DL_FLAG_AUTOPROBE_CONSUMER))
-+		pr_warn("Failed to link reset-gpio device %s to its GPIO controller\n",
-+			dev_name(&rgpio_dev->adev.dev));
-+
- 	reset_gpio_add_devlink(fwnode, rgpio_dev);
- 	list_add(&rgpio_dev->list, &reset_gpio_lookup_list);
- 
-
----
-base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
-change-id: 20261201-reset-gpio-parent-devlink-4b1149416a5f
-
-Best regards,
---  
-Birk Skyum <birk.skyum@pm.me>
-
+Tvrtko
 
