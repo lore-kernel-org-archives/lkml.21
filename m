@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118645;
-	b=1I70vil68tgyD7JRWWOcKKe+cwMOo3WMGVlwESETqfinuxCasmKOrKRL+KVSK3jEfoPO
-	 uQdfnkTTUNuC7xlYoP1QRTkZfR2tCWTaBmO4csKd2Iiom2I7q84ApJkE7DWQ5/PgVmth0
-	 Hx1MtXeNzISXtrix+iJXEoQlOlYhocAbTlSzwPUOERUs/GKdSESnCFT6E/eKhc7q7Xd9s
-	 P/qfPuSQ0oqp0R22QOG4lq+nohaOM14YjrX2ARuwoynOkTFSoPNcxNVFkw/N7EXHzX7io
-	 +Eqets+m1C9iaLoNIaauvmXI713/hftIHu6VB3eJcmYO3Q08JChuEbhS0BQUbNbKSPA==
+	t=1796118682;
+	b=IrDU4DMtEYVxVWQGn7A97H2BNrOMErxmzzYat5yUi866UPCRXfNnZlcVNztOWu8j72az
+	 bFgi1EbtP+YTUvVsoB+Zu/mVHrQ8z1WEYWHw3Ck7TK0RbSKLfJ7gZSs3KH3di7B8sJbHl
+	 7irr1sdI2NBdCzb7Jp8i+z84AIzfdIzUaxwbTtDHNmGkfCCj0vacMIHpFZRUhswuY+HlN
+	 J+6+m8oYpqU0z+YHUmrAdSeIA6I8O6m3exHfiQ6Ljw7ZzCHIPu4p3gcAjQ5OaCxczMQ5R
+	 ohHbs45o3J20mh5yymn2CRl9RspI/LhSFmz0ivem713gyh7iGdUbEYvYOlUZ5K2AKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118645;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	b=lAgOhuAo+zKikgV3JlYm/cTy/H/rlepk27MzHqhgy7FD391ihUCOtVbbV/4B2k4MAP02
-	 tlTjSX2V5hSdZp8R1PTrn0pSed6+lfJqalaDqb87uh7M4SNwaU6nTVh7QRBTxSvWTR/AJ
-	 uTJT+aFz50O2d/pq7krCTPkSDtMj71RjH9nYvpEhIfwDytPg9JlgPO9AvQqBaKRDknwde
-	 yieeaZVRUNH9etn5Qdrp7AgJrplvY2KcrdfvpYawjtU0Fqs+P57APfz5cnkF6PggpNxNm
-	 PUviDMnr8xVrv/UnZxakoWOeTOBKeHrDqyiIlCXE51cy6JYdVq2sLvTkXKM08lfYuwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118682;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vU9CTCvhqlGJ7GMZlQvEpEUoB6YJMF+mQHYBusW5DgI=;
+	b=239kjb+a5tiMHWzkeGiaXaNg3n2i4Vpi/H319PYOL/naP0ZvFLvfq4dqM1l1+UWDgmIt
+	 9B1L8dsyvC5uDj234refP7bQY0iKph6hNjnyqT/QZqVLMnBrVnbHL4Yi4Qok7ptfSt+WK
+	 bQwXDXAz5ivcMMeWaM7wJawFsFNgD04gXlo/33zKlvxuFwhqMBR0bhNimLRCxoB0wX0Jn
+	 0ZYpZ4/jmg9jCamk+01GwkD9i8ik9yiKFttrezh0p6S57Yf0YJuSk1l4QMzTuxLBoDk7p
+	 YdlgZfCEKTZam3eP18uxNErQ0WtQU/Hn2oUAMSxO/rwmQrO5Pv9qQ4viOqtln7BkwDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zknx/+xC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="V/87kurY";
+	arc=none smtp.remote-ip=91.218.175.81
+Received: from mta0.migadu.com (out-81.mta0.migadu.com [91.218.175.81])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5831D606A336;
-	Tue,  1 Dec 2026 09:50:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFED606A339
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FFED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zknx/+xC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39DED1F0089A;
-	Tue,  1 Dec 2026 09:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118645;
-	bh=2RZ4jW9Pf6Wvz3bN+pSkmF5xdNjWG49VEoFrHXlNkOo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Zknx/+xC+706QKS3oU13ryhXFzL/hmDzNXh7Xz/fIno7EDnQ/VRbNEifFK71hi713
-	 5wKLLw8akK3CU0Zvcxwt+3r7ruR8w7z6ATHfJ0l2wMM4dKW+tJy8txxOVSS7ugNtTN
-	 P/GGJmbzwpiQIa+42lYR8liplQh+rC52AnBTS35FkpXodaqyezJ9H4eeUhDhs1g6C/
-	 b5Ldep92ml+oTTxAeykIjH1RC/4LTTyspLzcvkao7n3Pi5z8ngF6YOZ6q5TTKCTXfX
-	 Vm32FaFo9n1vCPSBF5VlA4RTPEb2A0tX5KOd4i/+AVolE9AEp3kRUuH9I/tjcDLvLL
-	 bOBAtXbOgQJzg==
-Message-ID: <6184ffbb-e4db-4ee3-8078-c178079fa866@kernel.org>
-Date: Tue, 1 Dec 2026 10:50:37 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=V/87kurY
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=TeG/ragKnEJvXhxl+BMqy8hy77tOW6AmaxiFKHpUWLU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118678; v=1; x=1796723478;
+ b=V/87kurYCVmpE6Ql0dEm6UC+dSsrNnu78aoVc0xoT6BHTObCsRPj94qeWkMZCI+Ju8kJ5VR2
+ V8PQf02S35AxiG8n5PpfAxp0hCvNWGI95rRgl/11vNTLpA6xJZxkC1LVZsBoT5wKm8sbSP5BozL
+ 49nhR3iB1DoxiAYTpZPQAT7s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e47258469b381997;
+	Tue, 01 Dec 2026 09:51:18 +0000
+X-Mizu-Trace-ID: e47258469b381997
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	yangtiezhu@loongson.cn
+Cc: hengqi.chen@gmail.com,
+	guodongtai@kylinos.cn,
+	bpf@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/6] LoongArch: BPF: Add private stack, exceptions, large stack and arena support
+Date: Tue,  1 Dec 2026 01:51:00 -0800
+Message-ID: <20261201095106.468000-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,80 +67,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 5/5] MAINTAINERS: Add entry for SpacemiT timer
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- =?UTF-8?B?RnLDqWTDqXJpYyBNYWjDqQ==?= <frederic.mahe@cirad.fr>,
- Iker Pedrosa <ikerpedrosam@gmail.com>, Anand Moon <linux.amoon@gmail.com>
-References: <20261201-spacemit-soc-timer-v4-0-738bd5a1f8ec@linux.spacemit.com>
- <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261201-spacemit-soc-timer-v4-5-738bd5a1f8ec@linux.spacemit.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 01/12/2026 07:01, Troy Mitchell wrote:
-> Add a maintainer entry for the SpacemiT K1/K3 timer binding and
-> clocksource driver.
-> 
-> Tested-by: Frédéric Mahé <frederic.mahe@cirad.fr> # BPI-F3
-> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-> Tested-by: Anand Moon <linux.amoon@gmail.com>
-Really, what was tested here?
+From: George Guo <guodongtai@kylinos.cn>
 
-Best regards,
-Krzysztof
+This series adds the following features to the LoongArch BPF JIT:
+
+  - private stack
+  - 2 KiB of stack for programs, the same as on x86-64 and arm64
+  - exceptions (bpf_throw)
+  - sign-extending loads from arena (BPF_PROBE_MEM32SX)
+  - atomics on arena pointers (BPF_PROBE_ATOMIC)
+
+The series is based on 7.4-rc5 with the following patches applied:
+
+  1. My 1 fix patch:
+     LoongArch: BPF: Fix the offset of stptr.w and stptr.d stores
+     https://lore.kernel.org/loongarch/20261118071444.10258-1-dongtai.guo@linux.dev/
+
+  2. Tiezhu's 1 optimization patch:
+     LoongArch: BPF: Optimize doubleword loads with ld.d and ldptr.d
+     https://lore.kernel.org/loongarch/20261118081201.10498-1-yangtiezhu@loongson.cn/
+
+  3. Tiezhu's 4 feature patches:
+     LoongArch: BPF: Support instructions array, indirect jumps and calls
+     https://lore.kernel.org/loongarch/20261123043907.20225-1-yangtiezhu@loongson.cn/
+
+"LoongArch: BPF: Allow programs 2 KiB of stack" needs the stptr fix:
+stack stores beyond the signed 12-bit offset range use stptr.{w/d}.
+
+With this series, the following tests passed on a Loongson-3C6000:
+
+  $ sudo ./test_progs -t exceptions
+  Summary: 1/119 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -a verifier_large_stack
+  Summary: 1/17 PASSED, 1 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t tailcalls
+  Summary: 1/43 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t struct_ops_private_stack
+  Summary: 1/4 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t verifier_ldsx | tail -1
+  Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t arena_atomics | tail -1
+  Summary: 1/11 PASSED, 0 SKIPPED, 0/0 FAILED
+
+  $ sudo ./test_progs -t libarena | tail -1
+  Summary: 2/43 PASSED, 0 SKIPPED, 0/0 FAILED
+
+The skipped verifier_large_stack test only runs without large stack
+support.
+
+libarena also needs commit 27f2cf406a35 ("selftests/bpf: libarena: Raise
+arena spinlock CPU limits") from bpf-next, since CONFIG_NR_CPUS is 2048
+by default on LoongArch.
+
+The struct_ops_private_stack, arena_atomics load-acquire/store-release
+and libarena parallel tests, the arena tests in verifier_ldsx and the
+"private stack: two frames of 2048 bytes" test in verifier_large_stack
+are not enabled for LoongArch in mainline yet. They were enabled locally
+for these runs, and the selftests patches will go to bpf-next once this
+series is merged.
+
+Changes since v3:
+  - Move "Allow programs 2 KiB of stack" before "Add support for
+    exceptions", so that the exception frame changes are added only
+    once in jit_save_area_size() (Tiezhu).
+  - Patch 3: save and restore $s7 and $s8 for the exception boundary
+    and callback programs, since bpf_throw() skips the epilogues of the
+    C functions it unwinds (Sashiko).
+  - New patch 5: consolidate the five zero-extensions of src in
+    emit_atomic_rmw() into one, as a no-op preparation for patch 6
+    (Tiezhu).
+  - Patch 6: keep only the arena atomics changes.
+  - Test the arena atomics with LAMCAS and SCQ reported by the CPU under
+    KVM, instead of forcing them on in cpu_probe_common().
+  - Rebase onto 7.4-rc5.
+
+v3: https://lore.kernel.org/loongarch/20261126034048.7370-1-dongtai.guo@linux.dev/
+v2: https://lore.kernel.org/loongarch/20260702022322.51033-1-dongtai.guo@linux.dev/
+
+George Guo (6):
+  LoongArch: BPF: Add support for private stack
+  LoongArch: BPF: Allow programs 2 KiB of stack
+  LoongArch: BPF: Add support for exceptions
+  LoongArch: BPF: Add support for signed arena loads
+  LoongArch: BPF: Consolidate zero-extension in emit_atomic_rmw()
+  LoongArch: BPF: Add support for arena atomics
+
+ Documentation/bpf/bpf_design_QA.rst |  13 +-
+ arch/loongarch/include/asm/inst.h   |   4 +
+ arch/loongarch/net/bpf_jit.c        | 421 ++++++++++++++++++++++++----
+ arch/loongarch/net/bpf_jit.h        |   1 +
+ 4 files changed, 386 insertions(+), 53 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: ee451ad20d651112f42e66d7ba6fa4242b124fb4
+prerequisite-patch-id: 403cb992a7f660379bedce79e3068f1bc6facf05
+prerequisite-patch-id: 221fa3fc56a55b9a7462ae7b21330a660240c8d2
+prerequisite-patch-id: 08e033b51cefbf1d41f2e5325d591ff900ab81ef
+prerequisite-patch-id: ffd6050832069f626c1f55492f0a1898137f6aa4
+prerequisite-patch-id: 25f0b3ea5219dfd0676bdf22466453f2bf5dd5ea
+-- 
+2.53.0
+
