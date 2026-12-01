@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158515;
-	b=Bv+1OLXwYw/By6Bq7xhr58fAxpzoBC/CBcCLUc0EIJNFnTpdsuyqPzW2FQbNGM7CsQA5
-	 0RvLlzkWRLne+FhwXXd/ACgYlTZOheMPe6YGNVxtLPL7N/tPyCBRUJcuzOzS5Y3tMx0vR
-	 ULRcL1t0G/5kl/c5IKYQYW5iWt7NaA8wHvgcBRRPw7hllAmfKQge9tXO7EybYW+DOBHCK
-	 V2G2zsQQYTa0pLD4G2Cths8FqZV4tgJSOAu0ddD0B1oxmpIza6kY8HyqJ96Wm8iU/2dSt
-	 zGkrvU1tNQxwBfh45h/LtIzxSYqEfL7W9g9wV+dg/uMznzQZu3Qef0EFvStfdksDbUg==
+	t=1796158578;
+	b=4RZ8zdRxxOHelODV8UNYIRxUXu25f2hdag40Evw4YtVsAeEMSeLNsMe5u/k/PPxBEhRF
+	 V7FHwAA5sdB77NGRdx/VC1yFwk2OUTVnWx/UwBQykvysyMtikrcijQ/ilUpweQb8FjAtx
+	 oOP7cN/kOT77vg4HHnFSSTcj/D4B1KZtzhh0uSJdW2FT69BsrwevLpmQfYSdbyqR2m5/U
+	 fUA8o6lFkYdlUCfo3jZ73iSUj/eZJaJJEXcmY2834adzIhAeHn4VCNqufeVMQ4mJyE6Ml
+	 yIyo5j/U6xmDj0crRYR9PRkKkGP9ye2NDnWU1o1yrrQ1c4r3AsZ1d1pH7+0lnQDNriA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
-	b=quhl3uNszoxusr10u0HiZaPWHJdp1SGm9na8z5Uf5NEowQpDg8Oy/OH6QidK4/dMG5Lr
-	 pOngOmgTy9SCRp6AyevRYu3C88BRPNEtPvMybtwq+xeLg2w5y9FfXlGJULieSiL670ve8
-	 6bCTGLKvcTrKHvtmkopO99c4Rk43sMgLtmLVp5VqnqPHmlCbrgOxKq9hGGcY89x7AFgkH
-	 IEK6z+hMs1Xzqc0buqpKL7+VWv1aXK717KSMyXogAE6IuihKVty+AVensEwoJVqmX97tT
-	 yUfcblxTeyHg6qG535oFHmxQYhNs3Mtww9020/8h70skETEGDCE37BXt6QOw6hvlf8Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
+	b=a9sOHQ4yBVG+mll/5kvTvG9bda5BrYJCWIAb9ywOwisrFWcwvkLvimj8XP8FcZZQKr0x
+	 r+HHcIIvlTd7bKtVICTeKRMFEYcRT/TARD4VwGLGzrOcEZYY+C01RNcletnaZ0FDFp5Wj
+	 fSPb0QgqPU6fVsh4VDQhitPv688+EG4GVVO1k3VKB2/5gOgRPkQGP13dvTjY0uAcJYRTD
+	 2JAOtCp3R+lFG3yK0xlj89nTgERXedYVQBFhoqykaPGMr3NSunUdb7xVvTJjwcM57fG7K
+	 4xdTuFi+n+rTLiLllgHuMgWaxJoG1uHKt2VdWwq4gYc9yeAEZWdN/pvm/a8Ksr/HRDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=A0peCnH1;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02q7oTxS;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F04606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:55:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F04606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB59606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 20:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB59606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=A0peCnH1
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d6deecef6so123494521cf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:55:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=02q7oTxS
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso4994083a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 12:56:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796158514; x=1796763314; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
-        b=A0peCnH12sEMvje1iVmYQm6H9gr6wDOwjHQsvGHThtM/O0Nz3b+N/rWqgAoUkAXoD4
-         w1BoQ7np/ILKMd8HYH+oZ6ERVAMx79y7yNMi7P6pvroCfo/QOd1yeSxnyIUWc0MYDIom
-         y2hhTNDymwjm8UY3umboh/4Ys9RMnur/C2GYOcqWHZYI8ni61sErAtdjQCWQmRQ7Pghz
-         CkQKTJhArvh7xyHfZIGZTQ7obgPe6CgNZ+gqvyrN4/ojTJCFA24gN3p0pG8MdDtXX2ai
-         +xsyjhYO4bRugTisEIDX7CJwh0up5HMp2DKa9lKVkkh55FwR50vw7QT3G3qbRh/I/TIL
-         UaqA==
+        d=gmail.com; s=20260707; t=1796158578; x=1796763378; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
+        b=02q7oTxSTcTifw+iSrWSVUz6s6M7ZrHVIK4APhQXLNvfYPVqocjZOmu+0JV8EgUYau
+         j+X4N0PM2CJsP4/XgqbpvHjMdCZnTqLDiOCkgklv+NfjsTJs2UC/ORRvWSYtsd3sPCR2
+         ix6ScvHGAnbcWcfzOhb8Gk3deo1yaxxRjnX8BekyeX2S2CT+h6ddAKxngA42nTZbCCgD
+         eBGcGaSWGeTMbwchJtSrlgK1HYJaAeyOQwHNUR4T6zWsWQSVCCyopJNZJNF/7a7WeIIf
+         BYTcw1saaCknfzf7Rd3MMPGaJ9eczJpXHVwWmZfTUAfegFcmrKWB0DlPK2iOo3ZtHBE3
+         zRrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796158514; x=1796763314;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JWzUAcN7uZee1fBUrU29TfeV7WKZcMnbdW+vhHI9TrU=;
-        b=iH0ZfqR2uEYc63vHDfEnyfmJnewXmuqv5T8sQ+jhGONLHFfk7fJdkHC3qVd5RWKAnd
-         7TUtVXvXGMydvxz71NTP71TBjLFkiSbGkO6WU3aZGpQbBTwS5Fo3ZCsVyLRe+dgKC5lT
-         vEcy8rvN3DZiZhmpCLTXP5uILcgW2SRUJOgiJYAvfbcAaMqFzTmXMWqHqMIaqlEcPP2/
-         TNcXJwjOZMuqnT+90K+0h6Bm2HVIU7K5dzbkCsV7pBA2t7Gbei6ifDhepkj2OaKFEiNs
-         VIy0A3SjK+rQb+xIWDo5I7K43nNNAhdoy8YbDNEgAoyhsfSqix4SGgR+vB3EU5WsikAb
-         EN8A==
-X-Forwarded-Encrypted: i=1; AL+hErFyiEMS+Y+MVR+ZSH7IkNWokFFe9HNIgxrFEPRRG2+hYakcXGmzsN4TjdDU3Zpwjou6rt/aN1qbNpob1A0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/s97i4tZbhRgXTx7nXpLmNfLExRA3eAC3Lku7nj6kCIbUshlj5
-	wO2BhGhIQFAVJWBdZ96t2bRj7hpZad1g+A9VdaW7zRolDqLGFFOnDbFXQEJZlmT7Yw==
-X-Gm-Gg: AZFdTZeL3JtmpF/sOk2IsxuyMOAy6Z1EIl7+Q0J8X45I2FnNd5pzZ1WguGbRyWVJt0W
-	hDVwrevA/tp9uAL9Touyv9oL2mGctAi1BXC+v/L9682SBe1LwclQR3sl0duocyz4X5iPyBNvOb2
-	wPHSwnr3j9n8qM5Jo+DVenq/NOsdzGLzM2ziVkkmKdzLo3e3IT5cLShAf9ADtTVZ9UFkLOPbeI4
-	w9FHWfPVF9OoaUk89N77PzLabjbhav2XpiaxnMovVk9yRZDVusPFv8lsnMiMCTSeh0cvzjX6X2D
-	d++UzUpCLqLHaiBMVv515rO4ZHcPxG8jiOYdbd6ApLikr9GI/SQriRgIulvwQ7/ie0li3YL6SOx
-	yjt6vUU6V3AzTw2xjbZAV5ieP5HXFhFKF+yftNKZUOjQ7UNXgvyRPI8T/S8BrUK72ib/vJxxtTD
-	aAE3SCYkRLC4omrANtht28vLv1jOulhOoiVI6wpzuMopZhvVxZSyo9/Asuf6HBWLF2BJKQJDH9+
-	8itFAPHvm4UcYJikB2KMpCiT+bqJ/aU3zxGN/AMhT9bVqiGcP5eTD8wz8QX3Q4K32QBWHfB7lmx
-	uP3Ua5bN8/Ie5I1V4mjozbiC1dp9
-X-Received: by 2002:a05:622a:5984:b0:55d:2fba:6e79 with SMTP id d75a77b69052e-55d76a4ffa0mr709387471cf.34.1796158513878;
-        Tue, 01 Dec 2026 12:55:13 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213479655asm330998686d6.4.2026.12.01.12.55.12
+        d=1e100.net; s=20260707; t=1796158578; x=1796763378;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aIeRpoP8YHzsxUffYlGVll6ii+CJCnp8Da9Lx6LTM6c=;
+        b=ec/a97cMvBirdnpz18KtkzsGRNwLR4qVrqDJrYYSDe2uT4rKYTKGsUwr7CzFxLJGQd
+         MIrRXLvkNwaVUbVDHDHjIpOuqXo80G4gJIrPe1Xd2F3s7ahg3YgqkElMt9Vrjn8p+zqA
+         uuOxOUAKQC/KWT+Uudyvsm1pi7mxrXiselkr2IgVx9T+cRQydA6BsZCrEJOkxD+FC+l/
+         gWV6v0cTmijgpavJCkusjr7NyGEAYjucQfdYoxxGNmyJAxdodJ4rDKPJr4jFa8EFLK2a
+         gRBCfrFKibd8W1IoQXa1l07NH40t/vpxipDZRkeb3ezq4AHBrPLVfQFvFuYg5jiOu5LF
+         1/TA==
+X-Forwarded-Encrypted: i=1; AL+hErFiENVaPaBC3mO10G/B9Sd7umKIfmCsdVFUUESIHGgMLGJtmyhCIp1BcHD4M1UMtwAHB2j0IxRNmUlS9s8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5sc7ckCc/XM296mrF4KHynNTP0NCAM96JoI/sYKq7+hqbI5yc
+	c4hhmJMyJC3fTWlXvvhrlqqAgE/ibZcDg/khaxsNwdOHsPHUmh24TNkD
+X-Gm-Gg: AZFdTZfKb7d15optWs8TB+sE2vIKHarV21mIMWp315c3mUsuM5ZK2m6ty3+HjEdB5fr
+	HOqm5vX4Tw4aI2ztTf5PiaIGDM15XdZqyTIBEYsn4PMy5Me/LCt0pwPjNFLWAVSOTLQJHjV5daM
+	PHoi2VpQyozLtlsp5oouvpZ2KJ9YPiJty6J1dcYowIjm9KMQBe+8GZbFRhHDJA2MftRguaYEEao
+	VGymSkqprs/cau9Mt/V8O7nklVKKmYzx+Rz7+OIuHnTA4R2bOQJ2z+cPApkFaPCMAvoLlDvQXfu
+	dMrKHH5jCusibXdWk7N4Lk6OhdKbssUoxDmtRZz9ft+NKmclTqLeY2Od9HvdIILa/VHzWkh8kSK
+	1pVdzCy1veX8F0aNs2xKjfY/7lxNJZ7l7So6HBU2xnKYyeE/Hs84VZcJVM/zjPDErmqM03FJMVX
+	76f9GjAVfQr1Q0AX3tOVEOZLkQmIBqacX5fXxBSiaSflCrsWM8dfpbAo5lad2u67UYUFVH3+4vC
+	joHbIF/lwfvbO1/8kiYu3GZS+FPpZs6KH9B7WeFyH4F+ilpZj3vwwsNPf9MynntAvo+w6f1vts4
+	9Tay9EESX36RajgEpgpfdmMBRWssLPfVxlLlXBTEeTA3BiKySawaGvkIxVMkNpsuYRa+fY4Squ7
+	p1oTKRigLF4yWpvhKQdIYNPQ7gznw+LYpeJF8Y88JvnFY4QRuBXiWFqGdNelcdA==
+X-Received: by 2002:a05:6a21:6448:b0:40d:5157:fee9 with SMTP id adf61e73a8af0-40d515808f5mr11227766637.3.1796158572886;
+        Tue, 01 Dec 2026 12:56:12 -0800 (PST)
+Received: from localhost.localdomain (bb121-7-41-33.singnet.com.sg. [121.7.41.33])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4c43bsm19984276b3a.26.2026.12.01.12.56.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:55:13 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:55:10 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Artem Dinaburg <artem@trailofbits.com>
-Cc: lihaofeng@kylinos.cn, gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org, usb-storage@lists.one-eyed-alien.net,
-	linux-kernel@vger.kernel.org, 13266079573@163.com
-Subject: Re: [PATCH] usb: storage: shuttle_usbat: clamp device-reported read
- length
-Message-ID: <5e690176-2e2c-4166-af06-9a35ff190173@rowland.harvard.edu>
-References: <20260822194728.4151923-1-lihaofeng@kylinos.cn>
- <20261201202442.32470.17876.05-usbat-length-followup@trailofbits.com>
+        Tue, 01 Dec 2026 12:56:12 -0800 (PST)
+From: Suyuan Wang <shyckless@gmail.com>
+To: alex@shazbot.org,
+	tpearson@raptorengineering.com
+Cc: maddy@linux.ibm.com,
+	mpe@ellerman.id.au,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] vfio/spapr: Check the whole IOVA range in VFIO_IOMMU_MAP_DMA
+Date: Wed,  2 Dec 2026 04:55:58 +0800
+Message-ID: <20261201205558.1318-1-shyckless@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,39 +99,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201202442.32470.17876.05-usbat-length-followup@trailofbits.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 03:24:46PM -0500, Artem Dinaburg wrote:
-> On Sun, Aug 23, 2026 at 03:47:28AM +0800, Haofeng Li wrote:
-> > +		/* Device-controlled; clamp to the command buffer to avoid OOB DMA */
-> > +		if (len > scsi_bufflen(srb))
-> > +			len = scsi_bufflen(srb);
-> 
-> I rediscovered this issue independently, with AI assistance, and was
-> glad to see there was already a patch for it. In my opinion it would be
-> better to report a transport error here instead of silently reading a
-> part of the response:
-> 
-> 		if (len > scsi_bufflen(srb))
-> 			return USB_STOR_TRANSPORT_ERROR;
-> 
-> Combined with other bugs, this one can lead to kernel code execution,
-> so it would be good to get it applied. It has had no response since
-> August, is not in mainline (19cc08c1a6a6) or usb-next as of today, and
-> still applies to usb-next with an offset.
-> 
-> The patch could carry:
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Sometimes things just get overlooked; there have been an awful lot of 
-patches submitted in the last few months.
+VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
+which only checks one page against the DMA window:
 
-Okay, if you want to submit a new patch for this (perhaps giving credit 
-to Haofeng for his earlier discovery), go right ahead.  This time I 
-won't ignore it.
+    #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
+            (iommu_tce_check_ioba((tbl)->it_page_shift,        \
+                            (tbl)->it_offset, (tbl)->it_size,  \
+                            (ioba), 1) ||                      \
 
-Alan Stern
+tce_iommu_ioctl() then maps the whole size:
+
+    ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
+    ...
+    ret = tce_iommu_build(container, tbl,
+                    param.iova >> tbl->it_page_shift,
+                    param.vaddr,
+                    param.size >> tbl->it_page_shift,
+                    direction);
+
+tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
+entry + i for i up to the page count, and nothing below them checks the
+index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
+to pnv_tce(), which for a single level table ends with
+
+    return tmp + idx;
+
+where tmp is it_base. So a mapping that starts inside the window and
+runs past its end writes TCEs past the end of the table. Each of them
+holds the host physical address of one of the caller's pages plus
+permission bits. v2 also stores the caller's userspace addresses past
+the end of it_userspace, through the same pnv_tce() lookup.
+
+To get there the caller needs an enabled SPAPR TCE container with a
+group attached and valid memory behind the whole range (preregistered
+for v2), which is what QEMU sets up for device passthrough.
+
+VFIO_IOMMU_UNMAP_DMA already checks the whole range, as
+iommu_tce_clear_param_check() takes a page count. Give
+iommu_tce_put_param_check() an npages argument too, and pass the number
+of pages being mapped. tce_iommu_ioctl() is its only caller.
+
+This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the overflow
+validation in iommu_tce_check_ioba"), before which
+iommu_tce_check_ioba() ignored npages, so stable trees need that commit
+too.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Compile tested only (powerpc64le, powernv_defconfig, W=1), I don't
+have a PowerNV machine to try passthrough.
+
+Changes in v2:
+- Extend iommu_tce_put_param_check() with an npages argument instead
+  of adding a second iommu_tce_check_ioba() call (Alex).
+- Cc powerpc folks, the macro is in arch/powerpc/include/asm/iommu.h.
+
+v1: https://lore.kernel.org/all/20261113-vfio-spapr-v1-1-e3107da71f5c@gmail.com/
+---
+ arch/powerpc/include/asm/iommu.h    | 4 ++--
+ drivers/vfio/vfio_iommu_spapr_tce.c | 3 ++-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/arch/powerpc/include/asm/iommu.h b/arch/powerpc/include/asm/iommu.h
+index eafdd63cd6c4..33583dfca9e8 100644
+--- a/arch/powerpc/include/asm/iommu.h
++++ b/arch/powerpc/include/asm/iommu.h
+@@ -306,10 +306,10 @@ extern int iommu_tce_check_gpa(unsigned long page_shift,
+ 		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
+ 				(tbl)->it_offset, (tbl)->it_size, \
+ 				(ioba), (npages)) || (tce_value))
+-#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
++#define iommu_tce_put_param_check(tbl, ioba, gpa, npages)         \
+ 		(iommu_tce_check_ioba((tbl)->it_page_shift,       \
+ 				(tbl)->it_offset, (tbl)->it_size, \
+-				(ioba), 1) ||                     \
++				(ioba), (npages)) ||              \
+ 		iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
+ 
+ extern void iommu_flush_tce(struct iommu_table *tbl);
+diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_iommu_spapr_tce.c
+index 1c0eec228cc6..f92db3c2f02d 100644
+--- a/drivers/vfio/vfio_iommu_spapr_tce.c
++++ b/drivers/vfio/vfio_iommu_spapr_tce.c
+@@ -948,7 +948,8 @@ static long tce_iommu_ioctl(void *iommu_data,
+ 				return -EINVAL;
+ 		}
+ 
+-		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
++		ret = iommu_tce_put_param_check(tbl, param.iova, param.vaddr,
++				param.size >> tbl->it_page_shift);
+ 		if (ret)
+ 			return ret;
+ 
+-- 
+2.55.0.windows.5
+
