@@ -1,87 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083628;
-	b=1LuXrDpOLQYEh8FPZIvkpw8/XIypIUPqq+bT8KCswYyVzpLdKNvpy2l6LVqFvrGNuNC6
-	 lRr0Y4/jHZdsJxrt32KllnSPnAM3vydl3JEv4qWWctWCGQShzemIApqnKtiHpAY7WUec4
-	 EiTQH3VoEzxkc42u1RRM7qUbXT+OdvGJHICvuWZskgUIrgINPYQuNhei55S/vEfm0O0On
-	 vmDOF0J68IXY17GqaGLtSaCTTN3iUsXjfIEUbFTeVZhQsN9T4itRNJYXliLmDoFP+VN0D
-	 HTRfg0n8E5mBbDvz61uc7ywfWc+P9cqbQhJ0OFFczjR0XdEev9c0hvc7DN+uGyheQKg==
+	t=1796083656;
+	b=bmE0qOJEUVhhNMvpB2kWIYdOatbwhfB+RRaJhacSNhJBchgizNUh5xrytiizDd9/hDSa
+	 FQuwngZHc70e0Kn/JVkIz9E9YeevK938i9yTHHAdlfi2rjSh3Gv4f5/toWbACoTBqjiUn
+	 e0ks6CwS9mR4G51zAiFBNteukUjw2Lvm4zu0/ZsWsOzaSDSBORomJnn4gouDW4r00lPr7
+	 giVyE3xKe0TC7nqtn7Pif3kEmWdh+uthB4/4cTUtWsLd8bcjO2w+r7AM3B9tdXYC0ISMU
+	 BcOVOYb2vzCv92ff/Lxl6LQz0TgT/cQIIhejwSiaaPyzDuaUXN1GGpbdTT0S6EMiEMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083628;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
-	b=tdz47rY1/ICQBCwvT7x+BiRXnvnywJi/hThXM5818iQLiYYIN/flk5l1BAq2ob73LOcC
-	 wXTgxkNWeqpCVUvXl9xHiE52CpHp/CrxtoLCB1BbYDthuCAFsTHhjcbJLnHAw6N6XVb3H
-	 2phiMLApqdfcc3E2qg8kmNnpdpuq8dU2E7zOxEFvgBbtpuBb+AQ2uIVf45dIoOCUFujN9
-	 qSdioAE8mJKNfK/0G+fzpocmREcCjIlQfmmBNdMVa1hbgD3zwFANsULqtabVjFmGn1sIk
-	 5ja6liLwGlt6vGwfKODjBmzFg4hV4w882OAVDgnuhAJZjU80poi/qoJznouzmYit/ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083656;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:CC:
+	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
+	b=4o5X23X1JBFEt7da9lKR1SlCfjmbwUuukNhRGADarG5bRVEweIvizuF84ED2rMu4P8aj
+	 dp9aiZhLUuEslsO7NqRvjRBofzEI3qfZrmnoIbvrJiX7MOCxhukGVFmIyruRFpWyrcjMB
+	 UyZlUj9ip4bsl7ye8rIJWop3fFwvvgZw7N5l/97JfycT3ZlLUgt6ROAiwzM7YqmtgHupw
+	 t/wE6pZNbV+vCZmScfNLyxxEzKA20nuLD5O97sZivxEmKd97gS/KTgCwEJhXs+0os5WxH
+	 4OUAlfreABWTcvV6t9IOEhVaAaS+UdhF20cWCKoP22xMcrqMuiJancbhR/StHl9/0/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=maintainer.cc;
-	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
-	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=uukMF24N;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RV8ZWxmr;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dmarc=pass header.from=zytor.com;
+	spf=pass smtp.mailfrom=zytor.com;
+	dkim=pass header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf;
+	arc=none smtp.remote-ip=198.137.202.136
+Received: from mail.zytor.com (terminus.zytor.com [198.137.202.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34697606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 00:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34697606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D631606A31A;
+	Tue,  1 Dec 2026 00:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D631606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zytor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zytor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=uukMF24N;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=RV8ZWxmr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796083626;
- bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
- b=uukMF24NTTlNb4l9wtXGOQGwnp0+tv6tMIA2FxczCoH0s8ooX2lFVZrB4awA5krVQeodizHZJ
- +G4LE8YFsBJzhosTr3Dr1nMOv2l37LXj6IoZx4ft0Xp4hIg0BndIEI9yAP1B1PF4haMOEYYz2Db
- dIP08XyzM6dVpiOXA0k334U=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
- In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1796083626;
- bh=1kkGiIe/BjuKanRyZm9QcGjCSr1tqrRQBl/nwuhOnUQ=;
- b=RV8ZWxmrkNBaotugtwSEXFqYfhVPhEpMRCopJCE+Y8e44BG6Gs2KBVUSpGbg9YCPaESh9gkN9
- epMyQBqpyqHLVjbEjBf04AQ+1qzcfKK+UwhvxfkQcKtL4nIyzY8IEG8x0uL7UPqqKycprd8A0oV
- iYfGYugPoLId6LJW5c+iNVQ=
-CFBL-Feedback-ID: 6b0e0f9f6969532758fc499e:7eada4d189622b9ee889428334236436
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b0e0f9f6969532758fc499e
-X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
- smtp.forwardemail.net, 149.28.215.223
-X-Forward-Email-Version: 2.19.40
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <dddb8c0cd9922773e19446d32f15953305c72cdd.camel@maintainer.cc>
-Subject: Re: [PATCH 2/2] drm/nouveau/kms: Initialize primary_crc for RG CRC
- capture on GB20x
-From: Lyude Paul <lyude.paul@maintainer.cc>
-To: Ian Rogers <irogers@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, Elkin Cruz
- <elkin@google.com>
-Date: Mon, 30 Nov 2026 19:06:53 -0500
-In-Reply-To: <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
-References: <cover.1795106937.git.irogers@google.com>
-	 <8b8db80fa775d701fc94bf9e4aa4b0cc577febf3.1795106937.git.irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (2048-bit key) header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf
+Received: from ehlo.thunderbird.net (c-76-133-66-138.hsd1.ca.comcast.net [76.133.66.138])
+	(authenticated bits=0)
+	by mail.zytor.com (8.18.1/8.17.1) with ESMTPSA id 6B106nZZ2886540
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Mon, 30 Nov 2026 16:06:50 -0800
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.zytor.com 6B106nZZ2886540
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zytor.com;
+	s=2026112801; t=1796083611;
+	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=PcByBoyfywJbkjAgHtcLqJm2EfaenQbL5eLUExBk5AURN8ckkYulRzFt2doDHuRW/
+	 60YwXVEdpBkKttNbeQhjeuVNc0XSKpOWoMXBNIGTdoimsvpmnLI0rTCxa5bRrJmeW3
+	 nwGWXjW5n9tfPIkHz9u4OtnD9Ks89zSGQVPIpiQVxkeJ+WJgHirQpw//px/pjcP+gw
+	 qyGmy99bCxnc27o1zKB6LSm66fhwkMSw3v7A8QoDJa3ge7SbKHSljorFah8LjKk7eC
+	 SYUXTxb7zAwQ1aQr1QpUeaJHmlT2YzXu4+4VpmRqRmnCiIMnigow2kx0uIYiMWQJu0
+	 NcJLRRgHVbBYw==
+Date: Mon, 30 Nov 2026 16:06:43 -0800
+From: "H. Peter Anvin" <hpa@zytor.com>
+To: Sohil Mehta <sohil.mehta@intel.com>, Dave Hansen <dave.hansen@intel.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        Borislav Petkov <bp@alien8.de>
+CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+        x86@kernel.org, Xin Li <xin@zytor.com>,
+        Andy Lutomirski <luto@kernel.org>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Binbin Wu <binbin.wu@linux.intel.com>,
+        Tom Lendacky <thomas.lendacky@amd.com>,
+        "Chang S . Bae" <chang.seok.bae@intel.com>,
+        Chao Gao <chao.gao@intel.com>, Sean Christopherson <seanjc@google.com>,
+        Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_x86/fred=3A_Consolidat?=
+ =?US-ASCII?Q?e_the_FRED_stack_pointer_assignments?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+References: <20261124200659.471685-1-sohil.mehta@intel.com> <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com> <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com> <1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com> <e618f284-c9ab-4655-a80c-0acc915dc275@intel.com> <af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com> <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+Message-ID: <712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,47 +79,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+On November 30, 2026 4:02:52 PM PST, Sohil Mehta <sohil=2Emehta@intel=2Ecom=
+> wrote:
+>On 11/30/2026 3:48 PM, Dave Hansen wrote:
+>> On 11/30/26 15:43, Sohil Mehta wrote:
+>>> KVM doesn't write to the same MSR as the kernel=2E KVM reads the value=
+ and
+>>> writes to the VMCS field HOST_IA32_FRED_RSP1=2E
+>>=20
+>> This is all optimization, right? How about the series just does rdmsr()
+>> for now=2E It's the smallest amount of code=2E Start there=2E Optimize =
+later=2E
+>
+>Yes, we could do the optimization later=2E
+>
+>Sean's request originated here:
+>https://lore=2Ekernel=2Eorg/all/aahchI7oiFrjFAmb@google=2Ecom/
+>
+>"The simplest approach would be to read the actual MSR=2E  _If_ using a
+>per-CPU read provides meaningful performance benefits over RDMSR, =2E=2E=
+=2E
+>then have the kernel provide a dedicated accessor=2E"
+>
+>So, I am assuming he is still okay with deferring the optimization=2E
+>
+>FWIW, I measured the cycle difference between the per-CPU read and the
+>MSR read=2E It was ~6x more with the MSR read but with all the things
+>happening during vCPU load 3 MSR reads shouldn't matter much=2E
+>
+>
 
-On Thu, 2026-11-19 at 09:03 -0800, Ian Rogers wrote:
-> In crcca7d_set_src(), selecting the "rg" CRC source passes
-> NV50_CRC_SOURCE_TYPE_RG, hitting the default case without
-> initializing
-> primary_crc before packing it into HEAD_SET_CRC_CONTROL's PRIMARY_CRC
-> field.
->=20
-> Initialize primary_crc to
-> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE
-> in the default branch, matching crcc37d_set_src() where RG CRC
-> capture
-> leaves PRIMARY_CRC set to NONE.
->=20
-> Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
-> build. Verified by building
-> drivers/gpu/drm/nouveau/dispnv50/crcca7d.o
-> with LLVM=3D1 W=3D1 (-Werror) and -Wconditional-uninitialized; not
-> runtime-tested on NVIDIA Blackwell (GB20x) hardware.
->=20
-> Fixes: 6cc6e08d4542 ("drm/nouveau/kms: add support for GB20x")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-> =C2=A0drivers/gpu/drm/nouveau/dispnv50/crcca7d.c | 1 +
-> =C2=A01 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-> b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-> index 912f59aebe87..02db81e5c8a3 100644
-> --- a/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-> +++ b/drivers/gpu/drm/nouveau/dispnv50/crcca7d.c
-> @@ -65,6 +65,7 @@ crcca7d_set_src(struct nv50_head *head, int or,
-> enum nv50_crc_source_type source
-> =C2=A0		primary_crc =3D
-> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_SF;
-> =C2=A0		break;
-> =C2=A0	default:
-> +		primary_crc =3D
-> NVCA7D_HEAD_SET_CRC_CONTROL_PRIMARY_CRC_NONE;
-> =C2=A0		break;
-> =C2=A0	}
-> =C2=A0
+The one reason I see to avoid rdmsr is the idea of "frustrate an attacker"=
+ by resetting fixed-value control registers when convenient=2E
