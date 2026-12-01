@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118807;
-	b=BMm/VXb33IqdVMscgEYcuEvTnw4XIHylkTyJ8UedKEgRnEZEnm8vfKlN8bntD+vwNw0N
-	 4RNuyR0TNJ8rxO0JSeLAnKzZhPbYyqFTaoaRXRt3/8l9d0e2EiBxG774Jf4IZBi7RFaMl
-	 G2LCuxkYRZ1eynr6dCWc5FZQKMiRr4Xkb1drAoc+Bu1Ru+3u1CHPt3I+j6elPCo6+8u7B
-	 F4Aj74syR2Aan3oqud94oULQxg8ZqjpD1C3NeX/ANQ47jxsFdffyWIMEFYSZ8b47M10NT
-	 KL1XOWFYkv3cNC5g7UeSW/0X7k8LaXuweFaPZm2m+8SUetUyLl1HFTMDDAPQr03Vclw==
+	t=1796118827;
+	b=mKKnG8gdZv9Iwsqpjdq+4Mca0xCGkyj8UiSvC9ahFVOs94jqOpGW1cQ+xYv+0JjXs+yo
+	 NCmY90CXYMxUY2avqDIvQZ/+i9peE+XHbSRt0lFPULVEPXNSAzpieoMqrHUhfawJUugDx
+	 9TT50Kb2v/3zvDMHZSgPDkZrsFNAs1hRRPOYTaRC2mvuE++FHDHdEZRx6XJIdTz7vv2G6
+	 /l0URPzZgQGVN8kJU0eQ2pKbCL1CfUR0sFsxQDpVb3uLxLOD62F+dny0w49KC/l0U7Yoi
+	 VXqaCEuawIe70M9V98dHwD/MOPBmnRXzyAXGpEvyh/41Q/Geddx70BaeZYdDUyeZTIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-	b=hwLPK/kdMd1J4xk9r2HEHTMeieQIzHSUo/98TQmZSfbWE6NNc3NdlmfFc+kDaJ9Y4/Jx
-	 O9ZuXsJPS/9bF+3YVzLDdBcERqPg37E8CUdibN/0eaVkDkdfOW+mZVSfxslpySd6V2Cdx
-	 3ZQ7Cj5U8g3SBiG5rPKg5Ar5CfFHYBUKLWEKP8up/D2S6ogCT7ypBrlL3IODwCq08Ky/l
-	 9fM8n/alx8kwJWbnhq6Hk1wxQOlfrOLkJo1QNMZvbpW9TCIvJIAY+tacNL165Fn6zkrzL
-	 oyDTY7DbvYpwe1rYCEHa1h63GQ13odn+TEzI16SYBo2YuQMrJaohZUVjG+DD9NzrTaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118827;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PHrEINqrQi+0WR2v2lpdRSuSGRe7DC6ggm3II2Gku/U=;
+	b=Nr05bchxTgQqVVUb7QOd1+JbLbtN+yCRfifJxyEoNDLb5tV0xhdMn6RAnuKOlSFKgyJ7
+	 s3rYovqMDGmi15LyYf8ti01ZB86cLX1epKi8feaMUWItzs3m9S4Y1FVXk5rxUA4xkGLD6
+	 li03wdZva/2GlmxGU+mWcGTdf9P4XCpFLCiCEg7hHpq9cGujB/KYlrPfesNTkdgOFphXB
+	 cdN0+J1fcwxK0moowhWneaD8rO6b6Bs80OdxqAwBogvuDQOyfIocnws+D7a1nmwKzZVOh
+	 wUZGRUaWNLTOQ8ihc6Z1pnYlU/HcWd18RaZKMXGGfgB1pXZ0BQejL1Sg8kaxQ8IF3hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UIV3lPvl;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqEbfjou;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A9F606A332
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A9F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F709606A337;
+	Tue,  1 Dec 2026 09:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UIV3lPvl
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso1292765e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:53:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796118805; x=1796723605; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-        b=UIV3lPvl0aKh2UcVwOkqxrGoBV/3wjJ5wvmWL5Srfp4nnvVec3OP+6QHyexpRVJ7nP
-         4ub45obHcMg6M5i6+Tfk8eX9fSPNzKps3QrQ4fz2HbywgllIq+iEZCGmisG1B/JSiC1R
-         NP4SE+bjKr/0L3xFSPwlopph2M8n6OcM3lxzCYPyJPWBjqDi96VAiXcRSP2zh+u/qCcf
-         g4N+w143KUnJjZZziIBYeYLwf7stwyKDLe8oFi4cBUpmNHW5ExzwzxSmpw/IcHpKTidz
-         58Ldc91RGeZnlq29FaDKN938PHJ4oi5CTnqiuuOBocqH2gxiJhds76+7thmBoEVxZGgs
-         DBPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796118805; x=1796723605;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F3+h61AdUFZJ7Yyq3GhIjIMt0A7mkRcQVbb/tB4f1zs=;
-        b=wcCA027gny3w/WEtTFgaGVZpQ2GbxhmLQOmkG7f5/1wPDuz1GkM9Bu1WRiyzG7cfiX
-         9iH8qSNwPHDGPaoefVKxmo/Pv9k4Oq/IVBgpr4egsptM68BLs/Qz56OU9sp12DUj40UL
-         Ibrm15740F5pennNVOfmmJvxpBTK85Yo8C3WxilpRV1G69mi6YSlEgGRN7L3pMU/Dksw
-         CGndOXfnfgPavSRg5qyy3J0NodLTchIDbyegffgnESJOdObgIJU39BXKhXuS6LvawIVB
-         T1OFcy7EbQSJ1QPF3K7hCItcYvQIPEZMbwAX9c8l+Yg0kXtQH1SIBd09vCT18bqcrl3G
-         BYxQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiO8BvfEGWJ1ciyNkS60ZH5LQZQMMbyuU0CSeNQ2k9zzOBnE46B2H1T/wSgR714u0QbNdU8LFf8k9hlHE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TiRCGO2IBzijofTmpuOSBc3cKWDG71ZOi9OriciZQcqfcfJ9Q
-	n2CTRbAc+A8JsguIolXKg1MdWsaDiGlle+wZj/feL3bFU1OLVQvgoiZhxHr71i9kPeY=
-X-Gm-Gg: AZFdTZfAaHOzm6bXEyL12lfCISNog5VLjpLpP826NRs5P/J569ZaEFjWnVaaLzoxpwr
-	R6f/JpTmu+gZzynDInkYl8x3IMOcaVT/wfpucWj64P10pACuNEgTY4msYdODeX3U//syC4MQXen
-	bYtq34XFy7jAwq1hlRMnJfFvfSZ2TaxbCREt0g1fp/CdyQ25+u4zMHBK00bLY3J0qIctiwRUVjF
-	YT+Bs6cEEc0DLDYp2Zb4BUQpFolqInY8QriY0eusD8kiVai8MqzwDKyTlEMcPNFPKR4I79XbRCR
-	ie42eu24IC/GKT0B2V5xc2ziSaBtGpbwFmtHRy8WRW5fyUDB/+2PYR2w0ZanFiauLs/krHq1elF
-	wM4RK0ePebSazAh0YKEWFc2Q8V3jzFq83OejTYRMhoN2J8AbJPqA8iwus9HDuVUmuUkE9YV1ZF9
-	qhorLtVJtpjZqNPfguciMFYUfYIIQRDV+B8NPV9B384feO5f0Nis9Ueo5PS0vR7xOM573n9PYWn
-	76Yfw52ZYEIQSretnGqsOF15p8m8vH/ywPkJAUKccUTh7oeijG0Q8osS/nkmcnnzJz3WWwLXq/3
-	9u5KOFq+fO+QqJQ6HbBKPumpdPBEPL4=
-X-Received: by 2002:a05:600c:8b76:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbb7966874mr237708305e9.21.1796118805513;
-        Tue, 01 Dec 2026 01:53:25 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm937572625e9.6.2026.12.01.01.53.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:53:25 -0800 (PST)
-Date: Tue, 1 Dec 2026 10:53:23 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Yafang Shao <laoar.shao@gmail.com>
-Cc: jpoimboe@kernel.org, mbenes@suse.cz, joe.lawrence@redhat.com,
-	song@kernel.org, live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] livepatch: clear internal flags at init
-Message-ID: <aw6ZE0nLOqIszNfg@pathway.suse.cz>
-References: <20261123024000.15130-1-laoar.shao@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqEbfjou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70DF11F000C1;
+	Tue,  1 Dec 2026 09:53:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118827;
+	bh=PHrEINqrQi+0WR2v2lpdRSuSGRe7DC6ggm3II2Gku/U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mqEbfjouBd3Mlp/KQkZhXbWrdqi1Y8/kiH5kjNn85yLuIYZWcPFcNlc0gygTlwxos
+	 dENT1xEpY/fHH8roMooyN4AuCSJFkvITuwJos8d8hKqL+0pXQwoC8oMudB0JVDG1n0
+	 2ZxmmnY8GCvkqjwthrJ87ZFmFqUPeGRaWtvMCDv+f1aK9vTRxdn4QHDAoia13KOVOF
+	 o3IrLPqLoK9AsVtXtaBP6Jyhfj4Oiz58CFVNM6gBSaphdAcMVbqKmFVlrtiyneMa3k
+	 TEkcrbgccD9UqB9l1zIBPqosju7Tb8apjIq3QNzk6t3jppRSPWpeXhOQ4eB58OZ64s
+	 e1PuDpHt+RGqw==
+Subject: Re: [PATCH net-next v5 3/3] amt: make the per-tunnel group and source
+ limits configurable
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
+ willemb@google.com
+Date: Tue, 01 Dec 2026 09:53:45 +0000
+Message-ID: <179611882597.3146.3123004918131302457@kernel.org>
+In-Reply-To: <20261130095059.1301582-4-omar@blockcast.net>
+References: <20261130095059.1301582-4-omar@blockcast.net>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,23 +64,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123024000.15130-1-laoar.shao@gmail.com>
 
-On Mon 2026-11-23 10:40:00, Yafang Shao wrote:
-> func->nop and obj->dynamic are internal flags. However, a patch module can
-> set them in its static initializer and nothing validates that. The release
-> path uses them to decide whether kfree() has to be called, so with such a
-> patch the kernel ends up calling kfree() on memory it does not own.
-> 
-> Explicitly clear these flags during init to avoid that.
-> 
-> Suggested-by: Miroslav Benes <mbenes@suse.cz>
-> Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-JFYI, the patch has been committed into livepatching.git,
-branch for-7.5/trivial.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Best Regards,
-Petr
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] At the default limits, amt_report_budget() (drivers/net/amt.c)
+  cuts the per-Update work budget to exactly one full refresh, with no…
+- [Low] The comment on the new amt_report_cost() in drivers/net/amt.c
+  describes the wrong units.
+
+--
+
+amt: make the per-tunnel group and source limits configurable
+
+This patch adds IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES so a relay
+operator can raise the per-tunnel group and source limits at link
+creation. It also rescales the per-Membership-Update work budget in
+amt_report_budget(). The budget now accounts for longer hash chains and
+is capped at what one MTU-sized report can legitimately cost.
+
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index 125db76e0acf7..b3e43fc1e6374 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+
+[ ... ]
+
+> @@ -2164,21 +2173,45 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
+>  static u64 amt_rec_cost(const struct amt_dev *amt, u32 nr_sources, u16 nsrcs)
+>  {
+>  	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
+> -	       (u64)AMT_REC_LOOKUPS * nsrcs;
+> +	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * nsrcs;
+> +}
+> +
+> +/* The work of a report naming @recs groups, each walked in full, plus two
+> + * passes over every source the tunnel may hold and @lookups source lookups.
+> + */
+> +static u64 amt_report_cost(const struct amt_dev *amt, u64 recs, u64 lookups)
+> +{
+> +	return (u64)AMT_REC_WALKS *
+> +	       (recs * amt->hash_buckets + 2 * (u64)amt->max_sources) +
+> +	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * lookups;
+
+[Severity: Low]
+This isn't a bug, but does this comment describe the units the code
+actually charges?
+
+The code charges AMT_REC_WALKS * (recs * hash_buckets + 2 * max_sources).
+That is 7 bucket walks per group and 14 visits per possible source, not
+"two passes". It also charges AMT_REC_LOOKUPS * amt_lookup_cost(amt) per
+unit of @lookups, which is 8 chain-scaled lookups.
+
+The only caller, amt_report_budget(), passes source counts as @lookups
+(amt->max_sources, or srcs), not lookup counts.
+
+The comment on amt_rec_cost() just above names the AMT_REC_WALKS and
+AMT_REC_LOOKUPS multipliers. Could this one do the same? As written it
+is off by a factor of about 7 to 8 for anyone checking the bound
+figures in the commit message.
+
+>  }
+>  
+> -/* The most work one Membership Update may cause: twice what refreshing
+> - * every group the tunnel may hold, with every source, costs.  The packet
+> - * length used to be the only bound, and a report that names one full
+> - * group many times costs far more than one that refreshes the whole
+> - * tunnel.
+> +/* The most work one Membership Update may cause.  The packet length used
+> + * to be the only bound, and a report that names one full group many times
+> + * costs far more than one that refreshes the whole tunnel.
+
+[ ... ]
+
+>  static u64 amt_report_budget(const struct amt_dev *amt)
+>  {
+> -	return 2 * ((u64)AMT_REC_WALKS *
+> -		    ((u64)amt->max_groups * amt->hash_buckets +
+> -		     2 * amt->max_sources) +
+> -		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
+> +	u64 mtu = max_t(u64, READ_ONCE(amt->dev->mtu), ETH_DATA_LEN);
+> +	u64 recs = max_t(u64, READ_ONCE(amt->dev->mtu) /
+> +			      sizeof(struct igmpv3_grec),
+> +			 min_t(u32, amt->max_groups,
+> +			       ETH_DATA_LEN / sizeof(struct igmpv3_grec)));
+> +	u64 srcs = min_t(u64, amt->max_sources, mtu / sizeof(__be32));
+> +
+> +	return min(2 * amt_report_cost(amt, amt->max_groups, amt->max_sources),
+> +		   amt_report_cost(amt, recs, srcs));
+
+[Severity: Medium]
+At the default limits, can this leave the budget with no slack when the
+relay's MTU is below 528?
+
+srcs uses the Ethernet-floored mtu, but recs uses the raw
+READ_ONCE(amt->dev->mtu). recs is floored only at min(max_groups, 187).
+With max_groups 32, max_sources 128 and hash_buckets 256,
+amt_lookup_cost() is 1. When dev->mtu < 264, recs is 32, and the second
+term is:
+
+    7 * (32 * 256 + 2 * 128) + 8 * 1 * 128 = 60160
+
+That is exactly what refreshing 32 groups holding 128 sources costs.
+For 264 <= mtu < 528 the slack is only 1792 * (mtu / 8 - 32). Before
+this patch the budget was 120320 at any MTU.
+
+This setup is reachable if the relay MTU is lowered (dev->min_mtu is
+ETH_MIN_MTU + AMT_RELAY_HLEN) or the stream device has a small MTU. A
+gateway on an Ethernet link sizes its reports to its own MTU, so
+ordinary reports can then go over budget in two cases.
+
+First, a host joined to more than 32 groups. Each record for a group
+the tunnel has no room for adds amt->max_groups to work.
+
+Second, records that name more sources than the relay holds. For
+example, 32 groups with 5 sources each costs
+7 * (8192 + 128 + 160) + 8 * 160 = 60640, which is more than 60160.
+
+In both cases amt_igmpv3_report_handler() hits this:
+
+    if (work > budget) {
+        netdev_dbg(amt->dev,
+                   "Membership Update over work budget, %u of %u records ignored\n",
+                   ngrec - i, ngrec);
+        break;
+    }
+
+amt_mldv2_report_handler() uses the same budget and charges. The tail
+records for groups the relay already holds are skipped, so those groups
+are not refreshed and expire on their group timer. With the same report
+layout, this repeats every cycle.
+
+The handler's comment says the cheap full charge exists so a host does
+not "lose the same tail records from every report". The commit message
+says the Ethernet assumption keeps "a relay whose own MTU was lowered"
+from truncating "a legitimate refresh".
+
+Would computing recs from the Ethernet-floored mtu, as srcs already is,
+keep the old 120320 bound at the defaults for every MTU?
+
+>  }
+>  
+>  static void amt_igmpv3_report_handler(struct amt_dev *amt, struct sk_buff *skb,
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130095059.1301582-1-omar%40blockcast.net
