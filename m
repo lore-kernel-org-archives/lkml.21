@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126799;
-	b=eigs0lcKmKqWcaAroteryqtMkWUJlYgCltEYFAiR38Nh4uUsN22EpoNLoyCbOVdVjzgt
-	 Q1IajyNUHS65TzGYZBWqZ+gGF662Y8gLGLgewMMPbde5UtENYJ3yxYjQ55Ba3BZsXS8vD
-	 ogif8FgNZ1BfPbuSRiM7Tk5qH8Ikqck0fsZppgdJhsMBq7aDWCNYX8vxSinrVObGDFfFw
-	 /idyiDsHUQQjXPAN4xFy/ph+Q3GHk1OtgeKFSfe3grnAm1fEhg6BFg2vaTeHt1EsgiPYN
-	 rrwpkjEkVLIo9TbWrUZvdNiTCzO93Rk+3vr90ZKSTTyZ6gTWgiTpsl7UyMSoSRmPqNg==
+	t=1796126793;
+	b=z1YbezcthSXvYdDFLDaPAFavxPYL1RpynPkoEm69ZkmFmcSBMbQ4iqcXxZQM/zZF+F9k
+	 EbVqPW6TIjqZ7TPW+6Df7t2a2VHcomL+tTiLy+JnSAw2u2E/C2m2bfPKAIxPRqfw415+M
+	 f/FBGN6sDXtWbWuAx+ykHTSjhXkjCx2/oQVNxwXbMzFvk62CzVdn0xpI78yvqXLJJPw33
+	 udu4E1Zqu4FPtL6pP5Cb8LPzHJk0NgLeGKpj1ymaPsWURL3rW4tW/P2B6Dl6d8J9emWcf
+	 yOJ4SW5B+34fdi+2gUGQz7fH9b/6cBOyVL99LrXyMPTKujlxkaOKf09XJ55jngwRuTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126799;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bgz2yv6viPJ42J38OXDkcpImcx+LlpbRkIFRFVq7Wlg=;
-	b=U8hWNWVRaujWcv/952xJRjX8bHEDwhQCngYTs/ceqieFy6jd7cL+kQZYWqjzvam1r2gI
-	 6LEvifzZcYUbfAD/pGSjc3ZWxExlXkkd9OtSEmCOq8/ud5IeKGJBV/zgUQnbxatG/mf2z
-	 s66taOJ80VygRK7uNn98K/YiFR7STT8BJGWwB2MO3Z1dbOzbu/D6GmpkFrFyeFHb1vBd2
-	 eXG/sJgDlgMrshSaBK+3S/akWRwgkb5WFVQbV+g/Cunfa3ZEO3VG93W7/HcvUV7GF+zQG
-	 J5xPgXTRQJwLhEfSml+WiKy/mGaFDHNoFUGBS6cAWD7+SklNzPAlqBIv/gH2ApcdeBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126793;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=tnoM0FNEyrjBFhE6zde4uOf3B6UheckWfViuenq62u8=;
+	b=RzpKtG8ORCRThh67dJycJOyeJWTzGlaPPDu/NV9qzw3+dcSF3IG0Z8QbBouaOEp3L1bt
+	 N0kLb8WA3zSTBzsVIu3mZbAC37lsMxskOy/80iZlRTeGlrPXDn2rssqHMzp9XJZZdxeU3
+	 k7cl3/4zrhVEJvl3cGH5LpmbeAq2tRwHlDcOxg42ocTb7XZmtuT6a3Z0beEeSI2xQRqeX
+	 5c+iXFp6kzX2nKjWnPCT3mhyX+DhvCsdgrDfPQnyut/H9DWXIgJNL99LDgIE/spk8nHE/
+	 90nePof6b4dcfIsD8kDlz9ISSyfcoZ/r/+ICIPOpGf7cDncdwnUZbqCMNmDQHTTX8IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtSEliFZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJguysfG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7804E606A680;
-	Tue,  1 Dec 2026 12:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72EB606A32A;
+	Tue,  1 Dec 2026 12:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtSEliFZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E5D1F00925;
-	Tue,  1 Dec 2026 12:06:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PJguysfG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D513D1F00923;
+	Tue,  1 Dec 2026 12:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126799;
-	bh=Bgz2yv6viPJ42J38OXDkcpImcx+LlpbRkIFRFVq7Wlg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=AtSEliFZhHPQ4uQMtZzc6bGQQaTf/P0hIXLASuR6osx15rN5DxTDZKtJ/uVE9tSyW
-	 EOfTk1eiSX1V0UZXMGUorGqvYbMQpyZplJiMUaCj7KjPCgzbMz2BzVO30nvpc+JWoj
-	 IX0VrGstt3kIF4WYgBKaPxZ9bMsBjAq4uKb1gEsLbKfPHNqJXrjsqRamHk5EPwXvtw
-	 sUod5VsfmdPcva9Fq/ZL21sSc3amywtsf2zfWWWJGH8ln15pjWmuZOT5/pk9YNj+aT
-	 9j6h6UFTBjKV9yxpE2FYq3zV4FSzI3SzS3cNbezoy6Y9Cwi9AciUKdmc2Oo0L9sIOY
-	 uekt230z2p0ng==
-From: Mark Brown <broonie@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Andrei Simion <andrei.simion@microchip.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120094354.6814-1-phucduc.bui@gmail.com>
-References: <20261120094354.6814-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH 0/3] ASoC: atmel: mchp-spdiftx: Improve probe and PM
- handling
-Message-Id: <179606136223.253439.8176552535849064996.b4-ty@b4>
-Date: Mon, 30 Nov 2026 17:56:02 +0000
+	s=k20260515; t=1796126793;
+	bh=tnoM0FNEyrjBFhE6zde4uOf3B6UheckWfViuenq62u8=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=PJguysfGgQ6ij9bCTTqD0Dv2/rX/dWhOCB8TasPwTlFbZutvMaYRzVw6p/67/jZfY
+	 G9q4274vgPwM9GzI6Yn7eoZDfYHP4oNDakiUNUq3VI4xfeuWgh8NRLILdNxcYv7n5K
+	 y3mU73MYqFp2NF3TqvAPOXJQkMVdIurA6+iCIeW4owUtyokDLuziHyv9wG7N1gnDex
+	 ADYIY/FWFpTd1XMwdYS9iW5Sp5QTyfr4f8cDoQIJ5KA5MUbLWKEmnwb3CcSf54oL/q
+	 LynJb70bDahtvLVADB/T7lk0DYOhM/mCizC2kaiZlnQnumpy1N9+3yNXPLcnXbh7TP
+	 wkZ9tzNf2BxUQ==
+Date: Tue, 1 Dec 2026 13:06:30 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Martin Oberleiter <martin.oberleiter@netixx.it>
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] HID: steelseries: Add Rival 3 Wireless battery
+ reporting
+In-Reply-To: <20261030-rival3-battery-v1-2-6b1feeaf1f52@netixx.it>
+Message-ID: <1r941rr7-s7nr-o1sr-n5s8-8o8ro4q8pr15@xreary.bet>
+References: <20261030-rival3-battery-v1-0-6b1feeaf1f52@netixx.it> <20261030-rival3-battery-v1-2-6b1feeaf1f52@netixx.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,60 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1649; i=broonie@kernel.org;
- h=from:subject:message-id; bh=2nw5HtLW3b3dP6F1gvf2ngvz3hqw8JsG/+kgKie4bOo=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dnh//RXbOF9VYudzyc8FFhHGT9KP2JTu//9P6OHNo
- PWu2pw7O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR82UM/2y+sYkKTLfZd2XV
- 9k+OB19Nsl3dkzJ17XrvC16yTz96mzxgZJik+33n9Gv8j+aoKdbKhq1nmsaeOOejV2PN/TvHA7i
- aWPgB
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 20 Nov 2026 16:43:51 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: atmel: mchp-spdiftx: Improve probe and PM handling
+On Fri, 30 Oct 2026, Martin Oberleiter via B4 Relay wrote:
+
+> From: Martin Oberleiter <martin.oberleiter@netixx.it>
 > 
-> From: bui duc phuc <phucduc.bui@gmail.com>
+> The Rival 3 Wireless mouse in 2.4 GHz mode (receiver 1038:1830) reports
+> its battery level on request: an output report AA 01 on the vendor
+> interface (interface 3) is answered through the receiver about 80 ms
+> later by an input report holding the level in percent in the first
+> byte and a charging flag in the third, followed by zero padding. While
+> the mouse is off or asleep, the receiver does not answer. This is the
+> protocol rivalcfg uses.
 > 
-> Hi all,
+> Register a power supply on that interface and poll it from a delayed
+> work: every 10 minutes while the mouse answers, every minute while it
+> does not, and right after resume. As the reply carries no command echo,
+> it is only accepted while one is awaited and if it has the expected
+> shape. If the mouse does not answer within 500 ms, the status becomes
+> unknown and the last level is kept. Until the first reply, report 100%
+> with an unknown status, as the Arctis headset support does, to avoid a
+> spurious low battery warning. The mouse's other interfaces are left
+> closed until userspace opens them, as with hid-generic.
 > 
-> This series improves probe error handling and simplifies runtime PM
-> management in the mchp-spdiftx driver. It also moves IRQ registration
-> after runtime PM setup.
+> The status polling in hid-steelseries-arctis is not reused: it is built
+> around headsets with sync and async interfaces and a connection status,
+> while the mouse needs a single request with a reply timeout.
 > 
-> [...]
+> Userspace talking to interface 3 through hidraw at the same time (e.g.
+> rivalcfg) can see the driver's replies, and a reply to its own command
+> with the same shape would be taken as a battery reply.
+> 
+> Tested on a Rival 3 Wireless with its 2.4 GHz receiver: the battery
+> shows up with the level the mouse reports, the status becomes unknown
+> while the mouse is off, and the level is back within a minute of
+> switching it on. Mouse input is unaffected.
+> 
+> The protocol was verified on the device and the driver and this
+> changelog were written with the help of an AI coding assistant (Claude
+> Code).
+> 
+> Signed-off-by: Martin Oberleiter <martin.oberleiter@netixx.it>
 
-Applied to
+Applied, thank you.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/3] ASoC: atmel: mchp-spdiftx: Improve probe error handling
-      https://git.kernel.org/broonie/sound/c/9d4bfe077aea
-[2/3] ASoC: atmel: mchp-spdiftx: Use devm helpers for runtime PM
-      https://git.kernel.org/broonie/sound/c/582d2686d230
-[3/3] ASoC: atmel: mchp-spdiftx: Move IRQ request after runtime PM setup
-      https://git.kernel.org/broonie/sound/c/fdec9546b1d3
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+Jiri Kosina
+SUSE Labs
 
