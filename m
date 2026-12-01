@@ -1,75 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.13.118.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109762;
-	b=1QAhN6Z/ksAUChV008eIDKNzVkvcO1nmSF/5YzytAZm4Oq5JEFi8p7GHqtFpa2yXImiV
-	 EOskj6i62CiV/31mcsi6sUNf9CtlVyErExWf1VWzApmrS6uCJbxWPtjznRJtHPOtHNFYr
-	 ii946uSGKOVbYHSSCqmxSzMhPPnuvYxxa9z4b4pnBYgiIKllQgzv1E5CZvWW60WZtm8uB
-	 cxBHkBfXESnUgYFD06ah5UoQFXRC7nX3y3DsHLv041sqoQ5w9r2lp8i9PcRbDYOC15uvg
-	 lgfNIVRMV1N0hFICVtYMwoAyY4TwLSBLgPKCKkI4YhHIzjE8lmgknMAmcvrcW1woxXA==
+	t=1796109919;
+	b=HaVK+hw0WO/XUvAfT0OlteYFmA4ScNnXAHxRB9ZPESK3+zTB14sd7vwhLR1lBevwXdfc
+	 qu6TQFf49pk1OTuG2cQ7lq2gSte8MPEMEDLT0nxfmGfTpnp6uZai39LrPvIToekizy/fU
+	 6hvhsNMt+qZBO+IasuLHgtRV0cDb6b992odO38pkbMGire5OIXac1tbFlwG6tAwsrUD0h
+	 JA6FxD8hij384cVHQ+khQWh2uRVIHfQBtsBxu9i6oIEPx7mZbeG//NsbPSlZ4zGKq7rvB
+	 01rb5ln5SHOIMnaCiul8gCngWNm9piJpmLT3ujvhGgNNwpxztHlsILax4mayA1e6SWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109762;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=bR9X4gqlokFghEFZ1ytTkI+8+pcwItcmkYIZq+lTm/4=;
-	b=hgjK2qIWO0UCITERdmY7GD+P3WtTHeLNy2K7EZPPi5ySPzcTU3BfxIaRvM7s9Z11o0pN
-	 JXZEFU/dVSY3ExRIMYIbJ2trnJfMVr2TX6lzsFsrCgSAjlB9kq8MkXz1PcKJdNl1gp7Ml
-	 lCCPQ2K4UtTDai61X9MGyI5W7BfpKUSx2hPYFm2QHvP+IoZ0qvVfv24P6JjFZUiwdZ5aX
-	 DkgyglOIJgqfoSB5puG38iMCZqv5zWL5WfC0FBdnRvrzGcPWRHtr+05b85qf+XooRE9F0
-	 Z94sq4m3Kyi4q40Q2qmjrWfsbs0lbW9+jOCPlglL8USi5tp7bbDW3zqioK8bjTkSOSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109919;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-DNSRBL:X-SPAM-SOURCE-CHECK:
+	 X-MAIL;
+	bh=1642k7PmGA1f2GDWVDl7NggXkL9xtBuI2iQjxaVCSLQ=;
+	b=yK+zQbahZXSsPRTSriBZ+Tlw5Ig8MOZ/Qz3DqE7Gua4b2sbVxBp/+4vovOXZzPfdWxQ2
+	 jFfvEYeLKsNtg4lneP91pafrFZ73c4WL+rdWRTKIJTQGHpez83e6CHD+2yaxl+NRxzktm
+	 QbtWxy+wkgBTeQasdzdlTvEpdR1WF5BuUESQ3keeNYfF2Zu3rB/SHwKMSww0oJFECwkac
+	 vf1wWampurtIvMNQhDpfQlTBLcgkU7HsXwCXyNKaRV2SueBLeoM7q0/6uPS7NQdejLCjq
+	 R4TilowEEQJ6jJclwb/yC5ii+xTBer1pIm3KtuvJl//zR7KCwQeTaeRMfOlmLUE9aog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OeFrjh;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	dmarc=none header.from=asrmicro.com;
+	spf=pass smtp.mailfrom=asrmicro.com;
+	arc=none smtp.remote-ip=210.13.118.86
+Received: from spam.asrmicro.com (asrmicro.com [210.13.118.86])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCCE4606A33F;
-	Tue,  1 Dec 2026 07:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCCE4606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i1OeFrjh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796109757; x=1827645757;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=bR9X4gqlokFghEFZ1ytTkI+8+pcwItcmkYIZq+lTm/4=;
-  b=i1OeFrjhj5h0JAmFMvQxkxVmkMsEpnWAON+kQQUh9wl4IMZaNQPbwOYC
-   5tlsBRKDAkpU4P5qZyr4TVmEqwE0/DdWeYoWyCL40ckwAH9Hxd3In7BRt
-   mJBfJ26N8eoKwxWIbVkX26itzAUG8q6ZY5g8jfC5MTMqUpJ8mWTumLpaO
-   hRTr28NrxTeejq1Q5ukIe+lJtB14lIgBGG8BMC9iMH884jFVUqfmg6oHo
-   takexKhlaQ2AXVtCMOLwMXPjIYtmgeQXdlaSvq4nXKX7gNCpyC/t80aAJ
-   1/xRjfk3mUVEAY8XMTlieeGfBWv21uwbv0heTfC3c5LZrQHAtPmBBmIsL
-   A==;
-X-CSE-ConnectionGUID: nS+rahI5Rluiz5oqkRlafg==
-X-CSE-MsgGUID: w1UgWWYOSYS4YRaYwHiODQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4825795"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4825795"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:22:36 -0800
-X-CSE-ConnectionGUID: JCRENfrATf6EeI3x+IluNQ==
-X-CSE-MsgGUID: 7uTyjQmWS7Gz+Yg5Cr3mZQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13459541"
-Received: from gaojianf-dev.sh.intel.com ([10.112.106.68])
-  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 23:22:34 -0800
-From: JianFeng Gao <jianfeng.gao@intel.com>
-To: Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>
-Cc: Qiuxu Zhuo <qzhuo@nvidia.com>,
-	linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jie Wang <jie.wang@intel.com>
-Subject: [PATCH v3] EDAC/igen6: Add Intel Wildcat Lake-R SoC support
-Date: Tue,  1 Dec 2026 15:17:30 +0800
-Message-Id: <20261201071730.3689683-1-jianfeng.gao@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA54A606A687;
+	Tue,  1 Dec 2026 07:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA54A606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asrmicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asrmicro.com
+Received: from sh-exch01.asrmicro.com (sh-exch01.asrmicro.com [10.1.24.97])
+	by spam.asrmicro.com with ESMTPS id 6B17P2KO036040
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 15:25:02 +0800 (GMT-8)
+	(envelope-from xianhutan@asrmicro.com)
+Received: from asrmicro.com (10.26.130.183) by sh-exch01.asrmicro.com
+ (10.1.24.97) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_RSA_WITH_AES_128_CBC_SHA) id 15.2.1748.39; Tue, 1 Dec 2026
+ 15:25:04 +0800
+From: <xianhutan@asrmicro.com>
+To: <linux-pci@vger.kernel.org>
+CC: <bhelgaas@google.com>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH] PCI/PM: Reject invalid PMCSR when checking PME status
+Date: Tue, 1 Dec 2026 15:25:01 +0800
+Message-ID: <20261201072501.2340605-1-xianhutan@asrmicro.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,47 +56,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: sh-exch01.asrmicro.com (10.1.24.97) To
+ sh-exch01.asrmicro.com (10.1.24.97)
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:spam.asrmicro.com 6B17P2KO036040
 
-From: Jie Wang <jie.wang@intel.com>
+From: Xianhu Tan <xianhutan@asrmicro.com>
 
-Add one Intel Wildcat Lake-R SoC compute die ID for EDAC support.
+pci_check_pme_status() reads PMCSR and tests PME_STATUS without
+checking whether the configuration read succeeded or returned
+a valid value.
 
-Signed-off-by: Jie Wang <jie.wang@intel.com>
-Signed-off-by: JianFeng Gao <jianfeng.gao@intel.com>
+When the device or its upstream bridge is inaccessible, the
+configuration read may fail or return all ones. Since bit 15
+of 0xffff is set, the PCI core incorrectly interprets the
+PME_STATUS bit as asserted and reports a spurious PME event,
+triggering a runtime resume of an already suspended device.
+
+The issue occurs in pci_pme_list_scan(), which scans the PME
+device list and calls pci_check_pme_status() for each entry.
+
+On the affected platform, a device that has just entered
+D3hot with the PCIe link in L1 may return 0xffff when PMCSR
+is read, causing the PME scan to incorrectly trigger a
+runtime resume.
+
+Check the return value of pci_read_config_word() and reject
+an all-ones PMCSR before checking PME_STATUS.
+
+This also prevents writing PMCSR back to an inaccessible
+device.
+
+Tested on:
+- ARM32 platform with PCIe endpoint.
+
+Test cases:
+- PMCSR read returns 0xffff: no false PME event is reported.
+- Normal PME status handling remains unchanged.
+
+Signed-off-by: Xianhu Tan <xianhutan@asrmicro.com>
 ---
-v2->v3:
-- Restore the v1 commit message.
-- Drop the Tested-by tag.
-- No code changes.
+ drivers/pci/pci.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-v1->v2:
-- Improve the commit message to explain the relationship between
-  Wildcat Lake-R and Wildcat Lake and why the configuration is reused.
-- No code changes.
-
- drivers/edac/igen6_edac.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/edac/igen6_edac.c b/drivers/edac/igen6_edac.c
-index 776c5db2f598..b7fb87230afa 100644
---- a/drivers/edac/igen6_edac.c
-+++ b/drivers/edac/igen6_edac.c
-@@ -356,6 +356,7 @@ static struct work_struct ecclog_work;
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 7c6f2aba8..d1f8ff856 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -2323,6 +2323,7 @@ void pcie_clear_root_pme_status(struct pci_dev *dev)
+ bool pci_check_pme_status(struct pci_dev *dev)
+ {
+ 	int pmcsr_pos;
++	int rc;
+ 	u16 pmcsr;
+ 	bool ret = false;
  
- /* Wildcat Lake */
- #define DID_WCL_SKU1	0xfd00
-+#define DID_WCL_SKU2	0xfd05
+@@ -2330,7 +2331,10 @@ bool pci_check_pme_status(struct pci_dev *dev)
+ 		return false;
  
- /* Nova Lake-H/HX */
- #define DID_NVL_H_SKU1	0xd701
-@@ -1003,6 +1004,7 @@ static struct pci_device_id igen6_pci_tbl[] = {
- 	{ PCI_VDEVICE(INTEL, DID_ARL_UH_SKU2), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
- 	{ PCI_VDEVICE(INTEL, DID_ARL_UH_SKU3), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
- 	{ PCI_VDEVICE(INTEL, DID_WCL_SKU1), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
-+	{ PCI_VDEVICE(INTEL, DID_WCL_SKU2), .driver_data = (kernel_ulong_t)&mtl_p_cfg },
- 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU1), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
- 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU2), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
- 	{ PCI_VDEVICE(INTEL, DID_PTL_H_SKU3), .driver_data = (kernel_ulong_t)&ptl_h_cfg },
+ 	pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
+-	pci_read_config_word(dev, pmcsr_pos, &pmcsr);
++	rc = pci_read_config_word(dev, pmcsr_pos, &pmcsr);
++	if (rc != PCIBIOS_SUCCESSFUL || pmcsr == 0xffff)
++		return false;
++
+ 	if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
+ 		return false;
+ 
 -- 
 2.34.1
 
