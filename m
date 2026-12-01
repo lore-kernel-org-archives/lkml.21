@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102233;
-	b=ccIw3s+15Z20aUEBe4FZ0KhzZ9OsivDX/rDqX1cCC5+jrKzlBLgVdxwKMSXof4dG9w8o
-	 vqM/HZ5+17TxSFLzHOWs/FO9iviyeYApR4JJnxd50/SnZuFRsDzYRAdYTBLF9OwHmLfmx
-	 Gal0R+JKcZP6wiiula5X9MwsrnWLrqR4zt+jEwVCImaaPg5Q8a1nwK8HfEvWxQOYKu8AE
-	 GosqZG6ipwrGRhqcl1OW46ARwBwMI+Nvbh0qFbKDNSzrawdxjWmUivRtwsHKAd1ItAGSC
-	 ppTcrzWajrvsEH9zUHQgFSko8LAPrqpSFP5I1TqZgfCnAIMrv23o7l/I5KlaVO4QKIQ==
+	t=1796102274;
+	b=kg6Xi+J/M+gmedYpDD0+36W3no8mGuHrDSWN/kUbKmrvr6vwBXqSGdHBPmLga056QDJN
+	 DAqC1Q9sjtFSqt2Fbg5xBf3dUGzS6xkXFpihI+d6+1pn8+56tXMBqqOkhxrGuyBgNu0FS
+	 Ynj4aSemxHMoHX129QRJueZtLe2v4fD879Sluy+oZHmyjJ7DtQjF0dOYp1ZUOK7dE1+z/
+	 SDIXnBX/H4tci4KVnkDjWoC6IOkRfDhAPZXDZMRQzZQhbArxyVd7TISDInvyBCSOL8bgY
+	 LUrGyV7kkzPbXlAKPE5o91bvbTUGfMJN7uMUzou9zA9bTBX4gjSTvP8ftak5zBIuGhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0A6cmVO5BKdTM3YLFhpTJdCv4od1D8+6BjEVpW38hrg=;
-	b=UUIT/5bt6KoQOmLwJdtEDiG18OuTrU04t9ZnaRWE9ofjAps5H9ZiepnuS2s9tdCcCj1i
-	 Q2eR/lTBL9utDgvm9Pc+H3ucxA8J4VMT/+n9mPwDw7Oi4fg/opT9BJc5xLDqKdB1FuA1r
-	 7tcvPMdeuv+mW1jyOnExlgbexbaS+qC6vsm2AvWqlPfzyzlF/Q5fsFrTznUilQ9lS8L7X
-	 f7PK8iUvKar6OdosVLOACngBLTGebTj1VVoQ2jzT8j5Eya64ifjPTp/mMGEt5Z6E2o41t
-	 8M43jjwbAqJY0kW6rD9Q1PglgfCZVwsPGWJmFNXL+3LrlGdwRXxSIP2A15OngQ27wHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102274;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ka9acaNQHhHnLrkgOFoICpqb1yABfPhJZMwBCmUD2+Y=;
+	b=YagXa9Yc4HI0J1Q2nw15j2HrKT87BdzI1esxIJfBSSkxN5oLp2tpah0B/f4hLxfHz4/2
+	 BztTorwTs2Yi0l2b6MrHpGYHcuaYxqGMB39pMDU/Wz5QkJk4F/R3x19lR6FbkT8q/hv49
+	 /8A5JQ4rtjAsSxMxSFrUudB5PcEgrRN+dKFbVeDlgJe444w58oldOa0EItoImpAL8orzd
+	 o0lszonACLCsd7hlyan+7RUpKgS0eFZYaonpIpRj9tapeMGea1CQvyezB1lUnWY/wC0wi
+	 eHVdyGiGNfpZjW+pyvaHd4fstfP+8AkDnR0dfmlOX/gYn4XmsPk2Jo/N6PQUDAMyCSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=FyOFe47s;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2YJ8v8R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A041606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 05:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A041606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC7D606A31A;
+	Tue,  1 Dec 2026 05:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=FyOFe47s
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cde84cb8803so3297132a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:17:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796102232; x=1796707032; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0A6cmVO5BKdTM3YLFhpTJdCv4od1D8+6BjEVpW38hrg=;
-        b=FyOFe47sWd+3xn6tTssfnwEC4yTrxZ5cmzVwYOuZJ+ORE8SgX5dsrEk7P3yl8QiNts
-         DW7HRARKfH6GSeoRHF/0zGnlDN+RuS3ivcjGh4xu82DoufcgjEESHzfG5RRHcD8mNoFt
-         q5mbuX7OFTxHagQB7w1ifFk50GtXmckRbjSYY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796102232; x=1796707032;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0A6cmVO5BKdTM3YLFhpTJdCv4od1D8+6BjEVpW38hrg=;
-        b=zBgn8kb7IB3EAysAOOdo9EDI0qQ2qX/s8j6izSEOJm2KkyY4AKZn+gFqwyq/9xNy0b
-         fMiqlhiQejAy88ByvS4CArga0lo8DtOIAPhKwZWwjL5//nBPVD54Y8KNMQitK7VWYOyt
-         NhHkLSDTnpWwW1D6vr8XOcJv/ss5m12/4YlyJ91O2ZaNvBWXpO9pSHcKRjWUWwN+pGYY
-         Zg6r/vWkdofNB4FnW8TITEnortiFRXYcTPskFm91AXZBwsCqEMmPrwTtDfupZE2bGuUM
-         bp9MPa/96DYOmr1mXZ6JsPOa49+BvNXApIQTa7duvfwPBCwfSPXQuZqm+y6x/kxSLsNP
-         3lWg==
-X-Forwarded-Encrypted: i=1; AL+hErG7zKEl4Fq+2LWV19rg63XgY0aUlSWVQMLKQgOMNVwIHtUNKA/Ei+g9T6DCihNGYKZe+q8KVmK1SXOJLNY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YxblK2Tuh7nooJ8WdOYT2DYwIXo7vkyuVvxr0fM1GDmMVL6P+
-	2nji3zu5j9gUwexQ4WSb5vaxFGF6yXwW4QCaEiB+UFhYKqcngvuMdtRzwGY9LxBomg==
-X-Gm-Gg: AZFdTZdBwfTHBtbZrgDImiv50reNo1umxn5383l23lXVphlZBL3z5C6I7zwuCGMh3Om
-	CcPM6N7b9vYtOQZH7YElJKtqEavicM5FlkUA2DHHMZrANXkirlPxBVp+phqIGUDwYzEvswVcmJn
-	xrzpqYeNrX6Vqhg/7SKX9BHacPArFLCBL82wfLImrnrmZDnkkVXAdXdc1IzLFIp9IY1SEXTV/He
-	/HaOTHhMyfRFo4/9tgVPPV/CtY2qP4sYwzLCrk4KrCoMr7zexhpVDGi2LktH76rfTQOdB8Yk1bE
-	LerU8k43K4fqgHmMquDA2ePSpbGQ0rqF3voqnVxOMV5kG4nncKfbxiGXEYkFB0xhqsabr09ShMx
-	n4IvFKo/hk9VzIjp3epD06MoyM2bOMoQrO5e00Ll80eN4vyO9+jV3q7glE2Go7SceJKWsI7pkdj
-	SreMfT0qn2KJ+1zcayoPbxUZZwp+a3UzRpRgEbIH1FzR0YwMbCJR67/Um3h+d5KTncESjuNUOcw
-	2RaL6hhN1knuTjuAK7fhzFDH3DMVNcfeNU4Is2Sr9dkvZbcOuqlILYv2dvq6FQ3iSc3oexyRo5C
-	bIYWHYiyYDh1WL9ejuBpdWqzYm7fCCvNSeEVJn74WUjlPwJNs/UGcXrgYnbZnMiEAjmC
-X-Received: by 2002:a17:90b:50:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b41c7b6044mr36932397a91.2.1796102232492;
-        Mon, 30 Nov 2026 21:17:12 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b627:1570:b7a8:70e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm58759461a91.7.2026.11.30.21.17.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:17:11 -0800 (PST)
-Date: Tue, 1 Dec 2026 14:17:06 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Chris Wiseman <chriswiseman@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] mm: zsmalloc: make shrinker compaction
- budget-aware
-Message-ID: <aw5X4jq174p6GMti@google.com>
-References: <CAKEwX=OUt4=wqDLiPvYuiTnkpuZYnszkuNQScNR93hHhVPRRGA@mail.gmail.com>
- <CAO9r8zMMGem-LTJQseT5xSSBjfr3UX2gzG_ftpw6+KF8m9v5yw@mail.gmail.com>
- <CAO9r8zOY1E7gCYnJZAfKvyHcbj8e2WVuXMqsaPGPsKR4-9itsg@mail.gmail.com>
- <18e53459a8013078.3137322e32332e3235332e313736.12c7b6.0000sendgmr@google.com>
- <avVVRYkIAQnLC_Yu@google.com>
- <18e8fb5c1c4d127f.3137322e32332e3235332e313736.289d37.0000sendgmr@google.com>
- <CAO9r8zOtL4t5pwQOE=SAWeg=k2TkhtNXgV6CJJGNTwuTebKpBQ@mail.gmail.com>
- <18e8fc17375582a2.3137322e32332e3235332e313736.2a6db6.0000sendgmr@google.com>
- <av0L2-OtxcWpQ09m@google.com>
- <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e2YJ8v8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46E991F00893;
+	Tue,  1 Dec 2026 05:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796102274;
+	bh=ka9acaNQHhHnLrkgOFoICpqb1yABfPhJZMwBCmUD2+Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e2YJ8v8RY29/gGmosWfWFbrzk2XY3tIx4jtHThFB8pJ3ZESngz9hYyR4WUE70LRSm
+	 Q6BLPKbabvNLxCxUjo/nkbhKlJSZw+zx8Q7YOV/Eayae7mc6L+mTYI/dNxqbguGkZd
+	 y0jWEZjmv5LEQYc5tWultwRbg//otJOLvZ3ULY0uoDbKeKRwcPKDy8dOX2f8al8qR2
+	 qpZ0fXtoK40Qz1V2Vt1ThmeeDb1G2zd8QedGep2M8MWL9T1njw5/RR1ID6F7zJl/cd
+	 cJ320QFIKWBIu95lufPhLA7DeK2wJml8CdnUoMy/jDZontu5coAc+qyriPos6e68T+
+	 1wTK0Q+4Trx5g==
+Date: Mon, 30 Nov 2026 21:17:52 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] crypto: adiantum - Use the ChaCha library
+Message-ID: <20261201051752.GB7060@sol>
+References: <20261201043945.50022-1-laveeshb@laveeshbansal.com>
+ <20261201043945.50022-3-laveeshb@laveeshbansal.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,27 +60,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <18e9058097a70f62.3137322e32332e3235332e313736.3e9981.0000sendgmr@google.com>
+In-Reply-To: <20261201043945.50022-3-laveeshb@laveeshbansal.com>
 
-On (26/11/18 03:19), Chris Wiseman wrote:
-> On Wed, Nov 18, 2026 at 11:25 AM Sergey Senozhatsky <senozhatsky@chromium.org> wrote:
-> > On (26/11/18 00:27), Chris Wiseman wrote:
-> > > Nhat / Johannes / Sergey - good with a 2-patch series that just removes
-> > > the zsmalloc shrinker and adds the unlocked zs_can_compact() pre-check
-> > > for manual zram compaction?
-> >
-> > If there is no shrinker now then does unlocked zs_can_compact() matter
-> > that much?  I assume zs_can_compact() is now called only from external
-> > code, so it's not expected to be executed nearly as often as before, or
-> > is there some other reason to make it unlocked?
-> 
-> Ha, fair enough - started this whole thread trying to shave 70 us off
-> the shrinker and somehow talked ourselves into deleting the whole thing.
-> Definitely not worth adding lockless reads just for the occasional
-> manual zram compact.
-> 
-> Happy to drop the pre-check and just send a single patch removing the
-> zsmalloc shrinker once Nhat and Johannes are good with it.
+Thanks for the patch!
 
-Nhat, Yosry, are you fine with zsmalloc shrinker removal?
-If so, let's land it.
+On Mon, Nov 30, 2026 at 08:39:45PM -0800, Laveesh Bansal wrote:
+> config CRYPTO_ADIANTUM
+>       tristate "Adiantum"
+> -     select CRYPTO_CHACHA20
+> +     select CRYPTO_LIB_CHACHA
+> +     select CRYPTO_SKCIPHER
+>       select CRYPTO_LIB_AES
+>       select CRYPTO_LIB_NH
+>       select CRYPTO_LIB_POLY1305
+>       select CRYPTO_LIB_POLY1305_GENERIC
+>       select CRYPTO_MANAGER
+
+CRYPTO_MANAGER should be removed too, since it was only needed for
+template support.  Also, please keep the options in alphabetical order.
+
+>  /*
+>   * Given the XChaCha stream key K_S, derive the block cipher key K_E and the
+> @@ -99,31 +104,21 @@ static int adiantum_setkey(struct crypto_skcipher *tfm, const u8 *key,
+>  			   unsigned int keylen)
+>  {
+>  	struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
+> -	SYNC_SKCIPHER_REQUEST_ON_STACK(
+> -		req, (struct crypto_sync_skcipher *)tctx->streamcipher);
+>  	u8 poly_keys[2 * POLY1305_BLOCK_SIZE];
+>  	u8 iv[XCHACHA_IV_SIZE] = { 1 };
+
+'iv' can be made 'static const', now that it no longer is passed to the
+crypto_skcipher API which requires mutability.
+
+> -	skcipher_request_set_tfm(&rctx->u.streamcipher_req, tctx->streamcipher);
+> -	skcipher_request_set_crypt(&rctx->u.streamcipher_req, req->src,
+> -				   req->dst, stream_len, &rbuf);
+> -	skcipher_request_set_callback(&rctx->u.streamcipher_req,
+> -				      req->base.flags, NULL, NULL);
+> -	err = crypto_skcipher_encrypt(&rctx->u.streamcipher_req);
+> -	if (err)
+> -		return err;
+> +	adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds,
+> +			      rbuf.bytes);
+> +	adiantum_stream_xor(&state, tctx->nrounds, req->src, req->dst,
+> +			    stream_len);
+> +	chacha_zeroize_state(&state);
+
+This should all be under 'if (bulk_len)', so that if nothing needs to be
+encrypted with the stream cipher then an unnecessary HChaCha computation
+isn't done.
+
+Also, this uses 'req->src' and 'req->dst' instead of the src and dst
+local variables used elsewhere in the function.
+
+> +static int adiantum_init_tfm(struct crypto_skcipher *tfm, int nrounds)
+>  {
+> -	struct skcipher_instance *inst = skcipher_alg_instance(tfm);
+> -	struct adiantum_instance_ctx *ictx = skcipher_instance_ctx(inst);
+>  	struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
+> -	struct crypto_skcipher *streamcipher;
+> -
+> -	streamcipher = crypto_spawn_skcipher(&ictx->streamcipher_spawn);
+> -	if (IS_ERR(streamcipher))
+> -		return PTR_ERR(streamcipher);
+> -	if (WARN_ON(crypto_skcipher_reqsize(streamcipher) >
+> -		    MAX_SYNC_SKCIPHER_REQSIZE)) {
+> -		crypto_free_skcipher(streamcipher);
+> -		return -EINVAL;
+> -	}
+>  
+> -	tctx->streamcipher = streamcipher;
+> -
+> -	BUILD_BUG_ON(offsetofend(struct adiantum_request_ctx, u) !=
+> -		     sizeof(struct adiantum_request_ctx));
+> -	crypto_skcipher_set_reqsize(
+> -		tfm, max(sizeof(struct adiantum_request_ctx),
+> -			 offsetofend(struct adiantum_request_ctx,
+> -				     u.streamcipher_req) +
+> -				 crypto_skcipher_reqsize(streamcipher)));
+> +	tctx->nrounds = nrounds;
+> +	crypto_skcipher_set_reqsize(tfm, sizeof(struct nhpoly1305_ctx));
+>  	return 0;
+
+Instead of crypto_skcipher_set_reqsize(), just set .base.cra_reqsize in
+the struct skcipher_alg.
+
+That would leave setting tctx->nrounds as the only thing here.  It would
+be a bit simpler to handle that in setkey instead.
+
+> +#define ADIANTUM_ALG(rounds)						\
+> +	{								\
+> +		.base.cra_name = "adiantum(xchacha" #rounds ",aes)",	\
+> +		.base.cra_driver_name =					\
+> +			"adiantum(xchacha" #rounds "-lib,aes-lib)",	\
+> +		.base.cra_priority = 300,				\
+> +		.base.cra_blocksize = AES_BLOCK_SIZE,			\
+> +		.base.cra_ctxsize = sizeof(struct adiantum_tfm_ctx),	\
+> +		.base.cra_module = THIS_MODULE,				\
+> +		.setkey = adiantum_setkey,				\
+> +		.encrypt = adiantum_encrypt,				\
+> +		.decrypt = adiantum_decrypt,				\
+> +		.init = adiantum_init_xchacha##rounds##_tfm,		\
+> +		.min_keysize = CHACHA_KEY_SIZE,				\
+> +		.max_keysize = CHACHA_KEY_SIZE,				\
+> +		.ivsize = TWEAK_SIZE,					\
+
+Since there are only two of these, I think I'd prefer that they each
+just be written out explicitly.  Especially since the above proposal
+would generate the strings using concatenation, making them difficult to
+find in searches.
+
+- Eric
