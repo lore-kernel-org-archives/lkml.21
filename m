@@ -1,62 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116519;
-	b=djKGL/dllkmVJ5zEQPjAXEKhZmjDuV7ywJx+rIU0a0BzgVNjYq/oP5UJkLuFJTNhAtTB
-	 tuqTDHJZZdu8zFFj1qUAyxJ7QO4iLxoFvyZshqx3o1KrlhYla+gsbkThENpp1IDU+X9g5
-	 SBVRNIlXA2TvaFU0DOkalD55hr/GAL3ivqEW7QUghdz3GOLAyuRPx05TVEtVe/2+MaN4v
-	 JAwC3jGpgpUdILeQluyJEXaQej6ox3nKT8cSuE7/dQ+rlnxwFRd82jdlsglRuztvYwkIa
-	 uNEKxRDSHmwCypvqmwsmwsicwDTUTvoYiLf3nqrHAHrYsrApXmqDW71qO52HouAF5yA==
+	t=1796116524;
+	b=vx5c6fkpIjSCHwuRbzhxSu+Usj/AgWG05SKswGZVLVVCWIKDN50cpbuBlkOxjy9jwkUC
+	 Xi4siKLh/s+kAFOom5zdQHWqYaTCh9/I1aMmmbfEwfIyVxj/WnkFiKetd9GwIl0ACrhFT
+	 mclABcSTuc0hUYYNsueCf2l/x9QA+39//XcyVWMUM/RZSDgj0JGnkWMyf/Dyhnog8G61m
+	 3+8aAs5IvCcFWeh2earhy3eiJBj7xJj3GjHSlV5/8UeoFyrYj46V2/c+fOBRuUTJdA6st
+	 eXn25UILOUBjIG9lc8xNoU3meX+NwkflcIVyZwzImZCvUsh/yKG7F26DyeMC0uv5Buw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116519;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=KeMolWcyUu/hcfm1Uew2bJNCQzJNzyWYxjQ2WNH45cM=;
-	b=f/7VdiV+LmpQFCLZlVdmv5zrDUz8dAf2klOXOW+pGBK/hMAQT23cfO34JwtxWTSQq5pk
-	 8aLPfjI2cH5vsOKJV0cedVbc3wKnVilZ35pwNlXfn8Vtdy1zstS1A0WJqo3XEW/hpJr2p
-	 6piwwKCAA/m8TQP9/cm0ibt691rCzzcKHTy3bzXA5QthNG3jz/EEFbdKXJcE6uU/6EfFj
-	 lHj8BVPn0wp5TrtVgAyBEjP8PVQOIusbl+l10k+74BM8HuhiSPJjlwiyza3tcslzBW266
-	 hvdsJx/DE97UFOMuX+veJnA/AGx2ydf4sqlNbxRdibqK+MAU5/A/Kt/bYt5qxD87F7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116524;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=VPS3DZHD9GEGjr4AlaVFFJmp1qNC0FWFQFHep4WjC9I=;
+	b=gX/+ogZ5OUn2Ys5AG9md/TQGeb4bnod8lME/9E+vV7JP0fkbd4vVemoJk7eGMEgYjc7T
+	 ugkYJIzEsW+yq6PUyLpIpWN8X+nilquf0MblVK0LFRUmg41Rtv99f4+y8SWMNbSovyFaA
+	 YPsStLsK/clK4ZCKGV14tuJXQu7pxKJiLMmsgJMI8uTOFbO6v3S3Sv8YuPe72bAvsQ64Z
+	 uPLw1Vi/bTNXwBCyU9mK7MpTAJba+JX3zkx6YiEkXESB+Sh8vA6aSu3IuvDYitNvS96AX
+	 55aIXzbaekFnQTJQMSn/7jpZMNZxJ3x7Ioum1GB9LRWQE85W0fJG5p6/tJpNp5O1L/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jtwDCe4p;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F75606A331
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F75606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jdeRi44e;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="Ka0FhK+/";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A61E606A32D;
+	Tue,  1 Dec 2026 09:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A61E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jtwDCe4p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=KeMolWcyUu/hcfm1Uew2bJNCQzJNzyWYxj
-	Q2WNH45cM=; b=jtwDCe4pUxo4g1xMyjRSOoSknnEEzOrlQPCL9Ipp3SwK1qwk08
-	4F0Xmq0ieIOR074Z7ptM+/4Ng0+EaXgnD5Ien3FlqBdyU37kVp3sbiczgeV+lErx
-	95zEnZUn2LAtYAlZH1VZsZ00L7hgDA6KQi/oRRpkGRRcZTJMWUNgzyeBM=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXPyQOkA5rXmIWAQ--.949S3;
-	Tue, 01 Dec 2026 17:15:00 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] drm/panel: novatek-nt36536: add 40Hz and 24Hz modes for CSOT PP8807HB1-1
-Date: Tue,  1 Dec 2026 17:14:51 +0800
-Message-ID: <20261201091454.153619-2-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261201091454.153619-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=jdeRi44e;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ka0FhK+/
+Date: Tue, 01 Dec 2026 09:15:18 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796116520;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VPS3DZHD9GEGjr4AlaVFFJmp1qNC0FWFQFHep4WjC9I=;
+	b=jdeRi44eOe40AmTCf44Fo1PWgJnV88A0dNJ5DI9tx40XbvneEtzboJUkC+JZReBPf+LgwC
+	/swU0TeRfE0U/wLbKer+CZ704KXAezp8+Pg2I7L48Xi7h+NWYm2gaHeEkAaDSm84BOMCMH
+	1aOGWEhm2m5GDfqEs9caJRjQ2veMu/P/XYlMSWEz3xOl1gFpUIc54tuG7PA/eaczBiP+Dv
+	XuIdv1LV2r7rt45LOjsv3QmaXDwpnBV9vnL+CCyt1McAEYdH1seJD4s2UtwPsT+u0nqvHV
+	g2bWfOz84hBhm7HYb61PSfICiTIsSAKC6csnalFUE+CATRAip5xdvXZe32jJLQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796116520;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VPS3DZHD9GEGjr4AlaVFFJmp1qNC0FWFQFHep4WjC9I=;
+	b=Ka0FhK+/zRBd8N4u56S9ykESHufVRxcuKtagidgQnuOoM4xw0VqiSRQDjlPABOeENZIWLo
+	vvD0skrz5ATsalAg==
+From: "tip-bot2 for Troy Mitchell" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: irq/drivers] irqchip/riscv-aplic: Use handle_edge_irq() for
+ edge-triggered MSI sources
+Cc: Thomas Gleixner <tglx@kernel.org>, Troy Mitchell <troy.mitchell@linux.dev>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261112-aplic-affinity-fix-v3-1-943d25cfbfad@linux.dev>
+References: <20261112-aplic-affinity-fix-v3-1-943d25cfbfad@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,69 +78,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDXPyQOkA5rXmIWAQ--.949S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Aw17uF45AF17ArW3Kr17KFg_yoW8WF45pF
-	48KFy3ArnaywsFvrW5CF1S9rn8Za1rGrW3KFykG3sIkan8AF4jy3s8Kry8tryDJws3AF12
-	vFs8A3s8Wa9Fyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82
-	IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
-	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxU2WSoDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAms5
+Message-ID: <179611651815.1190409.15272477046559691201.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-The CSOT PP8807HB1-1 panel used on Lenovo TB322FC supports 40Hz and
-24Hz refresh rates in addition to the existing modes. Add both modes so
-they can be selected through the standard mode list.
+The following commit has been merged into the irq/drivers branch of tip:
 
-The vertical totals (10200 and 17000) are taken from the panel datasheet
-and follow the same htotal/vtotal layout as the existing entries.
+Commit-ID:     89d715966357491fe6bbc7be6c71d420492664b5
+Gitweb:        https://git.kernel.org/tip/89d715966357491fe6bbc7be6c71d420492=
+664b5
+Author:        Troy Mitchell <troy.mitchell@linux.dev>
+AuthorDate:    Thu, 12 Nov 2026 08:14:42=20
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Tue, 01 Dec 2026 10:10:44 +01:00
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+irqchip/riscv-aplic: Use handle_edge_irq() for edge-triggered MSI sources
+
+In MSI mode, all APLIC interrupts are handled by handle_fasteoi_irq().
+For an edge-triggered source the APLIC forwards each edge as an MSI and
+keeps no state after that, so an edge which the CPU side drops is lost.
+After an affinity change, the next MSI can arrive on the new CPU while
+the previous one is still being handled on the old CPU, and
+handle_fasteoi_irq() then drops it.
+
+The fasteoi flow also never calls irq_ack(), which is where IMSIC applies
+an affinity change that was deferred while a previous vector move was in
+flight. Such a change stays pending, and later affinity changes of the
+interrupt only update the pending mask.
+
+Use handle_edge_irq() for edge-triggered sources. It acknowledges the
+interrupt before invoking the handler. If the interrupt is still in
+progress on the previous target CPU, it either waits for it to complete
+or marks it pending so that the handler runs again.
+
+Fixes: ca8df97fe679 ("irqchip/riscv-aplic: Add support for MSI-mode")
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Troy Mitchell <troy.mitchell@linux.dev>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261112-aplic-affinity-fix-v3-1-943d25cfbfad@=
+linux.dev
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/irqchip/irq-riscv-aplic-msi.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-index 8bd1256501680..4d661033791b7 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-@@ -320,6 +320,28 @@ static const struct drm_display_mode csot_pp8807hb1_1_modes[] = {
- 		.vsync_end = 3040 + 10226 + 4,
- 		.vtotal = 3040 + 10226 + 4 + 330,
- 	},
-+	{
-+		.clock = (952 + 138 + 16 + 16) * 2 * (3040 + 6826 + 4 + 330) * 40 / 1000,
-+		.hdisplay = 952 * 2,
-+		.hsync_start = (952 + 138) * 2,
-+		.hsync_end = (952 + 138 + 16) * 2,
-+		.htotal = (952 + 138 + 16 + 16) * 2,
-+		.vdisplay = 3040,
-+		.vsync_start = 3040 + 6826,
-+		.vsync_end = 3040 + 6826 + 4,
-+		.vtotal = 3040 + 6826 + 4 + 330,
-+	},
-+	{
-+		.clock = (952 + 138 + 16 + 16) * 2 * (3040 + 13626 + 4 + 330) * 24 / 1000,
-+		.hdisplay = 952 * 2,
-+		.hsync_start = (952 + 138) * 2,
-+		.hsync_end = (952 + 138 + 16) * 2,
-+		.htotal = (952 + 138 + 16 + 16) * 2,
-+		.vdisplay = 3040,
-+		.vsync_start = 3040 + 13626,
-+		.vsync_end = 3040 + 13626 + 4,
-+		.vtotal = 3040 + 13626 + 4 + 330,
-+	},
- 	/* 1064606.4 KHz */
- 	{
- 		.clock = (952 + 50 + 16 + 16) * 2 * (3040 + 26 + 4 + 50) * 165 / 1000,
-
+diff --git a/drivers/irqchip/irq-riscv-aplic-msi.c b/drivers/irqchip/irq-risc=
+v-aplic-msi.c
+index fb8d183..5aa9607 100644
+--- a/drivers/irqchip/irq-riscv-aplic-msi.c
++++ b/drivers/irqchip/irq-riscv-aplic-msi.c
+@@ -69,6 +69,21 @@ static int aplic_msi_irq_set_type(struct irq_data *d, unsi=
+gned int type)
+=20
+ 	if (rc)
+ 		return rc;
++
++	/*
++	 * Edge-triggered sources are fire and forget, so they must be
++	 * acknowledged before the handler runs. The edge flow handler also
++	 * replays an interrupt which arrives while the previous one is
++	 * still being handled on another CPU after an affinity change.
++	 */
++	if (type & IRQ_TYPE_EDGE_BOTH) {
++		irq_set_chip_handler_name_locked(d, irq_data_get_irq_chip(d),
++						 handle_edge_irq, "edge");
++	} else {
++		irq_set_chip_handler_name_locked(d, irq_data_get_irq_chip(d),
++						 handle_fasteoi_irq, "fasteoi");
++	}
++
+ 	/*
+ 	 * Updating sourcecfg register for level-triggered interrupts
+ 	 * requires interrupt retriggering when APLIC is in MSI mode.
