@@ -1,51 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135609;
-	b=QItXMlKGnVF4c4kv1hEad93NGJzlXCMPETwl6gHVgrM2wXOlNQK5QgtN9rucDYXLNz6i
-	 tI5N/PUXvQO22c1XevrFVTY37PeOLX1XVsU+IrTa5ftYVTcJCMzDPGVCqu5ohLduz0Qcp
-	 hjbCW7KOMtWuAYWAHooqLZgZR3k1DpOT58d0YY7aJWHBFcz8w2gOFRw+hVSkiIw1h+zF+
-	 wjTTb4AtRjaJOCK3I+4uUtxoEfI02LXdG2EgOASPVoPtpeYkl63kr5vIvJrtsjSAweD5N
-	 yfnnQESmloOO++AEXKH1hcu0tY6KJmqluDHdZvbyLxcJA1BV9Vq8I3Acq2QmU42e61w==
+	t=1796135611;
+	b=GyuoPuGi2q/mLeFiXk5FYXaUDwN8e2ZJJ9JPnEuDcIioQFV378qNSDzxrvMpgaeKB7F8
+	 nUJaG1iof8cR5GzawqN+88a7ExBHo5truM9ktJByP4+mZ7Ye4j+RUte/yXyE70Znk6zXL
+	 pMCT6dyEV7FU50iVDO0fWCGYE+Xpcga7ocab21PXsqIFz1H7u+96jmVqlxiw1UXUNyEnf
+	 guEBANdwI5R680XLzmnERnn7PIZWoLCfvcQzmd6+QJAJLVtWR+SwuF0BocGAMgNXtuv+p
+	 wY09RkdlBxPgp7vaq98T5e8I757uVx+gSpto3t6DGj5zBXJ9WidBi6cdPkDUU6RjlnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135609;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Date:Subject:
-	 Message-Id:Cc:To:X-Mailer:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=;
-	b=tv2zw9DsQmP/3gNX7SstzOiHmIPgWqQLQBpF3tTrDvkkmDlTR/fD9e0RVZqV47DqBBhs
-	 bAvAtWQ3ec3moGjj20kwOE08dYD5JRalh7EVvmUtXVj/Y1U826NbR78o1xJ6EnLEv+HKL
-	 ysfA3xuMGTjn7ch+HC3iM0W47oF8XeFnPkbVCNwa/KRC/a9j+VX5/SXXc9NnN46s+Zz7n
-	 wbMHQE+RGYrOBs7UOe2cvoZpCRvZjjAUjHdT/5HnEOYEHdqIp5Iz+XDYwMZAr2LbeX/+e
-	 GN+N8OZxFtLjNq+tFOUo4HbpebajkioIIEvil+7fX5XYOUQwHtBmLDlCXkMUKRw8jSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135611;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DmrVv4dQeYNECAQ70IeYDJa+RTUFfRhTrlfM+irn3wA=;
+	b=zdAQOXVY5RNN+C+aV8KZAQ320FnXRoNozx1nhvFxsDSG2blWTqF8oJZk4aQFdc6xxnL7
+	 k2SOY9lvirSR7Z/GpdUGVVb9YOR6j68K/H5P1BuHtAm0k3JGGbTNaL8mUEcySbemVd+4U
+	 JSFocQ/a70uZnTI2WY/DLAg77png4EaEeSyrEt2xBYElZSbtsh2vxng/7iV5rVS3c73sv
+	 ZkBBDnSXvr8TpDbnXyVH3uFB8zAN775XxEZD2Wipb2j/lUCX3QZ0f1mHgZbWgopfNLbeF
+	 88TnTbXCeTJan2fukHn1J8o2w84Hl2IiRt9RpHTYIbgjy9ypoakrXVx+knQoJsTpAPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx;
-	arc=none smtp.remote-ip=57.103.88.172
-Received: from outbound.ci.icloud.com (ci-2002e-snip4-1.eps.apple.com [57.103.88.172])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB39606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 14:33:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB39606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=bVhlx4Jx
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPS id 572EB1800324;
-	Tue, 01 Dec 2026 14:33:27 +0000 (UTC)
-X-ICL-RepId: 01a23206-5c26-74a9-aa79-838df0352f44
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796135608; x=1827671608; bh=NUHyrLPrbvvim4OShgQSTQ0bafW9y5jN66mvweUyCFA=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=bVhlx4Jx910onRJO5s2wKT9jKXsH4p+ViRPAK8Zocqa/y32Q17EL5cQG0iVmGRxKhGgtoxqVSNBQz8eAHdqRJ+dT5eF2j+FSVd0x4qE5/4YcUpLZd+zQ7nfYMH1iek3t0rVlg50U8cPNtvkOS9GIzPcbmq+qsHDsBG2KGH7oJhvpW8h2+1rqt2pQ1W80YqYCGeMFRM+1L7EtfNgPLmUgto1tjcvNbSUh5ZQ5rU4JEbBjJ3EXKF75AUPN2ZkvQNyrEpxkHu+/ZI7PFaqAKzuiT8olkTa/47QtDMyQjlLnT/Qzuqvv6BTThnH4iMLUCLmmP3C8Zkb14ufWSVp9kts2gg==
-Received: from smtpclient.apple (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-0 (Postfix) with ESMTPSA id D7D0E1800846;
-	Tue, 01 Dec 2026 14:33:26 +0000 (UTC)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: fiizemanperez02@icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F25D606A337;
+	Tue,  1 Dec 2026 14:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F25D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xYOvA-0000000012i-1zxB;
+	Tue, 01 Dec 2026 14:33:28 +0000
+Date: Tue, 1 Dec 2026 14:33:25 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Paul Kocialkowski <paulk@sys-base.io>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Michael Nazzareno Trimarchi <michael@amarulasolutions.com>,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Marco Felsch <m.felsch@pengutronix.de>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Detlev Casanova <detlev.casanova@collabora.com>
+Subject: Re: [PATCH 00/14] media: Add V4L2 H.264 stateless encode and VC8000E
+ support
+Message-ID: <aw7atQdQEvg-I5Zc@makrotopia.org>
+References: <20260522101653.2565125-1-paulk@sys-base.io>
+ <ad9788bba0851dcb86c22f40c2562f2a57ac8e6c.camel@collabora.com>
+ <CAOf5uwktfp0a3Vi5Jd8Zw5knGMHd_FH=iusRX1NgHYC4VSuzBA@mail.gmail.com>
+ <arQxC3DmDyVIGdqq@collins>
+ <CAOf5uw=SeHZSnYjPOptAGYwPkQc7L7gDpOrDWJH3UF0r1qdrtg@mail.gmail.com>
+ <arVnQmik-CveaAkY@collins>
+ <CAOf5uw=K5tWiodM0SEP_nFn0vBv3=YRFWrY1Bd-1jPmZtM7G4A@mail.gmail.com>
+ <48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com>
+ <arWIcrSFkEA4GMTY@collins>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,58 +74,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Date: Tue, 1 Dec 2026 08:33:14 -0600
-Subject: Re: [PATCH v21 06/11] selftests: tracing: Add a basic testcase for wprobe
-Message-Id: <AE8DF501-3E68-423A-98FB-D6A9E957E53F@icloud.com>
-Cc: alexander.shishkin@linux.intel.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, irogers@google.com,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- mathieu.desnoyers@efficios.com, mingo@kernel.org, peterz@infradead.org,
- rostedt@goodmis.org, tglx@linutronix.de, wangjinchao600@gmail.com,
- x86@kernel.org
-To: mhiramat@kernel.org
-X-Mailer: iPhone Mail (24B156)
-X-Proofpoint-ORIG-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX/vhZPioWSsm/
- 7XNYRnF5ODZyCsGXpSzFkK0DM0tKfo8fR/9OOEpGs/8fb+3zS06uTofI2svdfY6/Ui5o7ufDIUH
- +/Ffsv9R7goMzca1vWp7HK0DsvqdEx0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NyBTYWx0ZWRfX8FRPDjRxThW1
- z0H52l0hypmOB+qFgKEp5plpWJgZdOhwlyIMbb95qrOr/RP73R58Ja6ZbJyLkpuKuvPvSjvNvcI
- 9Hngai8AANnXuJy366FvCOu0AFAdjOZYxvdEF4gArTDZ8EqAmsECrczZefSgwY8uHAamUqnZ5Vo
- 9dbekD5YM1grYX/Pcm7fHJA63mvAgetAl3UFE+lWV5SgMfXg0WKtHPPlNo/Ep0w9PCKFG+GFzT9
- Fg2p2IjiRdgHrnbFtIpEVOZ3OIQH8dOaocxxxzKUxdIWcz5A9/b7fyWASiCKqk1yTqCJdxkB078
- Sivf1ITD7Z41IipO+6zIJbsjtNknHeY0tryPOREAP3DFhap1uHmrmnBSgZrI/s=
-X-Proofpoint-GUID: 870drAl2waRkd18-NSAgAIHCsjCp_5fm
-X-Authority-Info-Out: v=2.4 cv=PsgG/AM3 c=1 sm=1 tr=0 ts=6b0edab7
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=USEUNg7xlNMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=6uOZW5gG_GFTgJ11RZm6:22 a=-vFg26Cn2G0S7XMoHJcA:9
- a=QEXdDO2ut3YA:10
-X-JNJ: AAAAAAABKLxalMzbhN/siCaxB8iFu3FmymKGUdS9NZuRq7InaMdhbCyMYdUiDYa9DQMfN9
- xPkPKYUGFbTFFKL1nI2Uun8mRM+/IlKOYZmeBeaqjfo8AGoaAbnE0xni/tgSnRW/E2la7P
- u2u2EzQDOHTbsG3TW5aT2GyiHmbLMmrSdNeWOysliOXyPRGVI54jEDjXqWNmMDO1q7+3yW
- 2ULTCkP05Kwg7wD/VxGiydGrQE49DnIOqARlO8vleWbW0XbeNc3bDptPkyd5G3qUwnibcj
- XsoAh9CDEFNLMWjJdj0UPIq6iilX35w1wGME2v02C5t2jrkEZ4Uei/mpeTGVTlyZGnR0V+
- DzxVZMguOwXp89PMDfBLAxAdDF53L1N92V2JcRAILrwfLhRSXmvK36gXGY0q3nEj5IPqa4
- 0gc7JSzZ6/gi20l+cfPj3JeC81G7zx1BvtodstGfQ9sKaavYha5WAiDJBxXqoQU8z7CZAy
- JS0HV5M49ljqPwzkONFXmXnFthgXDJHu/r72hV65fuMqTHIU+9msRI1acOngul/wMH1muf
- DsuUuifGEhIkU6Y4cSdck1Y+HBbQ7AufHerlCRpnLexTOdRbJwpxZr3plZSoLaDau3G+/Q
- YXSe9Yo0XIzljAIf61jG9fBbDvrRBOzo/5w7bihvKck4mkXyc5+Ky1CowXF/Ib1YP4HPx3
- Dz1FxOZqKbYbXeBumc9umi298AMzRWv3W1+hJg0Lw2pcMSKnaWCyZ6AMK1DDVRDVchJlIz
- jUiQu2CL6v2Lu7DuMW5e65ypzbkFcPruR64hp74L/WxNXwX3nNUv79TvMZ9mQ4fnE7sfI3
- +mnYxM9kLIc+rnf0m2YjMcizztYrsutqMrNM3apGgwToBrS7ex8bYpDzw/wzDh3S83DIku
- 30RuvBajAY5jMiU8u1RFToROmUp+2sx5kPnt0qDSmcCuztvE/ZEIGDZSflqS+Rh0TyedY1
- dZ3g4ckrP+8xysVwkktJ8zlDHRKZiddOVxABZCqhB2mVnHLj+2uNPIhyo8nNjiXIgICWFX
- jbGNmQzywNQLyDr7C4H/T1EUavoOZo2vjco9u8Kb8mOq3Zv67+XhNH6D8XKHb39xg8B88p
- ISm4WcG8yATcV8I0YAzwlywRWRu7H++vbFETY3leK4AKD1+rOk2OY3YgMd38ryHXSK0Sa5
- XL6Vm/AF+L4a083wHo9QdHklqE19gNJFqK0q8n2X3uDKHY1F7ogSuqZnqNbBXdXkBGlSAN
- JEOf0MaSF8K9Mf+o9zhDI3gOO4o0ju9VtYiZDiH+5fzP4qMtUxpyIPWlkqZdzZCUzJK5r2
- HaEKs2NNlYkt8SsR32tJcEuvxWLAzcpfA6LbcAaFPEmxDaO291VI8Az+Qsz4tsRB+86PUT
- QV79GeUzK/LndkZBQMdeQJdKtOK2w5MSxH6LnJwsDekszlKJ7u3ieUP2H8q8cmkCfy+pFI
- BEvFcW3D1SuSiFjIjYpNgRkkETp9WL
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <arWIcrSFkEA4GMTY@collins>
 
-Gobierno de M=C3=A9xico AULA=20
-Enviado desde mi iPhone=
+Hi Paul,
+
+On Thu, Sep 24, 2026 at 10:30:42PM +0200, Paul Kocialkowski wrote:
+> > A second implementation, not just a variant of the same brand would
+> > also be nice.
+>
+> I still have it in mind to add support for the Allwinner encoder based
+> on my earlier stateful-ish attempt. Hopefully that work can be funded.
+
+I can offer one: the Rockchip RKVENC v1 encoder of the RV1109/RV1126
+("vepu541") and RK3566/RK3568 ("vepu540"). It is Rockchip's own IP,
+not a Hantro derivative, and it encodes both H.264 and HEVC. I posted
+a stateful RFC driver for it two weeks ago [1]. Its hardware back end
+already takes a per-picture description without V4L2 types (struct
+rkvenc_frame), and the GOP, picture numbering, parameter set writer
+and rate control sit in separate files, so a stateless front end on
+your core replaces those and keeps the back end. I have RV1126
+cameras and an RK3568 board to test on.
+
+Since you said the core and helpers change in v2, I would rather port
+to v2 than to v1. Could you share your work-in-progress branch, or let
+me know when it has settled enough to build a second driver on?
+
+Two questions to plan around:
+
+- HEVC. RKVENC v1 is used for HEVC at least as much as for H.264 on
+  these cameras. Is an HEVC part on your roadmap for the series, or
+  would you welcome a proposal on top of it once the H.264 part and
+  the spec are settled?
+- Rate control. My driver's frame-level rate control went through a
+  few rounds on real camera streams; I summarised the lessons in my
+  reply to Nicolas's review of 02/14 [2]. I would like to feed those
+  into your helper instead of carrying a driver-local model.
+
+One open point outside our two series: in the VEPU510 thread Nicolas
+explained that encoders which can protect memory through an IOMMU,
+like this one, are meant for the DRM-style driver with Vulkan Video
+in userspace. I am asking him and Detlev in my RFC thread [1] whether
+RKVENC v1 is in scope for that work. If it is not, the V4L2 stateless
+driver would be the interface for this block, and the port is worth
+starting.
+
+
+Cheers,
+
+
+Daniel
+
+
+[1] https://lore.kernel.org/all/cover.1794666330.git.daniel@makrotopia.org/
+[2] https://lore.kernel.org/all/aw7Y5HKZhk6F7iKy@makrotopia.org/
