@@ -1,52 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127174;
-	b=Uds//62Syen+/mUTwxxJCmDuZj6iucpnST+KVh3+506HOy6wYe6sNCvJMoOlv4MGqeCc
-	 RkEVkfXvTeuhL8cysbwnfqoWiI2skWpcNFufBlGj92TgpwPR0EB702uGwStv53JhGbS2t
-	 6NiEEjMBGfBvt616asTPti4cMNP/Dx6+bQAvSDsiU6xudQ+NC2FbZ0kl79376i8t9NiTm
-	 h2asM3akReHwPBJwE4lFAYw60iH7wAvPr2E8vOONFmCWdZYGTX4kd+UPHjSwDeRp0pbYT
-	 oJWiBjcz7Z5eVMuqbRYaeXOqKhISIMIgL+hl3zf4tKa2UmG7Sy7cvfuxS38f4XBeF0w==
+	t=1796127193;
+	b=O3QUkqZTpTnoNeFzfkWNdzP/xko7OR0BpQMjSsfe600KmDcVItMqD+m9GMfDdsTKz1vk
+	 JHfh8itWp99pHbX4IQYjigGaokLgggz/+sKkKM/tqYyboT3JWfdjm71sVFrY2XxdWvIkj
+	 4BAcVA+HW/PeKSClHVg4bnvFXi2yaBBgqCqTU4DqMREKz9CACqfk6L9g4JgAoW2KUPtP5
+	 eLmwSbeEo9VF/cOIVnz4AcvKJa5GVtXBwzJJnNjpl8XnUzY43jJdG9d6O1LtHXJDMLaid
+	 9B+5j0r3J/2QvfJw5upqEyq0fDpCna7OtQU0RP59WMqS+6EBXgA5aNk3KyI5ZGjuMSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127174;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=4853NWhf5BV8UgwFmJjZVBO1G2v11owYleND3xWHCJU=;
-	b=yOdL0eOnguv11CFRqqxrcylNZqubRSNr/A1m8XP7KENYijswIt/FbqOdz8IM4WxebwlI
-	 S3cJQ7bHd1zIGWLBOaVVQr0bPSP/1cnXLI8MrEXVdQRvWNRPa8fUAzL3vBGALh5vZ3lDy
-	 I+F7IlaIurVhkfMFAiO1eNytcWcfvNvXuvfy8JYB/rhr9VL1D5SSCxghJ50Fqx+juctJ3
-	 /LWroMIqiswYc9SdctR2u+mddGnlVNV4g3/2KHczbp4u8/P7CRSkjOTZvKtt/jZhAJ1RH
-	 sL4y8MNP1mQLuVrdhF6ynfFb+K91QLifkNJDsEVvWzAr8T/3Ksx7HqWlcBV2tT4Vufw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127193;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hTV62jp9+uYUFTgqz2c9eWcuWSooFtprQ6/rKxK+Bbs=;
+	b=QM3nAiQlwEhDGnL6N5Jwzp7qpDiC5/nR8TOIBB1H22Ta5fapz+lU6c7Fbus2w5aQ529f
+	 qKXai2jTJmtJeo582ahgi23H6r95ZK734UKp2mFA89qKeUJivi7A9xMkJFWow/ghq2yZd
+	 9Eur073rlGm/K3ffSMHjHeBaQ/XrXyKyXhOofGPTVVaS3cY59Tb1zH9+BPBpCn2OnSi+X
+	 6wTyS3NFFabRUVkLStHdEt1riBiMCQ3VFG3Gl8RWQTrelWewgGblc94ulRzniiAis75vu
+	 CNl3JlIkq6iMoXSBZpGxQzBNVFr2AmhqxQjMbiZ1VLw77o1kY6ryxMH4kSMl0WUpuAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 644B2606A31A;
-	Tue,  1 Dec 2026 12:12:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from xuhx$hust.edu.cn ( [10.12.171.161] ) by ajax-webmail-app1
- (Coremail) ; Tue, 1 Dec 2026 20:12:46 +0800 (GMT+08:00)
-Date: Tue, 1 Dec 2026 20:12:46 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
-To: perex@perex.cz, tiwai@suse.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: ASoC: intel: atom: SST: synchronize the DSP threaded IRQ  against
- the PCM close path (UAF)
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
- 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
-In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
-References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
- <2026102727-data-sequel-ce41@gregkh>
-X-CM-CTRLMSGS: =?B?FoXfUDiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkID+RhK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDB8606A31A;
+	Tue,  1 Dec 2026 12:13:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkID+RhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4FE1F000C1;
+	Tue,  1 Dec 2026 12:13:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127193;
+	bh=hTV62jp9+uYUFTgqz2c9eWcuWSooFtprQ6/rKxK+Bbs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=fkID+RhKyF09xjgZdY2YIfVJta3QUoQJ65b99VDAa6BZIKaFEZFfOGcWhfoAtxlTX
+	 a9sluMQd6eX+EfdsGX3qBI+VvpKMTxl2QzuHQirQxV078JbjaJ/EHc8i9FMSbJMId0
+	 2mXemh5qTsItIfKbCAwmfXnrTLhAnUpBRKvJJBD1HW19cfAdkp3lCb+rslw4Ki6gUL
+	 k7ac+5BFnUC8EwTY/3Qps0kuURAbK2ICG+HRZ/InV9+6wbVFFashoyc3vne4tsQz63
+	 3uAb9Wu4ewyX2Sk8Ysi96dwFiMCR2Zq25p07mT24iQGIyQ198fV1Ng/470ErpDyyI1
+	 Ad6mx03zf7Zbg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,194 +49,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <6bec0952.4b54.1a231858e47.Coremail.xuhx@hust.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:IAEQrMBGj9C@uQ5rzOM0AA--.13805W
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAgIIB2sOUCpPvAAAsj
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 3/3] media: iris: fix out-of-bounds read in gen1
+ sequence change event
+From: bod@kernel.org
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: vikash.garodia@oss.qualcomm.com, dikshita.agarwal@oss.qualcomm.com, 
+ abhinav.kumar@linux.dev, bod@kernel.org, konrad.dybcio@oss.qualcomm.com, 
+ mchehab@kernel.org, hverkuil@kernel.org, stefan.schmidt@linaro.org, 
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261126212904.27207-4-dennylin0707@gmail.com>
+References: <20261126212904.27207-1-dennylin0707@gmail.com>
+ <20261126212904.27207-4-dennylin0707@gmail.com>
+Date: Tue, 01 Dec 2026 12:13:08 +0000
+Message-Id: <179612718871.1465785.9639799348758757254.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5666; i=bod@kernel.org;
+ h=from:subject:message-id; bh=umW7xS9PciXfE2f+KBwiac3u8ZkKLJixWNqJPGciIfI=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDrnUEQyHgzXRM1yiFMxvb4lVYOdpa620Wo616
+ kS3sMUuG+OJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw651AAKCRAicTuzoY3I
+ OuofD/92M8aVS2wSVn2c8mqAyh6S/3hOlW1AInA77XN9nj6lSfJHrosJc+PGQav3WcEbMR6Wnwt
+ SrkHyn+yd0WbvaKOZlpq2YoAQWgPDqK1DPW07eFL8HNsrx3OURqt6XTn7egfsM2WWp/vOd9uMws
+ RAxoPfgZFXIaQ2+gYgo78kHyVp/vTfU5EbE0enhcqp/ppfS00e0UO7tXzu3WZ7yDDq94leSRKaA
+ 9rECY9c4cV/t1NwMrTO7DHFWCCzLvkdgzy7+u4CssbB7WPOiJneCkW0pH6u78y024ae4RnS+irT
+ OE0DEajZPu09tD2z9XpEmjL9ps3fY7ScsKUe+Wl+rOEpg75Zx/05hPN1hmiBegz7nW9w45b95qm
+ lbuVv94u4AdQ6CNXuHatsFkXe/a5CwrtP710pwfGK9C1fS1p1d6HQ1LuTBXErN8ai+LrfnHf2dF
+ /Eca9rETYohM4bcZ7XSbXLVtqeCIKAcJufCcY0TaIyFDcagI2eK79L0yeGpNF9KyjqHFI6eUGXO
+ j20hyFdtdq+7FUtKRb3eKY0FWRnTkFQv97L53EfgledDcyo3xisFgvb31lYtbzrRq4hr5e/QZxI
+ pDXJ3a93Saoh+LFxMEOerZrQIXLUhHdaWJrs/OeStuh8ceUSzeg9Of/ABMVICj1DdxKnKgggw4b
+ WWqGkNtu9j1kbgA==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-VGhlIFNTVCBQQ00gY2xvc2UgcGF0aCAoc3N0X21lZGlhX2Nsb3NlKCkgLT4gc3N0X2Nsb3NlX3Bj
-bV9zdHJlYW0oKSAtPgpmcmVlX3N0cmVhbV9jb250ZXh0KCkpIHRlYXJzIGRvd24gdGhlIERTUCBz
-dHJlYW0gc2xvdCBhbmQgZnJlZXMgdGhlCnBsYXRmb3JtLXByaXZhdGUgc3RydWN0IHNzdF9ydW50
-aW1lX3N0cmVhbSwgYW5kIHNuZF9wY21fZGV0YWNoX3N1YnN0cmVhbSgpCnRoZW4gZnJlZXMgdGhl
-IHNuZF9wY21fcnVudGltZSAtLSBidXQgbm90aGluZyBldmVyIHN5bmNocm9uaXplcyB0aGUgRFNQ
-CnRocmVhZGVkIElSUSBoYW5kbGVyIHRoYXQgY29uc3VtZXMgdGhlIHNsb3QncyBjYWxsYmFja3Mg
-d2l0aCBubyBsb2NrIGluCmNvbW1vbiB3aXRoIHRoZSBjbG9zZSBwYXRoLiAgcHJvY2Vzc19md19h
-c3luY19tc2coKSBnYXRlcyBvbmx5IG9uClNUUkVBTV9JTklUIChkZWxpYmVyYXRlbHkgbm90IG9u
-IFNUUkVBTV9VTl9JTklULCB3aGljaCBpcyB0aGUgc3RhdGUKc3N0X2ZyZWVfc3RyZWFtKCkgbGVh
-dmVzIGJlaGluZCB3aGlsZSB0aGUgc2xvdCdzIHBlcmlvZF9lbGFwc2VkIC8KcGNtX3N1YnN0cmVh
-bSBwb2ludGVycyBhcmUgc3RpbGwgcG9wdWxhdGVkKSwgc28gYSBmaXJtd2FyZQpJUENfU1NUX1BF
-UklPRF9FTEFQU0VEX01SRkxEIHRoYXQgaXMgaW4gZmxpZ2h0IG9yIHByb2Nlc3NlZCB3aGlsZSB0
-aGUKY2xvc2UgcGF0aCBydW5zIG1ha2VzIHRoZSByZWFsIHNzdF9wZXJpb2RfZWxhcHNlZCgpIGRl
-cmVmZXJlbmNlIHRoZQpmcmVlZCBydW50aW1lLT5wcml2YXRlX2RhdGEgYW5kIHNwaW5fbG9jaygp
-IHRoZSBmcmVlZApzdHJlYW0tPnN0YXR1c19sb2NrLiAgVGhlIGNsb3NlIHBhdGggYWxzbyBuZXZl
-ciBjbGVhcnMKcnVudGltZS0+cHJpdmF0ZV9kYXRhIGJlZm9yZSBrZnJlZShzdHJlYW0pLgoKTmVp
-dGhlciB0aGUgc3VzcGVuZCBwYXRocycgc3luY2hyb25pemVfaXJxKGN0eC0+aXJxX251bSkgKGlu
-dGVsX3NzdF8KcnVudGltZV9zdXNwZW5kL3N1c3BlbmQsIHNzdC5jKSBub3IgdGhlIGNvcmUncyBz
-bmRfcGNtX3N5bmNfc3RvcCgpCm1lY2hhbmlzbSBjb3ZlcnMgdGhpczogdGhlIGNvbXBvbmVudCBk
-cml2ZXIgaW1wbGVtZW50cyBuZWl0aGVyCi5zeW5jX3N0b3Agbm9yIGEgY2FyZC0+c3luY19pcnEs
-IHNvIGJvdGggZmFsbGJhY2tzIG9mCnNuZF9wY21fc3luY19zdG9wKCkgKHBjbV9uYXRpdmUuYykg
-YXJlIGluZXJ0IGZvciB0aGlzIGhhcmR3YXJlLgoKVmVyaWZpZWQgb24gbWFpbmxpbmUgNy4zIHdp
-dGggYSBLQVNBTiBrZXJuZWwsIFFFTVUvS1ZNIHg4Nl82NCBndWVzdCBhbmQKYSBoYXJuZXNzIHRo
-YXQgcHJvYmVzIHRoZSByZWFsICJzc3QtbWZsZC1wbGF0Zm9ybSIgZHJpdmVyIHRocm91Z2ggYQpw
-bGFpbiBwbGF0Zm9ybV9kZXZpY2UsIHJlZ2lzdGVycyBhIHJlY29yZC1hbmQtZGVsYXkgRFNQIHZp
-YSB0aGUKZXhwb3J0ZWQgc3N0X3JlZ2lzdGVyX2RzcCgpLCBicmluZ3MgdXAgdGhlIHJlYWwgQVNv
-QyBjYXJkIChyZWFsCm1lZGlhLWNwdS1kYWksIHJlYWwgc3N0X21lZGlhX29wZW4vcHJlcGFyZS9j
-bG9zZSwgcmVhbCBBU29DIHRyaWdnZXIKcGF0aCkgYW5kIHBsYXlzIHRoZSByb2xlIG9mIHRoZSBE
-U1AgcGVyaW9kaWMgSVBDIGJ5IHJlLWludm9raW5nIHRoZQpjYXB0dXJlZCBSRUFMIHNzdF9wZXJp
-b2RfZWxhcHNlZCgpIHBvaW50ZXIgYWNyb3NzIHVzZXJzcGFjZSBjbG9zZSgpLgo2NSBzbGFiLXVz
-ZS1hZnRlci1mcmVlIHJlcG9ydHMsIGFsbCBpbnNpZGUgc3N0X3BlcmlvZF9lbGFwc2VkKCkgYW5k
-IGl0cwpzc3RfZ2V0X3N0cmVhbV9zdGF0dXMoKSBzcGluX2xvY2tfaXJxc2F2ZSgpIG9uIHRoZSBm
-cmVlZApzdHJlYW0tPnN0YXR1c19sb2NrLCB3aXRoIEZyZWVkID0ga2ZyZWUgPC0Kc25kX3NvY19k
-YWlfc2h1dGRvd24oPC0gc3N0X21lZGlhX2Nsb3NlIGlubGluZWQpIDwtIHNvY19wY21fY2xlYW4g
-PC0Kc29jX3BjbV9jbG9zZSA8LSBzbmRfcGNtX3JlbGVhc2Vfc3Vic3RyZWFtOyB0aGUgbmVnYXRp
-dmUgY29udHJvbCAoc2FtZQpzZXF1ZW5jZSB3aXRoIHRoZSBEU1Atc2ltdWxhdGlvbiB0aHJlYWQg
-c3RvcHBlZCkgaXMgY29tcGxldGVseSBjbGVhbi4KUmVxdWlyZXMgQmF5dHJhaWwvQ2hlcnJ5dHJh
-aWwtY2xhc3MgU1NUIGhhcmR3YXJlIHBsdXMgaXRzIGZpcm13YXJlIG9uCnByb2R1Y3Rpb24gc3lz
-dGVtczsgdGhlIGZpcm13YXJlIHNlbmRzIElQQ19TU1RfUEVSSU9EX0VMQVBTRURfTVJGTEQKb25j
-ZSBwZXIgYXVkaW8gcGVyaW9kLCBzbyB0aGUgaW4tZmxpZ2h0IHByb2JhYmlsaXR5IGdyb3dzIHdp
-dGggdGhlCnBlcmlvZCByYXRlLgoKVGhlIGRldGFpbGVkIGRlc2NyaXB0aW9uOgoKKiBUZXN0IGVu
-dmlyb25tZW50IC8gYWZmZWN0ZWQgdmVyc2lvbgoKICBMaW51eCB2ZXJzaW9uIDcuMy4wIChnY2Mg
-MTMuMy4wLCBHTlUgbGQgMi40MikgIzEgU01QIFBSRUVNUFRfRFlOQU1JQwogIC0tIHZhbmlsbGEg
-bWFpbmxpbmUgNy4zIHRyZWUsIHVubW9kaWZpZWQgc291cmNlcywgS0FTQU4gZW5hYmxlZCwKICBR
-RU1VL0tWTSB4ODZfNjQgZ3Vlc3QsIENPTkZJR19TTkRfU09DPXkgd2l0aAogIENPTkZJR19TTkRf
-U1NUX0FUT01fSElGSTJfUExBVEZPUk09bS4gIFRoZSBhdWRpdGVkIGZpbGVzCiAgKHNvdW5kL3Nv
-Yy9pbnRlbC9hdG9tLyopIGFyZSBieXRlLWlkZW50aWNhbCBiZXR3ZWVuIHRoZSB0ZXN0ZWQgdHJl
-ZQogIGFuZCB0aGUgcmVwb3J0IGJhc2VsaW5lOyBsaW5lIG51bWJlcnMgYmVsb3cgYXJlIGZyb20g
-Ny4zLgoKKiBNZWNoYW5pc20KCiAgVHdvIGNvbnRleHRzLCBubyBjb21tb24gbG9jazoKCiAgICAt
-IGNsb3NlIHBhdGggKHByb2Nlc3MgY29udGV4dCwgcGNtLT5vcGVuX211dGV4IG9ubHkpOgogICAg
-ICBzbmRfcGNtX3JlbGVhc2Vfc3Vic3RyZWFtKCkgLT4gc25kX3BjbV9kcm9wKCkgLT4gdHJpZ2dl
-ciBTVE9QIC0+CiAgICAgIHNzdF9zb2NfdHJpZ2dlcigpIC0+IHNzdF9zdHJlYW1fZHJvcCgpIC0+
-IHNzdF9kcm9wX3N0cmVhbSgpCiAgICAgIChzbG90IHN0YXR1cyA9IFNUUkVBTV9JTklULCB3aGlj
-aCBnYXRlcyB0aGUgSVJRIGhhbmRsZXIpLAogICAgICB0aGVuIHNzdF9tZWRpYV9jbG9zZSgpIC0+
-IHNzdF9jbG9zZV9wY21fc3RyZWFtKCk6CiAgICAgIGZyZWVfc3RyZWFtX2NvbnRleHQoKSAtPiBz
-c3RfZnJlZV9zdHJlYW0oKSBzZXRzCiAgICAgIHN0YXR1cyA9IFNUUkVBTV9VTl9JTklUIChzc3Rf
-c3RyZWFtLmM6NDQ5KSAtLSBOT1Qgc2tpcHBlZCBieSB0aGUKICAgICAgSVJRIGdhdGUgYXQgc3N0
-X2lwYy5jOjI3MiAtLSBhbmQgYmxvY2tzIG9uIHRoZSBGUkVFX1NUUkVBTQogICAgICBmaXJtd2Fy
-ZSByb3VuZC10cmlwOyBvbmx5IGFmdGVyIHRoYXQgcmV0dXJucyBkb2VzCiAgICAgIHNzdF9jbG9z
-ZV9wY21fc3RyZWFtKCkgY2xlYXIgdGhlIHNsb3QncyBwY21fc3Vic3RyZWFtIC8KICAgICAgcGVy
-aW9kX2VsYXBzZWQgKHNzdF9kcnZfaW50ZXJmYWNlLmM6NDQyLTQ0NCkuICBUaGUKICAgICAgIlVO
-X0lOSVQgc2V0LCBwb2ludGVycyBub3QgeWV0IGNsZWFyZWQiIHdpbmRvdyB0aGVyZWZvcmUgc3Bh
-bnMgYQogICAgICBmaXJtd2FyZSBJUEMgcm91bmQgdHJpcCAobWlsbGlzZWNvbmRzKS4gIGtmcmVl
-KHN0cmVhbSkKICAgICAgKHNzdC1tZmxkLXBsYXRmb3JtLXBjbS5jOjM2MCkgYW5kIGtmcmVlKHJ1
-bnRpbWUpCiAgICAgIChzbmRfcGNtX2RldGFjaF9zdWJzdHJlYW0sIHBjbS5jOjEwMDEpIGZvbGxv
-dyBpbW1lZGlhdGVseS4KCiAgICAtIHRocmVhZGVkIElSUSAoaXRzIG93biBrZXJuZWwgdGhyZWFk
-KToKICAgICAgaW50ZWxfc3N0X2lycV90aHJlYWRfbXJmbGQoKSBkcm9wcyByeF9tc2dfbG9jayBh
-bmQgY2FsbHMKICAgICAgc3N0X3Byb2Nlc3NfcmVwbHlfbXJmbGQoKSAtPiBwcm9jZXNzX2Z3X2Fz
-eW5jX21zZygpCiAgICAgIChzc3RfaXBjLmM6MjQ3KTogdGhlIGdhdGUgYXQgc3N0X2lwYy5jOjI3
-MiBvbmx5IHNraXBzCiAgICAgIFNUUkVBTV9JTklULCB0aGVuIHVuY29uZGl0aW9uYWxseSBjYWxs
-cwogICAgICBzdHJlYW0tPnBlcmlvZF9lbGFwc2VkKHN0cmVhbS0+cGNtX3N1YnN0cmVhbSkKICAg
-ICAgKHNzdF9pcGMuYzoyNzQtMjc1KSAtPiBzc3RfcGVyaW9kX2VsYXBzZWQoKQogICAgICAoc3N0
-LW1mbGQtcGxhdGZvcm0tcGNtLmM6MjQyKSByZWFkcwogICAgICBzdWJzdHJlYW0tPnJ1bnRpbWUt
-PnByaXZhdGVfZGF0YSBhbmQKICAgICAgc3N0X2dldF9zdHJlYW1fc3RhdHVzKCkgc3Bpbl9sb2Nr
-X2lycXNhdmUoKXMgdGhlIGZyZWVkCiAgICAgIHN0cmVhbS0+c3RhdHVzX2xvY2ssIGFuZCBzbmRf
-cGNtX3BlcmlvZF9lbGFwc2VkKCkgd2Fsa3MgdGhlCiAgICAgIGZyZWVkIHJ1bnRpbWUuCgogIFRo
-ZSBjb3JlJ3Mgc25kX3BjbV9zeW5jX3N0b3AoKSBpbmZyYXN0cnVjdHVyZSAocGNtX25hdGl2ZS5j
-OjY2NikKICB3b3VsZCBoYXZlIGNvdmVyZWQgdGhpcywgYnV0IGJvdGggb2YgaXRzIHNvdXJjZXMg
-YXJlIGFic2VudCBoZXJlOgogIHNuZF9zb2NfY29tcG9uZW50X2RyaXZlci5zeW5jX3N0b3AgaXMg
-bm90IGltcGxlbWVudGVkIGJ5CiAgc3N0X3NvY19wbGF0Zm9ybV9kcnYgKHNvIHNvYy1wY20uYzoz
-MDk4IG5ldmVyIHdpcmVzCiAgcnRkLT5vcHMuc3luY19zdG9wKSwgYW5kIGNhcmQtPnN5bmNfaXJx
-IHN0YXlzIGF0IGl0cyAtMSBkZWZhdWx0CiAgKGluaXQuYzozMzQpLiAgVGhlIHN1c3BlbmQgcGF0
-aHMgc2hvdyB0aGUgYXV0aG9ycycgb3duIGludGVudCB0bwogIHN5bmNocm9uaXplIChzeW5jaHJv
-bml6ZV9pcnEgYXQgc3N0LmM6NDE4IGFuZCBzc3QuYzo0NTUpLCB0aGUgY2xvc2UKICBwYXRoIHNp
-bXBseSBuZXZlciBkb2VzLgoKKiBUcmlnZ2VyIG1vZGVsCgogIEFueSB1c2VyIHdpdGggYW4gb3Bl
-biwgUlVOTklORyBTU1QgUENNIHN0cmVhbSAoZmlybXdhcmUgc2VuZHMKICBJUENfU1NUX1BFUklP
-RF9FTEFQU0VEX01SRkxEIG9uY2UgcGVyIHBlcmlvZCkgY2FsbGluZyBjbG9zZSgpIG9uIHRoZQog
-IGZkLiAgTm8gcHJpdmlsZWdlcyBiZXlvbmQgb3duaW5nIHRoZSBmZC4gIFRoZSByYWNlIHdpbmRv
-d3MgYXJlCiAgKGEpIHRoZSBtaWNyb3NlY29uZHMgYmV0d2VlbiB0aGUgSVJRIGhhbmRsZXIgcGFz
-c2luZyBpdHMgc3RhdHVzIGdhdGUKICBhbmQgdG91Y2hpbmcgdGhlIHBsYXRmb3JtIG9iamVjdHMs
-IG92ZXJsYXBwZWQgd2l0aCB0aGUgZnJlZXMsIGFuZAogIChiKSB0aGUgbWlsbGlzZWNvbmQtd2lk
-ZSAiVU5fSU5JVCBzZXQsIHBvaW50ZXJzIG5vdCB5ZXQgY2xlYXJlZCIKICB3aW5kb3cgaW5zaWRl
-IHNzdF9mcmVlX3N0cmVhbSgpJ3MgZmlybXdhcmUgcm91bmQgdHJpcC4gIENvbnNlcXVlbmNlOgog
-IHNsYWIgdXNlLWFmdGVyLWZyZWUgcmVhZHMvd3JpdGVzIChzcGluX2xvY2sgb24gZnJlZWQgbG9j
-ayB3b3JkLAogIGZyZWVkLXJ1bnRpbWUgdHJhdmVyc2FsIGluIHNuZF9wY21fcGVyaW9kX2VsYXBz
-ZWQpLCBrZXJuZWwgb29wcyAvCiAgbWVtb3J5IGNvcnJ1cHRpb24uCgoqIFJlcHJvZHVjZXIgYW5k
-IHJlc3VsdHMgb24gNy4zIChhbHNvIHJlcHJvZHVjZWQgb24gNy40LXJjNSkgCgogIHNzdHJhY2Uu
-YyByZWdpc3RlcnMgdGhlIFJFQUwgInNzdC1tZmxkLXBsYXRmb3JtIiBkcml2ZXIgdGhyb3VnaCBh
-CiAgcGxhaW4gcGxhdGZvcm1fZGV2aWNlIChyZWFsIHByb2JlLCByZWFsIGNvbXBvbmVudC9EQUkg
-cmVnaXN0cmF0aW9uLAogIHJlYWwgZHBjbV9zdHJtX21hcCksIHJlZ2lzdGVycyBhIHJlY29yZC1h
-bmQtZGVsYXkgRFNQIHZpYSB0aGUKICBleHBvcnRlZCBzc3RfcmVnaXN0ZXJfZHNwKCkgKHRoZSBz
-bmQtaW50ZWwtc3N0LWNvcmUgbW9kdWxlIGl0c2VsZgogIGNhbm5vdCBydW4gd2l0aG91dCBMUEUg
-YXVkaW8gaGFyZHdhcmUpLCBicmluZ3MgdXAgdGhlIHJlYWwgQVNvQyBjYXJkCiAgKHNuZF9zb2Nf
-cmVnaXN0ZXJfY2FyZCB3aXRoIHRoZSByZWFsIG1lZGlhLWNwdS1kYWkpLCBhbmQgYSBoYXJuZXNz
-CiAga3RocmVhZCByZS1pbnZva2VzIHRoZSBSRUFMIHNzdF9wZXJpb2RfZWxhcHNlZCgpIHBvaW50
-ZXIgY2FwdHVyZWQgYXQKICBzdHJlYW1faW5pdCAtLSBleGFjdGx5IHRoZSBwb2ludGVyIHRoZSBE
-U1Agc2xvdCBob2xkcyAtLSBhY3Jvc3MgdGhlCiAgdXNlcnNwYWNlIGNsb3NlKCkuICBFdmVyeSBV
-QUYgc2l0ZSBoaXQgaXMgZ2VudWluZSBpbi10cmVlIGNvZGUKICAoc3N0X3BlcmlvZF9lbGFwc2Vk
-LCBzc3RfZ2V0X3N0cmVhbV9zdGF0dXMncyBzdGF0dXNfbG9jaywKICBzbmRfcGNtX2RldGFjaF9z
-dWJzdHJlYW0pLiAgYXdlX3Rlc3QuYyBkcml2ZXMKICBvcGVuLT5od19wYXJhbXMtPnByZXBhcmUt
-PlNUQVJULT5zbGVlcC0+Y2xvc2UgY3ljbGVzIGF0IDQ4ay8yY2gKICAoU1NUIG1lZGlhIERBSSBj
-b25zdHJhaW50cykuCgogICAgIyBidWlsZCAobmVlZHMgQ09ORklHX1NORF9TT0M9eSArIHRoZSBT
-U1QgcGxhdGZvcm0gZHJpdmVyKQogICAgbWFrZSAtQyA8a2VybmVsLWJ1aWxkLWRpcj4gTT0kUFdE
-IG1vZHVsZXMKICAgICMgZ3Vlc3QgKHJvb3QpOgogICAgaW5zbW9kIHNuZC1zb2Mtc3N0LWF0b20t
-aGlmaTItcGxhdGZvcm0ua28KICAgIGluc21vZCBzc3RyYWNlLmtvCiAgICBQQ01ERVY9L2Rldi9z
-bmQvcGNtQzBEMHAgLi9hd2VfdGVzdCBjeWNsZSAyMDAgMTAwCgogIFJlc3VsdHM6IDY1IHNsYWIt
-dXNlLWFmdGVyLWZyZWUgcmVwb3J0cywgYWxsIHdpdGgKICAiaW4gc3N0X3BlcmlvZF9lbGFwc2Vk
-KzB4NTkiIGFuZCB0aGUgc3RhdHVzX2xvY2sKICBzcGluX2xvY2tfaXJxc2F2ZS91bmxvY2tfaXJx
-cmVzdG9yZSBwYWlyLCBGcmVlZCA9IGtmcmVlIDwtCiAgc25kX3NvY19kYWlfc2h1dGRvd24gPC0g
-c29jX3BjbV9jbGVhbiA8LSBzb2NfcGNtX2Nsb3NlIDwtCiAgc25kX3BjbV9yZWxlYXNlX3N1YnN0
-cmVhbS4gIE5lZ2F0aXZlIGNvbnRyb2wgKGlkZW50aWNhbCBzZXF1ZW5jZSwKICBEU1Atc2ltdWxh
-dGlvbiB0aHJlYWQgc3RvcHBlZCBiZWZvcmUgdGhlIGNsb3NlIGxvb3ApOiAwIHJlcG9ydHMuCiAg
-RnVsbCBsb2dzIGF2YWlsYWJsZSBvbiByZXF1ZXN0OyBleGNlcnB0cyBpbiB0aGUgZXZpZGVuY2Ug
-ZmlsZXMKICByZWZlcmVuY2VkIGJ5IHRoZSBjb3ZlciBkb2N1bWVudGF0aW9uLgoKKiBGaXgKCiAg
-VGhyZWUgc2VsZi1jb250YWluZWQgY2hhbmdlczoKCiAgMS4gc3N0X2Nsb3NlX3BjbV9zdHJlYW0o
-KTogc3luY2hyb25pemVfaXJxKGN0eC0+aXJxX251bSkgYWZ0ZXIgdGhlCiAgICAgc2xvdCB0ZWFy
-ZG93biwgYmVmb3JlIHRoZSBjYWxsZXIgZnJlZXMgdGhlIHBsYXRmb3JtIG9iamVjdHMgLS0KICAg
-ICB0aGUgc2FtZSBiYXJyaWVyIHRoZSBzdXNwZW5kIHBhdGhzIGFscmVhZHkgdXNlLgogIDIuIHBy
-b2Nlc3NfZndfYXN5bmNfbXNnKCk6IHRpZ2h0ZW4gdGhlIFBFUklPRF9FTEFQU0VEIGdhdGUgZnJv
-bQogICAgICJza2lwIFNUUkVBTV9JTklUIiB0byAic2tpcCBhbnl0aGluZyB0aGF0IGlzIG5vdCBT
-VFJFQU1fUlVOTklORyIKICAgICAtLSBhIHN0b3BwZWQgb3IgZnJlZWQgc2xvdCBoYXMgbm8gYnVz
-aW5lc3MgZmlyaW5nIHRoZSBjYWxsYmFjay4KICAzLiBzc3RfbWVkaWFfY2xvc2UoKTogY2xlYXIg
-c3Vic3RyZWFtLT5ydW50aW1lLT5wcml2YXRlX2RhdGEgYmVmb3JlCiAgICAga2ZyZWUoc3RyZWFt
-KS4KCiAgSGFwcHkgdG8gdGVzdCBhbnkgY291bnRlci1wcm9wb3NhbC4KCiogUGF0Y2gKCltQQVRD
-SF0gQVNvQzogaW50ZWw6IGF0b206IFNTVDogc3luYyB0aGUgRFNQIHRocmVhZGVkIElSUSBhZ2Fp
-bnN0IHRoZQogUENNIGNsb3NlIHBhdGgKClRoZSBTU1QgUENNIGNsb3NlIHBhdGggZnJlZXMgdGhl
-IHBsYXRmb3JtIHNzdF9ydW50aW1lX3N0cmVhbSBhbmQgdGhlCnNuZF9wY21fcnVudGltZSB3aXRo
-b3V0IGFueSBiYXJyaWVyIGFnYWluc3QgdGhlIERTUCB0aHJlYWRlZCBJUlEKaGFuZGxlcjogcHJv
-Y2Vzc19md19hc3luY19tc2coKSBnYXRlcyB0aGUgc2xvdCBjYWxsYmFja3Mgb25seSBvbgpTVFJF
-QU1fSU5JVCwgc28gbWVzc2FnZXMgcHJvY2Vzc2VkIHdoaWxlIHNzdF9mcmVlX3N0cmVhbSgpIGhh
-cyBhbHJlYWR5CnN3aXRjaGVkIHRoZSBzbG90IHRvIFNUUkVBTV9VTl9JTklUIChidXQgbm90IHll
-dCBjbGVhcmVkCnBlcmlvZF9lbGFwc2VkL3BjbV9zdWJzdHJlYW0gLS0gdGhhdCBoYXBwZW5zIG9u
-bHkgYWZ0ZXIgdGhlIEZSRUVfU1RSRUFNCmZpcm13YXJlIHJvdW5kIHRyaXAgcmV0dXJucykgc3Rp
-bGwgZmlyZSBzc3RfcGVyaW9kX2VsYXBzZWQoKSBvbiBvYmplY3RzCnRoZSBjbG9zZSBwYXRoIGZy
-ZWVzIHJpZ2h0IHVuZGVyIGl0LiAgTmVpdGhlciB0aGUgY29tcG9uZW50J3MKLnN5bmNfc3RvcCBu
-b3IgY2FyZC0+c3luY19pcnEgZXhpc3RzIGZvciB0aGlzIGhhcmR3YXJlLCBzbyB0aGUgY29yZSdz
-CnNuZF9wY21fc3luY19zdG9wKCkgZmFsbGJhY2tzIGFyZSBpbmVydCwgYW5kIHRoZSBjbG9zZSBw
-YXRoIG5ldmVyCmNsZWFycyBydW50aW1lLT5wcml2YXRlX2RhdGEgYmVmb3JlIGtmcmVlKHN0cmVh
-bSkuCgpDbG9zZSB0aGUgZ2FwIHdpdGggdGhlIHNhbWUgYmFycmllciB0aGUgc3VzcGVuZCBwYXRo
-cyBhbHJlYWR5IHVzZToKCiAgLSBzc3RfY2xvc2VfcGNtX3N0cmVhbSgpOiBzeW5jaHJvbml6ZV9p
-cnEoY3R4LT5pcnFfbnVtKSBhZnRlciB0aGUKICAgIHNsb3QgdGVhcmRvd247CiAgLSBwcm9jZXNz
-X2Z3X2FzeW5jX21zZygpOiBvbmx5IGZpcmUgdGhlIGNhbGxiYWNrIGZvciBhCiAgICBTVFJFQU1f
-UlVOTklORyBzbG90IChjb3ZlcnMgYm90aCBTVFJFQU1fSU5JVCBhbmQgdGhlIGZyZWVkLXNsb3QK
-ICAgIFNUUkVBTV9VTl9JTklUIHN0YXRlKTsKICAtIHNzdF9tZWRpYV9jbG9zZSgpOiBjbGVhciBz
-dWJzdHJlYW0tPnJ1bnRpbWUtPnByaXZhdGVfZGF0YSBiZWZvcmUKICAgIGtmcmVlKHN0cmVhbSku
-CgpSZXBvcnRlZC1ieSBzdHlsZSBub3RlOiBmb3VuZCBieSBzdGF0aWMgcmFjZSBhdWRpdGluZyB3
-aXRoIGR5bmFtaWMKdmVyaWZpY2F0aW9uIChLQVNBTiwgUUVNVS9LVk0sIDY1LzY1IHJlcG9ydHMg
-aW5zaWRlCnNzdF9wZXJpb2RfZWxhcHNlZCBvbiB0aGUgdW5wYXRjaGVkIGtlcm5lbCwgbmVnYXRp
-dmUgY29udHJvbCBjbGVhbikuCgpTaWduZWQtb2ZmLWJ5OiBIYW5neGlhbmcgWHUgPHh1aHhAaHVz
-dC5lZHUuY24+CgotLS0gYS9zb3VuZC9zb2MvaW50ZWwvYXRvbS9zc3QtbWZsZC1wbGF0Zm9ybS1w
-Y20uYworKysgYi9zb3VuZC9zb2MvaW50ZWwvYXRvbS9zc3QtbWZsZC1wbGF0Zm9ybS1wY20uYwpA
-QCAtMzU3LDYgKzM1NywxMCBAQAogCWlmIChzdHJfaWQpCiAJCXN0cmVhbS0+b3BzLT5jbG9zZShz
-c3QtPmRldiwgc3RyX2lkKTsKIAltb2R1bGVfcHV0KHNzdC0+ZGV2LT5kcml2ZXItPm93bmVyKTsK
-KwlzdWJzdHJlYW0tPnJ1bnRpbWUtPnByaXZhdGVfZGF0YSA9IE5VTEw7CiAJa2ZyZWUoc3RyZWFt
-KTsKIH0KIAotLS0gYS9zb3VuZC9zb2MvaW50ZWwvYXRvbS9zc3Qvc3N0X2Rydl9pbnRlcmZhY2Uu
-YworKysgYi9zb3VuZC9zb2MvaW50ZWwvYXRvbS9zc3Qvc3N0X2Rydl9pbnRlcmZhY2UuYwpAQCAt
-NDQzLDYgKzQ0MywxMCBAQAogCXN0cmVhbS0+c3RhdHVzID0gU1RSRUFNX1VOX0lOSVQ7CiAJc3Ry
-ZWFtLT5wZXJpb2RfZWxhcHNlZCA9IE5VTEw7CiAJY3R4LT5zdHJlYW1fY250LS07CisJc3luY2hy
-b25pemVfaXJxKGN0eC0+aXJxX251bSk7CiAKIAlpZiAocmV0dmFsKQogCQlkZXZfZXJyKGN0eC0+
-ZGV2LCAiZnJlZSBzdHJlYW0gcmV0dXJuZWQgZXJyICVkXG4iLCByZXR2YWwpOwotLS0gYS9zb3Vu
-ZC9zb2MvaW50ZWwvYXRvbS9zc3Qvc3N0X2lwYy5jCisrKyBiL3NvdW5kL3NvYy9pbnRlbC9hdG9t
-L3NzdC9zc3RfaXBjLmMKQEAgLTI2OCw4ICsyNjgsMTAgQEAKIAkJCQkiUGVyaW9kIGVsYXBzZWQg
-cmN2ZCBmb3IgcGlwZSBpZCAweCV4XG4iLAogCQkJCXBpcGVfaWQpOwogCQkJc3RyZWFtID0gJnNz
-dF9kcnZfY3R4LT5zdHJlYW1zW3N0cl9pZF07Ci0JCQkvKiBJZiBzdHJlYW0gaXMgZHJvcHBlZCwg
-c2tpcCBwcm9jZXNzaW5nIHRoaXMgbWVzc2FnZSovCi0JCQlpZiAoc3RyZWFtLT5zdGF0dXMgPT0g
-U1RSRUFNX0lOSVQpCisJCQkvKiBTa2lwIGFueXRoaW5nIHRoYXQgaXMgbm90IHJ1bm5pbmc6IFNU
-UkVBTV9JTklUIChkcm9wcGVkKQorCQkJICogYW5kIFNUUkVBTV9VTl9JTklUIChmcmVlZCBieSB0
-aGUgY2xvc2UgcGF0aCkgYm90aCBsZWF2ZQorCQkJICogc3RhbGUgb3IgZGFuZ2xpbmcgc2xvdCBj
-b250ZW50cyBiZWhpbmQgKi8KKwkJCWlmIChzdHJlYW0tPnN0YXR1cyAhPSBTVFJFQU1fUlVOTklO
-RykKIAkJCQlicmVhazsKIAkJCWlmIChzdHJlYW0tPnBlcmlvZF9lbGFwc2VkKQogCQkJCXN0cmVh
-bS0+cGVyaW9kX2VsYXBzZWQoc3RyZWFtLT5wY21fc3Vic3RyZWFtKTsKCgogIFBsZWFzZSBrZWVw
-IG1lIGluIENjOyBJIGFtIG5vdCBzdWJzY3JpYmVkIHRvIHRoZSBsaXN0cy4KClJlZ2FyZHMsCkhh
-bnhpYW5nIFh1Cnh1aHhAaHVzdC5lZHUuY24K
+On 2026-11-26 21:29 +0000, Hungyu Lin wrote:
+> iris_hfi_gen1_read_changed_params() walks the properties of a
+> HFI_EVENT_SESSION_SEQUENCE_CHANGED event. The number of properties comes
+> from the firmware in event_data2 and the payload is never checked against
+> the size of the packet. A count that is larger than what the packet holds
+> makes the loop read past the end of the packet and, if it is large enough,
+> past the end of the response buffer. The values that are read end up in
+> the formats and in the crop rectangle that user space can query.
+> 
+> The same code in venus was fixed by commit 06d6770ff0d8 ("media: venus:
+> Fix OOB read due to missing payload bound check"). Do the same here: keep
+> track of the bytes that are left in the packet and put the instance into
+> the error state when a property does not fit.
+> 
+> Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> ---
+>  .../qcom/iris/iris_hfi_gen1_response.c        | 73 ++++++++++++++-----
+>  1 file changed, 54 insertions(+), 19 deletions(-)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index ffa98139f0eb..a5b43a408e55 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> @@ -34,72 +34,102 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
+>  	struct hfi_framesize *frame_sz;
+>  	struct vb2_queue *dst_q;
+>  	struct v4l2_ctrl *ctrl;
+> -	u32 full_range, ptype;
+> +	u32 full_range, ptype, rem_bytes;
+> +	u32 size_read = 0;
+> +
+> +	rem_bytes = pkt->shdr.hdr.size - sizeof(*pkt);
+>  
+>  	do {
+> +		if (rem_bytes < sizeof(u32))
+> +			goto error;
+>  		ptype = *((u32 *)data_ptr);
+> +
+> +		data_ptr += sizeof(u32);
+> +		rem_bytes -= sizeof(u32);
+> +
+
+This part is obviously correct a good reduction.
+
+>  		switch (ptype) {
+>  		case HFI_PROPERTY_PARAM_FRAME_SIZE:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_framesize))
+> +				goto error;
+> +
+>  			frame_sz = (struct hfi_framesize *)data_ptr;
+>  			event.width = frame_sz->width;
+>  			event.height = frame_sz->height;
+> -			data_ptr += sizeof(*frame_sz);
+> +			size_read = sizeof(struct hfi_framesize);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_PROFILE_LEVEL_CURRENT:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_profile_level))
+> +				goto error;
+> +
+>  			profile_level = (struct hfi_profile_level *)data_ptr;
+>  			event.profile = profile_level->profile;
+>  			event.level = profile_level->level;
+> -			data_ptr += sizeof(*profile_level);
+> +			size_read = sizeof(struct hfi_profile_level);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_PIXEL_BITDEPTH:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_bit_depth))
+> +				goto error;
+> +
+>  			pixel_depth = (struct hfi_bit_depth *)data_ptr;
+>  			event.bit_depth = pixel_depth->bit_depth;
+> -			data_ptr += sizeof(*pixel_depth);
+> +			size_read = sizeof(struct hfi_bit_depth);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_PIC_STRUCT:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_pic_struct))
+> +				goto error;
+> +
+>  			pic_struct = (struct hfi_pic_struct *)data_ptr;
+>  			event.pic_struct = pic_struct->progressive_only;
+> -			data_ptr += sizeof(*pic_struct);
+> +			size_read = sizeof(struct hfi_pic_struct);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_COLOUR_SPACE:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_colour_space))
+> +				goto error;
+> +
+>  			colour_info = (struct hfi_colour_space *)data_ptr;
+>  			event.colour_space = colour_info->colour_space;
+> -			data_ptr += sizeof(*colour_info);
+> +			size_read = sizeof(struct hfi_colour_space);
+>  			break;
+>  		case HFI_PROPERTY_CONFIG_VDEC_ENTROPY:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(u32))
+> +				goto error;
+> +
+>  			event.entropy_mode = *(u32 *)data_ptr;
+> -			data_ptr += sizeof(u32);
+> +			size_read = sizeof(u32);
+>  			break;
+>  		case HFI_PROPERTY_CONFIG_BUFFER_REQUIREMENTS:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_buffer_requirements))
+> +				goto error;
+> +
+>  			bufreq = (struct hfi_buffer_requirements *)data_ptr;
+>  			event.buf_count = bufreq->count_min;
+> -			data_ptr += sizeof(*bufreq);
+> +			size_read = sizeof(struct hfi_buffer_requirements);
+>  			break;
+>  		case HFI_INDEX_EXTRADATA_INPUT_CROP:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_extradata_input_crop))
+> +				goto error;
+> +
+>  			crop = (struct hfi_extradata_input_crop *)data_ptr;
+>  			event.input_crop.left = crop->left;
+>  			event.input_crop.top = crop->top;
+>  			event.input_crop.width = crop->width;
+>  			event.input_crop.height = crop->height;
+> -			data_ptr += sizeof(*crop);
+> +			size_read = sizeof(struct hfi_extradata_input_crop);
+>  			break;
+>  		case HFI_PROPERTY_PARAM_VDEC_DPB_COUNTS:
+> -			data_ptr += sizeof(u32);
+> +			if (rem_bytes < sizeof(struct hfi_dpb_counts))
+> +				goto error;
+> +
+>  			iris_vpu_dpb_count = (struct hfi_dpb_counts *)data_ptr;
+>  			event.buf_count = iris_vpu_dpb_count->fw_min_count;
+> -			data_ptr += sizeof(*iris_vpu_dpb_count);
+> +			size_read = sizeof(struct hfi_dpb_counts);
+>  			break;
+>  		default:
+> +			size_read = 0;
+
+This will treat the payload as the next type though which is not what you want.
+---
+bod
+
