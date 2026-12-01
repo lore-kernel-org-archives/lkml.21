@@ -1,66 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111334;
-	b=LBRjGiLq6i+WN24nsFEdPJ88bm03mYbzRb+ySRX+Rngwnl8TNFCiepK23s4+S7WmKx5A
-	 Q0ARMLb3ncqI8dG+3gGeqNqX701rVO0dnjci+2DdF5LmifwYS6c2I8CedPTClMxjPtTbv
-	 d/ndXoh88huWL4Sm9r+sLND/EIUNXaqB8NquihcmH1KnnwUKxO3A6ZuewwacttWkhsBpC
-	 UJXOqRpU/FJmVL6O7d9WG9Wc//ApA4uohtsn4vxlCiHXobosGp9krqhg7RyLVIuYUqR9v
-	 jWMh5BowYOWWuh4AFAzzwtndAybn8+N5SQps+QETgnCjY86UfVAi4bPATX59UMZWysQ==
+	t=1796111352;
+	b=kqAVnxSfxX07J1ewCxx6lLZjOulKKDlMvFsmy0hJWcK2O0SfL1VdoxdKoTePPK89eNQe
+	 FG526hZaLmoV9Kns+BUnY85yQersD6ZCKxlgTgKNtM6TlltayRvD+f3UlWfPmTlymm1N6
+	 WnsfLkvKXsFgBbnHIQWk31jR13k8MQY0qJKweumDLjJbrFYvi4quwmNKLgKDpczLB8MI/
+	 kQ/I/Vomuacjsiq7o4+DX2XZxUfH3C2aA7hBJpXQZOKPLyJLhQVdHf+dEZnbUNGTsayW8
+	 Z19VSFqj13YChELfQHrzg/hLii0IzgQA4cXp1zKS06O7eRtG1XPFmTsYoKRdddGbA6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111334;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=O3wnEvJ5JaXltRDsAi87KHIGLKaIdmoNXFy2vPGR34s=;
-	b=NJrAxYra4R6YT5JY8RLLkU+dCfbUQprMWg/3/Rw7FlI0di2w4DnnLpBwt7D28BqAexDK
-	 CuxXM3K18NsHARtnGgQNsBOlMK0YUmVo27pxPbCvs8mrflTj2yjL0Y3jTcMlfR1nwCCkb
-	 Rf3SfezUriXBEzLvoENBDRdaOoXjvWC71G7W7NLDLQx1msukf4B1Nu3K1GamWblkFeL7t
-	 YtycrxeV2PKc/TArYsoLvMYNW+LUeKlIOLtJar+Llw9GaIUaS14aLM0cXhnfqxJMmJ56k
-	 Hs0czxGlIwx1t4bubrskAV0rg/+iOWU5uTGeuVcCx2jq2+8ovBYbKx3FyESkAUVk9lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111352;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5A5CuIIyzcQBiL8hUM2so+5AbLwwx1PfCcPL8D/bn1U=;
+	b=dVRWkHF6n31riZzDzwoLeNFMsjs3b5u4PAdwL9CWXDdzxIrefm3jnp8f3vLfVp68AAao
+	 nw/tHoVEELSHMnTEjeNaoT0LAo9cvztpp8wIKolP7oNCfW5EvgMZCfA/f8c9jstwtFKLC
+	 AgllciX33K42NwcI3sCI0YyGcliONQryuYGeGGbmu6OE6YE//5GyvG98hwoPgqdWsGne9
+	 0uJEFXVD990FDMBMZOK+eIaTFsDxhgFd9ebgAE91yi70NKH3lWsmsK8dCSLET/HfR2Ae3
+	 oLYHyBmqj+EKp9PHNgn9iF3bjGpYzyMwgjoaIW2d9sMk6B8guKBLBjIu4G+Q/MDc3GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wA2XLcnM;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B660D606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B660D606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TqTXXJjD;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD09606A33B;
+	Tue,  1 Dec 2026 07:49:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FD09606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wA2XLcnM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TqTXXJjD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=wA2XLcnM7iZz7OQNdNY3aNNqcANkiqj9+XZ979LbYUw5Y9Bzni58gX9RqnXLe75Rx3eZjYKQdmHdS
-	 bVmYSjggmjSz3xD8TBsJFLUlnj5V4t/4QcoHQ+ZeRfJBl/BbFtvxKV7is2DxP+jPBS4EDThd+Cd4hG
-	 UjAByn+/JkMg5jbk=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0e7be178e-897c9;
-	Tue, 01 Dec 2026 15:48:51 +0800 (CST)
-X-RM-TRANSID:2ee96b0e7be178e-897c9
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0e7be11d8-15ad7;
-	Tue, 01 Dec 2026 15:48:50 +0800 (CST)
-X-RM-TRANSID:2ee96b0e7be11d8-15ad7
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fs/ntfs3: Fix memory leak of ntfs_fnd on corrupted index root
-Date: Tue,  1 Dec 2026 15:48:49 +0800
-Message-ID: <20261201075300.1814-1-laixiangwu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261030085315.1814-1-laixiangwu@cmss.chinamobile.com>
-References: <20261030085315.1814-1-laixiangwu@cmss.chinamobile.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796111350; x=1827647350;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5A5CuIIyzcQBiL8hUM2so+5AbLwwx1PfCcPL8D/bn1U=;
+  b=TqTXXJjDdYQ6ZXUU99KUG7nMhVANjyrEtaCklr8WbyJ52XUh8ODBViym
+   UHSjTdhLAEYpueygyN9OSRDRhsTQl9Uzk8yeJY2iGw0eJtRvhNyT73vDf
+   PTjaBXMG7xBcXgaf39kiJ6RCf5upizhtonXFbossRfWNbDWKlQuve4us+
+   Gxie72gTfKdsUBu0jWx8cNSpOZ2s9+MvMFpZJKG+pTZ4hnFi92mgXpDpj
+   /WUgN5r9GV4TzAHeoppLJKKtPEr84jNEN7eJv9N4MT/10YIWmPn6UD/++
+   cR2OXEc2YSt3ujRbPzAeFn4qwwPaW46vq8qrYkkR8PtzRYy9gMs1mo9ev
+   Q==;
+X-CSE-ConnectionGUID: oif1MVijShasyN9OGkoS6w==
+X-CSE-MsgGUID: QLMu8I27RxSbWbFTFfXbQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4879636"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4879636"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 23:49:09 -0800
+X-CSE-ConnectionGUID: EnBNjnDZRFyNWbN6ZZ1l0w==
+X-CSE-MsgGUID: DKHezaKcQe+mQ8V7PcH6Xg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13464167"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 23:49:04 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 9B5A898; Tue, 01 Dec 2026 08:49:02 +0100 (CET)
+Date: Tue, 1 Dec 2026 08:49:02 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+Subject: Re: [PATCH RFC DNM 10/15] thunderbolt: nhi: Resume a runtime
+ suspended NHI for system suspend
+Message-ID: <20261201074902.GU953667@black.igk.intel.com>
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-10-a9b45c69cd38@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,26 +99,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-topic-next-20261116-fsm-mvp-v1-10-a9b45c69cd38@oss.qualcomm.com>
 
-Hello Konstantin,
+Hi,
 
-A gentle ping on this patch, originally sent on Oct 30:
+On Tue, Nov 24, 2026 at 09:01:39PM +0100, Konrad Dybcio wrote:
+> The PCI core resumes a runtime suspended device in pci_pm_suspend()
+> before calling the driver's suspend callback, so nhi_suspend_noirq()
+> always finds the NHI active. Platform devices get no such treatment, so
+> these runtime suspended NHIs gets suspended a second time in the
+> noirq phase and resumed in nhi_resume_noirq(). nhi_complete() then still
+> sees it as runtime suspended and resumes it once more, which corrupts
+> the control channel (RX checksum mismatches, config space timeouts).
+> 
+> Resume the NHI at the beginning of nhi_suspend(), like the PCI core
+> does as a workaround.
 
-  fs/ntfs3: Fix memory leak of ntfs_fnd on corrupted index root
-  https://lore.kernel.org/all/20261030085315.1814-1-laixiangwu@cmss.chinamobile.com/
+Okay but I would rather keep it suspended over the system sleep. There
+is no difference from USB4 perspective so there is really no point waking
+it up. IIRC we do that now because USB stack needs to re-configure wakes
+for S3 but for s2idle (which is what the modern Intel systems at least do)
+that should not be necessary - it should wake the same way as runtime
+suspended.
 
-indx_insert_entry(), indx_delete_entry() and indx_update_dup() allocate
-one or two ntfs_fnd structures with fnd_get() before validating the index
-root with get_cmp_func().  If the index root describes an unknown
-collation rule, they return -EINVAL directly and bypass the "out" labels
-that release the allocations, so a corrupted or maliciously crafted
-image leaks the ntfs_fnd memory on each such access.
-
-Is there anything blocking this patch, or does it just need more time?
-
-Thanks,
-Xiangwu Lai
-
-
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> ---
+>  drivers/thunderbolt/nhi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c
+> index e2578740d569a7ee1d5ab22e8effc153cb7d4632..56bc5748b6515b9d4799aa87ce0f72e1d673d634 100644
+> --- a/drivers/thunderbolt/nhi.c
+> +++ b/drivers/thunderbolt/nhi.c
+> @@ -1258,6 +1258,13 @@ static int nhi_suspend(struct device *dev)
+>  {
+>  	struct tb *tb = dev_get_drvdata(dev);
+>  
+> +	/*
+> +	 * The noirq callbacks expect the NHI to be active. The PCI core
+> +	 * resumes a runtime suspended device before calling this, do the
+> +	 * same for the NHIs that are not PCI devices.
+> +	 */
+> +	pm_runtime_resume(dev);
+> +
+>  	return tb_domain_suspend(tb);
+>  }
+>  
+> 
+> -- 
+> 2.55.0
