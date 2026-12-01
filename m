@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796154288;
-	b=r69KRbEMdxrdv4lrx/E8qgnWJr0dRuWoiKgDh0He+xozVU3Y5GbmmgYYCoVwuluVNWM+
-	 sSaJKUd57mp2ryooU07wSSLa5B0jkrZIyCarowyBY+NWuzx9bWW8I5Vz3hEUHruVpmQBT
-	 T0msCEtajYGDxOzso7nb3J3LEtFZYHNGhpI2LHbEs6dtUkOfgG4DRWYSPGEqOe0Dqu5WD
-	 hPwC4TOc5xIAfFSIhmYIIoIOxEPJydam1KBTP4tim5rY/Kh6UP7nJqBZABlVQMFFeGXbu
-	 DTXNA/TNsbNMiZgdYclhqB2fMqIOYEVb/aLBJlIWkJmijt4SSOoVPMPIwrOWYz0G1Pw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154288;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=rydSRJUCPiIoSyh7bOixEeCMUR+QliTkp2+AuOJGSLNWvGAHab2MTQjvsIQoluW9iK8u
-	 3/KutvkS6RfEe4tzixTz1CGXaOkHFRozz2poqHZuGMJ4vu5VRR5U4+6USsIdrq9XhXcfL
-	 A8EwpHnlP7t2t2Ch/l1esx3qYhZOltle2XL9httj4mD/xiVvBzS62qI6HUShpAtkO5zep
-	 Pt1DTfbYgllnJH5G0iFN4RNg7Vc4mBCgEGIo6Y/aQRfETRll9GxlEHRVkHVzQkOAvanep
-	 w+dupLqmBSIuE025mWkLc2Fu07q+whkT4Ekq4XN4oIvTHxnjbJIFHA42MTcUZ6coEPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796154292;
+	b=dDA529jWoJlNL7RFd8jzs3SlTTJ4BnyNyqfsfEPcx4Xrzf1OLRGbtYGxPCCAx3r7aDQZ
+	 h32PHwPLuFCsvF5sSOTBsFbhpfPWePA5Yk01k1iQcRmrdSVADm3WF+e8cC+6RXcLD901/
+	 wAHIBoGQl7CtEbKLynS5QMtacLETXUWojcoLBRzIV9SG/rGTnd/bZHtbqVFvGUnFUcOGo
+	 yXWBXZwto5S14f6jvWI7hcDAtWZgiuxGgQn6o4KNZpxNTNPaSGI0t1o1DAV0jdeyg1wuz
+	 3Tsmjy4LjnbVolYXsmc4s6aY71TxBMVPAGCKgH8Eexj2QTl0PmFOQiaEivfJbgkCkpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154292;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ol5GmfGgvsZxWsSJNO5Uoo1W3yhTx5Bf8ZmOXu4rCkY=;
+	b=5B06s/hYJQBvIXOjPLCjl+KIfSYzymQco+O+pfeYGHo28Y8lsWb+EawdayNCHffA1lLw
+	 hHIMjMjLcqioe5E6kW1uRsDXCMx7gvk2KN0LThhdwM0MDcbSfNaiRPwKUHRYzE6LI6E2c
+	 IN4m+yNnQ0/HvVXfkHFR8+KRa2W4uNcczNOyVYDfoXCvSmKgKCN7wtR0mAh/E9A5zUkbi
+	 YAOcw7Pa2L2lUa3UwMKZShEaQnGmCsZJEwUNpaZhCt6kT5aBKACem6yiTlYGY3D6a1/Yo
+	 SJlg7dqDftH+57N0iwpUbNqqRBpbpRdVYbt6+U8gu/t6q2c8Nq4KplYicx/9D82YM/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E51606A32A;
-	Tue,  1 Dec 2026 19:44:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBBJOuG2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796154288;
-	b=i+ipMi/JdsG112c9KJ7XISiO6ImU2R8fS9eQ3/x9LSjiadSnZFNtePyOtoFbxs1Ot0FO
-	 BG8BAntPE43HhPSVg8YlJsydLhtlCYp5K0Gf60FWZd+CnqHE7SgZZ7KslNicpk/cp4d5H
-	 ygxdAYpyaaO7XITgAwI750j7O3d3rI+xs43lnkUYWeQZEEr1QytRkhkWYVkKiFDNIgkkN
-	 39SSQYejiOH+t9eo/rtZRj/oj5NYrsCn2jspmjnlX9nzfwEnmvlSO+QQsQpZYhLY/u/VF
-	 vM7a4Jap1DlXTvpYt7rE9UZXW+8JNcPBH9oKRhnXx5SfFLNX12p/TcDcjNUuy3UCSTA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796154288;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	b=02P9Pvm2Os6uOEOBD5YDO/l72fwGaLogZwbFhptoRaB6Ar6Z7DEGs8Wt16ZF1rKlUiVw
-	 cMCr9tMOjHJrU1TsKUsYDIpDNUsw/cFVvLBzrnHljvCmRzd6yjdvZOct0Rpqjp8KY5n/E
-	 IUNwFK2mwuSQ0/hc9at9oFHOjMl9fbbqw2mUkNhDLhimbledPEPh5sDD/cZsiwpL1K2bj
-	 +n1o7YOEvZzQfQSdqo+U8xCJGmQgIrxWXyclOol4MPTMa/YTw9/ZI2VTLrfpYd/brLfh4
-	 2Wm1Lh5fYPrMim0Y6olwioIovDmwhN7wLr5+vwR33S1g9ru4kO7rh+cukhlm4IEE79w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04DC21F0089B;
-	Tue,  1 Dec 2026 19:44:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154288;
-	bh=4Uhjs/hrwye1aJ+wAqEcZH1U19fjRRGhaFQzMr2cQiM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OBBJOuG2Rc+DJ/tWHWoKkUA94XVQaBK60VACK1ml045B8e+f2rbsfbIOu+UWxRvHY
-	 fshSOnR/DZJRVs9xb1sk68Y48Qb1/WodjZanTZqw9KMfBP0bvDrThfmkQ+KjrJ2Ptw
-	 wHyELozxdCQ6QwHwO2M/YccmoUyqpbaLlWgFrGNAnY9v3Fm9egnbrmF5FhrYcubl92
-	 OPn3L+E9ijzSSYNxAxtpKNFT0ZTsQvaozhfpbNMdfukWbM7Ilrmi4ZvOL2XXng5qBW
-	 wVUZaOBMl//qYBEU4HcJ5VKGzhNHndahanW/8Xfc0566ZfwY/Hval+rgI+eX1NGIQR
-	 ISKpHx2OdBJxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 813154F03F;
-	Tue,  1 Dec 2026 19:44:43 +0000 (UTC)
-From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Tue, 01 Dec 2026 22:43:46 +0300
-Subject: [PATCH v9 4/8] dt-bindings: clock: qcom,a53pll: Add MSM8952
- compatible
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C85606A68F;
+	Tue,  1 Dec 2026 19:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C85606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYTmN-00AtKQ-2z;
+	Tue, 01 Dec 2026 20:44:43 +0100
+From: John Crispin <john@phrozen.org>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH 2/3] mfd: add Airoha GPIO system controller driver
+Date: Tue,  1 Dec 2026 20:44:33 +0100
+Message-Id: <20261201194434.3132187-3-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201194434.3132187-1-john@phrozen.org>
+References: <20261201194434.3132187-1-john@phrozen.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,100 +69,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-msm8952-initial-support-v9-4-06eea7c97f69@mainlining.org>
-References: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
-In-Reply-To: <20261201-msm8952-initial-support-v9-0-06eea7c97f69@mainlining.org>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Krishna Manikandan <quic_mkrishn@quicinc.com>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Kees Cook <kees@kernel.org>, 
- Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-Cc: David Heidelberg <david@ixit.cz>, phone-devel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-remoteproc@vger.kernel.org, 
- Muzaffer Kadir <muzafferkadir@mainlining.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796154276; l=1455;
- i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=ZxzVc819a1JakrVgnSnjMRnsK86k0KqpBEnwlvVkoLc=;
- b=fCp4gmcAC/jhg+wH7G2SNieXHBVs62GsLijOU1K3neotZyhAYkdgNnxmaGQwFNsjUG+ymOO6B
- yctvX2abD7zBp4rsIT5QGboFK48O0T8yZTvnGPMGQSuAZ5VRdd1xw+S
-X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
- pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
-X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
- with auth_id=954
-X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Reply-To: muzafferkadir@mainlining.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+The GPIO system controller of the AN7589 holds the pin controller and
+the PWM controller. The pin controller is a child node. The PWM
+controller has no node, so register it as an MFD cell.
 
-Document the a53pll found on MSM8952.
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Signed-off-by: John Crispin <john@phrozen.org>
 ---
- .../devicetree/bindings/clock/qcom,a53pll.yaml     | 25 +++++++++++++---------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ MAINTAINERS                      |  1 +
+ drivers/mfd/Kconfig              | 11 ++++++++
+ drivers/mfd/Makefile             |  1 +
+ drivers/mfd/airoha-gpio-sysctl.c | 43 ++++++++++++++++++++++++++++++++
+ 4 files changed, 56 insertions(+)
+ create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-index 1eec77e75a0a..4abfaa24bc71 100644
---- a/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,a53pll.yaml
-@@ -15,16 +15,21 @@ description:
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 857ad039c997..196b0be1ab8b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22334,6 +22334,7 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+ F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
++F:	drivers/mfd/airoha-gpio-sysctl.c
+ F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+ F:	drivers/pinctrl/airoha/pinctrl-an7589.c
  
- properties:
-   compatible:
--    enum:
--      - qcom,ipq5018-a53pll
--      - qcom,ipq5210-a53pll
--      - qcom,ipq5332-a53pll
--      - qcom,ipq6018-a53pll
--      - qcom,ipq8074-a53pll
--      - qcom,ipq9574-a73pll
--      - qcom,msm8226-a7pll
--      - qcom,msm8916-a53pll
--      - qcom,msm8939-a53pll
-+    oneOf:
-+      - enum:
-+          - qcom,ipq5018-a53pll
-+          - qcom,ipq5210-a53pll
-+          - qcom,ipq5332-a53pll
-+          - qcom,ipq6018-a53pll
-+          - qcom,ipq8074-a53pll
-+          - qcom,ipq9574-a73pll
-+          - qcom,msm8226-a7pll
-+          - qcom,msm8916-a53pll
-+          - qcom,msm8939-a53pll
-+      - items:
-+          - enum:
-+              - qcom,msm8952-a53pll
-+          - const: qcom,msm8939-a53pll
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 81b5cb566996..65afbb32ad16 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -32,6 +32,17 @@ config MFD_ADP5585
+ 	  the core APIs _only_, you have to select individual components like
+ 	  the GPIO and PWM functions under the corresponding menus.
  
-   reg:
-     maxItems: 1
-
++config MFD_AIROHA_GPIO_SYSCTL
++	tristate "Airoha GPIO system controller"
++	select MFD_CORE
++	depends on ARCH_AIROHA || COMPILE_TEST
++	depends on OF
++	help
++	  Say yes here to add support for the GPIO system controller of the
++	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
++	  controller. This driver registers the PWM controller, you have to
++	  select the PWM driver under the corresponding menu.
++
+ config MFD_ALTERA_A10SR
+ 	bool "Altera Arria10 DevKit System Resource chip"
+ 	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 0697f8bbb65f..02e01adbc261 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+ obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+ obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+ obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
++obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+ obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+ obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+ obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+new file mode 100644
+index 000000000000..b1cd312dffd9
+--- /dev/null
++++ b/drivers/mfd/airoha-gpio-sysctl.c
+@@ -0,0 +1,43 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Airoha GPIO system controller
++ *
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++#include <linux/array_size.h>
++#include <linux/mfd/core.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++
++static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
++	MFD_CELL_NAME("airoha-an7589-pwm"),
++};
++
++static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
++{
++	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
++				    an7589_gpio_sysctl_cells,
++				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
++				    NULL, 0, NULL);
++}
++
++static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
++	{ .compatible = "airoha,an7589-gpio-sysctl" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
++
++static struct platform_driver airoha_gpio_sysctl_driver = {
++	.probe = airoha_gpio_sysctl_probe,
++	.driver = {
++		.name = "airoha-gpio-sysctl",
++		.of_match_table = airoha_gpio_sysctl_of_match,
++	},
++};
++module_platform_driver(airoha_gpio_sysctl_driver);
++
++MODULE_AUTHOR("John Crispin <john@phrozen.org>");
++MODULE_DESCRIPTION("Airoha GPIO system controller driver");
++MODULE_LICENSE("GPL");
 -- 
-2.56.1
-
+2.34.1
 
