@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123981;
-	b=VL8emi7NdBn/mFuXf0XwY+zH9g4dvXDdcH6oy9+7LjdRTldCtAqKP0j+NVztbLI8EMG/
-	 LrblJLkXZM2+fX04WWmjtn5/jZn2USbIgpdRpJ5TOlhWhkz3NWYLv2Izix6vxoXdkSIRQ
-	 stCBsjypnuZnru6KdpXN3LKnAoHYEMmhuQMGeE7NBfdcmg7hB2e7ZCddVRlvkyRvmwPdZ
-	 ROMp6gTP443pz/zSwbg2d65hxo7OJKs8nmXqwnGT14Agrpk4h5N1MuT/V2QSQ5k6nXuiA
-	 rbbVZKgZ86kqFJqFCWMeg/wn9cPMtuRSXi+9hzNLR9ewz1PK/Kxy3sBHu04QPsTrW9w==
+	t=1796123998;
+	b=eJ5D6I5jezGptbz8isGpz29UQ9wHprnlF6nvav65sibZEIK6fieKUX3EHIE7hfzoKb52
+	 hLE5zsmOFvjMoSWk0NPyDj47PzaGscuItqwoiTFmSNKweNI3oscaExrq9F9D7bARzONL/
+	 H+31xaFwkaBpMlnLVX+KiAo/Cat9zsGTwI/ycpbXngUggDDca/gcn3z+obUV+Q1r/8AtO
+	 x9+Ofp0DJen/bvgAsDj4Bp7fwSPYdSN1B6TZf51t3XmEDkVyK3nThZTI/oN5WcIM0r5ml
+	 9dY8rEk/JE3Z/nbUCqaDdCE3GtiCixrwvTn35YW1pftjbXl7Ts8Y2lXZu5Ked+4lLdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123981;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5ZV7thRVQvF5BDC5PWzuPfMBpTLHh8uzAYBatrmDBK4=;
-	b=47KyU8MVHjW7JNlhHVaIo8uDxRe5QCvSPrUITi/1NI1QCRctDIumzZ0AjvaGzrLKCgYs
-	 TqA9gqbeRq7TT5lH6T2IP7LUfd6SWnzcuNdyGU6OaJtlwo6zAZo7jFmtmqldP4nxRy32g
-	 jpfH6ltR5v/h+McBYU1BcgPjmF1QctktWsKgiheVMpXlJ8IbWv+4agfLfYZKUj4u8eJqG
-	 k5iqZMUTqUVuKRzQ++18sJzWHGHv3NlS3wkfRkxF8tGvtn7FyWwGDILnvFXBxtEO8TpzE
-	 a6P90iEN8keeYXEVzidLFot237TzaJfYTjulBKBg0WRH+lmffsyR+X4KQJxHbMEV49w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123998;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=X3XX3fwHlpik3eUaEL8dbUmQh4m6ePClOtBhEY0eTEc=;
+	b=bwR8hGMabYKGOxjUfFKMrhvxW4WSYkb4ZE9bMNoRDRUnvLSicrLsP6tKCVMuylR63uac
+	 qfvNNKha60qaVXERsPepNhi82zygBQwI1JtEIlwWdfvtNl51mhQgAweY8PMncMNUIpWvf
+	 x5Ro5qzS2BIjR3ZACQBeS9UnAWGAk4YLyePQwFbTsOMT8VmYnOLeKgBTR6Yzzb2ntNIEu
+	 D71NCrhER2v3h5+eQ2m57N2+U/DMQAVWj8JW8ZY0H3mjbLmb2IkowB/74/ZJN+jnR3fFx
+	 2CoQGN7/7QIqkhngzCu3FKLF7QkGBZHLUpOlhq7H/aMcpQdnelEBpazSgVtgK5Q3fTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFjabF9j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="X0qvt/uz";
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFA5606A31A;
-	Tue,  1 Dec 2026 11:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80A3606A31A;
+	Tue,  1 Dec 2026 11:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A80A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFjabF9j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97B641F000C1;
-	Tue,  1 Dec 2026 11:19:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123980;
-	bh=5ZV7thRVQvF5BDC5PWzuPfMBpTLHh8uzAYBatrmDBK4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FFjabF9jJlP3XDt0USNPnGQAbM6VzahYTEUN31PQxph0qjDi+86e0dN8VdfmakZz9
-	 zXMoDphpUHGywzlr0BkMxYT2JYqSBVc7pHEpy2LPT2yfxcrivvkfM7tu1Uhez/Icni
-	 rFEIVGKJBMaROhf3XiX6Ena+cPXvUQPLMC0MX7gCp1Dxjq1SqqSsqwdW9jROVRPN1O
-	 kOtoIc4EoFZJSFVgx7fqb1byPy4wtbThzVKEoeaKHu+MLsb++biYZEUtQGVIIMgHTl
-	 s52NJ1EAsrA9ALAMzblbiehfNVTPCuuZ/6ykxT5LhLykGmpoEE+l5TS00/cmr/b9Ts
-	 H66tNmvcMIXgQ==
-Date: Tue, 1 Dec 2026 11:19:35 +0000
-From: Lee Jones <lee@kernel.org>
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>, Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v5 0/6] platform/x86: thinkpad_acpi: Add a keyboard
- backlight auto-mode trigger
-Message-ID: <20261201111935.GN90630@joneslee-mac.roam.internal>
-References: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
- <20261130150444.GD90630@joneslee-mac.roam.internal>
- <aw2XQemQqNQBPjFw@ThinkPad>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=X0qvt/uz
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz194Pdwz46XP;
+	Tue,  1 Dec 2026 12:19:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796123949;
+	bh=8Rfh1PxYQAG+wq3IMzvJ8Zh6/yeD78yyC2jvioKQM3M=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=X0qvt/uz/mXMyYPXNNRIpa2d54Tx9oActNcOLIeHh+zeHeTwO8UX6APw9dhFIzNmv
+	 4NPQHmxtzvgFpyO9cVK0nEh5wN2bbWxlPoL594o05GazY+x4Y9PxTxQqlJgiVx9zSO
+	 0QGjQppVL5DxcK5rGcDxP56nKN0HCj0iQcUsvr8uJdltTmUjw1Ku8NV5wamX48qbIL
+	 20cidK2uvWmzkGZNR3nQ8wOSR4WT1gL7ian+mPmntypFZ839ypYa9dcXOZINnMul3G
+	 3VuW/IzljRq+w28wnbrHLOn+AR12yTBq3jd1KxmnAknG19/83uBARqde0SAfPWdzhR
+	 Rp0RCXMgiyKIw==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jdz0n2gqdz4JkT;
+	Tue,  1 Dec 2026 12:18:49 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdz0m2Xy1z8v5w;
+	Tue,  1 Dec 2026 12:18:48 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 68C6F5FBC0;
+	Tue,  1 Dec 2026 12:18:47 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+Date: Tue, 1 Dec 2026 12:18:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,52 +78,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2XQemQqNQBPjFw@ThinkPad>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Burke Cates <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+References: <20261104072048.3486286-1-burke.cates@gmail.com>
+ <0212b0be-857c-475c-98a3-165df9de34c7@leemhuis.info>
+ <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <6052053c-5e1c-46e4-98e3-e6e7608683c1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179612392807.428530.9562591872503840632@mxe9fb.netcup.net>
+X-NC-CID: mjqHd6OANweroVQtlipf2oZodlT9iCgZuSO9YkguJg2Z1UXpMS8=
 
-On Mon, 30 Nov 2026, Qiling Zhu wrote:
+On 11/23/26 17:25, Burke Cates wrote:> On 23/11/2026 03:00, Thorsten
+Leemhuis wrote:
+>> Was this regression ever resolved through the proposed or another
+>> patch[1]? Looks like it feel through the cracks, but it's easy to miss
+>> something from the outside.
+> 
+> No, it is still open, and there has been no reply from the
+> maintainers.
 
-> Hi Lee,
-> 
-> On Mon, Nov 30, 2026 at 03:04:44PM +0000, Lee Jones wrote: 
-> > How did you create this cover-letter?
-> > 
-> > Where is the diff-stat?
-> 
-> Sorry about that, and thank you for pointing it out.  I wrote the cover
-> letter by hand and sent it together with the patches from git
-> format-patch, instead of starting from the cover letter that
-> git format-patch --cover-letter generates, so the shortlog and the
-> diffstat were left out.
-> 
-> For the record:
-> 
-> Qiling Zhu (6):
->   platform/x86: thinkpad_acpi: Report auto keyboard backlight mode as
->     off
->   platform/x86: thinkpad_acpi: Extract kbdlight notify helpers
->   platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core
->     brightness
->   platform/x86: thinkpad_acpi: Restore keyboard backlight level
->     ourselves
->   platform/x86: thinkpad_acpi: Detect auto-mode capability via MLCG
->   platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode
->     trigger
-> 
->  drivers/platform/x86/lenovo/Kconfig         |   1 +
->  drivers/platform/x86/lenovo/thinkpad_acpi.c | 183 +++++++++++++++-----
->  2 files changed, 142 insertions(+), 42 deletions(-)
-> 
-> I will start from the generated cover letter from now on.  If you would
-> prefer a resend or anything else, I am glad to do that.  I am still
-> learning the upstream conventions, so thank you again for the
-> correction.
+That is still the case afaics (please correct me if I'm wrong).
 
-Thanks.
+Given that we are close to -rc6 (which is where Linus wants all known
+regressions to be fixed), I'm considering to ask Linus to pull this
+straight from the list.
 
-This is super helpful for maintainers trying to figure out if they need
-to take notice to a given set or not.
+Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
 
--- 
-Lee Jones
+Ciao, Thorsten
+
+> 1bda647ce61b was not reverted, and nothing in
+> drivers/gpu/drm/msm/dp has changed this path in v7.4-rc4 or
+> next-20261120: msm_dp_display_unprepare() still calls
+> msm_dp_ctrl_off_link() after a failed enable. The patch applies
+> unchanged to both.
+> 
+> Two other postings touch the same function, but as far as I can tell
+> neither covers this path:
+> 
+> - Gianfranco Mariotti's 7/7 has a Fixes: tag for 1bda647ce61b. It
+>   gates the dongle power-down and PHY re-init on dp->plugged for a
+>   cable unplug; the off_link() call stays unconditional.
+>   https://lore.kernel.org/all/20261121214105.32596-8-gianfranco.mariotti94@gmail.com/
+> - MST v9 08/29 replaces power_on with active_stream_mask. After a
+>   failed enable no stream bit is set, so unprepare() still runs
+>   off_link(). My patch would need rework on top of it.
+>   https://lore.kernel.org/all/20261119-msm-dp-mst-v9-8-ca61be4edfc3@oss.qualcomm.com/
+> 
+> Xilin Wu's broader rework (hdr10 v2 09/20) has no newer revision.
+> 
+> I'm happy to send a v2 or test a different approach on the A16.
+> 
+> An AI coding assistant helped check the trees and draft this reply.
+> 
+> Thanks,
+> Burke
+
