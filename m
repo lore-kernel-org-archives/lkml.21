@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150854;
-	b=Vv0dAFr3gU6zeHCqJDxfsskU7Aq5ZWougxgvdolHLoRJhYfmgIuyCujI1l5qZM3+eHua
-	 Tb09sFbLwIRFkXVOpc/4d7F2/g6SzSzVLVSY+WHCg7VqRCGwfOG1SotV7qEjRp5gzC8sS
-	 1S7P2EEN9WwbjJoa4iSLGPyW4NqkUDvr5qJicnZYZ+hMSqV4sfavZ+AwGE5htaNwrvaPx
-	 HOlOCtrBd4QpPd9EyTcWT+hvq0rgfsoGdBsqvnfdiDydqlisP1NNnDauqxiZWMCpDmELh
-	 uBLxq8kWNj6/M2CwVeeI0RbEcZTt271q71NkqclyCm9rxUp4EfQFKvb6o3S89fKipAA==
+	t=1796150856;
+	b=NTOjIvZdBXkkjH2AtJ+IZbBPtrGsUjnnO18AvNMwKE89oQdWffFopjWx56kD82nhZBTr
+	 CCtNMD1dX6JMiTc6wOgiq00jyFBzhpb3FGnAqrAo6nvsBIHiohdOhV7xlX4aLSiRjYhVP
+	 X+11SDaq2buGLRUZ6PXINQOjAa7UIk/713Lg6ZlwhmvNV5jm1xfEula4tb3dxbb6HykGh
+	 6A7xbAqpxCg94mbQX/PBtfq+q1xLwoXelQoHEjJe27l6SBgoj9Hmq7fWbkjpo8Kak44fK
+	 U4G1/5rgmSjosk8KQuqvGadLbUMsRyiGpe2DQY3O+BvXLwHT3uQGHRJ14xClLyhlnxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150856;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=yVror+gIj/kvAwSQ8YD+vBtaQwBBpAfTDL2PRv1x/lc=;
-	b=DuSl6cxw7NpqWojw2S6VOgUD8C7YN/B3FiO+eFWzajGHprgpTtEuzkHTjDB4msRrFAW2
-	 JSYk0ElgwcLEOCVWKhx5yhuelUTMxNZp9QIe1EKJ1jAJhfN+XRU9ze1xZiP0feYGd24Ro
-	 fO7sOGs5N33qfvPMSslpGoNCaNItmljaKtt+7mOUZjwSwIWyJWmzWQgmhLjCXUiCezrMy
-	 wcJJY3eMzQgaSEM5XWutoYPEYAvoFMUc4WpaWWruihLzGHU4/f3ZY2qbwR3uhdtSt79bd
-	 ODr6aG4eTIoN+jaNBdKrfYqPL5TQzuMhyHYaw0FXTn59kLat2OaJO6iGLqazpKHXqQg==
+	bh=PjpECdt38lNU131p2A4wrxk2QyDB9r3kk67rOtWhZRA=;
+	b=WRW9VNmQHojWZwFXjzr7dJCE3BzKQ8Oz7dM9iZDUPxeMNeF5/IaD604hEgd3zvY4n2pM
+	 h4i6ALV3T8OXdfWOVQpFbUGwA/AbmKLCRnaT+RotBYFDb+T66yORFHBOWzdPCewsEhh+n
+	 5Nknry74ZO8pVBjO+cN4owujRhQoq7+XPn5RRNy7x2U8kmarWNOLqzxJ+5W42p/dPuM+0
+	 Kv3bRzstNrxrjRHC5a4DQQ1AuYjym1liGTbQTm7HS2Y2MyrjKpW8ZPBJ9AA/aUqDL4rfV
+	 PcFALs9CISfgXGT7TwL+tOr6ldlhn29CZOiCq1v9t8WUGe3A9acwvRosnqQo35B3f6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iUDKDSUu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QUTTsiWD;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B0A606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B0A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9504E606A33D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9504E606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iUDKDSUu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QUTTsiWD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796150853;
+	s=mimecast20190719; t=1796150855;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yVror+gIj/kvAwSQ8YD+vBtaQwBBpAfTDL2PRv1x/lc=;
-	b=iUDKDSUuXjMhyZrmAhppVrSJjHEH9ZK4MMUm1M4+l+dhoQXYkXmjWwxTW0CU5VseKbIVzk
-	GmiE63dPwlZQs970kDR7BJI0PBn69UEGqgyit6EaoBTIcINhz1uploIJGC1PfbY3DYQ/cs
-	NfHJmC4qR5+foVHH1EL5tABmJK074ak=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+	bh=PjpECdt38lNU131p2A4wrxk2QyDB9r3kk67rOtWhZRA=;
+	b=QUTTsiWDkqpXnvj5Nj/jZlAAENeuQrqXGzGtXO4PN3T6zRI1CLEENm1bfVvrMqYS99xnmO
+	8zXFfX0NDUpt0xZweHQ9GCFAmvLsSpHkU7P5RrKVsNv8OyzlUrsIHH+7yKUBe24HLOfME7
+	CmiNLXGSzjnH0ZcDdZQUg4Ttj15fq5I=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-261-xEl7HZUFMUWJooXpQvxl2w-1; Tue,
- 1 Dec 2026 18:47:29 +0000
-X-MC-Unique: xEl7HZUFMUWJooXpQvxl2w-1
-X-Mimecast-MFC-AGG-ID: xEl7HZUFMUWJooXpQvxl2w_1796150848
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-114-cPpcIbNRNTKWyiJehok_BQ-1; Tue,
+ 1 Dec 2026 18:47:32 +0000
+X-MC-Unique: cPpcIbNRNTKWyiJehok_BQ-1
+X-Mimecast-MFC-AGG-ID: cPpcIbNRNTKWyiJehok_BQ_1796150851
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 21ED01933FBB;
-	Tue,  1 Dec 2026 18:47:28 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B073C1977318;
+	Tue,  1 Dec 2026 18:47:30 +0000 (UTC)
 Received: from thuth-p1g4.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4A18A1955BD4;
-	Tue,  1 Dec 2026 18:47:26 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D486D1955E72;
+	Tue,  1 Dec 2026 18:47:28 +0000 (UTC)
 From: Thomas Huth <thuth@redhat.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	linux-crypto@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Biggers <ebiggers@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] crypto: Add a wrapper function for checking the HMAC key length in FIPS mode
-Date: Tue,  1 Dec 2026 19:47:19 +0100
-Message-ID: <20261201184722.887139-2-thuth@redhat.com>
+Subject: [PATCH 2/4] crypto: Add back the lost FIPS key length check to the hmac(sha1) algorithm
+Date: Tue,  1 Dec 2026 19:47:20 +0100
+Message-ID: <20261201184722.887139-3-thuth@redhat.com>
 In-Reply-To: <20261201184722.887139-1-thuth@redhat.com>
 References: <20261201184722.887139-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -83,61 +83,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-We are going to need this check in multiple locations. To avoid that
-we have to update each location in the future in case of changes in
-the FIPS requirements, let's introduce a proper wrapper function for
-this check first.
+The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
+keys with less than 112 bits in FIPS-compliance mode. However, this
+check got lost when the hmac(sha1) algorithm was implemented via
+libcrypto. Thus add the key length check to the crypto/sha1.c file, too,
+to be compliant again with the FIPS requirements.
 
+Fixes: 8bc79ab67d78e ("crypto: sha1 - Wrap library and add HMAC support")
 Signed-off-by: Thomas Huth <thuth@redhat.com>
 ---
- crypto/hmac.c        | 2 +-
- include/linux/fips.h | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ crypto/sha1.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/crypto/hmac.c b/crypto/hmac.c
-index 807e08b252c55..53ed48deb4b5a 100644
---- a/crypto/hmac.c
-+++ b/crypto/hmac.c
-@@ -246,7 +246,7 @@ static int hmac_setkey_ahash(struct crypto_ahash *parent,
- 	u8 *ipad = &tctx->pads[0];
- 	int err, i;
+diff --git a/crypto/sha1.c b/crypto/sha1.c
+index 4fbf61cf03709..83eb405f011f0 100644
+--- a/crypto/sha1.c
++++ b/crypto/sha1.c
+@@ -9,6 +9,7 @@
+  */
+ #include <crypto/internal/hash.h>
+ #include <crypto/sha1.h>
++#include <linux/fips.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
  
--	if (fips_enabled && (keylen < 112 / 8))
+@@ -122,6 +123,9 @@ static int crypto_sha1_import_core(struct shash_desc *desc, const void *in)
+ static int crypto_hmac_sha1_setkey(struct crypto_shash *tfm,
+ 				   const u8 *raw_key, unsigned int keylen)
+ {
 +	if (fips_hmac_keylen_disallowed(keylen))
- 		return -EINVAL;
- 
- 	ahash_request_set_callback(req, 0, NULL, NULL);
-diff --git a/include/linux/fips.h b/include/linux/fips.h
-index c6961e932fef3..75b9ed6ec49be 100644
---- a/include/linux/fips.h
-+++ b/include/linux/fips.h
-@@ -2,17 +2,26 @@
- #ifndef _FIPS_H
- #define _FIPS_H
- 
-+#include <linux/types.h>
++		return -EINVAL;
 +
- #ifdef CONFIG_CRYPTO_FIPS
- extern int fips_enabled;
- extern struct atomic_notifier_head fips_fail_notif_chain;
- 
- void fips_fail_notify(void);
- 
-+static inline bool fips_hmac_keylen_disallowed(unsigned int keylen)
-+{
-+	return fips_enabled && keylen < 112 / 8;
-+}
-+
- #else
- #define fips_enabled 0
- 
- static inline void fips_fail_notify(void) {}
- 
-+#define fips_hmac_keylen_disallowed(x) false
-+
- #endif
- 
- #endif
+ 	hmac_sha1_preparekey(HMAC_SHA1_KEY(tfm), raw_key, keylen);
+ 	return 0;
+ }
 -- 
 2.56.1
 
