@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147078;
-	b=2ALmTd/7frr3Eka9hFnxjTNytOTzhmKnpvv0pUg74YRkaJ2p6b9qs37ZTgXLe79F8hxc
-	 aDm4t2Bw+E/4B1OkTOq2YDPoN6vC8Q0ergnsGNtITLHBgT91c26l9Tc19FZNKfzaB1E8m
-	 eapVRjk+2Wat3EURCraKpkCJSr+vRGmnKMyMqFzAEztspd54zTj/IfYeshfQluOGMW+cy
-	 tCTcNdp+MWmIhFy4rfylpCxVaVQlI4XKsh9nZxSxMToipR0x/Ss8jKKUcdy+lahR5EOi6
-	 BKkV6i/k8UiparDvM+1hlROs55oq447U2a3L326Ir5yvhI8FoKawIE3fWaThfBYB1Uw==
+	t=1796147097;
+	b=Od0DSYOD+zA3j3lGH34VSdkxCgoBfDbab4SNooVslGPzsiQwGo160Hd64Mw/PetK5OC9
+	 SIpaoEooCSVPSEkljAglr8AKm/wVyLP72PBYgp5FcPd6+QgZdSfNzqdW6jzXhA3DXwsF3
+	 sO3+g1vBdczJ6CZIeKe2etKvFYBZtsFYcNqCsxa8ZV7t6+UIRUniQ09rCTUYpk0cT0qB+
+	 2ESkXzXW3fIW5EjGqVy/ZfCol137/e2Htsc+mswsBhy911iPL6qOkN91YD40nOqpDMQpY
+	 SpF8LABF1frngkUkWj03E4L0KnKAp4hgqTXCctOPw4ZB6It4s/gPgQiGvydLFDo8v4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147078;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mx4189ci8DtKOwwWNlLoWvyWsEowWS61Wnt9ixkSUg8=;
-	b=1auPN2CTWr82EvoCnHmdcNI6C04YultQf9OmvPb+NyJoyHahMpcpFVoVDln1/Ojh2SVJ
-	 hTORZWkKX3/82CDmSTZXWxb+E3PmETveFtCkK89IccpRGM+Adh9zAmYTZbtXN+VH95FXa
-	 BEDmy+YHnuXeaxo/HrNsADya5m0hqUcOoXm7pmotEZusBkPW+SqqZ2Lgati9V0KDgZl1Z
-	 NTYAcvO1dRpV/Ifyuw/V0jP2jOBXfNDZHzVdVwXFnhD5EiAsP8LJiWaC+xhZ1TvHnpwDd
-	 00gU4D7zHs/UIBaTqIE9U1drbsjVMJK5EbUflnCyeurOJhH9Jf9cL5U9rr1VtkiPqYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QN54NVx2gMl2NURUP5bcTxug3t1ND/BnedviwvHjijw=;
+	b=MeRtD7lMaXw/BSlECGFbN7i5avVDNoqKm8kcUyE5Ehn0nCBoUI8T7LrUxCF6pQYWv6BB
+	 8CneF6VmmFYcEhs/QaSDJoew8eX9gC0TCyfLCP3l5tYftOW2WQAnRYa7GEjSrgVZ87v++
+	 1DlCeJqV70Sp/jRFf4/IaQnCiy7UQwyP7zc4Vq2ojWN3Q1/Fz7l3ZudGXQ8WhRIHoPn0i
+	 In/HeQBnxEfXOiWKVP9IcXput9LN5u4+s9R/LS/hNKQgh118qyqDfmgZqUH1Vf2np+LSj
+	 pLV1bFLyC9Lj3uWxzyc3okcOiPpXK4kN3maAQoyN1MEMP5pP6YSK0KxNv+rUEHtYtCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Is7kJrch;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MKlQ8HIM;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3882260A2633;
-	Tue,  1 Dec 2026 17:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3882260A2633
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC3760A3816
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC3760A3816
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Is7kJrch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147076;
-	bh=Mx4189ci8DtKOwwWNlLoWvyWsEowWS61Wnt9ixkSUg8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Is7kJrchJYzolbR/AiXIgv0edPKxWDGHZ+rj11mRZ7K5FSknsELWowx2HGRAigcpW
-	 BxVOuH5LTMpAqj3q4t/zVjZCIAfhZ/uQ1oAXw7l1GyIq2ucnqN9G/Y25L0s+ovAo2v
-	 mP5Gg4Jh/M2T+7chQ40nywky4JNdXpx8L7uNA+eufc/ve46tN3hLTbeEDp4ubm6xfd
-	 gnV4LRG3g1ie6YQsSigDnLbJ3fcuaWjVDH8qf0IvAtxZBDZ99GUZ6bsA6aUgBTGjyJ
-	 iD1UzyLAsrQNFn0B7QFmBN9d72+DT9BKYvW+DwJJICJ24Ln1g8WBXjIVCmjEgc5832
-	 bgupu0CV7ka3A==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yv6fKKzZ8Z;
-	Tue, 01 Dec 2026 12:44:35 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MKlQ8HIM
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso115607855e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:44:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796147096; x=1796751896; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QN54NVx2gMl2NURUP5bcTxug3t1ND/BnedviwvHjijw=;
+        b=MKlQ8HIMNQ3ibcl+OQLFnNMQ+5G+jAYoHXUd8aQfDZmzFLgxoo2bRupSN8x7VbYuLb
+         hmnxu++wzPuTHrYfj8OvI1Jd27LfEor/PcnHaR2jamj1jZR1lF3FSwNGuIP3OdBizSuz
+         xeZ8EMqKAdKuVi6ndMcxXiJ+hrNy4+0qcy8p7xePMSWc7PVMb8n9NiAxATyWqM+klYYa
+         rdL5pD0GO69qugn18xKx2gu8WjKBZr2fIN/i++luqQKkxUFkyTdAz5s7sWaWlYLB7cA+
+         KKo3rrNRhjsyC34tye5Fv+Q1j+OpLOMbz347+BU7gbQHVNySARurzAFRmLsINWv1VzBa
+         fAOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796147096; x=1796751896;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QN54NVx2gMl2NURUP5bcTxug3t1ND/BnedviwvHjijw=;
+        b=jlCPka+x0y8Ln2VQpegPZOtpF+6pAh+Y7qa4pP3lLEAv3BLgP34Zukf4ioGS0UvlY/
+         c5Rhecj9AylJeiyIgkwghBv9/2lqliFSIAGCnS9QDwfdHPTxqxPMAyY3mSB35P3pAj5J
+         Fbk2kITIU1A5dFWZY1qVl6V9Z/3pZRwGepjIeN6IU66rEV2DwZf0UAglGH/aEhtOu8iU
+         Bex/1BSF8RuVAO+F8HvSA7DThhziyR5D/qD4VByNLhOpcDO0ktCwWgZCDicR7Mejuk0J
+         telr+eQALW8PrHbks8Fd4vy+mfV1t7tUEdJOQlDQsQBFnNMN2km1s0frDf5Ch38K6G38
+         tosQ==
+X-Forwarded-Encrypted: i=1; AL+hErEjuOUYRZviq3bNHoMtd/nGMI0nigFBUhkusiSbRzIzh3eA40cxWP53goAQDPJsfJBXEH2KT1ItWfwEsGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PCwqK/Q1gmInWMWD8Ffum/OX3WCAxACBsbIeYS3ekxzSkRpOD
+	Ukmqr5w3I2D5cGFhd1wceKRBSmDi2zTD8MPrMo2xLE0BjG09H/V4cPqjBzxONA==
+X-Gm-Gg: AZFdTZchSnJcAVV8Ot4oj1ndiF6u7S6gwGPKVc2eukD/awcG2YwlP6kcJJGKguCabfS
+	ZOIffgm8ncob+1wLY99VR5eRW1oR99vdFl/krRa4R+DhbWAs2DFY2r9bn73epcVzL7CfYhxkwqy
+	3jR2Os6GDTIJXI/Hqefu/xLeZRK6N/kMG5Tf/DkL2XLPich7P1FNRv9CkzQNazDh35rhiquIPh/
+	MZfiem2wq5OiG1JbrEhcrCMjlK2FWmJtv4duVMNds9vExHhHuc+kQkFRWb6LiQD7pw2eE20QFYH
+	Z3RdDc98j8deMNKlXP2CzZ/qDLqtmRqAPwNlfN+iMvtS7qjtkqkFAGsu6ktL2Lr+aJp5N6omr+C
+	stOW17VSd/aa4/MSl4Sa59M3UIAnhtMp+2Mt0uAPmwhMlTx2bc8vO0n1PbdMfC/mS4aa0D07bSE
+	b3gGCS+a381lugYqZ7Gm9kZWiHnKHajntXnjeURzA9pnkJwiXoeJA93JuaZ8VbRUnI+koTs6sZ5
+	xQUXYs+n094HJln2iualD02SYj8ij5mynSsEcHc83qq7zy7VP6d7WfYCam4ELptFrEg0urWUYdp
+	SJrRzML5Bzhoh/S2jouKqlydgU99URjKrJWjMflpx/8AVt9yv9PM5W8x9DPWUc1XYUxvBagq153
+	/
+X-Received: by 2002:a05:600d:8449:b0:4bb:8e95:8ce1 with SMTP id 5b1f17b1804b1-4bb8e958ce4mr558672605e9.23.1796147095727;
+        Tue, 01 Dec 2026 09:44:55 -0800 (PST)
+Received: from andreayoga.wind3.hub ([31.189.39.21])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm627482245e9.3.2026.12.01.09.44.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:44:55 -0800 (PST)
+From: Andrea Parri <parri.andrea@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v13 15/36] cgroup/cpuset: Give back the bandwidth an attach did not move
-Date: Tue,  1 Dec 2026 12:44:09 -0500
-Message-ID: <b40376b84f5a064e6e0ed6d7eb539cc15d79ac75.1796146461.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH] irq_work: Fix use-after-free in irq_work_run_cpu() on PREEMPT_RT
+Date: Tue,  1 Dec 2026 18:44:06 +0100
+Message-ID: <20261201174407.69625-1-parri.andrea@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201160519.0NCaM2Ev@linutronix.de>
+References: <20261130093411.5582-1-parri.andrea@gmail.com> <20261201080525.SHqAV1O5@linutronix.de> <20261201133039.7540-1-parri.andrea@gmail.com> <20261201160519.0NCaM2Ev@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,193 +107,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach()
-fails") reserves the bandwidth of an attach as one sum.
-cpuset_can_attach() adds up the bandwidth of the deadline tasks it
-moves. Once all tasks pass their checks, it reserves the sum in the
-destination root domain. If another controller refuses the attach,
-cpuset_cancel_attach() frees the sum. If the attach goes through, the
-move of each task uses its part of the sum.
+On Tue, Dec 01, 2026 at 05:05:19PM +0100, Sebastian Andrzej Siewior wrote:
+> and now I am thinking about removing the RCU requirement which would
+> also remove the requirement for the RCU read section here. I think. I
+> keep you posted.
 
-But a task can leave SCHED_DEADLINE between cpuset_can_attach() and
-cpuset_attach(). The previous patch makes sched_setattr() wait for the
-attach. sysrq-n does not wait: it cannot sleep. The task then moves no
-bandwidth. Its part of the reservation stays in the destination's
-total_bw, until the next rebuild of the accounting. The destination can
-then refuse deadline tasks that would fit.
+Sounds good, thanks.  In case it helps, Sashiko's review of Jiayuan's
+v1 [1] raised a possible lost wakeup there, since the waiter is read
+before IRQ_WORK_BUSY is cleared.
 
-Fix this by keeping the tally of what the attach moves, in
-sum_moved_dl_bw. Once the attach is through, give back what it did not
-move.
+[1] https://sashiko.dev/#/patchset/20260325030508.321405-1-jiayuan.chen%40linux.dev
 
-set_cpus_allowed_dl() decides the move under the runqueue lock.
-cpuset_attach_task() does not hold it. So the tally counts what
-set_cpus_allowed_dl() reports in the affinity context.
-
-The random_mix case, added to deadline_bw_test later in this series,
-found the bug. It could no longer lower a fair server in a partition
-root with no room left.
-
-The move_normalized case, added with that test, fires sysrq-n while a
-process with a sleeping deadline thread of 30% moves into a one-CPU
-partition root. Without this patch, the partition kept the 30% in 3
-guests of 3. It admitted 6 tasks of 10% where it had room for 9.
-
-Fixes: 2ef269ef1ac0 ("cgroup/cpuset: Free DL BW in case can_attach() fails")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- include/linux/sched.h           |  3 ++-
- kernel/cgroup/cpuset-internal.h |  2 ++
- kernel/cgroup/cpuset.c          | 30 +++++++++++++++++++++++++-----
- kernel/sched/core.c             | 12 ++++++++----
- kernel/sched/deadline.c         |  4 ++++
- kernel/sched/sched.h            |  2 ++
- 6 files changed, 43 insertions(+), 10 deletions(-)
-
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 3cd06ea96e98..8ad7306329ca 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1977,7 +1977,8 @@ extern void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *
-  */
- extern int set_cpus_allowed_ptr(struct task_struct *p, const struct cpumask *new_mask);
- extern int set_cpus_allowed_bw_reserved(struct task_struct *p,
--					const struct cpumask *new_mask);
-+					const struct cpumask *new_mask,
-+					u64 *moved);
- extern int dup_user_cpus_ptr(struct task_struct *dst, struct task_struct *src, int node);
- extern void release_user_cpus_ptr(struct task_struct *p);
- extern int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask);
-diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-index bf847953c78d..93aa46d76b04 100644
---- a/kernel/cgroup/cpuset-internal.h
-+++ b/kernel/cgroup/cpuset-internal.h
-@@ -170,6 +170,8 @@ struct cpuset {
- 	int nr_migrate_dl_tasks;
- 	/* DL bandwidth that needs destination reservation for this attach. */
- 	u64 sum_migrate_dl_bw;
-+	/* The part of sum_migrate_dl_bw moved. The rest is given back. */
-+	u64 sum_moved_dl_bw;
- 	/*
- 	 * CPU used for temporary DL bandwidth allocation during attach;
- 	 * -1 if no DL bandwidth was allocated in the current attach.
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index ce9c57617f49..2f39c3d12550 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -3140,10 +3140,24 @@ static void clear_attach_data(struct llist_head *head, bool cancel)
- 	llist_for_each_entry_safe(cs, next, lnode, attach_node) {
- 		init_llist_node(&cs->attach_node);
- 		if (cs->nr_migrate_dl_tasks) {
--			if (cancel && cs->dl_bw_cpu >= 0)
--				dl_bw_free(cs->dl_bw_cpu, cs->sum_migrate_dl_bw);
-+			/*
-+			 * Give back the bandwidth the attach did not move.
-+			 * If the attach is cancelled, that is all of the
-+			 * reservation. Otherwise, it is what no move used,
-+			 * such as the part for a task that left
-+			 * SCHED_DEADLINE. The class it left releases its own
-+			 * bandwidth, from the root domain that counts it.
-+			 */
-+			if (cs->dl_bw_cpu >= 0) {
-+				u64 bw = cancel ? cs->sum_migrate_dl_bw :
-+					 cs->sum_migrate_dl_bw - cs->sum_moved_dl_bw;
-+
-+				if (bw)
-+					dl_bw_free(cs->dl_bw_cpu, bw);
-+			}
- 			cs->nr_migrate_dl_tasks = 0;
- 			cs->sum_migrate_dl_bw = 0;
-+			cs->sum_moved_dl_bw = 0;
- 			cs->dl_bw_cpu = -1;
- 		}
- 	}
-@@ -3303,10 +3317,16 @@ static void cpuset_attach_task(struct cpuset *cs, struct task_struct *task)
- 	 * can_attach beforehand should guarantee that this doesn't
- 	 * fail.  TODO: have a better way to handle failure here
- 	 */
--	if (reserved)
--		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach));
--	else
-+	if (reserved) {
-+		u64 moved;
-+
-+		/* Count what the move reports it moved. */
-+		WARN_ON_ONCE(set_cpus_allowed_bw_reserved(task, cpus_attach,
-+							  &moved));
-+		cs->sum_moved_dl_bw += moved;
-+	} else {
- 		WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach));
-+	}
- 
- 	if (cpuset_v2() && !attach_ctx.mems_updated)
- 		return;
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index e2c7ac5c0de6..6982a086610c 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3301,17 +3301,21 @@ EXPORT_SYMBOL_GPL(set_cpus_allowed_ptr);
- /*
-  * Like set_cpus_allowed_ptr(), for a caller that has made room for the
-  * deadline bandwidth of @p in the root domain of @new_mask. Move that
-- * bandwidth there with @p. Return 0 on success, or a negative error
-- * code.
-+ * bandwidth there with @p, and set @moved to the bandwidth moved, 0
-+ * if none. Return 0 on success, or a negative error code.
-  */
--int set_cpus_allowed_bw_reserved(struct task_struct *p, const struct cpumask *new_mask)
-+int set_cpus_allowed_bw_reserved(struct task_struct *p,
-+				 const struct cpumask *new_mask, u64 *moved)
- {
- 	struct affinity_context ac = {
- 		.new_mask  = new_mask,
- 		.flags     = SCA_DL_BW_RESERVED,
- 	};
-+	int ret;
- 
--	return __set_cpus_allowed_ptr(p, &ac);
-+	ret = __set_cpus_allowed_ptr(p, &ac);
-+	*moved = ac.dl_bw_moved;
-+	return ret;
- }
- 
- /*
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 6acead2d0c3e..c1e15b5da638 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3779,6 +3779,9 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 	 * Otherwise, the bandwidth stays where it is counted, until the next
- 	 * rebuild of the accounting. Moving it without room would leave no
- 	 * root domain counting it.
-+	 *
-+	 * Report in @ctx the bandwidth moved. The caller made its own test
-+	 * without the runqueue lock, so it must count only what this reports.
- 	 */
- 	if ((ctx->flags & SCA_DL_BW_RESERVED) &&
- 	    dl_task_needs_bw_move(p, ctx->new_mask)) {
-@@ -3807,6 +3810,7 @@ static void set_cpus_allowed_dl(struct task_struct *p,
- 		cpu = cpumask_any_and(ctx->new_mask, cpu_active_mask);
- 		p->dl.dl_bw_cpu = cpu < nr_cpu_ids ? (int)cpu : -1;
- 		p->dl.dl_bw_gen = dl_bw_gen;
-+		ctx->dl_bw_moved = p->dl.dl_bw;
- 	}
- 
- 	set_cpus_allowed_common(p, ctx);
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 8acf8f8befd3..257f9ce39818 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2754,6 +2754,8 @@ extern const u32		sched_prio_to_wmult[40];
- struct affinity_context {
- 	const struct cpumask	*new_mask;
- 	struct cpumask		*user_mask;
-+	/* Out: the deadline bandwidth moved to the new root domain. */
-+	u64			dl_bw_moved;
- 	unsigned int		flags;
- };
- 
--- 
-2.47.3
-
+Thanks,
+  Andrea
