@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151165;
-	b=RQ3s2id7l7E9A3HJQS3jyJeU1RuyQRQuttxACxcifv5pJs/r4dyudIa6kBxeqwx1G0vT
-	 RfJF1yfI2sEeaM6+38DHkkTB7Q6SLeAddeSaWVlJUK+lSWqsH5MAn0Zpl6ewF9QyA24Be
-	 LWPkvtx5QZmQMVT/Qr8KicDXUPaRxiuB9+y/Lcx2p8m7ZD627QLKlPBQllkazC0jc6Wq6
-	 0IKUL1bGYnY3cE2vxx4mp81XyGitc8uputCvN6IHZcpzICFRvCZzymwAW2q/uGf301EMi
-	 RBEaobQzpm8YJ+BG7C8qoCaBsKPHltR5mIdyw99zfJZsbAFrSF5g/m42ZVgx97yyIXg==
+	t=1796151176;
+	b=UyISliyyTPawkPwZXkBh9Mbb+iTQw3jEsmXPCfTGJzL2sBflwVHxkB8irjqGxzQKm9/8
+	 SIv+x0dgHJQ+TUJhHK22jMNQebsCNCMHq9sg58m+ePu9osx8HGDLGPRr/zqjL1uf7rrBA
+	 yZMhuqCGbzAAB8Xot8bBJ2vlHriY26CtW5F2dRd8F5U6uY+pksQXhn1QQ3ESYlG2PT8sj
+	 rJ8fBNMWksCYCqbIWuxD1rC+HFgx7s8ftjqzMC14rLxPu/NidoFMFRRnA8hREyauDjUT4
+	 RtgS/vbY2EFkJDqZcMn+U8UQ8ZYvlG9xj0XhNf8Z6fl/lZM8H/zJcw45HX8Dantx+1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151176;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DA+6lpOoOhf9H2kRDBueKajy3DXLRUOTAYiqeyVumQU=;
-	b=OFMR2GNyup0BQvVSNjhbt8jL7KXZ9ozcjEp+uZsiDZzxXFOZLllfKEZUk6Yq42vUACBG
-	 32gj2Tyuh972hsktdj81/rLJQERHUK7NPLS9xiAXx0Z4lsUZx1bHm4l2mqd6IBkk1cIIL
-	 m/yoFAAilHmgU2I5G+PzL4HdKUiIzQismc7oCtVbFg3oE0IYMfhkUlZr9pXWfnaTDusc0
-	 8WCw36lGMaadVdoiBOGgMvCrILp4+5lC5t5axIK0eFf6L7U8gYlLbTImEH3v7+uI6WP3m
-	 zSrQSzkP5G9J3TtkpWxlc1dRKY6uR3QVLPbE/PUFcY0dIbq1An4PSJ3u71RqB6nFmbA==
+	bh=q35jCoCap1XpfcI3qssVXeprpdVsP0YtfpGLqIPbbdA=;
+	b=nRez7OXjMbr+oo54YfT1fPsrlMIQVZhuWR+/MCJ8OF+8XkJs2y0yqPgJYyil5plZR8hD
+	 GnM3hCpFzakrBrPL14Sb9Smza70SxRoJx3/r9GRFTFR7rAyd8VQ5Ff8SQJAARhBx6r04X
+	 vYRw+oWWMGEKQsnFFf9l+xFpxNa56e73yWXKIKnt/BvIsU008XV2TYBGihaZdYEWdfEZG
+	 wD42uO1oQxzjVrLrBjyTj65tTjGpdZYIhBJ0li+ThyOJiTj0zAQA4ROecFueZcJN+MzkN
+	 Z3/Gdc5iA1grmkHjpbmgrgXIsZ5GgNauaYaclxp6TD1YrqacQxSdxb1faPpY/aUc2Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFahmMHF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0g3GS1m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5B7606A31A;
-	Tue,  1 Dec 2026 18:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7EC606A31A;
+	Tue,  1 Dec 2026 18:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFahmMHF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6241F00893;
-	Tue,  1 Dec 2026 18:52:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0g3GS1m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D02E1F008A0;
+	Tue,  1 Dec 2026 18:52:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151165;
-	bh=DA+6lpOoOhf9H2kRDBueKajy3DXLRUOTAYiqeyVumQU=;
+	s=k20260515; t=1796151175;
+	bh=q35jCoCap1XpfcI3qssVXeprpdVsP0YtfpGLqIPbbdA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LFahmMHFbx8De5tXbw20NkYCOzRgk6pkxzTAN6cntgzpWDukjvermfKc4FzKzLaxG
-	 Su/Zg6NRS2/0kLHQEN4cn/3hjEA9Op8K04j4pHsdca9zcSnqXY+Ww+eYzQj/YEPIQJ
-	 IfTABsZkSZclpXuS/yfvhhOwyJfkXmMYmSmTroIVftfW1BELoOouO+R/9uRPH0UEYj
-	 AMZB0/9GxHeNwxZrPSjXzlNbTAbJr06u0UK302G551vOukDQ4hgfOqw+18JUhvrDQz
-	 PHiI3nTrix5M9/nbaTLRe2Dw2OOsdb0ihYxQWWH77z5Mnru2HYE3ckj9EDV9DQaofQ
-	 B2c5KEYEqrHmw==
-Date: Tue, 1 Dec 2026 19:52:40 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>, 
-	Josef Bacik <josef@toxicpanda.com>, Serge Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, stable@vger.kernel.org, 
-	Ozan =?utf-8?Q?A=C4=9Fdepe_=28NullSecurityX=29?= <agdepeozan@gmail.com>, Forest Huang <foresthuang3@gmail.com>
-Subject: Re: [PATCH 0/4] namespaces: close two ways out of a chroot
-Message-ID: <20261201-rauszuholen-weben-rehabilitieren-d5fd5b11fad7@brauner>
-References: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
- <aw7mr86BeyAbq64P@hallyn.com>
+	b=Z0g3GS1mCzwowE0yUZaeiPTh/MVhnC3ZowxcyLxu0YuwkQhTdsIOUzXNarNvv6FtD
+	 3bknSv41X7bbKghJtMQtRm79lsDnmIAJqfjLAmnT4TDchFNAEd4Wtayer27ryzT0JJ
+	 dSsWWXPf94Z89dQoTze3LuwvMg1tQa+SB/z0MH/dFHMQUCllQqRyrYgzpnXSKTS9Hk
+	 78ALCnftGfFBKTLBkoFWtJxGm4TJk8NhlZq+0bHJyEl2XX2FOS8gatbVSVnxNIutnq
+	 /pKqHGBH/veQIpJG7tmdMTiSHhYCSPc9rIfrkF9dxSJoKsPr9hHnl+NODUjIphfSm6
+	 4dFkwdjJqr2+Q==
+Date: Tue, 1 Dec 2026 18:52:51 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Jiawen Liu <1298662399@qq.com>
+Cc: Conor Dooley <conor.dooley@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	linux-riscv@lists.infradead.org, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: microchip: handle clock cleanup registration
+ failures
+Message-ID: <20261201-visa-gradation-c5bca8c4784e@spud>
+References: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,16 +63,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="R7rFTcSDFMZHRd3K"
 Content-Disposition: inline
-In-Reply-To: <aw7mr86BeyAbq64P@hallyn.com>
+In-Reply-To: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
 
-On Tue, Dec 01, 2026 at 09:24:31AM -0600, Serge E. Hallyn wrote:
-> Only thing I noticed is it might be nice if enter_jail() didn't need to be
-> duplicated in both tools/testing/selftests/namespaces/userns_chroot_test.c
-> and tools/testing/selftests/filesystems/empty_mntns/empty_mntns.h .
+--R7rFTcSDFMZHRd3K
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Yeah, that's a good idea. I've folded enter_jail() into
-tools/testing/selftests/filesystems/utils.c.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-Thanks for the review!
+--R7rFTcSDFMZHRd3K
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8XgwAKCRB4tDGHoIJi
+0p1qAP9QGQQh+8SPNmiRqbmribkxBNM64ivKObzhuc252BRv/gEAu6Kj30l95FVf
+pu7mKZ2+F7TCTRYZNpKEibHWhjuRegY=
+=ZTht
+-----END PGP SIGNATURE-----
+
+--R7rFTcSDFMZHRd3K--
