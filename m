@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796156411;
-	b=09odI3tJ+RhlBDQDNU9nsMArUiBAv5zQXA/kTASYp8lMvU4qjlX0jq3Qrjk44y4fu9Eb
-	 ilHUzsQyxC+CNV9f8l3HLq+wlmSGi3AWFzBD5k1M0vQGktq2cpTZf9uw258awhdLH6iX5
-	 NQXNgidceAJEelqGcBY523JBuIdXZCpCgYtVGL8Fhg1chlG3E8VGhmDtyuU4WevgJIBx9
-	 FuZM+GNoTvVjWdVaMsg5Z/R+MPWcNl6p1yObolNsCZh4U5W4G3x4gMQ6+TLEwKjjOJRDx
-	 hDatGy0KCCrtTU0Cs2IcS6rpPW6FE9HqFNG6S2SNosKQJxZBzS1ymdzEYR90wFtWJog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156411;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	b=Sn6BRXAPxIrj6vieLEVQuMO4IoACtkVzUbby5k758FMvr0AhxeGvS1k9L85vB7mDmR5G
-	 XCj540DOOO7BmABL4esFx0x/7QRZBDCqulKBXqE8w6ca/+scqFhR4h2hJo4fhWYSEziRy
-	 6MjgPhwnv8LueK2ffSCkSNfeghNWMFSz90o7VBd9QAOIbFcCxnK/wuUuJrCtXiP/indDd
-	 IbtgrkUIk/JGsi1ok6wemuRvPLqRZSR/lqwoHfEZsc5ZnNQg4I/mV7oqS/+wTt64xxX1z
-	 XGE7YvtkqHS49cAO+O9HIsnS0OU2UBhcbnDafxbhF+f3Krj1KK0Iqfy0KdQzcjOtC3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4OtSaJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796156455;
+	b=lHXngvXiBGEQD9yt+hGowQYmygRtE4ZHs8uvfdoWnJ6/ju8izrsUKGodrCof/Bohk9R3
+	 vft5IFyst8nZbxxmbYSymxeHVyOlilF0nbfGNON0QssRSnxTCaZ1NrfPWQl0SNPBQD7e6
+	 P4hNhV8kROgyfOSnVV0mST6P8a6W4TK8ckAXzdcnKb7Hw/UKrKSYiOXrn8Vc6u7/UW4Ca
+	 RVcPi+h0gJf8J3RWLeCInuyEd8n1hd1Qqxm8LpgOUr4UXCLLYu2e6zFDnOnFzdP5Rb++K
+	 p3rBskixSJg9sk/aEfY0ak1L/ZEqFndcaYCeV5x4XDgbIZ0hYQeh8qDZ/sQPuVcWU+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156455;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
+	b=f0awzGpNUq/A89/iEaBM3TCjoUri/AJaAo1WCTuyW/Rx+zOK7xTvllmmNm4zbBhAJszc
+	 YhJOYEr5UjCArpDAvu3yKygYcIBvqStZuxLztK+jOSjE9dnsqyNHr/+TJ3qWOQQU4Qxks
+	 fTieluEE05X7Omtwqe9eRZR5Zj5L1VJwTavtO5CX7aeDT3x9rDfGoAAJA8CcS76Sj1wU1
+	 GQPJJSb6PlWt/8/VmmSaz9G6FtFnG4Vn+W+Y+5NzwMPbfkaFH9xsrOZgjT/DOehbglhYM
+	 nVcw/k+nYGYKlCa1isTeSBJrBot+7dHO3Yx+JPzZ8mhdkBCXqMZ6uj87YjBJj5AYCbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F07606A6A9;
-	Tue,  1 Dec 2026 20:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11F7606A322;
+	Tue,  1 Dec 2026 20:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11F7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CB4OtSaJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156411;
-	b=pFVvN1Cb5sbBEZeuBlhFpVVLeKz2fKr0EEq7YpZSiowmmvX3qLrqoRUGwL1NAncVONQT
-	 oFmycWApS4l5C9Wo+FCzeKPjcXhGEB2FkROS6Kn7IrMLD8rptf2zVh1kl4MHlz7W1beLW
-	 SJGjGAIMLoEMSVxNx/SgtBzAxZCbaUzGF5yLY9HDwwSbeM8YAkfDo3MahafgOnNTImFbU
-	 9xpyQJL4UBcx7EzSZEIkCM7wNYVhrSeRs5wcx78kI2QRM6eW0paauYZKoe1TXOd1xG5WU
-	 QZaMJav8V8v3Huk60Yjr0paHzS+epx3RYuiKT+OPmwmvkhsQNpPNk57K68raHV0M5KA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156411;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	b=UwPRamYsj0ftJJKTJxMYOR9dSQBVIp8GXkhekF8Pvzob0PRnnjmYg8SPHKjNFaEQ6Bvr
-	 x3jJ1rGW5d5gwNp14pYohiXeeVLOJ0R1c/e9p+sWIQJv/8uNa9inxxNuRbXt7Vo8m4/Fp
-	 cAuMD/Eyv2FJN0rbSL/2RN1I0ueJsfn8MIdQ3EEsedf3RGDjK/rN1GTwfY3fjlrutpyG+
-	 Aq1qq8we2IAIMktAvOjHDX7IhXL3meidCIlc5RtO4zgMLayZEAWX/Ne56p6ZvQpVmgQhy
-	 8v6Ie8SRDayQ6/UI8OYBd8TQh1wca+A96c86LHj7y2hWzT4o9AZxm5za492t2xLaLUA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F81C1F00A27;
-	Tue,  1 Dec 2026 20:19:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156411;
-	bh=BcC3WAxsSfVa7p8mHrd8MyvnkFuP05rfjwxmAWRTDm0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CB4OtSaJgOIFPbOH/kDEmrixmrNGLV7LyIV0avN9aX7CJxy6cJmQqrEt7Jornmd3v
-	 EnM7SiNMeNuCx4VU/Hh6JfaYBhE0Hmq5YLjsQVtfqJVHkw3e7lZktvYNT008bVb3YP
-	 FoxcO/i2jMv7LIBMpbfNwCxu3PlgD44Zdi6p4xjJR2adf/P8XnCrXt1mH69MpfcLOu
-	 so1h/MAwrP99Vi0en9UnCZBOjRWyU9MXuTBeHDpIsza0SszvonItgA8oNNNWQCDZy7
-	 wVtYimHf1kit/o1vflAry7eGJg35wFiKtfJ2T2ErALkwhd5lvzM6bgR2FCf9g7HDpb
-	 Bn+bWgCeCEwEA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 41BF64F0DD;
-	Tue,  1 Dec 2026 20:19:23 +0000 (UTC)
-From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 02 Dec 2026 04:18:59 +0800
-Subject: [PATCH v7 19/19] mm/mglru: make folio_inc_lru_refs lruvec lockless
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796156455; x=1827692455;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
+  b=JtzdSk01xlUxcXxQG8P7GuvKBqWbhQcTt7QHlkm4mj0MHu0Mc+XplpRW
+   qxd8uB3NApqOvN3eAqmnfwPOVYyhIk4/euBH16el6oocj0oX5NTTW+KJV
+   pIgIu3LXX3gfdfGJbVUgl/A+4iuCO47Sb9IfzgoOP4bN9OjdgGnTc2llL
+   qqXoArkmwuOiOVbYghoMrGT+/wIVE9g3AZk3iRpymNYENOCFmehsOWIlX
+   vaGIfZ62Xno9zST8+M7RiOMJJny7qfIAQ4yyW4nY602PkekXPtlA0v7Zj
+   7kBxek5ckWrYBt7jmmmBAEP1SCy/oM4j3rREvKRea6F01f7ZRFDFw2sap
+   Q==;
+X-CSE-ConnectionGUID: 4LY26dN0QfuvyoZ1jjpezQ==
+X-CSE-MsgGUID: ZcCEa1DTRjGmzl8oe/3xNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4898597"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4898597"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:20:48 -0800
+X-CSE-ConnectionGUID: YzyTF1dgSf25NpyGkWZpsw==
+X-CSE-MsgGUID: lAg2M2KqQECGedEhdu9gNQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="15070530"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 01 Dec 2026 12:20:42 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYUL8-00000001don-1MYf;
+	Tue, 01 Dec 2026 20:20:38 +0000
+Date: Wed, 2 Dec 2026 04:20:03 +0800
+From: kernel test robot <lkp@intel.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ahmed Naseef <naseefkm@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration
+ logic for AN7581
+Message-ID: <20261202041619.Ya62giqM-lkp@intel.com>
+References: <20261201134415.137116-6-ansuelsmth@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,271 +98,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mglru-fg-v7-19-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-To: linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
- Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
- Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
- Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
- SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
- Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
- Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
- Kairui Song <ryncsn@gmail.com>, Xiang Liu <liuxiang.277@bytedance.com>, 
- Ehab Ababneh <ehab.ababneh@intel.com>, 
- Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
- Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
- Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
- Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
- damon@lists.linux.dev, linux-doc@vger.kernel.org, 
- Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796156357; l=8610;
- i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=b/QvqZypvynVT0XN1J3fdQvKBNNLuXzq6IDd/Ink69c=;
- b=pq724xKNehOerr053JE2UxWYTiSdm12Z/ykWzj6MPdsvwObRKZfztYGuBU6REV7hIddUaKlRk
- gzbPQPb3FLSAKusYq2iC53k+77o9/QhmhJ6qQDW7e5nuiN61yWPIdwT
-X-Developer-Key: i=kasong@tencent.com; a=ed25519;
- pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
-X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
- with auth_id=562
-X-Original-From: Kairui Song <kasong@tencent.com>
-Reply-To: kasong@tencent.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201134415.137116-6-ansuelsmth@gmail.com>
 
-From: Kairui Song <kasong@tencent.com>
+Hi Christian,
 
-The lruvec spinlock in folio_inc_lru_refs was only taken to keep
-concurrent aging from corrupting the size counters.  This is no
-longer needed: the per-generation counters are atomic, and the
-active/inactive ABI counters are updated per folio and linearized by
-the CAS on the folio flags, so concurrent aging can no longer corrupt
-them.  The same argument is what lets folio_reset_lru_refs() update
-the counters without the lruvec lock.
+kernel test robot noticed the following build errors:
 
-Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
-read lock around the lruvec lookup, drop the spinlock entirely, and
-update the active/inactive counters with __update_lru_size_lockless(),
-like folio_reset_lru_refs().
+[auto build test ERROR on net-next/main]
 
-Without the lock, aging can advance max_seq while a promotion is in
-flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
-flags can return to the value read earlier and the cmpxchg succeeds
-with a target gen computed from a stale max_seq.  Recheck max_seq after
-a gen-changing cmpxchg: if it moved, account the committed update and
-retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
-The retry may count the access twice, which is acceptable and avoids
-folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
-orders the flags read, including the one returned by a failed
-cmpxchg(), before the max_seq read.
+url:    https://github.com/intel-lab-lkp/linux/commits/Christian-Marangi/net-phy-mediatek-move-MTK-GE-SoC-registers-define-to-dedicated-header/20261201-144202
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261201134415.137116-6-ansuelsmth%40gmail.com
+patch subject: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration logic for AN7581
+config: arm64-randconfig-1000-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/reproduce)
 
-Also simplify the post-CAS accounting guards: gen is only assigned
-non-negative values after the old_gen < 0 early exit, so gen != old_gen
-implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
-The active/inactive ABI update keeps its gen >= 0 check because an
-off-LRU folio has no lruvec to update.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202041619.Ya62giqM-lkp@intel.com/
 
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
-Signed-off-by: Kairui Song <kasong@tencent.com>
----
- include/linux/mm_inline.h | 10 ++++----
- include/linux/mmzone.h    |  3 ++-
- mm/vmscan.c               | 62 +++++++++++++++++++++++++++++------------------
- 3 files changed, 46 insertions(+), 29 deletions(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 13fc8dbe8531..622fd447ac7f 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
- 
--static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
--				       int old_gen, int new_gen)
-+static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
-+				       struct folio *folio, int old_gen, int new_gen)
- {
--	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
- 	/* use the refs from the atomic snapshot to avoid raced update */
- 	refs = lru_get_refs_flags(flags);
- 
--	lru_gen_update_size(lruvec, folio, -1, gen);
-+	lru_gen_update_size(lruvec, type, folio, -1, gen);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
-@@ -462,6 +461,7 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
- 	unsigned int refs;
- 	int gen;
-+	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
-@@ -486,7 +486,7 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
- 			new_flags |= BIT(PG_active);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
- 
--	lru_gen_update_size(lruvec, folio, gen, -1);
-+	lru_gen_update_size(lruvec, type, folio, gen, -1);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 42afb5375c27..14c58bbd1606 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -540,9 +540,10 @@ enum lruvec_flags {
- #define LRU_TIER_MIN		0U
- #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
- 
--/* Access source flags for folio_inc_lru_refs() */
-+/* Flags for folio_inc_lru_refs() */
- #define LRU_REF_MAPPED		0x1U
- #define LRU_REF_EXEC		0x2U
-+#define LRU_REF_FORCE		0x4U
- 
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3ad28b41ee94..ffccc5cc887f 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -876,37 +876,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
-+	bool aged = false;
- 
-+retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
- 		old_refs = lru_get_refs_flags(old_flags);
--		file = folio_flags_is_file_lru(&old_flags);
- 		refs = old_refs + 1;
- 		gen = old_gen;
-+		file = folio_flags_is_file_lru(&old_flags);
- 		if (old_gen < 0)
- 			goto out;
--		/*
--		 * Lock the lruvec if the folio is on-list. We are already
--		 * doing lazy promotion so in theory we don't need this,
--		 * but for now, concurrent aging would still corrupt the
--		 * size counters.  This is a temporary limitation and
--		 * will be lifted very soon, so the lock here is not a
--		 * performance concern.
--		 */
- 		if (!lruvec) {
--			lruvec = lruvec_live_lock_irq(folio_lruvec(folio));
-+			lruvec = folio_lruvec_live_get(folio);
- 			lrugen = &lruvec->lrugen;
- 		}
-+		/*
-+		 * Read the flags before max_seq, paired with the store of a
-+		 * gen, which samples max_seq first.
-+		 */
-+		smp_rmb();
- 		max_seq = READ_ONCE(lrugen->max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
- 		if (old_gen == max_gen)
- 			goto out;
--
--		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
--			/* Promote second page table access or executable */
--			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-+		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
-+			if (lru_refs_is_workingset(refs) ||
-+			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
- 			else if (lru_gen_is_old(lruvec, file, old_gen))
-@@ -931,18 +929,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- 
--	if (gen != old_gen)
--		lru_gen_update_size(lruvec, folio, old_gen, gen);
--	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+	if (gen != old_gen) {
-+		/*
-+		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
-+		 * an extra reference to avoid folio_activate() latency.
-+		 */
-+		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
-+			flags = LRU_REF_FORCE;
-+			aged = true;
-+		}
-+		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
-+	}
-+
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
- 		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		enum zone_type zone = folio_zonenum(folio);
- 
--		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
--				  folio_zonenum(folio), -nr_pages);
--		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
--				  folio_zonenum(folio), nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(old_refs),
-+					   zone, -nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(refs),
-+					   zone, nr_pages);
-+	}
-+	if (aged) {
-+		aged = false;
-+		goto retry;
- 	}
- 	if (lruvec)
--		lruvec_unlock_irq(lruvec);
-+		folio_lruvec_live_put(lruvec);
- }
- 
- /**
-@@ -3592,12 +3607,13 @@ static int __folio_inc_gen(struct lruvec *lruvec, struct folio *folio,
- /* protect pages selected by the tier PID controller */
- static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
- {
-+	int type = folio_is_file_lru(folio);
- 	int new_gen;
- 	bool gen_increased;
- 
- 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
--		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
-+		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
- 
- 	return new_gen;
- }
+>> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: call to undeclared function '__mtk_tr_write'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1533 |         __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
+         |         ^
+   1 error generated.
+
+
+vim +/__mtk_tr_write +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
+
+  1424	
+  1425	static int an7581_phy_config_init(struct phy_device *phydev)
+  1426	{
+  1427		struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
+  1428		u8 phy_offset;
+  1429		int oldpage;
+  1430		int ret;
+  1431	
+  1432		phy_offset = phy_package_offset(phydev);
+  1433	
+  1434		if (phy_package_init_once(phydev)) {
+  1435			ret = an7581_phy_package_config_init_once(phydev);
+  1436			if (ret)
+  1437				return ret;
+  1438		}
+  1439	
+  1440		ret = airoha_phy_calib(phydev);
+  1441		if (ret)
+  1442			return ret;
+  1443	
+  1444		ret = airoha_phy_auto_select_transformer(phydev);
+  1445		if (ret)
+  1446			return ret;
+  1447	
+  1448		ret = airoha_phy_tx_amp_compensation(phydev);
+  1449		if (ret)
+  1450			return ret;
+  1451	
+  1452		/* RX setting for 5R_TXMR before AN setting */
+  1453		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
+  1454		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x5555);
+  1455		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0001);
+  1456		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0000);
+  1457	
+  1458		/* Long Loop Reach setting */
+  1459		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x11, 0xff00);
+  1460		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x202, 0x2310);
+  1461		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x203, 0x0025);
+  1462		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x204, 0x2310);
+  1463		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x205, 0x0025);
+  1464		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x206, 0x2310);
+  1465		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x207, 0x0025);
+  1466		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x208, 0x2310);
+  1467		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x209, 0x0025);
+  1468		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20a, 0x2310);
+  1469		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20b, 0x0025);
+  1470		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20e, 0x2310);
+  1471		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20f, 0x0025);
+  1472		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x210, 0x2310);
+  1473		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x211, 0x0025);
+  1474		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x212, 0x2310);
+  1475		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x213, 0x0025);
+  1476		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x214, 0x2310);
+  1477		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x215, 0x0025);
+  1478		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x216, 0x2310);
+  1479		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x217, 0x0025);
+  1480		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21a, 0x2310);
+  1481		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21b, 0x0025);
+  1482		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21c, 0x2310);
+  1483		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21d, 0x0025);
+  1484		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21e, 0x2310);
+  1485		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21f, 0x0025);
+  1486		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x220, 0x2310);
+  1487		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x221, 0x0025);
+  1488		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x222, 0x2310);
+  1489		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x223, 0x0025);
+  1490		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x226, 0x2310);
+  1491		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x227, 0x0025);
+  1492		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x228, 0x2310);
+  1493		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x229, 0x0025);
+  1494		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22a, 0x2310);
+  1495		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22b, 0x0025);
+  1496		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22c, 0x2310);
+  1497		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22d, 0x0025);
+  1498		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22e, 0x2310);
+  1499		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22f, 0x0025);
+  1500	
+  1501		/* RX Setting */
+  1502		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
+  1503		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
+  1504		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
+  1505	
+  1506		/* EEE setting */
+  1507		phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
+  1508	
+  1509		/* RX */
+  1510		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x41, 0x3333);
+  1511		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x44, 0x00c0);
+  1512	
+  1513		/* 10M settings */
+  1514		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
+  1515		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
+  1516		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
+  1517		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
+  1518	
+  1519		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_1);
+  1520		__phy_write(phydev, 0x14, 0x3a18);
+  1521		phy_restore_page(phydev, oldpage, 0);
+  1522	
+  1523		phy_write(phydev, 0x9, 0x1e00);
+  1524	
+  1525		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x2114);
+  1526		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
+  1527		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x0000);
+  1528		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x2c63);
+  1529		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
+  1530	
+  1531		/* EEE set because power down can't set tokenring */
+  1532		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
+> 1533		__mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
+  1534		__mtk_tr_write(phydev, 0x0, 0x7, 0x17, 0x07ff3f);
+  1535		__mtk_tr_write(phydev, 0x1, 0xf, 0x0, 0x00001e);
+  1536		__mtk_tr_write(phydev, 0x1, 0xf, 0x1, 0x6fb90a);
+  1537		__mtk_tr_write(phydev, 0x1, 0xf, 0x18, 0x0e2f00);
+  1538		__mtk_tr_write(phydev, 0x1, 0xd, 0x26, 0x444444);
+  1539		__mtk_tr_write(phydev, 0x2, 0xd, 0x3, 0x000004);
+  1540		__mtk_tr_write(phydev, 0x2, 0xd, 0x6, 0x2ebaef);
+  1541		__mtk_tr_write(phydev, 0x2, 0xd, 0x8, 0x00000b);
+  1542		__mtk_tr_write(phydev, 0x2, 0xd, 0xc, 0x00504d);
+  1543		__mtk_tr_write(phydev, 0x2, 0xd, 0xd, 0x02314f);
+  1544		__mtk_tr_write(phydev, 0x2, 0xd, 0xf, 0x003028);
+  1545		__mtk_tr_write(phydev, 0x2, 0xd, 0x10, 0x00000a);
+  1546		__mtk_tr_write(phydev, 0x2, 0xd, 0x11, 0x040001);
+  1547		__mtk_tr_write(phydev, 0x2, 0xd, 0x14, 0x00024a);
+  1548		__mtk_tr_write(phydev, 0x2, 0xd, 0x1c, 0x003210);
+  1549		phy_restore_page(phydev, oldpage, 0);
+  1550	
+  1551		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x120, 0x8014);
+  1552		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x122, 0xffff);
+  1553		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x144, 0x0200);
+  1554		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x14a, 0xee20);
+  1555		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19b, 0x0111);
+  1556		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x234, 0x1181);
+  1557		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x238, 0x0120);
+  1558		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x239, 0x0117);
+  1559		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x2d1, 0x0733);
+  1560		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x323, 0x0011);
+  1561		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x324, 0x013f);
+  1562		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x326, 0x0037);
+  1563		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07f4);
+  1564	
+  1565		if (shared->transformer_type[phy_offset] == TXMR) {
+  1566			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0187);
+  1567			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cc);
+  1568			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
+  1569			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0109);
+  1570			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020b);
+  1571			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0202);
+  1572			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
+  1573			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c5);
+  1574			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c2);
+  1575			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0309);
+  1576			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000e);
+  1577			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0002);
+  1578	
+  1579			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0880);
+  1580			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0880);
+  1581			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0880);
+  1582			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0880);
+  1583		} else {
+  1584			if (shared->soc_pdidr == 2) {
+  1585				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x1114);
+  1586				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
+  1587				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x2000);
+  1588				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x4c88);
+  1589				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
+  1590	
+  1591				/* 100M sharp */
+  1592				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
+  1593				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01c8);
+  1594				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
+  1595				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
+  1596				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0208);
+  1597				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
+  1598				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
+  1599				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c8);
+  1600				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
+  1601				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
+  1602				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0008);
+  1603				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
+  1604	
+  1605				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0885);
+  1606				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0885);
+  1607				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0885);
+  1608				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0885);
+  1609			} else {
+  1610				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
+  1611				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cf);
+  1612				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
+  1613				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
+  1614				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020f);
+  1615				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
+  1616				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
+  1617				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03cf);
+  1618				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
+  1619				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
+  1620				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000f);
+  1621				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
+  1622	
+  1623				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0003);
+  1624				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0003);
+  1625				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0003);
+  1626				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0003);
+  1627			}
+  1628		}
+  1629	
+  1630		return 0;
+  1631	}
+  1632	
 
 -- 
-2.56.1
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
