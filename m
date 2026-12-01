@@ -1,134 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796105504;
-	b=gG4W3OSz0g6xml9UcjWs+8q1Ux3XWUyyGrgfVuz+gzX3w1QVT6cXuDdIIFSaCwQVTot9
-	 ocTL09PQ6aOoQnzlrNtjl3oOaz0oEJTd9JxDy7aNpWYSn+u0wf/YSKCKyKN5E9UOBKthX
-	 oAGAcxenFpAyjSjqD4uhxp7xf8W6U7BShvxxYxapZXiCosrikJaiN57yMM8DuaHQq3tmc
-	 v3jWZTyskgKZ6aOprX2OFzdmiuYbDUQ6MwhjLivfj/6ApCyxvynoBIMqEPpXha3JGKAuK
-	 ltrIQy/2XXp031Xnh+8YHiKjjLRlQnNYCL2CB6wyNOWYYyU3PGLKqs46ag3t+lTjxFw==
+	t=1796105567;
+	b=GjkRCd+a2J3uAoXkIEq66tEtTElDHNOObhLlO6A7iHQzSw0Z4msAYtHqJ4LNn/vH1Mr0
+	 3357KT7JS5NKHxp0CgVSD7ArKc43+q/ZmJyX2/jzNt3YPWXBcXJccCTtqZyJdzNzuklMG
+	 ltTE2XIf3+SMq9gYUkl7eb4dYiQKXdec4jZGo/Vupae70OS9wBDMQBEr6CySr2QC51e6H
+	 2DVcszOuXy4cf+AjVZlsLWgomlE3UN6gGbARCs8kDW9FBnYX4t399YJ8DhOMARBoOrTJS
+	 wDCTCgOyeKYC7cr7I2tR8i8KPwAJIRts3VKB9ERqOrA++AUku2jcq9TpJg6Wt+E2Ziw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105504;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105567;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=satYQmKXvYBDYSd0fis03WAtDVo0E83zZ67nU2ITG/8=;
-	b=M5k6Jab5IB0wZQuC9awcsZqC81gvJk6ir9ly1mH9ElFu0oNy7E/Gja7QYkE28ih5ckVp
-	 1sReYbqDGcrNHGOaNXjSPA/iT7lxOH6+GpuvfoZmVQ8K4zmQ5Q/CwAvjxrQYaaaikdicV
-	 nXygVxC4cfC3cgsuB4oVB7MZoZeTkT0ps7Cx5F3zzaIuwKx1aHiRFpPZYxqjdbwuODIkl
-	 rbcuU25h9iwM3hdG2zg6B2vGE5Hlwh7Ots6Qe+2HLmka35tJ10HO8gFet381AEn1L0yKd
-	 dNuLECL/YykF5aCRNFfJSODqZGH3N3ulhy958nynhQR086YX4oTQeQRxqckiqmZKOyQ==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+	b=h7Bl+onTSMyRt1gi/pBMOODdhGv8QTMTbDAmGEIvmR8UmGQbZzrnGthw8v+d5cOoY5Ra
+	 T8hDxmofIe7JJJewNthmy7XgMiIfKk19K0VKHK7XYTTVGNC5X7O/dTfGn2iYcPHxAfqRA
+	 7zjjVN8vorF1BSeC8XxtX/Uf+wI2JXh3jPUrY9YeK+6xvx/d15hNT8rzgisVneGdeLQNh
+	 tc73d67B+UdDZ9s+VPodrvQJ8DQlmVdjNR9apGtSYn3Vw6+a/GmcKVcFfPDFQC9O4KmcD
+	 pHV9q2dhNfGuzXP5U4MLBO/kQo6hIxfMk6qZJiGNmAILep6MP2GRuB9mAn4Hy8caBQA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SszYSieC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YQ1e7LZE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011050.outbound.protection.outlook.com [40.107.130.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FFF606A327;
-	Tue,  1 Dec 2026 06:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FFF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAC0606A31A;
+	Tue,  1 Dec 2026 06:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SszYSieC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796105504; x=1827641504;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=satYQmKXvYBDYSd0fis03WAtDVo0E83zZ67nU2ITG/8=;
-  b=SszYSieCQcj+bD7126bv++XS64+cbtDTMXyRzPXXPlacqnBgi56wT5WL
-   Z+k2aCF6xE0+9Rmlju1k6BI5/NDa6bUsADYqPdO4IYj7XXUT50eoS1k/y
-   hD4c+a8Gs19gG+mhaKtrtqRHcmmtykolPAMSVq4rQ2Dc+jR4Ovd/kx7H3
-   GJdFloBY1FBu3L0EHe2+coVyQ5IXaSXlnUi07sHLgnT3DgdVxUKglOjCS
-   P1Ro5oam/4M7M3wsv1MsTt/iVArgx5cW3lqFIoUlCw6uQer68iKN24Wub
-   4wjH+3DSdXKA6kbBTEnOQrr+7CsWN1QP1/D6nPkSWHaHgFlAVw0DpUt/r
-   Q==;
-X-CSE-ConnectionGUID: MzBTSKXlTpmmt0m1yQlHQA==
-X-CSE-MsgGUID: bVeaOUPZSXGiKjVxhCBAIg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4878962"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4878962"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:11:43 -0800
-X-CSE-ConnectionGUID: tNITVyk6RWmkorbS5qHxnQ==
-X-CSE-MsgGUID: m+Z8TCkyRU+WT8GQ1i5zhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13107404"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 22:11:42 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 22:11:41 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 22:11:41 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.15) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 22:11:41 -0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=YQ1e7LZE
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qYp59ea98sR4LLzjD4wv6ED1g5Twy0wToz1qFpwuq/Ju2nzrVJRK3mb29cGz8LMg26Vmjh7S4eMZmJLzaqBLEsnofkBNtSiGIedabC+fKg+2UrN7tWGtNH6qQ0gKCfSKbQdZOQOEj0vgR6eUrh7c9S5uiXDa6WacPAiokVWNE23CNi82Gb4gNa9q0sZAEVUlQLaqwVc5H1udiL26Nn6M7wq7qv1ezzGEnASzrDcwLozxDDzGTygupENcm8fpSG/zz5HxghHxo0pSjEolc5md9jqQFLxuvRiGZom+btMmILvh7IG4oWTrIKPUsOsOC/Hbw5B6yYBKSR+PH0HBjo/NWQ==
+ b=c1M7xfurHxpp/hwdhJoVCpuljqT/CLsGqRxIy2Bqxc88RCagyCBh1X+0BWvjhIxphJp8NF4ZG6RxnSHR/45jUjd84TGXIzJgTL6QItprdXeBwd/WvEfsdwQCJEYofKStdRY68JDncbGsdmsu57AiDkYwX76zuCpnAeglpPGZ4mlxQcflgQel4XyjR3PEKT0Dncdj3wdTH5yPUjHGuezlLzvyyUVpcSeuiNzdkBZOUebNDZ6ZmF76+Fam/OsnKq0pAUydm8jR7Q3TitwpiwsHjBznJVfS2TmkNWcTU651b7+Wnozwz0pieWgoYWo3sqV1Qm1C+kyC1igrImvEc+s/bA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=satYQmKXvYBDYSd0fis03WAtDVo0E83zZ67nU2ITG/8=;
- b=m6tVOqzO+PbWOqkWxeSK7Uer9IWPHSVVDDGllw+2zhy0nMcBgt0aDhexcKZ5FCRUK5w56WY0rkI5MvsWf8vZnWpvJWqHehJHEmGCwLlyJqthrvRU/SWiWjr77u/0/tEFOdca7YXSwspQ0xDGQiEEOc8tymP17doNNvYu8OpA74gBdkrl7VmfGqYd/1DzjD1M5n3NNEiqEN03y7VNz7KB/gVZYYY/2DGe9u0B1C6gvqVFObgB88rW3DeHs8EQyHU+uK1QWFnHYSIg0aHls6H3wjhJv5rM5nsOvOgVojdgM3BV5NzIu2svsFtjrZwf3Sjs41tLcJe0uDPlodKkOCtWvg==
+ bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+ b=jHQbNDQTHWZTgnS7a30hBiECFGEIn8IHzmHraZXaAft1fBH1jLvXp3kHReYRMdE3xJlrFUaWLOKbPu43MSIn0Xovc0gyKsaJBZF6/eQ1jIm9kKUA6eYj/pTP87s0Zh0yrHBiJQrkULm5RxM++GvljWeohtv9gBNnoveghGe+Lj6QVfa9/IYiC09nA0EZi/HZJWtq4yseE2Fzd7gbpa2aM/KAUdY4dPQOkGwrygvKC3fMuV0fooKYJhgTjYDpAlshXEEASSYE1uV20ApX+ta5PlwmaMZNywyvwIDKJi7Pa3CUwHt1vOQFTPwOJOK0S7PNHa2wLjPKy2PXH8hdVDd2pQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oyyLK49HgGLnAhI6d6x4gf15TUeeaMq+26DF9R42BJY=;
+ b=YQ1e7LZEX8eSeG4vKGmVdbGhmzb6JnowCSzuxHBE68EJKH782u+guvvXUAaISyN5wTsPHbKnKBma9bVFphhIL/Ndx8rqldtwMrkgwX+mOH6FQp7xy6cgUoGFd/JFtA5j0gxG4A1Vl2+ifkhH/SHRHoUASQDBt7kGdeTAf2sE3nY9BPv1FdvuNRL7wJgTA8AGAT0EirQtQK3PeZ6YF4TTEp2TZjkDg3S+I0yINOYF/lbASOQnrGV9IxRK8Y0MOwc6lwR3f1ATszWJ62TVGRP/GMCHnG+GjhXlw8y/tq6zAXvH9S88HXiDnRS7vZ2XoTwh6K7L+uq2rRy6e9W0zBHa2w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ0PR11MB5630.namprd11.prod.outlook.com (2603:10b6:a03:3bb::6)
- by DS0PR11MB7631.namprd11.prod.outlook.com (2603:10b6:8:14e::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 06:11:37 +0000
-Received: from SJ0PR11MB5630.namprd11.prod.outlook.com
- ([fe80::79de:af84:3b43:84e3]) by SJ0PR11MB5630.namprd11.prod.outlook.com
- ([fe80::79de:af84:3b43:84e3%4]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 06:11:37 +0000
-Message-ID: <ac5537dd-2bd4-468a-b36c-2e99e1b710e0@intel.com>
-Date: Tue, 1 Dec 2026 08:11:31 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net] e1000e: add HP ZBook 8 G2i 14 to disable K1 list
-To: Ye Shu <hello@shuye.dev>, Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
-CC: <intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261123-e1000e-hp-zbook-k1-v1-1-468e3868229f@shuye.dev>
-Content-Language: en-US
-From: "Ruinskiy, Dima" <dima.ruinskiy@intel.com>
-In-Reply-To: <20261123-e1000e-hp-zbook-k1-v1-1-468e3868229f@shuye.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TLZP290CA0005.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::12) To SJ0PR11MB5630.namprd11.prod.outlook.com
- (2603:10b6:a03:3bb::6)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DBAPR04MB7335.eurprd04.prod.outlook.com (2603:10a6:10:1b1::22)
+ by AMBPR04MB775636.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
+ 2026 06:12:43 +0000
+Received: from DBAPR04MB7335.eurprd04.prod.outlook.com
+ ([fe80::b593:638:1155:c067]) by DBAPR04MB7335.eurprd04.prod.outlook.com
+ ([fe80::b593:638:1155:c067%6]) with mapi id 15.21.0662.004; Tue, 1 Dec 2026
+ 06:12:43 +0000
+From: alex.zhou@oss.nxp.com
+To: linux-kernel@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	sherry.sun@nxp.com,
+	luiz.dentz@gmail.com,
+	marcel@holtmann.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	neeraj.sanjaykale@nxp.com
+Cc: amitkumar.karwar@nxp.com,
+	song.xue_1@nxp.com,
+	alex.zhou@nxp.com
+Subject: [PATCH v1] Bluetooth: btnxpuart: fix power sequencing and baudrate on reopen
+Date: Tue,  1 Dec 2026 07:12:37 +0100
+Message-Id: <20261201061237.1776685-1-alex.zhou@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0187.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ca::9) To DBAPR04MB7335.eurprd04.prod.outlook.com
+ (2603:10a6:10:1b1::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,137 +100,238 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: DBAPR04MB7335:EE_|AMBPR04MB775636:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR11MB5630:EE_|DS0PR11MB7631:EE_
-X-MS-Office365-Filtering-Correlation-Id: ff984325-be67-42a6-8383-08df4f71f528
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+client-request-id: 28e8ed6d-63be-4f54-bb8d-6396a3cf4013
+request-id: e2bd341c-6d5c-4570-608d-08df4f721c9a
+X-MS-Office365-Filtering-Correlation-Id: e2bd341c-6d5c-4570-608d-08df4f721c9a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021135927099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|11063799006|18002099003;
-X-Microsoft-Antispam-Message-Info: JVMQESaC+VZsMAOwVBM4TGxvKoQ36MkyQ9kJuaPpm2UcdPQ2+6SngW2B2KF47d8/dXPsOIFdm4Wdw0GD464iuLIEsXQ+Vn7eCIMGvT8b6NL7+MU+0edMC3Wmsp5uRKUL/e7iBxYmHO/OaEZL4nyyKSBm3AinzwPlCKx6Z+m2tUM9rSwDDVYoaDOjymgFywtXsgxilIVXXs1KmhaAgSKtwWyev4Q7vaFCiaQzJVMnk45vRGpAWoGMvP9pr54ArYh27A2lCjbeN/pDMLVfH8zf0QVL/SjGU03gK++BrPuPyuTszFYBVE3Kxueh/7tOwKxC/w2F0Wwv1Gfn1S8FEjAm+6cpeND8y4/Ss4IfzAqGRR4OAI2Be1gVpPY45rs5WrDAyplf+txZXIar5FfbSOLsFwjw1QhINCEb+WMmLTdCAMqM+iOFgmaWHXRARcJl6MDy/z2wwwVpiqjv+qj3FZU7ggTsHRDDMcXh0Thxs68PzBOg1rjTtxQi6m+/YQctYS/jxXgftBGDDNRW5jy+kxwHS14Qa3FtUkyk2qr5pTFHLd+Y8v0LfnWqfrAWm3Uq0rgcC5UlMAQ/znplQRX8gWa3Y8bLj6ldmlImEtDSF4sY9OTqsflUgn+ovHoX8yq0a8DM
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB5630.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021135927099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(18002099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	IAIa3mkc8lFw9A/6+sLTc8Ftj8HnYErNXty5Vv6SnRn5708VcFqy7Bi4+d3Ix2UjMqNrWoVQcLxM0axsrp/2eLGDilmJLqCmiehyVQMADqe+auZ2uIsnVU7A6Bif1hrrFJULxe+LSOWdSEJu14x+ax/vUG3EvkLuvzSBTatILlXNwjHLvc3mYvUfFdhSIIP7Hz1I8aFnFqlRKwup7ah7Zzlg8vaOLqdDg0/FSGHf0Bqgk7rDfc7gJbPsMq6l/hCkhKZQZsWyo0dKqNZKhyLR026zWyh4U1WuyzaUmVygq4FuC7zlznbdDXA4xIt+XtZUXl4sEBdUOWPW6KcQ2RGXnedwi1XeHOX5vnWDmK0gbkBgUxMIWfgWYoBMzJMe2JOSkLNa8EauOuJqp9IF+AJiCGwCrivbztxmN/DYN4vRjoF63iWzvNjhzqLGjX/bmexbGrwbm1eHBvl6s2VLXiLq+wf5Ds39oNN2V+5Z4GowzAyTo4nwly8unVUtP6LgqKMcbuBGAHI+6VshDD9c4QWrTXjQ+s0J7EADo+MSjMrCWkzVmBCoYMTAqoY3b0VtOP07rnwZkAXAb074ua98plkp/ta2Sp49SNd340//pk2rDrevx8JMy3veX5mMRj7HbXDpQ4JbO10Y03YFIWQKyuFIfVqeFUEP1ynhWEj/Qvxi9oU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bUNSandtcFpIVUlEeEQ3OEQxSTRCVnlEWEQ3bEEySDFsSjFNWWJwSFB2Rmgv?=
- =?utf-8?B?dFNXaGNVSnNpUGJrNDc2NTNFbjZFSkE2SXNYak9NcEhmZmJVOStmMGxxK0M0?=
- =?utf-8?B?UjF3ZU1Ba1NIQVppbm1jK0pKWmcza01yV0ZNNWNhYW9NVmlnOEFJQXlVbkVu?=
- =?utf-8?B?L1Y4UHhlSnU5djVHQldvVWNEY0xIK1V4ZHgrN0h5cEo3UXFjeWV3MjZydmxh?=
- =?utf-8?B?RXM0SU9UbGQ2OW5EMFlsZnBMYzJDOW9ObzNHRmF4Y0V0UTEvM1ArQWQ5ZlZy?=
- =?utf-8?B?aStubUh0MW1qRHVlMStMWG0xblpoSi9uSlUxdmlhV2ZSM25nQjd5S1VGSVMw?=
- =?utf-8?B?OFp1KzRmRUFPTEk4S1U5ZnFZQWF0OEJER1U0OTRQanpFdWdQeFZVOHhWL1Fr?=
- =?utf-8?B?eXI4b1pYd0w3cUlkSVFnU3d6ZjYxM3o3TGhHL25OUVlmRnowWHN5dGtxZlhp?=
- =?utf-8?B?MFRhcGRJN1EranFzZ3JEWEh1bTBDNzVUbzdBc1NGRXRoR3E4b2ZUVHhleWhr?=
- =?utf-8?B?R2taRGNYV0hTL014TGJzajhHYk9Vc0djOVJQVW1LelVEdElYVjFRK0lQeFpI?=
- =?utf-8?B?M0lGbFNrSUI5Z3lFbXV3L2liUWtYUjVSZjBSVkkxQ1F4bVVJcHpPNENPNkcv?=
- =?utf-8?B?S01tUGZGTVdMR2hobGRaKzcxdGlmUWJScXNiSkJyR3ZvRERQUlJLa2NEcTAx?=
- =?utf-8?B?NDNEQjVHRGFDa0FoT0RMa3NtcnNCMmVLSGtPVmNYWUtnSkFQVC9tVitXSWdn?=
- =?utf-8?B?bW1aNGdiZjVnZHBOVllqMU1NUTN2V1pKbDU1UGlHNk02RW9jY2hicFZVeUZW?=
- =?utf-8?B?VU85UWl5L3ZXekJMelp1SmJ1M1huQ0l6UWJrSTVqTHJYck41V0VvYkdFMjVX?=
- =?utf-8?B?UzNRcFI0bXRTayt4bkNhd01vN2xXYXAzZ2g4MnZ5TFJzN3VsL0pZK0JmQWJu?=
- =?utf-8?B?cmEycTN4SnQzbVdBNFdObHR3USsrSitlUmxWLzdsYWpSd2dYQzFMaUZ4THQ1?=
- =?utf-8?B?a2VUYzJNMm90MFMvSUY1Qk4wQnFqanVDNm1RQUdzeCsvRlNIYjhhd3J5U2Ns?=
- =?utf-8?B?KzNONnpBTEJDcGJpUkFUYUJ6S01zOVhldWE3UHJqSWMvekJJRzduZFpoTmI3?=
- =?utf-8?B?ZzhmYm9RaVlKcksxMnR5MWNocDhkYkZZYWZsUCs3MlJiUFI2cngvVFd0bmtN?=
- =?utf-8?B?aHcrb2RHTzNzanRwdkNCWGFNV0FlbXh3ekRwOWlnTm5id1ZEM1IxMlpaVUpV?=
- =?utf-8?B?eUFReWlvdEl5dzdtcHI0SGN1Rm9ZN0MxZ0s3b2NTblE5eFJWbXJ3LzdVRlBM?=
- =?utf-8?B?ZVZpMnJlVWltWnpkK2JjYTZPSk1QZzFQVUhRRVdKNmNadkwraDlrVnFhSnVQ?=
- =?utf-8?B?QWZ4T3V0YVBWVE0vb0xIc0Y1N3V5TlJCUlFWUi9FdTlNeXcwTkxWNzVlWEwv?=
- =?utf-8?B?MUtMY2hOWUJuYUdUMkdXOHlLR0Z6R1F6Tlg0YnROYzdjZlhoZk5ibythY1VR?=
- =?utf-8?B?SUsybzVVb0U3NWlDalFMQmExTlFVVzlld3lYL0pxZjFJdDl3SUo3Wng0VmVL?=
- =?utf-8?B?T1FCVEhlUXpRMTZrNXRta04vVWp3ZXMvb0lCVzd0MXNDdWlyT0xpZjlUR3kw?=
- =?utf-8?B?WTBuWm9EcnBSU1FLcU5GelRNYS9oZ3JDUWt1TXhYK3NtbmNzNjJueGxYbUYw?=
- =?utf-8?B?aGh5aGlVcGtTMWQ1M25RNUdQMERlQUd2emw1ZysxT0RUOWpBdlh6WDVCUkps?=
- =?utf-8?B?bDVYSUdTWXF3cE51cXk0Y3pqTlFWRE4zQnhuNktSWkxBSHc1U3FJbVFDNzVH?=
- =?utf-8?B?RVkvNDN1M1Vxd2tQRGxVSnREMjlqRXJVeGNvcnAwTW9tL1ZrVTAydFdKdUJX?=
- =?utf-8?B?QjVoaXVIandXbHpFSm1yNFlSN2FVK1VPMHNZZUphbFJlL3JQNUs3SndlMkM2?=
- =?utf-8?B?WHFqdnRXck5LcUJDOUxUemRPcEo4ckFNLzhOOTZjVE56bm9BRUpKZDZhK3du?=
- =?utf-8?B?S3ZyNGNGR0ljMFNvTUk3dHN2VHBPWDIyclFmZ3RtdGJCYXhBMFdlUFF6WUJw?=
- =?utf-8?B?eXBadG4vaUhnTHgvenQ4cHhjZlhIditWN1RSSlZDVTlpajlnRFcrandEYTFQ?=
- =?utf-8?B?NHpEb2diVzNIVk1FU2NpQmtqeW93OUJnWjFYc3ZwaVdpY3ppR3U0NUtEbFNO?=
- =?utf-8?B?Ym50RkdNWENoZkpNR2hXeUl1UGxCdldrUlFiS0NGS1NxN1BMa1BQMWNSZ1FY?=
- =?utf-8?B?S09rYlNPbUtUMkVicG56M0Q1Z2I4M3JHRHdxdjA5cFpNaGVIOHRnZzdxMUVV?=
- =?utf-8?B?ZElvSCtJenNvcG5wS2ZQT1VtTzhaV0QvT1RmZ09MalRxK2FiRXpIZz09?=
-X-Exchange-RoutingPolicyChecked: VCl+7u8jT+T8wlJBHfw30G1OodLqYk65CmsYe255W4C+UyQg09bdj+xeG6R9+ftTf77EboTIGtts8CtlVBMMlsNqaDGEVVR9eNjtPdQ2rzNrMXZvF/4iTjYypLeYaCgsQLIicgJdu/dh8LdGoUa3xd7UPDRx1SAx8d2kRpsd3a4CXdqPDecFCytZffiHuRdfnM/Rtv7OSpMcXog8qPxeJEVWp7ECvD2s8ePu615MJN90HyleNqrBriJmZ21x3ZD7h9SJynzb/296Wy1X0R+KkaUdiVYeJn87mqAUxYWhGyTQEEl3MrNMmUl4EDgBZviLRjuvBCy9wFeGs9khu1ictg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ff984325-be67-42a6-8383-08df4f71f528
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB5630.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?XY3StRmFoE0w4WSGqeBvPMSrJ1QYs9aaCvzFy372IPtKNls53QBy0kguLjZI?=
+ =?us-ascii?Q?zKjMPz+F0p3UNxOFFA5QH9D0noLKaGE4Npy0qNXLlS1SN1EHPpE2uyKrcuJz?=
+ =?us-ascii?Q?FixYxNrmRaJeZisKU+YJFE58tQAjgivHJl06KdsiXcE+N9VpWwurYBmtzGYM?=
+ =?us-ascii?Q?DJXkab9qRymX+42ixLIoJ9iQn+mZSMcZ/A19cPRl+kTu8Zjm4FAgQG87nCLF?=
+ =?us-ascii?Q?iNdkuHuWx9YijUvPhXxVZ8RLckMRgclKhqjfH68Z0LYUs9Re5n+WdJvS7gPq?=
+ =?us-ascii?Q?/LEN/t2d9BO/fLTJJgfJiV/FFv32ZsEc1SyPLuFqpwH+SC8xnJ6qTfT/X8+q?=
+ =?us-ascii?Q?RI23SLqVjGEQzXC01HuoB2k8iNZ90fWIkF7o6Un9gkEJfAbwUwFuh+RX2aU1?=
+ =?us-ascii?Q?xzO5CWgTeL9NIH0coWSu72KGIXP4Q1OUvispD+UNuYr1Usd68Mxsz2KdAa5X?=
+ =?us-ascii?Q?dKrPcC33CVJi26m4w9w4jmELntEUgNj6ihKdtmOXY2bpFpPeRAEHikEhGL7A?=
+ =?us-ascii?Q?teZ/K7zRKkol3UOX4c1UaOfaxJ0CvKqRMr0N0+V5hmxPGicAMy8ZlYj0ssQ4?=
+ =?us-ascii?Q?gvHgtkpanpq5Wa8H0DiVARhvxJj66OihiMtrKdHVtCnVY15PZXIXZx+kuaMn?=
+ =?us-ascii?Q?RcLGC/iWSnm4boxILzHhD6rT1JlxVym7Uz6JImrWb5QaxwE9qiN041YIRjoC?=
+ =?us-ascii?Q?byh6g2FwfBBW/7qSMIzCwVF+m51IrTJmuwav9KdhqKaD2coNkjxAPKc8HHf3?=
+ =?us-ascii?Q?TJ1RqRnqk/15ssa4W9b9SYC5ZORrpyg93wmxO11HYj99gxBEilvCDyJJyJ+1?=
+ =?us-ascii?Q?p8YVtkqP3EwY4SP6tqd3t7eJCHFCTZ3M8d/6r7NuZE900ItYUHPKy7bS1As+?=
+ =?us-ascii?Q?J8R+8WM+vZ+xfQ0ZBPmwEo/7x9mTPCNZGSDupBuIwcXoC+XT+wqoR+vNBdVS?=
+ =?us-ascii?Q?YGHwxNpG/b/4xAuBN8cM+w0wbrO8aIg5Vpc/u4OloimtjvuH1zWK5n2xVQYT?=
+ =?us-ascii?Q?Gq8GqwJMQ+/wWArZmZC5e/GGpWUtZ2A3aSPFJK7YQ0PcJqM0mAEnRMJjYAIx?=
+ =?us-ascii?Q?wsVZBzHF0OYRlOEGXGe3iT9bApnpkft+M6J8yWhmDhfzsvSsx+7BZ6whdZDH?=
+ =?us-ascii?Q?ZCENGcRHa0PNkIjTyXA6To0Hxh+UtB6bK7pzPcuk2vBbFdalqvOCNHpdWvXU?=
+ =?us-ascii?Q?YXUPWA8JEWLcbq7R4mG0EL5K/RKdhWLEw1PmWLs9UJAjXrTecLQGjiCA4E0y?=
+ =?us-ascii?Q?9bN1AAJQ2EazXHhHmw1hgcbSIWcAFadQ1YeT/gMibCK1qF9vC3H41dDXqs47?=
+ =?us-ascii?Q?+/Z3Ai+yIwY5dVmuns/NC+64EWB6lGmyA4dLFLZM795IXKBBk/bBA2b88zJv?=
+ =?us-ascii?Q?G6Ajff92ifJBGGB2eTBL86YBN84s5IlfThFQ2wkF0mM9Q91GYWkuoASk8VJk?=
+ =?us-ascii?Q?+0w94yxF3NGHlHeGxBJOdv4o9YbgR1r5Hv3TCUbaUay9wr9msWrLX/gdv2K2?=
+ =?us-ascii?Q?cz8brlyJ6vM+c9CKCrtQKspN60XuECXmjF0YqkkIDYiID9iDm6t8wMt+voF5?=
+ =?us-ascii?Q?fV4XWTxIkJzhMK35zlsDOFcWk1XOKnS2TrdeYKq43HIbWjeY2/TF2SvDXvWd?=
+ =?us-ascii?Q?AedQN0iqDrMjym78yIYMI1faMIeQc6Ch+7h7RfPgTxf+z4STwjsW+3tpf2EG?=
+ =?us-ascii?Q?8uPwagmv4F5fqwUQpFUaALMTVXx/WmW4Y3SUCMjH0VmIE1igDzU9e/pU6erC?=
+ =?us-ascii?Q?i0laCLMok5MzApaHIYrhcRWj5hlctnQirUVCFLTdARtyEh3/rWXl?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2bd341c-6d5c-4570-608d-08df4f721c9a
+X-MS-Exchange-CrossTenant-AuthSource: DBAPR04MB7335.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:11:37.6441
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:12:43.6600
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dfrO9SJyHn52qA/wadG2p4mYDwXwsTA0RsqyMLh3P6uw1F+PiCCen/bWY1BPdviR1neTcdI7guMUxYxvcoTRrA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7631
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8WM5gTIy4ttZg4arrThW1IM+NcazY9H0lVTPlM57WVMRx2d8nwbk5Anx9iNkv5Xp4ju2zx1ebJwOdPRMwKPasSBFbPuPoqUKP5/n1qa+MnBC+43JVN2r5KmNjaoQEB4W
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB775636
 
-On 23/11/2026 10:02, Ye Shu wrote:
-> On the HP ZBook 8 G2i 14 (Panther Lake, Intel I219 NIC [8086:57b3]),
-> enabling K1 causes intermittent failures to enter S0ix during s2idle,
-> despite CPU reaching package C10.
-> 
-> Failed suspend reports:
->      intel_pmc_core INT33A1:00: CPU did not enter SLP_S0!!!
-> 
-> Disabling K1 through the ethtool private flag restores reliable S0ix
-> entry:
->      sudo ethtool --set-priv-flags eno1 disable-k1 on
-> 
-> An A/B/A test within a single boot, using 120-second suspend cycles,
-> demonstrates the effectiveness:
->      disable-k1 on:   6/6 successful (~116-119 s in S0ix)
->      disable-k1 off:  1/4 successful (118, 0, 0, 0 s in S0ix)
->      disable-k1 on:   4/4 successful (~115-119 s in S0ix)
-> 
-> This fix adds a DMI-specific exception to disable K1 by default on the
-> system.
-> 
-> Chia-Lin Kao reported a similar failure on a Dell system with the
-> same NIC device ID.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 578294b8b60d ("e1000e: Reconfigure PLL clock gate timeout and re-enable K1 on Meteor Lake")
-> Link: https://lore.kernel.org/r/c4801ff7-7ff6-457e-b0a5-c2e633d35c59@shuye.dev
-> Signed-off-by: Ye Shu <hello@shuye.dev>
-> ---
->   drivers/net/ethernet/intel/e1000e/netdev.c | 8 ++++++++
->   1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c..060a9bcdf 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -74,6 +74,14 @@ static const struct dmi_system_id disable_k1_list[] = {
->   			DMI_MATCH(DMI_PRODUCT_VERSION, "ThinkPad P14s Gen 5"),
->   		},
->   	},
-> +	{
-> +		.ident = "HP ZBook 8 G2i 14",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-> +			DMI_MATCH(DMI_PRODUCT_NAME,
-> +				  "HP ZBook 8 G2i 14 inch Mobile Workstation PC"),
-> +		},
-> +	},
->   	{}
->   };
->   
-> 
-> ---
-> base-commit: af6737b9066832a2017c281159950ba92385ce00
-> change-id: 20261122-e1000e-hp-zbook-k1-4e73304a8974
-> 
-> Best regards,
+From: Alex Zhou <alex.zhou@nxp.com>
 
-Hi Ye Shu, AceLan,
-As I mentioned in the other thread, we are investigating this particular 
-issue.
+Manage the optional vcc regulator on HCI open and close instead of
+keeping it enabled for the entire driver lifetime. Track the enable
+state to balance regulator references. Release any retained reference
+on removal.
 
-In the meantime, please add this product ID to AceLan's existing patch 
-which already covers a variety of systems experiencing similar symptoms:
+Separate reset control from regulator state and enable non-persistent
+setup when vcc is present so firmware setup runs again after power loss.
+Close the UART if regulator enable fails.
 
-https://lore.kernel.org/intel-wired-lan/aweXIb8RzSVHmTwT@acelan-Precision-5480/T/#u
+After firmware download, initialize the UART and tracked baudrate to
+fw_init_baudrate. When firmware is already running, restore the tracked
+baudrate instead of unconditionally switching to fw_init_baudrate.
 
-This way, if we decide to accept it, temporarily or not, all affected 
-devices can be covered with a single patch.
+Signed-off-by: Alex Zhou <alex.zhou@nxp.com>
+---
+ drivers/bluetooth/btnxpuart.c | 78 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 68 insertions(+), 10 deletions(-)
 
---Dima
+diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
+index 5c730e336114..1d8e54229567 100644
+--- a/drivers/bluetooth/btnxpuart.c
++++ b/drivers/bluetooth/btnxpuart.c
+@@ -210,12 +210,14 @@ struct btnxpuart_dev {
+ 	enum bootloader_param_change timeout_changed;
+ 	enum bootloader_param_change baudrate_changed;
+ 	bool helper_downloaded;
++	bool supply_enabled;
+ 
+ 	struct ps_data psdata;
+ 	struct btnxpuart_data *nxp_data;
+ 	struct pwrseq_desc *pwrseq;
+ 	struct reset_control *pdn;
+ 	struct hci_uart hu;
++	struct regulator *supply;
+ };
+ 
+ #define NXP_V1_FW_REQ_PKT	0xa5
+@@ -890,6 +892,40 @@ static bool fw_dump_in_progress(struct btnxpuart_dev *nxpdev)
+ 	return test_bit(BTNXPUART_FW_DUMP_IN_PROGRESS, &nxpdev->tx_state);
+ }
+ 
++static int btnxpuart_disable_supply(struct btnxpuart_dev *nxpdev)
++{
++	int err;
++
++	if (!nxpdev->supply || !nxpdev->supply_enabled)
++		return 0;
++
++	err = regulator_disable(nxpdev->supply);
++	if (err)
++		bt_dev_err(nxpdev->hdev,
++			   "Failed to disable vcc regulator: %d", err);
++	else
++		nxpdev->supply_enabled = false;
++
++	return err;
++}
++
++static int btnxpuart_enable_supply(struct btnxpuart_dev *nxpdev)
++{
++	int err;
++
++	if (!nxpdev->supply || nxpdev->supply_enabled)
++		return 0;
++
++	err = regulator_enable(nxpdev->supply);
++	if (err)
++		bt_dev_err(nxpdev->hdev,
++			   "Failed to enable vcc regulator: %d", err);
++	else
++		nxpdev->supply_enabled = true;
++
++	return err;
++}
++
+ static bool process_boot_signature(struct btnxpuart_dev *nxpdev)
+ {
+ 	if (test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state)) {
+@@ -1458,9 +1494,12 @@ static int nxp_setup(struct hci_dev *hdev)
+ 		err = nxp_download_firmware(hdev);
+ 		if (err < 0)
+ 			return err;
++		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
++		nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
+ 	} else {
+ 		bt_dev_info(hdev, "FW already running.");
+ 		clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
++		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->current_baudrate);
+ 	}
+ 
+ 	snprintf(device_string, 30, "BTNXPUART_DEV=%s", dev_name(&serdev->dev));
+@@ -1469,9 +1508,6 @@ static int nxp_setup(struct hci_dev *hdev)
+ 		   event_string);
+ 	kobject_uevent_env(&serdev->dev.kobj, KOBJ_CHANGE, envp);
+ 
+-	serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
+-	nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
+-
+ 	ps_init(hdev);
+ 
+ 	if (test_and_clear_bit(BTNXPUART_IR_IN_PROGRESS, &nxpdev->tx_state))
+@@ -1707,9 +1743,24 @@ static int btnxpuart_open(struct hci_dev *hdev)
+ 	if (err) {
+ 		bt_dev_err(hdev, "Unable to open UART device %s",
+ 			   dev_name(&nxpdev->serdev->dev));
+-	} else {
+-		set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
++		return err;
+ 	}
++	set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
++
++	if (hci_test_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP)) {
++		clear_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state);
++		set_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
++	}
++
++	err = btnxpuart_enable_supply(nxpdev);
++	if (err)
++		goto close_serdev;
++
++	return 0;
++
++close_serdev:
++	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
++	serdev_device_close(nxpdev->serdev);
+ 	return err;
+ }
+ 
+@@ -1724,7 +1775,7 @@ static int btnxpuart_close(struct hci_dev *hdev)
+ 		nxpdev->rx_skb = NULL;
+ 	}
+ 	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
+-	return 0;
++	return btnxpuart_disable_supply(nxpdev);
+ }
+ 
+ static int btnxpuart_flush(struct hci_dev *hdev)
+@@ -1888,10 +1939,13 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 	if (IS_ERR(nxpdev->pdn))
+ 		return PTR_ERR(nxpdev->pdn);
+ 
+-	err = devm_regulator_get_enable(&serdev->dev, "vcc");
+-	if (err) {
+-		dev_err(&serdev->dev, "Failed to enable vcc regulator\n");
+-		return err;
++	nxpdev->supply = devm_regulator_get_optional(&serdev->dev, "vcc");
++	if (IS_ERR(nxpdev->supply)) {
++		err = PTR_ERR(nxpdev->supply);
++		if (err != -ENODEV)
++			return dev_err_probe(&serdev->dev, err,
++					     "Failed to get vcc regulator\n");
++		nxpdev->supply = NULL;
+ 	}
+ 
+ 	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
+@@ -1944,6 +1998,9 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
+ 	if (bacmp(&ba, BDADDR_ANY))
+ 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
+ 
++	if (nxpdev->supply)
++		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
++
+ 	err = hci_register_dev(hdev);
+ 	if (err < 0) {
+ 		dev_err(&serdev->dev, "Can't register HCI device\n");
+@@ -1993,6 +2050,7 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
+ 	}
+ 
+ 	ps_cleanup(nxpdev);
++	btnxpuart_disable_supply(nxpdev);
+ 	hci_unregister_dev(hdev);
+ 	reset_control_assert(nxpdev->pdn);
+ 	if (nxpdev->pwrseq)
+-- 
+2.34.1
 
