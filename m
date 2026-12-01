@@ -1,105 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.34
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.38
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114204;
-	b=rozxOklultNb8LLytoHBEMLKSZZ+npSNXwcfl2eQAQaaPztDsCFuW4SIkOAbFL3WiXco
-	 wo5yHtM4aEz9AUtKi3U8qG7t56jDCFeVxQyZr2MONzx9aq/LSSUe2/DRhHlEeRqlwrRKf
-	 qhVxMH/4EfWwd8PMibamDPSSbztlP7YbvQoiKPyLRTgwTiezjRUgCsZgq+YJqYc82HCFJ
-	 wtdNXMe6jmTL7UPwAdCmR+7efGiDNL93RbGrRiI+6WfF2WQtFFTtgdXHrg1RqWX89p7Qt
-	 VoPU2lf8cYqWBA62mqnS5KwZJNdsWuwiTULvhWFcyZYGS4CtB9RP3/NtXDd+bmPlq2Q==
+	t=1796114288;
+	b=dkDWRBRqhS1N1NURbjLMDd7paXxvzUIV4KBm2Sc3dpTWE01HpkAm6bG05HDrwYNIPnzi
+	 pQcFoqIJgotZV40nPZ7ho+oOn07c+8tP0jC4JkJiRO/Qg7Dq567UTQy+cKqD7z/V2lcU8
+	 +V5AbYgjyUUqqkiNunUsvB2bPmtGKbVhQAsivX7n3j6tAfSg2VdKtQaquyKPAN7DvKxBY
+	 AqsHGR4IiW0SjoOPNN0/3JkU/NICALovfrV0wODmj8o9aG9irVNyHRv2mRc7SHTCWKQce
+	 fa/AqPO4V8WYrnNhccrUrRbJn+neh65lcF2dKDI1hk2dXMd7UXwpmWHxTIgd35HWIZg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114288;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=yPcCnQ38iD4K6MSshRHOXtxuAIJpJtsDWQiPzRXnmYc=;
-	b=EZ7Jvw4E5/ySWwFIbqtpuwegrufgYIRvmPmMduWTvoCFISOOp0VjAJVOBGo7Dtx9HJZE
-	 k8yWVNPr4+si15d/PLJeaycTWmJFc18QXYndQtgCmuAprq5iKL8pmip33G/+nMAlwLxCt
-	 jMSkOBsmclFu7B5U8jzwM7HhGpVI4BwgGZJH4T9jRV98hbZHjkkfpfhpQ/JbgkylOqalD
-	 PGaT6frU/e31Jx7H81YDSVQAGh+JWJCYh5xtEXnv81l/nUuPxlJXRHm1NX7bK5/cvLaR2
-	 YKOCyJVHJcZs/9fVQ8i9i3V/keBi2cWZeNyLr8OCb25voKe4jzXUOQYCoikzJYNutzQ==
+	bh=+l0m0hSnXwgBHQdI5eW4eKUt3HXGGa0CFIrCZVVIF0Y=;
+	b=ol/NBwRDQBI81IPaelMeWya/phuH2l37oiWvp0A7mMM86GXCC6o+acvuYcSkznYtxNYf
+	 ChLdt3rIbyBljnmbESkJm/w8cWZXlGoo2FjrX/ZER3mAiV2vHbVmmQtsUK7UZkXg/qGG7
+	 QAr7nmqQf27BQ/MYZQIHRrPjxgYLAYjsqr2wrHDlunaU76X3WvzhhbWR2mvtzGFVUBhF3
+	 a49X0wZBO9MrNPKeuA+mkPUigUJFPj5Ncfyv9EsQs7GaSUVsNC5lpEdjB3XIEc6Gq5cAt
+	 JGuvZpibuDYOsCjFgejum6biW9Wm8E6cYNu8Ts6mWDsQ2uW4fCNef78942TcTr4XFQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C0OPwimD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.34
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010034.outbound.protection.outlook.com [52.101.201.34])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rp1hrseG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.38
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013038.outbound.protection.outlook.com [40.93.201.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0A4606A32A;
-	Tue,  1 Dec 2026 08:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B0A4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8252606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 08:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8252606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C0OPwimD
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=rp1hrseG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EYMddKTAa4hdZpl/LClpnQSou+zb24PzFhb9l3QEYHC2sB9DWIaNZ/Q1/fYPSf22/Cpvi8wTYoHZdTDe1LeiW6LBKYy5Cz85FU1QrJDMLKF2ktvoWRvJLIEmh0hJdJhNbStUjMV0PpWODh+wwBVI9IWqp257StJcqDF5HL0ji1sO2Sxc+q8qbmNxEydYJS5XtCSzxSGWGnfeEEGdDpjRVpPOaWaIEhebsQ+dCXLLNEeIFlLlRdLfA6HHKkBa1xih5Kf/z2lmbAuucj17fELLxDrFQzQl7az6zJiPerHHbgUBIfrjwTOpTAWWbrRN7w9qCEJWLIMo+tkQVZUFRRtssQ==
+ b=AwfowW3heClvo421qq/CcEKBHdevryVooXHrBNg3DiwN2v05S6ZSRa7iNHFBag7Bl0mZIDS/BO3weDc7SZXiKem2fKi37NprJCQc1GydxVdUm8tMTjiSgWdMoyK9o7KoJTvaQCrsKxtQf0b0k2wLo9aFaYhqrd8yvwgyIzyw6/XCNlg3iw1Za9hgZ3ghnZ9BDUjA9iW45z5uMP5e7ef4dVNtlggXM004yzll95bsju5U2rAM/Q5P4Ujs4thsv6Ueuhoi4Jx/ZAD71NWmW+2UniGT3uVmO+4MSRFPQNdCMga5hNNpiD2EhKmdHwsTFtMQZfuTonADPLVqaRkw2WbusQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yPcCnQ38iD4K6MSshRHOXtxuAIJpJtsDWQiPzRXnmYc=;
- b=qjr9uQdJhbmsmJxLBYMxRulPU00uQkApSDg0CKkShoi42n514NjA05PpR+tQ/5HDhqv3mOUDFsyq70R1aFzk2y1XTUF9A21yKT3MErxX7jkRCpaBVeKzISsMkTvw3Zio2yGrGsCLWvXUhb6pGTnI5dJ/7VcnD7HrkghnUwicBx960WVoI9sSWny/gUWyiATztVqrSWjg5zg3YC0eMTpXDcPy6EekbpyTtBt65wx8eu4PS+9s02zxAL1OJf4ddwpXJCravxiUiNd/onSK29mfLuOtrno5xff9O5GBAuMZviD1FIW+d9s1eW89XFz7YsUvnQEtYhmrcesRsvXM/Wqfpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=+l0m0hSnXwgBHQdI5eW4eKUt3HXGGa0CFIrCZVVIF0Y=;
+ b=Z7jE69bBjesk9ig52SkjtiGSkhcEo10kRPSqak3BPEnInNDP5xOKup1KWkKoGEHKdgG5oor4zydvzrYVB2dur1NSNWsWN6xQhXBTnlmdqvi9AHI6v/f2w3bS+LqSVQD0fihnEb3iAixSZtHBrSk26eHRUEkLpi7b4Cxco/j7aYy4oHfqye+8LSbjHC7kz1G/XqqohMyGoW/1N527BJLwZ5l7AO+fAYoPmF3cu3ld2USnSuPRh3MSaIaMAc3p7mzvTgcUNEAlFlG7vAm9bWO0Go7MUYxi8LLoNcv4h9zbvOroIbAuZAx7nuW6N5kbbgtYUE/FrSzZa8DkBHSvaDkU6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yPcCnQ38iD4K6MSshRHOXtxuAIJpJtsDWQiPzRXnmYc=;
- b=C0OPwimDmKymu0wFFseJKgDlS8heH6MqYLYyBsqT6KhGhNs/Wfw0Ul3py4aUmy7r2ZhRYhf1xNcmCjitWCblnwnMNrNXlBOHIFSPWKtJS6obzK1PrBNg4+CxG0pNYPwnY5nF2fSGd1qPnE6j9S0NGRfRlcrGVhPzqLA/7iUZCuY=
-Received: from SJ0PR03CA0098.namprd03.prod.outlook.com (2603:10b6:a03:333::13)
- by PH0PR12MB7861.namprd12.prod.outlook.com (2603:10b6:510:26e::16) with
+ bh=+l0m0hSnXwgBHQdI5eW4eKUt3HXGGa0CFIrCZVVIF0Y=;
+ b=rp1hrseGzsuKZL/1hKZEU58xg7YHu2mHwBlXr4kycYLPnmQ7DhYWIRHyZ+62FrfUaZHO6fERV/Ozqy58y64IPjaMtY6J6bAhr5CSpXH6NrVuK4ZPwYqMvisdvgkZlUcjVqhYUH6ZX0BhejinkFXMyF7y7Dbh5QB+nWSGlLZOmXd4cJneCAay1Y4d2SoQkpGECHzCtSs0FlEAiSGM+df6LLJ93ojlP4SL7h5i5H1N6aTjBMb5Bt1R1XT6NlMT7AsY1koIgM5/FT6CedVX9tq6mLr5eQT6CMueP47xFNX3gY/VZarzSnaITwHNIGmlosYZnMsPt1v+wYzjTGivlkqTgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS1PR12MB999187.namprd12.prod.outlook.com (2603:10b6:8:495::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 08:36:39 +0000
-Received: from SJ1PEPF000037A1.namprd04.prod.outlook.com
- (2603:10b6:a03:333:cafe::1a) by SJ0PR03CA0098.outlook.office365.com
- (2603:10b6:a03:333::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.10 via Frontend Transport; Tue, 1
- Dec 2026 08:36:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000037A1.mail.protection.outlook.com (10.167.244.133) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:36:39 +0000
-Received: from tapi.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 02:36:35 -0600
-From: Swapnil Sapkal <swapnil.sapkal@amd.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <babu.moger@amd.com>,
-	<fenghua.yu@intel.com>, <shuah@kernel.org>
-CC: <Dave.Martin@arm.com>, <james.morse@arm.com>, <peternewman@google.com>,
-	<eranian@google.com>, <tan.shaopeng@fujitsu.com>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<x86@kernel.org>, <swapnil.sapkal@amd.com>
-Subject: [PATCH v6 5/5] selftests/resctrl: Enable MBM and MBA tests on AMD
-Date: Tue, 1 Dec 2026 08:34:26 +0000
-Message-ID: <20261201083426.26730-6-swapnil.sapkal@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201083426.26730-1-swapnil.sapkal@amd.com>
-References: <20261201083426.26730-1-swapnil.sapkal@amd.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 08:38:05 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
+ 08:38:04 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 17:38:01 +0900
+Message-Id: <DN99DHZUOTLU.25XBICYOMA3ID@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 07/14] gpu: nova-core: firmware: use `zerocopy` for
+ `BootloaderDmemDescV2`
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+ <20261130-falcon-v1-7-cb94f87b5674@nvidia.com>
+In-Reply-To: <20261130-falcon-v1-7-cb94f87b5674@nvidia.com>
+X-ClientProxiedBy: TYZPR03CA0013.apcprd03.prod.outlook.com
+ (2603:1096:405:1d1::13) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,137 +102,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A1:EE_|PH0PR12MB7861:EE_
-X-MS-Office365-Filtering-Correlation-Id: e7835cb5-274c-4e2c-026a-08df4f863833
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS1PR12MB999187:EE_
+X-MS-Office365-Filtering-Correlation-Id: d482994c-75cf-4a49-1bbd-08df4f866ad9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|7416014|261028144727099003|56012099006|261102123227099003|261022075727099003|10067099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|22082099003|5023799004|18002099003|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|376014|1800799024|10070799003|366016|23010399003|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	fBDUpHPvd6ygSoCdJ8OlOSyz8aA8Y+Vha5RtshMHJ9r8xC2HIUgFUwOZW9T7ZlI/giNY4+tQc6ZljpKROT7byfmI08DQ7dPsi7BnfKViiRrNirtRoJwr+Gqa3pE9XFuDWvY/IOnrYkFUosaUEkNBTXcULFC5stetBDMVaUWHviGnkng3WMOgbd/X0xvhibPspgS+vH36nRs67bfdkwWlrNti4QOU+2PPazjKzGu6nHPL6UsVAG30zGxHa/W18F0ietGDLhlDIuR1WoPKAu+ADhyhvxz6zqeH7J0XgRuRZY2UcoR8nYzRWs72cy+nXkZB0kAza+TmlRgQKbJ5cMSMS0ca8tVj2C2/sNNbhjX6FqthXvXg0gOpGo4xwRd7isJKfQC1iHq+ofXi+zo9v2L5I3D5Y+HQUMEE57YxG63u499dypTTVhg1HASr65woeDTAYN51+alSC+swXbiWaKmw13CZmpzdTXRx8JBDrVdnDuGELecegKI4QCA+nP64vEPFP0Oq7B9d6FsybN9Lmnu6jLB2K4K9WKyXUR30t8c7IXVpYtckXBJDLj77JGbSCk3mN6XMiYfou9OSOhL2TPdQPIb++wCWpCp8KlmgX5RSsWO/ZCi3EO9+5wKurbjVJruLtAOif/ASC8TDpIGOzkCd2bK4cIFN8l/dxPNd7nZ84vpj9vTRes8IeTU6k7G+fgMoiGc+8EJB1ss55Pe1bML0Sw==
+	9c285mDhCiOqFvDCP0CHOSRqeXCrCfo5qQWVrdOg3QfZi0WaDHCwLItZHHt5HJXXETgdZcsTckL6o0YMLymDn0hsfzWgJa80VzsSib2MyM6YbAmOfVDaV3CLS2Eun4f8Gbiw16sxSmaOaxB/DOOxQ4+xG4VT9QM6kEEdsoH35rqnfgkTPHdshuy3JzwX5Rf0zX4ttbmsW66klnpOSWJ/HP/1Y2JBz8QgdPeWMXmBRNM0f84IqzgKhB762O2Y4aYNYZvumtW2xoXqkGkIlZc6A+I6y3/lyWGejvN2UpUfmQY3Awzxv+fsUei8u3w/XUo18KCNHGt0JmuTrMdo4yBmdmkLQbrLygAPODvAl48QbqtrHZ73NrLHfHZ56v1yARl6rfr6/ox/8D9ptcxVn6kWIgdhD28Y/22MhuUg9keM6YUQXNyyLhNgPoDt96uBsnIfnXURPE5taVeBiYxaJwsN84ZRmjzSuwOreB2dc9d4z+G2V9ZVMsBBnVtWfx7BEb2+rcdMNTJqFThkcoD2MLOilRUqF/0ZWb33omO/nw16oSIfgGd2ryEWPPGxg7hzHJSKNMkVwXMNmFu3Jsf3Zgl/N64p0BGmMOTF4PrlSGW6w80FOngsFOb+2dFd4wNpni0vc79kz9oZkhd4bQQTanpDxcouu9MfhZi2S268QNxO5Bg=
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(7416014)(261028144727099003)(56012099006)(261102123227099003)(261022075727099003)(10067099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(22082099003)(5023799004)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(10070799003)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	bjUiZuPZuxZ/NLnKiCLnZXHRgmeIVq9t7CJKuqa2Q5Y80vMSBjHbXJhUPQlsRk1wbfZyW9SUM/lhGk0ch5iLh6nc+IS0j4JUPg4+6wg9tTzwEZKbQ1r4U6TeQZ18/lFlAdWe5mo4MJqfi42YW42ey9+HZoACPqfyia++QHCQigBn25keLdvCKSgxVqq3Jsjym1oxNv6jig53veZFPr/ElSFXeNPJ8Sir8qTQz8BtfkcwR5u1IIfKsebjJdvLpiJO1FeBbsvCZVbukVIDNJGB3PsoXr0vPqWMx7uamyg8hIgNhfBZxkdA9mFWuFgbyuwdqFu/OJv7K7qLsT9DeHqpNV0c8B6KwbnWIpwj5rWX3XtEt07dL00jgBlWpMKfq6ojUuU8jgQPGx/VZ6cmlgHG53ECs/unRWbpHMjctQ4qCDkvAOU7X6KbWPguFl7nxvQI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:36:39.6292
+	=?utf-8?B?MjgzSURUYkhlTVlnQThGaDZGbkRLTHBTMTR3eTFWTU1SUHdSY3hKRHM3dnBk?=
+ =?utf-8?B?Wmh5RTVuMkhaQzdaVkhHM2k3VGhzb0Y2OEVSdloyenNaN243QXYwUHpMZXFs?=
+ =?utf-8?B?UWRpTmtpUVNVMzQ4SXVET3c4c0pYRWFkT3B0UUs3dXRrNnFhT3F4M1laVFJm?=
+ =?utf-8?B?dHpmNytWUHM4L2c3MTFha1JxcmJ2UWpVcFViRUNCeHhrZ2pCeUhZNHhoeHVv?=
+ =?utf-8?B?Z0RZZy9xbzhJenF3NGZ0S2ZwY3hRVVBIY0loNzlWM2I0YmtoV0RHTU9ZSUZW?=
+ =?utf-8?B?dGF5NkwrekZVdWFtOWFUUjVsaHZzejhyajJES2w1bThYT2Q1QUdmZDdqL0dh?=
+ =?utf-8?B?NlYwRi9EN2ZHQWlvL2FGV2FFUDVuV2htQWhPZzE2REtoUXh1amZ4SGkrN1Iw?=
+ =?utf-8?B?UUdlYld2Qk5vZEQ1NWdZWVBma0hWYXFsRGp3OG5JeEdSSkpjVEVJY3Vwcnc2?=
+ =?utf-8?B?TW9BQjBOMnRZNXhRUUl3MnJNSHJDYStremhjSXFUUk0rVkNHcGN5THhuaTUw?=
+ =?utf-8?B?Sm56d2lwYmJoUjE0S05aSzBCUU9yK0s1M2tGU3F6QWZkWDhScXlBZmlzQkZH?=
+ =?utf-8?B?Y1FvekdHV2NOR2szWDFrL0xsWlFIeFNtcThELy9mZ0RxOFhqVVJYOXRacG45?=
+ =?utf-8?B?U0ZyZmZOcHloZXNpQjllWFhtVklMbXNHb2d6aGRqQkhiOHFhVXZ0NTJ1eHFl?=
+ =?utf-8?B?OG5mNVQ0aFU0TnZpOGJsSDFGdldETisxRVlvcTFvNSs3VC9Gb0o1ZklWekhr?=
+ =?utf-8?B?Q0haZkNTYk5MOTdKZEo1K2pCanY0VEhrRUlqYjBXZzc4cnltZzYwZWMyMHh2?=
+ =?utf-8?B?MEZmQXUxb1liUjVIZnpGd2trbjJwZGs4RmFZZzZTcXcxM3p2dmhqendmRDZB?=
+ =?utf-8?B?UlgzRlZJQ1hxbjZQMndWQmxEUEwrUVdyWEJDUTJUMjE2L0xDR3B1aVBaa2hm?=
+ =?utf-8?B?MFplMHh3TVZPczJ0eXQ2TUVoQXpRV1lMckh0dlVMZC9JOGpXeW83N1J6VGMy?=
+ =?utf-8?B?YkhoN09ZdmNkWXl5ajhvRTNHaHFucEtTdFhEcytEYjJmWHpWTWh6cE5paVZo?=
+ =?utf-8?B?ZThVUFFHMHhZVTh0ckRWZzE3VENKSm0xS2xPV09CTlFJWFhPWnVpMFI2M05E?=
+ =?utf-8?B?K29CWFltRm1FOTBKMWVibGFsSXNXUnY2U1pPOFhzQmw2S3JLTXNzNlYxOEpw?=
+ =?utf-8?B?RDhna1pjVS9palV2TEJNcWlCcnRrNXNLWDhpN0xrdkF4MVFRVENuU05rcm5G?=
+ =?utf-8?B?Tk5ZTG1mZFkzS1ZBa2dPc3lLT1NuejVjdVRYYnRNaWY0QXhGN09wc3JBYWYv?=
+ =?utf-8?B?VTB6L0lPUFZiaFRyTTZKSmFTWXBhazd0aC8yV3llU0lOSjJ4QXhNV3h5UStB?=
+ =?utf-8?B?NktyaTRxNk0vR0NHUkgrUUlMZWZpMlQ1d1RlMlVhYmROT25MYXZQVCsvM2hy?=
+ =?utf-8?B?Q0JrZHQ1ckV2aEFqWUFRYVJRZ2N0TUp0Q3EwOEwxcGMrV2xSMUcva0dvaTd4?=
+ =?utf-8?B?aFRLOXp1M3I5QjhTVDlYYkNId1c3SGp3N0tNTklQNDVxTFEyVGJTTExYdTZy?=
+ =?utf-8?B?akR6blZDRlVFS3lwZkRxa2JyMThxWnJQNkdpZVZhVU5PandBZU9TRTMrTks3?=
+ =?utf-8?B?bUJVN3VCbitrRzM0aTV5TEREcEUyVVRWUStRb2JaTldMYlMwT25oVUZKWU5P?=
+ =?utf-8?B?YkQ0eCtFU3JMb3lwNWZzRmdCZUZTQnlKdWVXSWZyYXhlOThtaXJFaEZJV09G?=
+ =?utf-8?B?VHBvUUM1eVExOHh3MFhvRUZraTQ0ZEdNRzlDQWd2S3BFSEYyRW82OUxsRUNI?=
+ =?utf-8?B?a0dXZXhJV01lT3RCSjV2NDlPWThLVGF0UnVLbDJOL0RUSFA1SVJFVVY4WG83?=
+ =?utf-8?B?TFZxZTBDWHNRSHJvL2ZCelFWYnJCVmdyZHRVeGtLWU1CSjljNmlzbnNPSk9h?=
+ =?utf-8?B?OXJ5NTdiVGkvdGkrenc1eEpvSm5lUlBVU3NXS3YveXdSVDQwbWlNNzFvMnl4?=
+ =?utf-8?B?RUZpajQ2S29lMkJKbWdjRW9Vc3NiZ0NDQm5uOHpTNUNqYzh6cVlRTTViTVVu?=
+ =?utf-8?B?Wi8xZFQySE4vdGUwbFhzV1YzeVRXUUdFZ0pmaE1xV09ZTlNUS29YYjBNTWx4?=
+ =?utf-8?B?RzhBd0FrdThyN0N2UE5TSmovWlh3Z3pteGRseGFjOFAzdkh0a1FNNXZZbmNw?=
+ =?utf-8?B?ZHEwcXRUTFBkMERpWVZqZEJYb3JoUElwOGJzd0xzWXp3Z0hmalFQK3NkZWtL?=
+ =?utf-8?B?bWZPdjJwaHBqaFNES1NCYVNsVUxvTzBVWStCRFRPam1JaXh4R25rSURLSXpn?=
+ =?utf-8?B?RlV1d1pOMXRKMUpxNllscXd6bFpnRXhjbXhKQWtCVHozcUJZODZNaDJnVU9U?=
+ =?utf-8?Q?QByJ69ivnpjrMg9DbPuyV08ptsRZ7p/sC7jq9H1Ztpj2i?=
+X-MS-Exchange-AntiSpam-MessageData-1: I7B8vWLtTrKRNw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d482994c-75cf-4a49-1bbd-08df4f866ad9
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:38:04.8019
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e7835cb5-274c-4e2c-026a-08df4f863833
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037A1.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7861
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZNyqVJ7nDtR+H7UptLCtcWYQw6d87LE2BIK96OnFIoiKUXmhNKW5QisvyDcdno4f3WcYYTEwuwIgJu1gbJF67A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS1PR12MB999187
 
-From: Babu Moger <babu.moger@amd.com>
+On Mon Nov 30, 2026 at 6:28 PM JST, Eliot Courtney wrote:
+> This removes an unsafe impl of `AsBytes`.
+>
+> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
 
-Now that the UMC (Unified Memory Controller) perf events can be used to
-validate the resctrl memory bandwidth numbers on AMD, extend the
-vendor_specific gate of the MBM and MBA tests to also cover AMD so that
-they run on AMD in addition to Intel.
-
-The tests stay restricted to Intel and AMD: enumerate_mcs() only knows
-about the iMC and UMC counters, so keeping the gate (rather than making
-the tests universal) leaves other vendors skipped instead of failing.
-
-The MBM test wrote a hardcoded "100" to the memory bandwidth allocation
-so that the bandwidth it measures is not throttled. That value is only
-correct where the allocation is a percentage. On AMD the allocation is
-an absolute bandwidth value in units of 1/8 GB/s, so the write throttled
-the benchmark to 12.5 GB/s instead of leaving it unthrottled.
-
-Drop the write. resctrl is mounted for the duration of each test, so the
-con_mon grp is created fresh and still carries the resource's default
-allocation, which is already the maximum. Writing anything would require
-the test to know whether the allocation is a percentage or an absolute
-bandwidth value, which is exactly what went wrong.
-
-Signed-off-by: Babu Moger <babu.moger@amd.com>
-Co-developed-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
-Signed-off-by: Swapnil Sapkal <swapnil.sapkal@amd.com>
----
-
-v5->v6:
-    - Fixed the issue reported by Sashiko: the MBM test wrote a hardcoded
-      "100" to leave the bandwidth unthrottled, which is only correct for
-      the percentage based interface. On AMD the allocation is absolute, so
-      the write throttled the benchmark to 12.5 GB/s. resctrl is mounted per
-      test, so the con_mon grp is always created fresh and already carries
-      the default (maximum) allocation. Drop the write instead of replacing
-      the value: nothing has to know whether the allocation is a percentage
-      or an absolute bandwidth value. (Reinette, Sashiko)
-
-v4->v5:
-    - Extended the vendor_specific gate to ARCH_INTEL | ARCH_AMD instead of
-      removing it, so unsupported vendors are skipped rather than failed.
-
- tools/testing/selftests/resctrl/mba_test.c |  2 +-
- tools/testing/selftests/resctrl/mbm_test.c | 17 +++++++++--------
- 2 files changed, 10 insertions(+), 9 deletions(-)
-
-diff --git a/tools/testing/selftests/resctrl/mba_test.c b/tools/testing/selftests/resctrl/mba_test.c
-index ca87396671f0..fe032798ed53 100644
---- a/tools/testing/selftests/resctrl/mba_test.c
-+++ b/tools/testing/selftests/resctrl/mba_test.c
-@@ -245,7 +245,7 @@ static bool mba_feature_check(const struct resctrl_test *test)
- struct resctrl_test mba_test = {
- 	.name = "MBA",
- 	.resource = "MB",
--	.vendor_specific = ARCH_INTEL,
-+	.vendor_specific = ARCH_INTEL | ARCH_AMD,
- 	.feature_check = mba_feature_check,
- 	.run_test = mba_run_test,
- 	.cleanup = mba_test_cleanup,
-diff --git a/tools/testing/selftests/resctrl/mbm_test.c b/tools/testing/selftests/resctrl/mbm_test.c
-index e24c6237a22f..0aab39647100 100644
---- a/tools/testing/selftests/resctrl/mbm_test.c
-+++ b/tools/testing/selftests/resctrl/mbm_test.c
-@@ -102,19 +102,20 @@ static int mbm_setup(const struct resctrl_test *test,
- 		     const struct user_params *uparams,
- 		     struct resctrl_val_param *p)
- {
--	int ret = 0;
--
- 	/* Run NUM_OF_RUNS times */
- 	if (p->num_of_runs >= NUM_OF_RUNS)
- 		return END_OF_TESTS;
- 
--	/* Set up shemata with 100% allocation on the first run. */
--	if (p->num_of_runs == 0 && resctrl_resource_exists("MB"))
--		ret = write_schemata(p->ctrlgrp, "100", uparams->cpu, test->resource);
--
-+	/*
-+	 * The memory bandwidth must not be throttled while it is measured.
-+	 * The con_mon grp is created for this test run and so still carries
-+	 * the default allocation, which is the maximum, and no schemata needs
-+	 * to be written to obtain it. Writing one would need to know whether
-+	 * the allocation is a percentage or an absolute bandwidth value.
-+	 */
- 	p->num_of_runs++;
- 
--	return ret;
-+	return 0;
- }
- 
- static int mbm_measure(const struct user_params *uparams,
-@@ -178,7 +179,7 @@ static bool mbm_feature_check(const struct resctrl_test *test)
- struct resctrl_test mbm_test = {
- 	.name = "MBM",
- 	.resource = "MB",
--	.vendor_specific = ARCH_INTEL,
-+	.vendor_specific = ARCH_INTEL | ARCH_AMD,
- 	.feature_check = mbm_feature_check,
- 	.run_test = mbm_run_test,
- 	.cleanup = mbm_test_cleanup,
--- 
-2.43.0
-
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
