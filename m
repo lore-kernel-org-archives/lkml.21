@@ -1,47 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120448;
-	b=bwcx62a/Xp1OiJWhcojXpA8JeNrV35605WEne88fxPpZEHbzwev7GoVnMgIuieezrBRW
-	 TQvbLunRsvsAhEl7MLudGdKr4SEEzgUqfgqdweEBO5u1Iev2Q8GyCy+6zhwh0+vFDyQKC
-	 Ye/Ui4V9MHMccKIiD0w/dleFxuzOf3BDuD3nWegFnshZUyPUvxp8z6j3KWDdHuTBdQfO4
-	 egvF/E3NVToa1uebh5pR3jjg0xgKaXmtR5/hDIpAdrpN1yhlU0j3nfnW8ZMItdNVQjSdN
-	 OBskpdDMoTmUr/ocrgQnnb7NR7rcdgW4RB1dGDs6RNTHAOasB8yxgOuc8sHRULgFFog==
+	t=1796120452;
+	b=fciK1hpmhtgIKIwSa11qNSwC5+h9vpx/JFTV82gkvIzEagl6/lYiAtOwTpczZTbjft/p
+	 Q0c6T1y87FIgz/dkpvgOeQRZDthB5pvpb64eRM98QaceEX4wgWeXExwpvSX9LkWBAF8eL
+	 lz1WGz/kFKqO8cAZibjZrFvIGkV8FzePWL95ECikjWu3gpqCiClozm20qyZSUvs6dE0ey
+	 fOJ35ud8vfhIoEQjMM1zFVBymxvHvO7E3EwbQtY5I4+H3y3+akL4+6uDB6KcHG7rTPTsA
+	 16mgk7xXe5InU8VoGM7z0Exp27VGI1DuQZQ+SdJkZQjiFJknzWJnFPpUNBgN8Ky3Diw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
-	b=QIVzv/ac4mzRXqnfZgZJUPZIbLHzChsUSpenqHyRf7V4jigR+AL/M7niFG7PWqaPXFt5
-	 SuQdFd+tEj1IjOMosagO9UM7SUSxtorS7bf2jg4qOMto+oiUUtvv5zxSqIBHmWkdbA4c2
-	 2gBLo9rH0Md+4fXHrckGR7tCbfTzRmgGuepLBPC2DAzgmNb7FugcdL3bmTxgSNQwNmOrx
-	 GaaMP/NmqJTOMYU5rJdp3MsV+lxZVLSby8JJfbUWHBQ/ju/4sXPwxymSYa7OH8b2+HTjb
-	 7C2uV6CEFzlcToUEk/heN/tl7/N4tOrKdXRcvwtw/j1h1QwIw4UttnZnpelkZivpgcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120452;
+	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
+	 References:Cc:Content-Transfer-Encoding;
+	bh=PIqeubeGN/hJMt1qRh6lrpdqWbjt1/LOhc6jZYilGrA=;
+	b=hn//RwLX4jSoQxntx0xujN6pNCB+0+U5ywQaVj0xOPaZHwe38uC/vHzhzSk80HlrTspK
+	 LnQc8CawBSy/HSQKe0GUl9gKjSiDq0C4mFZxwiYqXaicnwx0/G98HpZ28+sbmOysUo/NI
+	 nB/Rwc5g7m3F0+IcPYwlveuYA+Gw49nI26PpvgscusM0/jTF0dQV6u/Ib+6MXNFmR4od3
+	 jqUGbm0gPVT/U9EJRMtAOQ+MCEvzBEhvBLp77hA0RU5rUhy2Kn6e8xc+mrtVtVnbCmDO0
+	 OrtoSwQif5uwR/5JAGnhS2C7bzml4LMHcXMjKCT1enm0wvOi36N097H1V3WMD8tIq6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5W9puDT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A91E606A320;
-	Tue,  1 Dec 2026 10:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FFC606A335;
+	Tue,  1 Dec 2026 10:20:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUSvtLfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DD71F0089C;
-	Tue,  1 Dec 2026 10:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5W9puDT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221E11F00A02;
+	Tue,  1 Dec 2026 10:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120447;
-	bh=YzToTHgXqSTtGvFpeZieabWJRRGRa42FKF51rGD34kY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bUSvtLfzDEXS1JiZN7t3D6XT4rmQL13fpGJfain8WmC5ruW6UDzdIPRr5x3rfg5S+
-	 NeMyDEGDkkAA1ywqVgHXGjIUiGYYzySRmGqZfpVmo8BmrcjC65ieBg5JVvMNV4ux6W
-	 JqPl+v29UTV5/6jhqvy7JoK+xEX6jvIDTlxDLjeVNL3+p3gG9DzROCHeYCENEOTlzd
-	 WH15HqnzbV5EGNiLZyxpyoWMY/4Cbo/0e1XnN8WLGvk7PeBX5uFBuLjOlCQTrwvowo
-	 z66qrWskcOrHqmvdhlvz31b4IV2muAU5DywA1D4czGHiDX00FgsccRDGb3P1crPWg/
-	 CRbwD3i2z2JpQ==
-Message-ID: <210531b3-3c45-4bc2-ae94-585a455957bd@kernel.org>
-Date: Tue, 1 Dec 2026 11:20:41 +0100
+	s=k20260515; t=1796120451;
+	bh=PIqeubeGN/hJMt1qRh6lrpdqWbjt1/LOhc6jZYilGrA=;
+	h=Date:From:To:Subject:In-Reply-To:References:Cc;
+	b=S5W9puDTkPtYXhCxZIbjsL6AMnLQsuN/ghcmxkoynHsxDrehtG6zE+FkDakzVWbxc
+	 EWZP0n89kCWYMq1fjuimh+P2Zm/WfJKkWYQDPif3+IOQELqkQGL0M3X079/gk0EjQI
+	 sbAZn+52ZSL2tLDbAIaDMaN4YONG48EGE1qI2NiBHjEzCUPBcsfWHwD1kqSpcAXPqW
+	 EBQf5Q0jvjQhNxBAG46ziBsO1q530bPnaDQFxhuUoXW/20Ex8QTyRrNZqS5rFdi1Ju
+	 KctO9l7RZZTyXL3qK+SVToRbfbjlMrmbhTjLAY7c5SdCq6SKTOkUzaesYaxEMh/tmv
+	 3QUcyr79iGCMg==
+Message-ID: <71133dbd8b8d3275d7c532c603ee2183@kernel.org>
+Date: Tue, 01 Dec 2026 10:20:48 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 01/32] drm/display: hdmi-cec-helper: use drmm_ prefix
+ for drmm action
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-1-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-1-822722850492@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
+ Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
+ Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
+ Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
+ Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
+ Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
+ Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,140 +70,17 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] powerpc/bpf: Support indirect calls to BPF
- subprograms
-To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, hbathini@linux.ibm.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
- shuah@kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130070307.126765-1-shivani@linux.ibm.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261130070307.126765-1-shivani@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+On Wed, 25 Nov 2026 18:50:14 +0100, Luca Ceresoli wrote:
+> For bridge hotplug drmm allocations are not suitable because a connector
+> may have to be added and removed multiple times in the lifetime of a card.
+>=20
+> In preparation to support hotpluggable HDMI bridges (and the
+> drm_bridge_connector) we need a non-drmm variant of the CEC adapter
+>=20
+> [ ... ]
 
+Acked-by: Maxime Ripard <mripard@kernel.org>
 
-Le 30/11/2026 à 08:03, Shivani Nittor a écrit :
-> The BPF callx instruction allows indirect calls to BPF subprograms
-> through function pointers. Unlike direct calls, where the target
-> subprogram is known at JIT compilation time, callx requires the
-> target address to be obtained at runtime.
-> 
-> Add callx instruction support to the PowerPC BPF JIT for PPC64
-> ELF ABI v2.
-> 
-> Implement handling of BPF_CALL | BPF_X instructions by loading
-> the target register into the count register (CTR) using mtctr
-> and invoking the target subprogram using bctrl. Move the return
-> value from r3 into BPF_REG_0 after the call. Setting SEEN_FUNC
-> ensures the Link Register (LR) is preserved by the prologue and
-> epilogue.
-> 
-> Add bpf_jit_supports_callx() in bpf_jit_comp.c to indicate that
-> CALLX is supported when CONFIG_PPC64_ELF_ABI_V2 is enabled.
-
-Can you also add support for PPC32:
-
-diff --git a/arch/powerpc/net/bpf_jit_comp.c 
-b/arch/powerpc/net/bpf_jit_comp.c
-index 233ea7472a15..c2bd925b21f0 100644
---- a/arch/powerpc/net/bpf_jit_comp.c
-+++ b/arch/powerpc/net/bpf_jit_comp.c
-@@ -566,7 +566,7 @@ bool bpf_jit_supports_subprog_tailcalls(void)
-
-  bool bpf_jit_supports_callx(void)
-  {
--	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
-+	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2) || IS_ENABLED(CONFIG_PPC32);
-  }
-
-  bool bpf_jit_supports_timed_may_goto(void)
-diff --git a/arch/powerpc/net/bpf_jit_comp32.c 
-b/arch/powerpc/net/bpf_jit_comp32.c
-index f5b9441cf46a..2ec64a4e53e1 100644
---- a/arch/powerpc/net/bpf_jit_comp32.c
-+++ b/arch/powerpc/net/bpf_jit_comp32.c
-@@ -1157,6 +1157,19 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 
-*image, u32 *fimage, struct code
-  			/* else fall through to the epilogue */
-  			break;
-
-+		/*
-+		 * Indirect call to a BPF subprogram
-+		 */
-+		case BPF_JMP | BPF_CALL | BPF_X:
-+			ctx->seen |= SEEN_FUNC;
-+
-+			EMIT(PPC_RAW_MTCTR(dst_reg));
-+			EMIT(PPC_RAW_BCTRL());
-+
-+			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0) - 1, _R3));
-+			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R4));
-+			break;
-+
-  		/*
-  		 * Call kernel helper or bpf function
-  		 */
-
-
-> 
-> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
-> ---
->   arch/powerpc/net/bpf_jit_comp.c   |  5 +++++
->   arch/powerpc/net/bpf_jit_comp64.c | 21 +++++++++++++++++++++
->   2 files changed, 26 insertions(+)
-> 
-> diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
-> index ce2966c52ac5..42762dc24198 100644
-> --- a/arch/powerpc/net/bpf_jit_comp.c
-> +++ b/arch/powerpc/net/bpf_jit_comp.c
-> @@ -564,6 +564,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
->   	return IS_ENABLED(CONFIG_PPC64);
->   }
->   
-> +bool bpf_jit_supports_callx(void)
-> +{
-> +	return IS_ENABLED(CONFIG_PPC64_ELF_ABI_V2);
-> +}
-> +
->   bool bpf_jit_supports_timed_may_goto(void)
->   {
->   	return IS_ENABLED(CONFIG_PPC64);
-> diff --git a/arch/powerpc/net/bpf_jit_comp64.c b/arch/powerpc/net/bpf_jit_comp64.c
-> index c1e86fe0bd79..e5fda9cbb44b 100644
-> --- a/arch/powerpc/net/bpf_jit_comp64.c
-> +++ b/arch/powerpc/net/bpf_jit_comp64.c
-> @@ -1745,6 +1745,27 @@ int bpf_jit_build_body(struct bpf_prog *fp, u32 *image, u32 *fimage, struct code
->   			/* else fall through to the epilogue */
->   			break;
->   
-> +		/*
-> +		 * Indirect call to a BPF subprogram
-> +		 * Supported only on PPC64 ELF ABI v2 (gated via
-> +		 * bpf_jit_supports_callx()).
-> +		 *
-> +		 * Note: The verifier guarantees that the target is a JITed BPF
-> +		 * subprog, whose prologue does not depend on r12 (the ELFv2
-> +		 * global entry point convention): r2 is reloaded from
-> +		 * paca->kernel_toc, or isn't used with PCREL. So the target
-> +		 * only needs to be in CTR, and r12 need not be set up.
-> +		 */
-> +		case BPF_JMP | BPF_CALL | BPF_X:
-> +			ctx->seen |= SEEN_FUNC;
-> +
-> +			EMIT(PPC_RAW_MTCTR(dst_reg));
-> +			EMIT(PPC_RAW_BCTRL());
-> +
-> +			/* Move return value from r3 to BPF_REG_0 */
-> +			EMIT(PPC_RAW_MR(bpf_to_ppc(BPF_REG_0), _R3));
-> +			break;
-> +
->   		/*
->   		 * Call kernel helper or bpf function
->   		 */
-
+Thanks!
+Maxime
