@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148976;
-	b=EHPRhL2eNZET9AaOandvNUy/aOawq52G/ZmXweTtu9iPS6bLvVaGiB1biAYHyiLiMqQ1
-	 ibU3B1xBS9C4CcEpMAbUZXpPw56LvnYFHYSHwA7Q9t7Q91S+Ie88EGcMJqM+ovo7mKZdM
-	 TA9L86XmP510UJTVQFBMnlqUV4PJc+jNooqBtIElPQORrhhqKoaZWENctXGwZOEnNT1cf
-	 JQqO9D+ttT7gAAjD+YE7rPpw5SfocuFo1RuDR0yam+qHW5/Dso49ampJ09xSn+mnIrj6G
-	 vSucIYHQB0vQVIq+hRSq0dtqMVQwwpn/zhwR3OzuzjkVLMZIlcwQ1XBcC4KUmHu13Cg==
+	t=1796148979;
+	b=ypyb79Y4Z9zDtKC5rfiH3OVHoF6Ux61w1n3kQBHBTmMtb3mj1DVQBw1DUzIhbhKwXeMf
+	 2SKk8gRk1szI7eyVeZWbDj3uLG7omOF+xIzVk9scqZiwOEyPk4R1VHwdnTr1wDCqze7uN
+	 FcCsYeem0yF5Dr8RxkGNKfTWNm1pxQtRwjHONaolbpSsJoKHDIsh2UMhpx1/nWjGVT/Xd
+	 Eo+Xl05HN4LeofPxeH5eRM9ws9ha/D+/o7di3ilagnS9Q8ch44QGOqmSVtTSdW7NkvwYd
+	 eNBPUAG83RFYoc1K9IJVRg5VK130n+S0dmIvignjc06O8NDk7L+bSaSZP0+M39umEQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148979;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=8ArSKJbEGH9WiyddCxdhjinZZ+mKG8BuPGYv2k6rZyE=;
-	b=tdOgoVxysjHevDDOJWD5r5fEzoWueHManrfyAl8Jar6yux7hN88Z83FlmC45VQtDe6xm
-	 Obkf5zBs39qaQq8pZS4TXap95j2WPepGmpzmq00g7lxoOwkoF+jJFcsuaP3kt5XGDP50t
-	 toKQNgnPD4sfn0bea8Scc5tz0vIudWbwUYjUraUh11kHHdm4vblKTkiC01eIizVM931ce
-	 CJtCK+3bg8ADPcThW8EdbVLYjLgCQ4dle+cFAISIeI4M5NfiCh4aidKRZqA0DEtNPaVKy
-	 v55ScYsZ7W97KffnCKlE48XRW5qcwLQo2MPWNmAmjY6j3lhubxoYhKfDUFZqQQr5+fA==
+	bh=ztI8h7Ln7OIq2TpRttgWPm/MG37bdeT865BVk72rMxE=;
+	b=NH0LqQ2RzyzFy1w2iGZs99VitmneyyCAKx+/UL9yzlaZijugPP8LurcxFpAWu8itzARA
+	 qqMuXQF6FrEu62Rg7YsBO82QFiA9m1iUdCzV0UsDvY7uqqaJsqV6buXMC1FHJ0FoAmcrs
+	 /xZna9prQHhNmHyO8kKihvTiN2weDuyFbJLKyfeqz1dW1kHahmE6amfcpJhPWeHn9P+zF
+	 oHS5rY5cvMn2MkdrtFbOX79jz4vl3a5Ybh/2vSUv3CNZXpeJnMrnQg8mseXu9NEl2aE6C
+	 pYf2lKrGVU32lh99Fixv8Yem+DfGBIjMsEqEw1KBqF5Wyiv0eQ2ZH62rinJ/tyWELEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNbJEThj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVhFFshH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772E2606A32D;
-	Tue,  1 Dec 2026 18:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70DA606A31A;
+	Tue,  1 Dec 2026 18:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MNbJEThj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A6B1F0089A;
-	Tue,  1 Dec 2026 18:16:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVhFFshH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8841F0089F;
+	Tue,  1 Dec 2026 18:16:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148976;
-	bh=8ArSKJbEGH9WiyddCxdhjinZZ+mKG8BuPGYv2k6rZyE=;
+	s=k20260515; t=1796148979;
+	bh=ztI8h7Ln7OIq2TpRttgWPm/MG37bdeT865BVk72rMxE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MNbJEThjeguSDxrnAQt4unMXUMNM6tcrr3dJ6HLhnvEFMXPtD+/zedbhcT8lM8SNq
-	 xcW7bppAScTd/gpJgHSOJuLarsFcXm+puLrkXF4BTV9R7JUHptkHtDX228AutOk7FS
-	 PXUVRCvVktEUFXUjnr/lPT1RsFrADs8FlLRZOO9lm4Bgfh+NVvubBycppLg4HcI4mz
-	 z7GSsI6xb/icXuwDr9DVHozT+RlMhcSkoRW5y/pQHww9NIn24/Tc8LJXoObMF+x4Jj
-	 9ynT5IIGs3DV0H1fctVLqA0ZdlFjEE1ETxoqFXUEWYrF84clPQWvDZbH3Vh9pLoJN8
-	 jW443ZcZ3N/ww==
+	b=jVhFFshHiZw6IEr4rLme2e/ffKqRbeHDqAYig3oMzvZnsteuJgHdgbabLzZXawtex
+	 RMtp63tJ5JPJrWRvSMHCQ5rKZ/sY2+CeizBqMr7wQuZydbJGKaRT3awFnLZ4w5i4RU
+	 nFp4mL1qxTW0ltwCC8bKLx1mQwuwjTNcYxD2PVK4s7x4JY1EycCAuAS+APIiWsIKZ9
+	 mGtkRdsBBb54fyz4J/j0KLryvra1VzAg+Tv+fFpi9YD0d6YDQO4B63RvuSiq8+FhqN
+	 PnojxhgbMKtB4yll37fiYHa+BpzJqbzFzleuQ9PoVfTeXQtCkRDpIW914uQwviTnM7
+	 L0ZnC30id+0ig==
 From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Date: Tue, 01 Dec 2026 19:16:03 +0100
-Subject: [PATCH v2 2/4] mm/slab: handle __GFP_NOFAIL better with prefilled
- sheaves
+Date: Tue, 01 Dec 2026 19:16:04 +0100
+Subject: [PATCH v2 3/4] mm/slab: keep caches that drop debug flags
+ unmergeable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-slab-ai-fixes-v2-2-7419dfbd3bac@kernel.org>
+Message-Id: <20261201-slab-ai-fixes-v2-3-7419dfbd3bac@kernel.org>
 References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 In-Reply-To: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
 To: Harry Yoo <harry@kernel.org>
@@ -64,220 +64,81 @@ Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
  Roman Gushchin <roman.gushchin@linux.dev>, 
  "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, 
  linux-kernel@vger.kernel.org, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.orG
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-If a prefilled sheaf is requested with __GFP_NOFAIL in a
-gfp_pfmemalloc_allowed() context, the following can happen in the
-initial __GFP_NOMEMALOC attempt.
+From: Chris Mason <mason@kernel.org>
 
-    refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
-      new_slab()
-        __alloc_pages_may_oom()
-          if (gfp_mask & __GFP_NOFAIL)
-            ALLOC_NO_WATERMARKS   the slab is pfmemalloc
-      alloc_from_new_slab()       its objects go into the sheaf
+When slab_debug boot parameter contains the O flag and a list of caches,
+two caches can get the same id in /sys/kernel/slab, so sysfs warns about
+a duplicate filename and one of them is missing there as a result.
 
-So the sheaf should be marked pfmemalloc, but isn't. Fix this by
-precisely determining in the refill path, whether a pfmemalloc slab was
-used to refill the sheaf, whether it was on the partial list or newly
-allocated.
+create_unique_id() builds the id of a mergeable cache from its size and
+flags, so caches that are mergeable and result in the same unique id
+must get merged - otherwise a duplicate id would try to be created.
 
-Additionally, remove the __GFP_NOFAIL from the initial nomemalloc
-attempt so it really cannot end up with a pfmemalloc slab, as intended.
+But find_mergeable() doesn't merge a new cache that has (at that point)
+debug flags, and with O do_kmem_cache_create() later drops the flags
+that store metadata if they raise the minimum slab order, and the cache
+can become mergeable again, but too late. An example with the id:
 
-For consistency, also adjust kmem_cache_return_sheaf() in case somebody
-would hypothetically call it with __GFP_NOFAIL. Just drop it
-unconditionally and also add __GFP_NORETRY there to make returns
-cheaper - in a low memory situation, keeping the sheaf from being
-flushed isn't a priority.
+    slab_debug=OU,sgpool-128
 
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-Cc: <stable@vger.kernel.orG>
+    biovec-max   mergeable                              :0004096
+    sgpool-128   has U, so not merged into biovec-max
+                 later U dropped, so mergeable          :0004096
+
+sysfs_slab_add() has a check for such caches since commit 11066386efa6
+("slub: fix sysfs duplicate filename creation when slub_debug=O") but it
+tests only the global slub_debug, and flags given for a list of caches
+don't end up there.
+
+The fix used here is to mark the cache unmergeable when its debug flags
+are dropped. With that, we can also effectively revert commit
+11066386efa6 since the global slub_debug is covered by this fix too.
+
+Ideally we would evaluate mergeability with the O flag precisely
+(dropping the U soon enough to merge) but that would be a more involved
+change and probably not worth the effort.
+
+[vbabka: revert 11066386efa6, tweak commit message, address sashiko
+feedback]
+
+Fixes: e17f1dfba37b ("mm, slub: extend slub_debug syntax for multiple blocks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Co-developed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 ---
- mm/slub.c | 51 +++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ mm/slub.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/mm/slub.c b/mm/slub.c
-index 5fd148f11efd..0927ffbb1b5e 100644
+index 0927ffbb1b5e..4e29720ee62d 100644
 --- a/mm/slub.c
 +++ b/mm/slub.c
-@@ -2909,7 +2909,7 @@ static void free_empty_sheaf(struct kmem_cache *s, struct slab_sheaf *sheaf)
- 
- static unsigned int
- refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
--	       unsigned int max);
-+	       unsigned int max, bool *pfmemalloc);
- 
- static int refill_sheaf(struct kmem_cache *s, struct slab_sheaf *sheaf,
- 			 gfp_t gfp)
-@@ -2921,7 +2921,7 @@ static int refill_sheaf(struct kmem_cache *s, struct slab_sheaf *sheaf,
- 		return 0;
- 
- 	filled = refill_objects(s, &sheaf->objects[sheaf->size], gfp, to_fill,
--				to_fill);
-+				to_fill, &sheaf->pfmemalloc);
- 
- 	sheaf->size += filled;
- 
-@@ -5197,6 +5197,7 @@ static bool refill_sheaf_from_barn(struct kmem_cache *s,
- static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
- 				      struct slab_sheaf *sheaf, gfp_t gfp)
- {
-+	bool memalloc_allowed = false;
- 	gfp_t gfp_nomemalloc;
- 	int ret;
- 
-@@ -5204,20 +5205,23 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
- 		return 0;
- 
- 	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
--	if (gfp_pfmemalloc_allowed(gfp))
-+	if (gfp_pfmemalloc_allowed(gfp) || gfp & __GFP_NOFAIL) {
-+		memalloc_allowed = true;
-+		gfp_nomemalloc &= ~__GFP_NOFAIL;
- 		gfp_nomemalloc |= __GFP_NOWARN;
-+	}
- 
- 	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
- 
--	if (likely(!ret || !gfp_pfmemalloc_allowed(gfp)))
-+	if (likely(!ret || !memalloc_allowed))
- 		return ret;
- 
- 	/*
--	 * if we are allowed to, refill sheaf with pfmemalloc but then remember
--	 * it for when it's returned
-+	 * If we are allowed to, refill sheaf with pfmemalloc or __GFP_NOFAIL.
-+	 * This will mark the sheaf as pfmemalloc if it gets refilled with at
-+	 * least one object from a pfmemalloc slab.
- 	 */
- 	ret = refill_sheaf(s, sheaf, gfp);
--	sheaf->pfmemalloc = true;
- 
- 	return ret;
- }
-@@ -5345,12 +5349,18 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
- 
- 	stat(s, SHEAF_RETURN_SLOW);
- 
-+	/*
-+	 * If we end up refilling the sheaf, don't try too hard.
-+	 */
-+	gfp &= ~__GFP_NOFAIL;
-+	gfp |= __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NOWARN;
-+
- 	/*
- 	 * If the barn has too many full sheaves or we fail to refill the sheaf,
- 	 * simply flush and free it.
- 	 */
- 	if (!barn || data_race(barn->nr_full) >= MAX_FULL_SHEAVES ||
--	    refill_sheaf(s, sheaf, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
-+	    refill_sheaf(s, sheaf, gfp)) {
- 		sheaf_flush_unused(s, sheaf);
- 		free_empty_sheaf(s, sheaf);
- 		return;
-@@ -7377,7 +7387,7 @@ EXPORT_SYMBOL(kmem_cache_free_bulk);
- static unsigned int
- __refill_objects_node(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
- 		      unsigned int max, struct kmem_cache_node *n,
--		      bool allow_spin)
-+		      bool allow_spin, bool *pfmemalloc)
- {
- 	struct partial_bulk_context pc;
- 	struct slab *slab, *slab2;
-@@ -7400,6 +7410,9 @@ __refill_objects_node(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int mi
- 
- 		object = get_freelist_nofreeze(s, slab, &count);
- 
-+		if (slab_test_pfmemalloc(slab))
-+			*pfmemalloc = true;
-+
- 		while (count && refilled < max) {
- 			p[refilled] = object;
- 			object = get_freepointer(s, object);
-@@ -7450,7 +7463,7 @@ __refill_objects_node(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int mi
- #ifdef CONFIG_NUMA
- static unsigned int
- __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
--		     unsigned int max)
-+		     unsigned int max, bool *pfmemalloc)
- {
- 	struct zonelist *zonelist;
- 	struct zoneref *z;
-@@ -7478,7 +7491,8 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
- 				continue;
- 
- 			r = __refill_objects_node(s, p, gfp, min, max, n,
--						  /* allow_spin = */ false);
-+						  /* allow_spin = */ false,
-+						  pfmemalloc);
- 			refilled += r;
- 
- 			if (r >= min) {
-@@ -7501,7 +7515,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
- #else
- static inline unsigned int
- __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
--		     unsigned int max)
-+		     unsigned int max, bool *pfmemalloc)
- {
- 	return 0;
- }
-@@ -7509,7 +7523,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
- 
- static unsigned int
- refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
--	       unsigned int max)
-+	       unsigned int max, bool *pfmemalloc)
- {
- 	int local_node = numa_mem_id();
- 	unsigned int refilled;
-@@ -7517,12 +7531,13 @@ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
- 
- 	refilled = __refill_objects_node(s, p, gfp, min, max,
- 					 get_node(s, local_node),
--					 /* allow_spin = */ true);
-+					 /* allow_spin = */ true,
-+					 pfmemalloc);
- 	if (refilled >= min)
- 		return refilled;
- 
- 	refilled += __refill_objects_any(s, p + refilled, gfp, min - refilled,
--					 max - refilled);
-+					 max - refilled, pfmemalloc);
- 	if (refilled >= min)
- 		return refilled;
- 
-@@ -7537,6 +7552,9 @@ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
- 	refilled += alloc_from_new_slab(s, slab, p + refilled, max - refilled,
- 					/* allow_spin = */ true);
- 
-+	if (slab_test_pfmemalloc(slab))
-+		*pfmemalloc = true;
-+
- 	if (refilled < min)
- 		goto new_slab;
- 
-@@ -7547,6 +7565,7 @@ refill_objects(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min,
- static bool __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags,
- 		size_t size, void **p)
- {
-+	bool pfmemalloc;
- 	int i;
- 
- 	if (IS_ENABLED(CONFIG_SLUB_TINY) || kmem_cache_debug(s)) {
-@@ -7564,7 +7583,7 @@ static bool __kmem_cache_alloc_bulk(struct kmem_cache *s, gfp_t flags,
- 			maybe_wipe_obj_freeptr(s, p[i]);
+@@ -8873,6 +8873,8 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+ 		if (get_order(s->size) > get_order(s->object_size)) {
+ 			s->flags &= ~DEBUG_METADATA_FLAGS;
+ 			s->offset = 0;
++			/* Created as unmergeable, so it has to stay so */
++			s->flags |= SLAB_NO_MERGE;
+ 			if (!calculate_sizes(args, s))
+ 				goto out;
  		}
- 	} else {
--		i = refill_objects(s, p, flags, size, size);
-+		i = refill_objects(s, p, flags, size, size, &pfmemalloc);
- 		if (i < size)
- 			goto error;
- 		stat_add(s, ALLOC_SLOWPATH, i);
+@@ -9836,10 +9838,6 @@ static int sysfs_slab_add(struct kmem_cache *s)
+ 	struct kset *kset = cache_kset(s);
+ 	int unmergeable = slab_unmergeable(s);
+ 
+-	if (!unmergeable && disable_higher_order_debug &&
+-			(slub_debug & DEBUG_METADATA_FLAGS))
+-		unmergeable = 1;
+-
+ 	if (unmergeable) {
+ 		/*
+ 		 * Slabcache can never be merged so we can use the name proper.
 
 -- 
 2.56.1
