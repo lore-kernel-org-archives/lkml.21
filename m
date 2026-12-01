@@ -1,110 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.137
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136631;
-	b=UZadixhhFcm4sbI1ZL3D2AR9MEgB7ANibhXivVUzBJoQ42g+9QR1xBL4NP6l6nlSNOB6
-	 QNcgpZlS++iY3wZrA4QVDi+ENziaC3OrPl5gmrvTCQdaZ6QTgSFKjQSHmKh1Va4NcmzYi
-	 pXdssXfFfpZ9FfXDBnv63UN2QGZX+aFPkS1FY8rvQXxg7Ljiefu68RJhvp+vQ/ZrbfYe3
-	 aCLEh0DuzeXY2kITXw7eECAn5I4NL/jKrj5qBvaagjohglCQSHwatweLRUmE1JjKWe4oR
-	 GjUs0lsKiIPTmy+QXZS9xgGnA5ZEjfH4KQBW70K5xhyrGDQuClJNB1c/8NBrCGNZ3fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136631;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=W2H7YsT+6ryqoFk57nHPXvhTJMGJN16sb103v0FYqwA=;
-	b=ovZquaX5gJKBs9EHZpdEZW+bv2rFqsu6bO5O2eaOy7BzcKvIE39753BVo5XT4wek2fve
-	 pabGS5FNZnQzyqkHRlp+sfTCiYTwrjQIF4ArfEM+qGkYIjncDtJsnwVHQPsEAjH5vNRNj
-	 cU0XOOlcHbLMtB6K03ZUixwaA1u19VvJqsVgiM8ije7asP+ifLvgBjTSZp6M/Q5xeujTB
-	 XzCgNPVs/VrDsSGTCNrLPhtgSgDzQyRlEc/HkikzaVHbrNapSCgaDQaWD0U5o5MdbUJ1i
-	 PUXEVkSudkfkYoON5pwvKHgY+kpkOzkw9WwpDwa/r/Asz7ToYcoJm6ldfXq/QtL4WqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=rjaCn5xI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.137
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022137.outbound.protection.outlook.com [52.101.101.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136640;
+	b=R3GoW8/c6bLpBialtwPI/3xwpXHuojte6ZNDqxC6sMjm8mIOmaSdMFNT7djwL3TQ1Ybz
+	 /KXd+G8J8wMnbB6x5cI62ceiWKYgxN627mufoDqsS3x6e7royUYu/uLOA8RdktMv5comJ
+	 d2ic1JxoYHAt1l7HqnI8nIphXNpieATiypVWPfXN7jDwgXlE1TFraMdoRpXdMiPovbisn
+	 u/LfPaOEREMU01Ib2L7ySXNATM/DUvMSfzEKF6BqX2VvLC64sp7tFyZUbeyYvbZM9GN4L
+	 43zwXK/I1+xxsz3fYkjpc0YE6ZldvHKRacDsYSe8akkIw2PdHdkOFsI/3N2DJOMjSFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136640;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=bDtZW7oOBKFY/2ei25HZoXi/HRva59TSeiMguXvE348=;
+	b=sSzI4vpm/oKzCb1dd0bZpjaqcquhb6CGJoGFlaZa9kA7i+jxBfyZWwLgIMzN+eV/ybOY
+	 JGbD2vw9yQ4XN3PbB8r02wM9iyo38onKTbg+UAbDmHe1StFPZsFW7s0DwGwzbyzIj3hpH
+	 W/Uj5DAFfb3Hw7EtE+PLyxuEhgpcyEy0hBaJ8s5psiAwV88ETlrPWRzaHN0VhT8mSzLuv
+	 ljiRR1qr8/TTgsndddBRPN3GlO4DiOQm2aBgnibd2tJ1p36pFeNcFINFTJNwyRoZumx2X
+	 HO0z4Hw7Y7hc1C0yo2088NLPMvcF2hJ13RtnlZ6cz6XubbFrQwNgTSNXO0xEnwOZT1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZL4YHuBZ;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF48606A32D;
-	Tue,  1 Dec 2026 14:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF48606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E5A606A68C;
+	Tue,  1 Dec 2026 14:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E5A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=rjaCn5xI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jlR+FaO1AkI97Ii3Bs/80k0a5W3NXdqjl+9p5uhFVXB0SMUPKRhndGmHC4rzBvo5IL3NTbHCYNBrK8XlkmfUHcoh5noZ8E0kTa3gKOi32KIloWeZGEB6sWwUyYmF9oC6GMBpChNDoe91EClRZUNdt9eogV5Unm9nRV7a1ukkgzDGl4lYhbIP9lGunXzgRdZHBqQlBNXkjSCDoJWJlgyh9fMKh2k/+nEsA4g+DSaaHsV5KSkTXrxdxH4zj4Zq5HMfc3svs8urARiJIUaw34WCRJGVCMwUiuZhBuksxVYPWpyEmdPlo3zbjUrVDCOk0H2bYM5Pq9RUrinOvB9umwsxwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=W2H7YsT+6ryqoFk57nHPXvhTJMGJN16sb103v0FYqwA=;
- b=XAAGf4cBmusdh40p7qxvtEPLkKJlbcu4lQOFFh+vU2EfdHVETs9HTgo5qSqcsyl+LFyeVlABOe0DzdoAGRO/UbJTs8rjPiTRxBUTynSj0jSViEReXMDXIdkTUDZ3c3BRuKdDj/qtdyqzYPb/K63wIY86siyeiUkcKZqZEP2exoYF7oIKqFEO3Gf1pl69+sfkHAsXS0jIrMWRfLtwYG6p7vQwbUy/1Sl+7d+LwEoHRKnzhdVXqfjI7/80FUsAaZ6z9BwwPGNho7F/fxGNyYB+5U6KCXYZb2RJP8VTzpdJJJXOzhwkf1pSZPD2C5+/u0A/9VKQsRbS1uY5sUigPwPp8w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=W2H7YsT+6ryqoFk57nHPXvhTJMGJN16sb103v0FYqwA=;
- b=rjaCn5xIFQwq3lbkOas1FQXkWbQuhwLCJlaoOtz26R2NdVsQs1MBz7lZkXP+I6K6L1S4mqA0AU3nzPyZ7aSzrCyu0C5GXQD4FtrHXZklrxCN9ncTUsKtwQsxPnoV7ESTKefkYxIFuuX185g0A6kmfRjJm7i4MJ7YfHLngccg72M=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO8P265MB153540.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:805::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 14:50:27 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 14:50:27 +0000
-From: Gary Guo <gary@garyguo.net>
-Date: Tue, 01 Dec 2026 14:50:25 +0000
-Subject: [PATCH] rust: pin-init: remove `pin_init_internal` from rustdoc
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dev-init-doc-v1-1-ae25195f7880@garyguo.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw6CMBBFf4XM2ol0QjD6K8ZFHxcZF4W0lZAQ/
- t0iy3Nzz9koIykyPZqNEhbNOsUK5tKQH218gzVUJmmlN9IaDlhYoxYOk+fuNvSdvwtEQFWZEwZ
- d/7nn6+T8dR/4cjSOh7MZ7JKNfjymkoDrrPFMRqyF9v0H4kvgpZUAAAA=
-X-Change-ID: 20261201-dev-init-doc-47f64c92e22e
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gary Guo <gary@garyguo.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796136627; l=3216;
- i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
- bh=yS59yUsCREySXTEqD1hEXZmvFRuRyIIOV1i7dy7JPZk=;
- b=QmpnDmGAO2p2NOHgDXSzV8DHSPgAPBw3obFEqYJSLbiqYpjM4mkHgCCUltkFBv1cArs/44WxQ
- jGCpgOpnEdqAX992gl861uJc27zaKkn7QDu6FsOHD1xJCLXlDiiIBss
-X-Developer-Key: i=gary@garyguo.net; a=ed25519;
- pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
-X-ClientProxiedBy: LO4P123CA0492.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1ab::11) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZL4YHuBZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796136640; x=1827672640;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=bDtZW7oOBKFY/2ei25HZoXi/HRva59TSeiMguXvE348=;
+  b=ZL4YHuBZQrHqVedw7yc92zcO7H9gajjl5Hh0I2CQFel9D945ArCB+JCj
+   N8DSh+yTOa3tDUeTKrBiSWTMSba58PRUVnwQ4Twqi54mpMQmbSDZ8SEIE
+   VkdRJemysuYmzPNY8f2kaCtVglBbRQXBDAXCq6lZLoYwJjq22Kx2eSE/i
+   /1AiHRS8hf5pP3DCg/2Tj/pv2Y7s+zWUCfVr5OyNphO7KzoUoMl/mHXPt
+   sSRpvguuIF4YfMIVVmVIzKpO5KM3QETHBE/x4KbPXncGxQGPnrA8uHIzh
+   Ol9uUUNZgeJB4qoKzQj/R1SMUCJfxqbZE8X8+RuYYZIYONZR7GXK4yubX
+   Q==;
+X-CSE-ConnectionGUID: +MFhLJMpT4qbf73xYsSpTQ==
+X-CSE-MsgGUID: YyALUWocQmCriOZQWHU1vQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4922636"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4922636"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:40 -0800
+X-CSE-ConnectionGUID: yf7vXnmcR5Gqogjq7Gan5Q==
+X-CSE-MsgGUID: VdIIjoIMTDG0iYTRkFYIuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13491351"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:50:36 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: hansg@kernel.org, Armin Wolf <W_Armin@gmx.de>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ bifangknt@qq.com, nicokessler@icloud.com, sre@kernel.org, 
+ linux-pm@vger.kernel.org, wse@tuxedocomputers.com
+In-Reply-To: <20261110165318.631010-1-W_Armin@gmx.de>
+References: <20261110165318.631010-1-W_Armin@gmx.de>
+Subject: Re: [PATCH v2 0/9] platform/x86: uniwill-laptop: Complete battery
+ support
+Message-Id: <179613663014.15932.3472381666245610193.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:50:30 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,153 +81,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO8P265MB153540:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01379855-1986-491b-d855-08df4fba7021
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|10070799003|23010399003|921020|10067099003|56012099006|260925021911599003|260925022911599003|261028144727099003|261021121427099003|261102130727099003|261102123227099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|260925021311599003|261009223027099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	IAdi6dPiLTdmK/FZa7b+uEEPH0uRmSz4CsFO5KKPtXzbb4r6lEii9IwZYWWAUKwDuX69BXq6T3Pyp80GnLturqn5JiP9SRhYTyc7JnhV9/TlSuOGf1rRaKxk5bg0Nay5Z1HkS6zB4HGUkxtD9P+eq/1vBIcrw4feVUrxiwzvWT+sH34nxzD3TiD4mpqx7JSbkNOI5qbhTCd/Hii5XjR9wMHZ6sDd0cjr4IYNtw0uZPv3idE4B3nCQm46thg1mP/5p/9UlRHMuELaKbYYHq+e4jNYoxbbdoMv9gJdCufkFgbcviuIzy7BSrPZfN5lowvhhj3b5BmieebIa9qWCQzWSs+zGTF8RAvEgiOkV2cJI1//ybgW6UHHezZAQeDTMcEwQXuqkQLJQwbXmiMEWLweorgjQZRu3StwAauzKUW/NLu8OnTlQM/oYnV9VYrRUmMFLJEIj8f9lTcQZhJpdrEWUHK+fDpx0rTaVV1W+UkNSOcHSt/2FW6vf+ar/eH9tbdkt3gquk8hBN4PaHMCDHdg4bBWQ01HolHJDWgSFtTUf3KHtAj3XDj20vhInxvPVtIZ6ybkSDJSh8avBFCDjLEkWugTNY9deX93rFRCDI4P2SZZOecby3K3kIMk0WhsZRizuPp9/EeuN3gPtWdl9p79/YegLctj/njX4QJzxvOnENV+W6ZALo5tZnrPFFJOEt1TS4JwBnu3q+1R9MsoMc7UfA==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(10070799003)(23010399003)(921020)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(261028144727099003)(261021121427099003)(261102130727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(260925021311599003)(261009223027099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cFdYeG5kL3p4ZFhjMTVoRGl6bnBrSHdScko2WmxvY2VvbjR0dzhjcXg5ZFVK?=
- =?utf-8?B?T1FEbUFmOGVaTVRuUkkzQkJta3RNaVFIUGQ2UmdhOXBUaEM0OFFzN3dnRUp0?=
- =?utf-8?B?NkxlMVpqeFFCU1lvbjBGdFpURVpkZlBIQmVVclhqSmExbFBCSjlkTUZ2dm0r?=
- =?utf-8?B?bERKR2IyUTFsQmNRZW1VUW91QUhMQytsd0hPZ3JhK3pWQW5ldEtueC9SaWtB?=
- =?utf-8?B?dTYrYTcyWWpMY3BCenVSUTFvaEl6ZGVKN0s5NUpJNEhKeVNVMjllaW9ZWFZs?=
- =?utf-8?B?SHN0QUlQRGVuNkdTc09mcXdpTkpSSjdzWEsxQ2xYaXJYV1paTVdEL0Y5TW83?=
- =?utf-8?B?YXFzaEwyVDVDWGZXZzFDaFFCRzFwR2RKU0k0T1I1Und5cndrczRrUXdEcTBs?=
- =?utf-8?B?Z2Q5bFVvelY3L1VHbldlQVVDYWN5MGpJaVloam9aS2Y1TGJzSVVMMDVFR3hB?=
- =?utf-8?B?dTd2R1ZydjZrKzRFbVorQ3JtZzFhVWlKZHN4SzlJKzVPZEdlb0tOR2VzQ2tL?=
- =?utf-8?B?TU1zdEtMbTd4Zk4ycHZrY3l3SFZocVAxTmQ4a0txWTdBdlJxYnNwdUdBWHhT?=
- =?utf-8?B?YnJmTUE2Y0VkUndtYVpyS0laQ0VtMEJMeVU0UnFIYkdQWlhreHQrS21qUEQ3?=
- =?utf-8?B?cDBuVzg0a0FFT2tOSWlORUZBeU5ic2pWRHBxQktmbnd4N3UwVWRoYlZueU1F?=
- =?utf-8?B?WnBFTVozZ2Z3N2pBSnJPMUxXK2ZibHJ4RzBPQXNlZTdudStqWk45WXh1Y2hP?=
- =?utf-8?B?ZlpmNXRkQ1JXS2ZiMy9KM1djUk45L3NaS1R5WnVnZElNNXdNZjgzNWVHMnpu?=
- =?utf-8?B?ZWxMWlhWOFlGbkdGYVU5REFWQSthQXBEaXJ6clNmT3lXYzk0dDZRT3ovNUd2?=
- =?utf-8?B?bzEvUzRta3lQeVF6UWJaQnkrU1JRQlBEZGpTVDQ1dFVuR1Ntb042d0dnZENt?=
- =?utf-8?B?SlhrV0VRc3l5OXR5dGtPaElMWnFmRGxRTWE1RWpHdTJjT3B1aWV2RzlqTDhz?=
- =?utf-8?B?Mm5tMGNYNU1xeXAyZExzOU55djhSSllZTHdHek1pRldMTGdvTFlEWHRGaUta?=
- =?utf-8?B?KzEwV3VYMld6R0oxRFdKZSs1SXZ1SitWK3diOCsrZXJBdk41UTN4YUNWdnFk?=
- =?utf-8?B?S25nNzVNUktkVk14eitBZEoxSDJlSG1oeE5hQ2pNemY2OEtRUVRKWlQ2emtX?=
- =?utf-8?B?WHBkU0lzSDI5aTE1SU9EWjQyZHBWb1RKUjhPcUtrZHhpM1BhbnhDYzh2VW5B?=
- =?utf-8?B?QjgzN1g4cHhia0FOM3d5NTZ6NzJnTVNLRHJvZ0NSQlF5QkV2eVF5akE4bGxG?=
- =?utf-8?B?WEx2bFQ5RkVZMm5pbURLZTcrUGRyM29nS2F5RmhIWUY4Vnh6d0ZneG1jcWx4?=
- =?utf-8?B?em1tZE54ekNxTXpGWGlYQVRaZzBZWk1ZVHdaVnVNb1V6bVpNRTZtRnZLRmpm?=
- =?utf-8?B?U2ZQbG9nWElEd0hzZ2k3clJIa3A0TElSWSsyd1FCMzV1WVFQVDNkMHVJQ1h6?=
- =?utf-8?B?THdEa21vTU5WeHBvSFJZYkpMN042UmJCdk82SW5QSURGZ0xteDVhT0VHdUJU?=
- =?utf-8?B?SHFVOWlMc0FQZFRKK2JQbDVVT0xzekxYMDhYbXlzandReWM5LzJhamFzem1j?=
- =?utf-8?B?amZtdEhTQXJEdXFoSXpPdERncS9md3RYUVlRMkp3ZDVmTm9BNlJvVlBYRXY5?=
- =?utf-8?B?eHpQeHRiUkl1WlBTWjM5SVNHRGpRUloyYXdyU1ppSm1JNjdqRjVjelJRc2Iw?=
- =?utf-8?B?M2wxcGYvWmIzT2dGMExhZWcyWEw0OHFMZ1VTSGdPK3RqN3ZpWkRFbVRNMjhG?=
- =?utf-8?B?NnN5dFhpRkh3QWoycnBmZlIzQkVZN0czR05MZXl3dEduaStMWkR1V2xMMHM4?=
- =?utf-8?B?OXBLNm1RRkh5R2ZRMUxlMUhCanMyUlprZWJ3elUzUXEwdWpXVGh0cEp6WU9w?=
- =?utf-8?B?Ulk5MFFabUJtR3FkLzZ3Z29MNGEySS9hRzN1SmRrUmVpcVgzM01QYUhvSGs2?=
- =?utf-8?B?a3Z3WkJKN1c1bTFNZHdKdExqOXRYSjNpZ1FSZlZFUXRLLy9SalM0UUc5aXFp?=
- =?utf-8?B?ZTI2Y3FCUUs4QWpHOUtST0w2MFl1Qkg5SXVUV2s3eXRrUnVJVVRKU214cTNB?=
- =?utf-8?B?YmVIMCs0d04zRHRtNUsxdGdkRjNrdUd0MmNLL0JsYUh0aWt1Y2FIOE9iYkFo?=
- =?utf-8?B?eUkyZEw1Wng3NlFFWXI4OGVCZ2lzWC9vVG1zclBTb21qNnNXWkxETnRiVVJO?=
- =?utf-8?B?ZWIxSTBGRnhKbTBxRVAzOVJ5UmlGMnY2RDgxOG5KenVWRHUvVjliakhKejl3?=
- =?utf-8?B?c1N5ZFdjYTlrUlZRYXlnZDlEc2tEZmNQRldyTi84RTRGOXV6UnowUT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01379855-1986-491b-d855-08df4fba7021
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:50:27.5627
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nLq/5IwSnPcpPtoAhaxHFMXP8/9+IJdch4+eZp3S9ujXMX1SnJQf+I1W5/xf3zQnjx/6aSo6ecEz7n4XHXSu2A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO8P265MB153540
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Currently, `pin_init_internal` is rendered in rustdoc but it contains no
-documentation (everything is documented in the `pin-init` crate instead).
-Thus remove it.
+On Tue, 10 Nov 2026 17:50:01 +0100, Armin Wolf wrote:
 
-Due to the way rustc resolves things (which rustdoc inherits), direct
-mention of `pin_init::pin_init` is always resolved to the original crate
-that defines it (re-exports are transparent), unless the re-export is in
-the local crate which is special-cased in rustdoc. Thus update the mentions
-of `init.rs` in kernel crate to use relative paths instead, so they
-correctly point to the `pin_init` crate and not the `pin_init_internal`
-one.
+> According to the work item for upstreaming the out-of-tree
+> tuxedo-drivers package, the mainline uniwill-laptop driver still does
+> not allow userspace to read the cycle count and raw capacity of the
+> battery, preventing Tuxedo Computers from switching over to the
+> mainline driver (among other things).
+> 
+> This patch series aims to add the missing battery-related bits. The
+> first two patches extend the power supply subsystem, while the third
+> patch uses the new API to expose the battery cycle count on devices
+> where this not already being done by the ACPI firmware itself. The
+> fourth patch also exposes the raw battery capacity using a custom
+> sysfs attribute below the battery power supply device. The fifth
+> patch only does some generic sysfs-related cleanup, while the last
+> three patches add support for new devices based on user reports.
+> 
+> [...]
 
-Also note that this change will cause `kernel::prelude` re-export of
-pin-init macros to lose their hyperlink (which I think is better than
-linking to `pin_init_internal`).
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Signed-off-by: Gary Guo <gary@garyguo.net>
----
- rust/Makefile       | 9 +--------
- rust/kernel/init.rs | 6 +++---
- 2 files changed, 4 insertions(+), 11 deletions(-)
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-diff --git a/rust/Makefile b/rust/Makefile
-index 0165626decbe..55108ce4dc88 100644
---- a/rust/Makefile
-+++ b/rust/Makefile
-@@ -263,18 +263,11 @@ rustdoc-ffi: private is-kernel-object := y
- rustdoc-ffi: $(src)/ffi.rs rustdoc-core FORCE
- 	+$(call if_changed,rustdoc)
- 
--rustdoc-pin_init_internal: private rustdoc_host = yes
--rustdoc-pin_init_internal: private rustc_target_flags = $(pin_init_internal-flags) \
--    --extern proc_macro --crate-type proc-macro
--rustdoc-pin_init_internal: $(src)/pin-init/internal/src/lib.rs \
--    rustdoc-clean rustdoc-proc_macro2 rustdoc-quote rustdoc-syn FORCE
--	+$(call if_changed,rustdoc)
--
- rustdoc-pin_init: private rustdoc_host = yes
- rustdoc-pin_init: private rustc_target_flags = $(pin_init-flags) \
-     --extern pin_init_internal=$(objtree)/$(obj)/$(libpin_init_internal_name) \
-     --extern alloc --cfg feature=\"alloc\"
--rustdoc-pin_init: $(src)/pin-init/src/lib.rs rustdoc-pin_init_internal \
-+rustdoc-pin_init: $(src)/pin-init/src/lib.rs \
-     rustdoc-macros FORCE
- 	+$(call if_changed,rustdoc)
- 
-diff --git a/rust/kernel/init.rs b/rust/kernel/init.rs
-index a8df7b6a2749..fcd4270542e3 100644
---- a/rust/kernel/init.rs
-+++ b/rust/kernel/init.rs
-@@ -23,7 +23,7 @@
- //!
- //! [`Opaque<T>`]: crate::types::Opaque
- //! [`Opaque::ffi_init`]: crate::types::Opaque::ffi_init
--//! [`pin_init!`]: pin_init::pin_init
-+//! [`pin_init!`]: ../../pin_init/macro.pin_init.html
- //!
- //! # Examples
- //!
-@@ -218,7 +218,7 @@ fn init<E>(init: impl Init<T, E>, flags: Flags) -> error::Result<Self>
- /// ```
- ///
- /// [`Infallible`]: core::convert::Infallible
--/// [`init!`]: pin_init::init
-+/// [`init!`]: ../pin_init/macro.init.html
- /// [`try_pin_init!`]: crate::try_pin_init!
- /// [`Error`]: crate::error::Error
- #[macro_export]
-@@ -271,7 +271,7 @@ macro_rules! try_init {
- /// ```
- ///
- /// [`Infallible`]: core::convert::Infallible
--/// [`pin_init!`]: pin_init::pin_init
-+/// [`pin_init!`]: ../pin_init/macro.pin_init.html
- /// [`Error`]: crate::error::Error
- #[macro_export]
- macro_rules! try_pin_init {
+The list of commits applied:
+[1/9] power: supply: core: Add power_supply_has_property_direct()
+      commit: 96da94ed9f797cb321b19b1426e574ad4da97c46
+[2/9] power: supply: Enable struct power_supply_ext to be construct dynamically
+      commit: 0a5c3cb2db75977d42578f9036ad644f9fd86146
+[3/9] platform/x86: uniwill-laptop: Report battery cycle count
+      commit: 1498e7b84d927a40dd591c41e119b777c682cba4
+[4/9] platform/x86: uniwill-laptop: Expose battery health and cycle count on all devices
+      commit: 6deeee91f4c90d55fb71d09d0b46015720ae311f
+[5/9] platform/x86: uniwill-laptop: Expose raw battery capacity to userspace
+      commit: 781e13fcbe23fad2306193bea667ebde4cc88fe3
+[6/9] platform/x86: uniwill-laptop: Mark sysfs attributes as const
+      commit: a38f5af3193a7eb32c4bb9f2666214921feae221
+[7/9] platform/x86: uniwill-laptop: Add support for MECHREVO Yilong15Pro
+      commit: ce1d614080afb563e98bf0d55ee0cec332e17f76
+[8/9] platform/x86: uniwill-laptop: Add MECHREVO JIAOLONG Series-X6xR55xK
+      commit: 86fe4a255edc288a9023022879dec029b5b9df36
+[9/9] platform/x86: uniwill-laptop: Add support for XMG EVO 14 (E25)
+      commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
 
----
-base-commit: 246f6b0262bae1c4a8145804713c0a338f907bc4
-change-id: 20261201-dev-init-doc-47f64c92e22e
-
-Best regards,
---  
-Gary Guo <gary@garyguo.net>
+--
+ i.
 
