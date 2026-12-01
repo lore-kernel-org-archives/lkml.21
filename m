@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094016;
-	b=X1Zin/t20Wt/2vnnqgDcR+fZYm72ZeVC+mNjuhJl8LqE5BaugGRW1SUsyyUQaOTzC37d
-	 VatuwJWu/3ccVC1OnlZCDLkDGf0QHhjqEysQn50qvk8v3ne/VR+OPwYKfeSgk0hSkIrvC
-	 rLXWDko65FqAvdBfshOgLDeCfeCjOkkeST0kOeH6YqXPp5wecmaVbfBPiP3DRCakItIKB
-	 Ej3hnX1OHT6J0t79I7DSGQeHlwuRrG8x9v/2yW/ZPSMDTeTClJLjwmVVFx8rRtHwyK4Oq
-	 vduxCY9oYMC4prMucF5gASD5Zte9zmGw8JIaSRQwToyyaVzyMmBGQFONVthVdzsRPEw==
+	t=1796094020;
+	b=mJuSDxYWiaiRgo+4DNAdAdtx7cUlDawsdPzDh7S/2z+0jS3cfqAPNMaz1M250nfLxC8h
+	 dbByfts9HioP06r9oVz3NH+aCnzRb1jW3Khx3klXHZnJ8+xJ//kHeKe66KAkO02m4jC0f
+	 LNYkiP8Cw2ZayZijIcIn5fwjmXrzSeqTCcGyOmTXiZLg1vhjLrz5/FKRB7bBc83HTNE7M
+	 2Ye5HQlmgbasZFAUFLLAlFNXJuya1YVXhJpjjG/FHofWXgdC2qQtyIXtnmJgKpCDkEd0L
+	 jidBYMusUaKd9sub5KDT1yOj+9dhKkXE+UhQKFccz3ZNV9c9+2OSuilg+jJzI8a03IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094020;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=CkAyU/Yg3vL7xCSTLAlVNQYUKYnpgz7K2URj0VKK0dw=;
-	b=Fvh0K6LobSWu6rdWgrrg2fML4ANr3k6mkMVYYGzkzQHf62RK/bvRXsziijsW1LJGJYYF
-	 PD0mbB6p7Hqh2rWG9c43WXCYez44Q4s/GbGu0PGWvIszuZIebuq/OnoMN3MbOhW84Vls/
-	 VwDEKQZoWJnqSwM6vXNlgbNJZc3G16iN0N790IDGr3FZXMvQMiTuozcI5xu1qac8CYuG8
-	 wwvQuYeA+uscpBPYgPbVT451yRDDIWnDDYvufwO0XveICEjbaVjduElBZ0/qVLwOmqlPB
-	 dpNKjlGhWiySPAu/5MNikVu3g5Csfc/FBbVuzXOtiNWJHj+7p0TXF63MEFtO+b3TNHg==
+	bh=A7la4ReKDWfDuSolCCgUv0cv2Nst69a+esYGW6wUBsc=;
+	b=Ggj4XeqEzin/3UFql0DwS34IFQ2kwAIztv9IvoiMg+5X+2O0lteEbH0XmWzQD9/RmO6e
+	 q6mw592tUp8Xi1ebC5MGk8X3z9bOJ/cuDV6fLzzGFEGU4UziLGl5z0pDxMYmqEveJ1Fdy
+	 E3VAH+8Xhu/APfmVOnKVlIe028Lsrg3kd1zL6Xe0OfOHxuYX53nLf3xZebDPxdJsronEC
+	 Pmwt67w0ZtE/9e7MZ1y/061/56INWSQFeGISGOx8kOPt+cuG6zfavxZ/0h+ZRgTnH5LgC
+	 DdY+JDH2SNjusCYz2LkpxUp+yke84FFKhmflDkagtPlARWn2D8SpOBKBt+W3ecXDNTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrCmQTgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1+JqWf7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EAF606A330;
-	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E23606A682;
+	Tue,  1 Dec 2026 03:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrCmQTgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFEB1F00897;
-	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1+JqWf7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408F11F00923;
+	Tue,  1 Dec 2026 03:00:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094015;
-	bh=CkAyU/Yg3vL7xCSTLAlVNQYUKYnpgz7K2URj0VKK0dw=;
+	s=k20260515; t=1796094020;
+	bh=A7la4ReKDWfDuSolCCgUv0cv2Nst69a+esYGW6wUBsc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MrCmQTgTePzgbmNFoNtqpsz2Vy2RrTtHPboQwrxjHfneaNwtyQz3Id3gTXQbMxj1L
-	 mzMhhxf8hAOI0gVJrB6+8Mp8gNXmA3bJ/3N02GSJqqFSCiyS9wzzgiUue8SodKWod9
-	 n1dR/CZXVVicILuqcJGN6Z0edzFaELkBr0Ruriu7sRcGvQJWnGHThHuJC4CIcjK4xm
-	 ZMsT+jzrD5UC97yTxSmUh+wPBxp2of/5Eo6NIW7bY+sB+nExfDWjHcCEBRct+MQeP/
-	 zOkcQqIUfsK7QczRjBtuCk1v8SzNKNKLnWNb+XpkoHwygTQakB8jg/bScwhzOFWtYd
-	 BHgB1iV4V2MAw==
+	b=P1+JqWf7GKioKWelXK7j7208nfQ1uho1KkVKhkaIYyXFhDEtL6zoXwefHLnx1McEz
+	 P/TDly5b2nTkIPtTtHXbdcNgJIhtm7AsPOm2YTHg+HBZuTmlslI5y88AfpfmG8Qo5v
+	 LrPzGG8X9EBac96VIoYwtDbgBoxl0C4SFxYjZCH+aZ7JKd2guUcyJTeGqJMNFM2I5R
+	 doiJUyxEECxCvkkZqw3LAWcBi4gbr8gWfNFgsJR0RFov9tounOlsBej14L0PsxQrDO
+	 JPIlETvG6Mw9azWWhVUD0SAW72JZkqtfyVLbrcpkU8z2oSPDL9vfGbk5IMlEEsULof
+	 Prvp7F7hwh7SQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9A238068C0;
-	Tue,  1 Dec 2026 03:00:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3474238068C0;
+	Tue,  1 Dec 2026 03:00:20 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,37 +54,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: x25: shut down T20 timer before freeing
- neighbour
+Subject: Re: [PATCH net] sfc: create PPS workqueue before registering phc
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179609401424.4152033.7199109812614510904.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:14 +0000
-References: <20261125103153.53012-1-f3lix.dev@gmx.de>
-In-Reply-To: <20261125103153.53012-1-f3lix.dev@gmx.de>
-To: Felix Hoffmann <f3lix.dev@gmx.de>
-Cc: linux-x25@vger.kernel.org, ms@dev.tdt.de, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, linux-kernel@vger.kernel.org, willemb@google.com
+ <179609401874.4152033.13872645292165301226.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 03:00:18 +0000
+References: <20261120-sfc_pps_wq_fix-v1-1-5837aeb14a4f@amd.com>
+In-Reply-To: <20261120-sfc_pps_wq_fix-v1-1-5837aeb14a4f@amd.com>
+To: Austin@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
+	Alex (DCCG) <alex.austin@amd.com>
+Cc: andy.moreton@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org, linux-net-drivers@amd.com,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 11:31:53 +0100 you wrote:
-> x25_link_terminated() cancels the T20 restart timer with
-> timer_delete(). If the callback is already running on another CPU, the
-> cancel does not wait. The callback can then rearm the timer before
-> x25_link_device_down() removes the neighbour and drops its last
-> reference. This frees the neighbour while its embedded timer is active,
-> leading to a use-after-free on expiry.
+On Fri, 20 Nov 2026 08:44:04 +0000 you wrote:
+> Registering the PHC before creating the PPS workqueue leaves a small
+> window for PTP_CLK_REQ_PPS to be requested and a NIC generated PPS event
+> to arrive before the workqueue exists. Create the PPS workqueue before
+> registering the PHC.
+> 
+> Fixes: 7c236c43b838 ("sfc: Add support for IEEE-1588 PTP")
+> Signed-off-by: Alex Austin <alex.austin@amd.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: x25: shut down T20 timer before freeing neighbour
-    https://git.kernel.org/netdev/net-next/c/60c044ad1c45
+  - [net] sfc: create PPS workqueue before registering phc
+    https://git.kernel.org/netdev/net-next/c/cb5dd903c843
 
 You are awesome, thank you!
 -- 
