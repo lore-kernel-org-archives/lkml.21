@@ -1,104 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796150039;
-	b=shtM4jSIWWQEdfYRmrGS0TaL2zPrjTMygAvdlxunm0W83XQr5JvPdQye1Na8rjROk07R
-	 jBudBgNBl2KQUuQnVvynq9iZos0jIuHZ4E/kClzZ8KwWZRr7+cAXeNXuX1OpDLFat6bDn
-	 co+VVsvGQbN2kf/Y2tq5+eS7MDfb3ZriEnDhtBfBsmhOe3cPbDqcQXyzi8KqqVwYB1rfj
-	 B3N9+M72g945+IMYiKmruBqP6uay+Y6EF37tdNjFfmW+ef2QriG/gPhph0Jm11TyDXP70
-	 IHSsAG8ufYKvXonuP3jzXGMETaCSD3eNxRBI/Kb4ozv47thqxNRIYUZaUU//Tg97iDw==
+	t=1796150117;
+	b=SaYvWRkMcLhym3V6jb2ku2Wwswm8XqmGbcMN1glH8xxS0zxSfEuflBZKjJ+FEA1+MKyP
+	 wxT/KNH4YbnQPgVcTN8cTnSsXFi0t650ozvtrAOevBUpZK34e4xGV2E8AF7LSz+wyb8GZ
+	 Y/gW6WauMcehHAw/WjAJXIk81g7pfAm+ZkHknpm9yVsDLJ+kPjxAAf9X7KYSBY0h8aBf0
+	 bqUMXwXea1szeFSv2ARz5I2cjnTCj9+AU7/OS2ZiIDIHg8yi5VNdI347JLe6/tgcikLi+
+	 OLeMm70MJs4RBLz9HYq3S60jS5XnSoIJPjzou5MP1OM0Bf1iGX8A97i2+8OiMHsesbA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
-	b=Tf0IWx/WxaNCLdc4NZV5LTvsdnUv4H2sEiQLnpf65pb+Aytqjqa73fIdIFYqAPRv1L1F
-	 bqibTO396zg0Y1qhrwb4qsyQP3mOrarMsNaf/tz/B2vEgYlP46qigNGc9pztc5toysIIp
-	 ePjO2WVpWXiC6AOAhAPLGOukJXPrRWMdUrtjgCG7pR6N5FKnb6hrIUhrpKuI/VtI98Ngr
-	 1e/GTkQML8DacZS3Urwtv+L2NR5osCyh8OMfyrvPPLJO19R53QSeuNpl9vfERl4sCk6Vy
-	 u7y7kap4s/h5Y4duNG1JRTDSPnHl4Pk0xMA+Dp522sHq9jLBkRjr7kSEJsf/6MAJczw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150117;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xmhtkV2KAykukHgnYmbkyQNxydlxwbHgM4WnfQeJ2Ms=;
+	b=KSs5Vo4vhtUxX4qFTUu9Xc3YAAEMJUW1bqKEMcWPH6NsHOIfeda5iu8b+HQjaISvOF6r
+	 w0XNUrD+flVm4DgAyQhwOte8j2rN/H1ddiZQIeUJdEp8HGgCd7pL4damnQWvtO6uetTng
+	 2FF+k0IQgwL4hJnrSGWwkBPJNW7rDcCtbBcTnw22vxSb8MYisblpOooFxXdwEKcEa0v+C
+	 unRvcovMwE6GggAmo5H38tQ8ZQ9G+fURWKd9vh3v9T/ZEa4rd7kZuACZJu7z81fHGEi1D
+	 6kjtqTqkjhNGGD8N5BPnvlcImPtt1h8eaZZLczS/a8P9o50pUcTwNQ44WTlojiCUTTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwlSuF4Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XWwzRJvM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.32
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012032.outbound.protection.outlook.com [40.107.200.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D425A606A331
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D425A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C25606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:35:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwlSuF4Y
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4c8472c01so7651917b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:33:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796150038; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TyENjcUXbnH7SrjZzS3U+KJYEIV8QDBbQLKDV6ROo7Xj8/l5B5fqefRyjULpWDvnsg
-         9soqrtOC3Rz3dWggekvURKj7etkPlIWg1ElcDHtOEKKPY+Po0qaIzpFsk43OsIv7gERD
-         /BIp4IP+0+syCqR2i9wbsFaI7/MwvOL0HTnSVanFlNTiA6qLw4qiHl+nTFK4i8oLQ2ND
-         h+c1sjg8YQ8XxU7lSoEJeBW0T0l0TPAXklyd8BIveXHE4sKdwaBErzi0UW+NSegsI7Ll
-         9bCmMqjKMft5uyEzuHRr2j2ul6IOMjhtaoqjwjHMtHUjTG+tMVkdPWp+DX79bwYD7Vds
-         S3zw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
-        fh=U/AQ5DNfmtK9IQz4V8h1JE9ERNFBPdUZ+m/DqoB1wMI=;
-        b=fTlpKAAMd1CFPVvtFctY4nabVsldrgd+g8LqkvHqFblhx2fuTYSGt7JWpgjCzY6zCi
-         YTdriDNtd3xerluBTAa2UIBjbMGYRLAlOg+BrjmupuHU5GMvPET6SoKqAbc6pxAWTwKV
-         CQwX+3KW3zjnlB5gbM0wD4E48QfqnxPFlnE7Cdv8PZ7sMUnra27UGrKGb/VpTcwqNeBp
-         aLDKg+54DeWeSUdTpd3oA2pYq0Qqz+NNnP860zsyUDAUw2g3ryHfhXZc1H6nvZzl8spM
-         PAQYH1MgCp/odSwRF093cOnFcx8xAp/NuNlRLBlwWqWbqAUpQUMc6EhCTq8nZe1lJYy6
-         Y4BA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796150038; x=1796754838; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
-        b=lwlSuF4Yr3CBt3G2IqezRpgMbSMb4M2E+sYgy2ujLZMpqeLIPvh44TO95W/R/qUgD0
-         sq2h0ZxAKLjPmTP04x8itu0izmae4r3H79gEay5PP54vxWTglfOgcZQhYS+F7T7ExjDm
-         +UnlhqSCXzpi1wHS7+lbqUg7yQ/0ycgdbPkTWfHWIErVFytxatZyeKTh9Rq1NiV5MuSF
-         02C3GHL3RA3BZQ5dfcv3ODzV6s7C5XZiylEXRtqR2VegPZiYrSGQupQeQJAbQzD5R0ND
-         +MDa4kFmxuO4syC2ol490Q+j0NnXw2r/aQt2KvOUIGP1FdNt9JUFNdsrHc0q9vtet1jm
-         rlXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796150038; x=1796754838;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eT8YVqhxDJ7DdtaZSutVEGVJKqP0StNkSN59smI1U38=;
-        b=QLqYz1W+iAHlCb2gvPY4ui5nxcBSaH5Jr39R7QUTOmswChfbyHhtdE8wluBMYNk2yp
-         W5WrzFGUuHna1U4hsnUH2yutcCQeKmpBF76gVXzoMgM9sevIh7qOMliaWKcnYy4crsJW
-         0D+qswBUgZ0I0KhVYbCgqnpymgkBoAxkQZRQpvb7VQXAHr6znuFYEH7RubnY0QfBbIen
-         uqFRd4aayCNCkWP9agd7jpTMrZRjXIyoYZWuWxcw15TeRo0s/jjVZjggtRKOwwiObgFs
-         X6dmNx9zzZjtvvrTeljT5eZdad35A07fHs74pwMe9o1vk6RSdWHZIVUj6EBogEfCwpz8
-         joDA==
-X-Forwarded-Encrypted: i=1; AL+hErEfXkx0tlW8J+8aJ3L1z/YzZ370KuMKlnyhnRRrhmPh2xMgjKyFwJQ4pCCZJ7G0/ubZ8jMpJjRARZY1z94=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eE3KCzpa8PjwgAPBYWIc0mFRFnOJhNxhTmb7t4hBUlTVKcLDv
-	CsMM7B6ES5DCpKf739uNcqLfmyEm58Qz0TPv7u3AJpoPGn3rsUU//Dd44if1I26f6R0fB3syLNC
-	wADa3RHN9muIm8MPGlZKEHqioVNjcH3k=
-X-Gm-Gg: AZFdTZelskiW0afCes/Duz67djX9UUwZiJYqljsNhcZs8GKfTDeUf/EAn8rUMYZOXe2
-	+zwrEjH27gOqxOXqsHzzmx3liYL/YROhXePa94ljzLaE7fV59gXWBfH5CT4nnBJjUTAjc73gJGr
-	oDmYcXTJ99sEw9WRtlrU2LyM4qEZvMIP+OFjwyPHHELGxJ5JQZ2OZubd3c7MCqxxZkKBE5jhQxi
-	9mkoXDFq1RXzIChYg7a07eHtaWyVLsmijDcKW2WZHlJ608L6EGCgdhLGqzz6KpVij46a8iWsjOW
-	qjxEUaMwVBeLl2zsoKB0LvJVKky43VNdnc9pW3Kz8otRrrcuUX8LSQNmHgml1jPsQAv8yE4Dd21
-	krklIBdpvX+p27npShFtopGvDjb4vT0QdBlM=
-X-Received: by 2002:a05:690c:e1d2:10b0:8b5:35e0:62f4 with SMTP id
- 00721157ae682-8b5d1dd6f08mr21146217b3.3.1796150037624; Tue, 01 Dec 2026
- 10:33:57 -0800 (PST)
-Received: from 95991385052 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 12:33:56 -0600
-From: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-In-Reply-To: <20261123033111.2349160-2-jeffxu@chromium.org>
-References: <20261123033111.2349160-1-jeffxu@chromium.org> <20261123033111.2349160-2-jeffxu@chromium.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XWwzRJvM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vgIIjS9GrJYZ4jtMCHhyh17rCS/HIgjVD8bWuAoI6X5M0LBd2mxZBmIBNhATOk77L8mr6/w6gw+KZhL87ymfYbjeSBrIm5mdGDMHVigzTQ4pmyt7cWgG+tkZGq/2F1NDncY9+qz1mHP7zGDelbFuAI/JbPJgSbGUaDGD67zKUSfLUHt/BAWx49hLrQoMw/XwU09pMjABBbmDqgSAiZ0vxJnb8N+J9MkxthARAQY27h53ZRiPsIVY33nTNqAUo/uAh26m+80o2GimIVFA4fZ+DUdeaFU3YouZCszQSbrgjJURLSJiflKo02Z7okmIL0fLLEvKvQHeYho512ooqVYSMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xmhtkV2KAykukHgnYmbkyQNxydlxwbHgM4WnfQeJ2Ms=;
+ b=kjUY+tW/FBGyM1AJlnj3WhtX16Ngk0LL7ACyYZF7V3NnvuyBQHrGtEfwWM3tRl3+Bc1f6G16yGloRxulMi9vlWEvgrZwI1xvxlGuutiqGrkDa0nc6Jg8xX36G9cj99rOx2f0pgFACjwkXcEqjHMTmS7I5lGWAu7tQ9cmr9rw/7qvbXXcwku9gXf7EW5myTVeW/Mi+iPZkuf5uqbBUbhllh+IpQJ5sj55fCBo8KBUoX06ibry4hI5uHnoPJl0VaL2Uj8rNwJBO8jImiNXoH+acTv4/9x1Lh53QkuigPhPQy4kKkITeIRMyd8Pg+/bzpTZXtSW+YrDglw/bX6iEMmAXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xmhtkV2KAykukHgnYmbkyQNxydlxwbHgM4WnfQeJ2Ms=;
+ b=XWwzRJvMTnn7t39ASq5l3bP2/NgY+j6zURwo0jSJRa0JIg+UAZafkmAZdndcMn9Oka9N0h6ndgHIUEFzmE3K5HMNWnz44STDQ0cQ9XfpK5LhQDEYAVB8F+8HZ01CN0+IaJhz9iYetinu5X45WS0pJ/jxdwGs+fAMSya2uFs34Ig=
+Received: from CH2PR08CA0006.namprd08.prod.outlook.com (2603:10b6:610:5a::16)
+ by BY5PR12MB4036.namprd12.prod.outlook.com (2603:10b6:a03:210::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 18:35:10 +0000
+Received: from CH2PEPF00000147.namprd02.prod.outlook.com
+ (2603:10b6:610:5a:cafe::35) by CH2PR08CA0006.outlook.office365.com
+ (2603:10b6:610:5a::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.9 via Frontend Transport; Tue, 1
+ Dec 2026 18:35:09 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ CH2PEPF00000147.mail.protection.outlook.com (10.167.244.104) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 18:35:09 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 12:35:06 -0600
+Received: from [172.19.70.249] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 1 Dec 2026 12:35:05 -0600
+Message-ID: <c0ec2902-1c4f-46e2-b213-e38d66dfdf7e@amd.com>
+Date: Tue, 1 Dec 2026 10:35:00 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,97 +101,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 1 Dec 2026 12:33:56 -0600
-X-Gm-Features: Aa3M54p9br_xuffLYcZkUrnlvOgLyTJH_Cfg95cLx74BsMwT563Q-xAgLwfuMK4
-Message-ID: <CAPAsAGyQ8K3vkx+zPewKguYFwFcYc=iqri9ehtHowfGiKPoyqw@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] mm: kasan: skip KASAN for GFP_HIGHUSER
-To: Jeff Xu <jeffxu@chromium.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Alexander Potapenko <glider@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Marco Elver <elver@google.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Chia-I Wu <olvaffe@gmail.com>, Dev Jain <dev.jain@arm.com>, 
-	Ian Rickards <ian.rickards@arm.com>, Jann Horn <jannh@google.com>, 
-	Jeff Vander Stoep <jeffv@google.com>, Jeff Xu <jeffxu@google.com>, Kees Cook <kees@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Peter Collingbourne <peter@pcc.me.uk>, 
-	=?UTF-8?Q?Pierre=2DCl=C3=A9ment_Tosi?= <ptosi@google.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Tomasz Figa <tfiga@chromium.org>, Will Deacon <will@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Baoquan He <baoquan.he@linux.dev>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	Allison Henderson <achender@kernel.org>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, linux-mm@kvack.org, kasan-dev@googlegroups.com, 
-	linux-arm-kernel@lists.infradead.org, linux-fsdevel@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, kexec@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-
-Jeff Xu <jeffxu@chromium.org> writes:
-
-> Move __GFP_SKIP_KASAN from GFP_HIGHUSER_MOVABLE to GFP_HIGHUSER so
-> non-movable userspace page allocations also skip KASAN tagging on
-> allocation and poisoning on free under CONFIG_KASAN_HW_TAGS.
->
-> GFP_HIGHUSER_MOVABLE already skips KASAN because user pages do not hold
-> kernel data structures and tagging every 16-byte MTE granule on
-> allocation and free is expensive. GFP_HIGHUSER has the same contract and
-> differs only in being non-movable, used mainly by DMA-BUF, DRM/GPU
-> buffers, and non-movable HugeTLB.
->
-> On an Armv9.2-A device (6.12 kernel, kasan.mode=sync), this reduces
-> 32 MB /dev/dma_heap/system alloc+free latency by ~80% (~59% alloc, ~98%
-> close) and improves an app-loading OpenGL benchmark by 15-23%.
->
-
-The changelog describes this as a performance change, however for at least the
-HugeTLB allocated with GFP_HIGHUSER case this looks like a fix for a
-false positive.
-
-Since the 25c17c4b55de ("hugetlb: arm64: add mte support") can be
-mapped with PROT_MTE.
-Anything that can be mapped with userspace tags shouldn't have
-in-kernel KASAN tags,
-otherwise it would lead to false positive.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V1] accel/amdxdna: Use mmput_async() in the job run error
+ path
+To: Lizhi Hou <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
+	<quic_jhugo@quicinc.com>, <dri-devel@lists.freedesktop.org>,
+	<mario.limonciello@amd.com>, <karol.wachowski@linux.intel.com>
+CC: <linux-kernel@vger.kernel.org>, <sonal.santan@amd.com>
+References: <20261201182059.3046774-1-lizhi.hou@amd.com>
+Content-Language: en-US
+From: Max Zhen <max.zhen@amd.com>
+In-Reply-To: <20261201182059.3046774-1-lizhi.hou@amd.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00000147:EE_|BY5PR12MB4036:EE_
+X-MS-Office365-Filtering-Correlation-Id: ad6be393-9695-4a98-ed6c-08df4fd9d43a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|22082099003|10067099003|56012099006|261028144727099003|261021121427099003|261026121527099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|5023799004|11063799006|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	+P5807rliGaq32zfi0Sb3YUw8Lggn3EnkxMPZyFIreHh/pNipyZcxdie2GYnfqxR3zwg6m5bRZDdvGDT3JcF081CjnF2Kww5YfqjoDTNPYqr3KarC/60VoO3hUTPkklvYyPTFEkggHFt/G363jfGNP3ND/fdsssDDs/qKzlq+6oHxXsvzao1moIBZojqXAHNfmZSna5g6I5uxX9orWrbFXKs7QELbhmtwOy1qfqUVLv2pscu0mDYkcZ8rd76TLRHfvog9kyBphE0LVAC/Nf93IAGVxXeS8FA+PJzSYYfxMBdvCzXzhF/5I7b0AEolvY/HtLTX1Z4Qr98aoPKHlpn9U/G6DjRPs+kkhciACYReZBgLfe94PvjzPebDSOr5m88VdOweQvPRvoiWxdL0+KzAjXhv6ttnpogoUX0MSXtlfi1T4KaTEHR3LuGrVhdIyW2hQ1kdMBHvGt5bEvzWZ2kXf/2oZIu/u7mpF9mFBTuu0EFztoFl8m42hDdJibm6trb0XzOZS328dYNKjK1nstLVuP8tTcT/HHlujKpzvhfAfHzKzYqXTbLqawy3xbUowRN+f3YHedho1h1JRhYLDgzqQvlHOybxP2sQ0wdv0Vat2HvciKn53DWTyk+yna2iixabNqw2Y+kp5Km/qaOTpVPtym/vbSUPPtTd1tlyltOaV9qo6lMwPxnKVwYgY5yRO0DRyW0dDSfYdXYy7P2He12lg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261026121527099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	F7g+BrXcEowx3CpDaBv4UhOWqFaM6GWyIK/VVfzVckaIyK6G5nQ2qmsamEfYXkba/5nAJr31BKHjgRRQbapRP4VrhpxU99jpJ4df0WDXBMYfKclgOaz4EmWhmbWnUT0yuOLCbh2lFivd2Kq6tOSXcY0rwabPgihYmAybTKkzG7TrN25L7E3DCBrjpb1oGmdnSbhJQOOSVFd6RJZbY27aVddyURJ7ltU+7bu/70BZQKbuDFMHnLmLbElUZlXbUSxdKbVxHP/uIFn+YOzIK1RREEkkses19OMnnE1M59G7PbYDZWDpcpvLQ820SePeBA1kyMTKDhU24+tTrwXUgDxkoUIzNi02qBk27HihCzaQtrSP90TVSu9MxnTPA35KxLt5VCAosSmlrBLo3D4TxtiP2By7/ugJzr6B0oGYZDKLTJrgOuC0aQoTrbxWNts4vATB
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:35:09.6497
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ad6be393-9695-4a98-ed6c-08df4fd9d43a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF00000147.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4036
 
 
-> Callers that access GFP_HIGHUSER pages through kmap_local_page() or
-> page_address() (such as ramfs, pipe/FUSE buffers, kexec, and RDS) lose
-> HW_TAGS checking on those pages. None of them store kernel structs
-> there; this matches the trade-off already made for GFP_HIGHUSER_MOVABLE.
 
-I think the main reason GFP_HIGHUSER_MOVABLE skips KASAN tags today is that is
-because userspace might use tags and has nothing to do with not storing kernel
-structs there.
-
-> Generic and SW_TAGS KASAN are unaffected.
->
-> Signed-off-by: Jeff Xu <jeffxu@chromium.org>
+On 12/1/2026 Tue 10:20, Lizhi Hou wrote:
+> aie2_sched_job_run() runs from the DRM scheduler worker, not from the
+> submitting process, and the job only holds an mmgrab() reference to the
+> address space. If the process exits after the mmget_not_zero() at the
+> top of the function, the mmput() in the error path drops the last
+> mm_users reference and calls __mmput() -> exit_mmap() ->
+> mmu_notifier_release(), which invokes amdxdna_hmm_invalidate().
+> 
+> That handler waits with MAX_SCHEDULE_TIMEOUT for the fences of the BO.
+> The fence attached to the BO reservation object is the finished fence of
+> this very job, which the scheduler only signals once run_job() has
+> returned. The scheduler worker therefore blocks forever waiting for a
+> fence that only it can cause to be signalled, and stalls every other
+> context sharing the scheduler work queue.
+> 
+> Use mmput_async() so that the address space teardown is deferred and
+> run_job() can return.
+> 
+> Calling mmput_async() after aie2_job_put() is safe today because the
+> submit reference is still held until aie2_sched_job_free(). Swapping
+> the two lines makes it easier to read.
+> 
+> Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+> Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
+Reviewed-by: Max Zhen <max.zhen@amd.com>
 > ---
->  include/linux/gfp_types.h | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/include/linux/gfp_types.h b/include/linux/gfp_types.h
-> index c1331bf0b239..bb54c7abfb02 100644
-> --- a/include/linux/gfp_types.h
-> +++ b/include/linux/gfp_types.h
-> @@ -376,8 +376,8 @@ enum {
->  #define GFP_USER	(__GFP_RECLAIM | __GFP_IO | __GFP_FS | __GFP_HARDWALL)
->  #define GFP_DMA		__GFP_DMA
->  #define GFP_DMA32	__GFP_DMA32
-> -#define GFP_HIGHUSER	(GFP_USER | __GFP_HIGHMEM)
-> -#define GFP_HIGHUSER_MOVABLE	(GFP_HIGHUSER | __GFP_MOVABLE | __GFP_SKIP_KASAN)
-> +#define GFP_HIGHUSER	(GFP_USER | __GFP_HIGHMEM | __GFP_SKIP_KASAN)
-> +#define GFP_HIGHUSER_MOVABLE	(GFP_HIGHUSER | __GFP_MOVABLE)
->  #define GFP_TRANSHUGE_LIGHT	((GFP_HIGHUSER_MOVABLE | __GFP_COMP | \
->  			 __GFP_NOMEMALLOC | __GFP_NOWARN) & ~__GFP_RECLAIM)
->  #define GFP_TRANSHUGE	(GFP_TRANSHUGE_LIGHT | __GFP_DIRECT_RECLAIM)
->
-> base-commit: d12eccbcb79a4fa35c3aa588eb79056af62eb859
-> --
-> 2.56.1.750.gf70dc682cf-goog
+>   drivers/accel/amdxdna/aie2_ctx.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+> index 582e171b5fd7..0a6be8ba8e3c 100644
+> --- a/drivers/accel/amdxdna/aie2_ctx.c
+> +++ b/drivers/accel/amdxdna/aie2_ctx.c
+> @@ -453,8 +453,8 @@ aie2_sched_job_run(struct drm_sched_job *sched_job)
+>   	if (ret) {
+>   		amdxdna_io_stats_job_done(job->hwctx->client);
+>   		dma_fence_put(job->fence);
+> +		mmput_async(job->mm);
+>   		aie2_job_put(job);
+> -		mmput(job->mm);
+>   		fence = ERR_PTR(ret);
+>   	} else {
+>   		/*
+
