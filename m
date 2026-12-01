@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145477;
-	b=GEHzj0gRr21ja5IzgVCB3px12NVJublVe4Hfq0g+N2pC//G+OzdOuIazpmyt5QMn53gI
-	 rkoJgiTbJqOXuWBhJnUWEPCgRHMdPlQfRB/kXjcIALN2JjyBK3x2iBatawyKibWGJFp4T
-	 XMmwAp2jkQyw97gFRUvfwVgqu+L7QnV+rWydGfFeoEEftn/KYJVwAXBydkHqpcRmmIUrO
-	 IZ1faKeskmbxSKfkjdoiW1NVZBh8CLevLKFr8Pg+Sb1rye5E1hf7pyLbxM8y447i2qIMc
-	 yWJZ5w3ZUxCyVD2V+ZkZ3R1QFDEok5uC40m/sDqHaOimkqGndcqqje8A6QR90n5cbSQ==
+	t=1796145512;
+	b=SXSzv5VsNz33NTdng0yGOje/uhcrFh5es02djJCYnLi0nptuwD16bktRZ4PfUsT6dliq
+	 4wBmefQt7k8JvyQV94lvLinVcvCxViiu6azBghaq3gzUrrUuqE7MQsnIB1Fk2hmhMJt8W
+	 i+Km38BwhekQ6hDZymPEAKDveG0qth5zhnY2/04W0VBJZnxKTU5PFVBUNCaqph6ASJh+S
+	 i733cllYJrIKdgsd2h1ycusIiLHVkxwKGzuol38f724h9Sr4RFyFSgg0UnEvZJVqjsXM1
+	 pdZwLSWEPc+m1cmcrrDbu2vVfOqrhcXXai3HMhtp8hYqK7xyxBy04guuAUWJBVOQ29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145477;
-	h=DMARC-Filter:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Zw/axa8mNdks/C+OUPo52lQDSMw0w0NNJV8uvfb2HCw=;
-	b=Mc4qAHe/O6T6Me+TPjQkuXbYP8cEp++caDh2pwf1bcV5MvWQo6UDy9IHD4MsiktmTc8R
-	 R9DBfswosB+XWE+I8PnvF+nuHs/6DnG2LF3pIHzNb1lV/d8xdHGRT/+MPmOj/WsYKV8V7
-	 a5pnSvwMDZpcZJYJNcj6u9FlePu3uPhqbcTPJImfWQKZmEB4x5b8oga3hltA1dgM8YJMD
-	 PcrHuE874EyJAi6iMxwJHtZ0ya0/VtiFSYziYHfQ8/if0WkkIQYcfpfIeEXPB1hM4TFUu
-	 Q7BJkJyhqGMvUTg/E91d/AheLJPE8eCOirfLhzK+VvnwpQkutnBMZ+TFd+hgytaB2Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145512;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=P2WKSPTaqtiC/BMm4whn2Nx3WAt1JUZbf2oByp5Lh4Y=;
+	b=HbyNpMdBaI5kNt9CvYPLML4/UV5X96CE9QhhwYmm6gIDbcaLnIY0O5M0RdqkK3p2o2Kw
+	 6rfFZj0tLQ/3l4qcw/Rcn6ldur2ht827PbV93iaDi9oQS3Arotv64eZmK11moXcn/We4u
+	 QWVA4CqMBTgYuB73mI4BuyOIGZtG3tDGZJuNOZz0JEt6qTY1zg9DsQdpjneZd4Rd9Brr0
+	 KSnZTAawwjl5Pbcoe1XbyM4a+wA3OSJ301ssTGQ6acgQI4PO4Kjpq1JM8xv2hHt9hlbbY
+	 GT6oZkLxBA4KUEHHM5JMylHcOP0RLI0BHnCHCvso/8zGD6f+VfYGzQhb/WUWc/FGafg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=loafecho.com;
-	spf=pass smtp.mailfrom=loafecho.com;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JIkAvuzC;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB2A606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:17:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB2A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=loafecho.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loafecho.com
-Date: Tue, 01 Dec 2026 17:17:49 +0000
-To: Marco Ziliani <rylos78@gmail.com>
-From: Tony Garcia <tony@loafecho.com>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, Chris Simpson <chris@nilk.net>, Simon Kruse <simon0x+git@proton.me>, "D. Manresa" <dmanresa@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] media: i2c: ov5693: Fix mode changes, flips and autosuspend
-Message-ID: <listreply-76b57ee473a13c274b13@loafecho.com>
-In-Reply-To: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
-References: <20261128-ov5693-fixes-v3-0-bcdd169958b6@gmail.com>
-Feedback-ID: 118140192:user:proton
-X-Pm-Message-ID: eb75619feca5b7e38adea92d1ad5dd7a761071a0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD47606A32A;
+	Tue,  1 Dec 2026 17:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD47606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JIkAvuzC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796145512; x=1827681512;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=P2WKSPTaqtiC/BMm4whn2Nx3WAt1JUZbf2oByp5Lh4Y=;
+  b=JIkAvuzCjbGL1UUPxxpNMOmpn+qqxaXgSR3p/3NFJZxdwXtCfZNXrw24
+   z4lKR9Qjw00UiRymK872PkL51nl5laadbfyd7scf+JbU0rcFqhLymQ7eM
+   WE0az7Um5eLeHhYMuKq8nl3iEunHZIQZtMpMxLLa4T8YiR+tA75n4LMiL
+   H22p3Ifd1g8IfVd3gGxfZAS1dO+s9Qj5MDPWlt+/KOtBIKy3V1TppUIPS
+   L6Ai5LVuwS5bdseOgf+3bwtjD/35XG9FEvb2f4hjIwUs5K9E7kgslpMWo
+   9GG4JOGzM4exQ0fxV9pATf5KqY8bd0t7TRFid+f1MUOT0c2VJNWyQouCA
+   g==;
+X-CSE-ConnectionGUID: Mk1FUFmHQyyOneLx+FDfow==
+X-CSE-MsgGUID: 4FEQCMjDTEW0S7e94+009A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5045947"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5045947"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:18:31 -0800
+X-CSE-ConnectionGUID: KcIUFOe9RCSD9kWpS95uuA==
+X-CSE-MsgGUID: 1mO5KqpxSIKUkW2JHNPMaw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="14917734"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 09:18:28 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 19:18:24 +0200 (EET)
+To: Bjorn Helgaas <bhelgaas@google.com>
+cc: linux-pci@vger.kernel.org, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 02/11] PCI: Use Header Type in
+ __pci_bridge_assign_resources()
+In-Reply-To: <20261109210714.3862-3-ilpo.jarvinen@linux.intel.com>
+Message-ID: <24067d40-cb42-5f86-e878-0c1e56988dc2@linux.intel.com>
+References: <20261109210714.3862-1-ilpo.jarvinen@linux.intel.com> <20261109210714.3862-3-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,78 +79,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="8323328-470676214-1796145504=:1168"
 
-Hi Marco,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Tested v3 on a Surface Pro 7 (Ice Lake). Its front OV5693 sits behind an
-IPU4P, which I run with ruslanbay's IPU4P-on-IPU6 RFC series on
-linux-surface 7.3.0-rc7. The four patches were applied to the 7.3
-ov5693.c. One hunk of patch 2 needed a context-only fix, because
-set_fmt() has no client_info argument on 7.3; the added
-ov5693_mode_update() is unchanged and the diff is still 106+/25-. Raw
-capture from the ISYS video node with v4l2-ctl, frames saved and checked
-buffer by buffer, no libcamera. Each of the tests below was also run on
-the unpatched 7.3 driver as a control.
+--8323328-470676214-1796145504=:1168
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Patch 2, format changes on a powered sensor: with the sensor held
-powered (power/control=3Don), 8 changes from 2592x1944 to a centred
-1920x1080 crop and 8 back. OUTPUT_SIZE_X/Y (0x3808/0x380a) read over I2C
-during each stream matched 16 of 16 times and all 16 streams delivered
-frames. Unpatched: 0x3808 stayed at 2592 after each of 3 changes to the
-crop and none of those streams produced a frame.
+On Mon, 9 Nov 2026, Ilpo J=C3=A4rvinen wrote:
 
-Patch 2, during the autosuspend delay: with autosuspend_delay_ms set to
-3000, I set the other format on the sensor pad right after a stream
-stopped and read 0x3808/0x380a about 50 ms later, with no stream
-running. 6 of 6 showed the new size, the sensor active before and after.
-Unpatched, same test: 0 of 6, the registers kept the old size.
+> Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
+> code") converted bridge window sizing and assignment to use the Header
+> Type but __pci_bridge_assign_resources() still uses the Class Code to
+> decide how to program the bridge windows. A Type 1 bridge whose Class
+> Code is not PCI_CLASS_BRIDGE_PCI gets its windows sized and assigned but
+> they are never programmed into the bridge.
+>=20
+> Use the Header Type also in __pci_bridge_assign_resources().
+>=20
+> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+> Cc: stable@vger.kernel.org
 
-Patch 2, -EBUSY: 1 s into a 90-frame stream, VIDIOC_SUBDEV_S_FMT
-(1296x972) and VIDIOC_SUBDEV_S_SELECTION (the 1920x1080 crop) on the
-active state both failed with EBUSY, 3 of 3 runs. The active format and
-crop were unchanged and the streams carried on normally. Unpatched, both
-calls returned 0 and the stream broke up (CSI-2 FIFO overflow and frame
-sync errors).
+This patch has been superceded by:
 
-Patch 3, flips: 2592x1944 at all four hflip/vflip settings. The sensor
-reported SBGGR10 and the 2x2 sub-plane test found the green pair on the
-BGGR/RGGB diagonal in all four. Unpatched it moved to the GBRG/GRBG
-diagonal at both single-flip settings. Image profiles against
-hflip=3D0/vflip=3D0 confirmed the three flipped settings really mirrored
-the image. One caveat: the room was dark, so I raised exposure and gain
-for this, and I couldn't check the blue/red order this time as I did on
-v1.
+  https://lore.kernel.org/all/20261201155844.2278-5-ilpo.jarvinen@linux.int=
+el.com/
 
-Patch 4, autosuspend at stream stop: after a 60-frame stream the sensor
-was suspended at the 1.1 s sample in one run and the 1.3 s sample in two
-(100 ms sampling, default 1 s delay). Unpatched it was already suspended
-at the first sample, 3 of 3.
+--=20
+ i.
 
-Patch 1 has no test of its own, but everything above ran with it
-applied. The first buffer of a stream was often partly empty, with and
-without the series, so that's not from these patches.
-
-One more thing I ran into, which is not caused by this series:
-VIDIOC_SUBDEV_S_FMT with which=3DTRY oopses with a divide error in
-ov5693_set_fmt(), e.g. "v4l2-ctl -d /dev/v4l-subdevN --try-subdev-fmt
-pad=3D0,width=3D1296,height=3D972". I hit it with this series and also with
-the 7.3 driver I normally run, which doesn't have patch 2. I didn't run
-it on the pure stock build, but the code there is the same. The driver
-has no init_state, so I think the TRY crop is 0x0, width gets clamped
-to 0 and DIV_ROUND_CLOSEST(crop->width, width) divides by it. It
-matters a bit more with patch 2 though: set_fmt() now holds the lock
-through guard(mutex) when the oops hits, so afterwards stream stop and
-get_selection hang and the module can't be unloaded until a reboot.
-With my usual driver the camera kept working after the oops. Since
-you're in this function anyway, an init_state that sets the default crop
-and format might fit in v4. Happy to test it.
-
-The tests were scripted and run on my Surface Pro 7 by an AI coding
-assistant (Claude) at my direction, and it drafted this summary.
-
-For the series, on the Surface Pro 7 (IPU4P):
-
-Tested-by: Tony Garcia <tony@loafecho.com>
-
+--8323328-470676214-1796145504=:1168--
