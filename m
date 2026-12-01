@@ -1,67 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796120533;
-	b=235xKxnptl0X88C42a4zYCXbYVSu78QXEE9FthrlytbikiTOhpFO/8KDk+GqQopLO/3C
-	 N/S38pr3gSX60/mq/0jNJAtVFeX/kcEfc+3OjZqke0shmZQjjc5bljJaEb7jjqUWkuD4m
-	 F214hnk0cuxQxmN03SH4H1Xj4jgVnpQB9ZhH/nfomJ76+NGuV00o+iwpnIrq50cCNMOqG
-	 15+vTGpgA3NF22dkhMIgEGFHtwEwTSZe55xCKIdNzinZm5cEQng4F2+o0WO+gi48lFdAE
-	 RlgCN6G7p+smbz703AxKiv/CSz72/uwOW1snUqQ0o8JfmDmaQZqf/BBXLSUcBxLWvVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=zv2XTSbFb3+dyjUQcMjKkgd7bZZUQLpegRe6QVrMpStYAvXYDoTWn7b7ND5IH5Z+jxV0
+	 8C8DmnCTPBDUhWX8tFUDsAWNvjKLSfPg0kSE/jsFljIcXtzT/wpHGjfaOr07KbqgLdm1N
+	 hjVqst992t3o1SfG7HSCkwUwAolZcSVG3t5tBlNAbfwNpI+4d3dGYmMfTRVXAZsRoOJjZ
+	 8BVC7F/BhwmVpjcy3xpMpqeD3ljjhsTDY1jzDFoDNPm6LCy+iYHvo2mSaoFzN8AQGr+CD
+	 KP58ZawG97/RIpg/J9nHvnWXM+pWaBFQjhhI0rNI1/2q61tQWxlpl7KfkERQ7YwovAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796120533;
-	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
-	 References:Cc:Content-Transfer-Encoding;
-	bh=2/pX7N8yjnsYlCsbPPkoS6b0YaJIWA0/pKQtUfRL9PQ=;
-	b=kRNwFX1jWTNwWh2xG7DrL6yw+4ac3sENBM4eZ04Q9eir7XHqd256qKMskOfSg0eAQye4
-	 4h2M4dStXTrB3DIOcYYZoDXiZ1u+qxNIhidWQeOKxjZsB1C1VnvnzUT6G/ciVawcGmxNu
-	 ad6PbNk3VSg1zffKMFNSDFOtN8uWADw397XU8kCg7lONkG37oFaPPYO8ULLIMshuKhZqu
-	 ZdydT733553G6Z35NcNCovYZU0zLaRToGkLbKoxZxqJRF4LDA14uzSj8UPnDpcg6Z5fvo
-	 Ku8ht80hR55XpXMlQNje1K9be2V2pQEeNVftJNmWdOZg5fH9GIBczeM5HoE3+qburig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUUuBAWn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
+	b=iDMFmOjg3yxH/JVu5oNhDqftsvMbCCp1hhDFjqkCryVv7rmP1ueV+NNX9AkFFa3R4lds
+	 DROnBZd65pBCBwhtEvdC2clwZ3BZHiDykkGxH+hOJCUM2lFHKH0Fw4saTBBO/ICsSUrp3
+	 f83SZzPfijicKswIGpSsZCU7Vy1u/1kyp6VC83s5zcilVsvpbv5a9Mt/JDucF7SzG0Rhw
+	 ldfoC545+7AK4IQQYANTUJnpa0boAWbhBvs+o4g0JYMVELefBvgILYzb0oH6fhDIUZHbi
+	 0vFhTqYYd4Xkg2f4Y0VzT3QXE+qCN1iUM9+J5r6ogwqz1+0HjgLuYi0tq3HvCFl8MGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZDlJIpFd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E967606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9D9606A325;
 	Tue,  1 Dec 2026 10:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9D9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUUuBAWn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 092E81F000C1;
-	Tue,  1 Dec 2026 10:22:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120532;
-	bh=2/pX7N8yjnsYlCsbPPkoS6b0YaJIWA0/pKQtUfRL9PQ=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=DUUuBAWnBBAEbc3P92XEjt9qbHgoRSeVsxAvDQDzmn8ed34K9IYxJCXEtT3/x8STf
-	 kKBiHAqklaEPCJjOEZoh+rCnPppGPXKKnedD72ceCnVV3Sh8SqsEsXgEmX3U7JgWkw
-	 EBZFwomU2WrUl7XEp178R0aGF19btea6FbRrC6jqVJpGqjPvMd03iKtJ+JY1YMtckS
-	 t+Xd2yeGmQuKmx9nPbsOJS4m0hnU7XTG4CDqLGNv3Z9r+YeiahsHQtoNsaEcqc7vim
-	 tsXncBWnpf1vcykLIlXN+Z3UX2TyjxQ83fvVLJ48pDYeN0kbwjkhWDtJHjFG1irv6C
-	 WlZOiU8HbPd1w==
-Message-ID: <73ba1765e6ce9e1160959d88b12a7dd1@kernel.org>
-Date: Tue, 01 Dec 2026 10:22:09 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 04/32] drm/display: hdmi-cec-notifier-helper: add
- non-drmm API variant
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-4-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-4-822722850492@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
- Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
- Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
- Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
- Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
- Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
- Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZDlJIpFd
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BCBBC20200B;
+	Tue, 01 Dec 2026 11:22:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796120530;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
+	b=ZDlJIpFdImLsMiXtaIZq3BSzfzKnT/td8shy/aHQY7QwfgoPT+Jmn5lhnSVg/6gqjj4agJ
+	4BY3nVXtlw97/LB3hWQVgbo8A2HiySCS7IjdksDYsSGhs/3lMJjnDKTAnbWEtr9PqBKsyA
+	70mHw7WvKLq+cdX1SEBdJLxlyVBN4cv4J9ORKwOp7E+423Toag6bFUVxKQZJf2XIx5fr+E
+	XN4c+SZX8EOubQVUDItA0lZcHywVAfURp1SyPuEMagJGD7GHyHtvKW6WhytHz8qZXExdmB
+	OeR+LjlIyuo6Bt2GBdSoLA+3a67g3RBM8UQOxTqCwL9RfIkJR3oEeFa6e8tb7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796120530;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BimeyDv1DArUPWsgBsf+TIhnvCWcWzjUyG5SDzoK91A=;
+	b=cupblwxoSdKUDoLDWd8S55QK271ZQ81QLZ9QvSP9zqJZkQFSz7lXMycwqHQUmVCQr61pmA
+	86/O9Ei5Xy9MsTrZLftZLD1ZxkWUa0moE8M+5J4rht86VcBymihJbryw4cXKPQsaf0lTHc
+	UC73VPvaEmJLAk8T9c5H9vJ/qT1sjloygl6ldoZ59GF40tTGsJJW+Fooeoxy/mU4/Vd+rt
+	KdiMGpX3cE8YnmdT2KNBAqVnyPbv5b0us61348ONvxAJL/PBxGlz9JIo1nl1izUuB0erXj
+	XyicXCSr3ZSD7udWulJ3Dm87I1RsMJ8a3gNpYv840aFWy5TjhkDoRoeN8p1/7g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120530; a=rsa-sha256;
+	cv=none;
+	b=T+/cMRc2lgqnz+Zj2sfCBU1JKJD424ZTTDjfkDseIID0+ksU0IfEwe08OGiCDG7hiu9T64
+	CjtxWg/3XXwLplsO1m4GL1F6C/FXuVeKdZApWj3GGqBZpEe0pP0+ezMumkIIxP3lydVUYs
+	vNteYiiok/fcC+mnhmKW/JX324AbDS1LME8jwFgEgqDdZInYxBzqkvTIQ5YQxtr/msuHDo
+	YXIDcsNECQ50bawvG8y5ERu3bIlGcJu6z6+Sl+ZmVp5/WVGAYY79rCbQPgDjYIgipKssQw
+	MkJbdEjtezKUnO6jAu+LnXJCVj9qWvgSQTBygRxJqURmEz72OHWaEcL2UxtggA==
+Message-ID: <9ced310aaca0a27c526fe010a66a3e7e7ed87ab3.camel@pengutronix.de>
+Subject: Re: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Wei Fu
+ <wefu@redhat.com>,  Drew Fustini <dfustini@tenstorrent.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Drew Fustini
+	 <fustini@kernel.org>, Manivannan Sadhasivam
+	 <manivannan.sadhasivam@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 11:22:10 +0100
+In-Reply-To: <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
+References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+	 <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,17 +98,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-On Wed, 25 Nov 2026 18:50:17 +0100, Luca Ceresoli wrote:
-> For bridge hotplug drmm allocations are not suitable because a connector
-> may have to be added and removed multiple times in the lifetime of a card.
+On Mo, 2026-11-30 at 17:07 +0800, Icenowy Zheng wrote:
+> The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
+> some PHY parameters exported as another system controller along with it.
 >=20
-> In preparation to support hotpluggable HDMI bridges (and the
-> drm_bridge_connector) add a non-drmm variant of the CEC notifier
+> A few PHY parameters have unusable defaults. Add a driver that programs
+> them before releasing the PHY from reset in addition to
+> clock/reset/regulator management.
 >=20
-> [ ... ]
+> Reviewed-by: Drew Fustini <fustini@kernel.org>
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
+m>
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  drivers/phy/Kconfig                |   1 +
+>  drivers/phy/Makefile               |   1 +
+>  drivers/phy/thead/Kconfig          |  12 +++
+>  drivers/phy/thead/Makefile         |   2 +
+>  drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++++=
+++++++
+>  5 files changed, 192 insertions(+)
+>=20
+[...]
+> diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
+> new file mode 100644
+> index 0000000000000..ba0ceac54c1b0
+> --- /dev/null
+> +++ b/drivers/phy/thead/Kconfig
+> @@ -0,0 +1,12 @@
+> +# SPDX-License-Identifier: GPL-2.0-only
+> +config PHY_TH1520_USB
+> +	tristate "USB PHY driver for T-Head TH1520 SoC"
+> +	depends on ARCH_THEAD || COMPILE_TEST
+> +	depends on COMMON_CLK
+> +	depends on HAS_IOMEM
+> +	depends on OF
+> +	depends on RESET_CONTROLLER
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+Drop this, only reset controller drivers need to depend on
+RESET_CONTROLLER.
 
-Thanks!
-Maxime
+regards
+Philipp
