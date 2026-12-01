@@ -1,120 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796123290;
-	b=RoFQI6ns7Jgoi+n3JfIKA0RsRmAF1rZ4h4BMQJpnhUhDyHxbwSrSnjZhAZ6fba69BGYI
-	 CnbxOHcMJQOOdOgp3GCWNjwW3BZdLTw75+C1PfHROhc5vSW9x+JZN/jAzZ1aaW9MEIwbw
-	 SpsSAt3RYhm9WFHQfUD1Ck8dac+v1Ny5jmY7h8A1sERxA4+BdjI/in9CodieJNQWZsOTr
-	 cP9Eswz0OtJf7us/mfR5voD7Df2MYMKRslDtCR97g48HV+Nb63DLjbCxFltZJ9afIMFaY
-	 AGhHfeE1imzK3ICfadLZg9kwOnLcoY+F0qj+DRdfdEP2dV60LMd4BC4HhYSnacnXSSw==
+	t=1796123293;
+	b=q6i10Xx35U+9p1Ox+KqwqcvT8imoC4B+/2PSoDKvd+yila09r6TuKb9uD/bqBHG+l3e6
+	 HC3WcfbJqRrKa+mQmHeoMFs6BVNlBZcqAvXqhhqdXWlxo989wwy3V0wcHMz/ZfZPRFbqP
+	 xo4x5Ola7BiCJY+dmA5r/st3BFG9gTQ0bNKcvX6ucMEZiB7Vx4ReDG/rNehFViUQTJV7W
+	 i2qzd3c8J1rwJoRKg2ahIVn0lEfLyxrU308O5iiTlk8UHldVQl2Di+X6zQsd1oKCfctC1
+	 srLpcjDEwzTlJ5pfNMljqqCkd9/GVwwCVbcNE5oyKqxT1o/UY1pmn4jGydAylhBXsMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123290;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
-	b=sRuUUb10z4E+g8W5sszFm2Cs8ekxWMjxvziEHK3D1HVkFptqfaEEsJfF7GMwlmFyDesi
-	 blAL57bSKMXaGJ6fqWB3Z6hppKC6MYFAvUGNj+LZfKT3dChkZ7GFZTCWNkxBGiuyxaEVz
-	 zxAiMK5HwK44IHCcc4wLY7HCbgWw9EJM0HFtiTPpjdbgG+VNX4mzc4PUUEGsbz8fQTUYC
-	 9a8ip+M5S0vLeq7OzvLC8Ezsh/I8g06rVIZ2zGWnRsVwi/i/1qLRGvt1r4cPtCVPkJAwg
-	 9xhcR//TChgok1dZH5MJlkwJXBeYGAtSa8exb1Vr7gmX28aow/A11Oyv+SoAJVocGLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123293;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=;
+	b=Mwb9lf4NbtIT0gUy8tzePI9eOjSJjM0BPn99SdFN2bTuGo69xGNXxfWn1BW3PNY2Sx7I
+	 AecxXN/8FWxNE7Xv62ZPmCcgKLvPWIxe2bpgPFfHW/Pu0b5kWXL71FG634VJjc2tHU7pL
+	 xJX80aR7BY8FVB8BehmB0dc7JXxMNz5eLuUFPEoAterLp+7UX4yM20Df8Yes1NBUNJpPn
+	 hu3fm5oKSvzXsDBRJoMI7hwtJYUY34lKrhBQgqf6I5rjVGYWL6p07RO2aTC83ynqzFW3c
+	 EzxIUrG0oDba9IquVIEOlwZRaUKvtwlvNfmOnd06CJRK3funlFy+P9008GD/yWMX1OA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aXcO50Jo;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZtZxAV9u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b="T+pz5q/Q";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CA9606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CFA3606A320;
+	Tue,  1 Dec 2026 11:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CFA3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aXcO50Jo;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ZtZxAV9u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796123288;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
-	b=aXcO50Jo9H1pj4Vjs3h8gCT/jCCOM0HzeLVMX0kmpj/U7O8AErHl/ZtpxqTHhNLazYE/8Z
-	aFiQ1MwWKxeZdtUnPZgqJjrOwIKbDSi0kRpBRTneYF5isyxy5IAOxzRcd09YAN/YKth6wX
-	fhFgA6nwlrkmCMn8JBLK7zgv84E2BjM=
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
- [209.85.210.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-494-rriNj8miPHuS4rTqaMMTbQ-1; Tue, 1 Dec 2026 11:08:06 +0000
-X-MC-Unique: rriNj8miPHuS4rTqaMMTbQ-1
-X-Mimecast-MFC-AGG-ID: rriNj8miPHuS4rTqaMMTbQ_1796123286
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8c5408e418bso8474570b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 03:08:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796123286; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AAP6d6gdNt9uT/xQfEZydd6NwoEgjo4eyAeyiRdncb6o+S7fgG15sU6jw6yusxT/Iy
-         za0t3BnbXpRbxmefyocwraI+NoxXvFEl7fnT1shCXUP22WKKoCZhTEX6F88JAKq4mbPJ
-         q1ROO4i55oR0OBqs3vW4DIPIAMvRzMCyDy3mp4SMbNYKCDQspXmylyjjIWYkr15GpHm1
-         IPsswoKImfMO5dAVA8j9VAJV270dOSNgmnoMjpqWIv/kJUwWNGWcT/G13lkNbWA6J8Ej
-         7hGnrxHjQCuU7+Nl8uWyjntzD4MOOOIgEU6nmaEw5Uatqa2y0VVXWNiWpXV8AoisO9Zj
-         aSHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
-        fh=V3wg0gdfOt76m6AfGzMhTPDgyNjoVTiZJ4eN9nQuHrw=;
-        b=Fqx5K1mRL1PqX8zpOVPsjB6xvp00iigQfLNjFYRIWAPn0/YIR28eWET/5gdwCvJmjz
-         hOnLb5449e72EaBsImzt4DbRDevmi+aMpsvF+nOPTO94Rq5XhmJp+UpjdSvdQnPMxdtY
-         2BVNqU+iTCzmje/V0y2wUhqeyPJ4hcC7MhiuQQuuMeLILeZvn6QuobuhDjrHcm8rR4sc
-         IgarTSSxT7IeUHaS5IMUpaWQVic1JEtkVVTsob67szKEpAVXUoRFP8RcpSF2fhAxbAEV
-         1Tifw3LZx59Vp3dynh9/Gn1slPwLH2J6T60ruVpt40yNqTzO2whZlpCldDEw+M+rFWZI
-         ImxQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796123286; x=1796728086; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
-        b=ZtZxAV9uD3/PGI3CmVpO0nQLN0seKEpglSaaYi+18srIgLoLaAiggGZ0V3CKChNXgA
-         lecFtgnY2P/GirE41VIql/jvWmb7AjLUXhfCUul0Pch2Dt/HlV++1twLm5Lg8qFwlipF
-         EREs7lrdBclAk57xMuu2jsv8Y6Az+dIYRSkZ9CVdxYpZ77761o36U3K+P63d9Q78Unsm
-         ZrXMVz2VbRAR2i2LcR2OZAVqjK2xj3KQFi1SBk4wp43bWz7a0Y/rXGlkVDbzpHbRBC4R
-         yVIZBDD1fxo41ZJYy41yI31cbHxRgUuHixnBfZhsci5lJP4Jy5+m8Kq0gWbbe5WYwFnv
-         gMZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796123286; x=1796728086;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xa+BzdYbayDqrrbhSVIqhi1A1ZvjkosXHoGLdTmtAH4=;
-        b=rhJFkddqWXG7unudxVUSgirDBVdNMAqnyktnLse/fJ/2/OV72ONjUpqvpjaG0d1iNP
-         qIdq1YscbWGwNg5Xi1F8VmfifZWbFNeANwzW4JfZS0DaxPcLo/Enafu/eS7BzMTYiZX9
-         zPf5KRthNIueG6fOlFt8G2rEUNoOoMbYwVDYOp6/C/Yw+ejtJxBBb6YRakM9tShawqRm
-         L4y771f5QvWwqeY8ohf2n4uWHJki+Xdpf+U190MdFopFvcjFN3TjjC4+n/28E88oSEU0
-         2p8jc2zKKBE6Ocj/6HRvs5l/ZX7o1uqtdVYlTtAg2La0HpJ7yFVs9/ZbLL5RB5aTXCa+
-         mMsw==
-X-Forwarded-Encrypted: i=1; AL+hErGV6ZIV8bcHmGjPMXzczcCWykVP+3gSgEIEI7OMvhBesmcIJDtqThUH4AaOWNCJnLFxsl6laMbJ0e/e+jg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+g9JwZNW7Eu93CVNBhNnzosATGNriYEYB4jdEMijdygXRPaIvN
-	LENpq5Llv7T7sjLugmdt/7QdaW5BJRRaTDMMne8NsvzP/rCUTuD98RipIfhXR61F1IOnY6veTAy
-	BnXC9qrZYj6XEtEN3IxQWrG+LlWU7Q66fUPRJ8aqDHagvged0y72mYzdpaX4k7HETi8Pi5wTP9m
-	8DTT2P6aUbM0in38hHQsk3fOMw0h36tBjGGvlAB/1y
-X-Gm-Gg: AZFdTZfX9wWdHxEkMMdQHgvLuS80IKGvWVppN/5M9yAYcvVp+CH7ti5wcgTf7Wrqg71
-	NfJ6SytLGOMnpJJUii9z+oMbh/NlAR4a7zGfiG82o2R72qygArWmQMUfQ4hzpqKHWyvclkBJwEb
-	YWxuTMGtA/t/eFxNGXSFRjTnZ02T8FC5KoTJc2RUVOcqFrEQCW38Mh7vNm
-X-Received: by 2002:a05:6a00:600a:b0:8b6:594d:7031 with SMTP id d2e1a72fcca58-8c87d51edf1mr36696882b3a.59.1796123285724;
-        Tue, 01 Dec 2026 03:08:05 -0800 (PST)
-X-Received: by 2002:a05:6a00:600a:b0:8b6:594d:7031 with SMTP id
- d2e1a72fcca58-8c87d51edf1mr36696853b3a.59.1796123285221; Tue, 01 Dec 2026
- 03:08:05 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=T+pz5q/Q
+ARC-Seal: i=1; a=rsa-sha256; t=1796123268; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TNNljoOYYy79WX50psCUIN8xh1SOCnYtmhoLO8+EQyAF9UDGqmwlaxt/riPfcquXvvBkg83Gh9vkJnMEuvDDNQITQnPxKqRk/ncX5mkekOAwHbockU7ny91qjR3b+Soh/eYNX11YBCJAhsEv6CI4FlfFul5XsoXvekf5F5H757M=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796123268; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=; 
+	b=Myw/OJVFF0BbNAqc3tRg5c06zkjm5BP4BN/V2jQAGJ9w5O3SXOpxw9cpIjRIHQa1Rei+gXwIoTw54ZhB0c02Y/XdfGaPIMwgbmDGJU/Zc+tkxpZRaYFGfoRzJYaR60YXHiBE5aOBYZz1mCh2dennlsA4dT5yqtFcgZpcvXIXn3g=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=T+pz5q/QpNoyQBs8hDg5R56QXUi+DLYO48Oxua8ru/Fhp797wy9ExklOm6AjD/Uu+g2muoCHlHGpilvosUSYlAKzEtqqHe2x3rrv05uzDCtGDwO82qfiP550se5YZVCG4VcKG0AkneK/YvzEBM9nAuoFto2C6YUGQKk95+r4+Nk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=74WH9Hrl8ocIeI/orsDeWe4KRewFxtDoeUNuRMOWU4s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961232657241010.2349951619155;
+	Tue, 1 Dec 2026 03:07:45 -0800 (PST)
+Message-ID: <be388952-9b80-4699-85d1-e5a4076c08d3@collabora.com>
+Date: Tue, 1 Dec 2026 12:07:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,96 +58,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126130004.127155-1-gmonaco@redhat.com> <20261126130004.127155-6-gmonaco@redhat.com>
- <DN6DWMLNI044.39KJNBB9RWCQY@gmail.com> <091bc888a43c8b690df49bdc2292dbbd967bdd91.camel@redhat.com>
- <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-In-Reply-To: <DN94VGIZQ06L.7HW6JYIMAWZF@gmail.com>
-From: Tomas Glozar <tglozar@redhat.com>
-Date: Tue, 1 Dec 2026 12:07:54 +0100
-X-Gm-Features: Aa3M54rh_LP3bQ7v8d3l2W2bC5u4yOVEnNxzzzBqyNS1M-_hSyIFYPXmA6sBaJM
-Message-ID: <CAP4=nvRWBc+YfzEPDYAvcTkyRq5nLbNGfs1dkq0e=UfiDDdwFA@mail.gmail.com>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>, 
-	Tobias Schaffner <tobias.schaffner@siemens.com>, Viktor Malik <vmalik@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, John Ogness <john.ogness@linutronix.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] media: verisilicon: hevc: Find the reference buffers
+ by timestamp
+To: aiyengar1990@gmail.com, Nicolas Dufresne
+ <nicolas.dufresne@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <20261129-hantro-hevc-ref-ts-v1-1-e0ef7325d3f3@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 6:06=E2=80=AFAM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
+
+Le 29/11/2026 à 20:32, Arun Iyengar via B4 Relay a écrit :
+> From: Arun Iyengar <aiyengar1990@gmail.com>
 >
-> On Mon, Nov 30, 2026 at 02:56 AM Gabriele Monaco <gmonaco@redhat.com> wro=
-te:
-> > Especially the events channel has the potential to flood other bpf_prin=
-tk
-> > readers, I'm not sure whether that's acceptable.
-> >
-> > We can apply filters for rv, but then any other user interested in bpf_=
-printk
-> > would need to filter rv out.
+> The G2 HEVC decoder keeps a table of CAPTURE buffer addresses keyed
+> by POC. Entries that left the DPB stay in the table and still match a
+> POC, so a DPB entry can get the address of a buffer that was requeued
+> or removed with VIDIOC_REMOVE_BUFS, and the hardware then reads freed
+> memory.
 >
-> Well, yes, but one filter drops them for all trace_pipe readers:
+> Look the references up by their DPB timestamp instead, like the other
+> codecs do, and drop the table.
 >
->   cd /sys/kernel/tracing/events/bpf_trace/bpf_trace_printk
->   echo '!(bpf_string ~ "rv: *")' > filter
+> Fixes: cb5dd5a0fa51 ("media: hantro: Introduce G2/HEVC decoder")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+
+I have tested it one imx8mq.
+Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+
+> ---
+> Found by code reading. The G2 HEVC decoder (i.MX8MQ, i.MX8MM, i.MX8MP)
+> can reach this through the DPB controls: an entry whose picture was
+> not decoded through the table matches a stale slot. RFC because it is compile-tested only (arm64
+> allmodconfig, W=1); I have no i.MX8M board.
 >
-> trivial thing, so I really don't get the idea of introducing extra kfuncs
-> to behave like printk-s.
+> Developed with Claude (Anthropic), which wrote the code and the commit messages. I reviewed every change.
+> ---
+>   .../platform/verisilicon/hantro_g2_hevc_dec.c      |  8 +---
+>   drivers/media/platform/verisilicon/hantro_hevc.c   | 44 ----------------------
+>   drivers/media/platform/verisilicon/hantro_hw.h     | 11 ------
+>   3 files changed, 1 insertion(+), 62 deletions(-)
 >
-
-ftrace filters are instance-local, non-global instances are unaffected by t=
-hat:
-
-    [root@cs9 tracing]# echo 'pid > 1000' > events/sched/sched_wakeup/filte=
-r
-    [root@cs9 tracing]# echo 1 > events/sched/sched_wakeup/enable;
-sleep 5; echo 0 > events/sched/sched_wakeup/enable; head -n20 trace
-                htop-54386   [000] d.L.4.. 358269.229286:
-sched_wakeup: comm=3Dkworker/u16:2 pid=3D54396 prio=3D120 target_cpu=3D000
-    kworker/u16:2-54396   [000] d...311 358269.229291: sched_wakeup:
-comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
-                htop-54386   [000] d.L.4.. 358269.229304:
-sched_wakeup: comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
-                htop-54386   [000] d.L.4.. 358269.229340:
-sched_wakeup: comm=3Dkworker/u16:2 pid=3D54396 prio=3D120 target_cpu=3D000
-    kworker/u16:2-54396   [000] d...311 358269.229341: sched_wakeup:
-comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
-                htop-54386   [000] d.L.4.. 358269.229344:
-sched_wakeup: comm=3Dsshd-session pid=3D5653 prio=3D120 target_cpu=3D000
-    [root@cs9 tracing]# mkdir instances/new
-    [root@cs9 tracing]# echo 1 >
-instances/new/events/sched/sched_wakeup/enable; sleep 5; echo 0 >
-instances/new/events/sched/sched_wakeup/enable; head -n20
-instances/new/trace
-   ...
-                bash-54314   [000] dn.h6.. 358299.447640:
-sched_wakeup: comm=3Dirq_work/0 pid=3D24 prio=3D98 target_cpu=3D000
-        irq_work/0-24      [000] d...311 358299.447646: sched_wakeup:
-comm=3Dtuned pid=3D1447 prio=3D120 target_cpu=3D000
-                sudo-54311   [000] d.L.4.. 358299.447699:
-sched_wakeup: comm=3Dkworker/u16:0 pid=3D54147 prio=3D120 target_cpu=3D000
-    kworker/u16:0-54147   [000] d...311 358299.447700: sched_wakeup:
-comm=3Dsshd-session pid=3D5726 prio=3D120 target_cpu=3D000
-            sleep-54433   [000] dn.h3.. 358299.447932: sched_wakeup:
-comm=3Dirq/54-virtio1- pid=3D474 prio=3D49 target_cpu=3D000
-            sleep-54433   [000] dn.h6.. 358299.448000: sched_wakeup:
-comm=3Dirq_work/0 pid=3D24 prio=3D98 target_cpu=3D000
-
-So this works only for trace_pipe readers on the same instance; if we
-want to filter bpf_trace_printk globally, rv has to set the filter in
-all instances, including watching newly created ones during the
-monitoring, as instances do not inherit filters from the global
-instance. I don't think that would be practically feasible: it would
-be racy, and the user of the instance might want its own
-bpf_trace_printk filter, conflicting with the one needed to filter out
-rv.
-
-> [cut]
-
-
-Tomas
+> diff --git a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+> index e7a7c7a42467..c988dd579b2f 100644
+> --- a/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+> +++ b/drivers/media/platform/verisilicon/hantro_g2_hevc_dec.c
+> @@ -448,14 +448,11 @@ static int set_ref(struct hantro_ctx *ctx)
+>   
+>   	set_ref_pic_list(ctx);
+>   
+> -	/* We will only keep the reference pictures that are still used */
+> -	hantro_hevc_ref_init(ctx);
+> -
+>   	/* Set up addresses of DPB buffers */
+>   	dpb_longterm_e = 0;
+>   	for (i = 0; i < decode_params->num_active_dpb_entries &&
+>   	     i < (V4L2_HEVC_DPB_ENTRIES_NUM_MAX - 1); i++) {
+> -		luma_addr = hantro_hevc_get_ref_buf(ctx, dpb[i].pic_order_cnt_val);
+> +		luma_addr = hantro_get_ref(ctx, dpb[i].timestamp);
+>   		if (!luma_addr)
+>   			return -ENOMEM;
+>   
+> @@ -480,9 +477,6 @@ static int set_ref(struct hantro_ctx *ctx)
+>   	if (!luma_addr)
+>   		return -ENOMEM;
+>   
+> -	if (hantro_hevc_add_ref_buf(ctx, decode_params->pic_order_cnt_val, luma_addr))
+> -		return -EINVAL;
+> -
+>   	chroma_addr = luma_addr + cr_offset;
+>   	mv_addr = luma_addr + mv_offset;
+>   	compress_luma_addr = luma_addr + compress_luma_offset;
+> diff --git a/drivers/media/platform/verisilicon/hantro_hevc.c b/drivers/media/platform/verisilicon/hantro_hevc.c
+> index 83cd12b0ddd6..7a38012cbb32 100644
+> --- a/drivers/media/platform/verisilicon/hantro_hevc.c
+> +++ b/drivers/media/platform/verisilicon/hantro_hevc.c
+> @@ -30,48 +30,6 @@ module_param_named(hevc_use_compression, hevc_use_compression, bool, 0644);
+>   MODULE_PARM_DESC(hevc_use_compression,
+>   		 "Use reference frame compression for HEVC");
+>   
+> -void hantro_hevc_ref_init(struct hantro_ctx *ctx)
+> -{
+> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+> -
+> -	hevc_dec->ref_bufs_used = 0;
+> -}
+> -
+> -dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx,
+> -				   s32 poc)
+> -{
+> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+> -	int i;
+> -
+> -	/* Find the reference buffer in already known ones */
+> -	for (i = 0;  i < NUM_REF_PICTURES; i++) {
+> -		if (hevc_dec->ref_bufs_poc[i] == poc) {
+> -			hevc_dec->ref_bufs_used |= 1 << i;
+> -			return hevc_dec->ref_bufs[i].dma;
+> -		}
+> -	}
+> -
+> -	return 0;
+> -}
+> -
+> -int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr)
+> -{
+> -	struct hantro_hevc_dec_hw_ctx *hevc_dec = &ctx->hevc_dec;
+> -	int i;
+> -
+> -	/* Add a new reference buffer */
+> -	for (i = 0; i < NUM_REF_PICTURES; i++) {
+> -		if (!(hevc_dec->ref_bufs_used & 1 << i)) {
+> -			hevc_dec->ref_bufs_used |= 1 << i;
+> -			hevc_dec->ref_bufs_poc[i] = poc;
+> -			hevc_dec->ref_bufs[i].dma = addr;
+> -			return 0;
+> -		}
+> -	}
+> -
+> -	return -EINVAL;
+> -}
+> -
+>   static int tile_buffer_reallocate(struct hantro_ctx *ctx)
+>   {
+>   	struct hantro_dev *vpu = ctx->dev;
+> @@ -278,8 +236,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx)
+>   
+>   	hevc_dec->scaling_lists.size = SCALING_LIST_SIZE;
+>   
+> -	hantro_hevc_ref_init(ctx);
+> -
+>   	hevc_dec->use_compression =
+>   		hevc_use_compression & hantro_needs_postproc(ctx, ctx->vpu_dst_fmt);
+>   
+> diff --git a/drivers/media/platform/verisilicon/hantro_hw.h b/drivers/media/platform/verisilicon/hantro_hw.h
+> index 13e573f1f19d..87f0eaf31869 100644
+> --- a/drivers/media/platform/verisilicon/hantro_hw.h
+> +++ b/drivers/media/platform/verisilicon/hantro_hw.h
+> @@ -36,8 +36,6 @@
+>   #define FMT_4K_WIDTH		4096
+>   #define FMT_4K_HEIGHT		2304
+>   
+> -#define NUM_REF_PICTURES	(V4L2_HEVC_DPB_ENTRIES_NUM_MAX + 1)
+> -
+>   #define AV1_MAX_FRAME_BUF_COUNT	(V4L2_AV1_TOTAL_REFS_PER_FRAME + 1)
+>   
+>   #define MAX_POSTPROC_BUFFERS	64
+> @@ -145,10 +143,7 @@ struct hantro_hevc_dec_ctrls {
+>    * @tile_filter:	Tile vertical filter buffer
+>    * @tile_sao:		Tile SAO buffer
+>    * @tile_bsd:		Tile BSD control buffer
+> - * @ref_bufs:		Internal reference buffers
+>    * @scaling_lists:	Scaling lists buffer
+> - * @ref_bufs_poc:	Internal reference buffers picture order count
+> - * @ref_bufs_used:	Bitfield of used reference buffers
+>    * @ctrls:		V4L2 controls attached to a run
+>    * @num_tile_cols_allocated: number of allocated tiles
+>    * @use_compression:	use reference buffer compression
+> @@ -158,10 +153,7 @@ struct hantro_hevc_dec_hw_ctx {
+>   	struct hantro_aux_buf tile_filter;
+>   	struct hantro_aux_buf tile_sao;
+>   	struct hantro_aux_buf tile_bsd;
+> -	struct hantro_aux_buf ref_bufs[NUM_REF_PICTURES];
+>   	struct hantro_aux_buf scaling_lists;
+> -	s32 ref_bufs_poc[NUM_REF_PICTURES];
+> -	u32 ref_bufs_used;
+>   	struct hantro_hevc_dec_ctrls ctrls;
+>   	unsigned int num_tile_cols_allocated;
+>   	bool use_compression;
+> @@ -454,9 +446,6 @@ int hantro_hevc_dec_init(struct hantro_ctx *ctx);
+>   void hantro_hevc_dec_exit(struct hantro_ctx *ctx);
+>   int hantro_g2_hevc_dec_run(struct hantro_ctx *ctx);
+>   int hantro_hevc_dec_prepare_run(struct hantro_ctx *ctx);
+> -void hantro_hevc_ref_init(struct hantro_ctx *ctx);
+> -dma_addr_t hantro_hevc_get_ref_buf(struct hantro_ctx *ctx, s32 poc);
+> -int hantro_hevc_add_ref_buf(struct hantro_ctx *ctx, int poc, dma_addr_t addr);
+>   
+>   int rockchip_vpu981_av1_dec_init(struct hantro_ctx *ctx);
+>   void rockchip_vpu981_av1_dec_exit(struct hantro_ctx *ctx);
+>
+> ---
+> base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
+> change-id: 20261129-hantro-hevc-ref-ts-71638230c181
+>
+> Best regards,
+> --
+> Arun Iyengar <aiyengar1990@gmail.com>
