@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100612;
-	b=ZLCT7sjgVj+Yo9fUWvXquyVFqKMXpFqbVVVCQsU0KunOdcZopUeEh94yCwHyfEN6ob69
-	 KCWXbwOQUtR3JEKiGOG1KE+0EIPhRyz6IQAh8iVs9iIV50nbjgWeRNcxaZpq6vm21X7+/
-	 zY5WhFSnItF752ku/8D5uO3FU6bbxyd4/O3+qUCGH0XAUQozXZIufsYOjHyfq/KqP/0Gd
-	 /nhPFNwKg784Y5OKcdJ1DzfwST3htApvH6o64eIM/8rxx7Y1MEbwjAcHk+oS5Mdfpv7Zs
-	 r10pmUz1NTEbaEFmXFXJ+Er1OSdBzHpUSPUrvsdAKE57AkLGPV7sps+1EzHi2+01qTA==
+	t=1796100842;
+	b=Iat6lz4ReBvuHVrTzCvvXlngbtQucRl54w78NtCU8n2ms5xfQhs/S/m0z+pHFxKUKNKN
+	 2QJtD6M1h1cOs2//8QiogovKCcCIWKQMoNToZTHDCVV47OnVIxjux9su6OGu2t0zP3nWY
+	 ye3fuA0igKP48hQ3Emiig8tfYZmGalvVKYvWRypWCQKzRmdkKXWO1GcX9yZGe/kJItoLS
+	 HvtK+CBnxtSmDJX92SbPftUWGQQ8qmLbLcg8X4WehOpbw34gj8tZBN/nf+MHu4A2iBfHg
+	 zh+9muOTOyNEEQf0LBD+4OPfLYa18N7ElwEKf1kafDTSZaBK2O9RO6+IAhkGnKSH+QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100612;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=SYxW4dHrNkJqnmDL1hbr5mxfcfuFNr+PTeqC6BvF4aM=;
-	b=F/qYjxzMVivUv5KvPKDqxmNum0csrQ9AZvPvJtxlPehJSUwveItxqA9vp3uNUQSgnBwN
-	 v8G9Jse+q+amny+4meTFmPMsS6r3RRb0VYYKpTCOIgYVquuSIg3aI57cSmNHi1PNOQRCB
-	 trODir5ZRVJcl0kCmdV3WrYL+QKalHOCDyGsa5JX9K21LOGZImjdiU+crtmuTSv4ZLo6R
-	 adQDQgxyMV63ZLJlkcUyw4jnbDAE6MeaQCC3bR1JFWknTUmeKm5qKmwIdsyasgPOObbBh
-	 xK7mlZdhjCEBS/q3Qn8jc5qb/BULnaiXg1DKgiH2Y+AyLCWfijI/z4yE42JUOau/2Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PcmBnwjNgo6uxz2C3Lhfmh/dqWSohlQp30+QVOBhg+E=;
+	b=Ij/+tyGkUpKc35XOZLPOFWdJJSAV82lI8UCunATCeFWaDnrHsBKjNkHHJkej0+J9bKRS
+	 xvKAhaEQwiP0MikdIbcqX3h8/Md4kz0CITYnN9d4lyR2ySh2eISY0b8XfeYO/v7cJDWlm
+	 AJ1qFxyQhh16IIKGN5JNPyF9A4jjcmlg5AYxPZizlMzWGLBhcVf+T4DgSpv2qrLWUGa+q
+	 oJSGAIDdZc2i7DqA2c1aKN5fFi4yghDaTlcWJBlJ3WLSheZH8Uqu0NfL+j9TDkZ3LHGOD
+	 TVToXL7hp0lER7N6go1XOTVROvGY90qE+ks2r51js9S/crSct57+i3/il7sw5+avHQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LKvsIchD;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1170606A31A;
-	Tue,  1 Dec 2026 04:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1170606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0;
+	arc=none smtp.remote-ip=91.218.175.146
+Received: from mta0.migadu.com (out-146.mta0.migadu.com [91.218.175.146])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B50D606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 04:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B50D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LKvsIchD
-Received: from [192.168.1.70] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id F08FC20B7166;
-	Mon, 30 Nov 2026 20:49:59 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F08FC20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796100603;
-	bh=SYxW4dHrNkJqnmDL1hbr5mxfcfuFNr+PTeqC6BvF4aM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LKvsIchD96562D5+jeZqDgw5g2KlBuXV4NHpzI8LJuCUOqDJKInctBtcKIedimK8M
-	 TvbqUHO/2zoUnmUJdPvNeJN2JixJwnm8LXgX8AiNUSpbCVIhDg0gW2A6t75u6hfikX
-	 rpQQWPG1z37vtdz3Zv71G2TbZ3gKAFk+Hd2Z+DaQ=
-Message-ID: <3c137b2f-6111-44b1-b664-0044b6310d4a@linux.microsoft.com>
-Date: Tue, 1 Dec 2026 10:20:03 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EBm1AXA0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=YPFPU8IPTgMhElvMN6TvUtEmrt3gDDpnQexK1sMg1i8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796100839; v=1; x=1796705639;
+ b=EBm1AXA0NSiJkMeoUycz5P/gd2s9N7TLhoWawdrSMN6XqzZQA9y8jXpuvBmDx/6nL+vzHMWh
+ 4SCF2kPqCvdod17N+/9lVEplx8pND4Ke093rmndm/kleqAejau5k5USAV4U+7N/qh+AjIVoIQ5C
+ neZE+f53Sadb4RZ1frTJHTvI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5876d417eb850abe;
+	Tue, 01 Dec 2026 04:53:58 +0000
+X-Mizu-Trace-ID: 5876d417eb850abe
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e7ef0930-f64a-448f-a8d6-ef5ef12813ad@linux.dev>
+Date: Mon, 30 Nov 2026 20:53:55 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,57 +59,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Christoph Hellwig <hch@lst.de>
-Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Oscar Salvador
- <osalvador@suse.de>, Logan Gunthorpe <logang@deltatee.com>,
- Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
- linux-block@vger.kernel.org, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20261130131814.GD29203@lst.de>
- <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
+ pages
+To: Andrew Stellman <bugs@stellman-greene.com>,
+ Zhu Yanjun <zyjzyj2000@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261128140840.59003-1-bugs@stellman-greene.com>
+ <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
+ <20261129001904.79077-1-bugs@stellman-greene.com>
+ <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
+ <20261129135306.80838-1-bugs@stellman-greene.com>
+ <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
+ <20261130041003.16909-1-bugs@stellman-greene.com>
+ <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
+ <20261130221231.76622-1-bugs@stellman-greene.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261130221231.76622-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
+在 2026/11/30 14:12, Andrew Stellman 写道:
+> On Sun, Nov 29, 2026 at 08:57:43PM -0800, Zhu Yanjun wrote:
+>> In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
+> I ran it to check, this time with no page-size hook. In one arm64 QEMU
+> guest on mainline 7.4-rc5 with 64 KiB pages and KASAN, I connected the
+> NVMe/RDMA host to an nvmet-rdma target over rxe. The only test change
+> was a pr_info in rxe_map_mr_sg(), and during direct I/O it logged
+> mr_page_size=4096 and PAGE_SIZE=65536.
+>
+> With a 512-byte-sector namespace and eight scattered iovecs, reading
+> the data back failed at the first byte of the second iovec in each of
+> three ten-round runs. With this patch applied, all ten rounds passed
+> in each of three runs, and going back to the unpatched module brought
+> the same failure back. Aligned 4 KiB I/O passed with both.
+>
+> So on this path the MR page size isn't PAGE_SIZE, and without this
+> patch the data read back is wrong.
 
-On 11/30/2026 6:57 PM, David Hildenbrand (Arm) wrote:
-> On 11/30/26 14:18, Christoph Hellwig wrote:
->> On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
->>> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->>> quite clear. In memremap.h it's a bit weird.
->>>
->>> If this is all about bios, I'd squeeze that into the filename and make it
->>> clearer for *what* they are compatible.
+Interesting. Would you like to add logs to check if the returned value 
+of the function mr_page_size is changed?
+
+Based on your commit, we just need to compare PAGE_SIZE with mr_page_size.
+
++        unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
++                       mr_page_size(mr)) - page_offset;
+
+Thanks a lot.
+
+Yanjun Zhu
+
+>
+>> If you intend to support different page_size values in rxe, patches
+>> implementing that feature would be very welcome.
 >>
->> This is not about bios at all.  And despite the extremely misleading
->> subject it also has nothing to do with direct I/O at all.  Fundamentally
->> is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
->> pages can't be mapped in the same IOMMU transaction.
-> 
-> Okay, then let's capture that in the comment and ideally the the function name.
-> 
+>>  From my perspective, however, the current patch does not yet actually
+>> deliver that capability.
+> The patch isn't trying to add support for another page size.
+> rxe_map_mr_sg() already accepts the 4 KiB MR pages nvme-rdma asks for
+> on this kernel, as the log above shows, and the patch fixes the copy
+> for that case.
+>
+> I can send you the test program, setup scripts and logs off-list if
+> you'd like to run it.
+>
+> Andrew
 
-Thanks. I'll rename the helper to zone_device_pages_dma_compatible() and
-update the kernel-doc to explain which pages can be DMA-mapped
-together and why.
+-- 
+Best Regards,
+Yanjun.Zhu
 
-I'll use the subject:
-
-     iov_iter: Allow DMA-compatible device pages in bvec extraction
-
-I'll also update the commit message accordingly, keeping direct I/O as
-the example of the failure.
-
-Regards,
-Naman
