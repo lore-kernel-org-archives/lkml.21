@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137968;
-	b=Y4A7Th/WVkVLXPDFt7Q2dDAMzHCW3oHJf6dEfe+gq/4SoZvWImUdPZcJ3UPlqNYueixA
-	 VwnI2UKgpWN/AMi+26e8HmxmfpOTRj3yi69mSoCaxoL0stWkbMTI5hUtmiPMKwnY8MvyO
-	 sSQH0sdG6vEJAkMxygAXEtA4hic7/WmM+h8vpGSkn0Rlub73NEmIYOnytqTWpfaLbjz/u
-	 29aEefT5kiggbrH6qRM53tWAX13eBrBiQ+zqONdu3AFCQMHLnpX4eyK8uhklFKhBgrxDC
-	 rCZZZa8jsVRYlhj0WuLiKFsS1M7izJR/XK0rip4wlFnlKakTa66rzl2YXEhe+AStKWQ==
+	t=1796138001;
+	b=ebQr5IJsBV8965bQqwaLizt8+fgf4GkIR3YBWnHCxI1TTfSssIDMZsDaXUY9mxRMd8f9
+	 Rhw6zkVOP8RfQaMi7P99pzbwUreLSjNtL90VmFfIyR9nOtKd0sUhI31FOcsSZ5R7KzA5U
+	 MHsyJIlZFwaZZpME5//VF03mfVdCh0WxuyE77i1oQ1uwFMdu4H8xOO7Yleum648PeqS9e
+	 UOOWgeyHxW7+UrEOU5kUB7sglR0KpeWuPUW3/KnHIRq16PCwpeVGnSKtdhrI3+uiTHzWS
+	 RqJg+59SiSrdhWzQDt+2wzICUqZbHQNeMTYUk4RGU2LivRbLkDRT87qJ7rtvuxJStaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137968;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R5Z0WegIUlvRlEJDEYg34cXciTzgIF2apFyJcdO9dj8=;
-	b=NqgmyzYx6AuI0ggrZa2JYT5m4KPijukpqc3aVQ8lj2PjquoROEJQvf2ukptXk0DZC6NM
-	 0/Kp71JJ7JqkVhFRf/FtK/BVZWz39WV8HiAcAshO9KDRhO3aBeTXIh1PaZrow4WH/6oA8
-	 3qqTo5fMoVi6I2dVnL14ptRMBEv2PUIRDtt4q/0QjHluz69dEuwGDXKC645Rnl//HAvcH
-	 OOv0DRP6h9AY1SPWCjSfgkAmwzgNBMke6Dn1GGWCcKBiQ7Lp8o3C2j74X1cpYxxRROriu
-	 YOL3wq/faZNJ+zFmJowc7rq/EaCBMK9/QSDSzK/7sYlZd6u895xZGHb6doD7cWIc1ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138001;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=z2SCCsxhA6bek8eIVMiBEZZWhOh8VTLza8AMaPAYALE=;
+	b=1VB4vvW/xaP0sLNwYQcqzXlXsttxaaGx6x2OcfzStSyy3dEqb3RLRpQgCChCNA6eT8f4
+	 5I7/AWY/ItXlpg6xEuA1gr7ytBkuuloQ80vvWoRoMuB7fU6YJ9zoxSurfvIlhRs0QT2xl
+	 RjwKC5kUxIIeb3dm6/S6ymzI7ghaq4BbZ5kOYHk7DyVfWHymPDd7cCG5ug8nvURTPDLc2
+	 J9kMQ8vF8G+LcG01Bt+1lvcu2b/XI2ygb9r9S+jdahnaTMD0Cfy2vm8pWDIJo/TL0wM39
+	 WMOIFizppU1r3CUNORFgADvpGStHkJScJyY5xWEPJcEu12PjwChUIHy/WC/tC2ykJ5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2 header.b=ACflLO5I;
-	arc=none smtp.remote-ip=79.135.106.96
-Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fTcJH6NM;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D8F606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80C2606A330
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A80C2606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2 header.b=ACflLO5I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2; t=1796137965;
-	x=1796397165; bh=R5Z0WegIUlvRlEJDEYg34cXciTzgIF2apFyJcdO9dj8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ACflLO5II8jlZLLxDRvN6wtum8KpyjGiEabLWbiFzBKdaaGcpvBRZPUjdk+FMZomN
-	 +rimMOBnMPtGeothLXDUKPQJLCW+WHYAt6wWt5Z/+N3T82zcGb2IjmhCHLPR8Qbqk1
-	 QVMcG2NVMuwiUFWQdf7ssstVF4gTzzhMzzT9vlaE7MBiTq/TC8AS/lwUJiD2jfD6h+
-	 SatbyIYghZrmL+KlwkrFk4o1BneZ398C9v5g8k8feuR0aXq4MjgAxGCwlGWYeEo9vx
-	 2bv6VNr3F6WNOtnKKPwcxowNe7dv9uFUrEnDdtU4A8+9JhPxoowzbVJZbXtel/8dy0
-	 W1JfinQ+EzKdQ==
-Date: Tue, 01 Dec 2026 15:12:41 +0000
-To: Luka Gejak <luka.gejak@linux.dev>
-From: Ahmet Zeren <niko3x@proton.me>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>, Martin <martin@rfdeck.de>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 1/2] wifi: rtw88: use the rate, bandwidth and GI of injected frames
-Message-ID: <_-jqafj9upA_HGgDB7W69DAhBDhHL5LZsPmEyBUIiKcAj8ZjOz87zHROwhuzaO_fpMHK5F3n2Cs4fjwYGhOtvv3yPm0WDbx4mtyCKFuTUF8=@proton.me>
-In-Reply-To: <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-1-d79a5bd7f7b5@proton.me> <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev>
-Feedback-ID: 201311995:user:proton
-X-Pm-Message-ID: 3a322e4251be1fbbaa17bef243fa8548202b8a02
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=fTcJH6NM
+Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 45E98C0F42;
+	Tue,  1 Dec 2026 15:13:18 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id AB54917;
+	Tue,  1 Dec 2026 15:13:15 +0000 (UTC)
+Date: Tue, 1 Dec 2026 10:13:14 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andy
+ Shevchenko <andriy.shevchenko@linux.intel.com>, Randy Dunlap
+ <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH] seq_buf: avoid clang section mismatch from
+ seq_buf_terminate optimization
+Message-ID: <20261201101314.233335f6@gandalf.local.home>
+In-Reply-To: <20261201090627.699022-1-arnd@kernel.org>
+References: <20261201090627.699022-1-arnd@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,24 +64,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: AB54917
+X-Stat-Signature: mu9x611nueteqas3483g4g78fjbt58e5
+X-Rspamd-Server: rspamout02
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18djR0T2teYFOwWga68Sdc9uoTgrEUljws=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=z2SCCsxhA6bek8eIVMiBEZZWhOh8VTLza8AMaPAYALE=; b=fTcJH6NMU4c+ZimlXRA4GmHcnQv/w4omqnFLbdHsPlwEItEC7XU/KCTA6PGZ3o+mwQpP264Yk/thcXJpg+O5xxolqKO+kI5imH/A0eRC4jq6egBUUIVpPgrE8vFmIZLnsYg4WXrar48QritO64qR3rmmplS/yeUCx/5cRW5qG7M=
+X-HE-Tag: 1796137995-798320
+X-HE-Meta: U2FsdGVkX1/tv7FU+STeR8arp4CyB+syW+9YWi30K/80NNBYQ2hfio/zU+whBA8byQAVvJvlZCBawBuiz4WVlMqcaYrAVzdU9B2ioHUYKtXyA3F8FnM7z98TcKlO3K9zmDqAvUrVCDaqZXXYq/nWakne6c70V+y3gp7t+YEhWQl2ESl2W44wkt71WCyPgFkS52qeEGnvNRJNMu5bLKilM0cfokViXS4zs4yeV4UvAnqGCyJn7g05qf1ua2HiLkZMtgZF72i9ZA6Q0602uFRHv0VUCiB2ToJVqRJGNi3lJ8eHDiCTE1Wd0E37SnLyudPDCY9TWGBC/fPNY76Y7QlRgiAlK+sSo5UdybmYqyZLx2/yGbanrCNf3Q==
 
-Hi Luka,
+On Tue,  1 Dec 2026 10:06:16 +0100
+Arnd Bergmann <arnd@kernel.org> wrote:
 
-> As far as I can see, the mac80211 parser already accepts VHT MCS9 at
-> 20 MHz with one stream. It checks the VHT map, which advertises MCS9
-> without specifying widths. That combination is invalid in 802.11ac.
+> From: Arnd Bergmann <arnd@arndb.de>
+> 
+> I observed clang-21 create a specialized version of seq_buf_terminate()
 
-Yes. I'll send a separate mac80211 patch so that
-ieee80211_parse_tx_radiotap() also rejects the MCS, NSS and bandwidth
-combinations that 802.11ac doesn't allow, like
-minstrel_get_valid_vht_rates() does.
+The above line denotes what kind of bug this is. Clang is creating a
+"specialized version"!
 
-Thanks,
-Ahmet
+> that hardcodes the 'bootup_event_seq' argument since all callers pass
+> the same one. Since seq_buf_terminate is not marked __init, it does
+> not get inlined into the caller if that is __init, but the __initdata
+> argument does get referenced from the specialized version, causing a
+> section mismatch warning:
+> 
+> WARNING: modpost: vmlinux: section mismatch in reference: __seq_buf_terminate+0x13 (section: .text) -> bootup_event_seq (section: .init.data)
+> WARNING: modpost: vmlinux: section mismatch in reference: seq_buf_terminate+0xda (section: .text) -> bootup_event_seq (section: .init.data)
+> ERROR: modpost: Section mismatches detected.
+> Set CONFIG_SECTION_MISMATCH_WARN_ONLY=y to allow them.
+> 
+> I'm unsure whether this should be considered a bug in clang or the
+> kernel, or what the best workaround is. The two options I considered
+> are:
+
+It's definitely a bug in clang. If it created a specialized version of a
+function and that version is now causing section mismatches, that's a bug
+in the compiler. The kernel did nothing wrong.
+
+> 
+>  - mark bootup_event_seq as non-__initdata to avoid this one instance,
+>    slightly pessimizing this the runtime memory usage and possibly having
+>    the same situation elsewhere
+> 
+>  - mark all three functions in the call chain as __always_inline, forcing
+>    an inlining decision that the compiler would perhaps not make, but
+>    preventing other instances of this issue as well.
+> 
+> This is the second option.
+> 
+> Fixes: 7b8cd26b6aab ("seq_buf: Mark a seq_buf overflowed when terminating it loses a byte")
+
+This doesn't fix that commit. It is a workaround to a clang bug.
+
+I really don't think this should be fixed in the kernel.
+
+-- Steve
 
 
+> Link: https://lore.kernel.org/all/20261118171346.FH6VoALE-lkp@intel.com/
+> Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+> ---
+>  include/linux/seq_buf.h | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/seq_buf.h b/include/linux/seq_buf.h
+> index 6b915c67d235..43bc067c82cf 100644
+> --- a/include/linux/seq_buf.h
+> +++ b/include/linux/seq_buf.h
+> @@ -74,7 +74,7 @@ seq_buf_has_overflowed(struct seq_buf *s)
+>   * seq_buf_str() terminates it, so clear whatever was not written: a writer
+>   * sets len to how much it filled, and anything past that was never adopted.
+>   */
+> -static inline void
+> +static __always_inline void
+>  seq_buf_set_overflow(struct seq_buf *s)
+>  {
+>  	if (s->len < s->size)
+> @@ -134,7 +134,7 @@ static inline unsigned int seq_buf_used(struct seq_buf *s)
+>   *
+>   * Returns: the offset of the NUL.
+>   */
+> -static inline size_t __seq_buf_terminate(struct seq_buf *s)
+> +static __always_inline size_t __seq_buf_terminate(struct seq_buf *s)
+>  {
+>  	size_t end;
+>  
+> @@ -240,7 +240,7 @@ static inline size_t seq_buf_strlen(struct seq_buf *s)
+>   * After this function is called, s->buffer is safe to use
+>   * in string operations.
+>   */
+> -static inline void seq_buf_terminate(struct seq_buf *s)
+> +static __always_inline void seq_buf_terminate(struct seq_buf *s)
+>  {
+>  	if (s->size == 0)
+>  		return;
 
-
-Sent with Proton Mail secure email.
