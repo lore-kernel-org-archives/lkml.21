@@ -1,78 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141542;
-	b=XP2HwB7Ikh08iTZ4egbPxCPi5+05mf0IaFu2Ew259DpTP8FlAOj+72F80TXB8x/IpSPL
-	 uuWznfFMDmavwIiWlRJE2UgHVofYLlfgXYqPKT/e3kLPj+q0eSCatkmWsj/VnOJbDpYsU
-	 AXM6vry2Adfvmb+YmXK2pcQvVS2NVwXTYJVlhHot0jNwJTrnItFfjFfNJQKL9MhjWezq8
-	 QzFQEbGGSdr33jmP4lWyVYeJWP/tdxVLOt+FqMN2BAAC3hTGYlO7V5AyZfntZ2CDhuYkb
-	 4vZf6IoZ6gmpsFeEfRKObOoWNI0fAa56wH5Ospx0P33zsu2QvjiW//5DBpYVFoNhsBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141542;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=AlK9mU18h64oDDVsLZamFc+bKCBXaeFro4+0+5uXomcRjO3lSxB8mx+JngH2TfcIky/g
-	 tLQ5x3xxQ9nb+IqZH3P9TkSup0bSw+1EpBxdHOGe4DqYcRFRWnxjSg/i78hGeE7EPrgM0
-	 s07JH+aor3bVBFxQklo56LxX92e4Q6ew/js1z+jsttgBeJ8cilVIrTCXXX5ZyYcDSk6km
-	 3te3SBUn6laaJ40oPMMN1vDPXOl9/z/avA2MSmiqk8HJUKKwsupuwvk9TgGLD7PJdVXlx
-	 2UUVO+5PAyOCplEJKDZ1VNrfwj6IfnAFT6QnNbUWERbqb4wpJBv2B1Sy9lqTZ2Rj3Rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141574;
+	b=KTQSLVwgZAZP+9QPbHUzF2DBdhQ0n/l2iWoRJ12phNGLq8b3NEQp9osXTrPytgtpg1IJ
+	 ZOul6WDghm7jvK5CBHXGcR7J1BNWmxI0uqvKiCFpbuP3soIx8Vr14xUnPhwE1vKstq4yB
+	 OHuug8gRDJ3LxejyMO1DkxcSZJb3Tdsao+QhGtyQZOTYn3LH8R9WdbIDeRzUisbV57FD7
+	 E9RigXoj+FQQWNvgFkK0XULEY6/3Bn1OLquJRPxPGkcn80Nwju2cVxjikEp6UWm6NOHPh
+	 pY3JlUtSy6Yaj7H4flPXkI7V5YH+CbMLsp6AugtU+oholR1l5jQ8IhU9LE0+WIsg+HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141574;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eYOcz1bEzsm1mEO+PmR+qNJMET0jAR8Q9z15vERMi5Q=;
+	b=gqqKh6p0r1SerEs+K55BxG+bVDUF1WXQFZI4bBgRbkG2IV5oB4xjwI4kDy+mms7/k2Pu
+	 Iw870MxIHPbGhwE4NkS57oeMQdwL/znSKtxusGUA1U/AJ+OwIA2T1M9+fkHS36g/jB295
+	 X4Lu9Y59iaErikowMuGGYY6rjOW8K8x9Z7rHCCeOvENn7XA1Cx3jTQlskAkD1Gc/01Nq3
+	 2FLnAWdKz0CeVwmnXeC5EbQcBeZhaaEJg1gfLfLn33rHGkFe5mjQVkUNEIxkVVU/nhKs7
+	 9nkJ3A6dDBcC7BzRGupLr3IpCLO+5nR2nMLPxiufP24PYPePyYfpG5/j5rgb8wxsFag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6uDL2m;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B827A606A31A;
-	Tue,  1 Dec 2026 16:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CC2606A31A;
+	Tue,  1 Dec 2026 16:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796141542;
-	b=PwRAscBE6r8KTFmXYlA7wtdf+8BPFRt4ALG8Y/iOfZHZT/J4aA+0IzRkrdShlNqf6fba
-	 3a9D9A8tEouD2A8lQRRyUjPiDDugn9RrKvxX1/R5buQg5xMFH+YqDUhkkKCIzzz8yelxX
-	 QCYYMsFYkdPkScUQ7HFCqdIOvYee1wSiaifG/gxDJKxzE9LVok5w70SxiQJBJlSU0wmNU
-	 Ft4aozhcuDgrj5vGo696YlfX6RArh7jRAE9D7vOVniewnTCeBtQKpVLjpmwemblCj4etJ
-	 D8QP8u/jEuCu1/BUxUo4J6UB6g8D1Fqg9Yo7CpuxwixKHwXDJApvnI9dJbgMQExhIjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796141542;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=bD/erm60haZ6rJ9s18uFrF1GweH/1Hip9qsfsQt4eAhYpFWDCQiBkWLa5YX20vWC/7n+
-	 fZu/4K7qnCtCEpj6gZaStL38qDbsDZUP5f1GhUJ/5dm1ssluF0WOWWvOzDp86kA5ooxaR
-	 gZBgN62bZWMJhgPIkW6T3kyuVSfceULYRV+8Ogt6jpGakF2JgZzk/YyngLKK/llIDkxU9
-	 7RMtCKwkVvwd285gDZQGp0ioFFTS9TNDhwKQQ2eVwxpfouhmsX52XtFRy8DhTwvgDby9T
-	 9y8Wk7HD0p0bJWr4zxqL69xgfG5VxfiAQetqMkPF3wm3K3UObL6z7Q64BFCRpghlHvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE6AF1F000C1;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6uDL2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A1B1F00897;
+	Tue,  1 Dec 2026 16:12:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141542;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DwKTbu2x7JDwcxeHvZ0aQHlinwl6CisET7vR2jEVsbR+akt6Zkn+D5W4cArhVjiNI
-	 zKb576mGWTv/83/15kXvAY1FpO5qDMqQ9grHbUhlHLCGLTMBiIhNuj+R9a/8Tv5A5f
-	 iQctiCBL+Ey2yFBhlrMkleHTQztZ/HF6xX0ReeIXzQhB/2ALs5tO/j1GNaSV5KMUOW
-	 QENZ1nNkcIH9HvKPeDoMW0FDEFVXWKMgbiMJdeP7HggoJydUSiMT46vJ4+dmYToSR5
-	 YB/RuPlmY00stP1QoN1q4uSOnbVwY16DMCOl2oMKTkpkhmPghzkpP047u1vJbhABc3
-	 oOqR6RgBV5ZqA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 761824EE9A;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
-From: Justin Oberdorf via B4 Relay <devnull+joberdorf.ddn.com@kernel.org>
-Date: Tue, 01 Dec 2026 11:12:18 -0500
-Subject: [PATCH] fuse: io-uring: end the request of a pending send on abort
+	s=k20260515; t=1796141573;
+	bh=eYOcz1bEzsm1mEO+PmR+qNJMET0jAR8Q9z15vERMi5Q=;
+	h=From:Date:Subject:To:Cc;
+	b=TM6uDL2mnSpp95TQoFsiIG09BvUssH84CR3svdz4OHPOwPeYO1WjXVUVhq3xV+bh2
+	 7RcJl7ljXjPTvp6cpuLR7A3T8DblER9/NeX2YjVCeaXPBzo3skYyIR5MGx2ydERE1g
+	 6qwKstSyb3pUqrkYkY7Xy9Ks8ouj8+kkYdXNztZrdQUYKcgzNMy40qqIyIusxRP9yk
+	 u5vwh3QlAz4McNZpH0VHScKpkkmDLh/hdW+97gpo5lysbRCPnYYl4wzP46Q4zQG3kn
+	 boxXX+AxdVtf+hEqMmrgfOPm/IQUstpXbyNRRzUlMCxmr4D3467MqrUa7Y6lxcRNRj
+	 6wuluHPQFmnJQ==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+Date: Tue, 01 Dec 2026 17:08:45 +0100
+Subject: [PATCH v4] fault-inject: rust: add a Rust API for fault-injection
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,281 +53,330 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJ7aKxXsW4gPYHx0UhM9SYE
- O5u0dXLt3k7GVRgdOt2UrzFZCkN7tJReg5lBktuJt/74HzveKoGripl5mFcdOMVJZ+yVs4pRBc
- RryEnao9VMcnn978//rY6vpC2c0rH8QX+dy6VgQAAAA==
-X-Change-ID: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
-To: Bernd Schubert <bernd@bsbernd.com>, 
- Joanne Koong <joannelkoong@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
- Pavel Begunkov <asml.silence@gmail.com>, Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, 
- Bernd Schubert <bschubert@ddn.com>, fuse-devel@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Justin Oberdorf <joberdorf@ddn.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141539; l=9850;
- i=joberdorf@ddn.com; s=20261201; h=from:subject:message-id;
- bh=M0Zf7jdrGNwDkIzMSPBXrsgRtCgPBfzP8SWSXlkW5y0=;
- b=dGUslD4AU4wgRne44s76K1f2HPSeIISaoGlkn0W3mNTbL+9v7LhZ+AMcRoHGQ2aPuszo+0ZMv
- Cl8s/7TSKlWDZQAujtf0WdtXV3dAHf1p4Gg5FR0+kP4zTqRodAe/pYC
-X-Developer-Key: i=joberdorf@ddn.com; a=ed25519;
- pk=OHc7Su6VhkuLCfrOiCyRlRtlCwAhd27REBDw2juhdE0=
-X-Endpoint-Received: by B4 Relay for joberdorf@ddn.com/20261201 with
- auth_id=1713
-X-Original-From: Justin Oberdorf <joberdorf@ddn.com>
-Reply-To: joberdorf@ddn.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-rust-fault-inject-v4-1-ebe48c72cc34@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAA3xDmsC/33P307DIBiH4VtpOJaFf2Vdj7wP4wF8fHToViZQo
+ ll679Y2mRoXD38kPC9cScYUMJO+uZKENeQQx2Woh4bA0YwD0uCWTQQTmgne0jTlQr2ZToWG8QW
+ hUAtaeM462TJBlnuXhD68r+bT87YTvk0LXbZDYk1GCvF8DqVv6n6naAJOfib75haEOPow+EyBO
+ tzCQ4rTJVPrLDNKaSmN7qsiX7FjyCWmj/U/la+1f55eOeVUI6j2ALYFsI+vmEY87WIaVq6Kb0K
+ zu4RYCGP8Yd91nQQQfwh5Izjn8h4hF8J11gnFvBAOfhHzPH8CYzCBJqYBAAA=
+X-Change-ID: 20260215-rust-fault-inject-bc62f1083502
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Akinobu Mita <akinobu.mita@gmail.com>, 
+ Andreas Hindborg <a.hindborg@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13509;
+ i=a.hindborg@kernel.org; h=from:subject:message-id;
+ bh=6EBtM03JM8nV4VEYHD1jJiuCh7D6CmbevmuPJslYWtA=;
+ b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrDvEQeII7r/61PJOWLQOsZY5kksawTuk+30kFU
+ l7iws4FuA2JAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCaw7xEAAKCRD6UCkIqsW9
+ 0HRaD/0ZEfI4tmAYl3lbwS5QTXjaO8F93QzYgO4p+1xlntxXjo8VGkBw+Fnt8q3Ys4fCgcuhmpB
+ XCyR2l3XzohkPEFSsfdminYP3+41zcNl12pXV1+3LH/LRQb2vjs3kQZcwKVohgm5eLXBTy1VpAA
+ NXI7bkziJnB9JlzXzOdFr2q0nMs3p4IDFpMt2c/c12HVNlJdpVQk0yJmhK/+rH25WCkNOX8qq1T
+ k7dLCMMYI+C3YN20MTfYVlouAI6oRDkOj5Z8iFwAs8rSGe/Hx9rf6JTvw0gtwuHsSj8sap0RaTT
+ 7MPVYVIcrGykPMuJaSHzlbR7eSXJVaMwU4Gp5ZHjarGXSVKVJYqBSDOliHT7tXApxNUuik7WVHc
+ TcToVLsqNxAA2p/MDsGj5AoY87EHHwY16kxY29JN4uqgmB/rYraOqU2pU98wnjjQcDhm8YetHtM
+ TscVPRPNJ0MuPRED9WC3WsmYfIB1btPihhHfLSWYdprVS9Sw5E4/hZvyX8n1FMh1wL+cfsPIzje
+ 32a8tYaMQ/qxZvcKZ3O3U9PzboFKCNBnobYqouwVwucIg68mUIdqdQMpvuhgFwp8/eHa9zSRolp
+ zx4QHL55vg7KH+UeV2/DfiK3BmrvALGitrYh5zrUeNjmG9q9nWoGJnTXXPQRAHKyJ4yFkqLgeNL
+ BQBUdUBocuylnLw==
+X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
+ fpr=3108C10F46872E248D1FB221376EB100563EF7A7
 
-From: Justin Oberdorf <joberdorf@ddn.com>
+Add a way for Rust code to create fault-injection control points. The
+control points can be attached to a configfs tree as default groups and
+controlled from user space. On the kernel side, provide a `should_fail`
+method to query if an operation should fail.
 
-When a request is queued through io-uring and a ring entry is available,
-fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-request to the entry and dispatches the send as task work in the server's
-task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-task work runs, the entry sits on ent_w_req_queue and the request is on no
-list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-into fpq->processing only by fuse_uring_send()).
-
-A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-debugger. That is exactly the server the request timeout is there for, and
-fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-on ent_w_req_queue) and aborts the connection. But the abort ends nothing
-for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
-fuse_uring_teardown_entries() handles only ent_in_userspace and
-ent_avail_queue. The caller stays in request_wait_answer() until the server
-is continued or killed, and fuse_uring_async_stop_queues() logs
-" ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
-every entry available, so this is the common shape of a frozen server, and
-the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
-is sync(2): one stopped server pins every host-wide sync in D state. The
-classic /dev/fuse transport leaves such a request on fiq->pending, which
-the abort ends.
-
-Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
-queues run in the multi-threaded loop) and the timeout from the sysctl, so
-no server option is involved:
-
-  echo 10 > /proc/sys/fs/fuse/default_request_timeout
-  passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
-  cat /mnt/x/file          # the ring serves
-  kill -STOP $!
-  stat /mnt/x/file         # from another shell
-
-v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
-" ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
-frees it - 45 s later in the run traced here. ftrace of that run:
-fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
-timeout work 15 s later, and the queue-5 thread's
-fuse_uring_send_in_task only after SIGCONT. With this patch the stat
-returns ECONNABORTED 15 s after it was issued (the timeout plus one check
-period), the server still stopped. Our own server, which negotiates the
-timeout at INIT, showed the same with sync(2) as the caller.
-
-Fix it in two halves that hand the entry over under the queue lock:
-
- - Entries dispatched to task work get a state of their own,
-   FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
-   dispatching paths. The synchronous send in
-   fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
-   the server's own syscall.
-
- - fuse_uring_abort_end_requests() detaches and ends the requests of every
-   FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
-   fuse_req_queue). The entries stay for their task work.
-
- - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
-   claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
-   stopped queue, or on cancel, it releases the entry the way the cancel
-   branch did, ending the request only if the abort has not.
-
-ent_list_request_expired() tolerates an entry whose request the abort took
-(a concurrent fusectl abort can race the timeout check there).
-
-The entry's cmd still completes only when its task work runs, so
-fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
-server is what releases the ring, as before.
-
-Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-Cc: stable@vger.kernel.org
-Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
+Cc: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
-Single patch; the description is in the commit message.
+This patch is a dependency for the rust null block driver fault
+injection feature.
 ---
- fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
- fs/fuse/dev_uring_i.h |  6 ++++
- 2 files changed, 80 insertions(+), 15 deletions(-)
+Changes in v4:
+- Initialize the embedded `struct fault_attr` in `FaultConfig::new()` to
+  the values of C `FAULT_ATTR_INITIALIZER`, and initialize its ratelimit
+  state with `ratelimit_state_init()`. The attributes were left zeroed, so
+  the ratelimit lock was never initialized, and with
+  `CONFIG_FAULT_INJECTION_STACKTRACE_FILTER` enabled `should_fail()`
+  returned false until userspace wrote `require-end` (Sashiko).
+- Use the vertical import style (Sashiko).
+- Mark `FaultConfig::new()`, the `PinnedDrop` implementation and
+  `CDefaultGroup::group_ptr()` as `#[inline]` (Sashiko).
+- Link to v3: https://msgid.link/20261113-rust-fault-inject-v3-1-d8bd240f22dc@kernel.org
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index 460776cd69cd..874ea0c2a561 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- 	fuse_dev_end_requests(&req_list);
- }
- 
-+/*
-+ * End the requests of entries whose send is still pending as task work in
-+ * the server's task (fuse_uring_dispatch_ent). That task work does not run
-+ * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
-+ * the request timeout aborts the connection for - and nothing else would end
-+ * these requests: they are on no list, only reachable through their entry.
-+ * The entries stay for their task work, which finds the queue stopped and
-+ * releases them (fuse_uring_send_in_task).
-+ */
-+static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
-+{
-+	struct fuse_ring_ent *ent;
-+	struct fuse_req *req;
-+	LIST_HEAD(req_list);
+Changes in v3:
+- Sort the `fault-inject.h` include in `bindings_helper.h` (Miguel).
+- Use backticks for `FaultConfig` and `self` in code comments (Miguel).
+- Link to [`true`] in the `should_fail` rustdoc (Miguel).
+- Replace the stale `INVARIANT` comment that referred to a no longer
+  existing `ffi_init` call (Miguel).
+- Add a `PinnedDrop` for `FaultConfig` that releases the reference on the
+  embedded `struct config_item` acquired by `fault_config_init`. Nothing
+  released it before, so creating a `FaultConfig` and dropping it leaked
+  the resources configfs associated with the item, including the name
+  allocation for names of 20 bytes or more.
+- Implement `CDefaultGroup` as an unsafe trait, following the configfs
+  change, and document why `FaultConfig` meets the requirements.
+- Document the remaining `CDefaultGroup` safety requirement, that
+  the implementer never attaches the group itself.
+- Say what the `Send` and `Sync` impls rely on instead of claiming
+  that `struct fault_attr` applies internal synchronization.
+- Add an example for the module.
+- Link the module documentation to `UnattachedGroup` and
+  `Group::new`.
+- Gate the module on `FAULT_INJECTION_CONFIGFS` alone, merge the
+  two `impl FaultConfig` blocks and drop a `cast_mut`.
+- Link to v2: https://msgid.link/20260605-rust-fault-inject-v2-1-aaf978883cc2@kernel.org
+
+Changes in v2:
+- Mark `should_fail` as `#[inline]` (Gary).
+- Expand `should_fail` rustdoc to describe the `size` parameter,
+  including the negative-`size` replenish semantics, and link to the
+  fault injection documentation (Gary).
+- Link to v1: https://msgid.link/20260215-rust-fault-inject-v1-1-6ec459cb5ccb@kernel.org
+---
+ rust/bindings/bindings_helper.h |   1 +
+ rust/kernel/fault_injection.rs  | 186 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/lib.rs              |   2 +
+ 3 files changed, 189 insertions(+)
+
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..08a10a7214b0 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -58,6 +58,7 @@
+ #include <linux/dma-resv.h>
+ #include <linux/errname.h>
+ #include <linux/ethtool.h>
++#include <linux/fault-inject.h>
+ #include <linux/fdtable.h>
+ #include <linux/file.h>
+ #include <linux/firmware.h>
+diff --git a/rust/kernel/fault_injection.rs b/rust/kernel/fault_injection.rs
+new file mode 100644
+index 000000000000..4ae76787f1f9
+--- /dev/null
++++ b/rust/kernel/fault_injection.rs
+@@ -0,0 +1,186 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+	spin_lock(&queue->lock);
-+	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
-+		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
-+			continue;
++//! Fault injection capabilities infrastructure.
++//!
++//! This module provides a Rust API for the kernel fault injection framework. Fault injection allows
++//! simulation of failures in kernel code paths to test error handling.
++//!
++//! [`FaultConfig`] represents a fault injection control point that can be:
++//!
++//! - Attached to a configfs tree as a default group, allowing userspace control of fault injection
++//!   parameters. Wrap it in an [`UnattachedGroup`] and pass that to [`Group::new`].
++//! - Queried via [`FaultConfig::should_fail`] to determine if an operation should be simulated as
++//!   failing.
++//!
++//! Please see the [fault injection documentation] for details on configuring and using fault
++//! injection from userspace.
++//!
++//! C header: [`include/linux/fault-inject.h`](srctree/include/linux/fault-inject.h)
++//!
++//! # Examples
++//!
++//! ```
++//! use kernel::configfs::UnattachedGroup;
++//! use kernel::fault_injection::FaultConfig;
++//!
++//! // The token grants permission to attach the control point to a `configfs::Group` as a
++//! // default group. Pass it to `configfs::Group::new`.
++//! let control_point = UnattachedGroup::new(FaultConfig::new(c"timeout_inject"), GFP_KERNEL)?;
++//!
++//! // Keep a handle for querying the control point from the code path under test.
++//! let timeout_inject = control_point.clone_arc();
++//!
++//! // A control point does not inject failures until userspace sets a non-zero probability.
++//! assert!(!timeout_inject.should_fail(1));
++//! # Ok::<(), Error>(())
++//! ```
++//!
++//! [fault injection documentation]: srctree/Documentation/fault-injection/fault-injection.rst
++//! [`UnattachedGroup`]: kernel::configfs::UnattachedGroup
++//! [`Group::new`]: kernel::configfs::Group::new
 +
-+		req = ent->fuse_req;
-+		if (WARN_ON_ONCE(!req))
-+			continue;
++use crate::{
++    prelude::*,
++    types::Opaque, //
++};
 +
-+		ent->fuse_req = NULL;
-+		/* detached since fuse_uring_add_req_to_ring_ent() */
-+		list_add_tail(&req->list, &req_list);
-+	}
-+	spin_unlock(&queue->lock);
-+
-+	/* must not hold queue lock to avoid order issues with fi->lock */
-+	fuse_dev_end_requests(&req_list);
++/// A fault injection control point.
++///
++/// This type wraps a `struct fault_config` from the C fault injection framework. It provides a way
++/// to create controllable fault injection points that can be configured via configfs.
++///
++/// When attached to a configfs subsystem as a default group, userspace can configure fault
++/// injection parameters through the configfs interface. The kernel code can then query
++/// [`FaultConfig::should_fail`] to determine whether to simulate a failure.
++///
++/// # Invariants
++///
++/// - `self.inner` is always a valid `struct fault_config`.
++/// - `self` owns the reference on the `struct config_item` embedded in `self.inner.group` that
++///   `fault_config_init` acquired.
++#[pin_data(PinnedDrop)]
++pub struct FaultConfig {
++    #[pin]
++    inner: Opaque<bindings::fault_config>,
 +}
 +
- void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- {
- 	int qid;
-@@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- 		spin_unlock(&fch->bg_lock);
- 		spin_unlock(&queue->lock);
- 		fuse_uring_abort_end_queue_requests(queue);
-+		fuse_uring_abort_end_pending_send_requests(queue);
- 	}
- }
- 
-@@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
- 	if (!ent)
- 		return false;
- 
-+	/* NULL once an abort ended the request of a pending send */
- 	req = ent->fuse_req;
-+	if (!req)
-+		return false;
- 
- 	return time_is_before_jiffies(req->create_time +
- 				      fch->timeout.req_timeout);
-@@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
- 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
- 	struct fuse_ring_queue *queue = ent->queue;
-+	struct fuse_req *req;
- 	int err;
- 
--	if (!tw.cancel) {
-+	spin_lock(&queue->lock);
-+	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
-+	if (!tw.cancel && !queue->stopped) {
-+		/*
-+		 * Claim the entry: from here on an abort leaves it and its
-+		 * request to this path (fuse_uring_abort_end_pending_send_requests).
-+		 */
-+		ent->state = FRRS_FUSE_REQ;
-+		spin_unlock(&queue->lock);
++#[pinned_drop]
++impl PinnedDrop for FaultConfig {
++    #[inline]
++    fn drop(self: Pin<&mut Self>) {
++        // SAFETY: By type invariant, `self.inner` is a valid `struct fault_config`, so the embedded
++        // `struct config_item` is initialized, and `self` owns the reference that
++        // `fault_config_init` acquired on it.
++        //
++        // `fault_config_type` does not install a `release` operation, so this does not free the
++        // allocation backing `self`. It only releases the resources that configfs associated with
++        // the item.
++        unsafe { bindings::config_item_put(&raw mut (*self.inner.get()).group.cg_item) };
++    }
++}
 +
- 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
- 		if (err) {
- 			if (!fuse_uring_get_next_fuse_req(ent, queue,
-@@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 			err = 0;
- 		}
- 		fuse_uring_send(ent, cmd, err, issue_flags);
--	} else {
--		err = -ECANCELED;
--
--		spin_lock(&queue->lock);
--		list_del_init(&ent->list);
--		fuse_uring_recycle_buffer(ent);
--		spin_unlock(&queue->lock);
--
--		io_uring_cmd_done(cmd, err, issue_flags);
--
--		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
--		kfree(ent);
--		if (atomic_dec_and_test(&queue->ring->queue_refs))
--			wake_up_all(&queue->ring->stop_waitq);
-+		return;
- 	}
++impl FaultConfig {
++    /// Create a new [`FaultConfig`].
++    ///
++    /// If attached to a configfs group, this [`FaultConfig`] will appear as a directory named
++    /// `name`.
++    ///
++    /// The fault attributes start out with the same values as a C `struct fault_attr` defined with
++    /// `DECLARE_FAULT_ATTR`. In particular, `probability` is zero, so the control point does not
++    /// inject failures until userspace configures it.
++    #[inline]
++    pub fn new(name: &CStr) -> impl PinInit<Self> + use<'_> {
++        pin_init!(Self {
++            // INVARIANT: The allocation is zeroed. The closure then initializes `attr` to the
++            // values of C `FAULT_ATTR_INITIALIZER`, and `fault_config_init` initializes the
++            // embedded `struct config_group`, so `self.inner` is a valid `struct fault_config`.
++            inner <- Opaque::zeroed().chain(|inner| {
++                let ptr: *mut bindings::fault_config = inner.get();
 +
-+	/*
-+	 * The task is dying (cancel) or the connection got aborted before the
-+	 * send ran: release the entry. The abort may have ended the request
-+	 * already (fuse_req is NULL then); end it here otherwise.
-+	 */
-+	err = tw.cancel ? -ECANCELED : -ENOTCONN;
-+	req = ent->fuse_req;
-+	list_del_init(&ent->list);
-+	fuse_uring_recycle_buffer(ent);
-+	spin_unlock(&queue->lock);
++                // These are the values of the C `FAULT_ATTR_INITIALIZER`, which `bindgen` cannot
++                // expand. `ratelimit_state` is initialized separately below.
++                let attr = bindings::fault_attr {
++                    interval: 1,
++                    times: bindings::atomic_t { counter: 1 },
++                    require_end: c_ulong::MAX,
++                    stacktrace_depth: 32,
++                    verbose: 2,
++                    ..pin_init::zeroed()
++                };
 +
-+	io_uring_cmd_done(cmd, err, issue_flags);
++                // SAFETY: `ptr` points to a `struct fault_config` that is valid for writes, and
++                // nothing else can access it until this initializer returns.
++                unsafe { (&raw mut (*ptr).attr).write(attr) };
 +
-+	if (req)
-+		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
-+				   issue_flags);
-+	kfree(ent);
-+	if (atomic_dec_and_test(&queue->ring->queue_refs))
-+		wake_up_all(&queue->ring->stop_waitq);
- }
- 
- static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
-@@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	}
- 
- 	fuse_uring_add_req_to_ring_ent(ent, req);
-+	/* sent by the server's task work; an abort before that ends the req */
-+	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 	spin_unlock(&queue->lock);
- 	fuse_uring_dispatch_ent(ent);
- 	return;
-@@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
- 				       list);
- 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
- 		fuse_uring_add_req_to_ring_ent(ent, req);
-+		/* sent by the server's task work; an abort before that ends the req */
-+		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 		spin_unlock(&queue->lock);
- 		fuse_uring_dispatch_ent(ent);
- 	} else {
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 263d0f8b9714..95c182d5087b 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
- 	/* The ring entry got assigned a fuse req */
- 	FRRS_FUSE_REQ,
- 
-+	/*
-+	 * The ring entry got assigned a fuse req and the send is pending as
-+	 * task work in the server's task (fuse_uring_dispatch_ent)
-+	 */
-+	FRRS_FUSE_REQ_PENDING_SEND,
++                // The C macro `FAULT_ATTR_INITIALIZER` uses the static initializer
++                // `RATELIMIT_STATE_INIT_DISABLED` here. That initializer does not assign a lockdep
++                // key to the lock, which lockdep only accepts for locks in static storage. Use the
++                // runtime initializer with the same interval and burst instead.
++                //
++                // SAFETY: `ptr` points to a `struct fault_config` that is valid for writes, and
++                // nothing else can access it until this initializer returns.
++                unsafe {
++                    bindings::ratelimit_state_init(
++                        &raw mut (*ptr).attr.ratelimit_state,
++                        0,
++                        kernel::ratelimit::Ratelimit::DEFAULT_BURST,
++                    )
++                };
 +
- 	/* The ring entry is in or on the way to user space */
- 	FRRS_USERSPACE,
- 
++                // SAFETY: `ptr` points to a `struct fault_config` whose embedded `struct
++                // config_group` is zeroed, and `name` is a null terminated string.
++                unsafe { bindings::fault_config_init(ptr, name.as_char_ptr()) };
++                Ok(())
++            }),
++        })
++    }
++
++    /// Query for failure.
++    ///
++    /// Returns [`true`] if the operation should fail.
++    ///
++    /// `size` is the amount of the resource consumed by the operation. It is subtracted from the
++    /// configured `space` budget on each call, and failure injection is suppressed while `space` is
++    /// greater than `size`. For allocation-style users this is typically the number of bytes; users
++    /// that inject based on the number of operations performed pass `1`. A negative `size`
++    /// replenishes the `space` budget by `-size` (i.e. grows the budget) and suppresses the failure
++    /// for that call.
++    ///
++    /// See the `space` field in the [fault injection documentation] for
++    /// details.
++    ///
++    /// [fault injection documentation]: srctree/Documentation/fault-injection/fault-injection.rst
++    #[inline]
++    pub fn should_fail(&self, size: isize) -> bool {
++        // SAFETY: By type invariant, `self` is always valid.
++        let attr = unsafe { &raw mut (*self.inner.get()).attr };
++
++        // SAFETY: By type invariant, `self` is always valid.
++        unsafe { bindings::should_fail(attr, size) }
++    }
++}
++
++// SAFETY: `fault_config_init` initializes the embedded `struct config_group` with
++// `config_group_init_type_name`, and by type invariant `self.inner` stays a valid `struct
++// fault_config` in place for as long as `self` is live. `group_ptr` returns a pointer to a field of
++// `self.inner`, so it returns the same pointer on every call. By type invariant, `self` owns the
++// reference on the embedded `struct config_item` and releases it when dropped. No method of
++// `FaultConfig` adds the group as a default group of any group.
++unsafe impl kernel::configfs::CDefaultGroup for FaultConfig {
++    #[inline]
++    fn group_ptr(&self) -> *mut bindings::config_group {
++        // SAFETY: By type invariant, `self.inner` is valid.
++        unsafe { &raw mut (*self.inner.get()).group }
++    }
++}
++
++// SAFETY: `FaultConfig` has no task affinity. The only operation it performs outside of
++// `should_fail` is the `config_item_put` in `PinnedDrop`, which may run in any task.
++unsafe impl Send for FaultConfig {}
++
++// SAFETY: The only method taking `&self` is `should_fail`, which the C fault injection framework
++// supports calling concurrently from any task. The `times` and `space` counters it updates are
++// atomics, and the verbose reporting path is serialized by `attr.ratelimit_state`. The remaining
++// fields of `struct fault_attr` are plain integers that C races against concurrent configfs
++// stores by design: they are statistical knobs and an inexact call counter.
++unsafe impl Sync for FaultConfig {}
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index 1ab41129d557..156074709ed1 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -73,6 +73,8 @@
+ #[cfg(CONFIG_DRM = "y")]
+ pub mod drm;
+ pub mod error;
++#[cfg(CONFIG_FAULT_INJECTION_CONFIGFS)]
++pub mod fault_injection;
+ pub mod faux;
+ #[cfg(CONFIG_RUST_FW_LOADER_ABSTRACTIONS)]
+ pub mod firmware;
 
 ---
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20260215-rust-fault-inject-bc62f1083502
+prerequisite-change-id: 20260215-configfs-c-default-groups-bdb0a44633a6:v4
+prerequisite-patch-id: 54d13c089786f6c33633e3df846ae2a573542dd6
 
 Best regards,
 --  
-Justin Oberdorf <joberdorf@ddn.com>
+Andreas Hindborg <a.hindborg@kernel.org>
 
 
