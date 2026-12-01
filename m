@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137701;
-	b=38/qiTSn+waNNsndy1NBzrf+mAw/8jhY4MnuRWUajEnSF9ozk3YdC8rerkDQh9//tg/J
-	 Fj5Bxw5LQf0WEkJH70gqeinBB0u5WpN/zuvkR+wdqMm/CY/MdDjRX5fzmlsdp9wDKh2hm
-	 m9GtJm4F1ddCil4hkdWQXb43TniiTgaDEDthbmBE1T8x4lLD44SnxePnNxkEu89OaQ9y+
-	 RT/EsVwU1QOhIEziywJSCguw+shUoW3BJRT74wvycPS1Y2rSIU8cjJZ4Ekv8rSFRlIlxK
-	 ztjr+0+jVACY1Wg8o3aEtDr1lIECkkENyKMjetCXCsvd/XCA8OqrTJL4KpyJ2c4Ui5g==
+	t=1796137696;
+	b=qJrmnWi1/K3IlLCcM12tBFM3sgiWli6jIQ7fl8DXUywgvtzSN0jivEyIUi++isgDJPmt
+	 kIyPozhYOZxgM3p64iEjuUTB5SdEPgQo+xaHfFLtCUio7SDndT/yYKF0G12TWjBDOatfY
+	 iVAvlQclGFeO2D1IwV9jgHIZywLqvfdOLVx/nllhyqdSm+/xXUVkn3Bb7mtTV/mYPAvNh
+	 hOcnMKdg9vhNRSbofgcoutelDsdhRThgJPKnPF8C/+8R0cYpQHwJNgNAq8y4bc8yN2zvC
+	 Fa0r3kwvgsvmt5z/Y6Iofv6ux2HFofeCDiA+dvjbFCY8/0aZgW1YUEL0fzZIqiJDF0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137696;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-	b=3N9H68GVNV9JvNIAXh5w909dyNW31BPNT+zIg1RsMiecsFl/O0vfqky0TIxorFicj0vL
-	 qH1Wpw1ursAEDCgREgJghrp0XMLkVL/vPOVbUmT8OojWJhFF/vB0x4Fqsvog4xKOZbtys
-	 H6TCrALDC92MuoXlcxq2RAvOkRPkV5D5fLefPmTkXLKpT59/aqtouNJ+8kwguaTOh2Zxn
-	 D2riBZof36YrPwy5yy3lKkfF0siqWBVtnpjMxLpIy2zrnqb6AAswMzc9EjH+eSqpmosyf
-	 Rz9V88aVrX40HN+bts5tyj6J5ynImTm0HSrObEB5cl8nWmP0XeujAT77Celyq2qJS2Q==
+	bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=;
+	b=i1k2HtaDkm4pZqVXtVlyCRExohQtOP/9d8HWAigpjqT23bavfvY7kOoxXsJKRQvi2YdF
+	 IAxuVIbwrbpwKObvxEGMIqt1R6oypy4iAe9VkF1xQcPzd5CqmXhU2fQj6ikP9wdNy7x/s
+	 0qvGhyRET6jlmtW6RBqLCbQlVaH66e/ZCPXoEkLMfuDMT/LXzcZluSy8W9GQkHqxh4TR3
+	 Thwc5vCPkCCH8Zy2Rj8Pa/6MzhqX92B6ydxH8L/hJDJbWHYyJY8C4kX06qdDx+VNbDdSL
+	 SL2OaTzIGaO8zPt10LIYkK+n1eTGPcnCF5Enm5OZ6JFf2O/55Z/JW2LZEQsGqvNYj2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=es7Q78yr;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FhXOts7R;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35FE60A262F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C35FE60A262F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE86606A691
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE86606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=es7Q78yr
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b930598cf0so22866927b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FhXOts7R
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2efe8f2bdc0so98799755ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:08:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796137700; x=1796742500; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796137695; x=1796742495; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-        b=es7Q78yrhJgg+/3sjvIAhwlT7BS0NOnlA2zDnB7OVo06BM97KkFoVRkdbTbr+s8w1S
-         qRu9BEketZjboHYCywPEgfZCNujj79+Hi8ZSCqMd/EBR8lguK+0Q4MqoBR3DN7kak3yX
-         f3agMFUBltfWWgEZcj+/ILGmW/NXP02QLNwcd66IVJy5fwo0A+0x2h85no+UDorI6MLu
-         8mYddHkgQ7AIvuHjTf4kmYv/AjbP1KiabGUHysGN378gFLBVc6KsR7E2E7IATQP9oltn
-         SSGiftgKOc2E8d88m3mzV+FfICVfXBa8z6OzEOG7Jt4cf6sQWjAK+pKVqnfQVZYFMv/C
-         yfww==
+        bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=;
+        b=FhXOts7RMq4dVjH4YS4vhQQFPpja7Gt3hxivoYaSkaoCfduq+UUbZgmSf2of7ijDNT
+         pRryRfEsje+gUgiFH++P/HXWfE6GKlgHOiwUs44JX5Wn3egKsaq8sqSjp3hWF5/UGjRg
+         MntrtlzNAF+WTV88ZeUxq475aOBRWCIRdEMFgfbkTEuTWfQmioCsHpAnLAqxl+mquC0B
+         qsw3sXrQ12KAaXt4NtPhiBS5L6/TzBYcMFMzvJ7i7Ka2x9+f7tEgFvhMKrU0KODiSISw
+         jjyZfJmFkELTCEPNoWzmMkKHo9it+3WrXh5B9ZOH5wcPSJpmqd+HqpeLJNT2Dda3v9gX
+         TvJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137700; x=1796742500;
+        d=1e100.net; s=20260707; t=1796137695; x=1796742495;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FtHYFvsapbXbfOOVZLqdRnYECVT15ALx8DYlKccyNlk=;
-        b=T+AUfzCIRw1H34gRXT2oGZhlzge/XMHxCrxMPiVRSrcM6hcY/PkZT2rnOW+nw/YyyK
-         oUzqw9kgumSlct2wXXlJt2fTHTaEQEs+0qu5CGgZX1zMXS981dvufkIXxKVpgMk+kEVR
-         C+dKw59C0yQUGdfwJlQUDkeE6M5kEZMWjEhGScZqHh3CcYXlXiG1AQgan0oZDPu9Eddr
-         tBAJLHYUvPyvHCgOY3tr5hqo24+R0GDRI3gMtDME8sHpKH4NS7EPzK6zAYEP+24oNMWx
-         kV5NiFjLhuG6CLetvICzHJlUqE3iVZ/c7V3JYuJuAV1aWJ6Rc0s/u5qM7aDlaUmJwycw
-         hgaA==
-X-Forwarded-Encrypted: i=1; AL+hErGpjNvAZKDtMPyycE7IxlzkZzmoSo6K8ZOhX2aDZOduemMIKuT/aHSeOXMACIrcysWSZeAgoNGWFkBoYtI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/i61zKGm+8EQj5blw6fJx4M8/NVh4Uqr7USI1vPZVwuOm3c6lx
-	PGxEQi6D/smj9YTcE5Jq6AyHtjgAUb8KfV7VK6tqGhikQawDBJixEbrSgDMufaqYHWBufr7Bxe0
-	OM2BE3Gw4pMeLWI6d6kpFNg==
-X-Received: from pfbmy11-n2.prod.google.com ([2002:a05:6a00:6d4b:20b0:8be:87fe:7950])
+        bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=;
+        b=YG2F3dgUhyb0xSulEJP+x7zNFDWm7hbKtMbuGQRAAHxB7PJiod/2xYufxY6X9nuSFZ
+         ehD9CQsGvwdVlYe1LJiOKH9n3NtU63qOiE22+j4ZWXb5dtfjf5q21oohd265E+xHiJA+
+         sE86PlRGyIlCBmptI2ih/bjGzWPoA/e9xTH57xurYYutmmxOYE48tC00LT0GjRyzNnNQ
+         kxDwFjLcc/16bHu7nwO+H3NBv83UFIKf3EAOxwpnVHYBYIFM6dFUANYBNzwNQ4WKJOQq
+         vguDsYdzb3h2/d/N2X0BwwXfjD8TP1PrX5OG/f9WXsM374tqhNlzpZYTKxzD5MnRusV0
+         mxLQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLmMN2QUeYOkoKMFxtmIhYOCXwbwGQNgdec7VRXACQFcZG00QMeQHVtjLQeBznaN8xiKr9GAHadeCHR8c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7k6blwB677/WV2Z9deAEIFOEpKhSiuqEbVR6eRFpCnpgp3mlt
+	OEAlo+GirypMKPzBJdZIlY1RNGmaxLY+NPvdy43KENgGbbTJcQ0h9ylkVWV+yyJ1skZgXUk+x/O
+	Fm3kFVGmCBhcmOhHc6Zb4JA==
+X-Received: from plbmb6.prod.google.com ([2002:a17:903:986:b0:2e9:84f0:65ba])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1ac9:b0:899:74d0:8a58 with SMTP id d2e1a72fcca58-8c87d11f274mr37073702b3a.55.1796137699457;
- Tue, 01 Dec 2026 07:08:19 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:56 +0000
+ 2002:a17:902:d2cf:b0:2ef:dd60:39d1 with SMTP id d9443c01a7336-2f03ede9407mr416551445ad.0.1796137694637;
+ Tue, 01 Dec 2026 07:08:14 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:50 +0000
 In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-15-jthoughton@google.com>
-Subject: [RFC PATCH v4 14/18] hugetlb_vmemmap: Use vmemmap_update_pmd for
- replacing in-use PMDs
+Message-ID: <20261201150801.2239894-9-jthoughton@google.com>
+Subject: [PATCH v4 08/18] arm64: Add bbm_through_af capability
 From: James Houghton <jthoughton@google.com>
 To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -97,137 +96,147 @@ Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@a
 	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 
-This routine is to be used for updating in-use, leaf-level PMDs in the
-vmemmap without introducing a window where vmemmap accesses might fault.
+HVO requires BBM Level 3 for the block -> table transitions when
+optimizing the vmemmap, and it requires hardware AF management to avoid
+taking page faults on the !AF translation that is installed as part of
+the RW table -> RO + new OA table transitions.
 
-Because vmemmap_update_pmd() can fail, the split_page() call needs
-to be moved to after the PMD update. Because both split_page() and the
-PMD update are done under the page table lock, this rearrangement is
-safe.
+Call this requirement "BBM through AF"; i.e., all CPUs support BBM-less,
+in-place TTD updates. All CPUs must support it for the kernel to use it,
+and BBML3 support may only be known from a CPU's MIDR, so model this as
+an early local CPU feature: it is checked on every early CPU, and if it
+is enabled, late CPUs that lack it are rejected.
 
-Only leaf-level PMD to non-leaf PMD (mapping the same physical pages) is
-the only transition that needs to be supported.
+It may seem odd to check for HVO support directly in bbm_through_af().
+If this weren't done, any system with mismatched HW AF will no longer be
+able to start late CPUs that are missing HW AF if all early CPUs have HW
+AF (and BBML3).
 
-Collapsing a non-leaf PMD to a leaf-level PMD is not used by HVO, so
-vmemmap_update_pmd() need not support it.
+This depends on HVO enablement not changing after boot, so select
+ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO.
 
-This patch allows arm64's implementation to replaced with one that does
-not require BBML3.
+To know whether HVO has been requested, parse hugetlb_free_vmemmap= here
+as well. Early parameters are parsed in setup_arch(), before the boot
+CPU's features are detected, and all early parameter handlers with a
+matching name are called, so this does not interfere with HugeTLB's own
+handling of the parameter.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/pgalloc.h |  9 +++++++++
- include/linux/pgalloc.h          | 23 +++++++++++++++++++++++
- mm/hugetlb_vmemmap.c             | 21 ++++++++++++++-------
- 3 files changed, 46 insertions(+), 7 deletions(-)
+ arch/arm64/Kconfig                  |  1 +
+ arch/arm64/include/asm/cpufeature.h |  5 +++
+ arch/arm64/kernel/cpufeature.c      | 50 +++++++++++++++++++++++++++++
+ arch/arm64/tools/cpucaps            |  1 +
+ 4 files changed, 57 insertions(+)
 
-diff --git a/arch/arm64/include/asm/pgalloc.h b/arch/arm64/include/asm/pgalloc.h
-index 1b4509d3382c..421e07545cfd 100644
---- a/arch/arm64/include/asm/pgalloc.h
-+++ b/arch/arm64/include/asm/pgalloc.h
-@@ -121,4 +121,13 @@ pmd_populate(struct mm_struct *mm, pmd_t *pmdp, pgtable_t ptep)
- 		       PMD_TYPE_TABLE | PMD_TABLE_AF | PMD_TABLE_PXN);
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..4cce60c2de66 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -61,6 +61,7 @@ config ARM64
+ 	select ARCH_HAVE_ELF_PROT
+ 	select ARCH_HAVE_NMI_SAFE_CMPXCHG
+ 	select ARCH_HAVE_TRACE_MMIO_ACCESS
++	select ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
+ 	select ARCH_KEEP_MEMBLOCK
+ 	select ARCH_MHP_MEMMAP_ON_MEMORY_ENABLE
+ 	select ARCH_USE_CMPXCHG_LOCKREF
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 7d7b8eb7f72f..4434bec2cbd5 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -914,6 +914,11 @@ static inline bool system_supports_bbml3(void)
+ 	return alternative_has_cap_unlikely(ARM64_HAS_BBML3);
  }
  
-+#define vmemmap_update_pmd vmemmap_update_pmd
-+static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
-+				     pte_t *pgtable)
++static inline bool system_supports_bbm_through_af(void)
 +{
-+	/* BBLM3 is required. Its presence has been checked. */
-+	pmd_populate_kernel(&init_mm, pmdp, pgtable);
-+	return 0;
++	return alternative_has_cap_unlikely(ARM64_HAS_BBM_THROUGH_AF);
 +}
 +
- #endif
-diff --git a/include/linux/pgalloc.h b/include/linux/pgalloc.h
-index 9174fa59bbc5..37f930bec1dc 100644
---- a/include/linux/pgalloc.h
-+++ b/include/linux/pgalloc.h
-@@ -26,4 +26,27 @@
- 			arch_sync_kernel_mappings(addr, addr);		\
- 	} while (0)
+ int do_emulate_mrs(struct pt_regs *regs, u32 sys_reg, u32 rt);
+ bool try_emulate_mrs(struct pt_regs *regs, u32 isn);
  
-+#ifndef vmemmap_update_pmd
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 866385b490eb..5259c620c0ac 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2041,6 +2041,49 @@ static bool has_bbml3(const struct arm64_cpu_capabilities *caps, int scope)
+ 	return cpu_supports_bbml3();
+ }
+ 
 +/*
-+ * vmemmap_update_pmd - Populate a PMD that is in use by the vmemmap.
-+ * @addr: Base address of the remapped PMD.
-+ * @pmdp: Page table pointer to be overwritten.
-+ * @pgtable: Pointer to the page table that the new PMD will point to.
-+ *
-+ * This function is only to be used to update PMDs that map the vmemmap to
-+ * point to a page of already-populated PTEs that map the same pages.
-+ *
-+ * Implementations of this function must ensure that, while the update is taking
-+ * place, CPUs will not fault on the remapped virtual address range.
-+ * Architectures on which pmd_populate_kernel() does not guarantee this must
-+ * override this function.
++ * Whether HVO has been requested with hugetlb_free_vmemmap=. This duplicates
++ * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in sync.
++ * Early parameters are parsed before the boot CPU's features are detected,
++ * and the HVO sysctl is read-only on arm64, so this reflects whether HVO is
++ * enabled for the lifetime of the system.
 + */
-+static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
-+				     pte_t *pgtable)
++static bool hvo_requested __ro_after_init =
++	IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
++
++#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
++static int __init hvo_requested_param(char *buf)
 +{
-+	pmd_populate_kernel(&init_mm, pmdp, pgtable);
-+	return 0;
++	return kstrtobool(buf, &hvo_requested);
 +}
++early_param("hugetlb_free_vmemmap", hvo_requested_param);
 +#endif
 +
- #endif /* _LINUX_PGALLOC_H */
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 0f424093581c..99b40d4540e2 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -82,6 +82,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 			     struct vmemmap_remap_walk *walk)
- {
- 	pmd_t __pmd;
-+	int ret;
- 	int i;
- 	unsigned long addr = start;
- 	pte_t *pgtable;
-@@ -101,8 +102,15 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		set_pte_at(&init_mm, addr, pte, entry);
- 	}
- 
-+	ret = 0;
- 	spin_lock(&init_mm.page_table_lock);
- 	if (likely(pmd_leaf(*pmd))) {
-+		/* Make pte visible before pmd. See comment in pmd_install(). */
-+		smp_wmb();
-+		ret = vmemmap_update_pmd(start, pmd, pgtable);
-+		if (ret)
-+			goto free;
++static bool has_bbm_through_af(const struct arm64_cpu_capabilities *caps, int scope)
++{
++	/* The kernel only enables HW AF updates with CONFIG_ARM64_HW_AFDBM. */
++	if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
++		return false;
 +
- 		/*
- 		 * Higher order allocations from buddy allocator must be able to
- 		 * be treated as independent small pages (as they can be freed
-@@ -111,9 +119,6 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		if (!PageReserved(head))
- 			split_page(head, get_order(PMD_SIZE));
- 
--		/* Make pte visible before pmd. See comment in pmd_install(). */
--		smp_wmb();
--		pmd_populate_kernel(&init_mm, pmd, pgtable);
- 		/*
- 		 * Modern MMUs allow overlapping TLB entries with different mapping
- 		 * granularities only if they map the same physical address. So
-@@ -121,12 +126,14 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
- 		 */
- 		if (walk->remap_pte || !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
- 			flush_tlb_kernel_range(start, start + PMD_SIZE);
--	} else {
--		pte_free_kernel(&init_mm, pgtable);
-+		goto out;
- 	}
--	spin_unlock(&init_mm.page_table_lock);
- 
--	return 0;
-+free:
-+	pte_free_kernel(&init_mm, pgtable);
-+out:
-+	spin_unlock(&init_mm.page_table_lock);
-+	return ret;
- }
- 
- static int vmemmap_pmd_entry(pmd_t *pmd, unsigned long addr,
++	/*
++	 * BBM-through-AF is only needed for HVO. If HVO is not in use, don't
++	 * penalize systems with mismatched support.
++	 */
++	if (!hvo_requested) {
++		/* Only valid if HVO cannot be enabled later via the sysctl. */
++		BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO));
++		return false;
++	}
++
++	/*
++	 * We need BBML3 to support Block -> Table transitions without taking
++	 * faults, and we need HW AF support to support changing the OA without
++	 * taking faults. Both are properties of the local CPU (BBML3 support
++	 * may only be known from its MIDR), so this is checked on every CPU.
++	 */
++	return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
++}
++
+ static void cpu_enable_pan(const struct arm64_cpu_capabilities *__unused)
+ {
+ 	/*
+@@ -2962,6 +3005,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
+ 		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
+ 		.matches = has_bbml3,
+ 	},
++	{
++		.desc = "BBM-less TTD updates via Access Flag",
++		.capability = ARM64_HAS_BBM_THROUGH_AF,
++		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
++		.matches = has_bbm_through_af,
++		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
++	},
+ 	{
+ 		.desc = "52-bit Virtual-Physical Addressing for S1 and S2 (LPA2)",
+ 		.capability = ARM64_HAS_LPA2,
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..d7d4ab9d07dd 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -15,6 +15,7 @@ HAS_ADDRESS_AUTH_IMP_DEF
+ HAS_AMU_EXTN
+ HAS_ARMv8_4_TTL
+ HAS_BBML3
++HAS_BBM_THROUGH_AF
+ HAS_CACHE_DIC
+ HAS_CACHE_IDC
+ HAS_CNP
 -- 
 2.56.1.839.g22a8290db9-goog
 
