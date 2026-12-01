@@ -1,82 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127042;
-	b=qIoimF53RoLBsuDxChPd4inmBlcoId/eVa97I+z+tCqKHrMhKp7qpZrWUPqF1p5DXlif
-	 QxctR1hjJQpzsxJImFdqsCYWmgIwGttd8e1Ks+MupMwEr1CjD2ErLaxSqBaMRE7LN9CAN
-	 EWxzMw6jBKfrEh1ldQ6TqpAcbQHN6xHXrIdyhBalsYj8V3MtnoB0cQ6xNUnPm6mLFrdk7
-	 kn1s23Wrfiz73G22D+SgHeJmMZyn5Oq0BoUj5m+PBS5Tnh38ude8AdkEBTlsNxdEpFuDM
-	 NrZFgBpa4rQPKgb+H3fkYSzLqU7VwevwEao+wKpjtrknhzePWFvs3KLMYm/19wfSc2Q==
+	t=1796127043;
+	b=UDblFVE2z9jxeV8oUyxhILK8rlRh+JSH3CwtsCbLBSMBBlp+JSGfM4D67/XPkTtyGWMf
+	 r4Z8kw3v14vNMf6x9S4ONp3rWxD31ml2ibwfNyOqy1sH//ZKApUefkuFFkWX/w8DYGvtc
+	 H5rsyIrv3YBI6liDvQQnBo+3mtl9qrDqo7iuVptfx9DewugDt9SVjomK/rHoh0Cvd46mC
+	 HjT8RmoCFQ4th+wgcFxBIC5xX6L76Huttv1IxYSdyw+UhXTNX7DuSOQmh+xge3soIcjaq
+	 O56s/3aMQ3QnggtHD1K/u0SZrpsYypR8RjESG8BcVe+YceAGHcbzJYJfCzKiURwTs2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127043;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
-	b=ATwK2ODmeu4virUJXmS7jXAXu5EtdPUnKLHp5i1BECHRgzMI4mX0FDXcJUkKkmnI+Wo6
-	 yA6qgx0pISDJu3CcWcE5cTY/f+FIADYyimXmz24N6as+Cd5Z0LVbfEW7fjDv/vewFXhdx
-	 HH6gTwVVTGutBZjWB4SH2jpbI69F65tVPUMA2Aigb8y4HyF1RH1pW7HucWw5Jz4jnaPxv
-	 bc9mPZdH8XmKQqTyU234QKvfReE9XRbbRByEUsq2ztHM7YzSuelCe1RxCvtIQeDUN0P+l
-	 ASH8apGB6Vw0k5fclw582vFYL/I48HLcegYh085JcDuIbo0z+27rBHgTgeF3Ylse/5Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Mf8Zt9K+yc7Y8f7jp1oiQtk6zxeuqI3E0EUB8G9SoEU=;
+	b=YCCOEX+0p9O3mYFCUecaPob9s+TKX0jwWTF44/xbksoqhbRwSKYVB1DN0QOWOtmSG5q8
+	 eu2fYTRlT9DJj3hSjnun5QUgA7fTNaE1RqPqIp/GZwWrJPesovMcJ7r5E+J5oCWLkzJvB
+	 neN3jrIZJTXCFc8cYzWSThM35dtgcKjh0mVD1RZJtS38MisJpBDCEw81s4I/shAjQHVSL
+	 PFLHzx/JY7A+zQVhEYbhLYt41V9MaIJZcvZmZRQaHSE3PEtJL4Bm+KHhAupYFknXEH2D9
+	 Nzp/H1VEQAF1GfAmRd5Jd9gtUGNL9D+JvH2LqqvfPeGfH4Pe/rTw5AE2i+eL+9qg6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzcMfHWo;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiBcMoKo;
 	arc=none smtp.remote-ip=209.85.218.53
 Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D75E606A327
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D75E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087E0606A33C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087E0606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzcMfHWo
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5198302d38so1165699566b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:10:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiBcMoKo
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5126505cb3so1570498566b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:10:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796127040; x=1796731840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
-        b=NzcMfHWonscx6m4b4fGcjvR7KfMm8iZf8pqRAMRdfWxPOqpHOs2Fj6KyDLNbDtIMH0
-         HIfquPhg0G+CHdrRXaNVg4VfSpQ9nOVc04lNjeIbxcchgZMxV48LmDey0aecC6+BkiY7
-         F/RufPuVG3U98INYa4YjxC62a/VwCqQgrIiBwtQbQkrTK3SemveledvG+b+OcmAuxBSE
-         44psvKt7ZLNyn3cEMn2TR80kDfMo2BHANJ0uWTB36Guz7r+5WO/EO1eb1NzdMhPMHPCF
-         tasZDpslhDKFussQmYYh1Lp6A2CkV58f9x+Qt248wfcKTZDmox0OskuZWCnsgx/3W7+A
-         BxeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796127040; x=1796731840;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796127041; x=1796731841; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Jhv8XXAGcA4wfEcI2p7StqJ99fILRB1lytLdl0qv0pc=;
-        b=aDLJ5FbO3xjOe7DrJDfoMfZx/niUco/QUODu2AFnNrw0i+BO9wsc6IWiUVOZ0+4yjr
-         bjON3Ka2gu38zFDK0eUbuyb98Qpbcud9BdUtpw81bLPdqW8lWJoAZikwwyEEEG9Oh0PN
-         egXNRwnAJcrFV+AjhSgPdSyzDPz47paqnc3cFW6gF9vyeWOCdQrqS+y1JbZlN135+E8F
-         Pwc5BN7Jmm+ZVD7aArH2+GdlXicRiAvCWzlkF7AtYsERGsBy02LYv2RgurxML/oJ6zcM
-         ZsGotaxP/fwk2pbeeCwM0GKepq8f1eXK+XLXOhUndalujnMNq5o95odGvL7kM8iE/IP7
-         /SlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFKNBq5vACQgnp/9dXsDpVMMiv6U9SzAft6ZDCZ5H+wAGR8lXBXSzgRT4bvNovsWtvopQzGZm7sA3FZ60M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Pnb6+uotvaF2Of3rPPU5MueMqb6Ocj4zrq1QMFVmRIKdajixj
-	7GWcCLKv0NBYDxmd/QzoanQza20NoHmFj6l0T24FTqrCPjTwi51ZMHxy
-X-Gm-Gg: AZFdTZdd3Ka7bmSmzjoKPBCB4lyWEVE1nxZFNRvLwXgWApHAlWA9lopcgqsGUJCXEiN
-	I9G3fhpLGG9imOueyDruesMmMIAoVZGTa0OEYuWFTfyrT2zh2oY/vFHSe/PYJ/kGYL9H903/7ua
-	nqStSao+NwP88Dr+XrqXc8aGnqbMud13YWqWGgdB4YDCE2vScY6H4plOmN6XQqeJTU3ZiMmmnh6
-	hM4s0d352KQbgZXepTyUY+M2LrNaVFwNpQW/He6ML7YgobYHSF9zYSq7366mZ9Fcr0HqU2FC1B1
-	nvetVQPorP8iJPLOzKR+l35y/vQCtWxnVYI0XXG9Sue4TLVBjca4WiVfp3MYaV1COlfniz4tc18
-	kF1A/WZzVc/1M8Jlk7HybaryU6MErqt4CjY9/z6IzGXeTQNBPSuVDUtZKXhOH+2Ijm0smjrghxV
-	1PGlIhFftFH8Poi2Lgg37hnypPYnZcVwx2Dd+c3n5WySpDFnf+1/o3NvCFtzxuqtbSm7NSw0Gs5
-	oXE+lYvH4qUKFrvNyFEguEQfxrM5iK+3Dg6DWm7UtRU+RM+bQP+7Te5cOjX0QMBa6SUqPbIUtJo
-	twl1+97P+vBHc6m38zoOD/iJ+VgKQtVVyDV3/n235PXZKFA=
-X-Received: by 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2338950866b.31.1796127039676;
-        Tue, 01 Dec 2026 04:10:39 -0800 (PST)
+        bh=Mf8Zt9K+yc7Y8f7jp1oiQtk6zxeuqI3E0EUB8G9SoEU=;
+        b=HiBcMoKoWSlGmbId818m9HdLeB6v6/c5gd3DTMXwnc1PnJmKr6VVWfOAhWPO4+faTl
+         2RfyebhKOO1qDgJvxr92MHazjM+qVNSqEs6WMbsNKmtSC99AQ4vKtWuFswhVYf9VjdDX
+         WIQSZS8lgCKyCTZtbj48X/Vf8xfA9DlKTPBaIg4ZbSsrW4ZxX0Vb1U4aOaLCjVbX8KSW
+         EHxGyzAYj+ATP2s8x4YbH/C4LmAkZbMuKMczgff+onkbjhQzlxCkf7q+NpceiupsjnSK
+         D9Q7P3yjqkSLToh1Jq7sqii0rD4z+oXGnB+6zrZ0imoXPM7dizvv5F5xWnwh8LI+rRvH
+         ecFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796127041; x=1796731841;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Mf8Zt9K+yc7Y8f7jp1oiQtk6zxeuqI3E0EUB8G9SoEU=;
+        b=DYrK9yQNjMRgAQ8AEiMHOXcKmWsLsiZvlQ3Dit6B7ysqEUGTyJDp5HGVQQFS6G9wpG
+         ZKWXRUwi/N7wewt9tb27z2ipUZQSqAF9AY0pqCj2GCKs1SplfNK2HAuKEJz5hZz8c4ix
+         FLqatkkImrCh0vqg6q4+YFhsIHoSf62pDrn+oPJUZLFv3Y6FTOCPQGCdcSBeGRyZKBTw
+         ixf0hONGH5l/dLbWP1Gl2fjmYBGzE2k3NZWIy0mTAidnRl0Q5nB12Oe6iGdjWYiyDJqu
+         8eVvEuIs+r4M2N2kp0d0z+M7ahJaY5XIx+PmskETE+zzqqU3Geu6G8yy49rQ3Sn76EUq
+         1Tsw==
+X-Forwarded-Encrypted: i=1; AL+hErGZ3n7xQNONpXtmKFvZqfcowBcfsN5g8mRfe3Ujwf3nZ0Fsod+GZTGa+NnQ07mTmSr3uzDYytMKmRklJEs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LniiY7tALfrIR04PJcKcMYXd8eEEtJXKqnPkpNcwXBs/VdC21
+	BDcKXvxOm7POxi+XZs3UyrftBf7LjRj25S86/RmUz39DPe1eJ+bVGYG9
+X-Gm-Gg: AZFdTZdrUTfDsX/TwJU3xFxLNr7ZYYJwpco/SztWPFbybKSL+5X1pOfGXgP9YZHzD00
+	w9Wm7pSeAZqQXe0ANkTowOT/CyCePgg/AYSKxvYyTvL8UafQDWfhMlY42x02jFBHuoehTFq9ZSD
+	0E9ldaFsS3edJMFrghcRjnkuwOwT272Uyqptn4zbyj+a465vp6GwYZtk1lqKc6HDhJC5bk5nGOt
+	tewN2u8ma13P4pV/CSeGfdUTpmtXq5W2TjruQ/5McKbIQrGDb3DFCjUZDW88b/SM6C4PV6cGSdG
+	qmNxdi0bOGz/FM0nyUTqrGDp//1yMPweSJF7pdU7wSC4NkQz9in9pQhB7KMRDu/61HJCugDUxdK
+	ZMUANbyxLE7Wztsp5jPo5sODgLQxwucAFdUfHccGY8hCwd0L+GzrJa6UgXCYnhVyMGdk31DZSJ8
+	7s2iMcWOl+US5JLrJ0Kf67I4P+R6yYfEJYtztf8G2y05naU6QF5NrWft/fkG02MMi2hrZbedDwF
+	JQKyv79mywqR3Q+r0vDGOiSU9bqyuSqMem1BkgJcQoObqalLSnWb4upUjmHYFvLup4lirlGJcMY
+	Y4J0wuQ4UQX1inSRNNCNondvtxMunPqHm3f6/ozDhYszCmo=
+X-Received: by 2002:a17:907:3f05:b0:c41:e0c0:e6b7 with SMTP id a640c23a62f3a-c513a99a69cmr2621105766b.12.1796127041229;
+        Tue, 01 Dec 2026 04:10:41 -0800 (PST)
 Received: from localhost.localdomain (luna.k.pl. [193.239.59.185])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef9244sm624517166b.28.2026.12.01.04.10.38
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef9244sm624517166b.28.2026.12.01.04.10.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:10:39 -0800 (PST)
+        Tue, 01 Dec 2026 04:10:40 -0800 (PST)
 From: Kyrylo Biryuk <illofspeed@gmail.com>
 To: dm-devel@lists.linux.dev
 Cc: agk@redhat.com,
@@ -96,10 +97,12 @@ Cc: agk@redhat.com,
 	linux-block@vger.kernel.org,
 	linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/1] dm-table: dm-zoned refuses md RAID1/RAID0 as its regular device
-Date: Tue,  1 Dec 2026 13:10:36 +0100
-Message-ID: <20261201121037.366367-1-illofspeed@gmail.com>
+Subject: [RFC PATCH 1/1] dm-table: take the zone size from the zoned devices of a target
+Date: Tue,  1 Dec 2026 13:10:37 +0100
+Message-ID: <20261201121037.366367-2-illofspeed@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201121037.366367-1-illofspeed@gmail.com>
+References: <20261201121037.366367-1-illofspeed@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,184 +114,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+dm_calculate_queue_limits() stacks the queue limits of all devices of a
+target and, for the first target whose stacked limits are zoned, records
+the stacked chunk_sectors as the zone size. validate_hardware_zoned()
+then requires every zoned device of the table to have that zone size.
 
-dm-zoned can no longer be set up with an md RAID1 array (since v7.3 and
-7.2.y) or an md RAID0 array (since v6.17) as its regular device, next to a
-host-managed drive with 256 MiB zones. The table load fails with
+A target with DM_TARGET_MIXED_ZONED_MODEL (dm-zoned) can also map a
+regular device, and blk_stack_limits() combines chunk_sectors with
+gcd(). On a regular device chunk_sectors is an I/O boundary, not a zone
+size. If it is not zero and not a multiple of the zone size, the
+recorded zone size is smaller than the zone size of the zoned devices,
+and the check fails on the zoned device itself:
 
   device-mapper: table: 253:0: zone sectors is not consistent across all zoned devices
   device-mapper: core: Cannot calculate initial queue limits
   device-mapper: ioctl: unable to set up device queue for new table.
 
-I think the problem is in dm_calculate_queue_limits(), not in md, and
-patch 1/1 is a proposed fix. I first hit this on a 7.2.10 kernel with
-real drives (an md RAID1 of two SSD partitions as the regular device, a
-host-managed HDD with 256 MiB zones) and reproduced it on vanilla 7.3.6
-and 7.4-rc5 in a VM.
+dm-zoned's .io_hints sets chunk_sectors back to the zone size and clears
+BLK_FEAT_ZONED, so the zone size taken from the final table limits at
+the end of dm_calculate_queue_limits() does not replace the wrong value.
 
-What changed in md: commit 86d801e895b8 ("md/raid1: restrict atomic
-write limits and handle runtime constraints", v7.3-rc1, also in
-linux-7.2.y) makes raid1_set_limits() start from lim.chunk_sectors =
-BARRIER_UNIT_SECTOR_SIZE (131072 sectors, 64 MiB) before it stacks the
-members' limits, so an md RAID1 of ordinary members reports 131072, and
-commit 4b8beba60d32 ("md/raid0: set chunk_sectors limit", v6.17-rc1)
-sets it to the chunk size on md RAID0. Any regular device whose
-chunk_sectors is non-zero and not a multiple of the zone size fails in
-the same way: tested md RAID1, md RAID0 with a 512 KiB chunk, and
-dm-linear on top of md RAID1; by the same mechanism, not tested, md
-RAID10 and RAID5, dm-stripe and NVMe namespaces with NOIOB.
+Such regular devices have become common. md RAID0 arrays report their
+chunk size since commit 4b8beba60d32 ("md/raid0: set chunk_sectors
+limit"), md RAID10 arrays since commit 7ef50c4c6a9c ("md/raid10: set
+chunk_sectors limit"), and md RAID1 arrays start from
+BARRIER_UNIT_SECTOR_SIZE (131072 sectors) before stacking the limits of
+their members since commit 86d801e895b8 ("md/raid1: restrict atomic
+write limits and handle runtime constraints"). With a host-managed drive
+with 256 MiB zones, dm-zoned can no longer use an md RAID1 array, an md
+RAID0 array whose chunk size is not a multiple of the zone size, or a
+dm-linear mapping on top of one, as its regular device. md RAID5,
+dm-stripe and NVMe namespaces that report an I/O boundary set
+chunk_sectors as well.
 
-Where it goes wrong (7.4-rc5 line numbers):
+Take the zone size from the first zoned device of the target instead.
+Every zoned device of the table must still have that zone size, and
+tables whose final limits are zoned (dm-linear, dm-crypt, dm-flakey and
+similar targets on zoned devices, where every device must be zoned)
+still take the zone size from the final limits, as before. The stacked
+limits of a target are only zoned if one of its devices is zoned, so the
+iteration always finds one.
 
- 1. dm_calculate_queue_limits() stacks all devices of the target into
-    ti_limits via dmz_iterate_devices(), regular device first.
-    blk_stack_limits() combines chunk_sectors with gcd(), so
-    gcd(131072 (md RAID1), 524288 (256 MiB zones)) = 131072.
-    BLK_FEAT_ZONED is inherited from the zoned device.
- 2. dm-table.c:1819 stores zone_sectors = ti_limits.chunk_sectors, i.e.
-    131072. This happens before the target's .io_hints runs, on purpose
-    (see the comment above dm-table.c:1866).
- 3. dmz_io_hints() (dm-zoned-target.c:1008) sets chunk_sectors back to
-    the zone size and clears BLK_FEAT_ZONED, so the assignment from the
-    final limits at dm-table.c:1872 is skipped and zone_sectors stays
-    131072.
- 4. validate_hardware_zoned() calls device_not_matches_zone_sectors(),
-    which compares bdev_zone_sectors() of the zoned device (524288) with
-    131072 and fails (dm-table.c:1767).
+Reproducer: a zoned null_blk device (256 MiB zones) as the zoned device
+and an md RAID1 of two loop devices as the regular device; "dmzadm
+--format" succeeds and "dmzadm --start" fails as above.
 
-On a zoned device chunk_sectors is the zone size, but on a regular
-device it is only an I/O boundary, so the gcd over all devices is not a
-zone size as soon as a regular device carries a smaller non-zero value.
-dm core already reads the zone size from the zoned device everywhere
-else (device_area_is_invalid(), device_not_matches_zone_sectors()), and
-so does dm-zoned (dmz_fixup_devices()); the patch makes this one place
-do the same: it takes the zone size from the first zoned device of the
-target. All zoned devices of the table must still have that zone size,
-and tables whose final limits are zoned (linear, crypt, flakey and the
-other DM_TARGET_ZONED_HM targets) still take it from the final limits.
+Tested on v7.4-rc5 with lockdep, KASAN and DEBUG_ATOMIC_SLEEP: dm-zoned
+now starts with md RAID1, md RAID0 (512 KiB chunk) and dm-linear on md
+RAID1 as the regular device. Tables whose zoned devices have different
+zone sizes are still refused: by the dm-zoned constructor before
+dm-table checks them, and for dm-linear by the check against the final
+limits, which this patch does not change.
 
-Why not elsewhere: a dm-zoned .io_hints change cannot work, because the
-value is captured before .io_hints runs, and changing md alone would
-leave RAID0/10/5, dm-stripe and NVMe NOIOB. A dm-raid (LVM raid1) LV is
-not affected because raid1_run() calls raid1_set_limits() only if
-!mddev_is_dm().
+LLM coding assistants (Claude Code, with reviews by OpenAI, Google
+Gemini and GitHub Copilot models) were used for the root cause analysis
+and for drafts of the code, this changelog and the tests; the cover
+letter has the details.
 
-Results before the patch (x86_64 KVM guest, Debian 13 userspace,
-vanilla kernels from defconfig plus md, dm-zoned and null_blk as
-modules; start of the dm-zoned target with the regular device first):
-
-  kernel                       md     md      plain  LVM raid1  dm-linear
-                               RAID1  RAID0   loop   LV         on md RAID1
-  Debian 6.12.118 (cloud)      ok     ok (*)  ok     ok         ok
-  7.3.6 (kernel.org tarball)   FAIL   FAIL    ok     ok         FAIL
-  7.4-rc5 (torvalds snapshot)  FAIL   FAIL    ok     ok         FAIL
-
-  (*) on 6.12.118 md RAID0 reports chunk_sectors 0.
-
-The patch, on v7.4-rc5 with KASAN (generic, inline), PROVE_LOCKING and
-DEBUG_ATOMIC_SLEEP, same kernel with the unpatched and the patched
-dm-mod in a KVM guest; zoned devices are zoned null_blk, regular devices
-loop-backed:
-
-  case                                          unpatched  patched
-  dm-zoned + md RAID1 (256 MiB zones)           refused    starts, I/O ok
-  dm-zoned + md RAID0, 512 KiB chunk            refused    starts, I/O ok
-  dm-zoned + dm-linear on md RAID1              refused    starts, I/O ok
-  dm-zoned + md RAID1 + two zoned devices       refused    starts
-  dm-zoned + loop, LVM raid1 LV, or md RAID1
-    with 32 MiB zones (controls)                starts     starts
-  dm-zoned on one zoned device only             starts     starts
-  dm-zoned, zoned devices of different sizes    refused    refused (a)
-  dm-linear, zoned devices of different sizes   refused    refused
-  dm-linear, zoned + regular device             refused    refused
-  dm-linear, not zone aligned                   refused    refused
-  dm-linear, dm-crypt, dm-flakey on a zoned
-    device: zoned model, zone size, nr_zones    = device   = device
-
-  "I/O ok": ext4 on the target, 256 MiB written, suspend/resume while
-  mounted, remount, checksum equal (the controls passed this on both
-  kernels). In the cases started by the reproduction script (the first
-  three rows and the controls), the same table was then loaded again and
-  resumed; the target's limits stayed chunk_sectors = zone size, not
-  zoned. dm-crypt also wrote and read back 16 MiB
-  through the zone write pointer.
-  (a) refused by the dm-zoned constructor ("Zone nr sectors mismatch")
-  before dm-table checks anything.
-
-No KASAN, lockdep or might_sleep reports; the kernel stayed untainted
-and lockdep stayed enabled in both runs. checkpatch --strict: one
-warning, for the quoted kernel log line.
-
-Not tested: md RAID10/RAID5, dm-stripe or NVMe as the regular device,
-real NVMe members with atomic write limits, stable kernels at run time,
-blktests and the dm-zoned-tools tests, and a table where the changed
-line itself refuses (the dm-zoned constructor refuses mismatched zone
-sizes first).
-
-Reproduction, on a disposable test VM (root; kernel with null_blk, md,
-loop and dm-zoned; mdadm 4.4, dm-zoned-tools 2.2.2):
-
-  modprobe null_blk nr_devices=0; modprobe loop; modprobe dm-zoned
-  mount -t configfs none /sys/kernel/config 2>/dev/null
-  d=/sys/kernel/config/nullb/zt; mkdir $d
-  echo 32768 > $d/size; echo 4096 > $d/blocksize
-  echo 1 > $d/memory_backed; echo 1 > $d/zoned
-  echo 256 > $d/zone_size; echo 0 > $d/zone_nr_conv; echo 1 > $d/power
-  w=$(mktemp -d); truncate -s 4G $w/a.img $w/b.img
-  A=$(losetup -f --show $w/a.img); B=$(losetup -f --show $w/b.img)
-  mdadm --create /dev/md/zt --run --level=1 --raid-devices=2 \
-        --bitmap=none --assume-clean $A $B
-  M=$(readlink -f /dev/md/zt)
-  cat /sys/block/${M#/dev/}/queue/chunk_sectors  # 131072
-  dmzadm --format $M /dev/zt --force
-  dmzadm --start $M /dev/zt                      # fails as above
-
-The script I used for all cases (RAID1, RAID0, plain loop, LVM raid1,
-dm-linear on RAID1, with cleanup) is available on request.
-
-Workaround until then: an LVM raid1 LV (dm-raid) or a plain partition
-as the regular device, as long as it reports chunk_sectors 0 or a
-multiple of the zone size. A dm-linear over md RAID1 does not help.
-
-Questions:
-
- 1. Fixes: patch 1/1 names 2d669ceb69c2 ("dm table: Fix zoned model
-    check and zone sectors check"). That commit introduced
-    DM_TARGET_MIXED_ZONED_MODEL and made the zone size check skip
-    regular devices, but kept the stacked chunk_sectors as the reference
-    zone size, which is the logic the patch amends. This is from reading
-    the history, not a bisect; please say if another commit fits
-    better.
- 2. Stable: "Cc: stable # 6.18.x". The md RAID0/RAID10 and dm-stripe
-    triggers are in v6.17 and later, md RAID5 in v7.1 and later, and md
-    RAID1 in v7.3 and 7.2.y; the patch applies to 6.18.y, 7.2.y and
-    7.3.y. On 6.12.y (it applies there too) the only trigger I know of is
-    an NVMe namespace that reports NOIOB, which I have not tested, so I
-    left it out; say if you want it widened. Older trees need a separate
-    backport (different context); I can do one if wanted.
- 3. FYI for linux-raid: independently of this fix, is chunk_sectors the
-    right limit for raid1's barrier unit? It makes a mirror report a
-    64 MiB "chunk" to everything stacked on top of it. The dm fix is
-    needed either way.
-
-Based on v7.4-rc5; the patch also applies to linux-dm for-next and to
-current mainline.
-
-I used LLM coding assistants (Claude Code for the root-cause analysis
-and drafts of the code, the changelog, this report and the test
-harness; OpenAI, Google Gemini and GitHub Copilot models for reviews).
-I reviewed the code and changed it where needed, and I am responsible
-for this patch.
-
-Kyrylo Biryuk (1):
-  dm-table: take the zone size from the zoned devices of a target
-
+Fixes: 2d669ceb69c2 ("dm table: Fix zoned model check and zone sectors check")
+Cc: stable@vger.kernel.org # 6.18.x
+Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
+---
  drivers/md/dm-table.c | 20 +++++++++++++++++++-
  1 file changed, 19 insertions(+), 1 deletion(-)
 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+index 48f25ab6b..aba085f8f 100644
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -1742,6 +1742,17 @@ static int device_not_matches_zone_sectors(struct dm_target *ti, struct dm_dev *
+ 	return bdev_zone_sectors(dev->bdev) != *zone_sectors;
+ }
+ 
++static int device_get_zone_sectors(struct dm_target *ti, struct dm_dev *dev,
++				   sector_t start, sector_t len, void *data)
++{
++	unsigned int *zone_sectors = data;
++
++	if (!bdev_is_zoned(dev->bdev))
++		return 0;
++	*zone_sectors = bdev_zone_sectors(dev->bdev);
++	return 1;
++}
++
+ /*
+  * Check consistency of zoned model and zone sectors across all targets. For
+  * zone sectors, if the destination device is a zoned block device, it shall
+@@ -1816,7 +1827,14 @@ int dm_calculate_queue_limits(struct dm_table *t,
+ 			 * in table support this zoned model and zone sectors.
+ 			 */
+ 			zoned = (ti_limits.features & BLK_FEAT_ZONED);
+-			zone_sectors = ti_limits.chunk_sectors;
++			/*
++			 * Take the zone size from the first zoned device: the
++			 * stacked chunk_sectors is the gcd() with the I/O
++			 * boundary of any regular device that a mixed zoned
++			 * model target (dm-zoned) maps.
++			 */
++			ti->type->iterate_devices(ti, device_get_zone_sectors,
++						  &zone_sectors);
+ 		}
+ 
+ 		/* Set I/O hints portion of queue limits */
 -- 
 2.43.0
 
