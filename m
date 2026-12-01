@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129435;
-	b=Uie0QNxxT0aSS/4Z6zgamg74Hc+mk006h/eZPgMRnId1ffTv1C6fGd9Be3rGP/Xpgob8
-	 2ff9nvXtzCgJTstfuNKWL97INsuVjGi5SJGeqagAyBTF/xOtisarU55+MqihCMOxYI1pF
-	 mdL8QzCV6x7tD93kyu+7xE2LZAiYa9Lh5IPF/BSzndDC7ShT0Qj/KGKLoI4dQyzjh5ZHh
-	 nTyAmpWC8G1sITJwpVqwzFUQbZK7Obr7DZzzwTMgH+mibUn2B870pDkuYW3/SIVvkG6Bu
-	 IwnfiE2tCs7pVp3TGsrH21rvcFFzTaBZM4XZ9kWqkgtc/NUXkiS8IJ6X/T1q27OMsHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129435;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=Gg9J+vyRgYmPxFqccnwFb5dL0gSauq6Qlx130wnKtz8=;
-	b=jVTG3ft+2SCVzcBzcuV8FNdb/55KViNGhueN4fiu5JQOu0AZ2BSjpOX8+LqTR8j/4EbY
-	 KkL27wLMfk1ajElWbsbqA5h87JOHbuoR2hw2JcmSJy9fAUuMvQTdfsOQBtbRU1hPAGTLC
-	 fgC8uzME9jumnXHDTcxmUIq4NrPute8CjdjGalJqEkMMybMuJhcQadv7+gWadxwwGosep
-	 dqu5tLYYz/koekJbVzznI/ZocOM9zjUDXt1XzUPpFSkuihoYJBbF49QUg3E/EbLNE30NK
-	 1aqR8lpx8ggXnZ692qTfnbb6lUQ34Y6hCwer09AnE5d2NjvK9VpxQl4Kr7GZPbY0ICw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796129443;
+	b=ibsayxyWY9JQdyjeXBLQtekXxM69PCCt1u77mrZZKjqGwv8QgD6igsBjMQtdlgolF6LA
+	 JojSrP1SM+NGtpLW/4Jbw40eLyZHnqAFS9YV/jFHwv0PK+kqO/zqpPVOH79CJd5ZH+mvf
+	 X/OwA6/V19dp2AAuH4iCjvm4586WM/Zp3tLdH+EqsLY7VFCBzmylCDEzw2LCE2ppPv9Vn
+	 7XK8vGqNLCpurJl8hdbllEzezutd9zcbUgXye5KcLl5W88Q2P3opMytHQVgGqNTtpZ2KI
+	 aIe+bD+laTBwa6+TlZ2hjlyq2paPxKwRprr8Qql+Ut7QdXktqWTHsAFtQJMNr3vC57A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129443;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
+	b=iFcsi/75Tfn4PBv4g35ywDOiH6t52M99g216ey9LUSxBhbOATp+TXMnxn1+xfX97nCIn
+	 gNnkLsAX5kj9o8JSsF+6p0QHrEmeJC8wr3ptdekeNJcw7DkBVUH+NlG6oX/WamWrtiZMh
+	 H8xzA4wxaJRR9kSGXAgJblJME6cCQsJacfo+OGKEXzU47SX+IcSus1OlNj9HNFxzDdmhw
+	 lg20cB3s0NIOvHzHJNKpwdLa0jFCUfRbTsSWZ+cCk+Lx4IF0mn0aX82OgnXCyKmUgwwW/
+	 OmK7dE2FNTp8eFRKs7aU7Vcs2v7LQgvGa6F+0dgg1wEspDTg9pqm8e8jfG9ckMG4hpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=DhjAxGQV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.128
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021128.outbound.protection.outlook.com [52.101.100.128])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D82606A320;
-	Tue,  1 Dec 2026 12:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D82606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-01 (Coremail) with SMTP id qwCowACnzPaBwg5rb7sTAg--.7803S2;
-	Tue, 01 Dec 2026 20:50:10 +0800 (CST)
-Message-ID: <9f418e1edd7fb5f94d03a94483e6f6f610d47a16.camel@iscas.ac.cn>
-Subject: Re: [PATCH v5 2/2] phy: add a driver for T-Head TH1520 USB PHY
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Philipp Zabel <p.zabel@pengutronix.de>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Wei Fu
- <wefu@redhat.com>,  Drew Fustini <dfustini@tenstorrent.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, Drew Fustini
-	 <fustini@kernel.org>, Manivannan Sadhasivam
-	 <manivannan.sadhasivam@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 20:50:09 +0800
-In-Reply-To: <9ced310aaca0a27c526fe010a66a3e7e7ed87ab3.camel@pengutronix.de>
-References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-		 <20261130-b4-th1520-usb-phy-v5-2-230a05b7e5bf@iscas.ac.cn>
-	 <9ced310aaca0a27c526fe010a66a3e7e7ed87ab3.camel@pengutronix.de>
-Content-Type: text/plain; charset="UTF-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47271606A325;
+	Tue,  1 Dec 2026 12:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47271606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=DhjAxGQV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ncTkxEByzoF97hUlKjNNqtm0c/02Ek3JSsmFLpq24RrRKbZimX4Ah4FzzknpIhS+U9w3EXzRdfStrAaaP4mYX2ZPUKCfmHbgnJjFKiPcs6oHX7qRW6lCrYoCpJwysa+5SdVg0wVdZXWtHJvhX1acuWrygXx3frgyPwDUWWzGowIm5cyF45yEdqump+g1UOTDbS9HA/+nxjnZ1z1gqiBY6NS8aK4gJras4muInvun9lzhEoFq9a7nZaGwHdVNbPl7v/5pD5osniDjeCKH/pRNf2dVSflHUIevNRCz1wwBn833CPgzsE9T+6E4VmoK6fb/JSNbA1FU4vw4KNDkdw/UYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
+ b=kAhPOFDF6Mokqyc6g9MkRUaUcmqJhsJ58pKc0o6eIO2ibeUiBuO7ooZN5gToq35s7muKZOKSOAaMajYTf5tuo8SL1iYbd0STy0w+N8fTaPtGqm5Huq0d13GG81TsiMk8vTFdZ3Eo0H2/MJLnmhDa5n0392/brXVZFGBy5B7Eqj/eGASNh4ajUdV1gj5rLCoaWMbFUrF3OOU6F4n2gOl2lzgRGG4hQDPqtO6NbF/PcfsqwuWQNmUG8ZqGg3Z6AOAFij1DDwILoSVcAs85Cdq3maeibHd6jGwXRVKeqHd6EwsI8UeFDZl+PMySgxTVoi9JUJfqZF5eQYljb+EXOWfeXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NJckCITiTg7mCEkXVS5Q9P2OEvk02oVUkSEBi9MGbO4=;
+ b=DhjAxGQVLfbXKoHPJzQFl3z72wnEa+gfN7itmtxHFeJeJOUlMnqoSXHpStbgaNBDW8Bbyhpz2Ql3h5GbasJ3GTdjBDWkEY0RAlGYajwfOmJn0cgwmgy6hPtOOAgUdL9pckzdurf137JT2b7Dfh2Fg5Jzzou8avFGXyhIpb+Xtpg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO0P265MB8972.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:49f::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 12:50:39 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 12:50:39 +0000
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 12:50:38 +0000
+Message-Id: <DN9EQX0MND6O.23ZKF82ZM5UTP@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
+ <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
+ <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
+ "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-pci@vger.kernel.org>
+Subject: Re: [PATCH v3 3/3] gpu: nova-core: gsp: send the PCI domain, bus
+ and device to GSP-RM
+X-Mailer: aerc 0.22.0
+References: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
+ <20261201-nova-gsp-dbd-v3-3-3ec5deeaed2e@nvidia.com>
+In-Reply-To: <20261201-nova-gsp-dbd-v3-3-3ec5deeaed2e@nvidia.com>
+X-ClientProxiedBy: LO6P123CA0060.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:310::20) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,83 +112,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowACnzPaBwg5rb7sTAg--.7803S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrWfuryUKF4rtrWfXF1xAFb_yoW8Zr15pa
-	97Ga15CF4kJ3ZxCw4fJr1UuFyrAwsavryUGry3W34FvryavryxGasrtrZ8uFWqyrs8XrWY
-	v3ZxWa429F1YyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
-	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
-	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
-	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
-	v20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
-	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0x
-	ZFpf9x07betCcUUUUU=
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB8972:EE_
+X-MS-Office365-Filtering-Correlation-Id: e0153f89-f0a9-48fd-7680-08df4fa9b3c8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|7416014|376014|921020|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	amXAeVjaCU3PMrc0f6cB3RUZer/34CJ1SdEanmh2AUkW9bdCL7b44Sj3dDynsl9P2sYRAQ3E2YbMJAnbqL5Ot4Y9maHwJ8VMkUvNhlnBd+gBdnxCbHT8gh/anhOk2dDH2cnugJco+P/rjLiXL7U6XxDf7RdaxuZYe3n7E8LalXruVSW915LdPwLWykXRTBpU7QCIOjSrV/EBpSIuI7wlxZYN7r7YvoEPicGNAUk8jJ6PD2CoX2iaJCj4CscPdCXhZDyx0qc1uFtLLtA3GuNTYkUIFQi/saRygWyxloX4Z7CFiA5KKYKzknuwsudkV7jGFn734ITU1ovqfS6UPpIsA+3h5FO5qu3ELXyn/dJPuSmaQI4wtCDlTvUbghvMSiyOYzfnxI0RYaT6i3Dsedl7UuhHyiqKL1abNM5YGwjEXlrMYwIATMKbun26eI2/puovD/4gRJH2eOBlQZAQ+zaHvDWCa35moBb0HeQHuiwxlLVBu1QqN6msYZ9m5b96lOyDdxdYOqlo0LXOPbe7LBK2Z0yiFWegltED0B2gHiPaAw5o4nxF0KJz06mqC4WHlvwLV4NonI9RJOO+WCKyPzbfTm6FCzgCP4LEXK7c5ZVL1PPeO1gztLegBhXjNAHP//XkngxhGXaY4SNvEut5JtXam8eY/6aChO2NtN16dLdh81OIARZf7DU2KuUzAu1P2Ji5yNki8fjLRsUcvOzCFE/Zgw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(7416014)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VmNrMEVBa3VNMWVYU2VqWDNJWHFFN0FlWW5INFpTeUZQaFhRZnFRS05kNUQv?=
+ =?utf-8?B?bjVqeE83dEZDYUs4THNuVW1pTWdzMGlRZmllOWZEZG9TTkN5cStnZ2Q1djBG?=
+ =?utf-8?B?Wk5yWjc2bFM4MUFzV0JnVkVIZ1BQcW9VNzBTUmJjdXdxY1Y0QzNPY3pBNTNj?=
+ =?utf-8?B?OUt6U01ablc1eGlKM2paV3lpaGZYNk1pNk1WWUZRcVdCejRtQll1cWJ4L2ox?=
+ =?utf-8?B?VFhVYTNPZFNER1RKY3FVUm9nRFNqSitiUjNxS0V3eERudExvczNvZ3VORFR6?=
+ =?utf-8?B?YlYzNEtWTXUwY08wZHBpUWhLUk9VU0xVbGN2ekVmUXlhNUh5SUNNRDZxYnZv?=
+ =?utf-8?B?Tit0UGFheFJZRloyQjhtSWQrdFplbHY1cEhTQjRRQlUrRmVrK1NjS0lXRzVE?=
+ =?utf-8?B?YTVJWEdNZitONk1xSjRjYUhuWlJvR2J3NjJTKytjUkF1ajF1NDRYVVZZSVR5?=
+ =?utf-8?B?blZQNnZyd1lNNkhYOEdTWWNQOHUwc0dOUUdhcWE0QloyTmtYeStoNnBJZXlJ?=
+ =?utf-8?B?L1pHbnNJcFhhaWdpT2prYUIxdG1QRy9GcjFHYUR1aEVOSWxTWWxDbkU1Q1J3?=
+ =?utf-8?B?cjlnR0lwakRrdEVmUFlWWGZuWHZORHk4b3hJUG1iUW5QajZrKzBCS2lNeXVl?=
+ =?utf-8?B?ZThWTzJ5SFNHVng0VUNwTStleENzQzJuZDNaaXJqWGtpWjB4VmVJcEtpMmdr?=
+ =?utf-8?B?eTBYb291bHAwN2hDeWRIOXBwNHlBbTh1eHpMYjNybTdENkhyVTJrSS9oaGMy?=
+ =?utf-8?B?c2lyMGw3dlFtS0puaTUxU29kTExWVVVDUjRpMkQ1VHZhV0hKT1FSUWlFcXkw?=
+ =?utf-8?B?SjNaRnBCcE8rM2hDekZaOHFzQW1NeURiREZKc29uTmplSW5OeWwwbU1JUitD?=
+ =?utf-8?B?U1VLWnRZYjFnSVo4cHhxWmF2THplem83b2IrazFYdWhjNTM5UndZcjRqNkRJ?=
+ =?utf-8?B?SXJRUjZncjFYMnBUQTJua2dLNU1vVU5iYU8wL2E3RU5xdUdxNlBuNXBaQ2o2?=
+ =?utf-8?B?RWQzRDRIMGJKUkc0V3k5WVJpTDNXVkpqY0w5bVQ3Q3hsUU85SXk3R1gwZjFI?=
+ =?utf-8?B?K1lROGM1VnBLR1ZKUFdOQVltd1E1VFhoY29tMXM1eFVHVVhTaUIwbC9lK1Z0?=
+ =?utf-8?B?UkZjN051MEc2UUpOMVppYnB2MnFSSEV5dVVITDUrOUcyU3M2K2lxY1RLZ3Zr?=
+ =?utf-8?B?STJhL3Y0aS9ZTmxDcjQwNGNpVUJDTUxSWFoybGw2RmwxRndOUDBNZTJIRmw5?=
+ =?utf-8?B?MlEwQU9MbVM0OVR6ajcrUENzMmpMWENWaEdOOXlZc1Y3Ynlza3FSNGZlL2F2?=
+ =?utf-8?B?L2F1UXY5cTViQkIzQ2lSYk5KRnZrQVljMUxaeldRS1VWaGllTEdlei9jbkRN?=
+ =?utf-8?B?Yzg5WmxvTHJmZWRTWmZVeHR5bWhYTit3ZEhKdEZQRXJpTVUxR2tBa3BJOFNO?=
+ =?utf-8?B?Rm1EZEdZVjBPRzJIVUx6Z1hFUCtyaWNHRnJBbURNU0NhNk1ycFJxWHBpdFB0?=
+ =?utf-8?B?d3ZpWFozZFpCK21teG81MkV1eE1sR0Y4TUE4akx1RDRpSUNNUE4vUVdiTThP?=
+ =?utf-8?B?c25WdjNzOWVYNXJRMW4wcmNicmIwOWFkVUpqMjYxTW1oaTB3cEc3eml2dFND?=
+ =?utf-8?B?TU5OZXVCZUxIcVgxaWdTcG1NZGhrT1YxUHVscUkreDc0cUdtRkJ0a2Nra0FO?=
+ =?utf-8?B?enl6YjdNcHZjMlZvUTZIVmtub1BQd1JmcEFZOVN3UUFaam9MM1BGbklIWjRB?=
+ =?utf-8?B?clZMSG82b3VDSndVMjVGZWh1ellqOWh5dHZOQXlqeEJ2UURSWFV0NkFtdTBR?=
+ =?utf-8?B?K2NpVXJTaWZoTXp1b1dEL2wzd3VXUkxYOENYcXJhcmdJaGtld3FVd1BWdjEx?=
+ =?utf-8?B?UU1DTXpFbEhOcitLRWovZ0FVaXdrbElGYmdMcG5HazNHdEYzaDdkTGs0dWZK?=
+ =?utf-8?B?RE1wVk9GeUxKVk1uMndnNnhEMm9lWVZ5OGJTOWZjTUU3emdORDRMc3NhVEl0?=
+ =?utf-8?B?dWt3eXFCRWZCaU1TNnVaMmpSODVyWG43c1MvQkpJb2haQm9FZkRZUy9hRStY?=
+ =?utf-8?B?ZHJHay9LWUpXOHNRQWlhN1lhckNsQUc2TDhuZ005VzAxcE5zZEs5bG5NMWlu?=
+ =?utf-8?B?Lyt6NDRmeTI5Ujh0aXlWcjIyVGJMOGZRSmdHUUgzUmQ1WXBTajlhdDdRbWZI?=
+ =?utf-8?B?ditKQ0g5dXZUbnNqcUdjVC84RUUweWlsME5hcEZBTGdBeGk3RXRmNG9JUW9H?=
+ =?utf-8?B?Q09JWDBNUTV6VnM0d25RNlJWbnhnU0JEem1pN0tuTHdzZ3NGZHp1eVVBVHFJ?=
+ =?utf-8?B?MkhicHlKWGkvekd6RkRJeVorZm1NVmh2bGNyZVlwZXhxWUxBZVljZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: e0153f89-f0a9-48fd-7680-08df4fa9b3c8
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:50:39.5602
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6trziVQHoQHTxatZ659Vlw0vxRwTFoXvKExMy1RYxXWRhuiimQv5EWelF1C4FxJYxB6qi44F1woGIP6gYIZeTA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB8972
 
-=E5=9C=A8 2026-12-01=E4=BA=8C=E7=9A=84 11:22 +0100=EF=BC=8CPhilipp Zabel=E5=
-=86=99=E9=81=93=EF=BC=9A
-> On Mo, 2026-11-30 at 17:07 +0800, Icenowy Zheng wrote:
-> > The USB PHY on T-Head TH1520 SoC is a Synopsys USB 3.0 FemtoPHY, with
-> > some PHY parameters exported as another system controller along with it=
-.
-> >=20
-> > A few PHY parameters have unusable defaults. Add a driver that programs
-> > them before releasing the PHY from reset in addition to
-> > clock/reset/regulator management.
-> >=20
-> > Reviewed-by: Drew Fustini <fustini@kernel.org>
-> > Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
-> > Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> > ---
-> >  drivers/phy/Kconfig                |   1 +
-> >  drivers/phy/Makefile               |   1 +
-> >  drivers/phy/thead/Kconfig          |  12 +++
-> >  drivers/phy/thead/Makefile         |   2 +
-> >  drivers/phy/thead/phy-th1520-usb.c | 176 +++++++++++++++++++++++++++++=
-++++++++
-> >  5 files changed, 192 insertions(+)
-> >=20
-> [...]
-> > diff --git a/drivers/phy/thead/Kconfig b/drivers/phy/thead/Kconfig
-> > new file mode 100644
-> > index 0000000000000..ba0ceac54c1b0
-> > --- /dev/null
-> > +++ b/drivers/phy/thead/Kconfig
-> > @@ -0,0 +1,12 @@
-> > +# SPDX-License-Identifier: GPL-2.0-only
-> > +config PHY_TH1520_USB
-> > +	tristate "USB PHY driver for T-Head TH1520 SoC"
-> > +	depends on ARCH_THEAD || COMPILE_TEST
-> > +	depends on COMMON_CLK
-> > +	depends on HAS_IOMEM
-> > +	depends on OF
-> > +	depends on RESET_CONTROLLER
+On Tue Dec 1, 2026 at 7:16 AM GMT, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
 >=20
-> Drop this, only reset controller drivers need to depend on
-> RESET_CONTROLLER.
-
-I think this driver would not make sense if the real reset operations
-aren't available (because this driver tunes some MMIO PHY parameters while
-putting the PHY into reset).
-
-However it might be valid to compile test it while using the NOP stubs in
-<linux/reset.h>.
-
-So is there a Kconfig option for such situation?
-
-Although I am okay with removing this depends on in the next revision.
-
-Thanks,
-Icenowy
-
+> Open RM sends the PCI location of the GPU to GSP-RM as one word, which
+> gpuEncodeDomainBusDevice() builds: the domain in bits 63:32, the bus
+> number in bits 15:8 and the device number in bits 7:0.
 >=20
-> regards
-> Philipp
+> Nova-core's system-info command sends the PCI device ID in that word
+> instead: the bus number, the device number and the function number, with
+> no domain. The two words are equal only for a GPU at device 0, function
+> 0 of domain 0, so GSP-RM receives a wrong location for a GPU anywhere
+> else.
+>=20
+> Send the domain, the bus number and the device number instead, in the
+> layout that Open RM uses.
+>=20
+> Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+> Reviewed-by: Danilo Krummrich <dakr@kernel.org>
+
+Reviewed-by: Gary Guo <gary@garyguo.net>
+
+> ---
+>  drivers/gpu/nova-core/gsp/fw/commands.rs | 30 ++++++++++++++++++++++++++=
++++-
+>  1 file changed, 29 insertions(+), 1 deletion(-)
 
