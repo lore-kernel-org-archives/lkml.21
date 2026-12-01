@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116048;
-	b=VQekKXSwmCV3XTiWeAsnsP8DgmO2GmCvogSGd5FRaI8N0cWuvtBzTvKelc5Ff6CqvuHY
-	 lZnH8vnzssaIq/pRyILU6t/hFEl3pyZR35naszpQvrNc9az4WhBX6uON3KLfPaf5+A6Jb
-	 CKN3HvLW/nHEO0qp4MtVKgDs6/9XQmqpeDuSWNdB/K26NU3IZwENVNSF3VdFlYcjncb3g
-	 CjEx84nVEJL/haP78CBTUHcz4Eda+MeZcoBOHsN6LcKaWi0C2pREt3EvTy+pTVPp0ZUKy
-	 MF0mdxFvD6kAfpoibZ7pqtMXjgKIDMRRdj9QOMfQt0U2gOPIwLTJJ6qC4QtmEuVg1GQ==
+	t=1796116064;
+	b=5ombiF7DTOcGee+OdckNdJWVj8hKtR1StuvTo9X127XYhVGaoQpHkvuDNaSTlkCo7nbf
+	 g9cHW4zbi2K7dtGwgewCbnMdZ3/MoRYTSyErd4jKes0NEZlyx+dCfAxkqDZLj/FA1WTw0
+	 xyELmcvKiOZbYsoFH8wqbCY/If4vO7bMGgc9MnROMGp7dg6bXmCTfZ41nukK6UGFcY9j0
+	 4ji/OYHdyzw1jK5dePbwDSGOqRht94yjaNbSJ4++TOyrCnRSW/lOzIgB+zMkR1bvgyEmJ
+	 aVapNw66HVXkRcmmE8AmSf/+TkCZnLoHouFx/u3rEdOwG9nLEBAaPPHNc0jetJFgU+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116048;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-	b=GTESe12jgKhAfyrwj6qGFPTINjx2jiWxoNDOxgr94REBnH6Hg7TEWXKzkT9TnDjHeBhT
-	 ue5X9/1SuJ2dRGlg4tAJKs5iKWECLWkhE7gkqTm1o/IV7jUtEcZT4kaIpd9UZowShvfF3
-	 /aZD3/aRfsdCaAZ+rxXJGksd1+q8R+h/f+C719VK04UAbk63cMJL+4nX9dHqGNrB4y3h3
-	 b3UdY/0KEaljPAsu3wlhqaQOGb8xxmrKbYHEyT7j+XOQq19kh0MyWlmQbcweATs3CPbau
-	 k7deYdAOfALA3czAbsNrBg0qZFJ6YzGbodiRZ7fdWDxXSojlRLnPg0oDacy/mY6LD3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116064;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=03JvWk9p8MaxvvfMABVvE2lQ2OR39LPrcW1JgTqG3WA=;
+	b=r0I6KN27SrJ7faXM32Rw00oZv6+IK8IK3EB/ALPDHDrvF7eEl+UR0SA4sroIK1aRf61T
+	 uP9gUpZHZcuSuOYHAaFgU1Oi+VEinDqH/smP7Ffgm54ohqPbi0lS8r3Sp1wV/9P7G3uO3
+	 odpNCYl1ApxdrT/CmYmpaxqd3WVPG5jcG8W65SlZ0zCrSxrrm1N40bMlKNq4w7j7m1AUm
+	 LLSQgIcA9EPp5SO2Ix6Y1jSJGinMh0ISUVRGulZ6LxamzeO9/NMCkvdNv9VOsKxGzfrp9
+	 nbWnN9dM2CGhexlKxgWoKyfLOyhPXAC/7UYGbS9dBgTr0QkOV1hnjfr9USTV/dtxv/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DRyscj1T;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EBD606A33F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66EBD606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DRyscj1T
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso4790668a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 01:07:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796116047; x=1796720847; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-        b=DRyscj1TpWOo93/PAA6vVd86TO0WkY8YPKAZ2d+O0D5Tl3aUvlZOPgEj3DEz689D9i
-         iciATzOUiD56PPFmSy07Nal+ruKeqg+FG8uFhsg/0r7TPVIAh1f9kdoMAH82qVEv0aVq
-         x5zFUmQ3UCyizaDn2tM4Q3ztbhi+rp76nBjrU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116047; x=1796720847;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n40PetHNIXr4yFDXf3rsop5Fmf4xRUm4w6gEBim4yhk=;
-        b=eV7+hhF+rnpNKyvQknhhlaqSBO+VI2MOFyudzcqmncAGfj7zTE+Y7hdz2OywGlpYPr
-         bqU76uUkGXyNwjrIT+5wbAI8ubbVFdvn8aXAAEVYI0h91wwwosJ52xhZ8Qhg9J/y3pgq
-         39GTiABsj3AusCtXILpY0b1SVab/gE5bZ+SuZz9TunLnhhySNaxnINLXVfwQx423sNF4
-         ZDjOduiswJsx9b0KT9eyiQi3+ryl6JPth5HwO7HsubP/y1Hi3sh3auWZ5BMmqSl9v58k
-         Y++p85vfUoUq8tWJtek91oIOlPgiA2YnsnCRTlGIEbvHJFIz0x0YZD36N1+PDI8kcqnu
-         V8pQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5kAbf+qsV+REYO2RHJIhPD083PJ8YzRIfZrRRc1KiHjMVCMee8XdS3naS0MhT7aH1Rz/VLNsX2crUJQc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OLFr/DJ5yf02y0CrOgLJgXhcugHkKDluQvZ7sZnG0GOXrYNuw
-	GdEve6D1M+rxc83/07/xxzwp2AGH+lbCZP1V3qL9diQ6M1u6MGMQa/1ldlMA/HIH3Q==
-X-Gm-Gg: AZFdTZd6THAr5jrbPsuNbBI+K/ALt2g7FkVmZYKjcj2ize9LXrZrUeARUIx+g3JuZ1i
-	MFMiLQ9K20eOd3lo+7SH/5RGD/i9M/viwiqjYQNfx3OvrHA/TJmdlCtOCVE2i6rBsM+5R1OuW7h
-	EAISnCR9oxpLmJqX4o/atG9lZ23ENBWN77vZWAE0Zd/FVuIFncN/1Hrtabqw4etQwfNNCEDjY/f
-	2YYcHr0PD31Xpy7cQoiIZ89WkeDhA76mbDd86PKWn2AL58A90CZNgmK7URbsfhQajpj86rY/PFE
-	7awYYJAiw3Q+a2Ky/cpdDMLqgUpe9TsMZcthfbFp1hu2MM7Vh2Slxgg49gBMS23AvTswls/KcZ+
-	ZK+KbKYrixmSazoJZJLS6AFei00WnCzaFas6njboZai5P482TBx8QxTAcEyWJ1lJTtitSjyPam7
-	bXirisKRjF+W6xnEFZ+6jTusvotz+iLcObXugOjhidc69VE3c7h5a4WCnRwvUxq/bdlfKXR1Set
-	hfl825ec6M4FyKdO5TfCErHOycxgu+BTZs/GPriWc478elK/31GqTNjGPMmKqM/5zvltUpy9GqK
-	wcF8oQP7BN+c9WKBqgWYGJbWg+pF71oWMil/IGV62RLD3B6CKZMH0QkfIl60pMV1sETS8FHGHG8
-	0cBWdZ+WV0rP86YJwSA==
-X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr32994281a91.36.1796116047370;
-        Tue, 01 Dec 2026 01:07:27 -0800 (PST)
-Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:b627:1570:b7a8:70e6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm58688302a91.3.2026.12.01.01.07.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:07:26 -0800 (PST)
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Minchan Kim <minchan@kernel.org>,
-	Richard Chang <richardycc@google.com>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-mm@kvack.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [PATCH 7/7] zram: rename mark_idle() to mark_slots_idle()
-Date: Tue,  1 Dec 2026 18:06:40 +0900
-Message-ID: <20261201090703.1040645-8-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261201090703.1040645-1-senozhatsky@chromium.org>
-References: <20261201090703.1040645-1-senozhatsky@chromium.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452B2606A31A;
+	Tue,  1 Dec 2026 09:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 452B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08837032|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00189074-0.000178695-0.997931;FP=17094488526114743777|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kE5VdfP_1796116056;
+Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kE5VdfP_1796116056 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:07:37 +0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+To: linusw@kernel.org,
+	florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	daniel@dragonzap.com,
+	wangxiaolei01@kaihong.com,
+	iivanov@suse.de,
+	andrea.porta@suse.com,
+	phil@raspberrypi.com
+Cc: linux-gpio@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] pinctrl: rp1: fix RT sleep and clean up map freeing
+Date: Tue,  1 Dec 2026 09:07:15 +0000
+Message-Id: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,60 +61,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rename mark_idle() to mark_slots_idle() so that its naming
-follows current zram conventions: mark_slot_accessed(),
-set_slot_flag(), etc.
+This series contains two independent changes to the RP1 pinctrl driver:
+a fix for a real PREEMPT_RT bug, and a cleanup that removes duplicated
+code and a small leak.  They do not depend on each other.
 
-While at it, fix up the comments (there is no init lock
-anymore, and the cutoff check has always been strict)
-and make trivial coding style tweaks.
+Patch 1 makes the gpio regmap use a raw spinlock.  The gpio irq_chip
+callbacks run in atomic context -- irq_set_type() is called with the irq
+descriptor's raw spinlock held, and the driver itself disables
+preemption and interrupts while touching the registers.  On PREEMPT_RT
+the gpio regmap uses the default spinlock_t, which becomes a sleepable
+rt_spin_lock, so writing a register field from that context sleeps and
+triggers "sleeping function called from invalid context".  This is
+reachable from ordinary userspace: requesting a GPIO line with an edge
+trigger through the GPIO cdev ioctl ends up in irq_set_type(), so any
+application using edge-detected GPIO lines hits it.  Other pinctrl
+drivers have already adopted the same fix, e.g. armada-37xx.
 
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Patch 2 replaces the open-coded dt_free_map callback with the core
+pinctrl_utils_free_map() helper.  The local copy only frees config
+arrays of CONFIGS_PIN maps, but the driver may also produce CONFIGS_GROUP
+maps through the generic pinconf DT parser; their config arrays would be
+leaked.  The core helper handles both types and removes the duplicate
+code.
+
+The RT bug was reproduced on a Raspberry Pi 5 with a PREEMPT_RT kernel
+by requesting an edge-triggered GPIO line from userspace.  A full read
+of the pinctrl debugfs "pins" file (all 54 pins) produces no warnings.
+
+This patch was initially drafted with AI assistance and has been
+reviewed and modified by me.
+
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 ---
- drivers/block/zram/zram_drv.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Changes in v2:
+- Patch 1: unchanged since v1.
+- Patch 2: add the missing Fixes tag, which the automated Sashiko
+  review flagged as a low severity issue:
+  https://sashiko.dev/#/patchset/20261126035420.1836760-1-wangxiaolei01@kaihong.com?part=2
+  The CONFIGS_GROUP config arrays are allocated by the generic pinconf
+  DT parser, so the leak dates back to the commit that introduced this
+  driver's open-coded dt_free_map callback.  No other change.
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 6a48f11b26c0..36873b655d66 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -429,10 +429,10 @@ static ssize_t mem_used_max_store(struct device *dev,
- }
- 
- /*
-- * Mark all pages which are older than or equal to cutoff as IDLE.
-- * Callers should hold the zram init lock in read mode
-+ * Mark all slots which are older than cutoff as IDLE.
-+ * Callers should hold the zram dev lock in read mode
-  */
--static void mark_idle(struct zram *zram, time64_t cutoff)
-+static void mark_slots_idle(struct zram *zram, time64_t cutoff)
- {
- 	int is_idle = 1;
- 	unsigned long nr_pages = zram->disksize >> PAGE_SHIFT;
-@@ -455,8 +455,7 @@ static void mark_idle(struct zram *zram, time64_t cutoff)
- 		}
- 
- #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
--		is_idle = !cutoff ||
--			cutoff > zram->table[index].attr.ac_time;
-+		is_idle = !cutoff || cutoff > zram->table[index].attr.ac_time;
- #endif
- 		if (is_idle)
- 			set_slot_flag(zram, index, ZRAM_IDLE);
-@@ -497,10 +496,9 @@ static ssize_t idle_store(struct device *dev, struct device_attribute *attr,
- 		return -EINVAL;
- 
- 	/*
--	 * A cutoff of 0 marks everything as idle, this is the
--	 * "all" behavior.
-+	 * A cutoff of 0 marks everything as idle, this is the "all" behavior.
- 	 */
--	mark_idle(zram, cutoff);
-+	mark_slots_idle(zram, cutoff);
- 	return len;
- }
- 
+Link to v1: https://lore.kernel.org/all/20261126035420.1836760-1-wangxiaolei01@kaihong.com/
+
+Xiaolei Wang (2):
+  pinctrl: rp1: use raw spinlock for gpio regmap
+  pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+
+ drivers/pinctrl/pinctrl-rp1.c | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
+
 -- 
-2.56.1.839.g22a8290db9-goog
+2.34.1
 
