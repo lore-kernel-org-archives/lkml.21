@@ -1,66 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.157.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150213;
-	b=dxvMKpXgnnbgSOHhSjiHaiCeLh8x6XHUhwJeLHVNw80UVfMPLoawfcWCkIXMdAIRxc/p
-	 i2LnEzeWCLMDMvMQG1R/I9hGrserNnMd/93SDsldMx1aiyfLW2/6mnWPn/ISIHrpDfx56
-	 VIWDvtSV1uDHS0RnmE1gr+vEIOM/heJ0Geae5JnsU+QHGK07V9JXcCAqZBvnXyBxj6IBd
-	 8qX+EqDlrrAodvFJQfh6v78HPsGUNvdyKlyJMf9cBYbrJDWr1IpVAYQDlci2XArFVDw66
-	 hXaqRcT/KYxOmtvkWXQPELxcJBgCcNhlJZE17kWqKmMssykBL/YhjKJxzq8irhu0jUw==
+	t=1796150221;
+	b=5L30AjbGJafN63L9telgDk16Z5r6/Q6Bm5O0Ddnupikba3uPtikYR5yA7IJ65TJRLBkm
+	 +zNM6gV22VcJ9C8pY9CMhkqF9N95jY+wkX841WAkOMlJyoNvlg+QAmror1yj3Ln80+S8m
+	 oelGErUFe1CKnwQysJJ3EH92tJYq0s0EJzEdjWdJ24M0SSJayBuLG1urYE3BSbbaHouS/
+	 EHR1V09JWTHx2RJDyQFtZnvb2+R+LqYsob39K77H++n05RnPEQQ2n9vF1/UMkN5zDSXE9
+	 MtZNi+OHxmS+OvK80ix2+UqkVN0LA5SUJVbzXHZvOOSCqtt1tbrDWtpnJtIf6rdlW3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150213;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Reason;
-	bh=v9ylzGk5jsrN/ACuPrSINZ3jHotrkf6ShD2kMfd1fms=;
-	b=3sl+U2dFcxeo2I4fhLwB4I3bHcaqqzWI1dTVenGyNN4xw/pEzUivY6Xbapusreo7hAvx
-	 oWjbzPNA1EqK4kVbEudoG835dW+e2MUF7/gXYTCiNfOk2p+72OO9+V2hjcybtpuy5PUJp
-	 0LZDzBiGkO01Mzh2cwh3PlONV0mZSQ6X4F88uU8Pp7RKevzu/K0uF0RWrGC0FskXVnNmH
-	 8pRAsfEt4Fd66FFlJY/iHVsqayibKPcIhi+1jw4O+GOi5jED4/08ZPydtumean/7sLYyJ
-	 zlzrP58J/uEeQ3cbi1mxNjwMivGG3X3Lq4j7JuWnin/17bHtRNXQbV4PzKeBIiLsTog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lzOn4KlJ2Izeh4Cys2S5DEJk/dEveIQW9efqRC0Utvo=;
+	b=sP9grUCjPcmfhLN8kgDy744dKvg2WA2lq8vGaPOpsY2M/zBUwpEpFquAw3R9EibWBi2x
+	 g7a6wUI8OnRs2JDk9EQcH4oyjD9OFR/GMmuecNPJIYk+dMJOqOF5yof45Vj3zJPZf14E2
+	 cGr1PQ5VW/ntRap284mN+YwEW7TIVIzct9WUvD1jyCPeOrvC6Km0pZqA/KcrZQaAxu7q5
+	 1tFBNY2bNcDzLrblPgGEnjGTP+Kjvrk0xBdkP/eiDnzHkSC1Gypqz7tojT/VvUxphR23u
+	 7JVY6qBpRJtB9Nn8hWrsC/H+bYAW8+drG+aC8CoGg9WoV2HXH1jKYReJhW4qkSu0NBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=plexus.com;
-	spf=pass smtp.mailfrom=plexus.com;
-	dkim=pass header.d=plexus.com header.i=@plexus.com header.a=rsa-sha256 header.s=pps1 header.b=ThaEoe2t;
-	arc=none smtp.remote-ip=67.231.157.77
-Received: from mx0b-0046e701.pphosted.com (mx0b-0046e701.pphosted.com [67.231.157.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cFho76ml;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD66606A32D;
-	Tue,  1 Dec 2026 18:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD66606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=plexus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=plexus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75ED606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75ED606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=plexus.com header.i=@plexus.com header.a=rsa-sha256 header.s=pps1 header.b=ThaEoe2t
-Received: from pps.filterd (m0341555.ppops.net [127.0.0.1])
-	by mx0b-0046e701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1IXF4M2283446;
-	Tue, 1 Dec 2026 18:36:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=plexus.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pps1; bh=v9ylz
-	Gk5jsrN/ACuPrSINZ3jHotrkf6ShD2kMfd1fms=; b=ThaEoe2trnTE5ok/V2vuH
-	8syZxKE5wksf0pWq/m6+o/qiHeBm4UtFVuZ64U525ZyHCjt4CDn8peko4g0maJqF
-	yo0AlZoyonYQw4kVBIu/KAJwdPnzFG/1DtDmSfR6TNJSZj/55q/hqMJDGLuQWG0H
-	JSCuizZg5VtL5W377ez29tV/Wmwyrgvd+yEcqd4XQ/NJCUg5b0+Mb11QmOzBzn9q
-	zC0FNHcIXzqJ2jZesZwOumDhUmykN1cEu6wIwo0uQGuSzgAj6fpIue1xfrJAoBXv
-	1p6jVmQTK4OtudNmX+MTCAu/Y0YqNWsm6RyHk0TpEdmRVKr0O8XAhyJ+8xseQp/i
-	A==
-Received: from intranet-smtp.plexus.com ([64.215.193.254])
-	by mx0b-0046e701.pphosted.com (PPS) with ESMTPS id 4j8d72qcnk-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 18:36:31 +0000 (GMT)
-Received: from LNDCL34533.neenah.na.plexus.com (unknown [10.255.48.203])
-	by intranet-smtp.plexus.com (Postfix) with ESMTP id 212683F18E;
-	Tue,  1 Dec 2026 12:36:30 -0600 (CST)
-From: Danny Kaehn <danny.kaehn@plexus.com>
-Date: Tue, 01 Dec 2026 12:35:03 -0600
-Subject: [PATCH 1/2] Documentation: ACPI: Move i2c-muxes to i2c/
- subdirectory
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cFho76ml
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f01f296937so90638055ad.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:37:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796150220; x=1796755020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lzOn4KlJ2Izeh4Cys2S5DEJk/dEveIQW9efqRC0Utvo=;
+        b=cFho76mlyLLstdN8EXwxlr1/jZAiLEf0emFFwJdDGC7U0eR3oyWUMJUP99hNNaBpH0
+         v8vkTrnOTW/JweAG6SLK+LoiXlwjS8eH4KRvXcr3LDNoBEOAh0nDoG/7/SBtX37SHVGG
+         7RHGn6JHdjrP2bkzEmEFAJ16d035+0YGbXTzdRwos+GANwNsweRYzLbeovrr3YivOThe
+         pZzkBxB5MhxkrRFdQnH6Cixg7IdQEEkH5rmz5dxOC6cbgiNVeZFDI6DCajJtoYoN4nEX
+         rlkntSG7qDs3hqlDIOdXzkxJJfd/DjW3p+VoKtgUzSyfyobSVLNxJ0Qisddrffo9vbYq
+         5n2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796150220; x=1796755020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lzOn4KlJ2Izeh4Cys2S5DEJk/dEveIQW9efqRC0Utvo=;
+        b=UIrkUn2tigy+1Q4LCGUsMzedyo1dCv1Hli2GLZQcSzdE5jSo8zZHDQpHKcy+ZFjDro
+         3p6gk5une88b1LZxdhlXE+fWke6aVJXniWEUXqQR4LiyLayMaubxZaQbc6akKi8nVOj4
+         pVr1aZv9rcZ2LxtSzJhZSzYOg7r+TyKBPBh+xA1GJXEkIgvxK3ObDr1hRiPZLPWmKPbZ
+         mlGzakdwWc7rLlNd+cst63chL4WNy148txdWDgIy4qoPyPyx9PxfWjyKf0HusmStwXzc
+         ekW5H2fIxPZza4c64E6cb6RirFFx+XTvthLiaZYs94t9zbDdiTfB26AkPnDf7sxZ3iiH
+         6/BQ==
+X-Gm-Message-State: APuU4Z8+9en2RaIJHOUL5G35psu0qFS3uBeuSuFiM0SORK8Sxdkc1dF2
+	QFhb8eicAZ/S6GEUwb8eEXbiQmvO20+aLBjOITcexPMm9Zw2I/VaIJ+vquoi1g==
+X-Gm-Gg: AZFdTZfvqmMTsMFu8Ds53bRMyddPlRXLfqJZFFRtd4M7b6hsSrCTtqRqAUFtnVTkg22
+	kU3Boqp/yll0uuDcWUy9ejgVCYETYaRSQ4BY/Czc83rHDhUzhsg526pPXOXXVDdeZCrZk5SOt+U
+	+dF3AJO8Sw1l7rIedDHjMLQ1iMbiJFiVIqF9upy36J8F3cSBpzjqagY5r7HzucMBGfwZ9MZtyS4
+	cmIVJ5rkHZcMz+klANArEKS0B/zo6LzhT0iYdFekkidiy8o/2ZSpaZgDS0mqqL22codhsa1hy2t
+	+3XkIU8HYpMB1Xn0svtMO6uoJW8Vahm88bf/28+L9QKV0K1Z4cihfZOWTm5ultsZdGUP2u1Rnf7
+	cJb7WfHYmSbLjpyupdgVv/qzsL0OJqRSj+s908cIUp/1I4VlMLG4GdB/iB6E4VudVi3KHTxhWo/
+	W487VZstkwgSRmtQ2mSjlwPhRYKC04E4vAz4Qb6KDVH2sGLENl1JRYDGCbK3DpaobeG7hfCcgoW
+	whsu1kSMYCD2Wa1KtoY6M68ANiBiUfuDn/YL4SWC7sfDuVyLf/UpzyPlTkkMl4j+g0zLNO2EtWT
+	FFApOJsElgDJMoUeWfaBDNfER+F9l0yrQ95dxqHdMCBAsaWaSTkoCXTUw4a0gYrLaka6L7tJFa6
+	dH5hW6kJ5aln9yWzNDrF95a3iS2qWgz6XOPVb/qBdFvUSLA5wFwd/Mx+Osom6Gu3ClXg=
+X-Received: by 2002:a17:902:ea01:b0:2e9:8ef0:cf6c with SMTP id d9443c01a7336-2f03f1ed55dmr400169835ad.26.1796150219555;
+        Tue, 01 Dec 2026 10:36:59 -0800 (PST)
+Received: from f2fs-test.c.googlers.com.com (193.67.125.34.bc.googleusercontent.com. [34.125.67.193])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f120769sm189573835ad.57.2026.12.01.10.36.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:36:58 -0800 (PST)
+From: Daeho Jeong <daeho43@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	kernel-team@android.com
+Cc: Daeho Jeong <daehojeong@google.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] f2fs: don't run out of free sections in the dry run of resize_fs
+Date: Tue,  1 Dec 2026 10:36:49 -0800
+Message-ID: <20261201183649.4162618-1-daeho43@gmail.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,78 +95,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-cp2112-docs-v1-1-92156113ac84@plexus.com>
-References: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-In-Reply-To: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Danny Kaehn <danny.kaehn@plexus.com>
-X-Mailer: b4 0.14-dev-d4707
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796150104; l=1392;
- i=danny.kaehn@plexus.com; s=20260127; h=from:subject:message-id;
- bh=voKApeMnYv4AEUACUusPbD1R0WJzVb3bHRdpG0/g6TQ=;
- b=uqg4JUGjvUZJA0p7yVnQ05rTF7268Nk8djrFlT78tqybTKoBHO7bgwa6cQF1x7pJ0Iloqff79
- eA+X3ji3nD2A2ZQq7BMPVp35v4rNALkcNkldM9HRtmf+FMbp5KjY6vI
-X-Developer-Key: i=danny.kaehn@plexus.com; a=ed25519;
- pk=cbcR30mXg2VNyXtpE2SxVSXEDWLYwrxgnPCjJZn6A8s=
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MyBTYWx0ZWRfX2ap6uY1K6R4n
- sjHNoTSi3kuekfiMEtMpB4rqzSQDcO7OH3kvqD+yiQvKH6Xu6yB+wavjS6xHglM/aoHsdB1axQG
- HTsLewDz3Sle3DxekQXdoqlGUytHZchqX+f29xENVqd88fvG+ppWRhvJBVDma8WpWhP9+jrcS3t
- wPDR3/YOBi6Znl3sW2wvAff7455cRMKZdcsPzS9/dwmFlWgB7zmCO5i00Iu2EVjeTmpUWZtmuIc
- 6k3HaL/Dw6WEwDknUPh7e2NBS08aQCfWtcXXO/FnkcyX/qj2z4r2C1OEQO/S8PO7ySRpwXuR3Av
- jEfnOF1iU964rwedkzxglsqYcVI0jn7AtXDxNo+iTfC2AsQ6QVTf6nksIS9JNvgiRFnlUORhvoF
- /0q0xObk38ZFXsMetlvg5Fj3JThZm244C52pctqJuJyJ9td6B0aC43WuVU/l3QZfw7DYEMSaWzA
- QHUXzhzZ5uQc9P5rN2A==
-X-Proofpoint-GUID: N__LzNdwmvGUX5Wv0ouNszRKXPTnyVwQ
-X-Authority-Analysis: v=2.4 cv=EIGTQFZC c=1 sm=1 tr=0 ts=6b0f13af cx=c_pps
- a=356DXeqjepxy6lyVU6o3hA==:117 a=356DXeqjepxy6lyVU6o3hA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=SL0Da4cj2IsybHzvybfz:22 a=uz2h5BhN_QEJtdgmBzib:22 a=VwQbUJbxAAAA:8
- a=QyXUC8HyAAAA:8 a=Y_joWELsAAAA:8 a=GSjuWK9rmibi6JAr6ZAA:9 a=QEXdDO2ut3YA:10
- a=g_BQsM8wYJVSTWLOHH1t:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MyBTYWx0ZWRfX6/6mfxmDr/YB
- GsZspD8W9JTHogTkwfPsai7ZGFrmC51iYn+P34u0Gz9XjUWYFCf5OBE6aLJvu88msmnRis4dgyl
- scdvRpExufz9+j8/nLisdQxHlVFzdyRVESjRoruFON7tM4ydSk4Y
-X-Proofpoint-ORIG-GUID: _TIzZ6lG7dGe94hc_8DPDgBDjIOG0XH2
-X-Proofpoint-Spam-Reason: orgsafe
+Content-Transfer-Encoding: 8bit
 
-Move the ACPI I2C muxes document into a new i2c/ subdirectory of the ACPI
-firmware guide, and update the index accordingly. This provides a place
-for upcoming documents describing how to enumerate specific I2C-related
-hardware via ACPI, which will follow the DeviceTree naming scheme.
+From: Daeho Jeong <daehojeong@google.com>
 
-No content changes.
+f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
+run before freeze_super(). Checkpoint is blocked there to protect
+MAIN_SECS, so the space freed in the meantime can't be reused, while GC
+and other writers keep using free sections in the remaining area. On a
+busy filesystem, free sections can run out and we hit the below.
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Link: https://lore.kernel.org/linux-input/avN2zfSvXs3OOFX4@ashevche-desk.local/
-Signed-off-by: Danny Kaehn <danny.kaehn@plexus.com>
+ kernel BUG at fs/f2fs/segment.c:3020!
+ Call trace:
+  new_curseg+0x9dc/0xa50
+  f2fs_allocate_data_block+0xa2c/0xcb8
+  do_write_block+0xd4/0x2b4
+  f2fs_outplace_write_data+0x78/0xcc
+  f2fs_do_write_data_page+0x564/0x69c
+  do_garbage_collect+0x1668/0x21ec
+  f2fs_gc_range+0x274/0x41c
+  free_segment_range+0x290/0x33c
+  f2fs_resize_fs+0x200/0x530
+
+Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
+STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
+
+Stop the dry run before free sections run out. To migrate as much as
+possible before freeze_super(), write a checkpoint before the dry run,
+and repeat them as long as the valid blocks in the range decrease. As
+gc_lock is held meanwhile and keeps other checkpoints waiting, don't
+start another round after 5 seconds. The rest, if any, is migrated after
+freeze_super() as before, where no one else allocates blocks.
+
+Shrinking a 4GB filesystem down to 4MB of free space with two writers
+running hit the BUG in 5 of 12 runs on a 4KB page kernel, and in none of
+6 runs with this patch.
+
+Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daeho Jeong <daehojeong@google.com>
 ---
- Documentation/firmware-guide/acpi/{ => i2c}/i2c-muxes.rst | 0
- Documentation/firmware-guide/acpi/index.rst               | 2 +-
- 2 files changed, 1 insertion(+), 1 deletion(-)
+v2:
+- don't start another dry run once 5 seconds have passed
+  (DEF_RESIZE_DRY_RUN_TIMEOUT), as Chao suggested, since gc_lock keeps
+  other checkpoints waiting during the loop. The test numbers are from
+  this version on the dev branch.
+- based on dev, without "f2fs: reserve space to be shrunk during
+  resize_fs", like the version in dev-test.
 
-diff --git a/Documentation/firmware-guide/acpi/i2c-muxes.rst b/Documentation/firmware-guide/acpi/i2c/i2c-muxes.rst
-similarity index 100%
-rename from Documentation/firmware-guide/acpi/i2c-muxes.rst
-rename to Documentation/firmware-guide/acpi/i2c/i2c-muxes.rst
-diff --git a/Documentation/firmware-guide/acpi/index.rst b/Documentation/firmware-guide/acpi/index.rst
-index db9eb7229948..cd29e180410e 100644
---- a/Documentation/firmware-guide/acpi/index.rst
-+++ b/Documentation/firmware-guide/acpi/index.rst
-@@ -22,7 +22,7 @@ ACPI Support
-    apei/output_format
-    apei/einj
-    gpio-properties
--   i2c-muxes
-+   i2c/i2c-muxes
-    acpi-lid
-    lpit
-    video_extension
+v1: https://lore.kernel.org/linux-f2fs-devel/20261116193542.111825-1-daeho43@gmail.com/
 
+ fs/f2fs/f2fs.h |  1 +
+ fs/f2fs/gc.c   | 56 +++++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 52 insertions(+), 5 deletions(-)
+
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index 58f99474d2d5..4e300e59cc10 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -327,6 +327,7 @@ enum {
+ #define DEF_DISABLE_INTERVAL		5	/* 5 secs */
+ #define DEF_DISABLE_QUICK_INTERVAL	1	/* 1 secs */
+ #define DEF_UMOUNT_DISCARD_TIMEOUT	5	/* 5 secs */
++#define DEF_RESIZE_DRY_RUN_TIMEOUT	5	/* 5 secs */
+ 
+ enum cp_time {
+ 	CP_TIME_START,		/* begin */
+diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+index c681f3558e85..efa62c733e02 100644
+--- a/fs/f2fs/gc.c
++++ b/fs/f2fs/gc.c
+@@ -2286,6 +2286,14 @@ int f2fs_gc_range(struct f2fs_sb_info *sbi,
+ 		if (is_cursec(sbi, GET_SEC_FROM_SEG(sbi, segno)))
+ 			goto next;
+ 
++		/*
++		 * Checkpoint is blocked in the dry run of resize, so the space
++		 * freed in the meantime can't be reused. Stop before free
++		 * sections run out, and let the caller migrate the rest later.
++		 */
++		if (dry_run && !lock && has_not_enough_free_secs(sbi, 0, 0))
++			break;
++
+ 		do_garbage_collect(sbi, segno, &gc_list, FG_GC, true, false);
+ 		put_gc_inode(&gc_list);
+ 
+@@ -2456,15 +2464,31 @@ static void update_fs_metadata(struct f2fs_sb_info *sbi, int secs)
+ 	}
+ }
+ 
++/* Count the valid blocks in the last @secs sections. */
++static block_t f2fs_valid_blocks_in_tail(struct f2fs_sb_info *sbi,
++					 unsigned int secs)
++{
++	unsigned int secno;
++	block_t valid = 0;
++
++	for (secno = MAIN_SECS(sbi) - secs; secno < MAIN_SECS(sbi); secno++)
++		valid += get_valid_blocks(sbi, GET_SEG_FROM_SEC(sbi, secno),
++					  true);
++	return valid;
++}
++
+ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(file_inode(filp));
+ 	__u64 old_block_count, shrunk_blocks;
+ 	struct cp_control cpc = { CP_RESIZE, 0, 0, 0 };
++	struct cp_control sync_cpc = { __get_cp_reason(sbi), 0, 0, 0 };
+ 	struct f2fs_lock_context lc;
+ 	struct f2fs_lock_context glc;
+ 	struct f2fs_lock_context clc;
+ 	unsigned int secs, old_tail;
++	block_t valid, prev_valid;
++	unsigned long timeout;
+ 	int err = 0;
+ 	__u32 rem;
+ 
+@@ -2512,9 +2536,6 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+ 		goto out_drop_write;
+ 	}
+ 
+-	/* stop CP to protect MAIN_SEC in free_segment_range */
+-	f2fs_lock_op(sbi, &lc);
+-
+ 	spin_lock(&sbi->stat_lock);
+ 	if (shrunk_blocks + valid_user_blocks(sbi) +
+ 		sbi->current_reserved_blocks + sbi->unusable_block_count +
+@@ -2525,10 +2546,35 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+ 	if (err)
+ 		goto out_unlock;
+ 
+-	err = free_segment_range(sbi, secs, true);
++	/*
++	 * Migrate the blocks in the range to be shrunk before freeze_super().
++	 * Checkpoint is blocked in the dry run, so the dry run stops before
++	 * free sections run out. A checkpoint makes the space freed so far
++	 * reusable: write one first, and repeat as long as the range gets
++	 * emptier. gc_lock keeps other checkpoints waiting meanwhile, so don't
++	 * start another round after DEF_RESIZE_DRY_RUN_TIMEOUT. The rest is
++	 * migrated after freeze_super().
++	 */
++	timeout = jiffies + DEF_RESIZE_DRY_RUN_TIMEOUT * HZ;
++	valid = f2fs_valid_blocks_in_tail(sbi, secs);
++	do {
++		prev_valid = valid;
++
++		stat_inc_cp_call_count(sbi, TOTAL_CALL);
++		err = f2fs_write_checkpoint(sbi, &sync_cpc);
++		if (err)
++			break;
++
++		/* stop CP to protect MAIN_SEC in free_segment_range */
++		f2fs_lock_op(sbi, &lc);
++		err = free_segment_range(sbi, secs, true);
++		f2fs_unlock_op(sbi, &lc);
++
++		valid = f2fs_valid_blocks_in_tail(sbi, secs);
++	} while (!err && valid && valid < prev_valid &&
++			time_before(jiffies, timeout));
+ 
+ out_unlock:
+-	f2fs_unlock_op(sbi, &lc);
+ 	f2fs_up_write_trace(&sbi->gc_lock, &glc);
+ out_drop_write:
+ 	mnt_drop_write_file(filp);
 -- 
-2.25.1
+2.56.1.987.g2ec0ab4260-goog
 
