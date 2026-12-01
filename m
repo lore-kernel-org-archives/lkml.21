@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111214;
-	b=E6dnP1gCCt4nIh5raMjZ1HV+YoE7Hfv+V75ZC21P6qhH8kKiLVYQazGBy3LoOubBfpc1
-	 N6fl+8WivMrEQu7UKuZ0YULZTxBACJzmWV7vLVUkjAlp89FeT3EFtK8XeenrBoYpFp1DX
-	 wiCfN0Pkeh6gZznDQ6cuhPq3zLtS5z+kf1OCc6O3gTtzhLNXwN4sAcAGUZjNn8MNRK0k5
-	 MzoYXjdMismBCb0PchI+GJ60a7Rueg4Q/vbX4d0ZX0sR13VxBQpAm9FKt1qCa8gYIVE3Z
-	 raj9iXwtHRSGbgGcsamod1OlWcVErKC34wHC/+KpH2DmmkMQqhhauJR5L02lvOsCHZA==
+	t=1796111228;
+	b=5V3hG3FZxvo6DcqeX4bj15Vcd9dbdhijr7p51b32JGmfISHBHbLajKdg2n+WaJrmilqM
+	 eUPCpAfEitxALR8o4zOG0MJQvp40reVsn8tuXcPm4znejAqLCitLonIGbGZtdHH9yZuin
+	 Dir3WGOGOipFdCyx/AfgUh42oxpyh3wK2iMPRHSIqMlriW+IV97I0yJ03zVQpwQorGr7d
+	 DndMEkW0ggh1hQ85DeaZvPuerP8UY78yKNfs8ThBf4kLcLXIudXRx27k0Cjp4fyNvOXuV
+	 csd4R80wp15rYO3ZySLqsRn+50DNv6+05pDB7tp7wdtVyk9la2zkiimSyapJplBFMxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111214;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:X-Priority:
-	 X-Mailer:In-Reply-To:References:X-NTES-SC:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=;
-	b=VDevRnbZSrSTms3F17DAJC8ZJnLXg2RXKLo+nuLL8alTJcQ0WSddS3Llf163aTxUctyf
-	 1eedD6Rb7mOZvxodFKLg/9BljnGilEE7ZdopTd9vvfKwRzZZ2fzHS1Ik+iitZRHFM03LZ
-	 S+3uzVTSAuNzCiV3Q+mQj9HzNs+jkn9/ZbV0m+7BhOQuo26IKLfbHxtgkBhaWP/HmRFxp
-	 5GbLb1ZEpINqOprLMlzHbppIy6Q4dB4eCmrA0XQc0qkT8zFvEMMTc6N6Y7gQgmjEO5j3E
-	 Qsp/VaGkleaiecPjSMtytszLSt3MLvdd9WJNeYmovzcTz+N95323lUuZpzkgv7IvDOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111228;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DTVaXjhs5gdAsXVZFv9GAIPmU8OePOkJQhNa92fm3bQ=;
+	b=lBWOxe2vAeHDL4WhYqnWtnv+nlypJG1+HukDZ+toffsZDkrtyA7yXMoTiLMUdnaisd0k
+	 Lrnnx+uGr/P9JTAy89PE96GeOH2uR7sgOHJEFdBZOSPU0OtdTcPFR1j/w+RAp5h7bYOam
+	 wbw4ffe+W+DOk5mTHTz0iDpj5liYL0XO+Hm6MWhaDJwDdmNcesHYNKsmYMKqG3C9v0/a5
+	 l5SCd4Fy6Hw/tGpaLAHzgpWWzDJrY3yOcwDyR7kpNb9KtEvPSxtUN/S1ypvFgao9rNlUI
+	 3+/x68PPmcfEpViPD6KbLHszsG4WVMrCPq3jn1vSH3VJ3uN2kL9MbAk+OQx64RbS9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX;
+	arc=none smtp.remote-ip=91.218.175.93
+Received: from mta0.migadu.com (out-93.mta0.migadu.com [91.218.175.93])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAF3606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E63606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:47:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Uzcbk4vp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=w1AqEvcS+EVaARNdmou27EAXY64HqnfrOQyDum0gPbo=; b=U
-	zcbk4vp5MtHHGerpqq86zEbNszYJrqa7cHkgMhUl3hoxOI7ccmcZSsdSwibLr90u
-	cvN7tBKC23FgIgtR37iLzc4p2XuZxfdCeUjnsP0ePXmSA0bVGAMDKYQGDsgIahTq
-	hRzcjoHjIgC4U21ousc2nuR1urSDnNCaf8D6nnyN/Q=
-Date: Tue, 1 Dec 2026 15:46:34 +0800 (CST)
-From: dd  <zhongling0719@126.com>
-To: "Hyunchul Lee" <hyc.lee@gmail.com>
-Cc: "Hongling Zeng" <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
-	liubaolin12138@163.com, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re:Re: Re: [PATCH 1/6] ntfs: mark the record dirtied by a resident
- write at iomap begin
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 126com
-In-Reply-To: <aw5K0_-WbAcR09dq@hyunchul-PC02>
-References: <20261125073547.154150-1-zenghongling@kylinos.cn>
- <20261125073547.154150-2-zenghongling@kylinos.cn>
- <awfxklnX3OVrMoom@hyunchul-PC02>
- <3badf580.6efb.1a217323192.Coremail.zhongling0719@126.com>
- <aw5K0_-WbAcR09dq@hyunchul-PC02>
-X-NTES-SC: AL_Qu2SBP2avkki4imaZukfmUoQhu82WMW3uvog3I9UP514jAzjxg8FfFxFImDV0+uELwmPsCWVdSdk9vVkXY9hbb0NiphNA0IDlExoPs4Wm0AMlw==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=U38oYndYil2ULITTdIg/oomXGjuTbOBTinLWcIevMGM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796111225; v=1; x=1796716025;
+ b=XGaZ1oAXiK+Ypmg8I2y+RSZw1vEeGsyyMBRlu+4EwBlkYS4W/1NNVfBzCgVeFRZTtR/fl77f
+ B0gukdXxF15C9WBFOvpZ7/VB4M1l5vHVQUWstgIjiqNrWAFQqXYtpreCZu2ncWN1OLucFcjIq9+
+ sjDvv8XbNEngmDSbMmrBgoS0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 4db61732b2d6be8e;
+	Tue, 01 Dec 2026 07:47:05 +0000
+X-Mizu-Trace-ID: 4db61732b2d6be8e
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: xu.xin@linux.dev
+Cc: akpm@linux-foundation.org,
+	chengming.zhou@linux.dev,
+	david@kernel.org,
+	kmehltretter@gmail.com,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 1/3] mm/ksm: do not inherit ksm_zero_pages counter or PTE markers on fork
+Date: Tue,  1 Dec 2026 15:46:53 +0800
+Message-Id: <20261201074653.540214-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
+References: <20261201074524.539495-1-xu.xin@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,55 +71,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <70c84537.5c60.1a23091db30.Coremail.zhongling0719@126.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:cykvCgD3H3Zaew5r9jBrAA--.36759W
-X-CM-SenderInfo: x2kr0wpolqwiqxrzqiyswou0bp/xtbBoRpTJGsOe1qlOQAA3U
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
 
-CgoKCkF0IDIwMjYtMTItMDEgMTI6MTk6MzEsICJIeXVuY2h1bCBMZWUiIDxoeWMubGVlQGdtYWls
-LmNvbT4gd3JvdGU6Cj5PbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCAwNTozMTozNVBNICswODAwLCBk
-ZCB3cm90ZToKPj4gCj4+IAo+PiAKPj4gCj4+IEF0IDIwMjYtMTEtMjYgMTY6NDU6MDYsICJIeXVu
-Y2h1bCBMZWUiIDxoeWMubGVlQGdtYWlsLmNvbT4gd3JvdGU6Cj4+ID5IaSBIb25nbGluZywKPj4g
-Pgo+PiA+PiAgCj4+ID4+ICsJLyoKPj4gPj4gKwkgKiBUaGUgcmVjb3JkIGhvbGRpbmcgYSByZXNp
-ZGVudCBhdHRyaWJ1dGUgY2FuIGJlIGFuIGV4dGVudCByZWNvcmQuCj4+ID4+ICsJICogTWFyayB0
-aGUgcmVjb3JkIHRoZSBsb29rdXAgZm91bmQgZGlydHkgaGVyZSwgd2hpbGUgdGhlIHNlYXJjaAo+
-PiA+PiArCSAqIGNvbnRleHQgc3RpbGwgcG9pbnRzIGF0IGl0LiAgVGhlIHdyaXRlb3V0IG9mIHRo
-ZSByZWNvcmQgY2Fubm90Cj4+ID4+ICsJICogb3ZlcnRha2UgdGhlIGlubGluZSBjb3B5OiBpdCBp
-cyBzZXJpYWxpemVkIGJ5IHRoZSBtcmVjX2xvY2sgaGVsZAo+PiA+PiArCSAqIHVudGlsIGlvbWFw
-X2VuZC4KPj4gPj4gKwkgKi8KPj4gPj4gKwltYXJrX21mdF9yZWNvcmRfZGlydHkoY3R4LT5udGZz
-X2lubyk7Cj4+ID4+ICsKPj4gPgo+PiA+SWYgdGhlIHdyaXRlIGZhaWxzIGJlZm9yZSB0aGUgZGF0
-YSBpcyBjb3BpZWQgaW50byB0aGUgcmVzaWRlbnQKPj4gPmF0dHJpYnV0ZSwgdGhlIE1GVCByZWNv
-cmQgaXMgc3RpbGwgbWFya2VkIGRpcnR5IGFuZCBtYXkgYmUgd3JpdHRlbiBiYWNrCj4+ID5ldmVu
-IGlmIGl0cyBjb250ZW50cyBoYXZlIG5vdCBjaGFuZ2VkLgo+PiA+Cj4+IAo+PiBUaGF0IGNhbiBo
-YXBwZW4sIGJ1dCBpdCBpcyBoYXJtbGVzcy4gIFRoZSBtYXJrIG9ubHkgc2V0cyBJX0RJUlRZX0RB
-VEFTWU5DCj4+IG9uIHRoZSBiYXNlIHZmcyBpbm9kZSAoX19tYXJrX21mdF9yZWNvcmRfZGlydHko
-KSksIGFuZCB0aGUgcmVjb3JkIGlzCj4+IHdyaXR0ZW4gb3V0IGJ5IF9fbnRmc193cml0ZV9pbm9k
-ZSgpLCB3aGljaCB0YWtlcyB0aGUgYmFzZSBtcmVjX2xvY2sKPj4gYmVmb3JlIHRvdWNoaW5nIGFu
-eSByZWNvcmQuICBUaGUgd3JpdGUgcGF0aCBob2xkcyB0aGF0IGxvY2sgdW50aWwKPj4gaW9tYXBf
-ZW5kLCBzbyB0aGUgd3JpdGViYWNrIGNhbm5vdCBzZWUgdGhlIHJlY29yZCBtaWQtY29weTogaW4g
-dGhlCj4+IGZhaWxlZC13cml0ZSBjYXNlIGl0IHdyaXRlcyBvbmUgcmVjb3JkIHdpdGggdW5jaGFu
-Z2VkIGNvbnRlbnRzLCBpbiBhCj4+IHdyaXRlIHRoYXQgaXMgYWxyZWFkeSBmYWlsaW5nLiAgVGhl
-IGJhc2UgcmVjb3JkIGFscmVhZHkgZ2V0cyB0aGUgc2FtZQo+PiB0cmVhdG1lbnQ6IG50ZnNfd3Jp
-dGVfaW9tYXBfZW5kX3Jlc2lkZW50KCkgbWFya3MgaXQgZGlydHkgcmVnYXJkbGVzcyBvZgo+PiBo
-b3cgbXVjaCB3YXMgY29waWVkLgo+PiAKPj4gRGVmZXJyaW5nIHRoZSBtYXJrIHRvIGlvbWFwX2Vu
-ZCB3b3VsZCBoYXZlIHRvIGNhcnJ5IHRoZSBpbm9kZSBvZiB0aGUKPj4gcmVjb3JkIHRoZXJlOiBi
-ZWdpbiByZWxlYXNlcyB0aGUgc2VhcmNoIGNvbnRleHQgYmVmb3JlIHJldHVybmluZywgYW5kCj4+
-IGlvbWFwX2VuZCBvbmx5IHNlZXMgdGhlIGJhc2UgaW5vZGUuCj4+IAo+PiBUaGFua3MgZm9yIHRo
-ZSByZXZpZXcuCj4KPldoYXQgSSBhbSBjb25jZXJuZWQgYWJvdXQgaXMgdGhlIHdyaXRlYmFjayBv
-ZiBhbiB1bmNoYW5nZWQgZXh0ZW50IHJlY29yZAo+b24gdGhlIGZhaWx1cmUgcGF0aC4gbWFya19t
-ZnRfcmVjb3JkX2RpcnR5KCkgc2V0cyBOSV9EaXJ0eSBiZWZvcmUgYW55Cj5kYXRhIGhhcyBiZWVu
-IGNvcGllZC4KCj4KWW91IGFyZSByaWdodCwgYW5kIG15IHByZXZpb3VzIHJlcGx5IGFuc3dlcmVk
-IGEgZGlmZmVyZW50IHF1ZXN0aW9uOgp0aGUgc3B1cmlvdXMgd3JpdGViYWNrIG9mIGFuIHVuY2hh
-bmdlZCByZWNvcmQgaXMgd29ydGggYXZvaWRpbmcgYnkKaXRzZWxmLCByYWNlIG9yIG5vIHJhY2Uu
-CgoKPkkgYWxzbyB0aGluayBjYXJyeWluZyB0aGUgZXh0ZW50IHJlY29yZCBpbm9kZSBpcyBub3Qg
-ZGlmZmljdWx0Lj5pb21hcF9iZWdpbigpIGNhbiBzdG9yZSBpdCBpbiBpb21hcC0+cHJpdmF0ZS4K
-Cj4KQWdyZWVkLiB2NSBkb2VzIHRoYXQ6IGlvbWFwX2VuZCgpIG1hcmtzIHRoZSBleHRlbnQgcmVj
-b3JkIGRpcnR5IG9ubHkKYWZ0ZXIgYnl0ZXMgYXJlIGNvcGllZCBpbnRvIGl0LiBUaGUgYmFzZSBy
-ZWNvcmQgaXMgc3RpbGwgbWFya2VkCnVuY29uZGl0aW9uYWxseSwgc2luY2UgdGhlIHdyaXRlJ3Mg
-dGltZXN0YW1wIHVwZGF0ZSBtb2RpZmllcyBpdC4KCgpUaGFua3MuPj4gCj4+IC0tCj4+IEhvbmds
-aW5nCj4+ID4+ICAJYSA9IGN0eC0+YXR0cjsKPj4gPj4gIAkvKiBUaGUgdG90YWwgbGVuZ3RoIG9m
-IHRoZSBhdHRyaWJ1dGUgdmFsdWUuICovCj4+ID4+ICAJYXR0cl9sZW4gPSBsZTMyX3RvX2NwdShh
-LT5kYXRhLnJlc2lkZW50LnZhbHVlX2xlbmd0aCk7Cj4+ID4+IC0tIAo+PiA+PiAyLjI1LjEKPj4g
-Pj4gCj4+ID4KPj4gPi0tIAo+PiA+VGhhbmtzLAo+PiA+SHl1bmNodWwKPgo+LS0gCj5UaGFua3Ms
-Cj5IeXVuY2h1bAo=
+From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+
+As documented in Documentation/admin-guide/mm/ksm.rst, ksm_zero_pages
+accounts only for zero pages actually placed by KSM.  However, the
+current implementation wrongly accounts for forked zero-page PTEs as
+KSM's contribution, inflating both the child's per-mm counter and the
+global ksm_zero_pages counter.
+
+Originally, commit e2942062e01d ("ksm: count all zero pages placed by
+KSM") marked KSM-placed zero-page PTEs with the dirty bit for unmap
+accounting, but forgot to clear this marker during fork().  Later, to
+prevent ksm_might_unmap_zero_page() from underflowing the counters on
+child exit[1], commit 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter
+handling in mm_struct during fork") kept the child's inherited per-mm
+counter and added it to the global counter.
+
+Instead of inflating the counters, fix the root cause by resetting the
+child's mm->ksm_zero_pages to 0 in ksm_fork() and clearing the KSM
+zero-page marker via ksm_fork_pte() when copying present PTEs in
+copy_present_ptes().  With the marker cleared,
+ksm_might_unmap_zero_page() will not decrement the counters on child
+exit, MADV_UNMERGEABLE in the child will not unnecessarily unshare
+inherited zero pages, and the global counter remains untouched.
+
+[1] https://lore.kernel.org/all/53a7bf3d-843d-4e19-b0a3-cc6852fe72c1@redhat.com/
+
+Fixes: 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter handling in mm_struct during fork")
+Cc: stable@vger.kernel.org
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+Changes in v5:
+- Rename ksm_fork_pte() to ksm_fork_zero_pte() (David)
+
+ Documentation/admin-guide/mm/ksm.rst |  7 ++++++-
+ include/linux/ksm.h                  | 24 +++++++++++++++++++++---
+ mm/memory.c                          |  5 ++++-
+ 3 files changed, 31 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
+index c329ca747b8c..8968ae3f55c0 100644
+--- a/Documentation/admin-guide/mm/ksm.rst
++++ b/Documentation/admin-guide/mm/ksm.rst
+@@ -214,7 +214,12 @@ stable_node_dups
+         number of duplicated KSM pages
+ ksm_zero_pages
+         how many zero pages that are still mapped into processes were mapped by
+-        KSM when deduplicating.
++        KSM when deduplicating. Note: on fork(), the child process does not
++        inherit the ``ksm_zero_pages`` counter, and any inherited KSM-placed
++        zero-page mappings are converted into ordinary shared zero-page
++        mappings. Consequently, these mappings are neither accounted for in
++        the child's counter nor unshared when ``MADV_UNMERGEABLE`` is called
++        in the child.
+ 
+ When ``use_zero_pages`` is/was enabled, the sum of ``pages_sharing`` +
+ ``ksm_zero_pages`` represents the actual number of pages saved by KSM.
+diff --git a/include/linux/ksm.h b/include/linux/ksm.h
+index 96a4f8e31d13..171e7bda1146 100644
+--- a/include/linux/ksm.h
++++ b/include/linux/ksm.h
+@@ -31,6 +31,16 @@ void __ksm_exit(struct mm_struct *mm);
+  */
+ #define is_ksm_zero_pte(pte)	(is_zero_pfn(pte_pfn(pte)) && pte_dirty(pte))
+ 
++/*
++ * Strip KSM information from the PTE for the child to simplify
++ * ksm_zero_pages accounting, and to indicate each deduplicated zeropage
++ * only once towards the user.
++ */
++static inline pte_t ksm_fork_zero_pte(pte_t pte)
++{
++	return pte_mkclean(pte);
++}
++
+ extern atomic_long_t ksm_zero_pages;
+ 
+ static inline void ksm_map_zero_page(struct mm_struct *mm)
+@@ -56,11 +66,9 @@ static inline void ksm_fork(struct mm_struct *mm, struct mm_struct *oldmm)
+ {
+ 	/* Adding mm to ksm is best effort on fork. */
+ 	if (mm_flags_test(MMF_VM_MERGEABLE, oldmm)) {
+-		long nr_ksm_zero_pages = atomic_long_read(&mm->ksm_zero_pages);
+-
+ 		mm->ksm_merging_pages = 0;
+ 		mm->ksm_rmap_items = 0;
+-		atomic_long_add(nr_ksm_zero_pages, &ksm_zero_pages);
++		atomic_long_set(&mm->ksm_zero_pages, 0);
+ 		__ksm_enter(mm);
+ 	}
+ }
+@@ -94,6 +102,11 @@ bool ksm_process_mergeable(struct mm_struct *mm);
+ 
+ #else  /* !CONFIG_KSM */
+ 
++static inline bool is_ksm_zero_pte(pte_t pte)
++{
++	return false;
++}
++
+ static inline vma_flags_t ksm_vma_flags(struct mm_struct *mm,
+ 		const struct file *file, vma_flags_t vma_flags)
+ {
+@@ -113,6 +126,11 @@ static inline void ksm_exit(struct mm_struct *mm)
+ {
+ }
+ 
++static inline pte_t ksm_fork_zero_pte(pte_t pte)
++{
++	return pte;
++}
++
+ static inline void ksm_might_unmap_zero_page(struct mm_struct *mm, pte_t pte)
+ {
+ }
+diff --git a/mm/memory.c b/mm/memory.c
+index 3cc4f463615e..d82a21cf06e1 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1184,8 +1184,11 @@ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
+ 	int err, nr;
+ 
+ 	page = vm_normal_page(src_vma, addr, pte);
+-	if (unlikely(!page))
++	if (unlikely(!page)) {
++		if (unlikely(is_ksm_zero_pte(pte)))
++			pte = ksm_fork_zero_pte(pte);
+ 		goto copy_pte;
++	}
+ 
+ 	folio = page_folio(page);
+ 
+-- 
+2.34.1
+
