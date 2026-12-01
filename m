@@ -1,109 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111241;
-	b=jNfRLWZoqgoJdQJrzSKBf3rm+Gg7kqdKpogzhlhD5loP9ZrGStrJcb7ttZm0kcwTc1/h
-	 gYnV2b5pEuIZs2AbW3I0BrqFVVXfawMwW7/7d09/YlDoUs7naS14SLh0uErMhzYEcE4Ku
-	 b4Wsoari5fwX2RqIdCDYHXLyPKHOq7UjxzG1mArXCqp13YNhtM07FyJmAvXGqM9uul0xL
-	 UCbG6vIKJaiFG4yXgI0aNgm9lc/3i8M1sG8KybbkV5ojGb6tjWkp5TUroNVPkBdQLjbsU
-	 3CPhZrmpAPEU51HZEs654ssWf8lKuOVeWTZtmhhf8ZhbPp9ZUTo1zNJLJHkfhqnFgRA==
+	t=1796111251;
+	b=Y9/HgbsrIo1jeD5ZLhk76orxMNhovLKWSRf9IUgV8DSfasjCo12dNIbET/DQTUWazn2y
+	 HPvOxH50HVnera5+tAlOBZZk5XTXFxIiGEz0vPQ3mORjWnb6gWnVU5rUpS8RgayTYxJqO
+	 u4ZVMZzvLf5M9ciL/XM5KrDrg6eGDmFkmyn9DQhlrZuzr5c7CxQ9RMTvvvF+FvYgyxSYR
+	 XGvZx2XgLyM0nIVnEN4LEvHHFA49Cx+wSxDQUUCb+S4bU27208auHM49Hf3yOIenUl49w
+	 8aV7Rl3xJisWUDrY36KGvVDko2q9bvamVudTHXgezvxL3Aal7yjDwayjgaDFz+H6RXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111241;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
-	b=P2uyUu2wqSVlqJ/xLp9BmYYUZAbGQofs5AmB81GJY6CZjDzNHg2uLph2y59fdcTCWH/S
-	 rRkaDQDXLyeQI6JxoWCgP3y5DPLtP/1x79hc6a2cz61JOD9Rd7ehJlJISKrdPXSEu6vUf
-	 y+I+wKXayYqoLUMNF5qVnbj0/+csZT+xlt/ur7oltAQt3FxYdJLc4AOUCOW39uVcF2nv+
-	 UyZ59ghDbJt21C2Etwr75MJIDW22ebDqPggps5wEUxRop3EbfcQztN1zbjH4eKa6h78Ko
-	 u8F/NdZXx79q8dAo31Swrj3tkbs22iOz/3cBbbhtO+DYA3mvk0WXgWjrjP6d9LzIE4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111251;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=AE/vpXWkvO975W+F/qJuSfFzN9Bhouvqo7hzXBJiQV0=;
+	b=myrszSjI8kMdA2l5zLn7JFX6w5cRSbJN37w5M4tXYRBIQMU66+ykIxzfbTLDG7KEwNLE
+	 2W9+y9raTzu0PU/tsPIsEK17fTudwPjUZyJ6AKtxejsyrPlvJO7RG6yt4miHd9Lksaw4f
+	 xviJITns1cqFk0NUmNRAtc001bi6Ld7hsUJ6Clg4nbyeN1csf+Q/W301XFLTAsBCD9JfO
+	 PSo7TD2p2QU2yANdiqKqKbN0lLYvzgchak2kvQ9eVBfmVomM5xcdPjk58rATr20i+N2ED
+	 h3ZC0JqZkQIfTqUzO8VJIb/514dVZLcIfOfhGuAp7sRMmr3wU2Tc7rqePcWsE0CxwDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="YA5q4L/t";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h27gle4X;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ILZfJkZu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Hamhl3VP;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88038606A320;
-	Tue,  1 Dec 2026 07:47:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88038606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=uEoJL+OG;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8F97606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 07:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YA5q4L/t;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h27gle4X;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ILZfJkZu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Hamhl3VP
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 80A2F22399;
-	Tue,  1 Dec 2026 07:47:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111238; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
-	b=YA5q4L/tPUodg9M1qd3ud00COxQ8XYHbSrJFReWpFFF0L15IHskXJrcVb6NH0iJaYH1qki
-	joNDFVcOU7uZ5k75LCwZuiwAhtKAzYnqSEqIFa8YmpcAHF8y8/ZV3ffiWM4pyoyRLTsXn3
-	Quop1oEzLjAVAcztEDm4o8nWvpYZf8Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111238;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
-	b=h27gle4XMNWGsfSCIq3e7PmPntojyEqmwSz+WeX786kv4SpdmwfR47Rm8HubNFzXnz3Oq8
-	4xkn6y935mTmhNDA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796111237; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
-	b=ILZfJkZuFyoHQxmgSp7mlJ8eZ8td5g1EiXRYGj8RDT3UXpyaKlANbRtaSqVWelNZnFOmmb
-	cwjq98y9CK1mBdQ0DdDc+v2oonGeOPnTo3eBdivPuNDMz4Xo/uVe/T6O0AKcF1yZl9UXBN
-	CN0qdMtlz7ZCIeUBW8ubjVGaxd/Bg/8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111237;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Nx5m4Oj7ovpREbA7rRtUMVdMQJcGyqi2umffUGmv1FU=;
-	b=Hamhl3VPdhlDDbCCAd9HhrcgsQ6LNrrBIXTUDQK/4HcVUI001o1wrbmTm5oACBoJaGoflX
-	nZaKR05LGB6RGBAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0ED11133F6;
-	Tue,  1 Dec 2026 07:47:17 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q4GQNIR7Dmt6KAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:47:17 +0000
-Date: Tue, 01 Dec 2026 08:47:16 +0100
-Message-ID: <87h5gx1lyz.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Cc: tiwai@suse.de,
-	perex@perex.cz,
-	johannes@sipsolutions.net,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-sound@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=uEoJL+OG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=uEoJL+OGWVuV6GeTxdtnKua8GXTC/8RSLo4m/51h8gVJiJRxfoWtcW/YDOK9uaxgLAPmnULw02OGK
+	 JSlD979FcvE7Lw0EqVvIsJj2WzOPg/kx8uZwpAMpIXtCTW5VX5SVNqQ3bagVhk9YUpMWAm3pUOqzG/
+	 l373EkoOK/JSjPgE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b0e7b8cd80-50645;
+	Tue, 01 Dec 2026 15:47:27 +0800 (CST)
+X-RM-TRANSID:2ee66b0e7b8cd80-50645
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0e7b8d4cc-15d41;
+	Tue, 01 Dec 2026 15:47:27 +0800 (CST)
+X-RM-TRANSID:2ee86b0e7b8d4cc-15d41
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+To: suzuki.poulose@arm.com
+Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	mike.leach@arm.com,
+	james.clark@linaro.org,
+	leo.yan@arm.com,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: aoa: Return ENODEV when no sound card is available
-In-Reply-To: <20261130123445.3060-1-sreekuttan2156239@gmail.com>
-References: <20261130123445.3060-1-sreekuttan2156239@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+Subject: Re: [PATCH] coresight: Fix fwnode leak on failed connection add in ACPI path
+Date: Tue,  1 Dec 2026 15:47:25 +0800
+Message-ID: <20261201074500.1803-1-laixiangwu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261112021741.1803-1-laixiangwu@cmss.chinamobile.com>
+References: <20261112021741.1803-1-laixiangwu@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,48 +73,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-16.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	REPLY(-4.00)[];
-	BAYES_HAM(-3.00)[99.99%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -16.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 13:34:45 +0100,
-Sreeraj S Kurup wrote:
-> 
-> aoa_snd_device_new() returns -ENOMEM when aoa_get_card()
-> returns NULL.
-> 
-> This is misleading because the failure indicates that no ALSA
-> card is available, not that memory allocation failed.
-> 
-> Return -ENODEV instead to report the missing device correctly.
-> 
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Hello Suzuki,
 
-Applied to for-next branch.  Thanks.
+A gentle ping on this patch, sent three weeks ago on Nov 12:
+
+  coresight: Fix fwnode leak on failed connection add in ACPI path
+  https://lore.kernel.org/all/20261112021741.1803-1-laixiangwu@cmss.chinamobile.com/
+
+In acpi_coresight_parse_graph(), acpi_coresight_parse_link() takes a
+reference on the remote device's fwnode and stores it in conn->dest_fwnode.
+If coresight_add_out_conn() then fails, the parser jumps to the free label
+without dropping that reference, so the failed connection never enters the
+platform data and the fwnode reference is leaked for every failed link.
+
+Is there anything blocking this patch, or does it just need more time?
+
+Thanks,
+Xiangwu Lai
 
 
-Takashi
