@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155719;
-	b=d9BeoA2oNPZ7VzeRLD5vKzj7/aKqCktze9/cKrX/ag0WZ8RAavl1TYi1gXI3zWTN+rZa
-	 80h+pPJcw9E4TWRY9Yf1v5eIRk/4WTH9UiNJVg5Xoab/pvSHBYgLtHB48Eo6N3K1gzRMS
-	 Du56Y0vGD1jjpcrCOHJbkUmewBVWH7oonNxXtg89EVKmrvHs76usj6TX3wmhVh1rXXBLe
-	 UjHKel7IiJflIF2KTgPiMG2hM0XGd2YXFH6sdSNkQZQoP55pvi0kNtMl5TCYu9hhnfoEP
-	 vEvnPNODzPlK8JnjQ0Rttad3+W8RdjjBYWto0OXJiFkylulDcd6dRfQvHtUFSEX4yyA==
+	t=1796155777;
+	b=Kk4hIcgIFRrx1TyhVqRcXg7kNpMFYlV9rDdfo6m4Ty0Qny23vhkCoa3F3HnBD74yEaIJ
+	 Q/Q6b7CDAEPyUwV0GiMa3Y7D1AyQLnsNb/T/V0yCyaEekx2HPVdqqsBoYPAkBCggSskxX
+	 5BvayXRKpxc0zHhy+NynpxGOkJHVb8ocWyk54uAogr6Io7hbG+iKD+0t5tFHA4MVcY9aM
+	 B3zYgRg8JJdaiPxbRZaiIel/bRYgRncLRXwhk0h9luND2PNYeweR0tIDKZMeNpCKXsqAS
+	 fAA4hucQESU0vbPQg7Yca7pCozh3SnQuGueKccQFyCXKC1nafHnf5gz8W+LXZ1e89zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155777;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0dL7G3+qCg3QrzOelH3xIuS7W1k/pOn60PDVcq2FO+c=;
-	b=fuVFJmiRBt4EQW9pujb5IZv9W3XrN9vnDdC99iDXz/a2ezkOmhIUeKKWPDCGG5vl7ykk
-	 Aby7NivX2tRtXDwPNbRXFdOd1G0L2QHrWHKMJHPLS/uGnvc9wLcqMWe3yMHeOLFgemS0V
-	 PKIVhaNSGw2nceSej2XjeuWvZoQgze8/EzwFW/mfc+jfKpvgrZ3QHjtdgWJhdg9IpQL2/
-	 LV8xuocg7f0YEbac0umG6rXLhKusTzxc/VSNWczQCiphePL4GauDCMTD+dk4ph9OkWWU0
-	 OEiRFx5HRgh6HrtpQuXw2WpEnVfKPkSF/ADI26YrZ2S/y25yZzO+cImIW+NLwL0U7Cg==
+	bh=JK5Kkc87MrHuq9UjTuKULqgYoKlvliIDadAvQIkHusI=;
+	b=PrOhNyycF96/BkgEitUvcwp917FOIdgQmlnK/3/tMeX51oX/60H0TTUI8Gi5Wq2e0Oqs
+	 TPVxLeRxKF305hLWliBTNvLa7vVtosSP7n0cE7fS/7PKLO6A1NpzF022KMXepZdML/9iz
+	 NWwvJAgt7dWkZ/ZaGrxM8COoAQhKUuKzgWyPFys0c+oij0N32xj90tiiGHdFqBzSObm8k
+	 WxB/4DhFxKBh/yxPUfllYFIyt0NoNxldBh3yDY552XKZX/r1v+NI55m9KuSnFS/QAfvIn
+	 jWZOMN/6Qi7GdguILEej0CNtVdFEpVsquQuA+iRXVEIGHKhZU0BUX9ew8CkDxcXkjIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbKn9q7b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OVAvko/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CA9606A32D;
-	Tue,  1 Dec 2026 20:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF30606A31A;
+	Tue,  1 Dec 2026 20:09:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbKn9q7b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBF71F00919;
-	Tue,  1 Dec 2026 20:08:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796155718;
-	bh=0dL7G3+qCg3QrzOelH3xIuS7W1k/pOn60PDVcq2FO+c=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OVAvko/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0261F00893;
+	Tue,  1 Dec 2026 20:09:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796155777;
+	bh=JK5Kkc87MrHuq9UjTuKULqgYoKlvliIDadAvQIkHusI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hbKn9q7bETy2825CethzqrQdNQrQC3hAnCvkt3wmPzTKtvkvnjcRQ19xUNXZp22/b
-	 PVh0jAJoi8kOl/1GChHzxppy8YxZqz4qwwlZIKj5TCFtpwEuzV1sfb1X4UIcImzWHP
-	 bBFgpFcaae8k9o+u+8RtXk42xPOD6yFBlNJkIRQOLk8KAKOiOKfxipqYurVDDObI7r
-	 riIi4APWJUmZyGJhboi2sXm35kjfxF9Fg+lnN2KRwsDD18s/LfpAqRUCAF6VGCkTsX
-	 4XYLYaMKXg6/DYqz/Su08jIfFJkmPpxPToEY7Mh4mURBqdDMG98OkgFOQ/Fp3v0KH9
-	 5RnCZjxAfJAoA==
-Date: Tue, 1 Dec 2026 14:08:32 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-Cc: Lukasz Luba <lukasz.luba@arm.com>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rafael@kernel.org,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Anvesh Jain P <anvesh.p@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 11/12] dt-bindings: thermal: Describe multi-source
- zone aggregation
-Message-ID: <179615571230.3055720.17248988508778779641.robh@kernel.org>
-References: <20261119094706.3439040-1-daniel.lezcano@oss.qualcomm.com>
- <20261119094706.3439040-12-daniel.lezcano@oss.qualcomm.com>
+	b=OVAvko/zkkWmcLSQIiSkbeRheO9VXovpacsgYDB7GWjMpP93g9400Vw6d7NgStqKq
+	 evAYty4pqq5+RVYEWkEDNqGt+LjZZtwZTP+agGGyn+dHxKlAu5KLa5W3gTIOHOKZTt
+	 1OWyPqo8UVEzp/KwoZ9MRZT1J8m9U1QfyRsgIsgs=
+Date: Tue, 1 Dec 2026 21:09:32 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>, virtualization@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Eugenio Perez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Vasilii Ianikeev <vasilii.ianikeev@oss.qualcomm.com>,
+	Aiswarya Cyriac <aiswarya.cyriac@oss.qualcomm.com>,
+	Anton Yakovlev <anton.yakovlev@oss.qualcomm.com>,
+	Trilok Soni <trilok.soni@oss.qualcomm.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
+Subject: Re: [RFC PATCH v2 0/7] virtio-usb: add dual-role virtio USB driver
+Message-ID: <2026120111-ultra-panning-148c@gregkh>
+References: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com>
+ <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,29 +64,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119094706.3439040-12-daniel.lezcano@oss.qualcomm.com>
+In-Reply-To: <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
 
+On Tue, Dec 01, 2026 at 06:35:29PM +0100, Igor Skalkin wrote:
+> This series adds a driver for the virtio USB device: a dual-role
+> paravirtualized USB controller. Each port of the device is either a
+> USB host controller port, backed by a per-port HS+SS usb_hcd pair, or
+> a USB device controller (UDC). Dual-role ports can switch between the
+> two roles at runtime, and the switch is exposed through the USB role
+> switch class. This is a device-driven role switch, not USB OTG:
+> there is no HNP/SRP, ID pin or OTG descriptor involved.
+> 
+> The device is described in the virtio-usb specification proposal,
+> currently at RFC v3 on virtio-comment:
+> 
+>   https://lore.kernel.org/virtio-comment/20260611130826.287372-1-vasilii.ianikeev@oss.qualcomm.com/T/
+> 
+> This series is an RFC because the specification is still under
+> review. The protocol header in patch 2 follows spec RFC v3.
+> 
+> The driver was tested against two device backends: a proprietary one
+> and one based on QEMU. The QEMU backend is currently under review and
+> will be sent upstream soon.
+> 
+> Series layout:
+> 
+>  - 1/7 syncs the device ID (49) from the virtio specification into
+>    virtio_ids.h. The driver does not build without it.
+>  - 2/7 adds the protocol header and the driver skeleton.
+>  - 3/7 and 4/7 add the host and the device role.
+>  - 5/7 adds the per-port role query, which is needed when the device
+>    offers both roles.
+>  - 6/7 adds runtime host/device role switching.
+>  - 7/7 lets the device supply a name prefix for a port's UDC.
+> 
+> Changes since v1:
+> 
+>  - Marked as RFC, since the specification is still under review.
+>  - Rebased onto v7.4-rc5. The virtio_ids.h patch is now part of the
+>    series (1/7).
+>  - Series restructured: v1 6/8 ("rework endpoint lifecycle to an
+>    async split-phase state machine") and v1 7/8 ("add SuperSpeed
+>    device-role support") are folded into the device role patch
+>    (4/7). The OTG patches are renamed to "per-port role query" (5/7)
+>    and "host/device role switch" (6/7).
+>  - checkpatch, sparse and kernel-doc cleanups throughout.
 
-On Thu, 19 Nov 2026 10:46:53 +0100, Daniel Lezcano wrote:
-> Allow multiple hardware thermal sensor references and associate supplied
-> coefficients positionally with those references. Use signed cells to
-> represent existing negative calibration values and aggregate offsets.
-> 
-> Document approximate averaging when multi-source coefficients are absent,
-> with unity gain for one source. Explicit multi-source multipliers retain
-> the unscaled affine interpretation and are not normalized. Require
-> nonzero explicit multipliers to distinguish supplied values from the
-> core initializer default request.
-> 
-> Preserve existing single-source sensor-specific slope and offset
-> interpretations, including zero values and driver-specific scaling.
-> Add examples of averaging and explicit signed multi-source combinations.
-> 
-> Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-> ---
->  .../bindings/thermal/thermal-zones.yaml       | 46 ++++++++++++++++---
->  1 file changed, 39 insertions(+), 7 deletions(-)
-> 
+You forgot the big DO NOT DO THIS AT ALL! review comment from me
+previously?
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+{sigh}
 
