@@ -1,45 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796161741;
-	b=MIDiqEuwD8aMqXWdr+MfWVSeI8+XrACEI+so1m5nqf6+B2Y9TOl9EDswdUd2/u+EqQk0
-	 Fv2RYEeNaie+cqvOdL2P94y6fUni0k6yQJX3YusfcMDz1XaZRqH2W8HUj+wGRKclGUh/s
-	 GeRLVJAb1abre1TaEBReZ6rdLmlBSAhSwULIh5SJVy5GVNkfq3BLbAcjSYJxplYGXItCn
-	 JCCTAnG84WGPAfPXBdGD42apkILzwtXxH26vmUcwE2M1d5yyM3CIObz/tsCwpyhQ6/aol
-	 3Rbahdf6V5c94l+xmm1E2mTURHjXybpTT6WmVcqbMXhDH6CXGDaAU1PqktY4GLGX5AA==
+	t=1796161810;
+	b=FKucO1Wyv8fZstiQAhJERUIxOwFogwrn1EHPzhwuNiFlp5Qh4taAYFIQQzMr8P5V8ssu
+	 vUFFfcp+rG0vSCN0x2+XPBz+4OjAuWZwPxyCqXwvwj8Ud9cHMXeKhRqe9QB/r1wiqoxRH
+	 VviFcVbf/KtVD5l5u7TEKG7O979l4h1tKXXEfDcWBcWlJ08uGztlWGMClms5VS2+/ZT9v
+	 sddj/kgV+s/4qKAECYDDtaQ7Dh6cFM6YDeutyCIA9dUnLZ3YNOIztcjynbS2A5kq2416E
+	 qLuMGbdnPSOF0+zpeiIWQ4dUJvvYkhWEoV1Tz/LTXyoMKKWk3hePTX+0KymtSheIXWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796161741;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Kx1Vot91SR9+0SvM9ESsju92PXyi67PrY13T2mj08Ms=;
-	b=3/pkf1Dln+07ir467llZ60YKs7Yjw5P6reBMTK7qetaYVzJB5RvrsEpZNxqtwJ2qPz6Q
-	 mcfyS0VWxrQ1FqXYn99+LrRSQw8SUj5rwdj1Y/Xuo1LxBBWEChXNwTByFWMF0M4/lYCLd
-	 sKtuQqOos5YrhcwcPl1Tsbqj8JAHFkk8xcZfZA7xGbOIMooDNQMKjOepFGNKpnmFW6HMe
-	 /6V+M7EPb6nUkVZltYMeJ4iX2HWCaKNiQW3DkG8UCErkmQrJwRzIK6hPJ82DNzeG/Xe8x
-	 rQEuMWgV7b6ymLhNiebAAhOio5hBmkmbHLxXzCX2PzaX5A6qEhYXG/Kny9ZSyjisOtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161810;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+	b=jdqcjXJVIgGKxUmwDypVWkcSpcM8cFXnGfZYvklJfV0LwtjTUsvbPJ0qru5TUDcBicDa
+	 4mvuKYjG5sCu2LEhb14P9wSKhz/dnYOCeJOmW1JPBxdY2gSUXFuKv1sLMX0pI4UrH3hR8
+	 1x9NyqaksByjaSQ1k2TsXWYVB8eRg6gHyktfNIOx9KmIiPKK5A0c+Ce0O/7Ev71eqrNY3
+	 +GhaURfXOLRJu1L7RurTbZoDb1QbGYXhYvisSgpnaNe1ZjOwC2jQ5Oh4ObKIJemUfrwoi
+	 DGgnbbeLVBu5LpIN2653yVLKOF16Z4zlzB/vwsue61CvwCA+aaU5kz1Q8aDERqHYFUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LotOOnFA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC43606A320;
-	Tue,  1 Dec 2026 21:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F31606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 21:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F31606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LotOOnFA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B2A1F00897;
-	Tue,  1 Dec 2026 21:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161740;
-	bh=Kx1Vot91SR9+0SvM9ESsju92PXyi67PrY13T2mj08Ms=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=LotOOnFAFhGWkIran9NdzX9ivxemwMv9dE9/ZHgxdIKkjGA6IzjtPI6k6+/kt9JSD
-	 ynv57Yu5gSuSWWa0YhRDJ06KcpCgEXhcK2U1LY2u9gXUNEaIAUqC5ZuYmCSPkGMAQz
-	 kVR3NYr6gXns/havmeXq40d6gfQvu8Nhok5UhutI9Iltn1cponPx0vkOdlfHZ8nyo6
-	 aT4dJHaZhO+K4I3/iUMrFMG1g+lk30pukPvFvcjvc/LrmbUeIseJ8boUx9pXXBDF94
-	 tU4nTMZWp9+z6rxF3RQYPEYP6gjMFlGcGUWsFq8NlA9uC//WjmPbZS1gVsxX559hb2
-	 ZtLn7mrY/Wm1Q==
-Content-Type: multipart/mixed; boundary="===============2008535801873605411=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KxxYGlfj
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso109249245e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 13:50:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796161809; x=1796766609; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+        b=KxxYGlfjKHfDtwnVA6vDwytyD9VLL+WnX6WzryZuAqavR+QEFHl3XCU/WHfPHa0aTh
+         cD6KvYZZH0xjbWie+J7Y8NCrViR/Jq13szS7UX87AWjXcpDQDqKiXjeVa5XZUcBOqBAX
+         w9viLrDSnecD7PHyg4ixryIitXpXMQz50TajfvTFr33CvXAbJwZjfQDHM2J6jyUaTEH5
+         kobKNuwnS2P/GU2a5G6ujzeUVA7pG73ZCh0Wu7dlf79nT60zzTNzLEV1kcsSUBuZWcNM
+         uWh5vo4dMTttqqhYH9zpkPVQBfGTQrG741goqRAR6vWWLY1rVq+/WkeNAVnkF/1KGQnz
+         dA/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796161809; x=1796766609;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ShnZO6QUAo9yVV8LqbqpTWCCGXAQuijz4IV5besOC2Q=;
+        b=QtyCWtcsRrSEsffJDS0KRwasgIJ0NHYGYjzqBv043yiBHmjG4nsIqr9vU4b9NB57Gm
+         x03lLsOLI85mI9LQa/H1xakE77xeR5Eis3tnDDRYtG1iazugJij55/FPu+sL7W9YroR1
+         oJUeJ0OeCqrMEPszfybvonQT4tx/UXnxx+26HzABtYmjkBaLvsUSnpQSc4W71mIdKLa8
+         ycSvXQnJysWHSPOHp6b/asuBSAekxsy7/baTtAOq4lc139nRKG8kSMD2xR8MMlRkWNZi
+         MXLOxsO2wj7DB6RUWMAo0hJVOZVYwOf1tV0kHvareMOGEIoQ+i9TbH/ri0jEfj02pf2y
+         HYYQ==
+X-Forwarded-Encrypted: i=1; AL+hErHPW5anYYZe0WF4tYy4i/Cpmf/fTIN6C0L3B/H8SRhkVHGKypzrPk7fAmrMiMVpiiwKKlIchTrx85u27EE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tZ+gTN0/bXIEtkJciFG/sDzBPbK4idrzVX3Wmyv9PtZFowrI7
+	Xkr0wugwU4gw2kn9OErx+VuHFZkCWHUkHZxMZaKi/8E6fkO55BuRUP6hSWGxVA==
+X-Gm-Gg: AZFdTZe4B6cBZAQBwDYd6uZG3XENxC98NCDR45B0RNnk6S7W6i4wBi/vlzqpdgXWUyR
+	r1qjCzJodELzexU2w6hbN0i/UFWDyJHQeNezto2SWEHSd9j8VY6Wf6nEPxE1n3Tq2O/9x3FIBXb
+	3TY0c8svJHCmU33JycYvM/wvZf7Tasly10hPD7FFQDudqKm3wCnE6XWG2RuSVcyVCA+BW2Oo3un
+	Kfe5fPoUt+icroYhKTXHx+3d9NB5RAkA18e3FaE7uG9RWR4ltEUzCYbTDHUQvpsvRK73yHxt2ya
+	qXcr8kctfeDTbtV8ImktaFY/8A0EUdhxPCov/YcfpCwbZY22VRuBWIau4Btm9mD1kWhNc5vFQqy
+	pKsCk8W8/WLVqVmXHNeDBKDZt1DZwAvAhR4rJrjd3nlO98uXxzZykDC1fKF6G6aT3UgFYeHE4nx
+	eq/0cLozShOrxHsMb/Zx/P9+VTrgX5U0DwJecH5OcjaMl1WyVxVEz47joVpTSitFT/3e4I6Xj+v
+	U8CMQ74U3mia57VPY8/So8XxLtWbbIk6wUD7KjLaZMePhEVEhCv6GQgyCccEh0xx0Jn3l0sQ47p
+	0lZ9wfH3iFoYOWGHKZyxaaxJ/5CRdEqakuxHTg==
+X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr724154915e9.26.1796161808855;
+        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1411313915e9.11.2026.12.01.13.50.08
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Tue, 01 Dec 2026 13:50:08 -0800 (PST)
+Date: Tue, 1 Dec 2026 22:50:12 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Munique Feitoza <muniquefeitoz4@gmail.com>
+Cc: Mathias Nyman <mathias.nyman@intel.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xhci: pci: Reset AMD 500-series (0x43ec) xHCI
+ controller on resume
+Message-ID: <20261201225012.35ce8d72.michal.pecio@gmail.com>
+In-Reply-To: <179614798712.33165.6390246372882963885@gmail.com>
+References: <179614798712.33165.6390246372882963885@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,79 +99,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <c62f3fc27856984f9986e1088779275588d1415994f458b14d3590fa186d459f@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-21-song@kernel.org>
-References: <20261201042201.3199928-21-song@kernel.org>
-Subject: Re: [PATCH v3 20/22] powerpc: Mark helpers called from noinstr code notrace
-From: bot+bpf-ci@kernel.org
-To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 21:48:57 +0000 (UTC)
-
---===============2008535801873605411==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-> powerpc: Mark helpers called from noinstr code notrace
+On Tue, 01 Dec 2026 14:59:47 -0300, Munique Feitoza wrote:
+> On an AMD A520 chipset USB 3.1 xHCI controller (1022:43ec, subsystem
+> 1b21:1142), resuming from s2idle fails Controller Restore State (CMD_CRS)
+> with USBSTS 0x411 (STS_SRE | STS_HALT), forcing a controller
+> reinitialization:
+> 
+>   xhci_hcd 0000:02:00.0: xHC error in resume, USBSTS 0x411, Reinit
+> 
+> Add XHCI_RESET_ON_RESUME for PCI_DEVICE_ID_AMD_500_SERIES_XHCI (0x43ec)
+> so xhci_resume() performs a clean host controller reset directly instead
+> of failing CMD_CRS first.
 
-TL;DR:
-- Nit: modified declarations still use __inline__ instead of inline, as
-  requested on v3
-- Question: is notrace on unused poll_pending() needed, since it still hits
-  hcall tracepoints?
+That makes little difference besides reducing log noise.
 
-> diff --git a/arch/powerpc/include/asm/atomic.h b/arch/powerpc/include/asm/atomic.h
-> index d1ea554c33ed..60af4f955d99 100644
-> --- a/arch/powerpc/include/asm/atomic.h
-> +++ b/arch/powerpc/include/asm/atomic.h
-> @@ -24,7 +24,7 @@
->  #define __atomic_release_fence()					\
->  	__asm__ __volatile__(PPC_RELEASE_BARRIER "" : : : "memory")
->  
-> -static __inline__ int arch_atomic_read(const atomic_t *v)
-> +static __inline__ notrace int arch_atomic_read(const atomic_t *v)
->  {
->  	int t;
->  
+Can we know that no such chip is able to resume properly and this
+change won't break systems which work?
 
-Christophe Leroy pointed out on v3 that include/linux/compiler_types.h says
-"New kernel code should only use the inline spelling", and asked for
-__inline__ to be changed to inline on all the lines this patch modifies.
+Please check if commit 555040535119 (in mainline since v7.4-rc4)
+solves this - it has fixed similar issues on other AMD chipsets.
 
-Could the modified declarations here, such as arch_atomic_read() and
-arch_atomic_set(), switch from __inline__ to inline?
-
-[ ... ]
-
-> diff --git a/arch/powerpc/include/asm/plpar_wrappers.h b/arch/powerpc/include/asm/plpar_wrappers.h
-> index f2b6cc4341bb..dd45f632272d 100644
-> --- a/arch/powerpc/include/asm/plpar_wrappers.h
-> +++ b/arch/powerpc/include/asm/plpar_wrappers.h
-> @@ -13,12 +13,12 @@
->  #include <asm/lppaca.h>
->  #include <asm/page.h>
->  
-> -static inline long poll_pending(void)
-> +static inline notrace long poll_pending(void)
->  {
->  	return plpar_hcall_norets(H_POLL_PENDING);
->  }
-
-This isn't a bug, but is the notrace on poll_pending() needed?  It has no
-callers in the tree, and the plpar_hcall_norets() it calls still goes
-through the hcall tracepoints.
-
-By contrast, cede_processor() just below uses plpar_hcall_norets_notrace()
-because tracepoints cannot run inside RCU idle regions, so notrace on
-poll_pending() may suggest it is safe to call from such regions.
-
-[ ... ]
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46748297297
---===============2008535801873605411==--
+Regards,
+Michal
