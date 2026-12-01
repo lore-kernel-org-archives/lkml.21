@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123338;
-	b=qv/nasB3SqRw7Y+KCNGYZ7F1n42PzA37tBNHdU5bGpYNE7cqvEXhidKq95Ecg6cy5uBM
-	 V5xvzQinFC1WwSQ8ixQvWULfBBfsq3k9JxL3WFMXPks2YP6euKMMh3imZ7i7Ba27mj9A5
-	 oYI3xgEoMdQsw0nsMMD5zv17bKDXxm74oRHFWZC10X2i+ukT9Viiw6yaloK3rJQ1JyJRr
-	 W3liyaYriQyIfQsoOdnBlSQt9uwsY2lRKxcup0s8ChVMTjW4IvofGwARKaCQITyDTaPYR
-	 1rfKXK1+/maXa/3ybeFy2skRylCOoUmTMPRRgMflskl1yojE+dn7LXSEo1DUk4F6xDw==
+	t=1796123346;
+	b=bTGKykQZ1Tt/TiLGRw/okAUHtk3NCWjqunPZpNHec9Vc4JHH+UOSTJ997z4PMWb4vd/m
+	 Q3q66UshgwEX9qkaSFdvTdy7JK0ozjYSx/YedPcIv1sFO+3nTcA0vWlSfFwfQuLZINdD1
+	 WVGcrRGF9p/otxI8chz90C6uFAr/NutC0iRHpWKMdTSy0XSpzlcfbOyhNmWxV9r/awDOo
+	 NvFcV4mN0wKfy9W0Ix21dTIl7AlHX6uaUWUhYjLcPMymGFEQwWzancBNmkYvIJu82Bs3C
+	 IXv/jN4b4cjdSu9KNLC5lhSRukdLfFbBHtMaSgP4jXRrMYq1VPpFK4XNw0DwazxxUHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123338;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=STTVNH8j8GVHQ6CK4Up0uefpVa3ap/twHcgKtODMDug=;
-	b=MLiD9qfothkFYtk2rklEGTfEsJMxqq5r1ku4okVh+oyx6kqwdm7jwQPAdms/HDUqe68U
-	 jd4XFxV9yW2Nq6wydHFOFHwpRZHeynXE0xq7dV9CPQD51Wu/uJhYHJEMhvg6P48Wm27Rs
-	 6cdkS6HLrJIFVFEcq5EnZuKIgzWP7o7gmNS6rXKOGHrlqZtQBD23KmQyTVgwzb2QQBNeL
-	 V/28wDYDPr3QxuPB3apYE4jlzY3eeB064gc2n0Ekln31iH3eYxCCko+DlKyL7GIyn7hAT
-	 OxDg2K6E/ChMGTFghtE70AJvkbkvkSLBwG/iDQgSt53qHYDE+ouQYtV7NAcHNV3OoAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123346;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=hOwLxa0oOLd1Trn2e81PLZTXCjiw/0fXkLjl6zxxsrc=;
+	b=PGp6LyuRxPx0BYDaDrVSTeqCwq1SjfKCJ9AdM5yuA+TTdTgAuGPGuhPmiCxKFLcxSmXH
+	 uhRqUzsvEK9HABWoMSG3Ztbg4KjFJelyPUyBfGUEPphc32FJpuslOdbIzKPUl+EBKpnty
+	 b9ELkqLd7RyRvaBCYQpZJNTOElRsThJ9iw4ellExYyQjDNifiyQLfsbvBW1V7Dba+SixU
+	 UZyVNvfzJu6mf8bNTYMLg/vTcX3vivwBebLr6vHntylXA0jiac5+Etoy1BsNUgxffgkJe
+	 51QOap9cy/841XdUW4bxtJueVXr+w0FJC8hXxoLL767HUxhF16f11QCqfvh05p1CMpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrrHOHzX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1B3606A684;
-	Tue,  1 Dec 2026 11:08:57 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zg3IB0Wk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5BAB9606A327
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 11:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BAB9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrrHOHzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D911F0089C;
-	Tue,  1 Dec 2026 11:08:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123337;
-	bh=STTVNH8j8GVHQ6CK4Up0uefpVa3ap/twHcgKtODMDug=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YrrHOHzX5fBQwqgESrtxAUAXvhjqZPq8exbOt98V9mtEC/4zdjM6nKQmoqO2jOfV/
-	 ljH4cCxe4KxX3Qmh+eyp9PeidZBWpS8krx2iBsUTpaUm4tKOpxq9bk0PuLOMS6oy+b
-	 HCZbDMl6trA7T2zz5ll5WqIFzBhpavSU3Pl84aNm46V3x7GzPbIaHEpIwqqzamn6sN
-	 v1WdsDUAGa4CAx8IC6XeRu465/dafzmLMCdF6/rJ9lVAN/lMEMTHFJ+zS+gYpm2gp2
-	 YAlcUupbnE9ChEEYxgz2EXW26giyoC1bGyXV7RYYLb4Fi4JYkXYx4DA6L09eo/OU0V
-	 Ql2fPNNIaASrA==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org,
-	Daeho Jeong <daehojeong@google.com>
-Subject: [PATCH 6/6] f2fs: atomic: fix to disallow shrinking atomic file via truncate
-Date: Tue,  1 Dec 2026 11:08:48 +0000
-Message-ID: <20261201110842.1825797-12-chao@kernel.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261201110842.1825797-7-chao@kernel.org>
-References: <20261201110842.1825797-7-chao@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Zg3IB0Wk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D44651762
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:09:02 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 6F94A3F7D8
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:09:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796123345; bh=buefSKHC3InUq5BYA9A3+2jLtnqImscGORfxipgtW/k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Zg3IB0WkxpUfKCj+EcD6SHUhnJd43ElO4XPiZEvbId8ft59dn8DaY9bzFIR9TPCSM
+	 xAe45yu5kVal+nbAxof6If9J6ZS78IsnRbkGfO6zjxNkLGFVG4R1+GNQY4qwvAsmLd
+	 5mWO/3VDwpRz0JtcjpdjrnEbedOsEnE+qnBF1gE4=
+Date: Tue, 1 Dec 2026 11:09:00 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Karunika Choo <karunika.choo@arm.com>
+Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>, linux-kernel@vger.kernel.org,
+	Akash Goel <akash.goel@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 8/9] dt-bindings: gpu: mali-gen5-am: Add Mali 5th-Gen
+ AM schema
+Message-ID: <aw6qzFuJTMDAkzfU@e142607>
+References: <20261124161952.1053586-1-karunika.choo@arm.com>
+ <20261124161952.1053586-9-karunika.choo@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,93 +72,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124161952.1053586-9-karunika.choo@arm.com>
 
-From: Chao Yu <chao@kernel.org>
+On Tue, Nov 24, 2026 at 04:19:46PM +0000, Karunika Choo wrote:
+> Add a separate device-tree schema for Mali 5th-Gen AM GPUs.
+> 
+> AM_GOVERNOR controls GPU frequency. The GPU node does not accept OPP,
+> cooling or GPU supply properties.
+> 
+> Acked-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
 
-In f2fs_setattr(), truncating an atomic file to a smaller or the same size
-calls f2fs_truncate() on the original inode, which can't be rolled back by
-aborting the atomic write:
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 
-1. It zeroes and dirties the partial last block via the original inode,
-   while the folio may hold uncommitted data and have lost its atomic flag
-   after it was written back to the COW inode, and it frees committed
-   blocks beyond the new size:
+Best regards,
+Liviu
 
-   write 10000 bytes of 0x41, fsync       committed data
-   ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-   pwrite(904 bytes of 0x55, 4096)        uncommitted data
-   sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-   ftruncate(5000)
-   sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+> ---
+> v5:
+> - Removed nvmem-cells, nvmem-cell-names, power-domains and
+>   power-domain-names. Add them when an integration needs them.
+> - Require a single unnamed GPU clock and drop clock-names.
+> v4:
+> - Pick up Ack from Boris
+> v3:
+> - Drop the $nodename constraint from the AM GPU binding.
+> - Require the arm,zena-css-mali integration compatible followed by
+>   the arm,mali-gen5-am fallback.
+> - Update the binding example to use the new compatible, three-cell
+>   interrupt specifiers, and a single GPU clock.
+> v2:
+> - Move arm,mali-gen5-am support from arm,mali-valhall-csf.yaml to a
+>   separate arm,mali-gen5-am.yaml schema.
+> - Move the AM GPU example to the new schema and add the interrupt
+>   binding headers.
+> - Add the new schema to the Panthor MAINTAINERS entry.
+> 
+>  .../bindings/gpu/arm,mali-gen5-am.yaml        | 63 +++++++++++++++++++
+>  MAINTAINERS                                   |  1 +
+>  2 files changed, 64 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> new file mode 100644
+> index 0000000000000..d955476c99774
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am.yaml
+> @@ -0,0 +1,63 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: ARM Mali 5th Gen AM GPU
+> +
+> +maintainers:
+> +  - Liviu Dudau <liviu.dudau@arm.com>
+> +  - Boris Brezillon <boris.brezillon@collabora.com>
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - arm,zena-css-mali
+> +      - const: arm,mali-gen5-am
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    items:
+> +      - description: Job interrupt
+> +      - description: MMU interrupt
+> +      - description: GPU interrupt
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: job
+> +      - const: mmu
+> +      - const: gpu
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  dma-coherent: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+> +  - clocks
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    gpu@100000 {
+> +        compatible = "arm,zena-css-mali", "arm,mali-gen5-am";
+> +        reg = <0x100000 0x480000>;
+> +        interrupts = <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "job", "mmu", "gpu";
+> +        clocks = <&gpu_clk>;
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bcade5bfbafe9..93ee837af9958 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -2404,6 +2404,7 @@ R:	Chris Diamand <chris.diamand@arm.com>
+>  L:	dri-devel@lists.freedesktop.org
+>  S:	Supported
+>  T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+> +F:	Documentation/devicetree/bindings/gpu/arm,mali-gen5-am*.yaml
+>  F:	Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
+>  F:	drivers/gpu/drm/ci/xfails/panthor*
+>  F:	drivers/gpu/drm/panthor/
+> --
+> 2.43.0
+> 
 
-   After the abort, the original file has 904 bytes of aborted 0x55, and
-   one 4KB block of zeroes, w/ 4KB or 16KB blocks.
-
-2. In atomic replace mode, i_size only covers the new data, so even
-   truncating to the current i_size frees committed data:
-
-   write 512KB, fsync                     committed blocks 0..127
-   ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size = 0
-   pwrite(0, 100000)                      written to COW inode
-   ftruncate(100000)                      frees committed blocks 25..127
-   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
-
-   After the abort, 103 of 128 blocks of the original file are zeroes,
-   w/ 4KB blocks.
-
-SQLite, the major user of atomic write, never shrinks the database file
-in an atomic write, it only shrinks it after commit. So let's return
--EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
-disallow mmap write and data-modifying fallocate on atomic files") does
-for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
-f2fs_truncate() when truncating it to its current size. Extending an
-atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
-and the original data is intact in both cases.
-
-Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
-Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-Cc: stable@vger.kernel.org
-Cc: Daeho Jeong <daehojeong@google.com>
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/file.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 5ad772a41f9b..fcf326e3d19b 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 				F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(sbi))))
- 				return -EINVAL;
- 		}
-+
-+		/*
-+		 * Shrinking an atomic file would change the original inode,
-+		 * which can't be rolled back by abort, as for fallocate().
-+		 */
-+		if (f2fs_is_atomic_file(inode) &&
-+		    attr->ia_size < i_size_read(inode))
-+			return -EOPNOTSUPP;
- 	}
- 
- 	if (is_quota_modification(idmap, inode, attr)) {
-@@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		}
- 		truncate_setsize(inode, attr->ia_size);
- 
--		if (attr->ia_size <= old_size)
-+		/*
-+		 * Nothing to truncate for an atomic file w/ the same size, and
-+		 * f2fs_truncate() would change the original inode.
-+		 */
-+		if (attr->ia_size < old_size ||
-+		    (attr->ia_size == old_size && !f2fs_is_atomic_file(inode)))
- 			err = f2fs_truncate(inode);
- 		/*
- 		 * do not trim all blocks after i_size if target size is
 -- 
-2.49.0
-
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
