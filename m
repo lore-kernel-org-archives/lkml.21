@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102616;
-	b=aillh5G9pyDmruyc8HVE7+S6wfK/gxeyEmL82Q/pluqDL83X6p9ml1lmmzerQm3KVuhc
-	 SkTX+23Gg32iUEX80TkQb1yGGPsUCsLJIvEH2sVoojRPwGMXM6lfymUye/lCih+Rbgepz
-	 l411NKMA14bjN+h4n8aRqWFpJs6HM/OQSyjK8JjWfFjSjDXpT2bXAcuuxm4EokEa14Wj/
-	 FQr5nCkCZweoXM3JuWiYDNuKWZFM7Sp2ySBXH0NFsibH0uhyT9hQpaMO1OSq9BMqksdXJ
-	 jfPkd4lmyPQAqmmYt6m0peA2wrr24fR+cJEWEJ7Ll/caKTEODS5UD2P1WQlOZ6raAJA==
+	t=1796102697;
+	b=VgowjY7Me5fRADz5l8X7FsBeW9RqflQ1ht0C3k6YmSTQy1/ohmGTNsHAv9wiX0Ig1wi/
+	 4rwTHOBvrWMNH774RF8JoETEJ0nkEie/b4AhvG5ll2QH4nDcl3BDPT+NM6DWpw2nAGH3U
+	 jXeSI1NLRjKZAt0W1lfEM51bPBhpv2Db4g6lPGW9tpcojsRQzdH//pLrWBM6EtoRf+5m4
+	 dcYgbeaMxmLOEgar8hs7LBXoHDXs0a8mbhZ4uY2MYcSbJXkxzuwn/Lsr5Q09nzp18Vaw4
+	 uAGmt+DeuReYa0rwCW3JjiWGc3zdSlieQVfF8gbrjTPN37Hpe/U6kSWcMjq3CYpkynw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-	b=FRty+wE2rP+vNeUWkTuSaPsymfYOfdid0RrftDK6uY9an8Km4jVATMWZvbgF5u1MMHZZ
-	 vfygyhAGyW+zknF3zo1HTi+UNEOWENIqhyE3eK86BlGcZq/wqgMN+fN7FXQ15j4s66Xmz
-	 JUCgp4L5VWr4ExDheU1yXghK8Qnuat+vqpg7c+8mvOmAPMcIJN7bzG50yzvfy+onDFGJE
-	 tcftfhUJKs+ZF7z2K4sYKI8Ph6mqW34mGbxpnZd8uzFolUOOMfc2up7tWgxUEPiykVUgQ
-	 bOQz5RgYttD2uugWGWe+yTv6RGmBsfSnXWpOTcihbNHuWbetTJ45PQlfgcYvUjc/4Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102697;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0E+OW9JdjG3LwoTT9hTYwejJsaQsC7NuuOi+M5FHEag=;
+	b=4M/tuPsWebWXY0qDgwstXRYGk3MP9HVxamnPdIFQ0yQywEm17Bd4p+z2x/T684WAMFge
+	 4IsrwME1i7RxoIFioUsTpH8+P0k6w46K9hRllwNcDfiRj14Yt3J1monkX57t9OjKyz7GC
+	 pHNCu8cEa2WFthwRqJ60MuQxh8b/k3q8R+TTEqnV+EOukuO9EpA32RBuJAq7grHz1UJ1M
+	 5yV4DBhbNvyLbdpPNPmsxPLXCyj5OjuYYTWj2ZD7CviiC6BXmRxnwRNd2G+N7oMpEDkc3
+	 e/6hsE3YPL2uF5aZWJWU65UpxDqkFtg14v5RHgz4PiRA+YyyyaVkWpPzgiiTVz3StwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxJGXRFf;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBWW20Hz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46215606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 05:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46215606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9EE606A31A;
+	Tue,  1 Dec 2026 05:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oxJGXRFf
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so10136769f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:23:36 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBWW20Hz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF3B1F00893;
+	Tue,  1 Dec 2026 05:24:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796102615; x=1796707415; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-        b=oxJGXRFfs/Xp2/VJc2Rq1wGHGWwol1RkxopyrSyKMOwT6yHOaeysnMwiUcEcz1CifG
-         4BzH21I38aFLyQ9WS29TUasgu07b//V8iNXtqZRitqtZ2AbeD6kF388GE4yz0hNgfWPp
-         Z9+nStLNPOsA4r7ohdvdUutjtjeecbcVHeQQS14nUgudbHd8E37qNXQke4xBCqb0MOEF
-         J2LsANgZOpaM1IZot60ebgrJBybFT1UXqsilPXtb5dxaRXe8bdy0bfN2LehYWlwQQbsH
-         c0Vy1/MMoxKFT0jTd1sJEMv029krLl0O1+TWxDc2BThrxyoDPqCPR4n9nKpDlHjRqhNw
-         1gFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796102615; x=1796707415;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KcmMC39xJrKoOBXbRKI8mkbf8VxPhloVPs8N35yF17w=;
-        b=UNkEmzATAgPzEGvtlT18EYFajyzAfJ0t5XTqATT1dow3OBGi8qId7JG/6ODP4wWRcE
-         8mlelh7/2/L8jlE5PmneOF7Qrt2cvyUlL7Po5I5UcvUCjXIhHVqVz8kPVyt+kJR+qU4J
-         Tu0AEaXyaGHYC8pYJqF+3pYxRVMzyKe5HeQf/gyEnXLXOgmHlZsBE32Elr2WZ68jQwU1
-         RiE7Y7kpJVc1Tb2GRxeqpET9M+I14tr17D82MTkvIsevsuxJvuHXuexw79jR+pObakSx
-         7d3iDD+ONFh6ifE6RIiQouMVIi/mBu2d7Wv8l5JSJV5MOcXOrlnefPzB6OWK1MWryOtv
-         4jZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLKriEFechkY7+HJGFKhmdPW47Eh5B3mJksZwdtEp1DwN/CY7Oj9erKxGnnrF8QcE0dH1aJxRV4GPbeSM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hkzPypVN1cz0NWqZpfdDcMUOn/N/T2SIIz0/5x2v8AQ7cRdLv
-	cUBCa7eMADYMjr4aNvgtTIGk3NevOjB1VfLN+5b5Vf8oK/MY7niiLOS6
-X-Gm-Gg: AZFdTZdTQcUF5/qH2E03j4K6mkG8+9/s0WMLX2kqpRokQnt4XbG64H17xlc6sHaCeJa
-	QZR8zq6LrwppE0qKpH+BHeQpe3o7ckfOJfJDCpV5jWwvbc3gS3JIefMIIfGMMlgpV0ezVGy8X1j
-	Qgqru2OTmUVEgIl1iCFDOftJ+vfL9uenxXhIYvw5Ra/PyHuqx+XQlcUSL+3RakX7dlIjo1ni2vS
-	TMZVaJnOd8jtEovsPhodI01M7gx0o0qI9nkhK1TjFifPMHutjn7Vesm5hpt7/U/PfILjcSH40Yk
-	p8W0DxnGYaSQaoWWlJOyIMFknxFyIOpJl7l2B0CbQCw4TNerHk2UmVCkqMAc8F/qb6uOWJoCrIX
-	oPiBcuDu1rBCBc01RciavryJKhjMblYnTd1B/YLICH02I1ddpewisq+4OYUyCFFZjq0O92nmOkt
-	KHGCgXZzH7C9OK1ZNk0/WE7uxFZ8SJ1TV2J0SvARpWvc6xxADEkVyEwZsvdnmO+gO2ClJN9Ts/o
-	oPyzWVjTKl3+qgNCYhkyzOPRLaNbJ15xxHzZGKsg44i5TrAGtWp5iLdlZCg6IUYux6jHWx8wqL+
-	5dinqqMhMxj+bn5yvQGsDFSj2mmhc6fa3PnP9jSxKEKNeqIrzQdxd+wHe8zkrAWoGOeMUS5X0tE
-	71eAZfPs57bFh6iw1PF2UUDbprOX5r9cMX37Zpy0B0QVCsmcLliAck7hlr/CzazFyuA==
-X-Received: by 2002:a05:6000:2997:20b0:4aa:d196:f325 with SMTP id ffacd0b85a97d-4abb7f2ee9dmr48837862f8f.40.1796102614591;
-        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf62f7sm68464684f8f.13.2026.11.30.21.23.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:23:34 -0800 (PST)
-Date: Tue, 1 Dec 2026 08:23:30 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Gleb Titov <dexield.community@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org, ac100@lists.launchpad.net
-Subject: Re: [PATCH] staging: nvec: use dev_err_probe() for reset control
- error
-Message-ID: <aw5Z0iNWYUVV8xCE@stanley.mountain>
-References: <20261130193540.1510-1-dexield.community@gmail.com>
+	d=linux-foundation.org; s=korg; t=1796102696;
+	bh=0E+OW9JdjG3LwoTT9hTYwejJsaQsC7NuuOi+M5FHEag=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XBWW20Hz8iX4sNhV4uByNXZIWavuvMlqLqRs/uqkHp/iJaIEH6ijQ6yQL6f8tBMYH
+	 qKrRSGBJcdpmaBCm8jGt82VI104woM/aD6j6Ruxzpao6vzHLfkMx0Cx+ZPYKczwqso
+	 VX7KAj7P2shj+w2AvbEF3u0P0sylNZGmOTfR0FIM=
+Date: Mon, 30 Nov 2026 21:24:55 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Zi Yan" <ziy@nvidia.com>
+Cc: <daejun7.park@samsung.com>, "Tao Yi" <escape@deepseek.com>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, "Michal Hocko" <mhocko@kernel.org>,
+ "Roman Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>,
+ "David Hildenbrand" <david@kernel.org>, "Matthew Wilcox"
+ <willy@infradead.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, "Nico Pache"
+ <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain"
+ <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang"
+ <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>,
+ "Kiryl Shutsemau" <kas@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>,
+ "Suren Baghdasaryan" <surenb@google.com>, "Brendan Jackman"
+ <brendan.jackman@linux.dev>, <linux-mm@kvack.org>,
+ <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH 1/2] mm/huge_memory: set memcg_data before a split page
+ leaves the folio
+Message-Id: <20261130212455.6ffff196d7fd8d4cb2be2cd3@linux-foundation.org>
+In-Reply-To: <DMMKKOIGA9UJ.353PCUUMFLCCJ@nvidia.com>
+References: <20261104-kpagecgroup-split-v1-0-f70e947fec85@samsung.com>
+	<20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
+	<DMMKKOIGA9UJ.353PCUUMFLCCJ@nvidia.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,17 +71,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130193540.1510-1-dexield.community@gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 10:35:40PM +0300, Gleb Titov wrote:
-> Signed-off-by: Gleb Titov <dexield.community@gmail.com>
+On Wed, 04 Nov 2026 11:33:17 -0500 "Zi Yan" <ziy@nvidia.com> wrote:
 
-Run your patches through checkpatch.  The commit message should
-explain why a commit is required.
+> On Wed Nov 4, 2026 at 4:59 AM EST, Daejun Park via B4 Relay wrote:
+> > From: Daejun Park <daejun7.park@samsung.com>
+> >
+> > __split_folio_to_order() copies memcg_data to a new folio after
+> > clear_compound_head(). Until then, memcg_data of the first tail page
+> > holds the folio's _nr_pages. page_cgroup_ino() can see that page as a
+> > folio in the window and take _nr_pages for an objcg pointer. Reading
+> > /proc/kpagecgroup as root then oopses
 
-regards,
-dan carpenter
+OK, so it's an oopser, normally requiring root to trigger it.
+
+> > +#ifdef CONFIG_MEMCG
+> > +		/*
+> > +		 * In the first tail page, memcg_data still holds
+> > +		 * folio->_nr_pages. Lockless PFN walkers (page_cgroup_ino(),
+> > +		 * page_owner) read memcg_data once the page is not a tail.
+> > +		 */
+> 
+> How about? Because clear_compound_head() makes the new_folio be
+> recognized as a folio by reference-free readers.
+> 
+> Assign memcg data before clear_compound_head(), so lockless,
+> reference-free readers get the right value instead of bogus data from
+> the overlaid ->_nr_pages in the first tail page.
+
+Thanks both, I queued this -fix,  Looks suitable?
+
++++ a/mm/huge_memory.c
+@@ -3860,9 +3860,10 @@ static void __split_folio_to_order(struc
+ 
+ #ifdef CONFIG_MEMCG
+ 		/*
+-		 * In the first tail page, memcg_data still holds
+-		 * folio->_nr_pages. Lockless PFN walkers (page_cgroup_ino(),
+-		 * page_owner) read memcg_data once the page is not a tail.
++		 * clear_compound_head() makes new_folio visible as a folio to
++		 * lockless, reference-free PFN walkers. In the first tail page,
++		 * memcg_data overlays folio->_nr_pages. Set it before clearing
++		 * compound_head so readers cannot mistake _nr_pages for an objcg.
+ 		 */
+ 		new_folio->memcg_data = folio->memcg_data;
+ #endif
+_
 
