@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106854;
-	b=uKrCK5ht9Tb99osHZaHRO4YIDNbX1G9Hcl3E19AU49k2Aa5UB4ftPefIxvd6ADvMv+jK
-	 PlnjCZvgS0p3qWLMMxOwB1w0rxoVIxy343JbTzq8bvKq47lL2x769sVj9AR2QM6StvqWy
-	 szP7lcoHFVEgapY6zjdOIdbhbGuaKH9JBe91VI9m3GyVgIBJK6ZlY8UwpPqs5rWc+77CP
-	 lQ9FG44OzJ04yw2mXs9rEXBLf9SXIukM6T5NB/AOfSrq7+S9GMDEqyIpwAQ2ENVWlAUK3
-	 heBtQM+mPpMjHvvijbIpRTuqtWqgLQUIazNgN8FuBvl7xF0LkmU80erPhIdLjZHI1Bg==
+	t=1796106884;
+	b=oNBZwJ8LHi2MUFVJQwYTqcSx+zDkWQiC++6Y1aHN8LcHvGTISHhP60Y1hEIsWAeAsMXG
+	 YIFqPylGM7MzhTaAANgO+ceM8aPjITqaIsunAObheeFcc2fIEh5g8Lbi8qtSx1GMqkURp
+	 vERArwhFQSmpCps3zGcrq/WplxS3ygUJBCYIa1l5/rATckgzrB/NRce1ilD7A1Yv1+7zi
+	 6MDN/h6jhzoZgqvP9cYHP0gv6MRIjXEPVCRn3V4Tyfcik04QskC6rN/zZ0vvmxo5m5scf
+	 lk9jNAbNlzLeMbZ58ukcqr9fh7J1lyXZ+ggMJkRQ3iOXkkEUe5bIFnQPCgfSSUNYZfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106854;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=pyomz7cvIis/0SRS9dz/f13GNBmgxNCQ7sqOUFUNT0Q=;
-	b=RmUsQULQ8Uc+juHqJ+YRU3F1uBLjl4i7/aeT42hDoHLbGqGRuyTyAd0tTDNgZxibwC/c
-	 4RRN4R8ecDj/80Tk1mMYozrIeZNBvY9SadZ+wS0NqtT0WcBWNx9Lor/gxNoYykzPF2h+b
-	 BhAvzQHnngurzYuxRSYgHtxV8FFhd/59Q5DR5dLlqWYA0ZcAvK2Entdud2/5OPARiG9Zz
-	 Cz6YugABRj75WCZTXfueYL9UNFOkJ6kzKcS5qQWGNNbpcM2WMJh9WsSWBnToqsAISqlgz
-	 Ohv5Ol0KfivJgic9aiZSDTvPZ4BdhiKApokoFGKrh8qfAt2v2+OhjEDvoY6ly+gYp3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106884;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=bWphHXIVbn51puYHOfwn3HzCGF+U1toAk1mA8tJpIuqOGqLrdLmwveEc9GnaxyYQdBnm
+	 IeZWxFwndbg7QFA6Jyc3VNd3rDvCcrkUhlCmoQlGVB+nmAM1yiP7g0ezAhykEJS6MIXbC
+	 Tv4py3i0AdaiYG0vyH5shh0YrqICY85QIkrj33MK0PUfRbK8LKIbcBWnD1Bg+gT1T5ei8
+	 fmO+QJW/pFpg2K1HtCBDqJCyrNfWflQmhP324UVWM5eIMuXylSIPp9utx2KU7Op41E9A8
+	 KG0ofkJ4xD8SO6XOr082ImJoa6fvH67LQ1d+9UZAEhHK9DvJzmEZ5yjDPufJCUZNf7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=H10IGVgl;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5rFcRt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1350606A32A;
-	Tue,  1 Dec 2026 06:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1350606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE938606A31A;
+	Tue,  1 Dec 2026 06:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=H10IGVgl
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 6F492207FC;
-	Tue,  1 Dec 2026 07:34:04 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id qqKPWc0TAs9X; Tue,  1 Dec 2026 07:34:03 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 79F7920853;
-	Tue,  1 Dec 2026 07:34:03 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 79F7920853
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796106843;
-	bh=pyomz7cvIis/0SRS9dz/f13GNBmgxNCQ7sqOUFUNT0Q=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=H10IGVglwfsUJHONAb0qES4TZbB34TN1zDhTbwXWJHQh7RKskKavzIBdociAosUyj
-	 vP+PnM43BIuEOW3RUXTdev+6mGoqwYg7TT3tsMxAiHeUK9MwYhJavcQJ+U/RrfU9Ak
-	 jh5sDXpiOjDhx13C0PCGMSAD11Z7TXqj7BOFlGKOhIr4729lMi9lcp3HSOOyrsodHR
-	 cencM/WmjAhR6iX7cJONiE+UnCBzpLbnmYzALZew2Wyyi3hd5nN8x5y3FlPcAkKpoi
-	 bu9EKzSJJRFVxbtCjIUIsE3wvgd4xEpbWZ5jgLQVhAAukkugQXzhLzPSECHagmWfra
-	 LDHj8czc2drcQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
- 2026 07:34:03 +0100
-Received: (nullmailer pid 778590 invoked by uid 1000);
-	Tue, 01 Dec 2026 06:34:02 -0000
-Date: Tue, 1 Dec 2026 07:34:02 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Jianbo Liu <jianbol@nvidia.com>
-CC: <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>, Herbert Xu
-	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Florian Westphal
-	<fw@strlen.de>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec 0/4] xfrm: Fix device state teardown races
-Message-ID: <aw5qWhJOBLIZvq1F@gauss4>
-References: <20261125013412.1123866-1-jianbol@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQ5rFcRt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D141F000C1;
+	Tue,  1 Dec 2026 06:34:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796106884;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gQ5rFcRtHe3VBGTiPRpXmEzts7SgwJAhBmBPTb/meNw/NxQPAeqBHUw/oMWgpTUN5
+	 we4RdOM4QL19NP3W2ZMWrhyvgbJLG4lzVpMLZeptMl7BmN8iKFee3jn9c82ECdi5wg
+	 kvgZz2QMM7IjWhtsvrH44YD8wkgKwCnj/bZl2RtureuEJxgS1fEsxkBM3aa07wtd8u
+	 UTZZ05vMyGxYeqysRVe/2QZHOBg/v4PbxuoU1amWw7zZJc+1gCPNE8WOzr+lf3SqHZ
+	 nyfJsy5z4QAWuQ5HXB1rCvGdyBUaKgvWv8nYXU8TbdfY9KXxVXtVHuAsumSGYbO24N
+	 LYfNYf/grDZMg==
+From: netdev-bot+sinfo@kernel.org
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Tonghao Zhang <tonghao@bamaicloud.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>, Shuah Khan <shuah@kernel.org>,
+ "jiangjiehua (A)" <jiangjiehua1@huawei.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH net v2 0/3] bonding: ignore updelay when no active links
+ for broadcast mode
+Date: Tue, 01 Dec 2026 06:34:43 +0000
+Message-ID: <179610688311.3305.7238715495391461982@kernel.org>
+In-Reply-To: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
+References: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,48 +68,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261125013412.1123866-1-jianbol@nvidia.com>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
 
-On Wed, Nov 25, 2026 at 03:34:08AM +0200, Jianbo Liu wrote:
-> Three fixes for the teardown of xfrm device offload state and one
-> revert, for ipsec.
-> 
-> xfrm_dev_state_free() runs for the same state from the state GC, from
-> the device flush and from xfrm_state_find(). Commit 89fefad9f971
-> ("xfrm: serialize state GC with device state flush") serializes the
-> first two with a mutex, but xfrm_state_find() runs under RCU and
-> still races with the flush.
-> 
-> Let only one caller free the device state of an SA, hold a state
-> reference in the flush and wait for an RCU grace period before the
-> free. The mutex is not needed after that, so revert that commit.
-> 
-> 1. xfrm: Give GC list nodes their own storage
->    Stop sharing the GC list nodes with the bydst and bysrc hash nodes.
->    Patch 2 uses gclist on states that RCU readers may still walk.
-> 
-> 2. xfrm: Serialize device state teardown
->    Let only one caller free the device state of an SA.
-> 
-> 3. xfrm: Wait for an RCU grace period before freeing device state
->    Let RCU readers of the driver state finish before the free.
-> 
-> 4. Revert "xfrm: serialize state GC with device state flush"
->    Remove the mutex that the fixes above make redundant.
-> 
-> Jianbo Liu (4):
->   xfrm: Give GC list nodes their own storage
->   xfrm: Serialize device state teardown
->   xfrm: Wait for an RCU grace period before freeing device state
->   Revert "xfrm: serialize state GC with device state flush"
-> 
->  include/net/xfrm.h     | 10 +++----
->  net/xfrm/xfrm_device.c |  4 +--
->  net/xfrm/xfrm_state.c  | 61 ++++++++++++++++++++++++++----------------
->  3 files changed, 44 insertions(+), 31 deletions(-)
+Hi!
 
-Series applied, thanks a lot Jianbo!
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
