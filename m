@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796127775;
-	b=nX5m5JCgLbqFUYu6p/Qhl0eGKBKrduPZRVo8Jr0kulOS+rRTgLgJyKwvVlqtaSDJIFdJ
-	 r6cd2zkKkZ+M957SVtu4oz8xPBj4AiOEW3dGJCCcKY7G1ygEB89cXI1n3nvA7K22FJxYB
-	 U83hLVGbf1geh46zHycqmZZGKXlf6T8Eb8oyzCTL+D0kYA7+cNuNvsrag/5Lbs2z9de3M
-	 V+XQm28YT7zJqLBOEo6m3JPNCwPPgRMj05bUcXAieD7900bDegdV8VKKnxmPLMPyNVTCT
-	 7mUuEqo6HCEINErysuIJlkxz4baPXTuddKclUb7v+U4SEnHrLpPpMzb1uAJdUz1NO7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gJeHxsEyoROCcqKXMs8+rWAJxEkB8PmZRpViWbomfEA=;
-	b=L8e96JePVjh4A36IVgjbZ01q1J2i+JIOu7SdChfYN5WGBCxkmznaQ90M51dN6jsVzEFA
-	 o/4nc9Ny1QASPOjUFdXb+O3FGqdC587/zkpB9/11GmjVQsUWfYaX78MlrkMhTaCwBVHO7
-	 d2HFm50DKT09NSvc5kEYpSyP01Uc2VLSnXCE3g31V4P++Ynlr5TDt8Ul1oqy3ZJ8cx4hO
-	 QTzi9n5F6HrkS80zUUNWlW2zQQh9+Gwj7iCt3nqi5bNfTuYd7sfl/ltcEmfD0oahtMfUC
-	 bzJi/67hLtYo+RbfV03v6qwY6fNQvGaSBeHbTlWoyNwaXIpS2Ai/xUX14IrrIXTRgkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j1+lMTsn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.93
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796127790;
+	b=s5WrzPyMjKZXqIbu3aOKrkPy3MBPOa6U9rEW1aS3mfOJCzi4A5K320HGCBI54R3iBBBN
+	 6HIPE/XKRSycz/b5QSTin8oCUlXMWnmmYWDAqV9Lya7E/jtTwZmovFa3iSpIe2pLPdJp/
+	 s6SpBVs2oOzwnhM3uXYI3Q61n/My7Kd9T8sghYYoLdAWezmF1mhi7kP51ZCNkpy0bHapG
+	 FlYXCAh323AlT81+E0TVgqR5esK+Z0nh52oEWX7K5nfYo19ob7iJo574gCfJLZuZiUwj7
+	 +kfqfPybvP7bU0qDS7N9VtGkUk54wg0TCBAke1YxWXcO47qdM7OXvhiiof2OiHRkPrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127790;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xdl5WmIdbMW7+KGkfjURAsNx83WH1y9YHMn7yN0nztc=;
+	b=3eD5MJDmR/0oQfv8oLqVfSqgHsVoDbIBe3d8bSCp5/Q8yY8DJe2qEgeRk3RCsVvwrNC1
+	 3A5wYug/kvUEjW/CFDCF+3CjrXXNhD92Hg2AtIo4QWNCBG2hmzvN3AES/KfwwT+8hjrWD
+	 YD1X7i0jLpnItQmftPsgjEb/uatrnqUzIlcoQRqjLAFTLbqllDbTISwDYp4eAsBQLGypr
+	 KiAfdgicvZij6hMKF/X2bjRA7K8po2xH2bbMc3mvbhyfowopAUHwk+UAw/wUrN8oEWxqM
+	 W3+2DzOiaoiWOLwABf0X+/4PXsErw5pzNdc1lStEWZDxy1xVNKIA6Bn/ARuXL08ErgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeeUGbDk;
+	arc=none smtp.remote-ip=91.218.175.93
+Received: from mta0.migadu.com (out-93.mta0.migadu.com [91.218.175.93])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2056606A320
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2056606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7FB606A334
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7FB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j1+lMTsn
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b869ea8224so111094a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:22:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796127773; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eFmIawn8ksTTHRRtM3Qy10Hx26ENpwVxi51opim4C5+VkBs93LxKD+CoAb1NXp2WEq
-         kD2QqOqExtxupcbTY0BAm492KXDwxC+eKX0byC+6n3YvBhwfG0bI4jbc2L9JFCjYzNVw
-         Xulx5KQLEzRMceVnEb0+Ejy5iq29/yF2bemXXAkY9tfYxrHCjrLSSKjq4e1x1JamSOtN
-         WJxJhlKfH0ZNqSETY5YSanb7YIlIyjxBCuCQn4XN7+rMR2akPDYarD8Ty8Wx12hCeeJU
-         AF3OiQblKfJ3WySA9OYxiG3lgwYGdgDZ54KebCtTPHzvMbiPkGcnEr5cmaYH8Xskfcjs
-         ixZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gJeHxsEyoROCcqKXMs8+rWAJxEkB8PmZRpViWbomfEA=;
-        fh=GQATlBLnI177NjEUavEoNzjh9mTtfESHAM+KO/Imbds=;
-        b=AkS9BtAS1c6hV1JQD30NNrPQ+eeINTk1zKeDyTJklpa2zvo//GG9tlkNhezBINPI3a
-         vPomezRZqNnhbrPtzKlksgTjr4bew5KCECdmsQvOiYUS7uya0gSpVAGaPTK3RFgg4iZJ
-         Df9TIpyG0G/kvx/G0jgxS6n6v2C3f5ag7AHwUTQ2zqMGJ/QRZlXefiFi7SgYlEVZPiVI
-         Mb9neUbgSAGHSe1XpK5rvqRfP9d/oI/SOR5OyexoH/UartrwPMvsz6zPtcHDsFbI7AaL
-         4zskjzCHpxyhPM0JdOKfZOpLZg959z0uyJyMvvk6lq4x9t8YTlavIC3vL2ECtTh2mwfV
-         RUXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796127773; x=1796732573; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gJeHxsEyoROCcqKXMs8+rWAJxEkB8PmZRpViWbomfEA=;
-        b=j1+lMTsnEpPjYZZ9UJ++MkCUeTFvvwbnN6nO5+kO/OH/7kMMzrRMW6LUcbX9KS3U30
-         2F9xImNVPkPU7sx15abmkvXV2my0p29hdXctjiIIhfuH2ME7xNUE1qNrvhyzZ3e6EK6K
-         JjkVtkaAeCWNWnbkiTU2TkrBVKioGsCdCeM/LLohVkYUvNVOR8aPuIKrZgJF8AsI8ZbW
-         lcBNOv2PeKkLoSVkze8/P22W99mqwzIjkXZc8F58aQG8wJlSHGlDKFep4URyzsbNj/AR
-         pM/zqa7B99nHfaiLiz48nsfcS38YX5OrAQx3i6oP+g0l8IZdYbXUgMm47RHrt1iEJBi/
-         1NIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796127773; x=1796732573;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gJeHxsEyoROCcqKXMs8+rWAJxEkB8PmZRpViWbomfEA=;
-        b=TTMcC6VSvJdN6ta3sIWtImezXhZMRyKNWgEM8yoC63qNd7MjR8d3qMAznh6k1Ufg8C
-         TPbtqosJ1tcVrFQQ8EdTWmu12OlCKdhM5dqLRu5nkML+WdGhrTwEBvZAWH85exWam+77
-         J3OY0fxMU70+s7OBgbUHC1Tcrp1A9PyDYsiHdzwWinNCMENOAECQwjj7xBJg0oCnrNSg
-         FEM5/YbX8ksbj46qO+TDkgfyRyMg2Jcx5Fvhw5xnhXSXurN4HDn9Gz2U+bVJR4e9vUim
-         uoZ88jMeo2t2NRYM7hYjmfgkfwgmv2mugxq2V9fN7zCBFXMM2WAuKY2X/mCerEz9eBFP
-         jtLA==
-X-Forwarded-Encrypted: i=1; AL+hErHLMj8Mr1AEoHm58IIpH1+e/au2LvtljnP+12zih+r9wfhxYL5sfhPMiIzW7pyHdcoxOtJVdnp23zy/1Xw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pG9+MHfJnBwRJbxD27RydXR1cb2tXLJUQIDARLEfK7TvNKcL3
-	rztiJfOPONzXPK/lkKbAGTz1gB/w9BIz5j3LrILIh1NPicQ23xNFAyNT/tS8DE7vOedr2x4alaG
-	2esrZeGT5QqmzLApHa/Ryj94yiHaYKnJ/Mx10XCwr
-X-Gm-Gg: AZFdTZcUZaYrgWVne/hQoXoa0U0khJ3quGVIvvr+2gughEcAzO0XZ5e6kFBb1KuaI0t
-	MJS7T09Dk1zOHgz5f2T6awwqGBYyltYMazjuqgkvBaisUqmmw+nA7ZLuzPjwO/JxNg0U19JzWOd
-	s7LXGfvyXXgfM6YLK7C2QEiHhGGUrpbQ3cuvo3R2E9KAJyLztK5ntG4zHhgcj3G5IbiS07fHW9p
-	2FaVn30XwWQcGJazTgpWUxharVE+aROUkjFho0TamuSHEXU7chD0CvI+itf6IucaZHZE0s1YnT7
-	OeymfUyqDmshMIJ2xWtbdMfzME1B+R+I84YdVKX+BiH6NIok36uOzHV9lIFZgqL5A5pbWBFteFL
-	8TBydy0rm1ja/e020qDQ5v2pPsVhM4QWrT1UE
-X-Received: by 2002:a05:6402:4019:b0:6b8:a64c:7bae with SMTP id
- 4fb4d7f45d1cf-6ba65b60300mr970340a12.6.1796127772649; Tue, 01 Dec 2026
- 04:22:52 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeeUGbDk
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AsgQBXUDB0Jj+z7dRPBkFD8vX57Y9zxV85IR6AF0xp8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796127786; v=1; x=1796732586;
+ b=jeeUGbDkD+0aUMu2zZYI2u+MmifBWrxvTGYIxsqA26lw6lswWxwr5tHoeXBA76k2VXR8uvK3
+ T2g4CsuBpF0k6QrKGOcQ+wiFVWPo7omeSHugeDZ7iAVqgDOjlFzouNnvY36/R7ogq24IGlECZPf
+ CoCTdK+RjTYOf9tpO3bnGzAA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a036d0a3566caa34;
+	Tue, 01 Dec 2026 12:23:05 +0000
+X-Mizu-Trace-ID: a036d0a3566caa34
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 04/10] bpf, sockmap: Fix concurrent senders on one psock
+Date: Tue,  1 Dec 2026 20:18:52 +0800
+Message-ID: <20261201122055.269577-5-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,56 +94,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130164628.3170884-1-smostafa@google.com> <20261130164628.3170884-2-smostafa@google.com>
- <aw6oAp4Q1Ca7Ww4W@8bytes.org> <aw6sQWcQUKEithht@google.com>
-In-Reply-To: <aw6sQWcQUKEithht@google.com>
-From: Mostafa Saleh <smostafa@google.com>
-Date: Tue, 1 Dec 2026 14:22:40 +0200
-X-Gm-Features: Aa3M54pl_Rpzb-_9M5FV4NOPvi1jiDEqK95toF9SVFQ40RBchyq3zlk_ZkGGNhU
-Message-ID: <CAFgf54qgT2zU9RA-uKXQHphvpzyYUWfYoJmM5iks76RZ6MwBZQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] iommu: debug-pagealloc: Check map overflow in a phys_addr_t
-To: =?UTF-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org, will@kernel.org, 
-	robin.murphy@arm.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 1:15=E2=80=AFPM Mostafa Saleh <smostafa@google.com> =
-wrote:
->
-> On Tue, Dec 01, 2026 at 11:57:45AM +0100, J=C3=B6rg R=C3=B6del wrote:
-> > On Mon, Nov 30, 2026 at 04:46:27PM +0000, Mostafa Saleh wrote:
-> > >  void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys=
-, size_t size)
-> > >  {
-> > > -   size_t off, end;
-> > > +   size_t off;
-> > > +   phys_addr_t end;
-> > >     size_t page_size =3D iommu_debug_page_size(domain);
-> >
-> > The __iommu_debug_update_iova() function has the same bug.
->
-> Sorry I missed that, I will respin.
->
+tcp_bpf_sendmsg() keeps the state of the current send in the psock:
+the verdict in eval, the byte budget in apply_bytes, the redirect
+target in sk_redir and the message being built in cork. The socket lock
+does not protect that state all the way through. tcp_bpf_push() drops
+it in sk_stream_wait_memory(), and the SK_REDIRECT branch of
+tcp_bpf_send_verdict() drops it around tcp_bpf_sendmsg_redir(). A
+second sendmsg() on the same socket then runs with the state of the
+first one.
 
-Looking into it, this case is slightly different,
-__iommu_debug_update_iova() adds iova (unsigned long) and size
-(size_t) into a size_t. All three have the same width.
+The cork is the worst case. The SK_PASS branch pushes psock->cork while
+it is still attached. When the push sleeps, the second sender picks the
+same cork up through psock->cork, appends to it, runs the prog on it,
+and on SK_REDIRECT frees it. The first sender wakes up in
+tcp_bpf_push() and writes to a freed sk_msg. The other fields are not
+freed, but the second sender sends without a verdict, or with the
+verdict and the budget of the first one.
 
-We can change the end to =E2=80=9Cunsigned long=E2=80=9D for consistency bu=
-t that
-won=E2=80=99t change the behaviour.
-Also, looking into other IOMMU code, overflow checks should use "size
--1" instead of "size" so that a range ending at the top of the address
-space is not reported as an overflow.
+Plain TCP has no state of this kind, and two senders on one stream
+socket only get their bytes interleaved. Add a mutex to the psock and
+hold it for the whole tcp_bpf_sendmsg(). A second sender waits for it.
 
-I will fix that for v2.
+tls_sw_sendmsg() does the same with tx_lock, and the wait is the same
+as there. The mutex is taken with MSG_DONTWAIT as well, and SO_SNDTIMEO
+does not apply to it. A trylock that returns -EAGAIN has nothing to wake
+the sender up later, since the send buffer is not full.
 
-Thanks,
-Mostafa
+sk_psock_backlog() is a sender too when an skb is redirected to the
+egress of a socket with an sk_msg prog. So a bit in psock->state that
+fails the second sender with -EBUSY is smaller, but it breaks the
+backlog and a single user sender that runs into it.
 
-> Thanks,
-> Mostafa
->
-> >
-> > -Joerg
+Redirects to another socket go through tcp_bpf_push_locked() and
+bpf_tcp_ingress() and do not touch the target's send state, so they are
+not affected.
+
+tcp_bpf_send_verdict() already has a few checks for a second sender,
+added by earlier fixes. They do no harm with the mutex and are left
+as they are, comments included, to keep this patch small.
+
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ include/linux/skmsg.h |  1 +
+ net/core/skmsg.c      |  2 ++
+ net/ipv4/tcp_bpf.c    | 14 +++++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/include/linux/skmsg.h b/include/linux/skmsg.h
+index f0e27b4b929f1..a86d58088f2ad 100644
+--- a/include/linux/skmsg.h
++++ b/include/linux/skmsg.h
+@@ -118,6 +118,7 @@ struct sk_psock {
+ 				     bool restore);
+ 	struct proto			*sk_proto;
+ 	struct mutex			work_mutex;
++	struct mutex			tx_mutex;
+ 	struct sk_psock_work_state	work_state;
+ 	struct delayed_work		work;
+ 	struct sock			*sk_pair;
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index b81abb3da379a..dcae3cd968edc 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -801,6 +801,7 @@ struct sk_psock *sk_psock_init(struct sock *sk, int node)
+ 
+ 	INIT_DELAYED_WORK(&psock->work, sk_psock_backlog);
+ 	mutex_init(&psock->work_mutex);
++	mutex_init(&psock->tx_mutex);
+ 	INIT_LIST_HEAD(&psock->ingress_msg);
+ 	spin_lock_init(&psock->ingress_lock);
+ 	skb_queue_head_init(&psock->ingress_skb);
+@@ -889,6 +890,7 @@ static void sk_psock_destroy(struct work_struct *work)
+ 	cancel_delayed_work_sync(&psock->work);
+ 	__sk_psock_zap_ingress(psock);
+ 	mutex_destroy(&psock->work_mutex);
++	mutex_destroy(&psock->tx_mutex);
+ 
+ 	psock_progs_drop(&psock->progs);
+ 
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 7191b95c7b1c7..49b34941bf13c 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -602,8 +602,19 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 	if (unlikely(!psock))
+ 		return tcp_sendmsg(sk, msg, size);
+ 
+-	lock_sock(sk);
+ 	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
++	/*
++	 * The verdict, apply_bytes, sk_redir and the cork live in the psock
++	 * and span the places where the socket lock is dropped below. They
++	 * can only serve one sender at a time.
++	 */
++	err = mutex_lock_interruptible(&psock->tx_mutex);
++	if (err) {
++		sk_psock_put(sk, psock);
++		return sock_intr_errno(timeo);
++	}
++
++	lock_sock(sk);
+ 	while (msg_data_left(msg)) {
+ 		bool enospc = false;
+ 		u32 copy, osize;
+@@ -677,6 +688,7 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 	if (err < 0)
+ 		err = sk_stream_error(sk, msg->msg_flags, err);
+ 	release_sock(sk);
++	mutex_unlock(&psock->tx_mutex);
+ 	sk_psock_put(sk, psock);
+ 	return copied > 0 ? copied : err;
+ }
+-- 
+2.43.0
+
