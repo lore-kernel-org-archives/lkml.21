@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151248;
-	b=5kSYuCATmb7/85ugsvTOrhvS3HMIySzCxgd3sciqBONyNB7NDJjgikaRBZn8/t1RA+zg
-	 8poaJpwgWMn7I4qYRZa1VYPe/F7q7IFIMee/atc6HRpJM0qfqCXSA0H1oDDDwGwcLOdHP
-	 mnofSxNw48wspbG0+XS6NplqITEtvivkoqFDGbxAoblPgMQhDxubmiU2npTd7HEC2vRdt
-	 MliBtc4F+6le8QLqCfVQGdJS75tr3OXYI8a5glfYBg4lk6bd/qeehXfAFK0tPX27PflYg
-	 8UJty1W5Q7Uxi9yPlC43+Tqw4aAZ6xOuKi8gqeVcF3eebYOOnqQTLBZJGIumFSZD6Qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151248;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=;
-	b=2vkeD1BeZvyVUFdmXW/mWeOw55k18xIIj8erVoHN1jGENrXO0r4MQr3BfjaRHaVLvm00
-	 H8QGW2szv6lFovibI2v6lr1idJzhpNm1gxE2qaXWXDnZjRWk/aNtfnVyUdeQKfXSWawo0
-	 lttGPaEG4fjGUt23+OaU9+zyMzhcehnJpIAThIfUQaDGYUcGg9zRkuWl3054VDJg/zWo2
-	 IwQ5e6iyJP64E2Nq7EJ+AQARHBZfw5QhcKa9AMNXCRXeY71gCbylhxGnnvv++0zyGuQJI
-	 hen8tfsxJLamUNXg7A95RFO0hzwKJVsUrq4Of2fkYorS3HQeeYZ8YoRfmM8xWqE3S9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuMgTnTa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796151293;
+	b=c1K9LDWYwxFQKUWunL6CGA0DAsIKZeAbJaaXdY20cPy6LDCcFM0Ms0irmQ9ESjeolZDT
+	 uLe689chzXB06bTc0nxlQlT7Zhc8ERiMEt0XEStcUQcXr+aZGLRVaCfR8Oi9Sly9mMGIv
+	 116BkmvMLulLpHnTxBCiO+Crllm94hNTeZFPgiLOxsZQCM0TxL87CaLNOsjr8a53Fp/Xr
+	 VOIHAmtTpiBE3DpPGcbnwZYwAt2hroWJqrJ6TgPvir8NHbBL4nXbq4QC98gglm2ORuYjJ
+	 TPqu41uO2/BpDrLV3n4Nh3O4AmqHVPjvqBrg+gf41U81mUb7QPyZm1QjQ8k/908+5LA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151293;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=31PA3/VnKf/H23h9jlyA7v6q5QHZe63sDwfjkKXfLhc=;
+	b=mVEB9l4eP7b/o/gAnLvsDcxQZuIRWEi5pPZnM4Fh4bjGHbq9zytSbYKHPVYamFTpsnt4
+	 ihx95kg0uTCreXe9iSAamkJd00mnDqeHF99puc7hFHJislIsufyZhSiqnCVt8PXwwjWiY
+	 KsBlCt5ODcnDV4F+c/rWroP1IEBkKNxqBOO1K5UpwBJMjEDtQYkEfAh4dVTbOtGk4ykCH
+	 DerGEVaLB7ewsQWl5JOfNWkSjhDgQ0VfufdNWx5XTYFAg+aEwYbvVGMlkgU5eTCWMToM8
+	 J5I0Hl78HQsB2/A12PclI9oP+sHkZAoy5L3CFBmnHk0S4d2TLvKEZZiUBNw6b1W0Q1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeQoP7AX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4129D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E84606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuMgTnTa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043C11F0089C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151248;
-	bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JuMgTnTagHY3V4g7PIlgiJxeWDlaroYJHwLMglZJSWBlJL8AWw3P8X51C8SWnYDlE
-	 plR5/DZpiFZS0dpiCxdZJK8qFPYton0miHSyt51cWnbZBjBj701r7hxT0kIMFKM6ao
-	 gZ6+lsipdQaAaBvhksvAoKgHhfBix/xfzV3iI2u87O8Vy8H+SdsVQZus5c8kAa4LOK
-	 3qe4qphhP1rzJt+zxyO+SwMgWnKs5L1lCUiApAAU8aYomL2eB9ish3YymA0NW48wnQ
-	 mDjt7KO2xKHRgNMxLKim68N6ka28jiNDw5dMvx5hT/bVLXERVPT1uEDYmMvcu7b8uO
-	 A1L4X/ooa/eAA==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so95297761fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:54:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFcQxB52spC7XZyHkc5W2oL56C4/oNAe6u4sxbmZkCaZK7+Bi+O0PkWpu74pzFtOLZb/+fy4jGSzmAhhQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Dk5qTS1o6hy5gU3Oh+YEG5ApvKr36UllagMJDrGo2IV0N670N
-	+aoh3T4dbMzR9TLELMn4G2U4EzyLGoKCiJ8ZktWyH8GeUf1h43YzXu8WrrlCQRttZcaLkHtKPtB
-	Bdcj+AMWa0m8fe3AduJEg+Ws8ARu2McA=
-X-Received: by 2002:a05:6512:1042:b0:5c1:4c4a:f026 with SMTP id
- 2adb3069b0e04-5c1bc6f633dmr11764395e87.4.1796151246812; Tue, 01 Dec 2026
- 10:54:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeQoP7AX
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55dc111ae86so45850761cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:54:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796151292; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dV2ogV2nX74atxAOdlv1nkvjlTQndSRtZPssUiR0prR4uFTvfHQgiPrL1ZoYB6i8sa
+         bPC2cxFyyLrJgVV4s1kUW7WJffnryP7ntcH9QJ5+DWQjhGtxxURsErtT7c7YCB2tw+pl
+         B0L8KS1EqIs8zb5wnYZRWXdMeJKvB7skBi/O8PXJmOCCOi4aTBrsbG0fKUJNBdiAhY8F
+         raDLBvlaQs0hD2IgLbhEScq1LvghpDCU9OwH/rteBqzsDj1s50AaCJDOQ1Nk6wbgs1gj
+         1PbwVKR5Slbms53q+75kIpE7a9G142wc2+kPNgZvt/iuEUgRKmp334BXqDUspnnRRLky
+         k7Bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=31PA3/VnKf/H23h9jlyA7v6q5QHZe63sDwfjkKXfLhc=;
+        fh=RB6zLlHAC1hbt0+bPLcfiuTrJjxm9aSuunwRtvS9M9k=;
+        b=rRlEndFQwQggpOL7wQek7dSbCD4IYpmwDksFhOZ7Ee3FTAtsjvB6/fPxZADfmJlpph
+         dXvdJ0h4xH7s5k4Nybt3z7AcvN/Yk6WU1A+6uF+geolZOMK29Sf5vsz2cT00aVLat9vY
+         YAHCvMKr5KnDM6A32JrYcCVjNTdma2iRXj4FY0ycdzM8jZV92DJeOE6+4LgA1a6R/bsu
+         yhaMmUG9Q6BsHtbg0LE+AYij6Lx1gMC8s8QUqY9Wg6VKEJY+18GyDxTwA6UFM5MChAmY
+         HZp6GeYxtLUqDummD3hGO6X9P/MwFCnD2rapsN9nd2EJd/26T+ZWnw/QEolJleaf3/uR
+         sO7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796151292; x=1796756092; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=31PA3/VnKf/H23h9jlyA7v6q5QHZe63sDwfjkKXfLhc=;
+        b=jeQoP7AXJQVx3c8AAqmA5WmtTlkgVN+WmlmNx9PCnuyfdmP71CoxibWtWwFGhbGL0h
+         FMtTMe/RDt10FUnhBfce1kjSsDGsQe30PdBz2OCyAzyv1w6d+sx9fmHs02LbblE1lvxC
+         2qPAeNVsXoZ9x93dO3glRpR/6J3tTt216vVgNvhlFRuFMPvEs4PLiHksAMyuamyCSxLV
+         9SpUgIUxS1Ez4IETLKTVkYvsxVtGhurkQMdcf1iIFZ7/RTBNdEQEXJ+QFuz7JHw7R8oh
+         43lIAhD9iDVvomESMlRYY33wmDNrHidgmYsrBY9ZWN3Y8WVfCb5XJ8YwEVMszsr2bV2L
+         AGFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796151292; x=1796756092;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=31PA3/VnKf/H23h9jlyA7v6q5QHZe63sDwfjkKXfLhc=;
+        b=oIkLAFnImgdgmd4HnuO3dJgFN+A3bCV1fCJj/5gJnBWRZGXHesprnGko2W/z/g8FL3
+         MRlvFRLXPVeZ+EeUBx7GESDmnYtvBibt8V0uEPmwZuXx/XcbWKnMx4TJdJDRkm7ni8VO
+         1hCdy0tBPiBnpdULQt+4fqkGbyMww+wu/fSAp3lSeuFN1pN+NbC2BEzOrjXxjsUUfuAD
+         n8HQBhbfNeBcgQa844Ul+JGf2vKJjV0iGvGepZxsmYQjqgqRSCTlHaRTo7Gx5pvwmzUg
+         tyctcSh1/WOBor8fFndTMepXNBF8WQn11lZaPTQCmjMbXmgMVp2dS8PyDeZgRaaeRD7D
+         +Hxg==
+X-Forwarded-Encrypted: i=1; AL+hErFV26IAOlZTSJ+ErtsEJUVEpaoO7ld2+3+nn6nuurodJN38fp+iPvPiKsdJMnBlj9YFdnvmmayplEam+gw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/s+ZW3SZiu4ISBR8InH1shvXlGbQxIKwAHdZdbhKPbcbGER9bY
+	DBjx94SLZSPG0jMHeNcn3nB//r6zaDeouQ713/xAysBCHunL0p/1/C3doGqnHDNX0F2fc03XhvX
+	5VzCl5S+AkqA+vD/KNs57Hi1NTqN5nQb77A==
+X-Gm-Gg: AZFdTZfQPXvar1xBv2L+zMyxbwWSeRTz1IhoJcet9hNu3rz6G9osfqyNdKMRmUciA6r
+	QgQzWVs7RQae2wT1i8oEIr5j8s3ELRyNzMBhGIQV0l4PtWl8ldBN4V9Mcu/kb1Fd5WYaynb3eHZ
+	/fBgtkTwRDC6+384b/rBKpk7jK1AWxPZCBDLi7Gg4o2sZmZ1PHWtUd46AjV3WBnJFsfG0HQ7KNT
+	xtkRUzbai0pdaXgFE2s7NdRe4W7JRrDK6Kb2ZKlY6JfASYxfOGOuCzmcVtsuAU/CMCRcb9xIK5M
+	FKvF9zETLQtB7L7t4MPN3u3p5MfuNB/DdfiXsJNLxHqExHxS7D+aZblwGgjud86cOVBqyFQmQFX
+	TOH2Hzc4klP4vMXejByQWAdyEv781pIcN/B9i674TbEfT+WH7h5buufjbcTKxl14s1OWUpSjBf2
+	vxK8Z694zUQZLLd8Q=
+X-Received: by 2002:a05:622a:2507:b0:55d:535f:fb26 with SMTP id
+ d75a77b69052e-55d76a2070fmr719776101cf.40.1796151292350; Tue, 01 Dec 2026
+ 10:54:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,53 +105,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-In-Reply-To: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 19:53:53 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
-X-Gm-Features: Aa3M54pV1IkYxtctTNZTdHi6lnMY3y-vV4bJAiAjEbEdWydPKSMO1mh99EV35EI
-Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
-Subject: Re: [PATCH net-next v2] net: ethernet: cortina: Use
- devm_clk_get_enabled() in gemini_ethernet_port_probe()
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
-	Dan Carpenter <error27@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
-	Jakub Kicinski <kuba@kernel.org>, Julia Lawall <julia.lawall@inria.fr>, 
-	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	Paolo Abeni <pabeni@redhat.com>, LKML <linux-kernel@vger.kernel.org>, 
-	kernel-janitors@vger.kernel.org, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Fabio Estevam <festevam@gmail.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
-	Tobias Waldvogel <tobias.waldvogel@gmail.com>
+References: <20261201124634.48970-1-tf.joel.work@gmail.com> <20261201124634.48970-2-tf.joel.work@gmail.com>
+In-Reply-To: <20261201124634.48970-2-tf.joel.work@gmail.com>
+From: Trent Piepho <tpiepho@gmail.com>
+Date: Tue, 1 Dec 2026 10:54:40 -0800
+X-Gm-Features: Aa3M54qnWgo773cCaBeB90IgeBvVuHqgSYrbGP4VasFWcvryzmDFhmF4DbI2_Sw
+Message-ID: <CA+7tXijFJAALJg_w0qxFCF1yygwynJu0m9FHohrhFp4ktQEWBg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] math: rational: add a KUnit case for a
+ semi-convergent term above LONG_MAX
+To: Joel Cruz Cabrera <tf.joel.work@gmail.com>
+Cc: akpm@linux-foundation.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Markus,
-
-whoa! Your patches are improving and much more
-interesting!
-
-On Sun, Nov 29, 2026 at 10:34=E2=80=AFAM Markus Elfring <Markus.Elfring@web=
-.de> wrote:
-
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sun, 29 Nov 2026 09:42:18 +0100
+On Tue, Dec 1, 2026 at 4:46=E2=80=AFAM Joel Cruz Cabrera <tf.joel.work@gmai=
+l.com> wrote:
 >
-> Replace the combination of devm_clk_get() and clk_prepare_enable()
-> by a devm_clk_get_enabled() call.
-> Delete a clk_disable_unprepare() call on an error handling path
-> and in the implementation of the function =E2=80=9Cgemini_port_remove=E2=
-=80=9D.
-> Drop the label =E2=80=9Cunprepare=E2=80=9D.
+> Add a case where the best semi-convergent term is ULONG_MAX - 1, which
+> made "2u * t" overflow before the previous patch: for 1/ULONG_MAX with
+> max_denominator =3D ULONG_MAX - 1, the closest fraction is
+> 1/(ULONG_MAX - 1), not 0/1.  The case is written with ULONG_MAX so that
+> it covers both 32-bit and 64-bit kernels.
 >
-> This issue was detected by using the Coccinelle software.
->
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+> This test was written with the help of an AI assistant (Claude, by
+> Anthropic); I reviewed it.
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Your AI is finding "bugs" that will never be triggered.
 
-Yours,
-Linus Walleij
+This function is used to find integer ratios for the PLLs that fit
+into 6, 8, 10, etc. bits.  However many bits the PLL has.  There is
+nowhere in the kernel that a max_denominator larger than 32 bits is
+ever going to be used.  I doubt there's an existing callsite with a
+larger than 16 bit value.  The code could be kept faster and smaller
+by just documenting the max_denominator should be <=3D UINT_MAX, a
+restriction that will affect no one.
+
+Values larger than 63 bits, like these, are even more unrealistic.
+The entire point of this function, which the AI totally missed, is to
+*reduce* the number of bits it takes to represent a rational fraction.
+If the input is 64 bits and the output is also 64 bits, then it's
+pointless to even call it.
