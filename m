@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118697;
-	b=ftCjHnq2OB3Wz3Xg+g+WZZP2qcnnQ5hr5M/ObxiJ7NURdB9/zeV3WNHrBhDFop/TGZwL
-	 alJps0edR+Fj3Rfr8vQMUOzkbVNjv8K86RKpUYjwQERGgrnRv8LsV7SlzMejG9bufDJd7
-	 acIsw4ZnPUQ0HFMsGG5caQuG6kzYSjxd6NGd8fhsHXCJqViiuDzRAz4/OskXF5bWHVZDC
-	 WdRk3dKoi3E8AidrkcdJx/PHMrFekXrLb9Ea6L4HdovrZO7hQJAF52MJsN066g9YGqtGK
-	 /5LO7vX3XaK5JJ+U+jKYhSUMPTv+/FVk7iZoFwx2A/e/2qndAFmljvhuFnepZljCvNA==
+	t=1796118700;
+	b=vnfVynotSHlJxXTqX+KtuiGnFdZflebaAkbiHYboOXm/lQgLPlkWA9coSAB5Ahwemnll
+	 Plo+4EwEBF3e9gKcIUEE10yg/NSac97kVQi/o/TWJtderoxfIKgN8DyH4rnfvSjPLF4Yl
+	 QEIpra1hlwfvkdzbQld7j3o3w8srlfwlyGaGdTXF+6yYKAxKzVh9y3ozq5g94NCmxDdfp
+	 YC3k6daFGFJ9FhFc681YKWbdbAdiMl+x8yLF7ps7+gvtYfqbf6bqCGJ3E9uiJ0bp18ebw
+	 BNx8gOHZNNsY8q21/IHWew6xW68poxKuNAxAcROmmwAfjzUlbH+bYYmIx7as15frXmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118700;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=I+Jvl+HKbqRkemzw6LVQ8apVN6McqRO/NKmXupVkOy4=;
-	b=PJZd1aGjgWineKWTkWQMz6Gtv5Eo66GgvjvmGUDKUoSRxS1SiP0WNoNLIUYFwfj9Cafe
-	 AhpNHt7KREMWZ5idQFilPweFsjKsESu5cjjPyNci92B6oaACJmU1a80Pxag7GyRZx3Mkx
-	 /xEZkCKNvSYhDIXzaiSNCywF20AzJskSIVbbl0u/H+6niLwWisOFYr7dUqN46pPiL3ygt
-	 jgqr2n55FFtf6L3Jai7PnYAD8WRCrbiYVwuqUpvk5TZbKjdAiuZxkFQ0OzBJKNMvi7WM6
-	 FnyGO2IrXaaFi3LyJS/Ns925dhW0uzXPmlnkqPBWQKnTwnNLKqwZBBrOamwHE/x70yA==
+	bh=b28dtAf8dYOPIvoBEniJ6LtBpPMfWB7qw9S6nrBhHXE=;
+	b=VOlq7/SWuJRTnw8I9e6OH34zWqVmle1c58IS0uttio4nJRwHHgLJc/wtrVNYbwElgZuz
+	 qUKPeWYyAd6I15VnSDsGp+CvkENwy+0OR2LfhOMvST6ynt4XDsYldXHRFOetnMEehQf4z
+	 xxPEK9YO6mpYPj08xRns8NHimx8120gJeZgxFp4lbSJXQfMbke6Rdp36ibKadkMR35NLB
+	 s7fIjU4ouYTXL5Emnj/TMAHuK5FvgWxSNCvCcsn2R/y9r0GUKeotmKYJiqcLgjLYm3aLQ
+	 1VG6T744nsDskQYA8Kl8LwzMsHEHIVLvTHA/Dk7YfaV9fdP2m6fvt5+4K18ASYqOXsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujMQ8JIw;
-	arc=none smtp.remote-ip=95.215.58.244
-Received: from mta1.migadu.com (out-244.mta1.migadu.com [95.215.58.244])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCFJsLvO;
+	arc=none smtp.remote-ip=91.218.175.99
+Received: from mta0.migadu.com (out-99.mta0.migadu.com [91.218.175.99])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786FB606A69C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786FB606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00251606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 09:51:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00251606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ujMQ8JIw
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCFJsLvO
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=I749RGt87low8CJCaMguZoJXex0ME8xehhb5RZLCYS0=;
+DKIM-Signature: a=rsa-sha256; bh=XLCC1hW0Y34kUg9SHD/fYb80WTg9ryJ8WWGk1svR8lU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796118692; v=1; x=1796723492;
- b=ujMQ8JIwzHBrfdefbB9HnxBw23wklQQsncHlUKx69ibOcowlPjGLgoNY6CDGBS5MUMxOfk/M
- 6+wo2ysZGRpoTdsxOENzjZfyoBtFOEH1AZtxzyEsKy0uAR/XAwz8ZHWRJPllqd3d8O2KsaEODDx
- VUg+DZmabdrsu21CNCgnctWA=
+ t=1796118697; v=1; x=1796723497;
+ b=xCFJsLvOhg3AHKrx37Q46jbfPxUZKI4gPJNOctnA/5ATMLQlYFoIufZiODvdUW6O4xF81RFb
+ PqPOFu7JzpfhNicAZPlFr91pwbS9WtGHCt2U8ZhNJ5W9zZU0DSIgeqbye6s4u9xjwBiRnMW8OKl
+ P1jppZMC4oenLD05XqU+HbhY=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a794800d614123c8;
-	Tue, 01 Dec 2026 09:51:32 +0000
-X-Mizu-Trace-ID: a794800d614123c8
+Received: by smtp.migadu.com with ESMTPS id e24507945acc2dc0;
+	Tue, 01 Dec 2026 09:51:36 +0000
+X-Mizu-Trace-ID: e24507945acc2dc0
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -55,9 +55,9 @@ Cc: hengqi.chen@gmail.com,
 	bpf@vger.kernel.org,
 	loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
-Date: Tue,  1 Dec 2026 01:51:03 -0800
-Message-ID: <20261201095106.468000-4-dongtai.guo@linux.dev>
+Subject: [PATCH v4 4/6] LoongArch: BPF: Add support for signed arena loads
+Date: Tue,  1 Dec 2026 01:51:04 -0800
+Message-ID: <20261201095106.468000-5-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201095106.468000-1-dongtai.guo@linux.dev>
 References: <20261201095106.468000-1-dongtai.guo@linux.dev>
@@ -74,201 +74,69 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-In order to implement JIT support for BPF exceptions, bpf_throw() needs
-to find the frame of the exception boundary program by walking the
-stack, and then call the exception callback with the stack pointer and
-frame pointer of that frame.
+Currently, the verifier rejects sign-extending loads from arena on
+LoongArch with "sign extending loads from arena are not supported yet",
+because the JIT does not implement bpf_jit_supports_insn() and the weak
+default returns false.
 
-The stack walking is done by arch_bpf_stack_walk(), which was added by
-commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
-implementation") and only works with the ORC unwinder, so make
-bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
-is enabled.
+In order to support them, implement bpf_jit_supports_insn() and handle
+BPF_PROBE_MEM32SX like BPF_PROBE_MEM32: add the arena base held in
+REG_ARENA to the address, use sign-extending load instructions, and add
+an exception table entry for the load.
 
-The exception callback does not set up a frame of its own: it takes the
-frame pointer of the boundary program from its third argument (a2) and
-reuses that frame, so its epilogue restores the callee-saved registers
-of the boundary program and returns to the caller of the boundary
-program. In order to keep the same stack layout for the boundary program
-and the callback, always reserve the $s6 slot for them, just like for
-arena programs.
-
-bpf_throw() does not return, so the C functions it unwinds never restore
-the callee-saved registers they use. The JIT does not use $s7 and $s8
-otherwise, but save and restore them as well for these programs, so that
-all callee-saved registers are restored when returning to the caller of
-the boundary program.
-
-This is similar to commit 22fc0e80aeb5 ("bpf, arm64: support
-exceptions").
+This is similar to commit b4757714cc63 ("bpf, riscv: Add support for
+signed arena loads").
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
- 1 file changed, 76 insertions(+), 6 deletions(-)
+ arch/loongarch/net/bpf_jit.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index eafa8e8d3e15..04b40558a859 100644
+index 04b40558a859..423c9807a84a 100644
 --- a/arch/loongarch/net/bpf_jit.c
 +++ b/arch/loongarch/net/bpf_jit.c
-@@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_ctx *ctx, int *store_offset)
-  *                            +-------------------------+
-  *                            |           tcc_ptr       |
-  *                            +-------------------------+
-- *                            |           arena         |
-- *                            |         (optional)      |
-+ *                            |   $s6 (arena/exception) |
-+ *                            |        (optional)       |
-+ *                            +-------------------------+
-+ *                            |           $s7           |
-+ *                            +-------------------------+
-+ *                            |           $s8           |
-+ *                            |   (exception, optional) |
-  *                            +-------------------------+ <--BPF_REG_FP
-  *                            |  prog->aux->stack_depth |
-  *                            |        (optional)       |
-  * current $sp -------------> +-------------------------+
-  *                                        low
-  *
-- * The area from $ra down to the optional arena slot is allocated on its own
-+ * The area from $ra down to the optional $s8 slot is allocated on its own
-  * and addressed with small offsets from $sp or $fp. The BPF stack below
-  * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, which
-  * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
-  */
- static int jit_save_area_size(const struct jit_ctx *ctx)
- {
-+	const struct bpf_prog *prog = ctx->prog;
-+	/*
-+	 * Exception boundary and callback programs must agree on the frame
-+	 * layout: the callback reuses the boundary's frame to restore its
-+	 * callee-saved registers, so the s6, s7 and s8 slots are always
-+	 * reserved for them.
-+	 */
-+	const bool is_exception_prog = prog->aux->exception_boundary ||
-+				       prog->aux->exception_cb;
- 	/* To store ra, fp, s0, s1, s2, s3, s4, s5, tcc and tcc_ptr */
- 	int size = sizeof(long) * 10;
+@@ -741,7 +741,8 @@ static int add_exception_handler(const struct bpf_insn *insn,
  
--	if (ctx->arena_vm_start)
-+	if (ctx->arena_vm_start || is_exception_prog)
- 		size += sizeof(long);
+ 	if (BPF_MODE(insn->code) != BPF_PROBE_MEM &&
+ 	    BPF_MODE(insn->code) != BPF_PROBE_MEMSX &&
+-	    BPF_MODE(insn->code) != BPF_PROBE_MEM32)
++	    BPF_MODE(insn->code) != BPF_PROBE_MEM32 &&
++	    BPF_MODE(insn->code) != BPF_PROBE_MEM32SX)
+ 		return 0;
  
-+	/* To store s7 and s8 */
-+	if (is_exception_prog)
-+		size += sizeof(long) * 2;
-+
- 	return round_up(size, 16);
+ 	if (WARN_ON_ONCE(ctx->num_exentries >= ctx->prog->aux->num_exentries))
+@@ -1421,10 +1422,16 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_H:
+ 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_W:
+ 	case BPF_LDX | BPF_PROBE_MEM32 | BPF_DW:
++	/* LDX | PROBE_MEM32SX: dst = *(signed size *)(src + REG_ARENA + off) */
++	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_B:
++	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_H:
++	case BPF_LDX | BPF_PROBE_MEM32SX | BPF_W:
+ 		sign_extend = BPF_MODE(code) == BPF_MEMSX ||
+-			      BPF_MODE(code) == BPF_PROBE_MEMSX;
++			      BPF_MODE(code) == BPF_PROBE_MEMSX ||
++			      BPF_MODE(code) == BPF_PROBE_MEM32SX;
+ 
+-		if (BPF_MODE(code) == BPF_PROBE_MEM32) {
++		if (BPF_MODE(code) == BPF_PROBE_MEM32 ||
++		    BPF_MODE(code) == BPF_PROBE_MEM32SX) {
+ 			emit_insn(ctx, addd, t2, src, REG_ARENA);
+ 			src = t2;
+ 		}
+@@ -2708,6 +2715,11 @@ bool bpf_jit_supports_arena(void)
+ #endif
  }
  
-@@ -150,6 +168,8 @@ static void build_prologue(struct jit_ctx *ctx)
- 	int i, save_size, store_offset, bpf_stack_adjust;
- 	const struct bpf_prog *prog = ctx->prog;
- 	const bool is_main_prog = !bpf_is_subprog(prog);
-+	const bool is_exception_prog = prog->aux->exception_boundary ||
-+				       prog->aux->exception_cb;
- 
- 	bpf_stack_adjust = round_up(ctx->prog->aux->stack_depth, 16);
- 	save_size = jit_save_area_size(ctx);
-@@ -172,6 +192,19 @@ static void build_prologue(struct jit_ctx *ctx)
- 	if (is_main_prog)
- 		emit_insn(ctx, addid, REG_TCC, LOONGARCH_GPR_ZERO, 0);
- 
-+	if (prog->aux->exception_cb) {
-+		/*
-+		 * The exception callback receives the boundary program's frame
-+		 * pointer as its third argument (a2). Reuse that frame so the
-+		 * (FP-anchored) epilogue restores the boundary's callee-saved
-+		 * registers and returns to the boundary's caller. The boundary
-+		 * already saved them, so nothing is pushed here.
-+		 */
-+		move_reg(ctx, LOONGARCH_GPR_FP, LOONGARCH_GPR_A2);
-+		emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_FP, -save_size);
-+		goto setup_bpf_fp;
-+	}
-+
- 	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, -save_size);
- 
- 	store_offset = save_size - sizeof(long);
-@@ -200,13 +233,28 @@ static void build_prologue(struct jit_ctx *ctx)
- 
- 	prepare_bpf_tail_call_cnt(ctx, &store_offset);
- 
--	if (ctx->arena_vm_start) {
-+	if (ctx->arena_vm_start || is_exception_prog) {
- 		store_offset -= sizeof(long);
- 		emit_insn(ctx, std, REG_ARENA, LOONGARCH_GPR_SP, store_offset);
- 	}
- 
-+	/*
-+	 * bpf_throw() does not return, so the C functions it unwinds never
-+	 * restore the callee-saved registers they use. The JIT does not use
-+	 * s7 and s8, but save them here too, so the exception callback can
-+	 * restore all of them before returning to the boundary's caller.
-+	 */
-+	if (is_exception_prog) {
-+		store_offset -= sizeof(long);
-+		emit_insn(ctx, std, LOONGARCH_GPR_S7, LOONGARCH_GPR_SP, store_offset);
-+
-+		store_offset -= sizeof(long);
-+		emit_insn(ctx, std, LOONGARCH_GPR_S8, LOONGARCH_GPR_SP, store_offset);
-+	}
-+
- 	emit_insn(ctx, addid, LOONGARCH_GPR_FP, LOONGARCH_GPR_SP, save_size);
- 
-+setup_bpf_fp:
- 	ctx->stack_size = save_size;
- 
- 	if (ctx->priv_sp_used) {
-@@ -242,6 +290,9 @@ static void __build_epilogue(struct jit_ctx *ctx, bool is_tail_call)
- {
- 	int save_size = jit_save_area_size(ctx);
- 	int load_offset;
-+	const struct bpf_prog *prog = ctx->prog;
-+	const bool is_exception_prog = prog->aux->exception_boundary ||
-+				       prog->aux->exception_cb;
- 
- 	/*
- 	 * Release the BPF stack, if it is on the kernel stack, by deriving
-@@ -282,11 +333,19 @@ static void __build_epilogue(struct jit_ctx *ctx, bool is_tail_call)
- 	/* Skip the unused local 'tcc_ptr' slot to align with arena */
- 	load_offset -= sizeof(long);
- 
--	if (ctx->arena_vm_start) {
-+	if (ctx->arena_vm_start || is_exception_prog) {
- 		load_offset -= sizeof(long);
- 		emit_insn(ctx, ldd, REG_ARENA, LOONGARCH_GPR_SP, load_offset);
- 	}
- 
-+	if (is_exception_prog) {
-+		load_offset -= sizeof(long);
-+		emit_insn(ctx, ldd, LOONGARCH_GPR_S7, LOONGARCH_GPR_SP, load_offset);
-+
-+		load_offset -= sizeof(long);
-+		emit_insn(ctx, ldd, LOONGARCH_GPR_S8, LOONGARCH_GPR_SP, load_offset);
-+	}
-+
- 	emit_insn(ctx, addid, LOONGARCH_GPR_SP, LOONGARCH_GPR_SP, save_size);
- 
- 	if (!is_tail_call) {
-@@ -2669,6 +2728,17 @@ bool bpf_jit_supports_private_stack(void)
- 	return true;
- }
- 
-+bool bpf_jit_supports_exceptions(void)
++bool bpf_jit_supports_insn(struct bpf_insn *insn, bool in_arena)
 +{
-+	/*
-+	 * Walking kernel and BPF frames from within bpf_throw() relies on
-+	 * arch_bpf_stack_walk(), which is only implemented for the ORC
-+	 * unwinder. ORC reports each frame's stack and frame pointer and
-+	 * walks JITed BPF frames via its frame-pointer fallback.
-+	 */
-+	return IS_ENABLED(CONFIG_UNWINDER_ORC);
++	return true;
 +}
 +
- /* Indicate the JIT backend supports mixing bpf2bpf and tailcalls. */
- bool bpf_jit_supports_subprog_tailcalls(void)
+ bool bpf_jit_supports_fsession(void)
  {
+ 	return true;
 -- 
 2.53.0
 
