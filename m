@@ -1,55 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167975;
-	b=lpjw99xyrIXr3eWOke84KPBlpDfBIzbbBPeWmRS8AtkMmPKQoQhbi4n3I/6CMfWRElO8
-	 pVRrJihlQh4SS33GADKE9C7nGjuP/kK6MtbBxnY2EILz9+YjxHwPcbwZ+fc+cLD4yHKhL
-	 RM1Qn6LHFsfTExGtATKLTsz5q22EBCjPAw360fEvM5eJtG1+TDbEoZWjBSJttfvI8alCy
-	 scDbK1+zgLW6reRHyOPwKf3yYE4zw+gQY//ZqtnpZCP7WemJAatNiqXYlZCojpLWtuBPr
-	 Bqpk1hM1REvMa5H8Ai7DSlgJ0ULp4hcbJbhdGCmBRw6+pkcubQRzOEpwwYVhxBYTopA==
+	t=1796168014;
+	b=OoNGOFMhefLCjtkelSuDcghIfunCBGvLtSeP54fu2QBU0sBItzKR0XS+0vn8z+3c7WZT
+	 gjRrFqBSSM4C2IxktU2GzYniExv2VJJhKNNl7o05lLUJwyMNxwZewHO14KEmP5cofIY6C
+	 wYNH2A90Rsdwmpzx6VvRsnqAHrwCgAH+T69qGPlCKN31w3XI+6kMSVp3sWP3N0lAJf0iK
+	 g/wDfpltv/7ePdUDfQde7mwvGsoorgucBg0ung6YZ4+A8Q50VErYQuTlrV5PHubXbv7+p
+	 PqhufvY/IiH8CSLtbp0QpRPHJO9a5cr9vQWKoDqCkOZXXHBUtq6Ue/NTr9A9sddcD/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167975;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=8rmJtU9P99T0vw7wFysxVMLggx8LKe18YVZqeJDbqbo=;
-	b=em7nht94qgDjCdhaYyJE/KpjHj9yU5rX76JZjJ6cVUlLp6muGvfzekvJlJg/jOtHHqB7
-	 kDbTmnAywGDDyhUI7b895/CwIbPTQH4+NhSvgxY+HhF0Nrn6RKBgJTtgeoD2tZ9xt5mEf
-	 IJMbPRbAoTjhTXeGPp6bn6HmEYZ9kTUmvcHdwYL37CykMECfoSCfnLY+5OGWM9vqqxNfE
-	 lhABz/UgV2vlgzUt2WAtSEcG7UNdztPpqquPrvA0Y4iakN9j1PvbfleAnypcRu0iiQZ54
-	 E+AU4tJ4t9Z0o7IOdAxD3RbC9cLjXLZ0jTM1iJzAOgC5wXoGBCVV154BpH2Nsz57v5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168014;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
+	b=SD3f49OWqB0xLvaiM7wYzg4diO9k8+pZmz9uvWwTYF6IOwMzeDM3DCG3Dsau1vnhNBhI
+	 0FqIwiLuGQxKi2nR9Vq9AbHu5lkYD6RR9+lAoqHxtL3JwAIxeh/DA0McBpXFD7UXpX2tU
+	 ZMXoxT8G8pBEWIKRP/U0DyO2Uk1MNM344dmPHODXaoiVfhoFcg+FoJb7CNhV3xhAnd5v3
+	 k5g7KXzR8iV12uXYUwPQv7009WH65B5/tGQG3R/4EKesNSQHSut5ah7MJw8sCmJdVNcy2
+	 /Snr2pYVgQoU7xtdM4eBqsymwgWYFcOLmNHBcecOo1p++HCH+alWgg+p86wlBPgiEXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVs6a7oo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjOPL1Mw;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B5D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A809B606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 23:33:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A809B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVs6a7oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F01A1F000C1;
-	Tue,  1 Dec 2026 23:32:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167975;
-	bh=8rmJtU9P99T0vw7wFysxVMLggx8LKe18YVZqeJDbqbo=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=HVs6a7ooO3YT2nkc7eoZt0Tmo0Qsxet/egLkhkzw6/DJkMHflT+yt3LNaNgYNVV13
-	 sin/Gd4wLyFvLAGrafwUtyQz5pqyUmKh6MSuaZVuT41k1dlGGUmKwKdAy9YAxZlsOS
-	 mTbR6qo7fGF40c9d2KVfARe9s2/K/zjX+lUpsACgS+dCOnJ/163KreEjCe/3Oe/8ow
-	 z7RnWhfTY8+S1wARKRRmWpwquCI2rpWrYQFRze+0bEL46nbbI6RCZ51Jp8G8p5McmP
-	 xb9NDH9DBrMe7AW5wvmz5AxYDpFtQHfhi8vUynOfWeIyUtr6cB5HMe9YPz34QgXZGW
-	 TeeMGhRa3xC4w==
-Date: Tue, 1 Dec 2026 16:32:53 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Samuel Holland <samuel.holland@sifive.com>
-cc: Paul Walmsley <pjw@kernel.org>, Anup Patel <anup@brainfault.org>, 
-    Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
-    linux-kernel@vger.kernel.org, kvm-riscv@lists.infradead.org, 
-    linux-riscv@lists.infradead.org, Andy Chiu <tchiu@tenstorrent.com>
-Subject: Re: [PATCH 2/3] riscv: Deprecate vector state prctl/sysctl
-In-Reply-To: <20261007085126.222688-3-samuel.holland@sifive.com>
-Message-ID: <55b85c06-c9fb-0940-8570-2ef3b213ae4c@kernel.org>
-References: <20261007085126.222688-1-samuel.holland@sifive.com> <20261007085126.222688-3-samuel.holland@sifive.com>
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HjOPL1Mw
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso14939859d50.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 15:33:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796168013; x=1796772813; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
+        b=HjOPL1Mw6HSn80w9K+jl/ebXmWLlhG+qwA/Hfcqh8M23iyZv1cIvclL1ciH8uE/Jzf
+         mnnoejDjasFpUO3DuBB3OU2VEQRoAZ4/R7N9WslHKYpuQ+UgS6uKf+CWVkXUTm65CvLs
+         22z6l5kmOBhN8Z+nKx33knLH55bESbePDr2gfLwNsGpR9bs6kvW8MpzQ0wYsDqeNyN/R
+         BKfCdbeRI2ugnbtY02MY4hpOrAHTgRhfcZL7/TtLibz5n7rEcD4hVkdx9FIDkUey4VRS
+         d6slyZtgIzpaSq5ZTDx7/9sZHwdBf7rtKsRiMOQbn+o5E8LxljbA/lFOcB+g7gVyoYH/
+         HW9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796168013; x=1796772813;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uFWl76jmFO+/gYANqnugn1zJ64wHbI8lwN8pZ/deCnE=;
+        b=s+KQomlaWTLdnfGIGmWwZ7v+9dcEqifJNTSDAxYEPDado9P834TiqAHpQlFQbVOxlD
+         0bJdzgbT3vCU3zmAHaF0CdEwtUacoDEvBHW9ahzLUzIwr4lidHGKvgiYzloq15HENrqQ
+         vZHr8XDApFyLJEUVqJSD9F1ww1s0AVvtIt5bGhoeJg5nW1drTVful05ILnJHDsjkjkMW
+         kSwUdFNHUHNfqCirXdwRlepy/17EbJINg0SgRl9JSkaeD4GwC/mlYZmXWvrnvFlogopD
+         i/v06HyBtAAC3gkLskm+QedQZgj3BGzYqicydWu86WR80tIYmga/l66cCaD+9QPVi5/B
+         yxGA==
+X-Forwarded-Encrypted: i=1; AL+hErG/4IeKhblkHSVmgq74F9+wOi+4eCVmJLzfkewHX/iw7/zntK6Ny+IgSHPbSibD/2l31EyOgFd70f1K1Po=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NdIlrMhFy55rmoPdLQJig4sniAn5Cr6emYZ7ul5ukVk6T+oxF
+	uXUEf6lG+7aDF8ic3lEs53xAzPMdOT8W+hhcXs3YXMWGt4SBuvYFpijdY0kq5rbTz28=
+X-Gm-Gg: AZFdTZfCsemqAD/69fgsGkbjX6zfRHEMlVQS24RYyyLAwOrt8iZ6hYkHHNd/C+n/ZAi
+	B5KOVU5CC525H3ujkeKA3aJTgnz57MNKOeHhaHt3RKze95p7Tf/r/sb54cHjlXhsQ2nDwaJnoRD
+	VdUdnT8ef8WrhQ7m7EnJJ9T6r5LNOEyuEbhzKb6mBL4fIWIZyDOyDiEn+CDuD0Gk0h1TRj22CBC
+	Frkc3+H82g730u7RPWi7LKO6eHTpyOYZYY465tCChfp7U9GVpxVyt/lwD8uwUH1qice9PsOSfXl
+	NpLDEeLVsLhOwzMXcNLkMjbtY0zM9n8XWMeMq0HJhtQFWTXIShTigiwVO2rYf4Gro9uWIvOPuVe
+	zg+ImaUmcWPGc+0Uxkr+7f8A+yJ3+yBsBLJvytiH6CaHjDV7X90XPUINZHPnCiCnZgwINvTcmBG
+	OWcAkZKEB6QtzZqmp4zVM0S08i/vp1N2lIeDiJ1rd5lcYTTylwUPgf6X21n2zgFmb4bKF7sivrY
+	+ixaGA0zd6v4CZTiHzG/VHcwUs9/GCz8aD47s50maacC+rTB8geiqgH9KgNzeamFbDTSX/XyXca
+	PUjCgs2qhVa/PP0YMKA3ikmg3NSHUs9QA2gGGjdEGI1yx7/7sTVkHxFZenASuAfOdOBB+TPWjCy
+	SH8ipz5ZKUsRM2THYNKHXlnXapST+zWEVi7IiQHzBPWoQwYTPc4AG9Gz833stb4CeTcgYeQ==
+X-Received: by 2002:a05:690e:450d:20b0:67d:b995:a5af with SMTP id 956f58d0204a3-67df44829aamr9682486d50.116.1796168012747;
+        Tue, 01 Dec 2026 15:33:32 -0800 (PST)
+Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:f726:86c4:c7ef:c27])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm17809246d50.0.2026.12.01.15.33.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 15:33:32 -0800 (PST)
+Message-ID: <2869f63754ce8c44e7af164a868525f24e087fb6.camel@dubeyko.com>
+Subject: Re: [PATCH v2] hfs: validate B-tree record cursor before arithmetic
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 15:33:30 -0800
+In-Reply-To: <179613469562.187341.11056225505429771913.1796134695.5-1-shawnq1@163.com>
+References: <20261130065609.2165939-1-shawnq1@163.com>
+		<fcb208044e60bbeb29eb8a6f7eeb137fd83227b.camel@dubeyko.com>
+	 <179613469562.187341.11056225505429771913.1796134695.5-1-shawnq1@163.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,25 +137,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-On Wed, 7 Oct 2026, Samuel Holland wrote:
+On Tue, 2026-12-01 at 14:18 +0000, Shawn Shao wrote:
+> Hello Slava,
+>=20
+> You are right that the v1 check was too late: the loop condition had
+> already subtracted the record cursor before validating it. This
+> version
 
-> The ability to prevent userspace from executing vector instructions was
-> provided as a escape hatch for software that was broken by adding vector
-> state to the signal context. This appears to be unused in practice, and
-> creates confusion in the extension support returned by hwprobe(), as in
-> this one special case an extension reported as present by hwprobe() is
-> unusable.
-> 
-> Since we believe it is safe to always allow vector usage, hide the prctl
-> and sysctl behind a Kconfig option and mark them as deprecated, so they
-> can be removed in the future. Note that significant userspace software
-> like glibc already considers these controls explicitly unsupported.
-> 
-> Signed-off-by: Samuel Holland <samuel.holland@sifive.com>
+I cannot accept the patch with such commit message. Please, send it as
+formal patch.
 
-Thanks, queued for v7.5.
+> checks the record count and cursor before the arithmetic in both
+> traversal
+> directions. It preserves the -1 cursor used when forward traversal
+> starts
+> before the first record and avoids an unsigned comparison when moving
+> backward from that cursor.
+>=20
+> The cycle image now returns 48 bytes for `.` and `..` on the first
+> `getdents64()` call, then returns `-EIO` on the second call. The
+> control
+> image, which changes only the empty leaf's `next` link to zero,
+> returns the
+> dot entries and then `-ENOENT` promptly.
+>=20
+> Tested on Linux 7.4-rc4, commit
+> 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, tree
+> 194227446ae61b4971eea1b7bed06856fe3cc477, with gcc 11.4.0 and QEMU
+> 6.2.0.
+> The x86-64 bzImage build completed. The initramfs, kernel
+> configuration,
+> updated patch, and console logs are collected here:
+> https://gist.github.com/shaos26/06dc92e4840aef9766cd82b8c644fe16
+>=20
+> Changes in v2:
+> - Check the record cursor before arithmetic in both traversal
+> directions.
+> - Preserve the initial -1 cursor for forward traversal and handle it
+> without
+> =C2=A0 unsigned arithmetic in the backward path.
+> - Widen the negative count before negating it.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Thanks,
+> Shawn Shao
+>=20
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+> diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
+> index d56e47bdc517d..92dab12dff40a 100644
+> --- a/fs/hfs/bfind.c
+> +++ b/fs/hfs/bfind.c
+> @@ -185,16 +185,34 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
+> cnt)
+> =C2=A0	struct hfs_btree *tree;
+> =C2=A0	struct hfs_bnode *bnode;
+> =C2=A0	int idx, res =3D 0;
+> +	u32 move;
+> =C2=A0	u16 off, len, keylen;
+> =C2=A0
+> =C2=A0	bnode =3D fd->bnode;
+> =C2=A0	tree =3D bnode->tree;
+> =C2=A0
+> =C2=A0	if (cnt < 0) {
+> -		cnt =3D -cnt;
+> -		while (cnt > fd->record) {
+> -			cnt -=3D fd->record + 1;
+> -			fd->record =3D bnode->num_recs - 1;
+> +		move =3D -(s64)cnt;
 
+The move variable is u32 data type. What this -(s64)cnt means?
 
-- Paul
+> +		for (;;) {
+
+I don't like the infinite loop. Please, return back the loop limited by
+max value.
+
+> +			if (unlikely(!bnode->num_recs)) {
+> +				if (fd->record !=3D -1 && fd->record
+> !=3D 0) {
+> +					res =3D -EIO;
+> +					goto out;
+> +				}
+> +				res =3D bnode->prev ? -EIO : -ENOENT;
+> +				goto out;
+> +			}
+> +			if (unlikely(fd->record < -1 ||
+> +				=C2=A0=C2=A0=C2=A0=C2=A0 fd->record >=3D bnode->num_recs))
+> {
+> +				res =3D -EIO;
+> +				goto out;
+> +			}
+> +			if (fd->record >=3D 0 && move <=3D (u32)fd-
+> >record) {
+> +				fd->record -=3D move;
+> +				break;
+> +			}
+> +			if (fd->record >=3D 0)
+> +				move -=3D fd->record + 1;
+
+The logic is complicated and not clear. Why do we check the same
+variables multiple times and pretty for the same values?
+
+> =C2=A0			idx =3D bnode->prev;
+> =C2=A0			if (!idx) {
+> =C2=A0				res =3D -ENOENT;
+> @@ -207,11 +225,30 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
+> cnt)
+> =C2=A0				bnode =3D NULL;
+> =C2=A0				goto out;
+> =C2=A0			}
+> +			fd->record =3D bnode->num_recs - 1;
+> =C2=A0		}
+> -		fd->record -=3D cnt;
+> =C2=A0	} else {
+> -		while (cnt >=3D bnode->num_recs - fd->record) {
+> -			cnt -=3D bnode->num_recs - fd->record;
+> +		move =3D cnt;
+> +		for (;;) {
+> +			if (unlikely(!bnode->num_recs)) {
+> +				if (fd->record !=3D -1 && fd->record
+> !=3D 0) {
+> +					res =3D -EIO;
+> +					goto out;
+> +				}
+> +				res =3D bnode->next ? -EIO : -ENOENT;
+> +				goto out;
+> +			}
+> +			if (unlikely(fd->record < -1 ||
+> +				=C2=A0=C2=A0=C2=A0=C2=A0 fd->record >=3D bnode->num_recs
+> ||
+> +				=C2=A0=C2=A0=C2=A0=C2=A0 (fd->record =3D=3D -1 && !move))) {
+> +				res =3D -EIO;
+> +				goto out;
+> +			}
+> +			if (move < bnode->num_recs - fd->record) {
+> +				fd->record +=3D move;
+> +				break;
+> +			}
+> +			move -=3D bnode->num_recs - fd->record;
+
+You repeat the same code twice. Please, rework it by introducing some
+function.
+
+Thanks,
+Slava.
+
+>=20
+> =C2=A0			fd->record =3D 0;
+> =C2=A0			idx =3D bnode->next;
+> =C2=A0			if (!idx) {
+> @@ -226,7 +263,6 @@ int hfs_brec_goto(struct hfs_find_data *fd, int
+> cnt)
+> =C2=A0				goto out;
+> =C2=A0			}
+> =C2=A0		}
+> -		fd->record +=3D cnt;
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	len =3D hfs_brec_lenoff(bnode, fd->record, &off);
