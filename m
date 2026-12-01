@@ -1,92 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145592;
-	b=TUm1IxMFiOW4f1/55xBXd5+rTGgwWFd8eRT+Q8QQa5Lsv7RZbllyHHparDYZowTnDxGi
-	 UF0CsYS4h7feQ9wndbgppdsp70m27cM+oqhIAH5/HRpoLo2UPLKWPGvOq+ipRXNGzcpDy
-	 OLtUyMcWliHbjPOU1NbN16JxRl9BczjGDNbo+yH3+RRCsct8i5nSSzjNm7YqvJAv2qVvr
-	 9XM89L8LtS3lI4uCTeNtYK24aIT1321+0rjCrFJQoKWTUGJGfSsd2JKWflx06eIc5zgIC
-	 cqSUo110DtjrKZXNW4V8YRWFroemUBcU36SDa9JzQrGZAmdCnYvRW4WE90Bi9rVB4bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=EF8TOZnjbL9ADZVaJHa0DGDJTCqP3o1X01NyHaKGR7w=;
-	b=NuBFmkQN/DNyEDhIHjalwSLjzhGWagoofLVNubLRk+L1jCK8ZdrCA4bCjIUsxikeOTS4
-	 ZXNFTqSI/hPidYGgQFkZnzEiMsY1WAEuJ4KlQNuOqylSl0F/39VhjYgS6shn4rILnYkV+
-	 7Z1KlARYpWd3N3FI68zU/N+KY6X2bf8ThGB5/n+qeL0XbvZg2YVAKPoWQY07pdRk+uHOo
-	 hzLsQ7VtXQdx3l+GRNNvPxIQT79tBM7iLCneIrvGgWlrhD6vh1YS2HlnxegrxhjbDDEfw
-	 +vYmLlEuFdyYrRYk4BQ8VAW89Bi+T8g4i1XQafoKuG8L5GBjQ4+caJ3dVGzZByiU9yQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRJrsASI;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145611;
+	b=STJmggYKmgkLu2d4RrH9ZUreKBp9YkNnoFMh3PFazF58fHSdjvpstEwBBufUOmmg5y6t
+	 9vp1ecmWod9qJ2WcpDwfzt8kpeKuZLJiNz1FsbjIEOoBASb9vGvz+mj9tShmZFErPsOTB
+	 y+5p1wO+vz4HBAT6SsEaWKxmig9vm0MDar5QbgjVmZmzQx/SigyYSwOsK5OajKfiyo6/E
+	 wtfCCCj4lzM7yesJ1iF+z7rpGDzFG0lyKC3BtRV1TDzgmw5/cq5PIZoUwIZ7pyOycWnBe
+	 IxSjKQ2AsL9EIAPjmUj00tJei0ZWeQeP8UsYKvkUt5tVk+WBvDw+W358nRzplqRXfeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145611;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wA2+hfBGqfEh+/jDyCwB0d/FeHbAIrGrguX1Ud+vKrA=;
+	b=XREu41eiiIvq4bzzCsvfwntnOsVNC5I5BOk4hTqzT6sqVDeFU92mlce7JRg4VGVBi+Bx
+	 Dkd7m4RXldXjSw4GMenxwQ+yH0f+XJJwuLMsTj2EjUHg2a95z1+L8sy1gy7wtw6E8Upzu
+	 9Rlrd10mAuLKGmFvqZpjSzHP4Qa4TLnj0yI4kY28jswN1mC77lFy0rTaNclQIcXJtQ/Gj
+	 ZUUwzLQBpWxCVv0j8yv1dbiE4o8tmLfAvWu/pLeDh3xoXuC1Z7XDj7yZW3qzsoP0UTYiB
+	 0ndSpL9RNjIUl5egGEBaV8aHGlbhjQbCdB1fltP/vsNjScBRU//lzMqDYiXUe5/A5QQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYCC+6Ef;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A4B606A327;
+	Tue,  1 Dec 2026 17:20:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYCC+6Ef
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796145611;
+	b=I+yWgDnBP5vjp4ADeYGD0BkpO44U97Zmd6blpuFJx4/AermNl/EELIHasWKeVK7chiCZ
+	 omqmOY6ZeDq7c6HAXXPnnqA5ofZfesYVRBAKO1+4qYyeguiHpCFjNyhYPJNNHX9Fo/F4v
+	 EiXcZVvtdrDlj8pMlyw7iyCSXsaGtQPEKoHlI7FWh9SQtZVup3XWediZUn9WSVbCHbzjK
+	 CV1fLELb4UKqRDNJSlHv1e51/invpRoHvDB+Uq2sQKNY0F1COKbxBJyQb6cedZmVR1vp5
+	 pl1PdHUjiRSljySeSE22SsPG8s2fp0D5xh5jtbikeCZtrmUWJARObBswm9QCz3MuMTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796145611;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wA2+hfBGqfEh+/jDyCwB0d/FeHbAIrGrguX1Ud+vKrA=;
+	b=WELORohQDxwJhAsKuaPNCbnmWs8CYx4qyvyXnvw2Dx2uboG7ak5wWbXXUMZTfjnOYmNH
+	 2qiaVmi6D4mSlm7DOqrof9hWntNMwb+kav15fwKi9jrlCNjxSNer0ZJee2pIPV0r8DXG7
+	 8+DDdRfv2qI69WrYE7nigEx8h6bObq5igCMrs62LmSxRv7vZViwMs7VAz68c6MmnmMVsA
+	 fhNujffKOgluTL/ex90aqy68p3rZdjxYmFtrxre1NFaRMOiaICHrz4fwzyPbDvcF4MDAj
+	 t4Cp2//1E57FJdBXdWwkqkx4oa/6KLsLqTPEiuMqx/qATQOYr6sYQHzYY7LpzprntFw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E527B606A339
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 17:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E527B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRJrsASI
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so8589459b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 09:19:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796145591; x=1796750391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EF8TOZnjbL9ADZVaJHa0DGDJTCqP3o1X01NyHaKGR7w=;
-        b=ZRJrsASIPVC0B37Ty4FTKrOaeTCO1PHYvRwBx26mvK4K1u9euDLTLqZb0SvymRTCqR
-         ej4cr/IF/3InP9meGVlqc6jFgQTgqX2pVYUCRW9yxO+8ReMf3U8d6lSbbQKRyrLfeA6B
-         qD6W5lf7G73VqYJNuHP5DSObCJF8TGH0GxH0cCRFDZgcr03Ste46mJEahVCnbCReLdci
-         cXQHfCQYw4w8yfs+MfFpBPw7EweqNmTOVcAyZucGL8ZPtzoBdWMQM4c6s6ccIlmsGQx5
-         OGa6s5XSQ0AqtCaPIP5zSveI8eljtKaIPGfNU2IYOObk+6/4oBtdY+fazE9dnbOt4Ltp
-         wGzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145591; x=1796750391;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EF8TOZnjbL9ADZVaJHa0DGDJTCqP3o1X01NyHaKGR7w=;
-        b=MLpCdXJlf6ODJnTmhtaRbB1aFrr/g1kjQMz7tG6pT8gcE9YsUY3QoRp4t5BoWfak3M
-         IRB/+6a6TzJG/NGp2VLSN2XVqLIGrCZNX8xsO4H9X4zLq866YTkj/YZwtuvRPX9bwWsK
-         zbpRlDK4THaqJgB3hwLYa7bEwWTCsYhhYrMyPjl4a+tw4Y2nX+b3nzdxzz89EpaL5d7q
-         w99yTlx6S9iiLFhFN4tUEoBdTu+qKGO/IUox+UvyFv1SAv/IltVVXHYwEMJGgy9tFeYg
-         GWZPmAbqVH2AH3SiiMCzQJcn5mc9n3IckjlFPu39dtdgoPzn/szl7/Fa4ZUZq8Rb6n+6
-         gxWg==
-X-Gm-Message-State: APuU4Z9316hDnSpQoQ85X9+HovYEKRjutvDS893qiVXPH52+fkCVLCLG
-	qjfA50Ejrbb5dgEbsYTeyOwd3F3HqwQw+3O4eWpIqTEsuxNB6XBNiHLt8AEf/Q==
-X-Gm-Gg: AZFdTZf3n43SPbsZ0CC27Y2UZnj6Rr8eMz81aqQOVSVn/0uJ6gNectuJi4/ldI7osLr
-	cg4R1PBbJ2UnlrHFm8HxAuaCzDqRCWGut1+9ksVA0Xx3l0QSzx1AQ9hF66U91jrTjCbX4OVwJkE
-	dDBWQo31duxnoQSVc6SCYlJMFoc+iRPIiGrGw5sprFd54ftavF7NjCC66VlWN6rzEegqYT04Qkn
-	FN7f5fUs9rXVg3rnEILL9o9gckvteiueX7hD1VDo3qivn/97JLF+pzMvfRj1B1ZmGmhB2JSeYMV
-	OKMX/Kk8Eoe3oHpHeZg0tCHlg1GY06WblRPLIi1e9N2z9Jin5iLHEdW9VOBiCMhAa6tksnSLtYi
-	JEd7tNS/RA+/7cmXrn6IRIX/BE7AohNYLWuauQrtnrqglKCRpp7GL2m0tCef9S+ZZcM/LxrjfOT
-	u/KW6RMqx8BerodfoQwKkQKBGAo8Pulc9XXcLwdmJVGmq2qcEy5eOiK6NRegZVgi5Q+1gmY14Dl
-	zzgK0ksR02u3azwpkokTz9J5eGEx4rZ14PL/U+bns92f7FM8BthmjQmg2exPpiRf7bRmCxtyL1Z
-	osxF/+66nlSXsQl6ZBzy6jzzOlbDyEUnv833nqBnUOuU2rE5rlLEUYbFfATcRTKwMkGV9Dyu3bp
-	j9XFhGV1iCQZZ8+GoqR5dYcWbc6NN5xsyb1s+Raty1iKpiw==
-X-Received: by 2002:a05:6a00:17a3:b0:8bb:1b05:dd39 with SMTP id d2e1a72fcca58-8c87bdb43aemr38184069b3a.11.1796145590953;
-        Tue, 01 Dec 2026 09:19:50 -0800 (PST)
-Received: from f2fs-test.c.googlers.com.com (193.67.125.34.bc.googleusercontent.com. [34.125.67.193])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87420be40sm19997191b3a.57.2026.12.01.09.19.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:19:50 -0800 (PST)
-From: Daeho Jeong <daeho43@gmail.com>
-To: linux-kernel@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	kernel-team@android.com
-Cc: Daeho Jeong <daehojeong@google.com>,
-	stable@vger.kernel.org,
-	Chao Yu <chao@kernel.org>
-Subject: [PATCH v2] f2fs: cover the checkpoint of device aliasing ioctls with gc_lock
-Date: Tue,  1 Dec 2026 09:19:44 -0800
-Message-ID: <20261201171944.3919669-1-daeho43@gmail.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+	by smtp.kernel.org (Postfix) with ESMTPS id C3DCA1F0089C;
+	Tue,  1 Dec 2026 17:20:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145611;
+	bh=wA2+hfBGqfEh+/jDyCwB0d/FeHbAIrGrguX1Ud+vKrA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BYCC+6Ef2KvDFwQ0ZucwhSHYiO2savs/fDx6Ywor+tZHpmfpiEeAg0qqJ9zR6DAhf
+	 aN5iEBKdoWKefKh8LPnjMF+YNSLjC/I0nouURgNrIALCo+dt9Qem4wPEtixhLswZH3
+	 LWzluyXGWFCEjazCa7TsV6q6b7mZJ8uz15Xb334d1LRzTYTRd48vLf9dq2ERKiRIGh
+	 iiCOaYpdTpIEj+KHIS/2F1LHmp7JwC/V8dD6aZpl0wWM6wP7dkguP5po9FAlMseQK6
+	 teuIOeYUUago62QsH1puHuaQ4YfwrTLH96sVz0TWGnCKFQS6vcJ4x4K2EQ9P7Q1Q51
+	 vJwB0RVBil1fQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5229B4EEE5;
+	Tue,  1 Dec 2026 17:20:10 +0000 (UTC)
+From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
+Subject: [PATCH 0/2] mmc: cqe: Improve CQHCI error logging and recovery
+ reset handling
+Date: Tue, 01 Dec 2026 17:20:05 +0000
+Message-Id: <20261201-cqe-recovery-fix-v1-0-404b8d26fdcc@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,86 +84,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMUBD2sC/x2MQQqAIBAAvxJ7bkFFLPpKdCjdai9aK0QR/j3pO
+ AMzL2QSpgxD84LQxZlTrKDbBvw+x42QQ2UwyjhtlEZ/Egr5dJE8uPKNyxKsU9Z2vdJQs0Oo6n8
+ 5TqV8NBDwnGIAAAA=
+X-Change-ID: 20261201-cqe-recovery-fix-bbd460447801
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Asutosh Das <quic_asutoshd@quicinc.com>, 
+ Ritesh Harjani <ritesh.list@gmail.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Athira Palliprath <palliprath@chromium.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145609; l=1812;
+ i=palliprath@chromium.org; h=from:subject:message-id;
+ bh=R4S46pHg46OpIzf1TmN5esly7fMCwGInjCjPFeM0Wvg=;
+ b=NmRbebULumfECHrh8KRX874ZD5CqDvpQO4Zg+kBzG72J9dFAUnVlFeeztpJd4C2hIjSpZFiCB
+ jn71rjR/nYkBsBcl6mP6KtH2JhYnrLksS7uXW/uvP/O7QzqAsXTaHAV
+X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
+ pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
+X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
+ auth_id=1651
+X-Original-From: Athira Palliprath <palliprath@chromium.org>
+Reply-To: palliprath@chromium.org
 
-From: Daeho Jeong <daehojeong@google.com>
+This 2-patch series addresses two diagnostics and recovery gaps in the
+eMMC CQE / CQHCI error handling path observed in field crash logs:
 
-f2fs_ioc_reserve_dev_alias() and f2fs_ioc_release_dev_alias() write the
-checkpoint at their end after they released gc_lock. All the other
-callers of f2fs_write_checkpoint() on a mounted filesystem hold gc_lock,
-so only these two checkpoints can run while another task holds gc_lock.
+1. cqhci_error_irq() currently logs status/cmd_error/data_error/TERRI
+   only at pr_debug() level and never reads CQHCI_CRI or CQHCI_CRA on
+   Response Error Detected (RED), making bus CRC errors, host timeouts,
+   and card NAND ECC errors indistinguishable in production logs.
+2. cqhci_recovery_finish() discards failures from its final cqhci_halt()
+   and cqhci_clear_all_tasks() calls, and unlike non-CQE recovery, CQE
+   never performs mmc_blk_reset() before a failing request's final
+   retry as long as CMD48 (which ignores CRC) succeeds.
 
-f2fs_ioc_reserve_dev_alias() is such a task: it moves the cursegs out of
-the range of the alias device with gc_lock held, before it takes
-f2fs_lock_op(). do_checkpoint() copies the positions of the cursegs into
-the checkpoint first and writes their summaries later. If the checkpoint
-of another alias ioctl is in progress and a curseg is moved in between,
-the checkpoint does not match it.
+Patch 1 logs the error IRQ details (plus CRI/CRA when CQHCI_IS_RED is
+set) via pr_err_ratelimited() once per recovery trigger.
 
-Hold gc_lock for the checkpoint in both ioctls, as the other callers do.
+Patch 2 changes struct mmc_cqe_ops::cqe_recovery_finish() to return int
+so final halt/task-clear failures propagate -EIO to mmc_cqe_recovery(),
+and triggers mmc_blk_reset() before dispatching a failing request's
+final CQE retry.
 
-Test: two alias files, with a debug patch which makes do_checkpoint()
-of the release ioctl sleep after it copied the curseg positions. A
-reserve ioctl on the other alias file moved the warm data curseg during
-that sleep, and the checkpoint recorded the segment the curseg had left.
-With this patch, the reserve ioctl waits for the checkpoint and moves
-the curseg after it.
-
-Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device aliasing")
-Cc: stable@vger.kernel.org
-Suggested-by: Chao Yu <chao@kernel.org>
-Signed-off-by: Daeho Jeong <daehojeong@google.com>
+Signed-off-by: Athira Palliprath <palliprath@chromium.org>
 ---
-v2:
-- cover the checkpoint of the two ioctls with gc_lock instead of taking
-  f2fs_lock_op() before the cursegs are moved, as Chao suggested. With
-  gc_lock held for every checkpoint, the cursegs cannot be moved during
-  a checkpoint, so the change of v1 is not needed.
-- v1 was "f2fs: block checkpoint before moving cursegs for device
-  aliasing", which is in dev-test. This one is based on dev and replaces
-  it.
+Athira Palliprath (2):
+      mmc: cqhci: Log error IRQ details and card R1 status on recovery
+      mmc: cqe: Reset card on finish halt/clear failure and before final retry
 
-With the same debug patch, F2FS_IOC_GARBAGE_COLLECT started f2fs_gc()
-during the checkpoint of the release ioctl with v1, and waits for the
-checkpoint with v2.
+ drivers/mmc/core/block.c      |  6 +++++-
+ drivers/mmc/core/core.c       |  9 ++++++---
+ drivers/mmc/core/queue.h      |  1 +
+ drivers/mmc/host/cqhci-core.c | 25 +++++++++++++++++++++----
+ drivers/mmc/host/mmc_hsq.c    |  4 +++-
+ include/linux/mmc/host.h      |  2 +-
+ 6 files changed, 37 insertions(+), 10 deletions(-)
+---
+base-commit: d2616724e01132376c78872b8324f38659af9f28
+change-id: 20261201-cqe-recovery-fix-bbd460447801
 
-v1: https://lore.kernel.org/linux-f2fs-devel/20261116000019.2299222-1-daeho43@gmail.com/
-
- fs/f2fs/file.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index c80dbbe76f8f..4f6e6d611642 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -4160,7 +4160,12 @@ static int f2fs_ioc_reserve_dev_alias(struct file *filp)
- 	inode_unlock(inode);
- 	mnt_drop_write_file(filp);
- 
--	return f2fs_write_checkpoint(sbi, &cpc);
-+	/* Hold gc_lock for the checkpoint, as the other callers do. */
-+	f2fs_down_write_trace(&sbi->gc_lock, &glc);
-+	err = f2fs_write_checkpoint(sbi, &cpc);
-+	f2fs_up_write_trace(&sbi->gc_lock, &glc);
-+
-+	return err;
- 
- out_gc_unlock:
- 	spin_lock(&sbi->stat_lock);
-@@ -4250,7 +4255,12 @@ static int f2fs_ioc_release_dev_alias(struct file *filp)
- 	inode_unlock(inode);
- 	mnt_drop_write_file(filp);
- 
--	return f2fs_write_checkpoint(sbi, &cpc);
-+	/* Hold gc_lock for the checkpoint, as the other callers do. */
-+	f2fs_down_write_trace(&sbi->gc_lock, &glc);
-+	err = f2fs_write_checkpoint(sbi, &cpc);
-+	f2fs_up_write_trace(&sbi->gc_lock, &glc);
-+
-+	return err;
- 
- out_inode_unlock:
- 	inode_unlock(inode);
+Best regards,
 -- 
-2.56.1.839.g22a8290db9-goog
+Athira Palliprath <palliprath@chromium.org>
+
 
