@@ -1,103 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119758;
-	b=oWP0UGPPYznpUefTwwAViO/KO1h5yCXd7ZEcdXwpXYZvcC5VLBiEnDJkhRYEIUbDQeRh
-	 QrdKZyP/gjoSOucoAujSx628FCCQDk3C2oKYGrIgFPuppXLswt7BAfbrVDWuIDt1olU97
-	 k+l57OLE/eIhbteUi+k5DBgyfsTIwzw9Wpb9H1fiavk+AaGQbyjRKP0QOTk0EgWzyA/C2
-	 YFXYpRwo1dwlwtEDyfTulWrInd9mTrA2WqbMs0xz1nKxxXG6YB1CXoGfsBxZJ2MG1VIXG
-	 fJF1D4d20t5ulO4aTnKshDvfqIEa5sTWGj6xokqwSN9oPQkUDgPwEJceIc4Ghu9tYXw==
+	t=1796119846;
+	b=Z4ePrcC6c4W5ikAfRKxv1MPwzneezqvYE01Cdof9AHndXTLri7wcf/nWeGjxOrYVEo+a
+	 4Jwucoebqhn/ykQN+ZgaFv6aBOQea4VMrFTzX/iIRvXk2pEF0EXXXZiwTGGLiBblZ53Nu
+	 7y7hG/kCF1/rSFJf+N2tylsjQnEubhTIiZssb5gO4+HQZGVuxQYzgI+rLejlYTvyx3ROB
+	 Ty1ycWGHL+jEULpxo//rIphDhrEBGMlAAywcOxkdgq8c1fhLabWhr4pge3eD9qZNT0TVR
+	 WV+Dd4SogXaY7qKA1RO9Nsp0Xtcb69+JpewMHJzeIMVBKUfhlQYoEVmAM+NGTQiiRyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119758;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
-	b=sB+hY0+tcleHXDcsZyuITTAiyKza5QtR5z63DRgtCRqh/5Tc++9M8Sxatnee0+p5V17t
-	 KwWzLevqANoYUZgGmpJZn8Wiguu3UoyXVohceYeEBz1o5wqeRkAr2ycE1DuG5ejfL8c0j
-	 PcmRBIqQB2J0+HBiyaOKvL/qeffRE3Zit7KkAdjp4IFBDIvHByRo2tYmxLzLoQ4ALvVhU
-	 JdaGKESbIlADgy1GzHk0jvoX42BA/OgzkJlLPe0epN8rqgPkvpE/ZJrD5ZVUnSl1UMfwX
-	 nD410Ax6LywH4pjI1sb2ualdZDIhpCEaoRt5weJGaeTQ7yReBzLr5KXk8VoLqDrhxPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=35kDKhovsM7XqEpxWAWmibtX3Tr6gM4GFSsn8QXZX14=;
+	b=y4lMGsAO4VC/QpX7l84bu+EFU49w1AThap/TGJ8THL0H34k9donXrRbWjf5XDg5eW7Qy
+	 nbsrW7aQxaoqbrznqFWar/na3Js1o10sKh+vC6w+Tccwv+tXe7HS5ypMZ+UDE1oC7lPnL
+	 +gqD/tvrdJbSII8C2Y9uFzGF2gOjz7UcWDAvvDmJk+erK2F2hfVXia3a4ziMUGfSm6Df6
+	 /ExllNG3jCbjjdD8bEtsIf7XByHyNrk7rU35u8ya5aWbyOYJ4mTjPrXU5uKeUnCG63JcP
+	 ju7I1djQ0KqEF+enJlzNKeat1wEJMrauYLFd/U77eD2EATT8aWUELDq1bMRYZkioW1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCfW152C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BDB606A32C;
-	Tue,  1 Dec 2026 10:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BDB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3040606A32C
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3040606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
-	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119755;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
-	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
-	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
-	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
-	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
-	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119755;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
-	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
-	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
-	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
-	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
-	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
-	cv=none;
-	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
-	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
-	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
-	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
-	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
-Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
-Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
- driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
- <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
- Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
- Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
- <mathias.nyman@intel.com>
-Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
-	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
-	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 11:09:14 +0100
-In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
-	 <20261130053428.253765-7-alastair@d-silva.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XCfW152C
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51d016c75dso656518466b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 02:10:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796119844; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JiJ3LIfoG8QtyEF9AKSFi5RUW9Kg/+49/VJGqlPPanVz/fAFJIjoVVJSyiX2GwrT8+
+         xTALGRZthuzLd/idwiL2WpTmWkPJWYZPOA3K1KVnxVQRmTO5j3po3hBwnyFyXIahgqxe
+         7tdqmcvwjeQSIH2uo+fmwmsi+bEny3VeSEEXE+B79UkYhtFYm6ILhxKzhoWp6MN1bne6
+         LeHrjxKQ6nkBdeTsjm4gtG2C4I9q7EtVkYi5cUweBRqkuvrZhBQm1FzfuuIgzFdGw/ip
+         Iq1lftZ9JXgZ+UA0LKYcM7ywrzovgc0U1aFt+kt4UsAsLAWfl+MkE8rC2zws4WQGf0pV
+         RHAg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=35kDKhovsM7XqEpxWAWmibtX3Tr6gM4GFSsn8QXZX14=;
+        fh=qlYLK4WeHaD1OiL/7MRTdrNwnQOW9wkirYx0TBELIMA=;
+        b=DwTF/QuYBa37jWKQ7WD9Z0BRLIQmgsZHwP4esxvJwgjdQFoSwCKwqjmlQlmtp0ZMTU
+         mPs8zH9aDqQubGuffeR8SloLSAZA5k94RXhvN4r/FIDO4K+XEH7KaGP95Vrm4m1ZQA8c
+         lkZfWTMiX6OQzpgLOIUV9jrkjCOkrOscVHMvWJK9NU2NdLJUO9VLaWaYAsP4EfHvKqHY
+         JpnaBeyVDNKoKE6wU2lSF9/G/OqUczoFaDHFbAMacavna7LVWucT51v8NmEWrTqqtpOP
+         vLngokJfAckxBGQPFHJaP/5kZfOm+X43hHc8zdb3UXTXr01mMbO/gli34KvkPQDfL7YE
+         SD2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796119844; x=1796724644; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=35kDKhovsM7XqEpxWAWmibtX3Tr6gM4GFSsn8QXZX14=;
+        b=XCfW152CL7ye2sarVlQQkJ52aARtHkqGtr2m4Oz1VtgEVaDkEewRPe5Atab+eP5GJn
+         YqyfhnETwSibQEBDE8aN5HI5UlXaO2aQuXNgNiDY5FWN9G62BcWLAb4+QqY+RuUhmtxa
+         Yv21m9LnobXKp5lgunpsEmT+uQhYMZSq+f3Fc/NYeUj4kmyY/dZF5L0lYCX0JDHRh852
+         Ku6jhAaAXk6bT7Zc77zeCE9Q0Q16wHcqG+H549gz0HoFGtaitnrJXQRX1IHyH4wQoItg
+         LHWz71xhS2mvjxBojdNWfDF7O1fAsfnmzJwbNUMMkoikYQ52/FU/FyjvpNqs2ogovAsd
+         G1sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119844; x=1796724644;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=35kDKhovsM7XqEpxWAWmibtX3Tr6gM4GFSsn8QXZX14=;
+        b=UPXSHGN2ksXtyhhF19BnbojIxU8pMm+mBnaalSvjnPmhtnnB5Aej4c/qAn2y3FmZt3
+         WnmfO09yd73DdYKsy8Rf3BFNL0atcd/h7PqjgCO1nWk+aMnnbwMjT1rth3aH6ngM2Cwu
+         8QyQDARK3/TJoF55c+P8RFThJFUfoQObUJo0af+zEvlWIvKv0hKC0cwM06J4oClEGaFo
+         WvEDNPuZD5kWdCtT+PEOqaLaTHSXe+lyFY5SCIIXwemxo7+gZsXBCnc1Cyk8ByV7SS66
+         tr0AQYdCyFhZKloRTXMxXpX6f7ZrRQXzCp0BjrA9FqDZY+7kovvZZFNZGTO/CkmyI1I0
+         8KLA==
+X-Forwarded-Encrypted: i=1; AL+hErHXNVSmh2bkOgf9OLYXX4stZ4igpuqYuIIzW/+acR+g4ZC2fAK55Sg3+liwubUz5CJCIPByEWja0afXdWw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lxOoDpZ6/Po6ZYTBRQx6sjwbpq64NA5c82VvOUEX7GseZnwgT
+	BQac3chSUDZ81oaEO9Njn3AlsboxIDsNAEHpnzH2iKc0kP6zQnoCudGLoJjaHTIcj0kLsowDH6L
+	r71J5E3C0fM93aICVF6GHkU2uWtD/Ttx8GS+e
+X-Gm-Gg: AZFdTZdVSMBMtbZogyYaFRL92L4KOKLxU1i3/tRs+5sHIr8iuv/enX7vBQAPX+H9eLj
+	XP+ZekFP1GtQ5mQ0inoSath4wLrxLoAEGOPnEaXpwOr438qFEpdsBZtAqtuT2C+FzwvfSsXeVnl
+	J2nPBhmv2/KaRaenVlvJK+ruKFCX35NZpFas+rOfo7TwvUwHX0oozR70vjufLsdCJWtBczrfoyE
+	PiXW9wSKmdPbMNvTEK3jW+lBXZ3OYxu3SsOZlrvxJQrrxv/xHU00hW2MJq4RqSWGw+ul/SA1Q83
+	TaNyXeTahIpG57C7KN0nQoEw6Wu1e1wMP49LunpBhzU7t1y3XK5Cpcr3QrmcPNYI9/l8NkbP6D0
+	SeF+Wco1hJVOlEXs1G1l6Tf2rBTnX9/mXBQA=
+X-Received: by 2002:a17:906:d553:b0:c4d:906:e979 with SMTP id
+ a640c23a62f3a-c513a420146mr2820689666b.3.1796119844162; Tue, 01 Dec 2026
+ 02:10:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,36 +103,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261127004822.8536-1-shindeswapnil028@gmail.com>
+ <20261127083729.7030-1-shindeswapnil028@gmail.com> <785613e4-0412-4292-83d9-87f8ecd12579@RTKEXHMBS06.realtek.com.tw>
+In-Reply-To: <785613e4-0412-4292-83d9-87f8ecd12579@RTKEXHMBS06.realtek.com.tw>
+From: =?UTF-8?B?6qeBU3dhcG5pbCBTaGluZGXqp4I=?= <shindeswapnil028@gmail.com>
+Date: Tue, 1 Dec 2026 15:40:33 +0530
+X-Gm-Features: Aa3M54p-XTvfgnF1GtMILfSWA0SsGjsxzNKDLiI0JTKWaW3yj3bRlLAMtPoYOQU
+Message-ID: <CAJEWX79QX5VPS5pwg7dc52F03fr+u_R-AuE5M8p3S=eW1G2fBQ@mail.gmail.com>
+Subject: Re: [PATCH v2] wifi: rtw88: pci: Enter IPS before PCI_D3hot on shutdown
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: kvalo@kernel.org, linux-wireless@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
-> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  drivers/phy/allwinner/Kconfig            |  12 ++
->  drivers/phy/allwinner/Makefile           |   1 +
->  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
->  3 files changed, 245 insertions(+)
->  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
->=20
-> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
-g
-> index 7518c4b5c379..f8dc4931378b 100644
-> --- a/drivers/phy/allwinner/Kconfig
-> +++ b/drivers/phy/allwinner/Kconfig
-> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
->  	help
->  	  Enable this to support the SerDes ComboPHY controller on
->  	  Allwinner A733 SoCs.
-> +
-> +config PHY_SUN60I_U2PHY
-> +	tristate "Allwinner A733 USB 2.0 PHY driver"
-> +	depends on ARCH_SUNXI || COMPILE_TEST
-> +	depends on HAS_IOMEM && COMMON_CLK && OF
-> +	depends on RESET_CONTROLLER
+Hi Ping-Ke,
 
-Drop the dependency on RESET_CONTROLLER, this is only needed for reset
-controller drivers. The consumer API functions have stubs.
+Thank you very much for reviewing and applying this patch to rtw-next.
 
-regards
-Philipp
+Update: Extended testing showed that no rtw88 changes are needed, fixing
+drivers/bluetooth/btusb.c alone resolves all issues cleanly (rtw88
+changes are not needed in v3).
+
+After sending v2, I ran extended stress tests across cold boots, warm
+reboots, and runtime radio toggles on my RTL8723DE (10ec:d723 / 0bda:b009)
+combo card. Since rtw-next has not been pulled upstream yet, I wanted to
+transparently share the full picture so you can decide whether to keep
+or drop 28f426f4ef94:
+
+1. Root cause isolated strictly to drivers/bluetooth/btusb.c (no rtw88
+   changes needed):
+   With stock rtw88 (leaving rtw_pci_shutdown() and ps.c completely
+   untouched), modifying only drivers/bluetooth/btusb.c (.shutdown handler
+   + usb_disable_autosuspend() + HCI_QUIRK_NON_PERSISTENT_SETUP) fixes all
+   warm-reboot hangs and runtime toggle issues 100% of tested scenarios
+   passed without touching any rtw88 files.
+
+2. Edge cases observed during extended testing with v2:
+   1- Dual-radio OFF drop (when rtw_enter_ips() is in rtw_pci_shutdown()):
+     When 28f426f4ef94 is active alongside the btusb changes, normal
+     boots, consecutive warm reboots, and single-radio toggles all work
+     fine. However, if a user performs:
+       Cold boot -> Warm reboot -> Turn BOTH Wi-Fi and BT OFF
+     both interfaces drop out immediately upon turning both OFF
+     (Bluetooth disconnects from USB and Wi-Fi ON/OFF switch becomes
+     unresponsive until the next reboot):
+       rtw88_8723de 0000:02:00.0: failed to poll offset=0x5 mask=0x3 value=0x0
+       rtw88_8723de 0000:02:00.0: mac power on failed
+       usb 1-6: device not accepting address 7, error -71
+
+     With stock rtw88 (no rtw88 modifications), turning both Wi-Fi and
+     Bluetooth OFF after a warm reboot passes repeatedly without dropping
+     either interface.
+
+   2- Bluetooth UI toggle freeze (BT OFF -> wait >2s -> BT ON):
+     Without HCI_QUIRK_NON_PERSISTENT_SETUP on the btusb side, toggling
+     Bluetooth OFF mid-session and back ON left the Bluetooth adapter
+     frozen (Opcode 0x202f failed: -38) until reloading btusb. Adding
+     HCI_QUIRK_NON_PERSISTENT_SETUP in btusb_probe() resolved that cleanly.
+
+3. Full logs, test matrix, and current btusb-only patch details:
+   I documented the full investigation, dmesg logs, and test matrix here:
+   https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch
+
+
+
+I leave it completely up to your judgment whether 28f426f4ef94 is still
+worth keeping in rtw-next for general rtw88 PCI shutdown cleanliness or
+better dropped so rtw88 stays untouched on RTL8723DE.
+
+V3 doesn't require any rtw88 changes and works completely fine with only
+btusb.c modified.
+
+Thanks again for your time and guidance!
+
+Best regards,
+Swapnil
