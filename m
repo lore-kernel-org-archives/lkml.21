@@ -1,68 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149928;
-	b=VdBG/NuTj5suv9nLH0SvxUvCBQ2TYXpXw5P+Tpiz3H+bSf57+PCkoBQsRjKltT5tWVa9
-	 vHe4dxvPbvfdP/R8NPjV4L536cSiTlWJ57NdtEu+WG7I6TdmgKSPVBKk0zAHPp/mi3ZQD
-	 vCDS8KDW5iyl6DQAaWMqj8O3Y5Yc4SZAHhZmSZL+w20ZT2/yHQT3yuQx8X/Ll00IRrleq
-	 0hvBf4UUBtPzksVGht4mpFmg9tmD9FmJGH1X+orcgg3ghR3QM+vJXPgzmyS4gzC9GSV9q
-	 g5SDGa9h9uwz0OSHqcBfDipRpzjr6uqdAkbsWiI1tBG2eCFAKtOk54f3gFEdLhSn8Ww==
+	t=1796149957;
+	b=iYbvhKe5qlZLksQwfEtr/fJ2Fig7zdwx59VSHJCCskA4OEUVo5jv7PsYKI6l50X/8zmE
+	 7UTuYg8C4jlOJJNLxMTbujCuEHBZ21IaB7tA+iTt/h/3L5phRTU4SSEuDz5z2/wH0hF+t
+	 RGLoPNjJtEAh8/q7v/IiWMULthBGSK2sb7ajQHGdGw2jgsEIBBp559080DEpA8pLtv5FU
+	 34BiiOpxNPrtJu+2V2bHE+/NBH3a6pW9oRyGtNuura+aDtDa4jQgQfODyZPOGEfEkzh0u
+	 iPpGPtmxM1QKvVDHhv43B+FJ0ljSP9wthTMIHoozd6NvSOVUcuxQH6GLzPOOb7PlZhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149928;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fHjtaImjHlHHovzCoZUFSDczpCwdvEMeDth7AnX1Q9o=;
-	b=EfdrPjJkTHIZ4oyjIkNNKnh/tFAvbc1uDMaSc5PrbYmq2ILfdIaItiPYCoHJC1QzPS3x
-	 GYjwE/0IhMRJGuWHqeo1qrsTBX6w70UN3j3o2cNeA2cJHf6rQhtpWQyU/JulvQYBcTZ95
-	 VR/jtI1UcQW7QTY4vmW+r+3mwdTz5RBP8sg6YTupupCbFQWYHbmPjL+qLu4Amt5oUxlOz
-	 MYwtFbMtI5CizrrfSw6Hdgg2uU9Rsf+EYhQEtPa349kFga+4K46j5CDXFJX0YGoHk0tFt
-	 ty2KHu/uYBLAPGSPxrh3wf43WNml+MVn8qi8jv/5WD3g+SM6hEUMegbORrLLfvlMfiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+	b=37CHkK0cugJSz5msmG570kjdPTYaIYj+I5IxWVFUUhL/qGlCFDcwvHVPSVUYdrz91M0t
+	 486OqKpDnCy3MWLjtnJno4DTnnTIPYOe9frYUB4te6xG0sujyZtu4ldI32m6tjOKEYfUI
+	 drBBnSQW0qBMubiQnmYUKjNV5Dcm1lEV73rLOdi3fhCc03cQZCC8J/eeS2bzbGmCUgJgE
+	 QdVOiFwTdvo5dhqE6LxF2NcKwfrxmF5DZFUkaiNXKPKw6WEZinBOrk4a4qQA51R+39maw
+	 dObbhpQ0n5+jF1OtAHnOS7RXR6DASQFOcDBv6VYX0XcwJVBCWdPEWpv9GIM+Hj8RciA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8;
+	arc=none smtp.remote-ip=209.85.217.51
+Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4E7606A320;
-	Tue,  1 Dec 2026 18:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4E7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYSds-00Aqwn-0h;
-	Tue, 01 Dec 2026 19:31:52 +0100
-From: John Crispin <john@phrozen.org>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF732606A331
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF732606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fqFFfPC8
+Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7d2dbc0a8d4so4056882137.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:32:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796149956; x=1796754756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+        b=fqFFfPC8srDfkMa+ipXrz6Ovrgdlrc9+Jd02QEl2N7efIXdJBFHVD3cT8XdtFZnfV0
+         P2E8FqRikBbN3XxL/zIskIJsenf7qVA3IRg98tNBHsUJGHFA0oYYTh6JyxbgS2i0/Rvm
+         VBSPCXADlxtA+CZWzw0ng+VpNe4vnSAjMAzj7nxxWDI/td2UC390n5ziCVb7JU100Ikl
+         aE+lrYbEM59AAzVfIUp1/5sZ3iiXv8S5RpcxdA79n07CSdW5vXJlNRbRfNbKzYELYG8g
+         I4c4F3SBkFOKeWFQ489dZ9vVnUC7/+/U7bCB9dwRoshluigW52jmYzTF/+y5Bp63fG9w
+         pfZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796149956; x=1796754756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WgyZCZHcCr8xNP96bYHnWXAQ5YIyF9TW5uDA5EhQAYk=;
+        b=B6qNUzwapSvD4smN5fEYYuryBP4HgL7NJltlcsZdoh+HEO8duk3GioZeXYycKvdWH2
+         kthvA3ZKOkrsxI5ihwAZYSLipgRVYMBcE0rYF+dBLM5ps3M99f7z3fgNmWuXVImE1iC1
+         G/IkHRzdhxSbeXPwaMkmY78Sm0gUjgnLDeg+EpDcUSZa6G+8+qFO6F7nFVhfbCFRsKvG
+         Xz4ewKo8RfpAtmtG/5PoAbn/GrzB6jeffJAF09TMfqeC6hycbbbcHaMaZm/cwIVzerJC
+         j7NSPhFo1mP58L6jKU6sRsotsMRRGCbECUoQhk4YCWCK/SMpUzwuiFZ2cFWIscqgFc7g
+         HoPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqXR/ebx9GRpesdp1p6+aEo+tNMEeIg2Q+LijUbWoy3nonu5R4nR5IxMubN6KdsWfDz2HyGEBj8MOWs3I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2wOTD5ggWQge4hfgNgiln6UWNHIN8U0vzEPkaUm0UICmMTZK/
+	QL/+ZblPWSlcnUf+FCGeLFYjmxQTcY1K/W6VVXYYd7YrpHB98itFS+Hm
+X-Gm-Gg: AZFdTZf6GcPUOFCAelMmrZHbM9susB6VbmhwP41xOh35SwX766Ujgv8ZGboQQnJi3IV
+	uieBiQTOKSmpPOvO0MmogMn7Uko/IoP/nx3tpeESNN3z8afC1UF8Uap1Nrw744jzuFYzNsKDQcu
+	FeyvQufbNM1ibujRpXCKVmTtIUkVaWMoy7mI+9NmJ4nS7q24x7txjUEuQdNTWhY9KYc6KZ/G2t+
+	zxMQZ/L7l0xntEKec7pRO5wa+cbzs91oODdCI8ludEAfNo8SfI8n36I0NKHXOIBKR5F6xZiSm5b
+	TDEk4sx9gF1CG+XHfTtu+k4qenS1+pnJv6AnihEEsrNlUR0/eDn8D7rgdG8B/LRyisP4KclAgiq
+	anNrecXap6A6Iwu5aPcYeGHtg48vpsWTgeR9cc8CpDi/SM3yXNNfKmKkPRypTQzvga2y5FBE/pc
+	FSXU/+MnBMVsj9n6kV+xmlLYEHgI9TKguBdNGgHMcZxw1C2SFOLXGR+y/RbvCjmySsTbt2OLHhh
+	06N3Zhkb21vQ9hnj1ktrGmEbhteEzmQ0TmCSJ3QPRz6NVwprqBprg26PZN6HYr3vu74+5kLUWMR
+	Pl2+PqXtwGbC+4khQP57AF9sQVryKvPiVRSB8A==
+X-Received: by 2002:a05:6102:374a:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7d7393a45bamr21522503137.7.1796149955627;
+        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:51dd:8f81:692c:925a])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7d76b74sm38968958137.1.2026.12.01.10.32.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:32:35 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [PATCH v4 2/3] dt-bindings: i2c: mt7621: add Airoha AN7589
-Date: Tue,  1 Dec 2026 19:31:44 +0100
-Message-Id: <20261201183145.2953089-3-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201183145.2953089-1-john@phrozen.org>
-References: <20261201183145.2953089-1-john@phrozen.org>
+	Munique Feitoza <muniquefeitoz4@gmail.com>
+Subject: [PATCH] ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
+Date: Tue,  1 Dec 2026 15:32:31 -0300
+Message-ID: <20261201183231.34279-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,53 +98,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Airoha AN7589 carries the MT7621 I2C controller with a second
-control register holding a wider clock divider. Out of reset the
-controller uses the MT7621 divider, so the MT7621 programming works
-and mediatek,mt7621-i2c serves as the fallback. Give the AN7589 a
-compatible of its own so the driver can use the wider divider.
+The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
+(0..24 dB) and resolution 1, triggering:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: John Crispin <john@phrozen.org>
+  Warning! Unlikely big volume step count (=6144), linear volume or
+  wrong cval->res?
+  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
+
+Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
+resolution step (16 steps of 1.5 dB across 0..24 dB).
+
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
-Changes in v4:
-- None.
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Changes in v3:
-- Add the Acked-by of Conor.
-
-Changes in v2:
-- Add mediatek,mt7621-i2c as the fallback compatible (Conor).
-
- .../devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml   | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml b/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-index 118ec00fc190..ec42e72e267f 100644
---- a/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-+++ b/Documentation/devicetree/bindings/i2c/mediatek,mt7621-i2c.yaml
-@@ -9,12 +9,20 @@ maintainers:
- 
- title: Mediatek MT7621/MT7628 I2C master controller
- 
-+description:
-+  The same controller is used on Airoha SoCs. The AN7589 variant adds a
-+  second control register with a wider clock divider.
-+
- allOf:
-   - $ref: /schemas/i2c/i2c-controller.yaml#
- 
- properties:
-   compatible:
--    const: mediatek,mt7621-i2c
-+    oneOf:
-+      - const: mediatek,mt7621-i2c
-+      - items:
-+          - const: airoha,an7589-i2c
-+          - const: mediatek,mt7621-i2c
- 
-   reg:
-     maxItems: 1
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 4ec1f2a0b359ad..03f32af1d697d6 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2827,6 +2827,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
++		   QUIRK_FLAG_MIC_RES_384),
+ 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
 -- 
-2.34.1
+2.56.1
 
