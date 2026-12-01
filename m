@@ -1,107 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131079;
-	b=Bg7QOTLXCAmrrzG8ATUu7N8IjjejhROC2bXFHxeEylViJFxNhjcKp5soL0QRWf3+31Y8
-	 l/HPjjruUyehYU5f6bRdPHOvwvFhtgTNb1hrxXVE8GfyZNXJKoQs2EghdOKhcWSuhUq10
-	 18WA9XszDrMgAq431Ay5LpyD7BAN83Vl76PadhKsJr3mnS4EZKgopbqZPWWV7V5nSsAYk
-	 IuphJWIVN2i6mjt1gyE6T/fu8aLLbfRJJ2/C5KTIPq5cbDYv5XkVrDRycEuLAyLmtjfqk
-	 yr2zrPRMkcEJK3VKR3XvUuLZIf1MJc+/J+BWiNumRcOA8SyuqxquUQddYOvKEw3le4Q==
+	t=1796131120;
+	b=d+PcP5XMKav2B24XGrxQVpU0n+M7ohvkUesBdF5W3Q2MWUH+oAidRUoR7P64iiGjZCmu
+	 uh/gxZULs0St6bHFPXPlBLMhTACxI3alHHy+AjGljJMXUJFX8UvNfaYIzxzuNG9EiSS6z
+	 hVdB0JWM7/KLdMRvZaUje1JzFe3aMZGgmlKulm7TkYfoWZEQvxczx33uRt+0iCNc9mkMX
+	 vKoka9W7TmFasiPQbsILF8HYlPofAqyqftjmt1s1+49gWoEVtmwVFrdZslO11vu7xCrbP
+	 eudrWHIgCsaakOgAhrVd/AvScn1EwXV6ZTJk3QfYhf0l3/zMr3eritP8L/JzAqH4+PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131079;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
-	b=3R68hgmj0FEZxSQhKfjzsJNL/eZhOmFUgljgL2wn4bDDsmgkTsFlgVJ3ukPwWCJl5Tjd
-	 1i+ki97kBNoKiCxLNKS8+SXcHHxYKVsgC3O6Dn4yCfpXfKMhSldzmZhbzNb9a4sJAr316
-	 hH1KttGPtKOZjwcABGOgNsFUeIuFc2Zmhl/F36Qo1+7hCLZmV9Wu/qP1AeQDtMzbe7EQY
-	 Hgvz3fCg3JKjb8y9SXpkXQyAmXxdEzGDS5RR+Y0nyO2vR9cTE/mXqf53CQRINVPmOvKFn
-	 pwOK9NHbrFb8wCFHGFkn9/RYsquK0gY4sJ/FW1DNgA8wkW/J+z3/7pka0vssbOsInCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131120;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
+	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=0EddgSvdAYe8Pbd8PbWKEzZwXm4Uo52DnuRDWnXyhIU=;
+	b=wkcrGW5giozMGZPaCdN+9p2dFvNB6GUWRAnSKKcmLoh5C4MNvUQRhZOSn1okbLEouHOO
+	 U+vgBVwrH0t+SaDOMaCJOulLqDu9f/uO+LdbMI+P/nEDABitpfVekKwJfgwPstzMJb4lN
+	 NDk0TRec2EszkW42AxVPxZl8bNEr3LeZT8u3jaVbre4Vxdnf8eZsQnaJYkk+ESFAWyUk0
+	 KpGtZYNmmZa5Nfa9p2EGgbwuc8Q6NT7A2vEFjtUulH/mORea8ClcXiCrA0mAKvkfqMLSd
+	 9VR6JzmUIGOVOJjFX7ZcN0ffsIgNNGbEJ+4BjFfVmtasIwbN9csv3ffMc0DzmKoQa3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ddslQrcM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jPKiUxZL;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bToSuTjU;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nB5e8jti;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC9D606A31A;
-	Tue,  1 Dec 2026 13:17:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ddslQrcM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jPKiUxZL;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=bToSuTjU;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nB5e8jti
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id D36611F766;
-	Tue,  1 Dec 2026 13:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796131077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
-	b=ddslQrcMsfzqs8qW2JySQFpM/ZAZH8YgF9U5hLShMSnpZHZ3mhixKP8kh8PzJqLx7D5Jfu
-	X+tWXRc85S8ZTbGXLLQN8KcEOu8zjNTB0ARLiRtIfBJTsYIHXLbAkE/UrCDSvqoVwnBpin
-	3s0MdJVgDhQzGCqttrsIjCtGc4aAB3k=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796131077;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
-	b=jPKiUxZLt+fehjfqlAnhO/T08HwYJkcJcpllExnKpX3msnFTdT7M5GmjuJ4HVXC4QLc+la
-	tiew8mBtRjeYCXDA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796131075; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
-	b=bToSuTjUoq7gxB5Lyoc7xvLJ6X3tOIE3fDIEgF/VsDzXywSZ3CQbayjnnid6PsfkwOR/Rv
-	7AE4jXMwSzfef67YXaBeqSxoKORPkNnhTMYowA16xErmdaOpo5mEKSVx/EJNDgpw8+gZgj
-	3eTO9c1E7+KJtTN3Gv2TXwQfI6hpiC8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796131075;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qTX6m6yv2gHRJi2qj45uGue6eerLP9iCsXTtXSEVmME=;
-	b=nB5e8jtiME7Y/FgQYyZqvQAhGXNLYnCX5oyMAkl7wUl99zPrhEi5fh60l06rmwGGDvi3RN
-	y+66Y7UFTkXTOCAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B4557133F6;
-	Tue,  1 Dec 2026 13:17:55 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ZrDwJQPJDmtBBAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 13:17:55 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 61A7C51512; Tue, 01 Dec 2026 14:17:55 +0100 (CET)
-Date: Tue, 1 Dec 2026 14:17:55 +0100
-From: Jan Kara <jack@suse.cz>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
-	Zhang Yi <yi.zhang@huaweicloud.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN
- abort
-Message-ID: <knt266lm2fzohbf5obtsu4bfamfh5la7l5jrobzovhlof6brvc@vvfpmoqlwnjs>
-References: <20261201073538.33788-1-zhujia.zj@bytedance.com>
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE585606A31A;
+	Tue,  1 Dec 2026 13:18:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE585606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from xuhx$hust.edu.cn ( [10.12.190.107] ) by ajax-webmail-app2
+ (Coremail) ; Tue, 1 Dec 2026 21:18:34 +0800 (GMT+08:00)
+Date: Tue, 1 Dec 2026 21:18:34 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5b6Q5pmX57+U?= <xuhx@hust.edu.cn>
+To: perex@perex.cz, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: ALSA: hda/hdmi: hold pcm_lock for the unlocked
+  hdmi_present_sense() callers (Data race)
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2025.3-cmXT6 build
+ 20260810(6c94e3b5) Copyright (c) 2002-2026 www.mailtech.cn hust
+In-Reply-To: <2026102727-data-sequel-ce41@gregkh>
+References: <4c7f9772.192e1.1a17d5c2ed5.Coremail.xuhx@hust.edu.cn>
+ <2026102727-data-sequel-ce41@gregkh>
+X-CM-CTRLMSGS: =?B?ZYEa/ziH6nJ5xwDR7hwMki1N8jM=
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,109 +56,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201073538.33788-1-zhujia.zj@bytedance.com>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,suse.cz:email,imap1.dmz-prg2.suse.org:helo,suse.com:email]
-X-Spam-Score: -12.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+Message-ID: <4336415a.5017.1a231c1ccad.Coremail.xuhx@hust.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:IQEQrMAG7xEqyQ5r@UURAA--.16665W
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/1tbiAQQIB2sOUnRWuQAAsm
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Tue 01-12-26 15:35:38, Jia Zhu wrote:
-> Removing a block device with a mounted ext4 filesystem can trigger a
-> hung task (or hang indefinitely) in ext4_shutdown():
-> 
->   EXT4-fs (nvme3n1p1): shut down requested (2)
->   Aborting journal on device nvme3n1p1-8.
->   INFO: task kworker/u456:2:885880 blocked for more than 122 seconds.
->   Workqueue: kacpi_hotplug acpi_hotplug_work_fn
->   Call Trace:
->    __wait_on_buffer
->    jbd2_write_superblock
->    jbd2_journal_update_sb_errno
->    jbd2_journal_abort
->    ext4_force_shutdown
->    ext4_shutdown
->    fs_bdev_mark_dead
->    bdev_mark_dead
->    blk_report_disk_dead
->    __del_gendisk
->    del_gendisk
->    nvme_ns_remove
->    nvme_remove_namespaces
->    nvme_remove
->    pci_device_remove
->    ...
->    acpiphp_disable_and_eject_slot
-> 
-> Stalling here holds sb->s_umount, device_lock, and (on ACPI/PCI hotplug)
-> the ordered kacpi_hotplug workqueue and pci_rescan_remove_lock, blocking
-> teardown, umount, subsequent hotplug, and device_shutdown().
-> 
-> Commit fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer") switched
-> shutdown aborts from 0 to -ESHUTDOWN so a racing error abort could be
-> cleared back to s_errno = 0, inadvertently causing an initial -ESHUTDOWN
-> abort to write 0 over an already-zero s_errno (and attempt writes on
-> read-only mounts or NOLOGFLUSH shutdowns).
-> 
-> Skip jbd2_journal_update_sb_errno() on the initial abort path when errno
-> is -ESHUTDOWN, leaving the existing JBD2_ABORT override path for racing
-> error aborts unchanged.
-> 
-> Fixes: fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-
-Looks ok. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
-> ---
->  fs/jbd2/journal.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-> index eb8e944f1f9e6..866132fbcd8c9 100644
-> --- a/fs/jbd2/journal.c
-> +++ b/fs/jbd2/journal.c
-> @@ -2629,9 +2629,11 @@ void jbd2_journal_abort(journal_t *journal, int errno)
->  
->  	/*
->  	 * Record errno to the journal super block, so that fsck and jbd2
-> -	 * layer could realise that a filesystem check is needed.
-> +	 * layer could realise that a filesystem check is needed.  Skip
-> +	 * -ESHUTDOWN since no error needs to be recorded on disk.
->  	 */
-> -	jbd2_journal_update_sb_errno(journal);
-> +	if (errno != -ESHUTDOWN)
-> +		jbd2_journal_update_sb_errno(journal);
->  	mutex_unlock(&journal->j_abort_mutex);
->  }
->  
-> -- 
-> 2.39.5 (Apple Git-154)
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+aGRtaV9wcmVzZW50X3NlbnNlKCkgcGFyc2VzIGRpc3BsYXkgRUxEIGRhdGEgaW50byBhIHNpbmds
+ZSBzaGFyZWQKc2NyYXRjaCBidWZmZXIsIHN0cnVjdCBoZG1pX3NwZWM6OnRlbXBfZWxkIChzb3Vu
+ZC9oZGEvY29kZWNzL2hkbWkvCmhkbWlfbG9jYWwuaDoxNDMsIG9uZSBpbnN0YW5jZSBwZXIgY29k
+ZWMpLCBhbmQgdXBkYXRlX2VsZCgpIHRoZW4KY29waWVzIHRoYXQgYnVmZmVyIGludG8gdGhlIHBl
+ci1waW4gc2lua19lbGQgYW5kIGRyaXZlcyBQQ00tc2xvdAphdHRhY2htZW50IGZyb20gaXQuICBU
+aGUgcGFyc2luZyBoZWxwZXJzIChoZG1pX3ByZXNlbnRfc2Vuc2VfdmlhX3ZlcmJzKCkKYW5kIHN5
+bmNfZWxkX3ZpYV9hY29tcCgpKSBvbmx5IHRha2UgdGhlICpwZXItcGluKiBtdXRleCBhcm91bmQg
+dGhlCmZpbGwtYW5kLWNvbnN1bWUgd2luZG93IChoZG1pLmM6MTI2OS8xMzgzKSAtIHRoZSBidWZm
+ZXIgaXRzZWxmIGlzCnBlci1zcGVjLCBzbyB0d28gcGlucyBwYXJzZWQgY29uY3VycmVudGx5IG9u
+IGRpZmZlcmVudCBDUFVzIG92ZXJ3cml0ZQplYWNoIG90aGVyJ3MgZGF0YSB3aGlsZSBlYWNoIGhv
+bGRzIGEgKmRpZmZlcmVudCogbXV0ZXguICBUaGUgb3V0ZXIKc3BlYy0+cGNtX2xvY2sgZXhpc3Rz
+IGZvciBleGFjdGx5IHRoaXMgc2VyaWFsaXphdGlvbiBhbmQgSVMgdGFrZW4gYnkKdGhlIERSTSBo
+b3RwbHVnIG5vdGlmaWNhdGlvbiBwYXRoIChzbmRfaGRhX2hkbWlfY2hlY2tfcHJlc2VuY2VfYW5k
+X3JlcG9ydCgpLApoZG1pLmM6NTkyKSBhbmQgYnkgdGhlIEVMRCByZXBvbGwgd29yayAoaGRtaV9y
+ZXBvbGxfZWxkKCksCmhkbWkuYzoxNDI4KSAtIGJ1dCB0d28gY2FsbGVycyBkbyBub3QgdGFrZSBp
+dDoKCiAgLSBzbmRfaGRhX2hkbWlfZ2VuZXJpY19idWlsZF9jb250cm9scygpIChoZG1pLmM6MTk2
+MCwgcmVhY2hlZCBmcm9tCiAgICBjb2RlYyBwcm9iZSwgaS5lLiBmcm9tIHRoZSBIREEgcmVjb25m
+aWcgcGF0aCkgYW5kCiAgLSBzbmRfaGRhX2hkbWlfZ2VuZXJpY19yZXN1bWUoKSAoaGRtaS5jOjIw
+OTQsIHdpcmVkIGFzCiAgICBwYXRjaF9vcHMucmVzdW1lIGFuZCByZWFjaGVkIG9uIGV2ZXJ5IHJ1
+bnRpbWUvc3lzdGVtIHJlc3VtZSkuCgpDb25zZXF1ZW5jZXMgd2hlbiBhIGhvdHBsdWcgbm90aWZp
+Y2F0aW9uIG9yIGEgcmVwb2xsIHJhY2VzIHRoZQp1bmxvY2tlZCBwcm9iZS9yZXN1bWUgY2FsbCAo
+bXVsdGktcGluIEhETUkvRFAgY29kZWNzIGFyZSB0aGUgbm9ybSBvbgpJbnRlbCBkZXNrdG9wIHBh
+cnRzKTogdXBkYXRlX2VsZCgpIG9uIHBpbiBBIHJlYWRzIHBpbiBCJ3MgRUxEIGRhdGEKbWlkLW92
+ZXJ3cml0ZSAoY3Jvc3MtcGluIEVMRCBtaXNtYXRjaCAtIHRoZSB3cm9uZyBtb25pdG9yCmNhcGFi
+aWxpdGllcy9FRElEIGFyZSBwdWJsaXNoZWQgdGhyb3VnaCB0aGUgRUxEIGtjb250cm9sIGFuZApz
+bmRfamFja19yZXBvcnQoKSksIHRvcm4gZWxkX3NpemUvZWxkX3ZhbGlkIHJlYWRzIGdpdmUgdGhl
+CnNpbmtfZWxkIG1lbWNweSBhIG1pc21hdGNoZWQgbGVuZ3RoLCBhbmQgdGhlIHVubG9ja2VkCmhk
+bWlfYXR0YWNoX2hkYV9wY20oKS9oZG1pX3BjbV9zZXR1cF9waW4oKSBpbnNpZGUgdXBkYXRlX2Vs
+ZCgpIGRvIGFuCnVubG9ja2VkIGhkbWlfZmluZF9wY21fc2xvdCgpIGJpdG1hcCBzY2FuIHBsdXMg
+YmFyZSB3cml0ZXMgb2YKcGVyX3Bpbi0+cGNtX2lkeC9wZXJfcGluLT5wY20vc3BlYy0+cGNtX2Jp
+dG1hcCAoaGRtaS5jOjEwMTMtMTAzNSwKMTA2Ni0xMTA3KSwgd2hpY2ggY2FuIGRvdWJsZS1iaW5k
+IHRoZSBzYW1lIFBDTSBzbG90IHRvIHR3byBwaW5zCmFnYWluc3QgdGhlIHBjbV9sb2NrLWhvbGRp
+bmcgUENNIG9wZW4vY2xvc2UgcGF0aHMgKGhkbWkuYzoxNjU2LzE3MzkpLgoKVGhlIGRldGFpbGVk
+IGRlc2NyaXB0aW9uOgoKKiBUZXN0IGVudmlyb25tZW50IC8gYWZmZWN0ZWQgdmVyc2lvbiAoc3Rp
+bGwgcHJlc2VudCBhcyBvZiA3LjQtcmM1KQoKICBTb3VyY2UtdmVyaWZpZWQgb24gTGludXggNy4z
+LjAgYW5kIFJFLUNIRUNLRUQgb24gTGludXggNy40LjAtcmM1IC0KICBib3RoIHZhbmlsbGEgbWFp
+bmxpbmUgdHJlZXMuICBSZS1jaGVjayByZXN1bHQ6IHRoZSA3LjQtcmM1IGRpZmYgdG8KICBzb3Vu
+ZC9oZGEvY29kZWNzL2hkbWkvaGRtaS5jIGlzIDUgbGluZXMgKGEgY3Z0X25pZHMgYXJyYXkgYm91
+bmQgZml4CiAgYW5kIGEgdHlwbykgYW5kIGRvZXMgbm90IHRvdWNoIHNwZWMtPnRlbXBfZWxkLCB0
+aGUgdW5sb2NrZWQgY2FsbAogIHNpdGVzIChub3cgYXQgaGRtaS5jOjE5NjEvMjA5NSkgb3IgdGhl
+IGxvY2stZG9tYWluIG1pc21hdGNoIC0gdGhlCiAgcmFjZSBpcyB1bmNoYW5nZWQgaW4gNy40LXJj
+NS4gIFRoZSBwcm9wb3NlZCBwYXRjaCBhcHBsaWVzIGNsZWFubHkKICB0byA3LjQtcmM1IChwYXRj
+aCAtLWRyeS1ydW4gcGFzc2VzKS4gIFRoZSBhdWRpdGVkIGZpbGVzIGFyZQogIGJ5dGUtaWRlbnRp
+Y2FsIGJldHdlZW4gdGhlIHJlcG9ydCBiYXNlbGluZSBhbmQgdGhlIHRlc3RlZCB0cmVlLgogIFRo
+aXMgbWFpbCBpcyBzb3VyY2UtYW5hbHlzaXMgYmFzZWQgKHNlZSB0aGUgZW52aXJvbm1lbnQgbm90
+ZSBhdAogIHRoZSBlbmQpLgoKKiBNZWNoYW5pc20KCiAgTG9jayBkb21haW4gdnMgZGF0YSBvd25l
+cnNoaXAgbWlzbWF0Y2g6CgogICAgLSB0ZW1wX2VsZCBpcyBwZXItc3BlYyAoaGRtaV9sb2NhbC5o
+OjE0MykgYnV0IGl0cyBmaWxsLWFuZC1jb25zdW1lCiAgICAgIHdpbmRvdyBpcyBndWFyZGVkIG9u
+bHkgYnkgcGVyX3Bpbi0+bG9jayAoaGRtaS5jOjEyNjkgZm9yIHRoZQogICAgICB2ZXJiIHBhdGgs
+IDEzODMgZm9yIHRoZSBhdWRpby1jb21wb25lbnQgcGF0aCkgLSBkaWZmZXJlbnQgcGlucwogICAg
+ICBob2xkIGRpZmZlcmVudCBtdXRleGVzIG92ZXIgdGhlIHNhbWUgYnVmZmVyOwoKICAgIC0gdGhl
+IHBjbV9sb2NrLWhvbGRpbmcgY2FsbGVyczogc25kX2hkYV9oZG1pX2NoZWNrX3ByZXNlbmNlX2Fu
+ZF9yZXBvcnQoKQogICAgICAoaGRtaS5jOjU4NC01OTUsIEw1OTI7IGVudGVyZWQgZnJvbSB0aGUg
+RFJNIGF1ZGlvIGNvbXBvbmVudAogICAgICBwaW5fZWxkX25vdGlmeSBjYWxsYmFjayBhbmQgZnJv
+bSB1bnNvbGljaXRlZCBldmVudHMpIGFuZAogICAgICBoZG1pX3JlcG9sbF9lbGQoKSAoaGRtaS5j
+OjE0MTItMTQzMCwgTDE0Mjg7IDMwMG1zIHJldHJ5IHdvcmssCiAgICAgIHNjaGVkdWxlZCBmcm9t
+IHVwZGF0ZV9lbGQoKSBhdCBoZG1pLmM6MTE1NC0xMTU3KTsKCiAgICAtIHRoZSB1bmxvY2tlZCBj
+YWxsZXJzOiBzbmRfaGRhX2hkbWlfZ2VuZXJpY19idWlsZF9jb250cm9scygpCiAgICAgIChoZG1p
+LmM6MTk1MC0xOTYxLCBMMTk2MCAtIGNvZGVjIHByb2JlL3JlY29uZmlnKSBhbmQKICAgICAgc25k
+X2hkYV9oZG1pX2dlbmVyaWNfcmVzdW1lKCkgKGhkbWkuYzoyMDgzLTIwOTUsIEwyMDk0IC0gd2ly
+ZWQKICAgICAgYXMgZ2VuZXJpY2hkbWlfY29kZWNfb3BzLnJlc3VtZSwgaGRtaS5jOjIzMjg7IHJ1
+bnRpbWUvc3lzdGVtCiAgICAgIHJlc3VtZSk7CgogICAgLSB0aGUgbm90aWZ5IHBhdGggY2Fubm90
+IGJlIGV4Y2x1ZGVkIG9uIHRoZSByZXN1bWUvcHJvYmUgc2lkZToKICAgICAgaW50ZWxfcGluX2Vs
+ZF9ub3RpZnkoKSBvbmx5IGZpbHRlcnMgUE1fRVZFTlRfU1VTUEVORAogICAgICAoaW50ZWxoZG1p
+LmM6MTY5LTE3MCksIHNvIGEgbW9kZXNldC9ob3RwbHVnIG5vdGlmaWNhdGlvbgogICAgICBjb25j
+dXJyZW50IHdpdGggYSBydW50aW1lIHJlc3VtZSBvciBhIHJlY29uZmlnIHJlYWNoZXMgdGhlCiAg
+ICAgIHNhbWUgY29kZS4KCiAgUmFjZXM6CgogICAgMS4gY3Jvc3MtcGluIG92ZXJ3cml0ZTogdGhy
+ZWFkIEEgKG5vdGlmeSwgcGNtX2xvY2sgKwogICAgICAgcGVyX3BpbjEtPmxvY2spIGZpbGxzIHRl
+bXBfZWxkIGZvciBwaW4xIHdoaWxlIHRocmVhZCBCCiAgICAgICAocmVzdW1lLCBwZXJfcGluMi0+
+bG9jayBvbmx5KSBvdmVyd3JpdGVzIGl0IGZvciBwaW4yOyBBJ3MKICAgICAgIHVwZGF0ZV9lbGQo
+KSB0aGVuIGNvcGllcyBwaW4yJ3MgRUxEIGludG8gcGluMSdzIHNpbmtfZWxkCiAgICAgICAoaGRt
+aS5jOjExOTctMTIxMykgYW5kIHB1Ymxpc2hlcyBpdCB2aWEgdGhlIEVMRCBjb250cm9sIGV2ZW50
+CiAgICAgICAoTDEyMjYtMTIzMCkgYW5kIHNuZF9qYWNrX3JlcG9ydCgpIChMMTIzMi0xMjM1KTsK
+CiAgICAyLiB0b3JuIGZpZWxkczogZWxkX3NpemUvZWxkX3ZhbGlkL2VsZF9idWZmZXIgYXJlIHdy
+aXR0ZW4KICAgICAgIG5vbi1hdG9taWNhbGx5OyBhIHJhY2luZyB1cGRhdGVfZWxkKCkgY2FuIG1l
+bWNweSB3aXRoIGEKICAgICAgIG1pc21hdGNoZWQgbGVuZ3RoIChib3VuZGVkIGJ5IEVMRF9NQVhf
+U0laRSwgc28gdGhpcyBpcyBzdGF0ZQogICAgICAgY29ycnVwdGlvbiwgbm90IG1lbW9yeSB1bnNh
+ZmV0eSAtIHRoZSByZWFzb24gdGhpcyBpcyByZXBvcnRlZAogICAgICAgYXMgYSBmdW5jdGlvbmFs
+IGRhdGEgcmFjZSByYXRoZXIgdGhhbiBhIHNlY3VyaXR5IGlzc3VlKTsKCiAgICAzLiBQQ00gc2xv
+dCBiaW5kaW5nOiBoZG1pX2F0dGFjaF9oZGFfcGNtKCkgZG9lcyBhbiB1bmxvY2tlZAogICAgICAg
+aGRtaV9maW5kX3BjbV9zbG90KCkgc2NhbiAoaGRtaS5jOjEwMDEtMTAxMSkgYW5kIGJhcmUKICAg
+ICAgIHNldF9iaXQvY2xlYXJfYml0IG9uIHNwZWMtPnBjbV9iaXRtYXAgcGx1cyBiYXJlIHdyaXRl
+cyBvZgogICAgICAgcGVyX3Bpbi0+cGNtX2lkeC9wY20gKEwxMDMyLTEwMzQpOyB0d28gY29uY3Vy
+cmVudCB1cGRhdGVfZWxkKCkKICAgICAgIGNhbGxzIGNhbiBzZWxlY3QgdGhlIHNhbWUgc2xvdCBm
+b3IgdHdvIHBpbnMsIGFuZCB0aGUgYmFyZQogICAgICAgd3JpdGVzIHJhY2UgdGhlIHBjbV9sb2Nr
+LWhvbGRpbmcgb3Blbi9jbG9zZSBwYXRocyB0aGF0IGJhc2UKICAgICAgIHN0cmVhbSBjb25maWd1
+cmF0aW9uIG9uIHBlcl9waW4tPnBjbS4KCiogVHJpZ2dlciBtb2RlbAoKICBIRE1JL0RQIGNvZGVj
+IHdpdGggYXQgbGVhc3QgdHdvIHBpbnMgKHN0YW5kYXJkIG9uIEludGVsIGRlc2t0b3AKICBIREEp
+LCBwbHVzIGEgZGlzcGxheSBob3RwbHVnL21vZGVzZXQgKERSTSBhdWRpbyBjb21wb25lbnQgbm90
+aWZ5KQogIG9yIGFuIEVMRCByZXBvbGwgbGFuZGluZyBpbnNpZGUgYSBwcm9iZSAocmVjb25maWcp
+IG9yIGEKICBydW50aW1lL3N5c3RlbSByZXN1bWUuICBUaGUgcmVwb2xsIG1lY2hhbmlzbSBpdHNl
+bGYgKDMwMG1zIHJldHJpZXMKICB3aGlsZSB0aGUgc2luayBFTEQgaXMgbm90IHJlYWR5LCBoZG1p
+LmM6MTE1NC0xMTU3KSB3aWRlbnMgdGhlCiAgd2luZG93LiAgQ29uc2VxdWVuY2U6IHdyb25nIEVM
+RCBwdWJsaXNoZWQgdG8gdXNlciBzcGFjZSwgd3JvbmcKICBqYWNrIHN0YXRlLCBQQ00gbWlzcm91
+dGluZyAoYXVkaW8gc2lsZW50L3JvdXRlZCB0byB0aGUgd3JvbmcKICBtb25pdG9yKTsgdGhlIHBj
+bSBzbG90IGRvdWJsZS1iaW5kIGNhbiB3ZWRnZSBzdWJzZXF1ZW50IHN0cmVhbQogIHNldHVwLgoK
+KiBGaXgKCiAgVGFrZSBzcGVjLT5wY21fbG9jayBhcm91bmQgdGhlIHR3byB1bmxvY2tlZCBoZG1p
+X3ByZXNlbnRfc2Vuc2UoKQogIGNhbGwgc2l0ZXMgKGJ1aWxkX2NvbnRyb2xzIGFuZCBnZW5lcmlj
+X3Jlc3VtZSksIG1hdGNoaW5nIHRoZSBsb2NrCiAgZG9tYWluIHRoZSBub3RpZnkvcmVwb2xsIGNh
+bGxlcnMgYWxyZWFkeSB1c2UuICBMb2NrIG9yZGVyIGlzCiAgdW5jaGFuZ2VkOiBwY21fbG9jayBp
+cyB0YWtlbiBiZWZvcmUgcGVyX3Bpbi0+bG9jayBleGFjdGx5IGFzIGluCiAgc25kX2hkYV9oZG1p
+X2NoZWNrX3ByZXNlbmNlX2FuZF9yZXBvcnQoKSBhbmQgaGRtaV9yZXBvbGxfZWxkKCkuCiAgQSBw
+ZXItcGluIHNjcmF0Y2ggYnVmZmVyIHdvdWxkIGJlIHRoZSBiZWx0LWFuZC1icmFjZXMgYWx0ZXJu
+YXRpdmU7CiAgdGhlIHR3by1saW5lIGxvY2sgZml4IGlzIHRoZSBtaW5pbWFsLCBvcmRlci1zYWZl
+IGNoYW5nZS4KCiAgVGhlIHBhdGNoIGlzIHJlZ2VuZXJhdGVkIGFnYWluc3QgNy40LXJjNSAocGF0
+Y2ggLS1kcnktcnVuIHBhc3NlcwogIGNsZWFubHkpIGFuZCByZXZpZXdlZCBieSBpbnNwZWN0aW9u
+OyBpdCBoYXMgbm90IGJlZW4gcnVudGltZS0KICB2YWxpZGF0ZWQgKHNlZSB0aGUgZW52aXJvbm1l
+bnQgbm90ZSkuICBIYXBweSB0byB0ZXN0IGFueQogIGNvdW50ZXItcHJvcG9zYWwuCgoqIFBhdGNo
+CgpoZG1pX3ByZXNlbnRfc2Vuc2UoKSBwYXJzZXMgdGhlIGRpc3BsYXkgRUxEIGludG8gdGhlIHNp
+bmdsZSBzaGFyZWQKc3BlYy0+dGVtcF9lbGQgc2NyYXRjaCBidWZmZXI7IHRoZSBEUk0gbm90aWZ5
+IGFuZCBFTEQgcmVwb2xsIHBhdGhzCmhvbGQgc3BlYy0+cGNtX2xvY2sgYXJvdW5kIGl0LCBidXQg
+c25kX2hkYV9oZG1pX2dlbmVyaWNfYnVpbGRfY29udHJvbHMoKQoocHJvYmUvcmVjb25maWcpIGFu
+ZCBzbmRfaGRhX2hkbWlfZ2VuZXJpY19yZXN1bWUoKSBjYWxsIGl0IHdpdGggb25seQp0aGUgcGVy
+LXBpbiBsb2NrLiAgVHdvIHBpbnMgcGFyc2VkIGNvbmN1cnJlbnRseSBzaGFyZSBvbmUgYnVmZmVy
+CndoaWxlIGhvbGRpbmcgZGlmZmVyZW50IHBlci1waW4gbXV0ZXhlcywgc28gb25lIHBpbidzIHVw
+ZGF0ZV9lbGQoKQpjb3BpZXMgdGhlIG90aGVyIHBpbidzIEVMRCBpbnRvIGl0cyBzaW5rX2VsZCAo
+Y3Jvc3MtcGluIG1pc21hdGNoLAp0b3JuIHNpemUvdmFsaWQgcmVhZHMpIGFuZCB0aGUgdW5sb2Nr
+ZWQgc2xvdC1hdHRhY2ggcGF0aCByYWNlcyB0aGUKcGNtX2xvY2stcHJvdGVjdGVkIFBDTSBvcGVu
+L2Nsb3NlIHN0YXRlLgoKVGFrZSBwY21fbG9jayBhcm91bmQgdGhlIHR3byBjYWxsIHNpdGVzOyB0
+aGUgbG9jayBvcmRlcgoocGNtX2xvY2sgLT4gcGVyX3Bpbi0+bG9jaykgaXMgdGhlIG9uZSB0aGUg
+ZXhpc3RpbmcgY2FsbGVycyBhbHJlYWR5CnVzZS4KCi0tLSBhL3NvdW5kL2hkYS9jb2RlY3MvaGRt
+aS9oZG1pLmMKKysrIGIvc291bmQvaGRhL2NvZGVjcy9oZG1pL2hkbWkuYwpAQCAtMTk1Nyw3ICsx
+OTU3LDggQEAKIAkJfQogCiAJCXBpbl9lbGQtPmVsZF92YWxpZCA9IGZhbHNlOwotCQloZG1pX3By
+ZXNlbnRfc2Vuc2UocGVyX3BpbiwgMCk7CisJCXNjb3BlZF9ndWFyZChtdXRleCwgJnNwZWMtPnBj
+bV9sb2NrKQorCQkJaGRtaV9wcmVzZW50X3NlbnNlKHBlcl9waW4sIDApOwogCX0KIAogCS8qIGFk
+ZCBjaGFubmVsIG1hcHMgKi8KQEAgLTIwOTEsNyArMjA5Miw4IEBACiAKIAlmb3IgKHBpbl9pZHgg
+PSAwOyBwaW5faWR4IDwgc3BlYy0+bnVtX3BpbnM7IHBpbl9pZHgrKykgewogCQlzdHJ1Y3QgaGRt
+aV9zcGVjX3Blcl9waW4gKnBlcl9waW4gPSBnZXRfcGluKHNwZWMsIHBpbl9pZHgpOwotCQloZG1p
+X3ByZXNlbnRfc2Vuc2UocGVyX3BpbiwgMSk7CisJCXNjb3BlZF9ndWFyZChtdXRleCwgJnNwZWMt
+PnBjbV9sb2NrKQorCQkJaGRtaV9wcmVzZW50X3NlbnNlKHBlcl9waW4sIDEpOwogCX0KIAlyZXR1
+cm4gMDsKIH0KCi0tIAoyLjQ3LjEKCgogIFBsZWFzZSBrZWVwIG1lIGluIENjOyBJIGFtIG5vdCBz
+dWJzY3JpYmVkIHRvIHRoZSBsaXN0cy4KClJlZ2FyZHMsCkhhbnhpYW5nIFh1Cnh1aHhAaHVzdC5l
+ZHUuY24K
