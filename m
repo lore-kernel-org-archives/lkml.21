@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128677;
-	b=L0hdqtWqDczp+kQ1f+icihhkiziZBAkFvGYd22HMsZh9eSS/Gw9SeYeuGQjYHorYX5dD
-	 79WleOlz7h8Ete/5rFjAsJCq/spnjUnoDrESg85K+Rqr7txykiVoMThtcm2uMm27UovpT
-	 pVKvEFe9d24mbq0gILT+uLgbjoB0xklheZe8HKHJ0KyrDSWnQb7t8WfRlkQbwZx5uek8x
-	 29cCTdk5M71rqsXdLqCMGf+F1JyUpJHHq6ZCQFPbQt2TpJsW4YwTbm+RqAMMv0oNvmPG4
-	 0B5B3qRlexWCp1q0/MnNhqKFeE+ZYqY9n6zqGbTA3Kx2Gt+GjpszvS1OinvqiLIqszg==
+	t=1796128698;
+	b=YgZCd9uO4NO23nCed5hCLnzzMtuLhtHg4fCWGwArNQRn+LR2e6mgyyB+4Flb+YEC8zgw
+	 dlJ8X5Y3noAij0CcqwgiYFjlF1GfltfZeBU1c+/+RtIR7xs8q+ik3CsGsRwDkTVJyWHsB
+	 Kkx4Ucr17LF6oZ9lTmkxfbmtpJrpQYZ6GUQ1Qm9yeIE6Ki7sR04uv4L7U8nUMIWnvJ8sT
+	 Z/YFqzZoe6oA4POAEU+A2fKwzUjWNO7FqyiF9qC7qGUQZNVArSd6NF8Ln5hkx+Bx2eIE6
+	 5XmsY/Chx4oB5qgjWxppeIHRyHQ6wnaiJTUP40F6PeD+iptJoc+SsQX3TNh+bKA0DdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128677;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gCTySrvkb0a4OnbY6XZdmaCj847pFVPCNqnv7XnPlg4=;
-	b=Umq42OtzzHlTKjvmXff/kzOI9RXJ4P//cRL071TLw3kqp0oc6sJXRrYB3WaM6uqALGDz
-	 6we1eDad9U2GEmFxYjMbpP3OCaG1c3BJrccbhbq7WUuJ/AeToFPy1X1mXwEEvZ6jrBE5w
-	 HcEFKeue5bjhv1zq5WF/ah9r6P4yVeqx5Qo0mnzYwFXiCrglwbcRUNIqWrD4T5FCZlKO7
-	 YIQSFLA6VN/UrNqFn7rwIQxL+IxtA7AtNjxHyRHzt1c+ZWeE/vEWlEUCpbM/wIqhHtVyT
-	 QfnaacHCZirjMdIRiCQg34aEL/3SeGCk5bo4UEF0OLIxiwjxw826Wzhaa2yMMihD2wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=TPvI6dIUG2oS69axo2UKnqxCFmWW6v6/0nWxmwubA5Y=;
+	b=Kgm5sQGm8abAcWpgSVXEt0EQj5Y7WmfgHR/M5oRbDtssJ134sUvzBJyoOftJUVACmAZm
+	 RptBAaqa+k5ANqWymMO0KFeaT91WI65fujNTGevX7tdTyPu5p9NthwFSuZqG2DnEB5xgB
+	 ZKipo5ZJ44gbHcfXINfxw/Jzf80Ap8ZmyidU33+Rb1JbCSO1wNKd0goEuQm9umCLmPliK
+	 QVkvsYp61xZoKWy3FIwb7dynvBauj79lqrF3z0wlsoOF1VCNBdaKciVyMfv2beFob22CZ
+	 vc1061zNJRuGcddR8XHjr+2stQ9Pa7+icvWtl+3fo3tnASwyqULv5TRvyaNesW3PDdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOyDMlSq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0UFGZam;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D4A606A681;
-	Tue,  1 Dec 2026 12:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF8E606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF8E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOyDMlSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4B51F00898;
-	Tue,  1 Dec 2026 12:37:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128677;
-	bh=gCTySrvkb0a4OnbY6XZdmaCj847pFVPCNqnv7XnPlg4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VOyDMlSqpgbRS946//IWvEJ/+JviiX7tr2ig3PUVB28T0hm9PWfjs8zzk74z6dBjh
-	 759CdyZje3pNgBq0U/SdaS91RxCChuAO/7vKgGDkcB65qECCCZUyncljVbnIlYUzMW
-	 F/lHkDCKYu21QF3YaznO0t4oiUKtsYZ55teyJa3g/nTxFAPDnl9tC8x35zDod/dZPf
-	 rKledEIzsDtq7EKCxOf/2rbz49/WMEIIDwJ9nx6g754i0SwkjvL9g/5W1sPUlM48Kk
-	 8P+vEBzJY+W2yQqWr0gWnKJQFpQhxA8dHCM0kmV9PFfaDYA3tHAEB/yV7lJeNq35gB
-	 HYG3Rj8IOPEpA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 01 Dec 2026 13:37:26 +0100
-Subject: [PATCH 2/4] mount: don't let an empty mount namespace undo a
- chroot
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0UFGZam
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso11573695eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 04:38:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796128696; x=1796733496; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=TPvI6dIUG2oS69axo2UKnqxCFmWW6v6/0nWxmwubA5Y=;
+        b=M0UFGZamp1yWfGpgrBaVjsLtjKw0GBMsv2DrX78RMz88YcpyzQqbYSP8iAyAVpVs0q
+         fp7Gn9a4Yfz7NM5xtbNIUwJI9aQC4Im3uX91OTHQzWjja262kQ7MYw4NI6m7s4JRRo9i
+         pE/okruOXmGLzPyCNhqJSOAEbiyp4hqeJhxfVRMAN0zRtdPIgsXx7IQ0TFBzCxlzTQR8
+         zw5H6i4O2MyVRqcs0iWqVEMvkaa0LU5/RWBCrkWcDgt03GauuC0RXQRRFFckEBTHuRW+
+         kPjfDwDUkQVdhaMV89jcgSZbshBQ23wqrHCMZrkOzjk4Cwyn8mc61AA9kimqOPAy5Np+
+         pZ2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796128696; x=1796733496;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TPvI6dIUG2oS69axo2UKnqxCFmWW6v6/0nWxmwubA5Y=;
+        b=Tvte0AEv/tKQKjEJv25GOK4XY2/5Pne0qFmVSuWoR1v/gWYnNOTIX9PqKdprqDMjnO
+         hAPrTdeLIqpdg8RVONtPZPHrtsF0ENULv76VS42Eguj329zqJlN+SVkYsBHEHToLl/je
+         K/tLE4uSI4vK+HI8i/h42RknSzL+DQycvNDgYsyTpdN9BPmjH2q4a+pzGGshdjci/YPf
+         XhU8oJR5E9oq2vtTB5TAuPMEO8y1jrTC2XrQa5ulfQZ9NB4AM7PkIUGqRd8Kl+c8f/sd
+         3etFb771yAVuhnRe4YZ/pNpOBn6/e2+A1SP05yNT0uEaVrxsdZ+p46Ga7dxuDrF7T1fb
+         2gkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzwDGs88/Xs9mRQBluzddfWlQQHS3HgN1joA9MJKgGwqVwCOb/awdBy+YT6fNwZZ2jxcnOg95BIP0nsx4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XEzv9F+lJLk0nmy2Yt4YGAmuueKlQoas3PIQ1+AfXxMBDvsOd
+	y4WWTdAJSYI2onWKB2e6od1vy7jz5eCuHUp2Z7HQloBXkkaAa7JLW6SH
+X-Gm-Gg: AZFdTZdAEq60JprTZ8bxtkcXdvbYTD1Si+jYA+/7In82ovk4n4NBnwhThqAc0gGFrkw
+	kI8ok3dtCWbvi71pXdkszFLqcf7j5nmTxaBJIacX5yLWgjMx/GgvycFEaJHi3v9k7JgN5SXOgaw
+	1wBxX2iuD23DZPE2acdc1UNm3ZlnpsfDPdTFyAHzvlyrJ8jJnzCwqAtKMSCOky4hdZbVAc0dYdx
+	GFS/Y71So1POwQwstCc3RAdfjFVlkuEgJpMteQs/EzGlOfnxgzANdgTNndNQ07Mkp9HDT+bBsfS
+	7cjtnR4cQ9OJ5mEQpnGv6By2KlRk+u/iewVS7sc9CKPi1yqainH40ZqU4peRIFa1HpddpGhyEqe
+	T98yDCWjr3QbWIC8KSALM45jtZv38+9uVWJP8z7N0jcXGrkb/fbjrBUQfNv5BrzvXhjl0H47mzw
+	cu4GHwZerqaF6Rp3Xv4KUJWwBHOK7R22GUBhh/LkBIokxqltZMP+uhBoQTgRsCJ2jRDSE7TzK9k
+	PX2Ml386zgToqMnNQMht+il1v5nKB1Yu9dlEgL7LRc8z3pVAzXuLnVl7O7Xsx1oBkhcxkieUR4F
+	FASXqgD+q6RPaqRyL9Qp7nmT7DnFYERKus1nzQRcqyWKTvPjaJ+y+bbblttAuo2PZlFv02/HOQd
+	ug1whYDM=
+X-Received: by 2002:a05:693c:600a:b0:37b:4a2b:81a with SMTP id 5a478bee46e88-3863f13587fmr35437568eec.4.1796128696282;
+        Tue, 01 Dec 2026 04:38:16 -0800 (PST)
+Received: from Sobhana.localdomain ([157.51.214.229])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567abb870sm91419865eec.25.2026.12.01.04.38.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:38:15 -0800 (PST)
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Subject: [PATCH v16 0/8] Add initial support for Qualcomm SM7250 SoC
+Date: Tue, 01 Dec 2026 12:37:52 +0000
+Message-Id: <20261201-sm7250-v16-0-ff2a373e16d3@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,65 +95,205 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-work-mount-empty_mntns_chroot-v1-2-070c96c234bc@kernel.org>
-References: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-In-Reply-To: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, Josef Bacik <josef@toxicpanda.com>, 
- Serge Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
- Forest Huang <foresthuang3@gmail.com>
-X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1487; i=brauner@kernel.org;
- h=from:subject:message-id; bh=WrQ/imS7airU02HWQefXqvoWk0yZ0Zi3s9O3/ionSPc=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTz7Z9RXyf7TbZDVULvdd//pg2/udK8L2yf+olrmcoN8
- /ar+TclOkpZGMS4GGTFFFkc2k3C5ZbzVGw2ytSAmcPKBDKEgYtTACYSl8rI8N3q+uTlp7SSQlO+
- PZ4R8Iizz6lm0j+GpxzPg9IaZ2neucnIsErz6ZcGuRWlFnHJle6WqjJ+nqf2P40MMXl7KcyI01u
- eCwA=
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-B4-Tracking: v=1; b=H4sIAKC/DmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDM10FJSSM
+ xLz0lN1M1OAAkpGBkZmhkYGhrrFueZGpga6aZZGSUlJqaYWKSmWSkDFBUWpaZkVYJOiY2trAUn
+ jypNZAAAA
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Robert Marko <robimarko@gmail.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org, Sreeshankar K <sreeshankar0910@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796128685; l=8676;
+ i=sreeshankar0910@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=mvrsyiycDgZKHJtxd+TDAa31NwAkHHqmJ1aJtyNhU+0=;
+ b=Ap9fPrXoW9L1FdkFeHn1zHKNdUW3p/2ZAPMwLPZPV5nO21tGpObL7fxfOkU5wCYH5hB9gxvef
+ oQZvxuX6Md6Aw+cu+ju9NqG8ABN1oX9PbRYOlDlItIOGU6Dr4uLwhIE
+X-Developer-Key: i=sreeshankar0910@gmail.com; a=ed25519;
+ pk=CGSHduvtn2hwLCNRXRc9s/fh6X8PH/zNdp08zC8hOuQ=
 
-CLONE_EMPTY_MNTNS resets root and pwd to the root of the new mount
-namespace. For a chrooted caller that means leaving the chroot. setns()
-requires CAP_SYS_CHROOT for that but here CAP_SYS_ADMIN was enough.
+This patchset introduces foundational upstream support for the Qualcomm SM7250
+SoC (internally codenamed Lito).
 
-The new root is an empty nullfs so no files become reachable. But the
-caller isn't chrooted anymore and can create user namespaces again. The
-same goes for a task rooted in failfs.
+SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+and 6x Silver Cortex-A55) and Adreno 620 GPU.
 
-Require CAP_SYS_CHROOT if the caller is chrooted.
+This patchset is organized as follows:
+> Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+RPMh clocks/power domains, GCC and cpufreq hardware).
+> Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+interrupt controllers, clock providers, power domains, and reserved memory.
 
-Fixes: 9d4e752a24f7 ("namespace: allow creating empty mount namespaces")
-Cc: stable@vger.kernel.org # v7.1+
-Reported-by: Forest Huang <foresthuang3@gmail.com>
-Closes: https://lore.kernel.org/CA+_=DuRsVXZuvxJuGBmLX-9=p-K9wa0k+4EW9F_hOJU_ATbCQQ@mail.gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+>-----------------------------------------------------------------------------<
+Merged patches:
+dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
+soc: qcom: socinfo: Add SM7250 SoC ID
+dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
+clk: qcom: rpmh: Add SM7250 rpmh clocks
+dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
+pmdomain: qcom: rpmhpd: Add RPMh power domains
+dt-bindings: arm: cpus: Document Kryo 475 CPUs
+dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
+
+Pending patches:
+dt-bindings: clock: Add SM7250 global clock controller
+clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+dt-bindings: thermal: lmh: Document SM7250 LMh
+thermal/qcom/lmh: Add support for Qualcomm SM7250
+dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+arm64: dts: qcom: Add SM7250 devicetree file
+>------------------------------------------------------------------------------<
+
+Changelog [v16]:
+[PATCH v16 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Make flags unsigned int
+> Wrap the commit message lines to 72 characters
+> Rename mapping arrays to cluster_cpu0x_map
+
+Link [v15]: https://lore.kernel.org/linux-arm-msm/20261116-sm7250-v15-0-6acbb232fef8@gmail.com/t/#t
+Changelog [v15]:
+[PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Update the patch to fix apply conflicts with Linux 7.4-rc3
+
+Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
+Changelog [v14]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
+
+Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
+Changelog [v13]:
+Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
+[PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
+[PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+> Add 6-2 cpu configuration LMh support for SM7250 SoC.
+[PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+> Place the nodes in acesending order.
+
+Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
+Changelog [v12]:
+[PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
+> Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
+schema of SM7250 matches with SM8250 for clock-controller node.
+[PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
+> Add LMh compatible.
+[PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
+> Remove cluster wise sorting of cpus.
+> Add LMh node.
+
+Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
+Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v11]:
+[PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
+> Drop hw_ctl clock branches
+> Populate default values for GDSCs
+
+Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v10]:
+[PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
+> Update .halt_check and .ops are per the review.
+
+Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v9]:
+[PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v8]:
+Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
+
+Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v7]:
+[PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
+
+Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v6]:
+[PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Make all clk_init_data instances const across the driver.
+
+Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v5]:
+[PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
+> Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
+> Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
+  to one item per line.
+> Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
+> Move compatible property to first.
+> Remove clock-frequency property for timer.
+
+Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v4]:
+[PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Update .fw_name with .index
+[PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
+> Added power-domains for cpus and apps_rsc
+
+Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v3]:
+[PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> Updated the way of registering critical clocks.
+> Made some more clock critical.
+        GCC_VIDEO_XO_CLK
+        GCC_CAMERA_XO_CLK
+        GCC_DISP_XO_CLK
+        GCC_NPU_CFG_AHB_CLK
+        GCC_CPUSS_AHB_CLK
+        GCC_NPU_BWMON_CFG_AHB_CLK
+  These clocks are flagged as critical in gcc-lito.c
+
+Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
+Changelog [v2]:
+[PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+[PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> Added SM7250 cpufreq hardware
+
+Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
+
+Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
 ---
- fs/namespace.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Sreeshankar K (8):
+      dt-bindings: clock: Add SM7250 global clock controller
+      clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+      thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+      dt-bindings: thermal: lmh: Document SM7250 LMh
+      thermal/qcom/lmh: Add support for Qualcomm SM7250
+      dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+      dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+      arm64: dts: qcom: Add SM7250 devicetree file
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 82738b818c1d0..4acd6f0773530 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4431,6 +4431,15 @@ struct mnt_namespace *copy_mnt_ns(u64 flags, struct mnt_namespace *ns,
- 		return ns;
- 	}
- 
-+	/*
-+	 * An empty mount namespace resets root and pwd, which takes a
-+	 * chrooted caller out of its chroot. Ask for CAP_SYS_CHROOT then,
-+	 * like setns() does.
-+	 */
-+	if ((flags & CLONE_EMPTY_MNTNS) && current_chrooted() &&
-+	    !ns_capable(user_ns, CAP_SYS_CHROOT))
-+		return ERR_PTR(-EPERM);
-+
- 	old = ns->root;
- 
- 	new_ns = alloc_mnt_ns(user_ns, 0);
+ .../devicetree/bindings/clock/qcom,gcc-sm8250.yaml |   13 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |    2 +
+ .../devicetree/bindings/firmware/qcom,scm.yaml     |    1 +
+ .../devicetree/bindings/thermal/qcom-lmh.yaml      |    1 +
+ arch/arm64/boot/dts/qcom/sm7250.dtsi               |  803 +++++++
+ drivers/clk/qcom/Kconfig                           |   10 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/gcc-sm7250.c                      | 2278 ++++++++++++++++++++
+ drivers/thermal/qcom/lmh.c                         |   74 +-
+ include/dt-bindings/clock/qcom,gcc-sm7250.h        |  163 ++
+ 10 files changed, 3327 insertions(+), 19 deletions(-)
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261201-sm7250-f92bbbe58dd9
 
+Best regards,
 -- 
-2.53.0
+Sreeshankar K <sreeshankar0910@gmail.com>
 
