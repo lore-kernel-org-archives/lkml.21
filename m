@@ -1,111 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132689;
-	b=ezxJ5tLfV0xG0HbwqJbJrPQthX3rtT0KEr/AKaAVPQskQQj7K8MwgWkWqRm9dCzvxPrr
-	 LtVqYox0T6o2SdJKxcaf5cnRk80mct0HJ9XPCmGnDpnFRGErJpsl2KxB3WYprxlHfc1Pf
-	 FOSt6Uq2VFn0JMIkMmryqB1m1T3Q7CYWPnYMAYcsjfdeVGlKRy1MkidTsmSOE4zSsmqCM
-	 1uK9KURXehpKthZW572SImxCBM3QiB2zSi589Fg8yiyKgpp9IGVBZ4FiLzN4iYbbnnpqa
-	 w8UMRNdHlJfyZzlBd/VQ8uvGRgTcqa9w1zss4Jo5pTdhFD+bbsxc0mNgmXTrOx27IrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
-	b=ZEQBTNCA9ey/ZetMRinskQcRRNHauIqNkDs8xGSuvRFBdNneLbcKApS4F//suPp077yH
-	 P0put9eee8tm5yfK4fV8dfz0gLdW192zUjkHBwjz1rjdNwNva7WycfPfEVUEkLl+3j/t6
-	 IUgeLwA3IuqYm5flW/lBK2But8Yh8MRRCqMvT3+Bl5/p44fP/8I9BxuZrk4rz0sp2u0S5
-	 RJyijix7uEZyI/MchfjO9e4Oe25ayWcLtjEF5oLN1ekFF6plo4Lm3S+9FaqYRkKWyBat9
-	 ILCebcz1b1RF1s9YG/CCgj62cysi9k9UqRN7SktRXEcwFyOD6sBWYuoQEWr6GvtawCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKN+ZLjT;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796132705;
+	b=WhtBQcZeTXg2qrCQJEdJr/rr1ll7B9E1+37EQ5KRWLhycNW6feXToMuyGKaBE9++HsrE
+	 XZpr5t5LtCEdb2W6G2oPZ3KJyiB8iJPt/0c2T69erX2pJDmVQJMXpvWN1uh2OMfnG/K8W
+	 iWZu4pR6sI/3AQjoY/UMwY0Xis33pbyiQwDAlLQPJ6Q/JeyNs82GwxxKu2ryfEV5u40WJ
+	 aBRJO9nnsdTqVXrvc92s+wbBdLYK5aO/KzKuw6lTbiHHF0C3YB0v2HcntfFwzqs3N5Nih
+	 T9Fc0B4Zu826RWMFpsfw/sBYEPl6njq9mcwgN7iQEHTuGD8gcSIGDRW+78ewFB4WRXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=p8p9nPJMQ19ZgCNiy5n1R4hjuG2gdpx7RvL6UxrKqDY=;
+	b=kpCHl8gnRYYc9GLK3Rg3EwOyrAbiDm4autnu/qHC0W+8qg+DCoqK5K2cQig0SCmbQfUG
+	 +eikuIev0xoTde7nbLIgGiIyxWJw/ybENZ848g/mrISLshFDbfslhlrCIZjMJMny1cIX1
+	 t3salqs+hNLwZuFR3B1SkksN2Bq4DBjdL0AD9bU7xabLCkdy+27nz1XgATOHVIvdChaiA
+	 lx+jhTRghCiHZIZo1nDU/Au+swLpiv5fTcBDPtKuPVVlp2hQzzqnlO9P3GridgyjTzXqw
+	 WuBM4vHTwuj1UUD6sBqOLlpHlbvaLAkNwrREx1+QswxKFX/fEUdEQu4Q0UyRdM+et+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lDXBOTyZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012017.outbound.protection.outlook.com [52.101.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45D3606A33C
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 13:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45D3606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A831606A320;
+	Tue,  1 Dec 2026 13:45:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A831606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKN+ZLjT
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so7505878f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 05:44:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796132687; x=1796737487; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
-        b=TKN+ZLjTiAltNW0X8x1U+S1mYg2ofCyxqWEJgqyP6ClSroQ5Ela66uQjGL+yVCPpsR
-         D6AGlQDyAYBZGayk5cN26LEkMEq5PBZQB4qnTdyKgvry+iDNl8ADsSj3bCb9KcZUGoeK
-         uryfsY4nCeXl0a4H+jfPvo5fo1dPAQ9nExlDrSucnpB0WaESAjcmrQcKXRF7QfoRIiN+
-         7aiLwzNN/Vyzu2MPSY4WhV96CEy6JPmjU/Cvg028FLZ2Jfwn3Wc+jsICP1BrDNgyJXK7
-         ZyimkWAa4wUA1s36yzipR2BWd9BWiZgin9lUlP4Se1tO2BL50cnTmz0qwoHLVJrSeb7K
-         03ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132687; x=1796737487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
-        b=dTgpk+Q0Oc7DFE5LfXzEWGgbpkVn/i6bgdwWQyWvpefmx9lzd5DqKDFGyv44QYeMD8
-         ZQr3toMj0i7nblGHkDjhx6+b/24mJKy3hb1WK/Rj1rDRdn1kk9DUH0RFAhTQse1oBYGZ
-         euDIzjZOPmygMxlgeQwzJSbZVNni3vO0HpkOV+0NzJzEXOPThDJnhhGk6BI2eImaugcM
-         tsIyVE7IwyC1MKdvKLxRO1LaWI1+XEr0rmNgvEHGRt6Ps3vvwb15Grj2jcgG8jyL5rrK
-         ALJUQjIHxU91rZ229s0iQEz6Zris/RdRPf56D+Y5u2qQL/tnmjp+epfzRznJGsvNM7Uo
-         qcsA==
-X-Forwarded-Encrypted: i=1; AL+hErGKMOzRNuDxLX+rg3dCXaLpRVRZLlvxCURmqjJoPGxFi/jmVQhM7WztMVaswoBydkA+UpJNA3vRs5yrBbo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/JgwcVdd1IrlCopWQsdsN9jUKqk4SRzxkwZ6Pq5E3QVWwMjhUa
-	ZgGlBioML7wtVtl4Jqm0uOeJNvzxGQcbG3wcsgX1ebyzAouEiXvB2NI1
-X-Gm-Gg: AZFdTZfSSKiTM1o6s7ozl7IfFYnSRe8XjejsbxUaTaUrOaFOAk0JJJ9D4jYgH+j4uiL
-	JQxelZFGYwfUuTzkPUbaLl6Zgx08I+fZMHp84hp9CfNWPH3DSnam26ZamDxoMV9oL8KZCjfKEz/
-	02yFVYOrHLV/NsBWFniFHWsliKvMUHHoznwKFbHMyaJiEfu27SFMHcEgwqp7Bhpb6nba2HnRi4e
-	vgoZLrePK9F1VUriB5pRKJmtKGBUW99wV77lFuM1V4GrK05vN0IzdBOshpwsDAmMFPEYeITXgPM
-	EFXrgQenTJQVbpowzqMfXApHTfPbba4dcemjU1xR4LIS3L/fj369bMTK3Ri79BL+v5YRRGVaAAP
-	YphvYpBCtd2nyA3uMltny5oppJH4Ep2UeYi5DvuQ4JG5I7aivOHNnfv2dMYKulXW7OiBRozyVjv
-	LUqqkEN5Qk+r67fC5hks65gIX0l7ksR/frIMHfsS/HJQFE/1kOop1Ez5fpjRdOrajpuYMJA9AFz
-	5wNg2g7/XLgVWMEOnhACIAL6/we4AysTXps5e7dhQQ4SNEscm6T0+aBfvpiJzOzcUQ7v7HVacqD
-	4tZjZlMxlruGnv7JocoHJ8Q8qrVx1gaxGR5UrUXTEKSqZqS1cz4l9796bzm82TX20K3kciK1uXH
-	CzJBPimbgmpP12EANBQ==
-X-Received: by 2002:a05:6000:4616:b0:4a8:cf12:6f34 with SMTP id ffacd0b85a97d-4abaab6318fmr71336179f8f.4.1796132686847;
-        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v6 6/6] net: phy: mediatek: add calibration logic for AN7583
-Date: Tue,  1 Dec 2026 14:42:07 +0100
-Message-ID: <20261201134415.137116-7-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201134415.137116-1-ansuelsmth@gmail.com>
-References: <20261201134415.137116-1-ansuelsmth@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lDXBOTyZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V5m0O4UzU6/T+VV6e/nqDUe7erRL2oBBKh4nm/BQZ1hfzStQTtJspOmvUDU40bdn2WQXH7pAs/GjHCgIq7UxjtmJeeZaxoH7Kqu5VVOSWEWJXO2jSOCNo3AyPMd8pA2c7Ub19wxqy6JQYw7Avbrg2UFAsh3sMf9PTk+gaNURXMsHbMCeXMgrELEWQ8Ir7glbIzJfK6ZyiGupjYNVr921tswHBOrnrpZoh5oqTpr1LXcRLnKdm3wF2gr+NvjVk3pxeR2UIAjx3niQKcz9P6JhLHjDbT0/fEjSY0WHWGEN7wERqYJyedG04BbczJmOvDWdBj3jrY9ZP4EP5oqkxeIxxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=p8p9nPJMQ19ZgCNiy5n1R4hjuG2gdpx7RvL6UxrKqDY=;
+ b=JFBpJUVgbHYujRKWuY/B7L3kPIDNnVo4wB5efCH9sO+MWd8c+UzFtuieJn6E8e9Qkft66tcdEM0/SManHv4ZIfxDA6v8sG5OyyUM3TilhOGY+/lbXT3Bc6H3APvnJs7LggqY7F7UoRL0hXBmbLHqlLRExka3nsALhvsvhlh08J7g0LpMyicTdLTeHByo8vm3qm7q8GioXSRtn+avD7kFA4ZyqHaeQ6rvx93phdebIkkA7yrui03cXWq/YvGsPLMoglerfTJJ6RJg04sDEHJ0NbAhgYonB/N+EB1lPYOJRNGT7O3xSGjXmH2g9sj2OR2Nxj3gMpH7S8uAvclCh5YmMQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=p8p9nPJMQ19ZgCNiy5n1R4hjuG2gdpx7RvL6UxrKqDY=;
+ b=lDXBOTyZ1vksK4jhkeDokaZvSa44h3+b6LTUH575JD5FfktZjZpFccXwb0ulmBlTTdJHPOwMacYRStBzROC+rg28r/TMI7YHnJlHMFqD98i1Uu0IEfKMSERSolS4nGUBuAuHJ1lNIGE0Gd4oULREuJiWdHF97Ed72AE+3HZVIUA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by LV1PR12MB123218.namprd12.prod.outlook.com (2603:10b6:408:516::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 13:43:52 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 13:43:52 +0000
+Message-ID: <1970f922-e15d-4982-acc4-2b3f09cf0ecb@amd.com>
+Date: Tue, 1 Dec 2026 14:43:45 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
+To: Philipp Stanner <phasta@kernel.org>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Shahyan Soltani <shahyan.soltani@amd.com>,
+ Ruslan Vagner <rusya92266@gmail.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ Gustavo Padovan <gustavo.padovan@collabora.com>,
+ Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ stable@vger.kernel.org
+References: <20261201091712.716354-2-phasta@kernel.org>
+ <20261201091712.716354-3-phasta@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0062.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ce::19) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,340 +111,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|LV1PR12MB123218:EE_
+X-MS-Office365-Filtering-Correlation-Id: c1a4afab-7613-4823-ff34-08df4fb122dc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|921020|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021123027099003|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|11063799006|5023799004|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	AH5AgSNetlssXuerAItU1QpTRqqZNfdlz68X/ttZyvCm4iL4YQAPvxaqpCEtGU91l/DhMilAKg/fygZCSR6NpmYgGOGwqnEAn3C8FpUHVaGmxZwR2QbxBI0nF7CYPJFu3tkgloOhgfBnzMGfWJtg1OlbI/NSvrrkbDNtVQEr/Yr1aoluLzj5G53kmNUEBYygpq/ZzzPncU2HA24enh9vKrwsclqm/Blz10IbxyBdHOA2Vr0LGJBJYBp/ZeFu4i71L1NDSytHNfkWrz3GKM82KBmB6XsqUd82vtPvJO4OaCGU0Gv/L3BsXwMn0tmJG3udaQEubejV99PuI5bYb96h4MmiO+zWwSEo13ESk2jQSiFp7QY1O99OF7TuKkHJGzbEo0Oy1/yE3AJHNcfEo8VovYNAGxzz9YyQDUwm2/4wWlO2HZAdZ/bKTJyLjLCpvPxipGp32/yyGSPSgfqo+OE8o7o21psN7xSigLueN1YN/NG+iiVnPIXJLJnF/ac3TLYfHeVI5Z4bCGNu1GiUAvM/KlI9wvlUyXZHOEkB3Y7HYpasrrYkNQhhxFG0o+iGMJhRHFZQ4w2CE6BS/q1TzOe3NuK8iHsM1AgC6nel2r3TOTcI6SEiB9EDyEqUcxvyuSvQuAzMRA5zsJPB680P3P7DV2FbvyADalIflokwBlfxpPm0E7KjVrUtrP67PS2vr+iP1qbuXbVY+BimofQvH4A3dQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(921020)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(5023799004)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TjlWWmdHa1Y2bEluazdhVTRHOE40TUs3RXZSYUlJZlNXVCtYNlZ1RzQyeEZZ?=
+ =?utf-8?B?ZitWdGtvcSt3KzlWYkgrckRIbFJ4U1V0R0xFdGpadUx6VEVwU3pzMzltaVZu?=
+ =?utf-8?B?L2d4Q21qcFBqdTRLQ3llUjFmMjF2VFdOanprcnVWTHE3aWpPL2o5a1A3OWQ2?=
+ =?utf-8?B?S0xoRHBjV1YyMjlINWZLSjRUbXpZS05wbmRBSDlZOTBUV3hGemVxYVhLeC9a?=
+ =?utf-8?B?bmlHWFFiQytoelgwcVUwaWx5RnRlcDJqdlZnOHpoWi9pSWYxSHNSZEFsRTZK?=
+ =?utf-8?B?NXNsb1h3bGNXcjdoamVmZURqait5aytCYXc1SGJ2dlFGWkFNSnY3bnhnbkhP?=
+ =?utf-8?B?YTE5MFE3ZW5OdzNyZVZ0TG9QUGt0Nld4TVJCVGd2WkhpdE5UUks5S1dsTzhr?=
+ =?utf-8?B?NEVCRlQrb3RtbFFTUXB1WE85S1NHTzZycVdzZjVsTXdFZHlQT01zSDRMdTNV?=
+ =?utf-8?B?R2d3MGFJY0g1a1NCRzBmU21DeEl3ZTdGSFliZmZhZXFVaGl5Vk1NYy83cGVR?=
+ =?utf-8?B?WXRZK0xRV2VEYnJkdUNleXFveEUyV09ENHVxeHRkdUk5VWwvYTdNVUI2aitl?=
+ =?utf-8?B?V1d6NUJTMkp6UkVpa2VITmJtbnAwSklPU2dCMHU3Mm0wT1RaMnVhbG9JNUly?=
+ =?utf-8?B?RTZ3VGVRVTFHWXp6QWt0V09WSWxzVnJCVlU2bTFHTjFKM0NLYU9QbExQRXda?=
+ =?utf-8?B?ZUNrNjcxaWN3bEtkL1VRNVhWNlE4YzdySU9seThqS2NVR0krMVk5VkN1UE5I?=
+ =?utf-8?B?UFBJalhOZWJlelJjVVR3WVRHcXFvWlY5RDVudEpjcTVBQXY2bWFQak5sazVW?=
+ =?utf-8?B?ZURiaTNMZ0NRSDI2MnRUbTZUZ0creVZzMWtJejc5YVVINFU4MGliWHp2ZUY0?=
+ =?utf-8?B?KzJrZ2JycU5ZSGszNXlOTkxHQ25tL3ZReGQ5OWVoNUQyUmxQS3ZORFlVS0NX?=
+ =?utf-8?B?SzVVelI1a0h4N2xuRUJVSEhtR3pvQmJ5U29xNjEwa0x2WDBnMk96SnYwNjk0?=
+ =?utf-8?B?VFdvbmlxQkpPM21SbUN4Qk40NzhrR3ZmVnQ5R2k5YUxCY0lROHZEZE53YzB5?=
+ =?utf-8?B?TXNqNWxqKy8yZGNIT0JYakVNZ1Nqcm5yQ3g2SHRNOTNGeWYvU2xyZC9OWVQz?=
+ =?utf-8?B?Z055OU1jRzRrT0VyR1BRZDMyS1luQk44U1laaDJhMnJ0RERKUTJuUUNUM3cz?=
+ =?utf-8?B?dGVaMmtGZ3UzU0hMZ1ZnTHN5cjNNYWpsQitaVWM3ZlpwbzhGVWFER0ZpQXVE?=
+ =?utf-8?B?d3d2aEdPS3VLK2lGZ3FnYzZmdHoxL1pYcXd6c21ZVEVmV0d4akpxYlUzZGZP?=
+ =?utf-8?B?azdFQzB1ZDc1MWUydlY5c1hmRXI4T040cFY4QWdwYlZMVDJFUEhlT0Zjajl6?=
+ =?utf-8?B?RG96Nm1FejJTNEhxeGg5b2FYQlNQeCt1ZUU4MTZvdS9Pb1REVDFLeXhOcHdr?=
+ =?utf-8?B?MXlvbzBweklkNGVsbkk2QzRmOUx4TVYwd3BPem9sTG9wUWJReFhqd1ZBUTIy?=
+ =?utf-8?B?ZENoaTBYcG5yYURjSTV3L2RkVmFYR1ZySWZmWXo4ajFTMVpSUWRQaGJSZWhv?=
+ =?utf-8?B?ZjNQeHZBSlpnV1dValIrTk1JZ0V1VHAzb2hmNld0N3lvd3RIZXNUdENWSnJ4?=
+ =?utf-8?B?cE9YeS9KYkdGT29nSVBZN2FtVWE0d1ZnakRWMkR2NUZHSEZsZ0JQVG8yOVkx?=
+ =?utf-8?B?VjNSQ1ppbEJOWlBuYURFME83RkIvUDVJMlNoaEJncEpMdDZqUTJtcGNEcElq?=
+ =?utf-8?B?QzlTVTJPbGpKeG5zUGRGU1MzUDRiSHZCTnJNbGR5VXY3K2Q4bDUxYVdteVNP?=
+ =?utf-8?B?RWZsRWIzMnFCMWhmaVY1bkdpc2Y2WUdoR1hUUy9acG5qUnJuRjRaZ0cyNTls?=
+ =?utf-8?B?T2l4MnM5M0ltL1NVaXdyU0pVNXFhbHJwYndWdmJSSm0rZFNubENsNHkzbU5s?=
+ =?utf-8?B?STJBcWsxTytRcnBCQXNHZlpmVDZoaWo3eEFSTUFCTjRFQ1RkMUtaejkweTZ6?=
+ =?utf-8?B?dEtsTmd0SlRDMXlaYS9xTHpsRWN6em5STDh3a1BJd0dqN0V1dUJBUXM2cmdq?=
+ =?utf-8?B?djBDTHJEanQzVFRRRit1QWlLemJhallLSHVvK3ZxNmF0R2JyMmNVS2FzMmZz?=
+ =?utf-8?B?c3M4d0I2N2RBZmk4OXhrZ0U0R3dvRXQvdmIxQ0pHMlAySkhIUjBwalowN2tT?=
+ =?utf-8?B?UkJqSi9SYXM2VEhTT3ZkMzhHcmxqcm1MUWU2OFVNY05oU2ZISHBkK0tCSk1F?=
+ =?utf-8?B?aGM1bmJsR1NJK21QR29lSG9VOFYrMHUyUGZ1WHppcysxS0xQVkU1YTdtQTBK?=
+ =?utf-8?Q?WTl7e/2KFDJUDtxtYR?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c1a4afab-7613-4823-ff34-08df4fb122dc
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:43:52.4914
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mZuUJdtd1ASWm/FYfAoe8y9r9IN4OhzMx8ZUcxHV28HYUbaQV17K7hUCS0AERns3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB123218
 
-Similar to Airoha AN7581 Switch PHY also the Airoha AN7583 SoC
-requires dedicated calibration and tuneup to make EEE correctly work.
+On 12/1/26 10:17, Philipp Stanner wrote:
+> fence timestamps can be written and read without any memory ordering
+> since, presumably, forever. This can cause real bugs for parties whose
+> algorithms depend on valid timestamp values.
+> 
+> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+> to be read as true before the union containing the timestamp actually
+> gets the timestamp set. Thus, a reader could interpret the list-head in
+> the union as a timestamp value by accident.
+> 
+> So currently, both direct users of dma_fence_timestamp() and parties
+> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+> which is especially likely to produce bugs on weakly ordered
+> architectures.
+> 
+> Fix the problem for now by adding appropriate memory barriers to ensure
+> ordering.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+> Signed-off-by: Philipp Stanner <phasta@kernel.org>
 
-Airoha AN7583 differ from AN7581 by having a dedicated table for
-calibration and additional EEE logic tuneup.
+Reviewed-by: Christian König <christian.koenig@amd.com>
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/phy/mediatek/airoha-ge-soc.c | 252 ++++++++++++++++++++++-
- drivers/net/phy/mediatek/mtk.h           |   1 +
- 2 files changed, 251 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
-index 9a9dc59611d7..ef2e66bd22ec 100644
---- a/drivers/net/phy/mediatek/airoha-ge-soc.c
-+++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
-@@ -160,6 +160,106 @@ static u8 an7581_zcal_to_r45ohm[64] = {
- 	 52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
- };
- 
-+/*
-+ * 2 chip revision
-+ * TXMR or discrete
-+ * 2 MDI type
-+ * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
-+ * 4 PHY
-+ */
-+static int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
-+	[DISCRETE] = {
-+		[MDI_0R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 4, 4, 4, 4 },
-+			[R50_B] = { 4, 4, 4, 4 },
-+			[R50_C] = { 6, 6, 6, 6 },
-+			[R50_D] = { 4, 4, 4, 4 },
-+		},
-+		[MDI_5R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 0, 0, 0, 0 },
-+			[R50_B] = { 0, 0, 0, 0 },
-+			[R50_C] = { 0, 0, 0, 0 },
-+			[R50_D] = { 0, 0, 0, 0 },
-+		},
-+	},
-+	[TXMR] = {
-+		[MDI_0R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 4, 4, 0, 0 },
-+			[R50_B] = { 4, 4, 0, 0 },
-+			[R50_C] = { 5, 5, 3, 4 },
-+			[R50_D] = { 4, 4, 4, 0 },
-+		},
-+		[MDI_5R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { -4, -4, -4, -4 },
-+			[R50_B] = { -4, -4, -4, -4 },
-+			[R50_C] = { -2, -2, -2, -2 },
-+			[R50_D] = { -3, -3, -2, -2 },
-+		},
-+	},
-+};
-+
-+static u8 an7583_zcal_to_r50ohm_0R[64] = {
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
-+	127, 127, 127, 122, 118, 114, 110, 106, 102,  98,  96,  92,  88,  85,  82,  80,
-+	 76,  72,  70,  68,  64,  62,  60,  57,  55,  52,  50,  48,  46,  44,  41,  40,
-+	 38,  36,  33,  32,  30,  28,  26,  24,  24,  22,  20,  18,  16,  16,  14,  12,
-+};
-+
-+static u8 an7583_zcal_to_r50ohm_5R[64] = {
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 124, 120, 116, 112, 110, 106, 102,
-+	 99,  96,  93,  90,  88,  84,  81,  79,  76,  73,  71,  68,  66,  64,  61,  59,
-+	 56,  54,  52,  50,  48,  46,  44,  42,  40,  39,  37,  36,  33,  32,  31,  29,
-+};
-+
- /* One calibration cycle consists of:
-  * 1.Set DA_CALIN_FLAG high to start calibration. Keep it high
-  *   until AD_CAL_COMP is ready to output calibration result.
-@@ -894,7 +994,9 @@ static int airoha_rx_offset_cal_sw(struct phy_device *phydev)
- 	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x100, 0x0);
- 	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1000);
- 
--	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x1);
-+	if (phydev->drv->phy_id == AIROHA_GPHY_ID_AN7581)
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1,
-+			      MTK_PHY_RG_ANA_CAL_RG6, 0x1);
- 
- 	phy_package_unlock(phydev);
- 
-@@ -1012,6 +1114,7 @@ static int airoha_phy_calib(struct phy_device *phydev)
- static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- {
- 	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	int reg_271, reg_269, reg_26f;
- 	u8 phy_offset;
- 	u16 bmcr_tmp;
- 	int oldpage;
-@@ -1021,6 +1124,18 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- 
- 	phy_offset = phy_package_offset(phydev);
- 
-+	reg_271 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x271);
-+	if (reg_271 < 0)
-+		return reg_271;
-+
-+	reg_269 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x269);
-+	if (reg_269 < 0)
-+		return reg_269;
-+
-+	reg_26f = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x26f);
-+	if (reg_26f < 0)
-+		return reg_26f;
-+
- 	/* Force 1G full duplex for calibration */
- 	bmcr_tmp = phy_read(phydev, MII_BMCR);
- 	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-@@ -1134,6 +1249,14 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- 			FIELD_PREP(GENMASK(7, 2), 0x0));
- 	phy_restore_page(phydev, oldpage, 0);
- 
-+	/* Restore the fields changed for transformer detection. */
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x271, GENMASK(4, 0),
-+		       reg_271 & GENMASK(4, 0));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x269, GENMASK(15, 12),
-+		       reg_269 & GENMASK(15, 12));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x26f, GENMASK(14, 12),
-+		       reg_26f & GENMASK(14, 12));
-+
- 	/* Restore BMCR */
- 	phy_write(phydev, MII_BMCR, bmcr_tmp);
- 
-@@ -1687,10 +1810,133 @@ static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
- 			      MTK_PHY_LED_ON_POLARITY, val);
- }
- 
-+static int an7583_phy_package_config_init_once(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+
-+	/* FIXME: Read SoC MDI Resister Type if available or default to 5R */
-+	shared->mdi_resister_type = MDI_5R;
-+
-+	if (shared->mdi_resister_type == MDI_0R)
-+		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_0R;
-+	if (shared->mdi_resister_type == MDI_5R)
-+		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_5R;
-+	shared->tx_amp_compensation_tbl = &an7583_tx_amp_compensation_tbl;
-+
-+	return 0;
-+}
-+
- static int an7583_phy_config_init(struct phy_device *phydev)
- {
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	u8 phy_offset;
-+	int ret;
-+
- 	/* BMCR_PDOWN is enabled by default */
--	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-+	phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-+
-+	phy_offset = phy_package_offset(phydev);
-+
-+	if (phy_package_init_once(phydev)) {
-+		ret = an7583_phy_package_config_init_once(phydev);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = airoha_phy_calib(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_auto_select_transformer(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_tx_amp_compensation(phydev);
-+	if (ret)
-+		return ret;
-+
-+	/* Enable Idle Mode Power Setting */
-+	if (phy_offset == 0) {
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07F1);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x703, 0x3111);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x3C24);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x701, 0x1023);
-+	}
-+
-+	if (shared->transformer_type[phy_offset] == TXMR) {
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0881);
-+
-+		if (shared->mdi_resister_type == MDI_5R)
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+		else
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0200);
-+	} else {
-+		if (shared->mdi_resister_type == MDI_5R) {
-+			/* RX setting for 5R_TXMR before AN setting */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x6666);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0003);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0006);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-+			/* 100M sharp */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c8);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-+		} else {
-+			/* 100M sharp */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0195);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c3);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0010);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-+		}
-+	}
-+
-+	/* RX Setting */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-+
-+	/* EEE setting */
-+	phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
-+
-+	/* 10M settings */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-+
-+	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_3, 0x14, 0x190);
-+	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_1, 0x14, 0x3a18);
-+
-+	phy_write(phydev, 0x9, 0x0600);
-+
-+	/* EEE keep only Pair A ON */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x630, 0x006E);
-+
-+	return 0;
- }
- 
- static int en7528_phy_config_init(struct phy_device *phydev)
-@@ -1746,6 +1992,8 @@ static struct phy_driver mtk_socphy_driver[] = {
- 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
- 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
- 		.led_polarity_set = an7581_phy_led_polarity_set,
-+		.read_page	= mtk_phy_read_page,
-+		.write_page	= mtk_phy_write_page,
- 	},
- };
- 
-diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
-index bc46646a95fd..608e5e3d754f 100644
---- a/drivers/net/phy/mediatek/mtk.h
-+++ b/drivers/net/phy/mediatek/mtk.h
-@@ -13,6 +13,7 @@
- 
- #define MTK_EXT_PAGE_ACCESS			0x1f
- #define MTK_PHY_PAGE_EXTENDED_1			0x0001
-+#define MTK_PHY_PAGE_EXTENDED_3			0x0003
- #define MTK_PHY_PAGE_STANDARD			0x0000
- #define MTK_PHY_PAGE_EXTENDED_52B5		0x52b5
- 
--- 
-2.55.0
+> ---
+>  drivers/dma-buf/dma-fence.c | 9 +++++++++
+>  include/linux/dma-fence.h   | 6 +++++-
+>  2 files changed, 14 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
+> index bd58688b81a7..ccb8258690f7 100644
+> --- a/drivers/dma-buf/dma-fence.c
+> +++ b/drivers/dma-buf/dma-fence.c
+> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
+>  	list_replace(&fence->cb_list, &cb_list);
+>  
+>  	fence->timestamp = timestamp;
+> +	/*
+> +	 * TODO:
+> +	 * This is a (temporary?) fix to prevent misordering until we can
+> +	 * completely remove the TIMESTAMP bit.
+> +	 *
+> +	 * The counterpart of this barrier is the test_bit_acquire() in
+> +	 * dma_fence_timestamp().
+> +	 */
+> +	smp_mb__before_atomic();
+>  	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
+>  
+>  	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
+> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
+> index 64330bf52561..fcfdf302f1d9 100644
+> --- a/include/linux/dma-fence.h
+> +++ b/include/linux/dma-fence.h
+> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
+>  	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+>  		return ktime_get();
+>  
+> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+> +	/*
+> +	 * The test_bit_acquire() calls order against the
+> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
+> +	 */
+> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+>  		cpu_relax();
+>  
+>  	return fence->timestamp;
 
