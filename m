@@ -1,68 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144013;
-	b=XNHoORYycsUcPS19PaDg70pbq04B5t3GyC8Dblt+X6loIIj5WGZKKBvsBZxcuExr6wfy
-	 1BkHJy6jcyCXjvYC7BHN8JisrMtpdjQH36hUoPu9c3lArndu3oU/hwMIf14YyDtRvplt0
-	 xJpWDQgb0He9+p8ZlMG48ixZfvGBSGYjCYqQZ+mIJPvtk/26jzGvUYjbi5g1p3sLvoh7Y
-	 QbBUMncQYAbuHiqmO2zV16fyzgr5vNeEJf66AqwVycVzCvWTYkh4ySjaj2mTqyLdTUEaI
-	 KdNtrhP1v75Ex+n/02Rv4QZoZmEswoylN0VeGvPGoagLvWFOtvBEX0vTv9zbQKfa+og==
+	t=1796144015;
+	b=Im5dQwqA5XCApiMZV73UzFxWAI9SHYvMvFKV6fyDl47SWi65wYSssxbl6sqiU9w9polU
+	 hBb8XU6MykNlnU7ARDb3i0n4Q0nqfM/kqO5XDz7feKgmuPoJRy+ZBeUE1S/cuqLvtQsIY
+	 N9v4HTMblNKCvONjldznlLPdN5TIFvKB/puufBXWEvEqWBQ5A2IcK7kBf1oIpHJB0ww7E
+	 nneDDDfsnTTk/lYQtLqynvXLntcFZqqZDrbLfa0sPoPkJXN8YDS1wro1hLDkJEdfQjhj/
+	 oHWQK0GfuZJmkBJqxKz+DtHtW1joh6N4QoUa4d2W8BIzmT3azA6tDg/gNlFPvxpE7fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144013;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144015;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ule5IkgDm6xkF1d89X6lGkBiee8s7ejPCOGM+33FhWc=;
-	b=GIyAXVcgYOjqKEJQ8WCKSQ60nXnnWU87xETL4O3kvSryK5xvtfTIwMLn6fdelX4U2Rez
-	 qMvtUSpafcx477N9Vc0vQ53DLGp5S/uaIhxxV9sPX7fl96Uqxb2LTyNo9ABu0+rD8XQ/N
-	 UYAW7lpE3riGFKZuH0MOU1jvy8/cdlayBhKC++c+KB7Adn1P/Xskm2Bx3Mm9SKSuIh4J7
-	 qWvRaTqhBIS0Kf3CQwqyghPnRX86IvVIy6jXhkr49UBaEXKTSqyG2Vu8bF7aT8pVPvEh/
-	 3UZ3y2iiEtZaa/CyeXuq/q4p90MdEWPfpnS4BaIrwct7zcqTLp9/bnJrS1KkbxtBuZQ==
+	bh=CPIxIH8gIgH0cLJOqbH1LTtUVhhQLV7Ie6KIEZst3S4=;
+	b=PIaRKrrMVCPdoicb5zupvPO3nIOan0mqDjANlX9ehC3q5iF6Jdzy36gdJJttqMrQTl0M
+	 N17dx4RiBelaL11sytiJ6P2D5LhYxK+Xw3XRiJc+YiSNaxWePPsXErkGeyRr+ETa8KBrP
+	 klyvzlrPRM1/OE9j16ldJPmUsBKLaiKpRraz37wszixA9/sHJcJ46YuKKQGP0U/AVcewc
+	 TbT91c3UFryelC5eWOPLbIIWOyvCBgYe4q51mSXUl1rDlwzF8QLnebF/rwoUnOprTnEpr
+	 OMBdHxq3vrCbrDyH+kxtiUMWgYrOpjrEEiqD4xn2rmzsBBmdj/XpoMeK+jbx/TuLl3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2iCj3qr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qCTX5WGN;
+	arc=none smtp.remote-ip=95.215.58.121
+Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E600606A320;
-	Tue,  1 Dec 2026 16:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BA1606A329
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 16:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BA1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2iCj3qr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1351F000C1;
-	Tue,  1 Dec 2026 16:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144012;
-	bh=ule5IkgDm6xkF1d89X6lGkBiee8s7ejPCOGM+33FhWc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2iCj3qruyNjpKKeFHyivBKo10MPeOEO0rDksL0c0pLH3vA34QQbJAlUw9cnw8x8Z
-	 +tAQZdL5SMVcMYdcTqabd283bhCGT/VEt58ldze/eKmG8w4oEas3jnpvV4AfZqWr9J
-	 hKltHYuHqQJSr2tUBEwp9k3X1SVk/fvue4X7go8ccSbH2RT87uJkE6GN767AD43EI2
-	 bZuZvwZL1rMONhoG6HmTCdmelqe10noA5/JrVx9qdLtbINL7WRfcDNXkL4YLMMuCky
-	 hOzeFiAb8eTlWL8EQxuIdiHM8RrmMsUXSrEjhFhnTrDOBrkjRhDnOIQW62xUtSPm16
-	 454yqsAx3T4Fg==
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Oleksii Moisieiev <oleksii_moisieiev@epam.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Dhruva Gole <d-gole@ti.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>
-Cc: Sudeep Holla <sudeep.holla@arm.com>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qCTX5WGN
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yOWkNG/+5XxOHHfAlwQLSTNmsxB24E36XuGhlGUpvIU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796144012; v=1; x=1796748812;
+ b=qCTX5WGN4YkoCvtAuw8bM7ydRGUNdYNXcAvqaAdqsau+U2e60td4EF/t4vG7Jdv5p1uMnk+1
+ JOmzPpXgLPDMQQL6hPM4YKbZaNjYvshD6afOx0vPuPBqZ//c6CATp+SoEFHkLTtiJDlZS6Ag9Os
+ OiaNVFA8F14B9afnqZ9pLlcs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f2bb75d421b9eb01;
+	Tue, 01 Dec 2026 16:53:32 +0000
+X-Mizu-Trace-ID: f2bb75d421b9eb01
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 00/10] pinctrl: scmi: fixes and GPIO function support
-Date: Tue,  1 Dec 2026 16:53:26 +0000
-Message-ID: <179614363809.2688278.17056266633897922894.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
-References: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH rtw-next v16 2/3] wifi: rtw88: support channel switch in AP mode
+Date: Tue,  1 Dec 2026 17:53:31 +0100
+Message-ID: <179614397914.541347.2058941307456321622@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201080842.1733777-3-mehmet.fide@gmail.com>
+References: <20261201080842.1733777-1-mehmet.fide@gmail.com> <20261201080842.1733777-3-mehmet.fide@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,30 +70,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-From: Sudeep Holla <sudeep.holla@arm.com>
+Hi Mehmet,
 
-On Mon, 23 Nov 2026 16:21:22 +0100, Clément Le Goffic wrote:
-> Fixes first: a setting the platform reports off read as set, a drive
-> strength in milliamperes that is not exact was truncated on get and
-> could overflow on set, the protocol layer read past a
-> PINCTRL_LIST_ASSOCIATIONS reply larger than its receive buffer, and the
-> pins of pin-only functions were registered as groups. Then the drive
-> strength conversion uses MICRO / MILLI.
-> 
-> [...]
+Thanks for the v16. I think the calibration still needs two changes.
 
-Applied to sudeep.holla/linux (for-next/scmi-pinmux), thanks!
+On December 1, 2026 9:08:40 AM GMT+01:00, Mehmet Fide
+<mehmet.fide@gmail.com> wrote:
 
-[03/10] firmware: arm_scmi: stop reading past PINCTRL_LIST_ASSOCIATIONS replies
-        https://git.kernel.org/sudeep.holla/c/6dd481d5db0d
-[04/10] firmware: arm_scmi: report the pin-only and GPIO flags of functions
-        https://git.kernel.org/sudeep.holla/c/abe34cb926a0
-[09/10] firmware: arm_scmi: add an operation to set the function of a single pin
-        https://git.kernel.org/sudeep.holla/c/19d67bee3e11
--- 
-Regards,
-Sudeep
+> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
 
+[ ... ]
+
+> -	if (changed & IEEE80211_CONF_CHANGE_CHANNEL)
+> +	if (changed & IEEE80211_CONF_CHANGE_CHANNEL) {
+>  		rtw_set_channel(rtwdev);
+> +		if (rtw_fw_csa_active(rtwdev) && chip->ops->switch_calibration)
+> +			chip->ops->switch_calibration(rtwdev);
+> +	}
+
+As far as I can see, a count of 0 or 1 still skips IQK. mac80211
+finalizes directly, without the beacon notification that sets csa.vif,
+so rtw_fw_csa_active() is false here.
+
+A user can reach this with a normal hostapd_cli chan_switch request
+using count 1.
+
+I think we should cover the immediate switch path too.
+
+[ ... ]
+
+> diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
+
+[ ... ]
+
+>  	hw->wiphy->flags |= WIPHY_FLAG_SUPPORTS_TDLS |
+> -			    WIPHY_FLAG_TDLS_EXTERNAL_SETUP;
+> +			    WIPHY_FLAG_TDLS_EXTERNAL_SETUP |
+> +			    WIPHY_FLAG_HAS_CHANNEL_SWITCH;
+
+I think RTL8812AU still misses its channel specific setup.
+rtw8812a_phy_calibration() selects different AGC tables for channels
+36 through 64 and for channels 100 and above.
+
+A user can hit this with a normal switch, e.g. from channel 36 to 149,
+where both channels are permitted.
+
+That leaves the low channel table in use. rtw88xxa_set_channel() and the
+watchdog's IQK path do not load the other table, and this chip has no
+switch_calibration callback.
+
+We should cover that chip's channel specific setup too.
+
+Best regards,
+Luka Gejak
