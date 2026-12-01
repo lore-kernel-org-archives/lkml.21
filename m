@@ -1,53 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126876;
-	b=L2LiBQD10riaT2xFhid3MsUYcIRiLMk2mJWOEfOFEwyx6E6DkDQVCyr1yDgzKHgm6pmY
-	 cW8qmj6gpP7VJDq44G13JM5q4eej0CMhkq8XXwqMNiT9QRI4jXsl1Fjg9lgnK0kSfvM12
-	 Y5pajr+iCxNtXsVXdsw+MBFV3tUWRFq8HyBdXm3p9riZlWHlw7YC0TwioHq46mWSf0nty
-	 rwYI6+40BfezUETsTwsscHAON8WhdU2fLN5TVZcEny8iKycWKPPHv02RVs6rLO3KOC9+U
-	 ZYve6pSpJd781UkGlhG55ox9blPfgXtbp8IsW3Y5fOjNE1tTIxEF3lc2ghcvcCfU+4Q==
+	t=1796126904;
+	b=hQftWiIDLc6RnSUq1IvlQSmCPgpT72JdfvBSAnR3+jS+coIJnA5kvZguiq3jjEDZaGYr
+	 2uwob3eBTBFskRefMqSp1yChHXOPyNeMM1Ij10XQMEsOG1ByUI/HtG0ll4JexNuVw+wXy
+	 TMh+NwgdpBfRwY/1WtfAapCniiw2LIgBREA2+1uXENRgfHLXJGQ2uM8f5HdxKiue2W3l2
+	 QNHJs00PcmC7xmtYzZyuo5MD5c8reT82bRpd4h4naIMWQ4L+cnUbLlISylsBCcUGdsyID
+	 X3FPFp4PydVQkoBjqFsL2lEwp5RYUV3ZQb8D4JQvbi5TeLeUZ3DD+GNAo8tFVmgLWOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126876;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=3N5eQ2t0h5JYVDqv6ZtuFiIjTxsSX2bFFhPyV2aNxyM=;
-	b=mzMn17wR5UvytXriDNTX1DfGIzVWSvrDOv19nExoOnOzDZBNUOGfpwdBp6IXJAgrCITQ
-	 uvvMA65LQOhixtRs4qrCrviN+l2aFtfA63g6UxxrrKtPNymDuyq5PaoCen2pjc4e09E5i
-	 K87MGVKjCteHIViheqPv5LYY5k3MKCcuQgg5G/0B0TD/DhgY19EH6WImyi2JXlX728oIs
-	 jSBJAYPZilrRE4WsjEqjzBbiAhE97qUOR7cSp3cPN/BdCaTB02GC7rn3lFcDz6mC3ub6e
-	 e7Vzs4JPVTt345avBSGnBW2Z43QsKNMLYZ+2qkVqwh3Ttf+FKMYy6AywPlnvaNq3LNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126904;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
+	b=OHMWyExq6b+K5YhINeqE8eB5edAfliodNe2YHlN4dVxeiygkL1tiJ6jgk38S4Qye9Tdf
+	 sTMyVwLPO6E3XIL71DFtVfP9hBISSN6elEwZN8Y2LgcKJGJSIrsRQvs70N6ft1Hyv9quD
+	 jJFWngU0soxu5LPytqdybpfWYzeWtXhO0Nueu0mnpmVmgY8k2PEy4n1d1W3sasqrbv/tQ
+	 DX6v4XetPEGnpbf97+CJwqKOfg/RGnuTaCLDU12iSuBvG1Ve2Vx0L6BwskudNvf3da2wi
+	 M05b7GrG6eFq1MPWDmXbl4tZaeQa8b2Zcys4M5Yp1XIZKIHon16F7XYecu5ZN6fJf2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLC1KodK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT;
+	arc=none smtp.remote-ip=91.218.175.50
+Received: from mta0.migadu.com (out-50.mta0.migadu.com [91.218.175.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B27E606A31A;
-	Tue,  1 Dec 2026 12:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B16606A325
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:08:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B16606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLC1KodK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F7451F00898;
-	Tue,  1 Dec 2026 12:07:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126876;
-	bh=3N5eQ2t0h5JYVDqv6ZtuFiIjTxsSX2bFFhPyV2aNxyM=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=lLC1KodKwFSh8s4iBFlTpCx58P735U3ZkPv8HnsHZk3coS/eawatM29KOIik2Gee/
-	 opZQUmHU6tbvjzddtIROJ6Z7bUhGcyhvKTSnTLTkib3Zwyw6CdoO97H6S0k8PBfid7
-	 i6dvdFriL9yPsToZ6c8GxNaQInzxyziGWk7BTXbd8KBkNwNtUcbQnhq428FntU0+k2
-	 7R7NsWbOD8KyqdbZR92CtsgYXTJfzd93exVvw5G9ii5fJLNH1okJW5GpP/jwvdCf0z
-	 I+7hvnpgeJsQFm/ssdXYfMTJKB5bBrOWteIzdz5S3/AIByrtko6MZmRcwJzI6S/v/A
-	 +SUhY8MW6o6XQ==
-Date: Tue, 1 Dec 2026 13:07:53 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Jonah Dybas <jonah.w.dybas@protonmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: asus: add support for the GL553VW keyboard
-In-Reply-To: <20261030-gl553vw-kbd-v1-1-cbbd88493511@protonmail.com>
-Message-ID: <5or29442-q942-s4q7-r8rp-6276n13n44o6@xreary.bet>
-References: <20261030-gl553vw-kbd-v1-1-cbbd88493511@protonmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796126901; v=1; x=1796731701;
+ b=Tpv5ZSfTQYfVgumL4fropECrh1I8TvKIPvG83eytKXHvuYrpgccq9Pnjr4+TMFBjQxN2Sn4P
+ TRFoMBRoPOgPLc1zfT71wbUeiVpY2JpFYwhZarTrixAV68pTRgt8yeLTBsot3J4POSMcbokXaPV
+ 1yzpb/2aPy44S8EGtqPR3vNo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4524d661c07dba2b;
+	Tue, 01 Dec 2026 12:08:20 +0000
+X-Mizu-Trace-ID: 4524d661c07dba2b
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,50 +57,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 07/21] hugetlbfs: don't zero poisoned pages in a hole
+ punch
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
+Date: Tue, 1 Dec 2026 20:07:46 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>,
+ Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>,
+ Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Wanpeng Li <liwanp@linux.vnet.ibm.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>,
+ Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>,
+ linux-doc@vger.kernel.org,
+ stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <97F45CC1-8AAC-44F6-8EB2-33BA4822FF20@linux.dev>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On Fri, 30 Oct 2026, Jonah Dybas via B4 Relay wrote:
 
-> From: Jonah Dybas <jonah.w.dybas@protonmail.com>
-> 
-> The built-in keyboard of the ASUS GL553VW (ITE Device(8910),
-> USB 0b05:8176) is handled by hid-generic, so its backlight cannot be
-> controlled and the Fn+F3 and Fn+F4 backlight keys arrive as plain F3
-> and F4.
-> 
-> The laptop's BIOS (306) offers no working WMI path either. DSTS for
-> ASUS_WMI_DEVID_KBD_BACKLIGHT always returns 0x8000 and the related
-> DEVS handler is an empty stub, so asus-wmi never registers
-> asus::kbd_backlight on its own.
-> 
-> The keyboard does implement the vendor interface used by other ROG
-> keyboards (usage page 0xff31, report 0x5a). After the "ASUS Tech.Inc."
-> handshake it reports backlight support in the functions query and
-> accepts "5a ba c5 c4 <level>" to set the brightness (0-3). The
-> backlight keys are reported on the same report:
-> 
->   5a c5 -> Fn+F3 (backlight down)
->   5a c4 -> Fn+F4 (backlight up)
-> 
-> Add the device ID with QUIRK_USE_KBD_BACKLIGHT |
-> QUIRK_ROG_NKEY_KEYBOARD.
-> 
-> Tested on a GL553VW (BIOS 306) by binding the keyboard to hid-asus
-> with these quirks through new_id on a 7.0-based kernel. The keyboard
-> backlight (asus::kbd_backlight) is registered through the asus-wmi
-> listener and can be changed from sysfs and the desktop. Fn+F3/Fn+F4
-> adjust it, and the level is restored after suspend/resume.
-> 
-> The investigation, this change and a first draft of this changelog
-> were produced with the help of Claude Code (Claude Opus 5.5), then
-> reviewed and tested on the hardware above.
-> 
-> Signed-off-by: Jonah Dybas <jonah.w.dybas@protonmail.com>
 
-Applied, thanks.
+> On Nov 26, 2026, at 06:33, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+> must not access its poisoned pages.
+>=20
+> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+> unaligned hole punch without checking for poison, which can cause
+> issues like machine-checks.
+>=20
+> Let's fix it by simply not zeroing poisoned folios. We don't really =
+care
+> about their content: the folio can no longer be mapped, and read() =
+only
+> returns data up to the first poisoned page.
+>=20
+> Only zeroing the pages that are not poisoned would need more thought, =
+as
+> we cannot reliably identify the poisoned pages; that is future work.
+>=20
+> Note that a folio that gets poisoned concurrently, after we checked =
+it,
+> can still be zeroed, and sync'ing with memory failure handling is also
+> left as future work.
+>=20
+> This has low urgency, as it requires a hole punch on a poisoned folio.
+>=20
+> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from =
+pagecache")
+> Cc: <stable@vger.kernel.org>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
--- 
-Jiri Kosina
-SUSE Labs
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+Thanks.
 
