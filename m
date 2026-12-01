@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148064;
-	b=I5cP+DrgdAMexiFa4uFnlkPFZTwW4w+67fplw+WBWepi0bS8HovuPIqGQE5Q0cZqgRO7
-	 9VTDIABjfrkpDDTD8C8gYKQsi6PwSKkOgF0s4aUf1rf73YsWyqwkyCuBunzJ19AisIm6H
-	 EFrghhC5PgplvfcfO8cyaScZRyt75xDs3OOYvlWdvm3PEtV1rTunrQlDD3U7Uzk0jDnzY
-	 aMdeZEp0JaMz2UVZ/8kR5AYSnDxl7NH+GyW8S8MOc9f+LlKKy9XA9qyVi+EIw1VFyTcKH
-	 y6vVwks70osavIoyUupOEb9xvaD8u/qqoErLR2VAbdrRX3qNCiNx8UCGUWFVDXxgjQw==
+	t=1796148075;
+	b=Ye4kw0flNbriPuHCGZldAM7K6s8PeiqTdspAPksawl6hW6jf+BoeSAysrCCRR2xImZns
+	 VkSHSsFpiYBA1KffjpEJM9n86ebTZOZ5R3B7eCtgq4CVDlJ/wbxZ0S5z2bFrLTbWF6u/8
+	 kgriYgMU5h3Xngc+eFrxtJ93EULrtRTNbIm2NX2V2Aa86XI0U1Duk6zeaOYkC9VZYfkvR
+	 9NQpGlblk7z9vZo0doP80yzzupo9RjkBDnzzHhJDuX/PkmydN23/uI0Vi5bhX5kxX2L0u
+	 IwZa7LpeKuFQS6MDuux1dAg6CpawYMQE4Y9E3KSg8mmoIEtVHV97E6Q9j2eNYv1S3QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148064;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qJ3TVBFMC56zi0pRXKXug+J5kia5ZsV+yssiR5BBfgs=;
-	b=uHA+zTzOTlYqU3q28OsM0kuajYoOue5ihocL4Ot90WT1iQiX/ymfNQbn4aP+VXtlne9Y
-	 hM1wjxAr5w76DoaNMZQLsNSHwDC1lDIkowTVjDHHArBio/8xlQrKAHgrYGtpdxhHC7w+d
-	 +rsWNzffwj1o8YbR6fltLBbETMURKH4bG+ha5/jipBid6LKjHrcN8asC38OeqviJGnRBh
-	 3RZXHRZQmLo2tHLivSpOGGZfcWGQzdG63oIvaBbfcZWODXZLeBYVT53D/oBhQGFp+776p
-	 M1NfdyHWkLmsGPf5w+8DnfrDoDxrQRPKnvpAxvLe3ECXCfpBm7Wn47U5apgFu9pkH0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148075;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
+	b=asSncMWtCGbVOsn646b/617Hq3rn1gAbb7CjQ739e5LNQOvbw6JBl/FsamkXtNbTL5fJ
+	 Gl0BQNQCWrTxCo6sYsvsDbz4k0f0ZJ74sY+bRWdCWvSDtkv7GV9nmscG7eKpBuW1TLDU+
+	 wN/LNWNoLf+XLmcNy17Bp+GwWvgdOCV4eV9t1lh0dajwPIYUYdqtSEECa0cD1O4JK3itb
+	 6EsH7YKSP4dl+9mOhOIE4Ie19YIp7AI5w4PK/rrceIZ58JImOITKM2edWvcxK9+M2YpDL
+	 5bp54HriTJcFCLfL3CzyDHH6iTreTmqiZskb31rN+7fr56Pk+eZPY25cqBlkIH1F6lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VrNJ1QKm;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n4R0ep1c;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ABF606A31A;
-	Tue,  1 Dec 2026 18:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14ABF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9361A606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 18:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9361A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VrNJ1QKm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=qJ3TVBFMC56zi0pRXKXug+J5kia5ZsV+yssiR5BBfgs=; b=VrNJ1QKme2JRy+g4MU9M8qypDz
-	dpbyStjK8nlNlk5PgLvnI3G2GJ6nYNzDRLWH6ErDdeXfE5eAMIyBqJq4GHS1w7O0EjfHJhslYpDLa
-	mDpOqmbZsdolqp3Pxmpf2lmEyIFWX2zqgNeF7tUGovsR1djcBn/ZBXIPMMiSDr8MJ7l6t/SOU9Q9u
-	5OFMm8A0lbFvgsNwY/1/wrGUssxYwoTfZLkf1UW8cpbSYmJAZn5FsCdNzcZZ76V0DrS1AzlRe66kB
-	43VGgwqayRn9vhriOkk8k3ANrFJl/JKjLNdArakNLN3XhCqZioed36D1kCHxZCazASotpzEyX7SZc
-	pj5mQ1Qw==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSA2-000000090fO-1TQ6;
-	Tue, 01 Dec 2026 18:01:02 +0000
-Message-ID: <cb82fa61-f6a6-43e4-ac0a-f4cfee36aa5a@infradead.org>
-Date: Tue, 1 Dec 2026 10:01:01 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n4R0ep1c
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3edaso8278389f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 10:01:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796148073; x=1796752873; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
+        b=n4R0ep1c0ZqMO/VtbECz4bb9vwskxUD5X2bj1dT8TLvFQf4d8HNdTePH14GTyt/LWu
+         KXPn8PmBXJ4PAjtnSLbKD/DVsbwKC2jTEw8IBnH4PswgPQ2wzoE3bffdNnAeDdDRfviw
+         laIVw55gMcTupzXrT8LdxpqXt2BxtYl/dSb4+nvqbFWAsET/vEEWvf3zp8joHccHmxa2
+         P2jeLGMdxK1jtgGIdyJknrgISsWx6CawSPE8m5hp4TmqH2kMLjn+OO2K/lwcBAvyXjvU
+         dHktMXkDrmAgBPJZPt/NZ4YM+Mno2OToLi4aiRo0lPeYpuleJD2NbHKTiO3Up3uIUC3W
+         V/NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796148073; x=1796752873;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k52KFSRUDFJ5sX9DP8lRpLMlEbXiUA1zhHAzU4KPKJ0=;
+        b=g02G6qjUg5PPXJ2xh217Som6PWNBDo1ct2F/aLSG6XDZbmmiTaqAJpvvmXcA4/90lv
+         f/McEm62H1Yj6KTUlWke8+LBzTDB4JJUHv/W3GtueJXCvy9H4Cx/TF0BO7JATqKksgWd
+         mxMFfQizZ7L/ikdL7l808Cc+HtcWmA7qP5l/8XKk65sQ556McqZ3mdCmvvFEdC1zk9ZV
+         iCPR/CipxRy/e9OsFcMCsjDAN5d5PGBG2uZ9tf8DZcyksrPEsl05BPsVwTjhxM6ppyRk
+         IzOqeKkOpcWD68zDeHz/D6wYZyHqN0fn+v5GvCfmv0nM8lQMwecl7uyqxi2IVWRaTasT
+         2rzA==
+X-Forwarded-Encrypted: i=1; AL+hErEYIKdoNqmd4yOytD69ms7szq8eRgQz+qTq98D3Lg7NTNTw3Oo4VCbZLtNqlDb097sBr5Tv33QEoUKnKkw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M6u603eUVSfezn5gruWsuWzhWFYgmwMBfMA4iqyWnHYmaMgFe
+	zzftTcE+wIFfJB558gZIxiLtwRAK62fFBRX/3XfZ6Ggvf3rSN/0UAaUj4BlLZnX3+n8=
+X-Gm-Gg: AZFdTZdHbvymTZCIy8VbIXt/oYG2Ts77o0uGlaBaOiiWZ5xr6Bi+VRj3J+O/6ws9uDT
+	y+8JN8QLOZapMtCq6e/qbj9XCqEI08TG3RuV5ZLYgj0hCnO9COgF6c8zuGJk6fh3W6wssXDvNfY
+	jpbAVeYEU6J7QlIVoAskerviDs5yEX/J8uoXqYbuxQ3zn6Tc0MoexJn3akn0FdRjG/I6K75nQ5+
+	euFuyuQVzyyrnxwQMGA4vSW3C/XUBfNWBkzbefK4sZUlX7A2So2ZUKDqu/MQH9w4zKd/zy+PqhL
+	E34XEkNix4WZaFKDbuyIRb5wllx4pxzR+PC+9pSmlyTdcO0INYsGOMsc2InoUEqlKfLHCf2Bc6P
+	POnpNKM+92nfTIl7oakMMBMFESByJbDcgDHLVSBUodDNfqQxcrt1kxxlXvEhsQCE5CzMxA9dQZZ
+	85jJh8LjXduES3kN1nzsKDOWR/YxAhgZ4febQ0iu1d/kYjWrJ5XnHnZ1HxCOkshNOzIL8Di8DfG
+	6zGuI3EZBFqKskKyK8Et4F88YWNqJJ4TLtyY7seYHW7oHEqeuBZcN5LvIfEUr9bf2Hi6LbbS988
+	9VMxt2ehjWuScG4Nd1DOr3S9BJzoy5y9WSHEAFg=
+X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr68906824f8f.2.1796148072963;
+        Tue, 01 Dec 2026 10:01:12 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:dbbb:7544:9b05:5bdd])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm60491484f8f.45.2026.12.01.10.01.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:01:12 -0800 (PST)
+Date: Tue, 1 Dec 2026 19:00:55 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: Vladimir Bely <vlwwwwww@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: msm8916: Add mdp0-mem interconnect to
+ mdss_mdp
+Message-ID: <aw8LV05wdcpOf5St@linaro.org>
+References: <20261128235912.978710-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,60 +101,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] docs: submitting-patches: fix literal block markup
-To: Akiyoshi Kurita <weibu@redadmin.org>, Jonathan Corbet <corbet@lwn.net>
-Cc: Akira Yokosawa <akiyks@gmail.com>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201091552.1462625-1-weibu@redadmin.org>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <20261201091552.1462625-1-weibu@redadmin.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235912.978710-1-vlwwwwww@gmail.com>
 
-
-
-On 12/1/26 1:15 AM, Akiyoshi Kurita wrote:
-> Use double colons to introduce the two literal blocks in
-> the From Line section.
+On Sun, Nov 29, 2026 at 02:59:12AM +0300, Vladimir Bely wrote:
+> MSM8916 already defines the bimc/snoc interconnect providers and the
+> qnoc-msm8916 driver is enabled by default on arm64, but the mdss_mdp node
+> is missing the mdp0-mem interconnect path.
 > 
-> This makes the code examples explicit reStructuredText
-> literal blocks, as suggested by Akira Yokosawa.
+> Without it, mdp5 logs "No interconnect support may cause display
+> underflows!" on boot and does not vote for memory bus bandwidth, leading
+> to display interface underruns (MDP5_IRQ_INTF1_UNDER_RUN), vblank
+> timeouts, and subsequent IOMMU context faults under memory/I/O load.
 > 
-> Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
 
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Thanks.
+Is that something you actually reproduced or just a theory based on the
+harmless log message? The current setup has been used on hundreds of
+devices over the past years and I have never seen any reports of actual
+display underflows.
 
-> ---
->  Documentation/process/submitting-patches.rst | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/process/submitting-patches.rst b/Documentation/process/submitting-patches.rst
-> index fbd549fc6a5d..23b63882b6bf 100644
-> --- a/Documentation/process/submitting-patches.rst
-> +++ b/Documentation/process/submitting-patches.rst
-> @@ -725,7 +725,7 @@ From Line
->  ^^^^^^^^^
->  
->  The ``from`` line must be the very first line in the message body,
-> -and has the form:
-> +and has the form::
->  
->          From: Patch Author <author@example.com>
->  
-> @@ -736,7 +736,7 @@ the patch author in the changelog.
->  
->  The author may indicate their affiliation or the sponsor of the work
->  by adding the name of an organization to the ``from`` and ``SoB`` lines,
-> -e.g.:
-> +e.g.::
->  
->  	From: Patch Author (Company) <author@example.com>
->  
+The reason why it should work fine without this property is that the
+MSM8916 interconnect driver does not have .sync_state() defined, so
+effectively we should run with all interconnect clocks maxed all the
+time.
 
--- 
-~Randy
+It would be nice to enable proper interconnect scaling on these older
+SoCs, but in practice this is a "all or nothing" thing. All drivers must
+vote for neccessary bandwidth or we'll run into bad performance as soon
+as the display gets disabled.
+
+I would expect that adding individual interconnect properties without
+enabling sync_state() makes no or only very little difference in
+practice. On the other hand, it adds yet another setup that we will need
+to support for DT ABI compatibility later. The current setup is easy to
+detect because there are no interconnect consumers at all, merging this
+patch would make this more complex.
+
+Investigating which drivers currently still lack interconnect support in
+msm8916.dtsi and adding support for these would be much appreciated on
+the other hand. :-)
+
+Thanks,
+Stephan
