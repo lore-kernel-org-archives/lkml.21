@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085317;
-	b=E8H6dKB3Co4xplg+aRa5Ybzf1wLEoj59FPYv0929M600oNNWYuOmBdYjB785uWJCTkzZ
-	 DVFf7jtZ09mFQ+fpjGY0eSWx5uonUMMtG8juPqB7zGm+gn5Pigs12V0QXb5HaNRkJuO2/
-	 4wXzuu24Xi5iUcdgIFxhQcIJeDY+hsZcyhqwdY7QVvG6QsCd5y0gifCOEayNjoCl2kcG5
-	 zhPCzEaiUEg1j8mW+uQNwT2oirJC6r09wawIv3OWDmIYIQ7ecvrWTCPwIyFxC7JOf3xfC
-	 aX+KD6ffJfpwsIBKKstCSz8tv+SqCUGA4yq3XA9K/gjlY8pRndovgQrHG4fDjYT3ugg==
+	t=1796085326;
+	b=JHz+HWQgzdTTfyxgViFz00XatFCw9ybJiuLB1thLDa/5fHykEs/K6t5yVHDq+roGi+VA
+	 PVe7ZZQd9GfVRBACgUBkXY7oLdROHrrhAA72BT2qw8usKy8lneawJaLTmVypLHpEP+hT5
+	 L+io1iBk81VoIa8eAY5WqScfJGuyOOy/k1m4V4majnZukBrknkH+4a4ceqVCFMXxRGQ9V
+	 2MJxGeMA+jlJRptvj/G3+xF5Cil0tCFJ3Aunqr8z//So5QewfO9/fOr/6H99GR1+jZh/7
+	 Sb4bcWXNOhiS++wU8xJoRgLaa0w7edFPyKlTBEsf57PZrZAy8H84bVNT8JKQB9v0Ycw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085326;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=R9T1/dVs/UwxKMrxg24OYGyLCFJcm+BqdBD+fhcV/r4=;
-	b=MDbdLa8oNLWImJm3+OAk3lk13ECvINKSmn1l1DB0N6gcU30+tjF/7mqVNjmOfn/48FZf
-	 iHAXdVZomz1n8pWK7KppYJrBQ8HICiNQLWG9AzSPt2sBdqoNgURvmeIpqlmbuMY+4QN1G
-	 M3mvWsfyL6C9nTbwoYRcrCkc96nioHLU+9I5lmk9goi9Ka3zGbKN4oWLBmI3DI4TuaiwS
-	 +FV291jaYgrUAYHl4p0dmPeac2NoZKhFKAeoZspmvJIs2KeH7vv82+xde6S+pwoAQ10NQ
-	 ljPsBZbd1QxXyPLvlZAFPbutpbFF/BAzli9rvYxKcxvZP2dOFCUpbJeBjYPBr8kORAg==
+	bh=FUQxDbh9Ia+vKi0brWf+mzkQWx/+aKTi8otapb+oK0Y=;
+	b=dDRMtJafX6wLJhqUw8CIzcVr8oD8WJp7qUxJgA5vhf4lM2bwaIsiFTrqp8kj99N109/V
+	 ncYWYgYhFch4YofOpjd7RaWQAu/O5rNPB7m0tdJ+u+Ag/FtZo8RSCgRJEMMZbRBPIprGo
+	 NW2Boax9SELoOAOCHetFIdYshrO/7kScYt/o7GgvJAjW2bHT4edrRIko3OhUFW9bh1Bn9
+	 YsQunigC+Op0LYyihTQd1ppFNlKunEYK+ad/VGufvNR6M9mp73HOkDeWqemvHC8mxoQym
+	 xp5n1KT8crkrnLli9lNFv+OwgxNRAHcJU6Rxgw8nqWoID9r1MDRN9Nqccv3Hwh3a5ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=inoBtzuG;
-	arc=none smtp.remote-ip=195.10.208.46
-Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=06obWx+c;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B588E606A33D;
-	Tue,  1 Dec 2026 00:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B588E606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D51606A6B4;
+	Tue,  1 Dec 2026 00:35:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D51606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=inoBtzuG
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=06obWx+c
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jdhk40NKhzNlSV;
-	Tue, 01 Dec 2026 01:35:08 +0100 (CET)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jdhkL2GT6z3xXq;
+	Tue, 01 Dec 2026 01:35:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796085308;
+	s=MBO0001; t=1796085322;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=R9T1/dVs/UwxKMrxg24OYGyLCFJcm+BqdBD+fhcV/r4=;
-	b=inoBtzuGbRvFuAkQn/vuU+31r/jFOTGtHP/4TR/lDThWO1g8jfl+V2vfL1BJgPGfdZ9cTD
-	gGNns333j44qDzaysM3Ad1MnvvgllYBDKZIu8okMLrjuGayWUo8rtMerQ6D4/Dtl/K+49/
-	2f58y36SE+AQWy1pc92JqoNnezMrxyVIhLKqMBNCGRCNWYDdvrQhcwYSUdVx2K9ptC76KO
-	rRue6UmFC4tB2YPpX8yrMlcmkDLBHZwrVxMj2T9Re/rCPHI4LW2TBayUcypVB0EG14oJYY
-	24NEat0bZD0zv4qhDQ6hBY43EvJoycNZnr8ALkuwFwRaGZ4wWL/KeQ/4pc3bww==
+	bh=FUQxDbh9Ia+vKi0brWf+mzkQWx/+aKTi8otapb+oK0Y=;
+	b=06obWx+cwmg46uvGgbtw8vXiPEful06YD7GF8Pc7pZQtfX/H+5J4O0Bc9q84qU28gquOgx
+	6MRrKmakaLcqq8JwT/JENZLrHPiQA2kkG4ONZ8qJVaubdNk6NQsxbfy36vDcfEuXK9zJIo
+	0WQpzaDPXx6khmtPSbq3jFdv7NjDuNqxkNcF1wZxZVlAc105yD3FIvwifpiqaRgg0UDgj5
+	sK61aLKI1km1FJBVvPHKH+yIn+IIqP0WHT3bX3qHpC4HSgHLosHn00ZZaI0uPNtAiaHC7W
+	c5pa+liliV2LZqQY2qvUjWUVaSbV6To1lyFPBX49/cFWzbAK2tgh7RYNLYqCJA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -84,12 +84,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 1/9] amt: add the relay replication offload provider header
-Date: Tue,  1 Dec 2026 01:34:48 +0100
-Message-ID: <20261201003458.3731956-2-antonio@mandelbit.com>
+Subject: Re: [RFC PATCH net-next 7/9] netdevsim: add a TX reference provider for AMT relay offload
+Date: Tue,  1 Dec 2026 01:34:54 +0100
+Message-ID: <20261201003458.3731956-8-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-2-omar@blockcast.net>
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-2-omar@blockcast.net>
+In-Reply-To: <20261107184437.2783174-8-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-8-omar@blockcast.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,95 +100,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhk40NKhzNlSV
+X-Rspamd-Queue-Id: 4jdhkL2GT6z3xXq
 
 On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
-> +/*=0D
-> + * Reserved: (S,G)-keyed forwarding. v1 forwards per (family, group) exa=
-ctly=0D
-> + * as the software path does, so this bit has NO v1 semantics. A provide=
-r=0D
-> + * must not set it; amt ignores it.=0D
-> + */=0D
-> +#define AMT_OFFLOAD_F_SOURCE_FILTER	BIT(0)=0D
+> +	depends on AMT || AMT=3Dn=0D
 =0D
-Please drop everything amt never reads: this bit, caps.features,=0D
-caps.max_endpoints, caps.max_groups and ops->stats.=0D
+> +ifneq ($(CONFIG_AMT),)=0D
+> +netdevsim-objs +=3D amt.o=0D
+> +endif=0D
 =0D
-IMHO it's better to add each one with its first user.=0D
+Whenever CONFIG_AMT is set, this changes netdevsim for everyone:=0D
+- netdevsim.ko links against amt.ko, so every netdevsim selftest loads=0D
+  amt;=0D
+- every PF port registers a provider and gets an amt/ debugfs=0D
+  directory;=0D
+- every device gains five devlink resources and an "amt" health=0D
+  reporter, which changes the "devlink resource show" and health output=0D
+  that existing tests see.=0D
 =0D
-> + * @op_timeout_ms: longest a programming op may take before amt treats t=
-he=0D
-> + *	provider as wedged, resets it and replays from desired state.=0D
+Please make it opt-in, for example a per-device debugfs knob that=0D
+creates the provider on demand (?)=0D
 =0D
-The ops are synchronous, so amt can only measure an op after it returns.=0D
-That gets both cases wrong:=0D
-- An op that hangs is never caught. It keeps amt's offload mutex, and=0D
-  teardown takes that mutex with RTNL held.=0D
-- An op that succeeds a little late triggers a full flush and replay.=0D
+> +static u64 nsim_dev_amt_cmdq_occ_get(void *priv)=0D
+> +{=0D
+> +	return atomic_read(&((struct nsim_dev *)priv)->amt.cmdq);=0D
+> +}=0D
 =0D
-Details are in 3/9. Please drop the field: a provider that can time out=0D
-its command channel returns -ETIMEDOUT and should report through its own=0D
-devlink health reporter.=0D
+Command-queue occupancy isn't a resource with a size. Also, these=0D
+counters are per device while the tables they count are per port and=0D
+per binding.=0D
 =0D
-> + * @epoch: monotonic per relay device, bumped on every bind, reset and=0D
-> + *	teardown. A completion carrying an older epoch is stale and ignored.=
+The copies are built by amt_offload_encap_xmit(), i.e. by amt itself,=0D
+so this provider validates the bookkeeping, not anything hardware would=0D
+do (see 4/9).=0D
 =0D
-=0D
-No op completes asynchronously and no op takes an epoch, so a provider=0D
-has nothing to compare it against. I think we can actually get rid of=0D
-this?=0D
-=0D
-> + *	key returns the existing handle. 0 means accepted and durable, not ye=
-t=0D
-> + *	forwarding. Process context, never under amt's spinlocks.=0D
-=0D
-It seems the locking rule that matters is missing: the programming ops=0D
-run with amt's offload mutex held and without RTNL, while teardown holds RT=
-NL=0D
-(and, for a netdevsim port, the devlink instance lock) and then takes=0D
-that mutex. A driver whose command path takes RTNL or the devlink lock=0D
-deadlocks.=0D
-The header has to forbid that, or amt has to call the ops under RTNL.=0D
-=0D
-> + *	the commit until the next one. Until amt publishes @gen, any @xmit fo=
-r=0D
-> + *	@grp carries an earlier generation this provider committed, and a cal=
-l=0D
-> + *	already in flight may carry any of those or @gen itself; the provider=
-=0D
-> + *	serves such a generation or declines it. A provider must never emit=0D
-=0D
-This forces every provider to keep earlier committed member sets alive=0D
-for packets in flight. Hardware replicates from its programmed state and=0D
-has no notion of a per-packet generation.=0D
-A potentially simpler rule: amt stops handing the group over and waits=0D
-out in-flight xmit (synchronize_net) before group_commit, and resumes=0D
-after it returns. The provider then holds one set, and a joining gateway=0D
-is served by software while the group is reprogrammed instead of getting=0D
-nothing (see 4/9).=0D
-=0D
-> + * @AMT_OFFLOAD_PATH_INGRESS: the provider replicates on ingress and the=
-=0D
-> + *	host only sees punted packets. Semantics only until a real provider=0D
-> + *	exists; no simulated provider implements it.=0D
-=0D
-I think the ingress path can be dropped from this series, because nothing=0D
-implements it?=0D
-The punt rule added in 4/9 seems to be dropping legitimate traffic.=0D
-=0D
-> + * relay on @lower in software. Caller holds RTNL. A no-op if @lower has=
- no=0D
-> + * provider, which is the case after @lower itself was unregistered.=0D
-=0D
-A netns move of @lower also sends NETDEV_UNREGISTER, so amt silently=0D
-forgets the provider. Every provider must then re-register on=0D
-NETDEV_REGISTER (netdevsim does), and the contract doesn't say so.=0D
-=0D
-An ops pointer in net_device should avoid the problem entirely (see 0/9).=0D
-=0D
-Patch 3 rewrites this header (+66/-8) and patch 4 does it again=0D
-(+35/-3). Please introduce it together with its first user.=0D
 =0D
 Regards,=0D
 Antonio=0D
