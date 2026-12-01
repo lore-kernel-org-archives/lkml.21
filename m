@@ -1,60 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139349;
-	b=KapP/BJJvrQOSdzxZwUu4xy7wEiBxtB8OUf9I3aNYJseACt/RdMhvzbI9P6KWc2WBvs+
-	 oKdREB1O1GYw2qFcx3zl7sifDozzmDeS0WDdor1tr4DG5M7I6PlAyB26JaxL0Y6kH3AVr
-	 kdJlaNuW07CB+kWe6HGaZjqQcHyGU36uUF8zmkWwwzAoCRNaFVmsDaRaCptK5jyR+MUHR
-	 RVvbr3M53UT1w8zLQPigxVfNvXigGVif9gi/7CdZcmooL+uNJsxkaXEnePwwQ5XRriLGd
-	 LMzMd4qR/G5ZEpUry3HqoATZHX54bG2zYEOpd6kY1G2CGcYKyLM0fsATHiy0u8gLG2w==
+	t=1796139378;
+	b=StTIFS0W6+qnHCJvea3jF7BlaeJ4d6rGx5Hfb2LuCq3YV/iawaZuR1qCrde6LphILYmI
+	 r/7f94rR3Wv57J4OBk4/aLFOm+5YCClFAtNPVZUnSMdk64M7BvSn+yqPqxjN9PJOoequC
+	 z3PYSYP0dbvdM3xQJRCI0ZEN2LmpgDRDtyrfoi+++jYG+AQf4VT16Tw72H0XwywFw0EKW
+	 xM4YNvFekZ6VQNoz7+T8pMfHBFatXUewNj1I639pyY9gIUYjSeVSInKTo3q1ZQ8J32+77
+	 gg59XXiOVO1q0/xy5GjSEibRqdEc9piOiFxN9O4pMd73mHNfR3zEXcBzJLaEx+6Sv7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139349;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=3SFCrIWGmC5+o1rBXmfFD+JrkeVZlC0ZEkswKyGehpo=;
-	b=SKMYJy1x7OikXXYkDab2xN5C91bqLFpj7hXhWvzXMhOOuD9afTRW4N36V1axElBZHhEw
-	 4eN+NLwupe4WIlQVt0ZqG++yPAWBE2b6Li/huBnVydhedyE5U8vmAwbs2/rn3drTrtt0v
-	 hZLNO+41grn9nyQQscY5101qTH49m6eZ7Sreca3Burud3jSx/W/g55NjTIiYzLYmMrjOs
-	 BsY36IXFKMeGU7SiqNnf55WH94aQ+BzoEQnnVXEdu7DU6cJSw6ZGywyR5sSgrmQGbHkAc
-	 Cu7jZCVU0XW0Mh4EuHmJYZ4u3q1XKBaZReeeYY2rO9RUL0+STjhqs4pGm/1w5EVuSpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139378;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=5VP0Ry3ofNXC7pM0a94j6S1aBdJlaPYMfe6sVc85mh0=;
+	b=c2bqhDyrjhNGzDpCdNCyfY3ZFQt3Ugez3VGuySU2kr28/kobc9dcbt/r+TlzYhfBHoNF
+	 DouAuEyHFPtTinQLfzhUkrI1JiIvDytO6Ziqk78IhmRzF2K+iFmft8dOT2Le5UgGovaAq
+	 WUp6dxheprIJdgNJWBxqCinRNOVcd7JY+RqhmdF8rIBC81lsPuh30uKMTMjpHQZPgliS1
+	 g2xtm/IG+Bi56zj7mh/NUvya0zppZuHVedXFUuDj2gDP85xVkW+xD2i3wT0GGy9NOjYKd
+	 CyoTUcHMzOFyz856r6OhEWNL9Y8NAKo8TjZOJbmJoIvywrTn1i7/oj1tKLeUGJ9Vbmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a5nB/bGB";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fJABaA+u;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aJtJn6lY;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8EF606A31A;
-	Tue,  1 Dec 2026 15:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8AB606A320
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8AB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5nB/bGB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDC21F00897;
-	Tue,  1 Dec 2026 15:35:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139349;
-	bh=3SFCrIWGmC5+o1rBXmfFD+JrkeVZlC0ZEkswKyGehpo=;
-	h=Date:From:To:Cc:Subject;
-	b=a5nB/bGBWd9aUG6usoGUHTIZDOYaNlyM7pdGrkZsMGqtHCl3QXEVn/OW13hobiNzq
-	 ZRED0oCXc55YDFmqazWq4OI5EpaW9DYQGjr8fPiHyQwAPgZjUWd1C6Th8SPOV6Zsu3
-	 OOqkdtJX3t26lNpReejlNuBJp/PMawOFZQ4jwMe3uht5VHlwRA8LSvd2kY4/WGPNz/
-	 hBcmeGXKY/jMHLQYSvKhm64pngDbI6d+RRD46oVtgJmkaFMyHTr+pAU3BgVqLZkKyE
-	 keSmdJnzFYljVNLTZfT8XwPwcWo64Mrkzu8vjh+naSw39otQOARuSFaZX0Yhth0arZ
-	 O8NGjNnM7O2bA==
-Date: Tue, 1 Dec 2026 15:35:44 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Brian Masney <bmasney@redhat.com>,
-	Changhuang Liang <changhuang.liang@starfivetech.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Matthew Laux <matthew.laux@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>
-Subject: linux-next: manual merge of the v4l-dvb tree with the hwmon-staging,
- clk trees
-Message-ID: <aw7pUESAl0laLa1J@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fJABaA+u;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aJtJn6lY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796139377;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=5VP0Ry3ofNXC7pM0a94j6S1aBdJlaPYMfe6sVc85mh0=;
+	b=fJABaA+uFDXE5rPkM6DvsV6COphuP2eAXsyHcBtztqEymBOk8OSDIKMKf42XJatfyJy2C3
+	UfP2SPKvGv6b2Y8dV2n6Ht5oV3pQ1+90f3RthAu2lEI89OPgV8CtXD/HJW1txUdAqsns3/
+	NKaP2l8PVRcAZVo1GMhrL2E7CfKXR18=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-682-5Bici5r7NTaaIK6uPLHOwQ-1; Tue, 1 Dec 2026 15:36:14 +0000
+X-MC-Unique: 5Bici5r7NTaaIK6uPLHOwQ-1
+X-Mimecast-MFC-AGG-ID: 5Bici5r7NTaaIK6uPLHOwQ_1796139373
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so40379555e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:36:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796139373; x=1796744173; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5VP0Ry3ofNXC7pM0a94j6S1aBdJlaPYMfe6sVc85mh0=;
+        b=aJtJn6lYZSTYogXC7M0EsRN0YxdzchY8qwbkeFhqf3OQJYOcnZWtSBpDxZ0CCE1Ub1
+         qKNtb7uzdgVlAWCwLNDPO6DVFDd8Pf1RMfy5Ygyq95tPpdu1u/etGsabQ5RBZxesC582
+         CUXAFRjniy5V+BU8Y0A6wD1cDm3BFq85wP/SyogsckfqmkHFrgCirpDtxrJfUQUsh106
+         RU3mtTtPX6peDKJ53LXJLUnqkEhhNU0d6qbWbGkmOujuaE8rYoVkEd8BTqIyKM5hVmqP
+         mGeUngcAiOgeZR8hgPzOlyrWUQ45kj7kan9SX0Z5TpJLhC15nASFX0Pg58uLy58koOvk
+         T+1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796139373; x=1796744173;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5VP0Ry3ofNXC7pM0a94j6S1aBdJlaPYMfe6sVc85mh0=;
+        b=WvgViUIGWna23ccpiyi5k9DeMg1hO89mfh/+T+ggY/Q+GbkC7AnWE5JSReK98xOrxT
+         WVTA4xJ50QiYKI0+SiDoyQsHqc2rRIPyEKFwMK7Qff/3oofyUMf/p6050wnScFG7d/Ru
+         LXAQ7YbI7oI6RIW9SvfyhEvrPIgOjWkpfCEU5uqCoIssSiD9pMDLwAzYMM/CwIO8vGxd
+         fZzftu99fUIVSlYPYY2fYaPh4heQNJH2+tSh2nyCux4MtBIi+BGkWCsJeQ9UKElf2zv7
+         W3HPAML1wuk/mseOnimABwBNJxmHSuDlo7MPk9TWPx9tre4pS5eVMAAPbHKVIfrErSdA
+         mIdQ==
+X-Gm-Message-State: APuU4Z+kqLigfUmoUTbYfPX9BZrK2xA7RshoFcRcKx3rs6FgoaQqWsKw
+	RNrZJXgNyhL1TYqFIzlI9ixhYWVxcUsFmJhC4KQR15wG357yQ73AqQeFw0BWxpeGSQKV3j9LdJw
+	oMWuYVJR0y15PzWG9liRtLz4+5Cq+RrxFNE25SQ06ugxHqXpY8FlkX9cQRoEmI4ZPDwknp7J7+J
+	+bN7889+aBgjdMaxnm+otGTld3U3m3VL2HBoccr9KO0ssLP8y49SU=
+X-Gm-Gg: AZFdTZe2ie3FrzpiP9qj8sTPtiT9oX18IZ3TmQze2+6clXEw8iqCmsnRtocmh5k/XqM
+	ZoKR7gEkGMeUx161YYfKEba1vAWzwwCHbVakXJWGGmnh6QkHNwwFzyuXjKyZCIJcjEAKejwNtKc
+	kJxPNQ0EXO1A2gBm3AO8o8VNpa8HcfoxyijxviAUcXgli9QBhBwlmMVD4co02QBxfGSu94+gTEu
+	1VGFHL6F7ekLHEbpEQACzk+JwvoBpEPbQuSE7SLuRoLDJVlMgc83ZSPJQH719Jh6QR4vhZ4ZMzJ
+	YMGihbZltc8gfmJqEaUBmWiYqez/heH1xj87pgfteFj2+vhSL0bajnAzGWh0u7p+2oML0ucQ2xS
+	3C7Wg4hrIwBsuyhNneHbbk4qrLGoCYY/rRVlUBjat3xazpHaU6HQK6EtJ4vWzPGAVsC33HK5XPk
+	40Kw==
+X-Received: by 2002:a05:600c:6383:b0:4bb:c483:ec9c with SMTP id 5b1f17b1804b1-4bbc483eda4mr145808095e9.1.1796139373251;
+        Tue, 01 Dec 2026 07:36:13 -0800 (PST)
+X-Received: by 2002:a05:600c:6383:b0:4bb:c483:ec9c with SMTP id 5b1f17b1804b1-4bbc483eda4mr145807275e9.1.1796139372428;
+        Tue, 01 Dec 2026 07:36:12 -0800 (PST)
+Received: from gmonaco-thinkpadt14gen3.rmtit.csb ([195.174.134.236])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1134909665e9.3.2026.12.01.07.36.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:36:12 -0800 (PST)
+Message-ID: <d8ea35200c3b007b01f9e54f21d771652e4b6325.camel@redhat.com>
+Subject: Re: [PATCH] rv: Represent uninitialised and dying DA monitors
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>, Nam
+ Cao	 <namcao@linutronix.de>, linux-trace-kernel@vger.kernel.org
+Cc: Karl Mehltretter <kmehltretter@gmail.com>, Wen Yang <wen.yang@linux.dev>
+Date: Tue, 01 Dec 2026 16:36:10 +0100
+In-Reply-To: <20261201073453.56226-2-gmonaco@redhat.com>
+References: <20261201073453.56226-2-gmonaco@redhat.com>
+Autocrypt: addr=gmonaco@redhat.com; prefer-encrypt=mutual;
+ keydata=mDMEZuK5YxYJKwYBBAHaRw8BAQdAmJ3dM9Sz6/Hodu33Qrf8QH2bNeNbOikqYtxWFLVm0
+ 1a0JEdhYnJpZWxlIE1vbmFjbyA8Z21vbmFjb0BrZXJuZWwub3JnPoiZBBMWCgBBFiEEysoR+AuB3R
+ Zwp6j270psSVh4TfIFAmjKX2MCGwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgk
+ Q70psSVh4TfIQuAD+JulczTN6l7oJjyroySU55Fbjdvo52xiYYlMjPG7dCTsBAMFI7dSL5zg98I+8
+ cXY1J7kyNsY6/dcipqBM4RMaxXsOtCRHYWJyaWVsZSBNb25hY28gPGdtb25hY29AcmVkaGF0LmNvb
+ T6InAQTFgoARAIbAwUJBaOagAULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgBYhBMrKEfgLgd0WcK
+ eo9u9KbElYeE3yBQJoymCyAhkBAAoJEO9KbElYeE3yjX4BAJ/ETNnlHn8OjZPT77xGmal9kbT1bC1
+ 7DfrYVISWV2Y1AP9HdAMhWNAvtCtN2S1beYjNybuK6IzWYcFfeOV+OBWRDQ==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,87 +129,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cVhiZIBZAPgesklr"
-Content-Disposition: inline
 
+On Tue, 2026-12-01 at 08:34 +0100, Gabriele Monaco wrote:
+> DA monitors overload the monitoring field to represent states that don't
+> belong to it. For example, it is used to understand whether a timer (HA)
+> was set up and hence needs cancelling.
+> Racing events may cause a monitor to reset it's monitoring flag while
+> concurrently a timer is started, so the monitoring flag loses meaning.
+>=20
+> Add 2 new flags in the struct da_monitor without increasing it's size:
+> * started: the monitor was started at least once
+> * dead: the destruction of the monitor was started
+>=20
+> These flags keep their status on reset and allow to understand when a
+> monitor needs a timer to be set-up, can cancel an already initialised
+> timer, or should stop starting/handling events to avoid races.
+>=20
+> These flags don't avoid use after free issues by themselves, but coupled
+> with an RCU grace period before freeing monitors (where applicable), can
+> guarantee no resources are used after free.
+>=20
+> Fixes: 700782ec8f65 ("rv: Add automatic cleanup handlers for per-task HA
+> monitors")
+> Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
+> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+> ---
 
---cVhiZIBZAPgesklr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This approach is yet again opening a can of worms..
 
-Hi all,
+In the end of the day what Karl proposed (initialise timers once at the
+beginning) is probably the best and simplest solution.
 
-Today's linux-next merge of the v4l-dvb tree got a conflict in:
+I'm going to try and draft something like that, adding a path for per-task
+monitors too.
 
-  MAINTAINERS
-
-between commits:
-
-  cab350c3d7eab ("hwmon: (starfive-pwm-fan) Add PWM fan driver for StarFive=
- JHB100")
-  d856a10191b8d ("reset: starfive: Add StarFive JHB100 System-0 reset drive=
-r")
-
-=66rom the hwmon-staging, clk trees and commit:
-
-  95c189b26efb0 ("media: add driver for StarTech USB3HDCAP")
-
-=66rom the v4l-dvb tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc MAINTAINERS
-index b70109a186585,926c9beb308a8..0000000000000
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@@ -26950,20 -26881,12 +26980,26 @@@ S:	Maintaine
-  F:	Documentation/devicetree/bindings/pinctrl/starfive,jhb1*.yaml
-  F:	drivers/pinctrl/starfive/pinctrl-starfive-jhb1*
- =20
- +STARFIVE JHB100 PWM FAN DRIVER
- +M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- +L:	linux-hwmon@vger.kernel.org
- +S:	Supported
- +F:	Documentation/devicetree/bindings/hwmon/starfive,jhb100-pwm-fan.yaml
- +F:	Documentation/hwmon/starfive-pwm-fan.rst
- +F:	drivers/hwmon/starfive-pwm-fan.c
- +
- +STARFIVE JHB100 RESET CONTROLLER DRIVERS
- +M:	Changhuang Liang <changhuang.liang@starfivetech.com>
- +S:	Supported
- +F:	drivers/reset/starfive/reset-starfive-jhb1*
- +F:	include/dt-bindings/reset/starfive,jhb1*.h
- +
-+ STARTECH USB3HDCAP VIDEO CAPTURE DRIVER
-+ M:	Matthew Laux <matthew.laux@gmail.com>
-+ L:	linux-media@vger.kernel.org
-+ S:	Maintained
-+ F:	drivers/media/usb/usb3hdcap/
-+=20
-  STATIC BRANCH/CALL
-  M:	Peter Zijlstra <peterz@infradead.org>
-  M:	Josh Poimboeuf <jpoimboe@kernel.org>
-
---cVhiZIBZAPgesklr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO6U8ACgkQJNaLcl1U
-h9Al3Af7BgsATTbw4I8eg6BU+VhHdlxELv/EqbJMu8vXJXN/rxcOAgG/WTFxe5Dj
-RwniybsWDu+0YKTG2y6SrF0BHpdV2ukv+HEOiTbWUcWS0m20N+6sMwC9WsFvZ3wz
-U5f0jcZqYbj3MU3Oq2qzzaibzTAub5ThTo+T+UOEnfaLf9wyf/6LDXN3zIktodk/
-11aBocVEEgeUYsSbNgj224of9yW/nxcvs3iTCgCwJvcRlW71EVufRQnnaQh1N7A0
-MiAN3Cyn5tF+Opq8toxI8JSG9Qp9Shp2iyOqX46wng54KGJiDIg5IqQPylAS4dM/
-73Xs/ZZrvk5an2C40ZQg/vJkH0myeA==
-=Dp4w
------END PGP SIGNATURE-----
-
---cVhiZIBZAPgesklr--
+Gabriele
