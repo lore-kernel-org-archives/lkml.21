@@ -1,54 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096852;
-	b=znC0La1JH37ThQRx3WZWCpkHRjSuXX4cAXO6eDWV4z2iX6a534GIpLAL2egAsQpVWDpo
-	 2pJD8xkE1ZuSZ6q+6LqmbWGOkYzDfcJcfoKB51vbjMjG2NQooOK+OLUcjmjd6V+VuZCmr
-	 EGAeehRiecXUZ9Ke+e/J1VGQqkdSYN33IOVFVtsN5cFpz8FktB0jcni2clCqR16/YIHOz
-	 0RXAFXiJu5yUEvnKLKVn9YTq7/T/jT3iupve5Gx/pNQxODAn5IQBAJhkfOkgsMvp499Lc
-	 acGJCNEqVYqLM0P9kbl6M9+YDZmIEHYw+oAGkxgVeHJ4zJEgpWITEjy6T14Gp5jMJ0w==
+	t=1796096857;
+	b=bSq59VT6K2bavskjmnVkdPCCOByORJYU6Ns+FNsVO5czYgPjAKjIWYORtrl+4UKTTXcD
+	 O1DynvWVq5mBuMX7Ht80tlPylGQ4fM2XWAjZTgTrONKi6/MRF8GvrN26J0O602aX4wBE1
+	 0yAe/LaE2dRmQPCXPxFU74m72NMRUSHUvcienPdS79SlNngC9vr0mTfZue4m2OCj1m4IE
+	 t+7CYMXJVEn7Jgg5OuXi40PvXj0iuzC46qeZgnxEdhY+CJufxFocdCD7q0mrgxrBh9z9O
+	 +UbyWFnqaCYXU64po9GLebGKqn3TAZ4vN351vxmtPYRWecSQHAuS1uUuypbjUqPNAzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096852;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=2Q1bAJYwQnDXxG9C3dyx1d5nKsGEgI2HMoU5vsuOr1c=;
-	b=oIbToWkiKCrz+hzh99zYjMip1m16bPtQ22CfyTbGAz/fdqMuVPxqjDI1DtQdUjJ6S4RV
-	 pMkaYYQzg0EjiCrxm1gdvKRGVL1QwSetYYQb3mQnMx2sFP6s4pi9RcQvUHoOseuGMzTDe
-	 /jzQ9bQeF9ZwhDnNV8scBEVE6B1rP0zYtJvvnGALN3/pHBufJXZ0GoTE5uMwvNe/+viQf
-	 fYEqiu0rJyA170RYinFU61WbcSGLGxDnFzYO6Czl13mesi9CLFgnhZcJCrnWU7l+2x8DE
-	 +aYRsBt6jRa7K6volIRx27df/1BXFVflon0brI5PlBP0WK4sjHiIEngwouhCiArJUPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096857;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Fvmp2ScpTyKF/lU2XlG2XIsL5ah6sZiIaiAr8m5vFxE=;
+	b=YZ1+jKQIsW0ENQaebWbgGgwClKvbbaiFJ9X60NFtzkQdy0PgWGdk+Kuxwrus+jb+Uc8p
+	 TAL0bL+OfJhiz+L0X/xoQnNcupG2xMENuuqtFYeuh8hN3o08AnIqnY1XpHnQVxAt34Y8d
+	 deRh8mws94f+hodU1rfA8/sVjOnW0kqVY8Zy7sWkRd7cBPmtkJ3e7mLkAxnyPjRbRxL2b
+	 Xf6N3pYSbg8kxHw6VYXLuFjKTU6CVHSfWBqbe2nbzYvUSicHhUGERWcljfn4EAiGOzkDI
+	 pZzt/vYJxm6HrbTyxADcboBcd7hnR48d/zuaRDof7ffxgI3wBAvokCExXqzpL+2KqWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=ElhTx4hP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hHhT9fWk;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6037D606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6037D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ab8b4887d4so7763409b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:47:32 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796096851; x=1796701651;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2Q1bAJYwQnDXxG9C3dyx1d5nKsGEgI2HMoU5vsuOr1c=;
-        b=iOf+hooYtiMsxlt8s9aYN1+YsjAOh90Zzq/m2DJqiN4Pe4q9RC60eI8n24eEgeT7gl
-         k9OIjWRIO5jxezvQV3VFybprQY387UGGY5KoKx7ALO/DkNi3swQfd1aNDVOliuhiXf7W
-         vElub4WFTgJNCnmPaVVcDoPAQleNJ0Z1hLKVsbrFtotTl8KhiLvAU3S4MxRTzqMhAFEB
-         5QkielGob2kV54FeMSPamw4SU/JLilMeNbn1uoWEe4hgvUEy2XAc+WJhXkugRHhVDjO4
-         Cpp+88RiwVdHJrCRODfvHvrqQSw7an3f8GZf8NsxD5pv08zeoKZBQlm34fWyEO+8D8vS
-         QPNA==
-X-Forwarded-Encrypted: i=1; AL+hErFeU9W4ONbxniUTEXqLi88ZjJzxrhZ+u4MGm0MrQMbmPrhnyTsLfZUiRbxMUPhiwqcNjJRic8sduF5hdCM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+saECbRB4RoESljSGxK+gDfKlAAcS1ww972aWm9b5dh+RobloY
-	DmdIW2fBdkt6pqkth/CPHWgtj2wVamLPqbP7G3GG/xnBHpy6oNqpBiAHsJDqiwHKRNIedz+cAu3
-	93i0mmMCSm08C3ykfcMjwDLATQY6fs33Dlv4x2KYoR/WHanvSZ5SbRbBo78c=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D1E606A33D
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 03:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D1E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=ElhTx4hP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hHhT9fWk
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.phl.internal (Postfix) with ESMTP id A290AEC694F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:47:35 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 30 Nov 2026 22:47:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796096855; x=1796183255; bh=Fvmp2ScpTyKF/lU2XlG2X
+	IsL5ah6sZiIaiAr8m5vFxE=; b=ElhTx4hP7jbtJWKdmwHxgYkwO/TfTU8cfc0Fo
+	gmq2NC/vDjgUDqTDmEcxleGthFrajBiT+W9GsoG94sr4cJ5cAi+cMVfRkuo8az47
+	9l2Gpj0TMIxBPH73ccKzp5ld1N21vt91Jy17ZNSQsQjsddJW8DZzMCWujqGKyqqO
+	JoWGu+PnTBjc6zwISEU2/qh1HoEHZqke15GugC54Llg7TOEwRl/ji4N8r6ODJAIH
+	B6DBq3E7mQciyX6p5VBYNkIY4+jg1ziaDCi8JmG0SxZSaNsJlqu9knXZ3eG5iKn6
+	xN7c2EXA0w8JuLORcX7sDiuM+klaaouCOmqgLK2xIjLxzziaQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796096855; x=1796183255; bh=Fvmp2ScpTyKF/lU2XlG2XIsL5ah6sZiIaiA
+	r8m5vFxE=; b=hHhT9fWkgD6UVjyjwLKXY8kZtvlNQMCmqPGQn27yhtSNNTvyhAU
+	KHery/HMjh874g0dS70SLF6ddTmVR3QiLQQijreA1FuPFBvsYuSinjPkv/CA4E4t
+	WqEzCBAxIV/+2qO9Ye0Y7G6bhNNR6s2EcUv6C2v0pUR6fpPEVh6o/ttxQCt9e1/m
+	LkRxzBzm5lu0+K5Ee65a57LzNIyzUD2qYxUao0spc2KHRT4Yfu3H0q/EBROBAHGF
+	DzChr/yi3jU81EwFa2Re/eqMy4RY1TutUck74f/lJO0yDkCkwabX5wKLbiJixsvd
+	GmqFxgIzJZDastBnyqoo8fk/YRUr7FYMq+g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796096855; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Tl8c7P4vvSi/fGqLx49H1e6iKBLP4Z7Plyg4yFuJ1PflXX8
+	FWnILxhCLp0L0QvIhns1arPyf48sX4Dp2vWP77m8ANSeLfGHEu6YPXdeQx0pcPoV
+	in5JOtQLcBqGs0AHYmmA443gCXtmACUlpCvLXMgSIm/pb9Wj84SV31ccjU6gu8lr
+	69JQaJ1DjGnIGrshYWASn5TFnDr7Mk1VOnwMBUMz/5hxNtTmU/RvYu9gtcdPxtG3
+	epXcHAwUpiR9N6lj79MnvlFmWu6BF7uXGwIsAyBywDzFdcMO/87z/RcWNuvBMklu
+	FFaOT5QR6PR0CZ6Bv4fXFC63S/mWvkMT4IZEczg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ZGwOHfdCYhN30aj+IDDdR/4MbAj7heW9xZmHwkWlToE=:Vu9Bau0K+R+Hym27y2mcdxjGLlXkzFA3pacBtjrJrzY=;
+X-ME-Sender: <xms:V0MOa3VBtNI2kobPeE5gnNPcUD-Sr40X0glxiKBc8Svj1DoTl3Ay3g>
+    <xme:V0MOawRrGgb59Gg9-5qhRhSBhKsPI7TomREc-HBc7tEzZr23THIqtfx5kWEOhHdao
+    OsCay3Q_UT8OaUdRja9-sDJrrSUrlWWkKTGIHnRFlxhdWPjIPCop5o>
+X-ME-Received: <xmr:V0MOaxn9ybw5bRTvwSaXs8Ndmji9qdLabsRvOzR1czE388Z4DbFjwX6fFPuo5sCw>
+X-ME-Proxy-Cause: dmFkZTFl+vD2PlPsjAFeP+dYrWp1hta0T6TzxjsUdi4U790LhZYmVrmpKlG+NmzyinF9tf
+    d/Av6xyePC536TncmxjCVb6D2/CMIWD+WwuZBq5VC4WFQGNuO7b0z4Tmf9Z+p+YwwzplC7
+    G5ARawrWvEKyGkblHXoZykaJ5KK+8fshhuf4xlyln2TyWnHrn374Rt5L/SS8xfB26j+CS9
+    Io+iCX5hm7Lh/gha9jkLVX4PgCRo+pa1PvQwyLoB3gF7qysZW9M+Dmk29T13qQ2FVkxT3W
+    UAngcZ2O6gqKRqJ/MiQh1I3qmaSIXIgl7BAW2kwef6eRypAF59qNQoU0PDZ+VwiZb/QPYH
+    w2gJj5p8smZsTNozFCUcaDJ6TyktfuxAJTOEKvbA1C7bBzQGuDy2qNHqMiIaiGxe4OtMMu
+    b30UQbIbKw0YopDG4jD0DeQUFr/j9IiZ7O3YQnl5RwNeK39prf1CxgSP+6DshPyjKPYiJB
+    pm7HW0qoGNK2AwGRlAbxwkyAer48635wNX7FX9TZ2Kdf+HKZjMYjPkiht9J0ahk1044nXW
+    ZIQOkY5cP76UBaI7ijbn/6vD9aBKgdVPwl3K9bu1CRfPI91dp2vcZ/Jr5+VYiDygCwd9Js
+    ibknVBz8Low0GVjZSQ+DW6vDtkMR/Uvv7pLGdvbzyKBvX+0U4udkFXXy8XTA
+X-ME-Proxy: <xmx:V0MOa26Zvi7w7RFSXT1X673uYJMG72XSbhlzU2tJkQYATc0cvWxR3Q>
+    <xmx:V0MOa3iDQm7ZKsQnkNv43TlrhKbylO89Nnc5DSPlvMmeGB0F3Q9dNw>
+    <xmx:V0MOazHFeIVK3CQruBH3_1QO3oD2f081eY6i_YnUXQoBDuKAO32gGg>
+    <xmx:V0MOa9S5TjCPDyRBRgKMFbS7cu3rwdqm3j0i3I0Q0_-oFbwY83370w>
+    <xmx:V0MOawQfb4QevNQ2jBuDSpxwcxODLZPUKE6hgwGyDqIf5xJiGb1toS1Q>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 22:47:34 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: [PATCH v2] ksmbd: fail FILE_CREATE of a named stream that exists
+Date: Mon, 30 Nov 2026 21:47:20 -0600
+Message-ID: <20261201034720.2178803-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,48 +125,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4f28:b0:568:d1f:5824 with SMTP id
- 5614622812f47-57a0c6b59b2mr37586615b6e.62.1796096851466; Mon, 30 Nov 2026
- 19:47:31 -0800 (PST)
-Date: Mon, 30 Nov 2026 19:47:31 -0800
-In-Reply-To: <20261201034724.362378-1-daiky0325@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0e4353.8e3793c5.1bab8b.1357.GAE@google.com>
-Subject: Re: [PATCH]  ext4: submit pending IO before restarting handle in
- data=journal writeback
-From: syzbot <syzbot+2cc28770f99213896a7c@syzkaller.appspotmail.com>
-To: daiky0325@gmail.com
-Cc: daiky0325@gmail.com, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git 3fdeb5ad9354455794a2d024207affaa2f4eb790
+An open with FILE_CREATE of a named stream that already exists
+succeeds, and the client gets a handle to the existing stream. The
+stream lookup ignores case, so a name that differs only in case also
+opens the existing stream. A client that uses FILE_CREATE to make a new
+stream cannot tell that the stream existed, and its writes change the
+existing data.
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+Fail an open with FILE_CREATE of an existing named stream with
+STATUS_OBJECT_NAME_COLLISION, as an open with FILE_CREATE of an
+existing file already fails.
 
->
-> Signed-off-by: Daiki Harada <daiky0325@gmail.com>
-> ---
->  fs/ext4/inode.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-> index ce99807c5f5b..7c0994896114 100644
-> --- a/fs/ext4/inode.c
-> +++ b/fs/ext4/inode.c
-> @@ -2680,8 +2680,8 @@ static int mpage_prepare_extent_to_map(struct mpage_da_data *mpd)
->  				goto out;
->  
->  			if (handle) {
-> -				err = ext4_journal_ensure_credits(handle, bpp,
-> -								  0);
-> +				err = ext4_journal_ensure_credits_fn(handle, bpp, bpp,
-> +							0, (ext4_io_submit(&mpd->io_submit), 0));
->  				if (err < 0)
->  					goto out;
->  			}
-> -- 
-> 2.56.1
->
+The handle gets its stream name before the stream is looked up, so a
+failed open of a stream is closed as a stream handle. When another
+handle of the file has delete-on-close on a stream, that close can
+remove the stream that the failed open named. The new failure would
+then delete the existing stream. Make the handle a stream handle only
+after the stream is opened.
+
+Suggested-by: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+v2: Make the handle a stream handle only after the stream is opened,
+as ChenXiaoSong suggested. Sashiko found that the failed FILE_CREATE
+could remove the existing stream when another handle of the file has
+delete-on-close on a stream.
+
+Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
+sent FILE_CREATE of an existing named stream in several forms, and the
+other dispositions, to the base and to the patched server. Each
+FILE_CREATE of an existing stream got STATUS_OBJECT_NAME_COLLISION and
+left the stream as it was. The others gave the same results as on the
+base. A second script held delete-on-close on one stream of a file and
+then sent a FILE_CREATE of another existing stream of the file. With
+v1 the existing stream was removed. With v2 the existing stream was
+kept. smbtorture gives the same results as on the base, and KASAN
+reported nothing.
+
+This patch was developed with LLM assistance.
+
+ fs/smb/server/smb2pdu.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 89aad1acb370..0e0946bd5684 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3689,6 +3689,7 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
+ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+ 					       struct ksmbd_file *fp,
+ 					       char *stream_name, int s_type,
++					       struct stream *stream,
+ 					       bool *created)
+ {
+ 	const struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+@@ -3703,8 +3704,8 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+ 	if (rc)
+ 		return rc;
+ 
+-	fp->stream.name = xattr_stream_name;
+-	fp->stream.size = xattr_stream_size;
++	stream->name = xattr_stream_name;
++	stream->size = xattr_stream_size;
+ 
+ 	/* Keep the existing xattr's case for subsequent writes and removal. */
+ 	rc = ksmbd_vfs_casexattr_len(idmap,
+@@ -3712,7 +3713,7 @@ static noinline int smb2_set_stream_name_xattr(const struct path *path,
+ 				     xattr_stream_name,
+ 				     xattr_stream_size, xattr_stream_name);
+ 	if (rc >= 0)
+-		return 0;
++		return fp->cdoption == FILE_CREATE_LE ? -EEXIST : 0;
+ 	if (rc != -ENOENT && rc != -ENODATA)
+ 		return rc;
+ 
+@@ -5370,13 +5371,23 @@ int smb2_open(struct ksmbd_work *work)
+ 	}
+ 
+ 	if (stream_name) {
++		struct stream stream = {};
++
+ 		rc = smb2_set_stream_name_xattr(&path,
+ 						fp,
+ 						stream_name,
+ 						s_type,
++						&stream,
+ 						&stream_created);
+-		if (rc)
++		if (rc) {
++			kfree(stream.name);
+ 			goto err_out;
++		}
++		/*
++		 * Attach the stream only on success, so that a failed lookup
++		 * or creation cannot delete a stream when fp is closed.
++		 */
++		fp->stream = stream;
+ 		file_info = FILE_CREATED;
+ 	}
+ 
+
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+-- 
+2.47.3
+
