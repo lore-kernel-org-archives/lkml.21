@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120723;
-	b=cTpgy09SmtRy/aMBi9PEADhnwilAt2DtqKZVy1P+jW+LYULZkRIONdEZojHKmNxcbCoK
-	 4BRUrddCln32n4r70M/tjwl7amARiyIGLD+YCu6tRWONhS+IqBF2ix1Xy89KYBVSBtfbO
-	 hnv5BtjW+m1PMT4szMMsI7erekA75F6R83nwsKOYmxb3ny2BeYUJD5Oj/VzmQx76ESw1k
-	 Ua+LBS4am2r73fMynqZ6r8IKG3G6ZbeciCFIoMrZsMN2famIPAB9lZthnVRuaugsBoTB7
-	 BnGWx/qjCDCkpBTmVQy/TtEtF7gErMU5hvmdZHVV8v0Hiu78ViLiES/HyfqjR+M/vcA==
+	t=1796120719;
+	b=NCorZPi8ITMfbuLa38LAPkMpSO2FWST+Q/x6nKwDo39nlh+dAVtzkeISfsMJWfftoxuE
+	 wMe5muG4wd2ghZts5mrZ4fFVZEpQ/qiNk+ja2ifgVFzx3fLj8L7JV0XSNayl8cM5J2+g1
+	 KH2CIvdhHAckVmybgfgumUdHU1eWKKiAH786rSU27GUMfF0eNDvQQwC9l2bChuWJPB/Pb
+	 KmLchwLdkWE83xGK3cMuip7Pb85K8v8qyCPOMnNJTXpCPHLJ2bVUiCAAPEuVPRfH4b7FC
+	 ybE6/Laufe2UKUvxEGhVgN1uEsbXZXXYYER2iZT0AvRwaAv6HLOAa4PPW/4Rvx2VS8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120719;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iXyY+UYmKdflgbYV1YHbe5m1ibrRAzHSBYj2RsZcPe8=;
-	b=RC58AeB66poLj8QikkteswhnSRhYrIDq1l4+QHa8/6nUNF65DlcIr6I5zeoU5pEa/MVc
-	 2XYdwV005yVJlEuXw2H32eyij92KDAqoyQCdtZmW150k0XR4kOKBq5XKd/FUFzzKSqYXt
-	 AL5YJnQDqfDkcICeKznlI2OZbkzZsS7qNLNCJeM5HEW1FB+T52dZg/+BC+lTgHV9ahOFE
-	 62tBihA6g/MZcLve+IWxLOM770HmTGMGoCbg4mqNT+Q3f+JW5c/S9FR0DXjij4NwM4Sir
-	 PhtdoH+FV7VE/EeUAGEirfWoxWD60FjD9ftKwfiWsCq9hfj5d/k3Azw4SATyeu16GcA==
+	bh=q6/GOlHX/rHWCXwjgQKfv6icGhiILOZa+YGNntlphsc=;
+	b=qImcDFYkXcsqrhEOEZ6hoRhPb/9hTUXNldODDwJATk9M/NNVaiDmh5susE0H7tk2+kHR
+	 MYoltflsuPxFUkhxuv8fXd12NsrFFsBMIHC3AlJPMb7xYHCE+X6glqTk5qE/YyAKpYEcx
+	 FihN+23exrKXeN6elPomi2VGvdcsQfZgjqdZGGPz+gbrdC/38fdph9QmaJQeKSDcy7fL8
+	 qXdjrh6UESFaY65XKbyu2Pro/n1FhoTL8npibHs/MKY9ocnfN3PY30uXuvBWM4Y00erUj
+	 Lp7pYcedILuSq9VVAHNjMmCH5STLuahZNiMVgStHUqMNkCH4nqjH22BNpmdDyDHm5QQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgKnKqNH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5g0c05J;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03697606A69F
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6F7606A335
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 10:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgKnKqNH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5g0c05J
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120722;
-	b=FsaACB8qatkTffc2I49f73uNk7BYGXI6aggKrmaYtjZLDgDtjk/bIquZgGYfYT7pvumY
-	 swtz+SklvVGqd50E8xuVkD2OyHblc9RgGMlWpkIPHMoGhFxhhDN0fBsMgl7nCdsp7wTBl
-	 z6xvm2d9JaVCacNOu2FKrFwmbrUXXTxuTDvJVplU4sJm5o8HhhJ430HRBK4ygcHlyB4mS
-	 /Y+jLKtAFYlMlkGVfjhbtefgHCg+dSNQGjyN7sdmnS/IupRanXzc0gvz7eB0Ugo2yPiag
-	 ZjJZNMfs96e6JC4tyIP9LSCsHpQ43V5erYN86KEVEpli/3wBPcWNXybilW/AJWLznFQ==
+	t=1796120718;
+	b=y7AKVrdm35MPiJU/uuyh+vwXVX3Ivcb1k26LXr6LCPbUu2I4B7qRERlR/tLXnG5as1SZ
+	 MAgWTzSWlfjQ4oD54VonCu/5XU9AHpCXym7HzIryBQnZcMWHuo0+nQ/OvyOw9A8S80ceo
+	 fk0x4vDqDnwUBBU2yR/E1l3fOGr/Mq23gWOyShIkcVVlhOlDbJzg2MKSpA3FH7Zf6kwob
+	 xj44f5ylJ1PRBrtQu56QsmJo8kS4eLllN4d2vvzbS9LyzWkcPfvXzPpp9vXlvgXmcnMVw
+	 P/gSarv96cu+xUhlAI53F7gpwIvWEy8r3/Ae6AWLj4He0B3ZMsdNS6w8BNIVkn3VGcw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120722;
+	c=relaxed/relaxed; t=1796120718;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iXyY+UYmKdflgbYV1YHbe5m1ibrRAzHSBYj2RsZcPe8=;
-	b=fJgisRmLgy7vecb8gm/Cd3qGfIB2x/f/7I9tHB7VTijzotiocVjHFhu5mrN8uTBBug2p
-	 r3tAxtFanTwilszg0LhdWnkFFAGnLc2b9jnvziIuvsofe6OqScA7f3Wgu8hBgHSQS+YAQ
-	 ZMM9hMYma86vlEZc3unZ0LDa5gQC2ouXuLWLjRv5tekH1MqVzt0N3SlAv5MvUUBs4wX8v
-	 rRgKB/7HYSUmqCuzSOifOy7+G98T7vh1Br2M/JdgjaV6CJ769XYIvvTUyn57oS/bIMBO6
-	 ZTxmW6K9eDX3qH+1N54WVdSuZdEoX3I10U6UAptt8hs/dWtWfXNnLNWtA1Nj9dXngFQ==
+	bh=q6/GOlHX/rHWCXwjgQKfv6icGhiILOZa+YGNntlphsc=;
+	b=KJoZI/gSgfnJMxZoSMCZhjguzyCyHY2Y7t18q/R53Z63yLcksS8nZnzJ58mBckaeiSxw
+	 OXZTVArnlJp9rv7p56mcItScl75zBJTbzBs5n2rhpp6wP9OLd2ZLAD9A+NzFpW8hBtE6H
+	 pHj1XY1h4z7NOHHDm71lhf+kLfcTBhaAgRZxGMzZrLVLn+S+Kgdugt+sE8eOuvwDv046u
+	 Me+1KKk8QCAW8jrowou+EJ6sYs8kL9SMOqT7hZZaXktH+B82kL6JLkxGvksiQM7TzuzFW
+	 LQnOWdKpNS4ITWE88Ycrld0eSssKuw1Dt7anEjvXctqwwd/PNWSvQJpwHuTU0awDgKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9DA61F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id CEF191F0089A;
 	Tue,  1 Dec 2026 10:25:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120722;
-	bh=iXyY+UYmKdflgbYV1YHbe5m1ibrRAzHSBYj2RsZcPe8=;
+	s=k20260515; t=1796120718;
+	bh=q6/GOlHX/rHWCXwjgQKfv6icGhiILOZa+YGNntlphsc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YgKnKqNHqSc1nBhpxjF+694g8YWGidML72gWwtUJrA6pSzZmtpfQh0fG6h0slvoeu
-	 c1UN4Zz9BDUdBJ6VAi9M0/7yw8BkTEMAnLNtRYCTzVxieEoQOOfipIMSKGaJPpYNT+
-	 yO2nJfhuwQ7T2NtfULW+gMRJxFYDLvpA142G9M8eXR+554kwmzjyMxj5jqM9rOEs7/
-	 5Y12c89pP33B+eytIysLiUpCzMRcfKJqwmbCdmEO5Yc7lNl2JuOUvZn32iOpFxaBzc
-	 BPI5yAlqMaRE/etw4luqRMdazxBJK1wZjPYcMhQg6F9c74Suy6k5rc6Gf0GNh9PxRY
-	 /Ngn5gSR1gf+A==
+	b=P5g0c05JKfc5a0dOQnOQctLF/ZeNHcINiaETygXk3bz/ixI7WHz6+bO3WWb0wB2hW
+	 hsoO/WqDD6Rvf+k13mj9+sxy/LGxSa8NqNgJ1Am34757TEEcI1oR2pxQhekWmnPWbL
+	 hsXQ1h3m+8hvADcIruAFVGPjBEk8qS3MbOgz2mO5a5gtwDfmXLCECnzChCzRgZjF6e
+	 hPUrCA6h0EWg70q90pBswIN8BVGQGKTQql/eqE+6wuff9Hy1SqVroclNa8NQPMAi3u
+	 NyT2+O6sCU9MojLyWspcU+oeNabTTBKoFhwoTbOhWTsilzQ8YI3LUIFlI1Glq+cqKz
+	 it3kYw6b2yN4w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33CED4ED02;
+	by lkml.kernel.org (Postfix) with ESMTP id 5A25E4ED0A;
 	Tue,  1 Dec 2026 10:25:09 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:25:09 +0000
-Subject: [PATCH RESEND 1/2] drm/rockchip: vop2: Reject double clocked modes
- on RK3588
+Date: Tue, 01 Dec 2026 10:25:10 +0000
+Subject: [PATCH RESEND 2/2] drm/bridge: synopsys: dw-hdmi-qp: Allow
+ interlaced modes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-rk3588-interlace-v1-1-53b9a9153499@gmail.com>
+Message-Id: <20261201-rk3588-interlace-v1-2-53b9a9153499@gmail.com>
 References: <20261201-rk3588-interlace-v1-0-53b9a9153499@gmail.com>
 In-Reply-To: <20261201-rk3588-interlace-v1-0-53b9a9153499@gmail.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -105,11 +105,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
  Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120708; l=1221;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120708; l=903;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=552SdLdmG+KybFPqh32b97uQLYRUzbBP6Eh4nDlCs5k=;
- b=e+8kkBei2OH2R2yCv6nBsKwTPARkubkxFtZ4zakMPTdql3M/tvBIya+5ydykb+YKGSHWk+YIi
- +q/roYPV5mfB0MEYBD5bARZHi7aOC+F1tALm5J2T+DN8EJ36Ho5fgtC
+ bh=JdB991WB7QVchwubHLTwNcdcVa5HjMmWEsErXD/u8W4=;
+ b=MEHIAFSe+F/2O8kq6NW+O7uwtRSC5tY1RqJ4xTiLoe510+qmlnU0kDo609QvAIMexCtG9W7Js
+ dzmVDA6aSLEBMwu6LUtYoACqP+Ux6PcoxZPHaOa5cS84ZNaJvsJSHDk
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -120,34 +120,26 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Pixel repeated modes (DRM_MODE_FLAG_DBLCLK, e.g. 720(1440)x480i) need
-each pixel sent twice. RK3588 cannot do that: DSP_CTRL.CORE_DCLK_DIV is
-reserved, dclk_core already runs at dclk/4 and the HDMI QP TX has no
-pixel repetition. The doubled dclk then sends a timing that does not
-match the VIC. Reject such modes on RK3588.
+drm_bridge_connector drops interlaced modes unless every bridge sets
+interlace_allowed. The controller only forwards the CRTC timing, so set it.
 
-Fixes: 5a028e8f062f ("drm/rockchip: vop2: Add support for rk3588")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index 76d151b8bc52..1458d8ae79d6 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -1581,6 +1581,11 @@ static enum drm_mode_status vop2_crtc_mode_valid(struct drm_crtc *crtc,
- 	if (mode->hdisplay > vp->data->max_output.width)
- 		return MODE_BAD_HVALUE;
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index 984220928836..75b5adbe8178 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -1169,6 +1169,7 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+ 	hdmi->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
+ 	hdmi->bridge.vendor = "Synopsys";
+ 	hdmi->bridge.product = "DW HDMI QP TX";
++	hdmi->bridge.interlace_allowed = true;
  
-+	/* RK3588 cannot repeat pixels: no CORE_DCLK_DIV, dclk_core at dclk/4 */
-+	if (mode->flags & DRM_MODE_FLAG_DBLCLK &&
-+	    vp->vop2->version == VOP_VERSION_RK3588)
-+		return MODE_H_ILLEGAL;
-+
- 	return MODE_OK;
- }
- 
+ 	if (hdmi->no_hpd) {
+ 		hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_1_4;
 
 -- 
 2.55.0
