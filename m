@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137126;
-	b=0IgpzqRogh4js1U8MnANSnUCMH+pOdS21OplYVoUFyOt2iu8DtJmzLiriG/keCSOFaSN
-	 3JP/oWM+xa/WmoMLaHf/azb0fdhdJHSZc9WfQ/1Y09HFIcrKPClPIzVaJQTMm9VruXw9s
-	 OOJ4f0frcxiXI9g83fDXSxtH6nAIkuIjMyqgYnW7pzrNjzHLbJTCsNBlaIFMs6FcqRIus
-	 nkg7deeuoeAfn/6SVScVj4XfTTF3UyD3BgLumTstccT43hJfYS/pxHrDYOWI11LLJSisP
-	 /tNslgBbboHABR7LNIWUYjBNSohE3PW65utwxLFLy8rmwGIHZb46EjR/gqKwt3SO5fQ==
+	t=1796137270;
+	b=Q84ZQfCmDDBTPx1jv/tsJpr6MVMiKprpPVDEjlf1Lkxn11x8OtaiYXy4Cy3khNf+obix
+	 dJX9DGhG9wvZ3HTV8uOBLzcp8nmeg9hWheW7PX5Pu3gQFRwsDJoyJuhQ1ytpi5KT2wqhz
+	 hvyiBgqJODPhJoF5l5ma//T0g7BBVTtGJvWhu+SfzpVtuEciNFvVEcXp6cORjlJ0kz9ar
+	 rUXxJ2h/O+Ar/pQgfyUkiRS2fx9SxPvEpTzliJqRizIhmqXu2gEWBSSZx02pX9Ob2B+27
+	 RNA4UW1cawsBubCUqiyVeBZEfmL4/gIIeV68oTXWQnTPwMOBdkvf9v6tluNwHwS/PdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137126;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=sVY0994ejMMAvF1sQ/XLSesv9SFsZoTa3T71cEK8XmM=;
-	b=hSk7+z87++FZf9kN3qgWTn/Y0lBCTXrB9hgycIIG67IkDJPq59r3b+CFwCapa+SfVa5x
-	 9yU0/q2AuZsLsCHw2OQK6LL0mMNNobLkk7T2esJ+HrnRqNDW+tossmDO7+hr1OSY0p84O
-	 /fWrlw7Sb4FCyKbgLktgzjpm9r+57mJz5R3TQhH48rd/12aQtU1n6yHdEY+E0ajuVXdKG
-	 h2188U4QIBb9R7zvTPqhajad4SXDCHFl6hx/q5DffX7SbY601W6wnvX7vwKwTDDZXPx/i
-	 O2RjRywJIjnFMdPQ3qcUVk+VoQwdZlfNpk3JNonmcNtsIOAC7xYqedmClq71aUBzmrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137270;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+	b=WEbPNaxmakdyi0cKmLtZKxOwZA/sLliqjiLYdaQM0xnAfw4APaGGtsxp9WwFBHDy7R2t
+	 ZCKEhz73IAeQiQyhaxOBmPGxfjzHDLBj4HnrqaFWHF00KBD5XKYF7W+BEuEYWVPOPHZQp
+	 lee99mZaanejbzz0CXDcRHIeF5IZwLLTKoh2YmLexzAB79JEq9083TR4+jBkG+/iHGo3V
+	 nNt3KlOgxwpZJJ1jt/WTUqeUbLmOD5KKYDOeZjhVlddpf87xL4B8TcJ5nUoUGWm1UQjoQ
+	 7AQ18ew539BFyir96pznxOrT+KQUWJKiFrrFBqy3tyfXbDP13v0lT4canYHLvzEf1eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WOzdJlrS;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLkOuGtr;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99118606A32D;
-	Tue,  1 Dec 2026 14:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99118606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52347606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 15:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52347606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WOzdJlrS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLkOuGtr
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso994810f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 07:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796137126; x=1827673126;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=sVY0994ejMMAvF1sQ/XLSesv9SFsZoTa3T71cEK8XmM=;
-  b=WOzdJlrS4qn4jSeurOfSaRXKqQaqoT/wkk5S35sK7DHHVHDs4ZxJexho
-   gvU73asU1mPcqL+LBr7qYZMoMnXXkJ05dfyXfOct0fFDiq9p+SD08Xvc4
-   Y/TCEMTDouVmzx1yajUA3qt7i5ahY8uk4Kfmu8aKocnL3E2Ju9f12KLiv
-   UOJLDBw3tvnavCez5nU5sCreEm8ySQTF7Xe2nfvljzc3TTPXAgFdtPEgI
-   YNTonn/QspldJeXeMG9W6jOZ9626H/M086tTSfDwqaSasFNbhCMhROCL5
-   ngjUMoYvUV45KfGRdg/+3axX30bEn3DxQ0Csyjq9Wp1hON58q72Q6hXs8
-   g==;
-X-CSE-ConnectionGUID: I6+dxs8WRcWntr7FGb2urg==
-X-CSE-MsgGUID: YuiNZ2dmQ0GtuZCWnHt6Kg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4923861"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4923861"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:58:46 -0800
-X-CSE-ConnectionGUID: LlYKtGHzRPG5QyHh2VX8qQ==
-X-CSE-MsgGUID: IfNhXQtTQlieH2m9bp6C+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13493756"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:58:41 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 16:58:37 +0200 (EET)
-To: Jonathan Corbet <corbet@lwn.net>
-cc: linux-doc@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>, 
-    Shuah Khan <skhan@linuxfoundation.org>, 
-    Randy Dunlap <rdunlap@infradead.org>, 
-    Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
-    Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
-    linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
-    Vadim Pasternak <vadimp@nvidia.com>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 0/3] docs: ABI: report a symbol that one file describes
- twice
-In-Reply-To: <877bhtgifb.fsf@trenco.lwn.net>
-Message-ID: <97567413-940f-f5d4-b1cb-3ba7c8acb73b@linux.intel.com>
-References: <20261125221758.2535044-1-takano32@gmail.com> <179613666138.15932.15969604689082412217.b4-ty@b4> <877bhtgifb.fsf@trenco.lwn.net>
+        d=gmail.com; s=20260707; t=1796137269; x=1796742069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+        b=yLkOuGtr7xsBcXN0MPoeLNaZmBhecJM2jqzguqfpuegMAeiDl9JioaarwO6/XBLlkH
+         PecZqtV71W+PNU9gJuFU8JU7i7isSmsrZzfmZpOqVRV8ZaLGZi/fOnl6rjtMUrpwukmT
+         MGgD3y7gw2pSoE1sxO77b6kUchSK2s7MwgKP5Hui3tbi1OmDcb/5JpCkBF//TNMIeG4C
+         WGVefCGfOr44r2ZIQH9gsjUp+3879+YSgBpVgzA1n4VbFjFfFZr84RWm/JoV98K16IrV
+         Ka8vuZBQsE0mYuX/l6ZJUP59pBetSIjuOKsNTBdjVK6ltfSHYjzUwBAM5lpDqtX9NLXK
+         gvbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796137269; x=1796742069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+        b=pCTxzfeI2k4UjNoEv8REBelqQRtScYrN1a0RZqsCrg5M/8KTI28CuTcL9+zWFiX8lG
+         VYDTYW216BfRqlgx78FCfDboDrBX1JXoffHcew5qlnzLzgHlDq2l1tsVpkudjOn3P0p/
+         eta2YY4E47404QJfePjQs/un6Mp2/LYGd61EpsdfZZwhY1hUa3tq62ZQYdEuhm1Pnc6Z
+         n6n/dK7EiyF+S203a3VsqgyY+r0fvd+5HxoGfwj+6C2KzjfSmsg2FuOTOAVoCvT/R45e
+         4AmvnjSR8kLpb/U7qoIyoP1VtQNrCRjlLwho5+ev2AEJ2YKKkgXNBBhFlNIx0lsA8YuL
+         oFxA==
+X-Forwarded-Encrypted: i=1; AL+hErFXR2nnkrrU2V/BIQyfRRWrFehUIWTa1i2JImlPuCDsGh0rpd2Ir7UJV11US6qT3u1qRULy+2Bda5zsKiI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lfskwvgYTmo+68c24NJo7GQrfsR6gnOx7kfHIj/zHUrkDyp+g
+	PIkpy/+oAVOjYFjnC8iY/ZZRPEl4UMsShjxChRNxlf7DHRb1ljePe2Mb
+X-Gm-Gg: AZFdTZfH8+tcVHyAhLqOlmmjSZGN1BM7RQcIrl1aCaGwZMNLmySWErz1zz6wX5Iwvai
+	T0hteKUCVZIkr0Da+4RveUs6IB6ZPZWXlZqZJb47sfm2F4MO6ue/oH6B21S+TrNViULcHyzmg6i
+	2I2FxbgxB7qQl1r2dApaQortTnJAivy2RJZqbAxV5SXzpGpXHBGve++Y8+RfRo9cxgIA3yzEhao
+	5gDKwrIsipzq7jijox/4o9bcFMKOsyXe7w8my4rc73WZ7wf2gP19iIZC0/yliI0g/nLJ5F73AO1
+	NiRUISuG1Q54OTNei9P0T3gHy/b3uE21JPaXdyO1XKWGuc8LBY0hGgU0V94qyGflRRGldNAMV89
+	lhHCGSbZcESqxfn+UNmiAb3LiF8wqvMJ6315mo3/SDqHgB7wEqEkuZoIgwg+C4v27by+zi4yLoH
+	26Qc6Tg1Z3yv8KRU+p5JFeXRr/3Tzo1zKaBF5EuwlIiUFXaLq1V74TReaDq3mBGjQfddKr66lW/
+	i+s2Cmf+iMKRQwCFM9v5fOSWAvOMWpAs2duX4h8VfLGhvWDAC1WGKqFxDe9OogP/O9JqUvoMmMH
+	qSHf6YL8Q3D0qPalNLj1rjR3SCHI1MBCQm408vg=
+X-Received: by 2002:a05:600c:1c28:b0:4bb:867b:f0f0 with SMTP id 5b1f17b1804b1-4bb88810708mr809181075e9.15.1796137268310;
+        Tue, 01 Dec 2026 07:01:08 -0800 (PST)
+Received: from grower.termidesk.ru ([185.32.132.89])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm954355915e9.6.2026.12.01.07.01.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 07:01:07 -0800 (PST)
+From: Alexander Martyniuk <alexevgmart@gmail.com>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alexander Martyniuk <alexevgmart@gmail.com>,
+	lvc-project@linuxtesting.org,
+	Mike Marciniszyn <mike.marciniszyn@cornelisnetworks.com>,
+	Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
+	Doug Ledford <dledford@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	"Michael N. Henry" <michael.n.henry@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyan Xu <getshell@seu.edu.cn>,
+	Leon Romanovsky <leon@kernel.org>
+Subject: [PATCH 5.10] RDMA/hfi1: shut down the trap timer before unregistering
+Date: Tue,  1 Dec 2026 18:00:53 +0300
+Message-ID: <20261201150054.510414-1-alexevgmart@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,61 +105,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-2095550546-1796137117=:1168"
+Content-Transfer-Encoding: 8bit
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+From: Hongyan Xu <getshell@seu.edu.cn>
 
---8323328-2095550546-1796137117=:1168
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+commit a1c9d476c2316685f85fffb6450ad88d01836357 upstream.
 
-On Tue, 1 Dec 2026, Jonathan Corbet wrote:
+MAD processing arms a trap timer embedded in each hfi1_ibport. Device
+unregistration does not stop the timer, so its callback can run after
+the port and its containing hfi1_devdata have been released.
 
-> Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com> writes:
->=20
-> > On Wed, 25 Nov 2026 22:17:55 +0000, TAKANO Mitsuhiro wrote:
-> >
-> >> check_issues() compares a symbol across files, but it skips the case
-> >> where one file describes the same symbol twice: the loop returns as
-> >> soon as the symbol has one file.  The ABI parser keys every entry on
-> >> its own, so a repeated symbol on one file is visible as two entries
-> >> that point at the same file.  Compare at that level.
-> >>=20
-> >> Doing so surfaces two entries that claim the same ABI:
-> >>=20
-> >> [...]
-> >
-> > Thank you for your contribution, it has been applied to my local
-> > review-ilpo-next branch. Note it will show up in the public
-> > platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-> > local branch there, which might take a while.
-> >
-> > FYI [if applicable to your patch], as per Linus' policy change, also
-> > fixes are mostly routed through for-next unless the fix is for a
-> > commit introduced in the most recent cycle or is clearly a regression
-> > fix.
-> >
-> > The list of commits applied:
-> > [1/3] docs: ABI: mlxreg-io: Drop the second shutdown_unlock entry
-> >       commit: deb5935bf1d96df6f48ad94496255299b7fd3564
-> > [2/3] docs: ABI: hid-lenovo-go: Point one entry at the top-level attrib=
-ute
-> >       (no commit info)
-> > [3/3] docs: python: abi_parser: Detect a symbol repeated on one file
-> >       (no commit info)
->=20
-> Um ... this is a docs build-system patch.  Why is that going through
-> your tree?
+Shut down every port timer before unregistering the IB device. The
+shutdown form also prevents a concurrent path from rearming the timer.
 
-I only took the first patch, rest is b4 making mess out of it in it's=20
-automatic thankyou emails. That "(no commit info)" there's no=20
-corresponding match in my tree for that change.
+Fixes: bf90aadd630c ("IB/hfi1: Send MAD traps until repressed")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Link: https://patch.msgid.link/20260928134151.1213-1-getshell@seu.edu.cn
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[Alexander: del_timer_sync() used instead of the timer_shutdown_sync()]
+Signed-off-by: Alexander Martyniuk <alexevgmart@gmail.com>
+---
+Backport fix for CVE-2026-139571
+ drivers/infiniband/hw/hfi1/verbs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Does that satisfy your concern or are you also worried over the first=20
-patch? I can drop the first patch if these are wanted in as a series?
-
---=20
- i.
-
---8323328-2095550546-1796137117=:1168--
+diff --git a/drivers/infiniband/hw/hfi1/verbs.c b/drivers/infiniband/hw/hfi1/verbs.c
+index 693922df3543..06cb57da73b2 100644
+--- a/drivers/infiniband/hw/hfi1/verbs.c
++++ b/drivers/infiniband/hw/hfi1/verbs.c
+@@ -1950,6 +1950,10 @@ int hfi1_register_ib_device(struct hfi1_devdata *dd)
+ void hfi1_unregister_ib_device(struct hfi1_devdata *dd)
+ {
+ 	struct hfi1_ibdev *dev = &dd->verbs_dev;
++	int i;
++
++	for (i = 0; i < dd->num_pports; i++)
++		del_timer_sync(&dd->pport[i].ibport_data.rvp.trap_timer);
+ 
+ 	hfi1_verbs_unregister_sysfs(dd);
+ 
+-- 
+2.43.0
