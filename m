@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116516;
-	b=MR+lRBKeZJmo1+jh2FSKLfQUoVW+h/FQHs+GAyl+pcX1jo55ok+cTuEcu1KYLjaEel+C
-	 eDmDPO4nmpJq+AEj6sJcK/yzmPo0pw8o2LqwT+k0/AXc9Gacel4PLuxFFJXGkcfTud7gO
-	 iB/uOrMGZwRJOOdp9JGMwuNEUgY69ZHoQTgPgFdVTvRxvsRcEFfJ/Wqu6ud4XJblHPNee
-	 vtjh4O/MlOzMDxvLyudQResEYQEouc5t32oWD/YsbJWP8q/IhEa6kZLDW6Hx2uv1nIjgJ
-	 0dGu28ZCdrPJGot0UOFXkrESEpqaRaW4QXTboyemSgcGji96LwjX6T3EyAzLXhoPizA==
+	t=1796116518;
+	b=tRLHQgVwPgnQg2NYyXyIUEqS1EQiZKxP1uy/eLVn++FZNaGucpXFQKLOqMpEJnYaPItP
+	 x4rPZwYqc4imw/aWTnMGW+2kjHvF1y7wL/tNw694yWrsZ8y39xofeJhEk1sF5IIUctak1
+	 ClnoJj0hgWRnHTKa5MLLsbJEzgVlRBXD6Dxarcv0OL0LVLmUOXjfVfZtB0pTCKLBvLZvR
+	 1h9S1ZARE6GoTOQAYcxP0MmAC5WxJLnDlkZ4/YJ/lbJqmmWTyu2IoaAdwLLpUFMhgKXvX
+	 2BR9iOcwnojQdBFYEm/PrHHnkFml1cvu+7fpFOrDBTgFpbizF7ZLqygYU+ZBoKu7bUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116518;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=mXE+fO0xvCi2GYwqTPPkawpQc46CsFCljT7mRaIgsLg=;
-	b=UJ/ouGF396m4QviHHy3aeQauqCJAYQwwV6RuIP4JSTtxTSBIPeQ+HyzpVHH4RstBecdk
-	 0nTHLBNeUkzgDcKNqP3FxKCF9ss1ZUZLhqzzDvPacaxUHLAEBpVpVv5R5tGbf+YPlSzv2
-	 4dYdQWTeFHK6qCPwcO0SKXIfQBZrVAj6TJ+3FWN3h5Fpw60b7/BA/c02pLTXWAs4H3QMT
-	 2+3ZXn3gkDWpO/KPz45PqsWRLGP1mC5nosLfcA46dkQxc9Msf2e0jBm0zP/Gt3A31R7yP
-	 4ZNco3w1Z9U+vLasTFlsuYxu82k7wPcLND/Ad6vINnVesnU3fDdyFmP0fJLwM9okrrg==
+	bh=8gJKTmX/lODyP1ogtcSeyZxGWYVl0+p7uHUj4zLpQOk=;
+	b=gAL2QDtePYyAcdCgeClSPhbwXfIQWRHwjZt8UfpJNQ0LMTGKf0Q0zuY8yGWLlef1r8M/
+	 WJhVqDtDXkGHU5DIUpGP3AxeewJI1nISXB1xNVGWTHdQsEQqnDUMXuVuyn4SlpT5olvdo
+	 2ly2joiDYvO/cIH2K0cHYf5oqkoKB0KgpR1uGJoCK3nqXWcbTLGNMPiCgel/97N/nxFIf
+	 lqGYYeRPa3/wCuo6ZHRTrxJbNgs44DRTv7pKX5fsAL67d3mFDCL8orqF/2jR2TVzeuU7A
+	 8pAodpt/v1jgmelpOJwjtyQlFr1hs+Ynm5BY9tM8+CF1/MIw/Dk/RqQMcJt0KVGCwUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Xx+Q9OHv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5oxt32F+;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Yvov11jP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sZixVJtm;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A03606A332;
-	Tue,  1 Dec 2026 09:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A03606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC42606A32E;
+	Tue,  1 Dec 2026 09:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACC42606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Xx+Q9OHv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5oxt32F+
-Date: Tue, 01 Dec 2026 09:15:12 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Yvov11jP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sZixVJtm
+Date: Tue, 01 Dec 2026 09:15:14 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796116514;
+	s=2020; t=1796116516;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mXE+fO0xvCi2GYwqTPPkawpQc46CsFCljT7mRaIgsLg=;
-	b=Xx+Q9OHvsZNzrth4R29LNm2y3DSHwuHdTmdmv3+2o+1Nfm9AJ7cTx3ZM989Jw7wY5kcvYt
-	XcQrqe4UNcBMu/YQ0V0/mh2M81HltIG+Mw4z7IYstVWvC6juJGSNvaTNbNhdrb2MPzwB6p
-	HBddjo/If/TxuzCfZ49ZgI/pVrYsoBM1lr7i1jM8uctu1CWKhIvk0MiTvHjs2hIzFOU6dz
-	KVzn+yBprl8KvesqPvuNPLp4KnbRR4YeLy2FMyvjnaJB3yMW1EnVti3jwSlkHLGQHlwrBx
-	T6ZG6gjxsyBg283iQLDXolMVrCzvgnK+jZIsTUvqSNE5aq0SDku6hT0OKzvMKQ==
+	bh=8gJKTmX/lODyP1ogtcSeyZxGWYVl0+p7uHUj4zLpQOk=;
+	b=Yvov11jPR8hyMtqsB3PJVaq5dVFuGEnPpqeLuXhjgVCsjmXKkF+XTXWs9+YJtn1qmPMv+W
+	x0t5Ax/3cXjxIgLfyAwVHXDXquc3REmNkzad2jDO7n4NQtLlBLunn8A8digSzvoR63EgOw
+	ghCaiaILRKD28ktTvd1D7ZBNbzMAP5b3rXp4ErzAo7hB0MRkwz4jDDxEmy2ujZCaMxPTJT
+	5OhLpXePZnPHC90av758CeV+xbGSI3T9+dyki4slkWMfuKs9vgzEUthgUZ1cyY5p+yMEdu
+	H3MSmMNPBRK3/G/2HH8SmxA+weG5aKv8n2gTqTx7x+0S45+/bG6u2TH+iVYgcQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796116514;
+	s=2020e; t=1796116516;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mXE+fO0xvCi2GYwqTPPkawpQc46CsFCljT7mRaIgsLg=;
-	b=5oxt32F+6xaL2AGVSJRnPrGxURmfWWLNKduogY08bfczDU5BWA4qvlJ3yz5v9EJ23mE1Le
-	1eBcBpN8R7bS8iBA==
+	bh=8gJKTmX/lODyP1ogtcSeyZxGWYVl0+p7uHUj4zLpQOk=;
+	b=sZixVJtm1GiuKFcwXfFKIiy5+CpF237ZitaAjL7ZCOXN3BEzxZQkg/PHSPFIv19rLauNKF
+	BSRRePg7/aXojmCg==
 From: "tip-bot2 for Akshat Singh" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/econet-en751221: Chain the handler to all
- parent interrupts
+Subject: [tip: irq/drivers] dt-bindings: interrupt-controller:
+ econet,en751221-intc: Allow up to 6 parent interrupts
 Cc: Akshat Singh <automobilehacks@gmail.com>,
- Thomas Gleixner <tglx@kernel.org>, Caleb James DeLisle <cjd@cjdns.fr>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261115-en751221-intc-all-lines-v1-2-dc03a40f47f0@gmail.com>
-References: <20261115-en751221-intc-all-lines-v1-2-dc03a40f47f0@gmail.com>
+ Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261115-en751221-intc-all-lines-v1-1-dc03a40f47f0@gmail.com>
+References: <20261115-en751221-intc-all-lines-v1-1-dc03a40f47f0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +79,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179611651247.1190409.8134644087862228113.tip-bot2@tip-bot2>
+Message-ID: <179611651419.1190409.6957834639524519679.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,105 +89,56 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the irq/drivers branch of tip:
 
-Commit-ID:     79c94a0c661ceadfa44ad7df29edd50536325364
-Gitweb:        https://git.kernel.org/tip/79c94a0c661ceadfa44ad7df29edd505363=
-25364
+Commit-ID:     42bcaea75439759c812443e1d1c1f8e41ea228c8
+Gitweb:        https://git.kernel.org/tip/42bcaea75439759c812443e1d1c1f8e41ea=
+228c8
 Author:        Akshat Singh <automobilehacks@gmail.com>
-AuthorDate:    Sun, 15 Nov 2026 19:26:02=20
+AuthorDate:    Sun, 15 Nov 2026 19:26:01=20
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Tue, 01 Dec 2026 10:10:44 +01:00
 
-irqchip/econet-en751221: Chain the handler to all parent interrupts
+dt-bindings: interrupt-controller: econet,en751221-intc: Allow up to 6 parent=
+ interrupts
 
-The EN751221 interrupt controller does not drive one CPU interrupt line
-per source. It presents the number of the pending interrupt plus one, in
-binary, on the CPU interrupt lines IP2-IP7. In VEIC mode the CPU takes
-that number as the vector, but without VEIC the driver chains its handler
-to the first parent interrupt only, IP2 in the existing device trees. An
-odd-numbered interrupt then never interrupts the CPU by itself: it is
-handled only when an even-numbered one happens to run the handler, which
-on an idle system is the next timer interrupt. That covers the frame
-engine's QDMA (21), xHCI (17) and the first PCIe port (23).
+The controller is not connected to its parent through a single
+interrupt line: it presents the number of the pending interrupt plus
+one, in binary, on the CPU interrupt lines IP2-IP7. A CPU in VEIC mode
+takes that number as the vector, but without VEIC each line is a
+separate interrupt, and the controller has to be chained to all the
+lines that can carry it.
 
-On a Nokia G-140W-C, whose 34Kc does not report VEIC, this delayed
-received packets by up to 10 ms, and ping round-trip times to the device
-cycled through 1-11 ms.
-
-Without VEIC, chain the handler to every parent interrupt listed in the
-device tree. One interrupt usually raises several lines, so the later
-runs of the handler find nothing pending; don't count those as spurious.
-
-VEIC mode is unchanged.
+Allow listing up to six parent interrupts, one per line.
 
 Signed-off-by: Akshat Singh <automobilehacks@gmail.com>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Tested-by: Caleb James DeLisle <cjd@cjdns.fr>
-Link: https://patch.msgid.link/20261115-en751221-intc-all-lines-v1-2-dc03a40f=
+Link: https://patch.msgid.link/20261115-en751221-intc-all-lines-v1-1-dc03a40f=
 47f0@gmail.com
 ---
- drivers/irqchip/irq-econet-en751221.c | 33 +++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ Documentation/devicetree/bindings/interrupt-controller/econet,en751221-intc.=
+yaml |  9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/irqchip/irq-econet-en751221.c b/drivers/irqchip/irq-econ=
-et-en751221.c
-index 3372676..6449c7c 100644
---- a/drivers/irqchip/irq-econet-en751221.c
-+++ b/drivers/irqchip/irq-econet-en751221.c
-@@ -18,6 +18,15 @@
-  * When VPE#1 requests IRQ 30, the driver manipulates the mask bit for IRQ 2=
-9,
-  * telling the hardware to mask VPE#1's view of IRQ 30.
-  *
-+ * The controller does not give each source its own CPU interrupt line. It
-+ * presents the number of the pending interrupt plus one, in binary, on the
-+ * CPU interrupt lines IP2-IP7, which a CPU in VEIC mode takes as the vector.
-+ * Without VEIC, IRQ 21, for example, shows up as 22 =3D 0b010110 on IP3, IP4
-+ * and IP6, so the controller is chained to every CPU line listed in its
-+ * "interrupts" property. Chained to IP2 alone, it would see the odd-numbered
-+ * IRQs only when an even-numbered one, such as the timer, happened to run
-+ * the handler.
-+ *
-  * Copyright (C) 2025 Caleb James DeLisle <cjd@cjdns.fr>
-  */
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/econet,en=
+751221-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/eco=
+net,en751221-intc.yaml
+index 44c0978..098fdea 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/econet,en751221-=
+intc.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/econet,en751221-=
+intc.yaml
+@@ -34,8 +34,13 @@ properties:
+   interrupt-controller: true
 =20
-@@ -145,9 +154,12 @@ static void econet_intc_from_parent(struct irq_desc *des=
-c)
- 	pending0 =3D ioread32(econet_intc.membase + REG_PENDING0);
- 	pending1 =3D ioread32(econet_intc.membase + REG_PENDING1);
+   interrupts:
+-    maxItems: 1
+-    description: Interrupt line connecting this controller to its parent.
++    minItems: 1
++    maxItems: 6
++    description:
++      CPU interrupt lines connecting this controller to its parent. The
++      controller presents the number of the pending interrupt plus one, in
++      binary, on the CPU interrupt lines IP2-IP7, so it can be connected to
++      up to six of them.
 =20
--	if (unlikely(!(pending0 | pending1))) {
--		spurious_interrupt();
--	} else {
-+	/*
-+	 * An interrupt usually raises several CPU lines. It is handled when
-+	 * the first of them runs this function, and the others find nothing
-+	 * pending.
-+	 */
-+	if (pending0 | pending1) {
- 		domain =3D irq_desc_get_handler_data(desc);
- 		econet_intc_handle_pending(domain, pending0, 0);
- 		econet_intc_handle_pending(domain, pending1, 32);
-@@ -459,7 +471,22 @@ static int __init econet_intc_of_init(struct device_node=
- *node, struct device_no
- 		if (ret)
- 			return ret;
- 	} else {
-+		int nr_parents =3D of_irq_count(node);
-+
- 		irq_set_chained_handler_and_data(irq, econet_intc_from_parent, domain);
-+
-+		for (int i =3D 1; i < nr_parents; i++) {
-+			int parent =3D irq_of_parse_and_map(node, i);
-+
-+			if (!parent) {
-+				pr_warn("%pOF: DT: Failed to get IRQ %d from 'interrupts'\n",
-+					node, i);
-+				continue;
-+			}
-+
-+			irq_set_chained_handler_and_data(parent, econet_intc_from_parent,
-+							 domain);
-+		}
- 	}
-=20
- 	econet_intc.domain =3D domain;
+   econet,shadow-interrupts:
+     $ref: /schemas/types.yaml#/definitions/uint32-matrix
