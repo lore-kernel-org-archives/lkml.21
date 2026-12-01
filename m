@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796093676;
-	b=SME8M8QEdB0dXls2+PVzjMFDygIw7IjGWR0aUxshmYsRn58V4dFfZgpDGBMN5rfzpn9g
-	 7wQ8Q8oa2U+FGGEDOohN7tEcy9sXQxUF7drFq5oMJOSHMrLdDTdApzvwgQKlOP8BBWeQ9
-	 WAstGTMIaj4j9dpCrenwsp0qlGGcUckpzeRnLF4ypjiXLJdugdWYlvgKoth3ANqgmsQ8G
-	 5L84jdDMqKpLg/zC1yVJZNJnyAmrZahN+DSRSj9FeV8KM4nXjtAOS9n/WgkjPiLn28mBN
-	 e3hZXgJWMM4mKrhfwo6oZ3h3k9ODUR09q4/uRehHxz3wvte5gcVAuJtydQQgKaekY7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iEvNd1tPyXup4QIFbqBb069hszfe1Qxj8M7Cd7YAGrw=;
-	b=T6gt/yLoFohmVqGr3v65gYEFl7myKDxQJGnjAl7VKNB9SU4EmS8N3Ti5FM9vv3o8GRxt
-	 JOLNkZT8Y1Q3DVQq5MsdQ5XtXBpQxl8Ad67lUWP7pOHvWqlszoFQ3bZQ3fhk8QayVUdKH
-	 Fzqwwji7aVdWrYVoMcPZ1skA5OzA4oBUfzgAUzdkLqY1/mkrDrEwDBzdbx1The11wK9/T
-	 U6QuQzaMjbGfmMjoRBa125v6cl0yuMPADzDmTsWtSAzq0uWIOYWPNidpYKK0yHZRa6ybm
-	 Sqzun2P4J4l/vNr7ytKgnqrCeqZg/rS0N2/Sj42HqvOw6I8kRNEj2+PF/2y3q6usOOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="i5/XZMNM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796093690;
+	b=fh6YQd7UKurZwHAU8Cri2fkOzd+IwHcfNgbPh0VqsoRQwnPFHFXwPM+0VWqnk6l7EnuX
+	 dgL++8uu9pX2MAhNJF7OxZHZJJCPH82NeARkMBhkMB1TkrCjZDXReLFj2e/n/ji23nAcm
+	 WLkNUOJ2EiHM8/ZcWrd3V+OnfVieBT4V8+fC3aNg2QC+rbxKOaAjdYAIMDrmfWjXV/eaE
+	 IpvgIpmHJ7xc30Qy/vnpIAYvVyt6JSIGRJnwgbM7MjrX8KvVVLxrj8WYG7Mm/SQxzWpUP
+	 pkaU12T4xiC6US7dqWnYLV1eOJDuI5zzU7pooVizDj2V0SCnXJWbQBdVYylQFmDdFuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093690;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gu7ZgSelnzzn5d6ReK48fTgtckcAMYexQMZqSTWcnvI=;
+	b=EJneQUSy0yCPI/XnebnisZ/rGmYUnmCdoodYugmh4SpgHOc26Cuw2lP8tzE0G339XAL9
+	 4qWbOD6A5LigjZLw9qWTc9SmtKSli+jhoqYxebWZxjrtkAOnu++wAFimkAekJCGrTYhxk
+	 cSDwAV/O1feK81kGb03TRx3JmkFF4qSQnIfRs6jsPX4ON2uK+lSGZDNdhMiTB2Qx8S2Ts
+	 mK+4mRYma7Bq+cQ+6CwiMSZu1yGGF0UDZQD5YVGp2/Gbljk7UYUdxvDql/lh3a3Dv5huq
+	 gxWHExDitOORXSgo/aF2aJ6wAeuP4enuDOPIRsbqLsCZpB9cGMxHHxDnOefapACA2XA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ0WUCaz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69550606A325
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 02:54:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69550606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 204E2606A31A;
+	Tue,  1 Dec 2026 02:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i5/XZMNM
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55df91cf1e0so375741cf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:54:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796093675; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hEqBGe2OvYPu3OsJfdyoC3+GzB/JLoinVAal5PCoDXEO21xxGEBGZrDV4Vo2TtPXXN
-         hbFuwXQEse7AplXWUmMUIifIs0H5OjLtYyFI83tvxRw2qSFLqq7Ct1xe3s8fim/j4VZF
-         xkr4FTwAcklaQPd74AnBfD5mM2v86de+M8e30evN6vPRcP2IG0wymYyBTX8DQ0mNVgVa
-         5IEzPDcChmW9zmnd+s/8kE2ihwARdzLzO8nfRu5JjM+7ZYE0itIoOIu/CCTAFKwJQAe3
-         C12O/r8MgQ1vXCl3Tkqw85G5GAuHQJx/odtp8bIWXnykN9eVL6q4gMcK7CK3tiJN9sRx
-         LpYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iEvNd1tPyXup4QIFbqBb069hszfe1Qxj8M7Cd7YAGrw=;
-        fh=8yIxGFFfD4IiGIkdxC9+xAxpW+IssuOXTXNKMf/Tq4c=;
-        b=Wvb4/8DDaWrm9WOI38SRmXg8ZmSuazAQgj4XDkMvxICXyFGKovvMpYqkMEqDMLhk2j
-         hdWd0FS/8+EANBJ5Lp0ba/2jiGrMivDHAjfUne29NZ1pgjt8iBQeJ3z6AWWs3YQWXxWz
-         mix2iLPF3au6xFpWS4jlw2ytRyOle6iQdGSk6mjQ+QyqO1zo3PGQHttLLtth/s6ri2pd
-         Vvon49xEYIlqQFdlS6mkFpk1CYzBXbiyoSObkEf7NfRDf8GKkaIh9zqQXaJgsLUk5OiI
-         2Thivb2xifll4B9OgKslPBGnwT/KAeS7LMiQHXPplE/3qrZKt22cHAF7/HZduwCDuEpi
-         XqCw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796093675; x=1796698475; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iEvNd1tPyXup4QIFbqBb069hszfe1Qxj8M7Cd7YAGrw=;
-        b=i5/XZMNM3xFLjIB/UcMF3Eu4Ljy5kzbVL71BzI8MW8mMP2d48LHbxCFefrYd0ztE/6
-         scCmMS3dx2TN9FugpYX/7mYTWxmLhjxLQC3KwlkJTkflr3Iww5yMpfzGUVq4URu9NTdY
-         4RyXwe0n0lt/ygsrrKykONFpwmKtOyS/5x2A8sXvq/a31/Q2H9QrBATcLx0+7mJYMsgo
-         AYM7itKSIcu9ynawn1RuAGsF4E7x1sKwLeZuvVC2nePbiU5wfProeY+alMXW50VbZ1kz
-         0XYfkqCKBUj65D49lUjng5qfwhQaD9tTvL9VCxLFf5SYqjS9G7mDV/eTPvFVwB+ULCq/
-         ISvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796093675; x=1796698475;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iEvNd1tPyXup4QIFbqBb069hszfe1Qxj8M7Cd7YAGrw=;
-        b=Eggk6tYHqgY7wE8Xkavd20Y92n6beHR8meKlerJ2WT6yBOpFqU3SS8vvRnnOLqR5QA
-         35XOYr6mDQLy9S7vkXFGZy1XayjKwfcnJhf5OfkvoIA9dIVwDdiEh2CvLZNa9iCP3Uql
-         02Wo73SAoUU7bXaqMWa3sorsnve+7UIPly57kv9ou7aMRXNENeWPoEndNchgeoGRNyad
-         CberClUdkeyj/BZBuaoY8h1bC0i9SfrfzaNNvXVL3megL2TQZYchpK7MNCt2u8G5aBvp
-         5HAlJ2zcSXvqiBeppzLqfyrURYdk0+fG5jr8CRVvUmYDSrNx7cELbTZnKgfjgcbn+fGb
-         oMCA==
-X-Forwarded-Encrypted: i=1; AL+hErH2qGeURIv1FNLTM+cLd09Gej+bqDWC2h+ESJfTN1Z6XdbDi1ZEDMyXzzxQUN4iE5263TiK+rQ5PgJS2vk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wY4H1gPkSUCQzSJAPplDSgbz57Gb3xAR1T0+CFAF3Wx91LKXB
-	hZTnwDtX5ngYGmK1fZODy5aFtw9SYlMoVgepQJBOido5UJqWRK4v7x4PtDkvno9FrIe2b5tou1n
-	IcyBr+L5LK4SU11eDdzLNXyuaL46cawztQU8ih9v7
-X-Gm-Gg: AZFdTZeGFEwjyXL7Ca7kXvRp8Zj2bUa+leHIFTtTuVt/lcTs+0z6qmASwkVS1X7ekU8
-	QKHlFEj0RyyCh6a2mKOvHp1KhOQKySWj3YVkZphOMNA2bnm+NV+zJ9cddJb8vvjVAi5R80d2iue
-	0reqZP8vRgI5M+0ymZHaFQWruyNCH1jAB+AxpXJlg8+H/l7CqGSfTL0sgJycer5GX3O4vt1i9rF
-	sPGUu/aPBkmgX+23eKPgrWmCJU3W+lov7TY9VW4nOAbsxTufrXgCwEhf19yZGaqJiXfrpeOtNrb
-	QHjEGqK9xuMWPmSrH9AgLb0yFBsC+1tFVILO4u6ztb47ysRkvv5YOY95ZdIo1wjCqnv7pyQvyGz
-	0IG6iRpY/eEwE4wsg47eSkPvp2l+YKtDOgAs=
-X-Received: by 2002:a05:622a:4d0a:b0:534:b7b2:634f with SMTP id
- d75a77b69052e-55d890114a7mr81502931cf.8.1796093674798; Mon, 30 Nov 2026
- 18:54:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ0WUCaz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830FB1F000C1;
+	Tue,  1 Dec 2026 02:54:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796093689;
+	bh=gu7ZgSelnzzn5d6ReK48fTgtckcAMYexQMZqSTWcnvI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lQ0WUCazDSKChzQJmK2UlH8Z1Tggx5CqO+aCnCKcosTecX2EeVcrczux0ZO1k2e7F
+	 jRLdd/+jjF5qKHSdC2HwLBg05qmAtnEcgS9n2G6rrpLI0bL7WrMuInwxbPcE/+zAJp
+	 lAuLmhXg6x5lbQMEY3s/tdOSY+fDFQKpeC7lIJXtdMY8t7NyQT42/p6FlWaXTX5r+t
+	 vIzUSzt4dVR1s/cSF4SzFhjDFsLdy934r6lQbJEcVmDew63Dir5wISCzDNLJv4Q4M1
+	 mx0N9N9GvLN4+SYD07DmfB16MIacOJcaKv8HtbDf3Pdevs7qARhSSBFzYB9p81DEgW
+	 L3b0tENarscEA==
+Date: Tue, 1 Dec 2026 02:54:48 +0000
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: Chao Yu <chao@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net
+Subject: Re: [f2fs-dev] [PATCH v2 4/7] f2fs: fix to truncate stale meta cache
+ entry on in-place update
+Message-ID: <aw4293w3v2NMmHUU@google.com>
+References: <20261127105608.537148-8-chao@kernel.org>
+ <20261127105608.537148-11-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,42 +58,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261103141226.28507-1-sashal@kernel.org>
-In-Reply-To: <20261103141226.28507-1-sashal@kernel.org>
-From: Andrei Vagin <avagin@google.com>
-Date: Mon, 30 Nov 2026 18:54:22 -0800
-X-Gm-Features: Aa3M54rf296CiADTp4Usch7sD1gG0-hxjN1qYnWVmpUvs2bTk3hIMIv1XJE8Pk4
-Message-ID: <CAEWA0a5W0taFKURfgE74NCP_h1djDqKYccEHOWRgU0ns7Yk2ow@mail.gmail.com>
-Subject: Re: [PATCH] selftests/timens: print and parse time_t as long long
-To: Sasha Levin <sashal@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>, =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-kselftest@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127105608.537148-11-chao@kernel.org>
 
-On Tue, Nov 3, 2026 at 6:12=E2=80=AFAM Sasha Levin <sashal@kernel.org> wrot=
-e:
->
-> Several timens tests pass time_t values to printf-style functions with
-> %ld or %lu, exec.c reads one with sscanf("%ld"), and exec.c and
-> vfork_exec.c take the absolute value of a time_t difference with
-> labs(). On 32-bit architectures where the C library uses a 64-bit
-> time_t, such as armhf in Debian 13, time_t is a long long and every
-> timens test fails to build with -Werror:
->
->   timens.h:72:48: error: format '%ld' expects argument of type 'long int'=
-, but argument 5 has type 'time_t' {aka 'long long int'} [-Werror=3Dformat=
-=3D]
->
-> Clang also rejects the labs() calls with -Wabsolute-value.
->
-> Cast the values to long long and print them with %lld, parse the exec
-> argument into a long long, and use llabs() as timer.c and timerfd.c
-> already do.
->
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-Acked-by: Andrei Vagin <avagin@google.com>
+Hi Chao,
 
-Thanks,
-Andrei
+Let's consider this along with 6/7 patch.
+
+On 11/27, Chao Yu via Linux-f2fs-devel wrote:
+> From: Chao Yu <chao@kernel.org>
+> 
+> GC migrates data blocks of the inode which requires meta inode GC via
+> meta cache, and it trusts an uptodate entry w/o reading the block from
+> disk again, in both ra_data_block() and move_data_block().
+> 
+> However, in-place update paths only truncate the entry if the inode
+> requires meta inode GC at the time of writing:
+> - f2fs_inplace_write_data() checks fio->meta_gc
+> - f2fs_wait_on_block_writeback_range() for DIO checks
+> f2fs_meta_inode_gc_required()
+> 
+> f2fs_meta_inode_gc_required() returns true for atomic and COW files,
+> which is a temporary state, so an entry cached during atomic write, or
+> cached before the block was donated by F2FS_IOC_MOVE_RANGE, can survive
+> in-place update once the owner does not require meta inode GC, then GC
+> will migrate stale data from the entry once the owner requires meta
+> inode GC again, resulting in overwriting valid data.
+> 
+> Case #1: atomic write
+> 
+> - App (file F)				- GC
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+>  : f2fs_meta_inode_gc_required(F) is true
+> - write F[k], k != j
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(F, j)
+> 					  : cache F[j] in META[P]
+> - ioctl(F2FS_IOC_COMMIT_ATOMIC_WRITE)
+>  - f2fs_commit_atomic_write()
+>   - f2fs_down_write(i_gc_rwsem[WRITE])
+> 					- gc_data_segment() phase 4
+> 					 - f2fs_down_write_trylock(i_gc_rwsem[WRITE])
+> 					 : fail, skip F[j]
+>   - __f2fs_commit_atomic_write()
+>   : only F[k] is replaced, F[j] is still mapped to P
+>   - f2fs_up_write(i_gc_rwsem[WRITE])
+>  - f2fs_abort_atomic_write()
+>   - clear_inode_flag(FI_ATOMIC_FILE)
+> - write F[j] w/ new data, fdatasync()
+>  - f2fs_inplace_write_data()
+>  : fio->meta_gc is false, META[P] becomes stale
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(F, j)
+> 					 : META[P] is uptodate, skip reading
+> 					- gc_data_segment() phase 4
+> 					 - move_data_block(F, j)
+> 					 : META[P] is uptodate, skip reading
+> 					  - memcpy(tentry, sentry)
+> 					  - f2fs_update_data_blkaddr(newaddr)
+> 					 : F[j] was rolled back to old data
+> 
+> Case #2: F2FS_IOC_MOVE_RANGE
+> 
+> - Thread A (src)			- GC			- Thread B (dst)
+> - write src[i], P is not checkpointed
+> - ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment() phase 3
+> 					 - ra_data_block(src, i)
+> 					 : cache src[i] in META[P]
+> 					- gc_data_segment() phase 4
+> 					 : fail to lock i_gc_rwsem, skip src[i]
+> - ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+>  - f2fs_abort_atomic_write()
+>   - clear_inode_flag(FI_ATOMIC_FILE)
+> - ioctl(F2FS_IOC_MOVE_RANGE, src[i] -> dst[j])
+>  - f2fs_move_file_range()
+>   - __exchange_data_block()
+>    - __read_out_blkaddrs()
+>    : P is not checkpointed, do not invalidate it
+>    - __clone_blkaddrs()
+>     - f2fs_replace_block(dst[j], P)
+> 									- write dst[j] w/ new data, fdatasync()
+> 									 - f2fs_inplace_write_data()
+> 									 : fio->meta_gc is false, META[P] becomes stale
+> 									- ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+> 					- gc_data_segment()
+> 					 - ra_data_block(dst, j)
+> 					 - move_data_block(dst, j)
+> 					 : migrate stale data in META[P]
+> 					 : dst[j] was overwritten w/ src[i]'s old data
+> 
+> DIO overwrite has the same issue, since f2fs_map_blocks() w/
+> F2FS_GET_BLOCK_DIO calls f2fs_wait_on_block_writeback_range() for the
+> block which will be overwritten in place.
+> 
+> Before commit 570e2ccc7cb3 ("f2fs: avoid reading already updated pages
+> during GC"), ra_data_block() always read the block from disk, then the
+> stale entry would be updated before move_data_block() used it.
+> 
+> Let's always truncate the meta cache entry in f2fs_inplace_write_data()
+> and f2fs_wait_on_block_writeback_range() regardless of current state of
+> the inode, and only wait for writeback of the cache entry when the inode
+> requires meta inode GC.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: b40a2b003709 ("f2fs: use meta inode for GC of atomic file")
+> Signed-off-by: Chao Yu <chao@kernel.org>
+> ---
+> v2:
+> - rebase to the latest dev-test branch.
+> 
+>  fs/f2fs/segment.c | 23 ++++++++++++++++-------
+>  1 file changed, 16 insertions(+), 7 deletions(-)
+> 
+> diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+> index 73dc88aa6dde..1bfe1802f7dd 100644
+> --- a/fs/f2fs/segment.c
+> +++ b/fs/f2fs/segment.c
+> @@ -4305,8 +4305,13 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
+>  		goto drop_bio;
+>  	}
+>  
+> -	if (fio->meta_gc)
+> -		f2fs_truncate_meta_caches(sbi, fio->new_blkaddr, 1);
+> +	/*
+> +	 * GC may have cached this block in meta cache while its owner was in
+> +	 * atomic write or before it was donated by F2FS_IOC_MOVE_RANGE, so
+> +	 * truncate it regardless of fio->meta_gc to avoid that GC migrates
+> +	 * stale data from meta cache later.
+> +	 */
+> +	f2fs_truncate_meta_caches(sbi, fio->new_blkaddr, 1);
+>  
+>  	stat_inc_inplace_blocks(fio->sbi);
+>  
+> @@ -4494,12 +4499,16 @@ void f2fs_wait_on_block_writeback_range(struct inode *inode, block_t blkaddr,
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+>  	block_t i;
+>  
+> -	if (!f2fs_meta_inode_gc_required(inode))
+> -		return;
+> -
+> -	for (i = 0; i < len; i++)
+> -		f2fs_wait_on_block_writeback(inode, blkaddr + i);
+> +	if (f2fs_meta_inode_gc_required(inode)) {
+> +		for (i = 0; i < len; i++)
+> +			f2fs_wait_on_block_writeback(inode, blkaddr + i);
+> +	}
+>  
+> +	/*
+> +	 * GC may have cached these blocks in meta cache while their owner
+> +	 * required meta inode GC, truncate them regardless of current state
+> +	 * of the inode, since DIO may overwrite them in place.
+> +	 */
+>  	f2fs_truncate_meta_caches(sbi, blkaddr, len);
+>  }
+>  
+> -- 
+> 2.49.0
+> 
+> 
+> 
+> _______________________________________________
+> Linux-f2fs-devel mailing list
+> Linux-f2fs-devel@lists.sourceforge.net
+> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
