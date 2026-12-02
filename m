@@ -1,25 +1,25 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224557;
-	b=moEt8A9lA1GMnm4bJfb9TE0cx8yuKA/CwpdZO+T5RnZ1e33IvQZbV1BjzhDdEvwHBs86
-	 fUWkJDoaCgOWSuQt0Dj5QrIriuUrNgoqEl/k0HT1He8ZTv7lKlWUd5K+kk47k+mhDciRY
-	 +UpapXroWAiRRyLNfoUZZ06FXYtoZmjfQ4BWg4KbnzlqqfsuAX/VL7xZ4YhOzMpqP5qfU
-	 1n3H/c0oDuYUc1e/TGQexQKcYYewVfssSgj+ZZB+Gtj+bhhjAn0jVimwIIBSnDd/3ozgl
-	 bsbn1uksgG3il3CpiiWxm8PbLz4sv+F2NYHfhzFMEAVNsi6H2DCDGDqnw8pgXZ25B1w==
+	t=1796224558;
+	b=c/oesowxUCYT7CswP2mpkamh390xCM5wkdSKfBnB9Kle7vgo0SxQFmxaAO99XFNVJexc
+	 s0X9qPGJ7flKA2ZxdETJoUaqQj2DRQ5+uROOoBY7DX+OsxypngCiGvIYz7SmvDel43RyT
+	 UtvQIGsaa0Lyzj8gFHZ0DYS5jnVI5sDHyTN8rNhasvzxruKvC5nps+RkL3ek+VHbqz5Oy
+	 NYBR+0xlhtbqZinNEOxwoLVi1V76lut/paeXaA3/5ca2tSeoxnrzcPh+lO90rsHv6F8b7
+	 pNWro1p1MdNNWT/qMPSvFp3E6Bv2c8qEG2J3sIpKIXBDn3noK00pwEmbLFXvQixs2LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224558;
 	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
 	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version;
-	bh=jcSfgmWkG52j5SzWsBAm7wxU2wRrkjSvmw+p1W9atVU=;
-	b=Y9ijKZhvuX2uo0I8rqR/sRf8QT/nRJ8iu73tfF4YFBTuzuh91YEf5bC8vBmS9CEOAcAH
-	 dXXEb74Js5vGoTr0HDgLN0AwtZ5fn/xc6eDedWJ05bKPT07g8OvIWWUN+8bAqf/RQ55DQ
-	 QXFsTzh6Tptq5u/iaugPgfR/kRUJd3Gxr/JBA7CSJJh8+QdTDKuXu5pWp9P8aRp8EiW2w
-	 mxTxFIijn6gdrC5m3Nux9asoMui6WJJixpeSQ3hncgdvG8TEzzsaqpfs+H9h8GYb8ynY8
-	 lsRt0fA3SpHmkRLnRMdOQ8aBmGx4NjVX14VTqorF714FMBCVzJDqOhOPpcwF68qHRWg==
+	bh=xFJWjmv2BdBsnVr2KnOJKH6vdvjUcQR+nEcBOyNBGo8=;
+	b=O8M2HObEF+6byKqQ0gpomCPt6ilg+CLAkD/B0qZEV0/GXvaQcz09NJorLWt3cwaLRFGP
+	 hfZ4klCGV6+eClIOR0FRj5WU6CMOaS6zdkvpbck6ihOjtSY1kRWWTUS/NYI2paW++6LZI
+	 lO8u96R78LHlLJvCSrBvZQ/MG4gH95/xdOGU5rSoGbCXjZ7/ECRWOy1+DkNO/uhqq6Yx7
+	 CdQV6MsQhZMRipBHaGzDxNWs67DVugdLXU0Xo1Gc1To0jDjy7pEWtzS8wNYEIVGXpHuga
+	 kFdbfQeexhKjC1SFs36obslzkwnBuoMymADqp4+O4eJ7qZxFUfFZBZkRu9PXFk0SOTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=meta.com;
@@ -28,36 +28,38 @@ Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.14
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A80606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A80606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DFC606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:15:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DFC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEf2517283
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 07:15:56 -0800
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEh2517283
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 07:15:57 -0800
 Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-7
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-9
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:15:56 -0800 (PST)
-Received: from twshared91143.16.frc2.facebook.com (2620:10d:c0a8:1c::11) by
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:15:57 -0800 (PST)
+Received: from twshared36151.31.frc3.facebook.com (2620:10d:c0a8:1b::30) by
  mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.56; Wed, 2 Dec 2026 15:15:51 +0000
+ 15.2.2562.56; Wed, 2 Dec 2026 15:15:53 +0000
 Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 30B3C2FE84E77;
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 7B8C52FE84E79;
 	Wed,  2 Dec 2026 07:15:35 -0800 (PST)
 From: Keith Busch <kbusch@kernel.org>
-To: <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        Luke Macken
-	<luke@phorex.org>
-CC: <linux-nvme@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261130181315.1552287-1-luke@phorex.org>
-References: <20261130181315.1552287-1-luke@phorex.org>
-Subject: Re: [PATCH v2] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS
- AM6B0
-Message-ID: <179622453519.3405999.1728853102045167883.b4-ty@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+        Sagi
+ Grimberg <sagi@grimberg.me>,
+        Pavel Begunkov <asml.silence@gmail.com>,
+        Bilal
+ Hashim <AeeSec@126.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <179610715173.42980.4278125034253504647@126.com>
+References: <179610715173.42980.4278125034253504647@126.com>
+Subject: Re: [PATCH] nvme-pci: validate dmabuf size and sg_table bounds in
+ nvme_dma_buf_io_map()
+Message-ID: <179622453550.3405999.12281382687707830304.b4-ty@kernel.org>
 Date: Wed, 2 Dec 2026 07:15:35 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -72,44 +74,51 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.13.0
 X-FB-Internal: Safe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX6SIZTOadbeSr
- um3Y/dEOJXFA5k0dIy0MAC1py2POf9kvMYHZmNn5nQ++OcFv7ICDAZtuWR8f+ZZVvI4tgCUER/3
- hXpBOUxkKM/ag2tHXxJ3fxV1LOhgYmM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX1rftiBDPxERb
- bfFitzrseqHGZ3MeeTsz5vkO5YYPsrLI6POuP6ZD6Df2SpFMaxkVvNvj+Fc//V1bAd8UOx5J5CL
- hhOvUqwDPbqwvqD7T1S0+7oT9ksB0ypAfeDfO7G6yBUfEGRjYSrHXzpFndKVz72SXiMeDIMYj97
- 9My7sVwr2qcx+XkiqiXfXHxvhcKXKBRcfihNR/AboK7rKE3DUi0MIGyb2Xjfe6FlHdnyBOB5AHT
- QxxDuIPwX2qwIPsK51qSAvc/9Rc0Uzk0VCxj0/4evyWrY8YDoYXFLEeS+d3Ju4edSyJip8uQPdE
- iMZmOEha7/3JID41jVTO13Gsbf9xZYvjWQfjSqmH8XfmqPM5JEKUsTapH/9UpzU5KNOUVc0+Gpr
- xibpOeGqhYGCzrbkYQqLei//Vg6PJ4iRLeBT4m7OMxXXfNN1nT8JdP8ins91a+nSCbzS7nIR3I/
- thNhbRoUUNA0Mr2decw==
-X-Proofpoint-GUID: qLwVeEYUJSissGRlaE8HVlvyQ1hXlXMh
-X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b10362c cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX8V1w3SFGCr+d
+ Yf5yR7o3SFtJ3KByNgQqt3b8R/ep3k6IZgcenjwxFZwa+nNJKIcQOuEGTcHL6Nx/92M92DgGlsW
+ 8NAdlBwbAWnP9hDlRGcGU1GRh1EHiSA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX7X2DpgCRBi9+
+ QX7iqEgQ4kENq0QWl+6MJpiA8KxNGUfzczcuurdvuim7GWnwNyXJgrQg4LzXE19WejHja58eyEd
+ w5tI2SWcur2vSvvIpHWzc/60oiDusESXrU6iUeUmz9K7d7vmY5p0r8JqCRVKW3I/qX5JWHw6I6q
+ XpiXlfidMw7kUAJiwpKh49csAPCv07fvUJwC/7/4m4N6BJpMU1tAeYTjryM/Sx4GcRK4kbEIFAM
+ jKON/XXnjpHjEkAgZkj7Cap8FmJd3HGjkr2/FB/VNPA2jdi53MccyQzFLSh3htb3wiQpM/byx+d
+ oAxtNZWIfTqRvOPJFEbJp7KHRA32RgkwAKu7AEje2L1EaDl4lbboM1ldioeE/GLDx7NMIdMtuDs
+ 78f+kwmJrcJc2rn2FbwJExr4Zwo55OyKcoy973UyyI6ennuphPHW0nuX5+rxJgYmPnUkuAWLk3Q
+ /up6hzy/W+GK/Qt1fGQ==
+X-Proofpoint-GUID: Xf9RL8dolAYQ5-ZSPoEwIzR7hXGbbMbL
+X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b10362d cx=c_pps
  a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
- a=VwQbUJbxAAAA:8 a=a663Vskrfw-mP6g9EhIA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
-X-Proofpoint-ORIG-GUID: qLwVeEYUJSissGRlaE8HVlvyQ1hXlXMh
+ a=VwQbUJbxAAAA:8 a=TouHSowBs2959zuVbusA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Xf9RL8dolAYQ5-ZSPoEwIzR7hXGbbMbL
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
 
-On Mon, 30 Nov 2026 11:13:15 -0700, Luke Macken wrote:
-> The UMIS AM6B0 accesses memory past the end of a PRP list that
-> completely fills a 256 byte small pool block. When that block is the
-> last one in its dmapool page, the access lands on the next page. If that
-> page isn't mapped, no IOMMU fault is logged and my ThinkPad T14s Gen 7
-> (arm-smmu-v3) hangs:
+On Tue, 01 Dec 2026 14:39:11 +0800, Bilal Hashim wrote:
+> In nvme_dma_buf_io_map():
 > 
->   rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
->   rcu:  2-...0: (1 GPs behind) idle=e86c/1/0x4000000000000000 softirq=36187/36189 fqs=12506
+> 1. ctx->dmabuf->size (size_t) is divided by NVME_CTRL_PAGE_SIZE and
+>    stored into a 32-bit unsigned nr_entries without checking for zero or
+>    overflow, and nvme_rq_setup_dmabuf_map() indexes the buffer via the
+>    32-bit bio->bi_iter.bi_offset. Reject empty dma-bufs or dma-bufs
+>    larger than UINT_MAX.
+> 2. When populating map->dma_list[] from the scatter-gather table, there
+>    is no bounds check against nr_entries. If the sg_table total DMA
+>    length exceeds nr_entries * NVME_CTRL_PAGE_SIZE, map->dma_list[i++]
+>    overflows the allocated buffer. Conversely, if the sg_table total DMA
+>    length is smaller than nr_entries * NVME_CTRL_PAGE_SIZE, trailing
+>    entries in map->dma_list[] remain uninitialized (kvmalloc_flex() does
+>    not zero-initialize) and could be programmed as arbitrary NVMe DMA
+>    addresses.
 > 
 > [...]
 
 Thanks, applied to nvme-7.4.
 
-[1/1] nvme-pci: add NVME_QUIRK_DMAPOOL_ALIGN_512 for UMIS AM6B0
-      commit: ddd65481541673361b23ea7efd7981f2f2242cd0
+[1/1] nvme-pci: validate dmabuf size and sg_table bounds in nvme_dma_buf_io_map()
+      commit: 1ff946ecf80bcbc929ba5f80812b1f4646cf19c7
 --
 Keith Busch <kbusch@kernel.org>
 
