@@ -1,103 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181443;
-	b=3HUp6Rb9jtbIPMdmUrCtTxLEXNKOQnwuk00bVE2dwVENeWPvkkf3VSPXV2hLLS8Es+5r
-	 9ks0J0jrMKVtYyQQlJTnc5mnj+MbwcssmSlgbK8nyV6+3kRlKkTErfgt3BYmfj9bJek2G
-	 6DadHEDIRxHHosmZhJCTvOacaIV9MY+OzOGckwBp63OYQ9QSEKPaVAEdm1wfsmVGvrCeg
-	 llBUpWXIaQt8H9OovfSUmiFAsj18YbH3b01/HbRwLJkHYs3EuWz4K8SUM0PWNB+lyauvM
-	 QioaUpSAAxcjkWM7vWFC1XpTuwN+zKI6q5fw4qdZtgPlhIIKdP8wPvu5Do6hjcz9kSA==
+	t=1796181444;
+	b=uiImm+cLBDy2k75TZMJ8baX4SS99tqW9r6VXb7TETy42TxEssVxAWpPRhzh/+hmMsWDr
+	 oISPcnuz5PsyZmUaOFAAXRU4Qa46StnoKq6GRK1EckgJZWaETTeWMkeyFHwRV4PM//R34
+	 UbPcscXV19rs4ImWJcG3FdLjiwRFwSH6F2FhZIEv8JoJie1d8+CuHS6knyWPTbUSKGfFE
+	 wl14PnzSHSD97DeKxyobQolepKHHnaimywjuxfRzM9s6n6hNd50SKjCBUnxV9sUcr/6n1
+	 LPPOEFfTMG9s8sfc1Am4RfJz+GIcp8af9HRuHTFoKL55QU6nWRh7FTACBGHsy0UvAVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
-	b=UTAXKIm/aYlSZGf7Zg8SqlZQ6nadIAoTn+K3MafxXfM29ySb2XSf34uf/uHwwH4kwOLm
-	 oIz9n52C8xrVIRzM/vNUuhsj8Eof6cYXJ6mZoAbET9BCNkHu7bh+by5jupnSUF/il5YDL
-	 FhFVS0FEyFgwpiWifa+ONlgJcfMQApz9bGRDWijiPNKQlkJV0qXIxE8KimYksUvMMuT1X
-	 nLrjQmI3lcRQNKk54HLyHVReWRcrxo65sum7asw1nQlPkzZhlkJ803ktJa4BoItiX7xrB
-	 eF1onxX+KuZvnMFvy25yVxr+TVlt6IRbgjCTNs7R0g+Lm/E8nkzNAZ0HVM+RGmYg5jg==
+	bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
+	b=qlPz0wSFjF5JvnX69GLWidK73vryMccTRB/wRYieP4esVOgjBySWnFVqKNNuM/4E8R/C
+	 N311Qv25qn6J+nOpguyrfd/Z9BB/NTSym6NnVqWNXNA7O2gyYaNM7qAs0amZEqI5IaEsS
+	 RpWXXjfcSHE82AAx+uwKTxVCdUnfMEDbF08oK/7Tw6xYjlytIhPfO2XE9xP2Dn2/LX+pk
+	 8YUO6VtyEe7TjNFCoKJWQ6dPbvd9NmEdbTWsuo6unVkNsMyzizbxG5ObHCk+uqM6Fo0if
+	 vuBT5ZRFLUdgjrANfSLIpHIjem79os5u/2cNmFnc+b1n5MXSGIuyc5PScJey9vih3Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bA8iXQfk;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v5TquOT/";
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A66F60A3813
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A66F60A3813
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4BF606A681
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4BF606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bA8iXQfk
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so11212197f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5TquOT/
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8026296f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181442; x=1796786242; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181443; x=1796786243; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
-        b=bA8iXQfk4ZXV2v3YSDUvRgiw+BPNxSg577zN7NS1JY6p9sAemrzwpAYGD6GuS/zFa4
-         7Ya6v21ILiEndNbhFs036wpQali1ACmmwhI0fncJADCmfpVr8RsVTM2GY11OLj5ZZT9v
-         yNtMf3kd3nB48nk52zI89HD3QS/vFfq0GNdRI84Al8dGRGGY6G3+B3byC9DXRmeAUEYN
-         zkIKB/e5Y2baMZJlTiMTf8Dnv9dEIYusihYVQQQrOhhtADeFt/R+i7FxnRb1K7IjwWKv
-         t2flmJhtLmcLBM8xDhlVJAW0C5pU0aAqhxBm2HIa4CjhiE73RL+yXI1JXLVUhfVI+taa
-         kbZw==
+        bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
+        b=v5TquOT/w6BvM1uSWQ8f7DaSJ7xEOdAcw8A0oastCOb24J21g0ut+HwJjkTRWxhU7H
+         Ll2E6MySVXUhQoo5jyxxpH8atL8oKYOvdJqboXH8Z4QFnDWStpgdSyci9fu3D9g/bZxP
+         CkJvOk7ByLVhG1usiugh9PPJlhCwoNpdWepiF58QLjwqHFIj6GUwyc7IaLjnskD0Mv4l
+         ONqgnxJW36D1ySoIF5JU5qffuXDyXXSZPGA0ThSrf9k4y0OvWVvNx0lGjw7hukoscRJ+
+         nH1dvdt18ONnX1ew2KfY+PUBc1aORXKKAdcZuBGrIBry95LQ647JsMK9Sf/qklRAIyLk
+         6Udw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181442; x=1796786242;
+        d=1e100.net; s=20260707; t=1796181443; x=1796786243;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
-        b=y1FZA5bwUwEDvMkcmDXd0sYBRbW/ulbn/+BuOxxDGWY9BLUtBBb2+BAyxC4k8slvDS
-         aTA1qLX1Hza1YgQeTGYzduNDGFiaDwvVhspetA2TNpK568zlDK+o1E5Vn/j2aZUTgtnM
-         h2s9qC8xo57t/x3q7Ucf9LTNqHCWMvQcwCKalZWkXX9T9HQnwt4+B+7PHEJdgRmuVzaZ
-         boqH4dKmZ2NCP0FeuWbtj9MaaIyhFCGz7RX8EbK/prE1tcDOF7Mmd7cqSZmBqEBINdMF
-         qixFIJRzYP+5ad1xa68o1Oyhn1APQWOn4hEgerBL84CIhVXjxwCjRo+ZQmeEYq/iayla
-         cAiA==
-X-Gm-Message-State: APuU4Z+Dcw3iWknC14MTqQeYQuZsBOKHe3yYvHLz5EdCx7rTqAy5xO4W
-	MpZz590s+2EkAb6V4GRMwcToofdTIbjyHaDmL5RX7jxN2qRMixNcQuA0Ws7y0aIRWX4/IWfH
-X-Gm-Gg: AZFdTZdFPCislVnNfRqSLoGQWFBIQRzZwZXqN3waHjEXSVL0S+BzXDeKcz69doifjZw
-	RLvimzUpOnvwLIDNEBYcq5Lp2uKk/d7OFh880vjV953uPb6l1WcNWnTEdwK24526MYMLfthzKMz
-	yupT6IEMC4qbsA04Px2bu5qjbpSCfKCde4y1Yj4FuvHZnGU/E905f7jx1c9Lem2ap6/2SmYI+UV
-	3VIE5b7+nIpjiDSG/QXne/gHZEAzH9g9FiZw8yoHseH+UiqVJOMBBf3mnAIvAu7V4kj4U3RoMve
-	8VYHIaHwQFr24cDo5FHFGtCQdVs4+4tuSqyd5Sf9MXSvsV/3vZJj+SVCiefYidsPYAUuchrCrgj
-	goHyCU6snB0aZCIkJ67UpI/0uB5OHADr0ntFEGMn5jnRRoQOiOmDW2jpU2fJpcyD9mTm1qWVW0Q
-	kq8wr5rYUyLyukZFGzSTcR85FT4/0noey7WQqUZoFuMKG8mbHT7xntypjQ9Yfs/mgVpaJQp31ob
-	6yf0hgoF8uNQesRQSgRnA8mm7YFhbUY3Ow9sb3egwXGLFZ9uB0pArxFvvKaGUy6aBQ1yqJqIMLr
-	4370iGLCKp/CP0gfg/GP9fZvczF8TOg+jc4SvQ==
-X-Received: by 2002:a05:6000:4545:b0:492:dddc:64df with SMTP id ffacd0b85a97d-4abb400bcbemr47998521f8f.16.1796181441711;
-        Tue, 01 Dec 2026 19:17:21 -0800 (PST)
+        bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
+        b=Oa6a+4c309E0zFXqEMCRDCzjAl31euoHHNCQ5bRXcTYBR8jCQqvaxS71PCyXqf3BgW
+         XZo3J2wofs2YQ0haRMcF+QQXSmgLhMqJ16XexYqAv8HJvQL2WnDcKc4RKj2tdnrEpp0e
+         OCiU19KoxV/oxmWvg2Rpf31LLIJhlSiS5lFbjWtpzZq81sueB6TkExEH2BNwRB4E9UuO
+         fSVnEFfTdWGtz+vxg2kUC7Z71bhPa0mDvu1LD6hvSEkK4GTqqpTR5v78YozxAKSOhma5
+         /elodJnKDywF3JLJTNis39Jh+43ubpaKDJ16MqlZRWVe9bGAkJvq7oPvOd/9mrrixsL2
+         F9aQ==
+X-Gm-Message-State: APuU4Z8iDMuB440vng/q7ouWyG4y8wmUFULC9kRmFXAHdXm2HBkuw9Q8
+	pz7IxFS3Frn+T0uTY2SN9pf31KWuXs0HGikAeQbYy71iDgHmgYvwWAmaS+bIxHHgBZD4yvA9
+X-Gm-Gg: AZFdTZf2cqVGOCbf/XPHorpXn/qR7obvffFwheovk2GB+11p5b8nlKhCWggJR2ROwxD
+	hKS3Lo1UKF+E0faAj5vav5qtp2KRMZvHPXlZC+GosDnParfX+XTYtfki12H41/if1usueWlSKFi
+	Hi/SVWMjp4pJAiVrcUU+IUDeVhTRf+i9cufzBsjjJeBN1cMKKGuCp+Cy4hET/bvfHMffdGc3CcB
+	rRayDSynGoRrVULscjy0hzk0uWwBSZO4FQ7ScyYt4NjYMz3vMwQAkFQb0xduSs1fUGWkeVSwISB
+	VM9M6DFGm5b2Na0f7DpYbLupzqLdp1oO9+NkdOldkebL/+E+BzAXr6A4N/IU3lEuVLZC5RdTvE3
+	eLY4YEgMhLQJ62pREX/pZ/zrqMeoKYU+PtaeOORt93N3HaLqSCINvf8ROGsPSKJY+cMQ95dj3ZO
+	ItgfOiiVmdUIM33b3CrWaTf/PF155pWTnkmPrgCV6UluOPgF2OPU1PycSWzy8LkUM5z0Usc2UGE
+	NecPjWfAWXAivnaIFa3KkpPc+3OmMOczILWQa38ZLNeUtvm+hx/2r5u7Gvwhgd2/20/PTXEPkm5
+	dxni94UdbTt05iKQ7FJ+KbFq8YPHy8XXJ/fH3uI=
+X-Received: by 2002:a05:6000:2b85:b0:4cb:7c18:892b with SMTP id ffacd0b85a97d-4cb7c188d69mr2682731f8f.51.1796181442996;
+        Tue, 01 Dec 2026 19:17:22 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:20 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:22 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Dominique Martinet <asmadeus@codewreck.org>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>,
-	virtualization@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	v9fs@lists.linux.dev
-Subject: [RFC PATCH v2 11/13] virtio: Handle boot-time PAGE_SIZE in balloon, blk and 9p transport
-Date: Wed,  2 Dec 2026 03:16:32 +0000
-Message-ID: <20261202031647.1690622-12-ericcurtin17@gmail.com>
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	linux-ide@vger.kernel.org
+Subject: [RFC PATCH v2 12/13] ata: sata_sil24: Use flexible arrays for the command block SGEs
+Date: Wed,  2 Dec 2026 03:16:33 +0000
+Message-ID: <20261202031647.1690622-13-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -114,103 +102,196 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-With boot-time page size selection PAGE_SIZE is not a compile-time
-constant.
+SIL24_MAX_SGE is derived from PAGE_SIZE, so with boot-time page size
+selection it is not a compile-time constant and cannot size the sge[]
+arrays in struct sil24_ata_block and struct sil24_atapi_block.
 
-- virtio_blk: check the serial_show() buffer size against PAGE_SIZE_MIN.
-- virtio_balloon: check PAGE_SHIFT_MIN in page_to_balloon_pfn(), and
-  compare the new VIRTIO_BALLOON_PAGES_PER_PAGE_MAX, based on
-  PAGE_SIZE_MAX, with VIRTIO_BALLOON_ARRAY_PFNS_MAX in set_page_pfns().
-  Select the free page reporting order of 5 with a run-time
-  PAGE_SIZE == SZ_64K test on arm64, instead of
-  CONFIG_ARM64_64K_PAGES.
-- 9p: define p9_virtio_trans with DEFINE_GLOBAL_PAGE_SIZE_VAR() so that
-  it is initialised at boot.
+Make sge[] a flexible array in both and move SIL24_MAX_SGT and
+SIL24_MAX_SGE out of the enum into macros, since they are no longer
+constant. Add SIL24_*_BLOCK_SIZE macros that compute the block sizes
+with struct_size_t(), and add sil24_cmd_blk() to index the command block
+array, because sizeof(union sil24_cmd_block) is no longer the stride.
+Use SIL24_CMD_BLOCK_SIZE for the block stride in sil24_qc_issue() and
+for the allocation size in sil24_port_start().
 
-No functional change for compile-time page sizes.
+Define sil24_sht with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST() so that its
+sg_tablesize is initialised at boot.
+
+The link-time check that union sil24_cmd_block is exactly PAGE_SIZE
+cannot work for a run-time value, so replace it with WARN_ON_ONCE()
+checks in sil24_init_one() that fail the probe with -EINVAL.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/block/virtio_blk.c      |  2 +-
- drivers/virtio/virtio_balloon.c | 10 ++++++----
- net/9p/trans_virtio.c           |  4 ++--
- 3 files changed, 9 insertions(+), 7 deletions(-)
+ drivers/ata/sata_sil24.c | 70 ++++++++++++++++++++++++----------------
+ 1 file changed, 43 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 2b462005cdb6..c1b26c60ccfb 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -904,7 +904,7 @@ static ssize_t serial_show(struct device *dev,
- 	int err;
- 
- 	/* sysfs gives us a PAGE_SIZE buffer */
--	BUILD_BUG_ON(PAGE_SIZE < VIRTIO_BLK_ID_BYTES);
-+	BUILD_BUG_ON(PAGE_SIZE_MIN < VIRTIO_BLK_ID_BYTES);
- 
- 	buf[VIRTIO_BLK_ID_BYTES] = '\0';
- 	err = virtblk_get_id(disk, buf);
-diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
-index 8c1b47ec17a2..a2c9429586fb 100644
---- a/drivers/virtio/virtio_balloon.c
-+++ b/drivers/virtio/virtio_balloon.c
-@@ -26,6 +26,7 @@
-  * page units.
-  */
- #define VIRTIO_BALLOON_PAGES_PER_PAGE (unsigned int)(PAGE_SIZE >> VIRTIO_BALLOON_PFN_SHIFT)
-+#define VIRTIO_BALLOON_PAGES_PER_PAGE_MAX (unsigned int)(PAGE_SIZE_MAX >> VIRTIO_BALLOON_PFN_SHIFT)
- #define VIRTIO_BALLOON_ARRAY_PFNS_MAX 256
- /* Maximum number of (4k) pages to deflate on OOM notifications. */
- #define VIRTIO_BALLOON_OOM_NR_PAGES 256
-@@ -139,7 +140,7 @@ static u32 page_to_balloon_pfn(struct page *page)
- {
- 	unsigned long pfn = page_to_pfn(page);
- 
--	BUILD_BUG_ON(PAGE_SHIFT < VIRTIO_BALLOON_PFN_SHIFT);
-+	BUILD_BUG_ON(PAGE_SHIFT_MIN < VIRTIO_BALLOON_PFN_SHIFT);
- 	/* Convert pfn from Linux page size to balloon page size. */
- 	return pfn * VIRTIO_BALLOON_PAGES_PER_PAGE;
- }
-@@ -231,7 +232,7 @@ static void set_page_pfns(struct virtio_balloon *vb,
- {
- 	unsigned int i;
- 
--	BUILD_BUG_ON(VIRTIO_BALLOON_PAGES_PER_PAGE > VIRTIO_BALLOON_ARRAY_PFNS_MAX);
-+	BUILD_BUG_ON(VIRTIO_BALLOON_PAGES_PER_PAGE_MAX > VIRTIO_BALLOON_ARRAY_PFNS_MAX);
- 
- 	/*
- 	 * Set balloon pfns pointing at this page.
-@@ -1040,8 +1041,9 @@ static int virtballoon_probe(struct virtio_device *vdev)
- 		 * host's base page size. However, it needs more work to report
- 		 * that value. The hard-coded order would be fine currently.
- 		 */
--#if defined(CONFIG_ARM64) && defined(CONFIG_ARM64_64K_PAGES)
--		vb->pr_dev_info.order = 5;
-+#if defined(CONFIG_ARM64)
-+		if (PAGE_SIZE == SZ_64K)
-+			vb->pr_dev_info.order = 5;
- #endif
- 
- 		vb->pr_dev_info.capacity = capacity;
-diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-index 9fa63e3ebf67..181ed87f703f 100644
---- a/net/9p/trans_virtio.c
-+++ b/net/9p/trans_virtio.c
-@@ -795,7 +795,7 @@ static struct virtio_driver p9_virtio_drv = {
- 	.remove		= p9_virtio_remove,
+diff --git a/drivers/ata/sata_sil24.c b/drivers/ata/sata_sil24.c
+index 7acd55b17b18..ec420923d866 100644
+--- a/drivers/ata/sata_sil24.c
++++ b/drivers/ata/sata_sil24.c
+@@ -42,26 +42,25 @@ struct sil24_sge {
+ 	__le32	flags;
  };
  
--static struct p9_trans_module p9_virtio_trans = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct p9_trans_module, p9_virtio_trans, {
- 	.name = "virtio",
- 	.create = p9_virtio_create,
- 	.close = p9_virtio_close,
-@@ -814,7 +814,7 @@ static struct p9_trans_module p9_virtio_trans = {
- 	.def = true,
- 	.supports_vmalloc = false,
- 	.owner = THIS_MODULE,
++/*
++ * sil24 fetches in chunks of 64bytes.  The first block
++ * contains the PRB and two SGEs.  From the second block, it's
++ * consisted of four SGEs and called SGT.  Calculate the
++ * number of SGTs that fit into one page.
++ */
++#define SIL24_PRB_SZ	(sizeof(struct sil24_prb) + 2 * sizeof(struct sil24_sge))
++#define SIL24_MAX_SGT	((PAGE_SIZE - SIL24_PRB_SZ) / (4 * sizeof(struct sil24_sge)))
++
++/*
++ * This will give us one unused SGEs for ATA.  This extra SGE
++ * will be used to store CDB for ATAPI devices.
++ */
++#define SIL24_MAX_SGE	(4 * SIL24_MAX_SGT + 1)
+ 
+ enum {
+ 	SIL24_HOST_BAR		= 0,
+ 	SIL24_PORT_BAR		= 2,
+ 
+-	/* sil24 fetches in chunks of 64bytes.  The first block
+-	 * contains the PRB and two SGEs.  From the second block, it's
+-	 * consisted of four SGEs and called SGT.  Calculate the
+-	 * number of SGTs that fit into one page.
+-	 */
+-	SIL24_PRB_SZ		= sizeof(struct sil24_prb)
+-				  + 2 * sizeof(struct sil24_sge),
+-	SIL24_MAX_SGT		= (PAGE_SIZE - SIL24_PRB_SZ)
+-				  / (4 * sizeof(struct sil24_sge)),
+-
+-	/* This will give us one unused SGEs for ATA.  This extra SGE
+-	 * will be used to store CDB for ATAPI devices.
+-	 */
+-	SIL24_MAX_SGE		= 4 * SIL24_MAX_SGT + 1,
+-
+ 	/*
+ 	 * Global controller registers (128 bytes @ BAR0)
+ 	 */
+@@ -244,13 +243,13 @@ enum {
+ 
+ struct sil24_ata_block {
+ 	struct sil24_prb prb;
+-	struct sil24_sge sge[SIL24_MAX_SGE];
++	struct sil24_sge sge[];
+ };
+ 
+ struct sil24_atapi_block {
+ 	struct sil24_prb prb;
+ 	u8 cdb[16];
+-	struct sil24_sge sge[SIL24_MAX_SGE];
++	struct sil24_sge sge[];
+ };
+ 
+ union sil24_cmd_block {
+@@ -258,6 +257,10 @@ union sil24_cmd_block {
+ 	struct sil24_atapi_block atapi;
+ };
+ 
++#define SIL24_ATA_BLOCK_SIZE	struct_size_t(struct sil24_ata_block, sge, SIL24_MAX_SGE)
++#define SIL24_ATAPI_BLOCK_SIZE	struct_size_t(struct sil24_atapi_block, sge, SIL24_MAX_SGE)
++#define SIL24_CMD_BLOCK_SIZE	max(SIL24_ATA_BLOCK_SIZE, SIL24_ATAPI_BLOCK_SIZE)
++
+ static const struct sil24_cerr_info {
+ 	unsigned int err_mask, action;
+ 	const char *desc;
+@@ -322,6 +325,13 @@ struct sil24_port_priv {
+ 	int do_port_rst;
+ };
+ 
++/* sizeof(union sil24_cmd_block) is not the stride between blocks */
++static inline union sil24_cmd_block *
++sil24_cmd_blk(struct sil24_port_priv *pp, unsigned int tag)
++{
++	return (void *)((u8 *)pp->cmd_block + tag * SIL24_CMD_BLOCK_SIZE);
++}
++
+ static void sil24_dev_config(struct ata_device *dev);
+ static int sil24_scr_read(struct ata_link *link, unsigned sc_reg, u32 *val);
+ static int sil24_scr_write(struct ata_link *link, unsigned sc_reg, u32 val);
+@@ -372,7 +382,7 @@ static struct pci_driver sil24_pci_driver = {
+ #endif
+ };
+ 
+-static const struct scsi_host_template sil24_sht = {
++static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct scsi_host_template, sil24_sht, {
+ 	__ATA_BASE_SHT(DRV_NAME),
+ 	.can_queue		= SIL24_MAX_CMDS,
+ 	.sg_tablesize		= SIL24_MAX_SGE,
+@@ -380,7 +390,7 @@ static const struct scsi_host_template sil24_sht = {
+ 	.sdev_groups		= ata_ncq_sdev_groups,
+ 	.change_queue_depth	= ata_scsi_change_queue_depth,
+ 	.sdev_configure		= ata_scsi_sdev_configure
 -};
 +});
  
- /* The standard init function */
- static int __init p9_virtio_init(void)
+ static struct ata_port_operations sil24_ops = {
+ 	.inherits		= &sata_pmp_port_ops,
+@@ -599,7 +609,7 @@ static int sil24_exec_polled_cmd(struct ata_port *ap, int pmp,
+ {
+ 	void __iomem *port = sil24_port_base(ap);
+ 	struct sil24_port_priv *pp = ap->private_data;
+-	struct sil24_prb *prb = &pp->cmd_block[0].ata.prb;
++	struct sil24_prb *prb = &sil24_cmd_blk(pp, 0)->ata.prb;
+ 	dma_addr_t paddr = pp->cmd_block_dma;
+ 	u32 irq_enabled, irq_mask, irq_stat;
+ 	int rc;
+@@ -841,7 +851,7 @@ static enum ata_completion_errors sil24_qc_prep(struct ata_queued_cmd *qc)
+ 	struct sil24_sge *sge;
+ 	u16 ctrl = 0;
+ 
+-	cb = &pp->cmd_block[sil24_tag(qc->hw_tag)];
++	cb = sil24_cmd_blk(pp, sil24_tag(qc->hw_tag));
+ 
+ 	if (!ata_is_atapi(qc->tf.protocol)) {
+ 		prb = &cb->ata.prb;
+@@ -889,7 +899,7 @@ static unsigned int sil24_qc_issue(struct ata_queued_cmd *qc)
+ 	dma_addr_t paddr;
+ 	void __iomem *activate;
+ 
+-	paddr = pp->cmd_block_dma + tag * sizeof(*pp->cmd_block);
++	paddr = pp->cmd_block_dma + tag * SIL24_CMD_BLOCK_SIZE;
+ 	activate = port + PORT_CMD_ACTIVATE + tag * 8;
+ 
+ 	/*
+@@ -1196,7 +1206,7 @@ static int sil24_port_start(struct ata_port *ap)
+ 	struct device *dev = ap->host->dev;
+ 	struct sil24_port_priv *pp;
+ 	union sil24_cmd_block *cb;
+-	size_t cb_size = sizeof(*cb) * SIL24_MAX_CMDS;
++	size_t cb_size = SIL24_CMD_BLOCK_SIZE * SIL24_MAX_CMDS;
+ 	dma_addr_t cb_dma;
+ 
+ 	pp = devm_kzalloc_obj(dev, *pp);
+@@ -1261,7 +1271,6 @@ static void sil24_init_controller(struct ata_host *host)
+ 
+ static int sil24_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ {
+-	extern int __MARKER__sil24_cmd_block_is_sized_wrongly;
+ 	struct ata_port_info pi = sil24_port_info[ent->driver_data];
+ 	const struct ata_port_info *ppi[] = { &pi, NULL };
+ 	void __iomem * const *iomap;
+@@ -1269,9 +1278,16 @@ static int sil24_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	int rc;
+ 	u32 tmp;
+ 
+-	/* cause link error if sil24_cmd_block is sized wrongly */
+-	if (sizeof(union sil24_cmd_block) != PAGE_SIZE)
+-		__MARKER__sil24_cmd_block_is_sized_wrongly = 1;
++	/*
++	 * union sil24_cmd_block must be PAGE_SIZE once taking into account the
++	 * 'sge' flexible array members in struct sil24_atapi_block and struct
++	 * sil24_ata_block.
++	 */
++	if (WARN_ON_ONCE(SIL24_ATAPI_BLOCK_SIZE != PAGE_SIZE))
++		return -EINVAL;
++	if (WARN_ON_ONCE(SIL24_ATA_BLOCK_SIZE !=
++			 PAGE_SIZE - sizeof_field(struct sil24_atapi_block, cdb)))
++		return -EINVAL;
+ 
+ 	ata_print_version_once(&pdev->dev, DRV_VERSION);
+ 
