@@ -1,89 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171313;
-	b=yOIqlmJyZ+Y3cdZUJMlEqla9D6K0+3h3zp2Ax6WGZ08aeGS0/Y4n/R/ibpKcMFnAhER3
-	 BBwLdDLWL8NWumaP+sC/Ly7DyX1tNrZl/G9kY9j3ezBZS0+p66FmtPczPkaL56Q05iCn3
-	 87bhGgQbBz50Thr+gJ/OO/s1Fb7lZKx7FENShoikH6Af4U5VEgcMV9FeCLBpw0cUMgOqz
-	 rzXoytlGITzAcrApNz+AynNYJw7wK5udvNUnjkxX5GdN/qtesXs7ht9O32UGDcTEA//TU
-	 VN1A5UXxub+ueIqqDGBTqknMVSCrqRUuWqCAujUsPu3ssVgm4Fyl5rFAvrjPN0W7L+w==
+	t=1796171397;
+	b=SK5cmOLp5UswsemP2vFp+DQ/xwE1nVMDvige2kkCJE/kjZjxNpT1kLCPhLonYxzkIg3Y
+	 YuYJfH/vqri1y2jcDSHMR5CP2GvFLMhL3f51Bgfk0PxgDmQA4NwNaVt4ACZBSIo4l7Sez
+	 Cdw4Xw4PlaV995NW+p211iFJnqnAHRNBPYkDzOXlAokWoYtJJAe64ZbJ9GGmC1HI4w1HH
+	 xTCPbXD9kR/Gbnzp0ZbSkjQzNsP2j1G0apq7jjyyCzg1CiyVMH4yzaEyKkgzjaUTv02gG
+	 pnc8HrCU2atLG+C1XtOlf6Tzu/7sJXhsQMBWlph19Ful/q8p7M+tQn53Yt24L/QY33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
-	b=DuC8cGx3QGX1mTPcagfgs0bPndjkmQVR/Ii9GVMhN0Vu2XyrEHeelAPzhpmPD11/lmu8
-	 9wMTQAUKZRAvIhigapXdVQ4Fyoua5Re+FnjrJ9zbUUxqoD3oF18iIpykbbf8FH1MYq4Yj
-	 Yy1jb3Uj0f6PZIaa2Oa2O3mkn5R114UPDfZwJclCs6HdTVxdvLHJ9ow7B1onZBHGtd7Mx
-	 mWHx9IAiviP1KV7ihVDrCP8DY692+0wPWVQViHXU+XmoJV9BWVg8jLXlWR4YZ0K0fvt3C
-	 6QxLD+En4YVgzxDsQCRfjcnO6b/tUl+yeQNcjiY1+Ah28Cg0b65VwPunXHF1M+PvN+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171397;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
+	b=bTT1otc7d/1fsfnxS5N+PMC6hhmWzwmKBRHxxX/rqBZ3+eKfR2sulpJ+V0xorbvlNJy6
+	 64JOzKeko41/g6tupHnMfSFJLrlmDHp9cJ8CTDDrVnMy1OaLQbEStCxdbCH+HNdCIr81/
+	 ih6h4f/HIDR5JK2Pa0AL3gHMeU8VdQQJYBlIXLpxc47GLafYaIaj83FPVwtKGufQaK0PN
+	 kauPYu1MbuuEsJeMBLjtGipS5VM8oxbxCqxEmZ+B1AiB3uRaIJqqiAQgiVwKfDPIYAw8J
+	 NJlI40OJkTMtE7pAR5fj6g6Y/pk7aivE3r2PH3beA7+7lNyDXP9rKr2zpC7i/yywPhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1GvcaRM;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GOkZ3Gwv;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iw9Xn8xh;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2C4606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2C4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095F8606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095F8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1GvcaRM
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so62088975e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:28:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GOkZ3Gwv;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iw9Xn8xh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796171396;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
+	b=GOkZ3Gwv9cncrtLRGkMC7PLZrXkRDPREMSWMwLwnI6R1AmtoE0+64Sa4EMRZa1AVZV/EDk
+	5jmfvUyecApQvpFnOBB0XOaadSTsuOtsN+gml93EJ22nHFslFzKfEOzzp8DQpqDmXXJ0XB
+	euGuJYJf+rwMbxJWZdWKGsrB5nfUmdA=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-368-pcm3URfyMAqbf3DeSgWvPA-1; Wed, 2 Dec 2026 00:29:51 +0000
+X-MC-Unique: pcm3URfyMAqbf3DeSgWvPA-1
+X-Mimecast-MFC-AGG-ID: pcm3URfyMAqbf3DeSgWvPA_1796171391
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4b9fde3044dso91120365e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:29:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796171310; x=1796776110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
-        b=C1GvcaRMb27CJwXEGZZ5MS2cWPSgPTKc5UWd2sUoMVv/ID+gQpSsZ2uR3eZyLanDSQ
-         +0dqWNLOcP50EiJb/iemJFyzJUZzmQ4QtMgFsFhtWXEUFKujYtUs+GUosAujE1kil1eK
-         iK8lbZLrS+t9eUvtlEKIdw1O2EJ6jZYrADmgE5s7Xqq7ThjX3+OC9K0ELCggv7GBGj/l
-         lB1ph+DPmqHN3kLcrfUVbqWcVL4gY84+lDoBJYhzKU5ndvtUrHOE4ktZgu8O0bqKasHS
-         4VVEpxBBgDBQ8nPptiI6f0BFs94keIxcHu8Ouf4PRS+zUvpHzkn0ZQAZIOg6JZLpbF7S
-         h3zQ==
+        d=redhat.com; s=google; t=1796171390; x=1796776190; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
+        b=iw9Xn8xhHcCzCsAzR8hPXaHtmBEJ4AAZf01l0IeNFxPTS3jWnRbxGtVHD6dygX8Q2U
+         BJO0Ry2y7tINDNwRAUJlfhoKlXMEyUCoIkjilyQ64KvF0omGjYbymA/oVFfe9gAqjD7i
+         7xjowpichOpOR9YxL6sA/0hsJWGSMQHi8umrVnOnwbInEOrDfXauwFySdbUL9hB1ib1u
+         S1I/wypfvWtEToxUG3wZpjOJSl9qTrjywiZyEqwrF41nzUbWSnQTA1zSMdtN1e90t+xj
+         dM2C7zSkQWU/aCinMoZorqcnjxu103SNWvO5z7N3QR1bi3ayG02RBU9cetBzofO5Y3OV
+         CWBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171310; x=1796776110;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
-        b=iJfKa0rZCzE+TaS1kmH+vPwiztl8BeixppuBr02TDmesOcYTOkhbPyEpKM6XMKRZwD
-         sdaBrduoia3ieh820Xee/Us2IrFKMwCP35wKL6pecjA88yrvq+iQPbmbw0YT5xXTVkw7
-         jMOxg5AMHl89kMd6CkcA1lOLsCf+VDU2OHeSCZ2TL3aZVFdPtWxkCX/JmWn38w0NWd7K
-         dS2jLosTLGiqbge31dAfIVx59qz2afzh0GqHG2to6lRoZn5V3gOzP1CeGElilsD+rXyo
-         W9Q7+p8dTBPeVCGu3qE9Ii4nAuaDrPOBizVIoBnBFL3wbrm1NpDA4W+rTcL/or6Jekmw
-         EaiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGRl8IpDmiuNEW43095ovnHzaaZ2W2rrkhrAnSxDDYxiBp+ooPuGXBOBCxcTVhMigxKIx3J9JvqkDfV3X0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GkYGgOBCsZVnPvkVni+eqTFMMcoF49NlVUewQ6LOZdXUI/J2D
-	XfwZcGX34xKmh4u72bwsz+5KhdQcx/PCGRWfxO6jVLFewGESq+STscnrONJ5LLdgWRY=
-X-Gm-Gg: AZFdTZcYcgd2J0Oq+3QRHz+OOcwWwKj6S+kUfwwWi2s2HEq6y9vTt2/2k3liCOApR5d
-	mefsosxSydVBnIqGwzI3tDyx/lrdMmiZH8nfelRZzXrUi6aq8kKyoycNX4dMkt7f3lVP+drkUu/
-	TIIb/JWcOMc5NIRyCPV7yBm6V33Bd2pFsjUuR30XY47/oEsARn1Eo2OBd6o4gRk74dkyPwDL3Sg
-	kBITwAyLLmJ3vd3/GhxKxeDTI1iv2TGO/+rMi5u3NjSgPg4f8VtkFWdCXi3r/BpSQ8udHEm7Sw7
-	kpXtH8lbRuX0SIGqSyHdG5yVyWB7Nek8kQZX+SZ1cntSFVoNh4mFM3vasAFUP2U3Yz6vuYjGmL5
-	jv+BvSCjlWbTemP293d31EMJcr9z1BiDcB4XoTiI/2XaVv186qnkpiIkdcI1yk+kHDxiqmwDXQU
-	XLggvvIemLEzBhd1XY2PawnsnL3JV9VzAROvXiLuoIdUJBAP6hFIiPMvWbIlEeTuM8T4V7F+4RZ
-	ZYNlrAs5hUMlIwiFSQEo4nm+Zt9KvBcUZRl5HUcrFTds9ObtJfc61we61HA3bB+L5VrKo5sncDm
-	/UxEKBwNxvZOhUsoH9r//p7E371bM9yWU7d0zFjMhm6FPmNiBG2cq88dl48dEK4YfsVwPuEfrxJ
-	bznFZJ1ziETea6Aon8mM=
-X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr760384655e9.34.1796171310159;
-        Tue, 01 Dec 2026 16:28:30 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:9cf:e3e0:433f:6260:95c0:e275? ([2a01:e0a:9cf:e3e0:433f:6260:95c0:e275])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm982091805e9.6.2026.12.01.16.28.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 16:28:29 -0800 (PST)
-Message-ID: <571b3d70-a7e5-4dab-a170-078bedad8e5b@gmail.com>
-Date: Wed, 2 Dec 2026 01:28:29 +0100
+        d=1e100.net; s=20260707; t=1796171390; x=1796776190;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bjrCFZxtgKaJ2DNtDu8vb3/QMlWdiPnR2opdw94TP8M=;
+        b=xC7n6GYShYBBUIGRnbG9jaZ4MSy5iZMGjDzduEvz7G8/5mw0jvDzAs6hieFCt6J3u2
+         Xncpi/QCBpcUSsC/UGANjvjVXW4/zSBnsuMSWNkw6ufBHOPzcOVEiBy2MzWTKFO0EjDt
+         qCx+FREPjUYr1VUN+na7OQm5ga41EeTyUQhvVDIqozYke6R90uyQSvU29F8KewfbkuVK
+         rVEf/DxG7UtAh/KUcF2hgfd6HSscjlI15ZmxRd5vh4niQBGET3tfup5xwn1ztOxl6yMt
+         qgWq36uoGIy8UrRz7TMBFh1TehoTfOK1zrOqJ3aWV2GJZTi5V/G4DIZz68bNV89ehvSJ
+         SURQ==
+X-Gm-Message-State: APuU4Z8kOwal0VKLm+BQmqZPPjbBfmGa9UgeEWbsH+EbgNmes13684Ns
+	Xe0x/p8NkzXVFZGTN9Z2Wpd3HAiUE8KtcCvByPw5TfU1h7zZuMFva2imJ7VWTKUmly/sOZtQ/iU
+	rkGn1/shBfGwcRQMb8rAFv01eYK/MC83dZYqC6aANRIba8gJfYK9s6ZrUvv+u8ZcbIA==
+X-Gm-Gg: AZFdTZdPCLU+QTUkUDylrYn7avz+oMM2MNIP+IaAz0/Mg0bjJ7uebAdHtqo7WwWZpEY
+	PqeVVMoaQtFhE7DjruflNxW/AvaZhyxLgxu8Xd7YFac3AMQJ88FPK4bjI7tmgOpi4spUNxUg5X3
+	wpsEm/Jr6k6+36x3zJUnn8XMwVZL2eFrVbNhu3j0LeB50foxgCbFKoFQDDUbNqjmN1qrdtwQIDd
+	ikkgcXOZJn0qS5SZxfP+vtW8boP03v8CUogjXEDZKvvHzQtgDiX94V6oTTMgARBTDl4oEtMKN1s
+	AuvpzCIKz4tCvhb8aXb3jRcWUxpLFCA2tg6RqeDq8dJvU+HSDvBUhMXy8ZBZvLUZtCVJ0jzBB32
+	8j3RV7QcmBNe9O1Kx/BeptYbBuFhPmWpL2n6yT0Wzig==
+X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr350522365e9.32.1796171390630;
+        Tue, 01 Dec 2026 16:29:50 -0800 (PST)
+X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr350522185e9.32.1796171390284;
+        Tue, 01 Dec 2026 16:29:50 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm73694343f8f.51.2026.12.01.16.29.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:29:48 -0800 (PST)
+Date: Tue, 1 Dec 2026 19:29:46 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>, bpf@vger.kernel.org
+Subject: Re: [PATCH] bpf: ringbuf: add wakeup coalescing
+Message-ID: <20261201192254-mutt-send-email-mst@kernel.org>
+References: <5663e1035f52f0b358710721c1c77e5c73552a2e.1796135892.git.mst@redhat.com>
+ <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,125 +120,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] HID: i2c-hid: acpi: Add Dell Latitude 7400 2-in-1
- touchscreen power quirk
-To: HoroTW <git@horotw.dev>
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org, mika.westerberg@linux.intel.com,
- andy@kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
-References: <010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com>
-Content-Language: en-US
-From: tsukasa <theozoeht@gmail.com>
-In-Reply-To: <010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN9T701R1EG3.2P5CO3XIJLEQ5@gmail.com>
 
-> Hi,
->
-> the HONOR MagicBook Pro 14 2025 (FMB-P) has the same problem, only
-> worse: its FocalTech FTSC1000 touchscreen is never powered at all, not
-> just after S3. The panel's ACPI node has no _PR0, _PS0 or _PS3, and the
-> power enable (GPP_A_12) and active-low reset (GPP_E_2) are not
-> described. This is still the case with the latest BIOS (1.18).
+On Wed, Dec 02, 2026 at 12:09:54AM +0000, Alexei Starovoitov wrote:
+> On Tue, Dec 01, 2026 at 06:39 AM Michael S. Tsirkin <mst@redhat.com> wrote:
+> > Add per-ringbuf pending count and wakeup threshold to coalesce wakeups:
+> > first record after idle wakes immediately, next ones are batched. This
+> > reduces context-switch churn substantially under bursty traffic while
+> > keeping latency low.
+> 
+> Sounds like your tracing tool is simply inefficient.
+
+Oh yes. Yet I don't have control over it.
+
+> No need for kernel changes. The prog can do it today.
+> BPF_RB_NO_WAKEUP, BPF_RB_FORCE_WAKEUP and bpf_ringbuf_query() exist for
+> that.
+> 
+>   avail = bpf_ringbuf_query(&rb, BPF_RB_AVAIL_DATA);
+>   bpf_ringbuf_submit(rec, avail >= wakeup_data_size ?
+>                           BPF_RB_FORCE_WAKEUP : BPF_RB_NO_WAKEUP);
 
 
-I spend 3h check that everything work after 14 reboot with minimal change.
+This assumes that every bpf program is tuned for every hardware box it
+runs on. It's not gonnu happen.
 
->
-> Your mechanism fixes it with nothing but a table entry, patch below. Your
-> 10/200 ms delays work for this panel as well, so the change is data only.
-> Test details are below the --- line.
->
-> Two notes for a v2:
->
-> - v1 no longer applies to mainline: ebe5e0101995 ("HID: i2c-hid-acpi:
->    restore touchscreen IRQ routing on HP OmniBook Flip laptops") now also
->    sets ops.power_up, for ELAN2514 on three HP boards. The two quirks
->    cover different devices; in my local rebase your setup call simply goes
->    after that block.
-> - If v2 changes the table layout, I'll rebase the entry. Folding it into
->    your v2 is fine with me too, whatever is easier for the maintainers.
->
-> Thanks,
-> theo bousquet
->
-> -- >8 --
-> Subject: [PATCH] HID: i2c-hid: acpi: Add HONOR MagicBook Pro 14 touchscreen power quirk
->
-> On the HONOR MagicBook Pro 14 2025 (FMB-P), the FocalTech FTSC1000
-> touchscreen is never powered and does not work. Its ACPI node has no
-> _PR0, _PS0 or _PS3, and the power enable (GPP_A_12) and active-low reset
-> (GPP_E_2) are not described. Add it to the GPIO power quirk table.
->
-> Signed-off-by: tsukasagenesis theozoeht@gmail.com
-> ---
->
-> Applies on top of "HID: i2c-hid: acpi: Add Dell Latitude 7400 2-in-1
-> touchscreen power quirk" (v1), rebased onto current mainline:
-> https://lore.kernel.org/all/010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com/
->
-> Tested on an HONOR FMB-P (global, Core Ultra 9 285H), BIOS 1.18
-> (11/02/2026), with i2c-hid-acpi.ko rebuilt for 6.18.65 and 7.3.6:
->
-> - stock ACPI tables: the touchscreen probes after a cold boot and keeps
->    working across s2idle suspend/resume, no I2C errors
-> - with the DSDT override most users of this laptop run today (it adds a
->    power resource and _PR0/_PS0 to the panel): no conflict, also across
->    s2idle
-> - without the quirk on stock tables no touchscreen input device appears
->
-> The Dell delays (10 ms / 200 ms) work here; the firmware's own PTPL
-> sequence for the sibling panel slots uses 2 ms / 100 ms, so they are on
-> the safe side. I kept the change to the table only.
->
-> checkpatch --strict is clean; builds with W=1 using gcc and clang.
->
-> AI notice: I worked this out with an AI coding assistant over a ~2 hour
-> session: firmware table analysis, comparing alternatives and the existing
-> quirks in this driver (yours and the HP OmniBook one), and preparing the
-> smallest change. I ran every test on the laptop myself and reviewed the
-> patch.
->
->   drivers/hid/i2c-hid/i2c-hid-acpi.c | 21 +++++++++++++++++++++
->   1 file changed, 21 insertions(+)
->
-> diff --git a/drivers/hid/i2c-hid/i2c-hid-acpi.c b/drivers/hid/i2c-hid/i2c-hid-acpi.c
-> index 91c3aa6..0822e58 100644
-> --- a/drivers/hid/i2c-hid/i2c-hid-acpi.c
-> +++ b/drivers/hid/i2c-hid/i2c-hid-acpi.c
-> @@ -71,6 +71,20 @@ static struct gpiod_lookup_table dell_latitude_7400_2in1_touch_gpios = {
->   	},
->   };
->   
-> +/*
-> + * HONOR MagicBook Pro 14 2025 (FMB-P): the FocalTech FTSC1000 touchscreen has
-> + * no _PR0/_PS0, so it is never powered. Power enable is GPP_A_12, active-low
-> + * reset GPP_E_2.
-> + */
-> +static struct gpiod_lookup_table honor_fmb_p_touch_gpios = {
-> +	.dev_id = "i2c-FTSC1000:00",
-> +	.table = {
-> +		GPIO_LOOKUP("INTC105E:00", 108, "power", GPIO_ACTIVE_HIGH),
-> +		GPIO_LOOKUP("INTC105E:00", 130, "reset", GPIO_ACTIVE_LOW),
-> +		{ }
-> +	},
-> +};
-> +
->   static const struct dmi_system_id i2c_hid_acpi_gpio_quirks[] = {
->   	{
->   		.matches = {
-> @@ -79,6 +93,13 @@ static const struct dmi_system_id i2c_hid_acpi_gpio_quirks[] = {
->   		},
->   		.driver_data = &dell_latitude_7400_2in1_touch_gpios,
->   	},
-> +	{
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMB-P"),
-> +		},
-> +		.driver_data = &honor_fmb_p_touch_gpios,
-> +	},
->   	{ }
->   };
->   
+
+> 
+> pw-bot: cr
+
+
+
