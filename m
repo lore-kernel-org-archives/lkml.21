@@ -1,98 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181370;
-	b=IKN2hcp6Myei6PYsjbwJ7nghtsrpRx8woLs0Jjl+oZJ3J+/12P1mszTgRbhtECCTKy6c
-	 ERdLih+NKj2pMv69m98leDUCfVRC/eJW8TszyZ+YCtCCq4scaBkgPkrFUm1mQ8cz0i8WZ
-	 Tz9HqtkwtY6mCM++c9utYx0itwxYZkstO7l6wI8L/cqZLP6eyVxOrY9DCnmzFlU3DEKeh
-	 YubwecbbIzYhci5uAxVWcJCNEqn4DsHlWhFl0o0CcotggxPBD5iOnNyfRuKaF8uVZjsMR
-	 PzvH1NWSigQPa6YqYkuC0VN9j9kTvdCR80Bj9CWphj0W5rekbMbJcGRGrOjwkpzFm2w==
+	t=1796181373;
+	b=WpVC46r/cHF1Oy09ddZQostcwuKncKOnTe2zS27RnzuGbOloVa+L9bUCdv3px9789TYl
+	 TewKfz7C2DAVWlPabAdcaOAfYNuqH1X+/ecW489fIJBApw0qs15kbQJrky0/MPXpmN8o/
+	 F0ki/WDBWhmMtOatjwQe6UQFxzpmrfXHUFQ+CVdWb4bsbOjy0UDrlpwGzEB8SyK90Q/n9
+	 /U4cRrj9Izc/0cmJSjGXIsAAu5Tw7fKxzxTV2RdqUPop3p/NDjloCPhvNYCls0NPVQw7R
+	 31B3wvHx2LKybyPTtg0TfpIGbpYYPnPLTGqahZM4oMWnErCq/JwpH/4KmtJZk0ceCpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181373;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=a+qGe6NTYDHYPs6PjIe0opbL9Oevs7x+4+3v/VB6LXE=;
-	b=HC295Tl9KzcyDe7jscdbBXvdB7WsxackcwVxoV/3mFoON7BXIXatQXxrDSaBT9Kf5Xd1
-	 ne1hsFwNrIrzdMA3Ppd+5986I26Lv5sYfDR5kG3YpfQ0WELvsLLjCsEYywofvbAzi8YlH
-	 LcqwqSZ+fEd/ckZ9YCHa6W8bxBC8lqQMdKks3l5+Ma/1C9DKfuNc0yV56W3lsV4ZSmFFU
-	 ZQId3CFFGAxbI/gQ/xDi0fuCvIISYo6pUyHruszE5mxPF97zZ7xxOjX7sjsX8lUhmlVtd
-	 CkShP0tIWtI4/Wqk4PENiLj78t3H8CNz2uLgsJiaOf3BBuENiJDyoiQkfZ98OvN6FmQ==
+	bh=RKp72JYP/KGhP4r+TY/cIuke+H+utMx3MTySclo06NU=;
+	b=zeUAo3chkXxcYk7BIfdnbJJJtWY3+u1Qh0YfAgvPsWHpRfsNdUPCxjSATpdV4NItJKQj
+	 39jFcEfwNC2Tp+IYMNAiAG29MR2jZJuH8pPRsgrdfRepClQHFwWyjB8AqJ+f2Y/3vUcco
+	 BYw8uoEUpRBWynLDJtBnlGFvFKEVNyKc3hofZm2wcVtJFFNo+281GKfXZUFb58J9WW1c0
+	 DglC5kwB9pR8BnrqpCfdbgfyGOjv75U187/hA+8XXwRlRXzzZEMEVV1f/jItVjJ4MmEqp
+	 y7U/z4M+QixTZ4f7AF/96HVjfG01kmnUsD7urkxa4rKnvm7o7oqSt8jppZh/gEbmaiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7xz2flb;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RSpKZgJ5;
 	arc=none smtp.remote-ip=209.85.221.44
 Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A11606A691
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13A11606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B128606A697
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B128606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7xz2flb
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a358881793so6652426f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RSpKZgJ5
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492f0a1b685so9012439f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181369; x=1796786169; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181371; x=1796786171; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a+qGe6NTYDHYPs6PjIe0opbL9Oevs7x+4+3v/VB6LXE=;
-        b=Q7xz2flb+Q6C8WCl3ReJKsBDFRNrR5y0lrSPe6Qagv1h+PMYxWGYmZTm6wlNX/qRJi
-         dO99gUv6VIPOnkGgBZmlVWDlWfLg4wIiT2sZZ3+Jsz1AuNz+uOvTf3gxQ2GmqYxJ163+
-         Mx/CQksBvN1PB2IwSDAfL/jdcNi1iWoktJ1Qqf12IvoSssiENb4YimlzWBiSzDj1N4Ig
-         RDGYZpb+6CeJkOxwh4G+73qg90m/JZiY2r/eENcDtKMhKo2OZAg3V3TRFA2C4F+gkpzl
-         DaH1wlE6fJNBGSomF1RXL7UK6PuxQhWRxkrOxHDS4Z9ukGpRhMbx+SPsbeKSC4lVehJs
-         Rlgw==
+        bh=RKp72JYP/KGhP4r+TY/cIuke+H+utMx3MTySclo06NU=;
+        b=RSpKZgJ5uWRQsWVBgJG4IblPHgeJQhsdL9TQCAuksa1QtcnMa2O4be7MKCcTVzCRvk
+         njWE/u111O7Rm3xdQrsB+4ozIWakoaoVTm/58yTvVRINZPi8ELpWwiKorGrWFzAieR/V
+         wTX20kMDd+HB2n6BGuBYrNC/dp4Hd+6Ry5mmUn5yLu7xFYGT4XdY6a68B+v7yqN1KZFV
+         06ePIyDM3CO+X5FISZEiu2bg5h1tuRbF0V8HWOyexyjhyUhhik+H5XShtvfGtBt7H2T7
+         5dI6M2NW+8dCBAf0lZQayayG9rTZZD2B3igQdN4Kh5IsSOPnqsA7CV+TFdWGP0Q26mmY
+         vbjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181369; x=1796786169;
+        d=1e100.net; s=20260707; t=1796181371; x=1796786171;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a+qGe6NTYDHYPs6PjIe0opbL9Oevs7x+4+3v/VB6LXE=;
-        b=OL/1cmyW9igC3b0GJCdorxkpx1Rt0P2cceczSJSishcgaWACmrVIJIDTPeTvPTWNf/
-         mylmk8OXSIUh8gkjWXubTx6Iz/FU1rMoX85CRECGp9Zz6iJuZsJbvw634njjf/e06Qpv
-         eYINAG9P8J5RQIbLSFjEj/61zKXGnaBSgnB/OAy7Y7AdtSDiSshsMYNgLKPNo9FmnD0l
-         3MSzVMh/uXqDIy935iStK1dvHuoZwxX8qtkpUoOL6i86BxMkHZHWmH2qsouYuCRjHo3X
-         SnqAj3686+qcIYc8Xr7qyGTuksICchJGSTFFb1NFaPj7W0ICafhc589SwJ2WyfglMqqu
-         eQkw==
-X-Gm-Message-State: APuU4Z8gwrKeoz0eSnLRm+OszkCvUhVq7oGgPit4nxGIl0RlDEZTz8a+
-	Ge82ErxtJo50XKrrzJnueMURHVijd5pMlFBHBP9HjsHGCVQcykn5TYpXbyfKXBP4NbOLHWXl
-X-Gm-Gg: AZFdTZeVaeEoDJK8z1UAYjP1rmkAT9dBtuffCnlhOHOMlxNErpMil/T4FMRo0j3EM/B
-	nJO9cSNnKunPKhgNA6AZloVzQjM1uVFHINcryDSG/dxxfhu7qU1rTMvkRtOEpOhY0/SnmN3mbR+
-	uP05Pe9/+leZQi9sCmi482WSt/LEIqzWVrGqhBivcBTv1VzDnPIANMjx5noO+AqYr991BWn48Ec
-	pS4wffw50wjzskMeHyRYDu0EOwS1Swv9g+3RA3d4hSi6K+Yo1lxbMiJfGWvRm4J8qQwkH0rg/6b
-	U7wgAhK1eaF4CCJUmP4NZ7f+3boshAtrSX780txETm3U8qrboocJ9b80+xXff4dHH8d9gwKRtzQ
-	tsdVWVBLsS87KT/dp5EKHY4Y4FjSI8SNit4xQj4yMxbbAZAfQzCiX8eTBHAmQ8yxNpjaqSw6n9h
-	mtbSOmcMOEG42Gzm1G8iP2u2+HKhVow1TL1DReNeUIKCypB6RxehAD8tEGw+uj7ot94zRtB5Zh7
-	7ygfgSHaxUb9Mf913PVA+KcONH8Sagv+e8VSuGNjxhzqFDAk2cCTeOBix03XBAuCKzFqbwORG5W
-	K/DsdJzUcQ7EmvTalUQj/8YBuP8JEJw7ixiQ8A==
-X-Received: by 2002:a05:6000:2997:10b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4abb47b2244mr56856226f8f.23.1796181368571;
-        Tue, 01 Dec 2026 19:16:08 -0800 (PST)
+        bh=RKp72JYP/KGhP4r+TY/cIuke+H+utMx3MTySclo06NU=;
+        b=AEHZhkleX2kyuX/mt8RYXf9RUTJ7kPE9s2Xnz8gnfLODmZ2qGWqhK1SDoj7Lhj/YuP
+         M/SDGrc/p9o6JWFRaSf/YSmPL4n9MKk0ekxQYdM0gNsvTVVY10I9HxUgaTO/LIdBZucj
+         WWFL7PArA33DXzRgI5h/hBDgWICoWk62Z7u2+4r0k/o4RleAmfkKVzl8g8dZhddt5iNd
+         7Y7z0GQ0RoI/+4AiTB2pGAvhBrgJfsnQ5iloPDXSzHaQrPH75SSUxmEpXDcp10cJGR1J
+         GPDuZRdnjDVt74filJfwYvUGrm4s/30GUpzrmMeXeFOZjnhdS82b/Zh770vN+qYTfXS9
+         npIg==
+X-Gm-Message-State: APuU4Z+DpPCBzZ2i4759dang2gy0wDFOn1UZXM3s6EKXZ42pEjyQziBk
+	H/X0Sdq7xtG9QlBc5ifzhlW7zdRK40Wi5A9KG/+Pa+IsS9PIckUBjTp7WYhFnrC5QOackqtt
+X-Gm-Gg: AZFdTZfBlPdZ81otSvvNW7G5+hb287kvfocObP00WzHToBvhJ0MGb21Ax5NESUCO7CY
+	RGUSMJCLXZos6tVGtMHce/4BHkdx59CND/RRhFCAszem4+mpJYH+5lB4G5ALdTzppTtN635HG6U
+	TcbYQXmbNTildf1UvP6NKoOEOe8khFFiGySGCZQelA5s1QPnPShm/pyIs6dyCkdxogKl161Xuds
+	DxxjTUTni1F6jn3lfLaeZGqT3k7h/KdbchxBhVrrCadymRENZl+2cyK0XDaUPoa6DDYZDM7CA+f
+	gqzJ9LFdgVXfK7ZqAgKI+PyygmzrZMftwAvVafPRAW4HlhZZHpr+gSkU7ZsBugGMlalFF20O1jy
+	bYm1d+xBBDTY+d/tlDZOLJZu4K3Z4o4kjMb0lgRwwrTaBVL1CfaA0sJ6T2HUmYRvA9IYK06xIK0
+	EbHgNjh4pO8DuKd00CwmwIxC1EI9IYnfT8S5HpPwWu+pzwSHuUVLr8fL9IzafAhTconjKKiC8e0
+	5PP+FwThP8Qe/M3o5tb1BQm3qMrxxQN7U9nphYnAlDt1H6Xs1ScdOeJ9KgkilgQhaae0rMpQM5T
+	X+w5pVZR6qXyx+57Ea9Z7PPTlNie1ruXB6h5XA==
+X-Received: by 2002:a05:6000:4812:b0:4a7:9630:7b32 with SMTP id ffacd0b85a97d-4abb5518569mr71762711f8f.46.1796181371461;
+        Tue, 01 Dec 2026 19:16:11 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:08 -0800 (PST)
+        Tue, 01 Dec 2026 19:16:11 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Gao Xiang <xiang@kernel.org>,
-	Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>,
-	Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>,
-	Nick Terrell <terrelln@fb.com>,
-	David Sterba <dsterba@suse.com>,
-	linux-erofs@lists.ozlabs.org
-Subject: [RFC PATCH v2 11/22] erofs: Make the decompressor bounce buffers flexible arrays
-Date: Wed,  2 Dec 2026 03:15:14 +0000
-Message-ID: <20261202031533.1665444-12-ericcurtin17@gmail.com>
+	Tyler Hicks <code@tyhicks.com>,
+	ecryptfs@vger.kernel.org
+Subject: [RFC PATCH v2 12/22] ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
+Date: Wed,  2 Dec 2026 03:15:15 +0000
+Message-ID: <20261202031533.1665444-13-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
@@ -110,105 +102,52 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot be used as the size of the bounce[] member in the
-deflate, lzma and zstd stream structures.
+constant, so it cannot initialise the static ecryptfs_cache_infos[]
+table.
 
-Turn bounce[] into a flexible array member in struct z_erofs_deflate,
-z_erofs_lzma and z_erofs_zstd, move it to the end of struct
-z_erofs_zstd, and allocate the structures with kzalloc_flex(*strm,
-bounce, PAGE_SIZE) so that the run-time page size sets the buffer size.
-
-In zdata.c, compute Z_EROFS_PCLUSTER_MAX_PAGES with PAGE_SIZE_MIN. It is
-used as an upper bound and must be constant.
+Drop the PAGE_SIZE sizes of the ecryptfs_headers and
+ecryptfs_xattr_cache entries, and treat a size of 0 as PAGE_SIZE in
+ecryptfs_init_kmem_caches(), where the value is known at run time.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- fs/erofs/decompressor_deflate.c | 4 ++--
- fs/erofs/decompressor_lzma.c    | 4 ++--
- fs/erofs/decompressor_zstd.c    | 4 ++--
- fs/erofs/zdata.c                | 2 +-
- 4 files changed, 7 insertions(+), 7 deletions(-)
+ fs/ecryptfs/main.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/fs/erofs/decompressor_deflate.c b/fs/erofs/decompressor_deflate.c
-index 6167af1ffeb9..4cd441cb9070 100644
---- a/fs/erofs/decompressor_deflate.c
-+++ b/fs/erofs/decompressor_deflate.c
-@@ -5,7 +5,7 @@
- struct z_erofs_deflate {
- 	struct z_erofs_deflate *next;
- 	struct z_stream_s z;
--	u8 bounce[PAGE_SIZE];
-+	u8 bounce[];
- };
+diff --git a/fs/ecryptfs/main.c b/fs/ecryptfs/main.c
+index 5f37cddb956f..bce3250047e3 100644
+--- a/fs/ecryptfs/main.c
++++ b/fs/ecryptfs/main.c
+@@ -655,7 +655,7 @@ inode_info_init_once(void *vptr)
+ static struct ecryptfs_cache_info {
+ 	struct kmem_cache **cache;
+ 	const char *name;
+-	size_t size;
++	size_t size;	/* 0 means PAGE_SIZE */
+ 	slab_flags_t flags;
+ 	void (*ctor)(void *obj);
+ } ecryptfs_cache_infos[] = {
+@@ -684,12 +684,10 @@ static struct ecryptfs_cache_info {
+ 	{
+ 		.cache = &ecryptfs_header_cache,
+ 		.name = "ecryptfs_headers",
+-		.size = PAGE_SIZE,
+ 	},
+ 	{
+ 		.cache = &ecryptfs_xattr_cache,
+ 		.name = "ecryptfs_xattr_cache",
+-		.size = PAGE_SIZE,
+ 	},
+ 	{
+ 		.cache = &ecryptfs_key_record_cache,
+@@ -744,7 +742,7 @@ static int ecryptfs_init_kmem_caches(void)
+ 		struct ecryptfs_cache_info *info;
  
- static DEFINE_SPINLOCK(z_erofs_deflate_lock);
-@@ -71,7 +71,7 @@ static int z_erofs_load_deflate_config(struct super_block *sb,
- 		     ++z_erofs_deflate_avail_strms) {
- 			struct z_erofs_deflate *strm;
- 
--			strm = kzalloc_obj(*strm);
-+			strm = kzalloc_flex(*strm, bounce, PAGE_SIZE);
- 			if (!strm)
- 				goto failed;
- 			/* XXX: in-kernel zlib cannot customize windowbits */
-diff --git a/fs/erofs/decompressor_lzma.c b/fs/erofs/decompressor_lzma.c
-index 9d15f94cbee1..5a5897b12f83 100644
---- a/fs/erofs/decompressor_lzma.c
-+++ b/fs/erofs/decompressor_lzma.c
-@@ -6,7 +6,7 @@ struct z_erofs_lzma {
- 	struct z_erofs_lzma *next;
- 	struct xz_dec_microlzma *state;
- 	unsigned int dict_size;
--	u8 bounce[PAGE_SIZE];
-+	u8 bounce[];
- };
- 
- /* considering the LZMA performance, no need to use a lockless list for now */
-@@ -56,7 +56,7 @@ static int __init z_erofs_lzma_init(void)
- 				CONFIG_EROFS_FS_ZIP_LZMA_DEFAULT_MAX_STREAMS);
- 
- 	for (i = 0; i < z_erofs_lzma_nstrms; ++i) {
--		struct z_erofs_lzma *strm = kzalloc_obj(*strm);
-+		struct z_erofs_lzma *strm = kzalloc_flex(*strm, bounce, PAGE_SIZE);
- 
- 		if (!strm) {
- 			z_erofs_lzma_exit();
-diff --git a/fs/erofs/decompressor_zstd.c b/fs/erofs/decompressor_zstd.c
-index ab318a2400f9..e9dc6eb67561 100644
---- a/fs/erofs/decompressor_zstd.c
-+++ b/fs/erofs/decompressor_zstd.c
-@@ -4,9 +4,9 @@
- 
- struct z_erofs_zstd {
- 	struct z_erofs_zstd *next;
--	u8 bounce[PAGE_SIZE];
- 	void *wksp;
- 	unsigned int wkspsz;
-+	u8 bounce[];
- };
- 
- static DEFINE_SPINLOCK(z_erofs_zstd_lock);
-@@ -59,7 +59,7 @@ static int __init z_erofs_zstd_init(void)
- 	     ++z_erofs_zstd_avail_strms) {
- 		struct z_erofs_zstd *strm;
- 
--		strm = kzalloc_obj(*strm);
-+		strm = kzalloc_flex(*strm, bounce, PAGE_SIZE);
- 		if (!strm) {
- 			z_erofs_zstd_exit();
- 			return -ENOMEM;
-diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
-index e981e371d6c2..bc4a7133a097 100644
---- a/fs/erofs/zdata.c
-+++ b/fs/erofs/zdata.c
-@@ -10,7 +10,7 @@
- #include <trace/events/erofs.h>
- 
- #define Z_EROFS_MAX_SYNC_DECOMPRESS_BYTES	12288
--#define Z_EROFS_PCLUSTER_MAX_PAGES	(Z_EROFS_PCLUSTER_MAX_SIZE / PAGE_SIZE)
-+#define Z_EROFS_PCLUSTER_MAX_PAGES	(Z_EROFS_PCLUSTER_MAX_SIZE / PAGE_SIZE_MIN)
- #define Z_EROFS_INLINE_BVECS		2
- 
- struct z_erofs_bvec {
+ 		info = &ecryptfs_cache_infos[i];
+-		*(info->cache) = kmem_cache_create(info->name, info->size, 0,
++		*(info->cache) = kmem_cache_create(info->name, info->size ?: PAGE_SIZE, 0,
+ 				SLAB_HWCACHE_ALIGN | info->flags, info->ctor);
+ 		if (!*(info->cache)) {
+ 			ecryptfs_free_kmem_caches();
