@@ -1,64 +1,180 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.111.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229255;
-	b=XvAgV9e4MPv3BTma+I2qFRLcIdRHN3EmGdotctlxcs9F0RHbcMpO3mQm1yNa2fOLo/8u
-	 00n0AT4nEUu/aVwmGX2bwER4TvCK1Hi/UY6Ulg1HpTKQ4Ci+BrcnuMGreHjyxaFlzZzrb
-	 aH4liI/IJdw/cn9fVoLz8g7FUHcMPLg3AQeu3OHBJB4dA0JSePGHPRF8XHU8FiVp9CrHl
-	 PbQeHL7ahU4bJx7UN+60zCddhdq20VZxcZm2kMRtFBpvrHT7NDefYYRePP5n44J3zVMrF
-	 rCJt5NWdJJ/rG1GqWqACb2tWGWlrGzXuoPuQV4TkuFsOIvCN6kqr7N6Wf2Y13uF8Zow==
+	t=1796229286;
+	b=i7ChR1BlPhCaGz9vPeMk6i0jGyZARr3oq9i7BXjhduslxa9SAOlxJEZOmMlA8vJ0jVLh
+	 q3COhUcYTL8NHjU50rfiajUM6BP8QAGRt7yJEmEiMeM3BYeHROG/pRo45mqUb1RiokujH
+	 fiJkakDmsKDEXxv14TyOqNFa0TwmNynGjqyhrFMJJBmPQQ3RnuFGZjemueNdbgc6h6BpC
+	 FQBml30GhnTCDozy1DCuv8yyo5ctvqfNgohpRJ7S+/xqvQUx8E5U2flOdH+gPj7Hf2HFj
+	 qS3XjuMBguh9QmrKN8CtekxIDi8iCYh73cGcSk3IPCwf9QwEnQ8Mp+g+7deu9HbfS9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229255;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sDZ+qeVwhSDf2zfMIXGPKor00aqWOd0FaNfGLyQ7JNg=;
-	b=YPfx3HMINY59X/mIkxGomaVCSSTB48ygbvwVyWCnTno8VdKXAkpCErgyIGwY0V/f3ej0
-	 a0JQZcocul/0BacOO4sV7/vfCGwd/sxaBo/CNWMvQsqXKUC/GNFD6FADouEc7wfvKXCVJ
-	 DuHm2EXk/53+26cfi6Dmtr4ZQmDtmskG77K+FlnTNO2tq8x1rGBm+Ukzf3R4PWfNv4VHC
-	 iOtNU0JfNriiG4XHCxyZIk/WDAWtkYAeXFrZ1tRI7HpJ4X9QWGDqIuNiFbmlxbYQVJYKM
-	 3ILHEYyZ5Uee5rq2cbwHHDahTj2GTGaudd6DlN8G3SjmqGQVlCQDjU1I03hEW57pmRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229286;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:DKIM-Signature:X-MC-Rep:
+	 Received:X-MC-Unique:X-Mimecast-MFC-AGG-ID:Received:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Language:Content-Type:Content-Transfer-Encoding:
+	 X-SM-outgoing;
+	bh=YbSbo2gSPsRb3Io3hnQotRaqJC7BIrdwVhFwltuBcPs=;
+	b=Fk1O4hL3Gl/vhqPfF/+FTcPNlqZYZH2pVKMOIBVdGhoQ5CXznMBHzYWSfhKwQxBaaOUt
+	 1zNEkA9XX+/ts79432DjLQz+i1OkhCRnGqSBfMwjlVVZ10vvKp4bx/kbVloxxbdHi2iHO
+	 kKFAakpaWxm7zt8H/qRkfcI7xsVIS7NhtJ+UrxcyWCUyEy9t19zcpGxgekQRF2nPzgcdp
+	 mYR9Xlai7bk5k90Glmy9dAqVWcFnTMqqaPbANALuR36P5b4x/m4RmIQudGplJH4go8TWD
+	 a2AbMnjpdimAcfmcOCeWxwWpvlEcuB8Ins8wrkmpHFMH8sUTG2vN+zBiMk8mWuqPxQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRXarSXi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rosenberger.com;
+	spf=pass smtp.mailfrom=rosenberger.com;
+	dkim=pass header.d=rosenberger.com header.i=@rosenberger.com header.a=rsa-sha256 header.s=mimecast20250212 header.b="P/bGRsZ/";
+	dkim=pass header.d=rosenberger.com header.i=@rosenberger.com header.a=rsa-sha256 header.s=mimecast20250212 header.b=AT2JVHpA;
+	arc=none smtp.remote-ip=194.104.111.116
+Received: from de-smtp-delivery-116.mimecast.com (de-smtp-delivery-116.mimecast.com [194.104.111.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FB5606A31A;
-	Wed,  2 Dec 2026 16:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FB1606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FB1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rosenberger.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rosenberger.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRXarSXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D76B1F00893;
-	Wed,  2 Dec 2026 16:34:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229255;
-	bh=sDZ+qeVwhSDf2zfMIXGPKor00aqWOd0FaNfGLyQ7JNg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PRXarSXirfERhmHBoqLRKJ96WqMxcsYzfceUGbIviMMVnRoF6AIZBiBkZhq7o0qMn
-	 GkGnVXE3W5foVnllXoTJCBjWbUHuPnHpHnqvcUlhwdKwHLsppY0KBZQdPjG5/fGaC2
-	 7LlrMQomL6pQ5q0L8OrlILuZb2ygCdjffLnkwmujOlnbroM35alethxwq6UruIl1oS
-	 sTsvssvAh2q9i3KJLra6enz4XInpfFcuMKsqpCWcSJ4WPpiXXNc2UIvPtT+j3IWCCb
-	 Jhlz4xSMYdT3Dxik3G2z8aW15Ortv7B1i3CrTxyK73DuI+Pi3U67XuOlFZG/BOKgxc
-	 GABvNxM5O3IIw==
-From: "Harry Yoo (Meta)" <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: kernel-team@meta.com,
-	Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	stable@vger.kernel.org,
-	stable@vger.kernel.orG
-Subject: Re: [PATCH v2 0/4] slab AI fixes
-Date: Wed,  2 Dec 2026 16:34:09 +0000
-Message-ID: <179622917029.4001125.17453149993917883374.b4-ty@b4>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
-References: <20261201-slab-ai-fixes-v2-0-7419dfbd3bac@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=rosenberger.com header.i=@rosenberger.com header.a=rsa-sha256 header.s=mimecast20250212 header.b=P/bGRsZ/;
+	dkim=pass (1024-bit key) header.d=rosenberger.com header.i=@rosenberger.com header.a=rsa-sha256 header.s=mimecast20250212 header.b=AT2JVHpA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rosenberger.com;
+	s=mimecast20250212; t=1796229275;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YbSbo2gSPsRb3Io3hnQotRaqJC7BIrdwVhFwltuBcPs=;
+	b=P/bGRsZ/hQYcabscLqkDFDw13lXg0ypc4OWJ1Ew+YoB/Rnt4o/Qfthatp2Fn8KeyP9vPLK
+	KJEYf8kD07DbDhyW98M8HBytbd9FTblfJUQnckBoWnvnJOxlOxT/d9+xjUq1eXZ2YvIZUP
+	4iWBfd1V6N34MuTbEoaNK/RjyZQxF6o=
+Received: from rt21-61v.rosenberger.com
+ (ltea-178-013-127-133.pools.arcor-ip.net [178.13.127.133]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id de-mta-8-Fic5JBZkMUa9JY7vfU33Vw-1; Wed, 2
+ Dec 2026 16:34:32 +0000
+X-MC-Unique: Fic5JBZkMUa9JY7vfU33Vw-1
+X-Mimecast-MFC-AGG-ID: Fic5JBZkMUa9JY7vfU33Vw_1796229272
+Received: from rt21-61v (localhost [127.0.0.1])
+	by rt21-61v.rosenberger.com (Postfix) with SMTP id 4jfjyc3L2Jz4g8t
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:34:32 +0000 (UTC)
+Received: from de-smtp-inbound-delivery-1.mimecast.com (de-smtp-inbound-delivery-1.mimecast.com [194.104.110.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by rt21-61v.rosenberger.com (Postfix) with ESMTPS
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:34:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rosenberger.com;
+	s=mimecast20250212; t=1796229271;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YbSbo2gSPsRb3Io3hnQotRaqJC7BIrdwVhFwltuBcPs=;
+	b=AT2JVHpAfOK/WLTMIkvv20U93i0h+/sSqSHJb/R7fXurqdrVYeI4gQrtzYqchKI86tmL8F
+	0vSs02MpvOVvU34zXIzm+AP4lKyU1DA/4aU7UGHFK9nTxrPdoJ8gX/J4wmztwicy5xvmVN
+	Hdpmh4I1Pli0BY/XbVy92xOANpWMg+E=
+X-MC-Rep: binary re single
+Received: from RT21-11P.rosenberger.local
+ (ltea-178-013-127-130.pools.arcor-ip.net [178.13.127.130]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ de-mta-82-nBr7iEpwPdOxcQHGwGXIMA-1; Wed, 2 Dec 2026 16:34:28 +0000
+X-MC-Unique: nBr7iEpwPdOxcQHGwGXIMA-1
+X-Mimecast-MFC-AGG-ID: nBr7iEpwPdOxcQHGwGXIMA_1796229268
+Received: from RT21-32V.rosenberger.local (10.206.32.32) by
+ RT21-11P.rosenberger.local (10.206.32.11) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 17:34:27 +0100
+Received: from BEUP281CU002.outbound.protection.outlook.com (40.93.77.4) by
+ RT21-32V.rosenberger.local (10.206.32.32) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 17:34:27 +0100
+Received: from FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:146::7)
+ by FR7P281MB438148.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:40e::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 16:34:26 +0000
+Received: from FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM
+ ([fe80::880b:63e1:7649:f879]) by FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM
+ ([fe80::880b:63e1:7649:f879%7]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 16:34:26 +0000
+From: "Haberlander, Markus" <Markus.Haberlander@rosenberger.com>
+To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+CC: Lee Jones <lee@kernel.org>, "mfd@lists.linux.dev" <mfd@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: AW: [EXTERNAL] Re: [PATCH v3] mfd: cgbc-core: Add support for
+ conga-PA7
+Thread-Topic: [EXTERNAL] Re: [PATCH v3] mfd: cgbc-core: Add support for
+ conga-PA7
+Thread-Index: AQHdgnhFrB1l5+OqBkmMVkpCybaaNbdJ71fU
+Date: Wed, 2 Dec 2026 16:34:26 +0000
+Message-ID: <FR4P281MB48400B9051225C2673E952A9844C2@FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM>
+References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
+ <179622805945.1166865.10523662665356196774.b4-review@b4>
+In-Reply-To: <179622805945.1166865.10523662665356196774.b4-review@b4>
+Accept-Language: de-DE, en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_Enabled=True;MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_SiteId=e57e7749-9b21-4cf2-a972-bb95d4afd826;MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_SetDate=2026-12-02T16:34:25.927Z;MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_Name=intern;MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_ContentBits=1;MSIP_Label_a64ecf95-734b-4f3c-986c-b6305e51247a_Method=Standard
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: FR4P281MB4840:EE_|FR7P281MB438148:EE_
+x-ms-office365-filtering-correlation-id: ddf0ed71-6ed1-4daf-fe7d-08df50922142
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261026121527099003|38070700021
+x-microsoft-antispam-message-info: 3ZYXouxHuSfO16qmA70SmRKaw2Z+rpSgXw9Jvh1QGiIfXF76w1R/tPcYC+gmVKQHUT0arn/EQHFsA6cEW2ceMdry+N6ec2hbQ7BvPHRvf6Nwh04vrwHhGjST7cjZGS3vKxWGDi40MbFBNb8uksSKDLqsuRX34hpyRX0U3lJtk+16uJC58MSulKDzOqTdmXKTJIvq0S0EOfsR2yQneIadepzpbSQMVOwzaoNY6UvMkaUuEHrsPd0Oq3r62jUWIU1SdSJL3u7E/v/z4C/frKCdj9W1JMXBDmp+8WSs9tus9NB59TbyOQA9FNK+pAw/sS346q63LtOPfM9SPoI6F3FnnydbvHnllIzaUP3tpfvHw1YzBvd1TLqSVZUAFYKGFqWNm9Uwa/5ncvn7Tcojp1aM6cswBkXRknW2W8AWCUYttqWR4jJLu7CUfe1EocjUz4D76QOgipUj/Kfg43rBlldxhaXHvAe/nKZWy8y/yDk6QrHKmLAL3jA0i0MsVx6btnIin3lHMrtHzZEdz7/gG/yqzRRoYQJxHRnakBWfK1c9N3L8VC6WwXV3D2YFRq6BHEjoMAnDJuqW4X3H+jumYuB2isEL+G0XrUkNulVEWqR40ZfBbOZATKA2CWUbvinqAxvET/F1mopR68Q78XG216bE826M0L9o1mgG+UeXNdIl2su4hDuFE1Gm4ockSO2IRBaKzRmZuApmJKad9zbLjLGdqvNTgnTr2FhvMuW29VBqV2o=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1102
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?3p/P1aBH3rT5Dyem/PkE4ygvcu6770LNoDgEAQOK5Srljekz70fb5z5Idb?=
+ =?iso-8859-1?Q?0+w9UikBPpG1FdLeQSX/hbD4SBNAb9lanL6cHSv3tQsRnHVvAFF2BVwXDB?=
+ =?iso-8859-1?Q?FnCd5/LD3ctuTiJxFGvK+Yc6e4QvO8zt+p52MG8LKFzZnx5xxdaGUIwf8I?=
+ =?iso-8859-1?Q?afOWNvJ1uaaEaXZTOuKgKmw+BuwUnPoZ9SkBpxVaE11NpgS4OLAOnT5GsB?=
+ =?iso-8859-1?Q?3QWYjMTWiQsaZcDgf1bNZ6TOJ6tmktN5Y7Q6H5W87ZM1U6IOm3yiUrjG2P?=
+ =?iso-8859-1?Q?m7mFpjZ7tIK9HR5Ej6VzEa2QAu6pXKJkgI8AbapDFk5/GZOUQjvsovGQtt?=
+ =?iso-8859-1?Q?le8srJUhTzcSS24/tWWY6EPTHY3LjqqCjnNaHkLKrgYPthYIqmFHJZvihX?=
+ =?iso-8859-1?Q?eGzXbRSZoMLCTof3+ZN6Ln8KaGvcYISE4KetAszsX3k+IGDIqIZ0e2jELl?=
+ =?iso-8859-1?Q?3fC1c98zlM0Ev4eY1bNSkYhQjRkRvfo4OOI8zEQQjUPouYSjM5pdZMC4Nf?=
+ =?iso-8859-1?Q?ql4mgS6UFNSG4/PoUvgujN5wAR9QmAHb2aW4Se6wFZR6Z5eCUfpUctY1OM?=
+ =?iso-8859-1?Q?Z68GE9UBviUOph8tZz/XeQ1gpw+GTGadP+Q+p8GGd/PTAbIukXq5/tYZ4z?=
+ =?iso-8859-1?Q?QMoUUbp09nVb2M+qWZWIE3GJToFMVesg3DanTXoEyW+Ljx6fbwboTyjuue?=
+ =?iso-8859-1?Q?iRNTJiUSX4+tvNP5wD7rDQQYc57jEwVmKjEbD9XBwzECLPgQsvja1sky5J?=
+ =?iso-8859-1?Q?vpem9JILt1jb36CGhQV+MtgHNhOtdf8BUGTkgRXoNi9Iuarm2AZC531ANn?=
+ =?iso-8859-1?Q?EGJYNTxTchFMMXJStcgzS119RCekfU/GNSVgubhV+c1GfggR/yyi3v8Q78?=
+ =?iso-8859-1?Q?beuq98yJcmysVtNf04CS2g3bsLKRnk/oNOxFz9ghcQHgZMVJFdb/TRwNOY?=
+ =?iso-8859-1?Q?JHDfPlSua5QlPLWZGbrKViT9ptkNBQc04hrLEJq4TCJuIpiJE1LR9zKNZF?=
+ =?iso-8859-1?Q?u4pfFOzlho23JhkddCLb62JYiQNk34cdEjvOdsGtiHbIHdnHkQB4/I0wZ2?=
+ =?iso-8859-1?Q?t6PSfIiyOiS2lvqpbwo1R7RSCJCJzFcTYiKEZKMlpr1TF63Q1rpj8UDaaI?=
+ =?iso-8859-1?Q?trkBYbul0eL6tZtl6gqsaefbL8gwXKNnDj9sxAxH7PLJet40FxmgLCn25Y?=
+ =?iso-8859-1?Q?6gpOMn36WF3SUxTKMyb4rBiBlluka9H086DG2Sh2/F9Y698ycd4YGXf/CT?=
+ =?iso-8859-1?Q?ZellrLaMHh8/DxkW+77XEExrMIsHIYrP1iBKqj+4H+yIfFFEYCWk63+jtA?=
+ =?iso-8859-1?Q?ILJm4otGThRIBJa4r9+8kKkmT+aItotQa4OEhQxRp91iV3Ur+8qPKmxkHQ?=
+ =?iso-8859-1?Q?bsU2RRbYzfFuTFZjgXNNiMRUEprxtMasNAEAvxkZRk1v+peLisE6HTxH9z?=
+ =?iso-8859-1?Q?BXxf8MrRQlSiUjUpjF0T24Jm/UGwuAqAdWFP3ESDyWxi12irAdQRH9A9J/?=
+ =?iso-8859-1?Q?pMTTblNxQ7y5sM7sCHaMx/TOKoqlXC7KCR63BBv+nV2vJr6iagnzdDkD/7?=
+ =?iso-8859-1?Q?4gO5tpC29hbDohw4rg1h7LP4w+/Vi95zThsVfRsV7+kRMegam2Wj2sdr4m?=
+ =?iso-8859-1?Q?YNU3aYwNFw4E29Nh/3ketj47cra8xQvFyQ0Omr0zTLJytRjPdGzxNV+Kv4?=
+ =?iso-8859-1?Q?SrNhK4PLWN4F/GO1fFPpKmFZ6zblYjohE6OzHvFITVe9p7OhUmi9FvOBpG?=
+ =?iso-8859-1?Q?b/uVlKHgF6OdCTLLDySsmIg7eaIlbDS/uDRjTBdjb8qqVEqFbCK5fpmiu/?=
+ =?iso-8859-1?Q?PTlyI/qe5ReRR0T3sAEu9xoI3r5UoTY=3D?=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,41 +184,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: f4oHxHijX4EJEOEDyjdkTcWSpJSO+w20XQWQ6alLmWblavj+PJu3mn92Axm0I/3YIiv0X02ahfsLJ76FrutK4HmeQEDUEA6JpMS46DMth0D8STHgbSIgca9+TTRtlTob7EtJ1ZldhjMjKqLmhD/PT/6Iglfk94J3Ie3KS6hnw1C58TFXp6CEeJAPkXERYlm0THV5yjyH7SL8emegvLJks3gy7ViRyOkmk2JrpAi9zkTCZpwTeqGPheskFGXAwzalZg6H40Mj2Au9g9rD3jylweytDsZJhwhgJf1e0ORNJzT38mHwzFU0OxigqTtvOvIdS8hpeoN+ZFeqHRSxojoQ1Q==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: FR4P281MB4840.DEUP281.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: ddf0ed71-6ed1-4daf-fe7d-08df50922142
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 16:34:26.3107
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: e57e7749-9b21-4cf2-a972-bb95d4afd826
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 44NXOebLWsLc+aR29dmRvaHtMUbAXhOW60xhH5MQxiIsZ1E912Fn9ZSluU/UjTTzq8MbDA7HQdbEGdIDPp765chrI3w7Dwx8yxMU5hTqfUQqZxtP9ycreCPfDNBkko+W
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FR7P281MB438148
+X-OriginatorOrg: rosenberger.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: E1UVr5BYFyFCHI5KP-d7UAa0ay3FG4FNJ0lU1ynqtvA_1796229268
+X-Mimecast-Originator: rosenberger.com
+Content-Language: de-DE
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+X-SM-outgoing: yes
 
-On Tue, 01 Dec 2026 19:16:01 +0100, Vlastimil Babka (SUSE) wrote:
-> A bunch of fixes that are marked for stable but not really urgent, based
-> on patches from Chris Mason, dispatched to slab maintainers by David.
-> 
-> This batch is based on (and intended for) slab/for-7.5/misc
-> 
-> Two fixes for sheaf refill with __GFP_NOFAIL allocations and sheaf
-> preallocation. Those I've rewritten completely compared to the original
-> proposals. May improve slab behavior a bit under low memory conditions.
-> 
-> [...]
+Hi Thomas,
 
-Applied to mm/slab.git slab/for-next, thanks!
+On 12/2/26 5:14 PM, Thomas Richard (congatec GmbH) wrote:
+> I don't see the RB tag I sent for your v2.
 
-[1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
-      commit: 7226265425e7662dfdfc6b452fd939a1b7ea037a
-[2/4] mm/slab: handle __GFP_NOFAIL better with prefilled sheaves
-      commit: 73eccf8075ca5391a596d5aa44de9cf80fe83644
-[3/4] mm/slab: keep caches that drop debug flags unmergeable
-      commit: 44afe4bbf49e7634319db6eccdd36245bcddb32b
-[4/4] mm/slab: clear stale layout values in calculate_sizes()
-      commit: 4e0c97438c4379ce2bef5388ee600dc3f88e4e9d
+Sorry, I missed it when preparing v3. As far as I know, I cannot add
+your tag on your behalf in a reply, and I would rather not send a v4
+just for that. Could you please send it again for v3, so that it does not
+get lost?
 
-In patch 2 I fixed two typos
+Thanks,
+Markus
+--
+The information contained in this message is confidential or protected by l=
+aw. If you are not the intended recipient, please contact the sender and de=
+lete this message. Any unauthorised copying of this message or unauthorised=
+ distribution of the information contained herein is prohibited.
+Diese E-Mail enth=E4lt vertrauliche oder rechtlich gesch=FCtzte Information=
+en. Wenn Sie nicht der beabsichtigte Empf=E4nger sind, informieren Sie bitt=
+e sofort den Absender und l=F6schen Sie diese E-Mail. Das unbefugte Kopiere=
+n dieser E-Mail oder die unbefugte Weitergabe der enthaltenen Informationen=
+ ist nicht gestattet.
 
-Cc: stable@vger.kernel.orG -> Cc: stable@vger.kernel.org
+Data security advice: Please be aware, that data exchange via Internet or E=
+-Mail is not 100% safe. Therefore, please handle sensitive or confidential =
+(bank) data with care. Please take note, that Rosenberger is not asking you=
+ for bank data or providing you such data via E-Mail, in principle. In case=
+ of deviations or questions please contact us immediately.
 
-and
+Rosenberger Hochfrequenztechnik GmbH & Co. KG, Registergericht: Amtsgericht=
+ Traunstein, HRA 5566
+Pers=F6nlich haftender Gesellschafter: Rosenberger Hochfrequenztechnik GmbH=
+, Registergericht: Amtsgericht Traunstein, HRB 4405
+Gesch=E4ftsf=FChrer: Josef Rottenaicher, Jochen Ehrenberg, Hauke Sch=FCtt
 
-__GFP_NOMEMALOC -> __GFP_NOMEMALLOC
-
--- 
-Cheers,
-Harry / Hyeonggon
+Please consider our data policy: https://www.rosenberger.com/data-policy
 
