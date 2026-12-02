@@ -1,75 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210455;
-	b=Ms6J90tRvk/fGBUXA94hnsEKQN9Hx7kfot9IbzzG2Rt0ifHbqolWuG1fuz31GtmRGldt
-	 VQHQRZ4wYarl87TyT9C1kQdea/tJas2FjXFmWOTs46tJKoNrjn73aqaMe3LupjnCa5QGu
-	 HOunbtlVQaMX791o6nW8O+eQGxjDNo+jJJrdveqpS10urUj+ELWS4mehJoLYKJChujjmm
-	 6EFpvbF9Ex/O3JSBxDvNRyGpSpbjWlz99L5OUVPWv0a65eOOK7cOy5tT3NqLYZwON3wCt
-	 MwbjiNVGeZh/XjCXFhBhQSuA3Qc2Zgi3IX8vJiaGBhnOd3tHs/nhMFQMryXtqlRd+iw==
+	t=1796210462;
+	b=PAHoEInx6X+tjP7dBsJbWD4vd7reLAPcqeIs0KYfnEwNcdwRG2QbGQll97iXlFQ2XQ/J
+	 RIwJGL3Sp+zSJ5flG7pL+DCSPEa/B/PUgjcRF9baQhfeZbJdVz1hz0Q7YpjHYImt9xIL+
+	 3NWGR6zA3DzoC11ne7nNfMLO+7bQoNIcccmbWK9MZ+vqrbGDNwnGMh5LQ0pFLwS97aIk2
+	 H/SRfv3UtQzPqAokbq23Ds5W+9nzQtAi2fYaWuwDD7rysHC1+xdQ6Tg2q+tPBjEV607uy
+	 b4FJ3yecnICWNONbmBaheoVz1nGa54RHd/o+6kTAz03m2l2n8N3tak5fm6F3TbDf0Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-	b=12oFxKUa3Bh2XH2Tn1C1Xh/stZw5fSRjV9qKBJysU3bwn0hv7+gfHv77IxZ2toH1gkok
-	 Msst+IllxvV37Ot6ZQD8V2uv6bKkOxA9LAF5MwOfJCyyEf4XtknnYalPSjGKgCQX2V0dy
-	 0crXXbfbD01PuxJP5PvtYgEsHy2ojaXgfzGGlDKoQqzVf+HC0kdClNnWNoIHFBWdYMlNo
-	 QQKIdkd2df4noqYhw0oSaIRfbSqVnOJ1t4nObVxVLK3TqFH4oAGXnbqC3omDEHvTmvuuH
-	 Ii+TeyaS7uxs5TM4VihjB+Sy8v7Et0ULY4HZtBjiSSuuaRpUgwEBBEvI/O/DQewFhMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210462;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Date:X-Mailer:
+	 Subject:Mime-Version:X-Original-From:References:Cc:From:Received:
+	 X-Lms-Return-Path:To:Message-Id:In-Reply-To:Content-Type;
+	bh=dmlWsIfK94l7FBlpTzky13BPux8k7be+bf3sy++HLbg=;
+	b=UdbFIvV7Mw6mR5PxjDOSNl3BG6pIVTpfiIZQS+iocTE8PFQhqk53vRm9VSACjteqPJH3
+	 5n/gF3CF3e822Sh/d+sQueTLHS9uh/t6vvW4QHYUfZfI/vWlwT/IvCEu8672Yh3aRW5j6
+	 N/SHB3rGg1EBttfW8augF+6zBneBKwPy3IT2Cy/bcn8fYJPnvxVkhJOKCL3qwD0s6Cxz9
+	 qs2tjaWe0uJhCQ7UQ4S50stB8J0THbL1wVzKWeuwuHhy5e9MEXNynbetS/F0Oh70zOiSE
+	 dPjO21zzylEp25YPLxvtmiwQITXpt49HsL6R0JqTuNyzmtVW8oxJYiUEZRwWy2IKc9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T561t0uI;
-	arc=none smtp.remote-ip=209.85.208.71
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com [209.85.208.71])
+	dmarc=pass header.from=oss.cipunited.com;
+	spf=pass smtp.mailfrom=oss.cipunited.com;
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=GT0FXELv;
+	arc=none smtp.remote-ip=209.127.231.46
+Received: from va-2-46.ptr.blmpb.com (va-2-46.ptr.blmpb.com [209.127.231.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06DE60A2604
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:20:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06DE60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4D060A2623
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA4D060A2623
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T561t0uI
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6ba91bdc511so3166646a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:20:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796210453; x=1796815253; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-        b=T561t0uIOwdyKi7JP3VaN9VQ2Du0i5YcLcaWTBEyiVGIe+uLC6OCvUR9Px6KGo7oSZ
-         Oy46y5I9Eu5np1hV1hApUCFrwkZ4REEmbHuTrQqSBPdjKJsAU/pkhhWFJPEzkNvEcYVa
-         WAdn4XsXCNLoyEgxT6Ui/c0Vhs/ogD7T+fIXRUAiPErzKqFTmi48DlUkNUqTGFzCDzbA
-         YNUqPjkZ0pSzZPDIEAGwyH00N8NqUvGnmPTZ1jdNLuU6XDgNsn8BGvIasa+XtN4PPuyH
-         B2f57zGvtwujwuPZni2aq2jIHLX1JwMntAOGWS6Q8GZEOXtFzfg/iJey2oBv8WpWsOfw
-         5y5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210453; x=1796815253;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WQ+NPjeKxDCuSwaccLwmHmBs2TfLGO1HT9j8egbE8Tg=;
-        b=w+8pjcBgIVbsOYIGCIQGZ0smWgpPPUt5xR9sSbjTnilyoim1CwNXNyPcTbvZQ19vb0
-         vDl6DLhnRb99TbWyRUpNQ4/7fayVPg+rM5cg+LGsBknyPA3Jf0tn5FDRwVg/FcpBUqyo
-         LgRup9BIesvvI9FjEjN06I5t76i/Nei9Di0DDogzwz6ar8V3/paVsQHvoU73QDdw3GQe
-         FUrikBSDE25CctxSUOSPBA/3kK0yE83sHKzM80FHPe1VFUJGpj9nnExSiMKc2S+O0qZw
-         YZGXytZxSDbeur0mzmX4TOagyIz7I7yfsmtd3kxizHVt06Yb8Cwu+3bdQ7o0kFb9hR8X
-         KayA==
-X-Forwarded-Encrypted: i=1; AL+hErH1JNfc0ys/ZG02LmGoS3F9x2WlcRwplBVS7PUHHY7BFcOAEdR/ivVWxmfQ1wB+5DfC+GbO3w3wTqnRXdg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DDetBBB8dHMehkBU+R9tjHFU022ivVkHCW82Tg5mufoqMoqu9
-	al/HR87XenXbSh7b5SI8+8gTBVoX+nappgFWUmgH/dkTmeii4rYQLNb+3RA7bHYKSw+Iym3BXdZ
-	PBZ71ouqGZIOWKg==
-X-Received: from edse3.prod.google.com ([2002:aa7:d7c3:0:b0:6bb:cbbf:2c7e])
- (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:c6d0:20b0:6bc:3171:989f with SMTP id 4fb4d7f45d1cf-6bc31719b9amr3267936a12.36.1796210452980;
- Wed, 02 Dec 2026 03:20:52 -0800 (PST)
-Date: Wed,  2 Dec 2026 11:20:46 +0000
-In-Reply-To: <20261202112047.509228-1-smostafa@google.com>
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=GT0FXELv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796210456;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=dmlWsIfK94l7FBlpTzky13BPux8k7be+bf3sy++HLbg=;
+ b=GT0FXELvCLWnFtIJGLl/zWQqWZ5pZP/uy9Z0S6mHgpdXlNNVuo5O/6ryYJ9on5/BR60Hpx
+ EW7cyq6uYmruwR80yZ4xmV7jcqoN8vAqj2QaAjdq7EINKWMDFOt3uC706gpxKni7iDzzZE
+ T8ceK21TKUSMBzvIDwHXeR4mpLfs1wEXbCW141gVpq9KsA4x2u3gGUqX63nwSq1/4pltZX
+ czV7NSv5cg1/ZS+sxXf+NaK7d4nCOXhoA/oSUi6cQqU0DUyOvQ5aayskOTsPJDjI8fMCSO
+ irVXqeHLd1DfUlDjwgTlt4bl3g1nfp8ipXNl9q2hmk5ISCPt+t6DZCGBmEiYCA==
+Content-Transfer-Encoding: 7bit
+Date: Wed, 02 Dec 2026 19:19:56 +0800
+X-Mailer: b4 0.17-dev-ce4c1
+Subject: [PATCH v4 5/7] MIPS: Loongson64: dts: ls7a-pch: Bind UART nodes to miscellaneous clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,53 +56,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202112047.509228-1-smostafa@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202112047.509228-3-smostafa@google.com>
-Subject: [PATCH v2 2/2] iommu: debug-pagealloc: Fix mappings starting at phys 0
-From: Mostafa Saleh <smostafa@google.com>
-To: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Cc: joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
-	Mostafa Saleh <smostafa@google.com>
-Content-Type: text/plain; charset="UTF-8"
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
+	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, 
+	"Rong Zhang" <rongrong@oss.cipunited.com>, 
+	"Conor Dooley" <conor@kernel.org>
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
+Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:53 +0800
+X-Lms-Return-Path: <lba+26b0fff16+e56ec3+vger.kernel.org+rongrong@oss.cipunited.com>
+To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
+	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
+	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, 
+	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
+	"Huacai Chen" <chenhuacai@kernel.org>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
+Message-Id: <20261202-mips-ls7a-wdt-v4-5-4f98cc1fa3ec@oss.cipunited.com>
+In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+Content-Type: text/plain; charset=UTF-8
 
-__iommu_debug_map() warns and counts nothing when phys is 0, but unmap
-only skips the page that iommu_iova_to_phys() reports as 0 and
-decrements the others,
-Unmapping a multi-page mapping that starts at physical address 0
-therefore underflows every other page.
+The Loongson-7A's UART controllers are driven by an internal 50MHz clock
+source called miscellaneous clock. The clock is nonconfigurable for
+board manufacturer and software.
 
-Drop the warning and skip only that page, as unmap does.
+Therefore, the LS7A UART nodes don't need to be fixed up by
+lefi_fixup_fdt_serial(), and can safely use clocks nodes rather than
+clock-frequency ones.
 
-Fixes: 7e84593795b3 ("iommu: debug-pagealloc: Track IOMMU pages")
-Signed-off-by: Mostafa Saleh <smostafa@google.com>
+Suggested-by: Conor Dooley <conor@kernel.org>
+Link: https://msgid.link/20261111-oboe-shack-11c3e3ce0830@spud/
+Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 ---
- drivers/iommu/iommu-debug-pagealloc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/iommu-debug-pagealloc.c b/drivers/iommu/iommu-debug-pagealloc.c
-index 5faf53aa29f9..348fc4c57ed2 100644
---- a/drivers/iommu/iommu-debug-pagealloc.c
-+++ b/drivers/iommu/iommu-debug-pagealloc.c
-@@ -102,11 +102,16 @@ void __iommu_debug_map(struct iommu_domain *domain, phys_addr_t phys, size_t siz
- 	phys_addr_t end;
- 	size_t page_size = iommu_debug_page_size(domain);
- 
--	if (!size || WARN_ON(!phys || check_add_overflow(phys, size - 1, &end)))
-+	if (!size || WARN_ON(check_add_overflow(phys, size - 1, &end)))
- 		return;
- 
--	for (off = 0 ; off < size ; off += page_size)
-+	for (off = 0 ; off < size ; off += page_size) {
-+		/* Unmap cannot tell PA 0 from an unmapped IOVA */
-+		if (!(phys + off))
-+			continue;
-+
- 		iommu_debug_inc_page(phys + off);
-+	}
- }
- 
- static void __iommu_debug_update_iova(struct iommu_domain *domain,
+diff --git a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
+index 1369f4f65a93..7e269688743b 100644
+--- a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
++++ b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
+@@ -38,7 +38,7 @@ lpc: interrupt-controller@10002000 {
+ 		ls7a_uart0: serial@10080000 {
+ 			compatible = "ns16550a";
+ 			reg = <0x0 0x10080000 0x0 0x100>;
+-			clock-frequency = <50000000>;
++			clocks = <&pch_misc_clk>;
+ 			interrupt-parent = <&pic>;
+ 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
+ 			no-loopback-test;
+@@ -48,7 +48,7 @@ ls7a_uart1: serial@10080100 {
+ 			status = "disabled";
+ 			compatible = "ns16550a";
+ 			reg = <0x0 0x10080100 0x0 0x100>;
+-			clock-frequency = <50000000>;
++			clocks = <&pch_misc_clk>;
+ 			interrupt-parent = <&pic>;
+ 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
+ 			no-loopback-test;
+@@ -58,7 +58,7 @@ ls7a_uart2: serial@10080200 {
+ 			status = "disabled";
+ 			compatible = "ns16550a";
+ 			reg = <0x0 0x10080200 0x0 0x100>;
+-			clock-frequency = <50000000>;
++			clocks = <&pch_misc_clk>;
+ 			interrupt-parent = <&pic>;
+ 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
+ 			no-loopback-test;
+@@ -68,7 +68,7 @@ ls7a_uart3: serial@10080300 {
+ 			status = "disabled";
+ 			compatible = "ns16550a";
+ 			reg = <0x0 0x10080300 0x0 0x100>;
+-			clock-frequency = <50000000>;
++			clocks = <&pch_misc_clk>;
+ 			interrupt-parent = <&pic>;
+ 			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
+ 			no-loopback-test;
+
 -- 
-2.56.1.911.g883d8bcb20-goog
-
+2.55.0
