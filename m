@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206565;
-	b=ojk411ogjh6TKrAZPC6pfy3S0ateuJ7iDCBGu0LNqupOBTjmJSFwkTjHmUeDl9v1BLkf
-	 ySY1AzJ1FdjVwvo/LhMSLsnKkObqwNOkyrgJ44qQCwl58FGfQrJY3GWaPTPEQinzyK8qP
-	 AHpIFZoR+EyeLn9B+HJX0SQ9QK7t+XyHToNgCy2zONYXAoNf/8+61YE1mCd1NNQQMNNgQ
-	 uw69KTU6VlSPs9ME1PgkZD9ZPKynrpxIhd3FxIDaVpPMwaOsWr0t9iC/Jvo0ccCGWS1hI
-	 l5gMXW6wOQPkR/PM9CwQ3w7SlacbtybHvcS3GyFEYrxrVyNd2cuiz1KPjpC3yA15iXA==
+	t=1796206580;
+	b=uxQ98P1YcWpK9/HcZt7AmMXCwrYq7fFBrW3TtGr8xnvXvcqJBI/FDRqeId/wCoVVFNfd
+	 E1jESCeK4p86mCjW/nAN84wx+hNEEnxHFD2KSTsUwAm9WxlFU1eiTH95ewtthqQ5BtB+E
+	 tvh5p5I+gWHFPkkgUDsgCScrU72dSeeWglPFr6TNj2VejqaEFuer7CPSlglRhDTF2jHnN
+	 kPVntcpZuZqds/3Hl7aTnO0cMejmgR/gsbWtaHj/2nAvlFFslZC5j3mfaOxlIOpfZU9rd
+	 6sB7k0JPchJWUppb1SuFaod4/fGoZAKxGesnYCiINm2RQd0c2JDNAA10TVlvhwHzNCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206565;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=;
-	b=mhpu16Z2GTMykxwTV8AQnh7A88I8OOukR41uHFc+GonY+YvdB7HiaosRY8keyZ838FPP
-	 LiuGlFOpWWZ/O64uZXnfB9+csm32O5Rgsr5ZRcAQgMXJA1crX00qXrPGPvsGOsRVjbarS
-	 JwW5+uIIKmXghmMRabf7CKvEtS/TEOxo44FA2+O91quIz4yWozXEl9cl2GVAwNzd210dN
-	 kiJYBPUQAgEIT2qbBQfTITbxOCJdg/d7q0IojGB5JHhhQ3sJ1TAkMdlgJJZQK4Q70JBlm
-	 n1sx+b+uSs9Hlt5edYDKcajNkZBJ2uA25eB3FusWBQ2ZeXYI3GcvqHPv6wy9eZ7G3Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206580;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=lqf70M+kyox6UvzPpJ0AqwGMVZ2vDiG1rNrkRKurWTY=;
+	b=QnyY7iVqzgN10QCuNoY5NID2kH5AmY4by8V9pWCZi9+Mx0GX0TEuAv/cQi5YlMi44SlJ
+	 QEsYuPuHtpbb3FiRhJ6JpW4ipQ/CNKwm3w8jB0vQfcQkRfk7M7koqsD9hy4fdp646Hxgc
+	 KQoS9FNHx4BTFkE+WTnTElJr0SA5QSmW2zhTFxkIl8lDlQapzmSYTFY4puTi9kbPap/IL
+	 dNqa+KrWAtzEgnd9UEVmlI123zy4F655ByJ9vTQokxgGj5cUGdsYcVb57K2YM0Gp0nOwk
+	 9J9s0zhbHgju7mCLEwVgKiQd6GRp3z76VLC9ybRmAPXqkHAOOfY+lQvSkJiAGpMLyVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ;
-	arc=none smtp.remote-ip=103.168.172.138
-Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUf5QV8a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2955B606A31A;
-	Wed,  2 Dec 2026 10:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2955B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEB6606A32C;
+	Wed,  2 Dec 2026 10:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=UUXMJJHZ
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 8DBCC1380174;
-	Wed,  2 Dec 2026 05:16:02 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:16:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206562; x=
-	1796210162; bh=pFem02AM/aI07k3navnpqLNBekNxuqABDAfsH7idf3M=; b=U
-	UXMJJHZbolTzamxm+Jl8gOYlLYmm8mFsccPkk/AYV8qTLhFMoYccKTuVltLNZBAq
-	mAwqAElUfhJS37G+S+DXGwbeOUBlhaOdhzLv7aRjy2KXUMPv7RUY0bVR8vH2iK5F
-	sihW+rrytwtQDaPV6He1Th8nnB2Mk7tVo2iyWwYEnt/Fs20wRbpO4CZdiYpGCozj
-	CkCi9+jIuI13Xm3QHHzCErvKbLNVLzVxyE2uQ5YWP4pLRFxRVabxOgIV+b+nNhzV
-	9Y/mx5700Eo8s10gqhbTQsiRoxdyxWcFZgx/0aW2USUOU7WS0G5xibpfsieOx47s
-	ImuuUoxKLlHElvkRTQ6ZA==
-X-ME-Sender: <xms:3O8Pa1a4SXtYQaVzmH-zuNNfRe2XQxV575IsUtZG3w-MUI7FfBaAjg>
-    <xme:3O8Pa3OU1xhfHzf_OjIiYzbZJsnwxZ_WZIZn7dnS3umOTjJpn94eYN8TBrV_jaCfG
-    lfzjiCzJI6l2lCHA60pV24vj3ZhUoWX3dpgfJcv8FUKVcCk9_JDX18>
-X-ME-Proxy-Cause: dmFkZTF60FZvfdEAHazA8ydHbhdjvGLdTpS7KUoQCDT6b+ALHrUPOB+xWw2l79ACDzwOss
-    qs25TE4YPmE+Tkt8QIT65GS4gQL0PrNateS+6+8bbwEUm4pA0DqaI3wuY6OGsfjm04JQUL
-    PWzP5m8/JZqtqzCjsY0LDYO8h0pn0h+tQsEfOMqRrerC9rACWe3YMbYPnYBWYSuxA/vq3x
-    TSNxIGEp87yQOKIA7TM8WALYhKeRRaNlBwS3FWfvWyw0/+0zzbA2EIAJ4HNAIEWy2c0S2F
-    ZOpGIFW+CXq6KimXyHy9gcdrI2Y9HO6ttb3lHLKupGBpOAEnYsgR09RvSsQZkEsBTc6Zre
-    4KGmMCeCNNROFoY/4Ebk5QCV+/Ude9CvT5WlErEdJOX3aSBP+bfYXdGl8WEEm1pj3ZoaAu
-    C1gvEOezX4ecz/brwtaYu4uLSJOmUK4lNv5OZAmXtiH1XVUrhsy/puLIBF+CNOao+3ZlfS
-    Q/90/K2WO+nM/DIPkJoywNaMRRrp2BCV9Tp4Wbv2i+5MrjX3j/GhwiMhgkzT2OXgsoP8nr
-    w1vSU6XFsfF0RFcJqKNvsNigN8wXz1YiY0XHQV5uwQLL93uap9T7HqkKfBJvqs3L3DavlL
-    cn0fREHN5+rqY2uz8IQjB+eyjAmv+A+4mFXqFQJjbgJorKU/gJjYkbhBTo1Q
-X-ME-Proxy: <xmx:3-8Pa24XdISRkj-3nEmGAAlmQU_Qn99-zLMgkf18tMLjK9Pmhw7SvA>
-    <xmx:3-8Pa7wc5osfB_r2x3RU1YR2JK5on-ZQPc31tpbMZYUrpYpxnsAPMg>
-    <xmx:3-8Paw8LL91ugj5z0KNOtm0Tb8d34BXKWVh3YpAwPm5DLkqlg6IPSw>
-    <xmx:3-8Pa3EZPvgNyz2REAVAfZOsW5gDsJWJSKNCqp99NO9RzsILlfRegw>
-    <xmx:4e8Pa4gMPPgzS-QK40fJtOAs-_ucs_4nw1KtHpJLkaHR9P_vri3-Nvd5>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 90FF0F8009C; Wed,  2 Dec 2026 05:15:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUf5QV8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4815D1F00893;
+	Wed,  2 Dec 2026 10:16:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206580;
+	bh=lqf70M+kyox6UvzPpJ0AqwGMVZ2vDiG1rNrkRKurWTY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WUf5QV8a9iFp/Bb0O5e5fGcI11aUCcoXB8QvCfSenfA7QTuN01gl23YsXrDPNVNwj
+	 sxOw0V7OWDmyGlcm16KiB+g5y3lvdn/nn5Bt6Y1RBA1VqKNqM5Q8X7PrtecghFnSmX
+	 Z1KxRhdQe7uTk3gkZzRYKlXt6oYLq1+suWPF0gaPupcrdqWleiE30LCQCNp8tq6g3Z
+	 ZbNXFnTBRBM4cpvn+0dSRxihIsfGXSiWjhl36cO2BrY4n8w2ldwCDk91IBS5qLYTUo
+	 kbi9qo55S2mq09SrEXI/Ji/XjUHzdxxLepkxl9vNyhOq/hRRSYw5NxRSZgFIJ5KKZP
+	 cwwRtVN09HuMQ==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,  Mike Rapoport
+ <rppt@kernel.org>,  Pratyush Yadav <pratyush@kernel.org>,  Shuah Khan
+ <shuah@kernel.org>,  Shuah Khan <skhan@linuxfoundation.org>,
+  linux-kselftest@vger.kernel.org,  kexec@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  linux-api@vger.kernel.org
+Subject: Re: [PATCH 1/2] liveupdate: Return -ENOTTY for unknown ioctl numbers
+In-Reply-To: <2b8066fe1f98c6063b94de5bf14e926ba13a58e6.1796194107.git.chris@chrisdown.name>
+	(Chris Down's message of "Tue, 01 Dec 2026 22:53:44 -0800")
+References: <cover.1796194107.git.chris@chrisdown.name>
+	<2b8066fe1f98c6063b94de5bf14e926ba13a58e6.1796194107.git.chris@chrisdown.name>
+Date: Wed, 02 Dec 2026 10:16:16 +0000
+Message-ID: <2vxzv75cugwf.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,89 +63,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARRLx_8nQwf3
-Date: Wed, 02 Dec 2026 11:15:36 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
-Cc: "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Ulf Hansson" <ulfh@kernel.org>,
- "Mauro Carvalho Chehab" <mchehab@kernel.org>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Kieran Bingham" <kieran.bingham+renesas@ideasonboard.com>,
- linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Message-Id: <c0cff31c-e6b1-4fa4-879e-eb5e78cd6b75@app.fastmail.com>
-In-Reply-To: <20261202023222.GB372687@killaraus.ideasonboard.com>
-References: 
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-3-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVKr2fGN3k0LYHhoFp3Rp7_=KfTB6tQkGYDof0Em0HVtA@mail.gmail.com>
- <20261202023222.GB372687@killaraus.ideasonboard.com>
-Subject: Re: [PATCH v4 03/13] arm64: renesas: r8a78000: Add FCPV[BI] nodes
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Hi Laurent,
+On Tue, Dec 01 2026, Chris Down wrote:
 
-On Wed, Dec 2, 2026, at 03:32, Laurent Pinchart wrote:
-> On Thu, Nov 12, 2026 at 03:46:34PM +0100, Geert Uytterhoeven wrote:
->> On Mon, 9 Nov 2026 at 14:35, Paul Elder wrote:
->> > Add DT nodes for the FCPVB and FCPVI IP cores in the R-Car X5H SoC.
->> >
->> > Use the SGD1 clock as it is likely to be the clock used for data flow.
->> >
->> > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
->> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
->> > Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
->> > Tested-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
->> 
->> Thanks for your patch!
->> 
->> > --- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
->> > +++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
->> > @@ -1574,6 +1574,78 @@ mdlc_aon: system-controller@c1338000 {
->> >                         bootph-all;
->> >                 };
->> >
->> > +               fcpvi0: fcp@c5030000 {
->> 
->> Please preserve sort order:
->>   1. Sort by unit address,
->>   2. Keep similar nodes together.
+> include/uapi/linux/liveupdate.h documents the errno contract for
+> /dev/liveupdate and session fds: ENOTTY means "the IOCTL number itself
+> is not supported at all", and EINVAL means "everything about the IOCTL
+> was understood, but a field is not correct". luo_ioctl() and
+> luo_session_ioctl() only keep that promise when the command number
+> lands inside their ops table. If _IOC_NR(cmd) falls outside it, they
+> return -EINVAL, but they return -ENOIOCTLCMD (which userspace sees as
+> ENOTTY) when the number is in the table and the full command does not
+> match.
 >
-> I don't see where this patch breaks sorting. It inserts nodes in the
-> 0xc503xxxx range between system-controller@c1338000 and
-> system-controller@ca410000, and all inserted nodes are sorted by unit
-> address.
-
-OK, so you prefer to sort the FCPs within the FCP group by unit address
-(same for the VPSs), which seems to be what we did before.
-Note that it's different for e.g. (H)SCIF([AB]).
-
-That does mean [PATCH v4 06/13] needs to move the VSP nodes added in
-[PATCH v4 05/13] again, as it adds more VSP nodes with a lower address.
-
->> > +               fcpvb0: fcp@c5038000 {
->> 
->> Do you want to sort the FCPs within the FCP group by unit address,
->> or by label?
+> This matters most for feature detection. Say a program built against a
+> newer uAPI calls an ioctl the running kernel does not have yet, such as
+> LIVEUPDATE_SESSION_GET_NAME on a kernel that predates it. It gets
+> EINVAL, which is exactly what a known ioctl with a bad argument
+> returns, so it cannot tell "unsupported" from "I passed something
+> wrong". A kernel that returns ENOTTY for the same number is
+> unambiguous.
 >
-> As you maintain this file, please tell us what you prefer :-) 
+> It also shows up when something probes an fd it did not create, which
+> session fds allow since they can be passed around (eg. via a service
+> manager's fd store). Current glibc sends TCGETS2 from isatty() and
+> tcgetattr(), and its number is outside both tables:
+>
+>     isatty(luo_fd)                         -> EINVAL
+>     isatty(session_fd)                     -> EINVAL
+>     ioctl(session_fd, TCGETS, buf)         -> EINVAL
+>     ioctl(session_fd, _IO('T', 0x40), buf) -> ENOTTY
+>
+> Documentation/driver-api/ioctl.rst also says an unknown command should
+> get -ENOTTY or -ENOIOCTLCMD and that returning -EINVAL there is wrong.
+>
+> Let's return -ENOIOCTLCMD for out-of-range numbers too, as the in-range
+> mismatch already does. This does change the errno for a released
+> interface, but the selftests only expect EINVAL for known commands with
+> bad arguments, and those still get EINVAL, E2BIG and so on from the
+> later checks. systemd's fd_get_luo_session_name() already treats ENOTTY
+> and EINVAL alike when it falls back for a missing GET_NAME, and its
+> other LUO ioctls only issue commands the kernel knows.
+>
+> Fixes: 81cd25d263a1 ("liveupdate: luo_core: add user interface")
+> Fixes: 16cec0d26521 ("liveupdate: luo_session: add ioctls for file preservation")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-I am fine with sort by unit address.
+Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
 
-Gr{oetje,eeting}s,
+[...]
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+-- 
+Regards,
+Pratyush Yadav
