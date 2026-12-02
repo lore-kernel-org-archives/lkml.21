@@ -1,97 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230199;
-	b=CS2wxVh9zirPIEWwCiy0lww8I5IxUs7c2t0EmA4Wr8WavIEp/5ywk4h2sZx1AfLGRnG3
-	 b/iq5wZVZaasKTN4kWViLwCPWyVn+7HSGx1pOUY+hR1yKioyhEAF4ZtISNc1ckPQzsFNy
-	 QVNDHoFSk3WQM4cIfUwZp8VoUKz7DuSmVsevafb7k45MGsZNkSWXSk8JBblWV+8jwzaP3
-	 CCIN6WTfUiw0IXAFmOfTtdXF9T0lUjmWZ1VjuvgQOKTs/BFnzQTbt+A/XglVrvUJZMoJl
-	 OTWKf44cY/7t4zi6tT835EFstZOQGcHrdxw1aELUKkRRFI7QgtSqmen0Q42pupDa2HA==
+	t=1796230211;
+	b=TfGGu2xHsqyUQiEDneQffzuEhmzWeuhK/BvhdOiRZzQOJReaxCs40iqBzoLriYwOmjyM
+	 MHjUX/a0CQNNopSTmk7qCbjmDcUV44htlFc9D2aDPpUXv2OnpWI212qxAkVivDJ8LvCV2
+	 wgZs7RuELlGOm6JZTc0XWGaMqyHKeD3KNK7RJdWuc4OtuREIVgkYlPEktGb2SQaalNXAz
+	 D5qUIhhXQbCGvNI/L4PzBLp7ABPmbGKGOMPXIggWCKjPVAmiUmjciFFBwasM7en5eSseK
+	 j93BZoZk2j16ifpHsUh6izX0586oDdeLSRHV02UTDqIfrjjozF7rLOCvxw9LKAexQLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
-	b=5i96JhJniRt2yDdn8LbapT33vPNyhUD4//+tT8SVILBXdC1pel8KYPaA26MGHR2vCIl9
-	 o251+8/dOAtt3xrmH/U1vP0WOaRJgBiHSLwqdqAS2tehHfk5lhV186K2f42rSOdzKJuGr
-	 6YUpjouIoKLuQWDt/EHPentOEgSKvsQxikY3IdlcoHhXUN1408QpXmDCjAfzyrqeQCZIs
-	 UBabA6WQ6EgezDj1m9He9RuhyBPa4x2wPqAwABr9nNU3mTG+BliXB8quSy5fILq+GoQlS
-	 XLxHqEZ9FYYtQdgwgYX6A6Sv3RUN0fw2PxXTGTOSsVfMH1WTTPbh1N/5uDeVUa8LWqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230211;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=U4J9sdR78es/13ac+T6mgAwZHHm6Ds4rA9AZsrMRU7o=;
+	b=HVnEDyy1gp82SCWpkY+CzuIUHd48/ounpI/FwkRmgxRpp+KNApEXPJZ1Ta3m0xe2eFpW
+	 NEzPvCVspLUy9gbD4yWGktvJbLzFAreQR/+gWAQc3O+TJaKNJDxGxYJNaoVVh+aAuhv1o
+	 Y3qZPKtBPpGzYRUSTETspKf0CybZe7ZG7DfetHXDbcj+FvIGCHvo9i+UJx4Yo9nA6qevv
+	 +CUj2iAc+linIPW8NJQSUOcggYB+L11UTN2A3pKoDEFRSqIXPXgf0QZp50U/k/0hw0FCQ
+	 di/n6DYzBARtsq1fguN2w2Vm/B2uHDd8ZR4RBtyZPuQuR5V0DnfeIMrLmYVotlxiA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cxrSZdX8;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=eXIasg4I;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Yxm5Aq9P;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03835606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03835606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23FE606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cxrSZdX8
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-537548b811aso106002501cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:49:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230198; x=1796834998; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
-        b=cxrSZdX8iy/1kI8cLjZ4KXWXhLx8bs1d8gKaufjM+UDz76NFIfMMcwj8PBWKjyn2IT
-         DcJTRSucfsRwi5Cvj4e9OlY0aHofSLR3rkQBLtkHdXhCEoDxNNCaoPL6HS4KiywH2TeH
-         cqIm/uWCefU7xpbAB1/TotFvXNYcRE3xRCA+nfFP0elGbHnaE/pWL1tBqkTmnbm82iDJ
-         ULA/LugxAAn0dTnXY2Om3arRS0bLy81orp5S+e3/h4VZSUY925vTLdc158fXFXzQnV9N
-         k7stUh2ZPDGXl/UXCRnj5By7yYKCwbTcOKLr0g74X+r6lgnsPMRIPR0EoUtlpYWwx1Z8
-         Pxzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230198; x=1796834998;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iJVwsFZWs/BUEy23OWUPJCNbnR/unUSCZXmv3qS7a+E=;
-        b=u2RDyH2c36xj/kicxIou8P/evE4AjD2EdgjA+pJMdPlzfWoy+g5P8h4TOkwqSM7OhM
-         mgEm3sfbMJtsdQkWNfy7OareMhCpbMeOP0FtI+L+WRQN+fnjGouRWCbb0zOLZO58McKZ
-         s1ggSUZaX47gt8PZywi7pbQ6YuRItdSTRcF5ieMdfpXO7i2QnMsI+fAjq30GDcICwWdp
-         lrQ3Teu/pP30ljAGjoEhpxVz4IEGNO/2xd/fTAzKIWwI5aN1R8wkz8pW7If7Yf+ZeOW3
-         C1ZK33KUGCOxemsIW+ShyVEydlbtBi12sF/7lpyqR/9hcq3YJMwoq8Dcehj3f93/AxMc
-         XrzA==
-X-Forwarded-Encrypted: i=1; AL+hErHMRBW170adBEwPXsBYqwv56jkePrdlJTHTdbVtSseWBkZrUME4KHINV52Wf7U/E3JiXGECjnbQ2tXtxl8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x9jXGU88R/QGU3yUmGaobQM5erqZ8a3Yj9tn50Ke2S6w0yMxV
-	6Gps/y/eQpck2GAF/E/XOIX/WoY/3Z+01gZ7rYDbo0H3K6gcwThjZ3qenpKuE0cHZn0=
-X-Gm-Gg: AZFdTZcGG91QE40ppOKSMDY+YhEPV9M0HlXAJrd05v70Y5HHXEzcMgg/sNlliHitdGs
-	1qEjkRkPwfOtkGOEAaLnOwMEvndUyDSOXCiu86ATjKTmcRVbEo7iZFBMov2n+eSKfPz3Gt2zvJ8
-	YY/BmTvnoEbClETzWxKzaSekbqtosWDdY3jGMNE6J7+aIYRUAUePATXKFeFQOE+mk2JkUQpTWVi
-	t+s8T3fqZo/yD3Eam0ALBzSEQiVXmJjIwRBBNj4Ust90ReusT1mo6j/rgsnkQnyCE4/nOEfCTEs
-	lJs4sa+AM4wV3Own9qYWkwwPrJGRuNsAkMwNnaXHvkl+qm2MuxzJI5KMqfQpZRrXJCCxC/qZ5yT
-	RMl+eA/mq6u6q1q2l0iu4wr1XxY0dPhnlHSQNN1QsshJXlJPnMNnst9pnBy6+WDKq+jOm7/tIXj
-	Tfz4b6/R/L4SJ3T2De/aLgUqQ2mUCH9nZTy+Mh6LS4gpzOjKLIwgJ/2EDhZb3cCbbRSnTMltWPA
-	PCs0sXrm2XWLgaKpz1W38Qm6XRCwSkq8K9iQOyJ7hH8XcEeBzXTSZ30wNkraNN1GFKNn7pcrPKN
-	524p1T8hSYXYd1tEGHnuWAVs/q3I1kPAXwO0ijjWlNqU1HppsmjqWHDogN1hd8WVo+iSQ3y2Gvv
-	q
-X-Received: by 2002:a05:622a:4891:b0:55d:25a1:72ae with SMTP id d75a77b69052e-55de6f3c3e9mr233453001cf.13.1796230197891;
-        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921cf3d306esm3160926d6.11.2026.12.02.08.49.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 08:49:57 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Keith Busch <kbusch@kernel.org>,
-	Christoph Hellwig <hch@lst.de>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Akinobu Mita <akinobu.mita@gmail.com>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvme-hwmon: clamp threshold input before Kelvin conversion
-Date: Wed,  2 Dec 2026 11:49:56 -0500
-Message-ID: <20261202164956.49925-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=eXIasg4I;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Yxm5Aq9P
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 7FFA013003F2
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:50:10 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 11:50:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796230209;
+	 x=1796233809; bh=U4J9sdR78es/13ac+T6mgAwZHHm6Ds4rA9AZsrMRU7o=; b=
+	eXIasg4IHL0mR6riJP4gFxQ8IE3j9xF8ryz8hb1lYVaD+OQlc1HkO3bBbjiuc4al
+	sSf9UPZ76DjPZNFNDKtbzQZC8ogWb9uEVqTExxUjhebOxdfq6YfjBayUCQTG47RE
+	rQ278QcrKG27K5SpV8YtbmnVafYQD7oSIKHF9FddMLITqoSdIdDVOzp2AHfdrYeM
+	7RQssCtcZSDGMydXR7ZhZGNFpaoBO8huaIKuGlw+oR9s6DJUHH1HMNiZv1doquzi
+	2TBjTEMEnWFwIqCOyr9xltBTQVhjhYDaiY5yYsuuiSgCy4x1bWtLhxhhtETR3xcS
+	PyXSw2Y3a458h02R8jJTIw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796230209; x=
+	1796233809; bh=U4J9sdR78es/13ac+T6mgAwZHHm6Ds4rA9AZsrMRU7o=; b=Y
+	xm5Aq9PdslAiRUskyJy3jOsDDBEctXTxmrRSmQ2fEli6sQzAk4TJcFrB5Pps8a65
+	Rle6XehbeGI5BZsz50rrvbWMEPGemeOhgHJraG6rbtlQpoWTX7HSiRueab8eIToc
+	vJZK1e8vrbClfbGII8SzYnDeXbZWbQTIx9+J+rq3EdJ7H5/12uzLAFfpijXfdW8z
+	ni3DUTmHuZ8nAJPqW7Lper4SIQtyFCe+yabCudfL6K9cT2gQlUYQNEmPEezTuJGR
+	iee6TdLoYL0zcIo0q0DcPr2MIc1rLZfy8Gy++h5Px5AbABTQdyvmZSKSXSoZ+olk
+	OdIAWeHlmJkr1CdjKTVVw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796230209; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:jWyXr4GQSlu2WvHrQJtJg3qaSqEkd1JqkdtoMBYmICwi+b+
+	WaE0/wJ1wHg11Be8/kbl2hOh4Rwdl4mQmZ4VBjpmRIqpG7hsbf7Dr6ugQEc2j0Fh
+	ZI5PO/WPGEeyFhAl9hvo8Ni15pjTU0KqdGvDJyXcD7JLS68bGSwWecLoJnsPP1QG
+	+Jl+WX83Be4ecbbWtIrDslvr1Zk9gHHEsXvlJ4RDWTAVLCRh/jnsPxYa5BWsoHNr
+	vvoCcZLlOnH+F+d3qKl5xNZ/FneGSdIZc7qtSbRPs6dVsNs4KG1kJ05GMsZtqyd3
+	yp0I1L3WPaHeMdeJ7XHMLa+T9J9pr/CVqAnbduQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Jq3lAHtpBmbX391/yXnBpajs9IWTqqzOEH2NsNKscH0=:zeYl4xj3/j1A3iIKE+KNCP84qnVRFXyac/FGWQs9hIw=;
+X-ME-Sender: <xms:QUwQa2k0XURRoMva9xAAvHydhFRs39AGhUtoVUsTV4AqJoEg5nWLXg>
+    <xme:QUwQa4p6IBPJWl-YR_iCq2sbxDSfKdwXat4hRw6NRr9_pGJRCwC43YXBre46J2lrs
+    41yLXaih8IWlGZp-CyBKbMQxoYh9GBhPFrzoKTjWyLeodJqSX2xzER1>
+X-ME-Proxy-Cause: dmFkZTEWWpDrEIXk/GcNeTAglrMZUNg8I/41L3ZB6BabA6dNjYu795J48cXPkeVRDrXKGR
+    bF0ncZY4R5td0w9S6cc3C4mooKKO/S/0elGEg3FLnWVG1+QleidBNNPJGsAtMjIC/nNcQl
+    mNDRZaAyi54d4qhnEocv2Vm+P1l1kfkX5CsUTLGkeKKZdk/JazApJTeC7GlCP0MMKUOkwV
+    w6B9yLXCPumf249E4EqJ0T1IK7uKhm47b3hWpLakkH1rUuPx8kpzLLm+NX8JrWCNYL0zkD
+    E4Ekoo22FLdGx558GcU+wlGT27rBrlsDDMUkpz15GTai+ClQK16I2PAxuVps7BZZ3TrJgT
+    3lZxIX79EyRKyLNLW3kE4NpzK4epKWW3nAx6SUWZgaYcUWqxZXElUkfKyHeO7CsmVW+nmB
+    u11eJy7ef60nmjH20EfkBJtoJL6r1pb7YGNqyGyjhZWRZE7XgzspFb27Fhm8lZfXgMgk0p
+    0hXy1gawetY2xP/v+SZ7jJYLofh1XS4H1JlqmEERexb6ryfq46/OJwCiAzrkAs7Tbp70zZ
+    ZGj0DJbNmVa7tK+FBdmqoAd+aIUQMCIyZL44RQ++p3+xfCzzxHnhy1RXBj68IlDogkEifs
+    2ePuqKWD7H4NtTktZQwzA2Nsh42foqfMCSIeiKTRn4YnA+VQC4a20tyTIdBA
+X-ME-Proxy: <xmx:QUwQayIp2p4QEyVPpNhLi3SfWmwNbqxPaQwP76DqvP7JIoRdJHKL1Q>
+    <xmx:QUwQa8YT_gnyseT-4v5tshYS3BfQMkaaysM34Q8IiMTcLZ8516U0Qg>
+    <xmx:QUwQa08rvmCwauLDVlH77bnrqlM6RU1rYGwxtW318PMapMQQTHdx1w>
+    <xmx:QUwQa9bYZAn_C4EmccDzUm55fBh1iUebe7NtoDzU-4Ay8zrjsJH-zw>
+    <xmx:QUwQazjGO8afP6kciYHeqBfvSqgVQCiZV6LK92ER0JiYiAcoNm6icDrz>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 4B9D8B6006F; Wed,  2 Dec 2026 11:50:09 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 2/2] kernfs: RCU free a new node that was already in the idr
+Date: Wed, 02 Dec 2026 16:45:13 +0000
+Message-ID: <20261202-b4-kernfs-new-node-v1-2-25b4eb0468a2@bacik.io>
+In-Reply-To: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+References: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,45 +126,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+kernfs_find_and_get_node_by_id() can read a node after the error path of
+__kernfs_new_node() has freed it.
 
-nvme_set_temp_thresh() calls millicelsius_to_kelvin() before clamping
-the value. From reading the code, an input close to LONG_MAX
-overflows in that conversion, so the clamp then programs 0 K instead
-of the maximum.
+Commit 4207b556e62f ("kernfs: RCU protect kernfs_nodes and avoid
+kernfs_idr_lock in kernfs_find_and_get_node_by_id()") moved the lookup
+from kernfs_idr_lock to RCU and made kernfs_put() wait for a grace
+period. The error path still frees the node right after idr_remove().
 
-Clamp the millidegree input before converting it.
+Fix by freeing the node with kernfs_free_rcu() there as well.
 
-Fixes: 52deba0f02a9 ("nvme: hwmon: provide temperature min and max values for each sensor")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Fixes: 4207b556e62f ("kernfs: RCU protect kernfs_nodes and avoid kernfs_idr_lock in kernfs_find_and_get_node_by_id()")
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
-Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN:
-writing 9223372036854775807 to temp1_max set 0 K without the patch and
-65535 K with it.
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude Opus
-5.5; the fix was drafted with OpenAI GPT-6 (Codex).
-A reproducer is available on request.
+ fs/kernfs/dir.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
- drivers/nvme/host/hwmon.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/nvme/host/hwmon.c b/drivers/nvme/host/hwmon.c
-index 406203d8b9ad..fd5aea5c5d9a 100644
---- a/drivers/nvme/host/hwmon.c
-+++ b/drivers/nvme/host/hwmon.c
-@@ -43,6 +43,8 @@ static int nvme_set_temp_thresh(struct nvme_ctrl *ctrl, int sensor, bool under,
- 	unsigned int threshold = sensor << NVME_TEMP_THRESH_SELECT_SHIFT;
- 	int ret;
- 
-+	temp = clamp_val(temp, ABSOLUTE_ZERO_MILLICELSIUS,
-+			 kelvin_to_millicelsius(NVME_TEMP_THRESH_MASK));
- 	temp = millicelsius_to_kelvin(temp);
- 	threshold |= clamp_val(temp, 0, NVME_TEMP_THRESH_MASK);
- 
--- 
-2.53.0
-
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 9569588aac751..257c6082f1a82 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -718,14 +718,16 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+  err_out4:
+ 	RCU_INIT_POINTER(kn->__parent, NULL);
+ 	kernfs_put(parent);
+-	if (kn->iattr) {
++	if (kn->iattr)
+ 		simple_xattrs_free(&root->xa_cache, &kn->iattr->xattrs, NULL);
+-		kmem_cache_free(kernfs_iattrs_cache, kn->iattr);
+-	}
+  err_out3:
+ 	spin_lock(&root->kernfs_idr_lock);
+ 	idr_remove(&root->ino_idr, (u32)kernfs_ino(kn));
+ 	spin_unlock(&root->kernfs_idr_lock);
++	/* a lookup by id may still see @kn, this also frees @name and iattr */
++	call_rcu(&kn->rcu, kernfs_free_rcu);
++	return NULL;
++
+  err_out2:
+ 	kmem_cache_free(kernfs_node_cache, kn);
+  err_out1:
