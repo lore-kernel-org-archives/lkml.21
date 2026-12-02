@@ -1,52 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234358;
-	b=X6AXHtv2KUfUdHowHSC/yFxoKoFCV+EVaWyCzKqpTqTpYpNv5au9bQRtL68UYJM83C47
-	 1jqF+FzEpm09xEbvmpK74JNxPdX81BbRgkASnvi5FRcUDDjyC8syu0Q5zs/d6A+0aaJTG
-	 r+OjPkqjUFcgRXQqcSCucimQ4rzDZlquNwWFt783TADAZSjFFepAr+UtxUNpdMHJebBnX
-	 xfomHLHMbl8ijtiw7tEvG+6TM6CodyUkt40sinEQrXwbJx1UxFRspeRSrYGH7yDJWKteP
-	 iBikRe8PxniAuoS2ShpGmlzbWaO+t13/MuCIr+daExiuzVGQMdeD0MEB3H4dz+BAq+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234358;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=Aq8oA8lb+TxU5lUQdvBJrTITh4sRfauyy879chjm9cQ=;
-	b=QV1tj4MzTezVorSu813SVUbvPlvoxDQigeGVhzrkfUmUTxlT6Qb77rhgjcMUuial51ft
-	 QTqAJgVnab1y0XlqyIQt9RuW0TwKTRBdZlSYR52wCVz4rOgBSnt4yOxFfcIxzrUTq+GsP
-	 eG5N/DBU6yhx7HkLdU7YsNNGdoBOS8exFnkSeMlPPy9nTQY8bPcZGBWGshdbqcokFyPzc
-	 3oPwG8UDHOX5uP5Fu+t3t3+nEbA1kMvrci0mLXQkgELHzjO2EuoYRcRJUAmW1RZTQVZ7k
-	 tmOFMQ2jsI/HdIH7KN9Wr+7Ped3ZTyWmoAflhFFP3KqQ9GzJ+UaM7jvDp57J200Samg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e9lWjnzR;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE003606A32C;
-	Wed,  2 Dec 2026 17:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE003606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796234404;
+	b=GW3dQxEwJPVyLh0w/WQep0DJgarcPEnq30Up9Wk2hhE1ha/QzibSgPUuLRWQ4cEBSyfV
+	 yhbeTKfzkE/kZnyREz9bmqJD6De8m2pMBaLacD3LHnpQ2i+aI7edoF/4qMDie3AIlVdYP
+	 fM9TYOk2xOjHOfugKGeHy7d+d5hrl/mPLbaE5kJHIxyjyv8immK+UIzHct/jzCESu3nIi
+	 I63XRVtRbcrvn7k0/u7rDHBzPEmNRzjtwLJ0fswhvKb3xciHZT7KTrZ2qne5eCzeCAb1a
+	 IolzgNshX1gfy0rGW/yu3RUxi1Gkg3G3kbtrgexIdeBDjsLiff1CS51r9hlIQPDyoew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234404;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DjsqMzQQD2XUcwJr0crJrmi6QdMQmIZOnt2mMq96oMU=;
+	b=VM6NtNqi+13V/lKtfpGFbRYLQMd1sQXyymxvzt/RtoeYYXUOM0ffuLyrKeDFRDQCevjJ
+	 w7QSy0FZoQgI7VAUt5SbQe8G0f+nEjt92ZBvQ/IU3Z1r4kHCJoiujXYLUYnEoHsN8U44Q
+	 ElYpmXbMzaKwDyka9ck8bZoS4mncNbtapnJmHlOE7MCG8LcYeayxOwVh1JnXzVyL1SJan
+	 9gqRpRm3B+MzyQAr9Tp6cwvL6BIdBpZJ5KnIkBgMKDegNfOtw+TbrtctYOEnrvF30Lzd+
+	 lgU6nsk7NHqSMBWjkp09004NaK7LCHxHkJGFLAz9/pUNMwB7qJyk8MDF2cgij0q4vbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q3dYnnaO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.61
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013061.outbound.protection.outlook.com [40.93.201.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F6F6606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:00:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F6F6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e9lWjnzR
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C0F541570;
-	Wed,  2 Dec 2026 09:59:13 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9BAEF3F632;
-	Wed,  2 Dec 2026 09:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796234356; bh=XGOeHN90saGfIlOG1JeKXJTIZO3cBb4Moj3tWVZxXnI=;
-	h=From:Date:Subject:To:Cc:From;
-	b=e9lWjnzRylRkd14eUg4FaHAftEwF9zyo9bC7hUxAaYXf3jp1UxSTDyTzY7S9qrraD
-	 G1KNHT9dmaVsWk1sQSgVIse75nPUTBgl0s7acVqW68MN4zLhFVQA4SgSVHK8wSkMWg
-	 /n8Yovmcr3S7/A5R9p+C15oEFxCQELGHIohXwAUA=
-From: Leo Yan <leo.yan@arm.com>
-Date: Wed, 02 Dec 2026 17:58:51 +0000
-Subject: [PATCH v3] perf/core: Fix ITRACE start suppression for inherited
- events
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q3dYnnaO
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xQ0vdYLLyNNIUTCoCxlT6ZHPz/dlbEpVlrIUId/PiWn36qXlE1SszvIlmzYfNjfFDOGGH7mDfrgzhmfaKY+C+17xffGpuHo22dwF6fd+K36EUz3JM7bWDCsjtgZ5P5IB/UloxCi62NlXvHVTEzmbKrujGVSZno5uStTAXFzCoe4Qx6KBKG8NWcSS3sG1tr5n6WBbwC/ieHjoEbdOHsx+DM6mhiG8Hn1fvXkgylO/oPL6ykgMNqE2FvzYZRyWepBW1SPbtCS7ebwy2mfd4CZVOteYQUIE3BkIYYVq9v0Jp2SU1moS49E6+5L50GYO3DZHOJ0UqRfqVTzFOuVGiV1doA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DjsqMzQQD2XUcwJr0crJrmi6QdMQmIZOnt2mMq96oMU=;
+ b=OMLKc5aKm4L2actXDZC7u79fDQ9mROsuPxmuS1ydxvXvV9HvKHUYGhRXYruAaP6KDeg1V5x0hyXK7IQDAiQHkxhLxpY5DwuEdXDjxb1Pe5bRwzy78Vvivw81ffs74ca2C2P1z1olL/luSpe3PZBkchlCkDqALQFukDBMFawp5iGQH08WZJ65ZIKN6rtW4+XkwPz0QYv7b7GgJv79Z/j8wgyDN6ySK+ML8jTrRAJhSvnNbsiSV4VGUdVS6V4ERJY8jmxegjwzMWgK7aPTXioGJ3A2p/o11gsgIz8+1cxX8fJumvvwKSNe8HqC1jPWpWBMt9sSCJUQl0GS55h/7ehSeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DjsqMzQQD2XUcwJr0crJrmi6QdMQmIZOnt2mMq96oMU=;
+ b=q3dYnnaOSHGNIUr7XBxyA942a9tPua3/fFnQ5dRBtZcIEH3iAjIUOO5Jm5jhs5ubHdMlcgATJ/PY/uXzwE+RiZJfR0NA70XqIGEMNmXctIHbi4oQ7mI9tZWRjq7k/IpL22jbPObDDAAom9FaWs+gtxqaVzoqy9U13K9gZSVwXaqlTyfKTySXup2LffpZEhDw+g/tIRIruLHSiRb3BKah0PVh35RMwC6hS04Jw03NZkdy5lQa/Q7n9PIocYrRhTwIJXGOXo0y/fFYA01sVgC3ZmWvrgXoppwNWwdptl1epW/yN4ApNyvgKG9H4wdeYolYNOuhj2pqyTF4jBuuxzaYwA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SJ2PR12MB8979.namprd12.prod.outlook.com
+ (2603:10b6:a03:548::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 17:59:59 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 17:59:59 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v7 5/5] iommu/dma: Enable IOMMU_DMA for 64-bit RISC-V
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Andrew Jones <andrew.jones@linux.dev>
+Cc: linux-riscv@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, tomasz.jeznach@linux.dev, jgg@ziepe.ca, 
+ jgg@nvidia.com, joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, 
+ pjw@kernel.org, palmer@dabbelt.com, anup@brainfault.org, tglx@kernel.org, 
+ kevin.tian@intel.com, fangyu.yu@linux.alibaba.com, nutty.liu@hotmail.com
+In-Reply-To: <20261022154603.1374754-6-andrew.jones@linux.dev>
+References: <20261022154603.1374754-1-andrew.jones@linux.dev>
+ <20261022154603.1374754-6-andrew.jones@linux.dev>
+Date: Wed, 02 Dec 2026 13:59:56 -0400
+Message-Id: <179623439658.978469.7732336750473670817.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,129 +100,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-perf_core_itrace_start_fix_inherit_event-v3-1-72e96d7e1f30@arm.com>
-X-B4-Tracking: v=1; b=H4sIAFpcEGsC/53NQQ6CMBCF4auQrq2BVgp15T2MaSpMZRZQMm0aD
- eHuFja61eWbTL5/YQEIIbBzsTCChAH9lIc8FKwb7PQAjn3eTJRClbqUfAZypvMEBiPZDkyIlqJ
- x+DQ4DRmLBhJMkdtWy7JvtGi1ZpmbCfLTnrre8h4wRE+vvZyq7fpHJFW84uruXAOqqa2rL5bGY
- +dHtiWS+GKF/oEVmdVSVVafFPS1+rDrur4BbUv6HTUBAAA=
-X-Change-ID: 20260903-perf_core_itrace_start_fix_inherit_event-a8930d792899
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>
-Cc: Ingo Molnar <mingo@kernel.org>, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>, 
- Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796234354; l=3913;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=XGOeHN90saGfIlOG1JeKXJTIZO3cBb4Moj3tWVZxXnI=;
- b=JHUdguA+0iP05wv/M25hAwpGUCL3kjSOi6VV1S9QJiaFG1OPI4Po2xa6sn2Bl3C9RkOtjKrFt
- 0lRO0GC+h9nBDmKpFxKp0F3NYP0epqSNWion6btHwpDIPn2MMeKrnp5
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ2PR12MB8979:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2fc1a572-0e27-4e9f-4019-08df509e147a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|4143699003|11063799006|18002099003|22082099003|56012099006|10067099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	JKE+Gu+DUK/dMMWskRJA37gYp7jo1cLmwqAMMRfFGrQlYdOQAsj5j1vqxHDpiQ5zCfl/TJk+zU1YJ2cFjQBKh0BIBBpE/YBzlTMaf7fCWU/8Gekz29BUBCPh6tsGNztLTX574ptz33bbeOcJFTUPm+fK2dRdGl/Wv+gYtTASoN8HgsZEGdzy65QmRINl8dvNh3OZtjfnYj0GbIrJq5kot3PW1CiekSS7IrElBn49D6OEYJq86+4s9zJbDZQjzfMXE5jYvlji5qUPMwhmGC92g4kJzugrW00FM7y0cvvB6sMusRv6qSMbi+iUgPlwXj9E7rZPNvcjrsJ5kiLziB8ytKnqdhOeDN4QRRaeGGc9E+QL8ZtNn5fjaPVXhYzyuAxZ/uxSm9Ppfmv4mXUKbpJKfzv33XxCYfgu67EVXb53Qcc+3efg1iOmo0Ol9otoQK3c+eWG7WwoleuK5XHOGAN8Gb4ePMXUeZ/IMOnUwpOvl7QxfgQZC/xmkeAATbslaPEXj1+f961BQTi8D/kdYK5TO/FmHO3ntoMWELLCDqCQ7tAWr6DWbBZriFHKmSMSUG1sE8Avb6wX25Gczw2e+klup3uKUJQn706GE9UxOnUCvDxVcF4ocwlll8ddL9iorsO80xTAYjUQLH+Pgolw9gIL9m7ot14PdboigowYQYFpXrU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N0Vra1FOWUg3U0ZQa2dsRHVCaDAvOHdtNjduVWlZUnRudVZtL0Z6aC9lVkIz?=
+ =?utf-8?B?Q1kzdHRIMVgrcSs1REV0L3ZLNDdLcXhRcmF0VHc4TS9YWm4rMnpvQk9wQTJ3?=
+ =?utf-8?B?Nk42cnhhMy9ZKzAwSStRaVlOdW1FUXljYzhLMHFlb2crcFUyK3ZaK3RLSnA3?=
+ =?utf-8?B?VWVHdC9XT2dBQjVWZDJzUEdBWmJpQ2xqbkRFWHRISTJua2FvaEs2OHBoOUh2?=
+ =?utf-8?B?d0hqTkoyMkRITE10Rlg2OU5lNTM2YWxvSGJKYU53MTdKOXN2eitITEhIZW80?=
+ =?utf-8?B?N2JNL3V1a0FmRmFoRFJUdWltMkNvc3dlOEZ0VUQ1SXVOS1k4YkkwUDd5Y0dO?=
+ =?utf-8?B?ZnJWakV2MEtWdnQvSFp0SEQwSTREL1k1NmczY2NFOFA0VmxYTVBnUE9QZ0o2?=
+ =?utf-8?B?ZnJKS0k4T0pBbVM0cWY2L3RmcS9qVERkUFU5ODV2NzZ3UUhWL2psbEVCWWdq?=
+ =?utf-8?B?TVIzV2R6eGU0V2J5WmhVWEtuLzl0bjdJQ3Z2OUhCeHJKdDBTdDN5QUxzbDA5?=
+ =?utf-8?B?SnlhU1RGcnlDeTJlSVNXQkUrVjVoZEZWcGloakFkZWVEbk1IL2tLdlBXYlp5?=
+ =?utf-8?B?d2FoL2FoM3lGQzIvK2FjRjlzbFQxWlhjNE54cFFqVXBjUUpra0p1dE9IY1Nq?=
+ =?utf-8?B?SDdmaW1Xa2xSM1BramVDb0o1MUJuUFBNa2ZGdGZqU1J1UXRKZEV3V1E3YXR2?=
+ =?utf-8?B?VDVQcHNqWXViRlhBL2FNYkltcE9UdnVZV2t3aVFYZERaL2kzdTUvYmdKY1Fi?=
+ =?utf-8?B?Q2lKeXdjY2hqdGJrU202WHZia3hGS2FMSTFuTy9YclhpMlA1NURjb3MyVkgr?=
+ =?utf-8?B?b2RrSmRhMlNKNng3UFJFeXNkdXZtQlJVWEs3a3J1c2I5dVV1d2gyQ3lUU2c0?=
+ =?utf-8?B?ZFZ2ZmZ0VE1KUUxKZ3QrOEhxeTNRalVmbnB5cWVDdFNGUUVFZG4wQjE3Nytq?=
+ =?utf-8?B?amFYeTVKTWFlUmY4SURzSTBJanBWODhsMUZKMk5MTDdKMm1TeHZSOTVCQU04?=
+ =?utf-8?B?akx3QzZJdG93QnBPZEYwV2VERmcxUXZsNFhpVzFGcHJuT1orcWRnMWxvdnVw?=
+ =?utf-8?B?dTRmVVo0ZUlCa3VwNGtqTzhNUy9lSWZxOE1OK255RXM2TWRGZlpuQ3lBNGE3?=
+ =?utf-8?B?Um00UXJzZi8yMFZEWmZYdjUvKyt6SVBqdldjUW1jVjgwMU80SlQzcThhZGpL?=
+ =?utf-8?B?WXg1RTVERVl0N3BkWVlkS0p0aGM0MXhJTXpGQmdXRzVvdGNoT0ZwdUdUcWdr?=
+ =?utf-8?B?ejFPNjk3YThZUitvalJuM0tmNEtNcGFkVzNxYlBBc3M3Uk1jVzRSU1RIaHhJ?=
+ =?utf-8?B?bjNjK2tjT1Rzd242ZzBUL284RUQxTGtyOCtodFM5YytnekI2a3doZnlTa1BJ?=
+ =?utf-8?B?VXNSaisrbExuanYyWFB5dHdDSmRXNTliNFdTY2Vxdkc3ckxicDcyeElEbUJG?=
+ =?utf-8?B?MzV1bTlFTkwrQ0ZLZ3R3RlhKRlpYSDA5TVB4bnYyZmVOQktBZlVLQjZLTHdE?=
+ =?utf-8?B?T0x4c0h6Z3V2ekVEekl6dUtoTGpKQUhvWHBwL3BEZUlXQTNCNW5CNU9JUDVy?=
+ =?utf-8?B?TGVaZGFHR3phNzQzd2REOTlDN09JaVpXejNFR21LUFdYTW1IbEdUR1IrTHA0?=
+ =?utf-8?B?NVI5bXZia1NUZUZZUk5MQmh5NTBZakIzRG1LUkYybEZpbGxET2xEeFcwSjgz?=
+ =?utf-8?B?d203WE5KM25LbGtqNTVTNjUrTkcwQjNpTlZFYWpaME9MRHY1UExpTUN2ZE5y?=
+ =?utf-8?B?cHlUTUJSTkpWSjlQT2poWlhLa3hQaGd2aCtLWHZWN3FhS05oblh1SWUrM2Vm?=
+ =?utf-8?B?cnpMT1JOZTNZTllTdElDcnBGa1QxM3YxYlQ3NHdVS2JqL3VuR0w2NW9JYWNn?=
+ =?utf-8?B?d0F3b0IxNXFnM0RwdWp1SXZzYzB6emJtREFXRTBrT3NGTWNacUdnUzhZNlpZ?=
+ =?utf-8?B?c3ZHdGdWdkx2SFN6elF1TWpCcVVnV1dDUzZsdDFoZk9yQVFYQUdSL0ZoVFlT?=
+ =?utf-8?B?dzJYUnlueXcvWU9MbFZiZXoxVTdLZnJQMVdMRnBnQS9Hd1JKT3ZQM2FWN0RN?=
+ =?utf-8?B?cHh1VU9tbDhvNTZrdEk1cjJTRmpTTUZYanoyRG9kbEptTjFtZURVNGJKVXBm?=
+ =?utf-8?B?SEtsOVN5eTNEdG1qb3kyOEdlZkdSL3I1cmowSkEycUNNZ2ZKM0gzTE9tNVdZ?=
+ =?utf-8?B?Nmg0QWNmWDgwOER4UTZtV3oxNzNtVFdCckptQWI5VVBDNTR1dzlObkh5dnlN?=
+ =?utf-8?B?T24vQ0FnUytObGl4b29Uc0dyTHgxcmxkb2hKR1NWOHpEZVJEeXR3QkNJTHRH?=
+ =?utf-8?Q?juMZc/sXvCpRNy8duD?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2fc1a572-0e27-4e9f-4019-08df509e147a
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:59:58.9711
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8ttRziinYzeKQgqrzzNVQLk4KTRIFSLf2OloNeqnmnFggJuw9Fw3XtOTu7NRchXX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8979
 
-ITRACE_START supplies the initial PID/TID for AUX trace decoding. For
-inherited events, perf_log_itrace_start() checks the parent, but
-perf_event_itrace_started() marks the child. If a child starts first,
-the parent's flag stays clear and subsequent schedule-ins can emit
-redundant records.
+> Enable IOMMU_DMA for 64-bit RISC-V now that the RISC-V
+> IOMMU driver supports MSI remapping.
+> 
+> Signed-off-by: Tomasz Jeznach <tjeznach@rivosinc.com>
+> Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
+> Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
+> Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+> Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+> ---
+>  drivers/iommu/Kconfig | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
+> index 6e07bd69467a3d..1c9f2ad10f3618 100644
+> --- a/drivers/iommu/Kconfig
+> +++ b/drivers/iommu/Kconfig
+> @@ -151,7 +151,7 @@ config OF_IOMMU
+>  
+>  # IOMMU-agnostic DMA-mapping layer
+>  config IOMMU_DMA
+> -	def_bool ARM64 || X86 || S390
+> +	def_bool ARM64 || X86 || S390 || (RISCV && 64BIT)
 
-One option is to set PERF_ATTACH_ITRACE in the parent's attach_state.
-The child holds its own context lock during schedule-in, so this update
-could race with parent teardown and overwrite changes to other flags.
-Taking the parent's lock as well would require nesting the two context
-locks in a consistent order.
+Why not 32 bit too? Explain in the commit message
 
-Use a separate bool on the event to record whether the PMU has reported
-a trace start for it or any of its children. This lets subsequent
-schedule-ins suppress ITRACE_START independently of event attachment.
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 
-On the tested x86-64 and arm64 builds, the bool fits in existing
-padding, preserving sizeof(struct perf_event) and the offsets of all
-existing members.
-
-Reported-by: Sashiko AI <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-perf-users/20260901164705.042781F000E9@smtp.kernel.org/
-Fixes: 9a6694cfa239 ("perf/x86/intel/pt: Do not force sync packets on every schedule-in")
-Signed-off-by: Leo Yan <leo.yan@arm.com>
----
-Changes in v3:
-- Added a new the bool flag to avoid race condition with parent.
-- Link to v2: https://lore.kernel.org/r/20260929-perf_core_itrace_start_fix_inherit_event-v2-1-9361a946ed56@arm.com
-
-Changes in v2:
-- Changed setter to fetch parent event instead (James).
-- Link to v1: https://lore.kernel.org/r/20260903-perf_core_itrace_start_fix_inherit_event-v1-1-6bff7e675af5@arm.com
----
- include/linux/perf_event.h | 2 +-
- kernel/events/core.c       | 8 +++++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef10ffd5938968846846433bc7f02c..aa232d3ebb7c297b69362e31e5ce6e8218ee675b 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -728,7 +728,6 @@ struct swevent_hlist {
- #define PERF_ATTACH_CHILD		0x0040
- #define PERF_ATTACH_EXCLUSIVE		0x0080
- #define PERF_ATTACH_CALLCHAIN		0x0100
--#define PERF_ATTACH_ITRACE		0x0200
- 
- struct bpf_prog;
- struct perf_cgroup;
-@@ -827,6 +826,7 @@ struct perf_event {
- 	u16				header_size;
- 	u16				id_header_size;
- 	u16				read_size;
-+	bool				itrace_started;
- 	struct hw_perf_event		hw;
- 
- 	struct perf_event_context	*ctx;
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e903685a8693e78762d8b165cba20..e9d24000828868dac3f99939555950ed3134d92a 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -10691,7 +10691,10 @@ void perf_event_text_poke(const void *addr, const void *old_bytes,
- 
- void perf_event_itrace_started(struct perf_event *event)
- {
--	WRITE_ONCE(event->attach_state, event->attach_state | PERF_ATTACH_ITRACE);
-+	if (event->parent)
-+		event = event->parent;
-+
-+	WRITE_ONCE(event->itrace_started, true);
- }
- EXPORT_SYMBOL_GPL(perf_event_itrace_started);
- 
-@@ -10710,7 +10713,7 @@ static void perf_log_itrace_start(struct perf_event *event)
- 		event = event->parent;
- 
- 	if (!(event->pmu->capabilities & PERF_PMU_CAP_ITRACE) ||
--	    event->attach_state & PERF_ATTACH_ITRACE)
-+	    READ_ONCE(event->itrace_started))
- 		return;
- 
- 	rec.pid	= perf_event_pid(event, current);
-@@ -14758,7 +14761,6 @@ perf_event_exit_event(struct perf_event *event,
- 		 */
- 		detach_flags |= DETACH_GROUP | DETACH_CHILD;
- 		mutex_lock(&parent_event->child_mutex);
--		/* PERF_ATTACH_ITRACE might be set concurrently */
- 		attach_state = READ_ONCE(event->attach_state);
- 
- 		if (attach_state & PERF_ATTACH_CHILD)
-
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20260903-perf_core_itrace_start_fix_inherit_event-a8930d792899
-
-Best regards,
 -- 
-Leo Yan <leo.yan@arm.com>
-
+Jason
