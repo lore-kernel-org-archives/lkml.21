@@ -1,126 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229836;
-	b=d/zogASIBpGJVlYzPwa6SF5V4BmR3lzrKuhAY30s9yri1zwk5j6swhHFW/Gk7GD1xPsw
-	 TZA/OvnxXiXP5uTZ7nswq+TOIn325Ct5GWF93VS5iqioJeZyUq4m8JcYQhSyqKtTPJGUx
-	 ixEbjk2j0ygukMbSrXPKA8q2g0suVOrDGTjGk9vBJsGBtwkqESUZFyD7k6FCLSPGYH2uH
-	 S7rHxj3WIqYDBLb9mDmpvroYI3lI6MAvTI6nUVCddyLy83SADON8adksPzwr4IZ80QYbc
-	 rjbtTgP3xlejAuY/34kIOwOSDjkP8X89NfY4SmGGP0ASU5LPZFBvkdGnkKvfyBehiaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229836;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=;
-	b=FOGHlQJ9fPNlPwJGgsv2LXGRSntBX0pgnqcqSTOUvvdluzAH1rTTqf5Qhg5eCITdgzY8
-	 jv6JBeKAa8I1n3+cQfOkJyv22QrLJRdW8Zor7ZP0xklfrjPBAQbxRU3OE3gu4GzZesw2I
-	 RYHIIU2NgfJFqoJpOsWWKTu8A8YaIl5RA1MuP948hFIq5papHUl2GCubPBsjwI3Lxdeod
-	 I4xd4SIvA75BFtiQ38MlDiJ/hSlBnlYRKJZVGWrSbkK/J24b0nVmyVKqCt4hoAyrKDWYL
-	 HMU0+WFaxmISr/JRKCILd3r5kdtor3qx/ajtslN9BtQ5JmMlnpMLk6bwikwZORhaaZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=temperror header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=QfDtnV3g;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kn7+geEC;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796229852;
+	b=4R2vk/tuYzLMUqpf7GnGWD+5SxrOgSaLP9t1Cw0ohrXr0JjGq/74ua9bWzGPlsevbzht
+	 CteHd9BIv4+QWNQA/yb8dvcteUtqg8ZyIkyo4NPsyZY3dSTVWNwMNF2beM+cXOylia4W2
+	 xhSvIW5biU9WS6rdxDM2hMKI0HbFQGM9bWoQ2XYgtB9mTWa2ufDUkU5YeItIX8f370193
+	 PbfztIV3guUI7iRGNCsFJdYCd6jNIbvZDNElp/VsyXpbB9qcMk2pA96uqnN/N4DyxieTY
+	 MZ7mQIm42tLJXcv3BgcYeRBs2jdTgh7wWiYaxic25EFGO/X2ADe0wyAA8gMHas4n6yw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229852;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=F2mrN1Xl1w+epQ10L1KFDNR83DooAQwADl1pisJnJOM=;
+	b=aTUoZ3llGEhplbfqpbc3XoOogpfW8mwW3hPRMRBI84p4HEYWrwYF1NVxdIC8qdFVR0ya
+	 p3XPtJ1vdru7PxRw/jlsU0KdswyA8Ks9KgQcOzdDx8qoZ77d+/mE7IKJt9cJbhx5CSu4P
+	 bZqNg4UUiXxM0F1MAjT7z2id+rqOjlehNm1RJHdMOqL3pFPPGaM/eqQVQDxrSY9Ym3xSe
+	 gaWVdKq07c5CD+jlGmkx904ubjUWZE9LdrpGfOj0Y9ydxm68ByPj8nxOgiFxTedpK+o8o
+	 Ouod40O/Jrj1Bb7imOk3JaPAps1PN09PWHPCuRqcLr1c4kRU2dvTeE8swUEu6QHaIag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrYMsw3Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CC6606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CC6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5705E606A322;
+	Wed,  2 Dec 2026 16:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=QfDtnV3g;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kn7+geEC
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7259D14000DD
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:43:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 11:43:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796229825;
-	 x=1796316225; bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=; b=
-	QfDtnV3gBDFwoW2tlXVRU0p00zIkfhZJ2G5auKPzz3tHE9Mua4OldvIzfSqskzkF
-	JXATa9E2YwivvplRleHophzKUrFgFvVV/WO5NBZIvzRC+AKxK1MYCTVHlT6ofQLm
-	rm7rp0sgaJ7i7XzEJiy0G2WR1AOozHwTfYyrKGryLf5FV+gZP8Tyni9pcLrQ3arA
-	LckgtyXJrwniXMvwHbo3hq3PYYPIjvYsEmeWW8781Ph4n63s3au7auaQyL2W8PiI
-	FdLAuWADX9Uv9x9AD2rImgvj9dWD0mZJd8V29Wu89qR1WpYOEZeZjE+SoOnZ0QPm
-	K/z/sUO9yeB9AkfkVzfWXQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796229825; x=
-	1796316225; bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=; b=k
-	n7+geECbxkrP6IGDDrTVZQGha84ahOmSHo5gbcqeHrNKV/+GFMi/LwRqhiapRjIr
-	dlRBZLv5nkNKcEShmFGHrk7CFybc2xs7qpcaVvaoHQNxuGZU+BWSq1sEP3CKuBH7
-	+Rr2boOMNdXSval4AVyhORICXA/qEFmr/Il2g0mBHoEuaPbkGJ8j5DuxG+TqjxxN
-	eAuoNeuz+SklZMChBzbZNk8lNGhbBk2CnMdZRogqa4QxbczqaE7czNUpgRUTpfc/
-	XTYelyUd9yOWJ7flFbL3eWFeTbkGJ8UN0evrpZEDgGftFB8eEbcxHI23FIkhIyjA
-	qn1Dqo4qnqNkBRyKC17ww==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796229825; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:SCg0Nd6iNAX8aPdnVOnmhM/GyQN3uGFbXFxrpKzUFaQzPBm
-	1F47+gCK7ic1/Lzj6zGY/boqTwEQElXEOhKYtoBXXQ4NV8pGlM9CstrZ7rLeeUVN
-	QUjJ5DHZl7WZHYBWc9LmzbX5ANg1ic4ik7Lyr8MZWIEgjTHQSxsYZoAwxedoWkBn
-	8pmPz5SaiGXbBNJn46EVWfcNEjvSNXi0465DQwWo/oX3SSd+7DwQoLPKe4E+O2ys
-	jucScRH+ATxC3fNgJRWfsPoXOObHgkbWR+/PJKVCeXrAvD4LQuVydeCEpVhzeOkW
-	DOu2N6p+4F1DBFGGTxBg2a7qaXjOezFpXA3fG3g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:mxYMC5i7pBGyXgK15jmJ4pVsCF05xbjj/J9f8Lg4sRg=:rzL6nIHYOxAdw1UHGUw8o82/1qluBxL+mi3lF7r1Wng=;
-X-ME-Sender: <xms:wUoQa8EfN4kwG5HzZHAoDsA382NZmVoJXVY_iE2WUfOnvoHva8RC1w>
-    <xme:wUoQa37Ln8n2Fd3PJAduO9Yio_w3XG45ncz7CH_WLc3UL8XjBLi_MhxcNDooBYc7n
-    JZYVW24xn69qOdi8W5Hb8yJnMaJjgOnZ_piYMvVyLX1yjsVTnn72oI>
-X-ME-Received: <xmr:wUoQa5ytIs28_CrmJN1cf2dALNo5EL3MX25AqL603htwpclaEnmZ7aJNwvYolhyBLG_xchGC-orCJhV3mxO0OzMCl54PJH8>
-X-ME-Proxy-Cause: dmFkZTGY4U1jCbStc0947rzBxqpgHQhxpBCeymBvbzI9KR2V862lJ9SmVremAmEv//avsS
-    OGvFrRfOL6geq8YISVmDgpFGdBX1yL5MW7shEFZzKrwnTpD9/l9SH0ffMPtjh4W9TLJOlO
-    udNS4XeezOL4P8uj1zcRCocAevrE+mpZCXE3dO2c9aw/6RfxyzstbB91aNtiy0uOXhRHhD
-    6nDT3ydSFeH3HTETRbf1IyvF1LCkXIoQsvwDjEyt/IlISzfJEYXmpf8LQEymgo8DJ0u5SW
-    cJ0ygBsWRwtpyqD2vfTV2NLh8QQt78OuwBpb8RpEtYguw5LwMTPYeGwTkY6aLEBFzZgGqa
-    F1EFjSdljdtL96zgbxDqK6xfe8XLfrLF9iUDU8zNLf/gF2F7tixoYNpK7xxeFioIjn0LhD
-    sCBJspkcZ7aAOolZ2SP4UxibhIBij8Qp68uBM5I4A8C3tAx9sw+uIaRE6vd3sNLktqqxLu
-    ZdqNCHR/WLeWSgDG4zGeFs2odyCPEzb/RvvdRLV/wn944KIi3wDV8jm/gc09PZKOsNrPKp
-    Z/j51ReaLC0sskDwzkmmvs60OR03BitfKbJircUWPm3WVMcNe0ULmTnPY5oDiNP5qzsqnb
-    lbaaK+l9fqNEOA4llqOSlse9RXsZ5ZohVsPg9DFMvKInP/8YpBDP9e0MCMFQ
-X-ME-Proxy: <xmx:wUoQa-PIGuHb3tJQSJLlWZ00kJbhdVbmbPvkzIbP_Y0yyh7bla4H3g>
-    <xmx:wUoQa3mqp3VFmpOdfHGS8TZRkY624cWV-NrZPM5mRjPRrSsP1IFwEw>
-    <xmx:wUoQa7QBuuJlXKQgaQ5w4Z22eJ8NG9aowNs_D6Z9GgOuZWHkOUqkdQ>
-    <xmx:wUoQa-VtsRlELM9PebgZhf2zTEIC1JJjgoZaVlesbX-_xsooWFs-tQ>
-    <xmx:wUoQa2Ek-0kHgy_Y22So7OuIkWGRdeADcTasqtaxCkMgaYoyWr0hHERC>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 11:43:44 -0500 (EST)
-Date: Wed, 2 Dec 2026 17:43:42 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the
- ConfigDMA bounds check
-Message-ID: <20261202164342.GI3157946@ragnatech.se>
-References: <20261202162645.GG3157946@ragnatech.se>
- <20261202163831.743683-1-hyeonjunhong330@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrYMsw3Z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796229851;
+	b=sml/q5N2+7u3SU+J8BCAwgRHViurdpx1sOpTNHWSA0dSbjQ5IR0xoHsZDw+KN+4iKbAo
+	 3bL6IfW2I4mOoDU53/RYxo/BIQMCoTyE9FC0d9lXayCT56vTzSEv5LIk6w5cVFreNjrfY
+	 yi+7bPIBr6PbuEEduhWxPIWkNOGKTS5BpHe9XEovkQQxV+dwfAvi6Dj5a95viBdEg6w45
+	 6zdtJUDUY/YZPLOKj+d6lJZr5Z2xSqTMmeExscWxckD53nd1/CLmj2/xShwDlOA76T1dA
+	 aORHxcfd5dsh6zMShz9MtOUoW3HEFXj9uGai/K4EA/cEpk02RcvygMwM7mlJ4HzdyMw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796229851;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F2mrN1Xl1w+epQ10L1KFDNR83DooAQwADl1pisJnJOM=;
+	b=t1RzTMiA76FOhDZ2+2PDJSk01nPOBUuZaDk21gcOctLixpAdqc95C42ERwsb4JWF260l
+	 hnh2fjs8lxFcIlLHfcbt0/wu77dtvX2x7DJ7ZWh9ndNxLfsROv98bVJxZnuaptViGm2jC
+	 0larWqzL03AQ+ilU7V+tM7IYaJOJBrzcK6JeeQjNa/IKB+VM5XkV/UI4X2TlY8ro6xYT/
+	 u6hFAk/b13SQxcYMHObK5dYVg15YPRuk44AVGV2f2NBdBCFq6C/T0Z5Bt5eOl+7NB+Gbl
+	 2LsiZ2U9o4YpIowqWZ57+5EMXRp6KRprI9Op8fFdGPpdHOqb0K6jGWX7q6mQdylXG+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CB0341F0093A;
+	Wed,  2 Dec 2026 16:44:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229851;
+	bh=F2mrN1Xl1w+epQ10L1KFDNR83DooAQwADl1pisJnJOM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WrYMsw3ZJz/Q1CAs5vCNZPi0bjRuW5fdPtCZmDWW3sq1HwkUCXw+P/59PiYOi4Z8r
+	 d7Quh4gDaBgBk+zzkd7ScjQ0eqTUMcqud+k427rgY/rbqqlwNvzJB3iLhmNbQAJldN
+	 20cWD83ETjvhnJfo/7Fu2SL4QDqAtVV1IiWLTX7V8BqTWWDRc+lD6OAx/UMICaAnxm
+	 1F5vekJ2CG8jJMyGiuDonmh2RzX4SVJFDLHz1UJHir37wDAt6vq40BuoLrEZQn4MxN
+	 txqbk+BeLz1MM9B5zXiefbVoWudSYNz/UrbUh8BdLVcN8rpvYxZECc7weC5KfahYqA
+	 fp+A6sWNk7Q9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2BC954F525;
+	Wed,  2 Dec 2026 16:44:00 +0000 (UTC)
+From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
+Subject: [PATCH 0/3] regulator: Add Maxim MAX17135 E-paper PMIC driver
+Date: Wed, 02 Dec 2026 17:43:37 +0100
+Message-Id: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,51 +83,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202163831.743683-1-hyeonjunhong330@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALlKEGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbm1hhaG5obKprkGqZnGRibmqUZpGmBFReUJSallkBNio6FsIvLk3
+ KSk0uAelXqq0FAHtsh7tsAAAA
+X-Change-ID: 20261202-max17135-0e9cb4752f8f
+To: Michiel van Beers <michielvanbeers@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229839; l=2801;
+ i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=8nS225yepYLY0rzSLBVzxYZDJIIdroAu2YqNQFyii+0=;
+ b=Nnb51gOFyRRDzwu20bLPJ5xij423WliUmV/uxEZegYzr6HINIbEB8zL+/lCesCU1qp6UGuuMj
+ nzpeWHrbbYiA6XK31XNTyPbfWoF7G/fXjYI7ZTWDt1Znp+cYNSqEX3H
+X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
+ pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
+X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
+ with auth_id=1444
+X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
+Reply-To: michielvanbeers@gmail.com
 
-On 2026-12-03 01:38:31 +0900, Hyeonjun Hong wrote:
-> Hi Niklas,
-> 
-> Thanks for the review.
-> 
-> On 2026-12-02 17:26:45 +0100, Niklas Söderlund wrote:
-> > Nice catch, but could you move the magic values to defines, maybe
-> > something like,
-> >
-> > #define RISP_IO_PARAMS_HEADER_SIZE 8
-> > #define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
+This series adds support for the Maxim MAX17135, a power management IC
+for E-paper displays. It provides the source and gate driver rails, a
+VCOM amplifier and a temperature sensor. My use case is the Onyx Boox
+Leaf e-reader (SDM636). The board devicetree is not upstream yet.
 
-d00h this should have been / 16, not / 8. Maybe add a define for that 
-too, RISP_IO_PARAMS_PAIR_SIZE and use that ;-)
+The layout follows the TPS65185, FP9931 and SY7636A drivers. Patch 1
+adds the binding, patch 2 the regulator driver and patch 3 the hwmon
+driver, which needs the header that patch 2 adds.
 
-> >
-> > And use them here?
-> 
-> Will do in v2. The check then becomes
-> 
-> 	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-> 		return -ENOMEM;
-> 
-> and I will also update the comment above RISP_IO_PARAMS_BUF_SIZE, which
-> says 2048 pairs.
-> 
-> One related question, also in the cover letter: risp_core_job_prepare()
-> in core.c rejects the buffer if
-> 
-> 	pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16
-> 
-> which is 1023, i.e. it counts 16 bytes per pair. Should that become
-> RISP_IO_PARAMS_MAX_PAIRS as well? If so I can add a patch for it to v2.
+The chip keeps VCOM and the sequencing delays in a non-volatile memory
+that survives only a few writes. The driver never writes it; both are
+only set through the volatile registers.
 
-Most likely.
+Testing:
+- Onyx Boox Leaf, 7.2.y kernel (sdm660-mainline) with this series and
+  two local patches: devm_kzalloc() instead of devm_kzalloc_obj(), which
+  7.2 lacks, and a board specific supply and preset check. 14 display
+  updates, one of them after a suspend to idle and resume, all drew
+  correctly. The die temperature reads 22.5 to 25.5 degrees C.
+- dt_binding_check, arm64 build with W=1 and sparse, x86_64 build with
+  W=1 and CONFIG_OF disabled, htmldocs: no warnings.
 
-> 
-> Thanks,
-> Hyeonjun
+Not tested, as this board does not use them: switching with the EN and
+CEN GPIOs, and setting VCOM and the delays from the devicetree. The
+power good timeout and fault paths did not trigger.
 
--- 
-Kind Regards,
-Niklas Söderlund
+AI disclosure: I prepared this series with Claude Code (Anthropic,
+Claude Fable 5.2). It drafted the binding, the drivers and the commit
+messages from the datasheet and my requirements. The builds and tests
+above were run under my supervision; I checked the display in the
+hardware tests, reviewed every line, and take responsibility for the
+patches.
+
+---
+Michiel van Beers (3):
+      regulator: dt-bindings: Add Maxim MAX17135
+      regulator: Add Maxim MAX17135 driver
+      hwmon: Add Maxim MAX17135 temperature sensor driver
+
+ .../bindings/regulator/maxim,max17135.yaml         | 155 +++++
+ Documentation/hwmon/index.rst                      |   1 +
+ Documentation/hwmon/max17135.rst                   |  37 ++
+ MAINTAINERS                                        |  10 +
+ drivers/hwmon/Kconfig                              |  11 +
+ drivers/hwmon/Makefile                             |   1 +
+ drivers/hwmon/max17135-hwmon.c                     | 135 +++++
+ drivers/regulator/Kconfig                          |  14 +
+ drivers/regulator/Makefile                         |   1 +
+ drivers/regulator/max17135.c                       | 643 +++++++++++++++++++++
+ include/linux/regulator/max17135.h                 |  18 +
+ 11 files changed, 1026 insertions(+)
+---
+base-commit: b042f5dd8365861242946476b0e298bb95a32927
+change-id: 20261202-max17135-0e9cb4752f8f
+
+Best regards,
+--  
+Michiel van Beers <michielvanbeers@gmail.com>
+
+
