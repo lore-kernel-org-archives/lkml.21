@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217227;
-	b=tUabZl1magDYlXYxYfeRc+66QsNwVlH3YFM0OXSuizXixESzvnYUlC815gqgol4hr0eI
-	 +pAEHh9zkAVoX3oiTegV2DKsTnVk4o9uewcn4yMz+xGWS9443y2VqBUztWFsoC+QB1aWR
-	 l2mm9sbMg9sF+wLC3boPCheWva39br0YulCNNh1Fucjr6+pgRc55GYgscdLQSSjNPxTG1
-	 GsZyh72OieVkaA8Gc8MyUmGaSwXWN9h31pvwdAOgJ6UeHUyZOnwnr2oXlrRD/8pCcm1M+
-	 z+p8t+I+KVwhto4wPYRLuNCtXGHA1VF32Wcar8yMnTu1BY6aif3hCBaL9s4SrxY/TOQ==
+	t=1796217294;
+	b=FsMUWEdNgaUrmM0CRzh+5mdwqSi2z1kbs4Xo3qki8UBkaRUDraGNz61eQUK+M2SBl2hv
+	 6ZQU03K/gkQl3LIMOdpcbKBN1PDT/TjasU5cSvgr9hbQCP7q9Sf9PV3PgC8ZiH6GCBvrJ
+	 AAqW2zfmfszaGp6WcepbHECPnrUsOQK0ohJoJgL01rJ1v76vmCHCh7KIM/GoKcrBef/al
+	 RmvNq6PN7RZ84/vaozxXaUgBP8s+WFhrqcS4Aou1eQAtrwxjzeAeAvnARjGtLOhJnXdv8
+	 4tV13/qhAYUKo9wiT1yk9avp1qQh3hqbBu3VCMClSxYC2l4yk9zrP5OSN87kymIS/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217227;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
-	 Content-ID;
-	bh=z4z5Hd3mLIQ3/pi4Xm4s8fBftP6T7OgqaVboY9foDvo=;
-	b=jvfwehh+2/OUjy7bdA4S8VwuZgS6lrqT+DQQedEnxzwvIjx+j1/+ml+q0tuNg9e/KNFB
-	 EZlwVyPpm1eD/aUaiZgQ+VL8CrPo0mqglbLzNJfrU3whOEVgccK9kuiSVd85KtewwsLRl
-	 w4jzoqED/5qop1ggUwPU/gdRiq5YFHy2I30Z8C1wI/2UDYDHC01MwMw4t9tH3xO42drdK
-	 WAq/TDax0gXZkq+ZET/o8TNX8tToIBTNEDXZdxAaPuTLl3Ion2KcEEB4LREg/tN1nVbr1
-	 mG4Z2YlHSpgjYCUZMdR5kUDVHFcOQD3MTpkvi1I1yXchrNwxmrncJ9F6WZ8LxcxkOng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217294;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
+	 X-QCInternal:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5PbjDTjkV8=;
+	b=MGVi4kun3SkgL2PU3hetUKVyKMzBGnDyP7yenUuzh17VPOdOi4Axe9snEMsgE+YS6h/u
+	 Uxai/bJHdT1W6Qa1OIi/0TpscjvDPEJcPVljSEKyEpYpnW2XtkJ81x9FZ9IspajRnwV+3
+	 IaMYZnPW5C85EB0B+TPgoB+U0+Pnic/mr46Vxsxbc/2GmPM1DR5n0x55ToToSMxToIUSq
+	 0F81qSQjJ16nQUzgiBBfhcWe6+oD8iROhGkxskCgUNPTbyITo8tWOPG8OTVQVaL59ilJ3
+	 IzO+ywaw342BcyL0otSQxmzUTGmCN7uUdMTpgUk1lq/fMd7UlyWK5B/foOGWv4t6YbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SceuVne9;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680F9606A31A;
-	Wed,  2 Dec 2026 13:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D630606A31A;
+	Wed,  2 Dec 2026 13:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D630606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SceuVne9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796217227; x=1827753227;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version:content-id;
-  bh=z4z5Hd3mLIQ3/pi4Xm4s8fBftP6T7OgqaVboY9foDvo=;
-  b=SceuVne9rWDP89GasYQeSpj+faef2LDzJ0xxOj9hzVOuAQb9Gt/tD83p
-   +gf7Hxc9E9r/olFlMo1WtUOCCZNpBp+0MbitmOK97TmfHAoVqATyCz6T2
-   QP5Na6ITz09mBmuRE/vm5VKkIez/9Hb2+uIv/h611aVdthtM4cXkyPXML
-   I9yYSKrGRFF2WrY1K0jVjYxWcrmbT4jlhn/m8gu+uSJB71nVP2WYVZmR3
-   kV2flmNjMc1oqWG28d+baN+QWNnnTrgCnF0K+lb4jMJIWr33YJTgnXvw8
-   l4xEOOf3JkrNuSDOXUnorjkjPRktw6Ku9V0VAjExct6OOAvcygQZQ/Ka0
-   w==;
-X-CSE-ConnectionGUID: MpUp4nC4R7KFV+5YL9HESA==
-X-CSE-MsgGUID: VwinVyElQNS78A1DMw8vew==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5155368"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5155368"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:13:46 -0800
-X-CSE-ConnectionGUID: SP3Wy5flSTi0brM9UUp0Bw==
-X-CSE-MsgGUID: WBpBn+OkRrOs9Qos+WUkJA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4984510"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.219])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:13:41 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 15:13:37 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
- capability via MLCG
-In-Reply-To: <aw_XpBOR3VTN8u6m@ThinkPad>
-Message-ID: <5a82a4a4-eab5-3b68-04ce-f9bde0ce4a2d@linux.intel.com>
-References: <20261130131252.80436-1-kmatzkaczor244@gmail.com> <20261130131252.80436-6-kmatzkaczor244@gmail.com> <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com> <aw_XpBOR3VTN8u6m@ThinkPad>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpMYTQRG
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BkSac672453;
+	Wed, 2 Dec 2026 13:14:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=iHNozJnUidQRsDa6eLocZxpJ50PsB4cJV5P
+	bjDTjkV8=; b=CpMYTQRGWSrEDsjvDeXROj0zO1OgMsc0BmptLR0tIKniE/YtcSD
+	9L+vPK+MO51udIlFuXBUsx0fwz0/MP65eLMaSn6kftFb+H8yThgTPmRbLAC5Kwz+
+	XoZOZl4tORufaq4tnAzY0Tul5Qv5vZRHeL+NZWr/s92WaV1akXzfN2qZSh+I0pA2
+	BRZByxxw3+yq+fYyU6FYGNMn6Cfn4wMhOezqXXyYQi/ploI8mUq4+W+mBVktosyy
+	rwJiiS5GKtQ/qetsDQfsDBJD5xrBozbXKJJlBqoZOr6cBw5t3rL6IWNYUx/i3q7Z
+	b/glYxl+sRCmyIVG5+Ugjy7cAehZJBP/cYA==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3pqf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 13:14:44 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2DECwb1886016;
+	Wed, 2 Dec 2026 13:14:42 GMT
+Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2DEfgh1886529
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 13:14:42 +0000 (GMT)
+Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
+	id EA4965F1; Wed,  2 Dec 2026 21:14:40 +0800 (CST)
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+        Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: [PATCH v2] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
+Date: Wed,  2 Dec 2026 21:14:36 +0800
+Message-Id: <20261202131436.3448000-1-shuai.zhang@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,116 +84,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; BOUNDARY="8323328-804410615-1796216713=:1052"
-Content-ID: <8e858ff9-6917-07c3-99ab-688460a3ec64@linux.intel.com>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfX0+PH/xvRluhD
+ 97R2cTaAgB9bLQl3Dgv78OlQ4YvGNbnl7KXsKigf9oSvdAllQo1Oyc/fMxW2mXeIRbFAO3gHztZ
+ 2IlPnRBnHoDYZuWRRB8XgCbtEqBY8SY=
+X-Proofpoint-ORIG-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
+X-Proofpoint-GUID: WUNZP-bTJDdCjgvrzyOI6Qj9U-0raYax
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MiBTYWx0ZWRfXwfH8dtEQoygE
+ YiPsjemM3lUa+M4sGVTfS5XEbLaqFP08W1kqA/FdDjHTPAI48i19k3DbzCugHP901YQP6ZmjYGs
+ dKmmwSCa5pYPENoaOh5DYPL94zoIcc38LC/Vx+PtrBrkV7iG8XEeR8FZeHRo5i2y9ooMzbBLIij
+ uOSe3JDBSvukQNhvyMwHfZdj1J6hNaA/tbHRTaoQ2HtqxQJUJO0Kae09ovK7cVN5ZBUNy9qH9XJ
+ 3M5nmOi03QrwJ+SteS/jA4T910NVi1H14oWqi7dYJSDQeV7dtVZgpSXUMtDLt3/iaimM0ctDX6B
+ /munq6fzrnbda8N/3AVp9v4q+q0ULJ/Mum8wGFnWoz/LXO9LuBhZ5mE1dZWD5NwvDtW/2PpFwW7
+ FP/M40ubddlvswC0hS1lircNHOVRKkH9/yh0qkin8YTtCh9rVF7986Jol4Bc+H+pue2jlifhRgn
+ cugWnJFP+tIUQBQR5fQ==
+X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1019c5 cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=HMeSDyb2hytlkPiQSC0A:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020052
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+From: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
 
---8323328-804410615-1796216713=:1052
-Content-Type: text/plain; CHARSET=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-Content-ID: <71e52151-b46b-7fdf-af76-3123311607bf@linux.intel.com>
+The baudrate change command (0xfc48) is written straight to the UART, so
+the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
+answer it with a Command Complete event. The event arrives while the
+first firmware download command is pending and ends up as:
 
-On Wed, 2 Dec 2026, Qiling Zhu wrote:
-> On Tue, Dec 01, 2026 at 03:04:31PM +0200, Ilpo J=E4rvinen wrote:
-> > On Mon, 30 Nov 2026, Qiling Zhu wrote:
-> >=20
-> > > MLCG bit 20 indicates whether the EC supports the auto mode of the
-> > > keyboard backlight (0 =3D manual levels only, 1 =3D auto mode availab=
-le), as
-> > > defined by the firmware.
-> > >=20
-> > > Record it in tp_features.kbdlight_auto, for use when registering the
-> > > auto-mode trigger in a subsequent change.
-> > >=20
-> > > Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2=
-mrE_42j4cXsXZQ@mail.gmail.com
-> > > Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
-> > > Reviewed-by: Rong Zhang <i@rong.moe>
-> > > Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-> > > ---
-> > >  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
-> > >  1 file changed, 7 insertions(+)
-> > >=20
-> > > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/pl=
-atform/x86/lenovo/thinkpad_acpi.c
-> > > index 764b1efa6..c81f36775 100644
-> > > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-> > > @@ -363,6 +363,7 @@ static struct {
-> > >  =09=09TP_HOTKEY_TABLET_USES_GMMS,
-> > >  =09} hotkey_tablet;
-> > >  =09u32 kbdlight:1;
-> > > +=09u32 kbdlight_auto:1;
-> > >  =09u32 light:1;
-> > >  =09u32 light_status:1;
-> > >  =09u32 bright_acpimode:1;
-> > > @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data =3D =
-{
-> > >  /* EC level that selects the auto mode for the keyboard backlight */
-> > >  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
-> > > =20
-> > > +/* MLCG bit that indicates whether the EC supports the auto mode */
-> > > +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
-> > > +
-> > >  /*
-> > >   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All stat=
-e
-> > >   * tracking compares EC levels; the auto mode is translated to a
-> > > @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
-> > >  =09}
-> > > =20
-> > >  =09vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", sta=
-tus);
-> > > +
-> > > +=09tp_features.kbdlight_auto =3D !!(status & BIT(TPACPI_KBD_LIGHT_AU=
-TO_CAPABLE_BIT));
-> >=20
-> > Why the BIT() isn't in the define?
->=20
-> I kept it as a plain number to match TPACPI_KBD_LIGHT_AUTO_LEVEL right
-> above it, so that both constants read as integers, but I see the point
-> of having the define carry the mask.  Happy to change it; the result
-> would be:
->=20
->   /* MLCG bit that indicates whether the EC supports the auto mode */
->   #define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT BIT(20)
->=20
->   ...
->=20
->   =09tp_features.kbdlight_auto =3D !!(status & TPACPI_KBD_LIGHT_AUTO_CAPA=
-BLE_BIT);
->=20
-> I left the name as it is, following DPRC_WWAN_ANTENNA_TYPE_A_BIT and
-> USCS_CAP_BIT elsewhere in the file, whose values are masks too.  If you
-> would rather see a different name, that is easy to do.
+  Bluetooth: hci0: unexpected event for opcode 0xfc48
 
-I'm okay with keeping _BIT in the name because it seems to be used by=20
-many case in this driver. That being said, "BIT", "MASK", or "ENABLE"=20
-postfixes rarely add any value over just naming what it is about when it=20
-comes to understanding the code.
+Handle these SoCs like WCN3988/WCN3990: drop the event in
+qca_recv_event() and wait for it in qca_set_speed().
 
-What they surely do is they make lines longer but some people seem to love=
-=20
-long lines. In turn I'll then be picky about linesplits being done in
-proper places and indentation levels when one wants the pain of long lines=
-=20
-for oneself, I think that's fair. :-)
+Getting the event also confirms that the controller really switched to
+the new baudrate. Without the wait, a mismatch between host and
+controller only shows up later as a firmware download timeout.
 
-Some cases may need both BIT() and non-BIT() value, those cannot easily=20
-use BIT() in the define but for other cases placing BIT() already into=20
-the define is preferred way.
+Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+---
+changes for v2
+ -- Change the commit author
+ -- Link v1
+    https://lore.kernel.org/all/20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com/
+---
+ drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-> My plan is to wait another week or two for further comments and then
-> send the next version with everything together.  If that timing does
-> not suit you, just say so and I will go with whatever timing works
-> best for you.
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index b6d7d0120..73722bbf1 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
+ 		 * vendor command).
+ 		 */
+ 
+-		if (hdr->evt == HCI_EV_VENDOR)
++		/* Newer SoCs answer the baudrate change with a Command Complete
++		 * instead of a vendor event. Drop it too.
++		 */
++		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
+ 			complete(&qca->drop_ev_comp);
+ 
+ 		kfree_skb(skb);
+@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 
+ 		switch (soc_type) {
+ 		case QCA_WCN3990:
++		case QCA_WCN6750:
++		case QCA_WCN6855:
++		case QCA_WCN7850:
++		case QCA_QCC2072:
+ 			reinit_completion(&qca->drop_ev_comp);
+ 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
+ 			break;
+@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 
+ 		switch (soc_type) {
+ 		case QCA_WCN3990:
++		case QCA_WCN6750:
++		case QCA_WCN6855:
++		case QCA_WCN7850:
++		case QCA_QCC2072:
+ 			/* Wait for the controller to send the vendor event
+ 			 * for the baudrate change command.
+ 			 */
+-- 
+2.34.1
 
-We're now on -rc5 week, so please consider sending it before -rc7 is=20
-tagged by Linus (one and half week from now) to give me some time to=20
-(possibly) process it in this cycle.
-
---=20
- i.
---8323328-804410615-1796216713=:1052--
