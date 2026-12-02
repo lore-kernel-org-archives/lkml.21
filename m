@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205577;
-	b=I7KbF0EbIckX0t/uN/2K0LS/HHocNgFJ0+EXbRXs9zzcAvdUmxpLlpWhwF9QxI6ZJhaB
-	 hSUigtlyqK0R5d2ilEsMRJGETj9FSXou0OACjI742ZiTv5m0aL9sVYaP5gwXCPBrPMn2m
-	 EOB2CLx8LSNpc//gk177YaoDadLXAm1vlN10B5KgwmYACoXdZRA6zssczYCkCOOWD15Py
-	 3Fp2QTKvxi81uJROrdMQ81PJjPx2PXiHV8ompZM8LUfJn3doMXrLz6Ld6hnVKv+TFwPfh
-	 inD+0S+c1+Z9tRENaliYaqw8kXxA7CVwAAhNDHr80mts+95SWX52tJAWQ9fFTqMZd6A==
+	t=1796205579;
+	b=dYTYQ1HhWXQ6c6x3/oLVEexoddApl6D8XvbBL9hH1lQZ3KirrWpq0O1zLyFWYmYJ0WRk
+	 RdmDFvKmASOECpcrWqUAEG/e5Y3M+aJEgUSsa7CgYb049jrK1rwnUqLFrknanZ8ks0EXl
+	 VF8L/yCuB4I/8MUxLyjevSusitYZGS23WYNu9sbc40C/aj8YE8F52uJyA/WNOZiLH8sYY
+	 7qgJoslZh1bNePd84Gv4YVTVa23BaVWSDDmyIx0wAMHQ0F0pyLHLdNwQjQXfVM2jMgn0f
+	 6fVcQokWT2BeK9LyolPJrnv9JrQpq82BmhvxHqrx8TXvBKHDcakC7hnOUekW85ice4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
-	b=RgHwlbwiu3/y+Qkv80U9JJmPu4V25Xi/Ml8M5oRz2VnSjC08crFTR/bjx6DB2yMT8ekz
-	 rFk5JP2Afix8sWzUntWmlIEyu+3HPsZAO8hoWnG7SwZZIAV6500kiBrKcYuFFYgKhP2f2
-	 cNj4ZtIxxmsoPvD+FSU6TKI5rgB9v/sf39ePTVRTdzXntbBhRu5Q7PS4HrqI3YAulK0Y7
-	 HecDdBbvJqP/WrEFDK8CSXHrgiIRwgNeUV9ljPbTm1tXhvE1/6gb5UuRdUR3nPClmtSwl
-	 +DBadoOkdgRoErTQ2k14qVLsdzNflHOOtAN7hkTztLA2dAXV995okFroLwtDkYXchGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205579;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Cc:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=29T1kMkf4DGdnnZ9p17aAIx1UhX5TlUByREy4/698dY=;
+	b=pNZtfRMCKWyqdXzm0sx31CsMduI8Bz3sk7oXkmehRQevwqSPUe4oFoxxtlujl3OkK77i
+	 EQPL2x4+tfylkDsINA6wXFvsJdNLP5bnR2SnpDOne1uqTJMqQpC78k+58qiiDUnQ4Hup2
+	 TCWpar1D/KeY2o4coQVCiXqqDXxmU9o23SnL4BriIgY2Dw+WNWe/c2J4yzoly09DKNmDq
+	 0K2Iejy599HpQNpMZ+AGNi4shwEaftofrw7XyCl+LtkvIV/T+1exSZKZJaBu2QQcsP/Et
+	 jNtL4uN8eD4T/WzVvP+jgBRTZYNqfvZ58OWwwdDTAY16um8putYBbNFRFmbNE7hVYiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B2LM2EpY;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC30606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC30606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=E3sz1DQ2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19B14606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B2LM2EpY
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so15183042a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:59:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796205575; x=1796810375; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
-        b=B2LM2EpY7UFjA8/SBo7MnMln58M2TFRsU+LgUJrj7EQpYDsyxHt0ffIpzdtDq9ZCXY
-         j52mEAELI3nmPs8EQY9SE078O6P+9iy1odyIjIbmUNeLm4W8aPT8+F21D0Ujt18wOnrX
-         fBgCsD5afjsKnYgj4akOcUn5G1mYrJ9Ippgml22RuYEihKnFHlHMOTfHMeETkyiGfNaU
-         nTa93N+Hvq69+pZv5D7HA8ubiXKxbPMshWWCUcVbHX/ETyCHWqev8SEwyE8RGwmLvpzN
-         V7BbNF45co/fvi4IHj7AW2xL7OXQxppi3WBGrzrnjXl+p8NdMc+G41deqTE3tUphyisX
-         9ADQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205575; x=1796810375;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d0l4Pp8yl2BrZNohp5nzeRYdCA8IyCX7ZKHkF9uaS9I=;
-        b=IoV8kbxVJzGkzUZ1srU9TcxVfhhLqmikyoR86EWaerBrzEVexnVPEVzoSdSDMwxuM0
-         vJFQ94MDqFoW3dDGn4Hd97FsIZQsNy4/jnGQtkrbVWri7wWaTHeYsFoub/q19OocKG+s
-         UIijeygQN1EI58K9lmttRBv+pHWFpHH2UAtKbda+pi0mPPfTgL3j4VGtvLu4WOaStamZ
-         oFVqOjwrTOblyiA8rwiTStlbjPCgWnldX2gJPD7kn9pxzplyZTS8mWcdp751WxzSvsyU
-         yjI3fQ+ERrcFRNIJE5WjIoZCsaK3a6cGQNemW3kJ+TpCosobShMAyqX9bfSg1NGjSdah
-         KERA==
-X-Forwarded-Encrypted: i=1; AL+hErG/Ej6ewBpUYK/rPPdYqxRsTOcbCdO6jjisF+ZUoJT/AoBjSYjsGXBvCb5HRXWpjNTnJXFB74SdscoV1/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/B2EInWaKp3MUGFGqZawjNVIUAfycH13hAazvJ+b43CUizm47y
-	yleE3jIxbnuJL//GlpPR3eS0aVDWPYX+bP0RaMuMURC8M7zC8YyEn8DIPBKYSKmbGA==
-X-Gm-Gg: AZFdTZdNTZnNMMonD7uksTaYydgVweAFCcJeruktXrsNbDRVHc6W5pdx+NekTv1rRJJ
-	DZnw7shIKSUzkbmwWIcCL+lTxRGAe7ewAsqVZ9N1ziBo+DnqGy/Z6ChQly/X8ihkdTdfi0AEFMd
-	DhghbQxMfKZIJZ1EBfcc/7mH4La3rsMLBeB0AroSBd0B5T3kGJF/uXQSl61htHeiPv2dgsDLjfd
-	XMg258GmtjKSNPsNoTfK7UhSL0FZy6F7srnFwy5TGmN3CEix2tEtCtywzfl2r1psuWxZbQIPdiW
-	P2Y6IaeZ9HFVTumkkCJuOMcWbjo43IY4LeBpm6c8/lx0/c1u3Ctl2R5frD1Gjui046vsqzDvU9G
-	qqN1hLh+zJOGytO6b04KQA71ZOujMU8JlM9HXSpGtrvdgXHNCBNSAmK0Elguam37oKDUzN3/iAE
-	TuYaE5zwr4GPePmcG1bEHAYasnT/04c7uTN8j6wmXnGmhcpkNRJJrzmPhAsQEER9/uO1XtSGJ70
-	WvKqGwLcdgYgLjsChphquwShY927Jenz0mQ0KsdXcsV41E4I3bdvtHx2wMk+9FbWPl7kS7eUG61
-	LSuhAibXI3X++zw/JGL3k/aSm+A/HR60IuZc++e47EJC+WVGVfgjG1S4osvK3RHNw/8OS2p/a2M
-	zKj74+w3+7WopqEBUKXv3
-X-Received: by 2002:aa7:df08:0:b0:6bc:5f9e:cf15 with SMTP id 4fb4d7f45d1cf-6bc5f9ed382mr1125037a12.32.1796205574973;
-        Wed, 02 Dec 2026 01:59:34 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba854bed08sm14341535a12.30.2026.12.02.01.59.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:59:33 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:59:30 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Sumit Garg <sumit.garg@kernel.org>
-Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
-	akpm@linux-foundation.org, m.szyprowski@samsung.com,
-	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com,
-	hch@lst.de, ryan.roberts@arm.com, sudeep.holla@kernel.org,
-	ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org,
-	danielmentz@google.com, linux-arm-kernel@lists.infradead.org,
-	linux-mm@kvack.org, iommu@lists.linux.dev,
-	op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-Message-ID: <aw_sAlZK4LKIF2BN@google.com>
-References: <20261111110738.872947-1-vdonnefort@google.com>
- <179578166371.172025.10770561998032628043.b4-review@b4>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=E3sz1DQ2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5C0031570;
+	Wed,  2 Dec 2026 01:59:35 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.91.208])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8873A3F7D8;
+	Wed,  2 Dec 2026 01:59:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796205578; bh=+8I0IFrrBqfKujp4++7K9zuzMFp9oQ6ApVrXhnnUpOM=;
+	h=Date:Subject:Cc:References:From:In-Reply-To:From;
+	b=E3sz1DQ2Q1atpyhWA3OsMDHEk476vmXhQP/Ha3MvhUjrRSEPc8py0G4wRGM8iOyaB
+	 YmPFEhm4Kfgt3Qlne0S2GYlq/Iqy1OnxbjpzdEMXjKjV8b82MhuED0QcOqMxKvBVeZ
+	 OKO3f1FKI3ZLG33cdNt9lyvPImkIaLylCRWIOuW4=
+Message-ID: <e188fb80-e28a-446a-9440-e4f0e9c98828@arm.com>
+Date: Wed, 2 Dec 2026 09:59:34 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,39 +53,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179578166371.172025.10770561998032628043.b4-review@b4>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v3 3/3] fs/resctrl: Allocate
+ rdt_l3_mon_domain::rmid_busy_llc using kvzalloc_objs()
+Cc: tony.luck@intel.com, reinette.chatre@intel.com, x86@kernel.org,
+ Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com,
+ fenghuay@nvidia.com, bp@alien8.de, linux-kernel@vger.kernel.org
+References: <20261125164753.3759904-1-ben.horgan@arm.com>
+ <20261125164753.3759904-4-ben.horgan@arm.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261125164753.3759904-4-ben.horgan@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
-> > This series is a follow-up to the discussion that has started here [1].
-> > 
-> > When memory is lent to the Secure world via FF-A, CPU speculative
-> > accesses from NS to the lent pages can still occur as long as it retains
-> > a cacheable mapping to it.
+Replying to myself...
+
+On 25/11/2026 16:47, Ben Horgan wrote:
+> The bitmap rdt_l3_mon_domain::rmid_busy_llc has
+> resctrl_arch_system_num_rmid_idx() entries.  On an MPAM system this is the
+> number of PARTIDs multiplied by the number of PMGs. The maximum possible number
+> of PARTIDs is 0x10000 and the maximum number of PMGs is 0x100. On a system
+> approaching these limits the kmalloc() based allocation will consistently fail
+> and hence fail to bring the monitor domain online.
 > 
-> One thing I forgot to ask during last review, in case of hypervisor
-> support like pKVM how are going to handle unmap from stage-2? As I can
-> see from code pKVM doesn't support FF-A lend calls to unmap pages from
-> stage-2.
+> As there is no equivalent to bitmap_zalloc() that uses kvmalloc() or vmalloc(),
+> open code the allocation of rmid_busy_llc using kvzalloc_objs() so that large
+
+I chatted to James offline about this and he suggested that even if resctrl is the only user of a kvmalloc() based
+bitmap allocation that I should make some helpers that could be used verbatim in the bitmap core code even if they at
+first start life in resctrl. I'll also do some better searching to see if they would be useful elsewhere. (The arm64
+asid has large bitmaps that don't need to physically contiguous but these allocated once at boot so we've already got
+more problems if those allocations are failing.)
+
+I'll re-spin with some proper helpers which I'll call bitmap_kvzalloc() and bitmap_kvfree() unless anyone has any better
+ideas.
+
+Thanks,
+
+BEn
+
+> allocations fall back to vmalloc().
 > 
-> I think overall it is important to unmap memory from both stage-1 and
-> stage-2 to avoid CPU speculative accesses from NS when memory is lent to
-> the secure world. Is there plan to support stage-2 unmapping like in
-> case of pKVM?
-
-Unmapping from the stage-1 is enough to protect against speculative accesses.
-
-Android's pKVM has an option to unmap from the stage-2 and getting rid of it was
-the original intent for this series. The hypervisor really isn't the place to do
-the unmapping. The platform should be able to work without the need for a
-hypervisor.
-
--- 
-Vincent
-
+> Fixes: 264c285999fc ("arm_mpam: resctrl: Add monitor initialisation and domain boilerplate")
+> Signed-off-by: Ben Horgan <ben.horgan@arm.com>
+> ---
+>  fs/resctrl/rdtgroup.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> -Sumit
-> 
-> -- 
-> Sumit Garg <sumit.garg@kernel.org>
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index c55f125ce9a1..a8eebb5a5c4b 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -4503,7 +4503,7 @@ static void domain_destroy_l3_mon_state(struct rdt_l3_mon_domain *d)
+>  	int idx;
+>  
+>  	kvfree(d->cntr_cfg);
+> -	bitmap_free(d->rmid_busy_llc);
+> +	kvfree(d->rmid_busy_llc);
+>  	for_each_mbm_idx(idx) {
+>  		kvfree(d->mbm_states[idx]);
+>  		d->mbm_states[idx] = NULL;
+> @@ -4624,7 +4624,7 @@ static int domain_setup_l3_mon_state(struct rdt_resource *r, struct rdt_l3_mon_d
+>  	int idx;
+>  
+>  	if (resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID)) {
+> -		d->rmid_busy_llc = bitmap_zalloc(idx_limit, GFP_KERNEL);
+> +		d->rmid_busy_llc = kvzalloc_objs(unsigned long, BITS_TO_LONGS(idx_limit));
+>  		if (!d->rmid_busy_llc)
+>  			return -ENOMEM;
+>  	}
+> @@ -4646,7 +4646,7 @@ static int domain_setup_l3_mon_state(struct rdt_resource *r, struct rdt_l3_mon_d
+>  
+>  	return 0;
+>  cleanup:
+> -	bitmap_free(d->rmid_busy_llc);
+> +	kvfree(d->rmid_busy_llc);
+>  	for_each_mbm_idx(idx) {
+>  		kvfree(d->mbm_states[idx]);
+>  		d->mbm_states[idx] = NULL;
+
