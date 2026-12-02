@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228255;
-	b=UszGDcmMB8ErfLAy1xFbG77o/QcZQEgMO07yAiNr+66qInpWNPorU4rDsK01oa8iEYox
-	 OKSSv+o7qwv7puOou464v5962SYCaT7swDEl+WJNJnNzcD1pfYwUIwz5MEt/W3476Q45x
-	 MS1lQFRSRVQ7la2oPau7VwgP/7PZVqjlqW4Qy4bop405XMVudN7C45zTSembdjj23mV+T
-	 lNuxw8wxGd3iAIjNu6bGwSoRT4npSyHw45OtShXmF04PvCOcb2QDGdYPCSZNoRn6Lja3E
-	 lGITeqcqLfw4xr4dP7q/2rvkpqnFwPHHjju3P4CllHIikEIZJQ+0ctr8RRz4OOfcqNQ==
+	t=1796228331;
+	b=GrM071nnQpjetd1qX88p2OlzJv+8QpaRZ+o8COHVDSXPfdlBcX1A1dY+75PupUFKwq44
+	 PAwX2ry9SYOz+g5m7YTDJHItt0TrilAiCcx+J6fk+U9mHJIrIhu5wK+G8MIsh+jcP5YAX
+	 BxXBPNjYEhIJ4/3aVWSmMkPBVXGssxSNaehns6NZdiADXjy/U2J8JPo2cIArdKO+F56qv
+	 os47jXZnoV11BPvHZCThF5nk0tR5AhwzmaXcRI7cxncfCS3C9O9psmIeSCsWAnKIwE2Z1
+	 +YccODSd7oGwzLSU2Q/TvOAaf9xCry4xZEkHek6Koh680fmcp9X3SnytxOHJtokJe8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228255;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=U5nZAREMW5DCBiyJA/JToXTl1InlspsWnSs1lB2VtLk=;
-	b=Fn/z0YGcQ0ZcRGVRkRdsRK3BBiOyjtGkgiDSARajA+IHeMNsU8HVWofw08urNwhbxaQI
-	 5qzsVUxd9kSkr2xqGBYez/QQ6M24aYR36QVfeg0H2/qIm3TU6CNGwBvDrRzBFBZrUg8RW
-	 A3dmOcA4vpdlqIMSHLEvYCA3khKPePvHJFmf/1Jk0pgeEKcCrqkO6WcAtcPyIM182OF0W
-	 phIfR3n1/vYyZnyr+eZOK3LdgEygMy6vDaeLmZJaBWJBsWOps2fjxWJ/E6fIYEzN9m9id
-	 +/en27bM2RYCoGKDhvZBYIeT8gM6dvAcAbaFeMwOzQqh67UYpbPbq7JSbKO5gMEF7WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228331;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=opdZ5IbsMxdhebtSs2YmZoxUvaFI/8xRI/U7w8gXI/w=;
+	b=3dIYIJu9754PN+8fJmbfpZ+aQbvkfJ8jw+mb+d7ESVBQTFkClbx40L/GekA9wCzRGRot
+	 ca7wsxbgk1z+Ty3BhZIwN4wczURIvLZmcb3Px9H3bswyumpPO6ONuPEXOf0A/n622Hjl0
+	 PB9wLMp/IsupM34xZC1JRyqYKgVOMI3CgIJPNS9V5b0JX6qTI9JD63r5z9tACNVZWKE0E
+	 twayFfslw2YISunVQQSM9TSU69sMi8z9Ipz9v9vRBCwun8x9Obko+A2OGm0X9zjGUpm/G
+	 z0UJbj4Lpv1pM/vC4w3g5JHgu+akZG8grx2bdB1/jcox44Ya2Crzpd4T2enohJoTSwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=Qvf1rvdW;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1znfGtF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C3A606A325;
-	Wed,  2 Dec 2026 16:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41C3A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4F1606A31A;
+	Wed,  2 Dec 2026 16:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=Qvf1rvdW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=U5nZAREMW5DCBiyJA/JToXTl1InlspsWnSs1lB2VtLk=; b=Qvf1rvdWaYQ2TYsUv+Qtlz/rhX
-	A8+23uToZ6XV6yqQ9Z5bV0iSp2bn5HD2dlBVKTGejXHW6hcK3IW+TruLkHEd4UDoqPri5iQboKafz
-	Np6+YMtmnVY3J5k5aWvXqXk4H7sR6W4Upvewi+oGBGLpBrpjEV5h4wh3vIDUh6O0u+LY=;
-Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=chambers)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xYn1Q-000000003dH-04S3;
-	Wed, 02 Dec 2026 11:17:32 -0500
-Date: Wed, 2 Dec 2026 11:17:30 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
-To: Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby
- <jirislaby@kernel.org>, Paul Mbewe <paultyson.mbewe@ziehl-abegg.de>,
- Joachim Knorr <joachim.knorr@ziehl-abegg.de>, Martin Fuzzey
- <martin.fuzzey@flowbird.group>, Luca Fresi <luca.fresi@bithiatec.com>,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
-Subject: Re: [PATCH v1 1/2] serial: sc16is7xx: Drop usage of
- <linux/mod_devicetable.h>
-Message-Id: <20261202111730.5e65c2fa6f4d1122704799f5@hugovil.com>
-In-Reply-To: <000a0bfa98500f315a49fd4780e9b4e193f12840.1795601260.git.u.kleine-koenig@baylibre.com>
-References: <cover.1795601260.git.u.kleine-koenig@baylibre.com>
-	<000a0bfa98500f315a49fd4780e9b4e193f12840.1795601260.git.u.kleine-koenig@baylibre.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1znfGtF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFF91F00896;
+	Wed,  2 Dec 2026 16:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228331;
+	bh=opdZ5IbsMxdhebtSs2YmZoxUvaFI/8xRI/U7w8gXI/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J1znfGtF71gtb0o0qFfXuco90uvsOfsMF+cq+jR2/oZpBkLuABi1BUmZ6EX4gqlQG
+	 NF5eukCaNEOkuIJXdFaUm/CyhLod8SN5l1MFSzk58RC7hnSpV/OrMRabKDwbz0WKuk
+	 WeBkr7qiVtsmmCGJr8WTazn05WPrqyLA1m3fXZ9CRiu0fyDRf3A/8myrSA5z/G66TP
+	 iWIJJrnjbKEZyd4GBTkwf9llYEo2n8edo686r3Q8Z6PviUKDOkS5XUaZfsNWfQVM2d
+	 NCRE1qq9BF0AZN+zFinvo1A9xi3kD36qSMx1NNdvp2Nzp67A/8mx6JHsHpTvaC/QeF
+	 4zQfWdxcXBQkw==
+Date: Wed, 2 Dec 2026 16:18:47 +0000
+From: Lee Jones <lee@kernel.org>
+To: =?utf-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>, Luca Weiss <luca@lucaweiss.eu>,
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] leds: sgm3140: Put the child node reference on success
+Message-ID: <20261202161847.GI43081@kernel.org>
+References: <20261125134013.2692510-1-congnt264@gmail.com>
+ <179568529013.32537.1835646355373713109@kernel.org>
+ <CAJpJ=Gvs08=k-VAnAB1-DsB6a_kc9T5Mn4ooxfgyELQZH=Cs3Q@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,68 +58,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Spam_score: -2.0
-X-Spam_bar: --
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJpJ=Gvs08=k-VAnAB1-DsB6a_kc9T5Mn4ooxfgyELQZH=Cs3Q@mail.gmail.com>
 
-On Wed, 25 Nov 2026 11:08:38 +0100
-Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com> wrote:
+On Thu, 26 Nov 2026, Nguyễn Công wrote:
 
-> drivers/tty/serial/sc16is7xx.h only used of_device_id from the various
-> structures provided transitively by <linux/mod_devicetable.h>.
->=20
-> The consumers of drivers/tty/serial/sc16is7xx.h (i.e.
-> drivers/tty/serial/sc16is7xx{,_i2c,_spi}.c) only use of_device_id,
-> i2c_device_id and spi_device_id. The latter two are already provided by
-> <linux/i2c.h> and <linux/spi/spi.h> respectively. So it's enough to
-> replace the broad #include by <linux/device-id/of.h> in the header.
->=20
-> This reduces the amount of transitively included headers (and thus
-> useless build dependencies) a lot. (Supporting statistics on top of
-> next-20261124 for an x86_64 allmodconfig build:
->=20
-> 	before:
-> 	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.c=
-md
-> 	  71313 drivers/tty/serial/sc16is7xx.i
-> 	   1387 drivers/tty/serial/.sc16is7xx.o.cmd
->=20
-> 	after:
-> 	$ wc -l drivers/tty/serial/sc16is7xx.i drivers/tty/serial/.sc16is7xx.o.c=
-md
-> 	  70392 drivers/tty/serial/sc16is7xx.i
-> 	   1330 drivers/tty/serial/.sc16is7xx.o.cmd
-> )
->=20
-> Signed-off-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+> On Thu, Nov 26, 2026 at 7:41 PM Lee Jones <lee@kernel.org> wrote:
+> >
+> > On Wed, 25 Nov 2026, Cong Nguyen wrote:
+> >
+> > > sgm3140_probe() gets the LED child node with device_get_next_child_node(),
+> > > which returns it with its reference count raised. The error path puts the
+> > > reference, but a successful probe returns before reaching that code, so the
+> > > reference is never dropped. The v4l2 flash sub-device takes its own
+> > > reference on the node, and the LED class device only stores the pointer,
+> >
+> > As the commit message notes, devm_led_classdev_flash_register_ext()
+> > stores 'init_data->fwnode' in 'led_cdev->dev->fwnode' without taking a
+> > reference on it and led_classdev_unregister() subsequently calls
+> > fwnode_handle_put(led_cdev->dev->fwnode) when the device is removed.
+> 
+> Hi Lee,
+> I could not find that call. led_classdev_unregister() only stops
+> triggers and blinking, turns the LED off and calls device_unregister(),
+> and device_create_release() just does kfree(). The only
+> fwnode_handle_put() in led-class.c is in fwnode_led_get(), for the node
+> it looked up itself.
+> 
+> >
+> > So 'led_cdev->dev->fwnode' takes ownership of the caller's 'child_node'
+> > reference on successful registration.  Dropping 'child_node' here on the
+> > success path causes a reference underflow / use-after-free while the LED
+> > device is registered and a double-put on unbind.
+> >
+> > In fact, there is already a bug on the error path if v4l2_flash_init()
+> > fails after devm_led_classdev_flash_register_ext() has succeeded: 'goto
+> > err' drops 'child_node' once, and then devres teardown calls
+> > devm_led_classdev_release() -> led_classdev_unregister() which calls
+> > fwnode_handle_put() a second time!
+> 
+> v4l2_flash_init() takes its own reference on the node and puts it on
+> its error path, so the one 'goto err' drops is the probe's. Other
+> drivers drop their reference right after registering, for example
+> leds-lt3593:
+> 
+>     init_data.fwnode = child;
+>     ret = devm_led_classdev_register_ext(dev, &led_data->cdev, &init_data);
+>     fwnode_handle_put(child);
+> 
+> Is there a path I am missing?
 
-Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
+You're right, led_classdev_unregister() doesn't call fwnode_handle_put()
+directly.  Sorry about that.
 
+However, the underlying lifetime issue remains.
 
-> ---
->  drivers/tty/serial/sc16is7xx.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/tty/serial/sc16is7xx.h b/drivers/tty/serial/sc16is7x=
-x.h
-> index 9c584d6d3593..fb3b23ae2aff 100644
-> --- a/drivers/tty/serial/sc16is7xx.h
-> +++ b/drivers/tty/serial/sc16is7xx.h
-> @@ -4,7 +4,7 @@
->  #ifndef _SC16IS7XX_H_
->  #define _SC16IS7XX_H_
-> =20
-> -#include <linux/mod_devicetable.h>
-> +#include <linux/device-id/of.h>
->  #include <linux/regmap.h>
->  #include <linux/types.h>
-> =20
-> --=20
-> 2.47.3
->=20
+led_classdev_register_ext() assigns:
 
+    led_cdev->dev->fwnode = init_data->fwnode;
+    led_cdev->dev->of_node = to_of_node(init_data->fwnode);
 
---=20
-Hugo Villeneuve
+Without calling fwnode_handle_get().  Those pointers remain live on
+'led_cdev->dev' for the entire lifetime of the LED device (and are
+dereferenced by triggers, sysfs, fwnode_led_get() consumers, etc.).  If
+the caller drops its reference as soon as probe() returns,
+'led_cdev->dev->fwnode' is left holding an unreferenced pointer (in this
+driver v4l2_flash_init() happens to take its own reference, but that is
+dropped in v4l2_flash_release() before devm unregisters the LED device,
+and when CONFIG_V4L2_FLASH_LED_CLASS is disabled v4l2_flash_init() is a
+no-op stub that takes no reference at all).
+
+That said, since LED core currently neither takes nor releases a
+reference on 'init_data->fwnode', virtually every other LED driver drops
+its 'child' reference after registration just as you pointed out with
+leds-lt3593.  Fixing 'led-class' to properly take and release a
+reference in led_classdev_register_ext() / led_classdev_unregister()
+would be needed if we wanted 'led_cdev->dev' to own one, and until then
+the patch does match the existing practice across the subsystem.
+
+-- 
+Lee Jones
