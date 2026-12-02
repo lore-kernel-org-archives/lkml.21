@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254420;
-	b=hccw+hGDML17jUvlpWj/uvSzbBbXMQQE51IVn3CigR1/FdcZrYlDL9hontx1KrqpyuV7
-	 0at39sEsqyU9nfMo7BVjwO+8zEaw6RzcAUElC1QEAJZYFYUQPQXTOIb6l83Cj73hMdZzk
-	 uYmtnlY0NNNDzxtUaPI+RGTcxupnURWi+LG/QkeankHjjjFWcPQeqtMyotHSLshOYNk9b
-	 bn8h1kpq1Th0DfZlRYG7zgCmcN6sTXGTjFCwApozApPZ9gCfypVMInUwr+3eBmZR4VLlx
-	 3NiGG1vgqkvtFoWDbQ/sA0i5AKsp5MIjhl37v59sFtLCmzP/WVQEaGHL0DL+VvNYsxw==
+	t=1796254416;
+	b=Zgjcm4Hz3JB/udDuLF+PrdW1AxdIIlEbyBPc16SecpcDD+8effq9qo7NeUjy4PTVQElZ
+	 E0VWpbje5rzPFLsgxxnZ97PA/WdbaBSRT/+dqELCBIfdcNPEptbu+r+oWs1hV7nyPxkXy
+	 Q/Cii4aQNrhLu4/cXOGs0lf9vH/SGgh6BZ9NntOs1hrIOhhaBCq6nWQUqJskBNCRnmX2L
+	 q6nxOLv2L5Js2HI4NtSOMgUhMoazV2KnKLfnzYiOYeTr1D0IZEKdCRYDDHnyVlWqUebsh
+	 t3i0jyD7CRvOnMcHRKSvdtP7+k+IaWJYbeHcKHt8CkSBtULNaNIUe4BttzxFTom3eRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254420;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3Nz4yUkDDlqG2QvIC/OxY6inFPbe2kR1rA0yIXwWc6I=;
-	b=TwNUCsxv3dD768A5gj9NC/O9fqMnfj4RRc1bNuJihN/nN9964b9ckqoU0R0G/VZAU4SO
-	 /iP9X7uaS8jO0NOfLt9p5FetnjqfqwanSZN6Lt7LPf/dJ0VHv4AK3of+gbAIVbdxS+uvw
-	 go2Te7lUrP/QFPA6B7HANCX8t0NI/6Gof2QdHyEDW1a/5C0En9m4FMn4WCuQRix61ZoH6
-	 +wm5RFYbD8n6ffImA/yBTRWc/BzrbwK15zk+DXYlX0KZb63z50EcPXsERqaCnT+5KIg3B
-	 ho52ceVyk5ALm2rd5633pZllXL6kKEd6nOJS1/UFUU5D9MEO8rMOH7J99kmjMD1BfAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254416;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AkdbwdoNeH2bBUAbERS02AKaUENVeK0Gq9m5XvCyT6I=;
+	b=ZcFfdR5PJugMdHT+8Z2DEWeGC/SOmvSdmqVFlfG6aGNDhmMfdmVgh78bAryvXTpqiJLP
+	 Bk8pIR5cMNv/dvbP0L9y1bJAfOZGsw1MSxsk3/crEXyKcqF0RnoAnSA5+G3sZirNieV10
+	 kjPPsORBNHRcaNge9NhTcgLI4B373LEqpdxMMih4MjJs2BKWYtwuT1+LhM7hbN6/ET3gM
+	 e6b8neNLqjurFIS7dh0y1i8FUpxhe3trUD4pm2RLTSUI0myi4p6Mh9N+D8t+s4QXiae34
+	 WNF4XYGWQWqZfbXLPMdtVTxpV6FYfOGXRDbFypku6B987mWUzuqjRs6p4TzmN0Yp2Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIIVXlk8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=De4EF61o;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C7F606A6AD;
-	Wed,  2 Dec 2026 23:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1152960A3813
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1152960A3813
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIIVXlk8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0304F1F00A26;
-	Wed,  2 Dec 2026 23:33:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796254419;
-	bh=3Nz4yUkDDlqG2QvIC/OxY6inFPbe2kR1rA0yIXwWc6I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TIIVXlk82BuxSKDyIuChAjvJR/7i0ueut3WQlFShFv5m3iULP1Tv5Rvfl6+l0JscL
-	 kjIYv3i3Ut6oElVgb91prIydIOXCkEOVcplz4pucUesNUfQ9tsFxxEcpMcFgf4sQCC
-	 4P62D9MZo4tBRbq/C7F186yLi4j+Fhd7H3roFo2Nt/40AIG8VZgeZzR34GKCFbFp4F
-	 ZoZbp754lCkOjX40DLe3nHSw5t3GQkDWZmjF+6Q296FCuyZUjEmn8nw31Y+aT5dmqI
-	 t39AHtG8x9P73OJPy7feDNe/54hdkYBxBijOvo3JGPwHjwpk08/yEuiQ3njuVy36gU
-	 JExtGC3f64I4w==
-Date: Wed, 2 Dec 2026 17:33:36 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org, 
-	Raj Aryan <raryan@qti.qualcomm.com>
-Subject: Re: [PATCH v2 1/2] soc: qcom: pmic_glink: Add RTC client support
-Message-ID: <axCpIsH-ZPlcZHt4@zenbook>
-References: <20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com>
- <20261103-rtc-glink-cleanup-v2-1-895eb6e8d890@qti.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=De4EF61o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796254416; x=1827790416;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=AkdbwdoNeH2bBUAbERS02AKaUENVeK0Gq9m5XvCyT6I=;
+  b=De4EF61oJ8UD6WgfPSDyQezTACna44lPr8Z5F+KzHR+DPc2m5/5RSwl9
+   0gT/fLpZovgBpIpCALaiYT1Y7Wf0RrBq4P7dAC6aBMmQrU9bw97DvKGm/
+   WFDHbZ6FdZE8MmUrhOxKr9N4iTQxwEmx84Dg+iAsz9TzwfJyyP1ImkSg4
+   OulPcHQVT/n0OUl/CnJuYqn57NquidzymvCvjc5cB9P3X+51X+6RZKtdA
+   l6ll6CZKeQSIpqMlp6yZv6vEntSQFTMf0U5fTQi06KEePNjwTi6N/6T0y
+   t+bUcNqMhsn1gGfEDoitLkV5MRBym4l8+UcEvYuRUR3hOK3UNhDQJvO1h
+   w==;
+X-CSE-ConnectionGUID: kCkkZZUWRZ61Laj8c8gI/Q==
+X-CSE-MsgGUID: CK5efZ9YRzqgTk075xtcPA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203226"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5203226"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
+X-CSE-ConnectionGUID: HweV8h+sTAGvrvtH4XVzCQ==
+X-CSE-MsgGUID: ixm+FWSbRXedumooK3TjyA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13484087"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:29 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: Carlos Santa <carlos.santa@intel.com>,
+	Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v5 22/36] drm/xe: Add defrag profiling tracepoints
+Date: Wed,  2 Dec 2026 15:33:09 -0800
+Message-Id: <20261202233323.3743190-23-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,173 +91,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261103-rtc-glink-cleanup-v2-1-895eb6e8d890@qti.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 03, 2026 at 04:12:17AM +0530, Kamal Wadhwa wrote:
-> On some Qualcomm targets like Hamoa and Glymur, PMIC RTC is only reachable over
-> the GLINK interface,
+Add two tracepoints to profile the page defragmentation worker:
 
-The fact being described here isn't true, we can read the RTC just fine.
+ - xe_bo_defrag_worker: emitted on worker entry and exit with the
+   bytes processed in the run.
+ - xe_bo_defrag_one: emitted per BO with the run budget, the prealloc
+   fill ratio (got/want) and the lock-held, lock-wait and prealloc
+   durations, plus the bytes consumed and the result.
 
-> so add a new RTC auxiliary device ("rtc-glink") to let the
-> new RTC glink driver bind against it, mirroring the existing
-> altmode/UCSI/power-supply clients.
-> 
-> Also add pmic_glink_client_unregister() so the RTC aux client can detach from the
-> clients list before unregistering the RTC in order to avoid use-after-free issue
-> in a scenario when an alarm IRQ is received during teardown.
-> 
+These break down the cost of a defrag attempt into its locked vs
+unlocked phases, making it possible to confirm that the expensive
+beneficial-order allocation and cpu cache mode change happen outside
+the BO dma-resv lock and that the residual lock-held time is copy-bound
+(with the tail dominated by lock-wait behind active rendering).
 
-This wouldn't hurt to be a commit on its own.
+v4:
+ - Drop count from trace point
+ - Add phase 1 to lockwait_us (Niranjana)
+v5:
+ - Reword commit (Sashiko)
+ - Use pp.count rather than used (Sashiko)
+ - Record prealloc_ns regardless of failure (Sashiko)
 
-> Enable the RTC client on Glymur and Hamoa/X1E80100 variants, as only those
-> currently support this RTC client from the firmware side.
-> 
+Cc: Carlos Santa <carlos.santa@intel.com>
+Cc: Ryan Neph <ryanneph@google.com>
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+---
+ drivers/gpu/drm/xe/xe_bo.c       | 18 +++++++++-
+ drivers/gpu/drm/xe/xe_trace_bo.h | 56 ++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+), 1 deletion(-)
 
-This paragraph looks clumsy, if you make the premise clearer above the
-thing you're trying to say here will be obvious to the reader.
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index f3ce4e7ed98d..bf8078635932 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1515,7 +1515,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 	struct ttm_placement placement;
+ 	struct ttm_place place;
+ 	enum ttm_caching tt_caching;
+-	unsigned int order, want = 0;
++	unsigned int order, want = 0, got = 0;
++	u64 lock_ns = 0, prealloc_ns = 0, lockwait_ns = 0;
++	ktime_t t0;
+ 	int ret = 0;
+ 
+ 	*consumed = 0;
+@@ -1527,7 +1529,9 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 	 * the run's byte budget. Then drop the lock so the high-order, possibly
+ 	 * reclaim/compaction stalling allocations happen unlocked.
+ 	 */
++	t0 = ktime_get();
+ 	xe_bo_lock(bo, false);
++	lockwait_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
+ 	if (!xe_bo_needs_defrag(bo)) {
+ 		xe_bo_defrag_remove(bo);
+ 		xe_bo_unlock(bo);
+@@ -1556,7 +1560,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 	xe_bo_unlock(bo);
+ 
+ 	/* Phase 2: preallocate outside the lock; */
++	t0 = ktime_get();
+ 	ret = ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
++	prealloc_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
++	got = pp.count;
+ 	if (ret || !pp.count) {
+ 		ret = ret ?: -ENOMEM;
+ 		xe_gt_stats_incr(xe_root_mmio_gt(xe),
+@@ -1567,7 +1574,10 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 	/*
+ 	 * Phase 3: re-take the lock, re-check, and validate using the prealloc.
+ 	 */
++	t0 = ktime_get();
+ 	xe_bo_lock(bo, false);
++	lockwait_ns += ktime_to_ns(ktime_sub(ktime_get(), t0));
++	t0 = ktime_get();
+ 
+ 	if (!xe_bo_needs_defrag(bo)) {
+ 		xe_bo_defrag_remove(bo);
+@@ -1630,9 +1640,12 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+ 
+ unlock:
+ 	xe_bo_unlock(bo);
++	lock_ns = ktime_to_ns(ktime_sub(ktime_get(), t0));
+ out_err:
+ 	ttm_pool_prealloc_fini(pool, &pp);
+ out:
++	trace_xe_bo_defrag_one(bo, budget, want, got, lock_ns, prealloc_ns,
++			       lockwait_ns, *consumed, ret);
+ 	return ret;
+ }
+ 
+@@ -1660,6 +1673,8 @@ static void xe_bo_defrag_worker(struct work_struct *w)
+ 		return;
+ 	}
+ 
++	trace_xe_bo_defrag_worker(xe, 0, true);
++
+ 	/*
+ 	 * Process at most XE_BO_DEFRAG_SIZE_LIMIT bytes of newly (re)allocated
+ 	 * backing per run rather than draining the whole list in one go. Only
+@@ -1762,6 +1777,7 @@ static void xe_bo_defrag_worker(struct work_struct *w)
+ 
+ 	xe_pm_runtime_put(xe);
+ 	drm_dev_exit(idx);
++	trace_xe_bo_defrag_worker(xe, defrag_bytes, false);
+ }
+ 
+ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+diff --git a/drivers/gpu/drm/xe/xe_trace_bo.h b/drivers/gpu/drm/xe/xe_trace_bo.h
+index 36fc7eb65882..e21aa96d9d6f 100644
+--- a/drivers/gpu/drm/xe/xe_trace_bo.h
++++ b/drivers/gpu/drm/xe/xe_trace_bo.h
+@@ -90,6 +90,62 @@ TRACE_EVENT(xe_bo_move,
+ 		      __get_str(new_placement_name), __get_str(device_id))
+ );
+ 
++TRACE_EVENT(xe_bo_defrag_worker,
++	    TP_PROTO(struct xe_device *xe, u64 defrag_bytes, bool enter),
++	    TP_ARGS(xe, defrag_bytes, enter),
++	    TP_STRUCT__entry(
++		     __string(dev, dev_name(xe->drm.dev))
++		     __field(u64, defrag_bytes)
++		     __field(bool, enter)
++		     ),
++	    TP_fast_assign(
++		   __assign_str(dev);
++		   __entry->defrag_bytes = defrag_bytes;
++		   __entry->enter = enter;
++		   ),
++	    TP_printk("dev=%s %s defrag_bytes=%llu",
++		      __get_str(dev), __entry->enter ? "enter" : "exit",
++		      __entry->defrag_bytes)
++);
++
++TRACE_EVENT(xe_bo_defrag_one,
++	    TP_PROTO(struct xe_bo *bo, u64 budget, unsigned int prealloc_want,
++		     unsigned int prealloc_got, u64 lock_ns, u64 prealloc_ns,
++		     u64 lockwait_ns, u64 consumed, int ret),
++	    TP_ARGS(bo, budget, prealloc_want, prealloc_got, lock_ns,
++		    prealloc_ns, lockwait_ns, consumed, ret),
++	    TP_STRUCT__entry(
++		     __string(dev, __dev_name_bo(bo))
++		     __field(size_t, size)
++		     __field(u64, budget)
++		     __field(unsigned int, prealloc_want)
++		     __field(unsigned int, prealloc_got)
++		     __field(u64, lock_us)
++		     __field(u64, prealloc_us)
++		     __field(u64, lockwait_us)
++		     __field(u64, consumed)
++		     __field(int, ret)
++		     ),
++	    TP_fast_assign(
++		   __assign_str(dev);
++		   __entry->size = xe_bo_size(bo);
++		   __entry->budget = budget;
++		   __entry->prealloc_want = prealloc_want;
++		   __entry->prealloc_got = prealloc_got;
++		   __entry->lock_us = div_u64(lock_ns, 1000);
++		   __entry->prealloc_us = div_u64(prealloc_ns, 1000);
++		   __entry->lockwait_us = div_u64(lockwait_ns, 1000);
++		   __entry->consumed = consumed;
++		   __entry->ret = ret;
++		   ),
++	    TP_printk("dev=%s size=%zu budget=%llu prealloc=%u/%u lock_us=%llu lockwait_us=%llu prealloc_us=%llu consumed=%llu ret=%d",
++		      __get_str(dev), __entry->size, __entry->budget,
++		      __entry->prealloc_got, __entry->prealloc_want,
++		      __entry->lock_us, __entry->lockwait_us,
++		      __entry->prealloc_us, __entry->consumed,
++		      __entry->ret)
++);
++
+ DECLARE_EVENT_CLASS(xe_vma,
+ 		    TP_PROTO(struct xe_vma *vma),
+ 		    TP_ARGS(vma),
+-- 
+2.34.1
 
-> Assisted-by: Claude:claude-sonnet-5
-
-Since July this was supposed to be Assisted-by: LLM and since October
-this line should be dropped entirely.
-
-> Signed-off-by: Raj Aryan <raryan@qti.qualcomm.com>
-
-That means Raj should be author/From - but you are, so the S-o-b chain
-is broken.
-
-> Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> ---
->  drivers/soc/qcom/pmic_glink.c       | 43 ++++++++++++++++++++++++++++++++++++-
->  include/linux/soc/qcom/pmic_glink.h |  1 +
->  2 files changed, 43 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-> index 84fd0c82c0c4..8af6f4a65e61 100644
-> --- a/drivers/soc/qcom/pmic_glink.c
-> +++ b/drivers/soc/qcom/pmic_glink.c
-> @@ -21,6 +21,7 @@ enum {
->  	PMIC_GLINK_CLIENT_BATT = 0,
->  	PMIC_GLINK_CLIENT_ALTMODE,
->  	PMIC_GLINK_CLIENT_UCSI,
-> +	PMIC_GLINK_CLIENT_RTC,
->  };
->  
->  struct pmic_glink_data {
-> @@ -40,6 +41,7 @@ struct pmic_glink {
->  	struct auxiliary_device altmode_aux;
->  	struct auxiliary_device ps_aux;
->  	struct auxiliary_device ucsi_aux;
-> +	struct auxiliary_device rtc_aux;
-
-The order here has no technical relevance and the other entires are
-sorted alphabetically, please do the same.
-
-Regards,
-Bjorn
-
->  
->  	/* serializing client_state and pdr_state updates */
->  	struct mutex state_lock;
-> @@ -118,6 +120,17 @@ void pmic_glink_client_register(struct pmic_glink_client *client)
->  }
->  EXPORT_SYMBOL_GPL(pmic_glink_client_register);
->  
-> +void pmic_glink_client_unregister(struct pmic_glink_client *client)
-> +{
-> +	struct pmic_glink *pg = client->pg;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&pg->client_lock, flags);
-> +	list_del_init(&client->node);
-> +	spin_unlock_irqrestore(&pg->client_lock, flags);
-> +}
-> +EXPORT_SYMBOL_GPL(pmic_glink_client_unregister);
-> +
->  int pmic_glink_send(struct pmic_glink_client *client, void *data, size_t len)
->  {
->  	struct pmic_glink *pg = client->pg;
-> @@ -342,6 +355,12 @@ static int pmic_glink_probe(struct platform_device *pdev)
->  			goto out_release_altmode_aux;
->  	}
->  
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC)) {
-> +		ret = pmic_glink_add_aux_device(pg, &pg->rtc_aux, "rtc-glink");
-> +		if (ret)
-> +			goto out_release_ps_aux;
-> +	}
-> +
->  	if (pg->data->charger_pdr_service_name && pg->data->charger_pdr_service_path) {
->  		service = pdr_add_lookup(pg->pdr, pg->data->charger_pdr_service_name,
->  					 pg->data->charger_pdr_service_path);
-> @@ -359,6 +378,9 @@ static int pmic_glink_probe(struct platform_device *pdev)
->  	return 0;
->  
->  out_release_aux_devices:
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC))
-> +		pmic_glink_del_aux_device(pg, &pg->rtc_aux);
-> +out_release_ps_aux:
->  	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_BATT))
->  		pmic_glink_del_aux_device(pg, &pg->ps_aux);
->  out_release_altmode_aux:
-> @@ -385,11 +407,20 @@ static void pmic_glink_remove(struct platform_device *pdev)
->  		pmic_glink_del_aux_device(pg, &pg->altmode_aux);
->  	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_UCSI))
->  		pmic_glink_del_aux_device(pg, &pg->ucsi_aux);
-> +	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_RTC))
-> +		pmic_glink_del_aux_device(pg, &pg->rtc_aux);
->  
->  	guard(mutex)(&__pmic_glink_lock);
->  	__pmic_glink = NULL;
->  }
->  
-> +static const struct pmic_glink_data pmic_glink_glymur_data = {
-> +	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
-> +		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> +		       BIT(PMIC_GLINK_CLIENT_UCSI) |
-> +		       BIT(PMIC_GLINK_CLIENT_RTC),
-> +};
-> +
->  static const struct pmic_glink_data pmic_glink_adsp_data = {
->  	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
->  		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> @@ -404,10 +435,20 @@ static const struct pmic_glink_data pmic_glink_soccp_data = {
->  		       BIT(PMIC_GLINK_CLIENT_UCSI),
->  };
->  
-> +static const struct pmic_glink_data pmic_glink_x1e80100_data = {
-> +	.client_mask = BIT(PMIC_GLINK_CLIENT_BATT) |
-> +		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-> +		       BIT(PMIC_GLINK_CLIENT_UCSI) |
-> +		       BIT(PMIC_GLINK_CLIENT_RTC),
-> +	.charger_pdr_service_name = "tms/servreg",
-> +	.charger_pdr_service_path = "msm/adsp/charger_pd",
-> +};
-> +
->  static const struct of_device_id pmic_glink_of_match[] = {
-> -	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_soccp_data },
-> +	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_glymur_data },
->  	{ .compatible = "qcom,kaanapali-pmic-glink", .data = &pmic_glink_soccp_data },
->  	{ .compatible = "qcom,pmic-glink", .data = &pmic_glink_adsp_data },
-> +	{ .compatible = "qcom,x1e80100-pmic-glink", .data = &pmic_glink_x1e80100_data },
->  	{}
->  };
->  MODULE_DEVICE_TABLE(of, pmic_glink_of_match);
-> diff --git a/include/linux/soc/qcom/pmic_glink.h b/include/linux/soc/qcom/pmic_glink.h
-> index 7cddf1027752..c78dc7a8c99e 100644
-> --- a/include/linux/soc/qcom/pmic_glink.h
-> +++ b/include/linux/soc/qcom/pmic_glink.h
-> @@ -29,5 +29,6 @@ struct pmic_glink_client *devm_pmic_glink_client_alloc(struct device *dev,
->  						       void (*pdr)(void *, int),
->  						       void *priv);
->  void pmic_glink_client_register(struct pmic_glink_client *client);
-> +void pmic_glink_client_unregister(struct pmic_glink_client *client);
->  
->  #endif
-> 
-> -- 
-> 2.43.0
-> 
