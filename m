@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207044;
-	b=SW7U4Be51U4JwEPDIYD9hga9CtbKRtHyd/Cj5I5kRCitmeV6OZTzABNXMXA4f/pX2p2h
-	 3fn8mBmUlmBw16w4MMUgzEchoXZx+qejv/8P4Wms3J1GhWBjP1WbOULKMciTbs3sd6eQx
-	 VxCFM6OXqKejBFJizxzIh2ORpg0prIcw3PlHQJbpO/vyNC69wPEgrKVYBscO1feJQCGVW
-	 4KnkBl1x9vj2q/6aiV6ofT/XPBdErdCQyHpGrxo+xftm3+9DUPRXo2mt2JoBgN/9HhGhl
-	 r+UNTMYK4UxazUzNpBxvmCGWCidd1kBObtg+MducWXPReYokVb9MBdaEqOpcudmTEuA==
+	t=1796207041;
+	b=Rnt/H3Rd+USDLhjvw1/ygcBdSqTg7MLzZs+2Ux1x4JmKE49/Dy/zLgtkbehxf/Cjr0dY
+	 V91D9rc9rVAknor51iQGwckOkF5S07ZVQfCCo/2c1EZQz5WgSlkgh8wkTNGmRh6XJVBDI
+	 frm/TG710j1iwEsI/6Yyb0LoALa4iMlM6YkE5LgyX+w4FQF3fk+uOGWCmBBbjf1SGAp6s
+	 xCdGJMudmP7i4xvFuX0iwDKjWcbevLAl+rB2/hRbaPWB0wPFODWrRDKdo0vuMwUF3c/61
+	 KeiNmb7FXZlnMye35+Zk2jLEqU9wqHjKClPB3GlTFUwgZxWtNkmWWGGgi3oBL3bTRng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207044;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=SCb+519NbNIavEwoVKKWjj31NqUakAoeq58286xiQ+A=;
-	b=E9cqfr4xqE1yH0q2I68MZ17YxRYGvZQewubjmFwSniTwCO2i3VScdTn4co0e6eDddC/s
-	 /O0gK4aZCaNKVdZ1ZhEkE7AtRwMWOm5SaiejCvdeMMj6cxdyxzQy1Cb+zvwXmrZnxT0wm
-	 pwKHW1+0kkx1j7p/NrPrSyyrc1HYdUYqu8uc4Veb4AMX13jrTTqvbbgIjLlYV7RW6+Ryi
-	 Hz4NAJr/F2XzLEhxApS7SUH+LqMUjYhmbPTA7VG07hvTNe/lOBmj3A+QE5cbmP2stSenM
-	 ZOf0lh1gJgOEMXz2emuiBYucWWcJBnID8ta8mv+dAHM4sAM+bScrF0s5OWOnKIdelGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207041;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+	b=Eyr8OQAMhG7osLnpgJyRfJM69KUWG5yuoMUy5J6ZcQzl0kmjo73DRLmNMq0my0doU1o3
+	 o9Bbe6KpInKfR6Qvu3BP12KYVk60DrZGP26DuNNLPq3PU+zSf1tEPRMqvptQplcsbqXSE
+	 nOm99Fxc8TN3o0UvjyrthKI32GkPAIAh55MjHUSkOO9927Ui8J4SC5d6mWtgQJ+eaRwyN
+	 i2HOWKTtHH4kuE8OJSm8gDGQBCZgAAkUIugMGyGdy3PF5u2ZPfxFeMpTbRP1KJV2m+DQH
+	 2o/V4WUB10ksbP+jLv5k+OmsGMIyiSVOPAToZtfWrDRHwSnk1IoGJCKUXLgCkSWPaQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRHEiUyq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328D7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:24:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRHEiUyq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F66E1F0089F;
-	Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207043;
-	bh=SCb+519NbNIavEwoVKKWjj31NqUakAoeq58286xiQ+A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fRHEiUyqI77qetPkxX6vOj3KzjDV8NcKVYy0El+LUERHhXGVkPIrw1Hhp7QrCg2eb
-	 3BSufFiRbFEVNoTkgBLTFbUEymZtKzjuQeBIZlpQJNJS73DFho1jfCjkL7QXmy4vyE
-	 z+yxyEF+Qwmw+yygKcdM6/WxKMbjxBz3mVz8XszUagzxrspVHSjMwTsIIdY26ru2/J
-	 C2ZLqtkzuZuuVE7WeY7J2tKEd5XGhXBw0Nq1HaqUZwB76LViRWnxwinZbURr9RTs5P
-	 NiapRDsycl/WjQlg0og1KWhuFXRASjOhDV1xlpw+1FseoXQVFKnO+4WAQZfJG2WP2n
-	 aLeXtxmIAmkJg==
-Date: Wed, 2 Dec 2026 10:23:58 +0000
-From: Lee Jones <lee@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
-	Danilo Krummrich <dakr@kernel.org>, David Fries <David@fries.net>,
-	Evgeniy Polyakov <zbr@ioremap.net>, franm@hrz.tu-chemnitz.de,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Markus Franke <franke.m@sebakmt.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Thomas Bogendoerfer <tbogendoerfer@suse.de>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH 0/6] w1: Fix Critical and High issues reported by Sashiko
-Message-ID: <20261202102358.GR90630@joneslee-mac.roam.internal>
-References: <cover.1796204137.git.lee@kernel.org>
- <2026120229-synthetic-goliath-cd65@gregkh>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDC3606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DDC3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8634b4bb1f7so5905086a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:24:01 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207040; x=1796811840;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+        b=z+El4w6D8iCjfK3T2i0mm26fuPrMD7HM01/cScYkre4kVgn85MDAjjUezng6yMsnNd
+         eCoV11WllUr397WouHtCmYCUwcuBpOAJlZodHlc4GyL5mFRvKM2hyKHbiZWkZMevp3l2
+         jtqkHVSXtuhEaBtmz8LjHuPWqyp9MrwC09WP7ntp76Ejjt7TJEVxZtrzt3967jBRzuWs
+         1XkZADfhTFF/u6iwoN/zmpqNS9cwaamRNQlVru7mWdJAJs4rE28VTJfgS3WU/UMZVhdo
+         L1MYvTKx+KJEW7YX+1WpkJqUnAA6s2UJpix6kSKF2Od/oK1QGGpjNHhArYsP076fqMwN
+         hjnA==
+X-Forwarded-Encrypted: i=1; AL+hErGCRFi4N7gFLnZIUL2Bq/NKB9O3d+FyJCJLBZR3HEz8BZWa79inGzQuBCOFu/bLnWmtpsZlySygpHibeBo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PQf3zUvpeVfIqSIX912k4nH5/3VSEHdIvHihYLovPNDpR314s
+	qDLq0oCQgOZdrWSYu9SGsG7MFd8BP+ltyD6dsE/3kFvfXkCDdC07KIqAwbHZ6ZI+cZ95euUi2v8
+	6MdAlEaZKjJTIpVr+WQY7yMRHoK0pxgw3te/SWXPuf+npM91zvZv02Xqyrto=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,61 +58,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120229-synthetic-goliath-cd65@gregkh>
+X-Received: by 2002:a05:6808:c211:b0:573:6ee8:23b0 with SMTP id
+ 5614622812f47-57a0ac32adbmr38884820b6e.34.1796207040577; Wed, 02 Dec 2026
+ 02:24:00 -0800 (PST)
+Date: Wed, 02 Dec 2026 02:24:00 -0800
+In-Reply-To: <20261126015731.3254689-1-zhanxusheng1024@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ff1c0.8744ccba.1c9cf9.004e.GAE@google.com>
+Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot+ci479ec1d02aa4b42b@syzkaller.appspotmail.com>
+To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
+	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 02 Dec 2026, Greg Kroah-Hartman wrote:
+syzbot ci has tested the following series
 
-> On Wed, Dec 02, 2026 at 09:36:42AM +0000, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> > This series addresses all open Critical and High severity reports in
-> > the 1-Wire (w1) subsystem.  It is based on v7.4-rc4 as it builds on
-> > the w1 locking fixes merged in char-misc-7.4-rc4.  It fixes a slave
-> > device lifetime use-after-free, a kthread teardown / netlink race, an
-> > uninitialised heap leak and byte-count truncation in block reads,
-> > unlocked w1_masters removal traversal, a runtime crccheck NULL pointer
-> > dereference, and an unbounded MMIO polling loop.
-> > 
-> > Cc: Bjorn Helgaas <bhelgaas@google.com>
-> > Cc: Danilo Krummrich <dakr@kernel.org>
-> > Cc: David Fries <David@Fries.net>
-> > Cc: Evgeniy Polyakov <zbr@ioremap.net>
-> > Cc: franm@hrz.tu-chemnitz.de
-> > Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> > Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> > Cc: Markus Franke <franke.m@sebakmt.com>
-> > Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-> > Cc: Thomas Bogendoerfer <tbogendoerfer@suse.de>
-> > Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
-> > 
-> > Lee Jones (6):
-> >   w1: Free slave structure in w1_slave_release()
-> >   w1: Synchronise thread teardown with netlink callbacks
-> >   w1: Return actual bytes read from w1_read_block() and rw_read()
-> >   w1: Protect w1_masters traversal with w1_mlock during removal
-> >   w1: ds28e04: Always allocate family data to avoid NULL dereference
-> >   w1: sgi: Add timeout to sgi_w1_wait() polling loop
-> > 
-> >  drivers/w1/masters/ds2490.c    |  2 +-
-> >  drivers/w1/masters/sgi_w1.c    |  9 ++++++---
-> >  drivers/w1/slaves/w1_ds28e04.c | 18 +++++++----------
-> >  drivers/w1/w1.c                | 35 +++++++++++++++++++++-------------
-> >  drivers/w1/w1_int.c            | 16 +++++++++++-----
-> >  drivers/w1/w1_io.c             |  7 +++++--
-> >  drivers/w1/w1_netlink.c        |  9 +++++++--
-> >  include/linux/w1.h             |  4 ++--
-> >  8 files changed, 61 insertions(+), 39 deletions(-)
-> 
-> Krzysztof, if you ack these, I can take them directly if they look good
-> to you.
-> 
-> "Odd" that the "other" AI model didn't find these issues before, I guess
-> different models "know" different things...
+[v11] ntfs: trim the sizes after a short write
+https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
+* [PATCH v11] ntfs: trim the sizes after a short write
 
-These were reported by Sashiko.  What is the "other" one?
+and found the following issue:
+WARNING in iomap_iter
 
--- 
-Lee Jones
+Full report is available here:
+https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+
+***
+
+WARNING in iomap_iter
+
+tree:      torvalds
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
+syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
+
+------------[ cut here ]------------
+iter->iomap.offset + iter->iomap.length <= iter->pos
+WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
+WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
+Modules linked in:
+CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
+RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
+RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
+RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
+RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
+R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
+R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
+FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+ ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+ read_pages+0x193/0x5a0 mm/readahead.c:174
+ page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+ do_async_mmap_readahead mm/filemap.c:3507 [inline]
+ filemap_fault+0x606/0x12c0 mm/filemap.c:3606
+ __do_fault+0x138/0x2a0 mm/memory.c:5693
+ do_cow_fault mm/memory.c:6174 [inline]
+ do_fault mm/memory.c:6280 [inline]
+ do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+ handle_pte_fault mm/memory.c:6697 [inline]
+ __handle_mm_fault mm/memory.c:6849 [inline]
+ handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+ faultin_page mm/gup.c:1140 [inline]
+ __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+ populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+ __mm_populate+0x25f/0x390 mm/gup.c:1981
+ mm_populate include/linux/mm.h:4513 [inline]
+ vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+ ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8c107a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
+RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
+R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
