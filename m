@@ -1,109 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229685;
-	b=rs8lr76gnJ1CVpxxdw8hs0NPyxKSf4wAfVQ42LucM5VVXPVCl1z2JUCEsGYQO66XAe0z
-	 eW7nApddIJLpq0FGdJqpjKFYWq6TbT+bJHb5Fqtm/IASnTTAm0T3iE1ZKexcCXnrUBL/Q
-	 LFylkq28hH5qs+mN78Ei3w9sCHqSQBDwUiXW7DdFxqlyYpo/9101C2Ne9W/nNy3uLSZDz
-	 zK5M6sw7h+rT4ZYh2lIUAkMcPNVU0Gn1gOIarfeO9KlqMIs69CADE3I5NJ6Jo/r9PIyBb
-	 EqmmFEtotKZPb+cCRwyw4saueOPfVM4+7yneRbVTVbFs5N6VZ/wCRDwFj4x7d5MBwdA==
+	t=1796229694;
+	b=MSLAJ0iqShRMxYlNW2fayjrQz6dAjKXZHUawOGOAV3QnwB/oMFl9PEPOt0dsHCrZJ5VL
+	 //yIthd4SuOKLYAPl7LE14jIOFBZv7w5wX52we1zMKLSgo6nnb9fQ784QspbSJYE0Nq/8
+	 VN59Sc2MotXzZCVY8fLimnhVn6qv86iOtw/vNkWU6Qlds4uXlGEv5TIU2VRlh27yv+It/
+	 9s0W4tt0Su8/Ond0yYkAo16f80xWHXTUHr21evayP5CV1FCFD2ALlfQ456AdnSPtry/lE
+	 wNxQgSi6Kf2hm8SpNxbxf8TBdvYropeNIfJH+sjF1fAxaohlJzyXLr+niTv5fhGW1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229685;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=XxOvf7y9flLdULPOAuOQNc8J509y7t6z4S6snaB7xGzQ8CpfBxBQXxZwwfU/r/b845Fk
-	 Iy2RoJqaSUTqs8JximiGcS3aTks/6IBBz2ryP996CVin2jwtKlxXBA48llvsfRREffzFW
-	 68mRrY388mD69ZrEhb+eGBV3WXiOzlAyZHXsT0LRul7qT7Ev3A9wR8sORtgGzBwXsNy4f
-	 kCecQ+aYZEKIFDwdGpW1D+8EENAx6Z0zEZoxT6+8vqT/8H6uRzs2014Rbgchzep2R2jLD
-	 qKgE19ITS+NgHpSFvq1h5zTZtCLTWb4jsIIeCvGEUtT2f5GVn9CF3DYK1iYlNVs1l2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229694;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	b=SiEomqDN6sYroltXButT6E8pyMMe9yGQvJaOB1gOdMNHhIT2+okAiPPdrOqxtSNL44qj
+	 hypN/Qpf3J2QG+ldQna0itoVWO0mtY+XfdixWtopSXYf3nUUVAYzsP+yBkCOUTY9kHeEJ
+	 tATXAlW9rPwBAd4MN2Tb++EBVgtnYOpzTTBApuLpg9p8VSqsksQWrjOXI2ygHb25KsQwH
+	 OZcsaEFAQiI5VPvFCYE/4FIbCqHegrD6kvtBrtY2847QFNkMIb1doUR8r6iZVCn2050EY
+	 6m1HOYplrgRq8fJOQ3LujWlx9+Iju+rNM0txeZduWD/TSDpTmcjVyyQdEzTasmzymsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E0EF606A689;
-	Wed,  2 Dec 2026 16:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E0EF606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7995606A31A;
+	Wed,  2 Dec 2026 16:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=2Z5SXAS+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=REhqYGXn
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 19EE63376C;
-	Wed,  2 Dec 2026 16:41:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229683; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=2Z5SXAS+2aSO2e1Qq1kGQV8xVdi2lU8YEex5seV4AkJoDJSv76yzaMSOKPzJwihzxVGSpH
-	wZfvC0Q5P3R6WXfyt6KmqU99mqePLxBFkQM+PDWdX3DBjfFnIxS8TX7SZFXpYRMpjZVucq
-	vwkut+z7fQXWzhbfsCSFwrW8S09OveU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229683;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=REhqYGXnzBa2swlWG1miVazrnthjVZ1unU2ZTJvQE+/qJPL9BfdeIc6l7W5ZQsjYZKgWmD
-	m6fBAdiDYOsbl/DQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229683; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=2Z5SXAS+2aSO2e1Qq1kGQV8xVdi2lU8YEex5seV4AkJoDJSv76yzaMSOKPzJwihzxVGSpH
-	wZfvC0Q5P3R6WXfyt6KmqU99mqePLxBFkQM+PDWdX3DBjfFnIxS8TX7SZFXpYRMpjZVucq
-	vwkut+z7fQXWzhbfsCSFwrW8S09OveU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229683;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=m45bCylJvh8byNWaUils40HamNQMDvL1R6yAxfU02Fg=;
-	b=REhqYGXnzBa2swlWG1miVazrnthjVZ1unU2ZTJvQE+/qJPL9BfdeIc6l7W5ZQsjYZKgWmD
-	m6fBAdiDYOsbl/DQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B7E7F13505;
-	Wed,  2 Dec 2026 16:41:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id OszRIjJKEGuhawAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:41:22 +0000
-Date: Wed, 02 Dec 2026 17:41:22 +0100
-Message-ID: <874icvws7h.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Stefan Binding <sbinding@opensource.cirrus.com>
-Cc: Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: Re: [PATCH v2 0/7] Fixes and improvements in CS35L41 HDA driver for System Suspend/Resume
-In-Reply-To: <20261125115124.9130-1-sbinding@opensource.cirrus.com>
-References: <20261125115124.9130-1-sbinding@opensource.cirrus.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFqbr4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40AB1F00893;
+	Wed,  2 Dec 2026 16:41:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229693;
+	bh=iDYpKlDUtrIRjdoz9TLmAhDG+b9d+SN+tsagbMa11VE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XFqbr4xVj2pg5nPG6onTFHYGwL3fB1Z7s8JFVoG6kxHQW9pnjlH2HPvd2dOl1dweq
+	 1joMgAXzsjSmsudHBmFV/mQ8UKCenlypcY7MnM5wuXMmDlj3Yk5O55hFjnwG9zKV6E
+	 euUwpPPs9EU4gWDc4PoNFXdKxpkatQnuQtskpqSdntdym+RhUA1XdJ4AzMK6h9BhsB
+	 gKYR1b7/D5JusNDR9Q1w6axVTuBBLNOzWkQ7C09Y+jxwiOfMEvBoccH02JYAqih+cu
+	 90B3q5I0olxf90VC54nMnJf9GvADthk1V7lkvqJ34ZbhrQceGsbpcYcoaJwRfJk7FD
+	 bOG/9dI7BcyPw==
+Date: Wed, 2 Dec 2026 10:41:30 -0600
+From: Rob Herring <robh@kernel.org>
+To: 1579567540@qq.com, Linus Walleij <linusw@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Elaine Zhang <zhangqing@rock-chips.com>, Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Wu <david.wu@rock-chips.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev, linux-gpio@vger.kernel.org,
+	netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-mmc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-phy@lists.infradead.org, linux-usb@vger.kernel.org
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
+Message-ID: <20261202164130.GA3326332-robh@kernel.org>
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,70 +91,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_DN_SOME(0.00)[]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
 
-On Wed, 25 Nov 2026 12:50:42 +0100,
-Stefan Binding wrote:
+On Thu, Oct 22, 2026 at 12:11:05AM +0800, Cunhao Lu via B4 Relay wrote:
+> From: Cunhao Lu <1579567540@qq.com>
 > 
-> A number of issues in system suspend and system resume have been reported
-> on the CS35L41 HDA driver. These patches fix some of the issues, as well
-> as improve the suspend/resume code in the driver.
+> Support RK3572 pinmux, bias, drive-strength, and Schmitt controls.
+> Enable input buffers during mux changes for the RGMII receive clocks.
 > 
-> The main issues resolved are:
-> - CS35L41 boot issues after system resume (on SPI systems using S4 hibernation)
-> - a deadlock during system suspend due to a race condition with the filesystem
-> 
-> Also included is a patch to prevent issues with IRQs during suspend/resume.
-> 
-> In addition, there are 3 patches which prepare the driver for these
-> improvements and fixes:
-> - ALSA: hda: cs35l41: Remove redundant lock_system_sleep() calls
-> - ALSA: hda: cs35l41: Unset irq if not used or configured
-> - ALSA: hda/cs35l41: Remove support for alternative firmware types
-> 
-> Changes since v1:
-> - Patch 2: Added Fixes tag requested by Sashiko
-> - Patch 4: Moved disable_irq call before suspend, and moved reset GPIO
->   toggle into resume_early, as requested by Sashiko
-> - Patch 7: ensure DSP is shutdown on bind failure, as requested by Sashiko
-> 
-> Stefan Binding (7):
->   ALSA: hda: cs35l41: Remove redundant lock_system_sleep() calls
->   ASoC: cs35l41: Prevent software reset when using SPI
->   ALSA: hda: cs35l41: Unset irq if not used or configured
->   ALSA: hda/cs35l41: Split System Suspend/Resume callbacks
->   ALSA: hda/cs35l41: Remove support for alternative firmware types
->   ALSA: hda/cs35l41: Store filenames of successfully loaded firmware and
->     tunings
->   ALSA: hda/cs35l41: rework how firmware requests are queued and flushed
->     to prevent races
-
-Shall I apply this series for now?  There was a review from Sashiko,
-and we can fix it later, too (if any).
+> Signed-off-by: Cunhao Lu <1579567540@qq.com>
+> ---
+>  drivers/pinctrl/pinctrl-rockchip.c | 230 ++++++++++++++++++++++++++++++++++++-
+>  drivers/pinctrl/pinctrl-rockchip.h |   1 +
+>  2 files changed, 230 insertions(+), 1 deletion(-)
 
 
-thanks,
+> @@ -4296,6 +4503,7 @@ static const struct pinconf_ops rockchip_pinconf_ops = {
+>  
+>  static const struct of_device_id rockchip_bank_match[] = {
+>  	{ .compatible = "rockchip,gpio-bank" },
+> +	{ .compatible = "rockchip,rk3572-gpio-bank" },
 
-Takashi
+This now warns as undocumented in linux-next because the GPIO binding 
+change has not been picked up.
+
+Rob
