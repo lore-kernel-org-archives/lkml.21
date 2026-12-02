@@ -1,96 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231158;
-	b=qPwp3b3ZeOk7Xx6HFip09X33RpMAKEUhbd6hpP03rEfV9/+HWaNxP9K4ibk+b+LqEv9o
-	 cs2HMN0hYGaPyDFlVRFBktMn49DtT3YYgpozGVbDkANYOngPo2ZB4mq3IrZG1s0DUIjBv
-	 2GcxUP4V3g8feQaRXr5RHqqirdF4MQfqJIRYw+7m4fAU1JNyzgNoqU0F+YJ6yyZCjzvzd
-	 Eis+pmIYT/i6TXeubw91j+80m9liXpDC3AWlO6GhgVJSDiEMbtnNjhIPlaySGDlSg16BO
-	 oFl4MguUIzQv4HN344Mbs6DDaXay/1/fGlglkCB00pQW8BEqmlVWMbwpaBdl2xw6iNw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231158;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HwFFyZbQmUbyPEIc7YZhZvMpSuFnHHh89QGhiyKLHO0=;
-	b=KvJWY0C8YnX9R4/gBQSmjqbIiAoyDHb2x0JHrqHmTppSkCTlN5jD0BjOi3fU4dchXHjw
-	 k+sK9uSUTbGlboLYouYKyjtrLubWTbkZcrgMongKBtVpQJSTt1UUliZTyjr/rqKRJAbNu
-	 cEzz3GEdlp8rH7ZEfmpWcknQuMQsIFooE9Z0sCrnmaVadZ/bAc+2FhVaWWR+oBwpBYQXw
-	 aDGATcyeXk0lLv6rIowd9JMpObX86C1waTmGqSIvKPgFKXHbX9lVhM6QXIXqiJvo2ZHBT
-	 xkfg08iJmCtqZpWUJ2EcZmVAY4x8swEhtFuM5aVL1i0SD3SiV48J0Yf1hQftscqmOXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fUaqS7wq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.36
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013036.outbound.protection.outlook.com [52.101.83.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796231170;
+	b=JQRkFiQ5k95j48SRxkH4zTqCpjcUoQW5ku57R+qUYtN4ewTKDrOkScfYB6ZR3A6sNUvB
+	 oIsS9Ke5GkGcmGcRHNVCK7ZnX36rDwwaRYwm1NcDx0hTer2RkxkrA2zQvjiKFww3fVpot
+	 z4cRwZGKJL8ZwyjpW3F4E14YKf2JfOkYjLlq5LCr5kramk1UAI5kv957H10lEASi49+oX
+	 qJMaMxCONbHxHhyTvn2tO/Eno5yiZv09/jbKN0yWOlPVyZdRaKOiGuFOVs7mhQgooq0Bg
+	 qjqVzHEjlQe3VyhXZHLS12MrBLxgM4uXqK+4UBS8rEfRjY82T+5dYR3wL+DsSbnRlEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231170;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=aRnsoXgsmCzjDJ1TVNMTixKIIW1PAbUujEz2NihgjGk=;
+	b=dKi3v2FHvrz1WzLykQmbAI2nxchVO9lEgAaWnBI+kHWgE6nC4rol55NcBpHhAgh70Y9d
+	 4l5CPRsdrc19ZXjMwVYDXeEIQg5/p2GrLnxTzrOQBu6JogSqZ8+fZr3iB9vF+3/GWq/UR
+	 55jX9KVhqQKbQnnDlIR/aNxXWUhaCgHUtmaDza36iduqOIzVE2p+JzygW5PUMnsQ9cXqA
+	 n4+ro5Dlu9jq4JGpRzMX18BIhgTx3GjRM//Em7G1wUWSexCIOQTPl47hPB0DCLwD3fDUz
+	 JjkI60T0rVJ8M16ziJFPGOSWRo9fMbJ5dp2SR/1HnnLX5kftpULHLVs3dNlkYDhrbhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=F+2OHuwc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="v/o2Hwqf";
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6D2606A323;
-	Wed,  2 Dec 2026 17:05:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B6D2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07301606A331
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07301606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fUaqS7wq
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f40t2iQIQMjmiuVdC7kYvDt9aNMX1dUfG32Gfa7ZuJj35xPspCt1oLOAAxyrjq0XSIq903j3zU7mRUonP5JLZbapxm3Qhlois36NMnTjNKXs8/ganJRcIolCg/zGmTjvxuB6opiY7aO7iw+eR6ZDawzHn7VjhjWDyExJsKqqxY3CZIcuuSfzI3Z7qs7dio9MbxdO1HUG3JcNWR86bUCdz6CoKG6D+tt4uXRYeRbKSIARTpPSk7XnMyB0AbullgwYvQQjfWNOy+cJW2Vq5yhrSlbrWKldBGao0C6fDTbp10AJmv4tZwI8GffKH8o+utDtyeDYoA7kA1SGObKWcyS2vw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HwFFyZbQmUbyPEIc7YZhZvMpSuFnHHh89QGhiyKLHO0=;
- b=gRVWX9E8QsbuCunoZiRFZmm4jyBuXjfaEqxxkL6yLLlKkjUB5h137IVGZ1Oy2j9bXLLUu0nC7RwdCTooBJWy6Z+wEMoBn1xUgg+9SyIWxhUWvxp5bXHgfBBYI6CHzViupJZIr4w/MLHwhPtBKgW2c+mOyL3gpLo9cMHrBAlgsPtfAwu5e6nWbsEnKoMc8y+wQwwdkwZbmzcxH1I5jr2mcFSRMKeQZk9O+PQPg/jpq+uzaPw9tViB4irtGh/7VMorxu0L5TJCFE289llh+7HiktfsEKKhxYsV4DexmvXmLrjfF0S7ebp66R+5+vAPBlszQBL0jZldfpvuhJzlyTgCWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HwFFyZbQmUbyPEIc7YZhZvMpSuFnHHh89QGhiyKLHO0=;
- b=fUaqS7wqOu0P4daVfmwsIBbJLMhVCT/SbSc9xKI1x+bZX5sTah86CuNI7yuPwjRRVCfuOwL+nbI+nhqIswVn0q/8WNe+Fmhsw+q4P1sX8vKHq0pB+TW2KiBBa/XvC0KCiCTLbOkKcpLnsmdm+wtnBayPD+NwRnrnHKdlqQsVzvj+Gyis4wKP/4Y71E4R6tT0sE1EzRaVJct/UNn4STJJG9frpEd4qjbjTxR5dvtnN6tvHkofpUZNVy7j69mFhL2NXfpzhyIGjW73aywTj5m/Nvq2FrU1jV0FlC/A5HWykLFOVrq3AZaL9DD236rw/pFgct13oYqRHtGmjVdQTu1pTw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV4PR04MB944964.eurprd04.prod.outlook.com (2603:10a6:150:40b::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 17:05:52 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 17:05:52 +0000
-Date: Wed, 2 Dec 2026 11:05:43 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Angelo Dureghello <angelo@kernel-space.org>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
-	Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>,
-	Frank Li <Frank.Li@nxp.com>, linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org,
-	imx@lists.linux.dev
-Subject: Re: [PATCH 10/10] dmaengine: fsl-edma: fix missing big-endian swap
-Message-ID: <axBP5xVpMhtPV3Ce@SMW015318>
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261201-wip-ks-stmark2-dma-fix-v1-10-99748ff19937@kernel-space.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-10-99748ff19937@kernel-space.org>
-X-ClientProxiedBy: PH8P222CA0015.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::19) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=F+2OHuwc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v/o2Hwqf
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 3A77B14000FC
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:06:09 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 12:06:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796231169;
+	 x=1796317569; bh=aRnsoXgsmCzjDJ1TVNMTixKIIW1PAbUujEz2NihgjGk=; b=
+	F+2OHuwcf9RQE0ADL3FF3Z67LOGtjKrUrpN62wCMKipaPNx7BIrL4U7Mx1ABHAbf
+	711/AWeafs1BZLHniQ1Z5k948NISSTpZ1YnTzqu6eHuvBFaP09DhT08Alxrk5Y9I
+	jebHTieGaBp4R16G3572LU0vwdtayss24dgoks1tmVSsQgSKONWrBwramiS817Dm
+	QF2CCRD80QH1IxQnX+ikQObqwtdGewZBlEJ41QfPA5fHyIEmacWF3Z6nuwR/vPVf
+	KhL+KaBZIhHIxyFQgOUec5zMkYJBbbu2MlR1doX9NP19yvZnXSbHdH1t4LOvNcLP
+	0ra5z7elBOMUJQRsgGS97Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796231169; x=
+	1796317569; bh=aRnsoXgsmCzjDJ1TVNMTixKIIW1PAbUujEz2NihgjGk=; b=v
+	/o2Hwqf0U08hXqukoncZBB1usHL+OVu+x0ncb7TNSLldMpeTlbeGtecYTp3ltC3J
+	WiRcQDXVXny4gGKQeDg15+Rcu10m75w103UmhTNELsLoWmJYFd5sCmFxZjKrBuwR
+	b4dM9alOr4GsNBqs90GWcO5+yujdKHZW5htqvGhcivxyGBWU3PQ53J7AP+EeHh6f
+	9YR0dalQOZM75rP4DpAP4fsZcPTED27aKcSnz8ytX7SPnUUZwMFVvoZt5xZU//ju
+	1YAtrdBUuTqnmsnNM5sLTfnsSMfk+m8g82Hwou12I2VqShOyGsc642bNgTocSYvb
+	hPbbm+xGwTyeI0dxk/ngw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796231169; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:nFvgcKQnoBfuuh5kiSoX9iXmQt8kvwbTVscSbIzeruRZrS5
+	g29us7KbaE2u1VRQGHzRCnkKAuUlmY7fX4iZfzZaPUtMYHQ0ed2pnoqHRpGIwNUB
+	MjhD4ge93sKt7Rg3igcNmnlA1MaiKzKUkE1E/xsq6k0Z9W6ASHv2PvtSLeZucS00
+	l5QIkWJZ2a7jhabwh6rf2594Bff84yEpHjqU4goq2aFIjbP8F3uXwX5jnGrdvQrf
+	vR12K1l4EcuclolRqYin4+w8LaMu+Z5yYY2wmUmKJwPUrVgIlE+a9zF/k4fwQ2hC
+	Qkp9dxgQxN0ROyTmiNazg36Wi9oB+atPnP9SYHQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:8xo6Vk6oAboeWvwTifOCtzc1krTY2kjS73QRC2kNPnU=:PDubLnqWChn8F2mRffq1eI5WkPFNmZGIqypHwPbWBqI=;
+X-ME-Sender: <xms:AVAQa9hBphQlYnzIhY4ADy4GBw4FxGVT3O327waHZM3Ecs_JVmm92Q>
+    <xme:AVAQa0n5xV9h8hQ---BtNjP8eS0z_4Qv5S1A0ofU3iiqy7TZ9tfsWUhMG8Y-8prFu
+    OGiV8HdvcJQcu46yyJs8fdy2QN49EgwpqAJL2KhEbTw0q-3LXEBvy0>
+X-ME-Received: <xmr:AVAQawuPrEkcgwxub_vGmJnOIoBPX6r0iiEFC1LndfE_mE-woDe6ScSN3j7R7BL2_qgvY3yZkLga_QBQqXAYD4anLhTMOxo>
+X-ME-Proxy-Cause: dmFkZTFU7wSrIOfGMf+Jv5ZATHexEl8a1/5W6fjpQv1+7i7zfVXmn99kgmKsqfuRHc8vrY
+    l0fcedvsSs1PQ4s+EDofWBey55iYtvfxXnDP2/aOvfJYGrYu/WEMKGNyY4ZA/W+iXzc1X3
+    uqkKVZHKPivywtmz/eMQgTz23kWhYy2R1IGnau/3g6r+mcrmLwtkG8RqKZrxgP9Mhn6zP/
+    PC4yw3K4o0MbdW9Nmx4eviTPtF+FmK0U1TECdvER5u6zgPeQK3+jCml28KyzSCxGtbEECF
+    KQNqPBwsdzqtSaDWBP50HtcG5dXFwClU/jtV9MVInGOotSbgcCz23mwCYPIG1S6PYJnNg2
+    KUafacYc8LUId9oz/rMyf58hSaABHF5P4eqEpU4UFP0GJSDnTfaPJilwyzr7UBx+dG377s
+    w1wFy9h74Y2Lco5NMFXmAGeHkHnV152M7xHb8xzAlM2SSPNz5yw6KPkQCeRjGkGhZNrOQe
+    DnxmomtdWrxmQ8ug25vqqgHdu9e97V8criiyQaNibW9XSfz10pnvU7Qs1CsX5+u2zShb8W
+    gbotNPaukteorMOMw+2HfTLrIxGs2t5BJwdEbJ0NRSDzjB9Tc+d9JEbmHpCgraAjCX/ATo
+    PvG1rNsJPEuSXNE1QWuJatAdHjldxixNp/6T/GLnxQBkZAd9IoEwA1s7Yjiw
+X-ME-Proxy: <xmx:AVAQayZ_rdzHWMaff07Kus7_QtiPAweh9sNsvYCGGJDTxyIyhCn71A>
+    <xmx:AVAQawB3o4KMYsM1feYlEWnyhePmE_tc_qdoNn-tI-sNQvuGsfavow>
+    <xmx:AVAQay9hJUKKRef1M5-7iD8iUcmD1kB8QDqOFlYPTgF2T3PqJa4erg>
+    <xmx:AVAQa0SXleGPDPF0CFgabmoxRn4y1WL7ud-0WvBHxmCk2dgevV9Q1A>
+    <xmx:AVAQa9jopv45nCPwMD2RA78BtAW5ixhHf695FK4I85PJ4Yog6XZjB_pA>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 12:06:08 -0500 (EST)
+Date: Wed, 2 Dec 2026 18:06:06 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] media: rcar-isp: Fail buffer preparation if the
+ ConfigDMA buffer is full
+Message-ID: <20261202170606.GL3157946@ragnatech.se>
+References: <20261202163100.GH3157946@ragnatech.se>
+ <20261202164311.745594-1-hyeonjunhong330@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,96 +130,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB944964:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4eb38d26-4eb2-4d8b-74f6-08df50968549
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|261022105027099003|261021121427099003|261028144727099003|261021123027099003|261026121527099003|261102123227099003|261026140227099003|10067099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	L4Cj/lT4diK2tZJ9RPj4nPmIjwp0QF+Gwg9I932WeNefMkEvWvvIn4jpQOs2FH+roV7ZgxAyP9/KBgkTMa7ECoiWnnFbmdny6v/PWBMKZZ3r8thUx3pFc0sAjQC6+GiS2dH9H6Y1qSQoWWAA9jy6jphAsuc/3ZkFio1V1XTzQ90+exLDFhRC5e7hze7nvYTlXTnX2Q06KzquAoswS9kaHlsSIUtFIiGMIAmnH+SNDeyRKVMcV+x+Yn88jBROWyEluM7EjN31wXSDpOxCJPayRjCD15ThCo5XZenEvqUFUDegyWl7Itp1FTxTbdg2x1+MwpDdyMBC1fej4D1g0Ha+OkXs+zDAmcHc8vyMiLKFX3waNsjka4sBpAofw853F6YR69YNe9GvtkOdj5d9nW+9aH7vhV8r4qUt4ZssbdP6KsuqNnkBJke1yAaYoPCWQdtD7oKHph/qrxpO4J56J0LxGugKkueurwJ8op0IvV9iG0DUKN5MicEYuIOVBtoIntOvWjdTmSiFYqrD/LO/OXCuDuLcPeR8B25Tnuq1eLorGrPfUpCndZE6gHpA56FBobah+m8GBCy1mOHP5Nx3OpPTgglWNcZeH88RhXz8hUHzFNx3DhhU8nfZelapkJNn4MDY1QlJ/oPWcPtl/YyOh20z6EYR/0ecFEqDj/+AVAoOGcA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261022105027099003)(261021121427099003)(261028144727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261026140227099003)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?evg9y21ZTZli/h3wUNBKPK0Cm1ZDMTeetLUS3arBDzyuWFgnMstGrwbypRVX?=
- =?us-ascii?Q?mIZYlhseTCSPtkQwOTIjoHUzzP9SOFHeEwJU+Hu84JCV0jqF72ZRHi3d1sSX?=
- =?us-ascii?Q?TrMcHnhWDBE77X4SC3PsCWD9JTmUYGUs6PNo5YotBmCTVh5VbNOjOEfRFUC7?=
- =?us-ascii?Q?+iAcsad7i6wud0bYWTIda4WYY4vAwQkGgfc7WyAL+O1uPO0V7vRQjxRyQcWJ?=
- =?us-ascii?Q?t5AfT0OfsSaevzd4KwgVUNZIRaHPeOfhT4UirTHufHNAzQr0JwcVPgqJ5ICV?=
- =?us-ascii?Q?P+wWd7BDgnl7M1IJy1a3f/InfmZyTCyLktOUqKIMmQ9Gw7nz0dkxPlVdZ1Gx?=
- =?us-ascii?Q?qWrtjp8yeAeJWWmeb41WpeUwBJhTJmGoEeiXy5XdpIiPvcQMDMHCZq6E2L77?=
- =?us-ascii?Q?5nqKnszrxOVISrUPVOtYcVAXLG5yBgqMIZnpgAwzl+DduyiBGFTZaGgup92f?=
- =?us-ascii?Q?sVbvQdFVZSEhGHJiR5fm0V7tkxO0VBLH125IUm2wCePU6LhjmScnJ84lav4o?=
- =?us-ascii?Q?VbAeF4S2R8VxDi5vgzE7fOwuoO2hRyxXpdg3lUqPFHL+BakN7yLIx+POrH2I?=
- =?us-ascii?Q?LCwL1HMj+xx/b6L7CIuZKDUwI9vBH9VvATXvXVlO4J6O9jgWlGDTz3I+UTcJ?=
- =?us-ascii?Q?neXrC+UC64PdmVMrR97aLIWOkPAPzEy2QHPK2/FAf3O6Nygt9VOfN3aU45hu?=
- =?us-ascii?Q?/uUjAIZEn6h/Oupz0Pz/+IilMP6GfOH0rRmDN+pECr9U9todo8VLDkofCHlu?=
- =?us-ascii?Q?DSALpg5hEM4TLw1BJ+/CYJ30B30EKSr9HoVa6wsegmEinN8ZrPIvLcfZhTWd?=
- =?us-ascii?Q?gUmdr6cQnpVLmG0XB1QwxT/EBqtoX92qXk0eIX8FpREr9QXxoBy/bmiLyxpa?=
- =?us-ascii?Q?jnjZNn7z1jaLYB0trqjuIW/5IoFZk9h6du0yINKbbYvvNXD5HRzU9clq9DUp?=
- =?us-ascii?Q?smj5khjanHdr7xJsjHpZQt8y+59LepwJxdEzV13Q9RGgqoN9DT/2wYFQ+4Ky?=
- =?us-ascii?Q?pO6qF+PZvFJqtPnQn94W2+L8JdIgHXwRio5k+HEjJ8b3R7Xt17XBnNpsJi8r?=
- =?us-ascii?Q?Hj3dvUlTXVWHADDX1ZEonL+9wlDm/dOsDDYHHWL7sPUBXda4Pdg3y2y1Mip3?=
- =?us-ascii?Q?ul8GVm80Zz0MmC72EVJHWZvtz21LChLrtJF7a3WcnDl8UTvHDJ6yqIfsNzuQ?=
- =?us-ascii?Q?LcXHG7IIcFGlIkBfHJRJKjWT7VJSfKeDEbNpkstnKP/SRyOuAfDTjORBTtPo?=
- =?us-ascii?Q?OXwPUQ/XSEO1DEOLdureGYmDt6heRhNgMgLpn8BW0kk0wzC3hgwp10Z9RY01?=
- =?us-ascii?Q?RfFtjGgRl1yLeUtvlEerIcadc8ANeYS43r/H2AhFy4unC9zI7xvThJL14SPF?=
- =?us-ascii?Q?IfpnRDgJ1xX0ircGO/JvhiydjwP/SpzZ/hq2iXae6nebWDI6AVOjc3rksklL?=
- =?us-ascii?Q?ucDqqS6vYiAWzpzifPHzz1eLm1vAy5wdeMzb1l1/zkVBexzqHViQatvDHHDE?=
- =?us-ascii?Q?Ve6P3kJLGy5dJ1so1+6mjx27sV9vaHB3lvRAuiuiacXF5sMto7RpmnxyIA2D?=
- =?us-ascii?Q?RONiVdfJTDxAXn42ricYqp05ylpsb861qqbrOn6kW/TBE2no+JhNMlBossEB?=
- =?us-ascii?Q?f3HGXlrBAg2olEX97sIcR6kPxrXdf9TqaMxdW/4YOVN0Qeb4Tb5jaHWKcrBm?=
- =?us-ascii?Q?yS9JuwcMfCFrUsfPjpZ1f4PdSnafwpzZzXLVkq7677Tyo2+7KpTZpPo9xQ2w?=
- =?us-ascii?Q?Q50qnlEaIU1DfyCwgSfGcd/XADdMfCFyEDR9/djoe4P7fYqOZ2xo?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4eb38d26-4eb2-4d8b-74f6-08df50968549
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:05:52.3450
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pQv/tJheD1Nr37HKmrE2F6fApoI892BfN/r5gL2chywp2YgKuLabdZHCUhe8F5ho0iIBP6AD6lDbn7vLZ9N+5AOtb6YsPZoc9D8G5DrYECEjpUmLGv9aI7JcrC85LCgP
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB944964
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202164311.745594-1-hyeonjunhong330@gmail.com>
 
-On Tue, Dec 01, 2026 at 11:40:21PM +0100, Angelo Dureghello wrote:
-> [You don't often get email from angelo@kernel-space.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> Fix missing little-endian to big-endian byte swap for BE CPUs as ColdFire.
->
-> Writing CPU iomem hw registers for native BE CPU must happen with bytes
-> already ordered as big-endian.
->
-> Fixes: 3f2282931f00 ("dmaengine: fsl-edma: use _Generic to handle difference type")
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> ---
+Hello Hyeonjun,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On 2026-12-03 01:43:11 +0900, Hyeonjun Hong wrote:
+> Hi Niklas,
+> 
+> On 2026-12-02 17:31:00 +0100, Niklas Söderlund wrote:
+> > ... This check while also setting the new overflow flag will return
+> > -ENOMEM ...
+> [...]
+> > ... Which will be propagated and returned here ...
+> 
+> I do not think it is propagated. The block handlers ignore the return
+> value of the write callback and return 0, e.g. rppx1_ccor_fill_params():
+> 
+> 	write(priv, mod->base + CCOR_COEFF_REG(0), 0x1000);
+> 	[...]
+> 	return 0;
+> 
+> None of the write() calls in the rppx1_*.c handlers is checked, so
+> rppx1_params() returns 0 after the buffer is full. In the userspace
+> model, with only patch 1/2 applied, 700 header-only CCOR_POST blocks
+> give 2047 pairs written and rppx1_params() == 0.
 
->  drivers/dma/fsl-edma-common.h | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/dma/fsl-edma-common.h b/drivers/dma/fsl-edma-common.h
-> index cbb077e98f55..7e82b0aabc6d 100644
-> --- a/drivers/dma/fsl-edma-common.h
-> +++ b/drivers/dma/fsl-edma-common.h
-> @@ -296,9 +296,9 @@ _Generic(((_tcd)->__name),                                          \
->
->  #define edma_write_tcdreg_c(chan, _tcd, _val, __name)                                  \
->  _Generic((_tcd->__name),                                                               \
-> -       __iomem __le64 : edma_writeq(chan->edma, (u64 __force)(_val), &_tcd->__name),   \
-> -       __iomem __le32 : edma_writel(chan->edma, (u32 __force)(_val), &_tcd->__name),   \
-> -       __iomem __le16 : edma_writew(chan->edma, (u16 __force)(_val), &_tcd->__name),   \
-> +       __iomem __le64 : edma_writeq(chan->edma, le64_to_cpu(_val), &_tcd->__name),     \
-> +       __iomem __le32 : edma_writel(chan->edma, le32_to_cpu(_val), &_tcd->__name),     \
-> +       __iomem __le16 : edma_writew(chan->edma, le16_to_cpu(_val), &_tcd->__name),     \
->         __iomem u8 : edma_writeb(chan->edma, _val, &_tcd->__name)                       \
->         )
->
->
-> --
-> 2.56.1
->
+You are correct, my bad. And that's not very nice and likely something 
+that should be fixed.. I can't think of a nice idea right now other then 
+patching all rppx1_*.c handlers, let me think on it. Or if you have a 
+nice idea?
+
+I think fixing this design flaw is the right solution. Or if we go 
+another way changing the write() callback to void so it is obvious the 
+return value is not used.
+
+> 
+> > I don't like adding a flag for this, and it's not needed...
+> 
+> Understood. Would you prefer one of these instead?
+> 
+>  a) No flag, keep counting in the callback and check the count
+>     afterwards:
+> 
+> 	if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
+> 		return -ENOMEM;
+> 
+>     and in risp_io_params_buffer_prepare():
+> 
+> 	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
+> 		return -ENOMEM;
+> 
+>  b) Make the rppx1 block handlers check and return the result of
+>     write(). That is the proper fix but touches about 170 call sites
+>     in rppx1.
+
+If we can't think of something smarter I think this. Or do option (a) 
+and switch the writer callback to void to make it clear the return value 
+is not used.
+
+> 
+>  c) Drop patch 2/2 and leave it as is.
+> 
+> Thanks,
+> Hyeonjun
+
+-- 
+Kind Regards,
+Niklas Söderlund
