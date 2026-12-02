@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223272;
-	b=J/m7WM7YbOLiIO3oHVPn1xw3cnM5G9C51HCbu+KlgfL88oj5A8iYalCxtHsQy40LqJ4C
-	 8dVgun4EGx8WNMohmdlHzZ+0vtA4z0TC7J3PFRzb9BAdRRVjhIhUa0k2cpIRbgXTNBBHl
-	 vsxD1YRbA/Hueo0bFCBK3a15XAyl14UIwhW8kibTBZzksosgy5PESCFN2mYQLREL0zq72
-	 9p9dpL1bpDEf48wdQmPUyQ0RX01kHrdjVmzILCX48TonzycZ5TIJPzVUTJySXk65oWgTm
-	 pXR/xTVnfiYehklTnNF530kFNLNxOge8DtSkTbIjC1cBl3AnQgAaDZmDoa52QpjQugQ==
+	t=1796223288;
+	b=Ne36iWGsdMFv81x0TPVxqtLX0c1WEQFM0CrMg6ORYX/49x482qweNMVcq8RD7WaUwNMk
+	 6qgK6zmRyBVxmNtacE3YIlmo3dT2FOaSNNMUhTTY6wszCzc/wBwg4PIEmdsY1vppGwFPl
+	 Ir0MTxX9VUcn3A9PYCvYDwm0vD0kA6G0egoUXfvPrrveLusTRSOe6xDKPWob/MCqSpFg/
+	 zxM4c0gHkAN8ZtzYdPyG+KNxJ5C5MQSVORZlP+3qju+JIkVrFKEsheaeCAEABmLFjlCDI
+	 gxCrtR2/4luUae5YOUlTmB/MRjmJ/LuEpp5vPWovg46AeHtJtzpcldcSjyVbEGgDjEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223272;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1ndmlLpt9tcHykl14futRLGQBqPngKWs5CUEpX8rkck=;
-	b=kEHQXbIQcpFPW0bKZrAzuzHL13+2INyRjKvVXkwXEmDYZeT/aLH8ZTN+jBBXZzudRfDV
-	 1kLZk43wjWkOzVoAEvtx2TQa8yoJIykZOdskWfun0l2JX4B5rouDsECev4Fnuu4RtOUN9
-	 LUi0ospy7yc0Yxo9UIiHOtVjIGdd0c+bT0naONbHZzribJYGaGybopyhRSxF84iAMdj5S
-	 EY9DTvpLBq+wGk7ugzSoWg/+xNBqsCQI9wiRJy7Ll3e4QfITSk9GBYa8MEWshhCqsaGK9
-	 v93gnQJzB/DC7bV9w+kOIjkBmwp0k769CmX6z7lu/OhXKqXyJkqwIRunvG+0x2+ywuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223288;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
+	b=dMEDHbZ8csuUQ85o5rElmHpncp8Y3EUWM+QXNnRPkcnKyEBsq15XzqBoFMIkCeevIx4Z
+	 FoRE04YCQ71ob0K5AK1FO5/lPHm3kA2eFR70IB3pV55FjpbKdouHB5u6wrZ4/N3EhbWNJ
+	 JXmv4LslhNC4436L+cIQxe1yZdpqmgH+3k1/auYvNKui+hpm2BiIpJppGprNgg7HPWrxY
+	 k349Ug0yTeL3v/SoC1OXbRHR1fX4diKVViFLDwe39M6GrSs65HPsca8Pfa/W9HQf0hdMj
+	 ccgDFx44qeEcr/YnyOp2nOcRa1GhTez9pvFOZyvwGMOvCHpvdXrnqWzoLBIwFjlAumQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aVshtAlN;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DCC606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:54:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42DCC606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB274606A322;
+	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=aVshtAlN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796223270;
-	bh=1ndmlLpt9tcHykl14futRLGQBqPngKWs5CUEpX8rkck=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aVshtAlNiUnaoBsyAsamQ7HyxzVJ34ftLJAngIPydLUYRUV/W97MRVN3k2ovpy2ze
-	 x9lVkjV35d/DsR6V45USEWlmYXj7huRVjbkIF3kQoxof1T6GifMHWMYhNAHjH9xiBT
-	 MID/kA75cE+HE+WfJX2b9KkhsYg7WYUL0vPlFUQ7Gz3ZQgQumT2Ws6W+R+0+DmM/tn
-	 zzQWlVsdelkp7AXJ3UiDDonrw1Ln1TM9cmApsEQSxk34CXI90+aBcgRN7moU2PJP3a
-	 CQnxNvhAqj4wVdDqGqWOaaa4+U8hBVx+CzRXeLu1ztDMdBY35/gxKE96zAOU7kQSf+
-	 56hb4JOUi00Dg==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfglB1MgMzYhR;
-	Wed, 02 Dec 2026 09:54:30 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-rt-devel@lists.linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 06/36] sched/deadline: Keep departing bandwidth across a root domain rebuild
-Date: Wed,  2 Dec 2026 09:54:19 -0500
-Message-ID: <20261202145428.341797-2-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-243962@kernel.org>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com> <6b669993ed9589032ec88900ad05418673030fc5.1796146461.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-243962@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwsAg3Uq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2C51F0093B;
+	Wed,  2 Dec 2026 14:54:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223288;
+	bh=cuWeO856cOBB1DWrzQIcjeQljTLFtFfu390av7BbEmE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VwsAg3UqZ6QdLE5z1T1PfAhq/8Zwq3yNJvrpREjFUzMUWuev4CvUixBrSsZ5eIUuQ
+	 KuPbC+NmfKcTuIc9twaTkUWg1knxhXcDmTl9TY0vqsomCkKHkChdDMPrkROejawxgu
+	 rV2wb0D8XQg8WZeE3L9sbeGQghy9Lt2DUJGHr/DdOQ59lkwS072TFQDnHpqpK5ziCr
+	 u5Vqad9pUsEFuIoSJuIQxcY455U3/khi7LhDGhIfNhf2IUiKX8yV1BpeZDMvzjXKxO
+	 olEs7o2l8GbOcQi/J8+vwT5R8gC8+KddopdSN6OhDUa73WcqUKIIaOafQQYxPo/Cwd
+	 l9g/AX9UJ66QQ==
+Date: Wed, 2 Dec 2026 08:54:46 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	Hector Martin <marcan@marcan.st>, Neal Gompa <neal@gompa.dev>,
+	linux-pm@vger.kernel.org, Janne Grunau <j@jannau.net>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Peter <sven@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] dt-bindings: cpufreq: apple,cluster-cpufreq: Add
+ M3 family compatibles
+Message-ID: <179622328574.2469678.11948916806063137497.robh@kernel.org>
+References: <20261122-m3-cpufreq-opp-v2-0-3c19963f55ee@gmail.com>
+ <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,29 +64,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-m3-cpufreq-opp-v2-1-3c19963f55ee@gmail.com>
 
-> Can dl_clear_root_domains() (and the dl_departed_cpu branch in
-> dl_add_task_root_domain()) charge departed bandwidth to the wrong root
-> domain when dl_se->dl_departed_cpu is split into a new child cpuset
-> partition before the 0-lag timer fires?
 
-Yes, until the 0-lag time of the departed tasks. The v12 review of
-this patch found the same case. The v13 cover lists it as a known
-limit, and v14 will keep it there.
+On Sun, 22 Nov 2026 00:18:22 +0000, Michael Reeves wrote:
+> Add compatible strings for the Apple M3 family cluster cpufreq
+> controllers:
+> 
+> - apple,t8122-cluster-cpufreq (M3)
+> - apple,t6030-cluster-cpufreq (M3 Pro)
+> - apple,t6031-cluster-cpufreq (M3 Max / M3 Ultra)
+> 
+> All three are compatible with the M2 (T8112) cluster cpufreq controller
+> and fall back to "apple,t8112-cluster-cpufreq".
+> 
+> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
+> ---
+>  .../devicetree/bindings/cpufreq/apple,cluster-cpufreq.yaml          | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
 
-> When a departed task returns to SCHED_DEADLINE in the same root domain
-> before its 0-lag time, does deferring the old p->dl.dl_bw subtraction to
-> dl_task_release_bw() after raw_spin_unlock(&dl_b->lock) double-count the
-> task's bandwidth?
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Yes. The admission check in sched_dl_overflow() still counts the old
-bandwidth, as on v7.4-rc2. In a full root domain, sched_setattr() can
-then fail with EBUSY. On success, both bandwidths count until
-dl_task_release_bw() removes the old one, right after the check. The
-v12 review of this patch found the same case. The v13 cover lists it as
-a known limit, and v14 will keep it there.
-
-Thanks,
-
-Mathieu
