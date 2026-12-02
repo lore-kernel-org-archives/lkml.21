@@ -1,120 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796232541;
-	b=FOm4E4UZYEckAOjSukvgJg/v2Pqv3NA5iJEyHLY51ODZyGFa9xmPYRPJrmHsqYcdQUwu
-	 xehB4TZovzdGurxLlxEhIeSoFCS7M9q0IiOhV0fGaKFp/h6qNNISmHornrMTvmSrfT8VG
-	 EKFRc/Ng5FQOnrx6sXCH323ic49akEbNu/DIPfvAKMNIaUynGQcKNHBPQiGNjuflJdnDw
-	 Ath39iQZZTyVymQU4H6d1IPv5lKfXHGdCE7IEzc58EhxnWSEkhB8s4ao/pdPhN+fLJ/xF
-	 kO+vEVng2TWR+dS01YmkEr9MomObPcSbm4nEFO4WlcGJicRxTP+a4HaaHTQhK5tNBcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=FzN8keUNdiyDpGCWaRjiYecTz880ijFu2fwgGojtI3wyofeZGhVwsetcI15BOpZa8JnT
+	 D9S52qXEFnRncXfqw8wQNZWKWDArhPD4o6RmUd8AVhU3SEzwdfIGTCFZSL1c1e/2RR2gz
+	 tW/HkxAv5PLpjYsyFxlp/Z1tc2dSWGfnzJ/hCpEeEy8JwhGN7rgf1618BJZHAQLkRz2Ag
+	 yVCoqiD7JoguO4tpcc706KRYF4ZwglTIusKReRScbhNWk0ZXhJHna13FfZ045Br/7dRrP
+	 OM81Usvel+fBBWsdCYaY5RR++kTrIPDEs2xpgmndbn50MHlAyEd/6GgFfvf2S92wf6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796232541;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-	b=0cXe9jG16vCje8j+G8aFgr9/kWnTI7FQDviCER1k6VyS+zKAoYoNfDVcvEw9kAPqCSXq
-	 LJmXC6NQ7PVm43adihAKMcmBx6khVEFS46za8BfDlWP9BQPVZQaOrH3aXO2mEg10CAweF
-	 J21RBWx9BD2I1B4a7THzOJRjSd/40DMb0P3xVSb7VFXw3cPiugwJ8djxNOFG09L9TDya6
-	 J83w7xGbZPIKDnX9pfgVeWDUTco+2nc4yg87x4zNH+aIluc7WvTtmiQJ8qxhwtHwEIMJ4
-	 oBASdQMqkO/GknkZSuHG1dj1G1LTeIOL0ZRKAmo44drOTVyIdVelDiBcDAIxuZo3pnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lsVKtDFZannwhc2B1CVuZYONrJqjbU+FEZzIXzCCJAU=;
+	b=uTJLtg+IHCOXcJlg511NZcrvTKUUQodSFG4je0S9rYC6LKz0c4z+YvZ3WM447JFaDyxp
+	 daqwjfsaPe9UFgIqWEz/qY7Waejy+KE3lci1EM5ilB8lPHPSknQ9gOlZos8cAMWwwYb/7
+	 mMdVhSGHEmpYsiv3JBQ1AZNw+QiRec4Xgs0EtgqqfWBFy9XpCtS0AQfvBLt9XKM8Z498H
+	 sggoWInNwN5kv5snOHdv0yXfEurnXQA3Cf07/qkw8ro+6cHLkikCdPKbVuWMI+thUQAaf
+	 8nnvpVDCNXDxiVElTUph0sLjHNwARWjy+qBbie3i0iDRfPNGkADb4RrWZcK9dwsnOhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdLl5HTA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AD8606A69D;
+	Wed,  2 Dec 2026 17:29:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FdLl5HTA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796232541;
+	b=HP/3GXKFCQkR/jqRmapQLwL5kK1H5uYjSqTGiklcQqVjSui7k7gAJPJVoK9C8KggnN3Z
+	 83W0lYM49GQl9j6MPkH3nFP0tkP3bkgKBohSnjkICsNaagc3cVNmQSfLxw0ehSdogSmaA
+	 NHO7pV1fTeuV4CUKrfvS1yBU7P+Vop0OiZInBJIx3G+aVb4wutDfxpX+f78zeXE31fmy+
+	 vMZUzj/gowmnKzpZewE85iNYCwnVRe9Uvum2pfVK2agxui6fq7jmQ7xTbOqLi8Z+Pzal3
+	 ju2tLZ6Wzo85BXVETS7fUYqm1cmymm0NVF+hfD4Gmisy7a/aZlDVgoSaZ7AvjDVaucw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796232541;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lsVKtDFZannwhc2B1CVuZYONrJqjbU+FEZzIXzCCJAU=;
+	b=wL7AATtqNCTucjZyfijGNeOS6ivsZtGgyM3ok0/AGpWB6eq5VXKNJvR44KS78+k8Ul8H
+	 EwnC/U25Ava1DDYoNnW4L1C5wyPtHIyBYHIjAT0lzp/HbNhUDY+BVJc14ML2AnKKpGvJ2
+	 aREsVbE6fKQQOImo03TafgGlzS5cOcmTYzEsExKAjvZbrGyP2y3SbxVGqyfu+b2E0H+Jl
+	 YSvD89iO27UfEsxHryq02jms2yYxq93DSzPGvs+aaJqV6qwCxPNIB+XjEKqph2D7KQJKp
+	 rLkVICUvfmsCuT/5kYMGDNuqBwNxoIzalpbFHCgXJlNEaZXtKus+L4uJx3mK8PkIkpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A158606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A158606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZe+Z9Qr
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so116090385e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:29:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232539; x=1796837339; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=lZe+Z9QrfWMHDz2WR08hVnH7JqNFQBSaVWmKMhfJhsKIklw8TzYpI0MNSM52p2OkGr
-         vjUgqybW9YTWiNtb1+K3F1002QiZuNRUrWv/wxwg+0t9D7ojQSgvHrZh8Cz/OVPu6mNf
-         QPFM0YhEuHljGo3GOjOKGlTn/r66k61qFDzm75mDOZEUy5MX8xbHxHM71NEpBbM6jbv8
-         Vn73VUrG4mh0khOSqTSFyArRDrrncN8vPBJRqV5w53eB2ME0dL/xUbDlyMpDyLdGajcS
-         FBNUghLtxXCIgyPBlSFzPBsqmLpBZyyxl2HuZrrM6+H715WH3OP6M6RS02YJE52LMH2h
-         jZXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232539; x=1796837339;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yZSoTVHN/Pi1Ab+vqq+A8ChSxn9Jqwmgx3qN8Pp8pZM=;
-        b=u64im+nrnxh3d04flg4KHD5P3o8ruroWpx+7tHUZwL1+9+r6QPoZ54ZMVu+xlMHucw
-         P3xvzm7Q0L6ffX6r/2iH8eTr9ApYYIGpodNOKAH/xLQ6wsQU3wSTIbDMRpTrhKMrpjE4
-         LhMTvJ1hRycqkD1a7uK2ZJ7S4+ful9ZL0Pgi73dXGxqrpGZRSpGXY0GagtbG+vQN15Ko
-         +W3CPQ4FHSU2OA8+Ssb618KYga2KWvwv2lIkFHANrpxd9TNt54IEW97HCFkcS9ofy2O7
-         SkGIVeXWBBGTW0AD9FCI9KnIbaoGYNAg3SoB9svbBhPUZgnFd/6BMRBma/axf0hQKwg+
-         OlLw==
-X-Forwarded-Encrypted: i=1; AL+hErGJQGkXD6k5TdayvPQauOVlEDEripif+HTfdIvVf4s+z7LOQvnzYPutfxU3ZBTb/0Ec1uUCR4xje4OREUw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YvBnV6V/eLaB7Ng3sC60+0ZLfOnljVOSevW3lwzfVX//dvrRh
-	lLXEG/SOh+lwWMuHl02XR5O+0BGIerBMA20N6QkF1J3+zh/ElxOVFTAj
-X-Gm-Gg: AZFdTZe6kJYyxSlXRLeyUH0JypR++ULv4ljZ3c3D2KsHwT32mYTqzTeod6UUqo7oTeA
-	nWGB7h6/8H3WdC+6Jm1us6pfVbsq2LIe0JBLjfNXcCWpiPGjCFYhQR9vxbJ4mJigGY1Hh7iWTL5
-	f4+N4BGmg75imEMpxfG6qU/GpleeAbm455DgyfqdBQ9DRSBJZ6Mx+gwQD2lqMxBwB31EUOO9je/
-	do7pnbLtHdCQ6QkuC8LUpLHUxelZWYrgHoyfIvU8oInaURLrXkEWQumb38qodSZ1aHFHTY0UBDI
-	tyQop5asgxywlBdv28knZNDuR81u47Z9cfOsmK6iibCdB9uIBAy6Znr9M31GrFfl3ztDdRu0n+L
-	svhCUKRK34w6PLRbGfuyXlW5uGShRM6MblYRn7hQA/3jEOYKQ+djPzqKrAtEIvm6mONcRtVIdIr
-	prBbhDsZJqlCOmuuTj1uMkqrdz9t7mHdtfnzzdexOQltFcJeYdPgMUXsEufM6lM31rmBu5y+9JM
-	E4cs42foTMwkqs2dZK4T1uqlB+QSenBbSVVDJlVuDdfynMDO7/HUvSZV+yBAPRAqDfLdmfy3lcy
-	woHp4+Vd9dlf6fYYUIAf2xAf7hOxDiY6eNSBaUdU6FRICK9BfD3DhiDNusm/MzDH
-X-Received: by 2002:a05:600c:1389:b0:4bb:6519:477e with SMTP id 5b1f17b1804b1-4bb88813b35mr834255755e9.17.1796232538885;
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm1882605e9.10.2026.12.02.09.28.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:28:58 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:28:52 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: James Houghton <jthoughton@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
- Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
- Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
- Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 07/12] tracing: Don't read user memory without an mm
-Message-ID: <20261202172852.4b1c5227@pumpkin>
-In-Reply-To: <20261202083259.6a20484c@gandalf.local.home>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-8-jthoughton@google.com>
-	<20261202083259.6a20484c@gandalf.local.home>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2AF0C1F00897;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232541;
+	bh=lsVKtDFZannwhc2B1CVuZYONrJqjbU+FEZzIXzCCJAU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FdLl5HTA1DbdYJc5rvY01OzCTbT0nueShdy3wd6OsSDa9FSbeMHmXwij69sL/6VVG
+	 7kJtnQwfDkyWb9wlXYWLLD2Dl9GnQ0zMTIUM6Uq03XiMDrjbTNItIkefEU4qJ0iaOj
+	 jN7Nz/qRRu9XTtfksMhQWmBMmpywwihuiCwwP2VvAFBDfaL142VazWO2oZMIB2Tlpl
+	 H8tW7ZSHy8e5cBN4Y+u6pix/J+mDhiJ1x5IagwnMrY6KEz6YT5Yfp2tpbK2RRgf1u1
+	 mNDMg9lmAZnHGIZt/vDFN9ft3nS3Ce6lvswLVkerP23NuIKB21iiLZUBFWTgrhcp5K
+	 3HJXO0xBt8o6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD2924F557;
+	Wed,  2 Dec 2026 17:28:58 +0000 (UTC)
+From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
+Date: Wed, 02 Dec 2026 11:28:56 -0600
+Subject: [PATCH v21 02/13] scsi: ibmvfc: fix potential clobbering of rc
+ after failed irq setup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,62 +83,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-ibmvfc-fpin-support-v21-2-f678de2c7bb4@linux.ibm.com>
+References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Tyrel Datwyler <tyreld@linux.ibm.com>, 
+ Brian King <brking@linux.vnet.ibm.com>, Brian King <brking@linux.ibm.com>
+Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=1441;
+ i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
+ bh=Z6uTUVF99114KIaBIL+OEPQ5ARZyj3zkeJEc6NfZxW4=;
+ b=f9QdK05azTUTrBVm8l/oMW8yEZGPP85qU5ZFl5FtOD+6/G4cxEMiJd6G9R+oicW3lPXII0FNH
+ eBdNy3zqL7wBDSVjGuqSRKtvN2jx1rlJOGYXMfuYn15x5NZKEVo0J2T
+X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
+ pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
+X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
+ auth_id=689
+X-Original-From: Dave Marquardt <davemarq@linux.ibm.com>
+Reply-To: davemarq@linux.ibm.com
 
-On Wed, 2 Dec 2026 08:32:59 -0500
-Steven Rostedt <rostedt@goodmis.org> wrote:
+From: Tyrel Datwyler <tyreld@linux.ibm.com>
 
-> On Wed,  2 Dec 2026 02:39:14 +0000
-> James Houghton <jthoughton@google.com> wrote:
-> 
-> >  #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
-> > -		if ((unsigned long)str_val < TASK_SIZE)
-> > -			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
-> > -		else
-> > +		if ((unsigned long)str_val < TASK_SIZE) {
-> > +			/*
-> > +			 * Synthetic events may fire in any context, including
-> > +			 * kernel threads, which have no user memory to read.
-> > +			 */
-> > +			if (unlikely(!current->mm))
-> > +				ret = -EFAULT;
-> > +			else
-> > +				ret = strncpy_from_user_nofault(str_field,
-> > +						(const void __user *)str_val,
-> > +						STR_VAR_LEN_MAX);
-> > +		} else
-> >  #endif  
-> 
-> Instead of adding all these crazy checks, and then we need to play
-> whack-a-mole when we add a new one that triggers the warning, can't you add
-> a helper function for this?
-> 
-> 	strncpy_from_user_trace_nofault()?
-> 
-> Where it can be used by places that do not care if there's an current->mm or not.
-> 
-> If you are reading user space for tracing purposes, it may be done from a
-> kernel thread too, and that's not a bug. It should simply return -EFAULT.
+Fix a variable-shadowing bug in ibmvfc_register_channel() where the
+irq_failed cleanup loop reused rc for the H_FREE_SUB_CRQ hcall result,
+clobbering the error code returned to the caller.
 
-Is there anywhere where it is valid to call strncpy_from_user_nofault()
-when current->mm is NULL?
-So the check could be moved inside.
-Unlike access_ok() (and friends) this is a slow function and no one will
-notice the extra check.
+Introduce hcall_rc for the cleanup loop instead.
 
-Thinks more...
+Fixes: 0217a272fe13 ("scsi: ibmvfc: Store return code of H_FREE_SUB_CRQ during cleanup")
+Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
+---
+ drivers/scsi/ibmvscsi/ibmvfc-core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-I'd also have thought that kernel threads won't have anything mapped for
-user addresses, so the access will fault, the fault handler will see the
-flag that 'nofault' sets (or itself check current->mm) and return -EFAULT
-instead of trying to fault-in the missing page.
-So the extra check only affects threads that have mapped user addresses but
-don't have current->mm.
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+index 7818838669ae..145d559041f1 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
++++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+@@ -6391,6 +6391,7 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	struct vio_dev *vdev = to_vio_dev(dev);
+ 	struct ibmvfc_queue *scrq = &channels->scrqs[index];
+ 	int rc = -ENOMEM;
++	int hcall_rc;
+ 
+ 	ENTER;
+ 
+@@ -6446,8 +6447,8 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 
+ irq_failed:
+ 	do {
+-		rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
+-	} while (rc == H_BUSY || H_IS_LONG_BUSY(rc));
++		hcall_rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
++	} while (hcall_rc == H_BUSY || H_IS_LONG_BUSY(hcall_rc));
+ reg_failed:
+ 	LEAVE;
+ 	return rc;
 
-David
+-- 
+2.56.1
 
-> 
-> -- Steve
-> 
 
