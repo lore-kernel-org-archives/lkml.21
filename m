@@ -1,103 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204206;
-	b=UlgnZd7OnoduQL+Ntc7+dW2yzgqOczIrM+x8t2B+FCJC4GHBqc+RyBkg/EPogspdcjSQ
-	 r24+uO+mEgKGuqz0p+rwsWNSnlW7t7lC2UVGaXAkSUTt+jmGNZakxo1hjGtoQXsfuUUI1
-	 LoVPYYaREaKHV3iG14ERSiMfrQafTTPXDskVxb42zRwC25PgBbm2CrL4lVPes0UsSwmnD
-	 XL8FzNt7K6wEuokeyg8nOBzvX58RnYzkxhHiid+cQDEjk9Cnwds78NYQlKcWVKHnf1AH9
-	 M1e8dyBEgAWHBneC5SOtIkfV7JGUZjraDrSpAOEEIDmjcnwf8clPziUrggvuj5LV5NA==
+	t=1796204214;
+	b=e4m0l6JmdoonKpEuusbukrR57tYelQOfHvpz/eydkw7k9gdqAlY39niTxuxgxJXGHdPz
+	 oKwjJn4vBkK9F4xYaXIuBagss/Ry5FpwBK8zoaf0R0Yqetb+odjyHfo+LzobpGFk+cAqn
+	 7WAWnIj9thJblrMs70u1/4/uUA7ypIVxIAOOSGc2dQUu12J1Y2MHeUfzW8pzTY6sJPwFn
+	 zYHQIwv33L8e8/+TiHV6CyW1umGS0aiHkUyDW+zH1vY/8W/kQkkbYI9NqVVenZAtvIm/8
+	 PUKeNNw3g5bN1WP5Ge3GM/cY2LLLbdLK422+/6h2zyNiPEca6ELdwJ0bjm0+o7N4TQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204206;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
-	b=yVOVsWuL0LdtsTX8NZ0aScmksA7Kbdp6nCu1Tuv1u9TGxAe4Hezg2EegzIeCNSsQibXy
-	 hM5VBvmkMF19yJUeWyq1pCu20eIKxm3RtrHC1MkaEIPgmZtuxa/xYum7HFvk7kuDJVR42
-	 8aOAFnyzK4LaKCtQU3jpDWSNbcVJkm9Fpf96RX7Id8CZx1E8u/PrUk1bgISCO5iR/f7FQ
-	 X9Te66j5qh7Z0bpdRq1YRbcoJ4z7apv4M8Ou+ZJOV2EeV8CGqBU0iPf6FcUvaSLug7nv+
-	 uEfofjUduRGDGRIbQ0n00XQjklK+0cgKQtAI9II1rJXi3VCmxoOD5S9lZzLa6fCAE/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204214;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=pk0i8u7VHe3bgkWyqaWH90YyKwELsm3H+sJ5HTQpJp8=;
+	b=xmyv4/Mx9SBc2vndI5Kk2GIAScntxkrWIkhXCb3wVvAh+LUQxR/z35G3vZ4esEw52RUF
+	 2TBGx91c4J0VvEyIOFuhWWnRv8KmcfwEJKfH1c62S4ddJIxZDTZKtTApqTzYnfpJTLFWJ
+	 wVDabnsgWRH0XjYbvoxCUn+bWDb4gX/MczxaJO9pqh+LacKDZ0kcs3t3EDJ7G3zmw290r
+	 EY3IhfEYPrwbiWuR31xZ2tpL74CnWuVE89GksAjJiE1XyoZoYGafkd1Yd5y1fYV6+Iq3W
+	 gcEfAVndR99Juyr6rgPOZZf0mCfhjgtS2+GH3Wxz1s6/CdVW/o30+ZbLnhOT5a3DIEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PvGDK3SO;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MVkHvhE4;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7FD606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7FD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52136606A323;
+	Wed,  2 Dec 2026 09:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52136606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PvGDK3SO
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so96956965e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:36:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MVkHvhE4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796204204; x=1796809004; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
-        b=PvGDK3SOfJJko7o4YrMmyNNSLrXbURC20BSqxd7fx5DrqB9y9hDPfwe4/JG2ZbMLyy
-         nulr6ktwg6E4lmyLKgSJHbYT1S1a0jLVSyMmQ+z6b0vgRYhwFGwy8JPIbW6KxQG4cVup
-         zzH7g72Ar8MpotTyxzWoKKwwRPy0T6xtKsnYu0quqxJqq93ZJ+VT2lf/QU8AHc+LB1bt
-         Ie0Cv5SlPw58/Q9r7CJ9ACTzD41Bi+o8Jk4BSrFrZKZcEX41fZPFP0CyOB8liEOBaQGp
-         Y/u+KxFY14sC4z7ds+OHRnDArCZyyccvcRfx9vpf057jH+/i1EGdPBd4s+ChZ5z/zi8A
-         5WgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204204; x=1796809004;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ffveN90mQDvbKkXdzfxn4meO/+OebE9UKH+BnLqjdhs=;
-        b=frDtjD6EDQcE/x7HlvzkgLanyunZ5SCd9zczMlKHcZzeRY7BKQEawD/pKP3CXFir2r
-         SDJjcsLxstnJQEM94BCryz3fcN/7sFM91jPNzaodVJNDv0f7v+Oc7gxbquIUgVLTc0qZ
-         QBLfvx1hiVRoesiWe22WCKYb5bHikL2W3CeWufKGUDqUp2DgA7FT3eMTYNXXX3MGIx+1
-         JKupgT74iwjT+zaxW834l3W1Cmt4YEsba43vecJXqcxvfAVFfg6T5+RMfXugW+kEqrRi
-         QO1BdYEwpgN/Gl1Q4EQQNYejJhnJQA3/PASWaiE8O4BmSBfqiMpCF6S60Egp388XORpp
-         bBMA==
-X-Forwarded-Encrypted: i=1; AL+hErE5yugAVNPfaFg2ZEsdnUpbcItY7H7mBwhHF+0a2qET2Df0eBI2HdKHExXfM1qRfeRoAMOeiwgMM6g3uSE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Yopcul6zzM/JDlCfW4kf78eoyh4nT3t3t9OXAx6j6Adwz25CF
-	GvWIrJHwGbuZkrGLTL2VGr6OBTBsv/eoCyFSpPkW5OcrCmDNpGV2rm/ObrhtAylulxI=
-X-Gm-Gg: AZFdTZf3YewLvBCvA9yG7E7q5bGvXkSxNkjgSe9DIH8b6fPdt5DD1JZfUiaE/jDFGh6
-	bTw38OV/2hIAtfEOUcHjdp8zDR6ZmwdKiwGmyEeijYFbQHvZtDqWSI+w0GFp2k6gIs5v9xAGzRI
-	pj+DS2q7EPoDIfOExY/ZlB4o8wXLum5QAKnAjfy+14U4xNuGAqmhX57tcgTMIV2fnrCF4Hu9rQ5
-	Yfmh3wDRnBX5unAUP4YLpEWodQJEHqSg7xh06WHXmjQZ8W7vmVVRP8zQc3LMpqirZK0yCNOWrYh
-	CA83pacoPbxNIMF0P3xs3Sct5yeWKk/mwlw0CujmznOSUuyxqFOcmlDATkM3SPpB9XQI7WBT+e/
-	KXNLZy752ZC+3858A1Ht1ThF55l1EUoa8P0QnO9rd2FxNmdvwFz0c2YlKZVhYA+0vkJWFiHXz7C
-	b2o3CEvANFeHsnCiclDBcaERe0/ePjKolNewvUrSkLCm97tuo7Bva6FwXmeWM+dZEPrtcgeFBpb
-	j0xzR0mi+CZUdCfOWYjLacxx9EuOXpTf3IZ+fBroU30uu101vRpDVUR6KqVMX2Klwp2gf74BFmd
-	TrC+UFso/a8VzoDTimnJdoZerfzJ8c9NKw==
-X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr775567185e9.3.1796204203864;
-        Wed, 02 Dec 2026 01:36:43 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm2017854f8f.57.2026.12.02.01.36.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:36:43 -0800 (PST)
-Message-ID: <9f5c1c3f0d47629e8d397233ffda1a0b9bf81c5f.camel@linaro.org>
-Subject: Re: [PATCH 05/10] phy: google: usb: Set .owner = THIS_MODULE
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Ian Rogers <irogers@google.com>, Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam	
- <mani@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
-	linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>, Roy Luo <royluo@google.com>, Joy
- Chakraborty	 <joychakr@google.com>, Naveen Kumar <mnkumar@google.com>, RD
- Babiera	 <rdbabiera@google.com>, Neill Kapron <nkapron@google.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-Date: Wed, 02 Dec 2026 09:37:01 +0000
-In-Reply-To: <20261130225428.99361-6-irogers@google.com>
-References: <20261130225428.99361-1-irogers@google.com>
-	 <20261130225428.99361-6-irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796204214; x=1827740214;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=pk0i8u7VHe3bgkWyqaWH90YyKwELsm3H+sJ5HTQpJp8=;
+  b=MVkHvhE4AhUFuxtO9xGTtz9X8c1y0yfmJZHSFRSXiVbJqrXEHwK0WGlJ
+   FmnP3husUosc+FIpm44kkj9To8kns7TC8xSh1hm+Iwt6Voti8tb1QsIwc
+   jrYtJ0nEFB81y04YEqtamcpHB2XBqmWJu5HxzKfI46hzjfmE4xL5CJLMJ
+   C7D5BIKcJsjoUl9jth67NvwlyoVZ6P/Yh7ampJDLHHgbU+ytJ1LORQLVa
+   J+sGka3gzfolzP2iMjHVBZbPFCIb1mz8z3m7cxi1fmoqhLua6OJ9jnczv
+   hY0n0bIAB5WRpZ3am1I09oB8BMnNgvAVVt28Xws/ILHoIAXB13U0RC3Qp
+   Q==;
+X-CSE-ConnectionGUID: mHjIG3BbSh+FU5nTy4DyxA==
+X-CSE-MsgGUID: DWRTenfxQiG/kiGvNMIkTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5032856"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5032856"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:36:54 -0800
+X-CSE-ConnectionGUID: OiNukyfLShu0PdT54pq6ZQ==
+X-CSE-MsgGUID: w8keRPvtTCqQ9gcGIu5PLA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13578284"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:36:49 -0800
+Message-ID: <bca3d06e-8825-41f0-9188-c3f28ac5d8cb@linux.intel.com>
+Date: Wed, 2 Dec 2026 17:36:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,25 +72,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/36] perf jevents: Map cpu_lowpower unit and handle
+ uppercase 0X hex values
+To: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Zide Chen <zide.chen@intel.com>, Thomas Falcon <thomas.falcon@intel.com>,
+ Chun-Tse Shao <ctshao@google.com>, Lalit Maganti <lalitmaganti@gmail.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Sandipan Das <sandipan.das@amd.com>
+References: <cover.1796199085.git.irogers@google.com>
+ <5befc9386d80158e2437ff506a50ac20389427af.1796199085.git.irogers@google.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <5befc9386d80158e2437ff506a50ac20389427af.1796199085.git.irogers@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 2026-11-30 at 14:54 -0800, Ian Rogers wrote:
-> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-> the PHY provider module while the PHY is in use, and of_phy_put() calls
-> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-> phy_create() cannot populate ops->owner at runtime, and
-> try_module_get(NULL) returns true without incrementing the module
-> reference count.
->=20
-> Set .owner =3D THIS_MODULE in google_usb2_phy_ops and google_usb3_phy_ops=
-,
-> found with Clang's require_explicit_initialization attribute.
->=20
-> Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB =
-PHY driver")
+LGTM. Thanks.
+
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+
+On 12/2/2026 4:20 PM, Ian Rogers wrote:
+> Arrow Lake event tables use "Unit": "cpu_lowpower", matching the
+> kernel PMU name registered in arch/x86/events/intel/core.c, but
+> unit_to_pmu() only listed cpu_core and cpu_atom, causing cpu_lowpower
+> events to be emitted with PMU name uncore_cpu_lowpower.
+>
+> Add 'cpu_lowpower' to unit_to_pmu()'s table, and accept uppercase '0X'
+> hex prefixes alongside '0x' in is_zero() and canonicalize_value().
+>
+> Fixes: ba56a910635a ("perf vendor events: Add Arrowlake events/metrics")
+> Fixes: b8db070f389c ("perf jevents: Drop or simplify small integer values")
 > Signed-off-by: Ian Rogers <irogers@google.com>
 > ---
-> =C2=A0drivers/phy/phy-google-usb.c | 2 ++
-> =C2=A01 file changed, 2 insertions(+)
-
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+>  tools/perf/pmu-events/jevents.py | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+> index 34325e6d7e05..0a361b9bd8be 100755
+> --- a/tools/perf/pmu-events/jevents.py
+> +++ b/tools/perf/pmu-events/jevents.py
+> @@ -313,6 +313,7 @@ class JsonEvent:
+>            'UMCPMC': 'amd_umc',
+>            'cpu_core': 'cpu_core',
+>            'cpu_atom': 'cpu_atom',
+> +          'cpu_lowpower': 'cpu_lowpower',
+>            'ali_drw': 'ali_drw',
+>            'arm_cmn': 'arm_cmn',
+>            'software': 'software',
+> @@ -322,7 +323,7 @@ class JsonEvent:
+>  
+>      def is_zero(val: str) -> bool:
+>        try:
+> -        if val.startswith('0x'):
+> +        if val.startswith(('0x', '0X')):
+>            return int(val, 16) == 0
+>          else:
+>            return int(val) == 0
+> @@ -331,7 +332,7 @@ class JsonEvent:
+>  
+>      def canonicalize_value(val: str) -> str:
+>        try:
+> -        if val.startswith('0x'):
+> +        if val.startswith(('0x', '0X')):
+>            return llx(int(val, 16))
+>          return str(int(val))
+>        except ValueError:
