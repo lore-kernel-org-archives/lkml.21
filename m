@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.51.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201324;
-	b=ozjGfKj3eOVgpN/JVVYLQeFdiah5+3FeYKNDtlvp5KvZLKADnAySU9uCdcURYh4aQr42
-	 6iHXayzG1UH6gHwzmFA4CV3/mh5X3CUnItqrGiteLsgtlNe/3H0abpOFRYWEVQ038qZlT
-	 nonNixZ7PosN/rFQJyGG/Qsfo89x6qOnZgkxE5axiHTvw6mEVavreQvW+zp2QQGf4UTMX
-	 kvaCApJmhdT/Q0AaqSf4BLf/h23xmbYhHy1HwHLuGPauEC3NlGNm0u3Ul3SLhad9rFrpF
-	 ZLVzOoqvyRMptF2Qr9HJOSV06A12nUGwvGw64OpCSVi9u4ipLJftNrUM6dL8NCdzn/Q==
+	t=1796201336;
+	b=1EXDZBYsrMtbpUQR7M5uqPCn3gVaeK3+IsmAfG/T9nixAoC4pzn5E5mbD/6fVdN64NDU
+	 sTrRmtWIGWrBzaILw7CtanUe28epbn4ASTgHTaMtcK4ZRZfoCcYs6Llm7Zqd4uRilc9z6
+	 CsgHtw/ntGC9FlrLnay1uDJXQT1Xty6HsO2P3HZPZwPHzv6WCBxEdDUjSWG/oQw0qxNrV
+	 9RbP7+l7LGInEFCYuqBAc744CbjFMMsmIJTacP2DZOkclpRRq4yIhv2mW0Va3bEpl+0I9
+	 tCY1iknuvSJajRGnMBz8SVhqmxW4dNddDIG0xALCsxJMdALdx7lEl8VFtNgf2uq3E/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201324;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:From:
-	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=i4JTu0YnlAibI2/elNiz/zd4H9e1qBJlGViIyCn6jTQ=;
-	b=y7ai4/Bv01FyCFKSqcw4NIv+DFR4r+56hTXK2E3x7vjXyUlCW4I3HCYwlQcqRjXiYgxQ
-	 V6HhsHBTVkBO+rd4LX9J15ySbaNEN1B1jk1AF0MpwpD9e4z4HRtjJTWOfUrC99cVXnAk7
-	 mbVWr793riVKLeFEnbEhWFs+CsXUpTTuGEoo1WAIFC61u6m+GqANsk+kDvlCstvVqVyxI
-	 hCb/zEqC5zz2cb4rBAOAQ2gW2MrfPchI9C77LWIrb2bHnvoQkVR6RO3jwYIavhSvMQWl+
-	 Fdz63w5FfYI+CGl//HEYJXiUo3VzZqizgV2c3CmQ1y5uUvFKFZfWWFEPW8W8+lNwu8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FOENt9zsDn6fajiFaJ9hRrS2GDEWFZbL7UQHTTwnpPk=;
+	b=Me9y+/6GHVhAHVIk9lW+XhN4X6kafsXRCUtkUf10FCw8Js9kWZ1np7zNCvuhnjmeIhHT
+	 qMao3jLhbVtpIIgCEyJ9SYr7ztiV4dIOg4Nf6ho8KH3WEtNVt4+KPt/tSyoxACtjH3wCM
+	 1U6Nwq2+caquJNJKSC1lCmEAoAi2Rjljvc7qz6b7vxMhUNHZ+dL3wlpTd3H8tMLbf/yLJ
+	 BcyNjsQhgMfbPCMPEdGIHe+4Xr8yy0dQAuZ23Kz2PFjxQSOR1BAZ8F4Z6oCogUYHS9Pgh
+	 W3pshEXPDFI64a36rq4D3gXPi0uet139/nauyaH5MxC1VUEYJdMnmM8JETn70gWQPVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.51.103
-Received: from lgeamrelo07.lge.com (lgeamrelo07.lge.com [156.147.51.103])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAa86cXU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F1B606A6AF
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F1B606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO yjaykim-PowerEdge-T330.lge.net) (10.177.112.156)
-	by 156.147.51.103 with ESMTP; 2 Dec 2026 17:48:30 +0900
-X-Original-SENDERIP: 10.177.112.156
-X-Original-MAILFROM: youngjun.park@lge.com
-From: Youngjun Park <youngjun.park@lge.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>,
-	Lian <lianux.mm@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v12 2/3] mm: swap: skip swap tiers above the memcg max tier
-Date: Wed,  2 Dec 2026 17:48:25 +0900
-Message-Id: <20261202084826.2131931-3-youngjun.park@lge.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202084826.2131931-1-youngjun.park@lge.com>
-References: <20261202084826.2131931-1-youngjun.park@lge.com>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E7E6606A32C;
+	Wed,  2 Dec 2026 08:48:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAa86cXU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7671B1F00897;
+	Wed,  2 Dec 2026 08:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201335;
+	bh=FOENt9zsDn6fajiFaJ9hRrS2GDEWFZbL7UQHTTwnpPk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NAa86cXUYpnFlDjLGfB8X8CMJ5yySUv5CL1AsXA5NcOmd9MwQMLmjmVe/EJ605UR1
+	 8W6gASjI0GOGNzNEil6wq+wvF3xX9rqBaA8Jkeg0XfA11JW3EI+03ihRm5hAPPKeaU
+	 BVdoNy4f/nJrE5mV3A5gZFxtIsGyEqqHx1WwgWWU7skyOnKOM4OcwsrhMt1ZmYvfU6
+	 pRjq4x0CfAYGgiabSLEvkoZO6KmNJJ0rvOAvawOly2o5ixoIJTO8jXFi/wKsFw+qNV
+	 pir8poHR9xK8UCpfpjc52NMbF+VcaChtpz2o/qyYmCNSuBZYr84h7rzGKAcysFoZsL
+	 YhnPnnegZgKbg==
+Date: Wed, 2 Dec 2026 09:48:51 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Lin Tzu Yang <rongh7426@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Bamvor Jian Zhang <bamv2005@gmail.com>, Jonathan Corbet <corbet@lwn.net>, linux-gpio@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] gpio: virtuser: add a selftest
+Message-ID: <6ze2bt7j7k2buqo3ayht4v43ljtfpfyu3e2cuobmovyj4ncdqc@scuzs3cd5r7t>
+References: <20261201142703.900902-1-rongh7426@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,70 +57,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201142703.900902-1-rongh7426@gmail.com>
 
-To allow per-cgroup swap device selection, make the allocation paths
-skip swap tiers above a per-memcg maximum. The per-CPU cached cluster is
-shared by all memcgs, so the fast path is skipped for a memcg with a
-limit.
+On Tue, Dec 01, 2026 at 10:27:01PM +0800, Lin Tzu Yang wrote:
+> gpio-virtuser has no selftest yet, while gpio-sim and gpio-aggregator
+> do. Patch 2 adds one, driving the consumer against a gpio-sim chip.
+> Writing it turned up a documentation mismatch, fixed in patch 1, and
+> two driver bugs, fixed separately against gpio/for-current:
+> 
+> - "gpio: virtuser: fix one-byte overflow in lookup entry key show"
+>   (20261201024151.872725-1-rongh7426@gmail.com, sent earlier today):
+>   test 2.3 reads back a 4095-byte key. Without that fix the read
+>   still returns the right bytes, but KASAN reports the overflow.
+> - "gpio: virtuser: report the right dev_name before the device is
+>   live" (sent just before this series): without it, test 1.1 fails
+>   with "dev_name changed when the consumer was enabled".
+> 
+> Testing, in a QEMU/KVM arm64 guest (KASAN, configfs-next 2e0fad9d2eae,
+> gpio-sim and gpio-virtuser built in, busybox userspace):
+> - with both fixes: PASS in five runs, no kernel warnings
+> - without the dev_name fix: FAIL at 1.1, as expected
+> - with only the dev_name fix: PASS, plus two KASAN reports from 2.3
+> 
+> The series is against gpio/for-next.
+> 
 
-No limit can be set yet, so there is no functional change. The next
-patch adds the interface to set it.
+Thanks,
 
-Signed-off-by: Youngjun Park <youngjun.park@lge.com>
----
- mm/swapfile.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+This looks good to me but I'll wait with applying it until the two fixes
+you sent are upstream in order to not carry buggy code in gpio/for-next.
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 95928d9f85da..d30ee41f8217 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1439,6 +1439,15 @@ static inline short swap_tier(struct swap_info_struct *si)
- 	return si->prio;
- }
- 
-+/*
-+ * Highest swap tier the memcg of @folio may allocate from. No limit
-+ * can be set yet.
-+ */
-+static inline short swap_memcg_max_tier(struct folio *folio)
-+{
-+	return SWAP_TIER_MAX;
-+}
-+
- /*
-  * Fast path try to get swap entries with specified order from current
-  * CPU's swap entry pool (a cluster).
-@@ -1456,7 +1465,12 @@ static bool swap_alloc_fast(struct folio *folio)
- 	 */
- 	si = this_cpu_read(percpu_swap_cluster.si[order]);
- 	offset = this_cpu_read(percpu_swap_cluster.offset[order]);
--	if (!si || !offset || !get_swap_device_info(si))
-+	if (!si || !offset)
-+		return false;
-+	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. */
-+	if (swap_memcg_max_tier(folio) != SWAP_TIER_MAX)
-+		return false;
-+	if (!get_swap_device_info(si))
- 		return false;
- 
- 	ci = swap_cluster_lock(si, offset);
-@@ -1476,10 +1490,14 @@ static bool swap_alloc_fast(struct folio *folio)
- static void swap_alloc_slow(struct folio *folio)
- {
- 	struct swap_info_struct *si, *next;
-+	short max = swap_memcg_max_tier(folio);
- 
- 	spin_lock(&swap_avail_lock);
- start_over:
- 	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
-+		/* Skip tiers above the memcg limit. */
-+		if (swap_tier(si) > max)
-+			continue;
- 		/* Rotate the device and switch to a new cluster */
- 		plist_requeue(&si->avail_list, &swap_avail_head);
- 		spin_unlock(&swap_avail_lock);
--- 
-2.34.1
-
+Bart
