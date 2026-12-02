@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189264;
-	b=JWosoCdtSzgYb5xnkIn1nt5l8tJgctAihafikvYci47CD8HH+EENRoCsa4CWQvtv/0or
-	 oCg4hJToYdy52/BvGfysXcCVgaYgoiWJChcFAxg/Hh6ipyo+Eu+bOy1vsbYGb8AFQgHd2
-	 aDtq3ycO4Y4KrYznoCo02xIrHE3nvzX/gUJihpA68ZteuRwZczH5G5IAKanYsndzAWi4E
-	 gEHwd1BtGTCs+RBJBDgpP8DD8vn2Ir2iQmc7WUc0AM9E8y02KAq4BylTxGDCUt10pvm64
-	 zx3HxXCxzd8ZXNoNtXzbSgWk/OEd+1j/fTgd/HG0U09SnNVLj4sIjtTp9JCYy/+pujQ==
+	t=1796189282;
+	b=pvXj3xutrhu1AQd9M2kDaaZ5FVS4VhWVfHQlGlanHM5zVWbd+ECEBR2ueeo5Cewcaazl
+	 cWMlBwKRhe2xPps4WKD59gaVa1pRJKItVrYCXwPSJnbGHexpl2OqSq/p4I1XEjIEEdIxP
+	 aYUUUVYsiBsuwnuhEu3Fvy9VDYaC6zYHG9aamP56eY7ZYjlxumo4GSKUoXmO/qp44CGbo
+	 ISrcqgAWrBGMC0NPtv3RQ527su5cFOPN42xphS3S+aPHafx5efYu94+ePe79+6WjLHAuA
+	 QkjUHadUt/60PrN0u4dumdZJlL5tXx12JICB0UV2wAH1PDBEJCjzBPpIwfkU7ZpNcJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189264;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
-	b=se6wVP6GTkbHCR+7OR/BDGG02pjtuBRPWnJpRUKF4L6gKus1mmSm2g47uFeurpFcxENA
-	 QbWHCvnlg5MC66w2nPV8UgaCKobitw3uvrf/MMo6QZp4uTKD3yX7IF3oVtUtZH9NQpU0r
-	 bN/L5TRyiogwAbnY5NYRno1XfytPe9ULbe5tXlYB7gzhBA8Nd5FL4dIpwafJhcvewWN9p
-	 DuY5UvmSzNkUkRW3Gyng1jOlWxzBcOia1GfW8v0W6m9CGFNblLTnrk/dQqS+8QS1gf5q0
-	 +0805XOQEJYXCfZJEjEal/Voaxr7ujTHGIX+ExrdNV0AOUTgSGDIfWhMcxLePuJhZ3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189282;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eAulL4JXHY2/pDqCpDRVruTqXECqGyyCoArNWtaPneY=;
+	b=WUSBuXhrhBreM9nBFSdwP31NLSiosKjvkhSjp1HBUseoXvbEP3c69ueROLHxvSz+OGYZ
+	 3FryAnCEpl0zKbYKAkZmP3kEgaPF9plehFPoYXVS1gLNt8ZE6DxY8kWz2OsK7uji+dwGJ
+	 1Ow256d4ARRT/tN/6uS1CVu4tpHxmndcsz5THxsBgUOXQ/3KBIaEg6oUutW2QYCs4Up74
+	 YI3G+HlJxki0BqhKog0eEXDoSzbkPqApOx+KvKDcJ4TdmbOCd7lii6Wv40bcIb8E/4YwJ
+	 95ODQ6XfoKpbCfcRlgl7KF5sefGpw0nMXI4hKnaz2bXNayB2c4IpCtolWoIFtQukdgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj2Nz5uq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Fujs6l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C0D606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A93D606A333;
+	Wed,  2 Dec 2026 05:28:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj2Nz5uq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3531F00933
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8Fujs6l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0095F1F00897;
+	Wed,  2 Dec 2026 05:28:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796189263;
-	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hj2Nz5uqYtqyhjCl6SFRtaSBO27no49k7pJ/XAleVBNI8me5g3KQ/Y1LFAp+0Q0Vx
-	 csmlwlgo/h7hq6AjkKpLb9+lnYbuc0ZX9e/YRHua4mM3zC04aYk0bD8g+v2Qj86G2W
-	 kKeJkX9YhLPL3hClm/xnxPQ9igTZJgY2OqFkvf5YM5ptNzSKkTApp660nF9fsMP97e
-	 eW1tGftNq+6YyeaXC4CrrhSNN+zHStGinyq4pTLBO3jQX91BmhKYeT/9O28w1+lt8z
-	 PRAH5A19PV0cuNPfolY4VXned22Mrhns4n1IMQsCnCZHQrbEl/CNnAv5BxfSNtuIz4
-	 IT4xbNNU7kcoA==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso82740366b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:27:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGrnmk0twRTktyBWyPr5H+Kdtoc5NSfjSWw/lZajoRawAPz9RMGQWDe4OcZ5PKptDFUs5yDqsIFYwW6z7s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BvJPQTfbd/5EW1tdrCviK7C0xRnbKbMJzragupgQjiccOGoi6
-	X27z1wykuApaLUtaY+hDj1nZI/iJDCUK1/5A1rxj3M7hGfCUgqPFwV3CAoG1T3KEfCFCfl7gTIT
-	ozkuZ3Mnrr1k7vp4yDkeuZu10/YWVcZlCbq0T7K+DZQ==
-X-Received: by 2002:a17:906:390c:b0:c51:214f:760 with SMTP id
- a640c23a62f3a-c513a9aa575mr2192932566b.33.1796189262759; Tue, 01 Dec 2026
- 21:27:42 -0800 (PST)
+	s=k20260515; t=1796189281;
+	bh=eAulL4JXHY2/pDqCpDRVruTqXECqGyyCoArNWtaPneY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=c8Fujs6lub+cmOFcoGM6OnaaYG6kJx6n+a75wpfdJrOPrh2Ipo1ZIBn2DP0u5thyd
+	 PosR1v5aFckfDtHhILLoZvfi0s9WfZ8GfkwEiNlmL+OgU15L1gtP5QOwjD4utTuM+K
+	 UhzBa6WfLqNxszF66sw9aQy2+MHKN3HFRGEodEpfB/jY5mQLxX4FaEU5WGN6takj4X
+	 sEre8bpS771pDgwY9fWw8ANIz1tiF5PKZd6tq1lNGg0dCAJX5OPZxd4eQfGJcTzhuh
+	 SAla4ES5H4EhGcTq/R/Yc/60Id7Tt/F44s06b9U5CyEzraoUoLvs4tJVoMDfiLHnsl
+	 JkWOzoRaAVE7g==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Jim Mattson <jmattson@google.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH v2 1/4] KVM: x86: Acquire SRCU read lock in KVM_SET_SREGS[2]
+Date: Wed,  2 Dec 2026 05:27:51 +0000
+Message-ID: <20261202052754.3170526-2-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <20261202052754.3170526-1-yosry@kernel.org>
+References: <20261202052754.3170526-1-yosry@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,99 +62,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com> <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-In-Reply-To: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Tue, 1 Dec 2026 21:27:31 -0800
-X-Gmail-Original-Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-X-Gm-Features: Aa3M54o1PHtnuMKGJI7okXFTLLSmQg702DnRd1Lz7o22_B6QmZyb7hf_33_8htg
-Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Barry Song <baohua@kernel.org>, 
-	YoungJun Park <youngjun.park@lge.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
-:
-> Ah I see. It's logical footprint, but enforced on an allocation/used
-> basis rather than mapping (i.e address space reservation, which
-> existing vm.overcommit modes regulate).
->
-> I think swap sizing is still the wrong interface for this. IMHO, it's
-> a crude emulation, with some downsides:
->
-> Say the desired logical memory limit is 4GB. We have 2GB of physical
-> memory limit, so we emulate that by setting swap size to 2GB. Now say
-> I have a hot file cache of 1GB, and 3GB of cold anon. That should be
-> allowed, but you'd thrash prematurely or OOM because you can only
+From: Sean Christopherson <seanjc@google.com>
 
-I think you and Kairui have different requirement and assumption in mind.
-You seem to want the maximum compression. (Max memory savings).
-Kairui's usage case cares about the consistency serving quality by
-limiting the total amount of swap (a bounded performance penalty
-caused by swap). My read is that, page faults have a much higher
-access latency than RAM. He is trading less memory saving for more
-consistent run time behavior. The compression ratio is determined by
-the workload, which lacks consistency from a job scheduling
-perspective; he does not want a high compression ratio if it causes
-too many page faults in the worst-case scenario, which would impact
-serving performance. It is OK to OOM there, because if you have too
-much swap, your worst-case performance is trashed anyway. In this case
-the solution is to increase RAM not increase the swap limit.
+Acquire kvm->srcu across __set_sregs_common(), as it could end up
+accessing SRCU-protected kvm->arch.pmu_event_filter on AMD through
+svm_set_efer() -> svm_pmu_handle_nested_transition() ->
+kvm_pmu_handle_event() -> pmc_is_event_allowed().
 
-Both requirements can be valid use cases.
+This triggers the following splat (with CONFIG_PROVE_RCU), and risks a
+UAF against a concurrent KVM_SET_PMU_EVENT_FILTER:
 
-> offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
-> 1GB of file cache does not fit in that 2GB limit. If we can just
-> compressed a bit more all would be good, but this requires knowing
-> apriori compression ratio to properly set this limit right.
->
-> It also limits the offloading potential of the system. On a system
+  WARNING: suspicious RCU usage
+  arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
+  ...
+  pmc_is_event_allowed+0x27c/0x2b0 [kvm]
+  kvm_pmu_handle_event+0x365/0x880 [kvm]
+  svm_set_efer+0x16b/0x1a0 [kvm_amd]
+  __set_sregs_common+0x2fd/0x6a0 [kvm]
+  __set_sregs+0x37/0xd0 [kvm]
+  kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
+  kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
 
-Yes, that is the desired behavior for him because you two have
-different constraints.
+As a nice side effect, this also simplifies the existing load_pdptrs()
+SRCU critical section by using guard(srcu).
 
-> that relies on proactive guest-side reclaim to overcommit VMs, we
-> could have offloaded 3GB, but instead had to stop at 2. This adds up.
->
-> Unironically host-wide memsw is correct semantics here: physical
-> memory usage + anon offloaded ("swap"), but irregardless of split. I
-> think this calls for a new interface. If we're going to design
-> interfaces, why not go for the right one?
+Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
+Cc: stable@vger.kernel.org
+Not-yet-signed-off-by: Sean Christopherson <seanjc@google.com>
+[yosry: test and write a changelog]
 
-I see different usage requirements; there is no right or wrong there.
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ arch/x86/kvm/regs.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-> >
-> > I really want to know more about the Android case here too, does
-> > Android set a limited zram size for a similar reason?
->
-> Zram just presents itself like a physical swapfile, so I don't think
-> there's even an option to make it unlimited?
+diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
+index b1527d5bcccc5..82df3901bcfe4 100644
+--- a/arch/x86/kvm/regs.c
++++ b/arch/x86/kvm/regs.c
+@@ -571,7 +571,6 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
+ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+ 			      int *mmu_reset_needed, bool update_pdptrs)
+ {
+-	int idx;
+ 	struct desc_ptr dt;
+ 
+ 	if (!kvm_is_valid_sregs(vcpu, sregs))
+@@ -583,6 +582,8 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+ 	if (vcpu->arch.guest_state_protected)
+ 		return 0;
+ 
++	guard(srcu)(&vcpu->kvm->srcu);
++
+ 	dt.size = sregs->idt.limit;
+ 	dt.address = sregs->idt.base;
+ 	kvm_x86_call(set_idt)(vcpu, &dt);
+@@ -605,13 +606,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+ 	*mmu_reset_needed |= kvm_read_cr4(vcpu) != sregs->cr4;
+ 	kvm_x86_call(set_cr4)(vcpu, sregs->cr4);
+ 
+-	if (update_pdptrs) {
+-		idx = srcu_read_lock(&vcpu->kvm->srcu);
+-		if (is_pae_paging(vcpu)) {
+-			load_pdptrs(vcpu, kvm_read_cr3(vcpu));
+-			*mmu_reset_needed = 1;
+-		}
+-		srcu_read_unlock(&vcpu->kvm->srcu, idx);
++	if (update_pdptrs && is_pae_paging(vcpu)) {
++		load_pdptrs(vcpu, kvm_read_cr3(vcpu));
++		*mmu_reset_needed = 1;
+ 	}
+ 
+ 	kvm_set_segment(vcpu, &sregs->cs, VCPU_SREG_CS);
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-It is just an example, the goal is to discuss the desired behavior he
-wants from the swap system. He does not want it unlimited. You do,
-that is a different requirement.
-
-Chris
