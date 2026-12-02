@@ -1,71 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229487;
-	b=kx14EhofDZ1Tu60+ijd2OBiTpujFRDo7zaIQJYG8BttpfiNjALgQFRIh9B1yvMN1qzvv
-	 t6TMqebqFdqhPKIQFWImlmjb0a0mbliJDPU7SM9lAbAIWOjPKUOFQBb0Pw4QE9Tq5DbVh
-	 br60SwL1f6jfgBCitTYwUvJddlfBeBiF1KftdnkPmmwUq5BiNUMqvdjVILCA6OBF9t/Qd
-	 fjvWkz0JIkXttfOWuhBuai4+EW4zOdkfJwqELUD8MG4ZK4NaIwEufy0s7jfPCjYYiagAr
-	 bjFiimJt4E9/zM+uYZ6W15ml+QYOsIup7WXOTvPa4MXAMFBvryuGR7jbg170x2lhApw==
+	t=1796229503;
+	b=ZFAIk+ocwvCt1wUJfAtmTg62Tacg9++Qvn4iPNhP8Am4TnOsGw3QgnicT5J3T8+wFOkw
+	 PNv3TxV72l1BC/W5RG+vcXidiVqqPQ3N7RmwwNRvtUh4cNiq+51yRlxP/yrKXmI9muoDt
+	 0ENfety0AMQ2Fgp50lI0s9DAkERHazHFcENoKwp6B9IMwoMKiH2mQAAbGq/hmBVRa/KZu
+	 5B0y3IEGNWDRNO7kRPvCMxpHFCsf4JoVavA2FoENRI4CnlE9xbiYUYUp/zbsa9GqUKfnb
+	 d64z+b/jccUaD+DXwusWi19XOx+O+zolKrPDHhvjiI/6vSFglCHAwlbeOvCL5gdb5ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229487;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=VgSvGX2gzUfD4YlxvtUPghGHIRCh56ru+Oetq2rpCBk=;
-	b=J7s07bx0p/zf/cJBVi0wl0rdleeldXSYlW86vg8nWgSu15cNt4Fe4HCqDDa4awDDeU+H
-	 /eaHOeuEXEca8FVqWXQfywkiUjhbASspEhANp+Amb7EQtUsT01MYUmgyejlVlu4LWZPLb
-	 xJSyLuSkMwZKPmhGgpEG6iJg4OQ9P9UGMo0cObXAlYQKkmuGRkyU7qnPHAZDs1M3YfMMP
-	 Fvl758JC84pS/AuY4z5IwMMxR1nVfrMVhM+4wpuNFv0uBwyZZN7pUamMUonY5SH9zVxFz
-	 0EdiF7tD9uP+mlT0bgQflyFPTdyDZtcqrPDzv6jLD/hpx9U8g6dzmiaFz4DcWVq4O8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229503;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=g9VZXPa1MWWh00vGx4xRAeOqUg+L/ZHFMFai4ALvofA=;
+	b=hmLtIJrMiiGH2BYb8k2cROHPY9rtukWv5p+nndVFVNib2hXP7nt2sS7j3adyejJ0p0d0
+	 wXRpGy9aIFefad8rvpHr6CfvpGLSSd5vsI5Tt0vy3R/mV4UWXJhOr3P4nrJqc9riCfJCq
+	 qCvmA2NLHl+pKC+16+j3/A+jh8LQJXp8KErATccttadkaf5u2gh9Ak3GpZ6LLxf8VHsQD
+	 B0yrKgcDXVD5PqTJrkcQzofljyUGJl0toor64HmiJO6Ml+GJnXJag67s1D+bk/XKsJtvM
+	 if+w3ZgHA/Z01L+AB6Tl5hYAgM+3F0Za+C84SCzp48BGKfjL7CXnCTVFZ8dXilv/Bnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="IM4Z2Z5/";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hO2fVuiE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CEwEWDOG;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A65606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A65606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CDB606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:38:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38CDB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IM4Z2Z5/
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hO2fVuiE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CEwEWDOG
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2GaYJP1598155
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 16:38:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	g9VZXPa1MWWh00vGx4xRAeOqUg+L/ZHFMFai4ALvofA=; b=hO2fVuiEYL+N1XzL
+	50iXR/XI79Yg7bMtu7Mx49vKck1G2ClNnskn/Ntmugq0AABexsSaQ0zRla6OFUe6
+	RRYawddsINWAeOP2tD7n5zYBZQkKswrpuk0WkpZAcCybCg++VReULxftDoTRdhid
+	8FDh6HPI4XURSWBQlIm9exRfNWjx20034ihqRxlB92Tw+svm6H0+HkR+AlqHeSMb
+	i8rNHpJ82Tka4Ysnanj0+2z4tkzkeZXlu0SaZRRwOEGHaY5f5lt4hxt3lOOTTIG6
+	DyZ8Z5WMnkMX4A90ZFY20FMwjJRUQ2qOMYg/PtGbeAC+WvVwIWzoWzVQNjlG+WUM
+	YWaXOw==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj431bu3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:38:22 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7d2d1f86515so544137137.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:38:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796229486; x=1827765486;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=VgSvGX2gzUfD4YlxvtUPghGHIRCh56ru+Oetq2rpCBk=;
-  b=IM4Z2Z5/RsSY4CMWlI9kC7Ao5rdwhIx3YQ1kRyNcYFTnI+KQKzXUTz2d
-   3wnZq8KCm7iW52xINV2kmQ9BZUiEJN23LUb6DlolgCNmerId7Yo5FncOu
-   qYajGy5cZBWpkE9sEVOaegOmvKSmmTWGUWztUDoJzfGcT+g72iNxDA9bM
-   Brw5dZcpcDtXxeCHY5YzNEGhA5q5CrxjJLiytiGAik5x41E6d4DXY1273
-   RYk4xfpA6eBarLwRiRfvnT8i6S10OvLc9216GEdS3AGfl1V6ZK0Ho6m+q
-   BrnZNh060g68yXa7p6Y3R/ePtedjru7iufCJeAELYS2RkibfKFXs1u02J
-   g==;
-X-CSE-ConnectionGUID: DN1B0a2PR3u23tR8jH97qg==
-X-CSE-MsgGUID: 3N4r6JJWSR+pa69+783dBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5166183"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5166183"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:38:06 -0800
-X-CSE-ConnectionGUID: QKDIOdrfRNiMiGKLR7hyvg==
-X-CSE-MsgGUID: LN4VccpXRouosAm9IAzX2w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13592012"
-Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:38:04 -0800
-From: Alexander Usyskin <alexander.usyskin@intel.com>
-Date: Wed, 02 Dec 2026 18:37:42 +0200
-Subject: [PATCH char-misc-next v4 4/4] issei: add an in-kernel client
- interface
+        d=oss.qualcomm.com; s=google; t=1796229501; x=1796834301; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g9VZXPa1MWWh00vGx4xRAeOqUg+L/ZHFMFai4ALvofA=;
+        b=CEwEWDOGYEq2mo4vubDjluTD+pxBxUiB2sIxZ+RaYU5C0T+ahPllOwg9zknQQwpRcU
+         NJ8IIxfLwn3fzr8ZPzRJQ1GZQq0OLCZbKecohuCalfjafCYXhk85ymompz8FzqeI5oXx
+         mx9x6PycTMw1Sh5E8b6W5373vmidGOGiGUBXdfGepg8/HB1hQo5XavlPiZuHg4j7M7aW
+         TjBzz6dFa6+xBVYLneuwqs/ij9rHWDc2jgNfx8LV51EZYEaHxhIBLzIIvmN8V1RzxxIm
+         B/MA/4PtZXpvbtIWr/I7qT1L0bUvJCGvEaNC9ChbdZ+JvoH2s7ug0GgFkW/E3Pyr4aRH
+         Z2gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229501; x=1796834301;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g9VZXPa1MWWh00vGx4xRAeOqUg+L/ZHFMFai4ALvofA=;
+        b=i/5pxjhCIMKZCgYBKumWB0+pQvPG+zyVENWwumKarLNSuFpmYZ5q8gm7mQWvTGCXa/
+         9WkvxGdECxIyrh7jpiAhkYf4QwEcpq3ooybyEbwJpR7zlRfHFzd9ohksjpMIUvij0O5l
+         RaKb2Q28dFOh2ekOW3IielK+/yOtgjl3n2aIRMdJvMnI9A//4lQlRRQIZvg7A0RXQbsx
+         LI0OXFcOTXVSopeVuFJOU1ETn+z0FXGeWS/yK6PPK9IDOME2V9UsYYrFDg0mIG9sWHOS
+         HfrUz0ljZ15DP0+7mOPl6O6Osc8V2ABp2Ej+foboT5uttPVDgDP8fHQSUzAadh3w1E+x
+         mdRA==
+X-Forwarded-Encrypted: i=1; AL+hErHMZGooO4CRs45TqE3iriSdehfgECKtJg56eLC/H5I2JkFgmH/zrd98cu85aOh7OmeVmaom4VG4kdY0t9I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xuL0qHDWmvFBB5cbMZQr8w+iwp91svCKmMaWSmdkg4xvn/1ya
+	JSOGJQTDbvxoqpUONpVFYR3yIJIYq6abWyMpkqY+eDk9ZVV0NvXg0lUZtyho0O8rrx3zBJdnd98
+	AXfdFF8tOSWqJESH/mTlcsIgCjJ5160p1OZY6ATyTqlh+JiK2o2TDkd/ffNqlc3awl9w=
+X-Gm-Gg: AZFdTZc4nqtuxpqFujBmt7WmnJpz9q6U4M1uZhVCJJipvxsPxvr+YfQ6mVOMgboc0yx
+	qeDKE2PLrVTYnrQfJ/u6CBw3a0nPmH5kfHha1fk0v/k+7udW0v05dcuYiSkU+Xn9zrycYruep/r
+	vzLW/OB7n6jNMKR+F11HirLGRBYziBm5747nJUSNvLxBR+j7nzWVAXKV+6DkMdyXCoD+qrsvY68
+	iX8bmsBBVtMccEqKDMO5uiYnQRY5DJ+XCW4yXIPOZc71DlR5zVvnpkwMnaM3Mg7lmUVxIUX0mTR
+	vtCuhEeqUlQzMSh9Yc/xV93cYOxeGR47UbtLpBcbUuFsB42ra3Gd+Vjtbu5HfXIHvPJR+kv6RHc
+	PvxQpsQn5euH70s3UpraMB5EG+4vqOaaIPOzmYgL3MqgBv+HD4BuIOHpOTKWFay6L+NSTAQ==
+X-Received: by 2002:a05:6122:c2c2:10b0:5ec:b706:37e0 with SMTP id 71dfb90a1353d-5ee8ae3e277mr30651535e0c.1.1796229500938;
+        Wed, 02 Dec 2026 08:38:20 -0800 (PST)
+X-Received: by 2002:a05:6122:c2c2:10b0:5ec:b706:37e0 with SMTP id 71dfb90a1353d-5ee8ae3e277mr30651118e0c.1.1796229496375;
+        Wed, 02 Dec 2026 08:38:16 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aec3c60sm1331205966b.50.2026.12.02.08.38.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:38:15 -0800 (PST)
+Message-ID: <c25e2263-4b8b-4673-9927-275c9f4f8eee@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 17:38:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,427 +115,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-issei_pm_and_itf-v4-4-70cc0f4613f5@intel.com>
-References: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
-In-Reply-To: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
-To: Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, Menachem Adin <menachem.adin@intel.com>, 
- Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
- Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Alexander Usyskin <alexander.usyskin@intel.com>, 
- Reuven Abliyev <reuvenab@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229475; l=12157;
- i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
- bh=+czMj2OHzXfG5iwzCP4B4FEVIeTiJn5GqqfkmuGNfc8=;
- b=PhdxMUlPz9ubk63nKMddLQ3zVMtnj9eNl7LihL9e0ijVNsxT5Oa0imujTVYR0L4ZFkWzEe/4d
- 3059d+Jp1acCxY1tFcI7fAFO2NCgHCxd+8VOT4xvXuFBLca8021SD1y
-X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
- pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] clk: qcom: gcc-ipq6018: keep port 5 on uniphy1 at
+ SGMII rates
+To: =?UTF-8?Q?Andr=C3=A9_Valentin?= <avalentin@marcant.net>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Julius Bairaktaris <julius@bairaktaris.de>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261108072302.2311227-1-avalentin@marcant.net>
+ <20261108072302.2311227-2-avalentin@marcant.net>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261108072302.2311227-2-avalentin@marcant.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfXyrXHMBR0KcgX
+ 0g+xExhK/5FAFOMMwDY4wWWJTy7rESxcMMP8AkgI0JaHcAMfc+qpwKFJnHkMU57MIXMpuE/Ca0Z
+ RZuVqkGPGcTADfRIjMz/SpWo//aIiLKTeJFJ/HgNfSkcrZrEvDsqbV3e+rxNBvf1iv+uHTUgqKp
+ SfS9u4ppXwVgaQAfflfx7IJrG5pB5icREy09ZYwqVbKMrNm+pGQ2wD5Fec8xZr4txepQyLOr4HR
+ zuzjWf4TufRyWtcnCzJSvHD9wfUmUmwYCJ4qjWI8UNZqy5GeKXQo5o4joVcOw01xTloWBOSN9RY
+ KTeC1rWw4jJ8B/B2X3qKqdCeRf6BKS6/jWsplF1Zba3nKOk7CPKxCqjXUpF6hY4YUpS4eO8xRL9
+ jJTJ50Fp1bXgCTiNkUKRkSGLIGzsfN/qIf8ljKXiubENm3MtiaRqNAVbIhkF2DjjnrmvYwWnC+j
+ RdhK7d9tAMBniR1vOmw==
+X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b10497e cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=7bAZdoCWAAAA:8 a=E-mnYjgvC9Rf52G08oMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=gYDTvv6II1OnSo0itH1n:22 a=7DsIbQzYVz3x35o7bboS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfX9x3n3g9b/1a7
+ DVwtvYKWalz4t1ahHzG2GZjKPW7weX9ukWVebAmxwCRmPMCrdgBc1jBRmIug0/YhXrXwTRaOlcg
+ 8CvZwFCZn3qKnEgaai2rAWlYQjnb4MU=
+X-Proofpoint-GUID: xnDT1BTRJEt8S4K8XifkXEo77oUkjgxT
+X-Proofpoint-ORIG-GUID: xnDT1BTRJEt8S4K8XifkXEo77oUkjgxT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020066
 
-Expose an in-kernel API for kernel drivers to communicate with ISSEI
-devices and firmware clients. The interface provides device matching,
-open/release, connect/disconnect, write/read, and DMA buffer operations.
+On 11/8/26 8:23 AM, André Valentin wrote:
+> Port 5 can be clocked from uniphy1, which runs at 312.5 MHz with the
+> PHY in 2500BASE-X and at 125 MHz in SGMII. The port 5 RX and TX
+> frequency tables serve uniphy1 only at 312.5 MHz: 125 MHz lists
+> uniphy1 / 2.5 and then uniphy0 / 1, 25 MHz lists uniphy1 / 12.5 and
+> then uniphy0 / 5. __clk_rcg2_select_conf() takes the first config that
+> gives the rate exactly, so once uniphy1 runs at 125 MHz, a 1G or 100M
+> rate that reaches the RCG moves the port onto uniphy0 whenever uniphy0
+> runs at 125 MHz, and otherwise leaves it on uniphy1 at 50 MHz (1G) or
+> 10 MHz (100M).
+> 
+> Add uniphy1 / 1 to the 125 MHz configs and uniphy1 / 5 to the 25 MHz
+> configs. They go after the existing uniphy1 entries, which serve uniphy1
+> at 312.5 MHz, so that 2500BASE-X keeps its divider, and before uniphy0.
+> 
+> gcc-ipq8074 does the same for port 6, whose tables list uniphy2 / 1 and
+> uniphy2 / 5.
+> 
+> Suggested-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Signed-off-by: André Valentin <avalentin@marcant.net>
+> ---
+>  drivers/clk/qcom/gcc-ipq6018.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/clk/qcom/gcc-ipq6018.c b/drivers/clk/qcom/gcc-ipq6018.c
+> index 6943dc51153..a86b52e4276 100644
+> --- a/drivers/clk/qcom/gcc-ipq6018.c
+> +++ b/drivers/clk/qcom/gcc-ipq6018.c
+> @@ -513,11 +513,13 @@ static struct clk_rcg2 apss_ahb_clk_src = {
+>  
+>  static const struct freq_conf ftbl_nss_port5_rx_clk_src_25[] = {
+>  	C(P_UNIPHY1_RX, 12.5, 0, 0),
+> +	C(P_UNIPHY1_RX, 5, 0, 0),
+>  	C(P_UNIPHY0_RX, 5, 0, 0),
 
-Also add class-interface support so kernel consumers can discover and
-match specific ISSEI devices.
+Won't this make the UNIPHY0_RX frequency unreachable? What provides
+the uniphy clock?
 
-This interface is intended for consumers such as Intel NPU drivers.
-
-Co-developed-by: Reuven Abliyev <reuvenab@gmail.com>
-Signed-off-by: Reuven Abliyev <reuvenab@gmail.com>
-Co-developed-by: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
-Signed-off-by: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
-Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
----
- MAINTAINERS                       |   1 +
- drivers/misc/issei/Makefile       |   1 +
- drivers/misc/issei/cdev.c         |  12 +-
- drivers/misc/issei/issei_device.c | 269 ++++++++++++++++++++++++++++++++++++++
- include/linux/issei_device.h      |  31 +++++
- 5 files changed, 308 insertions(+), 6 deletions(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d738990161bd..75e631fe502c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13767,6 +13767,7 @@ S:	Supported
- F:	Documentation/ABI/testing/sysfs-class-issei
- F:	Documentation/driver-api/issei/issei.rst
- F:	drivers/misc/issei/
-+F:	include/linux/issei_device.h
- F:	include/uapi/linux/issei.h
- 
- INTEL SGX
-diff --git a/drivers/misc/issei/Makefile b/drivers/misc/issei/Makefile
-index 8fac360c3342..b689784357f4 100644
---- a/drivers/misc/issei/Makefile
-+++ b/drivers/misc/issei/Makefile
-@@ -8,6 +8,7 @@ issei-objs += dma.o
- issei-objs += fw_client.o
- issei-objs += host_client.o
- issei-objs += ham.o
-+issei-objs += issei_device.o
- issei-objs += main.o
- 
- obj-$(CONFIG_INTEL_SSEI_HW_HECI) += issei-heci.o
-diff --git a/drivers/misc/issei/cdev.c b/drivers/misc/issei/cdev.c
-index b7d65e2d0813..f5a3ebbf8740 100644
---- a/drivers/misc/issei/cdev.c
-+++ b/drivers/misc/issei/cdev.c
-@@ -272,14 +272,14 @@ static const struct file_operations issei_fops = {
- 	.poll = issei_poll,
- };
- 
--static void issei_device_release(struct device *dev)
-+static void issei_dev_release(struct device *dev)
- {
- 	kfree(dev_get_drvdata(dev));
- }
- 
--static void issei_device_init(struct issei_device *idev, struct device *parent,
--			      const struct issei_dma_length *dma_length,
--			      const struct issei_hw_ops *ops)
-+static void issei_dev_init(struct issei_device *idev, struct device *parent,
-+			   const struct issei_dma_length *dma_length,
-+			   const struct issei_hw_ops *ops)
- {
- 	idev->parent = parent;
- 	idev->power_down = false;
-@@ -322,7 +322,7 @@ struct issei_device *issei_register(size_t hw_size, struct device *parent,
- 	if (!idev)
- 		return ERR_PTR(-ENOMEM);
- 
--	issei_device_init(idev, parent, dma_length, ops);
-+	issei_dev_init(idev, parent, dma_length, ops);
- 
- 	ret = xa_alloc(&issei_minor_xa, &minor, idev, XA_LIMIT(0, ISSEI_MAX_DEVS), GFP_KERNEL);
- 	if (ret < 0) {
-@@ -339,7 +339,7 @@ struct issei_device *issei_register(size_t hw_size, struct device *parent,
- 	idev->dev.class = issei_class;
- 	idev->dev.parent = parent;
- 	idev->dev.groups = issei_groups;
--	idev->dev.release = issei_device_release;
-+	idev->dev.release = issei_dev_release;
- 	dev_set_drvdata(&idev->dev, idev);
- 
- 	idev->cdev = cdev_alloc();
-diff --git a/drivers/misc/issei/issei_device.c b/drivers/misc/issei/issei_device.c
-new file mode 100644
-index 000000000000..dcb596974996
---- /dev/null
-+++ b/drivers/misc/issei/issei_device.c
-@@ -0,0 +1,269 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/* Copyright (C) 2025-2026 Intel Corporation */
-+#include <linux/cleanup.h>
-+#include <linux/device.h>
-+#include <linux/jiffies.h>
-+#include <linux/err.h>
-+#include <linux/export.h>
-+#include <linux/sched/signal.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/uuid.h>
-+#include <linux/wait.h>
-+
-+#include <linux/issei.h>
-+#include <linux/issei_device.h>
-+
-+#include "issei_dev.h"
-+#include "host_client.h"
-+
-+#define ISSEI_DEVICE_CNT_TO_MS 200
-+
-+/**
-+ * issei_device_open - open issei device context.
-+ * @match: pointer to callback that should return non-zero when matching device is found
-+ * @data: user data to pass to match callback
-+ *
-+ * Return: pointer to opaque context on success, ERR_PTR on error
-+ */
-+void *issei_device_open(int (*match)(struct device *, const void *), const void *data)
-+{
-+	struct issei_host_client *cl;
-+	struct issei_device *idev;
-+	struct device *dev;
-+
-+	dev = class_find_device(issei_class, NULL, data, match);
-+	if (!dev)
-+		return ERR_PTR(-ENODEV);
-+
-+	idev = dev_get_drvdata(dev);
-+
-+	cl = issei_cl_create(idev, NULL);
-+	if (IS_ERR(cl))
-+		put_device(dev);
-+
-+	return cl;
-+}
-+EXPORT_SYMBOL_GPL(issei_device_open);
-+
-+/**
-+ * issei_device_release - release issei device context.
-+ * @ctx: opaque context
-+ */
-+void issei_device_release(void *ctx)
-+{
-+	struct issei_host_client *cl = ctx;
-+	struct issei_device *idev = cl->idev;
-+
-+	issei_cl_remove(cl);
-+	put_device(&idev->dev);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_release);
-+
-+/**
-+ * issei_device_connect - connect to the firmware client.
-+ * @ctx: opaque context
-+ * @client_uuid: UUID of firmware client to connect
-+ * @conn: pointer for client data to fill on successful connection
-+ *
-+ * Return: 0 on success, <0 on error
-+ */
-+int issei_device_connect(void *ctx, const uuid_t *client_uuid, struct issei_client *conn)
-+{
-+	struct issei_host_client *cl = ctx;
-+	struct issei_device *idev = cl->idev;
-+	long ret;
-+
-+	if (idev->rst_state != ISSEI_RST_STATE_DONE) {
-+		ret = wait_event_interruptible_timeout(idev->wait_rst_state,
-+						       idev->rst_state == ISSEI_RST_STATE_DONE,
-+						       msecs_to_jiffies(ISSEI_DEVICE_CNT_TO_MS));
-+		if (ret == 0) /* timeout */
-+			ret = -ETIMEDOUT;
-+		if (ret < 0) {
-+			dev_dbg(&idev->dev, "Device is in transition ret = %ld\n", ret);
-+			return ret;
-+		}
-+	}
-+	return issei_cl_connect(cl, client_uuid, &conn->max_msg_length,
-+				&conn->protocol_version, &conn->flags);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_connect);
-+
-+/**
-+ * issei_device_disconnect - disconnect from the firmware client.
-+ * @ctx: opaque context
-+ *
-+ * Return: 0 on success, <0 on error
-+ */
-+int issei_device_disconnect(void *ctx)
-+{
-+	struct issei_host_client *cl = ctx;
-+	struct issei_device *idev = cl->idev;
-+
-+	if (idev->rst_state != ISSEI_RST_STATE_DONE) {
-+		dev_dbg(&idev->dev, "Device is in transition\n");
-+		return -ENODEV;
-+	}
-+
-+	return issei_cl_disconnect(cl);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_disconnect);
-+
-+/**
-+ * issei_device_write - send data to the firmware client.
-+ * @ctx: opaque context
-+ * @ubuf: data to send
-+ * @length: data length
-+ * @timeout_ms: operation timeout in milliseconds
-+ *
-+ * Return: >=0 data length on success, <0 on error
-+ */
-+ssize_t issei_device_write(void *ctx, const u8 *ubuf, size_t length, unsigned long timeout_ms)
-+{
-+	struct issei_host_client *cl = ctx;
-+	struct issei_device *idev = cl->idev;
-+	ssize_t ret;
-+	long wret;
-+
-+	if (idev->rst_state != ISSEI_RST_STATE_DONE) {
-+		dev_dbg(&idev->dev, "Device is in transition\n");
-+		return -EBUSY;
-+	}
-+
-+	if (!length)
-+		return 0;
-+
-+	/* sanity check */
-+	if (length > idev->dma.length.h2f) {
-+		dev_dbg(&idev->dev, "Write is too big %zu > %zu\n", length,
-+			idev->dma.length.h2f);
-+		return -EFBIG;
-+	}
-+
-+	u8 *buf __free(kfree) = kmemdup(ubuf, length, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	do {
-+		ret = issei_cl_write(cl, buf, length);
-+		if (ret < 0 && ret != -EAGAIN)
-+			return ret;
-+		/* buf is consumed by issei_cl_write on success */
-+		if (ret >= 0)
-+			retain_and_null_ptr(buf);
-+		wret = wait_event_interruptible_timeout(cl->write_wait,
-+							issei_cl_check_write(cl) != 1,
-+							msecs_to_jiffies(timeout_ms));
-+		if (wret == 0) /* timeout */
-+			wret = -ETIMEDOUT;
-+		if (wret < 0) {
-+			issei_cl_clean_all_wbuf(cl);
-+			dev_dbg(&idev->dev, "Failed writing data ret = %zd\n", ret);
-+			return wret;
-+		}
-+	} while (ret == -EAGAIN);
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(issei_device_write);
-+
-+/**
-+ * issei_device_read - receive data from the firmware client.
-+ * @ctx: opaque context
-+ * @ubuf: buffer for data
-+ * @length: buffer length
-+ * @timeout_ms: operation timeout in milliseconds
-+ *
-+ * Return: >=0 data length on success, <0 on error
-+ */
-+ssize_t issei_device_read(void *ctx, u8 *ubuf, size_t length, unsigned long timeout_ms)
-+{
-+	struct issei_host_client *cl = ctx;
-+	struct issei_device *idev = cl->idev;
-+	u8 *data = NULL;
-+	ssize_t ret;
-+
-+	if (idev->rst_state != ISSEI_RST_STATE_DONE) {
-+		dev_dbg(&idev->dev, "Device is in transition\n");
-+		return -EBUSY;
-+	}
-+
-+	if (!length)
-+		return 0;
-+
-+	/* sanity check */
-+	if (length > idev->dma.length.f2h) {
-+		dev_dbg(&idev->dev, "Read is too big %zu > %zu\n", length,
-+			idev->dma.length.f2h);
-+		return -EFBIG;
-+	}
-+
-+	ret = issei_cl_read(cl, &data, length);
-+	if (ret < 0) {
-+		if (ret != -ENOENT)
-+			return ret;
-+
-+		ret = wait_event_interruptible_timeout(cl->read_wait,
-+						       issei_cl_check_read(cl) != 0,
-+						       msecs_to_jiffies(timeout_ms));
-+		if (ret == 0) /* timeout */
-+			ret = -ETIMEDOUT;
-+		if (ret < 0) {
-+			dev_dbg(&idev->dev, "Failed reading data ret = %zd\n", ret);
-+			return ret;
-+		}
-+		ret = issei_cl_read(cl, &data, length);
-+		if (ret < 0)
-+			return ret;
-+	}
-+
-+	memcpy(ubuf, data, ret);
-+	kfree(data);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(issei_device_read);
-+
-+/**
-+ * issei_device_dma_map - allocate DMA buffer on parent device.
-+ * @ctx: opaque context
-+ * @size: buffer size
-+ * @daddr: pointer for buffer DMA address
-+ * @vaddr: pointer for buffer virtual address
-+ *
-+ * Return: 0 on success, <0 on error
-+ */
-+int issei_device_dma_map(void *ctx, size_t size, dma_addr_t *daddr, void **vaddr)
-+{
-+	struct issei_host_client *cl = ctx;
-+
-+	return issei_cl_dma_map(cl, size, daddr, vaddr);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_dma_map);
-+
-+/**
-+ * issei_device_dma_unmap - deallocate DMA buffer.
-+ * @ctx: opaque context
-+ */
-+void issei_device_dma_unmap(void *ctx)
-+{
-+	struct issei_host_client *cl = ctx;
-+
-+	issei_cl_dma_unmap(cl);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_dma_unmap);
-+
-+/**
-+ * issei_device_register_interface - register class interface for issei class.
-+ * @intf: interface structure
-+ *
-+ * Return: 0 on success, <0 on error
-+ */
-+int issei_device_register_interface(struct class_interface *intf)
-+{
-+	intf->class = issei_class;
-+
-+	return class_interface_register(intf);
-+}
-+EXPORT_SYMBOL_GPL(issei_device_register_interface);
-diff --git a/include/linux/issei_device.h b/include/linux/issei_device.h
-new file mode 100644
-index 000000000000..2c59fd75d60d
---- /dev/null
-+++ b/include/linux/issei_device.h
-@@ -0,0 +1,31 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright (C) 2025-2026 Intel Corporation */
-+#ifndef _ISSEI_DEVICE_H_
-+#define _ISSEI_DEVICE_H_
-+
-+#include <linux/issei.h>
-+#include <linux/types.h>
-+#include <linux/uuid.h>
-+
-+/* add MODULE_IMPORT_NS("INTEL_SSEI") to use these APIs */
-+
-+struct class_interface;
-+struct device;
-+
-+void *issei_device_open(int (*match)(struct device *, const void *), const void *data);
-+void issei_device_release(void *ctx);
-+
-+int issei_device_connect(void *ctx, const uuid_t *client_uuid, struct issei_client *conn);
-+int issei_device_disconnect(void *ctx);
-+
-+ssize_t issei_device_write(void *ctx, const u8 *ubuf, size_t length, unsigned long timeout_ms);
-+ssize_t issei_device_read(void *ctx, u8 *ubuf, size_t length, unsigned long timeout_ms);
-+
-+int issei_device_dma_map(void *ctx, size_t size, dma_addr_t *daddr, void **vaddr);
-+void issei_device_dma_unmap(void *ctx);
-+
-+int issei_device_register_interface(struct class_interface *intf);
-+#define issei_device_unregister_interface(intf) \
-+	class_interface_unregister(intf)
-+
-+#endif /* _ISSEI_DEVICE_H_ */
-
--- 
-2.53.0
-
+Konrad
