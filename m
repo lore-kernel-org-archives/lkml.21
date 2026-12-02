@@ -1,111 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206391;
-	b=Tw6skmldZfQ9LElRLf8zNZWlyUJbBZ75ZDJMD4n8leo+FyLaRZFT8jcH4MMqhMiJhEl0
-	 IP6PZRNowm6fOhdePAtVCI8PfwMil4ivt5EC9HHSwNZ4Ui79E3r9rkhnGVv2aezECEQi+
-	 z8gAamHKtDmuHWsirHnMEfrlSixohs0jeSFoTxLDZPL3dbequluNPs/U65h4JFJmpIYuB
-	 QfmuT6jEtE3NHw1tgKx4stqaUZKm5Uk6DtE60jWXpKp6X9Kr3dyU6drZPN1VWV+pwAxD1
-	 17bmGsF4bEDXoQos+B3HxZgAHD+liv+V/rKcCP/wtRk7K/aB4zsSeVpXyzBCfVVuZzA==
+	t=1796206399;
+	b=yjH/OPyxeSVyRClTX6v1tdRsi2mbb6SRwSWGODVJKX/vGpnTFpuwfxCGkG0wzVxgiYZt
+	 nt4olkhA+LsJBbzM11CmVdLmNE4n+GDIFx3R3tYssJlOeA0dlJj/avPM50BgJXHegA8j9
+	 Vjc6DR8ex5porHFd+e0E7hdlgp6M0UpmzSSjF3IujGIUlRoeAmyDjHwVCFQiq91B6OkOS
+	 XrzgqLtSX5eGRU+MuAj0rWnL/AK25Li9GGYs9wpxyvSybq7fF250SHssBIAC2tYsBVqFh
+	 SyoGx3Z8iWjV6JQQYOamDxr4i/I9x4r5L3Ey8/7PKG0Q5nqAr1NsJRStuJWvfhk6FkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206391;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=;
-	b=pKEc4szle6MonL4BHb0Hu2fckjH+UbDFZ6ZP+mhDxxlOMLgBti7OVlafrwfZl3N0FTER
-	 nakoaNKXCgvb4yJE7nW5M6CjnPbhfSt+9R3M6w0Fd7poz1KdcDr+ZorGgm4DA+MRyrjuQ
-	 jenVCSBO7N0w3VkNJ5W2zK6W6W0PsT6aRy6ICB+YEW0rEB9veMCwa/CO6WcGN9W2SqoSr
-	 IlGR/t92akmr7QsfxFHtnZer0+3Wg3n0YBz9wxFG60RErzQ6J+rZDPiU/9uTAASL0nOx8
-	 JNXGAkKe+S+BpYK+zs85BA4tHWOb3VzZjAgom5jdqD+u/OWhvipHkhIwTI082TxKj8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
+	b=Rhti0FFJ04oQEnW5xhQ6NTdSJnxEVbPBqKHCuBbAsbwD5qGXPvL7Q0Lqm/J+pJciLsE2
+	 gderd7ggxwouGp5cMWaHytvUJs3agO0UD35FctC/7R9Zorj/Qe2GtYE9Ff7ClOYWcNSP+
+	 GNuRe7Rl80irL+CJpJpZaeednE+1+5TG6n6HyxTKtyWv/7WrQDR5IXu1Rd9ZZUjKnTX2m
+	 sa+uQCYl6jeF6jauu6DQeYoqYN7/O3ejvRYtu1+PScZJcn6YRW+pCtonis+1dDIprRChc
+	 KBhRmm+Jd7XdvSExm0Za0HeSMezmesp5OyMAKJry4RmX9rLyxoc8kjmd2LwwnSXFfyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=gnbHeKTq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hz8+q713;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djj95ciZ;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316D8606A685
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 316D8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00489606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00489606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=gnbHeKTq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=hz8+q713
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 6B51A1300160
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:13:10 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:13:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206361;
-	 x=1796213561; bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=; b=
-	gnbHeKTqZmOWzLCc37QPjlg8rMNQ00TrEitYQuZRxJckZHJFdtpNsiZklUNTyNTr
-	wNJkzMmghIxXXFAAF3+jVnsDNespZX9r7PQb5UbzdzmiWQzAv0ImIYWzIN4MXVzT
-	auL/N+5jvQ3UntNzvZ2/mwDJfK20OGqeIloBYwvRZ/O8TG0BgfhJpwbh/vdsEg17
-	Mo4KarDrtlYFBWq28v3CVzmquw1Rq68fJRm7cAdLjO5K7p1/j5kjgVHH1F8JC193
-	puW3Pn+psBCzUwo8QuaBZz9iIWrzpkiafvwVoLV6pMJxsB55xko4i1/qO0TftR25
-	rP/jlZL5w6hdF5SMCQ2+8A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206361; x=
-	1796213561; bh=4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=; b=h
-	z8+q7134oPP8mw7Xo0HisMMNGOaoh2At1/hYoplbAU+I9pCE6POgAa49sKXyylOK
-	Aipd3ussTWI2hh/GZplZd7XkcSXg/EX2JwflerOfMx4OibFRkVZOaHinR7T0PgeM
-	5KMlRV0+fvPH3XKzFhJ6kKluxKXd0hfnAhbBDERuMXgrmYp6pBQ5P8pGy6g8O1ex
-	d99bGHPqEK6TevM8+YfnD/kuhpJMwayIveUrDtzkFwIWUCQ77f7+qTThj7YUzE+q
-	NtL6A1q2dhgFUT569udzJHwL0Wx51+MwWzGz/50IrYZqyoRdz9wyw8XPsr9uWhdQ
-	MGtEjOYd6IgQ5gx0GM2Rg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796206361; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:JtdYX3i0QXuFzmpfTjjK66GG78OiHL8WkR02Ntcc5eRNpq8
-	pu8EaqE21557KvP7i5NBfGotzA5IBRcNcnwleNct/XPwHMq+S6YoE9eoqnmDV8RB
-	UtdYSCFqLwNTItFcX9QrHDQm0TianppuJK89i3cgYGWfLHpHO7NpSGULAw/eTZJt
-	gcxSY81VA6tw/r2vwvUlT9UW2Hj2s4PjQGB1GMokicRTK+49uod4XQKSGshJtks1
-	8MEDDIwdFhJZMdUFI2e7E2gSEd3ZMaMlEGQ7Cvob8+I4PBHRDWG8XWtRjHoSRWkj
-	2B/TqpE9RO1/AnOx9/1nIZuEW4t98Sm5QAB3ntw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CVm7yMYDeSSwHulXY2PBOfZncHrSlEZvGtLfpUsCaqQ=:4riRNexaJ9OvAhaqSVW1jxJvgd9E7J3DQgRvlFnexO0=;
-X-ME-Sender: <xms:De8Pa2ZpYo0iXx9Oj0VUWWZdEqlRaLIvPo56F2RP-ozs2mrF1BlgPQ>
-    <xme:De8Pa0NYLxc_0SOvSu8IltSSNIiakeE98jG4VH2XfRCmHQnZvMCtzZw2ORaoPG0ep
-    OlSAKP6hmvibbXAHEQXPJNxBTtxO2Ti7_x5GhfzEw4RaS4sxc292QlX>
-X-ME-Proxy-Cause: dmFkZTGBEQlhQB1LyXve94kGK5Hk2HEvNuzuza5zv0eZO8CrHj3HRzih/OjIvt8jiyMkHp
-    CEMtWzRtMax8lChOT5lH8aU4uGEDwhR7qfUBtYeYtd/20352VgOnn9FdxZ4Y0xRuoEUqew
-    cktea6zh7YVQZPz1bNf360H4GnRBOKHg1jsu+8mWRBHzNzHHz8FOFyal240jFFNC7kwKjt
-    kIWRJrp170dFtWNEe7MbYP2uH0IKemVDkoKxf32wBrStvvZ4vGit3XFHrSEy/Wi9noBmBF
-    eH21drexfjdd2L8y8BwyEJMz/FgvXl0v6JZ48UIP8Za4T6CLDQwGbIPUwVTTxIQWzbpHj1
-    89hjrEOU4UebyY2nuYLWQv6AfNU91s+RN1kUqi9AoB4arandGbWImP7btjxYWxkj0tWJJ2
-    yORRu6p6G2dPXcyTODccL+loUw5ZMTJBy2iFo3nl1lhNbAgATwVHxKraOAgVYVdVaXb0hb
-    CquIdbVenYjZeVM+IzHPljftF+/nJQ5LvT9w1d6//HHcGmBVVNhCUEMVI6NQvTGlbTF3vh
-    qmr+tDi+tq37JIq1pp5WYKVf1YxXmdHLaMzO/cWe881EhlljMcWB9TvQ9uMtG2KWiGZhew
-    m0ukph3Nt5T4P6XZnkJ9VTndvRTMUx0zs3djL9VwC1iaVcPh63uKwfHPdXiQ
-X-ME-Proxy: <xmx:FO8Pa_ljqTI8U08EIa76nQM1mhz4fzVnJ0Pc8kCoRS03tC4tVY21fw>
-    <xmx:FO8PaxF38bCpS54AirFJWIKhSS0VNn-uBjwqqXoBJ3Pfcgl1LKy85A>
-    <xmx:FO8Pa-zvPWjhKYFwq0rEdf_jKB3KQdm-JHuuQ12UUmpRu2Pj91M1Rg>
-    <xmx:FO8Pa4xZEmtzTKb0UkDk4xO_TmPEYsnyjgM7UUkjY-SHDU-Hz2Jl4Q>
-    <xmx:Ge8Pax79ydBshHxt68FItWu0YtwUzUaJt29Va2K0yGVxLDztIBzbsQ8Z>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 014A832A0099; Wed,  2 Dec 2026 05:12:28 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djj95ciZ
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b402824d07so8161223a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:13:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206398; x=1796811198; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
+        b=djj95ciZSzpX0ALtNZoPrFdk9hW25k0kBjmJDAoaz2ApstGVqV2Idr3GE3uiQCj6Qj
+         HwFOn3K+zWLWP927iaq6nNuNuJg+v/SJpNc8jUWa0Sb08i1VPvUcBv9WyYDVLF3kxNPZ
+         sb7TszLI3vVlTCDAJy/V+c1MoNrnG8aQK+mt89wAjiKvhER+YqKuHwACxGc8XVb3eKb2
+         MNgjlBkdXdQf/IVrHIpTaqDtND4JpHARk9w+RpgZw3sn7/eNZDZeubsWCznk1I52pT4V
+         72LXivUnUh+ZClXDLee0iL0SEXpqtp1T5w237RLxVz3jT9BbTq7Pe7i5h3MW4Ohzv5p2
+         ZSZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206398; x=1796811198;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
+        b=iMnjctyGgyuitBU2zLvaKAuHe6igthV94+A3Sg+jGs83szXxdG+XWHAlldRufTEqnV
+         NvQuq3K60JWtUxrHndMYI1Gxd7340RVUMTIxK0Bsho5+GVBxSWrgvPcaIR2S+4+/Sa5K
+         zMPYGSvGoknGLtPoqn7mDHAc8514yi4XD+ETygzbcBjIo1vEB3cPF7tj1id99HoUQNsm
+         dBs40Bj4LPDWcmkc+VDU3ZxRSu5YoIjcBclvN/C2llvTXhena/roKuGGo7TScL0NcXEK
+         gqRW+YKOb243mq4h4OjwXqK/DejYouEHFOA0+QVnCm6pNgIfea8nTp+uVbipBSl+uJXK
+         SLYg==
+X-Forwarded-Encrypted: i=1; AL+hErH/+3WS8i3uwB9a1s7yDmgxWtSM9pJQsPmbqWh95DdGQNNfqxBh5/TjYXOG8adKHLuycF+VHJuUgA6joLE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dq2k75OQWt0gQzD3C84gbYJ/S/TVRp2qWaqNOIU6sRIwVX+xY
+	v6qb+b3KIou1eZSN4ewT9IwvQ3AzXqACdWlfMsk20BqniVmaz6FHAOPd
+X-Gm-Gg: AZFdTZcKMcEYIuz6gz1n8xr2nFH0o2Ti3VHJHfqx1Zm+X5V5u+U8AAo/YaGKnuz3FYr
+	TFCSk/0RkgzQZpcCkNZdO1/C0v6pWvjPjazVCPMKs6F8efXx+64lWI1yDkGTP/AQKj+zELlhxnx
+	+PQJCHLr7o7fiXfF5P/lnsXUXLzzwC1aIYAS7ZjTGpkrn48ggR7eHIWSZWOEphegSDjhULOKeAJ
+	Nmhkze5RKqW8S0iC7HDpGs89aPuEOMLYAL3hMlpPLxca8yyLFGYoFyrEAmfKKWUetqqRKXex3Mt
+	PxDP/NXNGykJE91Kx7R50XYoBjp8rc0sOZMcaCFAnOGWmO4PzzwtfHSAxEIhMaFv0Enjacuc/m1
+	I4e24Q9HyGhDFzJKxWk6t6s/uGSeXVaF9JTWdpbhB+0fydw68Z4/XfUbptGwWuH4lfHbv67hlnk
+	P/xkogmtP3iN6RsLx4xUrrqH3MDqZQNAGOaKPEeFlKKqEcmYaU6myu632UJn1evjMyzxZYIo0Jq
+	JcuAe0EBRIxtBOBDMWND/R1Ou2CsxlOJdqYunfQdfN6A3vF0zdHPFN3e2WiWeG0m3CbnEIaDlJs
+	k5GxsqRDbGG9i+Cb3FFIfCncCAJeK/Sjjtbl5sRUZ3JfFczb/6RC/bJ3r8C9jrXvyytPmcYwf8j
+	TXKqXWXU=
+X-Received: by 2002:a17:90a:ec88:b0:3b4:127a:2bb9 with SMTP id 98e67ed59e1d1-3b41c8d9275mr40055223a91.13.1796206397968;
+        Wed, 02 Dec 2026 02:13:17 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm65068816a91.11.2026.12.02.02.13.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:13:17 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: dummy: free the sw device on configfs release
+Date: Wed,  2 Dec 2026 18:13:13 +0800
+Message-ID: <20261202101313.944902-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,74 +98,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AmLOnDnrtCF7
-Date: Wed, 02 Dec 2026 11:11:58 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <6b1c50c6-9f10-41d2-b92a-100e6de84274@app.fastmail.com>
-In-Reply-To: <20261202023920.595207-6-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-6-jthoughton@google.com>
-Subject: Re: [PATCH v2 05/12] perf/core: Don't unwind the user stack without an mm
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
-> get_perf_callchain() only checks is_user_task(current) when the regs it
-> is given aren't user mode regs. That's fine for perf events: a task's
-> own events are torn down by perf_event_exit_task() before exit_mm(), and
-> samples from CPU-wide events go through perf_callchain(), which already
-> skips the user callchain if current isn't a user task with an mm.
->
-> However, BPF's bpf_get_task_stack() (and bpf_get_task_stack_sleepable())
-> call get_perf_callchain() directly, passing task_pt_regs(current) when
-> called on the current task. Those are user mode regs for a user task even
-> after it has gone through exit_mm(), e.g. when the helper is called from
-> a program attached to exit_files() or to the dying task's final
-> sched_switch.
->
-> perf_callchain_user() then unwinds the user stack without an mm. That
-> access does not reliably fail: the user half of the address space
-> belongs to whatever mm happens to be lazily loaded, if any, so the
-> unwinder may read another task's memory. This affects e.g. arm64,
-> riscv, loongarch and csky, whose perf_callchain_user() doesn't check
-> current->mm itself.
->
-> Check is_user_task(current) regardless of the regs' mode.
->
-> Fixes: fa28dcb82a38 ("bpf: Introduce helper bpf_get_task_stack()")
-> Signed-off-by: James Houghton <jthoughton@google.com>
+iio_dummy_probe() allocates the struct iio_sw_device that embeds the
+configfs group of a dummy device, but nothing frees it:
+iio_dummy_remove() frees the iio_dev only, and iio_dummy_type has no
+->release(). Every mkdir/rmdir of a directory under
+/sys/kernel/config/iio/devices/dummy/ leaks it.
 
-Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Free it from the ->release() callback of the config_item_type, which
+configfs calls when the last reference to the item is dropped, as
+commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
+configfs release") does for the software triggers.
+
+Fixes: 3d85fb6f8104 ("iio: dummy: Convert IIO dummy to configfs")
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+---
+Tested in a QEMU/KVM arm64 guest with kmemleak and KASAN, on
+configfs-next 2e0fad9d2eae, where this file is the same as on
+fixes-togreg. After 50 mkdir/rmdir pairs of a dummy device, kmemleak
+reported 29 unreferenced 192-byte objects allocated in
+iio_dummy_probe() before the patch, and none after. Removing a dummy
+device while its character device is open still works: reads from the
+open file fail afterwards, with no KASAN reports.
+
+The patch is against fixes-togreg, on top of 8fb20cdf9c86.
+
+This patch was written with the help of an AI coding assistant
+(Claude). I ran the tests above and reviewed the change.
+
+ drivers/iio/dummy/iio_simple_dummy.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/iio/dummy/iio_simple_dummy.c b/drivers/iio/dummy/iio_simple_dummy.c
+index 28ae1e7b59..2f3ea3b419 100644
+--- a/drivers/iio/dummy/iio_simple_dummy.c
++++ b/drivers/iio/dummy/iio_simple_dummy.c
+@@ -23,7 +23,17 @@
+ #include <linux/iio/sw_device.h>
+ #include "iio_simple_dummy.h"
+ 
++static void iio_dummy_release(struct config_item *item)
++{
++	kfree(to_iio_sw_device(item));
++}
++
++static const struct configfs_item_operations iio_dummy_item_ops = {
++	.release = iio_dummy_release,
++};
++
+ static const struct config_item_type iio_dummy_type = {
++	.ct_item_ops = &iio_dummy_item_ops,
+ 	.ct_owner = THIS_MODULE,
+ };
+ 
+-- 
+2.47.3
+
