@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251886;
-	b=cZEqgTAolGSO2S/99GUDlc85oLaSnBZWz0PkJvppzKECdvEE+olfUjYisu4aBsfTfnp4
-	 PPMYR527d2kBYecSLCzzzryLDW1AL/T3tL+rly3NcZXznbBmtZG7OB1J4uSXaMxer9Gqy
-	 z7E6Klqi71EsAdMogLXJeCVQg4Gz5sy17XAKxu9G1jOo+TlTU/JxRhfS8F2wHrMAkLwER
-	 lVFPz1AeaXO7Ywl3bDpvh2z4PVDHhNsnc87WN31SxJi6tGBqad7IR1NG/ZhrpcjCim9eG
-	 Om8dukBwIKufC//TvtcMdeeBqxPmjLwkoFdBMQdwtiOeT3GSWUQBuBIMg1O2jjEiBIw==
+	t=1796252026;
+	b=Qyr0XMzpUwbi23SD2+sFD7aFjIhOcG+/0RFnFgScwxjORPvpRNVtXXts60tycMSpyc2b
+	 XMTV9rN7OxdQEiukR3uLcqxi7ZJYsE1eViVqWyBAU45qqLxH5BuGOyyj1yy/yb+w5tNOw
+	 UVPwdr3ppWrLOKbH1fTyD9+yLwtK8wHup96NrkUVYC9A6HMlIOBV/oO9oap7R277BWAzx
+	 KLlFh4ec6rG4JP6WRuaTSLIIHw406nctE6h6lGHvbk3KjGBAioPNH9a+NvwGEeEPn905u
+	 XDeBkvUdgtRe3bGr2OzeBx0KJQe1CA+KAconAm/IOGcuYunZsKu1dQ/uOAxGJCDoPZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251886;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=bMnPb00pPkefGhCug2KV0KFBrjY2wHL8kuFL5ZmDGeo=;
-	b=GGwdEUzA+8/cAsPNv2R1HwBh6YBQjnOpdo+gJu75X39gwiDo/qvaI/GIiWxHdxXj6N7C
-	 pmwsmmZMXSL6InuXb95A0qGWnj2NnAEVIJH40w2N7yrEqFk6AIikKMEz9rV7Gueq2xhrM
-	 mMwwFesxgWcTygV1amRSa2JsCBeQRkmzSFtxARXukb9S/Fm81Xr/sAapHSG2/Is/qabvF
-	 o9hzOk68A6en7KVjLR7dquuTataIe2MBAQ360BOgfzvRGmoKP5VHKCNhAel8IPnzusKL5
-	 1lN2ivtScszpF0L6BQJuAkg8TKcbLrueylHLLP58kZdnFrfOVFvHtt877j5Oug/f+4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252026;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=;
+	b=clePtYdpZDlWiCx2ajEVm4dx+fr6beSSQcyZRx6kzz1CPo/VJrVKMKgV1d3zw7695/Vd
+	 Gc2QcxR/ccF+Acp+KD3fX+yLCJgyVJu7a71/VG5K68DL2t3UW27mKHt8U8DtHV8mObykJ
+	 xNwBrbXLheICCxthj0PfoJ3/pUTIWIuD3WDqCXYDjLLfbo2+lC1naLZD7Opn/wLYfg5PL
+	 /784C7MKlPtitPy7rDW5Sf8yDDyytT6T7/HG4OmFLJ8l58yYJfF9nSB1iFf+Wzz5CXelV
+	 GXh34FpfdsX4H+YQDVGYoTnQuKc9ppeC5u8GzQOt1SEFD0QgD4Jsg8luwZxs2hhtrhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EMs2h8M0;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=KDSwQ13A;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=b+IY9K5v;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76ED606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76ED606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EA9606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8EA9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=EMs2h8M0
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so3895122a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:51:25 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251885; x=1796856685;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=bMnPb00pPkefGhCug2KV0KFBrjY2wHL8kuFL5ZmDGeo=;
-        b=j/knfHOo0qsFIbb2C/IY4Bp2ascwK5QdVSWLUu3rVqwtdQNsFynb02VmwdV6JGq/wE
-         gMn49B3WEvq556GATyzrE54kScyM48fZpHwmKBPXd9byHDc9wPx+DVo2Dh5g90oy5BCV
-         YZmFEKu6JGdY13QeeHRnL8x7UO88pXeUJ1JYW9wjizKFB0zQNPtFoBXeNVnqG+BjYORm
-         qxRZtPfrQAakeIWYu5gpqlgeOKOSSj7pBls52aiFtTynmP2WsOfofYlG9wXQ55kPsqd8
-         ZsrT2D0Pk1HK9YUSrCbguqx46GQG3Qq5wD9kOFQAlfPp1ulCtBSaVQUsoCsFeIAb3zHI
-         2wuA==
-X-Forwarded-Encrypted: i=1; AL+hErEGIF0cAVV4Rk/Y8v0FAdQSv0b/PkSz5kDrUCo/fs7uA/EegFeeujhi+R30OGHorKx56yaDIrSt46eDR7k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ejNK47kIN/AW76NXB3d96DR21FyTQhFbFlJSDf/NSTTCpitS1
-	uuKkgzrFqfwsWh1168eCVIVAM6/x26PaYSMBBxB4JVbINmmw0BOjBZ6FNud5RO+M8Hp11aruOXs
-	o34aFaXTvSS3bb7jf81ku8noHBuTmBftln9tcX1hnuU0LH5jZLwdJOZ8EW8ZOcS8Oy8TMVcIaqg
-	VMF0zOXI0aMf/mjLEYYITJt5UZMYFWtLTG1lvtaUuFg+DsOPmie2obGcci8m7VcQYJ3LaHuVNsX
-	ITQIEaBhAfOj2hZ+33FsRbV
-X-Gm-Gg: AZFdTZc6qTdHex0/PNJxrdboLSfEO1yEFZF/F5OgcQKGHuUbmGRQJVP+WZgVAsZmlBw
-	wIB6thAV4WpYMM2YvGVQAFO8q7FYHVF/txrZTv4t42b6/q9/vrwgGSxtTUr0qnLaY3BTsO1NBiQ
-	2wOpkaBiscbmMz1LmdmEpwDlwqFMZFGcJKPoAvZq6v34WKYNfm6ql+jBkl67qVBw2EPlmxuWh8U
-	4WabWlANOR9/8if1Axu6xqKPtXyDGiozGOkNaStNzvYTCszA6DAPmIaCXItLqpu3R3x0qqtscUV
-	KHCaHAHw/3OaGlJQMu/v+VclCiSKpbJvirPUAKlQRl2Y+GLEYUtSccezxEcEPZffACEHKtogzsZ
-	g9jx6WJbFEaWWpA+9wcCoei0hcYkJW0THTaco8JKsh22AQXRpIji7P2puAWjsl6AE/6x6+NRJJh
-	A2fLQNXQF8eW4WqsTlxFWww9ruHj2U8DKr9skzy8Eo
-X-Received: by 2002:a17:90b:4e84:b0:3b5:35eb:5e98 with SMTP id 98e67ed59e1d1-3b535eb5fe7mr21478604a91.6.1796251885106;
-        Wed, 02 Dec 2026 14:51:25 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7aa4d11sm512659a91.4.2026.12.02.14.51.24
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 14:51:25 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0291cc0f2so175574525ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:51:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796251883; x=1796856683; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bMnPb00pPkefGhCug2KV0KFBrjY2wHL8kuFL5ZmDGeo=;
-        b=EMs2h8M0szD9M2wyRO7Ufnqri4VxCxA9FIO0ru9pHwQE1QDVkIvw6wRl0KdVILbUe4
-         CH+qjeorCTuFFFUZ36cxGTCR+8gIOIFVCtE59FDQaFylwPYNUTt6G83DNwR8P76glcw0
-         01YH5et1uevTWjXqFmhsDfGVwZY94WHMobVSY=
-X-Forwarded-Encrypted: i=1; AL+hErHa8Kxad1Ur0cssPmAA+pBmD3PV/4GL1uO0Oq18NapknV/BRP8X5fHR3unxX2YScbh12+TukG/qgNuwxsw=@vger.kernel.org
-X-Received: by 2002:a17:90b:1dcd:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3b41c7d075fmr44494361a91.7.1796251883146;
-        Wed, 02 Dec 2026 14:51:23 -0800 (PST)
-X-Received: by 2002:a17:90b:1dcd:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3b41c7d075fmr44494337a91.7.1796251882666;
-        Wed, 02 Dec 2026 14:51:22 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784e6d1sm1149305a91.5.2026.12.02.14.51.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 14:51:22 -0800 (PST)
-Message-ID: <fe1d9934-d985-4170-b39b-d43f06f6d94b@broadcom.com>
-Date: Wed, 2 Dec 2026 14:51:20 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=KDSwQ13A;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=b+IY9K5v
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id E7F38EC0323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:53:44 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 17:53:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796252013;
+	 x=1796338413; bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=; b=
+	KDSwQ13AezWQ94YAlNi9RFOgZZ86YVza52HqGp74ohrgV+uqhgLpJCzab4XxGGyr
+	4sXEr/v9NvhVLjXMheYd+yzu3xcc1IogRgoUHo/KMqDUvKN8PyfO8y8P5VGzpItu
+	xP9/o+9p5DUKJWtWG7/VYIDO0SIGPdUmqCwYfX35Hf/zGW9haDNgDADBQ5E0Bpqw
+	j1ghn7tLvt/7ZrDk2IuYO5zYTd3fDsUPENCma31kgGdiKvcv8sCmfDLViJHDtnyP
+	iiMrdQ+tzKKGIs2tqmr2HLNRVNalcTsYQeLzzBiqevUKkwgyEUFbs5uv5uejm20c
+	y5AqrNSuN67D+v3+RPLrrg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796252013; x=
+	1796338413; bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=; b=b
+	+IY9K5vKa7QpLTuyT29bcgPF+8hFG8TISxrntnJMhlxcEIAZarCf2TbJsrRGzVbt
+	Oqm5h4EKxenKMLiNBTuDNF0uzyh/wl7UDkUnsG5FATnPmnnfF7kXB/2gaSQyQ3vS
+	rWbenk6I10IGJ4ykfZgmH4UV3SCnwjHd1PwayMwsD+Mck4cxKjr9Rigo5Grfj+Li
+	9+3eDRXJoxPlyxq/U/2hNx/ldBEb3ZU0fuZIdG5vghp/etMNWs4c/j14g88nkfcO
+	SetUIkr2xshh5MkNueGOqlj+ytK18vd5JFyiPfLTrnnKSZnWtY9TeYS1jSjysi4K
+	73hqL7uKIJflAqO9adzog==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796252013; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:g6dM+tDWiEekbty2d6byzmkz7IbeMUkQRXUK+GZUibFwq66
+	1mcPyCcku4ORG+hToSLBcEjTupGlVuocRweDWJX29O+hQWKV7fIgzN6ABs1YFPmB
+	Vrz37tMuACDYV+buXnHAZJ3QRmPo52QdX483zM4vx47p3Jo/RWeosK613Px+yp99
+	LwnNKNwGr2xTzE59yyXwPbjMntiq+FbIX2YiKhJ0npkeoMIefMGcghnENLVyx93w
+	1EqJAbqu6gqCb69VotnXWlNTp9NxvEiCUpp8K/NCzE3r6hrm8D48fkV7Hig/+wkd
+	srwal9szjdraRiFTpckIkFEhAiFHeN61+G9yjiw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QzpUfuIGouRwPYuJBcxDyqNU6AMRMgZ0HlXVAJOS9zI=:rfhirJi5Xn6XmuMqdNplDg0B0VObU8LEPicXSXCxpQA=;
+X-ME-Sender: <xms:ZqEQa2oOMcui_0t7ZbdVpYHq52f3fCjxgcq6VY3Ye0Rk9ktI_5Akzw>
+    <xme:ZqEQa_cyHahtOod5piieqQaMBQ4HSRGkCUpFFzNl2kqT1a68RlL0RztzdVapWk5AE
+    1cencFm9hMzlhSgSxuIHRjFKr3AEEPR8d6F08iRNZx3aqOoZcQ1vwM>
+X-ME-Proxy-Cause: dmFkZTFz76pZzhxp2vNF/gWStBIOUjMN/pXLUy74sJ6Q0oDU4Xw7fBJIWB5gb3IzAXFTbO
+    hj/OmNELfd/2QK6xO2Ip7VasN7iTvwvDMZLNux1CB8E/O5vR6nWOwdNaxwFxqyLn7+mFnt
+    D0if/rEWH2bt/ZnuBl3EWnR0t4q4F8BeKBpoALBv5hlsJp55xbuKEe1dH3It+tkkg7+lI2
+    cBz3bXZcQk+tXNz2hOgygjtTAzAg6xkQWxS3wmPyrt9H1cYxa0B1M22AV20b8WjTPvOjky
+    ZrCWpO4o2ZkJJNxpVVum66O5G+51ZXi52gTk7pxos5yNSjXqhIHElTCn9GLwz5YTVXJtLp
+    M7Bl9y0MggzDfjny/29klM9WfgX/5C3jQ7r2i3Nbk5GQlH9sE7KrsW7uwOm75nlZT0QBjA
+    YVCEvPXbpnmlqlceCKw0lXByFdUoEPsdghfkDQXkV+Q42GmLNp3bIF+PmnpTOpsQIhgh01
+    bf4knDRtT8U9G2X+dP+MqJb76LfEFHeP24K6OtAzB0scKZrdVIBS0kFClxSbiXH1ot4z2e
+    I23KQyBvRPNTygT7lMKEtzbviW2tvcW3biG7pT673vJQOeFe63jrsFaZ1Q/84Y4olksUkD
+    N/9xJQpM3CasQUG4HvV4Xn8b2KUiUoG7Zp6luqaLa8y+ImVHXLyVK2efXXeQ
+X-ME-Proxy: <xmx:aaEQaxwJjKILlm-2elxv5IaCSE8kuDPt3w7ad9M1L-6Jxsxf5q8foQ>
+    <xmx:aaEQa8sa6LKfFrlyyyXA-caBU6LtPfJdPvQaB9y5qpDRnfPMJszE8w>
+    <xmx:aaEQa6Dw-sGt5Bs40KNmmBmM9oAkPnF1icvN_GPKKE6cBqOrpd8nxA>
+    <xmx:aaEQawpjKvisSFOLQ3Rew420OQX69cezEHKgBGG6q2UilA1MUzTfWQ>
+    <xmx:baEQa8_hgPs2WGn79JnKLVuoY2X5UTXlRs_ZqOxHhZIHr54TpkByXI0n>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id DD8D232A009C; Wed,  2 Dec 2026 17:53:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,90 +115,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3] net: dsa: b53: mirror CPU-bound frames to
- port 5 when port 8 is unused
-To: Joseph Telaak <joseph@telaak.dev>, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: ApAsq4-PLDFJ
+Date: Wed, 02 Dec 2026 23:53:03 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Arnd Bergmann" <arnd@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, apais@microsoft.com,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Fuad Tabba" <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
+ "Joey Gouly" <joey.gouly@arm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>,
+ "Navneet Singh" <navneetsingh@microsoft.com>,
+ "Oliver Upton" <oupton@kernel.org>, rlmenge@gmail.com,
+ "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>,
+ "Steffen Eiden" <seiden@linux.ibm.com>,
+ "Suzuki K Poulose" <suzuki.poulose@arm.com>,
+ "Sven Schnelle" <sven@linux.ibm.com>, "Will Deacon" <will@kernel.org>,
+ "Zenghui Yu" <yuzenghui@huawei.com>, "Zhou Wang" <wangzhou1@hisilicon.com>,
+ kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <0f482f23-53fc-4537-a11e-85ef20ce9859@app.fastmail.com>
+In-Reply-To: <aw26TP1HH-oo1kjf@arm.com>
+References: <20261126155339.1349218-1-arnd@kernel.org>
+ <20261126155339.1349218-3-arnd@kernel.org> <aw26TP1HH-oo1kjf@arm.com>
+Subject: Re: [PATCH v2 2/3] arm64: add HWCAP3_LS64_ACCDATA
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 11/30/26 16:13, Joseph Telaak wrote:
-> With port 5 as the CPU port and Broadcom tags, b53_brcm_hdr_setup() puts
-> the switch in dual-IMP mode, in which frames for the CPU from the user
-> ports still go to port 8: BPDUs, the IGMP/MLD copies
-> b53_enable_mcast_snooping() enables, and most traffic of standalone
-> ports. On an external switch whose port 8 is not connected these are
-> lost, so STP never sees its peers and a loop between two user ports
-> takes the host off the network.
-> 
-> Mirror them to port 5: everything that leaves port 8, and frames to the
-> bridge group address as they enter a user port, which the port 8 mirror
-> does not deliver from a bridged port. Port 8 is enabled with its link
-> forced up, in the disabled STP state and without flood receive, so that
-> only frames for the CPU leave it; this relies on port 8 transmitting
-> with nothing attached, as it does on the test board. The switch has one
-> mirror, so tc mirror offload is refused. Frames to 01:80:c2:00:00:02, 03
-> and 0d still do not reach the CPU from a bridged port. The mirror is set
-> up only on the 531x5 switches: in a switch inside a SoC, port 8 is wired
-> to a SoC MAC, and the external 539x, which has the same mode, is
-> untested.
-> 
-> Observed on a BCM53125 board in real use, with both user ports cabled
-> into the same LAN. Tested there with a host sending test frames into a
-> user port: bridged, BPDUs, broadcast and flooded multicast reached the
-> CPU once each and forwarding kept working; standalone, all but EAPOL to
-> 01:80:c2:00:00:03 did, once each. The IGMP/MLD copies were not tested,
-> as the test kernel lacks b53_enable_mcast_snooping(). No selftests were
-> run.
-> 
-> Fixes: 8fab459e69ab ("net: dsa: b53: Enable Broadcom tags for 531x5/539x families")
-> Fixes: 4227ea91e265 ("net: dsa: b53: prevent standalone from trying to forward to other ports")
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+On Mon, Nov 30, 2026, at 19:02, Catalin Marinas wrote:
+> On Thu, Nov 26, 2026 at 04:53:38PM +0100, Arnd Bergmann wrote:
+>> diff --git a/Documentation/arch/arm64/elf_hwcaps.rst b/Documentation/arch/arm64/elf_hwcaps.rst
+>> index f60ca5612daa..f63035696654 100644
+>> --- a/Documentation/arch/arm64/elf_hwcaps.rst
+>> +++ b/Documentation/arch/arm64/elf_hwcaps.rst
+>> @@ -478,6 +478,13 @@ HWCAP3_SVE_LUT6
+>>      Functionality implied by ID_AA64PFR0_EL1.SVE == 0b0001 and
+>>      ID_AA64ISAR2_EL1.LUT == 0b0010.
+>>  
+>> +HWCAP3_LS64_ACCDATA
+>> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
+>> +    the function of instruction st64bv0 requires support by CPU, system
+>> +    and target (device) memory location and HWCAP3_LS64_ACCDATA implies
+>> +    the support of CPU. User should only use st64bv0 on supported target
+>> +    (device) memory location, otherwise fallback to the non-atomic
+>> +    alternatives.
+>
+> Not sure where to document it but without a device and PASID the
+> instruction will trigger SIGBUS. I'm not even sure the fallback to
+> non-atomic alternatives is appropriate since user has no knowledge of
+> PASIDs.
 
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+My mistake, that reference was leftover from the original ls64
+enablement patch.
 
-Thanks Joseph!
--- 
-Florian
+> Something like (feel free to reword):
+>
+>     Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
+>     the function of instruction st64bv0 requires support by CPU, system
+>     and target (device) memory location and HWCAP3_LS64_ACCDATA implies
+>     the support of CPU only.
+>
+>     The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
+>     (PASID) of the calling process. The CPU replaces bits [31:0] of the
+>     64-byte store data with this value. st64bv0 can only be used after a
+>     device driver has bound the process address space to a device that
+>     takes the PASID from the store payload. Otherwise, the instruction
+>     raises SIGBUS with si_code == BUS_OBJERR.
+>
+> But a bit more below before deciding what this HWCAP means:
+
+Thanks, I've taken this with very minor changes
+
+>> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+>> index c88ea4b93138..dcbe024284e0 100644
+>> --- a/arch/arm64/kernel/cpufeature.c
+>> +++ b/arch/arm64/kernel/cpufeature.c
+>> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
+>>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
+>> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
+>
+> This HWCAP is advertised even with CONFIG_IOMMU_SVA=n but in such
+> configuration we'll get a SIGILL rather than SIGBUS since
+> system_supports_ls64_accdata() is false. It feels a bit inconsistent:
+> HWCAP_CAP() above suggests it's a CPU only feature but the behaviour,
+> SIGBUS etc. depends on the kernel configuration.
+>
+> We could make this a CPU feature only (irrespective of iommu) but then
+> we'd need to inform the user somehow that PASIDs get passed to the
+> device. The easiest is to add #ifdef around this with a dedicated
+> CONFIG_ARM64_LS64_ACCDATA option which depends on IOMMU_SVA (same with
+> system_supports_ls64_accdata()).
+
+I've moved the check for CONFIG_ARM64_LS64_ACCDATA out of 
+system_supports_ls64_accdata() into the callers now, which
+makes the SIGBUS behavior consistent regardless of kernel
+configuration.
+
+      Arnd
