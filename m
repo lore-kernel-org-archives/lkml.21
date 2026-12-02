@@ -1,55 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796221319;
-	b=2KANGg3iUzs/XLqStGLr90GnbPdLqhXCqZuKlU14LJccFmQ9RTMMrWzafVuAGUAWOHiV
-	 7nC6hlTVorBJjJGBons9T+gBnaDtwPCEFoIVU+WWuL8N6lXrx53KUIvDR6y0XlGoME5qK
-	 H9aMoUPl6NQLvBaDLBttsnGYgI7xls58jf8mrtR5ud19A2+ZnlQMHkG67QSi5jesdQork
-	 XNd8NouIxnHGbZNxHEnglNWvGQfH/0fnl0v3iHzi1dJHfLBBd2xIUMhzDZvqZpKmG+i9J
-	 F++oPmvwa6L5/i97Bkpm0LZwyNYDMui6WHJqDjVnS/ZTBhriX7AzxEsjB74e2bmDSFw==
+	b=dLGKTUjou2Awz7u/ZjV1kJh7g0zFwd3gXGFTHyeQc/LUWl1cR4pwBxlI3zWQfZC8MMhh
+	 NR5S8opv/qmDch1u/DRNy3208sy2Ng1Nj6bf8Vls/3oUV5Cv5f46z06m5zhrVnJ9zT8ay
+	 DUnYESDr4Q4NEpGCaQpeV5vJbAeD5qH9BdGsP07haJ6q5/GQXISG6RBkp7VAxfO2DrGpo
+	 mOYz3b7sYEuvi05eBkF53qY5pfPBnISQPv11kJ4iMh2otCIJjeiXFJmdm7HlosOrng9qg
+	 BBwMAY8efeOLHJLjBPDEA1I01MWRs5o0kxsxam0KyyWvT3aKINj8yJzeNvn95DGoOxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221319;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
-	b=VZGROhR5VCg2kfmYNkiPdnKPWXLBpmrQFThuV4TKXisGbqhhaewsbu+VWzm6Hpn7zp40
-	 zKq5xknXZjHIvJptXrWRaJl1mekA5KYYEvYMGC0K279ZPMXdRjJMScSSjenF6V3WU4oHc
-	 qT8OwOka+xiDn0OkD3nI3Ag37YHhbfir3Bz2daKbkppLab0/whwthY3VrVugi8b7cDWcy
-	 iCHbZjDN4iIapLLZjLc3zMWOwSCEn34gj0/t6fU3Rb47kuTiQdCHlrkJxg/8leyw5OuwR
-	 fnEI0DT+UAD2mc6V8gkICrA3HPXSx8tVLOTB8LJtMds5SeTZOimkzvl50HuIif+NJaw==
+	bh=E7bfMJLwUfptwnwhSHEOREfRGkG/qNFj7O4w93dv5Vg=;
+	b=gZxy3dxEJe7hSsh6vXNARI98dcAb0D7DhAVQ4cH2Ovr5afI0W7+No+sqLU4yL3iIINAK
+	 CAYgRhI25oTLRETd2ZP7XxRU8Gp1sKdscRoPSUcu/fJQuGigLYMfoSPFSbQZHN/8t8ayJ
+	 Ie9c0ou48Gn98JoMw8kJCauMz5OFWD757XaUHkcJnM5v+12rNReUhKGCs0z+J53BiXRog
+	 vXNp1TdufVsyiXEOOpSCll7Enxg4nCb+xylnvUtqdwzHWNsovtKms5AEhFLRn4Wo9HD45
+	 5IMNMSlaHT0vHHEbBvj/k7ia23DuVtaqYF2jqEt+36r0ybDDi8soBHGojPc1daocChw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TTRc/5eL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C21C606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80055606A325;
 	Wed,  2 Dec 2026 14:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkITTB4w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79A01F000C1;
-	Wed,  2 Dec 2026 14:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTRc/5eL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7EF1F00896;
+	Wed,  2 Dec 2026 14:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796221319;
-	bh=14h0rZIVaca9a4mruHQxzmi+/t1jzl31tw2KuhN1K2s=;
+	bh=E7bfMJLwUfptwnwhSHEOREfRGkG/qNFj7O4w93dv5Vg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jkITTB4wO8uAHk17nRVstxDm+qKqx9+0D721I7GSSufPqtU1UTL/kuJSqZYtPagMl
-	 7e4t8GsI2mjhTAu9bxy5QRHfLcRiEhrXf84KJ76HXXjkKT47Qr3X5D8c6ceJ1ONJpY
-	 Xa+DIcsX/gpLlSl5sZg0eTWYfCY1EKrl4r+IlC0jUpOzaHPDTX6qMMomu9PECVnhFY
-	 h7iQMYeHvDBuomZiClrIL4tVlqw9MmloJ2RteHtXoWO0deT/gXdPpLFKM30cLxWYwQ
-	 nTKVj30Qlzd0wYuGqbElUe7486/2OyU51Pi/hZov5ytCSi1W38kX28BBXzAbzUyCxa
-	 EvgyLxOjPMa5w==
-Date: Wed, 2 Dec 2026 15:21:56 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
-Message-ID: <20261202-tamarin-of-serious-engineering-64c42e@quoll>
-References: <20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com>
- <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
+	b=TTRc/5eLom2Y/7EGjDJvY+ypnoWSEa3pz83WJkIrnbnxE1DYV90+p77LfIYEbM5mo
+	 wMaIjiMxkfcLfqhswUJO4LRpMRev0Tl/sw4TmsJVY7sqcOjYlQKJZJuMHaelVagSSy
+	 gPpyYmmQ6Ka0RJKZmO6ObdhL3LCH0OSWIJJFRTWtU3jY3fiA/tK5TtP+N9h5w9TIAt
+	 kEIDfVDvN0t1LIIdElfj16TcyJTJNiSbu7L8vPEjcnebK6AstDELPOmPBDqHsSzNuB
+	 MKzQvSRwbHYwrT6GtNuf9yxMWnuWz7f/0jEwxIVgMcapfv0sG6yi333DoiX2mMI+uz
+	 oVLA9C68/PSSQ==
+Date: Wed, 2 Dec 2026 14:21:50 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Eric Curtin <eric.curtin@docker.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
+	Ard Biesheuvel <ardb@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, Greg Marsden <greg.marsden@oracle.com>, 
+	Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Matthias Brugger <mbrugger@suse.com>, Miroslav Benes <mbenes@suse.cz>, Will Deacon <will@kernel.org>, 
+	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Guo Ren <guoren@kernel.org>, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, linux-csky@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/43] Boot-time page size selection for arm64
+ (core)
+Message-ID: <axApRCAN3QUHmEUA@gremlin>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+ <aw6dC1gQL9qK9LDK@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,36 +68,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-b4-cs7542-rtc-v6-1-6ada0a6f6e1b@gmail.com>
+In-Reply-To: <aw6dC1gQL9qK9LDK@gremlin>
 
-On Tue, Dec 01, 2026 at 10:12:21PM +0300, Fil Dunsky wrote:
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    items:
-> +      - description: Alarm interrupt
-> +      - description: Periodic interrupt
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: alarm
-> +      - const: periodic
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
+FYI Andrew, David:
 
-This should be rather unevaluatedProperties: false.
+For the whole series, or any resends of the same stuff from this person:
 
-With this fixed:
+Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
+--
+Cheers, Lorenzo
