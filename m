@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223104;
-	b=X2sv9azII9Zuo+LLRbJ/fCiqP5675wnKK0ZOSed/7COfJxPyooXf2oS672H4KuWo27OF
-	 sGaemfD+0mV5bkWeqnNjqTOoqeLVnaiQ3BBN6Rx5gQ89+VBl0khxinorRO12/n+YH7tQ2
-	 F8Zn47PuSkEdVyozQ1U76HDB7M2J6zN5r2hbW4QEAqszlbnn4ZO3MRSX80VkgMNPYt6hY
-	 K43ehEhqWxVm1zqbYPOYM5blyPpWk3jeqzbscfsRYktEQOA2ONsbbzjqj3au0NjepXHDy
-	 OjzKVifEz16vX8tr38RvY4QKhG6KVGVy3yiPP+epkeCtM77369qJfdso+r7C0PB0Y5g==
+	t=1796223106;
+	b=ZYDqP+p8bReNCPn1vThv7W+C81DPrwf2t+XVabkijFejxxueyCp+Loo+2JxZ1q6Du5bD
+	 Erl4u9JxsoLdsAPyYIB8AwxXYrHLHyF7apaZiiE3DNWQVbRCBzOpbMRIuxwRJmJi7UyBY
+	 0YN9+/g9JLcQNNsNMxteTL4Z6MZ2/Gashfdd1s1UeUWKxVBkMB+SByivh8k1NcexIu8lt
+	 IkPVBFaIOBSFgIEs1FOPfeRt3sZf0W/ezteRGnzL7eAN07a3QBTzI43Ig77qJcBOz2xF2
+	 kpk8yZH8JuO+Q8O0vZRPToLSBHXvj5k2leep9G0ANMdCaBIi63jlC49W3JlpU0hHlsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223104;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=+haH/WEOi+NY/dO1xpN1ab2EW8JhBp8wDrTagJ8/dP4=;
-	b=LqYog7KNW8xsF/g1I3WPiNuCYHC1SOAUDnoWN1cZgnYCl9GHji7Jy7kGB6IxKsyhLzWa
-	 hY3XrIx8opLdKTks7V3jmfB72lR4BICY/Q3YxQa/xEp24i4rTPEio24wlPEFqtzaI+YhP
-	 zx/MNw4kkn8v5/znOPQhDcSZtCbNeRmY3sdaBJhxP/KUmkiHPT7iHn0prsIbbZJ66k+zH
-	 2oqKpSL1gbIVfoRXImS7wD1M5ymbMbD20rSYnJpCIdseP+IuH0+Ji7F5FOsa+Sii+GNte
-	 l6tHKWHznTkLUZlL11Swpa3UTuaUhpx2myRmVfLHioJJ+2F6khArLi3HBw9iUKhcTEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223106;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OzhtANC27M494VAWoYdXT9zdugJZdz7ez+JFE/lDpAY=;
+	b=0zzkxsXLnToc4Vo12kTTRSY0oz80a+kvQAYcZ/mXKOsHP3EyNc67MGYK4xJKK9QymBDS
+	 Rlc4iggJiFT5aE5vRFBhPeXLD1WuQwiZA/kpmdtOJCYggDUi71Xx7feqe//M//Qt9T39/
+	 M/JTLqQRrfnG8/QZ7CpeiTiytQa2A2JqiSU4cS5XGFjmJh/Wv2tN4ZT34lMDJkj02Ankd
+	 qHfD3z0IzuvTLV1HHFJHskPIrrHk8teKSmALKV0GGxXYrXlL8pqBPJxKbZLAJf/jPHcWN
+	 Tpyk/n+uBgvd04M2jJ0YO4KU0uBAGEXbtSLOb43/RZ6p8SvI4mk6C2crGWYbwtJXWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="dvLy/gXS";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OQ9K2lJn;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O98Xh5nG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 930A0606A31A;
-	Wed,  2 Dec 2026 14:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 930A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5923606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dvLy/gXS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OQ9K2lJn
-Date: Wed, 2 Dec 2026 15:51:40 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796223102;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+haH/WEOi+NY/dO1xpN1ab2EW8JhBp8wDrTagJ8/dP4=;
-	b=dvLy/gXSwD5xM6d4jH21UQKBD0RLVgxrp33TVooqGS0CncdOPAY2A0rpSR+DnV+YQFGltj
-	3Lj1OfCeovHQTLsXyDpet7VdXgKoiuvAQoJqwWxFfOO5f/cojEynw716zVuDfAH2WPSJjN
-	Qh74JDH/UHUlXG5ly3aktizoAxSSIjKS7Pqw1Uvhq1u+j7JvjL7NghBgxMqlC6/OZ9HSMQ
-	SyltB6tpp0ShEg0TRqA7Azj9XTHhE13k8suaXJ2tNCCCwT+ou2xfgcG7Bnhf6YKGUU33v7
-	p5GMD+SSpk/VWS+h8R1BEhYHI2qzLwP4k4u/FuGX7grIXnbnSiD0rFOWJAw4tg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796223102;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+haH/WEOi+NY/dO1xpN1ab2EW8JhBp8wDrTagJ8/dP4=;
-	b=OQ9K2lJnb/yh/SgGmEbxeG66F4M7FZE8aaTmrqX1pgeoBTBmwRXpHANtHtdifC7Ssp8gyH
-	Z4JAlRESGKdl1eDg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Joel Fernandes <jfern@kernel.org>
-Cc: paulmck@kernel.org, rcu@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v3 6/6] rcutorture: Make BUSTED-BOOST disable RCU
- priority boosting
-Message-ID: <20261202145140.d6CKDK1v@linutronix.de>
-References: <20261121153552.68941-1-jfern@kernel.org>
- <20261121153552.68941-7-jfern@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O98Xh5nG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58EC1F00919;
+	Wed,  2 Dec 2026 14:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796223106;
+	bh=OzhtANC27M494VAWoYdXT9zdugJZdz7ez+JFE/lDpAY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=O98Xh5nG4CPG0gLfvrg+TPPqOiX1j9WXZ5nWIBseHTaY/5k/vH+sp4mLGlzaUDqv3
+	 Qh3f5Vb7iMS5wxqPwy58FPmYxofXDBlHv/8kQvH3Rg20kHCix3b4IflG6xNVXov6+A
+	 3OfdHMCwJSUn3EmTc/oqlx8ZQ2B1wgtKVsuShfurY1F1/p4h4wvTXH0zgvnIfVGoQH
+	 ln/pSVwVhx+RAkkYb0+VHDwOMwThrB+Sa6Rum3434e/YsWpL98qTsVcniCNCbzew3X
+	 AstA5jcLdEHd0xEaHdzV1uUPTUYQxxORXHbGmyycXNIG68LZBpMlJwk7UPhv0AmFuE
+	 cokEep1bmYg+g==
+Date: Wed, 2 Dec 2026 14:51:44 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Christoph Lameter <cl@gentwo.org>, 
+	Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
+Message-ID: <axAtX70XNAKQOaMK@thinkstation>
+References: <20261201165256.1286791-1-ekffu200098@gmail.com>
+ <20261201165256.1286791-4-ekffu200098@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,29 +60,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261121153552.68941-7-jfern@kernel.org>
+In-Reply-To: <20261201165256.1286791-4-ekffu200098@gmail.com>
 
-On 2026-11-21 10:35:52 [-0500], Joel Fernandes wrote:
-> BUSTED-BOOST is supposed to fail because priority boosting is broken,
-> but boosting is now always built in for preemptible RCU, so the
-> scenario passed.  Boot it with rcutorture.boost_disable=1 so that it again
-> exercises rcutorture's ability to detect missing priority boosting.
+On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
+> If SLAB_STORE_USER is enabled, the requested size is tracked and
+> kzalloc() zeroes only the requested size.
 > 
-> Testing: kvm.sh --configs BUSTED-BOOST --duration 10 now ends FAILURE,
-> with 82 of 84 boost intervals reporting:
-> 
-> 	rcu_torture_boost boosting failed
-> 	Boost inversion: reader got only 203 of 2000 ms CPU in 4003 jiffies
-> 
-> Without the parameter the same scenario passed with no boost failures.
-> 
-> [ jfern: Follow the rename to rcutorture.boost_disable ]
-> 
-> Signed-off-by: Joel Fernandes <jfern@kernel.org>
-> Tested-by: Paul E. McKenney <paulmck@kernel.org>
+> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> the requested size up to ksize(p), which might be non-zero even if
+> __GFP_ZERO is set.
 
-Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+ksize() says "This should only be used internally to query the true size
+of allocations. It is not meant to be a wqay to discover the usable size
+of an allocation after the fact. Instead, use kmalloc_size_roundup().
+Using memory beyond the originally requested allocation
+size may trigger KASAN, UBSAN_BOUNDS, and/or FORTIFY_SOURCE"
 
-Sebastian
+> So copy only the requested size instead, like krealloc() already does.
+> 
+> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+> ---
+>
+>  mm/slub.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 8e6e900fc39b..9742c2825a06 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+>  		if (!n)
+>  			return NULL;
+>  
+> -		if (p) {
+> +		if (!ZERO_OR_NULL_PTR(p)) {
+> +			struct slab *slab = virt_to_slab(p);
+> +			size_t old_size;
+> +
+> +			if (!slab)
+> +				old_size = ksize(p);
+> +			else
+> +				old_size = get_orig_size(slab->slab_cache, (void *)p);
+> +
+>  			/* We already know that `p` is not a vmalloc address. */
+>  			kasan_disable_current();
+> -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
+> +			memcpy(n, kasan_reset_tag(p), min(size, old_size));
+
+Do we really need this when kvrealloc() frees a slab object and
+allocates a vmalloc object(), why?
+
+>  			kasan_enable_current();
+>  
+>  			kfree(p);
+> -- 
+> 2.53.0
+> 
+
+-- 
+Cheers,
+Harry / Hyeonggon
