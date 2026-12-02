@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219844;
-	b=ZWDNy4Mr07ZAMGzK3FMiIPwWYGJA9D74zzkdhfhpg6Fu9H47BkFSXG2pw4KCeM8MqBKq
-	 utCfuLZ+2fzRIUe0O2TaYpH2KPlSEvfbL7BQVtEybpYaWTxImPDGEnNrNlO5nYSJwjMSB
-	 mHgB66zCd0s2PLP5YRJuoWsQxECpFMJ6SGGH/hck2Cna4NRsxYI8nwl+DWoYS5QDvD4i9
-	 +qD0KQqL4MXg+uTyZGJykLdCe4jirxPM+u2+0zWdZOeXnCVq6rsmglT4jwfF9SUHTQuNt
-	 d9Ln3vOCMgzkipKyvjsltv8xg/O30bvfP7gG7dt1lE9jQqfA8r12PObJUeuZGUwGCNQ==
+	t=1796219948;
+	b=dvsVHead/qqS3HwgkhXMunOdPAccQLhxLyJ4bmqrG0183EotpRPd/g0C77t4ryfhDrYs
+	 FGklLSoxmSXUy19eBhpV/DRuGuYnMzB9Wc+jiQFOC3gbLMpL3g86X+duLwWbxBeqOOtIj
+	 6/igPXJBhC1WeEpz/f7YRLDp60D1qEcZwiLidQ90FrvKaKVsBvZqaqzo6FWetoqpH2qTa
+	 Qm5yGh26Ab9H9k8YcUewiXlOIXAVF0UCBmkUBPYZA2He0/c57DFYKPZYSji4Wi/WhqFI7
+	 a37pkPP5y6peubUrQhi8/4ph4gLFYE4nJmUzr8uy1b9wiih5ZSeeFwxN/UdRgCKtxPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219844;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=/XFdFeoLg3E0UDbNyC7e0/kN3DF6NhvOYfRs02ijuE8=;
-	b=OJsx3vmBOKQI/OscdnWTdSwcRcU5WJGp2WH0hswikUz3kK3Wbv+v3dRJANggHxxQczIw
-	 MP0FxHmN0hWk2MogR0Sb4JbdAWJxUbHCI58cV+ursTYdGipUvLqV44c/q0mvuyfwlgAw/
-	 wtI8cdR+ajAjH497YTM6mM0TbmT/bvAQrqr+b0oCKLwkKxsUfSbPTpvc+8gjT5xjqfr5K
-	 vFU534VmfBelO0I2c2rt0be7wilPjNxmieboypRS+z4M7cjqm79qztMq5wUK+BC3giTLt
-	 690e1pvFoc9JINciGb8S4rmPWo0kww+k3hKuu+Pg4xcYtk0O+7lXi2ppRm/ZZFCOrOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219948;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
+	b=TnDPfjTWB0BoqiicfvlPWIzHAZ3lC3kdYDldIPRfKAgoitthme/ZqYxmn3bU07FlmRGT
+	 GZoALcwkLU0TVOPKuEuLDz7lwWDppTbNrrB4iLZaGQrCwVoFyCLW0ThCf/udJKePAfLXU
+	 poiNc5ik42yfXozVS8xIYI3FfCn37JMNQ9Ej1lMBZNFrzY7KVBeAzGSEHC/U74NCvUqlE
+	 qhHnepr09IRglNmwtBKyWmvm2x7W+NyqeOO7HjbfVuYVC3utZKYbdMaa59cjsPg1wmWoS
+	 MXkJnLFJgv5P8z0QzaejNzRBlVkbGOIGoWrgwqNhUJGsW77zr3t40uFpNJ3ENw5gzSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eRfOm2iv;
-	arc=none smtp.remote-ip=195.121.94.185
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67192606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:57:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67192606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 876B5606A31A;
+	Wed,  2 Dec 2026 13:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=eRfOm2iv
-X-KPN-MessageId: 440f9204-ee58-11f1-964d-005056999439
-Received: from mta.kpnmail.nl (unknown [10.31.161.189])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 440f9204-ee58-11f1-964d-005056999439;
-	Wed, 02 Dec 2026 14:57:09 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.190])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 44098e57-ee58-11f1-b7ab-0050569981f5;
-	Wed, 02 Dec 2026 14:57:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=/XFdFeoLg3E0UDbNyC7e0/kN3DF6NhvOYfRs02ijuE8=;
-	b=eRfOm2iv0HPBjGvrZLrrpTtDncJWYyrr34kRie0tAeinvU8+TFaQx2ygJgd5wYH7Tm69/FoaxrqS/
-	 PigSeuaz+GWyYNKwxrEchye52OAKuwVxMZoRKWLp4Hl1yhEJXCR8r7qZ3oL2QxkXG6vBPbW4cfSWaP
-	 XHKQ/O4M1GQGGqatqzb652x92zReZgxuQ3RD7RknjswMqkAda/WzRXEg2QZM6pOGRiFsd2qkKY3IVr
-	 qm1BH5kF5bzH8vCg5FHKmMIpZdWqcXrIFPCOJQPZ0MCqceCuECghuOBcHSzSJffr6riUP7E4+uKON5
-	 QuYwbSj6jWlzi6ARnlVHmagzUdQNzng==
-X-KPN-MID: 33|Bcys4V9R5ZwUGgaEJFR7r7CCcQ6bohqvm4AEh/7dDmKuXOOntXcvJbf5/S6wuaA
- j99cRzzUuaOVcUVg7itedCcbti3KozRCrro+VYZrP1r0=
-X-CMASSUN: 33|JOzWTCQbMYp9DkjGd+LbWHUCjDG9rLhBI7EZtPxjyNZWrZJa0f2531Vd6ug4aAJ
- KOAaLGkGp/lluekIX2qqSZQ==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 43ffadb1-ee58-11f1-94bb-005056995d6c;
-	Wed, 02 Dec 2026 14:57:09 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:57:09 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Christian Brauner <brauner@kernel.org>
-Cc: viro@zeniv.linux.org.uk, jack@suse.cz, neil@brown.name,
-	cyphar@cyphar.com, jlayton@kernel.org, amir73il@gmail.com,
-	shakeel.butt@linux.dev, gregkh@linuxfoundation.org, tj@kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
-Subject: Re: [PATCH v8 00/12] vfs: add O_CREAT|O_DIRECTORY to open*(2)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1565A1F00896;
+	Wed,  2 Dec 2026 13:59:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219948;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JXBCmX2gFicY7BLC0Dw7TGxk3IRqFIQ+dgj/08931Tq3ZUktsM379p034MYW1I27g
+	 +hIUpbVx89+COZSQy6IibfhtUr2xw/y05yjbeTDWwMBnm6lWnsbq8r8aavEqDwkMXj
+	 bYQfh7ltWcZEoPFvHoOA8rhDhoU2ZRGFWi9SbxI0izT/woQXuBw0QdKEzI4UgIRJTP
+	 kQdhEf51tN+oOkB6mSSXv3u1uwc0JcF9plnisCVHxqy8CiFhNpyc6DmXpokwuq9A0m
+	 KMt0xIiaFk8/Gqrs6PhtfR4wM+TTlZRDcTrtGG7eJjCgu2Mb+EcMlyzyBSE3jRwpOK
+	 MuoFbAZ8dPWWw==
+Date: Wed, 2 Dec 2026 14:59:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: James Clark <jjc@jclark.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+References: <20261202103853.3885406-1-jjc@jclark.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,77 +62,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202103853.3885406-1-jjc@jclark.com>
 
-
-> Op 30-11-2026 15:53 CET schreef Christian Brauner <brauner@kernel.org>:
+On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
 > 
->  
-> On Sun, Nov 22, 2026 at 10:20:23PM +0100, Jori Koolstra wrote:
-> > However, I am not sure that relying on holding the parent's i_rwsem is
-> > sufficient for the atomicity that we are trying to provide. Afaict nothing
-> > in the kernfs layer prevents you from removing a grandparent and a recursive
-> > kernfs_remove() of an ancestor never touches the immediate parent's i_rwsem.
+> Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> for about 90 seconds during boot, and systemd goes into emergency mode.
 > 
-> cgroup cannot hit it because cgroup_destroy_locked() refuses to remove a
-> group with online children. The only other case is resctrl.
+> A fix for onboard_usb_dev has been posted [1] but has not yet been
+> reviewed. Revert this commit until the bug is fixed.
 > 
-> While an rmdir() of a control group removes mon_groups/<new> without
-> ever taking the i_rwsem of mon_groups it still can't hand out the wrong
-> directory.
+> Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+> I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> kernel regression tracker (see the last Link: above).
 > 
-> The lookup in kernfs_iop_mkdir() runs under kernfs_rwsem and either
-> finds nothing or finds an inactive node that kernfs_get_inode_locked()
-> refuses. And both end in -ESTALE.
 
-Hmm, yes, the draining may drop the kernfs_rwsem, but at that point all the kn
-descendants will have been deactivated under kernfs_rwsem and a racing mkdir
-will result in -ESTALE. Or mkdir reaches the lookup first and grabs the rwsem,
-and then the rmdir is as if it never raced but just happened after the mkdir,
-and you end up with an fd pointing to a removed dir. This is fine because it
-is still the dir the process created (although not much can be done with it,
-I think?)
+Honestly, I don't see a good reason to revert it. The commit uncovered an
+existing bug (didn't cause a regression due to its own bad logic) and this bug
+has a pending fix on the list (how far are we from getting it upstream
+anyway?).
 
-So if I am correct then, none of this is protected by the mutexes of cgroup and
-resctrl, and also not by the inode rwsem. The guarantees run of the kernfs
-locking itself. If that is true, I think the comment:
+We don't typically do this kind of revert-fix-bug-re-apply back and
+forth with new functionalities.
 
-	/*
-	 * Find the node that ->mkdir() created.  The parent's i_rwsem is
-	 * held, so only a removal from inside the kernel can make it go
-	 * away again, and then the open fails like one of a removed
-	 * directory.
-	 */
+Unless there's a good reason to not queue the fix right now, I'd prefer
+to wait until it's in the tree.
 
-may be a bit misleading then. Userspace can trigger removal and race protection
-does not come from the i_rwsem at all.
+Of course it's not my decision to make so treat it as my 2 cents.
 
-Can you clarify this? I must admit that I find the locking here not easy to
-grasp. I am just making sure I am on the same page.
-
-
-> 
-> Afaict, nothign in between can grab that name:
-> 
-> * kernfs_add_one() refuses a parent that is being removed
-> * a new node of that name under a live parent needs the i_rwsem we're holding
-> 
-> So either you get the directory you created or the open fails.
-> 
-> > Also, returning -ESTALE, if you set LOOKUP_REVAL, can make open(O_CREAT|O_DIRECTORY)
-> > return -ENOENT. Not sure if that is what you want.
-> 
-> I think that's what we want. The retry runs after the removal so it
-> returns what you'd get if the rmdir() had won outright.
-
-OK, the point I wanted to make is stupid because this also happens when any part of
-the mkdir path does not exist. But, now that I reread all the code, I guess that
-removing a grandfather in resctrl might end you up with -ENODEV. I think we should
-get this in line with the -ESTALE return you've added. But this is another patch.
-Agree?
-
-Best,
-Jori.
+Bartosz
