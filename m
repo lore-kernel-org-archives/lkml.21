@@ -1,55 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.41.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796200812;
-	b=rC3NdG9n/hJZx1pb9zfJY+EfHj/U286kSjypILurTPyIx/ynF+5NSxQMcaqP7DP9e7u4
-	 oGn7K9apwgvoDh4uupWmTXRfwNcJTc4sM8mnOOb/XOAXz89b9xC/cUGBi6rrtfelJZhjy
-	 8GPIahu/RD+742t5Wa1CTzwb9jIHoMG582wfXzS935VLXtkxcKU+sVvlCcULV5Mx6h9ZS
-	 3fgb9C9nQsGIGG/xCZSiS+ybZlN1/AI3MZxeqmn0bmQwaa9Vx6GYI3p8JydeI/5EgFCwe
-	 94ekzLycMg0ddWrwm5/cwRbAo3/H2etvNY1CZhEVK8cUP3zVAjDbx/isLe+HDg+1FFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=sfDDzEJgmnvZTwl4cAOX+b+myE19ljjgCme+Hkz0mpwLPWDFxtGtFjJ1rZ1jo+V+0C/j
+	 juAbUqsrlsKccA2IoziIqpUuri0QcjLlJFmq0z6IfsZRkWACbFGRan9g63lFM33GFMcbS
+	 uUHqUuZS37ZSZ9DwGob3ReZkrVjkTI3Ot+0EPzdJXdvOjWZRucbPPRQ7BwyyrYcNUHtqo
+	 Auja8se0GZaeuKPlYP0cz9MyiL08M8BqP5Yks0Ew/G3tP/97cqAOYjIVtQlF7Tp9sCjj1
+	 6fnVIGJ0diKE5DVyae5vDWojgXD/RMA4G5txiodgB0x+hdZKzfnnNT4mDp08MN4mU1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796200812;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Spam-Score:X-Spam-Bar:X-Spam-Report;
-	bh=MPTiBmWcYoOVGPioPYk1NMX73yD6oL/8uSc3//NToX8=;
-	b=zgDJ25lmEHIbGkyWVLyV4avJM8bDBYVJEBQd7qhyrponlFaljyDZbESUtARKkKYhwD7G
-	 oB0pfE7I59tLNB6tP8Q+1LOemimAlljaon44LZp0zUoGFytig+jXiuubYnI67PfXHgEEg
-	 ScBEuzD+xaJeHHaPgqYDGTnyVsh/bju9qNQWeaH3LpQmDRqalxtUPsTSsXytOby7SxSM4
-	 xsvntncbF7QKrfYRQgxOXMmOXWhF1IBsivipK4IlfUdyqnOzc154IFSUQ4woYoUDA+RW+
-	 cJOKT0o9tldRXzRLw+hvUcgS4ioalFymaAaqZy37mTPJmukt7ueKF6PqIQYl36kFSDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=emfend.at;
-	spf=pass smtp.mailfrom=emfend.at;
-	dkim=pass header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b="faHW/SOF";
-	arc=none smtp.remote-ip=168.119.41.54
-Received: from lx20.hoststar.hosting (lx20.hoststar.hosting [168.119.41.54])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ln6Oa9EIUE2KnS/uP+swgAy8PNKrPryZCGM1U4YMoAI=;
+	b=ggam+SshNA+or2ygWmS44s3NWc4OQK5i3VTi6J/r5fc1xY8Wg/dAgfZ7Qr+yGQ25QSx3
+	 mRo3OMBR/CFPpAs+sq/muyUHqh9UKUvrKmlNE5yTvsZu/kPDvTIlJ5zAehvQgBQqlkMTg
+	 hCn9ePJV/5v3QMEGjdOpCJnbDx6sOMywyuSdAXCl2DoHXFprGP9Qt9pgATu5FJYXJm0np
+	 kowuZD3wa9hCC4+tGfxdgbmAThiL+/ODb1GKX35dEGJ6Iqk2KtwC3pZ277ko9CpNiP/L8
+	 t7Oloy6s2yz1rIlRDqW8Vkb+PtbiCtiCQCCMgOozjoE9aEEppqbS/BxVnaFr75aOU+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NSzVJ2GZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.53
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011053.outbound.protection.outlook.com [52.101.57.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7984A606A329;
-	Wed,  2 Dec 2026 08:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7984A606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=emfend.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emfend.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3D7606A327;
+	Wed,  2 Dec 2026 08:40:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C3D7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=faHW/SOF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
-	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=MPTiBmWcYoOVGPioPYk1NMX73yD6oL/8uSc3//NToX8=; b=faHW/SOFjBmHXElAP0/YvUnmj7
-	V3yn3+/CRwCosVa2TIMvQIh32fvKYRQk5UShbfnRGK50TWHmbOFuPMQnV1kWU+jdeZ6an1GBPBFlB
-	A8eJXRAfm84jOXIKq60F3+fuitsu70XvbZrw4wrwqlAafmbl8ZwFdCJ9UNfbtklLo4Rw=;
-Received: from 194-208-226-106.tele.net ([194.208.226.106]:49300 helo=[127.0.1.1])
-	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.93)
-	(envelope-from <matthias.fend@emfend.at>)
-	id 1xYfsh-000vbM-3V; Wed, 02 Dec 2026 09:40:03 +0100
-From: Matthias Fend <matthias.fend@emfend.at>
-Date: Wed, 02 Dec 2026 09:40:01 +0100
-Subject: [PATCH 2/3] media: i2c: ov08d10: fix vertical blanking
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NSzVJ2GZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QW/QJQ/oQuBznvXFnkRqK7FkYvT10u3YPnDBBa0WmUSN4jc00HFX2Gb7u/+OJkk0PqK/SXK/VAyhHdZZLdoGPfnTiOG1kL71yrOgcLqZ0WGuCXwzP3yZYHGEtt1y+zgqDk/BDheCdTHmawOcgOBydQiTyXiVOk3NHZrmRHpSYI0Jm/HvLboLCG/kXrGVIlzV5qXB33A3UEwQllJbPzCIcX2LYHLJhpyMFRF9T7vIRfbJPjbaEwFZqukgzZQ/F3M0lpH2uPxCrY2JkRDe4HkXXPupdH5Ym0SyxP9HdJw1kEtr3HnQn0IhzK/gU7t9npWc+OkGzgeNdx95I7n4m3KKug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ln6Oa9EIUE2KnS/uP+swgAy8PNKrPryZCGM1U4YMoAI=;
+ b=Ei9JsSaKcI4d9x/2RQbQeAr352/qRL2gic0TnJHh0bsoSM2z5ae6JwAUF4IGqEVlLPHH84ib8DVQtX4hp56GKQdNRLcSrfgxwy68TTdlOnc4QTh2P7Io9JXUqPiHtnXflowE7QHIGWdsq+6EMzYYCtwyASUXqNQCKKYuaX2++AWNAckDinU30zkXevHatkAe99nHYxASpVHPDDCLDR2KnveFZLrMGOvgY0TnU2nmhYL2S1pMrCbprIVMELvkdyCTqNvTwqdM0PHxosY/1stuNaAKHMutxhozU76LgvhBYvbxKuYtI9VBN9+/6iYDjKWPogzmYU4cC3KlfN/N6PPwNA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ln6Oa9EIUE2KnS/uP+swgAy8PNKrPryZCGM1U4YMoAI=;
+ b=NSzVJ2GZUDC2R3+heyRPkkEgTys5rBUn61YmYACI/l4VZMLyQQ1S0iWCRLXEx+rczwNrvLRk02DNeTBiR5Ayi3H+Z7Udpwo/HoqxcbFxhxm16DklKIXR+FIvYFXMReI2BdjoI4I9WqAheSJM0LEsW7oz/JuIzfefh+ZPJ3UC7kb0t+ot1u9Y/9C9c28YsSh93QN24YeecYbu8mu34lGcicdR6DFhUKzi6vlBIpS/l9KDxe0WtDNIfCdQRjxVeEqkfiKGi3BL/GdoDGuGuYaBmJWKi6kS/x0aMpNHH3jQxGo0zhlxli/fmAAhoq0XlWBeTKnPOk91y9u50Qy+063KFw==
+Received: from BN9PR03CA0496.namprd03.prod.outlook.com (2603:10b6:408:130::21)
+ by PH7PR12MB8180.namprd12.prod.outlook.com (2603:10b6:510:2b6::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 08:40:03 +0000
+Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
+ (2603:10b6:408:130:cafe::3a) by BN9PR03CA0496.outlook.office365.com
+ (2603:10b6:408:130::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 08:40:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:40:03 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 00:39:44 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 00:39:30 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v6 32/34] gpu: nova-core: vgpu: scrub guest VRAM with CeUtils
+Date: Wed, 2 Dec 2026 13:58:56 +0530
+Message-ID: <1d0b026993de6ff7ac605827215d672a85a35f1b.1796191008.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,123 +126,411 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-ov08d10-ctrl-fixes-v1-2-778dc83babdd@emfend.at>
-References: <20261202-ov08d10-ctrl-fixes-v1-0-778dc83babdd@emfend.at>
-In-Reply-To: <20261202-ov08d10-ctrl-fixes-v1-0-778dc83babdd@emfend.at>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Jimmy Su <jimmy.su@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Matthias Fend <matthias.fend@emfend.at>
-X-Mailer: b4 0.14.2
-X-Spam-Score: -1.0
-X-Spam-Bar: -
-X-Spam-Report: Spam detection software, running on the system "lx20.hoststar.hosting",
- has NOT identified this incoming email as spam.  The original
- message has been attached to this so you can view it or label
- similar future email.  If you have any questions, see
- the administrator of that system for details.
- 
- Content preview:  According to the datasheet, the exposure register is simply
-    in units of half lines. The previous, more complex calculation was only approximately
-    correct in the full resolution modes (+3.4%) and far o [...] 
- 
- Content analysis details:   (-1.0 points, 5.0 required)
- 
-  pts rule name              description
- ---- ---------------------- --------------------------------------------------
- -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
-  0.0 TVD_RCVD_IP            Message was received from an IP address
-  0.0 KAM_DMARC_STATUS       Test Rule for DKIM or SPF Failure with Strict
-                             Alignment (older systems)
-  0.0 Local_hs_NotFromHoststar Sender is NOT hoststar.(ch|at|com)
-  0.0 Local_hs_NotToHoststar Recipient is NOT hoststar.(ch|at|com)
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|PH7PR12MB8180:EE_
+X-MS-Office365-Filtering-Correlation-Id: e65f7266-dfeb-4a26-e75d-08df504fdbe5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|261028144727099003|261022105027099003|10067099003|5023799004|11063799006|56012099006|261102123227099003|261021121427099003|261009223027099003|261021123027099003|261021135927099003|261022115727099003|261022113327099003|261026121527099003|261026140227099003|22082099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Hm12/s/eedbMaGrOf8az7iFaiBtUTjz7QiUEomsKcc1yQUgflf81AbxZWacHNM0Z4SodQD5QH3Tqc4WkVzuEwKGzW4XVR5H6L+NPynKl7dFIEo+fWHsdvvMDHN1+/N2xrOfaJ9Yo79DJFKMy659mYXI2xEP4gHv0kDM6kEk7xjpB5GE1F+Fo7yG8nkh99hX3M4ih2MFmChw+sEWJaaSOMyYEf3Ug6+3IG/WU/XTo12pAkUvTymXOUTBjdMvjdh7TB6oU0PhKZZ3uj05iUUN9a9J90DKRfeUufnasRwwAY2tTCEhhCfX82nSLTbN8xjFif6ekAFt5NCdAm6g6Y0oDYGDOHaqzgYcgDrtOOdfQzBI7Jt/inoA0r7DiFl1qX9TK0nev4fqJgd4FoHqfcdHMvAEl9Tm7OpeDO4iz+X8Sq54IZoDRVaHtQH3a+TrgoVchmL7iAXedvde1AjTUp9GryaxvK/yI4c8Utlpgtgp8miKSHsMWBx5lcVE/fxzn2ViNEJzLqSNcu/UfbLr0pRg3gYSRagbK+J6R3zFOrNeqiKBLgmeHORFhSVuQIge4DDhACKpMOcH8zxxX9WVKJxMEabrGtKKCXdkQonX1z6W/St6TpUvJDSq6iWiep6xBdecDGNZJ+LA1LciYBu+nkdEIAM6G7yVe013C8IvNTnp4XkXtMYvz0kPpHFoynD2/fNLPA7TnAgM4di0dB2Hv1rt6wg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(261028144727099003)(261022105027099003)(10067099003)(5023799004)(11063799006)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261021123027099003)(261021135927099003)(261022115727099003)(261022113327099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	9DB4rGAz7AzxqtuL8WJOh3s3RR+n/Yy4xgCMoMpUYZXPwSwnBwCcD2bkMF/drk85Uwp44+M3cpb64Xh/yfbsREDoZawLjMGAWhvq9CyRyBtbuNl/Gmp6YNBN37gak2aGd4E456JD+Kyan4xSn6BbYoyQd1ABaLcQUP5zI0hrwAY867AxG0NtjNamqOXAUmzWjqpBsQRtV7nln/QZhtgw1HMHfCJseOydiy/hCSJS5a1RytSuW+pcvk+9TiZy0frZiRPTW1JxTNgVVxqEMk77zsyMbSy5h2HXVoLFzcS0hF0bSnZQLR4xo2Jwp3IuFbowD9TnarUmkpfRCX81yS8w5nIR5UT+1MkTftExYXAM6iOM5WDgGMAKisuaSwwSb/sgwEAWbOPA4wvxa88NeMk6OwIRbzvZMuoA0zuLG44NFOT/F/tv6mggKDBIXnwzi2Zn
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:40:03.0435
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e65f7266-dfeb-4a26-e75d-08df504fdbe5
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF0000005A.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8180
 
-Previously, the vblank value was written unchanged to the dummy line
-registers. But according to the datasheet, these registers are in units of
-half lines and are added to the minimum VTS of the mode. Measurements and
-register readouts show that the sensor applies them in steps of 4 lines
-only.
+From: Zhi Wang <zhiw@nvidia.com>
 
-As a result, the frame rates were wrong. For example, a frame duration of
-33333 us resulted in 30.38 fps at 3280x2460, and the default VTS of 3736
-lines in the 1632x1224 mode resulted in 30.03 fps instead of 20.16 fps.
-As vts_min was equal to vts_def, the 1632x1224 mode was also limited to
-30 fps instead of 60 fps.
+Scrub guest VRAM before plugin boot and after plugin shutdown, before its
+slot can be reused. Reserve the last channel ID in each instance range
+for CeUtils and give the remaining channels to the plugin.
 
-Set vts_min to the actual minimum VTS of each mode, set the dummy line
-registers correctly and set the VBLANK step to 4, to which OV08D10_VTS_MAX
-is aligned as well. Set the default VTS of the 1632x1224 mode to 2508,
-which keeps its previous default frame rate of ~30 fps.
+Submit scrubs in chunks and wait for completion through a temporary BAR1
+mapping of the CeUtils semaphore. Release the mapping on both success and
+failure, preserving a polling error if unmapping also fails.
 
-Fixes: 7be91e02ed57 ("media: i2c: Add ov08d10 camera sensor driver")
-Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
+Keep allocation, scrubbing and release within the instance lifecycle.
+Retain host resources until device removal when firmware ownership is
+uncertain or a scrub fails, and do not retry a recorded teardown failure.
+
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- drivers/media/i2c/ov08d10.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ drivers/gpu/nova-core/vgpu.rs          |   1 +
+ drivers/gpu/nova-core/vgpu/commands.rs |   4 -
+ drivers/gpu/nova-core/vgpu/instance.rs |  56 +++++++-
+ drivers/gpu/nova-core/vgpu/scrubber.rs | 172 +++++++++++++++++++++++++
+ 4 files changed, 225 insertions(+), 8 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/vgpu/scrubber.rs
 
-diff --git a/drivers/media/i2c/ov08d10.c b/drivers/media/i2c/ov08d10.c
-index 22eee655b52628f162810c1b38607b6b25e7f0e6..4a6ec91d0b9f60501882a4458ca15d3ef90df996 100644
---- a/drivers/media/i2c/ov08d10.c
-+++ b/drivers/media/i2c/ov08d10.c
-@@ -31,7 +31,8 @@
- /* vertical-timings from sensor */
- #define OV08D10_REG_VTS_H		0x05
- #define OV08D10_REG_VTS_L		0x06
--#define OV08D10_VTS_MAX			0x7fff
-+#define OV08D10_VTS_MAX			0x7ffc
-+#define OV08D10_VBLANK_STEP		4
+diff --git a/drivers/gpu/nova-core/vgpu.rs b/drivers/gpu/nova-core/vgpu.rs
+index 2d60bb5951e5..fa4ff2505815 100644
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -41,6 +41,7 @@
+ mod gsp_plugin_rpc;
+ mod hal;
+ mod instance;
++mod scrubber;
+ mod vram;
  
- /* Exposure controls from sensor */
- #define OV08D10_REG_EXPOSURE_H		0x02
-@@ -654,8 +655,8 @@ static const struct ov08d10_lane_cfg lane_cfg_2 = {
- 		.width = 1632,
- 		.height = 1224,
- 		.hts = 1912,
--		.vts_def = 3736,
--		.vts_min = 3736,
-+		.vts_def = 2508,
-+		.vts_min = 1252,
- 		.reg_list = {
- 			.num_of_regs = ARRAY_SIZE(lane_2_mode_1632x1224),
- 			.regs = lane_2_mode_1632x1224,
-@@ -827,9 +828,12 @@ static int ov08d10_set_exposure(struct ov08d10 *ov08d10, u32 exposure)
- static int ov08d10_set_vblank(struct ov08d10 *ov08d10, u32 vblank)
- {
- 	struct i2c_client *client = v4l2_get_subdevdata(&ov08d10->sd);
-+	const struct ov08d10_mode *mode = ov08d10_get_mode(ov08d10);
- 	u8 val;
- 	int ret;
+ bitfield! {
+diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
+index de700ff923f8..ad2b6e4d0a67 100644
+--- a/drivers/gpu/nova-core/vgpu/commands.rs
++++ b/drivers/gpu/nova-core/vgpu/commands.rs
+@@ -319,7 +319,6 @@ fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
+ }
  
-+	vblank = (mode->height + vblank - mode->vts_min) * 2;
+ /// Whether a failed allocation may still have transferred CHID ownership to firmware.
+-#[expect(dead_code)]
+ pub(super) enum CeUtilsAllocError {
+     /// A matching firmware response explicitly rejected the allocation.
+     NotOwned(Error),
+@@ -328,7 +327,6 @@ pub(super) enum CeUtilsAllocError {
+ }
+ 
+ /// Allocate a CeUtils channel and validate its semaphore description.
+-#[expect(dead_code)]
+ pub(super) fn alloc_ceutils(
+     dev: &device::Device,
+     cmdq: &Cmdq<'_>,
+@@ -370,7 +368,6 @@ pub(super) fn alloc_ceutils(
+ }
+ 
+ /// Release a CeUtils allocation, including one whose allocation reply was lost.
+-#[expect(dead_code)]
+ pub(super) fn free_ceutils(dev: &device::Device, cmdq: &Cmdq<'_>, gfid: Gfid) -> Result {
+     dev_dbg!(dev, "free CeUtils: gfid={}\n", gfid.get());
+ 
+@@ -379,7 +376,6 @@ pub(super) fn free_ceutils(dev: &device::Device, cmdq: &Cmdq<'_>, gfid: Gfid) ->
+ }
+ 
+ /// Submit an asynchronous guest FB scrub and return its work identifier.
+-#[expect(dead_code)]
+ pub(super) fn submit_ceutils_scrub(
+     dev: &device::Device,
+     cmdq: &Cmdq<'_>,
+diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-core/vgpu/instance.rs
+index 91648ddf2d7c..39bf7f4d5fb8 100644
+--- a/drivers/gpu/nova-core/vgpu/instance.rs
++++ b/drivers/gpu/nova-core/vgpu/instance.rs
+@@ -31,12 +31,14 @@
+ 
+ use super::{
+     commands::{
++        free_ceutils,
+         negotiate_plugin_version,
+         send_bootload,
+         send_cleanup,
+         send_plugin_config,
+         send_shutdown,
+-        set_plugin_bme, //
++        set_plugin_bme,
++        CeUtilsAllocError, //
+     },
+     fw::commands::{
+         encode_plugin_config_params,
+@@ -47,6 +49,7 @@
+     },
+     gsp_plugin_comm::CommBufferRegion,
+     gsp_plugin_rpc::PluginRpc,
++    scrubber::CeUtils,
+     vram::{
+         VgpuVramLayout,
+         VgpuVramSlot,
+@@ -156,12 +159,41 @@ struct VgpuInstance<'pool, 'gpu> {
+     // Unmap the communication region before returning its slot and channel IDs.
+     vram_slot: VgpuVramSlot<'pool>,
+     chids: ChannelIdReservation<'gpu>,
++    ceutils: Option<CeUtils>,
+     needs_teardown: bool,
+     /// An uncertain or failed operation retains resources until device removal.
+     failure: Option<Error>,
+ }
+ 
+ impl<'gpu> VgpuInstance<'_, 'gpu> {
++    fn initialize(&mut self, vgpu: &VgpuManagerInner<'gpu>) -> Result {
++        let ceutils_chid =
++            u32::try_from(self.chids.end.checked_sub(1).ok_or(EINVAL)?).map_err(|_| EOVERFLOW)?;
++        let ceutils = match CeUtils::allocate(vgpu.dev, vgpu.cmdq, self.gfid, ceutils_chid) {
++            Ok(ceutils) => ceutils,
++            Err(CeUtilsAllocError::NotOwned(error)) => return Err(error),
++            Err(CeUtilsAllocError::MayOwn(error)) => {
++                self.failure = Some(error);
++                dev_err!(vgpu.dev, "CeUtils allocation failed: {:?}\n", error);
++                return Err(error);
++            }
++        };
 +
- 	/* CIS control registers */
- 	ret = i2c_smbus_write_byte_data(client, OV08D10_REG_PAGE, 0x01);
- 	if (ret < 0)
-@@ -1016,8 +1020,8 @@ static int ov08d10_init_controls(struct ov08d10 *ov08d10)
- 	ov08d10->vblank =
- 		v4l2_ctrl_new_std(ctrl_hdlr, &ov08d10_ctrl_ops,
- 				  V4L2_CID_VBLANK, vblank_min,
--				  OV08D10_VTS_MAX - mode->height, 1,
--				  vblank_def);
-+				  OV08D10_VTS_MAX - mode->height,
-+				  OV08D10_VBLANK_STEP, vblank_def);
++        let result = ceutils.scrub_guest_fb(
++            vgpu.dev,
++            vgpu.cmdq,
++            vgpu.bar_user,
++            vgpu.mm,
++            &self.vram_slot.fbmem,
++        );
++        self.ceutils = Some(ceutils);
++        if let Err(error) = result {
++            // A failed wait does not establish that the submitted scrub has stopped.
++            self.failure = Some(error);
++        }
++        result
++    }
++
+     fn activate(&mut self, vgpu: &VgpuManagerInner<'gpu>) -> Result {
+         let dev = vgpu.dev;
+         self.bootload(dev, vgpu.cmdq, &vgpu.fifo_engine_list)?;
+@@ -180,7 +212,17 @@ fn teardown(&mut self, vgpu: &VgpuManagerInner<'gpu>) -> Result {
+         }
+         let result = (|| {
+             self.shutdown(vgpu.dev, vgpu.cmdq)?;
+-
++            if let Some(ceutils) = self.ceutils.as_ref() {
++                ceutils.scrub_guest_fb(
++                    vgpu.dev,
++                    vgpu.cmdq,
++                    vgpu.bar_user,
++                    vgpu.mm,
++                    &self.vram_slot.fbmem,
++                )?;
++                free_ceutils(vgpu.dev, vgpu.cmdq, self.gfid)?;
++                self.ceutils = None;
++            }
+             if self.needs_teardown {
+                 send_cleanup(vgpu.dev, vgpu.cmdq, self.gfid)?;
+                 self.needs_teardown = false;
+@@ -246,7 +288,7 @@ fn configure_plugin(&mut self, dev: &device::Device) -> Result {
+             self.dbdf,
+             self.vgpu_type.vgpu_type_id,
+             self.vm_pid,
+-            u32::try_from(self.chids.len()).map_err(|_| EOVERFLOW)?,
++            u32::try_from(self.chids.len().checked_sub(1).ok_or(EINVAL)?).map_err(|_| EOVERFLOW)?,
+             self.num_plugin_channels,
+         )?;
  
- 	h_blank = to_pixels_per_line(ov08d10->priv_lane->link_freq_menu,
- 				     mode->hts, mode->link_freq_index,
-@@ -1225,8 +1229,8 @@ static int ov08d10_set_format(struct v4l2_subdev *sd,
- 		vblank_def = mode->vts_def - mode->height;
- 		__v4l2_ctrl_modify_range(ov08d10->vblank,
- 					 mode->vts_min - mode->height,
--					 OV08D10_VTS_MAX - mode->height, 1,
--					 vblank_def);
-+					 OV08D10_VTS_MAX - mode->height,
-+					 OV08D10_VBLANK_STEP, vblank_def);
- 		__v4l2_ctrl_s_ctrl(ov08d10->vblank, vblank_def);
- 		h_blank = to_pixels_per_line(ov08d10->priv_lane->link_freq_menu,
- 					     mode->hts,
-
--- 
-2.34.1
-
+@@ -418,6 +460,9 @@ fn allocate_instance(
+             .map(usize::from_safe_cast)
+             .and_then(NonZeroUsize::new)
+             .ok_or(EINVAL)?;
++        if channels_per_instance <= cv!(1) {
++            return Err(EINVAL);
++        }
+         let chids = vgpu
+             .chid_pool
+             .reserve_ids(channels_per_instance, Alignment::SZ_1)?;
+@@ -434,6 +479,7 @@ fn allocate_instance(
+             plugin_rpc: PluginRpc::new(comm, vgpu.bar, gfid),
+             vram_slot,
+             chids,
++            ceutils: None,
+             needs_teardown: false,
+             failure: None,
+         })
+@@ -483,7 +529,9 @@ fn create_instance(&mut self, vgpu: &VgpuManagerInner<'gpu>, info: InstanceInfo)
+         self.instances.reserve(1, GFP_KERNEL)?;
+ 
+         let mut instance = self.allocate_instance(vgpu, info)?;
+-        let result = instance.activate(vgpu);
++        let result = instance
++            .initialize(vgpu)
++            .and_then(|()| instance.activate(vgpu));
+ 
+         if result.is_err() {
+             match instance.teardown(vgpu) {
+diff --git a/drivers/gpu/nova-core/vgpu/scrubber.rs b/drivers/gpu/nova-core/vgpu/scrubber.rs
+new file mode 100644
+index 000000000000..ade630b5a490
+--- /dev/null
++++ b/drivers/gpu/nova-core/vgpu/scrubber.rs
+@@ -0,0 +1,172 @@
++// SPDX-License-Identifier: GPL-2.0
++// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++
++//! Per-VM CeUtils guest VRAM scrubbing.
++
++use kernel::{
++    device,
++    io::io_read,
++    prelude::*,
++    time::{
++        delay::fsleep,
++        Delta,
++        Instant,
++        Monotonic, //
++    },
++    types::ScopeGuard, //
++};
++
++use crate::{
++    gsp::cmdq::Cmdq,
++    mm::{
++        bar_user::BarUser,
++        vram::VramRegion,
++        Pfn,
++        SharedGpuMm,
++        VramAddress, //
++    },
++    vgpu::instance::Gfid, //
++};
++
++use super::commands::{
++    self,
++    CeUtilsAllocError, //
++};
++
++// Semaphore layout from OpenRM `channel_utils.h`.
++const NV_CEUTILS_SEMA_PAGE_MAGIC: u32 = 0xce5e_5ea0;
++
++#[repr(C)]
++struct CeUtilsSemaphoreHeader {
++    magic: u32,
++    payload: u32,
++}
++
++static_assert!(size_of::<CeUtilsSemaphoreHeader>() == 8);
++
++const SCRUB_REQUEST_SIZE: u64 = 4 * 1024 * 1024 * 1024;
++
++// Host timeout policy; not a firmware ABI value.
++const SCRUB_TIMEOUT: Delta = Delta::from_secs(5);
++
++/// A firmware-owned per-VM CeUtils allocation.
++///
++/// Submitted scrubs must complete before releasing this allocation or its VRAM.
++pub(super) struct CeUtils {
++    gfid: Gfid,
++    semaphore_address: u64,
++}
++
++impl CeUtils {
++    pub(super) fn allocate(
++        dev: &device::Device<device::Bound>,
++        cmdq: &Cmdq<'_>,
++        gfid: Gfid,
++        chid: u32,
++    ) -> core::result::Result<Self, CeUtilsAllocError> {
++        let semaphore_address = commands::alloc_ceutils(dev, cmdq, gfid, chid)?;
++        Ok(Self {
++            gfid,
++            semaphore_address,
++        })
++    }
++
++    /// Scrub the complete guest VRAM and wait for semaphore completion.
++    pub(super) fn scrub_guest_fb(
++        &self,
++        dev: &device::Device<device::Bound>,
++        cmdq: &Cmdq<'_>,
++        bar_user: &BarUser<'_>,
++        mm: &SharedGpuMm<'_>,
++        fb: &VramRegion<'_>,
++    ) -> Result {
++        let mut offset = fb.range().start;
++        let end = fb.range().end;
++        while offset < end {
++            let size = core::cmp::min(SCRUB_REQUEST_SIZE, end - offset);
++            let work_id = commands::submit_ceutils_scrub(dev, cmdq, self.gfid, offset, size)?;
++            wait_scrub_complete(bar_user, mm, dev, self.semaphore_address, work_id)?;
++            offset = offset.checked_add(size).ok_or(EOVERFLOW)?;
++        }
++
++        Ok(())
++    }
++}
++
++/// Poll the GSP-owned CeUtils semaphore page through a temporary BAR1 map.
++fn wait_scrub_complete(
++    bar_user: &BarUser<'_>,
++    mm: &SharedGpuMm<'_>,
++    dev: &device::Device<device::Bound>,
++    semaphore_address: u64,
++    work_id: u32,
++) -> Result {
++    let pfn = Pfn::from(VramAddress::from_raw(semaphore_address));
++    let semaphore_map = mm.with_locked(|mm| bar_user.map(mm, &[pfn], false))?;
++    let semaphore_map = ScopeGuard::new_with_data(semaphore_map, |mapping| {
++        if let Err(error) = mm.with_locked(|mm| mapping.release(mm)) {
++            dev_err!(
++                dev,
++                "failed to release semaphore BAR1 mapping: {:?}\n",
++                error
++            );
++        }
++    });
++
++    let result = (|| {
++        let semaphore = semaphore_map.view::<CeUtilsSemaphoreHeader>(0)?;
++
++        let magic = io_read!(semaphore, .magic);
++        if magic != NV_CEUTILS_SEMA_PAGE_MAGIC {
++            dev_warn!(
++                dev,
++                "bad CeUtils semaphore magic {:#x}, expected {:#x}\n",
++                magic,
++                NV_CEUTILS_SEMA_PAGE_MAGIC,
++            );
++            return Err(EIO);
++        }
++
++        let start = Instant::<Monotonic>::now();
++        loop {
++            let value = io_read!(semaphore, .payload);
++            if value.wrapping_sub(work_id) < 0x8000_0000 {
++                dev_dbg!(
++                    dev,
++                    "scrub completed after {:?}: semaphore={:#x}, target={:#x}\n",
++                    start.elapsed(),
++                    value,
++                    work_id,
++                );
++                return Ok(());
++            }
++
++            if start.elapsed() >= SCRUB_TIMEOUT {
++                dev_warn!(
++                    dev,
++                    "scrub timed out: semaphore={:#x}, target={:#x}\n",
++                    value,
++                    work_id,
++                );
++                return Err(ETIMEDOUT);
++            }
++            fsleep(Delta::from_millis(1));
++        }
++    })();
++
++    let cleanup = mm.with_locked(|mm| semaphore_map.dismiss().release(mm));
++    match result {
++        Ok(()) => cleanup,
++        Err(error) => {
++            if let Err(cleanup_error) = cleanup {
++                dev_err!(
++                    dev,
++                    "failed to release semaphore BAR1 mapping after error {:?}: {:?}\n",
++                    error,
++                    cleanup_error,
++                );
++            }
++            Err(error)
++        }
++    }
++}
