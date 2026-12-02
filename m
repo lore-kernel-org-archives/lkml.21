@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181681;
-	b=zVPMHMcCid36OUq2AS9j2w+BnzG80bajHjU1QOeL4NKaJnG0+mtC2NEVxKicR+yMOo01
-	 2Ze5SjfchqHh1SR49HNuYxHOaPBXMnNITMwjR4DT8v/py3lEZSdaXuovVdGmL7MWonIR9
-	 tQbKr7J8PyIv//HngUTZXcRsWeBe/nwRxMykVRnttj/oooaZcQI36XLqIuaRbSLdarGz0
-	 Sbuj3sgWHw/qDetwXwd/DHIhR2rXM243o6pyxgX0Nkckm7iyGCPnYBhYgjczRQWKG2Pho
-	 SZCCpI2GQo/txgjtqGKi+DhKetbzsnAfdovjHaLLDdEfJDo7wzoKDiaZThSsOeK6s2w==
+	t=1796181741;
+	b=TV96NxQgZqDQYdWR+4NlKw6ts82B3pFDuW07adiZII3pH3tSzb6uGQNUJCyY8rfLgv82
+	 7jgsJtZoEp6XE8D8xmWO9ztr954sVFPClXOKFPQIYPcw5ju9KejUFiAt9v7iNFiL1t2Ma
+	 3zXUcV0mqdv8zcd1KwMw3b2iy32MMWpA54WBF5k7zA0PTclPGFt8u9bjlc6qwAsRD7QBT
+	 h+ttWTqFUZTIvx77+el4hZTZUmQpIq3n4nd9n7a6Idaz+HOxr6dirqfCplQKF4/LwdAJl
+	 6Th5WNKZ/FIJkPnkkRDI/v0X/W7pVykLUytzRhbP3bPm2GpkzbPr/4J5HD27aJX13fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181741;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gbX+/kqUJBUNyfqJi51hsQtt5GjYC7b2SMRW3VIlYxw=;
-	b=iqgBfuc1N0mPwYopp8gBsJPVJL4vvnCTiKd6+JW7x/27JFRg/7PVFz6Y96HxB9qFVDgD
-	 jcuiiwuqGnOStfeUcCAnAiluoUBRDEalD407uWNUcnwgC4OZL976KDNR/GdgXdadH4zab
-	 06nXIK6PeOkjtrQB//yOhsxecl7gk30YGs5jyWvphwJi7a/zxdpb/U7EH5qCpSL4eTJow
-	 nMvWfrpYIVo2nj62TkgXhEML69uq1iGe2+ULk0Ehtt1zBKlx4jYDqTRoW3ktD3GT0CFtS
-	 ZEoPs5LI9FF6ri1YOHO0pDYPAHPjhQeC9ghEp+JleYJzz83vpKo8+0V7aUfMRyfZ+JA==
+	bh=DdfEBdEC3EBSBk3qK8bXKlJHSjFxgDiwedS9KM8BtFE=;
+	b=hnHeNZw2ck2qu15+zJsY7qFcnV+azxSQJUIbQlwsfU59SJ+/8cBj/R2fvJsUJpIXAlyJ
+	 P6kccqzcIqbVtcQJTTswdat9XG1jY+TZoalczTWjnmQukQIzntsdXTqI+N3TwV1i7R4Wi
+	 hkSgw4DURakPDQZoZBBay7DZl2DgQe6ZpULeJZ+CCpBqZmvO5rHtxfO+hs60NF3tzm0au
+	 rVutjI0GG1P7jK2j0KTZQRhTwmndgCF5GoKal4lEhzRnb1FMozBl/nfMbmvIaU4wm+kXF
+	 6agTj4WRHimRClQGc01irkb1bgVexBsYoayISA75xAI/456cw+NUxOknNlxVqEtzzmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EW5o4D15;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kHc1Yxbi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F386606A6B2
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F386606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72459606A32D;
+	Wed,  2 Dec 2026 03:22:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EW5o4D15
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso153559835e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:21:01 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kHc1Yxbi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797051F00893;
+	Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181661; x=1796786461; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gbX+/kqUJBUNyfqJi51hsQtt5GjYC7b2SMRW3VIlYxw=;
-        b=EW5o4D15zcIniwioncAyFwlFoGyJ3+r6WfrSlzrz9YEwiW8dYwrTal+TSBWTBseQv/
-         iu65Ho6DjpD5WArLEKDZaTsc+GA72XVreWWqVGTmtJDCDF6ODkbe5ZRWxqxc4bY/dvK+
-         aHfS+e/r4DuENgVH1BNW/kwkULQthB2cDnIWKqLgnQ4JJIB/fZsiCl21UFroSVdeIHJD
-         Pe1YlxnBrTuC8dc7Uc+bKh/rliT3iTNr5iMPYa3Kc7iGjXgC33SHECvQHbjUvujWpQyp
-         Q6IT+ZqlYbzT+7ETPZCaBYR7kGAu8miKDKXHJvKL7VjqwlNqI+qlodHVqb1dwM/L9KhN
-         vwXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181661; x=1796786461;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gbX+/kqUJBUNyfqJi51hsQtt5GjYC7b2SMRW3VIlYxw=;
-        b=nWD/cbW0JjPXCv31yWIomc2tTjI/4CDDRkGVed1WtXtFlYyPh51h7DuHqJygSkFdCC
-         LLEy45ql8y61rlz6EoFG8S6je+8X0ZfPOyec3K6bki8+xEH8g2t30cQ18iuB76/RQUUB
-         vXt+jdRoE2RcmziRerqlObv1Htu1KwchAehXtuVsgrreJgXzLpZb12q+boUQgPkcCqsS
-         3BDiKkAEmLkXeEnjKa3iLfn47mPsQPoufakSDEXqPolhBRsToVQG8ccx2AsKs7cGkYfL
-         7w+J4swnzL0zvaa9UlJsnYCtk31xBeufGPUveqgPj5YejVUt5DPa5u0abbsG5gbt93ey
-         kjOg==
-X-Gm-Message-State: APuU4Z+Fgq9czid1Tc1BE0ckICLg+V7fFk52Te6rryv9OyzYjDqDEwPt
-	0/qAeOZ/pgD1Sf2qFUZLIsosLYu3br2y72hhvmrei7QykxcnKaLAnhXLoznVaXnBX6L4LNJQ
-X-Gm-Gg: AZFdTZfS7kmnhzbKBUL9rmAC7WgpZ4vPx9EVkSL9ZxkphWXKRs67uT1q+5BOgcmKe20
-	PXoAZXXPsX8ABD1f6Vfv1KwR2Tk97wDWrpKIpt28sboPIJwkaAZf3JXtC9K6MkiLgNh8OCmhZSc
-	fUmXZ5ktTRmLczS/fwL9nCtGAfsa2uMOPVvpajFc08CpvnWX0vOa4ZO0AGhP2gaYutQVi/LlS6A
-	dvmwfLv+C0sxVBKzr7RrQJrMOTUasXunX+2dD+V9w2E/WDhpR60KopFgFSQvAc+odVS0o0M3LzK
-	/w8hhTxSBWCvpGDoo4VnLek0lek0gS0OcorS/EOz8ARpsKWFqk8+4NFop0qBFp6x8+8R/OJMxU2
-	WgwHS8lvbZMJW6yMhQ75PqaVvtV8EArmH8i3I4cygqQNqwXMxs+STlXQfPjyjANuoFXmSIQHwUk
-	Pn+5yHfAnGzV1e+m/pZbrupZ5Ngr9B34/vHfTkKk8fBXDONb+wkgPkXaFdnkPNM4NKEjtRgcsOq
-	zXDzrdWmQaIp5MsfHdkVPGfjbWvnpiL0MJNAEVmCaOCBuXwP2k0L9iC1FsNFGozjmbddhmjN0VR
-	JAFrDt3XNduuJBUfGYKKWFxb++9b2F2I9nLWcA==
-X-Received: by 2002:a05:600c:6219:b0:4a1:d087:f6ab with SMTP id 5b1f17b1804b1-4bb8880badfmr755390265e9.18.1796181660611;
-        Tue, 01 Dec 2026 19:21:00 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm571874835e9.4.2026.12.01.19.20.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:21:00 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org
-Subject: [RFC PATCH v2 5/5] RDMA: Avoid compile-time PAGE_SIZE in FRMR pools, IPoIB and uverbs
-Date: Wed,  2 Dec 2026 03:17:41 +0000
-Message-ID: <20261202032044.1705331-6-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+	d=linux-foundation.org; s=korg; t=1796181741;
+	bh=DdfEBdEC3EBSBk3qK8bXKlJHSjFxgDiwedS9KM8BtFE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=kHc1YxbiZl9NSzdpegLWruIqYE/hAEZ1qSZ/DtnmEiNcJfwojWw9dREq7cIinWQ5J
+	 dnYKs1R6/KpiDc2AWOgSO4Qbtvjfh+Gn+fCZ/DVsqeNEXBPY/c0HzSc2c6rBll7WfH
+	 PoBjS413bMiTjkVevWw5qaqSDvWlSNh7anH9fMHo=
+Date: Tue, 1 Dec 2026 19:22:18 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Kairui Song <kasong@tencent.com>
+Cc: linux-mm@kvack.org, Johannes Weiner <hannes@cmpxchg.org>, Muchun Song
+ <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He
+ <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, David
+ Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham
+ <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
+ <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
+ <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
+ <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
+ <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
+ <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, Xiang Liu
+ <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, Zhao
+ Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>,
+ Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>,
+ Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi
+ Chen <hi@tychen.cc>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
+ <ridong.chen@linux.dev>
+Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion
+ (MGLRU-FG) and flag cleanup
+Message-Id: <20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
+In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,174 +81,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Eric Curtin <eric.curtin@docker.com>
+On Wed, 02 Dec 2026 04:18:40 +0800 Kairui Song <kasong@tencent.com> wrote:
 
-With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant. Enum values, array sizes and BUILD_BUG_ON() need
-one.
+> This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> this year [1], based on current mm-new. Depending on the workload, it
+> improves the performance or reduces IO by roughly 10% to over 50%,
+> fixes multiple long-standing issues with MGLRU metrics, and drops one
+> page flag.
+> 
 
-FRMR pools: make handles[] in struct frmr_handles_page a flexible array
-and allocate a full PAGE_SIZE for each page structure, so that
-NUM_HANDLES_PER_PAGE is evaluated at run time.
+I gave this a 2-hour workout on 64 vCPU QEMU.  Everything checks out. 
+It might have found one thing:
 
-IPoIB: IPOIB_CM_HEAD_SIZE and IPOIB_CM_RX_SG move out of the enum into
-macros. Add IPOIB_CM_RX_SG_MAX and IPOIB_CM_HEAD_SIZE_MIN, based on
-PAGE_SIZE_MIN, and use the former for the mapping and rx_sge arrays and
-the matching function arguments, and the latter in the copybreak
-BUILD_BUG_ON().
+: The test gives a 128 MiB cgroup a 4 MiB file that it reads repeatedly
+: and a 512 MiB file whose reads force reclaim.  The 4 MiB file is the
+: hotset: 1,024 pages we expect to survive the cold-file scans.
+: 
+: With three hot-file reads per scan, the kernel before the series (A)
+: kept all 1,024 pages after warmup.  The 19-patch kernel (B) sometimes
+: evicted every one: in 6 of 10 cycles in one run and 3 of 10 in another.
+: Reading the hot file then took about 2.4-3.2 ms on B versus about 1.3
+: ms on A.  B also scanned more pages.
+: 
+: The result depends on access rate: with one hot-file read per scan, B
+: kept the pages and A mostly lost them.  So the series helped one
+: workload but regressed this more frequently read one.  The trace points
+: to hot pages being selected for eviction, but the run did not establish
+: a safe correction or isolate which of the 19 patches causes it.
 
-uverbs: use PAGE_SIZE_MIN in the attribute length BUILD_BUG_ON_ZERO()
-in include/rdma/uverbs_ioctl.h.
 
-No functional change for compile-time page sizes.
+And it proposed a little GUP speedup:
 
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- drivers/infiniband/core/frmr_pools.c      |  2 +-
- drivers/infiniband/core/frmr_pools.h      |  2 +-
- drivers/infiniband/ulp/ipoib/ipoib.h      | 13 +++++++++----
- drivers/infiniband/ulp/ipoib/ipoib_cm.c   |  8 ++++----
- drivers/infiniband/ulp/ipoib/ipoib_main.c |  2 +-
- include/rdma/uverbs_ioctl.h               |  2 +-
- 6 files changed, 17 insertions(+), 12 deletions(-)
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/mglru: skip refs decoding for already referenced GUP folios
+Date: Tue, 01 Dec 2026 17:59:24 -0800
 
-diff --git a/drivers/infiniband/core/frmr_pools.c b/drivers/infiniband/core/frmr_pools.c
-index 4af36dc8cf38..8412a1693318 100644
---- a/drivers/infiniband/core/frmr_pools.c
-+++ b/drivers/infiniband/core/frmr_pools.c
-@@ -20,7 +20,7 @@ static int push_handle_to_queue_locked(struct frmr_queue *queue, u32 handle)
- 	struct frmr_handles_page *page;
- 
- 	if (queue->ci >= queue->num_pages * NUM_HANDLES_PER_PAGE) {
--		page = kzalloc_obj(*page, GFP_ATOMIC);
-+		page = kzalloc(PAGE_SIZE, GFP_ATOMIC);
- 		if (!page)
- 			return -ENOMEM;
- 		queue->num_pages++;
-diff --git a/drivers/infiniband/core/frmr_pools.h b/drivers/infiniband/core/frmr_pools.h
-index 67e1402169ae..b714ecaa4816 100644
---- a/drivers/infiniband/core/frmr_pools.h
-+++ b/drivers/infiniband/core/frmr_pools.h
-@@ -18,7 +18,7 @@
- 
- struct frmr_handles_page {
- 	struct list_head list;
--	u32 handles[NUM_HANDLES_PER_PAGE];
-+	u32 handles[];
- };
- 
- /* FRMR queue holds a list of frmr_handles_page.
-diff --git a/drivers/infiniband/ulp/ipoib/ipoib.h b/drivers/infiniband/ulp/ipoib/ipoib.h
-index 143e03b64902..34a19e96d0a0 100644
---- a/drivers/infiniband/ulp/ipoib/ipoib.h
-+++ b/drivers/infiniband/ulp/ipoib/ipoib.h
-@@ -70,8 +70,6 @@ enum {
- 
- 	IPOIB_CM_MTU		  = 0x10000 - 0x10, /* padding to align header to 16 */
- 	IPOIB_CM_BUF_SIZE	  = IPOIB_CM_MTU  + IPOIB_ENCAP_LEN,
--	IPOIB_CM_HEAD_SIZE	  = IPOIB_CM_BUF_SIZE % PAGE_SIZE,
--	IPOIB_CM_RX_SG		  = ALIGN(IPOIB_CM_BUF_SIZE, PAGE_SIZE) / PAGE_SIZE,
- 	IPOIB_RX_RING_SIZE	  = 256,
- 	IPOIB_TX_RING_SIZE	  = 128,
- 	IPOIB_MAX_QUEUE_SIZE	  = 8192,
-@@ -118,6 +116,13 @@ enum {
- 	IPOIB_RTNL_CHILD	  = 2,
- };
- 
-+#define IPOIB_CM_HEAD_SIZE	((int)(IPOIB_CM_BUF_SIZE % PAGE_SIZE))
-+#define IPOIB_CM_HEAD_SIZE_MIN	((int)(IPOIB_CM_BUF_SIZE % PAGE_SIZE_MIN))
-+#define IPOIB_CM_RX_SG		\
-+	((unsigned int)(ALIGN(IPOIB_CM_BUF_SIZE, PAGE_SIZE) / PAGE_SIZE))
-+#define IPOIB_CM_RX_SG_MAX	\
-+	((int)(ALIGN(IPOIB_CM_BUF_SIZE, PAGE_SIZE_MIN) / PAGE_SIZE_MIN))
-+
- #define	IPOIB_OP_RECV   (1ul << 31)
- #ifdef CONFIG_INFINIBAND_IPOIB_CM
- #define	IPOIB_OP_CM     (1ul << 30)
-@@ -259,7 +264,7 @@ struct ipoib_cm_tx {
- 
- struct ipoib_cm_rx_buf {
- 	struct sk_buff *skb;
--	u64 mapping[IPOIB_CM_RX_SG];
-+	u64 mapping[IPOIB_CM_RX_SG_MAX];
- };
- 
- struct ipoib_cm_dev_priv {
-@@ -280,7 +285,7 @@ struct ipoib_cm_dev_priv {
- 	struct list_head	start_list;
- 	struct list_head	reap_list;
- 	struct ib_wc		ibwc[IPOIB_NUM_WC];
--	struct ib_sge		rx_sge[IPOIB_CM_RX_SG];
-+	struct ib_sge		rx_sge[IPOIB_CM_RX_SG_MAX];
- 	struct ib_recv_wr       rx_wr;
- 	int			nonsrq_conn_qp;
- 	int			max_cm_mtu;
-diff --git a/drivers/infiniband/ulp/ipoib/ipoib_cm.c b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-index ed0592898384..314f9de684e3 100644
---- a/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-+++ b/drivers/infiniband/ulp/ipoib/ipoib_cm.c
-@@ -81,7 +81,7 @@ static int ipoib_cm_tx_handler(struct ib_cm_id *cm_id,
- 			       const struct ib_cm_event *event);
- 
- static void ipoib_cm_dma_unmap_rx(struct ipoib_dev_priv *priv, int frags,
--				  u64 mapping[IPOIB_CM_RX_SG])
-+				  u64 mapping[IPOIB_CM_RX_SG_MAX])
+GUP-fast calls folio_inc_lru_refs_fast() for every folio it pins. After
+its first reference, a folio with PG_referenced set still incurs the
+generation decode, refs decode and static-key test on every pin. The
+v7 GUP helper is measurably slower than the preceding queue endpoint
+in this repeated-pin workload.
+
+Test PG_referenced first. If set, both the MGLRU refs count and the
+classical LRU referenced state are already nonzero, so the helper has
+nothing to change. Otherwise, check the remaining MGLRU refs bits and
+atomically set PG_referenced only when needed. Reevaluate all tests
+after a failed cmpxchg. This retains the original behavior for MGLRU
+on, off and during switching, including a folio still on a generation
+list after the static key turns off.
+
+In fresh 7.4.0-rc4 guests with the 19 v7 patches, GUP_FAST_BENCHMARK
+pinned 16 MiB of 4 KiB pages in 64-page batches for 8192 calls per
+thread. Across two interleaved baseline/fix pairs, the single-thread
+median kernel get time fell from 52.9/53.8 to 49.3/50.1 us per call.
+The 64-CPU medians fell from 88.3/85.7 to 79.8/85.8 us, with wider
+run-to-run variation. GUP selftests passed 60/60 with MGLRU enabled
+and 60/60 with it disabled; MADV selftests passed 24/24 with MGLRU
+disabled. No kernel warnings were observed.
+
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-10-5965a96d86d0@tencent.com
+Cc: Kairui Song <kasong@tencent.com>
+Cc: linux-mm@kvack.org
+
+ include/linux/mm_inline.h | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -538,21 +538,16 @@
+ static __always_inline void folio_inc_lru_refs_fast(struct folio *folio)
  {
- 	int i;
+ 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+-	unsigned int refs;
+-	bool has_gen;
  
-@@ -141,7 +141,7 @@ static int ipoib_cm_post_receive_nonsrq(struct net_device *dev,
- static struct sk_buff *ipoib_cm_alloc_rx_skb(struct net_device *dev,
- 					     struct ipoib_cm_rx_buf *rx_ring,
- 					     int id, int frags,
--					     u64 mapping[IPOIB_CM_RX_SG],
-+					     u64 mapping[IPOIB_CM_RX_SG_MAX],
- 					     gfp_t gfp)
- {
- 	struct ipoib_dev_priv *priv = ipoib_priv(dev);
-@@ -350,7 +350,7 @@ static int ipoib_cm_nonsrq_init_rx(struct net_device *dev, struct ib_cm_id *cm_i
- 	struct ipoib_dev_priv *priv = ipoib_priv(dev);
- 	struct {
- 		struct ib_recv_wr wr;
--		struct ib_sge sge[IPOIB_CM_RX_SG];
-+		struct ib_sge sge[IPOIB_CM_RX_SG_MAX];
- 	} *t;
- 	int ret;
- 	int i;
-@@ -565,7 +565,7 @@ void ipoib_cm_handle_rx_wc(struct net_device *dev, struct ib_wc *wc)
- 	struct sk_buff *skb, *newskb;
- 	struct ipoib_cm_rx *p;
- 	unsigned long flags;
--	u64 mapping[IPOIB_CM_RX_SG];
-+	u64 mapping[IPOIB_CM_RX_SG_MAX];
- 	int frags;
- 	int has_srq;
- 	struct sk_buff *small_skb;
-diff --git a/drivers/infiniband/ulp/ipoib/ipoib_main.c b/drivers/infiniband/ulp/ipoib/ipoib_main.c
-index d1e1c5c89dad..a51d1c43f628 100644
---- a/drivers/infiniband/ulp/ipoib/ipoib_main.c
-+++ b/drivers/infiniband/ulp/ipoib/ipoib_main.c
-@@ -2760,7 +2760,7 @@ static int __init ipoib_init_module(void)
- 	 * When copying small received packets, we only copy from the
- 	 * linear data part of the SKB, so we rely on this condition.
- 	 */
--	BUILD_BUG_ON(IPOIB_CM_COPYBREAK > IPOIB_CM_HEAD_SIZE);
-+	BUILD_BUG_ON(IPOIB_CM_COPYBREAK > IPOIB_CM_HEAD_SIZE_MIN);
+ 	BUILD_BUG_ON(LRU_REFS_REFERENCED >= LRU_REFS_ACTIVATED);
+ 	do {
+-		has_gen = lru_get_gen_flags(old_flags) >= 0;
+-		refs = lru_get_refs_flags(old_flags);
+-		if (has_gen || lru_gen_enabled()) {
+-			if (refs)
+-				break;
+-		} else if (refs & LRU_REFS_REFERENCED) {
++		if (old_flags & BIT(PG_referenced))
+ 			break;
++		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
++			if (old_flags & LRU_REFS_FLAGS)
++				break;
+ 		}
+-		new_flags = old_flags;
+-		lru_set_refs_flags(&new_flags, refs | LRU_REFS_REFERENCED);
++		new_flags = old_flags | BIT(PG_referenced);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ }
  
- 	ipoib_register_debugfs();
- 
-diff --git a/include/rdma/uverbs_ioctl.h b/include/rdma/uverbs_ioctl.h
-index 1aaaadb8daf6..e6b5aa88571f 100644
---- a/include/rdma/uverbs_ioctl.h
-+++ b/include/rdma/uverbs_ioctl.h
-@@ -489,7 +489,7 @@ struct uapi_definition {
- 		.id = (_attr_id) +                                             \
- 		      BUILD_BUG_ON_ZERO((_min_len) == 0 ||                     \
- 					(_max_len) >                           \
--						PAGE_SIZE / sizeof(void *) ||  \
-+						PAGE_SIZE_MIN / sizeof(void *) || \
- 					(_min_len) > (_max_len) ||             \
- 					(_access) == UVERBS_ACCESS_NEW ||      \
- 					(_access) == UVERBS_ACCESS_DESTROY),   \
+
