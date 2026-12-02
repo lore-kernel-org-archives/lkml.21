@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194002;
-	b=io6dR6doSWH7inwl7YSgG0ab0toizW7EJXN5rW5+2PZiaXymSZqUMjEfuc7mC2E7AEku
-	 C0FK5uBtKVV3duFCBrw+frsJ9lp0mqwEYEjVWxoTSoomyne+SJl/QvHsgXFEdwkOP8MSg
-	 Z6LYoc2wcP/Rq0UZeEGUyYasmQsdLiu5gHWX8YnfZGHU5cl1X8cJsLPpzbipT27qewVU/
-	 anPCCWcC4c9LBEctwmud68kpA433fO4If2iAy48eK5OY0BEdBUd7YHjNaJerdCsA/QsrS
-	 wg5zknjSpYVcmCKSXROkBWgSibDRE29eMZVIlxp0xuDVtBXnnOAyLXIcLrzlpP2kisw==
+	t=1796194005;
+	b=Hx7D74aHxXKbQThlINlrn/1u4foq5+nu6CGG/5gaYk8aTGvNHhK6ozi8a+TY6O1FnkBg
+	 23s5TVXGSsQAKVJ7vNWHnS5KWU3jJdAB4Lh7S8sZl7HrMIFoFBResqyRh62ZrvZ2tNFTV
+	 kKG523njizcfS9RYxWLpFvu0K7NUINGD7gy3kVYvMex8UblXMGuplVPOgNbq1NiobModZ
+	 l5W/NEzdYQ7N1ZkIkgS3E05ZiOHO6v3QdBCyqvg1WbZypEBM/EYTqOTYJvV9Jg+y5roHa
+	 FR/7ZGxqsVJDq+Ec+8bOQ7cADpYs7F4tkxh6HHePJrWlV7vpDhPQllPvkTUlxRuBSiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194002;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=4VO/+FPeLnHtr+9cm5uqvrJfibWBwIi2D8WiU+YtskU=;
-	b=iYqVykR34kLezM+pnMa6SlwVS7yywMlzJn+g8GPtx3FAUcDNkUUXDmmUiRqJoZi+3dQY
-	 sLlMKJ/o917DGqjKtMA2m+3H5btIC5CwD8IuO0BMXYhxV9EO95lXh3yqXzlPVmU7GJ0Ec
-	 06pnOVVf+pFUiR4i0ubGw07hvIjpRVnuvoRMsShu9/qNV6VWFRyDo0dvEU+ENQ5EW8Xw9
-	 iEoIrzvI4vR64Nsh+LjPGUYYTrabrPemOgGndDFRXo3FvcgkVv9rmlwqcXYX+IRvKoZ7D
-	 w4k0rKqNmtXgOTGVtmzWdySXE7i/6UGKMbri5IeR/uvpAX49eeTHRnXRilc8grzZ0bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194005;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XHd/rp/EjtIkx0yOjPC7bNcgaNFMqln0DzLqZ0exS0o=;
+	b=qLVOQNDzF4unxx1+f32AtCPs69l7wfbggcA3YyZuvcdVFP7NWnVsC7cY4SPbiSZjjqhy
+	 m/X3avQ7WRVYLBWSBCpTCAWCXF+jJBlcHdYIzxWUTbSz7S38UyEAP0wB11K49vuH2F/Iw
+	 kokyz2KP51IvjonG1AJVzuDP67WhxGzlXYDSaZa7mPgG/NO1hV2UW7ky/oKOphMSNIUc3
+	 xm27k3zCbdKNDyYPxVPgiKGn1Yhcp6QpDyrkrOTkveq5GZgUB58/4ka83UH3uZyp5IEgc
+	 CwgchyD0qKxj//cifFsDM07CJRQdpZ6wL42uLwEUuguPQpBb3XkFI3ep7sOp5JBXNjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gvs8+K4U;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Poz7qSHr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703AB606A322;
-	Wed,  2 Dec 2026 06:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703AB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC63606A322;
+	Wed,  2 Dec 2026 06:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gvs8+K4U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4V
-	O/+FPeLnHtr+9cm5uqvrJfibWBwIi2D8WiU+YtskU=; b=Gvs8+K4USZtf7n108m
-	2Md0G9jqxsaItV1ehWhKb9Tifi+DJS06n2MP/MGnUSHShhUl4ndAZJrzS6G5/s2l
-	F22YdmfDyseVIXDb6983uNfQwIoYo1twNV3dmM71JmwEFlaBlHy+aM/0EOqlsZjZ
-	Alp58SKibPASP77jdEGY5X4WY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD333umvg9rAA_FIQ--.38876S2;
-	Wed, 02 Dec 2026 14:45:59 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Sean Wang <sean.wang@mediatek.com>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Frank Li <Frank.li@oss.nxp.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] dmaengine: mediatek: mtk-cqdma: read residue under locks in tx_status
-Date: Wed,  2 Dec 2026 14:45:37 +0800
-Message-ID: <20261202064537.1605363-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202064537.1605363-1-zihengw03@163.com>
-References: <20261202064537.1605363-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Poz7qSHr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9C51F0089B;
+	Wed,  2 Dec 2026 06:46:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796194003;
+	bh=XHd/rp/EjtIkx0yOjPC7bNcgaNFMqln0DzLqZ0exS0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Poz7qSHr9a1ezc4frNRf5BRZOGmtbS1CywTFUhK3YnvmCfIRxBJMlDcu5Fm+yS4CQ
+	 VpDF1ZuI/Eryrs6bOHW4Urng8SR10raFhr3oKRNGQM2gGlRscT6XTIYm2NgQDZ+N6Y
+	 xkXv9Ua/Mvr9ExBbeNWVnhxUA8ztanreL406nSBQaLVpWjTVZr2eJ09Q3ohKJVUw8x
+	 mmhRFoF1DJVtvsmg+/yB4f9tP1OE5YupqGcL1hxVISduyVWbIhu6axSAOI/1Un1BSe
+	 y5ksZvWuGTUUskNgxqIicWPJyBBddgsFnlmwgBG4lVrmqwkj3f8ECqI1RJLSN3DKUq
+	 4zfQDi6/kcrIQ==
+Date: Tue, 1 Dec 2026 22:46:42 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] crypto: Add a wrapper function for checking the HMAC
+ key length in FIPS mode
+Message-ID: <20261202064642.GA6603@sol>
+References: <20261201184722.887139-1-thuth@redhat.com>
+ <20261201184722.887139-2-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,59 +59,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgD333umvg9rAA_FIQ--.38876S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CrW5ZF47GFyUZF4DAFyUGFg_yoW8Aw43p3
-	4UK3y5CryjqF1xXF4kK3WjqFW5A3sagrWY93y3Zwn3Cr45Ary5Zr1Sk3yjgF12y3s2qFyk
-	tF17tF9xCw4jyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGlk3UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qd3x2sPvqd5iQAA3X
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201184722.887139-2-thuth@redhat.com>
 
-mtk_cqdma_tx_status() looks up the active descriptor while holding
-cvc->pc->lock and cvc->vc.lock, then drops both locks before reading
-to_cqdma_vdesc(vd)->residue.
+On Tue, Dec 01, 2026 at 07:47:19PM +0100, Thomas Huth wrote:
+> We are going to need this check in multiple locations. To avoid that
+> we have to update each location in the future in case of changes in
+> the FIPS requirements, let's introduce a proper wrapper function for
+> this check first.
+> 
+> Signed-off-by: Thomas Huth <thuth@redhat.com>
+> ---
+>  crypto/hmac.c        | 2 +-
+>  include/linux/fips.h | 9 +++++++++
+>  2 files changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/crypto/hmac.c b/crypto/hmac.c
+> index 807e08b252c55..53ed48deb4b5a 100644
+> --- a/crypto/hmac.c
+> +++ b/crypto/hmac.c
+> @@ -246,7 +246,7 @@ static int hmac_setkey_ahash(struct crypto_ahash *parent,
+>  	u8 *ipad = &tctx->pads[0];
+>  	int err, i;
+>  
+> -	if (fips_enabled && (keylen < 112 / 8))
+> +	if (fips_hmac_keylen_disallowed(keylen))
+>  		return -EINVAL;
+>  
+>  	ahash_request_set_callback(req, 0, NULL, NULL);
+> diff --git a/include/linux/fips.h b/include/linux/fips.h
+> index c6961e932fef3..75b9ed6ec49be 100644
+> --- a/include/linux/fips.h
+> +++ b/include/linux/fips.h
+> @@ -2,17 +2,26 @@
+>  #ifndef _FIPS_H
+>  #define _FIPS_H
+>  
+> +#include <linux/types.h>
+> +
+>  #ifdef CONFIG_CRYPTO_FIPS
+>  extern int fips_enabled;
+>  extern struct atomic_notifier_head fips_fail_notif_chain;
+>  
+>  void fips_fail_notify(void);
+>  
+> +static inline bool fips_hmac_keylen_disallowed(unsigned int keylen)
+> +{
+> +	return fips_enabled && keylen < 112 / 8;
+> +}
+> +
+>  #else
+>  #define fips_enabled 0
+>  
+>  static inline void fips_fail_notify(void) {}
+>  
+> +#define fips_hmac_keylen_disallowed(x) false
+> +
+>  #endif
 
-Once the locks are released, mtk_cqdma_tasklet_cb() and vchan_complete()
-(or mtk_cqdma_terminate_all()) can concurrently update residue or free
-the descriptor, causing a use-after-free when reading cvd->residue.
+The real definition can just go outside the #ifdef CONFIG_CRYPTO_FIPS
+section.  It will get optimized out, since fips_enabled is defined to 0
+when !defined(CONFIG_CRYPTO_FIPS).  That would eliminate the stub macro
+(which does not have the same prototype as the real version).
 
-Read cvd->residue before releasing cvc->vc.lock and cvc->pc->lock.
-
-Found by LLM-assisted static analysis and compile-tested on x86_64.
-
-Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v2 -> v3:
-- Split out from the lookup fix into a separate patch (Frank Li).
-
-v2: https://lore.kernel.org/r/20261130134245.1412154-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261130103317.1383850-1-zihengw03@163.com
-
- drivers/dma/mediatek/mtk-cqdma.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
-index 758452c5d..1b4fb373f 100644
---- a/drivers/dma/mediatek/mtk-cqdma.c
-+++ b/drivers/dma/mediatek/mtk-cqdma.c
-@@ -451,13 +451,12 @@ static enum dma_status mtk_cqdma_tx_status(struct dma_chan *c,
- 	spin_lock_irqsave(&cvc->pc->lock, flags);
- 	spin_lock(&cvc->vc.lock);
- 	vd = mtk_cqdma_find_active_desc(c, cookie);
--	spin_unlock(&cvc->vc.lock);
--	spin_unlock_irqrestore(&cvc->pc->lock, flags);
--
- 	if (vd) {
- 		cvd = to_cqdma_vdesc(vd);
- 		bytes = cvd->residue;
- 	}
-+	spin_unlock(&cvc->vc.lock);
-+	spin_unlock_irqrestore(&cvc->pc->lock, flags);
- 
- 	dma_set_residue(txstate, bytes);
- 
--- 
-2.43.0
-
+- Eric
