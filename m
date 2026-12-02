@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199079;
-	b=qtvTOLNAAeR08fTVMWlwzLCpbECZEe6f4GzSAJUoZ73v+vztgdXmSmFauhDhxqBh4SCg
-	 5L806QfNPKD52Y0c9zgMSKxDYG8MIAvK+4jVHZ93wakTfsl884RZJZGNYzNaHEke28kks
-	 OXeXS1uxBhnxFuBtvOaATGXKTy/B858bQm+86GOyjiGhlyGlm2Hbd0uipE3HI5h9x5N9I
-	 QMj5gN25tN6H+1pVYccNJx9ydgK//1TIW7JaZch33S1Jtsb4hMoe6wz6DvLJ+7s74prf0
-	 KPiwkm8lGxSKBOmZG4BvizX8TolASKfbpwgp/J/sS/LSBoRJGvlV4GM2o/L+oCkJL1w==
+	t=1796199107;
+	b=dClrJ9kNoSM2T0BetzKzNYcx8tQd8DF8IqYUXlU4/geqW2pbBXp9/9FMB/49r7t0Yt7K
+	 PIHkqR1CXwmGh5WWbu/6IqKDmHtOXebaf+b26TCa6jEJvi/ci0LxbAl8XBtldw0m6nCrh
+	 0p79uPtQnUquaHfqhWG2JZDc/P66sGKPp2YleJ4IDpT2vUHdmJvyjL1TRWqsd4DC7kfvd
+	 TRFmgv65cETVrwBSHc9Icr5NPM1dIivyYPxxjBaZaSMMCjIwQRK8F2S8+3lEufBs44hEW
+	 m74BgP7BsFFENphzFqoxBZ+FHH3c+qjV2c/RKDQNcM82mrars9z26SHRniDtuPtvnVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199079;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=3WO2lJFoOSFTDxmUFw/GeWCppwIzmJIoesSP2+wTNto=;
-	b=1a1RqCK1Yk29J3gvConqWUO7PMelNa4i0EOgpALwBaJ0CU+Dfs+oSfqXcWKg0dQhlLb7
-	 /ePgLVmbo6j7Qm5TFe6PIql8gkSFwOf84XWNhidiFAbDEf1YyhZwZNt7F/IeIRh8BmS+N
-	 rN4ZWRSlLtV6cY+o+OEmM7GOgbYqSH4T5xkB/8X5nduBp2RI5e1NT2Ur14qOlfKsTJCZ6
-	 Opb0bKE9Byoq4HNzjNWBsEtuhFL4lWsjN3+yl6FybTyeZef1ElA/Vt0OBsIiDD9dJmIKw
-	 N7UNy3SuJtFGBfPPqjFffv1Av3We7M5XE0FtpizqrRuNEaNuP7AWaVs7ZfJeVHLKfPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199107;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=m1Rz4CvUrfGqzFO0TyJl9sKquz8GTYfS6ooFLY9+M94=;
+	b=pRuHLn7IlgdmSdvljr3B0xTBUMYB9rLf18XVw0H2BQtlr6rkCHa/WhBxLbVX3Sdmza/L
+	 t4ORho6632qhk6nclakt04zsrZpAMisLY0tEi3AO0VGsxAqfGlYETm9yEh+7/P59685hW
+	 +yQc8sR7Sbnz65cVB2jHA2PgKXMzn0Z9yi9XR3wd+hsusJVbxNJHEc/3EIq79cvDeg7xo
+	 66jRLNNARik33wrJ0GwSl3DgFGxz/6YkVQnHoHAEkONMjSN4Y7b5cd/xTU3Xazvcj+waS
+	 gZgZeXyxy8P+okpPthqeBwypHmNDr3qZgdoysznqlHoQtjZ2QMaT1kA8PfiQKN+42eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92AC9606A331
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92AC9606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxjdCi0g9r_fkkAA--.10560S3;
-	Wed, 02 Dec 2026 16:11:14 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAx3c6c0g9ruLM4AA--.46014S2;
-	Wed, 02 Dec 2026 16:11:09 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: George Guo <guodongtai@kylinos.cn>,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1] LoongArch: Call fixup_exception() for unaligned accesses
-Date: Wed,  2 Dec 2026 16:11:08 +0800
-Message-ID: <20261202081108.20060-1-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aV2D/70h";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2E0606A31A;
+	Wed,  2 Dec 2026 08:11:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aV2D/70h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79351F000C1;
+	Wed,  2 Dec 2026 08:11:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796199107;
+	bh=m1Rz4CvUrfGqzFO0TyJl9sKquz8GTYfS6ooFLY9+M94=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aV2D/70hkPyTFgRr7BlC39WsnJV3nW1zu5UfSHT5eDCuyU2hDbhIYddxnvf7VVRUo
+	 VQnUDYHGxkELVEUOfwIEHhXg0JCc47E+wm34JKishD/bHbzJ+K0uW5x1K4B3KhwC8u
+	 V8jJRo7EXQxl5Ek00SXkW45Ena4iO5SwSTWE4BzYTIZ74sDdaU+MliMCvh1dyP5+Ck
+	 ffuUU1pbhyVANoJ4CEUH3AJvqxixbsxktWRuPfwlzy01Eo7gH9xc8qW/dRvAHTIX9h
+	 7ML7O3ClliH5HGj+cZl6tSylMsH8hjzbLBvb2sxF17Y/n8PWMu5mbBxXEZNBB8ZBIS
+	 nm0Y8s3f6ciVA==
+Date: Wed, 2 Dec 2026 10:11:43 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Bernard Metzler <bernard.metzler@linux.dev>,
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 rdma-rc] RDMA/iwcm: Handle CLOSE before passive
+ establishment
+Message-ID: <20261202081143.GI31440@unreal>
+References: <20261129135257.80754-1-bugs@stellman-greene.com>
+ <20261130044601.28226-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,88 +59,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAx3c6c0g9ruLM4AA--.46014S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7Cry7Aw1ruFW3Zw47Ary7Jwc_yoW5JFW5pF
-	W2kFnrGFWrGFn7Xa4Dt34fuFy5Ga1kKr17uanFkryrKF1Y9ry3Xr1xXasrXFy5t34xWr48
-	uF9Yyw1Sv3ZrG3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8zwZ7UUUUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130044601.28226-1-bugs@stellman-greene.com>
 
-On LoongArch, atomic memory instructions (AM*) require natural
-alignment and always raise EXCCODE_ALE when given an unaligned
-address, whereas unaligned regular loads and stores are either
-handled in hardware or emulated in software.
+On Sun, Nov 29, 2026 at 11:46:01PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> An accepted siw MPA v2 connection enters RDMA mode before receiving the
+> peer's RTR frame. If the peer sends a malformed RTR frame, siw reports
+> CLOSE while the passive IWCM ID is still in CONN_RECV.
+> cm_close_handler() treats that state as impossible and hits BUG():
+> 
+>   kernel BUG at drivers/infiniband/core/iwcm.c:966!
+>   Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
+>   Workqueue: iw_cm_wq cm_work_handler
+>   pc : cm_work_handler+0xf40/0x1098
+>   Call trace:
+>    cm_work_handler+0xf40/0x1098 (P)
+>    process_one_work+0x5f0/0xcb8
+>    worker_thread+0x3ac/0xaa0
+>    kthread+0x36c/0x420
+>    ret_from_fork+0x10/0x20
+> 
+> The fix belongs in the IWCM core rather than siw, because siw can't
+> report this as ESTABLISHED with an error status: cm_conn_est_handler()
+> moves CONN_RECV to ESTABLISHED regardless of status, and the CMA turns
+> it into RDMA_CM_EVENT_ESTABLISHED.
+> 
+> Handle CLOSE in CONN_RECV as a failed passive connection. Move the ID to
+> IDLE, clear the connect wait flag, notify the consumer with
+> -ECONNRESET if the provider gave status zero, and wake waiters. The
+> existing exit path drops the QP reference. The consumer now gets a
+> disconnect event for this case instead of the BUG().
+> 
+> If the peer sends its RTR frame and then FIN, siw can queue CLOSE before
+> ESTABLISHED. ESTABLISHED then finds the ID in IDLE, or in DESTROYING if
+> the consumer destroyed the ID after the disconnect event while the
+> ESTABLISHED work item had already passed the IWCM_F_DROP_EVENTS check.
+> Either way it would hit the BUG_ON() in cm_conn_est_handler(), so ignore
+> ESTABLISHED in IDLE and DESTROYING. ESTABLISHED in CONN_RECV is handled
+> as before.
+> 
+> Tested in QEMU (arm64) on mainline 7.4.0-rc4 with KASAN. A peer
+> running as uid 1000 with no capabilities that sent a malformed RTR
+> frame hit the BUG() without the patch. With the patch, the server got
+> RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG(). With the
+> patch, a valid RTR connection got ESTABLISHED then DISCONNECTED, and
+> rping completed three exchanges.
+> 
+> The two ESTABLISHED orderings only occurred with test-only delays: 50 ms
+> after siw queues PEER_CLOSE and 100 ms after its CLOSE upcall, 500 ms in
+> IWCM after the drop check, and 100 ms in the consumer before destroy.
+> With the siw delays, a peer that sent a zero-length RTR frame and then
+> shut down its socket hit the BUG_ON() with the first version of this
+> patch. With all four delays, the second version hit it in the
+> DESTROYING case. With this version, the server got
+> RDMA_CM_EVENT_DISCONNECTED with status -104, destroyed the ID, and
+> there was no BUG. Without the delays, one run each of the second and
+> this version got ESTABLISHED before CLOSE.
+> 
+> The issue was found by OpenAI GPT-6 (Codex) while reproducing another
+> siw bug. The fix was drafted with OpenAI GPT-6 (Codex) and this
+> changelog with Claude Sonnet 5.5, and both were reviewed by me.
+> 
+> Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v3: Also ignore ESTABLISHED when a concurrent destroy has moved the ID
+>     from IDLE to DESTROYING. Sashiko reported this race in its review
+>     of v2:
+>     https://lore.kernel.org/linux-rdma/20261129135257.80754-1-bugs@stellman-greene.com/
+>     The changelog now describes the whole patch.
+> 
+> v1: https://lore.kernel.org/linux-rdma/20261129001745.78689-1-bugs@stellman-greene.com/
+> 
+> Tested at mainline ca20d5a011d3 (7.4.0-rc4), except that the unpatched
+> malformed-RTR BUG() and the RTR-then-FIN BUG_ON() with the first version
+> were run at f93eb7cfc4bf (7.4.0-rc4).
+> 
+> A reproducer is available on request.
+> 
+>  drivers/infiniband/core/iwcm.c | 26 +++++++++++++++++++++++---
+>  1 file changed, 23 insertions(+), 3 deletions(-)
 
-Consult fixup_exception() on the failure paths of do_ale() and
-emulate_load_store_insn() so that registered exception handlers
-can catch and recover from unaligned access faults.
+You have submitted enough patches that I expect a higher standard.
 
-Reported-by: sashiko-bot <sashiko@sashiko.dev>
-Closes: https://lore.kernel.org/bpf/sashiko-outbox-243049@kernel.org/
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
- arch/loongarch/kernel/traps.c     | 12 ++++++++----
- arch/loongarch/kernel/unaligned.c |  4 ++++
- 2 files changed, 12 insertions(+), 4 deletions(-)
+First, do not send revised patches as replies to the previous version.
+Second, include the full stack trace rather than a truncated report.
+Third, write a meaningful commit message that clearly explains what is
+broken and why the change is needed, instead of AI-generated text.
 
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 20ce2c8d77a1..906ef7a57343 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -564,8 +564,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
- 	irqentry_state_t state = irqentry_enter(regs);
- 
- #ifndef CONFIG_ARCH_STRICT_ALIGN
--	die_if_kernel("Kernel ale access", regs);
--	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	if (!fixup_exception(regs)) {
-+		die_if_kernel("Kernel ale access", regs);
-+		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	}
- #else
- 	bool pie = regs_irqs_disabled(regs);
- 	unsigned int *pc;
-@@ -594,8 +596,10 @@ asmlinkage void noinstr do_ale(struct pt_regs *regs)
- 	goto out;
- 
- sigbus:
--	die_if_kernel("Kernel ale access", regs);
--	force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	if (!fixup_exception(regs)) {
-+		die_if_kernel("Kernel ale access", regs);
-+		force_sig_fault(SIGBUS, BUS_ADRALN, (void __user *)regs->csr_badvaddr);
-+	}
- out:
- 	if (!pie)
- 		local_irq_disable();
-diff --git a/arch/loongarch/kernel/unaligned.c b/arch/loongarch/kernel/unaligned.c
-index cc929c9fe7e9..82f53b199f45 100644
---- a/arch/loongarch/kernel/unaligned.c
-+++ b/arch/loongarch/kernel/unaligned.c
-@@ -491,6 +491,10 @@ void emulate_load_store_insn(struct pt_regs *regs, void __user *addr, unsigned i
- 	return;
- 
- sigbus:
-+	/* Did we have an exception handler installed? */
-+	if (fixup_exception(regs))
-+		return;
-+
- 	die_if_kernel("Unhandled kernel unaligned access", regs);
- 	force_sig(SIGBUS);
- 
--- 
-2.42.0
-
+Thanks
