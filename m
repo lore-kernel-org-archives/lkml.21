@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214526;
-	b=xUlfeYzY2V0wV1rS7zE+CnjPkP16XXThumNAqs7/Wjd52cVRXnaa2AdYsIpMD3jukwF+
-	 V/VPna1g+oTkrxDVlTwF2RAZ/KSpSxexY9Z/pZPITUAcYX5SPynvILGC16q0n/h6xOFrF
-	 X473gJb6e9bnoGRDi3vi4V+yb/ynIonhkA08MV2A8ZeIPlaR+GI0t+mTGmLs3HOuJ+vnZ
-	 QAn9hpFoXXW3rmQp5Z176yhO3mXDoU+gCpieFSrDeawFwKszBCtNLikDUKpGz303nZ+bS
-	 u9wvBQ0pvFurU/ym5aU5hPpk4eZkWRZViRN3AW2MO3C3dWB4nAam530PO8qTa0+sk1w==
+	t=1796214533;
+	b=Eu8lzBtf18THwviTTGfqv5bzBZwERxYRAtNHZXR0NTgute++RSzWIE4hpgipZVbw65Nt
+	 DgUM/MZphZcb7Sd5oj7qAAiRKIhcMROHovDuBd8DDUUeurz+njn1wBTW8FAuKyYKps1Vy
+	 1WeqWFGq78PjKeLeRQpXQ2WlSKDhVfHiXhfOmn+C4CzRxylcruv1biFM+lfrFqJDzemws
+	 vMwjLe4CIqGnpRgoMDWFbwO0adpGy2+4nzBSY4DifGHTflQDMofIgsV/eFptjWLw5EEVY
+	 I+mi9pKS38XINeUh7LLPEL7MQb6a4t32wnNNv6tZWZxOEbjBwAhDC+0d4SM93WmTRcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Developer-Key:X-Developer-Signature:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=CBTef0XXOsULBfKLh2MWyBKjT7C3/iSbpLv/qNvSfNg=;
-	b=po5/tW+r2nJLVDzbm/mBCbjmgzSV8MWOTEK1w7iafw8bcP9V91bqlENMMWYFB1F8MRYa
-	 oMdxiMxSHW2f+ujdZd2VjR+2y4rrklivtr1xN7qUd8EAhTJsw5OpPm7RtTv+WLKZq8gDv
-	 cpbAy8G+UObGt+tF4dhhhvGJEjYPcjIYrOHy8bzfw8vfgPMS9GZqMYGbtatc5v/abDNb1
-	 D7wIpOBL4blG356yTu3fV7+KwSMxPJhJ8za3/rImVfcWRYwgb79UjvmAX76vQ/J6W3u51
-	 Kt0YfUdZxjB1GUEML99E0kafK2UaK5x9YrPYFgA4CzLedI8xYopTO2xawepKlfjwY9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214533;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=4pgZCjzUcukp9wlpoBadxjHnVT+piyjbISKO9B1iYlw=;
+	b=KWV1v22gHe3HLNFJNNAKWPP35sSEbhDczsqG4FjspF9DiSqyyrW3eL8c/BrmlqA0zUic
+	 ZB29wIfv0Xb7AvMaJhFu/XIPCTRgl7JduFq9lfLx01eeYmdGfy/G4oVJnwsrQ7qCcP0Fd
+	 sDB0qg3g12e14r9VEBn06pGsolVNipoCw0mXIlhY3EV7AIi3sr+gZpY7GeISjqw7I/RT1
+	 id1yKEnMedk9Ow7dPSDFFfe1r1ZFD/F2UxDqEHh2lIDRAP7O0AxLXyK3QiQle7cSOs51Z
+	 0lmqNPb0RsKV0VPQfbgfGbkXd6WnFCN2VxwijbuPrMbeKlDiT2c4vVHl8OuFfNseczA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--ardb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQbdSxBa;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Dm0J+yA+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="V5AgX/vL";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BD8606A337
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BD8606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ardb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E11B606A331
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:28:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E11B606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qQbdSxBa
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c5101fd59e3so309877566b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:28:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Dm0J+yA+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V5AgX/vL
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BsQk32201527
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 12:28:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4pgZCjzUcukp9wlpoBadxjHnVT+piyjbISKO9B1iYlw=; b=Dm0J+yA+ZuX/S2vT
+	MwUUkUzQrcH/zq30bu8T1+uRdrmTIglspc0AeTImwHUisWnSKV5CUPTZsybjerru
+	GSG2kJsDlwKO6DM7Ofz4u40PLYgX3fTlx1DhNRDXJQbVGEPdS/yZ2zBcbQYF2+0u
+	z8TR8uSxewEPwfjpkfdhA91WvAeSwXXwYeuBpQrg6xZ6NPn3v3FFe+Uqk15Vp/+u
+	M5+8bwhXUTBKbhFEW2o4uyaIgNk6IhVCSHxOo7w0joW7MoVxTXMzItdewxPeKpQY
+	iUpDgklcxQFqVPXDsX55tvKRey4dapMw6MuftFdcWl88txpBJIaG11UQWt023MwF
+	BPuSQA==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3jt9j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:28:52 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93edac5877bso189619485a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:28:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796214525; x=1796819325; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796214531; x=1796819331; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CBTef0XXOsULBfKLh2MWyBKjT7C3/iSbpLv/qNvSfNg=;
-        b=qQbdSxBaxQeYqMPOTSRmB8dkOB3eGxry//kZBwRWGKYXysXI5zgBiDVcVaHzkxXiDx
-         5lP66QeVs/bj5ih4Xz3Vp08LL+lHnGxorSJ0vT9Vv+jGGLsIVOu5BZgZV6yUNWVZca9G
-         ZITVbjPOCEHdokiNMhCqZW5y8pZNv4eihAvBxhXAHdBCR4eOLP35jyMdtkqs6rEthLeA
-         k+xSGO5kL4d7nmblNCHcgvIOkR6v3LRdE19+H3liF3O1dbokII73TamZDqX/i9pA4n3U
-         uEjKxe5yU1SEGVvnzlr1Ed8LP4eoAnH47QUzup4mvjCT0yh+3NMsxnr1SVuVif3Zjlpu
-         yc/w==
+        bh=4pgZCjzUcukp9wlpoBadxjHnVT+piyjbISKO9B1iYlw=;
+        b=V5AgX/vLAEp4KJnJ2yvnaRt+cu9jToxoY/WmNSR5e+ovRNhS74tUqYyy2QlWICKjVs
+         EzdngbF9D7tigF/1Dnzq/WgOgh9F2OpzIOmYkuOib6YqnGXz6sqWsGYb1TiqpRZSlFfD
+         DVM12J0WKhFbH9kDB6HwHShAvmtksCJwEG1QkegyEI5pbiV/r1jElmbkP9TsCaMrUyZI
+         ro/DVn9j6u3sWI3yTi2QJZap+rmkUM7dgFjajCM9L0i9QN87nUdHHrZ+fDZjQgsIy0Dt
+         1VOc34due3MmP9nloyFT3pw5e70z00fO4FsEEnyhRtD1S5Ti0WIKSENGzfVLk5wUELiq
+         hhrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214525; x=1796819325;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796214531; x=1796819331;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CBTef0XXOsULBfKLh2MWyBKjT7C3/iSbpLv/qNvSfNg=;
-        b=maZT3jPDwENrofyAjvFsnGYvOEEgE9qDkPnP5eC1RTbRn4bkdYS/E5mg58UpErvndP
-         ov+gm2Qxdh9du1KdODxyAKqHfI+1I04LzGxKvPFGXX2Ag7TxMAS/hqBIZNURF/XIy57h
-         K8H/2kYseJasomZFuq2fp1ZgxngqgSPPsUUW+mmLd8WwPRgPiabRsnc2foTRBpybt6xe
-         nRBfFNblaQQCybLvhrGEPW+8Iy4y8va++Qaqpg1ESGjsyxLUWyWXzfaN7DNIrKnOSwAi
-         md/x7WccYq0ovcbtfBX8vA26zezhAyqgPQxtrFRH0K/CnO2BU2Eeo9JHxmC4B7Mefto9
-         /Xrw==
-X-Gm-Message-State: APuU4Z/i1/WcLpvWL7h4GlkHj2C6U6CAzyT5NzJTOeEVgbc74sa+vZEp
-	JC4umC1WioTzIOONy083mHiRnnZ3EnbF6pFSdDp0GnRN7CQvZVN0Fp5sdfFoHMayfynVe4Z3Xw=
-	=
-X-Received: from ejex11.prod.google.com ([2002:a17:906:298b:b0:c50:7d13:f19a])
- (user=ardb job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:369b:b0:c46:ba33:1f0a
- with SMTP id a640c23a62f3a-c513ab2d54amr2476677666b.31.1796214524467; Wed, 02
- Dec 2026 04:28:44 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:28:02 +0100
-In-Reply-To: <20261202122759.1436053-4-ardb+git@google.com>
+        bh=4pgZCjzUcukp9wlpoBadxjHnVT+piyjbISKO9B1iYlw=;
+        b=xojBzKKWFgqjbvRe5GxjAu7PoMiHrIRyykrqpQMMngphkAUHhiJnvE7Lb+ej5XKPb+
+         5YOfuj65mYd0xlLDTkX2P8Skpr1mGQgmPLAcAn7F9jvmYCKtdrttzqrVXVlcx5R3L78e
+         QRjYM5Tae7/4eNHKVYVeed0rLl4wGYT6rwHGMwu0S+d8+/EExJScA/FsWXz+CCH5urLu
+         qwif4hXgstBhyiHCOlNDDbWIKHYSaxs5hpc2Viz7tHhaMd+Qlo7ElwQv9ADiDlWCRFKw
+         hlpmfLwag+2jgsXam61LYJoEmoXVkHuiPdtKL4jkeRn/Nc6xDdRai0QEonwXYjhOaxYN
+         SbDQ==
+X-Forwarded-Encrypted: i=1; AL+hErFImXRHx4FSu2oBuw88o3MdfPHgfpAvXZ9VXyHZR9FMpr5njymSlcThJjPXv7aFTPWVAdRGXu+n1MySTTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94ITrGPYlKM2sEEVdzQEtEu621GAZIJXGIrUDK+hlFpua7fOML
+	w3yVNq88/bgJKLupthx3yjTzt5dZMPF9UOBZIkooHXkhrDe3uxbjpmQaJhfnFGPSVL4fBRH+1yJ
+	bPoL3b5ENvlJ6nz7Z6ahuki8Z9eGkEkB3nOntBz4yyIk62I/tId43TL2Yk0VUqWJTnoQ=
+X-Gm-Gg: AZFdTZfv1MxgX5/yryqkY3F3SkKkeYaDBGf+23Rf5PsablVDpTZbqCBUFtMsNzlXCbD
+	6uKCzvURZosjjQPRKj/fZykg6ayOcxlVgkuw80BrEcSvwC28QuEvj2m6QClSxGRY0RRfL0k+i96
+	skYecfnAmtOb5sLltLrRgUH9fMyUKWaaXRWfNbRIQnUl7eOrQPdh3SlUUvlyFadnVOlKKRX5EIw
+	eSuuW/FmgB0BcuA/FdPbRT8QsuYmaoyf6O47/PhaeILERw8okBodI6VRVxZOtvql1+sk6hZzP1C
+	Ns/UKt3fmQFUxa4yTFVbByYraDdOhZ7koMDJsJ2Oh0iRKXcRiH1y7Z1BeuZaSZg1C20clmFNpXD
+	clKyZXOBMA/KwgnuFi4K0CXp7JE4UCKYV9Msl4lNWm6Ody/ZR9wMmSvQR3KaOweQYSa+Y0w==
+X-Received: by 2002:a05:620a:5408:20b0:949:ae35:480 with SMTP id af79cd13be357-949bab50fdbmr7097826485a.6.1796214531417;
+        Wed, 02 Dec 2026 04:28:51 -0800 (PST)
+X-Received: by 2002:a05:620a:5408:20b0:949:ae35:480 with SMTP id af79cd13be357-949bab50fdbmr7097822785a.6.1796214530992;
+        Wed, 02 Dec 2026 04:28:50 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afdf022sm1322536066b.67.2026.12.02.04.28.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 04:28:50 -0800 (PST)
+Message-ID: <833f725f-d4f9-43a3-ae27-7b54620ee522@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 13:28:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,113 +114,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202122759.1436053-4-ardb+git@google.com>
-X-Developer-Key: i=ardb@kernel.org; a=openpgp; fpr=F43D03328115A198C90016883D200E9CA6329909
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3994; i=ardb@kernel.org;
- h=from:subject; bh=kfNbiKaPf/Sz6Gvpst/dL34PqXRnCGaCyqMY+ugw6iA=;
- b=owGbwMvMwCVmkMcZplerG8N4Wi2JIVuA73LnEzExztXJylmcZ7cdvWF7YvVZi5TInfqqbVlLW
- Tf36J3rKGVhEONikBVTZBGY/ffdztMTpWqdZ8nCzGFlAhnCwMUpABNp4mRk2PfwXvgur2Py6jLf
- vj5//L53TVKZkf5Dzg7B5Lt7zJ5z5TIy3NkvliThu3vvh8nnOPps0+WkGR7+OTlNXPVde9o6pX8 c7AA=
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202122759.1436053-6-ardb+git@google.com>
-Subject: [PATCH 2/2] x86/entry: Implement the SafeRET fixup check more compactly
-From: Ard Biesheuvel <ardb+git@google.com>
-To: x86@kernel.org
-Cc: linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
-	Borislav Petkov <bp@alien8.de>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Josh Poimboeuf <jpoimboe@kernel.org>, Pawan Gupta <pawan.kumar.gupta@linux.intel.com>, 
-	Atish Patra <atishp@meta.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: Add X1P64100 dtsi with fused-off cores
+ removed
+To: Dale Whinham <daleyo@gmail.com>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261121-sp11-x1p-10core-v1-1-5fed8ce846c7@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261121-sp11-x1p-10core-v1-1-5fed8ce846c7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b100f04 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pGLkceISAAAA:8 a=4QxeJVu0BzjhmkE5e1wA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: aZwevxOFyKoGmg6BNqYkRBJk-yXdhBlL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX9xgPgM2WFG8E
+ umeN2njHSQVxZcV0+InUSdulD76lbqkiDZG6KmrK9Wyi4oPHp8pbnAA9+OWQOehyiWAtOK+27G+
+ dr69RRUlTINSg8lmLwOwDPuSbDJITmE=
+X-Proofpoint-ORIG-GUID: aZwevxOFyKoGmg6BNqYkRBJk-yXdhBlL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OSBTYWx0ZWRfX8Q5vQeYz5ixW
+ MZHdPMdF7jjwfZygiT+0G5kKlaYQJWDxx5J4VRfw4lCouo9XsfcEbrXp+PvW3uVCbvC1MLZd+LG
+ eLObwk0SI+CU8MTDS4X588vhT6Xz42U3gsbLAY42iBHCFOY7PblPBzzMpxgIYMlHoLJWUE6I54p
+ cz+YyICAH4SLQVqndSCdroSv8M2dB3hhBbAvwP/ZNImZc78kY/u2iplj0Eaq7yMbDh7nAWPMPoO
+ ELwGnEHu4cvVoXz/JdQQ/DXkm1fJF0JAY3w3gBrfpgp6cwZh0ftxBoNdjJnBS2lrSpgLnCWIxFt
+ Yp0gjXJwAkBt0YZv32//B7VsiboZLekT19Ri4ajp92Vmg+VJ3jnIjcOZVPwwX5jaw3f5yO+I+Nz
+ ruwUVTUfS3hNTAI9LUkTAP4Tga+RDogQuLtEJXls+1wtRT6B+3Zl/y+++hVrfwlSUlskw/K4Jlp
+ FYV/r2AqenFok0F5IEA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020049
 
-From: Ard Biesheuvel <ardb@kernel.org>
+On 11/21/26 1:36 AM, Dale Whinham wrote:
+> X1P64100 is a 10-core binning of hamoa: the last core of clusters 1 and
+> 2 (MPIDR 0x10300 and 0x20300) is fused off. The Surface Pro 11 LCD MADT
+> marks these two GICC entries as disabled, and booting them via PSCI
+> fails:
+> 
+>   psci: failed to boot CPU7 (-22)
+>   psci: failed to boot CPU11 (-22)
 
-The check in __FIXUP_INTR_SAFERET() decides whether the RIP of an
-interrupted context points into the SafeRET sequence. It does so by
-using back to back CMP+Jcc instruction pairs, comparing the RIP in
-memory with two 32-bit immediates that represent the start and the end
-of the 5 byte window.
+I wonder if it's always these specific cores that will
+be fused off.. I would hope so..
 
-On Zen 3/4, this is optimal, even though the 12-byte CMP can only be
-decoded by the first of the four decode slots, and does not combine
-into a single macro-op with the subsequent Jcc: the first branch is
-virtually always taken, and therefore virtually always predicted
-correctly, and so the second CMP+Jcc pair is rarely executed.
 
-On Zen 1/2, however, whether the first branch is taken or not depends on
-whether the interrupted context lives before or after the SafeRET
-sequence in the kernel code (i.e., in core kernel text or in a module or
-BPF program), and so it is prone to misprediction. When it is not taken,
-the second 12-byte CMP cannot be decoded in the same cycle as the first
-(unless served from the op cache), as only the first decode slot can
-handle instructions longer than 8 bytes, and it does not combine with
-the subsequent Jcc either.
+> +++ b/arch/arm64/boot/dts/qcom/x1p64100.dtsi
+> @@ -0,0 +1,20 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) 2026 Dale Whinham <daleyo@gmail.com>
+> + */
+> +
+> +/* X1P64100 is a binned hamoa with the last core of clusters 1 and 2 fused off */
+> +#include "hamoa.dtsi"
+> +
+> +/delete-node/ &cpu7;
+> +/delete-node/ &cpu11;
+> +/delete-node/ &cpu_pd7;
+> +/delete-node/ &cpu_pd11;
+> +
+> +&{/cpus/cpu-map/cluster1} {
 
-Finally, the 32-byte sequence (26 bytes at the NMI site) is longer than
-necessary, resulting in needless I-cache pollution on unaffected cores.
+Please always add labels to any nodes you need to edit
+> +	/delete-node/ core3;
 
-Write this more succinctly, by comparing 'end - RIP' with 'end - start',
-which yields unsigned 'below or equal' if and only if the SafeRET
-sequence was interrupted, and where 'equal' means that RIP points to the
-LEA itself, which the fixup relies on.
+In this case you can add a label here, like cpu_map_cpu11
 
-This needs only a single CMP+Jcc, whose outcome is the same for any RIP
-outside of the window, so that it is always predicted correctly, and
-which can be fused into a single macro-op. The resulting sequence
-therefore always takes 3 macro-ops to execute: one fewer than before on
-Zen 1/2 for RIPs in core kernel text, and one more on Zen 3/4, where it
-makes no measurable difference (-0.1% +/- 0.3% for an exception fixed up
-via the exception table, on a Zen 4 KVM guest using safe-RET).
-
-The resulting alternative is 7 bytes shorter at the exception entry
-sites (25 bytes instead of 32), and 4 bytes shorter at the NMI site (22
-bytes instead of 26).
-
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
----
- arch/x86/include/asm/nospec-branch.h | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-
-diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index 5ef8f3f12b15..e56e9e8dd8a1 100644
---- a/arch/x86/include/asm/nospec-branch.h
-+++ b/arch/x86/include/asm/nospec-branch.h
-@@ -202,15 +202,17 @@
-  *	ptr->RIP = tmp;		// Overwrite interrupt return IP
-  *	ptr->RSP += 8;		// Emulate RET
-  *
-+ * The range check is a single unsigned compare of L2 - RIP against L2 - L1,
-+ * which sets ZF when RIP == L1. The fixup handler relies on this.
-+ *
-  * This ensures that this interrupt returns to the original return IP without
-  * resuming the interrupted safe-RET sequence.
-  */
--#define __FIXUP_INTR_SAFERET(name, ip, fixup)			\
--	cmpq	$(name)+5, ip;					\
--	ja	2f;						\
--	cmpq	$(name), ip;					\
--	jae	fixup;						\
--	2:
-+#define __FIXUP_INTR_SAFERET(name, ip, fixup, scratch)		\
-+	leaq	(name)+5(%rip), scratch;			\
-+	subq	ip, scratch;					\
-+	cmpq	$5, scratch;					\
-+	jbe	fixup
- 
- 
- #ifdef __ASSEMBLER__
-@@ -333,8 +335,8 @@
- .macro __FIXUP_INTR_SAFERET_ALT rip:req, rsp:req, scratch:req
- #ifdef CONFIG_MITIGATION_SRSO
- 	ALTERNATIVE_2 "", \
--	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \rip, .Lfixup\@)), X86_FEATURE_SRSO, \
--	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \rip, .Lfixup\@)), X86_FEATURE_SRSO_ALIAS
-+	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \rip, .Lfixup\@, \scratch)), X86_FEATURE_SRSO, \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \rip, .Lfixup\@, \scratch)), X86_FEATURE_SRSO_ALIAS
- 	.subsection 1
- .Lfixup\@:
- 	jne	1f
--- 
-2.56.1.915.g69d5ec7298-goog
-
+Konrad
