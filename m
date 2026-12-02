@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796219465;
-	b=eDMVkiHPWZlA1SxxLCjzk2M2K5W58sSuLo0FO0YKdIMRSuDiQVHbVDUrdifDZxmZJ8wf
-	 Bna1LKBjPqpXcFdwTRuN++1+EXqjsPiWcdfnURlbNXZMvpTgy6mCX3AidHzopuMlW8Yhc
-	 dha0/87hSRBXpuqSEGnl+nqCJ+Vcu8VPYHlAXX4d6qy0wWs2Z1PUyPvx4ZYImuCR0XLpq
-	 3oFP5U/xiUkgg2DxnToVwDmiRCW+v0ZCjcE4szlGuY6NWT6lz3iaAS3uVmLy383GGd2ql
-	 zFztqHVmqi+lK/1v5sMZw35ijsDOgbgid+A9YIRaPTAMCLARBGnEsf/c1yEpHmTxpIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=B+s04kP76GngXw6s6TKCVtIXBgwun32Osa6jXBOLnjFcNz1opXWlLtZWldi/ufohqWU6
+	 WK6FyfLKLoS6scAOFn4hXRN72JK79aAbTkc0Mb4HWp7YLTp7USEMVQ3Z13jp3h+KeQHyT
+	 Gs1NaF6ltZ3xxt+e83IMJ2DNVEPQHO6G2xQFZHXqegT+6wU7GyW81rVRE58Nw/myLdZLu
+	 e0rzj4PGyqaIUBqHhvmsIc3Ibs43EEdzL++GVSC+/WJnXuauFcv1d8AZjn7TnZTxSz5Ph
+	 LVa5ld/tbPpCJiPrEqBggDzH4YgVj0mGaK1ISa/Oq9SOUWhlZf6XC7EZK3dYmsrnfwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796219465;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=Nf11i9vWA+cIhrlbdkbbmd5s4Df+kJijzZzozRxCmxwTzQPgDW5JXhjAPwdAu11syZc7
-	 1V+0bqasBYNRaNrpVh0O2sb3eYoa5g0OVs5mx2teDpK5eubU5Urw00YhEW/df/2i6NThq
-	 WFE+BmMv1uD1afgFSjl/87tMp5amphem6/BEE5heJTCagUdjv+ufZyNWJlTnywCFfkibw
-	 yrM8mwRAqXFbyPbQTNsdwyh8m8yoCfbyWoZ+X/1DfLVqda0RvHhZQM89HJsE+JZH/QwhN
-	 VID/C+CW+A6aNEFwqB6k2J0DqCKzDHAP56uYLluUd4r6WNCYMXNkzGF7/UV3kZkO7+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=f84LLutg8FoA6/K3Xu4qCxzaRNh8yt/CMXiMoUMcap8=;
+	b=r5YdJ69xzjnG9OjTduy5Fbr36H0p7nBqeCOImmmebz0COIPAEWrI+WWc7rQ8+6ZX0V0L
+	 DpB3Mttr0xbywRLQJBTgx6qZB8PSKeYs3Mg2yFlDfoPUkOqURa6SPAAPqyN5LlCZgDahN
+	 GwCvLkzgkcyk8TreOH59e4B3lw2UG1mpLBLmY4K82JBIwrzvGoU2kWRlvZWXo41nDFzBL
+	 ECJi9XHgyjfZQo7EKQNq8LdGcIpJ9qDJVxInEiF4+PmBuMlJVeTUXXzZHia676zhUN+g9
+	 6AQtMqc2axNuuD5qVRIAV90U0jUPTcYB7BLzouMW6FVzEk0h+x3+u79ScmPUSfvmrPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gdzh1r7Y;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DDB606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29271606A327;
 	Wed,  2 Dec 2026 13:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DDB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29271606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 734442024C3;
-	Wed, 02 Dec 2026 14:50:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219457;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=EgpP3GXBCGE0HFBnfhvI7YGinUH03A3zuTQtQLf8v8gJLr5tJpi/rX7wRUyqDzqXEPFFjq
-	I0e6WiQDMRJd6NuxeZ9jMCoFU5oEJrDbWLtpujbFWYfSBpM8q2rEe/iuNQrBLYo7h0Rfev
-	DG6wvwo1XECkz44qYF8kS6qPTIzQU+VT3bPB9ANn8f82IVxbJF9fNs08QoyZ1Itxe9s87T
-	7KFIJhgeN42oTdhNWEZTex5Gzp+mquceSpdhlEWjeJNHHq+L3iF/1pq1JjWmuP+nw3W9DI
-	jQmMnx4LmUUQVB+wHj31U5qbHXVWMXUztVF03IvCWsQKO23nZFb7Yndv5yYIrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219457;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=dynM0RtC/o4sZpB9Nt6BYKjEenlIkNcIIeFc3Fo4Di2vgHqkj4+140A+iqjdb2hYrE3TM4
-	glAtkwiRMZjL6bYGf08K8n3S58Jv3rDV/d0X/pC8UwF9M5KhZpjs+Kd/9GQ1U8s36kjeIE
-	fUhvVhK/RJCHXoE0LXQimhQxo6B2R8XnKgZkQa9+V3oUHsC4S++HIrRpsRhH28W+SMSJYb
-	PMtXin8hZtt3A63kO7q7QYcGnPvMH67/dPu+RmbXoHlQ6g6ZTTet33Kh+cHhZCOWsRJjFB
-	Z0iN6IWCyx1mHKImQkNFk2MJXMnQ8MfkkFzbBASXbkMOdBo74YQ09eJ+yJLj7w==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219457; a=rsa-sha256;
-	cv=none;
-	b=DkF478wnvGab558glRnmuC20UoqXJvgUN3DHZFkLkkK+QZxk/zc7SMzcDYA9WxySakJnpJ
-	47YdliXCFQS6TM/84IQ0QWELhIH24fjmOO2sec4iIZvgCV61j5ZXdBicuSR4rJ87G24nUu
-	rejI/Ze3HWl8zvyLLVMRrRknXF0Ui5ZnHC0red4Y2/BFzLo1oeaC+lUIqfJglmioENadwX
-	Mg/ihasijenEcd6jWG/hEcUPVw/OfrvoAfuJoozmuiEeO0buUiIMRrPD6aPqtyZ2wc0MD5
-	gZRiVaru5d0AOzbI1vgWGrIzwZOunfPn0/VkA5b9loj5CH7+ftortDCgC8hUNA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 5EC4B1BF5D1; Wed, 02 Dec 2026 14:50:57 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:50:57 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, linusw@kernel.org, luizluca@gmail.com,
-	andrew@lunn.ch, olteanv@gmail.com, alvin.sipraga@analog.com,
-	horms@kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel@pengutronix.de
-Subject: Re: [PATCH net-next v2 2/2] net: dsa: realtek: rtl8365mb: offload
- ETS strict priority scheduling
-Message-ID: <axAiQXEQBgdKJsEw@pengutronix.de>
-References: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
- <179613157942.3146.15452909686182465491@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=gdzh1r7Y
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id C126E8021B;
+	Wed,  2 Dec 2026 13:51:01 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id E90AC8000F;
+	Wed,  2 Dec 2026 13:50:58 +0000 (UTC)
+Date: Wed, 2 Dec 2026 08:50:57 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort
+ <vdonnefort@google.com>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Catalin Marinas
+ <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on
+ panic
+Message-ID: <20261202085057.5a08a448@gandalf.local.home>
+In-Reply-To: <20261202053440.2609843-1-mhiramat@kernel.org>
+References: <20261202053440.2609843-1-mhiramat@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,44 +65,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179613157942.3146.15452909686182465491@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 9wwed88c8bpg4rueo7jr48shdiqq1nuo
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: E90AC8000F
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/1udk6w4rN04wRPiZeniqfFLOiRMzSk94=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=f84LLutg8FoA6/K3Xu4qCxzaRNh8yt/CMXiMoUMcap8=; b=gdzh1r7YX+mVra60D7Qiv3NMv4+gwPz8bkiDh2d1oAYuxmv/wc5grLgfRPRq3cNp1zMRHsmDw+wIY7Xnfy8tH3cUyr0kQnoibt7w62Uk0JoOm6KQ4fqXn+CE/IESaheT1wu1oB3EVeJaaqw8t9bi+gMLBLFVuPABS3H+xVoZu6c=
+X-HE-Tag: 1796219458-585848
+X-HE-Meta: U2FsdGVkX18+H8STYGoI+foHPHQKhaSccqakdR1WoGanAFrsEP78JKtI9+yfnRB1yuqEqDp4FqMhtpwrE5LkRd1smBNxu5OJ9q0Cpfb+FSO9CSZNpYiA8tsam+uJcZ0S4UfU8yO0XexoVQn10Fp/0gH6BRpxrFr0bJmNROGYD+HdrGCCY58zaOBJirXd7yIsYf6RXuGbmZos+/Ja63EgRPfhbD20xwslGW3n0MnewTwnp5mW/OlFEQUMCgjLfR2DOIqB3hisnrR+0RFBNBQGve7Kcqsgwy6TtPUPVlGymXXdjY1Aq3+jJ496VSity03WsWXYLJG/wsB1oSN5rIMD+1xTCyONmAbzO9r+C1SUt4mxZNdjwnT84pMyJuujr75Mja2Z2OPXTTnoYyeB6UrFxg==
 
-On Tue, Dec 01, 2026 at 01:26:19PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is the last sentence accurate in all cases? With hw-tc-offload off,
-> ets_offload_destroy() returns early on !tc_can_offload(dev), so deleting
-> the qdisc leaves the port strict.
+On Wed,  2 Dec 2026 14:34:40 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-Right, it holds only if hw-tc-offload is still on when the qdisc is
-deleted.
+> Persistent ring buffers (configured via reserve_mem= and
+> trace_instance=...@...) are mapped as write-back (WB) cached memory.
+> While x86-TSO keeps caches coherent across CPUs during normal
+> operation, it does not guarantee that dirty cache lines are written back
+> to DRAM before a hard reset triggered on panic (for example,
+> emergency_restart() via acpi_reboot() writing to port 0xcf9, where
+> neither stop_this_cpu() on normal WB memory nor acpi_reboot() flushes
+> CPU caches).
+> 
+> Currently arch/x86/include/asm/Kbuild falls back to
+> asm-generic/ring_buffer.h, leaving arch_ring_buffer_flush_range() as a
+> no-op on x86. On real x86 hardware, a panic-triggered reboot therefore
+> loses dirty cache lines in L1/L2/LLC for the persistent ring buffer: on
+> the next boot, rb_validate_buffer() either detects inconsistent pages
+> ("Ring buffer meta [N] invalid buffer page") and discards the affected
+> CPU buffer, or validates up to a stale commit pointer in DRAM and
+> silently drops the last several milliseconds of trace events immediately
+> preceding the panic.
+> 
+> Implement arch_ring_buffer_flush_range() for x86 using
+> clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
+> ranges against clflush_cache_range()'s unsigned int size parameter),
+> falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
+> Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
+> and require no IPIs, locks, or sleeping, the panicking CPU can safely
+> write back dirty lines from all halted CPUs in panic/NMI context.
+> 
+> Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
+> without this change, 0/5 runs preserved a trace_marker written
+> immediately before panic and 1-4 CPUs per reboot reported invalid buffer
+> pages; with this change, 5/5 runs preserved the final pre-panic
+> trace_marker with 0 invalid buffer pages across all 8 CPUs.
+> 
+> Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-> Could these details go into the commit message itself?
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Yes. If a v3 is needed, the hw-tc-offload case, the TC_ETS_STATS point
-and the failed replace go into the commit message. I don't plan a v3
-only for this.
-
-> Should a non-default priomap be refused here, or programmed into the
-> switch?
-
-Same answer as for v1:
-https://lore.kernel.org/all/awbW1qIMt-Oeik10@pengutronix.de/
-It is not refused because the driver cannot check a priomap against the
-switch map. The commit message says so.
-
-> Can this leave the port on WFQ while an accepted all-strict root qdisc
-> is still installed?
-
-Yes. sch_ets sends the REPLACE from ets_qdisc_init(). That is before
-qdisc_create() has finished. If the rate estimator then fails, the core
-sends only the DESTROY for the new qdisc. It does not offload the old
-qdisc again. The port goes back to WFQ, the driver's default, and the
-next "tc qdisc replace" sets it to strict again.
-
-The old qdisc is not offloaded again because of the order in the qdisc
-core. I think the fix belongs there, not in a second handle in each
-driver.
-
-Best Regards,
-Oleksij
+-- Steve
