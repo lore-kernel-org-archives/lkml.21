@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213149;
-	b=Qdle2Hn5TDHHKVTe/389cnTPFo4Cj4sdVmuPpFgghjVEAsAvl6owa70V3C8JoUHni2qz
-	 r13K6jgGPaqNtZfAbi6kAT2zKpzlYorR3JkCnuM0hrKGyOiYXJGXiwVSyr5MRKmEymqTC
-	 FhLB46AEryqyV7KdPXiKn7HZyGAhAn5ym4wk49IXIqVCmKLXjuve9JWqpf098CISUHtu8
-	 ss2S7ciQ/LDrHXDoJMTS5hcPS/L7Ofqeg26TqcUO/O+JHhu1MVKu5VYthJoxfRjsXaXJK
-	 w/MYt4fn3UMuowegSIzdtHwAA97Fd/sNzQdV5G1b9iRge6s1GenFdzFkaCDDHYg1PJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213149;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=Vk4IQCdR/Lx3gyifKiLmEBiuy8uZE+FqV62o94tp5mQ=;
-	b=TLAAUxheFp3KxDWB/7KevHxgz+LkFvZx8KriwamcIoXSCRUSVIBn80vUUBarcLQvTVfJ
-	 yG4Xjsbv5oeFHl5x9EhuQS2vq0wjK8U/8BdSSSebHzvIbGhD9LJtDOu2SkYqzxSY53GTm
-	 ESCvwog4S9yrqT1xRXinGVwOD61pAnrsFNhxyQIfDTOylT0Mp7dJjlb1PJR9vUl1EhK+n
-	 q5gmICa86qCU812qmfC3joZPZpshHl0NFFLppi3hOxr4lUIB2GrRnoRgAZb8MOBjy8j4z
-	 gZaWLzLoA+c5KzuRHAg1PBPvLnW8kx3BHHxG6eMb4b2/OU870QgT1DNn5HjH4qrT74Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796213156;
+	b=Lw+ckh5ZJX9xJUy9inWM6YKhAWY9QcyNJgMRg/37hUo9Csjh37uIzmXLu2cVCfVLght/
+	 CnyyZhpwPgzSiSqpyay3JMGMdsLW7hCIJFfiNBY1FFggW8mZ7PJTWrV3Dzzot9GXqfaJ1
+	 m4RZsyJEgac7T8UDalsSzLK2tRuk02536rpQux3Pabo5YmNPRK112K1vELKgFfxQQGpvJ
+	 UB9026zVyfUKmCl8QNO6TQDOUxUBjp8qFDI2/jabLZ4jVLtp089pBtqnuA14poAzhcItY
+	 W0Q34PJan0Jp6Z5OsjGqMAH/lD+az5ayASJIahyWsKqMN45gnY7Ct/F2Nk6e0x/4+Zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213156;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=guFNrQSk8fLEUHjeiMY2xCEKoFtKy3NO/lKBL2cYIiY=;
+	b=RjUSrMb2PjfqtO6WXAEvVVBbZ3EGkOTnojFA70mvKYIUzIJGdEYsK7TS/nWKWTpBON8C
+	 FIcOnIMzgu/zybgpjXKRxcWrOH86kLxGQDvSVKde2SRZ5/uJlh6JBU1JFt5qRyafF1vjs
+	 rp3/LeCL1cjNqNkmhrx+ulGcUoEtE4JZA0JSfTuLGxL7eFFOfQ+HLviM7b/mBwieXWgnL
+	 bcqe6GmNh+9cxTPOrv/ABcF65cJ/FsTHW5+l2jJ+qryXGOi4WPNsAjNi+vFp9SLIAVzN3
+	 dfWo1JMutHouyQKzKsiF3QQvW3otPwicUrLhDFoCyk+oH3HDESsl6QsEgNQMhT8vomA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Z+dcPlDw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE33A606A68C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE33A606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57e469f8312so5740785b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:05:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213148; x=1796817948;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vk4IQCdR/Lx3gyifKiLmEBiuy8uZE+FqV62o94tp5mQ=;
-        b=oNqbTRIOxt/fAcGunVMqN2MJY/Jno7eFU+EYppihR0QLIWXIRRF59IN5mcIkWcN0IF
-         gQQyqus9PUgwEQxeJXAUS0C3MYvr7inWDBkOi5PmeKVgGSduPFBZWwV4l/4ZykQmAnX0
-         r26GiV2tEJ1N8LT5KGSGKT+SD3hS8XBAXzjJQEsBp5gmk77SIy31qh7/NapNBJMxSAd2
-         JWt0DW3jLeWeyfnGBt5orJ7R63t7/eA929ojoGlKUOYbK0B1ztH0r1HOGlLY1TIaiyWG
-         UBIuG6d55fEAKntaV7yT0rKfbIBOh2LBqzfnTk/G8toQNhcZZx+LtYs8JbV5L4g9RIaP
-         5pWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEWwfFZ4eA6is7WzliDmxPzNkeJuDIdcN/AVYf9wfwSDbTS6Ci1fd1Pwq3HhcPm/77xX1flrlT7ohTmvg8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vjCFaxG+19IqINSCSVGHJ8NuJk3WJKY+KRg9tDPKojhLjGcbz
-	SJJX5FItBiVrRNMbt8mHGSG809WYAmoCzUkP+m/BNo5U7+562quRzBS3H2Oma+m4u1qCanUEwT0
-	Qa1h7Q2MnxflRC6mpGApyFEQDU/nKMhjw3UZm+J6SUpjCXvqF8wL2D/h3/3s=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1EA606A323;
+	Wed,  2 Dec 2026 12:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1EA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Z+dcPlDw
+ARC-Seal: i=1; a=rsa-sha256; t=1796213131; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=LOFKRptV8LPFPBJlUeGnLbWZGvil0td/N1i+QGySIoi7hmndE7qUqYLNH9k2KLMJ/POm9B0fs8dkhQ/v0zLMOGQ7pOTVoX5MKqxfGws3Dp3A5hlXrV2tdCwapOlEPQX39VJmGzCmgJ4yUMHbfnzRHMyin6Iki6npTPigntr4oFQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796213131; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=guFNrQSk8fLEUHjeiMY2xCEKoFtKy3NO/lKBL2cYIiY=; 
+	b=DLg0xFAd32eytAHxknUOtIwlL6vlj/9f933jxAS/3HnK+luahXB5fTpTSXddmnPGtwgvbDqIv53KMW9DWFtfmpOjjEcyAvCjxsPb33OHQNmlvYJDmxNWUxYt74tk0jNsLIqfrSgTbNf3aL/jHWnNHRI6v2Xdaafv6R2sfnJZxR0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=Z+dcPlDwssAP99J4OSfA4unV8oG13qk+0DkU32uqmia/9eF9G9Yce7JT4r+AzeenH3GTSd0vKvxBKr+RyZvMbvZTAKSoTi/h2w5ysOO8vNXtswp7PwQN6+M1i1O2iDKPz12TzNd+OjUIZNHFp8OIHZHNBz86YQ8hDVcpET8Mz1LQNpG5TSnyjC3KwpbnQYfpjP0DiMUZErDHmjMX4QmXF9SQJocrTdv9bLD3TgWqVakoLvrsgiWhd6metE60BN1DfbKtAnzC4/HUHYDOSY1pXvJjqYFiO8RSvfNPPbbZwmiOy8WNsDworR1sAYoWhWdTk2kURk0Uj3xCj2DyW6qzEA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=guFNrQSk8fLEUHjeiMY2xCEKoFtKy3NO/lKBL2cYIiY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796213128122292.49905913699683;
+	Wed, 2 Dec 2026 04:05:28 -0800 (PST)
+Message-ID: <f5c43b15ab806a0ca9e036b2fb29ef13c62423a8.camel@rong.moe>
+Subject: Re: [PATCH v4] HID: lenovo-legion: Add keyboard backlight driver
+ for Legion Gen 10
+From: Rong Zhang <i@rong.moe>
+To: ciro.pedrini@gmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc
+ <ikepanhc@gmail.com>, Hans de Goede <hansg@kernel.org>,  Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, Jiri Kosina
+ <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: David Cemin <dcemin@nvidia.com>, Marco Giunta
+ <marco_giunta@outlook.it>,  Werner Sembach <wse@tuxedocomputers.com>, Aaron
+ Erhardt <aer@tuxedocomputers.com>, 	platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	linux-input@vger.kernel.org
+In-Reply-To: <20261201-legion-lighting-rfc-v4-1-02acc82bc0b6@gmail.com>
+References: <20261201-legion-lighting-rfc-v4-1-02acc82bc0b6@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 20:00:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,417 +74,635 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:bd4:b0:572:f8ec:533a with SMTP id
- 5614622812f47-57a0ba5db4fmr39691668b6e.48.1796213148119; Wed, 02 Dec 2026
- 04:05:48 -0800 (PST)
-Date: Wed, 02 Dec 2026 04:05:48 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b10099c.3ba11d86.1c9c77.0033.GAE@google.com>
-Subject: [syzbot] [nbd?] [btrfs?] possible deadlock in btrfs_search_slot (4)
-From: syzbot <syzbot+38cb8629e443a9be91ff@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, dsterba@suse.com, edumazet@google.com, 
-	josef@toxicpanda.com, kartikey406@gmail.com, linux-block@vger.kernel.org, 
-	linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, mason@kernel.org, 
-	nbd@other.debian.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
-Hello,
+Hi Ciro,
 
-syzbot found the following issue on:
+Thanks for working on this.
 
-HEAD commit:    19cc08c1a6a6 Merge tag 'clk-fixes-for-linus-v7.4' of git:/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1537bed5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=d07b2352498f5906
-dashboard link: https://syzkaller.appspot.com/bug?extid=38cb8629e443a9be91ff
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+On Tue, 2026-12-01 at 21:53 +0000, Ciro Pedrini via B4 Relay wrote:
+> From: Ciro Pedrini <ciro.pedrini@gmail.com>
+>=20
+> The keyboard backlight of the Lenovo Legion Pro 7 16IAX10H (2025) has no
+> Linux support: on the test unit nothing ever lit, because the keyboard
+> controller's brightness was 0 from the factory and nothing exposes it.
+>=20
+> The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard and
+> carries a vendor protocol on feature report 0x07 (up to 960 bytes): a
+> request, answered by reading the report back. Its hardware brightness,
+> 0..9, is stored in the controller and applies to every LED of the machine
+> (keys, front strip, rear vents, lid logo). The firmware handles Fn+Up and
+> Fn+Down itself and reports the new level on vendor input report 5; it
+> reports every other set there too, the host's and unchanged ones
+> included.
+>=20
+> Expose the brightness as a kbd_backlight LED, :kbd_backlight, with
+> brightness_hw_changed for the hotkeys so that desktops show their OSD.
+> Only a change of the level is reported there, so the host's own sets and
+> Fn+Space, which come back with the level already known, are not.
+> Unregistering keeps the level (LED_RETAIN_AT_SHUTDOWN): switching it off
+> would be stored by the controller.
+>=20
+> The same controller ID is used by models whose white backlight is driven
+> by ideapad-laptop instead (Legion Y9000P IAX10: same DMI and BIOS). There
+> the controller's op 0xD1 reads 1 instead of 0, and the driver registers
+> no LED, leaving the keyboard as it is.
+>=20
+> The colours stay the controller's own effects, which Fn+Space cycles. The
+> machine's HID LampArray (048d:c193) is left to hid-generic, or to a
+> generic LampArray driver.
+>=20
+> Tested on the 16IAX10H (83F5) with 7.3 as a module: brightness from sysfs
+> and KDE, the hotkeys with KDE's OSD, unbinding and rebinding.
+>=20
+> Signed-off-by: Ciro Pedrini <ciro.pedrini@gmail.com>
+> ---
+> Hi,
+>=20
+> This is v4 of the Legion keyboard backlight driver. Ilpo applied the
+> ideapad-laptop patch (1/2 of v3), so this is only the HID driver now.
+>=20
+> Short background: on my laptop the keyboard backlight never turned on
+> under Linux. The keyboard controller (048d:c197) stores a brightness from
+> 0 to 9 behind a vendor feature report (0x07), it was 0 from the factory,
+> and nothing on Linux could change it. That brightness dims every LED of
+> the machine. Fn+Up/Down/Space are handled by the firmware, which sends
+> the new level on a vendor input report. The driver exposes the
+> brightness as a kbd_backlight LED, with brightness_hw_changed for the
+> hotkeys so the desktop OSD works.
+>=20
+> Besides the locking changes from the v3 review, v4 checks op 0xD1 in
+> probe, as Marco suggested: the Legion Y9000P IAX10 has the same
+> controller ID, DMI and BIOS, but a white backlight driven by
+> ideapad-laptop, and reads 1 there (0 here and on Marco's 16AFR10H). On
+> such a machine the driver registers no LED and leaves the keyboard as
+> it is. I could only test the 0 case.
+>=20
+> The other WMI codes Marco found (each brightness level and effect has
+> its own) will follow as a separate ideapad-laptop patch on top of
+> Ilpo's branch.
+>=20
+> I tested it on my 16IAX10H (83F5, BIOS Q7CN77WW) with 7.3 as a module:
+> brightness from sysfs and KDE, the hotkeys and the OSD, Fn+Space,
+> unbind and rebind. It's based on pdx86 review-ilpo-next and builds with
+> W=3D1.
+>=20
+> About how this was made: I found the protocol with usbmon captures and
+> by looking at Lenovo's Windows software. I wrote the code with help from
+> Claude Code (Claude Opus 5.5). I went through all of it and tested it
+> myself, and the patch has a short note about it below the ---.
+>=20
+> Thanks,
+> Ciro
+> ---
+> Changes in v4:
+> - Only the HID driver: the ideapad-laptop patch was applied by Ilpo.
+> - Locking (Rong, Marco, Sashiko): brightness set/get hold the mutex for
+>   the whole exchange and legion_raw_command() asserts it; the level is an
+>   atomic_t shared with raw_event (xchg, and cmpxchg to undo a failed
+>   set); get no longer updates it, probe reads it once.
+> - Back to one buffer allocated in probe; no memset before the GET (Rong).
+> - Op 0xD1 is read in probe; if it isn't 0, no LED is registered (Marco,
+>   Rong).
+> - LED name ":kbd_backlight", without the vendor devicename (Marco).
+> - Link to v3: https://lore.kernel.org/r/20261127-legion-lighting-rfc-v3-0=
+-15c55d9f15b7@gmail.com
+>=20
+> Changes in v3:
+> - Short reports: send only the request bytes and read only the answer
+>   bytes, right after the request; no more 100 ms wait (Rong).
+> - The buffer is allocated per exchange. Not on the stack as Rong
+>   suggested: usbhid hands it to the USB core for DMA.
+> - legion_raw_command() and legion_simple_command(), and the request
+>   length checked against the 960-byte report with a static_assert
+>   (Rong).
+> - Out-of-range values and failed reads return errors instead of being
+>   clamped or replaced; dbg messages, no hex dump (Ilpo, Rong).
+> - devm for hid_hw_start()/hid_hw_open() and the LED; .remove stays,
+>   empty, so hid-core doesn't stop the device twice (Ilpo, Rong).
+> - Dropped the (int) casts and the "(2025)"; comments trimmed, the one
+>   about HID_QUIRK_INPUT_PER_APP now says why; Kconfig help about what
+>   the driver does (Ilpo, Rong).
+> - New: only report a level change to brightness_hw_changed (see above).
+> - Rebased on current pdx86 for-next; Rong's Acked-by on patch 1.
+> - Link to v2: https://lore.kernel.org/r/20261110-legion-lighting-rfc-v2-0=
+-845726afb71c@gmail.com
+>=20
+> Changes in v2:
+> - Only the keyboard controller (c197) now, as Rong suggested. No
+>   LampArray, no colours, no lighting_mode, just a kbd_backlight LED.
+> - Ilpo's comments: struct with __le16 for the request, guard(),
+>   devm_mutex_init(), no magic numbers, includes.
+> - Removed the "ready" flag, its spinlock and the work item. raw_event
+>   can't run during probe/remove, so it notifies the LED directly.
+> - Keep led_cdev.brightness in sync with the hotkeys (from the Sashiko
+>   review).
+> - Moved the note about the AI tool out of the changelogs, below the ---.
+> - Link to v1: https://lore.kernel.org/r/20261109-legion-lighting-rfc-v1-0=
+-a87e1db8c5e3@gmail.com
+> ---
+> Prepared with Claude Code (Claude Opus 5.5) from measurements on the
+> laptop (usbmon captures) and analysis of the vendor's Windows software
+> for interoperability; I reviewed and tested it.
+> ---
+>  MAINTAINERS                     |   1 +
+>  drivers/hid/Kconfig             |  12 ++
+>  drivers/hid/Makefile            |   1 +
+>  drivers/hid/hid-ids.h           |   1 +
+>  drivers/hid/hid-lenovo-legion.c | 331 ++++++++++++++++++++++++++++++++++=
+++++++
+>  5 files changed, 346 insertions(+)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ba7650cb86b0..6c622b50ac9b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -15187,6 +15187,7 @@ F:=09Documentation/ABI/testing/sysfs-driver-hid-l=
+enovo-go
+>  F:=09Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s
+>  F:=09drivers/hid/hid-lenovo-go-s.c
+>  F:=09drivers/hid/hid-lenovo-go.c
+> +F:=09drivers/hid/hid-lenovo-legion.c
+>  F:=09drivers/hid/hid-lenovo.c
+> =20
+>  LENOVO YOGA BOOK 9 KEYBOARD DOCK DRIVER
+> diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
+> index 2481bc01c435..336be96dcd66 100644
+> --- a/drivers/hid/Kconfig
+> +++ b/drivers/hid/Kconfig
+> @@ -652,6 +652,18 @@ config HID_LENOVO_GO_S
+>  =09S. Say M here to compile this driver as a module. The module will be =
+called
+>  =09hid-lenovo-go-s.
+> =20
+> +config HID_LENOVO_LEGION
+> +=09tristate "Lenovo Legion laptop keyboard backlight"
+> +=09depends on USB_HID
+> +=09depends on LEDS_CLASS
+> +=09help
+> +=09Support for the LEDs of some Lenovo Legion laptops since 2025, with
+> +=09the brightness changes initiated by predefined shortcuts (e.g.,
+> +=09Fn+Up/Down) reported via brightness_hw_changed.
+> +
+> +=09Say M here to compile this driver as a module. The module will be cal=
+led
+> +=09hid-lenovo-legion.
+> +
+>  config HID_LETSKETCH
+>  =09tristate "Letsketch WP9620N tablets"
+>  =09depends on USB_HID
+> diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
+> index 43a8eb0f389b..713bb1c89861 100644
+> --- a/drivers/hid/Makefile
+> +++ b/drivers/hid/Makefile
+> @@ -78,6 +78,7 @@ obj-$(CONFIG_HID_LCPOWER)=09+=3D hid-lcpower.o
+>  obj-$(CONFIG_HID_LENOVO)=09+=3D hid-lenovo.o
+>  obj-$(CONFIG_HID_LENOVO_GO)=09+=3D hid-lenovo-go.o
+>  obj-$(CONFIG_HID_LENOVO_GO_S)=09+=3D hid-lenovo-go-s.o
+> +obj-$(CONFIG_HID_LENOVO_LEGION)=09+=3D hid-lenovo-legion.o
+>  obj-$(CONFIG_HID_LETSKETCH)=09+=3D hid-letsketch.o
+>  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-logitech.o
+>  obj-$(CONFIG_HID_LOGITECH)=09+=3D hid-lg-g15.o
+> diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+> index 91319aa6516d..992b9b147e95 100644
+> --- a/drivers/hid/hid-ids.h
+> +++ b/drivers/hid/hid-ids.h
+> @@ -773,6 +773,7 @@
+>  #define USB_DEVICE_ID_ITE_LENOVO_YOGA2  0x8350
+>  #define I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720=090x837a
+>  #define USB_DEVICE_ID_ITE_LENOVO_YOGA900=090x8396
+> +#define USB_DEVICE_ID_ITE_LENOVO_LEGION_GEN10_KBD=090xc197
+>  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_KEYBOARD=090x8987
+>  #define I2C_DEVICE_ID_ITE_LENOVO_YOGA_SLIM_7X_G11_KEYBOARD=090x83db
+>  #define USB_DEVICE_ID_ITE8595=09=090x8595
+> diff --git a/drivers/hid/hid-lenovo-legion.c b/drivers/hid/hid-lenovo-leg=
+ion.c
+> new file mode 100644
+> index 000000000000..181fe6bc0f84
+> --- /dev/null
+> +++ b/drivers/hid/hid-lenovo-legion.c
+> @@ -0,0 +1,331 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * HID driver for the keyboard backlight of Lenovo Legion laptops.
+> + *
+> + * The ITE 8258 keyboard controller (048d:c197) is the built-in keyboard=
+ and
+> + * carries Lenovo's vendor lighting protocol on feature report 0x07 (up =
+to
+> + * 960 bytes): a request (struct legion_msg), answered by reading the re=
+port
+> + * back with a GET_FEATURE. Requests and answers may be shorter than the
+> + * report; the answer is ready as soon as the request has been sent.
+> + *
+> + * The backlight brightness is op 0xCE (set) / 0xCD (get), 0..9, stored =
+in the
+> + * controller; it applies to every LED of the machine (keys, front strip=
+, rear
+> + * vents, lid logo). The firmware handles Fn+Up / Fn+Down itself and rep=
+orts
+> + * the new level on vendor input report 5 (struct legion_event). It repo=
+rts
+> + * every other set the same way, also the host's and unchanged levels.
+> + *
+> + * Op 0xD1 reads 0 where this brightness drives the backlight. The Legio=
+n
+> + * Y9000P IAX10 has the same controller ID, but a white backlight driven=
+ by
+> + * ideapad-laptop, and reads 1: there the driver registers no LED.
+> + *
+> + * The colours are the controller's own effects. The LEDs can also be ha=
+nded
+> + * to the HID LampArray of the "Lenovo Lighting" device (048d:c193), whi=
+ch
+> + * this driver leaves to others.
+> + */
+> +
+> +#include <linux/atomic.h>
+> +#include <linux/build_bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/container_of.h>
+> +#include <linux/device.h>
+> +#include <linux/hid.h>
+> +#include <linux/leds.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/overflow.h>
+> +#include <linux/slab.h>
+> +#include <linux/string.h>
+> +#include <linux/types.h>
+> +
+> +#include <asm/byteorder.h>
+> +
+> +#include "hid-ids.h"
+> +
+> +#define LEGION_REPORT_ID=09=090x07
+> +
+> +#define LEGION_OP_GET_BRIGHTNESS=090xcd
+> +#define LEGION_OP_SET_BRIGHTNESS=090xce
+> +#define LEGION_OP_GET_COMPATIBILITY=090xd1
+> +#define LEGION_MAX_BRIGHTNESS=09=099
+> +
+> +#define LEGION_EVENT_REPORT_ID=09=090x05
+> +#define LEGION_EVENT_BRIGHTNESS=09=090x02=09/* set by the host, Fn+Up, F=
+n+Space */
+> +#define LEGION_EVENT_BRIGHTNESS_DOWN=090x03=09/* Fn+Down */
+> +
+> +/* Request, and its answer: the value is params[0]. */
+> +struct legion_msg {
+> +=09u8 report_id;
+> +=09u8 op;
+> +=09__le16 len;=09=09=09/* of params */
 
-Unfortunately, I don't have any reproducer for this issue yet.
+You don't need the comment, but
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/65750e0780e0/disk-19cc08c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/7910ac637ef0/vmlinux-19cc08c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/d6b8d3ab3024/bzImage-19cc08c1.xz
+> +=09u8 params[];
 
-The issue was bisected by AI to:
+=09u8 params[] __counted_by(len);
 
-commit 9280e6edf65662b6aafc8b704ad065b54c08b519
-Author: Deepanshu Kartikey <kartikey406@gmail.com>
-Date:   Sun Jun 21 23:52:55 2026 +0000
+Hint: include compiler.h. This patch already depends on it because of,
+e.g., __packed.
 
-    nbd: don't warn when reclassifying a busy socket lock
+> +} __packed;
+> +
+> +#define LEGION_REPORT_PARAM_SIZE=09956
+> +#define LEGION_REPORT_SIZE=09=09960
+> +static_assert(struct_size_t(struct legion_msg, params, LEGION_REPORT_PAR=
+AM_SIZE) =3D=3D
+> +=09      LEGION_REPORT_SIZE);
+> +
+> +struct legion_event {
+> +=09u8 report_id;
+> +=09u8 event;
+> +=09u8 level;=09=09=09/* brightness after the change */
+> +} __packed;
+> +
+> +struct legion_kbd {
+> +=09struct hid_device *hdev;
+> +=09struct mutex lock;=09=09/* requests and their answers, msg */
+> +=09struct legion_msg *msg;=09=09/* LEGION_REPORT_SIZE */
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=c6a2fb64-5919-4302-a2c5-8443f81f099f
+A second allocation is tedious and wasteful. You can embed a DMA buffer
+into the struct, for example:
 
-AI-generated root cause summary:
-In drivers/block/nbd.c, nbd_reclassify_socket() is supposed to move attached
-sockets into NBD's dedicated sk_lock-AF_INET-NBD lockdep class, but because
-userspace retains the socket fd and can concurrently hold the socket lock (or
-softirq BH processing can hold sk_lock.slock), sock_allow_reclassification() can
-return false and cause nbd_reclassify_socket() to silently skip reclassification
-while still attaching the socket under the generic sk_lock-AF_INET class.
-Combined with shared global lockdep classes (&q->elevator_lock and set->srcu
-bridging loop8 and nbd, and sk_lock-AF_INET bridging NBD and regular
-tcp_sendmsg()) plus read_block_for_search() holding btrfs-tree-00 across
-btrfs_read_extent_buffer(), lockdep observes an 11-lock cycle back to
-btrfs-tree-01. Additionally, because NBD allows userspace to retain the socket
-fd, a CAP_SYS_ADMIN process can also trigger a real self-deadlock on sk_lock if
-it writes to the attached NBD socket from an mmap()ed buffer backed by that NBD
-device.
+struct legion_kbd {
+=09__dma_from_device_group_begin();
+=09u8 buf[LEGION_REPORT_SIZE];
+=09__dma_from_device_group_end();
+=09struct led_classdev led;
+=09struct mutex lock;=09=09/* Protects buf and leds. */
+=09atomic_t level;=09=09=09/* Last level set, reported or read during probe=
+. */
+=09struct hid_device *hdev;
+};
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=38cb8629e443a9be91ff
+Note that usually it'd be better to place the DMA buffer at the beginning
+of the struct to reduce holes.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+38cb8629e443a9be91ff@syzkaller.appspotmail.com
+> +=09struct led_classdev led;
+> +=09atomic_t level;=09=09=09/* last level set, reported or read in probe =
+*/
+> +};
+> +
+> +/*
+> + * Send one request. When @answer is non-NULL, read the controller's ans=
+wer
+> + * and return its value there.
+> + */
+> +static int legion_raw_command(struct legion_kbd *kbd, u8 op, const u8 *p=
+arams,
+> +=09=09=09      size_t len, u8 *answer)
+> +{
+> +=09size_t get_size =3D struct_size_t(struct legion_msg, params, 1);
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+const?
 
-BTRFS info (device loop8): enabling ssd optimizations
-BTRFS info (device loop8): turning on async discard
-BTRFS info (device loop8): enabling free space tree
-BTRFS info (device loop8): use zstd compression, level 3
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
-------------------------------------------------------
-syz.8.6633/27696 is trying to acquire lock:
-ffff8880847940f0 (btrfs-tree-00){++++}-{4:4}, at: btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+> +=09size_t set_size =3D struct_size_t(struct legion_msg, params, len);
+> +=09struct legion_msg *msg =3D kbd->msg;
+> +=09struct hid_device *hdev =3D kbd->hdev;
+> +=09int ret;
 
-but task is already holding lock:
-ffff888084795360 (btrfs-tree-01){++++}-{4:4}, at: btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
+Reverse xmas tree.
 
-which lock already depends on the new lock.
+> +
+> +=09lockdep_assert_held(&kbd->lock);
+> +
+> +=09if (len > LEGION_REPORT_PARAM_SIZE)
+> +=09=09return -EINVAL;
+> +
+> +=09msg->report_id =3D LEGION_REPORT_ID;
+> +=09msg->op =3D op;
+> +=09msg->len =3D cpu_to_le16(len);
+> +=09memcpy(msg->params, params, len);
+> +
+> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, set_siz=
+e,
+> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +=09if (!answer)
+> +=09=09return 0;
+> +
+> +=09ret =3D hid_hw_raw_request(hdev, LEGION_REPORT_ID, (u8 *)msg, get_siz=
+e,
+> +=09=09=09=09 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +=09if (ret < get_size || msg->report_id !=3D LEGION_REPORT_ID ||
+> +=09    msg->op !=3D op) {
+> +=09=09hid_dbg(hdev, "unexpected answer to 0x%02x\n", op);
+> +=09=09return -EIO;
 
+The IO itself is successful. How about -EPROTO?
 
-the existing dependency chain (in reverse order) is:
+> +=09}
+> +
+> +=09*answer =3D msg->params[0];
+> +=09return 0;
+> +}
+> +
+> +static int legion_simple_command(struct legion_kbd *kbd, u8 op, u8 param=
+,
+> +=09=09=09=09 u8 *answer)
+> +{
+> +=09return legion_raw_command(kbd, op, &param, sizeof(param), answer);
+> +}
+> +
+> +/* Returns the level, or a negative error. */
+> +static int legion_read_level(struct legion_kbd *kbd)
+> +{
+> +=09u8 value;
+> +=09int ret;
+> +
+> +=09lockdep_assert_held(&kbd->lock);
+> +
+> +=09ret =3D legion_simple_command(kbd, LEGION_OP_GET_BRIGHTNESS, 0, &valu=
+e);
+> +=09if (ret) {
+> +=09=09hid_dbg(kbd->hdev, "reading the brightness failed: %d\n", ret);
+> +=09=09return ret;
+> +=09}
+> +
+> +=09if (value > kbd->led.max_brightness) {
+> +=09=09hid_dbg(kbd->hdev, "brightness out of range: %u\n", value);
+> +=09=09return -EIO;
+> +=09}
+> +
+> +=09return value;
+> +}
+> +
+> +static int legion_brightness_set(struct led_classdev *led,
+> +=09=09=09=09 enum led_brightness value)
+> +{
+> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
+> +=09int old, ret;
+> +
+> +=09if (value > led->max_brightness)
+> +=09=09return -EINVAL;
+> +
+> +=09guard(mutex)(&kbd->lock);
+> +
+> +=09/* Before sending: the report of this set may come before we return. =
+*/
+> +=09old =3D atomic_xchg(&kbd->level, value);
+> +=09ret =3D legion_simple_command(kbd, LEGION_OP_SET_BRIGHTNESS, value, N=
+ULL);
+> +=09if (ret)
+> +=09=09atomic_cmpxchg(&kbd->level, value, old);
+> +
+> +=09return ret;
+> +}
+> +
+> +static enum led_brightness legion_brightness_get(struct led_classdev *le=
+d)
+> +{
+> +=09struct legion_kbd *kbd =3D container_of(led, struct legion_kbd, led);
+> +
+> +=09guard(mutex)(&kbd->lock);
+> +
+> +=09return legion_read_level(kbd);
+> +}
+> +
+> +static int legion_raw_event(struct hid_device *hdev, struct hid_report *=
+report,
+> +=09=09=09    u8 *data, int size)
+> +{
+> +=09const struct legion_event *ev =3D (const struct legion_event *)data;
+> +=09struct legion_kbd *kbd =3D hid_get_drvdata(hdev);
+> +
+> +=09if (!kbd)=09=09=09/* no LED on this model */
+> +=09=09return 0;
+> +
+> +=09if (size < sizeof(*ev) || ev->report_id !=3D LEGION_EVENT_REPORT_ID)
+> +=09=09return 0;
+> +
+> +=09if (ev->event !=3D LEGION_EVENT_BRIGHTNESS &&
+> +=09    ev->event !=3D LEGION_EVENT_BRIGHTNESS_DOWN)
+> +=09=09return 0;
+> +
+> +=09if (ev->level > kbd->led.max_brightness) {
+> +=09=09hid_dbg(hdev, "brightness event out of range: %u\n", ev->level);
+> +=09=09return 0;
+> +=09}
+> +
+> +=09/*
+> +=09 * Only a change of the level is the hardware's own: the host's sets
+> +=09 * and Fn+Space are reported too, with the level already known.
+> +=09 */
+> +=09if (atomic_xchg(&kbd->level, ev->level) =3D=3D ev->level)
+> +=09=09return 0;
+> +
+> +=09/*
+> +=09 * hid-core calls this only after probe() has returned and not once
+> +=09 * remove() has started, so the LED is registered.
+> +=09 */
+> +=09led_classdev_notify_brightness_hw_changed(&kbd->led, ev->level);
+> +
+> +=09return 0;=09/* let hid-core handle the report as usual */
+> +}
+> +
+> +static void legion_stop(void *data)
+> +{
+> +=09struct hid_device *hdev =3D data;
+> +
+> +=09hid_hw_close(hdev);
+> +=09hid_hw_stop(hdev);
+> +}
+> +
+> +static int legion_probe(struct hid_device *hdev, const struct hid_device=
+_id *id)
+> +{
+> +=09struct legion_kbd *kbd;
+> +=09u8 compat =3D 0;
+> +=09int ret;
+> +
+> +=09/*
+> +=09 * Keep the input devices hid-generic creates for this keyboard (whic=
+h
+> +=09 * sets the same quirk): without it the keyboard, its consumer keys a=
+nd
+> +=09 * its radio button would become one input device.
+> +=09 */
+> +=09hdev->quirks |=3D HID_QUIRK_INPUT_PER_APP;
+> +
+> +=09ret =3D hid_parse(hdev);
+> +=09if (ret)
+> +=09=09return ret;
+> +
+> +=09kbd =3D devm_kzalloc_obj(&hdev->dev, *kbd);
+> +=09if (!kbd)
+> +=09=09return -ENOMEM;
+> +
+> +=09/* Not on the stack: usbhid passes the buffer to the USB core for DMA=
+. */
+> +=09kbd->msg =3D devm_kzalloc(&hdev->dev, LEGION_REPORT_SIZE, GFP_KERNEL)=
+;
+> +=09if (!kbd->msg)
+> +=09=09return -ENOMEM;
+> +
+> +=09ret =3D devm_mutex_init(&hdev->dev, &kbd->lock);
+> +=09if (ret)
+> +=09=09return ret;
+> +
+> +=09kbd->hdev =3D hdev;
+> +=09kbd->led.max_brightness =3D LEGION_MAX_BRIGHTNESS;
+> +
+> +=09ret =3D hid_hw_start(hdev, HID_CONNECT_DEFAULT);
+> +=09if (ret)
+> +=09=09return ret;
+> +
+> +=09/* Keep the interrupt endpoint polled so hotkey reports always arrive=
+. */
+> +=09ret =3D hid_hw_open(hdev);
+> +=09if (ret) {
+> +=09=09hid_hw_stop(hdev);
+> +=09=09return ret;
+> +=09}
+> +
+> +=09ret =3D devm_add_action_or_reset(&hdev->dev, legion_stop, hdev);
+> +=09if (ret)
+> +=09=09return ret;
+> +
+> +=09scoped_guard(mutex, &kbd->lock) {
+> +=09=09ret =3D legion_simple_command(kbd, LEGION_OP_GET_COMPATIBILITY, 0,
+> +=09=09=09=09=09    &compat);
+> +=09=09if (!ret && !compat)
+> +=09=09=09ret =3D legion_read_level(kbd);
+> +=09}
+> +
+> +=09if (ret < 0)
+> +=09=09return ret;
+> +=09if (compat) {
+> +=09=09hid_dbg(hdev, "backlight not on this controller (0x%02x)\n", compa=
+t);
 
--> #10 (btrfs-tree-01){++++}-{4:4}:
-       down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
-       btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
-       btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
-       btrfs_read_lock_root_node+0x3f/0xd0 fs/btrfs/locking.c:267
-       btrfs_search_slot_get_root fs/btrfs/ctree.c:1740 [inline]
-       btrfs_search_slot+0x66c/0x2d20 fs/btrfs/ctree.c:2070
-       btrfs_lookup_file_extent+0xe6/0x140 fs/btrfs/file-item.c:265
-       btrfs_drop_extents+0x444/0x29b0 fs/btrfs/file.c:170
-       __cow_file_range_inline+0x270/0x1000 fs/btrfs/inode.c:638
-       run_delalloc_inline fs/btrfs/inode.c:2354 [inline]
-       btrfs_run_delalloc_range+0x1932/0x1e80 fs/btrfs/inode.c:2410
-       writepage_delalloc+0x10a4/0x1c60 fs/btrfs/extent_io.c:1685
-       extent_writepage fs/btrfs/extent_io.c:2081 [inline]
-       extent_write_cache_pages fs/btrfs/extent_io.c:2834 [inline]
-       btrfs_writepages+0x15df/0x2830 fs/btrfs/extent_io.c:2965
-       do_writepages+0x338/0x560 mm/page-writeback.c:2562
-       filemap_writeback mm/filemap.c:386 [inline]
-       filemap_fdatawrite_range+0x1ef/0x2f0 mm/filemap.c:411
-       btrfs_fdatawrite_range+0x54/0xf0 fs/btrfs/file.c:3872
-       btrfs_wait_ordered_range+0x59/0x260 fs/btrfs/ordered-data.c:910
-       btrfs_fallocate+0xbc8/0x1df0 fs/btrfs/file.c:3162
-       vfs_fallocate+0x65a/0x7e0 fs/open.c:338
-       ksys_fallocate fs/open.c:362 [inline]
-       __do_sys_fallocate fs/open.c:367 [inline]
-       __se_sys_fallocate fs/open.c:365 [inline]
-       __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+controller does not own keyboard backlight (compat level: 0x%02x)\n
 
--> #9 (btrfs_trans_num_extwriters){++++}-{0:0}:
-       join_transaction+0x180/0x1030 fs/btrfs/transaction.c:346
-       start_transaction+0x731/0x1830 fs/btrfs/transaction.c:753
-       btrfs_dirty_inode+0x9f/0x190 fs/btrfs/inode.c:6386
-       file_update_time_flags+0x285/0x440 fs/inode.c:2502
-       btrfs_fallocate+0x79a/0x1df0 fs/btrfs/file.c:3126
-       vfs_fallocate+0x65a/0x7e0 fs/open.c:338
-       ksys_fallocate fs/open.c:362 [inline]
-       __do_sys_fallocate fs/open.c:367 [inline]
-       __se_sys_fallocate fs/open.c:365 [inline]
-       __x64_sys_fallocate+0xbf/0x110 fs/open.c:365
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> +=09=09return 0;
+> +=09}
+> +=09atomic_set(&kbd->level, ret);
+> +
+> +=09kbd->led.name =3D ":kbd_backlight";
 
--> #8 (btrfs_trans_num_writers){++++}-{0:0}:
-       __lock_release kernel/locking/lockdep.c:5627 [inline]
-       lock_release+0x1a3/0x3c0 kernel/locking/lockdep.c:5964
-       percpu_up_read include/linux/percpu-rwsem.h:114 [inline]
-       __sb_end_write include/linux/fs/super.h:14 [inline]
-       sb_end_intwrite+0x26/0x190 include/linux/fs/super.h:101
-       __btrfs_end_transaction+0x237/0x640 fs/btrfs/transaction.c:1124
-       btrfs_dirty_inode+0x14c/0x190 fs/btrfs/inode.c:6400
-       touch_atime+0x2f8/0x670 fs/inode.c:2347
-       file_accessed include/linux/fs.h:2286 [inline]
-       btrfs_file_mmap_prepare+0x172/0x1f0 fs/btrfs/file.c:2010
-       vfs_mmap_prepare include/linux/fs.h:2076 [inline]
-       call_mmap_prepare mm/vma.c:2986 [inline]
-       __mmap_region mm/vma.c:3103 [inline]
-       mmap_region+0x1191/0x2820 mm/vma.c:3201
-       do_mmap+0xe0a/0x1300 mm/mmap.c:573
-       vm_mmap_pgoff+0x27a/0x520 mm/util.c:581
-       ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Please use input*::kbd_backlight.
 
--> #7 (&mm->mmap_lock){++++}-{4:4}:
-       __might_fault+0xcb/0x130 mm/memory.c:7607
-       _copy_from_iter+0x100/0x1680 lib/iov_iter.c:271
-       copy_from_iter include/linux/uio.h:236 [inline]
-       copy_from_iter_full include/linux/uio.h:253 [inline]
-       skb_do_copy_data_nocache include/net/sock.h:2345 [inline]
-       skb_copy_to_page_nocache include/net/sock.h:2371 [inline]
-       tcp_sendmsg_locked+0x244e/0x57c0 net/ipv4/tcp.c:1324
-       tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1467
-       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:801
-       __sock_sendmsg net/socket.c:818 [inline]
-       sock_write_iter+0x2de/0x3e0 net/socket.c:1269
-       new_sync_write fs/read_write.c:575 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:667
-       ksys_write+0x150/0x270 fs/read_write.c:719
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Generally you can check input devices by either adding an
+input_configured() callback or iterating though hdev->inputs, then you
+can consult hidinput->application to determine which input device is the
+keyboard. The input* name can be collected using
+dev_name(&hidinput->input_dev).
 
--> #6 (sk_lock-AF_INET){+.+.}-{0:0}:
-       lock_sock_nested+0x41/0x100 net/core/sock.c:3909
-       lock_sock include/net/sock.h:1717 [inline]
-       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
-       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
-       recv_work+0x1d14/0x1e30 drivers/block/nbd.c:1030
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Other than these issues, I believe we've been on the right path.
 
--> #5 (&nsock->tx_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
-       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Thanks,
+Rong
 
--> #4 (&cmd->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
-       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
-       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
-       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
-       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
-       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
-       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
-       process_one_work kernel/workqueue.c:3497 [inline]
-       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
-       kthread+0x38b/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #3 (set->srcu){.+.+}-{0:0}:
-       srcu_lock_sync include/linux/srcu.h:261 [inline]
-       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
-       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
-       elevator_change+0x2fa/0x480 block/elevator.c:681
-       elevator_set_default+0x375/0x440 block/elevator.c:754
-       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
-       __add_disk+0x6b8/0xdb0 block/genhd.c:531
-       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #2 (&q->elevator_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       elevator_change+0x1af/0x480 block/elevator.c:679
-       elv_iosched_store+0x50e/0x630 block/elevator.c:831
-       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
-       kernfs_fop_write_iter+0x3a4/0x540 fs/kernfs/file.c:345
-       iter_file_splice_write+0x9f9/0x11c0 fs/splice.c:660
-       do_splice_from fs/splice.c:863 [inline]
-       direct_splice_actor+0x101/0x160 fs/splice.c:1114
-       splice_direct_to_actor+0x57b/0xcb0 fs/splice.c:1023
-       do_splice_direct_actor fs/splice.c:1157 [inline]
-       do_splice_direct+0x195/0x290 fs/splice.c:1183
-       do_sendfile+0x52e/0x7c0 fs/read_write.c:1351
-       __do_sys_sendfile64 fs/read_write.c:1412 [inline]
-       __se_sys_sendfile64+0x144/0x1a0 fs/read_write.c:1398
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&q->q_usage_counter(io)#17){++++}-{0:0}:
-       bio_queue_enter block/blk.h:95 [inline]
-       blk_mq_submit_bio+0x7c6/0x2eb0 block/blk-mq.c:3149
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       btrfs_submit_chunk fs/btrfs/bio.c:823 [inline]
-       btrfs_submit_bbio+0x132d/0x1ee0 fs/btrfs/bio.c:882
-       read_extent_buffer_pages_nowait+0x747/0x860 fs/btrfs/extent_io.c:4381
-       read_extent_buffer_pages+0x22/0x100 fs/btrfs/extent_io.c:4390
-       btrfs_read_extent_buffer+0x9d/0x730 fs/btrfs/disk-io.c:236
-       read_block_for_search+0x67e/0xa40 fs/btrfs/ctree.c:1569
-       btrfs_search_slot+0x147a/0x2d20 fs/btrfs/ctree.c:2198
-       btrfs_init_root_free_objectid+0xf5/0x290 fs/btrfs/disk-io.c:5058
-       btrfs_init_fs_root+0x204/0x3b0 fs/btrfs/disk-io.c:1114
-       btrfs_get_root_ref+0x3c8/0x890 fs/btrfs/disk-io.c:1365
-       btrfs_get_fs_root fs/btrfs/disk-io.c:1417 [inline]
-       open_ctree+0x2d07/0x4140 fs/btrfs/disk-io.c:3805
-       btrfs_fill_super fs/btrfs/super.c:971 [inline]
-       btrfs_get_tree_super fs/btrfs/super.c:1956 [inline]
-       btrfs_get_tree_subvol fs/btrfs/super.c:2099 [inline]
-       btrfs_get_tree+0x10cf/0x1a00 fs/btrfs/super.c:2133
-       vfs_get_tree+0x92/0x2a0 fs/super.c:1881
-       fc_mount fs/namespace.c:1282 [inline]
-       do_new_mount_fc fs/namespace.c:3910 [inline]
-       do_new_mount+0x325/0xb00 fs/namespace.c:3986
-       do_mount fs/namespace.c:4350 [inline]
-       __do_sys_mount fs/namespace.c:4563 [inline]
-       __se_sys_mount+0x31d/0x420 fs/namespace.c:4540
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (btrfs-tree-00){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
-       btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
-       btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
-       btrfs_search_slot+0x15e1/0x2d20 fs/btrfs/ctree.c:2224
-       btrfs_lookup_match_dir fs/btrfs/dir-item.c:196 [inline]
-       btrfs_lookup_dir_item+0x154/0x280 fs/btrfs/dir-item.c:234
-       btrfs_inode_by_name fs/btrfs/inode.c:5726 [inline]
-       btrfs_lookup_dentry+0x269/0x1390 fs/btrfs/inode.c:6018
-       btrfs_lookup+0x1d/0x40 fs/btrfs/inode.c:6091
-       lookup_open+0xa54/0x1ae0 fs/namei.c:4536
-       open_last_lookups fs/namei.c:4774 [inline]
-       path_openat+0x70c/0x20f0 fs/namei.c:5013
-       do_file_open+0x23e/0x4a0 fs/namei.c:5045
-       do_sys_openat2+0x115/0x200 fs/open.c:1443
-       do_sys_open fs/open.c:1449 [inline]
-       __do_sys_openat fs/open.c:1465 [inline]
-       __se_sys_openat fs/open.c:1460 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1460
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  btrfs-tree-00 --> btrfs_trans_num_extwriters --> btrfs-tree-01
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(btrfs-tree-01);
-                               lock(btrfs_trans_num_extwriters);
-                               lock(btrfs-tree-01);
-  rlock(btrfs-tree-00);
-
- *** DEADLOCK ***
-
-locks held by syz.8.6633/27696: 4, on CPU#1:
- #0: ffff8880845de478 (sb_writers#14){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 fs/namespace.c:531
- #1: ffff888053a7a610 (&type->i_mutex_dir_key#11){++++}-{4:4}, at: inode_lock_shared include/linux/fs.h:1042 [inline]
- #1: ffff888053a7a610 (&type->i_mutex_dir_key#11){++++}-{4:4}, at: lookup_open+0x221/0x1ae0 fs/namei.c:4466
- #2: ffff888077541ca0 (DCACHE_PAR_LOOKUP#17){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #2: ffff888077541ca0 (DCACHE_PAR_LOOKUP#17){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #2: ffff888077541ca0 (DCACHE_PAR_LOOKUP#17){+.+.}-{0:0}, at: __d_alloc_parallel+0x39e/0x1700 fs/dcache.c:2919
- #3: ffff888084795360 (btrfs-tree-01){++++}-{4:4}, at: btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 27696 Comm: syz.8.6633 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- down_read_nested+0x47/0x320 kernel/locking/rwsem.c:1709
- btrfs_tree_read_lock_nested+0x45/0x250 fs/btrfs/locking.c:146
- btrfs_tree_read_lock fs/btrfs/locking.h:188 [inline]
- btrfs_search_slot+0x15e1/0x2d20 fs/btrfs/ctree.c:2224
- btrfs_lookup_match_dir fs/btrfs/dir-item.c:196 [inline]
- btrfs_lookup_dir_item+0x154/0x280 fs/btrfs/dir-item.c:234
- btrfs_inode_by_name fs/btrfs/inode.c:5726 [inline]
- btrfs_lookup_dentry+0x269/0x1390 fs/btrfs/inode.c:6018
- btrfs_lookup+0x1d/0x40 fs/btrfs/inode.c:6091
- lookup_open+0xa54/0x1ae0 fs/namei.c:4536
- open_last_lookups fs/namei.c:4774 [inline]
- path_openat+0x70c/0x20f0 fs/namei.c:5013
- do_file_open+0x23e/0x4a0 fs/namei.c:5045
- do_sys_openat2+0x115/0x200 fs/open.c:1443
- do_sys_open fs/open.c:1449 [inline]
- __do_sys_openat fs/open.c:1465 [inline]
- __se_sys_openat fs/open.c:1460 [inline]
- __x64_sys_openat+0x138/0x170 fs/open.c:1460
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f2fae9a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f2faf7d3028 EFLAGS: 00000246 ORIG_RAX: 0000000000000101
-RAX: ffffffffffffffda RBX: 00007f2faec35fa0 RCX: 00007f2fae9a9c99
-RDX: 0000000000000002 RSI: 000020000000de80 RDI: ffffffffffffff9c
-RBP: 00007f2faea3b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f2faec36038 R14: 00007f2faec35fa0 R15: 00007ffdd78f3be8
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+> +=09kbd->led.brightness_set_blocking =3D legion_brightness_set;
+> +=09kbd->led.brightness_get =3D legion_brightness_get;
+> +=09kbd->led.flags =3D LED_RETAIN_AT_SHUTDOWN | LED_BRIGHT_HW_CHANGED;
+> +
+> +=09ret =3D devm_led_classdev_register(&hdev->dev, &kbd->led);
+> +=09if (ret)
+> +=09=09return ret;
+> +
+> +=09hid_set_drvdata(hdev, kbd);
+> +=09return 0;
+> +}
+> +
+> +static void legion_remove(struct hid_device *hdev)
+> +{
+> +=09/*
+> +=09 * Done via devm, the LED first. Without .remove, hid-core would stop
+> +=09 * the device before releasing devm resources: before the LED is gone=
+,
+> +=09 * and twice.
+> +=09 */
+> +}
+> +
+> +static const struct hid_device_id legion_devices[] =3D {
+> +=09{ HID_USB_DEVICE(USB_VENDOR_ID_ITE, USB_DEVICE_ID_ITE_LENOVO_LEGION_G=
+EN10_KBD) },
+> +=09{ }
+> +};
+> +MODULE_DEVICE_TABLE(hid, legion_devices);
+> +
+> +static struct hid_driver legion_driver =3D {
+> +=09.name =3D "hid-lenovo-legion",
+> +=09.id_table =3D legion_devices,
+> +=09.probe =3D legion_probe,
+> +=09.remove =3D legion_remove,
+> +=09.raw_event =3D legion_raw_event,
+> +};
+> +module_hid_driver(legion_driver);
+> +
+> +MODULE_AUTHOR("Ciro Pedrini <ciro.pedrini@gmail.com>");
+> +MODULE_DESCRIPTION("Keyboard backlight of Lenovo Legion laptops");
+> +MODULE_LICENSE("GPL");
+>=20
+> ---
+> base-commit: f09fec5a32d43dd3f9e32d531d05422a9f6191d0
+> change-id: 20261109-legion-lighting-rfc-dc32165df52d
+>=20
+> Best regards,
