@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.95.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246253;
-	b=i40MUwjjT9Xf9lgivaGlfT0YIo9esjau5TrjLZcXOf+stmn+ObSGjsnospjLHgm8n6JL
-	 mKRqiL+MjzNOSFMNz9nCXR+y1U2cdpc8WjoGwJkJeyfkh/b5wZJJ3qeKzWl8KmYU97pNq
-	 +H2cmSKN4y4nlNNcuFoJFn3yJoGDYwUpdY1/c3DxyWsrruTrXRW/ngk8U2iPC95zeWu4A
-	 RFkycgAqRfsQkmVPtjKWb344uL4ho91zLtwfAVTXeJhcAIUJ/ytBVEWLzH85FY3QOhTM4
-	 L1EiYMbliaZW9VzFWfTprbssWbGHagw8ro1iwxpeSgqYcKe8pxs7ZP8S7HPz0Zbs+Cw==
+	t=1796246349;
+	b=jiJSQDYJEZIOgwCUv6Gsus/dOgul6tjjytljiRVmGPvpipZ0v/jbJb5BTkwK5CdfcfqR
+	 bGUZGHTndwY8b2AjxJAE0fUbXuWMpbXMMyXsHoraggmnEjVp25UnUIL8GmDVo1WT+f3Rx
+	 RbmYSA9lQ58uM5YBjYGRjzo38NBJS0QoJfD3mv0u3Bi5V9935ZEVevTJoNGD0ZF0G6Hz5
+	 1gRiH4GRhIP1CznQPabvlaczICmZ67ebmTHDs2aJsyd0wki8yYqY6fYVXLiEYrZg8jLsG
+	 7FUhRjkIVQJ3CVw/z+boho0wd7Pw1qyCfQywpV0HQgGXpLuL5/7AcBrMnSgXKf5n5Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246253;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=QxvUUYQucckn8IJIdrZFbLObtoYo1CmNf5jl9/Uontw=;
-	b=FBSltg75CB+U7eVd34v8EQQfhchNSBS6sXzrjT2UuchUbqeRXlQdaAgjhsmNxqGKaIfQ
-	 77yfZ8QLqgH1VEhn5g9Da70Qytvi8i0X55zdpwA8uoRkuM8V1AehbN2ATlRBjkb1ZKRjg
-	 qNPDE8kyfh+L5Zk8BOnKHzX37pIP33TVBrCDKjTZFoS7eXiUPy0V3t84huHWjrbkbtRjN
-	 ScfR6j6axYpm7kFdbTT9N+2n4GJhkDFipdfDwSdxXnUqU4V4AP2rar9uCY2AVLbfjS77c
-	 5Q0JDEUFDku9TkXCkGLZlS0B57hnXhw6wRUe+2p3/kXg9VPhEqSu3JJ/G7Dp+OJMftg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246349;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-FB-Internal:Content-Type:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=/hzoj4LEBufoKIk0fu91GgIC2AGw4trs+6qcuFbjmK4=;
+	b=jcXRBKecrOCt4fdjp4vFO2XsoyZzmcKBq4B2CM0FFNQD5FFG1rxoGNSnkQzLNo+DRU7A
+	 NIRTh0BSM9lA9ekraqKXdi5ImMXPwg8I6c90Ug/CANurFMefYUzsFn2a4QsYdDeADoJaC
+	 m5me1tJPFHT2BRAPIyrZCdCqk0nJaaaG7KigHoQ8Ckzj/EJTMrCwdWbdrUEDHC+yVrD41
+	 ctA7/hYJW9VUbvtGE/dPq2ce2sI+UaJZG8XJ1k93577kYlXiepEG7wqcX58a6hC3Bzgy8
+	 8ktBM7GDaoO4q0UQxEvzYG+ERb0M4hUxo0ixOgd98ua5Cjlf8qWrDL/IiGiZdC5QmDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolda2000.com;
-	spf=none smtp.mailfrom=dolda2000.com;
-	dkim=pass header.d=dolda2000.com header.i=@dolda2000.com header.a=rsa-sha256 header.s=dolda header.b=xvATvg6a;
-	arc=none smtp.remote-ip=46.4.95.116
-Received: from ansgar.seatribe.se (ansgar.seatribe.se [46.4.95.116])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=VWr6J7LZ;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9101606A322;
-	Wed,  2 Dec 2026 21:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9101606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolda2000.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dolda2000.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14177606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14177606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolda2000.com header.i=@dolda2000.com header.a=rsa-sha256 header.s=dolda header.b=xvATvg6a
-Received: from [2001:9b1:40cc:0:ffff:e9ff:2d3f:febd] (helo=nerv.dolda2000.com)
-	by ansgar.seatribe.se with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <fredrik@dolda2000.com>)
-	id 1xYrhb-0003Su-2X;
-	Wed, 02 Dec 2026 22:17:23 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=dolda2000.com;
-	s=dolda; t=1796246243;
-	bh=JOTsNZpmpiqC7DHe5Wwo7a4EHsek0kmvoVZdaXOkWTU=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References:From;
-	b=xvATvg6a9zxLksawa67FypgYDnCBWddlexnL26UuDyza1fX2pXgfLpxnnXmk/WgEP
-	 S5YlYEkDMDc2mm99Fy1bgd2BGyngYYhus1IBdKE3s2+TLVOECDM6e8NWXhgTrag+E0
-	 GbN69OJ3B9WpzAAvqh3MgSDg6osu3/4spFYHYhDMOUywhFgmP4+P+Z8Dz8of2G0hRW
-	 0GeKX4N6oK4V7+gbhcNNzAMMp1rC+psrvdZb7u53LHOZC+e+ICrhuHFzXuVDohm83r
-	 UmGBvS600vzAYZfRiu4S7kBs+J+qhnxknOWwE4frwpWC/l5KCOaBcX3raSkfMTVMnB
-	 4nY+zQ+KRkx0Q==
-Received: from shack.dolda2000.com (shack.dolda2000.com [192.168.1.187])
-	(authenticated bits=0)
-	by nerv.dolda2000.com (8.18.1/8.18.1/Debian-6) with ESMTPSA id 6B2LHMWq015522
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 2 Dec 2026 22:17:22 +0100
-Date: Wed, 2 Dec 2026 22:17:22 +0100 (CET)
-From: Fredrik Tolf <fredrik@dolda2000.com>
-To: Chuck Lever <cel@kernel.org>
-cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] SUNRPC: Make svcauth_gss sequence-number window size
- tunable
-In-Reply-To: <4d7ef5ff-5e24-4f9e-b904-16e5cc3251a2@app.fastmail.com>
-Message-ID: <0a5d15b2-6dd4-d759-4a96-fb6722b16a4d@dolda2000.com>
-References: <20261123005648.29562-1-fredrik@dolda2000.com> <9f8f700f-a10f-4aff-a385-4300c8164f1b@app.fastmail.com> <a09eb43b-3078-d6e8-1529-8aee1eb302b0@dolda2000.com> <4d7ef5ff-5e24-4f9e-b904-16e5cc3251a2@app.fastmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=VWr6J7LZ
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LG3YY3243301
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 13:19:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=/hzoj4LEB
+	ufoKIk0fu91GgIC2AGw4trs+6qcuFbjmK4=; b=VWr6J7LZpX0RBy6L1Yiw0VWwC
+	eJqkQrd0tRUsiui3oIjgKrohR2tvjCrUQIX4kiklx91NZi10w1t2o5t9MJkDMS7Y
+	K7E0FoSdF0UbPGC9RfEXTsfJOC7mGfdWSfeB13Zgy1M7AZZzmUXu0X3ASg0U/OEj
+	mz61wgfyuniYQtwdT2JR3FH4TKqo9rJGgGre9fWIsAzeCJIXlagA2NgT69EW5ZAw
+	vi9n7PlF4Ez6Ol03ZcV/pcWhd+xvHkIE3V1F8je3CK4oDSY78gk2WJJlJ318jc9K
+	i758Xzx4FyrZAhPEyGty7PooxkRTmeZIcts/fD0Qa66bFMNVa8MgNDCEzQ2Jw==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja3802hyt-12
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:19:07 -0800 (PST)
+Received: from twshared36151.31.frc3.facebook.com (2620:10d:c0a8:fe::f072) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Wed, 2 Dec 2026 21:19:03 +0000
+Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
+	id E9F7D2FEC66F9; Wed,  2 Dec 2026 13:16:14 -0800 (PST)
+From: Keith Busch <kbusch@meta.com>
+To: <tglx@kernel.org>, <bhelgaas@google.com>
+CC: <maz@kernel.org>, <lrizzo@google.com>, <hch@lst.de>,
+        <changfengnan@bytedance.com>, <namjain@linux.microsoft.com>,
+        <linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
+        <linux-nvme@lists.infradead.org>, Keith Busch <kbusch@kernel.org>
+Subject: [PATCHv4 0/3] genirq, PCI/MSI: mask without flushing
+Date: Wed, 2 Dec 2026 13:16:08 -0800
+Message-ID: <20261202211611.1523977-1-kbusch@meta.com>
+X-Mailer: git-send-email 2.52.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,89 +77,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-FB-Internal: Safe
+Content-Type: text/plain
+X-Proofpoint-ORIG-GUID: M6aDx5uJIZIzfbiUYEb92pCyx1ue_Err
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX6ijjfqYbn1uJ
+ MIiyfb482W4GRFKhBBUATE+DJ+sYGe0Ogk3azcvSAynqrExk4KMino5qXxF3s/dPKzk7EjxVTlM
+ AJ0AlQjUNqM4xyF49l91sCt5qVxgvjoOP5b4Xl0yLa/dKp1Zz6wKqW/jx7DLxcDM+GMfMwuZTTD
+ PbnpA31jAeSGDziAI6Xmo70FYMRjG6fpGoYXvs4FqTY6qKA45pQ/HkpP9TBf+q+0q7TyCmS9p4n
+ 1Ytlq4GhwTD3p3SEde3QBveInwQYrFhlQiGLJa2V2pKVLIq9MI0+9Trv6tHrySlLwdPTAhzoXw2
+ uQZanLu6Vb3jCCg+oU6NbP4t800GsX5Q6JEDTrCMx5PrNz8it52Jn0vpK+lZ8Zjm2HgY1coq4X7
+ 19ylFlVnrzLE4SRl+Yfo0kvIS4A5eY9DchA9Btkviz0HsL/1ZOB7gH3Z8bbbGcv5CpAsz/iSZGf
+ BwLDjjgcTlhKdivY7gQ==
+X-Proofpoint-GUID: M6aDx5uJIZIzfbiUYEb92pCyx1ue_Err
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX9hAEHlp+alRC
+ osKQhFjGiBZ2uSOUNVktOmLCkPp+6+EIfrWUF0Zvarpk8e8m27tWdQEivm0AhX9ZxyHujSQOh7g
+ /zjDFFu2TnHJqQ9pKDBa2e2HNaRiC+E=
+X-Authority-Analysis: v=2.4 cv=ELWTQFZC c=1 sm=1 tr=0 ts=6b108b4b cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8
+ a=TAX1gFrxjG5BdyIcG9sA:9 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 
-On Wed, 2 Dec 2026, Chuck Lever wrote:
-> I've made some time to investigate the issue again.
+From: Keith Busch <kbusch@kernel.org>
 
-Thank you!
+This adds a new irq api, disable_irq_noflush(), backed by an optional
+irq_chip irq_mask_noflush() callback, and implemented for PCI MSI-X. It
+writes the mask without reading back, and is for callers where an extra
+interrupt after returning is harmless compared to the added latency of
+flushing the masking write to the device.
 
-> There are some things that make this much worse: an underpowered NFS 
-> server [..]
+There are no users in this series; the hybrid irq/polling work from nvme
+is expected to use it when switching between MSI-X interrupts and
+polling, so these are posted separately as prep patches that are
+hopefully generally useful.
 
-I do think that is my specific case -- I just have a home server for misc 
-tasks, including but not limited to NFS, running on an old Haswell 
-dual-core Pentium, and I've already speculated that what caused this to 
-start happening to me on the regular was that I upgraded my main desktop 
-system that I'm using to more powerful hardware, so that the performance 
-disparity between the client and the server has grown.
+Previous version:
 
-I imagine this to be a pretty common case, though -- a somewhat 
-high-powered desktop system with some spare hardware lying around for a 
-NAS seems to be a thing people do. Perhaps the less common thing about my 
-setup is using Kerberos authentication, but nevertheless. Anyway...
+  https://lore.kernel.org/lkml/20261106173448.34794-1-kbusch@meta.com/
 
-> (What confused me about your original suggestion was "sunrpc" and 
-> "scheduling" in the same sentence: here, it's the kernel's scheduler 
-> that chooses which nfsd thread to awaken).
+Changes since v3:
 
-Yes; just to be clear, what I meant was just the specific way that work on 
-sunrpc requests is scheduled, which I realize is currently left entirely 
-to the general kernel scheduler, which indeed is my main point, that there 
-are no NFS/sunrpc-specific scheduling constraints on incoming requests.
+ - Split the MSI-X flush into pci_msix_write_vector_ctrl_and_flush()
+   so pci_msix_mask() and pci_msix_mask_noflush() differ only in the
+   write helper they use (Thomas)
 
-At risk of repeating myself, I'm not really that deeply familiar with 
-NFS/sunrpc, normally just being a somewhat casual (but long-time) home 
-user of them, but as far as my current analysis goes, I think one of the 
-following is the proper root-cause fix. I'd like to preface them all, 
-however, by re-emphasizing that I think the core weirdness of the protocol 
-is the way that the GSS authentication uses a seqno window, which seems 
-primarily intended for out-of-order handling under a UDP scenario, where 
-authentication failures can be treated the same as simple packet loss, and 
-that that whole scenario becomes pretty weird on TCP, where the transport 
-layer is supposed to handle integrity and retransmission -- I mean, 
-arguably, the sequence numbers could just as well be entirely implicit 
-over TCP. With that out of the way:
+Keith Busch (3):
+  genirq: Add disable_irq_noflush()
+  PCI/MSI: Add pci_msix_write_vector_ctrl_and_flush()
+  PCI/MSI: Implement irq_mask_noflush() for MSI-X
 
-  * I don't know if this is congruent with the protocol specifications, but
-    if requests over TCP could be treated as "lost in transport" just as
-    they are over UDP and retransmitted by the client on time-out or such,
-    that should make transient authentication failures work just as well as
-    they would over UDP.
+ drivers/irqchip/irq-msi-lib.c |  1 +
+ drivers/pci/msi/irqdomain.c   |  6 ++++++
+ drivers/pci/msi/msi.h         | 21 ++++++++++++++++-----
+ include/linux/interrupt.h     |  1 +
+ include/linux/irq.h           |  3 +++
+ kernel/irq/chip.c             | 31 +++++++++++++++++++++++++++++++
+ kernel/irq/internals.h        |  1 +
+ kernel/irq/manage.c           | 21 +++++++++++++++++++++
+ 8 files changed, 80 insertions(+), 5 deletions(-)
 
-  * If it is not congruent, then I believe the only "correct" fix is to
-    serialize authentication checks with the TCP request order. One way to
-    do this would be to do the authentication checks when requests are
-    decoded from the transport instead of when they are processed.
-    Naturally, this would make the auth checks single-threaded, which might
-    not be optimal, but I also imagine they take so much less time than the
-    actual processing that it might not be an issue. I haven't profiled it
-    though, so I wouldn't actually know.
+--=20
+2.52.1
 
-    I imagine the main issue with this solution is that the authentication
-    mechanism itself needs to gain access to (poternially partially
-    decoded) requests as they are dequeued from the transport instead of at
-    the processing stage, but I'm not familiar enough with the sunrpc
-    servicing code to know whether this is a major issue/rewrite. Arguably,
-    however, as you stated, GSS authentication *has* an intrinsic ordering
-    constraint and therefore *needs* this, so it might be what it is.
-
-  * If the lack of parallelism *is* an issue, then the solution I would
-    consider would be to use some sort of locking on the struct
-    gss_svc_seq_data, so that auth checks that need to progress the window
-    cannot proceed until prior requests have all been authenticated. That
-    would delay/serialize further processing of *some* requests, of course,
-    but unlike the prior suggestion, that would be the exception rather
-    than the rule.
-
-    Perhaps, depending on the structure of the current code, this may also
-    be easier to implement than serializing all authencation, given that
-    requests could be identified as prior or subsequent based on some
-    counter that could be set cheaply when dequeuing them from the
-    transport, rather than needing to be partially decoded to get to the
-    actual GSS sequence number.
-
-Is any of this reasonable?
-
---
-Fredrik Tolf
