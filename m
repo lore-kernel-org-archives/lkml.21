@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196292;
-	b=EbCvHA0I1pqU9zQ9p9yS9BUKBScBF6+ILTg7Ti5GVqiOglkdKgGAOY6KtBzu+7PQQv7O
-	 lqPbmyTQ/YL2osuaJXESplI22jd50rGpi6bj8EfAsMlUtu5gr/GfHgsGZhlPBm8d0tlhk
-	 zzL7n4ZoROvgkXs1JxeCBP9CrrRdAnOeM8DcJilcpnp4vZz9vPwvsRjZk9hiAfCU6SqvQ
-	 wrFqVyoO3yRrmPgkgYJ1ofD8ztenqvv8SvnBDO8F+5nhuQLsSHPQb6NTKzvXiOCCAuK9J
-	 q65CvP//RmaK2DlGaAkFKfO/ap4LKkvV1RdMjpTyVmT8oEWHrQS2KKqCLUFMB+xgg+g==
+	t=1796196354;
+	b=28J0Cy8TKDatPaPKawwT7+qY1EUcnzQT2Sd/2eyiUWpeJmjm/Gnsp95bXec8eZDlKjYf
+	 wTaCPZoywA2RmZsIWVG7AL4yvG9DCJpcL2yCj87g7YPdE4mWedx2C2UlAMLPTE21p7bRy
+	 5T6RNeG2kvfh9G8dEt8Bx8hpT5ygSq8jiqKvIP88riMZf5mLocRSq1hvJ62CgDk4/rSE2
+	 OrMjYeJ8/xwkgq46w4cytVEDovRjOAid+dJVlFZ+lrzqcVxzXYwpyJebuChnqG7NITdK+
+	 rpQDUJYrrWw+mg0JmNzIBmkui7eFlQqPzLwmjgX7IpV5GAUpjCDQsTC8pjqaLtjkQQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-	b=3MC0XCMMwcxKtq+B0AXRvxZM8xu4v+78kDFpU8wiePAyk2p98xhWHulLfRHRcp7vQjr7
-	 24tuzo495ydihkBSrj0iXb6GsFW+y7hItXXG8XN2op5HhwDZMOcr3lurajYf/Cm1LgrFl
-	 pNQw9tRpv6tE2y2AfNUmfKaFo3ePlQMrYdU5um05QbZcU7dnbH+qe8FxosZv9SznCY54r
-	 S6e+qbXHbraqwj/3awZDjWMZ1nDpkPzjO7q5WlApSxPSmQ011DIr24J6sdoicVdyyHpDH
-	 tZyngXpv8asutA0sm+m9HDmois6PTZ0IKiWNcOWv8kthd41U5e7BsH/3jma43ThW86Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196354;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z1U2ElfaiNZlHr+0SdOwaJKV21dTTczRz7ghsbt7HDM=;
+	b=OcLhjoFtPqxMWnqPN8CChxvyJcPpotdWJGQJ+paGvk+dPKJKxlvenHlOT+fokBM7MbTE
+	 ROHbgT3x3dsCaYq987tGWpsImDz4jwm6TqPgR0YOCBb8RZIS8upo61aP/Z94625oGpM9O
+	 H81x2JKifNL5jGtzIubN6aNG163yRk0MN3HdodQfvzc4QpLD2W7aBDAZBAfAuK8NmvmSE
+	 HWyO4YIySnzMdRCJMB6tXEVNvDiJQqngfO3PS78ftz4EYpaRVVX3pBr08O4oq55JByzdO
+	 2bdmVS2RKKA+iN/kSrSx2J14xuI6APNN5pv3zyk0uUHljKsZK0GfHBrQVNTV3/EFNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZmwwtN5;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzC8mOaG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85C9606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60D5606A31A;
+	Wed,  2 Dec 2026 07:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZmwwtN5
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so9099850b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:24:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196291; x=1796801091; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=QZmwwtN5oYMEb7gLjoY57UAyF0eL7jXuMvG2zUURhTgPWtdU6fprDrrZrj4pRv04EE
-         Mm/OrKxNsNNWlpjIykqPshQ/mOHP0mXmndM6QQp6N5W1znw7deoX8gAkXnNZVNcVtKMQ
-         ER0CtUmaIZA6A3iC7UYwZ3Eb010jUFHQ3vVA8c3L2D9bPdT7vCn1WQhXZpCMPdICtLs9
-         3VtvAoCQxcW4kTAe5hU6sGkhNN6b7EUFtGzyNWsNuhlNemWpi//YSMbtEkG6GvJIfxex
-         JmuRDTh5c2eCWhppKChrWKcWcY5chUT9ewtRD4bAwH1NpIM+TM7ZuJnERki8cyo4K96m
-         FqsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196291; x=1796801091;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=x0XI9AWEdBKecT5PfMpISoS7VMOqP6fdTs379a9pzq0Lj/jCVKpYl1VFnqAqUaC2WX
-         DNq7Z7kMOcLW4Y+SDFqcnVsoRDBXSfNxl5iuliOIXmlLTL52d1W4o6rliM7V+ddIAfJm
-         1VeJH0llsWNip4aibj2MMBNok/J7+7IXMLTBXSyGRdHU+OkmBNHqiNfRjqVJpROjjkbI
-         zzo33QXtRlohWk0ijhkRxY6aT3FyLZofRMDkn4EPyk6Ncq3S/yChk8/9vXpnvvf3asFm
-         tC09evCZ5eKmYjeTGGw/PXB2K+7nadoYgI1sgnxLf03VUB7GojDLufs1wmcAPpbBQ3Cb
-         AsoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkyslTAAM7yoG9VQueLgswwr5zVeI+QwYd74VnarkQ8I99r0w4OeeysTvzNffbz6kHNN9wnahCls7BDO8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EvI/V2j1sOTexPO010x+tcCripqmSMZ7cqX1IbBOfr4ExcYeN
-	cJBRHxJrGEtxqS7Oc8eTih/HVxsCyImexdMTH9SFys2rvBzrlbfozfZe
-X-Gm-Gg: AZFdTZft1MhClavsn6KvCGln/19NDDYQZrrbyxDm6NE3P0vRWPRtZG7sq/vyWGfN1tQ
-	S/nICM4/WrGHSK4gl7s0KJSXZDxeLHVY+oPmPvIocNwunVjaDHKtz9HhBnSRmDC/nOMfgh4Nbdc
-	gT2ktrS9gvwMrXYrWnB5IO7HlPxSPS14hlF6w9XaSK/hgWhjLDCjtx5A4GSCHsq/w+ig8uG881D
-	6bu0UHYqO2dfE0xAqxPZJ2BS9/PBKRpjrpbLUxk5graEJy+AHWByXppDmWeMhggfo79LCR6/6Wy
-	o4FYThHcUbz3DScf9MG1ch8XPwwl2An49CDYz+4uoJc1i7NLKkv8bA/1KmHgxVi18/9aSPsZXx5
-	G2dhoctcPriCwGd5QCOkAhscr5JY8vG9cW83LfTvsHjfJHyjurQKfhq5Fgbu0dq9cPnyxIuEZGp
-	HmIXptOtZl/WHtLLjZ9qBYkQNoYEoVoG0tXxmVtt5JpJx/7F49r27gtQc/pugQM/A08OTFzq8sU
-	oBlNmc9xrzPWMkSzMRUlaNYeaF1iTGMcMDSHjFIA7Lve0I/F3793e+lWF4er6JhRr2exi9PlwU7
-	8ePd193c8u9P1mFzWm1FBF1fVpTGNJ606gEE7wGi5o6qqUwVPuZnco+DFb0OdWK8Qvs=
-X-Received: by 2002:a05:6a00:a01:b0:886:ac28:3bd0 with SMTP id d2e1a72fcca58-8c87ce3298bmr38220244b3a.40.1796196290873;
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21706602b3a.7.2026.12.01.23.24.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	syzbot@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: map a read past the end of the runlist as a hole
-Date: Wed,  2 Dec 2026 15:24:45 +0800
-Message-ID: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzC8mOaG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12E11F00893;
+	Wed,  2 Dec 2026 07:25:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796196354;
+	bh=Z1U2ElfaiNZlHr+0SdOwaJKV21dTTczRz7ghsbt7HDM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XzC8mOaGaLIlbHWiw2Kv5dvl6b5/xgknEP2gHOBC3eO5jPNTYcq69soJQerDRyB4W
+	 FojQtV6CW5HWCtuNa8siu0qJkfHXWt0NYaOk8TyEF3Z1X8y/U5oeSV6QPoqYA6/g0+
+	 MzjuoSY0zzbzDV+iq7JOyWIPiUZolggv/9ntJvbN/ZJugcyIjnqQ3SSFNqf1vD29Mq
+	 PDrZ8xhay3d1uaVZr7Apw5V1MDJ667yodB/XqWdkPYBZBISCdbie8IzwkHCMoyktg/
+	 EhE3qYC8Q9jf9aCqU3kJBYSYN/2JEQluLJbuK4nJMShU9d6QunewYiGRi7+m9EDTZ0
+	 WbC2rUlcyFOKg==
+Date: Tue, 1 Dec 2026 23:25:50 -0800
+From: Josh Poimboeuf <jpoimboe@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Bill Wendling <morbo@google.com>, 
+	Chuck Wolber <chuck@wolber.net>, Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, 
+	Marco Elver <elver@google.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>
+Subject: Re: [PATCH v3 11/19] objtool: Point the remaining coverage accesses
+ in noinstr code at a sink
+Message-ID: <aw_HdaWNvTi7Bn9M@jpoimboe>
+References: <20261125020603.3934222-1-sashal@kernel.org>
+ <20261125020603.3934222-12-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,70 +61,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261125020603.3934222-12-sashal@kernel.org>
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+On Tue, Nov 24, 2026 at 09:05:55PM -0500, Sasha Levin wrote:
+> Not every reference to a coverage counter in noinstr code is an update
+> that a NOP can replace. Clang's source-based code coverage may load
+> the address of one of several counters into a register and update the
+> counter through it:
+> 
+> 	movq	$__llvm_prf_cnts+0x20,%rax
+> 	...
+> 	lock incq (%rax)
+> 
+> and its MC/DC bitmap updates load the byte of the bitmap first, to test
+> the bit. The update at the end can be replaced by a NOP, the load can't:
+> 
+> 	movzbl	__llvm_prf_bits(%rdi),%ecx
+> 	btl	%esi,%ecx
+> 	jae	...
+> 	lock orb %r8b,__llvm_prf_bits(%rdi)
+> 
+> Clang's gcov, whose counter updates aren't atomic, loads a counter,
+> keeps it in a register across a loop and stores it back. Removing these
+> takes following the values through the registers.
+> 
+> Change where they point instead. Retarget the relocation of every such
+> access to a sink, a new .bss section that objtool adds to the object,
+> and leave the instructions as they are. The counters of every function
+> are mapped to the same place in the sink with their offsets kept, and
+> the sink has room for the largest of them on either side of that place,
+> so that an indexed access stays within it whether it is relative to the
+> start of its counters or to their end.
+> 
+> With the configuration of the previous patch, a kernel built with
+> Clang 22, source-based code coverage and MC/DC gets 3319 counter updates
+> in noinstr code replaced by NOPs and 229 accesses pointed at a sink of
+> 2048 bytes. With Clang's gcov that is 2020 and 177. GCC's atomic counter
+> updates don't need a sink.
+> 
+> Clang's gcov can also update a counter through its address in a
+> register, which it loads as an immediate. Such an address looks just
+> like the end of the object in front of the counter, so those are left
+> alone. The kernel above has none.
+> 
+> The sink is ordinary memory, and nothing keeps a data breakpoint away
+> from it yet.
+> 
+> Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
-holding the offset.  At or past the allocated size,
-ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
-so the rest of the run comes out negative and is returned as the length
-of the mapping:
+I think patch 10 isn't necessary; the patch 11 approach could be used
+universally.  But also even patch 11 is overly complicated and I suspect
+something like the below would be sufficient:
 
-  WARNING: fs/iomap/iter.c:39 at iomap_iter
-   iomap_readahead
-   ntfs_readahead
-   read_pages
-   page_cache_ra_unbounded
-   do_page_cache_ra
-   page_cache_ra_order
-   filemap_fault
-
-Readahead gets there when the file shrinks after the readahead window
-was sized from i_size.  "ntfs: trim the sizes after a short write"
-makes that easy to hit: a write that runs out of space is rolled back
-to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
-
-Map the range past the end of the runlist as a hole.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Tested-by: syzbot@syzkaller.appspotmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
-Found by syzbot ci on "ntfs: trim the sizes after a short write":
-https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
-
-Tested in a VM on ntfs-next 329758f9d73b with the reproducer's image,
-the reproducer's mmap() and write() in a loop of 30 runs: the WARNING
-fires within 12 runs without the patch, in 5 of 5 boots, and not in 4
-boots of 30 runs with it.  The read mapping of 19cc08c1a6a6, the base
-syzbot ci tested, has the same code.  fsx (buffered and O_DIRECT), mmap,
-partial O_DIRECT, insert/collapse range and the short write cases give
-the same results with and without the patch.  No lockdep or KASAN
-reports.
-
- fs/ntfs/iomap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8124c5f62700 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -248,7 +248,12 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 		return -EIO;
- 	}
+diff --git a/kernel/coverage/Kconfig b/kernel/coverage/Kconfig
+index d16fa049995c6..6e70065be06b9 100644
+--- a/kernel/coverage/Kconfig
++++ b/kernel/coverage/Kconfig
+@@ -42,6 +42,7 @@ config GCOV_KERNEL
+ 	bool "gcov-based kernel profiling"
+ 	depends on DEBUG_FS
+ 	select CONSTRUCTORS
++	select OBJTOOL if HAVE_NOINSTR_HACK
+ 	help
+ 	  This option enables gcov-based code profiling (e.g. for code coverage
+ 	  measurements), with GCC or Clang. The coverage data of the kernel
+diff --git a/tools/objtool/check.c b/tools/objtool/check.c
+index 4ef5bf97d3335..171c31c40bdd8 100644
+--- a/tools/objtool/check.c
++++ b/tools/objtool/check.c
+@@ -4,6 +4,7 @@
+  */
  
--	if (rl_length && length > rl_length - vcn_ofs)
-+	/*
-+	 * At or past the allocated size, ntfs_attr_vcn_to_rl() returns the
-+	 * end of the runlist and rl_length is not positive: map the rest as a
-+	 * hole.
-+	 */
-+	if (rl_length > 0 && length > rl_length - vcn_ofs)
- 		iomap->length = rl_length - vcn_ofs;
- 	else
- 		iomap->length = length;
--- 
-2.43.0
-
+ #define _GNU_SOURCE /* memmem() */
++#include <ctype.h>
+ #include <fnmatch.h>
+ #include <string.h>
+ #include <stdlib.h>
+@@ -4820,6 +4821,107 @@ const char *objtool_disas_insn(struct instruction *insn)
+ 	return disas_result(dctx);
+ }
+ 
++/* GCC's __gcov<N>.<func> or Clang's __llvm_gcov_ctr* */
++static bool is_gcov_counter(const char *name)
++{
++	if (strstarts(name, "__llvm_gcov_ctr"))
++		return true;
++
++	if (!strstarts(name, "__gcov") || !isdigit((unsigned char)name[6]))
++		return false;
++
++	for (name += 6; isdigit((unsigned char)*name); name++)
++		;
++
++	return *name == '.';
++}
++
++/* Clang source-based coverage: one section per function */
++static bool is_llvm_counter_sec(struct section *sec)
++{
++	return !strcmp(sec->name, "__llvm_prf_cnts") ||
++	       !strcmp(sec->name, "__llvm_prf_bits");
++}
++
++static bool is_coverage_reloc(struct instruction *insn, struct reloc *reloc)
++{
++	struct section *sec = reloc->sym->sec;
++	struct symbol *sym;
++
++	if (is_llvm_counter_sec(sec))
++		return true;
++
++	if (!arch_pc_relative_reloc(reloc))
++		return false;
++
++	sym = find_symbol_containing(sec, reloc->sym->offset +
++					  arch_insn_adjusted_addend(insn, reloc));
++
++	return sym && is_gcov_counter(sym->name);
++}
++
++static struct symbol *create_coverage_sink(struct objtool_file *file)
++{
++	struct section *sec;
++	unsigned long size;
++
++	/* Counters only need 8 bytes, Clang MC/DC bitmaps may need more. */
++	size = 8;
++	for_each_sec(file->elf, sec) {
++		if (!strcmp(sec->name, "__llvm_prf_bits"))
++			size = max(size, sec_size(sec));
++	}
++
++	sec = elf_create_section(file->elf, ".bss.coverage_sink", size, 0,
++				 SHT_NOBITS, 8, SHF_ALLOC | SHF_WRITE);
++	if (!sec)
++		return NULL;
++
++	return elf_create_section_symbol(file->elf, sec);
++}
++
++/*
++ * noinstr functions can inherit code coverage writes from their inlined
++ * functions, breaking noinstr rules.  Redirect all such accesses to a single
++ * dummy "sink" at .bss.coverage_sink+0.
++ */
++static int fixup_noinstr_coverage(struct objtool_file *file)
++{
++	struct symbol *sink = NULL;
++	struct instruction *insn;
++	struct section *sec;
++	struct reloc *reloc;
++	s64 addend;
++
++	for_each_sec(file->elf, sec) {
++		if (!sec->noinstr)
++			continue;
++
++		sec_for_each_insn(file, sec, insn) {
++			reloc = insn_reloc(file, insn);
++			if (!reloc)
++				continue;
++
++			if (!is_coverage_reloc(insn, reloc))
++				continue;
++
++			if (!sink) {
++				sink = create_coverage_sink(file);
++				if (!sink)
++					return -1;
++			}
++
++			reloc->sym = sink;
++			set_reloc_sym(file->elf, reloc, sink->idx);
++
++			addend = reloc_addend(reloc) - arch_insn_adjusted_addend(insn, reloc);
++			set_reloc_addend(file->elf, reloc, addend);
++		}
++	}
++
++	return 0;
++}
++
+ int check(struct objtool_file *file)
+ {
+ 	struct disas_context *disas_ctx = NULL;
+@@ -4845,6 +4947,12 @@ int check(struct objtool_file *file)
+ 	if (!nr_insns)
+ 		goto out;
+ 
++	if (opts.hack_noinstr) {
++		ret = fixup_noinstr_coverage(file);
++		if (ret)
++			goto out;
++	}
++
+ 	if (opts.retpoline)
+ 		warnings += validate_retpoline(file);
+ 
