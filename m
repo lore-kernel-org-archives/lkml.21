@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239152;
-	b=DybrK0jr0I4+bB3KrYW2ZEc67tXw0DAWGQ2nS/NjLs6gqLWZ2Lqq8YO/zt6FGYBXTRdh
-	 DRzz88KKaytSrfMGSHkCyGqa7PemWc/GyJ7Cx7vAXyWTgRgfmkhMdpcvqmNdXazWVu7eM
-	 Kv/FkVmzLTV7tLbJKbuvR2ca2u42vqnqTsGhJE25wyPazOOOrqaEZhBqaXuuJS9PvqqOl
-	 TGKRXtUcIBGbSY77t7GpVvaoM1o2egWcIqDKxwT4I6hzauQhCwoJNQsRRjcmhRInEgZ2v
-	 F5zJnLDyOWqoVRSWOKLrKpFfuxJTUNbTpBZS2Y0ikpjXS3SGlDy5J9k+S+j1qCJe8sQ==
+	t=1796239237;
+	b=dbr1K+r7odWrHO2NK3LHJUCTLalpjzlzVE18I0aEhvZXqmm5TVmmEOsyWx9f9ZRQwIDd
+	 W/yOR4LBexLNGeHYXq7omoFEouH98bmgqOmLnwSlh2VgGrv8CT+nlOEfkZIT6tTLJo5zx
+	 WIHEaL9e/bGgW4UfhNBcaGhE1sz9rEsTbk1aqTYkdVtnjrU/myzc3oBaMrz0mDxRO2hms
+	 LIBtx+rt9fniFxxS0EOhnouQCZZlqGkjOqax2tQgn8qWwI1fwurm3GVIZqF4Tq/dzpkiF
+	 y7vmoD88OlHy+Mhyj6JnjD+t4ZDWnYl5UtK913ovuogk3SQlgoj2bC1SgJkLln3h++w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239152;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
-	b=jhZFcf3LZKPPQO5oNnM0DpFFQ/SURvW0gIQ0qxL+/KDkr67s6kGdA1A8UFASV6ai3Drp
-	 A1ig6U2jQMPGcS8ZsI+n6yJiZV7v1oZxaYfUE6JfxhBH1mzDbYZxDrpChi+VMeMFNGr9x
-	 2V6S61j0XMcENhrHgtBe7xdI/OPrltQe0MxNyS2LThYK8vwIKYAJHr/CWVYvMSRXDOyr7
-	 WNzbmEe8OBF2Y9fFoybLjLVaGikh14L+jNvR6SUur0FP4i7s9Yh2RESQB9S4ENrQlhO7Y
-	 30GG5zV7VnYzcnHEHqpkM+IYHaUmLpD8WkTQY40p/xXzyJ/I7tKgwDQsDVOZftUNL2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239237;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+	b=A21GuubqqFX+N2K3oK+iE8au5E7QLR7R1peVhdsUYZquAyhgMz88sI5ofj/FkZyJTCPt
+	 gMCUeX1Q3agudXn+ynIcncZ0hvmyVHm0PlS6AZB04CKp1VWu7wimtF6aKW8BK8B6LzT4w
+	 JcKZEW9L0tPzytnOBb5AiLAlr0q8w28K8Zhtxmwzd7eaC3c82ScCDMjqf5HfH5ezKuPad
+	 IXR74rIoMDzFYAeanCuIh/lj3IQuLJirf9OxShpdRyJ8Teeis3ZMkj8T+pyeR16laYP91
+	 z1Q24aYKzuSoCAvtyKR1c9UN6j0jNiEP0FSaLZBKDf3992ps5R7PIM0n/98zYG16EXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59809606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBCE606A322;
+	Wed,  2 Dec 2026 19:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319D91F00896
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIhEPkFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81261F00893;
+	Wed,  2 Dec 2026 19:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239152;
-	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dtd9uchUPDW3CREce1h2lnF6zhM6kCUFNGJ9+rrz7yLlWYfDQS3iNuUqsDAF5v5g9
-	 56MGj9dqXLDCL7iZ24WcPRrG+5lWwXsHsR0dxfKoIun6zFu4j27fBkUUXJv3WrdrZQ
-	 sUzU59G6FWrKw5DQ7ejYvylGb9vuUnpPIB9RkA+3dYV+dv0QMVNg8dwSEGSGgA3b4r
-	 8kU0E92u/vZruWEz1g+FXwvxAnPEa3ZGWW5Z8B3aKwewGF5/dvR5GCkknw+erTPXwa
-	 VFuPdA3ifX1Ag1LP31I462cf4hCtqDYn17QLyV8k8pEWHs31LMIx3s7CA+sK215wMW
-	 v/yH3kKH2gXMA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso12323070e87.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:19:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE5NsARGLdVcPtsmI9yEBvLvA+0qg+Qo8P4bgS4eKtCeI5SAEc5Nukx+jJtOS6EvSrAPZM/IAXeXs0eumc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DHth+jUk1Tek4zjsCLuiAw1sCg3REnx6+n4OXlOBfdXOJeQ+I
-	BrzksaZTCPQoI1iIOgS5pRJWBBM15+3xdg6tAl00Un6UWX+MQ+p9Sw6IgAO3g44oxwGAWi2sZ8m
-	fK/eniQJKty/RFAjgdpcJbVdgLgBqf/8=
-X-Received: by 2002:a05:6512:32c7:b0:5c3:5fb0:8519 with SMTP id
- 2adb3069b0e04-5c35fb08739mr2565313e87.27.1796239150576; Wed, 02 Dec 2026
- 11:19:10 -0800 (PST)
+	s=k20260515; t=1796239236;
+	bh=fnzPREwRNBLhvQFsjyliBY1NA1xtnpuhUDUPSqm0LCU=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=cIhEPkFGgLgGzhkGpKDRtvpbIAImoFQ0c96F2+j635tutbuFujFcDahH4xX5jD90t
+	 IFjFYXhmX+jS0XVJOwnLgQWYx28zBUjcsjxQV66l2RleY/YznDkdPlXeSkWSHpC4ct
+	 KhE97xdlkdqjhDR8IXhAaHaAnae3MMF9ovhWK12kYRxfS8zYR4UB9W5zRzyn5QUVEw
+	 +OP15nRi73hRraVkiHKiAA/UJbJdK2JMVoo//loN/aw9rK5RUr+F9qNaQ9yQvF/qoH
+	 knbk/825sxBvphDxwRVA9BtjLmsYzxPSETA4qyoFdmb9qQnKBl6WIbSw4vavblrqH/
+	 VNuRfNf4WGq0A==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,131 +48,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
-In-Reply-To: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:18:57 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
-X-Gm-Features: Aa3M54qQSlz-ukvqletp9MvcBrcxf1M6WoTccbkJ8XMWEnBghTklyAzhYcZKQ-s
-Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
-Subject: Re: [PATCH v1 RESEND] pnp: Documentation improvements
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	Randy Dunlap <rdunlap@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 20:20:26 +0100
+Message-Id: <DNAHNWO9L664.W4Y7XWZAVPOS@kernel.org>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
 
-On Mon, Nov 23, 2026 at 1:09=E2=80=AFPM Uwe Kleine-K=C3=B6nig (The Capable =
-Hub)
-<u.kleine-koenig@baylibre.com> wrote:
+On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
+>> +/// The context in which a VFIO device reference is valid.
+>> +///
+>> +/// Callback views can only be borrowed from the corresponding VFIO tra=
+mpoline.
+>> +/// They cannot be refcounted or shared across threads.
+>> +pub trait DeviceContext: private::Sealed {}
+>> +
+>> +/// A callback context in which VFIO keeps the device open.
+>> +///
+>> +/// Registration data and open data are available throughout such a cal=
+lback.
+>> +pub trait IoContext: DeviceContext {}
+>> +
+>> +/// An ordinary device reference, without callback-specific operations.
+>> +pub struct Normal;
+>> +
+>> +/// The device is undergoing its exclusive first-open callback.
+>> +pub struct Open;
+>> +
+>> +/// The device is borrowed for a VFIO ioctl callback on the current thr=
+ead.
+>> +pub struct Ioctl;
+>> +
+>> +/// The device is borrowed for a VFIO read callback on the current thre=
+ad.
+>> +pub struct Read;
+>> +
+>> +/// The device is borrowed for a VFIO write callback on the current thr=
+ead.
+>> +pub struct Write;
+>> +
+>> +/// The device is borrowed for a VFIO mmap callback on the current thre=
+ad.
+>> +pub struct Mmap;
+>> +
+>> +/// The device is borrowed for a VFIO region-info callback on the curre=
+nt thread.
+>> +pub struct GetRegionInfo;
 >
->  - Consistently use named initializers and simplify sentinel
->  - Skip assignment to .driver_data if all are 0
->  - Use consistent spacing to match Linux coding style
->  - Fix prototype of probe function
->  - s/pnp_id/pnp_device_id/
->  - Drop non-existing .card_id_table
->
-> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-> Signed-off-by: Uwe Kleine-K=C3=B6nig (The Capable Hub) <u.kleine-koenig@b=
-aylibre.com>
-> ---
-> Hello,
->
-> this patch was already send before[1], Rafael replied "I'll pick it up,
-> but please send it to linux-acpi@vger.kernel.org for easier processing."
-> which I failed to do until now.
->
-> This is a clean rebase to next-20261120, the file didn't change in 2026
-> yet, so it's essentially the same patch.
+> That's a lot of type states. It looks like all of these are only used to =
+ensure
+> only corresponding vfio_pci_core callbacks can be delegated to. Are these=
+ really
+> needed for soundness? I can understand that the `Open` one might be neede=
+d, but
+> the rest might be mergeable?
 
-But have you looked at Sashiko's feedback?
+I think Read / Write and Ioctl / GetRegionInfo are technically mergeable wi=
+thout
+introducing soundness holes.
 
-https://sashiko.dev/#/patchset/20261123120920.2569882-2-u.kleine-koenig%40b=
-aylibre.com
-
-> [1] https://lore.kernel.org/20260609145117.1355753-2-u.kleine-koenig@bayl=
-ibre.com
->
->  Documentation/admin-guide/pnp.rst | 22 ++++++++++------------
->  1 file changed, 10 insertions(+), 12 deletions(-)
->
-> diff --git a/Documentation/admin-guide/pnp.rst b/Documentation/admin-guid=
-e/pnp.rst
-> index 24d80e3eb309..14a0bf400d2d 100644
-> --- a/Documentation/admin-guide/pnp.rst
-> +++ b/Documentation/admin-guide/pnp.rst
-> @@ -203,12 +203,12 @@ The New Way
->
->     ex::
->
-> -       static const struct pnp_id pnp_dev_table[] =3D {
-> +       static const struct pnp_device_id pnp_dev_table[] =3D {
->                 /* Standard LPT Printer Port */
-> -               {.id =3D "PNP0400", .driver_data =3D 0},
-> +               { .id =3D "PNP0400" },
->                 /* ECP Printer Port */
-> -               {.id =3D "PNP0401", .driver_data =3D 0},
-> -               {.id =3D ""}
-> +               { .id =3D "PNP0401" },
-> +               { }
->         };
->
->     Please note that the character 'X' can be used as a wild card in the =
-function
-> @@ -217,14 +217,14 @@ The New Way
->     ex::
->
->         /* Unknown PnP modems */
-> -       {       "PNPCXXX",              UNKNOWN_DEV     },
-> +       { .id =3D "PNPCXXX", .driver_data =3D UNKNOWN_DEV },
->
->     Supported PnP card IDs can optionally be defined.
->     ex::
->
-> -       static const struct pnp_id pnp_card_table[] =3D {
-> -               {       "ANYDEVS",              0       },
-> -               {       "",                     0       }
-> +       static const struct pnp_device_id pnp_card_table[] =3D {
-> +               { .id =3D "ANYDEVS" },
-> +               { }
->         };
->
->  2. Optionally define probe and remove functions.  It may make sense not =
-to
-> @@ -234,14 +234,13 @@ The New Way
->     ex::
->
->         static int
-> -       serial_pnp_probe(struct pnp_dev * dev, const struct pnp_id *card_=
-id, const
-> -                       struct pnp_id *dev_id)
-> +       serial_pnp_probe(struct pnp_dev *dev, const struct pnp_device_id =
-*dev_id)
->         {
->         . . .
->
->     ex::
->
-> -       static void serial_pnp_remove(struct pnp_dev * dev)
-> +       static void serial_pnp_remove(struct pnp_dev *dev)
->         {
->         . . .
->
-> @@ -253,7 +252,6 @@ The New Way
->
->         static struct pnp_driver serial_pnp_driver =3D {
->                 .name           =3D "serial",
-> -               .card_id_table  =3D pnp_card_table,
->                 .id_table       =3D pnp_dev_table,
->                 .probe          =3D serial_pnp_probe,
->                 .remove         =3D serial_pnp_remove,
->
-> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-> --
-> 2.56.0.rc1
->
->
+However, core_write() makes no sense as delegation from read() and vice ver=
+sa.
+It also makes no sense to call core_ioctl() from get_region_info(), so I'd =
+keep
+them separate.
