@@ -1,81 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211956;
-	b=vqFpGd6nf9nSqsBSiBAdtPx4noss0Tsfe87cucuMzR3/mYeUnONqcnotsR3iJ4v6sjkj
-	 LPfNkHYF+Cv3/emzZWfKjd5+PaYjtGua0kfHpxHwNfbtmt6OKG+u+w6u2PB8OJ8unyq0X
-	 H9sNjQDORLr4pJ18DVeqkI1pYMtPN9LAi3lpktWEAPGTaaSjQDuIdwDSzy9oU7FSwbAGk
-	 QrbPg7Eeyc5CxmSfUQ/1gzSDGrnVtlzZFHi+QjH+/FCeRwtP0BIkMrxTBgM5REzUxAV2G
-	 KQZFDHG1h4LvEUDbuDHKPlSPCE/3BANtzYiVdw0uV/HxHGGsbjHDml8s1fhtjE0muHQ==
+	t=1796211962;
+	b=KB8QWKD20Y7jqEP++3c5MwA96UtmKRDt4uxQ0FmcXYjYziMc3KknXQnZZ9FIHDwbARSE
+	 ZtE2mYotCxxVpTWSIrzLPbUp9pv0QgY3bDFE3tCovX7vSo74jORluhpkNAcbVNr0cjsL/
+	 B7/Tj8IZ1HO+s/OeRtf/QqhoiogxkNVh6BY+jfdrdt1AVpwq7HO3qlQrgV8qObV7lgpFi
+	 rOySe7hY+I38OljSRB2rOqkV8RgUlwF5dO+Rt00EmNkuU0AceSTZhdzBlSGUh+QqokDWi
+	 5QjZF618PAIZuPvZfzOi15OKdoeKpQxATQYYE/JnQKO2KnEcroAIfLVw2Bgyvm64SXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211962;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	b=rEl+DAjDtvCjhA4zJ0lPnxBQR602Q/EeLbWN5UYXFr5eJpVdINzTUTYhjvXRot+CFmr/
-	 nJc2dkZSqo/fx9s/TqJhVug5oHg/o1t6JLl51o44+XHCYKYIrMcrsAPcenzrQXdlWbzeF
-	 Mt6I8d6JMILb3SL871fJxyUhc5cQNSi4CxdHcvR/oP0cS2YwiOvDl7zKldmU4UNQaIT1m
-	 z6sXKL5KlN7Ln9J32gWuzwS4h0YwO9OKjkf1cBXBzwg/s0cBC3yiaRXE+XQ1qllmSEKCc
-	 eA8vl0Pz/nFkfOKcA3y0j4DBs0r1hu0zFXHIlUL+7/ehgD1sGUk+AEq34siwFzDU7Rg==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=C5x1BlowVymLJKuWPu+5kCbQhQ3D7SGmuuG97gdBMTQ=;
+	b=wWy6K1UIuPPXdFYQYQeMapU7fa6y9nPGaEXXutFBupANHkf8fmwtNmFuA0JTp5jVXxdc
+	 fn8hyrNs6MYph2vGMAi7x0KtGri7/mtzYfskSaK8u7puoSV3u7m/urB+F8m/du9oUcZgH
+	 cUfQ5lrexyADAAcEtPKHpVi3KyuOAeNHPlEHJYGDQj35PQtDuRRyMn6HdqLGyrMlatHEF
+	 8PDYI1N75UVj19zgvUOiGqPdZjsabdS0iLYJZPdU3dvBJPU9HzLNEYGHmZvBXrCzR7eV5
+	 exjTrqSLwtQAB7LYmong9KRYbRXv98nR7K3N7WK5i5SvS4aISerkPZN3Dh3irv9oV7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W36t6yDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FD606A31A;
-	Wed,  2 Dec 2026 11:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E335606A330;
+	Wed,  2 Dec 2026 11:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkfWhxQP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FB61F00896;
-	Wed,  2 Dec 2026 11:45:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W36t6yDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD9E1F00896;
+	Wed,  2 Dec 2026 11:46:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211956;
-	bh=3kKyelT8Iic+USmLCpYxXUQohpsnv6YY9rRcpMnNsPw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fkfWhxQP0yio8lCunj1VLXR76A2hmLCicueloO37EzysdCZEjHhdgXcFuFlD/qwDJ
-	 GkCR/+RgjJS0Sw8QX4uvwN9jwYmDGL4hKXnKfmDPCSYlqawYF+2XBW3U/MzvPvJxCo
-	 hJYCQuDR4+LwlKWIdFpFaxgRX82Nklmuj26/wTZW8DF1IEvy53ldipB0QuXXLDzPlJ
-	 7+9oVS7tSmHqMuf2D/mL2WWlgNIecEYTxR8OMYh7CnuVxyFYaBPNlALODHdiyHqKNb
-	 4fY/1lRdJ8iM/9Cs14xbFrfil1NAymzT54Ee0EHFvbn0L+xAMJH1N/iJVA9oJxzuNU
-	 AVT9VC5FZAS0w==
-Date: Wed, 2 Dec 2026 11:45:40 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	s=k20260515; t=1796211962;
+	bh=C5x1BlowVymLJKuWPu+5kCbQhQ3D7SGmuuG97gdBMTQ=;
+	h=Date:From:To:Cc:Subject;
+	b=W36t6yDA9OcxkzPELfJIcPZMMvIJ1tb3BWTebagvZc5BHUDmNOOvknVestvuIis3l
+	 Po4CLqB8d5HHR+jgXlcl0SOOtPk0ljuUw5GGplgxdijfrcb8QecxmkCY7iw4DaWxlm
+	 JnatZnpyubHNbOPddKxatWkw9GSrV6Oz7OWZ7YT+wg1SXtTBCBKgFEtFgPPskJki2G
+	 ESY7OiM2TrX3cUlEiD7XjxQPFSuW4NXz14LBgHvfiSDlFuPZXXouNIDOmXGV4WHtMA
+	 ElSfn+taGLUbhu2c+FAW8wIfNDNcva/MtXK5E2VhzOEE7xaqPk0oIIXvuAgeTgWIFn
+	 Lp1xfSGctE9gA==
+Date: Wed, 2 Dec 2026 11:45:58 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Brian Masney <bmasney@redhat.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the clk tree
+Message-ID: <axAE9uEUKpfsus8Q@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,34 +55,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="uIXiZsnrO/jSVO4H"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > policy and status files.
-> >
-> > The policy file only sets VMA flags and operations. The status file remaps
-> > a single page, so use the PFN remap mmap action to do so.
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > ---
-> >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> >  1 file changed, 11 insertions(+), 13 deletions(-)
->
-> Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> just merged it into the selinux/dev branch.  If you are merging this
-> via another route let me know so I can drop it.
 
-Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-you can keep this in your tree?
+--uIXiZsnrO/jSVO4H
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Andrew?
+Commits
 
---
-Cheers, Lorenzo
+  6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_cleanup_pllfhs")
+  a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_register_pllfhs")
+  2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr regs")
+  4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops to mtk_pllfh_data")
+  7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr regs")
+  b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay definition")
+  efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off sequences")
+  696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets")
+  e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol names")
+  294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/base clocks and resets")
+  dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-bindings into MT8186")
+  833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-bindings into MT8186")
+  09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-bindings into MT8186")
+  3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compatibles")
+  cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8195")
+  1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8192")
+  51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8186")
+  24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock IDs")
+  8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
+  afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
+  3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
+  dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+  8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+  336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
+  351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
+
+are missing a Signed-off-by from their committers
+
+--uIXiZsnrO/jSVO4H
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQBPUACgkQJNaLcl1U
+h9AY8wf7BPY0htVU1ElHZ9lKHQYwq49H0pRVugLDTGEIo2tn1naz0K4bWgMWSwDs
+4ADawwZF1QDbn543HsFz0rO+92oP4sVXvir8yHPIJCamvVzbfb4OsX7Ws1MDWDOz
+N2uQhFfzSx/8N5S0KskGOOMO4sjkNc2WYnQ1SIBRiDkrOd95sFSdzZ7jMtLjuX6s
+cPTn9ATX2G5lI4y4Teh2QUBlPA0w7MhWn/KunNB6+syTfUwb8vCdzhmFwdYQOCH0
+jKtXRQJIjWMSXWCGiAxyQHLBdtEhusqF2azsCvLG6ce4PyJ0xi7LeLSlf0RvLgzU
+msv73cybN41osq0wVJyE/+houCCv+g==
+=CoUC
+-----END PGP SIGNATURE-----
+
+--uIXiZsnrO/jSVO4H--
