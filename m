@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204765;
-	b=Y/1IlCucvyD5eOMDe4VuWVoLgsXM6r1pW5QSTivIgsdc3Cpjtwkdw/gqKe6QyVHkYY9O
-	 7pA4zjyLIf1obuhqcxn4fDKORhGdb+sSV7HaCt/tJUC2USTBKbJJqMbc8WA71hXJZ3676
-	 j3ct8PewnDvaVNXZHsnRjXbip1O5BqQhK02OSHgOhL5ldDocL4xJeKGl8nXhTD3SaLQHf
-	 lclGDBMLr+F0HOzABselGYYwmCCP/Lj9pvhjQLCmjETv602qfSs8gGR2WlBA7+F0budNB
-	 A8CRJxoNyeCzwX6JJUsDfdGWkqFgbj+BhEbcwo/wDAb1RANmA7jD2+utsEf69uv10kA==
+	t=1796204792;
+	b=YUMgHIcl7yF3jOaoPydpS2Xu4Z7ROXPLUWokuFrBVALsjrvl8hpwHjvXhjrb9C+GmSzb
+	 pl/1bn7lo/fBPygTY1cevCacCJY7w3OA5CQN/TNcw9yyC+wTmlM5K1n7WSZ9k74if1E6o
+	 fds6st81nNlhutYXWTXd6AiQrJ7J3IvANP1kmzNJR5sP+a29cps0WTMoOx23G3rRdddNa
+	 nnZJ6GMRNEnneLSkw9vzfwEvoOurtz6yXUh4+cn93vOiQ/ZywkGwAECOY1xYXBU5SymaO
+	 PIf5KDC9by6PE9ay8ZqqFoU9ER+Paa44O9OpZbG3KaTOOXdXHzGuXEJmbVDdUKiEarQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204765;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
-	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=dzHyB3tAeJuM2vgRsM48KJYHy5vzTUBzUp4aeUhiO8s=;
-	b=PKmaxp+21i1Fw8knQxVMDNZh7C4qIngn0zQ9BqtNymAZrAbrz7R4uRjJQwiVNNsH7aOK
-	 +nlWE6b1TKs1glJPDFKuHKHF6Gr1mjnBRkQURUSJknD0JSP7OcWOEX/30Vsh2sIGWWRBu
-	 4ZtAerD0E9V8TR43ccN+IAdsEOnWhyoxWtmurQU5+RDfCBpXj96NPKZKaBL75Grbw3K6C
-	 ulibiwyGWhMlAZYdqmw/6dGvAqXcoObzCWZ6dWzAVosDzvZ8X+UZfhUifW7EhWBOmjQZY
-	 70FEq6iK5bnXjz/hYJ5yH8TIeURVyAFH5sFZ5NlenXcPfyYXRZlyEg6Epzpnxa5L/cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204792;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pNWG15Tgu5fPfTLsyFVCDWLTHo4Za6LvIvcz7di1Ebg=;
+	b=Ole0L2hinqi7R/jRNzpnY1iNCUea2UAM/grHox8qDNho8ZL/3Q+siPWUimN/DFnrDDxl
+	 w35K9JK7g8tXnfR+UFE9zgPdPRxcUTh1XebEcBfvx/NcyNlv41ndXHqpMNmYNFDVm8Jzk
+	 GKon0mFX09cAeZrWMiu61hw65qcSdT+sH4+7sAXMFQD4zvw885Epr9lzjly1wUlnm/AX6
+	 srcgXwd26jqKnnc5w/BkZFBTooh6e/19JgQM+fQ47Em5bLW5hrzDqZ36L8AbctKGCuxMK
+	 w6n3z2h+5U2H5VpzTA4st7JXQKJpdk0t1Po+lUc4He5Mu5JqkUUN6A7uYrhW4INFmhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NLXcah2p;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8z7gT+G1;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NLXcah2p;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8z7gT+G1;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPBCSHos;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3CA2606A31A;
-	Wed,  2 Dec 2026 09:46:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3CA2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9146606A31A;
+	Wed,  2 Dec 2026 09:46:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NLXcah2p;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8z7gT+G1;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=NLXcah2p;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8z7gT+G1
-Received: from localhost.cz (unknown [IPv6:2a07:de40:b2bf:2b::1244])
-	by smtp-out1.suse.de (Postfix) with ESMTP id 7705422263;
-	Wed,  2 Dec 2026 09:46:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796204762; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=dzHyB3tAeJuM2vgRsM48KJYHy5vzTUBzUp4aeUhiO8s=;
-	b=NLXcah2pd0war7T+Zn/qEnVb8oPkJWPMqnBX4N/GFeDOtZzCsts6M0NFG0RXTKSLma/yZE
-	dyoeFFTkio1MR6cP6NuOtHfA6LirBhiZZGH8yaszcNmNwhGIIB9Yz0dRIH8vCrfrgbM1Ap
-	8ZzSllj0kG7dIW2+h19Sz8BWi84bl7U=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796204762;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=dzHyB3tAeJuM2vgRsM48KJYHy5vzTUBzUp4aeUhiO8s=;
-	b=8z7gT+G1/UgP16YzhW2CjqBXGaUNZoEzmy+meTrvKCEgmu6BJwbll0M+efwvocKM7Jnpud
-	VwkWDFFVgMGDqUBw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=NLXcah2p;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=8z7gT+G1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796204762; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=dzHyB3tAeJuM2vgRsM48KJYHy5vzTUBzUp4aeUhiO8s=;
-	b=NLXcah2pd0war7T+Zn/qEnVb8oPkJWPMqnBX4N/GFeDOtZzCsts6M0NFG0RXTKSLma/yZE
-	dyoeFFTkio1MR6cP6NuOtHfA6LirBhiZZGH8yaszcNmNwhGIIB9Yz0dRIH8vCrfrgbM1Ap
-	8ZzSllj0kG7dIW2+h19Sz8BWi84bl7U=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796204762;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=dzHyB3tAeJuM2vgRsM48KJYHy5vzTUBzUp4aeUhiO8s=;
-	b=8z7gT+G1/UgP16YzhW2CjqBXGaUNZoEzmy+meTrvKCEgmu6BJwbll0M+efwvocKM7Jnpud
-	VwkWDFFVgMGDqUBw==
-From: Miroslav Benes <mbenes@suse.cz>
-To: pmladek@suse.com
-Cc: jpoimboe@kernel.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Miroslav Benes <mbenes@suse.cz>
-Subject: [PATCH] livepatch: Use my kernel.org address
-Date: Wed,  2 Dec 2026 10:45:58 +0100
-Message-ID: <20261202094558.113031-1-mbenes@suse.cz>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPBCSHos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEB91F00893;
+	Wed,  2 Dec 2026 09:46:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204792;
+	bh=pNWG15Tgu5fPfTLsyFVCDWLTHo4Za6LvIvcz7di1Ebg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dPBCSHosj2EWdomVUCyyGk+b+p3+O7PIG2lGbFr4cToJvB3TmwOsdj7owO3jkPRpW
+	 dgUUu17NpdfrygZ32NtSqTJcUIaShzfRL8CHN2Y7wVHwcXZqB38YWUCG8XOfaDv0Gf
+	 8LFX42NhoVcpT5Ho9BY6B+5BAr9DAM/kYrLNPDcTSdCFhsBZcyQ1ZNOskwwBv4cLSh
+	 wanP2PuZNGV/rsXqJBXPr+V7lyTgxbfpLuIJc2rdvO3Ap03zh+21uLAxkeKE/yo22U
+	 Up6R32pjeEyNrQPlP/GdA5uBN2K9d7AYaw+kl4B0oph83oJXeFkPwPUaxtEiADlwIs
+	 yca48OjnUvJXA==
+Date: Wed, 2 Dec 2026 10:46:23 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Christoph Hellwig <hch@lst.de>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>, 
+	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/7] mm, fs: handle memory.high overage in buffered
+ reads and writes
+Message-ID: <20261202-entgleisen-erlitt-seelenruhig-b2b94243cd9b@brauner>
+References: <20261122024737.2741569-1-shakeel.butt@linux.dev>
+ <20261122024737.2741569-4-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,74 +66,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 7705422263
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-4.37 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_SPAM_SHORT(2.74)[0.913];
-	HFILTER_HOSTNAME_UNKNOWN(2.50)[];
-	ONCE_RECEIVED(1.20)[];
-	MID_CONTAINS_FROM(1.00)[];
-	RDNS_NONE(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DIRECT_TO_MX(0.00)[git-send-email 2.56.1];
-	MIME_TRACE(0.00)[0:+];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b2bf:2b::1244:from];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_ZERO(0.00)[0];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	FROM_EQ_ENVFROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[mips.com:email,bootlin.com:email,suse.com:email,codeaurora.org:email,suse.cz:dkim,suse.cz:email,localhost.cz:helo,teja.com:email,gnome.org:email]
-X-Spam-Score: -4.37
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261122024737.2741569-4-shakeel.butt@linux.dev>
 
-Switch to kernel.org address in MAINTAINERS to be more flexible with the
-email setup. Also update .mailmap accordingly.
+On Sat, Nov 21, 2026 at 06:47:33PM -0800, Shakeel Butt wrote:
+> Writers hold the inode's i_rwsem there, and dirty throttling already
+> sleeps under it.
+> +		/*
+> +		 * A large write can charge a lot before the task returns to
+> +		 * userspace. Handle memory.high overage here too.
+> +		 */
+> +		if (!(iter->flags & IOMAP_NOWAIT))
+> +			mem_cgroup_over_high_throttle(high_gfp);
 
-Signed-off-by: Miroslav Benes <mbenes@suse.cz>
----
- .mailmap    | 1 +
- MAINTAINERS | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/.mailmap b/.mailmap
-index d73ec73e5ba9..3b1383decfa5 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -660,6 +660,7 @@ Mike Rapoport <rppt@kernel.org> <rppt@linux.ibm.com>
- Mike Tipton <quic_mdtipton@quicinc.com> <mdtipton@codeaurora.org>
- Miodrag Dinic <miodrag.dinic@mips.com> <miodrag.dinic@imgtec.com>
- Miquel Raynal <miquel.raynal@bootlin.com> <miquel.raynal@free-electrons.com>
-+Miroslav Benes <mbenes@kernel.org> <mbenes@suse.cz>
- Mitesh shah <mshah@teja.com>
- Mohit Kumar <mohit.kumar@st.com> <mohit.kumar.dhaka@gmail.com>
- Morten Welinder <terra@gnome.org>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 133b1fe41694..ddc11cfe220a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15230,7 +15230,7 @@ N:	litex
- 
- LIVE PATCHING
- M:	Josh Poimboeuf <jpoimboe@kernel.org>
--M:	Miroslav Benes <mbenes@suse.cz>
-+M:	Miroslav Benes <mbenes@kernel.org>
- M:	Petr Mladek <pmladek@suse.com>
- M:	Joe Lawrence <joe.lawrence@redhat.com>
- M:	Song Liu <song@kernel.org>
--- 
-2.56.1
-
+Seems fine to me. Christoph should take a look though.
