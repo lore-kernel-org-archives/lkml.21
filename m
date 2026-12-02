@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223909;
-	b=JqfbUVAoaHBrp7RguKqpckA2fz1XGE9V+WLjSS6yuIcFR6GLrdbovf1qAlWlFlW4WD6j
-	 Mnp22C/E5TxLajTcWlG/lQsAFhcgooXr47Ed7xqFiCytBGk1bUbJItn7pkaVbwSsyEIpx
-	 qYqkLMuorRNud0Z0wdeepEvy5AGOG7LLlz1Peqk9/8sxcLb4ce4peUmGXe3rknnMPHD7A
-	 BN45KOHD509VUFYCOOi7BtBEmFJzqAuwXX8V6qUF24gNRIR+cA75bIQrAhyJ1bjGFiGyj
-	 ZOXD+SjsIGN4C9Zj55/BNnoyVstbEB1Lfc9wzge6JB6aLlKuhXARJ0XZBGZTJkSWtNw==
+	t=1796223917;
+	b=joHPlmFEXECOqGM5UdFiu9fS65OqxDNtOE57UUomCpz8LMyoQPasHW1qeHmOizMdXXXk
+	 xVPsdin8FcPoDD7Yiqfgj/qY0pV8M8SbbwrPNzkF+ea4uDjM9HWnLWdrY273xUFcpm9Io
+	 Z4mLILdicVTowtOCKkalMxQboClZOcZRAtWXE8uzxAbgisCDOtR3w+jrGWahHtfpVx4WD
+	 /Vmx4bTafwnLWwgKfYqS+kAmY8c/1geESqBwg3pkNvwuaagbDvo6FNV0yP8bOI0UUZVDO
+	 GeL7SzJzdfEoHxrTcbD8fEmk4mwXqdFreQ/pB9Ust0QupxEKTSPWmVByJv4OS5/Z5mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223909;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
-	b=wLpSs+xqHw5xs/Y2M+/007gC9vl2imUbTzQ/lQOSBGp2KoYi2kI6MPZCx1pZG986R15I
-	 seiCsvpBh4tKJOUBhR9zRpYw54CU6bJ1cL/PhXTPgvifU0QHWIVBdp864QqCFmmrBxS0q
-	 5qP6NK/RZ6D8lIrMmCJiEK+Xrt52zWaj+OPNKTanWId2kV3aY/VZnINCQMB+YTEgofZAq
-	 5XtK/K4BcYNBYZtDAeJk8FaiqXm0TfV+0L+ZvpawvSaVWyzk04Z4by5x9RPA0TdUN6kw4
-	 NuE0dtyHlmv7ui56tLL+5NKu2fPbsqz+daGvMI9Dls8SmZLsP3YJPIZaJ1bv8NpQmLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223917;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=B73SxD44/9IL3ddbs8iwRRtSbJXlkJjn0m/PR8HZLIk=;
+	b=FrJcT+nJNv+R9XchUYBrVzyU6Us3pOgSjjIpZa0EoY/X//u9hFMv5Yooh9MToKT7j7VG
+	 acTQE7I0mkjzTENzYrYjTEtLcJlVwkOuL7w7fdUjLPF0U6kmRK2KmAluDPwjHYW2CnHPk
+	 /mYu/m58m7pbQEvoaaWyXYD9OELXwF58DzxSKCYTHEtJONrPby35ws0+sftb/y7zrZ5FB
+	 fxQlzDn0bVRDOBTr6Sz4MtID+2z87NA8Q3skO62FfitrUscILgymAVhdI0zmEkruY5Zr7
+	 o+Zp6pCdLP/XAvmaPDuHcTJ64bFeQNvETez61wi2iwjIwQ7vGQaDq1BNPe3aDReiObw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIxVARxz;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA12606A322;
-	Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF83606A68D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:05:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF83606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONb3FUWH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500E1F00893;
-	Wed,  2 Dec 2026 15:04:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223908;
-	bh=MwioD7d0fAzPxxW2/QIGQhUJm38wJXEosronTT0s9iM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ONb3FUWH1jNxbULVFXZZD0cPgZkB3i5SuLU4tuJbXOyZcyGtTCoZxH7B3oMko7XN3
-	 qVbnU0GaRJCRZh9JPXaB9meD1FskBdu83q5U1pqdw6wCqOMVEo9lrBOW9ieXNXO5Me
-	 L50d2useofWwNM86rgRBj7jRlLkJMgLDZZI98gTCCXMPsHIfyP8iB/einvP189GH2o
-	 jtPthSWxZ3ehqd+kgh2un8Yg8syyakoEQedxofMv5nXULF0scZ1ZtcCne3yHstdEU+
-	 f4Ijph3l981X+zKFqK8tHVX7s2n72xWHAtI9mdnEsES5a0BjQCxvNi7cRqDHQqcK6B
-	 C9CH8qfeFPP+g==
-Message-ID: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-Date: Wed, 2 Dec 2026 16:04:50 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIxVARxz
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so10103601f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:05:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796223915; x=1796828715; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B73SxD44/9IL3ddbs8iwRRtSbJXlkJjn0m/PR8HZLIk=;
+        b=aIxVARxzzxH6d3SLLv3d8gTkrBTKJ13eOR8KhqxmQjudypB3C2hJ18PpGsQYvWftAg
+         aUQAFLeLOw+8SyIqrj83KJaQ9FXFHbssXnO2/fvw1bgzMK2HesMHJIn73fhaOQowbvEn
+         XrSylXfw1n8MYdtd4ZVzyQZW8wKSLd4pp7HXrS0uPzDmhjQr2BIlKtgJ9qDoLuusboTg
+         396Qsaonf4UplBGBZOf/bPjJbYMxtUj6teAYo3VqqNXFrQaajcZGuAhzDyGo4dikFM38
+         N3l6C6w1cn+oQa4058Sd/VZikWBZNc60s2J+IMSakLeWjXcuKv0rNel+deHlv668TFTn
+         oaWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223915; x=1796828715;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B73SxD44/9IL3ddbs8iwRRtSbJXlkJjn0m/PR8HZLIk=;
+        b=mIA9QB+Z/8x+gdOJ6v/0gZYOAeLLI7WuJ/bt4HrpmAe9sHFrixhb1vvltXDCAzGW0x
+         KhcBILldddC1+KzPTo+Pm7Ft6HfMTYzta0s8ZTJUqGyoezg5QgPtc8Zg/qenR2zv3MkK
+         flibdSTvoMpw64xEIZ0W3bYj4/UGMGqe/UoXhtEAcoJ/a9elIjxQ1q440fBdYHBsKsnQ
+         BFqOkxyJfiuM9oy0hsrwB44mHtvuRlEG+fQR3dsPk9MxrJbh6QKDqlP0nP3GV3oZS+iq
+         uiytNed+/ZiJy7yIHeKsHYsD8wMCx6tThiQCSrZuk+Za0xugJ8mY8KCgpbB1GNkTs7mW
+         wxjA==
+X-Forwarded-Encrypted: i=1; AL+hErF+UmHx6CRiuqOZxr8npSl0x/b+FoSLthzkZIMSKtvyvuUTRpmeEfgw81qGRGjmcvTYpRVOTxC3Tdk9Z9k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yhdAopSh0eV9/l1Ml1wbLPlNcgGmvOkiPcyWyYS4ckcQfs5bO
+	8xfH7tUackcq5BCo5jsfmDqmeFF/ZV0C99qDFzrkk0g0zdIb4nKG/nGr
+X-Gm-Gg: AZFdTZcdCpR85I07PEZI51PKzgG9D7FasAHj7sdwfCe06kaumUTSpF8t0lGl7op39mf
+	hEs0odwfTHX6H4H/EQexR/y+stcjLw4Ct4+544QDEP8L6F9Xv4MPmAasU7D31RUaWBu1uqLsT2f
+	SE5mZZTmHIAsTqu5BNI+RjJZ5a10YJvgPMFFl4wIRPvHLarSbU/ozo432whOv/cgLI2fqInXMUF
+	LRPjVCQs29WglYRzwUvtDi6BVpQW1UTfxf07tgHGJ/PXDPoahVZNgbUgbY2PNzECgpdR+I5U5m7
+	XP+HgnWpcFyynjoXZcCiLr7Cl1J1mXvu1m9yD1fzaMOld7w0h8A44R+BMAn2mixhhfDB0s2tv2l
+	Q0V+YSvusqwlQYOeBkmutwvaW/+PWWPhD03KdxqI8Km3y0m6sKLfg+3KFd137bzzveD/qebsgKE
+	s9mrWbVw9K+vvyuiFlx3lgLiD6J13b0x8XS51Cz/BANOXE59BupMas7lv5weEwGzE2QhqsTfItz
+	lYgZIPpFOhuTscoljb5f2c+CldwOcF7EZ0zZ523cCh581PNFIMmskpdppTuAIWI57BKmUmm2QHp
+	w7pQSmEN/QdDFreVIao7y/QbIZpW8w92DI6MthGFiCYlR2eaonnItVYaSCwrr0q6Nsx9w4jIB7P
+	bgS36ZLgcoIa9p6y2nfnaHufXGRtEL8Fo5alR4l1oV6DpUukqfoOxjM5HPifDPWnDsA==
+X-Received: by 2002:a05:6000:420b:b0:4a7:518f:bec2 with SMTP id ffacd0b85a97d-4abb2ce47d7mr79847205f8f.28.1796223915179;
+        Wed, 02 Dec 2026 07:05:15 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm77762945f8f.10.2026.12.02.07.05.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:05:14 -0800 (PST)
+Date: Wed, 2 Dec 2026 18:05:11 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: himanshu bakshi <himanshu.bakshi478@gmail.com>
+Cc: sudip.mukherjee@gmail.com, teddy.wang@siliconmotion.com,
+	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1] staging: sm750fb: add hardware-accelerated color
+ imageblit support
+Message-ID: <axAzp_ANsU0bbCqv@stanley.mountain>
+References: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,127 +99,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
 
-Hi James,
-
-Le 02/12/2026 à 03:39, James Houghton a écrit :
-> Hi everyone,
+On Wed, Dec 02, 2026 at 08:25:43PM +0530, himanshu bakshi wrote:
+> From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
 > 
-> This series comes out of a set of bugs that were found in KVM where the
-> kernel can sometimes write to a random process's user memory[1]. Sean's
-> KVM fixes for those have since been merged, e.g. commit 2520694e6048
-> ("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
-> They are still required with this series, as they also handle the case
-> where the VM is destroyed from another process, which this series can't
-> detect.
+> Add a hardware-accelerated function for color imageblit and dispatch
+> imageblit operations to the monochrome or color implementation based
+> on the source image depth.
 > 
-> We hit one of the KVM bugs in production, and it was challenging to
-> debug. This series makes such bugs, where the kernel is doing uaccess
-> without an mm, much more obvious.
-> 
-> The beginning of this series includes fixes for similar bugs found
-> through static analysis with Claude Opus 5.5.
-> 
-> The main change in v2 is where the new check lives. Following Arnd's
-> suggestion[2], it is now in access_ok() itself, plus the masked user
-> access paths and the unchecked __copy_{from,to}_user{,_inatomic}()
-> accessors, instead of in each generic copy helper. This covers more
-> (e.g. get_user(), put_user() and clear_user() on most architectures),
-> and makes most new user access code get the check automatically. See
-> "Changes in v2" below for the full list.
+> Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+> ---
 
-I'm a bit concerned with this change. It impacts hot pathes. All has 
-been done to get access_ok() as light as possible over the years, and 
-nowadays we are on the way of removing __get_user() with the argument 
-that access_ok() is so light that there is almost no difference between 
-get_user() and __get_user(). It looks like your series goes in the 
-opposite direction.
+This feels like an AI fix where the prompt is find a TODO and implement
+the code...  We're not accepting AI code in staging.
 
-Also about the masked user access path, the principle of that path is to 
-be branch-less, the whole purpose was the remove the test/branch from 
-access_ok(). With your new check it is not anymore branch-less
-
-For a very simple function like:
-
-long mytest(long *ptr);
-long mytest(long *ptr)
-{
-	long val;
-
-	if (get_user(val, ptr))
-		return 0;
-
-	return val;
-}
-
-Without your patch it is:
-
-00000000000030b0 <mytest>:
-     30b0:	39 20 ff ff 	li      r9,-1
-     30b4:	79 29 04 80 	clrldi  r9,r9,18
-     30b8:	7c 23 48 40 	cmpld   r3,r9
-     30bc:	41 c1 00 14 	bgt-    30d0 <mytest+0x20>
-     30c0:	e8 63 00 00 	ld      r3,0(r3)
-     30c4:	4e 80 00 20 	blr
-
-     30d0:	38 60 00 00 	li      r3,0
-     30d4:	4e 80 00 20 	blr
-
-With your patch it adds two memory reads to read paca->__current->mm:
-
-00000000000030e0 <mytest>:
-     30e0:	e9 2d 06 58 	ld      r9,1624(r13)
-     30e4:	e9 29 04 b0 	ld      r9,1200(r9)
-     30e8:	2c 29 00 00 	cmpdi   r9,0
-     30ec:	41 c2 00 24 	beq-    3110 <mytest+0x30>
-
-     30f0:	39 20 ff ff 	li      r9,-1
-     30f4:	79 29 04 80 	clrldi  r9,r9,18
-     30f8:	7c 23 48 40 	cmpld   r3,r9
-     30fc:	41 c1 00 18 	bgt-    3114 <mytest+0x34>
-     3100:	e8 63 00 00 	ld      r3,0(r3)
-     3104:	4e 80 00 20 	blr
-
-     3110:	0f e0 00 00 	twui    r0,0
-
-     3114:	38 60 00 00 	li      r3,0
-     3118:	4e 80 00 20 	blr
-
+regards,
+dan carpenter
 
