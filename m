@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231688;
-	b=ZrJASfDzdhS1JzDI7cIc/yCmqzv2deueSVOWRIqHmM2jc8sE3IvwuMaeMU9yltqff20W
-	 NAc2pIAlDOjvE6BzSx+OeDq1CqkubsPa5ryPYSwcJJnxp/ROkzva6wurIYZFzVudLsi4w
-	 HayjwCT+9Us0db3AzPsaAmL/QJT4n3vD7o6t6FI6SC1LYUp4O4hRQQsCacRJ1OqIVVJ7R
-	 hw7pgEs6c//SFv9G1VVjPixXSxOSu9ZGc3as41ae9KRDmSfHdKm7SpHJapquJM//i/5Y5
-	 dqb7qL2GifoXhtXsJCTLZM5uePzf06h1XQ3u8YZjywPY0gvHrXwrvB0cLvuO/GA0Qhg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231688;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4VUlXpgGMh7aVjP88keXWmETHPpESHC6wmVaCUiNd0s=;
-	b=GoRw4Ef7ass9Q2TMzteNjfHAvHQbZjzV2Wrs99XrhaxJP9B30g33Xda5//2Z8g+JW4d4
-	 Hk7v4vuZg4JTKjDv77YQCnQqKcXWfzzmePIdCekMPobE9eyu+nmYzijn4MvfdOU1ha0jw
-	 YXZPzrrfpxl+YU0JzjJLGbYdYaq2cVnwBZK+RtZXqyjrwyY8pREZksWSGNOsLtBI32tEO
-	 5d3wbSJDKLhCoJ5wqJz89nQOXIiOBH/6GaLo3mcORN4lxqpCsi/yC8tcHsLQTIkwAox8x
-	 u3UfVhYM5HLlqTa497h39dLY9Lx2r4Lbe/Fxzv90N21L/3k1pGTn/Rr+CUD7bKb66Gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4mqdJi0N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.69
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011069.outbound.protection.outlook.com [52.101.52.69])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796231749;
+	b=A63UEiLdV/IK0u3XGHzZMQwbYzrnvK8YNoCEzq6oJ9jpINKtX5pweUPi+iKVDff4o3VT
+	 Ig0OurlXLeUguW1yZtW+rdtAQOqr7ALPifVokIn4RfHWzVdB2vVMeSvtYGcM2rhe2xzNI
+	 ty7zo62+yWujdJ2GAnGUgWLSyzNuS867qw2AoxzMjqemjVtg1FbmcnKZ62fTtT5LCkFK3
+	 Oe4eubnZ8eZdiPDuE90OZIjy5Yx/cbgNwbGO8X0pEMpLUKWtSiOXbwlafwRIBvaBTeOMe
+	 dc6bYyEVDZigjsrzSIa+paReiVbfvtUSZgJuPvMFd0RvlEM04SsTKIaKU+1pmL47O7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231749;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
+	b=zyIO0acMR2ZQV0+3AzgWo6cb6/GQVnkAOFS48Pu+fcHUZpDsj+gz3DXlJW2d9+hSlFXL
+	 95DUm/U0/R4v3uv59D0rAJZujLBK6XQymIRZD86MASX0ysb7V4AK9OdBtLDAermqZi1+7
+	 oLU4Lbtdolw7DRXMQcOqNHv9W0wpSqSRJ0439qam42tEkx7T08RcaTSPSSw6WXmHDj/Ty
+	 rAWI5lX6S3+WZ50+2NJcSfIeBHzQWRMmJjKXyw/R6AJdwndr+74XP/co0/ORBZ+NAfEjp
+	 OGeXyl1bzOpvmV4dc+8+NrFKkmEUXT+0aLp83Vo1jLPslFeULdZNHIKX4GrWHDNw/7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A83606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A83606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA251606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:15:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA251606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4mqdJi0N
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ftsqCgnuf+tpdo2sWVC7MpR1vvzjgvSyrYjZfYHn4ZkodzUbUW8XMC9o0M24PJrpliW/kq6neoekcDzOy0Ds11jl+gzT4azrogYT7W0Mu3k7Y3URxDEbuPiEEqFZ87VQR2gk0NRDMlEdZlyD3UUnFajda38XzkE0NGRDr7uD6BK0FtWAXMBp/J+Veegd0XA5el0h8EdIheUWMbmDuJjW4/w7NSvA8f98Ddziun0C7f3ikgEs2iWhjX2uwNdoe6LFsYjIVIJvvV43krTJzew5u6LoQgVtTzcUS2nqLpPP+/g62ohmG/Jb+JpikCW0NhpFhZDTKoVA6Zp5/iBWL64nyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4VUlXpgGMh7aVjP88keXWmETHPpESHC6wmVaCUiNd0s=;
- b=VSLN7EQ9OUcd+qBQD4YhmPS4kbYmJkDfBDvke6ineGrsejDemrA5FEBH17VuSrGgzTT8VemFdmJSi2LI3qS7Ea1GS+sCPXu/3CdeQfmUitN1P3FD8gaxL7JoVpPAaCou8WD7AyJTr5q8uZdfE9rCyHi7DITjPsbr8GVXJoWb786ia8JIp39MOegVHanam+Qg44XpwyY2uoizxM3zq1oVTNsovQnZT1OFwMRNxIIFe9BgwfJdqwlE/HTQzLqiHA+M6RF9LlvV+cRvEjEVhak95VB2aLXotFoIvejpxvh0SNLVIoxFR8H/2AlkQ/4xPYeLuEIRJk5xyXj49vaefgsMhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4VUlXpgGMh7aVjP88keXWmETHPpESHC6wmVaCUiNd0s=;
- b=4mqdJi0Nt+qwBCCMOSNbOvlHX+qneW8rRIuX1bawXy5sp5+sTfcJSmxTzenl+Ei4sTk9H4Wg4a3O+u4n1ThtCgZeaAoEOB70dSwncw1NPxlgw6fLhQs7apI8k2m+XlFtA3BCvYQd0GqEcjGDZFxwbaUZl1K/unZKSth5v5PnooI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 17:14:43 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 17:14:43 +0000
-Message-ID: <e7888a66-6f8a-4688-8060-dcfdb4e892a3@amd.com>
-Date: Wed, 2 Dec 2026 11:14:40 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
- Concept
-From: Babu Moger <babu.moger@amd.com>
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Tony Luck <tony.luck@intel.com>, Ben Horgan <ben.horgan@arm.com>,
- James Morse <james.morse@arm.com>, Dave Martin <Dave.Martin@arm.com>,
- Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
- Chen Yu <yu.c.chen@intel.com>, Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
- <b63d0868-68ad-4635-acdf-7a80adfc1346@amd.com>
-Content-Language: en-US
-In-Reply-To: <b63d0868-68ad-4635-acdf-7a80adfc1346@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH5P222CA0004.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:610:1ee::8) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=TPeOK6xG
+DKIM2-Signature:  i=1; m=1; t=1796231746;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:fI1diInM21W16F5BZE30nhaBUACN
+   P9EZ44hXVlhgiIUyYMa9cqz6YDqn2kr6CXAAaNhX+48+o5ClVtDg/wk8OnxIWbH1RvENNRID+Wt
+   lzV0k6Tj2JfgtZig/v5XoKwwjV03sdyJPvuK3GnflwSVC90RFLm37WfF0XECE4GB1z7O2BxAWuN
+   Y7/8hSAcukrE9TOH7+VRTIJIrH+seYOvEcbajnCT+3wbedZKAET+UxBq4p7ioDbM7DpBZ8rT24g
+   l3G3US2iMzk3HoGcBxIORtmxFpUReqodjveI+V3LRGvrkKm0i4X676obF3ZnJSqoYeo90jglHkH
+   yrdQUio5U+qF+w==;
+Message-Instance:  m=1;
+ h=sha256:
+   tH2iPcxyCmyV/x1Cwu9Fq5uRK/xk9pRH5Vt+rP8onvI=:
+   egxUnRzFT6Uq3rs4eeK1IpEfdOPJP+bC/kJQgAapir8=,
+  sha512:
+   O6k1xFSJ73Dx/2odYKt113wSDbrsRe/df3OQF09+mmOAP+roln6m0Pan71ou2Ex0s0A7T2hP+eMTB5mzBsbFdA==:
+   Bqbf6LDYOYU0zpqjQ3pNxbyfepv+KrMusA6WI8inLhQ9hRkFaFUMZlchhKfWjqIpiGEfxZDbeJoyUXsbQbXGAg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796231703; x=1796836503; i=w_armin@gmx.de;
+	bh=7pSRq5S9VXJAwvCPtAodZxFHMvwEWKFqF42dEJ8e22M=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=TPeOK6xGo/Uls7x7+XqDN9cGVpw0r5aEZYnmyrWbwD6Ijmuds/Ab4OtdRpgtfiPb
+	 vYVW+xS4S8KzWsWu8/wOmH1OzD6n6z4q4s8VrAUrxg9tDh3Cru23/8RyV7AsLO2Tf
+	 Wmlz1a4J1mj9OysKmqjFWLyFIlKFCM4wK6detbiqMN6b+Vd15/euZbSuzkXJbb5XI
+	 uSce32ONj/9ZYluHawYghl70Yg3YWkNE2/rTFsES10F1wpzgH3hCyMcoqNteVBPOr
+	 Oog5uM/sNw/sSMTu8L5nwGScVTd8o/QraYuTKb15Foa5IKZAdbKTYWXGkNAOxEUea
+	 Mp0X3QFQukkjSDCIOg==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MOA3F-1xoOzf43QX-00KBwy; Wed, 02
+ Dec 2026 18:15:03 +0100
+Message-ID: <ff7761ad-6455-4489-9037-acd5aa329935@gmx.de>
+Date: Wed, 2 Dec 2026 18:14:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,301 +81,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|MN0PR12MB5762:EE_
-X-MS-Office365-Filtering-Correlation-Id: 50ecb864-1344-4f1b-3bb5-08df5097c17f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|10067099003|260925022911599003|260925021911599003|260925021311599003|56012099006|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	L+MpFMYt5uYcp4Q5DOwnR2WHjfcS8Sx7EiOfr6zRIw6uMBSTwcaVioMuC9wqAR8ZcpRtFJQu4K+x71sMF2rNbxsJXPeCeiN2qs0bWRF4y5txAXAv1geilORjcMp4ZYfngPrDgQz+XXO0Y54za9/RS/kDp/4+skzt+3ukGulxySoH2QmQ6w7KUaa/AOGqcRkBb7br3Rmqa/6wQu1UUCveHkXq3CCLjY47v0bMq97UaqQ69W6ZMnKnjQJELUB6OVdgr2xNF89BkFrZipgbfDreWmGpbafo5cvPIaj37tJrNdvpCQSz2aACAW3fEJ7BHtupPTPhJPz5SEa+eT9l7cYQrL77vZOZY9DROGUFt6u8PMSnWmeV00kxaxfIpCzso1DrgIJhhRDmWLABraKA72yA4ZEbyCDDEVM+FmlMq+PiL2h0B8ByL9ThqyTqsu2QZz84gjaVD5NM+b8gZ8upg9QxlUKZK9EKagslvYFqw941O0cUABW5xvx+ohdZno/MmkPlW7wQWaOAI6Ss4/ThJAagRTSb5vsXCWR3BGZ7gp/blfo5ciVZMJ4dDjJILZtLV3CHcdgTIOmctdYPNIVa0qY3dkxy7O1hRdIt8xaqhSWSKHk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WkR0RUI0K0o1c2VuNk04R1hnOHpLcFNJTVlWZFVIbStUNWpCajE1QTVOSjRV?=
- =?utf-8?B?Y1o4UWVORXEybWtGclFwcjlNRGN4bllvd0lES296aE1TYjNOZ1dCUkVZRkNk?=
- =?utf-8?B?WXRHQnNSUjRiOWZEQmRlNlV2N1VsV0VjYzdidzBBZlUvc1Q3S2pKbHg0TVBE?=
- =?utf-8?B?ZTVGSk1ORHd5Y2IvSVY1TzRKdGhYeW9ZUWFoK3JTK2F1MDZRL0V2UmpPaGU4?=
- =?utf-8?B?Q0lUbXhnZDBWa2cyL0YzYXZDRktOMFM5bUFidWhsUHpXMmFiY2JXbmVuQzRC?=
- =?utf-8?B?ZGJOYXp2M2N0bXlQMkp3akpJeFRsVmltZDRxZmlIT1Q1RzdDaXdPMTJZVWhj?=
- =?utf-8?B?NzFsckp4VXJGZGxlVXllMVRwMjV6QXNhWURWK3NIQ2VJUDBOekpLaHo0dE4w?=
- =?utf-8?B?MEhGT2VBZHptTTNYTUo2Qlp2amZTKzBLQi9hS1ovSklnWk5JRTBQZlBYV0Ns?=
- =?utf-8?B?YUFQMkJWckszQTh2dW1qSXMwNk85bWVFc0sybUF1aHBYWnllRlBKcmErcG90?=
- =?utf-8?B?bnBUUk5iYnJzWVByemdKM2VBaldjRlViOTVzdmhDb3RkOTVWSEZQZGYySjdP?=
- =?utf-8?B?OGhxMlVqTndNNmZNT2lZOXIyUmJnT1A0UGh1R1lON0puOURiZFpUUHBWOTZT?=
- =?utf-8?B?K2hjeFBvdEhCTTBQd0VHbDh4UHAweTFIR05OcFErcWoyZlFxaDIrVkRvQ2o1?=
- =?utf-8?B?dW9abzlsbUpSL1UzZjdlM2YyNXlXSXFJdVZsMjBBMGx1VzdNYlkrams4MDU0?=
- =?utf-8?B?WGx2RzZna28wWUxJSFdSRnpsVEdyd2hxS2hvTE51bE11Ti85OVJMazNNRjRm?=
- =?utf-8?B?LzRnVGRwZG9RdEh5WWpja0pZZGdEamFSTks1cC9xbnZXUEc4TnJFRklGcHdz?=
- =?utf-8?B?WThZeXdvTDYzZkRLenFxM1l6WjZTMHllYUJnYkRMdXN5RHd2K0pwd1FqajR6?=
- =?utf-8?B?UklIVEhHUU1RSkJIYlYzMDM2bFMxU0VVRk9vRHUvd2hCaGttNDNNMXhpRmRj?=
- =?utf-8?B?YzB5VTdidGdjdVRudXZ0cnhXTS8rOHE2NlJTT04zUkN4VUdpdGdVVWVVVzY4?=
- =?utf-8?B?dWdaT2c3Q0U1MEU0WXBlMHdDM1I2bHdYZWdPc1dhWCtiN01CSHZsZldLSUZO?=
- =?utf-8?B?NlV2UjNQU2hjSmZ3M0VWVmZ3YUx4RWZOaUJrZGU0aGs5SEVZRjR4VFpuajBx?=
- =?utf-8?B?aU0xcEZjSzF6T0FFNXdwRlREa2E5NkgxT3NYc1ExVVROcThzM2hpUlpwQTdT?=
- =?utf-8?B?RWZjZkdaUGRrd0VKNEVxNUZxNTEyd09sMDJ0bDk0TmkyQytMR3pXK081dE5F?=
- =?utf-8?B?SGh5eUJNdFRsV3QyaW12Qmxjd1MzVDRsUG9VdGZEZFN6OEF3cFJ5V1R1dkI4?=
- =?utf-8?B?dmkrc3ljK1ZDUjdnellVUGdqakliTEttZVpxdXh5TlZTZnNhYXErNnJtTlZq?=
- =?utf-8?B?QlM4ZGhkbWdaWm9ITEY2WGxaZzI3c0NlZHVaZW1UZnhNUnF3M2hSOGZrMkNK?=
- =?utf-8?B?Sm11QWljVFNmMzZnV1RDejh0emNIUU5IRE55QkxBYWhwQS9MWkJKSFp6YUVU?=
- =?utf-8?B?ZGRZQ2xhU0VuVXJ1eEFWemZ2K01lNnVvNXREcDBld0hyN0gwS2RsRmZqMUVi?=
- =?utf-8?B?c2hRMjEvSyt0UmpRQm1RV0lqSlZaYlViREpJTXR3Q0NvSmhGV0xVR2VlaHJw?=
- =?utf-8?B?VmprTkNPOGpoT3NwWHdKcFE0cy9GTkdTWXJEVVNDYW1nSXdXNGl0WSt0YThY?=
- =?utf-8?B?dmpETFBQV05lb1Y5TnFXalFEYmZnTEpXUDcrSUhTYnNHR1d6aDlGYWpSdGxV?=
- =?utf-8?B?S2lGeDZGQU1Ca0QyRnNodlJRWnNMbG8yK2ZOWUxEdWl6dTBsREZoY1VKRzZ3?=
- =?utf-8?B?aTArRkI3VCt1QWZkM285SlVINW92NGZ6OWdjTlhNWjNBL1pwMXlMalhGNHU0?=
- =?utf-8?B?aVJ6MHdqU0wzR1VqaXA5SHNwRjBxNURMRUpQOEZyTitjWFI3ZHNrL3V0a1RJ?=
- =?utf-8?B?b3R6S3dVWHZxVXN1bDlvcTl4R2I2UndCUlBDbkRDeDhlTlFMTkZrampOZVFJ?=
- =?utf-8?B?VGpiRk1MN3F3L01vM25NNk0va3NpMlhnckdTTC9XZFBZSHRKR1FzNy8xazRq?=
- =?utf-8?B?bXdCYlREeG4venlCMkhnSEVHM0cwUmd3bE03S0k2SlkwM3VYay9YRjdUZUhh?=
- =?utf-8?B?YXFuTC9VcXNLam0xRk5mMm14a0dkRnkwWHpBL216TGxwUFFIS3FSdU1vT3ZD?=
- =?utf-8?B?YVovSWpTekxpZDZTS1cxcHJwQ3ZTc2RLSk1FaDZ1UnZNUXptdHpTWm9VTGpK?=
- =?utf-8?Q?tjlnmWrHkr4Kd59SkH?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 50ecb864-1344-4f1b-3bb5-08df5097c17f
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:14:42.8485
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5Mwo+L1+Plju2k2q0xgj+VbgYhex9PkXF345KOOXThS6J9zVinxwKA7jodxg5ocJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/8] platform: dell: smbios: Add quirk for non-functional
+ calling interface
+To: Brian Mak <bmak@nvidia.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+ Matthew Garrett <mjg59@srcf.ucam.org>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+ Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+ "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261121000556.173028-1-bmak@nvidia.com>
+ <20261121000556.173028-7-bmak@nvidia.com>
+ <f3dc7e25-9c22-4b1d-9555-e83db82d05a1@gmx.de>
+ <792a7fdd-b2a0-4a2d-88b3-7aecf1af3d7c@nvidia.com>
+ <12ff3c7e-0425-42ea-9994-69f9d56a4591@gmx.de>
+ <a851c757-3110-4ecc-b920-a98736b190b5@gmx.de>
+ <f95b8efb-1719-4b39-9c23-5313903d1d4e@nvidia.com>
+ <a6458b0a-125b-4df7-b41e-a4975fe8905c@gmx.de>
+ <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <01c1d888-327e-4b6d-99d3-d8d9d3a5cc18@nvidia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:KMq+56VdHCOCDjkCQT3rZtANPrf5gZH+mJCTP2ljVGkacvkgZxH
+ 6qPRNnnKUNw8lRyJHxjsOBRVGnrE1uJeQ07lrtQhgBk9c5V9n3kublTx4+ykHRLObvgGszQ
+ cDqv0uVVnEsbTaPPQhw6FTHeUpiBfaUVL4inveCjhZ+JYdoGaWZQnVWzb+qzxSyBR84mKzp
+ 2C+TjPGO8SBpBsfZxt4iw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:G2q07s+lq6U=;upyBUK9FZbBIolNydNbBg9/IVT2
+ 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
+ g0tVVxyfA==
 
-Hi Reinette,
+Am 01.12.26 um 03:13 schrieb Brian Mak:
+> On 11/24/26 12:59, Armin Wolf wrote:
+>> i took a closer look at the ASL code inside the WMBA ACPI control metho=
+d
+>> (responsible for handling
+>> SMBIOS calls), and i noticed that the ACPI method will return the outpu=
+t
+>> buffer unmodified if the
+>> FFA call fails.
+>>
+>> Currently dell_fill_request() will initialize all output data with zero
+>> before performing a SMBIOS
+>> call, so a failed call will look like a successful one because output[0=
+]
+>> will still read zero
+>> (aka "success"). Maybe a solution would be to initialize the output dat=
+a
+>> with 0xFFFFFFFF so
+>> dell_smbios_error() will detect it as an error.
+>=20
+> In light of your findings below, this wouldn't make a difference.
+>=20
+>> I also noticed that the WMI method will return not enough data, so i
+>> think all WMI SMBIOS calls
+>> will fail starting with kernel 7.2 because then the WMI core will emplo=
+y
+>> stricter size checks
+>> for the output data. Can you check if this is indeed the case?
+>>
+>> Thanks,
+>> Armin Wolf
+> I removed the dell-laptop and dell-pc quirks and tried it on a 7.3
+> kernel. I saw that dell-pc fails to probe with -ENODATA, due to the
+> stricter checks you pointed out. However, with dell-laptop, the driver
+> still loads, but reading/writing things, like the mute and mic-mute
+> LEDs, returns -ENODATA.
+>=20
+> Given this information, which option do you think would be best?
+>=20
+> 1) Keep the dell-laptop and dell-pc quirk as-is, so that the drivers
+> both gracefully return -ENODEV and do not log failures.
+>=20
+> 2) Drop the quirk, and:
+>     a) modify dell-pc to check for the -ENODATA condition after whicheve=
+r
+>        call it fails on and turn that to -ENODEV,
+>     b) modify dell-laptop to send some dummy request on probe, such as a
+>        keyboard backlight info request, and return -ENODEV if we get
+>        -ENODATA.
+>=20
+> Or, would you suggest a different approach?
+>=20
+> Thanks,
+> Brian
 
-On 12/2/26 09:31, Babu Moger wrote:
-> Hi Reinette,
-> 
-> Thanks for the patches. Few comments below.
-> 
-> On 11/19/26 23:04, Reinette Chatre wrote:
->> Hi Everybody,
->>
->> I believe that discussions around resctrl's upcoming support for multiple
->> controls are starting to settle. This RFC aims to capture all the 
->> remaining
->> items in implementation as well as documentation. Please point out to 
->> me if
->> there is anything I missed.
->>
->> RFC v3 of this PoC can be found at:
->> git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git 
->> branch resctrl/controls_rfc_v3
->>
->> Please refer to the documentation patch for an overview of the planned 
->> interface
->> changes as well as user space contracts/expectations:
->>
->> https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/ 
->> commit/?h=resctrl/ 
->> controls_rfc_v3&id=95ff9ff7430095cb7264946c944c750315db73d9
->>
->> Remaining opens:
->> ---------------
->> - Ben: I do have a question about the formula used to determine the 
->> size of
->>    a scalar cache control. Please see patch changelog of:
->>    https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/ 
->> commit/?h=resctrl/ 
->> controls_rfc_v3&id=8695aab0997d5aa60e104374fae9701f51156c18
->> - MPAM only compile tested.
->> - The same x86 "SAMPLE" code as RFC v2 to demonstrate emulated controls.
->> - Add relationships between controls. For example, cannot set "MIN" 
->> control
->>    value to be larger than "MAX. Unclear how to do this in resctrl fs 
->> when
->>    considering that the relationship may span between emulated and 
->> backing
->>    controls. This is potentially something that needs to be managed by 
->> architecture
->>    and thus potentially without a consistent failure to user space.
->>
->> Changes since RFC v2:
->> --------------------
->> RFC v2: https://lore.kernel.org/lkml/d258a32f-12d5-464d- 
->> abe9-4720fb3e44b3@intel.com/
->>          git://git.kernel.org/pub/scm/linux/kernel/git/reinette/ 
->> linux.git branch resctrl/controls_rfc_v2
->>
->> User visible changes:
->> - Make scope a property of the control again, now in addition to a 
->> separate
->>    allocation scope of the resource. Expose the control scope via a new
->>    per-control "scope" file (L2, L3, or NODE) that tells user space 
->> what a
->>    domain ID in the schemata file represents. Needed to support AMD's 
->> GLBE
->>    and CPU-less memory bandwidth allocation. (Ben and Babu)
->> - Name controls according to the scheme agreed during RFC v2 discussions:
->>    <resource>_<resource_scope><control_scope>_<control>, with the control
->>    scope dropped when it matches the resource scope. MB and SMBA carry 
->> their
->>    L3 scope only implicitly, so their new controls show it explicitly, 
->> for
->>    example MB_L3_MAX, or MB_L3NODE for a default control at NODE scope.
->>    https://lore.kernel.org/all/bccb1249- 
->> e722-451a-9c75-8aa846713045@intel.com/
->> - Report "max" per domain in preparation for systems with resource
->>    instances of different capacity. A bitmap's "max" no longer has a "0x"
->>    prefix. (Drew and Tony)
->> - Drop the "min_bits" file. The "min" file of a bitmap control now 
->> reports
->>    the minimum number of consecutive bits.
->> - Only offer, and only allow switching to, "native" control mode when the
->>    resource has emulated controls. (Ben)
->> - Only allow cache pseudo-locking via the default cache control.
->> - Display the "size" of scalar cache controls. (Ben)
->> - Stop reporting scalar control parsing errors as being about "MB". (Ben)
->> - Document the control naming, the "scope" file, that control values 
->> may be
->>    reset on a control mode switch, that legacy info files return no 
->> content
->>    in "native" mode, and that non-legacy resources need not have a 
->> default
->>    control.
->>
->> Other changes:
->> - Require a control and the controls it is emulated by to have the same
->>    scope.
->> - Require only legacy resources to start in legacy control mode.
->> - Generate control schema suffix once during initialization.
->> - Fix initialization of the list of emulating controls (Ben), clearing of
->>    staged configurations of backing controls (Chenyu), and Haswell 
->> control
->>    initialization (Chenyu).
->> - Reword changelogs about CDP, allocation size and the bitmap control so
->>    they no longer suggest resctrl will only ever support one cache 
->> control.
->> - Fix checkpatch.pl issues, subject prefixes and changelog typos.
->>
->> Series structure:
->> - Rebase on:
->>    - x86/cache branch of tip that is based on v7.4-rc1 with the queued
->>      resctrl cleanups
->>    - MPAM domain separation that was extracted from RFC v2 and submitted
->>      separately:
->>      https://lore.kernel.org/lkml/ 
->> cover.1794283825.git.reinette.chatre@intel.com/
->> - Squash four patches into the patches they support:
->>    - "fs/resctrl: Provide control to cache allocation"
->>    - "x86,fs/rectrl: Provide control when requesting arch to update a 
->> single
->>      domain", which also keeps MPAM building at every patch in the 
->> series.
->>    - "fs/resctrl: Expose bitmap properties via new files in schemata 
->> folder"
->>    - "fs/resctrl: Include emulated controls when determining control 
->> field
->>      width"
->> - New patch from Ben: "fs/resctrl: Display size for scalar cache 
->> controls".
->> - Move IO allocation control selection, and the helpers that display the
->>    new control properties, earlier in the series.
->>
->> Any feedback is appreciated.
->>
-> 
-> I compiled your code on my machine. The system booted successfully, and 
-> I was able to see the new control parameters and their values.
-> 
-> Here is the output.
-> .
-> ./L3
-> ./L3/bit_usage: 
-> 0=SSSSSSSSSSSSSSSS;1=SSSSSSSSSSSSSSSS;2=SSSSSSSSSSSSSSSS;3=SSSSSSSSSSSSSSSS
-> ./L3/cbm_mask: ffff
-> ./L3/control_mode: [legacy]
-> ./L3/io_alloc: disabled
-> cat: ./L3/io_alloc_cbm: Invalid argument
-> ./L3/io_alloc_cbm:
-> ./L3/min_cbm_bits: 0
-> ./L3/num_closids: 16
-> ./L3/schemata
-> ./L3/schemata/L3
-> ./L3/schemata/L3/max: 0=ffff;1=ffff;2=ffff;3=ffff
-> ./L3/schemata/L3/min: 0
-> ./L3/schemata/L3/scope: L3
-> ./L3/schemata/L3/type: bitmap sparse
-> ./L3/shareable_bits: 0
-> ./L3/sparse_masks: 1
-> .
-> 
-> ./last_cmd_status: ok
-> ./MB
-> ./MB/bandwidth_gran: 1
-> ./MB/control_mode: [legacy]
-> ./MB/delay_linear: 0
-> ./MB/min_bandwidth: 0
-> ./MB/num_closids: 16
-> ./MB/schemata
-> ./MB/schemata/MB
-> ./MB/schemata/MB/max: 0=8192;1=8192;2=8192;3=8192
-> ./MB/schemata/MB/min: 0
-> ./MB/schemata/MB/resolution: 8
-> ./MB/schemata/MB/scale: 1
-> ./MB/schemata/MB/scope: L3
-> ./MB/schemata/MB/tolerance: 0
-> ./MB/schemata/MB/type: scalar
-> ./MB/schemata/MB/unit: GBps
-> 
-> ./SMBA
-> ./SMBA/bandwidth_gran: 1
-> ./SMBA/control_mode: [legacy]
-> ./SMBA/delay_linear: 0
-> ./SMBA/min_bandwidth: 0
-> ./SMBA/num_closids: 16
-> ./SMBA/schemata
-> ./SMBA/schemata/SMBA
-> ./SMBA/schemata/SMBA/max: 0=8192;1=8192;2=8192;3=8192
-> ./SMBA/schemata/SMBA/min: 0
-> ./SMBA/schemata/SMBA/resolution: 8
-> ./SMBA/schemata/SMBA/scale: 1
-> ./SMBA/schemata/SMBA/scope: L3
-> ./SMBA/schemata/SMBA/tolerance: 0
-> ./SMBA/schemata/SMBA/type: scalar
-> ./SMBA/schemata/SMBA/unit: GBps
-> 
-> 14 directories, 49 files
-> 
-> I noticed that only the max values are exposed on a per-domain basis: 
-> but min is displayed only once.
-> 
-> ./SMBA/schemata/SMBA
-> ./SMBA/schemata/SMBA/max: 0=8192;1=8192;2=8192;3=8192
-> ./SMBA/schemata/SMBA/min: 0
-> 
-> Is that intentional?
-> 
-> Also, I was expecting the x86 msr_update implementation to be converted 
-> into a generic handler, as we discussed earlier:
-> 
-> https://lore.kernel.org/lkml/6e440b7f-66db-4c4e-a6ac-2cb418739bad@amd.com/
-> 
-> Do you have any plans to address that in this series?
-> 
-> I haven't ported my GLBE code on top of this series yet. I'll let you 
-> know if I encounter any issues, but from what I've seen so far, the 
-> porting effort looks fairly straightforward looking at the sample code.
+I am not sure why the ACPI bytecode gets away with returning a=20
+undersized buffer, but i fear that there exists (another...) bug inside=20
+the Window WMI service where the length of the data buffer gets ignored=20
+during parsing.
 
-I ported the patches on to of your series.
-
-One question about the naming:
-
-User interacts with the supported controls via the schemata file. The 
-schema name of a control is constructed as:
-<resource>_<resource_scope><control_scope>_<control name>,
-<control_scope> is dropped when resource_scope == control_scope.
-
-For GLBE, the naming would be something like:
-
-MB_L3NODE_GLOBAL if the control scope is NODE
-MB_L3SYSTEM_GLOBAL if the control scope is SYSTEM
-
-Is that the expected naming convention?
+Can you check if manually executing the WMI method under Windows using=20
+powershell and check if the call succeeds? If it does then the correct
+solution would be to relax the size check inside the driver a bit.
 
 Thanks,
-Babu
+Armin Wolf
