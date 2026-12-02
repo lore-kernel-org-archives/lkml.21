@@ -1,74 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205648;
-	b=1ACb/wBWFB7DZYra9mcE+GMJvdx/Om2tsq66BbX4CtlZouyoW3V5F0B10E5k/eGAw7ln
-	 ddWsUX5z51caephmhsDFKX22s9GtZFSzn73d1XFak/2at+LBkCgztQfx3ue+UaPZmMuwY
-	 rQjr6N3BBQFbISfZhVNtEh2RyCzP7yLZZtifdnt08RnIeN1oCgzeHy1RpUgRPsoiNYLrX
-	 U2LPTzbfQ/bVkBt4KzG3zeVVdBgQJoKO3Ajr1iRKOZowGmacPNMY2Qf2G6DqLL/cD7QYH
-	 tR9QsV1dSlPoff2Hiln1WIpo+SO2mljvP3I5nxYNL0sOwAeIGSvYZ899guq5YSk5WRw==
+	t=1796205654;
+	b=j/sR9T4/SOsBPoaMCu2AVA4KXtL+3DejPTNc0Gx/lesjRrsjAy+ExS8lRy/X+bBS0gKR
+	 HR8OYVcQKbkV8TMO2RGL4an/cNjOrN8u9EfVlDH6cFE9SJCSVvvY058KWshhN61tpqoHz
+	 jj+7lu1HIBPQ4DEzEWWGBoYmGzhZbv3dRUrsu1baknT/UgpSrkLsefvPEKjRAzA4OWoKk
+	 hJ+sqWbuQx3yXYce1Hgq4YlqHgo6OSd/M7YsCSRw/JMHHiu7Jo7ha8DMqeD4vK/w1tC4I
+	 hhEFZ8Fno1wYQ/q5xgKa0297BcOidHzg2IjscVXvffH37TUV7E19gzoxbKXNmST7zbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-	b=KTO12A5KGn5bhFRj+kjfXIL1Eik5glJmUbq44rrss5K17RHnVPcUQ/1iCVHnQwGHybME
-	 r7qwpyTwxalZIKZ6Brgj/QgG/CjCecNJq5rIzDKCaiyyspWMp5+xpF9tbnwyzXTPjCSyz
-	 0iq5VPtYFtn8Ys/oFjvarMpQTtVIgpb8x3W8nVY9JNotFJUBVkOA6EU2E2ke0VjyydBrG
-	 RI9zArCRQTaj9/8AfIoRZMT0evhXTjglYMK26/vItKTduRWpqvvF2JKNHwNg1QDWwxd/s
-	 obug8AaMFAgkmVp/WbLL3HtU9uW9MMBTUEnvF3APm/luUX64xP7QKN/AwtY4Y3kPwhA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+	b=Sy2YdBhvpbxSt5Bvm60W0RHeJubIGGGS5oeXcQHd1Q8J99w5vFeNYBaEZETer89wzjgC
+	 EQ2HkktPPC1ZWLnCp94leEuYoxIV3VH77HBUKkf07fkIwzdZR/RyF0fA9TCM16la94R1F
+	 FNRqsJUm8jfZ+aCY9xTh28j/3FfNjERwS6RXMB8dsgFwiQr/XNQQQ0SVS8aSxCAz9+KLU
+	 Zmg2wULszPP3uGlIURXGctXkei7+JgcWVayWMp+HKuDShZM1WUiYcZq35rrORzcMSayjN
+	 IFCAkm/BH94VLL+ekc/9VkDIkdqJjv4liTcaRrWFeHPj1Fxwnm49+pKIxO+LTpMTMTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAGsn4JN;
-	arc=none smtp.remote-ip=209.85.218.72
-Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com [209.85.218.72])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f4SfTC8M;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FCB606A337
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FCB606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B52E606A684
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B52E606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAGsn4JN
-Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50b170ec5aso1094626466b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:00:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f4SfTC8M
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c513a854320so1107331066b.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:00:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796205646; x=1796810446; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=YAGsn4JNgiE+0y1bqmB/ZZvZFy1F2Nl5mk1aT9gsscnH6uxa7xCxb8FlON4dkX1yYe
-         hWfc/HufWwhaTUMYlKVpJHKaHO3hEgiwXBiyEdnsRImn1NcTjtOCFeV2Y7y5fk1J4XJA
-         20y/zBBWQVmO2kmUsmV7wYgy8phLchwiJxHvE+Td5I2yVBdK5POTIeoB3jqNwc90EqH4
-         MizJU9l4WBiNTt8wiPfex8KlRuuNKTBrgJuPLCECEbZXmimv/BWm6DG556ro9qBGFXcQ
-         901EmWaF66BlEe909qqr50Eo/j1uYZbOKWtpeoO4NlNTMac0snD4JFYKLEfLx6TfUUbh
-         jXbA==
+        d=google.com; s=20260707; t=1796205653; x=1796810453; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=f4SfTC8MBDSOSNdmMU4uwFXVjroz+bsOk5mQjj1Oaa6kBXUUEGznaG7W1vmmgN60Ax
+         WwxOc7Bb8vvUJqxSN8AWrtjnI4fguzEuihGwRcI0YB1wpDU9f6fZsvOrF2MN4SDXqb+y
+         uxixasBVNUVUyYOkYyph1v/HbGuPmrsGqT4XvKDaBbfzH/fZSon5pY61Szbo5PF9pZzN
+         o05ONwNEBajCeZeXOrHh2/2A03NRyxG7vsq+Ig9HWKxTzTFu785sGkOQBU9De8FWibIu
+         Xr/55lUFag0Qk67HWYPO+B1Y2tRP79GIr8fCMmddpdvA8a4Bzgmw7XVMpWh+IUGHwrPc
+         ZLBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205646; x=1796810446;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
-        b=RWq98gRCpnd0WYwoBMEabzJ7Cva7KXmw3/Pz+YItnREPOi4pX08hsLNMF3gB0gwdYO
-         3s1Y8FK/2++/r4LlZg4ZyOEaG9bwmuTFHQoCeGAITYxWiA3+AEehpDbqqnYsIU4FckNB
-         GyTapynk5Sk9/TParCcB2p7jpz5D+1T8jqvOmHwJ9CdJIfEoxcSKmblHf2QPU/eOxxi8
-         iAi3s21HMGeME1iZttc1ofT8f1jUAjyvf5aO9LFf3gM9t/0Bv7rsFcKcQ71AWrRiOCqP
-         WayAK0D9Oy+qJBU+pA3FSVFTnLh6ezBNFljwv7l2rUyafPppJZdCvtH3INjE3Kqh+LOi
-         DjMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGP6ORa1KtmbjMiv31MW8Bum4E37MJA2ReYDkbJJBQILm8YWyV2567F4OHmFxwM77zBbAvLmLbtBKgGjvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z953L2XRA2H7YHKtG2lU+v6ucFSYpzAzYA9QXcEO1duEg4AjxqX
-	Loxb0s3xUSc1GtplONVRDurlksoTW3TVr+I2Faqzs44oMChy+WIZNkdflQsMPvGbD0nPw0I6LWp
-	bADWDEACTKun58hTEuA==
-X-Received: from ejde23.prod.google.com ([2002:a17:906:817:b0:c3f:cc01:4b71])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2531560266b.31.1796205645960;
- Wed, 02 Dec 2026 02:00:45 -0800 (PST)
-Date: Wed, 02 Dec 2026 10:00:45 +0000
-In-Reply-To: <2vxz8q2fwhqj.fsf@kernel.org>
+        d=1e100.net; s=20260707; t=1796205653; x=1796810453;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=nS9pNkXhJQTShOvQRIv0nf8lls7lkxxd9qjbjri5v0VUC/6qV3smcTnmavvy0Abj6z
+         AkZhfx4goYkplhMhZ6c77pMEcDE/29lFZlydciBW7CjAPZoX4fmYaZKus8ToTAprTpvq
+         9AXp1ntSrHwHLUvF2L6llpho2Lj0DNS7pfCkOxSOY90HBZIToF0Tuu1zda/R8EvuCFHG
+         Kh8Ws42E4CUW1vvoBkdkGXbpAwm1SePPOgx4bWR+44BdftkreGUFb6KSew4Ck+QqI9oL
+         a6/IA0R1AMpX2yioNfMlbGsKcee4ogLtYN0NjulSIS8eMbMJBbiJGUDcL3NP1sbymVGR
+         3Ceg==
+X-Forwarded-Encrypted: i=1; AL+hErHXlASpm0xzaNmWCyN7HmrxqYQZ3uU4yreqo9EnDP/6BY0w5EAqnSDj7NlWa+n7FjDK+OSiSi7IwVoBTBw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q4BoU2MwVTxxbKU7M5NB5HOt2MtHzbezXiGY4cC/bAfnvngqo
+	SLY/pByhpNVkHUoEUKJ3KkWoOCbE6hPzktT1YT4AWPwFNGDW9JgmEw3TVjs2IOdb7Q==
+X-Gm-Gg: AZFdTZcQ0jGGwwbp/uzSlJgG/EHcwqxCagP/rISIg8ks1TYgjWVis/+bo52QBqxnL1q
+	W4IKppXNMd/n2NDLkVpEh0cA8afBq8M/54mN3BYiG3ygxNhln8yCUWHF7K6M84omn+ZVFMTRcRt
+	zgtgwai8a36PPAPn4MShKGXBSUpMxdehkkeLrDLlTU9xEqGEGCB1EeUjFiXc90uvuhFrm7eyFJI
+	I6iyB/qvWvKrvQC1sJvdw1Nz/AYYNbG+8GUgXQPksSTdBMktR390eO8Y553PV/VCsv931Qugv9i
+	1R2SmvLABVGj3g+4Uwkm8NxYM/yg1UA0ssGqQ9vXsBHqmNt8yOGpyIza0acxtgX6BXc99ltxCxI
+	IAVVU30kscUBpcqwjr5ODv4EYrvcfAWihi21/f5l0xQcDVZoS8LllecH/4ETReNAlvS+jRuZXnA
+	eZfVgk1DsJqc6pNmkTwoTBYP1bnAm4QlJgJnUuUDN6jGm8YSkV4fidYgUPMeXNJm98FKP88I0wF
+	vlDd4b3WDBQQFwXfcZh2/tBqN4X0X0CVCuAxVpLBfy3U93kUTwmoythHdo+knPf+T0RBzaPPQwo
+	e9rEWzcVUSpNeQc6OZg3UU/rg8wsh5e0f5rk4ey8XBQeSUaUpFzC+gCxAHsWmTked9ulAHKXzqh
+	pTHnAmsFky07MTiAc2f+l
+X-Received: by 2002:a17:906:da0e:b0:c46:a72:e0c3 with SMTP id a640c23a62f3a-c513a84dd04mr2658000566b.16.1796205651971;
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm692933766b.14.2026.12.02.02.00.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:00:47 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sudeep.holla@kernel.org,
+	ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org,
+	danielmentz@google.com, linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org, iommu@lists.linux.dev,
+	op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 8/8] optee: Add support for lendable-dma-pool
+Message-ID: <aw_sT2Za4HvDFBDc@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <20261111110738.872947-9-vdonnefort@google.com>
+ <179578166371.172025.1170602724631713692.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,88 +106,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-19-tarunsahu@google.com>
- <2vxz8q2fwhqj.fsf@kernel.org>
-Message-ID: <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct memfd_luo_folio_ser
-From: tarunsahu@google.com
-To: Pratyush Yadav <pratyush@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179578166371.172025.1170602724631713692.b4-review@b4>
 
-Pratyush Yadav <pratyush@kernel.org> writes:
-
-> On Tue, Nov 10 2026, Tarun Sahu wrote:
->
->> Precede each serialized folio entry in the preserved memfd folio array
->> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
->> features can append fields to struct memfd_luo_folio_ser without breaking
->> compatibility between adjacent kernels.
->>
->> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
->> per entry and initialize each entry feature header in
->> memfd_luo_preserve_folios(). On the incoming path in
->> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
->> entry feature header with kho_ser_validate() and advance between entries
->> using fhdr->size so entries written with a different feature layout are
->> traversed accurately.
->
-> No. The flags in each folio entry is a part of memfd's ABI. These flags
-> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
-> changes, it goes in the memfd_luo_ser flags.
->
-> Doubling the memory needed to preserve a memfd is not acceptable.
-
-Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
-the kho_ser_hdr for collection entries and we will handle any changes to
-their ABI by their parent structure. So for pci_dev_ser changes will be
-handled by pci_ser feature header. and similarly memfd_luo_folio_ser
-changes will be handled by memfd_luo_ser which is aligning with your
-comment above.
-
-I want to discuss on this approach, same I raised here [1]
-
-collection entry that are allocated by kho_block can easily be
-deserialized as kho block layer has entry_size that is also handed over
-by previous kernel hence the current kernel can deserialize those
-entries based on entry_size. There are no problem in this. (even
-rollback is safe as well)
-
-Collection entries that are allocated by kho_vmalloc, are part of an
-array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
-During time of deserialization, kho_restore_vmalloc will just give the
-array of pages (a folio) that should be deserialized in array of
-collection entry which is memfd_luo_folio_ser, direct type cast with +1
-in loop will not work as the size of memfd_luo_folio_ser might differ
-across kernel. So, Like I suggested to have collection entry size in the
-parent structure (folio_ser_entry_size) is acceptable design here?
-
-struct memfd_luo_ser {
-
-       ...
-       <kho_vmalloc ptr>
-       u64 folio_ser_entry_size;
-}
-
-~Tarun
-
-[1]: https://lore.kernel.org/all/9huzmrrbpb7w.fsf@tarunix.c.googlers.com/
-
->
-> [...]
->
+On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
+> > When memory is lent to secure world, fatal CPU speculative reads can
+> > still occur while it retains a cacheable mapping. Use the
+> > lendable-dma-pool API to unmap pages before lending and restore them
+> > upon reclaim.
+> > 
+> > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> 
+> Thanks for all the rework, the OP-TEE changes looks good to me. FWIW:
+> 
+> Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+> 
+> -Sumit
+> 
 > -- 
-> Regards,
-> Pratyush Yadav
+> Sumit Garg <sumit.garg@kernel.org>
+
+Thank you for the review, the new approach looks better than what I had in the
+v2.
+
+-- 
+Vincent
