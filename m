@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249963;
-	b=lzy9mYoGbd96Dy7W9acZYfrVyPqAeTTWp+kHqCQCbdsBRfArWZbz74LFCAh46QnUnmNl
-	 XPNuJJPASH21zv1GHmrg0ok6BUWM8LWzcdIt2iT6P4vVCZf7mG907BH1wiNCQG0iKzkXd
-	 XTEKD3VavsHSShecbTKWzz9OuLsXsJNg3mDo2/mdCPpfkqCs4/0p6ylPfcZ1ZbJlaL5iw
-	 sHJGtP9xQf7c8E+sDOe3YhWVFuV1Oaz8crDGBqsEKWRIXh4avP9Ug2c5scT+BovmN3s2b
-	 tvAUSV4P9R1fsLnxGDx2tt1ph++nnN+SZzN0JHQqHH7mkN2L3RaeoG+4cnmerzMbNQQ==
+	t=1796250028;
+	b=tcNasgpiqEBAiFcYqvk99y+cd2K9JOyMqezAvnlGDGtRUkSEzgCl8OjWghfP6crWl5jE
+	 pI8aQ3e53WbXvQ4SnLU68zDspjmt97NRIFuO9nplhsbxOifAZnDEGL+lJrCkXNAdubFjm
+	 DU6PGuHU5IeAw2bMmPcXV+fO8KnzN83N+veAqwUN85hYLwBRoOYx3pc62viPbm6zTXviv
+	 RGf84PTnVgv8g4ltTel+7v5OwQ/0/Du6gRQwZ1COz6+7FxztfcC1fI8O5HdWWGePjozJn
+	 GovXSaxhWEoo6OiJKFMkNOsgIbVNNULpFDLcSEqPPpi3mk5tXQszju3uWLZHKkvUtSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250028;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=FjYqDWOeuHugJDQTws8TjH2qsQ6leH9swdJ0WyfIStI=;
-	b=uWhyfJzM7a+LhGzigrxY0AdhIk8TgQQ6US9PGNDLzqt5obkQ3Wf7+72e8jidHljo8vJw
-	 rFKq2OUePwRGkr9bOtplOiU0tZ86lLU6NO6JujgZEZiTsgbZBBjJm4e2E88vtilg6I9e8
-	 KSyNV7p91S9hPFTKSMlpuN8bRbDleronDwbEHqlimT721vNXETZRw6UWgV6I7ORF14ODL
-	 Vw0ymvfr1GBNhH7cGE6eZ4ciZM+m13hw044CDmrF+XLz8DbBQQwIytz0F6B/XI/p3PBEK
-	 5ISGshHpAzQuvfmhVMdnJ7LSYR3KECV9LP3XlTaIpu/clyoc3ej3EyeOdMmMpQxdBtw==
+	bh=iXcjTtDQTiRQLfr5aSPT2IO6I7rQzOinFtcUFzkm9bU=;
+	b=Bx0uniDeGFZEfatYQ1qYI67LftD+m558Y178U1Gcs1OvU8Mhu8oTn64tmzTIThHwyuxk
+	 WeKrJkkd8AWp8BB/HADkFEjfA5hZLFjqy+mDxA98JZ4g+tUCIpZhK1E9avxlMu6xzoiQy
+	 hKpxf2g843Swv+8c8sAB3/aewYlJQLxvZi9IgZbtWGhcfdfi1mRt0p1svYXFAdWhHAxTv
+	 +iYN3C4t0ExpPi1UzOTXn/ig8qIYhVhqW6GLeKJKN4qOJs2Rw0OhJTycmvM4DAmitgIVw
+	 CH1MxyogTthfFTykjgcRRFjWKnfnWzJZYOf8Ra5dUuCfvVrEvG9FQR75YMdbMPT6+Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmPCwRvF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2Q+WfAS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EDA606A322;
-	Wed,  2 Dec 2026 22:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFB8606A322;
+	Wed,  2 Dec 2026 22:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmPCwRvF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0168C1F000C1;
-	Wed,  2 Dec 2026 22:19:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2Q+WfAS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C9C1F00896;
+	Wed,  2 Dec 2026 22:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796249962;
-	bh=FjYqDWOeuHugJDQTws8TjH2qsQ6leH9swdJ0WyfIStI=;
+	s=k20260515; t=1796250028;
+	bh=iXcjTtDQTiRQLfr5aSPT2IO6I7rQzOinFtcUFzkm9bU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=GmPCwRvFj/9juoZugtVJNTDFGQMrEZfkrHT40quOr+DMhMrRm0+PLQTgbapekUCLW
-	 MFzZUZkqPfSN58wJMF3JBnmPLhKjk+Qrff3IwS75n7k/8WXNGcHn4L31ao4V+bFFlw
-	 08vlw077qoXk93cH3WF01ZVvIFyA5bo/K0ZNbZiKTT0U/b5o0s36ATM9nGm7DdVXzb
-	 +CxRFxLW/4D4JS5JMDavb+wj4L516zB6d8rWBJXPsVFbId6oaLYMQnrBfEM7SxDpmA
-	 aBFsed5kzrFD7QSrOFKHp4jwA/EG7lXfVVh/LPkb3g5XmrZ4R7ms6vAF+zMEabs39E
-	 edvzpRKGNU9gw==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
- linux-perf-users@vger.kernel.org
-In-Reply-To: <20261130002045.1964237-1-namhyung@kernel.org>
-References: <20261130002045.1964237-1-namhyung@kernel.org>
-Subject: Re: [PATCH v5 00/11] perf tools: Enhance namespace and chroot
- handling
-Message-Id: <179624996039.2462376.13530667019233037827.b4-ty@b4>
-Date: Wed, 02 Dec 2026 14:19:20 -0800
+	b=c2Q+WfASokWpkS826cDVdUezti3wtGFUd3yv7yP4BaSib6KEm+JUYn8R0qaro4AdB
+	 pUZscnwmwcb555eXbeWqX1M5PhqDWa/R3XmBnvV6NCr2pEoIjL1bLYwlA8jiB16/C2
+	 YetjIKhaIDm7a0mvkPzOfTY+1SLBfNBnbnZhAYSKvfiqGjOA6ZxsGe1qL9DnnnthuR
+	 AT0QxkW90b78AjJUviXxKonGKaShtZoaGQIutN72n8Uu3COURJvj2cov8CngQsLbqU
+	 YaLJYj3Us15IVoeLD5DEQ4bOVg3pPoLPOit16iEq7cpfxd5WmJzzM8S0JMhjkC4XOa
+	 nKYQMfyddLshg==
+From: Christian Brauner <brauner@kernel.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+ Kees Cook <kees@kernel.org>, Paul Burton <paulburton@kernel.org>, 
+ Shuah Khan <shuah@kernel.org>, Konstantin Khorenko <khorenko@virtuozzo.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261106-b4-prep-vstor-149847-binfmt_elf-enomem-load-elf-phdrs-v2-0-1c8b7b1dae5c@virtuozzo.com>
+References: <20261106-b4-prep-vstor-149847-binfmt_elf-enomem-load-elf-phdrs-v2-0-1c8b7b1dae5c@virtuozzo.com>
+Subject: Re: [PATCH v2 0/2] binfmt_elf: return the real error when program
+ headers cannot be loaded
+Message-Id: <20261202-getreide-trollen-ledig-e3eed802b03f@brauner>
+Date: Wed, 02 Dec 2026 23:20:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,22 +63,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+X-Mailer: b4 0.17-dev-79e7b
 
-On Sun, 29 Nov 2026 16:20:34 -0800, Namhyung Kim wrote:
-> This series improves namespace and chroot handling when perf accesses
-> files from /proc.  It defers reading /proc until namespace info is
-> actually needed, verifies thread liveness, matching boot IDs, and
-> mount namespace inodes against PID/TID recycling, and avoids entering
-> target mount namespaces for host-side files such as the build-id cache.
+On Fri, 06 Nov 2026 21:57:36 +0100, Konstantin Khorenko wrote:
+> load_elf_phdrs() returns NULL on any failure, and load_elf_binary()
+> turns that into -ENOEXEC for the executable and -ELIBBAD for its
+> interpreter. A failed allocation or read of the program header table
+> then looks like a bad file, and glibc's execvp() runs the ELF with
+> /bin/sh.
 > 
-> It's assisted by LLM.
+> v2 changes the errno of those two failures and nothing else. Patch 2
+> adds a selftest for both what stays and what changes.
 > 
 > [...]
 
-Applied to perf-tools-next, thanks!
+Applied to the kernel-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the kernel-7.5.misc branch should appear in linux-next soon.
 
-Best regards
-Namhyung
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: kernel-7.5.misc
+
+[1/2] binfmt_elf: return the real error when program headers cannot be loaded
+      https://git.kernel.org/vfs/vfs/c/296e9bafaab7
+[2/2] selftests/exec: check the errors of an unloadable program header table
+      https://git.kernel.org/vfs/vfs/c/00e3f3e675a4
 
