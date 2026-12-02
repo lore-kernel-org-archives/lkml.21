@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248746;
-	b=KsoJtYLPY/yzcSIzSVJutWF9XFHLCPU0HLlpVs/KXSWo0IdVTtTWKBFa7mca2zbUSpv4
-	 6Lm4cSGi2wkuNuotts7PB1RHVKQe3rLG3gRuG5cMm3QKAdo+rNFkH/hlzv8rho++se5DR
-	 SUdf6C1iK2ylciZfsM7l8AiUd6nzVd26CQFiYVcmYPi0JiNfkBBe62nRgdtka8QscSGce
-	 17sSZtZLzVVPgwt6y6Y5zbNFo9Nunq+/80C4lsM/JsRl2r4iDg+vYX5deWV/CGVh0kVlO
-	 a7yhYwdvN2pbRa55WuwEqw7kwaMB8wE4N4sIkoFxanuDDK8EpvO+DgqaoQX3hf9M50A==
+	t=1796248754;
+	b=5mc7Onr303EXeR95lmqWxP4tyO86r3gp5kFAkQNtZHMZenQ7M1jawXXXJbMA5Wc6F6Xw
+	 ZLipzI0cvIutwopcSJgJLi7qwkXqeMQHOMzR6MDYEbxTJVkz7b4oqukvueUZGn1MvFKu2
+	 //QPx0a/zpPtWZ6lV3kyIK/s1LkH3k6TQtab65w/AxzGWuEIx5F0juYTrdKZa3uJT2MWt
+	 zg1Pgkbkx+hsvL5/wtCviRUAjzzhZo4g/Ll+wWQTgfKFy9REaf682mvBFVA6uZNa6lU2M
+	 TEmQ7cuhsYAbXxLSvCFCHWeyj4ZRvIno3aCp0wEB3/U+unEhXdQ4rC3D1fJlmplxMRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248746;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=Iw8A/UEbgeYG2+nTzhfFTlE6kyEOVKSWAzRS6p4uQGc=;
-	b=Avb1pYfQY3JPN8sM2IPbjjJhqbScjxHzFXtXrrl23rMMu7Cr+VF57G6GSDSnJI8r6FiR
-	 mmO0dc9MxByeniHKyr2yu6/Oe1tw0V447RI331xyNzKwEfMtfxSsuBdhYcttWmDgfnXg4
-	 +o8kLWl2VSVkXWprYaBmjvLoMAsfoByMqif76sSR7mB0XhX/vzWoUm8VKID2HgpTLFmFG
-	 h09yAjJ0fZm4IaJeTlJle1ucDh7JYN7f1mLKKHR3g8Cn1roij4uB3aacQe1RF3hdkWQy5
-	 IlLdkSQp7+Ryywstws+W/xHTVIi/JO6OEvNOOElqtmbC332dfBz/W4zqKop1ncldD7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YGHJcyyFykswrs3byTaELZBa1RVsWFf3flWhHXtisEw=;
+	b=Kw5k4IqPvHZM0pZsPcFtzmvGJXiyZPHbN9W0sGyW4K1412z+9dfCS/jTfDpqshVTuZJO
+	 zcJ5Il5RzkxpE4MtZ6szFHtL4O/rx/bD9kCENePkIYh5HWeWKpkctuazdc32Y7J2Qaqdr
+	 b36jZc2/4+8caI9fcOcVoQ/Y4X6dCiZPF/lf6LcmhaDsYFoBSbH2hMJSW7V8WetM82PfD
+	 9lT9Pw7MhBxg+bkC/lNacgfr9gGD/8qvs9XvvI/B2JvxAPZ8zUlvK+g/RWwM0Er5z00Gz
+	 gssPJn1yrRxMJZpsXePOVta3hfMrWIzPD9a6brbi6uE26d7RzPt7SJ6nHihSCHe8zTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+Qan0QO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEh0J4AN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5197A606A32F;
-	Wed,  2 Dec 2026 21:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A5B606A32C;
+	Wed,  2 Dec 2026 21:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+Qan0QO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33F1A1F00939;
-	Wed,  2 Dec 2026 21:59:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEh0J4AN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715D01F008A0;
+	Wed,  2 Dec 2026 21:59:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248745;
-	bh=Iw8A/UEbgeYG2+nTzhfFTlE6kyEOVKSWAzRS6p4uQGc=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=a+Qan0QOuA6WMEbUsdNND4vfvRpdisfbWpBUpax0Nk//8BZ+GSYpXiW1AtyYTaOC1
-	 VCuL0OMoTiemX1RBebZ9hMTSA0agNJjRVmka/vuZYvSFfBEvK96aRyVNgtYBa6O63c
-	 9OueC+EapKxKsdzZxS3EVcfpRNSo8FfZdNU0EcAZtNKeZu9SfQoCJA84gtRtrDWyN/
-	 ioaf3FSzQ2EnFuxD8m06ZgFnxrQg8JZR1psNDm8BFgVbmBOrVERDJGl0zt/g8/huxm
-	 XxDpAIm3KWASWbVGxtPRWSO3ucPEuWtS7qzlVPqNXOTMnGenzSTwz7zGl+2owjwWi2
-	 v7YTQomvK6JdA==
-Content-Type: multipart/mixed; boundary="===============3303527564547597226=="
+	s=k20260515; t=1796248754;
+	bh=YGHJcyyFykswrs3byTaELZBa1RVsWFf3flWhHXtisEw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aEh0J4AN87TmmzNDvSq2Yc/ljmEQ6CVm7ofRtbiZWq+3A2umomY5ZcD2d/UFyMIZS
+	 uuYWXBierANLgAFkFXJM90eFk19ocgsgX/lrc5aXq4zNPgx+8VnUlfFHIVqY9ij/rW
+	 E45B6bjC1+fYEC+ZoGSyj0G9ihJ/FXSvJuS1B9zxBpV12BlYqYKJuiQl1eKjbgem95
+	 aoAiR7X2RWFnc/7c9rUk5Xlk/0FcSD+oBRTRdw3vud9Qm/4hUET21na4JUgMy/dXFT
+	 mIN++78lOwaYVbt/WOsgB6rGY2EKXLqwjICi7JF35BmLgn1L2S8MEIgCtMHMtXY9nT
+	 cFKt2LqA0HmLg==
+Date: Wed, 2 Dec 2026 14:59:09 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Hamdy Abou El Anein <info@daylightlinux.ch>
+Cc: nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org, irogers@google.com, tglx@kernel.org,
+	peterz@infradead.org
+Subject: Re: [PATCH] kbuild: reject nonzero checker exit status in
+ checker-valid.sh
+Message-ID: <20261202215909.GA2468262@ax162>
+References: <20261201220057.12323-1-info@daylightlinux.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,111 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <21f18a2c74a444895ff8daf1b42a4991873790df70b904b5f4934a99d7a7f373@mail.kernel.org>
-In-Reply-To: <20261202210415.517651-3-bgardon@google.com>
-References: <20261202210415.517651-3-bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 02/17] mm, bpf: introduce BPF OOM struct ops
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,john.fastabend@gmail.com,mhocko@suse.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 21:59:02 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201220057.12323-1-info@daylightlinux.ch>
 
---===============3303527564547597226==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Tue, Dec 01, 2026 at 11:00:57PM +0100, Hamdy Abou El Anein wrote:
+> The checker validation script only examines the output for the word
+> "error". If the checker fails without printing that word, the pipeline
+> still reports 1, and Kbuild treats the checker as functional.
 
-> mm, bpf: introduce BPF OOM struct ops
+Is this actually a problem in practice? All that would happen in this
+scenario is that sparse would run and print errors to the console. I
+think the current behavior is better because the user will see the
+failure up front and either report it to us or address it if it is an
+issue with their setup. checker-valid.sh is only looking for one
+specific bug at the moment and I don't think that we should be
+swallowing all problems with sparse in this check.
 
-TL;DR: BPF OOM handlers run under oom_lock but may still call sleepable
-mm-accessing copy_from_user kfuncs, which look able to deadlock (on mmap_lock
-or oom_lock); a kfunc filter or non-sleepable handlers may be needed.
+> Check the invocation's exit status before scanning its output. Retain
+> the existing output check because sparse can return zero on error.
+> 
+> Tested using a mock checker that succeeds, fails silently, fails with
+> a diagnostic, or reports an error while returning zero. Also verified
+> that a missing checker is still rejected.
+> 
+> AI assistance: ChatGPT identified the bug by inspecting the script and
+> prepared the fix, commit message and local regression tests.
+> 
+> Fixes: fd69b2f7d5f4 ("compiler: Use __typeof_unqual__() for __unqual_scalar_typeof()")
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
+> ---
+>  scripts/checker-valid.sh | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/scripts/checker-valid.sh b/scripts/checker-valid.sh
+> index 625a789ed1c8..38defc32cbd9 100755
+> --- a/scripts/checker-valid.sh
+> +++ b/scripts/checker-valid.sh
+> @@ -14,6 +14,10 @@ static inline int u(const int *q)
+>  }
+>  EOF
+>  
+> -# sparse happily exits with 0 on error so validate
+> -# there is none on stderr. Use awk as grep is a pain with sh -e
+> -$@ $tmp_file 2>&1 | awk -v c=1 '/error/{c=0}END{print c}'
+> +# Reject a failed checker invocation even if it prints no error.
+> +# sparse may also exit with 0 on error, so inspect its output.
+> +if output=$("$@" "$tmp_file" 2>&1); then
+> +	printf '%s\n' "$output" | awk -v c=1 '/error/{c=0}END{print c}'
+> +else
+> +	echo 0
+> +fi
+> -- 
+> 2.56.1
+> 
 
-> diff --git a/mm/bpf_oom.c b/mm/bpf_oom.c
-> new file mode 100644
-> --- /dev/null
-> +++ b/mm/bpf_oom.c
-
-[ ... ]
-
-> +static int bpf_ops_handle_oom(struct bpf_oom_ops *bpf_oom_ops,
-> +			      struct cgroup *cgrp,
-> +			      struct oom_control *oc)
-> +{
-> +	int ret;
-> +
-> +	oc->bpf_handler_name = &bpf_oom_ops->name[0];
-> +	pagefault_disable();
-> +	ret = bpf_oom_ops->handle_out_of_memory(oc, cgrp);
-> +	pagefault_enable();
-
-[ ... ]
-
-> +static const struct bpf_func_proto *
-> +bpf_oom_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
-> +{
-> +	switch (func_id) {
-> +	case BPF_FUNC_copy_from_user:
-> +	case BPF_FUNC_copy_from_user_task:
-> +	case BPF_FUNC_get_task_stack:
-> +		return NULL;
-> +	default:
-> +		return bpf_base_func_proto(func_id, prog);
-> +	}
-> +}
-
-The helpers that can fault in or lock another task's mm are hidden here, and
-the handler runs under pagefault_disable() with oom_lock held.  Can the
-kfunc versions of the same operations still be reached?
-
-common_btf_ids is registered for BPF_PROG_TYPE_UNSPEC in kfunc_init(), so
-every struct_ops program can call bpf_copy_from_user_task_str(),
-bpf_copy_from_user_mm(), bpf_copy_from_user_mm_str(),
-bpf_copy_from_user_task_dynptr() and bpf_copy_from_user_task_str_dynptr().
-All are KF_SLEEPABLE | KF_PERFMON.
-
-Sleepable handlers are accepted because bpf_oom_ops_check_member() exists
-(check_struct_ops_btf_id() rejects prog->sleepable only when
-st_ops->check_member is NULL).  Later patches in the series need sleepable
-handlers in practice, since bpf_oom_kill_process() is KF_SLEEPABLE.  A
-trusted task argument can come from bpf_task_from_pid().
-
-These kfuncs go through __copy_remote_mm_str()/__access_remote_vm(), which
-call mmap_read_lock_killable(mm) and then get_user_page_vma_remote(), which
-faults pages in via handle_mm_fault().  pagefault_disable() does not stop
-this, since it only affects the arch exception path.
-
-Two deadlocks look possible.  First:
-
-Task A holds mmap_write_lock(A->mm), e.g. in mmap(), and allocates:
-  __alloc_pages_may_oom()
-    mutex_trylock(&oom_lock) fails, sleeps, did_some_progress = 1, retries
-
-The BPF handler holds oom_lock and calls bpf_copy_from_user_task_str() on A:
-  mmap_read_lock_killable(A->mm)   <- blocks
-
-Neither side can make progress.  The in-kernel OOM code avoids this by never
-blocking on mmap_lock (the oom reaper uses mmap_read_trylock()).
-
-Second, the handler reads a swapped-out page of a task in a memcg at its
-limit.  GUP faults the page in and charges it to that memcg:
-
-  try_charge_memcg()
-    mem_cgroup_oom()
-      mem_cgroup_out_of_memory()
-        mutex_lock_killable(&oom_lock)
-
-which blocks on the mutex the same task already holds.
-
-No later patch in the series changes mm/bpf_oom.c or filters these kfuncs.
-Should the handler use a kfunc filter that rejects mm-accessing or
-KF_SLEEPABLE kfuncs other than the OOM-specific ones, or should handlers be
-non-sleepable apart from an explicit allowlist?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46974333971
---===============3303527564547597226==--
+-- 
+Cheers,
+Nathan
