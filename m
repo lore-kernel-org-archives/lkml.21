@@ -1,75 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225270;
-	b=HH1Lc69SKhUSh/IMM9A6yueeJJpZbyT8dw+NR1QT+Ww7uG+jRDo/Mjk8jXkHKu0/5iZ0
-	 0Nv0ArUIDC7kUYi/XTBOmjRc9VG8iIvuLzQInvW3hrYgg8vYp6J/ZyaROo08gKCfs6Ho7
-	 TDxflsVRZRuS6YQdyfPNwh9eSzh2ek81nHuMnj6YBhf81dbdJP96zpCuiDUSh5LFpbs8H
-	 K61/j4sMnjxbX6hDrNJUxBB2c8I8hyRbxoyKdKiHIhcQBCxWOVJD35EX+rBIkJpNeiZ6H
-	 IXWw8otvKgCxih69czX6O6O0/wBOPjDo1Nxn4MNmNNzKh/khxL6GHIvnqabT/9jkAhA==
+	t=1796225266;
+	b=bJb8stQdLJeaXe+cLsJSdmoqiqkHKweM5psjLiNAINDsrZjO9CfSr3kMoU1kBVzT7aIS
+	 0tygc26H01unQVkY4mHztcx5vcDX6+xj+P4WnJY7sO0wn3qsrg4lwtBEyOIK/zn+0Asyi
+	 85ZuIz7yJExQaKfGdhyvtzxrkx4mrMJza/sc695xnkhiXKCfmBHhOu0izkZaAfVC7QjmT
+	 Yzgu0Nd9z5jDpd7FUYjz8PnLOv0pb3tc3Q2/RgxRUKcu45tJm8vYnLtmuAI606uHG7xG+
+	 o0DTD2eOtsnem2oI2eSqJcmJ+5joysM5RnyWIYuEVdri7u3Md0qBipXahB2PC4UcWQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225270;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=j0AjBjigJoLZKhfSH4ZIKWRHg1I1qYhnVdAoleNCF1w=;
-	b=loYIo5OTdnzS4XGJoFr/BEIDrI/nqwPHsuwi7/uI6vxWEkGrPaHiasOPUgpIiD8TnVDa
-	 Y9f25WP3qeX9i0sGU05X3n5uJO7DaEpv0IsJyxHvPCKBvvZW5B11/Fi/RWJ+BLg4S8ny4
-	 DI2bULRLPVvU9YPoIj16XyqrP4RKsvnmXBkyfqJdm5OABBYjmy9gCjCC6Wu2JQSaXBMXg
-	 Hhd2yP/AtRql+df7fdUYWIrAkbQS5XGw37X7fkP18Dy1fODFuqkzixKgBUfCLtEEyd7la
-	 mKKgUvldHd1QA9/FcmWY703W4mB1Jj14n1B9Rz5pP6sX1+10kmmDyXYXY3x5PJWVymA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225266;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=rwpj0y9JpB+ICJ1TECdWaLnZiPRzAqsYZrLaBKp5REE=;
+	b=jyoacI1sJT1vOeXxdeZf3fb8SM5mLJkEKzsWJXceEM2bwJ8WTEaNgXXp3T89aqx1Qawv
+	 yU070yk/N+iYe49CM6+wOWDdenWeszxlArcaIAHJsj/EfRZrMLRKl13tz+dm4NXNEbiNc
+	 D2lOBfZjlBdpJU9xBDoiFLlHhmahJ5MICcw/mhENlMtUJlDGQ8PTy9sX7/F4VXyquesCs
+	 W8/z9ei4VAz3ts+J6+FiTuuCrp1JGeU3/FZUZ8qBcstarQYDvn0mjBWAtXQLfEXMFZQKv
+	 QHTqWkCRDC1YwT64vAC5/aox6z6Y7NmGGfTdkQe6xC4b0DvvMngUQXQFsJmSYtEYl7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="SM7BnXn/";
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ObGi+Qnk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MsKDmpIN;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E9C606A6AE
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E9C606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04738606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04738606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=SM7BnXn/
-DKIM2-Signature:  i=1; m=1; t=1796225267;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:lIqBgO6dIBR/WtjoYlE15cCEkxCI
-   8fefXKE4zv0APDTZSAsM55/lFKDyfEq/Xkbmht8lKoLGtRrkH9KXqYS1WBgyhUtDe/EybOHkf8y
-   LJmik9brHlYl0LtNnth+4YVoMyo2BvCXDPMjsSnzki0mOoExTQm5CvtjArydM/88Clit9OhUF8W
-   Xg2pfekvoNOvZNFayMehbdthfIjw4oq40XneTJE0xvLCtf6caz/yAI+0xtOzJ/XXRmPfmX8RaRt
-   62RV6vNAftNEjn9yumf7r936kzqlpybB1XCJqbhxN9hQUnXYmhkKt831MHvIxE+VYTuMwlagUxT
-   nYqVrEosvO89Pg==;
-Message-Instance:  m=1;
- h=sha256:
-   c3p2vPO71fg3JVHgNzFPrKOBWczXSjxUKI4epYbRt/k=:
-   MSq5FkXYLY/HZM9HHSqGrbzFtLtQNPqsBtPcJUyvIvg=,
-  sha512:
-   Va5gPDkkLf6k7lm+wTX3UvKBKbAvr9Mk99xr2fnmnUe5fB7qpaAEW1hhIZRd3y1B24iKCDA35x2W3d4XvBDlpw==:
-   t8O50bumnojCNBb6GWSdoV/73kwznBKe/yOpCwWrHziNN/2CMiI87VDgJTSxM+WWrKEZ0JCC6vu53lB5i/wtXQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796225184; x=1796829984; i=markus.elfring@web.de;
-	bh=j0AjBjigJoLZKhfSH4ZIKWRHg1I1qYhnVdAoleNCF1w=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=SM7BnXn/P3iWkf8fPDTw/agpwq4ZJO3TaFTWMsi3HhhHENuYLCUlyve+E+7szcE/
-	 mCFAELU/SsrTtFqXPy9gNYIO/Wb1Uejr59yqMZatAAaMy5uX1UFut0zFEI5qfEHLR
-	 mL1twQ553vx4gxwa/YJaHRBC95w8ZLxocLtrqf13knLqJ6HV64B/cFZmrHGnBBuel
-	 NFBB1YSkgFQYIRhPLx2hmdZRuWkBOZNsjZdMBKM9XkYVB+JFzKhTofW1tOljUHeoL
-	 H8mHiJ6PyEMsWYhrtFt5bKTNAtO36azRosJdXPMQl+NYeK9uYbvgQKjx3/UuijRwn
-	 jMOi/PfuOLI2g4R8tw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MOm0r-1xq9RY3hiZ-00ULPe; Wed, 02
- Dec 2026 16:26:24 +0100
-Message-ID: <6bc81d48-8995-4dba-8521-f7d783f26d4a@web.de>
-Date: Wed, 2 Dec 2026 16:26:18 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ObGi+Qnk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MsKDmpIN
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQqXm2605040
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 15:27:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	rwpj0y9JpB+ICJ1TECdWaLnZiPRzAqsYZrLaBKp5REE=; b=ObGi+Qnkq0YUNNnc
+	HIpOwxIt8bWOA4GP8iRWycCnWRTNBAsGbVnMAZauu1zDlXIYXYotiUE+yYvVhu5s
+	PZM3bxvSy44wLKgFyLdkZoprzc/fhvoZ7ZUOFcn8exgI+UVzv5aVxzXxgkheWw7F
+	HfAZrHFIvx9oZgwcRdf6BqBH/RBUMpHbH3Cxxp3K90JjyLoJzuaoJNrVw/6vdxOd
+	lcXSU9WU5uTiBXL8lRiqgDMkJR/NDgjqY5OqXBO/CUX9X6E9r9EpHTJcKbqw0I9F
+	5PxdgfUb9coQMcDAOmD6DHDuoyOqNyBPMgpUw6jyzTfLOzz7NRKjpa228Fz/STGF
+	xDo8FQ==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj56h1qr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:27:43 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-990c957f129so7915893241.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:27:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796225263; x=1796830063; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rwpj0y9JpB+ICJ1TECdWaLnZiPRzAqsYZrLaBKp5REE=;
+        b=MsKDmpINpzvs4gCJ3RwLZVMUYRBj8jRGXZuJ8FXn8CsGMFwQ2axUXbiQQ8TmKMzUew
+         hFKXnl3MK2ZcgG3nPunCzv+U70qLcMTw8pVhm2IREsV7DsFbylSaM07+Cx8qJBQN9qAW
+         hSxG4nGIFDz9AKqc+IFPTiApU9fCApDfURMF9sBz6iE+TfRWNjeK2B5jmvh99PhQD86o
+         9Hee5KuPOWtVd7NpL5LQYUtUnS67yzyMdtvIxNqobp64uyP5jdy08ImbSL0jRvL8FJmf
+         TIh0CNRaE8JmzzGrNKZrye+rfysR4JMBGavLbmipyUep8j++7x6uWhp6X+jC7HQmmVlg
+         k5zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225263; x=1796830063;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rwpj0y9JpB+ICJ1TECdWaLnZiPRzAqsYZrLaBKp5REE=;
+        b=TuYQdw5ErtWJNmEiVKi870X234yccKoalucKlD5QYtA0OPlE5b4cn5eRcOjzsfvOq6
+         nWfpkUPm7ULeKhGUVLY9zYsa7MKUsQInz3sI4DAJDR/NCf5jRNmLO8VaLIsL/MoqX28K
+         r3kd08Ic0wsZlCwjWM7jo6mQJCnugKoA7yCp1tSKMGxdOO6HIMy4nuDsMERTrFldC+0v
+         ia6WMtpytHsWGDe6n8Hzecgk608/P0g4pQMEhlujVbboNyKd6EYwd6ZQDCAER0V3xVJx
+         NR/SIuCuKFIXCaVua3OJbulHrbXJ88LxFku69C38oFvCOLisCnhWHm2/9S64Th6qqPY4
+         clUw==
+X-Forwarded-Encrypted: i=1; AL+hErGE/9UsyTTMfgulj28MUUlNEgCbdNUKa5GPEE1buUYj9vEGvVHRN0l24l5ERsN6Rh881qg9+b6uGD2fn6U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Tn2FzLjldXvzcHWqEXXjhjBfo16OYlpF/VD8gwYiHyd5+e7JZ
+	T9yQ5+rvYMcbEd2U6/s86f+z3Y3x5/oDx6IgItepADRHF9AbDS/6fl16q1EDNN4XonFiNcq4pt/
+	gkMdMG2ShquXxrt1Gn1U+EoqrpmBSYeP3BZVaEo95ZWdOvep6hgnezUu7XY5hQgtR6Go=
+X-Gm-Gg: AZFdTZdG5NO7Of5rO12dOOZyQgDyTDI1PAjV55VpQuBWCKD2hXj4gb4HRZivXAQSJ3r
+	bo+7Tcz6oR0oZxL76qyPAFidms18qtWH5dIaK+fPPVXUb/xkICgl+6ZAlnOBlT60Lg/rvSt48LX
+	eFmEh4GL3KjsIeOmhMvIS+GK/8NO3Wdr/FgU8+vFcTbt/pu2cPB5P+JIuzl0MbswjPJuPS3zKRM
+	Uzu/zipi86LcGJkzfJ1tYG0nl1sKf6c/XY3Sdsz65FdGNycJY7Fb6kvJTTByFiEhqNuQKbrWKfk
+	4/xVVipX3Mlntffe7EAQu1ZD+6QXoaJfphK+0p66Iwdl4cY9ajpzMTYj34UrShYGmDpHag3iPmA
+	BciGpgctW3zmoAqnIOM8kDu1inzRnzdkjOB40nPjBiriY24R8+i5gpCzjWM75gVUrcsFelwUzsd
+	rpuGKpylWBDz/rvcZaqN6OM1Hv/W+k6dSWSD+2tk8hK0W67ENKeL0fo3QbW0VnmRs=
+X-Received: by 2002:a05:6102:1607:b0:7bd:ce85:b00f with SMTP id ada2fe7eead31-7d6dba437bamr20344997137.40.1796225262725;
+        Wed, 02 Dec 2026 07:27:42 -0800 (PST)
+X-Received: by 2002:a05:6102:1607:b0:7bd:ce85:b00f with SMTP id ada2fe7eead31-7d6dba437bamr20344961137.40.1796225261974;
+        Wed, 02 Dec 2026 07:27:41 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849e598sm1127158705e9.8.2026.12.02.07.27.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:27:40 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 16:27:26 +0100
+Subject: [PATCH v2 5/6] arm64: dts: qcom: add devicetree for the Seca
+ Embedded variant
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,169 +117,1914 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Jose Nieto <jnieto.alaber@gmail.com>, linux-crypto@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, Corentin Labbe <clabbe@baylibre.com>,
- "David S. Miller" <davem@davemloft.net>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: LKML <linux-kernel@vger.kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>
-References: <20261202101036.116145-15-jnieto.alaber@gmail.com>
-Subject: Re: [PATCH v15 35/35] crypto: amlogic: keep the bus clock enabled
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261202101036.116145-15-jnieto.alaber@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:msW982crjeo+aCt64j5VBLGJonqZCoicdEnoU/bJZ7+Z9h8GVaj
- x8PPlHhCr9nIgASDDbOn3ImkYlwe4o1zs+lq71RwcX1hAcS5l+IIunX53ylsog7aNzgsgFH
- 4DRncv8b2r1mLi44gCH13OGUL2WDEBr9LOsckuD2CVsSBapCuIk0lG3SlTU7LC8Zntn5uh6
- UGVqLKgfuF8H9AG6ed+bA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:gr+EJAFB+98=;Kh8CrpT9eqb6kkyYWaTPLs9C+aM
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-seca-base-dts-v2-5-43d1951f68e7@oss.qualcomm.com>
+References: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
+In-Reply-To: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=54193;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=mDznnCNn4eEIpvVllLIY/1XUAkE7ja0LR4FzyNKNHOg=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrEDjfBTJIrzxVQjkq7v1yXO3GxN4hTFPtMMQ3p
+ HSphJtbBiCJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxA43wAKCRAFnS7L/zaE
+ w1j3EACNPnEvrgMooc4uUg2e/lK6feWZq3Kh8pHf67+FODwzwtm0BidrrTh+1xa9FeEWdldpVp9
+ ++9ukXQe+EY8QTwGgijPBBlwXORDgL7y74vQvLx/hXVCcx+nVtTWSdzKfv/EfNO3U3yCXTnZpkG
+ cNEQM6n2v8QD1TSowYuWD89aZlWl+1OWBw9xf9brV0AfZoA9vJB54KikYoKO6puJYwa9oc+Ovl3
+ mI20aUxXy83Z+L+if8uByuOCsvjyl40G2L415HXTVapOVeiZIV0BwlZuc9EiuEG/9Lh2rfULzdB
+ vC0iPxAKGYYyz2U5HTqU5oKsBlCHVAyio6pJjjzpgqBR8xVP+Eq2hvp7nno/8qhkHQ0UEhH+aEn
+ X9RRQw+vPrlAXTX/7N3SfVvv3bDsFv/R5/ZrEy6sNOvZUDOs7+pLYAz/96ZKBZvO6Y5ccbBknUK
+ SzrkqHpXstyZ1lNNoR3w8zlJnrRPkYdrrDpKn3oWcpogWfamJKvtI06Q7JeOdfsuAgPBeh0Ft7B
+ EW+WrSOFYr+eP5YCams61xi8+8l9P/0Qs+ELS1Ff3OyVWHhr6bIfm22LslnudFuJNrf84T/ZffL
+ LI4S0h61AMJ1uzpsOfOMYiKZSwFMg14XgJz9boaa7jWcYQqZuboJ9kHT73/HOR0mY+YBLvgJ2j7
+ +NSZZVubU92Px4g==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfX1N3CU+ydUKX4
+ /HcYxtqqGSZp6CdVg52c4xPrcUh6/jrIdXIgafWJ6K8qkzDZG+GOXOhUSphIdGj1yXywgYf4ZRE
+ rFAJEkkXx1ZYg4MFVPPnUI8miNkRipI+RQYEMBmh4E7Epryu9Po6wibZdq4cH8FDoGbhNCvKyPR
+ fpjLFshO3RvEWSI9CrzbXXKfyxIaXSG9OTD2UYJq7z0zHOHTSlmPOQrz2PiRudi3Y3LfHnWjBwT
+ ClCUs/jXIw6KcTUYTqVzTZ+6hOMWgHELFwQ0aJazBqrZ9Mh0wBxiOwbL5RD4B1vSlVS5o4MtRl+
+ spGdL1Twa65LVyQ3a9sMBC6E/DVr6L3BQ0zLdvNCVfnc3kPy8rXchoa7fMjN82kYWWJTgeMPqWN
+ IMC0ykG2IdzvJGNGexmW6+DVrZsc97sa1ikS0ONZE1PGmPGWpWDJbU9P9IBaZ72+S00XzOHpHNi
+ JGic0qAhEYYb3Ii+8Pg==
+X-Authority-Analysis: v=2.4 cv=OtXaWC/t c=1 sm=1 tr=0 ts=6b1038ef cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=dZ0VCFyakWNQtIhzOf8A:9 a=QEXdDO2ut3YA:10 a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-GUID: yqvfB-zy6pxVqTNbLilXYnwUlG-WF8cP
+X-Proofpoint-ORIG-GUID: yqvfB-zy6pxVqTNbLilXYnwUlG-WF8cP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfX+MGKNrK0aDd6
+ NfuK2lovwTvbQhlyVqSWEE+jLyTNpJ2FzjG1c9qiEC9TuUc3UYNxgGxAzecq4QOrXoEv7z8KDLC
+ hoVq7mR8WvQIdeqUfhubIuVyNSkjE/Y=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020061
 
-=E2=80=A6
-> +++ b/drivers/crypto/amlogic/amlogic-gxl.h
-=E2=80=A6
-> @@ -113,6 +116,7 @@ struct meson_pdata {
->   */
->  struct meson_dev {
->  	void __iomem *base;
-> +	struct clk *busclk;
->  	struct device *dev;
->  	const struct meson_pdata *pdata;
->  	struct meson_flow *chanlist;
+Unlike the GearVM variant, Seca Embedded variant has platform resources
+(clocks, regulators, powerdomains, pins, etc.) directly controlled by
+the operating system. Add a separate dtsi file extending the existing
+top-level seca.dtsi with nodes representing these peripherals as well as
+describing how they are wired up with the already defined components.
 
-Is it still required to store the clock pointer within the data structure?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/crypto/amlogic/am=
-logic-gxl.h#L82-L102
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/seca-embedded.dtsi | 1831 +++++++++++++++++++++++++++
+ 1 file changed, 1831 insertions(+)
 
+diff --git a/arch/arm64/boot/dts/qcom/seca-embedded.dtsi b/arch/arm64/boot/dts/qcom/seca-embedded.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6c3612f164465e86ecbb8e67aaf929549578c97
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/seca-embedded.dtsi
+@@ -0,0 +1,1831 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <dt-bindings/clock/qcom,rpmh.h>
++#include <dt-bindings/clock/qcom,seca-negcc.h>
++#include <dt-bindings/clock/qcom,seca-nwgcc.h>
++#include <dt-bindings/clock/qcom,seca-tcsrcc.h>
++#include <dt-bindings/interconnect/qcom,icc.h>
++#include <dt-bindings/interconnect/qcom,seca-rpmh.h>
++#include <dt-bindings/power/qcom,rpmhpd.h>
++#include <dt-bindings/soc/qcom,rpmh-rsc.h>
++
++#include "seca.dtsi"
++
++/ {
++	clk_virt: interconnect-0 {
++		compatible = "qcom,seca-clk-virt";
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	mc_virt: interconnect-1 {
++		compatible = "qcom,seca-mc-virt";
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++};
++
++&i2c0 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c0_default>;
++	pinctrl-names = "default";
++};
++
++&i2c1 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c1_default>;
++	pinctrl-names = "default";
++};
++
++&i2c2 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c2_default>;
++	pinctrl-names = "default";
++};
++
++&i2c3 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c3_default>;
++	pinctrl-names = "default";
++};
++
++&i2c4 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c4_default>;
++	pinctrl-names = "default";
++};
++
++&i2c5 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c5_default>;
++	pinctrl-names = "default";
++};
++
++&i2c7 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c7_default>;
++	pinctrl-names = "default";
++};
++
++&i2c8 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c8_default>;
++	pinctrl-names = "default";
++};
++
++&i2c9 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c9_default>;
++	pinctrl-names = "default";
++};
++
++&i2c10 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c10_default>;
++	pinctrl-names = "default";
++};
++
++&i2c11 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c11_default>;
++	pinctrl-names = "default";
++};
++
++&i2c12 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c12_default>;
++	pinctrl-names = "default";
++};
++
++&i2c13 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c13_default>;
++	pinctrl-names = "default";
++};
++
++&i2c14 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c14_default>;
++	pinctrl-names = "default";
++};
++
++&i2c16 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c16_default>;
++	pinctrl-names = "default";
++};
++
++&i2c17 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c17_default>;
++	pinctrl-names = "default";
++};
++
++&i2c18 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c18_default>;
++	pinctrl-names = "default";
++};
++
++&i2c19 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c19_default>;
++	pinctrl-names = "default";
++};
++
++&i2c20 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c20_default>;
++	pinctrl-names = "default";
++};
++
++&i2c21 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP3_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_3 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_3 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_i2c21_default>;
++	pinctrl-names = "default";
++};
++
++&qupv3_0 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_M_AHB_CLK>,
++		 <&nwgcc NW_GCC_QUPV3_WRAP0_S_AHB_CLK>;
++	clock-names = "m-ahb",
++		      "s-ahb";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core";
++
++	iommus = <&apps_smmu_0 0x1400 0x0>;
++	/* SE DMA coherency is not proven with Linux owning the SMMU */
++	/delete-property/ dma-coherent;
++};
++
++&qupv3_1 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_M_AHB_CLK>,
++		 <&nwgcc NW_GCC_QUPV3_WRAP1_S_AHB_CLK>;
++	clock-names = "m-ahb",
++		      "s-ahb";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core";
++
++	iommus = <&apps_smmu_0 0x1440 0x0>;
++	/* SE DMA coherency is not proven with Linux owning the SMMU */
++	/delete-property/ dma-coherent;
++};
++
++&qupv3_2 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_M_AHB_CLK>,
++		 <&negcc NE_GCC_QUPV3_WRAP2_S_AHB_CLK>;
++	clock-names = "m-ahb",
++		      "s-ahb";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core";
++
++	iommus = <&apps_smmu_0 0x12a0 0x0>;
++	/* SE DMA coherency is not proven with Linux owning the SMMU */
++	/delete-property/ dma-coherent;
++};
++
++&qupv3_3 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP3_M_CLK>,
++		 <&nwgcc NW_GCC_QUPV3_WRAP3_S_AHB_CLK>;
++	clock-names = "m-ahb",
++		      "s-ahb";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core";
++
++	iommus = <&apps_smmu_0 0x1460 0x0>;
++	/* SE DMA coherency is not proven with Linux owning the SMMU */
++	/delete-property/ dma-coherent;
++};
++
++&soc {
++	cnoc_main: interconnect@1500000 {
++		compatible = "qcom,seca-cnoc-main";
++		reg = <0x0 0x01500000 0x0 0x1d200>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	cnoc_cfg: interconnect@1600000 {
++		compatible = "qcom,seca-cnoc-cfg";
++		reg = <0x0 0x01600000 0x0 0xb200>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	system_noc: interconnect@1680000 {
++		compatible = "qcom,seca-system-noc";
++		reg = <0x0 0x01680000 0x0 0x1b080>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	aggre2_noc_tile: interconnect@16c0000 {
++		compatible = "qcom,seca-aggre2-noc-tile";
++		reg = <0x0 0x016c0000 0x0 0x1b400>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	aggre1_noc: interconnect@16e0000 {
++		compatible = "qcom,seca-aggre1-noc";
++		reg = <0x0 0x016e0000 0x0 0x1d400>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++		clocks = <&negcc NE_GCC_AGGRE_NOC_USB2_AXI_CLK>,
++			 <&negcc NE_GCC_AGGRE_NOC_USB3_PRIM_AXI_CLK>,
++			 <&negcc NE_GCC_AGGRE_NOC_USB3_SEC_AXI_CLK>;
++	};
++
++	aggre2_noc: interconnect@1700000 {
++		compatible = "qcom,seca-aggre2-noc";
++		reg = <0x0 0x01700000 0x0 0x1b400>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++		clocks = <&rpmhcc RPMH_IPA_CLK>;
++	};
++
++	aggre1_noc_tile: interconnect@1720000 {
++		compatible = "qcom,seca-aggre1-noc-tile";
++		reg = <0x0 0x01720000 0x0 0x23400>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++		clocks = <&nwgcc NW_GCC_AGGRE_NOC_UFS_0_PHY_AXI_CLK>,
++			 <&nwgcc NW_GCC_AGGRE_NOC_UFS_1_PHY_AXI_CLK>;
++	};
++
++	mmss_noc_sf: interconnect@1780000 {
++		compatible = "qcom,seca-mmss-noc-sf";
++		reg = <0x0 0x01780000 0x0 0x40000>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	mmss_noc_hf: interconnect@17c0000 {
++		compatible = "qcom,seca-mmss-noc-hf";
++		reg = <0x0 0x017c0000 0x0 0x2e400>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	pcie_cfg: interconnect@1ba0000 {
++		compatible = "qcom,seca-pcie-cfg";
++		reg = <0x0 0x01ba0000 0x0 0x7200>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	pcie_data_outbound: interconnect@1bc0000 {
++		compatible = "qcom,seca-pcie-data-outbound";
++		reg = <0x0 0x01bc0000 0x0 0x17000>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	pcie_data_inbound: interconnect@1c00000 {
++		compatible = "qcom,seca-pcie-data-inbound";
++		reg = <0x0 0x01c00000 0x0 0x50080>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	ufs_mem_phy: phy@1d40000 {
++		compatible = "qcom,seca-qmp-ufs-phy",
++			     "qcom,sm8650-qmp-ufs-phy";
++		reg = <0x0 0x01d40000 0x0 0x2000>;
++
++		clocks = <&rpmhcc RPMH_CXO_CLK>,
++			 <&nwgcc NW_GCC_UFS_0_PHY_PHY_AUX_CLK>,
++			 <&tcsrcc TCSR_UFS_0_CLKREF_EN>;
++		clock-names = "ref",
++			      "ref_aux",
++			      "qref";
++
++		resets = <&ufs_mem_hc 0>;
++		reset-names = "ufsphy";
++
++		power-domains = <&nwgcc NW_GCC_UFS_0_MEM_PHY_GDSC>;
++
++		#clock-cells = <1>;
++		#phy-cells = <0>;
++
++		status = "disabled";
++	};
++
++	hscnoc: interconnect@2000000 {
++		compatible = "qcom,seca-hscnoc";
++		reg = <0x0 0x02000000 0x0 0xb2d080>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	hpass_ag_noc: interconnect@5fc0000 {
++		compatible = "qcom,seca-hpass-ag-noc";
++		reg = <0x0 0x05fc0000 0x0 0x37080>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	negcc: clock-controller@8900000 {
++		compatible = "qcom,seca-negcc";
++		reg = <0x0 0x08900000 0x0 0xf4200>;
++		clocks = <&bi_tcxo_div2>,
++			 <&sleep_clk>,
++			 <0>,
++			 <0>;
++		power-domains = <&rpmhpd RPMHPD_CX>;
++		#clock-cells = <1>;
++		#reset-cells = <1>;
++		#power-domain-cells = <1>;
++	};
++
++	nwgcc: clock-controller@8b00000 {
++		compatible = "qcom,seca-nwgcc";
++		reg = <0x0 0x08b00000 0x0 0xf4200>;
++		clocks = <&bi_tcxo_div2>,
++			 <&sleep_clk>,
++			 <&ufs_mem_phy 0>,
++			 <&ufs_mem_phy 1>,
++			 <&ufs_mem_phy 2>,
++			 <0>,
++			 <0>,
++			 <0>;
++		power-domains = <&rpmhpd RPMHPD_CX>;
++		#clock-cells = <1>;
++		#reset-cells = <1>;
++		#power-domain-cells = <1>;
++	};
++
++	tcsrcc: clock-controller@f1d7000 {
++		compatible = "qcom,seca-tcsr";
++		reg = <0x0 0x0f1d7000 0x0 0xf00c>;
++		clocks = <&rpmhcc RPMH_CXO_CLK>;
++		#clock-cells = <1>;
++	};
++
++	apps_rsc: rsc@18900000 {
++		compatible = "qcom,rpmh-rsc";
++		reg = <0x0 0x18900000 0x0 0x10000>,
++		      <0x0 0x18910000 0x0 0x10000>,
++		      <0x0 0x18920000 0x0 0x10000>;
++		reg-names = "drv-0",
++			    "drv-1",
++			    "drv-2";
++		interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>,
++			     <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
++		qcom,tcs-offset = <0xd00>;
++		qcom,drv-id = <2>;
++		qcom,tcs-config = <ACTIVE_TCS 3>,
++				  <SLEEP_TCS 2>,
++				  <WAKE_TCS 2>,
++				  <CONTROL_TCS 0>;
++		label = "apps_rsc";
++		power-domains = <&system_pd>;
++
++		apps_bcm_voter: bcm-voter {
++			compatible = "qcom,bcm-voter";
++		};
++
++		rpmhcc: clock-controller {
++			compatible = "qcom,seca-rpmh-clk";
++			clocks = <&xo_board>;
++			clock-names = "xo";
++			#clock-cells = <1>;
++		};
++
++		rpmhpd: power-controller {
++			compatible = "qcom,seca-rpmhpd";
++			#power-domain-cells = <1>;
++			operating-points-v2 = <&rpmhpd_opp_table>;
++
++			rpmhpd_opp_table: opp-table {
++				compatible = "operating-points-v2";
++
++				rpmhpd_opp_ret: opp-0 {
++					opp-level = <RPMH_REGULATOR_LEVEL_RETENTION>;
++				};
++
++				rpmhpd_opp_min_svs: opp-1 {
++					opp-level = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
++				};
++
++				rpmhpd_opp_low_svs: opp-2 {
++					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
++				};
++
++				rpmhpd_opp_svs: opp-3 {
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
++				};
++
++				rpmhpd_opp_svs_l1: opp-4 {
++					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
++				};
++
++				rpmhpd_opp_nom: opp-5 {
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
++				};
++
++				rpmhpd_opp_nom_l1: opp-6 {
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
++				};
++
++				rpmhpd_opp_nom_l2: opp-7 {
++					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L2>;
++				};
++
++				rpmhpd_opp_turbo: opp-8 {
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
++				};
++
++				rpmhpd_opp_turbo_l1: opp-9 {
++					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
++				};
++			};
++		};
++	};
++
++	nsp_data_noc_0: interconnect@1f200000 {
++		compatible = "qcom,seca-nsp-data-noc-0";
++		reg = <0x0 0x1f200000 0x0 0x2a200>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++
++	nsp_data_noc_1: interconnect@1f600000 {
++		compatible = "qcom,seca-nsp-data-noc-1";
++		reg = <0x0 0x1f600000 0x0 0x2a200>;
++		qcom,bcm-voters = <&apps_bcm_voter>;
++		#interconnect-cells = <2>;
++	};
++};
++
++&spi0 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi0_default>;
++	pinctrl-names = "default";
++};
++
++&spi1 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi1_default>;
++	pinctrl-names = "default";
++};
++
++&spi2 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi2_default>;
++	pinctrl-names = "default";
++};
++
++&spi3 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi3_default>;
++	pinctrl-names = "default";
++};
++
++&spi4 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi4_default>;
++	pinctrl-names = "default";
++};
++
++&spi5 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi5_default>;
++	pinctrl-names = "default";
++};
++
++&spi7 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi7_default>;
++	pinctrl-names = "default";
++};
++
++&spi8 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi8_default>;
++	pinctrl-names = "default";
++};
++
++&spi11 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi11_default>;
++	pinctrl-names = "default";
++};
++
++&spi12 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi12_default>;
++	pinctrl-names = "default";
++};
++
++&spi13 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi13_default>;
++	pinctrl-names = "default";
++};
++
++&spi14 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi14_default>;
++	pinctrl-names = "default";
++};
++
++&spi16 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi16_default>;
++	pinctrl-names = "default";
++};
++
++&spi17 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi17_default>;
++	pinctrl-names = "default";
++};
++
++&spi18 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi18_default>;
++	pinctrl-names = "default";
++};
++
++&spi19 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi19_default>;
++	pinctrl-names = "default";
++};
++
++&spi20 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc MASTER_QUP_2 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi20_default>;
++	pinctrl-names = "default";
++};
++
++&spi21 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP3_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_3 QCOM_ICC_TAG_ACTIVE_ONLY>,
++			<&aggre1_noc_tile MASTER_QUP_3 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "qup-core",
++			     "qup-config",
++			     "qup-memory";
++
++	pinctrl-0 = <&qup_spi21_default>;
++	pinctrl-names = "default";
++};
++
++&tlmm {
++	qup_i2c0_default: qup-i2c0-default-state {
++		pins = "gpio111", "gpio112";
++		function = "qup0_se0";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c1_default: qup-i2c1-default-state {
++		pins = "gpio111", "gpio112";
++		function = "qup0_se1";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c2_default: qup-i2c2-default-state {
++		pins = "gpio113", "gpio114";
++		function = "qup0_se2";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c3_default: qup-i2c3-default-state {
++		pins = "gpio115", "gpio116";
++		function = "qup0_se3";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c4_default: qup-i2c4-default-state {
++		pins = "gpio117", "gpio118";
++		function = "qup0_se4";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c5_default: qup-i2c5-default-state {
++		pins = "gpio121", "gpio122";
++		function = "qup0_se5";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c7_default: qup-i2c7-default-state {
++		pins = "gpio123", "gpio124";
++		function = "qup1_se0";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c8_default: qup-i2c8-default-state {
++		pins = "gpio125", "gpio126";
++		function = "qup1_se1";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c9_default: qup-i2c9-default-state {
++		pins = "gpio127", "gpio128";
++		function = "qup1_se2_01";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c10_default: qup-i2c10-default-state {
++		pins = "gpio129", "gpio130";
++		function = "qup1_se3_01";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c11_default: qup-i2c11-default-state {
++		pins = "gpio131", "gpio132";
++		function = "qup1_se4";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c12_default: qup-i2c12-default-state {
++		pins = "gpio133", "gpio134";
++		function = "qup1_se5";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c13_default: qup-i2c13-default-state {
++		pins = "gpio137", "gpio138";
++		function = "qup1_se6";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c14_default: qup-i2c14-default-state {
++		pins = "gpio139", "gpio140";
++		function = "qup2_se0";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c16_default: qup-i2c16-default-state {
++		pins = "gpio145", "gpio146";
++		function = "qup2_se2";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c17_default: qup-i2c17-default-state {
++		pins = "gpio150", "gpio151";
++		function = "qup2_se3";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c18_default: qup-i2c18-default-state {
++		pins = "gpio154", "gpio155";
++		function = "qup2_se4";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c19_default: qup-i2c19-default-state {
++		pins = "gpio156", "gpio157";
++		function = "qup2_se5";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c20_default: qup-i2c20-default-state {
++		pins = "gpio158", "gpio159";
++		function = "qup2_se6";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_i2c21_default: qup-i2c21-default-state {
++		pins = "gpio102", "gpio103";
++		function = "qup3_se0_mira";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++
++	qup_spi0_default: qup-spi0-default-state {
++		pins = "gpio111", "gpio112", "gpio109", "gpio110";
++		function = "qup0_se0";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi1_default: qup-spi1-default-state {
++		pins = "gpio111", "gpio112", "gpio109", "gpio110";
++		function = "qup0_se1";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi2_default: qup-spi2-default-state {
++		pins = "gpio113", "gpio114", "gpio115", "gpio116";
++		function = "qup0_se2";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi3_default: qup-spi3-default-state {
++		pins = "gpio115", "gpio116", "gpio113", "gpio114";
++		function = "qup0_se3";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi4_default: qup-spi4-default-state {
++		pins = "gpio117", "gpio118", "gpio119", "gpio120";
++		function = "qup0_se4";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi5_default: qup-spi5-default-state {
++		pins = "gpio121", "gpio122", "gpio109", "gpio110";
++		function = "qup0_se5";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi7_default: qup-spi7-default-state {
++		pins = "gpio123", "gpio124", "gpio125", "gpio126";
++		function = "qup1_se0";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi8_default: qup-spi8-default-state {
++		pins = "gpio125", "gpio126", "gpio123", "gpio124";
++		function = "qup1_se1";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi11_default: qup-spi11-default-state {
++		pins = "gpio131", "gpio132", "gpio137", "gpio138";
++		function = "qup1_se4";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi12_default: qup-spi12-default-state {
++		pins = "gpio133", "gpio134", "gpio135", "gpio136";
++		function = "qup1_se5";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi13_default: qup-spi13-default-state {
++		pins = "gpio137", "gpio138", "gpio131", "gpio132";
++		function = "qup1_se6";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi14_default: qup-spi14-default-state {
++		pins = "gpio139", "gpio140", "gpio141", "gpio142";
++		function = "qup2_se0";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi16_default: qup-spi16-default-state {
++		pins = "gpio145", "gpio146", "gpio147", "gpio148";
++		function = "qup2_se2";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi17_default: qup-spi17-default-state {
++		pins = "gpio150", "gpio151", "gpio152", "gpio153";
++		function = "qup2_se3";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi18_default: qup-spi18-default-state {
++		pins = "gpio154", "gpio155", "gpio143", "gpio144";
++		function = "qup2_se4";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi19_default: qup-spi19-default-state {
++		pins = "gpio156", "gpio157", "gpio158", "gpio159";
++		function = "qup2_se5";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi20_default: qup-spi20-default-state {
++		pins = "gpio158", "gpio159", "gpio156", "gpio157";
++		function = "qup2_se6";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_spi21_default: qup-spi21-default-state {
++		pins = "gpio102", "gpio103", "gpio104", "gpio105";
++		function = "qup3_se0_mira";
++		drive-strength = <6>;
++		bias-disable;
++	};
++
++	qup_uart0_default: qup-uart0-default-state {
++		pins = "gpio109", "gpio110";
++		function = "qup0_se0";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart1_default: qup-uart1-default-state {
++		pins = "gpio109", "gpio110";
++		function = "qup0_se1";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart2_default: qup-uart2-default-state {
++		pins = "gpio115", "gpio116";
++		function = "qup0_se2";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart3_default: qup-uart3-default-state {
++		pins = "gpio113", "gpio114";
++		function = "qup0_se3";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart4_default: qup-uart4-default-state {
++		pins = "gpio119", "gpio120";
++		function = "qup0_se4";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart5_default: qup-uart5-default-state {
++		pins = "gpio109", "gpio110";
++		function = "qup0_se5";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart7_default: qup-uart7-default-state {
++		pins = "gpio125", "gpio126";
++		function = "qup1_se0";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart8_default: qup-uart8-default-state {
++		pins = "gpio123", "gpio124";
++		function = "qup1_se1";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart9_default: qup-uart9-default-state {
++		pins = "gpio127", "gpio128";
++		function = "qup1_se2_23";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart10_default: qup-uart10-default-state {
++		pins = "gpio129", "gpio130";
++		function = "qup1_se3_23";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart11_default: qup-uart11-default-state {
++		pins = "gpio137", "gpio138";
++		function = "qup1_se4";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart12_default: qup-uart12-default-state {
++		pins = "gpio135", "gpio136";
++		function = "qup1_se5";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart13_default: qup-uart13-default-state {
++		pins = "gpio131", "gpio132";
++		function = "qup1_se6";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart14_default: qup-uart14-default-state {
++		pins = "gpio141", "gpio142";
++		function = "qup2_se0";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart15_default: qup-uart15-default-state {
++		pins = "gpio143", "gpio144";
++		function = "qup2_se1";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart16_default: qup-uart16-default-state {
++		pins = "gpio147", "gpio148";
++		function = "qup2_se2";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart17_default: qup-uart17-default-state {
++		pins = "gpio152", "gpio153";
++		function = "qup2_se3";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart18_default: qup-uart18-default-state {
++		pins = "gpio143", "gpio144";
++		function = "qup2_se4";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart19_default: qup-uart19-default-state {
++		pins = "gpio158", "gpio159";
++		function = "qup2_se5";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart20_default: qup-uart20-default-state {
++		pins = "gpio156", "gpio157";
++		function = "qup2_se6";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	qup_uart21_default: qup-uart21-default-state {
++		pins = "gpio104", "gpio105";
++		function = "qup3_se0_mira";
++		drive-strength = <2>;
++		bias-disable;
++	};
++};
++
++&uart0 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart0_default>;
++	pinctrl-names = "default";
++};
++
++&uart1 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart1_default>;
++	pinctrl-names = "default";
++};
++
++&uart2 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart2_default>;
++	pinctrl-names = "default";
++};
++
++&uart3 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart3_default>;
++	pinctrl-names = "default";
++};
++
++&uart4 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart4_default>;
++	pinctrl-names = "default";
++};
++
++&uart5 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP0_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart5_default>;
++	pinctrl-names = "default";
++};
++
++&uart7 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart7_default>;
++	pinctrl-names = "default";
++};
++
++&uart8 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart8_default>;
++	pinctrl-names = "default";
++};
++
++&uart9 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart9_default>;
++	pinctrl-names = "default";
++};
++
++&uart10 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart10_default>;
++	pinctrl-names = "default";
++};
++
++&uart11 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart11_default>;
++	pinctrl-names = "default";
++};
++
++&uart12 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart12_default>;
++	pinctrl-names = "default";
++};
++
++&uart13 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP1_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_1 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart13_default>;
++	pinctrl-names = "default";
++};
++
++&uart14 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart14_default>;
++	pinctrl-names = "default";
++};
++
++&uart15 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S1_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart15_default>;
++	pinctrl-names = "default";
++};
++
++&uart16 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S2_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart16_default>;
++	pinctrl-names = "default";
++};
++
++&uart17 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S3_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart17_default>;
++	pinctrl-names = "default";
++};
++
++&uart18 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S4_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart18_default>;
++	pinctrl-names = "default";
++};
++
++&uart19 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S5_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart19_default>;
++	pinctrl-names = "default";
++};
++
++&uart20 {
++	clocks = <&negcc NE_GCC_QUPV3_WRAP2_S6_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_2 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart20_default>;
++	pinctrl-names = "default";
++};
++
++&uart21 {
++	clocks = <&nwgcc NW_GCC_QUPV3_WRAP3_S0_CLK>;
++	clock-names = "se";
++
++	interconnects = <&clk_virt MASTER_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS
++			 &clk_virt SLAVE_QUP_CORE_3 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_QUP_3 QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "qup-core",
++			     "qup-config";
++
++	pinctrl-0 = <&qup_uart21_default>;
++	pinctrl-names = "default";
++};
++
++&ufs_mem_hc {
++	clocks = <&nwgcc NW_GCC_UFS_0_PHY_AXI_CLK>,
++		 <&nwgcc NW_GCC_AGGRE_NOC_UFS_0_PHY_AXI_CLK>,
++		 <&nwgcc NW_GCC_UFS_0_PHY_AHB_CLK>,
++		 <&nwgcc NW_GCC_UFS_0_PHY_UNIPRO_CORE_CLK>,
++		 <&tcsrcc TCSR_UFS_0_CLKREF_EN>,
++		 <&nwgcc NW_GCC_UFS_0_PHY_TX_SYMBOL_0_CLK>,
++		 <&nwgcc NW_GCC_UFS_0_PHY_RX_SYMBOL_0_CLK>,
++		 <&nwgcc NW_GCC_UFS_0_PHY_RX_SYMBOL_1_CLK>;
++	clock-names = "core_clk",
++		      "bus_aggr_clk",
++		      "iface_clk",
++		      "core_clk_unipro",
++		      "ref_clk",
++		      "tx_lane0_sync_clk",
++		      "rx_lane0_sync_clk",
++		      "rx_lane1_sync_clk";
++
++	interconnects = <&aggre1_noc_tile MASTER_UFS_MEM QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
++			<&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
++			 &cnoc_cfg SLAVE_UFS_MEM_CFG QCOM_ICC_TAG_ACTIVE_ONLY>;
++	interconnect-names = "ufs-ddr",
++			     "cpu-ufs";
++
++	resets = <&nwgcc NW_GCC_UFS_0_PHY_BCR>;
++	reset-names = "rst";
++
++	power-domains = <&nwgcc NW_GCC_UFS_0_PHY_GDSC>;
++	operating-points-v2 = <&ufs_opp_table>;
++	required-opps = <&rpmhpd_opp_nom>;
++
++	phys = <&ufs_mem_phy>;
++	phy-names = "ufsphy";
++
++	#reset-cells = <1>;
++
++	ufs_opp_table: opp-table {
++		compatible = "operating-points-v2";
++
++		opp-201500000 {
++			opp-hz = /bits/ 64 <201500000>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <201500000>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>;
++			required-opps = <&rpmhpd_opp_svs_l1>;
++		};
++
++		opp-403000000 {
++			opp-hz = /bits/ 64 <403000000>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <403000000>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>,
++				 /bits/ 64 <0>;
++			required-opps = <&rpmhpd_opp_nom>;
++		};
++	};
++};
 
-=E2=80=A6
-> +++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-=E2=80=A6
-> @@ -236,6 +237,13 @@ static int meson_crypto_probe(struct platform_devic=
-e *pdev)
->  	if (IS_ERR(mc->base))
->  		return PTR_ERR(mc->base);
-> =20
-> +	mc->busclk =3D devm_clk_get_enabled(&pdev->dev, NULL);
-> +	if (IS_ERR(mc->busclk)) {
-> +		err =3D PTR_ERR(mc->busclk);
-> +		dev_err(&pdev->dev, "Cannot get/enable core clock err=3D%d\n", err);
-> +		return err;
-> +	}
-> +
->  	err =3D meson_allocate_chanlist(mc);
-=E2=80=A6
+-- 
+2.47.3
 
-Would a local variable become sufficient after the proposed source code tr=
-ansformation?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/crypto/amlogic/am=
-logic-gxl-core.c#L246-L251
-
-Regards,
-Markus
