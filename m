@@ -1,125 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223357;
-	b=GjbaCY0lkqCTo1iIKFU5LznPod4f4kYji1omGPPBHtOHefzbWSOk0lecRbflEgBjoION
-	 nR9SXRX/FjxJIwIcUlpJe4rrRJpx3LYGqxkh7XPPfK+cFZvPYb4JmxbX1/Su6XPCbMdcj
-	 KTJd0DGZn7uhYzjVvE+QiGMcyOM/V9ruBtqh7Ee1wPP2qy1lA3iUax52TqYnpdII+nQY/
-	 4U4uIZs4jIsmxBF6uO3+o1t5/F3r7a85WTsb9Hp9vhCu63GLw8EiTCtVrVOJI+neYFVIo
-	 og8gG1s/RFyxxiZL0Z+3luk2JGJ/BqX6tsJrplEZnc/c9SUV81KLVFP0TSLdj+wemng==
+	t=1796223361;
+	b=dZQQJXh56SPupQ2+OT91RCYZoiGsc3KAxPseIXu/AB+6V6bBGJ9URsKNPKWjoSYK5VmL
+	 pS4lQklp2KmcPo6aDzlU3I633BPUVi05wrl1kw61LAJYAS7vAQKKYIS0g7Lkzh5YHJxfH
+	 Ep0zdMDmTvCpbrTXkREzktwnfqtU67ZLzYzDFftknSyZIHEaaQ5EfPgwMZ1Qv5RkE8F+l
+	 jCdJJVoBWZ4RjujYQBlecz5/pafRjgmvnjWKYUT6zrnDXVl5OrUFHqavfpsb90KOGh3t3
+	 kjIkGdxT8IvV83nTwhwDAhwpV4V2dDnJwih7Zj/Ne8Y20LelzwwwWuW+yQnRcfAUWRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223357;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tYvM4GTqBOyk4VesOzaURMIi9BPaOPfWvhoWexHpYPg=;
-	b=IylZmATch86kz7NhVSpeUAMLQCnXcdk5BsH+dN9befXrmKuvBANGUujldPlztrzBpNKj
-	 1hyFgLgeAAhM6r6fSAKeoq7S4TDF7t7wEybLGMPJD0wXyJ5I8uA8QlUR33IA4uvRd23dE
-	 GCezR9rVeHRlCr9Zddcoqs1wAWT+lcwWmxnbpRZedKFf6W4K9F4i4j8xdPk6uVpeSmfBc
-	 6ZKTSJhnm1kc+gqfGkRmLweIwwsTjq2kBNC5obCuuGU/3fi7HpNjReZ7CtkrPgl7sMbnd
-	 F881VLfyczlxI0C2zMF55KN2apnGwp+NtcZxk1hllJfpVJ26OVt+dT+HjZfTXFI3Pyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
+	b=KB1odiUQyAxrBX8jOs0NZmSrcTKFywg+dYJleh86UBmgTB/1arnwy08gxpeZSPmIWs/3
+	 i+VcAsq+5+w8IBGGe4vOUGu+Qk+w+fpPErun2oQX/4QcDmThRAIppJiJPPJoXMhN6jYy8
+	 Yug0ZO7HZOHg+L1Wzin1bV+Tt98f2O5vK9mx2pzSUC5Aq/ejVu282iNQ9Nl3BU2ny29gL
+	 rwyyuqJiKivzqcEBQ1Tn27ZxqzkXEm+a2hQZnq99sNrsBHvkG+yFUzux9CGOWxEV5CY2l
+	 kDWJ0L0d41vv81WET9As5Rl7cZQB/H3okA4GEh7zCJTQJNJblTxPj27wvj1kv8UsfIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GwSDAadZ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=djt0RH8v;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ivTsJxpR;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BC9606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BC9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BDB606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BDB606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GwSDAadZ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=djt0RH8v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796223356;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tYvM4GTqBOyk4VesOzaURMIi9BPaOPfWvhoWexHpYPg=;
-	b=GwSDAadZ9jvtOshYdjfxro137X20yVuHSdLAQwELnVn7/FtclAJ/YsKQfeIDvNbG4Ebkyc
-	BTSNgWBDcg1wddVhDM6h+R1hBx2HQVAFk9dJo6nxnmjMsjD4dXuTCLiUGU3+sTMKK1aRGr
-	zviIvYiQfuJtlZzvlzgeIPmwIna3KEU=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-626-nbcfikiBP_W3xKcXu3UrMg-1; Wed, 2 Dec 2026 14:55:53 +0000
-X-MC-Unique: nbcfikiBP_W3xKcXu3UrMg-1
-X-Mimecast-MFC-AGG-ID: nbcfikiBP_W3xKcXu3UrMg_1796223352
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bba856092dso54465795e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:55:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ivTsJxpR
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so136290575e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:55:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796223352; x=1796828152; darn=vger.kernel.org;
+        d=resnulli.us; s=google; t=1796223358; x=1796828158; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tYvM4GTqBOyk4VesOzaURMIi9BPaOPfWvhoWexHpYPg=;
-        b=djt0RH8v+mHeRpfudeGjOPDC2NDiP8jguEMcUz9eq0fTc/LCQbGFV5UGp7v0EG3hat
-         HMUVH3QmlYeU2Cjve7LRR/AoRIn8YlhoyxfaLN7Qp9qYZM6T40GAkxND0lLTnLuRc3F8
-         fxIqaTeNyAvqR3q74FF9DZQIi2RNbHJvCyGwSOlLURWCy7NR5rKXqGvYEGqY27xZyXkj
-         uzVjwhJKs1TWFXWOknrIbj5CoKkmQi3M9E71myvmXKDHgG5+EWz6oqCLJAZRczjz0KqF
-         rIzgu+lDFdlWFUjcmxSLXsXtzVoYfOl1km3+8EsxsaFVNrY783hz7XfgxOmyorlBIft7
-         VTyQ==
+        bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
+        b=ivTsJxpRTrfsdbVJ3rT+wDMvtRGeeql9qkjoLKU22c6109hyRQCT3gLtQZWVfxcnWf
+         7wkRdKwxAFMkUrsTY1O4IeeLToxF0mGmLBe/mBL/29cgoC2gBXWmeCiaVS7ipg9K6+kb
+         xZPdLHbd1VriQoC2JqqZcwkAicBa24BhlZ60uT0Agj0vZ5pXHDFVIrgEqIpPkiQYh5Pp
+         SaYc99oMMsN15zwAj5JfrQfZc1+I3W9j4EO+G2cTtMbK5keEtfZq5i1ypS6tM4VQJxrY
+         kTuyZaFrBAUKWHc6utkzAPCJXFIj6cS1Rb9YrbPrw06+53UblK2UuagHyjGB/U3r13f9
+         HAQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223352; x=1796828152;
+        d=1e100.net; s=20260707; t=1796223358; x=1796828158;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tYvM4GTqBOyk4VesOzaURMIi9BPaOPfWvhoWexHpYPg=;
-        b=kIzKmglgKIg4RkIGKnmY/qPtVf/BGUvxhrfuqsRXEnI+b3iv5822zOc8svf3QLWbbr
-         eBoic62NpT7FaYeQy3V+s+aTyRnf8Ir98zNHZD5P6A/hyWPzBLSNlrWKzrzI8Vj0nySd
-         3X2CxPkbBcLx5NPo0U+zos1Vw6V2F+3q2T36EMUJKgUHPDL75XM+NZXHhKe7DhrNNOoQ
-         v7NZ/Bq0P1i0AsR5rNCm8UAmHJYNb1pJQqSiLxEpDk4YoVn/gbXemNSJRo44yqDhkcRp
-         iashRPXTM4nqrS63OlBlejLRyXvzV72bRzBjKhukdkCzpiJPLQlUgxp+EC38PBbiMOeY
-         vukQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0bw75CCp7ccHY4sgjJ+XRaZU42TI3v5E3hfVbLj3iUUI1cyDwwr0F1BXoc3Fp2BD/N7/FFZYfPwzYhCU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nitjPRwH6xl5FU2wOY3U+sPMJHmY5eCIkZpBQ5JLUQmvqxtIb
-	uluGSBt9rwi/bVxj7a/OTShG7vOW9mWpBnuIaIAU/TsV6LoDVz9xoKlAGo/XFNpyr04Vkq4JyZI
-	pcNuBNJBgldLipLjiOZBxs2rxyyl9vM5SFy1lcypFdYGRR0vkPKRgWOW5QVhi8bLhdQ==
-X-Gm-Gg: AZFdTZcKs8CQCS04gsaWJtyhoQPtC1HbqLJewMcWiYOBrRPOXVIiuSmr92LLiMarBV2
-	hOwZoN/BC1HMClParluXZo6vZ3j0erej1f/If2ZBty8YRKm0CRdW6sAxQqtM3/3ablUHdn5G31c
-	vwRUgIriei00SwuXY+WJ5UYxiAGd/vN2z57aOWt/NIIJAlL6nDWlylXHeZFxja5kVk3YclsAkLe
-	yFqlvU5YfRWNYfGSj446avaNUacn3PbvRfEKzciUErbCcUsdkwHkDiG8wEeCYExBiO0M/M6uCs5
-	D9JwPYuCdZCD9bXl5PWeuJrc73srhlaqQCXYSTIln8klrsV4zja234VAet50xIGuWnYwxPuZcKc
-	grQBZPqQk4kkynJaHcw2fVnpSEupkgNE3RzRljDO+GbxMJj79veooUaE/kkL0WgaD+TdKwGgmhx
-	YeymU=
-X-Received: by 2002:a05:600c:64c7:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bb887c2697mr789294365e9.3.1796223352298;
-        Wed, 02 Dec 2026 06:55:52 -0800 (PST)
-X-Received: by 2002:a05:600c:64c7:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bb887c2697mr789293875e9.3.1796223351830;
-        Wed, 02 Dec 2026 06:55:51 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm79882767f8f.52.2026.12.02.06.55.49
+        bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
+        b=Wz9eHqNx4VQkitrRR+Fa+Zk33ouvpwphz2NV7cLgMMOBuxy70vhlwz4bRpZadC+e+c
+         O0SHVbx5MbL2lw5WyroOADFfqKmOFPPyUvqW2fTz51v/xCCdgKyra24KKSZd84x8acfm
+         ere1TQWzziXXc3ki7ilrT3t1vZC4vLb9eZsDyL8+WIX/50Mvtp4k2ZlAm2dvHX5uDOkf
+         /idPdnANIE0OKvvpjfsfZuIOyHbGKSgWB0Kd5Ij/J+bnBOjl4fYQz/wet/SK2Ktr6eS6
+         1/ux9Fv6D7dzlrd/tekYorH88gEp3coUnQXUBO93PEUyc3BA/T2SNOw3QP0DTqxAphvg
+         hmnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHP3t6AFvaXfqcD19GxGSc6nNkWF0DB8lVXf6W0i5x8MbaHv4of1SFtgtUEZ1DevZkDtoGmLrU4aKZJbyM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b+2qL7FYxk7LZcZJ6I9BT/FxodTYnYJQ4ZfhC/4LSe3R6a457
+	klK4bUVa6ZFmGGo54gUYfwDmD3P9ae1+Nxk/RpwZss4lK+Djet9nHlzMcXWEwmCBeR4=
+X-Gm-Gg: AZFdTZfV+w1Q8KOTIpNkY4fKUZ/qEFv7irCHulsfgMfheQeT9khmHlQUopjMeLL/9Tk
+	J0k/QFsvY2wiPwREag+dqkLU0BMP1IvYHa+qq14Rx2LFJA2mOIw/kxkOvX4Id48GLMG2OSrnLM7
+	6HpwmAQnwrFkqMk4tzHguXBHFtrvhUazOloospjWYCfQzwFkNGLNaWw2Mc5UccRqDVvrB6QFk1z
+	GB+9nbyKTpxMKNTjrXuDpJX60Y/SLp5Wzul8BjvryvUQZlkuYHR5Si1U+/wFFvADpRrtHefrLfS
+	eR5IegPPNols3IYJOUvnldkZWNUrLGt9Z7giVblMQKZdVDmzL+wgh/bxU5cFOsLGtLTj9NiwycB
+	lmoKTi/QQrjQu7CGSdzzxbBNjMjYLNHdWovfllWX5ChkffRJRoUnWKFBJt6CS+GiEnKCzef3MKL
+	iEVLOkgiZg5z1yrpw4ltljsLrLJ8UkRqFLW1w6wudnqKs3woe1e47KflBDB7yOZfXyDzwEGDQJG
+	WV3V4s67wkr/QC0ljneO7DRqD4BWpUA9v4NWBCQtRy8Eu0q0tgPSUn6jujssg2kJmhhKy4CwPFZ
+	RTRUbobjNk4xzv3VPR3foVvNE7BVVSLboY4W
+X-Received: by 2002:a05:600c:3b88:b0:4a1:e672:5721 with SMTP id 5b1f17b1804b1-4bb8880789dmr914657495e9.13.1796223358014;
+        Wed, 02 Dec 2026 06:55:58 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm1062366795e9.1.2026.12.02.06.55.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:55:51 -0800 (PST)
-Date: Wed, 2 Dec 2026 15:55:48 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained
- task until its next period
-Message-ID: <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
+        Wed, 02 Dec 2026 06:55:57 -0800 (PST)
+Date: Wed, 2 Dec 2026 15:55:52 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axAlm15gTqRk45XI@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <aw16t1hwXcT89wRd@FV6GYCPJ69>
+ <20261130203538.GB114472@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,113 +112,194 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261130203538.GB114472@nvidia.com>
 
-Hello,
+Mon, Nov 30, 2026 at 09:35:38PM +0100, jgg@nvidia.com wrote:
+>On Mon, Nov 30, 2026 at 03:00:38PM +0100, Jiri Pirko wrote:
+>> Nothing in this series takes a GUID. The referenced github all_2
+>> branch does, for now: its evidence-get carries over configfs-tsm's three
+>> attributes as optional request fields,
+>> 
+>>   service-provider?: string(1..128)
+>>   service-guid?: binary(16)
+>>   service-manifest-version?: uint(..u32-max)
+>> 
+>> all three or none, taken only by a device whose evidence caps have
+>> the service flag. That is the GUID from userspace selecting an
+>> opaque blob that you doubt. Perhaps we can do this differently:
+>
+>I would like this mess to either all be in the AMD YAML, probably
+>in a form like this
+>
+>Or somehow more directly standardized into something actually usable
+>by a generic collector.
 
-On 01/12/26 12:43, Mathieu Desnoyers wrote:
+Agreed. With the objects below nothing needs the three fields, so I
+will take them and the service flag out of the base family. If an
+SNP provider turns out to need a knob of its own, it goes into its
+YAML.
 
-...
+>
+>> As I understand the SVSM side, a guest under an SVSM has two
+>> reports. The PSP's has the challenge as REPORT_DATA. The SVSM's has
+>> SHA-512(challenge || manifest) there, the manifest being either the
+>> table of all services or one service's own, which is what the GUID
+>> selects. Same structure, different binding, so two formats, as you
+>> say.
+>
+>Yeah, since the nonce calculation changes it fails my proposed test of
+>'can check the signature' because you can't validate the nonce without
+>knowing about the ||
+>
+>> For a guest under an SVSM that has a vTPM, device-get would list:
+>> 
+>>   id  class
+>>   0   signed      the PSP's report
+>>   1   signed      the SVSM's report over all services
+>>   2   auxiliary   the services manifest, which 1 binds
+>>   3   signed      the SVSM's report over the vTPM
+>>   4   auxiliary   the vTPM's manifest, its EK public area,
+>>                   which 3 binds
+>>   5   cert-chain  the certificate table
+>
+>OK, it seems reasonable and this gets rid of the GUIDs right? We
+>basically hard wire a couple of the choices into the kernel and offer
+>them as id #?
 
-> Fix this by keeping the bandwidth and the deadline of a constrained
-> task that leaves the class until its next period. task_non_contending()
-> and inactive_task_timer() wait for the later of the 0-lag time and the
-> next period.
+Right, no GUID crosses the uAPI. The kernel has a table from service
+GUID to format, reads the services manifest once to learn which
+services this SVSM has, and lists an object pair for each one it
+knows. A service the kernel has not heard of is not listed until it
+gets a line in that table.
 
-I went through the patch and I don't seem to have a correctness
-complaint about the code. But I find the patch somewhat hard to digest:
-about 100 lines, half of them comments, and a 120 line changelog :).
 
-While thinking about it I ended up with two fixes we seem to need
-anyway, and a question about the approach.
 
-The fixes first; neither is new with this series.
+>
+>> each with its format; the last two classes are on the branch, not
+>> in this series. The caller names a report and its manifest by ID in
+>> one evidence-get. The kernel maps GUIDs to formats and learns which
+>> services are there from the services manifest, so no GUID crosses
+>> the uAPI and a new service is a line in the kernel's table.
+>
+>How does userspace understand which ID is which of the three signed
+>evidences? I don't think we should make ID uABI?
 
-1. check_dl_overrun() clears dl_overrun with a plain store, without the
-rq lock. On x86 that is a load and store of the whole DL bitfield word,
-so it can write back stale dl_throttled, dl_non_contending, dl_bw_oncpu,
-... values. On !RT the window is a few instructions against another CPU
-holding the task's rq lock (sched_setattr(), rt_mutex_setprio()). On
-PREEMPT_RT the task work runs with interrupts on under an rtmutex
-siglock, so the task can be preempted between load and store and the
-stale value can stay in a register for a long time. Clearing it under
-task_rq_lock() should do (siglock -> pi_lock -> rq lock is already a
-valid order, from signal_wake_up_state()).
+The ID is not uABI. It only names an object of this device's listing
+for the call that collects it, and userspace picks an object by what
+the listing says of it, never by a number it knows in advance.
 
-Fixes: 34be39305a77 ("sched/deadline: Implement "runtime overrun signal" support")
+You are right that my listing does not say enough, though. The PSP's
+report differs by format, but the SVSM's two reports have the same
+class and the same format. I would let a report name the object it
+binds:
 
-This is also the reason dl_inactive_pending is a bool at the end of the
-struct (8 bytes more per task at this point of the series)? With
-dl_overrun fixed, it can be a bit like the others.
+  id  class       format                  binds
+  0   signed      snp-report
+  1   signed      snp-svsm-report         2
+  2   auxiliary   svsm-services-manifest
+  3   signed      snp-svsm-report         4
+  4   auxiliary   tpm-ek-public
+  5   cert-chain  snp-cert-table
 
-2. sched_dl_overflow() admits a task coming back to SCHED_DEADLINE
-before its 0-lag time with old_bw = 0:
+The format names are placeholders. The manifest's format then says
+which service a report is for, and userspace also learns which two
+objects it has to ask for together. Userspace that wants the vTPM's
+report looks for the signed object that binds a tpm-ek-public one.
 
-	if (dl_policy(policy) && !task_has_dl_policy(p) &&
-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
-		if (hrtimer_active(&p->dl.inactive_timer))
-			__dl_sub(dl_b, p->dl.dl_bw, cpus);
 
-so the new bandwidth has to fit on top of the old one it still holds,
-and a round trip with the same parameters can fail with -EBUSY in a full
-root domain. The in-class branch just below does discount p->dl.dl_bw.
-Discounting it when the timer is active (and, after your patch 6, when
-the recorded root domain is this dl_b) would make the two consistent,
-and would also close the window where patch 6 counts both.
+>
+>> For the default I'd say the objects come in the provider's order of
+>> preference, so generic userspace takes the first signed one whose
+>> format it knows. Would that do, or do you want it explicit?
+>
+>That seems OK, as long as we can manage that code wise. The reason I
+>suggested offering a default is so the driver can have some kind of
+>natural order defining all the evidence it supports and not contort
+>itself into a specific ordering to make id 0 something particular.
 
-Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
+Code wise it is the order of the provider's object table, nothing
+more. The rule is "the first signed object whose format you know",
+not "ID 0", so a provider only has to put its signed objects in
+order of preference among themselves and is free with the rest. If
+some provider cannot live with that, a flag on one object can be
+added then. But is it needed?
 
-Could you add these two as separate patches ahead of this one (or I can
-send them, if you prefer)?
 
-Now the approach. IIUC, the only thing a returning constrained task
-needs is its deadline. A constrained task that sleeps in the class and
-wakes after its 0-lag time never gets a new period before its next one:
-before its deadline update_dl_revised_wakeup() keeps the deadline and
-scales the runtime down, and between the deadline and the next period
-dl_check_constrained_dl() throttles it. The 0-lag time only drops
-running_bw. A departed task loses this only because, with patches 9 and
-11 of the first series, the release at the 0-lag time also clears the
-deadline.
 
-So, what about keeping the release at the 0-lag time as it is now, and,
-for constrained tasks only, clearing the runtime but keeping the
-deadline when we release? Something like:
+>
+>> >> +            # The longest the object gets; a blob this long always holds it.
+>> >> +            max-length: uint
+>> >> +            # A signed object's challenge lengths: each entry is one length,
+>> >> +            # or a range from min-length to max-length.
+>> >> +            challenge-lengths[8]?:
+>> >> +              # A single length.
+>> >> +              length?: uint(1..4K, bytes)
+>> >> +              # The shortest of a range.
+>> >> +              min-length?: uint(1..4K, bytes)
+>> >> +              # The longest of a range.
+>> >> +              max-length?: uint(1..4K, bytes)
+>> >
+>> >The comments should be more prescriptive on how userspace has to
+>> >handle this. I guess if length appears then that length must be used,
+>> >otherwise within the range described by min/max length
+>> >
+>> >But I wonder if this is worth some additional schema support to define
+>> >a tagged union?
+>> 
+>> What if we just simply drop length and just have min-length and
+>> max-length? Then min-length==max-length is just a special case.
+>
+>Makes sense to me
 
-	/* in the two release paths, instead of __dl_clear_params() */
-	u64 deadline = dl_se->deadline;
-	bool constrained = !dl_is_implicit(dl_se);
+Ok
 
-	__dl_clear_params(dl_se);
-	if (constrained)
-		dl_se->deadline = deadline;	/* runtime stays 0 */
 
-A task coming back then goes through the in-class rules:
+>
+>> >> +  # Extends banks of the MR by digests, as TPM2_PCR_Extend.
+>> >> +  mr-extend:
+>> >> +    type: action
+>> >> +    fd-access: read-write
+>> >> +    optional: true
+>> >> +    request:
+>> >> +      # The MR to extend, by the ID mr-get lists.
+>> >> +      id: uint(..u32-max)
+>> >> +      # For the banks to extend, each once, in any order.
+>> >> +      mr-values: record
+>> >> +    reply:
+>> >> +      mr-generation: record
+>> >
+>> >The comment should say that mr-values must include exactly every bank
+>> >inside the MR, not more or less.
+>> 
+>> A subset is meant. v1 wanted every bank, and review of it brought up
+>> DRTM, which may extend only one bank while several are active:
+>
+>That sounds aweful, I suppose the issue is DRTM/IMA may not have the
+>loadable modules for every algorithm till after the initrd starts.
+>
+>But how does the verifier make any sense of this when there is a gap
+>in the extension? Does the TCG log include the hash algorithms that
+>succeeded?
 
- - after the next period: new period, as now;
- - between the deadline and the next period: dl_check_constrained_dl()
-   throttles it until the next period, for a wakeup and for a runnable
-   return (it runs before the ENQUEUE_MOVE/setup_new_dl_entity() path);
- - between the 0-lag time and the deadline: runtime 0, so nothing left
-   to spend from the period it gave back.
+The verifier replays each bank on its own. An extend entry of the
+journal carries the digests of exactly the banks it extended, so a
+bank's replay takes the entries that name it and skips the others.
+A bank that was left out of an extension therefore has no gap in
+its own sequence, it just has fewer entries than another bank.
 
-The bandwidth goes back at the 0-lag time as today, so admission of the
-returning task is a normal check (plus fix 2 for an earlier return).
-Implicit tasks are unchanged: for them a new period after the 0-lag
-time is what CBS does in the class too, so clearing the deadline is
-right.
+Sergii, feel free to jump in here as this was your suggestion. Thanks!
 
-If this works, the timer restart and dl_inactive_pending shouldn't be
-needed, departed tasks wouldn't stay around longer than today (one less
-thing for patch 6 and the rebuild to deal with), and the change looks
-like a handful of lines.
 
-What do you think? If you see something that breaks with it, I'd still
-suggest splitting the current version: the bail in inactive_task_timer()
-for a task back in the class looks like a standalone fix (exit race,
-already on v7.4-rc2), then dl_inactive_pending on its own, then the
-rule. Reading the state once in task_non_contending() (it is read up to
-four times now) would also help.
 
-Thanks,
-Juri
+>
+>> >But AMD seems to pass them through 'auxblob' in tsm_report, so there
+>> >should be a certificates API here to get them. SPDM also has them
+>> >detached from the evidence.
+>> 
+>> I'd not add an op for them. An evidence object has a class, and the
+>> full branch adds cert-chain beside signed and event-log, so certificates
+>> could be listed by device-get and read by evidence-get like the log is.
+>
+>OK
+>
+>Jason
