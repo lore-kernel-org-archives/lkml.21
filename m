@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251486;
-	b=NbCxy2j7GaM6qN5MQTzLTOFohBMcWWaLQBy41ZjX8Anh2b4sZRtjgujwirHUnXJj3cgX
-	 rLZNqPW1IEfTjfI+QyykFsD/SeBldTlhgyxCTeyA5BgrkTtc1ZcROKmH4YFHYer8Bi+LI
-	 psTFHcBQ85+NNEppF8TNXpuVnXtdtH+euFJtL96Nq4jb2wJDW6fVuUkgkh/+9lMjhqZvF
-	 evaLVb2vTrbvwIFGlyo8RRPnDZ6oeAn/CFm4R23VORw6KIxk9x+dOzwOxk+7TMtVld+nM
-	 awdCOo5T9XW/diY8pc0hk+Yxpyb1ZD0qx359LgRDoVR2w8oXkJtKDGoBRIu3PjAOLiA==
+	t=1796251487;
+	b=ASPA2bKfHLACoj5fVT1wwWpeIxxdFjG/KCZsSkM+SrVAbIH66OJYAlekIyjc0h+JWrJ3
+	 KjGOjlIQdtNY8MhuCOE8o9Hui9Rt82NLiQ3LqtT4MCuJkO5JWSpa0Dv5L8aKcc5PhkAaG
+	 fP+f4L1pfqgSIQo9295OG3Lf7hydYc54X3O8DzIUv+lgVl9apLLkDkHqTuNov+7k1dKrC
+	 qEzIfHQrHh6SDydgfbuhC+ar65RYBKYpggFKEmY9Qg9/I8mWsLBi/ho0xnKKtAuN92xnc
+	 WM5aSU2nF6UwxqUG16aM/cAcTgm0agukF8mJDYfEVItZJsGjhPPsGvFd3MBPSU3xDKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=YyGJAbbLwIUDMcOfQaYYexeIbB0UeTeit4/TG86RwKk=;
-	b=2vwPZnEGHnwlb+ZNLwwlUH/gImHCaOKx1h35ws/ydPPh17U1EHwHJUTpsVFC9W2ThuU8
-	 TfFlzkdhmqhvYFIqgXEGxXc52Z5iUTgxWa38LKkTPGx4YVx0X8YP+LUkUuuwSoydwRF6G
-	 /m8BEOksKPzdRFXEnMdLofz7GhiYm+4M7kI1rX0grHeLcpPiXyQqi5IpQd4Nty68OsQ1d
-	 R+AoUW2LCwGmx/B3toB0dgzf24f+Ni5/KLEMy59ChZ5DX86mDow30YrBIBOR8xU4+Sax3
-	 OuvekLkMFypp5VAMN5tqtzIIpyBtH/HVH8afB1fesHj/KLETp0gloKr+NoUL+1snQXg==
+	bh=+lVR0ONyu31aQMu0oyxe1KdWsCnTwLbjpkYZ3hXrA58=;
+	b=ytBL0bekycOr25srpdPE6FbycvLdy2CvXfTIC56qoR079EwwJRV26R1Wn3NiMKLH1P71
+	 iOswimmrPhSDJ0iy10WZzyA+wqDy3g7XNWi7PYk36lHrLf9FG+nvJ/XpqFTISDiea6t29
+	 vqDeap9sc3DOxMuwXZ7Y9azU9dQcGu4nHVo58bFwSFYqHFi3IHFeiA9m/BLdgOPNp4aU1
+	 QMcjtfps5fjszwlW+ZZTkOoCaSBShY8l17861qjfeBblRCYbPCI1XXl+YInR/LsRwYJRx
+	 NG2XLCdg+jkbP5bC1HhKBanu8FsklFbMdZ93Yr9OXdN0qVhlbZKcoX67x+iSh/ENhvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=j5aA1nHn;
-	arc=none smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jXmxMhXX;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46883606A33F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46883606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AD8606A68C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86AD8606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=j5aA1nHn
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67da69e7c31so15588413d50.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:44:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jXmxMhXX
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db8985419so4032683d50.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:44:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796251485; x=1796856285; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YyGJAbbLwIUDMcOfQaYYexeIbB0UeTeit4/TG86RwKk=;
-        b=j5aA1nHnhpzF9ka/ls8mKngoGkstVIL4YJqbVBF5y4zlshqHwN1Y/NEvyvM460fNNm
-         Ql8XMJy+7NyNNHMbgCgyiky+j7VmJuc240MV2ObNhy0X7ufPs5coWZuTeiiOnBrYzor2
-         M85bFOrirmI9++ps47eui8cCzNDRbHEQEl9Ns=
+        d=chrisdown.name; s=google; t=1796251487; x=1796856287; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+lVR0ONyu31aQMu0oyxe1KdWsCnTwLbjpkYZ3hXrA58=;
+        b=jXmxMhXXetw8Ir5TAkiTXm54LoMKIdQma+uYMhtiGcyZ//DZdG+u6fDAlI2YN3S6Pu
+         1GCo7/8Fs+5bdU0cHrzKH+tmVb77CVt8JvNyV+rN3O32zCFtYBp2/lz2CI5vEZMO3srI
+         M45HoCuvdRbimOJ5NJCRsOVci2nndU37JPbZw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251485; x=1796856285;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796251487; x=1796856287;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YyGJAbbLwIUDMcOfQaYYexeIbB0UeTeit4/TG86RwKk=;
-        b=XiHYPjT9HoR4u08wjwr9i9hvgSDNvgaU/T1Lmn5vHhzc5OwhEzcpY0TFNF6B+jF9Yw
-         hIQodM7y/gbqtYV5jID1Lb2ILm/MbN06dW/FzeiiVQoiUs5Tb8M1dpgwyth8g+4qPXA0
-         UfTg83QM7mxsOLfpMfPK7GXBRmD//yeswLYW9O3BMMVAEBodUoYKmy8vWQ1wsSpvKAJo
-         zoDxkPspcEKvk9/ZOSTPousj7Wnld+qfksrkC3Z0W81ebUsFD6IL8FEnV8egnhnfZ6xw
-         M1V/N4Bae+fdkpA7rKML+HoWhWCRceAIoLvCjwLJCiU7jQvqVhdFM00n7ZeTY8W/MWSp
-         5DuA==
-X-Forwarded-Encrypted: i=1; AL+hErEeYebNd6ezTGXNZiXfGigSC1K/RtVePn8R9IzumhOg0xPDYR4htBJBsbELIscxCWctygN9HwrtjvJs1GQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qj3EKfu6KN2ZPjlkP9+XULsVfckYv257CS+ShnqaZES8vpGpl
-	YQu7Pa/p9jq2Cq0HvJ+rsKdm/ur30XksTb+m9t2cvfFaS1SdVMeBGS0RmP4MZ0aB2Ho=
-X-Gm-Gg: AZFdTZftRmTL5k0W2CUrR14M4Tz3WZ6NI3Ay47ONQFRSe3zhClQ3rXNZjrfQl1ggk26
-	IpnsaS/NN5Gx55JcqrLnJ5T9P+des0SYd13tAAUxBBmVcxLFrr9E+DP18cnBo6JerpcJ2OUJma0
-	IBoqmr0lUSGhyWKD4vhCu3ccgXjw7uVrZI/3ROW34sMDEnJ1jItezz8cGI6J0ttCbGtAUDAAb8N
-	wNfoW1Gt6w0+6pPSl713mzmevOYQhqRXZWdCmPcm1PpyWBF6tH9e2Q6ftUxF3ooMj2vKMgaatBN
-	0F4llGcdMbnlkgdwBoEql/trclMqMHudqok8GgabD7SbM095aqVZMZL0qQlt3PPU9SNP16pmisO
-	A6fPXJMzPql2Fu2JA7fcytnqPRChbVCEUHV14OlJ5+nrQoRp6Chbq2lH6YZD8LNgoByfenBVHb7
-	7JWgkB7QNziipTR8/JseyzH6yeVziNt1x6lXOGcq/QotRzdw+TvkhGE5/SweeOtmYnFcSKcmnj0
-	WSy1ZYDn7VL91kTCFf87xSWsKzvDMnbr+idgZEouRwCP64BnRO3Gh67GSOwjSJ3TVAQHPwzGVBu
-	yf4vgDsToZZmY9LJJhThHw09Pbm16k4Ocp1dkVis8+3yjTfQbmlqngkVd9Ivs5Ju5sscEqLcYQT
-	LZ6p2I4HLXOdv46xs+1kcIFeAJXuXxggS15DZhnJoe9z851TOkJBCa3m0MQ4faV3OwvjFRHjboE
-	GVss7GggYPJi9eUuO/Up4/Qk2DkT4tCR29xbd7GDS6mH6OODS3ToodpopQQCUN6PAaGQ0iHmauW
-	7WmDcRd+rw4Ae4xC2WUbw+KpAQVWaocirHp49H7bcWH
-X-Received: by 2002:a05:690e:4881:20b0:67d:c1e5:90a0 with SMTP id 956f58d0204a3-67df42c30cdmr13540399d50.11.1796251485458;
-        Wed, 02 Dec 2026 14:44:45 -0800 (PST)
+        bh=+lVR0ONyu31aQMu0oyxe1KdWsCnTwLbjpkYZ3hXrA58=;
+        b=LMCnjHhWRdmxOzTspm9XF2vMNFesFpDarQWoi7PvBpRzBxcHgzpC3Cm0jDMO9Im9qh
+         e9RSHUBseQtJwUd09lsX2r3ZFFTTW4BGIw+jP+w68piLcQz1+YJKinbO3qTiVoY3qltV
+         COdCzmGPxqV7mDsGzP/QqL61w6mQ5SX14Q/rSogDzlPSPN8VGyoGtr60H4Wtd9LOxDxr
+         lFQDPUn4lrCcIBeDsjPJsJ3CxsQ1qkPVBi4cqaS/Lkh/KGRU+qLVQL6cw+y+lvEM+kNg
+         XlfKB4QfhrY2EhzL6nrYl5ePTb3JauL/8BgGVt72xxWnk2X7ZDcplkheORw3QdDXhKrq
+         EVsg==
+X-Forwarded-Encrypted: i=1; AL+hErHx8Wo5O8SNFjN0QS8YvU5FyPJXYN/mnPP59Mj2OlFbnVdZAFNMLjshVcvM1GpptXJEVr7oR5/DOOHBwcQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QK/lj63dE5rCeIGmSs5k/TfPKGBJZJkDZGbJy7OcZ6cSs0xOS
+	WYJ1/9gTdW88RMVYcOkpYVs8xgF10zy7EvjnYwNsJ0F40fZbgaS3dy2joknNXxzd6CA=
+X-Gm-Gg: AZFdTZehajG9d9Cj1liyhZrWJ8Ns57P+dehw/GRtuAawP1fRvZMHgMx9btX+CnixPWN
+	cJTZ+/wOv6xxmeI2NRssQEmZWZMw29lffR6bA5HRdLqtvwMVeOBt5cw757sP3Tp8MnZSC1sjBJn
+	5NUHp0MJGGK0OwtR9ZZXCcxoBas3oBgvzPfuRw1hyaL61wZHA6os6Z+8C/YpOQfG2harvZGZaXW
+	wyh44m93PbufiwB08k4inQ9T6pzw8EZNpaxGG5Yv39mxMuJaWOFVIKBQCg7HErGhLBDoh0annEg
+	c2g3h+XBs1ElkhxDVuK5+FHEtFoMiFg/Ajudp1FKEzmFFITjdRt3j5yFv9csQtubnxiVwnjjMia
+	Aq1CJ2yM6POFWZ1542RxfiJjMpF5k9ZJo3J8HV3c5tXg7HhJrCB3728mj5Nln2RswcGjFwLYAJ6
+	ws0aJSsuIjormXarcZ6tvNh8GZgnwVLHqDlwEsNL+vAhj5QYFxPhsrlGTLNUd9mjwNkiqkA1F96
+	fJaYh88U3LLkFct4SOmiulV3n/Vlrde8QrWP+BAN/fOm8Ox+Nqd5uIIHp9CP0tcQO1f3UiSsQaS
+	eD0UkyQg9oupj30I3b/oAmEnKn2naKNALYvAe0TASmfB8sun5ANZBBPwCGuRop1XWCTMeFL4yvp
+	h9yonkVBfNvEc/6IjAeQZem8OAlJgRmCPBfI9BJwE3/PJjzATl+uGLaMWUnIE129nL5c7LmqU4G
+	51VYsXVCb46HdrLFmhSTDEmQidyEDes6aDkC8trgCnC6W9Y1F1J9vGTNa4iH0chS8EzaZ3OrCjk
+	uUcmP9hXKK/r+uQLJQzS77V0SzlrFmu336JRGUspudJ
+X-Received: by 2002:a05:690e:1444:b0:67d:b0df:909b with SMTP id 956f58d0204a3-67df44101b2mr25748837d50.21.1796251486691;
+        Wed, 02 Dec 2026 14:44:46 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330d552sm18678643d50.5.2026.12.02.14.44.44
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm19228261d50.0.2026.12.02.14.44.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:44:44 -0800 (PST)
-Date: Wed, 02 Dec 2026 14:44:42 -0800
-Message-ID: <af0418a555337f9f016f8bf5d4853ad2e132396e.1796251200.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796251200.git.chris@chrisdown.name>
-References: <cover.1796251200.git.chris@chrisdown.name>
+        Wed, 02 Dec 2026 14:44:46 -0800 (PST)
+Date: Wed, 02 Dec 2026 14:44:43 -0800
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 2/2] selftests/liveupdate: Test ENOTTY for unknown ioctl
- numbers
-To: Pasha Tatashin <pasha.tatashin@soleen.com>,
-    Mike Rapoport <rppt@kernel.org>,
-    Pratyush Yadav <pratyush@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    linux-kselftest@vger.kernel.org,
-    kexec@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-api@vger.kernel.org,
-    sashiko-bot@kernel.org,
-    kernel-team@meta.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, linux-kselftest@vger.kernel.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org
+Subject: Re: [PATCH 2/2] selftests/liveupdate: Test ENOTTY for unknown ioctl
+	numbers
+In-Reply-To: <2vxzqzg0ufjh.fsf@kernel.org>
+References: <cover.1796194107.git.chris@chrisdown.name>
+	<77e3a5054b47829fd1ad103cef19fb57d93fd570.1796194107.git.chris@chrisdown.name>
+	<2vxzqzg0ufjh.fsf@kernel.org>
+Message-ID: <axCfW9x3EjBEqFqw@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,62 +107,22 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Check that command numbers outside the ioctl tables of /dev/liveupdate
-and of a session fd fail with ENOTTY, not EINVAL.
+Hi Pratyush,
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- .../testing/selftests/liveupdate/liveupdate.c | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
+Pratyush Yadav writes:
+>Why 0x3f and 0xff? I assume you use this because
+>LIVEUPDATE_CMD_SESSION_BASE is 0x40, so you want to test for a command
+>before and after the base. This makes sense for a session FD, but for
+>/dev/liveupdate, LIVEUPDATE_CMD_BASE is 0x00, so both 0x3f and 0xff
+>would test for the same condition, right?
 
-diff --git a/tools/testing/selftests/liveupdate/liveupdate.c b/tools/testing/selftests/liveupdate/liveupdate.c
-index 2dedd5fc2534..e6ed7a4142ff 100644
---- a/tools/testing/selftests/liveupdate/liveupdate.c
-+++ b/tools/testing/selftests/liveupdate/liveupdate.c
-@@ -530,4 +530,43 @@ TEST_F(liveupdate_device, preserve_many_files)
- 	ASSERT_EQ(close(session_fd), 0);
- }
- 
-+#define LUO_NR_BELOW_SESSION_BASE	(LIVEUPDATE_CMD_SESSION_BASE - 1)
-+#define LUO_NR_MAX			_IOC_NRMASK
-+
-+/*
-+ * Test Case: Unknown IOCTL Numbers
-+ *
-+ * Verifies that command numbers outside the ioctl tables of /dev/liveupdate
-+ * and of a session fd fail with ENOTTY, not EINVAL, which is reserved for a
-+ * known command with a bad argument.
-+ */
-+TEST_F(liveupdate_device, unknown_ioctl_number)
-+{
-+	char buf[64] = {};
-+	int session_fd;
-+
-+	self->fd1 = open(LIVEUPDATE_DEV, O_RDWR);
-+	if (self->fd1 < 0 && errno == ENOENT)
-+		SKIP(return, "%s does not exist", LIVEUPDATE_DEV);
-+	ASSERT_GE(self->fd1, 0);
-+
-+	session_fd = luo_create_session(self->fd1, "unknown-ioctl-test");
-+	ASSERT_GE(session_fd, 0);
-+
-+	EXPECT_LT(ioctl(self->fd1, _IO(LIVEUPDATE_IOCTL_TYPE, LUO_NR_MAX),
-+			buf), 0);
-+	EXPECT_EQ(errno, ENOTTY);
-+
-+	EXPECT_LT(ioctl(session_fd, TCGETS, buf), 0);
-+	EXPECT_EQ(errno, ENOTTY);
-+	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE,
-+					LUO_NR_BELOW_SESSION_BASE), buf), 0);
-+	EXPECT_EQ(errno, ENOTTY);
-+	EXPECT_LT(ioctl(session_fd, _IO(LIVEUPDATE_IOCTL_TYPE, LUO_NR_MAX),
-+			buf), 0);
-+	EXPECT_EQ(errno, ENOTTY);
-+
-+	ASSERT_EQ(close(session_fd), 0);
-+}
-+
- TEST_HARNESS_MAIN
--- 
-2.56.1
+Oh thank you, you're right. I'll fix that up for v2.
 
+>Also, please give these numbers a name. Otherwise we will forget why
+>these were used in the first place.
+
+Will do :-)
+
+Thanks!
+
+Chris
