@@ -1,127 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.111
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229790;
-	b=VRf7UR/d38v9XD7am22QzufERiERh6RaYNOmM9zuZG7fcAzrVysce5spaR09SxJONaBR
-	 iTlAaZQpXAsytl7OpfgUhkXVMkDeZCjE7f7PuPqagBVk5nBpFDfxScf6OsIv8R5IDi8bV
-	 js5tE+pKuvYwcFm6Iuo/qZm8q9XYrXoF0N86pxhv1/Zn5KekNU8zDI3UInCdINrJdMDGG
-	 syATCmCJOgoY8OK6EoLwGcEaBN98b6/8WMNvxvWNkwOLTyo5AIdOk1dmeTqbdz6xc5BsC
-	 YSgCB7Uxh5TbMSHK09/bXrnMaWRayhLqEB6EIOMxYiXRFbqYHByWUO8bYH67TcBg4nA==
+	t=1796229786;
+	b=pgcdOUoSoCsmABtOt3roQ3j6ztK6o07SuRHMkS3IUCcuaGuhvsJxRNKbrLrSPvAhy2Ui
+	 0n0ZvfuXfY88tjzrrx5OSe5LCQzRjF6QCw2qqlb5fsH6jfH+ZRfKe/JMIjk2Z8yp1cUIP
+	 Mir6L95PKUuhSqQaxzE+Gn9eUaJ3mIrZgOriTVX/tjaIdG3MBDfbF3JZd7khnnEqYAIgT
+	 kSAXygNVSGWidcC+bSQ3g/27VGieO0A2f8WXGX+2qLBJRmHicOP654zwz6kLdBkck+6yj
+	 5QUSTkr9mMZ4npTRfEEGRpR9iwXXjDkcT6UjZ2hqUxb3LW7y+O0B1ObQRV4SFhuLxDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229790;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229786;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=H4tdzRa6KxzoM83A681/wr8sj8kFEic4uUWypkqXslU=;
-	b=WioCiWTgrTrGSxyQ5zyUYwaSQdazywFyOoiU1bfCIb+gLGQ3x3lBlupukP0dAtXZo+zz
-	 YaIsPfaSDoP9tUpUIAxsKRY/2IAKOZDetlUKFaXKcqj+OM0NbtRYFTnJNjhaMaRAkK3as
-	 of1/t0Cm1/Hxlcay4sRNMTedCkEj+5emEDFFV04r7Kq9hkTjEwHU4O6SiRkIJIho8QQJ5
-	 tNOaX58BJnezi7vHptgly3jt5rQGA/jreQTOYi+NeiZNSX1IARH1vfP81HX2L7tzBzEzU
-	 Z6Tc0BnDuBSDPFDrcGib6QknQslrftiR/ICvg6MODgMJ/Bj2yZF0fpxqAt3zi4x7MdA==
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=YSrJ8lLP2xVt0jZ44zUF5JSj693/2WLoRD6fVLhtw1Q=;
+	b=E4Uthe1+kDqcE50lVsLgdEfdE86p0EfmcRWN2US29eYOzDzubOsW2CH5jyiEw9v48t2J
+	 uiCtL+Gm5CrCxJ4MqUKvwcNpicnhQJMxS2+afObOohp0C7HsijcslIwrnePQCNuNvjqr1
+	 dN50FnH7OhHyTkFfeY9Z/TYzr2ID92e7K8BkNchci/YF1/+TPU3rqK9n72AReS5HzOtWg
+	 L0/peHanRiwTrf+dHuLnsH8o74LAWGe4Tcz5qQWrcw4qY9y1UbXXRVtSOlD1loVF9xPLm
+	 uWGJ6SXcbgIUVP7SclY23nrtm3fPAfFsv5HX9EmnGqSXUunTVOD8RlSQ1WyGrzJV5HA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=czwZDlTq;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=oJipYwjM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=MifiCXjh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.111
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022111.outbound.protection.outlook.com [52.101.101.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC8D606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CC8D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281A3606A31A;
+	Wed,  2 Dec 2026 16:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 281A3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=czwZDlTq;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=oJipYwjM
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2FdTjL824426;
-	Wed, 2 Dec 2026 10:42:52 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=H4tdzRa6KxzoM83A68
-	1/wr8sj8kFEic4uUWypkqXslU=; b=czwZDlTqpwjrZwSDoYCkSWP3fOAeKqZabR
-	7IkzpBRQGdcSexwSdJVMqXf7P0xC2CITwlvAsOxqVJGfTftAsyR/9NpNAb8+QJeC
-	UTOSjV7dziHTJ5UOkuAHdCVtDKEz2kjdhZ2KvI5CLMpLLThbRrbRse3MGzGl/BnH
-	gOXGiqCvnocfF1EZOCm+CQWmI8P4ke2SdguWVp+lEkPypzQUiRjbk4LaKhbUfLHR
-	bkml9T+dbsTvyTN+xBG4rozg+6pFyG1VNUPRp6PIm+mGkPop3atO3j72gL6wGqvR
-	Q0aCXvPx87BaE4PvBkrN0P+W/17xJ41ZlHi2J7gMc4P/91FAcrKg==
-Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11020083.outbound.protection.outlook.com [52.101.46.83])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fh6kx-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 10:42:52 -0600 (CST)
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=MifiCXjh
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TZ4WjjYZpVbJcObj191NBe2tM8J6qVaXqI0ArObS1c6mx1g29aKkifXYnZUhWD8OIREsLmFhVBqUQrbIVg4Ii8g16911+so7wE2zttjR1CiajUVQLLWUQBU8ihVm97T8jgov8QIXfaizcdfNJqy2I1hZo1aKx16PMG27tfDGURJkv/BoeSzWNI44BAUhc6kpvQKX9lqgB7nibD43jhaKn73VHG7uZPROhyp/lbG3xhtuEbBEOWK38aO2Gg5myPKwscesC+LY8/jIw03qRLokRkSPHf+myrUkUN7Zn1GXGEhz6T2l6zQe/cq8X4FKDnsPBza813Fa4VdLDLUMfhTNVw==
+ b=lemP1fU7AJ8SOPR7d6Nzc6RwUbi+Btysu+Mylan81bx/CJu0zV6YgMRBmb4z1xI8h+4DPQNgNrxbRj48xWpNQBSKk931L4ZOXysB+JDIDgVWN1CBhuoGtNxs4pb9uj3PPHYhpbmRU5Z1+LYH3Nu/+NGACSYLCdFhZpR2jTX6Z7j+4Qd42jvvC8kzyr/5SGFouFL4sgC8crvXRTJdPMsVe/IBwog1l7bp1nUSZ0CRZLkHqXUWZbLpMS+FNS1l2qfDS4D9M0pdvgpCRsrLEmotVzub61yxTjL/585PbFvUb99ThOWDa33K9KgtvN2IFn5AftL4TYQXEuEDoKGIbX2wSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H4tdzRa6KxzoM83A681/wr8sj8kFEic4uUWypkqXslU=;
- b=dUp84xHZ+MO6qX0puTA4zfq+zDBRXwgFDJfHUblbxoa/TjXmkLTotrjyJHvjM4CCbKrKmg/Getaph6vZ7+SfXgfTkbbExGX5AJt4oJSVoQYfdtN27sM+nNP6U0gL8+9pOKSsPQsKzcUYBo6Oe5kCIJ+bpfQrs/HCz+7DebCyAjNW5j1b5kUu1Ceq7454dTvZLDDrMr65jfRoaaUuWcgU4OFnvAmJgBUWKt94sfqQh08GoPxJhUeAEIy1YEDSJwDrZuXClPtGJovlvoZKvyVASYULQT8Acm+CFwYhjStMNNtxcVXBADGm3si381pdAwJtOKtj5wa6SKTEv0d4IUruxA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ bh=YSrJ8lLP2xVt0jZ44zUF5JSj693/2WLoRD6fVLhtw1Q=;
+ b=KesFiqVPW72May6qyeik9b+4rnylbt3sR4jPq9F6KTVnPO2zlvSJSVnP1AgbL0nkJZUKluWi/R1kxMEaFlcCHO5zpQdfce6zvuUGCQMtz6a52PgThMq9/Sv+bXQXM4Hui3PXtA81goXgX1/X+8kZ1NsDVRTCmzrJ4w65mn6vdz73TRPtulq6fxSiHfk+CfJUMxcY/hEDY+JtqYmPdp6luKZyOtF9QI550rJ8KKBZkIz81/WleXErxSRq8MNrZaESXtm0FiGAsGB7i7Lu1Mk160CjIdzN4gYeXSuRkF2HOgV18odHb8Fx0WYOWQ2NrsXlu1D8TpVzBg0vnwCoBnsA7g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=H4tdzRa6KxzoM83A681/wr8sj8kFEic4uUWypkqXslU=;
- b=oJipYwjMOCCYyx0p+3AaVlXBTSzTF3G7QJYG7s559uZXkmosX3JLSH4f2BuQEkMs+cYtmQUn1KpKX18Ihnby2NmdmaVqAH3CpQO4tAyqLViVrAf4NKJUUjcrdRMIhV/fHE46rZPS1sRdhUkHNqSLGX4M1+zlSPUf/oA9slPGX6Q=
-Received: from MW4PR04CA0232.namprd04.prod.outlook.com (2603:10b6:303:87::27)
- by CH9PR19MB9683.namprd19.prod.outlook.com (2603:10b6:610:2dc::8) with
+ bh=YSrJ8lLP2xVt0jZ44zUF5JSj693/2WLoRD6fVLhtw1Q=;
+ b=MifiCXjhj63JX6qTHAgIWerj2nP6nueyv0onG0l2KWpXEZPmOzf3gNamE17QXpFErkAgybxYwBRBabqx4X6gu8f4zV0tTgJFK6xwzOdyBKxFB0fGpAn0DVBVFzm75+2dy8uy/N3mljBmkUUkOWcJY8Iuuyl/jPLOKsChTQw/O3Q=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO8P265MB089518.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:800::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:42:46 +0000
-Received: from CO1PEPF00018869.namprd03.prod.outlook.com
- (2603:10b6:303:87:cafe::36) by MW4PR04CA0232.outlook.office365.com
- (2603:10b6:303:87::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 16:42:46 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- CO1PEPF00018869.mail.protection.outlook.com (10.167.249.154) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Wed, 2 Dec 2026 16:42:45 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 9680A406540;
-	Wed,  2 Dec 2026 16:42:43 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 7C9B8822552;
-	Wed,  2 Dec 2026 16:42:43 +0000 (UTC)
-Date: Wed, 2 Dec 2026 16:42:42 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        patches@opensource.cirrus.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/5] regulator: arizona: always parse device tree
- properties
-Message-ID: <axBKgkWFdftP2j28@opensource.cirrus.com>
-References: <20261130-arizona-regulator-v1-0-727bc83b897c@gmail.com>
- <20261130-arizona-regulator-v1-2-727bc83b897c@gmail.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 16:43:01 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 16:43:01 +0000
+From: Gary Guo <gary@garyguo.net>
+Date: Wed, 02 Dec 2026 16:42:53 +0000
+Subject: [PATCH v2] rust: pin-init: document self-referential feature
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261202-dev-pin-init-doc-v2-1-987d6f92adca@garyguo.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OQQ6CMBREr0K69iutRIor72FYlPYL30VL2tJAC
+ HeXYuLS5ZvMvMzKAnrCwO7FyjwmCuTsDuJUMD0o2yOQ2ZmJUtw4FxUYTDCSBbIUwTgNupJS1o3
+ ium7YPhs9vmg+lM/2y2Hq3qhj9uRGpwJC55XVQ46iR7z8lBbnmEsDhej8chxLPMv+fEgcOBhTq
+ isa1ZRcPnrll35yZ4uRtdu2fQCUDk+X6QAAAA==
+X-Change-ID: 20261124-dev-pin-init-doc-c488879a1c79
+To: Benno Lossin <lossin@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Gary Guo <gary@garyguo.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229781; l=10019;
+ i=gary@garyguo.net; s=20221204; h=from:subject:message-id;
+ bh=/DNxS0e7dk1/PDjI8sd7pSVc3dT52ocWvSPkmp0xMaw=;
+ b=PSYlSxbR2YC6Wj0i3Fjvv2qp7SBjoly0A3heVB1QLAoUUzcqGMnD7nopw8MrfHz4ZA/HCLLxV
+ YjH3+LVBIT5BcX5gbVZkQN2PQPYtj5jcVNoGuU2swaSaHYMz5U0Hdb7
+X-Developer-Key: i=gary@garyguo.net; a=ed25519;
+ pk=vB3uIX95SM4eVrIqo1DWNWKDKD2xzB+yLLLr0yOPYMo=
+X-ClientProxiedBy: LO4P123CA0548.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:319::11) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,73 +115,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-arizona-regulator-v1-2-727bc83b897c@gmail.com>
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018869:EE_|CH9PR19MB9683:EE_
-X-MS-Office365-Filtering-Correlation-Id: 55e12681-700f-4790-39dc-08df50934ab6
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO8P265MB089518:EE_
+X-MS-Office365-Filtering-Correlation-Id: 621396cd-9278-4e23-badb-08df5093544a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|36860700016|61400799027|4143699003|11063799006|5023799004|18002099003|6133799003|16102099003|22082099003|56012099006|10067099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003;
+	BCL:0;ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|6133799003|261009223027099003|18002099003|3023799007|921020|260925021911599003|260925022911599003|260925021311599003|56012099006|10067099003|261102123227099003|261021121427099003|261021123027099003|261022075727099003|261022113327099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	4dUAA+pfmkwYn8Wedn3lFJTS5xygu2O9xvobhtM6TabJDSH1WEyg3GWbnEnb/LcHypTimpV71tWxkzs92S2b3DczKPgGr83JaPNizdDyU0KH7TzLxgQanEkrMFjxiFKHEEdEfjptsOS0hdH32QvBr4SO12st03p7QjCfjnI0lwJw3yoHsSFOMbHPYgHcAOy099N4/gvT/J+RDSK0ak9xWtPmtJMAE7VaPCaGjpaU94PIYYe8EJi9Eje68YxgqYH4QNrxgdKSf2xs7NugWBmYPQ3XAStkvCYTcmxQg3k9zOn9blQBRFq/5M8qa7tm/rzcYl0VoFe5GTzzVIWB62VDcslWtf/AMv1m8ZJx0kMxqH8eP53+AtQWG4NNfvSgQxlPjz+e6klIE9BHkrZ3qxsD/p8V8offb1uV9XQHuAD9XThIc1SSbb3yIYHY26x9rkoAx7VU3hF1Kj13OzujBTGTr0u9UioSO6sZLtIGwFMba1oG9hXiXAM2srWL8Xdtksy6Ny5TaJTy/b6+dOH+/IMqRCbNlltz8fyuMznT47mIImbeE8Jg2jILaRcvBXGKVCqM0tixYSVlrUCgj63rca78/ues9XvJcPWglTKEI1hzeDROu70EGlMUQ9LJq2ZgLN39onlZN03/xqyCDUasZiFhRDZlHMuAR5z9wi0XFRrkTdTwkCXOOlmyoqEsSGIjR7CjgfTZ01jDV/wdZW0KG1KOcQ==
+	D/9/kwERWjSZk9vSSjEzV8siE35HaYK+3/I8AVswCXYXzq81X7qxE1B6bbO8Ggt41X2iiS0ZXnzGvExVklMBTNSLuEUuU3iNzVH80cI6SutPrUraP6TEltg1/8uv7uTonSwl+YdCSTp+2eSBzlk5RHau1dsmEPOphyJoIJtaOm6Hs6I31ApRiRs7ZrVXzbPqC3i80GIhSVrFMFqvHObzkGoTZ488SKvd2gxucW2yzmQtpqmeaw4QjhHreBpnI+bGJRAWc2tBSmentimn9EiJjhye6Q1rcISU1YZdPS5oCcFyTR0G25fTs2651/zNCetOR1o91oPzdcTyALrbsndcLipYQxm3XBI7FTLksyjKXWE//2v+TwVWB2fvJXzWhWr/2N409YGeqmZN9bCTr6T8vl12VZI67+QjAPCiX3jkPtKtr2XL3MnHEV5x5pWesCosexLxE2Inv96Y2Rpx0VTsTNMNs30CX+/2qDXbKyAAc2UJP+VdxkAE19EwyXcKrM+X4vPEOZAOUqFl+wFpTlOIzuCYXvGAMLUXd0ZzxGXaqdPvBMTkwC7qYS4DExOhnGdIFeZulmKZhzCR6iyCFfpD+lMTH6fH3BVZztsNLFxuW3JeRtiDhOq0k49odYV2tpAtrlY7SHsagoCW/jPou40UWp8254SJB6wVHcd3BNaUWNA=
 X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(36860700016)(61400799027)(4143699003)(11063799006)(5023799004)(18002099003)(6133799003)(16102099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(6133799003)(261009223027099003)(18002099003)(3023799007)(921020)(260925021911599003)(260925022911599003)(260925021311599003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022113327099003)(261026121527099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	uIzOjho5BnnokjbiyVthCd0EajLMGNSQl7TZ+XNGm85YHvSNHj9YFzqI5q68Qin0iiwen2vdEPZNpbz8P/GWH1ThOajk1Xgnk8Gi7Gl5CFhRntGRCPl0XLTDwE92JsTUqUH/O1rQQzSFPB48dv/CdVBJA7gJcmIh1/Escl8Qolfsa9+xZ2oW3Vpq0vFioTEQK0o5dVKsZ/pg2SYHkSkq8/iUYIqSv+sx07UYzcW2TPYHPh8hPQcsnDjIaHBU41TfaMEjYJdoaaiwL5fWHOlp75zwXRAy5WhuwpAfMQiRyA0jD6amUluFKO9+1IbPZQ5NkJK6DotaCF6gKriy+MKUMgdyJ4zA19gymCgBSli5DshH0CVtBP8nK+uo/rtmoA9AnQ03bYW+Opmvhnkj6hkmLXs6c/J4sgxGMx+052R74k2eZipHbayRtvKJl9WGS4uU
-X-Exchange-RoutingPolicyChecked:
-	SsTc5ifDz5+93KI1oWNpnNgyMTo2B7iXzGDP+16PkFz/HzfvTxqOgRAsaDLYsSjw6S6TBLToTAtR7O0Et7rnIdpe59+jpwnccROCxOFojyjgNhagD6XO101AgtF/nvjEYmOczCPOQhVOu/E3NOcRvSAJ6rwso5W9aejO28QPoNURmAqlzZAIkI60gSqYy99izkQcplPs5eygrghDWYMf8HXSddmPF+8gLJADXZrA6lrXOvkHmvTdiiXr17qFvRQJax9zObDruG+k/OWzYK8+cJykq67aMCaJomVNT83bcRUy4D2+RknyHx4v586DZ3lryc3moaUFTWUYLDMzA4upHg==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:42:45.0504
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55e12681-700f-4790-39dc-08df50934ab6
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+	=?utf-8?B?b2xkV05OVmhVM08rWDA3RTcvVXk0QkdLUnJtS04yZFlFQnhybFpyQlhlZTBq?=
+ =?utf-8?B?aFBmTEJ3UWFTWkk1QzBiS0R5YXpNQ2YwZFJJOWFsdkdabVpsT2xtdDB0UjNH?=
+ =?utf-8?B?TUlKM2haNjJLMDluRU56WDVKNVc0eUlMcENESEUydGgzVVcxV0J1amV1K0cv?=
+ =?utf-8?B?RW9tZUhCaWgyQXNvNEV1UGNtVTVOdHY4ZmNkWHpLeGE5V2Fsa3JPNnhXZ1Vt?=
+ =?utf-8?B?VWNRRGdWM2RPVnN4K2RHTDNJdy90MFM0S2FnMXd0OW8zYmNaRXJMK05tOW01?=
+ =?utf-8?B?bWh4R095T21vZXJ0YkROVXBpTkRZQS9EL1UrTEtRaXYzN01aZnZXbnBKVy9R?=
+ =?utf-8?B?M0tlUHh4Um91amhETTBlNyt0Rm83NDkxMWNoMTVXTnpqMTVEZ2JCby9SNTYx?=
+ =?utf-8?B?bjlRNHVWanJBTTBONHBjZU9vNlR3dncva1ZwUURtTFl6ZEFVOUFSd1JIOGZC?=
+ =?utf-8?B?K3hhc0dJSktIcHN4VE04VE5BZnRaa0NSKzMxOXd2NlpvTG1waTFNdi9IM1hq?=
+ =?utf-8?B?RVRkWVMrRnI0c08wU0lDNmIrUTNBMUVEUU8wVVltc1U4T2VDWllNdFpTUWgy?=
+ =?utf-8?B?VklJWTlObGsvT1RtbVRnK01HamxRREdVWjM4cS9xT3RkNWUvbGtub1RJOU5u?=
+ =?utf-8?B?WFpJbDMwR2VIYmNUY09xNzZFUFQrZUdPcHRQZDRoOTY1bDJVU1ZrSUxuV1B4?=
+ =?utf-8?B?Z1RaTWYwZXhJdm5rMU5KcnZhODhhWE5PQTR6MDJrYnMvQlpUaGY4aU5aZlBj?=
+ =?utf-8?B?MkNHU0F1ckFDRUpkMDdoNTdUM0RuQXRaclRrbjcwdXZiV0VhNnZYYjl3Y21W?=
+ =?utf-8?B?S2JVbFRPaFpDYzhwRFdiYnh3SDUvRkxzbnpQN0NNL29ZVU1IS0NvaHUvY0V2?=
+ =?utf-8?B?RkR4SjlBaWpEaEhHMHpxREp2TWF3Tkh0L3duSC9YTjB0OEgrYThyLzRGdDZ2?=
+ =?utf-8?B?bFFKQm1nZ1dmSDVzVTVXQnp2RFJWMFA2YUl6WDNWSmtXcTBUTDUxYkpDSDA2?=
+ =?utf-8?B?QnNYQTZPR1N0WUM5Ukl6d1NBK0EwSHIyWUowaysrSE4vc25RTVo4cGFvK0px?=
+ =?utf-8?B?Skx0ci9yeDdwMUpuRGlCeHAwMVRzMWVDNEVlZDAwWnN4ajdtMTVkY2thVWJO?=
+ =?utf-8?B?dmlsMTBhdERpU3pWdlFCUnpjVmprVDhoVnpKeDQwajlkYktWdEZzdFZEWXd6?=
+ =?utf-8?B?ckxadXdncE5ZMTJOVGozU296dktnRUZna2lQaHZuc2R6akhrYlVvaERIL2xq?=
+ =?utf-8?B?dG9mcmZnejh0TlR2V216N1U0TDEvdmE4T0dDVE1VNkFncmpzZlVRazFELy9B?=
+ =?utf-8?B?ODRDb01MTXhla2NOand2eURPanN2NkE1R01CRFB1dmYrbVk1c0JZemlPQ2cw?=
+ =?utf-8?B?Nk9scWN0MjlqL1pZc3JGWGNvSDYyZlc0NDlpMmFRdnZlTWkwWHhtTjJla1pH?=
+ =?utf-8?B?VWprdjVUcEpwMU9GcHRjQjZEMmxRdlEya3hVcTZwV00xTXZLY0xFd1owSnNB?=
+ =?utf-8?B?YjhyY3kzMFdyYkJEZXRIUlc2eVIyUVYvUDFXR245dllCb25QRnhRY2M2eWh3?=
+ =?utf-8?B?OTFQOE94T1dRcVlhK1lXZi9hYjNqK2hOMTNhaDhCTGdib1lHT0lwcjZEd21m?=
+ =?utf-8?B?WUNGcEVkMWNnQnVsTHNKaXp3aHE4VVZsbE9CT2srQVduMzArS2RvYzhUaW90?=
+ =?utf-8?B?M1BKOUVQWCtpWnBJeWVzc3kyS21WMTY0QklzODkxREJqb212cWRJRkNRbTRO?=
+ =?utf-8?B?dlpSL2JtdThOMy9Nc0dkVEZEd3lWVXZPdTdLdDd1eTMwdHZWdi9wUzVQZUw0?=
+ =?utf-8?B?bWNhUDR0MzB0UXQ3WHZidnl5V0kvOTM4aEVYRWM3cU8rT2hqL01sd2xORjFJ?=
+ =?utf-8?B?dlFhZ3E2Y21qZk9uV0xvbWV5NzUzT0ZXdGZWcEs4UUhsM3A3VnFBd2JicVZz?=
+ =?utf-8?B?RkQ2d1hWaGQrMTNSajZqOGhYdVpHaGxZWXplZytrUjgvZ1BObkNjdDI2WlFi?=
+ =?utf-8?B?M25GT1BKMWRLNkE2STc0RmZlY09sSGYrTUlEQkF4MEl5QXNmMmlCenRHUjFa?=
+ =?utf-8?B?YkZyTTJ1RHVDaXlNOVNiNGRoS2VaRXdCV3YzQWVOWUVnaWZ3aitoOGk1ckhp?=
+ =?utf-8?B?eDA3UVdoT3pJdCtkMTZzNmhLRkRKbnFkSDV2Qjgyc1JGZURxbHFFNFg3eDdm?=
+ =?utf-8?B?QUsrMkFpQmw5U0FMNHIyUDhkSE1aYnppZjhENkpIU2xXRmxDcFc5YmJDTmZX?=
+ =?utf-8?B?VHhNZFN4QzVKZTIvK2VVZGlmOSt0cjVXZHZjd05OdmM4VHhIV3hjWFNNQUJ6?=
+ =?utf-8?B?K3JySmRNejNWZXdWSkVrYUFpSVEzTjUvelhQRGZ4YVluOUZwUFpxZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 621396cd-9278-4e23-badb-08df5093544a
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CO1PEPF00018869.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR19MB9683
-X-Proofpoint-GUID: L_ua0Zl36Wnv6qog32_qi0mKdfU5bY7A
-X-Proofpoint-ORIG-GUID: L_ua0Zl36Wnv6qog32_qi0mKdfU5bY7A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfX2aUsZEhJyPp8
- MaMoHndojPw40KuTYlPzgeib8BrKO/baTtsTBdlcmdz+sRJJ3oZ1RCG3hMtgJE7vEJvFtcvejhs
- S0vhm3mU59hSC2KMzSiH8EhQ1Oq0JNU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NiBTYWx0ZWRfXzvjnYXYzfW7y
- wX4I4cbqNcAw5QZdlNaHGWtko6cpj3BSGkWZ+sxoL/gGtLol31hWMwa37ko/aNTieiMcG5kZeBv
- jIuIks5JSbZafvyS3jCr/Q8MzxJrhONAHC0Spb2zuVjMkYr3g38j8w8lyrJT3zI5NgegGmtJX3Z
- HrNb/Koul05fcYU4m58mldA+RcE459lsQngQTJMEb87evUgjDe85bq2eKYzcdtfOZsmq+gaggLt
- 7ybcQdnu1iu78cipMiyhR8RkWfwmqevwlnPmi6Lst4jmuf00jnJ14xlNXJhAhcNE63Kox31EvY6
- IBxl/SzAXgTBctKnhuyXCSn0A31si+HqQgoLKS2DzL0G3RQ1umEmYhjXmZUweOfaKRbOGyJmAPD
- KEIoFYrEKh3XC8SvPqdWSdY5Amvn0n6C0fSEn8E5U8aJK59W0qWW6x8+D/YBA8vcj3q2wpR7jzM
- hsln/yVvWl/Civq/0dA==
-X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b104a8c cx=c_pps
- a=pfgRl+3joWazjPSajX+lRg==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=pGLkceISAAAA:8 a=w1d2syhTAAAA:8 a=WIS8EY5oYiRakEtH5YQA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Reason: safe
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:43:01.5706
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eh0MjTVskyJeWM7yAnKSLOMK5xIHChgKqC0Dm/MeaLrnZvfb3XLzCvkLPOA90Gb/UHM1xOhXUWOHJimgrMpczg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO8P265MB089518
 
-On Mon, Nov 30, 2026 at 09:58:36PM -0800, Dmitry Torokhov wrote:
-> Always invoke Device Tree parsing for Arizona LDO1 and MICVDD
-> regulators even when parent platform data is present, allowing DT
-> properties to configure regulators without requiring platform data to be
-> absent.
-> 
-> Short-circuit early inside the OF parsing helpers when the parent
-> device has no OF node so non-DT platforms skip OF lookups while still
-> registering the regulators with default init_data, and CONFIG_OF=n
-> builds fold the helpers away cleanly without an explicit CONFIG_OF guard
-> at the call sites.
-> 
-> Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> ---
+Add a section to the documentation of `#[pin_data]` macro about
+the safe self-referential creation feature.
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: Gary Guo <gary@garyguo.net>
+---
+Changes in v2:
+- Fix various typos (Alice)
+- Add an example of invariant capture and accessor (Philipp)
+- Link to v1: https://patch.msgid.link/20261124-dev-pin-init-doc-v1-1-dd0a3eda9018@garyguo.net
+---
+ rust/pin-init/src/lib.rs | 189 +++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 183 insertions(+), 6 deletions(-)
 
-Thanks,
-Charles
+diff --git a/rust/pin-init/src/lib.rs b/rust/pin-init/src/lib.rs
+index 9ffa76434310..724b67a92cb5 100644
+--- a/rust/pin-init/src/lib.rs
++++ b/rust/pin-init/src/lib.rs
+@@ -307,6 +307,9 @@
+ /// Tuple structs are supported as well. Their fields have no names, so the generated projection
+ /// is a tuple struct too and its fields are accessed by index.
+ ///
++/// Self-referential structs, where a field borrows another field of the same struct, are also
++/// supported. See the [section on self-referential structs](#self-referential-structs) below.
++///
+ /// If your `struct` implements `Drop`, then you need to add `PinnedDrop` as arguments to this
+ /// macro, and change your `Drop` implementation to `PinnedDrop` annotated with
+ /// `#[`[`macro@pinned_drop`]`]`, since dropping pinned values requires extra care.
+@@ -376,6 +379,179 @@
+ ///     }
+ /// }
+ /// ```
++///
++/// # Self-Referential Structs
++///
++/// This macro also supports structs where a field borrows another field of the same struct. To do
++/// that, use the name of the borrowed field as a lifetime (a *field lifetime*) in the type of the
++/// borrowing field:
++///
++/// ```
++/// # use pin_init::*;
++/// #[pin_data]
++/// struct SelfRef {
++///     part: &'msg str,
++///     msg: String,
++/// }
++/// ```
++///
++/// Here the field `part` captures the field lifetime `'msg` and thereby borrows the field `msg`.
++/// A field may only borrow from fields declared after it: fields are dropped in declaration
++/// order, so the borrowing field is then always dropped before the field it borrows. Structs
++/// with borrowed fields or captured lifetimes do not implement `Unpin`.
++///
++/// When initializing such a struct with [`pin_init!`], every named initialized field has a
++/// binding generated for it (as `&T`/`Pin<&T>` for fields shared-borrowed, or
++/// `&mut T`/`Pin<&mut T>` for fields mutably-borrowed), so a field can borrow from the fields
++/// initialized before it:
++///
++/// ```
++/// # use pin_init::*;
++/// # #[pin_data]
++/// # struct SelfRef {
++/// #     part: &'msg str,
++/// #     msg: String,
++/// # }
++/// stack_pin_init!(let foo = pin_init!(SelfRef {
++///     msg: "hello world".to_owned(),
++///     part: &msg[..5],
++/// }));
++/// assert_eq!(*foo.part(), "hello");
++/// ```
++///
++/// Note that `&mut T`/`Pin<&mut T>` bindings are also generated for non-borrowed fields, but access
++/// to them is limited to within the initializer.
++///
++/// ## Mutable Borrows
++///
++/// A field is only shared-borrowed by default. To also allow for `&mut` borrows, mark the borrowed
++/// field with `#[borrowed(mut)]`:
++///
++/// ```
++/// # use pin_init::*;
++/// #[pin_data]
++/// struct MutSelfRef {
++///     part: &'mut_msg mut str,
++///     #[borrowed(mut)]
++///     mut_msg: String,
++/// }
++///
++/// stack_pin_init!(let foo = pin_init!(MutSelfRef {
++///     mut_msg: "hello world".to_owned(),
++///     part: &mut mut_msg[..5],
++/// }));
++/// foo.as_mut().with_project(|proj| proj.part.make_ascii_uppercase());
++/// assert_eq!(*foo.part(), "HELLO");
++/// ```
++///
++/// Shared borrows are inferred automatically whenever a field lifetime is used, but they can also
++/// be requested explicitly with `#[borrowed]`.
++///
++/// ## Variance
++///
++/// A captured field lifetime is *covariant* by default: just like a normal reference, the field
++/// type allows the captured lifetime to be shortened. If the field type does not allow that (for
++/// example because the borrow is stored behind a `Mutex`), the capture has to be marked as
++/// *invariant* using the `#[uses]` attribute:
++///
++/// ```
++/// # use pin_init::*;
++/// # use std::sync::Mutex;
++/// #[pin_data]
++/// struct InvariantSelfRef {
++///     #[uses('owner: invariant)]
++///     part: Mutex<&'owner str>,
++///     owner: String,
++/// }
++/// ```
++///
++/// The macro verifies that captures marked covariant really are covariant. `#[uses]` accepts a
++/// comma-separated list of lifetimes, each with an optional variance (the default being
++/// `covariant`). The special lifetime `'_` stands for all field (and existential) lifetimes
++/// mentioned in the type of the field, e.g. `#[uses('_: invariant)]`.
++///
++/// ## Existential Lifetimes
++///
++/// A field lifetime ties a borrow to a specific field. Sometimes a field should instead borrow
++/// from something outside the struct that merely outlives one of the struct's lifetime
++/// parameters. Such lifetimes are declared in the where clause of the struct using `exists`:
++///
++/// ```
++/// # use pin_init::*;
++/// # use std::marker::PhantomData;
++/// # use std::sync::Mutex;
++/// struct CoherentBox<'a>(PhantomData<&'a ()>);
++///
++/// #[pin_data]
++/// struct DeviceBox<'a>
++/// where
++///     exists<'x>: 'a,
++/// {
++///     #[uses('x: invariant)]
++///     m: Mutex<CoherentBox<'x>>,
++///     p: PhantomData<&'a ()>,
++/// }
++///
++/// // The struct is covariant in `'a`, so it can be shortened:
++/// fn shorten<'long: 'short, 'short>(f: DeviceBox<'long>) -> DeviceBox<'short> {
++///     f
++/// }
++/// # let _ = shorten;
++/// ```
++///
++/// An existential lifetime is not a parameter of the struct, so just like a field lifetime it is
++/// hidden from the type of the struct. Unlike a field lifetime, it is not tied to a field; the
++/// only bounds placed on it are those written in the where clause (here `'x: 'a`, i.e. `'x` lives
++/// longer than `'a`).
++///
++/// ## Projections and Accessors
++///
++/// Since field lifetimes are not parameters of the struct, borrows of the struct cannot carry
++/// them. This macro therefore generates several methods for accessing the fields:
++///
++/// - `project(self: Pin<&mut Self>)` — the pin projection: `#[pin]` fields are projected as
++///   `Pin<&mut T>`, all other fields as `&mut T`. Fields that capture a field or existential
++///   lifetime covariantly are only projected as (possibly pinned) shared references; fields with
++///   invariant field lifetime capture are omitted entirely.
++/// - `with_project(self: Pin<&mut Self>, f)` — calls `f` with a projection in which every
++///   visible field has its actual field lifetime, so even invariant captures are visible.
++/// - `with_project_ref(self: Pin<&Self>, f)` — the shared version of `with_project`.
++///
++/// For all projections, shared-borrowed fields are only accessible with shared references, and
++/// mutably borrowed fields are omitted (they are only accessible through the fields that borrow
++/// them).
++///
++/// Every field (except those borrowed mutably) that captures field or existential lifetimes also
++/// gets an accessor method, because they cannot be directly accessed. `fn field(&self)` is
++/// generated if all of its captures are covariant, otherwise `fn with_field(&self, f)` is generated
++/// where `f` is called with the field at its captured lifetimes.
++///
++/// ```
++/// # use pin_init::*;
++/// # use std::sync::Mutex;
++/// #[pin_data]
++/// struct SelfRef {
++///     #[uses('_: invariant)]
++///     inv_part: Mutex<&'msg str>,
++///     part: &'msg str,
++///     msg: String,
++/// }
++/// # stack_pin_init!(let foo = pin_init!(SelfRef {
++/// #    msg: "hello world".to_owned(),
++/// #    part: &msg[..5],
++/// #    inv_part: Mutex::new(&msg[..5]),
++/// # }));
++/// foo.as_mut().with_project(|proj| {
++///     *proj.part = &proj.msg[6..];
++/// });
++/// foo.as_ref().with_project_ref(|proj| {
++///     *proj.inv_part.lock().unwrap() = &proj.msg[6..];
++/// });
++/// // Individual covariant field access
++/// assert_eq!(*foo.part(), "world");
++/// // Individual invariant field access
++/// foo.with_inv_part(|part| assert_eq!(*part.lock().unwrap(), "world"));
++/// ```
+ pub use ::pin_init_internal::pin_data;
+ 
+ /// Used to implement `PinnedDrop` safely.
+@@ -664,11 +840,10 @@ macro_rules! stack_try_pin_init {
+ ///
+ /// Arbitrary Rust expressions can be used to set the value of a variable.
+ ///
+-/// The fields are initialized in the order that they appear in the initializer. So it is possible
+-/// to read already initialized fields using raw pointers.
+-///
+-/// IMPORTANT: You are not allowed to create references to fields of the struct inside of the
+-/// initializer.
++/// The fields are initialized in the order that they appear in the initializer. A let binding
++/// is generated so already initialized named fields can be read. For [self-referential
++/// structs](pin_data#self-referential-structs), you may also use such generated bindings to
++/// initialize fields that borrow from them.
+ ///
+ /// # Init-functions
+ ///
+@@ -834,7 +1009,9 @@ macro_rules! stack_try_pin_init {
+ /// - `unsafe` code must guarantee either full initialization or return an error and allow
+ ///   deallocation of the memory.
+ /// - the fields are initialized in the order given in the initializer.
+-/// - no references to fields are allowed to be created inside of the initializer.
++/// - let bindings are generated for already initialized named fields for access within the
++///   initializer; unlike [`pin_init!`], creation of self-referential struct is not permitted with
++///   `init!`.
+ ///
+ /// This initializer is for initializing data in-place that might later be moved. If you want to
+ /// pin-initialize, use [`pin_init!`].
+
+---
+base-commit: 246f6b0262bae1c4a8145804713c0a338f907bc4
+change-id: 20261124-dev-pin-init-doc-c488879a1c79
+
+Best regards,
+--  
+Gary Guo <gary@garyguo.net>
+
