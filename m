@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226067;
-	b=uLF/vWRlKH3b54D15SmROZ/Wm3L4g5FU/w68v8hRtgH8Uuh97Fik++Hd9fWsN9DiXq7N
-	 pBiO186+XJnVcIqVlm0h0SGWpTE1zxBeNJnkxX6iv7ZyOcFCMXubreqcHiZQKBOB/iP2J
-	 /IDZMN7zxhfEI8MU/zhdOc7lOnASY2p8oAUybftWEW7+9ymVu8SJkcl+wWP2I2r03BZeO
-	 9yDHUNK9v5pL/ngkK/Xw9Kkb/KqRtDw+uPJ2uJH5gaZeSzuPdFFhPeWd8rXMv7+JthEh2
-	 APfQHeJ00YHdQ0CWNsef7yikt0cMN+oJ39Zg6MEaT4g51OkFjlp0Fytm0KVjip7UTsQ==
+	t=1796226074;
+	b=zfr7Z+gxScvpw7OUio14E00jUjHZSVIU60gWVVz1EK3EYH0VbukUdZS+QJNkwLpdk10A
+	 zJ2G21lL06lRdsA1Fa0k1YCx7uX9GrOimKo+9xK6TRO/FzYie45H++iFjvQAXkTq43QTl
+	 I70IDw/WOARABZAcM+PjUmz+vqsxqSmTKiFHTwLJmd4JYggf6YFvUhrR6feSHmzMBOrex
+	 CY2lvBP03t+jTgMa/WQGX2Xravwf8AXjSYZ0OL6ghgqYgAn3svGfnn6N0hE+bE0hcW6Pf
+	 ePTJsrv6NHlzqJ6swAzEhF0NBFxukXyMfuYlTTnsPdnr0yf1th0hU8EenXFobSteopA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226074;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=qgxrdAJNPhG/szU3ArgHiniaUvSbNdJ9mbx6TypJOZ4=;
-	b=WbuyFxbibNoxCB/iBBvX9BBypZ+DHjF10hTxIPLFTcLwwzNVekX8R7NgWkWsc1itGMa4
-	 FxFlTlwZTPKuF683hSw6nR9BdHimyCGaQk/tYYpZah3daTPeBEYZA55zxlwKuZ5V7ahl2
-	 co7w1fCYkCdzJZRU8VSg2RpbgykjWFTVt0PMol29sR0IyCl96Jt9NyWew/z4nUfzKoTLX
-	 Ar13yN/DF07QZuvuSRZIIMZ0/sKSrRRiRAWf9w9Fj+n5HEUH1kdH94W7Xp+EX6pVuffJ2
-	 +pqAGGw6YJK0ycasN6uSkhBQ9Kq8F9vxUQnESgF1n0yeTtkHHD3hETqyyuGeaEMltRw==
+	bh=gkqFXOnFOodGLy8X0WbXl61TnS/uTI5Phl0eijQy1Hg=;
+	b=mKH0eTr8yRhfpbO01euNrme3gYLE9feFG/P5Eh9ayukYAgOteQrT2rekTDqIQeuMNFlW
+	 oGWs5hmNsdBhuAHX74FD1+++wAkGdtZ5/Twcn1XefsqD2VxjvzkBzpCmrvtWqz/BmAtn+
+	 Ud/w7k64NtQ+01Z32Z9vmTtN+8I6VMQYMC5UBXJZ6+/UT6yxqy8L5yOH6rWE5AVxRJkiX
+	 PyUFEXe/0J8DLW207Uk8H7lZhZSmQqyGbzh97xIhDMePnG6RjSxKJjpkKxMfuFpc8zjKi
+	 vFaLKkSt1wca049cUbvIw2eX5UYN6MFxNv9fgzFrf49gW8lbR7Yc5LfGIc9AafahgLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=huaweicloud.com;
 	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE5A606A31A;
-	Wed,  2 Dec 2026 15:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE5A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6426606A32C;
+	Wed,  2 Dec 2026 15:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6426606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jfhmW3hMGz1c0p8;
-	Wed,  2 Dec 2026 23:40:43 +0800 (CST)
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jfhmY2kBsz1rrC6;
+	Wed,  2 Dec 2026 23:40:45 +0800 (CST)
 Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 70AB740561;
+	by mail.maildlp.com (Postfix) with ESMTP id 822D940593;
 	Wed,  2 Dec 2026 23:41:01 +0800 (CST)
 Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHwvEMPBBrPGq3Gg--.16731S4;
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHwvEMPBBrPGq3Gg--.16731S5;
 	Wed, 02 Dec 2026 23:41:01 +0800 (CST)
 From: Xu Kuohai <xukuohai@huaweicloud.com>
 To: bpf@vger.kernel.org,
@@ -53,9 +53,9 @@ Cc: Alexei Starovoitov <ast@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>
-Subject: [PATCH bpf-next 2/3] bpf: Change dirty tracking from packs to chunks
-Date: Wed,  2 Dec 2026 15:13:48 +0000
-Message-ID: <f827fa79d579e2eec234a0ae031ba917f8539f69.1796223449.git.xukuohai@huawei.com>
+Subject: [PATCH bpf-next 3/3] bpf: Move branch predictor flush out of pack_mutex
+Date: Wed,  2 Dec 2026 15:13:49 +0000
+Message-ID: <26a5c907d23cecb956f46f4bb07d229e85e6b907.1796223449.git.xukuohai@huawei.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796223449.git.xukuohai@huawei.com>
 References: <cover.1796223449.git.xukuohai@huawei.com>
@@ -69,12 +69,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgCHwvEMPBBrPGq3Gg--.16731S4
-X-Coremail-Antispam: 1UD129KBjvJXoW3Jw15tr48CryrZw17Zr4UCFg_yoW7KF4fpF
-	4Dtw1jk3yjqa13Krn3Z3y7Gr4aqFs3tF4DXFWfKa4rZ3W3Wr98Kry8KayFyr1Yka45Z3y5
-	AryUCFyIgayDWaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:gCh0CgCHwvEMPBBrPGq3Gg--.16731S5
+X-Coremail-Antispam: 1UD129KBjvJXoW3JFy3ZrW3XFWxKFyfCF13twb_yoW7Aw4UpF
+	s8t34jy3y8WF4fGrsxXr1UWrWaqan7uayDXFW3ta4ruF13Wr1DK348uFW0kr1Fk345Cw47
+	Xr18Kry2gFWUCFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUPYb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUXw
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUWw
 	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
 	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
 	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
@@ -85,169 +85,171 @@ X-Coremail-Antispam: 1UD129KBjvJXoW3Jw15tr48CryrZw17Zr4UCFg_yoW7KF4fpF
 	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
 	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
 	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UCZXrU
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UACztU
 	UUUU=
 X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
 From: Xu Kuohai <xukuohai@huawei.com>
 
-Currently, predictor dirty tracking in the pack allocator is per pack.
-Even if all chunks allocated for a cBPF program are clean, a flush is
-still triggered if they come from a dirty pack.
+bpf_prog_pack_alloc() flushes the branch predictors under pack_mutex.
+On x86 the flush sends IPI to all CPUs to do IBPB, and waits for
+each CPU to complete. This is a heavy operation inside a mutex, so
+move it out of the pack_mutex.
 
-So switch dirty tracking from packs to chunks by maintaining a dirty
-bit for each chunk. The dirty bits are initialized to 1 when the pack
-is newly added, and cleared when memory is freed back to the pack while
-pack->arch_flush_needed is false.
+With the flush moved out, packs can become dirty while it runs unlocked.
+A flush therefore cannot blindly clear dirty flags. Instead, track a
+global dirty and flush generation pair:
 
-The pack->arch_flush_needed flag is cleared at flush time, so dirty bits
-are not changed during the window between the flush and the next free.
-But the stale dirty bits in this window are harmless. Even if a cBPF
-filter is allocated a dirty chunk, no flush is triggered as long as
-pack->arch_flush_needed is false.
+- Each time a pack is marked dirty, increment the dirty generation and
+  assign it to the pack.
+
+- When a flush is done, set the flush generation to the dirty generation
+  observed before the flush.
+
+This removes the need for the flag arch_flush_needed. A pack is dirty
+if its dirty generation is greater than the flush generation.
 
 Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
 ---
- kernel/bpf/core.c | 73 +++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 64 insertions(+), 9 deletions(-)
+ kernel/bpf/core.c | 71 ++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 61 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index f43c512d3cc5..51818dd5ad50 100644
+index 51818dd5ad50..07864d56e050 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -1153,6 +1153,7 @@ struct bpf_prog_pack {
+@@ -1152,7 +1152,7 @@ int bpf_jit_add_poke_descriptor(struct bpf_prog *prog,
+ struct bpf_prog_pack {
  	struct list_head list;
  	void *ptr;
- 	bool arch_flush_needed;
-+	unsigned long *dirty_map;
+-	bool arch_flush_needed;
++	u64 dirty_seq;
+ 	unsigned long *dirty_map;
  	unsigned long bitmap[];
  };
+@@ -1176,6 +1176,23 @@ DEFINE_STATIC_KEY_FALSE(bpf_pred_flush_enabled);
+ static DEFINE_MUTEX(pack_mutex);
+ static LIST_HEAD(pack_list);
  
-@@ -1201,16 +1202,19 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
- 	struct bpf_prog_pack *pack;
- 	int err;
- 
--	pack = kzalloc_flex(*pack, bitmap, BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
-+	pack = kzalloc_flex(*pack, bitmap, 2 * BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
- 	if (!pack)
- 		return NULL;
-+	pack->dirty_map = pack->bitmap + BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT);
- 	pack->ptr = bpf_jit_alloc_exec(BPF_PROG_PACK_SIZE);
- 	if (!pack->ptr)
- 		goto out;
++/*
++ * The dirty generation counter. Every event that makes a pack dirty counts
++ * itself here.
++ */
++static atomic64_t pack_dirty_seq;
++
++/*
++ * The flush generation counter, published without a lock. It is set at
++ * flush time, to the dirty generation right before the flush.
++ */
++static atomic64_t pack_flush_seq;
++
++static bool bpf_prog_pack_is_dirty(const struct bpf_prog_pack *pack)
++{
++	return (s64)(pack->dirty_seq - atomic64_read(&pack_flush_seq)) > 0;
++}
++
+ /* PMD_SIZE is not available in some special config, e.g. ARCH=arm with
+  * CONFIG_MMU=n. Use PAGE_SIZE in these cases.
+  */
+@@ -1212,7 +1229,7 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
  	bitmap_zero(pack->bitmap, BPF_PROG_PACK_SIZE / BPF_PROG_CHUNK_SIZE);
  
--	if (static_branch_unlikely(&bpf_pred_flush_enabled))
-+	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
- 		pack->arch_flush_needed = true;
-+		bitmap_fill(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
-+	}
+ 	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
+-		pack->arch_flush_needed = true;
++		pack->dirty_seq = atomic64_inc_return(&pack_dirty_seq);
+ 		bitmap_fill(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
+ 	}
  	if (!bpf_jit_mem_is_rox()) {
- 		bpf_fill_ill_insns(pack->ptr, BPF_PROG_PACK_SIZE);
- 		set_vm_flush_reset_perms(pack->ptr);
-@@ -1228,11 +1232,48 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
+@@ -1232,6 +1249,40 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
  	return NULL;
  }
  
-+static bool bpf_pack_chunks_are_dirty(struct bpf_prog_pack *pack, unsigned long pos,
-+				      unsigned int nbits)
++static DEFINE_MUTEX(pack_flush_mutex);
++
++static void bpf_prog_pack_flush(u64 count)
 +{
-+	return find_next_bit(pack->dirty_map, pos + nbits, pos) < pos + nbits;
-+}
++	u64 seq;
 +
-+static unsigned long
-+bpf_pack_find_area(struct bpf_prog_pack *pack, unsigned long pos, u32 nbits, bool clean)
-+{
-+	unsigned long dirty_pos;
-+
-+	while (pos < BPF_PROG_CHUNK_COUNT) {
-+		if (clean) {
-+			/* Find the next window that starts at a clean chunk */
-+			pos = find_next_zero_bit(pack->dirty_map, BPF_PROG_CHUNK_COUNT, pos);
-+		} else {
-+			/* Find the next window that holds a dirty chunk */
-+			dirty_pos = find_next_bit(pack->dirty_map, BPF_PROG_CHUNK_COUNT, pos);
-+			if (dirty_pos >= BPF_PROG_CHUNK_COUNT)
-+				return BPF_PROG_CHUNK_COUNT;
-+			pos = dirty_pos - nbits + 1;
-+		}
-+
-+		pos = bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, pos, nbits, 0);
-+		if (pos >= BPF_PROG_CHUNK_COUNT)
-+			return BPF_PROG_CHUNK_COUNT;
-+
-+		dirty_pos = find_next_bit(pack->dirty_map, pos + nbits, pos);
-+		if (clean == (dirty_pos >= pos + nbits))
-+			return pos;
-+
-+		/* Resume at the first dirty chunk, or move to the following window */
-+		pos = clean ? dirty_pos + 1 : pos + nbits;
++	/*
++	 * Before getting the lock, check if someone else already performed
++	 * the flush. The acquire pairs with the xchg barrier of the publish.
++	 */
++	if ((s64)(atomic64_read(&pack_flush_seq) - count) >= 0) {
++		smp_acquire__after_ctrl_dep();
++		return;
 +	}
-+	return BPF_PROG_CHUNK_COUNT;
++
++	mutex_lock(&pack_flush_mutex);
++
++	/* A flush may have run before we got the mutex */
++	if ((s64)(atomic64_read(&pack_flush_seq) - count) >= 0)
++		goto out;
++
++	seq = atomic64_read(&pack_dirty_seq);
++
++	/* Read the dirty generation before the broadcast starts */
++	smp_mb();
++
++	static_call_cond(bpf_arch_pred_flush)();
++
++	/* xchg is a full barrier. It orders the flush before the publish. */
++	atomic64_xchg(&pack_flush_seq, seq);
++out:
++	mutex_unlock(&pack_flush_mutex);
 +}
 +
- void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool was_classic)
+ static bool bpf_pack_chunks_are_dirty(struct bpf_prog_pack *pack, unsigned long pos,
+ 				      unsigned int nbits)
  {
+@@ -1274,6 +1325,8 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
  	unsigned int nbits = BPF_PROG_SIZE_TO_NBITS(size);
  	struct bpf_prog_pack *pack, *fallback_pack = NULL;
--	unsigned long pos, fallback_pos = 0;
-+	unsigned long pos, dirty_pos, fallback_pos = 0;
+ 	unsigned long pos, dirty_pos, fallback_pos = 0;
++	bool flush = false;
++	u64 count = 0;
  	void *ptr = NULL;
  
  	mutex_lock(&pack_mutex);
-@@ -1270,16 +1311,23 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
- 		if (!static_branch_unlikely(&bpf_pred_flush_enabled))
- 			goto found_free_area;
- 		/*
--		 * cBPF reuse of a dirty pack triggers a flush, so prefer a
--		 * clean pack for cBPF. eBPF never flushes, so steer it to a
--		 * dirty pack and keep clean packs free for cBPF.
-+		 * cBPF reuse of a dirty chunk triggers a flush, so prefer
-+		 * clean chunks for cBPF. eBPF never flushes, so steer it to
-+		 * dirty chunks and keep clean chunks free for cBPF.
- 		 */
--		if (was_classic ^ pack->arch_flush_needed)
-+		dirty_pos = find_next_bit(pack->dirty_map, pos + nbits, pos);
-+		if (was_classic ^ (dirty_pos < pos + nbits))
- 			goto found_free_area;
-+
- 		if (!fallback_pack) {
- 			fallback_pack = pack;
- 			fallback_pos = pos;
- 		}
-+
-+		/* Find clean chunks for cBPF or dirty chunks for eBPF */
-+		pos = bpf_pack_find_area(pack, dirty_pos, nbits, was_classic);
-+		if (pos < BPF_PROG_CHUNK_COUNT)
-+			goto found_free_area;
- 	}
- 
- 	/* No preferred pack found */
-@@ -1299,6 +1347,7 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+@@ -1346,20 +1399,18 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ found_free_area:
  	/* Flush only for cBPF as it may contain a crafted gadget */
  	if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
- 	    pack->arch_flush_needed &&
-+	    bpf_pack_chunks_are_dirty(pack, pos, nbits) &&
+-	    pack->arch_flush_needed &&
+ 	    bpf_pack_chunks_are_dirty(pack, pos, nbits) &&
  	    was_classic) {
- 		struct bpf_prog_pack *p;
+-		struct bpf_prog_pack *p;
+-
+-		static_call_cond(bpf_arch_pred_flush)();
+-		list_for_each_entry(p, &pack_list, list)
+-			p->arch_flush_needed = false;
++		flush = true;
++		count = pack->dirty_seq;
+ 	}
+ 	bitmap_set(pack->bitmap, pos, nbits);
+ 	ptr = (void *)(pack->ptr) + (pos << BPF_PROG_CHUNK_SHIFT);
  
-@@ -1351,8 +1400,14 @@ void bpf_prog_pack_free(void *ptr, u32 size)
+ out:
+ 	mutex_unlock(&pack_mutex);
++	if (flush)
++		bpf_prog_pack_flush(count);
+ 	return ptr;
+ }
  
+@@ -1401,12 +1452,12 @@ void bpf_prog_pack_free(void *ptr, u32 size)
  	bitmap_clear(pack->bitmap, pos, nbits);
  
--	if (static_branch_unlikely(&bpf_pred_flush_enabled))
--		pack->arch_flush_needed = true;
-+	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
-+		if (!pack->arch_flush_needed) {
-+			/* Clean the stale dirty_map if the pack is clean */
-+			bitmap_zero(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
-+			pack->arch_flush_needed = true;
-+		}
-+		bitmap_set(pack->dirty_map, pos, nbits);
-+	}
+ 	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
+-		if (!pack->arch_flush_needed) {
++		if (!bpf_prog_pack_is_dirty(pack)) {
+ 			/* Clean the stale dirty_map if the pack is clean */
+ 			bitmap_zero(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
+-			pack->arch_flush_needed = true;
+ 		}
+ 		bitmap_set(pack->dirty_map, pos, nbits);
++		pack->dirty_seq = atomic64_inc_return(&pack_dirty_seq);
+ 	}
  	if (bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
  				       BPF_PROG_CHUNK_COUNT, 0) == 0) {
- 		list_del(&pack->list);
 -- 
 2.47.3
 
