@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200326;
-	b=Adnx6AWRFhmnSIlh7YCtRMAyr7aayqeX/AcZ5HW56PyTYmxAldoOOExFOmfGBH+5+5J4
-	 yZw5xPu7UGFRWgE3i+NDCKgH9PnbvUcJ7KTc5Q0GTUPHFLnEcHLfxDQvJFTP/UiLGsdpn
-	 bo+99hk9PVfjvwKJ60bF2GbAXaXVg6JwxPL3Q2236zjOQNyCMaxIFBuQnrwC9/3csX0yS
-	 qVSXxL8pY474tU0Mke2ArFbn4O3MwzwBQNglCdxLnRy0eTBZodtrKTcF6c3d1q/d6Z2Xr
-	 Wh86WA/Qr49sv+2+kvocKIGKmnBCQLBw/CLo2HQWw7vzVn9wCGc+JqSp9f8DkDoeN5g==
+	t=1796200335;
+	b=rY6FOSQSigkB2XE/7nvsoT2FCN+xC3vJNULBsF4f0y/S+Nk95914wKcttV7r1vdUBXTF
+	 w/StLn5Ql0Ko5q9OlFT4ty6zyIjpFCR8Q70q4m49q3bWN6AnIuUPvBkdPMCgIyyjcVDvQ
+	 KaEnRcbIb4U1wMeg6FogxOQJu7SvAMLNx4nMWYq9YOrh5VD169Myg7oF5oGUzzFeLxisN
+	 k//+Q6YgaRo+Cl4Z/w6D3sQ0XPMV7JHmIObfScrDPsmpw3aIB7EKvhAcKLp27fPp3zS9A
+	 g6cS7is2KYp/g0qhChKh6xrZa4gkpOW1FVFB9AKKPkJ6GiLStbQFkK3KTIz4IzPPKmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200326;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
-	b=HA3cXi22Me+ethCasWuFN8EmrSWrw47spxmig4VwZXKELkZLnfuJrF5btSjLgXR+SR6i
-	 7NIPjCOLprFmFZmIei7yHDHkmb4EnX+Xc1MTcaRVAM9XvOJ02DeLsKAWiuI9kVPLSfsUu
-	 IR8OYfgL7jHPezhUuuNRVMwIixtQiqGlaX2bmniBJ0dDJ39yKcCWNJk0cvgQ2Ec/mkFeg
-	 rVRJmISP4dA+2qySbJJ2Wit3LB/kKv8VJy5oSUGgN2lasqvzPYIZGA6pwMxWPWb1xDpH5
-	 tqY5rVTnaVuphlxR/oxNrYq99iEIABp35Wt7qhhGxB6n2dJGKGHav6bjonJodE48eWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200335;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wQVDq620AMyviF5im9U0N5DhPQaES5BB7HlhdpM2Elo=;
+	b=SDwA9lnW5ByKMnj4VMIN8G/1NNwqJLhbzTKpSR4DCqWcsBZ7vxc8bFthIeMDd7lpcwuj
+	 F2Q8h8mrJpTut8sV6zusd/Bejocb2yrZRYiwSJU3DEWBAUK//4YuuvgJLvxuiu1xIrGz7
+	 IgOolQBP+0a1nLMSXaRwiUPz0ri/V0UZHhs1Gp/hix3bottQrn/7w91WhSEexW2fOJ03b
+	 F5xJ3iLJk9yuFOyDoXuuQYWFvUR9tl02NmVWZkvPOmvbIhbr7Qy1ctYmYk2dFuwwwmo43
+	 ep/xM79+m+1itm8rKgCL60riXDeUNuTFP5Ua8A5sXU5mf5uoNlfIZL0Pahx0Eed+fmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=OsF89WtG;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF97606A323;
-	Wed,  2 Dec 2026 08:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF97606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3BC606A31A;
+	Wed,  2 Dec 2026 08:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE3BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ixnA3bTG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796200322; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=vJF2nULP1HV2KdgZZN4783ExZJRHxtgruPatlGfKziE=;
-	b=ixnA3bTGOBoKyrcKsKLpzcfl0oAVJiYCPq60JWIgvP2Xs/C1tCmVaC8GqL89PJpHpXQSFVniPS9OX6oKq3Z/PUpF2eeGyu7+RqonckDx/SmKzCe/E9ihar+7r7H44aQKwY4/VfIn7quQpb0LI1ZssNhdoI2T/aesFPZ3XEQriwg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R921e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8XEoq_1796200313;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8XEoq_1796200313 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:31:57 +0800
-Message-ID: <bd785a68-6240-4649-8ac9-86f7a4c601b0@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:31:52 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=OsF89WtG
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B28UaLrA817571, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796200237;
+	bh=wQVDq620AMyviF5im9U0N5DhPQaES5BB7HlhdpM2Elo=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=OsF89WtGvPMxDaCqK2pgdQAS9xRvk7jQ/rq7VspqgzK+DTQeNDXLScjfBoFOoumpa
+	 aIFV0hgiLeZpGmKUBnAbNbF8Q1ztPLi52PBFUYBaFLO0+BB7r3PEz9SRIhbVNGzukA
+	 tORj2iOtC8jqDobs/fuwM8TCNhn+36xNsf0Q/Lj8VisnsST6XU0egtVwHJnfBYxI/3
+	 IWTgeH6BtJ12K5c5ik0WF2jwxb5wZvTSNivLgDqogEuj4dyoEsnCRz/v8xGmNFe9Ov
+	 raNjc3NaJBUgnJTzXhnBn/jBTwFm0IdW3f5rKDNuPpV1KIfIuRAlVmqjyE5XqEkRLh
+	 vB0DuLIknuVGg==
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B28UaLrA817571
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 16:30:36 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS3.realsil.com.cn (172.29.17.103) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 16:30:36 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Wed,
+ 2 Dec 2026 16:30:36 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Nicolai Buchwitz <nb@tipi-net.de>
+CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
+	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "maxime.chevallier@bootlin.com"
+	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: RE: [PATCH net-next v5 4/4] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Topic: [PATCH net-next v5 4/4] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Index: AQHdgXihaEYQLeG5/USFqFs+kWjdLrdHdpkAgAH1KCA=
+Date: Wed, 2 Dec 2026 08:30:36 +0000
+Message-ID: <03ae5abf3f8844e68b12f0404281501e@realsil.com.cn>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-5-javen_xu@realsil.com.cn>
+ <ee0e8ff5b792b14d76daefd73359f6f9@tipi-net.de>
+In-Reply-To: <ee0e8ff5b792b14d76daefd73359f6f9@tipi-net.de>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,94 +92,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very large
- shmem sizes
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+>
+>Hi Javen
+>
+>On 1.12.2026 10:44, javen wrote:
+>> From: Javen Xu <javen_xu@realsil.com.cn>
+>>
+>> The PTP block of the RTL8127a internal PHY also timestamps PTPv2 event
+>> messages over UDP in both directions. Register a mii_timestamper for
+>> it, so the PHY can provide hardware timestamps without any support
+>> from the MAC driver.
+>>
+>> The timestamps are read out over MDIO, which may sleep, so this is
+>> done from the PTP aux worker. Received packets are queued until their
+>> timestamp has been read, transmitted packets are completed once the
+>> hardware reports their timestamp.
+>>
+>> The hardware only keeps the most recent timestamp per message type and
+>> direction and does not record the sequenceId. Hence only one TX
+>> timestamp can be pending at a time, it is dropped if nothing arrives
+>> within 15 seconds, and an RX timestamp may be overwritten by a later
+>> message of the same type before it has been read.
+>>
+>> Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
+>> ---
+>
+>> [...]
+>
+>> +void rtl8127a_ptp_link_change_notify(struct phy_device *phydev) {
+>> +     struct rtl8127a_ptp *ptp =3D phydev->priv;
+>> +     int ret =3D 0;
+>> +
+>> +     if (!ptp || !phydev->link)
+>> +             return;
+>> +
+>> +     mutex_lock(&ptp->lock);
+>> +     /* Restore timestamping in case the PTP block was reset. */
+>> +     if (ptp->hw_enabled) {
+>> +             ret =3D rtl8127a_ptp_read(ptp, RTL8127A_PTP_CTL);
+>> +             if (ret >=3D 0 && !(ret & RTL8127A_PTP_CTL_EN))
+>> +                     ret =3D __rtl8127a_ptp_hwtstamp_enable(ptp, true);
+>
+>phy_detach() clears dev->hwprov on down/up, so the PHY is no longer the
+>selected after that. Should this still turn timestamping back on?
+>
+>> [...]
+>
+>> +static int rtl8127a_ptp_ts_info(struct mii_timestamper *mii_ts,
+>> +                             struct kernel_ethtool_ts_info *info) {
+>> +     struct rtl8127a_ptp *ptp =3D container_of(mii_ts, struct rtl8127a_=
+ptp,
+>> +                                             mii_ts);
+>> +
+>> +     info->so_timestamping =3D SOF_TIMESTAMPING_TX_SOFTWARE |
+>
+>Please drop TX_SOFTWARE, that's for the MAC to report.
+>
+>> [...]
+>
 
+I will drop this in v6.
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
-> 
-> With the default shmmax and shmall, userspace can trigger this through
-> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
-> 
-> Consequently, the resulting negative count makes __vm_enough_memory()
-> succeed and lowers vm_committed_as such that it will go negative. This
-> effectively disables the commit limit with vm.overcommit_memory = 2 for
-> as long as the shmem file exists.
-> 
-> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-> which cannot overflow. We now reject such problematic sizes with ENOMEM,
-> like any other size above the limit.
-> 
-> On 32-bit, VM_ACCT() can still return numbers that don't fit into
-> the long that __vm_enough_memory() consumes. However, only ftruncate()
-> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
-> 
-> This has low urgency, as it only affects systems with
-> vm.overcommit_memory = 2.
-> 
-> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Thanks,
+Javen
