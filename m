@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796232435;
-	b=srfkBHZvsfSNdq3NwUmHIeWGTy2pwDGXbSnGYdhGuqt+7gFsa6yLphSuWC9E7hUiT+GL
-	 Hhs7U9Y1Q+yhvN7UsoM92hX7hK8Wu2cTA324hthhO7uZ/Nx962NrzkcdMMjs2NNY1Niqz
-	 pzlE6X9GEFTjDHUUDCqIMipemvkQSMRH67oC7KElUzVp+BOBfUGu7AXaGsXi/99egSikb
-	 Z7lmdqenjF0r9SN427n34djAdUiF1wKRBah+98Uq5EdM3/YxlwpZmKSXg2FnEBDBOO+W6
-	 7GeUCIXdX6x9FTpCLEUQKlerfKwFdQVe6wcDT0eCNshJwuaP/57Itrpb5pq1PSHAgSQ==
+	t=1796232540;
+	b=U5ZtRT/ap038jLe50FuLXcfQZaFjAQJ+OhP1uQMvtp5/m82UT8N74f+hqXgWu37zXUlY
+	 VexRlOFiVbmA+tROb602FhiVETVKkYNjMrp26YGA1i7/9G6neVJIQgHo6hE3/IsGjpI0N
+	 IB+SmTmzTDCrAqGxnutiDwQmAR94WDAI3mp+1lhcE8ojh9xTMYoazLjhCj7+Aen8w1RVI
+	 t/N9a1tWmS2bTOnN2WdkvsNWlmfx8CD54btNoK6B68O94CK3eWPQ4neIrkP2HfRLDsDTb
+	 EwpM55hOKzt5n7PNR3Dz4uK73hJ6e8RYVvBUgp6lVKcg1VB1Uln1+RP7jtlBNDTDvCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TXe7REHW5EJOydsRhpB/NKFshOG9NQRRgmZYzznyamk=;
-	b=5SlSGQUtxE8C2sMU6FhPppKWxcfX8mq1amhwJOy1EvtoQVKSDfwLY5gZeULbKbDPSx30
-	 VLIGkrlbs3CmXu1/UK7iafGbe0PY8TpQ/d9muhajIul1fCl0lm1xAWkMAZ33vIa5T76Ry
-	 rUjxWlvff00nZjnRM2X2SyEFVGdeB9jQZJJip+ScE9vGenthwn0Wou9naL98Ff1dlXXYc
-	 wIEplLZbkOgnglwl9aweeN7LJRVtS+kgjQkQ/Y/6Y/w4g7OpX8dGGQPboHk0RPCAS2dH9
-	 FyyNGRlnwitlEU2DFX5Vuv2fVyVh7sgdJownwb3MO/IvNMCWqM4EmIUsDJMfydH9DIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232540;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	b=q6dxutGLe9KSaD3ND1hYBDUK+grLtc4u0mJ+HgytPk46eGJUtcCpTRxLmV2fPJU6qKUt
+	 moXalQAdejtgRTvIpDdkJNgKXi2mLYrrbQucu99es9sU7nTWKS/Ivq1aNPStz6zvu5tq3
+	 jpSdkLgKofgPAHGQUS/GkW/GXW9Xn/Ntp7Je52D9/vA9uUyLHs3nK35mtEg6Ic9bfS+Qq
+	 5KIjd2PTmosQM6/2Q9fTylZRen8ZQFzJR5AKS6b3F0zoFMkmPcL7CNO7brgGrQSBmZ22S
+	 rJTTral/a4qOtptQs/uEjECQ2dP/37ihzJzA92gZhiSIDYpHyl4+OYLTJilhNwD7/jw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wiqN6BVC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jt+XQtU7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA465606A325;
+	Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jt+XQtU7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796232540;
+	b=woy+nWO6evGUJrGSzXSl54plivnimLosd2C/NPh9nb0zi2iCNoVMX4ClqjuKDNnhHTZA
+	 lQOToWtW8/slTz/4HlTyalOeDdqFKyrxbQVf7VsC9pMqIjjLjlZ9CP8NedAQnIcc6ZUWv
+	 JlkIOO9QxOqVz6gvSpPlgFtWbbus4N7Cc73h2QF0hYX1YNhx5fq63lxZKex0y42PunlRe
+	 KMc4nPZW2tlyHc1ThwFEVkj/Z+xbi4CKQLYgftQcFj6iHtbO8/8pTsWRAR8cJ88Ga7vvY
+	 dB+Mfib5KUfDuKSYgHE+gQFMKVKK51fYeVWru40Q0UAZ/PeC97kHCWdGrmwuMLx+zKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796232540;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	b=x80zau6aA17naRi8ujqUxBgvH7UJX0yZcFf6DZudHotBKafbY3ugVVCs6m5fh7q+nsWM
+	 ir0aYUlZos7y21beeDX5m9t5GoW9DbghzGLwsVYEwHLxzGkIuJixzK7C6m0GkrTcCctuY
+	 aWPquk9b3NY2iBHfy/RcS2cySfARWLUs6dVRxUMPwuQzbKsMzIcywkCe1YJObA0RLW79w
+	 xDg+PK4Ik4FdUB0bdGOTcX0vxF47c9i/kR0sfoZBLEh9moPFU7xyu5loHQ6V/MEi8tH90
+	 uiGfb47qLw8JLEAQCjn0GiIxbiezCTbn3ImBaswbn4wMScezZZj/VNQDokMxPU4omag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46501606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46501606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wiqN6BVC
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c0ace36e8eso1202468e87.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:27:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796232433; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aIBUyF+mUz9NAG8Q5gvriDWivios5b43UCkXymRCiGiKP5oqeTX3Rv1jRQKLWr2WDK
-         gpMocXF3HBFww7kaASYD0jOVYWrfdqf877SaKtKveeL1eBfrkJFL/+wmVlwcqD4fyXi/
-         Lx1xeeqaroDFu6ZGR1G9LgpL9+7aS8b4h0r/OAAtqIMSPWwirctauOBR9SzSzA7s5Upq
-         WXMsa+djgOa/fT5hH7IMOpm2RD0brpreLyWh84V0fAo7J9erBj6csasmCzzsozfRzT3t
-         MJnLxwbm4hpMzCTATvkOeL+Lsn16CDjE9BkwkQMv6HRFrjYuWj615/l1ZkUWRDJY8hka
-         EUMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TXe7REHW5EJOydsRhpB/NKFshOG9NQRRgmZYzznyamk=;
-        fh=OX3JJXdCS0mzXJ5IRdmjIjNHkN8hql9FMDvolGB41Zw=;
-        b=MnkwbDvr3BpZ5uBSoSyMLZd2NbVKWe3vqpW+WXQfjpy7j8uGqrnCo+czjqd1RWknwY
-         ksBpwNjZsuwAdvoHV7Wfy5zpjFG3jraMF6XeVVP/C2ezz5L0wVlKNOtkpmgsLCcXx/Y0
-         e0Rp8LXO/eVOWu9GjMHv5STD47qwdh9S+X5tMm+JD/lzAWFX3s9l8ROGBTDmZP1johFM
-         H2ArCvzM4w8dzDyMeAihl+CYSHHQelMuI4BDX4WsBKf+Yu/WwzWRn2rb448CwiwxG911
-         qJZagus42Ei69H6EbO5KdIjiOCPmyClPiBPKD0AB6U56jKmMdd7s9fGBvmkltldM4jey
-         eCqw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232433; x=1796837233; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TXe7REHW5EJOydsRhpB/NKFshOG9NQRRgmZYzznyamk=;
-        b=wiqN6BVC9GGjNW48/HN7Qyem8u9FvDMIXtj/WCTm6h0qTif7ew0biJGBJNRni/t+0j
-         clpJ+Id/kqfcYuUvyj2afMwug5EJehDtAkH60Y44GjTkuYkxKi08HLNQPiVJ3oLO87k5
-         6vtPBRyhE/M8gmaO/W+d/XM+UA6rIMb20oWproW9OXE+pu0H2QVJsUS/0kXNjIFzrKtj
-         sQe4J/T9LKXA6QGpGMkV7ZteuF87F0pYnDc1ekFIYGZUqV2BebZJD5dSrvXu3dRsZe7S
-         yhGMO+XCv12gNrMogfHP/B36LGTQNlSqany4Pto9tK2C2+J3vXiSLqpkmBqoKSxxlUzU
-         LKFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232433; x=1796837233;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TXe7REHW5EJOydsRhpB/NKFshOG9NQRRgmZYzznyamk=;
-        b=tpsO0HlYtpN7eGheF1Kl33dh524BWdMpty86tuzRjNP20Gc0Dp8xeqKzmontdgTYfj
-         oHhuVuegPulvZyxRuuLk2+JivxfTRos8xcCzzIEWQ03evzhXLUhANAuJY9gKlkR7CHlb
-         mjHRrDTMyNIZDExIR4D/A2yBDxuJhU33wosLlFF6dcEkORJNV7CO9HCkUyFpm56WgPf6
-         K2d7MLYbh2oDypekD62SytXWebFGg9lPY6jVru4Dqcej13P7U7JQGH82cPtZlDHUm8nM
-         /W28TXAyWxcfi4P/rL1K1jbuOKv0ME8JPbowVoRajELuoroBdF7U5tBkl+ij2geWupJa
-         V3Tg==
-X-Forwarded-Encrypted: i=1; AL+hErFxjqcL0FCCHaOsFKqHFCaNQb8cof0KrYhL85Qs94B/dJMWLmD7GXrdm7YFIeCabcbpqsrN1Vn5OaOoDkg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8R5SfPTU04y8dnShzFH1Szq5TC+6JV5xM8m09QDiX9tlblA5pw
-	wTDFWkJ1sY+TiBVULn4NBDI0vlI45Ye1BY5MujfhIWFxW+UDH1PtZvTQe42pvcUo3vgc917KgPZ
-	gLgAkU54PkxuADHf1hWfrNIIzEdjbH3Wyxg==
-X-Gm-Gg: AZFdTZfqsp4ZFO/JfzDN0Rl8nAtwhG2F3mjMJtVaiLRgTMR86eIv9NSOXFYJocndXxV
-	abI1ZmHq4J22HrDbU0SNTafB0G5LaXnGi9tCz63kiEMHIiMeEdv8AnZDX5ZvlDeCIV85YLij/UX
-	HzML37nSuO5o9TJOkd3qWwhOEjg62FuRyUz3GY5fXV//jKqKqe2jU9I3y7IOvdskWPuQ5x1TkmY
-	wd7cLGXcxhlEroJkCOVKjHwMORdiErqAL4zppA9QSvAiIwkNH83IwOiiBM1mzD3l/VJ5HMcZiTv
-	3XyjhR9OJtR3II9djpldXjQiHSwrJYxicuCiXeInTz4iyXRlVGUrviGs1QQLK1TIg4dU8PMA3fb
-	XjSJHi573x0rXeWGm4pdUBO1Ge1RRDkE85El9gEo0q/LsOp6XAJpHTGjR2Yp/DP2Kf++Xy4PpOW
-	ivkeKND8qVTr+7HXueufhh52clOUzPrp0znGxYdvukvPI0JORQrZmqKwhUULziYGH5m6KwOGEqu
-	Og1ZEsxcKiwuSK+TpZFQOed2I89U9LIACxFtV4e8huj0+LBeykAi38tEzRXoyepL6IH8i4hAQ==
-X-Received: by 2002:a05:6512:6718:b0:5c1:57b6:c731 with SMTP id
- 2adb3069b0e04-5c1bc55528amr12101328e87.0.1796232433239; Wed, 02 Dec 2026
- 09:27:13 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 798F21F0089A;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232540;
+	bh=h44QlF6ZFSLt54Cw1JVGiqOhGRt9w3+sNjcH7qwlL40=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jt+XQtU7tEfq2OkrfOou9n2BLj/OfmjyeslkXLq+F5Br7NmDOJLt4qBMzELCce8dQ
+	 Kx3DUvGFcYzh7yki0yncV4LqMNA0WtOHKjeqqJn94meqNusZtZKznVQeln0T7KRphv
+	 kdRl01mjRiv2gKDu+wjaJeiiN6eF36u8FJwzWs8n1hzqrkUfw5ytRY6euIOxlGW8eR
+	 9V2qsiiaasNCO9dqULFzXGUAqalGjEP5vB79Yy+cR5Qb5Lz03Bmo4scYAW/l/BtGR+
+	 b/32hFKgg+rUsuLYUrH14JjzFcKJBZQlCbMcRrahVYOWlHEO0kVTavH32mfIw/jxCt
+	 FZD+oUlFPkXkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06E584F55F;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
+From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
+Date: Wed, 02 Dec 2026 11:28:58 -0600
+Subject: [PATCH v21 04/13] scsi: ibmvfc: fix stale rc and IRQ mapping leak
+ in ibmvfc_register_channel()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,27 +83,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <axAbqV0pePZWqctY@sirena.org.uk>
-In-Reply-To: <axAbqV0pePZWqctY@sirena.org.uk>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Wed, 2 Dec 2026 18:27:00 +0100
-X-Gm-Features: Aa3M54pGr3mcEGxb3cC7zf_I4t68pXMTLiV3NxM9NhqDOxNOn4p3bcHimSfXW8E
-Message-ID: <CANiq72nYC64Qy8AK6hQgF+8xdRqYVH4RjW8mzGftFvvTQkRhiA@mail.gmail.com>
-Subject: Re: linux-next: manual merge of the drm-rust tree with the rust tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	Linux Next Mailing List <linux-next@vger.kernel.org>, Miguel Ojeda <ojeda@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-ibmvfc-fpin-support-v21-4-f678de2c7bb4@linux.ibm.com>
+References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Tyrel Datwyler <tyreld@linux.ibm.com>, 
+ Brian King <brking@linux.vnet.ibm.com>, Brian King <brking@linux.ibm.com>
+Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=1968;
+ i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
+ bh=sTJyPHJfs/bQRnn+2XyQ7Vx6ZuZqFlLSLwCrzeGUCTM=;
+ b=q0AmAoGB6EAH3RThnLRneR7evmnXmvJfdshrxdYw3yvf4HsdOcg+w1kbHdznYFt0vnSYiAQSh
+ p/2DJ/O2+iEB6g8w+JxmvdyuAUefkQvi2H9ow2FdgVOFSI3SX3duLv+
+X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
+ pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
+X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
+ auth_id=689
+X-Original-From: Dave Marquardt <davemarq@linux.ibm.com>
+Reply-To: davemarq@linux.ibm.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 2:22=E2=80=AFPM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> I fixed it up (see below) and can carry the fix as necessary. This
+From: Dave Marquardt <davemarq@linux.ibm.com>
 
-Looks good, thanks!
+The default: case of the protocol switch in ibmvfc_register_channel()
+jumps to irq_failed without setting rc, leaving a stale value from
+h_reg_sub_crq() (0 or H_CLOSED) that the caller sees as success even
+though the sub-CRQ was just freed. The mapping created by
+irq_create_mapping() is also never disposed, leaving scrq->irq non-zero.
 
-Cheers,
-Miguel
+Set rc = -EINVAL in the default: case. Introduce an irq_mapping_failed:
+label that calls irq_dispose_mapping() and clears scrq->irq before
+falling through to irq_failed, and jump to it from both the default:
+case and the request_irq() failure path, eliminating the duplicate
+inline dispose/clear in the latter.
+
+Fixes: eb85f1d76aac ("scsi: ibmvfc: Add protocol field to ibmvfc_channels")
+Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+---
+ drivers/scsi/ibmvscsi/ibmvfc-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+index 65829c3d2eea..77c685f6f959 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
++++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
+@@ -6429,16 +6429,15 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	default:
+ 		dev_err(dev, "Unknown channel protocol (%d)\n",
+ 			channels->protocol);
+-		goto irq_failed;
++		rc = -EINVAL;
++		goto irq_mapping_failed;
+ 	}
+ 
+ 	rc = request_irq(scrq->irq, scrq->handler, 0, scrq->name, scrq);
+ 
+ 	if (rc) {
+ 		dev_err(dev, "Couldn't register sub-crq[%d] irq\n", index);
+-		irq_dispose_mapping(scrq->irq);
+-		scrq->irq = 0;
+-		goto irq_failed;
++		goto irq_mapping_failed;
+ 	}
+ 
+ 	scrq->hwq_id = index;
+@@ -6446,6 +6445,9 @@ static int ibmvfc_register_channel(struct ibmvfc_host *vhost,
+ 	LEAVE;
+ 	return 0;
+ 
++irq_mapping_failed:
++	irq_dispose_mapping(scrq->irq);
++	scrq->irq = 0;
+ irq_failed:
+ 	do {
+ 		hcall_rc = plpar_hcall_norets(H_FREE_SUB_CRQ, vdev->unit_address, scrq->cookie);
+
+-- 
+2.56.1
+
+
