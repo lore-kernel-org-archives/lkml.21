@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224118;
-	b=jLClgssEa4nKO0R3Ca26U75Xob2kCCsTg5jXd4Ji++gKbE5LID5sNI5SAlMVQqq67HHy
-	 EjxiZzMtXu+plHwdYw0yIuhs/OaGSmS7Su64yNOmRwp0KJsym/zExaO8AINrEM+f1cWNj
-	 yWq9T6kM4jVut8JKUTRkhZR2zcpc4j9IfXXZKDpwwd+Rxef6eCvWWzWwCHNirkGYGzAGd
-	 KaAfEHiAJDv+CK8fATwUSf78TTNsnVpQIeTK3Jj4S3S+F1HhM6ADUkC0Sf3gditVd+WF0
-	 1zRw+DfYso/tWM+6t2ZMRlKYlSDLOKVjmilA5Bz53nnLNE/7dLOKLOwaaY78AzVKETQ==
+	t=1796224156;
+	b=Nm4+lwcAiGe9a2Da5YV9yDUBjJi5Yjdh/vyOawwrntMxXsw4ow4jHR2Hvx5uKWt7Y6WM
+	 lpNEqF0YGjuG3gATXtnlPEX2dlnImNd7mxjJwapjdxCOOzm/OsgGlh/N3I7BwCErrRSZb
+	 ANNu6+L+NZKXy0eWlf1ZczLOPH2+Lt4NAe3amUqO/hGKLkht/MrD2QcWARkcA0yszjTLG
+	 OXgK2w55wYSOU3KuYkaN00sLcAKWVT2q32SSxSTIc5JeJeD21mDyAMQMNNuFJGQolDOyW
+	 jnT49CgVWVwEZXUdKB2utt/m77vHBQUZ+4T3iD4N8aoK1dvQqY857XucGegyugjUwQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224118;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=DJO65tIONkkrIkKuZni8QBMLhT8QyLExi1gaUsspD98=;
-	b=mP9BTtkdRfaWM9aKa3S8NVu2RlhnGRQTkCAO4vv+F2M59m0e+wEprxFxd4ACYqSBgVFG
-	 icxq0eAawbdTYByP2fokfH+Dv8ABXdqZbetxu5+LabcL7JQ7akeDnaXsYHthKXQDVj6F7
-	 7eSSH5t3eZmLGNYsUO16a1C//w4vyoIdQgh0339U66WvypIF1cI8xZemQGrWSEyTtQMAO
-	 zP0K2MtuJ5x98OtHp5+cx668PvSMzX9P/dPJuKZMaMl6QdbhebaGbDS9AUscPU6DMyoB6
-	 LCh9TIiqfWgZqQJRQIT4GBd8oNFW+Q7+JtDoij1DJ58l7SDdT4gvTdcsIC8peN9/VLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224156;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=6W+VAn3YFo6+vrYi6tX8XRuZVsW0zVJqhMDhZpqxmbU=;
+	b=L0WfEBtZpHygwZN4KRGPxXIlti8Jk2cjjJYI99TFvjrzScYJubtFtJkaNsD0nxHENXUe
+	 ho+XcxFaFG4se8r4m9vDw36AgNiZ7WMwhx1oCg0HoDhRYKhaM7otKCzAFi9TTyqSRcGLq
+	 zh1KoV54C96GS+NypxfjvEmMxdS3iqMCwQtWKXJ/4YN0R8ROyVrEkwf9eFxy+P6o3Ob4E
+	 uMTz02zjopPRR9DlD1QgYCmVmf4i4dYl3MZCroGhIzjJec8o9rOZohpidcV/dm8Na+x+s
+	 pCxSqWslr6o+N7MVzS61ls6TnXoyuZ12gREHCaR+2a5Nz3998YvhEvVyWi8BbuCIhNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bjg2F/6R";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=efXujlZr;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18652606A333;
-	Wed,  2 Dec 2026 15:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED2606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70ED2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjg2F/6R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FD41F00893;
-	Wed,  2 Dec 2026 15:08:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224117;
-	bh=DJO65tIONkkrIkKuZni8QBMLhT8QyLExi1gaUsspD98=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bjg2F/6ReDLEH3HXwnfRa0pvEU6iHXWVCuq0ARGor47TLfqgu7Bg2bBs1RamSFFmT
-	 ip1k97x19c/PSG1yV11t9cqbENmeWZ7jE+cBDFLdReHg90ma7lh9rf8/9skylE+ZpG
-	 N22CwAdWNfd8AzpoZSnXUGN4qgBG6lseUdHvFcqDl+TrIFi6j7djk8OaR5DV4DElSJ
-	 5THH4F062CVhyfczm7Crq4p76repQqJlmCQutlr0R4VTaHyDDVAZfZVEArUnXWieSs
-	 fpZ9v2zneJlKYaC5IIxgR+krKoOJCVuQkoYgte752kyVxM/XmadYLXwXrB2pa9xJhd
-	 TiEzgWcbHj1gg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYlwh-00000006AWO-2Zda;
-	Wed, 02 Dec 2026 15:08:35 +0000
-Date: Wed, 02 Dec 2026 15:08:35 +0000
-Message-ID: <868q27yb2k.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] KVM: arm64: Don't run a protected vCPU that was caught in AArch32
-In-Reply-To: <CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
-References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
-	<20261130144438.3176276-4-fuad.tabba@linux.dev>
-	<86bj73ye5h.wl-maz@kernel.org>
-	<CA+EHjTyV8473MprAkwG6F3sBXZU7ooMvsS-M4=CbBHu5Q43e6w@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=efXujlZr
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C7B11C01336;
+	Wed,  2 Dec 2026 15:09:19 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BF2CD6075F;
+	Wed,  2 Dec 2026 15:09:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AA76F11EA1905;
+	Wed, 02 Dec 2026 16:09:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224144; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=6W+VAn3YFo6+vrYi6tX8XRuZVsW0zVJqhMDhZpqxmbU=;
+	b=efXujlZrz1N+y9+76G/GBPYw84d09X2jZ8p61DMJxbaxLOkPirLYqZUUiPl6gIFuw+GskP
+	T/YCxd/YIBTs8uNoUmbM8LxaG4C15+rY6tlbV738Ur4bwXOScdNllMw/GZVYPkG75xLqnk
+	w6sBBS4JLWy8qbdmgO/9hcYJWQcDocfGcuOe/42iw9At/FHlJKpGumiB0KFsaXE4JWGTQY
+	K5RiUeCktrO/4DdEwNiqIsXAPZMzi38EKcveWn7wzRtGkUI6DmJ2aXRqqA33dgevKb58/0
+	fROJkwgn2qMNV2LheitzQ15mp7Pbsv2Ybbb7weUe+GggOApBwYme6BvPdnZElQ==
+Message-ID: <d3483ea4-8046-4ae5-abaa-e30494d823de@bootlin.com>
+Date: Wed, 2 Dec 2026 16:09:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,47 +61,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, oupton@kernel.org, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, vdonnefort@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mfd: cgbc-core: Add support for conga-PA7
+To: Lee Jones <lee@kernel.org>, markus.haberlander@rosenberger.com
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261124-cgbc-conga-pa7-v2-1-18a114b1801c@rosenberger.com>
+ <20261202145846.GD43081@kernel.org>
+Content-Language: en-US
+From: Thomas Richard <thomas.richard@bootlin.com>
+In-Reply-To: <20261202145846.GD43081@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 02 Dec 2026 14:56:27 +0000,
-Fuad Tabba <fuad.tabba@linux.dev> wrote:
+On 12/2/26 3:58 PM, Lee Jones wrote:
+> On Tue, 24 Nov 2026, Markus Haberlander via B4 Relay wrote:
 > 
-> Hi Marc,
+>> From: Markus Haberlander <markus.haberlander@rosenberger.com>
+>>
+>> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
+>> the conga-SA7 SMARC module. Its board controller is of the same
+>> generation and is accessed through the same I/O ports, so the existing
+>> driver works with it once the board is matched.
+>>
+>> Match the board vendor and name.
+>>
+>> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
+>> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
+>> cells.
+>>
+>> The patch and this changelog were drafted with the help of Claude
+>> Opus 5.5 and reviewed and tested by me.
 > 
-> On Wed, 02 Dec 2026 14:02:02 +0000, Marc Zyngier <maz@kernel.org> wrote:
-> [...]
-> > This is yet another weird difference in behaviour that is visible from
-> > userspace. Also, once a vcpu is "unrunnable", the whole guest is
-> > pretty much dead (I can't see how it is going to recover from a vcpu
-> > being gone).
-> >
-> > I wonder if we should promote the "red-handed" behaviour to being a
-> > case of kvm_vm_dead(). This would solve all our problems once and for
-> > all.
+> This does not belong in the commit message.
 > 
-> I'll do that in v2, for both protected and non-protected vCPUs.
+>> Cc: stable@vger.kernel.org # 6.13.x
 > 
-> I'll also drop the first two patches, since KVM would no longer clear
-> VCPU_INITIALIZED on a vCPU that has run, unless you'd like to keep the
-> first one for stable.
+> What?  Why are we specifying the version?
+> 
+> Also, this looks like enablement, rather than a fix?
+> 
+> /me is confused!
+If I'm not mistaken it is allowed to backport patches which enable
+hardware support without code modification. It's like adding new USB
+device ID in a driver.
 
-Nah. All this stuff is way too subtle, and I'm in an axing mood.
-
-> 
-> > The other solution is of course to wipe AArch32 support altogether.
-> >
-> >         M. (tempted...)
-> 
-> First nVHE, now AArch32. You're on a roll... off with their heads!
-
-That's the thing about being French... :p
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Best Regards,
+Thomas
