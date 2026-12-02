@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.202.128.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198923;
-	b=xV+LimWS+JucQE6zeiD4ojqGtEkXqY5ZMe7uwVXyzRxEU7eta0knGggnxmA9MmZLPmXL
-	 g7txy4tQr2ttYrZjZ/U/EVsmVYg6wY+BhWn2YX/Abze7HpOTLMmyReHxptKhhFDzPdC+d
-	 sbuDG5HtkgqbWDO6GknQWHnJF+LLSJ3adqtZFY88gffdcWGPcMUyX3ZFlvJaJAj3ja+C8
-	 vAEhkmy3fpwQvWUVKpqHpbiTNnPVK+iH58z1v4gCryLROhO4vzzBXx8202aIj79Wzanch
-	 tgZS23VSEPi1w90kruI/iVW3kjwgt5S6PsSroEvcInzoUvW2sNIk5VgreiSpfiemaAw==
+	t=1796199000;
+	b=cLDzEyGzvad89i7Cfwo2ISr0TxxLrcPeZTCqqp9o5p9QCRmmSwwws3uonpfD5elyBFdY
+	 Do+Qc05tdpPi3GvpmCHzNo540VHxdDYocaCycRk33Cuxuc7Hk4kTO8P2zuFQMBTpxVnXM
+	 E1bEL6Y6XSNYMDeHOTYEs5Az/+Ub2W0uI4CNe0qw2yn9ZBziyq1k7aLixKeJW1989Kwpu
+	 Bqryk7Qc3JXJXHXtoM5Qvhv1MBqK2BJgGmBCfzP9uYBoepd7a5fm1/bC4O4q6HlVyF8cu
+	 qTjtCV2cYqTNlpVoxnEnNumf9G3xMhoidGzIQYTQurcPsAJpAf1pPooZLpt/wIc04pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
-	b=KTShBO2UFB+bGpwptve7xOHGOM7PvI5jqT4+T07PyU3WFJyebMxUwNkDdEDs6S2pbBXr
-	 mzRZwE7cTw6eQHje6r4RQ4C8OS7sL5KWPKurK5TJ/WIKAnCJBIFsufr6N8BMH3q4GI+/c
-	 kAICSW7tVr3Cdg8rIc8ZPseT8jNMGlNDY7g/UeJkUDpuzytLt5Kc8H09B0BtivA6SCeKV
-	 fKxOrI8fZvh11QsQaFNSnejNubSoKpgM9MI4FEqoCKN3B+RnY2qYTEwJu2gyP6PKg5au8
-	 H7Agx3FVjwa77fI2W0jWJJliW/whfDcmrueyj+4Q4Kxg6q+sXqUqzmaDCusIUPkJBPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199000;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
+	b=2U6ShOZgIfkIHTbXpj6PU6st+X73SX1Bi6tTVWi7x/vTW6RhxZaV2YvH/oTVt6e0gN6W
+	 +wrXjsg3tAI2f+fSL4fQQbOrUvxXn6O7nMg4m6ogH3/VN9Ro88hR4rn/60R1cC8xEMpgK
+	 /598preVYpSfeAc8MI5jECy/uISKlCz9fGBc4TNgnHTXoqPlBgwopvxcXXQJkRB8py7M2
+	 4RbTpkdzBG3Uiu1VQ7ei6SA1StXi/3mnhKmIw6K8y3EQzFz8eFtwU2KlGMp4tyktUOnID
+	 kqFiJqzzOovFQ7e+SiSyWQhgUC8/Ecv0yA6DlWPEo30uY8zV3ZzvYXCq4v52wx5ncbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnbBdmgA;
-	arc=none smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=freeshell.de;
+	spf=pass smtp.mailfrom=freeshell.de;
+	dkim=pass header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz;
+	arc=none smtp.remote-ip=116.202.128.144
+Received: from freeshell.de (freeshell.de [116.202.128.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7A7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F7A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2C4606A31A;
+	Wed,  2 Dec 2026 08:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=freeshell.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freeshell.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnbBdmgA
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-862990b7bbbso3972117a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:08:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796198922; x=1796803722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
-        b=ZnbBdmgAXnWrrz65/DGo6fQM0VaahJBbgKFdBGyL+Y951M4SmH+YWAzAWZDtzdKZxn
-         lLn+4iyhYYqXMEON8LSxupR3lzEWWCFAgr4uKdtW0h726hKLDlYeVwkiQF94oqrLvNs0
-         mahJx6rK9OKG3phxp0J2JQTQXcMOyvnmhWnlz0zrVvocMrorLhADKH/o8zvOWqj4fomG
-         gkGSZG2o2dvQx4Hgsaf1HMCoP6940s9V/nKRqMzaOP/IhkhcGq+r75sXnDRLxuRpamXR
-         lwV+PIUIBKA4e909qFNH4wN97AesoljnmrXhkkifFb5DN5Xmw4kfIdsjJslu1bCcK7mL
-         Qngw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198922; x=1796803722;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
-        b=Nb8SMW7tclAIFyT5xk5u8Cs6CtFZC6Lxl617QBSxQicchg4QTiqvL58xeNT8nMUJ7q
-         y3ILHGKDm0S6xKfgUUE09W9JZ0dHo+p5sgLpYVBSRH4ZzjCZORBiZdtbEJ3ys31Ye9J4
-         scsrgEJsIpPGEPOa+PNtiAKv1bWDFcZy3nY/KLjA/qI+jObSyAB5sqNZNglLeWXJ4o0G
-         /8zghlTH7prb+gPAON8vpKPDWjFL8v58mqaIKN2k+3e6kCkkrLgCstfASEYvi4ASe4oe
-         SaW03AFUFXzQey0Pc8w3Rni/oKr4qfLCFf1o02pA/v+O9VteY1r1PKfnI8NSeTdckoab
-         YK7Q==
-X-Gm-Message-State: APuU4Z/VJNibmkrQMmWWsG7cC15PSwz1FudNUveVZ2VLt/sGQ8qWMFJg
-	QtNkztfit2Sj2ukNmMi9nwq7NL77rFSrTvVOgTcHUuxY4UNJX2qqPrO+
-X-Gm-Gg: AZFdTZfDICmPKIy9MpfIvcVIr00oiaZDAmqI+XYHv0p1/2YVxQZv2g++6scbQm5Bc0C
-	HtUxpw3ueHABaV/IEf+zk6p+XGwgXQ4p2SZDorijrJuogm05VPJJQsr0KIs4xrsStsNzyOFA+Yi
-	bGudZnAxdrnLQgYC0ho+/8uKHrgXg+sKTkczaTfNooDI5ByWooVTilIrNs4LVcYhnxNa42o4VVS
-	WJRPuxrjxeIXnVBII2lDJBb2GjxOZiW9WEyW719OEv1r4Jgd5ql6tL5TcpBly9Vr5hPhzlRt4sH
-	GBVrk98J+lCXLwbiiuGA65Jy2IL89QZc4wdSqumWYzyWt2T4KJCDTPBEBaS/dAVuYyvRSlcegaP
-	27N7hlMvBwgLMsCfn1c/o7HePa+mTdYlg3nCEIvpllKaNP6jUYILeILoWw2OnPZTTunt/K2LBJZ
-	eVPuDWpt2J0ZW4sK0nqZKe/zFD7d0QkpYZ3/WFoHHqbQJp8TlypIP93P6HuwNVDmvx4xFR6g2eF
-	03FlWWFiGgn9/vrj1n9eEXH8NR8uO6+N8xKqiP9AwTm8/fN0u355FbEHBkx4vbYryiUqyjXZrn+
-	bRyxHB2Be4c0L8f460ikLz0qeQ5In+Yzj+6JArmq8GoR/rbPFDTq+Q==
-X-Received: by 2002:a05:6830:b13:b0:862:b3fd:3288 with SMTP id 46e09a7af769-863154ae7ffmr40107673a34.5.1796198922276;
-        Wed, 02 Dec 2026 00:08:42 -0800 (PST)
-Received: from [198.18.0.1] ([2604:a00:101:c:216:3eff:fe2e:ad51])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d33sm27994989a34.18.2026.12.02.00.08.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:08:41 -0800 (PST)
-Message-ID: <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
-Date: Wed, 2 Dec 2026 16:08:37 +0800
+	dkim=pass (2048-bit key) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
+	s=s2025; t=1796198956;
+	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Pn+J90rzCM86Ww4uUQrq4JOLpp5tQ7HS9rBPeugII57lLNZE7r2gsEWxjjbxNgdx/
+	 jSI7VTOiSm7Q2K8p/cBACHW971QECZvB0fKLDuPP+yAZfEYsJpbsStrm2nGimPRY2K
+	 imAee6/+B9GJGYAmOW0vMTYArjphgOSCg4aQFSCAdbHups3GJQredHheRipqHHzfy9
+	 n95S0Bv9H8ZBwQMEcsQD5lCvpfHHF3F+h1VbFDMaQwIABB1J2eFtLsqGjBBWfvBxrC
+	 mhVSLdhdJ1BZomiWmmcfKOrYOZuZPxdGcgaQd1cPoUgJyBdYIw/3jkqyeHmdaHj6q9
+	 JAegKMiJQwKiQ==
+Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
+	(Authenticated sender: e)
+	by freeshell.de (Postfix) with ESMTPSA id E1702B220FC3;
+	Wed,  2 Dec 2026 09:09:13 +0100 (CET)
+Message-ID: <485f9dc4-e958-4b7d-ba45-3ae0294c6f01@freeshell.de>
+Date: Wed, 2 Dec 2026 00:09:05 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,159 +59,147 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-To: Philipp Zabel <p.zabel@pengutronix.de>,
- Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Linus Walleij <linusw@kernel.org>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
- <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
- <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
- <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
+Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
+ bootph-pre-ram
+To: Yixun Lan <dlan@kernel.org>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+ <20261124231909-GKB245721@kernel.org>
+ <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
+ <20261202023146-GKA26959@kernel.org>
 Content-Language: en-US
-From: Pufan Jin <cyan2254650260@gmail.com>
-In-Reply-To: <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+From: E Shattow <e@freeshell.de>
+In-Reply-To: <20261202023146-GKA26959@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/1/26 9:49 PM, Philipp Zabel wrote:
+Hi Yixun,
 
-> On Di, 2026-12-01 at 14:27 +0100, Bartosz Golaszewski wrote:
->> On Tue, Dec 01, 2026 at 10:57:40AM +0100, Philipp Zabel wrote:
->>> Cc: Linus, Bartosz
+On 12/1/26 18:31, Yixun Lan wrote:
+> Hi E Shattow,
+> 
+> On 16:49 Tue 24 Nov     , E Shattow wrote:
+>> Hi Yixun,
+>>
+>> On 11/24/26 15:19, Yixun Lan wrote:
+>>> Hi Hung-Chun, 
 >>>
->>> On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
->>>> In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
->>>> firmware nodes, the code assigns:
->>>>    offset = args->args[0];
->>>>    flags = args->args[1];
+>>> On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
+>>>> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
+>>>> that stage sets up DRAM. This series marks the nodes it needs for that
+>>>> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
+>>>> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
+>>>> the PMIC rails and the SPI NOR in the board files.
 >>>>
->>>> However, this assumes a direct mapping between the devicetree GPIO
->>>> specifier argument and the driver's internal GPIO chip pin offset. While
->>>> this holds for controllers using the standard simple 2-cell binding,
->>>> it fails on GPIO controllers that implement a custom of_xlate() callback
->>>> (such as Tegra's tegra186-gpio, where GPIOs are addressed as
->>>> TEGRA186_MAIN_GPIO(port, pin)).
+>>>> The vendor confirmed that the BootROM itself does not access the
+>>>> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
+>>>> sets up SDRAM, and DRAM cannot be trained without it.
 >>>>
->>>> This leads to two issues on such platforms:
->>>> 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
->>>>     translated through chip->of_xlate, the GPIO hardware offset passed to
->>>>     PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
->>>>     causing the driver to request the wrong GPIO pin or fail with -EINVAL.
->>>> 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
->>>>     through chip->of_xlate(), preventing drivers from translating or
->>>>     validating custom cell flags.
+>>>> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
+>>>> without this series.
 >>>>
->>>> Fix this by looking up the gpio_device from args->fwnode earlier,
->>>> retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
->>>> an OF node. The resulting translated hardware offset and flags are then
->>>> used for subsequent reset-gpio device registration.
+>>>> I used Claude to help read the U-Boot SPL and the device trees. I
+>>>> checked the changes and ran dtbs_check myself.
 >>>>
->>>> Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
->>>> Cc: stable@vger.kernel.org
->>>> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
->>>> ---
->>>>   drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
->>>>   1 file changed, 30 insertions(+), 5 deletions(-)
+>>>> Changes in v3:
+>>>> - Reword both commit messages to describe the hardware instead of what
+>>>>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
+>>>> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
+>>>> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
+>>>> - Drop the Assisted-by tags, see commit 1e035297ffda
+>>>> - Keep E's Reviewed-by on both patches, as the changes are the ones
+>>>>   discussed on v2
+>>>> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
 >>>>
->>>> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
->>>> index 1ae7ca1e8..ce524820b 100644
->>>> --- a/drivers/reset/core.c
->>>> +++ b/drivers/reset/core.c
->>>> @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
->>>>   	offset = args->args[0];
->>>>   	flags = args->args[1];
->>>>   
->>>> +	struct gpio_device *gdev __free(gpio_device_put) =
->>>> +			gpio_device_find_by_fwnode(args->fwnode);
->>>> +	if (!gdev)
->>>> +		return -EPROBE_DEFER;
->>>> +
->>>> +#if IS_ENABLED(CONFIG_OF_GPIO)
->>>> +	if (is_of_node(args->fwnode)) {
->>>> +		struct gpio_chip *chip = gpio_device_get_chip(gdev);
->>>> +
->>>> +		if (chip && chip->of_xlate) {
->>> Please, not more poking into gpiolib-of internals.
+>>>> Changes in v2:
+>>>> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
+>>>> - Rebase onto the spacemit dt-for-next branch
+>>>> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
+>>>>
+>>>> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
+>>>>
+>>>> Hung-Chun Tseng (2):
+>>>>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+>>>>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+>>>>
+>>> I'd not put this series on hold, we generally could address other
+>>> remains of issue/improvement later. so with
 >>>
->>> This should be a function in gpiolib and also address the TODO above
->>> (#gpio-cells > 2) and the FIXME below (GPIO flag matching).
->>>
->> TBH I don't see much "poking" into GPIOLIB internals in existing code in
->> reset/core.c.
-> Sorry, the "more" part was hyberbole.
->
-> What we are currently doing in reset/core.c is not so much "poking" as
-> partially reimplementing GPIO phandle parsing.
->
-> regards
-> Philipp
+>>> Reviewed-by: Yixun Lan <dlan@kernel.org>
+>>
+>> With regard to mainline U-Boot use of devicetree-rebasing there is a
+>> robust method in U-Boot build system for overrides such that we may
+>> adopt these proposed changes there before they are accepted in Linux.
+>>
+> Yes, I'm aware of this, and that's fine by me
+> 
+>> With changes-requested all addressed for v4 I expect the shape of this
+>> will be good and it is not holding back anything in Linux kernel. The
+>> hold is only due having to ask for what the closed-source BootROM is
+>> doing and waiting for this confirmation now instead of having access to
+>> see its code directly. There are intellectual property warnings
+>> published by SpacemiT prohibiting reverse-engineering the BootROM so it
+>> cannot be expected to proceed any more quickly than asking and waiting
+>> for a reply.
+>>
+> I don't fully understand your concern here, neither bootph-pre-ram nor
+> the Device Tree will be used by BootROM, there is no dependency between them..
+> 
 
+There should be a confirmed description in device tree of everything
+that BootROM code is capable of interacting with. Much of it is already
+there and there is no "bootrom" hint as such to commit to the source
+tree. BootROM hardware is proprietary so we should prioritize this and
+get it done while we have access to SpacemiT vendor to answer these
+questions.
 
-Hi Philipp, Bartosz,
+Additionally, and not in-place-of, we tag all of these BootROM-adjacent
+nodes as pre-ram because that is an accurate description for peripherals
+configured by a SpacemiT K3 SoC BootROM which does not set up DRAM.
+Logically everything this BootROM touches at runtime is pre-ram hardware.
 
-Thanks for the review and feedback.
+I have made the mistake of describing this in the confusing view of what
+the SPL could expect:
 
-Agreed -- calling the deprecated gpio_device_get_chip() and invoking
-chip->of_xlate() directly in drivers/reset/core.c is not the
-right approach.
+1. It matters not at all if BootROM *uses* device tree, because *BootROM
+is hardware*.
 
-Before I prepare a v2 series, I would like to check what GPIOLIB
-interface design you would prefer for this use case.
+2. It also does not matter *what* the initial SPL does actually, be it
+U-Boot or something else, or if it ever does things that BootROM does
+not (DRAM setup).
 
-Looking at what __reset_add_reset_gpio_device() needs from a parsed
-struct fwnode_reference_args *args:
-1. The target struct gpio_device * (to set the reset-gpio auxiliary
-    device's parent via gpio_device_to_device() and obtain parent->fwnode
-    for PROPERTY_ENTRY_GPIO()).
-2. The chip-relative hardware GPIO offset (unsigned int *offset).
-3. The translated Linux lookup flags (unsigned long *lflags, using
-    enum gpio_lookup_flags for PROPERTY_ENTRY_GPIO()).
+3. The application of bootph-pre-ram is *not limited to* the
+BootROM-affected configuration. However it is the starting point and we
+have access to a vendor willing to answer questions, let's do that now
+and get on with the rest of it.
 
-Would an interface along these lines in gpiolib make sense?
+In the theoretical situation of unlimited SRAM and no need for DRAM then
+I would still want that all the peripherals that BootROM touches
+described with pre-DRAM hints, and a record of conversation on to the
+mailing lists or commit log and/or vendor documentation for a clear
+identification of what is possible to be touched by BootROM just prior
+to the initial SPL code execution.
 
-   struct gpio_device *
-   gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
-                                   unsigned int *offset,
-                                   unsigned long *lflags);
+My concern (summarized) is we should identify clearly all of the
+potential peripherals, clocks, everything that BootROM might touch, and
+also as a matter of how this affects Linux source tree to then give this
+all the pre-DRAM hint for device tree description.
 
-Inside gpiolib (with kernel-doc in drivers/gpio/gpiolib.c and prototype
-in include/linux/gpio/driver.h):
-- For OF nodes (is_of_node(args->fwnode)):
-   Convert args to struct of_phandle_args, look up the matching
-   gpio_device via of_find_gpio_device_by_xlate() (which handles
-   custom of_xlate() and arbitrary #gpio-cells cleanly), invoke
-   gc->of_xlate() safely under guard(srcu)(&gdev->srcu) and
-   srcu_dereference(gdev->chip, &gdev->srcu), and convert the resulting
-   of_gpio_flags to Linux lookup flags via of_convert_gpio_flags().
-   This eliminates both the #gpio-cells == 2 restriction (TODO) and the
-   manual flag matching (FIXME) in drivers/reset/core.c.
-- For software nodes (is_software_node(args->fwnode)):
-   Look up via gpio_device_find_by_fwnode(args->fwnode) and extract
-   args->args[0] / args->args[1] (with nargs == 2 validation).
-- Return ERR_PTR(-EPROBE_DEFER) if no matching gpio_device is
-   registered yet, or the corresponding negative errno on invalid args.
+>> If you would like to abandon the approach I suggest of considering the
+>> effects of BootROM peripheral configuration as a hardware environment
+>> needing device tree description and bootph-pre-ram hints for
+>> constrained-memory SPL, then that topic can also be discussed. Please be
+>> clear what your expectations are, thanks!
+>>
+> As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
+> (via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
+> You can check final result spl/u-boot-spl.dtb.
+> 
 
-Two related details I noticed while checking the surrounding code:
-1. In drivers/reset/reset-gpio.c, reset_gpio_probe() hardcodes
-    priv->rc.fwnode_reset_n_cells = 2, which would trigger
-    WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells) in
-    __fwnode_reset_control_get() once #gpio-cells != 2 is supported.
-    Since drivers/reset/core.c already passes &rgpio_dev->ref_args via
-    adev->dev.platform_data, reset_gpio_probe() can read nargs from
-    platform_data.
-2. In drivers/gpio/gpiolib-shared.c, gpio_shared_dev_is_reset_gpio()
-    compares ref_args.args[0] from the DT consumer (pre-xlate)
-    against aux_args.args[0] from the reset-gpio swnode (post-xlate if
-    translated here), and assumes 2 args. If a shared reset-gpios uses a
-    custom of_xlate() like tegra186-gpio, that comparison would mismatch
-    (though that can be tracked/handled separately if appropriate).
-
-Bartosz, Philipp: does this API shape (name, signature, and header
-placement) look reasonable to you, or would you prefer a different
-naming or design?
-
-Best regards,
-Pufan Jin
-
+-E
