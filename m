@@ -1,117 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213294;
-	b=IJVppPqvkb4xjkUIpI1GJsAY+g2ov+s32lCzfFy0fJCaq2R/pW8yAbGPCiYwHK6NMp2m
-	 rg10dkIPgIzmT1MgEVv6iyxJib7RnsWk8pltVwop1cCSpm7hxmrAsHHio5xTKmkK2iSJq
-	 OJgQVSeR7+TRnJZxLivmPw4f8179VOTx/dGicA1wwAhFeZpDNNg2AAecP6fIm8J+tYa+k
-	 4gy+tSgRRVDw2FgwzjDoLHqCyTB2XxfSMqN3TyfVvPShCIAfdtu70h97az8dLRbqSAysW
-	 xRQHe026ci1bEwcKSPcmXdTloXIT3aM3ULqe5OE9FZb5lK5DotzjUPOAZfVMxZmsrLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213294;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=txa8N5lhH4wBu+7mMxJdxMlDhZgCT2JEr93jc1GGTjkXTK/J4uBu2zgOUjI7O88ZvZNu
-	 siSVs/4wpAax62ioXtwCUKVsvhLV4taFCVWXooZ9KZfnDRvhIggX/bWwxIM/stkM/h3VX
-	 gUUJJA46I6YuZudNd8t0LQxYil1gDKp9mZiQEt2OIW16riB91XcBAYOxPClSBXLtfpwlM
-	 0Cn/clw9wI0O8TRw2xcDzkmUdubLJ2TsSUA8rFMuKtuvUXOZwfAimaUFiPhSnP1bfEol4
-	 56IZq5jIMo5SX2AEZE22E6d/xlU7NMkRaeqT0PCbPc49mCs4RHpvPbyhaceQkGNdUhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796213291;
+	b=Sgmc38JZwZSHUQXOki8qRrfJrwwTCWcCXJ2Ph8cQUy2z2j8hyq+WtL4r86ONlbXgaEXf
+	 CWFyOMPDcyUSXowSoKKYi4mU8D7djdQN6gpPB1I4BqykjPheKtuo7vD/nrzwvWnGDkFv+
+	 Bvv+FDbd+HbrnErimJqCcIZOB7Pdxj5ZSxa5/QOYhEUG2OtUxrFHqwX/IkWT6jbAY9Lcj
+	 ZVE9HSa7z6394T+ydntNQLz29SJ0Y5Yx9zyBbb7vGmZRSWQzeZU9m031opSLqfuUAJ7tj
+	 ZnnhC0fcBrsUqkaPAXvDZ5nU4GswTcF67q9em9X8ufqoNjM0p+ve8Oh8x50M2dlgfUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213291;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jXunRUB8QXncwG19HP9Cii0G/ocJ0lyr9bMM9oH3cRI=;
+	b=j6vW6PMdYbrQMPE2WERNa9MsQAV8bxr043cSI9AjtN/0xKypPWdpzU4CvwsNx5xEZYCe
+	 uS9VLJmdT1mTNhOMPi/EWXEA0as2N23tzMF5p/2GMO0u/f4e4N83bP0YytREKZvWh7/Vt
+	 92kQjQUcz4VH3wpryMCvWSIlIQfklyRiHPRlwpv6vaWRhJUKB8wzu0UGYv4/d2OC2BlNs
+	 kyXc1Rlu+vM95lZMrQxTe791kEoUgvOxgXOLuOX5dZr8EKyiTBpjyIMqKiOlMkOAM03Sa
+	 j+Rv7WXtElZ2rfIDV5iJ+AXRk+paKKEG6jwxqDpqxvKvoQif1rGcOrWIwDYINBm7v9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GomSXyZA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010003.outbound.protection.outlook.com [52.101.193.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7520606A32D;
-	Wed,  2 Dec 2026 12:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7520606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE12606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:08:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE12606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id BF2B32227E;
-	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
-	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
-	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213289;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
-	fUXFhymt5yy44ZAQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
-	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
-	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213289;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
-	fUXFhymt5yy44ZAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E80D1348F;
-	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id pC5HCSkKEGuSUAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:08:09 +0000
-Date: Wed, 02 Dec 2026 13:08:08 +0100
-Message-ID: <871p7zyjfb.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: mynameisjune111@gmail.com
-Cc: linux-sound@vger.kernel.org,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
-In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GomSXyZA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=si0po0RRNKBloGu7VF1zA3/jwoQngTqkDy73nEanepsMSN0MDwNeu/Jf6VC+zl9G9Wp+xUWpGPl8kqLRpO95XNyhXpPlSC0HJl6x6omUCOAHA51/C0nSqbTPElHrhQF5qIj44CfAsTBzKCdDi76HKwcZbDDjtAPt5AzlZIlWM5uStBIIn3vqSjLahCE3aekiCOQ51ygYNI8qs3ZEGFPGXb6G/dz7lW+tWoznSnmPa0hOwXpAFJtwrFYS53/k5vEObXApDusN9wZXs3V7J33SADpuCHJD3YBZ/iKaQKQ7/Bzv2E7Al4uTqR0RI6qC9NjQoDUA8G3zTYH6Qv0xfhm8tg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jXunRUB8QXncwG19HP9Cii0G/ocJ0lyr9bMM9oH3cRI=;
+ b=HuGPqlI6Jx9awtFqVvrR5vFi0lBF1KqrTx66bohPse2MARrm9ArKD3LgJ1xo6bdA0i6f1uENZGI3/42O8rK3F7YhIrvQEPFoBAZxEy+iLTJ6NYNfEccoijiUAfHMdY0jdsYsUQdMOYv3YE26hoekadSL6Hq7Z2AE7IA40W5OssT2DQlEuxDGX3Hb82WLtXLoQ6V9ABeqoceQVbLjMdxsoAw8mJU20LZ4hdh5C3oIyziPnQ49Ci6jYMspch1blTlkPnrLcMLQ7L4DVGNN1mTUu5NgF5cYmYaQ87C6ozczTCVBVbSAXt4rgaN+ZEwD0r+rVk2BVEQYnEwCRkUSct9aBg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jXunRUB8QXncwG19HP9Cii0G/ocJ0lyr9bMM9oH3cRI=;
+ b=GomSXyZAvdUB8V5uqgyf6U3jdaRt/HqS7a98MV8r6O+49AWcyckBVNch0TExdTz4YzGGIsp494ByMhUmftzyqHtakSGrU3mOKhpCKfTkl2g5lq6Z1irxRItGekjGN/j5VEI3+fZTudzvzI/eRCwBhGtTaDj0E3Xc3vnDE5FyR65LsLM3ViJpsuiHUPkMvl3+EwR8Y3jPkIocSWLQ1Mx96fiXVRYa5GvF2hj1S9PX9IuZlkGxghiQVxYMZXw/d5NC4l1tQ0E6E2CFzNBiycalX02mq7p3LG810F43p9UtZ7sDNpIMwltgFZahurF7s/aKSFfJhAShTJiBvvZUdHZY+w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ SAEPR12MB181460.namprd12.prod.outlook.com (2603:10b6:802:200::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:08:06 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 12:08:06 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Wed, 02 Dec 2026 21:06:39 +0900
+Subject: [PATCH v2 7/7] gpu: nova-core: gsp: add the load-and-execute event
+ dispatcher
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-falcon-v2-7-33ed73a20796@nvidia.com>
+References: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
+In-Reply-To: <20261202-falcon-v2-0-33ed73a20796@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: JK0P305CA0025.IDNP305.PROD.OUTLOOK.COM
+ (2603:1096:180:d::23) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,78 +102,229 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SAEPR12MB181460:EE_
+X-MS-Office365-Filtering-Correlation-Id: e714ae22-1a32-4e11-09a3-08df506cec60
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|366016|23010399003|1800799024|261102123227099003|10067099003|56012099006|11063799006|261021121427099003|261009223027099003|261009221227099003|261022105027099003|261028144727099003|261021123027099003|261026140227099003|18002099003|22082099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	O6W/qX6qDxIFQRj/+cs3ZAJ1T1zDQNZ6lYS+GhnXP66Xyjz8SrYikGSNTKw51G6PPkIj+W8psKJ1xE08yS0W7Oz1ZU2dcPgjyZL4bCX6P1DgGEtYxM+g1gQQgfJxxzWcdNHVu8Q9Hv/gusZRnnhU3KsBaL11XIgFvk4ZKUoZ0lnDRRcn+whkTqEBIqH6qCvfo55lvkzHugg7dctavpwARRp2bCxHkzwZnib3jDsg7MKVb9EdYYFCbuderIJhQmHOIW9mhr+phRdPonhhptZ4ZdJpGU2DNB0iyxtpHZWFpSSrcMqv1BXI/FI8PO2t+LyG98NFwm8997Fp1QbQZoHWy4ojFpDI2SJeUpAIAfsmiIUuekNRmGttOmaH/wQ+cFTYD0CYzlqbbmTFztXc1GFEQv34eXWubKQRoETSkgTLJ2NDAfqjITLX4sg8Ppiw/Y20TbJvHS1l6pI7ZCkOtlPof7xECAHulyfvLBxgczas49bEGUn6LRE2EqRrNk4EvkTS6QJXIOOKR2X32+XTcP9UbcVOzYIH52h8VibE+TquyMA2mLgsDcbH6M+YFN4H6FqhmqCoCh/muj7kdWDUObxiy3+62TKfcG4Bb5caqOSjcr/a957SsguF9tJ975Spw67WTLTxS2pSeEFBC/tEU+g+YbbnS8AZkaZ3WO+QriUmh5M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(366016)(23010399003)(1800799024)(261102123227099003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261009223027099003)(261009221227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026140227099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OWI4eXdyREFsaVpxODVKbFJ6MVExN3poRWdxMGRVZThpR2hQcHpZWVIxT2Ew?=
+ =?utf-8?B?ZmMyd3d5Nkt2cENLMWpRbXk5enhkMHVIQkU5akpGUGdud1cwWmZWNXZnaE9i?=
+ =?utf-8?B?N1FzeEdFM2pMSjRYWFp3OHN6bHdsYkNxc25QQ2hRU0Q4WkI4bVJGcytFZldr?=
+ =?utf-8?B?QzlhOVhjMkpXL0tqeXZwUzJITVpUZzJZSFQ4TXlzMmd0YWx4TCt0OFBSd1NT?=
+ =?utf-8?B?SXlSUnpPeE9DVE1TelBqcXZQUnRGemd1U1dkbmRMN0dkc003YmliclBRQitX?=
+ =?utf-8?B?dDNrL3JUT1VsU1ZpMzR2QU1mSE1qTkFqSmp2dDdnL2dKY0ZoVUwzSnlOU2FF?=
+ =?utf-8?B?WnhoMXhNNkVsWUhobFlqVlg4VzdJbGtGaXZoc2NpWmJ3eTFYY0hPSzkxTHht?=
+ =?utf-8?B?d2YyRG1SVGltdG9EUGVKSkVKQVJtUnlIVVI2d2NQbkwxdkRmZjhTN0J3WFh1?=
+ =?utf-8?B?RnBPSFhpblBDTzFIbHFOcXE4TFJPa0xlYmZSOEViTFBxRWRiSVlsQ0dVUGxV?=
+ =?utf-8?B?S2tzTWJraHV6TUVXSFRRUStpTEhvREtzMmlHajl6dHBEV2RVUnJiR3BvWUND?=
+ =?utf-8?B?RklOUEpIOStlMXc1VFhIM1F2Ny9GRjQycW1kVTRYVHVHdWgzeU1HV3ROTUph?=
+ =?utf-8?B?Qk9sN0pZMkdaeCtiS1ljVnRrTm9oR0xVd0N4blMwU3hpOVR4dHZHZWtwZW5I?=
+ =?utf-8?B?S21kY3dESHE0WHlwM0FHN0xzREtxSHduMTJxall4VEpHdGs4YWR0TTM1bXlZ?=
+ =?utf-8?B?dWdsbkNuWloyNkdTVXlJVmw5WmNOMVZsNmpKeC9xY243NmdjbkdnODZlc0g2?=
+ =?utf-8?B?M2hPNlBzSi9NRHFralAxcmt5aVdHRXhUR1Y0S2xvdkRBc0lGWWhrVXlMMm9a?=
+ =?utf-8?B?VEp1T1IvUVJpWmNSeDBkeWtOdytXaWlsNHU5M01kdUR3a0czcnArRUI1Q1l5?=
+ =?utf-8?B?YUlISVpndHM4Q0pmbmFPWnZvQ0xDKzd5Z1VKblRCMzVzYnIrVEgvMmxTcVVp?=
+ =?utf-8?B?LzAvai91b1pVRklnSVoyOUNJczFTaWd2bENwNG5BaHVST0U5QThCb0ZWOXQv?=
+ =?utf-8?B?a295ZFM2MHVQYmtYMWt0V2JQOXRyTnBYVC9Bd3oyM1JHTjhiRStoUFg2YkF4?=
+ =?utf-8?B?KzZpQmRKR2FmOS9vcFNNbkF5ZXlYd2NMckFoTHZxRTY5T3hjUnJSY3JoYlhY?=
+ =?utf-8?B?cG9vc3c5WVVnRE10MGViRkw0N0x0TlRRWGFTb1Y1QXViR01pM2tOekQ2VEp6?=
+ =?utf-8?B?djVGeGE5ejJnVllJdmtMYkZpNEdZRXhtZ0tFakhmc2F4K3VFZVUvd1A2TXpL?=
+ =?utf-8?B?K1FEUEJBSzZMYS9TQUJHb3g1Tmtsb0lKa2g2YUpvbDlPTWhYQkdwR0M2RjEz?=
+ =?utf-8?B?TWIrQis1Nk1OOW5Bek4raDNxZHBISDkwU21CWThzZ3RMd21WakJBbmdtaFpJ?=
+ =?utf-8?B?TkdDYkRSMXduVWFzTmdvWXcrZVNOTXJYVVhvZmpOK2xMSkEvbjJ4TmQvOFB3?=
+ =?utf-8?B?eWVYV0crWkxlZDdkVUJzdFI4OC9rSzMxNlNkMWZFb3pTM29vdFpFbFdYcWdQ?=
+ =?utf-8?B?ak5mRkdwL0ZiZHpzMmxDcWpRSWd0U29rL1owQUpVTmR4Y2Yxa1lGbytBc3Bh?=
+ =?utf-8?B?aytLS1d5VHJxQkZ2bGkzYnc2cGFINnBJMW5lMGtkdUM2a1RTN2s4RTUwNnU3?=
+ =?utf-8?B?VHBLYndNcjhPcHBqeFVFYU9GSTFZSmNQK3NSWXpYRklSQ0N5WCsrY005bXc0?=
+ =?utf-8?B?ZWcwblA3YmtqdUJTdlV2a1dRT0tuSU9Nbnljc1dOeHdpT1BWTS9CQTI3K0Ru?=
+ =?utf-8?B?REduVFd0ZTB1V3J2MTc0aW1DR0xYKzVld0xJRXFPR0FrS1VUY2I1cXUxZWhX?=
+ =?utf-8?B?NjFBYmlVQS9ybFVNQS9jZ0paQzFTakFjU1Bva250OG93ajNza1lzT0ZYR1BD?=
+ =?utf-8?B?bFZ6a0gvQWdpZWtPQm9SOUhMeHdFU1RVblc4WGFCcE1veWd2N0VpbFgwVElr?=
+ =?utf-8?B?MiszSGZINnFzT0RGTVNjcUtCYWM4bHp1aFpjNFpWakZUTDczZEpmWUpWMEhl?=
+ =?utf-8?B?OGxEZmxkYmV3UlNUS042UjhTa1Y4MFpZWFd5bEY0S2lEY3ZraWtXSTRWM0NU?=
+ =?utf-8?B?eC9UbGJ1V1RNdGVoMUxZbzBiMHdhZDlVaC96QUl3eUpZTlBNaE8vR1dNQjJw?=
+ =?utf-8?B?bFVJWDl5Yll4QXNwbFR4WmlxeEdnWGJMa0lCdXFtUGVyMEU3MFpucnhXQ1Bq?=
+ =?utf-8?B?YWVkaUZrcE5QN3NuZDVwWEJ0WHBOdWJNeFVHMDQzdGFoN2NEaDg4TEdENVFQ?=
+ =?utf-8?B?TTNCanZySzd6STc2SlFYNkQybXZMRnRRRHlWdnovSjFFWHp5M3VMQlZZOWtl?=
+ =?utf-8?Q?CEDD6njTVt3O+/dgWmU+VfxGaSif+4bpx6ws6+AmcT9j6?=
+X-MS-Exchange-AntiSpam-MessageData-1: iJKOrwVkV5wxaw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e714ae22-1a32-4e11-09a3-08df506cec60
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:08:06.3745
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RL8Z4DWQArkmDhaicyQPOYjyG/aLf+ky8foZ15UlRQoaoGQJ5yD6njWaTZHdtyLWwOc5l1Tvb8Xwa4q8gysy2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAEPR12MB181460
 
-On Fri, 13 Nov 2026 10:21:28 +0100,
-Joonho Lee via B4 Relay wrote:
-> 
-> From: Joonho Lee <mynameisjune111@gmail.com>
-> 
-> A linked prepare can finish one member before another member's driver
-> prepare or reset fails. Drivers that admit transfers after their own
-> prepare callback can then accept an ACK while the group action is still
-> incomplete.
-> 
-> Add an optional prepare_complete callback. After all sleeping prepare
-> and reset actions have succeeded, take the group and member PCM locks,
-> publish every PREPARED state, and notify opted-in drivers before
-> releasing those locks. Keep the buffer locks and access gates held
-> throughout the operation. A concurrent DROP observes the group before or
-> after this commit point.
-> 
-> On a driver error, notify only the attempted prefix, including the
-> failing member. On any revoked prepare, opted-in members in the affected
-> prefix or group return to SETUP. Preserve DISCONNECTED members and keep
-> SUSPENDED members suspended, but set both saved suspended-state fields
-> to SETUP so a later prepare can recover. Leave unreached members
-> untouched after a driver error. Preflight failures have no completion
-> callback. A successful driver action canceled by a terminal state
-> returns -ESTRPIPE or -EBADFD, respectively. A driver error keeps its
-> original return value. DISCONNECTED takes precedence when a linked group
-> contains both terminal states.
-> 
-> Do not generate a stop-timer event while closing prepare admission.
-> Ordinary legacy drivers keep their existing successful preparation and
-> pointer rebasing. The new callback runs with the group and member locks
-> held and must neither sleep nor acquire another PCM stream lock.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+From: John Hubbard <jhubbard@nvidia.com>
 
-Hmm, this can't be applied any longer, and I doubt whether we really
-need such a complex mechanism.  
+The two load-and-execute events of the r000 boot protocol arrive as GMC
+events, and the command ID of a GMC event names its kind. Nova-core has
+a handler for each of the two events, and no code that selects the
+handler from the command ID.
 
-If an application opens two streams and manipulate manually without
-linking, the same problem can be seen, no?
+Add a dispatcher that selects the handler from the command ID of a GMC
+event, decodes the payload of the event into the parameters of that
+handler, and rejects an event with any other command ID.
 
-I'd really like to avoid adding more complexity there.
+Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+[ecourtney: check MAILBOX0 and call `resume_gsp_rm()` here, for both events]
+[ecourtney: return EIO without resuming if MAILBOX0 != FLCN_OK]
+[ecourtney: move to `GspBootContext::handle_load_exec_event()`]
+[ecourtney: drop `bootloader` param, loaded in handler]
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+ drivers/gpu/nova-core/gsp/load_exec.rs | 93 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 90 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
+index 1eab4c00e4d3..a32b13c361ad 100644
+--- a/drivers/gpu/nova-core/gsp/load_exec.rs
++++ b/drivers/gpu/nova-core/gsp/load_exec.rs
+@@ -40,7 +40,11 @@
+         GenericBootloader, //
+     },
+     gsp::{
+-        cmdq::gmc::MessageFromGsp,
++        cmdq::gmc::{
++            GmcMessage,
++            MessageFromGsp, //
++        },
++        fw::GmcCommandId,
+         GspBootContext, //
+     },
+     sbuffer::SBufferIter, //
+@@ -49,6 +53,9 @@
+ /// DMEM virtual address value that means "no virtual address assigned".
+ const FLCN_DMEM_VA_INVALID: u32 = 0xffff_ffff;
+ 
++/// `MAILBOX0` value that means a falcon binary succeeded.
++const FLCN_OK: u32 = 0x00;
++
+ /// `MAILBOX0` value that means that a falcon binary has not started.
+ ///
+ /// A binary that reports its status through `MAILBOX0` replaces it.
+@@ -113,6 +120,88 @@ pub(super) fn resume_gsp_rm(
+ }
+ 
+ impl GspBootContext<'_, '_> {
++    /// Runs the handler of the load-and-execute event `event`.
++    ///
++    /// The command ID of `event` selects the handler, and the payload of `event`
++    /// holds the parameters of that handler. Each handler is followed by
++    /// [`resume_gsp_rm`], which receives `libos_dma_address` and
++    /// `bootloader_app_version`.
++    ///
++    /// # Errors
++    ///
++    /// - `EINVAL` if the command ID of `event` is not that of a load-and-execute
++    ///   event, or if the payload of `event` is shorter than the parameters of
++    ///   the handler.
++    /// - `EIO` if the binary did not start or reported a non-zero status in
++    ///   `MAILBOX0`.
++    ///
++    /// Errors from the handlers and from the resume of GSP-RM are propagated
++    /// as-is.
++    #[expect(dead_code)]
++    pub(super) fn handle_load_exec_event(
++        &self,
++        libos_dma_address: DmaAddress,
++        bootloader_app_version: u32,
++        event: &GmcMessage<'_>,
++    ) -> Result {
++        let dev = self.dev();
++        let command = event.header().command();
++        let (slice_1, slice_2) = event.payload();
++        let mut payload = SBufferIter::new_reader([slice_1, slice_2]);
++
++        let (id, result) = match command.id() {
++            Ok(id @ GmcCommandId::ExecGenericBootloader) => (
++                id,
++                GenericBootloaderParams::read(&mut payload)
++                    .and_then(|params| self.handle_generic_bootloader(&params)),
++            ),
++            Ok(id @ GmcCommandId::ExecHsBinary) => (
++                id,
++                HsBinaryParams::read(&mut payload)
++                    .and_then(|params| self.handle_hs_binary(&params)),
++            ),
++            _ => {
++                dev_err!(dev, "Not a load-and-execute event: {:?}\n", command);
++                return Err(EINVAL);
++            }
++        };
++
++        result
++            .and_then(|mbox0| match mbox0 {
++                FLCN_OK => {
++                    dev_dbg!(dev, "Binary of load-and-execute event {:?} succeeded\n", id);
++
++                    resume_gsp_rm(
++                        dev,
++                        self.gsp_falcon,
++                        self.sec2_falcon,
++                        libos_dma_address,
++                        bootloader_app_version,
++                    )
++                }
++                FLCN_ERR_BINARY_NOT_STARTED => {
++                    dev_err!(
++                        dev,
++                        "Binary of load-and-execute event {:?} did not start\n",
++                        id
++                    );
++                    Err(EIO)
++                }
++                err => {
++                    dev_err!(
++                        dev,
++                        "Binary of load-and-execute event {:?} failed with error {:#x}\n",
++                        id,
++                        err
++                    );
++                    Err(EIO)
++                }
++            })
++            .inspect_err(|e| {
++                dev_err!(dev, "Load-and-execute event {:?} failed: {:?}\n", id, e);
++            })
++    }
++
+     /// Waits until GSP-RM has suspended the RISC-V core, and then resets the GSP
+     /// falcon.
+     fn reset_gsp_falcon_after_suspend(&self) -> Result {
+@@ -157,7 +246,6 @@ fn reset_gsp_falcon_after_suspend(&self) -> Result {
+     ///
+     /// Errors from the reset of the GSP falcon and the DMA transfers are
+     /// propagated as-is.
+-    #[expect(dead_code)]
+     fn handle_hs_binary(&self, params: &HsBinaryParams) -> Result<u32> {
+         let dev = self.dev();
+         let gsp_falcon = self.gsp_falcon;
+@@ -210,7 +298,6 @@ fn handle_hs_binary(&self, params: &HsBinaryParams) -> Result<u32> {
+     ///
+     /// Errors from loading the bootloader, the reset of the GSP falcon, and the
+     /// run of the bootloader are propagated as-is.
+-    #[expect(dead_code)]
+     fn handle_generic_bootloader(&self, params: &GenericBootloaderParams) -> Result<u32> {
+         /// Expected size of the descriptor, in bytes.
+         const DMEM_DESC_SIZE: u32 = cv!(size_of::<BootloaderDmemDescV2>());
 
-thanks,
+-- 
+2.56.1
 
-Takashi
