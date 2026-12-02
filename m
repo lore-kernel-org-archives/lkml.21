@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190909;
-	b=rnnnha7onwoBI+nToFyoYYLBmV1zFEWcnnIdf/VmLoRuVnNc4rGieL0W74R/CQeRkLNo
-	 ZeD8nQSUt/HxoBJj8pDYDcpKTg6NE4dlFbyDZub2Ms/Am5KhgYOOug3mK805hAkSj7c9H
-	 mjgCLMPM+NcjtfHOpE81PvfS7lVBzd+eHGFaKzwSrAiTnlQvsG/vuAsad9bcVmeUjxMDN
-	 svN3BaETrCKkoAdSXzJhzfXnGugTSDiTEnqePKVJajWZJJXiw+Sujwhx6nlHbFeaNBXnO
-	 cjjahwk4h+WW4AS0sw1zlj/VJkgzWJcxdzooMav8PhYerA7+irwjmyKd11DJa+m0P6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190909;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796190912;
+	b=BvocbFFGaBrqM/BcRdfnmrZIja6+bV5TjtLld4WpVIpqIUVpHPJPLfLDsingIKKlM/Us
+	 PxwSkmop3a3tsGexZ9WAvdkfvtAQwoO6PXTZFypLgBYyXSZFjEVeOZobUjezKqnCmgYIC
+	 eQRuoYF2o04ITZroG/37B4pMHA2sABDiXQQM/F9WXvsIW0M4i95ErI/BETOk8ldniF63s
+	 kzwoCj5R0AZZ/dQ5C+a4dLuZ6goxE9FkFfI8hBRyUcjrMhlIdZ+QETvpABJJUkDem8iq5
+	 0xOknuIjGufvTf7OZPfd/UGfJ7OmTZTrlQvJzp7ptMiHznMTkspzFQb/Z2nL7iJdqvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-	b=jtbRB9Au+n7SbimyXDSKWdKAU8w9iZILAbxG+VQkVQZZEXrpmUeL1nYdjcWiieQZCR9i
-	 Gw27LgN32223PoVQawh/WyPYrmj1bWPVlgtcubvvFA6uYF5VINCMceXJMXZuDsyiTMhmL
-	 QQerVaJxDznLasbanGWIMsT4BfBBZZxRRsh9bO40yxK/cPdNltpANwJIiiTRWc1ghbkgx
-	 5GuZ4bwFQwOaNsSQiG9B567FieTiwjI1266XKJ3kaqvXqu40PauCQX0eQjJauByW+I0Rs
-	 T7sYlvRzHtHAtXutxSWSTWG7IFt36C5ewPVSQJtHZwmb+/yENO/vbO2xxfCu/vpwYZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uYewq2iR;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
+	b=oKtPYAAhwN9MPRNAXnG/OCiMbVXJOuHUTOSjY2VkGG2spOgdwB2ndGMIuWNI2LSfaICc
+	 tGP/OFtUp5Y2ssqOQOF2pq1ip42tRoLbnyS/BexCxlSS8rynbehwKfJHJl1H+X++dS3c+
+	 /wObOWg9g7QEck4d13UeLUPrNNbGsQo6vWmQiPzJikGQfsDBY5BRi6dW03UqHCIqpkL4K
+	 022kT/7KZoj8SI+1l53ptK6MWoiGXJOIpUmTg90DDYiaQ2kZFA05sfo3D9e3jEXw1iekr
+	 k2zyGVXBSxISxevkogVV0ZSJhjuJ3kYYl9/BKd8fZJY8DpE9iz1Xp5jwX1xtsva0HBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlQQzHZk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49230606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49230606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F6F606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F6F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=uYewq2iR
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-949589c1495so1134570485a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:55:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlQQzHZk
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso15019664a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:55:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796190910; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FPykLss6INC1T78olVbKWpimGpWKXLTkBv3nlZisXFkXKJ7wfVoZFVfMlP8F4l6bgB
+         65radT6s09MDXxkoCeyt731plR/S1fwUuKouSXwZizTXX9YcJjC6wTonrmwWrdoEfBy7
+         33Vhg6qS/TNws7whDDAs0ayHcItbZT6MIOs6LFUJ09oByDC2WdbGjzZFQU6JAdIFhBFT
+         Z1brL4GRfMGUB10n2NZXz+cyqJxpOxK/u3Zwm9z/wk2yL9nzUFQuk9oo7RyY7OWn5NjM
+         zyqKQ1uqaU1QMLmo8TXtPHiXdX6JUsSz+FoxdE+reDwjuovEmDTEx0PlxIYhFx0Ou3pG
+         haTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
+        fh=rtF5v+7cgPYQ/dEfpNs7zYlLSTPdWxTwtMQm0r34hBI=;
+        b=oKNl+SnxA2YCAjFz/hfymv0rWwvwtBnL7F12wdVYyr+iWPjIMaYc3Eb2hkqA7E/FAb
+         PguGzvAobiGFsJS38Lgx+FpEkSysd0PbEc2jwwdX5QHNuvAiYVxdK2gUHW1d5492OQjV
+         0YoyZEUYU9pKgTPBzAwP2GOz/KQQP2+Kh38uR6IxmvmLJfB+lWpTjsekk51gD5NqPbWl
+         H8l6+G/ZDeCm8Qwa7OKz2IYM0wBNbFPxV+kji0eK4VvZpJRdqCWUaA6e8prep29JRNHz
+         wJbveanOGxyqKmSaM2POGzAbs0tMc7qdfqYmUTK9bzLLI1p37yvQWJ80oqjNWEQYwkrq
+         oSYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796190907; x=1796795707; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-        b=uYewq2iRc4AIL6+a5cMFfAzjWNraBEyU1+k9JIgkQLaFDVXAR+LtNau48mnsLQmTTi
-         mnaX0k04YnAPR4OdOdAvC0vy8fij70ar9dZTSoAwmrACWUAehAvm1yQNHhndg6A6k85P
-         Iyml3CD2dDyc4Xr1lE2zK26KExAIqcuA+A0OOMH10eqmdNx59HQU8F5LTOuWSZBZg06k
-         OtuyxmV9S3/QanwGJpG2lRL26it1x8V1AzjgadfwSAA5gBaoSpFy+eM2jGb54v7lDX5V
-         VbqfwVUpo2qL3WYz1/TnNx74GKKe5zc4Kt1bcXmrSSe3sY/IiZ7151lmQT3jhF6/e1r8
-         Y9Mg==
+        d=gmail.com; s=20260707; t=1796190910; x=1796795710; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
+        b=XlQQzHZkm0ebKrl2VtplF/L6MyHmlfax78PiaXy11okT/Tjdb8JVQtFYwLEiaWsUva
+         RSVKh3AS9L4FzIao3zEUaBgLG3vVEZLE7s2ccvQy0ctEo6vkwGtc2iJTDDE3VmO7E5Tf
+         HDGq7iUoe057P1DQhyLIGm2jSByUt2tAf0psziGLjZHiqR1BfBR82BL2V1rJSAi4IXzf
+         fAiIQPhVmQfgMyMICpXk8dlzhcx58eBZNOJorVA02iMdPgmnOZE+/Vc2pgIl1nFzS3xy
+         pv63B+2x27TtXVpvRutsLlXmA9LGAc3GzsyoVqsvxAePF0DzAMOelY8arEVbVa0sH5Xj
+         +i4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796190907; x=1796795707;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796190910; x=1796795710;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h4VLsHrjHvKiOH4gJn8QoYhhEdUPahF7NNhS7tTRSvk=;
-        b=C+Gi7LmWPo93ehtfbzP+WIbFXlLLaxm0EnSVRNhLa6K3NBw2cToFJ84bCPFVLITOxR
-         IOP95FP3PWWreUj2qJ2KGobZpD7oq6gSR8XEI9wOoBtQhPNVirJHfehUsSIDpad76gdr
-         VMnbsrumUmITWpNCepGJv1/JqlinEjPX/8SFq3xZKs3/RvhnPV68UO8qvmSvqWIUfFzh
-         G6I6xGfi/QSppvucGOPhXycJbauNfR8rqsjome1KE0mvRsLZ+njHuu4x9fxk6hgG3G17
-         M2mBVkqoom+WJX3JgvqEYm9TRlb8bT6P9YtTYQu7qwzYfrXDYQ2rjaHi/YVHHqNAcmOr
-         ffzw==
-X-Forwarded-Encrypted: i=1; AL+hErFi77SHVdwYGwPN9Jg+4VitnP/DocQAiGX4UDJFJzIgC4gGgxwHVQYFnzMN5xDifCdUIa5zT4PoeKs0MBk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/q9xVOhtcPs/34ExYKNEPKtds1CikXxGyu864dcptAfSeVUcR
-	E0wBOeZp7xdkDLtA7JH+J3175xHFGOzt1ROINQSIQGKuIC+zGlDtnSG7urmcerGyk08=
-X-Gm-Gg: AZFdTZdqqHPfKdVL6eeR44GjXi8HpNWSmn4yKFw6m9ylSQA+t6tnDz0vBiF25ZnYFfT
-	7ErK5e18t/tDIJLQhTomWZruuJpcx9FTDtjrerI9H5nbfIlyQf9UxC4/o+P7Vek+DFR8d3vB8Yw
-	ayZ6dF+vZC6/Xh/+evtnNzWKU4Dj18S9ivrwIidW065J1/7ILKHlVoc3OWr7qFYEipdfwjHqKJY
-	bc+35dZp3hZymLhZuKN7cBkvMJGsc5drF0qcpt7DePklKQNtm/Q+AZsnFLuDLoYttXjTWMNivwq
-	15/TCXD5hdmsJif0Hc2ZbxncF5N2DfNQbil2QnjT1pkgTeHr1RH2gPMK4qQwiejUxiv5hPG6Umz
-	cEHfXgz4W59kJOurAd2qfXSOnMgtRG8Si3UOuWxl4EfG0Q/HcjUOyuMSYEJVQ/p+WLtS/IuckBU
-	BkWD3ohB+WBNG9fqQXsouy1RVbdvxVVnPTAWe2VSMJuDUIXbvYbkwvt+h5QLVrBsQwLuqwKp8AD
-	6UDPFy+y5ls1M3KIe6FDRtCxF35MGrsfBg7pdguu40QgHI9sPo4TQw6so4aYHVDBNNHOCULNaLh
-	XhLCn1pYLBWotv1EOOusjKntfgaa4EkFKPz11cm5XQnuM+cRRbr7iccRWKb1ALkqBnUjbRnOsDG
-	btRg1dSE=
-X-Received: by 2002:a05:620a:1a0e:b0:93f:5754:4eb6 with SMTP id af79cd13be357-949bab0dc04mr7318426585a.49.1796190907214;
-        Tue, 01 Dec 2026 21:55:07 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ad6dsm3012489485a.12.2026.12.01.21.55.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 21:55:06 -0800 (PST)
+        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
+        b=O20i9d1drqcS/YclHVU7uXl8Yjzi/Aunx3zirmCwxFhtKEQa+oqJ3xhV9M7CCYMno+
+         kSC2uCjOmG8EwzUSUkS2HSPZiWyt7T6cQeAU+JPnkm9AZn312QOtms/c+IfD2Xxz5CTa
+         cxgONYg5I5tl8DRgjh7yfg3udaYTdVQN/VTycJd+q2/R5llGz6sv7gs0JfLmd2FqeUNS
+         ndkUkMQIICxPmzT61Tzm+7y70I7LkevMa42EDyRb5+sx/5qcck5of1IlBqNXGSx/Q3z7
+         xrSp8Sbba7bjP8ruxLQ1HI3WlVYBOjADqK3yndf53EknkIjhtm7OTdF3twCQFYWsQ4Pp
+         EaIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMipNCVX7oZXbI20K9KbfGf6uX0AeHd5AUoWyRINObV3ngUOaqEI57jd3NVT9BOjh6JsW75NCe6sFgNdk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4a/h53tvvR0X2S9QFOhbSrJAU1Zwp8j4hJi1xcW2C9ONU/oo0
+	Exa6VPYb1zCDFcbS4j/Wf3pY0TfMwUSiFI8Q6/OBaX9LQ9oq9m397Xc6LTjnnRIdE6vZucZPf+5
+	nXtKZel4w6KpWlRZj18e5e0+cZTjqjow=
+X-Gm-Gg: AZFdTZfnvma2dBg6XEVA/YiHdHvXLawFb7U0jZx6nzTtQ6L5dJzApG8lcJrtsxhuw41
+	fJWzLELewQ/u23moOrzHOuPY4ztnxhjsFJcBqrKgQXJOH58z4hQsfdbMLprDLyL4JJg8t1QHP1R
+	EBcH/gEH+VX39sT/KJscJ9P2zkW5Yx5kEQAyMZylpy0QLhnR2OntX+BSEcdNRkQa6FxqmHZZjqQ
+	15cK67bZGBcgViFyKiz3swlSNI7vFO4SRs0yaoNyeyfpW0vtCWm8S0FiZcM0Jp6LLTfjK8miR1X
+	yKTzC1GhLAHqf6kyn3i50LMPbCTIbq6FTzyMrbDVyed90UWW3lR0k2U6+0WIC5AgRbB6SNZITvW
+	jA07hM14YVHWhH03diyLMV5TYIwpf3pVRim6V78FTQJtBqmxtDLPiveSGczZk6YA6AbtN9A==
+X-Received: by 2002:a05:6402:b81:b0:6bb:1309:f0b6 with SMTP id
+ 4fb4d7f45d1cf-6bb1309f175mr13729226a12.1.1796190910359; Tue, 01 Dec 2026
+ 21:55:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,125 +104,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed
- nodes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 00:55:04 -0500
-Message-Id: <179619090494.1767256.4287449844580326358.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+References: <20261130050729.893-2-juanagusnicco@gmail.com> <179610295120.3146.5772948202560480809@kernel.org>
+In-Reply-To: <179610295120.3146.5772948202560480809@kernel.org>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Date: Wed, 2 Dec 2026 00:54:58 -0500
+X-Gm-Features: Aa3M54pkRmsuKqrssoepdl1bp4tPO_AS6Ep1Ngoa0KaZS4ckgJow5tCMaH6CFk0
+Message-ID: <CACQ4Ach-_wy+JuekmYoWixNgSHbuJKmQjsOoA472GvGv0EFR-w@mail.gmail.com>
+Subject: Re: [PATCH net v2 1/3] udp: Keep the bound device on disconnect
+ unless connect() set it
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, willemb@google.com, 
+	willemdebruijn.kernel@gmail.com, dsahern@kernel.org, idosch@nvidia.com, 
+	shuah@kernel.org, tpluszz77@gmail.com, brauner@kernel.org, 
+	alice.kernel@fastmail.im, kylebot@openai.com, joe@dama.to, leitao@debian.org, 
+	xudu@redhat.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
-> by zero when racing with memory offlining. I managed to reproduce this
-> in a small VM with excessive set_mempolicy() calls while offlining
-> memory:
-> 
->   Oops: divide error: 0000 [#1] SMP
->   RIP: 0010:bitmap_fold+0x43/0x60
->   Call Trace:
->    ? mpol_relative_nodemask+0x26/0x40
->    ? mpol_set_nodemask+0x43/0x90
->    ? do_set_mempolicy+0x5e/0xe0
->    ? __x64_sys_set_mempolicy+0x6c/0x80
-> 
-> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
-> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
-> the result.
-> 
-> If memory offlining just cleared the task's only allowed node in N_MEMORY,
-> but cpuset did not update mems_allowed yet, the intersection is empty and
-> nodes_fold() divides by zero.
-> 
-> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
-> well.
-> 
-> Let's fix it by failing with -EINVAL early if there is no allowed node
-> with memory, just like ->create() would later fail for an empty nodemask.
-> 
-> The same division by zero was originally reported by syzkaller for
-> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
-> identified this path in mpol_set_nodemask() [3], but only the rebind
-> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
-> to effective_mems, not mems_allowed").
-> 
-> This has low urgency, as it is extremely unlikely to hit in practice.
-> 
-> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
-> Cc: stable@vger.kernel.org
-> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
-> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
-> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
-> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: update description and comment; add reproduction details ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> - [High] After the whole series, disconnect can still widen a
+> connect()-narrowed device back to 'all devices' with no conflict=E2=80=A6
 
-fwiw also reproduced finally
+Preexisting issue and already known. Maintainers can decide
+if they want it addressed as part of this series.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-
-while looking at the test, I wondered whether we could fix alot of these
-issues by figuring out how do all this work *BEFORE* dropping the node
-bit (N_MEMORY) and having people check something like node_has_memory()
-instead - but this seems like it'd be a pretty big lift.
-
-I've been learning that node_state[] walks race bigly with hotplug in
-non-obvious ways, and I don't like it.
-
--- 
-~Gregory
-
+On Tue, Dec 1, 2026 at 12:29=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] After the whole series, disconnect can still widen a
+>   connect()-narrowed device back to 'all devices' with no conflict=E2=80=
+=A6
+>
+> --
+>
+> udp: Keep the bound device on disconnect unless connect() set it
+>
+> When __ip6_datagram_connect() sets the device of a socket that had none,
+> this commit records that in sk_userlocks as SOCK_CONNECT_DEV.
+> __udp_disconnect() then clears sk_bound_dev_if only when that flag is set=
+.
+> IPv6 ping, raw and L2TP sockets now use a new ip6_datagram_disconnect(),
+> which takes the socket lock around __udp_disconnect().
+>
+> > diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
+> > index bdaae1b64d25a..36f79b098113b 100644
+> > --- a/net/l2tp/l2tp_ip6.c
+> > +++ b/net/l2tp/l2tp_ip6.c
+> > @@ -441,7 +441,7 @@ static int l2tp_ip6_disconnect(struct sock *sk, int=
+ flags)
+> >       if (sock_flag(sk, SOCK_ZAPPED))
+> >               return 0;
+> >
+> > -     return __udp_disconnect(sk, flags);
+> > +     return ip6_datagram_disconnect(sk, flags);
+> >  }
+>
+> [Severity: High]
+> Can L2TP/IPv6 sockets still be used for the takeover that the commit
+> message describes?
+>
+> This path clears a device set by connect() without a conflict check. That
+> is only safe if every bind conflict check ignores devices set by connect(=
+).
+> __l2tp_ip6_bind_lookup() still compares against the live device:
+>
+> net/l2tp/l2tp_ip6.c:__l2tp_ip6_bind_lookup() {
+>     ...
+>                 bound_dev_if =3D READ_ONCE(sk->sk_bound_dev_if);
+>                 if (bound_dev_if && dif && bound_dev_if !=3D dif)
+>                         continue;
+>     ...
+> }
+>
+> IPPROTO_L2TP sockets are SOCK_DGRAM, so CAP_NET_RAW is not needed. Could
+> an unprivileged user run this sequence?
+>
+> 1) Attacker A binds L2TP/IPv6 conn_id C with no device.
+>
+> 2) A connects to fe80::x with scope_id=3Deth0. The call chain
+>    l2tp_ip6_connect()->__ip6_datagram_connect()->ip6_datagram_connect_dev=
+()
+>    sets sk_bound_dev_if=3Deth0 and SOCK_CONNECT_DEV.
+>
+> 3) While A is connected, victim V calls SO_BINDTODEVICE(eth1) and binds
+>    conn_id C. l2tp_ip6_bind() calls __l2tp_ip6_bind_lookup() with
+>    dif=3Deth1. A is skipped because its live device is eth0, so V's bind
+>    succeeds.
+>
+> 4) A calls connect(AF_UNSPEC). The call chain
+>    l2tp_ip6_disconnect()->ip6_datagram_disconnect()->__udp_disconnect()
+>    sees SOCK_CONNECT_DEV and sets sk_bound_dev_if=3D0.
+>
+>    l2tp_ip6_unhash() only touches sk_node, so A stays in
+>    l2tp_ip6_bind_table. Without SOCK_BINDADDR_LOCK, inet_reset_saddr()
+>    also turns A's local address into a wildcard.
+>
+> 5) A connects to a non-scoped peer P. No device is set, and A moves to th=
+e
+>    head of the bind list. On receive, __l2tp_ip6_bind_lookup() then retur=
+ns
+>    A ahead of V for conn_id C traffic from P, on any device.
+>
+> A later commit in this series, "udp: Ignore a connect()-set device in the
+> bind conflict check", fixes the UDP side. It changes udp_lib_lport_inuse(=
+)
+> and udp_lib_lport_inuse2() to use udp_bound_dev_if(), which returns 0 for
+> a SOCK_CONNECT_DEV socket.
+>
+> I couldn't find a matching change to __l2tp_ip6_bind_lookup() anywhere in
+> the series. Should L2TP/IPv6 get the same treatment, given that this patc=
+h
+> moves it to the new disconnect behaviour?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261130050729.893-1-juanagusnicco%40gmail.com
