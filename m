@@ -1,64 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217818;
-	b=Wwo1E1jzb5y2rKkljghJTN/A1d0vKLrBWoeiSHuC/Js0iKaIdoxrtDO5Mt2/w1oUCrcg
-	 YPgRcc82cdFeEcxbjrJKbIaGUyhZtxXyiLqGOPc9FmUBm7mHnYTwWlqWgSES+Uz/zPaj7
-	 fVjkxeXRZ+K3KA4CwH6/PmRPmwrHDiRlMaLjuSN6ZIUGlwFi8QGzkZgqIL65nPinKygKL
-	 MpKVN7EyVaXfsmt7+7ra5FKR6tKEtudeX57Q+RRdmmvWraPHZXJwhnsoer6lXg3s09Oa0
-	 BICekhGiep1WgR1tdlueSQPPOgpG57jAsKp1CjyxSa0B1zEtRUvJxVku+VYaKMmsUYQ==
+	t=1796217826;
+	b=chlOjAJJL5R/J0uvhBRhEqFNxQxTiRV6M44Ia8KwGmadNuTqhipdqy6+XERsJ7MkYUaJ
+	 r9GagfV5KiiAv0YgthjufGkDC1KogiNTxjQGfTQlvTKYtLChdmNT8XBGTBleFJ73a5chO
+	 6VD2jF8+rn90ivDHtKVVJZrHXC+S/Eay8o97PCMz7hblzWvWIYLpD4sOQlaTYdGBjhCZa
+	 zOv4TXfNFZ+4/NnpCPiDUWzvuxdLv1tRAS9srZqbEeB6B8iIJ/SyLDMx8sqfB+nFtHxwX
+	 DpfmeuXiKp9WLfOiQCfEaBTT2CRmSUHzNv1lAHeRJzhMm+StjQDlP1DjqMYuJP1EQcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217818;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:Subject:Cc:From:To:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=B9NYOsHWNH2l3DBsJKQt+gk0eJJcg/tq/vZSodpfl+E=;
-	b=mrfIgO1Wwr3VbXiNT2eufQD8fXnIKVtGaI9ib7d5Fbo/32ccGG2QUTFB90vVAk9kLjRQ
-	 L5ADMpzi/nDPZ1Vq5Sc+TA+5JLafYwNxLU6zXzGzeMHyMi/pvt7yVLLJiCZmNeLgFQ2W3
-	 MeS1Ndbl1TostKkH0XwCAMhunE2uw4SnBk+c8cuWPDNqE4MxnuiBphVui8YMKgwZ3aiT1
-	 LTOGSG3Q5T9VeFTWMMX9ZdrVtSkb3pvomfpzaZY/BUP9CG9ffYXmXzXw9MMKPehk2T0xn
-	 Y9CYHLx+h5jSNSJ7KMns1eYCrz1mPcaya2C4Iqc0ZvyUIyb2UE/0tjSKxEnO/gImoUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
+	b=ozlIA92PJBMlsa+2Yc/NkzKSGocbOwNSnvuz1JsuW8y3aj7zwktB2MZHqgh/Z1pt8jUN
+	 hyVlNMhDEvnQTpnmTtER+KhQaKh0EbR04grM6SDh5eLTG8Tu6EFv+EFsZbhLa9kn0bXWv
+	 L3LHV2UWBs/AwMP2hxoaspSm4y4625Mr0h3RhDRFlep61kqahpuxtmgbBEjGhrmBcGglE
+	 DLPTDyyO+WilAtWKMZIn0/VsZCK3qDkua5Yux1gkEArvDhbQHbt1lFYVQ/lHIrJPCYDbS
+	 6tWsBlX6KTJKJb+A4odYMMlvGMk7O4OMtScb+jrH0y5Sz3sTZFvRkGxIVSg6KfS5q/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZI3k5SdV;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2f44UKh;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E187606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E187606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF08606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF08606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZI3k5SdV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796217816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B9NYOsHWNH2l3DBsJKQt+gk0eJJcg/tq/vZSodpfl+E=;
-	b=ZI3k5SdVXRD0jWYz56a7HOAyIRmqqfaj1E0ZfZPiBE9aSxjo7IyK1+xR2R78ZRZoYFIpfR
-	ux9LGzGsGnKzpIpEhUjc1Zjulbp2HNB9IFHvZrTQS9496aNrZkYTKtmuG+jlnLUR2amJkF
-	fZYt2dGbCJh39Ljio9YAd28POJWzH/g=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-607-sXo2NgWwMPCqqCKOXw_0qw-1; Wed,
- 2 Dec 2026 13:23:32 +0000
-X-MC-Unique: sXo2NgWwMPCqqCKOXw_0qw-1
-X-Mimecast-MFC-AGG-ID: sXo2NgWwMPCqqCKOXw_0qw_1796217810
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7935E191AAA0;
-	Wed,  2 Dec 2026 13:23:29 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6E1CD180157B;
-	Wed,  2 Dec 2026 13:23:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2f44UKh
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b59dfe466bso6485008c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:23:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796217825; x=1796822625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
+        b=Q2f44UKhIkPSRyap+CFrMH9WO2Ouq9NUNSq8m2olwzj5Alssa8zPKel2m5FCs+lDEh
+         oYq5zS0N69LNKY8OOKnU+OzTRXPx6uPFvg0m4+Wsl5YvXlaLpBdCOhiyCm8Fz3zcAh6M
+         53FEWj66mBlA+y63XZVPzUPrXO92rT0EDSr3SIMENMlKvWYwEpUd9mxEdn8iXiUw1G69
+         QnnKqbRBPcc1g19Um95j/yQlHamz9XlvxsxIUzupWg/L9CEuj5yq20mc5p7aHEAc3B4o
+         oFSLmbuLSAVFNtn5b/NwJ61umvvBHGeiZEaXxbog5TUHd1yqEvX+oMxCkBpnHwF0Yjz7
+         UtKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217825; x=1796822625;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
+        b=kO6n/SEsNxD0k+ElzNt+fJM52cbL91TUNG7ELVGrM5FpDOmu6WRT5uLXn8360qprhI
+         h9gsbU9YkZJZaUmvmsJVe968aKqomVzHYwib/gi8azPJZFeX/NpFS3UhcXFL/m9gzROO
+         U71M+f8DQgSXlIUpNDFYMM4nt6j4T9CbkdbHf5cQKbtCr/IkDzUn4to4cYSpgWAmxXT+
+         Qmw4JVshAF72jc5BkB7BmVD8k7h/6HHaidgHG9FhnGG9kRTdo/dbrLEq//4dpMfjmynU
+         0PY2EcLTLb9gzMXSh/ppp317u6aHi7AMiA+OkayqyBEQ+cesAZXq/jrc1NXHvmQztf14
+         zAfg==
+X-Forwarded-Encrypted: i=1; AL+hErGfNiLwXCQWHuNXC4Mv6lemon8352VF1BvVsRqQ8lknQaEyABYT0xNTTPkce0siD7BhfAJn1hk3O1kknbw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hV4hbs/9wkD51hgCDG77g3pr+G5QPc3gSFmbvaobD+PT4kuqq
+	3ooU2wJYnEePK6ol3ue1cNCgxfGVqKoe7g6ve5g/Oy2NlPt1xd+YLRng
+X-Gm-Gg: AZFdTZc6m3EkPXwGp5zDsqih98ap2+L/Nr3Db9UDndqsDw+WeLEy49de3xKggzCDPmC
+	A7ZV8OplG/YeIOuO3tPx7NClgQodaDkTGlHSP6GaAi0sRv0+D06swlvvYYdEBeNeOAvJL3/TJMY
+	RafycS/EVUGDphJ4fPaMCCbIB3hGmSXPnK4WgJeXOyOI74D9vq6vtTCmxPY0tYEac6byINpSBkO
+	d1xnEX05YkmIRjteRalENDd2uVTVE+viSR47Rn0fDmiUZpgFnOmj6a3GL8OrdLFiAPF6agrv8Nm
+	IrZJn69//QBSqIanVqrN+ZVqaGRcjgJGWRIDz+8cgdI4j56pi7uFgExWVuVePAAttfL5f2gziag
+	Mu8XbVwM1B5mUQYokr9yUm6eV1mu3dJwzxZBhWfd3dJ3psSBLYYtBe5uMdyN+zMugicxxFW5h5+
+	aj6Il1SPM+VEdcElAFCcFqNE/Q4IpXCIX65jFm5JwuUvfTZq1mSAqhHjSQFcO4As1JSLkAiRQer
+	nQgUikHT9A+t9K3oiVrT5M0SzcXN9GwnQqPbZYVJALWgHFiCVf95D977poWT3zxh/byywJL0Sh7
+	KoKgGXdsmLMS4hQihlHB5yfoc14ETWrDSVN5NmuKOVqUZDt/TDg+
+X-Received: by 2002:a05:701b:2091:10b0:1b2:366a:e7d1 with SMTP id a92af1059eb24-1b556912a4bmr43745538c88.32.1796217824984;
+        Wed, 02 Dec 2026 05:23:44 -0800 (PST)
+Received: from localhost.localdomain ([103.177.252.234])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm93292870c88.12.2026.12.02.05.23.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:23:44 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: cix-kernel-upstream@cixtech.com,
+	fugang.duan@cixtech.com,
+	gary.yang@cixtech.com,
+	perex@perex.cz,
+	tiwai@suse.de
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] ALSA: hda: cix-ipbloq: Fix shortname truncation warning
+Date: Wed,  2 Dec 2026 13:22:27 +0000
+Message-ID: <20261202132227.2781-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,101 +99,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=116d74ceea450751a471ecac27a553a5c3e1590a308a840c62748fbb9178;
- micalg=pgp-sha256; protocol="application/pgp-signature"
-Date: Wed, 02 Dec 2026 10:23:27 -0300
-Message-Id: <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
-Subject: Re: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
-Cc: <linux-integrity@vger.kernel.org>,
- <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- "Roberto Sassu" <roberto.sassu@huawei.com>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Roberto Sassu" <roberto.sassu@huaweicloud.com>, <zohar@linux.ibm.com>,
- <dmitry.kasatkin@gmail.com>, <eric.snowberg@oracle.com>,
- <paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
- <fabrice.derepas@canonical.com>
-References: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---116d74ceea450751a471ecac27a553a5c3e1590a308a840c62748fbb9178
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+The shortname truncation check uses '>' instead of '>='.
 
-On Wed Dec 2, 2026 at 7:57 AM -03, Roberto Sassu wrote:
-> From: Roberto Sassu <roberto.sassu@huawei.com>
->
-> ima_read_policy() reads the policy file with kernel_read_file_from_path()
-> and splits it into rules with strsep(). However, the buffer allocated by
-> kernel_read_file_from_path() is exactly the size of the file and is not
-> NUL-terminated. If the policy file does not end with a newline, strsep()
-> scans past the end of the buffer while looking for the next separator. If
-> the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
-> guard page and the kernel oopses.
->
-> To avoid the problem, reject the read policy if does not end with a newli=
-ne
-> or the NUL terminator.
->
-> Fixes: 7429b092811f ("ima: load policy using path")
-> Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
-> Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-1-=
-fabrice.derepas@canonical.com/
-> Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
-> Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
-> ---
->  security/integrity/ima/ima_fs.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/ima=
-_fs.c
-> index 2a0bca554316..872b2c31ca02 100644
-> --- a/security/integrity/ima/ima_fs.c
-> +++ b/security/integrity/ima/ima_fs.c
-> @@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
->  	rc =3D 0;
->
->  	datap =3D data;
-> +
-> +	if (size && datap[size - 1] !=3D '\n' && datap[size - 1] !=3D '\0') {
-> +		vfree(data);
-> +		return -EINVAL;
-> +	}
-> +
->  	while (size > 0 && (p =3D strsep(&datap, "\n"))) {
->  		pr_debug("rule: %s\n", p);
->  		rc =3D ima_parse_add_rule(p);
+When the source string length exactly matches the destination
+buffer size, strscpy() truncates the string, but the warning
+is not printed.
 
-May I suggest an addition to [1] about it? That's literally an invisible fa=
-ilure
-the user won't find out the reason easily.
+Use '>=' to correctly detect this truncation case.
 
-[1] https://github.com/linux-integrity/ima-doc
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ sound/hda/controllers/cix-ipbloq.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-
-Acked-by: Bruno Meneguele <bmeneg@redhat.com>
-
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
-
-
---116d74ceea450751a471ecac27a553a5c3e1590a308a840c62748fbb9178
-Content-Type: application/pgp-signature
-
------BEGIN PGP MESSAGE-----
-
-wsCpBAEBCABdBYJrEBvPCRBh1GQVH5GiQzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
-cy5vcGVucGdwanMub3JnnmQad2F+X3NeyXWrCh1xOhYhBHVqOp0252XWw5l7rWHU
-ZBUfkaJDAADHagf9FOWVcSNxpX9eQonaXy1MNAy0VzOI0+CtyvGNvq6URcahKf55
-UfOuZZ6NRNvy1n/kcP3nnLRQBhu4Hh1msq9/2Zt0jbZClxeyP+eOTGM2aG/h+DUN
-Fo8Yay4Rgh04v1HJmQV5IC6XxtAbgdOUZY5VQfgm7OtgP2l/RoHv9tdto3mfguZs
-9HpVwUo5Mp4xYnjw9/HcDiv4K/SrtlCVUwz81ZZvt/bQbknC3uCEtnTQPbh5/Fw6
-sIrfGaoXEANqpFmqVogN2WWvMLsQzY4bPz5ExQqsGamRHxH4+MIokujJUZcW0uqs
-9rFmK/P93ugJMtD/W4njC/paxpZ06jxAt0NGsA==
-=ckRv
------END PGP MESSAGE-----
---116d74ceea450751a471ecac27a553a5c3e1590a308a840c62748fbb9178--
+diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
+index f73d6216bce3..2deaba95591f 100644
+--- a/sound/hda/controllers/cix-ipbloq.c
++++ b/sound/hda/controllers/cix-ipbloq.c
+@@ -163,7 +163,7 @@ static int cix_ipbloq_hda_init(struct cix_ipbloq_hda *hda,
+ 	sname = of_get_property(pdev->dev.of_node, "model", NULL);
+ 	if (!sname)
+ 		sname = drv_name;
+-	if (strlen(sname) > sizeof(card->shortname))
++	if (strlen(sname) >= sizeof(card->shortname))
+ 		dev_dbg(card->dev, "truncating shortname for card\n");
+ 	strscpy(card->shortname, sname, sizeof(card->shortname));
+ 
+-- 
+2.55.0
 
