@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796239350;
-	b=HSdgOI7ImZLkMkqrtjJLTWDUtHm1A9CIRivekVc3HMJW/ZJ/0lQdV45JBLc2cEcjc2RD
-	 yaCce+uVpKko2z0Mp2t/4883r4P56aQSWZiGGqFBbuR2DNPM7uIxwS5MSACvdoDGKfxbh
-	 uYftI7WCKwbjfZu+TDRKzt3/tWnttBw0eEh7CoNDfFaouExz6mz1kCc5i+gEqYgzrw4NM
-	 6JBWAzrXJUs6+AhSskXvLSu3vv5AAnvZF2KxwDuLSrKvpUPRb4ZoSCc0/XFwnNTdIWGE6
-	 YGsS4Y9dkKsS04p5BHVyWdl9L+NJ1PwgyTPVMtP/09QMCFiSDmzOwZRSDAcUw6yPxoQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239350;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796239358;
+	b=5R0+ErFBfj5RI2C3bo0lQWbsMyYl8Jn56QV2PS4ug2rax0QtihpBJn36q1Kbef1X+CSk
+	 FltOlmoU80tZRpSBsb3knIRApuGGwi4jJ2WDMxNhFnEAhJCdZtjSWqWlYRob10anbyCpX
+	 +ES70zbNhtukTPqbkEd2w1LGByHkLAP7n/Q0Ekg7t4v/0jukcdn47NZOyIo1a4esRRu1c
+	 O3YKX8xo1vcYKPrOMfxvi920UbgceN/tes6camCVeoTZPTFnEg63pGUuF2V0CyRks3jY9
+	 ImpWJycgPDtMpRtLJ0pi/RmCZ4KIU4Jj73sEKNCbf1zZVHdMS3KZNVykIeQQJiEcI3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239358;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kWAfI+5KpODGWIdSWItNMWY3cttcBMmrzjVwwFRTwiM=;
-	b=Sib+obStq3mE7p1gT3Y5HiCliWRLSZPXlTdrWmbiKGyZ+ap5C7daKh4ZMBvOahg4a96K
-	 2mPAVvGO3q4kvy5GNLkaYgivScq0PnFlDOCSEh2BJiK57gkxDOts/bKjV4+0qAORNpBQy
-	 709O48H+LpixRf7GYVegzeSdY7IcCesQwkW1o4q7RM3RQPFEoGi9YVoM0wYVR8ka0kxVD
-	 F7331cl6d6oohrzngRPFRtB248WHchYCOEcrbVQemO6W5EYAuLrrqsa445ZKEVjXd+zwK
-	 hvN5RNoNIDqzE4lwfUnOcppNuQ7cjJIg14Na0rkkxfSXcd3+b0Iyz45wAwa8wxedSRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="aS/xnkH6";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MispOkKk6alsVJPAtU+W7GmvfL19Z2+kjMJwfjwU46c=;
+	b=ZVMbrQ3YKAZSoA+QRFS2YYacRAI+uM7CJipFZ3Epi8UnhZEwHUFJtPU6KRsn0sCU31bm
+	 3fWfHVKyFfzj/9zUk88mXUcscLvt5MmDHFfsWljOwatpNNpSH1Ak6VBw7ywXmWIJ5Fvzw
+	 O4ZM4c0aCVRltsZWP8oEAZ7dSK2K6Do39URw2/MzNZE8gmhgTieSLiW7SwNGA5ttQM59r
+	 SktC5OPDJvaHnqOUflZ6yX2upuvkTn2E8bE60bg8HCLM2hiOLIqhnOi7U4+I7/8gxc8s7
+	 ftwfryuRJ8rkLsyanqkKcrzRzdHQAF8de3nM9u5i5uXZwyqJfV6C9nDB3p6l9yEQysw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jUxRHkMF;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFB6606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAFB6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDE1606A332
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BDE1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aS/xnkH6
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so9527813f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:22:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796239348; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bk4WyCQ26Ld04Ie6iElX8gyG+i2ByBNnh8BZRXnVsaqzjKCQkCaUssazAhki0NG4iX
-         KUhfg5wJYmqmYMxVZlko2IoPvZ8OVwQI8Dx04LIM0KlRm26UP0yR7azkiy+jYQNIw52w
-         BHxUZrvmNFK/wrL7J+O4FgfoHuB2gKrrDOfuwjCNZD9tqcmmToz14YK5f2oWwyDzrnqy
-         s2ODIrJoA/hHq0fV9Q1czR5O27UgP935L6g9Dt8Q0sQLdiYSkeJesDtyqq9db0IWrhVV
-         2ypqRpV7xxihZYYO4aGbHwuM8DujmkYzCDDLQfOrcxw+//mxYdDytPA98S373IzVAJyB
-         uw6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kWAfI+5KpODGWIdSWItNMWY3cttcBMmrzjVwwFRTwiM=;
-        fh=0tzn+mPq8TCvwCJ5Mr8TqhGmp3xsN7fUcil09GfFVIk=;
-        b=Kj1HJh52iqApx1WvpJ4h801G7LkFYd9g3s0d+QRWznzyIKiYc+veXnbHyor0quAYYw
-         /t8LLa92Obx+lhiJQw9qZ+i0ddS2FSWOosIE3tvgaLrXVkBwN6ug5ELOVONpbv60JZCH
-         tHXAW5RRouAL8QdVnYZmrt4SlMr6TDD2oLXjog/LZVGLWgG1Ismv1wKhN1V7m0h1qhqy
-         6SgeXECcLycokUKtwweF4/hWahH/waZYY9oLQ1Xw5hTCvPgb0y3bv4eH4R9aWBku1RU/
-         SckUFkxh87zcynlOiJ5GOOv5M/c1x2hnGOdSXI/xXJ1GCILXikOlOtpqgYFoByMT1CKr
-         IkYw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=jUxRHkMF
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55ade1de0b4so150059281cf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796239348; x=1796844148; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kWAfI+5KpODGWIdSWItNMWY3cttcBMmrzjVwwFRTwiM=;
-        b=aS/xnkH6Hv2V32pwSNkfNB33jqbXc6o1fdn2SkZ9kgMyWebV36J+A6NxPXjoDTP4eH
-         BmgRjNQUOaOI53gBWzY/Yh7ydI7/6dXST8MojgHdqsNMD3GQhQ2DNAmrXr9tTAOcrXtG
-         vXRliNTEXP411/Krx2kZk03JkJhWAa6hk6snW/mfNyw8iw7TFvsC3iJHjGNzsG8hnCfe
-         yIfD1gL4JJ61ERHj4xZ54+fI2FF8QiSRT+uWEr/bCMbgk4+Fl+uzzhuHbo9sDo0Pz4Cj
-         kOMfH+Zfh3j+OsdF6YLJhE37cY0FSrAkTlf5iFYmWSy1a+Bx8ymzwFcfCCD8l7upxyZu
-         R3uw==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796239357; x=1796844157; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MispOkKk6alsVJPAtU+W7GmvfL19Z2+kjMJwfjwU46c=;
+        b=jUxRHkMFwDKRV7unRFTs6d0dkfFvm3+Dsenvo8JCW4jXjbEJ7t/GhEa4lYNLGmlY1M
+         UT3yDZnavIHkQC1tfvXfxACP50b/tOwqSsm2zAJKVsmy+CIR25foJcJ+H9+tgTvDxl0y
+         mA5bYliOhrAtjiMfrJbI1ADx6sgzGQckDjp0YLo6TlTRmpJrzJkK6mgcYtFd56Ya8M26
+         3Itd8XbE3RhqpGhlIKVLryv2Lk6knqa8/zAhqcpNy8g8LDPHTbpfhctg0RzYal5aZ5dP
+         6LTCTiSE2ZzrpgF8K3iJKZ12goBrU1p/00NX7jjmGJYRG5YXxC6Qg4Ur0+bSJGfehC6V
+         k/7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796239348; x=1796844148;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kWAfI+5KpODGWIdSWItNMWY3cttcBMmrzjVwwFRTwiM=;
-        b=suzzH+kaRnCyOzrvzmi+to5kTvhbXcho3jjP4z3XiBxf69acDZydfZ8j8acq5lXAXR
-         6LFpWQRIn+8pw95CEJQa/NKjQiBiJG6hDmZQXh5mr1C7zlAE9+LtuSKdT5jwZW1cDck2
-         Ks7rz8ndPwCjrGKnweCFreqZ7P+wxz7mmAJLHSNfXmmyDDLRJFrlH6fXrYIv94arqFVd
-         7nTC3HxbJg9fjZGHSMXQ1yENETI2Ck2mxmlTjyG7YMo6x2emeXVfV7y2oY3vzohbCW9P
-         2ueoUR6UOALrLCZpL6rYOgjUv0128cu5Qp3N35O7aDGXdP20f1t3m0dBEEdgngRceUwv
-         piaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGRDWYtNMpRNGv7vj9pZ1YCq9P+eujPhmg3YpTrJO6+bT4A87SKsU77g6pK5uC6meJHEsYgZd+5eIqIypM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zi1WMH3422I19Izp+c60SzbHWN3yC8MbeVbBIsMvA7I4933aQ
-	IIEI9Lmt5A1sDQ2ciB94TfhFk74KALkwSG/fdAAZgjrJ4wm6ea7RURwnwYfYpmuTzEXL4kjAaZW
-	g4TsEViplMUkjIMuFDNz2+BctLcYUPJuBGltVfss=
-X-Gm-Gg: AZFdTZc48xy35bqJXvav3YZsahl2ByLUIuoXmDjQ07RnIkRuHYxbmqE64zBsowhWC3F
-	cClgJNARvGYEWCOLGhilJFRnBHYYLdoaMfrM21su4gYlEOXShfyhHl5otQkbEz3Ltq62SVD4R2i
-	KgIAdVpzUzTVZlaYZQnmSz+QsRwvguc4/gRQlxKzKanj+45q8CY5pKEZJTv33bYED/poDVgdzbz
-	UlT78ZfosD2o/VjnktWSya6RoRjwAicWiUnAou0mYT0PjoSIOhTtKNQmYo+37hcy/haGhQQRqL6
-	mwiXx1uzyhsT7N/shOa7Gs1480/bqpBrheMU0WJP/KAItY+ns+qyhQhvnWuroJqaDwUCi0U+trv
-	hgrSh6PyzS1sIjp37++z0IRm9jjVW+PK0SlbmY3T3gui9hpTZmfEiI5uyT5H5EaIdyoNNzaJodJ
-	legc+6f35ruTc9xYfLJ+gnsQtXfvSN/2y2UT93c2bbuF8G0z4Ks7t41jVqomiRBJNsGVixh475P
-	u6/1XOFgfSJcYPWjqlMHq3BSsFd2NQ3CwI+n0Kv0JWURFi6xDRNWhE=
-X-Received: by 2002:a05:6000:2088:b0:4ce:31be:15d with SMTP id
- ffacd0b85a97d-4ce31be0e38mr2642823f8f.11.1796239347732; Wed, 02 Dec 2026
- 11:22:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796239357; x=1796844157;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MispOkKk6alsVJPAtU+W7GmvfL19Z2+kjMJwfjwU46c=;
+        b=zBAoWh0au2FdOVkIWHTZf54v+itaflrhDr8FXTzozhOZWZEFmYTok8oOxqJX2wOKHv
+         Alxuo9WsFOfdFXOWtX68KLdskplI6Bhzw6ozSQw/la0AEFYaAc4Rn+QwbqUgvU1YtmBq
+         uDgFqssipnct42kinJ5PJzcUZ1XoWvYsRgvbWzQU/fS8bwpScdN/je6mmhRv4+ITxMnc
+         GPbYiZChPCyjkKRx4RXaZomZhQ5yqk1fuHea3SeQDGoDM0BT6gjnX0SJCTWy12G0znOf
+         6xSXmc6gAFLRKiiEkpvXFF5xKQMXcY0LsJ7S/cdfs9jbTdTc6+pEePNwIxgIONaIgoKz
+         ibhw==
+X-Forwarded-Encrypted: i=1; AL+hErGlUcM/7HI5Gs5Tyt9QGkPGB0am8sxqpSbzwFI+R5H/rUS4dk47DEwTEmdKFHpEOBDta6xDL6slNOvuiXM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+X3g/qy7Z8i8ZZuObt87V3vTz6OCk8mR2ddh79W1RCnNeGWqZ6
+	AcIkBtfA6/qJZnsyGZbwsCX2wzRYssQCOSA0o934Hon1zdhZfR7SaqdAUEnJu72FLxQ=
+X-Gm-Gg: AZFdTZdm16IHATXrsVrR2OLgi697hjrh95DHlsEOM/Lh1r2bBb/VoRqtBYhaljlsWRG
+	m8RTu+CkgpEGlcMGDX9eFpcxrIXQME56Sf6Ap39215NfdzalOFGw25OA7TvAsHAnnpanezp5gsR
+	sh/aPAe/pygidxZZIWY2okNEKMrwcxbyecIh5hRM6NcLOntFaHqM7TMfWoOz00yj9i/6B8cUMl9
+	UQJxW+BBnNvon7D85PP22ZTzN2takZP7UEcgQFgTZyACZBn7Ux0jG+xGho3IVQQ2i81uulD2i7N
+	RE0/PbXyVu3mmTp48NqcDqNxTHBY7VJKZB4LllbJr2Xs24RxIEXqngr7l1A5W6//ib5AkWc0ADc
+	Uom6oGBdLeBPAB2Sk+kbiMhDKh/NnWN8TxRqwXShfu2Rox0utCxcFCrexaxGLbDGobehYmPJTVC
+	TWliCqh2Zl/qgXOaHVBHGVY76q1kQZHQzDI7VB4oM20fiFRR9nig8GsyAYM9QjFGpDhTDlW4I0a
+	c26CvMZb3RvYeIMPaOT7Hc35Fjm1f8AvsONAuVaw+s9Q8wVWGpydGT1fuVviDe+dqHIK9yX+L7v
+	mWLsCFsGISRH0SNQjmiQUaPsa1375JPQ4ypdglYp6kf+VIG2r75nxFLE8KNDt0AfcXvy1yHdwcq
+	4
+X-Received: by 2002:a05:622a:4e95:b0:55c:cdb4:9e73 with SMTP id d75a77b69052e-55d76ae8368mr717098631cf.48.1796239357272;
+        Wed, 02 Dec 2026 11:22:37 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm358780376d6.37.2026.12.02.11.22.36
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 11:22:37 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] nvme: requeue keep-alive work when a Keep Alive fails
+Date: Wed,  2 Dec 2026 14:22:36 -0500
+Message-ID: <20261202192236.88068-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,48 +98,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201061304.2825419-6-wusamuel@google.com> <20261201061304.2825419-9-wusamuel@google.com>
-In-Reply-To: <20261201061304.2825419-9-wusamuel@google.com>
-From: John Stultz <jstultz@google.com>
-Date: Wed, 2 Dec 2026 11:22:16 -0800
-X-Gm-Features: Aa3M54qy4qq_JRKqBQpBSKDttXVYTH6m5CCZmRn1Lvfr1302PorT0TjtW_2ftc4
-Message-ID: <CANDhNCoGHrVJrURRPv4A-4v6PDU3UrQ+M=xPH3_UusN_x75jsw@mail.gmail.com>
-Subject: Re: [PATCH 3/4] alarmtimer: Reject imminent-alarm suspend in PM_SUSPEND_PREPARE
-To: Samuel Wu <wusamuel@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, linux-pm@vger.kernel.org, rafael@kernel.org, 
-	kernel-team@android.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 10:13=E2=80=AFPM Samuel Wu <wusamuel@google.com> wr=
-ote:
->
-> The imminent alarm check is in the device suspend stage, which occurs aft=
-er
-> freezing tasks, preparing devices, and suspend devices. For a suspend
-> attempt aborted by an imminent alarm, the kernel goes through a relativel=
-y
-> expensive operation of processing several suspend stages and then unwindi=
-ng
-> those same operations.
->
-> Register a PM notifier to check for imminent alarm earlier in the suspend
-> sequence, at the PM_SUSPEND_PREPARE stage of suspend. This earlier immine=
-nt
-> alarm check reduces redundant work such as freeze, prepare, and thaw.
->
-> This significantly drops imminent-alarm suspend abort time:
-> - ~220 ms to ~20 ms on Pixel 9 (v7.3)
-> - ~90 ms to ~0.1 ms on Pixel Watch (v6.12)
->
-> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
-> Signed-off-by: Samuel Wu <wusamuel@google.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-I know this issue has been lingering for a long time, so thanks for revivin=
-g it!
+When a Keep Alive fails, nvme_keep_alive_end_io() returns without
+queueing ka_work again, so no more Keep Alives get sent and the target's
+keep-alive timer expires even though the controller is still LIVE. Fix
+this by requeueing ka_work in LIVE with nvme_queue_keep_alive_work(), so
+a failed Keep Alive gets retried after the normal delay.
 
-Acked-by: John Stultz <jstultz@google.com>
+Fixes: 038bd4cb6766 ("nvme: add keep-alive support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: requeue only in LIVE, with the normal delay, after Sashiko's review
+of v1. A failed Keep Alive in CONNECTING still stops keep-alive, as it
+does today.
+v1: https://lore.kernel.org/r/20261202163728.48705-1-bugs@stellman-greene.com
 
-thanks
--john
+Tested on mainline 19cc08c1a6a6 in arm64 QEMU with KASAN over NVMe/TCP
+loopback with a test-only nvmet error: before the fix the target's
+keep-alive timer expired, and with it another Keep Alive arrived first.
+
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook) running Claude
+Opus 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
+
+A reproducer is available on request.
+
+ drivers/nvme/host/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index f43582e5f6c4..58bae0e85a01 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -1387,6 +1387,8 @@ static enum rq_end_io_ret nvme_keep_alive_end_io(struct request *rq,
+ 		dev_err(ctrl->device,
+ 			"failed nvme_keep_alive_end_io error=%d\n",
+ 				status);
++		if (state == NVME_CTRL_LIVE)
++			nvme_queue_keep_alive_work(ctrl);
+ 		return RQ_END_IO_NONE;
+ 	}
+ 
+-- 
+2.53.0
+
