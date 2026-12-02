@@ -1,184 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211840;
-	b=yBwxmeFKVYE1MpsghCqAgDSEa7cesn4SDUuk/4TeJ/Ye1O8LYh4qOI4JhbbgolKHlrH8
-	 XIUpXU1Zo9iWUI6r7U/pntm1eU6gqwHSMn8iP9r5hTu8Yx2snl+mIIEn4t5RuDFOPnXUu
-	 VWB8MeWsvGngqtbdY3JflHKNBh1uEkXGeam7QzAw7H79x+tAvTNptUquyd48GRPLukXgS
-	 IXF+xma3EjYHyD7JOtmUZb4HA+nbes6mnJwXwunf3+BqKMfhunUO2chc+eJLSbRLQCp3r
-	 wqR4xtSBirSPvOH1MvLP1mSDgJawOJPdLabzLQauCySpLARfKMh103Snsu7L3TX0WHA==
+	t=1796211847;
+	b=EOsRddkah/U/rfOgmHfB05S0tImPduCQuc/h7uq2Vcakv91FiiKVT+YxRA18xgcpozqT
+	 twmSWCEAcMsOGVBmisHLqDmEO1Y0Fu8wgBddXiyXw0H5zpG8GxBgIP3uX3hR1JUVRXCTa
+	 8IP1g2QctJj2gTiaqZbXALoTFZ45W/KFtBX0lN3YYYzWz+wC+5KWz6q/wx5K/rEz5xqKS
+	 A1AFfsGqW3TNQTVjal/F2QxW3HHJqNUys8JhER0+pW+qFDr+pj681IMeT1YD7TGiZRlft
+	 QfYxKgN12Hic3koCb8Q+fqkjcpJ/5AC3r4O+m8UZ6AvU3FcN+XbZtfCQ4lvoK3MP3/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211840;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211847;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=;
-	b=CpePxn+qZkE6Dyee6HjSgHc5lGw70p9lvUZjb3umjcmt/iL+tRLKIT77Hk6/5SUcxfLG
-	 cYc5G2LDqzu3gqdN1Uo6F6GkWQ8VnPxA7Ns5lXJYqh5te89bNbgk4ZSgDctMWdMLnzUlB
-	 oV+FymByXfBdi4xt1uJxsYdTAt0MwV78tfQIx81Mj/NVUjNHQP4UKOTqno+J0PY0LAYbu
-	 6tSCWLNBn2QsuXUZdYc4PN6lS+OSzyglROVrMu3pPV1lc+OZf4NQW9J0pkWE1GacPGG5I
-	 zTlDfz86hWp6VsUyg9DUjrGlTa+AlglGJ60IliUf4A4djthnZlgPPR6XG/mOBRaeQIA==
+	 X-Proofpoint-Spam-Reason;
+	bh=v6lSwX5sBVpMFB3kl5Vbg+kzedzfpoeT6xK0Hlah1xI=;
+	b=JH977/QK2RJ2kHZH/RiTu6dq9Cvh2o1kKFliGocwRffLnVwEoKWgAj9UFTtaHpUummmH
+	 aWlgK0as3POUvkdgWSzbWtsKVw4uSWaXKvzy8p/HTEv2SMVPiyJzZmrne/dvDOobdT+4L
+	 VjV5S0jsv8YYWFWZr93w4g/QVYfF7c58H5yVnv3yQAQjsa0BT/DyxjZH83dBV3ua2lkD8
+	 DKAmkWxrESkYOYiVnxJ1vyarHXAyaql5PVsbDs8B+j8aDmMjI3zF/HzF8d2kyi1/HfBk4
+	 BB3DixWb9kYJFK85flBeENPPrKX2LNZrIrKCQn4FPWgQP4mE4qyLnoNhPrgtbyf98mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=WPGXfCMe;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=vc7SeTWK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=f1Xfzi9J;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=eznlgWcX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
+Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA0E606A31A;
-	Wed,  2 Dec 2026 11:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA0E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7CB606A323;
+	Wed,  2 Dec 2026 11:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF7CB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=WPGXfCMe;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=vc7SeTWK
-Received: from pps.filterd (m0375854.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27lV4u3551190;
-	Wed, 2 Dec 2026 06:43:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=; b=WPGXfCM
-	e+Y3w/CW/Q5HJgw6E2jp9S7afigElQpXQMK/AkM1tlSEIVGX781AneNFv5RH8gg1
-	t8U+cY+BLIuMogxfIR1Nivm9rHK2VlNLoUCSmYbNIfh6qHd8rUBMP0Sbbzs6QWkz
-	kVz+8KYpjImHC48e0/B2DRqZaFirrIe4eP6NFK+kIUM3JVMEp4bfQG39kAUcyMI9
-	IgXw6aiBcWoM4gDTxOnbjB6NpDxyb5GJi7C1WxBi5F31ARNU1MZScxyR5wmGVtD3
-	zBWedjD42eM0AVq+dkH0XyYcgeS4bf31pVhyTWm6HUeDRBgO0Sn6NNC6ajsyMTlf
-	dkcNyVsVIbQH2Xw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=OTzi1
-	Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=; b=vc7SeTWKi/Anj4GPq1C6q
-	3pq6whCWTV0bpZZx6fsh+GtgLEsn/V1UOHTvuVwlU/BtMfsKu+Himk3y+y4dsdOd
-	dKTU6IWkxNkWLR6ow18dWnAYOSPfSZj8GddJyIcOf5R7ZEE7QxbPwd14kh84mK8e
-	SAlIcFUBKyPVA2vVA6SlgfelRCm4L6GJJUIYP5ZxRW9Q51g/X+VA3pP+FO468cE/
-	Gjadg2ZMuSTbDwHNaoXuuOYaH8xstfuj5QgvgQNbbwRIUoBfw28UKEzF65i8anLu
-	OhfmEHLIIn3mqXfzoSCXLpuShMnXG7Xv82AiQSTwhnr63IxD1SL1GuGIIzRkHFC2
-	w==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010003.outbound.protection.outlook.com [52.101.56.3])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4j9y6rdj74-2
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=f1Xfzi9J;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=eznlgWcX
+Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
+	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B29C522151092;
+	Wed, 2 Dec 2026 05:43:52 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PODMain02222019; bh=v6lSwX5sBVpMFB3k
+	l5Vbg+kzedzfpoeT6xK0Hlah1xI=; b=f1Xfzi9JZj0G1iJVGCkXDS6VXaDUeSWd
+	6nvMnpbq5SDHHNZr5npk781VLayZpuYyjrNYXrwQEUWHyWkRUTmmgCRL9ISic/02
+	nPhMWST9kpi99S8QpDyT2+RMgkhQBjc46Nrvh4m7FyKfL7nwCYQB1Z3ssS1NDut3
+	Uca1+Pk83g4GCPLRcqKLchP0daEFuY4xOmFwAqrTiNxgBGFLWDDhG5DnDPlNufev
+	cjzPS+lQT66f8tZm+xJMVh15mQGAZuFAT0hXRbVliGUtiRuz1oH1vIpn84vdjf1t
+	qha92L/Ae/jojJfIvry0JOjnG3SY0wnVUcr+11geB57d9hKKfNL0zA==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11021132.outbound.protection.outlook.com [52.101.57.132])
+	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fgs5k-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 06:43:37 -0500 (EST)
+	Wed, 02 Dec 2026 05:43:52 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AsIMcJIOXzbJUuX83v2+zLMc5sDArExG4C74mKM+473gr+vBhpLA04MKAQiA2ffMKN11p9h8rMj56U37dVqWY8DGvERwzvNi9drhUod3jox+6Bxc04RyaPMnX6VJY7K62YwUZYU6b4TJCwZmgVBhr2mjtt/fQfUAPiDzuu3n6AH0HciCsKx0A5lz46MWL+myjPbFRxqBW9la4RcsSS02yI+y2gdufgDgPZ7tobUEM/0Rupl61ICXZqF68778tzHna3NHO4OBRgTSSrcYSnxKyZ2fzjhnEBjPqnQQEMaaaOwu3+4cYL2ncALmT+pZih737QGtvOWI/xpaMBn32N+NKQ==
+ b=F3Ou5uT6rNLm4OHdeRzPjA2aOyBk2y9Ao6ec1YGot42Ya8R7SGW+O6JwfQ1HsH0zumjufvtUxQKZ/UcG+0D7ce1LHCajlUDlc+4MWrwPWQTEFHCI78oQP0eICn27cILkTZVcvmaklVYui+DpdEI55kiGnMJm6ADhGht3ndrEnr03VzgSBxoUUrjqKs/xV/LKZ9xyDmgpPEHQEhd3PZ4VXu+vAELU/yC6dGLYJPlqgTqWk2c7eHEO2nUUvX2qTSmQuu4iCkQ3+SOu83SGHnPIcVALC5Ue5fNRg0dehzxSVE+aeHHh+tJ12u8bTSyz0+7FY/0g/GCZfhZjSkP3wLaTbA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OTzi1Va6VBuTvNhJzTsczwEv+5K0GoFr0+BfFFOVMvI=;
- b=jv075XG2LfHU6EPcxmdk5SWuoiLRXFEkro/rjO+5+DLFXHPzfYA1hMk0dpF5ZzxxwhZGoePBvlauWYqNglsYHYEp9xCREN+U65co3xHIIfb7fCeb9knmGAlrMDSEBHJtxrMyPm0krovfmt7NFvMGZiixhnK2ykvtLmgokRRdkKEu5DnEFvEXknBwUhv7ro+P06coiVKxCGXBdi71d2mYmcoBq0G51ynFl3EtR5UH1ehY8vVTMfLWUmTkGfmq7+7SygLitnq8+/AU0zc8+Qo3ODqQ0XMl0l1oSmRj/tip6oozavucQ4cCKJ7t9eOFqjh5FbgmtuAyAMH6t/BGYFWyIA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Received: from LV9PR03MB8414.namprd03.prod.outlook.com (2603:10b6:408:367::23)
- by SA0PR03MB5466.namprd03.prod.outlook.com (2603:10b6:806:c0::10) with
+ bh=v6lSwX5sBVpMFB3kl5Vbg+kzedzfpoeT6xK0Hlah1xI=;
+ b=L9gOg2+dOEsOygJwoJnDd5qUWWxvPO7iXBdRuJz4ckdo1Czci9V5khj/pBuN8Q60l7YiRkLZh/kEkpVyjcLqEHkHyXyqPuCK5dLV9NS3f9EnZjoKB/UAmds2SoGUD9EhsrXB7sIeUrhxiGWYvx38CPcM/okod/C6hPf2acwiVcA49pg82JdmRA+r1StSda9QcqfdmiHRbRNB/Ljdz5YGaQPefz4UxsPZaBW+6Ap+YjUS0IxwXOCHXwBSnOQ4ganc3rx5IFbXS9zUXEox1Gua2c+FjPjW12Ozv1ycEroEWerbOVRYNYQS+sMCU/vWA1mPMqYrlK5jJr4HiJJY0K/DPw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=cirrus.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=v6lSwX5sBVpMFB3kl5Vbg+kzedzfpoeT6xK0Hlah1xI=;
+ b=eznlgWcX5Dbdeqo6WKrO2fCXpZDbIZAOhNDkxJwM93yvHnVbh+8ffquj/UVmBETnDlnIPC7XSHtKykJChdF7U8HOu/+yr9E+/xO257YBxYfVRTDTvCcKT1MuQByU4kfM0U1nWzRkw9CAKw2XVlvCA49+y9iDOs7gagPTxWgMLuM=
+Received: from BLAPR05CA0020.namprd05.prod.outlook.com (2603:10b6:208:36e::23)
+ by SA0PR19MB4572.namprd19.prod.outlook.com (2603:10b6:806:b9::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 11:43:34 +0000
-Received: from LV9PR03MB8414.namprd03.prod.outlook.com
- ([fe80::d661:7c16:d052:cc81]) by LV9PR03MB8414.namprd03.prod.outlook.com
- ([fe80::d661:7c16:d052:cc81%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 11:43:33 +0000
-From: "Sabau, Radu bogdan" <radu.sabau@analog.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-        Radu Sabau via B4 Relay
-	<devnull+radu.sabau.analog.com@kernel.org>
-CC: "Sa, Nuno" <Nuno.Sa@analog.com>,
-        "Hennerich, Michael"
-	<Michael.Hennerich@analog.com>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy
- Shevchenko <andy@kernel.org>,
-        Ramona Gradinariu
-	<ramona.bolboaca13@gmail.com>,
-        "linux-iio@vger.kernel.org"
-	<linux-iio@vger.kernel.org>,
-        linux <linux@analog.com>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH 2/7] iio: imu: adis: Add a kfifo buffer setup helper for
- FIFO devices
-Thread-Topic: [PATCH 2/7] iio: imu: adis: Add a kfifo buffer setup helper for
- FIFO devices
-Thread-Index: AQHde04nvmE5V/P0c0yVDjci1gTNfLdEDXOAgAWfOiA=
-Date: Wed, 2 Dec 2026 11:43:33 +0000
-Message-ID:
- <LV9PR03MB8414067870F2A8AB704FFD21F74C2@LV9PR03MB8414.namprd03.prod.outlook.com>
-References: <20261123-adis-fifo-v1-0-f6ad9e493e19@analog.com>
-	<20261123-adis-fifo-v1-2-f6ad9e493e19@analog.com>
- <20261128214715.1791222b@jic23-hlaptop>
-In-Reply-To: <20261128214715.1791222b@jic23-hlaptop>
-Accept-Language: en-US
-Content-Language: en-GB
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV9PR03MB8414:EE_|SA0PR03MB5466:EE_
-x-ms-office365-filtering-correlation-id: bd0e63ac-851a-478f-5eaa-08df50697ecf
-x-ld-processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|56012099006|10067099003|5023799004|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|11063799006|18002099003|22082099003|4143699003|6133799003;
-x-microsoft-antispam-message-info:
- 91oEQTqzE1YSRjFoxH/4ACIAht+z/j928P3v5NcgbhHdbqxvduOQfQP3t7PpzPt7V2hmDya3g5ZVmVnJlr2+xhFalXrmo2TA+P2N9Q4Mt/s3gMKi36wBwEyFzQ4xrsN8kdhyWT4gPNg2+JlforIdPxSnNmWKp3AYgqxa+PLV2vBYScIGbN3btuLW8J5P7/sdLSYgC1gi44USZk/bRCTQwztxRW55fV9IZvsJTdM16Jii4a2inlWgfclTsiBY6r20eZKp3iCSe9jUz5wZPfboR15ro9jUXb9FbzDCfa5fdFpGku3D27GEbgv92udJJqBaF9L7AONtMUnZUKTDnrjPYBrLhDftQwmkSVq5R57bxAdAN/kY22K49Shj7JDdiJbrZ8hFoBx19hnM23bS7HXORLugfAcwISegPPRCrI+geISQAt13/YBXpoDRrUCFkAuR0KPkE1MPCjNYk6duHeAR63lPSc7ISLmt0ofx/AxF+Dpt7djvOnbUjlPp0CDpYjzO2oHDUYLPOU/fPAR79DLQJJ4p9373JFWiqrUH0JmWAIaI/1MJbVcpSFoi8EUQqcFGvT3ywUzho7wjveZHGeBDicGAnzMh5fypgoHKCXjUWoLYEfHZwe0hQmRRW8gxT5ThEMZfps3zeF8i4QbRRL1HcYp4t62pOHp+MymqxlA8Z1gE/mtbIwovuMN0UkP+8UliX3P4szXDR8wOhnxRtOazrx4spDF6PV4kiGW9XgJe0gA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV9PR03MB8414.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(56012099006)(10067099003)(5023799004)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?eMCBiZNWOppkxqMp0J6u+u6LTQxEX3/mE5CVG5ZqwRFaKykK7MLZHLw2SXEU?=
- =?us-ascii?Q?jY5aTMe2OcbZFtiPWrz561nw8U+R1H2cmFInwof5Z3UsKqdzCIPrIiFAZVbh?=
- =?us-ascii?Q?STa+99HNsxM5On82DTUxRKHBRcnSu3sFynLGgyReIPTud7625SM52KeuNnEa?=
- =?us-ascii?Q?YflZdEmHz+sxSF/sTb92Z3wTMMx83AyxEsV0WXXfbWtykWDRqMcCI9nHHfGt?=
- =?us-ascii?Q?F2GqCDUN4R0+mVAhaA//PRnkdMCZwc3+yV7ddAOfWe31p4PjPPe9XLg9JBiR?=
- =?us-ascii?Q?/7i0kQ5Jzy5X+XfLP38hVMcK4498abEUkLM5BtuZ1gI0FpDFk5xesu2UQgDS?=
- =?us-ascii?Q?Wuz7zk+mmOxHkx4C10JLj2/HuSe3gsCOScWXfysX8ULgRypSG2Vncuovb7hs?=
- =?us-ascii?Q?xs8koCo+MuecJN4ouJfxmAWVEnT7y279O0l+BAEwgaXbnatVQhpSZBslQBGo?=
- =?us-ascii?Q?948QEuNLQRZkSoTnC6YM39uCM90N+4h0+aQ0CNmybBGbeMkqsLdoD6nQOtt4?=
- =?us-ascii?Q?Io8/x2PvIkc2/3XO3x06TXTGdtkcYxyMMPbwkbuFLrwXkRnuGfHJ2bxOAE/V?=
- =?us-ascii?Q?CrUy5995yAfmoBDM9VAxxIr0my5glmxTwnBaMzSh2laxBiczpjg01bdPDbvx?=
- =?us-ascii?Q?SO8N/IB02VrqTmkAEDYdVWZvsv8q60x1QhF+nG7eQzPkKVBl0U4idbihGdbY?=
- =?us-ascii?Q?Q1x+zcEOK8IgjphXSZgqRv53AAiOwrKxxHfT5OgTj2dyezQh6cdleCeKLD+v?=
- =?us-ascii?Q?pZe4+xef7in3NJnh6HHf/g9FTznfb3iXvWebpN8xqeP9EIvXGucoZXrkKLBY?=
- =?us-ascii?Q?Pki/Jol0V01n6HOcJvnBSg4onQQVg0iAKyAAj5Q5wel3XrMLyKyyejMhNSXa?=
- =?us-ascii?Q?juCkldCcpAEp0+pp8vm3RRFjER1YVERs4Sf4dqtSJwSRPmFxUXXgIGDLFLk3?=
- =?us-ascii?Q?si5x5nau3FAPOrQB37ZgmqQ6WxIRU0iIWHMe2fJFqwBduh4WjWRuNFzZ7Pl7?=
- =?us-ascii?Q?b8tjt9wdxRi3B83WzhvaCbfHHapZrT9FMVgdjHuMRy/Nnd0brmWyS5YUKGRK?=
- =?us-ascii?Q?zJbiwuOAePSKIZuTWsHIj6/hBJkN+bDukjHMmksrRC1W0lqoAEQ6UuqzV5qw?=
- =?us-ascii?Q?xqUhZbc2dgaQV553VyfqKAnl1mp5pH/K5I5zRQFZX2vxVajFq34KaL9YVB5d?=
- =?us-ascii?Q?Q3h4Fj1tD3Qxj/rUDfTYJt6BOiOVAAQ8Nm5AsWgr7vEJb+u1hnkufx3aGkwa?=
- =?us-ascii?Q?+8hfgVwmg8qfrJCrPSyxOhVYRw00p5nftVro4cZyJ6Mt3UFqoBAjwXH6DLIg?=
- =?us-ascii?Q?yqDL+zHcWI5yfgeqZe5Sn5MaAKVP3Wh8fRAFH/7XFdp1sQhkdqGbjAj70M/c?=
- =?us-ascii?Q?3dhL81T9Vqq+2gMGnsEYgOFZmUu9oEchHPzd9KUQ90k3sbLuolEB4YUVLi9o?=
- =?us-ascii?Q?84n9XL+EAxmnttuce9xcRrI6APLSPxaLas9wf8CRvNCSBSszPqgYCk0VtHtK?=
- =?us-ascii?Q?4QJVtTkVl4DkTJbvBl0/R1YNH7Kn/jVsV4H2V3SbwG8rEQSysrSnIrLiaH14?=
- =?us-ascii?Q?FQZI1m70Dxi6pc04Ab6anlvo8XDFzvfHyP4MuKK6ReaENISGOYCvL3UDG0yW?=
- =?us-ascii?Q?7EFMw90dOEAcbjg20YWVN2B/5XJHWWLORsMkTACIsNNa3YwcONGxfzcb6cMm?=
- =?us-ascii?Q?USkDF0jqkdS3/08zDb+ym/s//PPMNfNk2sXVRYEzzX5NgYWL?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ 2026 11:43:46 +0000
+Received: from IA0PEPF00000039.namprd03.prod.outlook.com
+ (2603:10b6:208:36e:cafe::8e) by BLAPR05CA0020.outlook.office365.com
+ (2603:10b6:208:36e::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 11:43:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ IA0PEPF00000039.mail.protection.outlook.com (10.167.249.70) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Wed, 2 Dec 2026 11:43:44 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 5F7AA406540;
+	Wed,  2 Dec 2026 11:43:33 +0000 (UTC)
+Received: from ediswws06.ad.cirrus.com (ediswws06.ad.cirrus.com [198.90.208.12])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 5159982024C;
+	Wed,  2 Dec 2026 11:43:33 +0000 (UTC)
+From: Richard Fitzgerald <rf@opensource.cirrus.com>
+To: broonie@kernel.org, tiwai@suse.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+        patches@opensource.cirrus.com
+Subject: [PATCH] ASoC: cs35l56: Add module parameter to allow factory calibration
+Date: Wed,  2 Dec 2026 11:43:33 +0000
+Message-ID: <20261202114333.816138-1-rf@opensource.cirrus.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -188,123 +129,216 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000039:EE_|SA0PR19MB4572:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 0db2d1ac-ffc0-432b-c15d-08df50698511
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|61400799027|376014|23010399003|82310400026|16102099003|56012099006|261021123027099003|261026140227099003|261021121427099003|261102123227099003|261028144727099003|261102130727099003|10067099003|261026121527099003|261022105027099003|261022075727099003|261009223027099003|11063799006|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	qkVz69hPDJnA1/Ru38lnJAO+LLPm+aL3Wl71jhqmbXujl68H+AxjfbP/faooX1XlFyMBWnFnlaWLAESHQW/plQGOxq0vIl6i/4BLtSjoFA8Ao7Xl9ZVfGsG812zxIcXBgmwC/O6vzf800H0x4X9aidga9y03uBA/QWo+Z/pTqKycdnQHJtcCUdikhaKenkg8X/R6B/EY2Gfr4DWp/LRn+tngCnKtgYcIYeryoOLoENjk2kDzoZtRK8rQdViW5NOj0XZiOcIJksx8S+FOtdwst/GsnFg74Mn/s35JxYm1Wr8UpKvKjBa8Qua2Uart9wkDEknu/r29xap/NzJu38KJQBQZg64Ki1SvHkk/wgIr39X4pCQzATHdRl1v16bmZ1k7Oi0Bh6W1qHaL/haP3S1a0E5E2UHmmgQYbSJVJzbHyRg0gWi16rrZ1Sq1+Tt8qYAgkO0B7ToRs8AeLEIir3JYMLAJkvAyUEZjNbWCNyUVRx+r7Q9mcnmD8w7nfMvS4nkT1bXFX7j/37249ckGoffBTlA9QRr9HMkNAL8bZJM8pnIPkTkrr5LXP7OLb4dyXO+TXNLzK9tCyONHFJ4lqITjkR87CKSq8YxKnbbgZh8DeaK4g/TRjYdSt/vYCHFxGneBhvroJQFi2Lp/PugG+zbkrcZlx3yc1aYAqpniUjOH8zx2qA3BHwoPlabCPB8Qv4Ezlw41TpS298FbdLy0SYEsxQ==
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(61400799027)(376014)(23010399003)(82310400026)(16102099003)(56012099006)(261021123027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261028144727099003)(261102130727099003)(10067099003)(261026121527099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006)(18002099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5sJYYQ/nqZvzseY3UaZZLsoTVO7cxgzsU9pXZyY6Y6smVJ0uSNpBLq4B8uABpd3FAs3TfLXgcl1+ObYnOuKb2jgmOZEV2130l4UPB1zhpvs8NgMriizE8kDOTWtey+qqvb5QbqKpzODLFxQ2gAQBeHnZzSTAH1zyiKuWHdep1TfUbKXLFXGW9VJb1pdtuyJ2bDppQueMThZ91Kl6utiz33GTY1iD5r62n32Fs1UEYa8lvxgwG4zYEMHG93qPpteVyA1vyCeXZUY3iXYkctm6QSDBtqeIZ+/xsqV52kfYyan1k/3DLKfjyYpBdTntYD5yizM1WQV6gXvOtXUW5FV4BPNtXnoJZhQ2DFBO7OD1bbXmx/GyONL3sxSfcodx3JeGj1InzFtfWdU+5lmo3FFzczXUxfpnzCfIrJVrpfQluzQDAEfCFotqdgzC5vvJavmX
 X-Exchange-RoutingPolicyChecked:
-	kaNQPSRcimHtaLCfeHwJ1CWBR/4cVdtp19ooMbxS7DwTN6ushOVHWiXUDkBsHCg5TLbNJrRi2x5J8C7gsdcqDMVTH+5LFq/vQXVtHN7awNOcPWn97kCh1ddEX3WGQByN+tm2XUA2AghfoLJGJxu/DnuurJQMx6iTMBZFBwcBXf8QDvqUScfA+RmUuEjzZ1hOX3smjBtSjssPqtUTiNaywRcDLX+r3tb6zmyXSB8Lz7NRgRASw/XxDWfifV/UHGcH47lkAgUcE998HR5o0EdGPRaXLEMg2Dvy7f2yhPs3uBONb6HkuxHFhFOqeHbiBVIqjuCEQxCkDJO4tTMoHUPz/g==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV9PR03MB8414.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd0e63ac-851a-478f-5eaa-08df50697ecf
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 11:43:33.9082
+	ZEask/zGHCthKW2fZzrjMg/I0jvh4Pb+93l0ZmE8F+11w8/w3wDXyWteurWvs9ZlNTfG2k4DJ00b5Hg5/J3UrtOSDo90oT01UBFMGoDQBy2JHMtxIKW1xGOCY67xMve/HUL8nHB/d3zJKBVAHPXr/RBoDMEu9tB8j7/XHxExVejku88wDlHOOGZfvfijJ4rP4voOSFp6oU2X1oci8SVKU/cZ+roUh0rdj4yMMCAwuZn+MXNNw5wDhbNvXJtddqX01rWHS/Oo4gQiW30hmfbU9esOx1p4kWHW/wubf2q8UlpEb7i6lFGvm9BstBmMJautwagkPaqGJCTG/wOilTR0yg==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:43:44.2165
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ndFnQfcU50+DMAPbWbY7bGvz+bdOWo4DzNZ0nTzz5qVasUQtawOyCIjUIdGzuLTzP7kvxZMXtTxPzjADMCutLQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR03MB5466
-X-Proofpoint-GUID: xAT9yNba9ZwLmVokSeGj0700dqxcbp95
-X-Proofpoint-ORIG-GUID: xAT9yNba9ZwLmVokSeGj0700dqxcbp95
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfXwHXUEWFf46mX
- PNr7UhblfIYqnggLfhqlUwC2ghh+8OPp5ZPvfQC/Yk7ccU7T49XsE1Zhu3oh267pS1RnsIjViLg
- 7KZf8sj19X2RHP4tYLEG8ahwnLQdhsTb5jAMt+D3Va56O9BkmnkM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfX8YGrUH0kAj4A
- M7fdHHufdQ3Jh5l2vEsjmuaPdrsrA6b2etfBLUOPSlfNKa+N3e8rCvXOaGMlyRjaMV6iCNMHFQC
- vA6S+Z1mCs9925wAq4W6GAIMZtLzFCgv1fVhxHchINEXyEZpCw22FlFxDC/OXDtZ3Z9TtbNU0e4
- UebivPoywYl29wr7vrFc+gKa4pAZb1tx6zUnxc+mOJP4Rc6LN+5tasYr9vRfL8tIUhmrFTmMh41
- IDusCstRofzqCcpqZ1cUWqog1V3vCDsIuBUBIp3dum+efkVyV7SeDCpA5vM+WEUb6NvyiwZgruk
- 8wvgZ5V3AjGi2jJj+SvpzfpdLNHfrrWdqJxnM3v7z62SWp8rllJY41Q1HjL4Y0a57mFapYAPrDK
- toCWfw55okYl69DJRjnrNwcOlEzD9Nou6sDN6wLIMCnxKjroyKafnq2PTbK51VArd/TwexplXSt
- Af7PUUhBy/XJhYspnLA==
-X-Authority-Analysis: v=2.4 cv=Yc0odARf c=1 sm=1 tr=0 ts=6b100469 cx=c_pps
- a=miQpwXaPIJxEFudIojRT/A==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
- a=iZSIUCweCk2Oy3QsdGPA:22 a=VwQbUJbxAAAA:8 a=gnt0KLt2rPOk5cRicBoA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 malwarescore=0
- spamscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020046
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0db2d1ac-ffc0-432b-c15d-08df50698511
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-IA0PEPF00000039.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR19MB4572
+X-Proofpoint-GUID: pZjDJ0j3N9_begqBDrhd_WtYHtMRs97C
+X-Proofpoint-ORIG-GUID: pZjDJ0j3N9_begqBDrhd_WtYHtMRs97C
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfXzLOCgCaC4nmQ
+ E8yjPUBaOOft4Yq/XtYcmUxDovhFjOjzYIQ80QbfImP7tR+UChZNcbAQ8L19lFhWsfvOR+aM6RB
+ ajcnjKpemFmY9GUeLFx669R9pAx8PB8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NiBTYWx0ZWRfX8ylhTp+KNibm
+ EA14dYNB4xTr8kA7strwxU9iuTOuAdYN1r8m+G2ZstjXVD8djttcGG/Lbzg0Lfxd2Extax/ngK6
+ fe96f31GG0CJpRnK53K/zRJt9gToE88kf5R1D13w68wOy0JT9DJ2/lV9JmOfMRJV6yAg7T+OYez
+ q50mPiGQIP0nAg0ZIgOVDu2DswYo3t9zQ5RUxgSk8wIUXniyd6XDVWuY2aH4ZFqkuduIVD69gSJ
+ mXb1gLVnUzmZAjUGJ9F9imLAg8VKZrtXUVs0fuCewK0DGGsObAuOg6MGYQKK798vc7Yj/iySiDx
+ wGZekAOV0wVji87FE5SODfWCAgY5B6QXAnU40DZFRRU0EiyPyI5oPnpa5sAGCQmOGQ50+BjskHu
+ djtZs7SQBhq8YIB8u2B/pW9G1I9Xmcaayp6uODbJFntQ1I2Scy1I3Y1jwngaEPCiL8ke9bmZ8lu
+ gX57P6OnZmv54MTeeGA==
+X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b100478 cx=c_pps
+ a=JvsELR4xF/cD9QySNJCEFQ==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
+ a=w1d2syhTAAAA:8 a=lLbJOjpSodZss-Xg-dEA:9
+X-Proofpoint-Spam-Reason: safe
 
-> -----Original Message-----
-> From: Jonathan Cameron <jic23@kernel.org>
-> Sent: Saturday, November 28, 2026 11:47 PM
+Always build the calibration debugfs support into the driver, but only
+create the debugfs files if the new module parameter 'allow_factory_cal'
+is true, or the existing CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS Kconfig is
+enabled. This allows manufacturers to perform factory calibration on the
+production line without the need to build and install a custom kernel.
 
-...
+If the kernel has been built with CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS,
+the module parameter can be forced to 0 to disable calibration.
 
-> > Add devm_adis_setup_kfifo_buffer() for such devices. It sets up a kfifo
-> > buffer and requests the FIFO interrupt as a oneshot threaded IRQ runnin=
-g a
-> > handler supplied by the driver, which reads the FIFO and pushes the
-> > samples. The interrupt is requested disabled, and the driver enables an=
-d
-> > disables it with enable_irq() and disable_irq() from its buffer setup
-> > functions. This is done without the adis lock, which the handler takes.
->=20
-> Why is it masked host side rather than than device side?  The rules aroun=
-d
-> host side masking are vague and inconsistent for instance on whether
-> interrupts
-> that come whilst it is disabled are dropped or queued up. As a result
-> device side masking is much preferred.
->=20
+A small change is needed to the Kconfig for the HDA driver to delete the
+select of SND_SOC_CS35L56_CAL_DEBUGFS_COMMON, as that Kconfig symbol is
+now removed.
 
-The pin cannot be masked in the device on these parts.
-The interrupts are level triggered, so nothing is lost or queued while
-masked on the host. I will explain it in the commit message in v2.
-More in my reply to patch 6.
+The CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS Kconfig is retained to prevent
+changing the behaviour of existing downstream products that depend on it
+enabling the debugfs.
 
->=20
-> >
-> > The trigger/current_trigger attribute is user visible on the existing F=
-IFO
-> > devices, so add devm_adis_register_fifo_trigger() for them to keep it. =
-It
-> > registers a trigger with the usual name and sets
-> INDIO_HARDWARE_TRIGGERED
+Factory calibration is disabled by default to prevent accidental use of
+this feature in non-factory conditions, which could result in the speakers
+being under-protected.
 
-...
+Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+---
+Takashi/Mark: There is a trivial change to the Kconfig for the HDA driver.
+We don't have any other changes planned to that Kconfig so should be safe
+to take this patch through the ASoC tree.
 
-> > +{
-> > +	int ret;
-> > +
-> > +	ret =3D devm_iio_kfifo_buffer_setup_ext(&adis->spi->dev, indio_dev,
-> ops,
-> > +					      buffer_attrs);
->=20
-> Does it work without the irq?
+ sound/hda/codecs/side-codecs/Kconfig |  1 -
+ sound/soc/codecs/Kconfig             |  6 ------
+ sound/soc/codecs/cs35l56-shared.c    | 15 ---------------
+ sound/soc/codecs/cs35l56.c           |  6 +++++-
+ 4 files changed, 5 insertions(+), 23 deletions(-)
 
-No.  Without an interrupt nothing would fill the buffer.
-In v2 the helper will fail without an interrupt, and the adis16475 will onl=
-y
-call it when there is one, so devices without one keep working as now,
-just without a buffer.
-
->=20
-> > +	if (ret)
-> > +		return ret;
-> > +
-
-...
-
-> > + * Registers an IIO trigger named after the device. It is never used t=
-o push
-> > + * samples, as the data goes to a kfifo buffer. It only keeps the
-> > + * trigger/current_trigger interface of devices that always had it, so=
- writing
-> > + * it is accepted but has no effect. New drivers do not need it.
->=20
-> We want to keep the current_trigger interface for existing parts but
-> not add it for new ones.  There can't be a regression on devices we haven=
-'t
-> supported yet.  So I think we either need to push the setting of
-> INDIO_HARDWARE_TRIGGERED to the caller or have multiple helpers for
-> the different cases.
-
-Agreed, I will move the trigger registration into the adis16475 driver,
-and only for the six FIFO variants that already had it, through a flag in
-their chip info.
+diff --git a/sound/hda/codecs/side-codecs/Kconfig b/sound/hda/codecs/side-codecs/Kconfig
+index b7e2a6fa4258..3c36c82fe0a7 100644
+--- a/sound/hda/codecs/side-codecs/Kconfig
++++ b/sound/hda/codecs/side-codecs/Kconfig
+@@ -116,7 +116,6 @@ menu "CS35L56 driver options"
+ config SND_HDA_SCODEC_CS35L56_CAL_DEBUGFS
+ 	bool "CS35L56 create debugfs for factory calibration"
+ 	depends on DEBUG_FS
+-	select SND_SOC_CS35L56_CAL_DEBUGFS_COMMON
+ 	help
+ 	  Create debugfs entries used during factory-line manufacture
+ 	  for factory calibration.
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index c353c54465d3..169427d43898 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -911,16 +911,12 @@ config SND_SOC_CS35L56_SDW
+ 	help
+ 	  Enable support for Cirrus Logic CS35L56 boosted amplifier with SoundWire control
+ 
+-config SND_SOC_CS35L56_CAL_DEBUGFS_COMMON
+-	bool
+-
+ menu "CS35L56 driver options"
+ 	depends on SND_SOC_CS35L56
+ 
+ config SND_SOC_CS35L56_CAL_DEBUGFS
+ 	bool "CS35L56 create debugfs for factory calibration"
+ 	depends on DEBUG_FS
+-	select SND_SOC_CS35L56_CAL_DEBUGFS_COMMON
+ 	help
+ 	  Create debugfs entries used during factory-line manufacture
+ 	  for factory calibration.
+@@ -929,7 +925,6 @@ config SND_SOC_CS35L56_CAL_DEBUGFS
+ 
+ config SND_SOC_CS35L56_CAL_SET_CTRL
+ 	bool "CS35L56 ALSA control to restore factory calibration"
+-	select SND_SOC_CS35L56_CAL_DEBUGFS_COMMON
+ 	help
+ 	  Allow restoring factory calibration data through an ALSA
+ 	  control. This is only needed on platforms without UEFI or
+@@ -942,7 +937,6 @@ config SND_SOC_CS35L56_CAL_SET_CTRL
+ 
+ config SND_SOC_CS35L56_CAL_PERFORM_CTRL
+ 	bool "CS35L56 ALSA control to perform factory calibration"
+-	select SND_SOC_CS35L56_CAL_DEBUGFS_COMMON
+ 	help
+ 	  Allow performing factory calibration data through an ALSA
+ 	  control. It is recommended to use the debugfs method instead
+diff --git a/sound/soc/codecs/cs35l56-shared.c b/sound/soc/codecs/cs35l56-shared.c
+index 329351de32b1..f7374afb7097 100644
+--- a/sound/soc/codecs/cs35l56-shared.c
++++ b/sound/soc/codecs/cs35l56-shared.c
+@@ -1084,9 +1084,6 @@ ssize_t cs35l56_calibrate_debugfs_write(struct cs35l56_base *cs35l56_base,
+ 	char buf[11] = { 0 };
+ 	int num_amps, ret;
+ 
+-	if (!IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS_COMMON))
+-		return -ENXIO;
+-
+ 	if (*ppos)
+ 		return -EINVAL;
+ 
+@@ -1139,9 +1136,6 @@ ssize_t cs35l56_cal_ambient_debugfs_write(struct cs35l56_base *cs35l56_base,
+ 	unsigned long val;
+ 	int ret;
+ 
+-	if (!IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS_COMMON))
+-		return -ENXIO;
+-
+ 	if (*ppos)
+ 		return -EINVAL;
+ 
+@@ -1170,9 +1164,6 @@ ssize_t cs35l56_cal_data_debugfs_read(struct cs35l56_base *cs35l56_base,
+ 				      char __user *to, size_t count,
+ 				      loff_t *ppos)
+ {
+-	if (!IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS_COMMON))
+-		return -ENXIO;
+-
+ 	if (!cs35l56_base->cal_data_valid)
+ 		return 0;
+ 
+@@ -1188,9 +1179,6 @@ ssize_t cs35l56_cal_data_debugfs_write(struct cs35l56_base *cs35l56_base,
+ 	struct cirrus_amp_cal_data cal_data;
+ 	int ret;
+ 
+-	if (!IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS_COMMON))
+-		return -ENXIO;
+-
+ 	/* Only allow a full blob to be written */
+ 	if (*ppos || (count != sizeof(cal_data)))
+ 		return -EMSGSIZE;
+@@ -1210,9 +1198,6 @@ EXPORT_SYMBOL_NS_GPL(cs35l56_cal_data_debugfs_write, "SND_SOC_CS35L56_SHARED");
+ void cs35l56_create_cal_debugfs(struct cs35l56_base *cs35l56_base,
+ 				const struct cs35l56_cal_debugfs_fops *fops)
+ {
+-	if (!IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS_COMMON))
+-		return;
+-
+ 	cs35l56_base->debugfs = cs_amp_create_debugfs(cs35l56_base->dev);
+ 
+ 	debugfs_create_file("calibrate",
+diff --git a/sound/soc/codecs/cs35l56.c b/sound/soc/codecs/cs35l56.c
+index 0ea8c69d93fc..34588245a8f3 100644
+--- a/sound/soc/codecs/cs35l56.c
++++ b/sound/soc/codecs/cs35l56.c
+@@ -43,6 +43,10 @@
+ #include "wm_adsp.h"
+ #include "cs35l56.h"
+ 
++static bool cs35l56_allow_factory_cal = IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS);
++module_param_named(allow_factory_cal, cs35l56_allow_factory_cal, bool, 0444);
++MODULE_PARM_DESC(allow_factory_cal, "Enable support for factory calibration");
++
+ /*
+  * snd_soc_register_component() can call component_probe() on all instances
+  * in a card, so deferred registration must be protected across all instances.
+@@ -1532,7 +1536,7 @@ static int _cs35l56_component_probe(struct snd_soc_component *component)
+ 	if (ret)
+ 		return ret;
+ 
+-	if (IS_ENABLED(CONFIG_SND_SOC_CS35L56_CAL_DEBUGFS))
++	if (cs35l56_allow_factory_cal)
+ 		cs35l56_create_cal_debugfs(&cs35l56->base, &cs35l56_cal_debugfs_fops);
+ 
+ 	queue_work(cs35l56->dsp_wq, &cs35l56->dsp_work);
+-- 
+2.47.3
 
