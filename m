@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224292;
-	b=eHskdmXT/ApoxdiaQyX8019t65CqpZxyNg4ZkaXZB8cqf3vX4T7J8W4t3I9DS6O7TM/C
-	 FtGqNkLsL5Y19Z+rmjQjuEfjECoPSzr6KHP5H6ZVK0+LolGoCUDfRoRhdiac7LyvkL+H9
-	 DpHq0HHb7vF3/O1crTz3tYHPtiz1w6s2ncqIYEkUoSchkCbtRZMsh4d+3CYPp75Fy/EfY
-	 s6fnoUvW0BbSbC73vnd/Xrfi/DUElTGFbzYkKnUiqn5t/f0uAaa4NfzLkTfdXBMDs9pAh
-	 ZF2PbIRTvia6ylzB4G2Q36sPBVmREDaUhJ2C64syKxAKqaWE1iMfu2beJDYKK/LFBEg==
+	t=1796224287;
+	b=o3z5KRAV39A22vSPPAcef9WHaBGdg1JvkRm8KIvNlueiVALMcVHqteKuLsxxIafBH7yj
+	 jm+teFC2si2aL9fVCB3O4XS+kXKTHbXcfsfPWnVE/u21ZGrjrMjkwV2g48tW6pPrxucCu
+	 ImbQoPuuP7hodOSAclcx6qp1kFxPWhOz+7nMX4nTXtCDufmPs3S/kmIFiVUkJewYRz2ie
+	 xx7MZTFt2ZOFpj44T9mscn04/uL3syEefo08CQcMZfUWQ17/cQHeGv/5h78ILYeMYGh47
+	 AqlKbYZOIjztRmlOBAD6u1BRVN9FMke7tRGEFi+WE1lQwibyRBh5MLf2UeBnoG1S5pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224287;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=GQYB8gWfPjnz4Vb4mnqVSXs/zkTWaFhUQXozV1NJtoM=;
-	b=MgHF9QIhXxuLB+Sa5XU+zWt6sR7rnRGcUhiW2y9izVYcrqP/D0XPI23Vg+6TFrUV/oXb
-	 hBM4TuiWQvtlqa2xsyoNKwBBO3SqJ4WSglH16SU8ZL5pe+d11o6vj/7jiKjbBHeouG9EN
-	 kv3pfAbsD/t/HCauhY7XvR5hLSxeRkSnkLtDMlB9EjZjUQfHsxeqsC6AdT7cg76nzqtLz
-	 Haf4dZgnK4NIIoUttwzGIwJa9eTj1PX7cu+hg37+R5u4xQ1fIAv4YzPm132n1MGq4aF9d
-	 k0qSfcah5r3ceor3V6PhfsZYKDZkeqJY/qvduYFznWZZwJ2MWwMNZifA81Dk6Q8BQUA==
+	bh=T8I7NuN3glRQpNdVAWXc8dhIV3lvKnR9fEih298AUrY=;
+	b=L8EIKCBcNZMMw+LTGs4tZyxX7z4W8Pkzi7lBuu/064qZd5P02nwbOJSk9RyyRfgblTwy
+	 9xa4SL7ZS6gM2/qw5HIrjj1KOfok2DfeIaAmB1tUdIClhH53ZPrzzGAUkQ2l49Y+S7JkU
+	 khqATeJPmje4ggvMw7T+q0D+SDJpj1jlHJAeyl9rcvNIMtzTZGPvxPYopspGoppFM1prZ
+	 ctxOeci3ZjfPTAvcO6qNmUuZM8e1DSc8zEvlcI7dfBN7hyjXGBaRVTuqBPvQyU+7grEN2
+	 mdYoqsO3yXfNoslxBf28Ajauw7aGIRSfbukxRfFoGNEL+KusF/hvy3NN5TTBND/QOEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=azQB0S0o;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kHBacH3O;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927AA606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:11:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927AA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E310B606A31A;
+	Wed,  2 Dec 2026 15:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E310B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=azQB0S0o
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kHBacH3O
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 331B1C0133E;
-	Wed,  2 Dec 2026 15:11:41 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 3CE9AC003C2;
+	Wed,  2 Dec 2026 15:11:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E4136075F;
-	Wed,  2 Dec 2026 15:11:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2717211EA05D1;
-	Wed, 02 Dec 2026 16:11:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3626F6075F;
+	Wed,  2 Dec 2026 15:11:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AADA211EA1C05;
+	Wed, 02 Dec 2026 16:11:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224287; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796224278; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=GQYB8gWfPjnz4Vb4mnqVSXs/zkTWaFhUQXozV1NJtoM=;
-	b=azQB0S0oW5vXcz+MVgt24nkDYKBBqeXD2qhFLDBde3g7oXQ325v1j4ls0ctv12WQpMjy8y
-	NndGrCT//M0Yti30/gGd3pZjffGFxa0O/vK0+yyVSHOnF/LR64XHvYai2foPkK23I7DXO0
-	LDMbC4R16t7fKyXMCmNlRLVOx7s186Rw1E3WVxXA7/Q7NZ374UJfgGeoNe2cQgJJoeyP/E
-	+7nMUC9pWAvOfmAwejTJW9jlOgUc/7zM92z/Sw5+5N7xeHqS+3/M/cD3zTyRLrmrr1NBQp
-	S9PnRwdHu8UMIRmi3TyKfd8hPXqee/stji/dZI6Gwq8ucCqb5gCOmC3MoDpQmw==
+	bh=T8I7NuN3glRQpNdVAWXc8dhIV3lvKnR9fEih298AUrY=;
+	b=kHBacH3O74pUdzDEiwObmc48ubDpOIQ55ZHnTyILcgB51Tjim00WiV/kb21pwMAN3p9Y7t
+	1U5Sn6+fHmrw/d2tFsOH7w6LlB0quzw/GlBMcTjQMT+CgRHkbEudYLREytGG3FYz3A6zFQ
+	4V0DVkSniSj6EGGt/LCf+EUeGURj4k4RkmgV+kJTLIaFChrLxvQM0r3xL0RkRnN35MNfkl
+	Srs/Uqej6kwNV0gc9873cGjIVJxChwdkOu0KmXlWGW8Fr2EhkrT/m2+MEFQp3X7nR0QRvW
+	sZJL+aWkbhQCl9YWMe6EkONFNkQKbbPHJBo6KxuEiqu4Wi7GdtsbmjmHlxei5g==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:05 +0100
-Subject: [PATCH v2 20/22] phy: cadence-torrent: rework suspend/resume to
- restore link config
+Date: Wed, 02 Dec 2026 16:09:04 +0100
+Subject: [PATCH v2 19/22] phy: cadence-torrent: track current DP link bit
+ rate
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-20-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-19-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -98,214 +98,76 @@ Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 
-Rework the suspend/resume paths so the ref clocks are only torn down
-when needed, and the PHY configuration is restored on resume if it was
-lost.
+Track the configured DisplayPort link bit rate in the link structure
+instead of only its maximum, so that the PHY can be restored at the
+running rate rather than always at the maximum.
 
-On suspend, the ref clocks are now unprepared and the APB reset asserted
-only when no link is still powered on (nb_phy_on == 0), i.e. when every
-link went through phy_power_off() first. The per-link and global reset
-states are left to the power transitions; previously the ref clocks were
-unconditionally unprepared and all the resets forced.
+max_bit_rate is renamed to bit_rate: it is still initialized from the
+cdns,max-bit-rate property at probe time, but tp_dp_configure_rate() now
+records every programmed rate in link->bit_rate. tp_configure_links()
+then re-initializes the PHY with that stored rate, so after a
+suspend/resume cycle the link comes back at the rate it was running at
+before suspend, instead of falling back to the maximum supported one.
 
-On resume, after enabling the APB and re-initializing the ref clocks if
-needed, the driver checks whether the PHY kept its configuration using
-tp_is_already_configured(). If no link was powered on, or the
-configuration was lost while links are still powered, all the links and
-the PHY are put in reset, tp_configure_links() re-programs the PHY, and
-the resets are restored to their previous state.
-
-To track that state, struct tp_link gains an rst_asserted flag, updated
-by the new tp_control_link_reset() helper that every link-reset
-transition (power_on, power_off, cleanup, resume) goes through.
+Since bit_rate no longer caps configuration, tp_dp_verify_config() now
+rejects link rates above gphy->attrs.max_link_rate (the value of the
+cdns,max-bit-rate property), on top of the existing validity check.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 99 ++++++++++++++++++++++---------
- 1 file changed, 72 insertions(+), 27 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 02e3c91316d5..7c4c20b005a9 100644
+index 0cbbedeefd87..02e3c91316d5 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -348,6 +348,7 @@ struct tp_link {
+@@ -347,7 +347,7 @@ struct tp_link {
+ 	u8 mlane;
  	u8 num_lanes;
  	u8 max_lanes;
- 	u16 bit_rate; /* in Mb/s */
-+	bool rst_asserted;
+-	u16 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
++	u16 bit_rate; /* in Mb/s */
  	enum cdns_torrent_ssc_mode ssc_mode;
  };
  
-@@ -1492,6 +1493,21 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- 	return ret;
- }
+@@ -1256,6 +1256,8 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
  
-+static int tp_control_link_reset(struct tp_link *link, bool assert_reset)
-+{
-+	int ret;
+ 	/* Reconfigure registers associated with link rate */
+ 	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
 +
-+	if (assert_reset)
-+		ret = reset_control_assert(link->lnk_rst);
-+	else
-+		ret = reset_control_deassert(link->lnk_rst);
-+
-+	if (!ret)
-+		link->rst_asserted = assert_reset;
-+
-+	return ret;
-+}
-+
- static int tp_phy_on(struct phy *phy)
- {
- 	struct tp_link *link = phy_get_drvdata(phy);
-@@ -1516,7 +1532,7 @@ static int tp_phy_on(struct phy *phy)
- 	}
- 
- 	/* Take the PHY lane group out of reset */
--	ret = reset_control_deassert(link->lnk_rst);
-+	ret = tp_control_link_reset(link, false);
- 	if (ret)
- 		goto failed;
- 
-@@ -1553,7 +1569,7 @@ static int tp_phy_on(struct phy *phy)
++	link->bit_rate = dp->link_rate;
  	return 0;
+ }
  
- failed:
--	reset_control_assert(link->lnk_rst);
-+	tp_control_link_reset(link, true);
- 	if (tp_data->nb_phy_on == 0)
- 		reset_control_assert(tp_data->phy_rst);
+@@ -1269,6 +1271,9 @@ static int tp_dp_verify_config(const struct tp_link *link,
  
-@@ -1568,7 +1584,7 @@ static int tp_phy_off(struct phy *phy)
- 
- 	guard(mutex)(&tp_data->lock);
- 
--	ret = reset_control_assert(link->lnk_rst);
-+	ret = tp_control_link_reset(link, true);
- 	if (ret)
- 		return ret;
- 
-@@ -2694,7 +2710,7 @@ static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_
- static void tp_cleanup_remove(struct tp_data *tp_data)
- {
- 	for (u8 i = 0; i < tp_data->nb_links; ++i) {
--		reset_control_assert(tp_data->links[i].lnk_rst);
-+		tp_control_link_reset(&tp_data->links[i], true);
- 		reset_control_put(tp_data->links[i].lnk_rst);
+ 	/* If changing link rate was required, verify it's supported. */
+ 	if (dp->set_rate) {
++		if (dp->link_rate > link->phy->attrs.max_link_rate)
++			return -EINVAL;
++
+ 		if (!tp_dp_is_valid_bit_rate(dp->link_rate))
+ 			return -EINVAL;
  	}
+@@ -2353,7 +2358,7 @@ static int tp_configure_links(struct tp_data *tp_data)
+ 		struct tp_link *link = &tp_data->links[i];
  
-@@ -2984,7 +3000,7 @@ static void tp_refclk_driver_suspend(struct tp_data *tp_data)
- 	refclk_driver->parent_index = tp_refclk_driver_get_parent(hw);
+ 		if (link->phy_type == TYPE_DP)
+-			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
++			tp_dp_update_pll_freq(tp_data, link, link->bit_rate, false);
+ 	}
  }
  
--static int tp_refclk_driver_resume(struct tp_data *tp_data)
-+static int tp_refclk_driver_resume(const struct tp_data *tp_data)
- {
- 	struct clk_hw *hw = tp_data->clk_hw_data->hws[CDNS_TORRENT_REFCLK_DRIVER];
- 	struct tp_refclk_driver *refclk_driver = tp_refclk_driver_to_clk_data(hw);
-@@ -2994,51 +3010,80 @@ static int tp_refclk_driver_resume(struct tp_data *tp_data)
+@@ -2649,7 +2654,7 @@ static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_nod
+ 			return -EINVAL;
+ 		}
  
- static int tp_suspend_noirq(struct device *dev)
- {
-+	int ret = 0;
- 	struct tp_data *tp_data = dev_get_drvdata(dev);
--	int i;
- 
- 	tp_refclk_driver_suspend(tp_data);
- 
--	reset_control_assert(tp_data->phy_rst);
--	reset_control_assert(tp_data->apb_rst);
--	for (i = 0; i < tp_data->nb_links; i++)
--		reset_control_assert(tp_data->links[i].lnk_rst);
--
- 	tp_data->already_configured = false;
--	tp_ref_clks_uninit(tp_data);
-+	if (!tp_data->nb_phy_on) {
-+		tp_ref_clks_uninit(tp_data);
-+		ret = reset_control_assert(tp_data->apb_rst);
-+	}
- 
--	return 0;
-+	return ret;
- }
- 
- static int tp_resume_noirq(struct device *dev)
- {
-+	int ret;
-+	bool config_needed = false;
-+	bool restore_resets = false;
- 	struct tp_data *tp_data = dev_get_drvdata(dev);
--	int node = tp_data->nb_links;
--	int ret, i;
-+
-+	/* Enable APB unconditionally */
-+	ret = reset_control_deassert(tp_data->apb_rst);
-+	if (ret)
-+		return ret;
- 
- 	ret = tp_refclk_driver_resume(tp_data);
- 	if (ret)
--		return ret;
-+		goto failed;
- 
- 	ret = tp_ref_clks_init(tp_data);
- 	if (ret)
--		return ret;
-+		goto failed;
- 
--	/* Enable APB */
--	reset_control_deassert(tp_data->apb_rst);
-+	/* Check if we have lost the configuration */
-+	if (!tp_data->nb_phy_on) {
-+		/* All the links are in reset, and the torrent PHY is in reset */
-+		config_needed = true;
- 
--	ret = tp_configure_links(tp_data);
--	if (ret)
--		goto put_lnk_rst;
-+	} else if (!tp_is_already_configured(tp_data)) {
-+		/* First put all the links in reset, and the PHY in reset */
-+		for (u8 i = 0; i < tp_data->nb_links; ++i)
-+			reset_control_assert(tp_data->links[i].lnk_rst);
-+
-+		reset_control_assert(tp_data->phy_rst);
-+		config_needed = true;
-+		restore_resets = true;
-+	}
-+
-+	if (config_needed) {
-+		ret = tp_configure_links(tp_data);
-+		if (ret)
-+			goto failed;
-+	}
-+
-+	if (restore_resets) {
-+		/* Restore resets in previous state */
-+		reset_control_deassert(tp_data->phy_rst);
-+
-+		for (u8 i = 0; i < tp_data->nb_links; ++i) {
-+			struct tp_link *link = &tp_data->links[i];
-+
-+			if (!link->rst_asserted)
-+				reset_control_deassert(link->lnk_rst);
-+		}
-+	}
- 
- 	return 0;
- 
--put_lnk_rst:
--	for (i = 0; i < node; i++)
--		reset_control_assert(tp_data->links[i].lnk_rst);
--	reset_control_assert(tp_data->apb_rst);
-+failed:
-+	for (u8 i = 0; i < tp_data->nb_links; ++i)
-+		tp_control_link_reset(&tp_data->links[i], true);
- 
--	tp_ref_clks_uninit(tp_data);
-+	reset_control_assert(tp_data->phy_rst);
- 
- 	return ret;
- }
+-		link->max_bit_rate = max_bit_rate;
++		link->bit_rate = max_bit_rate;
+ 		gphy->attrs.bus_width = num_lanes;
+ 		gphy->attrs.max_link_rate = max_bit_rate;
+ 		gphy->attrs.mode = PHY_MODE_DP;
 
 -- 
 2.56.1
