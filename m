@@ -1,104 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247254;
-	b=Gl+k8POVj0km5QmS4wGwJm7X+kFCr+TwlxGzEkJJcjL4KVUi1voiI3k9OhsAfFC0HnQU
-	 04P8VcqCEtL06LUECbyQMiFy1ybn/ythWoHpNDd71oXrRJHj4PnB5IRdo7J7Fna3nN5y2
-	 8znE0iL0t8JMjx2EgLlKZ3SwDcvEQ6pSdB2wpuAwaS+FfzkD52cXyEafcyRGr3nijP7rl
-	 XDRvlb4KMO6DnK82AxM5SJnhBK8CV9O+JbbHp+dvtvYz5RMtE3bCDlhUXfeFFzaH3VHrp
-	 MBt5SAmRZC1co0Dlrhx6k9Tp2M4hi0d1ijp5GquffUHW8cxDXN4wybkc23UORmD+IKw==
+	t=1796247345;
+	b=bjaXogQmKtk80NeKbS6UWM2dS4wnACw9zISOm+wdaF14wD9PFHYGAxzgbW2ztyRG1swg
+	 8nVRgiiNiDm6n71P3YsyCtPYDNpfFSlyD3yu1/qKfOsdMQRPNzqCjf868f9wMmm+MyZfF
+	 bFozUU8bPmM3YiJHsjpX/Sot6H3ZerRB3IUuDyPbndkkqT2s4vLDYiCO/gwzHYP/4Lbf3
+	 vVaf/jHwQnORoQyP+/n8EBaE/Io74tAs/RWDJ1bVaaglrAm9BukVOpZPp+rFTtsxSo/Ca
+	 lYoC3eFrd+nF+4zCZ1nrMfbq3MVwBH4OLdXxGz4m+TzWMbTN6mboYT2mabmps1iqbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247254;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6oxhCPT4ViiKPVjtX6772aKWHe19N9CAnngHXKZvTAs=;
-	b=5J1MuLQ1VKK5bLG5w/ykN1G+DnZKQ+2AajKxTrPZMhzctwhqQ6ybNi5RSYljr7K9fRXW
-	 5FTaE/amvXrT7BWIY7wUlXSdaB4NYvpnz1EydOd0g6lThp5oz/S9YHP0NCSwdaA+YlxKU
-	 Krq54KGPUb75kzwhuyQXOHo8gG+FTtGq849kEbbGoHVWmo5UfAplbbB7kXOxhbOc+ntZv
-	 1jEG7A4i/MvyUJ9EzlGYo1pt540pbcpwqUoR3ocT9Ptv8sRhVLePf+DhOD2C2TPFp3HWN
-	 XWRh7+rRz8COxsqVB1pEOLBZIkpIHmJUzJJ/FXg8MU657co1gb+QzCsSsSYXZTkEatA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247345;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
+	b=vHnYzX6KJT5dvkWqfZhkpHMm/x93+FpRcMyIQY5LWKvtX824T9+BzquI18UuxDe2J+UV
+	 AbgWa+hNY1i5iam+U7YVUD81rNE3NR26aAfN/4aFiNU1c5+5geVoSx6q13zM4Obv1PLSy
+	 R4aPLfjOcMBDGr1wA5ZS4PNOInSXUMsBrO3WcHo+15whpapzq2s5kSULF5ypTLN04oejE
+	 QZ5BmhOkDjW8XKyXITkSwjQDEKGJd0WwvPERt3PWA45/j6eAA1NI1Wxj1Rd3y+lm0a9nC
+	 644tUIpjpjICcwF2+YQD1ZAFiHBOHzWGqeraQsKVqV1ljUoY1FPKke1wokeWyFRVlUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YmH4qHrz;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8C5606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8C5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CFD606A322;
+	Wed,  2 Dec 2026 21:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YmH4qHrz
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so5925ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:34:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796247254; x=1796852054; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6oxhCPT4ViiKPVjtX6772aKWHe19N9CAnngHXKZvTAs=;
-        b=YmH4qHrzZ/mWIC9QDZSGBSrkvsonwE3PcXbvZiXd5Fl6D49vSxPDzwpeE0qbwla9ef
-         gUCPHFPRcNOIl7T85U4/vtsnr85rOGkgrVRAoZVEmw8+tNog1T5Pq+sDUAgpW4c09ddd
-         RDoHB6MNSgBFmYd6gHvJIw9W0rkfwQWz7hlBk5JA+VCYes9KdGZx3ljYf5so9P9QMZq1
-         ZqTn94Gzd+9mOnZqQBcSOS0CBBkPIlAQuF1wagw+9LFLefeKaauk1XeHfxx442In6Xny
-         MxENRMq4FnIpfMRN5jHh3kQCRGO+TdQjvQZzrVTtUbUH6qAPFNrPmWpQJlT4M9Ie79X6
-         DprQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247254; x=1796852054;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6oxhCPT4ViiKPVjtX6772aKWHe19N9CAnngHXKZvTAs=;
-        b=WS4tfWpMGAIqNAWm+hjAqeXdK8+wIAggVFnGKzO0Eb5toA/0c807iDtX4r3CElqBHH
-         3wUxPFx9+o4XET/DQ5Pay840ND13cYYFoZ75pQ/EWnqAH/FncnCGjWzVXzOdB4WNTNb/
-         so5xgxKP+XTc//doF0rLOyi9jDMDMM3VxEEHuWmUzSMVWYhIcvVSelJyFf9e8l0VFgPv
-         Gh9ZaZcvc9vb9PR6wDR4sbE303imrc4wLUmdeevVI2UsWdJnnBgvXgVTWHnTRv1nSXD4
-         HGgKqngLxZe8WxuM0GUcdOg7PGVB6+UfoeHG8dm9AN3m0MCFT2t9IUp68ewNd8VAPYzl
-         NGNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmeW9Tw0RxltU4Cg/cJAqeuDeWxMdzu0adTLwPYVv5AcakOS7hny1Qc9mR9Dhec4KlolhDwY/uOURp22g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YDIGbaX0GSfVcvWnb1hUL4NTacRadZWob/cyjh1kpmlribACe
-	n5kjVDqLaU/bHhwLNvz+feMDp3Pb1jqrZKrjIeCiAyWHjb7rwjv7dmdZ+M8TNwOsyw==
-X-Gm-Gg: AZFdTZfGPiO1SFP/8dRCxXv86zQgVEp1BS6XbqDYt3falIFobzGRkO36sw3oj+KgsxC
-	eUlN5/VY0GYICoSWaOndN51ATiQQnoiA859LoWSXv+PWmuuU9rxxm1OlgAWnco46tINFxv8uUgq
-	VxrV1uKNSmVy6S57lpKmIC5QIDY4t/w1vynufU7tLWryudyZ7Mh8fw2NFlPIbLH4pcua38QkINZ
-	y0B2VNdE4doa1SqTIONex4oTWjgZsI9lI5ILo/nhS8ArDWyqYBuSUoU+3gdFnWBQYpfbVfK7cOi
-	DTJkyN9UOI6YNmXkNfBkVE0/eCW1YZ8o63TxD9cA+Yp0CHlQ642drbuVSqU0kjBdXy+NHgj1jZr
-	MskX7LJSFEYPw0N3YtzafztBJC9sXPq/GV4vl4InWnhlOPtwwRwMTw+36e5v0Yd3TtfQkVULydP
-	z2/NMZq1UXbmnDW7bKcwOXJx/tRl8IpWBqmFsqJSOXXRRFGEGUZxCBAzLCAzYuBSSN78pF9rYJa
-	cTjmlZmIL+NPYBtyc2F1w0EJNDv76krzqMx1UesV8zpIZCkZxFr+A1l3HLZ+RtPGuu8+VMKPSdM
-	3QWjxs7pGRiPB2PuJMOZHADwqcxlwjiv029e5ziefCAJdDkDY1V4gJORNQvuMECF1CXMiRzigSI
-	QRw5+owGdzOnReBI5UNPI
-X-Received: by 2002:a17:903:3503:b0:2e7:e742:8bb5 with SMTP id d9443c01a7336-2f19726f6f2mr76065ad.14.1796247253103;
-        Wed, 02 Dec 2026 13:34:13 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm954970a91.3.2026.12.02.13.34.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:34:12 -0800 (PST)
-Date: Wed, 2 Dec 2026 21:34:09 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: Pranjal Shrivastava <praan@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
-	Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma <vipinsh@google.com>, 
-	Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>, 
-	John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 02/18] iommu: Implement IOMMU Live update FLB callbacks
-Message-ID: <aw9Ehd1sBgfflf2l@google.com>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-3-skhawaja@google.com>
- <aw3DAewDOvnhTHmB@google.com>
- <aw3Ezx2TwsQO-Ges@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937031F000C1;
+	Wed,  2 Dec 2026 21:35:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796247345;
+	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ghGWh67Eopp7Exehz8UEog6Uia06/YMc/gFHJV0ahq0tdAK0YoK1HndWYwQj8ftx8
+	 V3Z4XF2dt90h7P0mOuwMdNrrE1jcU0t2R/cqmwOV5FRgqhKnRjrRm61rWZ8kMFHYK7
+	 skXcAH48naoSwwhiWiNr+KWhPOsKW8/73bVnQ4NGyBfYNNHBKMaOFvV+6D5C8QCACH
+	 tr2MdYRXo5KR4H9wBl/zvmOCAHyQShAXEjjBs63RzcLvOIUVK4nlpJiXcNqL4GfyyW
+	 hE8bwyj69c4xO7Rn0lp+U8HhKNrnSAkYZHCUk/o3JSBqN7lH/aiwpVFj+prT0L1XET
+	 bpeIZR+9ogYTA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,89 +48,359 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <aw3Ezx2TwsQO-Ges@google.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 22:35:35 +0100
+Message-Id: <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
+Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
+ <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-4-xinmengs@nvidia.com>
+ <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
+In-Reply-To: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
 
-On Mon, Nov 30, 2026 at 06:47:43PM +0000, Pranjal Shrivastava wrote:
->On Mon, Nov 30, 2026 at 06:40:01PM +0000, Pranjal Shrivastava wrote:
->> On Mon, Nov 23, 2026 at 04:49:33AM +0000, Samiullah Khawaja wrote:
->> > Add liveupdate FLB for IOMMU state preservation. Use KHO preserve memory
->> > alloc/free helper functions to allocate memory for the IOMMU Live update
->> > FLB object and the serialization structs for device, domain and iommu.
->> >
->> > During retrieve, walk through the preserved obj array headers and
->> > restore each folio. Also recreate the FLB obj.
->> >
->> > +/*
->> > + * Restore a set of serialized objects from the previous kernel. The objects
->> > + * are read using the size recorded by the previous kernel in their header.
->> > + *
->> > + * Failure to restore preserved IOMMU state is considered fatal. This is
->> > + * because the IOMMU translations for preserved IOMMUs were kept enabled in the
->> > + * previous kernel and the preserved devices have their IOMMU domains still
->> > + * present. Not being able to restore means that the memory mapped into
->> > + * preserved domains might be already corrupted by the preserved devices.
->> > + */
->> > +static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa)
->> > +{
->> > +	size_t entry_size = sizeof(struct iommu_hdr_ser);
->> > +
->> > +	if (head_pa) {
->> > +		struct kho_block_header_ser *block = phys_to_virt(head_pa);
->> > +		struct iommu_hdr_ser *hdr = (void *)(block + 1);
->> > +
->> > +		entry_size = hdr->size;
->> > +	}
->> > +
->> > +	if (entry_size < sizeof(struct iommu_hdr_ser) ||
->> > +	    entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
->> > +		goto err_fatal;
->> > +
+On Wed Dec 2, 2026 at 5:19 PM CET, Gary Guo wrote:
+> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+>> +    /// Handle a VFIO ioctl.
+>> +    ///
+>> +    /// The default `vfio_pci_core_ioctl()` is available via
+>> +    /// [`Device::core_ioctl()`] for delegation.
+>> +    ///
+>> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
+>> +    #[optional]
+>> +    fn ioctl<'reg>(
+>> +        _dev: &Device<Self, Ioctl>,
+>> +        _reg_data: &Self::RegistrationData<'reg>,
+>> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
+>
+> If the API is from-scratch Rust design I'd actually make this two traits,=
+ with
+> these ioctls implemented on `OpenData` as a trait, and the `open_device` =
+and
+> other non-open-data methods only on `RegistrationData`.
+
+I think we'd still need an Operations trait carrying the type families,
+otherwise we'd probably have to fall back to ForLt if I understand correctl=
+y.
+
+Either way, I feel like that'd be an additional complication with not much
+benefit.
+
+> That said, this isn't too bad either so I guess it's okay.
+
+Yeah, I think it's pretty straightforward as is.
+
+>> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
+>> +///
+>> +/// Callback contexts expose only their matching core helper and cannot=
+ be
+>> +/// refcounted or shared across threads.
+>> +///
+>> +/// # Invariants
+>> +///
+>> +/// In addition to the invariants of `DeviceBase`:
+>> +///
+>> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_c=
+ore_init_dev()`.
+>> +/// - The callback data follows the VFIO registration and first-open/la=
+st-close lifetimes.
+>> +///   Open data is destroyed before PCI core close, and registration da=
+ta is
+>> +///   released after PCI core unregistration has drained callbacks.
+>> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_co=
+re_device, T, Ctx>;
+>> +
+>> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vd=
+ev) =3D=3D 0);
+>> +
+>> +impl<T: Operations> Device<T> {
+>> +    /// Allocate a VFIO PCI device for subsequent registration.
+>> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Sel=
+f>> {
+>> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).siz=
+e();
+>> +
+>> +        // SAFETY: The bound PCI device and static ops are valid. The a=
+llocation
+>> +        // includes the full Rust wrapper with kmalloc-compatible size =
+and alignment.
+>> +        let raw =3D from_err_ptr(unsafe {
+>> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), =
+&Self::OPS)
+>> +        })?;
+>
+> This doesn't make sure alignment is correct.
+
+It looks correct to me, what do you think is incorrect?
+
+(I think the justification could deal with the fact that _vfio_alloc_device=
+()
+uses kvzalloc(), but the code should be correct.)
+
+>> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
+>> +
+>> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device =
+in this new allocation,
+>> +        // which nothing else can access yet. `vfio_pci_core_device` be=
+gins with its
+>> +        // `vfio_device`, as asserted above.
+>> +        // INVARIANT: The layout and the initialized `raw` are as just =
+described.
+>> +        unsafe { Self::init(this.as_ptr()) };
+>> +
+>> +        // SAFETY: No registration or callbacks can observe this alloca=
+tion yet.
+>> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS }=
+;
+>> +
+>> +        // SAFETY: `this` owns the initial VFIO device reference.
+>> +        Ok(unsafe { ARef::from_raw(this) })
+>> +    }
+>> +}
 >>
->> With the callers passing sizeof(struct iommu_domain_ser) etc. Or, if
->> every layout change is supposed to bump IOMMU_LUO_FLB_VERSION (see the
->> comment on the ABI doc below), simply require that entry_size matches
->> sizeof() of the struct.
+>> [snip]
 >>
+>> +
+>> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
+>> +///
+>> +/// The open callback and the implemented I/O callbacks dispatch to `T`=
+; unimplemented I/O
+>> +/// callbacks are not installed. Other installed callbacks use VFIO cor=
+e functions or wrappers.
+>> +macro_rules! build_ops {
+>> +    ($T:ty) =3D> {
+>> +        bindings::vfio_device_ops {
+>> +            #[allow(clippy::disallowed_methods)]
+>> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
+>> +            init: Some(bindings::vfio_pci_core_init_dev),
+>> +            release: Some(bindings::vfio_pci_core_release_dev),
+>> +            open_device: Some(open_device_cb::<$T>),
+>> +            close_device: Some(close_device_cb::<$T>),
+>> +            ioctl: if <$T>::HAS_IOCTL {
+>> +                Some(ioctl_cb::<$T>)
+>> +            } else {
+>> +                None
+>> +            },
 >
->Oops, I lost a part of the comment while trimming, what I meant was:
->The lower bound here only guarantees that the common header is
->readable, but the users of these sets dereference each entry as the
->full iommu_{domain,device,hw}_ser. If the previous kernel recorded a
->smaller size, we'd read past the end of each object into the next
+> None here (and below) means returning EINVAL instead of forwarding to cor=
+e
+> callbacks. Is this what's whated? Most existing vfio pci variant drivers =
+forward
+> un-implemented callbacks.
 
-During restore we setup the block entry size according to the size
-specified by the previous kernel in the common header. If the previous
-kernel recorded a smaller size, the users of the _ser structs will only
-read that much.
+I suggested this in the last version, as it is consistent with the C API. I=
+f a
+driver wants to forward a callback to the core callback it does that explic=
+itly.
 
-Note that the size can increase without breaking the compatibility, so a
-newer kernel with larger _ser structs will be able to read the
-older/smaller preserved state by using size/feature bits to decide which
-part of the structs are valid.
+> Perhaps it's worth changing the C side to switch the meaning, but regardl=
+ess we
+> should consider what's actually the desired behaviour when people use Rus=
+t
+> abstraction's trait "provided methods".
 
-I will update the documentation with all this.
+I think returning EINVAL for these missing callbacks is intentional, i.e. t=
+he
+core returning EINVAL is valid behavior.
 
-But I think a buggy previous kernel can still set the size to be smaller
-than the minimum _ser struct, so I will add checks for that.
->entry. Should the lower bound be the size of the struct the set holds,
->e.g.:
 >
->  static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa,
->                    size_t min_size)
->  [...]
->      if (entry_size < min_size ||
->          entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
->         goto err_fatal;
+>> +            read: if <$T>::HAS_READ {
+>> +                Some(read_cb::<$T>)
+>> +            } else {
+>> +                None
+>> +            },
+>> +            write: if <$T>::HAS_WRITE {
+>> +                Some(write_cb::<$T>)
+>> +            } else {
+>> +                None
+>> +            },
+>> +            mmap: if <$T>::HAS_MMAP {
+>> +                Some(mmap_cb::<$T>)
+>> +            } else {
+>> +                None
+>> +            },
+>> +            request: Some(bindings::vfio_pci_core_request),
+>> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
+>> +                Some(get_region_info_cb::<$T>)
+>> +            } else {
+>> +                None
+>> +            },
+>> +            match_: Some(bindings::vfio_pci_core_match),
+>> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_=
+uuid),
+>> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature)=
+,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            bind_iommufd: None,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind=
+),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            unbind_iommufd: None,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_io=
+as),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            attach_ioas: None,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_io=
+as),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            detach_ioas: None,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pas=
+id_attach_ioas),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            pasid_attach_ioas: None,
+>> +            #[cfg(CONFIG_IOMMUFD)]
+>> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pas=
+id_detach_ioas),
+>> +            #[cfg(not(CONFIG_IOMMUFD))]
+>> +            pasid_detach_ioas: None,
+>> +            dma_unmap: None,
+>> +        }
+>> +    };
+>> +}
+>> +
+>> +/// The registration of a VFIO PCI variant device.
+>> +///
+>> +/// Owns both the VFIO device reference and the registration data, tyin=
+g
+>> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
+istered
+>> +/// on construction and unregistered when the `Registration` is dropped=
+.
+>> +pub struct Registration<'a, T: Operations> {
+>> +    dev: ARef<Device<T>>,
+>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
+>> +}
+>> +
+>> +impl<T: Operations> Device<T> {
+>> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
+>> +
+>> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci=
+_device_ops {
+>> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
+>> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
+>> +            Some(get_dmabuf_phys_cb::<T>)
+>> +        } else {
+>> +            None
+>> +        },
+>> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
+>> +        get_dmabuf_phys: None,
+>> +    };
+>> +}
+>> +
+>> +impl<'a, T: Operations> Registration<'a, T> {
+>> +    /// Register a previously allocated VFIO PCI device with its callba=
+ck data.
+>> +    ///
+>> +    /// `dev` must have been allocated for `pdev`, and can be registere=
+d only once. `D` is the
+>> +    /// PCI driver bound to `pdev`.
+>> +    ///
+>> +    /// # Safety
+>> +    ///
+>> +    /// The returned `Registration` must be stored in the bus device pr=
+ivate data of `D`, the
+>> +    /// driver bound to `pdev`, and must not be leaked: it has to be dr=
+opped while that driver
+>> +    /// is being unbound from `pdev`, or when its probe fails.
+>> +    pub unsafe fn new<D: pci::Driver>(
+>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>> +        dev: &Device<T>,
+>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+>> +    ) -> Result<Self> {
+>> +        const_assert!(
+>> +            D::DRIVER_MANAGED_DMA.is_some(),
+>> +            "VFIO drivers must manage DMA ownership"
+>> +        );
+>> +        const_assert!(
+>> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
+>> +            "VFIO PCI variant drivers do not support SR-IOV configurati=
+on"
+>> +        );
 >
->With the callers passing sizeof(struct iommu_domain_ser) etc.? Or, if
->every layout change is supposed to bump IOMMU_LUO_FLB_VERSION, simply
->require that entry_size matches sizeof() of the struct.
->
->Thanks,
->Praan
+> D has no association with `pci::Device` at all so it can be completely ar=
+bitrary
+> and the checks here don't really serve any soundness purpose.
 
-Thanks,
-Sami
+The unsafe contract currently requires D to be the bound driver, but we can
+avoid relying on that by checking the actual driver. I suggest adding the
+following methods to pci::Device<Bound> instead.
+
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 03b210a21cef..444a791ee534 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -795,6 +795,34 @@ pub fn pci_class(&self) -> Class {
+     }
+ }
+=20
++impl Device<device::Bound> {
++    /// Returns whether the bound driver manages DMA ownership.
++    #[inline]
++    pub fn driver_has_managed_dma(&self) -> bool {
++        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
+d.
++        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
++
++        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
+_driver`.
++        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
+, driver) };
++
++        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable=
+ while registered.
++        unsafe { (*driver).driver_managed_dma }
++    }
++
++    /// Returns whether the bound driver provides an SR-IOV configuration =
+callback.
++    #[inline]
++    pub fn driver_has_sriov_configure(&self) -> bool {
++        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
+d.
++        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
++
++        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
+_driver`.
++        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
+, driver) };
++
++        // SAFETY: `driver` is valid and `sriov_configure` is immutable wh=
+ile registered.
++        unsafe { (*driver).sriov_configure }.is_some()
++    }
++}
++
+ impl<'a> Device<device::Core<'a>> {
+     /// Returns the total number of VFs, or [`None`] if SR-IOV is not avai=
+lable.
+     #[inline]
+
+We could also have a new type pci::BoundDriver with Opaque<bindings::pci_dr=
+iver>
+having the corresponding methods, but that seems overkill for now.
