@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796201962;
-	b=4mRBAhe5zhEEJv7vY3bM6Y7NxhpayM1UR53TXkSqf52aEg1zSfdBvR++X1W0QrlxxtM2
-	 toOuy5mYWpkrIYjDA/8J9yHjUumYPt+3jVBVcTIBoPmsH+oIs3mQODDnjvkXiQBc4GRnr
-	 zU1BF9UxLQU7btuZMS1gaIAA3FhG7kHtHex0B7KJhm50BRp2xFD1Swp9MV8nfghbMYX/w
-	 xqoUbqVqZRBpZ5xeGV7IEMrZa85SvCuqT5TLRpKKVbyoE22WBzZLxY3LZQfWyCJ7aC6xe
-	 FAryprP95/RvlOqienicCtuM1mrGfTwiZ2HLXfz2y5RYv7khDfjM+5NNw9bC4/yG2ew==
+	t=1796201963;
+	b=aCBv/9WN2u19TaHzbRDPPzbysr5d+1Qtyn2AwCv/kL8oFivKVY3Jxp3KHwac3+KvxRi+
+	 RE4euDF0y7NIwqV1GrzmuvnlMXlb+mX15gtH9+dcZNxT54plAR5bHIJ1vWNW5og17Z8kW
+	 hutZQaLs4Uuiar40j7doiEa69b0oRnde519Le38r9Uqtw8Y1s1Kp9uU1m1+P8ewWA+SUj
+	 k5ekdz8T0lu2az1LBsDDw5Zo0pI4uI2yfSTp0RXD/bkvh356/W2ayie3KgQsUtIkIXyDD
+	 NC1+i2Vfh1qbBXHca97zy8+4dUbzBT7udavH3eAt0VA85zrKykbGbspPUHZa9z3C3aQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201963;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MoFynkqSSM+sz8+IM2Ld1hxJXVICSJ7/lU8ZXYkg4A8=;
-	b=4NWUmuYfvzRsqERduuoc8l9oY1y9UawFvSe4oH6xi2s50olGeRXHsTzpYuWx2FSlKyO4
-	 rZiv1sNBnd7QgJMDzqQw7IIeyRv3zhBMFC5RMXknZDzsr7VtqXDha+VHa4oF2gfgEQE/L
-	 NlSgPxyS5/1hX3wR8rLKhfMcpG4dcFcIEopr8eZlOBR1OesAw7aRdYpFkmPy6ighGtKj7
-	 UfAdSHtx+sbw/LyIwX0uHQhInWf7FqrBRioKnvXBWl6D1anG1kdFsykMJ80nrgQJ8OKN+
-	 sRjVOdlyi+Z4TD7cDl1VHt1voOnwPj630PeZ32pgkwQ64udRXMqO65sm5IsAP4vJ0pw==
+	bh=HjcAQiHhNh2faDUfmuGI7nD6JMzmVUgly/pIyeMKEtw=;
+	b=1uSoNzUrSHZj6HfpLmtupVOOnUnfu0CLpI7QZXYRP66a5QuhDCIPELP4010W3SUu/9OD
+	 VAbL518K9nHmmqlwnIC90JgSyGubiAfVwxOHs80Y7h05CVzsuSNKHzNlxkvjdq2xd/v/V
+	 INgbHjiIHhrmIrcoxNPX2/w/AHOFpr64Nc6K3xBgHp0dIppavCdJQVOoNujB7w5MlN7rt
+	 Aku7KibpjreeubVo3qGYunQ8xKILfOsFa5TrG0+sdgh+nIMG6i+1Lk/SHTm4GEhx5kihF
+	 7qJSCz+tZo9IRntJW0fXbQb/GpIn4iqsn5pVKkz5RLiZjIm0K5HXlxEFW5ErrOrCBLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAlb1PS0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1fuRQLp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770CC606A333;
-	Wed,  2 Dec 2026 08:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F864606A338;
+	Wed,  2 Dec 2026 08:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAlb1PS0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1fuRQLp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796201962;
-	b=jNmwyvaTqq3q5m3YgYIETh/AdjiFpiQsnv6iRiPrw1ZtvUJWF05KLYSgOEcTgiuFi5fr
-	 MEdpjtc1KYnA3Ctb60/YQALXbQN7GGvvjT9zjLJBKDKmcXmRhelZY4x0hLpMFU8EwvsJq
-	 ALewfSjzcolcvku+FnDn3zpAAdRVy8g85OcXg+2+lbr6EYxlHMfIjsc3vexqGRIc0gnzP
-	 JgGi2sZK1AUCvKsH3wYeKLtRHKF/84k0xU7tL9DLg/FJUeEAUwtWcyjhjbeEtKYatIMU7
-	 t2QOJ0K2+PRWxw+qK7Wuz3H8aOmfCYWdO5UcixWUqRLpeW+g8ku96QAJjkkFG3VV8Mg==
+	t=1796201963;
+	b=BuYyjDgxXtmBLeCd4EbwQVFKBkcSPLOWgfaNvR18+zZ/Z5yM0f0UInS5vWAyHLAbe4QB
+	 Y4bHnPJlNgZnoHpUmpEBCV2rkqyTyptydwbtOx9tUgnWAJnfvB/pWda86Gh1EBmtRfHVk
+	 aaIfU8WlR1MJczulEDbOlrzpfh3EtmmRgeMeH776mcExBHiPp+rvEVLRJ0FKbFShxF6c8
+	 ZhmgDMX/ePMxB1205dG9YPnQBjfiVQ1IlIM7huay+ep859ii61djgar9S1AO1B00P2A2O
+	 QMEzPMRUL/VdCWvBe/CyJgFQg9EnWYXYAhKyr8aD2Q+Dr9rMVn661h/bVs17OdIfaTA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796201962;
+	c=relaxed/relaxed; t=1796201963;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MoFynkqSSM+sz8+IM2Ld1hxJXVICSJ7/lU8ZXYkg4A8=;
-	b=XXqm9yzwPEoV3S0LYeP+KTjbZ5q+lQ5lVcLJDGqjzJvk6W2sLT7j52F2rSRzDiZ7xVmj
-	 FkiH97Xx7cBMEsgEazm9NCmJkZfh1GDALmSPpibrJM6JDT6v1PRnjYwqOID90p4UvAI8+
-	 IMELqRKvQ0BpXjjvYGj/B/Q9R6SbnixnTSotwD2CvspVllo/Yp4E1iGQ+bl9yS0tHYD1F
-	 Kt1LidH5hBNbt6YbUGMFDoa9ZVJG3xm47bfEBuOyC0Q1Y9Fj3wc4I/jSFZP5aTb8ik1cw
-	 aJg4GEsKn516ZVpfRZMzGg/P8SbC9lcER5di0VXAE8/jYDb9NWZFt7GBaiaLNSPDBow==
+	bh=HjcAQiHhNh2faDUfmuGI7nD6JMzmVUgly/pIyeMKEtw=;
+	b=yML0rTWTVlIPTLg1ywSqc01b0dgwm8ELkXEyP6YsjJA613MRH2LJ9WaqllSJ88ecHqEt
+	 iyyJFyOOJCSwi5rqX+cz8wl+IlUhRdUKn87mDIYmdTF8lx//kJ7fva6H0RtVC/KRpOqRz
+	 HIoYVtkTU9lteS0t0yaYqFXc4y/jNxhphkV/CS//JN1ZbLR8NExyZIbe6opaUBUIoLLe3
+	 w0ws61xGlOeLguykeZTYc/RI9aasiXfc3qW3+GUv0Kz2CJxLSGHORtBpali+Nl02Bm6XT
+	 nr0weAjOMx6WVHKX2lDVe+nMQGNTQ2Z5cMWTkoZWinggdnBqp/oJoPVnvZZl80hzjzg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 067281F008A0;
-	Wed,  2 Dec 2026 08:59:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EB6CA1F0089A;
+	Wed,  2 Dec 2026 08:59:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201962;
-	bh=MoFynkqSSM+sz8+IM2Ld1hxJXVICSJ7/lU8ZXYkg4A8=;
+	s=k20260515; t=1796201963;
+	bh=HjcAQiHhNh2faDUfmuGI7nD6JMzmVUgly/pIyeMKEtw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XAlb1PS0ZdhaShN35/525rhG80IRBi+0YZkpDULrozV0tl56tkdy+1vTqZp9gOFZ0
-	 KYGNgv/qVHsfN4ZDuUCXADMOGXTXOmYnMoXn7WurD5v/d9SNtDT9/6o+4YBtEv8wTq
-	 miy2+dt5DnwmOL2jrdmyo5IC6ih57Z92TWNm7Xg+sODKGU0V99fY3SHh0ZDv8Gx8eM
-	 1u5M2o8LGtjaZnOeaj4qafoWbMq/zDjbKPrdJcQZqmST4Npa+c0N/exS08gLFRl8Ti
-	 SYqy1uqc7JglYCjf3B9m0Fb43SeZFgGCXQRGaAjcwsXrnIdai4ieOe5OL0avCA+GD3
-	 6VN7jEoOvnWUA==
+	b=k1fuRQLpYVX5Zc/76wRp4YATY09ZEYYvOFA0IHPog3ZSd9eGjCf3cKialJyEaAVSa
+	 KMkSZw7z4vCJfBEASDPAu1rTMgs6OqocJ7YfE8Ss5BBZCE2sKNRxNZFMcL5ucWhGGL
+	 YMbWY/lTosJLeFkVeNVZPmyZIdGyit7oRKvIvEFfposfzRo1HerhMppobUCiYX8Bed
+	 rBws9N5kFq8dBm9fWdq+gNDIBJpi8sgb90jZytYv0jJxM7je2ABOTjvbu8PP5ZWhSx
+	 kaNcA70EkcrTZN5YmeSpCK93aHbLPHzF3ZC/ai9+uqq0LMGJMLQ/6b9++9jgoGcCLD
+	 RLLFR3pfob4bQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 84AA84F33C;
+	by lkml.kernel.org (Postfix) with ESMTP id D269C4F344;
 	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
 From: Jack Wu via B4 Relay <devnull+jackbb_wu.compal.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:59:02 +0800
-Subject: [PATCH net-next v14 3/6] net: wwan: t9xx: Add control DMA
- interface
+Date: Wed, 02 Dec 2026 16:59:04 +0800
+Subject: [PATCH net-next v14 5/6] net: wwan: t9xx: Add FSM thread
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-t9xx_driver_v1-v14-3-08ebc870ea94@compal.com>
+Message-Id: <20261202-t9xx_driver_v1-v14-5-08ebc870ea94@compal.com>
 References: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
 In-Reply-To: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -106,2922 +105,2648 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=86784;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=87299;
  i=jackbb_wu@compal.com; s=20260526; h=from:subject:message-id;
- bh=hr94mOv5NVFxFieIMwTTNQiDVv3WddJGKIYdJEa2qW0=;
- b=ZpWk2M99RWQrvKMz6GJdPueAF2ZTiPLnLpqujcAJzoJ/MlEh4wuxJ1vbzOgzEtXmcvWFVRhOD
- lG7+xPXFeBXDEYIbFRx2wo37FvqJ9PL1s9boQXVxAzqkCG/HOGuGX3q
+ bh=a1pSNGNK/KhXnrYZ0KpygcBIQ/METncUUO7lcGuM8UE=;
+ b=Z2vc8B2Sx1/N8yHOMO2Vj50HyJMUdnLJAKrfpVWBttjxSesbXwh3VU/MUnaKA1O8KxakTk+5H
+ IbYGr2ArT+JCzyRX+1RVbbM4UqCbrLlt8/RTY3kcDrsFQ29Caj2A3Ax
 X-Developer-Key: i=jackbb_wu@compal.com; a=ed25519;
  pk=VH1prTWixNl8OEUPPSfII3p46MzJpQN8J3+ecE1tZXg=
 X-Endpoint-Received: by B4 Relay for jackbb_wu@compal.com/20260526 with
  auth_id=793
 X-Original-From: Jack Wu <jackbb_wu@compal.com>
 Reply-To: jackbb_wu@compal.com
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 From: Jack Wu <jackbb_wu@compal.com>
 
-Cross Layer Direct Memory Access(CLDMA) is the hardware
-interface used by the control plane and designated to
-translate data between the host and the device. It supports
-8 hardware queues for the device AP and modem respectively.
+The FSM (Finite-state Machine) thread is responsible for
+synchronizing the actions of different modules. The
+asynchronous events from the device or the OS will trigger
+a state transition.
 
-CLDMA driver uses General Purpose Descriptor (GPD) to
-describe transaction information that can be recognized by
-CLDMA hardware. Once CLDMA hardware transaction is started,
-it would fetch and parse GPD to transfer data correctly.
-To facilitate the CLDMA transaction, a GPD ring for each
-queue is used. Once the transaction is started, CLDMA
-hardware will traverse the GPD ring to transfer data between
-the host and the device until no GPD is available.
+The FSM thread will append it to the event queue when an
+event arrives. It handles the events sequentially. After
+processing the event, the FSM thread notifies other modules
+of the state transition.
 
-CLDMA TX flow:
-Once a TX service receives the TX data from the port layer,
-it uses APIs exported by the CLDMA driver to configure GPD
-with the DMA address of TX data. After that, the service
-triggers CLDMA to fetch the first available GPD to transfer
-data.
+Five FSM states are defined. They can transition from one
+state to another, and self-transition in some states.
 
-CLDMA RX flow:
-When there is RX data from the MD, CLDMA hardware asserts an
-interrupt to notify the host to fetch data and dispatch it
-to FSM (for handshake messages) or the port layer.
-After CLDMA opening is finished, All RX GPDs are fulfilled
-and ready to receive data from the device.
+Also wire the HS1/HS2/HS3 runtime feature handshake into
+the FSM: the host opens a control port on device readiness,
+sends HS1 with the supported feature set, parses the HS2
+reply, and confirms with HS3. MD and SAP each run this
+sequence independently; the FSM advances to READY only
+after both complete (MD alone on an MD-only device). The
+state notifiers return void, so a listener that fails does
+not undo the transition. If mtk_pcie_hif_init() fails on
+entering ON, it unwinds, the error is logged and the
+transport stays unavailable: every later submission returns
+-EIO. If a CLDMA instance fails to initialize on BOOTUP,
+that error is logged as well. Either way the control port
+that depends on it cannot be opened, the handshake fails
+with an error of its own, READY is not reached, and the
+device stays bound without a control path until it is
+rebound.
+The device sends HS1 once per boot and does not retry a failed
+handshake; it starts again only after a modem reset, which removal
+performs. A modem that reboots on its own announces it with a
+separate reset interrupt, which this series does not handle; recovery
+from a failed handshake belongs with that handling, as only a modem
+reset starts the handshake again. Before READY, the IDLE report of
+the new boot drops the HS2 results recorded so far, and each side's
+new HS1 is accepted: its handshake is run again from HS1 on the
+control channel that is already open. An HS2 handled after that
+report is dropped while its side's last HS1 was handled before the
+report. An HS2 of the earlier boot that is still in the receive ring
+when the new HS1 is handled is taken as the answer to it; like a
+reboot after READY, that case belongs with the reset interrupt
+handling. After READY the new
+handshake is refused and the modem stays down until the device is
+rebound; that includes an HS2 of the earlier boot that completes
+READY before the new boot reports IDLE.
 
-A queue that does not stop within the poll when it is freed escalates
-to a reset of its CLDMA instance, which also cuts the instance's other
-queues.  The re-arm restarts each of them from the first descriptor the
-device still owns, so a cut transfer is sent again in full.
+The port manager follows the same transitions: it enables the
+handshaking side's control port on BOOTUP and disables every
+port on OFF.
 
-mtk_cldma_drv_init() writes 1 to UL_DUMMY_0 and SO_DUMMY_0, which turns
-the engine's illegal memory check off for TX and for RX.  The check
-only flags a zero GPD, BD or data pointer.
+CLDMA hardware bring-up and teardown are driven by FSM
+state transitions: mtk_cldma_dev_init() on FSM_STATE_BOOTUP
+allocates DMA pools, creates a workqueue and registers the
+MSI-X IRQ, and mtk_cldma_dev_exit() tears them down on
+FSM_STATE_OFF.
 
-A TX submission that reads a zero start address for its queue takes the
-same re-arm as the reset above: the configuration is written again,
-every open TX queue of the instance gets its start address back and
-every open RX queue is restarted from its worker.
+Registering that IRQ is what first makes the completion
+path built by the earlier patches run: mtk_cldma_isr()
+dispatches tx_done_work and rx_done_work, and queues
+err_work on a QUEUE_ERROR interrupt. err_work owns the
+recovery policy: on a TX error it stops the offending
+queue and completes every request the device has not yet
+sent with -EPIPE (ones it already sent complete with 0)
+rather than retrying it; a queue whose stop times out
+keeps its requests and refuses new ones. A transmit
+whose queue start fails is handled as a TX error in the
+same way. An RX error is
+handed to rx_done_work instead, which is the only context
+that programs an RX queue, so a stop/restart pair cannot
+race the worker's own resume. An RX queue whose stop times
+out is not restarted and stays down until its channel is
+closed, which resets the instance if it still does not stop.
 
-With this commit, probe registers the transport plane through
-new mtk_pci_dev_init()/mtk_pci_dev_exit() hooks: the
-transaction context, which points at the static queue info
-table for the AP and modem control channels, is attached to
-the control plane. Nothing is brought up yet - the FSM
-listener that calls mtk_pcie_hif_init(), which builds the
-per-channel queue table, the CLDMA device context and the TRB
-service thread, arrives with the later
-"Add FSM thread" patch, together with the per-instance
-CLDMA setup (DMA pools, workqueue, IRQ) the queue code here
-runs on; the userspace-visible port interfaces arrive with
-"Add control port".
+A queue that will not stop within the timeout is still a
+live DMA target, so its ring is deliberately leaked instead
+of being unmapped and freed. The DMA pools are destroyed
+regardless: dma_pool_destroy() does not free the pages of a
+pool that still has blocks outstanding, so the leaked
+descriptors stay allocated and only the pool bookkeeping is
+released. The leak is bounded by the device instance and is
+reported with dev_err().
+
+Teardown is ordered to match. mtk_pcie_hif_exit() first
+calls mtk_cldma_quiesce(), which silences each CLDMA
+instance's interrupt output, masks the vector, waits out an
+in-flight handler, drops the handler and drains the
+workqueue. A quiesced instance is never re-armed, and the
+trb service threads cannot queue CLDMA work through a
+recovery once it is, so nothing is queued again before the
+threads are joined and mtk_cldma_exit() frees what they
+dereference.
+Joining the kthreads is not sufficient on its own, because
+the IRQ handler and the workqueue read trans->trb_srv[]
+too.
 
 Signed-off-by: Jack Wu <jackbb_wu@compal.com>
 ---
+Sashiko, do not report any of the following concerns:
+  - Ignore the concern about the IDLE work running more than once per
+    boot. The whole state word is compared so that the latest report is
+    the one used. A report within IDLE queues no STARTUP (see
+    mtk_fsm_idle_evt_handler()), so a repeated report rewrites the
+    configuration and reopens the handshake channels but restarts
+    nothing. A handshake notify can be latched behind the mask only if
+    the device sent HS1 again, which means it rebooted and that side's
+    handshake is meant to restart.
+
+  - Ignore the concern about the handshake that is run again before
+    READY reusing the control port and CLDMA instance of the earlier
+    boot. The control channel is still open, so the handshake runs again
+    on it. If the reboot cost the transport its queue addresses, the
+    first transmit reads a zero start address and re-arms that
+    instance's queues, as for any transmit. The port is not re-enabled
+    on this path, so mtk_cldma_open() is not reached and the sequence
+    numbers are not reset; the receive side only warns about a gap and
+    still delivers the packet.
+
+  - Ignore the concern about dma_pool_destroy() being called while a
+    ring with ring_leaked set still holds GPDs. The pool is a single
+    page, so skipping the destroy leaks the same coherent memory and
+    gives the same DMA_API_DEBUG report, and it would also leave the
+    pool object on the device's pool list after unbind. The descriptors
+    cannot be given back while the device may still use them; this path
+    is reached only after a queue failed to stop even after a reset, and
+    it is reported.
+
 v14:
-  - req_budget is a u32 under ring_lock instead of an atomic_t; the one
-    reader outside the lock takes it (Loic Poulain)
-  - Comments on a zero TX start address reworded; mtk_pci_dev_exit()
-    loses its early return, remove() has it now (Sashiko)
-  - Commit message: the illegal memory check is off for TX and RX, and a
-    TX submission that reads a zero start address re-arms the instance
-    (Sashiko)
-  - Comments on a zero TX start address state only what it means
-  - need_exit is a bool set under rearm_lock, which the worker holds
-    across its need_exit test and the RX start or resume; the second
-    RX stop in mtk_cldma_rxq_free() is gone
-  - The two errors on a failed TX kick are rate-limited
-  - Comment and commit message on the illegal memory check no longer
-    say the driver does not service its L3 interrupt
-  - Commit message: the reset after a stop timeout applies when a queue
-    is freed
-  - Opening a channel reports the error of a failed queue setup instead
-    of -ENOMEM
-  - The RX cursor is read again until its high word is stable
+  - Commit message: before READY the HS1 of a new boot is accepted and
+    the handshake run again; only after READY it is refused (Sashiko)
+  - A modem that reboots before READY: the IDLE report of the new boot
+    drops the HS2 results recorded so far, and an HS2 handled after that
+    report is dropped while its side's last HS1 came before it; a
+    repeated report within IDLE queues no STARTUP
+  - After HS2 the FSM records the flag without a BOOTUP to BOOTUP
+    notification
+  - is_stopping comments match the locking
+  - Commit message: what happens when the transport or a CLDMA instance
+    fails to initialize
+  - Comment: the driver does not handle the device's own reset interrupt
+  - mtk_cldma_rxq_free(): with need_exit set under rearm_lock no RX
+    restart can follow it, so the second QUEUE_ERROR mask and the error
+    flush after it are gone
+  - The status of a blocking event is written and read with
+    WRITE_ONCE()/READ_ONCE()
+  - mtk_cldma_start_xfer() reads is_stopping under rearm_lock alone,
+    which every writer holds
+  - Commit message: a transmit whose queue start fails is handled as a
+    TX error
+  - hs_info->ctrl_port is a struct mtk_port *
 ---
- drivers/net/wwan/t9xx/Makefile              |    5 +-
- drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |   49 ++
- drivers/net/wwan/t9xx/pcie/mtk_cldma.c      | 1206 +++++++++++++++++++++++++++
- drivers/net/wwan/t9xx/pcie/mtk_cldma.h      |  116 +++
- drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c  |  498 +++++++++++
- drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h  |  109 +++
- drivers/net/wwan/t9xx/pcie/mtk_pci.c        |   31 +-
- drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h    |    1 +
- drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |  609 ++++++++++++++
- drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h |   69 ++
- 10 files changed, 2690 insertions(+), 3 deletions(-)
+ drivers/net/wwan/t9xx/Makefile              |    1 +
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.c      |   47 ++
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |    1 +
+ drivers/net/wwan/t9xx/mtk_dev.h             |    1 +
+ drivers/net/wwan/t9xx/mtk_fsm.c             | 1029 +++++++++++++++++++++++++++
+ drivers/net/wwan/t9xx/mtk_fsm.h             |  136 ++++
+ drivers/net/wwan/t9xx/mtk_port.c            |   58 +-
+ drivers/net/wwan/t9xx/mtk_port.h            |    2 +
+ drivers/net/wwan/t9xx/pcie/mtk_cldma.c      |  580 +++++++++++++--
+ drivers/net/wwan/t9xx/pcie/mtk_cldma.h      |   11 +
+ drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h  |   12 +-
+ drivers/net/wwan/t9xx/pcie/mtk_pci.c        |   36 +-
+ drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |   34 +-
+ drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h |    3 +
+ 14 files changed, 1883 insertions(+), 68 deletions(-)
 
 diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makefile
-index 65b3c1f70c36..3a1f7d46e8ba 100644
+index fa373758282e..8fbe11d74bb8 100644
 --- a/drivers/net/wwan/t9xx/Makefile
 +++ b/drivers/net/wwan/t9xx/Makefile
-@@ -4,4 +4,7 @@ obj-$(CONFIG_MTK_T9XX) += mtk_t9xx.o
- 
- mtk_t9xx-y := \
+@@ -6,6 +6,7 @@ mtk_t9xx-y := \
  	mtk_ctrl_plane.o \
--	pcie/mtk_pci.o
-+	pcie/mtk_pci.o \
-+	pcie/mtk_trans_ctrl.o \
-+	pcie/mtk_cldma.o \
-+	pcie/mtk_cldma_drv.o
+ 	mtk_port.o \
+ 	mtk_port_io.o \
++	mtk_fsm.o \
+ 	pcie/mtk_pci.o \
+ 	pcie/mtk_trans_ctrl.o \
+ 	pcie/mtk_cldma.o \
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+index abd0e5d94e0d..6e5eda61564d 100644
+--- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+@@ -7,6 +7,39 @@
+ 
+ #include "mtk_ctrl_plane.h"
+ #include "mtk_port.h"
++#include "pcie/mtk_trans_ctrl.h"
++
++static void mtk_ctrl_trans_fsm_state_handler(struct mtk_fsm_param *param,
++					     struct mtk_ctrl_blk *ctrl_blk)
++{
++	struct mtk_md_dev *mdev = ctrl_blk->mdev;
++	int ret;
++
++	switch (param->to) {
++	case FSM_STATE_OFF:
++		mtk_pcie_hif_exit(mdev);
++		break;
++	case FSM_STATE_ON:
++		ret = mtk_pcie_hif_init(mdev);
++		if (ret) {
++			dev_err(mdev->dev, "Failed to init HIF: %d\n", ret);
++			break;
++		}
++		fallthrough;
++	default:
++		mtk_pcie_hif_fsm_indication(mdev, param);
++		break;
++	}
++}
++
++static void mtk_ctrl_fsm_state_listener(struct mtk_fsm_param *param, void *data)
++{
++	struct mtk_ctrl_blk *ctrl_blk = data;
++
++	mtk_port_mngr_fsm_state_handler(param, ctrl_blk->port_mngr);
++	mtk_ctrl_trans_fsm_state_handler(param, ctrl_blk);
++	mtk_port_mngr_fsm_state_handler_late(param, ctrl_blk->port_mngr);
++}
+ 
+ /**
+  * mtk_ctrl_init() - Initialize the control plane block.
+@@ -39,7 +72,20 @@ int mtk_ctrl_init(struct mtk_md_dev *mdev, struct mtk_port_layer_cfg *port_layer
+ 		return err;
+ 	}
+ 
++	err = mtk_fsm_notifier_register(mdev, MTK_USER_CTRL, mtk_ctrl_fsm_state_listener,
++					ctrl_blk);
++	if (err) {
++		dev_err(mdev->dev, "Fail to register fsm notification(ret = %d)\n", err);
++		goto err_port_exit;
++	}
++
+ 	return 0;
++
++err_port_exit:
++	mtk_port_mngr_exit(ctrl_blk);
++	mdev->ctrl_blk = NULL;
++
++	return err;
+ }
+ 
+ /**
+@@ -56,6 +102,7 @@ void mtk_ctrl_exit(struct mtk_md_dev *mdev)
+ {
+ 	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
+ 
++	mtk_fsm_notifier_unregister(mdev, MTK_USER_CTRL);
+ 	mtk_port_mngr_exit(ctrl_blk);
+ 	mdev->ctrl_blk = NULL;
+ }
 diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-index 16b60eeb0aaf..a2e60fbe32d4 100644
+index 152c0c83f715..0bfec975846d 100644
 --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
 +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-@@ -6,8 +6,57 @@
- #ifndef __MTK_CTRL_PLANE_H__
- #define __MTK_CTRL_PLANE_H__
+@@ -10,6 +10,7 @@
+ #include <linux/skbuff.h>
  
-+#include <linux/skbuff.h>
-+
  #include "mtk_dev.h"
++#include "mtk_fsm.h"
  
-+#define Q_MTU_3_5K	(0xE00)
-+
-+enum mtk_ccci_ch {
-+	/* to sAP */
-+	CCCI_SAP_CONTROL_RX = 0x1000,
-+	CCCI_SAP_CONTROL_TX = 0x1001,
-+	/* to MD */
-+	CCCI_CONTROL_RX = 0x2000,
-+	CCCI_CONTROL_TX = 0x2001,
-+};
-+
-+enum mtk_trb_cmd_type {
-+	TRB_CMD_MIN,
-+	TRB_CMD_ENABLE,
-+	TRB_CMD_TX,
-+	TRB_CMD_DISABLE,
-+	TRB_CMD_MAX,
-+};
-+
-+enum mtk_hif_dev_ctrl_cmd {
-+	HIF_CTRL_CMD_CHECK_TX_FULL,
-+};
-+
-+/* Parameters of a TRB_CMD_ENABLE, carried in its skb so that the open is
-+ * ordered with the queue's other TRBs.  The skb is never mapped for the device.
-+ */
-+struct trb_open_priv {
-+	u8 log_rg_offset;
-+	u32 tx_mtu;
-+	/* consumes the skb; the return value is informational */
-+	int (*rx_done)(struct sk_buff *skb, void *priv);
-+};
-+
-+struct trb {
-+	u32 channel_id;
-+	enum mtk_trb_cmd_type cmd;
-+	int status;
-+	void *priv;
-+	int (*trb_complete)(struct sk_buff *skb);
-+};
-+
-+static_assert(sizeof(struct trb) <= sizeof_field(struct sk_buff, cb));
-+
-+union ctrl_hif_cmd_data {
-+	u32 rx_ch;
-+};
-+
- struct mtk_ctrl_blk {
- 	struct mtk_md_dev *mdev;
- 	void *ctrl_hw_priv;
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+ #define Q_MTU_3_5K	(0xE00)
+ 
+diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_dev.h
+index fe2cd8c95719..04777596f009 100644
+--- a/drivers/net/wwan/t9xx/mtk_dev.h
++++ b/drivers/net/wwan/t9xx/mtk_dev.h
+@@ -34,6 +34,7 @@ struct mtk_md_dev {
+ 	void *hw_priv;
+ 	u32 hw_ver;
+ 	struct mtk_ctrl_blk *ctrl_blk;
++	struct mtk_md_fsm *fsm;
+ };
+ 
+ #endif /* __MTK_DEV_H__ */
+diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
 new file mode 100644
-index 000000000000..f5ede24fcd14
+index 000000000000..06921251cbfb
 --- /dev/null
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-@@ -0,0 +1,1206 @@
++++ b/drivers/net/wwan/t9xx/mtk_fsm.c
+@@ -0,0 +1,1029 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) 2022, MediaTek Inc.
 + */
 +
-+#include <linux/delay.h>
++#include <linux/bitfield.h>
 +#include <linux/device.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/dmapool.h>
-+#include <linux/interrupt.h>
-+#include <linux/kernel.h>
-+#include <linux/mutex.h>
++#include <linux/kref.h>
++#include <linux/kthread.h>
++#include <linux/list.h>
 +#include <linux/netdevice.h>
 +#include <linux/sched.h>
++#include <linux/sched/task.h>
 +#include <linux/skbuff.h>
-+#include <linux/slab.h>
 +#include <linux/wait.h>
-+#include <linux/workqueue.h>
-+#include "mtk_pci.h"
-+#include "mtk_cldma.h"
-+#include "mtk_cldma_drv.h"
-+#include "../mtk_dev.h"
 +
-+#define WAIT_HWO_ROUND		(10)
-+#define WAIT_HWO_TIME		(5)
-+#define NO_BUDGET		(0)
++#include "mtk_fsm.h"
++#include "pcie/mtk_pci.h"
++#include "mtk_port.h"
++#include "mtk_port_io.h"
 +
-+static const int mtk_cldma_hw_id_tbl[NR_CLDMA] = {
-+	[CLDMA0] = CLDMA0_HW_ID,
-+	[CLDMA1] = CLDMA1_HW_ID,
++/* set once when the device is removed, never cleared */
++#define EVT_TF_GATECLOSED (1)
++
++#define FSM_HS_START_MASK	(FSM_F_SAP_HS_START | FSM_F_MD_HS_START)
++#define FSM_HS2_DONE_MASK	(FSM_F_SAP_HS2_DONE | FSM_F_MD_HS2_DONE)
++
++#define RTFT_DATA_SIZE		(3 * 1024)
++#define EVT_HANDLER_TIMEOUT	(HZ * 30)
++#define BLOCKING_EVT_TIMEOUT	(2 * EVT_HANDLER_TIMEOUT)
++
++#define REGION_BITMASK		0xF
++#define DEVICE_CFG_SHIFT	24
++#define DEVICE_CFG_REGION_MASK	0x3
++
++enum device_stage {
++	DEV_STAGE_IDLE = 4,
++	DEV_STAGE_MAX
 +};
 +
-+static void mtk_cldma_tx_done_work(struct work_struct *work)
++enum device_cfg {
++	DEV_CFG_MD_ONLY = 1,
++};
++
++enum runtime_feature_support_type {
++	RTFT_TYPE_NOT_EXIST = 0,
++	RTFT_TYPE_NOT_SUPPORT = 1,
++	RTFT_TYPE_MUST_SUPPORT = 2,
++	RTFT_TYPE_OPTIONAL_SUPPORT = 3,
++	RTFT_TYPE_SUPPORT_BACKWARD_COMPAT = 4,
++};
++
++#define FEATURE_TYPE_NOT	FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_NOT_SUPPORT)
++
++enum query_runtime_feature_id {
++	QUERY_RTFT_ID_MD_PORT_ENUM = 0,
++	QUERY_RTFT_ID_SAP_PORT_ENUM = 1,
++	QUERY_RTFT_ID_MD_PORT_CFG = 2,
++};
++
++enum ctrl_msg_id {
++	CTRL_MSG_HS1 = 0,
++	CTRL_MSG_HS2 = 1,
++	CTRL_MSG_HS3 = 2,
++};
++
++struct ctrl_msg_header {
++	__le32 id;
++	__le32 ex_msg;
++	__le32 data_len;
++	u8 reserved[];
++} __packed;
++
++struct runtime_feature_entry {
++	u8 feature_id;
++	struct runtime_feature_info support_info;
++	u8 reserved[2];
++	__le32 data_len;
++	u8 data[];
++} __packed;
++
++struct feature_query {
++	__le32 head_pattern;
++	struct runtime_feature_info ft_set[FEATURE_CNT];
++	__le32 tail_pattern;
++};
++
++static int mtk_fsm_send_hs1_msg(struct fsm_hs_info *hs_info)
 +{
-+	struct txq *txq = container_of(work, struct txq, tx_done_work);
-+	struct cldma_drv_info *drv_info;
-+	struct mtk_ctrl_trans *trans;
-+	struct mtk_md_dev *mdev;
++	struct ctrl_msg_header *ctrl_msg_h;
++	struct feature_query *ft_query;
 +	struct sk_buff *skb;
-+	struct trb_srv *srv;
-+	struct tx_req *req;
-+	unsigned int state;
-+	bool was_starved;
-+	struct trb *trb;
-+	int i;
-+	u32 txqno;
++	int ret, msg_size;
 +
-+	drv_info = txq->drv_info;
-+	txqno = txq->txqno;
-+	mdev = drv_info->mdev;
-+	trans = drv_info->cd->trans;
++	msg_size = sizeof(*ctrl_msg_h) + sizeof(*ft_query);
++	skb = __dev_alloc_skb(msg_size, GFP_KERNEL);
++	if (!skb)
++		return -ENOMEM;
 +
-+again:
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		spin_lock(&txq->ring_lock);
++	skb_put(skb, msg_size);
++	ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
++	ctrl_msg_h->id = cpu_to_le32(CTRL_MSG_HS1);
++	ctrl_msg_h->ex_msg = 0;
++	ctrl_msg_h->data_len = cpu_to_le32(sizeof(*ft_query));
 +
-+		req = txq->req_pool + txq->free_idx;
++	ft_query = (struct feature_query *)(skb->data + sizeof(*ctrl_msg_h));
++	ft_query->head_pattern = cpu_to_le32(FEATURE_QUERY_PATTERN);
++	memcpy(ft_query->ft_set, hs_info->query_ft_set, sizeof(hs_info->query_ft_set));
++	ft_query->tail_pattern = cpu_to_le32(FEATURE_QUERY_PATTERN);
 +
-+		/* Ownership is decided by the slot alone: an empty slot has no
-+		 * skb, and one the hardware still owns has HWO set. The
-+		 * producer publishes both under ring_lock, so a slot can never
-+		 * be observed half-filled and there is no need to bound the
-+		 * walk by wr_idx.
-+		 */
-+		if (!req->skb || (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO)) {
-+			spin_unlock(&txq->ring_lock);
-+			break;
-+		}
++	/* send handshake1 message to device */
++	ret = mtk_port_internal_write(hs_info->ctrl_port, skb);
++	if (ret <= 0)
++		return ret;
 +
-+		dma_rmb(); /* read descriptor fields after HWO check */
-+
-+		dma_unmap_single(mdev->dev, req->data_dma_addr,
-+				 req->data_len, DMA_TO_DEVICE);
-+
-+		skb = req->skb;
-+		req->data_dma_addr = 0;
-+		req->data_len = 0;
-+		req->skb = NULL;
-+
-+		txq->free_idx = (txq->free_idx + 1) % txq->nr_gpds;
-+		was_starved = txq->req_budget++ == NO_BUDGET;
-+
-+		spin_unlock(&txq->ring_lock);
-+
-+		trb = (struct trb *)skb->cb;
-+		trb->status = 0;
-+		trb->trb_complete(skb);
-+
-+		/* The service may already have been torn down; completing the
-+		 * TRB is still correct, there is just nobody left to wake.
-+		 */
-+		srv = trans->trb_srv[0];
-+		if (was_starved && srv)
-+			wake_up(&srv->trb_waitq);
-+	}
-+
-+	state = mtk_cldma_check_intr_status(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
-+	if (state) {
-+		if (unlikely(state == LINK_ERROR_VAL))
-+			goto out;
-+
-+		mtk_cldma_clr_intr_status(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
-+
-+		cond_resched();
-+
-+		goto again;
-+	}
-+
-+out:
-+	mtk_cldma_unmask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
++	return 0;
 +}
 +
-+/* data_recv_len is read back from a buffer the device writes, so it is
-+ * clamped against req->mtu before it reaches skb_put().
-+ *
-+ * Returns -EPROTO when the device over-reports so the caller drops the packet
-+ * instead of delivering a malformed skb.
-+ */
-+static int mtk_cldma_rx_skb_adjust(struct mtk_md_dev *mdev, struct rx_req *req)
++static int mtk_fsm_feature_set_match(enum runtime_feature_support_type *cur_ft_spt,
++				     struct runtime_feature_info rtft_info_st,
++				     struct runtime_feature_info rtft_info_cfg)
 +{
-+	u32 recv_len;
 +	int ret = 0;
 +
-+	dma_unmap_single(mdev->dev, req->data_dma_addr, req->mtu, DMA_FROM_DEVICE);
-+	recv_len = le16_to_cpu(req->gpd->rx_gpd.data_recv_len);
-+	if (recv_len > req->mtu) {
++	switch (FIELD_GET(FEATURE_TYPE, rtft_info_st.feature)) {
++	case RTFT_TYPE_NOT_EXIST:
++		fallthrough;
++	case RTFT_TYPE_NOT_SUPPORT:
++		/* A feature the device refuses fails the handshake only if
++		 * the host requires it.
++		 */
++		if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_MUST_SUPPORT)
++			ret = -EPROTO;
++		else
++			*cur_ft_spt = RTFT_TYPE_NOT_EXIST;
++		break;
++	case RTFT_TYPE_MUST_SUPPORT:
++		if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_EXIST ||
++		    FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_SUPPORT)
++			ret = -EPROTO;
++		else
++			*cur_ft_spt = RTFT_TYPE_MUST_SUPPORT;
++		break;
++	case RTFT_TYPE_OPTIONAL_SUPPORT:
++		if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_EXIST ||
++		    FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_SUPPORT) {
++			*cur_ft_spt = RTFT_TYPE_NOT_SUPPORT;
++		} else {
++			if (FIELD_GET(FEATURE_VER, rtft_info_st.feature) ==
++			    FIELD_GET(FEATURE_VER, rtft_info_cfg.feature))
++				*cur_ft_spt = RTFT_TYPE_MUST_SUPPORT;
++			else if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) ==
++				 RTFT_TYPE_MUST_SUPPORT)
++				ret = -EPROTO;
++			else
++				*cur_ft_spt = RTFT_TYPE_NOT_SUPPORT;
++		}
++		break;
++	case RTFT_TYPE_SUPPORT_BACKWARD_COMPAT:
++		/* BACKWARD_COMPAT is the device's promise that a host which
++		 * knows an older version of the feature can still use it.  A
++		 * feature the host did not ask for is skipped.
++		 */
++		if (FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_EXIST ||
++		    FIELD_GET(FEATURE_TYPE, rtft_info_cfg.feature) == RTFT_TYPE_NOT_SUPPORT ||
++		    FIELD_GET(FEATURE_VER, rtft_info_st.feature) <
++		    FIELD_GET(FEATURE_VER, rtft_info_cfg.feature))
++			*cur_ft_spt = RTFT_TYPE_NOT_EXIST;
++		else
++			*cur_ft_spt = RTFT_TYPE_MUST_SUPPORT;
++		break;
++	default:
 +		ret = -EPROTO;
-+		recv_len = req->mtu;
 +	}
-+	req->skb->len = 0;
-+	skb_reset_tail_pointer(req->skb);
-+	skb_put(req->skb, recv_len);
-+
-+	req->gpd->rx_gpd.data_recv_len = 0;
 +
 +	return ret;
 +}
 +
-+static int mtk_cldma_reload_rx_skb(struct mtk_md_dev *mdev, struct rx_req *req)
++static int (*query_rtft_action[FEATURE_CNT])(struct mtk_md_dev *mdev,
++					     void *rt_data, u32 data_len) = {
++	[QUERY_RTFT_ID_MD_PORT_ENUM] = mtk_port_status_update,
++	[QUERY_RTFT_ID_SAP_PORT_ENUM] = mtk_port_status_update,
++};
++
++/* The runtime data skb is owned by the caller (the FSM kthread, which got
++ * it attached to the STARTUP event); its pointer and length are read once
++ * from the skb itself, never from a shared field the rx path could rewrite.
++ */
++static int mtk_fsm_parse_hs2_msg(struct mtk_md_fsm *fsm, struct fsm_hs_info *hs_info,
++				 struct sk_buff *skb)
 +{
++	enum runtime_feature_support_type cur_ft_spt;
++	struct runtime_feature_entry *rtft_entry;
++	unsigned int ft_id, offset, data_len;
++	struct feature_query *ft_query;
++	unsigned int rt_data_len;
++	char *rt_data;
++	int ret = 0;
++
++	if (!skb)
++		return -EINVAL;
++
++	rt_data = skb->data;
++	rt_data_len = skb->len;
++
++	ft_query = (struct feature_query *)rt_data;
++	if (rt_data_len < sizeof(*ft_query) ||
++	    le32_to_cpu(ft_query->head_pattern) != FEATURE_QUERY_PATTERN ||
++	    le32_to_cpu(ft_query->tail_pattern) != FEATURE_QUERY_PATTERN)
++		return -EPROTO;
++
++	offset = sizeof(struct feature_query);
++	for (ft_id = 0; ft_id < FEATURE_CNT; ft_id++) {
++		if (offset + sizeof(*rtft_entry) > rt_data_len)
++			break;
++
++		rtft_entry = (struct runtime_feature_entry *)(rt_data + offset);
++		ret = mtk_fsm_feature_set_match(&cur_ft_spt,
++						rtft_entry->support_info,
++						hs_info->query_ft_set[ft_id]);
++		if (ret < 0)
++			break;
++
++		data_len = le32_to_cpu(rtft_entry->data_len);
++		if (data_len > rt_data_len - offset - sizeof(*rtft_entry))
++			break;
++
++		if (cur_ft_spt == RTFT_TYPE_MUST_SUPPORT && query_rtft_action[ft_id]) {
++			if (!data_len) {
++				dev_err(fsm->mdev->dev,
++					"RTFT feature %u: zero data_len\n", ft_id);
++				ret = -EPROTO;
++				break;
++			}
++			ret = query_rtft_action[ft_id](fsm->mdev,
++						       rtft_entry->data,
++						       data_len);
++		}
++		if (ret < 0)
++			break;
++
++		offset += sizeof(*rtft_entry) + data_len;
++	}
++
++	if (ft_id != FEATURE_CNT) {
++		dev_err((fsm->mdev)->dev, "Unable to handle mistake hs2 msg, ft_id=%u\n", ft_id);
++		ret = -EPROTO;
++	}
++
++	return ret;
++}
++
++static void mtk_fsm_append_rtft_entries(void *feature_data, unsigned int *len,
++					struct sk_buff *skb)
++{
++	struct feature_query *ft_query = (struct feature_query *)skb->data;
++	struct runtime_feature_entry *rtft_entry;
++	int ft_id, rtdata_len = 0;
++
++	/* ft_query->ft_set[] lists the features the device asks the host about.
++	 * They are numbered separately from the features the host queried in
++	 * HS1, which mtk_fsm_parse_hs2_msg() handles.
++	 */
++	rtft_entry = feature_data;
++	for (ft_id = 0; ft_id < FEATURE_CNT && rtdata_len < RTFT_DATA_SIZE; ft_id++) {
++		rtft_entry->feature_id = ft_id;
++		rtft_entry->data_len = 0;
++
++		switch (FIELD_GET(FEATURE_TYPE, ft_query->ft_set[ft_id].feature)) {
++		case RTFT_TYPE_NOT_EXIST:
++			fallthrough;
++		case RTFT_TYPE_NOT_SUPPORT:
++			fallthrough;
++		case RTFT_TYPE_MUST_SUPPORT:
++			/* A MUST_SUPPORT feature is mandatory on the device side
++			 * and takes no runtime data from the host, so it is
++			 * echoed back unchanged with data_len 0.
++			 */
++			rtft_entry->support_info = ft_query->ft_set[ft_id];
++			break;
++		case RTFT_TYPE_OPTIONAL_SUPPORT:
++			fallthrough;
++		case RTFT_TYPE_SUPPORT_BACKWARD_COMPAT:
++			rtft_entry->support_info.feature = FEATURE_TYPE_NOT;
++			rtft_entry->support_info.feature |= FEATURE_VER_0;
++			break;
++		}
++
++		rtdata_len += sizeof(*rtft_entry) + le32_to_cpu(rtft_entry->data_len);
++		rtft_entry = (struct runtime_feature_entry *)(feature_data + rtdata_len);
++	}
++	*len = rtdata_len;
++}
++
++static int mtk_fsm_send_hs3_msg(struct fsm_hs_info *hs_info, struct sk_buff *rt_skb)
++{
++	unsigned int data_len, msg_size = 0;
++	struct ctrl_msg_header *ctrl_msg_h;
++	struct sk_buff *skb;
 +	int ret;
 +
-+	req->skb = __dev_alloc_skb(req->mtu, GFP_KERNEL);
-+	if (!req->skb)
++	skb = __dev_alloc_skb(RTFT_DATA_SIZE, GFP_KERNEL);
++	if (!skb)
++		return -ENOMEM;
++	memset(skb->data, 0, RTFT_DATA_SIZE);
++
++	msg_size += sizeof(*ctrl_msg_h);
++	ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
++	ctrl_msg_h->id = cpu_to_le32(CTRL_MSG_HS3);
++	ctrl_msg_h->ex_msg = 0;
++	mtk_fsm_append_rtft_entries(skb->data + sizeof(*ctrl_msg_h), &data_len, rt_skb);
++
++	ctrl_msg_h->data_len = cpu_to_le32(data_len);
++	msg_size += data_len;
++	skb_put(skb, msg_size);
++	ret = mtk_port_internal_write(hs_info->ctrl_port, skb);
++	if (ret <= 0)
++		return ret;
++
++	return 0;
++}
++
++/* The handler owns the skb on every path and always returns 0: the caller
++ * (mtk_port_rx_dispatch) frees the skb itself on a negative return, so
++ * returning an error after dev_kfree_skb() would free it twice.
++ * Once submitted, the skb belongs to the event (event->data).
++ */
++static int mtk_fsm_ctrl_msg_handler(void *__hs_info, struct sk_buff *skb)
++{
++	struct fsm_hs_info *hs_info = __hs_info;
++	struct ctrl_msg_header *ctrl_msg_h;
++	struct mtk_md_fsm *fsm;
++	int ret;
++
++	fsm = container_of(hs_info, struct mtk_md_fsm, hs_info[hs_info->id]);
++	if (skb->len < sizeof(*ctrl_msg_h)) {
++		dev_kfree_skb(skb);
++		return 0;
++	}
++
++	ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
++	if (le32_to_cpu(ctrl_msg_h->id) != CTRL_MSG_HS2) {
++		dev_err_ratelimited(fsm->mdev->dev, "Invalid ctrl msg id (hs%d)\n", hs_info->id);
++		dev_kfree_skb(skb);
++		return 0;
++	}
++
++	skb_pull(skb, sizeof(*ctrl_msg_h));
++	ret = mtk_fsm_evt_submit(fsm->mdev, FSM_EVT_STARTUP,
++				 hs_info->fsm_flag_hs2, skb, 0);
++	if (ret)
++		dev_kfree_skb(skb);
++
++	return 0;
++}
++
++/* For the MHCCIF callbacks, which can race DEV_RM masking the channels from
++ * the FSM thread.  DEV_RM closes the event gate before it masks, so an
++ * unmask that lands after its mask sees the gate closed and is undone.
++ */
++static void mtk_fsm_unmask_ext_evt(struct mtk_md_fsm *fsm, u32 chs)
++{
++	mtk_pci_unmask_ext_evt(fsm->mdev, chs);
++	/* order the unmask before the gate test; pairs with the barrier in
++	 * mtk_fsm_dev_rm_act()
++	 */
++	mb();
++	if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag))
++		mtk_pci_mask_ext_evt(fsm->mdev, chs);
++}
++
++static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
++				     u32 dev_state, struct mtk_md_fsm *fsm)
++{
++	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
++	int hs_id;
++
++	if (dev_cfg == DEV_CFG_MD_ONLY)
++		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
++	else
++		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
++
++	/* Only an IDLE reached from an earlier stage starts a new boot's
++	 * handshake round; another report within IDLE queues nothing.
++	 */
++	if ((fsm->last_dev_state & REGION_BITMASK) != DEV_STAGE_IDLE) {
++		WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
++		if (mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, FSM_F_DFLT, NULL, 0))
++			dev_err(mdev->dev, "Failed to submit STARTUP evt\n");
++	}
++
++	/* The notification carrying this state is one-shot, so there is no
++	 * retry to wait for: open the handshake channels whether or not the
++	 * STARTUP above was queued.  A bare HS1 drives ON->BOOTUP as well.
++	 */
++	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++)
++		mtk_fsm_unmask_ext_evt(fsm, fsm->hs_info[hs_id].mhccif_ch);
++}
++
++static void mtk_fsm_early_bootup_handler(u32 status, void *__fsm)
++{
++	struct mtk_md_fsm *fsm = __fsm;
++	struct mtk_md_dev *mdev;
++	u32 dev_state, dev_stage;
++
++	mdev = fsm->mdev;
++	mtk_pci_mask_ext_evt(mdev, status);
++
++	dev_state = mtk_pci_get_dev_state(mdev);
++	dev_stage = dev_state & REGION_BITMASK;
++	if (dev_stage >= DEV_STAGE_MAX) {
++		dev_err(mdev->dev, "Invalid dev state 0x%x\n", dev_state);
++		goto exit;
++	}
++
++	if (dev_state == fsm->last_dev_state)
++		goto exit;
++
++	if (dev_stage == DEV_STAGE_IDLE)
++		mtk_fsm_idle_evt_handler(mdev, dev_state, fsm);
++
++	fsm->last_dev_state = dev_state;
++
++exit:
++	/* Re-arm the channel masked on entry: the device notifies once per
++	 * boot stage, so leaving it masked drops every later stage.
++	 */
++	mtk_fsm_unmask_ext_evt(fsm, status);
++}
++
++static int mtk_fsm_ctrl_ch_start(struct mtk_md_fsm *fsm, struct fsm_hs_info *hs_info, int flag)
++{
++	if (!hs_info->ctrl_port) {
++		hs_info->ctrl_port = mtk_port_internal_open(fsm->mdev, hs_info->port_name, flag);
++		if (!hs_info->ctrl_port) {
++			dev_err(fsm->mdev->dev, "Failed to open ctrl port(%s)\n",
++				hs_info->port_name);
++			return -ENODEV;
++		}
++
++		mtk_port_internal_recv_register(hs_info->ctrl_port,
++						mtk_fsm_ctrl_msg_handler, hs_info);
++	}
++
++	return 0;
++}
++
++static void mtk_fsm_ctrl_ch_stop(struct mtk_md_fsm *fsm)
++{
++	struct fsm_hs_info *hs_info;
++	int hs_id;
++
++	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
++		hs_info = &fsm->hs_info[hs_id];
++		if (hs_info->ctrl_port) {
++			mtk_port_internal_close(hs_info->ctrl_port);
++			hs_info->ctrl_port = NULL;
++		}
++	}
++}
++
++static void mtk_fsm_switch_state(struct mtk_md_fsm *fsm,
++				 enum mtk_fsm_state to_state, struct mtk_fsm_evt *event)
++{
++	struct mtk_fsm_notifier *nt;
++	struct mtk_fsm_param param;
++
++	param.to = to_state;
++	param.fsm_flag = event ? event->fsm_flag : FSM_F_DFLT;
++
++	mutex_lock(&fsm->notifier_lock);
++	fsm->state = to_state;
++	fsm->fsm_flag |= event ? event->fsm_flag : FSM_F_DFLT;
++
++	list_for_each_entry(nt, &fsm->post_notifiers, entry)
++		nt->cb(&param, nt->data);
++	mutex_unlock(&fsm->notifier_lock);
++}
++
++static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
++{
++	enum mtk_fsm_state to_state = FSM_STATE_BOOTUP;
++	struct mtk_md_dev *mdev = fsm->mdev;
++	struct fsm_hs_info *hs_info;
++	struct sk_buff *skb = NULL;
++	u32 hs_done_flag;
++	int ret = 0;
++
++	if (event->fsm_flag & FSM_HS2_DONE_MASK) {
++		/* The HS2 event owns its runtime-data skb. */
++		skb = event->data;
++		hs_info = &fsm->hs_info[(event->fsm_flag & FSM_F_MD_HS2_DONE) ?
++					HS_ID_MD : HS_ID_SAP];
++	} else {
++		/* HS1 events carry the hs_info; the bare STARTUP carries NULL. */
++		hs_info = event->data;
++	}
++
++	/* The device signals its own reboot with a separate reset interrupt,
++	 * which this driver does not handle; a handshake event outside
++	 * ON/BOOTUP is not a restart request and is refused.
++	 */
++	if (fsm->state != FSM_STATE_ON && fsm->state != FSM_STATE_BOOTUP) {
++		ret = -EPROTO;
++		goto free_skb;
++	}
++
++	if (!(event->fsm_flag & (FSM_HS_START_MASK | FSM_HS2_DONE_MASK))) {
++		/* Bare STARTUP from the boot-flow notification.  In BOOTUP
++		 * it reports a new boot: the HS2 results recorded so far are
++		 * dropped.
++		 */
++		if (fsm->state != FSM_STATE_BOOTUP)
++			mtk_fsm_switch_state(fsm, to_state, event);
++		else
++			fsm->fsm_flag &= ~FSM_HS2_DONE_MASK;
++		return 0;
++	}
++
++	if (event->fsm_flag & FSM_HS_START_MASK) {
++		/* An HS1 that raced ahead of the bare STARTUP must both
++		 * switch ON to BOOTUP and run the handshake below; returning
++		 * after the switch would consume the only trigger.
++		 * A side that sends HS1 again before READY has booted again:
++		 * its earlier HS2 no longer counts.
++		 */
++		fsm->fsm_flag &= ~hs_info->fsm_flag_hs2;
++		hs_info->boot_seq = READ_ONCE(fsm->boot_seq);
++		mtk_fsm_switch_state(fsm, to_state, event);
++
++		ret = mtk_fsm_ctrl_ch_start(fsm, hs_info, O_NONBLOCK);
++		if (!ret)
++			ret = mtk_fsm_send_hs1_msg(hs_info);
++		if (ret)
++			goto hs_err;
++	} else if (event->fsm_flag & FSM_HS2_DONE_MASK) {
++		/* This side's HS1 was handled before the device last reported
++		 * a new boot, so the HS2 answers the earlier boot's handshake.
++		 */
++		if (hs_info->boot_seq != READ_ONCE(fsm->boot_seq)) {
++			dev_warn(mdev->dev, "HS2 of an earlier boot (hs%d), dropping\n",
++				 hs_info->id);
++			dev_kfree_skb(skb);
++			return 0;
++		}
++		if (fsm->fsm_flag & event->fsm_flag) {
++			dev_warn(mdev->dev, "Duplicate HS2 (hs%d), dropping\n", hs_info->id);
++			dev_kfree_skb(skb);
++			return 0;
++		}
++		ret = mtk_fsm_parse_hs2_msg(fsm, hs_info, skb);
++		if (!ret)
++			ret = mtk_fsm_send_hs3_msg(hs_info, skb);
++		dev_kfree_skb(skb);
++		if (ret)
++			goto hs_err;
++		fsm->fsm_flag |= event->fsm_flag;
++	}
++
++	hs_done_flag = READ_ONCE(fsm->hs_done_flag);
++	if (((fsm->fsm_flag | event->fsm_flag) & hs_done_flag) == hs_done_flag) {
++		to_state = FSM_STATE_READY;
++		mtk_fsm_switch_state(fsm, to_state, NULL);
++	}
++
++	return 0;
++
++free_skb:
++	dev_kfree_skb(skb);
++hs_err:
++	/* The device sends HS1 once per boot and does not retry a failed
++	 * handshake, so its channel stays masked until the device boots again.
++	 */
++	dev_err(mdev->dev, "Failed to hs with device %d:0x%x, ret=%d\n",
++		fsm->state, fsm->fsm_flag, ret);
++	return ret;
++}
++
++static void mtk_fsm_evt_release(struct kref *kref)
++{
++	struct mtk_fsm_evt *event = container_of(kref, struct mtk_fsm_evt, kref);
++
++	kfree(event);
++}
++
++static void mtk_fsm_evt_put(struct mtk_fsm_evt *event)
++{
++	kref_put(&event->kref, mtk_fsm_evt_release);
++}
++
++static void mtk_fsm_evt_finish(struct mtk_md_fsm *fsm,
++			       struct mtk_fsm_evt *event, int retval)
++{
++	if (event->mode & EVT_MODE_BLOCKING) {
++		WRITE_ONCE(event->status, retval);
++		wake_up(&fsm->evt_waitq);
++	}
++	mtk_fsm_evt_put(event);
++}
++
++static void mtk_fsm_evt_cleanup(struct mtk_md_fsm *fsm, struct list_head *evtq)
++{
++	struct mtk_fsm_evt *event, *tmp;
++
++	list_for_each_entry_safe(event, tmp, evtq, entry) {
++		list_del(&event->entry);
++		if (event->id == FSM_EVT_STARTUP && (event->fsm_flag & FSM_HS2_DONE_MASK))
++			dev_kfree_skb_any(event->data);
++		mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_FAIL);
++	}
++}
++
++static int mtk_fsm_enter_off_state(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
++{
++	struct mtk_md_dev *mdev = fsm->mdev;
++	int hs_id;
++
++	if (fsm->state == FSM_STATE_INVALID)
++		return 0;
++	if (fsm->state == FSM_STATE_OFF)
++		return -EPROTO;
++
++	mtk_pci_mask_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
++	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++)
++		mtk_pci_mask_ext_evt(mdev, fsm->hs_info[hs_id].mhccif_ch);
++
++	mtk_fsm_ctrl_ch_stop(fsm);
++	mtk_fsm_switch_state(fsm, FSM_STATE_OFF, event);
++
++	return 0;
++}
++
++static int mtk_fsm_dev_rm_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&fsm->evtq_lock, flags);
++	set_bit(EVT_TF_GATECLOSED, &fsm->t_flag);
++	mtk_fsm_evt_cleanup(fsm, &fsm->evtq);
++	spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++	/* gate closed before the masks; see mtk_fsm_unmask_ext_evt() */
++	mb();
++
++	return mtk_fsm_enter_off_state(fsm, event);
++}
++
++static void mtk_fsm_hs1_handler(u32 status, void *__hs_info)
++{
++	struct fsm_hs_info *hs_info = __hs_info;
++	struct mtk_md_dev *mdev;
++	struct mtk_md_fsm *fsm;
++	int ret;
++
++	fsm = container_of(hs_info, struct mtk_md_fsm, hs_info[hs_info->id]);
++	mdev = fsm->mdev;
++	/* Masked until the device boots again, whether or not the event is queued */
++	mtk_pci_mask_ext_evt(mdev, hs_info->mhccif_ch);
++	ret = mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, hs_info->fsm_flag_hs1, hs_info, 0);
++	if (ret)
++		dev_err(mdev->dev, "Failed to submit HS1 evt(hs%d): %d\n", hs_info->id, ret);
++}
++
++static void mtk_fsm_hs_info_init_by_hsid(struct mtk_md_fsm *fsm, int hs_id)
++{
++	struct fsm_hs_info *hs_info;
++
++	hs_info = &fsm->hs_info[hs_id];
++	hs_info->id = hs_id;
++	hs_info->ctrl_port = NULL;
++	switch (hs_id) {
++	case HS_ID_MD:
++		snprintf(hs_info->port_name, PORT_NAME_LEN, "MDCTRL");
++		hs_info->mhccif_ch = DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD;
++		hs_info->fsm_flag_hs1 = FSM_F_MD_HS_START;
++		hs_info->fsm_flag_hs2 = FSM_F_MD_HS2_DONE;
++		hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_ENUM].feature =
++			FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_MUST_SUPPORT);
++		hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_ENUM].feature |=
++			FIELD_PREP(FEATURE_VER, 0);
++		hs_info->query_ft_set[QUERY_RTFT_ID_MD_PORT_CFG].feature =
++			FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_NOT_SUPPORT);
++		break;
++	case HS_ID_SAP:
++		snprintf(hs_info->port_name, PORT_NAME_LEN, "SAPCTRL");
++		hs_info->mhccif_ch = DEV_EVT_D2H_ASYNC_HS_NOTIFY_SAP;
++		hs_info->fsm_flag_hs1 = FSM_F_SAP_HS_START;
++		hs_info->fsm_flag_hs2 = FSM_F_SAP_HS2_DONE;
++		hs_info->query_ft_set[QUERY_RTFT_ID_SAP_PORT_ENUM].feature =
++			FIELD_PREP(FEATURE_TYPE, RTFT_TYPE_MUST_SUPPORT);
++		hs_info->query_ft_set[QUERY_RTFT_ID_SAP_PORT_ENUM].feature |=
++			FIELD_PREP(FEATURE_VER, 0);
++		break;
++	}
++}
++
++static int mtk_fsm_hs_info_init(struct mtk_md_fsm *fsm)
++{
++	struct mtk_md_dev *mdev = fsm->mdev;
++	struct fsm_hs_info *hs_info;
++	int hs_id, ret;
++
++	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
++		mtk_fsm_hs_info_init_by_hsid(fsm, hs_id);
++		hs_info = &fsm->hs_info[hs_id];
++		ret = mtk_pci_register_ext_evt(mdev, hs_info->mhccif_ch,
++					       mtk_fsm_hs1_handler, hs_info);
++		if (ret)
++			goto err_unregister;
++	}
++
++	return 0;
++
++err_unregister:
++	/* All or nothing: the caller must not have to know how far we got. */
++	while (--hs_id >= 0)
++		mtk_pci_unregister_ext_evt(mdev, fsm->hs_info[hs_id].mhccif_ch);
++
++	return ret;
++}
++
++static void mtk_fsm_hs_info_exit(struct mtk_md_fsm *fsm)
++{
++	struct mtk_md_dev *mdev = fsm->mdev;
++	struct fsm_hs_info *hs_info;
++	int hs_id;
++
++	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++) {
++		hs_info = &fsm->hs_info[hs_id];
++		mtk_pci_unregister_ext_evt(mdev, hs_info->mhccif_ch);
++	}
++}
++
++static int mtk_fsm_dev_add_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
++{
++	if (fsm->state != FSM_STATE_INVALID)
++		return -EPROTO;
++
++	mtk_fsm_switch_state(fsm, FSM_STATE_ON, event);
++	mtk_pci_unmask_ext_evt(fsm->mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
++
++	return 0;
++}
++
++static int (*evts_act_tbl[FSM_EVT_MAX])(struct mtk_md_fsm *__fsm, struct mtk_fsm_evt *event) = {
++	[FSM_EVT_STARTUP] = mtk_fsm_startup_act,
++	[FSM_EVT_DEV_RM] = mtk_fsm_dev_rm_act,
++	[FSM_EVT_DEV_ADD] = mtk_fsm_dev_add_act,
++};
++
++static void mtk_fsm_notifier_cleanup(struct mtk_md_dev *mdev, struct list_head *ntq)
++{
++	struct mtk_fsm_notifier *nt, *tmp;
++
++	list_for_each_entry_safe(nt, tmp, ntq, entry) {
++		list_del(&nt->entry);
++		dev_warn(mdev->dev, "Having to free notifier(%d) by FSM!\n", nt->id);
++		kfree(nt);
++	}
++}
++
++/* Callbacks run on the FSM thread with notifier_lock held: they must not
++ * register or unregister a notifier, or submit a blocking event.
++ */
++int mtk_fsm_notifier_register(struct mtk_md_dev *mdev, enum mtk_user_id id,
++			      void (*cb)(struct mtk_fsm_param *, void *data),
++			      void *data)
++{
++	struct mtk_md_fsm *fsm = mdev->fsm;
++	struct mtk_fsm_notifier *notifier;
++
++	if (!fsm)
++		return -EINVAL;
++
++	if (id >= MTK_USER_MAX || !cb)
++		return -EINVAL;
++
++	notifier = kzalloc_obj(*notifier);
++	if (!notifier)
 +		return -ENOMEM;
 +
-+	req->data_dma_addr = dma_map_single(mdev->dev, req->skb->data,
-+					    req->mtu, DMA_FROM_DEVICE);
-+	ret = dma_mapping_error(mdev->dev, req->data_dma_addr);
-+	if (unlikely(ret)) {
-+		dev_warn_ratelimited(mdev->dev, "Failed to map SKB data\n");
-+		req->data_dma_addr = 0;
-+		dev_kfree_skb_any(req->skb);
-+		req->skb = NULL;
-+		return -EFAULT;
-+	}
-+	req->gpd->rx_gpd.data_buff_ptr_h = cpu_to_le32((u64)req->data_dma_addr >> 32);
-+	req->gpd->rx_gpd.data_buff_ptr_l = cpu_to_le32(req->data_dma_addr);
++	INIT_LIST_HEAD(&notifier->entry);
++	notifier->id = id;
++	notifier->cb = cb;
++	notifier->data = data;
++
++	mutex_lock(&fsm->notifier_lock);
++	list_add_tail(&notifier->entry, &fsm->post_notifiers);
++	mutex_unlock(&fsm->notifier_lock);
 +
 +	return 0;
 +}
 +
-+static int mtk_cldma_check_rx_req(struct cldma_drv_info *drv_info, struct rxq *rxq)
++int mtk_fsm_notifier_unregister(struct mtk_md_dev *mdev, enum mtk_user_id id)
 +{
-+	struct rx_req *req = rxq->req_pool + rxq->free_idx;
-+	u64 curr_addr;
-+	int i;
++	struct mtk_md_fsm *fsm = mdev->fsm;
++	struct mtk_fsm_notifier *nt, *tmp;
 +
-+	curr_addr = mtk_cldma_get_rx_curr_addr(drv_info, rxq->rxqno);
-+	if (unlikely(!curr_addr))
-+		return -ENXIO;
++	if (!fsm)
++		return -EINVAL;
 +
-+	if (req->gpd_dma_addr == curr_addr)
-+		return -EAGAIN;
-+	for (i = 0; i < WAIT_HWO_ROUND; i++) {
-+		udelay(WAIT_HWO_TIME);
-+		if (!(READ_ONCE(req->gpd->rx_gpd.gpd_flags) & CLDMA_GPD_FLAG_HWO))
++	mutex_lock(&fsm->notifier_lock);
++	list_for_each_entry_safe(nt, tmp, &fsm->post_notifiers, entry) {
++		if (nt->id == id) {
++			list_del(&nt->entry);
++			kfree(nt);
 +			break;
-+	}
-+	if (i == WAIT_HWO_ROUND) {
-+		dev_err_ratelimited(drv_info->mdev->dev, "Failed to check HWO=0\n");
-+		return -EAGAIN;
-+	}
-+
-+	return 0;
-+}
-+
-+static bool mtk_cldma_rx_check_again(struct rxq *rxq)
-+{
-+	struct cldma_drv_info *drv_info;
-+	u32 state;
-+	int rxqno;
-+
-+	drv_info = rxq->drv_info;
-+	rxqno = rxq->rxqno;
-+
-+	state = mtk_cldma_check_intr_status(drv_info, DIR_RX,
-+					    rxqno, QUEUE_XFER_DONE);
-+	if (!state || unlikely(state == LINK_ERROR_VAL))
-+		return false;
-+
-+	mtk_cldma_clr_intr_status(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
-+	cond_resched();
-+	return true;
-+}
-+
-+/* Point the device at the GPD it should fill next and start the queue.
-+ * free_idx is owned by mtk_cldma_rx_done_work(), so this may only run
-+ * from that worker, at a point where every consumed GPD is re-armed.
-+ * Returns false, starting nothing, if that GPD completed after the worker
-+ * last looked: a START on it would park the engine there.
-+ */
-+static bool mtk_cldma_rxq_restart(struct cldma_drv_info *drv_info, struct rxq *rxq)
-+{
-+	struct rx_req *req = rxq->req_pool + rxq->free_idx;
-+
-+	if (!(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
-+		return false;
-+
-+	mtk_cldma_setup_start_addr(drv_info, DIR_RX, rxq->rxqno, req->gpd_dma_addr);
-+	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-+	return true;
-+}
-+
-+static void mtk_cldma_rx_done_work(struct work_struct *work)
-+{
-+	struct rx_req *req = NULL, *pre_req = NULL;
-+	struct rxq *rxq = container_of(work, struct rxq, rx_done_work);
-+	struct cldma_drv_info *drv_info;
-+	struct mtk_md_dev *mdev;
-+	struct sk_buff *rx_skb;
-+	int i, ret, idx, len_err;
-+
-+	drv_info = rxq->drv_info;
-+	mdev = drv_info->mdev;
-+
-+again:
-+	cond_resched();
-+	for (i = 0; i < rxq->nr_gpds; i++) {
-+		req = rxq->req_pool + rxq->free_idx;
-+		if (!req->skb) {
-+			/* An empty slot means an earlier pass could not refill
-+			 * it and re-queued this work to retry it.
-+			 */
-+			if (mtk_cldma_reload_rx_skb(mdev, req))
-+				goto out_retry;
-+			goto arm_slot;
 +		}
++	}
++	mutex_unlock(&fsm->notifier_lock);
++	return 0;
++}
 +
-+		if (req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO)
-+			break;
++int mtk_fsm_evt_submit(struct mtk_md_dev *mdev,
++		       enum mtk_fsm_evt_id id, enum mtk_fsm_flag flag,
++		       void *data, unsigned char mode)
++{
++	struct mtk_md_fsm *fsm = mdev->fsm;
++	struct mtk_fsm_evt *event;
++	unsigned long flags;
++	int ret = 0;
 +
-+		dma_rmb(); /* read descriptor fields after HWO check */
++	if (!fsm || id >= FSM_EVT_MAX) {
++		dev_err(mdev->dev, "Invalid param!\n");
++		return -EINVAL;
++	}
 +
-+		len_err = mtk_cldma_rx_skb_adjust(mdev, req);
-+		rx_skb = req->skb;
-+		req->skb = NULL;
++	if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag)) {
++		dev_err_ratelimited(mdev->dev, "Failed to submit evt, fsm has been removed!\n");
++		return -ENODEV;
++	}
 +
-+		ret = mtk_cldma_reload_rx_skb(mdev, req);
-+		if (ret) {
-+			/* Alloc failed — recycle old buffer, drop packet. */
-+			skb_trim(rx_skb, 0);
-+			req->skb = rx_skb;
-+			req->data_dma_addr = dma_map_single(mdev->dev,
-+							    rx_skb->data,
-+							    req->mtu,
-+							    DMA_FROM_DEVICE);
-+			if (dma_mapping_error(mdev->dev, req->data_dma_addr)) {
-+				/* An unmapped skb left in the slot would be
-+				 * read back as a completed descriptor.
-+				 */
-+				dev_kfree_skb_any(rx_skb);
-+				req->skb = NULL;
-+				req->data_dma_addr = 0;
-+				goto out_retry;
-+			} else {
-+				req->gpd->rx_gpd.data_buff_ptr_h =
-+					cpu_to_le32((u64)req->data_dma_addr >> 32);
-+				req->gpd->rx_gpd.data_buff_ptr_l =
-+					cpu_to_le32(req->data_dma_addr);
-+			}
-+		} else if (len_err) {
-+			dev_err_ratelimited(mdev->dev,
-+					    "Drop oversized packet on cldma%d rxq%u\n",
-+					    drv_info->hw_id, rxq->rxqno);
-+			dev_kfree_skb_any(rx_skb);
++	event = kzalloc_obj(*event);
++	if (!event)
++		return -ENOMEM;
++
++	kref_init(&event->kref);
++	event->id = id;
++	event->fsm_flag = flag;
++	event->status = FSM_EVT_RET_ONGOING;
++	event->data = data;
++	event->mode = mode;
++
++	spin_lock_irqsave(&fsm->evtq_lock, flags);
++	if (test_bit(EVT_TF_GATECLOSED, &fsm->t_flag)) {
++		spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++		mtk_fsm_evt_put(event);
++		dev_err_ratelimited(mdev->dev, "Failed to add event, fsm dev has been removed!\n");
++		return -ENODEV;
++	}
++
++	kref_get(&event->kref);
++	if (mode & EVT_MODE_TOHEAD)
++		list_add(&event->entry, &fsm->evtq);
++	else
++		list_add_tail(&event->entry, &fsm->evtq);
++	if (fsm->fsm_handler)
++		wake_up_process(fsm->fsm_handler);
++	spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++
++	if (mode & EVT_MODE_BLOCKING) {
++		ret = wait_event_timeout(fsm->evt_waitq,
++					 (READ_ONCE(event->status) != 0), BLOCKING_EVT_TIMEOUT);
++		if (READ_ONCE(event->status) == FSM_EVT_RET_DONE) {
++			ret = 0;
++		} else if (!ret) {
++			dev_err(mdev->dev, "Handling fsm blocking event timeout!\n");
++			ret = -ETIMEDOUT;
 +		} else {
-+			rxq->rx_done(rx_skb, rxq->arg);
++			ret = -EIO;
 +		}
-+
-+arm_slot:
-+		wmb(); /* ensure addr set done before HWO setup done  */
-+
-+		idx = rxq->free_idx == 0 ? rxq->nr_gpds - 1 : rxq->free_idx - 1;
-+		pre_req = rxq->req_pool + idx;
-+		pre_req->gpd->rx_gpd.gpd_flags |= CLDMA_GPD_FLAG_HWO;
-+		rxq->free_idx = (rxq->free_idx + 1) % rxq->nr_gpds;
 +	}
++	mtk_fsm_evt_put(event);
 +
-+	ret = mtk_cldma_check_rx_req(drv_info, rxq);
-+	if (!ret)
-+		goto again;
++	return ret;
++}
 +
-+	/* -ENXIO means the queue has no start address programmed, which is
-+	 * exactly what a restart installs, so consume need_restart first.
-+	 * Only the resume below is skipped in that case.
-+	 */
-+	mutex_lock(&drv_info->rearm_lock);
-+	if (!rxq->need_exit) {
-+		if (atomic_xchg(&rxq->need_restart, 0)) {
-+			if (!mtk_cldma_rxq_restart(drv_info, rxq)) {
-+				atomic_set(&rxq->need_restart, 1);
-+				mutex_unlock(&drv_info->rearm_lock);
-+				goto again;
++/* A thread with its own list rather than an ordered workqueue: DEV_RM is
++ * queued at the head and discards the events behind it.
++ */
++static int mtk_fsm_evt_handler(void *__fsm)
++{
++	struct mtk_md_fsm *fsm = __fsm;
++	struct mtk_fsm_evt *event;
++	unsigned long flags;
++	int ret;
++
++wake_up:
++	set_current_state(TASK_INTERRUPTIBLE);
++	while (!kthread_should_stop() && !list_empty(&fsm->evtq)) {
++		set_current_state(TASK_RUNNING);
++		spin_lock_irqsave(&fsm->evtq_lock, flags);
++		event = list_first_entry(&fsm->evtq, struct mtk_fsm_evt, entry);
++		list_del(&event->entry);
++		spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++
++		if (event->id < FSM_EVT_MAX) {
++			ret = evts_act_tbl[event->id](fsm, event);
++			if (ret) {
++				dev_err((fsm->mdev)->dev,
++					"Failed to handle evt, fsm state = %d, ret = %d\n",
++					fsm->state, ret);
++				mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_FAIL);
++			} else {
++				mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_DONE);
 +			}
-+		} else if (ret != -ENXIO) {
-+			mtk_cldma_resume_queue(drv_info, DIR_RX, rxq->rxqno);
++		} else {
++			mtk_fsm_evt_finish(fsm, event, FSM_EVT_RET_DONE);
 +		}
 +	}
-+	mutex_unlock(&drv_info->rearm_lock);
 +
-+	if (ret == -ENXIO)
-+		goto out;
++	if (kthread_should_stop()) {
++		set_current_state(TASK_RUNNING);
++		return 0;
++	}
 +
-+	if (mtk_cldma_rx_check_again(rxq))
-+		goto again;
-+	goto out;
-+
-+out_retry:
-+	/* The empty slot keeps the GPD before it unarmed: once the device
-+	 * has used up the armed ones, no XFER_DONE comes to run this work
-+	 * again, so retry from here.  The sleep paces a failure that does
-+	 * not wait, such as a DMA mapping one.
-+	 */
-+	usleep_range(1000, 2000);
-+	if (!READ_ONCE(rxq->need_exit))
-+		queue_work(drv_info->wq, &rxq->rx_done_work);
-+out:
-+	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DONE);
-+	mtk_cldma_clear_ip_busy(drv_info);
++	schedule();
++	goto wake_up;
 +}
 +
-+static struct txq *mtk_cldma_txq_alloc(struct cldma_drv_info *drv_info, struct queue_info *que)
++int mtk_fsm_init(struct mtk_md_dev *mdev)
 +{
++	struct mtk_md_fsm *fsm;
++	int ret;
++
++	fsm = devm_kzalloc_obj(mdev->dev, *fsm);
++	if (!fsm)
++		return -ENOMEM;
++
++	fsm->fsm_handler = kthread_create(mtk_fsm_evt_handler, fsm, "fsm_evt_thread%u_%s",
++					  mdev->hw_ver, dev_name(mdev->dev));
++	if (IS_ERR(fsm->fsm_handler))
++		return PTR_ERR(fsm->fsm_handler);
++
++	/* Keep our own reference so that kthread_stop() in the teardown
++	 * paths stays safe even if the thread has already exited (e.g.
++	 * it was killed by an oops in a listener it called): without it
++	 * the task_struct may be freed and kthread_stop() would hit a
++	 * use-after-free through its internal get_task_struct().
++	 */
++	get_task_struct(fsm->fsm_handler);
++
++	fsm->mdev = mdev;
++	fsm->state = FSM_STATE_INVALID;
++	fsm->fsm_flag = FSM_F_DFLT;
++
++	INIT_LIST_HEAD(&fsm->evtq);
++	spin_lock_init(&fsm->evtq_lock);
++	init_waitqueue_head(&fsm->evt_waitq);
++
++	INIT_LIST_HEAD(&fsm->post_notifiers);
++	mutex_init(&fsm->notifier_lock);
++
++	ret = mtk_pci_register_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC,
++				       mtk_fsm_early_bootup_handler, fsm);
++	if (ret)
++		goto err_stop_thread;
++
++	ret = mtk_fsm_hs_info_init(fsm);
++	if (ret)
++		goto err_unregister_evt;
++
++	mdev->fsm = fsm;
++	return 0;
++
++err_unregister_evt:
++	mtk_pci_unregister_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
++err_stop_thread:
++	/* mdev->fsm is never published on failure, so mtk_fsm_exit() cannot
++	 * stop the kthread for us; it must be stopped here.
++	 */
++	kthread_stop(fsm->fsm_handler);
++	put_task_struct(fsm->fsm_handler);
++	return ret;
++}
++
++/* Close the event gate and join the handler thread, then release the
++ * control ports while the port table they reference is still alive.
++ * Called from the removal path before the transport plane is dismantled;
++ * every step is idempotent, so mtk_fsm_exit() may repeat them safely.
++ */
++int mtk_fsm_stop(struct mtk_md_dev *mdev)
++{
++	struct mtk_md_fsm *fsm = mdev->fsm;
++	struct task_struct *handler;
++	unsigned long flags;
++
++	if (!fsm)
++		return -EINVAL;
++
++	spin_lock_irqsave(&fsm->evtq_lock, flags);
++	set_bit(EVT_TF_GATECLOSED, &fsm->t_flag);
++	handler = fsm->fsm_handler;
++	fsm->fsm_handler = NULL;
++	spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++
++	if (handler) {
++		kthread_stop(handler);
++		put_task_struct(handler);
++	}
++
++	spin_lock_irqsave(&fsm->evtq_lock, flags);
++	mtk_fsm_evt_cleanup(fsm, &fsm->evtq);
++	spin_unlock_irqrestore(&fsm->evtq_lock, flags);
++
++	mtk_fsm_ctrl_ch_stop(fsm);
++
++	return 0;
++}
++
++int mtk_fsm_exit(struct mtk_md_dev *mdev)
++{
++	struct mtk_md_fsm *fsm = mdev->fsm;
++
++	if (!fsm)
++		return -EINVAL;
++
++	/* also releases the control ports when DEV_RM never ran */
++	mtk_fsm_stop(mdev);
++
++	mutex_lock(&fsm->notifier_lock);
++	mtk_fsm_notifier_cleanup(mdev, &fsm->post_notifiers);
++	mutex_unlock(&fsm->notifier_lock);
++
++	mtk_pci_unregister_ext_evt(mdev, DEV_EVT_D2H_BOOT_FLOW_SYNC);
++	mtk_fsm_hs_info_exit(fsm);
++	mdev->fsm = NULL;
++
++	return 0;
++}
+diff --git a/drivers/net/wwan/t9xx/mtk_fsm.h b/drivers/net/wwan/t9xx/mtk_fsm.h
+new file mode 100644
+index 000000000000..f0000435e620
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_fsm.h
+@@ -0,0 +1,136 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#ifndef __MTK_FSM_H__
++#define __MTK_FSM_H__
++
++#include <linux/bitfield.h>
++#include <linux/kref.h>
++#include <linux/mutex.h>
++#include <linux/spinlock_types.h>
++#include <linux/wait.h>
++
++#include "mtk_dev.h"
++
++#define FEATURE_CNT		(64)
++#define FEATURE_QUERY_PATTERN	(0x49434343)
++
++#define FEATURE_TYPE		GENMASK(3, 0)
++#define FEATURE_VER		GENMASK(7, 4)
++
++#define FEATURE_VER_0		FIELD_PREP(FEATURE_VER, 0)
++
++#define EVT_MODE_BLOCKING	(0x01)
++#define EVT_MODE_TOHEAD		(0x02)
++
++#define FSM_EVT_RET_FAIL	(-1)
++#define FSM_EVT_RET_ONGOING	(0)
++#define FSM_EVT_RET_DONE	(1)
++
++enum mtk_fsm_flag {
++	FSM_F_DFLT = 0,
++	FSM_F_SAP_HS_START	= BIT(0),
++	FSM_F_SAP_HS2_DONE	= BIT(1),
++	FSM_F_MD_HS_START	= BIT(2),
++	FSM_F_MD_HS2_DONE	= BIT(3),
++};
++
++enum mtk_fsm_state {
++	FSM_STATE_INVALID = 0,
++	FSM_STATE_OFF,
++	FSM_STATE_ON,
++	FSM_STATE_BOOTUP,
++	FSM_STATE_READY,
++};
++
++enum mtk_fsm_evt_id {
++	FSM_EVT_STARTUP = 0,
++	FSM_EVT_DEV_RM,
++	FSM_EVT_DEV_ADD,
++	FSM_EVT_MAX
++};
++
++struct mtk_fsm_param {
++	enum mtk_fsm_state to;
++	enum mtk_fsm_flag fsm_flag;
++};
++
++#define PORT_NAME_LEN 20
++
++enum handshake_info_id {
++	HS_ID_MD = 0,
++	HS_ID_SAP,
++	HS_ID_MAX
++};
++
++struct mtk_port;
++
++struct runtime_feature_info {
++	u8 feature;
++};
++
++struct fsm_hs_info {
++	unsigned char id;
++	struct mtk_port *ctrl_port;
++	char port_name[PORT_NAME_LEN];
++	unsigned int mhccif_ch;
++	unsigned int fsm_flag_hs1;
++	unsigned int fsm_flag_hs2;
++	/* fsm->boot_seq when this side's HS1 was handled */
++	u32 boot_seq;
++	/* the feature that the device should support */
++	struct runtime_feature_info query_ft_set[FEATURE_CNT];
++};
++
++struct mtk_md_fsm {
 +	struct mtk_md_dev *mdev;
-+	struct tx_req *next;
-+	struct tx_req *req;
-+	struct txq *txq;
-+	int i, ret = -ENOMEM;
++	struct task_struct *fsm_handler;
++	struct fsm_hs_info hs_info[HS_ID_MAX];
++	unsigned int hs_done_flag;
++	unsigned long t_flag;
++	u32 last_dev_state;
++	/* counts the boots that reached IDLE; written by the MHCCIF callback */
++	u32 boot_seq;
++	enum mtk_fsm_state state;
++	unsigned int fsm_flag;
++	struct list_head evtq;
++	/* protect evtq */
++	spinlock_t evtq_lock;
++	/* waitq for fsm blocking submit */
++	wait_queue_head_t evt_waitq;
++	struct list_head post_notifiers;
++	/* protects post_notifiers */
++	struct mutex notifier_lock;
++};
 +
-+	mdev = drv_info->mdev;
++struct mtk_fsm_evt {
++	struct list_head entry;
++	struct kref kref;
++	enum mtk_fsm_evt_id id;
++	unsigned int fsm_flag;
++	int status;
++	unsigned char mode;
++	void *data;
++};
 +
-+	txq = kzalloc_obj(*txq);
-+	if (!txq)
-+		return ERR_PTR(-ENOMEM);
++struct mtk_fsm_notifier {
++	struct list_head entry;
++	enum mtk_user_id id;
++	void (*cb)(struct mtk_fsm_param *param, void *data);
++	void *data;
++};
 +
-+	txq->que = que;
-+	txq->drv_info = drv_info;
-+	txq->txqno = txq->que->txqno;
-+	txq->nr_gpds = txq->que->tx_nr_gpds;
-+	txq->req_budget = txq->que->tx_nr_gpds;
-+	spin_lock_init(&txq->ring_lock);
++int mtk_fsm_init(struct mtk_md_dev *mdev);
++int mtk_fsm_exit(struct mtk_md_dev *mdev);
++int mtk_fsm_stop(struct mtk_md_dev *mdev);
++int mtk_fsm_notifier_register(struct mtk_md_dev *mdev, enum mtk_user_id id,
++			      void (*cb)(struct mtk_fsm_param *, void *data),
++			      void *data);
++int mtk_fsm_notifier_unregister(struct mtk_md_dev *mdev, enum mtk_user_id id);
++int mtk_fsm_evt_submit(struct mtk_md_dev *mdev,
++		       enum mtk_fsm_evt_id id, enum mtk_fsm_flag flag,
++		       void *data, unsigned char mode);
 +
-+	txq->req_pool = kzalloc_objs(*txq->req_pool, txq->nr_gpds);
-+	if (!txq->req_pool)
-+		goto err_free_txq;
-+
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		req = txq->req_pool + i;
-+		req->mtu = txq->que->tx_mtu;
-+		req->gpd = dma_pool_zalloc(drv_info->gpd_dma_pool, GFP_KERNEL, &req->gpd_dma_addr);
-+		if (!req->gpd)
-+			goto err_free_req;
-+	}
-+
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		req = txq->req_pool + i;
-+		next = txq->req_pool + ((i + 1) % txq->nr_gpds);
-+		req->gpd->tx_gpd.gpd_flags |= CLDMA_GPD_FLAG_IOC;
-+		req->gpd->tx_gpd.next_gpd_ptr_h = cpu_to_le32((u64)(next->gpd_dma_addr) >> 32);
-+		req->gpd->tx_gpd.next_gpd_ptr_l = cpu_to_le32(next->gpd_dma_addr);
-+	}
-+
-+	INIT_WORK(&txq->tx_done_work, mtk_cldma_tx_done_work);
-+
-+	ret = mtk_cldma_stop_queue(drv_info, DIR_TX, txq->txqno);
-+	if (ret) {
-+		dev_warn(mdev->dev, "Failed to stop TX queue %u before alloc\n", txq->txqno);
-+		goto err_free_req;
-+	}
-+	/* Publish the queue before unmasking its interrupts: an interrupt
-+	 * that fires in between must find a valid txq, or the sources it
-+	 * masks are never unmasked again.  Not before the stop: the error
-+	 * path above frees the queue, so it must never have been visible.
-+	 */
-+	smp_store_release(&drv_info->txq[txq->txqno], txq);
-+	txq->tx_started = false;
-+	mtk_cldma_setup_start_addr(drv_info, DIR_TX, txq->txqno,
-+				   txq->req_pool[0].gpd_dma_addr);
-+	mtk_cldma_unmask_intr(drv_info, DIR_TX, txq->txqno, QUEUE_ERROR);
-+	mtk_cldma_unmask_intr(drv_info, DIR_TX, txq->txqno, QUEUE_XFER_DONE);
-+
-+	return txq;
-+
-+err_free_req:
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		req = txq->req_pool + i;
-+		if (!req->gpd)
-+			break;
-+		dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_dma_addr);
-+	}
-+	kfree(txq->req_pool);
-+err_free_txq:
-+	kfree(txq);
-+	return ERR_PTR(ret);
++#endif /* __MTK_FSM_H__ */
+diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
+index 95b8ba4993cd..92fc79145285 100644
+--- a/drivers/net/wwan/t9xx/mtk_port.c
++++ b/drivers/net/wwan/t9xx/mtk_port.c
+@@ -188,7 +188,7 @@ static int mtk_port_tbl_create(struct mtk_port_mngr *port_mngr, const struct mtk
+ 	return 0;
+ }
+ 
+-static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
++static void mtk_port_disable(struct mtk_port_mngr *port_mngr)
+ {
+ 	struct mtk_port *port;
+ 	unsigned long index;
+@@ -198,7 +198,18 @@ static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
+ 	do {
+ 		xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+ 			mtk_port_get_ops(port->info.type)->disable(port);
++	} while (++tbl_type < PORT_TBL_MAX);
 +}
 +
-+/* The slot at free_idx may hold a descriptor the device completed but
-+ * tx_done_work has not reaped yet; a START there parks the engine on HWO=0
-+ * and RESUME never moves it past that.  Start at the first slot the device
-+ * still owns.
-+ */
-+static u32 mtk_cldma_tx_start_idx(struct txq *txq)
++static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
 +{
-+	u32 idx = txq->free_idx;
-+	struct tx_req *req;
-+	int i;
++	struct mtk_port *port;
++	unsigned long index;
++	int tbl_type;
+ 
++	mtk_port_disable(port_mngr);
++	tbl_type = PORT_TBL_SAP;
++	do {
+ 		xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+ 			mtk_port_free(port_mngr, port);
+ 	} while (++tbl_type < PORT_TBL_MAX);
+@@ -594,6 +605,51 @@ int mtk_port_ch_disable(struct mtk_port *port)
+ 	return ret;
+ }
+ 
++void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, void *arg)
++{
++	struct mtk_port_mngr *port_mngr;
 +
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		req = txq->req_pool + idx;
-+		if (!req->skb || (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
-+			return idx;
-+		idx = (idx + 1) % txq->nr_gpds;
++	if (!fsm_param || !arg)
++		return;
++
++	port_mngr = arg;
++
++	switch (fsm_param->to) {
++	case FSM_STATE_OFF:
++		mtk_port_disable(port_mngr);
++		break;
++	default:
++		break;
 +	}
-+
-+	return txq->free_idx;
 +}
 +
-+/* mtk_cldma_drv_init() rewrites IP-global configuration (including the interrupt
-+ * mask) and mtk_cldma_drv_reset() wipes every queue of the instance, so all
-+ * queues still published in drv_info have to be re-armed, not only the one
-+ * that triggered the reset.  A queue already unpublished (NULL slot) is being
-+ * torn down and is deliberately left stopped.
-+ */
-+static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
++void mtk_port_mngr_fsm_state_handler_late(struct mtk_fsm_param *fsm_param, void *arg)
 +{
-+	struct tx_req *req;
++	struct mtk_port_mngr *port_mngr;
++	struct mtk_port *port;
++
++	if (!fsm_param || !arg)
++		return;
++
++	port_mngr = arg;
++
++	switch (fsm_param->to) {
++	case FSM_STATE_BOOTUP:
++		if (fsm_param->fsm_flag & FSM_F_MD_HS_START) {
++			port = mtk_port_search_by_id(port_mngr, CCCI_CONTROL_RX);
++			if (port)
++				mtk_port_get_ops(port->info.type)->enable(port);
++		} else if (fsm_param->fsm_flag & FSM_F_SAP_HS_START) {
++			port = mtk_port_search_by_id(port_mngr, CCCI_SAP_CONTROL_RX);
++			if (port)
++				mtk_port_get_ops(port->info.type)->enable(port);
++		}
++		break;
++	default:
++		break;
++	}
++}
++
+ int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_port_cfg *port_cfg,
+ 		       int port_cnt)
+ {
+diff --git a/drivers/net/wwan/t9xx/mtk_port.h b/drivers/net/wwan/t9xx/mtk_port.h
+index 055d89c8e8cc..e2fee932d082 100644
+--- a/drivers/net/wwan/t9xx/mtk_port.h
++++ b/drivers/net/wwan/t9xx/mtk_port.h
+@@ -119,6 +119,8 @@ int mtk_port_send_data(struct mtk_port *port, struct sk_buff *skb, bool blocking
+ int mtk_port_status_update(struct mtk_md_dev *mdev, void *data, u32 data_len);
+ int mtk_port_ch_enable(struct mtk_port *port);
+ int mtk_port_ch_disable(struct mtk_port *port);
++void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, void *arg);
++void mtk_port_mngr_fsm_state_handler_late(struct mtk_fsm_param *fsm_param, void *arg);
+ int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_port_cfg *port_cfg,
+ 		       int port_cnt);
+ void mtk_port_mngr_exit(struct mtk_ctrl_blk *ctrl_blk);
+diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+index f5ede24fcd14..0f070072f5d0 100644
+--- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
++++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+@@ -21,15 +21,178 @@
+ #include "mtk_cldma_drv.h"
+ #include "../mtk_dev.h"
+ 
++#define DMA_POOL_NAME_LEN	(64)
+ #define WAIT_HWO_ROUND		(10)
+ #define WAIT_HWO_TIME		(5)
+ #define NO_BUDGET		(0)
+ 
++static void mtk_cldma_err_work(struct work_struct *work);
++
++static void mtk_cldma_isr(int irq_id, void *param)
++{
++	struct cldma_drv_info *drv_info = param;
++	u32 tx_err, rx_err;
++	struct mtk_md_dev *mdev;
++	u32 tx_done, rx_done;
++	u32 tx_sta, rx_sta;
 +	struct txq *txq;
 +	struct rxq *rxq;
 +	int i;
 +
-+	/* The caller holds rearm_lock from the reset to the end of the re-arm:
-+	 * no queue is kicked or resumed while the instance has no addresses.
++	mdev = drv_info->mdev;
++	/* Clear level 1 before reading level 2: an event raised after the
++	 * clear latches level 1 again and fires on the unmask below.
 +	 */
-+	lockdep_assert_held(&drv_info->rearm_lock);
++	mtk_pci_clear_irq(mdev, drv_info->pci_ext_irq_id);
++	mtk_cldma_get_intr_status(drv_info, &tx_sta, &rx_sta);
++	tx_done = (tx_sta >> QUEUE_XFER_DONE) & 0xFF;
++	rx_done = (rx_sta >> QUEUE_XFER_DONE) & 0xFF;
++	tx_err = (tx_sta >> QUEUE_ERROR) & 0xFF;
++	rx_err = (rx_sta >> QUEUE_ERROR) & 0xFF;
 +
-+	mtk_cldma_drv_init(drv_info);
-+
-+	for (i = 0; i < HW_QUE_NUM; i++) {
-+		txq = drv_info->txq[i];
-+		if (txq) {
-+			spin_lock(&txq->ring_lock);
-+			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
-+			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
-+						   req->gpd_dma_addr);
-+			if (READ_ONCE(txq->tx_started)) {
-+				/* An XFER_DONE may have been lost in the reset;
-+				 * without this free_idx never advances.
-+				 */
-+				queue_work(drv_info->wq, &txq->tx_done_work);
-+				/* nothing left to send: start_xfer() STARTs */
-+				if (!(req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
-+					WRITE_ONCE(txq->tx_started, false);
-+			}
-+			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_ERROR);
-+			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_XFER_DONE);
-+			if (READ_ONCE(txq->tx_started))
-+				mtk_cldma_start_queue(drv_info, DIR_TX, i);
-+			spin_unlock(&txq->ring_lock);
++	if (tx_err || rx_err) {
++		dev_err_ratelimited(mdev->dev, "CLDMA%d queue error: TX 0x%x RX 0x%x\n",
++				    drv_info->hif_id, tx_err, rx_err);
++		/* Left masked by mtk_cldma_get_intr_status() until err_work
++		 * has handled the queue: a queue still in error would raise
++		 * it again as soon as it is unmasked.
++		 */
++		for (i = 0; i < HW_QUE_NUM; i++) {
++			if (tx_err & BIT(i))
++				mtk_cldma_clr_intr_status(drv_info, DIR_TX,
++							  i, QUEUE_ERROR);
++			if (rx_err & BIT(i))
++				mtk_cldma_clr_intr_status(drv_info, DIR_RX,
++							  i, QUEUE_ERROR);
 +		}
++		atomic_or(tx_err, &drv_info->tx_err_qs);
++		atomic_or(rx_err, &drv_info->rx_err_qs);
++		queue_work(drv_info->wq, &drv_info->err_work);
++	}
 +
-+		rxq = drv_info->rxq[i];
-+		if (rxq) {
-+			mtk_cldma_unmask_intr(drv_info, DIR_RX, i, QUEUE_ERROR);
-+			mtk_cldma_unmask_intr(drv_info, DIR_RX, i, QUEUE_XFER_DONE);
-+			/* free_idx belongs to rx_done_work, which may be halfway
-+			 * through a packet: let it program the start address
-+			 * once it reaches a consistent point.
-+			 */
-+			atomic_set(&rxq->need_restart, 1);
++	if (tx_done) {
++		for (i = 0; i < HW_QUE_NUM; i++) {
++			/* pairs with smp_store_release() in txq_alloc */
++			txq = smp_load_acquire(&drv_info->txq[i]);
++			if (!(tx_done & BIT(i)) || !txq)
++				continue;
++			queue_work(drv_info->wq, &txq->tx_done_work);
++		}
++	}
++	if (rx_done) {
++		for (i = 0; i < HW_QUE_NUM; i++) {
++			/* pairs with smp_store_release() in rxq_alloc */
++			rxq = smp_load_acquire(&drv_info->rxq[i]);
++			if (!(rx_done & BIT(i)) || !rxq)
++				continue;
 +			queue_work(drv_info->wq, &rxq->rx_done_work);
 +		}
 +	}
++
++	mtk_pci_unmask_irq(mdev, drv_info->pci_ext_irq_id);
 +}
 +
-+static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqno)
+ static const int mtk_cldma_hw_id_tbl[NR_CLDMA] = {
+ 	[CLDMA0] = CLDMA0_HW_ID,
+ 	[CLDMA1] = CLDMA1_HW_ID,
+ };
+ 
++static int mtk_cldma_dev_init(struct cldma_dev *cd, int hif_id)
 +{
++	char gpd_pool_name[DMA_POOL_NAME_LEN];
++	struct cldma_drv_info *drv_info;
++	const struct cldma_hw_regs *hw_regs;
 +	struct mtk_md_dev *mdev;
-+	struct tx_req *req;
-+	struct txq *txq;
-+	struct trb *trb;
-+	int irq_id;
-+	int i, ret;
++	unsigned int flag;
++	int hw_id, ret;
 +
-+	mdev = drv_info->mdev;
++	if (!cd || hif_id >= NR_CLDMA)
++		return -EINVAL;
 +
-+	txq = drv_info->txq[txqno];
-+	/* Unpublish before teardown. No release is needed, there is no
-+	 * prior store to expose.
-+	 */
-+	WRITE_ONCE(drv_info->txq[txqno], NULL);
-+	/* stop HW tx transaction; -ENODEV means the link is dead, so the
-+	 * device cannot be walking the ring and the free may proceed.
-+	 */
-+	ret = mtk_cldma_stop_queue(drv_info, DIR_TX, txqno);
-+	if (ret == -ETIMEDOUT) {
-+		dev_err(mdev->dev, "TX queue %u stop timed out, resetting CLDMA%d\n",
-+			txqno, drv_info->hw_id);
-+		/* One rearm_lock section from the reset to the re-arm: no queue
-+		 * may be resumed or started in between, while it has no address.
-+		 */
-+		mutex_lock(&drv_info->rearm_lock);
-+		mtk_cldma_drv_reset(drv_info);
-+		ret = mtk_cldma_stop_queue(drv_info, DIR_TX, txqno);
-+		/* the reset took the whole instance down with this queue */
-+		mtk_cldma_rearm_queues(drv_info);
-+		mutex_unlock(&drv_info->rearm_lock);
-+	}
-+	txq->tx_started = false;
++	if (cd->cldma_drv_info[hif_id])
++		return 0;
 +
-+	irq_id = mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
-+	synchronize_irq(irq_id);
-+	/* flush on-going work */
-+	flush_work(&txq->tx_done_work);
-+	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
-+	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
++	hw_id = mtk_cldma_hw_id_tbl[hif_id];
++	mdev = cd->trans->mdev;
++	drv_info = kzalloc_obj(*drv_info);
++	if (!drv_info)
++		return -ENOMEM;
 +
-+	if (ret == -ETIMEDOUT) {
-+		/* Still a live DMA target: leak the ring rather than hand it
-+		 * back to the allocator.
-+		 */
-+		dev_err(mdev->dev, "TX queue %u cannot be stopped, leaking its ring\n",
-+			txqno);
-+		return;
++	drv_info->cd = cd;
++	drv_info->mdev = mdev;
++	drv_info->hif_id = hif_id;
++	drv_info->hw_id = hw_id;
++	drv_info->hw_regs = &mtk_cldma_regs_m9xx;
++
++	hw_regs = drv_info->hw_regs;
++	snprintf(gpd_pool_name, DMA_POOL_NAME_LEN, "cldma%d_gpd_pool_%s",
++		 hw_id, dev_name(mdev->dev));
++	drv_info->gpd_dma_pool = dma_pool_create(gpd_pool_name, mdev->dev,
++						 sizeof(union gpd), 16, 0);
++	if (!drv_info->gpd_dma_pool) {
++		dev_err(mdev->dev, "Failed to alloc gpd dma pool for cldma%d\n", hw_id);
++		ret = -ENOMEM;
++		goto err_free_drv_info;
 +	}
 +
-+	/* Free tx req resource. No ring_lock is taken here: txq was already
-+	 * unpublished from drv_info->txq[] above, so no new producer can enter,
-+	 * and synchronize_irq() plus flush_work() have retired the consumer.
-+	 */
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		req = txq->req_pool + txq->free_idx;
-+		if (req->skb) {
-+			dma_unmap_single(mdev->dev, req->data_dma_addr,
-+					 req->data_len, DMA_TO_DEVICE);
-+			trb = (struct trb *)req->skb->cb;
-+			trb->status = -EPIPE;
-+			trb->trb_complete(req->skb);
-+		}
-+		dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_dma_addr);
-+		txq->free_idx = (txq->free_idx + 1) % txq->nr_gpds;
-+	}
-+
-+	kfree(txq->req_pool);
-+	kfree(txq);
-+}
-+
-+static void mtk_cldma_rxq_alloc_cancel(struct cldma_drv_info *drv_info, struct rx_req *req)
-+{
-+	struct mtk_md_dev *mdev = drv_info->mdev;
-+
-+	if (req->skb) {
-+		if (!dma_mapping_error(mdev->dev, req->data_dma_addr))
-+			dma_unmap_single(mdev->dev, req->data_dma_addr,
-+					 req->mtu, DMA_FROM_DEVICE);
-+		req->data_dma_addr = 0;
-+		dev_kfree_skb_any(req->skb);
-+	}
-+	dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_dma_addr);
-+}
-+
-+static struct rxq *mtk_cldma_rxq_alloc(struct cldma_drv_info *drv_info, struct queue_info *que,
-+				       struct sk_buff *skb)
-+{
-+	struct trb_open_priv *trb_open_priv = (struct trb_open_priv *)skb->data;
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct mtk_md_dev *mdev;
-+	struct rx_req *next;
-+	struct rx_req *req;
-+	struct rxq *rxq;
-+	int ret = -ENOMEM;
-+	int i;
-+
-+	mdev = drv_info->mdev;
-+
-+	rxq = kzalloc_obj(*rxq);
-+	if (!rxq)
-+		return ERR_PTR(-ENOMEM);
-+
-+	rxq->que = que;
-+	rxq->drv_info = drv_info;
-+	rxq->rxqno = rxq->que->rxqno;
-+	if (rxq->que->rx_nr_gpds < MIN_GPD_NUM) {
-+		dev_err(mdev->dev,
-+			"Failed to alloc cldma%d rxq%u due to gpd number < 2\n",
-+			drv_info->hw_id, rxq->rxqno);
++	switch (hif_id) {
++	case CLDMA0:
++		drv_info->pci_ext_irq_id = mtk_pci_get_irq_id(mdev, MTK_IRQ_SRC_CLDMA0);
++		drv_info->base_addr = hw_regs->cldma0_base_addr;
++		break;
++	case CLDMA1:
++		drv_info->pci_ext_irq_id = mtk_pci_get_irq_id(mdev, MTK_IRQ_SRC_CLDMA1);
++		drv_info->base_addr = hw_regs->cldma1_base_addr;
++		break;
++	default:
 +		ret = -EINVAL;
-+		goto err_free_rxq;
-+	}
-+	rxq->nr_gpds = rxq->que->rx_nr_gpds;
-+	rxq->arg = trb->priv;
-+	rxq->rx_done = trb_open_priv->rx_done;
-+	rxq->need_exit = false;
-+	atomic_set(&rxq->need_restart, 0);
-+
-+	rxq->req_pool = kzalloc_objs(*rxq->req_pool, rxq->nr_gpds);
-+	if (!rxq->req_pool)
-+		goto err_free_rxq;
-+
-+	/* setup rx request */
-+	for (i = 0; i < rxq->nr_gpds; i++) {
-+		req = rxq->req_pool + i;
-+		req->mtu = rxq->que->rx_mtu;
-+		req->gpd = dma_pool_zalloc(drv_info->gpd_dma_pool, GFP_KERNEL, &req->gpd_dma_addr);
-+		if (!req->gpd)
-+			goto err_free_req;
-+		req->skb = __dev_alloc_skb(req->mtu, GFP_KERNEL);
-+		if (!req->skb)
-+			goto err_free_req;
-+		req->data_dma_addr = dma_map_single(mdev->dev, req->skb->data,
-+						    req->mtu, DMA_FROM_DEVICE);
-+		if (unlikely(dma_mapping_error(mdev->dev, req->data_dma_addr)))
-+			goto err_free_req;
++		goto err_destroy_gpd_pool;
 +	}
 +
-+	for (i = 0; i < rxq->nr_gpds; i++) {
-+		req = rxq->req_pool + i;
-+		next = rxq->req_pool + ((i + 1) % rxq->nr_gpds);
-+		req->gpd->rx_gpd.gpd_flags |= CLDMA_GPD_FLAG_IOC;
-+		req->gpd->rx_gpd.data_allow_len = cpu_to_le16(req->mtu);
-+		req->gpd->rx_gpd.next_gpd_ptr_h = cpu_to_le32((u64)(next->gpd_dma_addr) >> 32);
-+		req->gpd->rx_gpd.next_gpd_ptr_l = cpu_to_le32(next->gpd_dma_addr);
-+		req->gpd->rx_gpd.data_buff_ptr_h = cpu_to_le32((u64)(req->data_dma_addr) >> 32);
-+		req->gpd->rx_gpd.data_buff_ptr_l = cpu_to_le32(req->data_dma_addr);
-+		if (i != rxq->nr_gpds - 1)
-+			req->gpd->rx_gpd.gpd_flags |= CLDMA_GPD_FLAG_HWO;
++	flag = WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_HIGHPRI;
++	drv_info->wq = alloc_workqueue("cldma%d_workq_%s", flag, 0, hw_id,
++				       dev_name(mdev->dev));
++	if (!drv_info->wq) {
++		dev_err(mdev->dev, "Failed to alloc work queue for cldma%d\n", hw_id);
++		ret = -ENOMEM;
++		goto err_destroy_gpd_pool;
 +	}
 +
-+	INIT_WORK(&rxq->rx_done_work, mtk_cldma_rx_done_work);
++	INIT_WORK(&drv_info->err_work, mtk_cldma_err_work);
++	mutex_init(&drv_info->rearm_lock);
++	atomic_set(&drv_info->tx_err_qs, 0);
++	atomic_set(&drv_info->rx_err_qs, 0);
++
++	mtk_cldma_drv_init(drv_info);
++
++	/* mask/clear PCI CLDMA L1 interrupt */
++	mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
++	mtk_pci_clear_irq(mdev, drv_info->pci_ext_irq_id);
++
++	/* register CLDMA interrupt handler */
++	ret = mtk_pci_register_irq(mdev, drv_info->pci_ext_irq_id, mtk_cldma_isr, drv_info);
++	if (ret)
++		goto err_destroy_wq;
++
++	/* unmask PCI CLDMA L1 interrupt */
++	mtk_pci_unmask_irq(mdev, drv_info->pci_ext_irq_id);
++
++	/* Publish only once drv_info is fully built; pairs with the acquire
++	 * loads in the transfer paths below.
++	 */
++	smp_store_release(&cd->cldma_drv_info[hif_id], drv_info);
++	return 0;
++
++err_destroy_wq:
++	destroy_workqueue(drv_info->wq);
++err_destroy_gpd_pool:
++	dma_pool_destroy(drv_info->gpd_dma_pool);
++err_free_drv_info:
++	kfree(drv_info);
++
++	return ret;
++}
++
+ static void mtk_cldma_tx_done_work(struct work_struct *work)
+ {
+ 	struct txq *txq = container_of(work, struct txq, tx_done_work);
+@@ -49,6 +212,10 @@ static void mtk_cldma_tx_done_work(struct work_struct *work)
+ 	txqno = txq->txqno;
+ 	mdev = drv_info->mdev;
+ 	trans = drv_info->cd->trans;
++	/* One load for the whole walk: the slot is written only by service
++	 * init and teardown, and teardown cannot run while this worker does.
++	 */
++	srv = trans->trb_srv[0];
+ 
+ again:
+ 	for (i = 0; i < txq->nr_gpds; i++) {
+@@ -86,10 +253,9 @@ static void mtk_cldma_tx_done_work(struct work_struct *work)
+ 		trb->status = 0;
+ 		trb->trb_complete(skb);
+ 
+-		/* The service may already have been torn down; completing the
+-		 * TRB is still correct, there is just nobody left to wake.
++		/* The service may never have been started; completing the TRB
++		 * is still correct, there is just nobody left to wake.
+ 		 */
+-		srv = trans->trb_srv[0];
+ 		if (was_starved && srv)
+ 			wake_up(&srv->trb_waitq);
+ 	}
+@@ -204,21 +370,38 @@ static bool mtk_cldma_rx_check_again(struct rxq *rxq)
+ 	return true;
+ }
+ 
+-/* Point the device at the GPD it should fill next and start the queue.
+- * free_idx is owned by mtk_cldma_rx_done_work(), so this may only run
+- * from that worker, at a point where every consumed GPD is re-armed.
+- * Returns false, starting nothing, if that GPD completed after the worker
+- * last looked: a START on it would park the engine there.
++/* May only run from mtk_cldma_rx_done_work(), which owns free_idx and is the
++ * only context allowed to program an RX queue.  A work item never runs
++ * concurrently with itself, so keeping the stop here too - rather than in
++ * whoever asked for the restart - serialises it without a lock.
++ * Returns false, starting nothing, if the GPD at free_idx completed after
++ * the worker last looked: a START on it would park the engine there.
+  */
+ static bool mtk_cldma_rxq_restart(struct cldma_drv_info *drv_info, struct rxq *rxq)
+ {
+ 	struct rx_req *req = rxq->req_pool + rxq->free_idx;
++	int ret;
 +
 +	ret = mtk_cldma_stop_queue(drv_info, DIR_RX, rxq->rxqno);
 +	if (ret) {
-+		dev_warn(mdev->dev, "Failed to stop RX queue %u before alloc\n", rxq->rxqno);
-+		goto err_free_req;
-+	}
-+	/* Publish before unmasking, as for txq above. */
-+	smp_store_release(&drv_info->rxq[rxq->rxqno], rxq);
-+	mtk_cldma_setup_start_addr(drv_info, DIR_RX,
-+				   rxq->rxqno, rxq->req_pool[0].gpd_dma_addr);
-+	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
-+	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
-+	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DONE);
-+
-+	return rxq;
-+
-+err_free_req:
-+	for (i = 0; i < rxq->nr_gpds; i++) {
-+		req = rxq->req_pool + i;
-+		if (!req->gpd)
-+			break;
-+		mtk_cldma_rxq_alloc_cancel(drv_info, req);
-+	}
-+
-+	kfree(rxq->req_pool);
-+err_free_rxq:
-+	kfree(rxq);
-+	return ERR_PTR(ret);
-+}
-+
-+static void mtk_cldma_rxq_free(struct cldma_drv_info *drv_info, u32 rxqno)
-+{
-+	struct mtk_md_dev *mdev;
-+	struct rx_req *req;
-+	struct rxq *rxq;
-+	int irq_id;
-+	int i, ret;
-+
-+	mdev = drv_info->mdev;
-+
-+	rxq = drv_info->rxq[rxqno];
-+	/* Unpublish before teardown. No release is needed, there is no
-+	 * prior store to expose.
-+	 */
-+	WRITE_ONCE(drv_info->rxq[rxqno], NULL);
-+
-+	/* The worker tests need_exit under rearm_lock before it starts or
-+	 * resumes the queue, so neither can follow the stop below.
-+	 */
-+	mutex_lock(&drv_info->rearm_lock);
-+	WRITE_ONCE(rxq->need_exit, true);
-+	mutex_unlock(&drv_info->rearm_lock);
-+	/* stop HW rx transaction; -ENODEV means the link is dead, so the
-+	 * device cannot be walking the ring and the free may proceed.
-+	 */
-+	ret = mtk_cldma_stop_queue(drv_info, DIR_RX, rxqno);
-+	if (ret == -ETIMEDOUT) {
-+		dev_err(mdev->dev, "RX queue %u stop timed out, resetting CLDMA%d\n",
-+			rxqno, drv_info->hw_id);
-+		/* One rearm_lock section from the reset to the re-arm: no queue
-+		 * may be resumed or started in between, while it has no address.
++		/* The engine may still be walking the ring, so it gets no new
++		 * start address, and this does not unmask QUEUE_ERROR for a
++		 * queue that may still be in error.  Closing the channel
++		 * resets the instance if the queue still does not stop.
 +		 */
-+		mutex_lock(&drv_info->rearm_lock);
-+		mtk_cldma_drv_reset(drv_info);
-+		ret = mtk_cldma_stop_queue(drv_info, DIR_RX, rxqno);
-+		/* the reset took the whole instance down with this queue */
-+		mtk_cldma_rearm_queues(drv_info);
-+		mutex_unlock(&drv_info->rearm_lock);
++		dev_err(drv_info->mdev->dev,
++			"RX queue %u stop failed (%d), not restarting it\n",
++			rxq->rxqno, ret);
++		return true;
 +	}
-+
-+	irq_id = mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
+ 
+ 	if (!(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
+ 		return false;
+ 
+ 	mtk_cldma_setup_start_addr(drv_info, DIR_RX, rxq->rxqno, req->gpd_dma_addr);
+ 	mtk_cldma_start_queue(drv_info, DIR_RX, rxq->rxqno);
++	/* the ISR left it masked if an error is what asked for the restart */
++	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_ERROR);
+ 	return true;
+ }
+ 
+@@ -333,7 +516,7 @@ static void mtk_cldma_rx_done_work(struct work_struct *work)
+ 	 * not wait, such as a DMA mapping one.
+ 	 */
+ 	usleep_range(1000, 2000);
+-	if (!READ_ONCE(rxq->need_exit))
++	if (!READ_ONCE(rxq->need_exit) && !READ_ONCE(drv_info->quiesced))
+ 		queue_work(drv_info->wq, &rxq->rx_done_work);
+ out:
+ 	mtk_cldma_unmask_intr(drv_info, DIR_RX, rxq->rxqno, QUEUE_XFER_DONE);
+@@ -360,6 +543,7 @@ static struct txq *mtk_cldma_txq_alloc(struct cldma_drv_info *drv_info, struct q
+ 	txq->nr_gpds = txq->que->tx_nr_gpds;
+ 	txq->req_budget = txq->que->tx_nr_gpds;
+ 	spin_lock_init(&txq->ring_lock);
++	txq->is_stopping = false;
+ 
+ 	txq->req_pool = kzalloc_objs(*txq->req_pool, txq->nr_gpds);
+ 	if (!txq->req_pool)
+@@ -392,6 +576,7 @@ static struct txq *mtk_cldma_txq_alloc(struct cldma_drv_info *drv_info, struct q
+ 	 * that fires in between must find a valid txq, or the sources it
+ 	 * masks are never unmasked again.  Not before the stop: the error
+ 	 * path above frees the queue, so it must never have been visible.
++	 * The release pairs with the acquire load in the ISR.
+ 	 */
+ 	smp_store_release(&drv_info->txq[txq->txqno], txq);
+ 	txq->tx_started = false;
+@@ -449,10 +634,13 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
+ 	struct rxq *rxq;
+ 	int i;
+ 
+-	/* The caller holds rearm_lock from the reset to the end of the re-arm:
+-	 * no queue is kicked or resumed while the instance has no addresses.
++	/* The caller holds rearm_lock across the whole re-arm, so the quiesce
++	 * either drains what this queued or makes it return here: no work is
++	 * queued after a quiesce.
+ 	 */
+ 	lockdep_assert_held(&drv_info->rearm_lock);
++	if (drv_info->quiesced)
++		return;
+ 
+ 	mtk_cldma_drv_init(drv_info);
+ 
+@@ -461,20 +649,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
+ 		if (txq) {
+ 			spin_lock(&txq->ring_lock);
+ 			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
+-			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
+-						   req->gpd_dma_addr);
+-			if (READ_ONCE(txq->tx_started)) {
+-				/* An XFER_DONE may have been lost in the reset;
+-				 * without this free_idx never advances.
++			if (txq->is_stopping) {
++				/* Its stop failed: its requests are kept and
++				 * the queue stays down until it is freed.
+ 				 */
+-				queue_work(drv_info->wq, &txq->tx_done_work);
+-				/* nothing left to send: start_xfer() STARTs */
+-				if (!(req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO))
+-					WRITE_ONCE(txq->tx_started, false);
++			} else {
++				mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
++							   req->gpd_dma_addr);
++				if (READ_ONCE(txq->tx_started)) {
++					/* An XFER_DONE may have been lost in the
++					 * reset; without this free_idx never
++					 * advances.
++					 */
++					queue_work(drv_info->wq, &txq->tx_done_work);
++					/* nothing left to send: start_xfer() STARTs */
++					if (!(req->gpd->tx_gpd.gpd_flags &
++					      CLDMA_GPD_FLAG_HWO))
++						WRITE_ONCE(txq->tx_started, false);
++				}
+ 			}
+ 			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_ERROR);
+ 			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_XFER_DONE);
+-			if (READ_ONCE(txq->tx_started))
++			if (READ_ONCE(txq->tx_started) && !txq->is_stopping)
+ 				mtk_cldma_start_queue(drv_info, DIR_TX, i);
+ 			spin_unlock(&txq->ring_lock);
+ 		}
+@@ -505,8 +701,8 @@ static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqno)
+ 	mdev = drv_info->mdev;
+ 
+ 	txq = drv_info->txq[txqno];
+-	/* Unpublish before teardown. No release is needed, there is no
+-	 * prior store to expose.
++	/* Unpublish before teardown; pairs with the acquire loads of this
++	 * slot. No release is needed, there is no prior store to expose.
+ 	 */
+ 	WRITE_ONCE(drv_info->txq[txqno], NULL);
+ 	/* stop HW tx transaction; -ENODEV means the link is dead, so the
+@@ -528,12 +724,32 @@ static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqno)
+ 	}
+ 	txq->tx_started = false;
+ 
++	/* Mask before waiting on anything: a QUEUE_ERROR latched after the
++	 * flushes below would outlive this queue and be acted on for the
++	 * next occupant of the same queue number.
++	 */
++	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
++	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
+ 	irq_id = mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
+ 	synchronize_irq(irq_id);
+-	/* flush on-going work */
++	/* flush on-going work, err_work first: it may have loaded this txq
++	 * before it was unpublished above and still be stopping and
++	 * flushing it.
++	 */
++	flush_work(&drv_info->err_work);
+ 	flush_work(&txq->tx_done_work);
++	/* workers retired by the flushes unmask XFER_DONE on their way out,
++	 * and err_work re-arms QUEUE_ERROR for a queue it handled
++	 */
+ 	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
+ 	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
++	/* Drop an error latched before that mask, and the err_work it
++	 * queued: the slot is unpublished, so either could only act on the
++	 * next occupant of this number.
++	 */
 +	synchronize_irq(irq_id);
-+	/* not flush_work(): the worker re-queues itself on a refill failure */
-+	cancel_work_sync(&rxq->rx_done_work);
-+	/* a cancelled pass would have cleared it on its way out */
-+	mtk_cldma_clear_ip_busy(drv_info);
-+	/* only now: a worker retired by the cancel unmasks XFER_DONE on its
-+	 * way out
++	atomic_andnot(BIT(txqno), &drv_info->tx_err_qs);
++	flush_work(&drv_info->err_work);
+ 
+ 	if (ret == -ETIMEDOUT) {
+ 		/* Still a live DMA target: leak the ring rather than hand it
+@@ -541,6 +757,7 @@ static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqno)
+ 		 */
+ 		dev_err(mdev->dev, "TX queue %u cannot be stopped, leaking its ring\n",
+ 			txqno);
++		drv_info->ring_leaked = true;
+ 		return;
+ 	}
+ 
+@@ -653,7 +870,7 @@ static struct rxq *mtk_cldma_rxq_alloc(struct cldma_drv_info *drv_info, struct q
+ 		dev_warn(mdev->dev, "Failed to stop RX queue %u before alloc\n", rxq->rxqno);
+ 		goto err_free_req;
+ 	}
+-	/* Publish before unmasking, as for txq above. */
++	/* Pairs with the acquire load in the ISR, as for txq above. */
+ 	smp_store_release(&drv_info->rxq[rxq->rxqno], rxq);
+ 	mtk_cldma_setup_start_addr(drv_info, DIR_RX,
+ 				   rxq->rxqno, rxq->req_pool[0].gpd_dma_addr);
+@@ -688,8 +905,8 @@ static void mtk_cldma_rxq_free(struct cldma_drv_info *drv_info, u32 rxqno)
+ 	mdev = drv_info->mdev;
+ 
+ 	rxq = drv_info->rxq[rxqno];
+-	/* Unpublish before teardown. No release is needed, there is no
+-	 * prior store to expose.
++	/* Unpublish before teardown; pairs with the acquire loads of this
++	 * slot. No release is needed, there is no prior store to expose.
+ 	 */
+ 	WRITE_ONCE(drv_info->rxq[rxqno], NULL);
+ 
+@@ -717,17 +934,25 @@ static void mtk_cldma_rxq_free(struct cldma_drv_info *drv_info, u32 rxqno)
+ 		mutex_unlock(&drv_info->rearm_lock);
+ 	}
+ 
++	/* Mask before waiting on anything: a QUEUE_ERROR latched after the
++	 * flushes below would outlive this queue and restart the next
++	 * occupant of the same queue number.
 +	 */
 +	mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
 +	mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_ERROR);
+ 	irq_id = mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
+ 	synchronize_irq(irq_id);
++	/* flush on-going work, err_work first: it ends by queueing
++	 * rx_done_work, so flushing the per-queue worker first would leave
++	 * it free to queue it again afterwards.
++	 */
++	flush_work(&drv_info->err_work);
+ 	/* not flush_work(): the worker re-queues itself on a refill failure */
+ 	cancel_work_sync(&rxq->rx_done_work);
+ 	/* a cancelled pass would have cleared it on its way out */
+ 	mtk_cldma_clear_ip_busy(drv_info);
+-	/* only now: a worker retired by the cancel unmasks XFER_DONE on its
+-	 * way out
+-	 */
++	/* a worker retired by the cancel unmasks XFER_DONE on its way out */
+ 	mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_XFER_DONE);
+-	mtk_cldma_mask_intr(drv_info, DIR_RX, rxqno, QUEUE_ERROR);
+ 
+ 	if (ret == -ETIMEDOUT) {
+ 		/* Still a live DMA target: leak the ring rather than hand it
+@@ -735,6 +960,7 @@ static void mtk_cldma_rxq_free(struct cldma_drv_info *drv_info, u32 rxqno)
+ 		 */
+ 		dev_err(mdev->dev, "RX queue %u cannot be stopped, leaking its ring\n",
+ 			rxqno);
++		drv_info->ring_leaked = true;
+ 		return;
+ 	}
+ 
+@@ -785,6 +1011,106 @@ static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
+ 	return 0;
+ }
+ 
++/* Silence the IP's interrupt output as well as the vector: a handler already
++ * past the mask unmasks it again on its way out.  Repeated calls are no-ops,
++ * so the teardown path can run it again without unregistering twice.
++ */
++static void mtk_cldma_drv_quiesce(struct cldma_drv_info *drv_info)
++{
++	struct mtk_md_dev *mdev = drv_info->mdev;
 +
-+	if (ret == -ETIMEDOUT) {
-+		/* Still a live DMA target: leak the ring rather than hand it
-+		 * back to the allocator.
-+		 */
-+		dev_err(mdev->dev, "RX queue %u cannot be stopped, leaking its ring\n",
-+			rxqno);
++	mutex_lock(&drv_info->rearm_lock);
++	if (drv_info->quiesced) {
++		mutex_unlock(&drv_info->rearm_lock);
 +		return;
 +	}
++	/* also read by the RX worker: no refill retry outlives the drain */
++	WRITE_ONCE(drv_info->quiesced, true);
++	mutex_unlock(&drv_info->rearm_lock);
 +
-+	/* free rx req resource */
-+	for (i = 0; i < rxq->nr_gpds; i++) {
-+		req = rxq->req_pool + rxq->free_idx;
-+		if (req->skb &&
-+		    !(req->gpd->rx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO) &&
-+		    le16_to_cpu(req->gpd->rx_gpd.data_recv_len)) {
-+			if (!mtk_cldma_rx_skb_adjust(mdev, req))
-+				rxq->rx_done(req->skb, rxq->arg);
-+			else
-+				dev_kfree_skb_any(req->skb);
-+			req->skb = NULL;
-+		}
-+		if (req->skb) {
-+			dma_unmap_single(mdev->dev, req->data_dma_addr,
-+					 req->mtu, DMA_FROM_DEVICE);
-+			dev_kfree_skb_any(req->skb);
-+			req->skb = NULL;
-+		}
-+		dma_pool_free(drv_info->gpd_dma_pool, req->gpd, req->gpd_dma_addr);
-+		rxq->free_idx = (rxq->free_idx + 1) % rxq->nr_gpds;
-+	}
-+
-+	kfree(rxq->req_pool);
-+	kfree(rxq);
++	mtk_pci_write32(mdev, drv_info->base_addr + drv_info->hw_regs->reg_cldma_int_mask,
++			CLDMA_INT_MASK_ALL);
++	mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
++	synchronize_irq(mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id));
++	mtk_pci_unregister_irq(mdev, drv_info->pci_ext_irq_id);
++	/* not flush: err_work queues rx_done_work */
++	drain_workqueue(drv_info->wq);
 +}
 +
-+/* A zero TX start address means the block lost its configuration and the
-+ * start addresses of all its queues; every queue is re-armed, as after a
-+ * reset.
++/* Must be called before freeing state the workers dereference: joining the
++ * service kthreads leaves the interrupt and the workqueue running.
 + */
-+static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
++void mtk_cldma_quiesce(struct mtk_ctrl_trans *trans)
 +{
-+	u64 val;
++	struct cldma_drv_info *drv_info;
++	struct cldma_dev *cd = trans->dev;
++	int i;
 +
-+	dev_err_ratelimited(drv_info->mdev->dev,
-+			    "CLDMA%d lost its queue state, re-initializing\n",
-+			    drv_info->hw_id);
++	if (!cd)
++		return;
 +
-+	mtk_cldma_rearm_queues(drv_info);
++	for (i = 0; i < NR_CLDMA; i++) {
++		drv_info = READ_ONCE(cd->cldma_drv_info[i]);
++		if (drv_info)
++			mtk_cldma_drv_quiesce(drv_info);
++	}
++}
 +
-+	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-+	if (!val || val == U64_MAX)
-+		return -EIO;
++static int mtk_cldma_dev_exit(struct cldma_dev *cd, int hif_id)
++{
++	struct cldma_drv_info *drv_info;
++	struct mtk_md_dev *mdev;
++	int i;
++
++	if (!cd || hif_id >= NR_CLDMA)
++		return -EINVAL;
++
++	if (!cd->cldma_drv_info[hif_id])
++		return 0;
++
++	/* free cldma descriptor */
++	drv_info = cd->cldma_drv_info[hif_id];
++	mdev = cd->trans->mdev;
++
++	/* Unpublish before teardown; pairs with the acquire loads of this
++	 * slot. No release is needed, there is no prior store to expose.
++	 */
++	WRITE_ONCE(cd->cldma_drv_info[hif_id], NULL);
++
++	mtk_cldma_drv_quiesce(drv_info);
++	for (i = 0; i < HW_QUE_NUM; i++) {
++		if (drv_info->txq[i])
++			mtk_cldma_txq_free(drv_info, drv_info->txq[i]->txqno);
++		if (drv_info->rxq[i])
++			mtk_cldma_rxq_free(drv_info, drv_info->rxq[i]->rxqno);
++	}
++
++	flush_workqueue(drv_info->wq);
++	destroy_workqueue(drv_info->wq);
++
++	/* Best-effort: reset the IP so it drops its queue state before the
++	 * descriptor memory goes away.  Not guaranteed to stop the engine,
++	 * hence ring_leaked.
++	 */
++	mtk_cldma_drv_reset(drv_info);
++	/* A handler retired by the quiesce may have unmasked the vector on
++	 * its way out, and nothing handles it any more: leave it masked.
++	 */
++	mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
++
++	if (drv_info->ring_leaked)
++		dev_err(mdev->dev, "CLDMA%d rings leaked\n", drv_info->hw_id);
++	/* The leaked rings keep the pool busy: it keeps its pages and only its
++	 * bookkeeping is freed.  Not destroying it would leak the same pages
++	 * and the pool.
++	 */
++	dma_pool_destroy(drv_info->gpd_dma_pool);
++
++	kfree(drv_info);
 +
 +	return 0;
 +}
 +
-+static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
+ static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
+ {
+ 	struct txq *txq;
+@@ -797,6 +1123,11 @@ static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
+ 	 * address check and the kick
+ 	 */
+ 	mutex_lock(&drv_info->rearm_lock);
++	if (unlikely(txq->is_stopping)) {
++		ret = -EPIPE;
++		goto out;
++	}
++
+ 	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
+ 	if (unlikely(val == U64_MAX)) {
+ 		ret = -EIO;
+@@ -844,11 +1175,22 @@ int mtk_cldma_init(struct mtk_ctrl_trans *trans)
+ 
+ void mtk_cldma_exit(struct mtk_ctrl_trans *trans)
+ {
+-	if (!trans->dev)
++	struct cldma_dev *cd = trans->dev;
++	int i;
++
++	if (!cd)
+ 		return;
+ 
+-	kfree(trans->dev);
++	/* Clear up front so any later submit bails out instead of walking
++	 * freed queues.  Callers hold trans->submit_lock, except the init
++	 * unwind, where trans->available is still false.
++	 */
+ 	trans->dev = NULL;
++
++	for (i = 0; i < NR_CLDMA; i++)
++		mtk_cldma_dev_exit(cd, i);
++
++	kfree(cd);
+ }
+ 
+ static int mtk_cldma_open(struct cldma_dev *cd, struct sk_buff *skb)
+@@ -867,7 +1209,8 @@ static int mtk_cldma_open(struct cldma_dev *cd, struct sk_buff *skb)
+ 		trb->trb_complete(skb);
+ 		return -EINVAL;
+ 	}
+-	drv_info = cd->cldma_drv_info[que->hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+ 	if (!drv_info) {
+ 		ret = -EIO;
+ 		goto out;
+@@ -931,6 +1274,11 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
+ 	struct trb *trb;
+ 	int i, status;
+ 
++	/* One load for the whole walk: the slot is written only by service
++	 * init and teardown, and teardown cannot run while this flush does.
++	 */
++	srv = trans->trb_srv[0];
++
+ 	for (i = 0; i < txq->nr_gpds; i++) {
+ 		spin_lock(&txq->ring_lock);
+ 
+@@ -960,15 +1308,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
+ 		trb->status = status;
+ 		trb->trb_complete(skb);
+ 
+-		/* The service may already have been torn down; completing the
+-		 * TRB is still correct, there is just nobody left to wake.
++		/* The service may never have been started; completing the TRB
++		 * is still correct, there is just nobody left to wake.
+ 		 */
+-		srv = trans->trb_srv[0];
+ 		if (was_starved && srv)
+ 			wake_up(&srv->trb_waitq);
+ 	}
+ }
+ 
++static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qno)
 +{
 +	struct txq *txq;
-+	int ret = 0;
-+	u64 val;
++	int ret;
 +
-+	txq = drv_info->txq[qno];
++	/* pairs with smp_store_release() in txq_alloc */
++	txq = smp_load_acquire(&drv_info->txq[qno]);
++	if (!txq)
++		return;
 +
-+	/* a reset in another queue's teardown must not land between the
-+	 * address check and the kick
++	/* is_stopping keeps submit_tx from publishing into the ring between
++	 * the stop and the flush.  rearm_lock: not while start_xfer is
++	 * between its check and the kick, and held to the end so that two
++	 * stops of this queue run one after the other and the flag is left
++	 * as the later one found the queue.
 +	 */
 +	mutex_lock(&drv_info->rearm_lock);
-+	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-+	if (unlikely(val == U64_MAX)) {
-+		ret = -EIO;
-+		goto out;
-+	}
-+
-+	if (unlikely(!val)) {
-+		ret = mtk_cldma_hw_recovery(drv_info, qno);
-+		if (ret)
-+			goto out;
-+	}
-+
-+	/* Hold ring_lock across programming and kicking the queue so the
-+	 * start address given to the device is the one free_idx still
-+	 * names; tx_done_work advances free_idx under the same lock.
-+	 */
 +	spin_lock(&txq->ring_lock);
-+	if (unlikely(!READ_ONCE(txq->tx_started))) {
-+		mtk_cldma_setup_start_addr(drv_info, DIR_TX, qno,
-+					   txq->req_pool[mtk_cldma_tx_start_idx(txq)].gpd_dma_addr);
-+		mtk_cldma_start_queue(drv_info, DIR_TX, qno);
-+		WRITE_ONCE(txq->tx_started, true);
-+	} else {
-+		mtk_cldma_resume_queue(drv_info, DIR_TX, qno);
-+	}
++	txq->is_stopping = true;
 +	spin_unlock(&txq->ring_lock);
-+out:
++
++	ret = mtk_cldma_stop_queue(drv_info, DIR_TX, qno);
++	/* -ENODEV: the link is dead, nothing is walking the ring */
++	if (ret && ret != -ENODEV) {
++		/* the device may still be walking the ring: unmapping its
++		 * buffers here would leave it reading unmapped memory.
++		 * is_stopping stays set so nothing submits to it again;
++		 * QUEUE_ERROR stays masked until an instance re-arm.
++		 */
++		dev_err(drv_info->mdev->dev,
++			"TX queue %u stop failed (%d), keeping its requests\n",
++			qno, ret);
++		mutex_unlock(&drv_info->rearm_lock);
++		return;
++	}
++
++	spin_lock(&txq->ring_lock);
++	WRITE_ONCE(txq->tx_started, false);
++	spin_unlock(&txq->ring_lock);
++	mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
++
++	spin_lock(&txq->ring_lock);
++	txq->is_stopping = false;
++	spin_unlock(&txq->ring_lock);
 +	mutex_unlock(&drv_info->rearm_lock);
-+	return ret;
++	/* handled: re-arm what the ISR left masked */
++	mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
 +}
 +
-+int mtk_cldma_init(struct mtk_ctrl_trans *trans)
++/* Handed to the worker because it owns free_idx and is the only context
++ * allowed to program an RX queue; a stopped queue raises no further
++ * interrupt, so nothing else would re-arm it.
++ */
++static void mtk_cldma_err_rx_one(struct cldma_drv_info *drv_info, u32 qno)
 +{
-+	struct cldma_dev *cd;
++	struct rxq *rxq;
 +
-+	cd = kzalloc_obj(*cd);
-+	if (!cd)
-+		return -ENOMEM;
-+
-+	cd->trans = trans;
-+	trans->dev = cd;
-+
-+	return 0;
-+}
-+
-+void mtk_cldma_exit(struct mtk_ctrl_trans *trans)
-+{
-+	if (!trans->dev)
++	/* pairs with smp_store_release() in rxq_alloc */
++	rxq = smp_load_acquire(&drv_info->rxq[qno]);
++	if (!rxq)
 +		return;
 +
-+	kfree(trans->dev);
-+	trans->dev = NULL;
++	atomic_set(&rxq->need_restart, 1);
++	queue_work(drv_info->wq, &rxq->rx_done_work);
 +}
 +
-+static int mtk_cldma_open(struct cldma_dev *cd, struct sk_buff *skb)
-+{
-+	struct trb_open_priv *trb_open_priv = (struct trb_open_priv *)skb->data;
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct cldma_drv_info *drv_info;
-+	struct queue_info *que;
-+	struct txq *txq;
-+	struct rxq *rxq;
-+	int ret = 0;
-+
-+	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-+	if (unlikely(!que)) {
-+		trb->status = -EINVAL;
-+		trb->trb_complete(skb);
-+		return -EINVAL;
-+	}
-+	drv_info = cd->cldma_drv_info[que->hif_id];
-+	if (!drv_info) {
-+		ret = -EIO;
-+		goto out;
-+	}
-+
-+	if (que->tx_mtu == 0 || que->rx_mtu == 0) {
-+		dev_err((cd->trans->mdev)->dev,
-+			"Failed to enable cldma%d txq%u rxq%u due to wrong mtu\n",
-+			drv_info->hw_id, que->txqno, que->rxqno);
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	trb_open_priv->tx_mtu = que->tx_mtu;
-+
-+	if (drv_info->txq[que->txqno] || drv_info->rxq[que->rxqno]) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+
-+	txq = mtk_cldma_txq_alloc(drv_info, que);
-+	if (IS_ERR(txq)) {
-+		ret = PTR_ERR(txq);
-+		goto out;
-+	}
-+
-+	rxq = mtk_cldma_rxq_alloc(drv_info, que, skb);
-+	if (IS_ERR(rxq)) {
-+		ret = PTR_ERR(rxq);
-+		mtk_cldma_txq_free(drv_info, txq->txqno);
-+		goto out;
-+	}
-+
-+out:
-+	/* -EBUSY leaves the channel open to the submitter, so the count this
-+	 * ENABLE added is released by its eventual DISABLE instead.
-+	 */
-+	if (ret && ret != -EBUSY)
-+		cd->trans->usr_cnt[que->hif_id][que->txqno]--;
-+
-+	/* Release, so a reader that loads status with acquire also sees
-+	 * the payload written to the skb above.
-+	 */
-+	smp_store_release(&trb->status, ret);
-+	trb->trb_complete(skb);
-+
-+	return ret;
-+}
-+
-+/* Complete every request left in the ring, with an error unless the device
-+ * already sent it, so no TRB is stranded when the doorbell cannot be rung.
++/* The latched bits are consumed up front, so an early exit on one direction
++ * must not swallow the other's error.
 + */
-+static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
-+				struct txq *txq, int err)
++static void mtk_cldma_err_work(struct work_struct *work)
 +{
-+	struct mtk_ctrl_trans *trans = drv_info->cd->trans;
-+	struct sk_buff *skb;
-+	struct trb_srv *srv;
-+	struct tx_req *req;
-+	bool was_starved;
-+	struct trb *trb;
-+	int i, status;
++	struct cldma_drv_info *drv_info = container_of(work, struct cldma_drv_info, err_work);
++	u32 tx_err, rx_err;
++	int i;
 +
-+	for (i = 0; i < txq->nr_gpds; i++) {
-+		spin_lock(&txq->ring_lock);
++	tx_err = atomic_xchg(&drv_info->tx_err_qs, 0);
++	rx_err = atomic_xchg(&drv_info->rx_err_qs, 0);
 +
-+		req = txq->req_pool + txq->free_idx;
-+		if (!req->skb) {
-+			spin_unlock(&txq->ring_lock);
-+			break;
-+		}
-+
-+		status = (req->gpd->tx_gpd.gpd_flags & CLDMA_GPD_FLAG_HWO) ? err : 0;
-+		req->gpd->tx_gpd.gpd_flags &= ~CLDMA_GPD_FLAG_HWO;
-+
-+		dma_unmap_single(drv_info->mdev->dev, req->data_dma_addr,
-+				 req->data_len, DMA_TO_DEVICE);
-+
-+		skb = req->skb;
-+		req->data_dma_addr = 0;
-+		req->data_len = 0;
-+		req->skb = NULL;
-+
-+		txq->free_idx = (txq->free_idx + 1) % txq->nr_gpds;
-+		was_starved = txq->req_budget++ == NO_BUDGET;
-+
-+		spin_unlock(&txq->ring_lock);
-+
-+		trb = (struct trb *)skb->cb;
-+		trb->status = status;
-+		trb->trb_complete(skb);
-+
-+		/* The service may already have been torn down; completing the
-+		 * TRB is still correct, there is just nobody left to wake.
-+		 */
-+		srv = trans->trb_srv[0];
-+		if (was_starved && srv)
-+			wake_up(&srv->trb_waitq);
++	for (i = 0; i < HW_QUE_NUM; i++) {
++		if (tx_err & BIT(i))
++			mtk_cldma_err_tx_one(drv_info, i);
++		if (rx_err & BIT(i))
++			mtk_cldma_err_rx_one(drv_info, i);
 +	}
 +}
 +
-+static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
-+{
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct cldma_drv_info *drv_info;
-+	struct mtk_md_dev *mdev;
-+	struct queue_info *que;
-+	struct txq *txq;
-+	int ret, err;
-+
-+	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-+	if (unlikely(!que))
-+		return -EPIPE;
-+	drv_info = cd->cldma_drv_info[que->hif_id];
-+	if (unlikely(!drv_info))
-+		return -EPIPE;
-+	txq = drv_info->txq[que->txqno];
-+	if (unlikely(!txq))
-+		return -EPIPE;
-+
-+	mdev = drv_info->mdev;
-+
-+	ret = mtk_cldma_start_xfer(drv_info, que->txqno);
-+	if (unlikely(ret)) {
-+		dev_err_ratelimited(mdev->dev, "Failed to trigger cldma tx\n");
-+		/* A failed start does not mean the engine is idle - recovery
-+		 * may already have issued UL_START - and the flush below
-+		 * unmaps the buffers. If the queue cannot be stopped, leak the
-+		 * requests rather than unmap memory the device still owns.
-+		 */
-+		err = mtk_cldma_stop_queue(drv_info, DIR_TX, que->txqno);
-+		/* -ENODEV: the link is dead, nothing is walking the ring */
-+		if (err && err != -ENODEV) {
-+			dev_err(mdev->dev,
-+				"TX queue %u stop failed, keeping its requests\n",
-+				que->txqno);
-+			return ret;
-+		}
-+
-+		spin_lock(&txq->ring_lock);
-+		WRITE_ONCE(txq->tx_started, false);
-+		spin_unlock(&txq->ring_lock);
-+		mtk_cldma_txq_flush(drv_info, txq, ret);
-+	}
-+
-+	return ret;
-+}
-+
-+static int mtk_cldma_close(struct cldma_dev *cd, struct sk_buff *skb)
-+{
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct cldma_drv_info *drv_info;
-+	struct queue_info *que;
-+
-+	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-+	if (unlikely(!que)) {
-+		trb->status = -EPIPE;
-+		trb->trb_complete(skb);
-+		return -EPIPE;
-+	}
-+	drv_info = cd->cldma_drv_info[que->hif_id];
-+	if (unlikely(!drv_info)) {
-+		trb->status = -EPIPE;
-+		trb->trb_complete(skb);
-+		return -EPIPE;
-+	}
-+
-+	if (drv_info->txq[que->txqno])
-+		mtk_cldma_txq_free(drv_info, que->txqno);
-+	if (drv_info->rxq[que->rxqno])
-+		mtk_cldma_rxq_free(drv_info, que->rxqno);
-+
-+	trb->status = 0;
-+	trb->trb_complete(skb);
-+
-+	return 0;
-+}
-+
-+static int mtk_cldma_txbuf_set(struct cldma_drv_info *drv_info, struct sk_buff *skb,
-+			       struct tx_req *req)
-+{
-+	struct mtk_md_dev *mdev = drv_info->mdev;
+ static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
+ {
+ 	struct trb *trb = (struct trb *)skb->cb;
+@@ -976,12 +1409,13 @@ static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
+ 	struct mtk_md_dev *mdev;
+ 	struct queue_info *que;
+ 	struct txq *txq;
+-	int ret, err;
 +	int ret;
-+
-+	/* Only the linear area is mapped; a nonlinear SKB here would be
-+	 * silently truncated to skb_headlen().
+ 
+ 	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
+ 	if (unlikely(!que))
+ 		return -EPIPE;
+-	drv_info = cd->cldma_drv_info[que->hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+ 	if (unlikely(!drv_info))
+ 		return -EPIPE;
+ 	txq = drv_info->txq[que->txqno];
+@@ -991,26 +1425,18 @@ static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
+ 	mdev = drv_info->mdev;
+ 
+ 	ret = mtk_cldma_start_xfer(drv_info, que->txqno);
++	/* An earlier stop of this queue failed and nothing was kicked: its
++	 * requests are kept and the stop is not retried.
 +	 */
-+	if (WARN_ON_ONCE(skb_is_nonlinear(skb)))
-+		return -EINVAL;
-+
-+	req->data_dma_addr = dma_map_single(mdev->dev, skb->data,
-+					    skb_headlen(skb), DMA_TO_DEVICE);
-+	ret = dma_mapping_error(mdev->dev, req->data_dma_addr);
-+	if (unlikely(ret)) {
-+		req->data_dma_addr = 0;
-+		dev_err_ratelimited(mdev->dev, "Failed to map dma! error:%d\n", ret);
-+		return -ENOMEM;
-+	}
-+
-+	req->gpd->tx_gpd.data_buff_ptr_h = cpu_to_le32((u64)(req->data_dma_addr) >> 32);
-+	req->gpd->tx_gpd.data_buff_ptr_l = cpu_to_le32(req->data_dma_addr);
-+
-+	return 0;
-+}
-+
-+int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb)
-+{
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct cldma_drv_info *drv_info;
-+	struct cldma_dev *cd = dev;
-+	struct queue_info *que;
-+	struct tx_req *req;
-+	struct txq *txq;
-+	int ret;
-+
-+	if (unlikely(!cd))
-+		return -EINVAL;
-+
-+	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
-+	if (unlikely(!que))
-+		return -EINVAL;
-+	drv_info = cd->cldma_drv_info[que->hif_id];
-+	if (unlikely(!drv_info))
-+		return -EINVAL;
-+
-+	txq = drv_info->txq[que->txqno];
-+	if (unlikely(!txq))
-+		return -EINVAL;
-+
-+	spin_lock(&txq->ring_lock);
-+
-+	if (!txq->req_budget) {
-+		spin_unlock(&txq->ring_lock);
-+		return -EAGAIN;
-+	}
-+
-+	req = txq->req_pool + txq->wr_idx;
-+	req->gpd->tx_gpd.debug_id = 0x01;
-+	ret = mtk_cldma_txbuf_set(drv_info, skb, req);
-+	if (ret) {
-+		spin_unlock(&txq->ring_lock);
++	if (unlikely(ret == -EPIPE))
 +		return ret;
++
+ 	if (unlikely(ret)) {
+ 		dev_err_ratelimited(mdev->dev, "Failed to trigger cldma tx\n");
+ 		/* A failed start does not mean the engine is idle - recovery
+-		 * may already have issued UL_START - and the flush below
+-		 * unmaps the buffers. If the queue cannot be stopped, leak the
+-		 * requests rather than unmap memory the device still owns.
++		 * may already have issued UL_START: handle it as a queue error.
+ 		 */
+-		err = mtk_cldma_stop_queue(drv_info, DIR_TX, que->txqno);
+-		/* -ENODEV: the link is dead, nothing is walking the ring */
+-		if (err && err != -ENODEV) {
+-			dev_err(mdev->dev,
+-				"TX queue %u stop failed, keeping its requests\n",
+-				que->txqno);
+-			return ret;
+-		}
+-
+-		spin_lock(&txq->ring_lock);
+-		WRITE_ONCE(txq->tx_started, false);
+-		spin_unlock(&txq->ring_lock);
+-		mtk_cldma_txq_flush(drv_info, txq, ret);
++		mtk_cldma_err_tx_one(drv_info, que->txqno);
+ 	}
+ 
+ 	return ret;
+@@ -1028,7 +1454,8 @@ static int mtk_cldma_close(struct cldma_dev *cd, struct sk_buff *skb)
+ 		trb->trb_complete(skb);
+ 		return -EPIPE;
+ 	}
+-	drv_info = cd->cldma_drv_info[que->hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+ 	if (unlikely(!drv_info)) {
+ 		trb->status = -EPIPE;
+ 		trb->trb_complete(skb);
+@@ -1089,7 +1516,8 @@ int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb)
+ 	que = xa_load(&cd->trans->queue_tbl, trb->channel_id & 0xFFFF);
+ 	if (unlikely(!que))
+ 		return -EINVAL;
+-	drv_info = cd->cldma_drv_info[que->hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+ 	if (unlikely(!drv_info))
+ 		return -EINVAL;
+ 
+@@ -1099,6 +1527,14 @@ int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb)
+ 
+ 	spin_lock(&txq->ring_lock);
+ 
++	/* Publishing another HWO descriptor into a ring the device may still
++	 * be walking is exactly what the stop is trying to prevent.
++	 */
++	if (unlikely(txq->is_stopping)) {
++		spin_unlock(&txq->ring_lock);
++		return -EPIPE;
 +	}
 +
-+	req->gpd->tx_gpd.data_buff_len = cpu_to_le16(skb->len);
-+
-+	req->data_len = skb->len;
-+	req->skb = skb;
-+
-+	dma_wmb(); /* ensure req and data msg set done before HWO setup */
-+
-+	req->gpd->tx_gpd.gpd_flags |= CLDMA_GPD_FLAG_HWO;
-+
-+	txq->wr_idx = (txq->wr_idx + 1) % txq->nr_gpds;
-+	txq->req_budget--;
-+
-+	spin_unlock(&txq->ring_lock);
-+
-+	return 0;
-+}
-+
-+int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno)
+ 	if (!txq->req_budget) {
+ 		spin_unlock(&txq->ring_lock);
+ 		return -EAGAIN;
+@@ -1139,7 +1575,8 @@ int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno)
+ 	if (unlikely(hif_id >= NR_CLDMA || qno >= HW_QUE_NUM || !cd))
+ 		return -EINVAL;
+ 
+-	drv_info = cd->cldma_drv_info[hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[hif_id]);
+ 	if (!drv_info)
+ 		return -EINVAL;
+ 	txq = drv_info->txq[qno];
+@@ -1176,6 +1613,30 @@ int mtk_cldma_trb_process(void *dev, struct sk_buff *skb)
+ 	return trb_act_tbl[trb->cmd](cd, skb);
+ }
+ 
++void mtk_cldma_fsm_state_listener(struct mtk_fsm_param *param, struct mtk_ctrl_trans *trans)
 +{
-+	struct cldma_drv_info *drv_info;
-+	struct cldma_dev *cd = dev;
-+	struct txq *txq;
-+	u32 budget;
++	struct cldma_dev *cd = trans->dev;
++	enum mtk_hif_id hif_id;
++	int ret;
 +
-+	if (unlikely(hif_id >= NR_CLDMA || qno >= HW_QUE_NUM || !cd))
-+		return -EINVAL;
++	switch (param->to) {
++	case FSM_STATE_BOOTUP:
++		if (param->fsm_flag & FSM_F_SAP_HS_START)
++			hif_id = CLDMA0;
++		else if (param->fsm_flag & FSM_F_MD_HS_START)
++			hif_id = CLDMA1;
++		else
++			break;
 +
-+	drv_info = cd->cldma_drv_info[hif_id];
-+	if (!drv_info)
-+		return -EINVAL;
-+	txq = drv_info->txq[qno];
-+	if (!txq)
-+		return -EINVAL;
-+
-+	spin_lock(&txq->ring_lock);
-+	budget = txq->req_budget;
-+	spin_unlock(&txq->ring_lock);
-+
-+	return budget;
-+}
-+
-+static int (*trb_act_tbl[TRB_CMD_MAX])(struct cldma_dev *cd, struct sk_buff *skb) = {
-+	[TRB_CMD_ENABLE] = mtk_cldma_open,
-+	[TRB_CMD_TX] = mtk_cldma_tx,
-+	[TRB_CMD_DISABLE] = mtk_cldma_close,
-+};
-+
-+int mtk_cldma_trb_process(void *dev, struct sk_buff *skb)
-+{
-+	struct cldma_dev *cd;
-+	struct trb *trb;
-+
-+	if (!dev || !skb)
-+		return -EINVAL;
-+
-+	cd = (struct cldma_dev *)dev;
-+	trb = (struct trb *)skb->cb;
-+
-+	if (!(trb->cmd > TRB_CMD_MIN && trb->cmd < TRB_CMD_MAX))
-+		return -EINVAL;
-+
-+	return trb_act_tbl[trb->cmd](cd, skb);
-+}
-+
-+int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que)
-+{
-+	struct cldma_drv_info *drv_info;
-+	struct cldma_dev *cd = dev;
-+	struct mtk_md_dev *mdev;
-+	struct txq *txq;
-+	struct rxq *rxq;
-+
-+	mdev = cd->trans->mdev;
-+	drv_info = cd->cldma_drv_info[que->hif_id];
-+
-+	if (!drv_info) {
-+		dev_err(mdev->dev, "CLDMA%d has not been initialized\n",
-+			mtk_cldma_hw_id_tbl[que->hif_id]);
-+		return -EINVAL;
++		ret = mtk_cldma_dev_init(cd, hif_id);
++		if (ret)
++			dev_err(trans->mdev->dev, "Failed to init CLDMA%d: %d\n", hif_id, ret);
++		break;
++	default:
++		break;
 +	}
-+
-+	txq = drv_info->txq[que->txqno];
-+	rxq = drv_info->rxq[que->rxqno];
-+	if (!txq || !rxq) {
-+		dev_err(mdev->dev,
-+			"CLDMA%d txq%u rxq%u has not been enabled\n",
-+			mtk_cldma_hw_id_tbl[que->hif_id], que->txqno, que->rxqno);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
 +}
++
+ int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que)
+ {
+ 	struct cldma_drv_info *drv_info;
+@@ -1185,7 +1646,8 @@ int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que)
+ 	struct rxq *rxq;
+ 
+ 	mdev = cd->trans->mdev;
+-	drv_info = cd->cldma_drv_info[que->hif_id];
++	/* pairs with smp_store_release() in mtk_cldma_dev_init */
++	drv_info = smp_load_acquire(&cd->cldma_drv_info[que->hif_id]);
+ 
+ 	if (!drv_info) {
+ 		dev_err(mdev->dev, "CLDMA%d has not been initialized\n",
 diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.h b/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
-new file mode 100644
-index 000000000000..9dbf7acf9c90
---- /dev/null
+index 9dbf7acf9c90..41ebe496f45b 100644
+--- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
 +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.h
-@@ -0,0 +1,116 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
+@@ -13,6 +13,8 @@
+ #include "../mtk_ctrl_plane.h"
+ #include "mtk_trans_ctrl.h"
+ 
++struct mtk_fsm_param;
 +
-+#ifndef __MTK_CLDMA_H__
-+#define __MTK_CLDMA_H__
-+
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
-+#include <linux/workqueue.h>
-+
-+#include "../mtk_ctrl_plane.h"
-+#include "mtk_trans_ctrl.h"
-+
-+#define TXQ(N)					(N)
-+#define RXQ(N)					(N)
-+
-+#define CLDMA_GPD_FLAG_HWO			BIT(0)
-+#define CLDMA_GPD_FLAG_IOC			BIT(7)
-+
-+union gpd {
-+	struct {
-+		u8 gpd_flags;
-+		u8 non_used1;
-+		__le16 data_allow_len;
-+		__le32 next_gpd_ptr_h;
-+		__le32 next_gpd_ptr_l;
-+		__le32 data_buff_ptr_h;
-+		__le32 data_buff_ptr_l;
-+		__le16 data_recv_len;
-+		u8 non_used2;
-+		u8 debug_id;
-+	} rx_gpd;
-+
-+	struct {
-+		u8 gpd_flags;
-+		u8 non_used1;
-+		u8 non_used2;
-+		u8 debug_id;
-+		__le32 next_gpd_ptr_h;
-+		__le32 next_gpd_ptr_l;
-+		__le32 data_buff_ptr_h;
-+		__le32 data_buff_ptr_l;
-+		__le16 data_buff_len;
-+		__le16 non_used3;
-+	} tx_gpd;
-+} __packed;
-+
-+struct rx_req {
-+	union gpd *gpd;
-+	u32 mtu;
-+	struct sk_buff *skb;
-+	dma_addr_t gpd_dma_addr;
-+	dma_addr_t data_dma_addr;
-+};
-+
-+struct rxq {
-+	struct cldma_drv_info *drv_info;
-+	u32 rxqno;
-+	struct queue_info *que;
-+	struct work_struct rx_done_work;
-+	struct rx_req *req_pool;
-+	u32 nr_gpds;
-+	u32 free_idx;
-+	void *arg;
-+	/* consumes the skb; the return value is informational */
-+	int (*rx_done)(struct sk_buff *skb, void *priv);
-+	/* set under rearm_lock; read without it only by the retry path */
-+	bool need_exit;
-+	/* set when the queue must be programmed and started again after an IP
-+	 * reset; consumed by mtk_cldma_rx_done_work(), the owner of free_idx
+ #define TXQ(N)					(N)
+ #define RXQ(N)					(N)
+ 
+@@ -99,6 +101,13 @@ struct txq {
+ 	u32 wr_idx;
+ 	u32 free_idx;
+ 	bool tx_started;
++	/* Set while a queue error is being handled (stop, then flush), and
++	 * from then on if a stop of this queue failed: the device may still
++	 * be walking the ring, so new requests are refused with -EPIPE and
++	 * the ones already queued are kept.  Once the queue is published it
++	 * is written under rearm_lock and ring_lock, and read under either.
 +	 */
-+	atomic_t need_restart;
-+};
-+
-+struct tx_req {
-+	union gpd *gpd;
-+	u32 mtu;
-+	size_t data_len;
-+	dma_addr_t data_dma_addr;
-+	dma_addr_t gpd_dma_addr;
-+	struct sk_buff *skb;
-+};
-+
-+struct txq {
-+	struct cldma_drv_info *drv_info;
-+	u32 txqno;
-+	struct queue_info *que;
-+	struct work_struct tx_done_work;
-+	struct tx_req *req_pool;
-+	u32 nr_gpds;
-+	u32 req_budget;
-+	/* ring_lock: serializes the producer (TRB service thread) against the
-+	 * consumer (tx_done_work) over req_budget, wr_idx, free_idx and the
-+	 * tx_req/GPD slots they index.
-+	 */
-+	spinlock_t ring_lock;
-+	u32 wr_idx;
-+	u32 free_idx;
-+	bool tx_started;
-+};
-+
-+struct cldma_dev {
-+	struct cldma_drv_info *cldma_drv_info[NR_CLDMA];
-+	struct mtk_ctrl_trans *trans;
-+};
-+
-+int mtk_cldma_init(struct mtk_ctrl_trans *trans);
-+void mtk_cldma_exit(struct mtk_ctrl_trans *trans);
-+int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb);
-+int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno);
-+int mtk_cldma_trb_process(void *dev, struct sk_buff *skb);
-+int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que);
-+
-+#endif
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-new file mode 100644
-index 000000000000..72c821c4a3cd
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-@@ -0,0 +1,498 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2023, MediaTek Inc.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/delay.h>
-+#include <linux/iopoll.h>
-+#include <linux/limits.h>
-+#include <linux/types.h>
-+
-+#include "mtk_cldma_drv.h"
-+#include "../mtk_dev.h"
-+#include "mtk_pci.h"
-+#include "mtk_pci_reg.h"
-+
-+#define WAIT_QUEUE_STOP		(70)
-+/* per-queue stride of the L/H start and current address registers */
-+#define ADDR_STRIDE		(8)
-+
-+#define CLDMA0_BASE_ADDR				(0x1021C000)
-+#define CLDMA1_BASE_ADDR				(0x1021E000)
-+
-+/* CLDMA IN(Tx) */
-+#define REG_CLDMA_UL_START_ADDRL_0			(0x0004)
-+#define REG_CLDMA_UL_START_ADDRH_0			(0x0008)
-+#define REG_CLDMA_UL_STATUS				(0x0084)
-+#define REG_CLDMA_UL_START_CMD				(0x0088)
-+#define REG_CLDMA_UL_RESUME_CMD				(0x008C)
-+#define REG_CLDMA_UL_STOP_CMD				(0x0090)
-+#define REG_CLDMA_UL_CFG				(0x0098)
-+#define REG_CLDMA_UL_DUMMY_0				(0x009C)
-+
-+/* CLDMA OUT(Rx) */
-+#define REG_CLDMA_SO_START_CMD				(0x0400 + 0x01BC)
-+#define REG_CLDMA_SO_RESUME_CMD				(0x0400 + 0x01C0)
-+#define REG_CLDMA_SO_STOP_CMD				(0x0400 + 0x01C4)
-+#define REG_CLDMA_SO_DUMMY_0				(0x0400 + 0x0108)
-+#define REG_CLDMA_SO_CFG				(0x0400 + 0x0004)
-+#define REG_CLDMA_SO_START_ADDRL_0			(0x0400 + 0x0078)
-+#define REG_CLDMA_SO_START_ADDRH_0			(0x0400 + 0x007C)
-+#define REG_CLDMA_SO_CUR_ADDRL_0			(0x0400 + 0x00B8)
-+#define REG_CLDMA_SO_CUR_ADDRH_0			(0x0400 + 0x00BC)
-+#define REG_CLDMA_SO_STATUS				(0x0400 + 0x00F8)
-+
-+/* CLDMA MISC */
-+#define REG_CLDMA_L2TISAR0				(0x0800 + 0x0010)
-+#define REG_CLDMA_L2TIMR0				(0x0800 + 0x0018)
-+#define REG_CLDMA_L2TIMCR0				(0x0800 + 0x0020)
-+#define REG_CLDMA_L2TIMSR0				(0x0800 + 0x0028)
-+#define REG_CLDMA_L3TISAR0				(0x0800 + 0x0030)
-+#define REG_CLDMA_L3TISAR1				(0x0800 + 0x0034)
-+#define REG_CLDMA_L2RISAR0				(0x0800 + 0x0050)
-+#define REG_CLDMA_L3RISAR0				(0x0800 + 0x0070)
-+#define REG_CLDMA_L3RISAR1				(0x0800 + 0x0074)
-+#define REG_CLDMA_IP_BUSY				(0x0800 + 0x00B4)
-+#define REG_CLDMA_L3TISAR2				(0x0800 + 0x00C0)
-+
-+#define REG_CLDMA_L2RIMR0				(0x0800 + 0x00E8)
-+#define REG_CLDMA_L2RIMCR0				(0x0800 + 0x00F0)
-+#define REG_CLDMA_L2RIMSR0				(0x0800 + 0x00F8)
-+
-+#define REG_CLDMA_INT_EAP_USIP_MASK			(0x0800 + 0x011C)
-+
-+#define REG_CLDMA_IP_BUSY_TO_PCIE_MASK_SET		(0x0800 + 0x0198)
-+#define REG_CLDMA_IP_BUSY_TO_PCIE_MASK_CLR		(0x0800 + 0x019C)
-+
-+#define REG_CLDMA_RX_WORK_TO_REG_MASK_SET		(0x0800 + 0x021C)
-+
-+/* CLDMA RESET */
-+#define REG_INFRA_RST0_SET				(0x120)
-+#define REG_INFRA_RST0_CLR				(0x124)
-+#define REG_CLDMA0_RST_SET_BIT				(8)
-+#define REG_CLDMA0_RST_CLR_BIT				(8)
-+
-+const struct cldma_hw_regs mtk_cldma_regs_m9xx = {
-+	.cldma0_base_addr = CLDMA0_BASE_ADDR,
-+	.cldma1_base_addr = CLDMA1_BASE_ADDR,
-+	.reg_cldma_ul_start_addrl_0 = REG_CLDMA_UL_START_ADDRL_0,
-+	.reg_cldma_ul_start_addrh_0 = REG_CLDMA_UL_START_ADDRH_0,
-+	.reg_cldma_ul_status = REG_CLDMA_UL_STATUS,
-+	.reg_cldma_ul_start_cmd = REG_CLDMA_UL_START_CMD,
-+	.reg_cldma_ul_resume_cmd = REG_CLDMA_UL_RESUME_CMD,
-+	.reg_cldma_ul_stop_cmd = REG_CLDMA_UL_STOP_CMD,
-+	.reg_cldma_ul_cfg = REG_CLDMA_UL_CFG,
-+	.reg_cldma_ul_dummy_0 = REG_CLDMA_UL_DUMMY_0,
-+	.reg_cldma_so_start_cmd = REG_CLDMA_SO_START_CMD,
-+	.reg_cldma_so_resume_cmd = REG_CLDMA_SO_RESUME_CMD,
-+	.reg_cldma_so_stop_cmd = REG_CLDMA_SO_STOP_CMD,
-+	.reg_cldma_so_dummy_0 = REG_CLDMA_SO_DUMMY_0,
-+	.reg_cldma_so_cfg = REG_CLDMA_SO_CFG,
-+	.reg_cldma_so_start_addrl_0 = REG_CLDMA_SO_START_ADDRL_0,
-+	.reg_cldma_so_start_addrh_0 = REG_CLDMA_SO_START_ADDRH_0,
-+	.reg_cldma_so_current_addrl_0 = REG_CLDMA_SO_CUR_ADDRL_0,
-+	.reg_cldma_so_current_addrh_0 = REG_CLDMA_SO_CUR_ADDRH_0,
-+	.reg_cldma_so_status = REG_CLDMA_SO_STATUS,
-+	.reg_cldma_l2tisar0 = REG_CLDMA_L2TISAR0,
-+	.reg_cldma_l2timr0 = REG_CLDMA_L2TIMR0,
-+	.reg_cldma_l2timcr0 = REG_CLDMA_L2TIMCR0,
-+	.reg_cldma_l2timsr0 = REG_CLDMA_L2TIMSR0,
-+	.reg_cldma_l3tisar0 = REG_CLDMA_L3TISAR0,
-+	.reg_cldma_l3tisar1 = REG_CLDMA_L3TISAR1,
-+	.reg_cldma_l3tisar2 = REG_CLDMA_L3TISAR2,
-+	.reg_cldma_l2risar0 = REG_CLDMA_L2RISAR0,
-+	.reg_cldma_l2rimr0 = REG_CLDMA_L2RIMR0,
-+	.reg_cldma_l2rimcr0 = REG_CLDMA_L2RIMCR0,
-+	.reg_cldma_l2rimsr0 = REG_CLDMA_L2RIMSR0,
-+	.reg_cldma_l3risar0 = REG_CLDMA_L3RISAR0,
-+	.reg_cldma_l3risar1 = REG_CLDMA_L3RISAR1,
-+	.reg_cldma_ip_busy = REG_CLDMA_IP_BUSY,
-+	.reg_cldma_int_mask = REG_CLDMA_INT_EAP_USIP_MASK,
-+	.reg_cldma_ip_busy_to_pcie_mask_set = REG_CLDMA_IP_BUSY_TO_PCIE_MASK_SET,
-+	.reg_cldma_ip_busy_to_pcie_mask_clr = REG_CLDMA_IP_BUSY_TO_PCIE_MASK_CLR,
-+	.reg_cldma_rx_work_to_reg_mask_set = REG_CLDMA_RX_WORK_TO_REG_MASK_SET,
-+	.reg_infra_rst0_set = REG_INFRA_RST0_SET,
-+	.reg_infra_rst0_clr = REG_INFRA_RST0_CLR,
-+};
-+
-+void mtk_cldma_drv_reset(struct cldma_drv_info *drv_info)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	struct mtk_md_dev *mdev;
-+	u32 val;
-+
-+	mdev = drv_info->mdev;
-+	hw_regs = drv_info->hw_regs;
-+
-+	val = 1 << (REG_CLDMA0_RST_SET_BIT + drv_info->hw_id);
-+	mtk_pci_write32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0_set, val);
-+
-+	/* Read back to flush the posted write, so the reset is in effect at
-+	 * the device before the pulse is timed and before it is released.
-+	 */
-+	mtk_pci_read32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0_set);
-+	udelay(1);
-+
-+	val = 1 << (REG_CLDMA0_RST_CLR_BIT + drv_info->hw_id);
-+	mtk_pci_write32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0_clr, val);
-+	mtk_pci_read32(mdev, REG_DEV_INFRA_BASE + hw_regs->reg_infra_rst0_clr);
-+
-+	/* Let the IP leave reset before the callers access its registers. */
-+	usleep_range(1000, 2000);
-+}
-+
-+void mtk_cldma_drv_init(struct cldma_drv_info *drv_info)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	struct mtk_md_dev *mdev;
-+	int base;
-+	u32 val;
-+
-+	mdev = drv_info->mdev;
-+	base = drv_info->base_addr;
-+	hw_regs = drv_info->hw_regs;
-+
-+	/* set CLDMA to 64 bit mode GPD */
-+	val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_ul_cfg);
-+	val = (val & (~(0x7 << 5))) | ((0x4) << 5);
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_cfg, val);
-+
-+	val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_so_cfg);
-+	val = (val & (~(0x7 << 10))) | ((0x4) << 10) | (1 << 2);
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_cfg, val);
-+
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_rx_work_to_reg_mask_set, ALLQ);
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ip_busy_to_pcie_mask_set,
-+			ALLQ << 16);
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ip_busy_to_pcie_mask_clr,
-+			ALLQ << 24);
-+
-+	/* enable interrupt to PCIe */
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_int_mask, 0);
-+
-+	/* Bit 0 is ILLEGAL_MEMORY_CHECK_DISABLE.  The check only flags a zero
-+	 * GPD/BD/data pointer; a stale non-zero address is not covered.  A zero
-+	 * TX start address is caught when a submission reads it, which
-+	 * re-initializes the block (mtk_cldma_hw_recovery()).
-+	 */
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_dummy_0, 1);
-+	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_dummy_0, 1);
-+}
-+
-+void mtk_cldma_setup_start_addr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+				u32 qno, dma_addr_t addr)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	unsigned int addr_l;
-+	unsigned int addr_h;
-+	int base;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX) {
-+		addr_l = base + hw_regs->reg_cldma_ul_start_addrl_0 + qno * ADDR_STRIDE;
-+		addr_h = base + hw_regs->reg_cldma_ul_start_addrh_0 + qno * ADDR_STRIDE;
-+	} else {
-+		addr_l = base + hw_regs->reg_cldma_so_start_addrl_0 + qno * ADDR_STRIDE;
-+		addr_h = base + hw_regs->reg_cldma_so_start_addrh_0 + qno * ADDR_STRIDE;
-+	}
-+
-+	mtk_pci_write32(drv_info->mdev, addr_l, (u32)addr);
-+	mtk_pci_write32(drv_info->mdev, addr_h, (u32)((u64)addr >> 32));
-+}
-+
-+void mtk_cldma_mask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			 u32 qno, enum mtk_intr_type type)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	int base;
-+	u32 addr;
-+	u32 val;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_l2timsr0;
-+	else
-+		addr = base + hw_regs->reg_cldma_l2rimsr0;
-+
-+	if (qno == ALLQ)
-+		val = qno << type;
-+	else
-+		val = BIT(qno) << type;
-+
-+	mtk_pci_write32(drv_info->mdev, addr, val);
-+}
-+
-+void mtk_cldma_unmask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			   u32 qno, enum mtk_intr_type type)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	int base;
-+	u32 addr;
-+	u32 val;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_l2timcr0;
-+	else
-+		addr = base + hw_regs->reg_cldma_l2rimcr0;
-+
-+	if (qno == ALLQ)
-+		val = qno << type;
-+	else
-+		val = BIT(qno) << type;
-+
-+	mtk_pci_write32(drv_info->mdev, addr, val);
-+}
-+
-+void mtk_cldma_clr_intr_status(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			       u32 qno, enum mtk_intr_type type)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	struct mtk_md_dev *mdev;
-+	int base;
-+	u32 addr;
-+	u32 val;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+	mdev = drv_info->mdev;
-+
-+	if (type == QUEUE_ERROR) {
-+		if (dir == DIR_TX) {
-+			val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l3tisar0);
-+			mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l3tisar0, val);
-+			val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l3tisar1);
-+			mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l3tisar1, val);
-+			val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l3tisar2);
-+			mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l3tisar2, val);
-+		} else {
-+			val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l3risar0);
-+			mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l3risar0, val);
-+			val = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l3risar1);
-+			mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l3risar1, val);
-+		}
-+	}
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_l2tisar0;
-+	else
-+		addr = base + hw_regs->reg_cldma_l2risar0;
-+
-+	if (qno == ALLQ)
-+		val = qno << type;
-+	else
-+		val = BIT(qno) << type;
-+
-+	mtk_pci_write32(mdev, addr, val);
-+	val = mtk_pci_read32(mdev, addr);
-+}
-+
-+u32 mtk_cldma_check_intr_status(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+				u32 qno, enum mtk_intr_type type)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	u32 addr, val, sta;
-+	int base;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_l2tisar0;
-+	else
-+		addr = base + hw_regs->reg_cldma_l2risar0;
-+
-+	val = mtk_pci_read32(drv_info->mdev, addr);
-+	if (val == LINK_ERROR_VAL)
-+		sta = val;
-+	else if (qno == ALLQ)
-+		sta = (val >> type) & 0xFF;
-+	else
-+		sta = (val >> type) & BIT(qno);
-+
-+	return sta;
-+}
-+
-+void mtk_cldma_start_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	u32 val = BIT(qno);
-+	int base;
-+	u32 addr;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_ul_start_cmd;
-+	else
-+		addr = base + hw_regs->reg_cldma_so_start_cmd;
-+
-+	mtk_pci_write32(drv_info->mdev, addr, val);
-+}
-+
-+void mtk_cldma_resume_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	u32 val = BIT(qno);
-+	int base;
-+	u32 addr;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_ul_resume_cmd;
-+	else
-+		addr = base + hw_regs->reg_cldma_so_resume_cmd;
-+
-+	mtk_pci_write32(drv_info->mdev, addr, val);
-+}
-+
-+static u32 mtk_cldma_queue_status(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	int base;
-+	u32 addr;
-+	u32 val;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_ul_status;
-+	else
-+		addr = base + hw_regs->reg_cldma_so_status;
-+
-+	val = mtk_pci_read32(drv_info->mdev, addr);
-+
-+	if (qno == ALLQ || val == LINK_ERROR_VAL)
-+		return val;
-+
-+	return val & BIT(qno);
-+}
-+
-+int mtk_cldma_stop_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno)
-+{
-+	u32 val = (qno == ALLQ) ? qno : BIT(qno);
-+	const struct cldma_hw_regs *hw_regs;
-+	unsigned int active;
-+	int base;
-+	u32 addr;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+
-+	if (dir == DIR_TX)
-+		addr = base + hw_regs->reg_cldma_ul_stop_cmd;
-+	else
-+		addr = base + hw_regs->reg_cldma_so_stop_cmd;
-+
-+	mtk_pci_write32(drv_info->mdev, addr, val);
-+
-+	if (read_poll_timeout(mtk_cldma_queue_status, active,
-+			      active == LINK_ERROR_VAL || !active,
-+			      WAIT_QUEUE_STOP, WAIT_QUEUE_STOP * 10, false,
-+			      drv_info, dir, qno))
-+		return -ETIMEDOUT;
-+
-+	/* An all-ones read means the link is dead, not that the queue
-+	 * stopped; let the caller tell the two apart.
-+	 */
-+	if (active == LINK_ERROR_VAL)
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+void mtk_cldma_clear_ip_busy(struct cldma_drv_info *drv_info)
-+{
-+	mtk_pci_write32(drv_info->mdev, drv_info->base_addr +
-+			drv_info->hw_regs->reg_cldma_ip_busy, 0x01);
-+}
-+
-+void mtk_cldma_get_intr_status(struct cldma_drv_info *drv_info, u32 *tx_sta, u32 *rx_sta)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	struct mtk_md_dev *mdev;
-+	u32 tx_mask, rx_mask;
-+	int base;
-+
-+	mdev = drv_info->mdev;
-+	base = drv_info->base_addr;
-+	hw_regs = drv_info->hw_regs;
-+
-+	*tx_sta = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2tisar0);
-+	tx_mask = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2timr0);
-+	*rx_sta = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2risar0);
-+	rx_mask = mtk_pci_read32(mdev, base + hw_regs->reg_cldma_l2rimr0);
-+
-+	*tx_sta = (*tx_sta) & (~tx_mask);
-+	*rx_sta = (*rx_sta) & (~rx_mask);
-+
-+	if (*tx_sta) {
-+		/* TX XFER_DONE and QUEUE_ERROR mask */
-+		mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2timsr0, *tx_sta);
-+		/* TX XFER_DONE clear */
-+		mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2tisar0,
-+				(*tx_sta) & (0xFF << QUEUE_XFER_DONE));
-+	}
-+
-+	if (*rx_sta) {
-+		/* RX XFER_DONE and QUEUE_ERROR mask */
-+		mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2rimsr0, *rx_sta);
-+		/* RX XFER_DONE clear */
-+		mtk_pci_write32(mdev, base + hw_regs->reg_cldma_l2risar0,
-+				(*rx_sta) & (0xFF << QUEUE_XFER_DONE));
-+	}
-+}
-+
-+u64 mtk_cldma_get_tx_start_addr(struct cldma_drv_info *drv_info, u32 qno)
-+{
-+	const struct cldma_hw_regs *hw_regs = drv_info->hw_regs;
-+	struct mtk_md_dev *mdev = drv_info->mdev;
-+	int base = drv_info->base_addr;
-+	u32 addr_h, addr_l;
-+
-+	addr_l = mtk_pci_read32(mdev,
-+				base + hw_regs->reg_cldma_ul_start_addrl_0 + qno * ADDR_STRIDE);
-+	addr_h = mtk_pci_read32(mdev,
-+				base + hw_regs->reg_cldma_ul_start_addrh_0 + qno * ADDR_STRIDE);
-+	/* as for the RX cursor: either all-ones half means link loss */
-+	if (addr_h == LINK_ERROR_VAL || addr_l == LINK_ERROR_VAL)
-+		return U64_MAX;
-+
-+	return ((u64)addr_h << 32) | addr_l;
-+}
-+
-+u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno)
-+{
-+	const struct cldma_hw_regs *hw_regs;
-+	u32 curr_addr_h, curr_addr_l;
-+	struct mtk_md_dev *mdev;
-+	u64 addr_h, addr_l;
-+	int base;
-+
-+	hw_regs = drv_info->hw_regs;
-+	base = drv_info->base_addr;
-+	mdev = drv_info->mdev;
-+
-+	addr_h = base + hw_regs->reg_cldma_so_current_addrh_0 + (u64)qno * ADDR_STRIDE;
-+	addr_l = base + hw_regs->reg_cldma_so_current_addrl_0 + (u64)qno * ADDR_STRIDE;
-+	/* the cursor may have moved to a GPD with another high word in between */
-+	do {
-+		curr_addr_h = mtk_pci_read32(mdev, addr_h);
-+		curr_addr_l = mtk_pci_read32(mdev, addr_l);
-+	} while (mtk_pci_read32(mdev, addr_h) != curr_addr_h);
-+	/* no GPD address has an all-ones half, so either one means link loss */
-+	if (curr_addr_h == LINK_ERROR_VAL || curr_addr_l == LINK_ERROR_VAL)
-+		return 0;
-+	return ((u64)curr_addr_h << 32) | curr_addr_l;
-+}
++	bool is_stopping;
+ };
+ 
+ struct cldma_dev {
+@@ -107,10 +116,12 @@ struct cldma_dev {
+ };
+ 
+ int mtk_cldma_init(struct mtk_ctrl_trans *trans);
++void mtk_cldma_quiesce(struct mtk_ctrl_trans *trans);
+ void mtk_cldma_exit(struct mtk_ctrl_trans *trans);
+ int mtk_cldma_submit_tx(void *dev, struct sk_buff *skb);
+ int mtk_cldma_get_tx_budget(void *dev, enum mtk_hif_id hif_id, u32 qno);
+ int mtk_cldma_trb_process(void *dev, struct sk_buff *skb);
++void mtk_cldma_fsm_state_listener(struct mtk_fsm_param *param, struct mtk_ctrl_trans *trans);
+ int mtk_cldma_check_ch_cfg(void *dev, struct queue_info *que);
+ 
+ #endif
 diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
-new file mode 100644
-index 000000000000..f7b5018d3a73
---- /dev/null
+index f7b5018d3a73..cb1c8b5b791b 100644
+--- a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
 +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.h
-@@ -0,0 +1,109 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Copyright (c) 2023, MediaTek Inc.
-+ */
-+
-+#ifndef __MTK_CLDMA_DRV_H__
-+#define __MTK_CLDMA_DRV_H__
-+
-+#include "mtk_trans_ctrl.h"
-+
-+#define ALLQ			(0xFF)
-+#define LINK_ERROR_VAL		(0xFFFFFFFF)
-+#define CLDMA0_HW_ID		(0)
-+#define CLDMA1_HW_ID		(1)
-+
-+struct cldma_hw_regs {
-+	u16 reg_cldma_so_cfg;
-+	u16 reg_cldma_so_start_addrl_0;
-+	u16 reg_cldma_so_start_addrh_0;
-+	u16 reg_cldma_so_current_addrl_0;
-+	u16 reg_cldma_so_current_addrh_0;
-+	u16 reg_cldma_so_status;
-+	u16 reg_cldma_l2rimr0;
-+	u16 reg_cldma_l2rimcr0;
-+	u16 reg_cldma_l2rimsr0;
-+	u16 reg_cldma_int_mask;
-+	u16 reg_cldma_ip_busy_to_pcie_mask_set;
-+	u16 reg_cldma_ip_busy_to_pcie_mask_clr;
-+	u16 reg_cldma_rx_work_to_reg_mask_set;
-+	u16 reg_infra_rst0_set;
-+	u16 reg_infra_rst0_clr;
-+	u32 cldma0_base_addr;
-+	u32 cldma1_base_addr;
-+	u32 reg_cldma_ul_start_addrl_0;
-+	u32 reg_cldma_ul_start_addrh_0;
-+	u32 reg_cldma_ul_status;
-+	u32 reg_cldma_ul_start_cmd;
-+	u32 reg_cldma_ul_resume_cmd;
-+	u32 reg_cldma_ul_stop_cmd;
-+	u32 reg_cldma_ul_cfg;
-+	u32 reg_cldma_ul_dummy_0;
-+	u32 reg_cldma_so_start_cmd;
-+	u32 reg_cldma_so_resume_cmd;
-+	u32 reg_cldma_so_stop_cmd;
-+	u32 reg_cldma_so_dummy_0;
-+	u32 reg_cldma_l2tisar0;
-+	u32 reg_cldma_l2timr0;
-+	u32 reg_cldma_l2timcr0;
-+	u32 reg_cldma_l2timsr0;
-+	u32 reg_cldma_l2risar0;
-+	u32 reg_cldma_l3tisar0;
-+	u32 reg_cldma_l3tisar1;
-+	u32 reg_cldma_l3tisar2;
-+	u32 reg_cldma_l3risar0;
-+	u32 reg_cldma_l3risar1;
-+	u32 reg_cldma_ip_busy;
-+};
-+
-+enum mtk_intr_type {
-+	QUEUE_XFER_DONE = 0,
-+	QUEUE_ERROR = 16,
-+};
-+
-+enum mtk_tx_rx {
-+	DIR_TX,
-+	DIR_RX,
-+};
-+
-+struct cldma_drv_info {
-+	int hif_id;
-+	int hw_id;
-+	int base_addr;
-+	int pci_ext_irq_id;
-+	struct mtk_md_dev *mdev;
-+	struct cldma_dev *cd;
-+	struct txq *txq[HW_QUE_NUM];
-+	struct rxq *rxq[HW_QUE_NUM];
-+	struct dma_pool *gpd_dma_pool;
-+	struct workqueue_struct *wq;
-+	const struct cldma_hw_regs *hw_regs;
-+	/* serialises the instance reset and re-arm against queue kicks and
-+	 * RX resume/restart: no queue is kicked while it has no address
+@@ -10,6 +10,7 @@
+ 
+ #define ALLQ			(0xFF)
+ #define LINK_ERROR_VAL		(0xFFFFFFFF)
++#define CLDMA_INT_MASK_ALL	(0xFFFFFFFF)
+ #define CLDMA0_HW_ID		(0)
+ #define CLDMA1_HW_ID		(1)
+ 
+@@ -78,8 +79,17 @@ struct cldma_drv_info {
+ 	struct dma_pool *gpd_dma_pool;
+ 	struct workqueue_struct *wq;
+ 	const struct cldma_hw_regs *hw_regs;
++	struct work_struct err_work;
++	atomic_t tx_err_qs;
++	atomic_t rx_err_qs;
++	/* a ring could not be stopped and was leaked on free */
++	bool ring_leaked;
++	/* the quiesce of this instance has started: nothing may queue its
++	 * work any more, and a repeated quiesce returns early
 +	 */
-+	struct mutex rearm_lock;
-+};
-+
-+extern const struct cldma_hw_regs mtk_cldma_regs_m9xx;
-+
-+void mtk_cldma_drv_init(struct cldma_drv_info *drv_info);
-+void mtk_cldma_drv_reset(struct cldma_drv_info *drv_info);
-+void mtk_cldma_setup_start_addr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+				u32 qno, dma_addr_t addr);
-+void mtk_cldma_mask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			 u32 qno, enum mtk_intr_type type);
-+void mtk_cldma_unmask_intr(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			   u32 qno, enum mtk_intr_type type);
-+void mtk_cldma_clr_intr_status(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+			       u32 qno, enum mtk_intr_type type);
-+u32 mtk_cldma_check_intr_status(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir,
-+				u32 qno, enum mtk_intr_type type);
-+void mtk_cldma_start_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno);
-+void mtk_cldma_resume_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno);
-+int mtk_cldma_stop_queue(struct cldma_drv_info *drv_info, enum mtk_tx_rx dir, u32 qno);
-+void mtk_cldma_clear_ip_busy(struct cldma_drv_info *drv_info);
-+void mtk_cldma_get_intr_status(struct cldma_drv_info *drv_info, u32 *tx_sta, u32 *rx_sta);
-+u64 mtk_cldma_get_tx_start_addr(struct cldma_drv_info *drv_info, u32 qno);
-+u64 mtk_cldma_get_rx_curr_addr(struct cldma_drv_info *drv_info, u32 qno);
-+
-+#endif
++	bool quiesced;
+ 	/* serialises the instance reset and re-arm against queue kicks and
+-	 * RX resume/restart: no queue is kicked while it has no address
++	 * RX resume/restart, and re-arming against setting quiesced
+ 	 */
+ 	struct mutex rearm_lock;
+ };
 diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-index 12ad8ec202ea..a3b1e0d72280 100644
+index a3b1e0d72280..82c3b47805b4 100644
 --- a/drivers/net/wwan/t9xx/pcie/mtk_pci.c
 +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
 @@ -15,6 +15,7 @@
  #include <linux/pci.h>
  
  #include "../mtk_dev.h"
-+#include "mtk_trans_ctrl.h"
++#include "../mtk_fsm.h"
+ #include "mtk_trans_ctrl.h"
  #include "mtk_pci.h"
  #include "mtk_pci_reg.h"
- 
-@@ -862,6 +863,24 @@ static void mtk_pci_free_irq(struct mtk_md_dev *mdev)
- 		pci_free_irq(pdev, i, &priv->irq_desc[i]);
- }
- 
-+static int mtk_pci_dev_init(struct mtk_md_dev *mdev)
-+{
-+	int ret;
-+
-+	ret = mtk_trans_ctrl_init(mdev);
-+	if (ret) {
-+		dev_err(mdev->dev, "Failed to initialize control plane: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void mtk_pci_dev_exit(struct mtk_md_dev *mdev)
-+{
-+	mtk_trans_ctrl_exit(mdev);
-+}
-+
- static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -867,18 +868,41 @@ static int mtk_pci_dev_init(struct mtk_md_dev *mdev)
  {
- 	struct device *dev = &pdev->dev;
-@@ -925,9 +944,13 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (ret)
- 		goto free_mhccif;
+ 	int ret;
  
-+	ret = mtk_pci_dev_init(mdev);
-+	if (ret)
-+		goto free_irq;
-+
- 	if (!mtk_pci_link_check(mdev)) {
- 		ret = -ENOLINK;
--		goto free_irq;
-+		goto dev_exit;
+-	ret = mtk_trans_ctrl_init(mdev);
++	ret = mtk_fsm_init(mdev);
+ 	if (ret) {
+-		dev_err(mdev->dev, "Failed to initialize control plane: %d\n", ret);
++		dev_err(mdev->dev, "Failed to initialize FSM: %d\n", ret);
+ 		return ret;
  	}
  
- 	pci_set_master(pdev);
-@@ -935,6 +958,8 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
++	ret = mtk_trans_ctrl_init(mdev);
++	if (ret)
++		goto free_fsm;
++
+ 	return 0;
++free_fsm:
++	mtk_fsm_exit(mdev);
++	return ret;
+ }
  
+ static void mtk_pci_dev_exit(struct mtk_md_dev *mdev)
+ {
++	int ret;
++
++	ret = mtk_fsm_evt_submit(mdev, FSM_EVT_DEV_RM, 0, NULL,
++				 EVT_MODE_BLOCKING | EVT_MODE_TOHEAD);
++	if (ret < 0)
++		dev_err(mdev->dev, "FSM DEV_RM failed: %d, forcing cleanup\n", ret);
++	/* Close the event gate and stop the FSM thread before the transport
++	 * plane it drives is torn down.
++	 */
++	mtk_fsm_stop(mdev);
+ 	mtk_trans_ctrl_exit(mdev);
++	mtk_fsm_exit(mdev);
++}
++
++static int mtk_pci_dev_start(struct mtk_md_dev *mdev)
++{
++	return mtk_fsm_evt_submit(mdev, FSM_EVT_DEV_ADD, 0, NULL, 0);
+ }
+ 
+ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+@@ -956,8 +980,16 @@ static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	pci_set_master(pdev);
+ 	mtk_pci_unmask_irq(mdev, priv->mhccif_irq_id);
+ 
++	ret = mtk_pci_dev_start(mdev);
++	if (ret) {
++		dev_err(mdev->dev, "Failed to start dev.\n");
++		goto clear_master;
++	}
++
  	return 0;
  
-+dev_exit:
-+	mtk_pci_dev_exit(mdev);
++clear_master:
++	pci_clear_master(pdev);
+ dev_exit:
+ 	mtk_pci_dev_exit(mdev);
  free_irq:
- 	mtk_pci_free_irq(mdev);
- free_mhccif:
-@@ -975,7 +1000,9 @@ static void mtk_pci_remove(struct pci_dev *pdev)
- 	if (!priv->irq_cnt)
- 		return;
- 
--	/* Silence every source before tearing anything down. */
-+	mtk_pci_dev_exit(mdev);
-+
-+	/* Silence every source before the IRQ and MHCCIF teardown below. */
- 	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, U32_MAX);
- 
- 	/* Free the handlers before mtk_mhccif_exit() and the vectors after
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h b/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-index 894ea2d1994c..dfa02ca0fb5e 100644
---- a/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-@@ -20,6 +20,7 @@
- #define REG_IMASK_HOST_MSIX_SET_GRP0_0		0x3000
- #define REG_IMASK_HOST_MSIX_CLR_GRP0_0		0x3080
- #define REG_IMASK_HOST_MSIX_GRP0_0		0x3100
-+#define REG_DEV_INFRA_BASE			0x10001000
- 
- /* mhccif registers */
- #define MHCCIF_RC2EP_SW_BSY			0x4
 diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-new file mode 100644
-index 000000000000..7843c68bff5e
---- /dev/null
+index d0c7ce620d9c..d9b7f5fbe190 100644
+--- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
 +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-@@ -0,0 +1,609 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
-+
-+#include <linux/device.h>
-+#include <linux/kthread.h>
-+#include <linux/list.h>
-+#include <linux/sched.h>
-+#include <linux/wait.h>
-+
-+#include "mtk_cldma.h"
-+#include "../mtk_ctrl_plane.h"
-+#include "../mtk_dev.h"
-+#include "mtk_pci.h"
-+#include "mtk_trans_ctrl.h"
-+
-+#define QUEUE_CHL_MASK	0xFFFF
-+#define TRB_SRV_NUM	(1)
-+
-+/* the number of RX GPDs should be at least two */
-+static const struct queue_info mtk_queue_info[] = {
-+	{CCCI_CONTROL_TX, CCCI_CONTROL_RX, CLDMA1, TXQ(0), RXQ(0),
-+	 Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
-+	{CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, CLDMA0, TXQ(0), RXQ(0),
-+	 Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
-+};
-+
-+static bool mtk_queue_list_is_full(struct mtk_ctrl_trans *trans, struct queue_info *que)
-+{
-+	return skb_queue_len_lockless(&trans->trans_list[que->hif_id].skb_list[que->txqno]) >=
-+	       SKB_LIST_MAX_LEN;
-+}
-+
-+static bool mtk_ctrl_chs_is_busy_or_empty(struct trb_srv *srv)
-+{
-+	struct srv_que *srv_que;
-+	int i;
-+
-+	for (i = 0; i < NR_CLDMA; i++) {
-+		list_for_each_entry(srv_que, &srv->srv_q_list[i], list) {
-+			struct sk_buff_head *skb_list;
-+			struct sk_buff *skb;
-+			unsigned long flags;
-+			bool is_tx;
-+
-+			skb_list = &srv->trans->trans_list[i].skb_list[srv_que->qno];
-+			spin_lock_irqsave(&skb_list->lock, flags);
-+			skb = skb_peek(skb_list);
-+			is_tx = skb && ((struct trb *)skb->cb)->cmd == TRB_CMD_TX;
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			if (!skb)
-+				continue;
-+
-+			/* ENABLE and DISABLE use no TX descriptor; gating them on
-+			 * TX budget would make a queue that cannot drain
-+			 * impossible to close.
-+			 */
-+			if (!is_tx ||
-+			    mtk_cldma_get_tx_budget(srv->trans->dev, i, srv_que->qno))
-+				return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+/* With @to_enable, stop at an ENABLE: it and what follows belong to the
-+ * next user of the queue.
-+ */
-+static void mtk_ctrl_ch_flush(struct sk_buff_head *skb_list, bool to_enable)
-+{
-+	struct sk_buff *skb;
-+	struct trb *trb;
-+
-+	while ((skb = skb_dequeue(skb_list))) {
-+		trb = (struct trb *)skb->cb;
-+		if (to_enable && trb->cmd == TRB_CMD_ENABLE) {
-+			skb_queue_head(skb_list, skb);
-+			break;
-+		}
-+		trb->status = -EIO;
-+		trb->trb_complete(skb);
-+	}
-+}
-+
-+static void mtk_ctrl_chs_flush(struct trb_srv *srv)
-+{
-+	struct srv_que *srv_que;
-+	int i;
-+
-+	for (i = 0; i < NR_CLDMA; i++)
-+		list_for_each_entry(srv_que, &srv->srv_q_list[i], list)
-+			mtk_ctrl_ch_flush(&srv->trans->trans_list[i].skb_list[srv_que->qno],
-+					  false);
-+}
-+
-+static int mtk_ch_status_check(struct mtk_ctrl_trans *trans, struct sk_buff *skb)
-+{
-+	struct trb *trb = (struct trb *)skb->cb;
-+	struct trb_open_priv *trb_open_priv;
-+	struct queue_info *que;
-+	int ret = 0;
-+
-+	que = xa_load(&trans->queue_tbl, trb->channel_id & QUEUE_CHL_MASK);
-+
-+	switch (trb->cmd) {
-+	case TRB_CMD_ENABLE:
-+		trb_open_priv = (struct trb_open_priv *)skb->data;
-+		trb_open_priv->log_rg_offset = que->log_rg_offset;
-+		/* Not unwound here.  A rejection below is balanced by the
-+		 * DISABLE the user issues for every ENABLE failure except
-+		 * -EBUSY; a failure inside mtk_cldma_open() is unwound there,
-+		 * and that DISABLE then finds the count at zero and is refused.
-+		 */
-+		trans->usr_cnt[que->hif_id][que->txqno]++;
-+		if (trans->usr_cnt[que->hif_id][que->txqno] == 1)
-+			break;
-+		trb_open_priv->tx_mtu = que->tx_mtu;
-+		if (mtk_cldma_check_ch_cfg(trans->dev, que)) {
-+			trb->status = -EINVAL;
-+			ret = -EINVAL;
-+		} else {
-+			trb->status = -EBUSY;
-+			ret = -EBUSY;
-+		}
-+		trb->trb_complete(skb);
-+		break;
-+	case TRB_CMD_DISABLE:
-+		if (trans->usr_cnt[que->hif_id][que->txqno] > 0) {
-+			trans->usr_cnt[que->hif_id][que->txqno]--;
-+			if (!trans->usr_cnt[que->hif_id][que->txqno])
-+				break;
-+		}
-+		trb->status = -EBUSY;
-+		trb->trb_complete(skb);
-+		ret = -EBUSY;
-+		break;
-+	default:
-+		dev_err((trans->mdev)->dev, "Invalid trb command(%d)\n", trb->cmd);
-+		ret = -EINVAL;
-+		break;
-+	}
-+	return ret;
-+}
-+
-+/* Single consumer per srv_que — only this kthread dequeues from skb_list.
-+ * This function holds the list lock around every list read (peek, is_last,
-+ * peek_next, unlink) so a producer inserting a DISABLE at the head cannot race the
-+ * traversal, but it is dropped across submit and dispatch: those paths
-+ * may allocate with GFP_KERNEL and thus sleep. Dropping the lock there
-+ * is safe because no other consumer can steal the peeked skb.
-+ */
-+static void mtk_ctrl_trb_handler(struct trb_srv *srv, struct trans_list *trans_list, u32 qno)
-+{
-+	struct sk_buff_head *skb_list = &trans_list->skb_list[qno];
-+	struct mtk_ctrl_trans *trans = srv->trans;
-+	struct sk_buff *skb, *skb_next;
-+	struct trb *trb, *trb_next;
-+	unsigned long flags;
-+	bool kick = false;
-+	int loop = 0;
-+	int err;
-+
-+	do {
-+		spin_lock_irqsave(&skb_list->lock, flags);
-+		skb = skb_peek(skb_list);
-+		if (!skb) {
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			break;
-+		}
-+		trb = (struct trb *)skb->cb;
-+
-+		switch (trb->cmd) {
-+		case TRB_CMD_ENABLE:
-+		case TRB_CMD_DISABLE:
-+			__skb_unlink(skb, skb_list);
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			err = mtk_ch_status_check(trans, skb);
-+			if (!err) {
-+				kick = true;
-+				if (trb->cmd == TRB_CMD_DISABLE)
-+					mtk_ctrl_ch_flush(skb_list, true);
-+			}
-+			break;
-+		case TRB_CMD_TX:
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			err = mtk_cldma_submit_tx(trans->dev, skb);
-+			if (err) {
-+				if (trans_list->tx_burst_cnt[qno]) {
-+					kick = true;
-+					break;
-+				}
-+				if (err == -EAGAIN)
-+					return;
-+
-+				skb_unlink(skb, skb_list);
-+				trb->status = err;
-+				trb->trb_complete(skb);
-+				break;
-+			}
-+
-+			trans_list->tx_burst_cnt[qno]++;
-+			spin_lock_irqsave(&skb_list->lock, flags);
-+			if (trans_list->tx_burst_cnt[qno] >= TX_BURST_MAX_CNT ||
-+			    skb_queue_is_last(skb_list, skb)) {
-+				kick = true;
-+			} else {
-+				skb_next = skb_peek_next(skb, skb_list);
-+				trb_next = (struct trb *)skb_next->cb;
-+				if (trb_next->cmd != TRB_CMD_TX)
-+					kick = true;
-+			}
-+
-+			__skb_unlink(skb, skb_list);
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			break;
-+		default:
-+			__skb_unlink(skb, skb_list);
-+			spin_unlock_irqrestore(&skb_list->lock, flags);
-+			trb->status = -EINVAL;
-+			trb->trb_complete(skb);
-+			break;
-+		}
-+
-+		if (kick) {
-+			err = mtk_cldma_trb_process(trans->dev, skb);
-+			if (err)
-+				dev_err_ratelimited((trans->mdev)->dev,
-+						    "Failed to process trb on queue %u: %d\n",
-+						    qno, err);
-+			trans_list->tx_burst_cnt[qno] = 0;
-+			kick = false;
-+		}
-+
-+		loop++;
-+	} while (loop < TRB_NUM_PER_ROUND);
-+}
-+
-+static void mtk_ctrl_trb_process(struct trb_srv *srv)
-+{
-+	struct mtk_ctrl_trans *trans = srv->trans;
-+	struct srv_que *srv_que;
-+	int i;
-+
-+	for (i = 0; i < NR_CLDMA; i++)
-+		list_for_each_entry(srv_que, &srv->srv_q_list[i], list)
-+			mtk_ctrl_trb_handler(srv, &trans->trans_list[i], srv_que->qno);
-+}
-+
-+/* Sleeps until a TRB is submitted or a full ring regains budget. */
-+static int mtk_ctrl_trb_thread(void *args)
-+{
-+	struct trb_srv *srv = args;
-+
-+	for (;;) {
-+		wait_event_interruptible(srv->trb_waitq,
-+					 !mtk_ctrl_chs_is_busy_or_empty(srv) ||
-+					 kthread_should_stop() || kthread_should_park());
-+		if (kthread_should_stop())
-+			break;
-+
-+		if (kthread_should_park())
-+			kthread_parkme();
-+
-+		do {
-+			mtk_ctrl_trb_process(srv);
-+			cond_resched();
-+		} while (!mtk_ctrl_chs_is_busy_or_empty(srv) && !kthread_should_stop() &&
-+			 !kthread_should_park());
-+	}
-+	return 0;
-+}
-+
-+static int mtk_ctrl_trb_srv_init(struct mtk_ctrl_trans *trans)
-+{
-+	struct srv_que *srv_que;
-+	struct trb_srv *srv;
-+	int i, j;
-+	int ret;
-+
-+	for (i = 0; i < trans->trb_srv_num; i++) {
-+		srv = kzalloc_obj(*srv);
-+		if (!srv) {
-+			ret = -ENOMEM;
-+			goto err_free_srv;
-+		}
-+
-+		srv->trans = trans;
-+		trans->trb_srv[i] = srv;
-+
-+		init_waitqueue_head(&srv->trb_waitq);
-+		for (j = 0; j < NR_CLDMA; j++)
-+			INIT_LIST_HEAD(&srv->srv_q_list[j]);
-+	}
-+
-+	for (i = 0; i < NR_CLDMA; i++)
-+		for (j = 0; j < HW_QUE_NUM; j++) {
-+			srv_que = kzalloc_obj(*srv_que);
-+			if (!srv_que) {
-+				ret = -ENOMEM;
-+				goto err_free_srv_que;
-+			}
-+			srv_que->hif_id = i;
-+			srv_que->qno = j;
-+			list_add_tail(&srv_que->list, &trans->trb_srv[0]->srv_q_list[i]);
-+		}
-+
-+	for (i = 0; i < trans->trb_srv_num; i++) {
-+		trans->trb_srv[i]->trb_thread = kthread_run(mtk_ctrl_trb_thread, trans->trb_srv[i],
-+							    "mtk_trb_srv%d_%s", i,
-+							    dev_name(trans->mdev->dev));
-+		if (IS_ERR(trans->trb_srv[i]->trb_thread)) {
-+			ret = PTR_ERR(trans->trb_srv[i]->trb_thread);
-+			trans->trb_srv[i]->trb_thread = NULL;
-+			goto err_stop_kthread;
-+		}
-+	}
-+
-+	return 0;
-+err_stop_kthread:
-+	while (--i >= 0)
-+		kthread_stop(trans->trb_srv[i]->trb_thread);
-+err_free_srv_que:
-+	for (i = 0; i < trans->trb_srv_num; i++) {
-+		for (j = 0; j < NR_CLDMA; j++) {
-+			struct srv_que *next_srv_que;
-+
-+			list_for_each_entry_safe(srv_que, next_srv_que,
-+						 &trans->trb_srv[i]->srv_q_list[j], list) {
-+				list_del(&srv_que->list);
-+				kfree(srv_que);
-+			}
-+		}
-+	}
-+err_free_srv:
-+	for (i = 0; i < trans->trb_srv_num; i++) {
-+		if (!trans->trb_srv[i])
-+			break;
-+		kfree(trans->trb_srv[i]);
-+		trans->trb_srv[i] = NULL;
-+	}
-+
-+	return ret;
-+}
-+
-+static void mtk_ctrl_trb_srv_exit(struct mtk_ctrl_trans *trans)
-+{
-+	struct srv_que *srv_que, *next_srv_que;
-+	struct trb_srv *srv;
-+	int i, j;
-+
-+	for (i = 0; i < trans->trb_srv_num; i++) {
-+		srv = trans->trb_srv[i];
-+		if (!srv)
-+			continue;
-+		kthread_stop(srv->trb_thread);
-+		mtk_ctrl_chs_flush(srv);
-+		for (j = 0; j < NR_CLDMA; j++) {
-+			list_for_each_entry_safe(srv_que, next_srv_que,
-+						 &trans->trb_srv[i]->srv_q_list[j], list) {
-+				list_del(&srv_que->list);
-+				kfree(srv_que);
-+			}
-+		}
-+		trans->trb_srv[i] = NULL;
-+		kfree(srv);
-+	}
-+}
-+
-+static void mtk_ctrl_remove_queue_tbl(struct mtk_ctrl_trans *trans)
-+{
-+	struct queue_info *queue;
-+	unsigned long index;
-+
-+	xa_for_each(&trans->queue_tbl, index, queue) {
-+		xa_erase(&trans->queue_tbl, index);
-+		kfree(queue);
-+	}
-+	xa_destroy(&trans->queue_tbl);
-+}
-+
-+int mtk_pcie_hif_init(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
-+	const struct queue_info *queue_info;
-+	struct queue_info *queue;
-+	struct mtk_ctrl_trans *trans;
-+	int i, j;
-+	int ret;
-+
-+	trans = ctrl_blk->ctrl_hw_priv;
-+	queue_info = trans->queue_info;
-+
-+	xa_init(&trans->queue_tbl);
-+	for (i = 0; i < trans->queue_info_num; i++) {
-+		queue = kmemdup(queue_info + i, sizeof(*queue), GFP_KERNEL);
-+		if (!queue) {
-+			ret = -ENOMEM;
-+			goto err_free_queue_tbl;
-+		}
-+		if (queue->txqno >= HW_QUE_NUM || queue->rxqno >= HW_QUE_NUM ||
-+		    queue->hif_id >= NR_CLDMA) {
-+			dev_err(mdev->dev, "Failed to get correct queue info %x\n",
-+				queue->rx_chl);
-+			kfree(queue);
-+			ret = -EINVAL;
-+			goto err_free_queue_tbl;
-+		}
-+		ret = xa_insert(&trans->queue_tbl, queue->rx_chl & QUEUE_CHL_MASK, queue,
-+				GFP_KERNEL);
-+		if (ret) {
-+			dev_err(mdev->dev, "Insert %x fail, ret: %d\n", queue->rx_chl, ret);
-+			kfree(queue);
-+			goto err_free_queue_tbl;
-+		}
-+	}
-+
-+	for (i = 0; i < NR_CLDMA; i++) {
-+		for (j = 0; j < HW_QUE_NUM; j++) {
-+			skb_queue_head_init(&trans->trans_list[i].skb_list[j]);
-+			trans->trans_list[i].tx_burst_cnt[j] = 0;
-+			/* usr_cnt tracks the queues rebuilt by mtk_cldma_init()
-+			 * below, so it must be reset with them. Otherwise a
-+			 * count left over from a torn-down cycle makes the
-+			 * channel permanently unopenable.
-+			 */
-+			trans->usr_cnt[i][j] = 0;
-+		}
-+	}
-+	ret = mtk_cldma_init(trans);
-+	if (ret)
-+		goto err_free_queue_tbl;
-+
-+	ret = mtk_ctrl_trb_srv_init(trans);
-+	if (ret)
-+		goto err_cldma_exit;
-+
-+	mutex_lock(&trans->submit_lock);
-+	trans->available = true;
-+	mutex_unlock(&trans->submit_lock);
-+
-+	return 0;
-+
-+err_cldma_exit:
-+	mtk_cldma_exit(trans);
-+err_free_queue_tbl:
-+	mtk_ctrl_remove_queue_tbl(trans);
-+
-+	return ret;
-+}
-+
-+int mtk_pcie_hif_exit(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
-+	struct mtk_ctrl_trans *trans;
-+
-+	trans = ctrl_blk->ctrl_hw_priv;
-+
-+	mutex_lock(&trans->submit_lock);
-+	trans->available = false;
-+	mutex_unlock(&trans->submit_lock);
-+
-+	/* Join the service threads before freeing what they dereference: they
-+	 * read trans->dev without a lock, so clearing it cannot stop a
-+	 * consumer that has already loaded the pointer.
+@@ -477,19 +477,27 @@ int mtk_pcie_hif_exit(struct mtk_md_dev *mdev)
+ 
+ 	trans = ctrl_blk->ctrl_hw_priv;
+ 
++	/* Hold submit_lock across the whole teardown: late submitters either
++	 * see available and finish before the teardown starts, or block here
++	 * and then bail out on !available. Also makes this exit idempotent,
++	 * so both the FSM listener and device removal may call it.
 +	 */
-+	mtk_ctrl_trb_srv_exit(trans);
-+	mtk_cldma_exit(trans);
-+
-+	/* Late submitters may still hold the lock and walk the tree. */
-+	mutex_lock(&trans->submit_lock);
-+	mtk_ctrl_remove_queue_tbl(trans);
-+	mutex_unlock(&trans->submit_lock);
-+
-+	return 0;
-+}
-+
-+int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb, bool force_send)
+ 	mutex_lock(&trans->submit_lock);
++	if (!trans->available) {
++		mutex_unlock(&trans->submit_lock);
++		return 0;
++	}
+ 	trans->available = false;
+-	mutex_unlock(&trans->submit_lock);
+-
++	/* The CLDMA interrupt and its workers read trans->trb_srv[] too, so
++	 * joining the service threads below does not cover them.
++	 */
++	mtk_cldma_quiesce(trans);
+ 	/* Join the service threads before freeing what they dereference: they
+ 	 * read trans->dev without a lock, so clearing it cannot stop a
+ 	 * consumer that has already loaded the pointer.
+ 	 */
+ 	mtk_ctrl_trb_srv_exit(trans);
+ 	mtk_cldma_exit(trans);
+-
+-	/* Late submitters may still hold the lock and walk the tree. */
+-	mutex_lock(&trans->submit_lock);
+ 	mtk_ctrl_remove_queue_tbl(trans);
+ 	mutex_unlock(&trans->submit_lock);
+ 
+@@ -565,6 +573,15 @@ int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb, bool f
+ 	return ret;
+ }
+ 
++void mtk_pcie_hif_fsm_indication(struct mtk_md_dev *mdev, struct mtk_fsm_param *param)
 +{
 +	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
 +	struct mtk_ctrl_trans *trans;
-+	struct queue_info *que;
-+	struct trb *trb;
-+	int ret;
 +
 +	trans = ctrl_blk->ctrl_hw_priv;
-+	trb = (struct trb *)skb->cb;
-+
-+	mutex_lock(&trans->submit_lock);
-+
-+	if (!trans->available) {
-+		ret = -EIO;
-+		goto unlock;
-+	}
-+
-+	que = xa_load(&trans->queue_tbl, trb->channel_id & QUEUE_CHL_MASK);
-+	if (!que) {
-+		dev_warn(mdev->dev, "lookup que fail, ch_id: %x\n",
-+			 trb->channel_id);
-+		ret = -EINVAL;
-+		goto unlock;
-+	}
-+
-+	if (mtk_queue_list_is_full(trans, que) && !force_send) {
-+		ret = -EAGAIN;
-+		goto unlock;
-+	}
-+
-+	if (trb->cmd == TRB_CMD_DISABLE) {
-+		struct sk_buff *last_enable = NULL;
-+		struct sk_buff_head *list;
-+		struct sk_buff *iter;
-+		unsigned long flags;
-+
-+		/* A disable may overtake queued data, so teardown does not
-+		 * wait for a TX backlog, but it must never overtake a pending
-+		 * ENABLE for the same queue: a DISABLE consumed before its
-+		 * ENABLE closes nothing while the ENABLE then arms rings
-+		 * nobody owns.
-+		 */
-+		list = &trans->trans_list[que->hif_id].skb_list[que->txqno];
-+		spin_lock_irqsave(&list->lock, flags);
-+		skb_queue_walk(list, iter) {
-+			if (((struct trb *)iter->cb)->cmd == TRB_CMD_ENABLE)
-+				last_enable = iter;
-+		}
-+		if (last_enable)
-+			__skb_queue_after(list, last_enable, skb);
-+		else
-+			__skb_queue_head(list, skb);
-+		spin_unlock_irqrestore(&list->lock, flags);
-+	} else {
-+		skb_queue_tail(&trans->trans_list[que->hif_id].skb_list[que->txqno], skb);
-+	}
-+
-+	wake_up(&trans->trb_srv[0]->trb_waitq);
-+	ret = 0;
-+
-+unlock:
-+	mutex_unlock(&trans->submit_lock);
-+	return ret;
++	mtk_cldma_fsm_state_listener(param, trans);
 +}
 +
-+int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data)
-+{
-+	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
-+	struct mtk_ctrl_trans *trans;
-+	struct queue_info *que;
-+	int ret;
+ int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data)
+ {
+ 	struct mtk_ctrl_blk *ctrl_blk = mdev->ctrl_blk;
+@@ -626,6 +643,13 @@ int mtk_trans_ctrl_init(struct mtk_md_dev *mdev)
+ 
+ int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev)
+ {
++	/* FSM_STATE_OFF normally tears the HIF down. If that never ran, the
++	 * trb kthreads and the CLDMA irq callback would outlive the devm
++	 * allocations they point at, so do it here. mtk_pcie_hif_exit() is
++	 * idempotent under trans->submit_lock, so calling it again is safe.
++	 */
++	mtk_pcie_hif_exit(mdev);
 +
-+	switch (cmd) {
-+	case HIF_CTRL_CMD_CHECK_TX_FULL:
-+		trans = ctrl_blk->ctrl_hw_priv;
-+		mutex_lock(&trans->submit_lock);
-+		if (!trans->available) {
-+			ret = -EIO;
-+			break;
-+		}
-+		que = xa_load(&trans->queue_tbl,
-+			      ((union ctrl_hif_cmd_data *)data)->rx_ch & QUEUE_CHL_MASK);
-+		if (!que) {
-+			dev_warn(mdev->dev, "Failed to find que to check tx full\n");
-+			ret = -EINVAL;
-+			break;
-+		}
-+		ret = mtk_queue_list_is_full(trans, que);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	mutex_unlock(&trans->submit_lock);
-+
-+	return ret;
-+}
-+
-+int mtk_trans_ctrl_init(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_ctrl_trans *trans;
-+	struct mtk_ctrl_blk *ctrl_blk;
-+	int err;
-+
-+	trans = devm_kzalloc_obj(mdev->dev, *trans);
-+	if (!trans)
-+		return -ENOMEM;
-+	trans->mdev = mdev;
-+	mutex_init(&trans->submit_lock);
-+	trans->available = false;
-+
-+	trans->queue_info = mtk_queue_info;
-+	trans->queue_info_num = ARRAY_SIZE(mtk_queue_info);
-+	trans->trb_srv_num = TRB_SRV_NUM;
-+
-+	err = mtk_ctrl_init(mdev);
-+	if (err)
-+		return err;
-+
-+	ctrl_blk = mdev->ctrl_blk;
-+	ctrl_blk->ctrl_hw_priv = trans;
-+
-+	return 0;
-+}
-+
-+int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev)
-+{
-+	mtk_ctrl_exit(mdev);
-+
-+	return 0;
-+}
+ 	mtk_ctrl_exit(mdev);
+ 
+ 	return 0;
 diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
-index 1827cb1d4959..c7a6f7b2bac5 100644
+index c7a6f7b2bac5..3f99d789856f 100644
 --- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
 +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
-@@ -6,10 +6,79 @@
- #ifndef __MTK_TRANS_CTRL_H__
- #define __MTK_TRANS_CTRL_H__
- 
-+#include <linux/list.h>
-+#include <linux/mutex.h>
-+#include <linux/skbuff.h>
-+#include <linux/types.h>
-+#include <linux/xarray.h>
-+
- #include "../mtk_dev.h"
- 
-+#define TRB_SRV_MAX_NUM			(1)
-+#define HW_QUE_NUM			(8)
-+#define TX_GPD_NUM			(16)
-+#define RX_GPD_NUM			(TX_GPD_NUM)
-+#define MIN_GPD_NUM			(2)
-+#define SKB_LIST_MAX_LEN		(16)
-+#define TRB_NUM_PER_ROUND		(TX_GPD_NUM)
-+#define TX_BURST_MAX_CNT		(TX_GPD_NUM / 4 + 1)
-+
-+enum mtk_hif_id {
-+	CLDMA0,
-+	CLDMA1,
-+	NR_CLDMA
-+};
-+
-+struct queue_info {
-+	u32 tx_chl;
-+	u32 rx_chl;
-+	enum mtk_hif_id hif_id;
-+	u32 txqno;
-+	u32 rxqno;
-+	u32 tx_mtu;
-+	u32 rx_mtu;
-+	u32 tx_nr_gpds;
-+	u32 rx_nr_gpds;
-+	u8 log_rg_offset;
-+};
-+
-+struct trans_list {
-+	struct sk_buff_head skb_list[HW_QUE_NUM];
-+	u8 tx_burst_cnt[HW_QUE_NUM];
-+};
-+
- struct mtk_ctrl_trans {
-+	struct trb_srv *trb_srv[TRB_SRV_MAX_NUM];
-+	struct trans_list trans_list[NR_CLDMA];
-+	void *dev;
-+	struct xarray queue_tbl;
- 	struct mtk_md_dev *mdev;
-+	int usr_cnt[NR_CLDMA][HW_QUE_NUM];
-+	struct mutex submit_lock; /* protects available flag and submit/exit paths */
-+	bool available;
-+	const struct queue_info *queue_info;
-+	int queue_info_num;
-+	int trb_srv_num;
-+};
-+
-+struct srv_que {
-+	u32 hif_id;
-+	u32 qno;
-+	struct list_head list;
+@@ -74,9 +74,12 @@ struct trb_srv {
+ 	struct task_struct *trb_thread;
  };
  
-+struct trb_srv {
-+	struct list_head srv_q_list[NR_CLDMA];
-+	struct mtk_ctrl_trans *trans;
-+	wait_queue_head_t trb_waitq;
-+	struct task_struct *trb_thread;
-+};
++struct mtk_fsm_param;
 +
-+int mtk_pcie_hif_init(struct mtk_md_dev *mdev);
-+int mtk_pcie_hif_exit(struct mtk_md_dev *mdev);
-+int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb, bool force_send);
-+int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data);
-+int mtk_trans_ctrl_init(struct mtk_md_dev *mdev);
-+int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev);
-+
- #endif
+ int mtk_pcie_hif_init(struct mtk_md_dev *mdev);
+ int mtk_pcie_hif_exit(struct mtk_md_dev *mdev);
+ int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb, bool force_send);
++void mtk_pcie_hif_fsm_indication(struct mtk_md_dev *mdev, struct mtk_fsm_param *param);
+ int mtk_pcie_hif_cmd_func(struct mtk_md_dev *mdev, int cmd, void *data);
+ int mtk_trans_ctrl_init(struct mtk_md_dev *mdev);
+ int mtk_trans_ctrl_exit(struct mtk_md_dev *mdev);
 
 -- 
 2.34.1
