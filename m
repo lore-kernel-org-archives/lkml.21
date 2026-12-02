@@ -1,51 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198559;
-	b=eXEGdXKXrw7NuYgss9IYlK851b9YerBtFtpJpHdOEq6Tvm/8YZw01ECXAZRiCT+i35o4
-	 fUiZr+fOjm2DZvilwvmUAe9sKHXw/9AiF5IYk7gLASsiFRv3WQoeINaNDtUnsl2vN62UK
-	 cRpiU4aPZMRvIoytmJl9rXDlJEsJ9jWrf+WasQV07/minezjFuNJyei80TPW8VPRzAxPe
-	 3Afpm7GlmxY/OHFUPdJkeyN9818CfNi3pxPY2pWA9oL1LczwmrwxKbagReTyaabsuT/tg
-	 v5kvAZLJAqt2x1yeyarB83nq7vgCwmYkSuDJzXrUsd3JHWss2dFvLqpiCqMOcMFjWdg==
+	t=1796198634;
+	b=lB70xiGPZLq3XdJ3HV+vGUVos3Y7ibJLCumBqgOPkTPuuCctLnLkt+z+Z9NBmkYnX2h6
+	 u2Ri4KCHpaMcplRQokS3bY8fMtEW53gJL3CI8n/8NZzIRbwuscFAoIo8ZRG15HyY6tiry
+	 48jyOsl3TBa37fHOe27lJNhhGcZ57G/I6jif1/ErepjBGf4pDof4a3m1AapoMf5vMs+no
+	 r/MW10Oivelwm7wsIHjUj/v34ubW7rZSeNmM3VfO3BozNqSsSmTWXQ6LnRQCRRsOkC12w
+	 /1h40QqKRLKAHUdSFXuyVZXjZj/wjYyGCRUDeFKJZRBYbu632uQYV/w055uo53ou3NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198559;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WpjQQBkJstpS39T3jsPhHyeHu8Bg3UmNcIqUsr9OGFI=;
-	b=hMNPevu4ryMdDesLTY1Qx5gt0dQjzFnBMUuw+C673CUIIr1/ysdu2W7Fd4mE2TlmZCoU
-	 pgSXXYqR7xxtlGZdawisNfLo+WMs/3AqnMO3LOG5InJhFn2sCiRMSgCGueSbHgeOjIwm+
-	 qlFnRj2czK5MvmJofAHRbmlw6R3Ie0dyIHuEgL6wutXJritR8N6ZTfty07nyY71QySkXC
-	 324FoEPoziMQAJdue7T3+2lkfF2YFfscMTH8FcQZWhOFCeMDYJXuNKEdCCS4BlfvF8ixV
-	 Kcfe6ll9cP/0n9QyObAW69iNFf2QbrkgEpPBd5S6lLo7+pYuKq9FJuXHmM6XhdaxEZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198634;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
+	b=bkt0eL9yxZX7J/AFakfhQNP7iOP1c6XARwx3pD2lZNeUWeQxQhUt5BTdjRASOkhdLkKm
+	 JEUqapsnzicgiUmZiGW1W1wm0R6c6y7f4mVrpnhUp5ykSU18kCRaWNEvK2jma0AVWNsei
+	 IMSFHkmvhj4euF2GSrfJV+gxCaXFQjbu3ofSdamNvi+/iTvxPAgiYTCgCv3t/KFbFwD+l
+	 xIhLLUbZ9oLoJxN+rnpaTN8504viL7OSN1lfQnabwisbOcP/jmIBL7gQl3vysSHfxuFKY
+	 +VXEqnDLfxyrnRgjp7oTZH47YPj/q/7TtU8nslBWkrqLptsZ6xGJ9a/8lQSxhvSNd0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HjLoUOmE;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E182C606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E182C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dmarc=pass header.from=openvpn.net;
+	spf=pass smtp.mailfrom=openvpn.com;
+	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=gXSqzNko;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3894606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:03:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3894606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HjLoUOmE
+	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=gXSqzNko
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a42b34e930so11251403f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:03:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WpjQQBkJstpS39T3jsPhHyeHu8Bg3UmNcIqUsr9OGFI=; b=HjLoUOmECt8yt
-	VVWX1C4Y7NJ1n51JmpvOWEyZhLwETKAaYnFjlag4KwaOkLTY0qRL+FAe4j7mlMY4
-	TrlDoSOnVlA0a9GBx04BdMftGmOoUwEZRVg+tfrAdwTbLYtaJzoIQ49ibf7bbY15
-	x0Kr+GXFqY3BOL2wZ17AU82dIEBDQk=
-Received: from berlin_v2_final.eml (unknown [58.206.202.11])
-	by web2 (Coremail) with SMTP id yQQGZQBHc2eQ0A9ryO5_AQ--.16799S2;
-	Wed, 02 Dec 2026 16:02:24 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] phy: berlin-sata: count available child nodes
-Date: Wed, 02 Dec 2026 16:02:17 +0800
-Message-ID: <179619853724.28192.10295220010402583530@mail.zgclab.edu.cn>
+        d=openvpn.net; s=google; t=1796198631; x=1796803431; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
+        b=gXSqzNkoOzSsx44l0ybz7i6p6EjBCMppf16XlRPBNdgTBG+CjRZlCl4Lb7Ovagc1rE
+         OPGMn6ZCgyqWijlCo/XIJrpcONZ8gh9nLG7Uts2GzAggB/vBxyOX0t6ttSvUtAGolfuH
+         j2J4q7SXWd8fvD/sCAt5QDm6iM8Yz8ECD5jmpJCluo5BEiJ6hU6VcKHZ9DrXgTq7c45j
+         TuKDP0fF9KYfria4SdGUWfrvF9yjEiZEkck9nbHrfKdM5934DgFKkxSN7oxcrsd7fU7F
+         UkVFudMcbBgnC9DQN0Z4+0p/eH14t2jwAbfbwgMv1KqPjkiNxGDbBvKmJmoCbk2QOekY
+         uSzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796198631; x=1796803431;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
+        b=R0E2zsFPEvxbJHDQGxgOwnq80paqQggOxw1ntR0MCaY11crPLlfkB9iMM/sCh/sw0x
+         Qmt8+sygRTYxhkaktKRmFRP5gYtblBPKHe+KC+PAUy/fqTNf3nFpWXHIFeUwsWzJYk6v
+         ic2Pt1YeL4n7tNWC85s/I4OZOWS6UtT/Ovx5+fqWnIyP3Tpg+O7wR8/jNItARMmkH/G0
+         NTMa9SHNijLogm0mSuW4LC/2PRHc44QNN2NUsX4BsU6DvcoixvkpE7q29CLDAbClHk2D
+         /xOhVlvvkd3GNyB2g5U18epqS3w9nkFHLgVO1tAn4uGNwlujhvR8dZXWsNeiymBbr5xD
+         IzUA==
+X-Forwarded-Encrypted: i=1; AL+hErER4NygX/YlQhKcxiRG/EW/p/05z9V7FkVQFp6cdbzWltQw46EIK9cerUfhejJ4q88PWy+K+kPjkiwK8sY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bwPy8zWf7gm1ElJhN1PR1kfnTDWnYZN8G4jSZEYG4IYQ/DsJP
+	Ip8S+05Kd1mu1LYAIqzwgWarrb8AS4KWQb2j7sV8M7ZdOTx6CoHCXoJKskNTl6xTT7hZPKfUZW5
+	pk1ghzhawM1l+eALRtgaY3YimqfPRn3zT7QJ7TRZ4ENpWnVZF4kVv3Biwd3Q=
+X-Gm-Gg: AZFdTZfz0VYCB72cvuPI7fn9dqNhl6ZF/ILw4nvQw1z3p1EkWwpcLflR/9M+Jdh6Jaf
+	Z222bMNklzgrxjM3MMp0aKky4Y7H1axjgOTBt7sziySbgURxhZ7+ndios+zCXQOz2PGxRkHg+HV
+	xifHEaBM4KyRQWmfZu+w39LIpU63ud+PpBGgxhoGl8IkswxgJ9CJRFDMnZ/ZJ2L37ULDCFgJUzE
+	GQGeTLImPQw/G4K7QOzkv7bzLCWY+PIVOaa0nn2JfOb05Xo7TCnNA9ASVRxzayIOAkGrq4yRrMb
+	Yx3aAzYSTe8kXX0H8LDtrWBb/zoE1+eCx9UnxbAagIIirZcE7WsaKpkQgRl5DufW7akZA+QQ3kJ
+	lYpz+kuBRFuoK8/MGPCBjSzW0uIgBGE07TlUWmf8jAlZY8upfUwLFzHb5GP+LWTu5pKfUrIpHSq
+	gLQVMhoUfkmsIDGQUay1M5j60lR6zvGwX8Thub+liEC0txqFU/eMdrBOLvx/S4QdyntvmuQvkmT
+	wf9DbE1EIecgCJYAYUJKrhxbO4A2HgzeuHXdEzlBja86AQ7dSve+oLvXQRvNeRo80ltOlLsQwXG
+	2vcIOhHxMf+59mCzI+Lr8UUhB90Gq5cI9/Q/lwzqVG0P1uJCiZQsONqA9qoMn2W/8w==
+X-Received: by 2002:a05:6000:4812:b0:4a9:1b17:4f34 with SMTP id ffacd0b85a97d-4abb57f7036mr70527791f8f.50.1796198631170;
+        Wed, 02 Dec 2026 00:03:51 -0800 (PST)
+Received: from ?IPV6:2001:67c:2fbc:1:eeba:c8ad:75a9:e27d? ([2001:67c:2fbc:1:eeba:c8ad:75a9:e27d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm77651598f8f.52.2026.12.02.00.03.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 00:03:50 -0800 (PST)
+Message-ID: <17dd8504-fd81-4d8e-bfd8-bdee7039c0b6@openvpn.net>
+Date: Wed, 2 Dec 2026 09:03:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,139 +93,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQBHc2eQ0A9ryO5_AQ--.16799S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWw1DtF4xAF47tFy5Ar1UJrb_yoWrZF1rpa
-	9IkryrKF40qF12kFW7trWkAF1xCw47ta4rGF10kw15CanxJryUKF40q3yFqFySvrykGayF
-	yF9FqFyqyF43Z3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
-	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s026x
-	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
-	JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
-	1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_
-	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
-	UvcSsGvfC2KfnxnUUI43ZEXa7IU5A5rDUUUUU==
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2sLVtCTdAAHsP
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ovpn: fix use-after-free in ovpn_peer_release()
+To: "Bin Luo (University of Electronic Science and Technology of China)"
+ <luob87709@gmail.com>, ralf@mandelbit.com, sd@queasysnail.net
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261202073822.702-1-luob87709@gmail.com>
+Content-Language: en-US
+From: Antonio Quartulli <antonio@openvpn.net>
+Autocrypt: addr=antonio@openvpn.net; keydata=
+ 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
+ ifS0+hzvnPVD9wXa9kdjO+0H
+Organization: OpenVPN Inc.
+In-Reply-To: <20261202073822.702-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-phy_berlin_sata_probe() sizes priv->nphys with of_get_child_count(), which
-counts every child, but fills priv->phys[] only from available children. A
-disabled child therefore leaves trailing NULL entries, and
-phy_berlin_sata_phy_xlate() dereferences priv->phys[i]->index for them. A
-device tree that disables a PHY but still points a consumer at it crashes
-with a NULL dereference in the generic ahci_platform path during probe.
+Hi Bin,
 
-Count available children instead so priv->phys[] has no trailing NULL
-entries, and bound-check the PHY index in phy_berlin_sata_phy_xlate()
-against ARRAY_SIZE(phy_berlin_power_down_bits) rather than priv->nphys:
-the index is the hardware PHY number from the reg property and need not be
-contiguous when a lower-numbered PHY is disabled.
+On 02/12/2026 08:38, Bin Luo (University of Electronic Science and 
+Technology of China) wrote:
+> Fixes: 80747caef33d ("ovpn: introduce the ovpn_peer object")
+> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 
-Fixes: 942a31b52191 ("phy: add a driver for the Berlin SATA PHY")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v2:
-- Bound-check the PHY index in phy_berlin_sata_phy_xlate() against
-  ARRAY_SIZE(phy_berlin_power_down_bits) rather than priv->nphys, so a
-  higher-numbered PHY stays addressable when a lower-numbered PHY is
-  disabled (Sashiko AI review).
-- Put the Fixes: tag before Signed-off-by: and generate the patch with
-  git format-patch (Documentation/process/5.Posting.rst).
+Thanks a lot for your contribution!
+However, we already have the following in our queue fixing exactly the 
+same issue (+ some extra comment):
 
- drivers/phy/marvell/phy-berlin-sata.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+https://patchwork.openvpn.net/project/ovpn/patch/79158eb33d6442ca84b03593596407cee8aaec0c.1795703343.git.ralf@mandelbit.com/
 
-diff --git a/drivers/phy/marvell/phy-berlin-sata.c b/drivers/phy/marvell/phy-berlin-sata.c
-index 084671ee7d56..e58c7e7ae2e5 100644
---- a/drivers/phy/marvell/phy-berlin-sata.c
-+++ b/drivers/phy/marvell/phy-berlin-sata.c
-@@ -154,13 +154,18 @@ static int phy_berlin_sata_power_off(struct phy *phy)
- 	return 0;
- }
- 
-+static u32 phy_berlin_power_down_bits[] = {
-+	POWER_DOWN_PHY0,
-+	POWER_DOWN_PHY1,
-+};
-+
- static struct phy *phy_berlin_sata_phy_xlate(struct device *dev,
- 					     const struct of_phandle_args *args)
- {
- 	struct phy_berlin_priv *priv = dev_get_drvdata(dev);
- 	int i;
- 
--	if (WARN_ON(args->args[0] >= priv->nphys))
-+	if (WARN_ON(args->args[0] >= ARRAY_SIZE(phy_berlin_power_down_bits)))
- 		return ERR_PTR(-ENODEV);
- 
- 	for (i = 0; i < priv->nphys; i++) {
-@@ -180,11 +185,6 @@ static const struct phy_ops phy_berlin_sata_ops = {
- 	.owner		= THIS_MODULE,
- };
- 
--static u32 phy_berlin_power_down_bits[] = {
--	POWER_DOWN_PHY0,
--	POWER_DOWN_PHY1,
--};
--
- static int phy_berlin_sata_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -212,7 +212,7 @@ static int phy_berlin_sata_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->clk))
- 		return PTR_ERR(priv->clk);
- 
--	priv->nphys = of_get_child_count(dev->of_node);
-+	priv->nphys = of_get_available_child_count(dev->of_node);
- 	if (priv->nphys == 0)
- 		return -ENODEV;
- 
+Regards,
 
----
 
-PoC reproduction (7.4.0-rc2, arm64 QEMU virt, unmodified kernel):
 
-Device tree injection, spliced into the QEMU virt machine DT:
-
-    osc25m: clock-25m { compatible = "fixed-clock"; #clock-cells = <0>;
-        clock-frequency = <25000000>; };
-
-    reserved-memory { #address-cells = <2>; #size-cells = <2>; ranges;
-        phy-regs@7f100000 { no-map; reg = <0x0 0x7f100000 0x0 0x1000>; };
-        ahci-regs@7f110000 { no-map; reg = <0x0 0x7f110000 0x0 0x1000>; }; };
-
-    sata_phy: sata-phy@7f100000 { compatible = "marvell,berlin2q-sata-phy";
-        reg = <0x0 0x7f100000 0x0 0x1000>; clocks = <&osc25m>;
-        #phy-cells = <1>;
-        phy@0 { reg = <0>; };
-        phy@1 { reg = <1>; status = "disabled"; }; };
-
-    sata@7f110000 { compatible = "generic-ahci"; reg = <0x0 0x7f110000 0x0 0x1000>;
-        interrupt-parent = <&gpio0>; interrupts = <5 8>; phys = <&sata_phy 1>; };
-
-phy@1 is disabled but the generic-ahci consumer still points at it via
-phys = <&sata_phy 1>, so xlate() walks a NULL slot.
-
-Trigger:
-
-    modprobe phy-berlin-sata
-    modprobe ahci_platform
-
-Result:
-
-    Unable to handle kernel NULL pointer dereference at virtual address 000000000000000c
-    pc : phy_berlin_sata_phy_xlate+0x30/0x60 [phy_berlin_sata]
-    Call trace: ahci_platform_get_phy then ahci_probe
-
-Note: the PoC was generated with AI assistance and the vulnerability was
-found by static analysis. The device tree is trusted input (a bad DT
-requires root or physical access), so this is not a security fix, but it
-prevents a potential resource leak or system failure on a failed probe or
-an old or malformed DT.
+-- 
+Antonio Quartulli
+OpenVPN Inc.
 
