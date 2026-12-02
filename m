@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235606;
-	b=R4RqY9Sw6ok7MXiVG+bdd3mTYka7rATemXibrDL+2FM4m5MkovZqUQMU1mxX2av6f4WJ
-	 IQnkhjRVtpOcvKtNItoQ4un72NnfJmWtfstRJGUjcy9EMBrDGif8RHS343LodcU/j9KEw
-	 775kBq1v0IUzS1g9+HRN+tLssb7bOhVkeO7Dp9d6HL0HpveT8J0AebPkVpb06jpP1st5U
-	 U3xqD+2rLpCtDAcnd1zNJPmKLLEPDFLQmN3lyJyFYKP04ItpG6GLGUVmBXtgNaQuXde54
-	 yyPkBowZJE2lUw42NopUL/LptguKOjyLc+9kk26QORq2o7jTdDi/CUZPjpnIeG4zFJg==
+	t=1796235614;
+	b=VWr/4z6ruvOzjHfFSqU39BYtzfWCYjbr281TTo9pZaD8nbLRLLJf0uE2P+dX3flqIbDy
+	 8xQ9SuOU4pELqlsQfSIIhRU2Np0gk+y9x6wNmCM7rM93QMacL3PIOMWGDGZVLkMoU6lY3
+	 x9NEZ5HBlYjYahN5ShgCOa4L5O+ZFZJfgAWtoDVz+iEj1o3aGuIQFzv9PF7MeAsIpqtCV
+	 h3OL0WTkm7RxktD9WG3759Pgd6JvS3kiA1kgK5pVcNcvWoOYe08S4Olvanw/lnb6OOhRb
+	 K8SjfHf9yn+y7bvMVZc0go2r5qqoNWzqbE/79rl3npLr/b74wGmAnmi5USWbeuR+8Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ujAS+9tWUfev9ULs8FODNXZLC00UbStqiVwRrqw5vs8=;
-	b=rJDhxY6E6kFHJDo6FX/IdpPqXF3xyhvMfDN5amd7hS+lek96N4JuKNSfFUlikYyD2Jdx
-	 abmlgntMdn/Vs6y/mAxD0IC3trIdZjKn/ftEzSNwuoWoJ+BtoD0gy5pzImfQ8MQG8Ztz8
-	 H8tf0oTJA/cednj37VCidWOmxC9kMUU4IWrJ2OwuY60TTqtPqm6pxR2Wdfi+PtgCvz/y3
-	 zS8Fo9owuFU2HdHl/GZlLUh+m9Rd9yHteTnb0EtOvR/kI24hIg9qOkOGi+I1Cr548Smg2
-	 OFJQcGBRa+I2TMMTE+djcCWJmkBhxa8gI6QnSifhUZt4BTrm3DL1e/Qx8NLiLQobfSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235614;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=o7wayXSirfkL508dsv7GMuRiFHt3QNhkq1Cd1Dm9go0=;
+	b=FZLOjQQUJ0hEYcamyQJpF6nP/oHP4XDIGudLfThF6NEdv6DNjoYJsdd9ghHZHUYQTlg+
+	 Pi/rUrFVtQVlFamU+fZ5q9Q5TkKv0KOwRmeG0WBNB2hO8ChHHl20fc6W4kr+2iJxRO7uQ
+	 xZjgnc1ulg7vH1tF9ZZxES3I6ws+ZnhZop8IRFyMPCodx4gQ88ZhiH3bSZjUJ3vGL4IlF
+	 rS8wRGJpl4qCrohgfFga7msg3lm4ARfKkR8SI61bPgBxMIno60evzCc97uH5TDOzQ4yrW
+	 vtkegUzue2dkGqYFvnO7qkh0wliDlHQSer+I+Jk4SgLqCX8A+SW8RtulifFR/zvJbFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPlYO1B0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSYoeX6H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A38606A322;
-	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F213B606A33E;
+	Wed,  2 Dec 2026 18:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPlYO1B0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6391F00893;
-	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSYoeX6H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8C241F0089A;
+	Wed,  2 Dec 2026 18:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235606;
-	bh=ujAS+9tWUfev9ULs8FODNXZLC00UbStqiVwRrqw5vs8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kPlYO1B0o8oylaF/ro95jFDphIvxfgRdsnXU/Cs0/Cy76P6l1AtTcLqPMLHN093rL
-	 71rIKa9d9CO0rnjoZcW3KaenhaUK//2bX4t+O9mfOU7vVLBV8ae+vvzXEUFNoGvoM2
-	 2obibYap33WkZE2lwLHd67pZXjvuMbQAuPw5IEp3bbYnDS3hRf9ancbZHa+S/NPio7
-	 g3EbZpHHXwv+P5cmQczYyeFzkUjWYTQXGENyeWavBta0i/XQKpKZ04mRXiU7jYkP7W
-	 WSQi6/vxCt/Eq45loXc5RSaSvNSwQXjW3wyL5vr9WV8feIs1D08cxxRfXMhwp9RWp9
-	 bbvpOKDyD1ZNA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347433808236;
-	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796235613;
+	bh=o7wayXSirfkL508dsv7GMuRiFHt3QNhkq1Cd1Dm9go0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=YSYoeX6HyoSIMg25XTAdiJRFaVaD9A+8YBp7d/hHYtKVT1Aq/WWl1c42hfkjRdF33
+	 f0ZRUurFWsgZB3XU8lxBlbA5CHb3KwrOEpF9u9DRERjmuPcTgWJuBJOwL+n/xOWGju
+	 qF50SPjydoxqCttCnQWUX3hHyN6pIcryaHTJWEtt3cepFRT1e4+gw8wMUUzZMDrZFA
+	 XarBOgJA78rXkibj9KoyMQtgH4PEyylmU6syWawZe1sTdh+RNlnBZi/7tc8aCYZYHw
+	 Nygx0BXXoEQwJMcBReoKVchqdVEC5UDbbOwsBgmzYWua/Ni+kV5k9vC/nRS45B2J2H
+	 RxO7QO0/H+mYQ==
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Date: Wed, 02 Dec 2026 20:20:06 +0200
+Subject: [PATCH 1/4] userfaultfd: write-lock the VMA before clearing its
+ uffd state
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,41 +53,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tools: ynl: reject missing regen path argument
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179623560500.2114100.11152965995839062782.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 18:20:05 +0000
-References: <20261125070354.18200-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261125070354.18200-1-zhiqizhangg@gmail.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: donald.hunter@gmail.com, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-fixes-uffd-sashiko-v1-1-a6f5a874334a@kernel.org>
+References: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
+In-Reply-To: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+ Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.16.1-dev
 
-Hello:
+UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
+check that the VMA is registered with a userfaultfd, but not that it is
+registered with the userfaultfd that issued the operation.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
+state of its VMAs without write-locking them. Another userfaultfd of the
+same mm can then install a write-protected PTE in a part of the VMA that
+userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
+after the VMA is unregistered, and a later write fault makes it writable
+with the uffd bit still set.
 
-On Wed, 25 Nov 2026 15:03:54 +0800 you wrote:
-> ynl-regen.sh expects -p to be followed by a path.  If -p is
-> passed without an argument, $2 is empty and shift 2 fails without
-> consuming $1.  The option parser then keeps looping on -p until
-> the caller kills the script.
-> 
-> I found the issue by manual code inspection and validated it with:
-> 
-> [...]
+  close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
 
-Here is the summary with links:
-  - [net] tools: ynl: reject missing regen path argument
-    https://git.kernel.org/netdev/net-next/c/c63b67b946fc
+  userfaultfd_release_all()
+    mmap_write_lock()
+    userfaultfd_clear_vma()
+      userfaultfd_clear_ptes()
+        change_protection()
+          // walks past addr
+                                      lock_vma_under_rcu()
+                                      validate_dst_vma()
+                                      // installs PTE with the uffd bit
+                                      // at addr
+                                      vma_end_read()
+      userfaultfd_reset_ctx()
+        vma_start_write()
+    mmap_write_unlock()
 
-You are awesome, thank you!
+  write fault at addr
+    do_wp_page()
+      // the PTE becomes writable with the uffd bit set
+
+UFFDIO_UNREGISTER is not affected since
+commit 35f7ecd55ce7 ("mm/userfaultfd: write-lock the VMA before waking
+waiters when unregistering").
+
+Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b4
+Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-protected ones")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+---
+ mm/userfaultfd.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 65f7399e79b65..772adff8883d3 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -2216,6 +2216,9 @@ static void userfaultfd_clear_ptes(struct vm_area_struct *vma,
+ 	if (!userfaultfd_protected(vma))
+ 		return;
+ 
++	/* keep uffd operations under the per-VMA lock away from the walk */
++	vma_start_write(vma);
++
+ 	if (userfaultfd_wp(vma))
+ 		mm_cp_flags |= MM_CP_UFFD_WP_RESOLVE;
+ 	if (userfaultfd_rwp(vma))
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
