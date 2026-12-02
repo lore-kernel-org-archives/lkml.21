@@ -1,113 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205669;
-	b=M6SwBqMbr7cZYEwdJs+FLzPBsGNj5+P1tM6bZXxd5IF/0JDlrEmA+Hy8Cm4QKWfLTg9u
-	 Ud6IwwTgDMyBDPPvdXTcA+6T3krI6VOT4itzejaqgEHdzKUPqydqdNF6YlgTaWXCtsS7w
-	 wxlysmwF4Tfl4VPwqohXG9y/JXu/3vLqdUwNO3Hm72hBzhr6GDOiPRbsjfyQB/AKVJ9aG
-	 okTeyMvIkrtq2zqr095OyVDbCmax75uKTqCwvoY3YLydAIwdB3ct1YRakZBlNptOKflBa
-	 6iKTHKRdqOU9mMuY7tbd/kdWxMZxcXt/pBbqBDJsAeSZOe8Ly8NTovt13jjqzrUeXbg==
+	t=1796205671;
+	b=TiBOWIaiMAYRkneJ/JKIvNvcr35pke4FWT5kf56Epgxd5wt9bcS7ids+rBAp1LrZrgD6
+	 lo3FB7Z3ZwIsS1bfPRpVvY0I+WB4s3oRKfefkqsVgWn8ZrXR+U8359lGdmvFRpXK8MNQs
+	 xQfkm4ZWKf3P/Ip1kcxqMkldoVJWxb5EJVFQeEcv1cUMkTWGpHDDvxJTH/04bmM5Lvmio
+	 9vsX+y3n+61aSFVjjuPM9urQC9G7x6hYP6+8Urj/MWWg3EIco5pvEUO+Au1sWEjMTDxsB
+	 4wBbVobFu9P763Zazs2iNrHLd/n07/ixpI1SnFoj4nOk4OBtoDPbeu9Sg4f3IbRM3rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205671;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=laZDowSIg7Uot8mV3L36S9+dlW+OUpw0iPCIf7Hfh2s=;
-	b=ozsnqLYdQF87dB3sIf6lpoRlAKEevUdiZIpmd7indAq1AiIkO/G/vIMHrHseTw1o7M09
-	 lDwWIL3JOBxPBR1mMKUOm9wDlcss4LNwr2yDbrSdgVPIkHiIBdM6sZ3a5qEgvYoHg5KkL
-	 hzBOHNCr1CARmGPzJMX2Uvq2K6IhkSojVtWjhTqqCpHrYVBlEiAq2qqY3eMeEspuGBfKI
-	 BJcJhcrdAB26icQAOeazAmexFlOzX5NoN8bKS5TUQHJw26vvqqSs22fYvTaS+iraQHeNZ
-	 nbAxy6QSeBVD4Dv1S6uWbSQORi9N2iaLAgbzXxZ6i36HvWgC/X1jg63ScvAIZ2Qxpzw==
+	bh=XvelRABI2BvT2f1ph6pb1a6jTW1hL1w4CWfyNmAaEsw=;
+	b=3L6jIZbiHQRul4naH65CsBJGTPInA+n8BUV8X4jmV2Uti27OO+cbt6I3qAbMicEFZQ8k
+	 9qNdhvE25q7z9K6Mxxg8+4nksMUcFKju94N10ZM2QNNKtGzJLsbSI7Ezs22vQZ3Ccbqnq
+	 wXxCUAY13Glx6IUrarOg1vUiqn1tSgkEI+QmkrUJZgP/lKitGvo3cb9McQB2UO5cg3MkI
+	 NHzHlsfYdmmzYf8rCq8krevfIbPmrb7+zBwolJLc5qDA5938NFlZTThrchUt+52yAcblC
+	 fyHjshji5fbMGk33Ypn+YNmG0jV6u2IpaKyBCMP8vsGhyOKldy74eEywjt1GyQnJQ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WABb9APi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jMJFBpcC;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FrSKayJU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ibHFJwE5;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563F2606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563F2606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B188606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B188606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WABb9APi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jMJFBpcC
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pAG5018964
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 10:01:08 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FrSKayJU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ibHFJwE5
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p8Hn3684751
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 10:01:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	laZDowSIg7Uot8mV3L36S9+dlW+OUpw0iPCIf7Hfh2s=; b=WABb9APiuVqIQyaK
-	avlfXFHH6wE9tmjX3vbQshIDpnYg5NFWXUxxIixsrWd11rTBizB2GGkOaUMqfIoM
-	vUiNtjETyOYzOz7B/3s/VeGRkYx45K0nV1rM2IHk0o6Bcn9L9Kiajlcjio/13i18
-	1x5H+x1sRJDQCqsab2cBR73KPUv/OVFsAv+/bgiWb8LTYDdoNQtwAi899/02vXCP
-	vZXVSWoleo2fgyzOV66pfMP0BpbcF5YzuWfAEg70JO0Ke2qZFQZT9+3IaEaddAxk
-	XYfHtlOXQMHVfWdbpFCwEp9yiTbzb+LJ5AnR0n06rIhilFTgSurP5h5Rm0sQlnZt
-	VoxPEg==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0ax3d-1
+	XvelRABI2BvT2f1ph6pb1a6jTW1hL1w4CWfyNmAaEsw=; b=FrSKayJUZDp3dPlU
+	Z0YYekx8LxewOJfzRLWxyMHt6wwxbd4HqgFj2BhCo5MvLpjNV9OoQ7M8+251HX5H
+	rZ1wvKJTw82fiE89c0allZrJLsRvlm+ngCqyZ8cMw9KZKD9c9Reh0TRrXF+45siR
+	RSNyajtnNHD4FrJjq6hadMGNXsiXycmFetkWsBaA6oBFqK6CAzS76ZeMBlLN4p7G
+	Zdk3zzM8WrmbHVvI5a2gWjBjrW1iPD+ZkxEGS0tiOxrCX0+6qhBVkKgwjLsMiZhX
+	TU0iTqEN1SUpbc3b8p5m/2BgnttfWhGE8h3vgEnj5b/XCREqMQaeciVs1AcCTpkM
+	fZSIOQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1b0ab-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:01:07 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9211d51dd37so253397766d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:01:07 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:01:08 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94964828890so134209085a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205667; x=1796810467; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=laZDowSIg7Uot8mV3L36S9+dlW+OUpw0iPCIf7Hfh2s=;
-        b=jMJFBpcCSZVI8vXewkqUNicFMbkCuit39W4v7IntEazCo7hXF4bbGBk5K9M7wa/W4S
-         te9jZ2bk5GenS8xlp/B4E5ahpjwvKaeJqlRT9xU2zfYN29JuXF7n7lSoSf0XiO5ITMtC
-         AqOEqfMj9Ypg/qBu0+YLq/2HoPmo/Y/BGT7F71C58O+yNcimMpWPmmPGGVC9dVzy08+B
-         7g9KM2ufwSwD2GQRW7igX6SzvRw+Y8el3W9VPNmzckhhm9/O+TqCIk5R1bHRLueoC45l
-         /ttyxaFVYhyzE5AO75XmhttWXJQiPSLRtKU9wRS2a9k1ffVKYuIPnXrx+1JztZq3vm7N
-         M9LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205667; x=1796810467;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796205668; x=1796810468; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=laZDowSIg7Uot8mV3L36S9+dlW+OUpw0iPCIf7Hfh2s=;
-        b=UlJMDNsLuzsI6tBMlVENp1+dLvcUj28Y2TN5ODajUK+GoU38hMlF8iffTCcUvDtkdy
-         Fn3MYEJK45wSFyQv3GULLECyRFyAsqAryAfUNEgk+WAWs9KmqQDEVDkgZVIBZXJOicI6
-         uXvjx7fAx6t6nXI6gaiZUSjI4TPAXnC5s8xG+/+U809mZhCGAh6UuW2cZ6GVsOaJIscG
-         IxQEiU7laYdImWKLHFUo4yyMl3Zc/WeLORySC1+OUIA9Wr2uOhMYBGjFGO0LoUjxlxXA
-         JXYXVePgBc9fz8Fn3eNzcPbe5frDpE07CyOdgJVy+yqzcX00nu8dznVcIFSLm1FuomdM
-         YyJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtMJLUVP6HUGiEv/5H7sVsREEeZ5sKVGaxxHitFiFe/8bNpkNu3iz3CkH/WIFsx/TaDNA5lILrkh08rus=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hHbaryt4mq3KXGfFGrLvAb8qzfh4Ovi4l8v7SdogDvQHLdKe4
-	VHU3mBAziI3ZNl8McT3UTTVX30/ZSrMDDsa4yD9MCee3LuKF3j1gNKDYgiv7Iy8k+jQBzCUDDWX
-	SPorC7q9Z5msRZzVJVyBcypoFbWgTLqb3Os1WFBN5prbyWRGWbi5wb0cPI6qqkaAs3Ic=
-X-Gm-Gg: AZFdTZfvdkfItdFhHHzqpKZwnKg6JimqQD+7tsjWA1ZSjUD7MVfi9pOln3kfUV2okrM
-	LWyN8v4DF+nZPHUZfuopLYsCSATkNNzvazIo+pf8phO+xnJY0LF2YGrs0pUqA6DFSNCviyRHnLl
-	A8acd7OIsUvb6Te0rTgqqygWOuYN2VTuwLOhpGnix+eWoLTsD4Qrwicalttj3glrAP8bJplYEG3
-	WgnrGbJdbLJc3akH+yUbnVamTSmbOFzaID06LOetSfR7bf4Mdi7lxmLWZW2vbo6l7Zev6SxDSic
-	2U+TDD+BKbpmxRawXUW93H8jaTWQvm22NYUlrSDq9ILn8H/ZuV0tUXxUIn7ah2wQ4WoYM5ekoGt
-	Vf8ef5kfnFRBI5T+ey2dgSXuP+wdXRGM8PuabRzllvzWWoVzGCX5ZDbOPi1HNZpVmeUvRCx680s
-	7WcVZdtQ1B+boNg8ZoPXelvObnpn364jfenkwRCWKosQ==
-X-Received: by 2002:ad4:5949:0:b0:921:b57:8aa9 with SMTP id 6a1803df08f44-921349df794mr792973546d6.4.1796205666151;
+        bh=XvelRABI2BvT2f1ph6pb1a6jTW1hL1w4CWfyNmAaEsw=;
+        b=ibHFJwE5f4w4mlMfkB97yfPaRJ7+yAP4pwttokOIUS3OIlmu0bf1HvXvRsxdc6vJq9
+         0UdzJlBRlerv+0j55ExrxbTiwSFgGsJa+BY8U5sdBDDL6leecSeBJkmYcAmt90njCR9Z
+         PVTdVsj2mK4oRL+hc9s9YbnlL6MRmhJaIObzi5sHXAA+b4u8DJrom8C3N4T0zcFMxzf+
+         arbxhssrSpaSfw+GZvLZc18AlhUQe0EKUvvT+qGbmwWSQPIJ6MqiuUIiHymZ/VD1UxsO
+         rdhquLx4ZpIXT54DRFQ1njd/5PK8UnffutMZHA/nVMxg/ylzRMfsfa8bIX2MnV7/s2IR
+         Ze/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205668; x=1796810468;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XvelRABI2BvT2f1ph6pb1a6jTW1hL1w4CWfyNmAaEsw=;
+        b=h3o1hAFJbMGI6PmSc32v0n3OFmfCwLr5rNhJMVYH4ZJ5nMC21soS9v+p4X7xTzToLy
+         yfV1/IQnQSbh97M67Sa1wm8ke+aLq/13rNE6ekzcju4Py5CG0fsjDeXq49t5/mc7x2S4
+         n+mS0BIwUUTp68C1wuG6IwiSUoBCP1STzIV+Ym8ITfMMuIwqfLBqQgtIDhAtGywBVRek
+         HUluWGKjDQU2uabKSHDXvbAAZ8lxIL2OeCN2FUym7BFpbdUbno3sAvpd8gYiUUvcRYy4
+         T1VqjIoxwMax51XEz5fxFIRnjUQkB/840AWVrIn5UlrhQ/LkKn1emDa3ifqsYng6bZkR
+         sYPw==
+X-Forwarded-Encrypted: i=1; AL+hErE5ieKS8m5xW52xT51RXOnADbs3GXJDW/m581GccTOH9OlvaRcGpzJJqkZgyLknrHFnp/EWOhAGxn947po=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mVBc7OL4GNG5sUL+6UI0A5jKhCMnazVmi6WD3c78PawW7Dvjv
+	R93fTUZGAbh5PGAjXDKM6Wiyhnx3wQ/fnNyeJmF6X7YI4pOflXsct7W26lM8oq2MBenywVjP9Fz
+	eeWiHR92EQ/pS6OiB3Yuv+FLUBb0bYYECOG4rupLebauxVpJnabdRDlMkIjuWtEVuPQ8=
+X-Gm-Gg: AZFdTZc7LN3DJeqhReAj3FzaSbHGZHjAt/dJ3wVsGyL2JTibGNCTos76nSl69lUp7pG
+	ln3krvPiRSGOucw86bA7JyIq8FR9kWuifGXNfBTiK+ynp7LGAsz1qsLrpOZMSqZp50V+WorivbG
+	j1K0T+IG8zJ0j17XWpqzl169r+O8dUVl3vY4/HFyBF3JHx1E+/0N/U/C/omEBcqSnpSo5MGUQ2u
+	jXPYOspLF95WkTObPKza9R4GVgcYjAHNCjDURTgCdiLSUAdrLUoc5L11GaAP2ranGFPVkuwhDMr
+	4OUhI/yOc6w77Vco6a23cpFCaU148DDAgT+v4c/dWXyVwyMZDIl7UXu0AdbRnUeqvMS9zJwSCap
+	yhw0bVWvFo5N9Yl0tKzkZrDNUA1TYUd0+otINgbF1D12V5e93HAy9vGjgL7RTDkyv3PmyTw==
+X-Received: by 2002:a05:620a:6e92:20b0:94a:5607:e1b1 with SMTP id af79cd13be357-94a5607ebabmr853738285a.0.1796205667937;
+        Wed, 02 Dec 2026 02:01:07 -0800 (PST)
+X-Received: by 2002:a05:620a:6e92:20b0:94a:5607:e1b1 with SMTP id af79cd13be357-94a5607ebabmr853734085a.0.1796205667481;
+        Wed, 02 Dec 2026 02:01:07 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e355easm15613532a12.3.2026.12.02.02.01.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
         Wed, 02 Dec 2026 02:01:06 -0800 (PST)
-X-Received: by 2002:ad4:5949:0:b0:921:b57:8aa9 with SMTP id 6a1803df08f44-921349df794mr792972756d6.4.1796205665458;
-        Wed, 02 Dec 2026 02:01:05 -0800 (PST)
-Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.00.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:01:04 -0800 (PST)
-From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 17:59:40 +0800
-Subject: [PATCH v8 08/23] media: qcom: camss: csid: Scale the clocks with
- the CSI-2 link rate
+Message-ID: <c5fda292-b297-40a2-b601-565b18fd1cf1@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 11:01:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,374 +115,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-8-a07210023c55@oss.qualcomm.com>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-To: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] arm64: dts: qcom: hamoa-iot-evk: Add camera 3.3V
+ regulator and CAM1 pinctrl
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
         Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=10150;
- i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=4aUrG0+JpI6BIukdQzLi1mLZfCgkujsMQSa10AI9cvw=;
- b=SoULkPQRt5QV/W+/Yx9JzAl8H0Rzy0kgWLCqbP8jyK1kzTYkynOc9V784b2jX5sogYFpKRM5I
- fSzJRoTi1UvDjEvSuhmLni+vAaOMDM/2A5rQEM752K+u1ckmqoj4FtX
-X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
- pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX4ampThAHpYMK
- phNGjdnMVfjASeu3WiMHIJPYrpyhAih0wGzM2bErKhMhP2JnJogqTD0aQUxvLLbrHaPuE9NnQ8P
- rSeUVlFvcUXFxcsm7vLjvEz0921+RmsUu0dA5+y/xCGkNuiqW6XpsRr4DmgVeJnJVjKxFv2m7RZ
- hGnrWZTsxtM98lcdCNuGV3tN6fxedlMVfkRA9qnK0UgA9D0eP6PlY/yPnvaa0LtwysN3gmVq3IR
- EyNJ4/IPs4Y0oGcJ2uJWWXHg3ysxktXsCAzr4k4ooN/J4V9A+Oaz9kpZIFm/8iL8Y+cahtpn77V
- W0AUDQ1RnfwEQyyylUQC0/FMtrAfElGEC6r8EOT9qEmNCPlu+gFwf59MUKi1MtkoDHPaf5YlF3A
- 2uWQvgW8jRF948sS0YaXDSDQozP59391t8j7PNumcY+zo9vrkrmtTpsuloWNhsKJimq7eyKZgrx
- dk7tG6NHm0ZJFvz25Gw==
-X-Proofpoint-GUID: _RpVYDr0R7HpCwJzNNCJk8nbc0LhaWON
-X-Proofpoint-ORIG-GUID: _RpVYDr0R7HpCwJzNNCJk8nbc0LhaWON
-X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0fec63 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Bryan O'Donoghue <bod@kernel.org>
+References: <20261201-hamoa_evk-v3-0-d3dba76b3267@oss.qualcomm.com>
+ <20261201-hamoa_evk-v3-2-d3dba76b3267@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201-hamoa_evk-v3-2-d3dba76b3267@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: 9THBDxhuFKiaacpkMglwhANvQTFNnyDn
+X-Proofpoint-ORIG-GUID: 9THBDxhuFKiaacpkMglwhANvQTFNnyDn
+X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fec64 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=1mbsq_4py20XrWrvqusA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX/Ow2Yo5I4rjY
- spnNgkCT4fYe/bJ2z1xCFKHNRjWCZbYt/gJfQvGrvhTSaB0xOT0vTKS2bPrvNHwsU/n8VWyr3eG
- 0CrycHmaj+xNdo67BOgbf9AniK9eZ9Y=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=LXIqEMSSS5GdpMzRHhgA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXyzPCmD5Mmbwz
+ Gdi0MkuCLwP67NNmBbFxlCxnZDAfeNI5AZVkjZO7bk2vYsfqgcFQ1PSXtxJSYJm6USXJnVPzQV/
+ 28Zh0x6uEJyAL/lgjHWGnKegucIUI/aTMLacXS2asuB5L+BdE5foQ3wBLB08ePO8sUlXDg9ZlrT
+ q0HYVMrfmKYJfNoLIdZ6E7suP47tJT6pB7p0VHgsGkynREayHG1C1ttw2A1wCu2EYAHheRZ2sTX
+ m+TE0fnwOaRuZZolUIDPX5iV4Wg1GRJSzkrohILPIzjasCcgMy58oKzC7ifNrTFk9+fBWucz9Dp
+ 9ZSetKXQm4EYaFOoVFo4OYjLbGdAxFznRBODV5+16X8rtRzi5/Xw+wPIpLnH+nQp+ZtEOY21Zhk
+ UOr9aBrRNZ0gVBP0ZTr0pfuAmH9scLKiCtg5kATXnNHndLunxgrsAy5ThMUgdRi0qkUUuc1VFiA
+ QqTXi7s7ZDb2Ks3Osfg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX5OV7ILq5dDhH
+ iv2EGCcHW+FzIbkd2id7eIoxawqr2mpQynOxmD3tVz7v+XaUhowSABKW4RqbEjY4M0T+nV1odPH
+ 6shZj1bowccFbhW0EO4iAK8vr/4rwwg=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
 
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On 12/1/26 4:26 AM, Wenmeng Liu wrote:
+> The Hamoa IoT EVK provides a 3.3V supply for the CAM1 connector, switched
+> by TLMM GPIO19. Describe it as a fixed regulator together with its enable
+> pin state, and add the CAM1 MCLK and reset pin states, so that camera
+> module overlays can reference them.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
 
-Only the gen1 "csiN" clocks are scaled with the link rate of the sensor,
-the CSID core and CSIPHY receive clocks of all the other SoCs are set to
-the first rate of the resource table. A SoC can therefore only be
-described for one sensor bandwidth: the lowest rate first breaks fast
-sensors, the highest one burns power with the slow ones.
+[...]
 
-Compute the minimum rate from the link frequency for all generations.
-The CSIPHY passes each D-PHY lane to the CSID over an 8 bit wide
-interface clocked by the receive clock, so that clock has to run at the
-per lane bit rate divided by 8, which is link_freq / 4. The core clock
-must not be slower, hence the same minimum for it and the cap of the
-receive clock at the core rate. The clocks are matched by suffix and
-voted for with clk_set_rate_range(), as the CSIDs of the recent SoCs
-share them.
+> @@ -1249,6 +1264,29 @@ right_tweeter: speaker@0,1 {
+>  };
+>  
+>  &tlmm {
+> +	cam1_default: cam1-default-state {
+> +		mclk-pins {
+> +			pins = "gpio97";
+> +			function = "cam_mclk";
+> +			drive-strength = <16>;
+> +			bias-disable;
+> +		};
 
-Up to 1.8 Gbps/lane the selected rates are unchanged on every supported
-SoC.
+This definition belongs in the SoC DTSI, vide 
 
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
----
- drivers/media/platform/qcom/camss/camss-csid.c | 212 ++++++++++++++++++++-----
- 1 file changed, 170 insertions(+), 42 deletions(-)
+fd3850cde71f ("arm64: dts: qcom: talos: Add camera MCLK pinctrl")
 
-diff --git a/drivers/media/platform/qcom/camss/camss-csid.c b/drivers/media/platform/qcom/camss/camss-csid.c
-index e8ecac3505b7789f84ecc233ebe62457b6690ff1..15bde95bea0788a307d2769a1ee780314a6b7b10 100644
---- a/drivers/media/platform/qcom/camss/camss-csid.c
-+++ b/drivers/media/platform/qcom/camss/camss-csid.c
-@@ -16,6 +16,7 @@
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/string.h>
- #include <media/media-entity.h>
- #include <media/mipi-csi2.h>
- #include <media/v4l2-device.h>
-@@ -532,72 +533,197 @@ const struct csid_format_info *csid_get_fmt_entry(const struct csid_format_info
- 	return &formats[0];
- }
- 
-+/* Match the core clock of the CSID */
-+static bool csid_match_core_clock_name(struct camss_clock *clock)
-+{
-+	/* "csid", "vfe0_csid", "vfe_lite_csid", ... */
-+	if (strends(clock->name, "csid"))
-+		return true;
-+
-+	/* Named after the CSI port on the SoCs with a gen1 CSID */
-+	return !strcmp(clock->name, "csi0") || !strcmp(clock->name, "csi1") ||
-+	       !strcmp(clock->name, "csi2") || !strcmp(clock->name, "csi3");
-+}
-+
-+/* Match the clock of the CSIPHY to CSID interface */
-+static bool csid_match_phy_rx_clock_name(struct camss_clock *clock)
-+{
-+	/* "csiphy_rx", "csid_csiphy_rx", "vfe0_cphy_rx", ... */
-+	return strends(clock->name, "phy_rx");
-+}
-+
-+/* Match a clock whose rate depends on the CSI-2 link rate */
-+static bool csid_match_scaled_clock_name(struct camss_clock *clock)
-+{
-+	return csid_match_core_clock_name(clock) ||
-+	       csid_match_phy_rx_clock_name(clock);
-+}
-+
- /*
-- * csid_set_clock_rates - Calculate and set clock rates on CSID module
-- * @csiphy: CSID device
-+ * csid_get_min_clock_rate - Get the rate the CSI-2 link requires
-+ * @csid: CSID device
-+ *
-+ * The CSIPHY deserialises every D-PHY data lane into bytes and passes them to
-+ * the CSID over an interface which is, as per the CSID HPG, 8 bits wide per
-+ * lane and clocked by the CSIPHY receive clock. That clock has to run at the
-+ * per lane bit rate divided by 8 at the very least. The link frequency is the
-+ * DDR clock of the link, i.e. half the per lane bit rate, which makes the
-+ * minimum rate link_freq / 4.
-+ *
-+ * Qualcomm recommends clocking the CSID core at least as fast as the CSIPHY
-+ * receive clock feeding it, so the same minimum applies to the core clock.
-+ *
-+ * C-PHY maps 16 bits onto 7 symbols and needs a different ratio, but CAMSS
-+ * does not support it so far.
-+ *
-+ * Return the minimum rate in Hz, clock margin included, or 0 if the link
-+ * frequency of the sensor is not known
-  */
--static int csid_set_clock_rates(struct csid_device *csid)
-+static u64 csid_get_min_clock_rate(struct csid_device *csid)
- {
--	struct device *dev = csid->camss->dev;
- 	const struct csid_format_info *fmt;
- 	s64 link_freq;
--	int i, j;
--	int ret;
-+	u64 min_rate;
- 
- 	fmt = csid_get_fmt_entry(csid->res->formats->formats, csid->res->formats->nformats,
--				 csid->fmt[MSM_CSIPHY_PAD_SINK].code);
-+				 csid->fmt[MSM_CSID_PAD_SINK].code);
- 	link_freq = camss_get_link_freq(&csid->subdev.entity, fmt->bpp,
- 					csid->phy.lane_cnt);
- 	if (link_freq < 0)
--		link_freq = 0;
-+		return 0;
-+
-+	min_rate = link_freq / 4;
-+	camss_add_clock_margin(&min_rate);
-+
-+	return min_rate;
-+}
-+
-+/* Get the lowest level of a clock above min_rate, or -EINVAL if there is none */
-+static int csid_find_clock_level(struct camss_clock *clock, u64 min_rate)
-+{
-+	int i;
-+
-+	/* Play safe with the highest level if the link rate is not known */
-+	if (!min_rate)
-+		return clock->nfreqs - 1;
-+
-+	for (i = 0; i < clock->nfreqs; i++)
-+		if (clock->freq[i] > min_rate)
-+			return i;
-+
-+	return -EINVAL;
-+}
-+
-+/* Lower a level down to max_rate, but never below what min_rate needs */
-+static int csid_cap_clock_level(struct camss_clock *clock, int level,
-+				u64 min_rate, u64 max_rate)
-+{
-+	while (level > 0 && clock->freq[level] > max_rate &&
-+	       clock->freq[level - 1] > min_rate)
-+		level--;
-+
-+	return level;
-+}
-+
-+/*
-+ * csid_set_clock_rates - Calculate and set clock rates on CSID module
-+ * @csid: CSID device
-+ */
-+static int csid_set_clock_rates(struct csid_device *csid)
-+{
-+	struct device *dev = csid->camss->dev;
-+	u64 min_rate = csid_get_min_clock_rate(csid);
-+	u64 core_rate = 0;
-+	int i, j;
-+	int ret;
-+
-+	/*
-+	 * Settle the rate of the core clock first, as the receive clock must
-+	 * not outrun it and the clocks are not listed in a fixed order.
-+	 */
- 
- 	for (i = 0; i < csid->nclocks; i++) {
- 		struct camss_clock *clock = &csid->clock[i];
- 
--		if (!strcmp(clock->name, "csi0") ||
--		    !strcmp(clock->name, "csi1") ||
--		    !strcmp(clock->name, "csi2") ||
--		    !strcmp(clock->name, "csi3")) {
--			u64 min_rate = link_freq / 4;
--			long rate;
-+		if (!clock->nfreqs || !csid_match_core_clock_name(clock))
-+			continue;
- 
--			camss_add_clock_margin(&min_rate);
-+		j = csid_find_clock_level(clock, min_rate);
-+		if (j < 0) {
-+			dev_err(dev, "Link rate is too high for the %s clock\n",
-+				clock->name);
-+			return j;
-+		}
- 
--			for (j = 0; j < clock->nfreqs; j++)
--				if (min_rate < clock->freq[j])
--					break;
-+		core_rate = max_t(u64, core_rate, clock->freq[j]);
-+	}
- 
--			if (j == clock->nfreqs) {
--				dev_err(dev,
--					"Pixel clock is too high for CSID\n");
--				return -EINVAL;
--			}
-+	for (i = 0; i < csid->nclocks; i++) {
-+		struct camss_clock *clock = &csid->clock[i];
- 
--			/* if sensor pixel clock is not available */
--			/* set highest possible CSID clock rate */
--			if (min_rate == 0)
--				j = clock->nfreqs - 1;
-+		if (!clock->nfreqs)
-+			continue;
- 
--			rate = clk_round_rate(clock->clk, clock->freq[j]);
--			if (rate < 0) {
--				dev_err(dev, "clk round rate failed: %ld\n",
--					rate);
--				return -EINVAL;
--			}
-+		if (!csid_match_scaled_clock_name(clock)) {
-+			/* The remaining clocks run at their lowest level */
- 
--			ret = clk_set_rate(clock->clk, rate);
--			if (ret < 0) {
--				dev_err(dev, "clk set rate failed: %d\n", ret);
--				return ret;
--			}
--		} else if (clock->nfreqs) {
- 			clk_set_rate(clock->clk, clock->freq[0]);
-+			continue;
-+		}
-+
-+		j = csid_find_clock_level(clock, min_rate);
-+		if (j < 0) {
-+			dev_err(dev, "Link rate is too high for the %s clock\n",
-+				clock->name);
-+			return j;
-+		}
-+
-+		/*
-+		 * There is nothing to gain from running the receive clock
-+		 * faster than the core clock, as long as the link rate is
-+		 * still covered.
-+		 */
-+		if (core_rate && csid_match_phy_rx_clock_name(clock))
-+			j = csid_cap_clock_level(clock, j, min_rate, core_rate);
-+
-+		/*
-+		 * Vote for the rate as a minimum, as the clock may be shared
-+		 * with another CSID which needs it to run faster.
-+		 */
-+		ret = clk_set_rate_range(clock->clk, clock->freq[j], ULONG_MAX);
-+		if (ret < 0) {
-+			dev_err(dev, "clk set rate range failed: %d\n", ret);
-+			return ret;
- 		}
- 	}
- 
- 	return 0;
- }
- 
-+/*
-+ * Drop the minimum rates the CSID votes for and take its clocks back to their
-+ * lowest level, or to the lowest level the other users of a shared clock need.
-+ */
-+static void csid_release_clock_rates(struct csid_device *csid)
-+{
-+	int i;
-+
-+	for (i = 0; i < csid->nclocks; i++) {
-+		struct camss_clock *clock = &csid->clock[i];
-+		long rate;
-+
-+		if (!clock->nfreqs || !csid_match_scaled_clock_name(clock))
-+			continue;
-+
-+		clk_drop_range(clock->clk);
-+
-+		/* Round first, so that the rate respects the other votes */
-+		rate = clk_round_rate(clock->clk, clock->freq[0]);
-+		if (rate > 0)
-+			clk_set_rate(clock->clk, rate);
-+	}
-+}
-+
- /*
-  * csid_hw_version - CSID hardware version query
-  * @csid: CSID device
-@@ -705,11 +831,11 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
- 
- 		ret = csid_set_clock_rates(csid);
- 		if (ret < 0)
--			goto err_regulators_disable;
-+			goto err_release_clock_rates;
- 
- 		ret = camss_enable_clocks(csid->nclocks, csid->clock, dev);
- 		if (ret < 0)
--			goto err_regulators_disable;
-+			goto err_release_clock_rates;
- 
- 		csid->phy.need_vc_update = true;
- 
-@@ -723,6 +849,7 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
- 	} else {
- 		disable_irq(csid->irq);
- 		camss_disable_clocks(csid->nclocks, csid->clock);
-+		csid_release_clock_rates(csid);
- 		regulator_bulk_disable(csid->num_supplies,
- 				       csid->supplies);
- 		pm_runtime_put_sync(dev);
-@@ -734,7 +861,8 @@ static int csid_set_power(struct v4l2_subdev *sd, int on)
- err_reset:
- 	disable_irq(csid->irq);
- 	camss_disable_clocks(csid->nclocks, csid->clock);
--err_regulators_disable:
-+err_release_clock_rates:
-+	csid_release_clock_rates(csid);
- 	regulator_bulk_disable(csid->num_supplies, csid->supplies);
- err_pm_put:
- 	pm_runtime_put_sync(dev);
+And please keep the entries sorted by the pin idx
 
--- 
-2.34.1
-
+Konrad
