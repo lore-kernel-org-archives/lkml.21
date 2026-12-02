@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246525;
-	b=xXsLh+oJkty3qxIyAKI+E+NZaxxQyyFCJlULhc1tK5wrICtx7QJSBrDcrgDCNu/m7CLv
-	 TajMUJvSlVALG0YmqBDe2nKQtfyhrWJ4eH5bvCD9fKlNow3VXBGIoSYbEa3i2VuUgx8jg
-	 bdcphyFvSDKuH+CtHlAB1eUcQA/nTRGOoN38wWGEaU75NxbQvXdUvtneq8v2QEVylHB7p
-	 +tR0Hh4oHP4/EninGvgOdgDgi8ccxw6AHoIgQGn8yb1O9FnlIqhiLh6AeAMMZPVLWryZb
-	 Tr5djoj5pNArJXJzK3o2J3ShXqumeq8h3EpWfYrH23XbFIFNG4rMq1BZikhTXqmzLqA==
+	t=1796246572;
+	b=PShCJj69hqrMqmBuWX87yEBYdqY3jFjkz+qFqaxroGsVCiF9iXznN5/ereYnyNcf7Lr0
+	 Ql4s5dIOKRVKD0qJH++DT4+qYGvHrmt7gknetYwfHyJ/bpKJrIb5SrJkuGely2CZl0Q/T
+	 7m22HjqYt71lJWrJQkdR7U/Hu3Fw0N9vZ0nNHbaBRdfL7Y68iGc5Rmdm40g7Iv5dbCUyk
+	 XZjkvZTaT1+p1X9bAhT4BcZchIl0YoM2Jnw47POE7HWS3W9AoOO5glAzD3iU7LC+JvF1m
+	 XDY5VhvBkauWczYWPCyLBckr7QaMTgr8AMenVLf60SXAEyMRTe4lltXyth0Jwbk8VWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246525;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Zrnf6GNBSM/deERw5ax94c8nLmA7Eq+UfINSGju+0Sk=;
-	b=S++8yw3bQ+zZabUPGPLmDLKcH2wQSuvgL8IgugzkEpB4nBnYUaBOyfroLN5dWSP3IWiD
-	 2w0Q2dk7GcVwMM39NzYzCzA7YMctwnPIDgSqLa4sCG3EKbvX+pPJfHevtN+lKbBeYE2xf
-	 L5nLrzw6LjLDsEGQSHzst9LamLc0rc2TaIGmD2X6pjpe7MguiZdQBybzq+HZ/Cu8sTie/
-	 wbCwP2jm5/BiCiXt5hCuPL5mECs6xQktBHxo+loJfIpEkxdSJHuI+WWBBRhWpVpGDnlnQ
-	 JxFxIa+Klxb587iwCL9ODCaZiyt48xAiyJWRka8zFv+Firm5S8JxwS2QuGSnsyUecYg==
+	bh=0yqrcKSdzlCs8nXuVf7us6bMe4eOMwiTbWugotvHCAo=;
+	b=sRD0ML+iu0iwA06/UU2OZU9oLezQecLPuSBRrHqxA/5KenR/l/Ipes96nB5Z7b/seEqC
+	 Lpj6UwU0BTVWaWAblaMVlRYIG6edGoWPxjgkLnXkuKRVLGxJzGq56q1uBQ1sr8Cbe9XMG
+	 9n6967bu5bgbk9wR7uWKAmwhGiYiPVs9sB7e/o6SdoYprBY3ZckwHzS0/el0EkxZi9OaD
+	 kZJntcnlHH2sNqllCDJIYWCu142fN0MCa9sLd7LxkGeWRDqKIbLVnKD+G/eGPGhluvRF9
+	 LwV9KVDlQgBphsOU0wMsTuU2QpvJzSuPE77HI/KaenhMy79prWBCXaSus67dlWVIgDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXJIoYiP;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C8B606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C8B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B67606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:22:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B67606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso73565415e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:22:05 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXJIoYiP
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so9002866f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:22:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796246570; x=1796851370; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0yqrcKSdzlCs8nXuVf7us6bMe4eOMwiTbWugotvHCAo=;
+        b=dXJIoYiPDlN5qI2oOMJoFVNbVMaQPq2HVTTLo+PuNBgPN3cjxsZ01aXOnjbimYtNYZ
+         JLcomv2FEjnyG+0GJQcEWhHJKLx31h+Z3xGtFN8ThrT87NILJNi0gE0FXaHE0xtr00bh
+         IAnw3faOhT/GWTh5QcEbK8EjWupq+GezDWHw7EtevK/WEo/8fk8M3dLfn4aNsyYtOw6V
+         zoo/UHuwUHU7VwNn3B5oHNV6khgqfRHsGdYB2iDDimrTnxVtuPcL0+ZIM4a7FzwDC7Nw
+         rct1tWZJ1QUN5xRJJUYg2g8Bxempbh23qeugD2P5md9N+9teg5o3Jyrycs5p4xD/gNxt
+         9cqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246524; x=1796851324;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zrnf6GNBSM/deERw5ax94c8nLmA7Eq+UfINSGju+0Sk=;
-        b=VaN6HEpHcuI4lFlcsNXgjVeJFj0w9xXnAMZroJ17mCDRGAlsEpqPVTJohi0ClJfQ2q
-         cN1bzvMrbAeXgTTvL6an9qeDFHdjE0EG2lEDoCkuB6MgDRDnIlRaM0oXfGHggZAsbCId
-         c0h2Ak1W+taSawNCDlBn198A4kjMNcND383buw7kWKPTR13vShJBVlXE1vv9WE9wrUug
-         jlfD4CBHumXtiS0hiRKh0A2y3gzV7HacS4EdVwF2409xCCzlTGoNO6hkha/uI1PmXz5z
-         MiLgA/hEyhGiV58ENp2AatUoLDJ1YpT04wU9gJj0gJ3ij71ZSOYco891uvbyLGUtGixl
-         a64Q==
-X-Forwarded-Encrypted: i=1; AL+hErFwm2FloIsWZV0RDqxT1CKLI8Vj3BJJBL5y6gCXkg0te55+NJRyhC+bcLoE9ib2MyJkgBxkN9ndENZDWPU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JSZs7rpU2LjIVmhdvNR3njV0+6tvjTatseLHHYSa3nCt2DlBq
-	VLRyDf9mdh4HMH/x/2J9eXuPpo8jpKo8oMOsWYeQnJdPFaN38xtupFCB
-X-Gm-Gg: AZFdTZehBhtqqxH2wfRxQiPiPoIbx+EueFgqLUmbC88aMybrMEPiGM1kC7zLihDeQtN
-	qsZOUGH4544qArMEf/9HPwZUDgrRbHbShH5zyPl6/4p7ZmAPmFXYvsPvP5OYN/cL6GPkU2OzndX
-	yS6Yfc60Ywz/vHHvkTb80/UbPLNBzcs9J0lzsZIv6pB6iUK0H/K4/oCYFsQ9TGcKxYoKPv5BPPG
-	UJNj7tlWmAiMbQIuIHDbHhsrPO2AY1of72t0p0+zdh30QX06jd0L+Bx7KMztGedKAMRO7I8UmGO
-	SOzVIbQyqHYV0Qs4PVABWAfeLE0dPgtw2PLW5me243y25jeb0nx6D4Pqk+7TN8nrnOUhDP71Ko5
-	57qgHbS5JDoGiYUWUzRrP89qSlDGJ5jXYYmstdumfgKn45kifcPlJVcpkogDrG+2KjOFz+gZo0s
-	lE4b+dDvduB7YfHADNUORMWPZAD8BkmohzfDiT8GbC7zW0pTVzSp45qYUAKFzTdM4Snfjz6pt8A
-	/GsF3DUhizpAw+c0ZCIFkCL1onRyR/E0Y3L1qr+5EvykBkEUv1ktFLQX4xN8J4rN1uy2POmDePy
-	qyzWgiPUj2wgwm2ww0JpJu+1NDPXiKhvP1A8wIjDebo=
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr868159385e9.22.1796246523627;
-        Wed, 02 Dec 2026 13:22:03 -0800 (PST)
-Received: from tiehlicka (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm697611305e9.3.2026.12.02.13.22.02
+        d=1e100.net; s=20260707; t=1796246570; x=1796851370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0yqrcKSdzlCs8nXuVf7us6bMe4eOMwiTbWugotvHCAo=;
+        b=N9ukvLaqCzGrdOhGBD6y/aQgJvE9x3GY1TCn4vk8/r2I0JHDJagV6bnSCpmS57yitS
+         dwc3R0T+zhExFMWCk21rGL+Hv4k4kuJvAl50+hcEtQ85xM1GLNNeHj8+BuLn37U5gcc0
+         +hmgC07g0cx6vrn613mumWhk3wXtHpKb7sJjgZGmIQpAwALS14WHzdCkFj+QlJyfrxaU
+         rlpOsN4g1GBUnKxo7wYEwQML92HWTmJpOELN8wJahZK9dnpWLgVpZoPiypb8PvvGDtXP
+         8iBGZ2BdtCtuJqDHfYlcRQ3qWxz6R+QVzpobOciP9dAKfUVQC+lN/Zfvja8eSeDEsLZl
+         umng==
+X-Gm-Message-State: APuU4Z8fmGTYG6Kqt+WGZwE9e9J44d2TbmJVxYokq0p2BPh0gjcrzD/U
+	kxOUJo6Vvn9BQMpa8BodNKFvCEtjjQpb8zXSqq/2nXr0Xk1Pk5bBZ79B
+X-Gm-Gg: AZFdTZcecRJ5eQ7s7uF+3ANUNov9p/55g2yiab2jiugD4z9i9mTptx12duSnXMhU5x5
+	UhYae1OtJEDggyMlTAPDx8LBBbnjeBG8UsUzeEvNrvSBaAhUe41J4RVBLua8dy91C/vKviZFoMP
+	lPFb1D4A56APP3/EukAMXgXNOBPkrvK+HzBteIl64GBvPROVRqBwkLZ2OKlQhDfLL4g87IIRs26
+	97fTQB2xHYU7pDBGd3YJK1cVgr14EpBM3ddxx5JDlPRUzLe6Z5MPkAf28gGTXLGSVWxphJ1dEA6
+	1rdDvYG7WCxlQUaB2WsnGaOfBKB985qylqMPExfvcnJkk2PWErELUw+hQsgTgwbZStIUbV+v6PS
+	SEP3iTrlwRWDdIXYnQJDR7HrY9YXV/tGEC32xBxIUFOOJbl0NnRnQRVLu90Ci1gEIKN21Qg+t8T
+	C/BExwJpIXmd5OvXU8ciBLRxli1mW38dhMiP8VDBxN9HGtsfwavJUPEDe5OuRiZauhp20DuiUZQ
+	/XG1ihJHa1WwrLOPU9XeiDOs2AaDuWm+9fSeeMhG4bXy+/9Foz10zeSif/YXhIdzlBnkA2vDdRN
+	+/6Hli9GkJ/NrHx+gXHrQ4ZgcOpJDwGoNuFcpKha1pZh8tCYDwHdKK+0XWTgxmflQ+wke/o06N1
+	mlcISOnJPZOnwgvs1zh6QLrcfXnmJwYUF22PO6+Y=
+X-Received: by 2002:a05:6000:29d8:b0:4ce:4963:cbe3 with SMTP id ffacd0b85a97d-4ce4963ce23mr1877108f8f.17.1796246569839;
+        Wed, 02 Dec 2026 13:22:49 -0800 (PST)
+Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b1ebsm78545313f8f.33.2026.12.02.13.22.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:22:03 -0800 (PST)
-From: Michal Hocko <mhocko@kernel.org>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	<linux-mm@kvack.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Chris Mason <mason@kernel.org>
-Subject: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from the oom killer
-Date: Wed,  2 Dec 2026 22:21:47 +0100
-Message-ID: <20261202212147.379270-1-mhocko@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202095450.296675-10-mhocko@kernel.org>
-References: <20261202095450.296675-10-mhocko@kernel.org>
+        Wed, 02 Dec 2026 13:22:49 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+To: alexander.deucher@amd.com,
+	christian.koenig@amd.com,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: linux-kernel@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	Julian Braha <julianbraha@gmail.com>
+Subject: [PATCH] drm/amdgpu: cleanup dead dimgrey_cavefish_reg_init.c
+Date: Wed,  2 Dec 2026 21:22:47 +0000
+Message-ID: <20261202212247.2174902-1-julianbraha@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,86 +103,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Michal Hocko <mhocko@suse.com>
+Commit 0d055f09e121 ("drm/amdgpu: drop navi reg init functions") removed
+several other navi register init files, but seems to have accidentally
+missed this file:
+    drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
 
-OOM victim could have released quite a lot of memory through rcu_call
-path (e.g. page tables). Call rcu_barrier before setting MMF_OOM_SKIP
-on the victim to wait for those to execute before the oom killer is
-allowed to pick another victim.
+It is not referenced in any Makefiles and not included by any other
+C source files, making it dead code. Let's remove it.
 
-Also move MMF_OOM_SKIP in exit_mmap path after page tables are freed
-to capture as much memory as possible to be freed. This is safe from
-the forward progress POV because oom_reaper will run concurrently in
-case the exit path gets stuck. We are going to see less memory freed
-by the oom reaper because it cannot tear down page tables directly
-but that should be acceptable.
-
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
- mm/mmap.c     | 19 ++++++++++---------
- mm/oom_kill.c |  7 +++++++
- 2 files changed, 17 insertions(+), 9 deletions(-)
+ .../amd/amdgpu/dimgrey_cavefish_reg_init.c    | 54 -------------------
+ 1 file changed, 54 deletions(-)
+ delete mode 100644 drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
 
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 4cb18b217048..0b19c720473a 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
- 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
- 	unmap_vmas(&tlb, &unmap);
- 
--	/*
--	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
--	 * killer will only skip this mm if it's already freed all it can.
--	 */
-+	/* Free batched pages during unmap_vmas ASAP for oom victims */
- 	if (mm_is_oom_victim(mm))
- 		tlb_flush_mmu(&tlb);
- 	mmap_read_unlock(mm);
- 
--	/*
--	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
--	 * because the memory has been already unmapped.
--	 */
--	mm_flags_set(MMF_OOM_SKIP, mm);
- 	mmap_write_lock(mm);
- 	unmap.mm_wr_locked = true;
- 	mt_clear_in_rcu(&mm->mm_mt);
-@@ -1334,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
- 	free_pgtables(&tlb, &unmap);
- 	tlb_finish_mmu(&tlb);
- 
-+	/*
-+	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-+	 * killer will only skip this mm if it's already freed all it can.
-+	 */
-+	if (mm_is_oom_victim(mm)) {
-+		rcu_barrier();
-+		mm_flags_set(MMF_OOM_SKIP, mm);
-+	}
-+
- 	/*
- 	 * Walk the list again, actually closing and freeing it, with preemption
- 	 * enabled, without holding any MM locks besides the unreachable
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 6ff1e93ec6e3..e0c2e3e647aa 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -628,6 +628,13 @@ static void oom_reap_task(struct task_struct *tsk)
- done:
- 	tsk->oom_reaper_list = NULL;
- 
-+	/*
-+	 * Make sure that pre-exising call_rcu users will get a chance to
-+	 * free up memory. This might have been exiting task itself as well
-+	 * so call this before we hide the current victim from the oom killer.
-+	 */
-+	rcu_barrier();
-+
- 	/*
- 	 * Hide this mm from OOM killer because it has been either reaped or
- 	 * somebody can't call mmap_write_unlock(mm).
+diff --git a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c b/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+deleted file mode 100644
+index e9f177e9e3cf..000000000000
+--- a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
++++ /dev/null
+@@ -1,54 +0,0 @@
+-/*
+- * Copyright 2020 Advanced Micro Devices, Inc.
+- *
+- * Permission is hereby granted, free of charge, to any person obtaining a
+- * copy of this software and associated documentation files (the "Software"),
+- * to deal in the Software without restriction, including without limitation
+- * the rights to use, copy, modify, merge, publish, distribute, sublicense,
+- * and/or sell copies of the Software, and to permit persons to whom the
+- * Software is furnished to do so, subject to the following conditions:
+- *
+- * The above copyright notice and this permission notice shall be included in
+- * all copies or substantial portions of the Software.
+- *
+- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+- * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
+- * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+- * OTHER DEALINGS IN THE SOFTWARE.
+- *
+- */
+-#include "amdgpu.h"
+-#include "nv.h"
+-
+-#include "soc15_common.h"
+-#include "soc15_hw_ip.h"
+-#include "dimgrey_cavefish_ip_offset.h"
+-
+-int dimgrey_cavefish_reg_base_init(struct amdgpu_device *adev)
+-{
+-	/* HW has more IP blocks,  only initialize the block needed by driver */
+-	uint32_t i;
+-	for (i = 0 ; i < MAX_INSTANCE ; ++i) {
+-		adev->reg_offset[GC_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
+-		adev->reg_offset[HDP_HWIP][i] = (uint32_t *)(&(HDP_BASE.instance[i]));
+-		adev->reg_offset[MMHUB_HWIP][i] = (uint32_t *)(&(MMHUB_BASE.instance[i]));
+-		adev->reg_offset[ATHUB_HWIP][i] = (uint32_t *)(&(ATHUB_BASE.instance[i]));
+-		adev->reg_offset[NBIO_HWIP][i] = (uint32_t *)(&(NBIO_BASE.instance[i]));
+-		adev->reg_offset[MP0_HWIP][i] = (uint32_t *)(&(MP0_BASE.instance[i]));
+-		adev->reg_offset[MP1_HWIP][i] = (uint32_t *)(&(MP1_BASE.instance[i]));
+-		adev->reg_offset[VCN_HWIP][i] = (uint32_t *)(&(VCN0_BASE.instance[i]));
+-		adev->reg_offset[DF_HWIP][i] = (uint32_t *)(&(DF_BASE.instance[i]));
+-		adev->reg_offset[DCE_HWIP][i] = (uint32_t *)(&(DCN_BASE.instance[i]));
+-		adev->reg_offset[OSSSYS_HWIP][i] = (uint32_t *)(&(OSSSYS_BASE.instance[i]));
+-		adev->reg_offset[SDMA0_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
+-		adev->reg_offset[SDMA1_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
+-		adev->reg_offset[SDMA2_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
+-		adev->reg_offset[SDMA3_HWIP][i] = (uint32_t *)(&(GC_BASE.instance[i]));
+-		adev->reg_offset[SMUIO_HWIP][i] = (uint32_t *)(&(SMUIO_BASE.instance[i]));
+-		adev->reg_offset[THM_HWIP][i] = (uint32_t *)(&(THM_BASE.instance[i]));
+-	}
+-	return 0;
+-}
 -- 
-2.56.1
+2.56.0
 
