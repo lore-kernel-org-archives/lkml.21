@@ -1,55 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215997;
-	b=Kg30Vn67be+DGxVHqbXjM8CTVGzYjiYOn5GJT9vhLLzka7Q+tly8xylRzAr7L9hbtrjb
-	 MpageUfvC1J/zamB3fmJfX30i/srqExJg7iljiXzFaq2aXyzMQ2+r270PrdpuHCuC4ymQ
-	 9UKzzmOIacMzp9mEoZfJ6qkQV5vGuleL0gETxAoMNMkV8PdNgDWY+GaoFXSwczTYgg+gL
-	 BOBLqH+pmoqvru9Xo4WaTNGI/T/SrdJ0zI/z2+Bsgm5s6T04g6OpOPot2w4QAcgGqD6JZ
-	 Wh2DZLlO+umo7+0oLo500CAzkXQV64bt23WVVVZv8dWWwoOnCIrN0lKxJHbzNay8/GA==
+	t=1796216005;
+	b=OmWR/Bju7U0bsMuu/ItsOwTn/Wu2Ul+xJu0Fqw2K+2TtC+Ba7EN1dtTWTJR/PbitEPEd
+	 g3/TNv5kKS5pj/vGHc3D+PR/bTgW7RMre/huMpmUrP4WLRsF2zxdduGDN/3P1p+bv92Dq
+	 nTz24yE3CA9QG/UR09jslnBbc6M1B7q7XPUV6cfRzjP11yLIUWQVP2gbyzYxZk0nEOEZT
+	 ZNDfj1uEOl0MK7VhynNFX5ui96Uy3CVmcSwyzS5HOUurWHkSXWuoquUaNCRmv75UfegDB
+	 1TTFxpG+JgWNNh0sM7R+MqBhxdoiaCE8O08dtntsjZHKXY/fCuftcZvJe+T/6n+o3zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215997;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=Qt1klIbCQEuB0ohlqMu9mK/5YUd5bf90fnI8uynVhWMeyS9xyOG2oBfb1PevHm+3vMeV
-	 mu0ONupcwgsO/qjAqqlpnR8EPTYHR5PmlyXV8tXu0t4+gJVKIf9EAXMh1zNykg7/TH3W6
-	 W6xDWWnZVocGp5ucS+FAT896seDQaj9QQjK9zqweACGiTWe/AO0BlecPx1kTBNpaPB0ps
-	 QZCDL6fukHimOXNKFA1GKDLfPLJh9OJYl+M/UU/bmJPQEgRTLM9RA/blzNFkLHYYiy/zO
-	 3VIjNcNfPxORRHb+nAFiaTh8RMf6IiUL2ZwB2cIJOs+t+uq08A97QDZUlZOO5j+jJAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216005;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
+	b=rQTj6x8PsNCevatbTZuiU26zfrbK3ZxUMZ9hqITXyizk0bx+82SbTMsWGx7wUkGzPwnI
+	 5tbYRdtfz+Kv9S0B3ZexC3vO2OIBB3YTlP/bCpO+6eQG1wfR406/GHPhFQ7jVhYpy7a5F
+	 yv94Lr/W3yrodAQXl2M/PduhOM6ClOFR3XMyV65Uqh+9pQI/vadk2F/b8ImxtssU4ZIxe
+	 QJVOQBkcUPkA9V/4s89jKNA3lDN6BTv3yTNo3LU5QxVbT3RaNZRlppjwZaIBSqnAQYw5L
+	 yyD77n+Yi+iikcE+1rn4+oFbCyj3ni0zEYkO4+tDsjxXy6b9T2aNYTjCdAI50DpAlTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoseli.org;
-	spf=pass smtp.mailfrom=yoseli.org;
-	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV;
-	arc=none smtp.remote-ip=217.70.183.193
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QJM106DP;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=axSivD30;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D63A606A322;
-	Wed,  2 Dec 2026 12:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D63A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857FB606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857FB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 2053D3EC10;
-	Wed,  2 Dec 2026 12:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
-	t=1796215988;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=dZ3ywlFVEy3BuYmE6gPOQSDoHkGQKTwbtJEr1Rgh87sfOKULELMajRSRrsYyj5nNz4WR8y
-	QAPDRwPL8Ckk0mBRzmcy8YBd/AZVo6N34kvMO1yBK7VXVFKNqy8bttXkpSOyorlu2WV5un
-	i4XGjtP664BKKdez9WcKsYEsGsMBUFPXpnK16xdhMiHPLdQS7JZgrTf7sdurtK9xGwf6j+
-	27f7bThErpw2NwH5ttXRRK/EOmfTKYcrGAVsN2D33xtbsGLdp/rrlktAG9lnBbXt776fwV
-	w1mmykWaNI82higqAtmsmOgiELu8oXMaVaNbuNMsErXoUfYXZrvjXDU6/WZCSA==
-Message-ID: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
-Date: Wed, 2 Dec 2026 13:53:06 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QJM106DP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=axSivD30
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Btl6e672446
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 12:53:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=; b=QJM106DPKV0DQPwx
+	ibcIhfQ3okcE6W/kUqRUdXpLZIb247cz2Ivu952o4zu5ouE8SOp+CbTYk4Zags/v
+	fc46QX0qjySbh2SPOoBHDb6MgxGM6qRidd/vFBdmFr2nvxWM4M6evYfypcXNUrwp
+	S772ky08IAwc4iDio5d/r3yokW9GcMDVhR00pSotqhcn+08WF1XKROMHoIJz7gw8
+	R1PY8/CdwY7nuD4BERbE5CNFn30aIVGQJtabgMzwboocFZi3YzF2kBUS3IQlzFj2
+	hRfhYo7anxdL/X56GadM+rZdR/+208jTEPlxxpjknzBQgI+9bpsRd/g4pqMUWraP
+	//I+lA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3mf6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:53:23 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso119011665ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:53:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796216003; x=1796820803; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
+        b=axSivD30G9vbmHSfP8SKU08jMYP+5dL5V3DmTKVTDM4bvroouF6yvacFLRcwnLmudJ
+         8uIc0xAlODHVSk2A3rDZTq8YvxV+zaE4uJ7GDbQYSVvUe6qVxxSAUdVZ1BAiVFNt1afk
+         YOwTGomHlYwdkWt+PlGvmwKDuxdvWKTGxjTwwKvGool3PE8ZYb3l9tE+aoKnc3bAM/H1
+         oskrue89QVKj/mNWq7ocfi6YexMFI/v6JQ7u4QWoqkhuWryGhCm3UVmAdy5yQcrjtdJK
+         UdzNRwQopOJZ/7USWtK6LMdTYl5yesTsAVX4tFda8EQjpjVEOrtNfOSUPfB6ZErmNTnE
+         05Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796216003; x=1796820803;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
+        b=0iQ4FjwSMHpAoSnTQiVWQmG+8wkS+21Z9izpNn5s2NYPOFQbzQ4p2TL2MSdzm85xR7
+         GGAaz3qGfeZEcdpDWMYq4ao/lPJjozwSLZa6US8JKvF9+vYN8KTuY4eojm761EqketyV
+         Qp3dmomdzcOTPsoOp2NIQKJhUNif2cBAMXlz9WdGuBRCoEhdP/0Mdrr9sZlmm7tsejXU
+         6eOQvzv1o4tr6XgTn2ijKUfPrW3hK7EMkOiUkd6zqClk4gK75ObqfBrAJDONlAX/MUOn
+         w/XKh+7dmhfdaRFeQ1lPvxGJpvHHmg1G4ibuH0cS0mIoHh/ARVK3wHAd1kZy9RswTERc
+         F1Sg==
+X-Forwarded-Encrypted: i=1; AL+hErH6OG0oC6uXXXwWuzhWM732P16hJuiJkgNIiCVTFBYEpqeBbSXP0TwyJi3FHspMR7hgfumSIEgwn4jwGss=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bkL/GuLRMM6p66YjBzoRXwQrqzf5wLIq1Uq6KytSI3g5taFBI
+	OVlowInsnN1RHx1jbmoVSvcAydtKGFlCY1BSiwj1wxTNHX5PkrafoI+vtY6HmRI/eDkkonxQZ5I
+	Yq1TgktI/vWTvf4z+yqbJmBXIG/sSHbvUYN9obhS1F54dY2BHPiZbE6W4qPT07G2DEvQ=
+X-Gm-Gg: AZFdTZc9tLLUbkW7y3eXilr9TYKWxmu0SjAcnGO7Z+XIIpN1k5PJx8L4TvuwMFJXJa+
+	XsiLUiFXneuvCPgvQYaiwRVtLKcAUBEMrqQroyIFQMlwG47TYBqQVQQO9Kg1EObEi668VGoAKIY
+	LCsftCXELLY0ndWEHmCLRDvMlUATRrZo1zNJZldYhMY3XAVj30IzAOuGc8FVaydfaBgt0SFwaea
+	GRSiFTiZ6sgpNjuPfEGK66HkxqwBF0jyLy7O6SAvPazYDlVVDLzz+DFsGKiIQs2MonNdJXDLO6Y
+	NT3YdRwNmWJQwx8YrB7VRLSPKl8dTHrYi4KAwN7wmyZGAfv+7W464HwK36sXYphZgye48D3xOka
+	DAWG7uLmhgaTNkHXqj8GESczww4bu+Gh3jbgJM3EW6xJv+JF59t+2FDDfExzNBTO6lf+tD898aa
+	w=
+X-Received: by 2002:a17:902:f708:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f03f1ec76fmr406964005ad.25.1796216002596;
+        Wed, 02 Dec 2026 04:53:22 -0800 (PST)
+X-Received: by 2002:a17:902:f708:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f03f1ec76fmr406963745ad.25.1796216002117;
+        Wed, 02 Dec 2026 04:53:22 -0800 (PST)
+Received: from [10.239.97.158] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0dbe86sm201569465ad.32.2026.12.02.04.53.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 04:53:21 -0800 (PST)
+Message-ID: <4693c25b-15ec-4f1e-91ae-d462e78151fd@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 20:53:14 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,97 +117,83 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Content-Language: fr-FR, en-US, en-GB
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Subject: Re: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on
+ WCN6750/6855/7850/QCC2072
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann
+ <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
+        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
+        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+References: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
+ <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
+Content-Language: en-US
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+In-Reply-To: <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-GND-Sasl: jeanmichel.hautbois@yoseli.org
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFPPVYVD+BwFUpsrvYH338QIOCSM1XLbqdudO86j4R8z/PNJqlGS12rapWsMMxVUMkJe5t9sXSzUu8ZZ26tSeYo3ILj5iFBu3VgO8xBH+SVvfir5SbbX/euOR4OLVICeGhwkqQQrsoXXiwfTeftVcXeWIsyV9BBMhWrkpwEvVEkRfJUYkv2qeNI95qwlEdA1jPz2MI0PIoi94ssxscMhgEhuOPIM09k/7L60Cd6Ud+yLZA/kbfsYfhqoEIILWbFcVEPipu61f1LRPYTXqDihIVZ5+ygVR+2m16rZaxvpcY9ihUN97memKBiRlrRzq1K1sofpP8ygPabBWS7h+JgYWIPlbNFXpUNffhkAjYfsO90F507k+tc0+MUXbf5lzcdn+k4BVwDWHUKIf4lxmOQ7KdA3+7fz9idfR+cI/Lq7ptZH+lFIxGRnOCXGtRSWreJgYUZL7G1EtbMabG+82ixVfsrr5iTc4CU+NXDqiMmxfl57IAwHbq/bX33IUNIaDRSq+pgBjpZ1oaN22JakUraiSDoZticBpdoUqs+UMP8lz+HCTzKLEmJOex31cE3MpD03NYp8T6cTEAAzFOnHbxpnN08tq3MaJZQ3jY93QBidqWvd9rU6tUqBunnfxJaM82VMx/6CwKXt9NzK/Erx8Aht/dCP53r6PkwNQWiHdrkOE2mPA
-X-GND-State: clean
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX8xWenEyzJqKT
+ 1Q+SN7yXj8iXcHRXCHtpXunViGPsLAylq8Bkqpbe6RjwDJW6tELUrYbtaVsK1rqruLQfFhODdM8
+ Qh8AQduChoes9KkLIpny+0oiSuWGdyE=
+X-Proofpoint-ORIG-GUID: Z-4l6y73lHfO3fWf5-Uc7iCpCzCtftz_
+X-Proofpoint-GUID: Z-4l6y73lHfO3fWf5-Uc7iCpCzCtftz_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX4x2k9PSqKUcv
+ Y4U3pFssPcnCg13TIE19rhcclBezv/dV8OaDjumfHiuCyfvgDEOWA9IKXkHLl2bDthF0Y3ZxVU1
+ YoFza0tw8XagRy4h7yz/Vhu1MaAUQfjqfZxh4dHcHqjOdH3XTX1rsJIyhjvUhbAmlWVilKMg4x/
+ H636Bv/k3DhgF6pzDRxn1mk1/mZOjr17g4I06s8Tm/uyj2m9I5tGWNpOEQ/baUXiqlY4eD8gl/c
+ wH79rTkA45eni0ob2y7W0O97rtZmyD7RAVYZ7tcV0wjSjwBJbXd9en555Os/X01in8wCy0W3Q/d
+ tXjlIa97XjeV4IhsguHnInF1OClmpUu2WectjzGRB5AhnXUwLCUVSP8TSdfYN4zFjPw6Esz4Og8
+ guiuaAei+nVBURPW/6iiggJw16ncLSESU+F1ZLCag+ulS6Fncl7Qb6WrwAWlUUUf/ALNcDap0n8
+ /pKFIhn1GFgdP2YBnUQ==
+X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1014c3 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=A-N0-C0XlEn8mUo205MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020051
 
-Hi Angelo,
+Hi Konrad
 
-Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
-
-You are right, and I owe you a proper apology. You asked twice and I 
-never answered. I simply did not have the time, which does not excuse 
-leaving you without a word.
-
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
-
-I never doubted it, and I am sorry my previous mail read as a claim on 
-your work. The links were only there for the history. Your ACR window is 
-precisely the piece my attempt was missing.
-
-<snip>
-
-
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days).
-
-
-Please don't withdraw it on my account. You have the hardware, and DMA 
-on ColdFire stays broken upstream until something like your series goes in.
-
-Greg, I would rather see Angelo's series move forward than mine.
-
-For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my 
-v3 so that reviewers only have one version to look at, and once your 
-series is in, I will rebase what is left of it on top.
-
-Thanks for all the work on ColdFire,
-JM
-
-
-> Regards,
-> angelo
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
+On 12/2/2026 7:11 PM, Konrad Dybcio wrote:
+> On 12/2/26 12:09 PM, Shuai Zhang wrote:
+>> The baudrate change command (0xfc48) is written straight to the UART, so
+>> the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
+>> answer it with a Command Complete event. The event arrives while the
+>> first firmware download command is pending and ends up as:
 >>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
+>>    Bluetooth: hci0: unexpected event for opcode 0xfc48
 >>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
+>> Handle these SoCs like WCN3988/WCN3990: drop the event in
+>> qca_recv_event() and wait for it in qca_set_speed().
 >>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
+>> Getting the event also confirms that the controller really switched to
+>> the new baudrate. Without the wait, a mismatch between host and
+>> controller only shows up later as a firmware download timeout.
 >>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
+>> Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
+>> Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+> The tags are suspicious - is Cheng the owner? Or is a
+> co-developed-by missing?
+>
+> Konrad
 
+
+I’ll add the Co-developed-by tag for cheng.
+
+Thanks,
+
+Shuai
+
+>
