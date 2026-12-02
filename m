@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216042;
-	b=gKx/eLSfQgTaAwmOgI9CZPp5MwGF0xjF//+drY8YLSFhY25anud3UD7A90Z1h36mlyc3
-	 2KhTaTPowoVdpJ2oVGXQ2iRmzjyroJfT+KyZjbAfmufLKsZRFjAbFsqaTzOmY7XmXk78j
-	 9LItZiQa3dfIZmZdhmash/w2jvLrRo6lZ/7wahGBf+5vg9pTl0B30uAnju27o0l8BZkOm
-	 4kBNpq6lzwOG2gQ9vAanF9uK2Kz7LkpkJxVopHlXj7qbFvnmEkTn/A54gYMtS+kdBqq1L
-	 gQcQmSgLyTy4EG/lTO5M5TJFjsHXM5KcGI+qhET6fVYM7ZQ+O7mmxUGeGsJPQ/nCNBg==
+	t=1796216045;
+	b=f3BxK6m0EVpGNpwHyPPwiEAwAgBXbKRwao9om52DPGUZ+we4uZcXkX0O8PyXljqZQfqS
+	 omYN0fKMvybFoJRsTX3S8HXP1W5ASHsqgZXv2ObsLyTSy0cDCEdhexQxzAbBBtxH1GFX8
+	 T0iPlVJHsliQGzrMpc8LMnCHWxJoUT3tAu49bkZV5dIhieMn2lj1tOPPL8ej9Fba8fTzX
+	 nJiVEhI+rCd2rRTvUlj5H4CSwHPuwKpXm9HRRYzO0Ksp+eS8lf2dEIHhUxeynGRxR0Nvk
+	 CEMF+L8ie9xDja8QhyayMX9aHLFjWqePgZLFCsGHCc8N/9lOY4pMRkLIP5pyMPKy3kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216042;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TK4nxcCkamBaUvlZPJ788nlY6wPObJdqTLzzXPjiBpk=;
-	b=JmwNYBZd8ZsfXUYBEjWaQgV1cV2z2SEH73lA3X1tm4sklRN3EN1iz/FOBTLxuZ02NRQE
-	 K5pA+jkqqV4+gNLILIlfgayDZyPHUqD3ubBUWyv1JK6rrzOpsmcSITumoSl5Zi+g2m136
-	 5EStU/07Ll/tRd9jmSaBuQ5hxaeKl/3Hl1XxeVZi+qsMc7XOYsf7hBnbbIPAuKrC7j7lq
-	 L5gjHo7rg7dgcqt+RgAWegFSP5xOmk/NjAcmoOwgelmP08i7rD5///UBShcf9cXAwHMG9
-	 faX83c6rIpeo7e4gt9cXZEI48YMp0tmg7nHyAx/4O/52tn4Z0PnnygRDsO4o4ExQFvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216045;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
+	b=3qaRdLb2ADtvoabThFMo9ylApLJwm0H596Els70Jonu3wWKRtHj74YvqQBluIpSaPhBk
+	 OkIhVGcAeEIWk5OQujhmKaPTG+I3OTq/WqHOLDhmNL/LqcC2n1GhzlMyHCLnM4AeutAdM
+	 qGytJcGUo+qGshoXIZh64FHUqJKRobDvETTIPX06/8PemeBecvt29Z70gWETiOUbzdvzV
+	 rr40CSVRAsKE1Ws7MkrRROVssEQiPSHq+6H9iSkBJfCA0qSqEQy3M8Jlj3Ljbuuql9GTr
+	 bZWGjNCq5S7CXXKnUqOidaayGE+lspvHu6L40SbiIEZK54EoSXqpy7+0Qvg0NEwJ9UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1eq1O3Y;
-	arc=none smtp.remote-ip=95.215.58.149
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7A5606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:54:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA7A5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8777B606A323;
+	Wed,  2 Dec 2026 12:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8777B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1eq1O3Y
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9BT4tHR4M5P00OchmJu2/qhVJmj3Cwr4SDyNXoHiPak=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796216039; v=1; x=1796820839;
- b=d1eq1O3YUpbmfcEzAKOvG2ayr0MrOdtL6fodu+hyV+js6mgCx89S8CXG4DopCDJKVMBqb8FV
- TGGexOG6Nq+igo5RmESyvsTKbu4wjTjGyIyWytA8VubH34Q40QWWO49+OsVs3CRC2rU4qEljxn4
- 6vQPwGpZ4p1GE6xRZe1OCrh0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f35b5dee014a2852;
-	Wed, 02 Dec 2026 12:53:59 +0000
-X-Mizu-Trace-ID: f35b5dee014a2852
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <fae11661-69bc-4117-ad85-f1f3f849baaf@linux.dev>
-Date: Wed, 2 Dec 2026 13:53:56 +0100
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HwXIv4p+
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfd486PGQzMllQ;
+	Wed, 02 Dec 2026 13:54:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796216040; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wD/y6WmMKPKSbtEHCA0QI185XNcoeXSgqFS4rGc7tfU=;
+	b=HwXIv4p+OcmxDEn5In9b+kM3W8HAQfj1Bk11A6QkXxZ4wcj3GTzabW5J6PcN5HhaLLeWj4
+	I3luE8Tr0gr17tdaXa+nNDT44mjmOktVs1km1LaatpvvS9z4bh5UQRBGXJVWb7gWoJNc4j
+	gBY8oJ2ePsYPc7BgY7QrW1kJvc3u1JgrVLe8/b5e90hZai2aD/DI+I6EkTKTPuTeSsPzOq
+	vKx0LTbCfTXG7WGba/Ux4EWmKfqGcWFaGF63ZaLHU4d3I/y4LdhCPP3nNm9lcodWgrt3bj
+	CLNl5xGaShVW7El3fCgpz0tnWHx1lxDqREbw3nMjr7U4ZIElzk7ovtBsP9Te9A==
+Message-ID: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
+Subject: Re: [PATCH v4 2/3] drm/sched: Add a
+ drm_sched_job_add_dependency_unwrapped() helper
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
+ <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Date: Wed, 02 Dec 2026 13:53:58 +0100
+In-Reply-To: <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	 <20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,154 +85,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] HID: amd_sfh: accept op_idx acks with sensor_id 13 on ROG
- Flow X16 GV601R
-To: linux-kernel@vger.kernel.org,
- Basavaraj Natikar <basavaraj.natikar@amd.com>
-Cc: linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
- Benjamin Tissoires <bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>,
- "Luke D . Jones" <luke@ljones.dev>, Mateusz Schyboll <dragonn@op.pl>,
- Denis Benato <benato.denis96@gmail.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Akshata MukundShetty <akshata.mukundshetty@amd.com>,
- ratcashdev <developer@ratcash.net>
-References: <20261202125202.6797-1-denis.benato@linux.dev>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261202125202.6797-1-denis.benato@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: ac88e06489544a04de6
+X-MBO-RS-META: xif3keozzherjkouhpt9g5pgdk8ekhp8
 
+On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+>=20
 
-On 12/2/26 13:52, Denis Benato wrote:
-> From: ratcashdev <developer@ratcash.net>
->
-> The MP2 v2 firmware of the ASUS ROG Flow X16 2022 (GV601R) acks
-> ENABLE/DISABLE of the operating-mode sensor (op_idx, 15) with
-> sensor_id 13 in P2C_MSG0:
->
->   start: P2C_MSG0=0x000d0248 status=0 response=4 sub_cmd=2 sensor_id=13
->   stop:  P2C_MSG0=0x000d0258 status=0 response=5 sub_cmd=2 sensor_id=13
->
-> amd_sfh_wait_response_v2() requires sensor_id == sid, so sensor setup
-> at probe stalls for the 10 s ack timeout and op_idx stays
-> SENSOR_DISABLED. The "tabletmode" auxiliary device is then not created
-> and no SW_TABLET_MODE switch is reported.
->
-> Add a DMI quirk with the sensor_id this firmware uses in op_idx acks
-> and match op_idx acks against it.
->
-> Trees without the tabletmode auxiliary device (6.17, 6.18) only have
-> the stall; there the patch needs its context adjusted, as struct
-> amd_mp2_dev has no tm_auxdev and mp2_select_ops() does not set
-> mp2_ver.
->
-> Fixes: 3a807f3ff9ea ("HID: amd_sfh: Enable operating mode")
-> Signed-off-by: Denis Benato <denis.benato@linux.dev>
-> Signed-off-by: ratcashdev <developer@ratcash.net>
-> ---
-> Notes:
+[=E2=80=A6]
 
-Hi all,
+> +/**
+> + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this is=
+ a
+> + * container) and add the resulting fences as job dependencies
+> + * @job: scheduler job to add the dependencies to
+> + * @fence: the dma_fence to add to the list of dependencies.
 
-I am sending this patch on behalf of the user that has created and
-tested it.
+Not entirely true, this is the container containing the dependencies,
+not the actual dependency. Right?
 
-Best regards,
-Denis Benato
+Maybe just call  it "dependencies" or "deps" and below "fence" then
+singular, "dep"?
 
-> Tested on a GV601RM (BIOS GV601RM.500.U4, 10/28/2022) with
-> next-20261201 and v7.3.4, each plus this patch: the 10 s stall in SFH
-> probe is gone, amd_sfh.tabletmode is created and SW_TABLET_MODE toggles
-> correctly when the screen is folded back (libinput disables the
-> keyboard/touchpad, the desktop shows the on-screen keyboard). The
-> switch keeps working across suspend/resume on both kernels. Not tested
-> on GV601RE/GV601RW; they are matched on the assumption that they share
-> the firmware.
->
-> The stall fix was not tested on 6.17/6.18 (no adjusted backport built).
->
-> Questions for Basavaraj:
-> - Is 13 the firmware's own id for the operating-mode sensor on this
->   MP2 generation? This machine's sensor mask (P2C_MSG3 >> 4 = 0x2a409)
->   also sets bit 13, which the driver does not decode. If 13 is the
->   native id, a mapping in the driver may be preferable to a DMI quirk.
-> - Is there a firmware update that fixes the ack instead?
->
-> On the same machine asus-nb-wmi logs "This device has
-> tablet-mode-switch quirk but got ENODEV checking it. This is a bug."
-> (Cc Denis); with this patch SW_TABLET_MODE comes from amd_sfh_tabletmode
-> instead.
->
-> Tool use: the root-cause analysis (a debug build logging P2C_MSG0 after
-> the op_idx commands), the patch and this changelog were drafted with an
-> AI coding assistant (Claude Code). I reviewed the code, ran the debug
-> build and tested the patch on the hardware above.
->
->  drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 ++
->  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 20 ++++++++++++++++++++
->  2 files changed, 22 insertions(+)
->
-> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_common.h b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-> index 4481a5035..eebe46149 100644
-> --- a/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-> @@ -77,6 +77,8 @@ struct amd_mp2_dev {
->  	u8 init_done;
->  	u8 rver;
->  	u8 mp2_ver;
-> +	/* sensor_id the firmware puts in op_idx acks, 0 = op_idx */
-> +	u8 op_ack_sid;
->  	struct auxiliary_device *tm_auxdev;
->  };
->  
-> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> index a0a7cfaa2..84191bb7e 100644
-> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-> @@ -48,6 +48,9 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
->  {
->  	union cmd_response cmd_resp;
->  
-> +	if (sid == op_idx && mp2->op_ack_sid)
-> +		sid = mp2->op_ack_sid;
+> + *
+> + * Note that @fence is consumed in both the success and error cases.
+> + *
+> + * Returns:
+
+same nit, "Return: "
+
+> + * 0 on success, or an error on failing to expand the array.
+> + */
+> +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
+> +					=C2=A0=C2=A0 struct dma_fence *fence)
+> +{
+> +	struct dma_fence *inner_fence;
+> +	int ret;
 > +
->  	/* Get response with status within a max of 10 seconds timeout */
->  	if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
->  				(cmd_resp.response_v2.response == sensor_sts &&
-> @@ -278,8 +281,22 @@ static struct amd_mp2_ops amd_sfh_ops = {
->  	.remove = amd_mp2_pci_remove,
->  };
->  
-> +/* firmware that acks op_idx commands with a different sensor_id */
-> +static const struct dmi_system_id dmi_op_ack_sid_quirks[] = {
-> +	{
-> +		/* ROG Flow X16 2022: GV601RM, GV601RE, GV601RW */
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> +			DMI_MATCH(DMI_BOARD_NAME, "GV601R"),
-> +		},
-> +		.driver_data = (void *)13,
-> +	},
-> +	{ }
-> +};
+> +	dma_fence_unwrap_for_each(inner_fence, fence) {
+> +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence));
+> +		if (ret)
+> +			break;
+> +	}
 > +
->  static void mp2_select_ops(struct amd_mp2_dev *privdata)
->  {
-> +	const struct dmi_system_id *dmi_id;
->  	u8 acs;
->  
->  	privdata->mp2_acs = readl(privdata->mmio + AMD_P2C_MSG3);
-> @@ -289,6 +306,9 @@ static void mp2_select_ops(struct amd_mp2_dev *privdata)
->  	case V2_STATUS:
->  		privdata->mp2_ops = &amd_sfh_ops_v2;
->  		privdata->mp2_ver = MP2_VER_V2;
-> +		dmi_id = dmi_first_match(dmi_op_ack_sid_quirks);
-> +		if (dmi_id)
-> +			privdata->op_ack_sid = (uintptr_t)dmi_id->driver_data;
->  		break;
->  	default:
->  		privdata->mp2_ops = &amd_sfh_ops;
->
-> base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
+> +	dma_fence_put(fence);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped);
+
+
+But makes sense to me.
+
+With the docu:
+
+Reviewed-by: Philipp Stanner <phasta@kernel.org>
