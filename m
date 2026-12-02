@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181357;
-	b=pNKAgANVgreae90tOhbYELnxtdRlAg4Qs5ZFu7igqJnRGgChJrP+S/E8SacweDA0mxbN
-	 n4CwNdT4bg38wPcApCyBUZd1yGsW4M2iLmBxyILNB4DIhQ8vdj+WftgSXNzYrqv4g0CnB
-	 mKokNh4V9vaobtTg8qWQIk2ToSCtw4glVGeg3gALkaBo4X8/Y62jBlZXvxWpDwhasz5D+
-	 q/jd9zBwRoQgwzRZR6IphCgWii7B+Bu4sSYOUD9H0o6UL+5uKp4H3hS/72sI1ThvuDK8v
-	 eaPxO97b5yeSkoghVEdPBfAqD6qyJihyr8DfcHJ8EMD8FYcenUmGcEvZgrOumjAO4CQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796181360;
+	b=5qljimejo32c36SbzES6/9FbwAbcdlR/XvR3kFrUc5iSrIRjEaedtW++ifD1a/HOAA4W
+	 Ga2eMhiP4QULak0Cdk3KSRM5zfUyzmjFdNcEl7TWxQkk68ZcuWQDDMeUwPCyAIneSaz07
+	 xDKTW6tZhPJPRiJND7hIj89O6QPdGuAeIRAWI61GJVUdhVFbwY2iPF8lpy/YuB0g2Frc6
+	 qHn6HtomiFUSyH2EHicPphBlgWthAXv7fJGFVsebouugUZTQdK+28RwHnxe7jWGAxyXv8
+	 /ETF1qqaPfPfrzjJ0hPNFRKIKg5F5O/UdkOoVf83jNkT0Cy0JEH3xr09IPXBd36KVMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181360;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vV53qTfVaOM4If5aCdtu9BT0dAwzQiNdWEGQs1Nx+5Y=;
+	b=No8Nv/FcUZI8Ra24vbKoWt3VJRb7RsmMg7baQ4B690GUicsK4KDDjt8ksO6TKxW3WCem
+	 k7Vw6xp/XBQlo43+zHVZNltwVz88mI5pDwOiE7cnE5kL2HZwBuV4ojNcS8SOiMA4enoJN
+	 uSp9gmX4lBwtZF/t3rdPjmfN4W+Zr9CeYlzeIJ34f77Sn2COTt2kgwi88ItlarcZpj+lk
+	 iXsdEB6whAhl74mz30A3t3fllG32vz9Cu9kYbyG92Va2eqZH+S4v3zkgZt/dsy3I4cqvT
+	 cCttRoKSRt+2IugxXbraHuT97GEFl3DtjeIOThCJgEIFeedAiahZR12/HTXz3qGQVQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMb61Evi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010F0606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMb61Evi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796181359;
+	b=kW4KUdZylKd9pUrzOlWZjO1H2PPFbCm1MM6mzABAK6Ac3cj0AJXSD5q3PjkIqTtzzJZ4
+	 NxDK/FjBlPSX7rPR3d+PiGwpJ2y45HmijDZ76ziqqjoDL9pIg6OJE02uMc29jQI34k/Eq
+	 NlelbOzZfTIbzfGBzMbnHCmuCenW0R4Yw+a5NdtiiUz8a0bzOwpms0UqFMPRIsaPKBVcL
+	 2mnORwg/JEew4ECCZ9YOvAkdVxKUQG0Ld4kvZNp3BVaJmvEc0CniOrzCu30ObXs69LgsX
+	 7yf1tdwDUJLqeswvkDuCtkBrS86BcxacP2Ld14s7Du1V6DhUqI+oE4J+KrVUvTxIWHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796181359;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=6Hu6G/MiT9rmjf7uqlqXgfKG0RHqlFrvfMYIIZ3YWgE=;
-	b=1c8SWCxBfEGCLeBUkBPpLTtU45/5GGYFFK8DN9IjTvzwxKSZwSiC1ptTMKeSDZl3Gkbu
-	 79xXRgSxo3NjtrbOzdBCxDqsKY3dmnwYPSQ5E88zuThbnUHzh/rJFSw2+d7ralsOIOsSC
-	 aFi9HRCqaFyuUo3kkK50qm3p1vWdYIa2EGRb4onAyh0dIfCjMvMVLqB6/DxiQxr9qGoc6
-	 hzCosNdFpRqDAwd4k78absHw1QxkQEOWuew69DSZxbz2dD6nSpk4JhTmkA9vaoIgyu93T
-	 dd9fFn5kAY8RxsZupjHp6SgvnZyYfg/PxbUakbtNri0jwBaBFuRlYcy0DI1QLHlYFjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRtcweQU;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=vV53qTfVaOM4If5aCdtu9BT0dAwzQiNdWEGQs1Nx+5Y=;
+	b=J99AMH/C80UQmY76s8jB9WuJ1krj5KbPapzUn5McLfdSSLhOGC09lMbm3zApiyx25t62
+	 UbHUM3UdaAQDqxn1Aa9iHi1WCBhhzeOBwQVDYoVB0wKTHT1UvccS9TvzVlPC7RHP91+z1
+	 4nui7hAXXPvy7clxXxT22XlAhLr42xR/jlwJKzFynSaxAMFeJNjR8/vjU42B7Eels47pS
+	 xX4kuO4eN+d2Y3O2AYkL7BQxXaSbMWLSAZ46aTkmmlDiT5LsbjdVQUkeVSZvj2InKWoGK
+	 rmERTvyi2JGmUp+qgk7J5mCQAzFr/eDZzRiclUKSzcIbEx8YTXsUJz7FmbMJwn4NN4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716FD606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 716FD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zRtcweQU
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so62603625e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181356; x=1796786156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Hu6G/MiT9rmjf7uqlqXgfKG0RHqlFrvfMYIIZ3YWgE=;
-        b=zRtcweQUaLkQ0OCDZXGpUhLCRSobeqnpVyxL3cfiE1iLMctODz5q0SSY+824bNhOWP
-         l5KWoQI8H+gaY342/iEsKnH9gtFOvnxjDuwmnG88260tZTd/2xpilJphsgPaFmJM5ecc
-         lOkK0HEWH5jx8PX/rcGCGnVEr4pfM/AjN/2TCftI3P+jdV/09pBCREfXNd3WvZWLb7Ke
-         kv10izzkpqv7qO6ofDe8MrpmEYpE4RsPiLy4B3lUpvZbxvA7kz08WvVzTJGeEUszeLXK
-         Y1DhzJqsAuhaM+jA3TMpnFzlHEgLw/eH0tLjn7qRKlyzzAHPeWBBR1e2kL+EB01DdWOx
-         EhzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181356; x=1796786156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Hu6G/MiT9rmjf7uqlqXgfKG0RHqlFrvfMYIIZ3YWgE=;
-        b=U2dceHF32pvafViTRN5BLanG46STtPZBBvJzbS3HP/WWXHtEJI6W6WHY14BTYahuPX
-         hyqLIZ67PjsXGM0DzgJwCMiKhTFaqd4lYpPSXglWJBb0ryfCUfJt4l0lnAlr9ZI9vSu7
-         SFRGinrSf8BfhzFaLsBehSHE3Bp8szL4CWtJByiYjCKw1pHj/sT1MKkHsRDxF5sSiBeN
-         8vNOBpneceDuuNrVA6UodWyhx4acVnd+08WTh9IqDcZrwu7fVYbDbNk8IKFmz0T6yRif
-         DdhzYipSElfCixEmykyZt4SyuUx4L4RL3tr6qjFJFxOnDqBr8GYNfCpshFz8d7rHX3Qv
-         BZPA==
-X-Gm-Message-State: APuU4Z98a6a7LUtIOgSwbIHE5x4zJ1kFMgab3yAupOkaPcH7OSKGm6M+
-	2+IGYMaVV9LuT7aahipFCeGqLZUuVyZR8fLHNUuegF1il09cd92w0OkJ4mQXJKftINpf7B2M
-X-Gm-Gg: AZFdTZdp1xtFIaIfaZGZGrUb5XQRTArTkO5qLYgarJMNZcQyQu/kMqrRFM6iXQfg8+p
-	mM1iSzB3mpbe6dU6rpCrwsma5jkf0p5ZptcF08BPlMEecN4f1fA7CU+Ztn4CVXlYafoDPAwH9pR
-	4fN8peBnX2xYYe+BAeGzvRh3cjzOo7R/lBa6ONyLGXbvUYlRLXjXYS60cdZ+qEl/HsEzlxX0MtV
-	Pz1SVMqGZ9ZfqhYLk25xPmdChL8KTXid2ys1yOIotmxaMKC3DWvZJVjqMRSxouaeYZV6li0ODun
-	OF3Le7zH6yUOIFlCnTnGT+niNqBK5NUDCh++YMtSF74ubEjK4hA6+CSrbpCQ/4DKG/othYzDlfD
-	mJYSHq7y/4lBBTKYscEVqJGlHAMYZCFdsK32aQl2M2R9d+a12I2ZgCvpH+8zOFPVlkgNBqD0ec0
-	e95EB34cfq1PG5ovv7ra9zFEeiY09ktys82iiYETNXoeImfnbLX/aSnXlkSXjUIFws7jyT7NwvD
-	XdFzZ4kc/6IN05qqISEoeQImIjqqY9O79Uc2djcv2OuGR0zqQ0y1og0cMnwVUOsOk4Pjmus9V4p
-	EhejllNy1MOpIEE/Wqa/hGAYjm2/i+4caKFbAIw=
-X-Received: by 2002:a05:600c:5249:b0:4bb:665c:a078 with SMTP id 5b1f17b1804b1-4bb8893a89bmr783646435e9.28.1796181355843;
-        Tue, 01 Dec 2026 19:15:55 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:54 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	jfs-discussion@lists.sourceforge.net
-Subject: [RFC PATCH v2 07/22] jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
-Date: Wed,  2 Dec 2026 03:15:10 +0000
-Message-ID: <20261202031533.1665444-8-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CD6941F0089C;
+	Wed,  2 Dec 2026 03:15:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796181359;
+	bh=vV53qTfVaOM4If5aCdtu9BT0dAwzQiNdWEGQs1Nx+5Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Reply-To;
+	b=NMb61EvifjFkH2XtovQgC4ipGVmL4p70Jsj1US/KU0obsTSj9r+jXEyKnZDheojkr
+	 Hz0nVA08kcswSTwXAsUUFN5mROfYXVBr74XFqz8l/jFGwivxLR1OfKZ6xljSXY8Ono
+	 itY+59HeHcidYmSZIXucFUQJuKhDcXUhLQsiUv1tdBBmasMk77S/xUE9GbWs+xX0wH
+	 NJXUlGvk3bnTBDZo1s8Y1j87RA41u5PeZTCLkJc3OCpyQpRofFoD+wiOecUJ9yPMEs
+	 mAiGulfVBM1grefRQ3AOaAg33EeoqmB8+7eBvJWiaGEykzvdliyKPz9XTMtdB7Ig+l
+	 0q00pSQODGRkA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 58BA74F1FF;
+	Wed,  2 Dec 2026 03:15:55 +0000 (UTC)
+From: Felix Huang via B4 Relay <devnull+akafelixab.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 22:17:22 -0500
+Subject: [PATCH 2/2] kfifo: add tests for kfifo_avail and full-FIFO
+ behavior
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,53 +83,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-kfifo-kunit-tests-v1-2-8d2a4ff45ad4@gmail.com>
+References: <20261201-kfifo-kunit-tests-v1-0-8d2a4ff45ad4@gmail.com>
+In-Reply-To: <20261201-kfifo-kunit-tests-v1-0-8d2a4ff45ad4@gmail.com>
+To: linux-kernel@vger.kernel.org, Felix Huang <akafelixab@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181444; l=3097;
+ i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=tf/3GZrY9J4VD2EbDOLQ26TnXkjoeQtMxKvdaguUW8I=;
+ b=8U4p0v4+96d9t/ltCQ7yuzBI9oeff8NkwEt5xxHxHXf8kI5VxBlwdP+uEdeR6qNOvzKICsAyQ
+ h5M8Ija/xVYDcuovKOTP+EisFQuI7DdV371ZgzfDGBWxjqpU9I5kV3e
+X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
+ pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
+X-Endpoint-Received: by B4 Relay for akafelixab@gmail.com/20261128 with
+ auth_id=1670
+X-Original-From: Felix Huang <akafelixab@gmail.com>
+Reply-To: akafelixab@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Eric Curtin <eric.curtin@docker.com>
+From: Felix Huang <akafelixab@gmail.com>
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so MPS_PER_PAGE cannot be used in #if or as an array size.
+Add KUnit tests covering kfifo_avail() and the behavior of a full
+FIFO.
 
-Add MPS_PER_PAGE_MAX, based on PAGE_SIZE_MAX, and use it for the #if
-that selects the multi-metapage-per-page code, for struct meta_anchor's
-mp[] array and for the mps[] array in __metapage_migrate_folio().
-MPS_PER_PAGE continues to be used for run-time indexing and loops.
+Verify that kfifo_avail() reports the remaining writable capacity as
+elements are added and removed. Also verify that a full FIFO rejects
+further kfifo_put() calls and that reading an element makes space
+available again.
 
-No functional change for compile-time page sizes.
-
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+Signed-off-by: Felix Huang <akafelixab@gmail.com>
 ---
- fs/jfs/jfs_metapage.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ lib/tests/kfifo_kunit.c | 54 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/fs/jfs/jfs_metapage.c b/fs/jfs/jfs_metapage.c
-index 41fe12e641ce..29266de09132 100644
---- a/fs/jfs/jfs_metapage.c
-+++ b/fs/jfs/jfs_metapage.c
-@@ -71,14 +71,15 @@ static struct kmem_cache *metapage_cache;
- static mempool_t *metapage_mempool;
+diff --git a/lib/tests/kfifo_kunit.c b/lib/tests/kfifo_kunit.c
+index dbef9d2c6..eecc20a67 100644
+--- a/lib/tests/kfifo_kunit.c
++++ b/lib/tests/kfifo_kunit.c
+@@ -199,6 +199,58 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 3);
+ }
  
- #define MPS_PER_PAGE (PAGE_SIZE >> L2PSIZE)
-+#define MPS_PER_PAGE_MAX (PAGE_SIZE_MAX >> L2PSIZE)
- 
--#if MPS_PER_PAGE > 1
-+#if MPS_PER_PAGE_MAX > 1
- 
- struct meta_anchor {
- 	int mp_count;
- 	atomic_t io_count;
- 	blk_status_t status;
--	struct metapage *mp[MPS_PER_PAGE];
-+	struct metapage *mp[MPS_PER_PAGE_MAX];
++static void kfifo_test_avail_tracks_free_space(struct kunit *test)
++{
++	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_ASSERT_EQ(test, kfifo_put(&my_fifo, 0), 1);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 1);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE - 1);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	kfifo_reset(&my_fifo);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++}
++
++static void kfifo_test_full_fifo_rejects_put(struct kunit *test)
++{
++	u8 value;
++
++	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
++
++	for (int i = 0; i < KFIFO_SIZE; i++)
++		kfifo_put(&my_fifo, i);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++	KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++
++	KUNIT_ASSERT_EQ(test, kfifo_get(&my_fifo, &value), 1);
++	KUNIT_EXPECT_EQ(test, value, 0);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE - 1);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 1);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 1);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++	KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
++}
++
+ static struct kunit_case kfifo_test_cases[] = {
+ 	KUNIT_CASE(kfifo_test_reset_should_clear_the_fifo),
+ 	KUNIT_CASE(kfifo_test_define_should_define_an_empty_fifo),
+@@ -210,6 +262,8 @@ static struct kunit_case kfifo_test_cases[] = {
+ 	KUNIT_CASE(kfifo_test_define_should_equal_declare_init),
+ 	KUNIT_CASE(kfifo_test_alloc_should_initialize_a_ptr_fifo),
+ 	KUNIT_CASE(kfifo_test_peek_should_not_remove_elements),
++	KUNIT_CASE(kfifo_test_avail_tracks_free_space),
++	KUNIT_CASE(kfifo_test_full_fifo_rejects_put),
+ 	{},
  };
  
- static inline struct metapage *folio_to_mp(struct folio *folio, int offset)
-@@ -158,7 +159,7 @@ static int __metapage_migrate_folio(struct address_space *mapping,
- 				    enum migrate_mode mode)
- {
- 	struct meta_anchor *src_anchor = src->private;
--	struct metapage *mps[MPS_PER_PAGE] = {0};
-+	struct metapage *mps[MPS_PER_PAGE_MAX] = {0};
- 	struct metapage *mp;
- 	int i, rc;
- 
+
+-- 
+2.56.1
+
+
