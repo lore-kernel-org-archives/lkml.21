@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217422;
-	b=NWJgNM59nr7SRNgCoqzqjBvVIzIacClv+aLOqHMqb5WjCkgebCjEc6TytB2EnK4WFmiP
-	 lD6OkOj2fHs4RQg5Vkcqta/ufVRti1qG3c1Sku9b5p2TlUbi7gZTsUoGVmVF3APo7LQ/j
-	 DTakYIC0NdWp+SWRzjhoND/+3UvMFYCkHh/rE7japi1/2KqqZKmodOiLPfJcsHI8zI/iA
-	 BZngTW+OPOWUf55zrL1NIEee3ZNenEpRDO1JyHvK0XiDI0igZLdu8HAt6pXSZ/NCY8YAP
-	 k9de/R0q1wMBx2sAUsnWgmivPmysCDHVonjrN2vfwAWmP4HiSeuKSQkc1fs/UkmkFZQ==
+	t=1796217465;
+	b=WCo8c4tpJzspbbf7Ck4L2iAf+B4SQ11Z9rDPJjQLRhSryduLhL3aRefXEYGfkoV6pqL5
+	 WVBRAen5czlLWY8KdkAHQV8ljtK1BaL1nyiw+Y4INJhBxGfSB+kOX93RYBzbwtI/Jfq4v
+	 RbZkPOC0Oo0KEjTmkJbD6+2ecpwo8w4IxNRz2Mjz4fvGygNRn8fjpfEa00zWVPdcQXJCI
+	 76qLGwRDxJJhkABCdr0bTWo5aDUMHrYVtf9AhYBzKqsp3DlriLcw2e8RXozOXFkMbDlbi
+	 J2PfbeLAfcIYrEV66ouXODmaFZOyEr6LZxFw243wtsjo0yVAl5mfgGYxH0VWnSOom0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217422;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=OvU0eglD0yQGQca3FiwSlOWOhnAqN5d+RgTaoZgEl0M=;
-	b=AclS95pVPpP0pGROIFdU8pAUpOXMeegSd5MrjUHHeNS9neyU5v6Soy1KXl2sMYRg9Tie
-	 lacmkOyGlygDSKhH2XqcHLXFY+QXikT0r6avEmVZTw7Xi5m7CjHjxVIj5DhkAqZN3cnMT
-	 UONNx06Qldv67/X6xQ1AUyoSjwszOaMDvM3HczVPW51WM0/lb+6aSOGbGwXhIQ6nNfH2l
-	 sw8zlYJ4FjVP1Ec5x2LuBEUMgsaSWV18vBuy2VJ+Wk6ecbPjmKzb+18cDdPJAP3tRGYDu
-	 p9dEUWGSy6e7B32ceJ83uqpxgHNjzYua70a5TXCuQ8w6UoZkxcvMMMIEKI4M/Q6BcWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217465;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=cMj1QUczEAJjRsmM3BpDhLWRgK7OkAttcP4a9HySCQg=;
+	b=JY5qXxrbdjkc67f5q7h0AlfZqxtiutCvi+FQSfExvzenvqMVgPMKmiJK6VFF+qarLrZa
+	 nqVcx/fuO4IBrmugAIpmeQg7U+Y9RP+v0nHRcE2VrVuQMEwsyKUo5WBLCtq5A5wxtNq5Z
+	 kY3xm0bt4JB3i+pN+KL0MK/pFkFQBGV1jaAOi/cSdCL35YSa+ok2b4p93HIuuHwwkVrFy
+	 lID1MRlEEP90u7u+Ln8XqFXuzJlyB70yJBH0C93yZZxg0Un1Jnu6My4RDJcj9nZmoKdIk
+	 s0FrQcohcVUOCuRts6FsJuhfDMdY8YYvvYkWuW54i6I2FrqcBrEX5a6P/bi89/VJ1Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGpfS0Kx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CN9rLDno;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91669606A31A;
-	Wed,  2 Dec 2026 13:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E431606A31A;
+	Wed,  2 Dec 2026 13:17:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E431606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGpfS0Kx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE721F00896;
-	Wed,  2 Dec 2026 13:17:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217422;
-	bh=OvU0eglD0yQGQca3FiwSlOWOhnAqN5d+RgTaoZgEl0M=;
-	h=Date:From:To:Cc:Subject;
-	b=XGpfS0KxWs5wy+hr/4gBKaZj1g/fMuM4OFngM35UAMhnEYMz36nfOpdtuxOydiZX5
-	 8sc/d+GfbFKuJq+EQy4CefvwqzwVkdhrnvVW6tkyd11BKuZF9G0AsEpPm00TCPTIB3
-	 pzu3PNmsWwt867jIs+lZ8FQb1tUUD5+3yYWdrH0F4gnMoFmlOc2VC95oVwz+AtffXi
-	 3Ijn8mq25Y0ZLA/2cszdyeGl2ZDI3xFsYFgOMqLUkt1/TKN9AKaIgq1FBHX5pgX2hq
-	 /0apOml6AL7k3sSxn9ymd2an4dP8EmzqbvQKtUpTVGwj0x5IQBSbuB8IWliCYGajHm
-	 /7msfo5/r1qqg==
-Date: Wed, 2 Dec 2026 13:16:58 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dave Airlie <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>
-Cc: Intel Graphics <intel-gfx@lists.freedesktop.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Osama Abdelkader <osama.abdelkader@gmail.com>,
-	Simona Vetter <simona.vetter@ffwll.ch>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>
-Subject: linux-next: manual merge of the drm tree with the drm-misc-fixes tree
-Message-ID: <axAaSgBp9AknfglS@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CN9rLDno
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=cMj1QUczEAJjRsmM3BpDhLWRgK7OkAttcP4a9HySCQg=; b=CN9rLDnooJZ7bNRsoRVEbi8Qbz
+	JVV7xzmda4GGQJDAcMvMQG+1H0ltaDjkA1faUEVj8KWSae8mRuxysaUQrG5f9jQgBqjJE6p8+oloy
+	ptGs1hme3ZeK3cKV1hpXa6LDeXoOLQfoZYjfix2J3km3Pzk/eJwJ4GOQ8+1wVBtb4C/8=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYkCx-002pMx-Bk; Wed, 02 Dec 2026 14:17:15 +0100
+Date: Wed, 2 Dec 2026 14:17:15 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: javen <javen_xu@realsil.com.cn>
+Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	nb@tipi-net.de, maxime.chevallier@bootlin.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	daniel@makrotopia.org, vladimir.oltean@nxp.com
+Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
+ firmware
+Message-ID: <7cbb093d-bfd7-4efb-899d-f888ee20feee@lunn.ch>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-3-javen_xu@realsil.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,77 +66,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Mf0MDIPFFHpR9K7G"
-Content-Disposition: inline
-
-
---Mf0MDIPFFHpR9K7G
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261201094454.1150-3-javen_xu@realsil.com.cn>
 
-Hi all,
+On Tue, Dec 01, 2026 at 05:44:52PM +0800, javen wrote:
+> From: Javen Xu <javen_xu@realsil.com.cn>
+> 
+> rtl_fw_write_firmware() accesses PHY registers directly, bypassing
+> phylib. Hold MDIO bus lock meanwhile, so other phylib users cannot
+> interleave their accesses with the firmware sequence.
 
-Today's linux-next merge of the drm tree got a conflict in:
+More signs you really do need to clean up this mess and use
+phylink/phylib correctly.
 
-  drivers/gpu/drm/panel/panel-raydium-rm68200.c
+Why is the MAC driver downloading firmware into the PHY? The PHY
+driver should do this. All the locking issues then go away. 
 
-between commit:
-
-  69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
-
-=66rom the drm-misc-fixes tree and commit:
-
-  9ebe0565cf49d ("drm/panel: Use managed helpers in Novatek and Raydium pan=
-els")
-
-=66rom the drm tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc drivers/gpu/drm/panel/panel-raydium-rm68200.c
-index cc87f587ca78f,07de94ee45606..0000000000000
---- a/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-+++ b/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-@@@ -360,14 -343,13 +343,15 @@@ static int rm68200_probe(struct mipi_ds
-  	if (ret)
-  		return ret;
- =20
- +	ctx->panel.prepare_prev_first =3D true;
- +
-- 	drm_panel_add(&ctx->panel);
-+ 	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-+ 	if (ret)
-+ 		return ret;
- =20
-- 	ret =3D mipi_dsi_attach(dsi);
-+ 	ret =3D devm_mipi_dsi_attach(dev, dsi);
-  	if (ret < 0) {
-  		dev_err(dev, "mipi_dsi_attach() failed: %d\n", ret);
-- 		drm_panel_remove(&ctx->panel);
-  		return ret;
-  	}
- =20
-
---Mf0MDIPFFHpR9K7G
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQGkkACgkQJNaLcl1U
-h9AXIAf+PIOHFUK36epYyphjqvZlP9+YywDcwqNF8hSd4Nh+Rb68EpQLM3k0yCUt
-LcsLwyVO+f3JyEFAsqZrMeJ6Y0ec/YR8Sepfd3iTHgwbd7aj+bHS3GbgKzcTScWM
-vYctkP46t31smooeoDqkkLFmsSM8ErlRwvXsboPdjbdtegtbaylqcVFZ5CIElbWW
-wzQjyJ1905u7pjy5TFLWhKYUgxTazXgNQxNwbhuxReCsvHCh3axuebQCBLdTLIJ3
-zF+jaqjtI3Neg6kHv1uMATtFmW+2XoINNM3q14hUvqK3TJBl30XuDgInyzJfhvuH
-XuivdX2sQ6eObehoTDH+y2mNS3J0uQ==
-=YLGm
------END PGP SIGNATURE-----
-
---Mf0MDIPFFHpR9K7G--
+	Andrew
