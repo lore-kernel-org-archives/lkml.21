@@ -1,53 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796210463;
-	b=t9BFtOdU85zJbPHg5TmylrhgPP18XGETJCfC6CuCBt5nZeI/ASZPPqjmsppUavadMLxT
-	 NEWN7w47bSRjPZ2O1Y/+dqexZLtYFR7n7XWZZHWVR0doHtLc4/7v/tmTp/8eA1mUH7Ba0
-	 Mldh9QnB68CssdsijfhYhfsb0sMhxk+Pt5r1UlQsQrDDhN0Xp63tXbgnix0eRlphuBMLl
-	 TeCoiRuNr+YUupwYD2c5NAOIH/xF2hYYgJzqSDjByAcdcX23bpy+ZLkElFXucu4GZIsC+
-	 BADWSqHARzsu89fs4FepieXwW+8IJaYSm9V6lzMJxtQJ/rgmLxWjVJc/WFR1x+6/jIA==
+	b=Dz22lvDqHPyqaPGLkk9+5UnCQewIKnMWgiDoxlnb8sORZsYxzqvbsMod4zCAw/M/f12q
+	 NRk+yHOiaBjVvARZZK6+giR5/SaZNk6nZ313oXhNMXYFEDHMGTrLFyB0iBaOp3VWPNwHi
+	 jVPcMfrqy7uF9L9t2IWxw8mA1bp46EWNvXgBOPtzQNxpNSfxbDI2Sy99b3rkvoxWG1mst
+	 b/E5L/J6tYbn2y3HzU0mnhwgWfK3FSaR/e97RWnR95C+UZ7RMbC172eV9T7QXVP3KpRza
+	 GI2zDiZsTa8Lq0IdIOwk0rRAeHWyQClRaqJOyB0bKl3MF1b/htQVSEzNMU2UwhwL6Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796210463;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Received:
-	 X-Mailer:Content-Type:From:Mime-Version:X-Original-From:References:To:
-	 Subject:Date:X-Lms-Return-Path:Cc:Message-Id:In-Reply-To;
-	bh=kyzcH7OEm9qH69hTk2g+cM04IIkTQFLrBW0deCIlbzc=;
-	b=DKpNoyVC4eplburHbKcvCyWgpMnxKVlEitJLJpCh8IOvg6B/bekF8CaXEjX87BQbfZuh
-	 g9Oa+DI8PhB3Uh9jcCTmdf+8OgjSjfPYMazVwtuxaaE6/F07RvVd3jvDgahGlV/AL6Upm
-	 mmtZcEtKy0x95jo5XbQYsVV9yF/clZA9/OW8bjrNTsT6/QIt8UKNa3o5lrdmumOfdplNc
-	 sMbRahim0o4UVQUDglddyogA/huM3KvR4LKskDx3JePr2gW95urzYEQDDJN6LxPOkJlZx
-	 PE7EEw0GZWGnm/1dWyLRhAgJkowj2vG2Ba/rUmeULvWrFfTEQuWP/Yz2dzGERXFKg9w==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=JVbWMs9gSc7vbuvTQYqAIqJLFuR8IrFOrMyhjGIOmrY=;
+	b=vUHeHGKn2hC3RKH+wf5OJkoZ17fHqNgCyB+lSsVTgiU9JDgYS0Km5JhTX9PMbroxNMcE
+	 5qif+C7WdBvVdoQwQ/uw7onD/wOewLOTJoAe0MZfDWZOmNDZWubEWBmRiDAZm7ee5AgBK
+	 OvSoM9f/FZa+l0tyQK5z1rzgigB65TGz5/0yhl9n+IdBf44ADShnQPNpv7VTgADjpwRlv
+	 P+ZaJrzR7Qw2VzXn3WO+ebpz3pH0wvcts42PGgzWaCgIa2MTIwnDUElE+0i0PEiIsXDdi
+	 qZLZwX8Zli2ZlqJRN0tRARxZ0KEGnCc8y+XC9AX3ok1mAd7OPaMwjPiAJ9q7pErk8Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cipunited.com;
-	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ILclXt8;
-	arc=none smtp.remote-ip=209.127.231.50
-Received: from va-2-50.ptr.blmpb.com (va-2-50.ptr.blmpb.com [209.127.231.50])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNmyfuWR;
+	arc=none smtp.remote-ip=95.215.58.9
+Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA3060A260D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA3060A260D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6454E606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6454E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=7ILclXt8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210458;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=kyzcH7OEm9qH69hTk2g+cM04IIkTQFLrBW0deCIlbzc=;
- b=7ILclXt8hi33ytOTIWetnJ6oqCgoT6+9CI4RL/6swTwgsjc4QiC/riGxXoGpsWjdUudmib
- /cxsajVejG4QKcTtqhnwXM8u18WlejEjBtROvSMt+OmVNtMYcDbGxWcH17eiHchBFYRSbZ
- GQ28ZtNGQU/8RueI9X5DdeQVk4UWwZKLwojJ3lhSmIhihczJRS69IC43rAi04kFpx+7s3P
- LDZx9s7bBIGVnBwZbWEBQoOBbhSJsk5AwKwLs6oDNRzZ0Xf7j4+GwMqLCyumrnBaE9TaPY
- YVhtg/RKLiJMG1TMZYjEiLSyowm/NYvN/AupwkBXNCndK3fIl89Zs++iWFY9aA==
-Content-Transfer-Encoding: 7bit
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:55 +0800
-X-Mailer: b4 0.17-dev-ce4c1
-Content-Type: text/plain; charset=UTF-8
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNmyfuWR
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JVbWMs9gSc7vbuvTQYqAIqJLFuR8IrFOrMyhjGIOmrY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796210460; v=1; x=1796815260;
+ b=QNmyfuWRYm2+zjRr7fwrCG2a8fbR7JtTQcktmtISXzJr/6uzleS3Bcp0+0jarnw4Y2raBr71
+ nLjc1v1ffYoV02TNhc9KcceX/fCkxtHeY97hJ7QkkMR/uYPW8VNgGDVhV/J9opsvVdnAPvOoyvW
+ jsGdMjjIFEt9j1ztx+NX0zfE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 23257f75705f2833;
+	Wed, 02 Dec 2026 11:21:00 +0000
+X-Mizu-Trace-ID: 23257f75705f2833
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c35549daeaso4782e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:20:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEU0pUQLcNOPV5tSu9xGEA1yb8mszv4mtvb6FU4ajj/wT6YawX8f/HRctfYf7/8iuRkb0bwos1ppIByEQI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8y3jNhbqdP8xzCs7pyd6gRSqMDnyg+5CwrMm38H+cDSA1D1p06
+	cJA1diZ4wDPYYpAi7UD0cnZY6YUolYDrwCyXxkt7h7dVpvkjoTSnut9Ohy+E4U4W3utNY2sO7XQ
+	cZz9XB10hdoIjXQ+VwgIcuqap5rAbsGuR0WpqTHng
+X-Received: by 2002:a05:6512:b94:b0:5c1:a93b:13c2 with SMTP id
+ 2adb3069b0e04-5c36e1c3c52mr124807e87.6.1796210453979; Wed, 02 Dec 2026
+ 03:20:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,57 +65,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
-	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
-	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, 
-	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
-	"Huacai Chen" <chenhuacai@kernel.org>, 
-	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-Subject: [PATCH v4 6/7] MIPS: Loongson64: dts: ls7a-pch: Add watchdog node
-Date: Wed, 02 Dec 2026 19:19:57 +0800
-X-Lms-Return-Path: <lba+26b0fff18+6decc6+vger.kernel.org+rongrong@oss.cipunited.com>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
-	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Rong Zhang" <rongrong@oss.cipunited.com>
-Message-Id: <20261202-mips-ls7a-wdt-v4-6-4f98cc1fa3ec@oss.cipunited.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+MIME-Version: 1.0
+References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-1-0469743c47d8@arm.com>
+In-Reply-To: <20261125-host_gicv5_fixes-v4-1-0469743c47d8@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Wed, 2 Dec 2026 11:20:17 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTyvA0z8eAb5iiN1_nxbq3d29G9_=T_HtZu3PGTUqL=N5g@mail.gmail.com>
+X-Gm-Features: Aa3M54rzp-GcV-FOVp9hSfKTu4DPOMuDgvFNYSv54vfLFH_HrwlDQ-SecrXqyx4
+Message-ID: <CA+EHjTyvA0z8eAb5iiN1_nxbq3d29G9_=T_HtZu3PGTUqL=N5g@mail.gmail.com>
+Subject: Re: [PATCH v4 01/13] irqchip/gic-v5: Reject SPIs not backed by an IRS
+To: Sascha Bischoff <sascha.bischoff@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The Loongson-7A has a watchdog compatible with the one on Loongson
-2K0300.
+On Wed, 25 Nov 2026 at 14:40, Sascha Bischoff <sascha.bischoff@arm.com> wrote:
+>
+> It is possible to build a multi-IRS GICv5 system where there are gaps
+> in the global SPI range that are not backed by any IRS. In the current
+> incarnation, this results in dereferencing a null pointer.
+>
+> Reject cases where the firmware attempts to use those SPIs during IRQ
+> allocation by catching the case where there is no chip_data associated
+> with the irq (meaning that there is no IRS to back it). Spit out a
+> warning about broken firmware when this is encountered as it shouldn't
+> be using non-existent SPIs in the first place.
+>
+> Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
+> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 
-Add a watchdog node with appropriate compatible strings to wire it up.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
-
-Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
----
- arch/mips/boot/dts/loongson/ls7a-pch.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
-index 7e269688743b..4757e8c382e5 100644
---- a/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
-+++ b/arch/mips/boot/dts/loongson/ls7a-pch.dtsi
-@@ -74,6 +74,12 @@ ls7a_uart3: serial@10080300 {
- 			no-loopback-test;
- 		};
- 
-+		watchdog: watchdog@100d0030 {
-+			compatible = "loongson,ls7a-wdt", "loongson,ls2k0300-wdt";
-+			reg = <0x0 0x100d0030 0x0 0xc>;
-+			clocks = <&pch_misc_clk>;
-+		};
-+
- 		rtc0: rtc@100d0100 {
- 			compatible = "loongson,ls7a-rtc";
- 			reg = <0x0 0x100d0100 0x0 0x78>;
-
--- 
-2.55.0
+Cheers,
+/fuad
