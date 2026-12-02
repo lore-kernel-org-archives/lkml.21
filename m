@@ -1,111 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215067;
-	b=KtF1a8Ry6kPcJwfRQuv6X9kt+2DzLfa67k1TifPeoPt6+NmlYH/vyCKEoBFIeTJKRC6f
-	 rb9h+tQRf9PPUbD6zQJHU8HNVZMXOL4YYRvUvnVFPDq3+gZTPLhL3JrVRqo9vALsz13AI
-	 rLYsQ/UD0njMojyZKSYa+IetEnF1kWCnW7mwpdrRaYaZ2pj3lrx1Ah4Ad5ZRGkDJVrblM
-	 KGLNkDE9fUOf/K2gvzIVrNqDQ6qFgdO3E2ibcDzLnydLKpwHg2bObrj0u76De2hny/SPV
-	 t4QJvArcQdnRepLqLlPLIVumC+10nMUSciZfyMSK03G7eg7ivAWXMwDv0m6S3EmJkdg==
+	t=1796215109;
+	b=s2FtRpV5iFj2a6XzF4FQ7TJQgxol/DhNpOFYbEsyHOlvms7WgC6PsucpFrfjDCH3G66H
+	 JRm8dyRrNGhuaRBQbqCZkYl85jkK1DP1+F5cq4uVRAKEmgjlAe7kEDGJZmbYL/UXIUEMY
+	 BtIX0WLVdrSW68JQ2/iPQF0QXaifz6U1192GNzU937cW6E8CXWI92f6kjY91ZSE9aODzA
+	 t/ePC2QDiYR8OT8XCIiwxjIGdmXbjVodTKoYlDt9o+Cv1skR27ktPjGiSjCw5HZ1XRsuS
+	 76x5x/SNlC48mTO6HQMaxKo6O0tRR8iAQ4D08TNRjZzATVvhZn+kZatfZMNnnJrcFDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215067;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=;
-	b=vvcThOTHrDoHzl8KHfmt/xJgp9Y8uw9yd2ucCpXlzVAXRb7+oQTJLvxPEf3x1xVCjgK0
-	 kQP2To9bnzRcf03mDrQVootxJ0p2FIvw0v3F7xgSTshgl0Y4zUO+/+M6h5SbzyB1djvOV
-	 /oJDBopdPAReeqK3wGfLk+mIdz90+VPSp7ne+y4HencEp3MBLsLHL4/NTKRh1GZGZ7Afi
-	 kNy/rqZZenBA6POL4nr4vWttSpQgNGA6rxL/+FjwexEO4djsEgXEOBL0755xni2bNxM8f
-	 hCAyQUCoLOfQ0Fk9nhb5bzDn+jlCllhxVe1upGu5Y94zcIvcJR5JFdeqFrIbhq/jBAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215109;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=;
+	b=GBEoC9RVz9Kr3TccD0zb3rfHaKGcI1807GlOxXWKyZwvMnVcW1H7GHewGRGMOHgcbK9E
+	 EexDMZr9/vI2QjLPZUcEqbMYNcQu1iKZCR16LEqaUL+phqhdhGUuH4sgM/aNyDMTHMs+U
+	 O5G0f0qAkFblaCIa/F6Qy6MX0Bv14H7QDd/+IbnR6eaPOGhy5ZXEd2MCbzkLuOtgn8IfB
+	 RFj6AMOBrUfnEVUbGHy54LeUkHTI5TAfaDiQlxtep7+egMhvq0zSSL8YkYVu+z3TM2P4P
+	 S7Dg0H9MZcosnbyhG9XRBiyqTsVC6mx5rCjn1k07sasZQT9bxOa6UzyDmNWfPD+sj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flygoat.com;
-	spf=pass smtp.mailfrom=flygoat.com;
-	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7;
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="xCSFZ/iZ";
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A8E606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A8E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DDD606A682;
+	Wed,  2 Dec 2026 12:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DDD606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 091D914000F6
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:37:45 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 07:37:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796215059;
-	 x=1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=
-	FeP6TH6mSdw9Vao7Fb2fXsTlsjLvtNW+ea2ZVWHX/vQZIVFWhI2VtU9y4nqpBM65
-	ukKDGrpHM89jkh2aZWkUBwQcA3wejDKTBO+7/n1VW1rFDFTLOkaB6wYHopJfbWIB
-	/zwGcxjKmP/+g35C88rQ54W/cAjdw/ETLtDswLvt7IyNjgpA9UaZfC3eTLWu74RJ
-	Oaen6fEjEvkjiCnqP4ZdsBdaTsBv3af27uWohHoFk19KIz2EgK4g+CIatN/tvikY
-	dA0qvqdupcBBj23lNAR/CBWNZleKxIHYGSz+2QfJuuJyr60cDBYoNIsTV4OSKBpc
-	p/BEhVdsRvq49JdYT6lo5w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796215059; x=
-	1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=n
-	C8qyjn7IMMaqpKasaoAkFjaAidamjzq0IKcDs+wj4PJ5GURZXxwbQy3DKM34f6VQ
-	ByeVy0NaqHQo2qmdIV1KAQ4+me8ISa9K+tj0jmdM7dz5JPc7SrpsIlF69Gz0dRvb
-	ThcncmiXdnG5uN+idmkFqu1vJkjqEVniJo00g5xiqSGobidUuyvsx2fN9RS8f69v
-	58VLboUorBF/IRYPTFmJPdIDPJp9wimgh83YjVST8bcLs9X8I3NLoubVuEF5HgaG
-	FnI0+Xacb5oeiJcmQCZsbg3+y4HLqWyW6UYPxATUA6lRtrguGDtAztWuA/lPE2xc
-	3xXwVWOXKZTpZNFGVKNeQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flygoat.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796215059; d=flygoat.com;
-	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:tZGKRwCUQ0iZ+SEELjfkgq370pVgGEjV+ja/6QMOX+WMp8O
-	4zskGNnuw5F4PCgXcdS42RPONF9KgNnHsr2E40KkH5mVXvgx02lXYmQhoeKoXLP+
-	q/S5r+VmnqeeuJnLNF7ODkZC47N9Exoy2ipCrxd1iNy/tG9CtnogxsW8JjLA/RWJ
-	xCFOOXNCJiLJu7OT47ro/2zyCyK6hMu2k6BydUIEBitiz6VMr4cylDO7w6Qg/PXJ
-	NSDfqeozyJ58R63fWaDJbXMgRx7S7xsVVh97dNm+/hRtuHb7dm390cWIBShDz4Y1
-	yMfEbfK2KiZYLDPEMQUtm3YtlW/ef7xyB0SSHtA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:TuMA72abL+UiZ+q+J8256pRArhSv6JH+Bk+YhT2D0hg=:yYJTw17BPwEgAURcUNWf2cyWinT2lQM4w1XEZpZJlZo=;
-X-ME-Sender: <xms:CxEQa0glRXnUnZQRU54Y4B_95xVB3ouIIWRlvLow61GumvYwSAjmlw>
-    <xme:CxEQa31j3muLktIlKEGlHlo9dl8M8hfchDu1mmzLAK8TcGbKfHM0x0Kzz6HCVQtPH
-    LufPsbNa41OxBCSjCl3c0HGVmdH_lmRGk-dG34wLC17DxXMxCpSvvn0>
-X-ME-Proxy-Cause: dmFkZTEbQr+OtH6Zig2EbpubS5BaUePfsv6czcsC/WFVhYncdjGe4CTYc0Pbhq8YsSBS2x
-    /WVp4U79kPxTTewmw7kZ52loXEWLfNSqqDKQBssGLyXZCpKDcKMcCMT5XJxfuOWgBKW+pQ
-    ZOQ5Krrl9TxwB+bwTlS28ViTSS0IUznbU45tXoRhz1KIGkUnh1H9YvL8HeuVpK418lt5/P
-    fjpCM52SfUzYGbQ2O/0q06kBQlCvnIjC9mtL6/ZUrpuQ6vTFMKY1AetMJySfcF5Mh41/EX
-    0m2yjnhixtZFioEkofEdSUHBMn/7pewyUnNhrtHKT9ql6Lv3eGo+wScsUUXU1cUnMO1UAx
-    SAJdLohV9OTnkYT/SZv5BQ3qdEUga9BJoysKEptGDLyQKyYW4q9/Ggg93CTegj+IjT9JTX
-    s7zBYYtt7QNoHmaTDm2XXk1G6PZouK/+fI5NEHqtB2f3sAwL0hnb7y4CC+e6xZwYHEkCoq
-    r7w0c3ZaWeqEjEV3ottrC0reymAT3PrDOB6UItha4NwQsHdV6PtsqDCTx/jm1l0Q0FOV4d
-    CG0M3dWUdCQ1p8iF+TLBPRNrFdNvkpQGu2G1dkJsPFtAU41dXypJoc1NPoQZTbWk0TcH0Q
-    EvfxxL3tw9c+2qLK24aR1Atp1ei0OEshS031Dy65gWlrv3zUw2I5YI9c5bUA
-X-ME-Proxy: <xmx:DhEQa3GQ7J9q2YRukc4N0iqK7LFhI61fEq0d2UrjKzxvQHp9jkqo7w>
-    <xmx:DhEQa9Gh02QMv8Tm6BpgU9T2nAd45qV_O8w3hJ3tM9N1CZbsAwq28A>
-    <xmx:DhEQa33LyMZ3BILvG6m5H5Ue-eZ1ayq_-PrBCZ4LxSxUzci8nOAT3g>
-    <xmx:DhEQa3eJp2l0K2xW9UtlNfaELEAO21cS5dp4zWPGjkKQ5j1qz0d9ng>
-    <xmx:ExEQa1ocoqCCWxZBvd2AaB4fRhQLMh09bD_PYg-zP62yn5m6My-PSxjf>
-Feedback-ID: ifd894703:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 95EAC2F8005B; Wed,  2 Dec 2026 07:37:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xCSFZ/iZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=; b=xCSFZ/iZuzS1T+wbSPyCKVT1Z4
+	hh0Cs8H7ZfyMmfjjpXlEzocjCO2CzmrLF1gyu6furm6RkaYnL6qvamWovzUMuXTseWKOF44NyOAz1
+	nWVaMPn29G8y2qvziQI45KHQ/7ppEykHHRMMVi8fZGRwoSq7ZvHXt/lFkskpJMA845w6YGH4ozuvC
+	/ahmt/wnDDYhmkNPi1nC24EnSnwNJj1XECxN8pLOCWnWCHA5PImRCGPYd6e0cHd9Kmy+EsEkIaDUx
+	Hx0oi8xFINeQlGgChkWTqFO9udTPvnniB4YMCqMkaRPucQWLwV4iVe18C8EsJi5bRdZqFr8ZDieSO
+	9gijPbzAAXWmWUng0/xV0P8utfIFWm2iDWbDQ33HG9CJZGJQQ3qWXYYmVm+WDp7kbmQ2NdCcGytNw
+	6uwNSaMpJWvLIOr0UBi/l235SOxyqHlbDEA5QaSUUm+95FEoSej4r/cRu0txv//uBD9PCJKctrjhi
+	0uL+i62gSISY7xWp6VGK5BD0;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYjbK-00000000fgt-0Dyi;
+	Wed, 02 Dec 2026 12:38:22 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: metze@samba.org,
+	Ammar Ratnani <ammrat13@gmail.com>,
+	Chuck Lever <cel@kernel.org>,
+	Bernard Metzler <bernard.metzler@linux.dev>,
+	Yunseong Kim <yunseong.kim@est.tech>,
+	Yunseong Kim <yunseong.kim@ericsson.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Anna Schumaker <anna@kernel.org>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Li Xiasong <lixiasong1@huawei.com>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@gmail.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Wei Yongjun <weiyongjun1@huawei.com>,
+	Yue Haibing <yuehaibing@huawei.com>,
+	Zhang Changzhong <zhangchangzhong@huawei.com>,
+	linux-cifs@vger.kernel.org,
+	linux-nfs@vger.kernel.org
+Subject: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
+Date: Wed,  2 Dec 2026 13:38:10 +0100
+Message-ID: <cover.1796215022.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,59 +89,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AWZluF2aSLz-
-Date: Wed, 02 Dec 2026 12:37:11 +0000
-From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
-To: "Rong Zhang" <rongrong@oss.cipunited.com>,
- "Kelvin Cheung" <keguang.zhang@gmail.com>,
- "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "Huacai Chen" <chenhuacai@kernel.org>
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>,
- "Icenowy Zheng" <uwu@icenowy.me>,
- "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Conor Dooley" <conor@kernel.org>
-Message-Id: <b0541def-c5f0-4207-b0e5-8eef20e331ec@app.fastmail.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Subject: Re: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi,
 
+if rdma_disconnect() is called while an active IB/RoCE connect is still
+waiting for the REP, ib_send_cm_dreq() and ib_send_cm_drep() fail, as
+the connection is not established. Since commit ba88a28b47a7
+("RDMA/core: Force disconnect if DREP and DREQ fail") the caller then
+gets RDMA_CM_EVENT_DISCONNECTED for a connection that was never
+established, while the REQ is still pending in ib_cm. RDMA_CM_CONNECT
+covers both a pending and an established connection, so the rdma_cm
+state doesn't distinguish them.
 
-On Wed, 2 Dec 2026, at 11:19 AM, Rong Zhang wrote:
-> The Loongson-7A has a watchdog compatible with the one on Loongson
-> 2K0300. It uses an internal 50MHz clock source of the PCH, which is also
-> shared among other miscellaneous peripherals in the PCH.
->
-> Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
-> miscellaneous clock, and migrate existing miscellaneous peripherals
-> (namely, ls7a_uart*) to use it rather than clock-frequency.
->
-> With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
-> corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
-> LOONGSON1_WDT in defconfig to make it work by default.
->
-> Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
->
-> Since the series modifies ls7a-pch.dtsi here and there, it also fixes
-> the weird semi-dec-semi-hex style in ranges and reg properties and add
-> the missing #address-cells = <0> properties to interrupt-controller
-> nodes.
->
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+  - The first patch lets ib_send_cm_rej() cancel our outstanding REQ
+    (or REP), otherwise a following rdma_destroy_id() waits about 76
+    seconds until all retries of the REQ timed out.
 
-For the whole series:
+  - The second patch adds ib_cm_reject_pending_connect(), which
+    rejects a pending active connect and returns the former state,
+    with the check and the REJ done atomically, so the caller knows
+    whether a REP arrived in between.
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+  - The third patch uses it in rdma_disconnect(): a connect still
+    waiting for the REP is rejected and reported as
+    RDMA_CM_EVENT_CONNECT_ERROR with -ECONNABORTED. If the REP is already being processed, only the REJ
+    is sent, as the REP upcall reports the failed connect itself.
+    Without a QP (rdma_ucm), the caller keeps getting
+    RDMA_CM_EVENT_DISCONNECTED as before. If ib_cm is already idle, a
+    pending REJECTED or UNREACHABLE event reports the failed connect,
+    so no second event is forced. An established connection still
+    gets the forced RDMA_CM_EVENT_DISCONNECTED.
 
-Thanks a lot for your effort!
+This came up in the discussion about ba88a28b47a7 with Ammar and Chuck:
+https://lore.kernel.org/linux-nfs/f491838c-f364-41a3-b886-ec75d281bf03@gmail.com/
+A larger series lets rdma_disconnect() abort a connection setup for
+iWarp as well, on top of these two patches, I'll post it later.
 
-[...]
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: two hosts with rxe, Intel E810 (irdma) and ConnectX (mlx5) in
+RoCEv2 mode: SMB over RDMA (cifs.ko/ksmbd.ko) connects against a
+listener that never answers, aborted after about 5 seconds and by
+killing the mounting processes, without waiting for the REQ retries,
+and a user space rdma_cm test that aborts pending connects with
+rdma_disconnect() or by destroying the QP or the rdma_cm_id first.
+The established case (address removed or link down while connected)
+works as before.
+
+Base: linux-rdma/for-next (a8671ee9bde1).
+
+Stefan Metzmacher (3):
+  RDMA/cm: cancel the outstanding REQ or REP in ib_send_cm_rej()
+  RDMA/cm: add ib_cm_reject_pending_connect()
+  RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
+
+ drivers/infiniband/core/cm.c        |  45 +++++++++++-
+ drivers/infiniband/core/cma.c       | 110 ++++++++++++++++++++++++++++
+ drivers/infiniband/core/cma_trace.h |   1 +
+ include/rdma/ib_cm.h                |  17 +++++
+ 4 files changed, 171 insertions(+), 2 deletions(-)
+
 -- 
-- Jiaxun
+2.43.0
+
