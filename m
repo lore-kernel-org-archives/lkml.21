@@ -1,45 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247345;
-	b=bjaXogQmKtk80NeKbS6UWM2dS4wnACw9zISOm+wdaF14wD9PFHYGAxzgbW2ztyRG1swg
-	 8nVRgiiNiDm6n71P3YsyCtPYDNpfFSlyD3yu1/qKfOsdMQRPNzqCjf868f9wMmm+MyZfF
-	 bFozUU8bPmM3YiJHsjpX/Sot6H3ZerRB3IUuDyPbndkkqT2s4vLDYiCO/gwzHYP/4Lbf3
-	 vVaf/jHwQnORoQyP+/n8EBaE/Io74tAs/RWDJ1bVaaglrAm9BukVOpZPp+rFTtsxSo/Ca
-	 lYoC3eFrd+nF+4zCZ1nrMfbq3MVwBH4OLdXxGz4m+TzWMbTN6mboYT2mabmps1iqbqg==
+	t=1796247372;
+	b=PqPsF1VnenEMPwD0BrBTo3r07gNfVTPn0B0SnrLyRw13YrZ1LRsm9Qsys3dVR6yReF3S
+	 5OOlIP9ffemH2wxd9uaWaxVKRQWla8cWJla7CACSSMRoCJqV3YIZia7x2IyA1Q+LvpNjA
+	 UnXaQRnFaMGhYXdKXvKfLRP84cq/siW+I9Bl3JPhhwaea9k/6FOp86USKzG8qcsjjHE1j
+	 gqsBdKA/h33WP7wfxI7lAFC+UqMbqTB/nrNCSzOVrF0WTpXy9kRi9ijqAVWzp8u0wFQlc
+	 BDxJArpOQjZtogRJnr7Q5nDkcYSa4D/hP11qji4N00YTZhczBgmsLfkd6i2ZoWw6fCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247345;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
-	b=vHnYzX6KJT5dvkWqfZhkpHMm/x93+FpRcMyIQY5LWKvtX824T9+BzquI18UuxDe2J+UV
-	 AbgWa+hNY1i5iam+U7YVUD81rNE3NR26aAfN/4aFiNU1c5+5geVoSx6q13zM4Obv1PLSy
-	 R4aPLfjOcMBDGr1wA5ZS4PNOInSXUMsBrO3WcHo+15whpapzq2s5kSULF5ypTLN04oejE
-	 QZ5BmhOkDjW8XKyXITkSwjQDEKGJd0WwvPERt3PWA45/j6eAA1NI1Wxj1Rd3y+lm0a9nC
-	 644tUIpjpjICcwF2+YQD1ZAFiHBOHzWGqeraQsKVqV1ljUoY1FPKke1wokeWyFRVlUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247372;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
+	b=A84g642W+IUysCP06uIXVZ8L2jfQzl4n9zR9wGXLVWaoyFrTYI9ihAfwT2UNJ2hHlM3G
+	 3KIbuiVRyx7Uq3M2M+M3txNKTr6sJbe6pDvqxsNpxQxpXu8MYTykODJbD4tQyb/Ub2KK+
+	 MvvFgucrcKkl6jXjDOuYSzLbjD5+0jAKUnstel0uOOneqITIthWAYi6/H29teAU+3Zs+K
+	 qJOJpbrDytTHilT0R1vyL/e2UupVALK/5qVQCp4LC2DHdxkiv2hf4qKA/Xfmq/3/7naTH
+	 SH5RTKWdP/u1aKaJ0Mn1uQeR99QAa9NbD2Bnce5xjP/u/8KQq5HaWcUfsB5gQnL267w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CFD606A322;
-	Wed,  2 Dec 2026 21:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C43606A322;
+	Wed,  2 Dec 2026 21:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937031F000C1;
-	Wed,  2 Dec 2026 21:35:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166901F00927;
+	Wed,  2 Dec 2026 21:36:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247345;
-	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=ghGWh67Eopp7Exehz8UEog6Uia06/YMc/gFHJV0ahq0tdAK0YoK1HndWYwQj8ftx8
-	 V3Z4XF2dt90h7P0mOuwMdNrrE1jcU0t2R/cqmwOV5FRgqhKnRjrRm61rWZ8kMFHYK7
-	 skXcAH48naoSwwhiWiNr+KWhPOsKW8/73bVnQ4NGyBfYNNHBKMaOFvV+6D5C8QCACH
-	 tr2MdYRXo5KR4H9wBl/zvmOCAHyQShAXEjjBs63RzcLvOIUVK4nlpJiXcNqL4GfyyW
-	 hE8bwyj69c4xO7Rn0lp+U8HhKNrnSAkYZHCUk/o3JSBqN7lH/aiwpVFj+prT0L1XET
-	 bpeIZR+9ogYTA==
+	s=k20260515; t=1796247371;
+	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jcXGpYgbCKm/ufeagx41DMWzbX87dlqDi6jAPoy1udQIlrti1u8q8/+bROOHm249g
+	 W49WXLdtrM5Kx29e8mV2X06eFwfVH/pDgEDNafBWD3qA+MbVURwfeLr89B4w66LpSa
+	 wK+ZdOOd3iJ1cyEAT7/CJjnFnaC73FIvfuhUT6F8d8PWoAgPsIetJo6uvnvJYVDjDb
+	 o5EMQpG6B/bb2GQ8K33ClwEkRdLkNvhjDOLfLcG1guIvG9AQniDPrZ/+7d3QXDdZWc
+	 Cu0Jin4pLNVOeQxchAaEhJKZzR1Ai/k8wuTQE4CNjNe7Ru7dn40X2MX8wJpJW9jnXz
+	 toavkxyzXO8wA==
+Message-ID: <e22f00be-8914-4b42-8377-07bba44a5fd5@kernel.org>
+Date: Wed, 2 Dec 2026 22:35:59 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,359 +50,274 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
+ deferred TLB flush
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+ Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
+ Sasha Levin <sasha.levin@oracle.com>, Ingo Molnar <mingo@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
+ <axB7IBBaEEbsMrgl@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axB7IBBaEEbsMrgl@gremlin>
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 22:35:35 +0100
-Message-Id: <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
-Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-4-xinmengs@nvidia.com>
- <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
-In-Reply-To: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 2, 2026 at 5:19 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->> +    /// Handle a VFIO ioctl.
->> +    ///
->> +    /// The default `vfio_pci_core_ioctl()` is available via
->> +    /// [`Device::core_ioctl()`] for delegation.
->> +    ///
->> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
->> +    #[optional]
->> +    fn ioctl<'reg>(
->> +        _dev: &Device<Self, Ioctl>,
->> +        _reg_data: &Self::RegistrationData<'reg>,
->> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
->
-> If the API is from-scratch Rust design I'd actually make this two traits,=
- with
-> these ioctls implemented on `OpenData` as a trait, and the `open_device` =
-and
-> other non-open-data methods only on `RegistrationData`.
+[...]
 
-I think we'd still need an Operations trait carrying the type families,
-otherwise we'd probably have to fall back to ForLt if I understand correctl=
-y.
-
-Either way, I feel like that'd be an additional complication with not much
-benefit.
-
-> That said, this isn't too bad either so I guess it's okay.
-
-Yeah, I think it's pretty straightforward as is.
-
->> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
->> +///
->> +/// Callback contexts expose only their matching core helper and cannot=
- be
->> +/// refcounted or shared across threads.
->> +///
->> +/// # Invariants
->> +///
->> +/// In addition to the invariants of `DeviceBase`:
->> +///
->> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_c=
-ore_init_dev()`.
->> +/// - The callback data follows the VFIO registration and first-open/la=
-st-close lifetimes.
->> +///   Open data is destroyed before PCI core close, and registration da=
-ta is
->> +///   released after PCI core unregistration has drained callbacks.
->> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_co=
-re_device, T, Ctx>;
->> +
->> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vd=
-ev) =3D=3D 0);
->> +
->> +impl<T: Operations> Device<T> {
->> +    /// Allocate a VFIO PCI device for subsequent registration.
->> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Sel=
-f>> {
->> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).siz=
-e();
->> +
->> +        // SAFETY: The bound PCI device and static ops are valid. The a=
-llocation
->> +        // includes the full Rust wrapper with kmalloc-compatible size =
-and alignment.
->> +        let raw =3D from_err_ptr(unsafe {
->> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), =
-&Self::OPS)
->> +        })?;
->
-> This doesn't make sure alignment is correct.
-
-It looks correct to me, what do you think is incorrect?
-
-(I think the justification could deal with the fact that _vfio_alloc_device=
-()
-uses kvzalloc(), but the code should be correct.)
-
->> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
->> +
->> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device =
-in this new allocation,
->> +        // which nothing else can access yet. `vfio_pci_core_device` be=
-gins with its
->> +        // `vfio_device`, as asserted above.
->> +        // INVARIANT: The layout and the initialized `raw` are as just =
-described.
->> +        unsafe { Self::init(this.as_ptr()) };
->> +
->> +        // SAFETY: No registration or callbacks can observe this alloca=
-tion yet.
->> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS }=
-;
->> +
->> +        // SAFETY: `this` owns the initial VFIO device reference.
->> +        Ok(unsafe { ARef::from_raw(this) })
->> +    }
->> +}
+>>  (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
 >>
->> [snip]
+>>  (2) Avoid unlocking and locking folios again that do not require a TLB
+>>      flush. But only if it's worth it and doesn't make the code too
+>>      ugly.
 >>
->> +
->> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
->> +///
->> +/// The open callback and the implemented I/O callbacks dispatch to `T`=
-; unimplemented I/O
->> +/// callbacks are not installed. Other installed callbacks use VFIO cor=
-e functions or wrappers.
->> +macro_rules! build_ops {
->> +    ($T:ty) =3D> {
->> +        bindings::vfio_device_ops {
->> +            #[allow(clippy::disallowed_methods)]
->> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
->> +            init: Some(bindings::vfio_pci_core_init_dev),
->> +            release: Some(bindings::vfio_pci_core_release_dev),
->> +            open_device: Some(open_device_cb::<$T>),
->> +            close_device: Some(close_device_cb::<$T>),
->> +            ioctl: if <$T>::HAS_IOCTL {
->> +                Some(ioctl_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->
-> None here (and below) means returning EINVAL instead of forwarding to cor=
-e
-> callbacks. Is this what's whated? Most existing vfio pci variant drivers =
-forward
-> un-implemented callbacks.
+>>  (3) Remove the remaining try_to_unmap_flush() calls before freeing
+>>      folios; we only free folios that we flushed already or that we
+>>      never unmapped.
+>>
+>>  (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
+>>
+>> Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
+>> Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
+>> Cc: stable@vger.kernel.org
+>> Acked-by: Zi Yan <ziy@nvidia.com>
+>> Reviewed-by: Kairui Song <kasong@tencent.com>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> Hmm this seems like a really heavyweight and significant change to be
+> backporting, especially so far.
+> > It's like you're implementing a whole new mechanism here, but also backporting
+> it.
+> 
 
-I suggested this in the last version, as it is consistent with the C API. I=
-f a
-driver wants to forward a callback to the core callback it does that explic=
-itly.
+No way around fixing it without destroying performance, I'm afraid. I tried and
+it would mean giving up delayed tlb flushing completely for reclaim, which is
+just unacceptable.
 
-> Perhaps it's worth changing the C side to switch the meaning, but regardl=
-ess we
-> should consider what's actually the desired behaviour when people use Rus=
-t
-> abstraction's trait "provided methods".
+It's a slightly biggger fix, yes, but I tried to be as little intrusive as
+possible. That's why I'm not sending it as a hotfix but will give it a bit of
+soaking time in -next.
 
-I think returning EINVAL for these missing callbacks is intentional, i.e. t=
-he
-core returning EINVAL is valid behavior.
+> I wonder a bit how the net of these backported patches are going to interact
+> honestly. But maybe I worry too much:)
+> 
+> Maybe I'm just a bit frustrated at the rate of change going on ATM and how
+> completely unmanageable it is to keep up with it all.
+> 
 
->
->> +            read: if <$T>::HAS_READ {
->> +                Some(read_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            write: if <$T>::HAS_WRITE {
->> +                Some(write_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            mmap: if <$T>::HAS_MMAP {
->> +                Some(mmap_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            request: Some(bindings::vfio_pci_core_request),
->> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
->> +                Some(get_region_info_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            match_: Some(bindings::vfio_pci_core_match),
->> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_=
-uuid),
->> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature)=
-,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            bind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind=
-),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            unbind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            detach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_attach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_detach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_detach_ioas: None,
->> +            dma_unmap: None,
->> +        }
->> +    };
+Yeah. Fortunately we have memory reclaim experts around that know this code
+better than I do.
+
+> I fear waking up to an mm with about 20 new mechanisms I wasn't aware of + now I
+> have to figure them out/support them/etc :)))
+> 
+
+Yes, same feeling here having to write fixes for serious problems on a weekly basis.
+
+[...]
+
+>> +	/*
+>> +	 * Don't wait for synchronous discard I/O while keeping other folios
+>> +	 * locked: there is potential for deadlocks and long delays.
+>> +	 */
+>> +	staged_folios_flush(staged);
+>> +	may_sync_discard = true;
+>> +	return folio_alloc_swap(folio, may_sync_discard);
 >> +}
 >> +
->> +/// The registration of a VFIO PCI variant device.
->> +///
->> +/// Owns both the VFIO device reference and the registration data, tyin=
-g
->> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
-istered
->> +/// on construction and unregistered when the `Registration` is dropped=
-.
->> +pub struct Registration<'a, T: Operations> {
->> +    dev: ARef<Device<T>>,
->> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->> +}
->> +
->> +impl<T: Operations> Device<T> {
->> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
->> +
->> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci=
-_device_ops {
->> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
->> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
->> +            Some(get_dmabuf_phys_cb::<T>)
->> +        } else {
->> +            None
->> +        },
->> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
->> +        get_dmabuf_phys: None,
->> +    };
->> +}
->> +
->> +impl<'a, T: Operations> Registration<'a, T> {
->> +    /// Register a previously allocated VFIO PCI device with its callba=
-ck data.
->> +    ///
->> +    /// `dev` must have been allocated for `pdev`, and can be registere=
-d only once. `D` is the
->> +    /// PCI driver bound to `pdev`.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The returned `Registration` must be stored in the bus device pr=
-ivate data of `D`, the
->> +    /// driver bound to `pdev`, and must not be leaked: it has to be dr=
-opped while that driver
->> +    /// is being unbound from `pdev`, or when its probe fails.
->> +    pub unsafe fn new<D: pci::Driver>(
->> +        pdev: &'a pci::Device<device::Core<'_>>,
->> +        dev: &Device<T>,
->> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->> +    ) -> Result<Self> {
->> +        const_assert!(
->> +            D::DRIVER_MANAGED_DMA.is_some(),
->> +            "VFIO drivers must manage DMA ownership"
->> +        );
->> +        const_assert!(
->> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
->> +            "VFIO PCI variant drivers do not support SR-IOV configurati=
-on"
->> +        );
->
-> D has no association with `pci::Device` at all so it can be completely ar=
-bitrary
-> and the checks here don't really serve any soundness purpose.
+> 
+> I genuinely do not think I've ever seen a Cc: stable patch add this much before,
+> it's really crazy.
 
-The unsafe contract currently requires D to be the bound driver, but we can
-avoid relying on that by checking the actual driver. I suggest adding the
-following methods to pci::Device<Bound> instead.
+Oh, you didn't see my PAE patches back then? This here is trivial lol.
 
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 03b210a21cef..444a791ee534 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -795,6 +795,34 @@ pub fn pci_class(&self) -> Class {
-     }
- }
-=20
-+impl Device<device::Bound> {
-+    /// Returns whether the bound driver manages DMA ownership.
-+    #[inline]
-+    pub fn driver_has_managed_dma(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable=
- while registered.
-+        unsafe { (*driver).driver_managed_dma }
-+    }
-+
-+    /// Returns whether the bound driver provides an SR-IOV configuration =
-callback.
-+    #[inline]
-+    pub fn driver_has_sriov_configure(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `sriov_configure` is immutable wh=
-ile registered.
-+        unsafe { (*driver).sriov_configure }.is_some()
-+    }
-+}
-+
- impl<'a> Device<device::Core<'a>> {
-     /// Returns the total number of VFs, or [`None`] if SR-IOV is not avai=
-lable.
-     #[inline]
+> 
+> Can we find some way of breaking this up or something? :)
 
-We could also have a new type pci::BoundDriver with Opaque<bindings::pci_dr=
-iver>
-having the corresponding methods, but that seems overkill for now.
+I wrote this fix to minimally impact existing code. We are just adding helpers
+here to make the changes to shrink_folio_list() below as minimal as possible.
+
+I don't see how splitting up the current patch would make any sense.
+
+Doing the full thing with cleanups first would be something different, but there
+is no way we could backport that.
+
+[...]
+
+>> -	while (!list_empty(folio_list)) {
+>> +	/*
+>> +	 * We reclaim folios in batches, in three phases:
+>> +	 *
+>> +	 * (a) Collect: we take folios from folio_list to pre-process them
+>> +	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
+>> +	 *     list. If no TLB flush is pending for a folio, it moves to the
+>> +	 *     staged(flushed) list directly.
+>> +	 *
+>> +	 * (b) Flush: once we collected a batch of staged folios, or there are
+>> +	 *     no more folios to pre-process, we perform a single TLB flush and
+>> +	 *     move the staged(unflushed) folios to the staged(flushed) list
+>> +	 *     after unlocking them.
+>> +	 *
+>> +	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
+>> +	 *     reclaim them, or to activate them if they are still mapped. Once
+>> +	 *     we took all folios of the batch, we start collecting again (a).
+>> +	 *
+>> +	 * Once all lists are empty, we are done.
+>> +	 *
+>> +	 * TODO: the stages of this algorithm should be cleanly separated.
+> 
+> I mean this TODO is I guess you intended this patch to be reworked right? :)
+
+You mean the code? Yes, as also spelled out in the description above. Not this
+patch.
+
+[...]
+
+>> -			/*
+>> -			 * Flush deferred writable TLB entries before we could
+>> -			 * drop the folio lock and others could start writeback.
+>> -			 */
+>> -			if (folio_test_dirty(folio))
+>> -				try_to_unmap_flush_dirty();
+>> +			unmapped = true;
+> 
+> This seems like you're throwing in an optimisation for fun here too, which isn't
+> really great.
+
+I think it's the same thing we effectively had before: if nobody set delayed
+flushes, no flush for the folio was required.
+
+So it's not something new. if we didn't unmap, there is no need to flush for
+this folio.
+
+> 
+> But claude raised the fact that PTE markers rely on this too (e.g. guard regions
+> can be applied to file-backed mappings, but also UFFDIO_POISON) and you'll get
+> writers writing through stale TLB entries this way, which seems like a really
+> bad (TM) thing.
+
+There might be other delayed TLB flushing issues, sure. I would be surprised if
+there wouldn't be some, because it's complicated.
+
+I spelled one out in the cover letter of v1.
+
+We have flush_tlb_batched_pending() to sync against exactly what you describe.
+
+I am pretty sure guard marker installation so far missed to call
+flush_tlb_batched_pending(). They really have to if they want to make sure no
+stale TLB entries can be used.
+
+zapping will call flush_tlb_batched_pending(), but if guard markers don't need
+that, there might be stale tlb entries (which wont cause corruption or anything
+like that).
+
+I had uffd in mind when working on this. But I was able to convince myself
+(well, AI helped) that it's just no something relevant to happen for uffd.
+
+uffd will just fail if something is already mapped. Which is why it's only used
+either after zapping (flush_tlb_batched_pending()) or on unpopulated ranges. so
+the race doesn't matter, in particular, about UFFDIO_POISON.
+
+Even for guard markers, there is only a tiny time window where you could still
+access the stale entries (while the folio is still in the page cache). It's hard
+to believe that that's really relevant in practice.
+
+The right fix would be to throw in a flush_tlb_batched_pending(), if we care.
+
+But that's completely independent of the changes here. That's just "syncing with
+reclaim" in a way people envisioned. Unfortunately.
+
+> 
+> It's gross to have to 'just know' to think about these things here but I think
+> this should be reconsidered?
+
+Yes, a lot of the delayed tlb flushing is "you have to do the right thing". But
+I don't see us changing that in a fix :)
+
+We'll definetly need better docs, and I packed quite some information into my
+recent tlb flushing commit descriptions + cover letters.
+
+[...[
+
+>>
+> 
+> I think the rest of it needs to be chopped up to be really reviewable, or at
+> least it's late here so :)
+
+This is not really the material you're supposed to review after a long day :) .
+
+If Kairui, Zi and others that are familiar with this code give it their
+blessing, it should be good enough as a fix.
+
+-- 
+Cheers,
+
+David
