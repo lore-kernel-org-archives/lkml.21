@@ -1,101 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796248856;
-	b=bppwNncScYubx1U5eFcOhZNB82gjnuH4hG8CoUNZ24ty+BZwSxegnRiDy4CMg95RVOHb
-	 aFHlKVX6BZJFSckooyi90AUQtLDmorQoHrxC+fOGCvfmbPtG1MvdPqWvOqN2vKjZCvAso
-	 rgT900bNMN3Ohx3vRAgF9nIVrrrsIKVfpTlC16ciNj7uOucGgXj/OnHAWt4je+6rTtMzr
-	 XcAPhYN0n8+J+BRhuD7eMMHyTIaqppapT/VXjuD9JnbCUhSDu/fz1I0DtBHrf767dWTb7
-	 NOgxSccbDI5bfBfqiQkrmxR4vgXh0GhBHkJuoFjRMLxKSMiQfIchECfje9Vz+BQu9Kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248856;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ohG4fV0tPAaDGnutCyyqk+hptQIoAlS8aPzzHy7CMXU=;
-	b=R96LlVR6lr01yzJ6x8SqLCwZ40OhG0wc/HpyF2IFLSsmDWrQfFeGFB+KXpeiQVpi+QCi
-	 hlRVAozmIAYZRyvpdlmiIcN9vQIKx0Lo48+8gYoNWeEftjW63Z3k1728GKXI9v+hUo6sH
-	 c5asLU49N8FfvDhDkVzLEvUEALVLdapf8zta9hIwnfsTk4NFhK6lqGRBRaM7sPLzAl+R8
-	 lAjaPwl0EIZfO2xbLuKoO5SZTibYq3kV8n0EbXnl9nDQTSIM4Qr+XacsNB3DQGZmYiQEB
-	 YapB5DFCys2hpH/PYEaokzPEAt15r61b0W7zvlrXWTm/KUdiwHdY0j7xIWTxDyqBqCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sk8VXmEB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.33
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013033.outbound.protection.outlook.com [40.93.201.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796248934;
+	b=Tw+F81Ve6Ddb6ioGdw/xo9Fy/ODkdkhURbiUoBTg/Evzm/PsXcmrmR5DJ0RxTOMSSyi+
+	 K3XCRj1FG2vqH/D11XD0b3e2dVGIkyu6Cbr0/JoGAFNAawtwWCWX6LSX1JkDfoO7JMgI+
+	 x9kIIipfvItQnpOz6GwVfrYvPhvVlB4HJaFEG1qqY1YZQcjZpS9wyX20tNqNFMQ7Ign4C
+	 7xIMGF+2xNCw6O8EmcUcGdl1WhVnSJcNKLye5EKdCaiai+aCTo3YIhqjBC86MygDwa+gf
+	 jlqFcewqT9uiQ+2y9DJceO16WADnjc2AQq83JXcwSpIjqGml3olDZb9ZIF5cWEDFC9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248934;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=31/KfAhvn0ridtnJJeHsXKxL7hCCPRGOZ1JzBOWWxFw=;
+	b=wn0cUpXd23gZS/AoSdjfkLZsRIW6M75ETfe/tbealffV3lzVDwbhTChEf9RI8QgfYiJ0
+	 Omt5ui+mxnxEWYZzsrpHZVjDJ4f5bZLTE5Iy4Ioj8lKpDZo4jg3WVeIuOk6RQTKZ/dsr/
+	 7ck6jStgCmw01rGEibEcSwitSTJYdlKSSVsngmeX+cxwsGK1IF81mADIO/zF0jzQg1kiz
+	 ynPJXZb9l3S26465Q7sSESeT2aQwQEGIYmZLKHvcE0MgYEFTOgKMrNza++GlqgyBqaW5k
+	 a1VQkmji16TxEPbhDCwZ2L2qoCWARq1rXQFxHYVoCJ+zqdL5LhQdXcJOrrLzilx2aOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbLvjxL2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE65606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FE65606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0797606A322;
+	Wed,  2 Dec 2026 22:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sk8VXmEB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v7r46sMuDYxmKDSXgMsAHLZqecyxEHGqsuASgGK73BWYerbQBquzTPN2IG6lrq9PkqDwtzwCMXY8DgzTTFK8HLp8qWqhJt5dBxlDkNKZbpTgXBYVCp/QYyMqimwT0ALFly9ppG1aHT9Z7K6MYwB/VeljnlD9MCTYr1EFgFqDJGybwsvh1QtMVhUzkB58DGBtAsdu3ZNDpejJ/cZVxJ8DeO14+Dzc/cJDdpqP5GNA/mpRMXS8pqQPlTmRHdpaoQjW0u5BqK49+V3b+lTzqdxFmZhNHSi4yAUKYvWrz9JzlqtCSEmP4ujwfz63HsUp/O/UlSwXDgglN3PBxiC/xmkg5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ohG4fV0tPAaDGnutCyyqk+hptQIoAlS8aPzzHy7CMXU=;
- b=zGIJDb7gFCUsoYm/2BLtLbNSIZLpEqOtmk3+/FJWafxRpjlNELi+F6q/t9zRuj3ZPv1OimqbDFv0C5mKZggU/7cs9nTCbGAg/8fg75vHGLfXsQaSXjs8Wrr0o+e1ZroUf5BtZnDzkveNBaJl3nSaB0pF5KPEptijyqPszk0hoYlixAf0mwuCldHSNY5voutkPsmYzr2SZuYVY5rUKYLiRAKJCRRn6Hx7dPQLBKxg4zUSPkwm5SMl+HOckI4x7ByaRqU5/vShXMf7olO+s2Jm4Uh+8W85dLIS6yxvA3Rfsk4fqeBUQyc4W+ImKeJFNv3bJKWgQsBtvn3YfD94rmt/Vw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ohG4fV0tPAaDGnutCyyqk+hptQIoAlS8aPzzHy7CMXU=;
- b=sk8VXmEBGJEr2uxcCjHAVLoalLqkThUc0sNc4WTimUxkGhgYiFcl6sF9tFeIMpYJVcmijv/QDOAYv5CA+gQTkvWTrCxRsjZcH/zxx8LWQ7glDmmzEsIJayHbezk4A2chII24pbkfBV/a72y9eUc9m+G4E4uvaE4BkGF4iOkAbOg=
-Received: from PH7P220CA0032.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:32b::31)
- by PH7PR12MB5855.namprd12.prod.outlook.com (2603:10b6:510:1d6::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Wed, 2 Dec
- 2026 22:00:47 +0000
-Received: from BY1PEPF0002695D.namprd05.prod.outlook.com
- (2603:10b6:510:32b:cafe::43) by PH7P220CA0032.outlook.office365.com
- (2603:10b6:510:32b::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 22:00:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BY1PEPF0002695D.mail.protection.outlook.com (10.167.244.166) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 22:00:44 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 16:00:44 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 16:00:44 -0600
-Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 16:00:43 -0600
-Message-ID: <067283a4-71bd-da44-ae46-14a45031314d@amd.com>
-Date: Wed, 2 Dec 2026 14:00:38 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbLvjxL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE11F00893;
+	Wed,  2 Dec 2026 22:02:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796248934;
+	bh=31/KfAhvn0ridtnJJeHsXKxL7hCCPRGOZ1JzBOWWxFw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AbLvjxL2KN2Ay4AyJu6ynVPqODQYbU1IuvvbkiGLkDBfIgdjk9v1OqPDFvevST/Rc
+	 5+nzi/1Ns8EeD38HszdoxRncSuGWX5OXBRxoGGoMe9G1kr+B7RzXSlMtpTtI5bvqYk
+	 zt2PDCTCj8I9Yk+t95YtsVjmfTeNT5BDnoKafrwKo6PBlvunh7Q/RLzPULCoWvYzaW
+	 XIvHvVn4SU/4cd5NV0Ih5LnV1NmwPyFzrMmuTkKR9wfMWfmuTm+HtNAO1SYYGj7aCV
+	 eX1f8bR/J+ByMFmhB2PiYcsWEVW7asM6EUgbCuoihoggbBDkHz5iU0oAmlQCwyIcHw
+	 KcQc7K9Sp6f3g==
+Date: Wed, 2 Dec 2026 15:02:11 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Hamdy Abou El Anein <info@daylightlinux.ch>
+Cc: nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] scripts: extract-vmlinux: return failure when extraction
+ fails
+Message-ID: <20261202220211.GB2468262@ax162>
+References: <20261201221013.16216-1-info@daylightlinux.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,584 +57,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH V1] accel/amdxdna: Downgrade user triggered error messages
- to debug
-Content-Language: en-US
-To: Mario Limonciello <superm1@kernel.org>, <ogabbay@kernel.org>,
-	<quic_jhugo@quicinc.com>, <dri-devel@lists.freedesktop.org>,
-	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
-CC: <linux-kernel@vger.kernel.org>, <sonal.santan@amd.com>
-References: <20261202210255.3268104-1-lizhi.hou@amd.com>
- <acef1d27-1c92-431a-a006-ddf0dea9b9dc@kernel.org>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <acef1d27-1c92-431a-a006-ddf0dea9b9dc@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0002695D:EE_|PH7PR12MB5855:EE_
-X-MS-Office365-Filtering-Correlation-Id: ff8aba56-e0a1-4c98-b25e-08df50bfb6fd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|261021121427099003|56012099006|11063799006|261009221727099003|261028144727099003|261009221227099003|261009220027099003|261102123227099003|261009223327099003|261021123027099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	bnZKhcb3/EBpDp3S2P6Zytqd/1/o3VQh64ytbUKoLq0kcOrePcoSnbAgjATHB7N8KRG+0Dj6nzOvKaBV7P7KCEMhm4f8lfSx5bR1NfNoYYBJVgCQHL4ZDqh3JIRCfFKInLkVxiVYvv9gCkjH6wruOZWL7TCSh5APr+P7YfiXlnpZAPKwEUg7f0pnCs8ljVrfT5LUVd3oxgq98Z5aQSSZNiCcu3G73OXc+qxX+orR3HpG+GDA5J9DBvmeI784zshm3EAK5ilrV+dm2ZR831o7QASoO07xR+bceFlhFdlQARl2Tof+tXSlmz0zDBjZkaVrQ6pYxumUm5HAucO/Y89MBmgdp62kOeqn8crnNHry8irQOkki+0CF76PNcXmPEaShmaNjAMDJmmyGnqDaYUTIwrPNWvX2+Fl7yJM8C1oo327sC40m08H0V/yeIhtDOcb6YAqeCpnYdkQ2BI5TRU6qgTyPsTFmaoDwQe5H1F5hn4Tx59YKJeIwmT9/R3gtkbcWt7GQzHFhxZ/F3ERCOHKxoAOpo830pJXcb08BcfookV51usbZYxYDdyQT/QuljDUdfY43vt7GemcKmKxNKX2camPLRpSsr83W1f4y5/OxG8PfvjvoiXq54v0MxxikK/ueHozsfG555vCQVMWiq+L6Rd5FKQFjihMrJanRkivC/Ec+iHhseZnjBasbUGLq/ayvzdyrfbLh+1M+jgIln0RF5Q==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(261021121427099003)(56012099006)(11063799006)(261009221727099003)(261028144727099003)(261009221227099003)(261009220027099003)(261102123227099003)(261009223327099003)(261021123027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	w6PfYEcoC2zH7mGDmVmigRkBIwvIxzP+oZM3D6ijzIXJj0Trngt2DBNH3N9WdR/2pbRqo4YQLoSxvskGsm4tQ27og/Rz2+1/DO5NsM7GYylRP2f9TJ8ucHC4Y+2TgmRWU2uv7D+yZQyUMPI6+TAYTj/DLQa43QS7vxxMMVjb7h1TrjCn/O3IvFcr5LrONHiXvXrmRkmsMiWkD+st4xoFZwuX4oq+3XXz6SUxSj5Zj5nJ5yzZwDPf7f0eblxHA7Qz8aBGT0EfTGgExv451w27GKh2bjEYfC4tvrqsseEOY0RL7cuGmBK2fRn7kBWidqKyEPPdSyJgqiZI4n2B6SBhApHIse8DIAmQVg1+WEKCdWJ2EZ7Kn1TbDrFo8VB9UnwsiOk6+7sLJtORlIg/NdjUH649QRlV4V3UoGegDFpc4AVKdf+rsm7s6tK/khLA/23t
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:00:44.7930
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ff8aba56-e0a1-4c98-b25e-08df50bfb6fd
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0002695D.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5855
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201221013.16216-1-info@daylightlinux.ch>
 
+On Tue, Dec 01, 2026 at 11:10:13PM +0100, Hamdy Abou El Anein wrote:
+> When none of the supported decompression methods yields a kernel
+> image, extract-vmlinux prints an error but returns the exit status
+> of echo, which is normally zero. Callers checking the exit status
+> can therefore mistake an unsuccessful extraction for success.
+> 
+> Explicitly exit with status 1 after the error message, matching
+> extract-ikconfig's failure convention. Preserve status 2 for invalid
+> invocations and status 0 for successful extraction.
+> 
+> Tested invalid raw and gzip-compressed input, missing and empty
+> input, and byte-for-byte extraction of raw, gzip and xz ELF fixtures.
+> 
+> AI assistance: ChatGPT identified the issue, prepared the fix and
+> commit message, and ran local regression tests.
+> 
+> Fixes: 09d481270d44 ("scripts: add extract-vmlinux")
+> Signed-off-by: Hamdy Abou El Anein <info@daylightlinux.ch>
 
-On 12/2/26 13:11, Mario Limonciello wrote:
->
->
-> On 12/2/26 15:02, Lizhi Hou wrote:
->> Many driver messages that report a rejected ioctl argument are logged at
->> error level. Probing optional parameters and passing bad arguments is
->> ordinary user space behaviour, and the handlers already return an error
->> to the caller, so these are not driver errors.
->>
->> Downgrade these messages to debug level so they remain available via
->> dynamic debug without spamming the log.
->>
->> Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
->
-> Thanks for that fix.
->
-> Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Sure. This script is not called during the build but I guess this would
+be the right thing to do if people were chaining a call to this script
+with other commands.
 
-Thanks for reviewing. Sashiko reported few more. It is just direct 
-replacement to DBG output. I will add them when I merge.
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
 
-Lizhi
+> ---
+>  scripts/extract-vmlinux | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/scripts/extract-vmlinux b/scripts/extract-vmlinux
+> index 266df9bc7a48..947182fff26d 100755
+> --- a/scripts/extract-vmlinux
+> +++ b/scripts/extract-vmlinux
+> @@ -63,3 +63,4 @@ check_vmlinux "$img" cat 0
+>  
+>  # Bail out:
+>  echo "$me: Cannot find vmlinux." >&2
+> +exit 1
+> -- 
+> 2.56.1
+> 
 
->
->> ---
->>   drivers/accel/amdxdna/aie2_ctx.c     |  4 ++--
->>   drivers/accel/amdxdna/aie2_message.c |  8 +++----
->>   drivers/accel/amdxdna/aie2_pci.c     | 20 ++++++++---------
->>   drivers/accel/amdxdna/aie4_ctx.c     | 32 ++++++++++++++--------------
->>   drivers/accel/amdxdna/aie4_pci.c     |  8 +++----
->>   drivers/accel/amdxdna/amdxdna_ctx.c  | 14 ++++++------
->>   drivers/accel/amdxdna/amdxdna_gem.c  | 16 +++++++-------
->>   7 files changed, 51 insertions(+), 51 deletions(-)
->>
->> diff --git a/drivers/accel/amdxdna/aie2_ctx.c 
->> b/drivers/accel/amdxdna/aie2_ctx.c
->> index 0a6be8ba8e3ce..aa14f7157f970 100644
->> --- a/drivers/accel/amdxdna/aie2_ctx.c
->> +++ b/drivers/accel/amdxdna/aie2_ctx.c
->> @@ -548,7 +548,7 @@ static int aie2_hwctx_col_list(struct 
->> amdxdna_hwctx *hwctx)
->>         hwctx->num_col = hwctx->num_tiles / 
->> ndev->aie.metadata.core.row_count;
->>       if (!hwctx->num_col || hwctx->num_col > ndev->total_col) {
->> -        XDNA_ERR(xdna, "Invalid num_col %d", hwctx->num_col);
->> +        XDNA_DBG(xdna, "Invalid num_col %d", hwctx->num_col);
->>           return -EINVAL;
->>       }
->>   @@ -953,7 +953,7 @@ static int aie2_hwctx_cu_config(struct 
->> amdxdna_hwctx *hwctx, void *buf, u32 size
->>           return -EINVAL;
->>         if (hwctx->cus) {
->> -        XDNA_ERR(xdna, "Not support re-config CU");
->> +        XDNA_DBG(xdna, "Not support re-config CU");
->>           return -EINVAL;
->>       }
->>   diff --git a/drivers/accel/amdxdna/aie2_message.c 
->> b/drivers/accel/amdxdna/aie2_message.c
->> index d95a18af9b091..078a53586e844 100644
->> --- a/drivers/accel/amdxdna/aie2_message.c
->> +++ b/drivers/accel/amdxdna/aie2_message.c
->> @@ -402,14 +402,14 @@ int aie2_query_status(struct amdxdna_dev_hdl 
->> *ndev, char __user *buf,
->>         if (buf_sz < resp.size) {
->>           ret = -EINVAL;
->> -        XDNA_ERR(xdna, "Bad buffer size. Available: %u. Needs: %u", 
->> buf_sz, resp.size);
->> +        XDNA_DBG(xdna, "Bad buffer size. Available: %u. Needs: %u", 
->> buf_sz, resp.size);
->>           goto fail;
->>       }
->>         size = min(size, resp.size);
->>       if (copy_to_user(buf, buff_addr, size)) {
->>           ret = -EFAULT;
->> -        XDNA_ERR(xdna, "Failed to copy NPU status to user space");
->> +        XDNA_DBG(xdna, "Failed to copy NPU status to user space");
->>           goto fail;
->>       }
->>   @@ -452,14 +452,14 @@ int aie2_query_telemetry(struct 
->> amdxdna_dev_hdl *ndev,
->>         if (buf_sz < resp.size) {
->>           ret = -EINVAL;
->> -        XDNA_ERR(xdna, "Bad buffer size. Available: %u. Needs: %u", 
->> buf_sz, resp.size);
->> +        XDNA_DBG(xdna, "Bad buffer size. Available: %u. Needs: %u", 
->> buf_sz, resp.size);
->>           goto free_buf;
->>       }
->>         size = min(size, resp.size);
->>       if (copy_to_user(buf, addr, size)) {
->>           ret = -EFAULT;
->> -        XDNA_ERR(xdna, "Failed to copy telemetry to user space");
->> +        XDNA_DBG(xdna, "Failed to copy telemetry to user space");
->>           goto free_buf;
->>       }
->>   diff --git a/drivers/accel/amdxdna/aie2_pci.c 
->> b/drivers/accel/amdxdna/aie2_pci.c
->> index cc53c1fc39443..a6564aec0d5b8 100644
->> --- a/drivers/accel/amdxdna/aie2_pci.c
->> +++ b/drivers/accel/amdxdna/aie2_pci.c
->> @@ -668,7 +668,7 @@ static int aie2_get_aie_status(struct 
->> amdxdna_client *client,
->>       ndev = xdna->dev_handle;
->>       buf_sz = min(args->buffer_size, sizeof(status));
->>       if (copy_from_user(&status, u64_to_user_ptr(args->buffer), 
->> buf_sz)) {
->> -        XDNA_ERR(xdna, "Failed to copy AIE request into kernel");
->> +        XDNA_DBG(xdna, "Failed to copy AIE request into kernel");
->>           return -EFAULT;
->>       }
->>   @@ -680,7 +680,7 @@ static int aie2_get_aie_status(struct 
->> amdxdna_client *client,
->>       }
->>         if (copy_to_user(u64_to_user_ptr(args->buffer), &status, 
->> buf_sz)) {
->> -        XDNA_ERR(xdna, "Failed to copy AIE request info to user 
->> space");
->> +        XDNA_DBG(xdna, "Failed to copy AIE request info to user 
->> space");
->>           return -EFAULT;
->>       }
->>   @@ -921,7 +921,7 @@ static int aie2_get_telemetry(struct 
->> amdxdna_client *client,
->>       elem_num = xdna->dev_handle->priv->hwctx_limit;
->>       header_sz = struct_size(header, map, elem_num);
->>       if (args->buffer_size <= header_sz) {
->> -        XDNA_ERR(xdna, "Invalid buffer size");
->> +        XDNA_DBG(xdna, "Invalid buffer size");
->>           return -EINVAL;
->>       }
->>       telemetry_data_sz = args->buffer_size - header_sz;
->> @@ -931,7 +931,7 @@ static int aie2_get_telemetry(struct 
->> amdxdna_client *client,
->>           return -ENOMEM;
->>         if (copy_from_user(header, u64_to_user_ptr(args->buffer), 
->> sizeof(*header))) {
->> -        XDNA_ERR(xdna, "Failed to copy telemetry header from user");
->> +        XDNA_DBG(xdna, "Failed to copy telemetry header from user");
->>           return -EFAULT;
->>       }
->>   @@ -952,7 +952,7 @@ static int aie2_get_telemetry(struct 
->> amdxdna_client *client,
->>       }
->>         if (copy_to_user(u64_to_user_ptr(args->buffer), header, 
->> header_sz)) {
->> -        XDNA_ERR(xdna, "Copy header failed");
->> +        XDNA_DBG(xdna, "Copy header failed");
->>           return -EFAULT;
->>       }
->>   @@ -1029,7 +1029,7 @@ static int aie2_get_info(struct 
->> amdxdna_client *client, struct amdxdna_drm_get_i
->>           ret = aie2_get_preempt_state(client, args);
->>           break;
->>       default:
->> -        XDNA_ERR(xdna, "Not supported request parameter %u", 
->> args->param);
->> +        XDNA_DBG(xdna, "Not supported request parameter %u", 
->> args->param);
->>           ret = -EOPNOTSUPP;
->>       }
->>   @@ -1100,7 +1100,7 @@ static int aie2_get_array(struct 
->> amdxdna_client *client,
->>           ret = amdxdna_drm_get_bo_usage(&xdna->ddev, args);
->>           break;
->>       default:
->> -        XDNA_ERR(xdna, "Not supported request parameter %u", 
->> args->param);
->> +        XDNA_DBG(xdna, "Not supported request parameter %u", 
->> args->param);
->>           ret = -EOPNOTSUPP;
->>       }
->>   @@ -1121,7 +1121,7 @@ static int aie2_set_power_mode(struct 
->> amdxdna_client *client,
->>         if (copy_from_user(&power_state, u64_to_user_ptr(args->buffer),
->>                  sizeof(power_state))) {
->> -        XDNA_ERR(xdna, "Failed to copy power mode request into 
->> kernel");
->> +        XDNA_DBG(xdna, "Failed to copy power mode request into 
->> kernel");
->>           return -EFAULT;
->>       }
->>   @@ -1130,7 +1130,7 @@ static int aie2_set_power_mode(struct 
->> amdxdna_client *client,
->>         power_mode = power_state.power_mode;
->>       if (power_mode > POWER_MODE_TURBO) {
->> -        XDNA_ERR(xdna, "Invalid power mode %d", power_mode);
->> +        XDNA_DBG(xdna, "Invalid power mode %d", power_mode);
->>           return -EINVAL;
->>       }
->>   @@ -1191,7 +1191,7 @@ static int aie2_set_state(struct 
->> amdxdna_client *client,
->>           ret = aie2_set_preempt_state(client, args);
->>           break;
->>       default:
->> -        XDNA_ERR(xdna, "Not supported request parameter %u", 
->> args->param);
->> +        XDNA_DBG(xdna, "Not supported request parameter %u", 
->> args->param);
->>           ret = -EOPNOTSUPP;
->>           break;
->>       }
->> diff --git a/drivers/accel/amdxdna/aie4_ctx.c 
->> b/drivers/accel/amdxdna/aie4_ctx.c
->> index 25c801a89488c..b3cb347c00b78 100644
->> --- a/drivers/accel/amdxdna/aie4_ctx.c
->> +++ b/drivers/accel/amdxdna/aie4_ctx.c
->> @@ -366,14 +366,14 @@ static int aie4_hwctx_umq_init(struct 
->> amdxdna_hwctx *hwctx)
->>       /* Queue lives in user-allocated BO so device can access it 
->> under PASID. */
->>       umq_bo = amdxdna_gem_get_obj(hwctx->client, hwctx->umq_bo_hdl, 
->> AMDXDNA_BO_SHARE);
->>       if (!umq_bo) {
->> -        XDNA_ERR(xdna, "cannot find umq_bo handle %d", 
->> hwctx->umq_bo_hdl);
->> +        XDNA_DBG(xdna, "cannot find umq_bo handle %d", 
->> hwctx->umq_bo_hdl);
->>           return -ENOENT;
->>       }
->>         /* Ensure user BO can hold queue header and direct/indirect 
->> packet arrays. */
->>       if (umq_bo->mem.size < sizeof(*qhdr) ||
->>           (umq_bo->mem.size < sizeof(*qhdr) + pkts_sz + 
->> indir_pkts_sz)) {
->> -        XDNA_ERR(xdna, "umq_bo size %zu is too small",
->> +        XDNA_DBG(xdna, "umq_bo size %zu is too small",
->>                (size_t)umq_bo->mem.size);
->>           ret = -EINVAL;
->>           goto put_umq_bo;
->> @@ -728,7 +728,7 @@ static int fill_indirect_pkt(struct 
->> amdxdna_hwctx_priv *priv, u64 slot_idx,
->>       u16 i;
->>         if (!entries || entries > HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
->> -        XDNA_ERR(priv->hwctx->client->xdna, "Invalid indirect 
->> entries %u", entries);
->> +        XDNA_DBG(priv->hwctx->client->xdna, "Invalid indirect 
->> entries %u", entries);
->>           return -EINVAL;
->>       }
->>   @@ -742,11 +742,11 @@ static int fill_indirect_pkt(struct 
->> amdxdna_hwctx_priv *priv, u64 slot_idx,
->>             /* Validate uc_index against indirect packet bounds 
->> before publication. */
->>           if (uci >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
->> -            XDNA_ERR(priv->hwctx->client->xdna, "Invalid uc index 
->> %d", uci);
->> +            XDNA_DBG(priv->hwctx->client->xdna, "Invalid uc index 
->> %d", uci);
->>               return -EINVAL;
->>           }
->>           if (upper_32_bits(dtrace_buf) > U16_MAX) {
->> -            XDNA_ERR(priv->hwctx->client->xdna,
->> +            XDNA_DBG(priv->hwctx->client->xdna,
->>                    "Invalid dtrace buffer address 0x%llx", dtrace_buf);
->>               return -EINVAL;
->>           }
->> @@ -813,19 +813,19 @@ static int validate_cmd_abo(struct amdxdna_dev 
->> *xdna, struct amdxdna_gem_obj *cm
->>         op = amdxdna_cmd_get_op(cmd_abo);
->>       if (op != ERT_START_DPU) {
->> -        XDNA_ERR(xdna, "Invalid exec buf op, %d", op);
->> +        XDNA_DBG(xdna, "Invalid exec buf op, %d", op);
->>           return -EINVAL;
->>       }
->>         dpu = amdxdna_cmd_get_payload(cmd_abo, &payload_size);
->>       if (!dpu || payload_size < sizeof(*dpu)) {
->> -        XDNA_ERR(xdna, "Invalid DPU payload, size %u", payload_size);
->> +        XDNA_DBG(xdna, "Invalid DPU payload, size %u", payload_size);
->>           return -EINVAL;
->>       }
->>       chained = READ_ONCE(dpu->chained);
->>       if (chained >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES ||
->>           payload_size < (u32)(chained + 1) * sizeof(*dpu)) {
->> -        XDNA_ERR(xdna, "Invalid DPU chained entries %u, payload %u",
->> +        XDNA_DBG(xdna, "Invalid DPU chained entries %u, payload %u",
->>                chained, payload_size);
->>           return -EINVAL;
->>       }
->> @@ -834,7 +834,7 @@ static int validate_cmd_abo(struct amdxdna_dev 
->> *xdna, struct amdxdna_gem_obj *cm
->>           u64 dtrace_buf = READ_ONCE(dpu->dtrace_buffer);
->>             if (upper_32_bits(dtrace_buf) > U16_MAX) {
->> -            XDNA_ERR(xdna, "Invalid dtrace buffer address 0x%llx", 
->> dtrace_buf);
->> +            XDNA_DBG(xdna, "Invalid dtrace buffer address 0x%llx", 
->> dtrace_buf);
->>               return -EINVAL;
->>           }
->>       } else {
->> @@ -843,11 +843,11 @@ static int validate_cmd_abo(struct amdxdna_dev 
->> *xdna, struct amdxdna_gem_obj *cm
->>               u64 dtrace_buf = READ_ONCE(dpu[i].dtrace_buffer);
->>                 if (uci >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
->> -                XDNA_ERR(xdna, "Invalid uc index %u", uci);
->> +                XDNA_DBG(xdna, "Invalid uc index %u", uci);
->>                   return -EINVAL;
->>               }
->>               if (upper_32_bits(dtrace_buf) > U16_MAX) {
->> -                XDNA_ERR(xdna, "Invalid dtrace buffer address 
->> 0x%llx", dtrace_buf);
->> +                XDNA_DBG(xdna, "Invalid dtrace buffer address 
->> 0x%llx", dtrace_buf);
->>                   return -EINVAL;
->>               }
->>           }
->> @@ -1273,14 +1273,14 @@ static int get_cmd_bos(struct amdxdna_hwctx 
->> *hwctx, struct amdxdna_sched_job *jo
->>         payload = amdxdna_cmd_get_payload(job->cmd_bo, &payload_len);
->>       if (!payload) {
->> -        XDNA_ERR(xdna, "Invalid cmd payload for chained cmd");
->> +        XDNA_DBG(xdna, "Invalid cmd payload for chained cmd");
->>           return -EINVAL;
->>       }
->>       ccnt = READ_ONCE(payload->command_count);
->>       /* A command chain cannot exceed queue capacity. */
->>       if (!ccnt || ccnt > CTX_MAX_CMDS ||
->>           payload_len < struct_size(payload, data, ccnt)) {
->> -        XDNA_ERR(xdna, "Invalid command count %u", ccnt);
->> +        XDNA_DBG(xdna, "Invalid command count %u", ccnt);
->>           return -EINVAL;
->>       }
->>   @@ -1293,7 +1293,7 @@ static int get_cmd_bos(struct amdxdna_hwctx 
->> *hwctx, struct amdxdna_sched_job *jo
->>             abo = amdxdna_gem_get_obj(hwctx->client, boh, 
->> AMDXDNA_BO_SHARE);
->>           if (!abo) {
->> -            XDNA_ERR(xdna, "Failed to find cmd BO %u at index %u", 
->> boh, i);
->> +            XDNA_DBG(xdna, "Failed to find cmd BO %u at index %u", 
->> boh, i);
->>               ret = -ENOENT;
->>               goto put_bos;
->>           }
->> @@ -1483,13 +1483,13 @@ int aie4_cmd_submit(struct amdxdna_hwctx 
->> *hwctx, struct amdxdna_sched_job *job,
->>       XDNA_DBG(xdna, "ctx %s job %p received", hwctx->name, job);
->>         if (!job->cmd_bo) {
->> -        XDNA_ERR(xdna, "No command BO in job");
->> +        XDNA_DBG(xdna, "No command BO in job");
->>           return -EINVAL;
->>       }
->>         op = amdxdna_cmd_get_op(job->cmd_bo);
->>       if (op != ERT_START_DPU && op != ERT_CMD_CHAIN) {
->> -        XDNA_ERR(xdna, "Invalid cmd opcode %d", op);
->> +        XDNA_DBG(xdna, "Invalid cmd opcode %d", op);
->>           return -EINVAL;
->>       }
->>   diff --git a/drivers/accel/amdxdna/aie4_pci.c 
->> b/drivers/accel/amdxdna/aie4_pci.c
->> index ebb87afa6afb3..3222cc8b92550 100644
->> --- a/drivers/accel/amdxdna/aie4_pci.c
->> +++ b/drivers/accel/amdxdna/aie4_pci.c
->> @@ -964,7 +964,7 @@ static int aie4_get_info(struct amdxdna_client 
->> *client, struct amdxdna_drm_get_i
->>           ret = aie4_query_resource_info(client, args);
->>           break;
->>       default:
->> -        XDNA_ERR(xdna, "Not supported request parameter %u", 
->> args->param);
->> +        XDNA_DBG(xdna, "Not supported request parameter %u", 
->> args->param);
->>           ret = -EOPNOTSUPP;
->>       }
->>   @@ -990,7 +990,7 @@ static int aie4_set_power_mode(struct 
->> amdxdna_client *client,
->>         if (copy_from_user(&power_state, u64_to_user_ptr(args->buffer),
->>                  sizeof(power_state))) {
->> -        XDNA_ERR(xdna, "Failed to copy power mode request into 
->> kernel");
->> +        XDNA_DBG(xdna, "Failed to copy power mode request into 
->> kernel");
->>           return -EFAULT;
->>       }
->>   @@ -999,7 +999,7 @@ static int aie4_set_power_mode(struct 
->> amdxdna_client *client,
->>         power_mode = power_state.power_mode;
->>       if (power_mode > POWER_MODE_TURBO) {
->> -        XDNA_ERR(xdna, "Invalid power mode %d", power_mode);
->> +        XDNA_DBG(xdna, "Invalid power mode %d", power_mode);
->>           return -EINVAL;
->>       }
->>   @@ -1031,7 +1031,7 @@ static int aie4_set_state(struct 
->> amdxdna_client *client,
->>           ret = aie4_set_power_mode(client, args);
->>           break;
->>       default:
->> -        XDNA_ERR(xdna, "Not supported request parameter %u", 
->> args->param);
->> +        XDNA_DBG(xdna, "Not supported request parameter %u", 
->> args->param);
->>           ret = -EOPNOTSUPP;
->>           break;
->>       }
->> diff --git a/drivers/accel/amdxdna/amdxdna_ctx.c 
->> b/drivers/accel/amdxdna/amdxdna_ctx.c
->> index 8601655cecdb5..1be859b7baa76 100644
->> --- a/drivers/accel/amdxdna/amdxdna_ctx.c
->> +++ b/drivers/accel/amdxdna/amdxdna_ctx.c
->> @@ -241,7 +241,7 @@ int amdxdna_drm_create_hwctx_ioctl(struct 
->> drm_device *dev, void *data, struct dr
->>           return -ENOMEM;
->>         if (copy_from_user(&hwctx->qos, u64_to_user_ptr(args->qos_p), 
->> sizeof(hwctx->qos))) {
->> -        XDNA_ERR(xdna, "Access QoS info failed");
->> +        XDNA_DBG(xdna, "Access QoS info failed");
->>           kfree(hwctx);
->>           return -EFAULT;
->>       }
->> @@ -369,7 +369,7 @@ int amdxdna_drm_config_hwctx_ioctl(struct 
->> drm_device *dev, void *data, struct dr
->>       case DRM_AMDXDNA_HWCTX_REMOVE_FW_BUF:
->>           /* For those types that param_val is pointer */
->>           if (buf_size > PAGE_SIZE) {
->> -            XDNA_ERR(xdna, "Config param buffer too large");
->> +            XDNA_DBG(xdna, "Config param buffer too large");
->>               return -E2BIG;
->>           }
->>   @@ -615,7 +615,7 @@ int amdxdna_cmd_submit(struct amdxdna_client 
->> *client,
->>       if (cmd_bo_hdl != AMDXDNA_INVALID_BO_HANDLE) {
->>           job->cmd_bo = amdxdna_gem_get_obj(client, cmd_bo_hdl, 
->> AMDXDNA_BO_SHARE);
->>           if (!job->cmd_bo) {
->> -            XDNA_ERR(xdna, "Failed to get cmd bo from %d", cmd_bo_hdl);
->> +            XDNA_DBG(xdna, "Failed to get cmd bo from %d", cmd_bo_hdl);
->>               ret = -EINVAL;
->>               goto free_job;
->>           }
->> @@ -633,7 +633,7 @@ int amdxdna_cmd_submit(struct amdxdna_client 
->> *client,
->>         ret = amdxdna_arg_bos_lookup(client, job, arg_bo_hdls, 
->> arg_bo_cnt);
->>       if (ret) {
->> -        XDNA_ERR(xdna, "Argument BOs lookup failed, ret %d", ret);
->> +        XDNA_DBG(xdna, "Argument BOs lookup failed, ret %d", ret);
->>           goto cmd_put;
->>       }
->>   @@ -709,13 +709,13 @@ static int amdxdna_drm_submit_execbuf(struct 
->> amdxdna_client *client,
->>       int ret;
->>         if (args->arg_count > MAX_ARG_COUNT) {
->> -        XDNA_ERR(xdna, "Invalid arg bo count %d", args->arg_count);
->> +        XDNA_DBG(xdna, "Invalid arg bo count %d", args->arg_count);
->>           return -EINVAL;
->>       }
->>         /* Only support single command for now. */
->>       if (args->cmd_count != 1) {
->> -        XDNA_ERR(xdna, "Invalid cmd bo count %d", args->cmd_count);
->> +        XDNA_DBG(xdna, "Invalid cmd bo count %d", args->cmd_count);
->>           return -EINVAL;
->>       }
->>   @@ -759,7 +759,7 @@ int amdxdna_drm_submit_cmd_ioctl(struct 
->> drm_device *dev, void *data, struct drm_
->>           return amdxdna_drm_submit_execbuf(client, args);
->>       }
->>   -    XDNA_ERR(client->xdna, "Invalid command type %d", args->type);
->> +    XDNA_DBG(client->xdna, "Invalid command type %d", args->type);
->>       return -EINVAL;
->>   }
->>   diff --git a/drivers/accel/amdxdna/amdxdna_gem.c 
->> b/drivers/accel/amdxdna/amdxdna_gem.c
->> index 8454f3780d737..3de8e1b55aea4 100644
->> --- a/drivers/accel/amdxdna/amdxdna_gem.c
->> +++ b/drivers/accel/amdxdna/amdxdna_gem.c
->> @@ -123,7 +123,7 @@ amdxdna_gem_heap_alloc(struct amdxdna_gem_obj *abo)
->>       mutex_lock(&client->mm_lock);
->>         if (!mem->size || mem->size > 
->> xdna->dev_info->dev_heap_max_size) {
->> -        XDNA_ERR(xdna, "Invalid dev bo size 0x%lx, max heap 0x%lx",
->> +        XDNA_DBG(xdna, "Invalid dev bo size 0x%lx, max heap 0x%lx",
->>                mem->size, xdna->dev_info->dev_heap_max_size);
->>           ret = -EINVAL;
->>           goto unlock_out;
->> @@ -1111,7 +1111,7 @@ amdxdna_gem_create_cbuf_object(struct 
->> drm_device *dev, struct amdxdna_drm_create
->>       u64 align;
->>         if (!size) {
->> -        XDNA_ERR(xdna, "Invalid BO size 0x%llx", args->size);
->> +        XDNA_DBG(xdna, "Invalid BO size 0x%llx", args->size);
->>           return ERR_PTR(-EINVAL);
->>       }
->>   @@ -1220,7 +1220,7 @@ amdxdna_drm_create_dev_heap_bo(struct 
->> drm_device *dev,
->> WARN_ON(!is_power_of_2(xdna->dev_info->dev_mem_size));
->>       XDNA_DBG(xdna, "Requested dev heap size 0x%llx", args->size);
->>       if (!args->size || !IS_ALIGNED(args->size, 
->> xdna->dev_info->dev_mem_size)) {
->> -        XDNA_ERR(xdna, "The dev heap size 0x%llx is not multiple of 
->> 0x%lx",
->> +        XDNA_DBG(xdna, "The dev heap size 0x%llx is not multiple of 
->> 0x%lx",
->>                args->size, xdna->dev_info->dev_mem_size);
->>           return ERR_PTR(-EINVAL);
->>       }
->> @@ -1235,14 +1235,14 @@ amdxdna_drm_create_dev_heap_bo(struct 
->> drm_device *dev,
->>         if (!xdna->dev_info->ops->hwctx_heap_expand &&
->>           client->dev_heap_nid > 0) {
->> -        XDNA_ERR(xdna, "Heap expansion is not supported");
->> +        XDNA_DBG(xdna, "Heap expansion is not supported");
->>           ret = -EOPNOTSUPP;
->>           goto mm_unlock;
->>       }
->>         if (client->total_heap_size + abo->mem.size >
->>           xdna->dev_info->dev_heap_max_size) {
->> -        XDNA_ERR(xdna, "Heap size 0x%lx + 0x%lx exceeds max 0x%lx",
->> +        XDNA_DBG(xdna, "Heap size 0x%lx + 0x%lx exceeds max 0x%lx",
->>                client->total_heap_size, abo->mem.size,
->>                xdna->dev_info->dev_heap_max_size);
->>           ret = -ENOSPC;
->> @@ -1282,7 +1282,7 @@ amdxdna_drm_create_dev_bo(struct drm_device *dev,
->>       int ret;
->>         if (!aligned_sz) {
->> -        XDNA_ERR(xdna, "Invalid BO size 0x%llx", args->size);
->> +        XDNA_DBG(xdna, "Invalid BO size 0x%llx", args->size);
->>           return ERR_PTR(-EINVAL);
->>       }
->>   @@ -1541,7 +1541,7 @@ int amdxdna_drm_sync_bo_ioctl(struct 
->> drm_device *dev,
->>         gobj = drm_gem_object_lookup(filp, args->handle);
->>       if (!gobj) {
->> -        XDNA_ERR(xdna, "Lookup GEM object failed");
->> +        XDNA_DBG(xdna, "Lookup GEM object failed");
->>           return -ENOENT;
->>       }
->>       abo = to_xdna_obj(gobj);
->> @@ -1572,7 +1572,7 @@ int amdxdna_drm_sync_bo_ioctl(struct drm_device 
->> *dev,
->>       } else {
->>           ret = amdxdna_gem_pin(abo);
->>           if (ret) {
->> -            XDNA_ERR(xdna, "Pin BO %d failed, ret %d", args->handle, 
->> ret);
->> +            XDNA_DBG(xdna, "Pin BO %d failed, ret %d", args->handle, 
->> ret);
->>               goto put_obj;
->>           }
->
+-- 
+Cheers,
+Nathan
