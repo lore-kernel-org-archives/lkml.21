@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204263;
-	b=bKjLFAndkcEoEYcRYIjt2AwaBRZm2pc3XCLFjRcdZMiw9y4Sg9YYsH+QsYuDAfx/tFjj
-	 907OQtnJ7gH2FeIoDV1o22vKeRkUBA9gO7mfJANb53SADn2RnWqIcBE/io4bMqqLi4ZW7
-	 IVTqXy2fd9d+UPi1WYv609i4SZzoHZg+4cVrcJri3VYcZhoFxrNTcEDEbHYpc4lIc+odv
-	 K9Ut2UCoByM23PdLEFgMWw8YWAXiYWWC766RnCJZtFR5nr9souhucSlaMqkHPwqSVlNV4
-	 s78xjVqtm8i8S1tpAI8jZP9VOzozDpYNwGXCYqy8Icuan8jv0IcGQSeKNsegZttsPcQ==
+	t=1796204269;
+	b=SjhQzUyOUX0Rld9/EIvbuU9k1Ov+uqVyVDFRk2Jrm3BWtS2v1GtJNHI9ITTo0meGBcUu
+	 2ujhbS77FPlmklrqCPB7iQXjY0tCcHPDjMMX4/PTNy0duQjnXuHXkKGMTJpZWSxn3zdRS
+	 M7sWoBKs8eGAWHzTJDkBAU2w4JxfI5CUz5OKeUO1GkiJQE00AYOxRn5aulqZyIeYzIL5Q
+	 qvkW3YCxRvTkLXOHsA/4EfWYZ86QTEuwF0rPpJK2SRJYE998zUttH8fR7CEGxfnggzy9Q
+	 fybk/ruIMW+wOkv8m3XKcUBTeVbODZwRMmKwuFqgCVIykolc4DKwUSn5QzxDPLMxp4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BS7ui4tiEFEUC1s0KSbDAZFJb5BHPfNm8Salj5pMvmM=;
-	b=nqGmdH6Gzf2aPFPNCjKFT91MeOfaFmKAOyjnUdxgq4CyMJ1SW1aDaylxAtOgheSvWnkh
-	 7G4/oVG72oWdRC9Qth3+w4IzHzgq5M8MQ7dzuaBN2xVqysShcRlx+WLJe3jazVDl4RXmY
-	 MPvHVNSu+ML2R8AcmAUeEF5KEcCAWTdhgKXJ1YgbmlcPycTefCdCpf2rgUm1wJ5n+zskM
-	 L3H4J5IY/GszMc8/aZB7XPC+3mQoH+YpTPF4P2fTUHmga9IDaO5/ConmMZePxgHqlquxe
-	 vmBkpswGrNAlWJC/CvffHTnK08sOvzaxRBMjvB+G+I2OUQb+xtnm+albSBMtvb3WB/Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=s+/2aWRWf9uTRkZnz4IW59/wz4cvueBuT88NVCcLENc=;
+	b=CmTx6DgK3kMjyho/qmSVGH8D78eQdC1w+DlO3b6tsDrr6y58N9MXJnVp7VDZN+ia0oCE
+	 XvDKuNoOQABtFn7ffYbMwAmO7xbE/hHIBgz0f8NbssziroWNsmSR96wXSezbZpgOmpWmU
+	 +q9tzCctt/B9lY7GxxXds7oKuGEpphVPQAzU1nMr+GZawO3QqxqLeOAu65SwCh1qI2jhu
+	 Ltr9rW0X6C6HTv4f99nNrGoUH3k92C8ZZ6qlhcy35bQALx4naZsZCFOf16D8FR03dIhjG
+	 DJkGlBpwxkNw+twrHmCR1rUV70FdPpnPJHPHK4iV5RWiuamoll/4zvnPI1LKNuH75FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ithVp1IL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dbyg7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCE7606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7707606A31A;
+	Wed,  2 Dec 2026 09:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ithVp1IL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E1C1F00896;
-	Wed,  2 Dec 2026 09:37:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dbyg7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352F01F00897;
+	Wed,  2 Dec 2026 09:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204262;
-	bh=BS7ui4tiEFEUC1s0KSbDAZFJb5BHPfNm8Salj5pMvmM=;
-	h=From:To:Cc:Subject:Date;
-	b=ithVp1ILNb3vgtmm9aPN79kkr3yO0yLLzJ+5G0Fq0szPwX7X0+06lYvbYaoUm/t4G
-	 SbV0tgU2Xs67XW6/YiNEaAZBqsD9cBCzeKc5hqhCnHwhYx6HazZLP8nPWa5ITNVrGM
-	 qTVusEfWmF701bk0zAxrVK0ktEWP7MlqUqgfVyz/QAwqNqQC5AWle+E5EAePb4zGSQ
-	 zE/DEr3iWGmR5wUDNWhcsVG8WhwmfnyZvQofWCAquMOlniZm07z+CjNIZVyx5sOjET
-	 dOVb95EE+IrmUiMwbEyx7SsnH5XW2StrT8U3aLw+jLKX0B00Yb/grQioMSdv/4dM8u
-	 72kJ8bVZcM/Og==
+	s=k20260515; t=1796204269;
+	bh=s+/2aWRWf9uTRkZnz4IW59/wz4cvueBuT88NVCcLENc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=P1dbyg7VQemH4CiqFplkJ2I4l99Kfv3LA/S3Ee/QVpEX5Zjow3trm8H6Cel4pOk8q
+	 sCM2bjM0N7+FvJGFVs2FPxNQFTxSGqDZFIPZ8qNuvgV3lEhEEX+myvirrsHu+jLdxs
+	 +qXLEcSEZJxoufMn4qEEZ4eHhO5wvm0QOFVvjwtqI3QPbQIk/IANGdgiaUfk7MvOrh
+	 7IRcwmsfn4NXfKOLjr3hiuH/O3McjXq5FJr+PZfR6zOs4xtiMAkoXDxDkM67+9SjrZ
+	 BGi2hZFJKgHA+LBEQuTfJpHMMHkO2ljyUi+sRWRu3+iyjyjZjeTGflCBmK7vEuLJzI
+	 lfBzyUR1IhEAg==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	David Fries <David@Fries.net>,
-	Evgeniy Polyakov <zbr@ioremap.net>,
-	franm@hrz.tu-chemnitz.de,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+To: lee@kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Markus Franke <franke.m@sebakmt.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Thomas Bogendoerfer <tbogendoerfer@suse.de>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>
-Subject: [PATCH 0/6] w1: Fix Critical and High issues reported by Sashiko
-Date: Wed,  2 Dec 2026 09:36:42 +0000
-Message-ID: <cover.1796204137.git.lee@kernel.org>
+	Evgeniy Polyakov <zbr@ioremap.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	David Fries <David@Fries.net>,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
+Date: Wed,  2 Dec 2026 09:36:43 +0000
+Message-ID: <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796204137.git.lee@kernel.org>
+References: <cover.1796204137.git.lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,49 +62,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
+violating the driver model lifetime rules.  If another thread holds a
+reference on sl->dev (such as via sysfs or device iteration), the
+embedded struct device is freed while still in use, causing a
+use-after-free when w1_slave_release() later runs.  Similarly,
+__w1_attach_slave_device() calls put_device(&sl->dev) on registration
+failure, so freeing sl in w1_slave_release() means
+w1_attach_slave_device() must not touch or free sl afterwards.
 
-This series addresses all open Critical and High severity reports in
-the 1-Wire (w1) subsystem.  It is based on v7.4-rc4 as it builds on
-the w1 locking fixes merged in char-misc-7.4-rc4.  It fixes a slave
-device lifetime use-after-free, a kthread teardown / netlink race, an
-uninitialised heap leak and byte-count truncation in block reads,
-unlocked w1_masters removal traversal, a runtime crccheck NULL pointer
-dereference, and an unbounded MMIO polling loop.
+Move kfree(sl) and the final atomic_dec(&master->refcnt) into
+w1_slave_release() so both the slave and its master remain valid until
+the final device reference is released.  Adjust w1_unref_slave() to
+decrement dev->refcnt only when refcnt remains non-zero, and update the
+error path in w1_attach_slave_device() accordingly.
 
-Cc: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: David Fries <David@Fries.net>
-Cc: Evgeniy Polyakov <zbr@ioremap.net>
-Cc: franm@hrz.tu-chemnitz.de
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Markus Franke <franke.m@sebakmt.com>
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: Thomas Bogendoerfer <tbogendoerfer@suse.de>
-Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
+Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/w1/w1.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Lee Jones (6):
-  w1: Free slave structure in w1_slave_release()
-  w1: Synchronise thread teardown with netlink callbacks
-  w1: Return actual bytes read from w1_read_block() and rw_read()
-  w1: Protect w1_masters traversal with w1_mlock during removal
-  w1: ds28e04: Always allocate family data to avoid NULL dereference
-  w1: sgi: Add timeout to sgi_w1_wait() polling loop
-
- drivers/w1/masters/ds2490.c    |  2 +-
- drivers/w1/masters/sgi_w1.c    |  9 ++++++---
- drivers/w1/slaves/w1_ds28e04.c | 18 +++++++----------
- drivers/w1/w1.c                | 35 +++++++++++++++++++++-------------
- drivers/w1/w1_int.c            | 16 +++++++++++-----
- drivers/w1/w1_io.c             |  7 +++++--
- drivers/w1/w1_netlink.c        |  9 +++++++--
- include/linux/w1.h             |  4 ++--
- 8 files changed, 61 insertions(+), 39 deletions(-)
-
+diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
+index 4eb785c643c9..048cf8cb7f6b 100644
+--- a/drivers/w1/w1.c
++++ b/drivers/w1/w1.c
+@@ -75,11 +75,17 @@ static void w1_master_release(struct device *dev)
+ static void w1_slave_release(struct device *dev)
+ {
+ 	struct w1_slave *sl = dev_to_w1_slave(dev);
++	struct w1_master *master = sl->master;
+ 
+ 	dev_dbg(dev, "%s: Releasing %s [%p]\n", __func__, sl->name, sl);
+ 
+ 	w1_family_put(sl->family);
+-	sl->master->slave_count--;
++	master->slave_count--;
++#ifdef DEBUG
++	memset(sl, 0, sizeof(*sl));
++#endif
++	kfree(sl);
++	atomic_dec(&master->refcnt);
+ }
+ 
+ static ssize_t name_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -761,10 +767,8 @@ int w1_attach_slave_device(struct w1_master *dev, struct w1_reg_num *rn)
+ 
+ 	err = __w1_attach_slave_device(sl);
+ 	if (err < 0) {
+-		dev_err(&dev->dev, "%s: Attaching %s failed.\n", __func__,
+-			 sl->name);
+-		atomic_dec(&sl->master->refcnt);
+-		kfree(sl);
++		dev_err(&dev->dev, "%s: Attaching %02x-%012llx failed.\n",
++			__func__, rn->family, (unsigned long long)rn->id);
+ 		return err;
+ 	}
+ 
+@@ -806,12 +810,9 @@ int w1_unref_slave(struct w1_slave *sl)
+ 
+ 		w1_family_notify(BUS_NOTIFY_DEL_DEVICE, sl);
+ 		device_unregister(&sl->dev);
+-		#ifdef DEBUG
+-		memset(sl, 0, sizeof(*sl));
+-		#endif
+-		kfree(sl);
++	} else {
++		atomic_dec(&dev->refcnt);
+ 	}
+-	atomic_dec(&dev->refcnt);
+ 	return refcnt;
+ }
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
