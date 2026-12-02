@@ -1,44 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180663;
-	b=JeujxBjKZLrmMp985fdoJvPkCZuf84Rqc6YqgZ6qpnowjLdE0U2FcDdmn9f7Y4ktx6sk
-	 mezohgxo/F5LLs08dmmnhlhCf9aLrMdKprAWRhtip3/FOmGltXl1srcXS5c2C4mkG2UfI
-	 AZ6rWH8foIbAS1JX/Cu3wfdHlijVRbSOHcWb5cRUK3q0iy72k4IUdSR7WxQcJJFnk8GWQ
-	 6yc43tuFGJLHmF6JfYKWRx9JetM4SlSnnceBl6O8SDFxO+mTS4oHo7DdOTWl38YXXoJaB
-	 FKWtMFmrvfuhOIPUBW+dH4Kifm9sfpaJ6jcFu8bD1sxzwTS5mvp5CtSYiXry1MUATMg==
+	t=1796180747;
+	b=JLx2zP40awLk3K0/p78p0zvCck76vu3RC+srakm2gJ7bpfyAGJ3XpCCAdn17ocQYg+yi
+	 MVxn4TL1ZNKbGcRVgTjBilrDAYyRR64Na8Aju5l3gidh9ftjO6h731CWZ7wM6RJTq6ycg
+	 Kc7023AzHN4d9cA0dY2pqsQe9GkLGQUJggQkRvq5hVIegUaVVAuIpMZm5Ka6nPQsyB4IW
+	 2o4GiYWIpO2snutzdtToMH9sgJZLsqWegHd38XEw1N3bCaBcY+z9nnbWZnjddKcmLkEkf
+	 4s9PWnM6/vqUSYZ74nQPsZdwSfH5y9zEhYnYWigNQsgwbTCHvojMeL6T+GDyWph+Eug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180663;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6IuLs7gX3cpcPh82EyNYDKCRy7jELZvS4v2t+yLk4hk=;
-	b=WOF9mztDcnLO3FpxWdwuNlP5r7cUDOVIv8ZkAYSwEDwv5r74wL4+2bZCUpJkDM3BIb48
-	 eOhVnCGpqIKzEJlQsjuNsb4Fwu2RuFDwflBYBsKT/rXIftKqODDGk9reelFGlhVjbu1mM
-	 7CjeFtfjjspVQNNmgxd0wdcTVMy1uwWbuaxi6MkbfLnLzzyeT5YbIzJf7TvUYPwNJx8nD
-	 gnHpVRJGcheW2ntZPA9c8QxRDCSNQmNpg+b7u9zXzDQ80qNOBg6LbOVuWiYGZaI4WAId4
-	 7vSsX8zX0DTpt5QYzAgjjPnisQj6tDpAWgnWB++Cp978OErNizSkEkfmGrAT3LG1mjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+	b=Sz1/t4BA4VdI2W2frZySoB8GrecYKpNzWIjWr09bIMqq5CpydsLDfu2Ho+0cWiFTCAdz
+	 pFXoBm6gKtGyUwnx7+hioF9x4nfo6jW2kyXP8fogZeTcdvzWdnaEMS7m1HLD5bII3DOrG
+	 jTPjN7UEIn0jVxNH9ZKqti97ASiju5HEoWx6doaVODmCYRCdOykKzdx515oLm+lnZlVLk
+	 wxsIsInhYoOJ19i9P6eBJ9cJpgmHfZXunEXbgX5URe60K+d4hMFlvvILF1ssJtwP/2URj
+	 F7wDRPYPKWTTK6vPK5WrwQeKMJbVPJMHS9qVHc8UPiEDXvAa7LhlF/ML3/1gPv2HItg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F2A9606A323;
-	Wed,  2 Dec 2026 03:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2A9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmq8y0ig9rolg4AA--.7499S2;
-	Wed, 02 Dec 2026 11:04:20 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wA32zyxig9rNos4AA--.32980S2;
-	Wed, 02 Dec 2026 11:04:17 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: hwdep: keep struct snd_hwdep alive until the last open file is closed
-Date: Tue, 02 Dec 2026 10:30:00 +0800
-Message-ID: <20261202103000.1-1-xuhx@hust.edu.cn>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DwwpQkqD;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D461606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D461606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DwwpQkqD
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso5770230a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:05:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796180746; x=1796785546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+        b=DwwpQkqDU2sDoCC6EsL593U7UNnemiCJA6UsXge3loT7S+aWuVxu9TMxoL17q/vqZV
+         80ePDBhtfP+60WGIB7mJuR1WSZmc7ioo49xvxuosE/DD4awetpetUBiaHx/3NRpCBuKt
+         gyQNZeRHk+2j1wp7uqy87BHPaoZeOQQRFoA0nL4gdbCoQoFn6XvKc9SMUGXXC8xz0tfq
+         d0cpZnHdquZqhU2tWkaGV1CvWYE20FUrXQj+aqHMRSpu4oO2Z50kxw9MihUIoz8WyGLv
+         gj5BaPgPhxuc5AH+FVRJEkKJWZw2ohXKCFwQcuitXSTh0bcPEBU7ID8CSBENVPuDGWVf
+         T5Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796180746; x=1796785546;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+        b=X+YHZfToFVLpo/LBM4FO0LyQu97MWqpsozqZNlkxJFXVoYk3AtdvDwgxjRc2GIlR6v
+         xgMopgPwlLqqfn/V/5C8UjFMdwCrNjai4KVwKZ5QL78GXXo+coMDLRBwjwBN8L78zhkO
+         bMwd42j8dvINFIsKyt4i2tCmHQDBGvpWutM4+npCf8Z0/fw986K3neq1uJWnzWCFzY1v
+         Ccp5NU8YFZ9gBJBvaAgkjQYkJKlRHtiCRoXPKamVG4ooHxVKT8L+ZK5C1MeTXbXuO+sj
+         njtqrfy5lmBKQ8SDkSKD7Jy20UQLUhdsOs5aoY45xmfFc2jzy64T3H19jjTegNjecUNm
+         8FqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFyHYq5utjrWUT1+Q4ZbVQ5DtFCvJT7e5yyeZXRx94BDymujXyXUHDi1cCWgyggqAFqe7BgfcKNYFsMYNU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/u1zQN2TkIlZxuE6qQDfVrqI3et0XwernQolPzE1xyyUO/UPEz
+	pv82+rQhfO5qeaWVQSWS+JdWHY/oPyPYZdao9T8JwEtE2Sg3d5QyuFoJ
+X-Gm-Gg: AZFdTZdnrQvXHXzRK/wl00HV4J1obKY2UVTmkunUHWu3JkF1tZrRM9KW1TKvsCNsxAR
+	ZeY3lVQoFGuyN8nf8RqEZrssXxfKbdiFaU/dBTr6PLtbDttzEnP1T8QXgWlu0G1s+MPZ6XnJSkh
+	FgDWI1OjXGkK+wPL61KWsQd2DPz+9hWNG1vhOHrzB/w1kzw2z6BvOEITFFGxErQBRn28+i/rNd4
+	ov3Z65YS4zHaC3+PeR/iOdyEzi3VLz2B90TIAm471aYomk5P4tKUezphD7EW9yF8p0OTlEpNsBC
+	W9Zx0ElwzlilW604PtVr/86aWc6bR+8WFZye+oDcu8RizkCmeXCjEAGRXrM0UbJ2J1+GZ0nktTe
+	Gc/3rhkCC4cG4pRqBrMmaWYfgoq/omVIFZ2eufj/iXy7xuAU4qUwYXNYVc0DGBAAOyn3hp96ayf
+	PKFez10Jn1Mg2hSm1gOWS+pRn+ZWlKR/4rwgp6QxOI468OWa+Q1BJro9spCOf14cKLECf35xJm2
+	Qo5umEBn+susgbSxkndCHw9pDp28xGWTYZKSpIBVfuEXSF8VlPxGegk+kxyAUAtXZaCx47z+qkS
+	NThj+k8Utw2wU5KSFlk9r+EiQEgdoj0M5/rxwZi2Wu+Les+OnAIV9/ifqV4nD6ma4cy7788mdzw
+	=
+X-Received: by 2002:a17:90b:390b:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b41c56f34amr27231967a91.0.1796180746425;
+        Tue, 01 Dec 2026 19:05:46 -0800 (PST)
+Received: from [172.19.1.48] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb2076sm61139445a91.2.2026.12.01.19.05.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 19:05:46 -0800 (PST)
+Message-ID: <543b7682-b18a-4fe3-be3a-53639c95e43e@gmail.com>
+Date: Wed, 2 Dec 2026 11:05:42 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,110 +93,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C driver
+ support
+To: Philipp Zabel <p.zabel@pengutronix.de>, Andi Shyti
+ <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>
+References: <20261130032346.1720769-1-zychennvt@gmail.com>
+ <20261130032346.1720769-3-zychennvt@gmail.com>
+ <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
+Content-Language: en-US
+From: zychen <zychennvt@gmail.com>
+In-Reply-To: <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmq8y0ig9rolg4AA--.7499S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr13JF4fAr17GFWktFyUAwb_yoW5Jw4xpF
-	s8Gay5KFWUGr18J3ZxJFZ7WF1ayF4xtayrur1fX3W2kFyrZryFyFW8ZryUuFW5Zry8ua1U
-	ur47ua48Kr47JFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9lb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4
-	CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8C
-	rVC2j2WlYx0EF7xvrVAajcxG14v26r4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx
-	0Ec7CjxVAajcxG14v26r4UJVWxJr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
-	MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I
-	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUkylkDUUUU
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-When a sub-driver removes its hwdep device from a live card with
-snd_device_free(), snd_hwdep_dev_disconnect() does not wait for open
-files and snd_hwdep_free() immediately kfree()s struct snd_hwdep.
-Open files keep file->private_data pointing at the freed object, so
-an in-flight ioctl dereferences hw->ops and the delayed close() runs
-snd_hwdep_release() on the freed memory (hw->card->module,
-hw->open_mutex, hw->used).
 
-Anchor the lifetime of struct snd_hwdep on its embedded device: the
-release callback now performs the kfree(), opening the device takes a
-reference and every close/error path drops it again.  snd_hwdep_free()
-only releases the registry reference.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
----
- sound/core/hwdep.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Philipp Zabel 於 2026/12/1 下午 06:25 寫道:
+> On Mo, 2026-11-30 at 11:23 +0800, Zi-Yu Chen wrote:
+>> Add I2C support for Nuvoton MA35D1 SoC.
+>> The controller supports standard, fast and fast-plus modes,
+>> and provides controller/target functionality.
+>>
+>> Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+>> ---
+>>  drivers/i2c/busses/Kconfig      |  13 +
+>>  drivers/i2c/busses/Makefile     |   1 +
+>>  drivers/i2c/busses/i2c-ma35d1.c | 800 ++++++++++++++++++++++++++++++++
+>>  3 files changed, 814 insertions(+)
+>>  create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
+>>
+> [...]
+>> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma35d1.c
+>> new file mode 100644
+>> index 000000000000..29bed9eb28f6
+>> --- /dev/null
+>> +++ b/drivers/i2c/busses/i2c-ma35d1.c
+>> @@ -0,0 +1,800 @@
+> [...]
+>> +static int ma35d1_i2c_probe(struct platform_device *pdev)
+>> +{
+> [...]
+>> +	i2c->rst = devm_reset_control_get_exclusive(&pdev->dev, NULL);
+>> +	if (IS_ERR(i2c->rst))
+>> +		return dev_err_probe(dev, PTR_ERR(i2c->rst),
+>> +				     "failed to get reset control\n");
+>> +
+>> +	ret = reset_control_deassert(i2c->rst);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret, "failed to deassert reset line\n");
+> 
+> No reset_control_assert() probe errors after this, or in remove().
+> Is this on purpose?
+> 
+Not really. I can switch to devm_reset_control_get_exclusive_deasserted().
 
-diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
-index fb9034897c561b2df01c655728afad550f010c85..bddd74ee1014e7117c51c7592d6960cc3b5729b0 100644
-@@ -84,8 +84,10 @@
- 		return -ENXIO;
- 	if (hw == NULL)
- 		return -ENODEV;
-+	get_device(hw->dev);
- 
- 	if (!try_module_get(hw->card->module)) {
-+		put_device(hw->dev);
- 		snd_card_unref(hw->card);
- 		return -ENODEV;
- 	}
-@@ -137,8 +139,10 @@ static int snd_hwdep_open(struct inode *inode, struct file * file)
- 		}
- 	}
- 	mutex_unlock(&hw->open_mutex);
--	if (err < 0)
-+	if (err < 0) {
- 		module_put(hw->card->module);
-+		put_device(hw->dev);
-+	}
- 	snd_card_unref(hw->card);
- 	return err;
- }
-@@ -159,6 +163,7 @@ static int snd_hwdep_release(struct inode *inode, struct file * file)
- 
- 	snd_card_file_remove(hw->card, file);
- 	module_put(mod);
-+	put_device(hw->dev);
- 	return err;
- }
- 
-@@ -337,6 +342,13 @@ static int snd_hwdep_mmap(struct file * file, struct vm_area_struc...
- 	.mmap		=	snd_hwdep_mmap,
- };
- 
-+static void snd_hwdep_dev_release(struct device *dev)
-+{
-+	struct snd_hwdep *hwdep = container_of(dev, struct snd_hwdep, dev);
-+
-+	kfree(hwdep);
-+}
-+
- static void snd_hwdep_free(struct snd_hwdep *hwdep)
- {
- 	if (!hwdep)
-@@ -344,7 +356,6 @@ static void snd_hwdep_free(struct snd_hwdep *hwdep)
- 	if (hwdep->private_free)
- 		hwdep->private_free(hwdep);
- 	put_device(hwdep->dev);
--	kfree(hwdep);
- }
- 
- /**
-@@ -392,6 +403,7 @@ static void snd_hwdep_free(struct snd_hwdep *hwdep)
- 		snd_hwdep_free(hwdep);
- 		return err;
- 	}
-+	hwdep->dev->release = snd_hwdep_dev_release;
- 
- 	dev_set_name(hwdep->dev, "hwC%iD%i", card->number, device);
- #ifdef CONFIG_SND_OSSEMUL
--- 
-2.43.0
+Best regards,
+Zi-Yu
+
+> regards
+> Philipp
 
