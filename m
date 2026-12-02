@@ -1,118 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217068;
-	b=WUpfUC3DzLyeB1V25/VRXRvm0TG62bPzqh4nP4mP+9s8B9CTlzBi8yNU1jcXHHfkCWF0
-	 YQ4gMbkCWmgoqsvdRD2apKGIlrtrUg1CTgvqNgvrbFQjlgpOApit4RiNesRCVbHn4bRUj
-	 ZraBG+05j7crwYi424VDThbwrjnQk04Xuy6tKeqKwXucwnW6egOUXrdw6Fx0mgOqU8L4A
-	 ZbwX73JwhjKg1afH7a3P4MIqEusDrqJIWoCzQKjMlMfb8Td4rt1kfvsgnWMr5fbptFdFP
-	 9xZ65OqqECZilOCDY56XyCS8q+YdRTws/EX4RsP4aB2IJcUogAA5Hzu1a+iRCjIyQbw==
+	t=1796217168;
+	b=WRHq4OZKgrs2zobdrEqhp09MFRm+iFS37jlad19TgUkC0UCoOxsVv5Z0U9o3JFDq3BsG
+	 zccmZWY9ICFZN5tPrenvHdCzIjfaWuEzoIb0IhfM1EKvkohV5xzrBlaK3h7/Bx9NOoKZi
+	 nd3+vO+lThSQI/UNWI9B7TOxbmevP7aZQSdh2QneDTW/uQNu3JYqrs3J8G949PCjws8u1
+	 Wcv6ilLLRMyiNrelvN7l/8mUq54CJFOOP22tYwCrxW0qbQ97KlX/6lAR6NJ7zu/omLD6J
+	 TDJpV6iYotLDgHn//UQElzoeW/3ja3DFFKZWMdtybzFTd72D00li1SUpZNj9WnQq27A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217068;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=it2waSZOad4VrD1UkNlK7qEart22rc+AjGRvUAR+zMs=;
-	b=J8gUgJlp6/a59ZtdBpqrcUlzfW+fsJ+oLhgHnAn0uEJ8oYtG1J83QAoIRS3nPoPt+Mk+
-	 7aXKmpbPh0OMPb7zT2u2K78RYzR0ZTdWna5XTbE0EzywTnFKffXVBQXV9MV7l2jMDpkax
-	 FiMwX+F6VNj2bNs82sdbBBRGkPWmvuoc/vQN+OyovKkVEJ4nIR49g2iW2/17VSPLhLt0D
-	 Aw+lJKNqW0XlwVYqIfYy9In308mdwnXPRB965BEUJ7frxr8eUGFMkggtN6gs//pf3eUuJ
-	 AkVOPA3b/KTrFuaHCmPsSqk1Vq6AXiUUvnGPIktRJpMWmpOPmW9fleuSq5yW1SdTN/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217168;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+	b=cDrOvEp81NKAhGzsVUMrN3yqrKfcteTnUH/6XGM2JFsX8/rhnyMIba4DlE910/eH5LHb
+	 SmCDMyEYgeIoZvHEBrqEu+aKW5vrza38rcVcmauxTv3GoMCGnrVk+L2MGCV31/DHjotEx
+	 F/kK5VMyVZ7GHZQsEZBD0/1N8QGv2eZrFNwHeWn4MgEzKEM7BDSxQN4qkexccTpynHOnZ
+	 6/KoynOtVMCbhdiERoyN1m/hh1QZxSEai0DoaNOEZgM3a1Dt6BhJGbqOSOkAtxgbPfTCZ
+	 sHKerCBPeespj9D9C4Mant5E4Z1892N/0jFtM3gv1nTcEYOwqrhsVD6IHTSC+nL74xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WVPMjGNA;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RvJSXskL;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YD9g126O;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA0E606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA0E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0264606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0264606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WVPMjGNA;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RvJSXskL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796217068;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=it2waSZOad4VrD1UkNlK7qEart22rc+AjGRvUAR+zMs=;
-	b=WVPMjGNAQDqAlDWUwW0Seisjq8a2hBK8aPrlde2Z8891vKI3+mC3Gu+wrPhMFqAYD7GDXy
-	8erF6k3X00Cyzujwf8xaJN07HUDTR97bXBdL8bhXLt0qoNnbsmDW6poXsQH7115lMNG0Rv
-	uHlGTJ+grck3vU0KO+NbaMLs1dJvQMU=
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
- [209.85.218.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-237-_ccIIYx7Nzmq67-yVODbhQ-1; Wed, 2 Dec 2026 13:11:05 +0000
-X-MC-Unique: _ccIIYx7Nzmq67-yVODbhQ-1
-X-Mimecast-MFC-AGG-ID: _ccIIYx7Nzmq67-yVODbhQ_1796217064
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c50549f6cf1so946347666b.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:11:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YD9g126O
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93a40a9a01aso1596739085a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:12:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796217064; x=1796821864; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=it2waSZOad4VrD1UkNlK7qEart22rc+AjGRvUAR+zMs=;
-        b=RvJSXskLn9HZ3qC/okDSSYKNBTYbQ8UDxFH+MTzobNihmQIZPCjRaYQq2iL6QRcqz4
-         QYsBiB2YR1yddTxaGZ4KoHZjdxxGPyoRzyE4Bjmjp7tSjUre5SCoDd7HEfKfocudv20N
-         UNOqk006/D6cmfPBFPrsFpgGom/X3T/82+XCzRqEsMgvtALYunBxgQxqxQmdwYGRkuXO
-         u5SSAE8A4bYEhgYsTDr3mNSPdrgFbI8ZnV6RPniDTU+Bl1qz9uUidnOGsm1VTOYZp53T
-         WK2RHbyjsxs5qLEWDVm0klGuWAIF9Jgkk5fhFgraPGR0qPHuon/f++vu6k5cnecMPmVJ
-         o9gA==
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1796217167; x=1796821967; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+        b=YD9g126OdVjnhGG+FFphbunUY/Vmdo+i1ifKaW+U6R2lfB14m9O4TicAGCyTlyo4t8
+         mvs5qhTsuIkOKiz8hGe+YVYPS+/AGekJ1WfrGeziqGny4hF8ZgQtqf8vFbKgDJDk96PI
+         qQ7g7iSZMmhO59zK9judcT91LJn8mlfrz6032vHTAaiCOjWKhGmGJNC/gtjjfpb/84Y6
+         A8TlLBjJ4sjRcMqgUS9vEnHqwR00bQmdVdqKftqCgRpCOk5QOGRCj/9x2arNPNhIR6nk
+         ZE4WUnuRPQFJA6rkznXruSMC4B9Cg/hkrVzffB/vPDsE+lF5krOu1YBATlAou7yTI1+W
+         KWcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217064; x=1796821864;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=it2waSZOad4VrD1UkNlK7qEart22rc+AjGRvUAR+zMs=;
-        b=Ov2DAYWrsAykFeSg1yCIBVYNpjaDICHpMD1+7VwSAuB5y7jiIq7X0AgR365snagH8L
-         TArpyRZQooYsoPfb23FXaLJXERbIwVMfiOQRWJIwdPZOTxpKN56PrqzbhoXqmpujc8/8
-         7caFb4mL3R1EKwHrb9sCQHOy4+AykRUjILAlogXXrB6r/hOaCjkldfyl/W3vUCRYkTzr
-         8AKiroypUMFBVGKzoFvZw6uFnKWb494XPt0FMAXOGUaVgA9tNMyB4GBCmBFQH6v4N9fu
-         RjnP8jRiEtcp6l0krD2hINHidhXPwZIMxDaq8rRep1UWunW8i84hlxVBSbu05ojFWAxP
-         BahQ==
-X-Forwarded-Encrypted: i=1; AL+hErFK47IqiYox7nSwLHwqxvv5NiwYvse3B0VUrr9OdIj361g/oQVHocU8KNSVSCfMKlkxpY9B0UuhwltAEm8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6hzAXAKn0rbvbcLi1bXgja7gXz2i8CsxqoSuG+aAhIQQgL4Tc
-	NlKbO2NBQf91/yiRe/1EFQhpeW0dIG36aDPyIvLn0yTqUenmhjQyQJjIIGWrMxgbd+i+YsiU95Y
-	ZzvlLvDIVFWr7F7jESuqO+jXvXnoFKj4jvHm58YUCZqg2dkWW7frXft9+aGmrjsNlpQ==
-X-Gm-Gg: AZFdTZenNq+i5mRmoRgBq8JWjbWEbEaC/yHa4BdyePAhgoLjnzo3YL8aXwEpl38MVM1
-	2KHrYCwVuvE5TYze80SpfoZ+8zxLhGLT26FveriwvPKJRT458T5aVirEQXC+wG3yf0olFKaS6bt
-	k2iSmGtXwuo7yvDtHid7R3+kHSMIhnOCsrSQW0fumRcEjNRr3z/9Ulovro1dCkdhX6wRVNrjNBC
-	47TnyzdRLcQeqfWZ1HRFS8iTAykCIrBGBbHXuWqD89avh7gsUN9YAp+6f6MpTLb9HUNtjWioGQl
-	piBUvB9LB1cF/NH/DcgnuusBGnnhlzsK/+I3t0fVvq51nSThf6gL48kS6KzBbQ5naoV7vZU5gvC
-	H6qDbJeAKMq6JfxQjqcZ+gaa90vIp8UQvSg3vPefF+2fvYt9AT5LuWTyB2SGQM8ESklbzCIWkye
-	foAVjEuTLgUHvFEe1NXD09lZRFiK4jWFXPrj+FSE6Aeih+h1gVMb2AHR+ghe4PW2UY+18pxFw4t
-	tL1ytKGa8EMYbj2DAxdDrod/9OV52xfyU1uWYF8DSdv5klZN/sk
-X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id a640c23a62f3a-c513aacd82cmr3328775666b.10.1796217063888;
-        Wed, 02 Dec 2026 05:11:03 -0800 (PST)
-X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id a640c23a62f3a-c513aacd82cmr3328773466b.10.1796217063475;
-        Wed, 02 Dec 2026 05:11:03 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad00d2asm1390543766b.3.2026.12.02.05.11.02
+        d=1e100.net; s=20260707; t=1796217167; x=1796821967;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7Xgv3xGWlY/UeP9gmfyjGY97Z1zxVRXq14pK83aHdU4=;
+        b=BhCw1A/Ph2cEuN/Gi5aMNIzakgG9/BzO53TKzski6qGZTCc6LOtNXUPUtPtJM3fk1l
+         kYNzFFn5qLUbrjESfx69uyl8lz6X/3U7EYnGQxKIV8jr+T2lpXdvpleE1FdGD84MN1uU
+         F8TsBHSGL1xo5OcsjUKwcr6Jpg+xDqDNja1bjjm3Qva27zkxTWyI7VMgjBut/9jGgLBJ
+         pAWbZ0UO6AWjiS6O0NI7fvAS4eddMoje5vLOq65qbeJR6cTtemaJUqcGf24lC4GILsC6
+         AC9oh+0mf7QoGum5eq9rM5j1ePVxzkkoaX5L/ErXiZ54nlLxD8qRSASpMuBH8XriKxRm
+         Oh7g==
+X-Forwarded-Encrypted: i=1; AL+hErHN9UQLFQEKXZjfqigX03TLC+W93aSe/4aPtZIErHndU4bYjJ7TwCEWZoaek1375q62NNTPOu8NkOEC8DE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9zBt034DcMb9pcnDeKVQWjmRFoG577jdYF9wI62AwR4yLS9uH
+	we6+9jJ63FYCtIr+lr0AnZUHdtnVEKWuvraLWC3Ri9WpgNRQsJAFLS9HIRyrGyFsJpE=
+X-Gm-Gg: AZFdTZclbIaFGHBPkUfKE3lmDZGPWIyTKwcfcPzCjJz8pkDIutxUMVvo0IamiXRECOd
+	We7uYSmEDlBl67+FCXDk9xodgQllZDvyKDXoA2OU+GX1OAImgt0aILMMFw2NmGFV/xZ8g/wGnE8
+	3HQH+WjZHasf+ax15NTLRBzcujHv92lVkzoWDab6Kv+V8tBtnZ3pxps4cTtE/mPecNowh/d1w/l
+	6upvw2ifvUHphfFupw5mFQOQD7BbXlpz2/phJQ5wt9rTsbznZe0QM2KIBi+aFDqrORPqX3JcRp7
+	G3lXM/1QTIMFdkgYHHHfPN8JmC1aS39bmcK+zP6WXN6nGS80U0mDTCyPFuQCCwNyiznrWibWllB
+	rEWvXnMtIloH5/Q8a/ta/DWmTPePq0W96cCNFXFUcUc3Fd4etydUH4xpUe4EdiL8G8y1ZZE280j
+	8tYaPNHV1HKNtkKpZ/6KXa+0g0W6ohVhvCl1PYj7aGOE2hTqcVE898CYcxef3ih3X3gYVmz/+6P
+	utKnz8n4PeKasNDYZvID1G0MjXvKmb+YoUZ7cSnni+VU81UPj+DvzHOPBLEqgUNp0AV56TUj22c
+	hwUDmQ==
+X-Received: by 2002:a05:620a:2792:b0:93e:64ac:5dfd with SMTP id af79cd13be357-949b3402246mr6992834485a.3.1796217166542;
+        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::4])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949c555faf9sm2986484285a.0.2026.12.02.05.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:11:03 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] libceph: support pg_upmap_primary (the read balancer)
-Date: Wed,  2 Dec 2026 13:11:01 +0000
-Message-Id: <20261202131101.582425-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130-b4-libceph-upmap-primary-v1-0-247b0a3d2e13@clyso.com>
-References: <20261130-b4-libceph-upmap-primary-v1-0-247b0a3d2e13@clyso.com>
+        Wed, 02 Dec 2026 05:12:46 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Burke Cates <burke.cates@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Wed,  2 Dec 2026 08:12:30 -0500
+Message-ID: <20261202131230.26167-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
+References: <dadc3866-dbad-4990-accf-c662a5bcf529@leemhuis.info>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,28 +113,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Xiubo,
+On Tue, 1 Dec 2026 12:18:17 +0100, Thorsten Leemhuis wrote:
+> Given that we are close to -rc6 (which is where Linus wants all known
+> regressions to be fixed), I'm considering to ask Linus to pull this
+> straight from the list.
+>
+> Dave, Sima: Or do you want to pick this up for this weeks -fixes pull?
 
-Your separate "don't assume the primary leads the acting set for replica
-reads" patch addresses the non-leading-primary replica identity case.
-Even with that patch applied first, two issues remain in this series:
+Another data point for taking this in -rc6: this regression also hits
+organically on mainline-supported X1E80100 (Dell XPS 13 9345, external
+USB-C DisplayPort monitor) running v7.4-rc5 with unmodified
+drivers/gpu/drm/msm (the only local patches are board DTS additions for
+audio, camera, and thermal zones).
 
-When pg_temp keeps acting [A,B,C] while an upmap-primary update changes
-the up set from [B,A,C] to [C,B,A], even a read correctly identified as
-sent to replica B is not resent. B can discard it after advancing to the
-new interval. Please resend replica reads on relevant up-set interval
-changes when the acting set is unchanged.
+When the external DP attach fails to enable ctrl_link (-16) during
+.atomic_enable() and the connector is then turned off, the unguarded
+msm_dp_ctrl_off_link() in msm_dp_display_unprepare() takes an EL1
+synchronous external abort and the machine resets seconds later:
 
-The new incremental decoder adds a fallible allocation after the live
-map's epoch has advanced. On failure it can leave an incomplete map at
-the new epoch; a repeat of that epoch is ignored, and an unrelated later
-incremental need not restore the missing primary. Reads and writes may
-then be sent to the wrong OSD and stall. Please make incremental
-application atomic, or invalidate the partial map and obtain a full map
-before using it to route requests.
+  [   21.612656] disp_cc_mdss_dptx1_link_clk status stuck at 'off'
+  [   21.612665] WARNING: drivers/clk/qcom/clk-branch.c:87 at clk_branch_toggle+0x180/0x1a4, CPU#5: tyler/1463
+  [   21.612999] Failed to enable clk 'ctrl_link': -16
+  [   21.613001] [drm:msm_dp_ctrl_enable_mainlink_clocks [msm]] *ERROR* Unable to start link clocks. ret=-16
+  [   21.613013] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* Failed link training (rc=-16)
+  [   21.613024] [drm:msm_dp_display_atomic_enable [msm]] *ERROR* DP display prepare failed, rc=-16
+  [   22.134699] Internal error: synchronous external abort: 0000000096001610 [#1]  SMP
+  [   22.134828] CPU: 5 UID: 1001 PID: 1463 Comm: tyler Tainted: G   M    W           7.4.0-rc5-1.1-aarch64-ARTIX #1 PREEMPT(full)
+  [   22.134832] Hardware name: Dell Inc. XPS 13 9345/0W8JXV, BIOS 2.15.0 08/31/2026
+  [   22.134836] pc : msm_dp_ctrl_off_link+0x4c/0xa8 [msm]
+  [   22.134853] lr : msm_dp_ctrl_off_link+0x44/0xa8 [msm]
+  [   22.134888] Call trace:
+  [   22.134889]  msm_dp_ctrl_off_link+0x4c/0xa8 [msm] (P)
+  [   22.134901]  msm_dp_display_atomic_post_disable+0x64/0x190 [msm]
+  [   22.134911]  msm_dp_bridge_atomic_post_disable+0x18/0x40 [msm]
+  [   22.134921]  drm_atomic_bridge_chain_post_disable+0x88/0x260 [drm]
+  [   22.134934]  drm_atomic_helper_commit_encoder_bridge_post_disable+0xf8/0x19c [drm_kms_helper]
+  [   22.134940]  drm_atomic_helper_commit_modeset_disables+0x2c/0x80 [drm_kms_helper]
+  [   22.134944]  msm_atomic_commit_tail+0x198/0x590 [msm]
+  [   22.135032] Code: 9129c063 97f5b6aa f9401a61 d503201f (b9400020)
+
+From the disassembly of msm_dp_ctrl_off_link+0x4c, the faulting
+instruction (b9400020: ldr w0, [x1]) is the first REG_DP_MAINLINK_CTRL
+read inside msm_dp_ctrl_mainlink_disable(), before DP_SW_RESET is
+reached.
+
+On v7.2.14 (before 1bda647ce61b), the same disp_cc_mdss_dptx1_link_clk
+-16 failure hit six times in one boot without taking an abort, because
+msm_dp_display_disable() returned early on !power_on.
+
+I have not rebuilt with Burke's patch yet, so no Tested-by, just
+confirming the regression is live on mainline X1E80100.
 
 Thanks,
-Alex
+Liviu
