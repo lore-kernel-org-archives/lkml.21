@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229820;
-	b=L+hpn34WhMPI9inSiGbBKo90sBa9FrR1ykKqVLZaPWyzhclp0x6BVBeNJbE4jS6UhSUD
-	 v4utVzdwZtxyNt91YxkGuAUjeAweJHYnMQdLmwN7adjySUJXiUaCD3zxWMwHPIFezgghc
-	 g2PKgj9b8Z1DQBpwM5p6SwE2cIxI1YkEh8T1ge/6HtsAJQUZHsDjVUIkMwvHj4dYBzJTY
-	 3AjBWtpGsBL7OFdtX58Avmp3j2ohrUoAyY01RDfsM+6YkssCb9ertEvSSIhPct4L1H2Tj
-	 SBWw10MJtoWCm0j9Scli5f6Z+qrhHsRAshwjrAlD4Lc504I1mm+clt3r7Gs7vcziDZA==
+	t=1796229828;
+	b=CG/0wzsru2OXw3jV0ZYlzQUb6zX/q0Zk3xZY11rdfzpIfVGB5sNxIaeihTeISUPNECsj
+	 CnD/X1tLV7rjJO/9Z4HvTfs/8IKILueXO3dolHp/8I4kmLMW1y3YhuS+k7dixsnOM9uXk
+	 OPFiGtyLGTxQVFWh4uHKaOccjdSKXHlEcYgnForhRsMvqnJxYxHh3ib44XIxYVfCqhsNy
+	 mlWglHtF7erg7xgyDLqqxyO5vDVzPLa38scXSaOF9fc88l3H9oGKbOU0dkCTRXwM20S/Y
+	 M6N79he6gEq3lWx5502c8jp/AWaxM3K24db5Y6zDbyorj2tI467lfb86QHWK6YMlECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229820;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:X-Scanned-By;
-	bh=NYowkPwBDZAIs53QxigYl6ohaABKNL880wbF2MmOV+Y=;
-	b=srLakWfo26KPj1A/CfMGn/oTqx/Z+CTv7rYzxyfo4iK+2wfXosUFC6UYLpaocq+yaziG
-	 +BxTPLQAsKDyuT7MECG1xqZ1MO8b4/S8viUAcO2Y/FQgfYYwqSBLNv2/uNDGCCEQXBLjv
-	 CLtjZPk+xnn9U6R/MHJNTtIXpQTawYnn+iMhpytJzqzYNcuOML+Rk5Fhb+u1IDJ31qvUy
-	 SbLTHnFQKHhUaopTDD3PcglsEz/MnvQGzcAQH1urgalPYUgucQkPQ2tidMaa4oR+zvRqQ
-	 fIVksg+wthjSSgn7U4pNaKTooZNQx1bMPuSt7KPJl4K2LcWeKN8qaH9D5jv6yoLZ1ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=IPim/UUNN5eTDuHfR2x7eGmpmRIAoYakMxA1O6te/G0=;
+	b=3tVGo3PgnHdjrvgIzv+zocMfGR7P999rL9lSXsbKYMgVPKJJz5v6W011jxXWsxwqKTHF
+	 3vlGnQXUFHwcwnWLzd75TGAeK2Gmndy60UC5SP4srvLxpH+Poz9FiWcxI6muWI1pOxhvL
+	 nL/uchB0BuooEsa9CfREAhQgw0GKCXuvfYrPHEH1s7e0CTgWL4PYmEagwiIpkDhN/ZU+e
+	 pZN02YSdmJSCMPBj3Qyo7uDSfpqxRubyYd+Igu9PZKIx4OvWRcgiVg+dT4wAESqIB2HD+
+	 FUlce8Dj5cqbxur7+bqOnlSOHpQpsfTNg8WYSNngosZiw7IO49bjV7Zf/f1IIeGJ04w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Flae5ixW;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NscaM9Vy;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8BB606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE8BB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA391606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:43:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA391606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Flae5ixW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796229818;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=NYowkPwBDZAIs53QxigYl6ohaABKNL880wbF2MmOV+Y=;
-	b=Flae5ixWobFvtRNHjqttHM9oeWWA1Kg4tutI+yd2ESNqXYqGiV4m0U/ClGta3KAvxu+KA/
-	BFG0nChFMwOtw/HdJWXJXxSG4USL7kh1RGIiUgc1xtgMTMU4Oeo7ZiAcq1/dhM9/TZl2wL
-	VWjlAn4MPwKxRFFTnBcmk93n/jIC0kw=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-611-1D2zx9LsMj6cTwXk8qTmZQ-1; Wed,
- 2 Dec 2026 16:43:34 +0000
-X-MC-Unique: 1D2zx9LsMj6cTwXk8qTmZQ-1
-X-Mimecast-MFC-AGG-ID: 1D2zx9LsMj6cTwXk8qTmZQ_1796229813
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C04DC186554D;
-	Wed,  2 Dec 2026 16:43:32 +0000 (UTC)
-Received: from mpatocka-thinkpadx1carbongen12.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 257B23000398;
-	Wed,  2 Dec 2026 16:43:29 +0000 (UTC)
-Date: Wed, 2 Dec 2026 17:43:27 +0100 (CET)
-From: Mikulas Patocka <mpatocka@redhat.com>
-To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-    Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
-    John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>
-cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, 
-    linux-kernel@vger.kernel.org
-Subject: vblang timeout warning on a virtual GPU
-Message-ID: <984e657f-33ef-7b9a-9927-2094f59e486b@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NscaM9Vy
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce104b9bc90so874015a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:43:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796229827; x=1796834627; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IPim/UUNN5eTDuHfR2x7eGmpmRIAoYakMxA1O6te/G0=;
+        b=NscaM9VyhoJnTVCfkbddtN6WwBLGLs2EEMpsM6N8keExrnHinXMUwZXrW6hRJi5Du5
+         4Gf+1mDDOnlqamPJH2hwxucMPziqVsuHAi2tSQlIAehMd2OxlViCqZPgUyNrp3U7Xi6C
+         5+7n7D/8s/Bc4iyP7VXLlWtgHHdUQqJF9Z9cy8wniYnB4bm2GY7+KXwysELDyNZUH3N0
+         MPy6AGhUbTnP4xVBycfTuwOn94o4lIp5fhTQZYtsiwpki+zUD4y1wRZE3S82Mpk6rZZe
+         LdZrqTnbJSDJG21pj8rMB5VZSqymWhssgzSRpwiB1iUOGgAtyvX313mq4pdEnxaSei3q
+         9iRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229827; x=1796834627;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IPim/UUNN5eTDuHfR2x7eGmpmRIAoYakMxA1O6te/G0=;
+        b=KdOjeozEeXYyYEA3TcoLxY7+FtRDDMu0UNbAU5IwM/MBHCcj6+rIIFv8UWVo2DpF7t
+         oh94KI2Zg6YSpKor2b6wMcsn+IXuvEWXHxRO/Y6unL+hLqHnprggMfjDCix2eznSpHQp
+         npQpgDesB+uJ5WY3ourrNfMVzdOKJRnq63Ez37Ba/JwfAZ+fM+76PZhLRGhXUYxF+asO
+         THdKgckKfoPsp60J4+a4XC3R7n+DoykQc/s2ZedyUEgOKq+u/tN7fXQRnbt18McSifzF
+         KKFI2z2eoNNpZmSsIkUJ6p4jCH2z0H/oXcFQu+ZZrekKQGIWhBacOBJ83yT/b0TkxHIb
+         nB5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHzo+jPOpa93Uk3clh4L+5i1VssDnzWVBVxoRa40zLV+PcyxshK4aMirl1p//tmMT9/xO6rcyobUr3EX/U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8BN9iqdievUQD5NQveHgctMXbccDw4ksubISPnZVdB+EoBa+AO
+	0aAfC++8xmm/QPKZJXBPYt2HOskj6Pxu8nomm1QHy6JLWzLbLpxqxpO6K+ifRA==
+X-Gm-Gg: AZFdTZfM4NBKpLR25B2XF+w5SporZD5/ZRsAYGjJTGEfAfHV73GZXmp8ovNmAy9zPtq
+	VXlCCidZ0k0eMiXCIPRaka5J55zhMkpo8WlK47jAhX14KvRRI/PIeRfbFKbXID3vuS8IbLw8HjK
+	FOvQcaUQ/3BZ3thhKUhW4g3lom1faCrBF3/K6gN2EDgixN/ZG4m6T38/dGuAZOGnI+t2/VtOQAt
+	NhnJiLLrXYEqyErozYPxHIoXHrgMAvySizZ2bfiaWFx4k1SQZOjI6Tq5cn5KlzIVkVPdvvqKoKG
+	oOYgnatF97tHuOQ2mbpPHfCcXH4sWMHF8HzwE4efHk3c395xmdQzTxQI0BJ0lTvsQo6wL1f22C2
+	9kVS62rsmodg9unkPHplkPBCQ3zRbDHT3b8fl9yOkE56lK08VPim5iRV8PgY+ZxndH0d+U+Wu4e
+	7mz1mgcwxm5T8W6T8IVU3YYtfpEdukbAOQ7UnexXEDM2NgUAkxXWLH8vNIdEseb+hhpz2Td0Z6L
+	Win1CCwcD56hAp1n/Koj2e9+Jk384wLGcOv1meOiTgu/cW7QIqwNMSMwNNKFSoWtRcg2GJvyAIu
+	X83DAVPWj8yYo/srbZNx/Y1wok6o3hjqozOfuPMcaYp+jQQSPwZNj4+GSYvkXB1WquE3W1eBrOs
+	q9ZGptz22tAfaaQ==
+X-Received: by 2002:a17:90b:3f0e:b0:3b3:bf8f:9cce with SMTP id 98e67ed59e1d1-3b41c905c98mr41922242a91.35.1796229826876;
+        Wed, 02 Dec 2026 08:43:46 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm66432919a91.12.2026.12.02.08.43.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:43:46 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is full
+Date: Thu,  3 Dec 2026 01:43:11 +0900
+Message-Id: <20261202164311.745594-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202163100.GH3157946@ragnatech.se>
+References: <20261202163100.GH3157946@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,79 +104,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi
+Hi Niklas,
 
-I report this warning on the kernel 7.4.0-rc5 (it is a virtual machine on 
-a host that has 7.2.11 kernel).
+On 2026-12-02 17:31:00 +0100, Niklas Söderlund wrote:
+> ... This check while also setting the new overflow flag will return
+> -ENOMEM ...
+[...]
+> ... Which will be propagated and returned here ...
 
-The virtual GPU is "VGA compatible controller: Red Hat, Inc. Virtio 1.0 
-GPU (rev 01)"
+I do not think it is propagated. The block handlers ignore the return
+value of the write callback and return 0, e.g. rppx1_ccor_fill_params():
 
-As systemd-journald crashed at the same time, it probably seems like a 
-timekeeping problem - perhaps jiffies jumped?
+	write(priv, mod->base + CCOR_COEFF_REG(0), 0x1000);
+	[...]
+	return 0;
 
-Some times after that, I also had systemd-userdbd.service failing with 
-'watchdog'
+None of the write() calls in the rppx1_*.c handlers is checked, so
+rppx1_params() returns 0 after the buffer is full. In the userspace
+model, with only patch 1/2 applied, 700 header-only CCOR_POST blocks
+give 2047 pairs written and rppx1_params() == 0.
 
-Mikulas
+> I don't like adding a flag for this, and it's not needed...
 
+Understood. Would you prefer one of these instead?
 
-[ 3900.490466] ------------[ cut here ]------------
-[ 3900.490470] [CRTC:40:crtc-0] vblank wait timed out
-[ 3900.490473] WARNING: drivers/gpu/drm/drm_atomic_helper.c:1927 at drm_atomic_helper_wait_for_vblanks+0x1ca/0x1e0 [drm_kms_helper], CPU#12: kworker/12:2/478
-[ 3900.491901] systemd[1]: systemd-journald.service: Main process exited, code=killed, status=6/ABRT
-[ 3900.498767] systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
-[ 3900.509380] Modules linked in: dm_compress brd xfs dm_bufio lz4hc_compress af_packet binfmt_misc virtio_gpu virtio_dma_buf drm_shmem_helper syscopyarea sysfillrect sysimgblt fb_sys_fops drm_client_lib aesni_intel drm_kms_helper gf128mul aead pcspkr crypto_skcipher fb font virtio_balloon button mousedev evdev fuse drm dm_mod drm_panel_orientation_quirks dmi_sysfs qemu_fw_cfg virtio_rng rng_core autofs4 btrfs xor libblake2b raid6_pq zlib_deflate zstd_compress sr_mod cdrom sd_mod ahci libahci psmouse libata virtio_scsi i2c_core scsi_mod virtio_net bsg net_failover scsi_common failover [last unloaded: dm_compress]
-[ 3900.545016] CPU: 12 UID: 0 PID: 478 Comm: kworker/12:2 Not tainted 7.4.0-rc5 #1 PREEMPT(lazy)
-[ 3900.550042] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-10.fc44 06/10/2025
-[ 3900.553106] Workqueue: events drm_fb_helper_damage_work [drm_client_lib]
-[ 3900.555898] RIP: 0010:drm_atomic_helper_wait_for_vblanks+0x1d2/0x1e0 [drm_kms_helper]
-[ 3900.558308] Code: ff 84 c0 74 89 48 8d 74 24 10 4c 89 f7 e8 b6 cc f6 e0 45 85 e4 0f 85 37 ff ff ff 48 8d 3d 06 8d 59 00 49 8b 57 20 41 8b 77 70 <67> 48 0f b9 3a e9 1e ff ff ff c3 0f 1f 00 48 83 ec 28 4c 89 74 24
-[ 3900.565221] RSP: 0018:ffffc9000081bc00 EFLAGS: 00010246
-[ 3900.566078] RAX: 0000000000000001 RBX: 0000000000000000 RCX: 0000000000000000
-[ 3900.566459] RDX: ffff88814ca05d28 RSI: 0000000000000028 RDI: ffffffffa0725100
-[ 3900.566790] RBP: 0000000000000000 R08: ffff888277f1ac80 R09: 0000000000000001
-[ 3900.567098] R10: ffff888277f1aca8 R11: ffff888277f1ac00 R12: 0000000000000000
-[ 3900.567455] R13: ffff888141bba500 R14: ffff888151129c30 R15: ffff88814f3e0040
-[ 3900.567786] FS:  0000000000000000(0000) GS:ffff8882f2428000(0000) knlGS:0000000000000000
-[ 3900.568136] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[ 3900.568386] CR2: 00007f6960e1aa7c CR3: 0000000001e19001 CR4: 0000000000370eb0
-[ 3900.568678] Call Trace:
-[ 3900.568801]  <TASK>
-[ 3900.568902]  ? __wake_up+0x50/0x50
-[ 3900.569054]  drm_atomic_helper_commit_tail+0x9c/0xb0 [drm_kms_helper]
-[ 3900.569339]  commit_tail.isra.0+0x101/0x160 [drm_kms_helper]
-[ 3900.569583]  drm_atomic_helper_commit+0x14b/0x190 [drm_kms_helper]
-[ 3900.570031]  drm_atomic_commit+0x95/0xb0 [drm]
-[ 3900.570245]  ? drm_plane_create_color_pipeline_property.cold+0x26/0x26 [drm]
-[ 3900.571319]  drm_atomic_helper_dirtyfb+0x1a1/0x270 [drm_kms_helper]
-[ 3900.572395]  drm_fbdev_shmem_helper_fb_dirty+0x44/0xc0 [drm_shmem_helper]
-[ 3900.573416]  ? _raw_spin_lock_irqsave+0x1a/0x20
-[ 3900.573967]  ? _raw_spin_unlock_irqrestore+0x19/0x30
-[ 3900.574280]  drm_fb_helper_fb_dirty+0x1c9/0x3b0 [drm_client_lib]
-[ 3900.575153]  process_one_work+0x193/0x370
-[ 3900.575816]  worker_thread+0x1af/0x310
-[ 3900.576397]  ? rescuer_thread+0x670/0x670
-[ 3900.577000]  kthread+0xfb/0x130
-[ 3900.577513]  ? kthread_affine_node+0x100/0x100
-[ 3900.578208]  ret_from_fork+0x18b/0x270
-[ 3900.578790]  ? kthread_affine_node+0x100/0x100
-[ 3900.579473]  ret_from_fork_asm+0x11/0x20
-[ 3900.580070]  </TASK>
-[ 3900.580424] ---[ end trace 0000000000000000 ]---
-[ 3900.582440] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
-[ 3900.587865] systemd[1]: Starting systemd-journald.service - Journal Service...
-[ 3900.690218] systemd-journald[7193]: Collecting audit messages is disabled.
-[ 3900.692901] systemd[1]: Started systemd-journald.service - Journal Service.
+ a) No flag, keep counting in the callback and check the count
+    afterwards:
 
-pro 02 13:37:17 systemd[1]: systemd-userdbd.service: Watchdog timeout (limit 3min)!
-pro 02 13:37:17 systemd[1]: systemd-userdbd.service: Killing process 401 (systemd-userdbd) with signal SIGABRT.
-pro 02 13:37:17 systemd[1]: systemd-userdbd.service: Main process exited, code=killed, status=6/ABRT
-pro 02 13:37:17 systemd[1]: systemd-userdbd.service: Failed with result 'watchdog'.
-pro 02 13:37:22 dhcpcd[511]: ps_root_recvmsg: Network is unreachable
-pro 02 13:37:22 dhcpcd[511]: enp1s0: failed to renew DHCP, rebinding
-pro 02 13:37:22 dhcpcd[511]: enp1s0: DHCP lease expired
+	if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
+		return -ENOMEM;
 
+    and in risp_io_params_buffer_prepare():
+
+	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
+		return -ENOMEM;
+
+ b) Make the rppx1 block handlers check and return the result of
+    write(). That is the proper fix but touches about 170 call sites
+    in rppx1.
+
+ c) Drop patch 2/2 and leave it as is.
+
+Thanks,
+Hyeonjun
