@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205304;
-	b=oCplBt0KTn5te/i1b2kkCdOxlRP5ciSwpXAaE7gL83tCuc0pkpPwGSiFYrt0WvMOrfmz
-	 9wI6Vmb3SL/L+N9QRAOpauAWQJonW9GsZuGyEkTVsImYGGniTeV0rZ+Gt0EWtTZoe5sF3
-	 7AS0xLIj3Q8uPW45k18IFg8JPAh+PUK/6zliYXSsBdloqe6zreBTNO/bHNHkqaWD0q+Rn
-	 1QeD4M/o1xwYsma3I71HgVeIxf0fxkYi+L9krcFFb0j705nc5rjCGMYA680HaZzeCfevP
-	 Uq+nAXCsoUc1dUBIS12Uk9AbfyWjkCxeOnNuf4pTYVb0eAUPzz0WjZNBryDnDHpSjBA==
+	t=1796205305;
+	b=jiTlV5POCP7l18Y4fqxP31MmYzubHayOraf62NMUCJGtgJ8WVJC+XP/9vLVQiQgDUv/1
+	 +xNpBsv1FIo/wQvuLN/+FIJRE5m9v487rqtXF17LrDbnHZtx7aQz7LNAGC/XuacbeXSrP
+	 QPCrCBuutcVycuZhO3q+L4cHN/LfXNPwGNswcdwkt3LgdMEvTnDDycLYA6dmFMPZVLbQE
+	 3TaanOmMAl2le+wI5SiF6tXZ7WV0Y9XdEhcSe1tnhVtvpaJi36kPyXzEkQdluZgjF8G3s
+	 lYjEq0NFPkpAODJbGn4AQDEqvEVikAM6RRhyvW8egqBDzD97b5ZQXdaDxqEmaOWHdoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205305;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aO/xVQmVRfTGeyNcbeAXuWcDLP0cUqga2KQq8EpcAKQ=;
-	b=ATNLBuieRqi0g4+qdAd6x/G457T6uGIzuVcA0YiK0nokG/ZEun59GHeTgBNYeP3r+OMD
-	 iLWt1+KUmJWYP43NUPNwGH/AyaZyzzRH7elYinx2NDiZeSsh4CvDgo3uENlNi7SfIWAmZ
-	 Xvgnan3OqKVvWMWLIuB2nzw8IjRlcfeYHO3cOyJeQNgIgIU3/dL1ArdcN3NBalDMyy99J
-	 F2tVM64qRfI5zO9SEM+5xOX2a4Q2gG1l+BbXuK34numweh4MHo97H+OAbay/l1Ccax6A9
-	 GlXCYRJmFhoAl9/aI8iLTUGStOavLiZs9F+FfLGcsUfRp/awSWIjWLsdoG6Qn3IBZdQ==
+	bh=X1fY/WMsAMdJB4sclcl34yK/gZH5heCPExJFmYowsuA=;
+	b=A4GsRfElKqOStw/DwR2e3gDvr6ST8oKcz5mtA0V0WaPI9+zKG0DU/396gmzisnxaLord
+	 BXyCohNqsZk6h8JeKsADabq8xPNq87tLyBy8qbk5h9YLaorcOlCNJ6tm4mubIlBVVP08K
+	 HwYIrUT1O09lQN7tK+0KU2y2tFlA/tVU/7oHF+7pq0Y9UTBbliPiLMaA2iF/LgCZLJonY
+	 q/fismxuR1TUC2PvNGKKYabslBjqBznhksDzJqB2cnsSNqpKpttbLJyMMAl22yChzKqas
+	 5+aGG8iv1CAccZfwZ7zF2FALcTVTc51+DpDO0piSuth+ewvBBu+3bJ3C78mOXaXCr8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBAA606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BBAA606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1290E60A2611
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1290E60A2611
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so131933645e9.3
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8164964f8f.2
         for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:55:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796205303; x=1796810103;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aO/xVQmVRfTGeyNcbeAXuWcDLP0cUqga2KQq8EpcAKQ=;
-        b=cSXQ4Wd7csSIlg7w/NSuWid8CpnlpjzD1JGx8kIbyW7mrkYslTBqFXpH6NRyfuGNRE
-         c9aFyfkdGMxnYlKsF0eKw2LaxxIK6Bq93SHslOgR40d3IjeB8fy1c8L6eLJJ8Pd+8nCm
-         n6KIJoTtDu+QgoVB3wChTFaZYzAvYRktvc6yP1/lqvwlt+MKXDbR8oFesXnwp5yIQP9E
-         B9slh2I8T9kztXup3Y1KLuz5GzzIeGdtulHeOM+gpCg6264T3BqRx21+xDVHezA+zjX4
-         JwJOcYMc12cYW+D6yocPIwqAInd5cGcOz826wUDApwk0hGOhpMGVXDS+ihGZZTzPfLnL
-         GXeQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2TBumz29VPdgh9EOLl16qtZqMw0SbgjZRrTR2A4x3VRxANsLUf8q5ELVw7k8Lu6PrN3A5MewUoD3Dzak=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/O/yw70zmKCnXnHQRZOid6XQqZA4lhrewmiOa/4HtE+A/zvpkR
-	tOFAnZ8zdFX1g2RBq0+85cyVaVZc0g8nS/9EY1LE6RGWiVttV3O12tMW
-X-Gm-Gg: AZFdTZcpi8WwcjPj9flpE0DzORFJNpAFQPlAtXz+1PsZhSfs8WeIRXA8LlO1m+8JiFj
-	+5uTyO4N2Gsx5YQGPz9dcLpYuthl5PIrSlBhKG+ugh7wPEiaBm8HK/3Z5bflou5PQsGVG4VSwOk
-	wyvus0+LiMEag34QLRsgzqiF6CRKvhSY/FxKCBmcuC4DTzetk7xoKoDVsuLi94qypUt/obyewpN
-	kFANVQ6ZkoSjhi8y/6pjWWIma/GCanB/Vsyvtn6b+UK+rLptLZpmTAT3evXva+Kr3DOCDyd+fy/
-	0mM6+AMRM3tV2T4rLV4RCl92tbng+lDEiEfMKDBCH7W0pcAjs94kLVF9l9duihcdZwHLZst6gBF
-	w7IgE+tbPl6Iv9TI716f1Ysz2v6rpsm/TQIX+HDCm3YmQtcuQA7iYPt4BE3d+o5+ihDKK7mbQx1
-	SzFU+Frou6VFTKEPi9/sQ5lkmfi/Y0q0GueiocKE/M2oSoqCnvNeB2ClWAIBF75I5NKCKvW+xie
-	QbGXriLXZCyDihNAvLw07NvPHHAWrFp2LiZn6alyqo4jp5TQl68/ZYheLfUtWou2FWezVqKlW6A
-	y/joGT3ZFD8N441Ob/lHHyKcJxszSmCElU4oDtU=
-X-Received: by 2002:a05:600c:6383:b0:4bb:c483:ec9c with SMTP id 5b1f17b1804b1-4bbc483eda4mr186841805e9.1.1796205302642;
-        Wed, 02 Dec 2026 01:55:02 -0800 (PST)
+        bh=X1fY/WMsAMdJB4sclcl34yK/gZH5heCPExJFmYowsuA=;
+        b=o8s3uPksbkd6Du8J8p4CTKq5biDMTDt0TxKNuyra1gTl8Fvn6BrHV56GbLcbVH0xCA
+         feUM5DmHQHJVYX6JX0CuRbMbngqoK55JPG1cNx1DWrKHFnyA8+pq82QossmI5BF+HzjD
+         ZSIQ5vHrLdncH3UPwkQenzZtKaeDrjOybILRwEM5IcV8TvN8AUVht01oj4RnNt/Q+mxn
+         7mPyjZld+DNi2fZ9zDqyax2TvmokL8uK45xxS8g6OhdLjZvWuEFYDXFWAYyNFlIr6iE5
+         7zfzwAI5sjLdkWyJ4JijTDIzEZFZsTVTtFiFDj3FESSiAWhSuyMbfc9kmBP+KDAa2WIe
+         OdHw==
+X-Forwarded-Encrypted: i=1; AL+hErHsSuHho7Q6EvShKUry2+Mxxgz5UUOp9yRN9qwFc24HwzaMgMovVVo7QBmYEBsJUYNI3nnmkICtH1Bej6k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DoruKg4xOvS0XrqdpQ4dGFl8NdAdhcA4H9sPbhsCUG3ATBjwy
+	IBnziMYaOsqH0+3Y7fE5te2jb/M+loeGm5fSCTrSbXsj5Y7AKWRSFddV
+X-Gm-Gg: AZFdTZfJJcLr9JlHaoafynuAfpsBimznqGif+Te4Tql/EzVFDQE6DtIOeCutYYE8FxG
+	LvnolBkQw81Qzy2lxoUWMGM/5bQdjtGlctXs+STvhwxbp9taZw6rjmt21Dq/hGo+ohDaM7ac03v
+	KsaFEMdIvjRWOUw+muj4B555sv/L74GT72OpFV9RX6V0U98r3t/952+26Fau5lzyPS705sgbD0W
+	W0LYp9mE/JbFMy72gD/lbzXjv49ycKmCn4XTlypqvDfbSDeVBdPIFLFA+BBfi6dGsAilwvHP9AD
+	HZJee8ThskNDFMmW3GSaw0hwsHqWNxcecAQeHgkgXezBiZHL1GE+VhWhzA9X6OvDfFQs1Q/bwB7
+	gyP8XZx8iVQ9hr1oStLpEN5PtUWhc2e8S93B7YN/wvq+vM6c3GTP869OTNK6siehFHR1zvLq8Xk
+	WQ06AR2DvX3K3hszoXbCVzqBJl+BLbxezENDHMau3t6JJX8tk8S+dXLrxLpCBm9xUeLqFfP+KpE
+	Xzr+1AFhat/kJvbtMuVQK/zRjn5opdDA1Bd+ztAbn2NRiDeXPCoxtXHz3x4ZPNK1A6FOdI5k0/V
+	wVTHEG/I8bsTtc0qaRlMm1kaum5eTc9SICvs6xn2AjpgY9LfbVQ2zVPWiNWQ
+X-Received: by 2002:a05:600c:8b76:b0:4bb:b796:66f8 with SMTP id 5b1f17b1804b1-4bbb7966874mr291580505e9.21.1796205303470;
+        Wed, 02 Dec 2026 01:55:03 -0800 (PST)
 Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.55.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:55:02 -0800 (PST)
+        Wed, 02 Dec 2026 01:55:03 -0800 (PST)
 From: Michal Hocko <mhocko@kernel.org>
 To: David Hildenbrand <david@kernel.org>
 Cc: David Rientjes <rientjes@google.com>,
@@ -73,9 +73,9 @@ Cc: David Rientjes <rientjes@google.com>,
 	<linux-mm@kvack.org>,
 	LKML <linux-kernel@vger.kernel.org>,
 	Chris Mason <mason@kernel.org>
-Subject: [PATCH 09/10] mm, oom: add rcu_barrier before hiding victim from the oom killer
-Date: Wed,  2 Dec 2026 10:54:02 +0100
-Message-ID: <20261202095450.296675-10-mhocko@kernel.org>
+Subject: [PATCH 10/10] memcg: wake v1 OOM lock contenders on unlock
+Date: Wed,  2 Dec 2026 10:54:03 +0100
+Message-ID: <20261202095450.296675-11-mhocko@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202095450.296675-1-mhocko@kernel.org>
 References: <20261202095450.296675-1-mhocko@kernel.org>
@@ -90,86 +90,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Michal Hocko <mhocko@suse.com>
+From: Chris Mason <mason@kernel.org>
 
-OOM victim could have released quite a lot of memory through rcu_call
-path (e.g. page tables). Call rcu_barrier before setting MMF_OOM_SKIP
-on the victim to wait for those to execute before the oom killer is
-allowed to pick another victim.
+With the OOM killer disabled in a cgroup v1 memcg, a lost wakeup can
+leave a task that contends for the memcg OOM lock asleep indefinitely in
+mem_cgroup_oom_synchronize(), with no OOM notification sent for it.
 
-Also move MMF_OOM_SKIP in exit_mmap path after page tables are freed
-to capture as much memory as possible to be freed. This is safe from
-the forward progress POV because oom_reaper will run concurrently in
-case the exit path gets stuck. We are going to see less memory freed
-by the oom reaper because it cannot tear down page tables directly
-but that should be acceptable.
+Only the task that wins mem_cgroup_oom_trylock() notifies userspace. A
+task that loses the trylock sleeps without a notification of its own, so
+the holder has to wake it when the lock is dropped. Commit 18b1d18bc2bd
+("memcg, oom: remove explicit wakeup in mem_cgroup_oom_synchronize()")
+removed that wakeup, because userspace triggers one. But userspace
+answers the holder's notification, and its wakeup only reaches the tasks
+that are on memcg_oom_waitq at that time:
 
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
+    holder A                      contender B
+    ========                      ===========
+    mem_cgroup_oom_trylock()
+    mem_cgroup_oom_notify()
+    schedule()
+                                  try_charge_memcg() fails
+    woken by memcg1_oom_recover()
+                                  prepare_to_wait()
+                                  mem_cgroup_oom_trylock() fails
+                                  schedule()
+    mem_cgroup_oom_unlock()
+
+The lock covers a subtree, so the holder can also be at an ancestor of
+the contender's memcg: another waiter, or the OOM killer in the charge
+path, where memcg1_oom_finish() drops the lock without a wakeup as well.
+The contender can then sleep on while its memcg is still at the limit,
+again without a notification of its own.
+
+The fix used here is to wake the contenders from the unlock itself, so
+that every path that drops the memcg OOM lock wakes them.
+
+Userspace can get one more OOM notification after the holder has left,
+if the memcg is still at its limit. An OOM kill in the charge path that
+held the lock now also walks memcg_oom_waitq, which holds the waiters of
+all memcgs, and is empty on cgroup v2.
+
+Fixes: 18b1d18bc2bd ("memcg, oom: remove explicit wakeup in mem_cgroup_oom_synchronize()")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/mmap.c     | 21 +++++++++------------
- mm/oom_kill.c |  7 +++++++
- 2 files changed, 16 insertions(+), 12 deletions(-)
+ mm/memcontrol-v1.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/mm/mmap.c b/mm/mmap.c
-index 4cb18b217048..87b081f85370 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1313,20 +1313,8 @@ void exit_mmap(struct mm_struct *mm)
- 	/* update_hiwater_rss(mm) here? but nobody should be looking */
- 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
- 	unmap_vmas(&tlb, &unmap);
+diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+index f2391eea4e0d..bb850d1f0092 100644
+--- a/mm/memcontrol-v1.c
++++ b/mm/memcontrol-v1.c
+@@ -81,6 +81,7 @@ static struct lockdep_map memcg_oom_lock_dep_map = {
+ #endif
+ 
+ DEFINE_SPINLOCK(memcg_oom_lock);
++static DECLARE_WAIT_QUEUE_HEAD(memcg_oom_waitq);
+ 
+ static u64 mem_cgroup_move_charge_read(struct cgroup_subsys_state *css,
+ 				struct cftype *cft)
+@@ -958,6 +959,12 @@ static void mem_cgroup_oom_unlock(struct mem_cgroup *memcg)
+ 	for_each_mem_cgroup_tree(iter, memcg)
+ 		iter->oom_lock = false;
+ 	spin_unlock(&memcg_oom_lock);
++
++	/*
++	 * A task that lost the trylock sleeps without a notification of its
++	 * own, so nothing but the unlock is sure to wake it.
++	 */
++	__wake_up(&memcg_oom_waitq, TASK_NORMAL, 0, memcg);
+ }
+ 
+ static void mem_cgroup_mark_under_oom(struct mem_cgroup *memcg)
+@@ -985,8 +992,6 @@ static void mem_cgroup_unmark_under_oom(struct mem_cgroup *memcg)
+ 	spin_unlock(&memcg_oom_lock);
+ }
+ 
+-static DECLARE_WAIT_QUEUE_HEAD(memcg_oom_waitq);
 -
--	/*
--	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
--	 * killer will only skip this mm if it's already freed all it can.
--	 */
--	if (mm_is_oom_victim(mm))
--		tlb_flush_mmu(&tlb);
- 	mmap_read_unlock(mm);
- 
--	/*
--	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
--	 * because the memory has been already unmapped.
--	 */
--	mm_flags_set(MMF_OOM_SKIP, mm);
- 	mmap_write_lock(mm);
- 	unmap.mm_wr_locked = true;
- 	mt_clear_in_rcu(&mm->mm_mt);
-@@ -1334,6 +1322,15 @@ void exit_mmap(struct mm_struct *mm)
- 	free_pgtables(&tlb, &unmap);
- 	tlb_finish_mmu(&tlb);
- 
-+	/*
-+	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-+	 * killer will only skip this mm if it's already freed all it can.
-+	 */
-+	if (mm_is_oom_victim(mm)) {
-+		rcu_barrier();
-+		mm_flags_set(MMF_OOM_SKIP, mm);
-+	}
-+
- 	/*
- 	 * Walk the list again, actually closing and freeing it, with preemption
- 	 * enabled, without holding any MM locks besides the unreachable
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 6ff1e93ec6e3..e0c2e3e647aa 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -628,6 +628,13 @@ static void oom_reap_task(struct task_struct *tsk)
- done:
- 	tsk->oom_reaper_list = NULL;
- 
-+	/*
-+	 * Make sure that pre-exising call_rcu users will get a chance to
-+	 * free up memory. This might have been exiting task itself as well
-+	 * so call this before we hide the current victim from the oom killer.
-+	 */
-+	rcu_barrier();
-+
- 	/*
- 	 * Hide this mm from OOM killer because it has been either reaped or
- 	 * somebody can't call mmap_write_unlock(mm).
+ struct oom_wait_info {
+ 	struct mem_cgroup *memcg;
+ 	wait_queue_entry_t	wait;
 -- 
 2.56.1
 
