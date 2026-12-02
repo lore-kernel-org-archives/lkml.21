@@ -1,90 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247942;
-	b=yXUYiO59A6j5BIvazj/WFZZ6kGjse/dahKALZQF3Jz+XPlY0HSQ0/3D2jPd7qMOwC2Xh
-	 TARmRmpqEpwSI3b7XtyrtV08JNMwtl2Conu3x8K/sY92bageFvwYtzgObFCzqqr8ME/PN
-	 O/rFmFXF/gS0QhMW7Waj2/l2rhXo9pMljHvzLYIGOhdfwcOS6uiW9AYZMg0+9Je2OTbHe
-	 JT9p3Nxpj5hjJ9GTMkj2ehTf5kW3x83XDKkBNu6Up6ur1JPduLkazPUNTaJg2M5nAYm2H
-	 Sh7it6IvI1y/8P4KddYh3d+m4JVd57uflopY6OESopTDW7Q2u0DolVJ4l5CY6A1nRRw==
+	t=1796247967;
+	b=tEtpnSCGHmSlekGW7a3TRMRrZsQEiLL1Ga3J1gUg2oohOXO4shnsFnrqrqvpumP8UJsd
+	 gEkZAYZ13cxewzsDha3bmCjsD7oHhXM5jlngibrhMsSVhz56GRmfezsKUpGngXN8p03MY
+	 7Xh/+JGMiTni/IiuYzwfKWg8xtkVVRjZNY+ZSBTG64J9K9dS3OWybHACj6n+iN4En0u6R
+	 /fuKoqtF+6b7IUhZTXIyFC7A9Ls+u6eNd5jxxgRBDu0VB8AQoQKopbe7Rf8P1J4OJLB8o
+	 YNsTTi2fPalZux5Y25O/pfUTte8/QwngYGNtPdpt7dFfwSyTSQF7gBPhRe5sOXz5aqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247967;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=id2CLNfmt9QWqctc1rKVFvh3ezi/zSsBpcLjkBBoKFU=;
-	b=flkoaMpBpydkd/ee2ZhyikPbyVVBTUmcg6tPLqo8airYKGLtc46hiVGw0c7wlsDFkpJ4
-	 q6j2jjJdYY2Y7ySGnD4tAeRMfs/zbOHQAG/LNHao/OVbeh5wpzBwwjFzSR7fvx2lQibGd
-	 icBXMofp0JrM1IEwouenCwhkGPeu/5Bexy4fjdhBvrqFYcTBQjA03H9bL7W8cehKonRRj
-	 FSOdN8DmP864SJ3cfvOPauHw5Rny5eSv49qkhyMfE/o9YPGC2tBwnudwxDvYILFD+e3/D
-	 uQTlUx3XKMf1K1Ay90Z+TIZr8X0c4nhuTZURAArzqRVDUSfpPJH8JUQr20fn6dXul1Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
+	b=PfipQI1z107YYNqaN7ZlZMI2LOUwrQKX2BSjvDNaWi5W4fOHimIAK9tUk4HZgOccHZ6p
+	 zQRZC737wU6+NoN56JYzQkGWCgf6g/uRGZ1LNd6wCETz8kmX+PLkd7Vha2LYBPwR4F4rZ
+	 chBt+Jogbz/oGQo7v1iYOQIvCKnkXQib1wbnF+ItGiaqMfFYDGrOm6kmksfMi5G5KV+0I
+	 xuFXzo62WYt9daPMX4d1zMKX8NtWFRBuct+mWlMt77fAiJ3IDyQlmwR5QMZcjXCXjmvgd
+	 jiKMxnxUrCAH29TmOcy2GxALxEFxqNF1xX8RFvSkKHuOcjY5DFW6B9SZsmIC3rMnUfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3CIQlbF;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GaZvl8PP;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FEE606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4FEE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D67606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D67606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m3CIQlbF
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so80100895ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:45:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=GaZvl8PP
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5365d725440so117147501cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:46:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796247941; x=1796852741; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=id2CLNfmt9QWqctc1rKVFvh3ezi/zSsBpcLjkBBoKFU=;
-        b=m3CIQlbF6dFunD3NyjgG8zAP9aAEDxXPL8ZpUPEgr1VjuJIXgyQ2iWpODk8KoG9id/
-         H3WY4FjjXT+f7btvZOyVu8sOj7nu950g0tzSaUnRuHp2QKOwnBU/SsJvsGJHm2MouclC
-         9U00a3Ck3Em+Lmah5tGKlgYLO5RNjMc6z69LMs2D7r1CMg9loed7GCgK+paKTHluosHs
-         YeQ+gSAQ6anQAyASMTASWAGjouY9bBBVGnHIIUIjjtZNc6E0C9y2uKz8egsV8/st+E1D
-         BmN/Jy5THGn2C/Lj4iiwMB7CFgN409bRF5bV6Uc+66zilRUFg+R5cKGyrb/7xvpMqTV7
-         jJIA==
+        d=gourry.net; s=google; t=1796247966; x=1796852766; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
+        b=GaZvl8PPxF7G2f1WSONKQKv6YmJjq6rBvvGtE583XSxVyO6NeU3uWXXNbhFIZVOBGl
+         u+EnlIzJVYQ/Tm4mZ0ogbbWx4MppBIou+yGUp+Q6sbttJKyum+kU39FzukLcv44OPoOu
+         LSIhZzJIJLr0RqciXHBTmVOP1DFLXouVUntgwDt1PVOos1wFsMQl0+t5gk0zcPXgCAWm
+         CPmR9jZ2Mo7Aql4uPrzjxgv6arKvsTdmA1FxVOwmF5iM/XC5rdRN18CDqzwcddGHnq6F
+         sZiPz+rgBzVPmzm9UBfDxHFQNUwrrUVH2bilpvsyCKYsMk5Q9QuJesRiGJSvXd5FHrqO
+         pQbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247941; x=1796852741;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=id2CLNfmt9QWqctc1rKVFvh3ezi/zSsBpcLjkBBoKFU=;
-        b=Re41lmsBRET5uyg+SdxeXAULA5XN1MiVDUAlIHAGQQ74g1cVLxoVh75dlnHssCAlVf
-         /0ibuEj10zeIfEgAkk2jL31xuyhF7qKAYiyaJhC7/Cq0occj7gdM4iji4YifAaJEEq9w
-         IEgFDVaz0pxpa4WG3qfZ7JWqC54Cb/dx0/SPWWZschmqhZoIyjfS7xGyjsFA459x87kh
-         TdDJIB4Jp1oZsMdhnvnshaXDWsVtyT/MEi1v4uqVQwbmHzu/CrPPqeXak3qn7/lSWwtW
-         U9JT67kquQoiXx8l3S+/0gp6reqbDcHnonJzHXJJxbGdyWRk6BM8NZ35jiM1DH3m72sV
-         j6Ig==
-X-Gm-Message-State: APuU4Z/8F296iaADwNn8YhvjbqKBCkcEKf/A2HsDMSP9YPw7WI357ICF
-	Mm8WxM8F8N8wyRGZ5ahCnbRZ+coewwSu5XKJqTDcOjfr9KoPtv//Tyn1YZfvDQ==
-X-Gm-Gg: AZFdTZdsOktIDlSQU5Ddc13eWaHl8brMClXBcYPIyRspKg86Vvlh+VBzTW6TU6Drs2u
-	BYYIRdjoBAkkWlHJ6HjQlMeZ2CDxDsP3AWFcZqXWn5ZjIpiNlLSYz3k5cLiEDyAwX3Wj6/psU+p
-	puuhRXg5r2Z1zS32mR/CQa5qXKhTceqJ2dejx9fM5WvKhTqoHpRoiKSk39sYpOVnjCQ7abUlGRh
-	p3EwpVRlSQWTkc349KeKaftsMZeCAHplrrHRPX1mjfRgYoV4xrLMvQfUQNqiRMBryFHfRvAaPSd
-	AZXVlVJCQx8yO2wFsUcD9amqOjEAvRoU5BjozP5t0+6N12sYxyZnnN0oFrW7J3aMRyTUpHVjImz
-	3O/4Q7y1Oafiuw+NM5zqlGLRuQtZZ7unigrN6IGi4jYrlXIkX8eSM13CZVb0mTX0ZZNq2uXZFWe
-	jPrnePB6EdYrUd1/fF7yU0epbhalVEtp0IjRDDVhtGDgff4rrC7t1dzpB7lKKRulrsLDbRmcqME
-	SxaU8Qsh3ZhXuqWsZ3mrHRZUJt9uvwekbD1VUptsP3p7VwUrzsh6WAYtviuYoVEKO78JiRLfq2S
-	dazVMrezAXfb7lWVpy/sjxyA3W+dEJKH2tyGYU9ZLb1Z+sVKxqgcBtKsRyX/fPPZRl2WraoyDGK
-	0qlLEcFRbR3x2dVWqS60om4cL3SwSYy0sS6q/MYFBjctn2Q==
-X-Received: by 2002:a17:90b:3d4d:b0:3b4:7cf:5e5b with SMTP id 98e67ed59e1d1-3b41c93e808mr36458283a91.31.1796247940894;
-        Wed, 02 Dec 2026 13:45:40 -0800 (PST)
-Received: from f2fs-test.c.googlers.com.com (193.67.125.34.bc.googleusercontent.com. [34.125.67.193])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fc28asm32252421a91.1.2026.12.02.13.45.39
+        d=1e100.net; s=20260707; t=1796247966; x=1796852766;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A/Lces7IEqJ7arehs5Fc5P0KWk+upxz+uNZBPSu4qZY=;
+        b=HwVh1EjgSexl4Nr6kPCs6Vz9aToSjMIJY18ysqsnmI4sg9NC8MsxoAsi1/DDNdDJG2
+         mUtF9737xSMbbxUh5T09DYiumV3fvrcElB1MoQouVH9MooDC7UgTEqM0S/qquEE+aTmI
+         ebUFOUKdgKYOWnQr9jjY8jwr1pGOLzuGoFG11hZH2vpjUTkd0juJ5P0VwkMRRvLnceWO
+         51OtlY8UFHBZAUd+FozyIw3pmfXUKtVnQv3zUNvU9jvHZsA0NRe5+MUyJFSbabTB1vyA
+         khXZHn6AtCD0Qyd2jHwNEPd7QLQZe/SBlwiTHSAXnw3XgRBsYGlzlsoruW1HumuKWqDm
+         +zQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEbFNEPB+faufIk/uMhwBx/90Mt1AbtAWXwLM9By+jcS+N+tuBzfr3jwewDi0vxQYNI2+CiuaCfCM0EDk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8voWn4fCgGp1mdcZZoTDjJUFdjS5L3kifOF7pwiEKXnjlLpZwA
+	fW00eXg6c6Nba81HVx608vKTAhd1sG+T7pyj27PxLJ/hHudkZTmYenKG5QR+D9tksE8=
+X-Gm-Gg: AZFdTZcq9/d/KfK8Kz6lz04+IG9DQAjreE/FukoqGDCpGH2IpKHzNyVQIFoPyQk/pMR
+	CLHlATWguwqE+DmT7OOlDTNWf9e/8i8Wy2h6vg/N4r89F5KX7H1arWBuuS3wRX3QbjBRyrWc3k8
+	kCsUnZ29GlIdWR3Hm93wjo8DBRNxTpzIqrekuv2j4fkUFUPMTInUZT8eLnWaIk7s6i2M6YL8hEw
+	ZIooWbkzoMjO8rg/n3lCEzwDt4v3v4O9zra7X78eTEqSAHOe1q0V1JpEYde87Zg5icabDmwHk5Q
+	Hs5ikdmk01sUB0rQughn0Uvogq0pTxai9+Tc6LwpQrCQzZKUbXvag3MrLeOoZ3zZUa5j1BIJKpg
+	rcaPKMy6OFH+d2xmm8XfY54Fn0AfQFzZRecy+H61eUldiLKTuH4OTpHxvcQPRMGe/ihZEnhucor
+	jEY4hCpGHaXPna9olpr+gdKhDxnBtBOqE48qhF/UETwg7wPqgR7HpMvlW3AIYr9zSpvORxJiV0e
+	X2uFRoP+7eMskHT6M3PzQ+jB9SvfYeQsDBsfs/+Q9qq7yBmwnugJ0T9huYUMRsFTASmD/Ca4VjK
+	8IWKUonx2YNt/OeNe8YMITnvNMMN6g5fo1MzCOGmfCL93xgnEFVeBWRTwiS+oH/0TPsFRB5o26g
+	n+8Jh8QCBqxtLMiETfvjYsILGw+RY
+X-Received: by 2002:a05:622a:413:b0:55d:3721:873c with SMTP id d75a77b69052e-55d76a65140mr770899481cf.34.1796247966133;
+        Wed, 02 Dec 2026 13:46:06 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dbcddc13csm203336191cf.19.2026.12.02.13.46.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:45:40 -0800 (PST)
-From: Daeho Jeong <daeho43@gmail.com>
-To: linux-kernel@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	kernel-team@android.com
-Cc: Daeho Jeong <daehojeong@google.com>
-Subject: [PATCH] f2fs: expose subpage_block feature via sysfs
-Date: Wed,  2 Dec 2026 13:45:35 -0800
-Message-ID: <20261202214535.972456-1-daeho43@gmail.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+        Wed, 02 Dec 2026 13:46:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,60 +89,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 18/32] mm: consistently check MMF_UNSTABLE when
+ populating in CoW mappings
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:46:03 -0500
+Message-Id: <179624796382.2841792.15919708104381848890.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Daeho Jeong <daehojeong@google.com>
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> The OOM reaper and process_mrelease() zap private mappings of a target
+> MM, including CoW'ed anonymous folios. Re-populating these page table
+> entries is bad: it will look like a memory corruption to anybody still
+> accessing the MM. For example, a read fault could map a pagecache folio
+> where the process previously mapped a CoW'ed anon folio.
+> 
+> We must consistently disallow populating page table entries in CoW
+> mappings if MMF_UNSTABLE is set, and we must check under the page table
+> lock.
+> 
+> We are still missing checks when populating empty page table entries
+> in CoW mappings in:
+> - filemap_map_pages() (fault-around)
+> - do_set_pmd() (fault-around, MADV_COLLAPSE)
+> - the vmf_insert_*() helpers (fs DAX, drivers)
+> - UFFDIO_COPY, UFFDIO_ZEROPAGE, UFFDIO_CONTINUE and UFFDIO_MOVE
+> 
+> Let's fix it by adding these checks. To avoid duplicating code, add
+> vma_may_populate_pgtable() and document it properly. Also extend the
+> documentation of check_stable_address_space().
+> 
+> Also fix the check in finish_fault(), which must really happen under the
+> page table lock to handle races with the OOM reaping correctly.
+> 
+> After reaping, populating page table entries in CoW mappings now
+> consistently fails (e.g., with SIGBUS or -EFAULT).
+> 
+> At some point we should probably consistently just use
+> vma_may_populate_pgtable() when populating; also, we can think about
+> checking for the existence of an anon_vma instead of checking for CoW
+> mappings. We should also make __oom_reap_task_mm() check for
+> vma_is_cow_mapping() instead.
+> 
+> This has low urgency, as the target MM is about to go away anyway. No
+> need to CC stable.
+> 
+> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-f2fs can mount a filesystem whose block size is smaller than the page
-size, down to 4KB. A kernel without this support rejects such a
-filesystem at mount time, and userspace has no way to tell the two
-apart. A tool that formats a device needs to know it before picking the
-block size, e.g. to choose between 4KB and 16KB blocks on a 16KB page
-kernel.
+used uffd + a child locked in inode-lock wait and reproduced
+this pretty trivially.
 
-Add /sys/fs/f2fs/features/subpage_block, so that userspace can check
-whether the running kernel supports a block size smaller than the page
-size.
+the new hooks everywhere seem regretable, but I don't see an obvious
+choice that deals with it - and we're effectively spewing random data
+with this bug so bleh...
 
-Signed-off-by: Daeho Jeong <daehojeong@google.com>
----
- Documentation/ABI/testing/sysfs-fs-f2fs | 2 +-
- fs/f2fs/sysfs.c                         | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-diff --git a/Documentation/ABI/testing/sysfs-fs-f2fs b/Documentation/ABI/testing/sysfs-fs-f2fs
-index e7e968c6df92..33948ebc560c 100644
---- a/Documentation/ABI/testing/sysfs-fs-f2fs
-+++ b/Documentation/ABI/testing/sysfs-fs-f2fs
-@@ -271,7 +271,7 @@ Description:	Shows all enabled kernel features.
- 		inode_crtime, lost_found, verity, sb_checksum,
- 		casefold, readonly, compression, test_dummy_encryption_v2,
- 		atomic_write, pin_file, encrypted_casefold, linear_lookup,
--		fserror, metadata_cache, resizable_tail.
-+		fserror, metadata_cache, resizable_tail, subpage_block.
- 
- What:		/sys/fs/f2fs/<disk>/inject_rate
- Date:		May 2016
-diff --git a/fs/f2fs/sysfs.c b/fs/f2fs/sysfs.c
-index 430356e500af..1325985e8df7 100644
---- a/fs/f2fs/sysfs.c
-+++ b/fs/f2fs/sysfs.c
-@@ -1428,6 +1428,7 @@ F2FS_FEATURE_RO_ATTR(packed_ssa);
- F2FS_FEATURE_RO_ATTR(fserror);
- F2FS_FEATURE_RO_ATTR(metadata_cache);
- F2FS_FEATURE_RO_ATTR(resizable_tail);
-+F2FS_FEATURE_RO_ATTR(subpage_block);
- 
- #define ATTR_LIST(name) (&f2fs_attr_##name.attr)
- static struct attribute *f2fs_attrs[] = {
-@@ -1604,6 +1605,7 @@ static struct attribute *f2fs_feat_attrs[] = {
- 	BASE_ATTR_LIST(fserror),
- 	BASE_ATTR_LIST(metadata_cache),
- 	BASE_ATTR_LIST(resizable_tail),
-+	BASE_ATTR_LIST(subpage_block),
- 	NULL,
- };
- ATTRIBUTE_GROUPS(f2fs_feat);
 -- 
-2.56.1.915.g69d5ec7298-goog
+~Gregory
 
