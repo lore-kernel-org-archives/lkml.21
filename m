@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239545;
-	b=iP5jnm/ponCU2q7egiooqpUnPoXejas/YVGP7L7/e6CnbusbpVPl7epNUPSKRdASb8PJ
-	 q/iLhUIBQ20oE6COBD8KeptQKoVahhaJm4u3wscdF5FXYBne0JOCAkHLSDO7+5moFBMKK
-	 RmHwemE5OysKvnN7cieGPFS3F9MoHxtr4Q+JjUSj07aMmhAVdvnL/cZ/NHXtYz0zWi1q6
-	 +ITGJFNXbeN+i9iqmkl7CnWNxUwLBAaR3MngzgdhElSdvcczDL7d+ljpQ5vD6SKTEM/AM
-	 5To6WNZNNqbHXxzCgEiELwl3Fk408r+Danlq+UAHWrAhVLIl0onL8kMIc/lhEqG/qsg==
+	t=1796239615;
+	b=p1XaavTMl+WHt7+3lDdhOKWJuezIrMO9ZgTkkZvx48VV0Vt8LnO27t2B25cCzGX0Rz51
+	 j4LGx+FQd3bSUnM+d0AsPqwt6CTyytgP5LdBg7UvUAtYz45UIAGlj3/uj2xceMf1OrnHS
+	 ZWkdf5J5wH8g50isRtVOLtkc4dRYgaUsMY0nB7NiC8tGufC/O+xmRGqSTwPt+RybkIDQ9
+	 I+UMpdRSe3UvJdc6PAjgGfIEH31Y1F93PAL69oAymWo2EI/VseM5w9NE5wi4qDBZlWHMN
+	 qsBYUeDb6MdMiqPEFMCBynmDtGZdEQtMoDU0VB09ysVulIoZo00HrsuZJJkebU/A6LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239545;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	b=MGLFb91/+Mhw43YhvY5/P29jn1WkhxIVk4MCuJZbckbMRB1LImiNDNqQkX08VIusGWBA
-	 zGwmWr2MXb3TSEhVlaCxUwNEvtDkCrOWskgc1tHiFk7K8N4HqsaKvAwABfF5MMujqWzQJ
-	 PeQA+zPf6GIKMYe8tYkie8Hmd9BpmqKT4o7pw/CKjPBe19jph4kIkGyglugOu8kEe6XMJ
-	 uumTZPx8aCLJvU3rrIgbWCtDPBD2K168m7bp2imy60AaLxUml3LID9h0bjVPP2Fx+sGm1
-	 NteyRbwbGOMGdcelgPrKblSxYt0TCnTfb3BFhUco3UYCxuHkNLl7J5yz1EEH+eMmcIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239615;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
+	b=pJYOL+e8d5tDqi88LTYxK90JKesnmkd3Y7voWGrRVdxVY4LdLsmdK+wXaRAeH71FjPZ8
+	 GVwyuQKe2DfgBhcoAM1YTbqsxvLJmM+jOY1xvZipviONarzqnPIbeLA1U7mG+qT6BDnzc
+	 SZqPQWzDHVo4BgVZla16GK1NglcsxmqgxJU8GqYbpiYPt03By6COKBqx5qWDkDQjROYV3
+	 d4xZI90JdaEVQbsGTB48SNI+gwxQgeQrcBcQvin0QFlpKCFAYCC/m3fuJQ2+r+W0rRVXe
+	 049c3vFp4lx7SK++ExOnKJvAEOuCChQV/L7kl8b6Ow7+ZHyMBuUZ0NPJCKRjZmcOlKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pegaprox.com;
+	spf=pass smtp.mailfrom=pegaprox.com;
+	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu;
+	arc=none smtp.remote-ip=109.224.244.20
+Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA9E606A322;
-	Wed,  2 Dec 2026 19:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DEC606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DEC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegaprox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegaprox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcirwxX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB581F000C1;
-	Wed,  2 Dec 2026 19:25:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239545;
-	bh=GKc50hBeFHEVHekZcCXdTqQ5Q86dGjVmVSKgv5AFDJA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RcirwxX07RjemeS9nn2Pya8fpW1JksawZ0bVRs4urrKeDwo+20RjzVgrDl2U1kjDo
-	 Ce0PjbS8BbHYziS93soUJA5UPtp0RyoVBvN1WrgSASXO+gQoOmxRu1H+Df6PRNp43+
-	 Psv/3ByEFzhfVRRxaON8lfBm+8DuXxbetJl8ITTnNC7wOCmxqAL0qyODVeaB3jVOCK
-	 X6NCC+abl0P8EkWrbFiy32YsGTznGY09vR6NJL5LgCc3TWSS/t8yEuiSUaDabTlQFO
-	 hllqZxBhxBd446461M/FHGy1odTHC98PppTEcaXkXpb3YZPSdLbYQ57HQwHCT62DeB
-	 lIv0wWY+IKZbQ==
-Date: Wed, 2 Dec 2026 19:25:27 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>, Jinmeng Zhou <jinmengzhou22@gmail.com>, 
-	Hongfu Li <lihongfu@kylinos.cn>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Mike Kravetz <mike.kravetz@oracle.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Dave Airlie <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
-	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
-	Rik van Riel <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
-	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
-	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
-	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
-	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
-	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
-	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 19/21] mm/hugetlb: use the VMA lock to stabilize flags
- for PMD sharing
-Message-ID: <axBwH0Pjt7kyHr4D@gremlin>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
- <aw7zsnRt4sNq3Hqn@gremlin>
- <CAJuCfpFr5_9XSwjbNdovgpPqBgE9C1tcvE38ayZv7iQQHywnYQ@mail.gmail.com>
- <b1ccbb99-b796-45fd-8d42-af4a3e0d4788@kernel.org>
- <CAJuCfpGiQ3ujrcVRRSkHm9rcbWzSWj7bLXrjZ60a0srFJRu5=g@mail.gmail.com>
- <46cdc685-9176-45d7-ab83-ac33cf35b5d5@kernel.org>
- <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegaprox.com;
+	s=protonmail; t=1796239609; x=1796498809;
+	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ME+XSvEukvXa74BGmA02nJrq7jgJ0fUwZcb3N6w3x0+ov6dA2IL7hcFmhSw7a62bk
+	 9lqrrqEmDhVlKhUh4XumBO7wFhxnZpngqaN4QNrhokCJRwmHW9XMAYyP+pK8FKZvia
+	 jgW1i4zLQtNLKqZKQa7CB/SCV1dAQ4FQ/RktrlUVszuSy+p0CzF4hTWwf5amIIu6W1
+	 GZq0dW3bLkujBugXFM12rKupvNQtQrs4nQfrcZ9P8QCKpf8Wk305q1ZroDYX2vue3K
+	 S4oMJcciYvVjP0pODnDNgEIE8HtVfMO6rLfv8A5/Acv8+d+JA9Kf0ifHVgRev7GXg4
+	 4gst7q6Y83Z1Q==
+Date: Wed, 02 Dec 2026 19:26:39 +0000
+To: "joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>
+From: Nico Schmidt <nico.schmidt@pegaprox.com>
+Cc: "akpm@linux-foundation.org" <akpm@linux-foundation.org>, "hch@lst.de" <hch@lst.de>, "heming.zhao@suse.com" <heming.zhao@suse.com>, "jlbec@evilplan.org" <jlbec@evilplan.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "mark@fasheh.com" <mark@fasheh.com>, "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
+Subject: Re: [RFC PATCH v14 00/10] migrate ocfs2 DIO from buffer_head to iomap
+Message-ID: <XvWUYQJNxCY7Tr8fJbQxT7oIAti_xMh1UlG85gH5_Yt9z70Lu21lVvsFdYSlQRgseote3jTXPnFgxH_m-9IC7Q-uznbqUjd570dn5FGdOR8=@pegaprox.com>
+Feedback-ID: 208290179:user:proton
+X-Pm-Message-ID: 14ad8f2917ecbbe3c45e7497b39603552d2a6a14
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,34 +61,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJuCfpFz9MjKQc_Ogf3gZF6NUYGvbvJBQiG_3oqZVDMztoNnMw@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 01, 2026 at 03:03:06PM -0800, Suren Baghdasaryan wrote:
-> > It's hard here: we hold the i_mmap lock, which guarantees for hugetlb PMD
-> > sharing that the VMA can't go away.
-> >
-> > That's very very special :(
->
-> Indeed, that's quite an unusual way of stabilizing a VMA...
->
-> Sounds like this is an outlier and not really a performance-critical
-> case (I might be wrong, so feel free to correct me). If we get more
-> compelling cases, a dedicated API sounds reasonable. Ideally it would
-> include assertions for the proper locks that stabilize the VMA.
+Hi Joseph,
 
-We've literally already seen a case with BPF doing something broken that forced
-us to change core mm. It's not a theoretical risk :)
+thanks for the quick answer. As offered, I ran v14 on our multipath SAN
+lab. In short: no data errors, the two-node and crash runs passed, and
+one small issue with error logging on misaligned reads (below).
 
-And it ends up being VMA people who have to deal with it.
+Setup:
+- next-20261127, with and without v14, x86_64, Debian 13 userspace,
+  the nodes are KVM guests
+- one TrueNAS iSCSI LUN (100 GiB, 512 byte logical blocks) over two
+  paths, dm-multipath with two path groups
+- mkfs.ocfs2 -b 4K -C 1M -T vmstore -N 4, o2cb, local heartbeat
+- the second node ran a 7.0 distribution kernel (Proxmox 7.0.6), so the
+  domain had the old and the new DIO path side by side
 
-So anything like this would have to be explicit, i.e. a variant of a VMA lock
-that takes or at least asserts the required lock.
+Results:
+1. One node, base and v14: qemu-io growing a qcow2 with aio=3Dio_uring,
+   native and threads; fio O_DIRECT extending writes with io_uring at
+   iodepth 1 and 16, libaio and pvsync2; RWF_NOWAIT; local mode; ext4
+   on the same map as a control. No errors on either kernel.
+2. Two nodes writing at the same time (v14 with io_uring, 7.0 with
+   libaio): per node a 1 GiB extending sequential file and 512 MiB of
+   random writes into its own half of one shared sparse file, 64k
+   blocks, crc32c verify. Then each node verified the data of the
+   other with the page cache dropped. No errors.
+3. Crash: SysRq-b on the v14 node while both were writing. The other
+   node evicted it after the idle timeout, became recovery master and
+   replayed slot 0. Its verified writer saw no error; the longest
+   single write took 12.5 s.
 
-Hugetlb is obviously not a great example as it's doing a lot of things you're
-not supposed to do (their own variety of 'VMA locks' especially) and 'gets away
-with it' because it's historical.
+The issue: ocfs2_dio_end_io_r_pr() logs every error it gets, and with
+iomap an O_DIRECT read into a misaligned user buffer, which correctly
+fails with EINVAL, now reaches it:
 
---
-Cheers, Lorenzo
+  (qemu-io,6254,1):ocfs2_dio_end_io_r_pr:3980 ERROR: Direct IO failed, byte=
+s =3D 0 errno:-22
+
+Reproducer: preadv() of 4096 bytes at offset 0 on an O_DIRECT fd, into
+a buffer at a page address + 1. A misaligned length (1 byte) does not
+log, an aligned read does not log. QEMU probes the buffer alignment
+exactly like this when it opens an image with cache.direct=3Don
+(raw_probe_alignment() in block/file-posix.c), so with v14 every VM
+start on OCFS2 logs this line. The buffer_head path returned the EINVAL
+without logging. Maybe leave -EINVAL out there, or do not log on the
+read side at all, as ext4 and xfs do. I did not test the same on the
+write side.
+
+Tested-by: Nico Schmidt <nico.schmidt@pegaprox.com>
+
+About the io_uring EIO from my first mail: it is not in the DIO code
+this series replaces, and it is fixed in mainline since 7.1. Up to 7.0,
+fs/direct-io.c set REQ_NOWAIT on write bios for IOCB_NOWAIT. ocfs2 sets
+FMODE_NOWAIT, so io_uring tries each write nonblocking first, and
+dm-multipath does not support REQ_NOWAIT: submit_bio_noacct() ends the
+bio with BLK_STS_NOTSUPP, dio_bio_complete() turns that into -EIO, and
+io_uring gets no -EAGAIN to retry with. Christoph's 38273e7b153d
+("direct-io: remove IOCB_NOWAIT support") removed that code, with the
+note that no filesystem on the legacy path sets FMODE_NOWAIT; ocfs2
+does. The commit has no stable tag, so 6.1 to 6.18 still fail. I will
+ask stable for it in a separate mail, with you on Cc.
+
+The testing and the analysis were done with the help of an AI coding
+assistant (Claude); I went through the results.
+
+Best regards,
+Nico
