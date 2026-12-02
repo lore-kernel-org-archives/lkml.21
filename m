@@ -1,104 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242605;
-	b=TaGTB4UesxBkFrbZYXB8knjV5cSYCNHLN+ifOncp7VaSnH5xFeIRl4mxbrRRS5JLMgpS
-	 zJDg+AM6MKjhQeizc+NKCJ+oxUm043jQTrWlsa7scBDK4/I9tKlEEPQ89RBC14SyawAi4
-	 Jvag8E8aEiED6vVlVIvvIcYxqvy4urCP7IEiAq7rlk/E+2XIUGQZe+8yo8JM77MP5eNxi
-	 eD5qE1Stx5oMP7dyTEacq+gIt7U8xi1cYl/C0EDpYau7+v0D1c0JvHizuTv+4Le9+UUTT
-	 Q03twhyk+SiULl3Fik/Pb2qzhs70Hrs0s5y/BBXilc/K/onSD27AZOb52JxJikJYBxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242605;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796242632;
+	b=V4AJ4JnvqZ7ZHwyeIi9sE+o6os+CwKSeZcdRrsKi8UAqUo+kUJtSNVis8M8s1vIw9HFP
+	 3Iqd0vLk/7FEgQcCnXOPd66kouQR2xeUW3W+jos1KU+c30695/4hohcLDt01/yS7qcUig
+	 /3KJ5Au83CcnUxrqpYxU1tNV40+GBDNwaGdBTJ+3YBKsmpk+wn045Ga64ZkzL56f2ZAm+
+	 5dJWOrSsBSIxePFl3p18mjDDMgElX3ELlIIA/UATzSedKY2SaUejQO44nIznu+Tep6LJP
+	 FB9dNgjrFOyiHFavHlmrVLZSGHOy0lYPSrD8ydsYzb155teEZEff3vAvlhTy4x416AQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242632;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
-	b=cKSZF6xTjTNRGo556ssj/6Fp1j+40d6z9Ta6vL8G2leQuNbNLQJifHpVcJN3tJWdYyjI
-	 2QuyPlB4sykKpWkQsEuogo/nTlFAD7hz+SX1tdSdypZFBhMPKDSowo4XcoPvSCmWbxV77
-	 ZuohLuqlaIVTmULo+zcIKjvHUPs3J5wHsEhfUoIz1u/wSQFmmX0LmZnLGeuYkoN8Tlot+
-	 4YEEYucTyEjWGZxJRmpUYT4iJScKmN9Ssbq7JytDtWf4M/uGpITONem6Dy2P5sPI5+FRN
-	 zhbi9ko2GLu1wZ5T1n7jNRhEIOXyCunGSpAN0GNOImq0nv8q9tK/3YpjdQuuQSqTVOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L3AGhBdH;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	 From:X-Mailer:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=FdfmO/vJP+r/aerxWY2Ubt29rhTQEr8zXLWqFSprRVY=;
+	b=x7HjAFJlyN3WefIcuDgk5/DhX/RyblUEuhnpcbq7BBbDqcQmbIHaQxhY88iKZiPYjyV8
+	 fym3MAx+UtMSMUuWcMRZMeQmbEP+icn9ft45Pfq6zizJycoG/Pmv5MhQ5Jaz38s9vkyKZ
+	 0Ai6lnRSsqrKntWQJa1zDjJlhJCOlSHd3XHPgX6DZbxerOzMXefYSQOvYnfN5p0bXnd/4
+	 /tSbJfGoMiYVS3dB2AySyjeqxhqNRlC3rcdsnHLOjc95X6JNQFN0yTvQyZJkzTzd9ug45
+	 Ib4wQAiMDni2ub8PIAg9BHVinbSglmMKz9DhLf1+7Tw8l7KXeAbwAaWxg0OrAf1QnrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiZ4OaUD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4382606A332
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4382606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54EC1606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54EC1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L3AGhBdH
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so141792895e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:16:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HiZ4OaUD
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b0dba37a7fso116280557b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:17:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796242631; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pqoioEqLpbYqMf7jTX/Nz0zwlAZmLkvaN30lxvy5q0vNAHImdYQ1OOUfrSCwtiSFqC
+         XMnlznfiKJZ0y39yLqLa6l7f+qUmAD8TVjlKAvahCrAxbZfhXSqSlxhbOgmzwWzI6DGF
+         cEQ0wh5/svR3gG48qPq9UMw3OauG1W4IeWBYSiEOOXqotPJUgyaoh3X4Go2liU3T7oZ5
+         58m9bv4NziiIaGY2lzE8xKHFB80HL7KguuNJh01oJPWmQ6fO13qbkwbNg2FineKIGM6S
+         gDf/EUWIaJFHpv1Yh3OGgmBzMSjQjGxBQadbCQ+xI8hS+ECA0WflfYhBoeN+5IDD4Bnl
+         vtPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=FdfmO/vJP+r/aerxWY2Ubt29rhTQEr8zXLWqFSprRVY=;
+        fh=X3ajMKv5jS4/bVU2LWHcwDJzT0GPo9DJKBMO+n8ed0E=;
+        b=RHMHsXNeyKmHkXSUUlBUT5xtx66Jlik12yRq1yFLQWd+JTIckOtt/mEI/Evgz41IPQ
+         Aa7q3I5XlZcsjrn57v5BSHUYhpmcVOk2ylO5JZKmKjWrkzjFoUgwQrXblH4PV6fpqIFd
+         09j12XGiazPR5HO5zO4zqlaY3vTQKndIAuk4AgceKU+uyl8IK+CPvVqFnesoksJM4XEw
+         T19h/KrXtm8c9IEo4NAG/W+h/mWVKmkGSI7JWEbkFuSzfMlsq4KO6fMW7rv9W5Bm2RhR
+         YsQRGmmCS5jpanOpigVJ/MVcBslchvAM36NkeMLJ+s6qlVdwSgNqy6glKsqluAnAdzNi
+         k90g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796242603; x=1796847403; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
-        b=L3AGhBdHHr8McDkDJwp6rppHP4JkuSVXWBtkVjJnqqLkYpnugE5n4UPI5XuPErTf3L
-         9bIK+V75D3yqoUwrZcMK0/6pUbzPUM7WRKFe3TkNgepgM8ht738o9JPC+fv5S0A4pdSc
-         oKSqOj4pNkbydVrNuqhJapnYQuaXvaczRh7qmgLD/yWAbnUVXNUXlO9kN53G0D42rv+t
-         jLVEtc9iQ0rAoYd+lxcEh92on1xIg5snZK0UXMg7TDrz2OO7tVBLpyBTKJCeprbMRPYT
-         5EqxXtMHQuyDgzVH+u3W+liYuWxmjqETz81VrIn8Pihqa7eqPQ8WCLdnxqLZl4R9+hK6
-         f75Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242603; x=1796847403;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796242631; x=1796847431; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
-        b=EV+iIg1cCYcVWnt3gxADVB3cDjBXmnxqcCmBGibfi4LrbtSTW3roIZkh3uoNrafjiU
-         HDoExivYCiepeso8LA972TCuv4FeP8zG0w8H5PZdLQnPJD+VroAkd47lr8L+t7tECVkF
-         N3fg9U2bl987uTfAG4FnPcd7kvynWBwzqHZZoGNJSZfNZjsrVisihaLTBaYUCHgenxR6
-         8FE83Y32s4TR+VlUxFREvVP4jn891SoBUXywPGQQZd+br6t8t7D/6pM86nGKJnwp1SXi
-         I93UOx7OT/B4r6rRD3Ym2q2BdBLvkihlTk+DsAFz5JiPwm07W695jGYLLsKMC0fLbhmL
-         M01g==
-X-Forwarded-Encrypted: i=1; AL+hErEnIja4iRhG4Y3lZM3JE1BN5WvsTS9oNRZgUtl86WAXj6AkYt9/F8NX1mXGm1ZRjrY1PUvAsES58GwCW9o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qdr8GLAdiP8GRw58/IYdKZ0pvsff+xmv3otl9EyxqSW2i4Fdm
-	eSKMVfMczF4/T8PcFZ6DB+X2ZJLgiw6goIll7fP3wpWnjMgsYhBuQenXc4WolOST5A==
-X-Gm-Gg: AZFdTZf9lkNnLfFoDAdl+TSxU1QEgM8DMSZnvbzZyGlRfpjMlqx1PZV36bYgcpQ7MFf
-	gLTrp3KA5dNwlhPCnzwVisXMOCaf+YHaTjnxFI4AJOUbM1lVJDa/RoDShbXBqvxHKVSIpFkUkj6
-	cdFWuS3Jku9Ty3PiyfzU1umlH/kDGJqe2qsZivBuHPJrEdJjk6G36DEBBs7v925FwTHKg+EexMu
-	k3CjgXV6SrtWENMX9OCpgOQ0etGRoNnJND5qysbgwRQpDozoT+FUjGvLUs2S3MNdqsroyWArd4M
-	3sPXN3rVnry4Aq4xCocdhHReF3zwsgn6Yp1VO6en8RC11N1zcWWb084Cpw04XHi17UTiH+RtPSH
-	TISF2LJquwnqxuOrOeXZhwdHuwQBOB7VcniFzA2Tkvt2tRvy/BRLNhwDjbSWvbvigJY5939OK8Z
-	Vwm+C9pFYYRtOWod3HRSworn4EsmWXX+kxL5XXLPhvyNDh+QCd71DVPND7dmJKHII63tvtLZif0
-	v//D15lHiXCCuYLF/Qs04uj4jcVxB/SUemzFaEtIWlU8TL2lufGcRRs1jfLbqpCPseZkVkncC1u
-	f9Tq3n+A2itioyFNCSWAVSo5M+GIjggThMNc7AbmLnF1tQ9vOQDK+B2hmykaUq04BbqNnztxhz/
-	E8qIyHH/TWc7/VoZked8v
-X-Received: by 2002:a05:600c:37ca:b0:4bb:ddef:1587 with SMTP id 5b1f17b1804b1-4bbddef15a2mr19030375e9.6.1796242602280;
-        Wed, 02 Dec 2026 12:16:42 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm91018916f8f.14.2026.12.02.12.16.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:16:41 -0800 (PST)
-Date: Wed, 2 Dec 2026 20:16:38 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Martijn Bogaard <martijnbogaard@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] KVM: arm64: Check PGD alignment when creating a
- pVM
-Message-ID: <axB8ptdWt6bzPQ7t@google.com>
-References: <20261105075606.367005-1-fuad.tabba@linux.dev>
- <20261105075606.367005-2-fuad.tabba@linux.dev>
+        bh=FdfmO/vJP+r/aerxWY2Ubt29rhTQEr8zXLWqFSprRVY=;
+        b=HiZ4OaUDALL+bDoqCngBJk8diU5i7SmcMrhVNIqYRpSwj2R1xbAxAIDC2JNzw2oMsJ
+         2qFQO2Mave7MenMnqBHuPD8HykLIGE02Bj/xbzVCH308rBlt9ch/T0NX00vx1an9CFqw
+         ASARDqpwqkcB24dBn10WnAF+l3feCTkRAMDN1adyjIiCzhzu8lnFfGrc2EwHBGccoYqT
+         lAOVBylB3lBFD/e+SKu1cPcMXNZmQaDIcYeEiC6zfAXUm6eT2csuXej5TcEwdy5MRgtS
+         0FV+ZIFfEQl0bkboLCu6IUfSU0bhLv3zpbx3ccI1+ZQuaZd/ROXVMgK9ScXkZFFBNKdn
+         myLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796242631; x=1796847431;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FdfmO/vJP+r/aerxWY2Ubt29rhTQEr8zXLWqFSprRVY=;
+        b=jaBCp+nfNKDLJGaUFkmQtS+2dw8Ix+uPA6YfGDOxYgKifs61miCoQJns0hNDXl5uV6
+         8T6GVblbIcJst/GYfy1opaX1XlPSohzC+vET+E213GGuQ1Huz4yletF3oYypf2MR/fhe
+         8pEN7hxKXt8oCJVgE6PclO0qZw4fnLzvrIkgoPwIknf4qwi2ry8uvooLIv/GTmFjDWpx
+         HqOJtx3urRexuY1Ki3ackz2HXQLy/54S31MT622f5j9gRvzDqjO5HyV+XJLGFeTx94nx
+         KgJENmJHiRpzgvBhgqqouD/7BK2o61rKr98H+iWWA99uxGAS6lEEjPzoQTxaY/24QsV/
+         1RUw==
+X-Forwarded-Encrypted: i=1; AL+hErG1yC6e7qCZGiWCFNlAXftd+sEtk0sMDj4bNRVcldx7mivwmkirzAeXuix2Njr82B3aVMupaCe5LxDvnD4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zyzDHxT1k43ZDlWnTYEVSyC9KRwdHKyjVb3Fo2klciT1VkpCC
+	N6rSU2UY3LJqyBaklG4xn9X1qQagYsSJxvU3w/kIixpXSeLTqp0TmqvxrKAILZlqJ7f0vrV4kys
+	DqI5Hdc//gOdsdrwgAIohSDyVOLhkXZA=
+X-Gm-Gg: AZFdTZdNkbu6WyoLWzs3CYOwIEQ+/uCtZmtiFpEcjPmiduSTEUK99byORtbHUYxn12w
+	ux/vSH9Dseqqyxq4H6Go6vWp4J+DNH+E5HtLJejrx9GANFaOZ5ovZnxQ3xbYlPodytdZTMqauTT
+	psmncf/dPb8PxO+NhhJU2blgKMtq16zQugJFyKzv15u+uf9rHZCWF2bFfIl+M+pLUuOQ2YksE7k
+	wD2TuK7U1uRzay9Z0TUdH+CC6//iRYHpE0JsWc1jAJNbcT4siamMGKsFbKo0SIB8BIr60dGFFdw
+	vjGU48NgC0UhfzEtJZDIuu1W21kgjKousNC5QjE3WYHr11VK/mL848gAgackRVfAb7NcR7XVuB/
+	/eTZgd3fOqNLd+U5kq+rV7mdXOTixq8Viwewe
+X-Received: by 2002:a05:690e:4191:b0:67d:bc89:2ff8 with SMTP id
+ 956f58d0204a3-67df448b3f7mr15131739d50.89.1796242631116; Wed, 02 Dec 2026
+ 12:17:11 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 2 Dec 2026 14:17:10 -0600
+From: =?UTF-8?B?6Zmz44OB44Kn44Oz?= <a18165943161@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CA+gYdc1s0cfwMe2an5T9-LFHe99v+uGhQw=+ELYk95NvXA2+rQ@mail.gmail.com>
+References: <CA+gYdc1s0cfwMe2an5T9-LFHe99v+uGhQw=+ELYk95NvXA2+rQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,97 +109,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261105075606.367005-2-fuad.tabba@linux.dev>
+Date: Wed, 2 Dec 2026 14:17:10 -0600
+X-Gm-Features: Aa3M54r0FL6FgAJJTQ4GpjO0skGDuh5THGuHDvZKo_QELB6pP4d6rwmR5unfqy8
+Message-ID: <CA+gYdc25bC1ZgzK1=x_mtxsPOMEjg1_BYcAMTWxcESuewGb8Xg@mail.gmail.com>
+Subject: [PATCH v2 1/5] ASoC: amd: yc: stop the shared IRQ before tearing down
+ platform devices
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Mario Limonciello <superm1@kernel.org>, MuXian Chen <a18165943161@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Nov 05, 2026 at 07:56:04AM +0000, Fuad Tabba wrote:
-> From: Quentin Perret <qperret@google.com>
-> 
-> Martijn reported a hypervisor crash when providing pKVM with an
-> undersized PGD allocation. Indeed, although the size of the PGD
-> allocation at EL2 is not under host control, a smaller host-side
-> allocation can lead to providing pKVM with a misaligned PGD, which will
-> cause the guest stage-2 init to fail in a bad way. Specifically,
-> guest_s2_zalloc_pages_exact() expects a successful allocation from
-> hyp_alloc_pages(), which can only happen if the pool has been pre-filled
-> with a physically aligned high-order page.
-> 
-> In order to guarantee allocation success in this path, check the
-> host-provided PGD alignment early on.
-> 
-> Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
-> Reported-by: Martijn Bogaard <martijnbogaard@google.com>
-> Signed-off-by: Quentin Perret <qperret@google.com>
-> [Fuad: Returned -EINVAL and moved the check ahead of hyp_alloc(), with
->  the other input checks in __pkvm_init_vm(). Cast pgd_hva for its __kern
->  type, updated the comment, and pointed Fixes: at the commit that
->  initialises the guest's pool from the PGD.]
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-> ---
->  arch/arm64/kvm/hyp/nvhe/mem_protect.c | 2 +-
->  arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
->  2 files changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> index d4c332a918035..5b624b1ab32e8 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-> @@ -186,7 +186,7 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
->  {
->  	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
->  
-> -	WARN_ON(size != (PAGE_SIZE << get_order(size)));
-> +	WARN_ON(!addr || size != (PAGE_SIZE << get_order(size)));
+The IRQ handler dereferences adata->pdev[0], which is freed by
+platform_device_unregister().  The IRQ is released only afterwards via
+devres, so a spurious interrupt in that window dereferences freed
+memory:
 
-Instead of adding to the WARN_ON, perhaps we could
+  BUG: kernel NULL pointer dereference, address: 0x10
+  RIP: acp6x_irq_handler
 
-if (!addr)
-    return NULL;
+Disable the interrupts and release the IRQ before unregistering the
+platform devices, and return IRQ_NONE if the drvdata has already been
+cleared.
 
->  	hyp_split_page(hyp_virt_to_page(addr));
->  
->  	return addr;
-> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> index fc0475f0877d1..03e530e15b4a2 100644
-> --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-> @@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
->   *
->   * host_kvm: A pointer to the host's struct kvm.
->   * pgd_hva: The host va of the area being donated for the stage-2 PGD for
-> - *	    the VM. Must be page aligned. Its size is implied by the VM's
-> - *	    VTCR.
-> + *	    the VM. Must be aligned to its size, which is implied by the
-> + *	    VM's VTCR.
->   *
->   * Return 0 success, negative error code on failure.
->   */
-> @@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
->  
->  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
->  	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
-> +	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
-> +		ret = -EINVAL;
-> +		goto err_unpin_kvm;
-> +	}
+Signed-off-by: MuXian Chen <a18165943161@gmail.com>
+---
+ sound/soc/amd/yc/pci-acp6x.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-With this, map_donated_memory_noclear() is really just calling
-__pkvm_host_donate_hyp(). Could we remove it?
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index bacbfc55c598..23ee574592cf 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -133,6 +133,8 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
+ 	val = acp6x_readl(adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
+ 	if (val & BIT(PDM_DMA_STAT)) {
+ 		yc_pdm_data = dev_get_drvdata(&adata->pdev[0]->dev);
++		if (!yc_pdm_data)
++			return IRQ_NONE;
+ 		acp6x_writel(BIT(PDM_DMA_STAT), adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
+ 		if (yc_pdm_data->capture_stream)
+ 			snd_pcm_period_elapsed(yc_pdm_data->capture_stream);
+@@ -358,6 +360,13 @@ static void snd_acp6x_remove(struct pci_dev *pci)
+ 	int ret, index;
 
-Also, I wonder if it isn't better to first have
-
-pgd = kern_hyp_va(pgd_hva);
-if (!IS_ALIGNED(pgd....))
-
-to avoid casting a __kern annotated variable?
-
->  
->  	hyp_vm = hyp_alloc(vm_size);
->  	if (!hyp_vm) {
-> -- 
-> 2.47.3
-> 
-
+ 	adata = pci_get_drvdata(pci);
++
++	/* Stop the shared IRQ before the platform devices it dereferences
++	 * are unregistered.
++	 */
++	acp6x_disable_interrupts(adata->acp6x_base);
++	devm_free_irq(&pci->dev, pci->irq, adata);
++
+ 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
 -- 
-Vincent
+2.56.1
