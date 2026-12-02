@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796179810;
-	b=Lp43LuzP9bXENZpuxEwbzzyBZERdURXtLRVVwGNb8YQTL92Sbbi/BufnXpJrXa7k0piM
-	 zzKE2Lqs4cB08HKxJ6Qpz+QdeYrfxs8J63K7eepAsqNCjZxtUynLe4PYka/f1gn9aUjU6
-	 X/WzARn2hiRslxCTFo1FeBSv2sIBiQB+jBYU9SyKOyWozL1qHjhgHasXORXXzSm3WAGd2
-	 Tr+/REo9V07VeAwW57Rj8FvnD+QPprrFpasKox7GqveK9WsI+1Bj7o8tFko/e4KbftNAn
-	 kvwOX3jzEZq5GpdTD0UKNiwbidwkPRqAjsx6veUU5fo0NU4aSjexNC8WUaX9YEmK3WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179810;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796179839;
+	b=A42gOxVmxAHUTxnf/nAoUXJ48uj2DGtwr5OYtBp3Rx0p08ys6MWo247DsimKisqoQl0b
+	 M1ZP3SU6J/C4WjKTmFIkcX2iJIPWIw9k8ElHrrek1ZUHpksFPMmxUWVw5ra8QnqH4F8CH
+	 dNiVez0ydQQ7P3NMfs1aOTX5+kj34juQCutIRnK/2HhU98wWmllhGZTlEePmRfGPOvkE4
+	 XYzOmQvgBv37KI0yVv35XQiqJVfi1DxpeBRotI8qPxPBrJyRe170xZszAFULkVYXIfLn5
+	 xEaT1aonEsTf1m5MPZ2URyit9uCUTd16zfJdi6aIUQ/uDLV+fSnxW2l1IunCU3QhCmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
-	b=VKK2q17G8sUyNw/A3RqJ1GGwQFEi5VNr/D/ZAvO29dI34YX+0MxwaVr4qmqyB2UbP/Zk
-	 d/OhSsUb7MqXtT2M9jc9iWS//0h3jQJTZKDCkFQ6MsAEqhQ5IK/3+A6vPEviS12C+H+LW
-	 ms4f92E2Az8cI2L+D2Ckfq9M5FFTtRfdLtPG0tiTcv7fJ+UbpacugM7lZBOLl9Dc1giOh
-	 pKaF4M65pOaF2Cv0ocR2YfP/NeIQcGWtE4dLfNtSM/7KIwxhLLH5gV3Qm4qXVGywl2NqS
-	 FVRx8G1wuWtBKvDZHTcsNRBQv+cqc+VMYHYzFW4h0Epn+X0rhqAEAqiF3aY3XCXzz8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="TVtU/eox";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ix1LnQwilHZl5HnqwyP4+wFKjMmpFZok8osVB7f05hY=;
+	b=ANF47A+NaJGVygj4JrbrAuUj/l1SZ2w0HaYGy/pplekd/0GnldrS1FHUgUMfIbcE0/ul
+	 jkmt/IrS5cYayicpzIE5PngxxZtE2Fumzle9a4RNOJ6Dc+70LuOfaophbE0GjqYiKMv+J
+	 TjJkOGFfk8n7zu0ehiMfp20at4MLXb2RWMgRxl1OEUEgwGFxWDrOVSDR5Ht7wG7XFCJG6
+	 qUD87DX04h+qQpKy2VmNs0c32u1YEtBnQAdM6hd0/XfLPDwofg6jQEvrJYDemAR4h1JIl
+	 eUW/Ov46N2xPCZhBxz7Hi5paep7yi1uHlZkJUDL/qcUWhNXABE7D0T9PmTpby+lK5Hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmLhttSI;
+	arc=none smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B12606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B12606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE40E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE40E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TVtU/eox
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c7445cf85so56781cf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:50:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796179808; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mKn3p6QvcxeBkij/TBrB/CbndMLZhei33ecWm6F3Qy0YfXGQbqKs83X4JscafkIj7m
-         /CWdkwwwzybnXfu/37BRcbEH9zN2CNOWBLbJD57o+/qR0C6AxEPGd+K/3mrFNrgrqS9y
-         a/4wz+eSENjurryNFyMLxs/kO6NEQ+XYvKcGc6mHTlhroSKGBPoqf9YtZTF85Iq5qH5B
-         NrCcqGAp8s/PDf5WMsPJtdfoQo4HFg0nA0ySiO5jWbuyI3j/lnWDGXxZPabv1EW4RLzo
-         O7Rac4KhuQVDzQNKOS6VR8UKPT4kEU/bb2bN99KWcMtyhqqdrY84CdkuuXJ27/ch3QGe
-         FKDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
-        fh=xbRxt2NRKs4SGH/MCPon4/pzzMJN+JRPowBPkeg87kU=;
-        b=QOu17oKxgPJ0P7gxODTBTNe63F/qhKrry5kM7BMahrrg31/ffNGJjmX6S+d/Ecp/3X
-         IvC70gfK3z3MnUs00DdNSQ7Z808qVNRhtrS0MMdz3/6SD0fBnzTca5nUl22vu94ZWtfI
-         VtoQhWLJm7YapGwqTPznVkosC+rWnqRht1/5i5/+nXrpGtzBZSXr96/wPd+ERfZTaLIN
-         cryw/Vme0VSDDhV0NZbdb6jbqdxwoiLeVpiUJT/iKWut4weliNw6J0uhqm6waoLthItF
-         p06SDH8r/dwZtBBjgNY32DtjhnaVtLQXa2y0bO93rLCUw7V8Q7tOqACfaBuF1Hom5vae
-         l6MQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmLhttSI
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-99071945aa7so6581785241.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:50:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179808; x=1796784608; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
-        b=TVtU/eoxaBt/3dzuMrKLl16figxjerU5BFb6StHtHCKFF6dijEBBA49RAULfI0U9Z9
-         BUnc9J/G3zlD0RTKXrZllTuRw4F76jL1ZwfPS8eQaWIX9DgqV7RjJiRTM5E+2Qc7kskc
-         YTI7o6hbOqJOllDCyh+8Vavl+mDJktv/0MD5czVDAf5ZVPCyjY8x+1Y/b0AnLoTG8BD5
-         vy0zX+pa98BW6L97uPV7o6LT5Tw28OjDGiWfyFi/64NYI4cbaqCHRRLXd81RMfSGFszj
-         41YjiSetUy5Jrno9NhtcQvWsMSj8C/omYEwTtP+S5IlslevsNHqDlSKoL4A00XkOaqEc
-         W1AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179808; x=1796784608;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796179837; x=1796784637; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sXHjAE9RAj95ndRe2x2wRIyt8Hje/kTGGx/vGkaCuzI=;
-        b=asxVfkNZtYH+NgbbPxHEHqLHcdzSvPsKuo3Os3IuYMPVNBF89o48Lxzs2AgwIswJxG
-         tCsvk9q8b4WE8KXHmxKiA5LaFyIBivcUQwQnpvAv2Q7OPm2ejP46dNNWZM9CH1K/B4wL
-         YTSBj7vTtHo3S1CGr49eneDy150jYIdeFvzK70aXTpSpAWIhIbA2rtvX+W4bRc9jeAj5
-         BLjLlyYHENihJRMvAzyayrrc6sUK5gnuVvx3Ly3toSj4D53TtjlNsKceUNH5Wz2uR1Jn
-         cCV1s75nP3xdFGuXTN1ZrZbnBZpDWefgG7W7ERg2/Y5WfHlqitP7vwKATNmOCWGRS+AT
-         vxKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpKiHBLqUuPyIHSmRaZUKYiqJZdDbNN6q4E6hFmS2YXIAjrusGtLXOqKI0ClecxlAgzDW3mpsPTgoTtn8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xfpT5Y3mNPJ24bGbvOizbKM/U8naG/WnfERaBV2RR6dKxk67v
-	NpS4+XAzQq/E4JPObtiEY3VDxLAZLz8B+fCh4UrC0/ZzOjcZTJngmtvrJa51DDvqG4ZSp/Z8VDt
-	+BFC6evLG6wdrGBD1inwPiC13cJYhLylz2O5iqfqf
-X-Gm-Gg: AZFdTZdf/Q3RVafVuZVjslN6muX7Sli/pxKDmGhUVzHj9aXTVgmf06DkiRDl55i+D84
-	LnSNPUY2npLa7mADwOUVpzuP7qCqzhUHZV79s5bMCN4ZO4Tf0CrxFGxmbNoyTsEhxPCyLd81ZTa
-	qekiNnWsQYhG7rx5K1Pj2cEJdQ/UilHFl+OdWoC1V++fosXppwK7OR2tlc5gwphpjXv7vQhtKnJ
-	Bl1pTenUhalH1SGf8PtoAesJP1VIb20J60vb9ym2Z5qCKmRlzVj1uUHjYVFexu3nWuiEYiQojqf
-	Jx171pqNRhWW6UkexHIYjJgpetZ0Ef5LnW0vEhGBHduASH07MaMEo/h2XRO0hkRV8YgoXNdMHkM
-	PtnnX9xa9/ETG3bNtSiGsDnFnjxb/DLIF2dGq1VytKDZwu1x/+QOqW8jr7jTY99NdLTCFyz4=
-X-Received: by 2002:a05:622a:8883:b0:52f:8389:29e0 with SMTP id
- d75a77b69052e-55e164ddbc2mr7354341cf.0.1796179807901; Tue, 01 Dec 2026
- 18:50:07 -0800 (PST)
+        bh=Ix1LnQwilHZl5HnqwyP4+wFKjMmpFZok8osVB7f05hY=;
+        b=pmLhttSI47R0e6FpZYmh7FtzLZhxDMeMMCO6hFPXhNcQp/6lpooGxsDyYji5nFc802
+         GiMsIVRjcn3+fglGgYNbeEj/48sf6SCiScAvie7/TWpJ3jwgup9q4a7+ZEsLgkRvktTa
+         Yn4vDYstR6MDk/m3n9n44aWWyV3ZWkGgeSbLaw5LiDn/Xxvaz7NY9mKhnBmd/RjHoig0
+         atn0ahq5NuC7qW8TPtE8pcIZOz5EY1zUlan1sig9+sHSZTHBK0OsZ989CetUIgjhrs9c
+         GkuVB19vaTAKAHeOzdoW9sSz8gn7yrcQK6PFwvfsagm7LAKWdCv4z3vIvw1WbemMsUBg
+         z8Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179837; x=1796784637;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ix1LnQwilHZl5HnqwyP4+wFKjMmpFZok8osVB7f05hY=;
+        b=g9Y5UDIF+1zgBxqYmf6ale910Z8XXJlhqSNEMKsJbRGlDpPVy5NH0znoJ85je9ZQof
+         wAmoh110QcScZ9HFO7aThDNKWqyCnaGIFJ/KqhHDs035xdlkdZ6Molgh1jO2am9Vqf6I
+         tadvCxvHii+va+siPacOASum+4ZpGZU124cn15reVKmhQXL8Ssbg8R5z+KSat6NGfN2g
+         IY+He/BCJppUsp9vgpvxShN/1azmtNquu6qAcdeHY4BlnofIBhPHBtAA2rqJMpiW2447
+         h496j7KNQIUY+GTcptOVg5ZlPbn9gJVG7I8RJ8hbxANj1n5r3VE7N069XbnEPVLedq87
+         gPxA==
+X-Forwarded-Encrypted: i=1; AL+hErGnxik78OmFzaEDbSqSudnziUxhDI8FuAL+EkSUOxSUU6mnzjL9d38YWnS35u68Esr/tfv7t0ex+3orEYM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZdJhMYndmIQZ985yda93nW88LuUn05rDYqjTdX4qeAAQEqhDa
+	ZYowck1VivKhr6SZurUsCooF2lJmZMUGJ85QleKXaLH6iJazB8c9wkz3
+X-Gm-Gg: AZFdTZdoocS4kYDRF37FqP0lv5AyIVkB/YNQap8zi3NQvCa8y3MuV2THlGzbZ92Khin
+	m01JQO/37IID23t/HnZ1Q0XroMl1iZ9BL6ydrnHAY+hoHadMc/LaD5y6qWJABHxil1IQEwO+04E
+	Kd3/+bdf1xc3rTJAnserRvTLQeZ38xZ1ZFzZdK/tAX6bjK1wG74NZGjrixgQ8TlcatrgX2LJL0E
+	BCXHvjgccBoUnj7MbB3Sujc+FkNrNV9aIpr6p2Yr1+8WxJd1BqlTkaHiY+RraaLcbhRHBYG36OD
+	MAKtvTthO7gGhq3EGKf10zDteNe65T9tRziOiLf+D51XbkkXF5ma+cYQvR/JOgBYiiBUVEVpfh7
+	ZArk26nDo97ab4srk8rS/e/1wN6xOAX1JtrCR68llmoYXiRfGTaJB3CxJuKG97PWVYzUH80SDaT
+	br2i83MVostR4d7IEjGBfXZO8+4G0lyyOtcOWFs2KfmH9aZcO/5PamxEZRJrCNGWY1EEB/bM03I
+	OkRtO0kcKKxyA9r4NrAoG87eIQN+RFsHVnx6gQwCU7ZXRaAdAc45/+lURpHzKbjbqdxzW1h+RL4
+	UsAdP+IwZnW+E4dDfwi4oYkIshahX9KpJWEfBJ+d5mxQNX+QIHVA7+7p/c+AAxX2qgPbW+4DMxe
+	HwEdlSENATdFJfg/FwcRaHU8=
+X-Received: by 2002:a67:e713:0:b0:7d2:7827:c03 with SMTP id ada2fe7eead31-7d7395ee47amr25533385137.25.1796179836346;
+        Tue, 01 Dec 2026 18:50:36 -0800 (PST)
+Received: from fedora.tail32f8bf.ts.net (201-189-218-205.fo.baf.movistar.cl. [201.189.218.205])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e81cee49sm41444266137.8.2026.12.01.18.50.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:50:35 -0800 (PST)
+From: =?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	nova-gpu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Agust=C3=ADn=20Pereira?= <agustin.pereira.ro@gmail.com>
+Subject: [RFC PATCH v2] gpu: nova-core: gsp: retain debugfs logs on teardown and capture logpmu
+Date: Tue,  1 Dec 2026 21:50:27 -0500
+Message-ID: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,149 +103,1018 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201131135.2914944-1-hanchuanhua@xiaomi.com>
- <20261201131135.2914944-2-hanchuanhua@xiaomi.com> <aw7IZ8i6pz9yHEYH@gremlin> <CAD0eUrbpyNFB7nRRb5g-SothGPj41CScx+FL+_W29N++OSbOcw@mail.gmail.com>
-In-Reply-To: <CAD0eUrbpyNFB7nRRb5g-SothGPj41CScx+FL+_W29N++OSbOcw@mail.gmail.com>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Tue, 1 Dec 2026 18:49:55 -0800
-X-Gm-Features: Aa3M54rtggn3xhODEoqvseWM0UEyGrCFP2ym2L3ZLF3dvc6XI6Zu-kobQnjUkQk
-Message-ID: <CAJuCfpFP_Zno2pN9GkUGJFKpjbe1=YRF8Qk5tWLck3uadgKFWA@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/5] mm/mmap_lock: add vma_start_read_rcu() helper
-To: chuanhua han <hanchuanhua802@gmail.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org, Michal Hocko <mhocko@kernel.org>, 
-	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, linux-kernel@vger.kernel.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 5:24=E2=80=AFPM chuanhua han <hanchuanhua802@gmail.c=
-om> wrote:
->
->
->
-> Lorenzo Stoakes (ARM) <ljs@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=881=
-=E6=97=A5=E5=91=A8=E4=BA=8C 21:24=E5=86=99=E9=81=93=EF=BC=9A
->>
->> NAK. You're not doing this. Any of it, sorry.
->
->
-> Understood, and thanks for taking the time to reply.
->
->>
->> On Tue, Dec 01, 2026 at 09:11:31PM +0800, Chuanhua Han wrote:
->> > A later patch makes the MGLRU aging walk lock VMAs one at a time inste=
-ad
->> > of holding mmap_lock for the whole mm. The walk only tries to read-loc=
-k
->> > each VMA it finds under RCU, and skips the VMA if its lock is held for
->> > write, rather than waiting for the writer. It does so in two places:
->>
->> No.
->>
->> >
->> >  - While iterating the VMA tree under RCU.
->> >
->> >  - While holding a PTE lock, inside the RCU read side critical section
->> >    of pte_offset_map(), to hand the VMA lock off to the next VMA in
->> >    the same PTE table without dropping the PTE lock. Waiting there
->> >    could deadlock: a writer such as mprotect() takes the PTE lock
->> >    after the VMA write lock.
->> >
->>
->> No.
->>
->> > vma_start_read() does not fit the second place, and is awkward in the
->> > first. When it fails, it leaves the RCU read side critical section,
->> > which the PTE table mapped by pte_offset_map() depends on, and the
->> > iteration has to look the next VMA up again. If the VMA has been
->> > recycled for another mm, it also mmdrop()s that mm, and __mmdrop() is
->> > heavy enough that vma_start_read() already defers it until after RCU;
->> > it should not run under a PTE lock either. lock_vma_under_rcu() and
->> > lock_next_vma() build on vma_start_read() and, on failure, retry or
->> > fall back to mmap_lock. The walk cannot open code the locking, which
->> > relies on helpers private to mm/mmap_lock.c.
->>
->> NO.
->>
->> >
->> > Move the body of vma_start_read() into __vma_start_read(), which stays
->> > in the RCU read side critical section and returns the other mm through
->> > @drop_mm instead of dropping it, and rebuild vma_start_read() on top
->> > of it with the same behavior.
->>
->> No.
->>
->> >
->> > Add vma_start_read_rcu() on top of __vma_start_read(). It returns NULL
->> > both when the VMA cannot be locked and when it is detached, since the
->> > walk skips it either way. The caller mmdrop()s the mm returned in
->> > @drop_mm after dropping its spinlocks and leaving RCU, and, as with
->> > any VMA found under RCU, checks that the locked VMA still covers the
->> > range it expects.
->>
->> No.
->>
->> >
->> > No functional change.
->>
->> Not true, you're creating a brand new API and expecting VMA maintainers =
-to
->> maintain it indefinitely.
->
->
-> Yes, it does add a new API.
->
->>
->> Also to give you free review time.
->>
->> >
->> > Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
->>
->> No thanks.
->>
->> As VMA co-maintainer let me just make this simple - I am not interested =
-in
->> changes like this from unknown people, at all. Sorry.
->>
->> LLMs have changed the landscape. Do smaller changes first. I have no
->> confidence you understand any of it.
->
->
-> I did use an AI assistant for this series and should have said so, sorry.=
- I'll start with smaller MGLRU patches.
->
-> The mmap_lock waits behind the MGLRU walk do cause frame drops on our
-> phones, so I'd still like to fix that at some point. If the MGLRU
-> maintainers have a preferred direction, I'm happy to hear it.
+Currently nova-core exposes the GSP-RM logging buffers (`loginit`,
+`logintr`, and `logrm`) via a `debugfs::Scope` tied to `Gsp`. When
+`Gsp::boot()` fails during `probe()` or when the device is unbound, the
+scope is dropped immediately and its `debugfs` entries are removed,
+making post-mortem inspection of firmware boot failures impossible. In
+addition, `UCODE_LIBOS_PRINT` events from the PMU are silently discarded
+by the command queue, so no `logpmu` buffer is captured or exposed.
 
-I looked ahead at what you are doing later in the patchset and yeah,
-that's definitely not something I'm comfortable with. Lockless VMA
-walks are quite complex, just look at the lock_next_vma()
-implementation. Speaking of which, from a quick look at your
-walk_trylock_next_vma(), I think it might have been much easier to add
-an option for lock_next_vma() to not fall back to mmap_lock, which I
-think would have been enough to fit your usecase. I didn't spend much
-time exploring that direction but it might be a much simpler change.
+Move the GSP logging infrastructure into a dedicated `gsp::logs` module
+and address both gaps:
 
-Also a side-note about drop_mm part in this patch. In [1] Lorenzo
-recently changed vma_start_read() to use mmdrop_async(), so that
-"mmdrop() is a heavy operation" thing does not apply anymore.
+- Capture `MsgFunction::UcodeLibOsPrint` events in `handle_event()`
+  before advancing the queue read pointer, validating the
+  `rpc_ucode_libos_print_v1e_08` header (PMU engine class `0xf3d722` and
+  payload size `<= GSP_PAGE_SIZE`) and storing the latest dump in a
+  mutex-protected `PmuLogBuffer` exposed as `logpmu` in `debugfs`.
+- Add a boolean `keep_gsp_logging` module parameter (default `false`) and
+  a module-scoped `RETAINED_LOGS` global mutex. Relying on `debugfs::Scope`
+  dropping its `debugfs` directory entry before its inner `LogBuffers`,
+  `LogBuffers::drop` validates each DMA buffer's put pointer
+  (`1 <= pp < LOG_BUFFER_SIZE / size_of::<u64>()`) and snapshots any
+  non-empty buffers (including `logpmu`) into regular kernel memory
+  (`KVVec<u8>`) before re-publishing them under
+  `/sys/kernel/debug/nova-core` until module unload or a subsequent
+  `probe()` of the same device.
+- Add KUnit unit tests (`nova_core_gsp_logs`) covering put-pointer
+  validation, ring-wraparound PMU event capture, zero-padding on shorter
+  subsequent dumps, and rejection of malformed events without clobbering
+  existing data.
 
-[1] https://lore.kernel.org/all/20261124-vma-read-lock-mmdrop-async-v1-1-25=
-7f99f551de@kernel.org/
+Testing:
+- Compiled `drivers/gpu/nova-core.o` and `drivers/gpu/nova-drm.o` with
+  `LLVM=1 W=1 CLIPPY=1` (`CONFIG_RUST=y`, `CONFIG_NOVA_CORE=m`,
+  `CONFIG_DRM_NOVA=m`) under both (`CONFIG_DEBUG_FS=y`, `CONFIG_KUNIT=y`,
+  `CONFIG_NOVA_CORE_SELFTESTS=y`) and (`CONFIG_DEBUG_FS=n`,
+  `CONFIG_KUNIT=n`, `CONFIG_NOVA_CORE_SELFTESTS=n`) with zero warnings.
+- Verified formatting with `rustfmt --check` and patch style with
+  `scripts/checkpatch.pl`.
+- Tested on NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada, rev a.1)
+  with r570.144 TLV firmware on 7.4.0-rc5: verified non-empty `loginit`,
+  `logintr`, `logrm`, and `logpmu` capture, bit-for-bit identical SHA-256
+  checksums across PCI `unbind` with `keep_gsp_logging=1`, clean re-bind
+  without `EEXIST`, and clean module unload.
 
->
-> Thanks,
-> Chuanhua
+This change was drafted with the assistance of an AI coding assistant.
+
+Signed-off-by: Agustín Pereira <agustin.pereira.ro@gmail.com>
+---
+Changes in v2:
+- Use FromBytes::from_bytes_copy() in PmuLogBuffer::capture_event() to avoid
+  alignment failures on the stack buffer (reported by Sashiko AI review).
+- Replace RETAINED_LOGS.lock().clear() with *RETAINED_LOGS.lock() = KVec::new()
+  in DebugfsRootGuard::drop() so the KVec backing buffer is freed on module
+  unload (reported by Sashiko AI review).
+- Tested on real hardware: NVIDIA GeForce RTX 4070 Laptop GPU (AD106M, Ada,
+  rev a.1, r570.144 TLV firmware) on 7.4.0-rc5; verified non-empty loginit,
+  logintr, logrm, and logpmu capture, bit-for-bit identical SHA-256 across
+  PCI unbind, clean re-bind without EEXIST, and clean module unload.
+
+ drivers/gpu/nova-core/gsp.rs                  | 121 ++---
+ drivers/gpu/nova-core/gsp/cmdq.rs             |  46 +-
+ drivers/gpu/nova-core/gsp/fw.rs               |  36 ++
+ .../gpu/nova-core/gsp/fw/r570_144/bindings.rs |   7 +
+ drivers/gpu/nova-core/gsp/logs.rs             | 450 ++++++++++++++++++
+ drivers/gpu/nova-core/nova_core.rs            |  56 ++-
+ drivers/gpu/nova-core/sbuffer.rs              |   1 -
+ 7 files changed, 627 insertions(+), 90 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/gsp/logs.rs
+
+diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
+index dda58095f40b..69c332bba739 100644
+--- a/drivers/gpu/nova-core/gsp.rs
++++ b/drivers/gpu/nova-core/gsp.rs
+@@ -12,18 +12,16 @@
+         CoherentView,
+         DmaAddress, //
+     },
+-    io::{
+-        io_project,
+-        io_write,
+-        Io, //
+-    },
++    io::io_write,
+     pci,
+-    prelude::*, //
++    prelude::*,
++    sync::Arc, //
+ };
+ 
+ pub(crate) mod cmdq;
+ pub(crate) mod commands;
+ mod fw;
++pub(crate) mod logs;
+ mod regs;
+ mod sequencer;
+ 
+@@ -46,7 +44,12 @@
+     gpu::Chipset,
+     gsp::{
+         cmdq::Cmdq,
+-        fw::GspArgumentsPadded, //
++        fw::GspArgumentsPadded,
++        logs::{
++            LogBuffer,
++            LogBuffers,
++            PmuLogBuffer, //
++        }, //
+     },
+     num,
+     vgpu::VgpuManager, //
+@@ -77,10 +80,6 @@ pub(crate) fn dev(&self) -> &'gpu device::Device<device::Bound> {
+     }
+ }
+ 
+-/// Number of GSP pages to use in a RM log buffer.
+-const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
+-const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
+-
+ /// Array of page table entries, as understood by the GSP bootloader.
+ #[repr(C)]
+ #[derive(FromBytes, IntoBytes)]
+@@ -101,66 +100,26 @@ fn init(view: CoherentView<'_, Self>, start: DmaAddress) -> Result<()> {
+     }
+ }
+ 
+-/// The logging buffers are byte queues that contain encoded printf-like
+-/// messages from GSP-RM.  They need to be decoded by a special application
+-/// that can parse the buffers.
+-///
+-/// The 'loginit' buffer contains logs from early GSP-RM init and
+-/// exception dumps.  The 'logrm' buffer contains the subsequent logs. Both are
+-/// written to directly by GSP-RM and can be any multiple of GSP_PAGE_SIZE.
+-///
+-/// The physical address map for the log buffer is stored in the buffer
+-/// itself, starting with offset 1. Offset 0 contains the "put" pointer (pp).
+-/// Initially, pp is equal to 0. If the buffer has valid logging data in it,
+-/// then pp points to index into the buffer where the next logging entry will
+-/// be written. Therefore, the logging data is valid if:
+-///   1 <= pp < sizeof(buffer)/sizeof(u64)
+-struct LogBuffer<'a>(Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
+-
+-impl<'a> LogBuffer<'a> {
+-    /// Creates a new `LogBuffer` mapped on `dev`.
+-    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+-        let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
+-
+-        let start_addr = obj.0.dma_address();
+-
+-        let pte_view = io_project!(
+-            obj.0,
+-            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
+-        )
+-        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
+-        PteArray::init(pte_view, start_addr)?;
+-
+-        Ok(obj)
+-    }
+-}
+-
+-struct LogBuffers<'a> {
+-    /// Init log buffer.
+-    loginit: LogBuffer<'a>,
+-    /// Interrupts log buffer.
+-    logintr: LogBuffer<'a>,
+-    /// RM log buffer.
+-    logrm: LogBuffer<'a>,
+-}
+-
+ /// GSP runtime data.
+ #[pin_data]
+ pub(crate) struct Gsp<'gsp> {
+     /// Libos arguments.
+     pub(crate) libos: Coherent<'gsp, [LibosMemoryRegionInitArgument]>,
+-    /// Log buffers, optionally exposed via debugfs.
+-    #[pin]
+-    logs: debugfs::Scope<LogBuffers<'gsp>>,
+     /// Command queue.
++    ///
++    /// Declared before `logs` so the command queue drops its handle to the PMU
++    /// log buffer before `logs` snapshots and tears down its `debugfs` entries.
+     #[pin]
+     pub(crate) cmdq: Cmdq<'gsp>,
++    /// Log buffers, optionally exposed via `debugfs` and retained on teardown.
++    #[pin]
++    logs: debugfs::Scope<LogBuffers<'gsp>>,
+     /// RM arguments.
+     rmargs: Coherent<'gsp, GspArgumentsPadded>,
+ }
+ 
+ impl<'gsp> Gsp<'gsp> {
+-    // Creates an in-place initializer for a `Gsp` manager for `pdev`.
++    /// Creates an in-place initializer for a [`Gsp`] manager for `pdev`.
+     pub(crate) fn new(
+         pdev: &'gsp pci::Device<device::Bound>,
+         bar: Bar0<'gsp>,
+@@ -171,12 +130,17 @@ pub(crate) fn new(
+             let loginit = LogBuffer::new(dev)?;
+             let logintr = LogBuffer::new(dev)?;
+             let logrm = LogBuffer::new(dev)?;
++            let logpmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
++
++            // Remove any retained post-mortem log directory for this device
++            // before publishing the live `debugfs` entries.
++            crate::clear_retained_logs_for(dev.name());
+ 
+             // Initialise the logging structures. The OpenRM equivalents are in:
+             // _kgspInitLibosLoggingStructures (allocates memory for buffers)
+             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
+             Ok(try_pin_init!(Self {
+-                cmdq <- Cmdq::new(dev, bar),
++                cmdq <- Cmdq::new(dev, bar, logpmu.clone()),
+                 rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
+                 libos: {
+                     let mut libos = CoherentBox::zeroed_slice(
+@@ -185,34 +149,31 @@ pub(crate) fn new(
+                         GFP_KERNEL,
+                     )?;
+ 
+-                    libos.init_at(0, LibosMemoryRegionInitArgument::new("LOGINIT", &loginit.0))?;
+-                    libos.init_at(1, LibosMemoryRegionInitArgument::new("LOGINTR", &logintr.0))?;
+-                    libos.init_at(2, LibosMemoryRegionInitArgument::new("LOGRM", &logrm.0))?;
++                    libos.init_at(
++                        0,
++                        LibosMemoryRegionInitArgument::new("LOGINIT", loginit.dma_coherent()),
++                    )?;
++                    libos.init_at(
++                        1,
++                        LibosMemoryRegionInitArgument::new("LOGINTR", logintr.dma_coherent()),
++                    )?;
++                    libos.init_at(
++                        2,
++                        LibosMemoryRegionInitArgument::new("LOGRM", logrm.dma_coherent()),
++                    )?;
+                     libos.init_at(3, LibosMemoryRegionInitArgument::new("RMARGS", rmargs))?;
+ 
+                     libos.into()
+                 },
+                 logs <- {
+-                    let log_buffers = LogBuffers {
+-                        loginit,
+-                        logintr,
+-                        logrm,
+-                    };
+-
+-                    #[allow(static_mut_refs)]
+-                    // SAFETY: `DEBUGFS_ROOT` is created before driver registration and cleared
+-                    // after driver unregistration, so no probe() can race with its modification.
+-                    //
+-                    // PANIC: `DEBUGFS_ROOT` cannot be `None` here.  It is set before driver
+-                    // registration and cleared after driver unregistration, so it is always
+-                    // `Some` for the entire lifetime that probe() can be called.
+-                    let log_parent: &debugfs::Dir = unsafe { crate::DEBUGFS_ROOT.as_ref() }
+-                        .expect("DEBUGFS_ROOT not initialized");
++                    let log_buffers = LogBuffers::new(dev, loginit, logintr, logrm, logpmu);
++                    let log_parent = crate::debugfs_root();
+ 
+                     log_parent.scope(log_buffers, dev.name(), |logs, dir| {
+-                        dir.read_binary_file(c"loginit", &logs.loginit.0);
+-                        dir.read_binary_file(c"logintr", &logs.logintr.0);
+-                        dir.read_binary_file(c"logrm", &logs.logrm.0);
++                        dir.read_binary_file(c"loginit", logs.loginit.dma_coherent());
++                        dir.read_binary_file(c"logintr", logs.logintr.dma_coherent());
++                        dir.read_binary_file(c"logrm", logs.logrm.dma_coherent());
++                        dir.read_binary_file(c"logpmu", &logs.logpmu);
+                     })
+                 },
+             }))
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index 1b2f346a237f..f29625ee6910 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -26,6 +26,7 @@
+             Read,
+             Write, //
+         },
++        Arc,
+         Mutex, //
+     },
+     time::{
+@@ -56,6 +57,7 @@
+             MsgqTxHeader,
+             GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
+         },
++        logs::PmuLogBuffer,
+         PteArray,
+         GSP_PAGE_SHIFT,
+         GSP_PAGE_SIZE, //
+@@ -529,6 +531,7 @@ impl<'cmdq> Cmdq<'cmdq> {
+     pub(crate) fn new(
+         dev: &'cmdq device::Device<device::Bound>,
+         bar: Bar0<'cmdq>,
++        pmu_log: Arc<PmuLogBuffer>,
+     ) -> impl PinInit<Self, Error> + 'cmdq {
+         pin_init_scope(move || {
+             let gsp_mem = DmaGspMem::new(dev)?;
+@@ -540,6 +543,7 @@ pub(crate) fn new(
+                     bar,
+                     gsp_mem,
+                     seq: 0,
++                    pmu_log,
+                 }),
+             }))
+         })
+@@ -655,6 +659,8 @@ struct CmdqInner<'a> {
+     seq: u32,
+     /// Memory area shared with the GSP for communicating commands and messages.
+     gsp_mem: DmaGspMem<'a>,
++    /// Buffer capturing PMU `UCODE_LIBOS_PRINT` events.
++    pmu_log: Arc<PmuLogBuffer>,
+ }
+ 
+ impl CmdqInner<'_> {
+@@ -882,7 +888,7 @@ fn receive_msg<M: MessageFromGsp>(&mut self, timeout: Delta) -> Result<M>
+                     }
+                 })
+         } else {
+-            self.log_event(function, seq);
++            self.handle_event(function, seq, message.contents);
+ 
+             Err(ENOMSG)
+         };
+@@ -926,12 +932,13 @@ fn await_msg<M: MessageFromGsp>(&mut self) -> Result<M>
+         }
+     }
+ 
+-    /// Logs an event, meaning a message that no caller was waiting for.
++    /// Handles an event, meaning a message that no caller was waiting for.
+     ///
+-    /// An OS error or robust-channel record is logged at error level and an unknown function code
+-    /// at warning level. Every other event is recorded only by the receive trace in
+-    /// [`Self::wait_for_msg`].
+-    fn log_event(&self, function: Result<MsgFunction, u32>, seq: u32) {
++    /// An OS error or robust-channel record is logged at error level, a PMU
++    /// `UCODE_LIBOS_PRINT` dump is captured into `logpmu`, and an unknown
++    /// function code is logged at warning level. Every other event is recorded
++    /// only by the receive trace in [`Self::wait_for_msg`].
++    fn handle_event(&self, function: Result<MsgFunction, u32>, seq: u32, contents: (&[u8], &[u8])) {
+         match function {
+             Ok(MsgFunction::OsErrorLog) => {
+                 dev_err!(&self.dev, "GSP reported an OS error (seq {})\n", seq);
+@@ -943,6 +950,31 @@ fn log_event(&self, function: Result<MsgFunction, u32>, seq: u32) {
+                     seq
+                 );
+             }
++            Ok(MsgFunction::UcodeLibOsPrint) => match self.pmu_log.capture_event(contents) {
++                Ok(size) => {
++                    dev_dbg!(
++                        &self.dev,
++                        "captured PMU libos print buffer ({} bytes, seq {})\n",
++                        size,
++                        seq
++                    );
++                }
++                Err(ENOMSG) => {
++                    dev_dbg!(
++                        &self.dev,
++                        "ignoring non-PMU libos print event (seq {})\n",
++                        seq
++                    );
++                }
++                Err(e) => {
++                    dev_warn!(
++                        &self.dev,
++                        "failed to capture PMU libos print event (seq {}): {:?}\n",
++                        seq,
++                        e
++                    );
++                }
++            },
+             // Nothing to do for the remaining known function codes.
+             Ok(_) => {}
+             Err(raw) => {
+@@ -975,8 +1007,8 @@ fn drain(&mut self) -> Result {
+             let function = msg.header.function();
+             let seq = msg.header.sequence();
+ 
++            self.handle_event(function, seq, msg.contents);
+             self.gsp_mem.advance_cpu_read_ptr(pages);
+-            self.log_event(function, seq);
+         }
+ 
+         Ok(())
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index 918a7ae809eb..8ef96868ace0 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -636,6 +636,42 @@ unsafe impl FromBytes for RunCpuSequencer {}
+ // SAFETY: Padding is explicit and will not contain uninitialized data.
+ unsafe impl AsBytes for RunCpuSequencer {}
+ 
++/// Class ID identifying the PMU engine in [`UcodeLibOsPrintHeader`].
++const NV_GSP_MSG_EVENT_UCODE_LIBOS_CLASS_PMU: u32 = 0xf3d722;
++
++/// Header of a `UCODE_LIBOS_PRINT` GSP event payload.
++///
++/// The header is followed immediately by [`Self::buf_size`] bytes of raw LIBOS
++/// print buffer data.
++#[repr(transparent)]
++pub(crate) struct UcodeLibOsPrintHeader(bindings::rpc_ucode_libos_print_v1e_08);
++
++static_assert!(size_of::<UcodeLibOsPrintHeader>() == 8);
++
++impl UcodeLibOsPrintHeader {
++    /// Returns the engine class ID encoded in bits `[31:8]` of `ucode_eng_desc`.
++    pub(crate) const fn engine_class(&self) -> u32 {
++        self.0.ucode_eng_desc >> 8
++    }
++
++    /// Returns `true` if this print event originated from the PMU engine.
++    pub(crate) const fn is_pmu(&self) -> bool {
++        self.engine_class() == NV_GSP_MSG_EVENT_UCODE_LIBOS_CLASS_PMU
++    }
++
++    /// Returns the length in bytes of the print buffer following this header.
++    pub(crate) const fn buf_size(&self) -> usize {
++        num::u32_as_usize(self.0.libos_print_buf_size)
++    }
++}
++
++// SAFETY: This struct only contains integer fields and a zero-sized incomplete array marker,
++// so all bit patterns are valid.
++unsafe impl FromBytes for UcodeLibOsPrintHeader {}
++
++// SAFETY: All fields are packed without padding and do not contain uninitialized bytes.
++unsafe impl AsBytes for UcodeLibOsPrintHeader {}
++
+ /// Struct containing the arguments required to pass a memory buffer to the GSP
+ /// for use during initialisation.
+ ///
+diff --git a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
+index afe3e007f088..9a9631e9cb3d 100644
+--- a/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
++++ b/drivers/gpu/nova-core/gsp/fw/r570_144/bindings.rs
+@@ -982,6 +982,13 @@ pub struct rpc_run_cpu_sequencer_v17_00 {
+     pub regSaveArea: [u32_; 8usize],
+     pub commandBuffer: __IncompleteArrayField<u32_>,
+ }
++#[repr(C)]
++#[derive(Debug, Default, MaybeZeroable)]
++pub struct rpc_ucode_libos_print_v1e_08 {
++    pub ucode_eng_desc: u32_,
++    pub libos_print_buf_size: u32_,
++    pub libos_print_buf: __IncompleteArrayField<u8_>,
++}
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_WRITE: GSP_SEQ_BUF_OPCODE = 0;
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_MODIFY: GSP_SEQ_BUF_OPCODE = 1;
+ pub const GSP_SEQ_BUF_OPCODE_GSP_SEQ_BUF_OPCODE_REG_POLL: GSP_SEQ_BUF_OPCODE = 2;
+diff --git a/drivers/gpu/nova-core/gsp/logs.rs b/drivers/gpu/nova-core/gsp/logs.rs
+new file mode 100644
+index 000000000000..400508df2119
+--- /dev/null
++++ b/drivers/gpu/nova-core/gsp/logs.rs
+@@ -0,0 +1,450 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++//! GSP-RM LIBOS logging buffers and `debugfs` retention.
++//!
++//! GSP-RM emits encoded printf-like diagnostics into three DMA ring buffers
++//! (`loginit`, `logintr`, `logrm`) and sends PMU LIBOS print dumps over the
++//! message queue (`logpmu`). All four buffers are exposed through `debugfs`.
++//!
++//! When the `keep_gsp_logging` module parameter is enabled, any non-empty
++//! buffers are snapshotted into regular kernel memory when the [`Gsp`]
++//! instance is dropped (for example after a `probe()` failure or device
++//! unbind) and kept mounted in `debugfs` until the module unloads or the same
++//! device probes again.
++
++use kernel::{
++    debugfs::{
++        self,
++        BinaryWriter, //
++    },
++    device,
++    dma::Coherent,
++    fs::file,
++    io::{
++        io_project,
++        Io, //
++    },
++    new_mutex,
++    prelude::*,
++    str::CString,
++    sync::{
++        Arc,
++        Mutex, //
++    },
++    transmute::FromBytes,
++    uaccess::UserSliceWriter, //
++};
++
++use crate::{
++    gsp::{
++        fw::UcodeLibOsPrintHeader,
++        PteArray,
++        GSP_PAGE_SIZE, //
++    },
++    sbuffer::SBufferIter, //
++};
++
++/// Number of GSP pages to use in a RM log buffer.
++const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
++
++/// Size in bytes of each DMA-backed GSP-RM log buffer.
++const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
++
++/// Returns `true` if `put_ptr` indicates valid logged data in a buffer of `buffer_size` bytes.
++///
++/// Offset 0 of a LIBOS log buffer stores the `u64` put pointer (`pp`). Initially `pp == 0`.
++/// Once GSP-RM writes entries, `pp` points to the next `u64` slot in the buffer, so valid
++/// logging data satisfies `1 <= pp < buffer_size / size_of::<u64>()`.
++pub(crate) const fn log_put_pointer_is_valid(put_ptr: u64, buffer_size: usize) -> bool {
++    let max_entries = (buffer_size / size_of::<u64>()) as u64;
++    put_ptr >= 1 && put_ptr < max_entries
++}
++
++/// DMA-backed GSP-RM logging buffer.
++///
++/// The logging buffers are byte queues that contain encoded printf-like
++/// messages from GSP-RM. They need to be decoded by a special application
++/// that can parse the buffers.
++///
++/// The `loginit` buffer contains logs from early GSP-RM init and
++/// exception dumps. The `logrm` buffer contains the subsequent logs. Both are
++/// written to directly by GSP-RM and can be any multiple of [`GSP_PAGE_SIZE`].
++///
++/// The physical address map for the log buffer is stored in the buffer
++/// itself, starting with offset 1. Offset 0 contains the "put" pointer (`pp`).
++/// Initially, `pp` is equal to 0. If the buffer has valid logging data in it,
++/// then `pp` points to the index into the buffer where the next logging entry
++/// will be written. Therefore, the logging data is valid if:
++/// `1 <= pp < sizeof(buffer) / sizeof(u64)`.
++pub(super) struct LogBuffer<'a>(Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
++
++impl<'a> LogBuffer<'a> {
++    /// Creates a new [`LogBuffer`] mapped on `dev`.
++    pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
++        let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
++
++        let start_addr = obj.0.dma_address();
++
++        let pte_view = io_project!(
++            obj.0,
++            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
++        )
++        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
++        PteArray::init(pte_view, start_addr)?;
++
++        Ok(obj)
++    }
++
++    /// Returns the underlying coherent DMA allocation for LIBOS init arguments.
++    pub(super) fn dma_coherent(&self) -> &Coherent<'a, [u8; LOG_BUFFER_SIZE]> {
++        &self.0
++    }
++
++    /// Reads the put pointer stored at offset 0 of the buffer.
++    fn put_pointer(&self) -> u64 {
++        let mut bytes = [0u8; size_of::<u64>()];
++        io_project!(self.0, [build: ..size_of::<u64>()]).copy_to_slice(&mut bytes);
++        u64::from_le_bytes(bytes)
++    }
++
++    /// Copies the buffer into regular kernel memory if it contains valid logged data.
++    fn snapshot(&self) -> Result<Option<KVVec<u8>>> {
++        if !log_put_pointer_is_valid(self.put_pointer(), LOG_BUFFER_SIZE) {
++            return Ok(None);
++        }
++
++        let mut copy = KVVec::zeroed(LOG_BUFFER_SIZE, GFP_KERNEL)?;
++        io_project!(self.0, [build: ..]).copy_to_slice(copy.as_mut_slice());
++        Ok(Some(copy))
++    }
++}
++
++/// Inner state of [`PmuLogBuffer`], protected by a [`Mutex`].
++struct PmuLogBufferInner {
++    data: KVVec<u8>,
++    has_data: bool,
++}
++
++/// Kernel-memory buffer storing the latest PMU `UCODE_LIBOS_PRINT` dump.
++///
++/// Unlike `loginit`, `logintr`, and `logrm`, the PMU print buffer is delivered
++/// via an asynchronous `UCODE_LIBOS_PRINT` GSP RPC event rather than DMA and
++/// is always at most [`GSP_PAGE_SIZE`] bytes.
++#[pin_data]
++pub(crate) struct PmuLogBuffer {
++    #[pin]
++    inner: Mutex<PmuLogBufferInner>,
++}
++
++impl PmuLogBuffer {
++    /// Creates an in-place initializer for a zeroed [`PmuLogBuffer`].
++    pub(crate) fn new() -> impl PinInit<Self, Error> {
++        pin_init::pin_init_scope(|| {
++            let data = KVVec::zeroed(GSP_PAGE_SIZE, GFP_KERNEL)?;
++            Ok(try_pin_init!(Self {
++                inner <- new_mutex!(PmuLogBufferInner {
++                    data,
++                    has_data: false,
++                }),
++            }))
++        })
++    }
++
++    /// Parses a `UCODE_LIBOS_PRINT` event payload and stores it if it comes from the PMU.
++    ///
++    /// # Errors
++    ///
++    /// - `EINVAL` if the header or payload is truncated.
++    /// - `ENOMSG` if the event belongs to an engine class other than PMU.
++    /// - `E2BIG` if the advertised buffer exceeds [`GSP_PAGE_SIZE`].
++    pub(crate) fn capture_event(&self, contents: (&[u8], &[u8])) -> Result<usize> {
++        let total_len = contents.0.len().saturating_add(contents.1.len());
++        let header_len = size_of::<UcodeLibOsPrintHeader>();
++        if total_len < header_len {
++            return Err(EINVAL);
++        }
++
++        let mut sbuf = SBufferIter::new_reader([contents.0, contents.1]);
++        let mut hdr_bytes = [0u8; size_of::<UcodeLibOsPrintHeader>()];
++        sbuf.read_exact(&mut hdr_bytes)?;
++
++        let hdr = UcodeLibOsPrintHeader::from_bytes_copy(&hdr_bytes).ok_or(EIO)?;
++        if !hdr.is_pmu() {
++            return Err(ENOMSG);
++        }
++
++        let buf_size = hdr.buf_size();
++        if buf_size > GSP_PAGE_SIZE {
++            return Err(E2BIG);
++        }
++
++        if buf_size > total_len - header_len {
++            return Err(EINVAL);
++        }
++
++        let mut guard = self.inner.lock();
++        if buf_size > 0 {
++            sbuf.read_exact(&mut guard.data[..buf_size])?;
++            guard.data[buf_size..].fill(0);
++            guard.has_data = true;
++        } else {
++            guard.data.fill(0);
++            guard.has_data = false;
++        }
++
++        Ok(buf_size)
++    }
++
++    /// Copies the PMU log buffer if a non-empty dump has been captured.
++    fn snapshot(&self) -> Result<Option<KVVec<u8>>> {
++        let guard = self.inner.lock();
++        if !guard.has_data {
++            return Ok(None);
++        }
++
++        let mut copy = KVVec::with_capacity(guard.data.len(), GFP_KERNEL)?;
++        copy.extend_from_slice(guard.data.as_slice(), GFP_KERNEL)?;
++        Ok(Some(copy))
++    }
++}
++
++impl BinaryWriter for PmuLogBuffer {
++    fn write_to_slice(
++        &self,
++        writer: &mut UserSliceWriter,
++        offset: &mut file::Offset,
++    ) -> Result<usize> {
++        let guard = self.inner.lock();
++        guard.data.write_to_slice(writer, offset)
++    }
++}
++
++/// Snapshot of non-empty GSP-RM log buffers retained in `debugfs` after device teardown.
++pub(crate) struct RetainedLogs {
++    loginit: Option<KVVec<u8>>,
++    logintr: Option<KVVec<u8>>,
++    logrm: Option<KVVec<u8>>,
++    logpmu: Option<KVVec<u8>>,
++}
++
++impl RetainedLogs {
++    /// Returns `true` if none of the buffers contain logged data.
++    fn is_empty(&self) -> bool {
++        self.loginit.is_none()
++            && self.logintr.is_none()
++            && self.logrm.is_none()
++            && self.logpmu.is_none()
++    }
++
++    /// Populates `dir` with read-only binary files for each retained buffer.
++    fn populate_debugfs<'data>(&'data self, dir: &debugfs::ScopedDir<'data, '_>) {
++        if let Some(buf) = &self.loginit {
++            dir.read_binary_file(c"loginit", buf);
++        }
++        if let Some(buf) = &self.logintr {
++            dir.read_binary_file(c"logintr", buf);
++        }
++        if let Some(buf) = &self.logrm {
++            dir.read_binary_file(c"logrm", buf);
++        }
++        if let Some(buf) = &self.logpmu {
++            dir.read_binary_file(c"logpmu", buf);
++        }
++    }
++}
++
++/// Retained `debugfs` directory entry owned at module scope for a single PCI device.
++pub(crate) struct RetainedLogEntry {
++    dev_name: CString,
++    _scope: Pin<KBox<debugfs::Scope<RetainedLogs>>>,
++}
++
++impl RetainedLogEntry {
++    /// Creates a retained `debugfs` scope under `parent` named `dev_name`.
++    pub(crate) fn new(parent: &debugfs::Dir, dev_name: &CStr, logs: RetainedLogs) -> Result<Self> {
++        let owned_name = CString::try_from(dev_name)?;
++        let scope = KBox::pin_init(
++            parent.scope(logs, &owned_name, |retained, dir| {
++                retained.populate_debugfs(dir);
++            }),
++            GFP_KERNEL,
++        )?;
++
++        Ok(Self {
++            dev_name: owned_name,
++            _scope: scope,
++        })
++    }
++
++    /// Returns the device name identifying this retained `debugfs` directory.
++    pub(crate) fn dev_name(&self) -> &CStr {
++        &self.dev_name
++    }
++}
++
++/// Live GSP-RM log buffers exposed via `debugfs` while the device is bound.
++///
++/// Because [`debugfs::Scope`] drops its `debugfs` directory entry before dropping
++/// its inner data, [`Drop::drop`] on `LogBuffers` runs only after the live
++/// `debugfs` directory has been removed and no readers remain. When
++/// `keep_gsp_logging` is set, `drop` safely snapshots the buffers into regular
++/// kernel memory and re-exposes them under the module-level `debugfs` root.
++pub(super) struct LogBuffers<'a> {
++    dev: &'a device::Device<device::Bound>,
++    /// Init log buffer.
++    pub(super) loginit: LogBuffer<'a>,
++    /// Interrupts log buffer.
++    pub(super) logintr: LogBuffer<'a>,
++    /// RM log buffer.
++    pub(super) logrm: LogBuffer<'a>,
++    /// PMU log buffer populated from `UCODE_LIBOS_PRINT` events.
++    pub(super) logpmu: Arc<PmuLogBuffer>,
++}
++
++impl<'a> LogBuffers<'a> {
++    /// Creates a new [`LogBuffers`] collection for `dev`.
++    pub(super) fn new(
++        dev: &'a device::Device<device::Bound>,
++        loginit: LogBuffer<'a>,
++        logintr: LogBuffer<'a>,
++        logrm: LogBuffer<'a>,
++        logpmu: Arc<PmuLogBuffer>,
++    ) -> Self {
++        Self {
++            dev,
++            loginit,
++            logintr,
++            logrm,
++            logpmu,
++        }
++    }
++
++    /// Snapshots all non-empty log buffers into regular kernel memory.
++    fn snapshot(&self) -> Result<RetainedLogs> {
++        Ok(RetainedLogs {
++            loginit: self.loginit.snapshot()?,
++            logintr: self.logintr.snapshot()?,
++            logrm: self.logrm.snapshot()?,
++            logpmu: self.logpmu.snapshot()?,
++        })
++    }
++}
++
++impl Drop for LogBuffers<'_> {
++    fn drop(&mut self) {
++        if !cfg!(CONFIG_DEBUG_FS) || !crate::keep_gsp_logging() {
++            return;
++        }
++
++        let retained = match self.snapshot() {
++            Ok(retained) => retained,
++            Err(e) => {
++                dev_warn!(
++                    self.dev,
++                    "Failed to snapshot GSP logging buffers: {:?}\n",
++                    e
++                );
++                return;
++            }
++        };
++
++        if retained.is_empty() {
++            dev_dbg!(
++                self.dev,
++                "GSP logging buffers are empty; nothing to retain\n"
++            );
++            return;
++        }
++
++        match crate::store_retained_logs(self.dev.name(), retained) {
++            Ok(()) => dev_info!(self.dev, "Retained GSP logging buffers in debugfs\n"),
++            Err(e) => dev_warn!(
++                self.dev,
++                "Failed to retain GSP logging buffers in debugfs: {:?}\n",
++                e
++            ),
++        }
++    }
++}
++
++#[kunit_tests(nova_core_gsp_logs)]
++mod tests {
++    use super::*;
++
++    const PMU_ENG_DESC: u32 = 0xf3d722 << 8;
++
++    fn make_event(eng_desc: u32, advertised_size: u32, payload: &[u8]) -> Result<KVec<u8>> {
++        let mut msg = KVec::with_capacity(8 + payload.len(), GFP_KERNEL)?;
++        msg.extend_from_slice(&eng_desc.to_le_bytes(), GFP_KERNEL)?;
++        msg.extend_from_slice(&advertised_size.to_le_bytes(), GFP_KERNEL)?;
++        msg.extend_from_slice(payload, GFP_KERNEL)?;
++        Ok(msg)
++    }
++
++    #[test]
++    fn put_pointer_bounds() {
++        let max_entries = (LOG_BUFFER_SIZE / size_of::<u64>()) as u64;
++        assert!(!log_put_pointer_is_valid(0, LOG_BUFFER_SIZE));
++        assert!(log_put_pointer_is_valid(1, LOG_BUFFER_SIZE));
++        assert!(log_put_pointer_is_valid(max_entries - 1, LOG_BUFFER_SIZE));
++        assert!(!log_put_pointer_is_valid(max_entries, LOG_BUFFER_SIZE));
++        assert!(!log_put_pointer_is_valid(u64::MAX, LOG_BUFFER_SIZE));
++    }
++
++    #[test]
++    fn pmu_log_capture_and_overwrite() -> Result {
++        let pmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
++        assert!(pmu.snapshot()?.is_none());
++
++        // Split header and payload across two ring slices to simulate wraparound.
++        let payload = b"PMU LIBOS TEST LOG";
++        let raw = make_event(PMU_ENG_DESC, payload.len() as u32, payload)?;
++        let (part1, part2) = raw.as_slice().split_at(5);
++        assert_eq!(pmu.capture_event((part1, part2))?, payload.len());
++
++        let snap = pmu.snapshot()?.ok_or(EIO)?;
++        assert_eq!(snap.len(), GSP_PAGE_SIZE);
++        assert_eq!(&snap[..payload.len()], payload);
++        assert!(snap[payload.len()..].iter().all(|&b| b == 0));
++
++        // A shorter subsequent event must zero-pad the remainder.
++        let shorter = b"OK";
++        let raw2 = make_event(PMU_ENG_DESC, shorter.len() as u32, shorter)?;
++        assert_eq!(pmu.capture_event((raw2.as_slice(), &[]))?, shorter.len());
++
++        let snap2 = pmu.snapshot()?.ok_or(EIO)?;
++        assert_eq!(&snap2[..shorter.len()], shorter);
++        assert!(snap2[shorter.len()..].iter().all(|&b| b == 0));
++
++        Ok(())
++    }
++
++    #[test]
++    fn pmu_log_rejects_invalid_events_without_clobbering() -> Result {
++        let pmu = Arc::pin_init(PmuLogBuffer::new(), GFP_KERNEL)?;
++        let valid = b"KEEP";
++        let raw = make_event(PMU_ENG_DESC, valid.len() as u32, valid)?;
++        pmu.capture_event((raw.as_slice(), &[]))?;
++
++        // Truncated header.
++        assert_eq!(pmu.capture_event((&[0u8; 4], &[])), Err(EINVAL));
++
++        // Unknown engine class.
++        let bad_class = make_event(0x123456 << 8, 4, b"ABCD")?;
++        assert_eq!(pmu.capture_event((bad_class.as_slice(), &[])), Err(ENOMSG));
++
++        // Oversized buffer (> GSP_PAGE_SIZE).
++        let too_big = make_event(PMU_ENG_DESC, (GSP_PAGE_SIZE + 1) as u32, &[])?;
++        assert_eq!(pmu.capture_event((too_big.as_slice(), &[])), Err(E2BIG));
++
++        // Truncated payload (advertised 16 bytes, only 4 present).
++        let truncated = make_event(PMU_ENG_DESC, 16, b"ABCD")?;
++        assert_eq!(pmu.capture_event((truncated.as_slice(), &[])), Err(EINVAL));
++
++        // Existing valid contents must remain intact after rejected events.
++        let snap = pmu.snapshot()?.ok_or(EIO)?;
++        assert_eq!(&snap[..valid.len()], valid);
++
++        Ok(())
++    }
++}
+diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+index a8f6dc22057b..f182ebb6b928 100644
+--- a/drivers/gpu/nova-core/nova_core.rs
++++ b/drivers/gpu/nova-core/nova_core.rs
+@@ -35,11 +35,53 @@
+ // TODO: Move this into per-module data once that exists.
+ static mut DEBUGFS_ROOT: Option<debugfs::Dir> = None;
+ 
+-/// Guard that clears `DEBUGFS_ROOT` when dropped.
++kernel::sync::global_lock! {
++    // SAFETY: Initialized once in `NovaCoreModule::init` before driver registration
++    // and cleared in `DebugfsRootGuard::drop` after driver unregistration.
++    unsafe(uninit) static RETAINED_LOGS: Mutex<KVec<gsp::logs::RetainedLogEntry>> = KVec::new();
++}
++
++/// Returns whether GSP-RM `debugfs` log buffers should be retained after teardown.
++pub(crate) fn keep_gsp_logging() -> bool {
++    module_parameters::keep_gsp_logging.value()
++}
++
++/// Returns the module-wide `debugfs` root directory (`nova-core`).
++pub(crate) fn debugfs_root() -> &'static debugfs::Dir {
++    #[allow(static_mut_refs)]
++    // SAFETY: `DEBUGFS_ROOT` is initialized before driver registration and cleared
++    // only after driver unregistration, so no device code can race with its mutation.
++    //
++    // PANIC: `DEBUGFS_ROOT` is always `Some` while the PCI driver is registered.
++    unsafe { DEBUGFS_ROOT.as_ref() }.expect("DEBUGFS_ROOT not initialized")
++}
++
++/// Removes any retained `debugfs` log directory previously stored for `dev_name`.
++pub(crate) fn clear_retained_logs_for(dev_name: &CStr) {
++    let mut retained = RETAINED_LOGS.lock();
++    retained.retain(|entry| entry.dev_name() != dev_name);
++}
++
++/// Publishes a retained snapshot of GSP log buffers in `debugfs` until module unload.
++pub(crate) fn store_retained_logs(dev_name: &CStr, logs: gsp::logs::RetainedLogs) -> Result {
++    let mut retained = RETAINED_LOGS.lock();
++    retained.retain(|entry| entry.dev_name() != dev_name);
++
++    let entry = gsp::logs::RetainedLogEntry::new(debugfs_root(), dev_name, logs)?;
++    retained.push(entry, GFP_KERNEL)?;
++
++    Ok(())
++}
++
++/// Guard that clears retained logs and `DEBUGFS_ROOT` when dropped.
+ struct DebugfsRootGuard;
+ 
+ impl Drop for DebugfsRootGuard {
+     fn drop(&mut self) {
++        // Drop retained `debugfs` scopes and free the `KVec` backing allocation
++        // before removing `DEBUGFS_ROOT`.
++        *RETAINED_LOGS.lock() = KVec::new();
++
+         // SAFETY: This guard is dropped after `_driver` (due to field order),
+         // so the driver is unregistered and no probe() can be running.
+         unsafe { DEBUGFS_ROOT = None };
+@@ -49,7 +91,7 @@ fn drop(&mut self) {
+ #[pin_data]
+ struct NovaCoreModule {
+     // Fields are dropped in declaration order, so `_driver` is dropped first,
+-    // then `_debugfs_guard` clears `DEBUGFS_ROOT`.
++    // then `_debugfs_guard` clears retained logs and `DEBUGFS_ROOT`.
+     #[pin]
+     _driver: Registration<pci::Adapter<driver::NovaCoreDriver>>,
+     _debugfs_guard: DebugfsRootGuard,
+@@ -59,6 +101,10 @@ impl InPlaceModule for NovaCoreModule {
+     fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+         let dir = debugfs::Dir::new(c"nova-core");
+ 
++        // SAFETY: We are the only driver code running during init, so `RETAINED_LOGS`
++        // is initialized exactly once before any driver callback can access it.
++        unsafe { RETAINED_LOGS.init() };
++
+         // SAFETY: We are the only driver code running during init, so there
+         // cannot be any concurrent access to `DEBUGFS_ROOT`.
+         unsafe { DEBUGFS_ROOT = Some(dir) };
+@@ -77,6 +123,12 @@ fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+     description: "Nova Core GPU driver",
+     license: "GPL v2",
+     firmware: [],
++    params: {
++        keep_gsp_logging: bool {
++            default: false,
++            description: "Retain GSP-RM debugfs log buffers after probe failure or unbind",
++        },
++    },
+ }
+ 
+ kernel::module_firmware!(firmware::ModInfoBuilder);
+diff --git a/drivers/gpu/nova-core/sbuffer.rs b/drivers/gpu/nova-core/sbuffer.rs
+index 3a41d224c77a..b8c01104c255 100644
+--- a/drivers/gpu/nova-core/sbuffer.rs
++++ b/drivers/gpu/nova-core/sbuffer.rs
+@@ -146,7 +146,6 @@ fn get_slice(&mut self, len: usize) -> Option<&'a [u8]> {
+ 
+     /// Ideally we would implement `Read`, but it is not available in `core`.
+     /// So mimic `std::io::Read::read_exact`.
+-    #[expect(unused)]
+     pub(crate) fn read_exact(&mut self, mut dst: &mut [u8]) -> Result {
+         while !dst.is_empty() {
+             match self.get_slice(dst.len()) {
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
+
