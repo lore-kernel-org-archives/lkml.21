@@ -1,69 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225200;
-	b=4jDQkbGY4xmRqPVp6h72OFN3xi4D1F36ApXeEHWxpfNOLSLO3jnvngXnbDyRCFRE3Han
-	 oKx1PWANzCym/TmElFVveRRsEO8fZ43/UyLqRUR+TF7WNQNECDazgNiIsd/vAsP3B1Yqc
-	 OgoDkOFxu+q3xFAO7KhB6CyIIR6yfUy/u/6VYN0gTi0W8BBP3ExbMkPrEYUVqvSScuXDX
-	 47J6ktOTHomQ4sRRYnzGyx/e4yu4zTrdtK3EWV7Qe9HH6BNLPhx4DRPhLFwJsZTj3+9Uc
-	 YF70IN7KW8uIFjXGkZXSO/Ds2KRcArRWsobXcTRVsLY8ywK7G57ydwpkZPJLcf9PURw==
+	t=1796225215;
+	b=z9Gg+qITTONL/5oCfqxWmPAfxFeaJshIINAJ17Phd466Jw5PCxO6zaxDlY3ipIrVPYoD
+	 3rytkeSICb6S1aRA/JlAl2EMSNI054SUpm3O22ErUM4im9tQcv4ZUQjqHXD7T6WdlzvVS
+	 WW6DXVkw1a8coS34m9MfZzu2B8hhOhmAcc2FETy+BlQcePjR5OeT32AVhbl5e2+TlUd9b
+	 DgaU5GzTONAdOp1M4lspSqdo9pR15SpPsAFARkehCc4LGSiIqg1HMBjUQDEqTexKAcU4J
+	 FlkgBQ7kp8MrFbN98Vp+qQ+O+8ULPKiD7wJBRKujIN3TCjNz1jkpw+fSthF4sIM6s/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225215;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=Wa+3TiRve5Q/FKrCXaXAsJT+T/c6hfR0MH6V5SjaDas=;
-	b=SZx8yM7Z77DvLfa3IzkUTCFFQy3WpDjPZIDLjGDsACpIHtdMHjgdtvcIjHR8gHmrckST
-	 Y8cmgOgobuo3K+vmsojmeYkqxQc6b/rFLeiiPb/egTjCWd7ZZjmWlflc2+tH+gPVo7Ewn
-	 aOv2rp6DtCn9IdY7DAmnB5G2ygyqhi8poM7gMb6bhAqNV3No+t9zDaM2MerNOUTKN7d0U
-	 t0tBGCTybXdC8YQHiTQ+YI+N3YNcPJjHga5x2lCcIbbnXlkGKN2g9UpMhWuGEzg4lCzKp
-	 y8IFzUJb1pUAWPNDwCnKyM0I6E0Qs8WT6E5Labi2/e0jRm63rfsFGraLBSPgJUKaotw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ceLendob0CEHkbZ7KIxlONvQyE/JFkAH3gisGk8K+GA=;
+	b=DzvOMJHsKYE7RYtZpwZPmDMDoxPE58KxV4Ww1hXBZvNkfSgkjf/Ek8z8TC35xu4fCIsN
+	 b5SkcecUo0ZX+84F+y62kwnD7pQA8Ueqy6V/qQehWsd2RgQuhUsGVDHv+ysiy51wYPx34
+	 aOsXBwn12OnBcLEL7cxOdWX6QTVpt3r1LvNGJ8Ye0mb3pdQnag22eHpEkYGLgaBCF5nV3
+	 sxuHrHxOy9mM0O6N3UodUtkzN+bPOVH2c3iiI4FMdAXbUFZh7DST7RfffrfvuV3ffA410
+	 Sbjft4ypyVfqwt05809iQ/fzKyYIice+RP79nbxMuVeV9Qd35hkUIudPrUh5hXEZoMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=B5SniZ1i;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzXM0Vdi;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TheINbPy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1FC606A31A;
-	Wed,  2 Dec 2026 15:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D1FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED6E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED6E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=B5SniZ1i
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfhSF1NKrz8Xrrb;
-	Wed, 02 Dec 2026 23:26:37 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796225197;
-	bh=SkSKuT45TqmgDfydVfM1gqdhgnFeptUtXo1oNuOqed0=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=B5SniZ1i9qB9IT9xXbgrJSw0vAPK0UpmJ7k8JNE4k6+CUSazcosEI45qdtja8y0k2
-	 xUeappNbwzlf0iZQitRXm1T7KGCtZQ0L805D6u4pgOlxYp/9oWPVZCpCZYWMEqjZsf
-	 DnK36PiW4Vo80oVoIJqq35LllnE6z3Yjdj9Tb6alj20/M3lSsOxhDryxg9gHQHKUfE
-	 01hf9ByHaqOsfvkicZwfbEda3hOk4kfYKLKQBqGmPVb9n0zJz0pTPhhKoRFpla0OHi
-	 cjYWbD4g/xQgFLLHGRhG/bkxcHOCw6EEHyrn567/0yqFliOLAp9034a/TdJxlEZsHz
-	 Zc7bJHKSUtEOA==
-Received: from njb2app05.zte.com.cn ([10.55.22.121])
-	by mse-fl1.zte.com.cn with SMTP id 6B2FQPh3097747;
-	Wed, 2 Dec 2026 23:26:25 +0800 (+08)
-	(envelope-from han.junyang@zte.com.cn)
-Received: from mapi (njy2app02[null])
-	by mapi (Zmail) with MAPI id mid204;
-	Wed, 2 Dec 2026 23:26:29 +0800 (CST)
-X-Zmail-TransId: 2afa6b1038a5c0c-8abcd
-X-Mailer: Zmail v1.0
-Message-ID: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
-In-Reply-To: <20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn>
-References: 20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn
-Date: Wed, 2 Dec 2026 23:26:29 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EzXM0Vdi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TheINbPy
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQSt7419127
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 15:26:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ceLendob0CEHkbZ7KIxlONvQyE/JFkAH3gisGk8K+GA=; b=EzXM0Vdi0y8wM/4x
+	a20zJNkmCSQAQu/Au4o5KbYKePcxeUtAqtagGD+sycIzsEDgW+HOYMWn6pkpGeyK
+	1Vb7FCS/BNuRNYxLMCCcTBrQN2d8z57pa/2o+2sGd7uI/Oa4BqVf3oc4Kni/gk6x
+	VuBcMf4LQbJqGEyo7ma3vLarPxLfVk7aUeNNweMADJ64c+61aiibEmHK2R6gfSZD
+	mLNS/lj+n158tb8nqGCzwRCKvyFqJH6067WMV7HYcXsiR7vEDq+DYOGKZ5wHDfCN
+	dpTicLydxw9pvlzECbrlxjSKfVfYQAe0oV3T3SsdneUmnjLq48P2875SW3STC39+
+	rMnzWg==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a11nc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:26:53 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso7584730a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:26:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796225213; x=1796830013; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ceLendob0CEHkbZ7KIxlONvQyE/JFkAH3gisGk8K+GA=;
+        b=TheINbPyb0jetEdzC8hBzhWkvDWUzd14q9hBRVZOHzBrYJuV6Go6q4ryGoRLraCEuO
+         +zWa8tmpZmZ2h8ibaZHfB4cwO+qlG8VEbw/BOkC8AjIZBdF6ML82YvywVBW6VKXPGyRC
+         Wr5Vro6yNEBcoo/oF/W+GHtPufTM/5qCudOS6gA8G31Sr84tOIZ9kjUzc5OA3ww9jf81
+         mNoZuZE6uju9LrkS4Hc30yHNlYqM7QmpygeUa1LH+arPi1i8Hh+cgSS0of5DgmF6ukeP
+         NWMTyanxA9yLLBdoS1gx2OJwCZG2MWs/pQD/56Subc4yOz3cPoH99IbwBdwO0I+Vbb7a
+         Pffg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225213; x=1796830013;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ceLendob0CEHkbZ7KIxlONvQyE/JFkAH3gisGk8K+GA=;
+        b=UAr4fPitUrWLik5DsNMPNs61hidR5Mo+e2EWU5OL3n0GuO1rvdEz9RVMEWAK1GpCaq
+         DnF1mCnCevwgXH1dM+ySw2L9umUwyd+AHny37XSudS6LMkYjaxwqY+LQ+ebAi6RBL7KB
+         MdnBGH/jAcnNJ1hFv653PNaBinEe7t3yXKrhBZvNPcTehdKwRWM7dRP7MzKBQdUtmF2Y
+         ELHA8ee83JDkRf218jvK9g/ex5eH9yBBQa5/MH8ZNR1funRlviTWQXRtMUhPntyDzOW9
+         +0T6goAR9N03mbBctfAdh+1fBIpvG7OBiXadJCZ766grw3e8Ma082VbU7H1oZSXw2jwt
+         1XzA==
+X-Forwarded-Encrypted: i=1; AL+hErF2Qer3/pS8ZOUGkjFsaSFvD30UWIQQnC02SXuP3ModxhtiBFxe2wNjkcnQxmwqskmWmj2Wgks8NWUmiZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KhSA/GaW6UFGsSmB4M7ik08zYi+eVNKT4ALeEEaOrAMke2uoS
+	Iuk8vugRa3ZwwGfLmaxfOm7HO9M6X68uWBzYiuxnLVxcr3dKM0+iu8EXR0/MH4E8gDBZOpylvd+
+	xz4jSq/aVW5YPmL3W42y3F26/tggFXBdsIuRPuf0PwTRIHwXO25S3j/MBB7wl/XMujyY=
+X-Gm-Gg: AZFdTZf+rKM748umSZHeeV4lVhG9fDGjyjP0R0Rw4pI19cLAysNWWSqI0Ot90mv/2Yl
+	Qs1wrEppuX5yJV/cJCtG59USF0eHQBcTbhn06+plE9ntu6fgYq6cXrzJ5E6SeKnogtn5HGKVDS2
+	Jh+zWlLfidnxAcoYV4ZUECDlL4C9pVbw/8LviQg2YHZBBG+mvw5+3n/JGGSXKbIxYPhN5fLR8xy
+	Q3P85yHIS2svipshZgcKbwpUf1npwalkQ1smXMvP8uqbdL4kS4vCLG79EPbdF0fNuzNR1wuKeVx
+	YxdSZl05mFP+dobi6NRFmUCuzCHENx8TPlLfwn7+1gXUfKq8sjygEhn0/cq1xK96KcWiP9lbDp7
+	0EDLFlR7YwusqvbwMY79aAwj295oTfO8OOohmm0fcvMWbcD2ouuKpEcbxDT9M0XrrmtkAGQ==
+X-Received: by 2002:a05:6a21:7a8e:b0:3f8:7d30:49fe with SMTP id adf61e73a8af0-4014e64fee8mr42920368637.51.1796225213031;
+        Wed, 02 Dec 2026 07:26:53 -0800 (PST)
+X-Received: by 2002:a05:6a21:7a8e:b0:3f8:7d30:49fe with SMTP id adf61e73a8af0-4014e64fee8mr42920340637.51.1796225212571;
+        Wed, 02 Dec 2026 07:26:52 -0800 (PST)
+Received: from [192.168.1.7] ([171.76.84.208])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8db19a1e4d8sm1978238b3a.46.2026.12.02.07.26.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:26:51 -0800 (PST)
+Message-ID: <f95e068b-5399-48c1-8f49-ba78a81638b3@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 20:56:45 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,719 +114,91 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <han.junyang@zte.com.cn>
-To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
-        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
-        <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY3IDEvMl0gZGluZ2hhaTogYWRkIE1TSS1YIGludGVycnVwdCBwb29scw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B2FQPh3097747
-X-TLS: YES
-X-ENVELOPE-SENDER: han.junyang@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 02 Dec 2026 23:26:37 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1038AD.001/4jfhSF1NKrz8Xrrb
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] Add Glymur OOBMSS support
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
+ <4aa6e429-edc9-47c2-b63f-13fb6f34007b@oss.qualcomm.com>
+Content-Language: en-US
+From: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
+In-Reply-To: <4aa6e429-edc9-47c2-b63f-13fb6f34007b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: Y9z543astERf6DPnrOOGIrcEx15NnYS8
+X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b1038bd cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=OyzArudPuOgJlSNyNVsO4g==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=l1NJMO6dMT_wKzPAuRQA:9 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfX7/tCyP313oCO
+ h279Q4XL29d12yoFiQ0NzcsBPvpzJ/knnWW4SB3gd5zh7tM9jMwsgBK/6mu2Ea91yQPtAFZB2uG
+ pYeliNiio1zZVjUhtwpnlnFBDjFgqD0ffEqrPkccFKNj0gmrE9upSvUjw4Lw5/7FDdVmq13Avkf
+ FNtic0D2AVLuV2eSm9Sas1wvFqHjFzFbw6h3zPYvu8Ymh7gtCZord6uTtbwV/2AIu92VyAfdgkG
+ CGpfVj+d2/c1pmyuiRzxl5MVIowYdauPLXtDfWmBoFYCGJ5K5+qshx5wWNbDJBgHNLNlnQRGhr/
+ SXaG/tHTBKFyjsawBtpqsgszSk28C70L7QL2mDqSvLS/EZJJR44ml+RcQydG8vUaXUNkxNNIRHz
+ xTOuJlsWsDyACrwAKsCd4wLQjB3qa+K4NP7EL6Ixpvg7vsinef9axm0TV2oE38Am2fFI91V+Gb9
+ KBi/gecBsd/lSPF+T6A==
+X-Proofpoint-GUID: Y9z543astERf6DPnrOOGIrcEx15NnYS8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfX9EMD/yv8MNpE
+ hQDIP6R3grDwuDKMdtblb4SRmdhEAcwgG2i0fg7zDJIMCUfZjsLCK9fqN8PJprDZltEfHW0zAK1
+ 2vB/jfWT21sAHo9pL85FOvfV6AK9zik=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
+ phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020061
 
-From: Junyang Han <han.junyang@zte.com.cn>
 
-Allocate the MSI-X vector layout of the device and manage the vectors in
-per-purpose pools: the async event queues first, a range reserved for
-RDMA in between and the vq queue pairs last. This series wires up the
-async pool; the vq pool comes with the netdev series.
 
-The pool hands out the least loaded matching IRQ while it is below the
-pool minimum threshold and creates a new one otherwise; an existing IRQ
-is shared again only once the pool is exhausted. With a minimum
-threshold of zero the async pool gives every event queue its own vector
-until all of them are in use. New IRQs are bound to the least loaded CPU
-of the requested affinity mask, and interrupt delivery fans out through
-an atomic notifier chain attached to the IRQ.
+On 12/2/2026 5:07 PM, Konrad Dybcio wrote:
+> On 11/26/26 8:13 AM, Anvesh Jain P wrote:
+>> Out-of-Band Management Subsystem (OOBMSS) is managed by a common remote
+>> processor and consists of two Zephyr subsystems:
+>>
+>> +----------------------------------------------------------+
+>> |                         OOBMSS                           |
+>> |                                                          |
+>> |  +------------------------+  +------------------------+  |
+>> |  | OOB-TEE                |  | OOB-Non-Secure         |  |
+>> |  | Primary processor      |  | Auxiliary processor    |  |
+>> |  | Primary image and DTB  |  | Secondary image and DTB|  |
+>> |  +------------------------+  +------------------------+  |
+>> +----------------------------------------------------------+
+> 
+> Sashiko has some lifetime concerns
+> 
+> Konrad
 
-The layout is 78 vectors for a PF and 20 for a VF.
+Hi Konrad,
 
-The pool and CPU spreading code is derived from mlx5's
-drivers/net/ethernet/mellanox/mlx5/core/irq_affinity.c.
+Thanks for pointing this out.
 
-Signed-off-by: Junyang Han <han.junyang@zte.com.cn>
----
- drivers/net/ethernet/zte/dinghai/Kconfig    |   1 +
- drivers/net/ethernet/zte/dinghai/en_pf.c    | 121 ++++++
- drivers/net/ethernet/zte/dinghai/zxdh_irq.c | 401 ++++++++++++++++++++
- drivers/net/ethernet/zte/dinghai/zxdh_irq.h |  77 ++++
- 4 files changed, 600 insertions(+)
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.c
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.h
+As noted in my v3 replies, some of these lifetime and error handling
+gaps predate this series, and the secondary image support exposes the
+same paths. I have addressed the issues specifically introduced by this
+series, including the authentication failure unwind and coredump segment
+registration.
 
-diff --git a/drivers/net/ethernet/zte/dinghai/Kconfig b/drivers/net/ethernet/zte/dinghai/Kconfig
-index 121be3bf7707..116da81be064 100644
---- a/drivers/net/ethernet/zte/dinghai/Kconfig
-+++ b/drivers/net/ethernet/zte/dinghai/Kconfig
-@@ -22,6 +22,7 @@ if DINGHAI
+We will address all remaining Sashiko findings in separate follow-up
+patches, covering firmware cleanup, shutdown error propagation, and
+decrypt shutdown polling.
 
- config DINGHAI_PF
-     tristate "ZTE DingHai PF (Physical Function) driver"
-+    depends on PCI_MSI
-     help
-       This driver supports ZTE DingHai PCI Express Ethernet
-       adapters (PF).
-diff --git a/drivers/net/ethernet/zte/dinghai/en_pf.c b/drivers/net/ethernet/zte/dinghai/en_pf.c
-index ddff9b0438fb..9ea6205d2975 100644
---- a/drivers/net/ethernet/zte/dinghai/en_pf.c
-+++ b/drivers/net/ethernet/zte/dinghai/en_pf.c
-@@ -8,6 +8,8 @@
- #include <linux/pci.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/mm.h>
-+#include <linux/slab.h>
- #include <net/devlink.h>
- #include <linux/dma-mapping.h>
- #include "en_pf.h"
-@@ -27,6 +29,14 @@ static const struct pci_device_id zxdh_pf_pci_table[] = {
-
- MODULE_DEVICE_TABLE(pci, zxdh_pf_pci_table);
-
-+struct zxdh_pf_irq_table {
-+	struct zxdh_irq_pool *async_pool;
-+};
-+
-+/* IRQ compaction thresholds of the async pool, in number of queues. */
-+#define ZXDH_PF_ASYNC_IRQ_MIN_COMP	0
-+#define ZXDH_PF_ASYNC_IRQ_MAX_COMP	7
-+
- void *zxdh_core_alloc_priv(struct zxdh_core_dev *zxdh_dev, size_t size)
- {
- 	void *priv = kzalloc(size, GFP_KERNEL);
-@@ -485,6 +495,99 @@ static int zxdh_pf_wait_riscv_ready(struct zxdh_core_dev *zxdh_dev)
- 	return 0;
- }
-
-+/* is_virtfn is not set for VFs passed through to a guest. */
-+static bool zxdh_pf_is_vf(struct zxdh_core_dev *zxdh_dev)
-+{
-+	return zxdh_dev->pdev->device == ZXDH_VF_DEVICE_ID;
-+}
-+
-+static int zxdh_pf_async_channels(struct zxdh_core_dev *zxdh_dev)
-+{
-+	if (zxdh_pf_is_vf(zxdh_dev))
-+		return ZXDH_VF_ASYNC_CHANNELS_NUM;
-+
-+	return ZXDH_ASYNC_CHANNELS_NUM;
-+}
-+
-+static int zxdh_pf_irq_pools_init(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-+	struct zxdh_irq_pool *pool;
-+
-+	pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-+				   "zxdh_pf_async", ZXDH_PF_ASYNC_IRQ_MIN_COMP,
-+				   ZXDH_PF_ASYNC_IRQ_MAX_COMP);
-+	if (IS_ERR(pool))
-+		return PTR_ERR(pool);
-+
-+	pf_irq_table->async_pool = pool;
-+
-+	return 0;
-+}
-+
-+static void zxdh_pf_irq_pools_destroy(struct zxdh_pf_irq_table *pf_irq_table)
-+{
-+	if (pf_irq_table->async_pool)
-+		zxdh_irq_pool_free(pf_irq_table->async_pool);
-+}
-+
-+int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-+	struct zxdh_pf_irq_table *priv;
-+	int vec_count;
-+	int total_vec;
-+
-+	priv = kvzalloc_obj(*priv, GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+	table->priv = priv;
-+
-+	if (zxdh_pf_is_vf(zxdh_dev))
-+		total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
-+			    ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-+	else
-+		total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-+			    ZXDH_RDMA_CHANNELS_NUM;
-+
-+	vec_count = pci_msix_vec_count(zxdh_dev->pdev);
-+	if (vec_count < total_vec) {
-+		dev_err(zxdh_dev->device,
-+			"device provides %d MSI-X vectors, %d required\n",
-+			vec_count, total_vec);
-+		return vec_count < 0 ? vec_count : -ENOSPC;
-+	}
-+
-+	total_vec = pci_alloc_irq_vectors(zxdh_dev->pdev, total_vec, total_vec,
-+					  PCI_IRQ_MSIX);
-+	if (total_vec < 0) {
-+		dev_err(zxdh_dev->device, "pci_alloc_irq_vectors failed: %d\n",
-+			total_vec);
-+		return total_vec;
-+	}
-+
-+	return zxdh_pf_irq_pools_init(zxdh_dev);
-+}
-+
-+void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-+
-+	if (table->priv)
-+		zxdh_pf_irq_pools_destroy(table->priv);
-+	kvfree(table->priv);
-+	table->priv = NULL;
-+	pci_free_irq_vectors(zxdh_dev->pdev);
-+}
-+
-+/* Fetch a vector from the async pool for one async event queue. */
-+struct zxdh_irq *zxdh_pf_async_irq_request(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-+
-+	return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
-+}
-+
- static int zxdh_pf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct zxdh_core_dev *zxdh_dev;
-@@ -533,10 +636,26 @@ static int zxdh_pf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto err_modern_cfg;
- 	}
-
-+	ret = zxdh_pf_irq_table_init(zxdh_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "zxdh_pf_irq_table_init failed: %d\n", ret);
-+		goto err_irq_table;
-+	}
-+
-+	ret = zxdh_pf_eq_table_init(zxdh_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "zxdh_pf_eq_table_init failed: %d\n", ret);
-+		goto err_eq_table;
-+	}
-+
- 	devlink_register(devlink);
-
- 	return 0;
-
-+err_eq_table:
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
-+err_irq_table:
-+	zxdh_pf_irq_table_destroy(zxdh_dev);
- err_modern_cfg:
- 	zxdh_pf_modern_cfg_uninit(zxdh_dev);
- err_cfg_init:
-@@ -554,6 +673,8 @@ static void zxdh_pf_remove(struct pci_dev *pdev)
- 	struct devlink *devlink = priv_to_devlink(zxdh_dev);
-
- 	devlink_unregister(devlink);
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
-+	zxdh_pf_irq_table_destroy(zxdh_dev);
- 	zxdh_pf_modern_cfg_uninit(zxdh_dev);
- 	zxdh_pf_pci_close(zxdh_dev);
- 	zxdh_core_free_priv(zxdh_dev);
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_irq.c b/drivers/net/ethernet/zte/dinghai/zxdh_irq.c
-new file mode 100644
-index 000000000000..44596319e670
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_irq.c
-@@ -0,0 +1,401 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ZTE DingHai Ethernet driver - IRQ pool management
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ * Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+ * Portions derived from drivers/net/ethernet/mellanox/mlx5/core/irq_affinity.c.
-+ *
-+ * Device vectors are managed in per-purpose pools. An IRQ carries a
-+ * refcount so that several event queues can share one vector; on
-+ * raise, the interrupt is fanned out through an atomic notifier chain
-+ * attached to the IRQ.
-+ */
-+
-+#include <linux/cpumask.h>
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/kernel.h>
-+#include <linux/pci.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/xarray.h>
-+
-+#include "en_pf.h"
-+#include "zxdh_irq.h"
-+
-+static void zxdh_cpu_put(struct zxdh_irq_pool *pool, int cpu)
-+{
-+	pool->irqs_per_cpu[cpu]--;
-+}
-+
-+/* Release callback of the IRQ kref, called with pool->lock held. */
-+static void zxdh_irq_release(struct kref *kref)
-+{
-+	struct zxdh_irq *irq = container_of(kref, struct zxdh_irq, refcount);
-+	struct zxdh_irq_pool *pool = irq->pool;
-+
-+	lockdep_assert_held(&pool->lock);
-+	xa_erase(&pool->irqs, irq->index);
-+	zxdh_cpu_put(pool, cpumask_first(irq->mask));
-+	/* free_irq() requires the affinity hint to be cleared before it is
-+	 * called; the asymmetry with the set path in zxdh_irq_alloc() is
-+	 * intentional.
-+	 */
-+	irq_update_affinity_hint(irq->irqn, NULL);
-+	free_cpumask_var(irq->mask);
-+	free_irq(irq->irqn, irq);
-+	kfree(irq);
-+}
-+
-+/* Drop one reference; returns 1 if the IRQ was released. */
-+static int zxdh_irq_put(struct zxdh_irq *irq)
-+{
-+	struct zxdh_irq_pool *pool = irq->pool;
-+	int released;
-+
-+	mutex_lock(&pool->lock);
-+	released = kref_put(&irq->refcount, zxdh_irq_release);
-+	mutex_unlock(&pool->lock);
-+
-+	return released;
-+}
-+
-+static int zxdh_irq_get(struct zxdh_irq *irq)
-+{
-+	return kref_get_unless_zero(&irq->refcount);
-+}
-+
-+static irqreturn_t zxdh_irq_int_handler(int irq, void *data)
-+{
-+	struct zxdh_irq *zxdh_irq = data;
-+
-+	atomic_notifier_call_chain(&zxdh_irq->nh, 0, NULL);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static struct zxdh_irq *zxdh_irq_alloc(struct zxdh_irq_pool *pool, int vecidx,
-+				       const struct cpumask *affinity)
-+{
-+	struct zxdh_core_dev *zxdh_dev = pool->dev;
-+	struct zxdh_irq *irq;
-+	int err;
-+
-+	irq = kzalloc_obj(*irq, GFP_KERNEL);
-+	if (!irq)
-+		return ERR_PTR(-ENOMEM);
-+
-+	irq->pool = pool;
-+	irq->irqn = pci_irq_vector(zxdh_dev->pdev, vecidx);
-+	if (irq->irqn < 0) {
-+		err = irq->irqn;
-+		goto err_irqn;
-+	}
-+
-+	ATOMIC_INIT_NOTIFIER_HEAD(&irq->nh);
-+	snprintf(irq->name, ZXDH_MAX_IRQ_NAME, "%s_%d@pci:%s", pool->name,
-+		 vecidx, pci_name(zxdh_dev->pdev));
-+
-+	err = request_irq(irq->irqn, zxdh_irq_int_handler, 0, irq->name, irq);
-+	if (err) {
-+		dev_err(zxdh_dev->device, "request_irq failed: %d\n", err);
-+		goto err_irqn;
-+	}
-+
-+	if (!zalloc_cpumask_var(&irq->mask, GFP_KERNEL)) {
-+		dev_err(zxdh_dev->device, "zalloc_cpumask_var failed\n");
-+		err = -ENOMEM;
-+		goto err_cpumask;
-+	}
-+
-+	cpumask_copy(irq->mask, affinity);
-+	irq_set_affinity_and_hint(irq->irqn, irq->mask);
-+
-+	kref_init(&irq->refcount);
-+	irq->index = vecidx;
-+	err = xa_err(xa_store(&pool->irqs, irq->index, irq, GFP_KERNEL));
-+	if (err) {
-+		dev_err(zxdh_dev->device, "xa_store failed for irq %u: %d\n",
-+			irq->index, err);
-+		goto err_xa;
-+	}
-+
-+	return irq;
-+
-+err_xa:
-+	irq_update_affinity_hint(irq->irqn, NULL);
-+	free_cpumask_var(irq->mask);
-+err_cpumask:
-+	free_irq(irq->irqn, irq);
-+err_irqn:
-+	kfree(irq);
-+	return ERR_PTR(err);
-+}
-+
-+int zxdh_irq_attach_nb(struct zxdh_irq *irq, struct notifier_block *nb)
-+{
-+	int err;
-+
-+	if (!zxdh_irq_get(irq))
-+		return -ENOENT;
-+
-+	err = atomic_notifier_chain_register(&irq->nh, nb);
-+	if (err)
-+		zxdh_irq_put(irq);
-+
-+	return err;
-+}
-+
-+int zxdh_irq_detach_nb(struct zxdh_irq *irq, struct notifier_block *nb)
-+{
-+	int err;
-+
-+	err = atomic_notifier_chain_unregister(&irq->nh, nb);
-+	zxdh_irq_put(irq);
-+
-+	return err;
-+}
-+
-+/* Release one or more IRQs back to their pool. */
-+void zxdh_irqs_release_vectors(struct zxdh_irq **irqs, int nirqs)
-+{
-+	int i;
-+
-+	for (i = 0; i < nirqs; i++) {
-+		synchronize_irq(irqs[i]->irqn);
-+		zxdh_irq_put(irqs[i]);
-+	}
-+}
-+
-+static void zxdh_cpu_get(struct zxdh_irq_pool *pool, int cpu)
-+{
-+	pool->irqs_per_cpu[cpu]++;
-+}
-+
-+/* Pick the least loaded online CPU within @req_mask and account one
-+ * more IRQ on it.
-+ */
-+static int zxdh_cpu_get_least_loaded(struct zxdh_irq_pool *pool,
-+				     const struct cpumask *req_mask)
-+{
-+	int best_cpu = -1;
-+	int cpu;
-+
-+	for_each_cpu_and(cpu, req_mask, cpu_online_mask) {
-+		/* This CPU has no IRQs yet, no need to look further. */
-+		if (!pool->irqs_per_cpu[cpu]) {
-+			best_cpu = cpu;
-+			break;
-+		}
-+		if (best_cpu < 0)
-+			best_cpu = cpu;
-+		if (pool->irqs_per_cpu[cpu] < pool->irqs_per_cpu[best_cpu])
-+			best_cpu = cpu;
-+	}
-+
-+	if (best_cpu < 0) {
-+		dev_err(pool->dev->device,
-+			"no online CPU in affinity mask (%*pbl)\n",
-+			cpumask_pr_args(req_mask));
-+		best_cpu = cpumask_first(cpu_online_mask);
-+	}
-+	pool->irqs_per_cpu[best_cpu]++;
-+
-+	return best_cpu;
-+}
-+
-+/* Create a new IRQ from the pool and bind it to the requested mask. */
-+static struct zxdh_irq *zxdh_irq_pool_request_irq(struct zxdh_irq_pool *pool,
-+						  const struct cpumask *req_mask)
-+{
-+	const struct cpumask *affinity = req_mask;
-+	cpumask_var_t auto_mask;
-+	struct zxdh_irq *irq;
-+	u32 irq_index;
-+	int err;
-+
-+	if (!zalloc_cpumask_var(&auto_mask, GFP_KERNEL))
-+		return ERR_PTR(-ENOMEM);
-+
-+	err = xa_alloc(&pool->irqs, &irq_index, NULL, pool->xa_num_irqs,
-+		       GFP_KERNEL);
-+	if (err) {
-+		if (err == -EBUSY)
-+			err = -EUSERS;
-+		goto err_xa;
-+	}
-+
-+	if (cpumask_weight(req_mask) > 1) {
-+		/* Bind to the least loaded CPU of the request. */
-+		cpumask_set_cpu(zxdh_cpu_get_least_loaded(pool, req_mask),
-+				auto_mask);
-+		affinity = auto_mask;
-+	} else {
-+		zxdh_cpu_get(pool, cpumask_first(req_mask));
-+	}
-+
-+	irq = zxdh_irq_alloc(pool, irq_index, affinity);
-+	if (IS_ERR(irq))
-+		goto err_alloc;
-+
-+	free_cpumask_var(auto_mask);
-+
-+	return irq;
-+
-+err_alloc:
-+	/* Undo the per-CPU accounting done above. */
-+	zxdh_cpu_put(pool, cpumask_first(affinity));
-+	xa_erase(&pool->irqs, irq_index);
-+err_xa:
-+	free_cpumask_var(auto_mask);
-+	return err ? ERR_PTR(err) : irq;
-+}
-+
-+/* Look for the IRQ with the smallest refcount whose affinity mask is a
-+ * subset of the requested mask.
-+ */
-+static struct zxdh_irq *zxdh_irq_pool_find_least_loaded(struct zxdh_irq_pool *pool,
-+							const struct cpumask *req_mask)
-+{
-+	struct zxdh_irq *irq = NULL;
-+	struct zxdh_irq *iter;
-+	unsigned long index;
-+	int iter_refcount;
-+
-+	lockdep_assert_held(&pool->lock);
-+	xa_for_each_range(&pool->irqs, index, iter,
-+			  pool->xa_num_irqs.min, pool->xa_num_irqs.max) {
-+		iter_refcount = refcount_read(&iter->refcount.refcount);
-+
-+		/* Skip IRQs whose mask is not a subset of the request. */
-+		if (!cpumask_subset(iter->mask, req_mask))
-+			continue;
-+		/* IRQ below the minimum threshold found, take it. */
-+		if (iter_refcount < pool->min_threshold)
-+			return iter;
-+		if (!irq ||
-+		    iter_refcount < refcount_read(&irq->refcount.refcount))
-+			irq = iter;
-+	}
-+
-+	return irq;
-+}
-+
-+/* Request an IRQ for the given mask: share the least loaded matching
-+ * IRQ while it is below the pool minimum threshold, otherwise create a
-+ * new one. An existing IRQ is only shared again once the pool is
-+ * exhausted.
-+ */
-+static struct zxdh_irq *zxdh_irq_affinity_request(struct zxdh_irq_pool *pool,
-+						  const struct cpumask *req_mask)
-+{
-+	struct zxdh_irq *least_loaded_irq;
-+	struct zxdh_irq *new_irq;
-+
-+	mutex_lock(&pool->lock);
-+
-+	least_loaded_irq = zxdh_irq_pool_find_least_loaded(pool, req_mask);
-+	if (least_loaded_irq &&
-+	    refcount_read(&least_loaded_irq->refcount.refcount) < pool->min_threshold)
-+		goto out;
-+
-+	/* No IRQ below the minimum threshold, try to create a new one. */
-+	new_irq = zxdh_irq_pool_request_irq(pool, req_mask);
-+	if (IS_ERR(new_irq)) {
-+		if (!least_loaded_irq) {
-+			mutex_unlock(&pool->lock);
-+			return new_irq;
-+		}
-+		/* Could not create a new IRQ for the requested affinity,
-+		 * share the existing one.
-+		 */
-+		dev_warn(pool->dev->device,
-+			 "irq pool %s exhausted, sharing irqs\n",
-+			 pool->name);
-+		goto out;
-+	}
-+
-+	least_loaded_irq = new_irq;
-+	goto unlock;
-+
-+out:
-+	/* Holding pool->lock keeps the IRQ alive, so this cannot fail. */
-+	zxdh_irq_get(least_loaded_irq);
-+	if (refcount_read(&least_loaded_irq->refcount.refcount) > pool->max_threshold)
-+		dev_warn(pool->dev->device,
-+			 "irq %d overloaded, pool %s, %u EQs on this irq\n",
-+			 least_loaded_irq->irqn,
-+			 pool->name,
-+			 refcount_read(&least_loaded_irq->refcount.refcount) /
-+			 ZXDH_REFS_PER_EQ);
-+unlock:
-+	mutex_unlock(&pool->lock);
-+
-+	return least_loaded_irq;
-+}
-+
-+/* Request an IRQ from the pool, spread over the online CPUs. */
-+struct zxdh_irq *zxdh_get_irq_of_pool(struct zxdh_irq_pool *pool)
-+{
-+	cpumask_var_t req_mask;
-+	struct zxdh_irq *irq;
-+
-+	if (!zalloc_cpumask_var(&req_mask, GFP_KERNEL))
-+		return ERR_PTR(-ENOMEM);
-+	cpumask_copy(req_mask, cpu_online_mask);
-+
-+	irq = zxdh_irq_affinity_request(pool, req_mask);
-+
-+	free_cpumask_var(req_mask);
-+
-+	return irq;
-+}
-+
-+struct zxdh_irq_pool *zxdh_irq_pool_alloc(struct zxdh_core_dev *zxdh_dev,
-+					  int start, int size, const char *name,
-+					  u32 min_threshold, u32 max_threshold)
-+{
-+	struct zxdh_irq_pool *pool;
-+	u16 *irqs_per_cpu;
-+
-+	irqs_per_cpu = kcalloc(nr_cpu_ids, sizeof(*irqs_per_cpu), GFP_KERNEL);
-+	if (!irqs_per_cpu)
-+		return ERR_PTR(-ENOMEM);
-+
-+	pool = kvzalloc_obj(*pool, GFP_KERNEL);
-+	if (!pool) {
-+		kfree(irqs_per_cpu);
-+		return ERR_PTR(-ENOMEM);
-+	}
-+
-+	pool->dev = zxdh_dev;
-+	pool->irqs_per_cpu = irqs_per_cpu;
-+	mutex_init(&pool->lock);
-+	xa_init_flags(&pool->irqs, XA_FLAGS_ALLOC);
-+	pool->xa_num_irqs.min = start;
-+	pool->xa_num_irqs.max = start + size - 1;
-+	strscpy(pool->name, name, sizeof(pool->name));
-+
-+	/* Thresholds are expressed in queue references, two per queue. */
-+	pool->min_threshold = min_threshold * ZXDH_REFS_PER_EQ;
-+	pool->max_threshold = max_threshold * ZXDH_REFS_PER_EQ;
-+
-+	return pool;
-+}
-+
-+void zxdh_irq_pool_free(struct zxdh_irq_pool *pool)
-+{
-+	u32 cpu;
-+
-+	WARN_ON_ONCE(!xa_empty(&pool->irqs));
-+	xa_destroy(&pool->irqs);
-+	mutex_destroy(&pool->lock);
-+
-+	if (pool->irqs_per_cpu) {
-+		for_each_online_cpu(cpu)
-+			WARN_ON(pool->irqs_per_cpu[cpu]);
-+		kfree(pool->irqs_per_cpu);
-+	}
-+
-+	kvfree(pool);
-+}
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_irq.h b/drivers/net/ethernet/zte/dinghai/zxdh_irq.h
-new file mode 100644
-index 000000000000..fa8da8a036b7
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_irq.h
-@@ -0,0 +1,77 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * ZTE DingHai Ethernet driver - IRQ pool management
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ */
-+
-+#ifndef __ZXDH_IRQ_H__
-+#define __ZXDH_IRQ_H__
-+
-+#include <linux/cpumask.h>
-+#include <linux/kref.h>
-+#include <linux/mutex.h>
-+#include <linux/notifier.h>
-+#include <linux/types.h>
-+#include <linux/xarray.h>
-+
-+struct zxdh_core_dev;
-+
-+/* Number of MSI-X vectors per purpose. The layout of the vector space
-+ * is a hardware interface:
-+ *   [0, 8)    async event queues
-+ *   [8, 14)   reserved for RDMA (unused for now)
-+ *   [14, 78)  vq rx/tx queue pairs
-+ */
-+#define ZXDH_ASYNC_CHANNELS_NUM		8
-+#define ZXDH_RDMA_CHANNELS_NUM		6
-+#define ZXDH_VQS_CHANNELS_NUM		64
-+
-+/* VFs expose a smaller table: async [0, 6), RDMA [6, 12), vq [12, 20). */
-+#define ZXDH_VF_ASYNC_CHANNELS_NUM	6
-+#define ZXDH_VF_VQS_CHANNELS_NUM	8
-+
-+#define ZXDH_MAX_IRQ_NAME	100
-+#define ZXDH_MAX_POOL_NAME	16
-+#define ZXDH_REFS_PER_EQ	2
-+
-+/* Reference counted interrupt. Event queues share an IRQ through the
-+ * notifier chain, which is fired from hard IRQ context.
-+ */
-+struct zxdh_irq {
-+	struct atomic_notifier_head nh;
-+	cpumask_var_t mask;		/* interrupt affinity */
-+	char name[ZXDH_MAX_IRQ_NAME];
-+	struct zxdh_irq_pool *pool;
-+	u32 index;			/* vector index */
-+	int irqn;			/* Linux IRQ number */
-+	struct kref refcount;
-+};
-+
-+/* Pool of vectors dedicated to one purpose, identified by the
-+ * [xa_num_irqs.min, xa_num_irqs.max] vector range.
-+ */
-+struct zxdh_irq_pool {
-+	char name[ZXDH_MAX_POOL_NAME];
-+	struct xa_limit xa_num_irqs;
-+	struct mutex lock;		/* protects every field of this pool */
-+	struct xarray irqs;
-+	u32 min_threshold;		/* in queue references */
-+	u32 max_threshold;		/* in queue references */
-+	u16 *irqs_per_cpu;		/* number of IRQs bound per CPU */
-+	struct zxdh_core_dev *dev;
-+};
-+
-+struct zxdh_irq_table {
-+	void *priv;
-+};
-+
-+struct zxdh_irq *zxdh_get_irq_of_pool(struct zxdh_irq_pool *pool);
-+int zxdh_irq_attach_nb(struct zxdh_irq *irq, struct notifier_block *nb);
-+int zxdh_irq_detach_nb(struct zxdh_irq *irq, struct notifier_block *nb);
-+void zxdh_irqs_release_vectors(struct zxdh_irq **irqs, int nirqs);
-+struct zxdh_irq_pool *zxdh_irq_pool_alloc(struct zxdh_core_dev *zxdh_dev,
-+					  int start, int size, const char *name,
-+					  u32 min_threshold, u32 max_threshold);
-+void zxdh_irq_pool_free(struct zxdh_irq_pool *pool);
-+
-+#endif /* __ZXDH_IRQ_H__ */
 -- 
-2.27.0
+Best Regards,
+Anvesh
+
