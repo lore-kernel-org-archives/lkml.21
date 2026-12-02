@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796220524;
-	b=eZQLcn5vC2JqdEBDTbhAgE85dhx7JdzdgusjmCZsQEDdXG28WeoxFBRFJFEnGnp+SykV
-	 PoILIctbRp/5+K6vuelncIp4IdnkZVhuDWetHifUhID9hBTfsSFBMdFOVXpAeApGvK4GJ
-	 7YQA+TDCD2szMzcKYXIx25Nx3gk4CjVBbjq++QtWSryb6Y6gW11ELQW6PYuRjhD6AgQrQ
-	 V2lbpjC1+gjfYolMGK6a7wINa1snxRA5jLWHIjiR94yPX95M5l1Nojz2G6wBZ1MObNWxN
-	 +V6nY8/TOvm4oEX9kYzny8V2se6vJ4ezRBSteySNC6Xv+Jx6Isc1oUHIf7pa5959Fsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=I0lBKW8t0iWSdlfUnTY4rl00oCC8NcIyVleDD6voqm/fe2YMnitoqEDCowE11I2jBy1W
+	 RC4+92BfiQTH25KplnxLZ0v2YXFmqeEyPVHmLo2UgoQTqCZus0JrofVYHVA7s8F8llSSk
+	 AClpqrz/Pp64Lx9oRkHBmcSCRyRMEn85g1kQPEchlAoKukjRLXaf28xnpTSfRPUv1+UxV
+	 /SvxoHcYj4dgBnJcDHk5feV4/TTlTQ8/Ig++nuxpLKMVjIkZdgXM2LujAJXFE+xhFuFbp
+	 JYgLsvtRuTTGN2YNLtblpwJEvSM9a6pOM/m337JhQTU3zk0wIY9EN4ZhoYB71CNoT2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796220524;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
-	b=U7iDAwsq0KHReXLHP1kYq/I+Z67r4U+DnEGFx8gANuKIfMWfr0t653XQyYa4oT2gNB7I
-	 nkJMuxyMNYcchsqmQkoGxpUf0nO5fAXrX/9SBDI2Gk5UFFWfs2p20XCCpT7Dhf51DZjOA
-	 QlDX6C3SOkWC7hPHi2HBfkkX0UdfRaAIu/9UGreyGvxdyQV4pIwZTwzkEASd2tkJrWMab
-	 1h+5LJ2+8MjC9Uq0PvhT8hWl537PZ6Y7xMR6/krde29UkIWh7n2VZ9ZnxHF+eX2Dd6APd
-	 SDJsMQA9ObdR20R5+CPD0JjWzvGMYrXvmRZo2HsAJRaCDdjVhfuUgjQdTFFH06w/kEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Ok4k9iMv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011055.outbound.protection.outlook.com [52.101.70.55])
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=i1o8tII8BNh0oMay/zvFYr3/kMDcMpfCN3nctiNG6sw=;
+	b=O4NvcSzEttn92Ptxjrtjziyt5LPMyXMuMmSoBQUk7l5OyBhG/dF7n8lHmW6TNhd1UBb5
+	 gs8GanopFggCD6IiOsrH1KhQEIWzjRol4tKSXcD3+XbIwBU6Kcd5udytWTJZHIFODg/rK
+	 36TC3MbqiI9O4N72I+LANykmZyAH01NYWOb3MrKcpUsvoigD2jZ30eEByeAIvmaKpsr+8
+	 yohmMi2jnsB2qVprGAPaiUEpjoDbDAExcUU1MZaq+t3yL5RtM/1PB6Wr71YhV9lLIPvJz
+	 n/BuECD/5DXLP1K48pi9eO48vYOxx/FYiBwU3RKh9l3jfi1DKzugA55Q8BOL8nVuTHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o5oQSekj;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC7F606A683;
-	Wed,  2 Dec 2026 14:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC7F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85D2606A687
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85D2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Ok4k9iMv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IEk9xXZ9cjD/VrQyYhcw1+9i9KodmWNp8SjL26xzRbNIX5UeP3fD3CbF8EfHq5P/NNlvTU+GSk9N6LAhz5510L0k4AusYyE405RK/2C1ckrTjjHnuIB0e1N5bfK0zV5zfSW9wJNf+EWiD8TJcwxYTCcdn3gtYa54NzZjwmno6RRwp/lHYs2HLwJN7NH8v2fIZvxaL6lzCJrJYLKH7i2krnNt9glYVMNEupZsY5QDM4eJp7ZycnIfTAUBkBiKtaCe0906GhgW8x9RRWVtOiZ5AlDHjxrXOkipoMv9/9MqDaoHnVkbBrENEN5GdACqm3WnQ7PPirA0dUJ4V80tjU/qZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
- b=b6AVFghsZDwsoLavxS9m88vQIUqj8KtUZDInSuQpAAn+K02rutCfI6etPU7aZIAsrnJdoEfMzKcbAHiEMlxPuz4Eq5Ga94BL18Vls4nuwqsLD0DO4ib1GdEpC8I7ybsNnLdJlqbTv3X5CdsKmawBqqi3Sc/6njMvBXh8jjN4phyvkqHSQh6ZhlN++A8rJOhKMJiretHy6buZffZiF37whfeqHkRuCB/lKYT7Tmpm/sVydtEMKQlbpNJQDl1gupPP0aQUP42WtXfsd3TQo/AtxbYs0S4zlzvyb2jcZJ2YeQ7p9OMuYNcOyH91QxvTfkTWPHsNCDatwc7/Ujw+llMu4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
- b=Ok4k9iMvqBYyX9ddU+tG5BRYJbUm1zELN4huAkZRslc3o2sweBxzvGUieLQRQ/BcQCjQelol6t81yZkWn36jdbvaGuGKPxhkWMxq3zPP909RMb2We3xVgsS0qK9I5rOLJdOwNdF3eXbJN5Sy0VAE8Wh6UvSfY54hqUIcTS5iVIfM7eH5XEPKf5IT+JsqReIswsjdxcxotI04BaIZ/UgRNd7BvleVS1HWiITO5QlafyxrGOil5nQZNb+loS3s+mLL1/OlxTWU8n6nZw33eBcvl2O+ESn0jClSglPKyz9MbCSYcc5aRjUxeATpt60h7JNX/kRnGuvUjfHgxiCdi1dzqw==
-Received: from LN2PEPF0002025F.GBRP265.PROD.OUTLOOK.COM (2603:10a6:608:1::569)
- by GV2PR10MB6574.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:b5::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 14:08:39 +0000
-Received: from ZR1PEPF0000E6B3.eurprd05.prod.outlook.com (2603:10a6:918::15a)
- by LN2PEPF0002025F.outlook.office365.com (2603:10a6:608:1::569) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.688.10 via Frontend Transport; Wed, 2 Dec 2026 14:08:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- ZR1PEPF0000E6B3.mail.protection.outlook.com (10.167.241.90) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:08:39 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:09:45 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:08:38 +0100
-Message-ID: <08505260-64d9-439a-bcf9-c673f45a2587@foss.st.com>
-Date: Wed, 2 Dec 2026 15:08:36 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o5oQSekj
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 500F6C01334;
+	Wed,  2 Dec 2026 14:08:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5258B6075F;
+	Wed,  2 Dec 2026 14:08:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA1B811EA19F1;
+	Wed, 02 Dec 2026 15:08:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796220520; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=i1o8tII8BNh0oMay/zvFYr3/kMDcMpfCN3nctiNG6sw=;
+	b=o5oQSekjHyI/t21LKCaZuiqbKFGPKojsmEN+S8XvscL2u/G/2ytwk4UXPnyLfCpDTvUb5f
+	3umpLE8/fiJNthnRyQtSjNk/ey26KaJ7aI547uotiednpAycH+sGl4q4PpFPxDIazCRBsF
+	19/R/Z2g/lJ1jzTL+rJdTQFoc1tpowDKvjCerQse8wQdICi37E29Gj/r3bzVXo7/KBDjTh
+	Wh2sp85yzQJNAwqaO8LqwsQUfwNfUL5Nv0tHTA3jU/SPgufdbfgh90PQ9X0Ro0Rqxsqpwz
+	99qaEc7fbqxMOnb9w5bn35oNDOR4AOqSdHtBXFjQfE+k7LL2YejyprqgATEbgA==
+From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Date: Wed, 02 Dec 2026 15:08:09 +0100
+Subject: [PATCH net-next 2/8] net: pse-pd: Add helpers to convert between
+ mW and uA
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,95 +64,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp
- for REQ2ACK
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Christophe Kerello
-	<christophe.kerello@foss.st.com>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <stable@vger.kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <7fe1628eee5eebf1cd584af822dfd423aadd2083.1796203994.git.lee@kernel.org>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <7fe1628eee5eebf1cd584af822dfd423aadd2083.1796203994.git.lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B3:EE_|GV2PR10MB6574:EE_
-X-MS-Office365-Filtering-Correlation-Id: d83e6d3d-ece6-4638-c699-08df507dc375
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	32bRcJMp3M1zZ3FO3Irn8mK8/JGJzlekhrrP2I0S6qKbjHmJEZ+sAI41OzhGVkeYhXTnv6xr+A6lOR/tCfvYqaDk+cGCtv5smeYY0qqKu7LobHXwRZMj47nEQpoFH2rkXA69zXrDhLOnVOFDo/Yr6cP45WcicmeAcnBg1dHZetsgFqBCaKeYZwHJlvvr3wywqNCLG5LniZcqY19PXiUKiRpam55EWv4IV+/9I52AQTwDlD8lKOiwyCKY7VOGPump95YOz8QJRfu68nTIqcWJI2ZGLJPQaEU+KguuzIU5eGGSnsGMSiHVYbHKA0TqebmrtQEl87FVABGBpQUgCQBuwb1egpqmprpj2Wbd95SByQMWV/sz1V4/pStKl5Jxuiy1lcZFAnOK/7/w3nMYC+yKZqNhvB4RiC355/55WvfqDV9pam5YyxcQc/bs78t7M5qqvI64RdhV4m67UOtdRzjaVQXc3s8FHW2s5Zhfel5Y5wGjhYLkm5M9oMd0mqJHI9j3kLuxam8kNcqLDLbSeCyEeMz0E2dF2C74Jid8CwgK7hKfw1thEbrI9zRC+saqJgiR2PhRfZLPjn7hb2sZ2gkrN+DJRIgWfAkfaqQUNNwdLaKSjevo4ryU05DFWdSD3pG0urMHQh8NcQFAtiTGWPYpEA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7JI3qj1jzm+ouGc5PYVCtQk6T21C3cPfJdM42yDiMMj5XEWybXpck94P68bWQJyrGRWkcZhSGV3H1jSAg6mUShcSpGjIFelWdCJx6Nz53E8YdhhPUwhtDIgn0G/eCNcy383p5+KlXYaA2HU9rv6SXrhytxOHHgpbN6u09BmRy5Tt/AHQ61EL3ciDyJQpj00DwyfRtLovBb+8yo7hdnYi6+mVvFYUPZm2Upu1V0Mncbavl0zk5o+zh9A566LDdCrUTaZw9QWDCtz+38MSeFThKGOcoybIkUq3CYPASA6canWLwKavHEQUnrAPn0skE9vSoyaWfrqWatuRmol/5mhNCREfeQkyjPB+OoWF5q+pSdMfcLFDTLo+9/agJ7Q1IsWPRf+x3fQGMY72YSGsVb+7f8Vx5L1Mo8+R4vlRs+Nh1MdKbsMqz/pNIkhio31bTi7B
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:08:39.0010
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d83e6d3d-ece6-4638-c699-08df507dc375
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	ZR1PEPF0000E6B3.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6574
+Message-Id: <20261202-feat_tps23861-v1-2-7d8320369817@bootlin.com>
+References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+In-Reply-To: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+To: Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
+ devicetree@vger.kernel.org, 
+ "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
+The conversion between power in mW and current in uA for a given
+voltage in uV is done several times in the PSE core and drivers.
 
+Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+conversion code.
 
-On 12/2/26 10:33, Lee Jones wrote:
-> stm32_omm_configure() applies FIELD_PREP(CR_REQ2ACK_MASK, req2ack)
-> twice in succession.  The first call shifts the value into bits 23:16
-> leaving bits 7:0 zero, so the second FIELD_PREP() always masks and
-> writes zero into OMM_CR.  In addition, CR_REQ2ACK_MASK is an 8-bit
-> field (maximum value 255), so clamping req2ack to 256 overflows the
-> field mask.
-> 
-> Drop the redundant FIELD_PREP() call and clamp req2ack against
-> FIELD_MAX(CR_REQ2ACK_MASK).
-> 
-> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> Closes: https://sashiko.dev/#/bug/linux-92be9e12-b6dd-44b3-8d8a-00635a3c1527
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/memory/stm32_omm.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> index 5ff63870421f..588e67bb1cc9 100644
-> --- a/drivers/memory/stm32_omm.c
-> +++ b/drivers/memory/stm32_omm.c
-> @@ -240,12 +240,10 @@ static int stm32_omm_configure(struct device *dev)
->  			if (!ret && req2ack) {
->  				req2ack = DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1;
->  
-> -				if (req2ack > 256)
-> -					req2ack = 256;
-> +				if (req2ack > FIELD_MAX(CR_REQ2ACK_MASK))
-> +					req2ack = FIELD_MAX(CR_REQ2ACK_MASK);
->  			}
->  
-> -			req2ack = FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
-> -
->  			omm->cr &= ~CR_REQ2ACK_MASK;
->  			omm->cr |= FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
->  
-Hi Lee
+Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+---
+ drivers/net/pse-pd/pse_core.c | 28 ++++++----------------------
+ include/linux/pse-pd/pse.h    | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 22 deletions(-)
 
-Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+index 0477cf6787bd3..8643ee53ef344 100644
+--- a/drivers/net/pse-pd/pse_core.c
++++ b/drivers/net/pse-pd/pse_core.c
+@@ -763,8 +763,7 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+ {
+ 	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
+ 	const struct pse_controller_ops *ops;
+-	int id, uV, mW, ret;
+-	s64 tmp_64;
++	int id, mW, ret;
+ 
+ 	ops = pcdev->ops;
+ 	id = rdev_get_id(rdev);
+@@ -785,12 +784,8 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+ 	}
+ 	if (ret < 0)
+ 		goto out;
+-	uV = ret;
+ 
+-	tmp_64 = mW;
+-	tmp_64 *= 1000000000ull;
+-	/* uA = mW * 1000000000 / uV */
+-	ret = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++	ret = pse_to_uA(mW, ret);
+ 
+ out:
+ 	mutex_unlock(&pcdev->lock);
+@@ -802,8 +797,7 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
+ {
+ 	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
+ 	const struct pse_controller_ops *ops;
+-	int id, mW, ret;
+-	s64 tmp_64;
++	int id, ret;
+ 
+ 	ops = pcdev->ops;
+ 	if (!ops->pi_set_pw_limit || !ops->pi_get_voltage)
+@@ -823,11 +817,7 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
+ 	if (ret < 0)
+ 		goto out;
+ 
+-	tmp_64 = ret;
+-	tmp_64 *= max_uA;
+-	/* mW = uA * uV / 1000000000 */
+-	mW = DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
+-	ret = ops->pi_set_pw_limit(pcdev, id, mW);
++	ret = ops->pi_set_pw_limit(pcdev, id, pse_to_mW(max_uA, ret));
+ out:
+ 	mutex_unlock(&pcdev->lock);
+ 
+@@ -1961,9 +1951,8 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+ 			     struct netlink_ext_ack *extack,
+ 			     const unsigned int pw_limit)
+ {
+-	int uV, uA, ret, previous_pw_allocated = 0;
++	int uA, ret, previous_pw_allocated = 0;
+ 	bool updated;
+-	s64 tmp_64;
+ 
+ 	if (pw_limit > MAX_PI_PW)
+ 		return -ERANGE;
+@@ -1979,12 +1968,7 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+ 			       "Error reading PSE voltage");
+ 		return ret;
+ 	}
+-	uV = ret;
+-
+-	tmp_64 = pw_limit;
+-	tmp_64 *= 1000000000ull;
+-	/* uA = mW * 1000000000 / uV */
+-	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++	uA = pse_to_uA(pw_limit, ret);
+ 
+ 	/* Update power budget only in software power control case and
+ 	 * if the PI is enabled and has a PD detected.
+diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
+index 17738ffcd224f..ea3743284f795 100644
+--- a/include/linux/pse-pd/pse.h
++++ b/include/linux/pse-pd/pse.h
+@@ -342,6 +342,40 @@ enum pse_budget_eval_strategies {
+ 	PSE_BUDGET_EVAL_STRAT_DYNAMIC	= 1 << 2,
+ };
+ 
++/**
++ * pse_to_mW - Convert current and voltage to power in milliwatts
++ * @uA: current in microamps
++ * @uV: voltage in microvolts
++ *
++ * Return: the power in mW
++ */
++static inline int pse_to_mW(int uA, int uV)
++{
++	s64 tmp_64;
++
++	tmp_64 = uA;
++	tmp_64 *= uV;
++	/* mW = uA * uV / 1000000000 */
++	return DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
++}
++
++/**
++ * pse_to_uA - Convert power and voltage to current in microamps
++ * @mW: power in milliwatts
++ * @uV: voltage in microvolts
++ *
++ * Return: the current in uA
++ */
++static inline int pse_to_uA(int mW, int uV)
++{
++	s64 tmp_64;
++
++	tmp_64 = mW;
++	tmp_64 *= 1000000000ull;
++	/* uA = mW * 1000000000 / uV */
++	return DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
++}
++
+ #if IS_ENABLED(CONFIG_PSE_CONTROLLER)
+ int pse_controller_register(struct pse_controller_dev *pcdev);
+ void pse_controller_unregister(struct pse_controller_dev *pcdev);
 
-Thanks
-Patrice
+-- 
+2.43.0
+
