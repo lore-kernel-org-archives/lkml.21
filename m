@@ -1,81 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215061;
-	b=nFUoamCpTJnFqa34rW1ayDrr0aHKPLMgQDmqBKBKl46z8X8lT/5NRen4VdvPB7gr2R1j
-	 qv0F/ynExHqTaTvmuDMulDwOhoNvE6mV2rKhzVuagNY7oil6ryHdyKY6mXulArTueLPXm
-	 fjD3CwM3U0EBaX7Bkjwlkjw2fyLbqHxyxUxaA35FN7nTvqMt0MLMG/enHv41p5g0RCWXx
-	 XhNIug9Q256BoZT/V4X5OUlD3Z1l0Cm9fpKo97RGw/O/76oHtVJbKi2CjPYLhvBaIlc0Z
-	 nVbDrmW+pOIJx+XGrC9YvWBGxgCbIWleqhy3zRyvbMy3y1KZcpYh4yP6eoBR5YhIOoQ==
+	t=1796215067;
+	b=KtF1a8Ry6kPcJwfRQuv6X9kt+2DzLfa67k1TifPeoPt6+NmlYH/vyCKEoBFIeTJKRC6f
+	 rb9h+tQRf9PPUbD6zQJHU8HNVZMXOL4YYRvUvnVFPDq3+gZTPLhL3JrVRqo9vALsz13AI
+	 rLYsQ/UD0njMojyZKSYa+IetEnF1kWCnW7mwpdrRaYaZ2pj3lrx1Ah4Ad5ZRGkDJVrblM
+	 KGLNkDE9fUOf/K2gvzIVrNqDQ6qFgdO3E2ibcDzLnydLKpwHg2bObrj0u76De2hny/SPV
+	 t4QJvArcQdnRepLqLlPLIVumC+10nMUSciZfyMSK03G7eg7ivAWXMwDv0m6S3EmJkdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215061;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=Keh4kQgWF6KCXfEc2ob3sZTKlCaJlxrDImk9U3JCVHY=;
-	b=BcMWOAksZ94WwujOG6BA9S+nY99dLdAC1v3U7DbynRxglkK7/+7zFDTNBHZPFAIcP4WQ
-	 hJXIYQUk4abDLT0TA+6+IeuwniGRZh8ByPAWCIHu+UI76+8BzHx16f5/ojmQmhY75fk/P
-	 uOciNuD8iyad2U1JF2P+rwTwowXlVUU7wGKxIHGntNiqQf/GP03t77EmnAx8n2wahkj36
-	 hmqxXeM0pez+foltME93167uwuBFaQ3KnEpT1KwTOgMZG9EBCCi1k6aVTV+ymI3PE7+KD
-	 BsvAWKaaa7e70DxBhBZ/nGTth0d6XABpu/T4HVPawdMD//n+4wfQAl9uq/wzZhR2JXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215067;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=;
+	b=vvcThOTHrDoHzl8KHfmt/xJgp9Y8uw9yd2ucCpXlzVAXRb7+oQTJLvxPEf3x1xVCjgK0
+	 kQP2To9bnzRcf03mDrQVootxJ0p2FIvw0v3F7xgSTshgl0Y4zUO+/+M6h5SbzyB1djvOV
+	 /oJDBopdPAReeqK3wGfLk+mIdz90+VPSp7ne+y4HencEp3MBLsLHL4/NTKRh1GZGZ7Afi
+	 kNy/rqZZenBA6POL4nr4vWttSpQgNGA6rxL/+FjwexEO4djsEgXEOBL0755xni2bNxM8f
+	 hCAyQUCoLOfQ0Fk9nhb5bzDn+jlCllhxVe1upGu5Y94zcIvcJR5JFdeqFrIbhq/jBAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="mw/9yUdU";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=flygoat.com;
+	spf=pass smtp.mailfrom=flygoat.com;
+	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7;
+	arc=none smtp.remote-ip=103.168.172.152
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8EB606A32A;
-	Wed,  2 Dec 2026 12:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C8EB606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A8E606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A8E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mw/9yUdU
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfcjF0KpGz8spL;
-	Wed, 02 Dec 2026 13:37:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796215057; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Keh4kQgWF6KCXfEc2ob3sZTKlCaJlxrDImk9U3JCVHY=;
-	b=mw/9yUdU4UpTDLpPFpGC8l2bL0rr3n2PnkgAwlmKzAKYd2mHwQE3yzG1YM1eBxc+xhFfrU
-	bb8ZBG6zAlR6laPoTgJvlmEMexqdihi5PINrLI3Zi3ZX3ou9IWAzuozLi5vEGFXzcahs1K
-	94cihEp4lFB6oG6ffbK7wkCZd8xvvtTvY8SDMsQRWN9G55FQcV6KYjIAuV1dc/SyjHyFN0
-	fVst0iUmQZ8YpfXDEYEkEtgHvTSUC4tVN2Cm2nCrvz0Oy7l07JheUaSwZr7oh9HxByV0TH
-	CfFSQ9/V5Dy9JotydJNNMr2pAgxtZAEBhfJ+k13WyOQpjK1hIW8A0gH5DL65Rw==
-Message-ID: <132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Wed, 02 Dec 2026 13:37:34 +0100
-In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	 <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm1 header.b=FeP6TH6m;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=nC8qyjn7
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 091D914000F6
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:37:45 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 07:37:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796215059;
+	 x=1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=
+	FeP6TH6mSdw9Vao7Fb2fXsTlsjLvtNW+ea2ZVWHX/vQZIVFWhI2VtU9y4nqpBM65
+	ukKDGrpHM89jkh2aZWkUBwQcA3wejDKTBO+7/n1VW1rFDFTLOkaB6wYHopJfbWIB
+	/zwGcxjKmP/+g35C88rQ54W/cAjdw/ETLtDswLvt7IyNjgpA9UaZfC3eTLWu74RJ
+	Oaen6fEjEvkjiCnqP4ZdsBdaTsBv3af27uWohHoFk19KIz2EgK4g+CIatN/tvikY
+	dA0qvqdupcBBj23lNAR/CBWNZleKxIHYGSz+2QfJuuJyr60cDBYoNIsTV4OSKBpc
+	p/BEhVdsRvq49JdYT6lo5w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796215059; x=
+	1796301459; bh=PUD83f2XttBrtXSdnorWWckogWhOKTEArquvqO850wU=; b=n
+	C8qyjn7IMMaqpKasaoAkFjaAidamjzq0IKcDs+wj4PJ5GURZXxwbQy3DKM34f6VQ
+	ByeVy0NaqHQo2qmdIV1KAQ4+me8ISa9K+tj0jmdM7dz5JPc7SrpsIlF69Gz0dRvb
+	ThcncmiXdnG5uN+idmkFqu1vJkjqEVniJo00g5xiqSGobidUuyvsx2fN9RS8f69v
+	58VLboUorBF/IRYPTFmJPdIDPJp9wimgh83YjVST8bcLs9X8I3NLoubVuEF5HgaG
+	FnI0+Xacb5oeiJcmQCZsbg3+y4HLqWyW6UYPxATUA6lRtrguGDtAztWuA/lPE2xc
+	3xXwVWOXKZTpZNFGVKNeQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flygoat.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796215059; d=flygoat.com;
+	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:tZGKRwCUQ0iZ+SEELjfkgq370pVgGEjV+ja/6QMOX+WMp8O
+	4zskGNnuw5F4PCgXcdS42RPONF9KgNnHsr2E40KkH5mVXvgx02lXYmQhoeKoXLP+
+	q/S5r+VmnqeeuJnLNF7ODkZC47N9Exoy2ipCrxd1iNy/tG9CtnogxsW8JjLA/RWJ
+	xCFOOXNCJiLJu7OT47ro/2zyCyK6hMu2k6BydUIEBitiz6VMr4cylDO7w6Qg/PXJ
+	NSDfqeozyJ58R63fWaDJbXMgRx7S7xsVVh97dNm+/hRtuHb7dm390cWIBShDz4Y1
+	yMfEbfK2KiZYLDPEMQUtm3YtlW/ef7xyB0SSHtA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:TuMA72abL+UiZ+q+J8256pRArhSv6JH+Bk+YhT2D0hg=:yYJTw17BPwEgAURcUNWf2cyWinT2lQM4w1XEZpZJlZo=;
+X-ME-Sender: <xms:CxEQa0glRXnUnZQRU54Y4B_95xVB3ouIIWRlvLow61GumvYwSAjmlw>
+    <xme:CxEQa31j3muLktIlKEGlHlo9dl8M8hfchDu1mmzLAK8TcGbKfHM0x0Kzz6HCVQtPH
+    LufPsbNa41OxBCSjCl3c0HGVmdH_lmRGk-dG34wLC17DxXMxCpSvvn0>
+X-ME-Proxy-Cause: dmFkZTEbQr+OtH6Zig2EbpubS5BaUePfsv6czcsC/WFVhYncdjGe4CTYc0Pbhq8YsSBS2x
+    /WVp4U79kPxTTewmw7kZ52loXEWLfNSqqDKQBssGLyXZCpKDcKMcCMT5XJxfuOWgBKW+pQ
+    ZOQ5Krrl9TxwB+bwTlS28ViTSS0IUznbU45tXoRhz1KIGkUnh1H9YvL8HeuVpK418lt5/P
+    fjpCM52SfUzYGbQ2O/0q06kBQlCvnIjC9mtL6/ZUrpuQ6vTFMKY1AetMJySfcF5Mh41/EX
+    0m2yjnhixtZFioEkofEdSUHBMn/7pewyUnNhrtHKT9ql6Lv3eGo+wScsUUXU1cUnMO1UAx
+    SAJdLohV9OTnkYT/SZv5BQ3qdEUga9BJoysKEptGDLyQKyYW4q9/Ggg93CTegj+IjT9JTX
+    s7zBYYtt7QNoHmaTDm2XXk1G6PZouK/+fI5NEHqtB2f3sAwL0hnb7y4CC+e6xZwYHEkCoq
+    r7w0c3ZaWeqEjEV3ottrC0reymAT3PrDOB6UItha4NwQsHdV6PtsqDCTx/jm1l0Q0FOV4d
+    CG0M3dWUdCQ1p8iF+TLBPRNrFdNvkpQGu2G1dkJsPFtAU41dXypJoc1NPoQZTbWk0TcH0Q
+    EvfxxL3tw9c+2qLK24aR1Atp1ei0OEshS031Dy65gWlrv3zUw2I5YI9c5bUA
+X-ME-Proxy: <xmx:DhEQa3GQ7J9q2YRukc4N0iqK7LFhI61fEq0d2UrjKzxvQHp9jkqo7w>
+    <xmx:DhEQa9Gh02QMv8Tm6BpgU9T2nAd45qV_O8w3hJ3tM9N1CZbsAwq28A>
+    <xmx:DhEQa33LyMZ3BILvG6m5H5Ue-eZ1ayq_-PrBCZ4LxSxUzci8nOAT3g>
+    <xmx:DhEQa3eJp2l0K2xW9UtlNfaELEAO21cS5dp4zWPGjkKQ5j1qz0d9ng>
+    <xmx:ExEQa1ocoqCCWxZBvd2AaB4fRhQLMh09bD_PYg-zP62yn5m6My-PSxjf>
+Feedback-ID: ifd894703:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 95EAC2F8005B; Wed,  2 Dec 2026 07:37:31 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,96 +115,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: mj3fceyn1irhqp4ub1ce9xbtciktbq75
-X-MBO-RS-ID: 1367a62cab68618b21f
-
-Yo Boris,
-
-On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> All dependencies get added through drm_sched_job_add_dependency() or
-> variants that call drm_sched_job_add_dependency() internally. At this
-> point, the job is already attached an entity, and we can do the
-
-typo, attached *to* an entity
-
-[=E2=80=A6]
-
-> =C2=A0	}
-> diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm=
-/scheduler/sched_internal.h
-> index 32d3ddb820be..b7afed36b915 100644
-> --- a/drivers/gpu/drm/scheduler/sched_internal.h
-> +++ b/drivers/gpu/drm/scheduler/sched_internal.h
-
-Personally, I'm not a huge fan of code in headers anymore since it
-makes finding things more bothersome than when it'd be concentrated in
-sched_entity.c; but I'm not sure whether the kernel has a policy on
-that.
-
-> @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity *e=
-ntity)
-> =C2=A0	return true;
-> =C2=A0}
-> =C2=A0
-> +/**
-> + * drm_sched_entity_can_skip_dependency() - Check if a dependency can be=
- skipped.
-> + * @entity: entity the dependency will be waited on
-
-This reads confusing.
-
-"entity for whose job the dependency will be set"?
-
-> + * @fence: fence representing the dependency
-
-Maybe call it dependency, or dep_fence?
-
-> + *
-> + * Returns true if the dependency can be skipped, false if it can't.
-
-nit: Official kernel doc style says that the return statement should be
-marked with "Return: "
-
-> + */
-> +static inline bool
-> +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
-> +				=C2=A0=C2=A0=C2=A0=C2=A0 struct dma_fence *fence)
-> +{
-> +	/*
-> +	 * Fence is a scheduled/finished fence from a job
-> +	 * which belongs to the same entity, we can ignore
-> +	 * fences from ourself
-> +	 */
-
-nit:
-since you're already touching it, maybe wrapp the comment to 80 chars?
-
-> +	return fence->context =3D=3D entity->fence_context ||
-> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fence->context =3D=3D entity->fenc=
-e_context + 1;
-> +}
-> +
-> =C2=A0void drm_sched_entity_stats_release(struct kref *kref);
-> =C2=A0
-> =C2=A0/**
-> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/sch=
-eduler/sched_main.c
-> index 85a49e219837..5f123a5e39ff 100644
-> --- a/drivers/gpu/drm/scheduler/sched_main.c
-> +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_jo=
-b *job,
-> =C2=A0	if (!fence)
-> =C2=A0		return 0;
-> =C2=A0
-> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> +		dma_fence_put(fence);
-> +		return 0;
-> +	}
+X-ThreadId: AWZluF2aSLz-
+Date: Wed, 02 Dec 2026 12:37:11 +0000
+From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
+To: "Rong Zhang" <rongrong@oss.cipunited.com>,
+ "Kelvin Cheung" <keguang.zhang@gmail.com>,
+ "Wim Van Sebroeck" <wim@linux-watchdog.org>,
+ "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ "Huacai Chen" <chenhuacai@kernel.org>
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>,
+ "Icenowy Zheng" <uwu@icenowy.me>,
+ "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Conor Dooley" <conor@kernel.org>
+Message-Id: <b0541def-c5f0-4207-b0e5-8eef20e331ec@app.fastmail.com>
+In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+Subject: Re: [PATCH v4 0/7] MIPS: Loongson64: Add Loongson-7A watchdog support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
-But otherwise cool patch. Just the other day I had been wondering why
-we do that check so late currently.
 
+On Wed, 2 Dec 2026, at 11:19 AM, Rong Zhang wrote:
+> The Loongson-7A has a watchdog compatible with the one on Loongson
+> 2K0300. It uses an internal 50MHz clock source of the PCH, which is also
+> shared among other miscellaneous peripherals in the PCH.
+>
+> Add a 50MHz fixed-clock node with label "pch_misc_clk" to represent the
+> miscellaneous clock, and migrate existing miscellaneous peripherals
+> (namely, ls7a_uart*) to use it rather than clock-frequency.
+>
+> With that, add "loongson,ls7a-wdt" compatible to dt-bindings and the
+> corresponding watchdog node to ls7a-pch.dtsi. Afterward, enable
+> LOONGSON1_WDT in defconfig to make it work by default.
+>
+> Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+>
+> Since the series modifies ls7a-pch.dtsi here and there, it also fixes
+> the weird semi-dec-semi-hex style in ranges and reg properties and add
+> the missing #address-cells = <0> properties to interrupt-controller
+> nodes.
+>
+> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
 
-Philipp
+For the whole series:
+
+Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+
+Thanks a lot for your effort!
+
+[...]
+-- 
+- Jiaxun
