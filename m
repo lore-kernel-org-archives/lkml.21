@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194620;
-	b=gkQ/fUxV5r3MQGlI8bqtGibL49jeVdYj06g105LdH/zI9wRD8UIZ1Rg9kPQVr3nY2lbi
-	 d2tMrVjbTF+K1hGHDN+o1IH+2sQKtATneXDqyyOsQ5EOcUwLApztVwmBZvlrdvN+ACChW
-	 sdzgB6okfCqUfpSl0OfxTo71vK0QZGE6ey3ZDHDs6iSBk6i6/JxKCjvdOQH0qrZG98ZMe
-	 gfFmdoa+9i4n2BXTlh7kmS7Ljhcchi+NVfxihZIy/E8iDWBIDZlwpkcaBOpXv3DLSExee
-	 R7D38L4LNZzt0hvKe8csqCHBb0/zikHQqW5XVzRi5bBBVC2VIJUWO8qrbJHclfjetqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194620;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=dJLc1SKde+89nBBSAWrlxwpM+SYyIMvh0KuxdRSHl40=;
-	b=vOO1GVcvpAQpvnXCwXMbQx4YnpnPsV5GI1ohw6Pr/n6Ehe3poJ6lcjh+Lbd2jLbqrcvM
-	 NKCt4BToUfsZGp0UM91xaJXhTk8ufm/aSaFetzF8rXUa/FVVNoPWpLxM8OXhk8Jo5RZB2
-	 oeVi141ZrLIrT0pNFdWH9NZJqyCHx2Mw7HLjdcE2UsCWQBX1q56oqzpnLhhnbmwiGDstV
-	 WIp54jQd1/DTSjxs7ysGfrii1DoGowZO2v1sSa5GtetARG3u96Ha1ONGf3cbP+8Bkl3lL
-	 lD0h4Lnp0uveVgBo7FKaxuHPkj2uJw6MtC81FPVq7fXZksnwd8LWiDHLvOq50a83CFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796194770;
+	b=e/qWkvgdfw2U3i9G8M1YgamY5tIRg6wMXX+54iRDuoGyavb4W+Ny/FlgnLioH3sw8lnD
+	 0vO0lLUsnoqbu1x/eq/pgItv4yyFs8z1nvGoXPIMTd/LMlFFUsaJk7ObCX5UbBt7pPQf7
+	 0hsQyDzJmZkrZ950xQ+5fmdEL4q2OzWkvBbSNVLaS0FY93Uh6EP9FfEAA1r/fVihgwURu
+	 TGZWt946zFHdHWZZVMG8RWpeviUyH4MosGrVFTMbVTdx+xzOOK2qdNkuGLODrFmSCpE8u
+	 n/dbat/zzgxyTsLLZRilFx/dwTkZxlK1lAckcgmrnOT0LJ1PDy+5huzB2vEiwjkv0Fw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PiZYEGLUoAihW+QVCxHj8s0rIwucSIWBMbEzTLnhX9s=;
+	b=PDs5+cErC6H7YB8m/elLu6o3LwYkc6j0MhcYAeETSU0MdIkB8hTKWmZghodip7wQ1AgJ
+	 oobh8/HA/j7Km27TR9P1XX8M8djk6GcIjAM2eFqC6a6nBzlbjrDnZOGnUDUrAkGTlKSEo
+	 kp+5zDnvPlC7/mEfBeYFtFYw3wMz+iYNhcScpQMNqB1Ps//Nd2dbSFx/fGXavlDtWvthb
+	 mjYB45PjyQA4DnLf/3wil5lwDctWmP4m85t2P0FZCb7+ZbPHWctIlw+zbE+WUKLVM4OMt
+	 CaVDhhRvAfEAX+UpBAsd0jP6sJknu3s46ViU1RN4Ub5U0l/K0xOyAw1FTLmG9WldAaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QADF6emg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46669606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:57:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46669606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-847e2926d94so23126470a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:57:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D293606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D293606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QADF6emg
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1395778f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:59:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796194769; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cnPFLkJ1sXxKK0he3IHkxMvoereAcB6M88Auw+wJ9rzlY6nS4EVShcdD9wtOkDq1Nl
+         LTqy13xZ1mkciVxniL9MO4FVtUPCcLYvLHqWluQL2allSxUyeHPtzRRVCajXebvvqW/u
+         Zra55IVdGhxQKbBrLDyzeaammoUpz989KgHWXxEJaRDKdP6rnEqSPn+NdjKw+9FatbOX
+         CGeUoJUxmuHZm3biI5myOyiJs0560yM63jt8ExmXONebQD1knNcCsop7LeWUnCXYECIo
+         SbRD31hJWOM2xUt9zrUs9UtdbLkecHPXsYhU8eX6rKPQ88uzbh3MFm+3Ck++fTdlcWsr
+         IaZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PiZYEGLUoAihW+QVCxHj8s0rIwucSIWBMbEzTLnhX9s=;
+        fh=aU2Rm3+i6qMFCjHJkRKVu/Aoe0t1aGKgnk1UyDoERwY=;
+        b=dTkzXWGvk5QA9kH44uUXtgMSdMuP9bmLbIoqqTlAs+Z629ehwfzlYN3T/Vop1mjaaN
+         yshj3nVMmI0n2Rwf5m+Lv2omY+VZU9sA/tPA1jZudhGEIecYOOrA2qoA/CanRWVzFxmY
+         6opH7a36/U6XftOcWLI+MkBvbNBwhMQZRc89BVRw9os48+DaqNhpMPUNngKasUDdxiL2
+         oHsZN7dvw4NKkmXtJsG+vPBzjrhxv6pOS8ZmwbY9C8qbp53dccK+nI9S0sc/UFlHI3l7
+         ziaSAg0yKkEdDbBUuT+B5nA1ZzEoO4fgXTM8D9cazNx5KedHyKZaBD1aSI5P+9GTyMiP
+         /AUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796194769; x=1796799569; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PiZYEGLUoAihW+QVCxHj8s0rIwucSIWBMbEzTLnhX9s=;
+        b=QADF6emgTUYUl4x1SQjoVW2Hy0ySWejWcOajeMsPCK9bdPeE+s7cQaHer5i1dHE+6f
+         e/k5JIQtNmLv7cimKHhzcWeMVZcBkenkaw5J+dsxuhcViESYvHKjc7tDp2AV9y2BdH2l
+         ZpjI1EyBa1jHzBZrs+kiC9Lhv0pTUKh07zVakLiab9lqBKM3nRggWNgaR/waYPCxxunC
+         vKbvAF9wiPJ8pYH/P6WimsxcKQ2o8mTdkmQSsPeFOo4Wz+LfsODEWsoAEkMxQKhSHg7m
+         1vDJ+3z/p+XYZog9qFdXHiL+SsJtw91+6P3fDQMiIzO3K7RRogE1uJnnfHoNjp3qDWyf
+         pGXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796194619; x=1796799419;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1796194769; x=1796799569;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dJLc1SKde+89nBBSAWrlxwpM+SYyIMvh0KuxdRSHl40=;
-        b=eIppIzhKpGrCEpoK6hwEhUl6n9j1oIZk8+ZTPLYSjiVIqQeUJxchLVI9sI8teEobhu
-         A7X1jdxz7QOCkAFlTLj987myMNXhmMH8jWuj43+eMrf4Bg3lFSchvQA+DmQlNHHP+RYn
-         wiQoWnXJzDCEnu1gOnYmavpmbdjz5QocODmLvxc62c80YcO1h183Ct3xX1ITAy86slck
-         E7ZKGJFb+Jh+v2rI9lJZzc7RrzDfBqXDl6+9rc8R2jfDxFtKBWWpGxogWtO7Q/tBhspm
-         zyco169NFnQgHWejLYuVAcIH1M2+Et8IDW6PoNOBtIFZmP0RTZ96C80Y1cD7HuRsJxBG
-         K+jA==
-X-Forwarded-Encrypted: i=1; AL+hErG9a70tCnou0FxndUCJ0zRDeo4lMb+DJIByLJTbwwss1m2T1yCCdm+NVzGXt0yT4xcz5eAaWS33Ou/z9SE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1J8QG7DQGbNpAW7Fk3bQlOgccXXtDhmm5khEIsfBH+1ABZa4k
-	6A/pwHEVirFohE69tdago1RIFI5yjmmwefHiSPfwH52bIo7pJ/cqY7VyjLlesxpIs2rGPdfI52Y
-	Z9PoTE098H9mZGmKA4JleibIPjmRQ5+iMeYRxSNOsrURVXbzMkmLy+iI5JlA=
+        bh=PiZYEGLUoAihW+QVCxHj8s0rIwucSIWBMbEzTLnhX9s=;
+        b=h7kG3W2UESQj4c+1i7jZp7OmFzJUUAQqgGMydxVDMlxBfJ/JpAHUi3A3s5q7zohKi9
+         /j4ssdqyIhd6tJpmrfevw0ueSWLAbk/SntUgZPew/W89L4uKs66gbXDtGIRBxLw3vjE+
+         NOIq0b8gYB3pQppqRQ79PgVfAeWKwppBNMtHp9t1STuuxefQIBIIEIdxwY7Z/zbAnbNL
+         M0rZf41rGkNYkgwyaMsYl8aFO175ujy8JQflXDBY+PcQGjy6RTgww4v/qPb4djti6c6B
+         LcGxFYKvpMDnbX9Ze4J3RUKk0ULRt7vGagm7W/JAC6kOjhl08jaWJjqZesmaqnEkeUbe
+         HUyA==
+X-Gm-Message-State: APuU4Z9FMSq3ZiitEMdummQ3vnC9cqNCmSWyu4a92MFX57GUn8RCzF4i
+	QyYrc+b2djUDCtPUHfxq7ZFHn8OdlIz4dhZ6I99aeR1Xgn0FHhfN1WZPQ/vlnxI38Wanupqw9vd
+	3wHiNHAi2nc/CrtyVfv7VuZJeK1x9ttt+vbB7g2A=
+X-Gm-Gg: AZFdTZcuCv5tQ64pX0HYnmTWuXhb7tOzvudo1N3O6C0+9MCXAzo8FQ5ctn69OxZlQ51
+	0sqG/9zhL0/xu3ZDYgBvM9s1YmEYcZtjXcNlXaIq8pKFO59uXIbjcuo8pBlEGeLKyRP0tW0l6pp
+	szV96ClpQT8otAzLERyPxmgmMT96OjcjD/Z2VAWAsSYuR8gycvkwNmOF9sRWaOgrhYopQBTPghI
+	H1/4Q4k/c2dtPAywB64d6HJk0YhTJuIWd+XF3aO9mk72dgyNnt0nyYqr5WpRrJmY0BVHVj60fH4
+	U714oI03E5b46Iz4UQ2JJVIoh6PsjTbv4bMD3r4yptm7+9xinTaahm6c3dxYrDT76CSmYCJ33w1
+	XqdL3OvSIGJTipKxkTIWRtxGavYoLXcZzc1hHqlbhoAvt0MsROkVSam4bvLx0e+af+m9tw0j3qN
+	l/qZSsJuU0pOL5upALNAQc3hxLNYzz9a1e8BnnuLpwAU8xMqKc6wzDsgu3DBIWs8XufI5IlUJzS
+	KvlXL76xw9mlxq0BCwl+xYM4LFZVNHDgE4ognjwRbngWnz/Ihso
+X-Received: by 2002:a05:6000:40c9:b0:4b4:510c:519e with SMTP id
+ ffacd0b85a97d-4bdfa714d92mr38752749f8f.27.1796194768345; Tue, 01 Dec 2026
+ 22:59:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,155 +105,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:14f:10b0:57e:bf29:e30c with SMTP id
- 5614622812f47-57ebf29e55fmr7394551b6e.67.1796194619370; Tue, 01 Dec 2026
- 22:56:59 -0800 (PST)
-Date: Tue, 01 Dec 2026 22:56:59 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0fc13b.3ba11d86.1c9c77.002c.GAE@google.com>
-Subject: [syzbot] [btrfs?] WARNING in btrfs_destroy_inode (4)
-From: syzbot <syzbot+4bfcefc87d9600b7e26a@syzkaller.appspotmail.com>
-To: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mason@kernel.org, 
-	syzkaller-bugs@googlegroups.com, wqu@suse.com
+References: <20261202035248.1210026-1-jstultz@google.com> <20261202035248.1210026-8-jstultz@google.com>
+ <5034ed73-911d-4212-b78f-39b1b845a1aa@amd.com>
+In-Reply-To: <5034ed73-911d-4212-b78f-39b1b845a1aa@amd.com>
+From: John Stultz <jstultz@google.com>
+Date: Tue, 1 Dec 2026 22:59:15 -0800
+X-Gm-Features: Aa3M54rZpuha0rVJ1DWAwdUMrTDnrnfL_PmRi1kPzYKLypQqfdk3rCGXtWUbgis
+Message-ID: <CANDhNCr2FZ-c5TcWD0W_fjJRNj0kW_4-RVndBbhV8H8KgTDFpQ@mail.gmail.com>
+Subject: Re: [PATCH v34 07/14] sched/proxy: Avoid transient blocked_donor cycles
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@linutronix.de>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal <suleiman@google.com>, 
+	Andrea Righi <arighi@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long <longman@redhat.com>, 
+	Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>, 
+	Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>, 
+	hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
+	"zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, 
+	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Tue, Dec 1, 2026 at 10:29=E2=80=AFPM K Prateek Nayak <kprateek.nayak@amd=
+.com> wrote:
+> On 12/2/2026 9:22 AM, John Stultz wrote:
+> > diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> > index 17871c8a5ab30..6a9fec7a26f67 100644
+> > --- a/kernel/sched/core.c
+> > +++ b/kernel/sched/core.c
+> > @@ -7050,7 +7050,11 @@ static void proxy_migrate_task(struct rq *rq, st=
+ruct rq_flags *rf,
+> >        * before we release the lock.
+> >        */
+> >       proxy_resched_idle(rq);
+> > -     for (; p; p =3D READ_ONCE(p->blocked_donor)) {
+> > +     while (p && task_on_rq_queued(p)) {
+> > +             struct task_struct *next =3D READ_ONCE(p->blocked_donor);
+> > +
+> > +             /* clear blocked_donor so we can't end up in cycles */
+> > +             WRITE_ONCE(p->blocked_donor, NULL);
+>
+> Ooo! Interesting. I suppose this is still needed with Patch 10 and 11
+> because a ww_mutex unlock can suddenly clear a cycle before the
+> Brent checkpoint can converge but the backwards link are already
+> cyclic?
 
-syzbot found the following issue on:
+So less likely to be mutex related, this came up as a issue with the
+proxy-enabled futexes Suleiman is working on, as if userspace controls
+the locks, they can create lots of odd looking cycles (including stuff
+like locking a lock they already own, or maliciously locking it with
+another task's tid who then tries to lock the lock). So while we have
+to be careful in the main find_proxy_task(), we also have to be
+careful elsewhere where we walk chains to guard against infinitely
+looping (the later chain migration patches in the series also had a
+few spots like this to address).
 
-HEAD commit:    19cc08c1a6a6 Merge tag 'clk-fixes-for-linus-v7.4' of git:/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1091b3bd580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8979a1c07b42ca5b
-dashboard link: https://syzkaller.appspot.com/bug?extid=4bfcefc87d9600b7e26a
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Additionally, with the other stale blocked_donor issues that had been
+found, this seemed like a good place to zap them, since the primary
+uses of blocked_donor is to go a single step back
+(rq->curr->blocked_donor) when handing locks off, and the
+proxy_migrate_task() optimization to migrate the full chain in one go.
+So clearing it as we go in the migration function seemed like a good
+step to avoid mistakes.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-19cc08c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d6a560403335/vmlinux-19cc08c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/8f99ab05faae/bzImage-19cc08c1.xz
-
-The issue was bisected by AI to:
-
-commit 13141df705b7145e46b88b1147d67d7a43f2d9e8
-Author: Qu Wenruo <wqu@suse.com>
-Date:   Mon Jul 28 08:27:56 2025 +0000
-
-    btrfs: make nocow_one_range() to do cleanup on error
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=0973296c-18fa-4f4a-9ead-93d0de40947e
-
-AI-generated root cause summary:
-In fs/btrfs/inode.c:nocow_one_range(), when writeback encounters an error (such
-as btrfs_reloc_clone_csums() returning -EIO), the error path calls
-btrfs_cleanup_ordered_extents() followed by extent_clear_unlock_delalloc().
-Because btrfs_cleanup_ordered_extents() asynchronously queues ordered extent
-completion to the endio worker pool and btrfs_finish_one_ordered() bypasses
-extent range locking on BTRFS_ORDERED_IOERR, btrfs_remove_ordered_extent() can
-execute before extent_clear_unlock_delalloc() clears the EXTENT_DELALLOC bit.
-When this race occurs, btrfs_remove_ordered_extent() sees outstanding_extents >=
-1, recalculates a non-zero reservation size, and releases only excess bytes;
-subsequently, extent_clear_unlock_delalloc() clears EXTENT_DELALLOC without
-passing EXTENT_CLEAR_META_RESV, decrementing outstanding_extents without
-releasing the retained metadata reservation. When the inode is evicted and
-destroyed, btrfs_destroy_inode() hits WARN_ON(inode->block_rsv.reserved) due to
-the leaked reservation bytes.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4bfcefc87d9600b7e26a
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4bfcefc87d9600b7e26a@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 13141df705b7 ("btrfs: make nocow_one_range() to do cleanup on error")
-
-loop0: detected capacity change from 0 to 32768
-BTRFS: device fsid 14d642db-7b15-43e4-81e6-4b8fac6a25f8 devid 1 transid 8 /dev/loop0 (7:0) scanned by syz.0.0 (5337)
-BTRFS info (device loop0): first mount of filesystem 14d642db-7b15-43e4-81e6-4b8fac6a25f8
-BTRFS info (device loop0): using blake2b checksum algorithm
-BTRFS info (device loop0): enabling ssd optimizations
-BTRFS info (device loop0): turning on async discard
-BTRFS info (device loop0): enabling free space tree
-BTRFS info (device loop0): use zstd compression, level 3
-BTRFS info (device loop0): disk added /dev/nullb0
-BTRFS info (device loop0): balance: start -dconvert=raid0 -mconvert=raid0
-BTRFS info (device loop0): relocating block group 6881280 flags data|metadata
-BTRFS info (device loop0): relocating block group 5242880 flags data|metadata
-BTRFS error (device loop0 state A): Transaction 15 aborted (-EIO)
-BTRFS: error (device loop0 state A) in __btrfs_update_delayed_inode:1027: errno=-5 IO failure
-BTRFS info (device loop0 state EA): forced readonly
-BTRFS: error (device loop0 state EA) in __btrfs_run_delayed_items:1160: errno=-5 IO failure
-BTRFS warning (device loop0 state EA): Skipping commit of aborted transaction.
-BTRFS: error (device loop0 state EA) in cleanup_transaction:2089: errno=-5 IO failure
-BTRFS error (device loop0 state EA): nocow_one_range failed, root=-9 inode=258 start=53248 len=12288: -EIO
-BTRFS error (device loop0 state EA): run_delalloc_nocow failed, root=18446744073709551607 inode=258 start=53248 len=12288 cur_offset=53248 oe_cleanup=53248 oe_cleanup_len=0 untouched_start=65536 untouched_len=0: -EIO
-BTRFS error (device loop0 state EA): failed to run delalloc range, root=-9 ino=258 folio=53248 submit_bitmap=0 start=53248 len=12288: -EIO
-------------[ cut here ]------------
-inode->block_rsv.reserved
-WARNING: fs/btrfs/inode.c:8096 at btrfs_destroy_inode+0x7a6/0x8c0 fs/btrfs/inode.c:8096, CPU#0: syz.0.0/5337
-Modules linked in:
-CPU: 0 UID: 0 PID: 5337 Comm: syz.0.0 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:btrfs_destroy_inode+0x7a6/0x8c0 fs/btrfs/inode.c:8096
-Code: 46 fd ff e9 da fe ff ff e8 47 15 9b fd 90 0f 0b 90 e9 e7 f8 ff ff e8 39 15 9b fd 90 0f 0b 90 e9 11 f9 ff ff e8 2b 15 9b fd 90 <0f> 0b 90 e9 42 f9 ff ff e8 1d 15 9b fd 90 0f 0b 90 e9 66 f9 ff ff
-RSP: 0018:ffffc9000e4af8c8 EFLAGS: 00010287
-RAX: ffffffff842e4b85 RBX: 0000000000028000 RCX: 0000000000100000
-RDX: ffffc9000ef02000 RSI: 000000000008704f RDI: 0000000000087050
-RBP: ffff8880143231e0 R08: ffff88804236c7c7 R09: 1ffff1100846d8f8
-R10: dffffc0000000000 R11: ffffffff842e43e0 R12: ffff888014323448
-R13: 1ffff1100286463c R14: ffff888014323570 R15: dffffc0000000000
-FS:  00007fce767d26c0(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000555ab4af6168 CR3: 0000000014b66000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- destroy_inode fs/inode.c:387 [inline]
- evict+0x99e/0xc20 fs/inode.c:853
- btrfs_relocate_block_group+0x7b2/0xaf0 fs/btrfs/relocation.c:5562
- btrfs_relocate_chunk+0x114/0x810 fs/btrfs/volumes.c:3768
- __btrfs_balance+0x1b5f/0x29d0 fs/btrfs/volumes.c:4707
- btrfs_balance+0xaa6/0x1180 fs/btrfs/volumes.c:5094
- btrfs_ioctl_balance+0x3da/0x640 fs/btrfs/ioctl.c:3518
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fce759a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fce767d1fe8 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007fce75c35fa0 RCX: 00007fce759a9b59
-RDX: 0000200000011440 RSI: 00000000c4009420 RDI: 0000000000000005
-RBP: 00007fce75a3a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fce75c36038 R14: 00007fce75c35fa0 R15: 00007ffef2235c48
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+thanks
+-john
