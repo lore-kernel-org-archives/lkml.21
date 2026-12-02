@@ -1,97 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796215590;
-	b=omHkQ705+oecqE9nn5WxOjOpixw8zix7Akwa3CDfMwK5gubBmLj+AR9NSUPYi+jGN7ji
-	 7HF3FDHws4lOQEl0z0i/SbIOI8TVKU0ER/bb84QlC5tsisPwyyrn+ngTirzywYA6zv/Bo
-	 l8aC4MiTZzj48G6Mm6OkokP4YXxiA904RT7lumagMqqBt434AMOn7KtO2ATWhv/VhhuDl
-	 GFQbjI1p2zxVbDQVuyyJ58IkWOxH6/r/ABHeVoejqoALNs3M8ylDbsOvSnl1tggDVzfTP
-	 P/hv7zhGFn01qLQDaKanpLtraXqA3H0DQdxEGJN+Rcy9ZCpppGPTcr2Rxn228+NQ3dA==
+	t=1796215650;
+	b=MTANrFDGfTKWpo+h1L0hYGWcx5bvDdCIb687L9NSBAqsW047Lp+bNuyx12KSqFLPuer/
+	 djtLUDP50xTGj9FJwIJpc6iGeEOyS60eBOl1wd28ZOak+29TcxfKlOOuUJGTD3ht6Sdkc
+	 nsiYcDIvKiAn+o1/NdoztHDRQVpxipMUfXUfA6+hzfkdoWB47YNA604pamWcqG7KRpWZq
+	 eWi+3v0eWEcp+nEyYpzDjcJhBl2Ixv2f1pwkrHl5YA8PPxabxh+xVUDRy/DC8oj07r4em
+	 nV7l5klUcNL83kDzuQEqjNX31pYOExufysfzlURmjmhvXBlUVhWDRZo3Bv5d9ejtjSQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215590;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215650;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
-	b=A0MLOXsF48TowyQ04TaFx9KQOp8NqaAUOU3mS5HzaGpTow8N7muzZgXa0XXuspp58YQM
-	 0cQsH7aEYaBtrvHu1ZwqVVAdsWZt4ZkfQNrCCDriOfOWflxjLsxHukJwe+LS80krcQpnF
-	 psYBX/wgwlDBJImVEk6PRvgZHhj7gxB83EmoUpav80stFTWvOV8qz2C3PX+rYxgL+di05
-	 iLDoE6QkB2vRJ/LX+zkrrUKqggcS+gVspKCPAqqYHOwBn0vzf0O2NQTaFatJUVERSZAzd
-	 AnUBvbEzDj7um57JBYfjTHXw3tGW5Wk6Pa6aS9zR8dPJUfbjE5im5d9QAC1Pxj0M3sw==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1Ag4oN8GVeRbF9Kjlb1mMFHIguLizJSKSi8MeVOnImI=;
+	b=wcYbDqfICTHEV524GxRXyZXxBqjoPQdvTv4EUX7bPIzOVKW7VXdd1E1BWNNBEH8w0egR
+	 Yi/PZJRJ+DJbB+4tZun2GIpfPzf/MN+eBgjMppQ3Z26hA0jvXC9QB3YxOqDzfVPwLOTEP
+	 cORN161YXm0/fdvYOZfGfZeDlY5EqAFwDxsfe2JFMfaVTeXmFPQFHbOhAuuw6Uht0wwt6
+	 h7yJhV6wyei2M4UtQtSSAqPU9MS6Ihblv8Af1PcJoQp20wjktf2gb4Fbg2/dM+QzPVCUT
+	 PwSVx4xQ4GfHIpUVpunIMjO2Hr1eICgguC3AerlKH1wzqbRkOyuy4A6xNx/U7VRN/ZQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wOXUPx2Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010035.outbound.protection.outlook.com [52.101.201.35])
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=PKpyCgDm;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=XW8egiY7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8DE606A31A;
-	Wed,  2 Dec 2026 12:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C39C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C39C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wOXUPx2Y
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=PKpyCgDm;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=XW8egiY7
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ArFUt2009220;
+	Wed, 2 Dec 2026 06:47:19 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=1Ag4oN8GVeRbF9Kjlb1mMFHIguLizJSKSi8MeVOnI
+	mI=; b=PKpyCgDmebIwl272leaLOH6SjLdFzspKdY4lKsT06LqmcFBTAELK5edSN
+	lbaUwDQIZvq2pbzG1L1w+NuqzNAZM8iYfOzVdqWBbBh2B/LOLwJU/OxWpP/ZljAW
+	5WE16gJXkXTMvwHSnwzTNJBojFZ6qiv5h8AG2sYd6VIKaEauiT2XeGDEB9QNWPBB
+	EVADm/iSWpN0ESWHIDF1xHfbS03LuPYnX3nLtcLHOGz5KkI6K+YYDZq8q5jvMscw
+	PFaZETx8tZ7UYJ1NTezeS/aN4hq0iqAHV66Nkp6r06xW3O6JIYnPuVEhpihViMVe
+	t+9izwbYU+F2nLY8fbV0yBYm4HB+w==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010018.outbound.protection.outlook.com [52.101.56.18])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4ja7kcbrpg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 06:47:19 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DiP4RmjTr2evugMFnKuKfWwVRTlvGuPnP66jYdv6VQV/NUy6ZBR0Ers71l22MzdaCX9dSZjEFQLCodLQSJJ87x75iw4AYzlsoHyvn2/+klwoKX2uS5rqtyCnbnJNbY8jwsWyBEYSG2lOqxclsrkqt+e/3dCZUJaXR9AB5mw5XzKAybcAYd3Lyi4nM1Wx9iyAZwUFxJL4+iBGJzhEq8sIUbdP0dEB/ZDRr6bsxRqBDv+cFO0jii604DHbzFcFauHF+gZ1QjFSZ57RMfuhghdpsTF5uPQZf5c6B2H0BcYPWA72quCtZh9+VnuQ5IU9i0Mi+kWhHZcuPuQVon9nhSni4w==
+ b=QoS9I7oa6V22cIK5GWiiA2ARRsYEXC10qHP4jGc6YU2LU4iMgewp5ScJHvjIPVe4HyVdvfodCr22PU3gE86MGBppHXJ4anU6svzyGBLPs83sOF6NH8o5Tej1VF/sGI7QmyH7y9cpmtz1IRN5yMwEXKkyn5ioioTo8Pv6o8V/6rprpmeLDOv9JyU8fM83S4TaeJ0OIz45sdaeUSZ2XDFHelKa09S7K5zUavBrnl6H0M3cZ0eHk1HwldWkyapln0Ycys18KU4sl8SKrpKZBPG50Bckrw0D7Vf97Bf0RR9F9yOeBoWUy+SldblDmwCXgNcxEMA+fdNzuvsOIvR+T8qeKg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
- b=ONwlrPExGAFgFAAOoZzAHQpMgNqyIK3qFMvqGH12vk4aQ5l0vErr7DUAHQBHR4z7jP+SCNJobE+RurJTjX/qbS3fjYik96+3e3o6OaHkZ23OQhkn7TzWebNB3JfTO24TEcZzjPnJumxEXY+RFroHzcnhKx9K3kiq7BbZwok3T51ngyT8BBSKEEZnCbOff1gXPPsXVZd7TNL+eaiaa7P0yFGGe+wx851p6hcwIm5A1QBwDH6oPYYlJ1LoXO4sCRljG0zIGZkJt+zhQsNCbOW5hq+6uLViNVEBUk/6ps61nFi5yxidks+kED/clnrvfCa7v37pCnmCqrX8CXSkPPnMcw==
+ bh=1Ag4oN8GVeRbF9Kjlb1mMFHIguLizJSKSi8MeVOnImI=;
+ b=TsaPFnuGFMr0AavOp0lwQedaGDq0/ILabEAMXOow0i8Ovt9dhkrucf35o8oltkfZ3N0Hypn6+j98nZD4dQ9jChSFWXM7ZSAbogYYBHOR+aGYyZLEmfm9NC+dHCuO2ATe/lYAu1Tm06uDlcjKhxsqUQZfd+ZgEkxkvkveJDIb2fO7Wjg8hjOyWUH0DUgCGZ6ljHrn819xH+M1XcbhtZ/Z1q34nM2rfT8k9989pVqtB5pCr9PdetJg7Cb7zFjiiuwyKHQbrO5Nyade7jjShOGjtQ6pvhjhZs71eUGGVJkzIvDqVXXRLuMqbnlJEjfHhaB/tDFijrVbZ3dg8VMX7VKcLQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
  dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zjqMBPSXUc7Iz4/nuh8TpNHhs5r3r42IKg347YObnpw=;
- b=wOXUPx2YZ7bzmqlzX4KLfx3JeWNGSUyncpAfJ8yCVw4OlLyyh7kwW/sq7d89eG/vCqJeg7e4fSQyE/2feQRyLCsW3vkHBjEru9meUkFmDzOAy2TAS+7oZswI1WBTdmhIPLJe7jlKJKOkk0pTu7nUcTaYBUEcNQb57UyC514xd34=
-Received: from BN8PR04CA0059.namprd04.prod.outlook.com (2603:10b6:408:d4::33)
- by SA0PR12MB4496.namprd12.prod.outlook.com (2603:10b6:806:9b::14) with
+ bh=1Ag4oN8GVeRbF9Kjlb1mMFHIguLizJSKSi8MeVOnImI=;
+ b=XW8egiY7DNh2BzffMdQdu9TsL27sZnRz110/h1P5z4puCenLNcFJOfDJTnAv5SzamDE/D6O/uBeAVINONH+tyNI3D6R7SjOzrM8YrPm5ERtGzdJuyRRrRB0o84w5pXTKjQhKFMC/9hnJdxb/UjHMpmrg9AAsOqpo+GJo5vEYrCI=
+Received: from BY3PR04CA0026.namprd04.prod.outlook.com (2603:10b6:a03:217::31)
+ by MN6PR10MB8023.namprd10.prod.outlook.com (2603:10b6:208:4fb::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 12:46:26 +0000
-Received: from BN3PEPF00022BD6.namprd03.prod.outlook.com
- (2603:10b6:408:d4:cafe::84) by BN8PR04CA0059.outlook.office365.com
- (2603:10b6:408:d4::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:47:17 +0000
+Received: from PH1PEPF00062F2F.namprd03.prod.outlook.com
+ (2603:10b6:a03:217:cafe::a9) by BY3PR04CA0026.outlook.office365.com
+ (2603:10b6:a03:217::31) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 12:46:26 +0000
+ Dec 2026 12:47:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN3PEPF00022BD6.mail.protection.outlook.com (10.167.248.101) with Microsoft
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ PH1PEPF00062F2F.mail.protection.outlook.com (10.167.243.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 12:46:25 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:46:25 -0600
-Received: from [192.168.1.100] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 06:46:21 -0600
-Message-ID: <7964c570-4f9b-4f19-bbfc-c0e52894f560@amd.com>
-Date: Wed, 2 Dec 2026 18:16:20 +0530
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 12:47:17 +0000
+Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 06:47:02 -0600
+Received: from DLEE212.ent.ti.com (157.170.170.114) by DLEE203.ent.ti.com
+ (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 06:47:02 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE212.ent.ti.com
+ (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Wed, 2 Dec 2026 06:47:02 -0600
+Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2CkxdO1421822;
+	Wed, 2 Dec 2026 06:47:00 -0600
+Message-ID: <ce140487-c0fe-4931-b5bd-93e554cf6243@ti.com>
+Date: Wed, 2 Dec 2026 18:16:58 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,188 +134,122 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] x86/sev: Handle DR7 accesses in the #VC handler after
- GHCB teardown
-To: Ashish Kalra <Ashish.Kalra@amd.com>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <thomas.lendacky@amd.com>,
-	<nikunj@amd.com>
-CC: <kvm@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-References: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
+Subject: Re: [PATCH v3 13/22] soc: ti: ti_sci_protocol.h: Add missing
+ documentation for structs
+To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
+        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
+        <u-kumar1@ti.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+References: <20261029181147.266771-1-b-padhi@ti.com>
+ <20261029181147.266771-14-b-padhi@ti.com>
 Content-Language: en-US
-From: "Aithal, Srikanth" <Srikanth.Aithal@amd.com>
-In-Reply-To: <4f8dc645aafd49c65dfa5456f097b4d3122862e4.1796158168.git.ashish.kalra@amd.com>
+From: Sebin Francis <sebin.francis@ti.com>
+In-Reply-To: <20261029181147.266771-14-b-padhi@ti.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD6:EE_|SA0PR12MB4496:EE_
-X-MS-Office365-Filtering-Correlation-Id: eaa75a8a-91b0-4db7-b377-08df50724724
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2F:EE_|MN6PR10MB8023:EE_
+X-MS-Office365-Filtering-Correlation-Id: 453d984c-0138-4ebd-05c4-08df507265ae
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|10067099003|261026140227099003|56012099006|261021121427099003|11063799006|261022075727099003|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|18002099003|22082099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|376014|23010399003|36860700016|1800799024|82310400026|10067099003|56012099006|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|22082099003|18002099003|4143699003|3023799007|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	HYia1N9X8PgPiE705j2fFMFLXwki1YtjTbu1t/g4/DLc4BDB/ez4GI23PgS1kJlvSiQHnTO7k0BwHuwhxFrbc4qJI6NZfFAJd0JX5BSGabcG10w5jLuCmAKpyzjkCJtvLFwgXyi1OTjW5pDC5XkTyqqvIL7OI3FTga5x+WG39aXr9i2w3MatZKwPekW57BTaw6w/6VY5KA+HpF2t4FaQQ6wll2J1+aQTXVw3k2EhXlDE0h3EVT/XgOasKvTdHMT7k1neV5Nn+81atYU52jtQlMoHd5zKv5OGw3l2H56m8j7fOfJp6gp05NpShdQ7ZPJa9fIQvIZDM284HF4/9+fPsIbaEAQIhQBaXRN7ciaBDSkk952ZGMMgP5F5LW6HOhDAJQQ98/gYzC2uZKxWzNpNW4hXIQRsgWfc1M9FfdvTxA8uoWc4QqvRcZdJdzvT6/0vz2wSjhtFGNvkJbiWp4/MqUKx1YGpeQquNSF9F5m6vxcIbSFmIAwcr5TjLvbw5ERKC+mg8+CDTFq9NF+KFOPn3y2+4WPo1NzNQRWH8vMGd04gQ+crnRorGaHkeuwwzVBILnNaCDDA2V7MtsI1q4epTqqC5x/hY/G3htxsJEF9p8r28qQSAStRViT7XoFgshKOp5/1CMTDGK02Hwgwxm2PMjw+TAS0MPrYn4r6viPXgmKYbAo+32m0xeNl0vQz2ESse1SCRgWJ+XU6nUchpMT59Q==
+	gFuC8iXa6+R7tgIUpuNseMydrEe8HAPw6tIVEcz3x7yPauyM9KFFLj/5OwFfvWO/WCiqu1tpvB/564iyc+RpHmAwgWyNpkAeo97H4n56NzRHrTR8kXaPadB62VdCTwrLOJ3G18MExr6ZbKtSNFcx3kz8KsKXMECNlaboedYcv8dN1m66wXwhUTwk8s2NX7kwta0fC0UQ8sZ8Nd/nbZVEJu1MZgdqSYmYy6JSV0R+mgRRGVcG4Gj/eBR7CboUXjGPzvUwsAkj5irf2QeE0yi+izahBYQeEtMIKtd7QwkiwAk3kOW8/YVmAo3cmLdnwiYYNXBBGSCTn+el08fjDwNOMVCkUM/C1yRtyTRnnv70rV+E5g7EDCM7YzAJRjSG5SHKNKuc1z74VWAdArBgCXer/UJEUgGQJB5amD2HmmEk+n1AMqE7gIDpF70+4IXBntcB/Q5rZxyhAgglMyfjbK5c+QvBpYnO3kFToOVEyfAnJ4qRvBtpOKS7R6COQrb4Fmp4GU9Cmpmzi0OwbwI1eHRTrRczoeLDjw9Nt3qdRln4jNig/hOiFDrUMh+JxJeMjuyyJ+UY26JuSd9h1qrqSRmy1I+8i2oSZv6CMUXdRQqOpshPlFimQN+xnfviF2M9hrjFw1orW5YONTvvi47c6wVRn+QGtmbrxgk2lLB6hF2oqjA=
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(10067099003)(261026140227099003)(56012099006)(261021121427099003)(11063799006)(261022075727099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(36860700016)(1800799024)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(22082099003)(18002099003)(4143699003)(3023799007)(13003099007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	6pPvnqOT8AC6Avj5fMaCsBMegz6UI1KWMo7byZEFNIhdHlfo7AQDZxTYIiNcklkLu4Ssic2co7xVq7Yr/b9qwi/7eMybI+2bNxmVjw9RTdT2Pnwj2pLp20CHoECqS+s/HWcKGRB36qubmATCf4jonpB/3kG6PlZ5sBZZkyZ3fyLmT2lN9JtWe/Ak6Q/djx/eIuHTz6rsRE0b3tMZZJGKvhSCS+GlqsBI44zq8wcCXfJwQuAC0SetxJEDowOpKtlVwyEnvEsoRMtxxmwPh6UKux5jSllqrTjzaHOgWnt48DhnIizf8xptOoPbvMB8DPqEdaABu2MeQ44/R8/uSTD6I7IdNBZQ7CfCVtmgyidFs9G/rXW0Xyza9EC75MXqbAPq5YqdCSobvkf92kWoEK3Kb+2GE6jcNeDaxuJgvJZhGlJ8mfh6lEnYvI2YBUo89P0C
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:46:25.9545
+	3qAx1lhW7be0B6Jl8HrM4G9Bg7/bIPP4dpK7QdkBHuZ4Qt2Yu/fhYcstZ/rsYBoIdpmIlzj1FczAxYFVOyJiJ3CHmv2noCbBovVppWPdZ+S5O8GsRPfu5c0AMXrKqcNOHZTy8HkiYresbYKbWeO/G5DZJ/6JBIaroSnPNQTPRdeEMvx6NGUzopbXgABZt2w16o+0WC36Q85phrr5SqG2gS5ecqQ5Som4FAeAirZpIA8QoGxKp3DaPnMEU2HioLWiXXfRLFnk4uqvYCE1Rrwhi0QenefkP+x12dMzF9ncFkalXYDA5XnJ3vtwfInTQn4KyFYMtvdbknxpyJHv+AU2WftTJSTY04Z621ctQUqGEzxHvVEI8v+b2/Lnl5NXZXyBEnOKeBnDXUGkIW5d/oiWBqIk4B8E0+IW1y/YckR+mRl9J0shesvT3/sFWXrr0ZzQ
+X-Exchange-RoutingPolicyChecked:
+	YMkJR6lKUJ5DmmvvSyqP/Nc3/mbvR9blfE2Hb8sa7kSabYHQZWBINzjYFAromZGkh2BYmI1ITAL83RgJ0q33xrA/s/cMIQfc6Z4mbzzr8ioorgX332DGseZOGNIlzMTsbQNvUITeICXxGgVNpFrfZOPbsrH4ZvyaKIpoNNud8T8f2aduyDKYCI8AWgBT9ZyccD/6/NlnLvbcblD5cs2IMtuzQTRuvYroBwATYWIwqbHqYpuQGyRlqhXh8D3NFbxZygoJ1SGcbWZmivU3y2ls1qWvMBbun1yTvRIwL0iY5x75J+kf5gG/8lXtjxuDEnVmYfV/7GkSMmnQzgZ0mmGQ5g==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:47:17.1166
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: eaa75a8a-91b0-4db7-b377-08df50724724
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-Network-Message-Id: 453d984c-0138-4ebd-05c4-08df507265ae
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BD6.namprd03.prod.outlook.com
+	PH1PEPF00062F2F.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4496
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR10MB8023
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX909CO749Q5en
+ vmWEcwml+Gy1TImyCcyShuGz/xSQaeN5OVv5y5I4SdKG+M5XTv9a1KVGsWFrHyORkRAU1jRN3OG
+ VRhD3kHUW4Hc0OlhN0D2yrXpvI0Wqvs=
+X-Authority-Analysis: v=2.4 cv=XYAcX455 c=1 sm=1 tr=0 ts=6b101357 cx=c_pps
+ a=GAehYNPk9jHZ2DyfQldz4Q==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=AXWTN-IN1Vv0TXV6PdgA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: seffPzbVG9qmOFvjdkHs7pFB-kJsp-HB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX+Dh8mFDXjxU8
+ 0xuMMoqW5YfkYpUthof8ZIiZgrSkUfume4Ejm2I/tqiKDgRVVVz7quL6oLSf3tfU5I/8GIBpZo7
+ ghBsqxFDxXGtnKEMNCqGo8ftHgc/trWObtWH81Sc3vQ60wAeRF3+xEeMLQvLC+1dCjasq+KKiTM
+ pe62uOXroev7O2XpFTjUHjPiuTkrMh/68V0eL/kDqu2lx56akpy4HlhlRUSHmDRi7OPHxFgfON2
+ jsYNpNTEsOCtdXc1GQfyA8E47NY1lCPgtSoq4S5EsVVP3eEOSUyHT51BH3k0kMFjFdX7gr3ab2d
+ cTg32DS79iWLPg2+94p+RVEb9tLB1Rco7MSFkmLvIDKa1S/XlCmsGvVzyeH05xvYefR6qRLbErt
+ UzdO3POzqzqNyrBwAs6DmTLyP4xOBYExgzvky8oCo/PftiBVB9QbCJRQUjYSFi8o2IxCFcU7Ody
+ /uUpr88iN4DCkdy/ROg==
+X-Proofpoint-GUID: seffPzbVG9qmOFvjdkHs7pFB-kJsp-HB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 suspectscore=0 priorityscore=1501 malwarescore=0
+ spamscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020050
 
-On 12/2/2026 2:30 AM, Ashish Kalra wrote:
-> From: Ashish Kalra <ashish.kalra@amd.com>
+Hi Beleswar,
+
+On 29/10/26 23:41, Beleswar Padhi wrote:
+> Some of the structs defined in ti_sci_protocol.h were missing
+> documentation and some were not in correct style. Clean these up to
+> resolve static warnings.
 > 
-> machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
-> SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
-> intercepted and delivered to the guest as a #VC exception, which is
-> normally serviced through the GHCB.
-> 
-> By the time machine_kexec() runs, snp_kexec_finish() (called from
-> native_machine_shutdown()) has already converted the per-CPU GHCBs and
-> the boot GHCB back to private, set boot_ghcb to NULL and cleared
-> sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
-> dereferences a NULL GHCB pointer and the kexec fails.
-> 
-> Before commit 3645eb7e3915 ("x86/fred: Fix early boot failures on
-> SEV-ES/SNP guests"), __sev_get_ghcb() returned the per-CPU GHCB in this
-> window. That page had already been converted back to private, so the
-> hypervisor could not read the request nor write a response, and the
-> guest treated its own stale GHCB contents as a successful reply. The DR7
-> write was silently dropped and the kexec only worked by accident. Since
-> that commit, __sev_get_ghcb() returns the now NULL boot_ghcb instead.
-> 
-> The GHCB MSR protocol cannot help here: apart from CPUID, it has no
-> request that corresponds to an intercepted instruction, so a DR7 access
-> cannot be forwarded to the hypervisor without a GHCB.
-> 
-> Instead, once the GHCBs have been torn down, handle the #VC without a
-> GHCB: verify that it is a genuine DR7 access and complete it locally,
-> returning the reset value for reads and dropping writes. This is safe
-> because, without DebugSwap, the hypervisor only tracks the DR7 value and
-> cannot load it into the encrypted VMSA, and the kexec'ed kernel writes
-> DR7 again in cpu_init(). Only DR7 accesses are currently handled this
-> way; any other #VC in that window terminates the guest with a new,
-> specific reason code instead of dereferencing a NULL GHCB.
-> 
-> Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
+> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
 > ---
-> v4:
->   - Check that the instruction really is a DR7 access with
->     vc_check_opcode_bytes(). (Tom, Sashiko AI review)
->   - Terminate if DebugSwap is enabled, as DR7 accesses are not
->     intercepted then. (Sashiko AI review)
->   - Handle the NULL GHCB returned by __sev_get_ghcb() instead of
->     open-coding the teardown check before it. (Tom)
->   - Rename vc_handle_exception_no_ghcb() to vc_handle_no_ghcb() and
->     make it return bool; vc_no_ghcb is already the early-boot #VC
->     entry point. (Tom)
->   - Rename GHCB_TERM_NO_GHCB to GHCB_TERM_VC_NO_GHCB. (Tom)
+> v3: Changelog:
+> 1. None to this patch.
 > 
-> v3:
->   - Handle the DR7 access in the #VC handler once the GHCBs have been
->     torn down (decode it and complete it locally) instead of skipping
->     the DR7 write at the hw_breakpoint_disable() call site. Any other
->     #VC in that window terminates the guest with a new reason code.
->     (Boris, Nikunj)
->   - Drop the Suggested-by/Reported-by/Tested-by tags since the fix was
->     reworked.
+> Link to v2:
+> https://lore.kernel.org/all/20260930160607.2674980-14-b-padhi@ti.com/
 > 
-> v2:
->   - Move the check into hw_breakpoint_disable() through a new
->     snp_hw_breakpoint_disable() helper.
->   - Drop CC_ATTR_GUEST_DEBUG_VIRT and read DebugSwap from sev_status.
+> v2: Changelog:
+> 1. None to this patch.
 > 
->   arch/x86/coco/sev/vc-handle.c     | 35 +++++++++++++++++++++++++++++++
->   arch/x86/include/asm/sev-common.h |  1 +
->   2 files changed, 36 insertions(+)
+> Link to v1:
+> https://lore.kernel.org/all/20260929201746.4078803-14-b-padhi@ti.com/
 > 
-> diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
-> index 954df836ac65..a233ea5c867e 100644
-> --- a/arch/x86/coco/sev/vc-handle.c
-> +++ b/arch/x86/coco/sev/vc-handle.c
-> @@ -873,6 +873,39 @@ static __always_inline bool vc_from_invalid_context(struct pt_regs *regs)
->   	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
->   }
->   
-> +static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
-> +{
-> +	struct es_em_ctxt ctxt;
-> +	long *reg;
-> +
-> +	/* Without a GHCB, only DR7 accesses are currently handled */
-> +	if (exit_code != SVM_EXIT_READ_DR7 && exit_code != SVM_EXIT_WRITE_DR7)
-> +		goto fail;
-> +
-> +	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
-> +		goto fail;
-> +
-> +	if (vc_init_em_ctxt(&ctxt, regs, exit_code) != ES_OK)
-> +		goto fail;
-> +
-> +	if (vc_check_opcode_bytes(&ctxt, exit_code) != ES_OK)
-> +		goto fail;
-> +
-> +	reg = vc_insn_get_rm(&ctxt);
-> +	if (!reg)
-> +		goto fail;
-> +
-> +	if (exit_code == SVM_EXIT_READ_DR7)
-> +		*reg = DR7_RESET_VALUE;
-> +
-> +	vc_finish_insn(&ctxt);
-> +
-> +	return true;
-> +
-> +fail:
-> +	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
-> +}
-> +
->   static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_code)
->   {
->   	struct ghcb_state state;
-> @@ -882,6 +915,8 @@ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_co
->   	bool ret = true;
->   
->   	ghcb = __sev_get_ghcb(&state);
-> +	if (!ghcb)
-> +		return vc_handle_no_ghcb(regs, error_code);
->   
->   	vc_ghcb_invalidate(ghcb);
->   	result = vc_init_em_ctxt(&ctxt, regs, error_code);
-> diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
-> index 01a6e4dbe423..b0a64a49875c 100644
-> --- a/arch/x86/include/asm/sev-common.h
-> +++ b/arch/x86/include/asm/sev-common.h
-> @@ -209,6 +209,7 @@ struct snp_psc_desc {
->   #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
->   #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not be remapped */
->   #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
-> +#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB */
->   
->   #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
->   
+>   include/linux/soc/ti/ti_sci_protocol.h | 374 ++++++++++++++++++++++++-
+>   1 file changed, 363 insertions(+), 11 deletions(-)
 > 
-> base-commit: 75b8262a97abcb972ef897dad5f94d425157b635
 
-Tested v4 on top of 7.4.0-rc5[fe6ff8d]; kexec and kdump works fine with 
-this patch.
+---
 
-Reported-by: Srikanth Aithal <Srikanth.Aithal@amd.com>
-Tested-by: Srikanth Aithal <Srikanth.Aithal@amd.com>
+> @@ -558,10 +905,15 @@ struct ti_sci_proc_ops {
+>   
+>   /**
+>    * struct ti_sci_ops - Function support for TI SCI
+> + * @core_ops:	SoC core operations
 
+Minor:
+core_ops is getting removed in the next commit, if we reverse the order 
+of the commit, we can remove this line addition
 
+Sebin
+
+>    * @dev_ops:	Device specific operations
+>    * @clk_ops:	Clock specific operations
+> + * @pm_ops:	Low Power Mode (LPM) control operations
+>    * @rm_core_ops:	Resource management core operations.
+>    * @rm_irq_ops:		IRQ management specific operations
+> + * @rm_ring_ops:	Ring Accelerator Management operations
+> + * @rm_psil_ops:	PSI-L thread operations
+> + * @rm_udmap_ops:	UDMA Management operations
+>    * @proc_ops:	Processor Control specific operations
+>    */
+>   struct ti_sci_ops {
