@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206399;
-	b=yjH/OPyxeSVyRClTX6v1tdRsi2mbb6SRwSWGODVJKX/vGpnTFpuwfxCGkG0wzVxgiYZt
-	 nt4olkhA+LsJBbzM11CmVdLmNE4n+GDIFx3R3tYssJlOeA0dlJj/avPM50BgJXHegA8j9
-	 Vjc6DR8ex5porHFd+e0E7hdlgp6M0UpmzSSjF3IujGIUlRoeAmyDjHwVCFQiq91B6OkOS
-	 XrzgqLtSX5eGRU+MuAj0rWnL/AK25Li9GGYs9wpxyvSybq7fF250SHssBIAC2tYsBVqFh
-	 SyoGx3Z8iWjV6JQQYOamDxr4i/I9x4r5L3Ey8/7PKG0Q5nqAr1NsJRStuJWvfhk6FkA==
+	t=1796206414;
+	b=XEY/KysY8Rl2NWEvSrnaAycmFplKKH7p9rNEaGSZYs+IpQv3l5QKc9b9Z+xK0DkFTRA5
+	 1KnGlLwFh6Ngx6puHiiVoKT1h1lyoLjKA333qdVXivcJOnFSc73IDnM5cdbNXb4adyWXa
+	 yNpi2FH01RmjF+whVAwNUcv6NXOapPbw3BXhDSvI14kqGfiW8ppfnRMbAQxbs2BMeswYO
+	 M5lPJvzGxStXjkkhxWRyb53ea30vn4Y/g2ZpN3xcjZk3eVTYC0cLNMtIkClR9iciV+JYp
+	 fVHf/tS2Ri2Xlg61eBovyV5ZeK/czulXmYOkQTTiJ/vvLcgQNhJ5nS0njd7FvLHRqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
-	b=Rhti0FFJ04oQEnW5xhQ6NTdSJnxEVbPBqKHCuBbAsbwD5qGXPvL7Q0Lqm/J+pJciLsE2
-	 gderd7ggxwouGp5cMWaHytvUJs3agO0UD35FctC/7R9Zorj/Qe2GtYE9Ff7ClOYWcNSP+
-	 GNuRe7Rl80irL+CJpJpZaeednE+1+5TG6n6HyxTKtyWv/7WrQDR5IXu1Rd9ZZUjKnTX2m
-	 sa+uQCYl6jeF6jauu6DQeYoqYN7/O3ejvRYtu1+PScZJcn6YRW+pCtonis+1dDIprRChc
-	 KBhRmm+Jd7XdvSExm0Za0HeSMezmesp5OyMAKJry4RmX9rLyxoc8kjmd2LwwnSXFfyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206414;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=m4zARjV4/V9PIAQS1o2ZbWGM986/Y+KkFtJPsWJGhdY=;
+	b=NDOxpj+An52DyuvdYq5L/C8hi8pPkkkcm+2z1TS/f4ARUMHA+SUL88CJZ6DHRQ83z69A
+	 +BOqjIU4i54/tSDRch0fMcAMGVKVn8pkqR3JxJVlo1ghzAygR032mR+CGdo5gcOmvAjzA
+	 zX7m0mTE8VWLHIfhDT7qV1SwkCd7J/Giz7I/9sDS82hxSZtC+Px613pFgBPyGcbaPkKsT
+	 qu+2v8qV3wIaC5ou7jiGUuFjWYsl093xeDXmAlVj1FXWTp60dhdgrmiuMkEWE1zK81Alz
+	 ERa0JMi6U9PuWNh+HBbnPNMWclq5zI9XAFEBiFZ19iROIp14vr8BEuNjpLnfxcLOMgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djj95ciZ;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJ4r6yM0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00489606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00489606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30003606A31A;
+	Wed,  2 Dec 2026 10:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djj95ciZ
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b402824d07so8161223a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:13:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206398; x=1796811198; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
-        b=djj95ciZSzpX0ALtNZoPrFdk9hW25k0kBjmJDAoaz2ApstGVqV2Idr3GE3uiQCj6Qj
-         HwFOn3K+zWLWP927iaq6nNuNuJg+v/SJpNc8jUWa0Sb08i1VPvUcBv9WyYDVLF3kxNPZ
-         sb7TszLI3vVlTCDAJy/V+c1MoNrnG8aQK+mt89wAjiKvhER+YqKuHwACxGc8XVb3eKb2
-         MNgjlBkdXdQf/IVrHIpTaqDtND4JpHARk9w+RpgZw3sn7/eNZDZeubsWCznk1I52pT4V
-         72LXivUnUh+ZClXDLee0iL0SEXpqtp1T5w237RLxVz3jT9BbTq7Pe7i5h3MW4Ohzv5p2
-         ZSZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206398; x=1796811198;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XZ0gobkuN4zyTrhpGJU6F17pVln8DtHGTfYOgy+i4Qc=;
-        b=iMnjctyGgyuitBU2zLvaKAuHe6igthV94+A3Sg+jGs83szXxdG+XWHAlldRufTEqnV
-         NvQuq3K60JWtUxrHndMYI1Gxd7340RVUMTIxK0Bsho5+GVBxSWrgvPcaIR2S+4+/Sa5K
-         zMPYGSvGoknGLtPoqn7mDHAc8514yi4XD+ETygzbcBjIo1vEB3cPF7tj1id99HoUQNsm
-         dBs40Bj4LPDWcmkc+VDU3ZxRSu5YoIjcBclvN/C2llvTXhena/roKuGGo7TScL0NcXEK
-         gqRW+YKOb243mq4h4OjwXqK/DejYouEHFOA0+QVnCm6pNgIfea8nTp+uVbipBSl+uJXK
-         SLYg==
-X-Forwarded-Encrypted: i=1; AL+hErH/+3WS8i3uwB9a1s7yDmgxWtSM9pJQsPmbqWh95DdGQNNfqxBh5/TjYXOG8adKHLuycF+VHJuUgA6joLE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dq2k75OQWt0gQzD3C84gbYJ/S/TVRp2qWaqNOIU6sRIwVX+xY
-	v6qb+b3KIou1eZSN4ewT9IwvQ3AzXqACdWlfMsk20BqniVmaz6FHAOPd
-X-Gm-Gg: AZFdTZcKMcEYIuz6gz1n8xr2nFH0o2Ti3VHJHfqx1Zm+X5V5u+U8AAo/YaGKnuz3FYr
-	TFCSk/0RkgzQZpcCkNZdO1/C0v6pWvjPjazVCPMKs6F8efXx+64lWI1yDkGTP/AQKj+zELlhxnx
-	+PQJCHLr7o7fiXfF5P/lnsXUXLzzwC1aIYAS7ZjTGpkrn48ggR7eHIWSZWOEphegSDjhULOKeAJ
-	Nmhkze5RKqW8S0iC7HDpGs89aPuEOMLYAL3hMlpPLxca8yyLFGYoFyrEAmfKKWUetqqRKXex3Mt
-	PxDP/NXNGykJE91Kx7R50XYoBjp8rc0sOZMcaCFAnOGWmO4PzzwtfHSAxEIhMaFv0Enjacuc/m1
-	I4e24Q9HyGhDFzJKxWk6t6s/uGSeXVaF9JTWdpbhB+0fydw68Z4/XfUbptGwWuH4lfHbv67hlnk
-	P/xkogmtP3iN6RsLx4xUrrqH3MDqZQNAGOaKPEeFlKKqEcmYaU6myu632UJn1evjMyzxZYIo0Jq
-	JcuAe0EBRIxtBOBDMWND/R1Ou2CsxlOJdqYunfQdfN6A3vF0zdHPFN3e2WiWeG0m3CbnEIaDlJs
-	k5GxsqRDbGG9i+Cb3FFIfCncCAJeK/Sjjtbl5sRUZ3JfFczb/6RC/bJ3r8C9jrXvyytPmcYwf8j
-	TXKqXWXU=
-X-Received: by 2002:a17:90a:ec88:b0:3b4:127a:2bb9 with SMTP id 98e67ed59e1d1-3b41c8d9275mr40055223a91.13.1796206397968;
-        Wed, 02 Dec 2026 02:13:17 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm65068816a91.11.2026.12.02.02.13.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:13:17 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: dummy: free the sw device on configfs release
-Date: Wed,  2 Dec 2026 18:13:13 +0800
-Message-ID: <20261202101313.944902-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJ4r6yM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38B681F000C1;
+	Wed,  2 Dec 2026 10:13:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206413;
+	bh=m4zARjV4/V9PIAQS1o2ZbWGM986/Y+KkFtJPsWJGhdY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=EJ4r6yM0h6u+JLFbzCPJ3katf6heuOgZmzpX2/iXRjSwsq0+fgBn8uDJZ/RyB8WxV
+	 AAv8FzhoUiQgeAsxAnoOPZL2ZOxe++VZ5MrDRsQ8eb4o619pJ+Sf7zZNoaa+OHuj5x
+	 rt9ogM4bk+3sJDVWELD7wkZKy9pAg88zlKx3ucRSjhZWAAqAP13QWezGHXNaVSKAH0
+	 lU6RRNShbND6a1LMte/luODBS5WKrWS3OYbWbsJuLL3zfxN7oPP/kDLBp/DJhZ4cOX
+	 D/svjuzO21UWxI1M9UKEhA8i3RRVpu1Fk99FQuJooMGpNZlZJGt1ND48WF0WW1LqYU
+	 FragwhxP3Cx/g==
+Message-ID: <2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+Date: Wed, 2 Dec 2026 11:13:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,60 +51,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+To: David Laight <david.laight.linux@gmail.com>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson <andreas@gaisler.com>,
+ Usama Arif <usama.arif@linux.dev>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>, linux-kernel@vger.kernel.org,
+ llvm@lists.linux.dev
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+ <20261125174035.1412724-2-nysal@linux.ibm.com>
+ <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+ <20261202095747.0009eb79@pumpkin>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261202095747.0009eb79@pumpkin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-iio_dummy_probe() allocates the struct iio_sw_device that embeds the
-configfs group of a dummy device, but nothing frees it:
-iio_dummy_remove() frees the iio_dev only, and iio_dummy_type has no
-->release(). Every mkdir/rmdir of a directory under
-/sys/kernel/config/iio/devices/dummy/ leaks it.
 
-Free it from the ->release() callback of the config_item_type, which
-configfs calls when the last reference to the item is dropped, as
-commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
-configfs release") does for the software triggers.
 
-Fixes: 3d85fb6f8104 ("iio: dummy: Convert IIO dummy to configfs")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Tested in a QEMU/KVM arm64 guest with kmemleak and KASAN, on
-configfs-next 2e0fad9d2eae, where this file is the same as on
-fixes-togreg. After 50 mkdir/rmdir pairs of a dummy device, kmemleak
-reported 29 unreferenced 192-byte objects allocated in
-iio_dummy_probe() before the patch, and none after. Removing a dummy
-device while its character device is open still works: reads from the
-open file fail afterwards, with no KASAN reports.
+Le 02/12/2026 à 10:57, David Laight a écrit :
+> On Mon, 30 Nov 2026 18:58:11 +0100
+> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> 
+>> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
+>> direct hidden memory modification in the sequence.
+> 
+> I found something horrid during testing:
+> The compiler (gcc) will spill the value of a memory operand to stack.
+> So:
+> long f(long *p)
+> {
+>      register long x asm("r3");
+> 
+>      asm( "opcode %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
+>      return x;
+> }
+> compiles to:
+> f:
+>          ld 9,0(3)
+>          std 9,-16(1)
+>          ori 2,2,0
+>          opcode 3,-16(1)
+>          blr
 
-The patch is against fixes-togreg, on top of 8fb20cdf9c86.
+What 'opcode' is that ? Because powerpc is a RISC processor, there is no 
+way ALU operation can operate on something else than registers.
 
-This patch was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the change.
+With xor as opcode I get:
 
- drivers/iio/dummy/iio_simple_dummy.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+   11              		.previous
+   12              		.type	f, @function
+   13              	.L.f:
+   14              	.LFB0:
+   15 ???? 00000010 		.cfi_startproc
+   15      00000000
+   15      017A5200
+   15      04784101
+   15      1B0C0100
+   16 ???? E9230000 		ld 9,0(3)
+   17 ???? F921FFF0 		std 9,-16(1)
+   18 ???? 60420000 		ori 2,2,0
+   19              	#APP
+   20              	 # 5 "toto.c" 1
+   21 ???? 7E030278 		xor 3,-16(1)
+****  Error: operand out of range (-16 is not between 0 and 31)
+****  Error: syntax error; found `(', expected `,'
+   22              	 # 0 "" 2
+   23              	#NO_APP
+   24 ???? 4E800020 		blr
 
-diff --git a/drivers/iio/dummy/iio_simple_dummy.c b/drivers/iio/dummy/iio_simple_dummy.c
-index 28ae1e7b59..2f3ea3b419 100644
---- a/drivers/iio/dummy/iio_simple_dummy.c
-+++ b/drivers/iio/dummy/iio_simple_dummy.c
-@@ -23,7 +23,17 @@
- #include <linux/iio/sw_device.h>
- #include "iio_simple_dummy.h"
- 
-+static void iio_dummy_release(struct config_item *item)
-+{
-+	kfree(to_iio_sw_device(item));
-+}
-+
-+static const struct configfs_item_operations iio_dummy_item_ops = {
-+	.release = iio_dummy_release,
-+};
-+
- static const struct config_item_type iio_dummy_type = {
-+	.ct_item_ops = &iio_dummy_item_ops,
- 	.ct_owner = THIS_MODULE,
- };
- 
--- 
-2.47.3
 
+> That really isn't what was intended.
+> (I suspect it can also to the same for an output.)
+> The only way I can see to avoid that is to explicitly pass the address
+> in a register and use a memory clobber.
+> 
+> I wonder how much asm assumes a "m" operand references the
+> 'obvious' memory area.
+> 
+> I'm not sure what the 'ori 2,2,0' is for.
+> I also tried casting the pointer to a struct with a 'char x[]'
+> member - that generated an ICE when it tried to copy it.
+> Using volatile makes no difference.
+> 
+> David
+> 
+> 
+
+Christophe
