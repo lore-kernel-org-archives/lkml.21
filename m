@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.127
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200840;
-	b=OByy4T4RrK53eh+xr72lJWnHc5lBh1k51gAQuhYHVVaRu5wBlAqZw62hfyfHsWk9hLKz
-	 p6WQflkW4Xthg7XnCicTDznn2bTuzkcb6RfSeuTd8+vp3OrtaqLAHxMLqED4EC3A8gGws
-	 BUQ5k90GGHpFJE5goEi+ZoT0Ax5NOwbDjqQHfUHnEjykWPlVjzhgYESx9rhEQYIUHBo6X
-	 02kR3jWtsAQ2wViWwPSz0bVPUQYup8p24btk5qy6hLkI61ypJTc/17IcbxsNCZTHyJVS6
-	 1NRURqO+Sm61BpmS3ctD5SuxuffjNzx8N6TYv0fyg2OPRRInvdZx+6LEazVGdn+WsUA==
+	t=1796200882;
+	b=0qSHv/ijnExRsPYmBZg/qVmeG2PPGlOAhXnhgfPEEDSoXRw2880MqUuR/x9Ms7VxYIGv
+	 XJkTB4LNDlWkNnGb9D1w2EhtP9+qF8Q/6fAoN1P/t+UbT3WrKw1J1tafmu2JALB/UKSVd
+	 ETEV5X1IZanMGEItojk3ySr/u7UGr9bgwaUqQmclUnB2XiAkk5w4nfzcezcaTsRiSfg/u
+	 VYV1714noJBM5Bc1eJy1DikHmCrFLZhatw5VPn6OELwF849KBEk2ZbnmEe12zCRH/JZdK
+	 V5hRl3149tRuEETcx9XJLMe2lw+NM5zhu4m7hXms2qqmpzkUPahei5iBR9The3F/6Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200840;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7ZOaIp6FtH04TbCKi/Wqn7s8I+/rSX6yt2maPAIpYKg=;
-	b=xJVHjhd2v/VFXYvXxdFWHc9Q+Zz2m3YdYW7s+xHi03lzheDsxsVaSVfTMg7GlqyNvJVl
-	 HlfyVWyqroHiWWuENTv7/Z/4/AKsgFYjiSs4OrURYd6/C5BaUTVFfQvWOAGlcos5tiBU8
-	 9AWwRgppb2elYPAg1CyGFTsNOqOcVC2MmAZJtVQIpw9IgJjgDri6ndjjck/AXt+MVlgvY
-	 B/8011qd8rr3BNDV3fQUWuJfAGzgD74F+8LznhgqMoAQ+N8Ez4KsnrtDT/lXl7gSGOMzW
-	 vGPGXf6/tdICS+W8WzEe3SmevrlM61KfdOWOw/sOHqUmcrKxG4E+/0iIJ5/fmP1sOYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200882;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LE1MoOqD1bPBOB1PsiSMzkE5uV0FwBOCp5uwH58wo0M=;
+	b=Sn5XDY4gUPdVBmguyAQspS4+csNma/QaKrJTchNP/2htt5DYM4DUFNHNe8DU0ItMWLB0
+	 Ly9OIBR5AVZl3iODO6KIGELCiFj+H0i4dkahgBQjkV8yFHPNkT1qXhDFkV3tLAYoL4SOL
+	 UsWCA8qJKuNSWnbGTKPfgOsTv1FzCoesYw0pcj6DtQeS10mIS5++89Y1hhiJ6jS586SXA
+	 9vkeWkL2uiKlknUQ4wYSsizsrHPsV+OImlcc1qAqC0zkFHfs9gkLt9a7Q1FsKSMBoUUM4
+	 5GMaP1E7rNRvTmRlp0WcZDm4ts/n7BKOlKenWuRGXMF2RyodYrbHkMSBR/4UlMsuM+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.196
-Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=mtGETMzX;
+	arc=none smtp.remote-ip=91.218.175.127
+Received: from mta0.migadu.com (out-127.mta0.migadu.com [91.218.175.127])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E5F606A6A5;
-	Wed,  2 Dec 2026 08:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E5F606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07447997|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0609372-0.00119208-0.937871;FP=9250157689650681492|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdg0_1796200828;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdg0_1796200828 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:40:29 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mmyangfl@gmail.com,
-	horms@kernel.org,
-	linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F5C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96F5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=mtGETMzX
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4fb/Zi4t+S1MdG9+KhhHXFdicWsV7vR7qJyoKTsCIiM=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796200878; v=1; x=1796805678;
+ b=mtGETMzXhHQxeKEShy9MbTGj3cRc+fGrlHHNCcqw91gJhn815bUlhxqVkCrBRvxx5o6GXpal
+ X9frYgac+1wMAKtUmGx+UvA5nl9S76bgKrVtVihXJCiSbttKVzyGu2LSyXXlZTO5WDk8q/wacfO
+ q6+u5GbJ9fmE4CDdxtlyNUa4TFuDURS/48L0Py24uKqms3CsM85MrmJrNWHBCoWSSAfkIsk+gz7
+ KrdZFvNyfh3RgVIwBSOfzxVhn5ptmI5A21SdzgIsmnX8H/EI8f1pcznHKwCq/4oTt934FMW9vwS
+ GDaiSfiFn3fs/qgxraRyP4CW0+x0nvwwLF1bVk5SMb+aw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f6238328a1a38812;
+	Wed, 02 Dec 2026 08:41:18 +0000
+X-Mizu-Trace-ID: f6238328a1a38812
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 16:41:14 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	david.laight.linux@gmail.com,
-	ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com,
-	wei.zhang@gl-inet.com,
-	sijia.huang@gl-inet.com
-Subject: [PATCH net-next v18 1/6] net: dsa: motorcomm: initialize dsa_switch based on chipid
-Date: Wed,  2 Dec 2026 16:40:17 +0800
-Message-Id: <20261202084022.3716891-2-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
-References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
+Subject: Re: [PATCH v2 11/25] docs/zh_TW: process: sync
+ development-process.rst with the English original
+Message-ID: <aw_ZqoCPhC1by2-l@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-12-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,171 +69,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-12-chenyou910331@gmail.com>
 
-Replace the hardcoded dsa_switch configuration in yt921x_mdio_probe()
-with a data-driven lookup by the chip ID and Major. This is a preparation
-step for supporting additional chips in the YT92xx family.
+On Mon, Nov 23, 2026 at 07:02:02PM +0800, Chen-Yu Yeh wrote:
+> The translation carried no "update to commit" marker.
+> commit 2b7703e15a55 ("docs: use toctree :caption: and move
+> introduction") moved the introductory paragraph above the table of
+> contents, but the zh_TW file now has that paragraph twice: once above
+> the toctree, as in the English text, and a second, older copy left below
+> it in simplified-style characters (軟件, 裏, 瞭解).  A comparison
+> against the current English text brings it in line with the full current
+> original:
+> 
+> - drop the stale copy of the introduction below the toctree
+> - retranslate the introduction and the title with zh_TW terminology
+>   (內核→核心, 文檔→文件, 社區→社群, 編程→程式設計), and rephrase "in a
+>   way which is accessible to" instead of the literal "可以訪問"
+> - wrap the :Original: line and the introduction to keep them within
+>   80 columns, as in 8.Conclusion.rst
+> 
+> update to commit 2b7703e15a55 ("docs: use toctree :caption: and move
+> introduction")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Introduce struct yt92xx_series to describe per-chip properties
-(max_ports, num_lag_ids, ageing_time_min/max, dscp_prio_mapping_is_global,
-assisted_learning_on_cpu_port, switch_ops and mac_ops), and populate a
-yt92xx_series_table[] indexed by enum yt92xx_mode. yt92xx_register_switch()
-reads YT921X_CHIP_ID, extracts the major revision, looks up the matching
-series and fills in ds->ops, ds->phylink_mac_ops and the remaining
-dsa_switch fields from it.
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-The table currently contains a single YT921x entry covering the
-YT9215 and YT9218 majors, so behaviour is unchanged. Store the matched
-series in yt921x_priv for later use.
+Thanks.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
----
- drivers/net/dsa/motorcomm/chip.c | 74 ++++++++++++++++++++++++++++----
- drivers/net/dsa/motorcomm/chip.h | 19 ++++++++
- 2 files changed, 85 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 82f364986aeb..197dadb1046a 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -2699,6 +2699,68 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.setup			= yt921x_dsa_setup,
- };
- 
-+static const struct yt92xx_series yt92xx_series_table[] = {
-+	[YT92XX_MODE_YT921X] = {
-+		.name = "YT921x",
-+		.max_ports = YT921X_PORT_NUM,
-+		.num_lag_ids = YT921X_LAG_NUM,
-+		.ageing_time_min = 1U * YT921X_AGEING_TIME_UNIT,
-+		.ageing_time_max = U16_MAX * YT921X_AGEING_TIME_UNIT,
-+		.dscp_prio_mapping_is_global = true,
-+		.assisted_learning_on_cpu_port = true,
-+		.switch_ops = &yt921x_dsa_switch_ops,
-+		.mac_ops = &yt921x_phylink_mac_ops
-+	},
-+};
-+
-+static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
-+{
-+	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
-+		return &yt92xx_series_table[YT92XX_MODE_YT921X];
-+	else
-+		return NULL;
-+}
-+
-+static int yt92xx_register_switch(struct dsa_switch *ds)
-+{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct device *dev = yt921x_priv_to_device(priv);
-+	const struct yt92xx_series *series;
-+	u32 chipid;
-+	u32 major;
-+	int res;
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
-+	mutex_unlock(&priv->reg_lock);
-+	if (res) {
-+		dev_err(dev, "Failed to read Chip ID with errcode: %d\n", res);
-+		return res;
-+	}
-+
-+	major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
-+	series = yt92xx_series_lookup(major);
-+	if (!series) {
-+		dev_err(dev, "Unknown Chip ID: 0x%x, or unknown Major: 0x%x\n",
-+			chipid, major);
-+		return -ENODEV;
-+	}
-+	priv->series = series;
-+
-+	ds->assisted_learning_on_cpu_port =
-+		priv->series->assisted_learning_on_cpu_port;
-+	ds->dscp_prio_mapping_is_global =
-+		priv->series->dscp_prio_mapping_is_global;
-+	ds->ageing_time_min = priv->series->ageing_time_min;
-+	ds->ageing_time_max = priv->series->ageing_time_max;
-+	ds->num_lag_ids = priv->series->num_lag_ids;
-+	ds->num_ports = priv->series->max_ports;
-+	ds->ops = priv->series->switch_ops;
-+	ds->phylink_mac_ops = priv->series->mac_ops;
-+
-+	return 0;
-+}
-+
- static void yt921x_mdio_shutdown(struct mdio_device *mdiodev)
- {
- 	struct yt921x_priv *priv = mdiodev_get_drvdata(mdiodev);
-@@ -2741,6 +2803,7 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
- 	struct yt921x_reg_mdio *mdio;
- 	struct yt921x_priv *priv;
- 	struct dsa_switch *ds;
-+	int res;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
- 	if (!priv)
-@@ -2767,15 +2830,10 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
- 
- 	ds = &priv->ds;
- 	ds->dev = dev;
--	ds->assisted_learning_on_cpu_port = true;
--	ds->dscp_prio_mapping_is_global = true;
- 	ds->priv = priv;
--	ds->ops = &yt921x_dsa_switch_ops;
--	ds->ageing_time_min = 1 * 5000;
--	ds->ageing_time_max = U16_MAX * 5000;
--	ds->phylink_mac_ops = &yt921x_phylink_mac_ops;
--	ds->num_lag_ids = YT921X_LAG_NUM;
--	ds->num_ports = YT921X_PORT_NUM;
-+	res = yt92xx_register_switch(ds);
-+	if (res)
-+		return res;
- 
- 	mdiodev_set_drvdata(mdiodev, priv);
- 
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..b58b47883b91 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -18,6 +18,7 @@
- #define  YT921X_SMI_READ			YT921X_SMI_RW
- 
- #define YT921X_SWITCHID_NUM		4
-+#define YT921X_AGEING_TIME_UNIT	5000U
- 
- #define YT921X_RST			0x80000
- #define  YT921X_RST_HW				BIT(31)
-@@ -503,9 +504,27 @@ static inline u16 yt921x_info_ports_mask(const struct yt921x_info *info)
- 	return info->internal_mask | info->xmii_mask | info->serdes_mask;
- }
- 
-+enum yt92xx_mode {
-+	YT92XX_MODE_YT921X,
-+	YT92XX_MODE_MAX,
-+};
-+
-+struct yt92xx_series {
-+	const char *name;
-+	unsigned int max_ports;
-+	unsigned int num_lag_ids;
-+	u32 ageing_time_min;
-+	u32 ageing_time_max;
-+	u32 dscp_prio_mapping_is_global;
-+	u32 assisted_learning_on_cpu_port;
-+	const struct dsa_switch_ops *switch_ops;
-+	const struct phylink_mac_ops *mac_ops;
-+};
-+
- struct yt921x_priv {
- 	struct dsa_switch ds;
- 
-+	const struct yt92xx_series *series;
- 	const struct yt921x_info *info;
- 	unsigned int meter_slot_ns;
- 	unsigned int port_shape_slot_ns;
--- 
-2.25.1
-
+> ---
+>  .../zh_TW/process/development-process.rst            | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
