@@ -1,92 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181418;
-	b=DwWiq76QIzCPyz3MBcgVYjQstiUUlTqBKlEFb4/1BMW+NTBtNxXkg9yv+qoONVkKC12Y
-	 kE2tLVlNsGQwRUiZ6ixNyZ8ziNYTkzw3/3U4aPfIWcAbvF/NLQr+ZYnfcFXlaN9YIOzLF
-	 y/3WtqMqK6va/h3GjJlmWLzjSCLCdGmkFQxkSmeuzb/9D9WCBdCeXN138Z/P2/aIqRvVb
-	 ZBmx1KKW5g+TyKq2mSwGB9zUbmaglLr+1mB2GID+1VoTOcwJSG8ExtGBNr7upP1EAD53H
-	 8pBUNh/aDitJ6YUK6mbbwtsUH8oNyUcNOYrJCz7vATf8iMqbCKT9di67kJWvjmQ5yqQ==
+	t=1796181421;
+	b=IS+YlOelqKDPrskWw/v5wH/cWP84iP3DAyiuJ0a1LSqWq4wcgAIwRravcHE/KRtTb+4e
+	 0e9U/cAUzJjPgE44kEvDjzTFCSoheVWmfN4aD97I+yYmy+T9224c5CdvD2UpcIrbXMQ/M
+	 rVQqREBvDuyMy0m0xuvjXtp9Z5dno3oVQ1BuvwSgokl/FU4IwUyHMYlJJ4mrLVjE3Tbgc
+	 hmLaSlKP3+7jA9xcsiw+fTy6vLql4FPdBYarX18q/eITAOrHQoqZm/qTTIT5RTq82+eT0
+	 kvcvzjtChjveYQgPkac2+0WHc0cVdP/E/7YuA/ug2O97jqlIqYpGZbEk3k1hhksidwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
-	b=n1U4RyxpyYX7JZ3EIBBZ8WyVmmLKwfGpxhFNw4jOcmZ2LCRYAPBqsIKu6gXjrjQahLB3
-	 yW18f+R9IhZOs/tvNB0rIfXCmy8Ql/Zz9VJPK0ATsBp61z/EQCHpdCsAPoz9PR7ApUR6q
-	 TF9bNSE18rYOZijFle+GzUvnUygbxq0bGKv23AAw20RP3YbatMFBdrRMqX5aNLKmyKK7e
-	 FbNVrT5gNSGPr2gQfpjSUiZ+pczBDa3LMYMaKKeJpbM0XAAZrMTzokhrvK+GgRCV6b913
-	 B7lzKhLTVpIr5ktc6t3suWBXZQXP9ykL/jmP3V0ZOo/vrWB0nBQZZlNf1UuSb1XEsIg==
+	bh=zg42j07HhZyxm5Sle/CMP5m3Fsb5VRXlaLNy87tKqm8=;
+	b=lYocK+JcYlFO3HlVB2tpVvOedGiqSwnMhxMtXDQYjqi/2dKKELxdcNHgIP7fUhyLO/LK
+	 uiHATjYEahl2TK8f/wX0CVhRDfNPhtapYGN5Zqsq5z6zBApNvWsJz6WcBEDgMw0hqe68a
+	 KRbCr6z/tjHJANnHxbShijVs19b/ADvk+tcanCLePqn1H9ukMIKp+xBLP5pQ9CxNwynX1
+	 9Kq3Q6aljAEP9mHMxsbSFQmsrgq75XyvREpVsPNiqP8OHMM2KQNhu6Nrpp6eGv00mtsK9
+	 Nh8Jdb7sF4OxmWGj55mfKFj0GwxaLnc5tmsOT+PYriBdrDFAyRlmJ/w+LQ+4JmKjBYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agW5jOyA;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5Ipzw6C;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CA3606A6B3
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CA3606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 178F960A260A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 178F960A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agW5jOyA
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7539626f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5Ipzw6C
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so7228803f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181417; x=1796786217; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181419; x=1796786219; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
-        b=agW5jOyAiC/Qx7mRfLyj7SMGO/4jS/9ysOwNZtTCP3oNex0GCeT9c7LzOjpgZGtRga
-         7TOuxPGjWchGUN7wfc8MzV7KMv50fQvqsfue2ASJXn2uVO3D8UP1T9Oz6aEPP42/e6l7
-         Xb7ebinYEnM7oqUIbyofgWkPg1ebe8s6hABxvVsJW5CXSXl1CAqDH4A7DODMn5LX8IFa
-         lsY3Kn4SzjPv1N8eJHe7JlFWFJrORJU5JjVKeC6lE8bd3OXV4+SPAEca6DeviAZeaPIW
-         3b/c9JeveZI7NEh/nypdoPXLYj9GxejaRK+iPF255tF1oHtHKYYE0k6wl8PloLxpR2zX
-         h40Q==
+        bh=zg42j07HhZyxm5Sle/CMP5m3Fsb5VRXlaLNy87tKqm8=;
+        b=b5Ipzw6CtkZF+heENkqsXslh61oCjg0Ey8DKCyVjRmguR/NqUXQYM3MB/dR6H/cyi9
+         eMrmBqdYCRmUQ9CsoycyA/jqQpiqA2mLU3VUUDRIxTMl73dy62dxsZef7nRkVWLbGS3Z
+         2JYoCan0r7FLfWK14TcJZ6JC8F1zEQ4W7nR1ly19plLiUEAK6JYwa6JQkJkYXyy3++qR
+         CrjwFIGFJZi1lUlueQNEpdjPI4Ba5vbz0W6XbI9ecjbXSFB7JnKiaGXcF3Gcs1TENZVu
+         kfpbOMXVNuARsJQRcr8bFj6eArbbusdKNa4Npzq0l26OlWA6LgwYRdtarroQ0KNkzhJr
+         iuTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181417; x=1796786217;
+        d=1e100.net; s=20260707; t=1796181419; x=1796786219;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
-        b=O+atrELXPoyUq2Un+bgYBB69TIHctODHl3NlA4GPhnqex/MR7v8GA+VrKamMk1Bo8K
-         1PvchaeClR0BxRP4aUXrmhgNvmFf9MKDuMOhvczihlGj4qygmnorhAone+8f/01YZ4C5
-         PHjEqjlu0P+HtRwfp68KyTUlnCh9s/2kbBs1SCzy+Laxw2u87EJNnr9RtxqNabO0N1g3
-         K663lRg4MaNy5Arafv5vH+bNdeCaaaZzaypiwCTgjUlfcEGHC191T4PlhnoZlnrN34D4
-         +s+NkPimAjj/1pKNf73RtgnFli0XHhqTW0AC9aexYMo/a0590A+TUcJ1HRt6ehgg1Jo6
-         XK1Q==
-X-Gm-Message-State: APuU4Z9yUfTAu1GTiRdDltsk9rZsJ0vQN7rhGwlDq3oLcfy90zw7wxlv
-	yG1dTCBKQuu1cQ5ckLQeqqckV6xcvP2/la1/QnomkPa6OqeunVy0yEAsCP2EpavAbnhvO30U
-X-Gm-Gg: AZFdTZcRA3FKdqWK9jINY0bAMSvvYjGy/hycQi72IeY4otVvH3mNjax3YDh5fXn7tAM
-	jZNPpOGu22WOb37D04+hTncAOVmMTY5yZ6nDm9enjIhm5/PlU2qm0+/gFneFt9Od34MOXW/e18Z
-	yNVSQZuEx5bWXB+uOIreq33yMtkmZrP0TWen1ZrBG64yXCwtLm/uFbIu2fumQYiEaL1IUdLZeA+
-	/kZ0aGDT2z1u0HZZfrxlgrYO3FlqzTGgLTsrP3H98tnp7qMPLa1bM8vqhLfYrOSbCqfo12e7RtX
-	jCJkQv28IZLPSutedXb3av89V9Kop6i4yg2gx1syZYxph0Jqnh5YxHBa3q8XUN3z7yJPR4rlyH2
-	hP62UNF8Rb+xsLDthaqoUYTlrFpL+h80AfY4JQWxnZhtgqNs8iS5dbS5x2/sjHsikQwmMvZ7qbQ
-	xBHX1t5jefo/QNxwUBoZ2xFhJ3TbC0Qu7LLEr+H0W2N2EMQsFNelMbTZz5puGF39PgCKE3tYpQD
-	Gl7Kzx3tYVO3MAKLhUjDQztXGs8dsuAiakuarixSH8x1c3hqjfOR+JC9Y326dph59NqyYfdApdb
-	KOnV5n30WIQQ49czt/ZS5myihx9+iRSUg2/Axg==
-X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr70550861f8f.2.1796181416596;
-        Tue, 01 Dec 2026 19:16:56 -0800 (PST)
+        bh=zg42j07HhZyxm5Sle/CMP5m3Fsb5VRXlaLNy87tKqm8=;
+        b=iZ1xEF2dKynz4A5PQgROrAgjqy9aJ/nRLwgJLgrjlaL2EDuKBQVDXhmd/WXtbiJ9B+
+         mNHbZ/YyxMMy3X/KWJVIOp0OX1Fp5CUZ9DfYeSF8nXp8js07yK59OzP7VkQDmDbu6Q+6
+         +uw0+wS/pGmbpPgQm7TKwj7cGPvMmPxZaGTbGFhSJW2Xyl7kgM+DFhneJrmmirgpcHBP
+         lFLKjnSPv5OSVIJpLFfJv/BLYYL2fN/shW64Y7dM339z92JlHNMFMeyjLLEytOF0KPD0
+         e9b9oSBIibHu8ISRc5FLA/NVt1wDY+QhJMvcB4JGTqe2EFnoj9wNRxTM/FbctyNoJwqo
+         54ew==
+X-Gm-Message-State: APuU4Z8K1bJDvMH5cOMKwTppl+k0wMRby9VTrx8sV0qTvUzk1jgUGIa7
+	S8k1Wo4Ny7Qh0dfD5ylj1gtojnxLOH/V1mQaF+vHyOcUk3crCMLM1LcDz6hw6RahnAZAvhwg
+X-Gm-Gg: AZFdTZddLCS5Itnl2ufaxv65iMJei3P2KTtt2fVZxPqgvomSeQAca4dsgpTzFJKn06J
+	vlMoFr8Os4/x/x3JSzRlO3SYZOScGvr8DJS/MWSR+yxNUIzkBVKNQI2hAo1bvNYkI2c5V0GR8WD
+	8QUkwvXu83Qyex04rxSdM/0EZSZc3LmpiM/aOSb5EA5dF787yPH4wBTdpuN4i5LatoIC4W0j+J/
+	OXedxk4E8BnTXuH+iDj0/1rooW+2ro4+G41C3mNrBE212XtaDnzSuhFViWqpEUXcd5tG15c9S+U
+	SRb0Ap9oGXoAvegGMyqio8qbX0EOjI1xLF2J/OwFVbxcD8SOoETulFSEM43w8t8kqrHPv3ee0kH
+	vQdcBG28E5c2Pdr3QJJEyQDOTseVX+55EiFGITdgJ4QrI9UqbovfnYpTEvTLCzv6iGH64KTv4U2
+	011MvqKXOZ93zSmNrj1qKHkMk7dHEMB7Ab8tGIcH2IUP2fs/dwK1C2CZMCccKFO/J43HsZB40oD
+	c0KO85QY1CURu6e5/WLuYj/LUrr2MQTC5e9njs/twTCXagpgTw3QGM03TBNWd5IpW+Pts8KIyDl
+	wHy+boirycZI7LUksZB6N7eVXGrRAqJfPCYdol5kltOHOh92Sb05Es4pmTY=
+X-Received: by 2002:a05:6000:2085:b0:49c:192f:cf20 with SMTP id ffacd0b85a97d-4abacfea524mr75503162f8f.6.1796181419500;
+        Tue, 01 Dec 2026 19:16:59 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.54
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:55 -0800 (PST)
+        Tue, 01 Dec 2026 19:16:58 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org
-Subject: [RFC PATCH v2 02/13] mtd: mtdswap: Initialise mtdswap_ops with a page size variable
-Date: Wed,  2 Dec 2026 03:16:23 +0000
-Message-ID: <20261202031647.1690622-3-ericcurtin17@gmail.com>
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org
+Subject: [RFC PATCH v2 03/13] mmc: mmc_test: Allocate the scratch buffer with the test buffer
+Date: Wed,  2 Dec 2026 03:16:24 +0000
+Message-ID: <20261202031647.1690622-4-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -104,39 +102,53 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant, so it cannot be used in the static initialiser
-of mtdswap_ops, whose .blksize is PAGE_SIZE.
+compile-time constant. BUFFER_SIZE is derived from it, so struct
+mmc_test_card can no longer embed a scratch[BUFFER_SIZE] array.
 
-Define the structure with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which
-initialises it at boot when the page size is not fixed and is an
-ordinary static initialiser otherwise.
+Make scratch a pointer into the same allocation as the flexible buffer
+member: allocate 2 * BUFFER_SIZE in mtf_test_write() and point scratch
+at the second half.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/mtd/mtdswap.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mmc/core/mmc_test.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/mtd/mtdswap.c b/drivers/mtd/mtdswap.c
-index 7b20e49d5a25..469902a4d397 100644
---- a/drivers/mtd/mtdswap.c
-+++ b/drivers/mtd/mtdswap.c
-@@ -1472,7 +1472,7 @@ static void mtdswap_remove_dev(struct mtd_blktrans_dev *dev)
- 	kfree(d);
- }
+diff --git a/drivers/mmc/core/mmc_test.c b/drivers/mmc/core/mmc_test.c
+index 4dc16649e61d..686e91b36ab6 100644
+--- a/drivers/mmc/core/mmc_test.c
++++ b/drivers/mmc/core/mmc_test.c
+@@ -138,12 +138,12 @@ struct mmc_test_dbgfs_file {
+  * @highmem: buffer for highmem tests
+  * @area: information for performance tests
+  * @gr: pointer to results of current testcase
+- * @buffer: transfer buffer
++ * @buffer: transfer buffer, followed by the scratch buffer
+  */
+ struct mmc_test_card {
+ 	struct mmc_card	*card;
  
--static struct mtd_blktrans_ops mtdswap_ops = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct mtd_blktrans_ops, mtdswap_ops, {
- 	.name		= "mtdswap",
- 	.major		= 0,
- 	.part_bits	= 0,
-@@ -1485,7 +1485,7 @@ static struct mtd_blktrans_ops mtdswap_ops = {
- 	.add_mtd	= mtdswap_add_mtd,
- 	.remove_dev	= mtdswap_remove_dev,
- 	.owner		= THIS_MODULE,
--};
-+});
+-	u8		scratch[BUFFER_SIZE];
++	u8		*scratch;
+ #ifdef CONFIG_HIGHMEM
+ 	struct page	*highmem;
+ #endif
+@@ -3088,7 +3088,7 @@ static ssize_t mtf_test_write(struct file *file, const char __user *buf,
+ 	if (ret)
+ 		return ret;
  
- module_mtd_blktrans(mtdswap_ops);
+-	test = kzalloc_flex(*test, buffer, BUFFER_SIZE);
++	test = kzalloc_flex(*test, buffer, 2 * BUFFER_SIZE);
+ 	if (!test)
+ 		return -ENOMEM;
  
+@@ -3099,6 +3099,7 @@ static ssize_t mtf_test_write(struct file *file, const char __user *buf,
+ 	mmc_test_free_result(card);
+ 
+ 	test->card = card;
++	test->scratch = test->buffer + BUFFER_SIZE;
+ 
+ #ifdef CONFIG_HIGHMEM
+ 	test->highmem = alloc_pages(GFP_KERNEL | __GFP_HIGHMEM, BUFFER_ORDER);
