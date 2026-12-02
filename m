@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245755;
-	b=l56YAJAynZFppZgfqWwicqv2ZcCbm2PIZ6Ks07FwU8G2kYLEJfAQFA/HBUIn5xoVr4UJ
-	 EB6LFQubmCqEX/Q3D4haoVIRP6dypnFg62aqeva/AfrgX4Wjn2Ouy8UAhHERYkyjT+O58
-	 VpVkPNPV8xADALMIStdD7wuh+9ZtxC4qenGNv/XN+i+bfS0c3pD4oFkt1fLYg8j68lp5T
-	 tN0NlzatQKzNu8n/iLVQQKx6vEHkaH5846wmx7zXne5gFCgl194thYgV1brToKB1xxl8B
-	 rrvYZmtoBmenF99z/ThWAQBLqHzdj4jOzpxLC29hR0miAavz+CeCuHqr/Y8LLiYkqpA==
+	t=1796245804;
+	b=ael/lAWGBb+oYph0ygMKWw/2lQGjSWCgB3BTTQRpmB1UaXfAGqZnvOnPk3E+F7Bd/6pq
+	 HCgMQnT/JC+cQwddCjk9HJzNwtTZig9XexICsnnMwb6AWbvDp58llu5kg7OY3MOp4a4oP
+	 PrNgNRcNCOqhHBEWNW/shA255uV1zAxn73pPDzJrmKgJi4hA9qZa0xTqP66v2k1DMjpaa
+	 gqfxH63Js32UjGYQj9gCaPUEHZKxS/b0W5/jIReNRQrPz3vgOlqMeQs+mqto3C2vrGeYF
+	 1EUhE20eJiB+6kBk/QusYiE8AqrFAhZ6p9ulFh9/WwELhxOlherROYoLiiENJOywGsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245755;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eVv//j+y11pFv5m29aaVVFRgFaUTzbGhl/mDNdsB2jI=;
-	b=roiTXmc3p0Jpg1f7PPfpXZNyg2o9aOBjXhKDKwXnmFDMlbrduUifG09sk7q0ChyPOoPG
-	 b25Xn9s6gRGWdrsO7+YQzUaO+XoPYRyx/RvszjUe/o0Ph11LddWu4YCUFlXmzvQ8If9vN
-	 TFya+II0jb/1s/XHpYLV/i8SMm0V0ShHSYrZJ9vdJZ12RoNbyEKzc/CLKe8ELgqR6TpPt
-	 F4FkMBXMbyZ0o8Pp1Gf/ihws58VLDrCyQundt1mJjmIf1hfRgueTO68NSeXiaVy4a/jVK
-	 mcs1g7nXdesUYIJMhNARBah1+sXQBH6GX7oJls9GDNaqbqr1gW6Bp+lmpeptdupg4EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245804;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
+	b=UHiyChsQWw9R+j+O/s75sr0AMc5yZsYhf/DVnnyynNx+iHl8PlW3f+xZRt8P2jce/GZU
+	 J0yRZ4FdYzaFgC9dq/7PeCnn9mAJHZ/QNPJvRr7ZEj7mR9qrGdG83zJhDBmIN4sp0GhNg
+	 9pDlzsL43gjG/aK1nkIvpMb5PuhBUDqX1970ZtpmTVYsiWkavZQm3yeInD7/8fw+BVOoS
+	 0qH/nsxaSQV+1POM81Nkq0joUoNkrMedEdtl/hgmf4Lo4R6lKCkUshMTtrh2JPMACxTax
+	 yHN3wuoDG1RzaKrqyUNkJn8ZpdhyldM9xZ67GP+g9d6XswkazR74DMsrtI900pM8kCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1A606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B1A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E7606A322;
+	Wed,  2 Dec 2026 21:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pu9oUytOFD9iwleR9LoXpvK8IadPRVjcVKjLObYbbTM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796245746; v=1; x=1796850546;
- b=SZWtXe3sLw3dDLSphDYyiOUZtYE9EyDAmbEugv9nEs80SaXBvVf1PcHuyBHnHdca8Spsii8g
- weJ2LQtZULe/1yOW7/F3txqDRn10b1FPWa0nRVX87XE8yozbEj1z4oBsAZ05qteOQyBOZNt2BJm
- SCqwIDqqfTrT3bgbYdFzAgnY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cfbaf85b202e57dd;
-	Wed, 02 Dec 2026 21:09:05 +0000
-X-Mizu-Trace-ID: cfbaf85b202e57dd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b393463a-c80d-4a3d-97d0-52219fecbccf@linux.dev>
-Date: Wed, 2 Dec 2026 21:09:04 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8EB1F00893;
+	Wed,  2 Dec 2026 21:10:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796245803;
+	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=gpDEHpAoMiprCBHz7HJzUV0plVZ8Ux0myDVp465Xa9EkLqJPnQO1D9ifEX1XI193t
+	 ZTVOR/qXQru/dUF13+h6oJV0AemnYojG5mwPFXQYpm3YbtqkDPNeZzMA2Cqw8Kryn+
+	 yjZoJj2aDXngOOp69CWezojTuTInxU1oAH+vSsjPqrRnOFmBFmb3gy+HcbowmpTvc7
+	 vaAsuHsHlI4nRL6kahN4gM19VKV7DYFMLlFLYkOw/a9edkWCY7A4PiDsRxB9fRYHXw
+	 f6nQc4g6BSxuqyaOs1FmY6AYXYcoCQnwdarsG+Qtfz3lwFqLHaPtMJyg0SZTnRG1rm
+	 tqILwOWbW9/Ig==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id A219CCE0FA2; Wed,  2 Dec 2026 13:10:03 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:10:03 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Joel Fernandes <jfern@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Josh Triplett <josh@joshtriplett.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Shuah Khan <shuah@kernel.org>, rcu@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Run TREE03 priority-boost and
+ forward-progress tests separately
+Message-ID: <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202170448.2675647-1-jfern@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,92 +65,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
- <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
- <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
- <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
- <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
- <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202170448.2675647-1-jfern@kernel.org>
 
-On 02.12.2026 18:05, Birger Koblitz wrote:
-> Hi Vadim,
+On Wed, Dec 02, 2026 at 12:04:45PM -0500, Joel Fernandes wrote:
+> The priority-boost test holds a reader in an RCU read-side critical section for
+> up to test_boost_reader_ms of CPU time, which can hold a grace period open for
+> seconds. This interferes with RCU's forward progress testing causing OOM
+> errors.
 > 
-> On 02/12/2026 4:12 pm, Vadim Fedorenko wrote:
->> On 29/11/2026 17:24, Birger Koblitz wrote:
->>> Thanks Andrew for reviewing this!
->>>
->>> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
->>>>> +static bool ptp_enable;
->>>>> +module_param(ptp_enable, bool, 0);
->>>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
->>>>> +
->>>>
->>>> Module parameters are not liked. Is this needed? Why not always enable
->>>> it?
->>> I was not aware of that. I will enable PTP by default. That it disables 
->>> NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
->>> AX88179A for the extra PTP functionality, and on the AX88279 no impact on the 
->>> rest of the features whatsoever. PTP also does not cost any resources when 
->>> not in use.
->>
->> Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
->> timestamps are requested?
->> This is a deceptively simple question. There are actually 3 sides to this:
-> - Is it possible for the driver to change features and are they then picked up? 
-> I investigated a bit and that appears doable: drivers can update their features 
-> and just call netdev_update_features().
-> Features like NETIF_F_SG/NETIF_F_TSO are then handled dynamically when treating 
-> SKBs.
-> - Then there is the question of whether the driver can enable/disable PTP in 
-> order to have NETIF_F_SG/NETIF_F_TSO or not. This is a bit more unpractical, 
-> because it requires a reset of the device to activate different firmware options 
-> and including power-cycling the internal PHY.
-> My understanding is that it is the PHY doing the timestamping and then the MAC 
-> and USB interface handle the timestamps coming from the PHY. Cycling the PHY is 
-> definitely necessary, without it, no timestamps are generated. There is already 
-> a fallback in ax88179a_bind() which kicks in when PTP setup for some reason 
-> fails (e.g. because the firmware version of the dongle is too low):
-> /* Disable PTP functionality again and cycle PHY to take effect */
-> ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-> ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
->          msleep(50);
-> So that is not very practical, but doable.
+> This commit therefore runs TREE03 with only priority-boost testing by setting
+> rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
+> forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
+> CFLIST so that both are run by default.  This costs one additional scenario
+> however it prevents modifying new and existing tests which lowers risk of test
+> regression.
 > 
-> - The third part is I believe the tricky one. Timestamps are requested when you 
-> send PTP frames and ask for timestamps in the socket. In practice, you use ptp4l 
-> and bind it to a network interface. If this does not have a PTP clock, it will 
-> never ask for timestamps. So the driver needs to set up the PTP clock even if 
-> not providing timestamping. I believe this works, because the firmware options 
-> are for the timestamping functionality, not the clock. When an skb is sent it 
-> then carries the SKBTX_HW_TSTAMP. So basically out of tx_fixup we have to ask 
-> for a reset of the device with subsequent link-down/up that takes a couple of 
-> seconds and may have network manager and company kick in.
-> I believe that to be impractical, but maybe there are better ideas.
+> Signed-off-by: Joel Fernandes <jfern@kernel.org>
 
-Well, technically timestamps are requested once .ndo_hwtstamp_set() called with
-tx/rx configuration which enables timestamper.
+Good as a workaround, and has the benefit of being simple enough for
+the upcoming merge window.
 
-But if this actually needs PHY reset, then yes, I agree, it might be
-impractical. But I would consult with vendor whether it's actually needed, or
-it's just implemented this way to be sure that driver doesn't expect timestamps
-before it's actually enabled in HW.
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-
+> ---
+>  .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
+>  .../rcutorture/configs/rcu/TREE03.boot         |  1 +
+>  .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
+>  .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
+>  4 files changed, 29 insertions(+)
+>  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
+>  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
 > 
-> Cheers,
->    Birger
-
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> index 98b6175e5aa0..44a3d6e24d8e 100644
+> --- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+> @@ -1,6 +1,7 @@
+>  TREE01
+>  TREE02
+>  TREE03
+> +TREE11
+>  TREE04
+>  TREE05
+>  TREE07
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> index 90318591dae2..0c2c8beba4cd 100644
+> --- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+> @@ -6,3 +6,4 @@ rcutree.kthread_prio=2
+>  threadirqs
+>  rcutree.use_softirq=0
+>  rcutorture.preempt_duration=10
+> +rcutorture.fwd_progress=0
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+> new file mode 100644
+> index 000000000000..2dc31b16e506
+> --- /dev/null
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+> @@ -0,0 +1,18 @@
+> +CONFIG_SMP=y
+> +CONFIG_NR_CPUS=16
+> +CONFIG_PREEMPT_NONE=n
+> +CONFIG_PREEMPT_VOLUNTARY=n
+> +CONFIG_PREEMPT=y
+> +#CHECK#CONFIG_PREEMPT_RCU=y
+> +CONFIG_HZ_PERIODIC=y
+> +CONFIG_NO_HZ_IDLE=n
+> +CONFIG_NO_HZ_FULL=n
+> +CONFIG_RCU_TRACE=y
+> +CONFIG_HOTPLUG_CPU=y
+> +CONFIG_RCU_FANOUT=2
+> +CONFIG_RCU_FANOUT_LEAF=2
+> +CONFIG_RCU_NOCB_CPU=n
+> +CONFIG_DEBUG_LOCK_ALLOC=n
+> +CONFIG_RCU_BOOST=y
+> +CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
+> +CONFIG_RCU_EXPERT=y
+> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+> new file mode 100644
+> index 000000000000..fcb164650a22
+> --- /dev/null
+> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+> @@ -0,0 +1,9 @@
+> +rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
+> +rcutree.gp_preinit_delay=12
+> +rcutree.gp_init_delay=3
+> +rcutree.gp_cleanup_delay=3
+> +rcutree.kthread_prio=2
+> +threadirqs
+> +rcutree.use_softirq=0
+> +rcutorture.preempt_duration=10
+> +rcutorture.test_boost=0
+> -- 
+> 2.54.0
+> 
