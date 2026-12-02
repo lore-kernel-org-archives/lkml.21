@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195927;
-	b=fMDLJq9XXmqvenNQOMhZKxpflykwO08U2CG+bRIgt235jioiONYlYqF/uE8TxmKjiVwT
-	 KydmDwJAat9dPSErBcgfUZz/ZRYTX/6lhn1RBcmY9o5iznAUjAMsLcnDSAQ3nl4PZDihn
-	 R2oqi3TgCXr74F7/vj6f6QackAHlVQ67zgX/8yzR2Jzv6JQ+DQpe6QDpZex1yG7/oTrzn
-	 z9dt1zVYP+DmBklIu87zYi7VS0IEYdz/5cUbJq8eB8JuNbjlx3QVLdhMGgxrSIXzzGrYf
-	 aCQTwob1WIAWQc1UP0K1zacwC0I7jWh6ADNxvBlrpwdtBtCAJfIS/bcTKhNYOO0Q5Pg==
+	t=1796195933;
+	b=IsojgBoAN6ZCyg7/aNfNHR8f3kBiIIi/0Kc4jsDf0hOl5BkeO4eWkyuE7fDsvBZkJuDv
+	 2wNHQwZrQ2ri8Uo0HSOBkxYkEjulKE4L9ZQKvXRPhPxEYJLUSFX+F/1/08xPRnYwFSpY1
+	 DHewjj1jje91xnC5MOvaqv2sAeaKqfNo5gvTfbkogCvm1pcUo6Tkgo4h9zEbZtMI8m4Uf
+	 XapOPBDebM+e5zh6IEeUIyE0nfcYenYImIMTGObCWiOF3ISnaC800QoGLzxh4e9k9B67x
+	 iIzvnaIawQplon0U417LbJ5EZLTxroP1AIVn7ts5HxRwMEFbIc30X1uHtqvDpokryIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GpFyGsNUKiDgvRcafHgNURQDrz7Z9FX+zKC2iNz1V4k=;
-	b=liwU35HV5482p2xAhRIEXt12qGyL9qSuUhaYBvWbXFomTvvMpZLeHPnxGZyJyfPwKDX5
-	 xmbv1ENnogAbV2f48nX2zjgBEYz+KrXl68T7MgZ58T/KuBoCtu1mSne0KnW+/fJEiL2Cj
-	 40Dp8VMm9r1SBIzyYdlsKoPqaQ9oZE1vuOv98T781EmnoexVX29BETXSKU8tZo9OhrmAW
-	 3qJok0TbFoNYCWkRzYL6UMQt4m0FDGo4Ms/tijueIjX8vK4QcjhOy5afF73NWjU9xk9R4
-	 OfIf5vW5iEfUlmfsanBqSwnjNI4Mmrbnje+k6X83LQmPgAOaZtU7vwxEPrXRarCp5pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195933;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2g2o8Qst0ZbOhY/x3a0pZxfHmdNF2DgG8Ae9i/joPlo=;
+	b=1NSIH1TpOa6VYEBJClZ4E1/Q/PwF5+1OMol4YK9yX0ysGxV3IDosioC0lZLhUY4rLdR2
+	 YTwsTxd8TgphOsdDLYEH+jWmmEd5O+9F9iF720+mfK84GTCzEfuzT72zMSVv2y1zPN0wm
+	 6Ki4YOiwrEQEblArNR5D5T9RLLnKsRUYeSMskLiZ3sT+S1nhNNmCSoqqdovTZ2OHqoVTG
+	 TA48qNcKQx91vAVqF+H6014ZHpQnXgvuGasq2gZnKQtL553af3BlPOewZhony/nmyMNoh
+	 cqt0ood4v1hZuteYn8yaLI6PiRzgpk38lvwB6/E+2GKJvM3N/cGiC1K1FBhVBfLisBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huaqin.corp-partner.google.com;
-	spf=pass smtp.mailfrom=huaqin.corp-partner.google.com;
-	dkim=pass header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ygj4fQG8;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QKgTdjAM;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52E38606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52E38606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=huaqin.corp-partner.google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaqin.corp-partner.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AB9606A327;
+	Wed,  2 Dec 2026 07:18:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80AB9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ygj4fQG8
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6142051b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:18:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QKgTdjAM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707; t=1796195926; x=1796800726; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GpFyGsNUKiDgvRcafHgNURQDrz7Z9FX+zKC2iNz1V4k=;
-        b=Ygj4fQG8bRkSw8Oq9pRho6MLpB8q8QXsAPhNiNWR+m2q951vZPdQ3KtpXBL2UBXhak
-         rn6huKUvbGA/8qsfe9uolQSWCO2Z3F+vBGPEbvBSN5RyXc50hNuan164GHCuYD+W2vdR
-         RTluAuuKuRDs1sCRVmXkDdgyGx3ekldvNiLAE0C8vt3sqhYUg3l9E6+tf9wJoNkM7JRd
-         CgBYPxNzLmV4L7NOTvO9gFIpkzBXLioJItF/hzbHoXHvc4uaFOePtIwVzHxxJEzZ/WfQ
-         LMirnGJrIGZIRl7PrImo5/tV4JVnLkrMZZsThhQvyCvFA43a+vanb129eHoNKLQGe8zq
-         gTQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195926; x=1796800726;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GpFyGsNUKiDgvRcafHgNURQDrz7Z9FX+zKC2iNz1V4k=;
-        b=jrHan+Ja+6pdHqCoweU8Qm75cdxoa73UECr9p/5+Bc3DPpSLKBGnw7UAtxDIYkPR7I
-         2SyPUmIkDFfLCcmm7fcncqnauEfQrP8DluFMu9MDRUtU5U+CUKaFNCvzGH4gOZQXIsZu
-         CvpQjLei8v8Lta1yNBnFnurvAxSX2PxrEXIAfGlcRXexXedgNNMrNIWFT3hrQPkY2kqo
-         b/OOUT6uDzYq0b1YYHzlvSQIT/lYoo/z7Isz/WHaq7bN6uIgC5QHys7pEU6FRubDHBfR
-         0MwIY0vOhS/fZ8whwqUFWR2tVGlst4x2oNKh44lHNpldZInxZEncwit4fmGgTFQemd14
-         b6OA==
-X-Forwarded-Encrypted: i=1; AL+hErFn1IMc/q0YYeSG6Mv3pQOhAEwuobUjSX3x7vOnsgITbEsl+e2VxLu2cQw55Hu1ETTlvILfblLzsQS1i3A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pY6riyGjvU1G8dagSQfXvS76WJMMdz6vmb//l4ER68L108gVj
-	Ex394Mbj5ZwYQsoFeyYaVG8vmKjCHg6qL3fB2ETmuhYvL8MFexpSzPhsas/Q1HzS8XA=
-X-Gm-Gg: AZFdTZcg/NyqpMzBJC6Ae/bf3fgs5IOUM4YaydwwXcNBTGPlwy47ozFSe6QZfSKAngt
-	5ykHhJvKTQ8fKjOYuUkT5M18GYYA2ugje8mEtev0bSmS2zjL0tX3sPmoL7YkVnQfsSZ35z5c7mh
-	r2tIzjz5eOsRsa921zVuiCmJtBv/8xEiSFhj9NimjYJrjuEIUUM1ZDUvhNHvHSzQU4vTGe2Vxg8
-	riLOlvO3ERInt+5BGcTuSXgu1OjDFa2AEatXlUmQfqdQZLa3TqvBc59xZdZcyf/DScKSBOJQ6xt
-	gM4nPcaaN1O/eewJTy8x3PuwalFbHFDw33XzQk+YDn8f0aNz+TyjJddWv1GBm/p8aZJffQLULNO
-	MH8RD2POCuCX0w3iQD4PUNQcESSUNxGXClQELs6LA1pJ3IEAJyiDk/7ss1zNXF+jB1vg9KP7aHW
-	NzXMCbZmwUByDi0ACM/Bsw1l3Jk8NOqq4ZdCJBLPkP6mMEMS1rIunmxaRXNundojwXpUf/FPWU3
-	EFFGfNAdDFm2/N6m2Sg/bmbzTadRREwtKVDaPcgYa56ZZ44a4gk4HgJT9bMPz3KWltM8aFi7ygA
-	w8VnP3aa7P6U1Eh+lQAE5R2KNEyna/csneHnnFIlawTEKPHC5nP1c3923l7CjklVnpqbwmiP98d
-	PYDTF
-X-Received: by 2002:a05:6a00:90a8:b0:882:2195:5a6f with SMTP id d2e1a72fcca58-8c87ce3485cmr38992932b3a.43.1796195926506;
-        Tue, 01 Dec 2026 23:18:46 -0800 (PST)
-Received: from zhk-cbg100025892.huaqin.com ([103.117.77.128])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1cf5bsm21300663b3a.52.2026.12.01.23.18.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:18:46 -0800 (PST)
-From: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
-To: dianders@chromium.org,
-	neil.armstrong@linaro.org,
-	sam@ravnborg.org
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	daniel@ffwll.ch,
-	airlied@gmail.com,
-	Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
-Subject: [PATCH v1 0/3] drm/panel-edp: Add edp panels used by mt8189 Chromebooks
-Date: Wed,  2 Dec 2026 15:18:11 +0800
-Message-Id: <20261202071814.2318525-1-zhouhaikun5@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796195933; x=1827731933;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=2g2o8Qst0ZbOhY/x3a0pZxfHmdNF2DgG8Ae9i/joPlo=;
+  b=QKgTdjAMZ81Wpk7dsJPn+Y45namCxu7zum5tAWjztdJXu895pObUoc+3
+   K8Fd6cgYRNx4hPDAhSrFNvzrQ28H+TSpA/r5CfSCLnmZGUKKe//6ysbHq
+   vGy0R7P44HRqVYVY57t1iMSAwKMdQrnJIJanx94LDxNAZr68cXTcjfAee
+   HqpeIhIulQd364YY8SA8uZ074QNWUnDjjOZAQv6WlZdCGketK/LJ2xyRj
+   j3ch4MJH+S+3/a6ZndCDFNrFAvRi9+ymZkFu2alLr9Fce7qgBaV/cS3B+
+   VA0M5z1DarLopPywlOWj5mXnMsnxnSPg88/njHr7KfoGp3rJoUdkFXWd9
+   A==;
+X-CSE-ConnectionGUID: dHeG/tDYS/qJhOUB8fwyRQ==
+X-CSE-MsgGUID: 9ZosC7iqQZ29o8rZqimE1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4949286"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4949286"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:18:52 -0800
+X-CSE-ConnectionGUID: Gba5vq/gQNaaq779CBmnfA==
+X-CSE-MsgGUID: k99lY9pvTXuB8/Yj2+tFaA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13235485"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 23:18:46 -0800
+Message-ID: <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
+Date: Wed, 2 Dec 2026 15:18:43 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,24 +72,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
+ linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201171413.2289887-1-yosry@kernel.org>
+ <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
+ <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+ <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
+ <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+ <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
+ <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
+ <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a few generic edp panels used by mt8189 chromebooks, For
-BOE-NV122WU0-M40 the enable timing required 50ms and disable timing
-required 100ms. For CMN-N122JCA-ENLC1 the enable timing required 80ms
-and pre_unprepare timing 100ms. For CSW-MNC207QS3-2 the enable timing
-required 50ms. For HKC-MB122DS01-1 the enable timing required 80ms.
-For TMA-TM122VDXP01 the enable timing required 80ms and pre_unprepare
-timing 100ms.
 
-Haikun Zhou (3):
-  drm/panel-edp: Support NV122WU0-M40 edp panel
-  drm/panel-edp: Support N122JCA-ENLC1 and MNC207QS3-2 edp panel
-  drm/panel-edp: Support MB122DS01-1 and TM122VDXP01 edp panel
+On 12/2/2026 1:48 PM, Yosry Ahmed wrote:
+> On Tue, Dec 1, 2026 at 9:26 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
+>>
+>> On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
+>>> On Tue, Dec 1, 2026 at 7:39 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
+>>>> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
+>>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+>>>>>> On Tue, Dec 1, 2026 at 3:50 PM Sean Christopherson <seanjc@google.com> wrote:
+>>>>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+>>>>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+>>>>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may set
+>>>>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+>>>>>>>> through __intel_pmu_enable_all()).
+>>>>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
+>>>>>> If I am reading the code correctly, perf_event_nmi_handler() ->
+>>>>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
+>>>>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+>>>>>> called in the done label even if status is clear), but I might be
+>>>>>> mistaken.
+>>>>> That feels like a perf bug?  I would expect perf_load_guest_context() to prevent
+>>>>> trying to enable perf events.
+>>> IIUC, perf not clearing PERF_GLOBAL_CTRL after
+>>> perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
+>>> here to begin with:
+>>> https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+>>>
+>>>> perf_load_guest_context() schedule out all host events, and
+>>>> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
+>>>> if active_events is 0. While the issue is that active_events currently
+>>>> doesn't really track the active events as what it intends. Instead, it
+>>>> seems to track the created events regardless of it's active. This is a perf
+>>>> bug.
+>>>>
+>>>> It's intended to clear GLOBAL_CTRL MSR before calling
+>>>> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
+>>>> perf_load_guest_lvtpc().
+>>>>
+>>>> It looks the better way to fix this issue is to make active_events really
+>>>> track the active events (increase/decrease active_events in
+>>>> x86_pmu_add()/x86_pmu_del()).
+>>> If active_events is always 0 while the guest LVTPC is loaded, then we
+>>> can probably drop guest_lvtpc_loaded, right?
+>> I think so.
+>>
+>>
+>>> Having perf clear GLOBAL_CTRL when no events are active (e.g. in
+>>> perf_load_guest_context() and in the NMI handler) would also let KVM
+>>> drop the MSR write completely. It seems like that's what Peter and
+>>> Sean initially expected based on the discussion linked above
+>> Currently GLOBAL_CTRL keeps enabled for all counters by default even though
+>> there is no active event. Whether a single event is enabled depends on its
+>> EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counters
+>> are enabled or disabled simultaneously.
+>>
+>> In theory, it can work by making perf_load_guest_context() clear
+>> GLOBAL_CTRL, but it won't be a simple change and could break current x86
+>> perf convention. It may cause some corner issues.
+>>
+>> IMO, making active_events really track active events could be the simplest
+>> and straightforward way to fix this issue.
+> Taking a closer look, I don't think this is viable:
+> - active_events is global, not per-CPU.
 
- drivers/gpu/drm/panel/panel-edp.c | 5 +++++
- 1 file changed, 5 insertions(+)
+Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, right?
 
--- 
-2.34.1
+
+> - If active_events tracks currently scheduled events (which is what we
+> need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
+> was in-flight or delayed when the event is scheduled out.
+
+Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
+schedule_out process until the scheduling finishes, this would prevent the
+PMI is triggered again in the event scheduling in theory. 
+
+
+> - active_events is not necessarily 0 while the guest mediated PMU
+> context is loaded. Other PMUs like Intel PT/BTS could have active
+> events AFAICT.
+
+Yes, Intel PT is an issue. The simplest way to fix the issue is to disallow
+PT and mediated vPMU to work in coexistence.
+
+An alternative way is to move perf_load_guest_lvtpc() into
+perf_load_guest_context(), call perf_load_guest_context() between the
+disabling perf contexts and enabling perf contexts. Actually it goes back
+our previous implementation.
+
+I'm fine with either way. 
+
 
