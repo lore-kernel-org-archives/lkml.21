@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222618;
-	b=j9YTi2OH1HcevwHJaMWNaGxOX7Ob1V9BwL6S6H6fSqrbcTpw5ROJNYo91+BHq17I1hgW
-	 Wm6lwqqYeh3JdhQeUWdA0gPDzjy1Az58Bg6OvFqyqWSkB5LCPA94YmgtJw76bQx5h3lW+
-	 rlaKkJ4ceCX2HxWhQRk+ECUYgwR1OZXoyTswjzNR3dcThlfusSeuA/q3qg+fxApD8C8Sr
-	 B8TsK3bz0MYi+fmAp22mZmxr/Fnq7tfmaTG4Y81BwjNEMwideximB9RUDM64vlU9bE0nR
-	 cjDOs6Jfzwfr17tfahUP0aotXmtVPLjkbr+a3ThOWgLz0U4ayocD8fwcoghnPqGzyNQ==
+	t=1796222622;
+	b=EaRc7k4Udtip4Rsws1YJ9KngkBwGBccG3mhzgQFtzF9igCcr9v/nRJ+k6Z10m3biea3/
+	 PGMXa2SPyWZi4Vhl6vpYZ+MuPubFx0TRyhqyb0dmC5P4YJLfqVFHO6WLkDHMhDggIO4id
+	 ClW5Why0xzmA/XSIfUSRLaSe+n0bee669dZP+NvqLUMeTf6zBzRymb9AsbblOgRwfWEoc
+	 GPqFFW5JLzfKuLPMdMmppTnjq2x1oN8HN4ScrRQn6fZJzGd7DbfjOUPewu1e6sxZgonDW
+	 dQgcTGMG+djEIfJoIRn/18lHqnsIwQhBw683rAyAiaJpG8xMhbi+hoE0xNuk25JTRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222622;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
-	b=X13lpglCGyxdTBTM0EsrtcdBrBrCDZRGK7nhZWeYNvnvG9aaetWND+B7ataRuF57rM+B
-	 4G7hQmOzwz67enSHlxS+iXgaBMm2Ji1YyfoiF1ZVVPbJExmHKnDCEgM0x/+ewdYlVw3gS
-	 y3j9yirFtD3XgagDip4bgBrrJXCKfsf9SGk+JVp/xBwekrX4Kv9w3oQs7T6GWNjE3M+T5
-	 f6tKzAfDpvOeHAcRGo0110P5ns7r+kl/4twNhcvLIR7GEezd1Q9lNhpXjLTfHeRCDvrej
-	 ninivCgwRXMC7TCNaeBfgdYAXb4TbhH6aWTXa4A1fVUxN9sY5Lu7VhAmdlmhyp4Arkw==
+	bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
+	b=SG0OLCQLUy+l9s5zSOH4hWG+yRgVESDQrWYmJdtcHTbvMctDcvh/QD4PniluIfW7Agfa
+	 /3B0ja8VfCroMV8FHb4lmjUeSO60u4/qyaW7WsY+Fu2zzEuXFwg1I9b9LTbPAiQjaHnUw
+	 6QvHLRHY7hacNAfj3g+4mLOpcOKlYf7BOjTsjlIW+A/rSTs7NjyabzOoH8R6VwvFL/nH6
+	 jXG/9YpnW6H1KZzH4PvBKXmg7xGUpUwGlZ4KscFDuRp6i7kUkwQP58z8qbYxzjeyYRi+k
+	 wbpPqswpMNi1TU5K+H44tnMe3sA6rxFWSr1l8pqvWF+QgmUPOhOZTtgFAMQyFHSDDxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESamB4DY;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DJL090x/";
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE74606A687
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE74606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A99606A6A6
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A99606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESamB4DY
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c15ccd7fb5so8470416e87.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:43:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJL090x/
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae417eb235so113109861fa.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796222617; x=1796827417; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796222620; x=1796827420; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
-        b=ESamB4DYfwUErwxoj3CsdR6/b+280C20yi4bgJlvuZjN8Dcxf+zT12KjHbMQV95oRI
-         HckVvHrty4OjP8YlFHmcnJpAVAhFyxY9ub/C1Keka8OmhzR5OLVGC23+c2+nI0TTE90I
-         2tGeoXzmPqohf1ST7ZU6+UEL/YJc5z/Y58tw9WhnzUsmvQAu7aQbrS7pmGwM4u6YBUT6
-         m35cqMaybRQ+bP3a3KjToL0j5pgB9vccELlBIn4XSqiMdOAJrPu4sfPlO6/rgqeD3pBZ
-         CZuvx4QzfCO4NcmC6ULRszj6N1t6l+n92Ub30eod2oiJ1dN7yKp7Q4oL2NpYgXeVjVDC
-         fuWw==
+        bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
+        b=DJL090x/c38FooQzsO5kgGTWiPR4pkCtvOXGU1rnbzv5Fzp5VunW7Oy6GUImcUdyS4
+         3TLHELkqDlSGn8I8NOx4ZQfWtOl3a4co4c7gqS3cFx27ZiRf6tsDS5azxGeK7+aHICIW
+         +snm27GLjdJ1n5o4lI8cBJO/la1JvCCU3cfRiy2Gzn8TE66NX8FbAINiC0WtWmHwKU3a
+         0/GB4Ze7lbAhqlFbYA4vvzsW610vC5DwjeSZ0BhD8I34WY8hFjV1/yCshnvlAeIgWE9W
+         86evGdbTxU40Po0Stlm9JrhOPP6gEU0wPRSKCAaPI0/9sXSnXoEirI8Yn7HaZSvlc71f
+         Rfdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796222617; x=1796827417;
+        d=1e100.net; s=20260707; t=1796222620; x=1796827420;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
-        b=PEa1lLuNelzZ+nDz30aYFg9HdJTRJtxOSIXEqnIWyfxYtcS/+e1fDZ+Lp/WGBoCWM/
-         AX5mdzNUVcjOVoSbxAA9KSlJia87WqtccxViWfMx5J44yTU1cjyz/ZKc2h+NBUVMGpBs
-         x5vGwMNPA+zRFfNTdGuZILSOD4kGb1YspoQ+l+DdddnK9c6ft/YpJHZ10nO3nxbN/i6N
-         Mazypo299MS5X2ahDWDzrVh3Z1AvOpNc32OC/yaNN+aXVe1/YLeUVCEEI9GIvy8rQk0J
-         ca9QiYt6SnbbEtF8ikvA5/xBt0I9n0aP4lAqdP57Ta0Ve7QBnia4kelp3p1mhHz1EZRm
-         r8uA==
-X-Forwarded-Encrypted: i=1; AL+hErGma5PubP0BXVE6DvihiV/Psy75TzL+/t/oZjYQnNpOkqqZwYsxQaDHgtH7H7h6KxDbywDfy3/3zQhL3WY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8x/MYNytlEOjoovuoBggkvrm4fOtQ01Ygcro/0WqNWP5DAMJJ/
-	IDgBdvNi29zvLBVHozVTIIPE5rZEorQltpBICSVn4vXlV19ovmMIiyyl
-X-Gm-Gg: AZFdTZdf6H9LyR537efM6ZySvCWUJgOAeB9IW/rdnEsVIWCD1RtU1d3jWmjElarB2Xc
-	gwmSmITBgS1No55S4i6YOi3x1got2xUUhJoxCxwZtYlFvxfNT82LvQkX6VmnvJlkRJYssT7Awvu
-	YL1Sj2apVoEerVlu+e4svFrA67/Pj6hZ5ip91P6wbzOO3wOmiSSAvCqMeDnDREQrbVTYYu23Avc
-	dMlsmBYN5w8lPaDjz0dCNdHYT1PLKnS+02364oGxdQ+rozN+uyGodC+N+qO5i92j1g/S/1CsDeU
-	CwsdvU3pS2BbbHFHfBApv3aJ0dCKF41KJbO2CuoWWgKf2WNouwiKZ3IG/MGPFjUrIF0TLhNdncA
-	Jzb4WhLT0B10UvCPypHzw8ebk6msATr7DZJK3ow5ehTXx31QREWLZh6dt/dGrH66eRjiSAW02fe
-	arCjLA6PY2jT7mqFPWTdWAQi6Y5o4ikC5hx1yzBKRM/8k1wGOd/RmoynsXrUe0se5zlQqKR29Qj
-	fqszbL74j59RlqkOUDzeomfJLgmeD25M/io+IR4bIMEAE/If+M7FpedXwq4wA1ypmWnHWorRSz6
-	TnTyHOFNM+4k7CxvFIRQzB+KUZa1d9VUAfYJiyV2ohBSWVTjpNg1xVRIlQB1k0y/Q3E7
-X-Received: by 2002:a05:6512:1084:b0:5c1:ace0:73f6 with SMTP id 2adb3069b0e04-5c1bc7c1fcbmr15356056e87.12.1796222616661;
-        Wed, 02 Dec 2026 06:43:36 -0800 (PST)
+        bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
+        b=HnVjDuuxR9lD+tBorPDzisvz22RIZQhurMJjXrHaZIHbXfY9yg+NE4wZWs6JjtRq9S
+         vug+3DntP4Qcz1cvclt1JwWKabXCvtt36cryLkczKgZK/JDZec2vXxQ83fIF6l6nkcY6
+         zc0qqF7p00wRfyQl3OpPFdotZHpre7b0L4k82Ck6KOkjf16S1RZMEd6X+I02Xxhd1ZtS
+         ZzbXOMgkJ44R5zL1HwzGDw7AcpVWcE+fCNBUXA/3fgS5+9VAqsBgYLyArK5xbD47CocQ
+         vU5U63YnN97ULIDEkA8W1fttXf+7vl+rBRcdOlag7iRTBUT2TCSv9YlBf/xBq+C6zCR7
+         iv5A==
+X-Forwarded-Encrypted: i=1; AL+hErGeCVTo440ZYfKbvtBOpCrh9A01yL08JvF+dr5bmRnZcI+7wlCNB04M0TnbPNKVUqSgHJX06Zp/41uz3t4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TESXMxRcBiU8GAmj6h9k1G/o/brZni2rxwiJIvk/8zDUz7YK9
+	C94qnBqA450E7ccAdT3ujQicfQIr7RHUCEn+KFQE2BHa81HSqjWb+0Ss
+X-Gm-Gg: AZFdTZfPOnssnqCpaA/8kGcnhWaJqEiFTdN5PPmp2YwmKnCLHEYH4xny1jFF2m8FHA1
+	HgOj6JUE9crO/hhBGQzanaw//Qi0G/2XRfgUyB2insvUJwlmM3osUEqNNDyeqiun/UTecM2oIb8
+	N9NXerWKh3X56qtikI8FCMTnOaj1nBygx8un0IlW5x4E4jOxsM1G/ODJNtpjxQCmNU0EsL5CRCK
+	BHI+S9iSBOYnuTd7quHmhYuZO5g3TnvHNGiHo/Nstm2LOzUiy36yxFoIz6UlcgGSJSs2tXvxS0C
+	Td3hvpamzNitsewJUU68CnB/gnkAxLiFfxeOseISNjm/Kd2XaCyocHH43WGm2KePZWy3S4CbhQu
+	AbXm2ByNuKHK04wqUCjyxmyr7l92xBTLw+BRs4YYqJX2DpRefwecaJCRbfFM5mI1JTcbc+NeN9p
+	Jm2a8rDdiC/H9Ep2qguQBePArlxeBk5xtu3EAyRMS0sYT/P5MD3q9CzMEGBuWDTFCjBOqmwVfKZ
+	nq83W/xSeqirsNvaWaQN8ePgySKIygl20Ko9a9c6EGMZtg7mVRzTjt3a1biATM43QY01h76dvop
+	cbtVVi1lbW4rZZPVqkSBzk2VFP7oAZ4ygpdD5VryREak4OA=
+X-Received: by 2002:a05:6512:3f03:b0:5c1:4552:26cc with SMTP id 2adb3069b0e04-5c1bc7ff787mr11989378e87.40.1796222619746;
+        Wed, 02 Dec 2026 06:43:39 -0800 (PST)
 Received: from NB-6746.corp.yadro.com ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.35
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:43:36 -0800 (PST)
+        Wed, 02 Dec 2026 06:43:39 -0800 (PST)
 From: Artem Shimko <a.shimko.dev@gmail.com>
 To: andrew@lunn.ch,
 	hkallweit1@gmail.com,
@@ -95,11 +95,10 @@ Cc: Artem Shimko <a.shimko.dev@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-leds@vger.kernel.org,
-	netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch
-Subject: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
-Date: Wed,  2 Dec 2026 17:43:25 +0300
-Message-ID: <20261202144329.3167956-3-a.shimko.dev@gmail.com>
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v8 3/3] net: phy: dap8211r: add PHY LED control support
+Date: Wed,  2 Dec 2026 17:43:26 +0300
+Message-ID: <20261202144329.3167956-4-a.shimko.dev@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
 References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
@@ -114,88 +113,330 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the optional "leds" node supported by the DAP8211R PHY.
+Add support for hardware-controlled LEDs and brightness on the DAP8211R
+PHY. The chip exposes three LEDs that can be programmed to react to link,
+speed, duplex, and TX/RX activity or be driven via the force mode.
 
-The PHY exposes three configurable LED outputs, each of which can be
-assigned a color, a function and a default trigger.
+Add the dap8211r_write_ext() helper to access extended registers via the
+PHY indirect access registers, and implement callbacks for:
+led_brightness_set(), led_hw_is_supported(), led_hw_control_set(),
+led_hw_control_get().
 
 Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 ---
- .../bindings/net/dptel,dap8211r.yaml          | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ drivers/net/phy/dap8211r.c | 270 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 270 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
-index 4cd0f9730d95..fa379a6c515b 100644
---- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
-+++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
-@@ -20,6 +20,7 @@ description: |
-     - IEEE 802.3az-2010 Energy Efficient Ethernet
-     - IEEE 1588 SyncE support
-     - Internal packet generator and checker for link diagnostics
-+    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
+index 1fe20efd394d..c6d18312c8c3 100644
+--- a/drivers/net/phy/dap8211r.c
++++ b/drivers/net/phy/dap8211r.c
+@@ -12,6 +12,7 @@
+  */
  
- allOf:
-   - $ref: ethernet-phy.yaml#
-@@ -45,10 +46,34 @@ properties:
-     maximum: 2250
-     default: 1950
+ #include <linux/bitfield.h>
++#include <linux/bitops.h>
+ #include <linux/errno.h>
+ #include <linux/ethtool.h>
+ #include <linux/kernel.h>
+@@ -57,6 +58,56 @@
+  */
+ #define DAP8211R_DEFAULT_DEL_SEL	0xD
  
-+  leds:
-+    type: object
++#define DAP8211R_LED_ID_0		0
++#define DAP8211R_LED_ID_1		1
++#define DAP8211R_LED_ID_2		2
 +
-+    properties:
-+      '#address-cells':
-+        const: 1
-+      '#size-cells':
-+        const: 0
++/*
++ * LED_COMCON force mode bits, per LED:
++ * bit 2 - FORCE_EN (enable force mode for this LED)
++ * bit 1:0 - FORCE_MODE: 00 = OFF, 01 = ON, 10 = blink mode1, 11 = blink mode2
++ *
++ * Only ON/OFF is supported.
++ */
++#define DAP8211R_LED_COMCON		0xA00B
++#define DAP8211R_LED_FORCE_MODE_EN	BIT(2)
++#define DAP8211R_LED_FORCE_MODE_MASK	GENMASK(1, 0)
++#define DAP8211R_LED_FORCE_MODE_ON	FIELD_PREP(DAP8211R_LED_FORCE_MODE_MASK, 1)
 +
-+    patternProperties:
-+      '^led@[0-2]$':
-+        type: object
-+        $ref: /schemas/leds/common.yaml#
++#define DAP8211R_LED_FORCE_EN(idx)	(DAP8211R_LED_FORCE_MODE_EN << 3 * (idx))
++#define DAP8211R_LED_FORCE_ON(idx)	(DAP8211R_LED_FORCE_MODE_ON << 3 * (idx))
++#define DAP8211R_LED_FORCE_MASK(idx)	(DAP8211R_LED_FORCE_MODE_MASK << 3 * (idx))
 +
-+        properties:
-+          reg:
-+            maximum: 2
++#define DAP8211R_LED_0_CON		0xA00C
++#define DAP8211R_LED_ACT_BLINK		BIT(13)
++#define DAP8211R_LED_FULL_DUPLEX	BIT(12)
++#define DAP8211R_LED_HALF_DUPLEX	BIT(11)
++#define DAP8211R_LED_TX			BIT(10)
++#define DAP8211R_LED_RX			BIT(9)
++#define DAP8211R_LED_LINK_1000		BIT(6)
++#define DAP8211R_LED_LINK_100		BIT(5)
++#define DAP8211R_LED_LINK_10		BIT(4)
 +
-+        unevaluatedProperties: false
++#define DAP8211R_LED_LINK		(DAP8211R_LED_LINK_10	| \
++					DAP8211R_LED_LINK_100	| \
++					DAP8211R_LED_LINK_1000)
 +
-+    additionalProperties: false
++#define DAP8211R_LED_SUPPORTED_TRG	(BIT(TRIGGER_NETDEV_LINK)	| \
++					BIT(TRIGGER_NETDEV_LINK_10)	| \
++					BIT(TRIGGER_NETDEV_LINK_100)	| \
++					BIT(TRIGGER_NETDEV_LINK_1000)	| \
++					BIT(TRIGGER_NETDEV_TX)		| \
++					BIT(TRIGGER_NETDEV_RX)		| \
++					BIT(TRIGGER_NETDEV_HALF_DUPLEX)	| \
++					BIT(TRIGGER_NETDEV_FULL_DUPLEX))
 +
- unevaluatedProperties: false
++#define DAP8211R_LED_SUPPORTED_MASK	(DAP8211R_LED_ACT_BLINK		| \
++					DAP8211R_LED_FULL_DUPLEX	| \
++					DAP8211R_LED_HALF_DUPLEX	| \
++					DAP8211R_LED_TX			| \
++					DAP8211R_LED_RX			| \
++					DAP8211R_LED_LINK)
++
+ static const int dap8211r_internal_delay[] = {0, 150, 300, 450, 600, 750, 900,
+ 					      1050, 1200, 1350, 1500, 1650, 1800,
+ 					      1950, 2100, 2250};
+@@ -87,6 +138,31 @@ static int dap8211r_read_ext(struct phy_device *phydev, u16 reg)
+ 	return ret;
+ }
  
- examples:
-   - |
-+    #include <dt-bindings/leds/common.h>
++/**
++ * dap8211r_write_ext() - Write extended register
++ * @phydev: PHY device structure
++ * @reg: Extended register address
++ * @data: Data to write
++ *
++ * Writes a PHY extended register using the indirect access method.
++ *
++ * Return: 0 on success, or negative error code
++ */
++static int dap8211r_write_ext(struct phy_device *phydev, u16 reg, u16 data)
++{
++	int ret;
 +
-     mdio {
-         #address-cells = <1>;
-         #size-cells = <0>;
-@@ -58,5 +83,24 @@ examples:
-             reg = <1>;
-             rx-internal-delay-ps = <1950>;
-             tx-internal-delay-ps = <1950>;
++	phy_lock_mdio_bus(phydev);
++	ret = __phy_write(phydev, DAP8211R_EXT_ADD, reg);
++	if (ret < 0)
++		goto out;
 +
-+            leds {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++	ret = __phy_write(phydev, DAP8211R_EXT_DATA, data);
++out:
++	phy_unlock_mdio_bus(phydev);
++	return ret;
++}
 +
-+                led@0 {
-+                    reg = <0>;
-+                    color = <LED_COLOR_ID_GREEN>;
-+                    function = LED_FUNCTION_LAN;
-+                    linux,default-trigger = "netdev";
-+                };
+ /**
+  * dap8211r_modify_ext() - Modify extended register bits
+  * @phydev: PHY device structure
+@@ -114,6 +190,196 @@ static int dap8211r_modify_ext(struct phy_device *phydev, u16 reg, u16 mask, u16
+ 	return ret;
+ }
+ 
++/**
++ * dap8211r_led_brightness_set() - Modify the LEDs common control register
++ * @phydev: PHY device structure
++ * @index: LED index
++ * @value: ON/OFF value for force mode of the LED
++ *
++ * Clears the LED control register, enables force mode and sets the LED to
++ * ON/OFF state. Force mode will be disabled when hardware LED control is
++ * requested.
++ *
++ * Return: 0 on success, -EINVAL for an invalid LED index, or a negative error code
++ */
++static int dap8211r_led_brightness_set(struct phy_device *phydev, u8 index,
++				       enum led_brightness value)
++{
++	u16 set, mask, led_reg;
++	int ret;
 +
-+                led@1 {
-+                    reg = <1>;
-+                    color = <LED_COLOR_ID_AMBER>;
-+                    function = LED_FUNCTION_LAN;
-+                    linux,default-trigger = "netdev";
-+                };
-+            };
-         };
-     };
++	switch (index) {
++	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
++		mask = DAP8211R_LED_FORCE_MASK(index);
++		set = DAP8211R_LED_FORCE_EN(index);
++		led_reg = DAP8211R_LED_0_CON + index;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (value != LED_OFF)
++		set |= DAP8211R_LED_FORCE_ON(index);
++
++	ret = dap8211r_write_ext(phydev, led_reg, 0);
++	if (ret)
++		return ret;
++
++	return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON, mask, set);
++}
++
++/**
++ * dap8211r_led_hw_is_supported() - Check if the requested LED rules are supported
++ * @phydev: PHY device structure
++ * @index: LED index
++ * @rules: Bitmask of requested netdev trigger rules
++ *
++ * Validates the requested combination of rules which can be represented in the
++ * hardware register.
++ *
++ * Return: 0 on success, -EINVAL for an invalid LED index,
++ *         or -EOPNOTSUPP if any requested rule is not supported by the PHY
++ */
++static int dap8211r_led_hw_is_supported(struct phy_device *phydev, u8 index, unsigned long rules)
++{
++	switch (index) {
++	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return (rules & ~DAP8211R_LED_SUPPORTED_TRG) ? -EOPNOTSUPP : 0;
++}
++
++/**
++ * dap8211r_led_hw_control_set() - Write the LED control register
++ * @phydev: PHY device structure
++ * @index: LED index
++ * @rules: Bitmask of requested netdev trigger rules
++ *
++ * Disables force mode and translates the requested trigger rules into
++ * the corresponding bit positions of the LED control register and writes
++ * the resulting value to the PHY.
++ *
++ * Note that the ACT_BLINK bit (13) must be set together with TX/RX rules,
++ * otherwise the LED will not blink on traffic if no other rule (such as
++ * link or duplex) is active.
++ *
++ * Return: 0 on success, -EINVAL for an invalid LED index, or a negative error code
++ */
++static int dap8211r_led_hw_control_set(struct phy_device *phydev, u8 index, unsigned long rules)
++{
++	u16 led_mode = 0, led_reg;
++	int ret;
++
++	switch (index) {
++	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
++		led_reg = DAP8211R_LED_0_CON + index;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (test_bit(TRIGGER_NETDEV_LINK, &rules))
++		led_mode |= DAP8211R_LED_LINK;
++
++	if (test_bit(TRIGGER_NETDEV_LINK_10, &rules))
++		led_mode |= DAP8211R_LED_LINK_10;
++
++	if (test_bit(TRIGGER_NETDEV_LINK_100, &rules))
++		led_mode |= DAP8211R_LED_LINK_100;
++
++	if (test_bit(TRIGGER_NETDEV_LINK_1000, &rules))
++		led_mode |= DAP8211R_LED_LINK_1000;
++
++	if (test_bit(TRIGGER_NETDEV_RX, &rules))
++		led_mode |= DAP8211R_LED_RX | DAP8211R_LED_ACT_BLINK;
++
++	if (test_bit(TRIGGER_NETDEV_TX, &rules))
++		led_mode |= DAP8211R_LED_TX | DAP8211R_LED_ACT_BLINK;
++
++	if (test_bit(TRIGGER_NETDEV_HALF_DUPLEX, &rules))
++		led_mode |= DAP8211R_LED_HALF_DUPLEX;
++
++	if (test_bit(TRIGGER_NETDEV_FULL_DUPLEX, &rules))
++		led_mode |= DAP8211R_LED_FULL_DUPLEX;
++
++	ret = dap8211r_write_ext(phydev, led_reg, led_mode);
++	if (ret)
++		return ret;
++
++	return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON,
++				   DAP8211R_LED_FORCE_EN(index), 0);
++}
++
++/**
++ * dap8211r_led_hw_control_get() - Read the current LED configuration
++ * @phydev: PHY device structure
++ * @index: LED index
++ * @rules: Pointer to a bitmask where the current rules will be stored
++ *
++ * Reads the LED control register and translates the hardware bit
++ * positions back into the corresponding netdev trigger rules bitmask.
++ *
++ * Return: 0 on success, -EINVAL for an invalid LED index, -EOPNOTSUPP if the
++ *         current hardware configuration cannot be represented in rules, or a
++ *         negative error code
++ */
++static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 index, unsigned long *rules)
++{
++	u16 led_reg;
++	int led_mode = 0;
++
++	switch (index) {
++	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
++		led_reg = DAP8211R_LED_0_CON + index;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	led_mode = dap8211r_read_ext(phydev, led_reg);
++	if (led_mode < 0)
++		return led_mode;
++
++	if (led_mode & ~DAP8211R_LED_SUPPORTED_MASK)
++		return -EOPNOTSUPP;
++
++	if (!!(led_mode & DAP8211R_LED_ACT_BLINK) !=
++	    !!(led_mode & (DAP8211R_LED_RX | DAP8211R_LED_TX)))
++		return -EOPNOTSUPP;
++
++	if ((led_mode & DAP8211R_LED_LINK) == DAP8211R_LED_LINK) {
++		__set_bit(TRIGGER_NETDEV_LINK, rules);
++	} else {
++		if (led_mode & DAP8211R_LED_LINK_10)
++			__set_bit(TRIGGER_NETDEV_LINK_10, rules);
++
++		if (led_mode & DAP8211R_LED_LINK_100)
++			__set_bit(TRIGGER_NETDEV_LINK_100, rules);
++
++		if (led_mode & DAP8211R_LED_LINK_1000)
++			__set_bit(TRIGGER_NETDEV_LINK_1000, rules);
++	}
++
++	if ((led_mode & DAP8211R_LED_RX) &&
++	    (led_mode & DAP8211R_LED_ACT_BLINK))
++		__set_bit(TRIGGER_NETDEV_RX, rules);
++
++	if ((led_mode & DAP8211R_LED_TX) &&
++	    (led_mode & DAP8211R_LED_ACT_BLINK))
++		__set_bit(TRIGGER_NETDEV_TX, rules);
++
++	if (led_mode & DAP8211R_LED_HALF_DUPLEX)
++		__set_bit(TRIGGER_NETDEV_HALF_DUPLEX, rules);
++
++	if (led_mode & DAP8211R_LED_FULL_DUPLEX)
++		__set_bit(TRIGGER_NETDEV_FULL_DUPLEX, rules);
++
++	return 0;
++}
++
+ /**
+  * dap8211r_config_init() - Initialize PHY
+  * @phydev: PHY device structure
+@@ -202,6 +468,10 @@ static struct phy_driver dap8211r_driver[] = {
+ 		.config_aneg	= genphy_config_aneg,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= genphy_resume,
++		.led_brightness_set	= dap8211r_led_brightness_set,
++		.led_hw_is_supported	= dap8211r_led_hw_is_supported,
++		.led_hw_control_set	= dap8211r_led_hw_control_set,
++		.led_hw_control_get	= dap8211r_led_hw_control_get,
+ 	},
+ };
+ module_phy_driver(dap8211r_driver);
 -- 
 2.43.0
 
