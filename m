@@ -1,68 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204214;
-	b=e4m0l6JmdoonKpEuusbukrR57tYelQOfHvpz/eydkw7k9gdqAlY39niTxuxgxJXGHdPz
-	 oKwjJn4vBkK9F4xYaXIuBagss/Ry5FpwBK8zoaf0R0Yqetb+odjyHfo+LzobpGFk+cAqn
-	 7WAWnIj9thJblrMs70u1/4/uUA7ypIVxIAOOSGc2dQUu12J1Y2MHeUfzW8pzTY6sJPwFn
-	 zYHQIwv33L8e8/+TiHV6CyW1umGS0aiHkUyDW+zH1vY/8W/kQkkbYI9NqVVenZAtvIm/8
-	 PUKeNNw3g5bN1WP5Ge3GM/cY2LLLbdLK422+/6h2zyNiPEca6ELdwJ0bjm0+o7N4TQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204214;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pk0i8u7VHe3bgkWyqaWH90YyKwELsm3H+sJ5HTQpJp8=;
-	b=xmyv4/Mx9SBc2vndI5Kk2GIAScntxkrWIkhXCb3wVvAh+LUQxR/z35G3vZ4esEw52RUF
-	 2TBGx91c4J0VvEyIOFuhWWnRv8KmcfwEJKfH1c62S4ddJIxZDTZKtTApqTzYnfpJTLFWJ
-	 wVDabnsgWRH0XjYbvoxCUn+bWDb4gX/MczxaJO9pqh+LacKDZ0kcs3t3EDJ7G3zmw290r
-	 EY3IhfEYPrwbiWuR31xZ2tpL74CnWuVE89GksAjJiE1XyoZoYGafkd1Yd5y1fYV6+Iq3W
-	 gcEfAVndR99Juyr6rgPOZZf0mCfhjgtS2+GH3Wxz1s6/CdVW/o30+ZbLnhOT5a3DIEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MVkHvhE4;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796204246;
+	b=5gVy0F9llZKwRKtTIx1Dd2nEEub6/fRi5il32ROMtLl9ORkt3udes78ySGP7RCOjTNk9
+	 WFJafgkvZPa/H7KCcexO3N9iNQwVa8hQ5YmNy0hsUe5T6kx846IDWjBamDyxSI2j9cnuH
+	 R5VxtDOO4Q8weKhqPaPGsGCPpXmwMXzia/5g7K19WlN5czlsRKf9ewmx4w9ngx5bIp2LS
+	 OYtAfRGgL8OH5qihy6yBPjb12lwSgIJ121BWijh3mfxAqvdWw0PIMXS4M1twPiP3UgJJz
+	 VAimcGyI47rRH+1zj0/M6CQ6PuZFOFtB9A75Kj0WlnTUv0rW5YHd4+ovF4IwzmjHOZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204246;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bE8Agi4xYZsjWwmMJWd5SBwafudDkKMxJn1veUOeMLs=;
+	b=CH5tBCdCptuXMr+/xg5MTj+SDjiQD/6lnAbmtouNPpeTuLmXylWQ2BtFCxkyODzGP7I7
+	 V5t/sxHPZjlarOLYE3YaWGaoPvm8oBNLypJ7PurkqYBni3Ysb2ZbMdYGBgyGb2g80NU5N
+	 mcFKrdS8fgIdgbt93KP6KHyNoRU7AdByc4fJGwrCZ6gVLrzzjiqb4cFp4DQc2FmqwT7kU
+	 B/esoN+2VdMp6XdQBThS0Lx+AhnX5eO6+Gf5Uw5pz/H9Ikw/fRvycW01A1M+Xy9kkQp0E
+	 /i6SgQsOzb5gYYS9fItTsc6DEaoEsK5SuJ1RztcszinifbHDDcGFS0uHDw6nzdsTKCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eufiSZSj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012036.outbound.protection.outlook.com [52.101.48.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52136606A323;
-	Wed,  2 Dec 2026 09:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52136606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8138606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8138606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MVkHvhE4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796204214; x=1827740214;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=pk0i8u7VHe3bgkWyqaWH90YyKwELsm3H+sJ5HTQpJp8=;
-  b=MVkHvhE4AhUFuxtO9xGTtz9X8c1y0yfmJZHSFRSXiVbJqrXEHwK0WGlJ
-   FmnP3husUosc+FIpm44kkj9To8kns7TC8xSh1hm+Iwt6Voti8tb1QsIwc
-   jrYtJ0nEFB81y04YEqtamcpHB2XBqmWJu5HxzKfI46hzjfmE4xL5CJLMJ
-   C7D5BIKcJsjoUl9jth67NvwlyoVZ6P/Yh7ampJDLHHgbU+ytJ1LORQLVa
-   J+sGka3gzfolzP2iMjHVBZbPFCIb1mz8z3m7cxi1fmoqhLua6OJ9jnczv
-   hY0n0bIAB5WRpZ3am1I09oB8BMnNgvAVVt28Xws/ILHoIAXB13U0RC3Qp
-   Q==;
-X-CSE-ConnectionGUID: mHjIG3BbSh+FU5nTy4DyxA==
-X-CSE-MsgGUID: DWRTenfxQiG/kiGvNMIkTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5032856"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5032856"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:36:54 -0800
-X-CSE-ConnectionGUID: OiNukyfLShu0PdT54pq6ZQ==
-X-CSE-MsgGUID: w8keRPvtTCqQ9gcGIu5PLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13578284"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:36:49 -0800
-Message-ID: <bca3d06e-8825-41f0-9188-c3f28ac5d8cb@linux.intel.com>
-Date: Wed, 2 Dec 2026 17:36:44 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eufiSZSj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IocBSHawMG7Xy/fZ4zclAJB95cO1Cyehcy4ihwkEXK0ytKxJz6R4J8uJycrtwGj46hVdlUl9S/7XuoBAyrgNBzAB9nv1MZRG6edDBkwyfe7FF8HPnl/FAxKjLMSt1xRLsuMY6drjuc4Zq03NW2uoY1hbDcygGG8wztcjuDiR32V++C7AWzXD0/KWXT9vzakXxfcujrqM8ciD1I1p6DXJ/mFZgnPdxA6IF9hCuzoC6gZpBCLrLe1Yf1t/r9fGCYTZdLHTqMhne3fL2zRLsIudFEOFNykR9Um3Sm/AcF8kEvxBwGKd0fQIev6y5lN+IVhMixszpEsKCkvbPF/d3f079w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bE8Agi4xYZsjWwmMJWd5SBwafudDkKMxJn1veUOeMLs=;
+ b=DsFu58S6Az2GnEDzFFAnCA4iF8MKZmnQow7boyuhbZA0MIc8VNpOSH1WPBBR0PonY/dCi3fqKCVGPAewAqagPAEEwfjERt/FkqUzGvjZ0uCP1vpFowpkXPeYcEs7+9GJGVQzhMeCj7XM81RKRlGTC23mrLS9Nj51GvwO2CGQcLtRsGGOsVPZmd0EotunntGlUjfraWYVZ90zKP+AekGvWbf5p3q1STiOgkn9DjMjJCWqmpKy5ELWGFLKY6+8LK8gQgxPA2kn6OXEy2sWUyPSBwcDjeLyJkNmH/MdTypfstMTlYLGa3GwsdbmthMg1lFthnaNv123k+tbRFnGgmGE+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bE8Agi4xYZsjWwmMJWd5SBwafudDkKMxJn1veUOeMLs=;
+ b=eufiSZSj15o8lOG6cjN/DRQDKQdMMBGQXa9TwzovjhsCar+AyZVV0E+bhnXnPAaaQ/IWHcmE33yBaSv8Vboat//fB9nX/EsjlK26tg9C9MbpHUFuQ3FZDYuhCppPEexMchfOF2TmcMJBU5FpZ2uwTAlHo2Br1C9m0lQNPbsum50=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL4PR12MB9505.namprd12.prod.outlook.com (2603:10b6:208:591::16)
+ by SA5PPFB1A5CE29A.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8dc) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:37:23 +0000
+Received: from BL4PR12MB9505.namprd12.prod.outlook.com
+ ([fe80::73aa:eb8c:a86b:5a83]) by BL4PR12MB9505.namprd12.prod.outlook.com
+ ([fe80::73aa:eb8c:a86b:5a83%5]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 09:37:23 +0000
+Message-ID: <8215c30b-446b-4eca-9d0e-a0844defd669@amd.com>
+Date: Wed, 2 Dec 2026 15:07:18 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
+ VM workloads
+To: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>,
+ Sairaj Kodilkar <sarunkod@amd.com>, joro@8bytes.org,
+ suravee.suthikulpanit@amd.com, will@kernel.org, robin.murphy@arm.com
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
+ <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
+ <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
+Content-Language: en-US
+From: Vasant Hegde <vasant.hegde@amd.com>
+In-Reply-To: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0242.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:223::9) To BL4PR12MB9505.namprd12.prod.outlook.com
+ (2603:10b6:208:591::16)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,74 +100,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/36] perf jevents: Map cpu_lowpower unit and handle
- uppercase 0X hex values
-To: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Zide Chen <zide.chen@intel.com>, Thomas Falcon <thomas.falcon@intel.com>,
- Chun-Tse Shao <ctshao@google.com>, Lalit Maganti <lalitmaganti@gmail.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Sandipan Das <sandipan.das@amd.com>
-References: <cover.1796199085.git.irogers@google.com>
- <5befc9386d80158e2437ff506a50ac20389427af.1796199085.git.irogers@google.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <5befc9386d80158e2437ff506a50ac20389427af.1796199085.git.irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL4PR12MB9505:EE_|SA5PPFB1A5CE29A:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3668e8a7-2ace-4683-5b72-08df5057de9e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|6133799003|22082099003|18002099003|261009223027099003|10067099003|56012099006|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261021135927099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	AxzCDFle1LR/QxuVXhbCGlvzmY5RolDIIkA/YJIeTPPopKN3hYepZKWybMuZ87EwfKGzagUIV5kTS542flzUx3Yv5DIE9xSEttmhGvE5l7JoPm+7rG82qQwSXwey9iXkwYslbO8UP12IZzAGa/WsMZdWhc6McBoqVJeqCl+eF/We8aCxPVAYBIA5YuacxwGIC2D3z2kWgjtGtz/WgpJVtw++M4mEuvDIi/5A6LFltV0XDKDiEsH0jzRNvNK5FcS5fQwMhYYP6rviAfHJcGn3cfyXoMhFghJj415Jk9kjX3BSW4lbeW1nZqvIwvaJptkXmBENgrAXE4W5p7wcQUeSV2HXFKmvYEUSaxzhEIEDQYalT9FjzxY3+EsdWrmS/DE4p+TkyXTo5N1ebgr6low1jC/FqpZ9ysGgaWgnfP5mgeGGX4nqML3ualYMj7wtxBXLxBIMmJ6DmitcuYabKb7KaK+DNP2cRQC1EVi5v1gnWqvIrXiO8H6FbyAdxXyCo7vfApsReUr8qvFTpoWXbrnTZZpTqpGQZJFJEp/zor9bq8v3TGfpq5Xff38qOVgGX1ydKAtVOpib0NZmZZ9vbg6VFQDtUKdOD49hU+hKgQUts7UZ8047xbMxU1pseELI2LeDpu5FZ9SYMetd6lJvPQrknPRlUzdNp0eaBnRyphttv6w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL4PR12MB9505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WWUwcS9wT1JuYXhTdi9qYXo3QjZWYURjdzhIOXhyZWxaKytlaFcrNy96aHov?=
+ =?utf-8?B?dm1ISVhrMWg1OGN3Wk83WlNhVEdYaVd6K0hKaTE0cWFTd21zSThQUVpRVUJU?=
+ =?utf-8?B?am9VZDdZeXRqaVNzcnpWZXFGUXZmTjBYb1VMUGFRdHFRZUpmN1lEVFErRUhG?=
+ =?utf-8?B?UllDUnp1QmpVR2dOd2VmN2FoRUt5SXg0WEJkcFNPdy91RCsvYXJLUGZya1Iw?=
+ =?utf-8?B?S1BCQmhLNzlNM2o0dHVNVWNlMzl6K0hyTTN6YUFwcGh3dmFwVmFiZDJKT3Fw?=
+ =?utf-8?B?S0RIRU9wZUFXaW9acWtFUUNTNElHUTJpeWtOUVg1VDZpNlk2YnBMVzdyRWNr?=
+ =?utf-8?B?STlnMmExZHEzZEZQNUVrTy9oVnQrNnUxTnJ0enREaW91WTc0akNwVGFaQ3Vx?=
+ =?utf-8?B?RVB1aGwzQnZjTmZIVnU2TkdDd1RXYW0vWlRsL0dscGlOMVlPa2J1VVBPbWlB?=
+ =?utf-8?B?bElnMThHVmpsY0V5RjFUekQ4SW9SYVVVUlo1bGtCb0l4MEl6ZVpFeVFqc0lY?=
+ =?utf-8?B?cDJqWlY2SFZTSnRRbHhybFgwa2pkd2VmelBtbEVmN2E4NUVtMjJ0QnVVUzh3?=
+ =?utf-8?B?MUZBUk9TajRaMEl4YVczZFIzZEl5WmZUaVFNeWtwUXZSVkx1SWFWTndtTTZL?=
+ =?utf-8?B?bmZ4MXIzbUQ0ZitXS2E4MVhNYlZ6Yi8wcm9ncm9xZEM3RUYvSVJIakE2QUdl?=
+ =?utf-8?B?dXlWRTZxZml2djJQaERmQWlGb0N1VEpxYnFWUm5TMDlCYmdUc0xuUnhwTE9s?=
+ =?utf-8?B?dHVuZ0Q3TkZBamVBb2piQVYvVEFnL0ZrRlV3YzZybTE1V2xGRHdrWTIwajNU?=
+ =?utf-8?B?Z3RMc1VBUTdBa0ZJc1dkQktIYzZ5V1pNRmVkN3oxcXIvdVFxbEZuSnUvaENm?=
+ =?utf-8?B?SWJJaWtkL05pRjdWZ0FiQVhnM3pWa21LSUdiYm1QbEw3NmdlOERwS2ZUK2ZU?=
+ =?utf-8?B?WnlEaEJqanRCZVVXSUFibkEzcUNvbCtLdXhVTVgxMnpsR2hPd2pSNmxaeTNh?=
+ =?utf-8?B?ekgyMHY1eWNXOE56SGJJQjJYam8ybGY0MHpERzZqcEhYYlRMTXNSMUNxdDVJ?=
+ =?utf-8?B?bmFKU3EyYnZCTGNvbkl2K2M0TjlCVzljTm51a1dReVZJdHNJQ2gwbnh4NlFQ?=
+ =?utf-8?B?aE9xU3NnSWJwb0hyQnAxaGRMTDhzdDd3YUxtUmxJelhCZ21KTjZweml1YWE2?=
+ =?utf-8?B?SktmNDlObnR4OHR1Y3RMK3l0MmszUzdSYlhmUm9BNmFSR21qMFV1MkRKUlh4?=
+ =?utf-8?B?cXhiTGVmdjNvVlFSbzZ2WVNqdVpwK3VtV0FmdDM0WnFESEV0QTdQM3ZxSmRy?=
+ =?utf-8?B?NDRyT0VNL2tmLzE5ZkdDRExCeVUvTmF0THRtR2kvem9XdW8vdDVtQ0pYbXQx?=
+ =?utf-8?B?WXRHYlBNQ1ExbWVGc1dNRXpkOFR6N3dYL1Bmd2dDcDN3MkVLcmJrTEgxejdL?=
+ =?utf-8?B?U1k3d3lSRFIzK1ljYkl2WGNDZlk2bkowUlR6L0wzV2pQOVJyemF6ejJVRkM4?=
+ =?utf-8?B?WVNPV2E1ZlM1SWpDemlyQ08waHQwd2laNWtsSUdQYkVDTnhMcUZKSStpVHpj?=
+ =?utf-8?B?QmNtVDNJMzZoL0trSUgxOG1SOEl1RWNNOHYwdkpFWjhwMHY4amkyeXJzNitD?=
+ =?utf-8?B?cVdMZ2Jacjc1RFdnSEUycUxuSzd1NVozRnVtVjVFTGZBTGpzN1Zza3JONXVN?=
+ =?utf-8?B?OGkvb2xWQnRRaWl3SXNqR0JwdzFyR2d4MjV1eitNUkpTVlBxRzZmbWtvak15?=
+ =?utf-8?B?dFpIMGM4M2NUMHhOUWd1OUtvNkptdmVYblZPay8xUzFqRGsxRnZ2dzlFU1JN?=
+ =?utf-8?B?TkJMbGd2OUM0a0pBS2d4bHBxQlVwQlV6R1lLL3VFU1BHV3VkdkhVZXlUNWIz?=
+ =?utf-8?B?dU5vOGFnckduZzVCc1pnTG1ZaXg5NVRmQytSeHo4T0ZkVkRMNWR5NHE4eFpC?=
+ =?utf-8?B?eHZYelRqM053ODh6UlJNcDVHWGNZTWIwVkFob1NOdHBMN3VVK2g3TFFDNWlT?=
+ =?utf-8?B?T0EvZnBWSnRGUHNDandHcVB6RDJjS0FxUUMveExDcEtXQWoxRGpsV3dFV3g3?=
+ =?utf-8?B?UmtHdDR6SnFRTkE2dHNXZXoveWQvWHF3RzQxNmdHUDBUdGtrcU9mNTYwdGFM?=
+ =?utf-8?B?eC9FM243akRUV1pxU1hoWVdUU1BXVmM5TzJ3THcrZUVpRzE3bU8xb0F2NEhw?=
+ =?utf-8?B?Skh1cVV1bC9pUEljMnZiK3dlYWV3MWRqWmN4bjdOMmpZQXF5NkwzY3hhMFF6?=
+ =?utf-8?B?S0Q4WjRDNnRUZnNDaGcyTVhSOHZlbHM5b0gzTi9qdDdQNWJkNS9VU3pUUUJH?=
+ =?utf-8?Q?5B86jsc2iS2B5NdS8/?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3668e8a7-2ace-4683-5b72-08df5057de9e
+X-MS-Exchange-CrossTenant-AuthSource: BL4PR12MB9505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:37:23.8216
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gFcKS5Z7s+ffUy6mEypbNod1PLi41/PcAzESa4Ii5CV3zZGUFSLsCv5b0M/lnU8HSAl2KZGMH/cybDAU/hQRNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFB1A5CE29A
 
-LGTM. Thanks.
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-On 12/2/2026 4:20 PM, Ian Rogers wrote:
-> Arrow Lake event tables use "Unit": "cpu_lowpower", matching the
-> kernel PMU name registered in arch/x86/events/intel/core.c, but
-> unit_to_pmu() only listed cpu_core and cpu_atom, causing cpu_lowpower
-> events to be emitted with PMU name uncore_cpu_lowpower.
->
-> Add 'cpu_lowpower' to unit_to_pmu()'s table, and accept uppercase '0X'
-> hex prefixes alongside '0x' in is_zero() and canonicalize_value().
->
-> Fixes: ba56a910635a ("perf vendor events: Add Arrowlake events/metrics")
-> Fixes: b8db070f389c ("perf jevents: Drop or simplify small integer values")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
->  tools/perf/pmu-events/jevents.py | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
->
-> diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-> index 34325e6d7e05..0a361b9bd8be 100755
-> --- a/tools/perf/pmu-events/jevents.py
-> +++ b/tools/perf/pmu-events/jevents.py
-> @@ -313,6 +313,7 @@ class JsonEvent:
->            'UMCPMC': 'amd_umc',
->            'cpu_core': 'cpu_core',
->            'cpu_atom': 'cpu_atom',
-> +          'cpu_lowpower': 'cpu_lowpower',
->            'ali_drw': 'ali_drw',
->            'arm_cmn': 'arm_cmn',
->            'software': 'software',
-> @@ -322,7 +323,7 @@ class JsonEvent:
->  
->      def is_zero(val: str) -> bool:
->        try:
-> -        if val.startswith('0x'):
-> +        if val.startswith(('0x', '0X')):
->            return int(val, 16) == 0
->          else:
->            return int(val) == 0
-> @@ -331,7 +332,7 @@ class JsonEvent:
->  
->      def canonicalize_value(val: str) -> str:
->        try:
-> -        if val.startswith('0x'):
-> +        if val.startswith(('0x', '0X')):
->            return llx(int(val, 16))
->          return str(int(val))
->        except ValueError:
+On 12/2/2026 8:01 AM, guanghuifeng@linux.alibaba.com wrote:
+> Hi Sairaj
+> 
+> Thanks a lot for running the tests and for the Tested-by.
+> 
+> Your numbers actually point at an important detail: the flush path
+> taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
+> was ENABLED in this run (amd_iommu=irtcachedis not set). In that
+> configuration iommu_flush_irt_and_complete() still issues
+> INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
+> a tiny fraction -- and this patch deliberately keeps that behaviour
+> byte-for-byte identical, it only drops the redundant list walk.
+> 
+> The primary target of this patch is the *cache-disabled*
+> configuration (amd_iommu=irtcachedis). There, the function returns
+> early:
+> 
+>     if (iommu->irtcachedis_enabled)
+>         return;
+> 
+> so no command and no COMPLETION_WAIT are issued at all, and the
+> search_dev_data() walk becomes the *only* remaining cost of the
+> whole function. On the reported system the dev_data list has grown
+> to 4334 entries, making that walk 22-33 us of pure waste on every
+> nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
+> it, not 0.2%.
+> 
+> So both measurements are correct and consistent -- they are two
+> points on the same O(N) curve:
+> 
+>   - your setup: short list (~tens of entries) -> 373 ns
+>   - reported setup: 4334 entries -> 22-33 us
+> 
+> The list is append-only (alloc_dev_data() only does llist_add(),
+> there is no llist_del()/kfree() in the driver, and dev_data is kept
+> across unplug on purpose), so its length grows monotonically with
+> SR-IOV VF churn and hotplug.
+
+Suravee's hw-viommu series enhances dev_data tracking. It will be moved to
+xa_array instead of llist and we will add remove device support as well.
+
+Having said that this patch is the right fix. Thanks for tracking it down and
+fixing it. I will pick your v2.
+
+
+-Vasant
+
