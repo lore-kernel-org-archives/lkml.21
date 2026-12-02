@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796235524;
-	b=dUlcDooSacj4KJJNmDE1T2s0sNQv4UEd/KdF4jsyr9UvbgTTFt5DJOR7JPRU14+KovMl
-	 xXVN/FjJJPAET+HugdvRSnatEueLhEfgE51NurmCLgaqv2T3c2xriBt42SIzJEbSrmXH5
-	 8YLtXSaDbm03dkdS3ItiOhVXH3qN1wonA2hGGuTErF7rCR5IekOY/aqXdeZMD+lP6lO86
-	 e0+h0OUMPxv3WW+Xq+XiIgrkr1vQe65gY2Z0/1Z63rPtktO325hzQmC+DeqeVT6L9Gcq+
-	 6d7mbXSjrQxPtFVvNJ7+i/wTwR1z72+UsK4E787eni/vflmMW/Wh8To1zS9Q0PxyZ8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
-	b=lxlhwTpdpRF9PeyXfiTBe156wmCwN3buPl7pHMVNuE86KzNygYQgzsLgh2JBKEK+eggF
-	 9XD1dIr0rGpy2Lp0ursOTxKrS+uy625HsAutOe1lJa9bhNa/85sf2GakIaXqBciICS25g
-	 8lbRBxO/YNEMAm8UK5MXyQ0NH0q9jXAwR5/yMTXzO0jDdqPhoXedLhd/+NhId0OCBT8wy
-	 Fsn/225v+mmEFTwV3LbUhYBXJ1Rfj1oeHCxITKLRdFHRFgr8WMil1Nvq4aEoCG3rfktaz
-	 HxcGtpQAKtFn0TmANNuRF9jd1JPJHmsSvndpQ90f2YrWC4KrquRVLTofYl3zjvfdqow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZomvRtwx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.91
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796235534;
+	b=ZjTLbbEp56FEFfLGqlVQKRUmpC4YYT8lW7NnIz4eWTSm+yOvQ9hBTH4TRCUpikyyHHUg
+	 hiQLtaQ9DcTFSSO6NpGMRgrRaOoDS1DGBWPn1uVo+J2WODtPk1GXvbLW8MLT0x7Y6F1uI
+	 KYVQKNAoNlkR84f+my9vOnQ7hrzyPypFk9q0KxUgjFx+1T7sgU8MoLyAJ1WidpheV2x48
+	 O+90lC0Fy1tccwC3DOUkF77flSB0bNwudO3WmQSy7A7Ncf8bCiOzWyxZRHBGFW8y7L0VA
+	 mPOAbpNdEHsS+q7ZI0OGWSXjyv8u23Gp//zHIYweT0CT3S8mWfyJiG0jA6yK8oa47Ig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235534;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TNTAt3zTCK/M8pJxTRqYduHQLKsnIPvFicoRW4ax0aw=;
+	b=pMDedV62lMqiXMZiXzdkjqIPhqkKQ3gdtO2jkkrc7UVSqLjrML7VBD4qa6xj90YKTmoo
+	 MBEGRAjbIygwHC3xqJ38UIY56BfDxuqjO9/od5euQPHBhB6LQaV2BLHExKu9xay6L3aoF
+	 t+pBO+YxNpOdz/g+OI4YDEQv2V+ICHM/6pJIM0HLq6WcJdBfcFDXCj3exckb5iqhwYGQd
+	 WWWle2aAeB6BvIF3YVp685wan5iJqSXye8PQ8w15YTtfTZLf7Cbx9zmjBb1ntAwVGhylQ
+	 PAVXd8fAZopfSaspUwZ0FNs9mTTXhr+ZdZk2bPqEa7iAdUwnILMywW6YOGLK31yBj+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W4Auu31i;
+	arc=none smtp.remote-ip=95.215.58.91
+Received: from mta1.migadu.com (out-91.mta1.migadu.com [95.215.58.91])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40E1606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40E1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9149B606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9149B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZomvRtwx
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04fab527eso100524975ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:18:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796235523; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D+EUNFLnnig2xVQam44H8AsEwZ8LWZeMj0ETtvXCagi6rp/xxCyuPwAi5z6TyeGfVA
-         S+V5hEDOeWNsEWKkMynpQgbHWZgFPceeVBtpTDxwwRUoT+8fq9bEgXWtjNx9ZFnKttyt
-         dYdY/G1Xa37zXLzKbZdL827waOWzgVHjOnpu2wTLvhiGgX3uHrvdqVnOsJOk24zqmgXG
-         uQ2ikPI8DISHvr2JBPfvMDH0sQS3cTSrS8oAqq3IoaI1E+7MnmQE4gielcEeV61feHA+
-         BCBFJ+DE00MT3Uvd+PURD1wWU2J3AsaIvmUAv2DzEQuUMeQjeyg0jAYfIxuRvLvdGFka
-         UFWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
-        fh=Ff8sAqe6u5KqFuryxFuOCMT6F/aLTxkNZ79GA2vEOZE=;
-        b=p5StSYFmn6VPyab8DWkEMRGDOzrbnRQX8hc7wUXk7hrD9lkVEKK5bv1Cd1FMqAKA2B
-         4d9oiaHO48ou2s7L50mKdU50/v1u0fFZHqVWHJWKwhgoVxI0xQJOqdFAgXXN9jkptdBe
-         9uyf89XJyajne5a7rZ3VTZSGlRNlKqb2qTDYI++psGxXcTS+FlxZrY3/bZWzCsUevs/E
-         ozR+XqM9AbZcpYRWzYhO2MsEi6Y4w/xXHKmXsOHRiV4FigptmHnIMwjp832ZfNz2gkGr
-         zcn4h8BGNZ1XaMIrEWjLiv3tusH2ZYo0b5LkZhnAmonidVR7h4lvR7Tf1My7jLxpfiSm
-         1U4g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796235523; x=1796840323; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
-        b=ZomvRtwx9PIjXjMVgP5Pm3ythXqto64XH/H9271CVH0t5O32BuQqLIXIIxhpmzlTF/
-         1Aq17GNvFoXk2Ny4Q0j1qXHLHhKwxlpwLV/0yz8dKrD0mxSHMFIkehCI/VOG1rACli4D
-         IiDUShFqNL2TJHRsx6/+Qm5WW4B02k3vaapjpuPULfyKghPA4mBlGDE3Yp+AHBSILoNR
-         r1SOrfaxjMfdc/eag1QQbtp5CJzkR7GvS4rNxkk1SE36Wsx6+knd6RVMRlkIJUYv+PQC
-         LKIz8uTUfCnYuseXeoqacTig4UeRSC4XiuEkBOs2ua7vX3flJFGKdUUeHUrBfswBFmQC
-         ezIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235523; x=1796840323;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
-        b=gcrMgoT1u3m1lE9Umrj95yruK6Tnu8PIU9/YCr/19MBTHMaXRpf+RUzl4s+vRM4pJ9
-         KQR/IPilp4IOas8BOfbuHRS43j2F5wAiGe8IRW44jiCKjZMw3M0+4X+da4HH11wHvMtZ
-         L7KNjpGBX0d7yuVBybzVCloueBt0K+jahuuYcxvyhOZcmkCzyYIyhuxBmS4JYASatpET
-         /gxbEPiMvIZbHiZUKdPA/u2ajAnpD0qXC1ZewStLth7PpXCSE0At03Dw2TsoPF0epZwL
-         VZzySUHsy9cdAJj2a6ThlFz23xk5LZpdmjPpAYjBDfq6H5QC7U4E99pDC2w/MTsZwa56
-         +eLA==
-X-Forwarded-Encrypted: i=1; AL+hErGB3WZS26QUPFKpO+kcVWg6jiPfk4qzR7pYDuevIXAODWRlvKuVeFLEkJFnIuuHnnJPuMWr6vDt02/k8Vg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oHJhuY4cpiwVdgay5+L0QWCgwpO7gg+C+du1hJ1sDMytyE/Yg
-	0pZ2qTGCjoPTvorUSMmQehWLBDzkYi1c4sSYXwX0PuE52Kh1Tv9cKMnqND3uY3f1pByjwdQytyd
-	MwVUk1ws4+K5T221YIYgr3g0l8BZDQzA=
-X-Gm-Gg: AZFdTZfnc0NcqPgw3xnc1nWyGHYRnrBdR7/MMqCru9Bbx34idiAGyj+5VxAhKs+VF3H
-	CIMD/suBc7in06UD+B7SMqQk58xlr+HvpmtsybJ526ZQdrhnyvf4dIfLSY5o+bhs0SXrvZCqNbT
-	DqPCCxJs8T7nVSqRRfKrTVI8tGZvQVCPAmM3Y2cxqPUtLW5g+gjoPGg2aKodHUR/5lCyNzzo3Jh
-	htHQTSJNJn7VfWI4cE847qD3JNS0Qu2qWAjq1qDoT3TQFng9WLiTMLrOofkYXmQ+xP0bgl8L795
-	/EojPlgKw4G770xPqRtxHA4a0G4Q/iGYRlOdKlZ2slJTcGou3ILx8R5oNcvHrnT1lV47Kt14T8B
-	7GzNUfa3I934hrTaGsYwCP9MbV45oMTUXy8xR
-X-Received: by 2002:a17:902:ec8a:b0:2f0:446d:30cb with SMTP id
- d9443c01a7336-2f0446d312emr467209525ad.15.1796235522902; Wed, 02 Dec 2026
- 10:18:42 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W4Auu31i
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fAatQsOZWepvRQ0U5iK0mp6ZKAlytJ5M2eHHWqyxTJY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796235531; v=1; x=1796840331;
+ b=W4Auu31i7gLLjI9q88VXIdG+nDY5pMLQ2hGomzrO9ybFw6yG/XF3db62W7eGud/ZQcq+1maL
+ 2a8IpSreMe7UtefY5bj5I61xc1FwA3m4KMd2yfmOPWfpVDoA1Ig+5fMlgZ80VPoThveG9Uw6kWb
+ pDJYgVl5yE88OSIPeqptyf8c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7ccfe32fb052f87e;
+	Wed, 02 Dec 2026 18:18:51 +0000
+X-Mizu-Trace-ID: 7ccfe32fb052f87e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <63fd6336-4370-4f2b-bcec-1e18c6b5ce84@linux.dev>
+Date: Wed, 2 Dec 2026 19:18:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,46 +58,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260902-07-k3-sdhci-fix-v1-6-b15c5d0f64fd@kernel.org>
- <20260907155300.1411173-1-alan.tseng.cs@gmail.com> <CABdCQ=Mi3M8vGCYjURicNWy-Bh22qN199jOdHA5rEfTzui2b_A@mail.gmail.com>
- <CACwt7EYh9+MZHC7Qn910iOxvnjd42u_NoSX3+YpjQCxCxtY=6Q@mail.gmail.com> <20261201063004-GKE27669@kernel.org>
-In-Reply-To: <20261201063004-GKE27669@kernel.org>
-From: Iker Pedrosa <ikerpedrosam@gmail.com>
-Date: Wed, 2 Dec 2026 19:18:00 +0100
-X-Gm-Features: Aa3M54r4yLPLy-QIEHzBUGv5ej7KEmocitB8oHaHM9aXm5MMBZp26dziP8WqDtY
-Message-ID: <CABdCQ=P6ZxREgBDfdFyuW7TMuuXJLB-PJ9Ry7z0J=7Rv+Vo2Kg@mail.gmail.com>
-Subject: Re: [PATCH 6/7] mmc: sdhci-of-k1: Improve RX tuning window
-To: Yixun Lan <dlan@kernel.org>
-Cc: alan <alan.tseng.cs@gmail.com>, adrian.hunter@intel.com, ulfh@kernel.org, 
-	long.wan@linux.spacemit.com, linux-mmc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/siw: Fix overflow in inline SGE length
+ check
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202165018.50109-1-bugs@stellman-greene.com>
+From: Bernard Metzler <bernard.metzler@linux.dev>
+In-Reply-To: <20261202165018.50109-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-El mar, 1 dic 2026 a las 7:30, Yixun Lan (<dlan@kernel.org>) escribi=C3=B3:
->
-> Hi
->
-> On 19:58 Sat 19 Sep     , alan wrote:
-> > On Tue, Sep 15, 2026, Iker Pedrosa wrote:
-> > > A jump from a minimum window size of 3 to 50 delay codes is quite dra=
-matic.
-> > > Could you clarify how 50 was chosen? Is there a specific hardware spe=
-cification,
-> > > phy datasheet recommendation, or test dataset across multiple boards =
-that
-> > > justifies this exact number?
-> >
-> > 50 is not my number; Yixun would need to answer where it comes from. Wh=
-at
-> > I can add is what the vendor driver does. In SpacemiT's sdhci-of-k1x.c
-> > (bianbu linux-6.6), the defaults when DT says nothing are:
-> >
-> The 50 number is a configuration suggested from vendor, which should work
-> for all boards, it's still an value derived from statistics, not caclulat=
-ed
-> precisely..
+On 02.12.2026 17:50, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> siw_copy_inline_sgl() keeps a running total of the inline data length in
+> the int 'bytes'. For each SGE it adds the u32 length to the total first
+> and only then checks the total against SIW_MAX_INLINE. If the lengths
+> add up to 2^32 or more, the total wraps around, and if the wrapped total
+> is small enough, the check passes and memcpy() is called with the full
+> SGE length to copy into the inline area of the send queue entry.
+> 
+> A kernel caller that posts an IB_SEND_INLINE work request with SGE
+> lengths of 16 and 0xfffffff8 gets a total of 8. siw_post_send()
+> returns 0, and KASAN reports:
+> 
+> [   45.087395] ==================================================================
+> [   45.087402] BUG: KASAN: vmalloc-out-of-bounds in siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087432] Write of size 4294967288 at addr ffff800080069038 by task insmod/418
+> 
+> [   45.087439] CPU: 4 UID: 0 PID: 418 Comm: insmod Tainted: G           O        7.4.0-rc5 #1 PREEMPT(full)
+> [   45.087442] Tainted: [O]=OOT_MODULE
+> [   45.087443] Hardware name: linux,dummy-virt (DT)
+> [   45.087445] Call trace:
+> [   45.087449]  show_stack+0x18/0x24 (C)
+> [   45.087458]  dump_stack_lvl+0x60/0x80
+> [   45.087461]  print_report+0x17c/0x4d8
+> [   45.087464]  kasan_report+0xbc/0x124
+> [   45.087473]  kasan_check_range+0x100/0x1a8
+> [   45.087475]  __asan_memcpy+0x54/0xa0
+> [   45.087477]  siw_copy_inline_sgl.isra.0+0xdc/0x1e0
+> [   45.087480]  siw_post_send+0x8cc/0x1900
+> [   45.087483]  siw050_init+0x2a0/0x1000 [siw050_kclient]
+> [   45.087487]  do_one_initcall+0xd0/0x320
+> [   45.087490]  do_init_module+0x22c/0x6d0
+> [   45.087495]  load_module+0x3ac4/0x4dec
+> [   45.087496]  init_module_from_file+0x164/0x180
+> [   45.087498]  __arm64_sys_finit_module+0x334/0x740
+> [   45.087500]  invoke_syscall+0x74/0x2c0
+> [   45.087505]  el0_svc_common.constprop.0+0xac/0x230
+> [   45.087507]  do_el0_svc+0x40/0x58
+> [   45.087509]  el0_svc+0x38/0xa0
+> [   45.087522]  el0t_64_sync_handler+0xa0/0xe4
+> [   45.087524]  el0t_64_sync+0x198/0x19c
+> 
+> [   45.087527] The buggy address belongs to a 1-page vmalloc region starting at 0xffff800080069000 allocated at vcalloc_noprof+0x20/0x40
+> [   45.087539] The buggy address belongs to the physical page:
+> [   45.087541] page: refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x1270e8
+> [   45.087545] flags: 0xbfffe0000000000(node=0|zone=2|lastcpupid=0x1ffff)
+> [   45.087549] raw: 0bfffe0000000000 0000000000000000 dead000000000122 0000000000000000
+> [   45.087550] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000
+> [   45.087551] page dumped because: kasan: bad access detected
+> 
+> [   45.087552] Memory state around the buggy address:
+> [   45.087553]  ffff800080069280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087554]  ffff800080069300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> [   45.087555] >ffff800080069380: 00 00 00 00 00 00 00 00 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087555]                                            ^
+> [   45.087556]  ffff800080069400: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087559]  ffff800080069480: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+> [   45.087560] ==================================================================
+> 
+> Check each SGE length against the space left in the inline area
+> before adding it, so the total can't wrap. Such a work request now
+> fails with -EINVAL instead of being posted.
+> 
+> Fixes: 303ae1cdfdf7 ("rdma/siw: application interface")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Leon, thanks for your feedback on my iwcm patch. Here's a writeup of
+> everything I did, including full disclosure of everything I used AI for.
+> 
+> The bug is in siw_copy_inline_sgl(). It adds each SGE length to the
+> running total first and only checks the total against SIW_MAX_INLINE
+> after that, so if the lengths add up to 2^32 or more, the total wraps
+> around. If the wrapped total ends up small enough, the check passes and
+> memcpy() gets called to copy the whole SGE length into the inline area
+> of the send queue entry. In my test that was almost 4 GB going into a
+> one-page vmalloc buffer, which is the write KASAN flagged.
+> 
+> As far as I can tell, only kernel callers can hit this, since
+> siw_post_send() rejects work requests on user-mapped send queues. I only
+> tested it with my own module, and I haven't checked whether any in-tree
+> caller does this.
+> 
+> I tested it on:
+> - mainline 19cc08c1a6a6 (7.4.0-rc5)
+> - arm64 QEMU/HVF with KASAN and CONFIG_RDMA_SIW=y
+> - an out-of-tree test module that I loaded as root
+> - an inline IB_WR_SEND from that module, with SGE lengths 16 and
+>    0xfffffff8
+> 
+> Just to be 100% transparent about AI use, I found this with my
+> open-source Quality Playbook skill
+> (https://github.com/andrewstellman/quality-playbook) running Claude Opus
+> 5.5, but then I reviewed everything and made sure it's a real bug so I'm
+> not just bombarding maintainers with AI slop. OpenAI GPT-6 drafted the
+> fix, which moves the check ahead of the addition so each SGE length is
+> compared with the space that's left before it's added to the total. I
+> read the KASAN report, but I also used Claude Opus 5.5 to help me find
+> the relevant bits and explain what's going on, and to help me write this
+> description.
+> 
+> To me this looks like a valid bug fix because of the red-green test. On
+> the unpatched kernel the test module triggered the KASAN report above
+> and siw_post_send() returned 0 (red). With the patch applied, the same
+> test got -EINVAL with bad_wr set and KASAN didn't report anything
+> (green). When I reverted only the fix, the KASAN report came back. A
+> normal inline send of 16 + 8 bytes returned 0 with and without the fix.
+> 
+> A reproducer is available on request.
+> 
+>   drivers/infiniband/sw/siw/siw_verbs.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/infiniband/sw/siw/siw_verbs.c b/drivers/infiniband/sw/siw/siw_verbs.c
+> index 80ef4cb95fc3..496838231ac3 100644
+> --- a/drivers/infiniband/sw/siw/siw_verbs.c
+> +++ b/drivers/infiniband/sw/siw/siw_verbs.c
+> @@ -667,11 +667,11 @@ static int siw_copy_inline_sgl(const struct ib_send_wr *core_wr,
+>   			core_sge++;
+>   			continue;
+>   		}
 
-Thanks for the clarification. The vendor's explanation of how 50 was
-chosen addresses my concern.
+The bug is that 'bytes' is declared signed while 'core_sge->length'
+is unsigned. Just make it unsigned as well.
+
+In practice, a trusted kernel client will not choose absurdly large
+values for inline. But well...
+
+good finding!
+
+Thank you!
+Bernard.
+
+> -		bytes += core_sge->length;
+> -		if (bytes > SIW_MAX_INLINE) {
+> +		if (core_sge->length > SIW_MAX_INLINE - bytes) {
+>   			bytes = -EINVAL;
+>   			break;
+>   		}
+> +		bytes += core_sge->length;
+>   		memcpy(kbuf, ib_virt_dma_to_ptr(core_sge->addr),
+>   		       core_sge->length);
+>   
+
