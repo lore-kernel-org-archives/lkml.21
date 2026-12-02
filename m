@@ -1,113 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205678;
-	b=h2AbHyNf/Z3hXyfhQkCh7DyinMf9dMmZeY81cbAQSLv2+foaFHShKrvVZmJLaARA/Njv
-	 MVKJjGuYAHgAqhATBjoNYufgpKlKQOGfLzTtZO1gErEXHanbMHr7S3JFgkmsi/eWUyapU
-	 0phqh1nZCIEfquckliO+lPOn134DeTpIIZh+lb0/fFPXGxTfNU/CNbCpvjzAKYgIfdE2M
-	 CLyfTUWmX096wpVWwbjySLxgi8H5S9ZmaCfyOX2G/xHWEaml5rHh6cfj8JHTt/BEaHjx3
-	 CEdPBlOVGpMDLbE9gsfP7rnZ3jYF2IhSswmtyRMTxnuHfgjgblG10I+ouOKNlOJjWfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205678;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
-	b=Zac0uWOOY73HsOi7QeKo6S9g0GM/Kyph1Ncdd8q6OFOMvuQVW3D8+u8cb1EjfQvsfJGY
-	 3KHUnQuWzQSgaLp8BjlRy3ta5xgg75g7pI34ict0ugq4wkXrbjhcsNyu9Wtq6axeRl1eD
-	 pCltrPLR1vY4oKE0eofSHt9j1MtWP+RfmmNwwWsRivKTzCWHzXo+J4fCNaP3bO1IHppH/
-	 sPFrRxwOjoemw6zfGouXzg+wP35v4VUp5BrwzV/8wn++/BrW4VNxGc4vGU29j3huxLprg
-	 OoKWsjoVxsfloqnzcQUpUefcPehKdVnO0AuTuoAfVsfEqhy5swHkKLcZS9ssJS4f8iA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZA5Qxdu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GekYFVHA;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796205676;
+	b=Cmy3zZaQqRo3RR7N4xXb5a2jB2qTcnA/t3ZtUhDVROrKEpwqjphyJpt/RxI5kmdxSoB7
+	 SIV21RT64FEi/OuwTszWlZxMmeda/ntQUq+49uUBf46Xv6wcR+DB6XIoHQolkTS+hUf2o
+	 bE1SfnfkWB9EfGSdt6scc0dUVSYAzwI7s8KYNMAAm3xX7SRD9arG7R1n/nhiVK8jtGzL0
+	 W7BojztfM9jncvC4p6/2a/X7R0hqMd7zLTiQt0HZyEp+X8fp181Ql6SSmyQTJ4Ce2Y8Jn
+	 9DsUGvO+Ow0qJF+PzCTReWjNePIBglbyIzh/rEQ+BwGZH+qdy2C5qKR8olNPg7yDFQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205676;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0bCgcyblaVY96SjHwM5wU+xh7NX3A8TLc1GhgtVesOA=;
+	b=0HBLuSMtJprnTd9GbmDoqd+u+87JpN1l/ggLZCZOnwYW53iLn/OW5FZAxLdWASvuhAmI
+	 sL1EFAcEveLEdUeWP9xxgNbXf3/6Hk7ICPesL83HRaB2vhizI+dILaHMz2wbgU1J4LkdT
+	 GgggfA4MydUhaaJDvYa2mwBp+kiX0911TWkzXIF4FHUtdiunrOSqVgH9FbfVUm+dd0xhi
+	 JBCk6H6316NLXwUQGOx+IQ3BxQtvi6MMw1q+RegljBivlb7GMA3jqfpxppdckWLJDqTIQ
+	 vzkr/bZEOLPsiuytUQuF6CfSzaQ5Jx52txicOerV9m385pqRgFM+hRS8YfwwVwnymfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=live.com;
+	spf=pass smtp.mailfrom=live.com;
+	dkim=pass header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=KJ6BuE+5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.43
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazolkn19012043.outbound.protection.outlook.com [52.103.32.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F61606A331
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F61606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDEE606A323;
+	Wed,  2 Dec 2026 10:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDEE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=live.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=live.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZA5Qxdu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GekYFVHA
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pGEi3829944
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 10:01:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=; b=mZA5QxdutORHVn0G
-	eYCRD05z21XIYffB23EU4Bq58qK/qcUp/V9bfqXjWuFk9kVqR4LoAtiFpPwWMmYO
-	8MGVhQUDOStUXLC17lktvnVBq97xdy/XWJrCVsb/ef3NVMUtOtdQ9V4keZgjCocG
-	PoXVhiDzHq1LZ3GpFG4GyzCbYMZj3cJAaXbpemC2RkC8/fhulTG5G0KhY2Owa/5F
-	mZYN+cmN95jS05MxtyGmdn31WoUvthoehEetPaW0tt67FzvPnGrcyGxY0RXaKXXc
-	bgkObScL01xrpctW5kBb3vMNl6l+LKPbAMekhX7CoMwtMqGEsNjSDlVPzyaob4W3
-	S7WXFw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9jx6j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:01:15 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55bb7f70b06so201228711cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:01:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205675; x=1796810475; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
-        b=GekYFVHAxaDE8Kw3CvJh7XL9UQ2yuHF38hebyQy+EgyRClkl7aSnaos7aq614MEYuN
-         vQDCx01UFvNqVfM/is6dg/K4wDyN5wU5gaRMCSx3lkeR6F/zuPEZnVgovroDAiH+j+kP
-         F885JzKf33x4MtQ90ZbCmXBgI9WGIr69fjesCnbdrraV/W6g65X4fP4oQigxG4jthW89
-         5oGxpB/F2vepzOT/MLGZxMcjcUlg+YWzKcSnppgdRc77U9Ul49S9i8v5TX8+32SN0aPD
-         xJir64HCQuVWGFPjICN5DIYdv/dY5aDrF0yhZUcehUQpuWoaJ4W5Dp7td2f0IlERo1ha
-         VagQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205675; x=1796810475;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
-        b=zjhT+wj9cJOa8OtVDIMoQ0zoxIizWdabYyu9qCAZr57Bjj449Eja+TG6H+WYovnPTA
-         BHDR2+H0oRLonswmEmKGtZo9CKEnFj8D302ZCv0uUIiQIiWH42RiYK0HigMbctRNUpiI
-         Kvcr/IONseRaEulH81ZytXL97LdpZ2UMtgxfWVi6TBd7BBkQBh7qt5ikItEmEL+Enaex
-         +4AZMYiQygP+BqDU+3dd+WPMEa5sFngTLORaXhF83sk33Vl11KxMe1ee8i9mCAzto+ip
-         qZu6phjwysjhAbzXB5k0GAmKqkEJ1DAUwOY49LW5be+f7dwoLPU6ugLlHmVQuUfEAyQS
-         eksQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoLmMVMdoPKTmEmbOHDE8jJl8FsXq8i93x8nycLlRf+lTiAEDfvBQqT0cubq5k5WWWeVnvQS3VRw/TXLY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jbaEaAXid/s1NwppX3Ar6SS2ZNPQiefIIY/NNVvmZ+eSrofRh
-	GdAF1XmDkncDHkADz44YInHDAhbiPYWEJjY4bgNcHbr1loYgynA2yYI+l0jIBW/2883IpBTO/lV
-	EVYwYE9IIuFzgJYwYv3mRmBEaWIr/4HOLnNXCwzYcW4IYTouekrQcMkmmEdtsS2FHxO0=
-X-Gm-Gg: AZFdTZexCl0gwYIwdmJeb79a8eFwDKdSOm3GSRKeyn2W6mPEQOYhDI3DhcRFvncctGz
-	+db/ZvQskCGi3jlbQzxg7AfKNcLKVHP8iZqEKTjDCFv2Tddc38inYAQns+9ySdUp3Onb/wWzKgS
-	ukJ5PEAXmzDvTC09SEYmJyF1VA40S2KSgDGxCuZRha2g1TagKUXIDLskaX20pUiAkbfdp/U5F0t
-	IWo4O2KJF1goz9TtvtZYO6DUcnSlm84b8p6jDZhLJ5h+HjENBfdrrBjh3eTHiqAvdVCyXu4KiiF
-	8+PTUH++prBpgYLpFkaA/UsTJT+qhe9EwKXjDZ5bJ/Hg6TLb11ke4+vj4OKZWhFcpD1JI4Ib01X
-	lLn1EvGAVezhB7lh6tsnjUlMPVLhx2VNHc7Fzk2RMRWLgd4sEZceAYX8VzUAUGG+dLq2xmA1ITz
-	0i2+NWYnSPJuTv1TFJomJivmNFR2IkP0og3F7zFrUeMg==
-X-Received: by 2002:a05:6214:dac:b0:917:8c2d:4283 with SMTP id 6a1803df08f44-9212e0ef986mr709334816d6.22.1796205674646;
-        Wed, 02 Dec 2026 02:01:14 -0800 (PST)
-X-Received: by 2002:a05:6214:dac:b0:917:8c2d:4283 with SMTP id 6a1803df08f44-9212e0ef986mr709333906d6.22.1796205673947;
-        Wed, 02 Dec 2026 02:01:13 -0800 (PST)
-Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.01.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:01:13 -0800 (PST)
-From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 17:59:41 +0800
-Subject: [PATCH v8 09/23] media: qcom: camss: csid: Add support for CSID
- 980
+	dkim=pass (2048-bit key, unprotected) header.d=live.com header.i=@live.com header.a=rsa-sha256 header.s=selector1 header.b=KJ6BuE+5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XpuVmMrs0vLiGhFNjTvdckT3/MdhYkWnNBO5YVFbOkCLFm4ne3bTD0uCXR3QO3+Qo5p294Chu+P+8qx9PXPvdwfh2ogeDU3DLWaNlQzvOfJDt0vVu4tTk4rHVK0bWu97Yt/JjIXpl16ARmjqvirfK8TsfAqgRCws0ArQy2kGT8Z1TirYANPUrc+Y8l9AcxjDVXdLONEWHfUKiEp+Y6AxC78tMiVbTXTq5Zt8eQVcBFX29Dm1R2pdfgm/afhHbXd+OYlJWCbOwjg/VeU399+j2Bh3GH1sRlm8O4Wcc6+updrg/JikaYqpbVwdkBKcK5FPAW4fqbLvcIDAAbil2H5U1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0bCgcyblaVY96SjHwM5wU+xh7NX3A8TLc1GhgtVesOA=;
+ b=o7IR2B7x9Q9oRm1KpbwNxIpo1jtoFilv0HNz7CHiYlTzs7XSRyrTvC/dCUxJZwXu8cIc0blAm2ub82lWdQdqJnLijNh52vWLs6aSj+dj4tWID8Qs9UB/aLJbKyMxOuNsYepJWXVVzwcAwPE10TqLRTsuL6MqhPiFVXXgW1m3/3Em1wD/PyGCQbz2BFFAKVKBTT6rwL69gXaOGA2/WEv1yF4xrzjWCcXNIemw+obzlR5H9E+ez+eLY5fC/CWftmAneX6rxYHmjHJB734jnRklLbEcpn5by9KazDNKlabhdqwEP80+DEy/SQiwFWmnP4LsAsZ5/ncZr4NQvpQv+lWi1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=live.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0bCgcyblaVY96SjHwM5wU+xh7NX3A8TLc1GhgtVesOA=;
+ b=KJ6BuE+5AOc9dZiUanYA/04mhm6/hazNa36KIJQJCMPLFNsrJcmgvpk6yqzNced1CIGnKZEA6XJUQRLRijCA8RssY9NrP0P1edoIt+TX6HazeqArvY5sJMDfWQY6V3iV8bn6e3BHsJ08K9sHMT8Ff6Boc+LxkenE4FRZF8DHVkgQxbArgDRStJNbM6m/HNzzp4grHH5q4yZbHJP6n5zZ8/qkZ/ct50rqlPioZLElooRhaTX2A48pS1FlwB/lG88B1SeLIbDX1Us80QNm3KKOMIojHxpX27xkVeNrIfxBSzImcniTUBIbaZKpCBrXaeCtE8WXIQVWcIzllqK3zWsSbQ==
+Received: from DB9P251MB0572.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:332::12)
+ by DB9P251MB0498.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:33c::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 10:01:13 +0000
+Received: from DB9P251MB0572.EURP251.PROD.OUTLOOK.COM
+ ([fe80::8b5a:c476:10be:4283]) by DB9P251MB0572.EURP251.PROD.OUTLOOK.COM
+ ([fe80::8b5a:c476:10be:4283%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 10:01:12 +0000
+From: Noemi Calonego <noemicalonego@live.com>
+To: Navon John Lukose <navonjohnlukose@gmail.com>
+CC: Nika Krasnova <nika@nikableh.moe>, Bjorn Helgaas <helgaas@kernel.org>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>, Mark Pearson
+	<mpearson-lenovo@squebb.ca>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: R: [PATCH] x86/PCI: Disable D3cold on Intel BE200 Wi-Fi on Lenovo
+ IdeaPad Pro 5 14IAH10
+Thread-Topic: [PATCH] x86/PCI: Disable D3cold on Intel BE200 Wi-Fi on Lenovo
+ IdeaPad Pro 5 14IAH10
+Thread-Index: AQHdgY7hT3fe3kBVSE6QBXn9jgRtebdJQ8eAgAA/U8c=
+Date: Wed, 2 Dec 2026 10:01:12 +0000
+Message-ID:
+ <DB9P251MB0572902832C0C070892362D3C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
+References: <20260722021321.68902-1-nika@nikableh.moe>
+ <20261025145044.22228-1-navonjohnlukose@gmail.com>
+ <DB9P251MB0572E2870CA997B8016F0E8DC14D2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
+ <20261202060745.1395600-1-navonjohnlukose@gmail.com>
+In-Reply-To: <20261202060745.1395600-1-navonjohnlukose@gmail.com>
+Accept-Language: it-IT, en-US
+Content-Language: it-IT
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DB9P251MB0572:EE_|DB9P251MB0498:EE_
+x-ms-office365-filtering-correlation-id: 63b7d1a6-1738-4e03-5cd9-08df505b327a
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|25031999004|15030799006|15080799012|12121999013|24021099003|19110799012|31061999003|8062599012|8060799015|55001999006|25010399006|51005399006|56899033|3412199025|4302099013|102099032|440099028|1602099012|40105399003|10035399007;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?jMd0PoaEFgYWtmANI9kldCYOaD02lrUxe0600tWt1HvRXPAuaSkdBjQlv4?=
+ =?iso-8859-1?Q?pWYwPZVBxSYQm657pm6qFbTaRC55dUzi76wcjUfoP5MMsnY6uOCIB/eV0p?=
+ =?iso-8859-1?Q?Q1kxTeaFSkJvTdfL8tTDfjTnkd0ejjMwlvIrxkddJKunHwkLDSRstlwO+M?=
+ =?iso-8859-1?Q?Tnsd0qG0lgrZEfV0xsKNlKFnUr10/FSPd/JBQmNR5RrBQk5JHjx62keesL?=
+ =?iso-8859-1?Q?fCN/50lU2sMWwXUuaBE5zpk5J6YzBPvNCdrG/ovwMyehmap5OlUH8WnY/I?=
+ =?iso-8859-1?Q?UZ96aF3Rdy6D+IcHdPTkZpTxcfasavZTRkRjaQt5+DtkpSKer2pzSNI/5m?=
+ =?iso-8859-1?Q?JmErcXVPiI9/8crM/J8jpYFZIDU8D17DEL193vW4t5K97PylOdaNKeRqU1?=
+ =?iso-8859-1?Q?ECoaroDGcL/Lu13oYmmnycEhAm3Q0htT8j0NUCUKxpzvbISIvPknqNksqz?=
+ =?iso-8859-1?Q?RrnpFneIMbZfbTZBFBWGM5po8TQAdv4UKC6VP+Du1hDHuYEQTrZwPec4MO?=
+ =?iso-8859-1?Q?sjbWfFGj/Xl5sEeRbG7Cb/+vywOqccZOBRtjCqwQzk5XbnYub2Snboj/+y?=
+ =?iso-8859-1?Q?g2QP1nJd8bz+t2nHk4XRKr4M++T1dcPueSoHRG/yFOkOby5cJtwV/7+3AH?=
+ =?iso-8859-1?Q?nOQXMoEagT10bu2xNxMWn1ZXXT32/znEPH9baiDBLRFECR/ZvQ49rXpoDH?=
+ =?iso-8859-1?Q?m0elxmN8Frq6aAW76KHH8MhGrr6wM3ym0XWsl+ugohxRuF/wJjFpLWK7yA?=
+ =?iso-8859-1?Q?Ms7NglYtqWJRwalAOc1ZY4hGscjgTWWYoCTMBjc8UarU++YEfsA1nSAO/M?=
+ =?iso-8859-1?Q?lIAOADF75GCwSxrHx8Rv2D0KPg/xcJkk0neIrOgW0aVozvyKH/LmLwhOpR?=
+ =?iso-8859-1?Q?h+h1yGUBFf0dJ7TX9QPsAFwQBN8NiEspR/nb12Dvzd5BT1xPw1LlZNp6w3?=
+ =?iso-8859-1?Q?9nxXkDa7A0oaNNUEFqAQny/xUZDQ40qm9CYjpFNpHwN+YXEkwLTwGPWZwF?=
+ =?iso-8859-1?Q?DKsc4X/Tu0k2ul7rQHvDtcWDV+iR/nYB90FkhY3uz7vslfOdRScYampdNY?=
+ =?iso-8859-1?Q?zcOSmDFLoRQz1inc4nBYes3352DR33+8Q1Ajvu4pEiY+XOKrQKe+3kq6oB?=
+ =?iso-8859-1?Q?71GFuJ097bEBGF3HNx+Xm9QRbSo5c=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?8J8KMClUkUCTFR3aY1g4IvPHEQMu5140LAh9Gw5T7FYEqyIq4B1m/AHVqh?=
+ =?iso-8859-1?Q?zLe05wGgPUy90LW35ei08xFXieS4gn4Zmhabgr39ACyrleCPGAAsHTKaX9?=
+ =?iso-8859-1?Q?5pU1w7IBAQ3twauOYawlHFR8DxRqicZuqu3CIEKWVAX9OR3o+6+2qUcYwN?=
+ =?iso-8859-1?Q?qvzfMugTRaIdivuDRtlfKcOq7kO3YG/k2jrwMJRKidH4OkmJCO9N+IdZ1G?=
+ =?iso-8859-1?Q?UUsVg/8kMNZUGNr7bkuyBqoq0rt7gtxohJi2fYkZCwvq1f0aPJNwOdhOns?=
+ =?iso-8859-1?Q?6sQ+FyE9EAQi/PTkMQjOZN9JvXkMwDd3bcBsDcsuWrehImAWKfTx7JdiF/?=
+ =?iso-8859-1?Q?2WmL63QDcUZRPHpZdxBnXvWlhTKoMQtVPsc4s6iZUSRAdkKkg2TNdjVmfD?=
+ =?iso-8859-1?Q?dmxXfyXn5cQg3Rx6LPpJEw+5ywEQze96CpZoP9LSxt6/S44udyeczDj+0H?=
+ =?iso-8859-1?Q?UuNrKGhvNGZtaT462eOt88ob1FsV09Zs30pflgrkcqxfd1RULfrRCWyVna?=
+ =?iso-8859-1?Q?lzG3Jvxm0pGLdIfBIravu+IdzkCizB6Y8EAK2xgiR88sb5dTDboRqQjTMj?=
+ =?iso-8859-1?Q?UlKR+nw9YQugXv2NPBRgOKeqbu72rRNNzYdjc77RKIfuEw0N5RQ32xguAu?=
+ =?iso-8859-1?Q?rWgxCATtl+ZotbO9lID+jnhPa9YOh0vWDoFY3pIfjd7ZuTO4WH05TbD6XJ?=
+ =?iso-8859-1?Q?dg3GS/G6ZNAH1xSYCXHdD5Bz7K0TD2EzcVwedCFoAQLKYdNCLIKGu0nh3v?=
+ =?iso-8859-1?Q?Jc9slfj1aLTd0PMuS/7egDl6ngJ6IpPQNgsFzlJA8Poc+hqck3SglCHe4u?=
+ =?iso-8859-1?Q?G0rHsnDGyNOklioJHllNS91ZODYHuW1rAOCT52MPlVCmd0OJ19Wkw1vEpj?=
+ =?iso-8859-1?Q?oCM+qfPH0gtp74cUpZkIJDa7rWWqPrYihZX53+PgeJ7RRq1Wtlp20qOopu?=
+ =?iso-8859-1?Q?0W2/MQaC8G2rKq3/jJH7XvedcX4QKU6ZjQyfGrK4I2Fm3BxtRyVjFZs17w?=
+ =?iso-8859-1?Q?ElgAyqeYwXs3IvxNO8rD6FimlIxDRN5/3lyKoRrPMPfbwh1Ug/2g2qIjn2?=
+ =?iso-8859-1?Q?YXlHXqgbT3IzZZpvGYwk77Qp+PMGiqM3NpOAhgl9zszbbCR/DcEDeJ8egR?=
+ =?iso-8859-1?Q?j3g0tbNr9ZSlmggjz/WWHhroH4bTCyRKRwLMekQudeOXD8/lIeOXXdUwdY?=
+ =?iso-8859-1?Q?94ygSmqRZFrEnI7fOOLvgwjWJenNTP9pPbhb6CRTLcsr8CaJuAxEXXMSYi?=
+ =?iso-8859-1?Q?6OQQ78ZXUCrnfdNFTeiiybwhZepaT9+0qg9ppSm/iErFrt3sX8BSTSzGl3?=
+ =?iso-8859-1?Q?F/LIinpZ44AamQt4WF3OYVbNn4xbAYWjUjjYQEYQZ42EQQedAgd/SnQ0NH?=
+ =?iso-8859-1?Q?mBBa+vXrMbGmol3lzy+/sc5gYKI5N6CXgeCvLZ5mWHTVPCByY+MdI=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,682 +159,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-9-a07210023c55@oss.qualcomm.com>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
-To: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
-        Atiya Kailany <atiya.kailany@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=20150;
- i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=kvNNTmGgqPQMslwxibEliSE7FCxFc6GURHmVueRVjuM=;
- b=XjFcuc1p3VjuE5E4eObHSRmEknNBEmvZtg1mbTbE16WN/BZJho22N++D1y7d9dod4btjbMsVY
- 9Bq81mS50JMD0J3fQoNfstjKu25Uf8fSWz0Axd9IoM3GyaUp/IXDfl+
-X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
- pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Proofpoint-GUID: UR6KjkG8aE_x9wj62Z_C-liIDgqs2_GO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX58Y8jTID7ISj
- s4y4UMPn2Kjcae+O0OEKJI8RpZ4GqkapclRA2cFw0WbL6UL1C2mBTKKywk2+uMNnwg/1d7WzAU1
- J+4XPeiGwP99kaGeVq577klLKcekDvI=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0fec6b cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=iSYLME5DmbEMGSkuob0A:9 a=20kRSjUfBu3rvqth:21
- a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: UR6KjkG8aE_x9wj62Z_C-liIDgqs2_GO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXzgGNZRidlqcg
- I6W5NZNaLzsTovbsEaa+z9Znej6z6oXk1D7DanUQv8dS7n2eo8MuLZpqyveiIDqtgjNQSJwb7PM
- F140sZBa8B4oCBt7kE25R4S7RC6LQbN+hihNl3WOqL79qWz6IjFLBrSJj4k9bQga9lbV/xYuFPH
- pmcd4D16MYQu0ZFiUe4Omu6hZ698SONy4vVNST2AL97p4KkLaavyEm3JeaqgSfYvrrh9UITA9FZ
- yVERgAuELPD2FLlkz5OgSfuZ26nKhT/kpHVsJpovaCbffFs3TREM45BZ2aMbLJjUTA5ooprc9U/
- 3EP2IcbY52vt08icNQvcVvCaAyLGAYr2F354KCP5dttTjLiL50pugfEPdu4hS2LDuG8uaZPqKsl
- 2gy8duzv7EfCNhkxJy2LJKHfBMdlpi2Vvowo8+4wQVo4OS/U5VqDRg2Xtq66CC9/WSkr/QA7z7D
- uwlhlEsqG5+OFyH6MKQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-fe3f5.templateTenant
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DB9P251MB0572.EURP251.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 63b7d1a6-1738-4e03-5cd9-08df505b327a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 10:01:12.8993
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P251MB0498
 
-From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-
-Add resource information for CSID devices and the driver for CSID 980,
-which handles CSID register configuration, module reset and IRQ handling
-for BUF_DONE events.
-
-In SM8750, the RUP and AUP updates of the Full CSIDs are split into two
-registers with a SET register, while Lite CSIDs still use a single
-register. The driver handles these differences.
-
-Also define the SOF and EOF event bits for the CSI2 input and CAMIF, and
-the RDIn IRQ mask register. These are definitions only; frame event IRQs
-are not handled yet.
-
-Co-developed-by: Atiya Kailany <atiya.kailany@oss.qualcomm.com>
-Signed-off-by: Atiya Kailany <atiya.kailany@oss.qualcomm.com>
-Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Co-developed-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
----
- drivers/media/platform/qcom/camss/Makefile         |   1 +
- drivers/media/platform/qcom/camss/camss-csid-980.c | 461 +++++++++++++++++++++
- drivers/media/platform/qcom/camss/camss-csid.h     |   1 +
- drivers/media/platform/qcom/camss/camss.c          |  77 ++++
- 4 files changed, 540 insertions(+)
-
-diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
-index 42a14e8fe1b7f28ba5ffcbe59769093b08db4d6b..1aef4267543dfa1c25dbbf351252862bf94a847d 100644
---- a/drivers/media/platform/qcom/camss/Makefile
-+++ b/drivers/media/platform/qcom/camss/Makefile
-@@ -8,6 +8,7 @@ qcom-camss-objs += \
- 		camss-csid-4-7.o \
- 		camss-csid-340.o \
- 		camss-csid-680.o \
-+		camss-csid-980.o \
- 		camss-csid-1080.o \
- 		camss-csid-gen2.o \
- 		camss-csid-gen3.o \
-diff --git a/drivers/media/platform/qcom/camss/camss-csid-980.c b/drivers/media/platform/qcom/camss/camss-csid-980.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..d7e1c72ff41ca7bbb4c4010f9f2f9a3c24777532
---- /dev/null
-+++ b/drivers/media/platform/qcom/camss/camss-csid-980.c
-@@ -0,0 +1,461 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * camss-csid-980.c
-+ *
-+ * Qualcomm MSM Camera Subsystem - CSID (CSI Decoder) Module
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/of.h>
-+#include "camss.h"
-+#include "camss-csid.h"
-+#include "camss-csid-gen3.h"
-+
-+/* Reset and Command Registers */
-+#define CSID_RST_CFG				0xC
-+#define		RST_MODE				BIT(0)
-+#define		RST_LOCATION				BIT(4)
-+
-+/* Reset and Command Registers */
-+#define CSID_RST_CMD				0x10
-+#define		SELECT_HW_RST				BIT(0)
-+#define		SELECT_IRQ_RST				BIT(2)
-+#define CSID_IRQ_CMD				0x14
-+#define		IRQ_CMD_CLEAR				BIT(0)
-+
-+/* Register Update Commands, RUP/AUP */
-+#define CSID_RUP_CMD				0x18
-+#define CSID_AUP_CMD				0x1C
-+#define		CSID_RUP_AUP_RDI(rdi)			(BIT(8) << (rdi))
-+#define CSID_RUP_AUP_CMD			0x20
-+#define		RUP_SET					BIT(0)
-+#define		MUP					BIT(4)
-+
-+#define CSID_LITE_RUP_AUP_CMD			0x18
-+#define		CSID_LITE_RUP_RDI(rdi)		(BIT(4) << (rdi))
-+#define		CSID_LITE_AUP_RDI(rdi)		(BIT(20) << (rdi))
-+
-+/* Top level interrupt registers */
-+#define CSID_TOP_IRQ_STATUS			(csid_is_lite(csid) ? 0x7C : 0x84)
-+#define CSID_TOP_IRQ_MASK			(csid_is_lite(csid) ? 0x80 : 0x88)
-+#define CSID_TOP_IRQ_CLEAR			(csid_is_lite(csid) ? 0x84 : 0x8C)
-+#define CSID_TOP_IRQ_SET			(csid_is_lite(csid) ? 0x88 : 0x90)
-+#define		INFO_RST_DONE				BIT(0)
-+#define		CSI2_RX_IRQ_STATUS			BIT(2)
-+#define		BUF_DONE_IRQ_STATUS			BIT(csid_is_lite(csid) ? 13 : 3)
-+
-+/* Buffer done interrupt registers */
-+#define CSID_BUF_DONE_IRQ_STATUS		(csid_is_lite(csid) ? 0x8C : 0xA4)
-+#define		BUF_DONE_IRQ_STATUS_RDI_OFFSET		(csid_is_lite(csid) ? 1 : 16)
-+#define CSID_BUF_DONE_IRQ_MASK			(csid_is_lite(csid) ? 0x90 : 0xA8)
-+#define CSID_BUF_DONE_IRQ_CLEAR			(csid_is_lite(csid) ? 0x94 : 0xAC)
-+#define CSID_BUF_DONE_IRQ_SET			(csid_is_lite(csid) ? 0x98 : 0xB0)
-+
-+/* CSI2 RX interrupt registers */
-+#define CSID_CSI2_RX_IRQ_STATUS			(csid_is_lite(csid) ? 0x9C : 0xB4)
-+#define CSID_CSI2_RX_IRQ_MASK			(csid_is_lite(csid) ? 0xA0 : 0xB8)
-+#define CSID_CSI2_RX_IRQ_CLEAR			(csid_is_lite(csid) ? 0xA4 : 0xBC)
-+#define CSID_CSI2_RX_IRQ_SET			(csid_is_lite(csid) ? 0xA8 : 0xC0)
-+
-+/* CSI2 RX Configuration */
-+#define CSID_CSI2_RX_CFG0			(csid_is_lite(csid) ? 0x200 : 0x400)
-+#define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
-+#define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
-+#define		CSI2_RX_CFG0_PHY_NUM_SEL		20
-+#define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
-+#define CSID_CSI2_RX_CFG1			(csid_is_lite(csid) ? 0x204 : 0x404)
-+#define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
-+#define		CSI2_RX_CFG1_VC_MODE			BIT(2)
-+
-+#define MSM_CSID_MAX_SRC_STREAMS_980		(csid_is_lite(csid) ? 4 : 5)
-+
-+#define CSID_RDI_CFG0(rdi)                                  \
-+	({                                                  \
-+		__typeof__(rdi) _rdi = (rdi);               \
-+		csid_is_lite(csid) ? 0x500 + 0x100 * _rdi : \
-+				     0xE00 + 0x200 * _rdi;  \
-+	})
-+#define		RDI_CFG0_RETIME_BS			BIT(5)
-+#define		RDI_CFG0_TIMESTAMP_EN			BIT(6)
-+#define		RDI_CFG0_TIMESTAMP_STB_SEL		BIT(8)
-+#define		RDI_CFG0_DECODE_FORMAT			12
-+#define		RDI_CFG0_DT				16
-+#define		RDI_CFG0_VC				22
-+#define		RDI_CFG0_DT_ID				27
-+#define		RDI_CFG0_EN				BIT(31)
-+
-+/* RDI Control and Configuration */
-+#define CSID_RDI_CTRL(rdi)                                  \
-+	({                                                  \
-+		__typeof__(rdi) _rdi = (rdi);               \
-+		csid_is_lite(csid) ? 0x504 + 0x100 * _rdi : \
-+				     0xE04 + 0x200 * _rdi;  \
-+	})
-+#define		RDI_CTRL_START_CMD			BIT(0)
-+
-+#define CSID_RDI_CFG1(rdi)                                  \
-+	({                                                  \
-+		__typeof__(rdi) _rdi = (rdi);               \
-+		csid_is_lite(csid) ? 0x510 + 0x100 * _rdi : \
-+				     0xE10 + 0x200 * _rdi;  \
-+	})
-+#define		RDI_CFG1_DROP_H_EN			BIT(5)
-+#define		RDI_CFG1_DROP_V_EN			BIT(6)
-+#define		RDI_CFG1_CROP_H_EN			BIT(7)
-+#define		RDI_CFG1_CROP_V_EN			BIT(8)
-+#define		RDI_CFG1_PACKING_FORMAT_MIPI		BIT(15)
-+
-+/* RDI Pixel Store Configuration */
-+#define CSID_RDI_PIX_STORE_CFG0(rdi)		(0xE14 + 0x200 * (rdi))
-+#define		RDI_PIX_STORE_CFG0_EN			BIT(0)
-+#define		RDI_PIX_STORE_CFG0_MIN_HBI		1
-+
-+/* RDI IRQ Status in wrapper */
-+#define CSID_CSI2_RDIN_IRQ_STATUS(rdi) \
-+	((csid_is_lite(csid) ? 0xEC : 0x114) + 0x10 * (rdi))
-+#define CSID_CSI2_RDIN_IRQ_CLEAR(rdi) \
-+	((csid_is_lite(csid) ? 0xF4 : 0x11C) + 0x10 * (rdi))
-+#define CSID_CSI2_RDIN_IRQ_MASK(rdi) \
-+	((csid_is_lite(csid) ? 0xF0 : 0x118) + 0x10 * (rdi))
-+#define		INFO_RUP_DONE				BIT(23)
-+#define		INFO_INPUT_SOF				BIT(12)
-+#define		INFO_INPUT_EOF				BIT(9)
-+#define		INFO_CAMIF_SOF				BIT(4)
-+#define		INFO_CAMIF_EOF				BIT(3)
-+
-+static void __csid_full_aup_rup_trigger(struct csid_device *csid)
-+{
-+	/* trigger SET in combined register */
-+	writel(RUP_SET, csid->base + CSID_RUP_AUP_CMD);
-+}
-+
-+static void __csid_addr_update(struct csid_device *csid, int port_id)
-+{
-+	if (csid_is_lite(csid)) {
-+		/* CSID Lites in v980 follow the legacy way of a combined RUP
-+		 * and AUP commands without an explicit SET register.
-+		 */
-+		csid->reg_update |= CSID_LITE_AUP_RDI(port_id);
-+		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
-+	} else {
-+		csid->addr_update |= CSID_RUP_AUP_RDI(port_id);
-+		writel(csid->addr_update, csid->base + CSID_AUP_CMD);
-+
-+		/* CSID Fulls in v980 split AUP and RUP commands, which requires
-+		 * additional SET operation to make registers modification take
-+		 * effect.
-+		 */
-+		__csid_full_aup_rup_trigger(csid);
-+	}
-+}
-+
-+static void __csid_reg_update(struct csid_device *csid, int port_id)
-+{
-+	if (csid_is_lite(csid)) {
-+		/* CSID Lites in v980 follow the legacy way of a combined RUP
-+		 * and AUP commands without an explicit SET register.
-+		 */
-+		csid->reg_update |= CSID_LITE_RUP_RDI(port_id);
-+		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
-+	} else {
-+		csid->reg_update |= CSID_RUP_AUP_RDI(port_id);
-+		writel(csid->reg_update, csid->base + CSID_RUP_CMD);
-+
-+		/* CSID Fulls in v980 split AUP and RUP commands, which requires
-+		 * additional SET operation to make registers modification take
-+		 * effect.
-+		 */
-+		__csid_full_aup_rup_trigger(csid);
-+	}
-+}
-+
-+static void __csid_addr_update_clear(struct csid_device *csid, int port_id)
-+{
-+	/* Hardware clears the registers upon consuming the settings */
-+	if (csid_is_lite(csid))
-+		csid->reg_update &= ~CSID_LITE_AUP_RDI(port_id);
-+	else
-+		csid->addr_update &= ~CSID_RUP_AUP_RDI(port_id);
-+}
-+
-+static void __csid_reg_update_clear(struct csid_device *csid, int port_id)
-+{
-+	/* Hardware clears the registers upon consuming the settings */
-+	if (csid_is_lite(csid))
-+		csid->reg_update &= ~CSID_LITE_RUP_RDI(port_id);
-+	else
-+		csid->reg_update &= ~CSID_RUP_AUP_RDI(port_id);
-+}
-+
-+static void __csid_configure_rx(struct csid_device *csid,
-+				struct csid_phy_config *phy)
-+{
-+	int val;
-+
-+	val = (phy->lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
-+	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
-+	val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
-+	       << CSI2_RX_CFG0_PHY_NUM_SEL;
-+	writel(val, csid->base + CSID_CSI2_RX_CFG0);
-+
-+	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
-+	writel(val, csid->base + CSID_CSI2_RX_CFG1);
-+}
-+
-+static void __csid_configure_rx_vc(struct csid_device *csid, int vc)
-+{
-+	int val;
-+
-+	if (vc > 3) {
-+		val = readl(csid->base + CSID_CSI2_RX_CFG1);
-+		val |= CSI2_RX_CFG1_VC_MODE;
-+		writel(val, csid->base + CSID_CSI2_RX_CFG1);
-+	}
-+}
-+
-+static void __csid_ctrl_rdi(struct csid_device *csid, int enable, u8 rdi)
-+{
-+	u32 rdi_ctrl_offset = CSID_RDI_CTRL(rdi);
-+	int val = 0;
-+
-+	if (enable)
-+		val = RDI_CTRL_START_CMD;
-+
-+	writel(val, csid->base + rdi_ctrl_offset);
-+}
-+
-+static void __csid_configure_rdi_pix_store(struct csid_device *csid, u8 rdi)
-+{
-+	u32 val;
-+
-+	/*
-+	 * Configure pixel store to allow absorption of hblanking or idle time.
-+	 * This helps with horizontal crop and prevents line buffer conflicts.
-+	 * Reset state is 0x8 which has MIN_HBI=4, we keep the default MIN_HBI
-+	 * and just enable the pixel store functionality.
-+	 */
-+	val = (4 << RDI_PIX_STORE_CFG0_MIN_HBI) | RDI_PIX_STORE_CFG0_EN;
-+	writel(val, csid->base + CSID_RDI_PIX_STORE_CFG0(rdi));
-+}
-+
-+static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8 port, u8 vc)
-+{
-+	u32 val;
-+
-+	/* Source pads matching RDI channels on hardware.
-+	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
-+	 */
-+	struct v4l2_mbus_framefmt *input_format = &csid->fmt[MSM_CSID_PAD_FIRST_SRC + port];
-+	const struct csid_format_info *format = csid_get_fmt_entry(csid->res->formats->formats,
-+								   csid->res->formats->nformats,
-+								   input_format->code);
-+
-+	/*
-+	 * DT_ID is a two bit bitfield that is concatenated with
-+	 * the four least significant bits of the five bit VC
-+	 * bitfield to generate an internal CID value.
-+	 *
-+	 * CSID_RDI_CFG0(vc)
-+	 * DT_ID : 28:27
-+	 * VC    : 26:22
-+	 * DT    : 21:16
-+	 *
-+	 * CID   : VC 3:0 << 2 | DT_ID 1:0
-+	 */
-+	u8 dt_id = vc & 0x03;
-+	u32 rdi_cfg0_offset = CSID_RDI_CFG0(port);
-+	u32 rdi_cfg1_offset = CSID_RDI_CFG1(port);
-+	u32 rdi_ctrl_offset = CSID_RDI_CTRL(port);
-+
-+	val = RDI_CFG0_TIMESTAMP_EN;
-+	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
-+	val |= RDI_CFG0_RETIME_BS;
-+
-+	/* note: for non-RDI path, this should be format->decode_format */
-+	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
-+	val |= vc << RDI_CFG0_VC;
-+	val |= format->data_type << RDI_CFG0_DT;
-+	val |= dt_id << RDI_CFG0_DT_ID;
-+	writel(val, csid->base + rdi_cfg0_offset);
-+
-+	val = RDI_CFG1_PACKING_FORMAT_MIPI;
-+	writel(val, csid->base + rdi_cfg1_offset);
-+
-+	/* Configure pixel store using dedicated register in 980 */
-+	if (!csid_is_lite(csid))
-+		__csid_configure_rdi_pix_store(csid, port);
-+
-+	val = 0;
-+	writel(val, csid->base + rdi_ctrl_offset);
-+
-+	val = readl(csid->base + rdi_cfg0_offset);
-+
-+	if (enable)
-+		val |= RDI_CFG0_EN;
-+
-+	writel(val, csid->base + rdi_cfg0_offset);
-+}
-+
-+static void csid_configure_stream(struct csid_device *csid, u8 enable)
-+{
-+	u8 i, k;
-+
-+	__csid_configure_rx(csid, &csid->phy);
-+
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			__csid_configure_rdi_stream(csid, enable, i, 0);
-+			__csid_configure_rx_vc(csid, 0);
-+
-+			for (k = 0; k < CAMSS_INIT_BUF_COUNT; k++)
-+				__csid_addr_update(csid, i);
-+			__csid_reg_update(csid, i);
-+
-+			__csid_ctrl_rdi(csid, enable, i);
-+		}
-+	}
-+}
-+
-+static int csid_configure_testgen_pattern(struct csid_device *csid, s32 val)
-+{
-+	return 0;
-+}
-+
-+static void csid_subdev_reg_update(struct csid_device *csid, int port_id,
-+				   bool clear)
-+{
-+	if (clear)
-+		__csid_reg_update_clear(csid, port_id);
-+	else
-+		__csid_reg_update(csid, port_id);
-+}
-+
-+static void csid_subdev_addr_update(struct csid_device *csid, int port_id,
-+				    bool clear)
-+{
-+	if (clear)
-+		__csid_addr_update_clear(csid, port_id);
-+	else
-+		__csid_addr_update(csid, port_id);
-+}
-+
-+/**
-+ * csid_isr - CSID module interrupt service routine
-+ * @irq: Interrupt line
-+ * @dev: CSID device
-+ *
-+ * Return IRQ_HANDLED on success
-+ */
-+static irqreturn_t csid_isr(int irq, void *dev)
-+{
-+	struct csid_device *csid = dev;
-+	u32 val, buf_done_val;
-+	u8 reset_done;
-+	int i;
-+
-+	val = readl(csid->base + CSID_TOP_IRQ_STATUS);
-+	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-+
-+	reset_done = val & INFO_RST_DONE;
-+
-+	buf_done_val = readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
-+	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-+
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			val = readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
-+			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
-+
-+			if (val & INFO_RUP_DONE) {
-+				__csid_addr_update_clear(csid, i);
-+				__csid_reg_update_clear(csid, i);
-+			}
-+
-+			if (buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i))
-+				camss_buf_done(csid->camss, csid_index(csid), i);
-+		}
-+	}
-+
-+	val = IRQ_CMD_CLEAR;
-+	writel(val, csid->base + CSID_IRQ_CMD);
-+
-+	if (reset_done)
-+		complete(&csid->reset_complete);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/**
-+ * csid_reset - Trigger reset on CSID module and wait to complete
-+ * @csid: CSID device
-+ *
-+ * Return 0 on success or a negative error code otherwise
-+ */
-+static int csid_reset(struct csid_device *csid)
-+{
-+	unsigned long time;
-+	u32 val;
-+	int i;
-+
-+	reinit_completion(&csid->reset_complete);
-+
-+	val = INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
-+	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-+	writel(val, csid->base + CSID_TOP_IRQ_MASK);
-+
-+	val = 0;
-+	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
-+		if (csid->phy.en_vc & BIT(i)) {
-+			/*
-+			 * Only need to clear buf done IRQ status here,
-+			 * RUP done IRQ status will be cleared once isr
-+			 * strobe generated by CSID_RST_CMD
-+			 */
-+			val |= BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
-+		}
-+	}
-+	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-+	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
-+
-+	/* Clear all IRQ status with CLEAR bits set */
-+	val = IRQ_CMD_CLEAR;
-+	writel(val, csid->base + CSID_IRQ_CMD);
-+
-+	val = RST_LOCATION | RST_MODE;
-+	writel(val, csid->base + CSID_RST_CFG);
-+
-+	val = SELECT_HW_RST | SELECT_IRQ_RST;
-+	writel(val, csid->base + CSID_RST_CMD);
-+
-+	time = wait_for_completion_timeout(&csid->reset_complete,
-+					   msecs_to_jiffies(CSID_RESET_TIMEOUT_MS));
-+
-+	if (!time) {
-+		dev_err(csid->camss->dev, "CSID reset timeout\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	return 0;
-+}
-+
-+static void csid_subdev_init(struct csid_device *csid)
-+{
-+	csid->testgen.nmodes = CSID_PAYLOAD_MODE_DISABLED;
-+}
-+
-+const struct csid_hw_ops csid_ops_980 = {
-+	.configure_stream = csid_configure_stream,
-+	.configure_testgen_pattern = csid_configure_testgen_pattern,
-+	.hw_version = csid_hw_version,
-+	.isr = csid_isr,
-+	.reset = csid_reset,
-+	.src_pad_code = csid_src_pad_code,
-+	.subdev_init = csid_subdev_init,
-+	.reg_update = csid_subdev_reg_update,
-+	.addr_update = csid_subdev_addr_update,
-+};
-diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
-index a0a4ec41e9264c285a4a510b4e903a7316da1f63..30d00774a50ca24268c6e91d2473aa5610159200 100644
---- a/drivers/media/platform/qcom/camss/camss-csid.h
-+++ b/drivers/media/platform/qcom/camss/camss-csid.h
-@@ -229,6 +229,7 @@ extern const struct csid_hw_ops csid_ops_4_1;
- extern const struct csid_hw_ops csid_ops_4_7;
- extern const struct csid_hw_ops csid_ops_340;
- extern const struct csid_hw_ops csid_ops_680;
-+extern const struct csid_hw_ops csid_ops_980;
- extern const struct csid_hw_ops csid_ops_1080;
- extern const struct csid_hw_ops csid_ops_gen2;
- extern const struct csid_hw_ops csid_ops_gen3;
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 18a20a80e4261ed94ef0ca452e657dfbf50d3f5d..371697ec26e3479cc5d2c1058e419dacb6407bd8 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -4529,6 +4529,81 @@ static const struct resources_icc icc_res_sa8775p[] = {
- 	},
- };
- 
-+static const struct camss_subdev_resources csid_res_sm8750[] = {
-+	/* CSID0 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 266666667, 400000000, 480000000 },
-+				{ 266666667, 400000000, 480000000 } },
-+		.reg = { "csid0" },
-+		.interrupt = { "csid0" },
-+		.csid = {
-+			.id = 0,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_980,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID1 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 266666667, 400000000, 480000000 },
-+				{ 266666667, 400000000, 480000000 } },
-+		.reg = { "csid1" },
-+		.interrupt = { "csid1" },
-+		.csid = {
-+			.id = 1,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_980,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID2 */
-+	{
-+		.clock = { "csid", "csiphy_rx" },
-+		.clock_rate = { { 266666667, 400000000, 480000000 },
-+				{ 266666667, 400000000, 480000000 } },
-+		.reg = { "csid2" },
-+		.interrupt = { "csid2" },
-+		.csid = {
-+			.id = 2,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_980,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID_LITE0 */
-+	{
-+		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-+		.clock_rate = { { 266666667, 400000000, 480000000 },
-+				{ 266666667, 400000000, 480000000 } },
-+		.reg = { "csid_lite0" },
-+		.interrupt = { "csid_lite0" },
-+		.csid = {
-+			.id = 3,
-+			.is_lite = true,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_980,
-+			.formats = &csid_formats_gen2
-+		}
-+	},
-+	/* CSID_LITE1 */
-+	{
-+		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
-+		.clock_rate = { { 266666667, 400000000, 480000000 },
-+				{ 266666667, 400000000, 480000000 } },
-+		.reg = { "csid_lite1" },
-+		.interrupt = { "csid_lite1" },
-+		.csid = {
-+			.id = 4,
-+			.is_lite = true,
-+			.parent_dev_ops = &vfe_parent_dev_ops,
-+			.hw_ops = &csid_ops_980,
-+			.formats = &csid_formats_gen2
-+		}
-+	}
-+};
-+
- static const struct resources_icc icc_res_sm8750[] = {
- 	{
- 		.name = "ahb",
-@@ -6421,9 +6496,11 @@ static const struct camss_resources sm8750_resources = {
- 	.version = CAMSS_8750,
- 	.pd_name = "top",
- 	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
-+	.csid_res = csid_res_sm8750,
- 	.icc_res = icc_res_sm8750,
- 	.icc_path_num = ARRAY_SIZE(icc_res_sm8750),
- 	.csiphy_num = 6,
-+	.csid_num = ARRAY_SIZE(csid_res_sm8750),
- };
- 
- static const struct camss_resources x1e80100_resources = {
-
--- 
-2.34.1
-
+Hi everyone,=0A=
+Thank you for the explanations and for taking the time to look into this is=
+sue.=0A=
+I would like to share a bit more about my case and the tests I have carried=
+ out so far.=0A=
+I have a Lenovo IdeaPad Pro 5 14IAH10 (83JK) equipped with an Intel BE200 W=
+i-Fi adapter (8086:272b), running Ubuntu 26.04.1 LTS.=0A=
+Since installing Ubuntu, I have been experiencing a problem with the Wi-Fi =
+adapter after suspending and resuming the laptop. The Wi-Fi works normally =
+after a fresh boot, but whenever I suspend the system and wake it up again,=
+ the adapter fails to recover. The available networks disappear and I canno=
+t reconnect to Wi-Fi. A reboot is currently the only way to restore normal =
+functionality. Interestingly, I do not experience this problem on Windows 1=
+1 installed on the same laptop: Wi-Fi works normally after suspend/resume.=
+=0A=
+I initially investigated whether this could be related to the Intel driver =
+or firmware. Following Intel's suggestions, I updated the BIOS from QLCN35W=
+W to QLCN36WW, tested a newer mainline kernel (7.3.5), and updated the BE20=
+0 firmware to iwlwifi-gl-c0-fm-c0-c107, including the corresponding PNVM fi=
+rmware. Unfortunately, none of these changes resolved the issue. I am curre=
+ntly running Ubuntu kernel 7.0.0-43-generic, and the available suspend mode=
+ on my system is only s2idle.=0A=
+During the investigation, I also tested setting d3cold_allowed to 0 for the=
+ Wi-Fi PCI device. This made a difference: after suspending and resuming th=
+e laptop, the Wi-Fi adapter recovered successfully.=0A=
+This is why your discussion caught my attention. It seems that my laptop mi=
+ght be affected by the same D3cold-related issue.=0A=
+I understand that Nika's PCI quirk would apply this workaround automaticall=
+y to matching devices. However, I would ideally like to understand whether =
+there is a way to fix the underlying ACPI/firmware issue rather than simply=
+ preventing the adapter from entering D3cold, especially considering the po=
+tential impact on power consumption.=0A=
+Navon, you mentioned a possible issue with the WLRT reset line on the Yoga =
+Pro 7 14IAH10. Do you think the same issue could be present on my IdeaPad P=
+ro 5 14IAH10?=0A=
+I would be happy to collect ACPI tables, provide additional logs, or test a=
+ patch specifically for my laptop if that could help investigate the issue.=
+=0A=
+Thank you again for your help and for sharing your work.=0A=
+Best regards,=0A=
+Noemi=0A=
+=0A=
+=0A=
+________________________________________=0A=
+Da: Navon John Lukose <navonjohnlukose@gmail.com>=0A=
+Inviato: mercoled=EC 2 dicembre 2026 07:07=0A=
+A: Noemi Calonego <noemicalonego@live.com>=0A=
+Cc: Nika Krasnova <nika@nikableh.moe>; Bjorn Helgaas <helgaas@kernel.org>; =
+Emmanuel Grumbach <emmanuel.grumbach@intel.com>; Mark Pearson <mpearson-len=
+ovo@squebb.ca>; linux-pci@vger.kernel.org <linux-pci@vger.kernel.org>; linu=
+x-kernel@vger.kernel.org <linux-kernel@vger.kernel.org>=0A=
+Oggetto: Re: [PATCH] x86/PCI: Disable D3cold on Intel BE200 Wi-Fi on Lenovo=
+ IdeaPad Pro 5 14IAH10=0A=
+=A0=0A=
+On Tue, 01 Dec 2026 12:24:15 +0000, Noemi Calonego wrote:=0A=
+> I am experiencing the same issue on a Lenovo IdeaPad Pro 5 14IAH10=0A=
+> (83JK), equipped with an Intel BE200 (8086:272b), running Ubuntu=0A=
+> 26.04.1 LTS.=0A=
+[...]=0A=
+>=A0=A0 * BIOS updated to QLCN36WW.=0A=
+>=A0=A0 * Ubuntu kernel 7.0.0-43-generic.=0A=
+>=A0=A0 * Mainline kernel 7.3.5 also tested.=0A=
+>=A0=A0 * Intel BE200 firmware updated to iwlwifi-gl-c0-fm-c0-c107, includi=
+ng=0A=
+>=A0=A0=A0=A0 the corresponding PNVM firmware.=0A=
+>=A0=A0 * Suspend mode: s2idle.=0A=
+>=0A=
+> Unfortunately, the Wi-Fi adapter still fails to recover after=0A=
+> suspend/resume with these updates.=0A=
+=0A=
+Thanks. That makes a second unit failing, on QLCN36WW, which is newer=0A=
+than the QLCN35WW in Nika's notes.=0A=
+=0A=
+> I can confirm that setting d3cold_allowed to 0 for the Wi-Fi PCI device=
+=0A=
+> allows the adapter to recover successfully after resume.=0A=
+> However, I would prefer not to keep D3cold disabled permanently because=
+=0A=
+> of the potential impact on power consumption and battery life.=0A=
+=0A=
+On the Yoga Pro 7 14IAH10, D3cold saves nothing measurable in s2idle.=0A=
+Across 90 s cycles alternating d3cold_allowed, hardware sleep was about=0A=
+88 s of each 90 s suspend either way. Keeping it off is fine.=0A=
+=0A=
+> I would be happy to test the proposed PCI quirk on my machine. Could you=
+=0A=
+> point me to the appropriate patch or kernel branch and provide=0A=
+> instructions for testing it?=0A=
+=0A=
+Nika's patch is here:=0A=
+=0A=
+=A0 https://lore.kernel.org/all/20260722021321.68902-1-nika@nikableh.moe/=
+=0A=
+=0A=
+It calls pci_d3cold_disable() on the BE200 when the DMI strings match,=0A=
+which has the exact same effect as your sysfs write. So what a test adds=0A=
+is the match on your unit; this should print "IdeaPad Pro 5 14IAH10":=0A=
+=0A=
+=A0 cat /sys/class/dmi/id/product_version=0A=
+=0A=
+To run the patch itself (again, it does exactly what your sysfs write=0A=
+does), apply it to a mainline tree, build and boot that kernel without=0A=
+your workaround, and suspend a few times:=0A=
+=0A=
+=A0 wget -qO- https://lore.kernel.org/all/20260722021321.68902-1-nika@nikab=
+leh.moe/raw | git am=0A=
+=0A=
+Until something lands, a udev rule makes your workaround persistent:=0A=
+=0A=
+=A0 # /etc/udev/rules.d/80-be200-d3cold.rules=0A=
+=A0 ACTION=3D=3D"add", SUBSYSTEM=3D=3D"pci", ATTR{vendor}=3D=3D"0x8086", AT=
+TR{device}=3D=3D"0x272b", ATTR{d3cold_allowed}=3D"0"=0A=
+=0A=
+Your mail seemingly did not reach linux-pci or LKML because vger drops=0A=
+messages with an HTML part, so only the people on Cc saw it. If you send=0A=
+test results, plain text should get them onto the list.=0A=
+=0A=
+If you really want D3cold anyway, the cause is in the firmware. The root=0A=
+port's RTD3 _OFF (the RTD3 code the firmware inherits from Intel's=0A=
+reference) removes the slot rail but leaves the card's WLAN reset line=0A=
+(WLRT) high, so the card is back-powered through it and does not come up=0A=
+when power returns. The real fix belongs in the BIOS; from the kernel=0A=
+side all we can do is keep the card out of D3cold, as Nika's patch does.=0A=
+Holding WLRT low while the slot is unpowered fixes it on the Yoga. This=0A=
+is the SSDT change I run, against the Yoga Pro 7 14IAH10's SSDT23 on=0A=
+QGCN36WW, provided as-is:=0A=
+=0A=
+=A0 --- a/ssdt23.dsl=0A=
+=A0 +++ b/ssdt23.dsl=0A=
+=A0 @@ -25,4 +25,5 @@=0A=
+=A0=A0=A0=A0=A0=A0 External (_SB_.CSD3, MethodObj)=A0=A0=A0 // 1 Arguments=
+=0A=
+=A0=A0=A0=A0=A0=A0 External (_SB_.GGOV, MethodObj)=A0=A0=A0 // 1 Arguments=
+=0A=
+=A0 +=A0=A0=A0 External (WLRT, FieldUnitObj)=0A=
+=A0=A0=A0=A0=A0=A0 External (_SB_.ISME, MethodObj)=A0=A0=A0 // 1 Arguments=
+=0A=
+=A0=A0=A0=A0=A0=A0 External (_SB_.OSCO, UnknownObj)=0A=
+=A0 @@ -2673,4 +2674,5 @@=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 ADBG (Concatenate ("=
+Rtd3Pcie Generic _ON PDOD time : ", ToHexString (PDOD)))=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 ADBG (Concatenate ("=
+Rtd3Pcie Generic _ON Current time : ", ToHexString (Timer)))=0A=
+=A0 +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 \_SB.SGOV (\WLRT, One)=
+=A0 // release BE200 product reset before power-on=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 \PIN.ON (PWRG)=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 Sleep (PEP0)=0A=
+=A0 @@ -2706,4 +2708,5 @@=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 If ((GPPR () =3D=3D =
+One))=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 {=0A=
+=A0 +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 \_SB.SGOV (\=
+WLRT, Zero)=A0 // hold BE200 product reset low while unpowered=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 \PIN.OFF=
+ (PWRG)=0A=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 }=0A=
+=0A=
+Again, dragons be here. I'd highly advise you to be careful with it. A=0A=
+bad table override can leave devices missing, so keep a boot entry=0A=
+without it. On your BIOS the line numbers will differ and the table may=0A=
+not be SSDT23. Both hunks go in \_SB.PC00.RP10 (the BE200's root port,=0A=
+00:06.0); the same code repeats for other root ports, so check the=0A=
+scope. The override must raise the OEM revision, and here a second SSDT=0A=
+shares the "INSYDE"/"ARL" OEM and table ID, so it needs an unchanged=0A=
+copy with the same raised revision, in the same order as the firmware=0A=
+tables. Loading is described in=0A=
+Documentation/admin-guide/acpi/initrd_table_override.rst.=0A=
+=0A=
+If anyone at Intel or otherwise fixes this based on the diff above, I=0A=
+would appreciate a mention. My changes in it are CC0; use them as you=0A=
+like.=0A=
+=0A=
+Navon=
