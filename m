@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236937;
-	b=KonwaD7+gwm/10ynnYfbq/haLrFqAKhmHuzqBd+37KnJS4I1XVRTNh0BT+nBwbVIzcSq
-	 aUV4leDf9Yh++S8JHtXOt17Pcsb6sG8mKqGiqAW4bt6pMQstIyZKZEOdxBQmmZdixgmIR
-	 Z2ydokZaPYJcLELxdiBfsETcKF58975fW9HGUfuPPRFKVjeryKhY0QhimvRjpvzUnPFek
-	 3g56B2aLeNEF3azReQ+6DGP5zVYCF+fN6K9X61PPQpaapwk+niiaiw2jsGBr3X0DQSKIM
-	 W5uRTtElq7w7P+Eg4GBGaMaP5xK1uhS8fXkg32mTCr+jZy0OQ5ww611/1l/KutZ4wOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MXZhaWvDCKWz8tCPDzTVxJy2egC1F2bdUij+SHTN+98=;
-	b=2tl0ojWG4pYU5G8+JMx/VXVirTyA6naguJYZaPsSN24izMkRIuTDR8m4JIguKtpmXYoD
-	 zF5FbjWyQ4+JAujPr/TEnz/blZ7mOH+bbE9ERcvYVEYPc0O7KDvRsDd2UB4yGJClzF6sD
-	 VF5pNvAAS7SC5ExR8HGCjTFMa1D2jluymz/W0HPU6sDcPkceyJNpiIGDL/d4adVV/OLzU
-	 zBRnap9rBO5TAGwwXcycLKIm027xMPvOiJAZK6w8tuJS/52oDHbXd4+1RawKfNA8MpHZD
-	 tyP5qva+EgZPkyCSry6ElXfgZp2vIG2vEQWw7LQfBro7wzo7kZdNHgpHhtC5+tpnKxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gxF+OTDU;
-	arc=none smtp.remote-ip=209.85.161.72
-Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.110
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236996;
+	b=kyALfT+orKYxKZLBh6e+ATq4MI5lI23ghySCvAWgjd/vHCTdO0oUOa0sxivY16xiHrVS
+	 eM6+waNh2SzI+IGHeUTqd//Ef++nulNswqcnayaejTzyuI+ODO46OFSIk/MwUA4uFDuFf
+	 iPGIpGAyxjtXkPWz9UM9PjSLzSmJcmQKjbLKhVfb5uWt6C4NJ5WB8cQ5tPbQPCMuKqtW6
+	 dP7Utv18KJTPLLvZHvxZQYIc4vf7A41M37MLuv8+KOv463ly75XaHF/GH2EcrlX48hrqV
+	 bUfW/9kwjBPwoaFD0N5OxudkyMrRaytmPDNYxa7JUFW0yfR2/dO0Ja7J/XA0/cixPYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236996;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
+	b=XV8hIShpkDBhQbeECfDSTfcCDmbxEIcoZK4nM0VOCABJyl2Lnl/ozxPNI8KQSX93uYjy
+	 vow6LEdlMT3dvog/ob/RIQyKwK1DUarxbqixr/pIqT8XYHv60uCcXnX6UCnGhFSomB/rH
+	 Oq9JP8cSYrk+C2WSUCwqOUXBFqxcXHDZqZuMvZlvUWxZPoOG2lpT1GCiBxpjGk8XEr8JB
+	 wLhbAe4C12ldv4NcvzhIqm3oxRuAjCWhQVbPo9gwdj0ns9CAHy/DaGJ1ftK9VApdP+BUq
+	 WJv1j7MP73v4J4KQzFxDNRyxbqiU0xx2omUf+LTWHN3JDKtHAe/pPj+eUAC/8XbZNvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ioOkWyJu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.110
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021110.outbound.protection.outlook.com [52.101.100.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5829A60A3810
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5829A60A3810
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8AF606A6B8;
+	Wed,  2 Dec 2026 18:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B8AF606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gxF+OTDU
-Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-702a3e438dbso10937937eaf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:42:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796236926; x=1796841726; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MXZhaWvDCKWz8tCPDzTVxJy2egC1F2bdUij+SHTN+98=;
-        b=gxF+OTDU2oP+7dxbpX7ZqajgdkLpu4KK/3zuxl9MjyCe8q/4BnYDpsWcQmOo//aTWr
-         2o/596pCopAvLYo5mxbFNgl00FipIuLO5WS9pzhUhLinqui7ilnW1n/iXNoXPDYR7Qgg
-         YI/Wr2WWAnKinyKEAVpfkps560s4AsIyrl2qyq+jJ72yj/MRzSWOgQJUswBAidzhbih6
-         6jR6AkF2U7owFsT4GJ8iYTCK8qKBdA4r1SieET6q0M2ARE2dhMAtwA2Fvv2alluHqUZ8
-         9ociA3/TTzQdvDpxfgoBLEDfxwzsZ+NjFn8sHbRNME11fLjTrVa5SWjel6hmHLtNmzVD
-         r87g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236926; x=1796841726;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MXZhaWvDCKWz8tCPDzTVxJy2egC1F2bdUij+SHTN+98=;
-        b=yTI15vtCbxNjkTOJuj4+RHoYtPELR1oieWdHSCEkfksGTb/5f7A1soFXTgmxX8jGPl
-         SmFuftKbOW5TGFYP6PLdak0IEGsWmqsV5+HSA+qqh0h1xEHpVcFxaW5YujZSlQmnncCM
-         49nZyebbJk3E4x3wdSyp7MpVwDLO2SrFN+Potf4jHjXx7T1G9Fi8G2YdpXZ58nRyaw50
-         8z8WUttIY1nJm8CSZ09MIjIhKTtE1be2mf6nW+nOgG0PPEivQqa7xVNa/LVUAVxfUOzS
-         8IabmM4V3/8InEvC3/8HkK9C9Q9RkU0u297Nj2C7Qe/s0zlx53Z+H9/ZpQLlxh0hCEdq
-         0MMw==
-X-Forwarded-Encrypted: i=1; AL+hErGDunPVCa/nmySoxUBI2HBynXtRXYTUSY9t7PP27BqDUx679Uqu6q+vll4ZyoXybPjHIlIEeI2Vunc+YsI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sQHOW8Na/nbpE3oF0IgA99RP9/pqAcKApUPVo8Oleh6Z/YVMT
-	5kjWY7VVw1Ee+huscGLUa+dWbJIZgu87q6oD/l/PPN1+q2WngDjjriq+04/1v+GSxWWqRVPR1Wv
-	EE/3iJgk1tg==
-X-Received: from oobep8.prod.google.com ([2002:a05:6820:f48:b0:71a:e5ef:129])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:1693:b0:71b:c1a8:d822
- with SMTP id 006d021491bc7-71bc1a929a8mr8118579eaf.53.1796236925870; Wed, 02
- Dec 2026 10:42:05 -0800 (PST)
-Date: Wed,  2 Dec 2026 10:40:41 -0800
-In-Reply-To: <cover.1796231664.git.irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ioOkWyJu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oPVf+8GpDBz2TM1LkYHh1RZ7UESV3EUdcyPbkUhA0YkQ70ffppMAC5d3onoLEXLFVMgSoqU2RrSCwXwHS2jcKHtaCnw+oxrPMJ+li01xgRnTUwRUb93HORWPYbZnNnvhDtcN1pG8AoEgVOSE4QuMJi/vFm/JDxbctG8uLqYtGK69b4P8+JrX3Cy31ocRYN3bmky5K6PRpDB9M2BcUBIkJk+GnFwRpGKTl/ChHpANU0BOUe6OXHyTrE2/zggVJdV3gk5DgWaWBldpCOyaJ0uo/z76wnSTLV/vkHCRpjeRIwsIx5WIfi8hMinttsj+rH0WSkC9OfGWaXlQnG30IcUNBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
+ b=wSrU4snkVKYHmpBtJnLom2WkFkoXlf4iIE+XHjJAzDSUZ5zAIt0OICVZWpimC42T5B4v+4fwrqUyMCZ0I20CiBXuor1NIiUcpXt262z6ZJYWvaChJ/cDa36orSIDLouNzoANsPFR+Dz9uJSywcTu3ReyvuamZkXI3ELUOaSLG9ABW+U/Tq1RMjlSdwV+dEfzKptZvLoHok2cM6VQ9aUU7i9QNLJyvHUWex8bC/WorjxcF3TVinvt/B6CExJ47VvuTC8fgrWHwstdUkjrs61fMU3zm5ZjUC3qJUbWpaE9JrLEL2yMjJ1UUVW+pKfx6Q6enZ4iQ2BigFlQiXGGvmqbLw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
+ b=ioOkWyJuGUmsnDDLBk3mQKxYNXGqnUpZzMNaGfVAkfjurSif2m1M2EVg/8BOo5oULloX1aVxqXzAV42S17QECBFRSnAJoY99BHqMYeaPbjvtprx/uJPZG4BM+1pQqtaZd946E1cV9yXKiC3qC8FF6nVN0MguZd+LySRCc1+Tjw0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWLP265MB3364.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:d7::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 18:43:04 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 18:43:04 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 18:43:03 +0000
+Message-Id: <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+From: "Gary Guo" <gary@garyguo.net>
+To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+ <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
+In-Reply-To: <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
+X-ClientProxiedBy: LO0P265CA0014.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:355::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,568 +114,295 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1796231664.git.irogers@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <30e1981dfb4e8452e7e755d81943a330967195f8.1796231665.git.irogers@google.com>
-Subject: [PATCH v2 36/36] perf vendor events intel: Update tigerlake events
- and TMA metrics to 5.32
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>
-Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>, 
-	Thomas Falcon <thomas.falcon@intel.com>, Chun-Tse Shao <ctshao@google.com>, 
-	Lalit Maganti <lalitmaganti@gmail.com>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB3364:EE_
+X-MS-Office365-Filtering-Correlation-Id: e90378ef-9142-4881-700d-08df50a4196b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	tzQLBl/pKK+COK1xskNfwt41gVUnzNBBuuk3uFan6fMh/kSPkNip+ktRNAyZhioreYF+bV5hvL4pt1ydVNI2bgugHN4Thlpd5TPLhEhn1nmJTnNep47awy28oCyIVw0gpqW32WOBPcwWqJUkXPqgEL/22bZWotwaxbfUsxp36O04TVlkN/gj7Jt4X/Gw0cNdZIk8C66nZjLjsH3xdhYql4C+dpBKEYCwWKKJA7PIPjHyxbuRf3e7hNq8+O4suxUYWDfyNp8RFB8ZYsQoH1dmma+V7sBTROi7y3+QThTfkaH/dOytBtz9lxGhx+hVkiY5DPKvNTu9Un8VmwkL773D34uL0RN8cRRHp8z8iW4N0w07R1saMFrWOgKNisthq5opnEU6aubZJQMowjc2NCHQi2ZpYl2woB//cg+M7WnQat3so4uG6fgHXKJ5M0Pd7YFG7o/LA3fB6D8JlZKzhfZzLuf579lL6YBMZrXptp/cr+b8MV/WyXXQwRsN8/C4QhWn6xHUiPtCvv4pIgrVOG/jHkVaBzZsyqjqQfn2vgVYuwUeWDHrOjPaBTTm64kr5YpRT8Ax8ulH8VQboTgck1BOQyBdh4Cvkd7ndbBSvp1c/jVpK1J7lEJAjboozmhfEhJSVS2w8coCthZNcdGE7Cr6eCeRLvZLJK8NVyyBYw4JV2Q=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?a0x4VjB2NFNxQm1iSFhaeFpPd0hGREFzUU1TdmdGbDR2VmxSa1A0c0hwSjNY?=
+ =?utf-8?B?U1BOdm05SlRwc1J2c0lNbHI0Y1VGOE9pRmxmbkp6aWsvSzNLTFE0L1haTDcw?=
+ =?utf-8?B?VnpuY1N0MnlDYXI4anJZdTBLUEtVS2p1ZU95Ky9oamZJaWR6dGNFdGFXamN1?=
+ =?utf-8?B?a3NpQjUzQlF0eHM5OUNaR1RnZGdPV0MvbWJYc2pXSHMvNWFrKzFFS2FuLy96?=
+ =?utf-8?B?cUVWVk1qS3RxOWk3d3pIWnF6eE1rZFNhQzFCYTloWnpiU3E0eEt1OFEzT1Ez?=
+ =?utf-8?B?MzQzNTc5VjFIMmNXdkxGRUR4VkJ1NXE4NnZYUzlMcVh5am1TVTF2eVd2bC9M?=
+ =?utf-8?B?aUtYZ1daRG1wVjhpbUpKQ1Y4UTc3K2VNa2NBWW9OU2xTNXcwUElFUDhUSE9R?=
+ =?utf-8?B?bzFjd2l4UHV4R2xueXBDTkxBY1NEZEt6TnpKVWlQOHVKQ0xBd01EZlc4dGZN?=
+ =?utf-8?B?U3dTTEJKQk9zNDNVeGNrMVF6WTZ1NlIvUmV0TGxRMFZtcDVZRHhuUU04cGIv?=
+ =?utf-8?B?akk1Smk5djVpOTF6ejBXaXlyZEVwNXhLQytDVVl5THVwODdtaFlScHlBcWVx?=
+ =?utf-8?B?aDRtdXUxUlhCSWJHSmVmZTlOMjQ2WFN6QUY5STN1SjUwOFY5Mmp6U0RIQVVx?=
+ =?utf-8?B?WHozVlFYQnJ2SDRYNWg2ZWl1aGdGQ2kyUnlPSTR3SVk2eTRMMmpnY0QwUFRa?=
+ =?utf-8?B?OStNci9rc1JGaFB4RVFGOThiL2xKVjJ4NnBmL0hnU01VNnR6V3czQ1A3VSt5?=
+ =?utf-8?B?THpVS2NHak9JczV2L0lnZW1rMzRyZ3hpTVp1bkNtV0Q2QTNMalpFY0tmUUVT?=
+ =?utf-8?B?QWx5NERYTGR4UEpPa0hPRTZnYXFCSWRIcE1INkRIVWxmTXhJZlZTOWJmQlc3?=
+ =?utf-8?B?MkxTckpxNEkyU0RhS3JGUjRZLzdHNGtyRjNNL3JFcnEraXFLYzN6TjhSMUJJ?=
+ =?utf-8?B?bHJtblp3QU92VmVpZGVDdlZSL1BsRnBta0Evb0lWUzJ1Sjd6VEZRekdhTCto?=
+ =?utf-8?B?Zy9meXZwcGg5NVFjQUtZcU1sbjdSMW0yTXFOOEh3a0M1OFpFZlJZRWpKRzBs?=
+ =?utf-8?B?eW44aHMwQW1ING1iSDA0WWRkZ1NadjFzeWViM2V2d0Y5Z2xES2Q2VkZRZ0VQ?=
+ =?utf-8?B?YytWS055ZW1YWlFaYU5adnBYdzVCYTFXRzVZVjk2c04vRm1mWElRSWNKRmVu?=
+ =?utf-8?B?ZFJOZTZ0U0ZIUlowTzRYREdJS053djJMa0h0eEZGMVJkeUQ3N2ZnR1RZS1E5?=
+ =?utf-8?B?R2NXa0VmalByeGI0UnQzWjR0cDZrZjArY3B4OXRJdkc5WXNibjBmREpqY1dO?=
+ =?utf-8?B?cUJaazVrV3M0bWdqbHIyNGRGazc0dXhTb2VubWN6MGlzVEFpUW5idFdWMDZp?=
+ =?utf-8?B?Um5wSGlsRldSdkZUNlpqSDQ0QVpCZUZ5RytQcGR0cko3TFR6ZnhUQk9LYkt5?=
+ =?utf-8?B?cld0ZGVvM2FjV0VyWXkwcEJ5VUp4M01lRi8zc3pvSUV2d3AxbXhEM2F3bC8v?=
+ =?utf-8?B?Y1J4R1F2RmpTcFl6Z0NJZG1aeUYwRGhteVZiUWV6VlMwQUJ3NTNna1NEeTlZ?=
+ =?utf-8?B?Sm5XSll1djAyWFdXMWtsUzVnL2ZVeDFMT0RncXpkejYrcVQ5ZGNCR0xOV1gv?=
+ =?utf-8?B?M2J4REdRcC9EK2Z6SDJzUUVnbmxYaDZ2Mlp6UzZZOHpSUzdyWWJFQVdVN3or?=
+ =?utf-8?B?eEZmTjVFQ3JCUll0c0xXZ0ZCQVlCWmVMNjdQemY3VEdySExQNWkzWFFUVXpU?=
+ =?utf-8?B?SGVqbHc0U3orM1Z3d3NPa0cxQXRwZGlCTzdqN3VFendrL3RXYk9mRHlOM3N4?=
+ =?utf-8?B?NmNMNnpRYnY0cys1U29oY1FMVWo1RzQ2L29ZUlAvSUNLT204ZExNOEJrUE5M?=
+ =?utf-8?B?SkduNldldDZSbzdMRTVTMUh3L1pZSjV5Z2dUanlEK2haWFhLYWx0UlRSYUxD?=
+ =?utf-8?B?TWxKem5FRU0zejd1T0NGeTUvL2dkeHZzTWpVc3hrS3VTa0kxOUpxMS9IR2FI?=
+ =?utf-8?B?Vms0L1RlSllRR0lxYkwxNnBNOXRBOE5jYU9KK3J3empyeUlxV2RJYmlTRCtE?=
+ =?utf-8?B?eERQZ1pSSUVPUStFL0pVdldHWUFJNy85M1EwL3ViKzkyY1lKa3NEeHJhWTNz?=
+ =?utf-8?B?QTRLNlZERWx0b2p6cjRDdnJyS1FoSk1qS0FRVnRCYzEvdmd3aGJkcTVVTXJX?=
+ =?utf-8?B?Qy9IczdTQlliVmZ6NGUvSVZNbk51Qk9KM0pRNWJlNmNHQWthY09NekhsWTB0?=
+ =?utf-8?B?cDV2RndpS3g3enpHNUNiMW84UHgwR2pHMWdnbUZzWThpWEE4MHZnZXdoQ3JN?=
+ =?utf-8?B?alM4WHBKOW15SDdYeGFJNXJZZUh0ak1GWURjVWI5Skh5bFdMUjlhZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: e90378ef-9142-4881-700d-08df50a4196b
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:43:04.2569
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XfrVCvIpp9uu+xzS6TrcX6Kapq6u6I2jqCghvVPubn0QfT/CljkLYlvxe+K4y392mNnfrOnV2WPYFBM9Y6aeWQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB3364
 
-The updated TMA 5.32 metrics (TMA_Metrics-full.csv v5.3-full / 5.320-full)
-were published in:
+On Wed Dec 2, 2026 at 5:55 PM GMT, Danilo Krummrich wrote:
+> On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
+>> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+>>>  rust/bindings/bindings_helper.h |   2 +
+>>>  rust/kernel/lib.rs              |   2 +
+>>>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
+>
+>>> +/// The data the driver of a [`Device`] shares with its callbacks.
+>>> +///
+>>> +/// Bus-specific operations traits extend this trait.
+>>> +pub trait Operations: Sized + Send + Sync + 'static {
+>>> +    /// Data owned by the registration and passed to VFIO callbacks.
+>>> +    ///
+>>> +    /// It can borrow resources of the driver's binding for `'reg`. Pe=
+r-device state lives here.
+>>> +    type RegistrationData<'reg>: Send + Sync + 'reg;
+>>> +
+>>> +    /// Data shared by callbacks from the first successful open until =
+the last close.
+>>> +    ///
+>>> +    /// It can borrow the registration data, of lifetime `'reg`, for `=
+'open`.
+>>> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
+>>
+>> The lifetime here is confusing. `'open` is actually the lifetime borrowe=
+d from
+>> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
+>
+> I think it's reasonable if this is read as 'reg is the lifetime Registrat=
+ionData
+> is constrained by and 'open is the lifetime OpenData is constrained by; s=
+ince
+> OpenData may borrow RegistrationData, we require 'reg: 'open.
+>
+> With that reading, I think the above shouldn't say "the registration data=
+, of
+> lifetime `'reg`" though, as this is misleading.
+>
+> That said, I can see why you say it is confusing if you read it as "borro=
+ws".
+>
+> In this case we'd probably want something like
+>
+> 	type RegistrationData<'a>: Send + Sync + 'a;
+>
+> 	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
+>
+> 'a is usually the lifetime of borrowed device resources, so it could also=
+ be
+> called 'res.
 
-  https://github.com/intel/perfmon/commit/3f0091830d5ec3c1cac94f8c576594a3e=
-fb5375f
-  https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
-bc20b67
+That's okay to me.
 
-Re-generate tigerlake events and metrics with create_perf_json.py:
+>
+> I'm fine with both; but in case of the latter I'd probably prefer 'res ov=
+er 'a.
+>
+>>> +#[expect(dead_code)]
+>>> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
+>>> +    /// Publishes the registration data passed to callbacks.
+>>> +    ///
+>>> +    /// Returns [`EBUSY`] if registration data has been published befo=
+re, so that a device can
+>>> +    /// be registered at most once.
+>>> +    ///
+>>> +    /// # Safety
+>>> +    ///
+>>> +    /// The caller must serialize calls for this device. `data` must p=
+oint to pinned data that
+>>> +    /// remains valid until the device has been unregistered or, if re=
+gistration fails, is not
+>>> +    /// accessed through this device.
+>>> +    unsafe fn publish_registration_data<'reg>(
+>>> +        &self,
+>>> +        data: NonNull<T::RegistrationData<'reg>>,
+>>> +    ) -> Result {
+>>> +        // SAFETY: The caller serializes publication, and callbacks on=
+ly read the slot.
+>>> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
+>>> +            return Err(EBUSY);
+>>> +        }
+>>
+>> This looks quite strange.
+>>
+>> I believe this is only here so you can never call `Registration::new()` =
+twice.
+>> But this raises the question on why you'd want the user to create the de=
+vice
+>> first before giving it to the registration.
+>>
+>> I think this should be one of the either approach:
+>>
+>> - Never allow user to create the device directly. Create it inside regis=
+tration
+>>   and expose it to the user via registration only.
+>>
+>> - (drm approach) If there're some configuration needed on the device bef=
+ore
+>>   registering, create a `UnregisteredDevice` (or `UnpublishedRegistratio=
+n`)
+>>   type. It is then converted to a `Registration`.
+>
+> I think this is fair and in my PoC I did it that way to make it a bit mor=
+e
+> accessible reading it coming from C; I think it should be the former for =
+now.
 
-- Fix counter count initialization in counter.json.
-- Filter TMA Related metrics and Sample-with references to available
-  events/metrics.
-- Prune unused metric groups from metricgroups.json.
+From patch 5 it does seem that there's no use case currently for an unregis=
+tered
+device, so yeah we should go for first approach (even if we need to do
+configruation on unregistered device, we can add that while keeping the dir=
+ect
+registration creation as a shorthand).
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- .../arch/x86/tigerlake/counter.json           |  2 +-
- .../arch/x86/tigerlake/metricgroups.json      |  5 ---
- .../arch/x86/tigerlake/tgl-metrics.json       | 45 +++++++++----------
- 3 files changed, 23 insertions(+), 29 deletions(-)
+>
+>>> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or=
+ write callback.
+>>> +///
+>>> +/// Provides bounds-checked copying of kernel data into the user-space=
+ buffer.
+>>> +///
+>>> +/// This type cannot be constructed by driver code =E2=80=94 it is onl=
+y created by the
+>>> +/// callback trampoline.
+>>> +pub struct UserBuf {
+>>> +    ptr: UserPtr,
+>>> +    count: usize,
+>>> +}
+>>
+>> No ad-hoc infrastructure for what's supposed to be in uaccess please. Th=
+is looks
+>> like like it should just be `User<[u8]>` (the generic user pointer type =
+that
+>> integrates with I/O projection); I have that in my plan and I can priori=
+tize it.
+>
+> IIRC, I did bring this up previously too. I don't think adding the User t=
+ype
+> should be a blocker for this series though.
+>
+> We should be able to pass a UserSlice in the callbacks and take it from t=
+here
+> with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
+> UserSliceWriter as argument.
+>
+> The only change we need in uaccess is something like this:
+>
+> diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
+> index f1aecda7a90c..5e95d017b52e 100644
+> --- a/rust/kernel/uaccess.rs
+> +++ b/rust/kernel/uaccess.rs
+> @@ -15,7 +15,13 @@
+>      ptr::KnownSize,
+>      transmute::{AsBytes, FromBytes},
+>  };
+> -use core::mem::{size_of, MaybeUninit};
+> +use core::{
+> +    cmp,
+> +    mem::{
+> +        size_of,
+> +        MaybeUninit, //
+> +    }, //
+> +};
+> =20
+>  /// A pointer into userspace.
+>  ///
+> @@ -217,6 +223,16 @@ pub struct UserSliceReader {
+>  }
+> =20
+>  impl UserSliceReader {
+> +    /// Returns the current userspace pointer.
+> +    pub(crate) fn as_ptr(&self) -> UserPtr {
+> +        self.ptr
+> +    }
+> +
+> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
+ts current address.
+> +    pub fn truncate(&mut self, length: usize) {
+> +        self.length =3D cmp::min(self.length, length);
+> +    }
+> +
+>      /// Skip the provided number of bytes.
+>      ///
+>      /// Returns an error if skipping more than the length of the buffer.
+> @@ -449,6 +465,25 @@ pub struct UserSliceWriter {
+>  }
+> =20
+>  impl UserSliceWriter {
+> +    /// Returns the current userspace pointer.
+> +    pub(crate) fn as_ptr(&self) -> UserPtr {
+> +        self.ptr
+> +    }
+> +
+> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
+ts current address.
+> +    pub fn truncate(&mut self, length: usize) {
+> +        self.length =3D cmp::min(self.length, length);
+> +    }
+> +
+> +    /// Skips the provided number of bytes without writing to them.
+> +    ///
+> +    /// Returns an error if skipping more than the length of the buffer.
+> +    pub fn skip(&mut self, num_skip: usize) -> Result {
+> +        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?=
+;
+> +        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
+> +        Ok(())
+> +    }
+> +
+>      /// Returns the amount of space remaining in this buffer.
+>      ///
+>      /// Note that even writing less than this number of bytes may fail.
 
-diff --git a/tools/perf/pmu-events/arch/x86/tigerlake/counter.json b/tools/=
-perf/pmu-events/arch/x86/tigerlake/counter.json
-index 5a350072522a..6b0f7c3f6304 100644
---- a/tools/perf/pmu-events/arch/x86/tigerlake/counter.json
-+++ b/tools/perf/pmu-events/arch/x86/tigerlake/counter.json
-@@ -11,7 +11,7 @@
-     },
-     {
-         "Unit": "CLOCK",
--        "CountersNumFixed": 1,
-+        "CountersNumFixed": "1",
-         "CountersNumGeneric": "0"
-     }
- ]
-\ No newline at end of file
-diff --git a/tools/perf/pmu-events/arch/x86/tigerlake/metricgroups.json b/t=
-ools/perf/pmu-events/arch/x86/tigerlake/metricgroups.json
-index 8f829fa7f854..0aba5d703792 100644
---- a/tools/perf/pmu-events/arch/x86/tigerlake/metricgroups.json
-+++ b/tools/perf/pmu-events/arch/x86/tigerlake/metricgroups.json
-@@ -35,7 +35,6 @@
-     "HPC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "IcMiss": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "InsType": "Grouping from Top-down Microarchitecture Analysis Metrics =
-spreadsheet",
--    "L2Evicts": "Grouping from Top-down Microarchitecture Analysis Metrics=
- spreadsheet",
-     "LSD": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "LockCont": "Grouping from Top-down Microarchitecture Analysis Metrics=
- spreadsheet",
-     "MachineClears": "Grouping from Top-down Microarchitecture Analysis Me=
-trics spreadsheet",
-@@ -59,7 +58,6 @@
-     "Ret": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "Retire": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "SMT": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
--    "Server": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "Snoop": "Grouping from Top-down Microarchitecture Analysis Metrics sp=
-readsheet",
-     "SoC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "Summary": "Grouping from Top-down Microarchitecture Analysis Metrics =
-spreadsheet",
-@@ -121,10 +119,8 @@
-     "tma_l3_bound_group": "Metrics contributing to tma_l3_bound category",
-     "tma_l3_miss_bound_group": "Metrics contributing to tma_l3_miss_bound =
-category",
-     "tma_light_operations_group": "Metrics contributing to tma_light_opera=
-tions category",
--    "tma_load_op_utilization_group": "Metrics contributing to tma_load_op_=
-utilization category",
-     "tma_load_stlb_miss_group": "Metrics contributing to tma_load_stlb_mis=
-s category",
-     "tma_machine_clears_group": "Metrics contributing to tma_machine_clear=
-s category",
--    "tma_mem_latency_group": "Metrics contributing to tma_mem_latency cate=
-gory",
-     "tma_memory_bound_group": "Metrics contributing to tma_memory_bound ca=
-tegory",
-     "tma_microcode_sequencer_group": "Metrics contributing to tma_microcod=
-e_sequencer category",
-     "tma_mite_group": "Metrics contributing to tma_mite category",
-@@ -135,6 +131,5 @@
-     "tma_retiring_group": "Metrics contributing to tma_retiring category",
-     "tma_serializing_operation_group": "Metrics contributing to tma_serial=
-izing_operation category",
-     "tma_store_bound_group": "Metrics contributing to tma_store_bound cate=
-gory",
--    "tma_store_op_utilization_group": "Metrics contributing to tma_store_o=
-p_utilization category",
-     "tma_store_stlb_miss_group": "Metrics contributing to tma_store_stlb_m=
-iss category"
- }
-diff --git a/tools/perf/pmu-events/arch/x86/tigerlake/tgl-metrics.json b/to=
-ols/perf/pmu-events/arch/x86/tigerlake/tgl-metrics.json
-index 734713e6a964..f6a89be88209 100644
---- a/tools/perf/pmu-events/arch/x86/tigerlake/tgl-metrics.json
-+++ b/tools/perf/pmu-events/arch/x86/tigerlake/tgl-metrics.json
-@@ -154,7 +154,7 @@
-         "MetricGroup": "BvCB;Cor;tma_issueComp",
-         "MetricName": "tma_bottleneck_compute_bound_est",
-         "MetricThreshold": "tma_bottleneck_compute_bound_est > 20",
--        "PublicDescription": "Total pipeline cost when the execution is co=
-mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
-n long-latency execution units are busy. Related metrics: "
-+        "PublicDescription": "Total pipeline cost when the execution is co=
-mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
-n long-latency execution units are busy."
-     },
-     {
-         "BriefDescription": "Total pipeline cost of external Memory- or Ca=
-che-Bandwidth related bottlenecks",
-@@ -163,7 +163,7 @@
-         "MetricGroup": "BvMB;Mem;MemoryBW;Offcore;tma_issueBW",
-         "MetricName": "tma_bottleneck_data_cache_memory_bandwidth",
-         "MetricThreshold": "tma_bottleneck_data_cache_memory_bandwidth > 2=
-0",
--        "PublicDescription": "Total pipeline cost of external Memory- or C=
-ache-Bandwidth related bottlenecks. Related metrics: tma_fb_full, tma_info_=
-system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_uc_bound"
-+        "PublicDescription": "Total pipeline cost of external Memory- or C=
-ache-Bandwidth related bottlenecks. Related metrics: tma_fb_full, tma_info_=
-system_dram_bw_use, tma_mem_bandwidth, tma_sq_full"
-     },
-     {
-         "BriefDescription": "Total pipeline cost of external Memory- or Ca=
-che-Latency related bottlenecks",
-@@ -207,7 +207,7 @@
-         "MetricGroup": "BvMS;LockCont;Mem;Offcore;tma_issueSyncxn",
-         "MetricName": "tma_bottleneck_memory_synchronization",
-         "MetricThreshold": "tma_bottleneck_memory_synchronization > 10",
--        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
-n related bottlenecks (data transfers and coherency updates across processo=
-rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
-haring, tma_machine_clears, tma_remote_cache"
-+        "PublicDescription": "Total pipeline cost of Memory Synchronizatio=
-n related bottlenecks (data transfers and coherency updates across processo=
-rs). Related metrics: tma_contested_accesses, tma_data_sharing, tma_false_s=
-haring, tma_machine_clears"
-     },
-     {
-         "BriefDescription": "Total pipeline cost of Branch Misprediction r=
-elated bottlenecks",
-@@ -335,7 +335,7 @@
-         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
-tma_L4_group;tma_issueSyncxn;tma_l3_bound_group",
-         "MetricName": "tma_contested_accesses",
-         "MetricThreshold": "tma_contested_accesses > 0.05 & (tma_l3_bound =
-> 0.05 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric estimates fraction of cycles whi=
-le the memory subsystem was handling synchronizations due to contested acce=
-sses. Contested accesses occur when data written by one Logical Processor a=
-re read by another Logical Processor on a different Physical Core. Examples=
- of contested accesses include synchronizations such as locks; true data sh=
-aring such as modified locked variables; and false sharing. Sample with: ME=
-M_LOAD_L3_HIT_RETIRED.XSNP_FWD;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS. Related m=
-etrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma_false_=
-sharing, tma_machine_clears, tma_remote_cache",
-+        "PublicDescription": "This metric estimates fraction of cycles whi=
-le the memory subsystem was handling synchronizations due to contested acce=
-sses. Contested accesses occur when data written by one Logical Processor a=
-re read by another Logical Processor on a different Physical Core. Examples=
- of contested accesses include synchronizations such as locks; true data sh=
-aring such as modified locked variables; and false sharing. Sample with: ME=
-M_LOAD_L3_HIT_RETIRED.XSNP_FWD;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS. Related m=
-etrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma_false_=
-sharing, tma_machine_clears",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -355,7 +355,7 @@
-         "MetricGroup": "BvMS;Offcore;Snoop;TopdownL4;tma_L4_group;tma_issu=
-eSyncxn;tma_l3_bound_group",
-         "MetricName": "tma_data_sharing",
-         "MetricThreshold": "tma_data_sharing > 0.05 & (tma_l3_bound > 0.05=
- & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric estimates fraction of cycles whi=
-le the memory subsystem was handling synchronizations due to L3 data-sharin=
-g accesses. Data shared by multiple Logical Processors (even just read shar=
-ed) may cause increased access latency due to cache coherency. Excessive da=
-ta sharing can drastically harm multithreaded performance. Sample with: MEM=
-_LOAD_L3_HIT_RETIRED.XSNP_NO_FWD. Related metrics: tma_bottleneck_memory_sy=
-nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
-s, tma_remote_cache",
-+        "PublicDescription": "This metric estimates fraction of cycles whi=
-le the memory subsystem was handling synchronizations due to L3 data-sharin=
-g accesses. Data shared by multiple Logical Processors (even just read shar=
-ed) may cause increased access latency due to cache coherency. Excessive da=
-ta sharing can drastically harm multithreaded performance. Sample with: MEM=
-_LOAD_L3_HIT_RETIRED.XSNP_NO_FWD. Related metrics: tma_bottleneck_memory_sy=
-nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
-s",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -418,7 +418,7 @@
-         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
-tma_L4_group;tma_issueSyncxn;tma_store_bound_group",
-         "MetricName": "tma_false_sharing",
-         "MetricThreshold": "tma_false_sharing > 0.05 & (tma_store_bound > =
-0.2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric roughly estimates how often CPU =
-was handling synchronizations due to False Sharing. False Sharing is a mult=
-ithreading hiccup; where multiple Logical Processors contend on different d=
-ata-elements mapped into the same cache line. Sample with: OCR.DEMAND_RFO.L=
-3_HIT.SNOOP_HITM. Related metrics: tma_bottleneck_memory_synchronization, t=
-ma_contested_accesses, tma_data_sharing, tma_machine_clears, tma_remote_cac=
-he",
-+        "PublicDescription": "This metric roughly estimates how often CPU =
-was handling synchronizations due to False Sharing. False Sharing is a mult=
-ithreading hiccup; where multiple Logical Processors contend on different d=
-ata-elements mapped into the same cache line. Sample with: OCR.DEMAND_RFO.L=
-3_HIT.SNOOP_HITM. Related metrics: tma_bottleneck_memory_synchronization, t=
-ma_contested_accesses, tma_data_sharing, tma_machine_clears",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -427,7 +427,7 @@
-         "MetricGroup": "BvMB;MemoryBW;TopdownL4;tma_L4_group;tma_issueBW;t=
-ma_issueSL;tma_issueSmSt;tma_l1_bound_group",
-         "MetricName": "tma_fb_full",
-         "MetricThreshold": "tma_fb_full > 0.3",
--        "PublicDescription": "This metric does a *rough estimation* of how=
- often L1D Fill Buffer unavailability limited additional L1D miss memory ac=
-cess requests to proceed. The higher the metric value; the deeper the memor=
-y hierarchy level the misses are satisfied from (metric values >1 are valid=
-). Often it hints on approaching bandwidth limits (to L2 cache; L3 cache or=
- external memory). Related metrics: tma_bottleneck_data_cache_memory_bandwi=
-dth, tma_info_system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_store=
-_latency, tma_streaming_stores, tma_uc_bound",
-+        "PublicDescription": "This metric does a *rough estimation* of how=
- often L1D Fill Buffer unavailability limited additional L1D miss memory ac=
-cess requests to proceed. The higher the metric value; the deeper the memor=
-y hierarchy level the misses are satisfied from (metric values >1 are valid=
-). Often it hints on approaching bandwidth limits (to L2 cache; L3 cache or=
- external memory). Related metrics: tma_bottleneck_data_cache_memory_bandwi=
-dth, tma_info_system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_store=
-_latency, tma_streaming_stores",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -465,7 +465,7 @@
-         "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
-oup",
-         "MetricName": "tma_fp_arith",
-         "MetricThreshold": "tma_fp_arith > 0.2 & tma_light_operations > 0.=
-6",
--        "PublicDescription": "This metric represents overall arithmetic fl=
-oating-point (FP) operations fraction the CPU has executed (retired). Note =
-this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
-n and FMA double-counting.",
-+        "PublicDescription": "This metric represents overall arithmetic fl=
-oating-point (FP) operations fraction the CPU has executed (retired). Note =
-this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
-n and FMA double-counting prior to NVL.",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -491,7 +491,7 @@
-         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
-group;tma_issue2P",
-         "MetricName": "tma_fp_scalar",
-         "MetricThreshold": "tma_fp_scalar > 0.1 & (tma_fp_arith > 0.2 & tm=
-a_light_operations > 0.6)",
--        "PublicDescription": "This metric approximates arithmetic floating=
--point (FP) scalar uops fraction the CPU has retired. May overcount due to =
-FMA double counting. Related metrics: tma_fp_vector, tma_fp_vector_128b, tm=
-a_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, tma_port_5, t=
-ma_port_6, tma_ports_utilized_2",
-+        "PublicDescription": "This metric approximates arithmetic floating=
--point (FP) scalar uops fraction the CPU has retired. May overcount due to =
-FMA double counting prior to NVL. Related metrics: tma_fp_vector, tma_fp_ve=
-ctor_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, =
-tma_port_5, tma_port_6, tma_ports_utilized_2",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -500,7 +500,7 @@
-         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
-group;tma_issue2P",
-         "MetricName": "tma_fp_vector",
-         "MetricThreshold": "tma_fp_vector > 0.1 & (tma_fp_arith > 0.2 & tm=
-a_light_operations > 0.6)",
--        "PublicDescription": "This metric approximates arithmetic floating=
--point (FP) vector uops fraction the CPU has retired aggregated across all =
-vector widths. May overcount due to FMA double counting. Related metrics: t=
-ma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, t=
-ma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-+        "PublicDescription": "This metric approximates arithmetic floating=
--point (FP) vector uops fraction the CPU has retired aggregated across all =
-vector widths. May overcount due to FMA double counting prior to NVL. Relat=
-ed metrics: tma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_v=
-ector_512b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utili=
-zed_2",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -509,7 +509,7 @@
-         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
-_group;tma_issue2P",
-         "MetricName": "tma_fp_vector_128b",
-         "MetricThreshold": "tma_fp_vector_128b > 0.1 & (tma_fp_vector > 0.=
-1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
--        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
- due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
-1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-+        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
- due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
-1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -518,7 +518,7 @@
-         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
-_group;tma_issue2P",
-         "MetricName": "tma_fp_vector_256b",
-         "MetricThreshold": "tma_fp_vector_256b > 0.1 & (tma_fp_vector > 0.=
-1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
--        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
- due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
-1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-+        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
- due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
-1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -527,7 +527,7 @@
-         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
-_group;tma_issue2P",
-         "MetricName": "tma_fp_vector_512b",
-         "MetricThreshold": "tma_fp_vector_512b > 0.1 & (tma_fp_vector > 0.=
-1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
--        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
- due to FMA double counting. Related metrics: tma_fp_scalar, tma_fp_vector,=
- tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_1, tma_port_5=
-, tma_port_6, tma_ports_utilized_2",
-+        "PublicDescription": "This metric approximates arithmetic FP vecto=
-r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
- due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
-ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_=
-1, tma_port_5, tma_port_6, tma_ports_utilized_2",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -636,13 +636,12 @@
-         "PublicDescription": "Total pipeline cost of DSB (uop cache) misse=
-s - subset of the Instruction_Fetch_BW Bottleneck. Related metrics: tma_dsb=
-_switches, tma_fetch_bandwidth, tma_info_botlnk_l2_dsb_bandwidth, tma_info_=
-frontend_dsb_coverage, tma_info_inst_mix_iptb, tma_lcp"
-     },
-     {
--        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
-es - subset of the Big_Code Bottleneck",
-+        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
-es - subset of the Big_Code Bottleneck.",
-         "MetricConstraint": "NO_GROUP_EVENTS",
-         "MetricExpr": "100 * (tma_fetch_latency * tma_icache_misses / (tma=
-_branch_resteers + tma_dsb_switches + tma_icache_misses + tma_itlb_misses +=
- tma_lcp + tma_ms_switches))",
-         "MetricGroup": "Fed;FetchLat;IcMiss;tma_issueFL",
-         "MetricName": "tma_info_botlnk_l2_ic_misses",
--        "MetricThreshold": "tma_info_botlnk_l2_ic_misses > 5",
--        "PublicDescription": "Total pipeline cost of Instruction Cache mis=
-ses - subset of the Big_Code Bottleneck. Related metrics: "
-+        "MetricThreshold": "tma_info_botlnk_l2_ic_misses > 5"
-     },
-     {
-         "BriefDescription": "Fraction of branches that are CALL or RET",
-@@ -1141,7 +1140,7 @@
-         "MetricExpr": "64 * (UNC_ARB_TRK_REQUESTS.ALL + UNC_ARB_COH_TRK_RE=
-QUESTS.ALL) / 1e6 / tma_info_system_time / 1e3",
-         "MetricGroup": "HPC;MemOffcore;MemoryBW;SoC;tma_issueBW",
-         "MetricName": "tma_info_system_dram_bw_use",
--        "PublicDescription": "Average external Memory Bandwidth Use for re=
-ads and writes [GB / sec]. Related metrics: tma_bottleneck_data_cache_memor=
-y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full, tma_uc_bound"
-+        "PublicDescription": "Average external Memory Bandwidth Use for re=
-ads and writes [GB / sec]. Related metrics: tma_bottleneck_data_cache_memor=
-y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full"
-     },
-     {
-         "BriefDescription": "Giga Floating Point Operations Per Second",
-@@ -1449,7 +1448,7 @@
-         "MetricName": "tma_machine_clears",
-         "MetricThreshold": "tma_machine_clears > 0.1 & tma_bad_speculation=
- > 0.15",
-         "MetricgroupNoGroup": "TopdownL2",
--        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
-ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
-equencer, tma_ms_switches, tma_remote_cache",
-+        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_bottleneck_memory_synchronization, tma_clears_resteers, tma_contested_a=
-ccesses, tma_data_sharing, tma_false_sharing, tma_l1_bound, tma_microcode_s=
-equencer, tma_ms_switches",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1458,7 +1457,7 @@
-         "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
-ssueBW;tma_l3_miss_bound_group",
-         "MetricName": "tma_mem_bandwidth",
-         "MetricThreshold": "tma_mem_bandwidth > 0.2 & (tma_l3_miss_bound >=
- 0.1 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric estimates fraction of cycles whe=
-re the core's performance was likely hurt due to approaching bandwidth limi=
-ts of external memory - DRAM ([SPR-HBM] and/or HBM).  The underlying heuris=
-tic assumes that a similar off-core traffic is generated by all IA cores. T=
-his metric does not aggregate non-data-read requests by this logical proces=
-sor; requests from other IA Logical Processors/Physical Cores/sockets; or o=
-ther non-IA devices like GPU; hence the maximum external memory bandwidth l=
-imits may or may not be approached when this metric is flagged (see Uncore =
-counters for that). Related metrics: tma_bottleneck_data_cache_memory_bandw=
-idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full, tma_uc_bound",
-+        "PublicDescription": "This metric estimates fraction of cycles whe=
-re the core's performance was likely hurt due to approaching bandwidth limi=
-ts of external memory - DRAM ([SPR-HBM] and/or HBM).  The underlying heuris=
-tic assumes that a similar off-core traffic is generated by all IA cores. T=
-his metric does not aggregate non-data-read requests by this logical proces=
-sor; requests from other IA Logical Processors/Physical Cores/sockets; or o=
-ther non-IA devices like GPU; hence the maximum external memory bandwidth l=
-imits may or may not be approached when this metric is flagged (see Uncore =
-counters for that). Related metrics: tma_bottleneck_data_cache_memory_bandw=
-idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1530,7 +1529,7 @@
-         "MetricGroup": "TopdownL5;tma_L5_group;tma_issueMV;tma_ports_utili=
-zed_0_group",
-         "MetricName": "tma_mixing_vectors",
-         "MetricThreshold": "tma_mixing_vectors > 0.05",
--        "PublicDescription": "This metric estimates penalty in terms of pe=
-rcentage of([SKL+] injected blend uops out of all Uops Issued -- the Count =
-Domain; [ADL+] cycles). Usually a Mixing_Vectors over 5% is worth investiga=
-ting. Read more in Appendix B1 of the Optimizations Guide for this topic. R=
-elated metrics: tma_info_inst_mix_vectormixpki, tma_ms_switches",
-+        "PublicDescription": "This metric estimates penalty in terms of pe=
-rcentage of([SKL+] injected blend uops out of all Uops Issued -- the Count =
-Domain; [ADL+] cycles). Usually a Mixing_Vectors over 5% is worth investiga=
-ting. Read more in Appendix B1 of the Optimizations Guide for this topic. R=
-elated metrics: tma_ms_switches",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1547,7 +1546,7 @@
-         "MetricGroup": "FetchLat;MicroSeq;TopdownL3;tma_L3_group;tma_fetch=
-_latency_group;tma_issueMC;tma_issueMS;tma_issueMV;tma_issueSO",
-         "MetricName": "tma_ms_switches",
-         "MetricThreshold": "tma_ms_switches > 0.05 & (tma_fetch_latency > =
-0.1 & tma_frontend_bound > 0.15)",
--        "PublicDescription": "This metric estimates the fraction of cycles=
- when the CPU was stalled due to switches of uop delivery to the Microcode =
-Sequencer (MS). Commonly used instructions are optimized for delivery by th=
-e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
-ain operations cannot be handled natively by the execution pipeline; and mu=
-st be performed by microcode (small programs injected into the execution st=
-ream). Switching to the MS too often can negatively impact performance. The=
- MS is designated to deliver long uop flows required by CISC instructions l=
-ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
-with Denormals. Sample with: IDQ.MS_SWITCHES. Related metrics: tma_bottlene=
-ck_irregular_overhead, tma_clears_resteers, tma_info_inst_mix_vectormixpki,=
- tma_l1_bound, tma_machine_clears, tma_microcode_sequencer, tma_mixing_vect=
-ors, tma_serializing_operation",
-+        "PublicDescription": "This metric estimates the fraction of cycles=
- when the CPU was stalled due to switches of uop delivery to the Microcode =
-Sequencer (MS). Commonly used instructions are optimized for delivery by th=
-e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
-ain operations cannot be handled natively by the execution pipeline; and mu=
-st be performed by microcode (small programs injected into the execution st=
-ream). Switching to the MS too often can negatively impact performance. The=
- MS is designated to deliver long uop flows required by CISC instructions l=
-ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
-with Denormals. Sample with: IDQ.MS_SWITCHES. Related metrics: tma_bottlene=
-ck_irregular_overhead, tma_clears_resteers, tma_l1_bound, tma_machine_clear=
-s, tma_microcode_sequencer, tma_mixing_vectors, tma_serializing_operation",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1710,7 +1709,7 @@
-         "MetricGroup": "TopdownL4;tma_L4_group;tma_issueSpSt;tma_store_bou=
-nd_group",
-         "MetricName": "tma_split_stores",
-         "MetricThreshold": "tma_split_stores > 0.2 & (tma_store_bound > 0.=
-2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric represents rate of split store a=
-ccesses.  Consider aligning your data to the 64-byte cache line granularity=
-. Sample with: MEM_INST_RETIRED.SPLIT_STORES_PS. Related metrics: tma_port_=
-4",
-+        "PublicDescription": "This metric represents rate of split store a=
-ccesses.  Consider aligning your data to the 64-byte cache line granularity=
-. Sample with: MEM_INST_RETIRED.SPLIT_STORES_PS",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -1719,7 +1718,7 @@
-         "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
-ssueBW;tma_l3_bound_group",
-         "MetricName": "tma_sq_full",
-         "MetricThreshold": "tma_sq_full > 0.3 & (tma_l3_bound > 0.05 & (tm=
-a_memory_bound > 0.2 & tma_backend_bound > 0.2))",
--        "PublicDescription": "This metric measures fraction of cycles wher=
-e the Super Queue (SQ) was full taking into account all request-types and b=
-oth hardware SMT threads (Logical Processors). Related metrics: tma_bottlen=
-eck_data_cache_memory_bandwidth, tma_fb_full, tma_info_system_dram_bw_use, =
-tma_mem_bandwidth, tma_uc_bound",
-+        "PublicDescription": "This metric measures fraction of cycles wher=
-e the Super Queue (SQ) was full taking into account all request-types and b=
-oth hardware SMT threads (Logical Processors). Related metrics: tma_bottlen=
-eck_data_cache_memory_bandwidth, tma_fb_full, tma_info_system_dram_bw_use, =
-tma_mem_bandwidth",
-         "ScaleUnit": "100%"
-     },
-     {
---=20
-2.56.1.915.g69d5ec7298-goog
+So there's no need to actually do read/write at arbitrary position? The exi=
+sting
+helpers added feel like it's needed.
 
+Also, I don't understand the name `read_overlapping` and `write_overlapping=
+` as
+currently defined in the patch.
+
+But if vfio can work with the diff above that you have, I think that's
+reasonable addition to unblock the series (with `#[inline]` added, that is)=
+.
+
+Best,
+Gary
