@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199107;
-	b=dClrJ9kNoSM2T0BetzKzNYcx8tQd8DF8IqYUXlU4/geqW2pbBXp9/9FMB/49r7t0Yt7K
-	 PIHkqR1CXwmGh5WWbu/6IqKDmHtOXebaf+b26TCa6jEJvi/ci0LxbAl8XBtldw0m6nCrh
-	 0p79uPtQnUquaHfqhWG2JZDc/P66sGKPp2YleJ4IDpT2vUHdmJvyjL1TRWqsd4DC7kfvd
-	 TRFmgv65cETVrwBSHc9Icr5NPM1dIivyYPxxjBaZaSMMCjIwQRK8F2S8+3lEufBs44hEW
-	 m74BgP7BsFFENphzFqoxBZ+FHH3c+qjV2c/RKDQNcM82mrars9z26SHRniDtuPtvnVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199107;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m1Rz4CvUrfGqzFO0TyJl9sKquz8GTYfS6ooFLY9+M94=;
-	b=pRuHLn7IlgdmSdvljr3B0xTBUMYB9rLf18XVw0H2BQtlr6rkCHa/WhBxLbVX3Sdmza/L
-	 t4ORho6632qhk6nclakt04zsrZpAMisLY0tEi3AO0VGsxAqfGlYETm9yEh+7/P59685hW
-	 +yQc8sR7Sbnz65cVB2jHA2PgKXMzn0Z9yi9XR3wd+hsusJVbxNJHEc/3EIq79cvDeg7xo
-	 66jRLNNARik33wrJ0GwSl3DgFGxz/6YkVQnHoHAEkONMjSN4Y7b5cd/xTU3Xazvcj+waS
-	 gZgZeXyxy8P+okpPthqeBwypHmNDr3qZgdoysznqlHoQtjZ2QMaT1kA8PfiQKN+42eQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aV2D/70h";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796199148;
+	b=OMVGLShl/XdZLCGeeo/S5sjNSNZJxQKYHLE4shNJGFsLC4n7YVpeQrmNfFQpQmBcEfho
+	 VtVclQb3lkyuZdgdo/2V23mRcd4FKEGkCHbBAY3HvwwiZurqT/YUhNN8v2mV69n3X4aj+
+	 XKx/K9qNQiLhjLB0VoWbFWkC/RCBolPj7wHA4UjH3H/ty56+cNX3UhD35X5ycOJFBEXWT
+	 wFE+BtbZCwGBGY8L0mhcHiO4BPPcHsoYYSfyEx6Jhwr2bzd3Q5JLRRUk75XIPaKAUvey2
+	 SgpoXIkdjLWnrTho8lSYXKoppsKEL/DVqlKt5NDKxLJOgJBnzKRkJgxbc+Dbnoi7TVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199148;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TsdixeiYwWtnodo40yzgoPCCWEF6ooT3zzBa111Ledw=;
+	b=jvH6wjX4ZyRE/fSY+IP9XpG0ugth+T5RXK/0qABX1zMPScWb0W5yvEvYHkOA+bbyM/Jc
+	 1wELzxcV9LXV9DaJaMw5Pgk4qR37Y0jMQkpcu8sWIAHhfHjLV6nVVUe1IJE6eXvSmzjVC
+	 kSDHs2C46q9mRlpOopHXl+UvlZhcy/TTfkbhUQhTwziF49lWJ+E458gpUlNmcU3LHn6wU
+	 x7y3+vbevX074oi0ybA48H/+OUJq2ieK14M11JBNiQoO8LddV1ywVl6LqoGCjUnUodMf+
+	 372VkPtqu47+tOQFSEs1cNLFVKZ+aUtHgCLD+18WhnvATOJrZhaWGP4ehJMtr0B7NOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gdv2tV4F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.2
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013002.outbound.protection.outlook.com [52.101.83.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2E0606A31A;
-	Wed,  2 Dec 2026 08:11:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D18F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D18F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aV2D/70h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79351F000C1;
-	Wed,  2 Dec 2026 08:11:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796199107;
-	bh=m1Rz4CvUrfGqzFO0TyJl9sKquz8GTYfS6ooFLY9+M94=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aV2D/70hkPyTFgRr7BlC39WsnJV3nW1zu5UfSHT5eDCuyU2hDbhIYddxnvf7VVRUo
-	 VQnUDYHGxkELVEUOfwIEHhXg0JCc47E+wm34JKishD/bHbzJ+K0uW5x1K4B3KhwC8u
-	 V8jJRo7EXQxl5Ek00SXkW45Ena4iO5SwSTWE4BzYTIZ74sDdaU+MliMCvh1dyP5+Ck
-	 ffuUU1pbhyVANoJ4CEUH3AJvqxixbsxktWRuPfwlzy01Eo7gH9xc8qW/dRvAHTIX9h
-	 7ML7O3ClliH5HGj+cZl6tSylMsH8hjzbLBvb2sxF17Y/n8PWMu5mbBxXEZNBB8ZBIS
-	 nm0Y8s3f6ciVA==
-Date: Wed, 2 Dec 2026 10:11:43 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Andrew Stellman <bugs@stellman-greene.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Bernard Metzler <bernard.metzler@linux.dev>,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 rdma-rc] RDMA/iwcm: Handle CLOSE before passive
- establishment
-Message-ID: <20261202081143.GI31440@unreal>
-References: <20261129135257.80754-1-bugs@stellman-greene.com>
- <20261130044601.28226-1-bugs@stellman-greene.com>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Gdv2tV4F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dUuV546wVPPWtCyaBBAn8oKMIZlhR/Gk1a8U+qlIu0Q/W2+GCVuWuPF0v0iAjqQOYdQV5MKbRt+7kqtqpTkWbs61+24L10AaPNTMG4XTjPrzRBc+KM/SaVkEWG4TLX2RI7OJsMsKyH91zHt9QnxjM10Q6L2+jyG+AO/6pY0C59LNzRyfv0Mcu9QbeCYL136g8TQgk6LNwZk0Y0OSSSCmw0ZD7rxxEcv3aAbwIwgb4wn6qn/C6l9liTPGCDjq8ObkVcqRX2bNQa6dlr58ZDFJOyEWN2mfovKyXkF1XkfjK4hh0fNvBo2IPy3ytBQgR6QYVeeOwKL+Tofm6xTAYLEeQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TsdixeiYwWtnodo40yzgoPCCWEF6ooT3zzBa111Ledw=;
+ b=awO5ESIfS+zloE04WsaQPnwMCLKHbeAwPksDkVYN0AFd8x5FqQvgtvi2mhe6nvZbtp37oHGK/OtWXvhEZ7VsdJ+/j08EVz7pqIqXrFYJQy7sg9BujnTIyZUbvD7GyMxi+WdFtp7kczTNSiAYsPj/QfMVyF48YjqJHfpmhj1/3RffbNAwkrGbrqf2AhWHFI81S6IG9Vn/xedkDJIbtUOLkdEglikbl0cMES1wkcOmnI+p5MnERBqMmD9g1TCh/LARUUp1HC3Vm+828ZePJKw8vQ5UX0Da9eDniSdCM0T4bgvJDv3otoPhw2RP5/B66yBzAQtqQ/67l0sxkxqI/A8+2g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=163.com smtp.mailfrom=foss.st.com; dmarc=fail
+ (p=none sp=none pct=100) action=none header.from=foss.st.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TsdixeiYwWtnodo40yzgoPCCWEF6ooT3zzBa111Ledw=;
+ b=Gdv2tV4FL8XHV5CjvkTCZQv7eRTP9OmhYzedFta5wy6r1/xax5pM0S+wz/bVfg1gE8FrV53Dmxxm9rAjg3VjmZbVRiJK379y9oJDxwMGdplHfOOxYlOhSZ+sluJiYTn5LNjQAfttYGvK+8hzzzdcvBXxkd7zsWC5K8iE5p5BECfAmLsfDCf3PnSTRO6wA0hKQfvHLhrcCH0dIguS4JfXbv8uUgeRIpxi+OVJeZO41nV0MImNKZ/rKQ7ku77XBm6pQd2ygVRkrhVfFmPxpYB49P1qNjhXpELONDmojx3fnouxRTdWWFNoM8YQ+HZPv0vbATDsrpIXkWvCUo9hIM8J+Q==
+Received: from FR3P281CA0085.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:1f::22)
+ by AS8PR10MB6628.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:562::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.4; Wed, 2 Dec 2026
+ 08:12:16 +0000
+Received: from ZR1PEPF0000E463.eurprd04.prod.outlook.com
+ (2603:10a6:d10:1f:cafe::a9) by FR3P281CA0085.outlook.office365.com
+ (2603:10a6:d10:1f::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 08:12:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ ZR1PEPF0000E463.mail.protection.outlook.com (10.167.241.56) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:12:15 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:13:22 +0100
+Received: from [10.48.87.178] (10.48.87.178) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:12:14 +0100
+Message-ID: <deaa271f-5917-4905-be43-27943355ab50@foss.st.com>
+Date: Wed, 2 Dec 2026 09:12:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,95 +104,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130044601.28226-1-bugs@stellman-greene.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/stm: select REGMAP_MMIO
+To: Pengpeng Hou <hppiscas@163.com>
+CC: <raphael.gallais-pou@foss.st.com>, <philippe.cornu@foss.st.com>,
+	<maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>,
+	<tzimmermann@suse.de>, <airlied@gmail.com>, <simona@ffwll.ch>,
+	<mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+	<dri-devel@lists.freedesktop.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261130130601.79220-1-hppiscas@163.com>
+Content-Language: en-US
+From: Yannick FERTRE <yannick.fertre@foss.st.com>
+In-Reply-To: <20261130130601.79220-1-hppiscas@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E463:EE_|AS8PR10MB6628:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5bee8230-64ba-42e7-3bdf-08df504bfa31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|7416014|376014|1800799024|82310400026|56012099006|10067099003|261026121527099003|261022105027099003|261021135927099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|261009221727099003|261009221227099003|261009220027099003|261009223027099003|261009223327099003|22082099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	MgsbQ2TyZhH08kLqkYWQbXtn49VqQk7paleY3lKd+5oP/aDauLNY3BgWYvbqP++dB2xEtUXBh2hxgdek/WH5RSHYW1ituysdKbCq6qIelV6mwUXxEtPHIUUDRBG5iVQgosgD64izpZw284kX8Rl4b/bwO2iG69OvHmnXCEV8AdYWp7xmdVkxzPSbxaA2cQvTdLo45I7hxlXp80nPag4ceD5e9RB9N1RnJM0WL7hLkbRohV7bdl9DgVBAOi5yLo/1NN22qcf+JoUcNAU6DELH77JsFwefRrrx3EfzlkpXbKmLt2tpaZwsJuw2Jl9bGDQ9jITEHAGOTq9Khb5lnO0yjc2V3T6Cuol7nPRMV51QXGF9u8wg7y7i5q9Vw1im5gNNy5oNRfx8TdkVwCGk6tzOcNfYoplbSpUkQXjMPZ0rHrf8KZWRn8hvDgTmvVN3DmO4m1VxFqH/FsOoX0M5YnavYTsfeJy42Mqckg4snqGjpL6M86jkB5rV41fHJfm1p0vcSU8CkJQWRFhUhxVGkIIlLfTKrro4/T6Kdgefffc1XQjDUFPzSE/BkXCYWbOdfKFqSgEgtKTyTALiDeY9rj5CTbjolbXvEeSp9WMc3hPi6vg+8GakRqtL7vO17sqf/faWfN2lkeMK8CGvKhgpcw9DkigdEHX+Is/G1f4aynYiaN/UjdLnny9Df8xnQHsKn47IoCn4IQ8W2SK3rdItuis0/A==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(7416014)(376014)(1800799024)(82310400026)(56012099006)(10067099003)(261026121527099003)(261022105027099003)(261021135927099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009223327099003)(22082099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hk4WEmIDA+zSe81mrZIyTlB2aKSNJJz1h431DAUq+u4SxH7bnJ3PgJlLEyvHD8FyVWJ+JOtQwzJBSFf+aXj8Agq0Q5e138uHqBHIoY94VZ6d6VhaDw305rAIhuCbatJts86f7ymh+PKzi5g2PIZNq51wbLC5jU7HnX/5SR9GuKb57rzrGSMTIfNmgm589JVQtduEkynfp490A8t2YavjYrtD7l2ydD9RqiMua8GN0mFnkjZ4kU86qGJYBP/tc6vnfAg0W/1oC5Z6ebZ7cfWrxAnBcPtc/YRSe65YLZ1HTZh5U4mpQrZNjCVHH2RaP5uhCgkUaB/U5Hq2Kzk9fEHHGALAnIFnIbkciVYZvEeygr5vj/cwBOe1YyLVwObENlbW/SC/E95ZcO99eFFlybEb779vgGjw7IaMsO3xPYy9b43BRP5nJQYS8nI5+k8awenT
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:12:15.9924
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5bee8230-64ba-42e7-3bdf-08df504bfa31
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	ZR1PEPF0000E463.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB6628
 
-On Sun, Nov 29, 2026 at 11:46:01PM -0500, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> An accepted siw MPA v2 connection enters RDMA mode before receiving the
-> peer's RTR frame. If the peer sends a malformed RTR frame, siw reports
-> CLOSE while the passive IWCM ID is still in CONN_RECV.
-> cm_close_handler() treats that state as impossible and hits BUG():
-> 
->   kernel BUG at drivers/infiniband/core/iwcm.c:966!
->   Internal error: Oops - BUG: 00000000f2000800 [#1]  SMP
->   Workqueue: iw_cm_wq cm_work_handler
->   pc : cm_work_handler+0xf40/0x1098
->   Call trace:
->    cm_work_handler+0xf40/0x1098 (P)
->    process_one_work+0x5f0/0xcb8
->    worker_thread+0x3ac/0xaa0
->    kthread+0x36c/0x420
->    ret_from_fork+0x10/0x20
-> 
-> The fix belongs in the IWCM core rather than siw, because siw can't
-> report this as ESTABLISHED with an error status: cm_conn_est_handler()
-> moves CONN_RECV to ESTABLISHED regardless of status, and the CMA turns
-> it into RDMA_CM_EVENT_ESTABLISHED.
-> 
-> Handle CLOSE in CONN_RECV as a failed passive connection. Move the ID to
-> IDLE, clear the connect wait flag, notify the consumer with
-> -ECONNRESET if the provider gave status zero, and wake waiters. The
-> existing exit path drops the QP reference. The consumer now gets a
-> disconnect event for this case instead of the BUG().
-> 
-> If the peer sends its RTR frame and then FIN, siw can queue CLOSE before
-> ESTABLISHED. ESTABLISHED then finds the ID in IDLE, or in DESTROYING if
-> the consumer destroyed the ID after the disconnect event while the
-> ESTABLISHED work item had already passed the IWCM_F_DROP_EVENTS check.
-> Either way it would hit the BUG_ON() in cm_conn_est_handler(), so ignore
-> ESTABLISHED in IDLE and DESTROYING. ESTABLISHED in CONN_RECV is handled
-> as before.
-> 
-> Tested in QEMU (arm64) on mainline 7.4.0-rc4 with KASAN. A peer
-> running as uid 1000 with no capabilities that sent a malformed RTR
-> frame hit the BUG() without the patch. With the patch, the server got
-> RDMA_CM_EVENT_DISCONNECTED with status -104 and no BUG(). With the
-> patch, a valid RTR connection got ESTABLISHED then DISCONNECTED, and
-> rping completed three exchanges.
-> 
-> The two ESTABLISHED orderings only occurred with test-only delays: 50 ms
-> after siw queues PEER_CLOSE and 100 ms after its CLOSE upcall, 500 ms in
-> IWCM after the drop check, and 100 ms in the consumer before destroy.
-> With the siw delays, a peer that sent a zero-length RTR frame and then
-> shut down its socket hit the BUG_ON() with the first version of this
-> patch. With all four delays, the second version hit it in the
-> DESTROYING case. With this version, the server got
-> RDMA_CM_EVENT_DISCONNECTED with status -104, destroyed the ID, and
-> there was no BUG. Without the delays, one run each of the second and
-> this version got ESTABLISHED before CLOSE.
-> 
-> The issue was found by OpenAI GPT-6 (Codex) while reproducing another
-> siw bug. The fix was drafted with OpenAI GPT-6 (Codex) and this
-> changelog with Claude Sonnet 5.5, and both were reviewed by me.
-> 
-> Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Hi Pengpeng,
+
+thanks for the patch.
+
+Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+
+Best regards
+
+On 11/30/26 14:06, Pengpeng Hou wrote:
+> ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+> DRM_STM does not select REGMAP_MMIO. The driver can therefore be
+> enabled without the required register-transport implementation and
+> fail to build.
+>
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
-> v3: Also ignore ESTABLISHED when a concurrent destroy has moved the ID
->     from IDLE to DESTROYING. Sashiko reported this race in its review
->     of v2:
->     https://lore.kernel.org/linux-rdma/20261129135257.80754-1-bugs@stellman-greene.com/
->     The changelog now describes the whole patch.
-> 
-> v1: https://lore.kernel.org/linux-rdma/20261129001745.78689-1-bugs@stellman-greene.com/
-> 
-> Tested at mainline ca20d5a011d3 (7.4.0-rc4), except that the unpatched
-> malformed-RTR BUG() and the RTR-then-FIN BUG_ON() with the first version
-> were run at f93eb7cfc4bf (7.4.0-rc4).
-> 
-> A reproducer is available on request.
-> 
->  drivers/infiniband/core/iwcm.c | 26 +++++++++++++++++++++++---
->  1 file changed, 23 insertions(+), 3 deletions(-)
-
-You have submitted enough patches that I expect a higher standard.
-
-First, do not send revised patches as replies to the previous version.
-Second, include the full stack trace rather than a truncated report.
-Third, write a meaningful commit message that clearly explains what is
-broken and why the change is needed, instead of AI-generated text.
-
-Thanks
+> AI assistance: gpt 5 (patch preparation and review).
+>
+>   drivers/gpu/drm/stm/Kconfig | 1 +
+>   1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
+> index 1e3205a..5e08949 100644
+> --- a/drivers/gpu/drm/stm/Kconfig
+> +++ b/drivers/gpu/drm/stm/Kconfig
+> @@ -10,6 +10,7 @@ config DRM_STM
+>   	select DRM_PANEL_BRIDGE
+>   	select VIDEOMODE_HELPERS
+>   	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
+> +	select REGMAP_MMIO
+>   
+>   	help
+>   	  Enable support for the on-chip display controller on
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
