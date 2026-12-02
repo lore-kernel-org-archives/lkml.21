@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254415;
-	b=uRbAGQvVfmONphId/MuldPmnyiJxRP0f1CKfF6p9cD1QwzDS0Krkx4gKkqy9t2nSuQUG
-	 ErFjB7J2wZlq4rK1/+LBj4bDE7KkR/2ub7LNsdYByyBvJeL0ycTA3qi8DN+5vYrpkL+Rf
-	 wKx9uKBUvC5lUIltCx3DiU7RA7stv28n6noQwW/JT4QJb4Wsh7x+X9xAUPOofR8QORGUQ
-	 u5QjYCIEmZFeNgO2cl6Qobu62ktv+S3g+PTJLm1DCfttZg/In3VMJk2jxdKY9VxAjv/J+
-	 soIqgpVrcJAanQlOS4i8eRzlUF+K277qeg9RoT3qPqAd0ve+DH6QHBThRAgBrvH1DSw==
+	t=1796254416;
+	b=QyClqt3SPVCJ0O+sFaIcmMR6a5vGtc26DxRTX+6vu3r7FmmMqagV6WnBkKD8X/UiSbhT
+	 q8LQ3/r+saTXYb7cBJuNfOKcxADp2CiJSPj3/D0P4Fxyhp13eSKP2xbMdB0IMTcn7Odlh
+	 JSg6Y7nWj88yxFlA2UTAHYGvhvj4CF19uABHggIII9jnYyOmytsS9ZxsRGKhg9iY9V3p5
+	 zuQ9CPHKTa31JNlCdluvgV+W2Nh3BUp3t6RorOUTFYZzhpfqUC3RQbaeNDNJMfh1iOc4a
+	 sLkMhEcvWBh+X2ZD0+sGKI8W3MEDIh1JbIppNHJvdASGS9L2GwgAYKIZEW8TUfbSfvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254416;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=1qQmXV8UnYSTdLJDMrMt4MWq/I1+Omzsj3bllcBhIjk=;
-	b=wHRH0OwG7Qjxz9ics6rKA5u5QGe8V71PxxaToN1ZdQX3bK07pf9a4ZfzU9UCd3g6VUnU
-	 4dVr9l9NWJAo1npuNkViPRcQXrJ+nHtcN3H0F/mY1zdGfibhTcwNnGSbOcPnRWXMQz5KG
-	 IGp+WotS1THBw7ub8fKMX6nCc7OFMop6tfjrsNaKlpWaUh11yWd135ZCI3ZR/DUnGYfd1
-	 dGWnsVt4OAHeiSJJfuQ8rODjiZaEiTrp815PfjSp7GB1tERLJHpiHoNu4V1ARAmWBk0Mr
-	 ALXjsTjzx/03BQDYspSTupaeXIsA5uQRBUChLEDvRJOLeSLVUHAMCbOCiFBqandsgZw==
+	bh=U2SIxIjfpkwJR5AwqrelRL6FoSkB50ji4hpJvhCfVzQ=;
+	b=IN/DZN5TxodFAdUL4PYB+E+Z/1X+AXxpjr3PvdB8yOLABoBC61YFjLWnTGEr7iczSvaX
+	 eN1QJhg711d4nDVHwagFxkS1d7k7bmuFuy6Dvf7SFvdAJ6uO2q7hyIJEkzTNdBuL94v/y
+	 99JSflDEmrKKA9LMr5mVqvvQIPxWuPV9MQfAkRzfotvPE20hxbPVpeu4AI/JmOb7+6mzC
+	 N3vIR90/3hEbD54ZsPRH8j97cqMvQaPngHBYyWN6802i9vcsVEMfVUUyDMDHgJIz3DYPi
+	 ol8r6begJxxu3g/FTdlostg1kLv5bkX6Ctjcrwp/5TSEsgSZShRV2IGSum4qcWIfa+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFdncCGR;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ITp7PaHF;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A22C60A2616
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A22C60A2616
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDC460A263C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDC460A263C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CFdncCGR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ITp7PaHF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796254415; x=1827790415;
+  t=1796254416; x=1827790416;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=1qQmXV8UnYSTdLJDMrMt4MWq/I1+Omzsj3bllcBhIjk=;
-  b=CFdncCGR0qMSQKSweN52EBNEKt0XE3ZlgHaMdS1a808aHIMCKHjwew1E
-   Zh17P3mLUkxM1x4rtdmqTFO8KJHW7+VdM68iXpsD/LHoTk0JQVUk18xTc
-   6akWPp/cg5MnvSoStYWLZjwvKZAePXT4slM64xQC2SHHuQhBQ065m6H0n
-   NsTtE0VlSuojsNScpkDVA7cIgr8kxNAIWr3/Mf18cKGMrjnCWRiYvrZ+O
-   1Sj90t5/2j0CVrjFImlOSup32sjzVhq7tOT4oIBgtxkyudnVZEjiiWXsZ
-   RFpBvrIpfiobjRxi9sX4WRglCZEZhV4vtZ+NVTTr8vzFqbaBpcnUYJsRw
-   Q==;
-X-CSE-ConnectionGUID: b5idsbtnSEqSV+RWBcxoxw==
-X-CSE-MsgGUID: vG9duXh8Twadk38k8pc0/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203211"
+  bh=U2SIxIjfpkwJR5AwqrelRL6FoSkB50ji4hpJvhCfVzQ=;
+  b=ITp7PaHFnHU/R98Rbu/JHrKqipmeK+qRBUGo4l/KT0faO9fN3BIjfjZQ
+   yGzDRbKDAYbubUj2DvPXmrUq8ATAmhaSQwHIEHjtoxSIUcAH9HOjam9Z0
+   v1/GJ/CxoP0Rl+fmFSGj4LgPcWATOIocwpCmtipTxpGa8DVzFTwedvqzI
+   hU2a7hgwjtmJ1bF758yAW3NRZOMO2ZXgRNN12mvrELfQXGjiYgXQwWPr4
+   wbwd+GG4BYDmWGSithHQ7n3gse4USDcgOCzAFOu45ULCoBb0i5+EntFbu
+   NdPP2EaCp2aEvZyRZLOsIjg98WDSgqR95D9lMKIFPw8mHzFXM+jUJ/m60
+   g==;
+X-CSE-ConnectionGUID: JDVIkaG0SU6IU46loBeAFw==
+X-CSE-MsgGUID: WftU6f55QR25Lra8G+dIcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203224"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203211"
+   d="scan'208";a="5203224"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
   by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: WB3xraqeSHarEUUPeMa0gw==
-X-CSE-MsgGUID: pnyMtBNEQU+QWuyV09a1jA==
+X-CSE-ConnectionGUID: jBHb58MUQDuEuzVVE9f8lA==
+X-CSE-MsgGUID: m+wqSa/CTLqu3eKeXz3E9Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13484077"
+   d="scan'208";a="13484081"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -75,11 +75,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v5 19/36] drm/xe: Add defrag GT stats
-Date: Wed,  2 Dec 2026 15:33:06 -0800
-Message-Id: <20261202233323.3743190-20-matthew.brost@intel.com>
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v5 20/36] drm/xe: Add Kconfig.profile options for BO defrag configuration
+Date: Wed,  2 Dec 2026 15:33:07 -0800
+Message-Id: <20261202233323.3743190-21-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -95,19 +94,27 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add observability for the page defragmentation worker.
+Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+  work run
+- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+  interval
 
-Introduce four primary-GT statistics counters: defrag_added_count
-(BOs queued onto the defrag list after being backed at a sub-optimal
-page order), defrag_success_count (BOs fully re-backed at the beneficial
-order), defrag_partial_success_count (BOs only partially re-backed at the
-beneficial order) defrag_failed_count (attempts that failed and left the
-BO on its original backing) and defrag_mb_moved. The
-ineligible/already-removed fast path is intentionally not counted as
-either success or failure.
+Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+guards, maintaining backward compatibility with hardcoded values when
+not configured.
 
-v5:
- - Mention counter only valid on root GT in kernel doc (Niranjana)
+Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+set less than 2M by returning early from xe_bo_defrag_update() (and
+xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+is enforced with a BUILD_BUG_ON.
+
+v4:
+ - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+ - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -123,112 +130,151 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
- drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
- drivers/gpu/drm/xe/xe_gt_stats_types.h | 21 +++++++++++++++++++++
- 3 files changed, 43 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.c         | 30 ++++++++++++++++++++++++++++-
+ 2 files changed, 60 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+index dd3985e502b8..32bc358e6968 100644
+--- a/drivers/gpu/drm/xe/Kconfig.profile
++++ b/drivers/gpu/drm/xe/Kconfig.profile
+@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+ 	  set kept younger than this is never backed up and can cause OOM.
+ 	  Only set if that risk is preferred over thrashing a hot working
+ 	  set. 0 disables.
++
++config DRM_XE_BO_DEFRAG_SIZE_LIMIT
++	int "Maximum bytes to defrag per work run"
++	default 33554432
++	range 0 1073741824
++	help
++	  Maximum number of bytes the defrag worker will process in a single run
++	  before yielding and rescheduling itself. Set to less than large page
++	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
++	  defrag move synchronously reallocates and re-copies a BO's backing
++	  store, which is not free. If a large
++	  number of BOs become eligible at once, processing them all in one
++	  worker run would hold things up for a long, unbounded stretch.
++	  Instead, cap the work done per run and requeue, spreading the defrag
++	  effort out over time.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MS
++	int "Default delay before defrag worker run (ms)"
++	default 25
++	range 1 1000
++	help
++	  Default delay before (re)running the defrag worker, in milliseconds.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++	int "Upper bound for defrag worker interval (ms)"
++	default 15000
++	range 100 1000000
++	help
++	  Upper bound for the (exponentially backed off) defrag worker interval,
++	  in milliseconds, so repeated failures don't push the retry arbitrarily
++	  far out. 15000 ms = 15 seconds.
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 5944077ba997..b3f1a40c4425 100644
+index b3f1a40c4425..af9bdb7f05ef 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -28,6 +28,7 @@
- #include "xe_dma_buf.h"
- #include "xe_drm_client.h"
- #include "xe_ggtt.h"
-+#include "xe_gt_stats.h"
- #include "xe_map.h"
- #include "xe_migrate.h"
- #include "xe_mmio_gem.h"
-@@ -1409,6 +1410,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
- 		bool kick = list_empty(&xe->mem.defrag.list);
- 
- 		list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
- 		if (kick)
- 			xe_bo_defrag_kick_locked(xe);
- 	}
-@@ -1531,8 +1534,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
- 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
- 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
- 
--	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
-+	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
- 		*needs_more = true;
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+				 1);
-+	} else {
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
-+				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
-+	}
-+
-+	if (!ret)
-+		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-+				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
-+				 *consumed >> 20);
- 
- unlock:
- 	xe_bo_unlock(bo);
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
-index 2a40924660ee..5ab0a9fa09dc 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats.c
-+++ b/drivers/gpu/drm/xe/xe_gt_stats.c
-@@ -161,6 +161,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
- 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
- 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
- 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
-+	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
-+	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
-+	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
-+	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
-+	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
- };
- 
- /**
-diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-index 24abeb9f2137..41b32c502c3f 100644
---- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-@@ -137,6 +137,22 @@
-  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
-  *   aborted.
-  *
-+ * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
-+ *   page defragmentation list after being backed at a sub-optimal page order.
-+ *   Only valid on root GT.
-+ * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
-+ *   re-backed a buffer object at the beneficial page order. Only valid on root
-+ *   GT.
-+ * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
-+ *   partially re-backed a buffer object at the beneficial page order. Only
-+ *   valid on root GT.
-+ * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
-+ *   re-back a buffer object at the beneficial page order. Only valid on root
-+ *   GT.
-+ * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
-+ *   re-backing buffer objects at the beneficial page order. Chunks borrowed
-+ *   from the old backing for free are not counted. Only valid on root GT.
+@@ -61,17 +61,31 @@
+  * Only pages a move truly reallocates are charged; pages harvested from the old
+  * backing are free, so an object larger than the budget is upgraded in
+  * budget-sized slices across runs.
 + *
-  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
++ * Set to 0 to disable defrag completely, otherwise must be 2M aligned.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#else
+ #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#endif
+ 
+ /* Default delay before (re)running the defrag worker, in milliseconds. */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MS		25
++#endif
+ 
+ /*
+  * Upper bound for the (exponentially backed off) defrag worker interval, in
+  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++#endif
+ 
+ static void xe_bo_defrag_worker(struct work_struct *w);
+ static void xe_place_from_ttm_type(u32 mem_type, struct ttm_place *place);
+@@ -1246,6 +1260,10 @@ static void xe_bo_defrag_fini(void *arg)
+  */
+ int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
++	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	BUILD_BUG_ON(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M &&
++		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
++
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+ 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+@@ -1283,6 +1301,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+ 	unsigned long delay;
+ 
+ 	lockdep_assert_held(&xe->mem.defrag.lock);
++	xe_assert(xe, XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M);
+ 
+ 	if (xe->mem.defrag.suspended)
+ 		return;
+@@ -1361,6 +1380,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+  * @xe: xe device instance
   *
-  * See Documentation/gpu/xe/xe_gt_stats.rst.
-@@ -203,6 +219,11 @@ enum xe_gt_stats_id {
- 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
- 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
- 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
-+	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
- 	/* must be the last entry */
- 	__XE_GT_STATS_NUM_IDS,
- };
++ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
++ *
+  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+  * platform that requires CCS save/restore this interacts badly with CCS
+  * metadata migration (which is currently broken for VF migration), so disable
+@@ -1371,7 +1392,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  */
+ static bool xe_bo_defrag_supported(struct xe_device *xe)
+ {
+-	return !IS_VF_CCS_NEEDED(xe);
++	return XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M && !IS_VF_CCS_NEEDED(xe);
+ }
+ 
+ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+@@ -1396,6 +1417,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 
+ 	xe_bo_assert_held(bo);
+ 	xe_assert(xe, xe_bo_needs_defrag(bo));
++	xe_assert(xe, XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M);
+ 
+ 	/*
+ 	 * Under the dma-resv lock only the dying-BO path in the worker can
+@@ -1435,6 +1457,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (list_empty(&bo->defrag_link))
+ 		return;
+ 
+@@ -1454,6 +1479,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
+ 
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (xe_bo_needs_defrag(bo))
+ 		xe_bo_defrag_add(bo);
+ 	else
 -- 
 2.34.1
 
