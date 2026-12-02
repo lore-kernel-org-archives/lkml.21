@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211913;
-	b=TsEThtJW2jRGivWQjwat+nEHkP8XcXaZNAhgshEvmlPF5HT4QdplUnAtMHLonTs9n00/
-	 I29C9c35KiGc7Ne2fEAlNCxd8MNvkfUKGgbCiuSxOx12WLOiHuM7j2SKndaVqqUnJScWl
-	 6NHludAvu9IkK5v8QQdNvwXQXpzhMcmE2/QCylXIUGNU9JgUXmh71t1Kz98AgEeDBf6Cd
-	 hZXRwrk2agIOgEuIT2JCD7+6F68/CtVNGf7dVM1iZdSl0Vl2BEo1osAyB13kY5ui3pM7G
-	 BUcc/IvMV9Bs6WdilG9hqaDR9Ge73ZcHUzaRoy+4VhhCprmIX11WxeAeYGWBx4l3uQA==
+	t=1796211933;
+	b=EVBbWp11WTb1iJOS/+y2zkBbwJ3SQbcklT93/hrYJuHodNKZnT1x1thSjeNirxwSUobk
+	 GsIlkdCGSYlXw6+xxL1FZ7nixhRkEoDDzPWCD2WrACjUXrIbmbi4Uerm6UCzG7IbMI7+c
+	 KS3MSo9wSdGlJ5hrHZAzZuwOpzmxufdvGqnVCfkbWfbKV3uf15C4/bDBwlHVIZxUrLqr+
+	 fSHG/RVQhkYNJZpLv3rCLMovjFgxYcLUFKts/KUiN/Sdvm+7OQl9g21Axl612StW5kVE0
+	 Kmd6wq+Y/kgz1rDgr4qickpCml5PXREFD/g+XulZUadhEpAOp6tprSoYbqSsLmRG+Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211933;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=2s1+NJegdxllE4BCi7cWBqrLBK4WyoFg/n0u5nuShrQ=;
-	b=QOtiOgEquO6i2sxnEuRZGaZWzNYJQatIe6Vehgm9pYdU36oCeWC78ko1Y2TYdG21Ci2d
-	 c+5OicUptRh1VNe5Qi39VVRTQlfufkRTgwfwSKbyYBHUV2Duan2URbUqPOCRicfjaMPgU
-	 GwxV8PI+m+V2Yw5zlEleKTfhuHC6qZPihwpciRhSO9KY94RkR1X8udAo+q16QJM1AbRAL
-	 ptqyzh496EroVNiMPJs06Z//b2nSIok2ivokVJq7cvpK2WqvtU74XNmEoG5seRjQVju4i
-	 A/XcydvRR3d9dHmBCMkDv7Wu4WN22AEOEASa/YiYQoSTjmwCC/2vtxAcOUrttOluq4w==
+	bh=IWMm0ew1DI/rs9D8cOEfhhINlIFY3VhyNTzE8aIAIb8=;
+	b=qnKb3hHMR7uIjPOKGmatbZzFG209wZ7JhHxpsmX+lUPYMJGertf5Gl6A2VsT8q/0fLzb
+	 iXtyzsId80LDqV2WMkd5ObQLB4cqsCTg6w6HebvdghCEzEbAG7KyAxAc3sib9bg7vmpDN
+	 kMrAGlYinRfmF5id2ZhmYKtmm5HbNNcOrWcAII2r8SS/d12SOJ+3tNHinJIfUKKJlsc+M
+	 oZgApHdrMxs/ijpE9LqfB2V8GA3TFSEWD+Aop3yVYDt3bfmYPH0nvHRWiHUVypO2t9xfC
+	 hbaJ1aPnf+zPSMB7dfLritHMjGFMhcVUlHWImsshj8rmvg+8BKIfOiqxaxsXuQzG0xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci5kWx3q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FGbM5b/N";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C32606A31A;
-	Wed,  2 Dec 2026 11:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C064606A322;
+	Wed,  2 Dec 2026 11:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci5kWx3q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19CE1F0089A;
-	Wed,  2 Dec 2026 11:45:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGbM5b/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605681F00897;
+	Wed,  2 Dec 2026 11:45:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211913;
-	bh=2s1+NJegdxllE4BCi7cWBqrLBK4WyoFg/n0u5nuShrQ=;
+	s=k20260515; t=1796211933;
+	bh=IWMm0ew1DI/rs9D8cOEfhhINlIFY3VhyNTzE8aIAIb8=;
 	h=Date:From:To:Cc:Subject;
-	b=Ci5kWx3q8K6xvfQiqIwyi4cqqxXqRd1nmO0WlJmKJ/Z8WQmydeDqZlsGCv7alv4eh
-	 DeAX5R3uCC5Q8mQ6REpuJFEdX0A2U2z+f57QMNp1iqRwvXTDGH4XHA6iYrWc4L7xYm
-	 FEHWYs6A+uEqj3RXhs4QUYFLUh75/fBXYDnhm6eTWW9DaBa86wq52phaCSO3HoYAw/
-	 quHgg3LceIvjH+C5JyhSXCNNgCPz4i29ZgZK1ZUEHs8E6UERhOL6yBwYra8ODDt1at
-	 HT9zqx9k9QtCR6QtpV1atS/9PPG7MivDvvjmYsTtXF5aSncvSqUY88SIIxpkTg7WKL
-	 EfkcmqU9cOsyw==
-Date: Wed, 2 Dec 2026 11:45:09 +0000
+	b=FGbM5b/Nw3SQJjO5JTAO7hs7bBAsblMt1qEP07DqahAudpPQSPLHUO+3yYL0je7B4
+	 ja3IEBxr4OWznKCMa6pTBxuWhkX11QE19iAoPUxmthHZPRNmnlOVZTxDPk/BKyJjyI
+	 xGrH53CbwukpaDrmvuRSw23DaHxVRwUbgDuMga+ixlf19wCytxXkhoKYe0mYI79ynV
+	 Erhoh/KemYRU7LAGTQVBa9kWUdJHPnWAhC4Kxt+Wew8KCM4mDEQsdrMV43SmjGR7ZR
+	 L42PuinZ1DXdEhh/WjUybpISJiOet/DyE3jw5Z2kA28W/F6l85c7LQffW3KnFUGiRk
+	 HPa5fKk7D5Vlg==
+Date: Wed, 2 Dec 2026 11:45:29 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the vfs-brauner tree with the
- vfs-brauner-fixes tree
-Message-ID: <axAExa0DxZkU2nW4@sirena.org.uk>
+To: Bartosz Golaszewski <brgl@bgdev.pl>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the gpio-brgl-fixes tree
+Message-ID: <axAE2fg1a65qQwvr@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,79 +55,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="q2Uq9CTSqcFxDdIh"
+	protocol="application/pgp-signature"; boundary="V9eyn66S9F9ZyhHQ"
 Content-Disposition: inline
 
 
---q2Uq9CTSqcFxDdIh
+--V9eyn66S9F9ZyhHQ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+Commit
 
-Today's linux-next merge of the vfs-brauner tree got conflicts in:
+  f8e9a003d08ed ("gpio: avoid undersized array bitmap in get fastpath")
 
-  tools/testing/selftests/namespaces/.gitignore
-  tools/testing/selftests/namespaces/Makefile
+is missing a Signed-off-by from its author
 
-between commit:
-
-  f133fdf1a0724 ("selftests/namespaces: test joining a user namespace from =
-a chroot")
-
-=66rom the vfs-brauner-fixes tree and commit:
-
-  cbe977960cb3d ("selftests/namespaces: test the CAP_SETFCAP rule for user =
-namespaces")
-
-=66rom the vfs-brauner tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc tools/testing/selftests/namespaces/.gitignore
-index 43903588ff13f,f7d1867113e89..0000000000000
---- a/tools/testing/selftests/namespaces/.gitignore
-+++ b/tools/testing/selftests/namespaces/.gitignore
-@@@ -11,4 -11,4 +11,5 @@@ stress_tes
-  listns_pagination_bug
-  regression_pidfd_setns_test
-  uid_map_range_test
- +userns_chroot_test
-+ setfcap_test
-diff --cc tools/testing/selftests/namespaces/Makefile
-index b5f74e1d8d60a,0455b6544869d..0000000000000
---- a/tools/testing/selftests/namespaces/Makefile
-+++ b/tools/testing/selftests/namespaces/Makefile
-@@@ -15,7 -15,7 +15,8 @@@ TEST_GEN_PROGS :=3D nsid_test=20
-  		  listns_pagination_bug \
-  		  regression_pidfd_setns_test \
-  		  uid_map_range_test \
-- 		  userns_chroot_test
-++		  userns_chroot_test \
-+ 		  setfcap_test
- =20
-  include ../lib.mk
- =20
-
---q2Uq9CTSqcFxDdIh
+--V9eyn66S9F9ZyhHQ
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQBMQACgkQJNaLcl1U
-h9AuXQf9Gn0EGULMipHBciBJqoc8ESwu0djuJH+CTKC0jQqSfMVGTvSiFmnd962H
-a9HuiNr7ZAsh8zHUoUyVpLWEK8t1FZlUn1VnhzWicoV4Jp8xleL/y+Hcw7RdBavE
-+DMxu11W50Ljd9Q2NnXN1S+ymllUQIb5HYeTFM9AZVLoPqZhLxUwYEzC0Rwwg/oc
-esD09/tlFPo/A9jIeQjeD7c5utcHwYWbbvgp1addUQgMJP0pvwhighSzMlSR3UBC
-4BkSyEG51tAJ0eMpNACDMFuVWfDkehgJbDgRcUduGgYU2yoyOWl9hPtKqGnC3heo
-hRsyCfry2yvxz8uKmhf4P6zClzWXag==
-=L7XO
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQBNkACgkQJNaLcl1U
+h9DODQf9H3F8dznGmfQz+7jwWUC9xohvUmAqqrkuvooCOG+lwPy2lvjptuzOJ1EU
+dqatkDs4lsJrfjdI0KqtOa17nBQOZ5h5TeT/blt9M75oM8FIHOCsw0bp4z6T5nkW
+9/vxnITG6698jNMTndHs3ioyVkduVQ1C2WRv0HnZOMJebcXaS7TSonllZLxdU4HE
+94Qcfdx0MGyfkZ/Mymllkiu7yZgwpUPsZ2SX0kheFaH1D93FKZKKZ2i1SqJTbFQz
+s5yNFZ6Syz1i6ufErUKOa257LCDfwpnyB+gs6Zpl+64gS/GaHRlwkkzMaI+9Otaj
+VMOjinq+R4K7dLjmNklzaPES0mo0SA==
+=ozAG
 -----END PGP SIGNATURE-----
 
---q2Uq9CTSqcFxDdIh--
+--V9eyn66S9F9ZyhHQ--
