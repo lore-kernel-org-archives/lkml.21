@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210463;
-	b=Dz22lvDqHPyqaPGLkk9+5UnCQewIKnMWgiDoxlnb8sORZsYxzqvbsMod4zCAw/M/f12q
-	 NRk+yHOiaBjVvARZZK6+giR5/SaZNk6nZ313oXhNMXYFEDHMGTrLFyB0iBaOp3VWPNwHi
-	 jVPcMfrqy7uF9L9t2IWxw8mA1bp46EWNvXgBOPtzQNxpNSfxbDI2Sy99b3rkvoxWG1mst
-	 b/E5L/J6tYbn2y3HzU0mnhwgWfK3FSaR/e97RWnR95C+UZ7RMbC172eV9T7QXVP3KpRza
-	 GI2zDiZsTa8Lq0IdIOwk0rRAeHWyQClRaqJOyB0bKl3MF1b/htQVSEzNMU2UwhwL6Dw==
+	t=1796210466;
+	b=dhH8JUbsdEHolsNNcjyDONfq/100DmCtyKeWl2FYb5PXQFBQUmNyZvT4GBX6r28N0j0k
+	 4Bwb3DJ+GuqvCb5Pox0y7z1At+QDUCqdCR6eeS8MlxXruV83WS14iTJjhy3zDWDjEpmN0
+	 heIyvjwpl9SB0UDIU5yLK8+Kf5W2P0LdqbsKiYJZQAZ0LxNUpvDQfapej5A8w4cEtqlor
+	 C7f8NZxldMXT9ARdABjmyEg+90UhjOZXczaNe112YQR+F99g2TxPW4WLL4DVOXG7jKXvf
+	 I6kPKtG+vulVh1Flr5d+p2MCJhZnV019qc7btwV5MXKVwGjoxdlR6gdVkaI0fwXXu4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210463;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=JVbWMs9gSc7vbuvTQYqAIqJLFuR8IrFOrMyhjGIOmrY=;
-	b=vUHeHGKn2hC3RKH+wf5OJkoZ17fHqNgCyB+lSsVTgiU9JDgYS0Km5JhTX9PMbroxNMcE
-	 5qif+C7WdBvVdoQwQ/uw7onD/wOewLOTJoAe0MZfDWZOmNDZWubEWBmRiDAZm7ee5AgBK
-	 OvSoM9f/FZa+l0tyQK5z1rzgigB65TGz5/0yhl9n+IdBf44ADShnQPNpv7VTgADjpwRlv
-	 P+ZaJrzR7Qw2VzXn3WO+ebpz3pH0wvcts42PGgzWaCgIa2MTIwnDUElE+0i0PEiIsXDdi
-	 qZLZwX8Zli2ZlqJRN0tRARxZ0KEGnCc8y+XC9AX3ok1mAd7OPaMwjPiAJ9q7pErk8Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210466;
+	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:To:In-Reply-To:X-Original-From:X-Mailer:
+	 References:Content-Type:Subject:Message-Id:From:Mime-Version:Received:
+	 Cc:Date;
+	bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
+	b=2Totk6usoQVWkL5tj7yM7uwDgr4KkJMhlW5sNWeMduj4iEb8k/knjp3FP7zd/2oWWXmy
+	 588kX5XmVdMAHrRB8TISmUcMN8fPMYEUtN5sQjFyBhHNzH8Riez8eW2X07Y4YiqN3C2LU
+	 YtnRgL9vuYfv/utjO7CaDb4CQi+M/wR6OJqNUy8g5hNNQSJJqLYq9YlL/ek+07oRtFOsz
+	 2QZ8cFk2iXcuPs2UgBqP5AeqeluEmv8VjjtPnSUzN2ArORTnD09/iCAJ/kNmKfzbi+bcD
+	 1msO2EBhnUUUZ19k8sjWy7vCWkN5dX0dPA38CBkIX94z5Nx5WlMQt/4LsciSzzoEnzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNmyfuWR;
-	arc=none smtp.remote-ip=95.215.58.9
-Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	dmarc=pass header.from=oss.cipunited.com;
+	spf=pass smtp.mailfrom=oss.cipunited.com;
+	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq;
+	arc=none smtp.remote-ip=209.127.231.56
+Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6454E606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6454E606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0078606A695
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0078606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNmyfuWR
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JVbWMs9gSc7vbuvTQYqAIqJLFuR8IrFOrMyhjGIOmrY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796210460; v=1; x=1796815260;
- b=QNmyfuWRYm2+zjRr7fwrCG2a8fbR7JtTQcktmtISXzJr/6uzleS3Bcp0+0jarnw4Y2raBr71
- nLjc1v1ffYoV02TNhc9KcceX/fCkxtHeY97hJ7QkkMR/uYPW8VNgGDVhV/J9opsvVdnAPvOoyvW
- jsGdMjjIFEt9j1ztx+NX0zfE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 23257f75705f2833;
-	Wed, 02 Dec 2026 11:21:00 +0000
-X-Mizu-Trace-ID: 23257f75705f2833
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c35549daeaso4782e87.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:20:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEU0pUQLcNOPV5tSu9xGEA1yb8mszv4mtvb6FU4ajj/wT6YawX8f/HRctfYf7/8iuRkb0bwos1ppIByEQI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y3jNhbqdP8xzCs7pyd6gRSqMDnyg+5CwrMm38H+cDSA1D1p06
-	cJA1diZ4wDPYYpAi7UD0cnZY6YUolYDrwCyXxkt7h7dVpvkjoTSnut9Ohy+E4U4W3utNY2sO7XQ
-	cZz9XB10hdoIjXQ+VwgIcuqap5rAbsGuR0WpqTHng
-X-Received: by 2002:a05:6512:b94:b0:5c1:a93b:13c2 with SMTP id
- 2adb3069b0e04-5c36e1c3c52mr124807e87.6.1796210453979; Wed, 02 Dec 2026
- 03:20:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2303200042; d=oss.cipunited.com; t=1796210460;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
+ b=bJe2mHXq3+N10QBreKp5cWmaJLhL+hJlzubizShm0Gu/bZ9wkBx4voSbVGek4jhmHmYgKE
+ I72OOOmoGLJjyqSdKiuUIfQIcuPbUaAsPbfRaGV4S5nc2B8JnkPJOT+3A/TTm0FnT3PNhu
+ xg38122RSnXWWOFgW10wmN/MYp5YxyP2kmXeW3mvG9WvnHDeGXq09jTStKrhSI21QR5TTF
+ IZo9x3G5G1x8iIFQFjoSI0PQTDYv7WIe+46f6k2fPiqpMt6AIBwMdc7Ohuv92fSuWB/CRN
+ 9tAaYc2gHmd07kOQrWKlcILvDZUY9IfzcQ778ebEriRY9u2ToA6kuAeMeX/u3A==
+X-Lms-Return-Path: <lba+26b0fff1a+574c7c+vger.kernel.org+rongrong@oss.cipunited.com>
+Content-Transfer-Encoding: 7bit
+To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
+	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
+	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
+	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
+	"Conor Dooley" <conor+dt@kernel.org>, 
+	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
+	"Huacai Chen" <chenhuacai@kernel.org>, 
+	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
+In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
+X-Mailer: b4 0.17-dev-ce4c1
+References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH v4 7/7] MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
+Message-Id: <20261202-mips-ls7a-wdt-v4-7-4f98cc1fa3ec@oss.cipunited.com>
+From: "Rong Zhang" <rongrong@oss.cipunited.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,40 +70,161 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-1-0469743c47d8@arm.com>
-In-Reply-To: <20261125-host_gicv5_fixes-v4-1-0469743c47d8@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 2 Dec 2026 11:20:17 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTyvA0z8eAb5iiN1_nxbq3d29G9_=T_HtZu3PGTUqL=N5g@mail.gmail.com>
-X-Gm-Features: Aa3M54rzp-GcV-FOVp9hSfKTu4DPOMuDgvFNYSv54vfLFH_HrwlDQ-SecrXqyx4
-Message-ID: <CA+EHjTyvA0z8eAb5iiN1_nxbq3d29G9_=T_HtZu3PGTUqL=N5g@mail.gmail.com>
-Subject: Re: [PATCH v4 01/13] irqchip/gic-v5: Reject SPIs not backed by an IRS
-To: Sascha Bischoff <sascha.bischoff@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:57 +0800
+Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
+	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
+	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, 
+	"Rong Zhang" <rongrong@oss.cipunited.com>
+Date: Wed, 02 Dec 2026 19:19:58 +0800
 
-On Wed, 25 Nov 2026 at 14:40, Sascha Bischoff <sascha.bischoff@arm.com> wrote:
->
-> It is possible to build a multi-IRS GICv5 system where there are gaps
-> in the global SPI range that are not backed by any IRS. In the current
-> incarnation, this results in dereferencing a null pointer.
->
-> Reject cases where the firmware attempts to use those SPIs during IRQ
-> allocation by catching the case where there is no chip_data associated
-> with the irq (meaning that there is no IRS to back it). Spit out a
-> warning about broken firmware when this is encountered as it shouldn't
-> be using non-existent SPIs in the first place.
->
-> Fixes: 5cb1b6dab2def ("irqchip/gic-v5: Add GICv5 IRS/SPI support")
-> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+The Loongson-7A has a watchdog compatible with the one on Loongson
+2K0300. With the relevant node added to ls7a-pch.dtsi, enable
+LOONGSON1_WDT in defconfig to make it work by default.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+This basically mirrors commit 5e73ad3ffceb ("MIPS: Loongson1: Add
+watchdog support for Loongson1 board") except that the driver is built
+as a module, since some LOONGSON64 platforms are not LS7A-based.
 
-Cheers,
-/fuad
+The defconfig file is outdated, so this also refreshes it with
+savedefconfig.
+
+Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+
+Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+---
+ arch/mips/configs/loongson3_defconfig | 54 ++++++-----------------------------
+ 1 file changed, 9 insertions(+), 45 deletions(-)
+
+diff --git a/arch/mips/configs/loongson3_defconfig b/arch/mips/configs/loongson3_defconfig
+index 12cb1a6a1360..00c591f21938 100644
+--- a/arch/mips/configs/loongson3_defconfig
++++ b/arch/mips/configs/loongson3_defconfig
+@@ -66,7 +66,6 @@ CONFIG_NF_CONNTRACK_SNMP=m
+ CONFIG_NF_TABLES=m
+ CONFIG_NFT_CT=m
+ CONFIG_NFT_NAT=m
+-CONFIG_NETFILTER_XT_TARGET_CHECKSUM=m
+ CONFIG_NETFILTER_XT_TARGET_CLASSIFY=m
+ CONFIG_NETFILTER_XT_TARGET_MARK=m
+ CONFIG_NETFILTER_XT_TARGET_NFQUEUE=m
+@@ -91,33 +90,11 @@ CONFIG_NF_TABLES_ARP=y
+ CONFIG_IP_NF_IPTABLES=m
+ CONFIG_IP_NF_MATCH_AH=m
+ CONFIG_IP_NF_MATCH_ECN=m
+-CONFIG_IP_NF_MATCH_RPFILTER=m
+ CONFIG_IP_NF_MATCH_TTL=m
+-CONFIG_IP_NF_FILTER=m
+-CONFIG_IP_NF_TARGET_REJECT=m
+-CONFIG_IP_NF_NAT=m
+-CONFIG_IP_NF_TARGET_MASQUERADE=m
+-CONFIG_IP_NF_MANGLE=m
+-CONFIG_IP_NF_TARGET_ECN=m
+-CONFIG_IP_NF_TARGET_TTL=m
+-CONFIG_IP_NF_RAW=m
+-CONFIG_IP_NF_SECURITY=m
+-CONFIG_IP_NF_ARPFILTER=m
+-CONFIG_IP_NF_ARP_MANGLE=m
+ CONFIG_NF_TABLES_IPV6=y
+ CONFIG_IP6_NF_IPTABLES=m
+-CONFIG_IP6_NF_MATCH_RPFILTER=m
+-CONFIG_IP6_NF_FILTER=m
+-CONFIG_IP6_NF_TARGET_REJECT=m
+-CONFIG_IP6_NF_MANGLE=m
+-CONFIG_IP6_NF_RAW=m
+-CONFIG_IP6_NF_SECURITY=m
+-CONFIG_IP6_NF_NAT=m
+-CONFIG_IP6_NF_TARGET_MASQUERADE=m
+ CONFIG_NF_TABLES_BRIDGE=m
+ CONFIG_BRIDGE_NF_EBTABLES=m
+-CONFIG_BRIDGE_EBT_T_FILTER=m
+-CONFIG_BRIDGE_EBT_T_NAT=m
+ CONFIG_IP_SCTP=m
+ CONFIG_L2TP=m
+ CONFIG_BRIDGE=m
+@@ -189,7 +166,6 @@ CONFIG_VIRTIO_NET=m
+ # CONFIG_NET_VENDOR_ATHEROS is not set
+ # CONFIG_NET_VENDOR_BROADCOM is not set
+ # CONFIG_NET_VENDOR_CHELSIO is not set
+-# CONFIG_NET_VENDOR_CIRRUS is not set
+ # CONFIG_NET_VENDOR_CISCO is not set
+ # CONFIG_NET_VENDOR_DEC is not set
+ # CONFIG_NET_VENDOR_DLINK is not set
+@@ -250,9 +226,9 @@ CONFIG_SERIAL_8250=y
+ CONFIG_SERIAL_8250_CONSOLE=y
+ CONFIG_SERIAL_8250_NR_UARTS=16
+ CONFIG_SERIAL_8250_EXTENDED=y
+-CONFIG_SERIAL_8250_MANY_PORTS=y
+ CONFIG_SERIAL_8250_SHARE_IRQ=y
+ CONFIG_SERIAL_8250_RSA=y
++CONFIG_SERIAL_8250_MANY_PORTS=y
+ CONFIG_SERIAL_OF_PLATFORM=y
+ CONFIG_SERIAL_NONSTANDARD=y
+ CONFIG_VIRTIO_CONSOLE=y
+@@ -263,11 +239,14 @@ CONFIG_GPIO_LOONGSON=y
+ CONFIG_SENSORS_LM75=m
+ CONFIG_SENSORS_LM93=m
+ CONFIG_SENSORS_W83627HF=m
++CONFIG_WATCHDOG=y
++CONFIG_WATCHDOG_NOWAYOUT=y
++CONFIG_WATCHDOG_SYSFS=y
++CONFIG_LOONGSON1_WDT=m
+ CONFIG_MEDIA_SUPPORT=m
+ CONFIG_MEDIA_USB_SUPPORT=y
+ CONFIG_USB_VIDEO_CLASS=m
+ CONFIG_DRM=y
+-CONFIG_DRM_RADEON=m
+ CONFIG_DRM_AMDGPU=m
+ CONFIG_DRM_AMDGPU_SI=y
+ CONFIG_DRM_AMDGPU_CIK=y
+@@ -276,6 +255,7 @@ CONFIG_DRM_AMD_ACP=y
+ CONFIG_DRM_AMD_DC_SI=y
+ CONFIG_DRM_AST=m
+ CONFIG_DRM_QXL=y
++CONFIG_DRM_RADEON=m
+ CONFIG_DRM_VIRTIO_GPU=y
+ CONFIG_FB=y
+ CONFIG_FB_RADEON=y
+@@ -288,27 +268,12 @@ CONFIG_SND=m
+ CONFIG_SND_SEQUENCER=m
+ CONFIG_SND_SEQ_DUMMY=m
+ # CONFIG_SND_ISA is not set
+-CONFIG_SND_HDA_INTEL=m
+ CONFIG_SND_HDA_PATCH_LOADER=y
+-CONFIG_SND_HDA_CODEC_REALTEK=m
+-CONFIG_SND_HDA_CODEC_REALTEK_LIB=m
+-CONFIG_SND_HDA_CODEC_ALC260=m
+-CONFIG_SND_HDA_CODEC_ALC262=m
+-CONFIG_SND_HDA_CODEC_ALC268=m
+-CONFIG_SND_HDA_CODEC_ALC269=m
+-CONFIG_SND_HDA_CODEC_ALC662=m
+-CONFIG_SND_HDA_CODEC_ALC680=m
+-CONFIG_SND_HDA_CODEC_ALC861=m
+-CONFIG_SND_HDA_CODEC_ALC861VD=m
+-CONFIG_SND_HDA_CODEC_ALC880=m
+-CONFIG_SND_HDA_CODEC_ALC882=m
++CONFIG_SND_HDA_INTEL=m
+ CONFIG_SND_HDA_CODEC_SIGMATEL=m
+-CONFIG_SND_HDA_CODEC_HDMI=m
+-CONFIG_SND_HDA_CODEC_HDMI_GENERIC=m
+-CONFIG_SND_HDA_CODEC_HDMI_INTEL=m
+-CONFIG_SND_HDA_CODEC_HDMI_ATI=m
+-CONFIG_SND_HDA_CODEC_HDMI_NVIDIA=m
+ CONFIG_SND_HDA_CODEC_CONEXANT=m
++CONFIG_SND_HDA_CODEC_REALTEK=m
++CONFIG_SND_HDA_CODEC_HDMI=m
+ # CONFIG_SND_USB is not set
+ CONFIG_HIDRAW=y
+ CONFIG_HID_A4TECH=m
+@@ -406,7 +371,6 @@ CONFIG_PRINTK_TIME=y
+ CONFIG_STRIP_ASM_SYMS=y
+ CONFIG_MAGIC_SYSRQ=y
+ CONFIG_DEBUG_FS=y
+-# CONFIG_SCHED_DEBUG is not set
+ CONFIG_FUNCTION_TRACER=y
+ CONFIG_FTRACE_SYSCALLS=y
+ CONFIG_CMDLINE_BOOL=y
+
+-- 
+2.55.0
