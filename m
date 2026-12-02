@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229316;
-	b=0FMjQGYVyFrr0968EjNvoe6SF5LIHDd1cieDTbFM3cNRwck3XaFP3t7psmNhdGgfBh/n
-	 ih3CqxdmExXGSQywxIQOSqyYrYTBLD8YIAkTMeucFvAWlxnEYljSdjelBA2rRBWoxdb3G
-	 Pp+aba5q9hLf2LWumEziFQavgHpBY3B5G+LlmmX3tfvLKUcvw4TptW/xb+ydUdefrStpK
-	 MHeOYcNsNrssSJ24WhNfKIuR2Fz2lr80nUE/xOnQ39puauJ9i27o8OxUbKINM6ltcDRsn
-	 /R5qTDnH1G7zsuzxfRMDRkDwjgajL9jst0xsvUg3DNgsoPtTJpl/1kma6W1y8zhL1ZA==
+	t=1796229346;
+	b=32+qq94XBdb9Qd2tCouhxmqLKzqKMx7a/JgMLvRtaQAcsn/yGB7IQL/bwYbt0r8TMAwu
+	 pA7N6DmkSMZpHyRQv+kD0RwMW1g/CazX1T7nNykzRvP82ryYecqFRb7TQmAsMyr5r+7eO
+	 sP225nRVuvSJJ5gkhTBdXCvBagrguQGe46JJYT19O5Iajud9yEXusZ7dDcxK3dTgKlCuR
+	 z2Bx4evDDcOXON9mavzYuAtz6wWY4SoxLSr/eDlu5MeAgEXmI2cUKr5EhKXzWfnfVrZvw
+	 AmxsOcnD/IHt7SdRSOmm+fOYGP3gIwhfKCzRXLts4rc6/GyzRmxNMNgBxILRjFxWIFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229316;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yeQhWYTm+rMgfFTJ2nOvK7uhofem+WQf6VB4TVvstkc=;
-	b=ZZO0i42UR8Up4u8tfSrqVSafFf/xaIULDZg6UclrOGGDZTxYLYFwXmASeWfA+fGg0C6k
-	 bTgQlK7nvSr8k2Wdqysd2g8X45JopkLMexSRDOA161CidNFP6ErQRUAi2JgecQ6irwCu+
-	 Lqt4zR3Zgytn1C28FFHRMS44HyiuPpbRHGK4yyHPAEnkfjJXfbQfXALMMdliuKwMMvF20
-	 fbmbrYDKYrXnBz+3U4BkqAUPY5HBfehUI0NC+KJ2raC+sYnrzzSLrI8OQmX+gqU0RHuOL
-	 AXUtsotWwySz4cWPG+TFv0nFT4ucxHYoWqrUhyWgK52Aet8WrbPcR/uuw7UQDRnDMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229346;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jUMTct8rYxsWeolLHqERjpNwpmM/qvkXhnWuFRtyxV0=;
+	b=halk8hg8AHLe2iToYz6yFrpBhv6qDIfZZ6KRiPfpRdj7lyOn4s+Tq4lyN+hwIqvAl5md
+	 uVnBBeaYJDCRRgQKO18b6bE5MDPmAO8pBhcogYCHhPIAQNn/h0hOZCbVtUjENkGl1l3C6
+	 fW76U9jxRobtTlHfrxI4p2iHdr+MQ4U2T0fJ+9+ZH3ha+9drwuXkSHSF8Yy1/GoQcRB40
+	 V74nHFDScyHJ3Eo/NvL6PI4W0xec6kwkPMFaiViNJHrUMX+sSztMISYywvxkFrvqIeddy
+	 Z1Bc0JBLpcHkntPPJnZrfmMI124UFpG9umm8dbHdg5D++qlN/MqkfJKkdNpBcfMNiuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B182E606A32E;
-	Wed,  2 Dec 2026 16:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B182E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKYz6EYl;
+	arc=none smtp.remote-ip=95.215.58.107
+Received: from mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB4B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31FDA1570;
-	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
-Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E87803F86F;
-	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796229314; bh=fG/DTtsESy96WeTPXW3Ijynaj9xEfPwSqZxbPo89vds=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=X4lc5d6DjWhJ+SjK1aorTnqSeDqfoLQrzEUKmpGKTfN4o64sV6qGKVw/eWlZDuvEU
-	 3bmlxdpYhNmApukU2FmM5M4ePW8AKJR+ZRB/G30FKrSFqSysSYKtm0sQWf8PkLNlVA
-	 EaY1AJEW+52eWzF9H8yCr2WLtWk94m5XCFHUW8Yg=
-Message-ID: <ed98be50-38fd-4673-ac44-88acd8c61a19@arm.com>
-Date: Wed, 2 Dec 2026 16:35:10 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tKYz6EYl
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=szGse/sNpqb8672sM/4dI+4W7/Ei0CMBgwyB43m90g4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796229343; v=1; x=1796834143;
+ b=tKYz6EYll1ZC8ZG9Nyru6xMRwHL8vGLU6nQ+s+gHJ4Xel3z8/OBeDsbBehvLWQDks4rN9/u/
+ EMw46VHfh8F8GxmykMy59kNJexiJuqtPuKg2nYfcdOqLmDLIWcg5WB5JbyOvcivSrAlZN9S3lLb
+ 4LXhXP0RChgAmpcMq00eri2k=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f7e198698e8716f9;
+	Wed, 02 Dec 2026 16:35:41 +0000
+X-Mizu-Trace-ID: f7e198698e8716f9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <68496180-7b1e-482a-bcbb-3e926e6d2152@linux.dev>
+Date: Wed, 2 Dec 2026 09:35:35 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,87 +59,160 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial
- enable
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
- viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- zhongqiu.han@oss.qualcomm.com, ananthu.cv@oss.qualcomm.com,
- pierre.gondois@arm.com, zhangpengjie2@huawei.com, zhenglifeng1@huawei.com,
- zhanjie9@hisilicon.com
-References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
- <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
-From: Christian Loehle <christian.loehle@arm.com>
+Subject: Re: [PATCH v2] percpu: do not put btf_type_tag on per-cpu variable
+ declarations
+From: Vineet Gupta <vineet.gupta@linux.dev>
+To: dennis@kernel.org, tj@kernel.org, cl@gentwo.org
+Cc: chris@chrisdown.name, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, acme@kernel.org, yonghong.song@linux.dev,
+ eddyz87@gmail.com, martin.lau@linux.dev, nathan@kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+ llvm@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>
+References: <20261117220824.609017-1-vineet.gupta@linux.dev>
+ <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
 Content-Language: en-US
-In-Reply-To: <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <59a0bc6a-61d2-462c-92c5-445d29298d85@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 02:30, Jiangtian Feng wrote:
-> When global boost is enabled from the disabled state, a failure after
-> one or more policies have been updated successfully currently restores
-> the global flag to 0 without rolling back those policies. This leaves
-> them locally enabled, with their boost-related driver/QoS updates
-> retained, while the global flag rejects per-policy sysfs writes.
-> 
-> Keep the global flag enabled if at least one policy_set_boost() call
-> succeeded, while preserving the existing error return path. Global
-> boost = 1 grants permission to boost; it does not require every policy
-> to have boost enabled. The mixed per-policy state is therefore valid
-> and individual policies remain accessible through per-policy sysfs.
-> 
-> Restore the previous global state on disable and when no policy was
-> enabled successfully. After a partial enable, keep global boost enabled
-> so users can repair individual policies through sysfs. Do not roll back
-> earlier policy updates.
-> 
-> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
-> and state matrix, and draft this description.
-> 
-> Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
-> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
->  drivers/cpufreq/cpufreq.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index e97838e40a54..d998ea0ed43c 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
->  	struct cpufreq_policy *policy;
->  	unsigned long flags;
->  	bool boost_enabled;
-> +	bool policy_success = false;
->  	int ret = 0;
->  
->  	guard(mutex)(&cpufreq_boost_mutex);
-> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
->  		ret = policy_set_boost(policy, state);
->  		if (unlikely(ret))
->  			break;
-> +
-> +		policy_success = true;
->  	}
->  
->  	cpus_read_unlock();
-> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
->  	if (likely(!ret))
->  		return 0;
->  
-> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
-> -	cpufreq_driver->boost_enabled = boost_enabled;
-> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	/* On failure, restore old state unless partial enable needs local repair. */
-> +	if (!state || !policy_success) {
-> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
-> +		cpufreq_driver->boost_enabled = boost_enabled;
-> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
-> +	}
->  
->  	pr_err("%s: Cannot %s BOOST\n",
->  	       __func__, str_enable_disable(state));
++CC Andrew
 
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+On 11/24/26 10:35 AM, Vineet Gupta wrote:
+> On 11/17/26 2:08 PM, Vineet Gupta wrote:
+>> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+>> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+>> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+>> declaration specifier position on the variable's own type.
+>>
+>> arch/x86/include/asm/processor.h has
+>>
+>> 	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+>>
+>> which an x86 defconfig preprocesses to
+>>
+>> 	extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>> 	__attribute__((section(".data..percpu" "..read_mostly")))
+>> 	__typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> and GCC warns:
+>>
+>> 	processor.h:232:36: warning: ignoring attributes applied to
+>> 	'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
+>>
+>> The compiler is right to object to a type tag on the aggregate, and the
+>> issue is fundamental: every variant of an aggregate shares one DIE, so
+>> there is nowhere to put it. clang drops it silently and GCC warns.
+>>
+>> The tag is meant to record that a pointer points to per-cpu memory, and
+>> cpu_info is not a pointer.
+>>
+>> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+>> the tag to the pointee, so
+>>
+>> 	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>>
+>> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+>> is the other way round: hrtimer_running lives in per-cpu memory and
+>> points at ordinary memory, while that record says it is an ordinary
+>> pointer to per-cpu memory. clang emits no tag there at all.
+>>
+>> Add __percpu_var, which skips the btf tag (__percpu under sparse) and
+>> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>>
+>> 	extern __seg_gs
+>> 	__attribute__((section(".data..percpu" "..read_mostly")))
+>> 	__typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>>
+>> Before this patch the tag also qualified the variable's type, so &var
+>> had type "T __percpu *", and a pointer does have a DIE of its own:
+>> pahole emitted PTR -> TYPE_TAG 'percpu' -> T for each one.
+>> this_cpu_ptr(&var) is that shape, and that is where the records came
+>> from.
+>>
+>> Those are the records an x86 defconfig built with clang loses: 280 BTF
+>> types, 140 TYPE_TAG and the 140 pointers carrying them, with .BTF
+>> shrinking by 3360 bytes. They are the derived pointers -- clang never
+>> recorded the declarations themselves. None of them were reachable: a
+>> record points at a type only if something is declared with it, and
+>> nothing is declared with these. The 803 places that do declare a
+>> "T __percpu *" keep theirs -- the 110 tagged pointers that something
+>> references are the same before and after. .text is byte-identical.
+>>
+>> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+> If this patch is OK can someone pick this up please. I'm not sure what
+> subsys?
+
+Hi Andrew,
+
+Looking it the git log of the percpu header, can this be routed via mm tree.
+
+Thx,
+-Vineet
+
+>> ---
+>> Changes in v2:
+>>    - Dropped the "message is confusing" sentence: GCC's "after definition"
+>>      refers to the definition of struct cpuinfo_x86, not to the declaration
+>>      of cpu_info, so the message is accurate (Chris Down).
+>>    - Dropped 2/2, "local_lock: do not put btf_type_tag on the lock guard
+>>      type". Only the tag on the typedef generates a warning, and that
+>>      needs a GCC fix [1] anyway. The pointer usage "T __percpu *" is fine
+>>      (Chris Down).
+>>    - Rebased onto v7.4-rc2.
+>>
+>> RFC: https://lore.kernel.org/r/20261110012235.1024461-1-vineet.gupta@linux.dev/
+>>
+>> [1] https://inbox.sourceware.org/gcc-patches/20261112191815.884167-1-vineet.gupta@linux.dev/
+>>
+>>    include/linux/compiler_types.h | 8 ++++++++
+>>    include/linux/percpu-defs.h    | 2 +-
+>>    2 files changed, 9 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
+>> index c5921f139007..b250d6870324 100644
+>> --- a/include/linux/compiler_types.h
+>> +++ b/include/linux/compiler_types.h
+>> @@ -50,6 +50,7 @@
+>>    # define __user		__attribute__((noderef, address_space(__user)))
+>>    # define __iomem	__attribute__((noderef, address_space(__iomem)))
+>>    # define __percpu	__attribute__((noderef, address_space(__percpu)))
+>> +# define __percpu_var	__percpu
+>>    # define __rcu		__attribute__((noderef, address_space(__rcu)))
+>>    static inline void __chk_user_ptr(const volatile void __user *ptr) { }
+>>    static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
+>> @@ -68,7 +69,14 @@ static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
+>>    #  define __user	BTF_TYPE_TAG(user)
+>>    # endif
+>>    # define __iomem
+>> +/*
+>> + * btf_type_tag records "points to per-cpu memory", so it belongs on the
+>> + * pointer spelling only. Declaring the per-cpu variable itself puts the tag
+>> + * in declaration specifier position, where clang drops it and GCC attaches it
+>> + * to the wrong type, so __percpu_var leaves it out.
+>> + */
+>>    # define __percpu	__percpu_qual BTF_TYPE_TAG(percpu)
+>> +# define __percpu_var	__percpu_qual
+>>    # define __rcu		BTF_TYPE_TAG(rcu)
+>>    
+>>    # define __chk_user_ptr(x)	(void)0
+>> diff --git a/include/linux/percpu-defs.h b/include/linux/percpu-defs.h
+>> index dbe3267a0a13..f53fc430aaad 100644
+>> --- a/include/linux/percpu-defs.h
+>> +++ b/include/linux/percpu-defs.h
+>> @@ -45,7 +45,7 @@
+>>     * that section.
+>>     */
+>>    #define __PCPU_ATTRS(sec)						\
+>> -	__percpu __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
+>> +	__percpu_var __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
+>>    	PER_CPU_ATTRIBUTES
+>>    
+>>    #define __PCPU_DUMMY_ATTRS						\
+
