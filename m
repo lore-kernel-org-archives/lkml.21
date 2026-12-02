@@ -1,92 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232883;
-	b=h+jLLX5+2EzezkyqVFJw5g3XKTXZeh2oQfh6URVHVqgJi/ro9wE1Rska41PJPdwlFCoq
-	 VGPi9JR/KYIjZ8B0J0mRVurApLXQRM6O03xjLz5CyOPGtEy8N3gyv6eJ+0+attVbCx5DY
-	 Ee2xHavglVEVyyb2gLPNGNahO69v5UIO0muCiK6f57Jc/uv27qwe5oZK8zffvY+AF5SWx
-	 44afCk4Wmg50jPx7Xw17ls/UfMd2pLU/Dq/Dh5oiSyxl93IJmjJKW5P8T+Q4lUi1UDYAK
-	 mzntOxnbCC9f4ikilTB6XkzRmhsADCifdcRU9mrrvKup9nr8GpjWdm4Beq8hKK45ADA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IAnJjrRkQ/fgS2vNzpqJfXnoWRPEhhXSZvuS9RfBv2I=;
-	b=nYTYz6FHZJSnqt9ycxxvvT3GBAR+GLqQgw8lkUDrp/9PD5Zyc6uCTvfeS63gStLEsGno
-	 8VrSXZrG2m3rYED7M7wlzNEC8ltyaDb+849aFOjd0D8tMKS7PgoOW4zxMg4lCrLGZeOfL
-	 ZpvV7iCCr5rj87bWVm8pDw9m60LKs2y0kGtm+tnj1w8WM4L7NDmJJt3LzrCf989Y7v/DH
-	 ogbXcjLAHokXWqwfLlfvZiucLHSBjuIF7AbYcICl/3IPzSzTMRgPL38q2SHbNH3q1gwIk
-	 mJfKd6Wb1lVAcYaLeMOYjJ6Z4P9pz1XQEbj2O+UDEkI/nxSWd2D2fy29sXnpATjubZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkms8ytH;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796232928;
+	b=tbVevV1YxgvoZsTo1YL/I5lFcILuKKXJ0jwqc6l4e3odUQXvdq//lgFvVGSeHZYtALAC
+	 t+dLzCgknIJ7iNmToG4eDtw0LSn9JGcmZg/oT9FK5XK3h7ATLVBrKIzyc3+08avS2Se77
+	 wN9p7SFcmbLluFBQzIgK6e3kQ87lqQwYSXhuIKJYnQipZwW+O1dsZeiqciHKkyHcXzpYH
+	 LTEm9iO169b4zUxFQnsFSDZIxFcBiNYBPoEoRdyL7d47TzBF1T1YtGvpDabtFTYkwSzGp
+	 VimVQjKCvB1x9eLFtCf9K33i3Tu6CPAU9c2TW8f2IfuJw2DYOYouupju0/xV9roreZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232928;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=F7iuij7gHfVynyiWVwVx7p67q+eZiY0JDTJd4YGbLUU=;
+	b=5Nt3j5AinP70covNT7vX8eKGeKskxmz/hv8DzQ4RDSjUT9KLV5JoqDUQmXWOBjTiKuRV
+	 OCRa7VJ6qKzfcvR7DdF2Pd7VTJc32gL43xiI2UjkpleJp9ZEyLsyBedqY6TO9GVhgWAN4
+	 GzgumlIYAevIBpuDR7LHTXSYZT5iJrmRVldmissV7Ae+ykzEKYRAbBqhd4aF14LitHgiq
+	 pP2tmZ/esjneW3lN3TNf9DrSejHrbXyxrfDFmp/KS6sAujqXPCGt63Xlb5V+qpYDG/y2h
+	 ZYYNF8q6fp7EVwSVJlj1nrKkvhMRKJ46ho2hnf4h/0biRM+lwJzVYmfzwo2FiL5ir0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miBj3ZRq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33009606A327;
+	Wed,  2 Dec 2026 17:35:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=miBj3ZRq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796232927;
+	b=A1J0ztxT1K6EkOEqz524FOUA99Kib3tIU2f3BR5cFAeeaDm/ErfaQXQ2gFEAgLIMhAwf
+	 iXihfiuobedChbus9YcRaZnKgeSZoUeCRSacXJ8jTfFF/QKEzu5puDFGJBhlw1x4Li0c7
+	 A57jYtWv+R8zvng6g5uOX2VeTioPJRz2clQPfe0AilYnZ9PYnlAMcbsIS60wbEEMLYsxZ
+	 j0qqK9l8n6T+MDM2fcnD+6BmA4ob+CC3iCeOINNiT9V4ZVB+W1lhkB4ie4HDgprwhTVzY
+	 3Rwaky0JSLz7SpJ7YCLOiw3+AEgxvPbhuB5kGU88CBws9pbiWFzPdCfuR+78KXuCr5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796232927;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F7iuij7gHfVynyiWVwVx7p67q+eZiY0JDTJd4YGbLUU=;
+	b=H0CjFYHzCM5ZpirXiGv65oFbvf8jpUEioKGjJgc9flNPYzNSgoVHX2g0iDbAE/Uc/NrT
+	 JEDvLjpypY3J8ZlEOYssv8sEdfTNLqLJnNGSwiF+cCkKgIsFcm8hHG3/VftbeEyP6FJk/
+	 rHYZmUeOtG9a8RjEwjSaNourkJjOW+C+fFv8YJqv332jQEWFWvBC7BrQTr23ispsOkU03
+	 LwBcmPxnv4rQjPhYlkW5n/kMt37Yq45l3vw+Q5Ud2OfYMxkNJpZRmXlvctwn27DsQM7tO
+	 x1DTSDBcVLRXzoOtRbg516nQg01aDS/cL8APEWIOdVo49pmLLWQe+Y6K+Q+6VEwMrdg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3552A606A690
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3552A606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkms8ytH
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5b910c838so3833264c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:34:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232882; x=1796837682; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IAnJjrRkQ/fgS2vNzpqJfXnoWRPEhhXSZvuS9RfBv2I=;
-        b=rkms8ytHZM2xITmQXOX+KvJ6VI9puLlSCj5QTxIjSZntIIjQfUN09avIHZ8dyHJKTk
-         lRffwTAWyGwzsiPPrLQRGFTPVxRK7BOltrfP04jHfo9Dgxrg3N/SQ8nAnfRH2TVLemn+
-         F6n86VKkdMS3SlZCW16x9pphmFohcDO0UD2AaGixvy/nPAZdMzK7mhb5l0EoEZ7ZJIfH
-         TAR359i9kJZ5+RSbP2V0/KTu+D6xaIrSrF/qYc/MF7Dp8iSnX9pCP1BCvy6IaBKwuqJ8
-         Pd3VZ6slIox8VabPvlEa10h0RgW27tNy/PBFby/ffFCVKZhb9MRbLCeumYIFKZRHXAho
-         +DPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232882; x=1796837682;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IAnJjrRkQ/fgS2vNzpqJfXnoWRPEhhXSZvuS9RfBv2I=;
-        b=AR4JTgd8ew+Gj9DZEBh4+6tLAffXHwMxhmKU03LOTGH3yGAEyudHK684/XZxMg7/va
-         SWORoKblz8JnGbYcc/mS5X3ccQZ/Hn8/+EqycyStvXpfkdBgFi/FpvUuxaZ5CKNuuSCp
-         t/L9Lo65Pvn2ohw32nR+pYNYDC0YmGSxYbEDOlZcncy342PtUIl71OCJm8ZyExFaIj62
-         aPY7l19a3YYto8eS0THLqiEfM2XE0vGnDksEpkPZP15eICUlgRvPJV938WQv7g5P2Q0Q
-         mNbdOs99XSXzpASXEfY+TRrpHTM6emOuIlZdXOiVRpkg3TZ27jIyXhiKnn7Ekm5RkKKF
-         Zuag==
-X-Forwarded-Encrypted: i=1; AL+hErG0i/ZODTX5RCKbsxK6k/DCIff/C2NzFtOX/515qoFjfyBx2nk1JmY/4Pgf5YKqzh/euCxXwch0HCzO6fA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xJma8jmcQFDe71JBPacaTs2kmNenV5cW0BLI5zyMXibILuKUP
-	jcHAYrsvmtH9UQ3AOQ0FXXungP6a8kJDh2ttKiNh7f8xMs97jTna5//+
-X-Gm-Gg: AZFdTZco3uqWMLVJUqdcbCa1AN/BVuFBW/3ilFMVfwWhHxH92Lddubd9hEVvt4t3hpc
-	TbZuGKugZA3d3yor1g0cgCNPosezFc/n1121lvb9ISBZjXsCK4RIw3FFkA3injdBM7WwdZXJ0nc
-	am9/pSPn42zhXbvxfYozAKF+djD9Us0SvCwpo/Empd/4ipewqJkPtG9H9ZEsgwNX0RVUONw7juS
-	0fh/SQ28vOV5N523+fvukUUX5FUSarZVkna5kn6j40EzU3Gyklu1xmc1438ITl6iIeY+Io9Xydl
-	KNJnFK6+niB4wYtfOGMfzqHPl7xAKLI+bYnlTLX8oevOCOmmEd1R3A3qWZzafxulkDCipM/BbJN
-	OFcafXnE06i6FXN6ZZY0uhiqqI6u4VCw3lDbzBTyZYgwxf2GG0WC4/ggeK2LbMMIuvSk8wRH5JB
-	Z/D3tHNUbllXuBHgVyFASPH+bE9/L90bfZouyNWeXyhKDbFI9EuomSRnpJVN7gvcqXXPsOSJVQN
-	ahAiz9ruoT3ZuJ0un6fz/AHyiUiQD/7VUz6sH0UuBli6KtPkWKtHJhNlIZhXxf89g6jG9YcQEjR
-	2irK9Qrrw3CnA6J1FQCpOGSgrOxSyxRxUX7ONWYMuleTvCs=
-X-Received: by 2002:a05:7022:f902:10b0:1b5:c472:7e83 with SMTP id a92af1059eb24-1b5c4727eadmr3756667c88.11.1796232881914;
-        Wed, 02 Dec 2026 09:34:41 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm86452005c88.11.2026.12.02.09.34.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:34:41 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: ChiYuan Huang <cy_huang@richtek.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: typec: rt1719: unregister the partner on remove
-Date: Thu,  3 Dec 2026 00:34:36 +0700
-Message-Id: <20261202173436.3634770-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 9CE6C1F00919;
+	Wed,  2 Dec 2026 17:35:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796232927;
+	bh=F7iuij7gHfVynyiWVwVx7p67q+eZiY0JDTJd4YGbLUU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=miBj3ZRqmHxIgUF5vm7mSnO9glEKZNz/h54PH/FOb5ea5d25iBgAQBGxXqA/9jliz
+	 9LbyV0nooy7AwoU1p96QDYaCbQzvNatogFlhqk1PztgjLp+YA7W0NutFiiWsYeG4M/
+	 /E+r8X5gha4iuCBMNzqa2nyFAFC3PzuyHhdoI2s8PTykboIvxvWRagsIVQ45RQPne8
+	 kRmobm6o5zwTZfudTBgjH/6VsEv8+AyMKF93l3NZcOmwB2uCqehKWRxJ5P5ejaIiDL
+	 icIa5P4MkjbSIiFpvc8Jl+E7dxKf6jakCZ0B/9wmLge9Lb8H0zI6K9j/1VZRoFEAGY
+	 bDv9qJvPZYF1A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D26C4F54D;
+	Wed,  2 Dec 2026 17:35:16 +0000 (UTC)
+From: Matt Moeller via B4 Relay <devnull+matthew.moeller.kinze.com@kernel.org>
+Subject: [PATCH 0/2] leds: Fix IS31FL3293 reset and leds-group-multicolor
+ overflow
+Date: Wed, 02 Dec 2026 11:34:53 -0600
+Message-Id: <20261202-for-upstream-v1-0-709b6da8706b@kinze.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,40 +84,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM3Q6CMAyFX4X02ka3iJm+iuFiP0VmdJB2GBLCu
+ 7PhTXO+k9NvBSGOJPBoVmD6RYljKqBODfjBphdhDIVBX/RNlYP9yDhPkpnsF69ta1TQZIy+Q3m
+ ZmPq4HLpn92eZ3Zt8ro66cFYIHdvkh1p9KMi5KmvAREuGbdsB4q5vB5UAAAA=
+X-Change-ID: 20261202-for-upstream-45581d2e8829
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Daniel Mack <daniel@zonque.org>, 
+ Jean-Jacques Hiblot <jjhiblot@traphandler.com>
+Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Matt Moeller <matthew.moeller@kinze.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232915; l=1159;
+ i=matthew.moeller@kinze.com; s=20261202; h=from:subject:message-id;
+ bh=2Ee28NCBtSps3NgnRvhBYxMro4TIBsXCYvGA5oZpfuw=;
+ b=/6WaWmVhfn1smCly4Nju7i1k6e4v327PwkBJF+QDfUFJpOpd+umIrtyIOcxgMS1wb9C6do/aY
+ wg0LAX11CCAAHcOZFgAs+/UmNndj+clk9fVWgN11TigVK7Uvk+sJLD0
+X-Developer-Key: i=matthew.moeller@kinze.com; a=ed25519;
+ pk=JySOK4I4nq7IdjCTDrJ2bfdeioLfzUkXqkJX1bcv9Hc=
+X-Endpoint-Received: by B4 Relay for matthew.moeller@kinze.com/20261202
+ with auth_id=1722
+X-Original-From: Matt Moeller <matthew.moeller@kinze.com>
+Reply-To: matthew.moeller@kinze.com
 
-typec_unregister_port() does not unregister a partner registered by the
-driver, so rt1719_remove() leaks it. The devm-managed IRQ is also still
-live after remove() returns, and its handler can register a new partner
-on the unregistered port.
+Two fixes found while bringing up an IS31FL3293 RGB status LED grouped
+with leds-group-multicolor (three 12-bit channels, max_brightness 4095).
 
-Disable the IRQ and unregister the partner in remove().
+Patch 1: the IS31FL3293 reset register is 0x3f, not 0x3c, so the driver
+never reset the chip and a bootloader-configured mode stayed in effect.
 
-Cc: stable@vger.kernel.org
-Fixes: 25d29b980912 ("usb: typec: rt1719: Add support for Richtek RT1719")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+Patch 2: leds_gmc_set() overflows unsigned int once LED brightness goes
+past 8 bits, sending wrapped values to the LEDs.
+
+Both were tested on an AM335x board on 6.1.182 with the IS31FL3293
+support backported; on this tree (for-leds-next) they were build-tested
+only (ARM, W=1).
+
+The problems were found and the fixes written with help from Claude
+(Anthropic).
+
 ---
-Changes in v2:
-- Add Cc: stable (Heikki Krogerus).
+Matt Moeller (2):
+      leds: is31fl32xx: Fix the IS31FL3293 reset register
+      leds: rgb: leds-group-multicolor: Fix overflow with high max_brightness
 
- drivers/usb/typec/rt1719.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/leds/leds-is31fl32xx.c           | 2 +-
+ drivers/leds/rgb/leds-group-multicolor.c | 7 +++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+---
+base-commit: 6881bcee6db3a7a3f9ff2b5ff01a1b43ee97bc83
+change-id: 20261202-for-upstream-45581d2e8829
 
-diff --git a/drivers/usb/typec/rt1719.c b/drivers/usb/typec/rt1719.c
-index 354ecb25e976..18693cdc55d3 100644
---- a/drivers/usb/typec/rt1719.c
-+++ b/drivers/usb/typec/rt1719.c
-@@ -929,6 +929,10 @@ static void rt1719_remove(struct i2c_client *i2c)
- {
- 	struct rt1719_data *data = i2c_get_clientdata(i2c);
- 
-+	/* The devm-managed IRQ is only freed after remove() returns */
-+	disable_irq(i2c->irq);
-+
-+	typec_unregister_partner(data->partner);
- 	typec_unregister_port(data->port);
- 	usb_role_switch_put(data->role_sw);
- }
--- 
-2.25.1
+Best regards,
+--  
+Matt Moeller <matthew.moeller@kinze.com>
+
 
