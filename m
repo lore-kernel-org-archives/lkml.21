@@ -1,70 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230177;
-	b=NbfORxx154GmcqrLiB6Kd1lpcPVQ/3UQLqyNkb0HHy2ngVmGRKxJMd47MSt4irb3B8wb
-	 WP5i3tqki/ZSlan1n4X3JS5ahcPbkxDmvjofLqb+yBer5Q0ohY7RlKbgpcxlZ1VKDOEG5
-	 +Pcjtq1salTj/Ap+Ds9rYPqJX7wKH+ZohoXOszGaMx2K5wsMlxEJ4k50U0ar3kRXL8+zZ
-	 Nxmh+VY+Y8zMgYnIaC/8JhcKFB8EAdABNYWW8PnbXAHy/SZjY8OdHUnQpdPMbjAb/Voth
-	 u3g+Y7KshTYOXoGTgwbFHbLTxJ1eV6e3AZ4k4zNuPiJJy6Ltpa0otLNGZTc4jahxp+g==
+	t=1796230181;
+	b=fwt4YmpeWzd33aw5uSHUcsVNzn5u4nZX5XycvaP4IJpkcvePUlwuCiJbjMKFsolBwTAu
+	 oU12tEKfPlCZ6AYHwychG67xzfl8K9K02jRow5KGF4b1yrA1hehPMB2P2phs32CYS38fZ
+	 /20DzcHXnsl+0gxAVnrpLsd3OlEYPY8Gyq58VzO/gJGmajbZsdtTY9M1wgXNNQ8uz0kU6
+	 GSkDS7MpO4uG7ZaH0XPaviBbOxf92B0fOscs1C2bKHr18B15aLMBZnOnTxDDfhcZTLACh
+	 DRmnL+5XrlvR7tTKr3jUMUq/BGzsiVnC5VIC+vAysXoI1MVhnh27uPoKph6lIXtVSug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230177;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YYXuIHTfRGq3qJ/+tXLsyunwqAGuzXRCwKkcgeNFHcs=;
-	b=WrAxkhLkclVxvn5FfA4KdBFBdT7yA+wsQVtyGRJ1daKymNV1TZ7+0hGidINUHnhfGm72
-	 oBCBWHNPT1AjwLgwwgXa7wMXLqMNRdSwqjZa8vZh7kF0SzArSgTYmRCD9sLuHXhwRenr0
-	 FXbN+9sEDSM7UFeAcjkpGWnAkAVL2PbmBi0yVe+qYEcJmMtenUYPCgeL5GrHxQlTZajJT
-	 p8kcc59CVDQKMvp/0phRd5X8SZ7bf3HzZ/YsyIKLMyjmuTanTvcmwnKPppoP7rvCeLEVu
-	 EQ/ygtiUjiT5ALoVWlP8I6Xv0YgmGvBCLW1WjR5DyZVJlLX8ZdjcMX1e8ce1fcfUZBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230181;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DrQvCf9GeR6HFiNUdoUnPJv2iaiTiT/ik1Ex5ZEyhls=;
+	b=3QszTwJalEUQ/OI6kgVCDHKr9kogUJBKqCh/DojkJWj44vzFZpXqv05YW9VPiHuCzx99
+	 Lo+ALMvNON6CKF6jTQHl9DgzXSNOW9miCoUGfc6gv1RSZXeZn6MZtXYYzt5QzBt/H0Ure
+	 gxD807XEMyHAn83ynoPMDefs/thihK9qyg42ouQtWtNKw70SNHxzWzf5Nu9hSMPpSNqWr
+	 7o6pFVSLXOttMCKyuqaEvxH5MbIrgKcgS0CyNk3LEl382nd2aq254Z5gyY26BI5OJOzrV
+	 WH5C2ueKgrduRSoEdkzAIdWsFoWz8lWkBXHKOD5RQ+cgVai8CRsKMJmH8rqmgb0rXYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="p9Qx2DG/";
-	arc=none smtp.remote-ip=95.215.58.175
-Received: from mta1.migadu.com (out-175.mta1.migadu.com [95.215.58.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fjZwM42z;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mwVD00lm;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAFA606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AAFA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959E1606A33C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959E1606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=p9Qx2DG/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zmjaBwI5S7HviFW8QFMGsobkhh8RHbdxQJpO62tP5fI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796230174; v=1; x=1796834974;
- b=p9Qx2DG/CfAxWx7BAw4To2f+atdpb800e71CGRtPWBVjXcCYvQSNsxF2HiZNZZN1mo3Y7KaT
- rAdXs6QfPIsNcRhoIZkBkeFpBgqbswTyQCrYBoql/XSDLhatYWk76cNLDtttrB8IICVnp0kVE0L
- bW6D8J1ZSdJTG1ixzu4Rkz0Q=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 33a2ed5cedc627c0;
-	Wed, 02 Dec 2026 16:49:34 +0000
-X-Mizu-Trace-ID: 33a2ed5cedc627c0
-X-Migadu-Flow: FLOW_OUT
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: "Paul E . McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>
-Cc: Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [PATCH] rcu: simplify rcu_sr_normal_gp_init()
-Date: Wed,  2 Dec 2026 16:49:28 +0000
-Message-ID: <20261202164928.327410-1-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fjZwM42z;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mwVD00lm
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 2405213003E8
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:49:40 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 11:49:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796230179; x=1796233779; bh=Dr
+	QvCf9GeR6HFiNUdoUnPJv2iaiTiT/ik1Ex5ZEyhls=; b=fjZwM42zWhKQE2kR0L
+	KQPY7Y4nDudVZmZbnpAJYZPXaIm55wqpAxFofdgNtwvtO8x2tubuN15cqBRv5Y+f
+	wgs441y9MXpwOWDHdRdnpVeYie5mLii3nmWe4skB2RnhdMgRIxkdqwSx1EfwDXMj
+	/FzCVPjZsWEshr6sXq4hIM4YlMBrtR6u9aFgt+NGQzmP744QNyMLtwmC/PH+ZOoW
+	qPZHkmCMxlmnvhSIfk+nzqTMo583PL/9Ktk13kpn/sLJgsVVWH3cmpRcYgxUJJTs
+	6EM5kgg7SS0mDLohmOchRCzxQj6fTJn2KUNSZ6kZr9ebIr0XFgrVfLWV6XrXWEqS
+	8Irg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796230179; x=1796233779; bh=DrQvCf9GeR6HFiNUdoUnPJv2iaiT
+	iT/ik1Ex5ZEyhls=; b=mwVD00lmK7jNgdEWcjz9Ab/ENjjGMX+xv1E8KULvvufa
+	68nLfg+YgltQrzXrNie9/RJeh+3dAshfRj4gQyfoqrBDxTh0LrvgZMTRFCL/K3dY
+	mbyWOVaKDOVic9CWlQkQAx+fQP7WamKL8WUfaivHOnzBO6HDeqJabjUe5OgTXm2F
+	wLkPMksnyeg17Ig/CtsejfU3ZdFSFYCESWemIomaVI7jnon5N8VuOv9vtHzIZHvW
+	DPkOdEJINyKOSaXxMmdM38//GTjL63RMGTQnkUaF9Do8sxuDtfTcZ2/POiEjvope
+	Zxg8J0vkS8dyMrl7VxxjJzIC54L35lj4IN1bh+wEsg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796230179; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:pSBX3K2d7oiskjWlN6SLO99GGykLIkcyKrQTHI2NMW+qA5t
+	8ooOFLZOpIj8V2KfmmQZVC3zktRI5dOfj8iynJHUd0TPVjXdN+q+krUjDG9AAH43
+	fdy7hvEE377yUYNIpOJ8BUIPaLfIFMCMSLJlOCOWV+dj29iYj82c27Kklrqs1SSk
+	swpoqtQZ8Xa8+IKGbvzbvq7KJ1Br0f4HpgIuNkZu/CKyJoQu1sob9UrgJrVpHHRv
+	+oXhla70Hc7oZoYFCSR7kQc2vuv34KExy7N5GEjv2eFEZzx76ng76OiGlSfLV5g0
+	FKsMSD9N4cpFaS8vj7cBSjCjNeXnYLwsbwFaTdw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:M3xvpUaUpDgP/fEcuDD7Y9/L97bt5LTYJse4muZmVZQ=:iW0uugWSqT4lvh97COzuu4WBELD1dCkYqklXzrmbl3I=;
+X-ME-Sender: <xms:IkwQa_lOmkYcqP6jsEFw68vVbPGYwETjdDIDrpr61z6dlfs-NOq6cA>
+    <xme:IkwQa9opwknbZTVYyUm6ZX9sm-xrSQRhoWqH0nNdqh7tPYsdFetQE8BRpsglBhlCV
+    pQsjYc1QdmLDRif52nAaCJJY396F-LFINwS_UqcBvd3jU8JjcPR-r6Tzg>
+X-ME-Proxy-Cause: dmFkZTFsPHJuP/iWXf5AD1ukVGLJ9GLBeGZlKmZ6DUZU8wCLm/Ea+vh2IggC04fs30aKX5
+    wRRfd/5gYGhHPDwu1SYnvFROHLookB0DmMxiTy6SpXMfPmRXehS+LQ5Gw5foLgoALNx0Ka
+    s/e47Clkv5N+wZ5CnwL2+JwvkjLHTCNpFuaMa/UDJdgWKfbq3A/71s7IP+Ke5XhEPp3yj3
+    R5z7XnB1oUNd9ugSwCY0BKkRB491VTDSD/GzoTpLkPJUYCLGaJadoG6DaCAFtaCQdM50d6
+    r3PTE/Q+vwivE2h0uYtkZc1doY9xPQ89AHVtGD9cBmyibDuiM3jAX6OetjanuZq6lK4lm+
+    fxCVLoyGgzF/1pwkljm61S5h20HNqDm8twSFH7cYigY+fcH6Vr8F2uo3+PtlU3SyryAUbM
+    U4rwWldPwVR6ZrAmRPJipfjt5EEiZS5X0J/uW5te/AZdHC3Zs2JLqjhpmY3Jn33UbkfjM2
+    eMGRyiOkTAKV7jh/JzdvAFsPvaD1XpIrFck+n2lWuZ+vvNN1pxd1iSImbNIvLwC5WRPzI8
+    COBMjxTvOz1zmNg5tNTrEaa52y7WqPJOUuzOYmXObMzCJMOapgWult3CB26HjJ77YOBS0d
+    GF+uDkWBhLdViB4xeZebE+8J1O7UAHWA9NXwmW0ffIYdo8b2RhqxI6v0RQfw
+X-ME-Proxy: <xmx:IkwQa7JGK4n4UjfTJ7jZ92OCRvfvF8FxDx7zcA9DGHmve40OYjMRUA>
+    <xmx:IkwQaxYK18-jbcIkGQSXllC8WSEFAE_BO8s7WKiawQ0UuHOAOpGO6Q>
+    <xmx:IkwQa1_rKv373LKJujkiVAd7hBoYibU-iiglE6IOxUbqIiLNZCYoUg>
+    <xmx:IkwQa6b_AEdbWPyiuc1XfZXL11Jo57JiWk40GhmWEVRvZvo7MOgPKQ>
+    <xmx:I0wQa8j2lps2wgbf1Zi4Lb46sMwKtb97eLFyLd22gBQA1y5X7dK1VFpX>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CF00FB6006E; Wed,  2 Dec 2026 11:49:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] kernfs: fix two races in __kernfs_new_node()
+Date: Wed, 02 Dec 2026 16:45:13 +0000
+Message-ID: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+X-Change-ID: 20261202-b4-kernfs-new-node-cfcf607114b4
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,51 +124,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-rcu_sr_normal_gp_init() has a start_new_poll variable that is always
-false on the first return, is set to true only when
-rcu_sr_get_wait_head() fails, and is false again at the end. The
-variable buys nothing, so return the constants directly.
+Hello,
 
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+kernfs_find_and_get_node_by_id() can find a node in the idr while
+__kernfs_new_node() is still setting it up, and after its error path has
+freed it.  Patch 1 sets the deactivated bias before the node goes into
+the idr, and patch 2 frees the node with kernfs_free_rcu() on that error
+path.
+
+Each bug reproduced in QEMU with KASAN, lockdep and kmemleak only with
+added delays, plus a forced failure for patch 2, and the same runs are
+clean with both patches.  kernfs_test and the cgroup test_core,
+test_kill, test_pids and test_freezer selftests pass.
+
+This is against vfs.fixes, since the recent kernfs fixes went through
+Christian's tree, and it applies to mainline as well.  Thanks,
+
+Josef
+
 ---
- kernel/rcu/tree.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Josef Bacik (2):
+      kernfs: deactivate a new node before publishing its id
+      kernfs: RCU free a new node that was already in the idr
 
-diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index aea3aef7397ec..729fc93e58627 100644
---- a/kernel/rcu/tree.c
-+++ b/kernel/rcu/tree.c
-@@ -1774,17 +1774,15 @@ static bool rcu_sr_normal_gp_init(void)
- {
- 	struct llist_node *first;
- 	struct llist_node *wait_head;
--	bool start_new_poll = false;
- 
- 	first = READ_ONCE(rcu_state.srs_next.first);
- 	if (!first || rcu_sr_is_wait_head(first))
--		return start_new_poll;
-+		return false;
- 
- 	wait_head = rcu_sr_get_wait_head();
- 	if (!wait_head) {
- 		// Kick another GP to retry.
--		start_new_poll = true;
--		return start_new_poll;
-+		return true;
- 	}
- 
- 	/* Inject a wait-dummy-node. */
-@@ -1799,7 +1797,7 @@ static bool rcu_sr_normal_gp_init(void)
- 	rcu_state.srs_wait_tail = wait_head;
- 	ASSERT_EXCLUSIVE_WRITER(rcu_state.srs_wait_tail);
- 
--	return start_new_poll;
-+	return false;
- }
- 
- static void rcu_sr_normal_add_req(struct rcu_synchronize *rs)
--- 
-2.53.0
-
+ fs/kernfs/dir.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+---
+base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
+change-id: 20261202-b4-kernfs-new-node-cfcf607114b4
