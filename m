@@ -1,54 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179560;
-	b=pWUBQraA1IRaZaG+WY4c96DfsQvixSGEZHAKXG0my5XO382r+1g4B7rlPtqfwZLV+EgK
-	 p9CzYLEwosGcSZYGEPP4k6Uv2P/ee+UJ6SKrAla8JsWTVxMByCvh1VrYb0mmt2Y7GfnVH
-	 AcSrDLeFl8873/8spIP7UJCE912JRO50jxzJoLxaMunFUuDftybD8vo+foJLopzeXyn0/
-	 MCn8mVyPVVFMoF8Gn+gn2pLvMPG/AUAaxIDeA2wVKjsAzJFScRC7TLh+tiwtCxUV4ptTY
-	 vP8RtdR4s6t3HBzbxQbKdXGnynGDflk5tY+nqYKSHDuX8VROjW0B+9IhJIXvRw2MmSQ==
+	t=1796179687;
+	b=J7hZx4VdkcwnAaEaJVI/GvFUA+p2UXX5srEDXhQyIK2LE8MopdmmRR1jP/XGdLolWYZF
+	 j8t8TfjIGDkHVh8kFvB6pgnr3LffLF5/bnhenT/YLukBzY0Bka1LTFz2fYwxuO8rwg5kc
+	 zpkWOVhTMiLcoCa6N10ssrHTS4sDKhtXEnyH8Coj9pZG7+TRLaKMXEbHNrywvvTdiAC4t
+	 N29gcGvTnP7BzX+NmaQMriULVZWoumE6pkme96UWYjXl+kmXjwA8j2HVQS+045r4b1kqW
+	 xA2xyOHyfrZ4Nj/Bb0L/mauMSPh4+juFcCy0FH6WOj/Ujbzul8mayxxkBNm+V3rxPXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179560;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Aqt1phuEJeG0Hec47qtK0AzKNDyobjXELKoBNEMGIC4=;
-	b=VBzml4+uhaHbtBE4xk5+lMxy44DnIOrF2haOL2LCvR8fmlsUyf6BX1V0oSQjx6Ooa3D0
-	 u3kPuxr7knmxXUAkD6382aRPwubdzvz/DXGf7M/3nh9X4Go0jt8uRxOATsJPrBFt/HRgO
-	 IPZvWOOwWxd4psXUB5JWyubg8KjVrkTW89k75UYie3mfyNXpEBTzvJY915jAHjP3whryw
-	 E2+r/g0IpFYWCAS6EwkXw4VA1G2GKQ2bKfBgU/XwgNNKNcnVZJoj+xj0YfEGmNJ1xNR1n
-	 Yi3tJzSnMowATJu8zsY5OMoIVw4P2I5kfi590TRw+paR4bEKRaIY4sRBXfxijj88WQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179687;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
+	b=pt96lsZMFdIP0t5CtayKlHYnoSAgVdcBMxOGNsPfAzdqltRC6Gkzwyt3M96R4cOLHpYJ
+	 Kgx5d+aeSjJAniHAS7SR7vt/yRrsLWZ9a4CPWHmG7C5t30+tsXqvv7p/v7RCGpJwQbgGX
+	 gTtW1T6ZL8BCMZTf1wpmlO4XBjqzTqQr4uFMvMRJX8gpwcOorUdW7YE5Qj+qeYX3U2Q+J
+	 7PL3y9iKh2P856WsgJ0P7sDFeVGOSD021S+c2i8ywY69ilp+VPvEWO6DgB1PtRJo659ob
+	 bw4HXW45/IdqgJS2//lXrIpp2qNeEaaJB3+MDW38zlSdcos6KT7DMeyc8ETXm0HiWiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KsOt0i0O;
-	arc=none smtp.remote-ip=91.218.175.75
-Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6118D606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6118D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D272606A339;
+	Wed,  2 Dec 2026 02:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D272606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KsOt0i0O
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=E2vX34cmQ/jyHzz+r+iyIjnFR+GybBiYkOwfqxjPAo8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796179557; v=1; x=1796784357;
- b=KsOt0i0O7DU6j/2+ACcASCupXVbOTrZ2M+sBBZ1BGTMp1i4KjOD2g5WXH8OdNfc6qlWBRaOm
- 2mlW/vl4L1duupVPRvpWr/QUyf8As/ehn5CeCmcBu4ItZLwNS31VFLdQakep58SRZqXTSgKE8o4
- K75gL+PLdvpGlWZzwsTM/IqU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e0897e367666039a;
-	Wed, 02 Dec 2026 02:45:57 +0000
-X-Mizu-Trace-ID: e0897e367666039a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e15170ea-7eaa-4389-b2c2-f7d47af13999@linux.dev>
-Date: Wed, 2 Dec 2026 03:45:56 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796179612;
+	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=MGG4DQq7n9ckhGuKDJjpNPJ7xvti7L4M7hboBykr1Q/R3VksSB+CBntMioVq4g0UU
+	 2TANEpmWAFfEtXIjKlyBOCkNyT6I3nUgDs/0Ntc3T5AhgA9jJr9Joc6+RmhQ/wk6BO
+	 PK757s0Ii0OpDOEfk+WpGP9fDy7EpC5ck/9xVMMs=
+X-QQ-mid: zesmtpgz6t1796179595t958d8fd2
+X-QQ-Originating-IP: c0GXp+HVaj9/x2OONFKyeukqIAeJaXNW9aNS9KRh+xU=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:46:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 3746742859750206221
+EX-QQ-RecipientCnt: 11
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: shenghao-ding@ti.com,
+	kevin-lu@ti.com,
+	baojun.xu@ti.com,
+	sen@ti.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: pcm3168a: Require an exact SCKI ratio in provider mode
+Date: Wed,  2 Dec 2026 10:46:31 +0800
+Message-ID: <487FD383F47F371D+20261202024631.2659493-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,102 +75,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] platform/asus: asus-wmi: Use __free(kfree) in
- asus_wmi_evaluate_method_buf()
-To: Bartu Alev <bartualev@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
- <20261202-asus-wmi-eval-buf-v1-2-640c12d437dc@gmail.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261202-asus-wmi-eval-buf-v1-2-640c12d437dc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MpvVxjO9l39xGKnfxRTMOwtYvfnxweykotVXgCnCAF1owte6C+MpjUe9
+	+K69ARDTSDnMwMkqZFVfMD3uUCAzNNxcJyg3ZYcMTpO9Zh6MqKckQYcBseQJOhaxgvyFPI5
+	k2Z7Pg2EmGK8NsKEYM0QSSQ0nUdwx9xMvWcl0aWhIQAsTI/uUQDG+Xml9WYHlbwrfokrcdC
+	cGpASzwtRqSKAGyeCV77SqnfebYj5P86gD0qvFXHkRNMu9TEeuBAeDJwldz6gszyHULnV5c
+	Sg3/AvxqIjfhZwaXF55RBYWweWXn+V/3EhgbglZzda9mQsZyAp70fImBaM0AfarH9Xm/TzW
+	DAE8dGjilgVP3xq0AyNq/1ZVo/ugI3aWGcks5Y44kQ3MQmIhjTQ45UW4lkE6xvPoJ0K85DU
+	c3har3uHe7yg3BaDgRSmgFnnvg8Nq9oOPslQAbnLjnlSPDOdGIDZ+NpPhsuq0VvgCWU46Ei
+	BOslzTEO4nhvEK0rafBBkylubz68++Sd4U2M5eksbmiqgZpPO+uitnf4MYX8zVEaI8PrIWg
+	wWIMjOcFIzI07cNxdBrNbztfZXJeb/Di/SRSJtvCxDm9IaM1AKci/fgqOTcdjRbmTkNkExV
+	SRaV16AUKbJGCUnooIZwkd9tU9r614057dY0TKCqK2HyjTOKVP887uOukHAlgUxqhDmfT22
+	kIQ8Dx9hD2vjzsFsclsynneJHQE5gtdzVUDnIOZpw7utHbDNfpgUCMwXQ0r02Apb4dVl/Hd
+	u0QZB6zkZ19znziYB+oNsLjsWb0ywY5CfC/sU1LZiVRAehRds5WG8EgWSMD3K7aHnGFaqyo
+	0vxUfZYnuOiUVwQr+UjEBVUCBk3IaDqUFPisafH7oKsQrCzeqkx+CnaklcqdEvfDussDzWM
+	1MU28jHeySRihS0la0DTH5ZRnqY2l355IAqqKJcuEzHD3MqdiuYGLU3XQdEo9WAOsZDWRs2
+	Er6onQ+i9x/YFGTjGtyeSt87Uaa+jpu7+3xNxylw8H3qUIwCc1/aDQF7HxY2bfcNTfWJVTo
+	vPAqrPK7a87QC9S7/7Yku/hllntuKxHB4yvwKJ7ROcswDn+2Pk
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
+pcm3168a_hw_params() divides the configured system clock by the sample
+rate and uses the truncated quotient to select the hardware divider.
+For example, 12.3 MHz and 48 kHz give a quotient of 256, so the driver
+accepts the parameters and selects a divider that produces 48046.875 Hz.
 
-On 12/2/26 00:31, Bartu Alev wrote:
-> Replace the manual kfree(obj) and the out_free: goto with a __free(kfree)
-> cleanup attribute, as include/linux/cleanup.h asks not to mix goto with
-> scope-based cleanup in the same routine.
->
-> Declare the buffer right after the evaluation and before the
-> ACPI_FAILURE(status) check, so that ownership is taken on every path.
-> This also covers a leak inside ACPICA: acpi_evaluate_object() in
-> nsxfeval.c allocates return_buffer->pointer through
-> acpi_ut_initialize_buffer() and, if acpi_ut_copy_iobject_to_eobject()
-> then fails with AE_TYPE or AE_SUPPORT (utcopy.c), returns without
-> freeing it. The ACPI_FAILURE path now releases that buffer as well.
->
-> Signed-off-by: Bartu Alev <bartualev@gmail.com>
-> ---
->  drivers/platform/asus/asus-wmi.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 4f74fdfd7a0c2..015e207e840e6 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -477,11 +477,15 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  	struct acpi_buffer input = { (acpi_size) sizeof(args), &args };
->  	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
->  	acpi_status status;
-> -	union acpi_object *obj;
->  	u32 retval;
->  	int err = 0;
->  
->  	status = asus_wmi_evaluate_method_locked(method_id, &input, &output);
-> +	/*
-> +	 * Take ownership of the reply buffer right away: ACPICA may leave it
-> +	 * allocated even when reporting a failure.
-> +	 */
-> +	union acpi_object *obj __free(kfree) = output.pointer;
->  
->  	pr_debug("%s called (0x%08x) with args: 0x%08x, 0x%08x\n",
->  		__func__, method_id, arg0, arg1);
-> @@ -491,15 +495,14 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		return -EIO;
->  	}
->  
-> -	obj = (union acpi_object *)output.pointer;
-> -
+Match the system clock against the sample rate multiplied by each
+supported divider so that fractional ratios are rejected before the
+interface register is programmed.
 
-obj was assigned here, you moved it up but I can't see any reason for that,
-in fact moving it up only increase the possibility of an allocation immediately
-freed due to an error (like the return -EIO).
+Fixes: a9b17a638af5 ("ASoC: pcm3168a: Add driver for pcm3168a codec")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+---
+ sound/soc/codecs/pcm3168a.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Move the obj __free line here.
+diff --git a/sound/soc/codecs/pcm3168a.c b/sound/soc/codecs/pcm3168a.c
+index 11fd948ecd27..8049daa3a876 100644
+--- a/sound/soc/codecs/pcm3168a.c
++++ b/sound/soc/codecs/pcm3168a.c
+@@ -441,7 +441,7 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
+ 	struct pcm3168a_io_params *io_params = &pcm3168a->io_params[dai->id];
+ 	bool provider_mode, tdm_mode;
+ 	unsigned int format;
+-	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, ratio, tdm_slots;
++	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, tdm_slots;
+ 	int i, num_scki_ratios, slot_width;
+ 
+ 	if (dai->id == PCM3168A_DAI_DAC) {
+@@ -461,10 +461,10 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
+ 	provider_mode = io_params->provider_mode;
+ 
+ 	if (provider_mode) {
+-		ratio = pcm3168a->sysclk / params_rate(params);
++		unsigned int rate = params_rate(params);
+ 
+ 		for (i = 0; i < num_scki_ratios; i++) {
+-			if (pcm3168a_scki_ratios[i] == ratio)
++			if (pcm3168a->sysclk == pcm3168a_scki_ratios[i] * rate)
+ 				break;
+ 		}
+ 
+-- 
+2.50.1
 
->  	/*
->  	 * acpi_evaluate_object() reports AE_OK with a NULL buffer when the
->  	 * method returned no object at all.
->  	 */
->  	if (!obj) {
-> -		err = -ENODATA;
-> -		goto out_free;
-> +		pr_debug("%s, (0x%08x), arg 0x%08x failed: %d\n",
-> +			 __func__, method_id, arg0, -ENODATA);
-> +		return -ENODATA;
->  	}
->  
->  	switch (obj->type) {
-> @@ -533,9 +536,6 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		break;
->  	}
->  
-> -out_free:
-> -	kfree(obj);
-> -
-
-Yeah... I think that this should be patch 1, but Ilpo might have
-a different opinion... At the same time 8 lines changes in two
-patches where half of the first patch gets dropped on the second
-looks like a bit of an overkill to me.
-
->  	if (err) {
->  		pr_debug("%s, (0x%08x), arg 0x%08x failed: %d\n",
->  			__func__, method_id, arg0, err);
->
