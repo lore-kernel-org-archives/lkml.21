@@ -1,59 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244197;
-	b=Zo0HiLdLckzfr4yrJhjZbd7rTVH1mDnZ335SbWR9QTzo+uIcwSEoxCyd/Zfzqr5bOKZG
-	 +EUMuEgb+LvCijGP+aVmExiOVxvCtUP5m6+3es3ceh4l3Ub+QhGPK899fTsaqNm7a2aC2
-	 R0RCjnj08AXv6BM57XqSQHxgPJoQawEgMEYkD4lxPkVbDw6qY6EaYQdtj2ozEHJa4ZVC1
-	 xnwS26l6WFUT+FkhrknVecSHjw21WTp+FHZQy5vEbnJpWtd+fmVuvPq7QiNNd9JUoSI07
-	 MtPSq8xXGAG0IF5T8d66RLld1c2ZJqdu86e6sNnaWCFiXip4HODFiDM2GdvbsVZamYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244197;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gCkypOjs44gHEC7awyJ9ozhbW++lurziF502qNevrYk=;
-	b=LCT0gvsC0Hs3tZIrCxuGtjhnBPKFFlqQcZhXvzfYJO6InrBTkY4fZqqm7Begyik25/bL
-	 WHmieuQeHIAAAp0heBqC3dRiKK6lu5fpYQk5HHObTl/kIGmY8EbdfBxCY32eT/c9UXqum
-	 0TP+0f3ZmsTrFyyN8MXptW4dZsHuhzroy19JM0pIdq4J2Vsn1E8Dw6ZS7QKBkOYRPjblP
-	 5kWTrAEn6VlLmTPn/TXfwj98LfkAhfwFDAz0kJJ+T5g/J3PmjjO86aFH+/knz4ovIfJba
-	 43V2/itlqSB/Mo8ANjzMpFm+a71bGBfi/y/OpMS0Qjdp1Jtcp0W50a39xHnGTMF36xg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IRmsEaoC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA614606A333;
-	Wed,  2 Dec 2026 20:43:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA614606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796244223;
+	b=re+ZMOCE7Lj1haC/GoZbMqVkCKSnKTaqpOfiz51t9YCeg9Yqpvnn3u2/bbGPK4bdxXlT
+	 8ueFtKiz2N3cWNfTCRYU2vcnzXBfuniueLOliYIOBuRN9YDEouSiHcVU+lwjFtLqqDTas
+	 MQUfhH5JdES4l+9zR3vo+K2dKXc8S0d4Y6rKr5oE6L9jfhcOiEJO/BMJTj9dmmLxNHB6b
+	 kWuTpkO43x7vdiX9F6KJpvYgu5n1Dl4eGZvBwocVnWXkkjK83D/Vs8V7P8M+ex6ZTIxxj
+	 VXm3EBU31KFsdQewCbb1F1bdPOdjSs85Pa49XqYAirjZ0qhXIeZwKWaQqy62pBmYvcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244223;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=;
+	b=Yj1S0/OJVSJQMPLUrGn8tNGAyzQia6h3r5DFK2EHdoXv09WOWvFaTP3oAYvdgm6GL+/9
+	 4fWIrIQJYbPcXsrnXoBEj6TUiBmX8ZwVK05FINdrbrnX3Cbka5C8pPEYEHrOlHZWwG/If
+	 qN6SIGxWtDfOjhh4SqT/jXCxZnp7wkvOQ85viueARiTxTqKhmuNuYwt01WDLqL2u/e9Ei
+	 ve/fQ4DWPPlOHMxz2CSpyBVbanHBIv8a79BYuW4NYGcGCe/1joZMN2hQPlxNxtXyeOpCl
+	 b73LYc6gTsvfkFQ8e4nvfp1KCgmdRLU+oy2pE+OYiUm9fU57y4JuqjRSTftSpKZIZCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=laiSpp36;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.8
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013008.outbound.protection.outlook.com [40.107.159.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00C8606A322;
+	Wed,  2 Dec 2026 20:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00C8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IRmsEaoC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5CC101570;
-	Wed,  2 Dec 2026 12:43:13 -0800 (PST)
-Received: from e132961.arm.com (unknown [10.57.20.171])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 174323F86F;
-	Wed,  2 Dec 2026 12:43:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796244196; bh=DiParvLXSaKdvkD59de0qBwebncOjRD+rxAnNZ6fdu0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=IRmsEaoC5uDZC1KFZ2KENzbHiSOT4nRIhC8PuBBCGJGdishV5otxcwKKtCa9wu5Fi
-	 a5+fj8Lwr4nRIdpDbImsi3uhmw+/d64CExDIsAdYW+ljh6ycerqvNmmIdiK7oZeN8h
-	 1WFg7DI+AMnyJn8bagwV5gXliMGKicGvmhhF1wgg=
-From: Rama Krishna Katta <ramakrishna.katta@arm.com>
-To: david@kernel.org,
-	osalvador@suse.de,
-	shuah@kernel.org
-Cc: linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Annam Sai Manisha <Annam.SaiManisha@arm.com>
-Subject: [PATCH v2] selftests/mm: improve memory hotplug test reliability
-Date: Wed,  2 Dec 2026 20:43:03 +0000
-Message-Id: <20261202204303.2777765-1-ramakrishna.katta@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=laiSpp36
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g9D2jgrUod+xlmlt9W75920lSyKTZiGv7c8xaUtOVPmF5lCEu2ttK1hya9CPwzbzmJVKa14MWKp4Orzl1vHP2qfUU8ew0LWrXc4d94V2ykrSj6xw/cWmZyChLAUUIxsRyl22YsaqPGwIMU0kOiW/MYt/BXgdrDYD4ouo75K2GRjB/u6q8Fjv0taDQRBGdsH5LgEx169cveoaYL4r+CiIKcyW9q8nGTNdVUJUTHkgR/dn7CpEV/IFalX29CsQ7wLCjsZhxOoT7Yt4S9X0Gv1llAghNkwP3Y3PbNmgG3YkdZjqhUQ9lE3+anU0aVVMHha8Wrp9opRC3QCuhvygh5sXsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=;
+ b=BqtfPKyA2eYD0ykRap2Ktzlp3ZApkW8zyq3x3NXqcKSCdYK9RUlrn2jJBRPtAuGwP0BX1KS3YQWYB/RVdiUFKh7m+gM4MI/cxjewB/iPK5DG4u8dyEENHZwyLpaCfC5MrmbEP/hDL1xCDciKR1z+JUvUzKDwryyUAVDRgc34qtBwunHXiGdUejRHx5eGln1tu6ryviITl4aHn21szTqcrFn265NVepHDrxRP7ctq7z/lb2wqEjDSXtW23kB02j34esC9KIVJh4to9oL8rvZC6mRVhJiQm8yuQG8Fsc5NL7XYaKABvrY+TUlu4Kcg+jC0AIajoc+4tFAoQUn/ScLWeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=;
+ b=laiSpp36jWhc/Fxn0GSCM8H/mtAVjoRhwTxH0uLh9BbSrKKCAn6LfnW2+VgJoZ6uQZkvc3GJrbWgPyw7AOzJrh5oBK4NSDSouc5PLk45VmlGW1lhGVx0DHYItwCO1iFkqrYysNK/sulg8dh++DQwqnbdxr1egPB2co1Xu4u13rJ3mEXs4fJVbXwk6rrOSvWuvR73w0rFnKmzoR9Xo5B2WszZmlDeyaj8RWwdV8XTu0wZIpYumnwvpGEFikPCogyDFvjfXzfsz1ZwGVZlOXEjVTQi1Ke3d3+lZs+ukVy4Q7e7N3z7U54m4LN/h4j12o3ITfRhqEt0ybfrj5L5ObfAmg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10284.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
+ 2026 20:43:37 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:43:37 +0000
+Date: Wed, 2 Dec 2026 14:43:28 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 02/28] dt-bindings: dma: brcm,bcm2835-dma: Document
+ the flags of the DREQ cell
+Message-ID: <axCC8IA5o39w1Xej@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-3-andrea.porta@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122236.4976-3-andrea.porta@suse.com>
+X-ClientProxiedBy: CPAP307CA0012.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,703 +109,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10284:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fa20f62b-f3f9-4708-a6df-5a82a2d238fb
+request-id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Office365-Filtering-Correlation-Id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|376014|1800799024|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261021123027099003|261028144727099003|261021135927099003|261026121527099003|261022105027099003|261026140227099003|261022113327099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	J7ywJNsrzWUtapGNodHr0MhvHRkTaFyYF6WFXa0XpQhQG5+G6u3JZlV4/l9dCXt22hy7RfPcvBfxFs/3SlRktNCC4GuwEbOIA4uYSyYgkn4vsDC+TslMh/MvBxfiDM8m5psKFI2RkGhGEmtLTw0tb1SGLYkx78uRd6ynjc2vftKPNtosdVa9axEzEoo5Fjs+/7jFjaevBs9QgBx1wKiTLFD0DyA1M/kn2z0rmsdx9vSwqYPSJ5jXg9/ru8tU6UU/A2WxjCgdQWiPNHyyR4L0X90XMBfH7wRfra8cDAhOqvekxxEvMPaD6qqmE0YysOIFJl3dpDJ+vqlzON9yQvXsWrVrJoVLR7D5sWlH1MRmeeoWR6RLhbyjAWfUM8cOIXxNx0C/pQdVueC25KCAHXHgYZ6vtvi61UT0Phb5u5zkvfTcBDE65g3ZuyKuOU7hE2a+2jRObwY178+z3ozTD0Ww9Wrxk5O/6FelR1GzMe6KfczAaKT4URhaZWJvyJLl3sOtqKtCMVUG3EbZyQU83JROPY4vMgsEwCyPRjXsUq+j5wHeJsMbQ8dIx4L5qJfkr0LZEHQs9NJOQ6PKAgc3ULoyxjVQPcd6SS5fi52eCw3z6CxIB/vjHCWcPhQ+JkOqHxsPRT9WrJ+SGYNL4IcjVpIk26ZOwju6r1vuVcgRC4AL0VE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(376014)(1800799024)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261021123027099003)(261028144727099003)(261021135927099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?3YXN9ip3HsEYxOZhwZ6vBAmKMV785Pw15i0+BKf+ec0vd5dEy+bVQbU7Wnkf?=
+ =?us-ascii?Q?+iiAve/DS0CApqIYrzMQrg5khRhs//ch9+7R5FR5Q62J/pPBMjCAmFteBwbZ?=
+ =?us-ascii?Q?s6XB0JXvvVEJvVGk7cRP0f4Yyfce+C6hf+i+g+R8nAf1pMhQ3h1vzzWGpStm?=
+ =?us-ascii?Q?G7Za2dwXmAK1ftTNX6wkveABv1j2dRBbWHdksOpgoMKXwPHKtEtJEATCjWQP?=
+ =?us-ascii?Q?QERbpUZPjHok8yYjQ1y15pe1p0ibABO8cgoiPcSSj6Cn+qPYoxRwcFxOej7D?=
+ =?us-ascii?Q?i+95Fg/0nTai/PwN3dwofmwx6XVZ1jWE6Tms+xgDmzQ3BVZnY0KgH8ZL5D2D?=
+ =?us-ascii?Q?69tz4ETnsM927/e/bLQiL3T/Epj1B2G5DMoqm4MjZ0QBPlarzsutqWei6Pvt?=
+ =?us-ascii?Q?UnQYhWN3yHWfAnMGOSRmU7ENLxQpczG1z8L8j6oJ62WrwNBBJC6AdvDAr3iP?=
+ =?us-ascii?Q?n+cfF1UH9Q/ofSeYs14pe+Qnv/wXKaBwFD8lAi6lj6XWtqxpbazkzFH4XI+n?=
+ =?us-ascii?Q?cX1fseuBAJyI5rgUEwCQOxM9TfnQh88kdErEMnKhr8+RJSsVUW9aLXsxZEOH?=
+ =?us-ascii?Q?qU4otYJdIUfgG/hbCNJ1iNRoecofXMUaaXPlxjjZQOCiXO9zGlHr2z5ElFam?=
+ =?us-ascii?Q?pAp4qa8f8LPcsLI3ZJrOXn31eYAp2mlQ/BICipYTEPs7jZ1ZXtxwYdpY4Wbh?=
+ =?us-ascii?Q?IijXUpLT0EEPz2G6qrkC5iudOidurg9vXjJbeTH0/AE0gxQ8YqloSXf6LMmw?=
+ =?us-ascii?Q?H65A+QDmuCEeqHFiuPoDn0tuKL9l6xF16eQFy0zsXLj7UdRBoh5oClD7tEZe?=
+ =?us-ascii?Q?zdHMzmc9cn9GfmqNCew0f1CL1PPUmHRmM3Fqx5fxfTEvQ/dVGulcibmnG+mA?=
+ =?us-ascii?Q?4KxW3N5d4jEFou7yo1LFsYCJ/s22DLYxvoP9YAtgwmpKwvwcMiDf5I3fVCm7?=
+ =?us-ascii?Q?/9371FnG7NODgFDq2D9JN4Wpu6Mc+F6xCuIZo49O/Q/BTdp77lmgveatW+WT?=
+ =?us-ascii?Q?tUbJGuRAPuMTJI/3BY0xuntJbN3nj49/kLuox+xaWVV6NvMawEbS68p+Al5P?=
+ =?us-ascii?Q?1E0s5k8Fl1gK05bY24Fb7wpsAT2WRbsCCz9CSW3PAHXpqf+2U7z+WSjr+fAH?=
+ =?us-ascii?Q?lTGJInrkTi26BQi2iyNnqEjIdNwwySSxXtrlv7zVs7dMOH563ROtrHjCq0GN?=
+ =?us-ascii?Q?xNn8ZEvGdetANc2i6rH5MG2+EKGDBYtjyKcfp3sjz6ECP0Gjq+hXzE2GYCXT?=
+ =?us-ascii?Q?Y5nV4Ap/GDMmrqq9SaJU32JPy2XXcSGz70ckVVIQjqOQUfvceYG+Trafmg9e?=
+ =?us-ascii?Q?eA//wCi0iE4qB8sFnLs+azIX0xCbQeqdb47z9xoHD6icSNocqMVdnE9SmcCA?=
+ =?us-ascii?Q?srup7A58IcRyxY3Ejek975Hc4P7KL2tnTgkSAoNDJDUJi/vCZT5rnPR5qsrb?=
+ =?us-ascii?Q?kW+z+gqWobI8wiSuGu4oIPR8enStJ0Yu23kRCGeyP7Pk7gcLxFuER7sNdbrn?=
+ =?us-ascii?Q?t3nOImOlBMzWJzcwCvCRv/rEyT/+GeuJn3DdBxMSIjE2Wz5cP5ijs4HGgFg2?=
+ =?us-ascii?Q?FW3v9WR+52eDxJNC9ItXzCn10Tqw/LhQ0TU+qDQKTaA9iFRDYi7tqctwiKTV?=
+ =?us-ascii?Q?TTXmDXJYPuZ+Z+ch+HpWSJiAx4+npBAQ/JfvAxaSfJNGg3j9rukzB0OFcYPK?=
+ =?us-ascii?Q?Dy+daDs7zSpy07G37ktQZzxX8iuov6mhljSb0EnrY1GD1KjV2JhkKns+hadw?=
+ =?us-ascii?Q?GCVtOR+kLH69NwOWSV9XJW8eQ34sEi8W9o/xyeJORaHGDbScDpW7?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:43:37.8083
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eMKUhT3rNr0YCi+CFtunhOdF+1/yS58W1cGWwSce1MDippPN5qb1YojU9tnr+bzMoMBHt2y4KnkD8mqAq3NnnIr4wKD0H98vbytDVI3YYft8iZKLqOM2LXDts8CwB8tG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10284
 
-The removable sysfs attribute does not guarantee that a memory block
-can be offlined. The memory hotplug selftest can therefore select
-blocks that contain unmovable allocations and fail during setup.
+On Fri, Nov 27, 2026 at 01:21:52PM +0100, Andrea della Porta wrote:
+> The single specifier cell is not limited to the DREQ number: the upper
+> bits carry per-channel flags (AXI priorities, wide accesses, burst and
+> write-response handling), which the downstream Raspberry Pi device trees
+> have been using for years and which the driver is going to support.
+>
+> Document the meaning of those bits and add a header defining them, so
+> that device trees do not need to open code them.
+>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
 
-Convert the test to KTAP and select up to four blocks by preferring
-offline blocks and trying to offline up to eight online blocks. Limit
-each offlining attempt to ten seconds, with a two-second grace period,
-and skip if discovery cannot select a block. Give the kselftest runner
-360 seconds for discovery, testing and cleanup.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Record each block's state and zone before changing it. Restore the
-original state and verify the exact zone for originally online blocks.
-Register cleanup before discovery so it can restore blocks even if the
-test is interrupted during selection.
-
-Check notifier setup before exercising injected failures. Keep any
-pre-existing notifier module in place and report failures to release
-the test's module or restore memory as a KTAP failure.
-
-Register the script as a regular kselftest program and make
-run_full_test an alias for the standard runner.
-
-Validation on arm64:
-
-  TAP version 13
-  # Selecting up to 4 memory blocks
-  1..0 # SKIP unable to select an offline memory block
-
-In a diagnostic run, all eight offlining probes (memory4100 through
-memory4107) returned EIO. The test exited with status 4 before running
-the notifier and restoration cases.
-
-Reported-by: Annam Sai Manisha <Annam.SaiManisha@arm.com>
-Signed-off-by: Rama Krishna Katta <ramakrishna.katta@arm.com>
----
-Changes in v2:
-- Register cleanup before discovery and record state before offlining.
-- Restore and verify the original memory zone as well as online state.
-- Cap discovery at eight offlining attempts, allow a two-second kill
-  grace period and set the runner timeout to 360 seconds.
-- Check notifier setup, preserve pre-existing modules and report cleanup
-  failures in the KTAP results.
-- Find modprobe through PATH and distinguish offlining timeouts and
-  command failures from rejected sysfs writes.
-- Stage the KTAP helper for out-of-tree kselftest builds.
-
- .../testing/selftests/memory-hotplug/Makefile |  10 +-
- .../memory-hotplug/mem-on-off-test.sh         | 531 ++++++++++--------
- .../testing/selftests/memory-hotplug/settings |   1 +
- 3 files changed, 304 insertions(+), 238 deletions(-)
- create mode 100644 tools/testing/selftests/memory-hotplug/settings
-
-diff --git a/tools/testing/selftests/memory-hotplug/Makefile b/tools/testing/selftests/memory-hotplug/Makefile
-index e0a625e..078cb59 100644
---- a/tools/testing/selftests/memory-hotplug/Makefile
-+++ b/tools/testing/selftests/memory-hotplug/Makefile
-@@ -1,11 +1,9 @@
- # SPDX-License-Identifier: GPL-2.0
--all:
--
--include ../lib.mk
- 
- TEST_PROGS := mem-on-off-test.sh
-+TEST_INCLUDES := ../kselftest/ktap_helpers.sh
- 
--run_full_test:
--	@/bin/bash ./mem-on-off-test.sh -r 10 && echo "memory-hotplug selftests: [PASS]" || echo "memory-hotplug selftests: [FAIL]"
-+include ../lib.mk
- 
--clean:
-+.PHONY: run_full_test
-+run_full_test: run_tests
-diff --git a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh b/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
-index 611be86..654a981 100755
---- a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
-+++ b/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
-@@ -1,312 +1,379 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
- 
--SYSFS=
-+KSELFTEST_KTAP_HELPERS="$(dirname "$(realpath "$0")")/../kselftest/ktap_helpers.sh"
-+source "$KSELFTEST_KTAP_HELPERS" || exit 1
- 
--# Kselftest framework requirement - SKIP code is 4.
--ksft_skip=4
-+SYSFS=
-+MODPROBE=
-+NOTIFIER_ERR_INJECT_DIR=
-+NOTIFIER_MODULE=memory-notifier-error-inject
-+ERR_INJECT_ERRNO=-12
-+MAX_BLOCKS=4
-+MAX_OFFLINE_ATTEMPTS=8
-+
-+module_loaded=0
-+loading_module=0
-+signal_status=0
-+injected_action=
-+declare -A initial_state initial_zone
-+test_memory=()
- 
- prerequisite()
- {
--	msg="skip all tests:"
-+	if [ "$UID" -ne 0 ]; then
-+		ktap_skip_all "must be run as root"
-+		exit "$KSFT_SKIP"
-+	fi
- 
--	if [ $UID != 0 ]; then
--		echo $msg must be run as root >&2
--		exit $ksft_skip
-+	SYSFS=$(findmnt -n -f -t sysfs -o TARGET)
-+	if [ ! -d "$SYSFS/devices/system/memory" ]; then
-+		ktap_skip_all "memory hotplug sysfs is not available"
-+		exit "$KSFT_SKIP"
- 	fi
-+	if ! command -v timeout >/dev/null; then
-+		ktap_skip_all "timeout is required"
-+		exit "$KSFT_SKIP"
-+	fi
-+	MODPROBE=$(command -v modprobe)
-+}
- 
--	SYSFS=`mount -t sysfs | head -1 | awk '{ print $3 }'`
-+prepare_error_inject()
-+{
-+	local debugfs action
- 
--	if [ ! -d "$SYSFS" ]; then
--		echo $msg sysfs is not mounted >&2
--		exit $ksft_skip
-+	debugfs=$(findmnt -n -f -t debugfs -O rw -o TARGET)
-+	if [ ! -d "$debugfs" ]; then
-+		ktap_print_msg "writable debugfs is not mounted"
-+		return 1
- 	fi
- 
--	if ! ls $SYSFS/devices/system/memory/memory* > /dev/null 2>&1; then
--		echo $msg memory hotplug is not supported >&2
--		exit $ksft_skip
-+	NOTIFIER_ERR_INJECT_DIR=$debugfs/notifier-error-inject/memory
-+	if [ -d "$NOTIFIER_ERR_INJECT_DIR" ] ||
-+	   [ -d "$SYSFS/module/memory_notifier_error_inject" ]; then
-+		ktap_print_msg "$NOTIFIER_MODULE is already present"
-+		return 1
- 	fi
- 
--	if ! grep -q 1 $SYSFS/devices/system/memory/memory*/removable; then
--		echo $msg no hot-pluggable memory >&2
--		exit $ksft_skip
-+	if [ -z "$MODPROBE" ]; then
-+		ktap_print_msg "modprobe is not available"
-+		return 1
- 	fi
--}
- 
--#
--# list all hot-pluggable memory
--#
--hotpluggable_memory()
--{
--	local state=${1:-.\*}
-+	# Defer a signal until the result of modprobe is recorded.
-+	loading_module=1
-+	if "$MODPROBE" -q --first-time "$NOTIFIER_MODULE" priority=0; then
-+		module_loaded=1
-+	fi
-+	loading_module=0
-+	if [ "$signal_status" -ne 0 ]; then
-+		exit "$signal_status"
-+	fi
-+	if [ "$module_loaded" -eq 0 ]; then
-+		ktap_print_msg "could not load $NOTIFIER_MODULE"
-+		return 1
-+	fi
- 
--	for memory in $SYSFS/devices/system/memory/memory*; do
--		if grep -q 1 $memory/removable &&
--		   grep -q $state $memory/state; then
--			echo ${memory##/*/memory}
-+	for action in MEM_GOING_OFFLINE MEM_GOING_ONLINE; do
-+		if [ ! -w "$NOTIFIER_ERR_INJECT_DIR/actions/$action/error" ]; then
-+			ktap_print_msg "$action error injection is unavailable"
-+			return 1
- 		fi
- 	done
- }
- 
--hotpluggable_offline_memory()
-+set_injection()
- {
--	hotpluggable_memory offline
-+	local action=$1
-+	local error=$2
-+
-+	# Keep track of the action even if the write fails or is interrupted.
-+	injected_action=$action
-+	if ! printf '%s\n' "$error" > "$NOTIFIER_ERR_INJECT_DIR/actions/$action/error"; then
-+		ktap_print_msg "Could not set $action injection to $error"
-+		return 1
-+	fi
-+	if [ "$error" -eq 0 ]; then
-+		injected_action=
-+	fi
- }
- 
--hotpluggable_online_memory()
-+clear_injection()
- {
--	hotpluggable_memory online
-+	[ -z "$injected_action" ] || set_injection "$injected_action" 0
- }
- 
--memory_is_online()
-+memory_state_is()
- {
--	grep -q online $SYSFS/devices/system/memory/memory$1/state
-+	grep -qx "$2" "$SYSFS/devices/system/memory/memory$1/state"
- }
- 
--memory_is_offline()
-+memory_zone_is()
- {
--	grep -q offline $SYSFS/devices/system/memory/memory$1/state
-+	grep -Fxq -- "$2" "$SYSFS/devices/system/memory/memory$1/valid_zones"
- }
- 
- online_memory()
- {
--	echo online > $SYSFS/devices/system/memory/memory$1/state
-+	echo "online_$2" > "$SYSFS/devices/system/memory/memory$1/state"
- }
- 
- offline_memory()
- {
--	echo offline > $SYSFS/devices/system/memory/memory$1/state
-+	timeout --foreground -k 2s 10s sh -c 'echo offline > "$1"' sh \
-+		"$SYSFS/devices/system/memory/memory$1/state"
- }
- 
--online_memory_expect_success()
-+online_memory_blocks()
- {
--	local memory=$1
-+	local type=$1 expected_ret=$2 block actual_ret ret=0
- 
--	if ! online_memory $memory; then
--		echo $FUNCNAME $memory: unexpected fail >&2
--		return 1
--	elif ! memory_is_online $memory; then
--		echo $FUNCNAME $memory: unexpected offline >&2
--		return 1
--	fi
--	return 0
-+	for block in "${test_memory[@]}"; do
-+		if ! memory_state_is "$block" offline; then
-+			ktap_print_msg "memory$block must be offline before onlining"
-+			ret=1
-+			continue
-+		fi
-+		online_memory "$block" "$type" 2>/dev/null
-+		actual_ret=$?
-+		if [ "$actual_ret" -ne "$expected_ret" ]; then
-+			ktap_print_msg "Onlining memory$block as $type returned $actual_ret," \
-+				"expected $expected_ret"
-+			ret=1
-+		elif [ "$expected_ret" -eq 0 ]; then
-+			if ! memory_state_is "$block" online ||
-+			   ! memory_zone_is "$block" Movable; then
-+				ktap_print_msg "memory$block did not come online in ZONE_MOVABLE"
-+				ret=1
-+			fi
-+		elif ! memory_state_is "$block" offline; then
-+			ktap_print_msg "memory$block did not stay offline"
-+			ret=1
-+		fi
-+	done
-+	return "$ret"
- }
- 
--online_memory_expect_fail()
-+offline_memory_blocks()
- {
--	local memory=$1
--
--	if online_memory $memory 2> /dev/null; then
--		echo $FUNCNAME $memory: unexpected success >&2
--		return 1
--	elif ! memory_is_offline $memory; then
--		echo $FUNCNAME $memory: unexpected online >&2
--		return 1
--	fi
--	return 0
-+	local expected_ret=$1 block actual_ret ret=0
-+	local expected_state=offline
-+
-+	[ "$expected_ret" -eq 0 ] || expected_state=online
-+	for block in "${test_memory[@]}"; do
-+		if ! memory_state_is "$block" online; then
-+			ktap_print_msg "memory$block must be online before offlining"
-+			ret=1
-+			continue
-+		fi
-+		offline_memory "$block" 2>/dev/null
-+		actual_ret=$?
-+		if [ "$actual_ret" -eq 124 ]; then
-+			ktap_print_msg "Offlining memory$block timed out ($actual_ret)"
-+			ret=1
-+		elif [ "$actual_ret" -ge 128 ]; then
-+			ktap_print_msg "Offlining memory$block was interrupted or killed ($actual_ret)"
-+			ret=1
-+		elif [ "$actual_ret" -ge 125 ]; then
-+			ktap_print_msg "Could not run offlining for memory$block ($actual_ret)"
-+			ret=1
-+		elif [ "$actual_ret" -ne "$expected_ret" ]; then
-+			ktap_print_msg "Offlining memory$block returned $actual_ret," \
-+				"expected $expected_ret"
-+			ret=1
-+		elif ! memory_state_is "$block" "$expected_state"; then
-+			ktap_print_msg "memory$block should be $expected_state"
-+			ret=1
-+		fi
-+	done
-+	return "$ret"
- }
- 
--offline_memory_expect_success()
-+find_test_memory_blocks()
- {
--	local memory=$1
-+	local -a candidates=()
-+	local path block state zone target attempts=0
- 
--	if ! offline_memory $memory; then
--		echo $FUNCNAME $memory: unexpected fail >&2
--		return 1
--	elif ! memory_is_offline $memory; then
--		echo $FUNCNAME $memory: unexpected offline >&2
--		return 1
--	fi
-+	for path in "$SYSFS"/devices/system/memory/memory[0-9]*; do
-+		block=${path##*/memory}
-+		[[ "$block" =~ ^[0-9]+$ ]] && [ -r "$path/valid_zones" ] || continue
-+		candidates+=("$path")
-+	done
-+	target=$(((${#candidates[@]} + 1) / 2))
-+	[ "$target" -le "$MAX_BLOCKS" ] || target=$MAX_BLOCKS
-+	ktap_print_msg "Selecting up to $target memory blocks"
-+
-+	for path in "${candidates[@]}"; do
-+		[ "${#test_memory[@]}" -lt "$target" ] || break
-+		read -r state < "$path/state" || continue
-+		[ "$state" = offline ] || continue
-+		block=${path##*/memory}
-+		initial_state[$block]=offline
-+		test_memory+=("$block")
-+	done
-+
-+	for path in "${candidates[@]}"; do
-+		[ "${#test_memory[@]}" -lt "$target" ] || break
-+		[ "$attempts" -lt "$MAX_OFFLINE_ATTEMPTS" ] || break
-+		read -r state < "$path/state" || continue
-+		[ "$state" = online ] || continue
-+		IFS= read -r zone < "$path/valid_zones" || continue
-+		case "$zone" in
-+		DMA|DMA32|Normal|Movable) ;;
-+		*) continue ;;
-+		esac
-+		block=${path##*/memory}
-+		[ -z "${initial_state[$block]}" ] || continue
-+		# The write can change state even if the command reports failure.
-+		initial_zone[$block]=$zone
-+		initial_state[$block]=online
-+		attempts=$((attempts + 1))
-+		if offline_memory "$block" 2>/dev/null &&
-+		   memory_state_is "$block" offline; then
-+			test_memory+=("$block")
-+		elif memory_state_is "$block" online &&
-+		     memory_zone_is "$block" "$zone"; then
-+			unset 'initial_state[$block]' 'initial_zone[$block]'
-+		else
-+			ktap_print_msg "Unexpected state or zone after offlining memory$block"
-+			return 1
-+		fi
-+	done
- 	return 0
- }
- 
--offline_memory_expect_fail()
-+restore_memory_block()
- {
--	local memory=$1
-+	local block=$1 type=kernel zone=${initial_zone[$1]}
- 
--	if offline_memory $memory 2> /dev/null; then
--		echo $FUNCNAME $memory: unexpected success >&2
--		return 1
--	elif ! memory_is_online $memory; then
--		echo $FUNCNAME $memory: unexpected offline >&2
--		return 1
-+	if [ "${initial_state[$block]}" = offline ]; then
-+		memory_state_is "$block" offline ||
-+			offline_memory "$block" || return 1
-+		memory_state_is "$block" offline
-+		return
- 	fi
--	return 0
--}
- 
--online_all_offline_memory()
--{
--	for memory in `hotpluggable_offline_memory`; do
--		if ! online_memory_expect_success $memory; then
--			retval=1
--		fi
--	done
-+	if memory_state_is "$block" online; then
-+		memory_zone_is "$block" "$zone" && return 0
-+		offline_memory "$block" || return 1
-+	fi
-+	memory_state_is "$block" offline || return 1
-+	# online_kernel selects a kernel zone; verify the exact original zone.
-+	[ "$zone" != Movable ] || type=movable
-+	online_memory "$block" "$type" || return 1
-+	memory_state_is "$block" online && memory_zone_is "$block" "$zone"
- }
- 
--error=-12
--priority=0
--# Run with default of ratio=2 for Kselftest run
--ratio=2
--retval=0
--
--while getopts e:hp:r: opt; do
--	case $opt in
--	e)
--		error=$OPTARG
--		;;
--	h)
--		echo "Usage $0 [ -e errno ] [ -p notifier-priority ] [ -r percent-of-memory-to-offline ]"
--		exit
--		;;
--	p)
--		priority=$OPTARG
--		;;
--	r)
--		ratio=$OPTARG
--		if [ "$ratio" -gt 100 ] || [ "$ratio" -lt 0 ]; then
--			echo "The percentage should be an integer within 0~100 range"
--			exit 1
--		fi
--		;;
--	esac
--done
--
--if ! [ "$error" -ge -4095 -a "$error" -lt 0 ]; then
--	echo "error code must be -4095 <= errno < 0" >&2
--	exit 1
--fi
--
--prerequisite
--
--echo "Test scope: $ratio% hotplug memory"
--
--#
--# Online all hot-pluggable memory
--#
--hotpluggable_num=`hotpluggable_offline_memory | wc -l`
--echo -e "\t online all hot-pluggable memory in offline state:"
--if [ "$hotpluggable_num" -gt 0 ]; then
--	for memory in `hotpluggable_offline_memory`; do
--		echo "offline->online memory$memory"
--		if ! online_memory_expect_success $memory; then
--			retval=1
--		fi
--	done
--else
--	echo -e "\t\t SKIPPED - no hot-pluggable memory in offline state"
--fi
-+cleanup()
-+{
-+	local block ret=0
- 
--#
--# Offline $ratio percent of hot-pluggable memory
--#
--hotpluggable_num=`hotpluggable_online_memory | wc -l`
--target=`echo "a=$hotpluggable_num*$ratio; if ( a%100 ) a/100+1 else a/100" | bc`
--echo -e "\t offline $ratio% hot-pluggable memory in online state"
--echo -e "\t trying to offline $target out of $hotpluggable_num memory block(s):"
--for memory in `hotpluggable_online_memory`; do
--	if [ "$target" -gt 0 ]; then
--		echo "online->offline memory$memory"
--		if offline_memory_expect_success $memory &>/dev/null; then
--			target=$(($target - 1))
--			echo "-> Success"
-+	if [ "$module_loaded" -eq 1 ]; then
-+		clear_injection || ret=1
-+		if "$MODPROBE" -q -r "$NOTIFIER_MODULE"; then
-+			module_loaded=0
-+			injected_action=
- 		else
--			echo "-> Failure"
-+			ktap_print_msg "Could not unload $NOTIFIER_MODULE"
-+			ret=1
- 		fi
- 	fi
--done
--if [ "$target" -gt 0 ]; then
--	retval=1
--	echo -e "\t\t FAILED - unable to offline some memory blocks, device busy?"
--fi
--
--#
--# Online all hot-pluggable memory again
--#
--hotpluggable_num=`hotpluggable_offline_memory | wc -l`
--echo -e "\t online all hot-pluggable memory in offline state:"
--if [ "$hotpluggable_num" -gt 0 ]; then
--	for memory in `hotpluggable_offline_memory`; do
--		echo "offline->online memory$memory"
--		if ! online_memory_expect_success $memory; then
--			retval=1
-+	for block in "${!initial_state[@]}"; do
-+		if restore_memory_block "$block"; then
-+			unset 'initial_state[$block]' 'initial_zone[$block]'
-+		else
-+			ktap_print_msg "Could not restore memory$block to" \
-+				"${initial_state[$block]} ${initial_zone[$block]}"
-+			ret=1
- 		fi
- 	done
--else
--	echo -e "\t\t SKIPPED - no hot-pluggable memory in offline state"
--fi
--
--#
--# Test with memory notifier error injection
--#
--
--DEBUGFS=`mount -t debugfs | head -1 | awk '{ print $3 }'`
--NOTIFIER_ERR_INJECT_DIR=$DEBUGFS/notifier-error-inject/memory
-+	return "$ret"
-+}
- 
--prerequisite_extra()
-+cleanup_on_exit()
- {
--	msg="skip extra tests:"
-+	local status=$?
- 
--	/sbin/modprobe -q -r memory-notifier-error-inject
--	/sbin/modprobe -q memory-notifier-error-inject priority=$priority
-+	trap - EXIT
-+	trap ':' HUP INT TERM
-+	cleanup || status=1
-+	exit "$status"
-+}
- 
--	if [ ! -d "$DEBUGFS" ]; then
--		echo $msg debugfs is not mounted >&2
--		exit $retval
-+handle_signal()
-+{
-+	signal_status=$1
-+	if [ "$loading_module" -eq 0 ]; then
-+		exit "$signal_status"
- 	fi
-+}
- 
--	if [ ! -d $NOTIFIER_ERR_INJECT_DIR ]; then
--		echo $msg memory-notifier-error-inject module is not available >&2
--		exit $retval
--	fi
-+test_offline_injection()
-+{
-+	online_memory_blocks movable 0 &&
-+		set_injection MEM_GOING_OFFLINE "$ERR_INJECT_ERRNO" &&
-+		offline_memory_blocks 1
- }
- 
--echo -e "\t Test with memory notifier error injection"
--prerequisite_extra
-+offline_after_injection()
-+{
-+	clear_injection && offline_memory_blocks 0
-+}
- 
--#
--# Offline $ratio percent of hot-pluggable memory
--#
--echo 0 > $NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_OFFLINE/error
--for memory in `hotpluggable_online_memory`; do
--	if [ $((RANDOM % 100)) -lt $ratio ]; then
--		offline_memory_expect_success $memory &>/dev/null
--	fi
--done
--
--#
--# Test memory hot-add error handling (offline => online)
--#
--echo $error > $NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_ONLINE/error
--for memory in `hotpluggable_offline_memory`; do
--	if ! online_memory_expect_fail $memory; then
--		retval=1
--	fi
--done
--
--#
--# Online all hot-pluggable memory
--#
--echo 0 > $NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_ONLINE/error
--online_all_offline_memory
--
--#
--# Test memory hot-remove error handling (online => offline)
--#
--echo $error > $NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_OFFLINE/error
--for memory in `hotpluggable_online_memory`; do
--	if [ $((RANDOM % 100)) -lt $ratio ]; then
--		if ! offline_memory_expect_fail $memory; then
--			retval=1
-+run_notifier_tests()
-+{
-+	local offline_test="Offline memory after error injection"
-+	local kernel_test="Reject onlining to a kernel zone"
-+	local movable_test="Reject onlining to ZONE_MOVABLE"
-+
-+	ktap_test_result "Reject offlining with error injection" \
-+		test_offline_injection
-+	if offline_after_injection; then
-+		ktap_test_pass "$offline_test"
-+		if set_injection MEM_GOING_ONLINE "$ERR_INJECT_ERRNO"; then
-+			ktap_test_result "$kernel_test" online_memory_blocks kernel 1
-+			ktap_test_result "$movable_test" online_memory_blocks movable 1
-+		else
-+			ktap_test_fail "$kernel_test (could not enable error injection)"
-+			ktap_test_skip "$movable_test"
- 		fi
-+	else
-+		ktap_test_fail "$offline_test"
-+		ktap_test_skip "$kernel_test"
-+		ktap_test_skip "$movable_test"
- 	fi
--done
-+}
- 
--echo 0 > $NOTIFIER_ERR_INJECT_DIR/actions/MEM_GOING_OFFLINE/error
--/sbin/modprobe -q -r memory-notifier-error-inject
-+ktap_print_header
-+prerequisite
-+trap cleanup_on_exit EXIT
-+trap 'handle_signal 129' HUP
-+trap 'handle_signal 130' INT
-+trap 'handle_signal 143' TERM
-+
-+if ! find_test_memory_blocks; then
-+	ktap_set_plan 2
-+	ktap_test_fail "Select memory blocks"
-+elif [ "${#test_memory[@]}" -eq 0 ]; then
-+	ktap_skip_all "unable to select an offline memory block"
-+	exit "$KSFT_SKIP"
-+else
-+	if prepare_error_inject; then
-+		notifier_tests=1
-+		ktap_set_plan 7
-+	else
-+		notifier_tests=0
-+		ktap_set_plan 3
-+	fi
- 
--#
--# Restore memory before exit
--#
--online_all_offline_memory
-+	ktap_print_msg "Test scope: ${#test_memory[@]} memory block(s)"
-+	ktap_test_result "Online memory to ZONE_MOVABLE" \
-+		online_memory_blocks movable 0
-+	ktap_test_result "Offline memory" offline_memory_blocks 0
-+	if [ "$notifier_tests" -eq 1 ]; then
-+		run_notifier_tests
-+	fi
-+fi
- 
--exit $retval
-+ktap_test_result "Restore memory state and release notifier" cleanup
-+ktap_finished
-diff --git a/tools/testing/selftests/memory-hotplug/settings b/tools/testing/selftests/memory-hotplug/settings
-new file mode 100644
-index 0000000..eef5338
---- /dev/null
-+++ b/tools/testing/selftests/memory-hotplug/settings
-@@ -0,0 +1 @@
-+timeout=360
--- 
-2.56.1
-
+>  .../bindings/dma/brcm,bcm2835-dma.yaml        | 13 ++++++++-
+>  include/dt-bindings/dma/brcm,bcm2835-dma.h    | 27 +++++++++++++++++++
+>  2 files changed, 39 insertions(+), 1 deletion(-)
+>  create mode 100644 include/dt-bindings/dma/brcm,bcm2835-dma.h
+>
+> diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> index c9b9a5490826..f81740e49301 100644
+> --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> @@ -37,7 +37,18 @@ properties:
+>      maxItems: 16
+>
+>    '#dma-cells':
+> -    description: The single cell represents the DREQ number.
+> +    description: |
+> +      The single cell contains the DREQ number in bits 0-4, optionally
+> +      combined with the following per-channel flags, which are defined in
+> +      include/dt-bindings/dma/brcm,bcm2835-dma.h:
+> +        bits 16-19: AXI priority
+> +        bits 20-23: AXI panic priority
+> +        bit 24: use wide (128-bit) source reads
+> +        bit 25: use wide (128-bit) destination writes
+> +        bit 27: do not wait for AXI write responses
+> +        bit 28: wait for outstanding writes before signalling completion
+> +        bit 29: do not pause the channel when the debug signal is asserted
+> +        bit 30: use multi-beat bursts
+>      const: 1
+>
+>    brcm,dma-channel-mask:
+> diff --git a/include/dt-bindings/dma/brcm,bcm2835-dma.h b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> new file mode 100644
+> index 000000000000..ace34c32a860
+> --- /dev/null
+> +++ b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> @@ -0,0 +1,27 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +/*
+> + * Flags of the DMA specifier of the BCM2835 DMA controller. They are ORed
+> + * with the DREQ number in the single cell of the specifier.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +#define _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +
+> +/* AXI priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PRIORITY(x)		(((x) & 0xf) << 16)
+> +/* AXI panic priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PANIC_PRIORITY(x)	(((x) & 0xf) << 20)
+> +/* Use wide (128-bit) source reads */
+> +#define BCM2835_DMA_FLAG_WIDE_SOURCE		(1 << 24)
+> +/* Use wide (128-bit) destination writes */
+> +#define BCM2835_DMA_FLAG_WIDE_DEST		(1 << 25)
+> +/* Do not wait for the AXI write responses */
+> +#define BCM2835_DMA_FLAG_NO_WAIT_RESP		(1 << 27)
+> +/* Wait for the outstanding writes before signalling completion */
+> +#define BCM2835_DMA_FLAG_WAIT_FOR_WRITES	(1 << 28)
+> +/* Do not pause the channel when the debug signal is asserted */
+> +#define BCM2835_DMA_FLAG_DIS_DEBUG		(1 << 29)
+> +/* Use multi-beat bursts */
+> +#define BCM2835_DMA_FLAG_BURST			(1 << 30)
+> +
+> +#endif /* _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H */
+> --
+> 2.51.0
+>
