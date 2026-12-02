@@ -1,48 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203246;
-	b=JcZYQpbRIz6WAMN+8o2Xor3+DWqZB3wsPKkY0h5FF/mhhWCU1GRgoJrejCTNZ0dgaKgG
-	 tyPf531xv5MajX1jz5q1/1bvIaoPDteEq3PrBww5x3NVuxFsSMaWYt71dHs106b1cXSSY
-	 +UYUN9sWEaiY5I7byvG1zQSU2Qal2vQhGVTRZH8UGsA0rmM6pRFCgPDaGEu0c5FztruNX
-	 f0iw/T1YP2QArPr8kixUHWcNnp9SoGoa2ulg2bmB1Ix3q7JV/2/MmGpW9HlFJwCcMhReK
-	 eG3OV1Hz64Vw/P+sUNDzgm7NW77mtwtZdKfrIlhPvXrM9l0+FthstKNe86owq++khBg==
+	t=1796203257;
+	b=tF5XpKeC0EPa534y3u6eKLX5NE+vZ+fChLa9B2Et4o/e993JHt6m+ZoFGEe1HQJrgrIW
+	 /92CG09196xxQ3U+DG257piAV2cmx//t+o5vYpZ6OKqaHUlzzeQhWsmyqfwnMLHH58I2t
+	 4amZXVul+o2rQgp28EAJJHwbzzvBa//TB+sMSc5Ch4k1WHIu28LjLOlrFp+TW2iKooxYL
+	 SASY/ZRCPMw1qkuuMiYx0dGpXgSQ9syjJDbb3vG/Ou5ka9Tg5ZldG6LKzxmOsuv1AY02Y
+	 GPL7T2VwlM8KmhtSfNYy9J3Mn1CYdOJ2yD3Cb0t7c7n34/SkMOwIyhn9S2kyM82S4Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203246;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k0EclVUpvlcCk+YGJoSWozlMcFh3jWSDH1zzY+VHQ5U=;
-	b=0RRt8IjYNPzJDoMF5O4NOpmA0O432uQJVlw3oMeBNPuwT4ruy6A2ITtNRQgp41lAYkYB
-	 JmQ6NwiJq8umxRAu0hILRBsv04/g7hBQxpspMZuTWMdDvt1QByQYG2xNR3EaIUGcLOk0Z
-	 cRsk9itlyDDQli68x6Fbq4sArYhHrr3eag2AdWGSLOHBuz89FJ0YEYlOdrUfm+YryWTdK
-	 4uX4ND7z0otW8ZLdOppcic7fGHkvq1FkKSdmm+Z5f59AS8mktdaow/QFV5QtZp/7Zu4+s
-	 t/mjHdpr5Q6TaTbHyJ1l0L2R6vLjW6/S96iMb6dNmkWxyK6suh4woifIxO4q9bu3Osg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203257;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer;
+	bh=UIhOEzG+xygD+1WqDsrMOV7aaq71Ud/KHzQtixI6maE=;
+	b=Abb3hPRgcok1u6AuMpcKgFKlA6nDO7AAG+7LycwUWRZcQWW4bxNxceCx+KJvebK05NcL
+	 ve0z23kdnyTbB7h/WWWyg4m7vSGHKRkSd1CxvZJF9dLh9HogC1awag5XBSO/KF5Y4Dekd
+	 EWosAC45UuVkj8Uh8yZVKVVWIhqJTU/4K0lEa1N3g/pm3HPtDAk2a/i6heBfksoP6EuzC
+	 SAuboBmvSwo2vMiByNnmNg5wSjtxRyjQEcVDp9kpgUgRp8cOXQtI87he1W7EUBkEJ34g0
+	 ZwPBxp4Q12BqhUgl2iYUu1b0ljvQn1eyXMi0/Ghep0AZd9RWxW16ulW0Ih3qJU4GaTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6TUnrKm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WAXOXYFp;
+	arc=none smtp.remote-ip=91.218.175.223
+Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA3F606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F045606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F045606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6TUnrKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE7B1F0089A;
-	Wed,  2 Dec 2026 09:20:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203246;
-	bh=k0EclVUpvlcCk+YGJoSWozlMcFh3jWSDH1zzY+VHQ5U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=F6TUnrKmo094Jct4VaFSVyms6+2TJXIbpViMaxNRRwyFw6zCuERcp2Bon1lIVcaZX
-	 dYtkz3KGyDcQuUfmLp/zBbwtbns+o5Vx+JTiC06IeLOuMW1yOJtuPJYqcOvKoHP7SY
-	 zLLpFIaDiny+tI0qYLE5uiP0OMvOKmGqLrhO7+IcSq6X/foj+wsf/HSXZANi2XjLfg
-	 vp4QzQgfI0REJmUsrS+I+K8W4zx3WCvKlPQ3M5yF6mwHU8YUWBVq7V3iPE1fIbq9wx
-	 rTeBG8b2M5VreoGACZUsRoEWf/X7OIXamRT0a0tUjboZeV2ZoWz5DmTpqZiZV8GfcL
-	 E+vy7oCJE5DPw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Wed, 02 Dec 2026 10:20:24 +0100
-Subject: [PATCH 2/2] MAINTAINERS: extend the namespaces entry
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WAXOXYFp
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=whDvUrFkcSsGzHxagXHO1MznOuXRme0v52U+06KcQ9w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796203254; v=1; x=1796808054;
+ b=WAXOXYFpmUX3HdSK18nM4kBy2OqrGTHfxyJa4+Gw1DLndn6sckEY4tcfi7dPORs3aNfrcZ/q
+ P29Q6SElc/hC/bhriri9JrrUybpoZZMzOPOlW9PZpywJeNjvaubfk3C9xXu7LNAXZaEktf0e8T6
+ QNPlaTM3T/P2DZj9uvMaAnNs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2bd6105afcade230;
+	Wed, 02 Dec 2026 09:20:54 +0000
+X-Mizu-Trace-ID: 2bd6105afcade230
+X-Migadu-Flow: FLOW_OUT
+From: Zqiang <qiang.zhang@linux.dev>
+To: paulmck@kernel.org,
+	frederic@kernel.org,
+	neeraj.upadhyay@kernel.org,
+	joelagnelf@nvidia.com,
+	urezki@gmail.com,
+	boqun@kernel.org
+Cc: qiang.zhang@linux.dev,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rcuscale: Make kfree_scale_thread() exit through torture_kthread_stopping()
+Date: Wed,  2 Dec 2026 17:20:47 +0800
+Message-Id: <20261202092047.18137-1-qiang.zhang@linux.dev>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,81 +68,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-work-maintainers-namespaces-v1-2-2844db1bc43b@kernel.org>
-References: <20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
-In-Reply-To: <20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
-To: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Cc: linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1902; i=brauner@kernel.org;
- h=from:subject:message-id; bh=iBU385juO/vC+SJECCROrnsyb32KuSOmW6vyaMRdgM0=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzP3rK6n7pzaz5WhkX216ll1XfU7t4dvWRaU8sCvZOq
- VmwLM46uaOUhUGMi0FWTJHFod0kXG45T8Vmo0wNmDmsTCBDGLg4BWAiRjcYGdZHvIw97Xpj/R+3
- 2vM/Z82stf8U37vglbNm1axDpYcyZ6YyMvQWv9zm+CKwncfBpK+Jq7htxpcVe48wSftcNFz0p/x
- ZDD8A
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-We've covered all of the namespace infrastructure over the last couple
-of years via namespace-<release>.* trees. I usually get all patches but
-some I get forwarded by Andrew or someone else. Add all the missing
-pieces. The include/linux/*_namespace.h glob also picks up the time and
-cgroup namespace headers. Their implementations stay with their
-respective subsystems.
+The kzalloc_objs() failed returning -ENOMEM lets the kthread exit on its
+own, so it's task_struct is auto-reaped while kfree_reader_tasks[] still
+holds a stale, unrefcounted pointer to it. the cleanup path then calls
+kthread_stop() on that pointer, dereferencing freed memory.
 
-While at it, add Alex as a reviewer. He's been working and reviewing in
-this area for quite a bit and decided to help out. Make sure that
-fsdevel is Cced on namespace patches as well. We by far have the most
-overlap with this stuff.
+This commit route the failure through torture_kthread_stopping() instead,
+so the kthread only exits in response to kthread_stop().
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 ---
- MAINTAINERS | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ kernel/rcu/rcuscale.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ca6d3e9846a6..7ac6f8b878b7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19253,10 +19253,31 @@ F:	drivers/net/ethernet/myricom/myri10ge/
- NAMESPACES:
- M:	Christian Brauner <christian@brauner.io>
- R:	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-+R:	Alexander Mikhalitsyn <alexander@mihalicyn.com>
- L:	linux-kernel@vger.kernel.org
-+L:	linux-fsdevel@vger.kernel.org
- S:	Maintained
--F:	kernel/pid_namespace.c
-+F:	fs/*namespace.c
-+F:	fs/nsfs.c
-+F:	fs/proc/namespaces.c
-+F:	include/linux/*_namespace.h
-+F:	include/linux/ns/
-+F:	include/linux/ns_common.h
-+F:	include/linux/nsfs.h
-+F:	include/linux/nsproxy.h
-+F:	include/linux/nstree.h
-+F:	include/linux/proc_ns.h
-+F:	include/uapi/linux/nsfs.h
-+F:	ipc/namespace.c
-+F:	kernel/*_namespace.c
-+F:	kernel/nscommon.c
-+F:	kernel/nsproxy.c
-+F:	kernel/nstree.c
-+F:	kernel/ucount.c
-+F:	kernel/utsname.c
- F:	rust/kernel/pid_namespace.rs
-+F:	tools/testing/selftests/filesystems/nsfs/
-+F:	tools/testing/selftests/namespaces/
- F:	tools/testing/selftests/pid_namespace/
+diff --git a/kernel/rcu/rcuscale.c b/kernel/rcu/rcuscale.c
+index 687249d686a5..681f08e644cc 100644
+--- a/kernel/rcu/rcuscale.c
++++ b/kernel/rcu/rcuscale.c
+@@ -801,6 +801,7 @@ static int
+ kfree_scale_thread(void *arg)
+ {
+ 	int i, loop = 0;
++	int firsterr = 0;
+ 	long me = (long)arg;
+ 	struct kfree_obj *alloc_ptr;
+ 	u64 start_time, end_time;
+@@ -831,8 +832,11 @@ kfree_scale_thread(void *arg)
  
- NAND FLASH SUBSYSTEM
-
+ 		for (i = 0; i < kfree_alloc_num; i++) {
+ 			alloc_ptr = kzalloc_objs(struct kfree_obj, kfree_mult);
+-			if (!alloc_ptr)
+-				return -ENOMEM;
++			if (!alloc_ptr) {
++				SCALEOUT_ERRSTRING("out of memory");
++				firsterr = -ENOMEM;
++				goto out;
++			}
+ 
+ 			if (kfree_by_call_rcu) {
+ 				call_rcu(&(alloc_ptr->rh), kfree_call_rcu);
+@@ -874,8 +878,9 @@ kfree_scale_thread(void *arg)
+ 		}
+ 	}
+ 
++out:
+ 	torture_kthread_stopping("kfree_scale_thread");
+-	return 0;
++	return firsterr;
+ }
+ 
+ static void
 -- 
-2.53.0
+2.17.1
 
