@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201234;
-	b=SG79q+gH1WNuEIKyH/M/0n4AAReVWXU0y2IwpTKB462SCe0NxtVFlul8myfry0DIsJTs
-	 /q9NbBQbO6P78o6ZqWiBO+vp9GsAaZqPYzHVZgB0EG2AfRvaaiMczoVT3AAypBbaiKSrr
-	 qh0nL0fNfn/nPquDsnUEM1AiqG9hW9RLaMKsw57RNY7H3L8vYoRUI72nShuFPXl7K3OIr
-	 xSfsQvmaj27JnX+6HTTW5I7L2sLfZWs9AmdBgqjuTcnR9pvKhRaIQ0dkowNnMvn8uoyhh
-	 NVIA4DWZXC+T054ZFbZRCMiDhfoMksuHD0ZYzNU7gDYAoJ1j4jPGrqKYyMOFxiWl6Lw==
+	t=1796201244;
+	b=OOrJolxLRCHjHhV3S22o+0RWVBU5UYgogxB97Ojpg5KIqN8ef84KjUCLpGq1tIwfDev+
+	 G2H8x4X8OcqvwV5FTHh4BDJgN9/xUDe23dnYOLlpzbRj2e4lhpV7pijpJU6VdjCa4SzJ1
+	 8SF03UEEpT4KTavWYzaSyrkkduFhKqIYdyfRdFUtL4kcbNIfr5S8y9mYgpCwQvRdPO/ek
+	 BLkKdFQXWk4Xo/fe1TwmxKPGkRRqVtlwE0vSWcXrJb0NISsdHxngC1s1OyVuggWtxcD/I
+	 ZtTd8pUhGrU8vIaI3YiRKfxrVXWLUmpVkKQ4wMMnW+qTEVFIJ1y0x4tidarhi6Y1uwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201244;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=A6xkkr5+t/7+ZOpY+ZbKysnRRJFCDEx9LylGKWPpUso=;
-	b=KQiS+3dVb09lE/M269kEXnVQxEXKDBedLyDqLw8MNgD8Xfa00ACZwIZFpPqNoNdYtlE4
-	 N9Pqw7rKZRWwxHL96dhfw3MXlI6AAL8Ct9d7SKQm0fD4FTe8x5SOZtw+JgdHLLMM69F+O
-	 1h9CYMW0TsXA65G8v9pl26mfW6QV4cUNYvLT3j04e0Xla8DJ04Xc31oRZvCRH6/aAJyhC
-	 x06h6QGPTWYjxje4epUwQoKS38nzVHeam5zc2bATOJuAVIeUznwjaS+N9EOW4tNM3MuzK
-	 wIQAHFWApahJAIGbFfDn72wjz78CVSkKN2vBq/bGHAezJlKMkuSHVu0qQMtThzELWiA==
+	bh=rF0yQef9JqPmpmeFrHADsR8iLr1mFXfPfXdgGxD9odI=;
+	b=HO8sw8ZuTWNTZ1YD+CnXWQbsN27zkB7D4mNDcS7g641jR0RgRxKM2i76bur0ePxUcBWh
+	 p8jzYkhXKjlM/HGqEn5ShXl7228BtARc8YIbjRTFrs7qfF44Ss+e3i8I98QOFq7mVmnt0
+	 R+NSVLS+Q+3jlZ8Htu0PHoOkqF2x/nUni4MbzlgpQIaIRayWOZ33yu/J9G+pWr31MI0ZX
+	 s6HsJ8BrYzKiDx/HVh2sEpOZXCVssGkZ/fSuOjVWc6aV+qW643vlbc7dcosRl2ZoFgwJb
+	 Abt9TSzJJGwOt/NfhXY2wHS0szpoAzhys0JPRYIsRZLjR4+lccxBd7U798dlyakcI1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eb8hspya;
-	arc=none smtp.remote-ip=95.215.58.138
-Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FOLZlx/q";
+	arc=none smtp.remote-ip=95.215.58.144
+Received: from mta1.migadu.com (out-144.mta1.migadu.com [95.215.58.144])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694A8606A6B5
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694A8606A6B5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A18606A68F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A18606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eb8hspya
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FOLZlx/q
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NUMWxTALBins7pjr+sPhTYOlZg1C16/F6RrPMKS10Qg=;
+DKIM-Signature: a=rsa-sha256; bh=Z33U9y/uD7xNfaxGizcALUATWUN7nPqsvyvsEuEitJ4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201231; v=1; x=1796806031;
- b=eb8hspyaRVtio88qDwJjvPwjX+naPbPCzCzzUZzDfDEIJSZT9Nov5ky71a3vWkMfDNitnnm5
- ULCAzTT9+Kp9w5N3EJ/lFLexn7r05oeOdTYGLPdOIC2C0KLKBHvsd6imZAbOske6ih/z52bkcqE
- 5Cmga9zjr5S8zcyfTRVT4kDE=
+ t=1796201237; v=1; x=1796806037;
+ b=FOLZlx/q9Yq66Y85Gbr1sQee+R0xLqPxHP5ktp3r5c60NcpMLvHnkm/PhnTYXNEvKoxqd7ce
+ Ch/KpAwArqZO6eB5xu1jS0irgxfhoWOTmVw2AuEzf3yEfMChs/aE9NNUFYGEn0z7ThDwcD14nfr
+ wR1JpErphn2MRxY3fIY4JHLg=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id daf0edd17db9e885;
-	Wed, 02 Dec 2026 08:47:11 +0000
-X-Mizu-Trace-ID: daf0edd17db9e885
+Received: by mta12.migadu.com with ESMTPS id e4ee26653e3c5cc3;
+	Wed, 02 Dec 2026 08:47:17 +0000
+X-Mizu-Trace-ID: e4ee26653e3c5cc3
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 16:46:29 +0800
-Subject: [PATCH net-next v6 3/6] selftests: seg6: move SRv6 End PSP setup
- into its own helper
+Date: Wed, 02 Dec 2026 16:46:30 +0800
+Subject: [PATCH net-next v6 4/6] selftests: seg6: explicit cleanup for SRv6
+ End PSP test
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-srv6_flavors_endx-v6-3-4e50b828e702@kylinos.cn>
+Message-Id: <20261202-srv6_flavors_endx-v6-4-4e50b828e702@kylinos.cn>
 References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
@@ -77,89 +77,101 @@ X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-setup() installs both the base topology and the End PSP policies. That
-couples general test setup with one specific flavor scenario and makes
-it hard to add further flavor cases cleanly.
+The End PSP tests install policy and localsid state but rely on the
+global namespace teardown to remove it. That leaves flavor-specific
+state behind once more tests share this script.
 
-Extract the End PSP policy setup into setup_end_flv_psp() so flavor
-tests can set up and later tear down independently (the matching
-cleanup arrives in a following patch).
+Use the defer helper to remove the configurations installed for the
+PSP tests:
 
-Run the block under set -e so a setup failure is treated as an error
-instead of falling through into the connectivity checks. When deciding
-to report the run as skipped, keep any failure already recorded by a
-test, so a real failure is not converted into a skip.
+  * cafe::1, cafe::1:e9, cafe::2, cafe::2:e9 routes and proxy neighs
+    on rt1, rt2, and the cafe::1:e9, cafe::2:e9 addresses on the
+    hosts' loopback
+  * fcbb:0:x0e9::/48 End next-csid,psp policies on rt 1,2,3,4
+  * fcff:x::0ef1 End psp policies on rt 1,2,4
+
+After the change, we can wrap the whole end test with test_end_flv()
+and run it separately.
 
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- .../testing/selftests/net/srv6_end_flavors_test.sh | 33 ++++++++++++++++------
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 29 ++++++++++++++++------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
 diff --git a/tools/testing/selftests/net/srv6_end_flavors_test.sh b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-index 157baa8ecb0b..35ac88a1e6cb 100755
+index 35ac88a1e6cb..03c11a825c32 100755
 --- a/tools/testing/selftests/net/srv6_end_flavors_test.sh
 +++ b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-@@ -488,10 +488,15 @@ cleanup()
+@@ -763,6 +763,8 @@ setup_rt_endpoint()
+ 		add "${sid}" table "${LOCALSID_TABLE_ID}" \
+ 		encap seg6local action ${behavior_cfg} \
+ 		dev "${DUMMY_DEVNAME}"
++	defer ip -netns "${nsname}" -6 route \
++		del "${sid}" table "${LOCALSID_TABLE_ID}"
+ }
  
- 	# check whether the setup phase was completed successfully or not. In
- 	# case of an error during the setup phase of the testing environment,
--	# the selftest is considered as "skipped".
-+	# the selftest is considered as "skipped", unless a test has already
-+	# recorded a failure.
- 	if [ "${SETUP_ERR}" -ne 0 ]; then
--		echo "SKIP: Setting up the testing environment failed"
--		exit "${ksft_skip}"
-+		if [ "${ret}" -ne "${ksft_fail}" ]; then
-+			echo "SKIP: Setting up the testing environment failed"
-+			exit "${ksft_skip}"
-+		fi
-+
-+		echo "FAIL: Setting up the testing environment failed"
- 	fi
+ # Add an SRv6 Endpoint behavior to each router of a Policy element <nodeid:op>.
+@@ -865,10 +867,15 @@ __setup_rt_policy()
+ 		add "${IPv6_HS_NETWORK}::${dst}" \
+ 		encap seg6 mode inline segs "${policy}" \
+ 		dev "${DUMMY_DEVNAME}"
++	defer ip -netns "${in_nsname}" -6 route \
++		del "${IPv6_HS_NETWORK}::${dst}"
  
- 	exit "${ret}"
-@@ -962,17 +967,25 @@ setup()
- 	setup_hs 1 1
- 	setup_hs 2 2
+ 	ip -netns "${in_nsname}" -6 neigh \
+ 		add proxy "${IPv6_HS_NETWORK}::${dst}" \
+ 		dev "${RT2HS_DEVNAME}"
++	defer ip -netns "${in_nsname}" -6 neigh \
++		del proxy "${IPv6_HS_NETWORK}::${dst}" \
++		dev "${RT2HS_DEVNAME}"
+ }
  
--	# set up the loopback addresses of the hosts used by the Policies (i.c)
--	# and (i.d).
--	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
--	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
--
- 	# set up default SRv6 Endpoints (i.e. SRv6 End behavior)
- 	setup_rt_local_sids 1 "2 3 4"
- 	setup_rt_local_sids 2 "1 3 4"
- 	setup_rt_local_sids 3 "1 2 4"
- 	setup_rt_local_sids 4 "1 2 3"
+ # see __setup_rt_policy
+@@ -929,10 +936,12 @@ setup_hs_lo_addr()
+ 	addr="${IPv6_HS_NETWORK}::${hs}:${suffix}"
  
-+	# testing environment was set up successfully
-+	SETUP_ERR=0
+ 	ip -netns "${hsname}" addr add "${addr}/128" dev lo nodad
++	defer ip -netns "${hsname}" addr del "${addr}/128" dev lo nodad
+ 
+ 	ip -netns "${rtname}" -6 route \
+ 		add "${addr}" \
+ 		via "${IPv6_HS_NETWORK}::${hs}" dev "${RT2HS_DEVNAME}"
++	defer ip -netns "${rtname}" -6 route del "${addr}"
+ }
+ 
+ setup()
+@@ -1412,6 +1421,18 @@ test_dummy_dev_or_ksft_skip()
+ 	ip netns del "${test_netns}"
+ }
+ 
++test_end_flv()
++{
++	defer_scope_push
++	set -e
++	setup_end_flv_psp
++	set +e
++	host_srv6_end_flv_psp_tests
++	host_srv6_end_flv_next_csid_psp_tests
++	host_srv6_end_flv_consumed_srh_tests
++	defer_scope_pop
 +}
 +
-+setup_end_flv_psp()
-+{
-+	SETUP_ERR=1
-+
-+	# set up the loopback addresses of the hosts used by the Policies (i.c)
-+	# and (i.d).
-+	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
-+	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
-+
- 	# set up SRv6 policies
- 	# create a connection between hosts hs-1 and hs-2.
- 	# The path between hs-1 and hs-2 traverses SRv6 aware routers.
-@@ -1429,6 +1442,10 @@ set +e
- 
+ if [ "$(id -u)" -ne 0 ]; then
+ 	echo "SKIP: Need root privileges"
+ 	exit "${ksft_skip}"
+@@ -1443,11 +1464,5 @@ set +e
  router_tests
  host2gateway_tests
-+
-+set -e
-+setup_end_flv_psp
-+set +e
- host_srv6_end_flv_psp_tests
- host_srv6_end_flv_next_csid_psp_tests
- host_srv6_end_flv_consumed_srh_tests
+ 
+-set -e
+-setup_end_flv_psp
+-set +e
+-host_srv6_end_flv_psp_tests
+-host_srv6_end_flv_next_csid_psp_tests
+-host_srv6_end_flv_consumed_srh_tests
+-
++test_end_flv
+ print_log_test_results
 
 -- 
 2.56.0
