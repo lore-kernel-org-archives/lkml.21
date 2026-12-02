@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235202;
-	b=PRTGLR2iqIjYfQkIS+LyvOhn3mPyS/Qio6RgHQm9ORZ1uiUmtZvCzahQu8tonJX1++fY
-	 1RlMCOm6cSGn3mYfg9wTx1GVujo6hxfd5lqmrUk0xd0rT+pdkB+vsdks0CoZ2QCi/Pkyt
-	 Dgx7ovcD+GlftmuYYz1PMF4JB603LlrRvh75VDqEdWl1W2Fun8hZ2Ed0PctAd/9+r309S
-	 rbNSsWlUIpjDIjPfNNRQYP1LxsW+PbTfDMqxkmB6KDYoBv0etmEJDYDSw5TKwcdKzs86G
-	 ugsmiWLUsrB8+Prlj9TEEFfy/aHPJwxdd/3iX+LgJXLYdh3YUy0xbl7hYSg9L1ESpAA==
+	t=1796235203;
+	b=YGVikT2hwjJkLmMcpmmzYFRSRgDuMo8mr0bZjDPZvWV1cKj3/iH2+kBFQ92Z/+clixDS
+	 EaKxqQFsj77yWPltpnl0Lg7bKleroG5vo+RUA2efROZCd5ucVGrXMbWou+gAnC3yYqi3U
+	 EJQtwAppV1dxY0bC6ugwK1IBE5Tew1hkJ4SQ+KFalWa/VzTUjo6okM0WT8TVky+8CK3wG
+	 5eRwHv+ndhxFOTlH/pWqf2k5w66mUjUB3D+G7fESbsvmkejmK3YqDQ72GXyXB+P+lNead
+	 N8h0bcq04ccrKRQwAHN09dxONTHvKGKxHb1zqKUXecS84/IW5CPaEHMZUJGivqMXsOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235203;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Zh11rN7xYNsGazS99A+0v5++JghdwdvB6RRDp2NPvNY=;
-	b=k1Tr4wAT9K/46ApuzpCJjmB7B5KnFzIPtwbHX8XtQtHzOhI2aPlyOMgH3B6OvHg3sAC8
-	 FRQC8tE3Ig+uOTOGYA+jUugWgSii6MKXfSvmWhiUDrHfLCa2MBc2jtViodqk8lXhIj/W0
-	 ZJFp/KqDbOR5RzxxRu7+bvzwC+SYZiVlvrcfDA+B0VLD4bqZeF6pVMhHg+rabKsQ2ViP6
-	 xvwZzwGS1NWS71kli6KTbH4nLbZJvLWHl74Hzzqf77j73cKMvA0b/0dhXwAm28e9Dg1Xr
-	 FPh9CRhexT79OxXQ6Jnl6Wy87N1xXgFbTXMBlfzfmnprXzUjrxAhfKRiXdnuDPjdYUQ==
+	bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
+	b=3P5SyXppIRUerPui9ykmJ2ObXLDS46CfcvtKoPUBZMloqW7yHLBsDI9lYBRILULdAcdR
+	 o9g0hEKNpgKthlJ8nBgJww4Cc1pa40euuW2QbJPXeS9/3EzPXo5SNpHj7GYYmTzHJSNaL
+	 LyVIcSpSJlZOh0/TB+CxIGkIbPIp0gvJvQESyrdazovOwHT+gXPRLhQ5yF34n/M5zVaMZ
+	 4N+5WuwQIrvLeQvfXSpFFzmJOCQ77M6VCmvfCw0kBLp7sVG27iBG2NE9DY++uKPfSaXB8
+	 YJnEaKtE+LRCtLVgGxoqFtNhusRkhCqXo3D/XNjySyvP7zKS0mP2xZU0zYM+dJEZUIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="mH/kXZkc";
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="hXl/fnK1";
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0833C606A332
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0833C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6205C606A69C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6205C606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mH/kXZkc
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94960131b30so1201276785a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hXl/fnK1
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d3563e50eso127912651cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796235200; x=1796840000; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796235202; x=1796840002; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zh11rN7xYNsGazS99A+0v5++JghdwdvB6RRDp2NPvNY=;
-        b=mH/kXZkcoNrF2LcBI4pqCYsbUR/BwwgiG6kPRIimxKVe6KBk4BYRCKQVqt8Udh8hIp
-         0evbMSMW/A0yemSvZhmV81frqab3vzcUqRJHOJ7kvO94oeYraLjENv/2uQoXh22Q5t1R
-         XWuwtjMve3xztWeWHc0zfylelkUFG5w7Zb3MzxedgUknUPS9kDpaFBtArlJxqTM1C4jf
-         GwcxKBvVbDi8GuM9Y/MiwQfQzBvlNkXc5+Mi5S5t5vXmfLx5nzaircWQhBLf8HnKuo8i
-         iAWPJEXNqUJa8qI3zQWCCrcxxGrSPrh3GJmiNli4FOcnkL8carR39BfYJ9x5NwAT6aQl
-         q8gg==
+        bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
+        b=hXl/fnK1ahaVPXXCElpxmn31FuDl2gSdUVVY9oYMuqSCxVZBPmtSI1uvCRA2xqTPJR
+         fdyi036cusv8UVyKdivA6oQsJTQi0DGIAJhhDNNmV7OwWrSdAlaWy9H1YTcmhxnJXAFh
+         fayl4oJPraw9kvAS54o+kEtDihP6mgOxcDi/8vTPDAjLFiPsYyctxAgH8jKOcx5sWGq6
+         GTDznNleoUZuGX0hXL7+oAbqpn3jrUpn3Ez8xow8jkY+1eLwIt+I6d/5dvUgzcuUak7T
+         PagXJk93J7zIHuDB02APyuurtl4UNKwYRjkpYz65/DuzVN106HRZ/MQVW1xPfN8HxJbt
+         ZQvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235200; x=1796840000;
+        d=1e100.net; s=20260707; t=1796235202; x=1796840002;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zh11rN7xYNsGazS99A+0v5++JghdwdvB6RRDp2NPvNY=;
-        b=N58rqKKJFoQbBoxhwO+Xz6GRKDyO0i8LbA7sX/ElEKYGFxCZ+ofyPr1Q8lUnNHmZxi
-         tGg0fVq6fHrrLokJz01nnMz/zGjh7fZ7E9BUj0VqK6GuKKhfzIXJ0NGVFHfxGlstM+7a
-         td+yoyN9UOfsMhjPKOcAytQgNQHi5d7VQKQs16YOhkbAI54yOhuONMI7K+KLMf/tjH0D
-         R0UrNIgJdQmJDfRBH4D34XzXIpEJ41ZoiE+fMwxOarwDOEOpw7a9y8ASHxnCaifU9Wwo
-         F7GzkivYluPeKzXED0cuyeFWNghK0PUrty4ROUFHM8fUuUeqMqdJtru8o8tZ0tmQbLXd
-         b+Mw==
-X-Forwarded-Encrypted: i=1; AL+hErEUy995+JlLmcnmUNo3j7lUxfw3S6/kSyL/RP69gsph0xboG+t3H7RuSAUgaLlUUjDy8TmBdHiFEEoYceo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87PoXLD23XHUM1en/ccMv6D0wLMlN7j6Htn5FHduAFpFaZl4I+
-	9VtlBXT+R16nFzlbROH0B0Lz8eIhy0g7+iZVOMBERGxkx+wxHtPne48rdZUJpbnaEm8=
-X-Gm-Gg: AZFdTZdJsQRR4BRo8zDuipDH2hP7CKJS0ifFepwk4OILu4qeveLynlZt8hQGa1RczL1
-	KD/17lMOeFqnx9ax56+ba1Z7oQQZOfdhOju99iNWjioElwtb4m99lY9/FQSyX+ozNYHZDWnQDAG
-	3Fr4XHxPXzDDWU/iamOThHm6vqJfQxij746hYgfHmucE9Fa9hWk0ymTSJgEDnYUaTksjB0+KCMI
-	KHgth5PhvYmwtFmdeITUStzWOwse36ACQY5G8inFGaA2d7CCTnnPT2pmhIyKjf79llTZwIWZ/dZ
-	++khxsbiCMtlNRRzuHb7HtM0PiSM+UGNrqtt+ZeTV5Ic7Xqalqtoy3DRtzxmbf10bwLpMNCWs5X
-	VXDklcQxACCJZb9htO63ignLAazLr0D8YeN04OoVXEuk2yJRJGT4ZBsOBqFRNJljiie1PJUG+Xp
-	LGtGCe6i0vXwfvNcb4Y9GtPPnN2sEnkfspp7kcOf7fUfmPvfT4dvNbE5s9NvKwsXjGYCXyJ6CQG
-	FARKk53B22o1gK48ycFfyR9ITcMXXhMy5E5SkFnu265cgyu9oO4lPTpc1qAcgsqgLYFQasVGjWS
-	TEyyv6SDrF8RBBczcydekjrZEH7o4TGIUqUpXmgSCJopTTYfS6WAkGiKiZFTkFYhls1XnQMf0Hi
-	E
-X-Received: by 2002:a05:620a:46a9:b0:949:730b:53e9 with SMTP id af79cd13be357-949ba98d292mr7465304685a.31.1796235199981;
-        Wed, 02 Dec 2026 10:13:19 -0800 (PST)
+        bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
+        b=aO4u34uHBfYZD71D8jnhkXOjFLNy0m+PlfaxZYXgYnbYr7UFWSBFh1JqbHXm90O0yP
+         BvwCc+D9RJTEu4Sux+SVjkTewPjl6HEcWu+C3kXE70eliTkh0draPx8hqdLOZxtYNWPv
+         An4l7NbYL6R0z33p6uqsMh/zIudkeHnnD3dCX38NjeOvUwTnAcFKhsBFjMfDl4Sg1EI8
+         6e+phpAo+LDricdxsBwvsc5nxmC9jrzBSzSPK5FCWMXTRu7odlLz4k100YmBfK9rd6DF
+         Qafr8eagQVLdiC7rjN29Zzxjgks6LdTUqZg7ha2IOID1dzHgE8gMB/nYDTSf/8YGfXkt
+         o+RA==
+X-Forwarded-Encrypted: i=1; AL+hErHHbFbDurOSGnubUA3k2rR5U5+1AT/5u8DEFVHz9QsfXusm9lxTJO6JXk9ESr1DXf+6TUMl8w0Tq9MBneg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VhB6gvlyGbS1JzbcycGRaRgS5yPkUP24Nwca5DS5qxi9Nd+gr
+	u8GcjAyZGOKT49E7oU32lLyAOLfmaa+Rod0Shvd63XbKiRZ0lsNvZeDRM1FI82NcKyw=
+X-Gm-Gg: AZFdTZfZ2/dFvii4fLsaI3Jx3EtqoKxivX51Fkx6zoz7wdJjmQkatvLnL42JVdPhuXU
+	2po2HCNzhwcELdWKDKNu6hEz+kl+Spb2CyIEvHbRrD1HIi9fMkZ/ks/E4wr8WCUVmOIS5aYhmej
+	DVSggCwwHppYwaCuIUhR2MwU4riIBizlH9DBCWqUozIoyENiPWoal1HLeNkfyF57VUbhiCUkgFV
+	XEpQ+c2+W3b4uHqAmw13ZdK8MSRAkb73H05WrHpkVQUuwqijFNs3G9GY5dAgsWwWaHofUdiDLL3
+	V7MML+HJDqnAELJypjprPHSslRS/h2oPJdYHM9YTIKvPPJWsMwIGmYFeP2iu0Gt9ccsQpNnDd3z
+	h2Z97PMnaYOpcrK7hypZT5sTcLfD3CdU/NKxNb8BD+b/edpsRivyX/ptxbXS5b/R+xBQE1QJNws
+	FF8r7y77TVrsxuM8eY6wjnSDneUrVRvEcC98XTKT4tJ+OuHBfTALWkvTAhgZi+I8FvWwnh5tZPL
+	3Q/YfeMNXByiRGxPdB1NwB08py0w4H8TIYI6DTttcAVz2ShW47POWgd23577N5Ygt/XXzKTYp/v
+	VQiouaLzk/GIvY5WzgB1KJzlYikrnsFjQPOuxGz+qK8IXeJ4KypVZYCCZZ3yL4yzMXumIu1hDJh
+	S
+X-Received: by 2002:ac8:5d90:0:b0:55d:32ed:38bb with SMTP id d75a77b69052e-55d76a5af68mr789633601cf.42.1796235202457;
+        Wed, 02 Dec 2026 10:13:22 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm3143577185a.36.2026.12.02.10.13.19
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dc7a6700csm168145611cf.7.2026.12.02.10.13.21
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 10:13:19 -0800 (PST)
+        Wed, 02 Dec 2026 10:13:22 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: David Howells <dhowells@redhat.com>,
 	Marc Dionne <marc.dionne@auristor.com>
@@ -89,9 +89,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-afs@lists.infradead.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] rxrpc: Fix max_data reduction on an oversized ICMPv6 PTB
-Date: Wed,  2 Dec 2026 13:13:19 -0500
-Message-ID: <20261202181319.74045-1-bugs@stellman-greene.com>
+Subject: [PATCH net] rxrpc: Do not return client slots for service calls
+Date: Wed,  2 Dec 2026 13:13:21 -0500
+Message-ID: <20261202181321.74079-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -106,19 +106,21 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-rxrpc_adjust_mtu() computes max_t(int, mtu - peer->hdrsize, 500) on
-unsigned values, so a difference of 2^31 or more turns negative and is
-floored to 500. An ICMPv6 Packet Too Big with MTU 0xfffffff0 cut a
-peer's max_data from 1440 to 500. Compare the payload size as unsigned
-and keep the 500 floor for MTUs at or below the header size. Oversized
-PTBs no longer reduce max_data.
+rxrpc_put_call_slot() calls up() on the client call limiter for every
+released call, but only client calls take a slot, in
+rxrpc_new_client_call(). Closing a socket on which a userspace service
+has precharged calls with RXRPC_CHARGE_ACCEPT releases those service
+calls and raises the limiter's count above 1000.
 
-Fixes: eeaedc5449d9 ("rxrpc: Implement path-MTU probing using padded PING ACKs (RFC8899)")
+Skip the limiter release for service calls. Service calls no longer
+change the limiter count.
+
+Fixes: b7a7d6740803 ("rxrpc: Impose a maximum number of client calls")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-Tested on mainline 693c2e04e3f1 in arm64 QEMU with KASAN: an ICMPv6 PTB
-with MTU 0xfffffff0 cut max_data from 1440 to 500 before the patch and
-left it at 1440 after.
+Tested on mainline 19cc08c1a6a6 in arm64 QEMU with KASAN, with
+test-only logging of the limiter count: 1000 to 1003 before the fix,
+1000 after.
 
 Found with Quality Playbook
 (https://github.com/andrewstellman/quality-playbook) running Claude
@@ -126,25 +128,22 @@ Opus 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
 
 A reproducer is available on request.
 
- net/rxrpc/peer_event.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/rxrpc/call_object.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/rxrpc/peer_event.c b/net/rxrpc/peer_event.c
-index 9d02448ac062..5e9cd4adc478 100644
---- a/net/rxrpc/peer_event.c
-+++ b/net/rxrpc/peer_event.c
-@@ -122,7 +122,10 @@ static void rxrpc_adjust_mtu(struct rxrpc_peer *peer, unsigned int mtu)
- 		}
- 	}
+diff --git a/net/rxrpc/call_object.c b/net/rxrpc/call_object.c
+index 817ed9acb91e..11d4e37dbb21 100644
+--- a/net/rxrpc/call_object.c
++++ b/net/rxrpc/call_object.c
+@@ -281,6 +281,8 @@ static void rxrpc_put_call_slot(struct rxrpc_call *call)
+ {
+ 	struct semaphore *limiter = &rxrpc_call_limiter;
  
--	max_data = max_t(int, mtu - peer->hdrsize, 500);
-+	if (mtu <= peer->hdrsize)
-+		max_data = 500;
-+	else
-+		max_data = max(mtu - peer->hdrsize, 500U);
- 	if (max_data < peer->max_data) {
- 		if (peer->pmtud_good > max_data)
- 			peer->pmtud_good = max_data;
++	if (test_bit(RXRPC_CALL_IS_SERVICE, &call->flags))
++		return;
+ 	if (test_bit(RXRPC_CALL_KERNEL, &call->flags))
+ 		limiter = &rxrpc_kernel_call_limiter;
+ 	up(limiter);
 -- 
 2.53.0
 
