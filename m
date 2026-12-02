@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236928;
-	b=uZxfcJ8v2++jbD2NK3rUBfc8b80OmleluqtgGoYSmMsZwhJNU2iAGUJgH4djhwSjIi9K
-	 JawDFnCQenJxERWxyw6VF+TvSZXHWxuP7BIIXyUjRZ7Utat/P7u5rwxJCQhDLyhU0YyXS
-	 XVtlSbnb5dYxKVSdIUJ1a7W0UVuTXJtk3rmCh43+NWQjpIUQLdKrlbJhcNO4BzmK6/H2A
-	 xDzqxbRbxmETOAFSE0BAUjc+AqLctS8YT93oxxxDfWPV/1onuAoA73QRITX5Ygo9zTS29
-	 34aEmObI9GiQo0f3wMEzTr+NIws0duZOUSMQeAN0502CgUQRPV8QNhym0rKcbd9YaOg==
+	t=1796236935;
+	b=KLr0vWqeFbZNlfeV8kicLMnL21GbI31gJ9Oim0hRZ5YaTqxYbEpj9pyftEqDmI1Gb8Hy
+	 6L6erXkysX8B1FdkWLjFhdEtzOANn1Q/el+W2d/l0KCHQgAYVp8EB+JugTgtJ32buuzZV
+	 Z8p16Jl1O3uJZwG+qdi0fRBObmvvh9+9k4wFQLkVcOKu1LR8WTClCR9L4JWdcKzVeEapi
+	 vzNEF/63hlS2MIRb1J8Isp2FnG3QG4s2Q1WYPrSuvwvnunetViICUOnVZL8QD8k21SMkE
+	 9ydwz3QiSM4GYQHJ4FTOFMX9Saat5kxqDTa0cOGO4CBguevn1YFbSI32DtT+qZAGa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=jUDvagr2PAMBafD0x/vAbvQcdWpUn4PgTHIQmtSFPQ4=;
-	b=vCv1sVWe3rI3Ia6iqh5ow7NdVNbRxzwvlt3TafG9Tgwm/v7996z/FYu/s2DITOqeJJNN
-	 xgNOUSRE2zKHkAiLHWQIdIOLIOxmSG+vEUH1N9e9yrgIiD5uYjNCHAGPkqZG7hxwxiWak
-	 Dowyd6xvTdmfrJv+TdHQzuU+ehoNGGXhO5JSbSoB4C6w6snVLLDOfCeNhRsU3H0XAMiYQ
-	 xycVDqwM/z2BcjbaSF4SAJjGBnjDaTsGcyRpDldh6HIvYTiDXutf2SzkhT6RIwqT74IvB
-	 5TU4v1Rnv/0JBk3ADzLqRg0/d/enAzyvGlfQD6aNBt+kKKhalQd9IZ/AL1yqPJa+svw==
+	bh=tYpXxrMIDYVsDh8yzOJ4V86VKhI1lvU7zunq0o93YVM=;
+	b=E8QixvieArSsYAjZCC2/Y4Ke5QzfsRdpnjVc6eUhK7GX3j86ZqFfNGFLOimZdUIRF+fl
+	 jcnadA/+fHV3nrW5KzAQtLB2QS2p+jfeL01U7grKTj2LDp3LkKiFf3NukE4iu+q4NJtO1
+	 K2IozKRqPl82Zo4cyqg3aE5vL9/NhNHitgiY1slWGkh+gOiHHqqFM/ACG/bhhNiby7Hth
+	 JxWQHlcM7K7Q3c7mBy9dtK81Y+a9t65wyEEq0gGcjVYINzIggm9NM6+9WtHg6Gdb/cGUa
+	 UeluP12XzWc+ak0RYzFGUn81bBM5tIYHaQh8ng98lZ3ak5qkfT7cihZ0yCnEIUe3lYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DvIdL9wV;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="JX89X/Vw";
 	arc=none smtp.remote-ip=74.125.82.198
 Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B26606A698
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B26606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F5660A5BE6
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F5660A5BE6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DvIdL9wV
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so7605454eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:42:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JX89X/Vw
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso16064742eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:42:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796236924; x=1796841724; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796236922; x=1796841722; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=jUDvagr2PAMBafD0x/vAbvQcdWpUn4PgTHIQmtSFPQ4=;
-        b=DvIdL9wVKdvC+ZtYFkGt2KiGevLJI6FAi9LsfJVBa/WLTfz7MlZCKEKYzdcAiTlUw6
-         /WoTVME9rSkrnZafjN7Lw4zsUFwiAxT3gUCMznaf7TYVirM5r7cx/GhteFYa+IpLrRjy
-         iwqddVjAsse/ob80lxmsdrwj0ATICdFaChviT28l95ayzrPlHXkhZZx7zBjw8aY1JRUS
-         vmxD9jCrORR+Afeww9ssI0muXMsqrpaU2/ukX6GHZ/vWZEl7377AnhJOeZue6+VP5m3K
-         kKY/XgOSHoc4vbM1R6cu8VggeQnmOczRybZH/zI1VAHpmZjjoNPboJ8jGl/4/ianEvRG
-         kOUg==
+        bh=tYpXxrMIDYVsDh8yzOJ4V86VKhI1lvU7zunq0o93YVM=;
+        b=JX89X/VwiTR+zgGE1EA0FL4Qb3Cuh6T5dKLkkIgg6XzzpkjYWOT3/l3WMMF3fQ+S7q
+         JyKrrRJbmQIR6T4Zj8rn0FyR/SiqN6iyjB17xS+U/OuYMgwlJpbTv8kMT8dJCPhsNboq
+         hgr8ypMklKXVwL87BYYCdwuM/nTXKIiAgXokSlySl1244v5zjBpouHiJrH0SMughObqu
+         PBxxspuckefD3w9PbHDEwAQjjFKfJQlf+m4+NSoT+7i5ManneUB6NI1EB765OmCMa/UV
+         6PyfAUle8loa/sFHzEHGpsGbcbDzq8Y7l7ki2VGpF+7hIG6li6Ajgn28ZyzcbadXXqHw
+         tqnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236924; x=1796841724;
+        d=1e100.net; s=20260707; t=1796236922; x=1796841722;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jUDvagr2PAMBafD0x/vAbvQcdWpUn4PgTHIQmtSFPQ4=;
-        b=SJ6C3HbkyNwZ/tVYSPlnjs1FakgnYvoF/toTRJ3OXyAImbvKVASs8lPX5YHKcC2Scn
-         NhbKmD0vfA1xtFyiGUgdJHpZNqkyNxQzdGSj/K/XEvatYtuO4AF3Xlk+rHU9GN8PUKjR
-         gWH83mh+fzsIsGRz45fBHzS32+3hUGtjOiX40yewOcaF53aA8VIMo+fF7WHHg7ERZOe8
-         mWprKN6OXNdaygraBo7F3MX2UB1JQz9aQSmUvtwd0GETMzjLKFdVCGn5VKA3BAuIaL1d
-         ZwNGyx+XXtm7Zu7yb2pcZmWinl7Xs40Go+cD31tsobzHYTqXEuI4u3SC/uxX+KaX8Tt+
-         BMsg==
-X-Forwarded-Encrypted: i=1; AL+hErEgE3wTvPoxTJ94etjeVWL6gRTz87l4+Kv0lacFtWYn8IHgm5aa3TPQmxPd5aymfiNTz4E2k40fS7SL1Xg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kfjijQDOemHdRQqkOITQVL999gwCTlw1OaCGSLog268R02ltX
-	XWthbprrtxl+77K7w8vLnMJssgjU+n87/lVQw67ozQPUFIHB3a/58OErcaqkTiUxcYG4vVX2wxk
-	zPstqztHp2g==
-X-Received: from dyvs10.prod.google.com ([2002:a05:693c:42ca:b0:385:6c3c:3ea1])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:88d8:b0:386:954f:7c18
- with SMTP id 5a478bee46e88-386954f7cf0mr37135349eec.31.1796236923734; Wed, 02
- Dec 2026 10:42:03 -0800 (PST)
-Date: Wed,  2 Dec 2026 10:40:40 -0800
+        bh=tYpXxrMIDYVsDh8yzOJ4V86VKhI1lvU7zunq0o93YVM=;
+        b=e4vCEtvIHzwyPuG08yWx8g9it4fGKS5UwrqIUGo/3NG6ZpQ42S373HFzd3A5fIJDo2
+         UPoCgwtn9WaoIS59ma2OdQP6Lmw8276e02ec5WPiBlfbLSNaj/vDW8g8q8PXT5iKel6q
+         z5hi4BSzShE6zvu1eOKqais1hNzEhEbmz17GUM+FADMjmV4lAv76CtxE8suvtHgE3qjI
+         05p3yFqNyX6DxNu1dTuzNSqhycCmdVtmd8hudkzTASpGGX0lUkBYRHYhjE3IrIhKe/1c
+         U0fliDWWtLBE1gs5jV4lr0CZIFfWS/sYLBymSgHm4h7xHO+zLCcoY5KIlUs5dj9U93Il
+         ufWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgskE06VqBpsO58bvlmsBsxmOmGwONdbNOHmse3h6bZsa+sBTk6QafHKIhOlcjWaqkRzdAk2lpqdKtdWM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dHaWs4Wexz2TlxbLMjLtYoko2LlnYC3G1uKpCUkok00CLUVBP
+	DdIDcHNlKIskZtKT4Z3iA8hXzMBxhQan0IcHcJXQyRoE2rHdWF8SM8ZMqXve7yN/nG6qt5hsfBk
+	aPv7huVH0KQ==
+X-Received: from dycmv2.prod.google.com ([2002:a05:693c:2802:b0:386:b5d2:c426])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:20ce:20b0:1b5:709f:d57a
+ with SMTP id a92af1059eb24-1b5709fd6e6mr31883814c88.31.1796236921714; Wed, 02
+ Dec 2026 10:42:01 -0800 (PST)
+Date: Wed,  2 Dec 2026 10:40:39 -0800
 In-Reply-To: <cover.1796231664.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796231664.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <9a12704ccd3e23254fc69382ad34214f03ab6232.1796231665.git.irogers@google.com>
-Subject: [PATCH v2 35/36] perf vendor events intel: Update snowridgex events
+Message-ID: <be5b8828ba02ebd29b560ea6ce20ff457fe30885.1796231665.git.irogers@google.com>
+Subject: [PATCH v2 34/36] perf vendor events intel: Update skylakex events and
+ TMA metrics to 5.32
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -97,2474 +98,766 @@ Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Re-generate snowridgex events with create_perf_json.py:
+The updated TMA 5.32 metrics (TMA_Metrics-full.csv v5.3-full / 5.320-full)
+were published in:
 
-- Normalize uppercase 0X hex prefixes to lowercase 0x.
-- Drop bogus Available PDIST counters text from non-precise events.
+  https://github.com/intel/perfmon/commit/3f0091830d5ec3c1cac94f8c576594a3e=
+fb5375f
+  https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
+bc20b67
+
+Re-generate skylakex events and metrics with create_perf_json.py:
+
+- Recover mixed-case UPI_DATA_BANDWIDTH uncore events from CSV mapping.
 - Drop zero-valued PortMask/FCMask fields from uncore events.
-- Fix counter count initialization in counter.json.
+- Filter TMA Related metrics and Sample-with references to available
+  events/metrics.
+- Prune unused metric groups from metricgroups.json.
+- Refresh uncore CHA descriptions from CSV mapping.
 
-Fixes: 9146af441315 ("perf vendor events intel: Rename tremontx to snowridg=
-ex")
+Fixes: f2f3a4afdd73 ("perf vendor events: Update SkylakeX events/metrics")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../pmu-events/arch/x86/snowridgex/cache.json | 261 ++++++------------
- .../arch/x86/snowridgex/counter.json          |   2 +-
- .../arch/x86/snowridgex/memory.json           | 171 ++++--------
- .../pmu-events/arch/x86/snowridgex/other.json |  30 +-
- .../arch/x86/snowridgex/uncore-io.json        |   2 -
- 5 files changed, 155 insertions(+), 311 deletions(-)
+ .../arch/x86/skylakex/metricgroups.json       |  4 --
+ .../arch/x86/skylakex/skx-metrics.json        | 58 ++++++++++---------
+ .../arch/x86/skylakex/uncore-cache.json       | 24 ++++----
+ .../x86/skylakex/uncore-interconnect.json     | 11 ++++
+ .../arch/x86/skylakex/uncore-io.json          |  2 -
+ 5 files changed, 54 insertions(+), 45 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/snowridgex/cache.json b/tools/p=
-erf/pmu-events/arch/x86/snowridgex/cache.json
-index 3410caf8a57a..c9cc89a8e03c 100644
---- a/tools/perf/pmu-events/arch/x86/snowridgex/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/snowridgex/cache.json
-@@ -311,264 +311,240 @@
-     {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json b/to=
+ols/perf/pmu-events/arch/x86/skylakex/metricgroups.json
+index 63323add9db4..4da49bb6c3da 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/metricgroups.json
+@@ -37,7 +37,6 @@
+     "InsType": "Grouping from Top-down Microarchitecture Analysis Metrics =
+spreadsheet",
+     "IoBW": "Grouping from Top-down Microarchitecture Analysis Metrics spr=
+eadsheet",
+     "L2Evicts": "Grouping from Top-down Microarchitecture Analysis Metrics=
+ spreadsheet",
+-    "LSD": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
+adsheet",
+     "LockCont": "Grouping from Top-down Microarchitecture Analysis Metrics=
+ spreadsheet",
+     "MachineClears": "Grouping from Top-down Microarchitecture Analysis Me=
+trics spreadsheet",
+     "Machine_Clears": "Grouping from Top-down Microarchitecture Analysis M=
+etrics spreadsheet",
+@@ -87,7 +86,6 @@
+     "tma_branch_resteers_group": "Metrics contributing to tma_branch_reste=
+ers category",
+     "tma_code_stlb_miss_group": "Metrics contributing to tma_code_stlb_mis=
+s category",
+     "tma_core_bound_group": "Metrics contributing to tma_core_bound catego=
+ry",
+-    "tma_divider_group": "Metrics contributing to tma_divider category",
+     "tma_dtlb_load_group": "Metrics contributing to tma_dtlb_load category=
+",
+     "tma_dtlb_store_group": "Metrics contributing to tma_dtlb_store catego=
+ry",
+     "tma_fetch_bandwidth_group": "Metrics contributing to tma_fetch_bandwi=
+dth category",
+@@ -96,7 +94,6 @@
+     "tma_fp_vector_group": "Metrics contributing to tma_fp_vector category=
+",
+     "tma_frontend_bound_group": "Metrics contributing to tma_frontend_boun=
+d category",
+     "tma_heavy_operations_group": "Metrics contributing to tma_heavy_opera=
+tions category",
+-    "tma_icache_misses_group": "Metrics contributing to tma_icache_misses =
+category",
+     "tma_issue2P": "Metrics related by the issue $issue2P",
+     "tma_issueBM": "Metrics related by the issue $issueBM",
+     "tma_issueBW": "Metrics related by the issue $issueBW",
+@@ -134,7 +131,6 @@
+     "tma_ports_utilized_0_group": "Metrics contributing to tma_ports_utili=
+zed_0 category",
+     "tma_ports_utilized_3m_group": "Metrics contributing to tma_ports_util=
+ized_3m category",
+     "tma_retiring_group": "Metrics contributing to tma_retiring category",
+-    "tma_serializing_operation_group": "Metrics contributing to tma_serial=
+izing_operation category",
+     "tma_store_bound_group": "Metrics contributing to tma_store_bound cate=
+gory",
+     "tma_store_op_utilization_group": "Metrics contributing to tma_store_o=
+p_utilization category",
+     "tma_store_stlb_miss_group": "Metrics contributing to tma_store_stlb_m=
+iss category"
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json b/too=
+ls/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
+index 1927752aa5df..7b1089bb1853 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/skx-metrics.json
+@@ -360,7 +360,7 @@
+         "MetricGroup": "BvCB;Cor;tma_issueComp",
+         "MetricName": "tma_bottleneck_compute_bound_est",
+         "MetricThreshold": "tma_bottleneck_compute_bound_est > 20",
+-        "PublicDescription": "Total pipeline cost when the execution is co=
+mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
+n long-latency execution units are busy. Related metrics: "
++        "PublicDescription": "Total pipeline cost when the execution is co=
+mpute-bound - an estimation. Covers Core Bound when High ILP as well as whe=
+n long-latency execution units are busy."
      },
      {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache where a snoop was sent, the snoop hit, and modified data was fo=
-rwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache where a snoop was sent, the snoop hit, and modified data was f=
-orwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "BriefDescription": "Total pipeline cost of external Memory- or Ca=
+che-Bandwidth related bottlenecks",
+@@ -369,7 +369,7 @@
+         "MetricGroup": "BvMB;Mem;MemoryBW;Offcore;tma_issueBW",
+         "MetricName": "tma_bottleneck_data_cache_memory_bandwidth",
+         "MetricThreshold": "tma_bottleneck_data_cache_memory_bandwidth > 2=
+0",
+-        "PublicDescription": "Total pipeline cost of external Memory- or C=
+ache-Bandwidth related bottlenecks. Related metrics: tma_fb_full, tma_info_=
+system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_uc_bound"
++        "PublicDescription": "Total pipeline cost of external Memory- or C=
+ache-Bandwidth related bottlenecks. Related metrics: tma_fb_full, tma_info_=
+system_dram_bw_use, tma_mem_bandwidth, tma_sq_full"
      },
      {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache where a snoop was sent, the snoop hit, but no data was forwarde=
-d.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache where a snoop was sent, the snoop hit, but no data was forward=
-ed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "BriefDescription": "Total pipeline cost of external Memory- or Ca=
+che-Latency related bottlenecks",
+@@ -449,7 +449,7 @@
+         "MetricName": "tma_branch_mispredicts",
+         "MetricThreshold": "tma_branch_mispredicts > 0.1 & tma_bad_specula=
+tion > 0.15",
+         "MetricgroupNoGroup": "TopdownL2",
+-        "PublicDescription": "This metric represents fraction of slots the=
+ CPU has wasted due to Branch Misprediction.  These slots are either wasted=
+ by uops fetched from an incorrectly speculated program path; or stalls whe=
+n the out-of-order part of the machine needs to recover its state from a sp=
+eculative path. Sample with: BR_MISP_RETIRED.ALL_BRANCHES. Related metrics:=
+ tma_bottleneck_mispredictions, tma_info_bad_spec_branch_misprediction_cost=
+, tma_mispredicts_resteers",
++        "PublicDescription": "This metric represents fraction of slots the=
+ CPU has wasted due to Branch Misprediction.  These slots are either wasted=
+ by uops fetched from an incorrectly speculated program path; or stalls whe=
+n the out-of-order part of the machine needs to recover its state from a sp=
+eculative path. Sample with: BR_MISP_RETIRED.ALL_BRANCHES_PS. Related metri=
+cs: tma_bottleneck_mispredictions, tma_info_bad_spec_branch_misprediction_c=
+ost, tma_mispredicts_resteers",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache where a snoop was sent, the snoop hit, and non-modified data wa=
-s forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache where a snoop was sent, the snoop hit, and non-modified data w=
-as forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -519,7 +519,7 @@
+         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
+tma_L4_group;tma_issueSyncxn;tma_l3_bound_group",
+         "MetricName": "tma_contested_accesses",
+         "MetricThreshold": "tma_contested_accesses > 0.05 & (tma_l3_bound =
+> 0.05 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to contested acce=
+sses. Contested accesses occur when data written by one Logical Processor a=
+re read by another Logical Processor on a different Physical Core. Examples=
+ of contested accesses include synchronizations such as locks; true data sh=
+aring such as modified locked variables; and false sharing. Sample with: ME=
+M_LOAD_L3_HIT_RETIRED.XSNP_FWD;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS. Related m=
+etrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma_false_=
+sharing, tma_machine_clears, tma_remote_cache",
++        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to contested acce=
+sses. Contested accesses occur when data written by one Logical Processor a=
+re read by another Logical Processor on a different Physical Core. Examples=
+ of contested accesses include synchronizations such as locks; true data sh=
+aring such as modified locked variables; and false sharing. Sample with: ME=
+M_LOAD_L3_HIT_RETIRED.XSNP_HITM_PS;MEM_LOAD_L3_HIT_RETIRED.XSNP_MISS_PS. Re=
+lated metrics: tma_bottleneck_memory_synchronization, tma_data_sharing, tma=
+_false_sharing, tma_machine_clears, tma_remote_cache",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache where a snoop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache where a snoop was sent but the snoop missed. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -540,7 +540,7 @@
+         "MetricGroup": "BvMS;Offcore;Snoop;TopdownL4;tma_L4_group;tma_issu=
+eSyncxn;tma_l3_bound_group",
+         "MetricName": "tma_data_sharing",
+         "MetricThreshold": "tma_data_sharing > 0.05 & (tma_l3_bound > 0.05=
+ & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to L3 data-sharin=
+g accesses. Data shared by multiple Logical Processors (even just read shar=
+ed) may cause increased access latency due to cache coherency. Excessive da=
+ta sharing can drastically harm multithreaded performance. Sample with: MEM=
+_LOAD_L3_HIT_RETIRED.XSNP_NO_FWD. Related metrics: tma_bottleneck_memory_sy=
+nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
+s, tma_remote_cache",
++        "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling synchronizations due to L3 data-sharin=
+g accesses. Data shared by multiple Logical Processors (even just read shar=
+ed) may cause increased access latency due to cache coherency. Excessive da=
+ta sharing can drastically harm multithreaded performance. Sample with: MEM=
+_LOAD_L3_HIT_RETIRED.XSNP_HIT_PS. Related metrics: tma_bottleneck_memory_sy=
+nchronization, tma_contested_accesses, tma_false_sharing, tma_machine_clear=
+s, tma_remote_cache",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts all code reads that were supplied by t=
-he L3 cache where no snoop was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-the L3 cache where no snoop was needed to satisfy the request. Available PD=
-IST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -605,7 +605,7 @@
+         "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
+tma_L4_group;tma_issueSyncxn;tma_store_bound_group",
+         "MetricName": "tma_false_sharing",
+         "MetricThreshold": "tma_false_sharing > 0.05 & (tma_store_bound > =
+0.2 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric roughly estimates how often CPU =
+was handling synchronizations due to False Sharing. False Sharing is a mult=
+ithreading hiccup; where multiple Logical Processors contend on different d=
+ata-elements mapped into the same cache line. Sample with: OCR.DEMAND_RFO.L=
+3_HIT.SNOOP_HITM. Related metrics: tma_bottleneck_memory_synchronization, t=
+ma_contested_accesses, tma_data_sharing, tma_machine_clears, tma_remote_cac=
+he",
++        "PublicDescription": "This metric roughly estimates how often CPU =
+was handling synchronizations due to False Sharing. False Sharing is a mult=
+ithreading hiccup; where multiple Logical Processors contend on different d=
+ata-elements mapped into the same cache line. Sample with: MEM_LOAD_L3_HIT_=
+RETIRED.XSNP_HITM_PS;OFFCORE_RESPONSE.DEMAND_RFO.L3_HIT.HITM_OTHER_CORE. Re=
+lated metrics: tma_bottleneck_memory_synchronization, tma_contested_accesse=
+s, tma_data_sharing, tma_machine_clears, tma_remote_cache",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts modified writebacks from L1 cache and =
-L2 cache that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.COREWB_M.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3000000010000",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -615,7 +615,7 @@
+         "MetricGroup": "BvMB;MemoryBW;TopdownL4;tma_L4_group;tma_issueBW;t=
+ma_issueSL;tma_issueSmSt;tma_l1_bound_group",
+         "MetricName": "tma_fb_full",
+         "MetricThreshold": "tma_fb_full > 0.3",
+-        "PublicDescription": "This metric does a *rough estimation* of how=
+ often L1D Fill Buffer unavailability limited additional L1D miss memory ac=
+cess requests to proceed. The higher the metric value; the deeper the memor=
+y hierarchy level the misses are satisfied from (metric values >1 are valid=
+). Often it hints on approaching bandwidth limits (to L2 cache; L3 cache or=
+ external memory). Related metrics: tma_bottleneck_data_cache_memory_bandwi=
+dth, tma_info_system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_store=
+_latency, tma_streaming_stores, tma_uc_bound",
++        "PublicDescription": "This metric does a *rough estimation* of how=
+ often L1D Fill Buffer unavailability limited additional L1D miss memory ac=
+cess requests to proceed. The higher the metric value; the deeper the memor=
+y hierarchy level the misses are satisfied from (metric values >1 are valid=
+). Often it hints on approaching bandwidth limits (to L2 cache; L3 cache or=
+ external memory). Related metrics: tma_bottleneck_data_cache_memory_bandwi=
+dth, tma_info_system_dram_bw_use, tma_mem_bandwidth, tma_sq_full, tma_store=
+_latency",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts modified writebacks from L1 cache and =
-L2 cache that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.COREWB_M.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3001F803C0000",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that were supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -655,7 +655,7 @@
+         "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
+oup",
+         "MetricName": "tma_fp_arith",
+         "MetricThreshold": "tma_fp_arith > 0.2 & tma_light_operations > 0.=
+6",
+-        "PublicDescription": "This metric represents overall arithmetic fl=
+oating-point (FP) operations fraction the CPU has executed (retired). Note =
+this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
+n and FMA double-counting.",
++        "PublicDescription": "This metric represents overall arithmetic fl=
+oating-point (FP) operations fraction the CPU has executed (retired). Note =
+this metric's value may exceed its parent due to use of \"Uops\" CountDomai=
+n and FMA double-counting prior to NVL.",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts modified writebacks from L1 cache and =
-L2 cache that have an outstanding request. Returns the number of cycles unt=
-il the response is received (i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.COREWB_M.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8003000000000000",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that have an outstanding request. Returns the number of cycles un=
-til the response is received (i.e. XQ to XQ latency). Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -673,7 +673,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
+group;tma_issue2P",
+         "MetricName": "tma_fp_scalar",
+         "MetricThreshold": "tma_fp_scalar > 0.1 & (tma_fp_arith > 0.2 & tm=
+a_light_operations > 0.6)",
+-        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) scalar uops fraction the CPU has retired. May overcount due to =
+FMA double counting. Related metrics: tma_fp_vector, tma_fp_vector_128b, tm=
+a_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, tma_port_5, t=
+ma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) scalar uops fraction the CPU has retired. May overcount due to =
+FMA double counting prior to NVL. Related metrics: tma_fp_vector, tma_fp_ve=
+ctor_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_1, =
+tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that have any type of response. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -682,7 +682,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
+group;tma_issue2P",
+         "MetricName": "tma_fp_vector",
+         "MetricThreshold": "tma_fp_vector > 0.1 & (tma_fp_arith > 0.2 & tm=
+a_light_operations > 0.6)",
+-        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) vector uops fraction the CPU has retired aggregated across all =
+vector widths. May overcount due to FMA double counting. Related metrics: t=
+ma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, t=
+ma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic floating=
+-point (FP) vector uops fraction the CPU has retired aggregated across all =
+vector widths. May overcount due to FMA double counting prior to NVL. Relat=
+ed metrics: tma_fp_scalar, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_v=
+ector_512b, tma_port_0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utili=
+zed_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -691,7 +691,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_128b",
+         "MetricThreshold": "tma_fp_vector_128b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
+ due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 128-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, and modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and modified data was forwarded. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -700,7 +700,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_256b",
+         "MetricThreshold": "tma_fp_vector_256b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
+ due to FMA double counting prior to LNL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 256-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_512b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, but no data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, but no data was forwarded. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -709,7 +709,7 @@
+         "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
+_group;tma_issue2P",
+         "MetricName": "tma_fp_vector_512b",
+         "MetricThreshold": "tma_fp_vector_512b > 0.1 & (tma_fp_vector > 0.=
+1 & (tma_fp_arith > 0.2 & tma_light_operations > 0.6))",
+-        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
+ due to FMA double counting. Related metrics: tma_fp_scalar, tma_fp_vector,=
+ tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_1, tma_port_5=
+, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric approximates arithmetic FP vecto=
+r uops fraction the CPU has retired for 512-bit wide vectors. May overcount=
+ due to FMA double counting prior to NVL. Related metrics: tma_fp_scalar, t=
+ma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_port_0, tma_port_=
+1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, and non-modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and non-modified data was forwarded. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -805,13 +805,12 @@
+         "PublicDescription": "Total pipeline cost of DSB (uop cache) misse=
+s - subset of the Instruction_Fetch_BW Bottleneck. Related metrics: tma_dsb=
+_switches, tma_fetch_bandwidth, tma_info_botlnk_l2_dsb_bandwidth, tma_info_=
+frontend_dsb_coverage, tma_info_inst_mix_iptb, tma_lcp"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache where a snoop w=
-as sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where a snoop =
-was sent but the snoop missed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+-        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
+es - subset of the Big_Code Bottleneck",
++        "BriefDescription": "Total pipeline cost of Instruction Cache miss=
+es - subset of the Big_Code Bottleneck.",
+         "MetricConstraint": "NO_GROUP_EVENTS",
+         "MetricExpr": "100 * (tma_fetch_latency * tma_icache_misses / (tma=
+_branch_resteers + tma_dsb_switches + tma_icache_misses + tma_itlb_misses +=
+ tma_lcp + tma_ms_switches))",
+         "MetricGroup": "Fed;FetchLat;IcMiss;tma_issueFL",
+         "MetricName": "tma_info_botlnk_l2_ic_misses",
+-        "MetricThreshold": "tma_info_botlnk_l2_ic_misses > 5",
+-        "PublicDescription": "Total pipeline cost of Instruction Cache mis=
+ses - subset of the Big_Code Bottleneck. Related metrics: "
++        "MetricThreshold": "tma_info_botlnk_l2_ic_misses > 5"
      },
      {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by the L3 cache where no snoop =
-was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by the L3 cache where no snoop=
- was needed to satisfy the request. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "BriefDescription": "Fraction of branches that are CALL or RET",
+@@ -1289,7 +1288,7 @@
+         "MetricExpr": "64 * (UNC_M_CAS_COUNT.RD + UNC_M_CAS_COUNT.WR) / 1e=
+9 / tma_info_system_time",
+         "MetricGroup": "HPC;MemOffcore;MemoryBW;SoC;tma_issueBW",
+         "MetricName": "tma_info_system_dram_bw_use",
+-        "PublicDescription": "Average external Memory Bandwidth Use for re=
+ads and writes [GB / sec]. Related metrics: tma_bottleneck_data_cache_memor=
+y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full, tma_uc_bound"
++        "PublicDescription": "Average external Memory Bandwidth Use for re=
+ads and writes [GB / sec]. Related metrics: tma_bottleneck_data_cache_memor=
+y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that ha=
-ve any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that h=
-ave any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "BriefDescription": "Giga Floating Point Operations Per Second",
+@@ -1392,6 +1391,12 @@
+         "MetricGroup": "Power",
+         "MetricName": "tma_info_system_turbo_utilization"
+     },
++    {
++        "BriefDescription": "Measured Average Uncore Frequency for the SoC=
+ [GHz] - CBB frequency",
++        "MetricExpr": "tma_info_system_socket_clks / 1e9 / tma_info_system=
+_time",
++        "MetricGroup": "SoC",
++        "MetricName": "tma_info_system_uncore_frequency"
++    },
+     {
+         "BriefDescription": "Per-Logical Processor actual clocks when the =
+Logical Processor is active.",
+         "MetricExpr": "CPU_CLK_UNHALTED.THREAD",
+@@ -1537,7 +1542,6 @@
+         "MetricGroup": "TopdownL5;tma_L5_group;tma_ports_utilized_3m_group=
+",
+         "MetricName": "tma_load_op_utilization",
+         "MetricThreshold": "tma_load_op_utilization > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port for Load operations. Sample with: =
+UOPS_DISPATCHED.PORT_2_3",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1587,7 +1591,7 @@
+     {
+         "BriefDescription": "This metric estimates fraction of cycles whil=
+e the memory subsystem was handling loads from local memory",
+         "MetricExpr": "59.5 * tma_info_system_core_frequency * MEM_LOAD_L3=
+_MISS_RETIRED.LOCAL_DRAM * (1 + MEM_LOAD_RETIRED.FB_HIT / MEM_LOAD_RETIRED.=
+L1_MISS / 2) / tma_info_thread_clks",
+-        "MetricGroup": "Server;TopdownL5;tma_L5_group;tma_mem_latency_grou=
+p",
++        "MetricGroup": "TopdownL5;tma_L5_group;tma_mem_latency_group",
+         "MetricName": "tma_local_mem",
+         "MetricThreshold": "tma_local_mem > 0.1 & (tma_mem_latency > 0.1 &=
+ (tma_l3_miss_bound > 0.1 & (tma_memory_bound > 0.2 & tma_backend_bound > 0=
+.2)))",
+         "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling loads from local memory. Caching will =
+improve the latency and increase performance. Sample with: MEM_LOAD_L3_MISS=
+_RETIRED.LOCAL_DRAM",
+@@ -1620,7 +1624,7 @@
+         "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
+ssueBW;tma_l3_miss_bound_group",
+         "MetricName": "tma_mem_bandwidth",
+         "MetricThreshold": "tma_mem_bandwidth > 0.2 & (tma_l3_miss_bound >=
+ 0.1 & (tma_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric estimates fraction of cycles whe=
+re the core's performance was likely hurt due to approaching bandwidth limi=
+ts of external memory - DRAM ([SPR-HBM] and/or HBM).  The underlying heuris=
+tic assumes that a similar off-core traffic is generated by all IA cores. T=
+his metric does not aggregate non-data-read requests by this logical proces=
+sor; requests from other IA Logical Processors/Physical Cores/sockets; or o=
+ther non-IA devices like GPU; hence the maximum external memory bandwidth l=
+imits may or may not be approached when this metric is flagged (see Uncore =
+counters for that). Related metrics: tma_bottleneck_data_cache_memory_bandw=
+idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full, tma_uc_bound",
++        "PublicDescription": "This metric estimates fraction of cycles whe=
+re the core's performance was likely hurt due to approaching bandwidth limi=
+ts of external memory - DRAM ([SPR-HBM] and/or HBM).  The underlying heuris=
+tic assumes that a similar off-core traffic is generated by all IA cores. T=
+his metric does not aggregate non-data-read requests by this logical proces=
+sor; requests from other IA Logical Processors/Physical Cores/sockets; or o=
+ther non-IA devices like GPU; hence the maximum external memory bandwidth l=
+imits may or may not be approached when this metric is flagged (see Uncore =
+counters for that). Related metrics: tma_bottleneck_data_cache_memory_bandw=
+idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, and modi=
-fied data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache where a snoop was sent, the snoop hit, and mod=
-ified data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1685,7 +1689,7 @@
+         "MetricGroup": "TopdownL5;tma_L5_group;tma_issueMV;tma_ports_utili=
+zed_0_group",
+         "MetricName": "tma_mixing_vectors",
+         "MetricThreshold": "tma_mixing_vectors > 0.05",
+-        "PublicDescription": "This metric estimates penalty in terms of pe=
+rcentage of([SKL+] injected blend uops out of all Uops Issued -- the Count =
+Domain; [ADL+] cycles). Usually a Mixing_Vectors over 5% is worth investiga=
+ting. Read more in Appendix B1 of the Optimizations Guide for this topic. R=
+elated metrics: tma_info_inst_mix_vectormixpki, tma_ms_switches",
++        "PublicDescription": "This metric estimates penalty in terms of pe=
+rcentage of([SKL+] injected blend uops out of all Uops Issued -- the Count =
+Domain; [ADL+] cycles). Usually a Mixing_Vectors over 5% is worth investiga=
+ting. Read more in Appendix B1 of the Optimizations Guide for this topic. R=
+elated metrics: tma_ms_switches",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, but no d=
-ata was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_NO_FWD"=
-,
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache where a snoop was sent, the snoop hit, but no =
-data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1694,7 +1698,7 @@
+         "MetricGroup": "FetchLat;MicroSeq;TopdownL3;tma_L3_group;tma_fetch=
+_latency_group;tma_issueMC;tma_issueMS;tma_issueMV;tma_issueSO",
+         "MetricName": "tma_ms_switches",
+         "MetricThreshold": "tma_ms_switches > 0.05 & (tma_fetch_latency > =
+0.1 & tma_frontend_bound > 0.15)",
+-        "PublicDescription": "This metric estimates the fraction of cycles=
+ when the CPU was stalled due to switches of uop delivery to the Microcode =
+Sequencer (MS). Commonly used instructions are optimized for delivery by th=
+e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
+ain operations cannot be handled natively by the execution pipeline; and mu=
+st be performed by microcode (small programs injected into the execution st=
+ream). Switching to the MS too often can negatively impact performance. The=
+ MS is designated to deliver long uop flows required by CISC instructions l=
+ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
+with Denormals. Sample with: IDQ.MS_SWITCHES. Related metrics: tma_bottlene=
+ck_irregular_overhead, tma_clears_resteers, tma_info_inst_mix_vectormixpki,=
+ tma_l1_bound, tma_machine_clears, tma_microcode_sequencer, tma_mixing_vect=
+ors, tma_serializing_operation",
++        "PublicDescription": "This metric estimates the fraction of cycles=
+ when the CPU was stalled due to switches of uop delivery to the Microcode =
+Sequencer (MS). Commonly used instructions are optimized for delivery by th=
+e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
+ain operations cannot be handled natively by the execution pipeline; and mu=
+st be performed by microcode (small programs injected into the execution st=
+ream). Switching to the MS too often can negatively impact performance. The=
+ MS is designated to deliver long uop flows required by CISC instructions l=
+ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
+with Denormals. Sample with: IDQ.MS_SWITCHES. Related metrics: tma_bottlene=
+ck_irregular_overhead, tma_clears_resteers, tma_l1_bound, tma_machine_clear=
+s, tma_microcode_sequencer, tma_mixing_vectors, tma_serializing_operation",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, and non-=
-modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_WITH_FW=
-D",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache where a snoop was sent, the snoop hit, and non=
--modified data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1749,7 +1753,7 @@
+         "MetricGroup": "Compute;TopdownL6;tma_L6_group;tma_alu_op_utilizat=
+ion_group;tma_issue2P",
+         "MetricName": "tma_port_0",
+         "MetricThreshold": "tma_port_0 > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd =
+branch). Sample with: UOPS_DISPATCHED.PORT_0. Related metrics: tma_fp_scala=
+r, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512=
+b, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd =
+branch). Sample with: UOPS_DISPATCHED_PORT.PORT_0. Related metrics: tma_fp_=
+scalar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vecto=
+r_512b, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache where a snoop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache where a snoop was sent but the snoop missed. A=
-vailable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1758,7 +1762,7 @@
+         "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
+p;tma_issue2P",
+         "MetricName": "tma_port_1",
+         "MetricThreshold": "tma_port_1 > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 1 (ALU). Sample with: UOPS_DISPATC=
+HED.PORT_1. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_12=
+8b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_5, tma_por=
+t_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 1 (ALU). Sample with: UOPS_DISPATC=
+HED_PORT.PORT_1. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vect=
+or_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_port_0, tma_port_5, tm=
+a_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by the L3 cache where no snoop was needed to satisfy the reques=
-t.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_NOT_NEEDED"=
-,
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by the L3 cache where no snoop was needed to satisfy the reque=
-st. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1794,7 +1798,7 @@
+         "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
+p;tma_issue2P",
+         "MetricName": "tma_port_5",
+         "MetricThreshold": "tma_port_5 > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 5 ([SNB+] Branches and ALU; [HSW+]=
+ ALU). Sample with: UOPS_DISPATCHED.PORT_5. Related metrics: tma_fp_scalar,=
+ tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b,=
+ tma_port_0, tma_port_1, tma_port_6, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 5 ([SNB+] Branches and ALU; [HSW+]=
+ ALU). Sample with: UOPS_DISPATCHED_PORT.PORT_5. Related metrics: tma_fp_sc=
+alar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_=
+512b, tma_port_0, tma_port_1, tma_port_6, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
      {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that ha=
-ve an outstanding request. Returns the number of cycles until the response =
-is received (i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that h=
-ave an outstanding request. Returns the number of cycles until the response=
- is received (i.e. XQ to XQ latency). Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+@@ -1803,7 +1807,7 @@
+         "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
+p;tma_issue2P",
+         "MetricName": "tma_port_6",
+         "MetricThreshold": "tma_port_6 > 0.6",
+-        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 6 ([HSW+] Primary Branch and simpl=
+e ALU). Sample with: UOPS_DISPATCHED.PORT_1. Related metrics: tma_fp_scalar=
+, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b=
+, tma_port_0, tma_port_1, tma_port_5, tma_ports_utilized_2",
++        "PublicDescription": "This metric represents Core fraction of cycl=
+es CPU dispatched uops on execution port 6 ([HSW+] Primary Branch and simpl=
+e ALU). Sample with: UOPS_DISPATCHED_PORT.PORT_1. Related metrics: tma_fp_s=
+calar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector=
+_512b, tma_port_0, tma_port_1, tma_port_5, tma_ports_utilized_2",
+         "ScaleUnit": "100%"
      },
-@@ -576,11 +552,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.ANY_RESPONSE",
+     {
+@@ -1923,7 +1927,7 @@
+         "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
+ssueBW;tma_l3_bound_group",
+         "MetricName": "tma_sq_full",
+         "MetricThreshold": "tma_sq_full > 0.3 & (tma_l3_bound > 0.05 & (tm=
+a_memory_bound > 0.2 & tma_backend_bound > 0.2))",
+-        "PublicDescription": "This metric measures fraction of cycles wher=
+e the Super Queue (SQ) was full taking into account all request-types and b=
+oth hardware SMT threads (Logical Processors). Related metrics: tma_bottlen=
+eck_data_cache_memory_bandwidth, tma_fb_full, tma_info_system_dram_bw_use, =
+tma_mem_bandwidth, tma_uc_bound",
++        "PublicDescription": "This metric measures fraction of cycles wher=
+e the Super Queue (SQ) was full taking into account all request-types and b=
+oth hardware SMT threads (Logical Processors). Related metrics: tma_bottlen=
+eck_data_cache_memory_bandwidth, tma_fb_full, tma_info_system_dram_bw_use, =
+tma_mem_bandwidth",
+         "ScaleUnit": "100%"
+     },
+     {
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json b/to=
+ols/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
+index da46a3aeb58c..9225eb5196ad 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-cache.json
+@@ -1746,7 +1746,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests",
++        "BriefDescription": "read requests from home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS",
+@@ -1756,7 +1756,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests from a unit on this socket",
++        "BriefDescription": "read requests from local home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS_LOCAL",
+@@ -1766,7 +1766,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read requests from a remote socket",
++        "BriefDescription": "read requests from remote home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.READS_REMOTE",
+@@ -1776,7 +1776,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Write requests",
++        "BriefDescription": "write requests from home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES",
+@@ -1786,7 +1786,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Write Requests from a unit on this socket",
++        "BriefDescription": "write requests from local home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES_LOCAL",
+@@ -1796,7 +1796,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "Read and Write Requests; Writes Remote",
++        "BriefDescription": "write requests from remote home agent",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x50",
+         "EventName": "UNC_CHA_REQUESTS.WRITES_REMOTE",
+@@ -8873,7 +8873,7 @@
+         "Unit": "CHA"
+     },
+     {
+-        "BriefDescription": "read requests from home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.ANY_RESPONSE Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "EventCode": "0x50",
+@@ -8883,7 +8883,7 @@
+         "Unit": "CHA"
      },
-@@ -588,11 +563,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT",
+     {
+-        "BriefDescription": "read requests from local home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS_LOCAL",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "EventCode": "0x50",
+@@ -8893,7 +8893,7 @@
+         "Unit": "CHA"
      },
-@@ -600,11 +574,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HITM",
+     {
+-        "BriefDescription": "read requests from remote home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.READS_REMOTE",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HITM Available PDIST counters: 0"=
-,
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "EventCode": "0x50",
+@@ -8904,7 +8904,7 @@
+         "Unit": "CHA"
      },
-@@ -612,11 +585,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_NO_FWD",
+     {
+-        "BriefDescription": "write requests from home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_NO_FWD Available PDIST counte=
-rs: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "EventCode": "0x50",
+@@ -8914,7 +8914,7 @@
+         "Unit": "CHA"
      },
-@@ -624,11 +596,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
+     {
+-        "BriefDescription": "write requests from local home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES_LOCAL",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_HIT_WITH_FWD Available PDIST coun=
-ters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+         "EventCode": "0x50",
+@@ -8924,7 +8924,7 @@
+         "Unit": "CHA"
      },
-@@ -636,11 +607,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_MISS",
+     {
+-        "BriefDescription": "write requests from remote home agent",
++        "BriefDescription": "This event is deprecated. Refer to new event =
+UNC_CHA_REQUESTS.WRITES_REMOTE",
          "Counter": "0,1,2,3",
          "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_MISS Available PDIST counters: 0"=
-,
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -648,11 +618,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_HIT.SNOOP_NOT_NEEDED Available PDIST counte=
-rs: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -660,616 +629,560 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.OUTSTANDING",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.OUTSTANDING Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that have any type o=
-f response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that have any type =
-of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache where a snoop was sent, the snoop hit, and modified data was=
- forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and modified data wa=
-s forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache where a snoop was sent, the snoop hit, but no data was forwa=
-rded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, but no data was forw=
-arded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache where a snoop was sent, the snoop hit, and non-modified data=
- was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent, the snoop hit, and non-modified dat=
-a was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache where a snoop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where a snoop was sent but the snoop missed. Available PDIS=
-T counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y the L3 cache where no snoop was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by the L3 cache where no snoop was needed to satisfy the request. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that have an outstan=
-ding request. Returns the number of cycles until the response is received (=
-i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that have an outsta=
-nding request. Returns the number of cycles until the response is received =
-(i.e. XQ to XQ latency). Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify a full 6=
-4 byte cacheline that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.FULL_STREAMING_WR.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x801F803C0000",
--        "PublicDescription": "Counts streaming stores which modify a full =
-64 byte cacheline that were supplied by the L3 cache. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L1 data cache hardware prefetches and =
-software prefetches (except PREFETCHW and PFRFO) that have any type of resp=
-onse.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L1D_AND_SWPF.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10400",
--        "PublicDescription": "Counts L1 data cache hardware prefetches and=
- software prefetches (except PREFETCHW and PFRFO) that have any type of res=
-ponse. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L1 data cache hardware prefetches and =
-software prefetches (except PREFETCHW and PFRFO) that were supplied by the =
-L3 cache where a snoop was sent, the snoop hit, and modified data was forwa=
-rded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L1D_AND_SWPF.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0400",
--        "PublicDescription": "Counts L1 data cache hardware prefetches and=
- software prefetches (except PREFETCHW and PFRFO) that were supplied by the=
- L3 cache where a snoop was sent, the snoop hit, and modified data was forw=
-arded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that have any type of response. Available P=
-DIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache. Availab=
-le PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, and modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, and modified data was forwarded. Available P=
-DIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, but no data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, but no data was forwarded. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, and non-modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, and non-modified data was forwarded. Availab=
-le PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent but the snoop missed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by the L3 cache where no =
-snoop was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by the L3 cache where no=
- snoop was needed to satisfy the request. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that have an outstanding request. Returns th=
-e number of cycles until the response is received (i.e. XQ to XQ latency)."=
-,
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that have an outstanding request. Returns t=
-he number of cycles until the response is received (i.e. XQ to XQ latency).=
- Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that have any type of response. Available P=
-DIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache. Availab=
-le PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, and modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, and modified data was forwarded. Available P=
-DIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, but no data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, but no data was forwarded. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent, the snoop hit, and non-modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent, the snoop hit, and non-modified data was forwarded. Availab=
-le PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache where a s=
-noop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache where a =
-snoop was sent but the snoop missed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by the L3 cache where no =
-snoop was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by the L3 cache where no=
- snoop was needed to satisfy the request. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that have any type of response. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, and modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and modified data was forwarded. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, but no data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, but no data was forwarded. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache where a snoop w=
-as sent, the snoop hit, and non-modified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache where a snoop =
-was sent, the snoop hit, and non-modified data was forwarded. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache where a snoop w=
-as sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache where a snoop =
-was sent but the snoop missed. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by the L3 cache where no snoop =
-was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by the L3 cache where no snoop=
- was needed to satisfy the request. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that have an outstanding request. Returns the numb=
-er of cycles until the response is received (i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that have an outstanding request. Returns the num=
-ber of cycles until the response is received (i.e. XQ to XQ latency). Avail=
-able PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache that=
- miss the L2 cache that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L1WB_M.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1000000010000",
--        "PublicDescription": "Counts modified writebacks from L1 cache tha=
-t miss the L2 cache that have any type of response. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache that=
- miss the L2 cache that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L1WB_M.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1001F803C0000",
--        "PublicDescription": "Counts modified writebacks from L1 cache tha=
-t miss the L2 cache that were supplied by the L3 cache. Available PDIST cou=
-nters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writeBacks from L2 cache that=
- miss the L3 cache that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L2WB_M.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2000000010000",
--        "PublicDescription": "Counts modified writeBacks from L2 cache tha=
-t miss the L3 cache that have any type of response. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writeBacks from L2 cache that=
- miss the L3 cache that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L2WB_M.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2001F803C0000",
--        "PublicDescription": "Counts modified writeBacks from L2 cache tha=
-t miss the L3 cache that were supplied by the L3 cache. Available PDIST cou=
-nters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify only par=
-t of a 64 byte cacheline that were supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PARTIAL_STREAMING_WR.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x401F803C0000",
--        "PublicDescription": "Counts streaming stores which modify only pa=
-rt of a 64 byte cacheline that were supplied by the L3 cache. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that hav=
-e any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that ha=
-ve any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache where a snoop was sent, the snoop hit, and modif=
-ied data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10003C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, and modi=
-fied data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache where a snoop was sent, the snoop hit, but no da=
-ta was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, but no d=
-ata was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache where a snoop was sent, the snoop hit, and non-m=
-odified data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache where a snoop was sent, the snoop hit, and non-=
-modified data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache where a snoop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2003C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache where a snoop was sent but the snoop missed. Av=
-ailable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by the L3 cache where no snoop was needed to satisfy the request=
-.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1003C0477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by the L3 cache where no snoop was needed to satisfy the reques=
-t. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that hav=
-e an outstanding request. Returns the number of cycles until the response i=
-s received (i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that ha=
-ve an outstanding request. Returns the number of cycles until the response =
-is received (i.e. XQ to XQ latency). Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores that were supplied by=
- the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.STREAMING_WR.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1F803C0800",
--        "PublicDescription": "Counts streaming stores that were supplied b=
-y the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x101F803C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache where a snoop was sent, the snoop hit, and modified data=
- was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT.SNOOP_HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1010003C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache where a snoop was sent, the snoop hit, and modified dat=
-a was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache where a snoop was sent, the snoop hit, but no data was f=
-orwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT.SNOOP_HIT_NO_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1004003C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache where a snoop was sent, the snoop hit, but no data was =
-forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache where a snoop was sent, the snoop hit, and non-modified =
-data was forwarded.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1008003C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache where a snoop was sent, the snoop hit, and non-modified=
- data was forwarded. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache where a snoop was sent but the snoop missed.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT.SNOOP_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1002003C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache where a snoop was sent but the snoop missed. Available =
-PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by the L3 cache where no snoop was needed to satisfy the request.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_HIT.SNOOP_NOT_NEEDED",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1001003C0000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by the L3 cache where no snoop was needed to satisfy the request. Avail=
-able PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory writes that were suppl=
-ied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_WR.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x201F803C0000",
--        "PublicDescription": "Counts uncached memory writes that were supp=
-lied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-diff --git a/tools/perf/pmu-events/arch/x86/snowridgex/counter.json b/tools=
-/perf/pmu-events/arch/x86/snowridgex/counter.json
-index 5ae30dc3c1ac..eab0cbbdd502 100644
---- a/tools/perf/pmu-events/arch/x86/snowridgex/counter.json
-+++ b/tools/perf/pmu-events/arch/x86/snowridgex/counter.json
-@@ -41,7 +41,7 @@
-     },
-     {
-         "Unit": "UBOX",
--        "CountersNumFixed": 1,
-+        "CountersNumFixed": "1",
-         "CountersNumGeneric": "2"
+         "EventCode": "0x50",
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.js=
+on b/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
+index 08311bdb2b20..59fdd7fa7ba0 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-interconnect.json
+@@ -13760,5 +13760,16 @@
+         "PerPkg": "1",
+         "PublicDescription": "Number outstanding register requests within =
+message channel tracker",
+         "Unit": "UBOX"
++    },
++    {
++        "BriefDescription": "UPI interconnect send bandwidth for payload. =
+Derived from unc_upi_txl_flits.all_data",
++        "Counter": "0,1,2,3",
++        "EventCode": "0x2",
++        "EventName": "UPI_DATA_BANDWIDTH_TX",
++        "PerPkg": "1",
++        "PublicDescription": "Counts valid data FLITs (80 bit FLow control=
+ unITs: 64bits of data) transmitted (TxL) via any of the 3 Intel(R) Ultra P=
+ath Interconnect (UPI) slots on this UPI unit.",
++        "ScaleUnit": "7.11E-06Bytes",
++        "UMask": "0xf",
++        "Unit": "UPI"
      }
  ]
-\ No newline at end of file
-diff --git a/tools/perf/pmu-events/arch/x86/snowridgex/memory.json b/tools/=
-perf/pmu-events/arch/x86/snowridgex/memory.json
-index 417cd78fc048..0370c41ef7f1 100644
---- a/tools/perf/pmu-events/arch/x86/snowridgex/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/snowridgex/memory.json
-@@ -30,154 +30,140 @@
-     {
-         "BriefDescription": "Counts all code reads that were supplied by D=
-RAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all code reads that were not supplied =
-by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000044",
--        "PublicDescription": "Counts all code reads that were not supplied=
- by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all code reads that were not supplied =
-by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000044",
--        "PublicDescription": "Counts all code reads that were not supplied=
- by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all code reads that were supplied by D=
-RAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000044",
--        "PublicDescription": "Counts all code reads that were supplied by =
-DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache and =
-L2 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.COREWB_M.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3002184000000",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that were not supplied by the L3 cache. Available PDIST counters:=
- 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache and =
-L2 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.COREWB_M.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x3002184000000",
--        "PublicDescription": "Counts modified writebacks from L1 cache and=
- L2 cache that were not supplied by the L3 cache. Available PDIST counters:=
- 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by DRAM. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand instruction fetches and L1 inst=
-ruction cache prefetches that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_CODE_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by DRAM. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere not supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere not supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts cacheable demand data reads, L1 data c=
-ache hardware prefetches and software prefetches (except PREFETCHW) that we=
-re supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_AND_L1PF_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000001",
--        "PublicDescription": "Counts cacheable demand data reads, L1 data =
-cache hardware prefetches and software prefetches (except PREFETCHW) that w=
-ere supplied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -185,11 +171,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.DRAM",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.DRAM Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -197,11 +182,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -209,11 +193,10 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS_LOCAL",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.L3_MISS_LOCAL Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -221,440 +204,400 @@
-         "BriefDescription": "This event is deprecated. Refer to new event =
-OCR.DEMAND_DATA_AND_L1PF_RD.LOCAL_DRAM",
-         "Counter": "0,1,2,3",
-         "Deprecated": "1",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_DATA_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000001",
--        "PublicDescription": "This event is deprecated. Refer to new event=
- OCR.DEMAND_DATA_AND_L1PF_RD.LOCAL_DRAM Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were not suppli=
-ed by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were not suppl=
-ied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were not suppli=
-ed by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were not suppl=
-ied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts demand reads for ownership (RFO) and s=
-oftware prefetches for exclusive ownership (PREFETCHW) that were supplied b=
-y DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.DEMAND_RFO.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) and =
-software prefetches for exclusive ownership (PREFETCHW) that were supplied =
-by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify a full 6=
-4 byte cacheline that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.FULL_STREAMING_WR.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x802184000000",
--        "PublicDescription": "Counts streaming stores which modify a full =
-64 byte cacheline that were not supplied by the L3 cache. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify a full 6=
-4 byte cacheline that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.FULL_STREAMING_WR.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x802184000000",
--        "PublicDescription": "Counts streaming stores which modify a full =
-64 byte cacheline that were not supplied by the L3 cache. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by DRAM. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were not supplied by the L3 cache. Ava=
-ilable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were not supplied by the L3 cache. Ava=
-ilable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch code reads =
-(written to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_CODE_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000040",
--        "PublicDescription": "Counts L2 cache hardware prefetch code reads=
- (written to the L2 cache only) that were supplied by DRAM. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by DRAM. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were not supplied by the L3 cache. Ava=
-ilable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were not supplied by the L3 cache. Ava=
-ilable PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch data reads =
-(written to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_DATA_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000010",
--        "PublicDescription": "Counts L2 cache hardware prefetch data reads=
- (written to the L2 cache only) that were supplied by DRAM. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by DRAM. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts L2 cache hardware prefetch RFOs (writt=
-en to the L2 cache only) that were supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.HWPF_L2_RFO.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000020",
--        "PublicDescription": "Counts L2 cache hardware prefetch RFOs (writ=
-ten to the L2 cache only) that were supplied by DRAM. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache that=
- miss the L2 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L1WB_M.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1002184000000",
--        "PublicDescription": "Counts modified writebacks from L1 cache tha=
-t miss the L2 cache that were not supplied by the L3 cache. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writebacks from L1 cache that=
- miss the L2 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L1WB_M.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1002184000000",
--        "PublicDescription": "Counts modified writebacks from L1 cache tha=
-t miss the L2 cache that were not supplied by the L3 cache. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writeBacks from L2 cache that=
- miss the L3 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L2WB_M.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2002184000000",
--        "PublicDescription": "Counts modified writeBacks from L2 cache tha=
-t miss the L3 cache that were not supplied by the L3 cache. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts modified writeBacks from L2 cache that=
- miss the L3 cache that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.L2WB_M.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2002184000000",
--        "PublicDescription": "Counts modified writeBacks from L2 cache tha=
-t miss the L3 cache that were not supplied by the L3 cache. Available PDIST=
- counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts miscellaneous requests, such as I/O ac=
-cesses, that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.OTHER.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184008000",
--        "PublicDescription": "Counts miscellaneous requests, such as I/O a=
-ccesses, that were not supplied by the L3 cache. Available PDIST counters: =
-0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts miscellaneous requests, such as I/O ac=
-cesses, that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.OTHER.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184008000",
--        "PublicDescription": "Counts miscellaneous requests, such as I/O a=
-ccesses, that were not supplied by the L3 cache. Available PDIST counters: =
-0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify only par=
-t of a 64 byte cacheline that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PARTIAL_STREAMING_WR.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x402184000000",
--        "PublicDescription": "Counts streaming stores which modify only pa=
-rt of a 64 byte cacheline that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify only par=
-t of a 64 byte cacheline that were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PARTIAL_STREAMING_WR.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x402184000000",
--        "PublicDescription": "Counts streaming stores which modify only pa=
-rt of a 64 byte cacheline that were not supplied by the L3 cache. Available=
- PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all hardware and software prefetches t=
-hat were not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PREFETCHES.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000470",
--        "PublicDescription": "Counts all hardware and software prefetches =
-that were not supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re not supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e not supplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re not supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all data read, code read and RFO reque=
-sts including demands and prefetches to the core caches (L1 or L2) that wer=
-e supplied by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.READS_TO_CORE.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x184000477",
--        "PublicDescription": "Counts all data read, code read and RFO requ=
-ests including demands and prefetches to the core caches (L1 or L2) that we=
-re supplied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores that were not supplie=
-d by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.STREAMING_WR.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000800",
--        "PublicDescription": "Counts streaming stores that were not suppli=
-ed by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores that were not supplie=
-d by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.STREAMING_WR.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x2184000800",
--        "PublicDescription": "Counts streaming stores that were not suppli=
-ed by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x100184000000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were not su=
-pplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x102184000000",
--        "PublicDescription": "Counts uncached memory reads that were not s=
-upplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were not su=
-pplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x102184000000",
--        "PublicDescription": "Counts uncached memory reads that were not s=
-upplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that were suppli=
-ed by DRAM.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.LOCAL_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x100184000000",
--        "PublicDescription": "Counts uncached memory reads that were suppl=
-ied by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory writes that were not s=
-upplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_WR.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x202184000000",
--        "PublicDescription": "Counts uncached memory writes that were not =
-supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory writes that were not s=
-upplied by the L3 cache.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_WR.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x202184000000",
--        "PublicDescription": "Counts uncached memory writes that were not =
-supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     }
-diff --git a/tools/perf/pmu-events/arch/x86/snowridgex/other.json b/tools/p=
-erf/pmu-events/arch/x86/snowridgex/other.json
-index 2cdc6b64f31d..4c0cf612f34b 100644
---- a/tools/perf/pmu-events/arch/x86/snowridgex/other.json
-+++ b/tools/perf/pmu-events/arch/x86/snowridgex/other.json
-@@ -109,110 +109,100 @@
-     {
-         "BriefDescription": "Counts all code reads that have any type of r=
-esponse.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10044",
--        "PublicDescription": "Counts all code reads that have any type of =
-response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all code reads that have an outstandin=
-g request. Returns the number of cycles until the response is received (i.e=
-. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.ALL_CODE_RD.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000000000000044",
--        "PublicDescription": "Counts all code reads that have an outstandi=
-ng request. Returns the number of cycles until the response is received (i.=
-e. XQ to XQ latency). Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify a full 6=
-4 byte cacheline that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.FULL_STREAMING_WR.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x800000010000",
--        "PublicDescription": "Counts streaming stores which modify a full =
-64 byte cacheline that have any type of response. Available PDIST counters:=
- 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts miscellaneous requests, such as I/O ac=
-cesses, that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.OTHER.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x18000",
--        "PublicDescription": "Counts miscellaneous requests, such as I/O a=
-ccesses, that have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores which modify only par=
-t of a 64 byte cacheline that have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PARTIAL_STREAMING_WR.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x400000010000",
--        "PublicDescription": "Counts streaming stores which modify only pa=
-rt of a 64 byte cacheline that have any type of response. Available PDIST c=
-ounters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts all hardware and software prefetches t=
-hat have any type of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.PREFETCHES.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10470",
--        "PublicDescription": "Counts all hardware and software prefetches =
-that have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts streaming stores that have any type of=
- response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.STREAMING_WR.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10800",
--        "PublicDescription": "Counts streaming stores that have any type o=
-f response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that have any ty=
-pe of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x100000010000",
--        "PublicDescription": "Counts uncached memory reads that have any t=
-ype of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory reads that have an out=
-standing request. Returns the number of cycles until the response is receiv=
-ed (i.e. XQ to XQ latency).",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_RD.OUTSTANDING",
-         "MSRIndex": "0x1a6",
-         "MSRValue": "0x8000100000000000",
--        "PublicDescription": "Counts uncached memory reads that have an ou=
-tstanding request. Returns the number of cycles until the response is recei=
-ved (i.e. XQ to XQ latency). Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-     {
-         "BriefDescription": "Counts uncached memory writes that have any t=
-ype of response.",
-         "Counter": "0,1,2,3",
--        "EventCode": "0XB7",
-+        "EventCode": "0xB7",
-         "EventName": "OCR.UC_WR.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x200000010000",
--        "PublicDescription": "Counts uncached memory writes that have any =
-type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     }
-diff --git a/tools/perf/pmu-events/arch/x86/snowridgex/uncore-io.json b/too=
-ls/perf/pmu-events/arch/x86/snowridgex/uncore-io.json
-index dff3c5a9f0d7..cfd03328bbcb 100644
---- a/tools/perf/pmu-events/arch/x86/snowridgex/uncore-io.json
-+++ b/tools/perf/pmu-events/arch/x86/snowridgex/uncore-io.json
+diff --git a/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json b/tools=
+/perf/pmu-events/arch/x86/skylakex/uncore-io.json
+index bce46dd4f395..75b0b58630b5 100644
+--- a/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json
++++ b/tools/perf/pmu-events/arch/x86/skylakex/uncore-io.json
 @@ -9,7 +9,6 @@
          "MetricExpr": "UNC_IIO_DATA_REQ_OF_CPU.MEM_READ.PART0 + UNC_IIO_DA=
 TA_REQ_OF_CPU.MEM_READ.PART1 + UNC_IIO_DATA_REQ_OF_CPU.MEM_READ.PART2 + UNC=
@@ -2572,11 +865,13 @@ _IIO_DATA_REQ_OF_CPU.MEM_READ.PART3",
          "MetricName": "LLC_MISSES.PCIE_READ",
          "PerPkg": "1",
 -        "PortMask": "0x01",
-         "PublicDescription": "Data requested of the CPU : Card reading fro=
-m DRAM : Number of DWs (4 bytes) the card requests of the main die.    Incl=
-udes all requests initiated by the Card, including reads and writes. : x16 =
-card plugged in to Lane 0/1/2/3, Or x8 card plugged in to Lane 0/1, Or x4 c=
-ard is plugged in to slot 0",
+         "PublicDescription": "Counts every read request for 4 bytes of dat=
+a made by IIO Part0 to a unit on the main die (generally memory). In the ge=
+neral case, Part0 refers to a standard PCIe card of any size (x16,x8,x4) th=
+at is plugged directly into one of the PCIe slots. Part0 could also refer t=
+o any device plugged into the first slot of a PCIe riser card or to a devic=
+e attached to the IIO unit which starts its use of the bus using lane 0 of =
+the 16 lanes supported by the bus.",
          "ScaleUnit": "4Bytes",
          "UMask": "0x4",
 @@ -25,7 +24,6 @@
@@ -2586,11 +881,13 @@ UNC_IIO_DATA_REQ_OF_CPU.MEM_WRITE.PART3",
          "MetricName": "LLC_MISSES.PCIE_WRITE",
          "PerPkg": "1",
 -        "PortMask": "0x01",
-         "PublicDescription": "Data requested of the CPU : Card writing to =
-DRAM : Number of DWs (4 bytes) the card requests of the main die.    Includ=
-es all requests initiated by the Card, including reads and writes. : x16 ca=
-rd plugged in to Lane 0/1/2/3, Or x8 card plugged in to Lane 0/1, Or x4 car=
-d is plugged in to slot 0",
+         "PublicDescription": "Counts every write request of 4 bytes of dat=
+a made by IIO Part0 to a unit on the main die (generally memory). In the ge=
+neral case, Part0 refers to a standard PCIe card of any size (x16,x8,x4) th=
+at is plugged directly into one of the PCIe slots. Part0 could also refer t=
+o any device plugged into the first slot of a PCIe riser card or to a devic=
+e attached to the IIO unit which starts its use of the bus using lane 0 of =
+the 16 lanes supported by the bus.",
          "ScaleUnit": "4Bytes",
          "UMask": "0x1",
 --=20
