@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232652;
-	b=ZE98SGiIaer6672Llf6s+UH+J8bgzmjiCzdmuCkhvMqzTz+qYr34XkmJEsby/uHC1i6I
-	 Jg8BQl2KoraiYzQ41FT2kH/QNhD4+H0nILwaSAmUken/6LwQw0FENcakLa0upaxkhpK+k
-	 TTTquwNWBF4vrYz2Yi3AR8yIJcOdqmy9nhzvvCFvH6eUmyrEJuA6n11Bi8mLYa5U3icfd
-	 AXlXXfNCoqkt2pAX5Ob/pjqA8Ucc1ZnWJakj79GZzR008ZXvj+/fMXnmE5JA3VKC79sFR
-	 PJ8b3K2dmyn/4K3Y+NC6EFkPtkJSAJS1ptM/SQTtKrJmeEpCtMpwdks1CYxkYNs3N6A==
+	t=1796232669;
+	b=egqAOQmwzD4WDRS2gARQfT9avuTEG+dPVUEd+FNOK+CSEBuGcPGBFidbCXtQB/cp3pdt
+	 jkHI1+QAuyeOpnBYNJq8R9WCRJssA7W0gg3J+UofpU5uqc3tjCMCnLu5LsjEhNbnqe+LN
+	 zzsU+0C21BVryQrGxvzBphImZAYYjNj8rm6DXJUpMMmnEjDA7bkFL07b/w0PcFEwX2psL
+	 USJBfGIxRI5o1cckdB0ES3jdJ2DpsJ4OprzEUU44ATybmfSCexzImK0m2uSGeVITUULBb
+	 760XwX2/nsWF9Xt0CvJ5cu0z89bnt2xZH0AXSY2nvYMhreBTzMT9YeeRRz7+8+XsXmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232669;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=/0et2JsKz7jiP9EPMX2uKqAq6Yie2Cu7dYuspfkSzko=;
-	b=V/QfvFKt88OV/R4/16HxgsLv+Ns/I3NdjLbYXIQbWlWt6fmIpgVK5sPnBg0EIS2Vr4RX
-	 g/c1WsfGB4LLZcCtmL1EmF7RVLuQ9pV1jCgqxohCuYwufV3RyDph7+SgwN1QkNeuU3A2e
-	 hSWYPIn2Jq3TXeY7DW0WXVxco2Odk2E2P2Qb1tySCCtFMwj/kogj86lJ3lpzQdIzEO+fs
-	 EUK7WhfSpQBz43bpmbDKUZ8tU0Be60UP7Swas9YK01U88hvFTSA9CCAOglKhcMdEl0tVL
-	 8rsBpq1SPvC5IwD8Z6xZNYB3DIJYnkOEFgYFIfsgbGIJVwx3xaxdn77e0yHSZDat3yA==
+	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
+	b=AZiLRau/xzBLuhXGAABb8tZjuPt5MAOQ3FWU5yhdKBaasU+S7FS3RNmYe14ovyrCaURO
+	 vFHj6fpR4DhanO6fiHY5wfoSrpcV5oUHdFwPu/XQygXva8465nbU6k7645V/75Pbamwyp
+	 zF+rr6BJSFiBqE1bBfzH9q65zj0p5zkds/UJy07CP8wGw5MWdVwajF96CFbV5uPigWrqg
+	 hHThomtKO+O/6v/sbpGWjyn6TK+vT6j6xKVOEe5WW8OP+kgXxzXxaLwSc0lpGpRIYz5ly
+	 EBoxxkPZzKR8Nc0alhOSUubTHax876LTngOL5CvCkodBFg6Z4P9BpDAeRmqW8yPvfKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrispinetinega.com;
 	spf=pass smtp.mailfrom=chrispinetinega.com;
-	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=d3AGlCyx;
-	arc=none smtp.remote-ip=198.54.127.87
-Received: from out-zbxj-a87.jellyfish.systems (out-zbxj-a87.jellyfish.systems [198.54.127.87])
+	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc;
+	arc=none smtp.remote-ip=198.54.127.72
+Received: from out-zbxj-a72.jellyfish.systems (out-zbxj-a72.jellyfish.systems [198.54.127.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71CD606A331
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71CD606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C032B606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C032B606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=d3AGlCyx
+	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=eGTrabmc
 Received: from mail.privateemail.com (unknown [62.8.90.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflBx0jsqz8sWW;
-	Wed, 02 Dec 2026 17:30:16 +0000 (UTC)
+	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflCL0K7Nz8sWN;
+	Wed, 02 Dec 2026 17:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
-	s=default; t=1796232627;
-	bh=/0et2JsKz7jiP9EPMX2uKqAq6Yie2Cu7dYuspfkSzko=;
+	s=default; t=1796232646;
+	bh=WTSmgimmYhdLljHnkrGQg2PMrm+ibGoecXAJclFXoLg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=d3AGlCyx4WpTfsNY5nDSvFmcGFw1pCCr041WdCADLWHB2SHnM62mv6zyfu12zeRQd
-	 AbUqgRh2LkcYeeexoplE6ixITwIIZrKDt39iANurLoBAq+c9MhcI0zHWqkjeeh9j78
-	 /iR7Oz4lYi69nydGzLZ19PtvSqi4jb38RPCA1a7fG89rGQ9shKRv4OrL1Se+baNPUK
-	 o7pXlmqOLPi306df4hJFae6+mcZCtkNERUmfDjuJSt5aAQL+ZFu8VHl5sv+4y1PqWa
-	 OlR7f5l+Nne0CcCX6I3DTnt8rfw2B9TfpZLSm62etF3j1GQdo8KFC6/mZOw05aytR8
-	 kx/5qGhNljoJw==
+	b=eGTrabmcQdkSfMcZ5/J8MyCVgoEW6OjcW3LFUf1Xlz6HCveZJZY54VdeI/98icexX
+	 cKIPifklZUcrLYLcdFUlCElj+Fyuhl4t8Ewpfcvs+ogSjGpcjXd64YIfMFIay9gVNQ
+	 yeRdhG1UQd4kAlGKX3mwO+LGe1CPH2WD0L3SUJvE6qdPj+5XZtg5OWRqXqDXgfApef
+	 4Pfffeuj2t2kHqGfQJMS5lmTBGyv6srjjbVciFp97VNAvsmsbeezMfdUE/4FkFTVv/
+	 qoW//zrPvsWrxz78pWAid0aNBeCT+jXPwJTXLL0zBtbK8G5ANQ9x0akFADTd6MCqFi
+	 +F4v6X79eLIEA==
 From: Chrispine Tinega <dev@chrispinetinega.com>
 To: Lee Jones <lee@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
@@ -68,9 +68,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-omap@vger.kernel.org,
 	mfd@lists.linux.dev,
 	Chrispine Tinega <dev@chrispinetinega.com>
-Subject: [PATCH v3 1/3] mfd: tps65219: Correct the MASK_EFFECT field of MASK_CONFIG
-Date: Wed,  2 Dec 2026 20:29:33 +0300
-Message-ID: <20261202172935.1641341-2-dev@chrispinetinega.com>
+Subject: [PATCH v3 3/3] mfd: tps65219: Keep running past the warm threshold when asked
+Date: Wed,  2 Dec 2026 20:29:35 +0300
+Message-ID: <20261202172935.1641341-4-dev@chrispinetinega.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202172935.1641341-1-dev@chrispinetinega.com>
 References: <20261202172935.1641341-1-dev@chrispinetinega.com>
@@ -86,35 +86,68 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: dev@chrispinetinega.com
 
-MASK_EFFECT is bits 6:5 of MASK_CONFIG (0x25), per table 7-46 of the
-TPS65219 datasheet (SLVSGA0D). Bits 2:1 are the warm masks of sensors 1
-and 2. Nothing uses the macro yet, so nothing has written the wrong bits.
+When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
+four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
+reports a warm die instead of powering the board down, and powers off
+only at its hot threshold.
 
-Fixes: 74c17a0a49a6 ("mfd: tps65219: Add driver for TI TPS65219 PMIC")
+The masks are loaded from the PMIC's NVM at every power-up, so they are
+set on every probe.
+
 Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
 ---
 Changes in v3:
-- None.
+- Use dev_err_probe() on the regmap_set_bits() failure path. (Lee)
 
 Changes in v2:
-- Add the Fixes: tag. (Sashiko)
+- None.
 
- include/linux/mfd/tps65219.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/mfd/tps65219.c       | 14 ++++++++++++++
+ include/linux/mfd/tps65219.h |  6 +++++-
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
+index 3af0020324b3..5897561bac36 100644
+--- a/drivers/mfd/tps65219.c
++++ b/drivers/mfd/tps65219.c
+@@ -507,6 +507,20 @@ static int tps65219_probe(struct i2c_client *client)
+ 		}
+ 	}
+ 
++	/*
++	 * The warm masks are loaded from NVM at every power-up, so they are set
++	 * again on every probe. With a sensor unmasked, the PMIC powers down at
++	 * the warm threshold; with all masked, only at the hot threshold.
++	 */
++	if (chip_id == TPS65219 &&
++	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
++		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
++				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
++		if (ret)
++			return dev_err_probe(tps->dev, ret,
++					     "Failed to mask warm shutdown\n");
++	}
++
+ 	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
+ 				       IRQF_ONESHOT, 0, pmic->irq_chip,
+ 				       &tps->irq_data);
 diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
-index 3abf937191d0..5a6be84e2c44 100644
+index 5a6be84e2c44..688173044510 100644
 --- a/include/linux/mfd/tps65219.h
 +++ b/include/linux/mfd/tps65219.h
-@@ -198,7 +198,7 @@ enum pmic_id {
+@@ -196,7 +196,11 @@ enum pmic_id {
+ #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
+ #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
  /* MASK Config */
- // SENSOR_N_WARM_MASK already defined in Thermal
+-// SENSOR_N_WARM_MASK already defined in Thermal
++#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
++#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
++#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
++#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
++#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
  #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
--#define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(2, 1)
-+#define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
+ #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
  #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
- /* UnderVoltage - Short to GND - OverCurrent*/
- /* LDO3-4: only for TPS65219*/
 -- 
 2.53.0
 
