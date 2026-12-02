@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210922;
-	b=OUHoJ/A3IcXS3PZCJTnMZGDlkJJOVZjzGvBNg3BdbgxQryCtjjbZHbzPLQM2nNyN0exR
-	 V6ZwCvoW0brn1nHrqtdw8vaunFC8S/Rn8EuMunUZ3/drubo+QKy2oSE9H5bmGBPo+YstA
-	 Fsue+sLnpYv/gOrUGNLhSwkLZEt7Bi80aOGqiesQxz/b5mcFfEPH2iPw1Psd4BRve9uun
-	 Bel+ynVbrUK1Yz6MqAhtYjFUcaHw/PAHYksh/KLjdBBG1/X/+jgW4918CZrMJmtjjG36I
-	 r0Zb34igjvQMrUtDl7/+SELyZiDaDvUr/6e89Fa/Cnr2WczfDZapV8pLPwv8T8q0CmA==
+	t=1796210933;
+	b=byDEg91f4dsKUVJCioVyM2DDhPe6oCX7JTyxGkE04XCVH46bHfirT93PGt+arLqH7Hyk
+	 NeZAQVlIccx4QRsEsWXTOXVGcJ5m8Nuj8BAGHXKzrQ5kR8BtK2TF825FinzWdwRO1oDtE
+	 /krh3JipJiyCt6/jYDjjzDXSKKmbwaGSrlVIQlzDCdKAHSm2N0Uo5JSPZgbrkVhXoUR3b
+	 lf9iIdHj5B03AN6Kr8+s1czK3Zdu+UxX2O71+NPhBYIMl8KVaSbY770S7ZUvEXWXQYe2l
+	 tLS2leWpZqQ0vBlVbuXwq1INZiM2pY18kM/HGoI2T9ggb21eld8Qeg/ejyzD2/k8J9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210922;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=QGs4icr9/Buq0ycTBajE7vx1JDxeDAX0aRR96yNSINk=;
-	b=R/L6jyUU+1Jbwz8buD7R3fYQqQfkta5nPyuclBjD3EExBV8CiooHl5qiK/eW6XT/Vvrq
-	 NQ7CI4s2tRoqobXJxowPVU2eDodTFz9sF6nl5eRBHaCgxeRiG9JQeSTFwZhzV4Xz56i1z
-	 XXexGXEP3jN7AXHpU1ThfYnvhvSGTix4x3romf7k+uBHmiWSvAaHTjGACn3X82pY8YyOA
-	 iF68jBYAvL0XS0wIMphaQoMqEWibP7/OB6haEuNnTZYhPy2VoToepwRMQM7Ro8ZHcbxOK
-	 Mq2jGL6r47kpRXnIVV+qbAM51gGTO/Y1gvWkMAW5mAkcO6jBLSdo8po53GDB8A5+JLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ktcG+vE8u348ey7pWwyCXz/Fd6SlRpieOQdR3d8bvoc=;
+	b=fGHJji9kN5+wSjShZCVJuUp10hNB+lFXmLELSTEHd/Q5cEqnl0iYkXAunzNoj299qCJd
+	 DPLhkMaC8nWWOjyhrRFtHdCALIxC7KA7Xci3TXjoywGznNwnk0m4IzdTkJfPKzrJBZZX6
+	 N73JHqqNkUPt0ABSvqHvda0EwY58FjtkIl3rndjQ5ElnZA9zUrcAQ1Lh3eQvE/wYmHZ1b
+	 zKyAJaN1xw5rTge/hujuMTrIG5d773IYQnN7NaUQofTBu41qVRhxjpXl8eFt9fo1jqgZF
+	 O7I+fF2rru6CQ+dASWVuEKSR6KS6qcjnnPB4Yp6W8SfCn1+uLu1Kzw7Ydvreogv+M6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="S5lkt/DM";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmIOCstn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AE5606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AE5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F962606A322;
+	Wed,  2 Dec 2026 11:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=S5lkt/DM
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c0554;
-	Wed, 2 Dec 2026 19:28:35 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: chunkuang.hu@kernel.org,
-	p.zabel@pengutronix.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com
-Cc: ck.hu@mediatek.com,
-	amergnat@baylibre.com,
-	dri-devel@lists.freedesktop.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] drm/mediatek: dp: Fix potential stale PHY device on probe failure
-Date: Wed,  2 Dec 2026 19:28:35 +0800
-Message-ID: <20261202-85cdeb22ca-drm-mediatek@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmIOCstn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60CB1F00919;
+	Wed,  2 Dec 2026 11:28:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796210932;
+	bh=ktcG+vE8u348ey7pWwyCXz/Fd6SlRpieOQdR3d8bvoc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KmIOCstnNAxvqS8EAqZo1A2EnmoFm9CpUbDiwbBMQs3RsNbQgx1KRfoZLutK5UUT8
+	 tbLlWBK4MpUroJQjGofQs+bxIYypMJVMglFY/ySve93OHtN4nagVYE2b6p7LboqD6e
+	 3tvKR5TlrZiBVMey4jK0XB4VSrHgBoDblYCJsPVZzZ7HoXjEu1EUyQr86o/PeS4yBU
+	 Nowb0Hri6/1YA3GpxSSrINZsdcpw3baSZIfTPkuzPzW61mFnzsswszy63z1xcORAYl
+	 sXATPz02ivtHTWvbbktVqnj71GuB4c42HYID1NifhSf7OECNvppoeYoMZ8PtWvM+hw
+	 hvmQPFxkfZflA==
+Date: Wed, 2 Dec 2026 12:28:49 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Long Zhao <longzhao@ambarella.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org, 
+	Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add Ambarella IDC controller
+Message-ID: <20261202-supportive-cougar-of-tempest-ba699c@quoll>
+References: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+ <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,65 +58,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236837a0903a1kunmb5fbdd1057fa49
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx0aVh5NTEpNS0lCHh5PSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=S5lkt/DMUqSqmkScy/zEmeomSJymkUKcuGCYd6TnzLVCehsMLtldLmkH6ujDbwZ5kOMkz76CvxZ+jaewPlYR5dV+9r20yGvQSL/oV0G970KQkqb2iRbDxti6g3a8C/63M+4NAjQHbmWVpgaY2EUlylCe9Pc9iIZ8ntTHhGenbxo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=QGs4icr9/Buq0ycTBajE7vx1JDxeDAX0aRR96yNSINk=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
 
-The DP PHY child keeps a pointer to the parent regmap. A later DP probe
-failure releases that regmap but leaves the child registered, allowing
-its PHY operations to access freed storage.
+On Tue, Dec 01, 2026 at 06:46:38PM +0800, Long Zhao wrote:
+> +  clock-frequency:
+> +    description: Desired I2C bus clock frequency in Hz.
+> +    minimum: 1000
+> +    maximum: 1000000
+> +    default: 100000
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/ambarella,cv75-rct.h>
 
-Manage child removal with the parent so it also runs on probe failure,
-before the parent regmap is released.
+Does this build? Look slike you need to decouple dependencies.
 
-This issue was found by our static analysis tool under development.
+Best regards,
+Krzysztof
 
-Fixes: caf2ae486742 ("drm/mediatek: dp: Add support for embedded DisplayPort aux-bus")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/gpu/drm/mediatek/mtk_dp.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
-index 974c4fff6fd3..b3c8b1088c47 100644
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -2688,6 +2688,11 @@ static int mtk_dp_register_audio_driver(struct device *dev)
- 	return PTR_ERR_OR_ZERO(mtk_dp->audio_pdev);
- }
- 
-+static void mtk_dp_unregister_phy(void *data)
-+{
-+	platform_device_unregister(data);
-+}
-+
- static int mtk_dp_register_phy(struct mtk_dp *mtk_dp)
- {
- 	struct device *dev = mtk_dp->dev;
-@@ -2708,7 +2713,7 @@ static int mtk_dp_register_phy(struct mtk_dp *mtk_dp)
- 		return dev_err_probe(dev, PTR_ERR(mtk_dp->phy), "Failed to get phy\n");
- 	}
- 
--	return 0;
-+	return devm_add_action_or_reset(dev, mtk_dp_unregister_phy, mtk_dp->phy_dev);
- }
- 
- static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
-@@ -2869,7 +2874,6 @@ static void mtk_dp_remove(struct platform_device *pdev)
- 	pm_runtime_disable(&pdev->dev);
- 	if (mtk_dp->data->bridge_type != DRM_MODE_CONNECTOR_eDP)
- 		timer_delete_sync(&mtk_dp->debounce_timer);
--	platform_device_unregister(mtk_dp->phy_dev);
- 	if (mtk_dp->audio_pdev)
- 		platform_device_unregister(mtk_dp->audio_pdev);
- }
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
