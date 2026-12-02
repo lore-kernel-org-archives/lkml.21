@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223385;
-	b=rsSzs4Q7zlObdWk+OuGJspIh5tvzc0I2lXnTuK7VaGpV4Gw2/Ixp+omdyT426Mixz8xO
-	 jbm+T2+Fm3ThWiXGR9roFSWWlCLxt3sgL789fn7AfToMfvoufzLxE/dDlNZchmJVbnX3O
-	 Gj5QxnbUt8b8goJtXnee8WvlFX8NqAgjcfGcYyCEjPGyFNidGMRQ9wYRASFN+iIqDDdRX
-	 7qI1jkv8lr5c2LM5P9o6gz0kqblYiWC7lqgO5j0XB/+q5zhEIp5vkueAjHL9wYnSO9MVx
-	 WiUa4gHw18+PPE2o6NmpgBDi0X/g3cXc4IT71t/2Uy6XZDG42I3Qaja1DcI+gxhsTBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bVTD+T8SpgsAmfE9FN1khh7oFaHbJF70Gj+FVNO7QNc=;
-	b=h41NSrvqId4t+t5y4reDVReOhyWC+Dy56w5t85RPot9WGZJCjF9ZB7Mt70DbcTRyI2N1
-	 lAXcfKrCXeFVxplrDJwGJ0XRoNbCBhQCuLnJoDBjy4rhe+zIguBbjj0rnnzWZF1SuRPMI
-	 YRHbyECj6mYtJ3GCpnG9B5L2dx2Y33Pq0bKTlANAa3Lt2H7fZFzBc0caaUUHJS5L+v7BV
-	 mtcQo/a0BfiRL8jOk8oSljYUauyeCWXZmmSCHujcxJoJsFMDLpe76XoMj0kIP3zD5xhfn
-	 uIQ761vHKhb0gmUP2kVQ2cRQE8dihZvUp14W7QI18pQUFJJPy3dpLzIOIHLBNyv5d2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bkgkTZNF;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796223402;
+	b=G0/3xrXaYpwfetXAmTfUs60FLMp5XfyB0j4lnf0emY2fsxlw7EQpJvAr2pKDcDZPVUaS
+	 kWV59XRgYypMs2CtEAi3LkJo50KoXoc6yaBsT0z+YHeQsSxI+55eLkdfXLurUXzxgQbev
+	 IcYEBYIFp3sKuTyPIMSwlAp0yVf9Lv0cZv2+dnUibPaDWeAQty933ki2avgz0VM/t11Pe
+	 w4wt6M2PD9H0FzM8mgzZ8S8GkxcFa2feKKWpVTR0YVio5plQ9kM8rETE6E+509v4YBq37
+	 kIcoCxih3l4TQXdZr0ZVoDwKYrUho4WgaQXTYjLQQEHXAYlis210tsDCW6jJpJStBew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223402;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7aIyeFp2/MHnX4h4ggnob2M4SuSA6fIvRpAGAiseINw=;
+	b=jt7js8KALLm5neR/xBjeVSsAawtCIifA2oUYRq9ew0eljgJS08f8oew87G/dMt7OEU8m
+	 WAGHCrCikAMJ12wZoyqtne8rirGWSPnj5kd8PQA38iQ1g1J5b1MS0rl7FoNjj8P1Mxyg8
+	 Jd4L402GPDJA3JDkt6quCxwpR2AVsqCSGr/my28Ioa4ycGAC4ZBj+sl+0GJ2P05qMbqCS
+	 OP8PJDMgZUr1ejT0G6jspdRlVFME6HfDxyFBKkx93Qux341Jnrj3sS+mHCExG+L5x8xo5
+	 MUQP/wP4O2kAWextT26l2tD2iGBtGfn9k9pArqV8a97Vdxvy3u4sZlCcjCqgAXzfDCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=FFqRR29o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.30
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azolkn19011030.outbound.protection.outlook.com [52.103.12.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA52606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:56:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA52606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B04A606A31A;
+	Wed,  2 Dec 2026 14:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B04A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bkgkTZNF
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so3673875a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:56:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796223384; x=1796828184; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bVTD+T8SpgsAmfE9FN1khh7oFaHbJF70Gj+FVNO7QNc=;
-        b=bkgkTZNFSX+uIdZc2IsPZ+BhTDKMyTPk0UOP8A6zK+sVGiGOBIje+thtEvwYDL4K/s
-         D4T9PDIo96GQhMBPqv0C/e9LM4iNJV0PYXtLKXIpSxZYuPXOcaTrOSE2PQ0B47Qzu0za
-         rc/CDb2ZFYnUHItOeCasK/E3rq+7b6jdRExk6Ezue0JYJjGFTValQIqp1kHL/xUxeaKy
-         wmWRtch2xGolPq0f/2QpTBjUrMq//0I13hwpO3W47JAuMLftR07bsAAJLaM5EFPl7TA+
-         5HdOl8yMPPLS9Zn+hW93MXuS6f2rrQa7L39YaNT4/qv5O2H2Lb5APfZ4YP7EfW5/YEeD
-         tw3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223384; x=1796828184;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bVTD+T8SpgsAmfE9FN1khh7oFaHbJF70Gj+FVNO7QNc=;
-        b=bBhoVNqdxTXpWvQeTPrpDjbalhr/2B/Xt8fHymgdB/m80VM/ydF53Ds0WSicBkmiWK
-         dnBBdO6nTi6b6TUAP48qahg3uHwOiaRjGo6GsffcBBBjmpn6i5yRNfD2Ab4njEKvEjCw
-         Dk45GvJCKC7SPKsVdSZRnA4daG9ZiqvU//gzM4xEXrqhn8IXc9USDewHQeaVmWK1awzo
-         oOoOKf7/mTuhST3CzcwHKAruXvIWTriFZTsInwwNUvRrm06CZwRGuOc26WZlTyLS9njq
-         i7UFIV8hnQ14Iepuz2JlP37ePK2Ww1kXU3qpQIccoHnN932MyMLRz7Snxm823TXIRlUO
-         yC8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGO0KGzyfE+QYc2/xdXMxZTg8YhKjClp9eFYKIGYyz2orOntmdQaqoJyH1jBdrpPJ+EI2yvOO6juwqUarc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+a2QwM79fypmYtz9XtUY55EKmLyc3P6kR2WVyCNhSRiKI0CYud
-	5lKBCq7FlRY8/IVbnU+dPhbz+REDk2BzkA3kJWSzTEhoXfxuoLZhmp4n
-X-Gm-Gg: AZFdTZfLjnFTXwSIdkCWuZlj2y1xgzwRXyAd/xFTLlUOG+k/Fn10Pplnm8xzWVcD8qo
-	2JUXwglfWntFXOCB6GZc4LctTCK31SglnIVYej5OLngGGUM1H7B6+GGe42L4EnKpgQiPTtzfMPt
-	nEwC9ujFSUVIDbqDuwG88Ra/e0K2ztn7+SgCH2DFDC8l8w6QD1xOP3C5Tiji8lLHDBSOLMgT4BD
-	goaSF+cztnc3F3twprZU4WG9GT2oRfGc5g1lGc2DTFDcylh+dkX12uO+PcFQKiSwi28YQpYz6Sm
-	0pgwbYwRouXTMPSh2sIcMsRnZPm0dIt33al2uHBenBo2jdMUMbVZPCz4Dk+a1dC2VG6lj/M/F+L
-	i1QjU1wV4w2fI7G3FhW1dc7praePDdGmeAX6Vo636dViMUo5aBttVK23q3Br5in8aqINkd1ICmh
-	gy9MFjIixnZ96hCKtPlUdtqIjLuf0deGICJ5u0V4VFZLt42WLv2k9gyDJ9QABtvBYmKm7SJCXsi
-	c4O7zykAaCH0fFOWwt9tHrBH+MD2vhcWDTaUasuUC6SXU3WaYLfEF6eSFBJOznb8klpRLYPq5kG
-	2PAn2YDcvWzpOU9+js2dP+1LanAgfF5NzevEk4x1UzIMIJZhXpUaUQ==
-X-Received: by 2002:a17:90b:498c:b0:3b3:8b61:c44a with SMTP id 98e67ed59e1d1-3b41c7d5c1cmr34303085a91.4.1796223383712;
-        Wed, 02 Dec 2026 06:56:23 -0800 (PST)
-Received: from localhost.localdomain ([106.213.82.148])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm44813958a91.17.2026.12.02.06.56.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:56:23 -0800 (PST)
-From: himanshu bakshi <himanshu.bakshi478@gmail.com>
-To: sudip.mukherjee@gmail.com,
-	teddy.wang@siliconmotion.com,
-	gregkh@linuxfoundation.org,
-	linux-fbdev@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Cc: himanshu.bakshi478@gmail.com
-Subject: [PATCH v1] staging: sm750fb: add hardware-accelerated color imageblit support
-Date: Wed,  2 Dec 2026 20:25:43 +0530
-Message-ID: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=FFqRR29o
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tEmvlZEyTFJxGd7lGo862FwcpVVvXujCsOnWkCHKGvK7F5/OBrH8gCMAG+ArInFYCpIcTQLR779G5H+9axFWzATLJ5EpG7Kk/KeXBNpXduXRPZsp0KmYo2IMiHNoKqhoTdpqcwdn8Y3ZXdgEbacFEmHiYylxRIjCVZQuTjyGzFzzQjUCTgOs7YOSjm/TPoXg4f5Q0vMeMsIZgOQrdukqCKJ3TICTG2XQwCCzpT0SrE+L4oIvwj5TRPYXaf/7yWNUeYtxMtaXFC+jpwGzwQcEnVwOVO2hMbBQgitxDK/GmuWcplZc+7MaPTGgMeYeBLMkV0WKTFhCdRUpJwpsg+H8YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7aIyeFp2/MHnX4h4ggnob2M4SuSA6fIvRpAGAiseINw=;
+ b=QDdMouq0JElN+a/G/hkNgmBYGhR8t+bHklcr0B0euYd1SzKBKgROgzTVfHgSwdl1V0w2yrDb5RRD+8B3vRPoLZgmg3msE4yMU4szomYCBaVgy8qwm/5WLjV8+OM8jzV7pj76wDxERYgnYpplCg1/HhNzwiIoVhV3npYdDrOtsC97Q08W8DPQcefiOjmQHREatERWTcgWM6Y9XxQnt90cuSDwvNh89Hlam0e/b44R24666bnSlYFLDtAjkeDt40JOiAmcfVwE20ltu4gyGZXTSsnc6r5zEaxMw9lqgSeuEDMAymYoKr1CY/eOCk5sDTwsnQcjw2CyPlfL3c2m8rGkqQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7aIyeFp2/MHnX4h4ggnob2M4SuSA6fIvRpAGAiseINw=;
+ b=FFqRR29ovcQBcJuSN64Sr0n2/DoDayaiFMQIhDdJMzfypOgksg0vY9dPyxCYH9OB+72XcmQjav0Ll8l+AF139aBzPjF34+VlsBR0flLb4IE6HdtIvFE4eLv4pN2oGwmOfEDEAEKkcksFO8ErF1g4B53/iEXSg3RnoQ/5l58JODrBTStxwKFDvcOAUxkxycjVZ3M75RI6GMXQ2TQ5Oyxfbh7VzDKMyYRqCntjSa6wTIU178P1oi9lv7TNxnuo6BuXONF7vqbTjikP8JeABnWfoAhkYYXGIJBuKLqEJ9WyGuk4zLFXtKddw1Pwj3fZTn6Dc6WfDqePQfJDV3k6nbUhSQ==
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23) by PH9PR19MB252270.namprd19.prod.outlook.com
+ (2603:10b6:510:3f6::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:56:38 +0000
+Received: from CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
+ ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:56:38 +0000
+From: Liu Changjie <liucj1228@outlook.com>
+Subject: [PATCH can-next v2 0/4] Add support for the SpacemiT K1 CAN0
+ controller
+Date: Wed, 02 Dec 2026 22:56:33 +0800
+Message-ID:
+ <CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWM2wrCMBBEf6Xss4tpKvHyK8WHTdzYFVwlqaVQ+
+ u9NFF8GzsxhFsichDNcmgUST5LlpQXsroEwkN4Z5VYYrLGuLYGB1OBkMbqj6Q5nF1tzgmK/E0e
+ Zv089FAmV5xGuvyV//IPDWI+q6ykz+kQahlr97f2TRGFdN+QnEMiVAAAA
+X-Change-ID: 20261202-can0-v2-f6703496f108
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
+ Yixun Lan <dlan@kernel.org>, 
+ =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
+ Liu Changjie <liucj1228@outlook.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: SEWP216CA0135.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c0::17) To CH5PR19MB997156.namprd19.prod.outlook.com
+ (2603:10b6:610:2f1::23)
+X-Microsoft-Original-Message-ID:
+ <20261202-can0-v2-v2-0-07ca7f8b58a9@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,302 +105,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|PH9PR19MB252270:EE_
+X-MS-Office365-Filtering-Correlation-Id: f7619460-4edc-48dc-b3b9-08df50847790
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|51005399006|25010399006|24021099003|260925184616899003|8060799015|19110799012|15080799012|5062599005|6090799003|37011999003|5072599009|23021999003|12121999013|12091999003|1602099012|40105399003|10035399007|440099028|3412199025|4302099013|26104999009|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?aGsxUHh2dW41bzQvSjBzVjJybU9uaEhrQnZYVXd2VFhBVGxIb1dhZTV2TnND?=
+ =?utf-8?B?UDRWenhGY1ZhcmtDMHI4TEQ5QVg4WitmdWZ4OGNCNzlSRjcxNVp6MFZoQ2I3?=
+ =?utf-8?B?b0Z4eFVCemFPR2s4T3dQcjhNQzd6NXFmK2JXY3BLNTJyclErMmJaNHBvQitm?=
+ =?utf-8?B?NjJ0SWRWZTBUc2tiNlU3VEhlUWRFdWRQZTdUdG9TT3p5QnNJU3NuMXNPU3BL?=
+ =?utf-8?B?bDhPbEVCZjhJa3JmNUYxbTJtUTRkc3VoZUFlcmxKTEFnTnF5Y2VWT08rbVIx?=
+ =?utf-8?B?K3NUZktKOTBTb2hLYnd2THowRTE4ZDlBNDdiWklZVkRHZisxc2IvKytXbkw1?=
+ =?utf-8?B?TnhhaXVrSHFEc3E2SExkSU96K01RUnFwSElCVytycVFFT0JMZ0ppVkllcGVl?=
+ =?utf-8?B?ZGN2eFJDMmEycm5WWEtrN2VUK2VLd1NMa1pXbEE0ak1kMm1saVhYVFBkTEV5?=
+ =?utf-8?B?eWw4d3plYmJMeU11WWg0dytGaVFOTVhpNjRhZ04vYTlLSW9HQ21iRkZkT1Nu?=
+ =?utf-8?B?OFB3aDI1OFNWeGtqWS9KeFBVQllBREtsUkxHWXVPTjYyRkh4TXJNcXIxbXRY?=
+ =?utf-8?B?RloyK3FGVlAxZGdzcHR1eCtYZ3krYk5CUjJndWVGT2NYM05kbXNVTFNIR2Ro?=
+ =?utf-8?B?MDh3UGhZQkxJRkliVGh2K3JuMG5TWDZraWYxZmgyam9IZkowM2hKeEFsOXg2?=
+ =?utf-8?B?R2R6dFdRU05XRjFQS3B2UTdUQ2N6bGNrZlYrWlBDQ1l2NWh2TWZ2ZlJPQlkr?=
+ =?utf-8?B?OEx3TlYrU3hBcDhIdndRNFh6RU5ESXpUWE1rdFo5TjlsT05NUC9HVm0rbEpV?=
+ =?utf-8?B?bHM0N1JIY2xSVjhib2JDUVI4U1ZkVWZFUDJkWWk3R0FFZjU4cGEvb1htTGdk?=
+ =?utf-8?B?V3I2KytLYTBleWQ0SjNlQmd3UGlBQmNkQ2FTeWU1cEU3WnRuOWdmemF6K3k0?=
+ =?utf-8?B?Q21EZ2ZCTlBwbDVmTFAyMzVjcHJiV2d4OXVKajJsKy95VUtrSitkRk1VekZZ?=
+ =?utf-8?B?ejhHQ25pNWkraGpMdHVXa1RJTkVuQ0ZPUDFBU1NGS20rdThITW92SzNqeStV?=
+ =?utf-8?B?bkpXOEgwTzcyNUUxRmVyelVjb1YrTitYQmN2aXlMRnR2SGJMVHdwSGE3WHhx?=
+ =?utf-8?B?QXB6NXZSWEFneHRPNHV3K0RJT2VOTTNsN0dEUXYyc0dSalN4QlhOQlc0dFpO?=
+ =?utf-8?B?T2FHbzVMQ3c1T1JDMUhSVDNlMWpObzNtTzZHRXdyMUlTdWNzOWFyaHpZMWpl?=
+ =?utf-8?B?OVNocFhHNkdTUDNYTnFxUTFCMFpjWDBET21qQTR0MFdDZWhvZ2N2U2hqRzRo?=
+ =?utf-8?B?TDNTK0pubzRxNWNUQ0tiWSt0UWN0MWtGeGZ5aGpLZzJVN2JlbDl2YXNqa0Yy?=
+ =?utf-8?B?YngvSEY3V1BkVXM2MjBMa09IVGZtSDJKb0s0S1Vud1JUR3NJTVdoWTRQOS9j?=
+ =?utf-8?B?Z2sxY0o4NFFPN2ExT09uZ21JMEJpa1dlanRUY0htT1Q4TWVrREg4UXVGaEVP?=
+ =?utf-8?B?aVpWcm1qT3NsZWZVbE5kMSs1Z1N3Qi9QdncyaDUwZU1FT2tNU2FNTUQvK3Ar?=
+ =?utf-8?Q?UAt8r7w4Bo6dnidjM41QHzako=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eWpFbWtveEJsL1IvOXV2ckJ0dnJRbWgrdzBldzdkZEVzQ0FCYmZNa1BlcmpH?=
+ =?utf-8?B?emQ3bzlHK2t1NDRrQ0ZFa0tMYkErOERHenovVWcxSWFBbVhiMVpkWG5PS3lI?=
+ =?utf-8?B?RmFpQjVIWXIxUTBwZ00wVkVYNWppdExpM2JRdU1TL01iTWRCeWVtM09pSnY4?=
+ =?utf-8?B?L0FuTG13c1lqWW9HUW5EcGp3ZFkyVERoRVVEa3hPWUIrWXc5UGNSRVk0Y1pi?=
+ =?utf-8?B?UzJKbGl4WHVUb1FBZXEvc0w4dEZTa3JHa3N3OWMwbHNXZjJWRDBwMGs1dEdv?=
+ =?utf-8?B?bmtkY3V6S2ZxZTdTS21hZndYNUlndzZzV0ZyaHlMMnRZZExhaGlzTXRzcVpv?=
+ =?utf-8?B?U1dDakRHVHByY1FRbXVpTndOMUdWc0xwbzRtSDkzMm5FajNOQWEzc20vdGEx?=
+ =?utf-8?B?L2J4bGtnSFZtUFdXcURaK243bFhmNEQyUjk0RG1IUTR3ZUhzcGluS1NqOGJG?=
+ =?utf-8?B?TmVNTEg0dFVZWVZsQklnVHRaaEF5VjNUYWY3ZWdRTjdxdnV4LzA1WCs1SEpl?=
+ =?utf-8?B?OWExSUQzNWFuQ3p1b013M2phMkxoZnc1Zzh2NExEM2RSUjN3YVp0WWM1M0la?=
+ =?utf-8?B?dVBCbkFaNkdpTTJ3bVF0TDl5WTZXdXVVa08zZHRyS3ZDNWJyYWJYZ0RIbUJS?=
+ =?utf-8?B?K0VOaHpoaVpTVENjVXY4Mm8wNkY5VE52VkZjUVFVWE9uZ0czRWVpOGZOVVdO?=
+ =?utf-8?B?d2ptREgvUEIvOTh4bG1BMjRCbGhNeXJrTnMzYzZRQXhHTHJHUlp5T1hxVnJa?=
+ =?utf-8?B?NFA1SFEwNXMveVk0K0h6bit6RGkreFNSSmViTHRDU3ZXaGhicUNvZVcveHM4?=
+ =?utf-8?B?WXptanc5T01ZQzV6MTBSYVpFWGgrZTMxUVZjclBlL081SlQxZUVXVDMySmFT?=
+ =?utf-8?B?MlF4ZDltQ0x1K3ZGVTRieVVQU1YzaFZrU3FjZytHdjR3aHJiMmFwbjVhMURP?=
+ =?utf-8?B?dFg2SkVpMkNMNlY1S2ZGc1M1b29kaW53bmpOK1F2MGl1a3RlQXlZNGZDM2FK?=
+ =?utf-8?B?aFEvVUVjalRyU01NVTkvK2QxOFBxNlJ1VjJRKy9iWnZnZmczMWg3R1gwajZM?=
+ =?utf-8?B?a25COHpVMWJvRkRDV2xlTmNrZ1VjMERIWmtJNTVDSWkwU25MZUtYdWxCN3BY?=
+ =?utf-8?B?UFd3R0RCTFMwM1RHUkpWQjQ2UVd3L1JxQjc5QWl0SVEzbmRXT2VhRWFHdy9j?=
+ =?utf-8?B?SHBDS2hhZk9oVGtHRm82aGRvQ3UxOExiWEFsRno4aFJGeS9xQ05EaW1SSEJu?=
+ =?utf-8?B?TER6c1hQVmRwd25kZmo5K3VwU1dKV1lhNGNFME5lVlh3UnQvb0plVUVxaWNB?=
+ =?utf-8?B?c0UyTVRqQjVLZUpTcTZYczZTRDJRTFRaaGlYeFBWZjhIL3NIM2wzK0p4Yzdt?=
+ =?utf-8?B?b2ZENENLWmQ2cVVBZSt3eWJxKytRMFRIYU5zbVc3SjZod1A5dHJ2WldSbkZS?=
+ =?utf-8?B?L2JhVVQyV0VKYzFrVWR6S1o2TmY1SXlNc0FXMmVPQnBoZ1dpKzZvOTZHMDRr?=
+ =?utf-8?B?TkRTcTZkN29xV250ODNaYVFGU1hkVmxudjh1K0RpeC90cjhYUE5LcHM1THhT?=
+ =?utf-8?B?b2t0NDRkQXpJL3BaT0pjTjBlL1ZINytvTDdyNlh4YmFjc2JFT3FRWElPeUVz?=
+ =?utf-8?B?Yjg0Wm8zZ3BuczZXcHhNaXFTcHN6c2JWQjlxT0RPQ0d6OVlJQUNnUG5ZYkhL?=
+ =?utf-8?B?V25URENNYUU3SXBwQmZ2UU5CdWdTYUdoZ3V5VGlLRzRTaytWTWZLL3IvclY3?=
+ =?utf-8?B?eTFrRWp5Y3BsemZUWG84L3VwdUF0aStlbDEzR2puaEdRR1pIZzl5VVhoSklG?=
+ =?utf-8?B?NDRIaXVvamRYZndmMGJhNUkvOFEyb1J2MDlFaE9ORkNBUkdmWW0xOFJ5ZVVa?=
+ =?utf-8?B?VjFkVkRBVmNON1FJZ2ZaYTE4VVIwUUtxbWtZS2VEU0JIcEE9PQ==?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7619460-4edc-48dc-b3b9-08df50847790
+X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:56:38.3635
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR19MB252270
 
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+The application processor CAN0 on SpacemiT K1 uses the FlexCAN
+interrupt and mailbox paths. The K1 binding describes its two clocks
+and reset line. The SoC device tree change was submitted separately.
 
-Add a hardware-accelerated function for color imageblit and dispatch
-imageblit operations to the monochrome or color implementation based
-on the source image depth.
+Changes in v2:
+- Order the required K1 properties as clocks, clock-names, resets.
+- Use 32-bit register writes for ECC RAM initialization on all ECC
+  variants. Rename the helper to flexcan_memset() and drop the K1 quirk.
+- Use a managed optional exclusive reset and drop the K1-only check.
+- Add the K1 hardware features to the flexcan.h table in patch 4.
 
-Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+v1 cover:
+https://lists.infradead.org/pipermail/linux-riscv/2026-November/105417.html
+v1 patches start here:
+https://lists.infradead.org/pipermail/linux-riscv/2026-November/105418.html
+
+After a power cycle, the revised driver bound to CAN0 on an Orange Pi
+RV2. With a ZLG USBCANFD-200U as the peer, the board sent and received
+54 Classical CAN frames per direction at 500 kbit/s and 192 CAN FD
+frames per direction at 1/5 Mbit/s. All frames matched, including the
+FD cases with and without BRS.
+
+Frédéric Mahé tested v1 on a Banana Pi BPI-F3 with v7.4-rc5. Internal
+loopback returned 100/100 Classical CAN frames and 100/100 CAN FD
+frames. The board had no external transceiver for that test.
+https://lore.kernel.org/r/20261201181104.1436476-2-frederic.mahe@cirad.fr
+
+Codex assisted with the patches, changelogs and local testing.
+Gemini Carbon assisted with a preliminary review of the first three revised patches.
+
 ---
- drivers/staging/sm750fb/sm750.c       |  33 ++++--
- drivers/staging/sm750fb/sm750.h       |   9 +-
- drivers/staging/sm750fb/sm750_accel.c | 153 +++++++++++++++++++++++++-
- drivers/staging/sm750fb/sm750_accel.h |   8 +-
- 4 files changed, 180 insertions(+), 23 deletions(-)
+Liu Changjie (4):
+      dt-bindings: can: flexcan: document the SpacemiT K1 controller
+      can: flexcan: use 32-bit writes to initialize ECC RAM
+      can: flexcan: add support for SpacemiT K1 CAN0
+      can: flexcan: document SpacemiT K1 hardware features
 
-diff --git a/drivers/staging/sm750fb/sm750.c b/drivers/staging/sm750fb/sm750.c
-index 21e310274330..e54ed7e474eb 100644
---- a/drivers/staging/sm750fb/sm750.c
-+++ b/drivers/staging/sm750fb/sm750.c
-@@ -228,12 +228,6 @@ static void lynxfb_ops_imageblit(struct fb_info *info,
- 	pitch = info->fix.line_length;
- 	bpp = info->var.bits_per_pixel >> 3;
- 
--	/* TODO: Implement hardware acceleration for image->depth > 1 */
--	if (image->depth != 1) {
--		cfb_imageblit(info, image);
--		return;
--	}
--
- 	if (info->fix.visual == FB_VISUAL_TRUECOLOR ||
- 	    info->fix.visual == FB_VISUAL_DIRECTCOLOR) {
- 		fgcol = ((u32 *)info->pseudo_palette)[image->fg_color];
-@@ -243,6 +237,17 @@ static void lynxfb_ops_imageblit(struct fb_info *info,
- 		bgcol = image->bg_color;
- 	}
- 
-+	switch (image->depth) {
-+	case 1:
-+	case 8:
-+	case 16:
-+	case 24:
-+	case 32:
-+		break;
-+	default:
-+		cfb_imageblit(info, image);
-+		return;
-+	}
- 	/*
- 	 * If not use spin_lock, system will die if user load driver
- 	 * and immediately unload driver frequently (dual)
-@@ -252,11 +257,17 @@ static void lynxfb_ops_imageblit(struct fb_info *info,
- 	spin_lock(&sm750_dev->slock);
- 
- 	sm750_dev->accel.de_imageblit(&sm750_dev->accel,
--				      image->data, 0,
--				      base, pitch, bpp,
--				      image->dx, image->dy,
--				      image->width, image->height,
--				      fgcol, bgcol, HW_ROP2_COPY);
-+				image->data,
-+				0,
-+				base, pitch,
-+				image->depth == 1 ? 0 :
-+				image->depth >> 3,
-+				bpp,
-+				image->dx, image->dy,
-+				image->width, image->height,
-+				fgcol, bgcol,
-+				HW_ROP2_COPY);
-+
- 	spin_unlock(&sm750_dev->slock);
- }
- 
-diff --git a/drivers/staging/sm750fb/sm750.h b/drivers/staging/sm750fb/sm750.h
-index fd1cf9eb5797..3c97e3034ed1 100644
---- a/drivers/staging/sm750fb/sm750.h
-+++ b/drivers/staging/sm750fb/sm750.h
-@@ -63,10 +63,11 @@ struct lynx_accel {
- 			   u32 width, u32 height,
- 			   u32 rop2);
- 
--	int (*de_imageblit)(struct lynx_accel *accel, const char *p_srcbuf,
--			    u32 start_bit, u32 d_base, u32 d_pitch,
--			    u32 byte_per_pixel, u32 dx, u32 dy, u32 width,
--			    u32 height, u32 f_color, u32 b_color, u32 rop2);
-+	int (*de_imageblit)(struct lynx_accel *accel, const char *src_buf,
-+			    u32 start_bit, u32 dest_base, u32 dest_pitch,
-+			    u32 src_byte_per_pixel, u32 byte_per_pixel,
-+			    u32 dx, u32 dy, u32 width, u32 height,
-+			    u32 fg_color, u32 bg_color, u32 rop2);
- 
- };
- 
-diff --git a/drivers/staging/sm750fb/sm750_accel.c b/drivers/staging/sm750fb/sm750_accel.c
-index bac9a209899c..b0474e8bce83 100644
---- a/drivers/staging/sm750fb/sm750_accel.c
-+++ b/drivers/staging/sm750fb/sm750_accel.c
-@@ -285,7 +285,7 @@ static unsigned int de_get_transparency(struct lynx_accel *accel)
- }
- 
- /**
-- * sm750_hw_imageblit
-+ * sm750_hw_imageblit_mono
-  * @accel: Acceleration device data
-  * @src_buf: pointer to start of source buffer in system memory
-  * @start_bit: Mono data can start at any bit in a byte, this value should be
-@@ -301,10 +301,10 @@ static unsigned int de_get_transparency(struct lynx_accel *accel)
-  * @bg_color: Background color (corresponding to a 0 in the monochrome data
-  * @rop2: ROP value
-  */
--int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
--		       u32 start_bit, u32 dest_base, u32 dest_pitch,
--		       u32 byte_per_pixel, u32 dx, u32 dy, u32 width,
--		       u32 height, u32 fg_color, u32 bg_color, u32 rop2)
-+static int sm750_hw_imageblit_mono(struct lynx_accel *accel, const char *src_buf,
-+				   u32 start_bit, u32 dest_base, u32 dest_pitch,
-+				   u32 byte_per_pixel, u32 dx, u32 dy, u32 width,
-+				   u32 height, u32 fg_color, u32 bg_color, u32 rop2)
- {
- 	unsigned int bytes_per_scan;
- 	unsigned int words_per_scan;
-@@ -399,3 +399,146 @@ int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
- 	return 0;
- }
- 
-+/*
-+ * sm750_hw_imageblit_color
-+ * @accel: Acceleration device data
-+ * @src_buf: pointer to start of source buffer in system memory
-+ * @dest_base: Address of destination: offset in frame buffer
-+ * @dest_pitch: Pitch value of destination surface in BYTE
-+ * @src_byte_per_pixel: Color depth of source surface
-+ * @byte_per_pixel: Color depth of destination surface
-+ * @dx: Starting x coordinate of destination surface
-+ * @dy: Starting y coordinate of destination surface
-+ * @width: width of rectangle in pixel value
-+ * @height: height of rectangle in pixel value
-+ * @rop2: ROP value
-+ */
-+static int sm750_hw_imageblit_color(struct lynx_accel *accel, const char *src_buf,
-+				    u32 dest_base, u32 dest_pitch, u32 src_byte_per_pixel,
-+				    u32 byte_per_pixel, u32 dx, u32 dy, u32 width,
-+				    u32 height, u32 rop2)
-+{
-+	unsigned int bytes_per_scan;
-+	unsigned int words_per_scan;
-+	unsigned int bytes_remain;
-+	unsigned int de_ctrl;
-+	unsigned char remain[4] = {};
-+	int i, j;
-+	int ret;
-+
-+	bytes_per_scan = width * src_byte_per_pixel;
-+	words_per_scan = bytes_per_scan & ~3;
-+	bytes_remain = bytes_per_scan & 3;
-+
-+	ret = accel->de_wait();
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * 2D Source Base.
-+	 * Use 0 for HOST Blt.
-+	 */
-+	write_dpr(accel, DE_WINDOW_SOURCE_BASE, 0);
-+
-+	/* 2D Destination Base.
-+	 * It is an address offset (128 bit aligned)
-+	 * from the beginning of frame buffer.
-+	 */
-+	write_dpr(accel, DE_WINDOW_DESTINATION_BASE, dest_base);
-+
-+	/*
-+	 * Program pitch (distance between the 1st points of two adjacent
-+	 * lines). Note that input pitch is BYTE value, but the 2D Pitch
-+	 * register uses pixel values. Need Byte to pixel conversion.
-+	 */
-+	write_dpr(accel, DE_PITCH,
-+		  ((dest_pitch / byte_per_pixel << DE_PITCH_DESTINATION_SHIFT) &
-+		   DE_PITCH_DESTINATION_MASK) |
-+		  (dest_pitch / byte_per_pixel & DE_PITCH_SOURCE_MASK)); /* dpr10 */
-+
-+	/*
-+	 * Screen Window width in Pixels.
-+	 * 2D engine uses this value to calculate the linear address
-+	 * in frame buffer for a given point.
-+	 */
-+	write_dpr(accel, DE_WINDOW_WIDTH,
-+		  ((dest_pitch / byte_per_pixel << DE_WINDOW_WIDTH_DST_SHIFT) &
-+		   DE_WINDOW_WIDTH_DST_MASK) |
-+		  (dest_pitch / byte_per_pixel & DE_WINDOW_WIDTH_SRC_MASK));
-+
-+	 /*
-+	  * X_K1 is only relevant when
-+	  * the source is a packed monochrome bitmap.
-+	  */
-+	write_dpr(accel, DE_SOURCE, 0); /* dpr00 */
-+
-+	write_dpr(accel, DE_DESTINATION,
-+		  ((dx << DE_DESTINATION_X_SHIFT) & DE_DESTINATION_X_MASK) |
-+		  (dy & DE_DESTINATION_Y_MASK)); /* dpr04 */
-+
-+	write_dpr(accel, DE_DIMENSION,
-+		  ((width << DE_DIMENSION_X_SHIFT) & DE_DIMENSION_X_MASK) |
-+		  (height & DE_DIMENSION_Y_ET_MASK)); /* dpr08 */
-+
-+	de_ctrl = (rop2 & DE_CONTROL_ROP_MASK) |
-+		DE_CONTROL_ROP_SELECT | DE_CONTROL_COMMAND_HOST_WRITE |
-+		DE_CONTROL_STATUS;
-+
-+	write_dpr(accel, DE_CONTROL, de_ctrl | de_get_transparency(accel));
-+
-+	/* Write COLOR data (line by line) to 2D Engine data port */
-+	for (i = 0; i < height; i++) {
-+		/* For each line, send the data in chunks of 4 bytes */
-+		for (j = 0; j < (words_per_scan / 4); j++)
-+			write_dp_port(accel, *(unsigned int *)(src_buf + (j * 4)));
-+
-+		if (bytes_remain) {
-+			memcpy(remain, src_buf + words_per_scan,
-+			       bytes_remain);
-+			write_dp_port(accel, *(unsigned int *)remain);
-+		}
-+
-+		src_buf += bytes_per_scan;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * sm750_hw_imageblit
-+ * @accel: Acceleration device data
-+ * @src_buf: pointer to start of source buffer in system memory
-+ * @start_bit: Mono data can start at any bit in a byte, this value should be
-+ *	      0 to 7
-+ * @dest_base: Address of destination: offset in frame buffer
-+ * @dest_pitch: Pitch value of destination surface in BYTE
-+ * @src_byte_per_pixel: Pitch value of source surface in BYTE. (0 for mono.
-+ * @byte_per_pixel: Color depth of destination surface
-+ * @dx: Starting x coordinate of destination surface
-+ * @dy: Starting y coordinate of destination surface
-+ * @width: width of rectangle in pixel value
-+ * @height: height of rectangle in pixel value
-+ * @fg_color: Foreground color (corresponding to a 1 in the monochrome data
-+ * @bg_color: Background color (corresponding to a 0 in the monochrome data
-+ * @rop2: ROP value
-+ */
-+int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
-+		       u32 start_bit, u32 dest_base, u32 dest_pitch,
-+		       u32 src_byte_per_pixel, u32 byte_per_pixel,
-+		       u32 dx, u32 dy, u32 width, u32 height,
-+		       u32 fg_color, u32 bg_color, u32 rop2)
-+{
-+	if (src_byte_per_pixel)
-+		return sm750_hw_imageblit_color(accel, src_buf,
-+						dest_base, dest_pitch,
-+						src_byte_per_pixel,
-+						byte_per_pixel,
-+						dx, dy, width, height,
-+						rop2);
-+
-+	return sm750_hw_imageblit_mono(accel, src_buf, start_bit,
-+				       dest_base, dest_pitch,
-+				       byte_per_pixel,
-+				       dx, dy, width, height,
-+				       fg_color, bg_color, rop2);
-+}
-diff --git a/drivers/staging/sm750fb/sm750_accel.h b/drivers/staging/sm750fb/sm750_accel.h
-index 6db54c6526dc..bfb8ec00c9b5 100644
---- a/drivers/staging/sm750fb/sm750_accel.h
-+++ b/drivers/staging/sm750fb/sm750_accel.h
-@@ -223,9 +223,10 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
-  * @accel: Acceleration device data
-  * @src_buf: pointer to start of source buffer in system memory
-  * @start_bit: Mono data can start at any bit in a byte, this value should be
-- *>-----      0 to 7
-+ *            0 to 7
-  * @dest_base: Address of destination: offset in frame buffer
-  * @dest_pitch: Pitch value of destination surface in BYTE
-+ * @src_byte_per_pixel: Pitch value of source surface in BYTE. (0 for mono.
-  * @byte_per_pixel: Color depth of destination surface
-  * @dx: Starting x coordinate of destination surface
-  * @dy: Starting y coordinate of destination surface
-@@ -237,7 +238,8 @@ int sm750_hw_copyarea(struct lynx_accel *accel,
-  */
- int sm750_hw_imageblit(struct lynx_accel *accel, const char *src_buf,
- 		       u32 start_bit, u32 dest_base, u32 dest_pitch,
--		       u32 byte_per_pixel, u32 dx, u32 dy, u32 width,
--		       u32 height, u32 fg_color, u32 bg_color, u32 rop2);
-+		       u32 src_byte_per_pixel, u32 byte_per_pixel,
-+		       u32 dx, u32 dy, u32 width, u32 height,
-+		       u32 fg_color, u32 bg_color, u32 rop2);
- 
- #endif
--- 
-2.56.0
+ .../devicetree/bindings/net/can/fsl,flexcan.yaml   | 21 +++++++++++++++-
+ drivers/net/can/flexcan/flexcan-core.c             | 28 ++++++++++++++++++++--
+ drivers/net/can/flexcan/flexcan.h                  |  1 +
+ 3 files changed, 47 insertions(+), 3 deletions(-)
+---
+base-commit: 573af801552999954caa8347e4490b04cf4763f0
+change-id: 20261202-can0-v2-f6703496f108
+
+Best regards,
+--  
+Liu Changjie <liucj1228@outlook.com>
 
