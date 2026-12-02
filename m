@@ -1,49 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207406;
-	b=mB7TgcZ1vPp+1WaK5TP4C6VKwS0vsOQCCsuXJMEJRZSy/beDVgvfrjAw02OcjLjP+2XH
-	 k56dJCNrA0f3Xuzp8sXpOJefwptNqmE+K0fcMEztdIeg2lVU9vF7/XGQ6HMfZhW7WNrYp
-	 0vGW7WUsmyYydvBpLnh9fCXKeVWSrF12scRBC92Z9ELQHtHhivaZ38QD80c9NmK+T3A3+
-	 kQ1lZm8tFnF4HcSsBhumYW4I5I/gFnl1mbXUzaWGUmuOmllZtEg7NKHMzFEcpWIYKrbpZ
-	 52i3f0vjb8c204CcnxQ7IRUUtUyAS+z/gdGG3UYUD34g3HKtSO4q59jmUzK4WR/WlnQ==
+	t=1796207450;
+	b=NCMtwngm6PBJMXwjDdFpswYvmKekdMtj0E/5lB7QyQjVwV7M6DMuIKLGKlZzOasmk06/
+	 zYFtqhxop7LqFSz+zUNutiVFliOOkVOl3hsuoF50A0jrwaRBW9poCNb2ZnKInojzEptQB
+	 +Q1nyfCLdOD197S1wlTpWimKFoiWO2Tg3/4Pufv/GsjMADtQcYHF5KCxywtAnC0BBGZid
+	 OcuAbmhVYwHxmR0VBRNSAzz5xCtevWLpKtk5pXI+LfO0GFXKSiEPFzJTMALy3oF428H7s
+	 Gbt00Tig2PdMkby/r8bY4QD7OFizbqyBtsLuaH6s2wzT5aIcafVI4b2MtGnGuUSyf9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207406;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=4iTL7wDrQLdU2Xbu0Vsd74w50wDDqGt/7b3nmWe4dGU=;
-	b=lKJw3r34VvMVvRvZxpUHau0ok3vz3taykWAXLorfrxHNdAy7giPQMVhevEFRqr1CziwE
-	 ZsxUbqIkJTKSI/Q0evGBxPd9djzCj3SvtNx66Tz7bBbp+ZOUBYkmHaviAxLNsrrwRSyK1
-	 z+v7QJuCf/wHut6j2/ygUSl35hGzpFiTGQCRgv+l6UxKJWn6Hra2n8qVsoQuWV6wopwQq
-	 2ip3PiUvHEE7pECcGx202DWzIHkIApPfGbGyozno80lU65uMlS82Hzsqx1whUIQlDlSTz
-	 YmlUBFnnN5xeSOmDvs2qcnRnG863Yjwk9dr+GxIFmcCI54AlQvgXOpA4yar9yhI8JYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207450;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HoaN1PSokfCKzlON6BsjXDpiQEC6EuNdmqmc4rvABW0=;
+	b=rSqh7ZLRk6UAueg3Yhmbv5OFyCO16VMqb0NZBkdByLlytsH5uNSO6zFTQEUtrBTMly9U
+	 r8M31gubvJd7/tjO7dtmIMdYiOkyQziXAxZqilNcpr2JzyokeaNw1uFezEOTw/hL3hN7b
+	 jlQcF1fG00WfPJ8xKuT4sKWQidW+lunXw9Txjd5VuW/bgMZv8U5iMOnxoRAyPuPYjSYd+
+	 qssuBwROM3KNTkrmy4rT5cQ+jNXy80Pp5eBslGerzx3EnWMQeuwjifSvudu1Q+4Lt67pZ
+	 iQ4YgxPyCZ8p8ZsMicCl3FyFsRV+O6gvqtktkn7IHOJa3BHZEar+bS1TM61llKFC9zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeHtjxs0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWeLugv4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F92606A32F;
-	Wed,  2 Dec 2026 10:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C72606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeHtjxs0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F541F00896;
-	Wed,  2 Dec 2026 10:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207406;
-	bh=4iTL7wDrQLdU2Xbu0Vsd74w50wDDqGt/7b3nmWe4dGU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jeHtjxs0IHPyyeZQyaFbeNrHfdn1qNmhmA5sO8vyBqW07WJk7PejoIRD/x179Dh5d
-	 YVq/aHDpDBieT5vaPSJDU2I4juRA9O9T8NE7GljluxfZxtZq47i7mGA22UGuA2TTrL
-	 sY/aW6OZ+XeMct4p/sKdSdvKsUMT2gv1Rl24qQ9nWpq1Ck1WHvo77VaAqt+nhUty4N
-	 Xf0e4ieluZQbt7cy7jInw1XfoYuqdCU54f4DmuKAJKCRFzdLoN5Kv8oeOdmC+ZyT+6
-	 6KtEmfssDEyvha7gvVyXIlFvTIYo/+/hebM/y/CRzP7+hjO9whKEbuuhNXED412kQo
-	 8OeoKIcIO1rcA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9103808235;
-	Wed,  2 Dec 2026 10:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qWeLugv4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD31A1F000C1;
+	Wed,  2 Dec 2026 10:30:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796207450;
+	bh=HoaN1PSokfCKzlON6BsjXDpiQEC6EuNdmqmc4rvABW0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=qWeLugv4B4UmkR3uWUZqhibIrmFYkvIe5Gzd4zvjYGDSGs0r7PzwJgk5y7Ob4CWfS
+	 KEfKjMoRbTk7ieAL/7ZziXE1qZxuIZXIiwY5ApHl6Q6dZQP4qNHFBq3kb267km2d8f
+	 xWWJtPLbW9cWWW26p30jpxFUpSdzTLODu3nLMNuQ=
+Date: Wed, 2 Dec 2026 11:30:47 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	Danilo Krummrich <dakr@kernel.org>, David Fries <David@fries.net>,
+	Evgeniy Polyakov <zbr@ioremap.net>, franm@hrz.tu-chemnitz.de,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Markus Franke <franke.m@sebakmt.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Thomas Bogendoerfer <tbogendoerfer@suse.de>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH 0/6] w1: Fix Critical and High issues reported by Sashiko
+Message-ID: <2026120221-ahead-albatross-be91@gregkh>
+References: <cover.1796204137.git.lee@kernel.org>
+ <2026120229-synthetic-goliath-cd65@gregkh>
+ <20261202102358.GR90630@joneslee-mac.roam.internal>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,46 +62,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: dst: avoid false sharing between
- tclassid
- and __rcuref
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179620740475.1357200.11750723852242620651.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 10:30:04 +0000
-References: <20261120061604.3676605-1-jiebin.sun@intel.com>
-In-Reply-To: <20261120061604.3676605-1-jiebin.sun@intel.com>
-To: Jiebin Sun <jiebin.sun@intel.com>
-Cc: netdev@vger.kernel.org, edumazet@kernel.org, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-kernel@vger.kernel.org, tim.c.chen@linux.intel.com,
- tianyou.li@intel.com, wangyang.guo@intel.com
+In-Reply-To: <20261202102358.GR90630@joneslee-mac.roam.internal>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>:
-
-On Fri, 20 Nov 2026 14:16:04 +0800 you wrote:
-> On x86-64 with CONFIG_IP_ROUTE_CLASSID=y, ip_rcv_finish_core() reads
-> dst_entry::tclassid from the cache line containing __rcuref. Concurrent
-> reference updates cause false sharing with this load.
+On Wed, Dec 02, 2026 at 10:23:58AM +0000, Lee Jones wrote:
+> On Wed, 02 Dec 2026, Greg Kroah-Hartman wrote:
 > 
-> Swap expires with {error, __pad, tclassid} to move tclassid and error
-> into the first cache line without growing dst_entry. The structures
-> that embed it, including rtable, rt6_info, and metadata_dst, keep
-> their sizes.
+> > On Wed, Dec 02, 2026 at 09:36:42AM +0000, Lee Jones wrote:
+> > > These issues were reported by Sashiko.
+> > > 
+> > > This series addresses all open Critical and High severity reports in
+> > > the 1-Wire (w1) subsystem.  It is based on v7.4-rc4 as it builds on
+> > > the w1 locking fixes merged in char-misc-7.4-rc4.  It fixes a slave
+> > > device lifetime use-after-free, a kthread teardown / netlink race, an
+> > > uninitialised heap leak and byte-count truncation in block reads,
+> > > unlocked w1_masters removal traversal, a runtime crccheck NULL pointer
+> > > dereference, and an unbounded MMIO polling loop.
+> > > 
+> > > Cc: Bjorn Helgaas <bhelgaas@google.com>
+> > > Cc: Danilo Krummrich <dakr@kernel.org>
+> > > Cc: David Fries <David@Fries.net>
+> > > Cc: Evgeniy Polyakov <zbr@ioremap.net>
+> > > Cc: franm@hrz.tu-chemnitz.de
+> > > Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> > > Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> > > Cc: Markus Franke <franke.m@sebakmt.com>
+> > > Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+> > > Cc: Thomas Bogendoerfer <tbogendoerfer@suse.de>
+> > > Cc: "Uwe Kleine-König (The Capable Hub)" <u.kleine-koenig@baylibre.com>
+> > > 
+> > > Lee Jones (6):
+> > >   w1: Free slave structure in w1_slave_release()
+> > >   w1: Synchronise thread teardown with netlink callbacks
+> > >   w1: Return actual bytes read from w1_read_block() and rw_read()
+> > >   w1: Protect w1_masters traversal with w1_mlock during removal
+> > >   w1: ds28e04: Always allocate family data to avoid NULL dereference
+> > >   w1: sgi: Add timeout to sgi_w1_wait() polling loop
+> > > 
+> > >  drivers/w1/masters/ds2490.c    |  2 +-
+> > >  drivers/w1/masters/sgi_w1.c    |  9 ++++++---
+> > >  drivers/w1/slaves/w1_ds28e04.c | 18 +++++++----------
+> > >  drivers/w1/w1.c                | 35 +++++++++++++++++++++-------------
+> > >  drivers/w1/w1_int.c            | 16 +++++++++++-----
+> > >  drivers/w1/w1_io.c             |  7 +++++--
+> > >  drivers/w1/w1_netlink.c        |  9 +++++++--
+> > >  include/linux/w1.h             |  4 ++--
+> > >  8 files changed, 61 insertions(+), 39 deletions(-)
+> > 
+> > Krzysztof, if you ack these, I can take them directly if they look good
+> > to you.
+> > 
+> > "Odd" that the "other" AI model didn't find these issues before, I guess
+> > different models "know" different things...
 > 
-> [...]
+> These were reported by Sashiko.  What is the "other" one?
 
-Here is the summary with links:
-  - [net-next,v2] net: dst: avoid false sharing between tclassid and __rcuref
-    https://git.kernel.org/netdev/net-next/c/24f23927ee6d
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Anthropic's reports were what drove that other patch series I submitted
+and got merged recently.
