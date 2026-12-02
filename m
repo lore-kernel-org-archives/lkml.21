@@ -1,70 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173685;
-	b=vZ5tknDlyvr8+fffwZejPh3XAIJpq0+ShK+IOYHm/9LZR8JGwtRsd4JC9YVwU9HAsMLW
-	 UPpHT+sEg0nh7MD7maqt2g0rhaRdtJyB2h9K9FNx5FF9SAnb2NPkvphKZsovufAgm1oFH
-	 StqU7QyOChCZEK2qYeKuZMZ+b7uWLefkYOXLClpA1VrRwpD39vjXH/ZA7K/t/rWg9tpAJ
-	 kHoHcJHF6+C34ts/VFvBA/DYkBVsK6dOMY3fV6bnnz9SizchDpFxvT7a5+e8DbFU1cvFn
-	 FKcBJ9SRVqpmNBCw5RYGC8GOnuLlEJ14wLDv1s/OTsOw09nA+PBBjeTM83C5Nxb3I7Q==
+	t=1796173686;
+	b=U3ZtlpO108LmbSzsmf87Klah7adoPgfze9pTVWN78kswOGURIjVWvHi9audBvDKy/6l4
+	 WDf6kf9D9EJU0WYssdZeI9Uut5ERidyXz3W2uEFm5elkL9QM+AziFUi5wE5Ed/lbHw44F
+	 kdQzH8zMCcZNCH5nWTQHVWHAltsX548ROPWdZMezqdLtKaZorKz5aTlOR50Rhj7zqP5NA
+	 EtlIptAoc3NDb/T72zrAySPkZt39iZPiVAUvOXDU0xw9IAdJdfPasnaPf3EdMBdQRIM9k
+	 y7szaX7B5pCCWNrBbJQeTcwLs0zLDJJUFKOGaKh0qX4Hqygm+xFl9KxkOc9QkM/w+nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173685;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
-	b=eaXkl2rzEQaFrNms7eZFgtRN70wNz/bnLNW2DhlXKAzTvj9U51RFja/PgVpFeLA7MZKq
-	 00dtnOIccMabbzP+ab/ZnQBnJ9qRLDOSFKyEULsSDPbOQEZM+ffffyKN+FmigMs3nzf66
-	 AwR3wOevIoONJsRG1vVZ6vpfiEToc0ywt94UCOUC4vSVnbdvxIFKZ3aiC85FJ+A5iikcE
-	 NVTZcaFHadO1JI5ZrRBLZMrOtxkc/CPqROifpPJaTqQhJO6ojdcCzWZGOG/Qg4T6lOQqc
-	 SKNyCap0T1/BXMJUUP4eb0YbeNbCmxSXV6/40sg8t76WPyR++Z9UpP0vBhnuxlM00LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173686;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=6XSyTyw1yfRs4yxOgNxo6Z1s11fnfBoJPdiMuk6TuUg=;
+	b=2tQztG6fEloEx8Ro+8xsowklhbZe/idk12Jo77Yg1v+ey337X07ysmQMOMwVykJHq3dY
+	 l+FScEh0ScPl0+xFHGBCLRk3ZMKBCf7k5ue25ZYsmxzWncC9GXq+OVYQeUD7xA63/7ZuP
+	 ZTtkbbl7QEHTwhGh/qSWGbX+UTPSQ8XbFMzUDT5JvMTtnBbYhk7iIyUYGjgxGB8RPBd25
+	 5k2AypIt4PgMIg2ouXVAOqsYro2BWIk1tD71vWinGQ4qkGSrYt1YGkTS+cDhgi6awdJJ7
+	 V53wSqyrjsCbeM6PVz6iFQK/cU+2zn2MQVX7pNwPiAnbkQAAvV8uLltM3BpeTu7g5Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PL+jXv1u;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15435606A322;
-	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF6C606A335;
+	Wed,  2 Dec 2026 01:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF6C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACFE1F00897;
-	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796173684;
-	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LYXJgZCdON9CtxDk97vV9JWOkScOA+s32j7o2hKG35s4uBCXQm8nPuvl6Q0TvClRl
-	 XXrqAshvYaoTrvmASKELoI2YP45YoTNieSU8DoiSXQI04zCJfpF0JqQo8ZjiyaaHcO
-	 HC7HYt2k3PLykHcnQ8MVrGsySWxUTnFaaNNsVrwEmlIpsaQBvb/1Df3BrUSF5uDJdN
-	 oRudDGWRXgRyPgyexeFIn0GEOttfXXPy+Zt5Lld18f1dStYJYQ3K3flW2WY+8QbgZA
-	 s5shYCrGf/pNkXp5qZl2KfsTN+w5McqSpqc6vr1UZL33CxdGXR9hP4jlNkDIrS4Ivg
-	 +JvQcMoNkKbYQ==
-Date: Tue, 1 Dec 2026 17:08:03 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PL+jXv1u
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=6XSyTyw1yfRs4yxOgNxo6Z1s11fnfBoJPdiMuk6TuUg=; b=PL+jXv1u9/Z9v5msQtY27Rtdt9
+	wRWCjrZ4HPZ82DoM+1mKpDqO2/X2zloZF0X79MdylHbvOdjk9p4J9GibYMUjGs/2yky9Ow16Rtu2G
+	03atgK1HUS3pE/7AS15alALpowgZCRsqOT96WSageb5dT3+AVA3L1AheqFhf4Ug0yM+7VF3LHxyIY
+	d328fcdY5vpUGV13GnbMsslpX167tWon9W+WFDHmsgmIVXqjCLyQYPsiWR1wIjmGzibsYpY3MIOQT
+	9H6mfVnmGpVA2/cnXHgJtpgMUZONIlJMFD7OpcriR/Mw5KcxHf+QoHdBZ9oNgP/epro98dPdN1Loz
+	A9y5Ro7Q==;
+Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYYpC-0000000HVjO-27DB;
+	Wed, 02 Dec 2026 01:07:58 +0000
+Date: Wed, 2 Dec 2026 01:07:58 +0000
+From: Matthew Wilcox <willy@infradead.org>
+To: Josh Triplett <josh@joshtriplett.org>
+Cc: Borislav Petkov <bp@alien8.de>, Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	x86@kernel.org, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 13/33] KVM: arm64: Make __vcpu_rmw_sys_reg() atomic
-Message-ID: <aw9vcwVL6DE1bGAV@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-14-coltonlewis@google.com>
+Subject: Re: [PATCH v2] pci: Prefer MMCONFIG for all config space accesses if
+ available
+Message-ID: <aw9vbgMPcrTMU2Uh@casper.infradead.org>
+References: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,53 +72,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-14-coltonlewis@google.com>
+In-Reply-To: <4b37c09a330f78db0ac3265a9b8e278d1d7d6f1c.1796103197.git.josh@joshtriplett.org>
 
-On Thu, Nov 19, 2026 at 06:51:55PM +0000, Colton Lewis wrote:
-> Use try_cmpxchg_local() in __vcpu_rmw_sys_reg() so read-modify-write
-> updates to vCPU system registers are atomic with respect to local
-> interrupts and GICv3 pseudo-NMIs. This prevents lost updates when a PMU
-> overflow handler (which may run as a pseudo-NMI that is not masked by
-> local_irq_save()) updates PMOVSSET_EL0 concurrently with vCPU register
-> accesses.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/include/asm/kvm_host.h | 14 ++++++++------
->  1 file changed, 8 insertions(+), 6 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 89683a690828e..103c25001c0d2 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -1313,12 +1313,14 @@ u64 kvm_vcpu_apply_reg_masks(const struct kvm_vcpu *, enum vcpu_sysreg, u64);
->  #define __vcpu_rmw_sys_reg(v, r, op, val)				\
->  	do {								\
->  		const struct kvm_cpu_context *ctxt = &(v)->arch.ctxt;	\
-> -		u64 __v = ctxt_sys_reg(ctxt, (r));			\
-> -		__v op (val);						\
-> -		if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
-> -			__v = kvm_vcpu_apply_reg_masks((v), (r), __v);	\
-> -									\
-> -		ctxt_sys_reg(ctxt, (r)) = __v;				\
-> +		u64 __old = READ_ONCE(ctxt_sys_reg(ctxt, (r)));		\
-> +		u64 __new;						\
-> +		do {							\
-> +			__new = __old;					\
-> +			__new op (val);					\
-> +			if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
-> +				__new = kvm_vcpu_apply_reg_masks((v), (r), __new); \
-> +		} while (!try_cmpxchg_local(__ctxt_sys_reg(ctxt, (r)), &__old, __new)); \
+On Mon, Nov 30, 2026 at 09:35:51PM -0800, Josh Triplett wrote:
+> Even when MMCONFIG is available, PCIe currently defaults to IO-based
+> accesses for the first 256 bytes of config space.
 
-Urgh, my strong preference is that we avoid upgrading all RMW patterns
-to atomics. I'm guessing you only need this for the overflow flags?
+Yes; did we fail to document why?  It's been 20 years since I looked at
+it, but there was always funkiness on Intel systems when the MMCONFIG
+regin aliased the builtin GFX BAR, which happens during BAR sizing.
+I recall we tried a lot of different things, and just gave up on
+MMCONFIG for the low 256 bytes.
 
-If that's the case then we should just special-case the handling of the
-overflow flags, stuffing them in an atomic that can be drained from the
-vCPU outside of an IRQ.
-
-You'd need to make sure those flags are architectural before re-entering
-the guest or vcpu_put().
-
-Thanks,
-Oliver
