@@ -1,47 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208186;
-	b=HPos8zjfk5jLEBrIo6u/MimOQBaSa7omzaXkK3b3iuHVGHDqAXDTFyyVCP5UPSz56+Ir
-	 +h9LyeiHRgTf2UZTJPvvsUaeKxWqpaZurCh5IY7b2+5MiX6FIRl6WnCym3eOmpiM/x+bz
-	 YRRqbuMbIcpqJqqJ5EMYzXe2UVML64fIKFOuJb1sZQPj5DsoP+S8x2+qz1mIlQ9ab7+20
-	 +l8WFgoH3DStjJznRzg/Vb+iIMF2z0NCWwwMlmt26n6Ct/5dPhyElRUH7TD/QxBWyFS4W
-	 j6wY/3Wh6k8MOcoAs8q29hscQ6FSn8LRtJseuiyHkR2BOAoAcukJK9drPN6h/P12foA==
+	t=1796208189;
+	b=4APFCOtXecsoWLBEFurpgtf1iccrZJerbeaMWtY98kJe8tg8cKyBRc1xLjrgA0i4dnSy
+	 NC3EkCL7k3p8AIns4pmLTA5xM3x/iOOAilgQihbi0D8zRvtFtRgljFhkinLL1mX6ez/wx
+	 Sjf3uE0f14dLUCN+yXvJCy+IcrIxj/x+2jF+USzqpD0hL5ERehAmgUEoBajIa+u7xgIBG
+	 8ggrB1n40Uc98uOoMB+TTqzsP5CaR7bT376RKyvModpcIbJ2eobqFkk71JvvNF4X7+rax
+	 kFkYbJWz/yuFtOg3ghATZCWBwfr3rA05s65dWwN4gli/LVY+dcP3oFFdpLIur2jY4ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208186;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZPRYrD4UzDflPqwa1aZnhj7QsYTrQ/jhkJuc5CMjWLA=;
-	b=3OtTj2g6F6aOt0AfZ6+Fx/YFic6OB3QaIZrjcwnX0ib5bJapItxwvtpLrnEy6hMkQYQk
-	 jVQW93PtfCcNLFppsrEhTKBjUVrohHSVwOugju54wHGGhpLUSN1XEgPo9iTqqwQwV5q4t
-	 5HC9Ydqkl4RnZQR+vSt8+HPh65dWqpdV+Ug8rCOoCR/Bs2kzqfWsXLCMZpcBuVKFqWXLv
-	 Scub07saIUr11rWAKyU+yMLh0iyxNDzZKu8iOB1hcFrxgSibNyZx2n+TgECaYZJYxOJsg
-	 Ye0Bq0/IIXulvrJ4qt3mB+6ukhd5uV/uDLOXwZz1SlCCgJ3y+OzILwO8tjAse+pH9mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208189;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=XC3xKI8D/yTSz6CYERFKNf6wlJzJJaD2tFq1dJ7sARU=;
+	b=ec9SIeQPvzsAy2KTCUJxaDFcY9Y26BspyFDptpPj1ovS5t1ZtgDZYwaUcunO0dCp3I9m
+	 HuyNAQvtTPBcRKanz1PlZskM+WgFwEygO9EtQRzBQ7vYdUtykk65w0G4dRAliOmycXKZW
+	 X9R+/r0FrS7PnD9IDuo1z2XuuDsJK63HWmJkSilM5lCuFg/jEpcVseSQ5HTRvp/S4jZpF
+	 FHWfH9gIp3gzaq3OcaxnXrd+mlOiRmiJ484mv7yY4o+gejKX9wKV7oePYY+CmP0bQvSsG
+	 YDQvSQrzTEHn8o5IPPAbrnJL8J9qE5xLutUQrA3/F5PeH5D8FZ34o+YMM3VTVR74olg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ik5ASWLj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aWg9bTM5;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="EMPF/LUz";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4135606A330;
-	Wed,  2 Dec 2026 10:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B1A606A33D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:43:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8B1A606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ik5ASWLj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90CCE1F000C1;
-	Wed,  2 Dec 2026 10:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208186;
-	bh=ZPRYrD4UzDflPqwa1aZnhj7QsYTrQ/jhkJuc5CMjWLA=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=ik5ASWLjaHSKKS1TcPU0H9VA9Y5G3DKlK3Utl93DSQfcD0Ok7VpZPsOZ9aTwrm2jk
-	 Ifo+qANKssMm+b7u7UVmw074tV6xyk2kIKphhR2sU9sAQtKQHyTmH16JUc+tdmA04m
-	 DipjTIyJLsW9A0Uqk+Si7TvbYnLzKaIpn8nK5/OItzrcZOLVJFGIAe0o9gW6W1TGC/
-	 MV/1btZiTV10/EzhhYqHnN9cCQDzB4AKrvS4k6YND/BUKMakIaVDCd0M0FM/HSWFti
-	 lh3J7NPqi+Rc7kvETIIpiemViB+JZI3Obee3+UJv1LD93rcnr7gNfaLveaZujvRZf3
-	 6WBSabwwOtIKQ==
-Message-ID: <5865860c-2347-4341-8f1b-ff9c38e9a9a0@kernel.org>
-Date: Wed, 2 Dec 2026 11:43:02 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aWg9bTM5;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EMPF/LUz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796208187;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XC3xKI8D/yTSz6CYERFKNf6wlJzJJaD2tFq1dJ7sARU=;
+	b=aWg9bTM5OffTCcqI+L5j/dW0T+74RjJJcuVGXSqC1Vj1JQrZ977QX8UoqQNheWRhkstXcE
+	N8L0mxkA8t4k64k4LW5YmEAKpupg3qRxj42kgCAmk2vPznI65qzEF6rHE2pRcxG8BVnHmv
+	PsxDNF/+HEDbd0AYGE+8+8559wVmlDk=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-193-pTUbAwX2N0aW9KHdi_5vQg-1; Wed, 2 Dec 2026 10:43:06 +0000
+X-MC-Unique: pTUbAwX2N0aW9KHdi_5vQg-1
+X-Mimecast-MFC-AGG-ID: pTUbAwX2N0aW9KHdi_5vQg_1796208185
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-49090fde23aso7669798f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:43:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796208185; x=1796812985; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XC3xKI8D/yTSz6CYERFKNf6wlJzJJaD2tFq1dJ7sARU=;
+        b=EMPF/LUzwXSkYnc7jNYM3rGaNYbv8DMbPLi9JiVNm4BP0X4e6i8P7MlapNz2/PjKPw
+         4E7R662DbMEYw7+vV/GuCgY3m1rgs+TR85K73GAJRlEGaIiAcyhtgYPHHlIDa5JUjWAc
+         uE/MSerFC04QtRl2Y63ZteegOVOXVc6wQvtoKJbE+yyOfloCHp6wFKDhmj9pKY/RHMoV
+         AFV7jNkyNiA4y+p4/mdAjlJH6B0SMG579OisT0vwbZsyytlKm2uSqEa0ablMHgZ+sf1+
+         m0apNBZY3nrhM5NQa77Gnc5b+Qan32oajBo2ufljEfGNQhoZWJruxV8abRWE5U59wquB
+         IL7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796208185; x=1796812985;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XC3xKI8D/yTSz6CYERFKNf6wlJzJJaD2tFq1dJ7sARU=;
+        b=OOcH7Ly5DJmo87jl0xlKWfCS0glO4x2CUY4/QjEzqz5Pj0fGuvrmfFWPc9yh5LQlwR
+         Pbf9ey/4K2mLwl/hR1W290vD+/rqkVaBC13UjiHnJp5TY/GPH+szM22QUCMXM0QayzfE
+         1fhmI8wm0iOBiRP58JW3go6vF/tbOTUgTTbQfA00NmbgnX0a77cGP9Ecke+RvqcweKw8
+         WI/aXaaP20EBGOiHkHeJj1SQx/1p/gZihLFNC3fEBe6mDUl+nW1Ho5z1TnZLaGjyZ0PP
+         kCk4qmUQrGWqoP4m6bL68aW7yr37A/gQC16wHkdF9QZoXFaAszj/a13r8/h6/lvEHTwT
+         02jQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfZjmIooS2QCYMx1JNP8F7r1n0dOyp8keuTNI4TcIk2PszYiNYjJ2M/2bO7z3VMcKMoOAJ1QV5D8D57wM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PJQVYyFPQZNNY3txaO6OrFr44WxoRU3fTyhKMVgadnYTEN9Tf
+	ANVbBCuU+guANx7FJJoKHMQ50ztXgMuTADUCPLHjmOKf2hpa7P1MOhiChBWKfjLJKhO46BlnHMG
+	UajhNuPFb+okbaKqUz2h39HjDfQedoMDnfrE6sSyoEmFBYMXLxvYRrhffvj4ZyLtdDQ==
+X-Gm-Gg: AZFdTZfEOSc1oY/Rm6GYk3oZt5awHFyMe0/1xLxaJFlDDq5Q0Hs/zUGCn/w2TfuZ3gH
+	haEZl/j3EcvzzploZt08lqfb66m0H7nuVL61PpmXuf5DY6HzAYCOlz6J/jPHnP60T02oMW5s1uW
+	RS5I6s1I/P6D3xf8hjcjrRdG/8B+PmhdIvwcT8R41QiV/pRBKNDckQoCQnjSPYoUtxVpDwzpWiZ
+	TcHtfz4J16TUQSKOlgVYTlsAID473tD8oy+y3KNSzKpH2S3M46M1lE1uZet7cNQTabGKtCpuuV9
+	o44aJwZ3UP2/bvedDrTS/+w3kCGQ1mBG9RC0BdvKFELwnfm/FTUJES8V8tfWJfkeBwVNJJLy8Xg
+	4EEPo3ZKWAoJivG4XiVYDtgQhFU1ltUEmRC65GGaZp9sqGr6FUMFOpYPYZ39pDkM2fWQ0Tlfkxa
+	cDwsaDTkAHm0EzvUwUSYMXJTUeZA6VotQMRQ==
+X-Received: by 2002:a05:6000:4617:b0:48e:2bdc:5e5e with SMTP id ffacd0b85a97d-4abb30b83aamr77039370f8f.29.1796208184833;
+        Wed, 02 Dec 2026 02:43:04 -0800 (PST)
+X-Received: by 2002:a05:6000:4617:b0:48e:2bdc:5e5e with SMTP id ffacd0b85a97d-4abb30b83aamr77039293f8f.29.1796208184267;
+        Wed, 02 Dec 2026 02:43:04 -0800 (PST)
+Received: from vschneid-thinkpadt14sgen2i.remote.csb (213-44-135-146.abo.bbox.fr. [213.44.135.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm73759572f8f.36.2026.12.02.02.43.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:43:03 -0800 (PST)
+From: Valentin Schneider <vschneid@redhat.com>
+To: Andy Lutomirski <luto@kernel.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>, linux-mm@kvack.org, the arch/x86
+ maintainers <x86@kernel.org>
+Cc: Thomas Gleixner <tglx@linutronix.de>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, "Peter Zijlstra (Intel)"
+ <peterz@infradead.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, Josh
+ Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd
+ Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul
+ E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Steven
+ Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, Sami
+ Tolvanen <samitolvanen@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel
+ Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>,
+ Boqun Feng <boqun.feng@gmail.com>, Uladzislau Rezki <urezki@gmail.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Mel Gorman
+ <mgorman@suse.de>, Andrew Morton <akpm@linux-foundation.org>, Masahiro
+ Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>, Rik van Riel
+ <riel@surriel.com>, Jann Horn <jannh@google.com>, Dan Carpenter
+ <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>, Juri Lelli
+ <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>, Tomas
+ Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>, Marcelo
+ Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>, Petr
+ Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Dan
+ Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung Vincent Chiu
+ <pak-hung.chiu@qube-rt.com>
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+In-Reply-To: <35f7bf0d-651a-4d90-b0af-b4daa53f1f8a@app.fastmail.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+ <0ec10a62-c496-431c-a6e4-158b2c9a9a6b@app.fastmail.com>
+ <xhsmhecc1ntib.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+ <35f7bf0d-651a-4d90-b0af-b4daa53f1f8a@app.fastmail.com>
+Date: Wed, 02 Dec 2026 11:43:01 +0100
+Message-ID: <xhsmh5wxcnetm.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,95 +141,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- David Fries <David@Fries.net>, linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <cover.1796204137.git.lee@kernel.org>
- <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
- <9c529882-3686-4177-8eca-d76dcc338389@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <9c529882-3686-4177-8eca-d76dcc338389@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 02/12/2026 11:38, Krzysztof Kozlowski wrote:
-> On 02/12/2026 10:36, Lee Jones wrote:
->> w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
->> violating the driver model lifetime rules.  If another thread holds a
->> reference on sl->dev (such as via sysfs or device iteration), the
->> embedded struct device is freed while still in use, causing a
->> use-after-free when w1_slave_release() later runs.  Similarly,
->> __w1_attach_slave_device() calls put_device(&sl->dev) on registration
->> failure, so freeing sl in w1_slave_release() means
->> w1_attach_slave_device() must not touch or free sl afterwards.
+On 01/12/26 13:31, Andy Lutomirski wrote:
+> On Tue, Dec 1, 2026, at 3:13 AM, Valentin Schneider wrote:
+>
 >>
->> Move kfree(sl) and the final atomic_dec(&master->refcnt) into
->> w1_slave_release() so both the slave and its master remain valid until
->> the final device reference is released.  Adjust w1_unref_slave() to
->> decrement dev->refcnt only when refcnt remains non-zero, and update the
->> error path in w1_attach_slave_device() accordingly.
->>
->> Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
->> Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Lee Jones <lee@kernel.org>
->> ---
-> 
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
+>> Although now I would just not store anything and have a single,
+>> always-run-at-entry catchup sequence (like the CR3 RMW).
+>
+> CR3 is slow.  Even SERIALIZE is probably pretty slow.
+>
 
-This also looks like:
-https://patch.msgid.link/20261119-w1-slave-release-v1-0-c2948c825d08@gmail.com
-
-but I was hesitant to take above.
-
-Best regards,
-Krzysztof
+If we can get this enabled iff NOHZ_FULL is enabled & in use, then making
+kernel entry a few times more expensive is fair game IMO.
