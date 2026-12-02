@@ -1,109 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243195;
-	b=yDEwLdALmF3NszMHPNeEHxJtLQ0NLkIB1+uudSAbOQl9BkhK4kAD27FZM7/tRgBDAFwB
-	 urZRBPbLX8YqHIZwUxEdmywArqIlaqMxkDaNwo+Zk3rT/oMHKRzsmBDTS3MSkz+rW0UnE
-	 lH0lRPw3iw5iD2+a9D95KfZ1esfZPJ27PaGL41egNkH4X7Oneu5JErGm+gebi0Tzua2v4
-	 /MnOnMcdcOUbKdzCtExgaN/ptCM/qEZfXeT1XWt5VRunf+IR53Ptv8EtPjZ92T+o5GEr0
-	 DkanfaYEVFEhkB1L38z1Pd0XtWmJllmvgyZ8PKfH7fZeKNF1EsXo/V9xKgZ8iMWABag==
+	t=1796243196;
+	b=H0htbs1SUCvGK413PDG3rYbZlPafKXpCr/SKa9mN3Gg/3bo+fWpqw2Ryzw6x60cp/mwv
+	 foWBh7KAyDaLGS2JwyO/EuXJF2w0oagJDE54YVBpEwkMBUY1w3Hko0sfqOnCbWcmEcvcy
+	 mEcxGsZomvXroz71kaSiL6zZw0UagH1Hc3xtGudqQgKHCY3VLUeU5KPsxPoH3XKjGB5EW
+	 gyPehCEtS5ebUTBtACiSlHLFk9hnLtUV5FPRAfu32R4p2RwhmGKcFG2Lpl6E+m0vtGKqE
+	 4+wYMgklLwu9XM3dMLCS+TmRuP0/tD56Z5+k95gZAFdEH2byFVk6qlKvtps6aFUseqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243196;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sz74PkY4z2oGQ9+h75qQXeVEDPXS0zGDT3lIq25t7EU=;
-	b=K/dr4GVoS8BgxEx4oxmBeyMqqSWtmX7WM/jkgmkKooTIF56rv1Ma1+kWVUgCoB8dT82T
-	 JbX1McS1NZ0xwGgdw/vbplPHOeQui3IaxKnmG5sLiBDJxKNh46zZyPyx0k2bPt6mg/CZd
-	 DZb6fYX4AVb9tFf0PEXX9qtSVYIW1dHAJ2tm587a7wPSwrOJf5RS0Ja3X65dtDV+dxvF6
-	 oXxqxTzH4BXcJsE83+yHAxVdjJftT33QeeAjhLShMnT1ZZboYAcARRtMpu6WH60vfG5+f
-	 XStm8P8DRWQkh2rsDNzAuVvegLxJ0jCpVfchGmjNRtFP3GZtF+ZDOdmT0wz7ocx9Egg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
+	b=f92DS80ayMWzrvSssIRyPhex380xI/9TW5bvqG6nRi6kDs0vvXxnqrZPwJ21blvvZa4V
+	 Dehg+Odtf7BXoIXVNQwBdXVl+h9u9sTmwY3g2YMDT7PqkBxk31QnP+9tBHVkkGJqa0SGv
+	 VGQ6Itv8yNRSH5FC3rprcgx9/T88Oc3w/RBbx/19dY5dSbpUiy1vITiwNS5K3hADiw8V3
+	 l1DzTDZpn6jE6DEVufltXjjiflML6bljf20EOOxGuazkkZP0bRk6f5VSoznnYhOoYryDc
+	 ypA02hab+1ORHI/R7+6jqywxTN9/7/Oyr45N4td4TzLp78W4sZAcGHWVjDpXgU/jAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDz6g6rs;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SvBo+oXg;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F2C606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F2C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3976606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3976606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDz6g6rs
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2376316166b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:26:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SvBo+oXg
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8645551f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796243193; x=1796847993; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sz74PkY4z2oGQ9+h75qQXeVEDPXS0zGDT3lIq25t7EU=;
-        b=rDz6g6rsnB/fdWE4ShuJel6vNhMMDbV7jWHNaNYzlbOd15RsUFWzKPd4UDSz1GiFE8
-         nnqx9JGqlvD2wJ20NSTT0c/H+GzxZhzglRqsXo4nCIGZPN6JvyJkbFu6qxp/mOl+BkZm
-         F2NeIuVYXnMRMVl12uyZEpqnS01ArVPN0K2DY8B4jcr+rS+IqCX1SsnYesq2xB7oCJl+
-         n7cvvobjR5JakxWauE8UsO7siAqFQ3t4zYc52hjQ6TWd5gZZNZjGwmr2qGdRYuFwHl6k
-         CucLjBz8naJzIuHwND93F4Tnz8uGG+7nQda3EmnGij1Kct+R5LxvSXuiOyTGdVzee0cZ
-         boWQ==
+        d=google.com; s=20260707; t=1796243194; x=1796847994; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
+        b=SvBo+oXgOJaKnHTKPvSG5CFQ8xcW7fTzsuEiagzHKbh62CPrxeC3VBWspFVtPFWFLC
+         ZWzY0y7i4BzBmhYaTfFpSZ+7jA1Lajpx4gkdYdDDxx5DZRtNhEZrKDR+tTwojjlzAcWu
+         r2lMRuv+nHNcRy8tRCbj8L8R4pShzungQouH0YLZj+S1kaL6hUUJvPUmANHHjI8mszPy
+         XENp7N2zzaYX96mUCp+XHFKL3Esh0JefgKQKuwzF6qDkfaVv6/JLlKJ/xhJyHM3QFwhd
+         VNC9y0V7qIlhLSxDl5w8BO0r7dHqwWvJSuTB6iH82R2u5iGD9nLsPhc+ufYlD4in4M6u
+         5/wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796243193; x=1796847993;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sz74PkY4z2oGQ9+h75qQXeVEDPXS0zGDT3lIq25t7EU=;
-        b=NKk/Ilp/YW1BlVnMQ4jt35Qp50bhXP8Ns1mPI0P7FIiCAYe6/A2iNvpXDesY7alv2V
-         3Bvf/KvmZsgBhBVu7S+awqh19hyuDaAL5bzfbeNZYLSlj4PY3RLXbujjsWUEODU01nUz
-         k18AoUfPaQhaoS3x9L7unkU4FzmjtB5PPTnoD+rjIo86RUxfM4I1wEpVjlyRl+rhyypQ
-         lDQgiT6trVd0ly89dUEFEgVkdErC34AkFHy1aMpGTweItbcfx8q4eBRGdIPpYX3SimJV
-         XjLL/7bBDr0NTn7LNwL98f7VrmYZYpar3lO56AlUAcItA4/AruA/2u8Tz4BgaH/J+myJ
-         PjGA==
-X-Forwarded-Encrypted: i=1; AL+hErE7ApoqocO2qwFATL28AzTfqjlr/ck2OhPSwSJL/PhO0HYVeftIMKYnS97IMZIH922/xoq0LmhmSjzQGeo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pEbbhuaeVZRVImy/J/OfRADkdGyZLQPp+EowgVwC6f9vPEm2q
-	KiZ0QvWqVwMbj4pX1LlANMGHUmt1pnVzCa21gg1DFEyXALsI93L/OG+s
-X-Gm-Gg: AZFdTZeUPQ/jzxetdldBpQqzXQhblU4t36mW1qbzypiLJmema/IVOYdl8OQsI7DwExZ
-	trmNeKFdjQgCnxzqzWP0UqcCHlm7CJYLNVyBhqmwHy+jQrkk2s01pYQ4jIwpY20H8FfxCZuwW3f
-	1oYmWeMOLdFYfce1q/F4CymffDgmiEoT93F0KyL1mjt77Rvj7QhbJbZ3t/YsSnUBM1E2yEkogqW
-	xjhTIO5z7JNyAoVJELK98Btsxr/QmEJoBrLiMBtZ86UjNr9fpCpqQSgPwcRnM659a3Ynu9p2HWv
-	zgpqlgjgI15Wr7zxm37q4Vs4TsEy9PT/uZepUTC9247HqMuKVhaXNxWPk1ToAllkZETMcs5w523
-	F4HXT9Q2IyIbivbTyeV5Tvrqc5qwbqAqlAes6GPvuP7OG0uaoqVChEHEBMwGHYEdB+e0n37m+js
-	1/cexFv9da4T45nf+YnSgiyLSV67VGYSpYtBnX8ZoCcZg7o51QirWTnZElEkjGYKzJNNRWKFMCE
-	wNqJ9sRidej4n9RDp7RlxTYmrfN6qVzoUpu5CIyCyrxoJP1vXQWwsYGSuuii6b/NnfYvGoxU/4D
-	IyA8+uIt5gnT3At3sDHGgepSa6nVc/sV5aZpPWEJ8aMOVYBD5CY4pVJJOXV5gfcmfF7HECsgbft
-	2xQ==
-X-Received: by 2002:a17:906:68db:b0:c50:475d:980e with SMTP id a640c23a62f3a-c513ac9c694mr2403395866b.38.1796243193295;
+        d=1e100.net; s=20260707; t=1796243194; x=1796847994;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A/28dTi8XFhp1lF0jJwUmA+ra+sNVFCaSWz6rq915nw=;
+        b=ss3H0lgfknT8Sqy+CANCmfznqc/oSndougS3xZbf3+C8rn7oRoIv2nCGUk2uW9fdVG
+         tM21U/u9a9pkqtKnjcKcw6KcaJZCSAzXCQQp5gZcyRYcqHK8pEWHKM3fn6ksum/Re+dK
+         wDlPDPC+ULsOxg9DKLmEg/DNDjubOVxY0t5LxfzU7I5dokd58wHbS/MkNr6SEPfpvsd7
+         1ZWwIJv13Co5gCC5mkazmDcI2ZlzzOOYKZws6q2+K0blNwBk8dat9ZIapTuVo4frUI0i
+         ac/C+7B6AqsZlKH4hKt51gaJGeJqWp9loaMR/9ij8VOzO9bL6A5LPsIRL3NwCJVz4NcF
+         hyFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIuPNCLz0+hOAQaZUgp8EZM7KyhJZJ7f9sKryXsn50GNCE+2neMW2GR67DkFlbqkyYEQWNWBTwK3uqNbY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/8qWoWeZlFX+HTSVhdZJKjVn6+ZyI4rpwsq24G8IAaTsZsVC8q
+	Bk2U5iZO+uNnbYLDLn04Pmx4S5ZvZHBOSgcCCG+PZRI0KftVwpZREE6BDeOB7sdi5g==
+X-Gm-Gg: AZFdTZeauzvZMszHLgxZNQNbNOlKwUStx9tUtSdyewDClrQpeulGDJW6YCEVvYR7UVm
+	pGTZZIfdw1XdxkMQKxWBeqAU6dQpAUS/LUlc389cQPUpFILMDKdZGd3+whL7LrKD3FWqnkTXYrG
+	2FRnG8HyBTBHr67ff8kkjGIx5LmAYJVUa6dicx+qYX+5GFt2iLm9uFAVYjS8sUWbQAtqp3nCFaU
+	zNBz9UQIEbLJP70eQdIOb1KNp9Ka1WPtoAwe+1Rq69/F6/ivHL8/OtnqRMw25MboaAe8mQuCm1g
+	l+j7+Uwkzh3Z5vUZssBgw4hvlIR1ACSeBPWdafiDSsZosAWrkM47cdDkgWjnZiZWjYh37LNwX2z
+	4Kr7AEOSicvK5kzyfM8IiHW63fRQuAv2+Qk7rW1u4kYMnTYzePQUi2YbYYYp2euXv3LsCoFaboy
+	+F/EtRSFm+RVnS3XjowrYvvzjDxEsV6F5/4/7X6b8bUmNOm9KFbAgX4m+xqgwhlBkcO5av3D1pa
+	wKgA8fjSAmUcmscXkYtFgPWq+qQQSLywNcEMhW0UwbKF2JgwEbCxibri7ZtLiAZq/8zRyWrYvGA
+	JQQH3osIryoDxPuCBjC6HGdlWE9emVsVTBZXyVK/pzaWY7IPq4SETXyQQwf5Nbp7dG62k22XJ/x
+	cDapNx1ql9QH0rGZ8DQKH
+X-Received: by 2002:a5d:5e8f:0:b0:48f:bf71:2ad9 with SMTP id ffacd0b85a97d-4abb400bcb1mr84155054f8f.41.1796243193533;
         Wed, 02 Dec 2026 12:26:33 -0800 (PST)
-Received: from localhost.localdomain (87-205-122-125.dynamic.inetia.pl. [87.205.122.125])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b002b9fsm1356164766b.78.2026.12.02.12.26.32
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cd29a369c1sm5256439f8f.57.2026.12.02.12.26.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 12:26:32 -0800 (PST)
-From: Kyrylo Biryuk <illofspeed@gmail.com>
-To: dm-devel@lists.linux.dev
-Cc: agk@redhat.com,
-	snitzer@kernel.org,
-	mpatocka@redhat.com,
-	bmarzins@redhat.com,
-	dlemoal@kernel.org,
-	shinichiro.kawasaki@wdc.com,
-	hare@suse.de,
-	hare@kernel.org,
-	song@kernel.org,
-	yukuai@fygo.io,
-	magiclinan@didiglobal.com,
-	xiao@kernel.org,
-	john.garry@linux.dev,
-	abd.masalkhi@gmail.com,
-	linux-block@vger.kernel.org,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] dm-table: take the zone size from the zoned devices of a target
-Date: Wed,  2 Dec 2026 21:26:31 +0100
-Message-ID: <20261202202631.664896-1-illofspeed@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201121037.366367-1-illofspeed@gmail.com>
-References: <20261201121037.366367-1-illofspeed@gmail.com>
+Date: Wed, 2 Dec 2026 20:26:29 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>,
+	Martijn Bogaard <martijnbogaard@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] KVM: arm64: Align the pKVM selftest VM's stage-2
+ PGD
+Message-ID: <axB-9fPGRG6W-XeZ@google.com>
+References: <20261105075606.367005-1-fuad.tabba@linux.dev>
+ <20261105075606.367005-3-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,128 +108,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105075606.367005-3-fuad.tabba@linux.dev>
 
-dm_calculate_queue_limits() stacks the queue limits of all devices of a
-target and, for the first target whose stacked limits are zoned, records
-the stacked chunk_sectors as the zone size. validate_hardware_zoned()
-then requires every zoned device of the table to have that zone size.
+On Thu, Nov 05, 2026 at 07:56:05AM +0000, Fuad Tabba wrote:
+> With CONFIG_NVHE_EL2_DEBUG, pKVM init sets up a selftest VM whose PGD is
+> the start of its 32-page block. That block is the first allocation out
+> of the hyp reserve, which falls back to page alignment when its
+> PMD-aligned allocation fails (512M on a 64K host).
+> 
+> A PGD of concatenated tables must be naturally aligned, or the VM's pool
+> never coalesces it into a block hyp_alloc_pages() can return. So when
+> the reserve isn't aligned to the PGD's size, the allocation in
+> guest_s2_zalloc_pages_exact() fails and pKVM init panics. A 64K host
+> with a 44-bit PA has a four-page PGD, and on a 1G QEMU VM the reserve
+> landed at 0x7fae0000.
+> 
+> Take the aligned pages inside the block instead. The pages either side
+> of it go to the memcache and the pool. The PGD is at most 16 pages, so
+> it always fits.
+> 
+> Fixes: 48d5645072930 ("KVM: arm64: Extend pKVM selftest for np-guests")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> ---
+>  arch/arm64/kvm/hyp/nvhe/pkvm.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> index 03e530e15b4a2..820baf9ff74a2 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> @@ -847,10 +847,14 @@ struct pkvm_hyp_vcpu *init_selftest_vm(void *virt)
+>  {
+>  	struct hyp_page *p = hyp_virt_to_page(virt);
+>  	unsigned long min_pages, seeded = 0;
+> +	void *pgd;
+>  	int i;
+>  
+>  	selftest_vm.kvm.arch.mmu.vtcr = host_mmu.arch.mmu.vtcr;
+> -	WARN_ON(kvm_guest_prepare_stage2(&selftest_vm, virt));
+> +
+> +	/* A concatenated PGD must be naturally aligned for the pool to coalesce it. */
+> +	pgd = PTR_ALIGN(virt, kvm_pgtable_stage2_pgd_size(selftest_vm.kvm.arch.mmu.vtcr));
+> +	WARN_ON(kvm_guest_prepare_stage2(&selftest_vm, pgd));
+>  
+>  	/*
+>  	 * Mirror pkvm_refill_memcache() for the share/donate pre-checks;
+> -- 
+> 2.47.3
+> 
 
-A target with DM_TARGET_MIXED_ZONED_MODEL (dm-zoned) can also map a
-regular device, and blk_stack_limits() combines chunk_sectors with
-gcd(). The chunk_sectors of a regular device is an I/O boundary, not a
-zone size. (A zone size is an I/O boundary too, because BIOs are split
-at zone boundaries, but the gcd() of the two need not be a zone size.) If
-the regular device's chunk_sectors is not zero and not a multiple of the
-zone size, the recorded zone size is smaller than the zone size of the
-zoned devices, and the check fails on the zoned device itself:
+I believe the patch from the THPs series where I make this selftest an HVC and
+allocate that memory with __get_free_pages() [1] fixes this issue.
 
-  device-mapper: table: 253:0: zone sectors is not consistent across all zoned devices
-  device-mapper: core: Cannot calculate initial queue limits
-  device-mapper: ioctl: unable to set up device queue for new table.
+If this one doesn't get backported, perhaps this isn't necessary?
 
-dm-zoned's .io_hints sets chunk_sectors back to the zone size and clears
-BLK_FEAT_ZONED, so the zone size taken from the final table limits at
-the end of dm_calculate_queue_limits() does not replace the wrong value.
+[1] https://lore.kernel.org/all/20261130155710.2371874-6-vdonnefort@google.com/
 
-Such regular devices have become common. md RAID0 arrays report their
-chunk size since commit 4b8beba60d32 ("md/raid0: set chunk_sectors
-limit"), md RAID10 arrays since commit 7ef50c4c6a9c ("md/raid10: set
-chunk_sectors limit"), and md RAID1 arrays start from
-BARRIER_UNIT_SECTOR_SIZE (131072 sectors) before stacking the limits of
-their members since commit 86d801e895b8 ("md/raid1: restrict atomic
-write limits and handle runtime constraints"). With a host-managed drive
-with 256 MiB zones, dm-zoned can no longer use an md RAID1 array, an md
-RAID0 array whose chunk size is not a multiple of the zone size, or a
-dm-linear mapping on top of one, as its regular device. md RAID5,
-dm-stripe and NVMe namespaces that report an I/O boundary set
-chunk_sectors as well.
-
-Take the zone size from the first zoned device of the target instead.
-Every zoned device of the table must still have that zone size, and
-tables whose final limits are zoned (dm-linear, dm-crypt, dm-flakey and
-similar targets on zoned devices, where every device must be zoned)
-still take the zone size from the final limits, as before. The stacked
-limits of a target are only zoned if one of its devices is zoned, so the
-iteration always finds one.
-
-Reproducer: a zoned null_blk device (256 MiB zones) as the zoned device
-and an md RAID1 of two loop devices as the regular device; "dmzadm
---format" succeeds and "dmzadm --start" fails as above.
-
-Tested on v7.4-rc5 with lockdep, KASAN and DEBUG_ATOMIC_SLEEP: dm-zoned
-now starts with md RAID1, md RAID0 (512 KiB chunk) and dm-linear on md
-RAID1 as the regular device. Tables whose zoned devices have different
-zone sizes are still refused: by the dm-zoned constructor before
-dm-table checks them, and for dm-linear by the check against the final
-limits, which this patch does not change.
-
-LLM coding assistants (Claude Code, with reviews by OpenAI, Google
-Gemini and GitHub Copilot models) were used for the root cause analysis
-and for drafts of the code, this changelog and the tests.
-
-Fixes: 2d669ceb69c2 ("dm table: Fix zoned model check and zone sectors check")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Kyrylo Biryuk <illofspeed@gmail.com>
----
-
-Changes since RFC (review by Damien Le Moal):
-- Set zoned = true in the BLK_FEAT_ZONED branch: the if already checks the
-  flag (suggested in the review).
-- Reworded the I/O-boundary text in the commit message and in the code
-  comment: a zone size is also an I/O boundary; the point is that a regular
-  device's chunk_sectors is not a zone size, so a gcd() over the devices
-  need not be one either.
-- Sent as a single patch with no cover letter.
-- No functional change: zoned = true is equivalent to the RFC's assignment.
-
- drivers/md/dm-table.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 48f25ab6b..4c39c97f3 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -1742,6 +1742,17 @@ static int device_not_matches_zone_sectors(struct dm_target *ti, struct dm_dev *
- 	return bdev_zone_sectors(dev->bdev) != *zone_sectors;
- }
- 
-+static int device_get_zone_sectors(struct dm_target *ti, struct dm_dev *dev,
-+				   sector_t start, sector_t len, void *data)
-+{
-+	unsigned int *zone_sectors = data;
-+
-+	if (!bdev_is_zoned(dev->bdev))
-+		return 0;
-+	*zone_sectors = bdev_zone_sectors(dev->bdev);
-+	return 1;
-+}
-+
- /*
-  * Check consistency of zoned model and zone sectors across all targets. For
-  * zone sectors, if the destination device is a zoned block device, it shall
-@@ -1815,8 +1826,17 @@ int dm_calculate_queue_limits(struct dm_table *t,
- 			 * After stacking all limits, validate all devices
- 			 * in table support this zoned model and zone sectors.
- 			 */
--			zoned = (ti_limits.features & BLK_FEAT_ZONED);
--			zone_sectors = ti_limits.chunk_sectors;
-+			zoned = true;
-+			/*
-+			 * Take the zone size from the first zoned device. The
-+			 * stacked chunk_sectors can be the gcd() with the
-+			 * chunk_sectors of a regular device that a mixed zoned
-+			 * model target (dm-zoned) maps. A regular device's
-+			 * chunk_sectors is not a zone size, so the stacked
-+			 * value need not be one either.
-+			 */
-+			ti->type->iterate_devices(ti, device_get_zone_sectors,
-+						  &zone_sectors);
- 		}
- 
- 		/* Set I/O hints portion of queue limits */
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.43.0
-
+Vincent
