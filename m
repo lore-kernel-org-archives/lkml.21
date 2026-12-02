@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202812;
-	b=IBuR9v64j8/Ae8Pc2kTbE41mp7RU7lnv277GPUFl0M9FZJerf8aKnK7pDMzAgk8EwBxR
-	 AVzCUNIGOqtTOEsRhvgLEgREtA7/9reL3Lp6VC7uSzTRuwCPkOohMm4r8LdAWhDu8Kb1G
-	 c9ZQRroORu7+1Q1PjQCbdkzpr/wrDnCUZ/tG4RowYlRZcp3UMUvbQ7yhqYQ/p8sEtL0uT
-	 OsOdX6PK0ZGrsgCu4RYYS/0ihWe87FTw8ukVnndUs31xC7/DkIfo1sh5WDzF+otJDSo6V
-	 sMQrxz0CkEZu0LNj8PA0dQDPnL4J4C0xn4mkXkpRjdeTaFXDipSDcaWZX23+h3u0I6w==
+	t=1796202825;
+	b=yrB0vgtOwZQ9POPFhzjY/s/9Nf19jRmsFqkQ8OT8NLA4Ow1TmOtcOVOye8y59gpuuvcq
+	 GqNIEeCoyo2Hf8SlloHx+sMr600/NQvm2ppeoX1UFwBUFVfJ/b9Qox07DPZ9cDkJg52hU
+	 I8IXW/w9N574vpdiUQADGDpsQAZLa6feEKRZRVBdg0MHvyn9sjClE8CS73n8/U+4yTYQ+
+	 eXjZyHlNjfOLKRgOpn5CF+MYfnBSm69av2xIb1u8bHpfrQcL05NW1rpXW0z6uVq5JDxSA
+	 2n43ULI1+N1ZUcyBf3MuHEI8vshJTO3SWZM984/+3bywoEy2Mljt1FkDVjL4Dp7dwaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202812;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=qM+0cJaWWuJEURMH0XHEsdboY/MksGN6CiMPqIOSR//E0teoHl1dQk5HuGQl/dXODeY5
-	 WWNknoK2TV3IqiQZaPR3iBfIlaVicgGSriXxHQncT12KRJ6fvo/BwRdtdEQSSKM3n26KH
-	 31dmYcm1DpCyYYHU3bfSx3EhvmZjFS9J514+8TdXHFcn8+bcfL54Z1w59hYnABVWRn1DK
-	 cilyoH7tqyAG/8SB8ahqr8pGx7MvRpCo2aq3YwZaSJDiNQkfFoovIleekHPExr8MiXK+A
-	 IrK37qLvv8AuiyjR6O6850MgNXYIjO8uwA0s7qymQ2rSZ7IbSaXhvmAM+/P16R+RM0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202825;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=;
+	b=jv+YrlfjNUM3l+e3B53yVjqaIluOlPdU/Bup4bSkJH+jLA6JqnG55PymmUjFI73A1W/h
+	 slTDPC4vRA6r2FMo60adrsgIEamwC06dU0qr6Lio9VZKVJLlYHjC9A7ufXJTSxgEdJ62U
+	 MVBgEtMbnv51aM6TTEel9xzauMtRxNNHTdpHhJCGyX6Mygj1kUhafxlk+3o5PfN9fe/uY
+	 WLLeSKDdqIqe2NPdOm7THuEAju7dUP7jvEfqjzFW1n8VKaEKKh0DUoeHG63k0chhnq3cF
+	 Rsr3cJykt0ccdHPFJmuGZRUYHDZzfcziC1rHAVEZLNjzJ5dztpt6GSNRUiN4eJ7PJUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=N1p9WqiI;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcMzh7Ah;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC07E606A31A;
-	Wed,  2 Dec 2026 09:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC07E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C55606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=N1p9WqiI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796202808; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=N1p9WqiIodDydETq7O3QDrNanJClZu9YPKwUfzaxHnQxyug6sVl2pVdQFnHUzz2ouCIm7Q3rEjfsSZ8nJct3iz/NjNfoyRLCWlf0ugryt/osB4Sts/TolvUuRaQDUiGbDcs4nVIxf1FSZNK5fvILBJXScqjRhzs0zPFHmSPfCug=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8kfrX_1796202800;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8kfrX_1796202800 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:13:23 +0800
-Message-ID: <7b18ca6f-3066-4b43-a680-b4a5653ba59e@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:13:19 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcMzh7Ah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BA91F00896;
+	Wed,  2 Dec 2026 09:13:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202825;
+	bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FcMzh7AhX4fGZhZLOpaJefN+kzRg9H1taCKtK42n5ntjMxZAwiWg6Im18hlf0xACk
+	 5jXquNrVl02wYxH7/JeJZoaPkFcZYYjziKpzXbwbyXknxrj4TLezT3O7cn/iB0Wo2C
+	 cQE3BwQdrNv5AbL9kPDTwa/lJnh+2eg40zwiFbDBssRGUq62rmGr0iP+OYZ66jtfib
+	 mxV1BOQNpTO1oA1jH6Sjplyo6IHUmhUrPE3+ZGMkSk1zzCso5L57gi49Z4iYU1vanh
+	 6wFbmUJ90vlgvuPzlJnqnA73nATztlat/RwymA4HhFMACjsVMY0cRrU4kl2wdMg0rE
+	 LctiUxiygRUNg==
+Message-ID: <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
+Date: Wed, 2 Dec 2026 10:13:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,90 +52,145 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
- collapse_file()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
+ vmap() if possible
+To: Wen Jiang <jiangwenxiaomi@gmail.com>, akpm@linux-foundation.org,
+ catalin.marinas@arm.com, will@kernel.org, urezki@gmail.com,
+ linux-mm@kvack.org
+Cc: baohua@kernel.org, dev.jain@arm.com, ryan.roberts@arm.com,
+ anshuman.khandual@arm.com, rppt@kernel.org, leo.yan@arm.com,
+ xueyuan.chen21@gmail.com, chleroy@kernel.org, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com,
+ jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
+ <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-
-
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On 11/7/26 14:49, Wen Jiang wrote:
+> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
 > 
-> collapse_file() calls filemap_flush() when it encounters a dirty folio in
-> a file that is not open for writing. At that point, source folios earlier
-> in the range are still locked. The writable-open check is racy: a writer
-> can open the file after the check.
+> In many cases, the pages passed to vmap() may include high-order
+> pages. For example, the systemheap often allocates pages in descending
+> order: order 8, then 4, then 0. Currently, vmap() iterates over every
+> page individually—even pages inside a high-order block are handled
+> one by one.
 > 
-> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-> takes a journal handle before locking folios, and a journal commit blocks
-> new handles while waiting for existing handles to be released.
+> This patch detects physically contiguous pages (regardless of whether
+> they are compound or non-compound) by scanning with
+> num_pages_contiguous(), and maps them as a single contiguous block
+> whenever possible. The mapping order is determined by taking the
+> minimum of the contiguous page count and the pfn alignment, allowing
+> graceful degradation when pfn alignment is less than the contiguous
+> range.
 > 
-> Consequently, we can deadlock: collapse_file() waits for a handle, the
-> commit waits for extent movement to finish, and extent movement waits for
-> a source folio lock.
+> Pages with the same page_shift are coalesced and mapped via
+> vmap_pages_range_noflush_walk() to avoid page table rewalk.
 > 
-> Let's fix it by deferring filemap_flush() until rollback has unlocked all
-> source folios.
+> As users typically allocate memory in descending orders (e.g.
+> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
+> for contiguous pages since subsequent pages are likely order-0 as well.
 > 
-> This has medium urgency, as it can deadlock ext4 in some scenarios.
+> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
+> left behind by an earlier vunmap() and install a PMD while vread_iter()
+> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
+> area until the mapping is complete, as __vmalloc_node_range_noprof()
+> already does, so that vread_iter() skips it.
 > 
-> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; simplify comments and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> Co-developed-by: Dev Jain <dev.jain@arm.com>
+> Signed-off-by: Dev Jain <dev.jain@arm.com>
+> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
+> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+> Tested-by: Leo Yan <leo.yan@arm.com>
+> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 > ---
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Apparently this thing here fixes an issue:
+
+When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
+called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
+cause a NULL pointer dereference in show_numa_info():
+CPU 0                               CPU 1 (/proc/vmallocinfo)
+-----                               -------------------------
+vmap(..., VM_MAP_PUT_PAGES, ...)
+  area = get_vm_area_caller(...)
+    alloc_vmap_area()
+      // publishes va->vm into
+      // vn->busy.head without
+      // VM_UNINITIALIZED
+  vmap_pages_range_batched(...)
+  area->pages = pages;
+  area->nr_pages = count;
+                                    show_busy_info()
+                                      spin_lock(&vn->busy.lock);
+                                      // v->flags lacks VM_UNINITIALIZED
+                                      smp_rmb();
+                                      show_numa_info(m, v, counters)
+                                        for (i = 0; i < v->nr_pages; ...)
+                                          v->pages[i] // NULL dereference
+In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
+without setting VM_UNINITIALIZED in area->flags and links it into
+vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
+subsequently assigns area->pages and area->nr_pages without holding
+vn->busy.lock, without using VM_UNINITIALIZED and
+clear_vm_uninitialized_flag(), and without a write memory barrier ordering
+the two stores. When show_busy_info() concurrently traverses vn->busy.head
+under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
+show_numa_info(). Because the stores to area->pages and area->nr_pages are
+unserialized and unordered, compiler or CPU reordering allows
+show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
+NULL, crashing the kernel when dereferencing v->pages[i].
+
+-- 
+Cheers,
+
+David
