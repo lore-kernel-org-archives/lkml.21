@@ -1,74 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175272;
-	b=5bdkbmGJdrRGdRMT16ha2XqfRNEUQhwAT1Eyd6PcuPwzs40YpwRaIMHUaQ+i4ek1bQ6F
-	 eL19hCn23U9n/vV0cDBtECjOBzXI9NzQQaYS0xjO5FuxuwbFsIdcTQuwBAlOSSRZY2o2y
-	 QoaIg1br4JXt8b0IVGvm9q6xo+l1DpT+PUqssjIg2UB1akUCT4HJyyUsSZ+JKWcq5WjK/
-	 WGMFYeds6JJ57OmLLRSS18rf9hvKEORoqt49nev5OrfgtFJsj/eMehJj9DjgcaHzGkm7I
-	 lOq9KfFTFdEF2y7ns0p0sK9mnmPIJXoP23a98sO3gZo2T3d8uOwBMvmEWz3468OYqtA==
+	t=1796175405;
+	b=QkM+UXIOe5vOJQHYrjKH1mpJkqTOWXd9mZkNEGTPIKLBnd8qUaKQKiBonbLGJttAdKNp
+	 uS8pEEKcSs0KlZwAw5V8o3y7FZHvhWFJXMXEBXvvGabSxsw1cD0sUeyuW9icGEJULoE7v
+	 8J0kCeHcY36zoZeYs74bgThpPZaspP/3PxMlVnII2OruNJFaFPep7fkcZXJ4EoGHoc5Ye
+	 OHobqJfpy0ejEQ6S2rn8Qyenva1tPoQhrLSHnNE1nQG12D2LD5lpvAf3ox9TvqGFGZ0RZ
+	 PJU8+XdKq0nROkD9tb2Xl9ME0CI+I4rPnHA5UTRZfoh2Opk/NKDt+PjrCJ4/f9kUWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OCp7M1o0WjugiX5WkkOxZp4tqMOmyUtv5DpaKIhKy2o=;
-	b=jHKd3uG/KbR6r5h5N+UZPUG4bTiAN1mzNCloHFRQXEMB2PzV39o+vVyForeRceJR01Gc
-	 M05LkKRXbJ5saZK2NKY02oZ6D8KEHMxpjphOB9TDq7s3eJ2lPj8c3ZD2vJo4Yxq0kQiVp
-	 UYUej/k+6TfA15+Pzaw5EeJaNNVEmUJlJdR+RrRFoHmAvZVgOUiMoiyozzkt8p04zvXiP
-	 rFtz2MeizD8qTgDpCnXrewXVGYj7j1sDecJ6eh1IlwUlgaMG4XvDrovBRkVNyRE0gdFX8
-	 O376Lsdp7GZnQP0iDIGuo28aF+Ic+VgmHmmoq7kxG+dkeOZHkdbGoa2RLsNGuae9DZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175405;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=LSlXtPPq6bp3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=;
+	b=BHBmrJ5F1eKNzhkgQAuN5GOYLtUPVdCxiJxqse+/+PONrhXyY9G1OQZnM49HbfxTtciC
+	 2XYVPbM/1XftJuXuX8/UCH8ZmuNNTNhRlqfnWVW4EBsqrB7N6FHs9US7Qu6sGzS2epJBb
+	 uMJi5Ib9QWDqU8kmqdPQzSA3ipZFtIIFh9LgJyDTN5sTyKnZ80Tu7CE9Tr2Vk35jhElyP
+	 xSXn2Hpxuv1mTskzATXhhNPLKCQ7dnYaKScGMHi/Fh/EPVwG0XX2rKfWPIdWITN5vWWkm
+	 1T6ailM39gODXWCY+joq8uvxWVY57wMNqUAu9GdIdEulvQZmnh5od6ENiuQjiY6Wctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ACij/Ypp";
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="Pc/mJKO4";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A8D606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A8D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38075606A31A;
+	Wed,  2 Dec 2026 01:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38075606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ACij/Ypp
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so11298621a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:34:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796175271; x=1796780071; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OCp7M1o0WjugiX5WkkOxZp4tqMOmyUtv5DpaKIhKy2o=;
-        b=ACij/YppQmhB0EZ7w11DAdGN0QIwZpQlPbb7nx8ZJ//+90Rj55hEuguUuUwLnjb1tl
-         jRKgZAP1qvX6mWq5ZZBL3zOgGeFqXb80KY6QSCyecwXCp90gl9w4TIkzsjoEn1djxGB+
-         I5F0Jp0AgtIixOTfGAby2Rkos7FHy6wj1pJuZANRRfb6SDJu6KvwzN+bVEjE3W7Pk1zI
-         XZdstnZZlGJz9s13ESx6ULzDId1qhcA/o7xq/lH7KqDVxVuZ95kkk6RpVXKMKTX9w03E
-         osYK6C+ocZbB99osyxbo8aBZ1JQrOPJtsWURgf+d0gemEJriR0uiR+kGC+R1iZAuwNs4
-         E53g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796175271; x=1796780071;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OCp7M1o0WjugiX5WkkOxZp4tqMOmyUtv5DpaKIhKy2o=;
-        b=NxwuTjDCElVhUwiLnxN77sYGxeNhFA/EhMquH2f5bTe1eNuXuz91MWfgnbv0CI2dij
-         mMsxvnrEoeRIHxyR7y9Sh4PBsqV/HTwMd5sAlqz/KLz3YZ2mML6Qc7i2VMmBL87onVza
-         h6Eyk4OhCKqedr+NFTa5udFivAB3mrskpZfU1qo1e765tV4WnUMj7UyAxVN3NAJx0MTb
-         nH7qlGx7YDcO34JpXpSgXOmiBxifUSK3a/MY2T0ZD3Yv5ymuphKExQgJDsfO/N9JFI+k
-         v3YK9cQwWK99b7j9VPWL3F0UrpNJh76OwgKSsn+yD/YCUQTEV2+huJg6q1YuFXakOk87
-         a+EA==
-X-Forwarded-Encrypted: i=1; AL+hErH4TnUU86iKjWn3GTE+yYWrIAQAx7CrRiNci3lwI9bLCyOQCXdS/2QlYyU+ZcMkkLDoJptKBeKsZ84uhgY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9grsEZpDakyBTgYNsO+ME0AV3XuHjTc0X4fxjxT0myPwo4spFA
-	tsk0LUa7GnQTc1muKGm9daxwiCGxzojOnAAZHWLuTbgxTwJ79RgIdcETM61H0bn1GLeQzwMQ9j4
-	xDz+lqg==
-X-Received: from pjxd18.prod.google.com ([2002:a17:90a:c252:b0:3b3:fc12:c57c])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:da87:b0:3b0:9a2e:b494
- with SMTP id 98e67ed59e1d1-3b41c95b089mr36563219a91.54.1796175271344; Tue, 01
- Dec 2026 17:34:31 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:34:30 -0800
-In-Reply-To: <awdnFkLVRkAglrXv@google.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Pc/mJKO4
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NV2PN389392;
+	Tue, 1 Dec 2026 17:36:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=LSlXtPPq6bp
+	3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=; b=Pc/mJKO4VML7/VQnJA0nVfraj8l
+	mvEAxwZgaxPerCKjbpGvV5p3JmpqvgACrk96mXekd20u29Wb5YTkKUbGGh/cne9z
+	/OwvQR2rChnZI/HJaan66X+pKr6b2bBYphfj3jVwBooGGZJBsrjUQsR9+SxIbY19
+	qzsMbg2qg4o40d50TrZcchk1pkcTz4nW4ko6ViJ+32d3vVjz7MkODr8R27a15BMi
+	4Lhkqlj2hTnWlcjVf0yKFZFyR4RkEElZl8eL/SJ9tqjCEjJmq7RUUjdbxSNqWsyt
+	owEJOpak/2q7vBR+dAq8Gb6mdBFzdwe6A9QDn6ZGkKjcUNr2/czy1zorFxA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9x5bwt1x-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 01 Dec 2026 17:36:26 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 01:36:25 +0000
+Date: Tue, 1 Dec 2026 17:36:24 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <jrmmhm.kernel@eldare.de>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>,
+        "Michael S. Tsirkin"
+	<mst@redhat.com>,
+        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
+	<mhal@rbox.co>,
+        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
+        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
+ to read
+Message-ID: <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
+References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,88 +86,109 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20231107183605.409588-1-seanjc@google.com> <20231117103236.GI3818@noisy.programming.kicks-ass.net>
- <ZWaU3HZURCjms5DM@google.com> <20231129112019.GG30650@noisy.programming.kicks-ass.net>
- <awdnFkLVRkAglrXv@google.com>
-Message-ID: <aw91ptT1Pqk-61Sm@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] perf/x86: Don't enforce minimum period for KVM guest-only events
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Thomas Gleixner <tglx@linutronix.de>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Like Xu <likexu@tencent.com>, Jim Mattson <jmattson@google.com>, 
-	Mingwei Zhang <mizhang@google.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+X-Proofpoint-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX8WtE/MDAgSJf
+ MOJQJ1ZtK4rmpXRqNAP85N2TS50svdyc8pSLo15/C2dJQjFcNQamS4YChvKkwjAESqBYd/8XjIV
+ oGcttDHhi67YOlzEyFc0NKWDvueUsD8=
+X-Proofpoint-ORIG-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
+X-Authority-Analysis: v=2.4 cv=U9sHnuru c=1 sm=1 tr=0 ts=6b0f761a cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=8JYbACKAH1ird3OfTwoA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX1e7QuzdcIs3/
+ SsEAQ10CRFPEG4wwQ1Z/IOWV+WjnFIC6c5Bp4fg+ZKeMwXr+MQaItNEI+0uLa4N/WkEvyyIiUe4
+ dft5jbnAmEuz5YPcPvaUmT26MgeUpIR657mXGnIO0WrDbW3fiZ56YDKtIvm9MHnZCEMnJFJxlFn
+ bomsWJpPLPz2L95ex6VPAWCVRe4J+5Mm9L7Po4l/O1xRsHcWwUJMliYKSK0GdDGXfRuXrxAvm96
+ xp9gKnSjU40azAxvJhDlhzSlK9+9JvSFy1bTfYVwH+wOBUP18/Pucn0IulRE7gKXCurnOABciwb
+ 43QnY0A4y0hT5QMcwQlXdpC/rsPtmDEoZKm8tZtjEr6kqiycd6CAsLhJha9RANQnDWNMxGwBuLU
+ dUH6UC4iMi5cN7KjJjsLdoI5QEQPdtQ1wJwiW5/gjGSs9qaSwAqKfWWG1aM2U3uFymzrkpgAA+y
+ 3zSgFdeTNHs3d3T8g0w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
 
-On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> On Wed, Nov 29, 2023 at 12:20:19PM +0100, Peter Zijlstra wrote:
-> > On Tue, Nov 28, 2023 at 05:33:16PM -0800, Sean Christopherson wrote:
-> > 
-> > > If programming a "period" of 1 puts the host at risk in some way, then I agree
-> > > that this is unsafe and we need a different solution. 
-> > 
-> > IIRC if you put in -1 on a Nehalem, you end up with an NMI-storm which
-> > wasn't trivial to recover from if at all (it's too long ago and I don't
-> > have ancient hardware like that anymore :/)
-> > 
-> > > But if the worst case
-> > > scenario is non-determinstic or odd behavior from the guest's perspective, then
-> > > that's the guest's problem (with the caveat that the guest might not have accurate
-> > > Family/Model/Stepping data to make informed decisions).
-> > 
-> > Things like bdm_limit_period() will cause odd behaviour IIRC, it does
-> > daft things like generate extra PEBS records on overflow and gives
-> > otherwise daft results for PDIR.
-> > 
-> > glc_limit_period() lacks a useful comment :/
+On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
+> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 > 
-> Sorry for thread necromancy, but it seems like the discussion stopped
-> here and I'd like to get this fixed as I am observing the same failures
-> that Sean did.
+> A blocking recv() on a vsock socket in a sockmap can keep sleeping
+> after its data has become readable, until its timeout or a signal.
 > 
-> Basically, if KVM needs to program period=1 (guest counter is -1), perf
-> overwrites it to 2. After 1 event, the guest counter should overflow,
-> but the hardware counter doesn't, so there is no PMI. On the other hand,
-> KVM relies on the hardware PMIs to signal overflows while perf events
-> are counting.
+> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+> __vsock_recvmsg(), which waits for transport data and never looks at
+> ingress_msg, where a verdict program puts the data. This happens when
+> the socket is the target of an egress redirect and its peer does not
+> read: the socket's own data queues behind the redirected skbs.
 > 
-> The overflow is then lost: when KVM pauses the event (e.g. to account
-> for an emulated instruction), it folds the perf count into its software
-> counter and restarts the event with a new period, so the late hardware
-> overflow never comes, and KVM only checks for wraps on its own emulated
-> counts.
+> Do not count ingress_skb (tcp_bpf does not either), so the reader
+> stays in vsock_msg_wait_data() until the backlog has moved the data to
+> ingress_msg. Before the prerequisite named in the stable tag that wait
+> held the socket lock, so this must not be backported without it.
 > 
-> Sean's fix makes the problem go away on all CPU platforms, and Peter's
-> makes it go away on Skylake+ on Intel (with updated microcode) and all
-> AMD platforms. So I am mostly happy with both. It's worth noting that
-> the blast radius is smaller with Sean's fix as it only affects guest
-> events.
+> One behaviour change, read in the code and not run: a stream read of
+> at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+> high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+> waits for data, as it already does when ingress_skb is empty.
 > 
-> A middle ground would be skipping the left < 2 clamp on exclude_host
-> events, but not the x86_pmu_limit_period() callback, which makes the
-> problem go away on slightly more CPUs than Peter's patch (I think
-> Sandy/Ivy Bridge, and Skylake on older microcode versions). This keeps
-> the *_limit_period() subtleties in place.
+> Found by the netdev Sashiko review of an earlier patch to this file.
+> A way to trigger it, an egress redirect to a socket whose peer does
+> not read, was found with the help of Anthropic's Claude. Reproduced on
+> an unmodified kernel in a VM over vsock loopback, with stream and
+> seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+> with its data queued. With the fix it gets the data. The vsock
+> vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+> and sockmap_redir tests pass but do not reach this case. I did not run
+> this case over the virtio transport and did not test a tree without
+> that prerequisite.
 > 
-> All three versions seem to make the problem go away on AMD Turin.
+> Fixes: 634f1a7110b4 ("vsock: support sockmap")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+> Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+> Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+> ---
+> The review named an ingress redirect as the way into ingress_skb. For
+> vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
+> SK_DROP on attempted redirects of unsupported af_vsock"); hence the
+> egress redirect above.
 > 
-> WDYT?
+> Also run: with skbs in ingress_skb the read still ends on timeout,
+> signal, shutdown and socket error. The test programs are available
+> on request.
+> ---
+>  net/vmw_vsock/vsock_bpf.c | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
+> index 41307759da99..c1bc4ed04680 100644
+> --- a/net/vmw_vsock/vsock_bpf.c
+> +++ b/net/vmw_vsock/vsock_bpf.c
+> @@ -14,7 +14,6 @@
+>  
+>  #define vsock_sk_has_data(__sk, __psock)				\
+>  		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+> -			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+>  			!list_empty(&(__psock)->ingress_msg);		\
+>  		})
+>  
+> 
+> ---
+> base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+> change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
+> 
+> Best regards,
+> --  
+> Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-If Peter's fix works, go with that.  I'm largely at the "I don't care" stage when
-it comes to the emulated vPMU.  The only reason I sent this patch is because of
-KVM's testcase for this exact edgecase.  In practice, the emulated vPMU can't get
-anywhere near perfect, we can only make it suck less.
+I remember modeling this after unix (and I think udp?) which seems to
+still use ingress_skb too. I wonder if the issue exists there too?
 
-> An alternative to all of this is a "fix" on the KVM side where KVM is
-> always responsible for signaling all PMC overflows, instead of signaling
-> some of them from the PMI code path. KVM would keep track of the guest
-> counter value as of the last pause or write, and on PMI it would just
-> pause the event, manually check for the counter wrapping, and deliver
-> the PMI to the guest.
-> 
-> This would obviously be a more complex change.
+Anyway, definitely not right for vsock. Thanks for the fix!
 
-Yeah, no thanks :-)
+Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
