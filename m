@@ -1,54 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225745;
-	b=E4CAIXifi1hrISjIZRs43aAkrBB2SFqb5JyQ/5ML/XCC22GC3jF2xzMzHQpsEXBDWjWx
-	 gidRJFywNIMXdvAs+41RHR+q02NYdSx+xV6gFY/ZZoyybm7MBFIw7N1pvsUGezF69/VC1
-	 4z9GhAxWmjHX9eayATs4Mi1oTmVNUEvd0QslcM+PBO2VGexByI6vBHJbZoHH/1jWR2cKV
-	 ZQk+AYcb1eOPYxULT//qzICQJzT8O3uxkkvuy/tqlRmyF8hpjGhfZP14neHcmn48Mk4yn
-	 Zt2pmE9kvvA50/0Wr4XWPL42S4vxRR1n+Mk15F4TIXuULGxna6a3BcQktf7sNohZJTw==
+	t=1796225757;
+	b=Rwim+iDPElpkKnmAjnk5KVhZMjN6WPj2knCiY1UaTMwvELaHqr2SoHNBnb/CTidrObYc
+	 rQTUKDHWRL2Q+1G6Rq/UrvVlvAVehZ/CT0t6l0UEtiljp/3j6laEyCVhyllGPPA5HnIP0
+	 8qTXwl2kwJKx4+0Jmc8XnTv1+BkZdO0SsCGN8vIsHpHozsGfsAug+opGG8/wrps6RxzeB
+	 CG6RYn5FmXSA8yJ3Pac/9Wv1DGT96HlRTovBG3u/P/3sNQU7uxhCCdK5a2VjTphXmH3oI
+	 TdjNgHks2q5gfXAmMEGmagckt+ziCb+5h2OueupGSKMJXyNJRVWuRe9y0sJs+eurrZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225745;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2oWtoKCP7r18wFusyRTh2z1aUZnVRnq7bx8ZQAsSEVw=;
-	b=d4cNQeuan5cigCbpKC1KoohzS8g/QHgZ76GMRL4rCD+7mPhnHlafFEOCwbDR22mZenDl
-	 NZCz5AAzN8Sly1kfmlA4yBgK+0QzpYmaa+Q45RtrkkuANaEMmUi4PVHhg6opXuOBw18Ut
-	 ItxYMWyVZ6SRAu8/L9xlBs0InyJE1udNraDht55hmI97FD3AHUmoLsUwUS5qoQru1LLxh
-	 GIPvHxnkdDVdinVSxaPs+Jb23HOjy/ncp6X7ZLxg7S4NtuEfFR7v/VclMVuA2SPjv+C66
-	 aFfp9BobpGT+JGtAA/S42nV63V19Hayuhm8J8OVRaW2Zk51LPjVOXFQFcek5K12EouQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225757;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C8f/nIh52+IsD+N8P5E3J8PQd5w7DKsMlEo3wlf3TW4=;
+	b=Xzr/jeMy0cOq1EG1LHprHqZds4a8/K0eJ/w3D88WkHSsbutPixijtLaJ5JazOLlZ86+4
+	 Mkudxhc61Gxe/84QZOtzCRq7xluZMNHvU8I+lutsih6DmfN41mA0zZXEnEYqcDgWat/WE
+	 1IeK701Bes4wb76FSY5Q6wURR2sh0gXne5ya/by0g+vhXyRNeTVRit1NjKTUMDUrIPp4B
+	 ude5umUqjwRr7TV4tKOgW/oU2XXCcaw6ofhxT2Lv1YknALR2oa7KNwzZ3iXJOhnuDTOnV
+	 2cNwioY5f42o5wnorS5xG5g1vutLi67/AmU0Iup6UZX5l3i9DDAk1xztQVWvhTteIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJXFFOIJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7u+egPC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E59A606A32A;
-	Wed,  2 Dec 2026 15:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18D1606A31A;
+	Wed,  2 Dec 2026 15:35:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJXFFOIJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A9EE1F0089F;
-	Wed,  2 Dec 2026 15:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7u+egPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACA01F00897;
+	Wed,  2 Dec 2026 15:35:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225743;
-	bh=2oWtoKCP7r18wFusyRTh2z1aUZnVRnq7bx8ZQAsSEVw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GJXFFOIJQOsXLhyyxfARcSrBD6rv5VfJTu8t8Nh9CnvtxvKUMV8No7MlOMyErAssa
-	 y2Rq9zExuscNntrpjcneMsQ+JcEavFK/C3dMEKkKcHjfLLRhO0LvE7c7lzZ+CGzrEt
-	 gIDADqg5YOOxntPwnxPSVq0X/ECXZtDSqWcFNQCg3swn08Ofs3yDg5utc0IFBJNN4+
-	 Rb867b415oCM4S5QyecbjR7BBdEwoNhVBLNsFftMp72Eit9TSdUp1wsHMHoWYZIjHx
-	 MJ6XWCHZHTGOj9kaM/4+RoQP6r5ifNBeE/cNCuO6CA6x+QBf21TXSfSIcyE8VoJsi9
-	 rv1gAlpQjxucQ==
-Date: Wed, 2 Dec 2026 16:35:41 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Jiawen Liu <1298662399@qq.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-i2c@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: bcm2835: remove clients before releasing resources
-Message-ID: <axA6v1Gar3Pm7NUa@zenone.zhora.eu>
-References: <tencent_552045D590B2BAEB4E668085BFBF950EF508@qq.com>
+	s=k20260515; t=1796225757;
+	bh=C8f/nIh52+IsD+N8P5E3J8PQd5w7DKsMlEo3wlf3TW4=;
+	h=From:To:Cc:Subject:Date;
+	b=E7u+egPCqVkCb2PdBPTmGmCKpzdc8faS8ihsOLrlILfj1lzMr4hnc+tGkT9xqqrw9
+	 tpLFP1LevE/e5FTyiHwgAgAxix49bh2EQx9u+m7MjBA4fWQsQmiC3kV7uQ35573NF0
+	 20R5G5spQEP2UQbRyEPFOP+iJZ7wc8Kz6nAIOpdMSCuzOhx5pAqLbT9CMgtWyosOdg
+	 yyKkA/Vs4CSg+V6trqqaVxDGyjB/S8un22GfgAhj9wylNln2qiezoARbCScJ4LHcpF
+	 AJLcfU0Go7i2/3K/5CvOffE+iJnvSOp2CJgmvwMqM4PO37WxptfqpQjaRqLRUWV8AZ
+	 vxKcE0kp/z7lg==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next v4 0/2] net: stmmac: add SL2610 ethernet support
+Date: Wed,  2 Dec 2026 23:15:29 +0800
+Message-ID: <20261202151531.28480-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,27 +71,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_552045D590B2BAEB4E668085BFBF950EF508@qq.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Jiawen,
+This series add Synaptics SL2610 ethernet support.
+ 
+since v3:
+  - use test_and_set_bit() etc. instead of link list + mutex for mdio owner
 
-On Sun, Nov 29, 2026 at 04:29:28PM +0400, Jiawen Liu wrote:
-> bcm2835_i2c_remove() releases the exclusive clock-rate reservation,
-> disables the bus clock, and frees the transfer IRQ before removing the
-> adapter. Adapter deletion synchronously invokes bound client remove
-> callbacks, and those callbacks may issue I2C transfers. For example,
-> ina209 restores its configuration and calibration during removal.
-> 
-> The transfer path waits for completion signaled by the IRQ handler that
-> has already been freed, so cleanup times out and may access the controller
-> with its bus clock disabled. Remove the adapter first, then release the
-> resources after all clients have gone away.
-> 
-> Fixes: f3b54b9a066e ("i2c: add bcm2835 driver")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+since v2:
+  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
+  - add mdio owner validation per Andrew suggestion
 
-please group similar patches in a series.
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be sent separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
 
-Andi
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
+
+
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
+
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 124 +++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 167 ++++++++++++++++++
+ 5 files changed, 304 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
