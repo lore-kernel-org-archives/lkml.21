@@ -1,48 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233220;
-	b=U9qAPLu4fRsOR0/Zno4JbCvnZObDP2oIpFAdZTOr7g6v2/fy1bcF1iXDN1lbB4K8yCIG
-	 wT4b4yM5G7tzq2i1QPDI3IbdlATjBJha68o64je338/Hhmg85tzwPaSZ/VjjYLPH+Bt8G
-	 wv3VldLkhXsc+bJkJytN7y8jLMiAhUVGNh/69UfNxS1OT7KeILd3uOmDY+gJjGmu2TeeY
-	 iuFTQ7SkYPchOlnmgqKJChSHQeRiM2cByGBj7KkLr6ZupBlSH8fALrC/Nw3UEkOtn6UGb
-	 6vm8oXFfO6Y+QFVGSwotMmaQfFGzvutcoLbvPXj+93FyTvIMx39bXqtlyKaWRZqZdgg==
+	t=1796233222;
+	b=rqg4Q1qXmUVpsruFPSWm7p3JQc4lb5KzNq2+UI49qmV4BI1gdyRVYuZeBPZYUUunHKyI
+	 A3dDBx44xX968KX1cf9TQSNRYwXrTCqTwU2qFLq5YSQ4G1LkQG83dPJNaJDLEQbZ49IX8
+	 3LYYgQLZfuVH/eUX4XCxgJtuNbZeMTp80eLFguudeHyIN1rmdlKdV6EVOVk6sCK9z8Icd
+	 VWQVN6eWXadkF8iQkvRbJInDzHZACt0SGXNWfE+AZtcuDjzbBXC80nzRSwHJgcgv5GPND
+	 A8PFciPD7m/V73rqsDGY1F/1zE9UINYpzp11z5YNu6dZYlaAkr37sAIeNAgpnWaHp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233220;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=smp7i7lPk7kFsx9aim33+zScfWG4XBXQK/E4qge+3d8=;
-	b=2qBfZWUo4JbgZOMMeOkZ4v613aiX5P5ny8cV0u+jspmE90Mkd81k83+LIP3AjkbLbGLj
-	 Au2lmClRQma4UlqeBPCnUI04bFcIqUV4AZQsgAUMpA1RiWtfLJVor7Dn2PzU7ABJJNrdw
-	 d/V+lHvdyrtKY8DagfeusyiKvQGWrllmCPbTiEnSe298MHf3pGirE8+GbsphXDBV7aj0N
-	 waAYNsphyr/+nDDp2k+w9Qy+A8NJlzjy81DxYh25kFIIyOp4fjRIDfPqbPWJIvmyPnMGQ
-	 GSBr5gEcQa0n/cXqzLasEq+vmAs6zXyMLvFXQ81GgqxCLVK6Qhnkm+01wvR2c3IHNdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233222;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UHg2hgrFOHxZvx4B1m8ztMw9SUu0RB4rcsuGRWwjTbE=;
+	b=gdIwadpr9MporLaqAMvM+kOKJR9akaHE0RdUDr78cVl2eHpk1T+2tCONES2yRa6/+6J5
+	 PvFuNVGnstAKwSSXOuvKSXTcuzVJvRK84cbUsW7BvNYitfX0e7WwYAwWOHRwl7LNsZxeM
+	 n6Mn8MqwhAAWUNmnCImYyHDAGRVxglkC5S5rdDhXcV+y43IKt+bjXkTr5xZq0+iSmuL/J
+	 YJKTyzjGuopQKfP/LqE5OA7InATlHFvNd1t7w6xgpkodAn05ytydjLY50z49L9dE6fffh
+	 4vGezk4ogXVKvbcDjPvGOyvyinJZ17uAaqK0o1pgmgmcydIfZ+OuroFfEfk7cn3eM1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHStV8nx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6ObVqu3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C56606A32D;
-	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1C20D606A687;
+	Wed,  2 Dec 2026 17:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHStV8nx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB9F1F00893;
-	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6ObVqu3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 963201F000C1;
+	Wed,  2 Dec 2026 17:40:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233220;
-	bh=smp7i7lPk7kFsx9aim33+zScfWG4XBXQK/E4qge+3d8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PHStV8nx9FQ1tlt+pukeUyvAkEY7YS0BmWpoeFUrK5iy6S76mF0S/h5Ctdyl3QN33
-	 +NpniYOWx0KtkAdOGgpKMH9VDqjBesDsbng4igYzAE4gPTzhsC+o+ZidVlx3CzmqY2
-	 sCoF8lOsS/uabnHsCyJmABpfFbHunVelGFeOJ8sX3daVXezbfRs4yL+SkL/0Odbfjp
-	 SwIRL71Pv77KIw7oYUYENxnXYyePAwaOYTF4VvJ4m6IhCEUwGGBypFHxy0MoYk7QkQ
-	 YcScGo3F/Y3h+VEhuG4+W0UaMzxxVjx5XPf3UncB9aKzV8iNVw4zIEB1Y/yj8JAPwk
-	 lWg0vKLlS82MQ==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 39A393553AF4;
-	Wed, 02 Dec 2026 17:40:17 +0000 (GMT)
+	s=k20260515; t=1796233222;
+	bh=UHg2hgrFOHxZvx4B1m8ztMw9SUu0RB4rcsuGRWwjTbE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=N6ObVqu3B0DBv86pVnyUyciwK0U0yao3jECT0+XQOtqkKUnFRB+wQoT+Q/W0O2+lb
+	 94osAKtcREeP6Ot7XNW4tGqDqeV8146ucnbWa4PBsQGQFVfJbRO78wfg0XGnrBYezb
+	 z3oGMIfCe5VQXmhW+5L2L0Jh2a0YhEdNMAQqEcluqtW5txPq16owIdaJMjjOc3CNh+
+	 bPXYD9qh0yH98RLwmFs5iOaG4kbTHXEeNIyzm7nEkxM53OLUxOaYV6h+FRh7gJej5W
+	 EEqI01jD55j5pQp12Fdw4ef/3zkTUS/+ExSIFFPrldrwzYjBd/uwVTcDJzvCcimlSq
+	 H+17UVoZDmu9Q==
+Date: Wed, 2 Dec 2026 12:40:20 -0500
+From: Joel Fernandes <jfern@kernel.org>
+To: paulmck@kernel.org
+Cc: Kunwu Chan <kunwu.chan@gmail.com>, dave@stgolabs.net,
+	josh@joshtriplett.org, frederic@kernel.org,
+	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org,
+	urezki@gmail.com, rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com, jiangshanlai@gmail.com,
+	qiang.zhang@linux.dev, linux-kernel@vger.kernel.org,
+	rcu@vger.kernel.org, Kunwu Chan <chentao@kylinos.cn>
+Subject: Re: [PATCH v3 2/7] rcutorture: Require debug_objects flag for
+ debug-objects test
+Message-ID: <20261202174020.GA4092025@joelbox>
+References: <20261128142729.3756679-1-kunwu.chan@gmail.com>
+ <20261128142729.3756679-3-kunwu.chan@gmail.com>
+ <f9578a29-46c1-464e-9861-f3967a00275d@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,70 +64,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v2 2/3] ASoC: tegra: Initialise PCM hardware limits
- at boot for page size
-From: Mark Brown <broonie@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, linux-sound@vger.kernel.org, 
- linux-tegra@vger.kernel.org
-In-Reply-To: <20261202031733.1704898-3-ericcurtin17@gmail.com>
-References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
- <20261202031733.1704898-3-ericcurtin17@gmail.com>
-Date: Wed, 02 Dec 2026 17:40:09 +0000
-Message-Id: <179623320980.888730.2440836235200116191.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1578; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6WzXCYgsAaS8aTfh4smnyfnz8wTao8aVwarZLdvKkaI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFwn99V4nmuhsVXtNuHF0SK8cYcjb85HpxG2W1iylv+
- V0W7m/vKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwERaChkZeqqbjZ+ae84+YVf0
- fcYhgzXnyxOyxPYl8G152n2qSSxyDyPDc5lOn16WX5VfA8+vvNas9VD0/5m2Y385Zt377XWhPeY
- DDwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f9578a29-46c1-464e-9861-f3967a00275d@paulmck-laptop>
 
-> tegra_pcm_hardware and tegra_dmaengine_pcm_config use PAGE_SIZE in their
-> initialisers, which is not a constant expression with arm64 boot-time
-> page size selection.
+On 12/02, "Paul E. McKenney" <paulmck@kernel.org> wrote:
+> On Sat, Nov 28, 2026 at 10:27:24PM +0800, Kunwu Chan wrote:
+> > rcu_test_debug_objects() checks for missing callback and barrier
+> > operations only when ->debug_objects is set.  With the flag clear,
+> > execution falls through to the test even if those operations are
+> > missing.
+> > 
+> > With CONFIG_DEBUG_OBJECTS_RCU_HEAD=y and rcutorture.object_debug=1,
+> > the trivial flavor can therefore call a NULL function pointer.
+> > 
+> > Skip the test for flavors that do not set ->debug_objects.
+> > 
+> > Signed-off-by: Kunwu Chan <chentao@kylinos.cn>
 > 
-> Define both with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
-> normal const initialiser for a fixed page size and otherwise fills them
-> in once the page size is known at boot.
+> Nice, but one issue below.
+> 
+> 							Thanx, Paul
+> 
+> > ---
+> >  kernel/rcu/rcutorture.c | 9 +++++++--
+> >  1 file changed, 7 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > index 67fc770abc102..1648e6369d809 100644
+> > --- a/kernel/rcu/rcutorture.c
+> > +++ b/kernel/rcu/rcutorture.c
+> > @@ -4774,8 +4774,13 @@ static void rcu_test_debug_objects(void)
+> >  		return;
+> >  	}
+> >  
+> > -	if (WARN_ON_ONCE(cur_ops->debug_objects &&
+> > -			(!cur_ops->call || !cur_ops->cb_barrier)))
+> > +	if (!cur_ops->debug_objects) {
+> 
+> Could you please do something here like a:
+> 
+> 		WARN_ON_ONCE(IS_BUILTIN(CONFIG_RCU_TORTURE_TEST));
+> 
+> This allows us to spot this sort of misconfiguration in things like
+> torture.sh, so that we can fix them.
 
-It would be easier to submit stuff like this once that macro is
-available...
+Paul's suggestion makes sense to me, I have proactively applied this 7 patch series
+for v7.6 for further review and testing. Thanks!
 
-> -static const struct snd_pcm_hardware tegra_pcm_hardware = {
-> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
-> +						tegra_pcm_hardware, {
->  	.info			= SNDRV_PCM_INFO_MMAP |
->  				  SNDRV_PCM_INFO_MMAP_VALID |
->  				  SNDRV_PCM_INFO_INTERLEAVED,
-> @@ -34,13 +35,14 @@ static const struct snd_pcm_hardware tegra_pcm_hardware = {
->  	.periods_max		= 8,
->  	.buffer_bytes_max	= PAGE_SIZE * 8,
->  	.fifo_size		= 4,
-> -};
-> +});
+Don't need to send another iteration if this is the only change for this
+particular patch, here is the final patch:
+https://git.kernel.org/pub/scm/linux/kernel/git/rcu/linux.git/commit/?h=dev&id=46640c462c609b28547d1f41a40c43640bc4dad7
 
-> -static const struct snd_dmaengine_pcm_config tegra_dmaengine_pcm_config = {
-> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_dmaengine_pcm_config,
-> +						tegra_dmaengine_pcm_config, {
->  	.pcm_hardware = &tegra_pcm_hardware,
->  	.prepare_slave_config = snd_dmaengine_pcm_prepare_slave_config,
->  	.prealloc_buffer_size = PAGE_SIZE * 8,
-> -};
-> +});
+thanks,
 
-Especially for the preallocted buffer why doees it make sense to scale
-this with page size, is a system with 64k pages really more likely to
-play 8 times more audio?  It'd be good to check if the hardware is
-influenced by the MMU configuration here.
+Joel Fernandes
 
--- 
-Mark Brown <broonie@kernel.org>
+> 
+> > +		pr_alert("%s: %s does not support debug-object testing\n",
+> > +			 KBUILD_MODNAME, cur_ops->name);
+> > +		return;
+> > +	}
+> > +
+> > +	if (WARN_ON_ONCE(!cur_ops->call || !cur_ops->cb_barrier))
+> >  		return;
+> >  
+> >  	struct rcu_head *rhp = kmalloc_obj(*rhp);
+> > -- 
+> > 2.43.0
+> > 
