@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250995;
-	b=zvXiLlVyjMGwCyO+BbH3FQjovViTRxyRRk15hrpx5uB3cCMc4gsk+fzKeVQs8E0yatWZ
-	 QMPivRzwnLMGA0Gz3oBG02DLXg4wLpjbFjK5mJtW7UrJbw5yiRPtSp0MvfB5dZJ7tt9/q
-	 wZlas1aXJYGrP5iaAQZl8Zgj9+7iwvXcrCWID2rC1dJXH/T18LBLW/s1TYEnsNF0eyRLB
-	 WktArkte/Bx0GAH+IWcKjvDsyXoIBGpvadAzIuOXyv+bAPZ5CINl1rpZ+4CBEKXllesPy
-	 VObcZcK1AVZbLWtpfBi0RMJnH4piKL5/LEprX7zgvtBruiRYTcebu39LlqfAmHzkMFA==
+	t=1796250998;
+	b=jd0ZPCoQz1051/QAC1PW1CPCa3XnXa7CQJcBW755XGh1dkUFFAU208iGSGb0lbGBLmDB
+	 DJ/oYe/Lj5vG0M8fe660z1dQb3sEOWEhjXW5GqkS4xYDFjxOP7yLJmun0LR0GkoH0cRi/
+	 OJh1dQ6lTXQa0sU6Neo7j0n5dl225KfuvWfs1p8JhdtDlquGRwM20+ziwxfyE7+dMZjBt
+	 jBaOWIUS6qm60/qE0tlNfeFpVt8JVeNljA62VLkTxH10MzhK6gJdvVwqq3ROjntZztec7
+	 vMznuDt/f0jo0btlYoCQkMF0NwBWGVeRzANG7WKA34vC7Q+5emLJ7JlsE1X0Hj3s21g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250998;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
-	b=bG7IEavmEBvi6BfGCyLx1jIOa8/AdUFNHyFY26BaidOnKzU8e7Jt+GoFgN7OiEEDHuUd
-	 QtzKV88bQZG89tCNUkPDC2BWkQlJoizB/OI57LhApFj6fkx14OI+oL3fRLL+MGn+nGV88
-	 3gPfYG5QdwYC5dYgYac5ZxPt4Dl8lvOd+6/WubjuWkmkX655dLhRaoVK1/bWgrhQTigC3
-	 mzPgOfPxa/rFiXDD+oZhn4zGNsyc0Hetzqj+1P5PZqd4uF7C0MWTk43I0QZkKCqCFJbDw
-	 4dKznp7q8EokTGUPa4xsc0afQ85ToJrzwl28+Btv7KZgKnyAGauvR2ar7QwSgCrU/ew==
+	bh=FLuYY7PhvUG691lHQCn8W84yI+rUMl/gFL8nyeavEUk=;
+	b=t3EyvStudsN1k26+BFo4fUaU9WQxpM3MhaICj9AQvq2Fhcs8c0p7FDJr1H1bzCNXNjCr
+	 72cGkV9FBKbNV8QjDX7b+LKS4kA5NGP+iscFPcKekdBNcgDLDLcG9x6tF10JaRRTZMXa5
+	 Fosengyvp6tS374ee55p1vBFYYKuAQkxJ3xyI25KtyZWIjqDTvC4uitKbe9xVI8wvml8U
+	 1/sJX1Q6Fn2hthA/xWE8eFBmPHqgdITk1RxGHSndCnk2O51DpbZqLHPeAm0Hvo/WljYv2
+	 +0YM/QkyejbbOubxbOf0u1SScV0zsuoNuz6Hf8AdXhKcTRbnkusL07PFrG72M8yq40Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrKns7ab;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0rh2IQ1;
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A39B606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A39B606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7676606A33E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7676606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrKns7ab
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso16374606d50.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:36:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n0rh2IQ1
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67db23d8892so14655201d50.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:36:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796250994; x=1796855794; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796250997; x=1796855797; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
-        b=HrKns7abwVxsLahxmu5nyHruBpPR0xVyyaLPVh4irInT+i3L6+dizBeEKhKSrCbikR
-         z3lHhit7OO6IzmFrxNLMNpEp2C0SOu61qVR4o6OLApfeYqDL/C2jcaOwqRQRoyQgEpgY
-         aY5h5bojjGbPa2ujahKGaijSAB6amMk3rqzk7t9Xcz+dVP5qEVrhBLDfAnPKZJhqmXO6
-         6XtDDrMdpClMy18ZqJTczkDBhVnE0Wy2/WDz2fQO2nDEZSx/aMrRITqgCUQtKI4d7oOi
-         F9kNhebKphzZ8Pl99Fr9nuYOIqWQQI/UFZ2v4qIN1TQzyiOqojD6ysNYLAhLIgxxmc3R
-         6cHA==
+        bh=FLuYY7PhvUG691lHQCn8W84yI+rUMl/gFL8nyeavEUk=;
+        b=n0rh2IQ11pJ7TPMfBXHAcuDAUwkcN84l3oNvErqHzprW2eVjq82y2wUwL6vXCHwgCm
+         7513P/Wnv0nJS4aZV42Tvuha4ZPRY/nrVrpB7LyCq8wybswBaAaI9HRZodDnQlKaU16r
+         RrFfCbmNpaRnAJEjUBBxWmv9f1ikknlSaFHyrtRS1rHtzuXeVHogox97/CUW0N1gusev
+         qm8YSd+lkVM8ZOA60elVxuK0vhR8uairCyOeeZlNrbCPUgceH9bxTrCZ8xT1UDR0kqjs
+         z5hD8zo/IsKjHjtAmrhZkdgIUsmRuiawbwnQpih+0qyiXfKVFEnoNAa9H7qB5N4tP40p
+         InyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796250994; x=1796855794;
+        d=1e100.net; s=20260707; t=1796250997; x=1796855797;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
-        b=rcozJG1Nxu3FjKyatyQzY1zAOs70bcIzP8vi6nyaAyl6F2b9tH4kkQvRxAOv9P1u0b
-         ocIlfcXKMAqHS0ztapLoJjbm6gkSImEG/v+BtQTiPpBi16foPyL32s1VaQPJlZdb26nh
-         tHi+jnFCsAXlaPhKFSy8t0yTRwYDj3Fa5IjyGi9fud6++2DWmYIeJ3sYEL7TXh6bHlmT
-         /1KDAsHP9QZyi+uMWJpMU+B5WZjpiG7hoWIReFH4qsoBeqygMg+9VZ64apnw6u6zY/wR
-         SYao+2Bj8b3mKHSN5HjJDSAbcVZlLn5VyUzosyAVx/8JwWY0BHgVA4DzpTSnzWgh3PJO
-         XOCw==
-X-Forwarded-Encrypted: i=1; AL+hErHkLru4ckTP5r8Yp/gEBqpNuB5DI31OD1J7BGLe8+rFE0UMH/sLhCUCLeV8p3scm1nP1QMBo7TOzZwcE6Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZDr2NZEEQTYfLgSAyPa7B+Cu/rMmGWewA9IrgeNgEHC6bxKDn
-	1KzI5dKFz1gE5Uar4y+QVwn+yUecTNigBL8zx5npefyNXDHQTexZgRy2
-X-Gm-Gg: AZFdTZfzjp9YPqEULS/5aFtcY0UVvFbDhJ00E2ib2Ilb8up8O8CQn2fBvyHB8SVv/Nv
-	BJWdZlTCN7oEPTQ3CWDVcSkRTmlzzbi6cTgzvAetrvC4TmeRF5AiI+50y5h1VSHgI0DjXTxev9p
-	GyPPJc/fjsrL92bctWsmM1odY1dlRNlMgfsJkcXVENiUbPvKudWUk/6+MdIoYNgcxsn/Rasi/jG
-	UgKIPd6vXWdESs+LamN6bwW8rQFTN8whvcn2EoDYRzdZQbRMnZFhZk3iEA7IWvk6TnvJWgNEqlt
-	9aiibQwW8RteRTim3poyATDRpwB8AfgRIe7s3PRO9/xVOdftyYGTlQ/PzXDrDojZmqwYYtPZdxN
-	1dDGq/btV416EsCP32hhjKGTzkUd+4+duk+paCU8J+oSDoxr8b9YpvEXUsi5TieFbI+OsK482NE
-	T9tiqp3SuuphRSOfqEOVUGN4BBgquWVjjP3a1X+9ltrXQ4CfUMWoolg3zVvoYMjA99vklerBMWv
-	13VM5/MkGCLKIdh4Ek6PmjXVr0wrugjP6SnvIOXp1p35RedtBNHtpGMlsmud5H3I0Xm2po78SvO
-	bMh2qey0ikUG1XSMZ+OUN4Jt5vpRz6C6ug9t8yS+6tBGxInOzmpvjbe+sOjSJtYCIq9CGIMpyDy
-	tuaB/AbanDU26ypJdVenVABkwFpsdhPMNlsn+hnJw03xLX5EWJrWiPKO9+f6n12AdNqCqjlny8e
-	uzl9242dk2PXIC/YaaVw==
-X-Received: by 2002:a05:690e:450d:20b0:67d:b995:a5af with SMTP id 956f58d0204a3-67df44829aamr10746867d50.116.1796250994098;
-        Wed, 02 Dec 2026 14:36:34 -0800 (PST)
+        bh=FLuYY7PhvUG691lHQCn8W84yI+rUMl/gFL8nyeavEUk=;
+        b=GZixMVu683krs5AVwPFu42rvaiLZAChSYczrxQJcbe6pcKtoY/3P5Ivdxd5fGrpC+A
+         no3xxvGrQ3QPr+64ziSvTsBP9ZlPZxTy6TVDhOl7yXagFIAkwhlJ89sftp23CzUDcLxK
+         4OQIGGV0sOVMa64Vm6wQGb509yEBTvUN4sqiMqCUnlYqOMMrS4VD05zFAbyq/nC0YpL9
+         Fix3af60vuird51j/kH0hT/7rAMgYccc+JeNpB3F/u07+X2L58ySwXQh/uJK7zEFn/rC
+         ueG6JQyFPXhZRYdihwRIbR7H4BM437zvJVFAhY6ic1T+v4SE5RB99339Zt6lTYQqUUJW
+         w9uA==
+X-Forwarded-Encrypted: i=1; AL+hErGMbRXm3Oqsqk91XFdBpoQQyFYZpTUylzAXbvC1vyKqRFtiZULdCbvNIj7+VnJTPiVidibdjK9B1Yjst9c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oSSYDqWwwnNwY8qsnIVXd3P52mAxWHUV7ZhodH3O8H+HScuM1
+	CdecrBcgBpfA2cnNMvP9Temg8zToPIQ8po1IHSgBeClDpr6G83E08HPw
+X-Gm-Gg: AZFdTZeK9im987JnzTuUFsiZ9IMQOiSbrnRVPAzDAy/25eWzeYJD9U9Zy+NEEedh48F
+	jTEMETIZfT0FqMFD+wgPQUJ6aQ+YahVZD1UxXJFJTH5L8XqOXNkWBGtGak3F4ulcrQsMlShelYV
+	ltJ6L0M8xuwYCZhMMHjlv5x15G6SLDkOC9VSKXObplOaJjZdF36MJNt5SunzjVYZNWW68+Pl99N
+	OiA2RQqifHDCtTZ6vBO5e6ms3AmxR0XQVCtdfrb7wn/quQ4TeXW42vGf9+FsbHqvN/ai9Acfl13
+	p2Temr0hmQCwgQ6RQApc58TKwFhgutK7GeSJq9BkTM+1B1mvJjpDU6GZ9VlEldeAp+s+BWuVRap
+	wlAwr6mdE94N5XLvYMqIhVGERMtCDQ4EY6BBDtcZUq2w/WVAGtrpSUSJ6mGJZbp3Nq/CAfx5P2I
+	UYcDSA/5hKtjncg2VSnSvz7mcfy4RWVGM961kl2ynchszKwzn0v2MJatlOZYzICbiK7SDaFU54j
+	U6Pse4Ws9DTY0FM4GYCAcgSe5uTajefjHGvvPVHTveuHJj1qBTINJHZYwQbthYhxMxmjSN089/M
+	TpcR7HdBYvT/8b79Xmgny1WLbee188DHcylI0lms24TiOQ0gMjPKkFs+6LnDmFtujoUhZAMbFMz
+	E0mfFd31W6ioDer016ONLfqNjQUo3z8LhOzFph9zElX9RMMOabbdcPPSqKYcpIO/JXdTGkDEZFh
+	cGK+qRiLMhqpbrRW7l1w==
+X-Received: by 2002:a05:690e:4806:b0:67c:1907:922a with SMTP id 956f58d0204a3-67df43f35a6mr14988588d50.18.1796250996632;
+        Wed, 02 Dec 2026 14:36:36 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33e01e1sm18727116d50.23.2026.12.02.14.36.32
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33554b5sm18708419d50.13.2026.12.02.14.36.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:36:32 -0800 (PST)
+        Wed, 02 Dec 2026 14:36:35 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:36:17 -0500
-Subject: [PATCH 11/14] drm/amdgpu: report dropped devcoredumps
+Date: Wed, 02 Dec 2026 17:36:18 -0500
+Subject: [PATCH 12/14] drm/amdgpu: list the VM mappings of the hung job in
+ the coredump
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-v1-11-3dfa0e033b97@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-v1-12-3dfa0e033b97@gmail.com>
 References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -109,123 +110,396 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  Gregoire Pean <gpean@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4663; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=tXQiVEg37H8wGa+FuIFeMuzqmq9MIv/1g135oVZIB78=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kYYyOv91PJ7cjtt6sonOr8mnba7yTGhVs1zjkZN0
- gPfyb5XOj6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
- QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
- U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOYae25GhtZg1ROcEU
- 2JDzqPtT0LD1Fcp33jssaNqZekWna/niqduIWRoTHfe124TNKNkvZ38zIC7p/MSDyv0mnlsNx0b
- /fMWt1udgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13545; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=elL7JZit6uMKTmqXwqKRyg70iSUVPdyzCQLKVy6eA4o=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kYkln38Mc0tvMF9rXxGqJRi5fXAqxb7j5lMb3ppo
+ /a2mPdcx0cWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
+ CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
+ 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFyjs4+RoYFNaorMqj
+ +Msrk/uBLajGS6A7gdC6LPOClLrdZ7z3XAi+F/4KFUcfe5396tU95TtHtFsvOzGbxLq2xUOzbHS
+ gcf3STECgA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-amdgpu_coredump() silently returns when the worker is still formatting
-the previous dump or when allocating the dump fails, and the worker
-silently frees the dump when allocating the formatted output fails.
-Someone looking at a dump, or waiting for one, has no way to tell that
-hangs were missed.
+The coredump has the addresses of the IBs of the hung job, and the IP
+dump has addresses the hardware was accessing, but nothing to tell
+which BO those addresses belong to, or whether they were mapped at all.
 
-Warn when amdgpu drops a dump, count the dropped dumps, and print the
-count in the header of each dump. It is a running total rather than the
-count since the previous dump: dev_coredumpm() discards a new dump
-while an earlier one for the device has not been read yet, without
-telling the driver, and a count carried in the discarded dump would be
-lost. Those discarded dumps are not counted, for the same reason.
+At hang time, under the same root PD trylock used to copy the IBs,
+record every mapping of the job's VM: its address range, offset into
+the BO, AMDGPU_VM_PAGE_* flags, and the size and current placement of
+the BO behind it. A BO with its own reservation object can move under
+us, so its placement is only read if the BO can be trylocked. Userspace
+decides how many mappings there are, so the list is capped at 1024
+mappings, which bounds the GFP_NOWAIT allocation and how long the root
+PD is held, and the dump says when mappings were left out. If the root
+PD is contended or the allocation fails, the list is made by the
+coredump worker instead and marked as made after recovery started.
+
+Add amdgpu_vm_bo_next_mapping() to iterate over a VM's mappings from
+outside amdgpu_vm.c.
 
 Suggested-by: Gregoire Pean <gpean@netflix.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 28 ++++++++++++++++++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
- 3 files changed, 27 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 179 ++++++++++++++++++++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  19 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  22 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   3 +
+ 4 files changed, 218 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index c8ca96ce5bdc..f40b5f062fd9 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -930,6 +930,8 @@ struct amdgpu_device {
- #ifdef CONFIG_DEV_COREDUMP
- 	struct amdgpu_coredump_info	*coredump;
- 	struct work_struct		coredump_work;
-+	/* coredumps dropped since the device was initialized */
-+	atomic_t			coredump_dropped;
- 	/* the IP state was dumped for the next coredump */
- 	bool				coredump_ip_state_valid;
- 	/* the last VM fault when the IP state was dumped */
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 3cb1927b0f47..19e3a47ded79 100644
+index 19e3a47ded79..8395e9d35f7e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -672,6 +672,8 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
- 	drm_printf(&p, "kernel: %s\n", init_utsname()->release);
- 	drm_printf(&p, "module: " KBUILD_MODNAME "\n");
- 	drm_printf(&p, "time: %ptSp\n", &coredump->reset_time);
-+	if (coredump->dropped)
-+		drm_printf(&p, "dropped coredumps: %u\n", coredump->dropped);
- 	drm_printf(&p, "pasid: %u\n", coredump->pasid);
- 	drm_printf(&p, "vmid: %u\n", coredump->vmid);
+@@ -56,6 +56,14 @@ void amdgpu_coredump_fini(struct amdgpu_device *adev)
+  */
+ #define AMDGPU_COREDUMP_NOWAIT_MAX_BYTES SZ_8M
  
-@@ -869,8 +871,13 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
- 	 */
- 	coredump->formatted_size = amdgpu_devcoredump_format(
- 		NULL, AMDGPU_CORE_DUMP_SIZE_MAX, coredump);
--	coredump->formatted = kvzalloc(coredump->formatted_size, GFP_KERNEL);
-+	coredump->formatted = kvzalloc(coredump->formatted_size,
-+				       GFP_KERNEL | __GFP_NOWARN);
- 	if (!coredump->formatted) {
-+		atomic_inc(&adev->coredump_dropped);
-+		drm_warn(adev_to_drm(adev),
-+			 "failed to allocate %zd bytes for coredump\n",
-+			 coredump->formatted_size);
- 		amdgpu_devcoredump_free(coredump);
- 		goto end;
- 	}
-@@ -943,15 +950,28 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
- 	adev->coredump_ip_state_valid = false;
++/* Only this many VM mappings are listed in the coredump. */
++#define AMDGPU_COREDUMP_MAX_MAPPINGS 1024
++
++/* Placement of a mapping without a BO or whose BO has no backing store */
++#define AMDGPU_COREDUMP_MEM_TYPE_NONE		-1
++/* Placement of a mapping whose BO could not be locked to read it */
++#define AMDGPU_COREDUMP_MEM_TYPE_UNKNOWN	-2
++
+ const char *hw_ip_names[MAX_HWIP] = {
+ 	[GC_HWIP]		= "GC",
+ 	[HDP_HWIP]		= "HDP",
+@@ -416,6 +424,79 @@ static bool amdgpu_devcoredump_blob_retry(struct amdgpu_coredump_blob *blob)
+ 	return !blob->data && amdgpu_devcoredump_status_retry(blob->status);
+ }
  
- 	/* No need to generate a new coredump if there's one in progress already. */
--	if (work_busy(&adev->coredump_work))
-+	if (work_busy(&adev->coredump_work)) {
-+		atomic_inc(&adev->coredump_dropped);
-+		drm_warn_ratelimited(dev,
-+				     "previous coredump still being processed, dropping this one\n");
- 		return;
-+	}
- 
- 	if (job && job->pasid)
- 		size += sizeof(struct amdgpu_coredump_ib_info) * job->num_ibs;
- 
--	coredump = kvzalloc(size, GFP_NOWAIT);
--	if (!coredump)
-+	coredump = kvzalloc(size, GFP_NOWAIT | __GFP_NOWARN);
-+	if (!coredump) {
-+		atomic_inc(&adev->coredump_dropped);
-+		drm_warn_ratelimited(dev, "failed to allocate coredump\n");
- 		return;
-+	}
++/*
++ * Read the placement of @abo. A BO that does not share the root PD's
++ * reservation object can be moved concurrently, so its placement is only read
++ * if it can be trylocked.
++ */
++static int amdgpu_devcoredump_bo_mem_type(struct amdgpu_vm *vm,
++					  struct amdgpu_bo *abo)
++{
++	struct dma_resv *resv = abo->tbo.base.resv;
++	bool shared = resv == vm->root.bo->tbo.base.resv;
++	int mem_type;
++
++	if (!shared && !dma_resv_trylock(resv))
++		return AMDGPU_COREDUMP_MEM_TYPE_UNKNOWN;
++
++	mem_type = abo->tbo.resource ? abo->tbo.resource->mem_type :
++		   AMDGPU_COREDUMP_MEM_TYPE_NONE;
++
++	if (!shared)
++		dma_resv_unlock(resv);
++
++	return mem_type;
++}
++
++/*
++ * Record the address, BO and flags of the mappings of @vm. The VM root PD
++ * must be reserved by the caller.
++ */
++static int amdgpu_devcoredump_capture_mappings(struct amdgpu_vm *vm,
++					       struct amdgpu_coredump_info *coredump,
++					       bool nowait)
++{
++	struct amdgpu_bo_va_mapping *mapping = NULL;
++	u32 count = 0, n = 0;
 +
 +	/*
-+	 * A running total rather than the count since the previous dump, which
-+	 * would be lost if dev_coredumpm() discards this dump.
++	 * Userspace decides how many mappings the VM has, so don't walk more
++	 * of them than are listed while the root PD is held.
 +	 */
-+	coredump->dropped = atomic_read(&adev->coredump_dropped);
++	while (count <= AMDGPU_COREDUMP_MAX_MAPPINGS &&
++	       (mapping = amdgpu_vm_bo_next_mapping(vm, mapping)))
++		count++;
++
++	coredump->more_mappings = count > AMDGPU_COREDUMP_MAX_MAPPINGS;
++	count = min(count, AMDGPU_COREDUMP_MAX_MAPPINGS);
++	if (!count)
++		return 0;
++
++	coredump->mappings = kvzalloc_objs(struct amdgpu_coredump_mapping, count,
++					   (nowait ? GFP_NOWAIT : GFP_KERNEL) |
++					   __GFP_NOWARN);
++	if (!coredump->mappings)
++		return -ENOMEM;
++
++	mapping = NULL;
++	while (n < count && (mapping = amdgpu_vm_bo_next_mapping(vm, mapping))) {
++		struct amdgpu_coredump_mapping *m = &coredump->mappings[n++];
++		struct amdgpu_bo *abo = amdgpu_devcoredump_mapping_bo(mapping);
++
++		m->va = mapping->start * AMDGPU_GPU_PAGE_SIZE;
++		m->size = (mapping->last - mapping->start + 1) *
++			  AMDGPU_GPU_PAGE_SIZE;
++		m->offset = mapping->offset;
++		m->flags = mapping->flags;
++		m->bo_size = abo ? amdgpu_bo_size(abo) : 0;
++		m->mem_type = abo ? amdgpu_devcoredump_bo_mem_type(vm, abo) :
++			      AMDGPU_COREDUMP_MEM_TYPE_NONE;
++	}
++	coredump->num_mappings = n;
++
++	return 0;
++}
++
+ /* Copy @blob at hang time if it fits in what is left of @budget. */
+ static void amdgpu_devcoredump_copy_blob_nowait(struct amdgpu_vm *vm,
+ 						struct amdgpu_coredump_blob *blob,
+@@ -451,6 +532,7 @@ amdgpu_devcoredump_capture_vm_nowait(struct amdgpu_device *adev,
+ 			if (blob->status == -EAGAIN)
+ 				blob->status = PTR_ERR(vm);
+ 		}
++		coredump->mappings_status = PTR_ERR(vm);
+ 		return;
+ 	}
  
- 	coredump->skip_vram_check = skip_vram_check;
- 	coredump->reset_vram_lost = vram_lost;
+@@ -458,14 +540,92 @@ amdgpu_devcoredump_capture_vm_nowait(struct amdgpu_device *adev,
+ 		amdgpu_devcoredump_copy_blob_nowait(vm, &coredump->ibs[i].blob,
+ 						    &budget);
+ 
++	coredump->mappings_status =
++		amdgpu_devcoredump_capture_mappings(vm, coredump, true);
++
+ 	dma_resv_unlock(vm->root.bo->tbo.base.resv);
+ }
+ 
++static const char *amdgpu_devcoredump_mem_type_name(int mem_type)
++{
++	switch (mem_type) {
++	case AMDGPU_COREDUMP_MEM_TYPE_NONE:
++		return "none";
++	case AMDGPU_COREDUMP_MEM_TYPE_UNKNOWN:
++		return "unknown";
++	case TTM_PL_SYSTEM:
++		return "CPU";
++	case TTM_PL_TT:
++		return "GTT";
++	case TTM_PL_VRAM:
++		return "VRAM";
++	case AMDGPU_PL_GDS:
++		return "GDS";
++	case AMDGPU_PL_GWS:
++		return "GWS";
++	case AMDGPU_PL_OA:
++		return "OA";
++	case AMDGPU_PL_PREEMPT:
++		return "PREEMPT";
++	case AMDGPU_PL_DOORBELL:
++		return "DOORBELL";
++	case AMDGPU_PL_MMIO_REMAP:
++		return "MMIO_REMAP";
++	default:
++		return "other";
++	}
++}
++
++static void
++amdgpu_devcoredump_print_mappings(struct drm_printer *p,
++				  struct amdgpu_coredump_info *coredump)
++{
++	struct amdgpu_device *adev = coredump->adev;
++
++	if (coredump->mappings_status) {
++		drm_printf(p, "\nVM mappings unavailable: %pe\n",
++			   ERR_PTR(coredump->mappings_status));
++		return;
++	}
++
++	drm_printf(p, "\nVM mappings: %u\n", coredump->num_mappings);
++	if (coredump->mappings_late)
++		drm_printf(p, "mappings listed after recovery started\n");
++
++	for (u32 i = 0; i < coredump->num_mappings; i++) {
++		struct amdgpu_coredump_mapping *m = &coredump->mappings[i];
++
++		drm_printf(p,
++			   "0x%016llx-0x%016llx offset: 0x%llx flags: 0x%x bo_size: 0x%llx domain: %s\n",
++			   amdgpu_gmc_sign_extend(m->va),
++			   amdgpu_gmc_sign_extend(m->va + m->size - 1),
++			   m->offset, m->flags, m->bo_size,
++			   amdgpu_devcoredump_mem_type_name(m->mem_type));
++	}
++
++	if (coredump->more_mappings)
++		drm_printf(p, "more VM mappings not listed\n");
++}
++
++/*
++ * List the VM mappings if that failed at hang time. The VM root PD must be
++ * reserved by the caller.
++ */
++static void amdgpu_devcoredump_list_vm_late(struct amdgpu_vm *vm,
++					    struct amdgpu_coredump_info *coredump)
++{
++	if (amdgpu_devcoredump_status_retry(coredump->mappings_status)) {
++		coredump->mappings_status =
++			amdgpu_devcoredump_capture_mappings(vm, coredump, false);
++		coredump->mappings_late = !coredump->mappings_status;
++	}
++}
++
+ /*
+  * Retry what could not be captured at hang time, blocking on the reservation
+  * locks as needed. This runs from the coredump worker, by which point recovery
+- * may have modified or freed the memory, so the result is marked as captured
+- * late.
++ * may have modified or freed the memory or changed the mappings, so the result
++ * is marked as captured late.
+  */
+ static void
+ amdgpu_devcoredump_capture_vm_late(struct amdgpu_coredump_info *coredump)
+@@ -475,9 +635,10 @@ amdgpu_devcoredump_capture_vm_late(struct amdgpu_coredump_info *coredump)
+ 	struct amdgpu_bo *abo;
+ 	struct drm_exec exec;
+ 	struct amdgpu_vm *vm;
+-	bool retry = false;
++	bool retry;
+ 	int r = 0;
+ 
++	retry = amdgpu_devcoredump_status_retry(coredump->mappings_status);
+ 	for (int i = 0; i < coredump->num_ibs; i++)
+ 		retry |= amdgpu_devcoredump_blob_retry(&coredump->ibs[i].blob);
+ 	if (!retry)
+@@ -501,6 +662,8 @@ amdgpu_devcoredump_capture_vm_late(struct amdgpu_coredump_info *coredump)
+ 			goto unlock;
+ 		}
+ 
++		amdgpu_devcoredump_list_vm_late(vm, coredump);
++
+ 		for (int i = 0; i < coredump->num_ibs; i++) {
+ 			blob = &coredump->ibs[i].blob;
+ 			if (!amdgpu_devcoredump_blob_retry(blob))
+@@ -531,6 +694,8 @@ amdgpu_devcoredump_capture_vm_late(struct amdgpu_coredump_info *coredump)
+ 	drm_exec_fini(&exec);
+ 
+ 	if (r) {
++		if (amdgpu_devcoredump_status_retry(coredump->mappings_status))
++			coredump->mappings_status = r;
+ 		for (int i = 0; i < coredump->num_ibs; i++) {
+ 			blob = &coredump->ibs[i].blob;
+ 			if (amdgpu_devcoredump_blob_retry(blob))
+@@ -802,6 +967,9 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
+ 	else if (coredump->reset_vram_lost)
+ 		drm_printf(&p, "VRAM is lost due to GPU reset!\n");
+ 
++	if (coredump->pasid)
++		amdgpu_devcoredump_print_mappings(&p, coredump);
++
+ 	if (coredump->num_ibs)
+ 		amdgpu_devcoredump_print_ibs(&p, coredump);
+ 
+@@ -846,6 +1014,7 @@ static void amdgpu_devcoredump_free(void *data)
+ 	u32 i;
+ 
+ 	kvfree(coredump->formatted);
++	kvfree(coredump->mappings);
+ 	amdgpu_devcoredump_free_blobs(coredump);
+ 	for (i = 0; i < coredump->num_rings; i++) {
+ 		kvfree(coredump->rings[i].ring_dw);
+@@ -863,7 +1032,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	if (!coredump)
+ 		goto end;
+ 
+-	if (coredump->num_ibs)
++	if (coredump->pasid)
+ 		amdgpu_devcoredump_capture_vm_late(coredump);
+ 
+ 	/* Do a one-time preparation of the coredump output because
+@@ -1053,7 +1222,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 		coredump->num_rings = idx;
+ 	}
+ 
+-	if (coredump->num_ibs)
++	if (coredump->pasid)
+ 		amdgpu_devcoredump_capture_vm_nowait(adev, coredump);
+ 
+ 	coredump->adev = adev;
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-index 6a51fbe357dc..97d5fbe8320e 100644
+index 97d5fbe8320e..844fc87f386e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-@@ -94,6 +94,7 @@ struct amdgpu_coredump_info {
- 	ssize_t				formatted_size;
- 	char				*formatted;
+@@ -71,6 +71,16 @@ struct amdgpu_coredump_ib_info {
+ 	struct amdgpu_coredump_blob	blob;
+ };
  
-+	unsigned int			dropped;
++struct amdgpu_coredump_mapping {
++	u64				va;
++	u64				size;
++	u64				offset;
++	u64				bo_size;
++	u32				flags;
++	/* TTM_PL_* of the BO, or AMDGPU_COREDUMP_MEM_TYPE_* */
++	int				mem_type;
++};
++
+ struct amdgpu_coredump_info {
+ 	struct amdgpu_device            *adev;
+ 	struct amdgpu_task_info         reset_task_info;
+@@ -97,6 +107,15 @@ struct amdgpu_coredump_info {
+ 	unsigned int			dropped;
  	unsigned int			pasid;
  	unsigned int			vmid;
++	/* VM mappings of the hung job, or NULL with the reason in status */
++	struct amdgpu_coredump_mapping	*mappings;
++	u32				num_mappings;
++	/* the VM has more than AMDGPU_COREDUMP_MAX_MAPPINGS mappings */
++	bool				more_mappings;
++	int				mappings_status;
++	/* listed by the worker rather than when the hang was detected */
++	bool				mappings_late;
++
  	pid_t				submit_tgid;
+ 	pid_t				submit_pid;
+ 	char				submit_process_name[TASK_COMM_LEN];
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index b03f3ee4d78c..159a22406db7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2201,6 +2201,28 @@ struct amdgpu_bo_va_mapping *amdgpu_vm_bo_lookup_mapping(struct amdgpu_vm *vm,
+ 	return amdgpu_vm_it_iter_first(&vm->va, addr, addr);
+ }
+ 
++/**
++ * amdgpu_vm_bo_next_mapping - iterate over all mappings of a VM
++ *
++ * @vm: the requested VM
++ * @mapping: the previous mapping, or NULL to start
++ *
++ * The VM root PD must be reserved by the caller.
++ *
++ * Returns:
++ * The mapping following @mapping in address order, the first mapping if
++ * @mapping is NULL, or NULL at the end.
++ */
++struct amdgpu_bo_va_mapping *
++amdgpu_vm_bo_next_mapping(struct amdgpu_vm *vm,
++			  struct amdgpu_bo_va_mapping *mapping)
++{
++	if (!mapping)
++		return amdgpu_vm_it_iter_first(&vm->va, 0, U64_MAX);
++
++	return amdgpu_vm_it_iter_next(mapping, 0, U64_MAX);
++}
++
+ /**
+  * amdgpu_vm_bo_trace_cs - trace all reserved mappings
+  *
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index 10fd477f7765..e74077d25029 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -504,6 +504,9 @@ int amdgpu_vm_bo_clear_mappings(struct amdgpu_device *adev,
+ 				uint64_t saddr, uint64_t size);
+ struct amdgpu_bo_va_mapping *amdgpu_vm_bo_lookup_mapping(struct amdgpu_vm *vm,
+ 							 uint64_t addr);
++struct amdgpu_bo_va_mapping *
++amdgpu_vm_bo_next_mapping(struct amdgpu_vm *vm,
++			  struct amdgpu_bo_va_mapping *mapping);
+ void amdgpu_vm_bo_trace_cs(struct amdgpu_vm *vm, struct ww_acquire_ctx *ticket);
+ void amdgpu_vm_bo_del(struct amdgpu_device *adev,
+ 		      struct amdgpu_bo_va *bo_va);
 
 -- 
 2.56.1
