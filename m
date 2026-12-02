@@ -1,111 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200364;
-	b=Tn6yEbU2/sMSVRXOfsqp6mJbn4OMsWaKTgfIFssnGKNRv+W+Pnj3PjaWRStJ4vrXpThm
-	 QhEcDeV6NHUtUklbcivHZVE2yBAGdegWPQ2I4iqyi2eD5K67MuKQo/k4nh/92SGTt8X5F
-	 7CbGPAa1GnWoi+2qsrVYRe069BC7yM0UatjleGp2T2CMkwKLccD2cmtZiCyOKQmcqNZAd
-	 ebUtWBI3SFNt2L/YQ/RD4yPonmsp39ghDInL9z7f5yC3ZI/1Qevb4j3n7H6xOL8mzpaLd
-	 TWmxcHxJYfdU7iY7KzSQkrzbTqWoYAEE21ngXzq+EMuZLNLkPCp4dcpxnWVLqmaCAQQ==
+	t=1796200373;
+	b=g4nv0wMAF70f3v8QIQXEdtQe/sBH9AaX9diiYotVYhdjCALoIg1JMpy6v7FumSovSsNY
+	 GH88vXfJhklVq03gie5njFUfMiLhe8pbIjNDycky9wt4D6Y241sNni2UsTcywNa5ljH5Z
+	 amb8L9+6xZJQ1emjJhySeXPMSIvMQrVvd68SYIjPqnnXwE8b1d5jqlh27xAGVodcg79+M
+	 f+0+GG9k4Mf1dHOWz/tbcJK/7VVI50dbeR76h5dcExo+thXSp/Pg4vCzwkeAwqmS7RYHa
+	 U3Ti7JzLS7rVFowgAGQu9yb1MBHrEXf8XpuPHvVBplHMNXhGbDgmfavDn/rBfhosvHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200364;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=vIQX+2dJqXstN/jJofeQwtpBWb8BFIY3JXLWXb4cA5s=;
-	b=B3sumCpqOJeQsPf6Zhle/n+lN5d+7Qk+OnMeJaGZ/mwj3ETGMzuoISKka6d+CeqvgHBi
-	 sv2Ya4PGHS19ujroTcM1ouZ2QXqjKilp/aVe8/OLSJ5EnBgZNx8AiehQi2Hxq5gjdt5ZW
-	 T9JVJXlJRXYMhGvelJEEnsu/G4kKLtIAGeUcmdYhk1+5GoARXnd4yjxd+y+uDepxxopfs
-	 DghUddWOc3yJF+wYwnZCRn7wtMBEhRAUrRxvvD0dklAYZ7Fdh8YCG04KwWEebOLp0fY7C
-	 l5Ss3gym9iUpV1tbrENCPRTXEyTywJQC1NoOM9Jo9t4W2lOw2FYWpqj/rF5qCDBVDKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+	b=zobsA21jcgKPAVRuBYSc2ynKhMONcRdBs6qW4Rzm8ZwvMX2Qu+KOUbrHFIqyX1MUK6Go
+	 3zeR0xEK7fl4rjirrP4sxKcBxStaQi1JI9CIloOa47LyJSv7j6IS2RuU8SkdVe9nKhcCA
+	 TN5v7EMAOmuKn+tPe/d6KGbcgP8OxiKnMWRS4ofXaF8ShIMQ2n/hdzX52driIwtlh0AvP
+	 elqjV8CPy7YyITjFJNWpqCzSpyg82elivEIhTuyLwaam7NjhxOzrmIdGCsdhiaqlfUSL/
+	 t64tB609L51UUsA8ompTzHdyxIE1LHhDKe4x0+BMlr2MthREiSrWlkPNLe+rorMChrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VlApEkTu;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z5rTajmt;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VlApEkTu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z5rTajmt;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fmqfBAq/";
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8494F606A31A;
-	Wed,  2 Dec 2026 08:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8494F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C90A606A331
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C90A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VlApEkTu;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z5rTajmt;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VlApEkTu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z5rTajmt
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 8F10A222D6;
-	Wed,  2 Dec 2026 08:32:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796200361; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vIQX+2dJqXstN/jJofeQwtpBWb8BFIY3JXLWXb4cA5s=;
-	b=VlApEkTuKxXVL9/hV2g/ZHyvUIhOi3tUAxvyn5if8VcR9N+nXdfmD4/0P8ivk2zal3mVHA
-	SAAHn8uQbgfF3Y65ns380Wxt+o/X+C4nE+BDxJdROgi+sOyb4MhoP9V4gK4qE10EtixYHp
-	xeLEhWJWusGeBdyYjPN1luofBsAJu5Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796200361;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vIQX+2dJqXstN/jJofeQwtpBWb8BFIY3JXLWXb4cA5s=;
-	b=Z5rTajmtGXTCNoYqko/m8sBTNxGceKaMCaa/PVLClNED9CR5jSdRpZK4fsNMOxqQSxKXNC
-	Sb6+hAYqdulJZODw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=VlApEkTu;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Z5rTajmt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796200361; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vIQX+2dJqXstN/jJofeQwtpBWb8BFIY3JXLWXb4cA5s=;
-	b=VlApEkTuKxXVL9/hV2g/ZHyvUIhOi3tUAxvyn5if8VcR9N+nXdfmD4/0P8ivk2zal3mVHA
-	SAAHn8uQbgfF3Y65ns380Wxt+o/X+C4nE+BDxJdROgi+sOyb4MhoP9V4gK4qE10EtixYHp
-	xeLEhWJWusGeBdyYjPN1luofBsAJu5Q=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796200361;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vIQX+2dJqXstN/jJofeQwtpBWb8BFIY3JXLWXb4cA5s=;
-	b=Z5rTajmtGXTCNoYqko/m8sBTNxGceKaMCaa/PVLClNED9CR5jSdRpZK4fsNMOxqQSxKXNC
-	Sb6+hAYqdulJZODw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3294913505;
-	Wed,  2 Dec 2026 08:32:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id LywHAanXD2sRcQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 08:32:41 +0000
-Date: Wed, 02 Dec 2026 09:32:40 +0100
-Message-ID: <87v75cxetz.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Stian Halseth <stian@itx.no>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ALSA: sparc: cs4231: Require an integer number of periods
-In-Reply-To: <20261201211514.1063429-1-stian@itx.no>
-References: <20261201211514.1063429-1-stian@itx.no>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fmqfBAq/
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c508f61e492so933933666b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:32:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796200371; x=1796805171; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=fmqfBAq/lFlkNqZZREW87ZRwGNdJ/3opgoQWc0i/4EIs4StZRAidXe+7oEodeeVvOs
+         JDnAfOL9TTsm1CaBNLnWCCOteQiG6CF1ZnjEfLhXzDGLQ//G57qN/g9974LZ+7dQgBBn
+         wE9yt8DOyKpYKxp76jxgZtftEs1pE1tm/ZdhX2DS9yifDTl5ZGKG/IQCaI5pf5wbnmrZ
+         UlE7O6RDfrEYL3U1DuIz0zqvHJC7O2hJZha6uY+HYXSCX7k3Vnkg/3g3a0Z2BeatJS8y
+         6NQdStRWxTMPRU6mksdcdU0NiOavDIPgwWG/XaqYi2EPe0mMQPnoLFZrRP6KPZPGw6uL
+         ikTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200371; x=1796805171;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=Plqsu5vr69HjtH37v+Uim4VwVSW21wqYnkXjoR+WrmxcxBotunZ3CrMKbUxu6ECyNp
+         2eocC9pkYpz6Ojv6peq1E2egBFtnd5rUcLpqBCmjh7HCNVc+7HiBEc3ePE39DrzNWOjB
+         iHX7PUA9lfoSEYABeUGoZl+zZBTwMZ4tB8NqBafTwoub5ERqMUN5fWGqLU6Rx55oIjRQ
+         pqE49DsgAKodfMuRDjU/UfQ5u7loh+YOLW1DjmK9S4wfh8y3PImJ4RMAgLnWwdvuO3Zj
+         BGtLsiRg1SQMz0b86mbxbf0KX8Cc7xbgJXgV1ZRlxDsAI639wuG2xpqXUowOYJhN/V4a
+         44Ww==
+X-Forwarded-Encrypted: i=1; AL+hErFy14f9OeaHAhKWVfps4mfn/sfk/NPOmkvhIHTJQsbIlwXNWNmab68J2EXj60l0CpKOiBk7NhJMVwjBMdc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92TpueBj7UdG3V1wXITD8RAYl2UO0pnHRDoRKViPihtdIb9E5r
+	/1q3wycs6TyeLUl8sCBXgFtSrDmA2Y27vM/vmaKeLPo+cpZWIfi4fdMAE69NbpH//ndEa8M/Snm
+	Z+mEZ+3fnPyeVpvdONw==
+X-Received: from ejq13-n2.prod.google.com ([2002:a17:906:418d:20b0:c50:db6d:bc64])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:6ea8:b0:c51:3bde:bfd0 with SMTP id a640c23a62f3a-c513bdec070mr3323425266b.47.1796200370925;
+ Wed, 02 Dec 2026 00:32:50 -0800 (PST)
+Date: Wed, 02 Dec 2026 08:32:50 +0000
+In-Reply-To: <2vxzcxrrwjsv.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,70 +77,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 8F10A222D6
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-9-tarunsahu@google.com>
+ <DMRP21FATCC0.ARAURXWV85JP@google.com> <9huzse13pxhq.fsf@tarunix.c.googlers.com>
+ <2vxzcxrrwjsv.fsf@kernel.org>
+Message-ID: <9huzse0g3wwd.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 08/19] kho: block: Add the feature header to blocks
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: David Matlack <dmatlack@google.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 01 Dec 2026 22:15:14 +0100,
-Stian Halseth wrote:
-> 
-> The DMA engine is fed one period at a time. snd_cs4231_advance_dma()
-> wraps after runtime->periods periods. Nothing requires the buffer to
-> be a whole number of periods. When it is not, the DMA ring ends before
-> the buffer does. The frames in the tail are never played. On capture,
-> the tail is never filled.
-> 
-> Any application that sets its own buffer and period sizes can hit
-> this. Buffer and period times can also round to such sizes. A minimal
-> case:
-> 
->   aplay -D hw:0 -t raw -f S16_BE -c 2 -r 48000 \
->         --buffer-size=8192 --period-size=2016 /dev/zero
-> 
-> The DMA wraps after 8064 frames, but ALSA counts each wrap as a full
-> pass of 8192 frames. On a Sun Ultra 5, hw_ptr in the substream's proc
-> status advances 48781 frames/s, against 48020 with 2048-frame periods.
-> With music the skipped frames are heard as distortion. This was found
-> with Audacious, which picks such sizes by default on this card.
-> 
-> Add the integer periods constraint, as other drivers that program DMA
-> per period do.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Closes: https://github.com/sparclinux/issues/issues/134
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Stian Halseth <stian@itx.no>
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-Applied to for-next branch.  Thanks.
+> On Sat, Nov 14 2026, tarunsahu@google.com wrote:
+>
+>> "David Matlack" <dmatlack@google.com> writes:
+>>
+>>> On Tue Nov 10, 2026 at 5:01 AM UTC, Tarun Sahu wrote:
+>>>> Precede struct kho_block_header_ser with struct kho_ser_hdr using
+>>>> DECLARE_KHO_SER. Each block in a block set starts with struct
+>>>> kho_ser_hdr followed by struct kho_block_header_ser. Serialized entries
+>>>> start immediately after the header payload at offset fhdr->size.
+>>>
+>>> This adds a feature header to every block in the set, but the layout it
+>>> describes is a property of the whole set: all blocks are written by the
+>>> same kernel with the same header.
+>>>
+>>> Blocks are only ever added and removed at the tail, so the head block
+>>> is stable for the lifetime of the set. I'd put a single set-wide
+>>> header in the first block only, e.g. a struct kho_block_set_ser with
+>>> its own feature header, and keep the per-block header to next and
+>>> count.
+>>>
+>>> entry_size (added in patch 2) is another set-wide property that belongs
+>>> there. All blocks in a set have the same entry size, so recording it in
+>>> every block is redundant, and restore has to check that the copies
+>>> agree.
+>>>
+>>
+>> Yes, adding a ser_hdr to each block_header is unnecessary and also cause
+>> 8 bytes to get added to every block. This can be solved like you said by
+>> adding it only to the first block. But this will make number of entries
+>> in block[0] to be less than blocks 1..N. I am not sure if that is
+>> acceptable but if it can be then we can avoid adding ser_hdr to each
+>> block. Same for entry_size which can be moved to the first block only
+>> like you suggested part of struct kho_block_set_ser.
+>
+> I think it is simpler to do as kho_vmalloc does and just have a separate
+> out-of-band structure to hold all the metadata.
 
 
-Takashi
+Right, I will implement this in v5. Thanks
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
