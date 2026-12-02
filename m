@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203337;
-	b=Jwx006019F+gp5edk4dIMfHJQ90RO6iQPWx3gJfzSeBulDpY7S1dkLlbpxMLp+sJmeIL
-	 AShiqg2DXt2uAfjB9z2Xlj35phFdhg8cYX+w032OpO3+keEb4fDTzO/lFlx705p2ELRtd
-	 Usw1chn5P2sMhEVLut7ZjakHVezOUKMfqA24s2B7gqT0uZrDtBCJicNUG5W8haWyNnTPW
-	 3rTfF95ASuXGiNv4wA5VHk4y7Mhy9NC5SRbcQE6ANiSBnQQJI9nCHg3tKkV2YR+DlAySs
-	 1bwvUZccmqyd4F9CQGxu2XdlPD/yr85IaZrYeSMyylSrgVai89sprFVDMtbQfq3y/vQ==
+	t=1796203363;
+	b=qPFofeLLbUZmP0VqVZT5wihhaXsYc95WmiK9u22pFCtrAMjtzN73hDedE3fH3E7DJYMO
+	 2vLd85P1WemBY3tRgRyxiVUcGWfR7bmz8NIwlL5Y6rZXV5mbjmC2AGLpYJBWrhx1Zc55q
+	 SgmtKq00jauqPg8Ja3OmSNqF4AMLDjg1WYWg6F5drOdANPLzE4Tq+KHRlOW7yqsclbyWx
+	 HYliULBkeHvqogVmEDQuf1H0KSj64Vlyo6x2cqhg8LjMGI/rbhoHvqgvigS7x5DwfMX+h
+	 M3jv4beVpTqML26YxMH1UDP30qGsX8uQ3f1GVJSc0akg1rSJw1lN0khFwwY+MKDnLeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203337;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
-	b=FR+EyzZdwyCZa39TyPiF5LOVxE8yyX0Tl0cRpPYCLhAbYtKYRzVNqr1eULeZs8w1kASS
-	 9x5sV5SnPccvCj1T/NHm1ex5+2ug0TCXP72h+RvCbiEToF5F2eEJ55HDsIkguJZMggkYz
-	 yqBKObqsFxb5foEk66jTBHWXIwFyH65vpaN48bhTDwgKS2JVcld+b73I3z9sN0tVT0vux
-	 PIqmxKwG/strZmFAe6eAjd2SSd1hgR6x2rzMH026KHXP9QShRCsY3iTp2OUN3RcHpUjHq
-	 ghzEKsDdeNx4dJl5Y1Fgdhwy0vUtqzJD3DzEhllChXCieWVmwN8EmJY8yZPKx9mHQPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203363;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
+	b=qzDiM5hFMsS3k1DY7b3DFDOfpccR+wr30y3kYUn4DyV2a5+Hqzs6oGBYjpWdGEmGyYxl
+	 hDv7nCAlBk8WBwV5E//Yuf+GVmAyNLzjavJW9WxdQ7PnUi0vm4u4795GUjyCZ4yX7tJpc
+	 Eynklr09ORCUFDKfLHxUf4e5Em4nOJFyfnBhuR5x21PxQxTdvihoNuSVDuQLTQOJLR3OO
+	 eIdyeRWDrFPj8Q5hn228fxlz92UYMW6MXQK8lro5s2ybDXDLfsKWvXWfYsAd/W2qQBC6L
+	 wAh6LEpLwAh7o/K0oQNn8e4qpuTqxwOcDe4OliWPRP61kN7RxXtlf+mQleMDLcYm61Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CED606A31A;
-	Wed,  2 Dec 2026 09:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5327E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5327E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796203331; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
-	b=F2p74ST3vqk2tU6qJ6EUXsuruleNZY0UKtAry2uaqbwRsB90DjfCT9HlYPDLoxKiQglhQLFH764xWDmSWb4Lz1nGAvCV0ujHzSsWJoY+XKSirHBVnfyEFQMBB20mrSOBOhPnrH4szoG91zl2V8zzpJabB4Shs6ajI7/mWKlLzig=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG8pckW_1796203322;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8pckW_1796203322 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:22:05 +0800
-Message-ID: <7031e253-5d74-45dc-bcea-010572c9b0ee@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:22:02 +0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 795DC4E41750;
+	Wed,  2 Dec 2026 09:22:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 44E086075F;
+	Wed,  2 Dec 2026 09:22:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07F1111EA147E;
+	Wed, 02 Dec 2026 10:22:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796203359; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
+	b=bBOC0oNh36e27l4p3U6rBLpKIdLsm/ucLtpO+mKR92v+vmoCN05Eu0AtlCRiCu/p4/lamv
+	n4IJf8oszwRr6zM4Ac6bnliJjeLuu1HVm7LTFGoBMhIWSZN3NOivFH7X8MXccpqzo1/BKh
+	W3dacKckvHb0ZNey+8qQiH3tN1GGAUBz+xccYFPdVQuMhVUOcfiy4zDwycm+sdAiHCRquX
+	GIYAU9zPMdgwhPairkPhyKQoSRKQAkyzLYg6MlXZl2MGkiUGj0dIaUCcf0vpcXmyLN1LFB
+	x2ZdnMH1uwTis2nVdGIuPGf3yY7twDYpLyGhQcPcu6IsWwndYXTRbf69PoEs2g==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Yige Jiang <yigejiang86@gmail.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
+References: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
+Subject: Re: [PATCH] drm/exynos: hdmi: put bridge reference on probe
+ failure
+Message-Id: <179620335370.894022.18067755472303910799.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:22:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,79 +78,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
-> the rest of the range. Consequently, the exit of the task can be delayed
-> for a while for a large range.
+On Thu, 26 Nov 2026 13:58:53 +0800, Yige Jiang wrote:
+> hdmi_resources_init() ends with hdmi_bridge_init(), which takes a
+> reference on the next bridge with of_drm_find_and_get_bridge(). That
+> reference is only dropped in hdmi_remove(). When hdmi_probe() fails
+> after hdmi_resources_init(), including the -EPROBE_DEFER returns for
+> the DDC adapter, the PHY and the syscon lookups, the reference is
+> leaked, once per failed probe attempt.
 > 
-> Let's fix it by checking for a fatal signal before each PMD, simply
-> breaking out of the loop. User space will never see the return value,
-> so no need to return -EINTR.
-> 
-> This has low urgency, as it only delays the exit of the task. No need to
-> CC stable.
-> 
-> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> [...]
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Applied, thanks!
+
+[1/1] drm/exynos: hdmi: put bridge reference on probe failure
+      commit: 766c402ebe98abf355319ee2fbbaf205f8be5814
+
+Best regards,
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
