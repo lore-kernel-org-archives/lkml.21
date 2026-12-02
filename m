@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245133;
-	b=pnuw8JNbbOxDN3GZGtDUsEFovdzU4ASu17DGdjyUoIDA3V6oqA7V5YXOgBAVuomHT6js
-	 i1io4LnFDw+757LkR+jpXYIG6XRMzQnEQ4DB9y83KvCRiBpyz6ckA3ePamHk95iHIU5hh
-	 qC2w7SEfJ2DrhWA1zX+LZmRHPKgpnONy0hkrRh1I5xwwCcuQObyDdSmQwjLUshLK8sX2N
-	 +g0ptdBi0XFIDpVK7/VJmj5GTGEeaw0Z1KUowjFKoVKeSZmKRevRr0LQl14vnllIIamHr
-	 vRCZ8GvzORfDmSAL/vx0CLOt6lwGPeVX4GwwUOHCustgoe1/GIUh67BwIiHR9jfwTLg==
+	t=1796245274;
+	b=n+ikPO7BeNk7nRdYZLwbhs2x2V8EFtb+CtYDxWR3GEouChNljux8mBWI0bDJHkznNvfI
+	 RnQKRbgLo0TeMMf+aZoloM4/lHCb90mTASfvG1K1w13FoktVqeXO7jhujiAHHt61PfYKo
+	 Iwua7ID5gZQWIQRg70yqiQDalW012+aCvavFt61eiGXskuzrVtCZX9RmzU+Y51Onyadkv
+	 c8MIHMSXkqrjS8vZkIPWiGabRek79u27jEQDv5PZxXQ4Gtrkc/yFt4/h3gosSGc89eV1F
+	 zCjztguwveRh7G/zEK99yMBUD7L/kBXrbjOtrl4Q2G3mM6Fm97y6oYqO5vjQjri8UmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245133;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L3jsiUG+6X2Qxo5Cx7MoK1QzXTsv+IOBoU1r6NrtjQk=;
-	b=fD2XNqhSgf8IX8BpzA+x55Yumfq8FnUAPqmnMXrRlLvaVhx0Jg4Lz3lKh1Io1jgAU+if
-	 avHXgjuBl/FlmgfuOhEUOs3RjeDxUMaV1WKi02F0pSWGELSm8rSvES8piODh3tdupOFPQ
-	 gstk9XLKN77jEPHtYNyGaGPm2xtrJXSRVGAv7kIhtDmToZ1pYICDHnWbNlFaIuS8Up3O4
-	 5olNPaW2Z/B+KtAJLorcAWT/kJ19c+WtBJ5uJVUwKt699TNWiN5NaObmJpWGUJKpxKmy3
-	 26lARkZMzQodppLz9bwNzf6GeRi4z3akUIvm9iIMUAZMgZAGGuimB0xW3uKGfEmoAgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245274;
+	h=DMARC-Filter:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 User-Agent:MIME-Version:Content-Type;
+	bh=5jPvRSmnwSRtpPi2qGfqKiYo40ae/JGJoIxSzpEC6a4=;
+	b=239OD9Ly/22sB1s0PYwueUeZ6V96fYUzup8//dmphwo3kO/veBjkVnc092XUc4L+vTMp
+	 FxA4FMpq1U7VVMySfQTsMq56kTf4ASqhfgYkR9TywonZYa+IdXB40XZjsVusSfwgvwmAp
+	 3PHfEuW6pMWEolY1NI2BZbcYpg3usx5Fgroma0a9Lt8t734I/bEC2yJN6tFFD+kDBgnp1
+	 Salp+Ut/QG/4y4qDnAg5b4N57BiPSIYYBU2opDfl5qOfsTl6eOKZWUhUlPBDpHDm494pq
+	 z4jvn6UHRz850vWM1H+zVFYcmASsep2MLVRMbwd/hcZVW/tAhnGagbQh3YESJBlhuqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=none header.from=korsgaard.com;
+	spf=pass smtp.mailfrom=korsgaard.com;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=GJfbWbBU;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA466606A322;
-	Wed,  2 Dec 2026 20:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA466606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYpod-000000004de-2yJU;
-	Wed, 02 Dec 2026 20:58:47 +0000
-Date: Wed, 2 Dec 2026 20:58:44 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Yi xin Zhu <yzhu@maxlinear.com>,
-	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: [PATCH 6/6] x86/dts: Add MaxLinear MxL25641-HDK-6 board
-Message-ID: <3e045651bcb25b2852aa8703e94fd55fb0ebec95.1796234065.git.daniel@makrotopia.org>
-References: <cover.1796234065.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CABB606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:01:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CABB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=korsgaard.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=GJfbWbBU
+DKIM-Signature: a=rsa-sha256; b=GJfbWbBUxSm7jfwYJHuZHkR4bOct0G2WD9sXLTzV/2YhXfFRmLVPdokHSmOGCR2ral7GwG00RZ7JhCIEr0f8HLF5gkfxc744m/1+8TUalcnA3Cddf7ldRK0/kjbKMt6inUXzCgK9r6JIiQ1SDSntFXJYpu/DsDPrTHPUVKTi/xKa4p6ZTA+oEUY38hdqW5/tVk7gEC7Cy9p/ekjuA1GAymC3pkKyhQ8shp65EDsa14+bUcowswwEQV6sEsN7NDyFnmhm6vPV44Cyh+ghZjwUKNDgj3wEzkZD4JvucOM954afpr40wRD7RyfYNBpLJ2xS9l0XeBUunwpK+t+DYKIS9w==; s=purelymail3; d=purelymail.com; v=1; bh=k7Z9+HbdA6rft2Nn7WwNxW6Y0VFlJhymDrGCCGj32WY=; h=Feedback-ID:Received:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 21632:4007:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -678305924;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 02 Dec 2026 21:00:41 +0000 (UTC)
+Received: from peko by dell.be.48ers.dk with local (Exim 4.98.2)
+	(envelope-from <peter@korsgaard.com>)
+	id 1xYrRQ-00000005WJU-0Xs8;
+	Wed, 02 Dec 2026 22:00:40 +0100
+From: Peter Korsgaard <peter@korsgaard.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>,  Lee
+ Jones <lee@kernel.org>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+  Werner Gartner <Werner.Gartner@congatec.com>,  mfd@lists.linux.dev,
+  linux-kernel@vger.kernel.org,  linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID
+ and adapter name
+In-Reply-To: <axAkO0pVqJYOlm5x@zenone.zhora.eu> (Andi Shyti's message of "Wed,
+	2 Dec 2026 14:59:40 +0100")
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+	<20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
+	<axAkO0pVqJYOlm5x@zenone.zhora.eu>
+Date: Wed, 02 Dec 2026 22:00:40 +0100
+Message-ID: <87ld67v1mv.fsf@dell.be.48ers.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,209 +69,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
+Content-Type: text/plain
 
-Add device trees for the Lightning Mountain SoC family, its two-core
-member URX641 and the MxL25641-HDK-6 reference board. They describe
-what is needed to reach a shell on the serial console: the CPUs, the
-local and I/O APIC, the HPET, the clock and reset controllers and the
-ASC UART.
+>>>>> "Andi" == Andi Shyti <andi.shyti@kernel.org> writes:
 
-The device trees are placed in arch/x86/boot/dts, where the dtbs,
-dtbs_check and dtbs_install targets of the top level Makefile find
-them.
+ > Hi Thomas,
+ > On Mon, Nov 30, 2026 at 03:28:13PM +0100, Thomas Richard (congatec GmbH) wrote:
+ >> Obtain the bus ID (from the BC point of view) and adapter name from
+ >> platform data. This allows the specific definitions to be removed, leaving
+ >> only a generic adapter definition.
+ >> 
+ >> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 
-The e820 map of the vendor boot loader reports RAM above 4 GiB which
-the board lacks, so mem=4G has to be passed on the kernel command line.
+NIT: s/plateform/platform/ in the title.
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
- MAINTAINERS                                   |  1 +
- arch/x86/boot/dts/Makefile                    |  2 +
- arch/x86/boot/dts/maxlinear/Makefile          |  2 +
- .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
- .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
- arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
- 6 files changed, 131 insertions(+)
- create mode 100644 arch/x86/boot/dts/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
- create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
- create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index aaededbe26f0f..7f8a6175334cf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16730,6 +16730,7 @@ MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
- M:	Daniel Golle <daniel@makrotopia.org>
- S:	Maintained
- F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
-+F:	arch/x86/boot/dts/maxlinear/
- 
- MAXLINEAR MXL862XX SWITCH DRIVER
- M:	Daniel Golle <daniel@makrotopia.org>
-diff --git a/arch/x86/boot/dts/Makefile b/arch/x86/boot/dts/Makefile
-new file mode 100644
-index 0000000000000..d1ff013a06201
---- /dev/null
-+++ b/arch/x86/boot/dts/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0
-+subdir-y += maxlinear
-diff --git a/arch/x86/boot/dts/maxlinear/Makefile b/arch/x86/boot/dts/maxlinear/Makefile
-new file mode 100644
-index 0000000000000..e4e8d079e4374
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_X86_MAXLINEAR_LGM) += mxl25641-hdk-6.dtb
-diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
-new file mode 100644
-index 0000000000000..fd430456c1c8e
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+#include <dt-bindings/clock/intel,lgm-clk.h>
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			reg = <0x0>;
-+		};
-+
-+		cpu1: cpu@2 {
-+			device_type = "cpu";
-+			reg = <0x2>;
-+		};
-+
-+		cpu2: cpu@8 {
-+			device_type = "cpu";
-+			reg = <0x8>;
-+		};
-+
-+		cpu3: cpu@a {
-+			device_type = "cpu";
-+			reg = <0xa>;
-+		};
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		interrupt-parent = <&ioapic>;
-+
-+		rcu: reset-controller@e0000000 {
-+			compatible = "intel,rcu-lgm";
-+			reg = <0xe0000000 0x20000>;
-+			#reset-cells = <2>;
-+			intel,global-reset = <0x10 30>;
-+		};
-+
-+		cgu: clock-controller@e0200000 {
-+			compatible = "intel,cgu-lgm";
-+			reg = <0xe0200000 0x33c>;
-+			#clock-cells = <1>;
-+		};
-+
-+		asc0: serial@e0a00000 {
-+			compatible = "intel,lgm-asc";
-+			reg = <0xe0a00000 0x1000>;
-+			interrupts = <128 1>;
-+			clocks = <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
-+			clock-names = "freq", "asc";
-+
-+			status = "disabled";
-+		};
-+
-+		ioapic: interrupt-controller@fec00000 {
-+			compatible = "intel,ce4100-ioapic";
-+			reg = <0xfec00000 0x1000>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		hpet: timer@fed00000 {
-+			compatible = "intel,ce4100-hpet";
-+			reg = <0xfed00000 0x400>;
-+		};
-+
-+		lapic: interrupt-controller@fee00000 {
-+			compatible = "intel,ce4100-lapic";
-+			reg = <0xfee00000 0x1000>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			intel,virtual-wire-mode;
-+		};
-+	};
-+};
-diff --git a/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
-new file mode 100644
-index 0000000000000..16be62aa28357
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "urx641.dtsi"
-+
-+/ {
-+	model = "MaxLinear MxL25641-HDK-6";
-+	compatible = "maxlinear,mxl25641-hdk-6", "maxlinear,urx641",
-+		     "intel,lgm";
-+
-+	aliases {
-+		serial0 = &asc0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+};
-+
-+&asc0 {
-+	status = "okay";
-+};
-diff --git a/arch/x86/boot/dts/maxlinear/urx641.dtsi b/arch/x86/boot/dts/maxlinear/urx641.dtsi
-new file mode 100644
-index 0000000000000..9897e1fdbc2d8
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/urx641.dtsi
-@@ -0,0 +1,13 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+#include "lightning-mountain.dtsi"
-+
-+/ {
-+	cpus {
-+		/delete-node/ cpu@8;
-+		/delete-node/ cpu@a;
-+	};
-+};
 -- 
-2.56.1
+Bye, Peter Korsgaard
