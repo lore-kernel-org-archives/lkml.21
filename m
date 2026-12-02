@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227257;
-	b=QEgGZUzmIdWc+nHR2NlzkacB1w7yDPgYu9UXS1yQO3a+/fT6tJRQL5t16C0MmKgYs0mY
-	 zbeDYB6PHJZTnOui9oSfiPoLR/LPViRt6hY3/fqwwHII21S4wVeLdOl7ozIk/3MQEIFFg
-	 V/LOpag5vaaBSggzMGtW0ToI7Dac/FVy4l0wIhxGWrm2Zr8UMFjlc71xlJteFxFDuXeY2
-	 eeIWT4sDYzdb64wJeNIgWfPBUiIKEly1h0pxXOi5iI0YIKXOODLw5Z4oXPtFnufwNahQG
-	 t8ZW1dbHLu5ZmstKs0DMJuUWJolmS6YGL88RhlW8JgDgd+zCB1kK8ejJisrCgydGuxg==
+	t=1796227266;
+	b=LlEtA7nO16zDgnQJ4qC8xSqSznVlWX1GcRJFxqX6ywlczDJ6rxuAnkjGdFQLTwYgzT7D
+	 swp+NuIfwhh5G2p+znaQO0+J9UbepbepojGHXfMX07ILpj+LhLzR7lHvWDsLeJUuHZa+R
+	 ohDrZy3hz/dT0c9k9nOQD6ab8apRWvLlRJosLQtYAdOVsmbZdS+HLTIUZg8NXZ8i5l6/q
+	 eyuMlYphguKs4Vk+tAF9O1pAmqPBxq4MoU6xA/mxra+XM31OCbtYGkada7zBwd6EUBxZ8
+	 5I7OqwBofDPRL0Fn/Gl5X3n04dkVB/AVKostbuDv6bALrdcPd3TS00ecUnsQEj1LL2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227257;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ZFqmf1VF5I59AlWFtjy5thzvMVoy0ntZIz9nTAJus8=;
-	b=RVrjheW5wkDqmf23TWQuINqeSQ6tND7ippTPYAVniArnfyMa7MA52A+W6X0AQ/ePHiyH
-	 IKxid5gWMZxx4btq5E5uQh34kxviLWqWk/tPIFrFAqaN7G0gGFz991ddybmSkRS3VStZv
-	 6zxHyxnfCA6PjFk7gO109xpVNanmDACffkeIIJ7FLpSWWo+MH8sWST0D2+otPIVazFHFm
-	 WSpaPESFyGJ+kujN0X9Qm3qmOWVRMRVkYQNdnowiH+chFZkIv0kzZIpwDyqDh0jm7l8NG
-	 B2+bdOGWYW35/jK3i0bzvuecLtk/xebwtJTepF04dGtUGXpATKs0fDtQVZWQ/NP+IYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227266;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gV+IpBOmR5aA099o24JskFSFgtYeyclet0Lw6sAS7kE=;
+	b=BbCKWYphA8EfLcEAyK8EVcC7qzruks2od05+0Z6kRX+ZgZ/3amWZgnXwmOKickyXLCWf
+	 G3PQNxc1KpWz4aA3HQcDeJpITTkXo4bQalyKFLqza9+9zms2+wJNUQvzYy2TTNs6qC+L+
+	 LaAPvHBlqM0Lfg9YYEaLORIRENiy+9hC+WU/RgzrdXOWGfnSqhBtSEs6XTja1CiFQRmBh
+	 56E225+TnSZSYDkYTSKhcSDGRVI/fQe54OTN2JvXaVbAoqPTrtY8vTV3mt9lRjfAI226X
+	 pkcxYIy1WfHIeW6D4YtW5I2mdwHRfP3scVNrGbap5lnwM0RwXWZ9HmOmuYwtENVfq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO3WNnue;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bj8voZ1r;
+	arc=none smtp.remote-ip=95.215.58.195
+Received: from mta1.migadu.com (out-195.mta1.migadu.com [95.215.58.195])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2A4606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5225606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:01:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5225606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TO3WNnue
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968741F00893;
-	Wed,  2 Dec 2026 16:00:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227257;
-	bh=+ZFqmf1VF5I59AlWFtjy5thzvMVoy0ntZIz9nTAJus8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TO3WNnuebQwBjUZTrEwEnYpYr58mcrdLry5GtJe33qvWwFCCv1Wjdpm2ZA4x4El/t
-	 O8nd3VTFp+FVjEWJ9ggqrQBvXakOl549HXWP4K3lRpOvaUHrzBYJr+HoXW/ZnMY4Wv
-	 5j2+mS2azpbreFHBdf9T9xxp1/PXA/oa9c00lHlGaw6RkCve4XRwC1KQcAuWYkKv3+
-	 uswBu+qbtYq1cQXtskXE3hTnTmVSFEx3k3pRgS7DNjnTaCMrhAcxef2WcWZuGlMHjL
-	 7jofc7BcdSL1D3T8MOVsrhGfQFREjii9LzSaXhiR2QTo+I+eJUIlBrZwkTz2vQ2SGw
-	 aTEm301apEARg==
-Date: Wed, 2 Dec 2026 18:00:51 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/secretmem: disable memfd_secret() if secretmem_init()
- fails
-Message-ID: <axBAs1J30yJf3zI3@kernel.org>
-References: <20261202113847.1412019-1-rppt@kernel.org>
- <c5a883ed-5d8c-4fad-a911-4c09b1a70acb@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bj8voZ1r
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gV+IpBOmR5aA099o24JskFSFgtYeyclet0Lw6sAS7kE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796227263; v=1; x=1796832063;
+ b=Bj8voZ1rhO6u55BrWTEs9YJCTI1SJSEtQxaxpfmeqhQxWmH2GQxsb7p4Gwk+PnzZFbOOv6yM
+ RWazridEUqO2q06PK9bPooI5L4YOt0VrRYcnZbgpz6ff7Clh6if2xauZ+cOlskHlNCbpekbFYG2
+ R+AObXGScGJKKaCnoemXhd/Q=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1b1ba6a879fe34a8;
+	Wed, 02 Dec 2026 16:01:03 +0000
+X-Mizu-Trace-ID: 1b1ba6a879fe34a8
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 02 Dec 2026 16:01:01 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Oleg Nesterov <oleg@redhat.com>
+CC: Andrew Morton <akpm@linux-foundation.org>,
+ Christian Brauner <brauner@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Andrea Calabrese <andrea.calabrese@amarulasolutions.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] signal: simplify next_signal()
+In-Reply-To: <aw_npjc1o6_J7-Kd@redhat.com>
+References: <20261201203145.299191-1-bradley.morgan@linux.dev> <aw_npjc1o6_J7-Kd@redhat.com>
+Message-ID: <89A26693-0D11-47A3-8F52-371A25E47F36@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,42 +67,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c5a883ed-5d8c-4fad-a911-4c09b1a70acb@kernel.org>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 01:44:34PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/2/26 12:38, Mike Rapoport wrote:
-> > From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-> > 
-> > If kern_mount() fails in secretmem_init(), secretmem_mnt holds an error
-> > pointer, but secretmem_enable remains set. A later memfd_secret() call
-> > then dereferences secretmem_mnt in secretmem_file_create() and oopses.
-> > 
-> > At fs_initcall time kern_mount() of a pseudo filesystem realistically
-> > fails only when a memory allocation fails, so this is unlikely to happen
-> > in practice.
-> > 
-> > Clear secretmem_enable when kern_mount() fails, so that memfd_secret()
-> > returns -ENOSYS as if secretmem was disabled.
-> > 
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Closes: https://sashiko.dev/bug/linux-ad411cd2-f343-445a-b61d-9fb3eb712762
-> > Fixes: 4eb5bbde3ccb ("mm: fix dereferencing possible ERR_PTR")
-> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> > ---
-> 
-> Unlikely to happen, so I guess no need for stable.
+On 2 December 2026 09:40:54 GMT, Oleg Nesterov <oleg@redhat.com> wrote:
+>On 12/01, Bradley Morgan wrote:
+>>
+>> _NSIG_WORDS is a compile time constant, so the compiler unrolls the
+>> loop anyway and the switch is just duplicate code. Same thing commit
+>> b7a8d7589a632 ("kernel: refactor: shorten has_pending_signals")
+>> removed.
+>
+>Looks correct at first glance, I'll recheck...
 
-Indeed
- 
-> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> -- 
-> Cheers,
-> 
-> David
+cheers.
 
--- 
-Sincerely yours,
-Mike.
+>
+>But let me ask... Since you simplify this function anyway, perhaps
+>__ffs(x) make more sense than ffz(~x) ?
+
+
+could this be follow up? Or do you want a V2 with this.
+
+>
+>Oleg.
+>
+>
+
+--- Thanks!
