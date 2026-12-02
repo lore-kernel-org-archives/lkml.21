@@ -1,106 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.115
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796234540;
-	b=Rk4lAMR8O0QOGs0deWh9pvXoiCJgRjSWAjurwcCLWjTtqFW7CUBQNLbmqPo+SY9kUnkw
-	 dJokjeydEOai3tRy4mwd9wcO25Zk0WGA0xQbmDvHsAL9onLiszSnuTaZ9S6URFiYsZz6W
-	 lpjedJH48FSy//2JwiInvA+aT58Hr/ylD5oobE5rvcEf2NS95N/bb+vxumGd+Oh7l4AWJ
-	 ZLxIMf68TzMsXgQvVtDuSRIuN+ZXHC6yYx+u6q+OH7RsHonrqXBZ5m+pw9lQYfk8W7g5L
-	 UFuw06MxXl40kO7ka+r2LLYtbVqDrhFV2Kzs9uWOq8v1ZIw4TzIed0UE90uIuHgTRdw==
+	t=1796234552;
+	b=v3U0F0uJxdliWVDURSzMeBUzC9g08NoM0sDVnHQPBZvLIheT7qTH09SiGHSnWPgzXu01
+	 uALfr7O9qE4mgrm7sI5lTH5KpPDporZI2XqK8WuK1tFuwNTSCjK55GV+Dq6ueMB20Ezu/
+	 InmqTxzGIDBPkqkFtu5rRL46931V0MITMlyX0JTdyCkF+/cF1ZSNoTQUWmtLN982PTnUB
+	 lY1l/NSUq9UqES6xz/SKLCvXD2ddS/A5VfexnHU5PXoHSj9lQWGaVeJaizU6bkY/yDC/0
+	 os3BHroeo94WmTfFwCOE9UKV0DUkgqaZMblWAbCW4MRHirhhNYbCGY/S7IM/LsEu8KA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234540;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
-	b=0HsVNBme6plaSyKYNmBMXWzU+HJ7YEtnaGVqv7/2dXbO1Xw+8+L5x4EkAz6oSf/7wdxE
-	 0GMykCA/MCZmS0EVNO95y+yNRk2qAbrmtzwv1U8iK8AAEUBRVsVNBdZmqKrVQsO3ZqU1r
-	 T+sq3aC7pgpfArwCFEHSUcTLcoKg8OoCPxsFtFJF1HmNoh9hIOLjY36i3JMF7odTB4JMd
-	 H9JIUk63gwYBwSzVifLFYOBUVPWP+Pk8eosgRuKnFRxllCUEUeiEjDtBgFs4/USYggucq
-	 sSk1ioNj2kP7K8HnTqymPFOZquvRahGxhg+dUOu86P/QigbXf1iGeQw/lx1IvhdcX0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234552;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
+	b=iBQ1rVxbm5nU91rf7C2WDC4NlWuk4R+atSPQcfpS67Xjf19/pDmsrlzE0jwK1iVSt7t+
+	 e6nJGLfv98ilGoZhStCnBbheGQMLPW8HY+4C5Zp3mom4bHhAatksf+pOhcJ99Oibs8lyK
+	 9t3cSGxcQhq0kn4ywYJLSJwnXCZJUDQrbmJK8pYtx+hSjxDS49WmLYfMPWZwYq5qK6c7y
+	 8JbwrBVGkVfDxf6gxfhjoO+KrOOsWKu7M1oNApRNSj+pDyHgBXE15gwnloNHic7wqpjCT
+	 hRpyIcjO5JL9opH+CQGAZEUXbf0Yp/qUcYaCp09Y1H78e4WSpCVxhCk0IZvSC2m6hmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M2EqLcqI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.115
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020115.outbound.protection.outlook.com [52.101.189.115])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hh+YAZE/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49811606A322;
-	Wed,  2 Dec 2026 18:02:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49811606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E7A606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E7A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=M2EqLcqI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ihh/g6Vj4wilpbWMI4xHRUqyU1CgVqtqcmchtc99BjW8EJ/tEdsMECPRZjSwH9rMFJb9I7dhFXNuLvggBXJQ5ZFHIPDCOxJ0srG22+nzosQGmcfe+sdb1rQQxh5Nob/fJnQhFK4uC6DpudGKDRccUFq0H55bz0ptxKFcAuUEw+2dyZpc2Qg+XT98ncaK1asfqpRpZrGSeKu+kR5H7MEBGIIjheekISO7ciHNb/bZRzrtTtf1sjn9gKtRQhf/dnxOoS+B3R3PyGf7+pVwKq9pgMINCTiEmqyE5C3GxOhGxPmYkK4iA7gFbTj/AOi4jV8Vz2eTaYYRnS6np4N9OkjrcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
- b=fWML1tCY+jt/VOAcwrmKtQp8kdWQFbfyC6IgirStOrabMfr6yP5EWEjKMIZYWRvjQZAJhS38tw77VpR84BpAeXHr47pg2fqonJl+vHws88+hNz9wTfFVY1+5rfmNiigwGP89p8wxk75dxIcHW0CaHbFcA5VmktLezalfxeoqwn+6Qykv/8F+CTbf4N1jQR26uONXaeQiRyP83cZU+DKxaZUVSZ/06G9F8OtvQIoodEFkAQoDZ5AuyEnqJr5xhS8MrZUVoSqmcM1macFPLDOZq+8aaXAl4Nx8LgLjo4x7+ib6HXBAejwnZl1H7xMBDAdYeeAxpUt3fHIwfr/ZdzjuRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R0K8IgYcQ4j7nurYQUjRTl76ww/xe0CejQiBJdyd2P8=;
- b=M2EqLcqIERzaQTzs7xiBWxBxUZT+sxRBuwkCXf/qIXwwJrEpqqwroQf1AoWldt9DWR5K2X5zlB9CLC0oTQ/Peqy+B+aXlS3QaiL1W9Myt6a9WUUg1LNf7aoYGe2HX1GBMkSUBfzIPL0aLy4e+u5Z/R2gmkTJ0qcCYkXeyYmcurlREY4LSffxWzWcLNbRooBtduH4d//Sa14s1yBwGlZHXYJwTBilQPK2TJQSagm75d7wrSIIRidJW1aO4F8e8MqHkjh0axYv7VTfkW1l3Q4YXdRcZE5jHVBfzSYooGRpMIdHwiqfBmJ9BjiAQFrkfGG3FUxCEJ6NXaTxKwx7c+Xv1Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT5PR01MB10882.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:136::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 18:02:15 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 18:02:14 +0000
-Message-ID: <9430f4cd-bdb6-4003-98a2-740296aed499@efficios.com>
-Date: Wed, 2 Dec 2026 13:02:13 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 05/36] sched/deadline: Keep a departing constrained
- task until its next period
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
- tglx@kernel.org, will@kernel.org, boqun@kernel.org,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
- mathieu.poirier@linaro.org, longman@redhat.com, ridong.chen@linux.dev,
- tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- oleg@redhat.com, brauner@kernel.org, stable@vger.kernel.org
-References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
- <835511935d961be832cbaf24e902762d1926e611.1796146461.git.mathieu.desnoyers@efficios.com>
- <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0290.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10e::23) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hh+YAZE/
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so120011315e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:02:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796234550; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lkVVwpNFQljakvnDb7R/nM+0eMRTbuqTbIoLS6W4AyJO7dpRVBfclJppXQl40t4B8m
+         R65GnT02h+77aJt/Qsvloq8Vq0C9YUdEHdEeumaZI1S5SMLeepYeh0zPZw0nrTbn2kZs
+         HlriAPza0OO4vXK94oCdexwRIuk9bLGpsFqBNhghss+tD+VrPRlT8Q3wCvUpWcp/CawO
+         4FaXbjmpQQn3o56j20F3uLIL9t3coqluYtR4eqKt8OX5lrPJExzUNhrRTha0RvR7fymZ
+         sjYKCkRQhlfPlEI3xWTTj80z6yrDbtd10kTSVRNf1gxwIFpui8Sn/fRCc0LuNjGTUsvy
+         sN3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
+        fh=4k2h5HlketKzLJqj8BkfH6bfirMhjIfBoMnW97RFZsQ=;
+        b=j+FI8edrRYZpnZ9ik+hhCE1JZjU5tDYThRBVtnhi9gl3JMaBHVHj3FQc6c18Mi8VEE
+         Q6digHhs8DUMbiz8HjlMNrIscqT7AiTk+FGgPMREXBJcNmwCe81Z70pDaBzoRBgF7L7K
+         ZAQpcji81+YQQUxfSxSfsmYRx/u6Y77RgLWM7Nf94mvbrF9ERHIOEsDsnh+wjz0fY00O
+         L7xP7TGBX77FgxERXDGZDA51iB63fpiac+S0999lumlenim/TVKBG/iICdzteH8JlIcf
+         xPmUuTB5UmfcXDPtdDPLBfJp46abhZji3STioYX8nUdgghjMdcas80/vFkBgQPW/r0CA
+         BsFA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234550; x=1796839350; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
+        b=Hh+YAZE/fgk5zG7ZFBagi99n6JkBDnPPiK8qfiCruMI3Rvuij4+vw2TRbJSIYHl9Te
+         z1lWv/rr4hY0J/LpHlBB6Rt0+rkGRYv1SGUxQPPfRsbCJ2g6FcHdBiRcOJq1vEeh9vxu
+         KWmrbWbLEQnAYg1otQQBPP5klxfYAscE5CKwTAhJqRlj6cs5vYp0SkC9jewqv2AmUC84
+         9sqFB3Upx6xNoArrJRdcDNJFbv/TPDoC/RwXBDCm9HY64LklwzkXKPGxf/SeMZSBh8XL
+         /KsYot/ggdAwgMSdyxJsuO5UVahkiTNLvJbH+Pvgo1EdBqf2ZNAbsC/NZSD453JUOtR3
+         N+ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234550; x=1796839350;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
+        b=uyjP+D79VPXYtjO15Oulk5m65DS0YY7wec62IsjaA7ay2wDNraeVPwS6iAYtY2uNTp
+         KwD4qhkOv0WMqY0nUoBB2Ojej2VfuhPPaRPOGpOhN536+mS9e6c0orPaxVgox2jD5z2g
+         HkXiPJkNOO06npI8TWvNUUoSqLTPde6UscIyvq2GMD08R/ZykJ1F86sJNyYk+r+daLuP
+         LFhiFroL9fX9AwNwIKdedYgzkxvDOOdakpQLVxLilyAqqcX1njYEzAiSYQq+1hf/fh5X
+         WBxJ74s4dXOiTMyjMijMpvn5CJp4z7A+ZnLst8NL1ZXJlSYxAe6dNI6/1f2Slfmi1DlJ
+         WiOA==
+X-Gm-Message-State: APuU4Z9bbt2RUSmEVrQWYtp6IVbbYSswewuC67hh72xZPOBnjJ9IuJFX
+	wcUTVLt+ts02GwOtMt6iYZce8UCXgPAbRHn+HJj08/A3+0IoJkk5PlOSFi35KkCevVmqGW17QFR
+	6Efg8SjDnwKMwZE706VA3/jbR+B1DiU4=
+X-Gm-Gg: AZFdTZecQVLcgnTlgZo2C1u1YwmDikr6xkrWggCQpid4Irydk6t1HOj639dTTNGFqrj
+	hoJ/XnTVTcpcKY6N++8GHv3pg/2D5A1faE99rCscYUSzuf/pWv+CwmFvRw5CZSBl/VE+E4gfFFi
+	cPWsfZV2GoX5BrCXhdKXGufQAuvS90o1kd+5iX+WVj1Zlg5ZKg5GFZ3ODDvu17MvDLW+Ax/HQZ9
+	9vmjZWFoYk4Swx7zptMcJlD6Ys/RF70/xoYPBhrL7Ib4mZxj32XqsfaiDsOWc9SAlU9s0Cr1pU5
+	5csRht82PTeLEna3hMcA8aiAkLqX7dSeljHE0Jl8cGzMcJ8/B9pzYZIS57W5gWJaniVYdnndyIZ
+	m6KuterX5eSkQdHsFY8kVyLlCMq8CCc0T4zwytg==
+X-Received: by 2002:a05:600c:5306:b0:4bb:6ac0:6dc1 with SMTP id
+ 5b1f17b1804b1-4bb887c994cmr765230445e9.2.1796234549655; Wed, 02 Dec 2026
+ 10:02:29 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,190 +103,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT5PR01MB10882:EE_
-X-MS-Office365-Filtering-Correlation-Id: f7184bbd-8828-4c6b-3e52-08df509e6510
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|56012099006|10067099003|261028144727099003|261022105027099003|261022113327099003|261026121527099003|261026140227099003|261009223027099003|9063799003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	cogoA+k/KgQDhbJPWxqubXR53hzksf0ron3s4StaLE0xrZ7vfMAXVllCIr7pyQmTsK4o0GcXoos1OCQ0NQNleXkQotL1eoDdUEbqW8KjtH2GI/jVN/BK8L9jO3kJXamLwas5clTHUiDSPDMMfc38U2XRrU6EU0GfbGqcbac2/Mi3tM+It7ykpq93iq7/SkEdD0cJhL5tcRhrJYZj6okywhLAmuY/tlwb8ol0qFWkRFjhH1ffmf49HnD+rvA4juxwCwXNaejh4gTg6VweGMglgpTg/uMZVe/nHMIlnbUbRQcmTkZ6NGDsgWSHKcDQj2F6iV5Kx+cYuFF8mUE/Pb5ZSoG//piwFuc+LTkb9UWKXqVCG37mXw+47NO+KaKbdGIxYcZMpuPEGj47uQYx3RfhWEWo0dE+YjiNmB/ZX5GJoKtMIjD0zf8SuR/gxLS2f9/JtoTbup2mnMZz9d8CKchse2YEsjqia7DiESCqRMH3cLw0Gi39xeliYqPwdSJg2F+aZ9RnZ1HgieM02+WVu65tCAUkYcrHr95BEro1lFeOPfdymIy42icKjRGLUvy9FnCb4pjvg81PfRlIo2IoUpQYMK2tBmcn1IydD/AQyfTReH8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261022105027099003)(261022113327099003)(261026121527099003)(261026140227099003)(261009223027099003)(9063799003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eElmcllqZ0NMYVRqQ1dBcXkzc1oyeHJDYXMrM2ppYW9SVHlwM0lDQko3TGJT?=
- =?utf-8?B?VTNVRlFwQzhYOHI0UTlvVmZVbm1Ncm4yZHA0NnUydHVLWUdXbHNVZEdwWGNB?=
- =?utf-8?B?MTltd3RTT2lLZ1c0Z01VbklYRG40dUVwQWg0Y0ZPYWVpekR2NWo2aVNsMUxk?=
- =?utf-8?B?RmRNbDNvUER2dzBWa2gyNDJGWXd2Q0MzbzBMZXFoeDE4OHlxSTdTZENXUjBO?=
- =?utf-8?B?bGowLzZUQXphNE5JajJFbmFUdkxZL3h4NndkdGJNWngrbUVSMyt6RjZ2VHZH?=
- =?utf-8?B?RlBUUVkvVjBvQ0dYOFVLa3VpQk1MTlUvYUhRTElmMFNyWTREdTNiRDg5MHFU?=
- =?utf-8?B?M1ZDWmd4RTRGWjZHKzhqb20vZlJZWTZjRDBzVFNGc1FoSnAvL2puWjhuMnN6?=
- =?utf-8?B?Sjg3eVhuTmFPVFNBK2xkT0lYYzVIV2xMK3U3cDBRaUhsQnBsYVBXTWoyVklj?=
- =?utf-8?B?QU00alg5Y0s3ZENKOG9QeW54eGZLWmRRZmh4bkp6RjV4T1hPNmtnMVhENWpP?=
- =?utf-8?B?TnZCdXVUZG9DMkFXc3oxaml0S1VFTWFEN2oySkg2Zk1xV3NCQU5qcVBGS1lE?=
- =?utf-8?B?a1pEaXZHL0o1dmhLMjNrcDZRajhLS3lOMExjQlNEUjZRWUxEUkt2dnp2NEVY?=
- =?utf-8?B?K2QvWCtDSlBaeUEyUVYvb3UyeGpRMi9kaW9uZjVPZ2VSR3V1N3QwMzM3L21S?=
- =?utf-8?B?OVhGN3BCajI4cTRMYnFiRzBMNUpaUzYrUEZDaXdsb0U3MUFyYU5wSGJ3UlB3?=
- =?utf-8?B?ZTZtajQ1TUNyT0xMa1NTenNPRDNFN1djSk9JbkRUVXFmUGhMVzRxNTB4enlv?=
- =?utf-8?B?cGw0VERBOEU4WUZTcFZnWEVvR1FkUUloM3pwYWVEZVhWbko4UjlvUzhEWFhX?=
- =?utf-8?B?WnFXU21qQXhTUEZiWVhnV3FRTituemJlWVo2Qmt6WWJpdHErZ2RvcjROUkpF?=
- =?utf-8?B?aXVSSERid0dUSmhWS3h2ZW81RFkwdzFGenFaWlM5K1NyM3ZPV0R1RDdQRFlV?=
- =?utf-8?B?UENRdzJWZHFSclFrNjFVdWxSZk5QNDdjVHdKTGRXbXZGZFhxOUFZUCs1UUND?=
- =?utf-8?B?Um8zNXdQdGo0UTJEVGJMZW9sRG0rOFJ2STFmQWpMc3NlTHEwdktnRGNMUm5j?=
- =?utf-8?B?dGthNzI2c1hQVDdNd293S0tLOVFkSFYxODN1Rk1LVHpBeWJrblFheml0REJV?=
- =?utf-8?B?Vm9JZS9TdlVUcklKYVFOaTFRTjVUZ3JnMmNSbUNLZDR2REQxSmlEZ283dGMr?=
- =?utf-8?B?L0JvVGZXRjNYeGRlMTg0ODRpak15NzVadFhHOWxNNHMrMFlsc1RCYlFIRUM5?=
- =?utf-8?B?Q0VmSDc0NzBTVmxkcWZOWVkrZzBrcmhlUGxIaEdYdHNQQlZUTnNVSlBvS0ha?=
- =?utf-8?B?SDBzZFVGbjNCbmdZUE9ZYTZoTnZ5SklQNG9NU3VkKzdORVN0cHEwaGo0bWlm?=
- =?utf-8?B?UGtRVTUza3Rxd0h4OG1rRExURzlBU0hWRFh2dW5MaldudnVKWERYTjFsUW4w?=
- =?utf-8?B?NlZOeS9TRkhrUlBDWEU0TnRpUTJxekk0QkF5WEJ3RzZEN0luMmlhemRXR1du?=
- =?utf-8?B?ZGh5ek95bmN3Um4wU0VFQW1BNWtEenJzZmUrZDkzZFdBWmc5VWoxTHJXN0x5?=
- =?utf-8?B?RnYxRkJwbGMyTkMxTy9YVUNzck51bWYxT3ZmZitKQ1ppaEUyYTR1WVhGL3FT?=
- =?utf-8?B?M24wa2tlcVA1ZnZiNlVvMnRGK2g2QlRHai9qcDlSeTZkSkdaaEhIM3VpdDZ3?=
- =?utf-8?B?a0FYeHRPbk14TEFOcHBFMjByRXQ1WllYN0c2TTZ5amhYT0JzNU9pZmVtMDBZ?=
- =?utf-8?B?WXFOV1k1WU1CL25aR0xveDdhWXg0d09uNFFPNmdTeFl0ZzdyaERFSnRnd3Jp?=
- =?utf-8?B?ZDluSEFHdFBjVi9MRG9scDF6MUNNdDBrdCtlRHRQS1IvUi84TU1rLy9ZS1hR?=
- =?utf-8?B?b04wTXRUaURBSXZqdlpmVGlXcnVPejlqaFNiQkJ4SXJBSjFwM0JvMFJNSnVM?=
- =?utf-8?B?a3RPRW5DUHF2NE1vSUllalJoZnVPakF1RHl5dittUzFWM09YOThieDNQVEp5?=
- =?utf-8?B?ckRJZjcySVRveVF0TVArMVV1RUwwYm8rdytTR09qMEczOUVVU3RxZHE3a29t?=
- =?utf-8?B?anBMdTg2MUVYbHFDVGVTM1phalU0WWZOdEFNMkNLV3grMlRTbFd5Vmd4bTVF?=
- =?utf-8?B?UWhuRU9BQ3lzZFI5eFpERzM3RDVnWm4ydnd1eEViTVpQY3VPNG5hMEt4eUNG?=
- =?utf-8?B?ZWJmV2NsRERsQVpKeWgyMHVWMWNEY3kxM1BheGtBcHdBSXlJelQ1elJRVGtH?=
- =?utf-8?B?MWIyRkUvWjJtYXR0Rll2WHpXUFdzSndRRmExT2hoTUdDbUdDbGpTMzVzNUs2?=
- =?utf-8?Q?rhjQEB1fkO3GhElg=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7184bbd-8828-4c6b-3e52-08df509e6510
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:02:14.1364
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Qjk3HVEitFUdVE9K81sX+OPDfWHf5XltEJzqQpULIpMSL+PKmoccy0Fv6BQSJzjSCGPL1i2UXbnEp6MISk65TV8Xp9BTkeyieWF1MA1H0Ew=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT5PR01MB10882
+References: <20261202031533.1665444-1-ericcurtin17@gmail.com> <20261202031533.1665444-7-ericcurtin17@gmail.com>
+In-Reply-To: <20261202031533.1665444-7-ericcurtin17@gmail.com>
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Date: Thu, 3 Dec 2026 03:02:12 +0900
+X-Gm-Features: Aa3M54ooV4BcrxbM1Kg9KC5eMK31mbexizIGZlCZ7P3i1aaldraQSkKuASkOGDg
+Message-ID: <CAKFNMokNiowLHgz-P01vteozchuOiwqUpAUth0x5O4Q1H8H4OA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 06/22] nilfs2: Test PAGE_SIZE at run time in the
+ rec_len conversions
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, linux-nilfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Juri,
-
-On 2026-12-02 15:55, Juri Lelli wrote:
-[...]
-> The fixes first; neither is new with this series.
+On Wed, Dec 2, 2026 at 12:15=E2=80=AFPM Eric Curtin wrote:
 >
-> 1. check_dl_overrun() clears dl_overrun with a plain store, without the
-> rq lock.
-[...]
-> Clearing it under
-> task_rq_lock() should do (siglock -> pi_lock -> rq lock is already a
-> valid order, from signal_wake_up_state()).
+> From: Eric Curtin <eric.curtin@docker.com>
+>
+> With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
+> constant, so it cannot be used in #if.
+>
+> Replace the #if (PAGE_SIZE >=3D 65536) blocks in nilfs_rec_len_from_disk(=
+)
+> and nilfs_rec_len_to_disk() with ordinary C conditions. The compiler
+> still removes the dead code when PAGE_SIZE is constant.
+>
+> No functional change for compile-time page sizes.
+>
+> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+> ---
+>  fs/nilfs2/dir.c | 14 ++++++--------
+>  1 file changed, 6 insertions(+), 8 deletions(-)
+>
+> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
+> index 7686ca9228fc..afc05387f946 100644
+> --- a/fs/nilfs2/dir.c
+> +++ b/fs/nilfs2/dir.c
+> @@ -38,21 +38,19 @@ static inline unsigned int nilfs_rec_len_from_disk(__=
+le16 dlen)
+>  {
+>         unsigned int len =3D le16_to_cpu(dlen);
+>
+> -#if (PAGE_SIZE >=3D 65536)
+> -       if (len =3D=3D NILFS_MAX_REC_LEN)
+> +       if (PAGE_SIZE >=3D 65536 && len =3D=3D NILFS_MAX_REC_LEN)
+>                 return 1 << 16;
+> -#endif
+>         return len;
+>  }
+>
+>  static inline __le16 nilfs_rec_len_to_disk(unsigned int len)
+>  {
+> -#if (PAGE_SIZE >=3D 65536)
+> -       if (len =3D=3D (1 << 16))
+> -               return cpu_to_le16(NILFS_MAX_REC_LEN);
+> +       if (PAGE_SIZE >=3D 65536) {
+> +               if (len =3D=3D (1 << 16))
+> +                       return cpu_to_le16(NILFS_MAX_REC_LEN);
+>
+> -       BUG_ON(len > (1 << 16));
+> -#endif
+> +               BUG_ON(len > (1 << 16));
+> +       }
+>         return cpu_to_le16(len);
+>  }
+>
 
-Agreed. The planned next version will have it as a new patch, right
-after patch 4. check_dl_overrun() will call a new helper,
-dl_task_clear_overrun(), which clears the flag under task_rq_lock().
+Looks good to me.
 
-> This is also the reason dl_inactive_pending is a bool at the end of
-> the struct (8 bytes more per task at this point of the series)? With
-> dl_overrun fixed, it can be a bit like the others.
+Since linux-fsdevel is not copied on this individual patch, do you
+expect us to pick it up through the nilfs2 tree rather than merging it
+together with the rest of the series?
+Either way, feel free to add:
 
-Yes, that was the reason. With your approach below, the planned next
-version will not need dl_inactive_pending at all.
-
-> 2. sched_dl_overflow() admits a task coming back to SCHED_DEADLINE
-> before its 0-lag time with old_bw = 0:
-[...]
-> Discounting it when the timer is active (and, after your patch 6, when
-> the recorded root domain is this dl_b) would make the two consistent,
-> and would also close the window where patch 6 counts both.
-
-Agreed. It will be the second new patch. A new case of patch 30,
-params_return_full, tests it. In a partition with no room for two tasks
-of 60%, a task of 60% leaves the class and comes back before its 0-lag
-time. Without the fix, the return gets EBUSY.
-
-From patch 6 on, a departed task records the CPU whose root domain
-counts its old bandwidth. The old bandwidth will be discounted only if
-the task comes back in that root domain. sched_dl_overflow() will then
-swap the old and the new bandwidth in one lock section. If the task
-comes back in another root domain, the old bandwidth is still removed
-in a second lock section. The cover letter will list that as a known
-limit.
-
-> Could you add these two as separate patches ahead of this one (or I can
-> send them, if you prefer)?
-
-I will add them, with your Reported-by.
-
-> Now the approach. IIUC, the only thing a returning constrained task
-> needs is its deadline.
-[...]
-> So, what about keeping the release at the 0-lag time as it is now, and,
-> for constrained tasks only, clearing the runtime but keeping the
-> deadline when we release?
-
-Yes, this works, and the planned next version will do this. The rule
-will be a new helper, dl_release_params(), called in the two release
-paths. The timer restart and dl_inactive_pending will be gone. The
-patch will add about 30 lines, more than half of them a comment.
-
-reenter_asleep_late_in_gap runs the example of the changelog of this
-patch. The task wakes up at 155ms, after its deadline and before its
-next period. If dl_release_params() also clears the deadline, the case
-fails in 3 of 3 runs: the task runs right after its wakeup. With the
-deadline kept, it passes in 3 of 3 runs.
-
-Two details:
-- "Record the start of the period" (patch 28) adds a field,
-  period_start. Patch 29 computes the next period from it. So
-  dl_release_params() will keep period_start with the deadline.
-- Your sketch leaves a runtime of 0. A task that comes back before its
-  deadline with no runtime left is not throttled at once. It runs
-  until the next tick, and pays that back at its next replenishment.
-  "Keep the debt of a task across a change of parameters" (patch 29)
-  makes enqueue_dl_entity() throttle it at once.
-
-There are two costs, which the cover letter will list:
-- A constrained task that leaves with much runtime left can reach its
-  0-lag time before its deadline. If it comes back between the two, it
-  has no runtime left until its next period. Had it stayed in the
-  class, it could have used that runtime until its deadline.
-- A priority inheritance boost of a departed task replaces the deadline
-  it kept, and the deboost clears it. If the task then comes back
-  before its next period, it starts a new period at once. The priority
-  inheritance series will handle this case.
-
-One question. The inactive timer can be armed in one period. Its
-handler can then wait for the rq lock while the task runs a new period.
-If the task leaves the class then, task_non_contending() releases the
-bandwidth at once, as on v7.4-rc2. This is before the 0-lag time of the
-new period. The root domain can then admit another task into that
-bandwidth too early. The task itself keeps its deadline, so it gains no
-runtime. v13 closed this window with the timer restart. Is this window
-fine with you, or should the planned next version close it?
-
-> If you see something that breaks with it, I'd still
-> suggest splitting the current version: the bail in inactive_task_timer()
-> for a task back in the class looks like a standalone fix (exit race,
-> already on v7.4-rc2), then dl_inactive_pending on its own, then the
-> rule. Reading the state once in task_non_contending() (it is read up to
-> four times now) would also help.
-
-The bail will be a patch of its own, after the two fixes above. As you
-say, it fixes a race of v7.4-rc2. A task can wake up and die while the
-handler waits for the rq lock. Its last dequeue then leaves its
-bandwidth in running_bw and this_bw. The changelog will have the
-sequence as a diagram.
-
-With the rework, task_non_contending() reads the task state twice, as
-on v7.4-rc2. Patch 6 adds a third read, for a dying task.
-
-The full test suite passes on the reworked series.
+Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
 
 Thanks,
-
-Mathieu
-
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+Ryusuke Konishi
