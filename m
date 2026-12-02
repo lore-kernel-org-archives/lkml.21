@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236517;
-	b=YyC27p0xOh1uf8Ag/azbXqHAxx4gCLTtf8hGLDfeciL1hYW0RCUAxIFTI711cgqWG8r+
-	 YMrgKQgVMRD7s1yXEMFLjs2S84Yccj4fWEvlUWu1TLZEs39YJqptl+dSUsLlBrK9KbK/z
-	 xGd3n9HRGK95kzKbU6459TTU2ezUy5ISRANQ2S+kQqIkf+OXb72unAaYj7GgcSg6vSHzo
-	 UKEUJTJZ7wBXZIeYv5dPxC4H2zA9J0yQ5FaRcPITEfwANzI/lVkxT+eOnoTrHF4mchIi9
-	 TAyVIef5q2wAaxq/azzTNYbEqBaQ+ENC9DlpP+2rxxvB4V6/c0zVvNCtFMmTllA4Dfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236517;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=;
-	b=OZE5+F+wGg/D3yPYCiawzwON2GCZfz9eP/9hVk4YsmZ4mJK97mGpXKaWNi0tZ6CLJ8fs
-	 9rGqOrLhrJw3Q06BsVRKR4DaDie5ACDzQFgltLw8TBWD++m3wzTL47S0x/wg+Rf0L17dn
-	 E0cf6twopXhTmu13qfMZFUe/896bv2oQPhYCQ+leb3WdNy0Vqv0gZGdQOnLKrIpy6HCH5
-	 khoMsUlLrEMiotpzS0E9116IvPA94U8Y0ntShNV+kiG4x9NH3N5vAR4CmrfIZVlYo0fK9
-	 ETBJqwc8PcVOSmmipP6CDAtDLdmkcd3wodK1vjyxrL8CMGh24ugPd55y6HrDbJSCIlQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236519;
+	b=RzTyWgenF5frfVGJf1vxLtdFM+dOcznP4zc7x7LhbN+enArIkgHVTlGzZqz1ohN/5dR0
+	 IV1bDB+AR4qz8iCnOSZAMP8KtDE1r5Jc8E/QAirOpItI/ouxaF/3+4EXzBU0u2TFfo/39
+	 WXzEvxngjiXBLkQq04TV58xzKL65nyufErWlvHdhjUpNzU74hCd20IT+qSMGjzh4tsT4u
+	 Rmpi1eE3EmEoWDZp4UQmJuKEda4H7A3u4B348fsdi7iCICm3vbrtNJ8uWsncGcu8WXl1S
+	 VKdlQhSvKTyZFY+hS859IHYi4qhHeTroSK2wacaq/nPeeVvJWQNQODywOxMpZRYSdrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=91pjP4rjbGeozwE/DS1KUeHl+lqNnph6RP4r5q7VlyQ=;
+	b=wRdoSz1kY1uH5W/1IKv8SzXGg4UQI1wcpQAl8avDMZ/SL4RcxAGHT5VXFVLXwx30JEJZ
+	 a3GoGBqDSiIs2FzmkRXeshLBUkKQs5JqdZm1BG9RWiCRcJ7i/kkdOlidevcWlkgYnt5ee
+	 gqnOL8q7TNxnm93G7hv7zkxGsDlepPnhbMHO19gupchMQPauBeMH1XYmJUZwyj24bh+ea
+	 KgiogDMBwRyyrxdxCb9HVdFCEecRWkuCP1C1F655zZkBk6qCghmQ7tau6nzMJVwY9leQF
+	 xIqdy4EAZp1WQ3rSl0shllqylQN9Se9MiAXhH+2dphKQsgT6cUOxtNhwIVzFU1l6srA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kXBlsIdA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95E606A6A2;
-	Wed,  2 Dec 2026 18:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D95E606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D708606A6B4
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D708606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW
-Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 858F2140461;
-	Wed,  2 Dec 2026 18:35:13 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id CEB3E20027;
-	Wed,  2 Dec 2026 18:35:11 +0000 (UTC)
-Date: Wed, 2 Dec 2026 13:35:10 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with
- backup autoremove
-Message-ID: <20261202133510.4005dcf9@gandalf.local.home>
-In-Reply-To: <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
-	<179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kXBlsIdA
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55c7445cf85so12381cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:35:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796236517; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aZhJb3MsT9BRqie5NY6zh7dE5hJCOQEPJDfFAUsqtm1aNampSzOR3Wsi6VVSGFtLJ8
+         rJJSfKLaNyuBlH9GZPjc5JymsIcMhRLrcmtMU+WSq3D3L4PTzmIIoDIN5yUf1lw9B5ma
+         2bVdu/MG22HRVYVVJfTutiXvwOCAykbrZQh6QUu6UsaJub3Hd7eQEUMGYWZeX629Sal3
+         YFXtgP/l9h2Z3mFLTU+AGn6U0RVDUc7pVKv3AdydIDIxhTXWAggqUiLjrOdhB0pvqemj
+         08SYowyNDjGSKzem40FS3hWZiBBQecGZf2lmHh6hMVd2rxIu9nsGCWJJpFEQtpeftPcB
+         F8yQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=91pjP4rjbGeozwE/DS1KUeHl+lqNnph6RP4r5q7VlyQ=;
+        fh=p0HcGDboLN97Rdjlh6q5EYyJsmpUkn8O5ZhSCb17Kl4=;
+        b=bh3s0u0liS+ajNCctVB2WroJ/GUWOqMcGBzGCtSFDFg/Y/HeSqK0KV+pwC2bmb6jE8
+         ybdBWW6EK2679zVvg+GlrSq1fB+OGC5zdjRRVOrv5jdU1FNz6Dypc5P5hoz4O93Ay6FY
+         +zF+zsvHqCuC3s6dpTLFP2MgGENpKdHBQUbmKVfXWHJuzwoVkr2JEpnUsb5nC7y3glM4
+         HZ0/OH7kZ31qg4xwXKbQf3slU3ORV/0vQ6FROcEhhk57/sl72W0Zs4rXhPbV8DPkEhxd
+         oPdFhkoFxc2BNI/HfX/Vo++v4Fr/h/MYUs59By69FnhNnEl00690rXwDlLjbWF0eyFpT
+         RG+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796236517; x=1796841317; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=91pjP4rjbGeozwE/DS1KUeHl+lqNnph6RP4r5q7VlyQ=;
+        b=kXBlsIdArSNp6wTqxBa1nAprm3Pa5nhTH01yPLFwb2C0l+C51KwP3lLBhCoixh/nMh
+         PAEquKjAVqDXRBmiWmxcQ3IuceYTfS5Nbeg0u65pOoRrk4+pzEUT8vPiHLGfXl4pqVNo
+         pCavlPjGUa43p2rn4Gw7nk4my3Kbhs/09lMN6SQDJKn3ppGry6x6ku1w7eLudRrCLosR
+         QF1JVnlpGqTI+dyHRojEGUMawd/sq2Zq9eWb+eZQthlQleLEmSdrlKmHgpBuj9Y3Lbtg
+         eZlGHaNpHj+tKGXm9u7KM1V00ZvJSzgVEm4kidLik45ZCEpIcdS3cuGoTxQJsyZKnRae
+         nrcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796236517; x=1796841317;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=91pjP4rjbGeozwE/DS1KUeHl+lqNnph6RP4r5q7VlyQ=;
+        b=B+RpTp0FQ4kHyP5+pAg8eOVzs6QTOsAFBW3p7DQfKLvjhBLucYCpVTS9Z+hCJ9F3tL
+         nxiZ5dhAUYpRCwe3mu67nGiYqBL0PD2h+ZgPipa9Xg3kmx0XxM3O3EvSTpcnV96YsiaK
+         Ckx3gP0DgENYwJNczbT7MgIYXzTal9XI+0Qy6qthwLsTNMbnvGUQMOYPUnO5DjDqBfjc
+         vwZ1b7hhbd0pebQV9b30ohSnLA/VDDHIQlkX3tfe4emOguuKp/U1I0gIfwf6xVUvo7UQ
+         ITnQHQEW3MizNVyLmk3htz6VBSBlqJC6SQY6t8kGcTtPp3mO64QhjF7vcgUrbWtHLWLa
+         jutw==
+X-Forwarded-Encrypted: i=1; AL+hErEHiHzpzhLGLEV/BJPfE9JKOV5QiNz+BX9gQWfHaLQVshSAlq1VUn6ONDswhxoyfAynWaEntgNSxaOq/+Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z862/pQrq7sJP3dSvhZyIeSfSDnr+/86GTF1p0thmfJAS7lApUE
+	uk3BbNMv/bKCKoXdczfW9cxqK/I3miZNxg7odmhNWyknsTGIJ/YcxBdG11FWbdyGLt3jXP1Ns5f
+	ozGMQznWZUuAieFDAzJnoyRYIdVwNoTAcbe9lNTt2
+X-Gm-Gg: AZFdTZd4hl4zD3GQtK4P1S0B8b6tiCKmxFU7jNj1tQQkBPK1nfm1mCQYvzoxhKdF/jE
+	k/8vMOxqQYcSFfrh1Mc7k+rYyF6PToEZAV1V/eo0oDfdZZi1bzt5vfJo5FL3sHHgK8yAFwLubYJ
+	P7Mvt/j/G+ehysAANdIq82l/3CEifL4jSY3HwdEzBsEuS214N0p7w9c6B75GKGXm//jBEHiB8YA
+	lXpwvDE2oc8PMaH3EgEkpYzZVP1sPi7WgoRB8aa4Pl24FfTbg6bDdA0yjmw0lHRz0UugB0PEQlb
+	6ZFw71PYG+sE9GFiyCtiZz+yqqb/PNoJU7H86o+R4hsX29sAw2pAReXdT2LxpRrtWw9Ux2esLwz
+	nMGLR/quOwWejF7C6zYsOqvbZHz64h29MZuugWYAZYEWDfftk5vOiVNJkQ6BA4qZwGYE=
+X-Received: by 2002:a05:622a:4d0e:b0:536:3ee4:81cd with SMTP id
+ d75a77b69052e-55e26f09717mr40161cf.4.1796236516854; Wed, 02 Dec 2026 10:35:16
+ -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,312 +104,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: CEB3E20027
-X-Stat-Signature: 4g546ycf4j9kddihisqeeytqqgemqm98
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX197Qd5fgYuY514ia/aLnYQQ/QaIg24yhug=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=; b=p9e8QXFWUHIWCOfvgjFa0kzI2vPQ/tNVk73kn/oDOhRWLyqthzYkyz/h31tB3jqFlXA/sqmJLqV8yewv6W1mtjbBZV3dy8LpxfPSr8qVT2hccWn0LaQ6pYx7gYAmSxUnqDmSt2CcY6b2+8M+8rXz1x08Kl3IuVIzVcKZZCYFfNI=
-X-HE-Tag: 1796236511-724434
-X-HE-Meta: U2FsdGVkX1/qTUzM8nZbILtkwSHqmEKNQmgZawZv+iJ2lC8vlxj31wqwvzVCO5nR/VgL72oEIWjsfpst8PFGP8RaHkElG7+nUiR4pM59FT26GxZZQzVSYC9PIzvkpVtTmN8TP1qzZkDzKqIbx0gJIYvpilNmQ5LHEDtFkujpfkJeyObtVlkVnjnxqnHgyQJ23MZ3LHGMa7UM2bTvLveb3axJruqNpk6cNsD0psUwN8GtnL4HAxDrH5aniyIjynxE6/D60gcbnczjP0MddmiOeRcZgaZUuCk4FAWRih1KzgniMoI+l7ulezdxx7g9r9ahTJuyxcQK7vMXvw0WFg4ieLBNET+KX5vK
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <254fb7a2a935c44c62654f3eaefbbc73e23b455b.1795589380.git.irogers@google.com> <20261202141307.GL2883950@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261202141307.GL2883950@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 2 Dec 2026 10:35:04 -0800
+X-Gm-Features: Aa3M54qOOxTGFII9PaUM4kNWCP9WCyXZ5hNuwC3hvhD2WICpKArdIhWtuSPyuas
+Message-ID: <CAP-5=fW6L6X7M8r7qX+itSgrf1Z=7D-p6e1Myxn3Dkr-Fs5V6Q@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] perf test: Add filtered event enabled time tests
+ to event-times
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Andi Kleen <ak@linux.intel.com>, Dapeng Mi <dapeng1.mi@linux.intel.com>, 
+	Kan Liang <kan.liang@linux.intel.com>, Thomas Falcon <thomas.falcon@intel.com>, 
+	Stephane Eranian <eranian@google.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu,  3 Dec 2026 00:05:42 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Wed, Dec 2, 2026 at 6:13=E2=80=AFAM Peter Zijlstra <peterz@infradead.org=
+> wrote:
+>
+> On Tue, Nov 24, 2026 at 10:52:29PM -0800, Ian Rogers wrote:
+> > Extend the "Event times" test suite (tools/perf/tests/event-times.c)
+> > with subtests verifying that filtered-out events stay in
+> > PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
+> >
+> > - Task and CPU filtered event times: open a cpu-clock event targeting
+> >   both the current thread and one CPU, verifying zero enabled/running
+> >   time when enabled on a non-matching CPU (including the mmap userpage)=
+,
+> >   matching enabled and running times on the target CPU, zero time
+> >   accrued after migrating away, and matching times across fork()
+> >   inheritance.
+> > - Hybrid PMU filtered event times: on systems with multiple core PMUs
+> >   (including >2 core types), iterate all core PMUs and verify per-task
+> >   core PMU events accrue zero enabled time while running on CPUs
+> >   belonging to any other core PMU.
+> > - Multiplexed and group filtered event times: iterate core PMUs and
+> >   verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
+> >   (including siblings promoted to group leader on leader close)
+> >   transition back to PERF_EVENT_STATE_ON on context switch and accrue
+> >   zero enabled time after migrating to a filtered-out CPU.
+> >
+> > Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
+> > affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
+> > affinity__has_cpu(), and returning an error status from affinity__set()=
+.
+> >
+> > Signed-off-by: Ian Rogers <irogers@google.com>
+> > ---
+> > v3:
+> >   - Try PERF_TYPE_HARDWARE with PERF_COUNT_HW_CPU_CYCLES first on
+> >     non-hybrid systems (perf_pmus__num_core_pmus() <=3D 1) in
+> >     open_core_pmu_event() before falling back to raw PMU configs, as
+> >     spotted by Sashiko on v2:
+> >     https://lore.kernel.org/linux-perf-users/c41f98313862f6545863598dcd=
+e871cfb80aba59.1795582691.git.irogers@google.com/
+> >   - Loop over candidate configs in open_core_pmu_event() and iterate al=
+l
+> >     core PMUs via perf_pmus__scan_core() in the hybrid and multiplexing
+> >     subtests to support hybrid machines with >2 CPU types.
+>
+> Can the perf build system please also mention the various NO_foo flags
+> along with the libs it wants that I'm not going to install?
+>
+> I always have to grep for a minute before I can build a new perf :/
+>
+> Build command of the day ended up being:
+>
+>   make NO_SLANG=3D1 NO_BPF=3D1 NO_PYTHON_MODULE=3D1 NO_JEVENTS=3D1
 
-> Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> ---
->  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
->  1 file changed, 51 insertions(+), 27 deletions(-)
-> 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index 5914b970b34e..f4aa6c06ee8a 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
->  	tr->ring_buffer_expanded = true;
->  }
->  
-> +static int __trace_array_destroy(struct trace_array *this_tr,
-> +				 bool from_autoremove);
-> +
->  static void trace_array_autoremove(struct work_struct *work)
->  {
->  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
->  
-> -	trace_array_destroy(tr);
-> +	__trace_array_destroy(tr, true);
->  }
->  
->  static struct workqueue_struct *autoremove_wq;
-> @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
->  	}
->  }
->  
-> -static void trace_array_cancel_autoremove(struct trace_array *tr)
-> -{
-> -	/*
-> -	 * Since this can be called inside trace_array_autoremove(),
-> -	 * it has to avoid deadlock of the workqueue.
-> -	 */
-> -	if (work_pending(&tr->autoremove_work))
-> -		cancel_work_sync(&tr->autoremove_work);
-> -}
-> -
->  static void trace_array_init_autoremove(struct trace_array *tr)
->  {
->  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-> @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
->  			set_tracer_flag(tr, 1ULL << i, 0);
->  	}
->  
-> -	trace_array_cancel_autoremove(tr);
->  	tracing_set_nop(tr);
->  	clear_ftrace_function_probes(tr);
->  	event_trace_del_tracer(tr);
-> @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
->  	return 0;
->  }
->  
-> -int trace_array_destroy(struct trace_array *this_tr)
-> +static int __trace_array_destroy(struct trace_array *this_tr,
-> +				 bool from_autoremove)
+Sure, I'll put together a patch for tools/perf/Makefile.config so the
+missing-library warnings/errors also mention the corresponding NO_* /
+BUILD_* flags (they're documented at the top of Makefile.perf, but
+having them right in the message avoids grepping).
 
-Nit, but do not do the line break here. Without it, it's only 84
-characters. We live in the 21st century now and we can have lines up to 100
-characters.
+As a quick note: NO_SLANG, NO_PYTHON_MODULE (when Python/Python.h is
+missing), and NO_LIBBPF / BUILD_BPF_SKEL=3D0 (there isn't actually a
+NO_BPF flag) are supposed to auto-disable with a warning rather than
+failing the build =E2=80=94 only NO_LIBELF=3D1, NO_LIBTRACEEVENT=3D1, NO_JE=
+VENTS=3D1
+(missing/old Python), and Python < 3.9 for NO_PYTHON_MODULE=3D1 should be
+hard errors. If any of those actually failed the build rather than just
+warning, let me know which error you hit so I can fix the auto-detection
+too.
 
-
->  {
->  	struct trace_array *tr;
-> +	bool wait_autoremove = false;
-> +	int ret = -ENODEV;
->  
->  	if (!this_tr)
->  		return -EINVAL;
->  
-> -	guard(mutex)(&event_mutex);
-> -	guard(mutex)(&trace_types_lock);
-> -
-> +	scoped_guard(mutex, &event_mutex) {
-> +		scoped_guard(mutex, &trace_types_lock) {
-
-If you have two locks with the same scope, please only use one scoped_guard().
-
-	scoped_guard(mutex, &event_mutex) {
-		guard(mutex)(&trace_types_lock);
-
-It does the same thing without the extra indentation.
-
-
-> +			/* Making sure trace array exists before destroying it. */
-> +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> +				if (tr != this_tr)
-> +					continue;
-> +				if (!from_autoremove && tr->autoremove_queued)
-> +					wait_autoremove = true;
-> +				else
-> +					ret = __remove_instance(tr);
-> +				break;
-> +			}
-> +		}
-> +	}
->  
-> -	/* Making sure trace array exists before destroying it. */
-> -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> -		if (tr == this_tr)
-> -			return __remove_instance(tr);
-> +	if (wait_autoremove) {
-> +		/*
-> +		 * Wait outside event_mutex and trace_types_lock for
-> +		 * trace_array_autoremove() to finish destroying this instance.
-> +		 */
-> +		flush_workqueue(autoremove_wq);
->  	}
->  
-> -	return -ENODEV;
-> +	return ret;
-> +}
-> +
-> +int trace_array_destroy(struct trace_array *this_tr)
-> +{
-> +	return __trace_array_destroy(this_tr, false);
->  }
->  EXPORT_SYMBOL_GPL(trace_array_destroy);
->  
->  static int instance_rmdir(const char *name)
->  {
->  	struct trace_array *tr;
-> +	bool wait_autoremove = false;
-> +	int ret = -ENODEV;
->  
-> -	guard(mutex)(&event_mutex);
-> -	guard(mutex)(&trace_types_lock);
-> +	scoped_guard(mutex, &event_mutex) {
-> +		scoped_guard(mutex, &trace_types_lock) {
-
-Same here.
-
-
-> +			tr = trace_array_find(name);
-> +			if (!tr)
-> +				return -ENODEV;
->  
-> -	tr = trace_array_find(name);
-> -	if (!tr)
-> -		return -ENODEV;
-> +			if (tr->autoremove_queued)
-> +				wait_autoremove = true;
-> +			else
-> +				ret = __remove_instance(tr);
-> +		}
-> +	}
->  
-> -	return __remove_instance(tr);
-> +	if (wait_autoremove)
-> +		flush_workqueue(autoremove_wq);
-> +
-> +	return ret;
->  }
->  
->  static __init void create_trace_instances(struct dentry *d_tracer)
-
-Actually, instead of duplicating the logic, consolidate it to something
-like this. Not tested nor compiled, but I created this on top of this
-patch, so you can fold it into this commit.
-
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 842efb5efd22..35ee03a97617 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
- 	tr->ring_buffer_expanded = true;
- }
- 
--static int __trace_array_destroy(struct trace_array *this_tr,
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
- 				 bool from_autoremove);
- 
- static void trace_array_autoremove(struct work_struct *work)
- {
- 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
- 
--	__trace_array_destroy(tr, true);
-+	__trace_array_destroy(tr, NULL, true);
- }
- 
- static struct workqueue_struct *autoremove_wq;
-@@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
- 	return 0;
- }
- 
--static int __trace_array_destroy(struct trace_array *this_tr,
--				 bool from_autoremove)
-+static int try_remove_instance(struct trace_array *this_tr, const char *name,
-+			       bool from_autoremove)
- {
- 	struct trace_array *tr;
--	bool wait_autoremove = false;
--	int ret = -ENODEV;
- 
--	if (!this_tr)
--		return -EINVAL;
-+	/* Making sure trace array exists before destroying it. */
-+	guard(mutex)(&event_mutex);
-+	guard(mutex)(&trace_types_lock);
- 
--	scoped_guard(mutex, &event_mutex) {
--		scoped_guard(mutex, &trace_types_lock) {
--			/* Making sure trace array exists before destroying it. */
--			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
--				if (tr != this_tr)
--					continue;
--				if (!from_autoremove && tr->autoremove_queued)
--					wait_autoremove = true;
--				else
--					ret = __remove_instance(tr);
-+	if (name) {
-+		tr = trace_array_find(name);
-+		if (!tr)
-+			return -ENODEV;
-+	} else {
-+
-+		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-+			if (tr == this_tr)
- 				break;
--			}
- 		}
-+		if (tr != this_tr)
-+			return -ENODEV;
- 	}
- 
--	if (wait_autoremove) {
--		/*
--		 * Wait outside event_mutex and trace_types_lock for
--		 * trace_array_autoremove() to finish destroying this instance.
--		 */
--		flush_workqueue(autoremove_wq);
--	}
-+	if (!tr->autoremove_queued || from_autoremove)
-+		return __remove_instance(tr);
- 
--	return ret;
-+	/* Return positive to flush autoremove work queue */
-+	return 1;
-+}
-+
-+static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-+				 bool from_autoremove)
-+{
-+	struct trace_array *tr;
-+	int ret;
-+
-+	if (!this_tr && !name)
-+		return -EINVAL;
-+
-+	ret = try_remove_instance(this_tr, name, from_autoremove);
-+	if (ret <= 0)
-+		return ret;
-+
-+	flush_workqueue(autoremove_wq);
-+
-+	return 0;
- }
- 
- int trace_array_destroy(struct trace_array *this_tr)
- {
--	return __trace_array_destroy(this_tr, false);
-+	return __trace_array_destroy(this_tr, NULL, false);
- }
- EXPORT_SYMBOL_GPL(trace_array_destroy);
- 
- static int instance_rmdir(const char *name)
- {
--	struct trace_array *tr;
--	bool wait_autoremove = false;
--	int ret = -ENODEV;
--
--	scoped_guard(mutex, &event_mutex) {
--		scoped_guard(mutex, &trace_types_lock) {
--			tr = trace_array_find(name);
--			if (!tr)
--				return -ENODEV;
--
--			if (tr->autoremove_queued)
--				wait_autoremove = true;
--			else
--				ret = __remove_instance(tr);
--		}
--	}
--
--	if (wait_autoremove)
--		flush_workqueue(autoremove_wq);
--
--	return ret;
-+	return __trace_array_destroy(NULL, name, false);
- }
- 
- static __init void create_trace_instances(struct dentry *d_tracer)
+Thanks,
+Ian
