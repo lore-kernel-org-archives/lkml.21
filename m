@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195869;
-	b=cP6AILlJQZwKNv7lAdpruMVIpOMvJbUrCtCMNDHwf6AmL03KAKA9xCLmj1VRwZfG2F34
-	 k/KRuKwMYlRiANv13s98usfNdC8NyJcHK5/K0YltecvxKyIjt0/coHQOKmxj4MrDak8+I
-	 t1Su39lM9HAkN27bpllK5Bmkn5TPBAghuSWna3vTj+G8gq78Bct4eLgr/LaUFxEHXlGdH
-	 D4c4kqEhYc+V3cymf0nN9Fg759crvGrVkK9pBiTdhy7pSpvJy9PjXvgmuVWCGomJgFZXs
-	 QpI5C+FK3haqZlS+wIsNx8MFFeGvRypgWVaf4yEMhN+YsYKYBMZttW90h9gKdJA6A5A==
+	t=1796195892;
+	b=CL+ZLpVRi3SdlcxoNsqkRORWbSvICTh9irBffbOFQbrr3OX8ivkb+YEvtEppLUSQ2GYC
+	 RPWDHDD8P47vDcv55gH2Xzd+Vyk7AU7WkScKeEegYThgUsfyph28LG6zwLWo6429TIoQd
+	 2mGKqIBy79ZbwrOEWTMCGEpWpngdekE7kyIkHq2ZDPYGuDlAHOVp5s/DKaIgoUCUAmI3c
+	 bpnPl9JBZu6hYwH3dOs+x07bkszJon5i374v2dzoklsvM8hS/3xyWeiq4CWqPhCwtpgNk
+	 ZzyZDPcjewDpv+oP9nGr76q0zYCVvGK3axXdqRaySBHnKJer1GxxZ/0TRpl4KdoZEDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195869;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jszzPZUHn2tZo2l4mbjWKn8NFq813pi6dHvSuAq+wbI=;
-	b=UTloSZ6JUsuksROyUfd4olWY7ApLvXPcU5VGI+cGdGku6XSWd+ng83EM2JmTKCeSAvF6
-	 aQffkc1jDopgwFnS0b7+Tsoz6Nu6mjfA65Yn7QB79zkPwzg6xADZtaa2WfRLx33WZUvcH
-	 GmXAb/9bm6V47kQ2/jAqMWkGMZnkpjtq66w0AsM3V0d6+5QWWINzP4d4as5e5L7pr5Wg9
-	 +GlhEAgjQjtNzumYRLiaunPfD1NdqRj/V10fV4ixCK3D+OJBZlzWlaH7YinW9otFZXoa+
-	 G/mgJk+g1zoXRZA1PMp1lbv1BvZonIA2XtEkgrnaUlGdiVlKwiq15+jCT/G8DZohDIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195892;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=PAQCnQyGemj3e+gWd4mz3pq8r5fZBDK6TfwrbAMidk8=;
+	b=4c9z4kMYbo+uOkDl3d2QrCEqwfzit9A1+AcvMtY8AzViRu2VzmMDl3jN1oubm1bLZcu9
+	 l4W1B75fjE/fmnQfI6mw1ElrTyPfU/VWA/OzunOreTQ29dOGHZChs0hLv1+UwwCOuICVN
+	 wUvuNdRzmYAwrW5FOM/cpRmaQ/mnlRkrKP2mp/2Qkjk4HBd7b2FdMnG3eCI5lYAibBX3r
+	 ii58f6wSKepGtAVBXpVeJbC/UGbEO5O/iW+c1UElJSaqz0kGEH1KuYOf9P5uY2qibkkFT
+	 UET07Lv++0nTdZPJcXzYyxz12Pyfpox4P+KFKWX3XrWn0JACQBLZSosictLuVkSVH2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=Bb4rc+NY;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=i7zJLMdZ;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eOESy9WV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7D0606A6AE
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7D0606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548DC606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:18:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548DC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=Bb4rc+NY;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=i7zJLMdZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796195866; x=1796800666;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=jszzPZUHn2tZo2l4mbjWKn8NFq813pi6dHvSuAq+wbI=;
-	b=Bb4rc+NYhw3meR2oTSpSDzSSGidZcAHjQIffD7pXfMJidgcbCAegprL64W9GxSuszU250VKvPzgMz
-	 b5IjGBXGQq52bT1nFGVshAJ51wrWmBccUf+YKU+8XiKaIYJB9O3Rg156lxPSlvPkJvuBh3uYcUXiVo
-	 CoVSQWatWuOXjJDUCzhM9PxyVZTdX5kT8uhKUmukG/AWlk5SCuLhqEnceWa0gh7fGokvU6sgAhNeLk
-	 3XG9Wcpn4GSmweyTWaARFnXv25qfifikzOXYboSmtzqRNYx/GDJNAFTVO4EjF7hKPhKKV00/aDlfdy
-	 XE5Zd0jMIGSJMhK/2fgyN5ztpd362UA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796195866; x=1796800666;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=jszzPZUHn2tZo2l4mbjWKn8NFq813pi6dHvSuAq+wbI=;
-	b=i7zJLMdZeEacA2azTichg3PCc0tzJTnggCdLok32y0GUV7GisIlk6nUktowSTx4M2IsA6baq5vY9P
-	 XYbz/7lAQ==
-X-HalOne-ID: 772577a9-ee20-11f1-9998-23805aedcc77
-Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-215.cust.tele2.se [90.129.126.215])
-	by mailrelay4.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id 772577a9-ee20-11f1-9998-23805aedcc77;
-	Wed, 02 Dec 2026 07:17:44 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Jens Axboe <axboe@kernel.dk>,
-	Andreas Hindborg <a.hindborg@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	linux-kernel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-mm@kvack.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>
-Subject: [PATCH v2 2/2] rust: block: add rbrd, a RAM backed block driver
-Date: Wed,  2 Dec 2026 08:17:23 +0100
-Message-ID: <20261202071723.120957-3-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202071723.120957-1-vitaly.wool@konsulko.se>
-References: <20261202071723.120957-1-vitaly.wool@konsulko.se>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eOESy9WV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796195891;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PAQCnQyGemj3e+gWd4mz3pq8r5fZBDK6TfwrbAMidk8=;
+	b=eOESy9WVx/ZgPhCcgXFeCQ2kmk9JBoS4LPxdB2cU5dE1/D9P1GTqFspnJqb9VnI3e6FxCp
+	4JYu0yQ3LRi6hGtZd1pjgqhAwQU6joLW9id72dB9HUQO3F5BQKqhZQAMih1AQJ5CYNQyCX
+	CTMS4EyrNi/nOISq19LgPn5iK/U0DPg=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-31-zwRR6zgSPlqSFBnFYNTXcw-1; Wed,
+ 2 Dec 2026 07:17:13 +0000
+X-MC-Unique: zwRR6zgSPlqSFBnFYNTXcw-1
+X-Mimecast-MFC-AGG-ID: zwRR6zgSPlqSFBnFYNTXcw_1796195831
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D71F91828B2C;
+	Wed,  2 Dec 2026 07:17:10 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B189A18088A5;
+	Wed,  2 Dec 2026 07:17:04 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Grzegorz Nitka <grzegorz.nitka@intel.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Wojciech Drewek <wojciech.drewek@intel.com>,
+	Marcin Szycik <marcin.szycik@linux.intel.com>,
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Alice Michael <alice.michael@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Patryk Holda <patryk.holda@intel.com>,
+	Rinitha S <sx.rinitha@intel.com>,
+	Aaron Ma <aaron.ma@canonical.com>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev session
+Date: Wed,  2 Dec 2026 08:16:39 +0100
+Message-ID: <20261202071642.2527605-4-poros@redhat.com>
+In-Reply-To: <20261202071642.2527605-1-poros@redhat.com>
+References: <20261202071642.2527605-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,792 +102,281 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Add a RAM backed block driver written in Rust, based on rnull and
-working like brd: pages are allocated on first write, unwritten areas
-read as zeroes and discards free the pages they fully cover. Devices
-are created through configfs, with `power`, `blocksize` and `size`
-(MiB) attributes:
+A switchdev session leaves the uplink filters out of sync with its
+netdev. ice_eswitch_setup_env() removes the multicast promisc rules, and
+ice_eswitch_release_env() removes the default VSI (DFLT) Rx rule that a
+promiscuous uplink needs. ice_set_rx_mode() ignores the uplink during
+the session and nothing syncs it when the session ends, so these rules
+are not installed again, and flag changes made meanwhile are lost.
 
-  mkdir /sys/kernel/config/rbrd/rram0
-  echo 1 > /sys/kernel/config/rbrd/rram0/power    # adds /dev/rram0
+Let the eswitch own the uplink promisc configuration during a session.
+While the new ICE_VSI_ESWITCH_UPLINK bit is set, ice_vsi_sync_fltr()
+leaves the promisc configuration of the uplink alone. Its address list
+filters are still installed again during a session that starts with
+the uplink up, an older behavior this patch does not change. When the
+session ends, after is_running is cleared, ice_eswitch_resync_uplink()
+clears the bit and queues a full filter sync, which programs the uplink
+from the netdev flags. As before this patch, nothing retries a failed
+promisc step on its own. A full barrier in ice_set_rx_mode() orders the
+flag change of its caller before the is_running test, so a change made
+while the session ends is not lost. The is_running accesses use
+READ_ONCE() and WRITE_ONCE(), they are read locklessly in the Tx path.
+ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock() now,
+like the new sections, so the stores it makes in its section are
+ordered before the next one takes the bit.
+ice_eswitch_setup_env() drops a filter sync that is still pending, so a
+session that a reset creates again does not run the sync queued when
+the old one ended. Also subscribe a promiscuous VSI to multicast when it
+already holds the DFLT rule, and enable VLAN pruning on every promisc
+off, because it can be off without our DFLT rule after a session or
+with LAG.
 
-Pages are kept in a flat array of atomic pointers allocated at power on.
-Lookups take a speculative reference with `Page::try_get_raw()` and
-re-check the slot, like brd_lookup_page(); inserts use a
-compare-and-exchange and discards an exchange with null, so the I/O path
-takes no lock. Pages are `Page<Guarded>`s: copies to and from each page
-are serialized by the bit spinlock in its `page->private`, as opposed to
-the existing RAM block device driver which allows simultaneous reads and
-writes to pages. Thus, this driver always keeps data integrity. Data is
-copied with the bio `Segment` methods, to and from the slice of page
-data the lock guard provides; holes are read from a zeroed page.
+When the driver is removed during a session, the session ends in
+ice_remove(), and the sync queued there needs "ice: stop the service
+task before the PF is unloaded".
 
-Requests are served from queue_rq(). The pages a write needs are
-allocated with GFP_NOWAIT before the request is started, so that an
-allocation failure can be returned as BLK_STS_RESOURCE and the block
-layer retries the request later. There is one hardware queue per CPU,
-which also avoids mq-deadline, and a queue depth of 32.
+This does not restore the uplink VLAN filters that
+ice_eswitch_setup_env() removes, a separate problem that now also shows
+when promisc is cleared after a promiscuous session. It does not change
+the unicast filter that ice_eswitch_release_env() adds back either,
+which is for the permanent MAC address even if the PF uses another one.
 
-Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Found by AI code review, starting with the Sashiko review of v4, and
+reproduced on an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without
+kernel changes:
+
+  ip link set $PF promisc on
+  devlink dev eswitch set pci/$BDF mode switchdev
+  echo 1 > /sys/class/net/$PF/device/sriov_numvfs
+  echo 0 > /sys/class/net/$PF/device/sriov_numvfs
+
+after which unknown unicast no longer reaches the PF, and with this
+patch it does again. Also tested on that E810-C with promisc changed
+before, during and after sessions, allmulti across a session, and PF
+resets and driver removal during sessions. LAG and switchdev setup
+errors were not tested. No kernel selftests cover this.
+
+Fixes: 1a1c40df2e80 ("ice: set and release switchdev environment")
+Fixes: 2571a3fa6251 ("ice: Prohibit rx mode change in switchdev mode")
+Fixes: 5c07be96d8b3 ("ice: Avoid setting default Rx VSI twice in switchdev setup")
+Fixes: 776fe19953b0 ("ice: block default rule setting on LAG interface")
+Signed-off-by: Petr Oros <poros@redhat.com>
 ---
- MAINTAINERS                    |   1 +
- drivers/block/Kconfig          |   1 +
- drivers/block/Makefile         |   1 +
- drivers/block/rbrd/Kconfig     |  17 ++
- drivers/block/rbrd/Makefile    |   2 +
- drivers/block/rbrd/configfs.rs | 192 +++++++++++++
- drivers/block/rbrd/rbrd.rs     | 473 +++++++++++++++++++++++++++++++++
- 7 files changed, 687 insertions(+)
- create mode 100644 drivers/block/rbrd/Kconfig
- create mode 100644 drivers/block/rbrd/Makefile
- create mode 100644 drivers/block/rbrd/configfs.rs
- create mode 100644 drivers/block/rbrd/rbrd.rs
+v7:
+- The is_running accesses use READ_ONCE() and WRITE_ONCE(), and
+  ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock(),
+  like the new sections.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 845503be1f28..0893247db93b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4886,6 +4886,7 @@ W:	https://rust-for-linux.com
- B:	https://github.com/Rust-for-Linux/linux/issues
- C:	https://rust-for-linux.zulipchat.com/#narrow/stream/Block
- T:	git https://github.com/Rust-for-Linux/linux.git rust-block-next
-+F:	drivers/block/rbrd/
- F:	drivers/block/rnull/
- F:	rust/kernel/block.rs
- F:	rust/kernel/block/
-diff --git a/drivers/block/Kconfig b/drivers/block/Kconfig
-index 858320b6ebb7..34face102851 100644
---- a/drivers/block/Kconfig
-+++ b/drivers/block/Kconfig
-@@ -18,6 +18,7 @@ if BLK_DEV
+v6:
+- ice_eswitch_setup_env() drops a pending filter sync, so a session that
+  a reset creates again does not run the sync queued at the end of the
+  old one.
+- Full barrier in ice_set_rx_mode() before the is_running test.
+- The message no longer counts the address filters among what a session
+  leaves uninstalled, it says that the address list filters of a session
+  that starts with the uplink up are still installed again and that
+  nothing retries a failed promisc step on its own, and it names the
+  dependency on patch 1 and the permanent MAC address filter.
+- Dropped Ivan's Reviewed-by because of the code changes.
+All after the Sashiko reviews of v5.
+
+v6: https://lore.kernel.org/all/20261130132107.1177185-4-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261127085714.1207361-4-poros@redhat.com/
+v4: https://lore.kernel.org/all/20260708125755.706263-3-poros@redhat.com/
+v3: https://lore.kernel.org/all/20260701133601.2118382-3-poros@redhat.com/
+v2: https://lore.kernel.org/all/20260622113428.2565255-3-poros@redhat.com/
+v1: https://lore.kernel.org/all/deef5756e534ef06c12d910c5305d3fd205d30a0.1781786935.git.poros@redhat.com/
+---
+ drivers/net/ethernet/intel/ice/ice.h         |  3 +-
+ drivers/net/ethernet/intel/ice/ice_eswitch.c | 49 +++++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_main.c    | 28 +++++++++--
+ 3 files changed, 72 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
+index 432da05c48c08a..39e261f216b561 100644
+--- a/drivers/net/ethernet/intel/ice/ice.h
++++ b/drivers/net/ethernet/intel/ice/ice.h
+@@ -321,6 +321,7 @@ enum ice_vsi_state {
+ 	ICE_VSI_MMAC_FLTR_CHANGED,
+ 	ICE_VSI_PROMISC_CHANGED,
+ 	ICE_VSI_REBUILD_PENDING,
++	ICE_VSI_ESWITCH_UPLINK,		/* eswitch owns the promisc config */
+ 	ICE_VSI_STATE_NBITS		/* must be last */
+ };
  
- source "drivers/block/null_blk/Kconfig"
- source "drivers/block/rnull/Kconfig"
-+source "drivers/block/rbrd/Kconfig"
+@@ -931,7 +932,7 @@ static inline struct ice_vsi *ice_find_vsi(struct ice_pf *pf, u16 vsi_num)
+  */
+ static inline bool ice_is_switchdev_running(struct ice_pf *pf)
+ {
+-	return pf->eswitch.is_running;
++	return READ_ONCE(pf->eswitch.is_running);
+ }
  
- config BLK_DEV_FD
- 	tristate "Normal floppy disk support"
-diff --git a/drivers/block/Makefile b/drivers/block/Makefile
-index 2d8096eb8cdf..54e3e06fbce1 100644
---- a/drivers/block/Makefile
-+++ b/drivers/block/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_BLK_DEV_RNBD)	+= rnbd/
+ #define ICE_FD_STAT_CTR_BLOCK_COUNT	256
+diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+index 44ef1fcfc6e4a5..e91f126bc8a67d 100644
+--- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
++++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+@@ -10,6 +10,34 @@
+ #include "devlink/devlink.h"
+ #include "ice_tc_lib.h"
  
- obj-$(CONFIG_BLK_DEV_NULL_BLK)	+= null_blk/
- obj-$(CONFIG_BLK_DEV_RUST_NULL) += rnull/
-+obj-$(CONFIG_BLK_DEV_RUST_RAM) += rbrd/
++/**
++ * ice_eswitch_resync_uplink - hand the uplink filters back after switchdev
++ * @uplink_vsi: the uplink VSI
++ */
++static void ice_eswitch_resync_uplink(struct ice_vsi *uplink_vsi)
++{
++	struct ice_pf *pf = uplink_vsi->back;
++
++	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
++		usleep_range(1000, 2000);
++
++	/* VLAN changes during the session may have added these */
++	ice_fltr_clear_vlan_vsi_promisc(&pf->hw, uplink_vsi,
++					ICE_MCAST_VLAN_PROMISC_BITS);
++	ice_fltr_clear_vsi_promisc(&pf->hw, uplink_vsi->idx,
++				   ICE_MCAST_PROMISC_BITS, 0);
++	uplink_vsi->current_netdev_flags &= ~IFF_ALLMULTI;
++
++	clear_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
++	set_bit(ICE_VSI_PROMISC_CHANGED, uplink_vsi->state);
++	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
++	set_bit(ICE_VSI_MMAC_FLTR_CHANGED, uplink_vsi->state);
++	clear_bit_unlock(ICE_CFG_BUSY, uplink_vsi->state);
++
++	set_bit(ICE_FLAG_FLTR_SYNC, pf->flags);
++	ice_service_task_schedule(pf);
++}
++
+ /**
+  * ice_eswitch_setup_env - configure eswitch HW filters
+  * @pf: pointer to PF struct
+@@ -28,6 +56,15 @@ static int ice_eswitch_setup_env(struct ice_pf *pf)
+ 		if (ice_down(uplink_vsi))
+ 			return -ENODEV;
  
- obj-$(CONFIG_BLK_DEV_UBLK)			+= ublk_drv.o
- obj-$(CONFIG_BLK_DEV_ZONED_LOOP) += zloop.o
-diff --git a/drivers/block/rbrd/Kconfig b/drivers/block/rbrd/Kconfig
-new file mode 100644
-index 000000000000..94b836d3ff35
---- /dev/null
-+++ b/drivers/block/rbrd/Kconfig
-@@ -0,0 +1,17 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Rust RAM backed block device driver configuration
-+
-+config BLK_DEV_RUST_RAM
-+	tristate "Rust RAM block device driver (Experimental)"
-+	depends on RUST && CONFIGFS_FS
-+	help
-+	  This is a RAM backed block device driver written in Rust, based
-+	  on the Rust null block driver. Like the C brd driver, it stores
-+	  device contents in pages allocated on demand. Devices are created
-+	  and configured through configfs under /sys/kernel/config/rbrd/.
-+
-+	  Device contents are lost when a device is powered off or the
-+	  module is unloaded.
-+
-+	  If unsure, say N.
-diff --git a/drivers/block/rbrd/Makefile b/drivers/block/rbrd/Makefile
-new file mode 100644
-index 000000000000..b5e0c10b4bea
---- /dev/null
-+++ b/drivers/block/rbrd/Makefile
-@@ -0,0 +1,2 @@
-+obj-$(CONFIG_BLK_DEV_RUST_RAM) += rbrd_mod.o
-+rbrd_mod-y := rbrd.o
-diff --git a/drivers/block/rbrd/configfs.rs b/drivers/block/rbrd/configfs.rs
-new file mode 100644
-index 000000000000..48e17b7378e2
---- /dev/null
-+++ b/drivers/block/rbrd/configfs.rs
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+use super::RamDisk;
-+use kernel::{
-+    block::mq::gen_disk::{
-+        GenDisk,
-+        GenDiskBuilder, //
-+    },
-+    configfs::{
-+        self,
-+        AttributeOperations, //
-+    },
-+    configfs_attrs,
-+    fmt::Write as _,
-+    new_mutex,
-+    page::PAGE_SIZE,
-+    prelude::*,
-+    str::{
-+        kstrtobool_bytes,
-+        CString, //
-+    },
-+    sync::{
-+        Arc,
-+        Mutex, //
-+    }, //
-+};
-+
-+pub(crate) fn subsystem() -> impl PinInit<kernel::configfs::Subsystem<Config>, Error> {
-+    let item_type = configfs_attrs! {
-+        container: configfs::Subsystem<Config>,
-+        data: Config,
-+        child: DeviceConfig,
-+        attributes: [
-+            features: 0,
-+        ],
-+    };
-+
-+    kernel::configfs::Subsystem::new(c"rbrd", item_type, try_pin_init!(Config {}))
-+}
-+
-+#[pin_data]
-+pub(crate) struct Config {}
-+
-+#[vtable]
-+impl AttributeOperations<0> for Config {
-+    type Data = Config;
-+
-+    fn show(_this: &Config, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_str("blocksize,size,power\n")?;
-+        Ok(writer.bytes_written())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::GroupOperations for Config {
-+    type Child = DeviceConfig;
-+
-+    fn make_group(
-+        &self,
-+        name: &CStr,
-+    ) -> Result<impl PinInit<configfs::Group<DeviceConfig>, Error>> {
-+        let item_type = configfs_attrs! {
-+            container: configfs::Group<DeviceConfig>,
-+            data: DeviceConfig,
-+            attributes: [
-+                power: 0,
-+                blocksize: 1,
-+                size: 2,
-+            ],
-+        };
-+
-+        Ok(configfs::Group::new(
-+            name.try_into()?,
-+            item_type,
-+            try_pin_init!(DeviceConfig {
-+                data <- new_mutex!(DeviceConfigInner {
-+                    powered: false,
-+                    block_size: 512,
-+                    disk: None,
-+                    capacity_mib: 64,
-+                    name: name.try_into()?,
-+                }),
-+            }),
-+            core::iter::empty(),
-+        ))
-+    }
-+}
-+
-+#[pin_data]
-+pub(crate) struct DeviceConfig {
-+    #[pin]
-+    data: Mutex<DeviceConfigInner>,
-+}
-+
-+#[pin_data]
-+struct DeviceConfigInner {
-+    powered: bool,
-+    name: CString,
-+    block_size: u32,
-+    capacity_mib: u64,
-+    disk: Option<Arc<GenDisk<RamDisk>>>,
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<0> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+
-+        if this.data.lock().powered {
-+            writer.write_str("1\n")?;
-+        } else {
-+            writer.write_str("0\n")?;
-+        }
-+
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let power_op = kstrtobool_bytes(page)?;
-+        let mut guard = this.data.lock();
-+
-+        if !guard.powered && power_op {
-+            guard.disk = Some(RamDisk::new(
-+                &guard.name,
-+                guard.block_size,
-+                guard.capacity_mib,
-+            )?);
-+            guard.powered = true;
-+        } else if guard.powered && !power_op {
-+            // Removes the disk and frees all of its contents.
-+            drop(guard.disk.take());
-+            guard.powered = false;
-+        }
-+
-+        Ok(())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<1> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_fmt(fmt!("{}\n", this.data.lock().block_size))?;
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let mut guard = this.data.lock();
-+        if guard.powered {
-+            return Err(EBUSY);
-+        }
-+
-+        let text = core::str::from_utf8(page)?.trim();
-+        let value = text.parse::<u32>().map_err(|_| EINVAL)?;
-+
-+        GenDiskBuilder::<RamDisk>::validate_block_size(value)?;
-+        guard.block_size = value;
-+        Ok(())
-+    }
-+}
-+
-+#[vtable]
-+impl configfs::AttributeOperations<2> for DeviceConfig {
-+    type Data = DeviceConfig;
-+
-+    fn show(this: &DeviceConfig, page: &mut [u8; PAGE_SIZE]) -> Result<usize> {
-+        let mut writer = kernel::str::Formatter::new(page);
-+        writer.write_fmt(fmt!("{}\n", this.data.lock().capacity_mib))?;
-+        Ok(writer.bytes_written())
-+    }
-+
-+    fn store(this: &DeviceConfig, page: &[u8]) -> Result {
-+        let mut guard = this.data.lock();
-+        if guard.powered {
-+            return Err(EBUSY);
-+        }
-+
-+        let text = core::str::from_utf8(page)?.trim();
-+        let value = text.parse::<u64>().map_err(|_| EINVAL)?;
-+        if value == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        guard.capacity_mib = value;
-+        Ok(())
-+    }
-+}
-diff --git a/drivers/block/rbrd/rbrd.rs b/drivers/block/rbrd/rbrd.rs
-new file mode 100644
-index 000000000000..c2095105c6e2
---- /dev/null
-+++ b/drivers/block/rbrd/rbrd.rs
-@@ -0,0 +1,473 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+//! A RAM backed block device driver written in Rust.
-+//!
-+//! The driver is based on the Rust null block driver and works like the C
-+//! `brd` driver: every device stores its contents in pages that are allocated
-+//! on the first write to them. Unlike `brd`, the pages are tracked in a flat
-+//! array with one slot per page of the device, allocated when the device is
-+//! created, instead of in an XArray. Reads of never written areas return
-+//! zeroes. Discards free whole pages.
-+//!
-+//! Devices are created through configfs:
-+//!
-+//! ```text
-+//! mkdir /sys/kernel/config/rbrd/rram0
-+//! echo 512 > /sys/kernel/config/rbrd/rram0/size     # MiB
-+//! echo 1 > /sys/kernel/config/rbrd/rram0/power      # creates /dev/rram0
-+//! ```
-+//!
-+//! The contents of a device are lost when it is powered off.
-+
-+mod configfs;
-+
-+use kernel::{
-+    bindings,
-+    block::{
-+        self,
-+        bio::Segment,
-+        error::{
-+            code::BLK_STS_NOTSUPP,
-+            BlkError,
-+            BlkResult, //
-+        },
-+        mq::{
-+            self,
-+            gen_disk::{
-+                self,
-+                GenDisk, //
-+            },
-+            Command,
-+            IdleRequest,
-+            Operations,
-+            TagSet, //
-+        }, //
-+    },
-+    numa::NumaNode,
-+    page::{
-+        Exclusive,
-+        Guarded,
-+        Page,
-+        PAGE_SHIFT,
-+        PAGE_SIZE, //
-+    },
-+    prelude::*,
-+    sync::{
-+        aref::ARef,
-+        atomic::{
-+            Acquire,
-+            Atomic,
-+            Relaxed,
-+            Release, //
-+        },
-+        Arc, //
-+    },
-+    types::Owned, //
-+};
-+
-+use core::ptr::{
-+    self,
-+    NonNull, //
-+};
-+
-+module! {
-+    type: RamDiskModule,
-+    name: "rbrd",
-+    authors: ["Vitaly Wool"],
-+    description: "Rust RAM backed block device driver",
-+    license: "GPL v2",
-+}
-+
-+#[pin_data]
-+struct RamDiskModule {
-+    #[pin]
-+    configfs_subsystem: kernel::configfs::Subsystem<configfs::Config>,
-+}
-+
-+impl kernel::InPlaceModule for RamDiskModule {
-+    fn init(_module: &'static ThisModule) -> impl PinInit<Self, Error> {
-+        pr_info!("Rust RAM block driver loaded\n");
-+
-+        try_pin_init!(Self {
-+            configfs_subsystem <- configfs::subsystem(),
-+        })
-+    }
-+}
-+
-+/// Maximum size of a single discard request.
-+///
-+/// Discards are processed in atomic context, page by page. Bound the amount of
-+/// work done per request; larger discards are split by the block layer.
-+const MAX_DISCARD_SECTORS: u32 = (128 << 20) >> block::SECTOR_SHIFT;
-+
-+/// GFP flags for allocations in the I/O path, which must not sleep.
-+fn io_gfp() -> kernel::alloc::Flags {
-+    GFP_NOWAIT | __GFP_NOWARN
-+}
-+
-+struct RamDisk;
-+
-+impl RamDisk {
-+    fn new(name: &CStr, block_size: u32, capacity_mib: u64) -> Result<Arc<GenDisk<Self>>> {
-+        if capacity_mib == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        let capacity_sectors = capacity_mib
-+            .checked_mul(1 << (20 - block::SECTOR_SHIFT))
-+            .ok_or(EINVAL)?;
-+        let nr_pages = usize::try_from(capacity_mib)?
-+            .checked_mul((1 << 20) / PAGE_SIZE)
-+            .ok_or(EINVAL)?;
-+
-+        // One hardware queue per CPU. Besides avoiding contention on a single
-+        // hardware context, this keeps blk-mq from attaching the mq-deadline
-+        // scheduler, which it does by default for single queue devices.
-+        //
-+        // Requests are completed within `queue_rq()`, which releases their tag
-+        // right away, so only a few tags per queue are ever in use at once. A
-+        // small depth keeps the requests preallocated for every queue cheap.
-+        let tagset = Arc::pin_init(
-+            TagSet::new(
-+                kernel::cpu::nr_cpu_ids(),
-+                (),
-+                32,
-+                1,
-+                NumaNode::NO_NODE,
-+                mq::tag_set::Flags::default(),
-+                // Requests complete in `queue_rq()` and never time out; keep
-+                // the block layer default.
-+                0,
-+            ),
-+            GFP_KERNEL,
-+        )?;
-+        let storage = KBox::try_pin_init(Storage::new(nr_pages), GFP_KERNEL)?;
-+
-+        gen_disk::GenDiskBuilder::new()
-+            .capacity_sectors(capacity_sectors)
-+            .logical_block_size(block_size)?
-+            .physical_block_size(block_size)?
-+            .max_hw_discard_sectors(MAX_DISCARD_SECTORS)
-+            .build(fmt!("{}", name.to_str()?), tagset, storage)
-+    }
-+}
-+
-+/// A flat array of page slots, one per page of the device.
-+///
-+/// Each slot is either null or holds a pointer obtained from
-+/// [`ARef::into_raw`], i.e. owns one reference to that page.
-+struct PageArray(KVVec<Atomic<*mut Page<Guarded>>>);
-+
-+impl PageArray {
-+    fn new(nr_pages: usize) -> Result<Self> {
-+        let mut slots = KVVec::with_capacity(nr_pages, GFP_KERNEL)?;
-+        for _ in 0..nr_pages {
-+            // Cannot fail: the capacity was reserved above.
-+            slots.push(Atomic::new(ptr::null_mut()), GFP_KERNEL)?;
-+        }
-+        Ok(Self(slots))
-+    }
-+
-+    fn slot(&self, index: usize) -> Result<&Atomic<*mut Page<Guarded>>> {
-+        self.0.get(index).ok_or(EIO)
-+    }
-+}
-+
-+impl Drop for PageArray {
-+    fn drop(&mut self) {
-+        for slot in self.0.iter() {
-+            if let Some(ptr) = NonNull::new(slot.xchg(ptr::null_mut(), Relaxed)) {
-+                // SAFETY: Non-null slots hold pointers from `ARef::into_raw`
-+                // and own the reference they stand for, which we take back.
-+                drop(unsafe { ARef::from_raw(ptr) });
-+            }
-+        }
-+    }
-+}
-+
-+/// The backing store of a RAM disk.
-+///
-+/// Slot `n` of `pages` holds the page for bytes `n * PAGE_SIZE .. (n + 1) *
-+/// PAGE_SIZE` of the device, or null if it was never written or since
-+/// discarded.
-+///
-+/// The slot array is allocated up front and lives as long as the device, so,
-+/// unlike the nodes of an XArray, it never needs RCU protection, and no lock is
-+/// taken to look up, insert or remove a page: [`Self::lookup_page`] is an
-+/// atomic load followed by a speculative reference (see [`Page::try_get_raw`]),
-+/// [`Self::try_insert_page`] a compare-and-exchange on an empty slot, and
-+/// [`Self::discard`] an exchange with null. The price is 8 bytes of slot per
-+/// page of capacity, whether or not it is ever written.
-+///
-+/// Copies to and from a backing page are serialized by a bit spinlock in its
-+/// `page->private` (see [`Page::lock_data`]), which also gives access to the
-+/// data of the page as a slice. Unlike the C `brd` driver, overlapping I/O thus
-+/// never observes a partially written block. The lock is held only for the
-+/// duration of a single copy, never while looking up, allocating or removing a
-+/// page.
-+#[pin_data]
-+struct Storage {
-+    pages: PageArray,
-+    /// A zeroed page, the source for reads of pages that are not allocated.
-+    zero_page: Owned<Page<Exclusive>>,
-+}
-+
-+impl Storage {
-+    fn new(nr_pages: usize) -> impl PinInit<Self, Error> {
-+        try_pin_init!(Self {
-+            pages: PageArray::new(nr_pages)?,
-+            zero_page: Page::alloc_exclusive(GFP_KERNEL)?,
-+        })
-+    }
-+
-+    /// Looks up the page in `slot`, without taking any lock.
-+    ///
-+    /// Takes a reference on the page in the slot with an operation that fails
-+    /// if the page's reference count has already reached zero, i.e. if a
-+    /// concurrent [`Self::discard`] already released it, and then re-reads the
-+    /// slot to confirm it still holds the same page, retrying otherwise:
-+    /// without that check, a page that was concurrently discarded and whose
-+    /// memory was reused for something else in the meantime could be mistaken
-+    /// for one that is still ours. See [`Page::try_get_raw`] for more on why
-+    /// this is safe.
-+    fn lookup_page(slot: &Atomic<*mut Page<Guarded>>) -> Option<ARef<Page<Guarded>>> {
-+        loop {
-+            let ptr = NonNull::new(slot.load(Acquire))?;
-+
-+            // SAFETY: Every non-null pointer stored in a slot came from
-+            // `ARef::into_raw` on a `Page<Guarded>`, whether or not the page is
-+            // (still) owned by this slot. The reference is only dropped, not
-+            // used, unless the re-check below confirms that the slot still
-+            // holds it, and thus that it is still our page.
-+            let page = unsafe { Page::try_get_raw(ptr) }?;
-+
-+            // `try_get_raw()` is fully ordered when it succeeds, so this load
-+            // cannot be reordered before it. It is `Acquire` because the slot
-+            // may have been emptied and refilled with the same page in the
-+            // meantime: the page contents must then be those published by the
-+            // `Release` compare-and-exchange in `try_insert_page()` that
-+            // refilled it.
-+            if slot.load(Acquire) == ptr.as_ptr() {
-+                return Some(page);
-+            }
-+
-+            // The slot was concurrently emptied, or now holds a different
-+            // page; `page` is not (or no longer) ours to use. Drop our
-+            // reference and retry.
-+            drop(page);
-+        }
-+    }
-+
-+    /// Allocates a page and installs it in `slot` if the slot is still empty.
-+    ///
-+    /// Returns `None` if another writer installed a page there first, in which
-+    /// case the caller looks it up again.
-+    fn try_insert_page(slot: &Atomic<*mut Page<Guarded>>) -> Result<Option<ARef<Page<Guarded>>>> {
-+        // The page is always zeroed.
-+        let page = Page::alloc_guarded(io_gfp() | __GFP_HIGHMEM)?;
-+        // Take our own reference before handing the other one to the slot.
-+        let ours = page.clone();
-+        let ptr = ARef::into_raw(page);
-+
-+        // `Release` publishes the zeroed page contents, including the cleared
-+        // lock bit in `page->private`, along with the pointer, pairing with
-+        // the `Acquire` loads in `lookup_page()`. A failed exchange needs no
-+        // ordering: its result is not used, and the caller looks the slot up
-+        // again with an `Acquire` load.
-+        if slot.cmpxchg(ptr::null_mut(), ptr.as_ptr(), Release).is_ok() {
-+            return Ok(Some(ours));
-+        }
-+
-+        drop(ours);
-+        // SAFETY: `ptr` came from `into_raw` above and was not stored, so we
-+        // still own the reference it stands for.
-+        drop(unsafe { ARef::from_raw(ptr) });
-+        Ok(None)
-+    }
-+
-+    /// Returns the page in `slot`, allocating it if needed.
-+    fn get_or_insert_page(slot: &Atomic<*mut Page<Guarded>>) -> Result<ARef<Page<Guarded>>> {
-+        loop {
-+            if let Some(page) = Self::lookup_page(slot) {
-+                return Ok(page);
-+            }
-+            if let Some(page) = Self::try_insert_page(slot)? {
-+                return Ok(page);
-+            }
-+        }
-+    }
-+
-+    /// Returns the range of page indices covered by `bytes` bytes at `sector`.
-+    fn page_range(&self, sector: u64, bytes: u32) -> Result<core::ops::Range<usize>> {
-+        let start = sector << block::SECTOR_SHIFT;
-+        let end = start + u64::from(bytes);
-+        let range =
-+            usize::try_from(start >> PAGE_SHIFT)?..usize::try_from(end.div_ceil(PAGE_SIZE as u64))?;
-+
-+        // The block layer never issues I/O beyond the capacity of the device,
-+        // which the array covers in full.
-+        if range.end > self.pages.0.len() {
-+            return Err(EIO);
-+        }
-+        Ok(range)
-+    }
-+
-+    /// Allocates the backing pages a write of `bytes` bytes at `sector` needs.
-+    ///
-+    /// This is done before the request is started, so that an allocation
-+    /// failure can be reported to the block layer as `BLK_STS_RESOURCE`, which
-+    /// makes it retry the request later.
-+    fn populate(&self, sector: u64, bytes: u32) -> Result {
-+        for index in self.page_range(sector, bytes)? {
-+            let slot = self.pages.slot(index)?;
-+            if slot.load(Relaxed).is_null() {
-+                Self::get_or_insert_page(slot)?;
-+            }
-+        }
-+        Ok(())
-+    }
-+
-+    /// Transfer all data of `rq` between the request buffers and the backing
-+    /// store.
-+    fn transfer(&self, rq: &mut Owned<mq::Request<RamDisk>>, write: bool) -> Result {
-+        let mut pos = rq.sector() << block::SECTOR_SHIFT;
-+        self.page_range(rq.sector(), rq.bytes())?;
-+
-+        for bio in rq.bio_iter_mut() {
-+            for mut segment in bio.segment_iter() {
-+                // Each copy stops at the next page boundary of both the
-+                // segment and the backing store.
-+                while !segment.at_end() {
-+                    let slot = self.pages.slot(usize::try_from(pos >> PAGE_SHIFT)?)?;
-+                    let page_off = (pos as usize) & (PAGE_SIZE - 1);
-+
-+                    let len = if write {
-+                        Self::write_chunk(&mut segment, slot, page_off)?
-+                    } else {
-+                        self.read_chunk(&mut segment, slot, page_off)
-+                    };
-+
-+                    pos += len as u64;
-+                }
-+            }
-+        }
-+
-+        Ok(())
-+    }
-+
-+    fn read_chunk(
-+        &self,
-+        segment: &mut Segment<'_>,
-+        slot: &Atomic<*mut Page<Guarded>>,
-+        off: usize,
-+    ) -> usize {
-+        match Self::lookup_page(slot) {
-+            Some(page) => page
-+                .lock_data()
-+                .with_slice(|data| segment.write(&data[off..])),
-+            // Never written; reads as zeroes.
-+            None => segment.write(&self.zero_page.as_slice()[off..]),
-+        }
-+    }
-+
-+    fn write_chunk(
-+        segment: &mut Segment<'_>,
-+        slot: &Atomic<*mut Page<Guarded>>,
-+        off: usize,
-+    ) -> Result<usize> {
-+        // The page was allocated by `populate()`, unless a concurrent discard
-+        // freed it again since.
-+        let page = Self::get_or_insert_page(slot)?;
-+        let mut guard = page.lock_data();
-+        Ok(guard.with_mut_slice(|data| segment.read(&mut data[off..])))
-+    }
-+
-+    /// Free all backing pages that are entirely covered by the range.
-+    fn discard(&self, sector: u64, bytes: u32) {
-+        let start = sector << block::SECTOR_SHIFT;
-+        let end = start + u64::from(bytes);
-+        let first = start.div_ceil(PAGE_SIZE as u64);
-+        let last = end >> PAGE_SHIFT;
-+
-+        for index in first..last {
-+            let Some(slot) = usize::try_from(index)
-+                .ok()
-+                .and_then(|index| self.pages.0.get(index))
-+            else {
-+                break;
-+            };
-+
-+            // No ordering is needed: discard does not access the page data,
-+            // and freeing the page is ordered by its reference count.
-+            if let Some(ptr) = NonNull::new(slot.xchg(ptr::null_mut(), Relaxed)) {
-+                // SAFETY: Non-null slots hold pointers from `ARef::into_raw`
-+                // and own the reference they stand for, which we just took
-+                // back by emptying the slot. A concurrent `lookup_page()` that
-+                // already took its own reference keeps the page alive until
-+                // that reference is dropped too.
-+                drop(unsafe { ARef::from_raw(ptr) });
-+            }
-+        }
-+    }
-+}
-+
-+#[vtable]
-+impl Operations for RamDisk {
-+    type RequestData = ();
-+    type QueueData = Pin<KBox<Storage>>;
-+    type HwData = ();
-+    type TagSetData = ();
-+
-+    fn new_request_data() -> impl PinInit<Self::RequestData> {
-+        Ok(())
-+    }
-+
-+    fn queue_rq(
-+        _hw_data: (),
-+        storage: Pin<&Storage>,
-+        rq: Owned<IdleRequest<Self>>,
-+        _is_last: bool,
-+    ) -> BlkResult {
-+        // Errors returned before the request is started end it with that
-+        // status, or, for `BLK_STS_RESOURCE`, make the block layer retry it.
-+        match rq.command() {
-+            Command::Read | Command::Discard | Command::Flush => {}
-+            Command::Write => {
-+                if storage.populate(rq.sector(), rq.bytes()).is_err() {
-+                    return Err(BlkError::from_blk_status(bindings::BLK_STS_RESOURCE));
-+                }
-+            }
-+            _ => return Err(BLK_STS_NOTSUPP),
-+        }
-+
-+        let mut rq = rq.start();
-+
-+        let status = match rq.command() {
-+            Command::Read => storage.transfer(&mut rq, false),
-+            Command::Write => storage.transfer(&mut rq, true),
-+            Command::Discard => {
-+                storage.discard(rq.sector(), rq.bytes());
-+                Ok(())
-+            }
-+            // There is no volatile cache; data is in RAM once written.
-+            _ => Ok(()),
-+        };
-+
-+        match status {
-+            Ok(()) => rq.end_ok(),
-+            Err(_) => rq.end(bindings::BLK_STS_IOERR),
-+        }
-+
-+        Ok(())
-+    }
-+
-+    fn commit_rqs(_hw_data: (), _storage: Pin<&Storage>) {}
-+
-+    fn init_hctx(_tagset_data: (), _hctx_idx: u32) -> Result<Self::HwData> {
-+        Ok(())
-+    }
-+
-+    fn complete(_rq: ARef<mq::Request<Self>>) {
-+        // All requests are completed synchronously in `queue_rq`.
-+    }
-+}
++	/* the eswitch owns the uplink promisc config until the resync */
++	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
++		usleep_range(1000, 2000);
++	set_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
++	/* drop a pending sync, the address lists are unsynced below */
++	clear_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
++	clear_bit(ICE_VSI_MMAC_FLTR_CHANGED, uplink_vsi->state);
++	clear_bit_unlock(ICE_CFG_BUSY, uplink_vsi->state);
++
+ 	ice_remove_vsi_fltr(&pf->hw, uplink_vsi->idx);
+ 	ice_vsi_cfg_sw_lldp(uplink_vsi, true, false);
+ 
+@@ -77,6 +114,8 @@ static int ice_eswitch_setup_env(struct ice_pf *pf)
+ 	if (if_running)
+ 		ice_up(uplink_vsi);
+ 
++	ice_eswitch_resync_uplink(uplink_vsi);
++
+ 	return -ENODEV;
+ }
+ 
+@@ -312,12 +351,13 @@ static int ice_eswitch_enable_switchdev(struct ice_pf *pf)
+ 
+ 	netif_keep_dst(uplink_vsi->netdev);
+ 
+-	pf->eswitch.is_running = true;
++	WRITE_ONCE(pf->eswitch.is_running, true);
+ 
+ 	return 0;
+ 
+ err_br_offloads:
+ 	ice_eswitch_release_env(pf);
++	ice_eswitch_resync_uplink(uplink_vsi);
+ 	return -ENODEV;
+ }
+ 
+@@ -330,7 +370,12 @@ static void ice_eswitch_disable_switchdev(struct ice_pf *pf)
+ 	ice_eswitch_br_offloads_deinit(pf);
+ 	ice_eswitch_release_env(pf);
+ 
+-	pf->eswitch.is_running = false;
++	WRITE_ONCE(pf->eswitch.is_running, false);
++
++	/* after is_running is cleared, so no rx mode change is lost, its
++	 * test_and_set_bit() pairs with smp_mb() in ice_set_rx_mode()
++	 */
++	ice_eswitch_resync_uplink(pf->eswitch.uplink_vsi);
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index b05eda1bf50ae7..3230ee88fafcba 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -394,6 +394,10 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+ 		}
+ 	}
+ 	err = 0;
++	/* the eswitch owns the uplink promisc config during a session */
++	if (test_bit(ICE_VSI_ESWITCH_UPLINK, vsi->state))
++		goto exit;
++
+ 	/* check for changes in promiscuous modes */
+ 	if (changed_flags & IFF_ALLMULTI) {
+ 		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
+@@ -438,6 +442,12 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+ 						      ICE_MCAST_PROMISC_BITS);
+ 				if (err)
+ 					goto out_promisc;
++			} else if (ice_is_vsi_dflt_vsi(vsi)) {
++				/* still the default VSI, so subscribe it */
++				err = ice_set_promisc(vsi,
++						      ICE_MCAST_PROMISC_BITS);
++				if (err)
++					goto out_promisc;
+ 			}
+ 		} else {
+ 			/* Clear Rx filter to remove traffic from wire */
+@@ -450,11 +460,12 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+ 						IFF_PROMISC;
+ 					goto out_promisc;
+ 				}
+-				if (vsi->netdev->features &
+-				    NETIF_F_HW_VLAN_CTAG_FILTER)
+-					vlan_ops->ena_rx_filtering(vsi);
+ 			}
+ 
++			/* pruning can be off even without our DFLT rule */
++			if (vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
++				vlan_ops->ena_rx_filtering(vsi);
++
+ 			/* disable allmulti here, but only if allmulti is not
+ 			 * still enabled for the netdev
+ 			 */
+@@ -478,7 +489,7 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
+ 	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, vsi->state);
+ 	set_bit(ICE_VSI_MMAC_FLTR_CHANGED, vsi->state);
+ exit:
+-	clear_bit(ICE_CFG_BUSY, vsi->state);
++	clear_bit_unlock(ICE_CFG_BUSY, vsi->state);
+ 	return err;
+ }
+ 
+@@ -6054,7 +6065,14 @@ static void ice_set_rx_mode(struct net_device *netdev)
+ 	struct ice_netdev_priv *np = netdev_priv(netdev);
+ 	struct ice_vsi *vsi = np->vsi;
+ 
+-	if (!vsi || ice_is_switchdev_running(vsi->back))
++	if (!vsi)
++		return;
++
++	/* order the flag change of the caller before the is_running test,
++	 * pairs with test_and_set_bit() in ice_eswitch_resync_uplink()
++	 */
++	smp_mb();
++	if (ice_is_switchdev_running(vsi->back))
+ 		return;
+ 
+ 	/* Set the flags to synchronize filters
 -- 
-2.39.5
+2.56.1
 
