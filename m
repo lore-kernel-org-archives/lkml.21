@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196745;
-	b=aiIZGmcCPipuYEEc/b1Rv/EpPYx2xzIdofn5Ll/YE6bzyQnS7gnchfz6iSy708lpwc5h
-	 UrdDkwyMZJL+ODdQeSw9Av/JfMWex83pdNrEZX+zt4jvNR9sX7KdH9y88wdQWO3t2Za33
-	 wo1raRsR1TZayYgrjLVaS1ByJEqYzIt3dnn1UeKu0uZeEZcOZ62PSfokzRzjKgKfip02D
-	 RNMQfspdHHerppXUYsDq1JlBFJjXT668T4XDTWG9dka/JtqWQFNuKbLzxgQboTFvWh5IA
-	 UR4NOR9tOLC6MsbmE056hiCw8k+9nvHrJroCE6mLR88cYKzc6LQVyW+WwxX/oc5bCzQ==
+	t=1796196747;
+	b=l+oU61/JUuWc0l9i2n963+UwvUEfRj2frD7EVxk4TN+ZDKPK1dffyDo5/6qblAnGkfQu
+	 nUQe/C9rP0M+aVwPpzWkj5NLwaneyTDUyNwwKK5s5262SoVUylVh5aiIfMd0blU0o66im
+	 FTAp9X7xrq1kS4/ijDXGpZDoeU0GoUKCuYAvkqHvEeqekGJX3qv6TRrdJY6Dh2ouooupF
+	 Kpxa/DOMZJxBP8UUNuKolhkwBeQGqj9ScaFvk6k4cNsq0t6lr5yqJw73mSvRRd36A+aL5
+	 e24OkF8aT5LdNIBj3IlDS3LOGXoGPfbsa4IHEDj/lL3JdZySRPGgzT8tCaYlfjM2sVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
-	b=uYXfUTZfzMbAdkM4JWY0gSrWn5Ds4QEqsB+qATGO5d1gDFwDm9smkeTXLzerPrt0KCEK
-	 asIyrqbOjm5beC+7KGkk6ONRvca1VTTq+IjUvMNH/4mXoRWbkYvmAiUFvs+SztnCaDW/V
-	 xFvCyu0BtMrhSrWyveySCZNEY3iQsRfmPo+2uxLGFv77RYav9sJUUHSCFRRRAOSBdEdOn
-	 oK1gpSvPjuh7ek1TthN++fP7kzH1gBEYl/jU0xcKAo2rt4RoI1alM5jDIgEZIz5oavHxZ
-	 JwOOVapKiCV3wcKUTw51k/BS6j4vjLPTbZYFKqa7JqWF6U2hbO8ypP4VEOfCtNQbl5w==
+	bh=/GM/4TFxy02urJ2Xjd6am6QVUSI6LeeUKzuxqWyuuJE=;
+	b=kwfiZIpNL1AN8qKwkopOtZtpL+tcZPLa/QDDMFsfPiGDLxlSk1mXba9eHWv3gFFRuXSI
+	 XOBuANsCI3bN1TWmlCOInJLmmb6q4tp5mT1Nvh3EOXP8E4qHvIHrxInJr5ggA8vcQZFYA
+	 +qGZs4bcnuivoY2muOdqYgKCTV6AS2JXcMTfGY6rQoVfCEUdxplpzcFIX8spUAL+JSdoP
+	 f//XeH6BBk62MizGbkbMXDnvi+ZFBknxqezbiUX0Cfah23RT9JzFevhQfGxDYP8wgg5QF
+	 tvxsN/5LZnC3agNnBh5DzxSj7jlYCQikCV4llv0puFV2X2DeGDlTpKV4mJhZF1Eg7wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zbI2uU6j;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Imj84kxS;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013B6606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013B6606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987A8606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:32:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 987A8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zbI2uU6j
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a05b210703so5974540b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:32:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Imj84kxS
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so2724561b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:32:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196744; x=1796801544; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796196746; x=1796801546; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
-        b=zbI2uU6jPONAYti/8oks713xSuSbz1b3gXK20aZvkSCY3PmjkzKdh+5MSiGWHtoilr
-         SAIt0wyoZo3GjqR+bRLKUHPehMapDBGoQoA5YJaD8TPnmv8A5yKhcoT3lqMN3RQ8h23E
-         0Em3SySCoa6/xrRjISymTNRRUDrORjQgBVoK3ADr67RYOCIAuSDaj1eS7QRNngoCNO2T
-         +Ua1q4wQr27Qi/YH4yc/DqMwfhkWTI8RRxjb8ca0d7DouCPjj0qIAs5SW5/wzEJ01lf7
-         iqwb3eWtJNAl9h5LZrjb/MO6OuqNSCpWKVPB2xmeIRi56y+S5yoHxfqSF0xAh15pmPwt
-         9c+w==
+        bh=/GM/4TFxy02urJ2Xjd6am6QVUSI6LeeUKzuxqWyuuJE=;
+        b=Imj84kxSLu+/uXPLysLQHENGA8aNPO9aWutQMAPeZg1GMLWeAgI0GnsDLUulL5cSzR
+         0L7rAVwmCupTQce0110Bq91iR9pmue+sA61+fMQAz6Ld6Sgav/gMeh1x3W2VwlETouZ4
+         Z4ws76RoLy6HCuFzBgc07GYwaElnJQMqTA2lrpqcPlMwXA0fL/HcfRaXzJMH+Mcg0iX7
+         8NjsjY88182X3amWO/Ro3sCAt5mAEyhkr0zGwD1o9HgrgSQELuFmXsJviOtjfIMsagdz
+         QDj4aTEy6QUFXGpRAAkNs3JBVgyJEZoVcbTlX1Xxf1Go3NwANyDHXIrvdP5Ce6GrQ0T7
+         5KcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196744; x=1796801544;
+        d=1e100.net; s=20260707; t=1796196746; x=1796801546;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=02KOPYzyABCI2qfSPF1UmZNnpEfKM1diwA3GF6SGd8E=;
-        b=MiSwELm0OYuaUlO8DPoDKGNAJiWF3ZrUrUUpo7tErjigFoDhj3pJpBFOZFo1hcWaUm
-         eIWxC/JWGvQtQ600N/jOFm+3GxDtAVOhf0BdutZ3lAVKKfxLeijtv5iad3QR/xrAsblD
-         R2fzba28swleUi+sMuxsxpxg33Iqnon4fjFubsVhIDj8W23tYlrnSWBUF8alHFe9YC3+
-         Y80fn1ZSTHveW7j3k07Nj4AtCx3F4n/4WNgM5Hy1ufKyJju1VDiPhsFXS5u+q7LveGMs
-         o7F+ldKOW8qO+gAZqdI3ZokoHlKrMvt36uy2257UYj8EuLXIAoIMaDYIrqDmWrpBgAVV
-         C2Vw==
-X-Forwarded-Encrypted: i=1; AL+hErGQvDCfPWFTpnJ72Q2wETdOjlzCCwvrekhHJfNStTPRUDgV1Clz9HjSkwaGtvXJsAcBLKs95TKRMKQ5Ud8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3ZJ4BxNUF6tSjl/WfGBzA1SVwSgxOgGXh099Lqrec9CY/+Y5h
-	+pp73PjunZgGbT+W9iXot1iK+kFMKNySJK+SrfQBoHvAQumBfp7Nit4VgnGNXQ==
-X-Gm-Gg: AZFdTZdeF1weRUPXY4E3i5Pr9A2Qqvk8K+SF5RybnB5Mx/c0d902JHlbthLncanpO0J
-	i0nVeFVwdgpOSW+7UbBK17QPpzomOB4cFUMzJfPszFj1wm8UBSrS2kSv4vTuqttSGMRRyWwA34a
-	XFArhqfiPBtDzOTy/TMXMUR1R7+Imoa632g8gGZzbHOzfGBsmFLsQrcWwb0SweWeIh0ZRGKnWWv
-	E4Eg+vBq+24dgD+FkQWm5RJrP4LSHST+lU/mVqRl8IIVCKL3iAnWQCq9LRHjmtdOU9TStYpqGek
-	6ovEu0twk7ivlxLYByPFmh5UGHK/NGzqZ9hOyYZWOglbwGz0foxMS95baMdCUvPgwpw2KBq3AwY
-	ieLbbmY5KYaFRZ+uDHjHyuXeFM0LtceJZT5E3DYp9o9RyKaXmClEgCrb8VUYN83VEn7jxqZeSGs
-	GVMnYSkF4setPTA7rpukQIwAPcVyAeZPNXtt7u6e/lSchUE1CBd+vDlPE7OJhAwfP0gUMsEdr/k
-	5NCKzgqHYEm7FzNA1EZfcj2DFfaUzWDFQWGJ8tMK2hsGcbFaifypv1UPDDjJ61CykMc04bGPeru
-	K0pvKpFrS5ZluwNOqlT3cOLfrBlZE6nIuUUR+SCQKOrMhZANNxU=
-X-Received: by 2002:a05:6a00:1817:b0:8a0:5f63:5521 with SMTP id d2e1a72fcca58-8c8792bef60mr38090289b3a.8.1796196744156;
-        Tue, 01 Dec 2026 23:32:24 -0800 (PST)
-Received: from fedora.tailc1fb0a.ts.net ([172.219.65.15])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm17743951b3a.16.2026.12.01.23.32.23
+        bh=/GM/4TFxy02urJ2Xjd6am6QVUSI6LeeUKzuxqWyuuJE=;
+        b=rHymdr2wpZ4XWvXP/f54FBC0learNzlgqsIcfkpJTe2Z0kewfCUtYvT9rBgiu/8Ah4
+         y3fqKCwN2YsII3DkkzbWIR/ccvzeoktyHpfJZpnddl/cM7w/tJ8PoXkKSajtmmyVX7C4
+         OKCIZoxWuL3E0mV5SxEl/Nqe9RdKKj2pjQOjbAFCm8bXFdgIOfAVUQ+JN9oIDEuMegx6
+         xoxIKHopLnPI1PdT7JlMmnzZN1qT7tbUvg0Cv8Rs7ISa+6Nvbf/UliPhd2TSQAuIGu/1
+         flveCxE2tIz+oWc6bdjKmAEIvZsKCdsaWQa76fmumQhTYdQCJ2tuxoKS6bYSpIdRUOet
+         71vA==
+X-Forwarded-Encrypted: i=1; AL+hErHQUILNv+dnjTC2910qVM29Ht5CqKkzh6ZTguO3WvD76Zjcl2c2AUuKmKobdB5TNYMKCf5Kp/CextsHyJQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oMOemE4m4MEw7p26L7fUGxIMxar3N+8vuFMdMinFFDjPGhDlS
+	VQqBwjUfIGzZDznYaNG7MaL8bu/gFVsXU/ZvoiE2FIpHAD6m6aambB5F
+X-Gm-Gg: AZFdTZewBW2qwZ3GAaluif72tLBhn90Vljg/U0VtZIhaoAsc6xgEXiSIGDLx2VWA37b
+	u76AvUI3wxWjziFZLN5xECrVQ57iOSCN6ni4GPHBtZBrpoEWi0k+hDwnanGe1uJycpy6wqbEROD
+	hKTSC5amx+J1D5sNaLLt/7MUMzA8Xi6ddXH7Bodhki6X04u4rOTDGIPRDmn05FODk2K7YG89a/2
+	Fi+1VbICS28rfmVdfAOH+qERlbdfIw+ubsomVtVtMIFbubYlFFquzARkdsDuY/B4hQuVQlUgOBf
+	M+3KunhXcMtOu7U8jJPC9zsENZnZc9JM0aDgu/7OYmfDlox5Nef4fWAIjbj6Po9Ph8LnJ/9JV2t
+	uEE16JQiMSaQjU1uSnBVhObSKOZtd/I3ZUXypc6gUeuEDfWXzDkvWwy4Nt35z+KRqOAtUbgB7ZY
+	3/z+MbSkJZRPID4HSSv5w2DdDrIZ0OCCYZbTdB6o7VGr1OY9GdFw3W/JcfKQbT+C85/gBGhfFb7
+	hSgQscUlHt23HTw8sSnye69XA2okcg79a3HKQtssgOP9iaLSXhboQOAcB/r/YdLO58zRbvJtag2
+	rO/Aqvf8Z4RH3aoOstUMTILcahh7jyHf9Kxt3HLJJdP3gJJ3qd9doljRUdVsnBTQKiCTk5PcTH3
+	HyaL1Cg1x68UPfO93j+VJ9iPkbIOs4NLzbGr0GXMr
+X-Received: by 2002:a05:6a00:3c88:b0:8c7:c13f:9ad8 with SMTP id d2e1a72fcca58-8c87c85ef62mr35621994b3a.30.1796196745804;
+        Tue, 01 Dec 2026 23:32:25 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm21170107b3a.44.2026.12.01.23.32.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:32:23 -0800 (PST)
-From: Artem Novak <artem122novak@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-m68k@lists.linux-m68k.org,
+        Tue, 01 Dec 2026 23:32:25 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Mark Brown <broonie@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Artem Novak <artem122novak@gmail.com>
-Subject: [PATCH] m68k: add Zstandard-compressed vmlinux target
-Date: Wed,  2 Dec 2026 01:32:19 -0600
-Message-ID: <20261202073219.96697-1-artem122novak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH 0/4] ALSA: seq: ump: Fix a program change and test more conversions
+Date: Wed,  2 Dec 2026 16:32:11 +0900
+Message-ID: <20261202073215.2588603-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,42 +102,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an optional vmlinux.zst target for building Zstandard-compressed
-m68k kernel images.
+While adding tests for the sequencer UMP conversion of program changes,
+SysEx and system messages, I found that a MIDI 2.0 program change with
+a bank reaches a UMP MIDI 1.0 client with the bank LSB still in its
+reserved byte. Patch 1 fixes it.
 
-Follow the existing vmlinux.gz and vmlinux.bz2 targets, including
-stripping vmlinux when CONFIG_KGDB is disabled, and add the
-generated artifact to CLEAN_FILES.
+Patches 2-4 extend seq-ump-test. The tests cover conversions that
+earlier commits fixed, and reverting any of the commits they name makes
+at least one of them fail. ump_midi2_to_midi1_program in patch 2 also
+needs patch 1. All 38 tests pass on sound/for-next with patch 1, run
+under QEMU.
 
-Signed-off-by: Artem Novak <artem122novak@gmail.com>
----
- arch/m68k/Makefile | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Prepared with Claude Code (Claude Opus 5.5).
 
-diff --git a/arch/m68k/Makefile b/arch/m68k/Makefile
-index 0abcf994ce55..27086950e7ae 100644
---- a/arch/m68k/Makefile
-+++ b/arch/m68k/Makefile
-@@ -124,7 +124,18 @@ else
- 	$(KBZIP2) -1c vmlinux >vmlinux.bz2
- endif
- 
--CLEAN_FILES += vmlinux.gz vmlinux.bz2
-+vmlinux.zst: vmlinux
-+
-+ifndef CONFIG_KGDB
-+	cp vmlinux vmlinux.tmp
-+	$(STRIP) vmlinux.tmp
-+	$(ZSTD) -19 -c vmlinux.tmp >vmlinux.zst
-+	rm vmlinux.tmp
-+else
-+	$(ZSTD) -19 -c vmlinux >vmlinux.zst
-+endif
-+
-+CLEAN_FILES += vmlinux.gz vmlinux.bz2 vmlinux.zst
- 
- archheaders:
- 	$(Q)$(MAKE) $(build)=arch/m68k/kernel/syscalls all
+HyeongJun An (4):
+  ALSA: seq: ump: Don't leave the bank LSB in a MIDI 1.0 program change
+  selftests/alsa: Test the sequencer UMP bank and program change
+    conversion
+  selftests/alsa: Test the sequencer UMP SysEx conversion
+  selftests/alsa: Test the sequencer UMP system message conversion
+
+ sound/core/seq/seq_ump_convert.c            |   1 +
+ tools/testing/selftests/alsa/seq-ump-test.c | 159 +++++++++++++++++++-
+ 2 files changed, 158 insertions(+), 2 deletions(-)
+
 -- 
-2.56.1
+2.43.0
 
