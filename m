@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197389;
-	b=J4opZX4r+Y3k9Muan217eW5/AIIY07mDLivJGHOdjG0n1JEnPnNjTkVgmGIYJIy44N/m
-	 V8P415RwA2cOvhjQFzG84tZMiVedNdgi1x/0s+S8Ih/XnhDoXX9qIGWjtjpohQxXkDaU6
-	 JkwCGw2axmye/cZvRQww7ESuht0X6p4/8dQq7g9t1BrQs4NiHNuQ74v67l7mgE3vo7xqz
-	 A7Cdvs3KSEwaIVWioSZNJr9A8JYj04B2NmhuUFuknOWGLB9wa3EtXqk7mh7ia0u6zBB96
-	 IVzmI/07VXV1fEtssKCKZz72qnuiMmBW7Ux2OTDHcuPWasqZuTyYkM+KzlXTWl35A+w==
+	t=1796197391;
+	b=se6X5WP1A7FUmYhXG/j4ruAHUTDjep6FFX3EMw9CqF+RBJOTuCZ2j6fdgrDU1NE0/HEc
+	 xxZ7yyjSjEC2JJN2DDEEuypxvnJHkjfQ6puefDzWFQFKYM61N5D19Ow7VCmEXxbnPGObN
+	 sSPio8AMVFp4LiPEUMVf273Uyak6j3bFodFY97CKC4CFpkNKEy0ETNl66cLwycjTZvIGM
+	 zmOoqSqIAGraLhqXMaO1shooB8SnnEF/5pzFX0X4HdqDANJbxkrfvX9p01ri+Ljdq6qnF
+	 jK1fzCIiHPppRJ0G5lIYV0LLqrVHm6p5z5srwkPs1ze/E0YmHtWPtRjmuk5H1S2QUvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197389;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TEIKZv6g28dSnp8Fg40HDc6dJtoJufgPFL29utLDhjQ=;
-	b=5l892/mSyV1aovDCCl9Pd/EkKkqoCWBmadhUbpFlHScYksdb1Cv6vRQDBJMAleQLX+PL
-	 PiPqfKApM9Z+ItpreDxxHzkd2uIuQAMrGaaPvWeYE67YKCPABotVejR5TePWx4Ds1IRse
-	 PQ2hc0nrXI+V/JJtgYHENiqYb3CXl7PXDXuiAuc+v0WyXSAa7d5YVm2if3tP2QV3Lk3bh
-	 JPjKEVC5OiaXpcNW6wJL+JgQ0eXUS0deHOKMVRtyrtoNIekLcLrmKsOOQbkaXen67PeZB
-	 ylia9Qx3hGEkafgqXfa3+BGQv26DtzJUbZg1UHwLodTlnqI7WtZME+/NXpbNJfp8DOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197391;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MKbCb7CRT7V4Sbez9jLH4Okq34QAfNTQ3misOT0nQx0=;
+	b=Jz2ETx0DEzDypzUpAYSZNzZHLDf7JQwhjebbTFWL1f5n4yWGGjfNUvCKCnnCrDdSsymv
+	 Spm94cJ9XrOsoaiwtFMd3ub65WB/Vi49i7QveODW1VMRmH1w8DCR6iFJ1RFKCpZkk9pzi
+	 8QJOr054HVZ0cr/CDM+udhEmtoeGXuIh6bRlSoE+Cd6S6GA0b3KaBqxhh6MWCV4jl5wyi
+	 5vHhn7zSSK9arJxcZKd4Re5S+j0VGJBA76ea2v+35dyEfpcqXS0Bg/QvdnKogeGNvWvNn
+	 uvXJnO5HgC2i0SNpkFwoLlcFyTrve8JpBmyIzW41bVwMfaOgJhfH6JeLiEsSPit8QAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEaRitva;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="YXI/ruCy";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C64606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:43:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C64606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DFA606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7DFA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEaRitva
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-18818daa3e7so6354137c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:43:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197388; x=1796802188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TEIKZv6g28dSnp8Fg40HDc6dJtoJufgPFL29utLDhjQ=;
-        b=lEaRitva6HeXzLAXiJska0jzNuDj+vl4J4Dr+JBYI31REe+XEt0iE7yrjA9e7w5IEs
-         PRoyysi1VyZRj+/czq8tInNKFwybyCDxifX+/bro/eGZmT6HBA8RkZoG+f2Ind8uKjB2
-         LJrWKgCTwx4raYYz/15CXQMeXyCVbNJPfk1n/e6NfR+e2R+gEjRjHGha0rclrXRtIPEn
-         POIwNf9MjPZV+Jdf9KocWUsXOfO7stSPqjlI0wSVxIH9McdEAdypJNzjNHCGXslrtD/5
-         j/3NmUEwnUubhDsMDGv2UgzVQZ2qC3VX400Vg0MXHxX4ErLq2x1pBw9cYnITndgYI8q7
-         rtGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197388; x=1796802188;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TEIKZv6g28dSnp8Fg40HDc6dJtoJufgPFL29utLDhjQ=;
-        b=smDd70VGXLHsXt2LXuPwWNAapX0xvVotBjECLvT56pXN/ieK7yJcuA/IOyX6XARJs2
-         w9C35hhvPZWdfvGtJgRzCRgY19RdGgoGxKYwNw1vo0yDN2soUKwf8nTZx9XmginfFV4l
-         A1ThJSw1M1vGg397mji7421/s7EQ1VBm6WHBG4qcIRxSx+A00IGc4pyUsMEw9fwbMTWA
-         H1+rmTBe86mtLPK2eJ3Tpq5QwU1IHXVXV0FZ0Ou/aAKVSBzjIRO3ccgZzysYTN8A/Eqt
-         JNjB10Qj5knhpq3tjaF39Xx1YTwCjBc73stHjsuUIYUTilTvZyG67f8Fs4G9hZDoyri4
-         CU0A==
-X-Forwarded-Encrypted: i=1; AL+hErHpPwdtMrr2rVFHTMoiAV5R1fgOX1t/Fmcgym0s3hoR//tlIdd02mm4LIexb5RXk/j8aUguLxyoazlU6kk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AYS2Kn6DR8Yqy3isMAcAUZB8a8skeLrmkTbxCiSF3eBpJx4TS
-	4FRTKgT1F/nycHrFX5Y9efwtJtuwJzJICV7i5W6oqnY+bbGwZfOZ4Cc5
-X-Gm-Gg: AZFdTZdOOW4Kyq6cLTKvgVJ72gF+RG0TBgcRYSDEctu8C6MhHYe68TQk2Xg3oQsb0zb
-	n8D6HdD2XTe7DCvw9gqh30br0DFjzFzny42GsnYW8gz2cDDerIN6iby+YA6rj5KmNMQf2D7BUht
-	LYEBAs6LYMyvDePhkxBVXUup1VoPf2JeOdsKYP2T1r8kgoYjLvX6ITVSLG1zMpdE8Oh00gzi3Zq
-	z5KF+rrr0GFLsgGeRgkRB72B2wl3ZQQCZeQ6zM2ZDl2H14YHyeHOv8IRdZHiHOehYtGjNsOOTAq
-	Lbts/oNAViJaj7AU348JSRw/TAjquJk+vPO1F0LVaVxD68EeWUn4lb006AhmO7pZGAlecTYPEnn
-	FNRVgLnPKy3Gwofkk78kW+TJ6xnBnFyTYwfkg+6AUJTp+GH3NNHknr+48PsJ+7TEQa+xJEERMBU
-	4qw1KHyqb424U3dcM5jiACGmkeppo3vu9LrgGWhg5QslffhUCgsgsR2gQUKKZ9Zt6/GutDqMAsI
-	O7WE4VVqDG5Hdh3pS39Egz8sSrPAidJ2kTCW7eCI4jXGv5byTCaWHN17QrkRGw12+KZ/nG1Yvpa
-	XWrlO1G31lStgdDlXEGq/AG679e/5fs=
-X-Received: by 2002:a05:7022:1114:b0:190:716:4822 with SMTP id a92af1059eb24-1b5568c17fdmr34258225c88.8.1796197387723;
-        Tue, 01 Dec 2026 23:43:07 -0800 (PST)
-Received: from penguine ([157.15.89.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm91223922c88.8.2026.12.01.23.43.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:43:07 -0800 (PST)
-From: Swapnil Shinde <shindeswapnil028@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Swapnil Shinde <shindeswapnil028@gmail.com>
-Subject: [PATCH bluetooth-next v2] Bluetooth: btusb: Disable autosuspend and add shutdown reset for RTL8723DE
-Date: Wed,  2 Dec 2026 13:13:00 +0530
-Message-ID: <20261202074300.8745-1-shindeswapnil028@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YXI/ruCy
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274cDh2760053;
+	Wed, 2 Dec 2026 07:42:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=MKbCb7CRT7V4Sbez9
+	jLH4Okq34QAfNTQ3misOT0nQx0=; b=YXI/ruCyJ9N7BzjUDaP4wZDjOLZLQMQoz
+	CaDrhZ61TxDD1U6TUNCJiiCCCdWMQSX5fuJBi/9htiKf3YGT/kHepz0QNuguT74a
+	jc+Y7N6k+lrM1mHMcb9zJ8uYhogooD/peCI3t7VOG0M2LrUVStr6qUrhJcy4irNR
+	QS9Kiwr29/xdgj7XQ5XxCQi4aNRaUyG7RsmHr9evHGz9fpRMttWqKfUPb4QrpKNr
+	4NF1c0TvSQISioJHqFoMFiw2a+jdHn5qlldT8jDNc/u0xb2xUaZbY/07YqkJowGw
+	ANBJZhgmNpCpQUY4HMGVmOu1QVDF6obxmwNNxYvt4MeR4HcRhRdbQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchrhfq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:42:41 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nQZb2046287;
+	Wed, 2 Dec 2026 07:42:41 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs8tvp-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:42:40 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B27gYbe42533160
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 07:42:34 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BB60E20040;
+	Wed,  2 Dec 2026 07:42:34 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B3CB320043;
+	Wed,  2 Dec 2026 07:42:27 +0000 (GMT)
+Received: from shivang.com (unknown [9.67.68.246])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 07:42:27 +0000 (GMT)
+From: Shivang Upadhyay <shivangu@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
+        ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
+        joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
+        mbenes@suse.cz
+Subject: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
+Date: Wed,  2 Dec 2026 13:10:57 +0530
+Message-ID: <20261202074059.899491-11-shivangu@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202074059.899491-1-shivangu@linux.ibm.com>
+References: <20261202074059.899491-1-shivangu@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,124 +97,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMCBTYWx0ZWRfX+wHwNfOYcdQm
+ PkpZuIFVnltiF8n16V1SPg8IiNUesu55oENA1OujmDJSSGFFVNQehY13Woiy57Iq+wQfXWExjrH
+ EtpX7lSBnl0czbAg/dP2QHDP/Ck6djW9IpcwKNyRzkXnW9A4bD/BUd9gIc0Z1i21BLeH988Eosw
+ psPI/CijH95zEbUbfO/nPZZsnH3JYESBTEqdyDzDchdO8bBufQa//ghuszfZQWU5fCzCnWUgR96
+ jHyydPpI4Nlf4ip5hw+0NgMXP03X2aMe+6bj1+AxhakE3I5UzrP3EI/1AqZbVtMNtvuyVaabggj
+ 0mqTAJ1zPGhVg+ybX7IMqqgV7AvFytnEReXOHgtvaMQ8cGWQ7ZF333MEHGeBPpJdW3dzL3NyMVd
+ 7Jqjo5rtj9PxpWESOLhynYChb7Ts0+HPjTvnEGH65q1oQ6ufsXOpcsJ2zPCtCi2ZVBudfweTT9z
+ sib82itbLWTsehW+yBg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0fcbf1 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=pGLkceISAAAA:8 a=VnNF1IyMAAAA:8
+ a=1p1SQwEAz84y01K1u1cA:9
+X-Proofpoint-ORIG-GUID: vf_H2MN2Yci_SnEV0Hwy7eidQohLAKcO
+X-Proofpoint-GUID: VCRPtSFXHjbRQyfwwi9TuIiSMGP6ZrWI
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMCBTYWx0ZWRfX6G54I6bh992x
+ VHgkQHectL38sI8sfbByK6QtIHHX/C8Ky+OiY3k819fZn/H4mXiW6Jq7n+bs4/BcliQrEUARSrC
+ UTNq9SV6i1syQzMpQ0Bt308/2MFTcxk=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020030
 
-On Realtek RTL8723DE combo adapters (0bda:b009 / 10ec:d723), enabling
-USB runtime autosuspend puts the USB Bluetooth interface into L2/D2
-suspend while the PCIe Wi-Fi MAC remains active, wedging the shared
-power rail across a warm reboot when Bluetooth is toggled off mid-session.
-Additionally, btusb_driver omits a .shutdown callback, leaving Realtek
-firmware active across kernel_restart() when Bluetooth remains active.
+- Unconditionally build objtool on powerpc
+- Select ARCH_VMLINUX_NEEDS_RELOCS, so that relocations are kept in
+  vmlinux.unstriped file
+- Add vmlinux.unstripped rule in Makefile.postlink that runs
+  objtool with --alt-fixup --link option on 64-bit Book3S.
 
-Disable USB autosuspend per-device for 0x0bda:0xb009 during probe (and
-re-enable it on disconnect), set HCI_QUIRK_NON_PERSISTENT_SETUP so
-turning Bluetooth off and back on mid-session reloads firmware cleanly,
-and add a .shutdown callback to clear remote wakeup, reset active
-controllers, and stop USB URBs cleanly on reboot.
-
+Co-developed-by: Nicholas Piggin <npiggin@gmail.com>
+Signed-off-by: Nicholas Piggin <npiggin@gmail.com>
+Co-developed-by: Sathvika Vasireddy <sv@linux.ibm.com>
+Signed-off-by: Sathvika Vasireddy <sv@linux.ibm.com>
+Signed-off-by: Shivang Upadhyay <shivangu@linux.ibm.com>
 ---
-Changes in v2:
-- Use per-device usb_disable_autosuspend() in btusb_probe() paired with
-  usb_enable_autosuspend() in btusb_disconnect() instead of mutating
-  module-global enable_autosuspend.
-- Set HCI_QUIRK_NON_PERSISTENT_SETUP for 0x0bda:0xb009 so firmware is
-  reloaded cleanly across userspace Bluetooth off -> on toggles.
-- Guard hdev->shutdown() with if (!err) after usb_autopm_get_interface()
-  in btusb_shutdown().
-- Confirmed across cold boots, consecutive warm reboots, and runtime
-  radio toggles on RTL8723DE with stock rtw88 (no rtw88 changes needed).
+ arch/powerpc/Kconfig           | 1 +
+ arch/powerpc/Makefile          | 2 +-
+ arch/powerpc/Makefile.postlink | 4 ++++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-Signed-off-by: Swapnil Shinde <shindeswapnil028@gmail.com>
----
- drivers/bluetooth/btusb_main.c | 44 ++++++++++++++++++++++++++++++++--
- 1 file changed, 42 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7d510c3..6be87d2 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -1018,6 +1018,7 @@ struct btqca_data {
- #define BTUSB_HW_SSR_ACTIVE	17
- #define BTUSB_WAKEUP_BROKEN	18
- #define BTUSB_RESET		19
-+#define BTUSB_NEEDS_SHUTDOWN_RESET	20
+diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
+index c3b6cd655606..a759392ea855 100644
+--- a/arch/powerpc/Kconfig
++++ b/arch/powerpc/Kconfig
+@@ -273,6 +273,7 @@ config PPC
+ 	select HAVE_NMI				if PERF_EVENTS || (PPC64 && PPC_BOOK3S)
+ 	select HAVE_OPTPROBES
+ 	select HAVE_OBJTOOL			if ARCH_USING_PATCHABLE_FUNCTION_ENTRY || MPROFILE_KERNEL || PPC32
++	select ARCH_VMLINUX_NEEDS_RELOCS
+ 	select HAVE_OBJTOOL_MCOUNT		if HAVE_OBJTOOL
+ 	select HAVE_PERF_EVENTS
+ 	select HAVE_PERF_EVENTS_NMI		if PPC64
+diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
+index 9385db478c59..b246e5ab8ba4 100644
+--- a/arch/powerpc/Makefile
++++ b/arch/powerpc/Makefile
+@@ -398,7 +398,7 @@ vdso_prepare: prepare0
+ 		$(build)=arch/powerpc/kernel/vdso include/generated/vdso64-offsets.h)
+ endif
  
- #define BTUSB_PROTO_LEGACY	0x00
- #define BTUSB_PROTO_H4		0x01
-@@ -2157,6 +2158,7 @@ static int btusb_open(struct hci_dev *hdev)
- 	}
+-archprepare: checkbin
++archprepare: tools/objtool checkbin
  
- 	data->intf->needs_remote_wakeup = 1;
-+	set_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags);
+ archheaders:
+ 	$(Q)$(MAKE) $(build)=arch/powerpc/kernel/syscalls all
+diff --git a/arch/powerpc/Makefile.postlink b/arch/powerpc/Makefile.postlink
+index bb601be36173..5a1f6493581c 100644
+--- a/arch/powerpc/Makefile.postlink
++++ b/arch/powerpc/Makefile.postlink
+@@ -43,6 +43,10 @@ ifndef CONFIG_PPC64_ELF_ABI_V1
+ endif
+ endif
  
- 	if (data->proto == BTUSB_PROTO_LEGACY) {
- 		if (test_and_set_bit(BTUSB_INTR_RUNNING, &data->flags))
-@@ -4735,8 +4737,14 @@ static int btusb_probe(struct usb_interface *intf,
- 		hdev->reset = btusb_rtl_reset;
- 		hdev->hw_error = btusb_rtl_hw_error;
- 
--		/* Realtek devices need to set remote wakeup on auto-suspend */
--		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+		    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009) {
-+			usb_disable_autosuspend(data->udev);
-+			hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-+		} else {
-+			/* Realtek devices need to set remote wakeup on auto-suspend */
-+			set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);
-+		}
- 		set_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags);
- 	}
- 
-@@ -4879,6 +4887,10 @@ static void btusb_disconnect(struct usb_interface *intf)
- 	if (!data)
- 		return;
- 
-+	if (le16_to_cpu(data->udev->descriptor.idVendor) == 0x0bda &&
-+	    le16_to_cpu(data->udev->descriptor.idProduct) == 0xb009)
-+		usb_enable_autosuspend(data->udev);
++# Fix branches in __ftr_fixup segment, with help of objtool
++vmlinux.unstripped: FORCE
++	$(objtree)/tools/objtool/objtool --alt-fixup --link "$@"
 +
- 	debugfs_remove(data->force_poll_sync_dentry);
- 	data->force_poll_sync_dentry = NULL;
+ clean:
+ 	rm -f .tmp_symbols.txt
  
-@@ -5105,10 +5117,38 @@ static void btusb_coredump(struct device *dev)
- }
- #endif
- 
-+static void btusb_shutdown(struct usb_interface *intf)
-+{
-+	struct btusb_data *data = usb_get_intfdata(intf);
-+	struct hci_dev *hdev;
-+	int err = -1;
-+
-+	if (!data || intf != data->intf)
-+		return;
-+
-+	hdev = data->hdev;
-+	data->intf->needs_remote_wakeup = 0;
-+	data->udev->do_remote_wakeup = 0;
-+
-+	if (test_and_clear_bit(BTUSB_NEEDS_SHUTDOWN_RESET, &data->flags) &&
-+	    hdev->shutdown) {
-+		err = usb_autopm_get_interface(data->intf);
-+		if (!err)
-+			hdev->shutdown(hdev);
-+	}
-+
-+	btusb_stop_traffic(data);
-+	usb_kill_anchored_urbs(&data->tx_anchor);
-+
-+	if (!err)
-+		usb_autopm_put_interface(data->intf);
-+}
-+
- static struct usb_driver btusb_driver = {
- 	.name		= "btusb",
- 	.probe		= btusb_probe,
- 	.disconnect	= btusb_disconnect,
-+	.shutdown	= btusb_shutdown,
- 	.suspend	= pm_ptr(btusb_suspend),
- 	.resume		= pm_ptr(btusb_resume),
- 	.id_table	= btusb_table,
 -- 
-2.56.0
+2.56.1
 
