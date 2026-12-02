@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210713;
-	b=uhsLWULELZWOFIF4kMFtFQ8c8PUOOAlzjFdHsLwn8mSDR5pe5GuZJYOL6B1GxDidqnPO
-	 u+O6Mrqk7Z5ATMMDXg1bUzZr6IINKxD6zr45raHAuBYlz+UXMjzy7btTx5bzxwkQ26jAw
-	 kP6H61fFIH2ZCvfCa1r+TljoYB7AYXQMRVWVKvz5dWyxuC5yd7pEAXvqY/Sr2qHyBNc4V
-	 cNasrBacwWyGZBTnX6B9rFpaNRIlPwCLtjyml2TxPJa2Texkg/9fy4O8CXUnLYJZebsOE
-	 hgka2Dj6YlfPZzKCrSBKL4i9uQG+aFii4jmF90p9f8ajhHHeYMOrKDb7ZarlPrWGMiQ==
+	t=1796210745;
+	b=koKzcOqdGEZpihvZBU6uV4ipqvJnqf1ZmUn/XCRrf2ptbal4Mjf8XpBXbhgnwKjIDmle
+	 0pgCzzHRTK29we3lIBpzrO4nHKkoW8aExnydb/7vxehboF3DA6+mdtSEWP3Hs10JDHkoU
+	 wzUeOMPeXgrEifgpPz90Xdv9vMawobGwRTs7Lk1NXSbsz1KCKF2pt2s2SYmX5Bb6loUNd
+	 9V3J0p0bnWXAuteVz91A+1f2+vI9aANQ1SoFksgPS+HokayGKzAEhB45SiQyiKE0eCYuL
+	 0ABlVuP/HiJqks7utNxTaawsEBIlbHz3ZejIgvSyBUOwZJxU8cCOF9RB94etmXF4bbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210713;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:Cc:References:Content-Language:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LWfntKuTliV0e7uluudZ5lZChDu/yx97YspOgfCzabk=;
-	b=zclPuaosB4g54SMubpwYD2wNoRTyHfbldqENOXvfd88Kfb4a7W4lzAxMkvYKM7d4ifgl
-	 4DMCod1u1O9KhO9EPELcjn3SVH+6jalF+JBLCKx/Z+T9SLVuPp5iwvGmta+pCZyElzbMV
-	 GLBv43OcrOdAtuE5OvQBSZGze3DHdXx8AV0mQygal0+Mm9uadbEtTwhf9MnTrn61guWV7
-	 dPgOv9yeIqA8xoAPkVI41xO+iDBYLVHB3a2j/Flz/s9iTn90di6A3sqR/Yo4XTB2Gp1CX
-	 TKrUud1LFBN0+Wh5g5pnrIVYbKecOODLFrkS7h04XYZz8dQ2DQxzIvhqWS1OdqRnMIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210745;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=Ga8cPQzg75wLJ4b2+ez3xeh5cIL/uniuiHEcDJ8WpAQ=;
+	b=PQL3v9llPfaAhlhWhWroS5+9pbx7mlsKzrUlzIuf8IYDJgJvbR4hxWrVUbFqYF9MrUF/
+	 gIvDBj02UX1+i0R14UCASH2RfQuqSr2Em3rTWHBN1kFISPIzY0T3E5MF9EILyOYfQPL0o
+	 3dZFeZvk2ngQw3LIfYHef8CrnPAgwxGvFlQFGHr/NC/16X4bT/kGIPUhsGpLWXHzU8ZyM
+	 6v0ytCbdYEUQ65E2xX1HaDnAjeNSVIwWOufOlU6vt+ewvMzrywjSpcI8hK3DK7kNAZKco
+	 cilGiaLG1FxUJt+m8ROP/qNl4IOa7D3UFUAPyMjCVFEJ8WkLoXvGpRYqf3V3LSTv/rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GP9vOk9B;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 26BA4606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26BA4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rq9BjGd5;
+	arc=none smtp.remote-ip=95.215.58.165
+Received: from mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27E5606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F27E5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GP9vOk9B
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7C72A1570;
-	Wed,  2 Dec 2026 03:25:09 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.91.208])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B69473F7D8;
-	Wed,  2 Dec 2026 03:25:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796210712; bh=570qsZM9STxunOazuEVh0QxT227hq1A6FcXKEmDf2Fg=;
-	h=Date:Subject:From:Cc:References:In-Reply-To:From;
-	b=GP9vOk9BBUMYlJMM97WLL22CbyCqA5aB5b3ANSepuIaRCcBZjaiwCVl8B+17xSP5N
-	 t+JgSxc96erwDrmSFIn5Awfs0FOoeDgOsDoJmcvc6wCB1pNb30DV6MuH7AdSAhE6s8
-	 +JA1PJmWccCDn1GhQVaBCn5sz11r2N71T9Dj0gWI=
-Message-ID: <146269e3-c4ce-4fa1-bedc-79bfc5dddd8e@arm.com>
-Date: Wed, 2 Dec 2026 11:25:09 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Rq9BjGd5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ga8cPQzg75wLJ4b2+ez3xeh5cIL/uniuiHEcDJ8WpAQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796210743; v=1; x=1796815543;
+ b=Rq9BjGd5U+9l3gRikFMv8dVjv2bDXgi1w6/mEkKOW9a1dwvbIWaNvEwt3qBFS0z9D5STwlna
+ YWMbMiGtFxe307jYocPFHtr2KVUp4b3vB3/kaETLsV1fJvPOQW7VNHxgOgIip5emmDQh04z0rSr
+ W3Hlud0mOHYphXAzs3VfzHrQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7c15b335b1ec5a9e;
+	Wed, 02 Dec 2026 11:25:42 +0000
+X-Mizu-Trace-ID: 7c15b335b1ec5a9e
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c35549daeaso4818e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:25:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFxuomg5MYqCaU0PVgxT320kotra/fvRhFK4zD1mp0h0k3fATop9Pst1aa+ZzWSfztmEsltSdaxmck+VZw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++G2sc/lCAVRe2Ru8ObEwJf9MGj2awprr0RWVAEg2qyCFXod7i
+	LxFEdrm/01SuozXXxuxdpWmcW0xWPQhn1Y5Hs9qTJ0r+wSvdCZMtbwdCtbgWraJ0i5vcbx+csYw
+	pkeldbdv7AKxwQgfWTvMQ+ywm57H33lDm5xJ0whNT
+X-Received: by 2002:a05:6512:3e11:b0:5c3:6caf:669b with SMTP id
+ 2adb3069b0e04-5c36ed1bb94mr95297e87.8.1796210741054; Wed, 02 Dec 2026
+ 03:25:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,108 +66,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v3 3/3] fs/resctrl: Allocate
- rdt_l3_mon_domain::rmid_busy_llc using kvzalloc_objs()
-From: Ben Horgan <ben.horgan@arm.com>
-Cc: tony.luck@intel.com, reinette.chatre@intel.com, x86@kernel.org,
- Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com,
- fenghuay@nvidia.com, bp@alien8.de, linux-kernel@vger.kernel.org
-References: <20261125164753.3759904-1-ben.horgan@arm.com>
- <20261125164753.3759904-4-ben.horgan@arm.com>
- <e188fb80-e28a-446a-9440-e4f0e9c98828@arm.com>
-Content-Language: en-US
-In-Reply-To: <e188fb80-e28a-446a-9440-e4f0e9c98828@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-4-0469743c47d8@arm.com>
+In-Reply-To: <20261125-host_gicv5_fixes-v4-4-0469743c47d8@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Wed, 2 Dec 2026 11:25:04 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTy4K4szhmVegcpeY2P=udAvUW5e4E_oR1+1Fa6k7MAzcQ@mail.gmail.com>
+X-Gm-Features: Aa3M54r_SRCC37Bi_l8UlKTcUuSpXn82WGnYquL365t37I8a21mVqSRKX89BO98
+Message-ID: <CA+EHjTy4K4szhmVegcpeY2P=udAvUW5e4E_oR1+1Fa6k7MAzcQ@mail.gmail.com>
+Subject: Re: [PATCH v4 04/13] irqchip/gic-v5: Serialise ITS invalidation commands
+To: Sascha Bischoff <sascha.bischoff@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 02/12/2026 09:59, Ben Horgan wrote:
-> Replying to myself...
-> 
-> On 25/11/2026 16:47, Ben Horgan wrote:
->> The bitmap rdt_l3_mon_domain::rmid_busy_llc has
->> resctrl_arch_system_num_rmid_idx() entries.  On an MPAM system this is the
->> number of PARTIDs multiplied by the number of PMGs. The maximum possible number
->> of PARTIDs is 0x10000 and the maximum number of PMGs is 0x100. On a system
->> approaching these limits the kmalloc() based allocation will consistently fail
->> and hence fail to bring the monitor domain online.
->>
->> As there is no equivalent to bitmap_zalloc() that uses kvmalloc() or vmalloc(),
->> open code the allocation of rmid_busy_llc using kvzalloc_objs() so that large
-> 
-> I chatted to James offline about this and he suggested that even if resctrl is the only user of a kvmalloc() based
-> bitmap allocation that I should make some helpers that could be used verbatim in the bitmap core code even if they at
-> first start life in resctrl. I'll also do some better searching to see if they would be useful elsewhere.
+Hi Sascha,
 
-Looks there are some more places the helpers would be useful.
+On Wed, 25 Nov 2026 14:40:26 +0000, Sascha Bischoff
+<sascha.bischoff@arm.com> wrote:
+> The ITS uses the shared DIDR and EIDR registers to select the DeviceID
+> and EventID to invalidate. Event invalidations for different IRQs can
+> overlap, as can an event invalidation and a device invalidation. The
+> per-IRQ descriptor lock does not serialise these commands, so
+> concurrent writes can cause an invalidation to use the DeviceID or
+> EventID set by another concurrent invalidation.
+>
+> Serialise the command register writes and STATUSR.IDLE polls for both
+> invalidation paths with a per-ITS raw spinlock. Use atomic polling
+> while holding the lock.
+>
+> Fixes: 57d72196dfc8 ("irqchip/gic-v5: Add GICv5 ITS support")
+> Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 
-linux$ git grep 'kv.*alloc.*BITS_TO_LONGS'
-drivers/md/dm-pcache/cache.c:   cache->seg_map = kvcalloc(BITS_TO_LONGS(cache_dev->seg_num), sizeof(unsigned long),
-GFP_KERNEL);
-drivers/md/dm-pcache/cache_dev.c:       cache_dev->seg_bitmap = kvcalloc(BITS_TO_LONGS(cache_dev->seg_num),
-sizeof(unsigned long), GFP_KERNEL);
-drivers/md/dm-verity-target.c:  v->validated_blocks = kvcalloc(BITS_TO_LONGS(v->data_blocks),
-drivers/net/ethernet/mellanox/mlx5/core/fs_pool.c:      fs_bulk->bitmask = kvcalloc(BITS_TO_LONGS(fs_bulk->bulk_len),
-fs/verity/open.c:               vi->hash_block_verified = kvcalloc(BITS_TO_LONGS(num_bits),
-fs/xfs/xfs_zone_alloc.c:        return kvmalloc_array(BITS_TO_LONGS(mp->m_sb.sb_rgcount),
-kernel/bpf/verifier.c:          env->callx_edges = kvcalloc(BITS_TO_LONGS(cnt * cnt), sizeof(long),
-lib/region_alloc_benchmark.c:   bitmap = kvmalloc_array(BITS_TO_LONGS(max_cap), sizeof(*bitmap), GFP_KERNEL);
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Thanks,
-
-Ben
-
-
-
- (The arm64
-> asid has large bitmaps that don't need to physically contiguous but these allocated once at boot so we've already got
-> more problems if those allocations are failing.)
-> 
-> I'll re-spin with some proper helpers which I'll call bitmap_kvzalloc() and bitmap_kvfree() unless anyone has any better
-> ideas.
-> 
-> Thanks,
-> 
-> BEn
-> 
->> allocations fall back to vmalloc().
->>
->> Fixes: 264c285999fc ("arm_mpam: resctrl: Add monitor initialisation and domain boilerplate")
->> Signed-off-by: Ben Horgan <ben.horgan@arm.com>
->> ---
->>  fs/resctrl/rdtgroup.c | 6 +++---
->>  1 file changed, 3 insertions(+), 3 deletions(-)
->>
->> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
->> index c55f125ce9a1..a8eebb5a5c4b 100644
->> --- a/fs/resctrl/rdtgroup.c
->> +++ b/fs/resctrl/rdtgroup.c
->> @@ -4503,7 +4503,7 @@ static void domain_destroy_l3_mon_state(struct rdt_l3_mon_domain *d)
->>  	int idx;
->>  
->>  	kvfree(d->cntr_cfg);
->> -	bitmap_free(d->rmid_busy_llc);
->> +	kvfree(d->rmid_busy_llc);
->>  	for_each_mbm_idx(idx) {
->>  		kvfree(d->mbm_states[idx]);
->>  		d->mbm_states[idx] = NULL;
->> @@ -4624,7 +4624,7 @@ static int domain_setup_l3_mon_state(struct rdt_resource *r, struct rdt_l3_mon_d
->>  	int idx;
->>  
->>  	if (resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID)) {
->> -		d->rmid_busy_llc = bitmap_zalloc(idx_limit, GFP_KERNEL);
->> +		d->rmid_busy_llc = kvzalloc_objs(unsigned long, BITS_TO_LONGS(idx_limit));
->>  		if (!d->rmid_busy_llc)
->>  			return -ENOMEM;
->>  	}
->> @@ -4646,7 +4646,7 @@ static int domain_setup_l3_mon_state(struct rdt_resource *r, struct rdt_l3_mon_d
->>  
->>  	return 0;
->>  cleanup:
->> -	bitmap_free(d->rmid_busy_llc);
->> +	kvfree(d->rmid_busy_llc);
->>  	for_each_mbm_idx(idx) {
->>  		kvfree(d->mbm_states[idx]);
->>  		d->mbm_states[idx] = NULL;
-> 
-
+Cheers,
+/fuad
