@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207041;
-	b=Rnt/H3Rd+USDLhjvw1/ygcBdSqTg7MLzZs+2Ux1x4JmKE49/Dy/zLgtkbehxf/Cjr0dY
-	 V91D9rc9rVAknor51iQGwckOkF5S07ZVQfCCo/2c1EZQz5WgSlkgh8wkTNGmRh6XJVBDI
-	 frm/TG710j1iwEsI/6Yyb0LoALa4iMlM6YkE5LgyX+w4FQF3fk+uOGWCmBBbjf1SGAp6s
-	 xCdGJMudmP7i4xvFuX0iwDKjWcbevLAl+rB2/hRbaPWB0wPFODWrRDKdo0vuMwUF3c/61
-	 KeiNmb7FXZlnMye35+Zk2jLEqU9wqHjKClPB3GlTFUwgZxWtNkmWWGGgi3oBL3bTRng==
+	t=1796207068;
+	b=zZTsm0dtGWTnjya4MSCzsgQ7DCJhRTNP5eW+NIsMMUx6bIe/lA5z7cSkzlSZlCLfDOIf
+	 Sq0awEXZ7NmpXDWxEe6tB+qbPV8DmkFtNAUzrHB3hrIlg+BK6Q67Y4HfhuBzF5SfwzcCl
+	 VlOgKvODFROGNEqP+gjHrJKBfddbMSvzT2v5wbCpRHlf/LVCPvVCYOA65pIxQ036gl27N
+	 0wMEzku3WP4rwCG5xvKxiFbGlgBay6TVvExTMM1eJUxdZ78we1dAjqtA+WbN/8LcCi61O
+	 G6RCjkyybAdXQp4E+jmQVVpuyA0CKoyyELK0y9IGkxRj2mYiXajgCyxdvPqq7usNBQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207041;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
-	b=Eyr8OQAMhG7osLnpgJyRfJM69KUWG5yuoMUy5J6ZcQzl0kmjo73DRLmNMq0my0doU1o3
-	 o9Bbe6KpInKfR6Qvu3BP12KYVk60DrZGP26DuNNLPq3PU+zSf1tEPRMqvptQplcsbqXSE
-	 nOm99Fxc8TN3o0UvjyrthKI32GkPAIAh55MjHUSkOO9927Ui8J4SC5d6mWtgQJ+eaRwyN
-	 i2HOWKTtHH4kuE8OJSm8gDGQBCZgAAkUIugMGyGdy3PF5u2ZPfxFeMpTbRP1KJV2m+DQH
-	 2o/V4WUB10ksbP+jLv5k+OmsGMIyiSVOPAToZtfWrDRHwSnk1IoGJCKUXLgCkSWPaQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=2EYZkK7Jd8UxxqE0y+Ia1/77zKfsArDSYKweE0ZSIvM=;
+	b=DpksQL8rV8PBJia+MCEwkLYbKge9P4nW8orjNHnTLIVRDLNs5wlQtBCc3gEF2RxqqLvW
+	 o5sMlINR4ot6D540hYqpewY3+5DREvR8Q9TU9qOdqBu+dEXzgQ9yZvI0p7QUDbUqXFioe
+	 AvmlBX1WFSXLwF7h6Ac/LHyiq/at6TWBXIJNj2AZnLpyD4dBkj68n3Xq2abkGY+bkeAP/
+	 si+7tQBsJ7r9kFwn0Zn659gL9EYiZYpZIGPcWwigPJpc/7TkXYZIBRXqLlrYhX77APXA0
+	 lkWio90sQW16SpznrXTh2GwUiek3dhaE/nku1YXomxKyYIlBXKUjYHtifl3lORd0LCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NmcXbhT;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DDC3606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DDC3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8634b4bb1f7so5905086a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:24:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207040; x=1796811840;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E90F606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E90F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NmcXbhT
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b51284667cso748364a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:24:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796207068; x=1796811868; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
-        b=z+El4w6D8iCjfK3T2i0mm26fuPrMD7HM01/cScYkre4kVgn85MDAjjUezng6yMsnNd
-         eCoV11WllUr397WouHtCmYCUwcuBpOAJlZodHlc4GyL5mFRvKM2hyKHbiZWkZMevp3l2
-         jtqkHVSXtuhEaBtmz8LjHuPWqyp9MrwC09WP7ntp76Ejjt7TJEVxZtrzt3967jBRzuWs
-         1XkZADfhTFF/u6iwoN/zmpqNS9cwaamRNQlVru7mWdJAJs4rE28VTJfgS3WU/UMZVhdo
-         L1MYvTKx+KJEW7YX+1WpkJqUnAA6s2UJpix6kSKF2Od/oK1QGGpjNHhArYsP076fqMwN
-         hjnA==
-X-Forwarded-Encrypted: i=1; AL+hErGCRFi4N7gFLnZIUL2Bq/NKB9O3d+FyJCJLBZR3HEz8BZWa79inGzQuBCOFu/bLnWmtpsZlySygpHibeBo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PQf3zUvpeVfIqSIX912k4nH5/3VSEHdIvHihYLovPNDpR314s
-	qDLq0oCQgOZdrWSYu9SGsG7MFd8BP+ltyD6dsE/3kFvfXkCDdC07KIqAwbHZ6ZI+cZ95euUi2v8
-	6MdAlEaZKjJTIpVr+WQY7yMRHoK0pxgw3te/SWXPuf+npM91zvZv02Xqyrto=
+        bh=2EYZkK7Jd8UxxqE0y+Ia1/77zKfsArDSYKweE0ZSIvM=;
+        b=0NmcXbhTs0yHafJOujsxL+EL8FMyLyPoHdxLaz0eXctp3Z12HIFUoazMP81DdPv1m+
+         N3aunNdjaq3VQPuHWxSkIVazf583Y1pJxx0lcNJBWxE1NAPEn49XDcxa+rbTwQzyOU9W
+         EWZ5YurC5YssLaclrThhAfE4VpBh1OA6GgiHu34euShk2RocUozxtkEJhxefFlPle+vi
+         IsiE4tTM80zRGt1yEbagY8My0EYUwptzMDhQJX2wCNxGeiZWZJ57pqY/RS7ZvknIR/W+
+         gbtQUG6cetUCaB6osi99VvcTjrCsrJ8tFu26SIACTvTBW98x1UKhQ4uIooaEfTQPMiFP
+         80PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207068; x=1796811868;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2EYZkK7Jd8UxxqE0y+Ia1/77zKfsArDSYKweE0ZSIvM=;
+        b=iK80XBeKSn8Oj6o4NH42TEnI904dwLfcsO4Fhdfwck/O//Izaee+u+8y2PhLm6bFaF
+         Tt4WeYrBMQqTa4wOm2l3UjLZT/KBLdJu5UyTVVOm1dar0IKTJXutnTAoKUweREivgIO4
+         WaJFtW4nbK7ExD5KGeYP1mty8lorjocjTVpCntD+Nq8s5zV7juFElvRmVlw2OK/6Idaf
+         xijZhdhIe8Md4YIeXv15B6yTjZ7rmFdwx4b05J1KMo76OKuvmj6ZT7Dm17HYCvJiow7A
+         +n97F6vNLmirKFLPxIinv9cQqxnj8BMUpa8Ide5wzsUi8zNGTM6X9zZJDyIgh35q7Nwp
+         aSjw==
+X-Gm-Message-State: APuU4Z+3Gyk1oYlgAYXGb3zvrLHdyjKhBgf17ldnkTeKQRj4xLcKCoHM
+	hpVr81zgTqVAJUFRzOMZ6YUGpdQ3VA0JEMloib/RPiCr8i9yfQ/UGOmy
+X-Gm-Gg: AZFdTZdtWqg7vNKqGc09axgZShIaKcW/ruYu28SbcNT8HF9NII+mkJXphok2XBfoh1t
+	Q9nRm2rtgrZ/TN8T9v8UZygeUi+F3TrA2CdE6paIiWAWQKa6Uxw3IvA2vDdmWvhuzTgrHSeMSRk
+	h64zFmIP3+t1NteFnCBOp6Zj5z2JnLrLpHKP9RXAA/cNYe/HO+uWcID1S4bIQ6sweI5Bn8J9taN
+	Ytt1zbnXu0aT7xlZK+LYc0b4MARdkYi4KxlhmaBIkyholKJh41sTEvHhpj0IhdqlBD/Z893iQU3
+	Eob/DWSpShKSM5DqL2U2j8IXxiNglNltHkV4/VE5d1YwBhoyfO9xHlz2AEuxsMZquuwLBkmhZ0K
+	DwJaredSKypWsvLbRNmXcOb1cqmnsb+j3w9GpmUZyYGtzgQFK1RWg+cgJxs+5cnxbyFC7T/5N4B
+	1Lt6mxrVZqh4ihsFt4y5UvWbXA9J7hS/6VaxDtGxD3mk0CfHDzbQwwW11loBMv7AMxer5nMaE5c
+	BTsmPhfmcLmrUwC2rNnT/7FWEUFzscGufN2rcDZR5yAlOWUqf3MgMtcLSifYVih2Eniv6I6CWOQ
+	I44JrT3xOYqYsuSe4UdT9mEPqmjCfzZy0H0yO5u1xvCvgYjHdhWpWXnHdG0=
+X-Received: by 2002:a17:90b:2f8f:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b41c94b39dmr64484571a91.5.1796207067378;
+        Wed, 02 Dec 2026 02:24:27 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm62190052a91.4.2026.12.02.02.24.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:24:26 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Wed, 02 Dec 2026 19:24:19 +0900
+Subject: [PATCH] lib/tests: extend KUnit test for bitops with hweight APIs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,109 +90,308 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c211:b0:573:6ee8:23b0 with SMTP id
- 5614622812f47-57a0ac32adbmr38884820b6e.34.1796207040577; Wed, 02 Dec 2026
- 02:24:00 -0800 (PST)
-Date: Wed, 02 Dec 2026 02:24:00 -0800
-In-Reply-To: <20261126015731.3254689-1-zhanxusheng1024@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ff1c0.8744ccba.1c9cf9.004e.GAE@google.com>
-Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
-From: syzbot ci <syzbot+ci479ec1d02aa4b42b@syzkaller.appspotmail.com>
-To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
-	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-bitops-hweight-v1-1-d0232905d1c0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqAIBAF0KsMf62gQ7TwKtEia8zZVGhUIN096
+ B3gNVQpKhWBGopcWnXfEMgbwpynbRWrCwKBHfeeHduo535Um2/RNZ82um6K7BN7ZhjCUSTp84f
+ D+L4fI7lH+GAAAAA=
+X-Change-ID: 20261202-bitops-hweight-b04ab21f2122
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>
+Cc: linux-kernel@vger.kernel.org, Yury Norov <ynorov@nvidia.com>, 
+ kunit-dev@googlegroups.com, linux-kselftest@vger.kernel.org, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796207065; l=8204;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=LZNm9cgtlaUbIPRfAkMHgH5tZOZ+omI3fRkqJ+mHxmo=;
+ b=Qe+w98eLAN0XyQFU2ETQl5sshcaP4RpY4b2KNlgBCdGlrMlgnm62JWjxTaBLtJdTGgU7VahqV
+ v+Nxf3GxBkGB8YJAhk0Fhana080o4gOyr4zSc4wg8Fn18YLTqIFGNoB
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-syzbot ci has tested the following series
+Extend the bitops KUnit test suite to cover the Hamming weight APIs:
 
-[v11] ntfs: trim the sizes after a short write
-https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
-* [PATCH v11] ntfs: trim the sizes after a short write
+ - hweight8() (exhaustive over all 256 u8 values)
+ - hweight16(), hweight32(), hweight64(), and hweight_long()
+   (boundary patterns, single-bit and inverted single-bit sweeps)
+ - compile-time constant evaluation via hweightN() and HWEIGHT*()
 
-and found the following issue:
-WARNING in iomap_iter
+Runtime tests use OPTIMIZER_HIDE_VAR() to ensure the runtime
+architecture/software implementation is exercised rather than folded
+into the compile-time constant path.
 
-Full report is available here:
-https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+Tested under ARCH=um with:
+  ./tools/testing/kunit/kunit.py run \
+    --kconfig_add CONFIG_BITOPS_KUNIT=y 'bitops'
 
-***
+Sample KUnit output:
 
-WARNING in iomap_iter
+    [PASSED] test_hweight8
+    [PASSED] test_hweight16
+    [PASSED] test_hweight32
+    [PASSED] test_hweight64
+    [PASSED] test_hweight_long
+    [PASSED] test_hweight_const
+    ===================== [PASSED] bitops ======================
+    Testing complete. Ran 40 tests: passed: 40
 
-tree:      torvalds
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
-base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
-syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
+Also verified W=1 compilation of lib/tests/bitops_kunit.o with no
+warnings.
 
-------------[ cut here ]------------
-iter->iomap.offset + iter->iomap.length <= iter->pos
-WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
-WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
-Modules linked in:
-CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
-RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
-Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
-RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
-RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
-RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
-RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
-R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
-R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
-FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
- ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
- read_pages+0x193/0x5a0 mm/readahead.c:174
- page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
- do_page_cache_ra mm/readahead.c:348 [inline]
- page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
- do_async_mmap_readahead mm/filemap.c:3507 [inline]
- filemap_fault+0x606/0x12c0 mm/filemap.c:3606
- __do_fault+0x138/0x2a0 mm/memory.c:5693
- do_cow_fault mm/memory.c:6174 [inline]
- do_fault mm/memory.c:6280 [inline]
- do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
- handle_pte_fault mm/memory.c:6697 [inline]
- __handle_mm_fault mm/memory.c:6849 [inline]
- handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
- faultin_page mm/gup.c:1140 [inline]
- __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
- populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
- __mm_populate+0x25f/0x390 mm/gup.c:1981
- mm_populate include/linux/mm.h:4513 [inline]
- vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
- ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f8c107a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
-RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
-RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
-RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
-R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
- </TASK>
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+---
+Note: An LLM (Gemini) was used to help draft the initial test cases and
+commit message; all changes were reviewed, verified, and signed off by
+the submitter.
+---
+ lib/tests/bitops_kunit.c | 219 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 219 insertions(+)
 
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
+index 7fd9d697f131..d2d906c4d240 100644
+--- a/lib/tests/bitops_kunit.c
++++ b/lib/tests/bitops_kunit.c
+@@ -179,6 +179,219 @@ static void test_get_count_order_long(struct kunit *test)
+ }
+ #endif
+ 
++static unsigned int reference_hweight64(u64 val)
++{
++	unsigned int count = 0;
++
++	while (val) {
++		count += val & 1;
++		val >>= 1;
++	}
++
++	return count;
++}
++
++static void test_hweight8(struct kunit *test)
++{
++	unsigned int i;
++
++	for (i = 0; i <= U8_MAX; i++) {
++		u8 val = i;
++
++		OPTIMIZER_HIDE_VAR(val);
++		KUNIT_EXPECT_EQ(test, hweight8(val), reference_hweight64(i));
++	}
++}
++
++static void test_hweight16(struct kunit *test)
++{
++	static const struct {
++		u16 val;
++		unsigned int expected;
++	} cases[] = {
++		{ 0x0000, 0 },
++		{ 0x0001, 1 },
++		{ 0x8000, 1 },
++		{ 0x00ff, 8 },
++		{ 0xff00, 8 },
++		{ 0x5555, 8 },
++		{ 0xaaaa, 8 },
++		{ 0x0f0f, 8 },
++		{ 0x1234, 5 },
++		{ U16_MAX, 16 },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u16 val = cases[i].val;
++
++		OPTIMIZER_HIDE_VAR(val);
++		KUNIT_EXPECT_EQ(test, hweight16(val), cases[i].expected);
++	}
++
++	for (i = 0; i < 16; i++) {
++		u16 single = BIT(i);
++		u16 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, hweight16(single), 1);
++		KUNIT_EXPECT_EQ(test, hweight16(inverted), 15);
++	}
++}
++
++static void test_hweight32(struct kunit *test)
++{
++	static const struct {
++		u32 val;
++		unsigned int expected;
++	} cases[] = {
++		{ 0x00000000U, 0 },
++		{ 0x00000001U, 1 },
++		{ 0x80000000U, 1 },
++		{ 0x0000ffffU, 16 },
++		{ 0xffff0000U, 16 },
++		{ 0x55555555U, 16 },
++		{ 0xaaaaaaaaU, 16 },
++		{ 0x12345678U, 13 },
++		{ U32_MAX, 32 },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u32 val = cases[i].val;
++
++		OPTIMIZER_HIDE_VAR(val);
++		KUNIT_EXPECT_EQ(test, hweight32(val), cases[i].expected);
++	}
++
++	for (i = 0; i < 32; i++) {
++		u32 single = BIT(i);
++		u32 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, hweight32(single), 1);
++		KUNIT_EXPECT_EQ(test, hweight32(inverted), 31);
++	}
++}
++
++static void test_hweight64(struct kunit *test)
++{
++	static const struct {
++		u64 val;
++		unsigned int expected;
++	} cases[] = {
++		{ 0x0000000000000000ULL, 0 },
++		{ 0x0000000000000001ULL, 1 },
++		{ 0x0000000080000000ULL, 1 },
++		{ 0x0000000100000000ULL, 1 },
++		{ 0x8000000000000000ULL, 1 },
++		{ 0x00000000ffffffffULL, 32 },
++		{ 0xffffffff00000000ULL, 32 },
++		{ 0x5555555555555555ULL, 32 },
++		{ 0xaaaaaaaaaaaaaaaaULL, 32 },
++		{ 0x0123456789abcdefULL, 32 },
++		{ U64_MAX, 64 },
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		u64 val = cases[i].val;
++
++		OPTIMIZER_HIDE_VAR(val);
++		KUNIT_EXPECT_EQ(test, hweight64(val), cases[i].expected);
++	}
++
++	for (i = 0; i < 64; i++) {
++		u64 single = BIT_ULL(i);
++		u64 inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, hweight64(single), 1);
++		KUNIT_EXPECT_EQ(test, hweight64(inverted), 63);
++	}
++}
++
++static void test_hweight_long(struct kunit *test)
++{
++	const unsigned long alt_low = ~0UL / 3;		/* 0x5555... */
++	const unsigned long alt_high = alt_low << 1;	/* 0xaaaa... */
++	const unsigned long half_mask = GENMASK(BITS_PER_LONG / 2 - 1, 0);
++	unsigned long val;
++	unsigned int i;
++
++	val = 0UL;
++	OPTIMIZER_HIDE_VAR(val);
++	KUNIT_EXPECT_EQ(test, hweight_long(val), 0UL);
++
++	val = ~0UL;
++	OPTIMIZER_HIDE_VAR(val);
++	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)BITS_PER_LONG);
++
++	val = alt_low;
++	OPTIMIZER_HIDE_VAR(val);
++	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
++
++	val = alt_high;
++	OPTIMIZER_HIDE_VAR(val);
++	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
++
++	val = half_mask;
++	OPTIMIZER_HIDE_VAR(val);
++	KUNIT_EXPECT_EQ(test, hweight_long(val), (unsigned long)(BITS_PER_LONG / 2));
++
++	for (i = 0; i < BITS_PER_LONG; i++) {
++		unsigned long single = BIT(i);
++		unsigned long inverted = ~single;
++
++		OPTIMIZER_HIDE_VAR(single);
++		OPTIMIZER_HIDE_VAR(inverted);
++		KUNIT_EXPECT_EQ(test, hweight_long(single), 1UL);
++		KUNIT_EXPECT_EQ(test, hweight_long(inverted),
++				(unsigned long)(BITS_PER_LONG - 1));
++	}
++}
++
++static void test_hweight_const(struct kunit *test)
++{
++	static_assert(HWEIGHT8(0x00) == 0);
++	static_assert(HWEIGHT8(0xa5) == 4);
++	static_assert(HWEIGHT8(0xff) == 8);
++	static_assert(HWEIGHT16(0x0000) == 0);
++	static_assert(HWEIGHT16(0x5a5a) == 8);
++	static_assert(HWEIGHT16(0xffff) == 16);
++	static_assert(HWEIGHT32(0x00000000U) == 0);
++	static_assert(HWEIGHT32(0x12345678U) == 13);
++	static_assert(HWEIGHT32(0xffffffffU) == 32);
++	static_assert(HWEIGHT64(0x0000000000000000ULL) == 0);
++	static_assert(HWEIGHT64(0x0123456789abcdefULL) == 32);
++	static_assert(HWEIGHT64(0xffffffffffffffffULL) == 64);
++	static_assert(HWEIGHT(0x0123456789abcdefULL) == 32);
++
++	KUNIT_EXPECT_EQ(test, hweight8(0x00), 0U);
++	KUNIT_EXPECT_EQ(test, hweight8(0xa5), 4U);
++	KUNIT_EXPECT_EQ(test, hweight8(0xff), 8U);
++	KUNIT_EXPECT_EQ(test, HWEIGHT8(0xa5), 4U);
++
++	KUNIT_EXPECT_EQ(test, hweight16(0x0000), 0U);
++	KUNIT_EXPECT_EQ(test, hweight16(0x5a5a), 8U);
++	KUNIT_EXPECT_EQ(test, hweight16(0xffff), 16U);
++	KUNIT_EXPECT_EQ(test, HWEIGHT16(0x5a5a), 8U);
++
++	KUNIT_EXPECT_EQ(test, hweight32(0x00000000U), 0U);
++	KUNIT_EXPECT_EQ(test, hweight32(0x12345678U), 13U);
++	KUNIT_EXPECT_EQ(test, hweight32(0xffffffffU), 32U);
++	KUNIT_EXPECT_EQ(test, HWEIGHT32(0x12345678U), 13U);
++
++	KUNIT_EXPECT_EQ(test, hweight64(0x0000000000000000ULL), 0UL);
++	KUNIT_EXPECT_EQ(test, hweight64(0x0123456789abcdefULL), 32UL);
++	KUNIT_EXPECT_EQ(test, hweight64(0xffffffffffffffffULL), 64UL);
++	KUNIT_EXPECT_EQ(test, HWEIGHT64(0x0123456789abcdefULL), 32U);
++	KUNIT_EXPECT_EQ(test, HWEIGHT(0x0123456789abcdefULL), 32U);
++}
++
+ static struct kunit_case bitops_test_cases[] = {
+ 	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
+ 	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
+@@ -188,6 +401,12 @@ static struct kunit_case bitops_test_cases[] = {
+ #ifdef CONFIG_64BIT
+ 	KUNIT_CASE_PARAM(test_get_count_order_long, order_long_gen_params),
+ #endif
++	KUNIT_CASE(test_hweight8),
++	KUNIT_CASE(test_hweight16),
++	KUNIT_CASE(test_hweight32),
++	KUNIT_CASE(test_hweight64),
++	KUNIT_CASE(test_hweight_long),
++	KUNIT_CASE(test_hweight_const),
+ 	{},
+ };
+ 
 
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261202-bitops-hweight-b04ab21f2122
+
+Best regards,
+-- 
+Masaharu Noguchi <nogunix@gmail.com>
+
