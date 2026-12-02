@@ -1,103 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796226906;
-	b=MGO3JCE65ERoMVGCiP8NNnw3QHIA2oGvSV/zVVVs2pqMlRAVgiDmyLfDS68D9Jh5F8Cm
-	 z1G/eB4m8/ZmqhRh3sKSkRTbirfj4GQW8rZGh0kJsuQVwxLZCTlHesMSMll8R5tj55ed8
-	 qSUzbd5Rc8xgAq3sDdc5WnNFwixNEI832EEMm0KwKFN+aLanRlif7+dkMEX2SF8F0mUD0
-	 sG0lYpiD+Gu5tmeih4JEtnWomhbg98fb1spaNYtRXyPwhiHq3eKO9RP+KqGn74Nwbz1hW
-	 4RAobssMTb2wVgVwipoKNTIZsYrzvZt+AxUj4xLoomO5avE3fdg31jqeurg0J3N27fA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226906;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cx4DFVon5v1wL8qeJKRAwklxvPsQc3JenDWuO0Fh/BE=;
-	b=XbR3dzq+0/dLmBxvXKrj3FHLvxzXtkcwFgAKeCzlo7wRfqkH+6IfYEJYhVIfyWfK9O9g
-	 62OKIQ+qSA9IDps5/vwDTxlOhoZG8F6Yu95Ubob9lvURBNbcm+Gm1ADzzapycuw1ShiQh
-	 RvGnI10VJLPY/lzUAkkclxPYPakDnPjR0iDgBxbmG5/8u7giPSSK/ICrOneCAMq2t4tUK
-	 TE+0CopWNqtL5w0Op/NulP3BKfQM7TOB2JoGBUf/lTeKV5QDVh06Jjh7jcrFGbenFxJWb
-	 p7BDxzkWRg1Rc5VmlB4xlvsOeHti2d2nZOKDRI8Sse50Wa6CILjARCFOTq0Edp+92EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=c9+cHDDS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.65
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011065.outbound.protection.outlook.com [52.101.70.65])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796226929;
+	b=T8rHoP8ye+NggeT+AOY47KCQR1da7uWEUQUsWLcqUTFxWKiBQX/l+RaNcUx67cpV2ZbB
+	 8AX6wrDI0Py3dCSu7AylcvJiKXxg8Z+DcHFL8MFidDb0JpQEZ+vED6DFkMGbyICwpy4jO
+	 wSxia6egOCwFuQ4WkS0YxdopFKhZbsVjMsesl3brV3znC9Xn9v7jdMIOQ28YRicaA2na+
+	 giqTOFgfsNYA41y4HeEMfxrRxWjZJ2GjQD2AE6kqkZwQEe/dKl7AAjgyZHjNNcfSJJ3WD
+	 aRU5DQD3F7Nxf2tblD5y/oUyV2FEwHxG3wBDXLOeGEMbcRqTn26mDtr/jEELwnl9jnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226929;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=VrUMBjomGcBJUvLRD3Wp+HoYosJU3vmy2FSEuhMawPg=;
+	b=mIu9rtTuroBB56F4RtlrAxjnCeMiiM3wrKI6Gbx+ciO7CxDeGtv61ahJQVYG6N+ZHJJa
+	 0DsialJWALFyZ9eKeG0JGFAjmPknOgWWvIhBgL5dSf5yGQQy1QsLjiNAPEkqdY3bWU9Vm
+	 1kRgkDT/4CkRNBZuyjQ2t4+txcDBtFxInrX510k9d8z1Xx2EJTukDmVARFmp4Ju58YuMc
+	 NUujJ+bXwODGk/Qtxy4fdiWMcMth2xxzlkNFpcJI4653Zh4PZQ7Np8nM2c5le1HrfzbbG
+	 4e8d2TGeXGZIx5MofVbNKwv+kibGeyUHGWdMnPzn85FPHzQaOwmCoxepJ6YXPEPXYhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Tn/GAVd4";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MfUEuEgC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4CE606A323;
-	Wed,  2 Dec 2026 15:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4CE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616F7606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:55:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=c9+cHDDS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dzep65vAZVtVgAeDrL5Nj7XVla9tvngRhsGp389yyBegOv+azf5/Ti9WyEMafMFHfNsod6f2h/uOga+wHfB5oZR9eysm6y6V78o5UjtGL4ZJHcwDNiNxMXZTfHa7lv3YiUsZnJkrh2jz3dIN9gRRhSwV73ZbPwolbJjfIU9LzLYFa6gHwGvn7/B4rv/OiUhir+TzwDRnIpxkCtOsjQGA2RVZFgK+LlIzkSoDhJaqBVB59amAK3c+CXKJyJ9kZxqlUG0uXD0uW7PuWQ5qPhTE5JyXWeosQhNnGfnokDq9YlxUayD7jREHXb5NIjffwXvHRx0IKCSdUVexsL7gVoxFdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cx4DFVon5v1wL8qeJKRAwklxvPsQc3JenDWuO0Fh/BE=;
- b=SR9p/Rxhn1jTg60YIbT5Xhq9QN9ncxQSLb1VUrhDl4jcUNy1zhszqN5fcTIxKTUqmznkTapRF5+l9To5ba3gBWJ/wLJgg1SjnHzFLv0X+s4PREboPauC1GaPUJaiAPFRINVtAUIgKRqVpgGDaCGUqmrN3/5Wdd8pIO0Q0U7na1JDci9aPIsr5zYa0B/7GolboI36tWtXAzQpM8AzpM6GnCcV43bDsYmLIZI6wApWT5q60jd/7KflNX8DYAlsIl1WcvKkZ5xCYlE1xVSumxpHKpG85ieAulbGfDwtzYwFj3P81ILGzy3NGifY2GSGYCt6i4QMYloWIAnohTekNd3qSA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=gmail.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cx4DFVon5v1wL8qeJKRAwklxvPsQc3JenDWuO0Fh/BE=;
- b=c9+cHDDSZx7UIqL/EboVls0eJ3/mEoZn80sV5hsFD4ZLp3+MvY1vx1Z7g2NIpp4FLU/nSkmN2wWmUHdeAmNmHr2EZs+KbKroyE9okIXaKCFklTlvlOs7sElryc27vibRset6T7gcrAJN5qo3D1n+9ofVA0PVgkyyRUF0fCqMi5CAHR30bp/ZI8v6OOYZKUREhcwPGZ+YM7wYhmLmmPwbA1vQ2zy+vxjx1s+ag1Xk4xIuinmO07Jt09P4CGlRy0tqoY5LohK6G/KFYnnU9FdS0ooqm9xHflj1WccPIW5UsC5r5U7Z3iYovuFV1RfaQXyoHof9Ir7a0OsMoKwJid2XOw==
-Received: from AS9PR05CA0307.eurprd05.prod.outlook.com (2603:10a6:20b:491::31)
- by AM7PR10MB3733.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:10c::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Wed, 2 Dec 2026
- 15:55:02 +0000
-Received: from DB3PEPF00008859.eurprd02.prod.outlook.com
- (2603:10a6:20b:491:cafe::12) by AS9PR05CA0307.outlook.office365.com
- (2603:10a6:20b:491::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 15:55:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DB3PEPF00008859.mail.protection.outlook.com (10.167.242.4) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:55:01 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:55:49 +0100
-Received: from localhost (10.252.9.7) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:54:42 +0100
-From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Subject: [PATCH v2 0/2] clk: stm32mp13: remove LSE from the RNG1 kernel
- clock sources
-Date: Wed, 2 Dec 2026 16:54:23 +0100
-Message-ID: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Tn/GAVd4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MfUEuEgC
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQLEI418671
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 15:55:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	VrUMBjomGcBJUvLRD3Wp+HoYosJU3vmy2FSEuhMawPg=; b=Tn/GAVd4pSpUOnTn
+	3N46iZYYggCZrRqAWa3bh7HH88m4Hea7QvUYUpkYIlewMoKI6cxmibKcNkz6+f5v
+	gK2VIA1hOSYbE+OgiDFNA3Gk+tTSXgIEPMQcM7pYKd91RqNsUUiyF+YoJHVDbJ04
+	B2AV5YQstSkKUyBUyAax/cBlyelDtultmOHJY+1ypQQwaO81i2muY+MLgMVPqLge
+	L/YDrQOiVWsOTWlxAs9luIGPjZeAd9Kiu/NlCvDeTGR3G7lA6vEo0FWaC+sDhyyR
+	GREI4Yt8/VGfLKo1Tjd7ZgEl6rUfkMFbeVwOogsi/GU4QLipBQM5fzIMs53qLDjr
+	sxhlPg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a15pc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:55:28 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-943fffbc5dbso113287185a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:55:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796226928; x=1796831728; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VrUMBjomGcBJUvLRD3Wp+HoYosJU3vmy2FSEuhMawPg=;
+        b=MfUEuEgCcnjZGby5DfT5KkxbZEp7a8kJJN7sQg7zxZSTm4q8lJ/Wjyu3oe9KH8CHPy
+         jIf0GwP1gwynI59YxXPu0ceMkNA+laxNbouJ5Ln6f6F/KkBC0qo1XMgm53rSnGKlQRXN
+         57HpgQntav0F4DQ6oDGUh7ieXCG84h/EIgGinjwEYY9I0MP4PYe3cS4QTf2D9JdVtrGg
+         fIwrD1T+VOdIptyOO35FaKk4fVA7xgCmWbhOCxX7Cs4pQm8O6UVb/q7uXRDriQcg+ofz
+         f7+pEar7j8Epp1/Lr9TKghY+UDgqdpUSTc8O1/XLraltTLt6JKtx5whRJMlIcf68+iQ3
+         F9eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226928; x=1796831728;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VrUMBjomGcBJUvLRD3Wp+HoYosJU3vmy2FSEuhMawPg=;
+        b=Bjj6+X8hS0tn8hpIy37oWeW5JdYSuRsyrU12S4l1NMJqYSnqMgq/mRhRBBo9RcjE/2
+         7MUsX2PnRIh3hcYW+yvdcncTfmm81dkg+Y/72WXlFNxEWAVipsYZhLtvHRAodyOwZcuH
+         uDE0kj5e2ZxWUUqlIwSAlyNt/dD8kk9hwwkP4uMUVfkz24Hs5C2ca2jR+U2bo+mrwrB7
+         aZSYXO9iF8ZtguVmWAzbndJgLBBRjIG/EwKiaTClCXPUNNe2z9WjVMQ6cfbDTdOI+NMK
+         GCdaxdmp0flLwJF6XSn2ynWags6m9Ppv+tnNbrsfX/0+rWU4RcfE8m/AIkGSQ3q8UF0O
+         2s2Q==
+X-Gm-Message-State: APuU4Z/IoP0aSGi+08z0b+cEEvje374MTonpfbP+Riy2YTd0viZbH0en
+	xbBNpDiUhMIL7CJKOZRDs2HAf8dvp21h3uKLlXISw0kXc1o/dMFUwDdQFyapFLqcb63Mvzq5c8J
+	xfOzlyjZFf/ev1UY3cVuoqNWDt+ikXgML+jCwGyNVAn4+rik+L3cWum2De7hOhI+0po4=
+X-Gm-Gg: AZFdTZeqm+9KDHWXR0EhHaxBsoxOn6ZAjhs+pFli+0ebaLphSRznOnM+9agOoTdfszK
+	7zCfaYVQQTScUQMi57bvx+WKaJhEeI835GPhvLsR7iZ96GqyrGffZzuCeeuiHWCeenaK55ENaj4
+	TPak0RAQPK3uSVuM1StsoMxN0sa9whFcsMFsdbMyzQvpaKkWDcVEiHQYjYWlnVCSCBmWg8LeQLh
+	X22iKjY01KC+RpfZvMnVObM6UaSFAgiivQz1o9i0Fcd3o3mMdezEDo+d4GR9SwGhf8WR79o7XtR
+	vnhxDJxiQoGjEpaIFlvp6tRP5xkG5fVv/cQMTTY2Sy0zhXgNr5qlAfPdchXo7SI0J40l6vKEI3F
+	LK6eGxWCDD+Weaegf+0/K7uGuLwaWcJ7IIbDkBep2Y39OT+OTN0ZNDY09LN/Qb5vVuTbsow==
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5902146585a.3.1796226927501;
+        Wed, 02 Dec 2026 07:55:27 -0800 (PST)
+X-Received: by 2002:a05:620a:8b8b:b0:949:5a32:af48 with SMTP id af79cd13be357-949ba96eaf6mr5902141885a.3.1796226926870;
+        Wed, 02 Dec 2026 07:55:26 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1353725466b.64.2026.12.02.07.55.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:55:26 -0800 (PST)
+Message-ID: <ac53ff36-1a22-4e2b-bd5a-9478eba57628@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 16:55:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,103 +113,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] arm64: dts: qcom: lemans: Add graph port placeholders
+ for USB Type-C muxing
+To: Akash Kumar <akash.kumar@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261119181349.2017404-1-akash.kumar@oss.qualcomm.com>
+ <20261119181349.2017404-2-akash.kumar@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261119181349.2017404-2-akash.kumar@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAC8/EGsC/2WNQQ6CMBBFr0JmbUmnxIKuuIchxNYpNAolHSQaw
- t2tuHT5XvLfX4EpemI4ZytEWjz7MCZQhwxsfx07Ev6WGJRUGiVq8Zy4HSYsWvu4t3HshCON2hR
- lZYyFNJsiOf/ak5cmce95DvG9Pyz4tb8YqvI/tqCQotKGXGXl0dKpdoE55zm3YYBm27YPFZcsC
- rIAAAA=
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>
-CC: <linux-clk@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226881; l=2142;
- i=gabriel.fernandez@foss.st.com; s=20261013; h=from:subject:message-id;
- bh=CSEag2T5tFUl7ACk/kvgHYCeKxb1n6o2q1wZTgB4I1E=;
- b=edut8jdUZrNGpeMMbQyvFLuKtqrlaByarr4KjmjW+AqFKqLCpUuZKsj//aYsla2XuXimMfrMM
- JhlEc6LNR6EDfsStkn3yz1LFRUTVNu/QRruUIdg1sumeQYIyA87vvtA
-X-Developer-Key: i=gabriel.fernandez@foss.st.com; a=ed25519;
- pk=BVZE1QjIfcrviw9RyyOGQGGsg9CNbaxyjYn9pAlkNyQ=
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF00008859:EE_|AM7PR10MB3733:EE_
-X-MS-Office365-Filtering-Correlation-Id: afa6be0d-25a3-4620-983a-08df508c9fe2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|82310400026|36860700016|23010399003|11063799006|6133799003|261009223027099003|18002099003|3023799007|13003099007|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	bq/HUv26G4SbVH5BYYlhc14Y3e0ppxDXPHm4oRK43AAmXSuai+7XrmzYkYPjBvtA3R1+xcc+XUcTJWbIMV2n0rRC8g5sX++wehFJinmXqDk1pHOcvuqd0y0PyQ6/gjiWqVqfwrRPru0cd9ZqGoKFFgMmsfe155sO9Us21ul9PKUCmRtXsYrNwm9LNjC8wvXfAsdej2wJvCgIYT7FPPgKoPUNJD1O0GpT9QLkBadmgMDBRLklaJlKJPm+VM45x8idSSU2WNTJebkULXDScMRMxGL/FwdDnkblFYmPvrjW/3spb9VC+hg5AJn898BoC637xk2MgzeVm5Ri6fyNEVDSioUPAhQ51N/OJzVE24DfbPTA39QJqmix5aYPSXqkmse+vX383ZC40pGQmrmGxQw4tG4ee3Mpzzr0RPHPmIHacnU3lk+NBg+x+mq7uS/cADkPkUcazTzcEoe1GzdGgghPlmZrubPOtgItIwtpJpAf51LiPWQA+G4aivU4QWOBhgMPFnQm4nLeudgSQL5HcQ8liGC8CcsCKSnvZ2ZOoqPncoCwV1JN+LPvUnZ2BNXHwpHUeWDqeWGgWtQ9GLwd/UEyWCrkvEw+eshVcqcBmkBai+0WSemt4qbs15TijFeo1radYbxX9trJ7KYeBqV8s5lGN+M2M649voqp903wMc7i3C8=
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(82310400026)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(3023799007)(13003099007)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	WZDAhrec7cLanTcQ7AxMWoV3dl3JFDCvX5B539WY6iEprt8TeIJzCn8R5HYolero5IGqBhFSuT1TpPgLu0Cfobyade9SOPrEYgVGRDnvdHzq80DTdNRTVhqezBY80SrazLEK8HnQ29eVNBcl+6QxsVwxgA3vxkb2T0b6nbVrYkOlaUhKpKTbZyNRpkJGBFGaj8x2mBKwhrZ9WJ5QIBTqYMYwapBNunnQ9eWMp8zxpJhFYsfW12ln8C1krnHRFxaAnppPOUMw0FpyrMyygYz8WaRGW/+m9qpgdzg/TwrFoO25CKF8YAJIwl/2vRKrXlKwVjjj47ujBKgqiCYgeGeCSHMqdzwumhda08Uh3HLZpVjCdb2YriQJSzlcfx2yMXTGGhR02DqTAb7/yK+AUGzxO09wI56TkhJ5XZset8f87i00ZLsx4Dx8O5U+CgZO4Z4L
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:55:01.6889
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: afa6be0d-25a3-4620-983a-08df508c9fe2
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB3PEPF00008859.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR10MB3733
+X-Proofpoint-ORIG-GUID: vpJxJ4fnf5d2y_GdmR9uWNUY9U_W4XZA
+X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b103f70 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=455xNs2XuH0_5goC6MwA:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MyBTYWx0ZWRfX2g3bFg1s3ysd
+ wPV7Xv0M8OapVak/4ADNYt3zSAsbA9lQZTyJFU28sk4tJQvZdsEz11a+wkJHJTXYgjrqpfY+q8K
+ f9Q2YZOrvk3Jy6/JBsokE67FTV999rwp5l3AJpYC2A4sf1H8N/U6jMadj049Zs0iTYKdocVX5xg
+ XhCL9zIico5/mhFSzAU6ZI/V28RgEhFZaMkORM991nUi1fJSjA/9xnA9UtmOrG3kcIOE6XmlOqS
+ 3hjcJrxcLhGlfDjFn4S/lubZH7ASyqwNe0LE0EOpQOW0NU2FMdg3SfSA2Qk8aOtbFUZJjH1kFYg
+ vn2JZH58J4a9iA8iWJePFQGJyqv985B6YaCgsqaXW3PAzyssbiI8BcC1Jkla3erkYp1NOJfiVs/
+ h4Ak3d/fCBPPolr0x/buPa/U5EkEKeiiLJGnFSN2Pjl9wcaXOX1MPz73yW9Hxk0jbS2UWcXXdJF
+ +QfjMgTBIIDrF+LBIOA==
+X-Proofpoint-GUID: vpJxJ4fnf5d2y_GdmR9uWNUY9U_W4XZA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MyBTYWx0ZWRfX2T4KTvzguqzJ
+ DjOeI1YBOneIA1nY5itmzRGsWPYzJcd4N4cJ0bzzDNWVYqBHIjlB2M6bkBvpxIchaAB9cEbyGp0
+ TPh8/RQx4K5fm1H3ANhPeuv1ghKHOrg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
+ phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020063
 
-On STM32MP13 silicon cut 1.1, the value 0b10 of the RNG1SRC field of
-RCC_RNG1CKSELR is reserved: LSE can no longer be selected as the RNG1
-kernel clock source.
+On 11/19/26 7:13 PM, Akash Kumar wrote:
+> Add an OF graph "ports" node under usb_1 with HS and SS endpoint
+> placeholders, and enable usb-role-switch, so board files can hook up
+> a UCSI PD controller to drive Type-C role switching and SS/HS muxing.
+> 
+> Drop the fixed dr_mode = "host" override on usb_1 in the Draco SoM,
+> since the port's mode will now be determined by the role switch
+> instead of being pinned to host.
+> 
+> Signed-off-by: Akash Kumar <akash.kumar@oss.qualcomm.com>
+> ---
+>  .../arm64/boot/dts/qcom/lemans-draco-som.dtsi |  2 --
+>  arch/arm64/boot/dts/qcom/lemans.dtsi          | 20 +++++++++++++++++++
+>  2 files changed, 20 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/lemans-draco-som.dtsi b/arch/arm64/boot/dts/qcom/lemans-draco-som.dtsi
+> index 1001b6b81c31..6861cccabb2f 100644
+> --- a/arch/arm64/boot/dts/qcom/lemans-draco-som.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/lemans-draco-som.dtsi
 
-The clock framework assumes that the parent index is the value of the
-mux selector field, so the LSE entry can't simply be dropped from the
-parent list: ck_lsi, which is encoded as 0b11, would then end up at
-index 2 and the driver would write the reserved value 0b10 to select it.
+This is not even in the tree right now and should very much be
+a separate change
 
-This series therefore:
- - makes use of the (so far unused) "table" member of struct
-   stm32_mux_cfg to translate between the parent index and the value of
-   the selector field, as the generic clk-mux does. Muxes without a
-   table are not affected;
- - removes ck_lse from the parents of rng1_k and describes the remaining
-   ones (ck_csi, pll4_r, ck_lsi) with a table { 0, 1, 3 }.
-
-If the hardware reports a value that is not in the table (e.g. LSE left
-selected by an earlier boot stage), the clock is reported as an orphan
-instead of being given a wrong parent.
-
-rng1_k is not registered when RNG1 is secured (RNG1SECF set), for
-instance when OP-TEE owns the RNG, so the series only matters for
-configurations where Linux owns RNG1.
-
-No in-tree device tree selects LSE as the parent of RNG1_K.
-
----
-Changes in v2:
-- Use clk_mux_val_to_index() and clk_mux_index_to_val() to translate
-  between the parent index and the register value (Brian)
-- Drop the num_table field and its -EINVAL check in set_parent (Brian)
-- Link to v1: https://lore.kernel.org/r/20261127-ups_mp13_clk_rng-v1-0-86bef8c05ce9@foss.st.com
-
----
-Gabriel Fernandez (2):
-      clk: stm32: add support for a parent table in the muxes
-      clk: stm32mp13: remove LSE from the RNG1 clock sources
-
- drivers/clk/stm32/clk-stm32-core.c | 11 ++++++-----
- drivers/clk/stm32/clk-stm32-core.h |  2 +-
- drivers/clk/stm32/clk-stm32mp13.c  | 17 ++++++++++++-----
- 3 files changed, 19 insertions(+), 11 deletions(-)
----
-base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-change-id: 20261016-ups_mp13_clk_rng-fe616b378bbc
-
-Best regards,
--- 
-Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-
+Konrad
