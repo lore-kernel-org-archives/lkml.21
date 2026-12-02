@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175746;
-	b=zWaL2Ou3QkdY5jCzzgRDrtWcipkSHOk/wnU8pI49v0U45k0iKOtGsYdxheF2GP+x+Wby
-	 uySNjlc3s8MaSpE806Ayd0AGU7t9mWljwoPcDOYXi92ToAK1OzPvKgdWt4wXS7Z9hFx+D
-	 xbVZVdRUNvu56U32KR9C6r1P8oCbdxpWm1ELjuREFaeN4L5WgeqS4rq2xNOZQxfDOXex+
-	 dTSFjbRMFNXZ1USx6aJ0itKQsstIdOa9T0uZiFeWoRftYhNjbC5iiu+EgZHymunnM8blO
-	 2MG+GTO0JkH6MRC6eBrhbjq+cq9nc8QwyVm5+0JP3Me/ZxY75qByuXANm9INUT9d8gA==
+	t=1796175793;
+	b=YpsSPBPJwHJ8wDnxvXY4/9jFAwLeVQFDSmCYlUMA2ni+t76mLo2cfiuLYRihYVZ3RBCg
+	 yMDspu/LRP6zU5PQcbBsncJwn67Nm/di9vTYS09jOWst/5S89o51CqFe0On7kRe0+sm6z
+	 +CtoAoVRn2U9UEnazt3d6RcfkzeZRuJKN2uw4QsqxOovwVa72hfqlk5BI2WD+rlnSpzc1
+	 C2JbMA13/JdjHibPEi4zoOxRaKE2RkvbMuuqVidEWrgCPEgDXHaBpfx59kLfEv0ArL5W1
+	 VzpMnTeVI1Jc1tH4JcV/n3YzxcrKxyZNdzB9oPuiXIEbGvgjrcB298tJGc+Ms1jeC5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175746;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
-	b=3irwG1ZAeNTcqwMf+zy5uOOixOYZcwI6G06/UPJR6BgjsP7ym1PFC70jGOuFej0XjAuV
-	 a4K2GoEZwTi/v7Au6PQZernv/OC4Z/0czWklipw//62x2amh+Xp5cYAp0yEDwuyqfwqX/
-	 dvy+mTav8+gTN9QyF8aKwZwX3kp/Lx4c1CdzpZSPlYMRcM9lJ1L67y37E9O+0qjiLXQRP
-	 EB1Kc5w2+5XGnmrYJxx7/14Vu+RPfLSqBdFkri++iakfQHEfZZCAr5ul5FX8zVneb6iDW
-	 3f/MO45LSi7AoIgl/3dgQR70HLtSwg69t0gc5SlD75AzOzUSOjcxh+zBuNGJsAF5Crg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175793;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=;
+	b=lIAPB3P24rOWRZYwWKi7NxNoIUV9TY+0ftzppHWhPtJBwBqmQ0E06QkwtHkT61fp/m4E
+	 IgK0pLSZeD5SiDVqKiK5EKgKtZ4LPfCv9igy8LxErEydkcRwKYJmYKlz3sBZHG8QgwJ4J
+	 c/FMsX7w8yHVZhQF76VW0m6FykNYHL/aZVOjE9AL5Vl4E/dFeujID76u8doKXpBemHoeN
+	 xOcN+7m9MpqxHIr2yK63LZRFvwduS2pxFRMTQj2+fYPfdS8RJhsLLp6RyzMK9VRwJdzcs
+	 i0kNFHQwbXRIr3mb/z3MWG4J2R3PAv6j0dUgultd3z/NcnD1LJQTi20ECbz3kw50Pdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D7C606A31A;
-	Wed,  2 Dec 2026 01:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFA8606A31A;
+	Wed,  2 Dec 2026 01:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AB21F000C1;
-	Wed,  2 Dec 2026 01:42:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796175746;
-	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=kHWozIVlvQ+SK5vt7USNckD06fDTQYJrfG0kbU7d3qmRKbTvtEZD4Lo8iH0KQTXLe
-	 tZrFIyjBKs3N0Kz5JPpyzCOGmjNQ57pU6wC8ecVFAOdRAjYebIJa5+laMGmrznEVMz
-	 sYDoG1Z9VY+5A9mo7wXaQkuHHzk7VO5F3adhy0oX41C/0+TuUzAiYy5AvX/m1wUOIm
-	 nmO3dGwO+cwzMfvBlejCeIwa5wTOlmwFPWRSIadJm1uzrjhkwED6Zxsb5551lXSaVV
-	 sVI/sNWvWFbCjI8AzlixeCHGsbHzi7o3MnTXIosQVKfUOIJ9xuiNgNzcacd1NHPMDF
-	 4mS2cb1BWoxrw==
-Message-ID: <fe72530a-bda9-49b3-8a80-fcbf1bd56dc4@kernel.org>
-Date: Wed, 2 Dec 2026 09:42:23 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=; b=QLQgUE
+	KwQSnPPb8J+oB7CvtCJLVGN6FiS1zAUFgdeW//utjWTNAAM0dLHVUlVAcglE/8pS6Y7TvAns6HIzf
+	Gw1vVwytyE7cS3FsdtRva5OE3Buk938BWfaZ1nTzFZJo6LmF/4dWqACLWY7FCsye/9xZxeIpjC6fc
+	FvRR+pm4lLu+XcShCpj7mmcz0+Tyhh2HOGbyJ5Hdr5N6GeLqmSS3GQUnaN1Q0aG805J+3BvXThsoF
+	oN2p85ZTYAiJNX+KW0Mk01e3rmDfTzbKgtJqEYrsM6xmgZP7ZxPqxekdF5hoR+d14JrgLPi1tuq/k
+	WeZuj7BhbLLUSHymjg97lOQjOm0Q==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYZML-00000001jC8-2fnx;
+	Wed, 02 Dec 2026 01:42:13 +0000
+Message-ID: <c4d5915a76f96a9f68613510e4647e93f10e1b8f.camel@surriel.com>
+Subject: Re: [PATCH 1/2] exec: randomize the argument block's offset within
+ its page
+From: Rik van Riel <riel@surriel.com>
+To: Brian Witte <brianwitte@mailfence.com>, Kees Cook <kees@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner	
+ <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Lorenzo Stoakes
+ <ljs@kernel.org>,  Jann Horn <jannh@google.com>, Helge Deller
+ <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,  Daniel Micay
+ <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
+ linux-fsdevel@vger.kernel.org, 	linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, 	linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 20:42:13 -0500
+In-Reply-To: <20261023015345.1594514-2-brianwitte@mailfence.com>
+References: <20261023015345.1594514-1-brianwitte@mailfence.com>
+	 <20261023015345.1594514-2-brianwitte@mailfence.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,58 +102,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
- stable@vger.kernel.org
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: don't run out of free sections in the
- dry run of resize_fs
-To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
-References: <20261201183649.4162618-1-daeho43@gmail.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261201183649.4162618-1-daeho43@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/2/26 02:36, Daeho Jeong wrote:
-> From: Daeho Jeong <daehojeong@google.com>
-> 
-> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
-> run before freeze_super(). Checkpoint is blocked there to protect
-> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
-> and other writers keep using free sections in the remaining area. On a
-> busy filesystem, free sections can run out and we hit the below.
-> 
->  kernel BUG at fs/f2fs/segment.c:3020!
->  Call trace:
->   new_curseg+0x9dc/0xa50
->   f2fs_allocate_data_block+0xa2c/0xcb8
->   do_write_block+0xd4/0x2b4
->   f2fs_outplace_write_data+0x78/0xcc
->   f2fs_do_write_data_page+0x564/0x69c
->   do_garbage_collect+0x1668/0x21ec
->   f2fs_gc_range+0x274/0x41c
->   free_segment_range+0x290/0x33c
->   f2fs_resize_fs+0x200/0x530
-> 
-> Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
-> STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
-> 
-> Stop the dry run before free sections run out. To migrate as much as
-> possible before freeze_super(), write a checkpoint before the dry run,
-> and repeat them as long as the valid blocks in the range decrease. As
-> gc_lock is held meanwhile and keeps other checkpoints waiting, don't
-> start another round after 5 seconds. The rest, if any, is migrated after
-> freeze_super() as before, where no one else allocates blocks.
-> 
-> Shrinking a 4GB filesystem down to 4MB of free space with two writers
-> running hit the BUG in 5 of 12 runs on a 4KB page kernel, and in none of
-> 6 runs with this patch.
-> 
-> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Daeho Jeong <daehojeong@google.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
+On Fri, 2026-10-23 at 03:54 +0200, Brian Witte wrote:
+> bprm->p starts one word below STACK_TOP_MAX, and setup_arg_pages()
+> moves the stack only by whole pages, so the argv, envp and execfn
+> strings sit at the same offset within their page on every exec. Three
+> execs on x86_64 put argv[0] at 0x7ffeee30af9f, 0x7ffdf3709f9f and
+> 0x7ffc871e0f9f.
+>=20
+> Lower bprm->p by a random amount under a page before the strings are
+> copied: about 12 bits of entropy with 4K pages and 16 with 64K.
+> bprm->argmin is derived from bprm->p, so the argument size limit is
+> unchanged, but up to a page of RLIMIT_STACK is used.
+>=20
+> ADDR_NO_RANDOMIZE disables the offset; PF_RANDOMIZE cannot be used,
+> since load_elf_binary() sets it after the strings are copied.
+> PER_CLEAR_ON_SETID also clears the flag for set-id execs only after
+> the
+> copy, and moving the strings then would mean copying them all. So
+> bprm_fill_uid()'s set-id checks are repeated early, without its
+>=20
+I still had to do a little git archeology to
+figure out exactly why that test is that way
+in bprm_fill_uid(), but a little digging made
+it all clear!
 
-Thanks,
+>=20
+> Suggested-by: Daniel Micay <danielmicay@gmail.com>
+> Link: https://github.com/KSPP/linux/issues/283
+> Signed-off-by: Brian Witte <brianwitte@mailfence.com>
+
+Reviewed-by: Rik van Riel <riel@surriel.com>
+
+--=20
+All Rights Reversed.
