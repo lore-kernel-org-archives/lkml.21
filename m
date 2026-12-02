@@ -1,82 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220768;
-	b=VEeQ2ivKRus4BxT7ddbebsiibFUO/+8UF4CzQYzUgRRzgM4+xu28Bwq1GL/0OZZHRDhv
-	 WLqWJxe7tAG8/yRGTaTJkAukIbeDRyBZHM2dBmgwb1/VYr6o6Sik7RuP29GAFlX1EHRsN
-	 b8mOF/KSVF0HZjTrH8dm80/yJ5TIRdWXLQtgq8mlzprPGA0l9x/Vwz2obv3vTRmO6sX8J
-	 IlixOltOVBDIR8kY6poC3F8qwcHnOoq5lo6yfXkUoF4S8DWD572UR2YR1HNswh90LBTRp
-	 KEXiiRMO/Jk+uC7a2iZk0PINkk7Z9TawcpAgYbWFpHtOuxLPF7DpOUq9TcuTy4M2nPQ==
+	t=1796220775;
+	b=zowSVQLcwF5lDHHjoT+fVI6voBxxlyxEgdp2FKo44uXlrss2ieaMfP4BgNKaGx1Sclhp
+	 L82N9G2Ebd54ylvkt3HKsM+QaBG4krbHqNlzn8Fjms3/0XVHEFRNi1X+V4V8hezJj1RSO
+	 eBvKLNZaS6PJwHokwllaUcPPy1imDa+6HSNDLtfx71EHzgxfuqOOWHq4z7OJ7Z/RWy/t2
+	 l4X9Wl/Sj8Wz0ekEMuLE1L8MzTeBNhn4cp4hTd11yxbbl5Sn/QgSpFlMJzE9r1aEgobnr
+	 iH/+NNqSw1bwFGFNrs7jA9jtOM5yTFAs8yUj9D5elOEbUTvreXBxQrD71rWHlmAvVtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220768;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+tUmEmYlfmeT0sEHspt5R1hnaGGW8BZJNsKalKzJvjI=;
-	b=GIwF7bxuBsslFsIlSAJaDAsn2xgn3o+wdWd+xQh6INgiEt2doeyF1BFXxKaQL2RsDm/2
-	 /CQVuOytWwn3OCvN4rtBwA+LWH4r5qud8rt/qvtaWVnYxtHxZmqGoDA/Afg7I+jXfLU/W
-	 RHVtC+fk04kVkjPvoV3NO8g51rhpVs7JXXycwVAhc590kmhzpDn8LI7lFvTUvvXwpdz2X
-	 RvIAS2JO8ENMQ574c//G2wsUpyPaNIxIdz4OqeI+0GtnMCzgyDrgTLmD+Li1JCds4Bb+H
-	 q35tOt5ZRdyyVNesCsxhP+QLXhC71/4Xg+cIj7jtjd0i+7QeK/nxNvx3M/YDrEnmI2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
+	b=QHbFZGH2vXQ3WJVK6+yrofXeHk69CwX1EJycqScVLYNrnJhOKRXa4u1Sn5KHHvvk4eji
+	 5lYvzqWx+2j7O1W1cHEiJHq87BCDnmAOZKN/nVy+/S0gvlZgfhhl71iOrZ7ZQCT9QFHaT
+	 gRuxI3UZ9sn1jpXqTEvQGz9uIa31tE0tK/ZJyQ6gxAqmLgHSzG2ajxsFcJtGRNc4vh9ZL
+	 UAc8LxeDDkFzLiSTYcswsXy3cB2+kiv90uLuAgUIkD08+MEvFIzwLlNQ+OBH2Ra7zqt6M
+	 yeFQk8Z66z2IgseIeD3KkcLcAWfeuYHgIsI6aUPpT8amkwmi1cIFJQrJ5o6sFHS6DGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OoEaYu2N;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9FC606A682;
-	Wed,  2 Dec 2026 14:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9FC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C82B606A336;
+	Wed,  2 Dec 2026 14:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OoEaYu2N
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMZ0v234691;
-	Wed, 2 Dec 2026 14:12:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+tUmEm
-	YlfmeT0sEHspt5R1hnaGGW8BZJNsKalKzJvjI=; b=OoEaYu2N3ZYCkvjC2UQ5FS
-	YUISRLpAuBhGUHJnZowv2LFVGRldVtemeulHfrIVY5yNdSZNZrTwccMt9I1CMvzl
-	sI3xHdLrFab+9HvCDxNff1cRe0ToJr/nCqppHIwyLOjoWfHAAmGLzviBykneR1Ko
-	5Zp8KHjW3F/iI/k5TwBwT5CfMJ9XlftxoJiJSOsSuCuS4OrOoQIzhwxvrDXSdkXt
-	SUHiP4fbwpfeuDGzZZYBzb2MpY1ZA/40imyGpi8+f6FX9Fio4VwZTrnd83hl0xAf
-	jdYuCV/3PYsrfsQaaPE6b5KHUWrJbr24PmB1DjelgkOIu0gu+9GzaLdVbnMb2jjw
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9xa3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:10 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BZLCa3858181;
-	Wed, 2 Dec 2026 14:12:09 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:09 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC51m52363530
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:12:05 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9704F20040;
-	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4D4442004B;
-	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:12:05 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-Date: Wed, 02 Dec 2026 15:11:46 +0100
-Subject: [PATCH 08/12] KVM: s390: arm64: Report fwregs to userspace
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4DBE1F00A1C;
+	Wed,  2 Dec 2026 14:12:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220774;
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TeglkraASLyTJK0+pKMBB0EtBWT4OvI4z8jhMy8pnxe5+y1ZyLFEf9ajFJoTlBGxx
+	 c+7y9FTsiSynept7drENW9vujZjFQwObpz++Wva1c7ESMm7yBKVtAS62JNO6aAgf5J
+	 9ayTeDMLz9WRJNK1o0Icty2Qa43HutBOHGhlqp98kKp/K/0U4A6WjyRfit98bNJzF5
+	 ToWUn3CxKGvAGf/azutM0ozyUuu2pksCcN0SVYDODjyzdARubP6FgehaItOyUhciqJ
+	 dblvanAra/utCcBNBIIlPd7M8ClbWRir7lYC9qvKMrJYx9cobLWTby+NbQXqSM3wDk
+	 hlv4dID1yM3Pw==
+Date: Wed, 2 Dec 2026 15:12:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, netdev@vger.kernel.org, 
+	andrew+netdev@lunn.ch
+Subject: Re: [PATCH net-next v7 2/3] dt-bindings: net: dptel,dap8211r: add
+ LED nodes
+Message-ID: <20261202-vagabond-metal-hyena-8a2bfd@quoll>
+References: <20261127063708.3074433-1-a.shimko.dev@gmail.com>
+ <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,127 +62,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smccc-v1-8-48340e2737b6@linux.ibm.com>
-References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
-In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b10273a cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=UNoOYAkqjGl997_6_L8A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX3SV1U4ahEv7a
- a2FmQzqeu1W4b/vOi8yBdBumiSzmsnYCUBdgbeTpoPPBZSPh63nY7ba0XM7rGHvpjtnTi8ogSEL
- l00sGxpM2hUAB2tezUzw8ZTM0YGaZctHYPiTrbXY8XxL4VnSFOQ9SoxSF/dt3t3eqPw2e3Klg/0
- oKMO/ZcE6zvOPZc4ZXqOZTJvhKUn+lowAZkW8IVx7vN1mpPNjd2v3y7GjOGz3fYIErzyQEJ+qe9
- 7cN1dD0VK9/+8b+h8cNQD4/yWYh0me/dm5aEfpnZJZws9FTf6r/t0tolS/bAfO4rXrm5bgxL99o
- n8QMuknqTP8D9KaxvcgWUkw3Liw7TppNH6ytQd0/95eJ5t0I7mWCwxMuIwsLACCZ1Y9S2THMbUK
- qiCefwwxK53zrGCXOg9H+rEOxdMYccjwUPaCPUGdWLEyAGbZePF+BZNGbMffn9XH07wbbJMz1Uk
- ZUmurk6lLr+Hmca0Iew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXzKSey0qw9Nez
- U3ByZICbwmA4NIfn80WjaLAerZ8jp2uhz6jP4tZ5OonqSHe3QEUouMO1ykox4Uwvd0O2UVgidUV
- k2RBm7iVRQmPZGTz2L1P2zmsyRYN+6w=
-X-Proofpoint-ORIG-GUID: V7UE3lLpxkQooUvY4iCL7MrNk9rVW9Wi
-X-Proofpoint-GUID: V7UE3lLpxkQooUvY4iCL7MrNk9rVW9Wi
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020056
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 
-Now that we have the firmware registers implemented provide the UAPI for
-managing them.
+On Fri, Nov 27, 2026 at 09:37:04AM +0300, Artem Shimko wrote:
+> Document the optional "leds" node supported by the DAP8211R PHY.
+> 
+> The PHY exposes three configurable LED outputs, each of which can be
+> assigned a color, a function and a default trigger.
+> 
+> Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
+> ---
+>  .../bindings/net/dptel,dap8211r.yaml          | 41 +++++++++++++++++++
+>  1 file changed, 41 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> index 4cd0f9730d95..84efee27400e 100644
+> --- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> +++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> @@ -20,6 +20,7 @@ description: |
+>      - IEEE 802.3az-2010 Energy Efficient Ethernet
+>      - IEEE 1588 SyncE support
+>      - Internal packet generator and checker for link diagnostics
+> +    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+>  
+>  allOf:
+>    - $ref: ethernet-phy.yaml#
+> @@ -45,10 +46,31 @@ properties:
+>      maximum: 2250
+>      default: 1950
+>  
+> +  leds:
+> +    type: object
+> +
+> +    properties:
+> +      '#address-cells':
+> +        const: 1
+> +      '#size-cells':
+> +        const: 0
+> +
+> +    patternProperties:
+> +      '^led@[0-2]$':
+> +        type: object
 
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
- arch/s390/kvm/arm64/guest.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+missing additionalProperties/unevaluatedProperties false
 
-diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
-index bdc489a7c7e9..611ba625f1e2 100644
---- a/arch/s390/kvm/arm64/guest.c
-+++ b/arch/s390/kvm/arm64/guest.c
-@@ -9,6 +9,8 @@
- 
- #include "feature.h"
- 
-+#include <kvm/arm_hypercalls.h>
-+
- #define SVE_VQ_MIN	__SVE_VQ_MIN
- #define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
- #define SVE_NUM_PREGS	KVM_ARM64_SVE_NUM_PREGS
-@@ -306,6 +308,11 @@ int kvm_arm_copy_reg_indices(struct kvm_vcpu *vcpu, u64 __user *uindices)
- 		return ret;
- 	uindices += ret;
- 
-+	ret = kvm_arm_copy_fw_reg_indices(vcpu, uindices);
-+	if (ret < 0)
-+		return ret;
-+	uindices += kvm_arm_get_fw_num_regs(vcpu);
-+
- 	return kvm_arm_copy_sys_reg_indices(vcpu, uindices);
- }
- 
-@@ -315,6 +322,7 @@ unsigned long kvm_arm_num_regs(struct kvm_vcpu *vcpu)
- 
- 	num += num_sve_regs(vcpu);
- 	num += kvm_arm_num_sys_reg_descs(vcpu);
-+	num += kvm_arm_get_fw_num_regs(vcpu);
- 	return num;
- }
- 
-@@ -327,6 +335,9 @@ int kvm_arm_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
- 	switch (reg->id & KVM_REG_ARM_COPROC_MASK) {
- 	case KVM_REG_ARM_CORE:
- 		return get_core_reg(vcpu, reg);
-+	case KVM_REG_ARM_FW:
-+	case KVM_REG_ARM_FW_FEAT_BMAP:
-+		return kvm_arm_get_fw_reg(vcpu, reg);
- 	case KVM_REG_ARM64_SVE:
- 		return get_sve_reg(vcpu, reg);
- 	default:
-@@ -343,6 +354,9 @@ int kvm_arm_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
- 	switch (reg->id & KVM_REG_ARM_COPROC_MASK) {
- 	case KVM_REG_ARM_CORE:
- 		return set_core_reg(vcpu, reg);
-+	case KVM_REG_ARM_FW:
-+	case KVM_REG_ARM_FW_FEAT_BMAP:
-+		return kvm_arm_set_fw_reg(vcpu, reg);
- 	case KVM_REG_ARM64_SVE:
- 		return set_sve_reg(vcpu, reg);
- 	default:
+missing $ref to led common schema
 
--- 
-2.56.1
+
+> +        properties:
+> +          reg:
+> +            items:
+
+Drop items.
+
+Best regards,
+Krzysztof
 
