@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796242518;
-	b=hj9tbV0jVKZ9ZjExW+zHZEUAf1IuIzACO7ZlmT8L+6j4ZKkUu2xOTNZTiEMAz+yak+B6
-	 p5fPIrF5cuW2GUNuF92weDm9TFI8m9CYkXbcNYCPwDmGbBMkyLFRaprhcNT+oKnMiDxqq
-	 Fq9c0KDniQZCAxo//cMdLF1mB3MtOYdB1vIbhyHtgM7SniZkrWNTZmJhgxk7oZxkuvzp1
-	 jymtCQBopnu2XpsSQ4AKgbrkTaETlIx7tZ2zrx93Z1YYV4Fdyf0pVcE0GaAjnO9NRYka5
-	 wDo8XsIAPBAWwJtEPDIpBc3zc4WdIjaHcmBhyiUHNnYYzUAKl/d0sWcImf65N/7ZqcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242518;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=W0I7xEYlOdQYuZrNbltRm2xHU4Ue0+Y7du06iacg0TI=;
-	b=dIHqU3OLBtswp4YYBeFtLN9j+FCAlmuC1ogGqj2CieUny06lqu+vN0cEXt7FyR1AjGvC
-	 eETi0f6C+FafSc1qiVYOCyN/P2QWAbF9NzFFvHJab65z5kAV8SmtRb4J/ps87bWecv9Ne
-	 9Cx7E1IMZfr5M1+K74AjTXjfoLe/SFmhFxrR5TbGhnL0Zzx+1lZ2y9Aj7/wCENLI4FjJ2
-	 ULp9fGBb8V7SAhtiWKbCsS+rs086oO3KvOjNVIUVlDcJr2bbHjpA4O1z5Gg45YT2qL/ub
-	 KmNEWiBjWnLEXEQS6lLd0yOKLIFmJX6QuvV1fUeZxI8nyBDw2GL84FF+pKoTLAxHAnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPJBwUli;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796242578;
+	b=BzP+ljWybm3UWw/tyDtxPkyXyGYAKVHP6z81SAIoFNqarmZkPODWRVJjtMqDWIn2aswH
+	 XDSmhj09kOdrCeYYuO7+eAPzfw4dE1+/A3vU6upfN5IuTRFnJXMB0n1kfY01Ht70hcCmr
+	 TT6kbpRpNiFjZiJN/zidBIhF9ETIEJMSqcVa3O90vecxwD0Q/4cYe+45N4jLO78MeP9ta
+	 CYbqyRc+1+QXKpLbCwRFBR2hQN4HJX0lWQ/37snxeS71QjwvnKGc70PJQEE5jXiDoOoWx
+	 NK+Iag6aSUed3bauB5CtUiXFiTJK6SH1Fl3jJ1JKGEhTVB/SpauvePAEgzFx5aRk3PQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242578;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=AGQdM0iTE0VVbCuopHX6bKIs1gatlkoYeoKzQLrh0T8=;
+	b=VjMs9X4QuW02xQe3E/OtrDYv2PUIjzmbOpHAIzN2iIUXeaEhjWgAHT9k9YF/OKissTFj
+	 ZkwB1W+d33xGjiMO9FcW+uECmLvaH2JdpO7MsWUW8D/3CA0MClkbxkBeobk4vuUeJpw8A
+	 YZQtBKaNx+kucWqRmTgb2d8o8bDftS/wVpWF5GW7Vcuvk6k7yUdU9iq0LEE4WWvGZYBc0
+	 luGQAgvhBRefAit/ikTdxZoX06X8AQnCELu3ey8LVy5+7jGRHcEUWrpaUplsZEhRxSj5b
+	 x0uGHbp2orQ2RtxXZLxrgdM+oSQVEaSr+YhlImi21o2/yWNbQkw35pcDQX8Pihb02zg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oZcxc9db;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85634606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:15:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85634606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA69606A322;
+	Wed,  2 Dec 2026 20:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA69606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPJBwUli
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67be1e468a8so13019735d50.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:15:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796242518; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jWUpXzxYhEHe21A1zi1R7V8COypk/JNgq8QbBbDoLiFNtr6NEiJZlEeT9JglksM9ij
-         md2ATOy6xbKHw+lZJojh49Z0+/fDe7zGG8JyE0S+GporfVN3yeYjKhmz0H98pPMqUID0
-         RtviaUz03zk9ud0VuT/ZE255eIszudClZlN53Yh2LjqEV8JetKxxgUPdqkns9zivxgG4
-         PttE3Q40rTioK4rmWLF4AKVbzGRlPvnUFxzEAn8JK9roR/z6/zrRcxeKH5M6xs2nXeFL
-         rfsdQLc3AFnNky2UagRiN2/oec6Thvio5a0+QpUaiwehgoM1nvzSLY7Zw0CdsmoFmCcF
-         YUxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=W0I7xEYlOdQYuZrNbltRm2xHU4Ue0+Y7du06iacg0TI=;
-        fh=oBUI1I/6OxOoOMPB1daR4Lde1OA6qGlbZPsq7L0urtg=;
-        b=lHUxlvO/nrfbusUpGXrMqPkn2VcQ7TKDwXbJxfSL2t4hAcoJBdv5i7kk5nPWVQ5q3j
-         fTbzig9xkELFA5dg5k5pBjwJ2wA/bXmS/BN/GF5Tqavf324zoKVyg2x+nciU0QaUMu2h
-         hojMjzMCFxYrVMP7AIs6eYK3bYnHNpUYXY1465BSqg2yDodnSantoa245Jp78POuY7aS
-         0ie95z4LTZtbKugxI14B8buMrWciKyKk7t+3Ub0nvV03Y6XCWl2QqQ+kjWZVHZ9HFF1N
-         zUqRf+jiI1Z1Y9R31YafpbUegam4n4Dz4hwKOEg4d73HbmGAOToFLHETECeDTi41dg2n
-         NFTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796242518; x=1796847318; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W0I7xEYlOdQYuZrNbltRm2xHU4Ue0+Y7du06iacg0TI=;
-        b=TPJBwUli7Nc4c+P4pz1nTipJihFbw8wyPDG0ES2tjz2AR91eWr+c2COAcO75TL4F0b
-         oo4yHAGH8Ssm+yLsdZH1T8ww+hqPZ0VuQCaQCPga6P2PoZXpdVEk2SefRRMTUEuDRlrC
-         dbE/vDesLtV6aq+FoHtmcDWuNNoLxGCTGG5dpKbMUvafPb9ou2jNItYiT1Ptv35D3Xrx
-         5dtU+eEI7CSeo34ozUtYoSWeLi0uyddfVTz1PagcuAMMD1JeB6kBOW7jGh0Kzi+8oNOO
-         6t5jXlRR+0mSm2fUfOHNFao7xTahX5SiLHTjuwonwq2R/0YeG1Ia9Ekx4GZJeU3tDEuF
-         pIFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242518; x=1796847318;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=W0I7xEYlOdQYuZrNbltRm2xHU4Ue0+Y7du06iacg0TI=;
-        b=d2mxtjsrPXe+rwZ498SfF1QfZVRCLPPFEtp5FrIewTVdp+MVpTxcW3Z9PYUbt7vFcH
-         Ze55IRvToJlpkV+OWyECwu8f4TA5Fq99Id0paqF+LZEI4ctVUvVWxrOy+PnPjEccKXcC
-         wTHEgE1hU9zyvGEba/ktac7Gkl19GFXSzdtzRbPC931MYFF79HH2t8IBi3o+ZkqzCIzi
-         qH5yGyklVJT9V26Obc1vfGRhz5dCs/A/VnPsODGlg/Je+OpD+Eyw+t+YA+UBcE70kMz1
-         nxRwU9LnkkCHJ1WSVirkSTNH59pebem+A5hJTZ8V+sIU9RFCnysLP60MRESGx2j/Rt//
-         ALeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGooXEvTv4PqIu3mMwpaxBurivbGjs4FwWRYiARV27eLVvRIoMfzzmr6S3M/cXY+RZmeIFkhZ08egUfqOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SxmXFOdBV0OcqxTmcFaXduKFWh6YyhJKZ3lgBJcXxF5cury70
-	sX76+HWUWi3Mrf32BigC4QMGuqxuLi8VqFg+oD9bAbdnNVGrRiC8xWJolf43gXX8BQisjq3+q0/
-	Akt3a9A6qzic4UNZM+hE0Q8428SWIiOU=
-X-Gm-Gg: AZFdTZcGGpyV2lOUStYp6Ynvq18FdHmvFbdsLzah6DRGlLxuHDzX8jFTrgYx2FZxI97
-	AVIaRVlGTAXRCG/YcVY/F678uPfEG7NFcBFP8Mh95Uq04zoIu1clcvBQx4j9XHw/33CYIMBShOO
-	8abanOPTZD3liaQMGBeM3bzofrklEPKZwfyPF6ErJ6PH33z5NLkNz1NwhaNw8s+sLkraku0m7AJ
-	K6u53qLJIIVQD8BdbnpyBvkDpcVmY93TY60mpt/Us9ssS0ZlMFpStQF8uf1hkBKzKh+bz3liZKd
-	i8FxNMJNSAl4kyDLXpLSQYR5AOIC4/dyWswP2sNfSHCcz6UZPGAAhe9ve982LpmHrL9CUwS0hxw
-	m48eslZNU5xn2rkIhrVLvpvnaK65af66cwQU8
-X-Received: by 2002:a05:690c:dc6:b0:8b4:c1ef:9666 with SMTP id
- 00721157ae682-8b520515e74mr192187997b3.56.1796242517501; Wed, 02 Dec 2026
- 12:15:17 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 14:15:17 -0600
-From: =?UTF-8?B?6Zmz44OB44Kn44Oz?= <a18165943161@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oZcxc9db
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4iDs1457636;
+	Wed, 2 Dec 2026 20:15:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AGQdM0
+	iTE0VVbCuopHX6bKIs1gatlkoYeoKzQLrh0T8=; b=oZcxc9dbf9ro/Ohr+nEVKK
+	Gd5Zi7tudZkMD01B6BYRKkFsil87zP+Ybxfa2pK26GFmjfDJHCLuop+eOct0ZOb+
+	PPXAvLM/NCeaZWfojXsvx7QwtxuJn0dqnoJBZ1olOgeKKW8cJVl04aFw1Rsj1sz6
+	8nLjhGNwpsfcn4rp+CvTCOUKSEWHRccZK3R8CEEIQ6vwUtLBtM48vGeucczqCre1
+	juDX8FrM1gwMbaTGO8vcIFQnax4BA+0SXsperTI4DemD07H5QDXzaFcoGISng83S
+	/ZMdiQFzhuqg5JvrvXkxvOnIavlkRxeR6F1gBHj0qpQhho4cBXqAqP/OUZpBPgzw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf43ts6-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 20:15:46 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4Gr42859109;
+	Wed, 2 Dec 2026 20:15:45 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsbav0-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 20:15:45 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2KFiId29426194
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 20:15:45 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D027958069;
+	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2503C58052;
+	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.77.162.217])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
+Message-ID: <6d816790f56a45f95790dd240c56f1625fb5d66e.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Bruno Meneguele <bmeneg@redhat.com>,
+        Roberto Sassu	
+ <roberto.sassu@huaweicloud.com>,
+        dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+        paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+        fabrice.derepas@canonical.com, Kenneth Goldman
+ <kgoldman@us.ibm.com>
+Cc: linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Roberto Sassu <roberto.sassu@huawei.com>
+In-Reply-To: <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
+References: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
+	 <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:15:43 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,76 +101,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 2 Dec 2026 14:15:17 -0600
-X-Gm-Features: Aa3M54oZPdkcaxO1KQACl-gwH44cTKZe4TuL_2hegi4vdWit1NWCcRMX9Wq7h-U
-Message-ID: <CA+gYdc1s0cfwMe2an5T9-LFHe99v+uGhQw=+ELYk95NvXA2+rQ@mail.gmail.com>
-Subject: [PATCH v2 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is wired
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Mario Limonciello <superm1@kernel.org>, MuXian Chen <a18165943161@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfX0/9/iO40GmXg
+ 2obyrEfhJbehGCL9UDb/PMKhUIYHd9TkvUGz3GMcEfAc/ofCQtH+DUbrGg83XXSnZm2SxYuBSj/
+ mZmlPic3s/QZB5JAhHIDEhunHSnlq/s=
+X-Proofpoint-ORIG-GUID: 0qfzmR-5DV_CNRavsObNm50ZfM8vSxwm
+X-Proofpoint-GUID: 7THzAoDaSzOnomiGj1XOBrLJCVC7HYlv
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b107c73 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=DfNHnWVPAAAA:8 a=NEAV23lmAAAA:8 a=UXIAUNObAAAA:8 a=i0EeH86SAAAA:8
+ a=VnNF1IyMAAAA:8 a=20KFwNOVAAAA:8 a=QIhr-27iAAAA:8 a=lT5sErzFNmj0oS74rUIA:9
+ a=QEXdDO2ut3YA:10 a=rjTVMONInIDnV1a_A2c_:22 a=a1s67YnXd6TbAZZNj1wK:22
+ a=cgaYBWEFosGJW4rWv5Lf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfX97H/anmrB2Kj
+ mZwLXnsZxgA72AmIqwWZ/XjbUj/P0S4Efjl7mfcYOYDFBcMZZJoJuvhC6f8Q/Pmlm1takLjsBvL
+ 1ddaqgAQItvLorLK4P/AYfbdqFashU3Ty6EyyEws9X5CnUoSVADpEKDrmpH8Sax/fCMZCkzhQxB
+ BNYIM/tIfS6qVq+GmqxAZsM/DaJnFr4025jKG7WI1PktkCSQ+yutxoAhZTDOLlLypcUG8U0JjWF
+ DQCfbsgjs25oj4Jg0Mcuk/6ShihS7t1Z0NtW4OhpB4xeWZtJzA9QYVGW6V2ufQx7jHLkbyf37kv
+ rEHVIM20ioe/yBGM9YTaheCDaRDu7nxft/04ItKUD9NlgHkbW2AObEJUu9U09LioodhgT9LBumE
+ lia3RHkCHf11unHAwh0dyABw9qU9j5AaKJF+0Ah7OeOMfiMivOmgO52AOX3iX43ihVfK/2Jtt+2
+ wAVAbKP12gGBTYQCs1A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020080
 
-The ACP6x function is present on every Yellow Carp platform, including
-boards where nothing is wired behind it: no DMIC array, no I2S codec and
-no SoundWire peripheral.  Firmware does not say so.  The ACPI node
-carries no consumer description, and the _WOV method on some boards is a
-template that unconditionally returns 1, so the driver cannot tell
-"present" from "used".
+On Wed, 2026-12-02 at 10:23 -0300, Bruno Meneguele wrote:
+> On Wed Dec 2, 2026 at 7:57 AM -03, Roberto Sassu wrote:
+> > From: Roberto Sassu <roberto.sassu@huawei.com>
+> >=20
+> > ima_read_policy() reads the policy file with kernel_read_file_from_path=
+()
+> > and splits it into rules with strsep(). However, the buffer allocated b=
+y
+> > kernel_read_file_from_path() is exactly the size of the file and is not
+> > NUL-terminated. If the policy file does not end with a newline, strsep(=
+)
+> > scans past the end of the buffer while looking for the next separator. =
+If
+> > the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
+> > guard page and the kernel oopses.
+> >=20
+> > To avoid the problem, reject the read policy if does not end with a new=
+line
+> > or the NUL terminator.
+> >=20
+> > Fixes: 7429b092811f ("ima: load policy using path")
+> > Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
+> > Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-=
+1-fabrice.derepas@canonical.com/
+> > Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
+> > Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
+> > ---
+> >  security/integrity/ima/ima_fs.c | 6 ++++++
+> >  1 file changed, 6 insertions(+)
+> >=20
+> > diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/i=
+ma_fs.c
+> > index 2a0bca554316..872b2c31ca02 100644
+> > --- a/security/integrity/ima/ima_fs.c
+> > +++ b/security/integrity/ima/ima_fs.c
+> > @@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
+> >  =09rc =3D 0;
+> >=20
+> >  =09datap =3D data;
+> > +
+> > +=09if (size && datap[size - 1] !=3D '\n' && datap[size - 1] !=3D '\0')=
+ {
+> > +=09=09vfree(data);
+> > +=09=09return -EINVAL;
+> > +=09}
+> > +
+> >  =09while (size > 0 && (p =3D strsep(&datap, "\n"))) {
+> >  =09=09pr_debug("rule: %s\n", p);
+> >  =09=09rc =3D ima_parse_add_rule(p);
+>=20
+> May I suggest an addition to [1] about it? That's literally an invisible =
+failure
+> the user won't find out the reason easily.
+>=20
+> [1] https://github.com/linux-integrity/ima-doc
 
-Binding the function on such a board has no upside and a real cost: the
-probe path runs acp6x_init() and the runtime suspend path then gates the
-audio clock (ACP_CLKMUX_SEL = 0) in acp6x_deinit().  The block shares
-that clock domain with the HDA controller on the same PCI segment, and
-HDA can end up with
+Thanks, Bruno.
 
-  snd_hda_intel 0000:06:00.6: CORB reset timeout#2, CORBRP = 65535
+Agreed, ima-docs should be updated.  It belongs as the last sentence of the
+initial custom policy paragraph[1].=C2=A0
 
-sometimes without recovering.  This is the regression analysed in
-https://gitlab.freedesktop.org/drm/amd/-/work_items/5529, which contains
-the amd-s2idle reports for df4148a5a3cf with and without the commit on
-this exact platform.
+[1] https://ima-doc.readthedocs.io/en/latest/ima-policy.html#custom-policy
+>=20
+>=20
+> Acked-by: Bruno Meneguele <bmeneg@redhat.com>
 
-This series makes the existing board list -- already maintained for the
-machine driver -- the signal for "a consumer is wired", and declines the
-device when neither the list nor the AcpDmicConnected property says so.
-Nothing is enabled, mapped or initialized and no register in the shared
-clock domain is written; the PCI core suspends the function after the
-failed probe.  Boards in the list behave exactly as before.
+As per the relatively new "Acked-by" usage, let's append a comment like the=
+ one
+described below (e.g. As primary user, userspace pkg maintainer, etc).
 
-Patch 1 is an independent use-after-free fix in the teardown path and
-can be applied on its own.
+From submitting-patches documentation:
+   Acked-by: may also be used by other stakeholders, such as people with do=
+main
+   knowledge (e.g. the original author of the code being modified), userspa=
+ce-
+   side reviewers for a kernel uAPI patch or key users of a feature. Option=
+ally,
+   in these cases, it can be useful to add a =E2=80=9C# Suffix=E2=80=9D to =
+clarify its meaning:
+  =20
+   Acked-by: The Stakeholder <stakeholder@example.org> # As primary user
 
-Patches 2 and 3 are refactoring only.  Patch 4 makes the probe decline
-unlisted boards.  Patch 5 adds a read-only module parameter for boards
-the list gets wrong; it can be dropped if it is not wanted.
+thanks,
 
-Tested on a MECHREVO JIAOLONG (rev 0x62), which has no DMIC consumer:
-two s2idle cycles, no CORB errors, onboard HDA and playback unaffected.
-
-Changes in v2:
- - reposted with proper threading: v1 reached the list as six separate
-   messages because the submission path assigned a new Message-ID to the
-   cover letter, so the patches could not reference it
- - patch 4: restored a blank line before the teardown comment
-
-
-MuXian Chen (5):
-  ASoC: amd: yc: stop the shared IRQ before tearing down platform
-    devices
-  ASoC: amd: yc: share the ACP6x DMIC board list
-  ASoC: amd: yc: ask the firmware once about the ACP DMIC path
-  ASoC: amd: yc: refuse the ACP function when no DMIC is wired
-  ASoC: amd: yc: allow forcing the ACP DMIC decision
-
- sound/soc/amd/yc/Makefile       |   2 +-
- sound/soc/amd/yc/acp6x-mach.c   | 958 +-------------------------------
- sound/soc/amd/yc/acp6x-quirks.c | 842 ++++++++++++++++++++++++++++
- sound/soc/amd/yc/acp6x.h        |   1 +
- sound/soc/amd/yc/pci-acp6x.c    |  29 +
- 5 files changed, 883 insertions(+), 949 deletions(-)
- create mode 100644 sound/soc/amd/yc/acp6x-quirks.c
-
--- 
-2.56.1
+Mimi
