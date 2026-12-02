@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237506;
-	b=QYzbrYy7Q+X2Kt6V0w99PFyTG4VvrbLKQWNFw/M42nM/2Af6tMxwItNMJYZfDR8jECZB
-	 9MMOPByKXqFRSbBXq/Uy0J8SpaokQhDSGFIjk0LJvEco1CeTo9Af6zR/rnj/Fdy1V5LzN
-	 3ffJuXxw9Wz5wO4ZK710vqK72XAr8K5w4r9SUbCuckMjnPu/mdWRaStHcol350vtkzG5w
-	 ncN//jlu5mhXMHmHu9/YqPXEm5r5HfKVLNZTtqGGKOUoYnWKfaGCxZndbTh6kMO5Xzjgy
-	 uHI8z1P5yR72hmAKrCtLc6FQcmPqzrZRz8rwc9ivDhZ3ax2mQaFCY+kdUT2mDE/7ojg==
+	t=1796237625;
+	b=xpzLZMcR7sHRXZsUAgqaw2bPDePXS5UrpzD5zGXS7R5joncjUfiHlvA9mQ/gcVphxtML
+	 9vSor3JIR4N/mf71lA1tPIMHR1G1Ah6ur0lQdv2IQtA8hsUSBpYocLnxt1rystDaAVY46
+	 QhcT1HGRqiczTkJsHAm8zzNdeNRGviQpYY12oxrg8/elmCclEB+9DwxsM9hmlteneiwcV
+	 8aJZyGwsjq3/Mwl6ElWDfHhqKSb+nzbdRSvXGDCxZeNKTT7/jaZXFwdN4n3M7q5EGiXVV
+	 c+gfWLEYJeFsvplN/WUh/90smr8cSqKSC6qkEtIAdqEJH9n5HloKSai5B7+5gxXg0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237506;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
-	b=pJQZbs7cfZ6W9VnIRQbkUSqS0sMDWsvpOr6/xFR70DUrl5GlTMwx2yRJNaeIibSJacfJ
-	 NS6D2Dpay+4khJVq0yBLjOq1GFtSHpFJRk35tIWoKXZuP79A7mGgtSXzCHNVwBOVUbHQT
-	 KuzuOd42rZlv/ddLNz/egcAReEdXrsU2mwQwR9H9o4Rvh9cmlW9yI2et29SOGOtjpinHp
-	 NFJFk8ZLsS5QKtBVNC0PIajtBjnsj5bTXbaKv30yVOeuNNSD33W4CnHK+sxGPOM1zLZWw
-	 u31Z+sRBj4m/u5r75PNKoguM5ROvaTJdge0VpE5VIXm81pwRu/NAOb/3wbqvxe+gH5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237625;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=w35jCRlhRLLvHg58p8rFyCGw2hlF86JawSdZUY4ueM4=;
+	b=Os8/ao4yGvwicGHCQrCQfGAxAHm4GeepPWk4poIQKqPS+TnMcHQqLrxQFs9QBHFkUp7d
+	 HlVYqUR+w6cDgbryE0/9dYVnoSbxb2SS+VnXHQsEEE+OWTyhLYandTrz+nT/wm2fAHNoe
+	 PjBnddzMiQWmnP2nI0SYii1EpsJSbBKx1LWm6OC6nSb/arpNF402Ipj5kZSh5kkaE86oN
+	 o2gPwdBdCypenkJyD2JouU272lzrDkdwQWbhanHHMStwakTZrhavx6NHeSCgrRVDg9erU
+	 4gvV8JHxFJ2LWggGcUzvV2bBh8b6w7ZPu4kJQCfQ0lD6Ibv/77UA2maeKqki6JJs9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=etMLyHs3;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF06606A68E;
-	Wed,  2 Dec 2026 18:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9F7606A33F;
+	Wed,  2 Dec 2026 18:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA9F7606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB4E1F00897;
-	Wed,  2 Dec 2026 18:51:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796237506;
-	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=f0oyoVEZ8jG53OuZ5LNkyezwTfxkTNGgZ2VgS0kYpDxuzKKVx+58FOm6LFx1HLdCC
-	 mS7PkJ6Nsi8jhCyfBIBlP3RA5SLvY9LGXM+3F8MQNgFq/EcJn7AEbX/6Y08WyJLgb1
-	 CsGk/uLB7Jfa5I7mdve7e18zQgD2bUS1wJfQJeH4jFJ3YR4PNaiU2rLyeM7VTWfxFs
-	 y4PSY+lhtK2jlZGAuiETQOMi6QyOssrqX4mYwijU97MCr7PTjGYhmOJQa9kspneq7H
-	 5VM5ovxS+rklpR0F+ZPJENJKE4vORgB4SLh5eoUNtA8/7hRLXOjnGcDOh/RKHq+SQC
-	 c0o5KtJKqmIlQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 9CB7FF40068;
-	Wed,  2 Dec 2026 13:51:44 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 13:51:44 -0500
-X-ME-Sender: <xms:wGgQaxr-qrYqqEliJIK2hoMFr-QAC5tNA3W2RHO258RbUvSJpzsd2g>
-    <xme:wGgQa-dgoA7O898aky3pgGbJ3ZOFk_f8fNuEO9YGk2szvpulDgYKsDwKnQvQ4rguH
-    bSB8rs8VwzYvH2soU-Hyj6k7P8izTCM0es9bTpny8lzScacaKL6f7M>
-X-ME-Proxy-Cause: dmFkZTGcq+RibXV6vKgIpqAO9KOol8ABC12W+1Nt2kFVxsZn6U8w9qSffYBGcmOmkTFXl2
-    PBvz4Vxe1v5+slQjgnVkIy/skrTab8KM/LwEq8ddlXCiNRBgizq8+4Ho8Tt7ulYXcadfqt
-    Y6wI88lczAPFS1NPXd8sWzKMW1DRwgMPkhbwL5axbdROcDd6NDZTHsaySgDGeuC+CkpQJT
-    TjMgEpd+e9EuZeY2njJtaMEzvBQ4pV0w5KY27DZvfJUFH6L7Ae9EGjANaebKgZy1E+bHAk
-    40RWv/WQvbKI9H3AwCJybZNAvi4Cpf8nO3KigBdQmt+/CsYUxri/qstnlj/NcaAsV8XuoE
-    7RBR7cQfZSOqr3Zb9lp6xz2oWI0eE2qt1b9gSfSzHoZFCQpVOiPgUV46aQLqC0XJ1ybRbM
-    W7k5sH0+kjqUFIEnA0kUeBTWGWwqmg5TcW7oM1axBWI8trfHJijDrrInoQ/xgbmFpqkSeL
-    k5U0/wgI2JIY4n4dtT4PS6GEDn95KY2gtCGNyoDYvd576r3PZAywuBOHFQ9ERI8nswRf3U
-    2IBqi5voCr+Jx1DUtlqkOBR0cl/1whnBJYimKz3JT8TxQ0j/Vt33ieKPB4jsh68gQdmMW4
-    V+wztKEcfvPknS0YMT8FooifnycG53MiUNGcrV649RaY8hNXCojNpT+A9UjQ
-X-ME-Proxy: <xmx:wGgQa7lITf5comcXRYhZ86ygS5q424_Rvj53DEMAwNI2xTnfxt1bTA>
-    <xmx:wGgQa6bT2_SiabgpNd7G4LOeHrh4g7OpxrkO5HudoYBma1OvA-r4dg>
-    <xmx:wGgQaxrewqDOcJIJar96mJ3QK7PRgxFXHB2w5fO7bhixqKsD8o2JRw>
-    <xmx:wGgQa4jgzNTCiw3M2DvdgUmgJEN-hVubbkl19qzR3bNiy5Tn418cXg>
-    <xmx:wGgQa7zagfJuvmS-5mk71ST2GAjzNZ6WTeur5xoxWXXDOO7kAa2Knq7P>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7174C780070; Wed,  2 Dec 2026 13:51:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=etMLyHs3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796237623; x=1827773623;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=w35jCRlhRLLvHg58p8rFyCGw2hlF86JawSdZUY4ueM4=;
+  b=etMLyHs3Swk23lcmFAMlYUzHzfhkoJ8ELBxAbKvUodBAMv8hcho62OGs
+   Zbkdud4KZkYET8q6bPvMwajbUFzssGIIvFIrVEGnySMPxaGi9mbMYMyA5
+   mQXIBcRAxesfXwhHEa8CkmshiQqXjNQHPtq+3CgnqKgoH/ZVthq9ttHqo
+   CGFNsMJuimLjC03uS79HM19q/A13r+RgSK9bnQn0MVotBXQQHzl9Cvycv
+   EBYo4be4foOmeDxeE//RUnXH3hvyhpuNhBC11uTq6p3KtDfsuUPcHSp0Q
+   Dk6XCpQTHEJmD6xgM7lm9MEmbaAKXyr+3K4e+JKYwQbVfa8lgtPGM/06T
+   w==;
+X-CSE-ConnectionGUID: c4KDNYwPT+CehhPSSYfecg==
+X-CSE-MsgGUID: YiMm1ofHR9+BYmilQkGwPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5139524"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5139524"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:53:43 -0800
+X-CSE-ConnectionGUID: jibrixlSQheoWEddUeOLOw==
+X-CSE-MsgGUID: mCxWmjMcTM6y6eFhRxRQyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13701849"
+Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:53:42 -0800
+From: Vishal Verma <vishal.l.verma@intel.com>
+Date: Wed, 02 Dec 2026 11:53:34 -0700
+Subject: [PATCH v3] x86/tdx: Remove the early #VE handler
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,120 +74,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A1Jadd-yofGo
-Date: Wed, 02 Dec 2026 13:51:24 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Martin Belanger" <martin.nvme.dev@gmail.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>
-Cc: "John Fastabend" <john.fastabend@gmail.com>,
- "Jakub Kicinski" <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- "Hannes Reinecke" <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
- linux-nvme@lists.infradead.org,
- "Alistair Francis" <alistair.francis@wdc.com>,
- "Martin Belanger" <martin.belanger@dell.com>,
- "Daniel Pereira" <danielmaraboo@gmail.com>
-Message-Id: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the kernel
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-tdx_remove_early_ve_handler-v3-1-54c340e251a7@intel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOzQrCMBAGX0VyNpJN0lQ9+R4ipU02GumPJDW0l
+ L67aQvizdsOfMzsRAJ6h4GcdxPxGF1wXZtA7HdEP8r2jtSZxIQzrtiRH2klaW+GwmPTRSyw9PV
+ YpCNtTY2e5hqkEtoyqwRJkpdH64Y1cL1tHN7VE3W/WJfFw4W+8+P6QYRlt8VOwP7FIlCglZV5K
+ Y1QTGcX1/ZYH3TXkCUW+VcHwPhfHU+6HIQCA9KK7PSrm+f5A7/JxZUtAQAA
+X-Change-ID: 20260828-b4-tdx_remove_early_ve_handler-7c1463cf0f63
+To: x86@kernel.org, Dave Hansen <dave.hansen@linux.intel.com>, 
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+ Kiryl Shutsemau <kas@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, 
+ kvm@vger.kernel.org, Vishal Verma <vishal.l.verma@intel.com>, 
+ Nikolay Borisov <nik.borisov@suse.com>, Andi Kleen <ak@linux.intel.com>
+X-Mailer: b4 0.17-dev-e5168
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4319;
+ i=vishal.l.verma@intel.com; h=from:subject:message-id;
+ bh=f1m7Ahr3xFX1hMojKvFGIjKqwjnQXycNhNhmlG/1f+Y=;
+ b=owGbwMvMwCXGf25diOft7jLG02pJDNkCmfpXln6ceOzE7OqJrEv1Pqa+vOF8dMKp4uuzukMv2
+ fZlrreX6ShlYRDjYpAVU2T5u+cj4zG57fk8gQmOMHNYmUCGMHBxCsBENhky/I+Z3vD3/J31Gunx
+ kxby/Zr54vqhkOwfCk9by3Mu++wTCbdnZPi5rlJLXCCv5uaTu3+1Ulus5jBWHJVki9jiMie4V6p
+ KhAkA
+X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
+ fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
 
+tdx_early_handle_ve() emulates port I/O for #VEs taken before
+idt_setup_early_traps() installs the real #VE gate. Per commit
+32e72854fa5f ("x86/tdx: Port I/O: Add early boot support"), it exists to
+support earlyprintk's serial driver.
 
+"earlyprintk=" and "earlycon=" are both early_param() handlers, so no
+console can be registered before parse_early_param(), which runs from
+setup_arch(), after idt_setup_early_traps() has replaced the early IDT.
+Nothing in the window between idt_setup_early_handler() and
+idt_setup_early_traps() does port I/O, so this emulation doesn't ever
+get called.
 
-On Wed, Dec 2, 2026, at 10:37 AM, Martin Belanger wrote:
-> Hi Sabrina,
->
-> Welcome back, and thank you for the review.
->
->
-> On 12/1/26 07:31, Sabrina Dubroca wrote:
->> I think almost all of it could be in net/handshake.
->
-> I agree. Here is a proposal along that line. I would like your view
-> before I post patches.
->
->> Stealing handshake messages under a full TLS implementation's feet
->> doesn't seem right.
->
-> No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
-> and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
-> so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
-> the rekey support you added.
->
-> This is less than v6 offered. Only kernel consumers (nvme-tcp,
-> nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
-> libraries such as GnuTLS and OpenSSL get nothing new from this. They
-> keep doing KeyUpdate themselves, as today.
->
-> KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
-> the DONE command. net/handshake keeps them and does all the TLS 1.3
-> parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
-> state, and the choice of the record limit. The consumers (nvme-tcp,
-> nvmet-tcp, sunrpc) do not change.
->
-> kTLS gives three record layer services to net/handshake.
-> net/handshake registers for them on the socket when the handshake
-> completes:
->
-> 1. kTLS shows each received handshake record to net/handshake.
->    net/handshake consumes a KeyUpdate. Any other handshake message
->    goes to the consumer as today.
-> 2. Before the next data record, kTLS sends a KeyUpdate from
->    net/handshake, with the current key. kTLS does this when a reply is
->    pending (net/handshake set this flag when it processed the received
->    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
->    Both are plain checks in kTLS: there is no call into net/handshake
->    for each record.
-> 3. At a record boundary, kTLS installs the next key that net/handshake
->    derives, through tls_set_sw_offload(), the same path as your
->    rekey. The sequence number restarts at 0.
->
-> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
-> for the software path only.
+Remove the handler. Any #VE in the early window now falls through to
+early_fixup_exception().
 
-Do you have a long-term plan for KeyUpdate for hardware offload?
-That's where we expect to win back some performance for NVMe and
-NFS when using full encryption. (I realize that kTLS's TLSv1.3
-implementation does not yet support hardware offload).
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
+---
+Changes in v3:
+- Mostly a resend - rebase to v7.4-rc5, and verify it applies to tip/master
+- Link to v2: https://patch.msgid.link/20261102-b4-tdx_remove_early_ve_handler-v2-1-71361d14f359@intel.com
 
+Changes in v2:
+- Add review tags (Rick, Kiryl, Nikolay)
+- Move LLM attribution below the ---
+- Rebase to v7.4-rc1
+- Link to v1: https://patch.msgid.link/20260910-b4-tdx_remove_early_ve_handler-v1-1-bf47a4d360c5@intel.com
+---
+Dave, I assume this will go through you - it has review tags and should
+be ready for you unless of course you have any comments.
 
-> I have a working prototype. kTLS gets about 210 lines of code, instead
-> of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
-> host and target with AES-128-GCM and AES-256-GCM, with and without
-> update_requested, and with a KeyUpdate every 20000 records to make
-> them frequent. The data read back matched the data written.
->
-> Testing: the v6 selftests register the secrets from user space. That
-> is not possible without the socket options. I plan KUnit tests in
-> net/handshake, which already has KUnit tests. I have not checked yet
-> how well KUnit can drive a kTLS socket pair. If you prefer another
-> way, please tell me.
->
->> If we end up going further with this approach, please CC some crypto
->> folks on at least the first patch
->
-> I will Cc the lib/crypto maintainers and Herbert Xu.
->
-> Chuck, this adds attributes to the DONE command and per-socket state
-> to net/handshake. Is that acceptable for you?
+---
 
-Not adding new socket options IMO is helpful, as that kind of kABI
-change can be difficult to coordinate.
+Found with the help of an LLM observing that the real IDT is installed
+before parse_early_param(). LLMs were also used to verify this. On a TDX
+guest booted with earlyprintk, a counter added to tdx_early_handle_ve()
+for testing remained 0 after boot.
+---
+ arch/x86/include/asm/tdx.h |  4 ----
+ arch/x86/coco/tdx/tdx.c    | 22 ----------------------
+ arch/x86/kernel/head64.c   |  3 ---
+ 3 files changed, 29 deletions(-)
 
-The netlink handshake protocol is fairly flexible about the addition
-of new attributes. The only concern is about dealing with mismatched
-tlshd and kernel versions with regard to KeyUpdate support. That
-typically involves just a little bit of extra complexity to sort.
+diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+index 1fcfaed515fec..3f7a96b85beb0 100644
+--- a/arch/x86/include/asm/tdx.h
++++ b/arch/x86/include/asm/tdx.h
+@@ -76,8 +76,6 @@ bool tdx_handle_virt_exception(struct pt_regs *regs, struct ve_info *ve);
+ 
+ void tdx_halt(void);
+ 
+-bool tdx_early_handle_ve(struct pt_regs *regs);
+-
+ int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport);
+ 
+ int tdx_mcall_extend_rtmr(u8 index, u8 *data);
+@@ -94,8 +92,6 @@ void __init tdx_dump_td_ctls(u64 td_ctls);
+ static inline void tdx_early_init(void) { };
+ static inline void tdx_halt(void) { };
+ 
+-static inline bool tdx_early_handle_ve(struct pt_regs *regs) { return false; }
+-
+ #endif /* CONFIG_INTEL_TDX_GUEST */
+ 
+ #if defined(CONFIG_KVM_GUEST) && defined(CONFIG_INTEL_TDX_GUEST)
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 8bacbef62891f..288142062991e 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -737,28 +737,6 @@ static int handle_io(struct pt_regs *regs, struct ve_info *ve)
+ 	return ve_instr_len(ve);
+ }
+ 
+-/*
+- * Early #VE exception handler. Only handles a subset of port I/O.
+- * Intended only for earlyprintk. If failed, return false.
+- */
+-__init bool tdx_early_handle_ve(struct pt_regs *regs)
+-{
+-	struct ve_info ve;
+-	int insn_len;
+-
+-	tdx_get_ve_info(&ve);
+-
+-	if (ve.exit_reason != EXIT_REASON_IO_INSTRUCTION)
+-		return false;
+-
+-	insn_len = handle_io(regs, &ve);
+-	if (insn_len < 0)
+-		return false;
+-
+-	regs->ip += insn_len;
+-	return true;
+-}
+-
+ void tdx_get_ve_info(struct ve_info *ve)
+ {
+ 	struct tdx_module_args args = {};
+diff --git a/arch/x86/kernel/head64.c b/arch/x86/kernel/head64.c
+index fd28b53dbac51..7b8b13f454545 100644
+--- a/arch/x86/kernel/head64.c
++++ b/arch/x86/kernel/head64.c
+@@ -166,9 +166,6 @@ void __init do_early_exception(struct pt_regs *regs, int trapnr)
+ 	    trapnr == X86_TRAP_VC && handle_vc_boot_ghcb(regs))
+ 		return;
+ 
+-	if (trapnr == X86_TRAP_VE && tdx_early_handle_ve(regs))
+-		return;
+-
+ 	early_fixup_exception(regs, trapnr);
+ }
+ 
 
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260828-b4-tdx_remove_early_ve_handler-7c1463cf0f63
 
--- 
-Chuck Lever
+Best regards,
+--  
+Vishal Verma <vishal.l.verma@intel.com>
+
