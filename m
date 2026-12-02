@@ -1,106 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205471;
-	b=lvkGHqSSwp8I0Xw9ugWVdKVjs1dcj8qTQinR/sVBAqUeMcKsOzFzp62fanu7QFp+0ZCK
-	 eHMJKSiFjk8ipwQJTjCJBZz4mm0nJBKuwq1rs5Ej4lDl3cOANj87UIy4WOvMlaH7Qhq+j
-	 ofJWdkmd3Wd9Wa7izK1/Tpvw7tLAiSyISa/pcKfIxI6FelBm3/lzCsBRFEK8mVtf2CkJG
-	 B7dU8s2ArQl1eYAMq/6Aw5roHrALQCtn+ychJ1ecLnasBzqKQL3bhpb7Gk68Qlchh/fqL
-	 pD74FBcNpWPIuxZ4P81b5VLivx07tpq0HLcTEvepztdoFklJjdV1BBKXIDmjJHpjCIA==
+	t=1796205477;
+	b=d5qpVznPZGtcChi7FLMorHMN+CMcyIbR4TPSd4yC+x+hPZfaOkg3nCWoDP/XbsJE7KOB
+	 1Ap2jFcBb0opajl9VXACWwAs3OuvRuDLIWx6D/sB4C3QaJO3wwO9XRw3i5fSzzspQv7W4
+	 6l0tKsnaQPzundRAXcxu+ImQZ7ZTZLaFLmCQFxsbl6Vrv2Tt8kGYpHyYWcROtOlGUSEvl
+	 zFMVNZVbo8tqrrbn9jAaEz3D8nJyL+9FkdEwOcBq5Qgir8/PJkOxzTnWAkB+mduQl4kYD
+	 jVOa67Z9DZMOWsTnlRIhArde70lpmmAh+bzcfDXx6a6VxVv6VMB4GbQScd7qhzWZV5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205471;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6VGvhae/fl7pD/HYQcqE25t0PK/Fm/OSuGksc54BM4s=;
-	b=W3mXRL7UzlaVyPpj7z9bbiqO70WlVpi86/Fwa5XPlt4nktCjL1eF9hieYECt7Z9gmNXf
-	 D4ydmAA/5koJPrkSVc5QqltsQx9BwRlnICh0ElQSIqV9GxN2UjJRcHkfJaU/lQ6N/RtCz
-	 Ple93zb58yrWcrUyVZwBBnwW1Q45KZCpeHaslQzhl0rK6ZoNZVOzKM2LH93RxRhOhhxKN
-	 2skdYUtp2C5r8wVH6fyKhtU6hlCGTnh/ztzvHJsc8HKzbxuM/bVqTJdWN8s1xk8b0tBVJ
-	 9VxexunuUzU2hU7fa36CEFpQtXgJQkJ2xV+PcGyk0lof1Q9xbiBsMumzQAHsaAVHjKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205477;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9j9FUn5VOsarjTTiB/95kG/WdJ1F4akPFNCYqNetVx8=;
+	b=4xTU7u61Mvj9STL6Jf0WyEvJbweD2KVOCMv5AgSTtkxXoC90U/7lDOlxC+KBeBpxk2vH
+	 AeDOV0BiZs5W47457pZLJlsaskp/Edbs/FmwQlvr3FaQe0waqW1rBSxtzZj0sDlz/J5ck
+	 7fCAPsDwns8H11oXHvigTW9YQ8Guil4PYdWtQIiFDkvcghf19TQbmIef6mpW9ekJ+M81/
+	 7Ef4hGwKDCb4J8WI4/ZzXJHuAXMhSA7XGHVZgSNZbwVrmFNNY7inGdeh68WNQGgKbhHvJ
+	 CXtKe1DQ7Jva5XerfQZJMPjBO2sGGFmy2xSIEBaR1EZTkVkIy7cnMb+0pVmJC0JXOPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usUgiiQO;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=rQE+AjlC;
+	arc=none smtp.remote-ip=95.215.58.231
+Received: from mta1.migadu.com (out-231.mta1.migadu.com [95.215.58.231])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0AC606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D0AC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC2C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=usUgiiQO
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8167335f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:57:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205469; x=1796810269; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6VGvhae/fl7pD/HYQcqE25t0PK/Fm/OSuGksc54BM4s=;
-        b=usUgiiQOCEm1NZ7krtkG1M7iKfxXiRPshP2iF0rH9QTTG1ScmvPWuK9B/p7rYrOXAb
-         emOyDNJ4WOFHcSN/Xe0MbMAa2S87PpLWj8Ti6OR/zI7fiztZ4fprnjGrubutCrqmHB4R
-         waX0LTxy77YbZTL43bsVENpGFtfSaI7redcDS/kfaANXz6p34AaPrApOF96kp9TP7hs1
-         rZNd6aKY6MSvvrYcH/ezntedPW6vVli/e7k7jrVvw36F6HwZxAiIoEq/dTNuOLolVH5r
-         f27r+33YaqGUfZasY+E6gDghm02O6hHlEVJHQ0IQkFrNrh7ELfIbREcV76G0f81eWoAl
-         M/oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205469; x=1796810269;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6VGvhae/fl7pD/HYQcqE25t0PK/Fm/OSuGksc54BM4s=;
-        b=SKBUgEfUHQcInOZz9/oDZ1pRIbrv40BxF2123jTDg69t7HMYPkhW8zJ2+gaV/nl/Tz
-         oY2cRH3XEGhT4APNupxacAi7/7e2BAl+SZypEy8TXrLz/dIydwOV7ai8Sf1H7qcLQt8I
-         PfJuSrbubkUZJ53AZRQ3I4NeSe0SDnBmAuV9ZrgbxVnBywWm5OhrbNi47o9zKX92HCn7
-         WXJSulPW2rVehaUkUN647jV8lUUVUZDHgAZgs0vCuvL9+lG6dkdUrlYeiFPfxaj3JXMC
-         YZoGxs0mUkHhIICzIzXbccNia6DtEWmsVLmjNP/airnMG+zVGNiTaUwRhDh3VsleuP6Y
-         ylGg==
-X-Forwarded-Encrypted: i=1; AL+hErE8FAFIUhsdA3SJ51X39IZdDeHQ2hZesFGfoskpQ76MFVgUtmzqWdQgkNCxR0WELelBjpHyEiK+JTBOtZs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WZqdtx8/kI6WKXjfBc2dv9p4nO0cTqICjeNG7ij/AMtQz81Rp
-	6aS0UHgj56IthW281JcXueFWGMonmbO9iV16ar2WHMzqet3mmZ0trWGp
-X-Gm-Gg: AZFdTZfMTQ0xOFAoBsizOVkgy1aB0eapp784HUEFtOBwHGh2DXd7dyPJjQY5XNi2wxX
-	JvazmkOVbLhrKsOJtf3TNapBtRAi/OX5o3ATgvIOaLYhF30rhKlIlYhViS1uNk3tO6HZAZK1wZf
-	qWZ3Nfd2Xa/JGpfJyX+cuHcJG2u2Sob3y0CN/XFq3Xf970x/Yy0XN+8uCRQGP7lsyGfcfmByiCY
-	6Ir4Y1fEEaFYRJrPo7UT6Fusmedq1+amn/0ipe1Mn738/K3Loi54p+Wz3sCkDFv4fcpJQNwR6K6
-	NlduS+VtccEF7wZ0BiEOQ+Bv31ioeZ6kklIAy2AEIgA3lLopd1hA2eRcUArYltQVJYcbLgyrOb8
-	EJ0Od66IrR09SfhCh3jTj1BI92yaq2A/c1ySH7v93My67zrJJ7mni44wvSTHIIOOH9e5SghQrZE
-	//7YkZJggJLfTrigOmB85Htl3BrCFBAvuOYHNuW2GAmwmKcQntQY1MOWt1sH099icESo8vXeJ0g
-	xh/G72BT1eSaU4SkRTL8ntQva+GSTO7wr+gLY2QivXe3kQ+9zjtmQeN96XA3zAoGAEU6hUr8fbo
-	tLOngV43KsXz4RJO3kwDeZTWGTFFmGCRyxpauzfOBk+/vZiXIZfpBuS3rZ4U1tZM
-X-Received: by 2002:a05:6000:27c9:10b0:4af:7577:65b2 with SMTP id ffacd0b85a97d-4cb978d597cmr4161190f8f.52.1796205469299;
-        Wed, 02 Dec 2026 01:57:49 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm74325985f8f.30.2026.12.02.01.57.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:57:48 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:57:47 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
- Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
- <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
- Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
- <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
- Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
- Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
- <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
- <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
- <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
-Message-ID: <20261202095747.0009eb79@pumpkin>
-In-Reply-To: <82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-References: <20261125174035.1412724-1-nysal@linux.ibm.com>
-	<20261125174035.1412724-2-nysal@linux.ibm.com>
-	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=rQE+AjlC
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cP3FmUOYO6SXOwfq+GzOvMbnNUfgG4tTjBpBNeba9A0=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796205474; v=1; x=1796810274;
+ b=rQE+AjlCwJpwiMZAhFab9tnjB4d8XvCyTbMliKHDFXzRJQauyw59qseYf7pxQ6cvr5cREgwe
+ AT06J7rDP7zJs8l76bSStZiO1ZhO09/L5G178VIy3ltPd9SEdlLGNQtg4RAuDYN/myR6Qe43Qlx
+ ahJHho8zwtIVblz2fnYUSM0mJa1aZTE+pGJ5X/WoeQOZJY7ruGNO6T/E13VkSTML78En+GEnZVJ
+ eGvAUVAGSsxzL6jti4NY5l8FF/bHMgK1sKUZlDMVfhYTmxCGWy48lfP5pzx8DCYk1RNTIOxLoAn
+ Fb3Gb/Ts3YEPuspkBdkJ8BREKqzeIkjEpuhfvGk8YFZBw==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 16237dc09f6512e1;
+	Wed, 02 Dec 2026 09:57:53 +0000
+X-Mizu-Trace-ID: 16237dc09f6512e1
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 17:57:44 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 21/25] docs/zh_TW: process: sync howto.rst with the
+ English original
+Message-ID: <aw_rmI6pg6V5-BY0@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-22-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,44 +69,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-22-chenyou910331@gmail.com>
 
-On Mon, 30 Nov 2026 18:58:11 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+On Mon, Nov 23, 2026 at 07:02:12PM +0800, Chen-Yu Yeh wrote:
+> The translation is marked "update to
+> commit 413e775efaec ("Documentation: fix links to mailing list
+> services")", but that commit only changed the mailing list links.  A
+> comparison against the current English text shows the rest of the file
+> never picked up a number of earlier changes:
+> 
+> - CC linux-api@vger.kernel.org on user-space interface changes
+> - submitting-patches.rst is now a single document, not two
+> - the merge window takes patches from linux-next instead of -mm, and
+>   after -rc1 the focus is on fixing regressions
+> - move the stable trees section back after the mainline tree, make the
+>   development process sections subsections as in the original, and add
+>   the version numbering and release cadence sentences
+> - replace the obsolete bugzilla and reporting-bugs.rst text in "Bug
+>   Reporting" and "Managing bug reports" with the current
+>   reporting-issues.rst and MAINTAINERS guidance
+> - add the missing "I've been working on this for 6 months..." item
+> - use the LWN link in the acknowledgements and drop the section title
+>   that the original does not have
+> 
+> Also retranslate sentences whose meaning had drifted: patches reviewed
+> "on their technical merits and those alone", the "a bit cheesy"
+> etiquette link, and patchwork rendered as "the tool patch".  Fix the
+> SPDX hyperlink, the "2)" list item and the closing quote of the Al Viro
+> quotation, and localize terminology (設備→裝置, 體系結構→架構,
+> 擴展→擴充, 反饋→回饋, 源碼→原始碼, 計劃→計畫, 補丁→修補程式 in the
+> changed text, ...).
+> 
+> update to commit fdd100ee60a0 ("docs: process: use gender-neutral
+> pronouns")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no 
-> direct hidden memory modification in the sequence.
+Looks good in general.
 
-I found something horrid during testing:
-The compiler (gcc) will spill the value of a memory operand to stack.
-So:
-long f(long *p)
-{
-    register long x asm("r3");
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-    asm( "opcode %[x],%[p]" : [x] "=&r" (x) : [p] "m" (*p));
-    return x;
-}
-compiles to:
-f:
-        ld 9,0(3)
-        std 9,-16(1)
-        ori 2,2,0
-        opcode 3,-16(1)
-        blr
-That really isn't what was intended.
-(I suspect it can also to the same for an output.)
-The only way I can see to avoid that is to explicitly pass the address
-in a register and use a memory clobber.
-
-I wonder how much asm assumes a "m" operand references the
-'obvious' memory area.
-
-I'm not sure what the 'ori 2,2,0' is for.
-I also tried casting the pointer to a struct with a 'char x[]'
-member - that generated an ICE when it tried to copy it.
-Using volatile makes no difference.
-
-David
-
+> ---
+>  .../translations/zh_TW/process/howto.rst      | 186 +++++++++---------
+>  1 file changed, 97 insertions(+), 89 deletions(-)
