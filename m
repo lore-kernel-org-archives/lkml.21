@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250993;
-	b=1j0hzno65k6vqN6fviJjl2KUsx7KQBHnCOlDMHWmKCzNe/XV//sY/8SxTBVxZRHhvjnL
-	 PC2f+aaVDqhc5eXLwvnvK4Q8M966EqpAurTQckauH1uCfCaGsPq1AUdexWlqmYKVVUeAY
-	 rPXR7sXpzh07OU87FcgZQ8HsvmrQg+uGIG9FAN43tp+/ScVL9JbvIgu5oKZ42ijF8Sjyy
-	 g2pOfGBiI+sAEweX6VFpNVzCSD0bNqzHtXEYRjYhuPKzO2J2yc4pfKmzWFal80OzmwHzH
-	 FBvkHwILwTyXmLkl84OCZrZqn9u/tI1I9+4oZlHULkkEEboHkZjkhNtuuw2SVJR0KLA==
+	t=1796250995;
+	b=zvXiLlVyjMGwCyO+BbH3FQjovViTRxyRRk15hrpx5uB3cCMc4gsk+fzKeVQs8E0yatWZ
+	 QMPivRzwnLMGA0Gz3oBG02DLXg4wLpjbFjK5mJtW7UrJbw5yiRPtSp0MvfB5dZJ7tt9/q
+	 wZlas1aXJYGrP5iaAQZl8Zgj9+7iwvXcrCWID2rC1dJXH/T18LBLW/s1TYEnsNF0eyRLB
+	 WktArkte/Bx0GAH+IWcKjvDsyXoIBGpvadAzIuOXyv+bAPZ5CINl1rpZ+4CBEKXllesPy
+	 VObcZcK1AVZbLWtpfBi0RMJnH4piKL5/LEprX7zgvtBruiRYTcebu39LlqfAmHzkMFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=DM3OJUVbmjOAv+ZuqsdxO47SlfGR+fOHrugVLuVolnI=;
-	b=zakMjio87b0e/COAStYgFt5/ablsvq7OE+itVBpOspqwezJy0j6N9S4IiP+PBDg7MI50
-	 aAjwgeVgsTYqLV9tl3fz+t8vq2SscKfY71T4jkmdYH7iInFHRxDa/tIZp7ghEoIWWtnff
-	 M9mRb9YdImGojsr1+vzzEYCxoxgeZ/Cs9Tq7XMU2GFyuDR6eYgXuaRIUwxiPuk5L55jK4
-	 DI8RRWZm8X2/AqRzhrkitQyxNkqRP2C88NLbQmgmyAP92AB4XWGbko0UVPBTtOq+Qvkyn
-	 YDQ8nn2x0/FKkbPzEPLGkjuvy7mnoKbXQ7Ja6YoXgX5VQFiYFslZXP9+YThGze5/7/g==
+	bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
+	b=bG7IEavmEBvi6BfGCyLx1jIOa8/AdUFNHyFY26BaidOnKzU8e7Jt+GoFgN7OiEEDHuUd
+	 QtzKV88bQZG89tCNUkPDC2BWkQlJoizB/OI57LhApFj6fkx14OI+oL3fRLL+MGn+nGV88
+	 3gPfYG5QdwYC5dYgYac5ZxPt4Dl8lvOd+6/WubjuWkmkX655dLhRaoVK1/bWgrhQTigC3
+	 mzPgOfPxa/rFiXDD+oZhn4zGNsyc0Hetzqj+1P5PZqd4uF7C0MWTk43I0QZkKCqCFJbDw
+	 4dKznp7q8EokTGUPa4xsc0afQ85ToJrzwl28+Btv7KZgKnyAGauvR2ar7QwSgCrU/ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m7Id6Nof;
-	arc=none smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrKns7ab;
+	arc=none smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D4E606A339
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D4E606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A39B606A681
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A39B606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m7Id6Nof
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-6798eb0d190so11006679d50.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:36:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrKns7ab
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso16374606d50.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:36:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796250992; x=1796855792; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796250994; x=1796855794; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DM3OJUVbmjOAv+ZuqsdxO47SlfGR+fOHrugVLuVolnI=;
-        b=m7Id6Nofc4Rh0eDXLzyMryvuDPyzINEyGVeP8hJDgmWVNx0dp5H+LdX6jAW9FaBw5F
-         2J08pcE9Hc7zetkNMfhRR01lRTJ8L5bcq600tq0HyuJm921K0OCMesxXUhDUFFbUWjhd
-         T8s67dSZnrYtLPsMSSqyvMg34HZhrwUe8/QkPQmm6ZbLfqNPbDx58UGCq2MCUxXXt27J
-         pVqzGm7lK3mAhUoUice+m53NcOeitXA1qzQ7bvyKfIx4gvSjbduIUSugENpxOLM9CJ4v
-         bLLoRKYNWHVkrsdAOd7ssfeVWdbYqvQgbZ/THeRp4r6j+r2jpsqu6Fqbls6iuY7owRYd
-         pHhw==
+        bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
+        b=HrKns7abwVxsLahxmu5nyHruBpPR0xVyyaLPVh4irInT+i3L6+dizBeEKhKSrCbikR
+         z3lHhit7OO6IzmFrxNLMNpEp2C0SOu61qVR4o6OLApfeYqDL/C2jcaOwqRQRoyQgEpgY
+         aY5h5bojjGbPa2ujahKGaijSAB6amMk3rqzk7t9Xcz+dVP5qEVrhBLDfAnPKZJhqmXO6
+         6XtDDrMdpClMy18ZqJTczkDBhVnE0Wy2/WDz2fQO2nDEZSx/aMrRITqgCUQtKI4d7oOi
+         F9kNhebKphzZ8Pl99Fr9nuYOIqWQQI/UFZ2v4qIN1TQzyiOqojD6ysNYLAhLIgxxmc3R
+         6cHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796250992; x=1796855792;
+        d=1e100.net; s=20260707; t=1796250994; x=1796855794;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DM3OJUVbmjOAv+ZuqsdxO47SlfGR+fOHrugVLuVolnI=;
-        b=BP7l0bUgDoPWfCO5Fanf6lHKy0Y2OIQBhHQdsANKyWIpU9Zhf3QksB7qXNSJqO41R7
-         DDibh4Lkwg1NXg19QNLcqv5BgL94aQgmReclez7O08DDU9+TustzU6MeuBAtvdi6SuZL
-         t8CIQ6apmDe5urPC0txVfDoVMX8lOdBxSzIUwIylcOBN+TP+sYRu6MT+aceItmX+DN9v
-         f563nd0IU3V9aGD0V5jl2gO6hdUZ+aDR9hZViu1c8yH5nfC+i/qGNkHxm5d2+BAh5HLU
-         ZmKwxe0Lkt7BMLC4xiiZobyQ11hyWCWjBhrAkdUBSyIfEmpjWs59cHXzScbETu+Q10My
-         y3yA==
-X-Forwarded-Encrypted: i=1; AL+hErFs7i/SdJYLqAtq19NjhY2tk6ok/NluAK7/KDSfFo620Y7VkCjIQVlwdvqjWAmMtP0pcBRATToto/hZAZw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rlSY9na1p2VrMzohzX95PyCmAm74rhrOJh4VDCe6cbAeOIMsb
-	o2bzPz9ykFfJH6SqXbPl4FC9oaHe94kuJGQpA+uf0Lg/xMAK46jiHL5f
-X-Gm-Gg: AZFdTZcR2LMPPOsUrRbFsfmVyZ7WG7wKCMQrlD7Oat0aKKQuqumVkVo7l/C+BM6lQqT
-	sTV5f4hNtWOZfaKJCc8/1sjY62CJj1TibrUsNr6lQSNIyWfGtzbwX2oPc9I9ISHFyyrN3szbSkF
-	PhGn4ipOMhbvEUU18L/Pr3gBcvb0NJQbOUYUdQusRkspwmORW6X0zLm4J9n9lgSy18Kpg8I7UpC
-	JWbZ06+ZMIifsX/sj6MF+hVBUNHUomsEoUZeKwIjXrZnMi/091B63EyuqD8GkqyE+LPuDxrlOpK
-	80Eh9Y/VQQi7osynGlw8draa86JYaXSm6qSoNIRHVtC8aXfNUasHNbt1wbSxY/9qhFdtBddAffD
-	iCKJlSn/225cART6c/Yg5eLK6twVAqui+/oK3rQDPRkS6jYcHWaMbPWLMywrHr30zZco/08hTri
-	es/XUi+hkN3Jpw6h2RoST6z5LwYeoHE2IDt2tUYAQA+Fnh+zlc/AVqEOqRpiplitc9jh4R5YHIV
-	kJ6rW0ntX6qjpM9377XbvXVv1rjyQy8QhU0Kwv+3GeL2/a0Pu5pUhbEjMxYjvle2ri6DoEQShDO
-	EfvOHEB5zE7qt9JJCuq6n6EXObmQsCnVQsZvBAcr7BEk3S6soFcnDKSIp/k7zF666FOyUCyH5jw
-	kxGdyJAa/TWpsjJwJOm6DO8ReFfMVRPie+mTQpRm2BjLkrwYQIh2lwaREyAaIdIQ6TQ4XK3zty+
-	UO6gnFWE8//aMi1h7tKU8=
-X-Received: by 2002:a05:690e:438d:b0:67c:2491:3754 with SMTP id 956f58d0204a3-67df4457d52mr11518792d50.81.1796250991874;
-        Wed, 02 Dec 2026 14:36:31 -0800 (PST)
+        bh=Q8iR5gZSmLjfans4S2aPuzYbZHymnbK8VrzdqGQaVk8=;
+        b=rcozJG1Nxu3FjKyatyQzY1zAOs70bcIzP8vi6nyaAyl6F2b9tH4kkQvRxAOv9P1u0b
+         ocIlfcXKMAqHS0ztapLoJjbm6gkSImEG/v+BtQTiPpBi16foPyL32s1VaQPJlZdb26nh
+         tHi+jnFCsAXlaPhKFSy8t0yTRwYDj3Fa5IjyGi9fud6++2DWmYIeJ3sYEL7TXh6bHlmT
+         /1KDAsHP9QZyi+uMWJpMU+B5WZjpiG7hoWIReFH4qsoBeqygMg+9VZ64apnw6u6zY/wR
+         SYao+2Bj8b3mKHSN5HjJDSAbcVZlLn5VyUzosyAVx/8JwWY0BHgVA4DzpTSnzWgh3PJO
+         XOCw==
+X-Forwarded-Encrypted: i=1; AL+hErHkLru4ckTP5r8Yp/gEBqpNuB5DI31OD1J7BGLe8+rFE0UMH/sLhCUCLeV8p3scm1nP1QMBo7TOzZwcE6Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZDr2NZEEQTYfLgSAyPa7B+Cu/rMmGWewA9IrgeNgEHC6bxKDn
+	1KzI5dKFz1gE5Uar4y+QVwn+yUecTNigBL8zx5npefyNXDHQTexZgRy2
+X-Gm-Gg: AZFdTZfzjp9YPqEULS/5aFtcY0UVvFbDhJ00E2ib2Ilb8up8O8CQn2fBvyHB8SVv/Nv
+	BJWdZlTCN7oEPTQ3CWDVcSkRTmlzzbi6cTgzvAetrvC4TmeRF5AiI+50y5h1VSHgI0DjXTxev9p
+	GyPPJc/fjsrL92bctWsmM1odY1dlRNlMgfsJkcXVENiUbPvKudWUk/6+MdIoYNgcxsn/Rasi/jG
+	UgKIPd6vXWdESs+LamN6bwW8rQFTN8whvcn2EoDYRzdZQbRMnZFhZk3iEA7IWvk6TnvJWgNEqlt
+	9aiibQwW8RteRTim3poyATDRpwB8AfgRIe7s3PRO9/xVOdftyYGTlQ/PzXDrDojZmqwYYtPZdxN
+	1dDGq/btV416EsCP32hhjKGTzkUd+4+duk+paCU8J+oSDoxr8b9YpvEXUsi5TieFbI+OsK482NE
+	T9tiqp3SuuphRSOfqEOVUGN4BBgquWVjjP3a1X+9ltrXQ4CfUMWoolg3zVvoYMjA99vklerBMWv
+	13VM5/MkGCLKIdh4Ek6PmjXVr0wrugjP6SnvIOXp1p35RedtBNHtpGMlsmud5H3I0Xm2po78SvO
+	bMh2qey0ikUG1XSMZ+OUN4Jt5vpRz6C6ug9t8yS+6tBGxInOzmpvjbe+sOjSJtYCIq9CGIMpyDy
+	tuaB/AbanDU26ypJdVenVABkwFpsdhPMNlsn+hnJw03xLX5EWJrWiPKO9+f6n12AdNqCqjlny8e
+	uzl9242dk2PXIC/YaaVw==
+X-Received: by 2002:a05:690e:450d:20b0:67d:b995:a5af with SMTP id 956f58d0204a3-67df44829aamr10746867d50.116.1796250994098;
+        Wed, 02 Dec 2026 14:36:34 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3378f59sm18008139d50.14.2026.12.02.14.36.30
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33e01e1sm18727116d50.23.2026.12.02.14.36.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:36:31 -0800 (PST)
+        Wed, 02 Dec 2026 14:36:32 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:36:16 -0500
-Subject: [PATCH 10/14] drm/amdgpu: dump the unsignaled fences of each ring
- in the coredump
+Date: Wed, 02 Dec 2026 17:36:17 -0500
+Subject: [PATCH 11/14] drm/amdgpu: report dropped devcoredumps
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-v1-10-3dfa0e033b97@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-v1-11-3dfa0e033b97@gmail.com>
 References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -110,217 +109,123 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
  Gregoire Pean <gpean@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7473; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=8COZy3ITBs8e6QlPKtgDQvQiEDoxZPuaB25jblwzmuE=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kaI6061LbQ7vLUx5tvEOze+7r0f0uO1wdBblsnkt
- nTusdBjHR9ZGMS4GGaKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChYxQPkdNj0MgsLi5NLdJNKyhyyMsvSSzJzM8r1ssvSM0rSC/QS8tMK8nIyC8qTgUaoZeXWmL
- q6uhmZGhgYuloYeZk4Whq4uzsZOjk5ujo7OpkZGluYuBs6WjiamnOwMUpAHPNik8M/5RL58hJ7u
- 7VS+H9wS6o8u7+YrO1JXN2TTll+/6b55KN4cUM/4v9zefz2PJbJj//lFqvleH6Yf5KmSStj1OfC
- ntN+bXsKSsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4663; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=tXQiVEg37H8wGa+FuIFeMuzqmq9MIv/1g135oVZIB78=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kYYyOv91PJ7cjtt6sonOr8mnba7yTGhVs1zjkZN0
+ gPfyb5XOj6yMIhxMcwUU2SJW6/IMqttx1Kf09K/YOawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyBDxygeIqfHoJFZXFyaWqSbVlDkkJdfkliSmZ9XrJdfkJpXkF6gl5aZVpKRkV9UnAo0Qi8vtcT
+ U1dHNyNDAxNLRwszJwtHUxNnZydDJzdHR2dXJyNLcxMDZ0tHE1dKcgYtTAOYae25GhtZg1ROcEU
+ 2JDzqPtT0LD1Fcp33jssaNqZekWna/niqduIWRoTHfe124TNKNkvZ38zIC7p/MSDyv0mnlsNx0b
+ /fMWt1udgA=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-The coredump has the ring contents and read and write pointers, but
-nothing to tell which part of the ring belongs to which submission, or
-which submissions were queued behind the hung one.
+amdgpu_coredump() silently returns when the worker is still formatting
+the previous dump or when allocating the dump fails, and the worker
+silently frees the dump when allocating the formatted output fails.
+Someone looking at a dump, or waiting for one, has no way to tell that
+hangs were missed.
 
-For each ring in the dump, record the last signaled and last emitted
-sequence numbers and, for every unsignaled fence, its fence context,
-the ring position and size of its commands as recorded for queue
-reset, and how long ago it was emitted. This is captured along with
-the ring contents, reading the fences under the fence driver lock into
-a GFP_NOWAIT allocation.
-
-Emitting a fence reuses its slot without the fence driver lock, and
-polled fences take a seq without a slot, so a slot whose fence has a
-different seqno is skipped. amdgpu_ib_schedule() sets the size of a job's
-commands after emitting its fence, so mark that store and the read
-with WRITE_ONCE() and READ_ONCE().
+Warn when amdgpu drops a dump, count the dropped dumps, and print the
+count in the header of each dump. It is a running total rather than the
+count since the previous dump: dev_coredumpm() discards a new dump
+while an earlier one for the device has not been read yet, without
+telling the driver, and a count carried in the discarded dump would be
+lost. Those discarded dumps are not counted, for the same reason.
 
 Suggested-by: Gregoire Pean <gpean@netflix.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 84 +++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h | 15 +++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c           |  9 ++-
- 3 files changed, 104 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h              |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 28 ++++++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  1 +
+ 3 files changed, 27 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index c8ca96ce5bdc..f40b5f062fd9 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -930,6 +930,8 @@ struct amdgpu_device {
+ #ifdef CONFIG_DEV_COREDUMP
+ 	struct amdgpu_coredump_info	*coredump;
+ 	struct work_struct		coredump_work;
++	/* coredumps dropped since the device was initialized */
++	atomic_t			coredump_dropped;
+ 	/* the IP state was dumped for the next coredump */
+ 	bool				coredump_ip_state_valid;
+ 	/* the last VM fault when the IP state was dumped */
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 62a0ae0aff87..3cb1927b0f47 100644
+index 3cb1927b0f47..19e3a47ded79 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -571,6 +571,84 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+@@ -672,6 +672,8 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
+ 	drm_printf(&p, "kernel: %s\n", init_utsname()->release);
+ 	drm_printf(&p, "module: " KBUILD_MODNAME "\n");
+ 	drm_printf(&p, "time: %ptSp\n", &coredump->reset_time);
++	if (coredump->dropped)
++		drm_printf(&p, "dropped coredumps: %u\n", coredump->dropped);
+ 	drm_printf(&p, "pasid: %u\n", coredump->pasid);
+ 	drm_printf(&p, "vmid: %u\n", coredump->vmid);
+ 
+@@ -869,8 +871,13 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	 */
+ 	coredump->formatted_size = amdgpu_devcoredump_format(
+ 		NULL, AMDGPU_CORE_DUMP_SIZE_MAX, coredump);
+-	coredump->formatted = kvzalloc(coredump->formatted_size, GFP_KERNEL);
++	coredump->formatted = kvzalloc(coredump->formatted_size,
++				       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!coredump->formatted) {
++		atomic_inc(&adev->coredump_dropped);
++		drm_warn(adev_to_drm(adev),
++			 "failed to allocate %zd bytes for coredump\n",
++			 coredump->formatted_size);
+ 		amdgpu_devcoredump_free(coredump);
+ 		goto end;
  	}
- }
+@@ -943,15 +950,28 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 	adev->coredump_ip_state_valid = false;
  
-+/*
-+ * Record the unsignaled fences of @ring: for each, where the job was written
-+ * to the ring and how long ago it was emitted. Together with the ring
-+ * contents this shows which submissions were queued behind the hung one.
-+ */
-+static void amdgpu_devcoredump_capture_fences(struct amdgpu_ring *ring,
-+					      struct amdgpu_coredump_ring *cdump)
-+{
-+	struct amdgpu_fence_driver *drv = &ring->fence_drv;
-+	unsigned long flags;
-+	u32 count, seq;
-+
-+	cdump->last_seq = atomic_read(&drv->last_seq);
-+	cdump->sync_seq = READ_ONCE(drv->sync_seq);
-+
-+	count = min(cdump->sync_seq - cdump->last_seq, drv->num_fences_mask + 1);
-+	if (!count)
-+		return;
-+
-+	cdump->fences = kvzalloc_objs(struct amdgpu_coredump_fence, count,
-+				      GFP_NOWAIT | __GFP_NOWARN);
-+	if (!cdump->fences)
-+		return;
-+
-+	spin_lock_irqsave(&drv->lock, flags);
-+	rcu_read_lock();
-+	for (seq = cdump->sync_seq - count + 1; count--; seq++) {
-+		struct amdgpu_coredump_fence *cf;
-+		struct dma_fence *f;
-+		struct amdgpu_fence *af;
-+
-+		/*
-+		 * drv->lock doesn't keep the slots from being reused, and
-+		 * polled fences take a seq without a slot, so the slot may
-+		 * hold an older or newer fence.
-+		 */
-+		f = rcu_dereference(drv->fences[seq & drv->num_fences_mask]);
-+		if (!f || f->seqno != seq || dma_fence_test_signaled_flag(f))
-+			continue;
-+
-+		af = container_of(f, struct amdgpu_fence, base);
-+		cf = &cdump->fences[cdump->num_fences++];
-+		cf->seq = seq;
-+		cf->context = af->context;
-+		cf->ib_wptr = af->ib_wptr;
-+		/* 0 while the job is still being written to the ring */
-+		cf->ib_dw_size = READ_ONCE(af->ib_dw_size);
-+		cf->skip_ib_dw_start = af->skip_ib_dw_start_offset;
-+		cf->skip_ib_dw_end = af->skip_ib_dw_end_offset;
-+		/* Set before the slot, so it is not after this ktime_get(). */
-+		cf->age_us = ktime_us_delta(ktime_get(), af->start_timestamp);
+ 	/* No need to generate a new coredump if there's one in progress already. */
+-	if (work_busy(&adev->coredump_work))
++	if (work_busy(&adev->coredump_work)) {
++		atomic_inc(&adev->coredump_dropped);
++		drm_warn_ratelimited(dev,
++				     "previous coredump still being processed, dropping this one\n");
+ 		return;
 +	}
-+	rcu_read_unlock();
-+	spin_unlock_irqrestore(&drv->lock, flags);
-+}
-+
-+static void amdgpu_devcoredump_print_fences(struct drm_printer *p,
-+					    struct amdgpu_coredump_ring *cdump)
-+{
-+	drm_printf(p, "Signaled seq: 0x%08x Emitted seq: 0x%08x\n",
-+		   cdump->last_seq, cdump->sync_seq);
-+
-+	if (cdump->last_seq != cdump->sync_seq && !cdump->fences) {
-+		drm_printf(p, "Unsignaled fences unavailable\n");
-+		return;
-+	}
-+
-+	for (u32 i = 0; i < cdump->num_fences; i++) {
-+		struct amdgpu_coredump_fence *cf = &cdump->fences[i];
-+
-+		drm_printf(p,
-+			   "fence seq: 0x%08x context: %llu wptr: 0x%llx dw: %u skip: %u-%u age: %lld us\n",
-+			   cf->seq, cf->context, cf->ib_wptr, cf->ib_dw_size,
-+			   cf->skip_ib_dw_start, cf->skip_ib_dw_end,
-+			   cf->age_us);
-+	}
-+}
-+
- static ssize_t
- amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_info *coredump)
- {
-@@ -701,6 +779,7 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
- 				   ring->buf_mask);
- 			drm_printf(&p, "Ring size in dwords: %d\n",
- 				ring->ring_size / 4);
-+			amdgpu_devcoredump_print_fences(&p, &coredump->rings[i]);
  
- 			if (!coredump->rings[i].ring_dw) {
- 				drm_printf(&p, "Ring contents unavailable\n");
-@@ -766,8 +845,10 @@ static void amdgpu_devcoredump_free(void *data)
+ 	if (job && job->pasid)
+ 		size += sizeof(struct amdgpu_coredump_ib_info) * job->num_ibs;
  
- 	kvfree(coredump->formatted);
- 	amdgpu_devcoredump_free_blobs(coredump);
--	for (i = 0; i < coredump->num_rings; i++)
-+	for (i = 0; i < coredump->num_rings; i++) {
- 		kvfree(coredump->rings[i].ring_dw);
-+		kvfree(coredump->rings[i].fences);
+-	coredump = kvzalloc(size, GFP_NOWAIT);
+-	if (!coredump)
++	coredump = kvzalloc(size, GFP_NOWAIT | __GFP_NOWARN);
++	if (!coredump) {
++		atomic_inc(&adev->coredump_dropped);
++		drm_warn_ratelimited(dev, "failed to allocate coredump\n");
+ 		return;
 +	}
- 	kvfree(coredump->rings);
- 	kvfree(data);
- }
-@@ -946,6 +1027,7 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
- 			cdump_ring->ring_index = ring->idx;
- 			cdump_ring->rptr = amdgpu_ring_get_rptr(ring);
- 			cdump_ring->wptr = amdgpu_ring_get_wptr(ring);
-+			amdgpu_devcoredump_capture_fences(ring, cdump_ring);
- 			idx++;
- 		}
- 		coredump->num_rings = idx;
++
++	/*
++	 * A running total rather than the count since the previous dump, which
++	 * would be lost if dev_coredumpm() discards this dump.
++	 */
++	coredump->dropped = atomic_read(&adev->coredump_dropped);
+ 
+ 	coredump->skip_vram_check = skip_vram_check;
+ 	coredump->reset_vram_lost = vram_lost;
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-index c0192d0c583a..6a51fbe357dc 100644
+index 6a51fbe357dc..97d5fbe8320e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
-@@ -31,11 +31,26 @@
+@@ -94,6 +94,7 @@ struct amdgpu_coredump_info {
+ 	ssize_t				formatted_size;
+ 	char				*formatted;
  
- #define AMDGPU_COREDUMP_VERSION "1"
- 
-+struct amdgpu_coredump_fence {
-+	u64				context;
-+	u64				ib_wptr;
-+	s64				age_us;
-+	u32				seq;
-+	u32				ib_dw_size;
-+	u32				skip_ib_dw_start;
-+	u32				skip_ib_dw_end;
-+};
-+
- struct amdgpu_coredump_ring {
- 	u64				rptr;
- 	u64				wptr;
- 	u32				*ring_dw;
- 	u32				ring_index;
-+	u32				last_seq;
-+	u32				sync_seq;
-+	/* unsignaled fences, oldest first */
-+	struct amdgpu_coredump_fence	*fences;
-+	u32				num_fences;
- };
- 
- /* A range of GPU memory copied into the coredump */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-index ae028eeacaed..5d16d6f5f9da 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-@@ -199,8 +199,10 @@ int amdgpu_ib_schedule(struct amdgpu_ring *ring, struct amdgpu_job *job,
- 	/* VM sequence */
- 	vm_af->ib_wptr = ring->wptr;
- 	amdgpu_vm_flush(ring, job, &need_pipe_sync, &emit_gds_needed);
--	vm_af->ib_dw_size =
--		amdgpu_ring_get_dw_distance(ring, vm_af->ib_wptr, ring->wptr);
-+	/* The devcoredump reads it locklessly once the fence is emitted. */
-+	WRITE_ONCE(vm_af->ib_dw_size,
-+		   amdgpu_ring_get_dw_distance(ring, vm_af->ib_wptr,
-+					       ring->wptr));
- 
- 	/* IB sequence */
- 	af->ib_wptr = ring->wptr;
-@@ -318,7 +320,8 @@ int amdgpu_ib_schedule(struct amdgpu_ring *ring, struct amdgpu_job *job,
- 
- 	amdgpu_ring_ib_end(ring);
- 
--	af->ib_dw_size = amdgpu_ring_get_dw_distance(ring, af->ib_wptr, ring->wptr);
-+	WRITE_ONCE(af->ib_dw_size,
-+		   amdgpu_ring_get_dw_distance(ring, af->ib_wptr, ring->wptr));
- 
- 	amdgpu_ring_commit(ring);
- 
++	unsigned int			dropped;
+ 	unsigned int			pasid;
+ 	unsigned int			vmid;
+ 	pid_t				submit_tgid;
 
 -- 
 2.56.1
