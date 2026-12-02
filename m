@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230446;
-	b=u/O5lrtCAMidQ3Av8PQ2jqtBBkZ2p2cRfE+KR18chjQ8sdSAdvg13ehgmG9RoiKgpl57
-	 vvSrU4Z9Ku/jFOD7itUCt8cG0GV0/W7INJ8NOpS1MuSAvbcBrFagrpWoZB2Ikm9gjOD+A
-	 mO058UACVlOQ8jAPZsBins562eYrkhaWPrVVyzN0sZXoaUF3WFt+uNloAdoaQ8lAmAIAZ
-	 MrHL8QcKKbnUQCNY3tq0BoWFyy9qdY2JkMWJRVsp1BMA2gJI75/LmGxLzji7lUBg5txWv
-	 9WtwamuGueTrq3Ko5k+42KmpIaRAwI1GVYIcariniYPyPGcPYTPJLVax0K+JB0jNjHg==
+	t=1796230455;
+	b=0YXGvuP/hpoVYZqE6FHbd7naVaK8kl6MzUOzBeSVVVRnn2v9qWhh/1x4TDpCH51Nu7AL
+	 7GaFVrNjiL1mY/PPLHE5NMUHRZMYAu4w5BdNofJ+DzT1c+C2whW1ut8p2Ei+ocAxrCptJ
+	 i6ohb8SqH7iPQfB3RF1UwRSs3EugBp8RSpRpa+n3G3uhIkEStNL9uizWRZF5/box0yXBu
+	 tc9N+784J5XIzAV35WG+RmF8yFRu07nuXgKa9dc2+UswqKcYUY4w3o7ht8LmfU1SxXSnH
+	 8R9N7vj1VS33rVdmBhzwNhVAT54lSTJ4jejvNwmJ/06zLfuP4U/ndCL+to8US4TrR0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230455;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=KEXEMMrvVBQV3Lvww542s7IflXOHJo9wD7i6Cx0aPeA=;
-	b=AzpN3a06edqAPE/oPf6/aY8HKzmHbtiScsozxtv0+hhxyWAbM+NSPz7DNT5EhJSGPlRJ
-	 kkfYxMZ2jQIV6O1uAtcEMK8lWrNKMosuDPcJIqf2YH6UFo6L563Z7IcU87x86HJs/CX+J
-	 aJ1HP8HoFf3meUSSHdxjbIilhb994fr74RgDDSWQ56H6WPapuYbwVtr9qW/TDFyQcZYZJ
-	 5/SBnYV5Eig8f4xzWbRZUV/41iHsLcqs35oGcOcYVWz/tMKwQvT7K5j3nDZSRUmaKzp/+
-	 IgKmrjZJlycyb9phDdGyecFKAigJzZQLyqBWMyuoYPQT+zlDwJ6yTUdGPH01ncVAF5Q==
+	bh=8DZsj6vKfUgm3RLlj3AJZnYLvsCWOaHSMm3qOPa8U4E=;
+	b=eE5+1bKL0o2zPVw4t9zIlqmTAUOtKt39cTUYv1S/EAXOVesUVWb4LeEtrQCvcaLE9fg7
+	 UKlb/jyS5YOT8r/Zn9aHfDB6aCOhEdzuagkTPf+XRZ1qN8Jf07D9GS9XZ3Oa3k6yD0B+h
+	 xZGXc5/etPYooof5cAQh3WI66o8VUCJWjsOgQ4mT3pgRhRoSeWSBfJ24s4ndOZc1tWNwG
+	 z8FvU8reXV4iPHkDKFC+x4GOxG0E4Oo6OxyAZskrlx0wFmC/zIQoJoCeGd0U+KrP0PMU8
+	 vPp0SH7aRrertfRynfzrKIy7E8/ydz2kJtjkKfVO4WYzZx0B0/2xPnkc7HeqGTbkMpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HW0OaQKi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RoZXIi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71721606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F91606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HW0OaQKi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 954DD1F00897;
-	Wed,  2 Dec 2026 16:53:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5RoZXIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F1C1F00893;
+	Wed,  2 Dec 2026 16:54:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230446;
-	bh=KEXEMMrvVBQV3Lvww542s7IflXOHJo9wD7i6Cx0aPeA=;
+	s=k20260515; t=1796230455;
+	bh=8DZsj6vKfUgm3RLlj3AJZnYLvsCWOaHSMm3qOPa8U4E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HW0OaQKiSrjm1xaB5/sDbweMiFn03S3EAXk4vEYQnxwUjp4xc1nSjFEWmQPw4itVC
-	 vwPF8Gq8/JF7HN2yePtWjJkc9HbeiQNI9sjHyNzCo+GsWF2lZty2Jmxh28YNz/8eDB
-	 O7cz9LSCC9fOKJZi2EXZamq6tBmrvQHdg9BZBP9LqvYCl+/mRoW9N0sWcZO23jceES
-	 GnFYnKBUb5tcwI9qZDFmvDagIxbZrf6Lf5xzj/hhFZvsydoaf5qau+9kY7IDa8Ffxf
-	 6ZLFP3N9uIRsXBnAeWN3S58EgFoqyHI/qcb+WQkh5c9hZxPxeqDIEdl78AN4Xs3iR9
-	 Wxbgad0zk20vw==
-Message-ID: <b6e83318-7964-45a5-8fca-5ff9c755d5a3@kernel.org>
-Date: Wed, 2 Dec 2026 17:53:54 +0100
+	b=O5RoZXIiTjfG/LAvABugkDlv0JGaKLaLSHEUoc33coOmwu0k2reBJdrYLBaEK/oIz
+	 supTnkMWo+ALYKAYa7c9CtXaac9dzBqGO6sRf5fWSK0ujyYetVVbi0qLRC4t0CgeIq
+	 SFAPvdqKfjAYydlkM73ytqLFs5mLUiOeIlx0J0R/AMMGyjI48O/if1WZLy0RKIDxlS
+	 ivE0TcaVRRbqIziwR0rKC7uphI1lNLvS+xO2rZapPLJ3R+9qUf8h8C8pOeNYJXYRRf
+	 HGMyljwNNWMm17ubVUlagQ8ULcsUI+hk764w/LBWVifB/3aDc2zv0W2uNaWbwmOQzI
+	 OWDL4y7k3jPdg==
+Message-ID: <10fdd97b-663a-4791-8658-02389eeba862@kernel.org>
+Date: Wed, 2 Dec 2026 17:54:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,20 +52,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 2/3] mm/page_alloc: only free healthy pages in
- high-order folio
-To: Jiaqi Yan <jiaqiyan@google.com>, linmiaohe@huawei.com, vbabka@kernel.org
-Cc: osalvador@kernel.org, ljs@kernel.org, ziy@nvidia.com,
- harry.yoo@oracle.com, willy@infradead.org, osalvador@suse.de,
- jackmanb@google.com, hannes@cmpxchg.org, nao.horiguchi@gmail.com,
- william.roche@oracle.com, tony.luck@intel.com, wangkefeng.wang@huawei.com,
- jane.chu@oracle.com, akpm@linux-foundation.org, muchun.song@linux.dev,
- liam@infradead.org, rientjes@google.com, duenwen@google.com,
- jthoughton@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- vbabka@suse.cz, rppt@kernel.org, shuah@kernel.org, surenb@google.com,
- mhocko@suse.com, boudewijn@delta-utec.com
-References: <20261110053331.2708996-1-jiaqiyan@google.com>
- <20261110053331.2708996-3-jiaqiyan@google.com>
+Subject: Re: [PATCH] mm/fake-numa: fix leak of the distance table copy on
+ errors
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261202164612.1573222-1-rppt@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -112,71 +104,29 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261110053331.2708996-3-jiaqiyan@google.com>
+In-Reply-To: <20261202164612.1573222-1-rppt@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/10/26 06:33, Jiaqi Yan wrote:
-> At the end of dissolve_free_hugetlb_folio(), a free HugeTLB folio
-> becomes non-HugeTLB, and it is released to buddy allocator as a
-> high-order folio, e.g. a folio that contains 262144 pages if the
-> folio was a 1G HugeTLB hugepage.
+On 12/2/26 17:46, Mike Rapoport wrote:
+> From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 > 
-> This is problematic if the HugeTLB hugepage contained HWPoison
-> subpages. In that case, since buddy allocator does not check
-> HWPoison for non-zero-order folio, the raw HWPoison page can be
-> given out with its buddy page and be re-used by either kernel or
-> userspace.
+> numa_emulation() copies the physical distance table before calling
+> fix_pxm_node_maps(), but if fix_pxm_node_maps() fails, the copy is never
+> freed.
 > 
-> Memory failure recovery (MFR) in kernel does attempt to take raw
-> HWPoison page off buddy allocator after
-> dissolve_free_hugetlb_folio(). However, there is always a time
-> window between dissolve_free_hugetlb_folio() frees a HWPoison
-> high-order folio to buddy allocator and MFR takes HWPoison raw page
-> off buddy allocator. Worse, a free HWPoison HugeTLB folio can also
-> be dissolved outside of MFR, e.g. when shrinking the HugeTLB pool,
-> and then nobody takes its HWPoison pages off buddy allocator.
+> This only happens with numa=fake= setups that fix_pxm_node_maps() already
+> warns about, and leaks a single page on systems with up to 64 nodes.
 > 
-> Another similar situation is when a transparent huge page (THP)
-> runs into memory failure but splitting failed. Such THP will
-> eventually be released to buddy allocator when owning userspace
-> processes are gone, but with certain subpages having HWPoison.
+> Free the copy at no_emu. memblock_free() ignores NULL, so this is safe for
+> the errors that happen before the table is copied.
 > 
-> One obvious way to avoid these problems is to always check
-> PageHWPoison() when allocating pages, which check_new_pages() only
-> does if page sanity checks are enabled. However, it is against the
-> past efforts to reduce sanity check overhead [1,2,3].
-> 
-> Instead, keep HWPoison pages out of buddy allocator when freeing a
-> high-order folio. __free_pages_prepare() already walks through all
-> tail pages of a high-order folio to check and clear their flags, so
-> counting PageHWPoison() pages in that loop is cheap, as pointed out
-> by David Hildenbrand [4]. Unlike PG_has_hwpoisoned, which is only
-> maintained for THP, this catches HWPoison pages in any high-order
-> folio, including dissolved HugeTLB folios.
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/bug/linux-96a473a0-2815-4091-910e-970513fa6467
+> Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
+> ---
 
-So thinking about this again (and hating the diffstat with passion) I think a
-better temporary approach (until we sort this all out properly, eventually, ...
-:) ) would be to set PG_has_hwpoisoned also for hugetlb.
-
-I think your previous patches did that for dissolved hugetlb folios ...
-
-Didn't Willy have some patches to do it properly for hugetlb? Yes indeed:
-
-https://lore.kernel.org/all/20260805210557.1118966-9-willy@infradead.org/
-
-Likely we could do it more minimally for the purpose of this stuff here by just
-setting the flag?
-
-Then, as a quick, less intrusive fix, exclude the entire thing from the buddy.
-Don't free individual pages. Just stop that memory from reuse for now.
-
-Of course, we might also be able to do that with PageHWPoison, but
-PG_has_hwpoisoned would be a lot cleaner.
-
-I don't think we want all that complicated "free parts of a broken folio" in a
-commit that actually fixes something real (using hugetlb folios and handing them
-back out again).
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
