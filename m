@@ -1,121 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236472;
-	b=D6Mr4BZwt6j4flsoqFUc82dk772UKI/kTbkcmeHndVmtq/LabBGkblgpkJqwysdV5Fhp
-	 mmX7YP5ugT/B59VV0daRpyX2GoV5xnEEZOh9m72u4vBWbr15bskoc4R/VuLzqPCxyTxvu
-	 Lx3BXUs0Z8gjbU9v1hJ45Bcjt4Wub33dETfFHBYgtBHY64HuKFmvR/RKeot+V1G+uLlw8
-	 V3z1b41FwykYhGPhDwHHzp8kfH/lmsk4jJj8u24gAYb4UpZkNsQiT0yH3vjs+CcORCNoW
-	 nd/Zu6eU+6+jVHBelZ45NqFm96ZB2Htsw7EOqY4vt1Nef7OZWX+e4NgZgMeRNDONwhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236472;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-	b=pIpPpkRewiR6yBVCfTOFQOsb9qp9ZkpvdCUSwmMcjPI7xIBHVZsAjSR+hzLngYAjpEPD
-	 eYw4j+2S3y06vCsi1XgKHMaPwozIS5FnXVXK63qzvX/9GehhUM4ih90lNHfw4vrpoPdMh
-	 5U6UVPtbUkQEMjnkMg+/XRb7G0OdPgiCPXYX/159LCB85Yjw6vTbxvI1bNdDt+a5XTssL
-	 muT71ILGABhX6QDKA/FZekV2IvGztyJ/wuxM5Wvfzi7IdWD8CZZTr0Z2CSLVW/XEFCRsx
-	 tGT7Mr9LwryIva7Uc64AViC6zo/J+HLkt+bqyTW28VzrZn9BfjUkwiLzpHzFvW5pB0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WsjlDI34;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W055qSfu;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236474;
+	b=g7FxXUHZPjC/NZWbrd7n6RX5A/IPEaqh8Y3mEFfRM6iXxja7GtKsRLmD/G5LFEEHtuo/
+	 4SYuqqGN0sY0geyfwAfGQgsvff/JnmGaV2RjePs28dbXEs0gOcZYk3IatPPvlDcA/RLsx
+	 L8polG1fyExdcNqJH2zhxT8XCSD0kiwrpSszVSrsduJi51TMDcGzbVtD3pnpC5mzcVBMf
+	 TS38siwNMbBEjoP8PpEUJrmyWMNkdZm7dWu5ym56nNZElhb0H870WsCgqGyktSbqgDgL7
+	 d+PnlIjJZCHf3GHY2AN0NGqdIZRs9i7n3fWRQKp936Zq8BEiIh9MjAvb6zAeBcSHAMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236474;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=;
+	b=r6XxztOEyL+TJTLiRZPZ37+9C4XFUFF+XTDirp9jbOfa18q0yp6FwAf6jQTjDTu6SAjE
+	 /Vu48ea71sQg01KmvtfFVO9bWmsNfnemRUrjML+d9belsMCfchkO8alBEbJWJt+nBQR/P
+	 PoGNP6wWF3JRckXx89seIH/GOwEXDATNIRx7xNU+a39AgY+ZpGeAkr0pKMbiwvhdYS00C
+	 n+X5VyU5IkyToYJde2v/0WW6H9sYznKlzyHzHs1Uh7I7FSvxuSMh1tdObn3hiMGx60i1g
+	 wyQMB0+xKeOBZFY3LegOtL2nxfIfJO3YD+hSm81sfUJL7j+tb/lnsZfiJ2I0/RNjwFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=M9S5kfsJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED13606A689
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED13606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57390606A685;
+	Wed,  2 Dec 2026 18:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57390606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WsjlDI34;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W055qSfu
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I62EH2206870
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 18:34:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn
-	2bHZMuC0=; b=WsjlDI34Z8rcEYBZiq5x2VGmmqfhQLThk95lgciexi9ZJqe7zVL
-	lc1PMt+6+61LJK2IZU78E5qbfCDXFbS4mG6kyMcnvxCr4h9l6F8G/zBYgAfJx1kX
-	utIMMDhQbXQpivJyOvsLo2UtAf28CxKH9kuSmh1yzdb52kC+rNwUZFdlNAegIsiG
-	RExZnDbGDOHZSLf84xzSRNnFXIGcJE3uEUBVNK9tWPakTUcYBzqwt7z43YaFOBJ2
-	0ZYBdn2d5XzdU+lHvPCeeScKqPXTVnUZSdm1NIo0q9b0Xba50Pnl/WB6DDYFIs2z
-	oyG65hCy3qGSaSywfN5Ve+ZtudRc9Kk9x/g==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4janr70tdk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:34:25 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f052777c7cso140010865ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796236464; x=1796841264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-        b=W055qSfuNvBN/9Vy1X72xt82SgZxFzZ6m0rNcjAxm40YNRjzeBEI8mEFuS8gbJpM/0
-         Q34Emfj+ukjyDTOtzlbCjIViDFOSY3e/KJ4xVJf2OOU96DyuRHJ2hwGf7r1lc0R76/lF
-         ywZivOGhxU7TPFi62IAeErQLrNoYwu9V+jo0PSAh0VHRIFjFtbn7xrHIKTL5AiHnUzpz
-         TevOby5oNs2fGtu+YT0UMUw/0DgzzzUTs3IWTaqpyboo8mfne7LluoOatNzn8NzHqW//
-         eKlZOMGZaa2NQuqk3iBg2b3bztl0o5En6sn0PKYGII8fFgie3d0wzFIdsvcP2GZWLZPn
-         4urQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236464; x=1796841264;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pRS/4xMiOFfI9mPd5NRw99o5Qg2W9qImzVn2bHZMuC0=;
-        b=ZtgoGYJdQQWmw7TugZgt3WDRCn43atB1nSjhGmnf9qw/J+v37EyrwBCKCNe2WWLsZu
-         B/HfvugNlCKbp/ajrgBW8HnlylsoC0LzhKa2Gvnu/4QtBJPeSHuXd4Z4bqlXX6+3DHZR
-         6E6B+vGmsgefSycdrbqULEcG3dlfvcsNejuouZdK5VopKI6FnLGVo3jIpGyXNY/RuV3j
-         A1DfzXcDAfMn8lpO+ar6N6O0t8V4JXp16okWWqMua3jF4kiVlnBejLY2OH49ad3vCkUw
-         llUDO8f9iIcsFlOEqu4db3tPoWfPnpVO/Nvk7riKWlznVywX9VigGqI306SfUg18KVqs
-         zuKw==
-X-Forwarded-Encrypted: i=1; AL+hErGpDXAG0FSEVuAcP7Igy++Bv3pfujJUPeyPuaCkZN+FbQ2Ua6fkIu0zjySyYyS4+VN3Hb+qyq0RZDOy9GU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RwcEdLnyXT/IEGk/+ra3V8D+/T8lrppLHYo8SqPnlw3GTldI6
-	zpdRL9jK1XfyZtKZOi4X0ZoMX6bWYmB54ZwwqXkBamvi/HGnj7r+t/zbGM9Gl3azbsoL0OPuExQ
-	LRs99Rus1RNQavBQzfvG5+pcVoeIZ7leiCh9y+FZ8DR3gOGiZZsnqttJiZ8EKX0HTvUk=
-X-Gm-Gg: AZFdTZei3xozpt3Z7s30KPRfBHsJhSs5ClYiDYqOa/EZCEe5gh5XzWjJdHEzN6fFiEu
-	mJRBE1/hrMbYO761AnPAJb818tpeMamWAOiTu4CXDzBB7oDWSbKLdsGfavYkVrs5mkHAB+xv8nd
-	dRjg4WLEqDnnc1VfECH2U+kQl4hT2cEuWGZVWwzhFgk+y+p4Hpl7QlcjFRkaD2gmu+7s24KUNNa
-	E4ux00b6vgswL3YerRx+MZ+PZfdqfctbcoddFlwgsX3ZMPM8GW3K6/bz/U0vU1I9tCEWATTNpK/
-	BPLn7lKbI6kYUZURAzAoadjIh7zxGgYYTTsC2tUngPuHqAqC+EQrjkG/Ad/48CX7qUfwCx7uDyW
-	H4i3vLmaG3Cpj3gTJbMnRL2mf5YeWHuN6HzIxIVdArBjhy/Cz4u+I2RXxTPP6EDzb+Wn8MyI2Gr
-	iIydfcCR4mFCSK/50xvSqtxgGXmjKO/kO/60HoWt1usEj47jjpeGhtBTa2GlQZtA==
-X-Received: by 2002:a17:903:acb:b0:2e9:b7ca:cd5e with SMTP id d9443c01a7336-2f03f270681mr463535975ad.62.1796236464331;
-        Wed, 02 Dec 2026 10:34:24 -0800 (PST)
-X-Received: by 2002:a17:903:acb:b0:2e9:b7ca:cd5e with SMTP id d9443c01a7336-2f03f270681mr463535715ad.62.1796236463761;
-        Wed, 02 Dec 2026 10:34:23 -0800 (PST)
-Received: from localhost (c-67-168-198-145.hsd1.or.comcast.net. [67.168.198.145])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm165209515ad.37.2026.12.02.10.34.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:34:23 -0800 (PST)
-From: Rob Clark <robin.clark@oss.qualcomm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        linux-kernel@vger.kernel.org (open list)
-Subject: [RFT PATCH] drm/msm: Fix separate_gpu_kms for multi-gpu
-Date: Wed,  2 Dec 2026 10:34:12 -0800
-Message-ID: <20261202183415.22149-1-robin.clark@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=M9S5kfsJ
+ARC-Seal: i=1; a=rsa-sha256; t=1796236429; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Ha4uFsHNv2Zptk+Ho3GMXsnmn00i+NE9HOYyB5QJ71wNRXvTlN50nQlJUoaV+SWr39X7ZJXkp2co5R+gU6vGigVquDStRNT7ReEYTKA3s4shEdv3k88kjldIXm0f3F65VecL8EycG2E6+AFUXBpMIHODxjgK3mKnNmqZ3dFSPmo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796236429; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=; 
+	b=BAqll6mi81l5elFAE5lpVLcYNyHcWJMcAoxCJZDLq9+rQYjFGWc3J4dsL/a0es1zTonFQU4dUtTvFBUptSSpkkeofWXTYqmcwpGQB0EiaOb+aOsNPp/76IF5ojxGsFaCCP9sC40uELNdI6lfb6RhXiYP99hVD78JxdlzCHNkUBI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=M9S5kfsJhkwal68vsroYbB95RJV2BONIMqwjdveMSdpJsa7N4mXCTYJCZuFbwI+rjxiRDsk2MXKOqifm8rMKY4YakZCbX2D+CnGIWEWimIp154PIXdhyLYos4SDc0eyDQu0CaLi06Co5ZHdfnmBgeGpefV7dHngw4rcW7Ld7XGZ0keT1uk6igL0LFQlWpn5dKY9aynOAVd3swrsLr6pa6DvZPs6f/JActdVAU7ff2+RCVZSIFsPMozSPW3KIPu+K7qEbUeHVt5tg2rK2uFan+5HmZDnh7gfTVYZCnBgpBr8weK1Ag0IyUIPLEuVktS41eTnyizJpod50x8q8Mjb5Qw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=3AYKKQ3tZ1oga8N31lK0NTPbPAaf5gIZdZRK72HQhxM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796236427944908.6687437051667;
+	Wed, 2 Dec 2026 10:33:47 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Thu, 03 Dec 2026 02:33:17 +0800
+Subject: [PATCH v6 01/13] HID: haptic: Get rid of input_ff_destroy() in
+ error paths
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,198 +60,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX+qHr3BL8zCYV
- MFUDc0rm5VYCELfTqkdG6n/QXXzz86wU6eVLiN+hfvDyEEf1ovrg0fVae3hUVCPCWxczEZYRF6F
- CeYtro8cdWxjI5IgvKfYLyDGlCduh4k=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX7AuUYf9oEv+7
- uNvhyiga5bFrGq3kNE/HOAOhcjesuhb4c58W16pWSz6p/5g07iO5jKPYH84NpEZOqSxm0czTH6s
- K5huovo6klET84IJNIUHPhecxY2sHt3klwfnNaNMzkVFWnUKWpNb3/PfonPJMzwLChYOSNpAvR8
- zVhy0hoLW1Zo+Rc9jfBU6QOf7/p4HegNATP5OXbyKN2V1ffmfe4ATzZR8UfO1W9fxG4QJfWT39C
- A08oRm/M4rQivpg4HvO1wF36YsJlJzD5V7LNCi9wXKdkcCdyu7ZdExuCdAnGrEHqb7esnP31IID
- oBbuzwaoVk3lyDshQPBWmeko3xLCLSqBrS5PF6fDZtrk0vSnCfTQ22oUKtqnS8GO154gdE32Zp0
- kuDBVkMo+nwLkUYf0sc6t0t87cCEv53w1Xoce8XUEYf4RiP/tkc6iW2Int07xUcW3XKvKBObrxE
- W4woTYd7ELxiOr6Cq8A==
-X-Proofpoint-ORIG-GUID: maQwdEmcXiQwCqBdRGYdPHrVbrSxmK7U
-X-Proofpoint-GUID: maQwdEmcXiQwCqBdRGYdPHrVbrSxmK7U
-X-Authority-Analysis: v=2.4 cv=fYY4WEQF c=1 sm=1 tr=0 ts=6b1064b1 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=6Rn/7xRx7Ub4NEhlm8k1cw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=iCPuYxxTThw-t6DSdD8A:9 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 suspectscore=0 spamscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020073
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hid-haptic-kmod-v6-1-95a1273b9e40@rong.moe>
+References: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
+In-Reply-To: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-The default of auto-pick was not handling the case of multiple GPU
-devices.  Handle this by matching GPU and DPU devices, so if a SoC
-has an equal # of display and GPU devices, they get paired up one-
-by-one.
+It's painful to have error paths after calling input_ff_create(),
+because input_ff_destroy() frees too much things but does not restore
+some other things. For example, every error path calling
+input_ff_destroy() frees ff->private, while the others don't. This
+divergence has caused quite a lot of trouble.
 
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Additionally, the driver's get_device() bail-out path calls module_put()
+right before hid_haptic_destroy() calling it again, causing refcount
+underflow.
+
+Since commit 2ae35f090d02 ("Input: destroy force-feedback device on
+input unregistration"), the HID device is now guaranteed to have a
+longer lifetime than the FF device, making get_device()/put_device()
+unnecessary.
+
+Due to the driver being unable to build as a module since commit
+083a4f3f3cc7 ("HID: Kconfig: Fix build error from CONFIG_HID_HAPTIC"),
+try_module_get()/module_put() is needless, too.
+
+Remove the said calls, so that there is no error path after
+input_ff_create(), eliminating the call to input_ff_destroy(). In this
+manner, we don't need to restore dev->flush and dev->event either.
+
+Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
+Cc: stable@vger.kernel.org
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://msgid.link/f44447354f28c295e79a025bbcab7a4e@gmail.com
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
-I don't have such a device at hand.  But this at least works when
-there is a single GPU+DPU.  I'd appreciate if someone could test
-this on such a device.
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+---
+ drivers/hid/hid-haptic.c | 25 -------------------------
+ 1 file changed, 25 deletions(-)
 
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c |  7 ++++--
- drivers/gpu/drm/msm/msm_drv.c            | 28 ++++++++++++++++++------
- drivers/gpu/drm/msm/msm_drv.h            |  8 +++----
- drivers/gpu/drm/msm/msm_mdss.c           |  7 ++++--
- 4 files changed, 35 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-index ad08a040982f..e3d27e0020a0 100644
---- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-@@ -16,14 +16,17 @@
- #include "mdp4_kms.h"
- 
- static const struct of_device_id mdp4_dt_match[];
--int msm_count_mdp4(void)
-+int msm_count_mdp4(struct device_node *target_np)
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index 9e50276c2dc5..c20c14bdb3e8 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -380,12 +380,8 @@ static int hid_haptic_erase(struct input_dev *dev, int effect_id)
+ static void hid_haptic_destroy(struct ff_device *ff)
  {
- 	struct device_node *np;
- 	int count = 0;
+ 	struct hid_haptic_device *haptic = ff->private;
+-	struct hid_device *hdev = haptic->hdev;
+ 	int r;
  
- 	for_each_matching_node(np, mdp4_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
+-	if (hdev)
+-		put_device(&hdev->dev);
+-
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
  
- 	return count;
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index cd59daa02bf9..49bac1ec64db 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -98,14 +98,17 @@ static inline bool msm_gpu_node_present(struct device_node *np)
- 	return np && of_device_is_available(np) && adreno_has_gpu(np);
+@@ -404,8 +400,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
+ 
+ 	kfree(haptic->hid_usage_map);
+ 	haptic->hid_usage_map = NULL;
+-
+-	module_put(THIS_MODULE);
  }
  
--static int msm_count_gpus(void)
-+static int msm_count_gpus(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
+ int hid_haptic_init(struct hid_device *hdev,
+@@ -418,8 +412,6 @@ int hid_haptic_init(struct hid_device *hdev,
+ 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
+ 	};
+ 	const char *prefix = "hid-haptic";
+-	int (*flush)(struct input_dev *dev, struct file *file);
+-	int (*event)(struct input_dev *dev, unsigned int type, unsigned int code, int value);
  
- 	for_each_matching_node(np, msm_gpu_match) {
--		if (msm_gpu_node_present(np))
-+		if (msm_gpu_node_present(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
+ 	haptic->hdev = hdev;
+ 	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
+@@ -493,8 +485,6 @@ int hid_haptic_init(struct hid_device *hdev,
  
- 	return count;
-@@ -113,11 +116,10 @@ static int msm_count_gpus(void)
+ 	input_set_capability(dev, EV_FF, FF_HAPTIC);
  
- static bool msm_separate_gpu_kms_auto(void)
- {
--	int gpus = msm_count_gpus();
--	int display_subsystems = msm_count_mdss() + msm_count_mdp4();
-+	int gpus = msm_count_gpus(NULL);
-+	int display_subsystems = msm_count_mdss(NULL) + msm_count_mdp4(NULL);
+-	flush = dev->flush;
+-	event = dev->event;
+ 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
+ 	if (ret) {
+ 		dev_err(&hdev->dev, "Failed to create ff device.\n");
+@@ -507,23 +497,8 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	ff->playback = hid_haptic_playback;
+ 	ff->erase = hid_haptic_erase;
+ 	ff->destroy = hid_haptic_destroy;
+-	if (!try_module_get(THIS_MODULE)) {
+-		dev_err(&hdev->dev, "Failed to increase module count.\n");
+-		goto input_free;
+-	}
+-	if (!get_device(&hdev->dev)) {
+-		dev_err(&hdev->dev, "Failed to get hdev device.\n");
+-		module_put(THIS_MODULE);
+-		goto input_free;
+-	}
+ 	return 0;
  
--	/* Single card if there is exactly one GPU and one display subsystem */
--	if (gpus == 1 && display_subsystems == 1)
-+	if (gpus != display_subsystems)
- 		return false;
- 
- 	return true;
-@@ -125,7 +127,7 @@ static bool msm_separate_gpu_kms_auto(void)
- 
- bool msm_separate_gpu_kms_components(void)
- {
--	if (msm_count_gpus() == 0)
-+	if (msm_count_gpus(NULL) == 0)
- 		return true;
- 
- 	switch (separate_gpu_kms) {
-@@ -1105,6 +1107,18 @@ static int add_gpu_components(struct device *dev,
- 	if (!np || !msm_gpu_node_present(np))
- 		return 0;
- 
-+	unsigned disp_idx = msm_count_mdss(dev->of_node) + msm_count_mdp4(dev->of_node);
-+	unsigned gpu_idx = msm_count_gpus(gpu_np);
-+
-+	pr_err("disp_idx=%u, gpu_idx=%u\n", disp_idx, gpu_idx);
-+
-+	/*
-+	 * If we have multiple GPUs, we should match the N'th GPU with the
-+	 * N'th DPU.
-+	 */
-+	if (disp_idx && (disp_idx != gpu_idx))
-+		return 0;
-+
- 	drm_of_component_match_add(dev, matchptr, component_compare_of, np);
- 
- 	struct device_node *gmu_np __free(device_node) = of_parse_phandle(np, "qcom,gmu", 0);
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index b65702ac0140..63d9ded69bb7 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -394,11 +394,11 @@ static inline bool msm_dp_wide_bus_available(const struct msm_dp *dp_display)
- #ifdef CONFIG_DRM_MSM_MDP4
- void msm_mdp4_register(void);
- void msm_mdp4_unregister(void);
--int msm_count_mdp4(void);
-+int msm_count_mdp4(struct device_node *target_np);
- #else
- static inline void msm_mdp4_register(void) {}
- static inline void msm_mdp4_unregister(void) {}
--static inline int msm_count_mdp4(void) { return 0; }
-+static inline int msm_count_mdp4(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DRM_MSM_MDP5
-@@ -420,11 +420,11 @@ static inline void msm_dpu_unregister(void) {}
- #ifdef CONFIG_DRM_MSM_MDSS
- void msm_mdss_register(void);
- void msm_mdss_unregister(void);
--int msm_count_mdss(void);
-+int msm_count_mdss(struct device_node *target_np);
- #else
- static inline void msm_mdss_register(void) {}
- static inline void msm_mdss_unregister(void) {}
--static inline int msm_count_mdss(void) { return 0; }
-+static inline int msm_count_mdss(struct device_node *target_np) { return 0; }
- #endif
- 
- #ifdef CONFIG_DEBUG_FS
-diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mdss.c
-index fb0261ae9c78..a320345a5736 100644
---- a/drivers/gpu/drm/msm/msm_mdss.c
-+++ b/drivers/gpu/drm/msm/msm_mdss.c
-@@ -77,14 +77,17 @@ static int msm_mdss_parse_data_bus_icc_path(struct device *dev,
- 
- static const struct of_device_id mdss_dt_match[];
- 
--int msm_count_mdss(void)
-+int msm_count_mdss(struct device_node *target_np)
- {
- 	struct device_node *np;
- 	int count = 0;
- 
- 	for_each_matching_node(np, mdss_dt_match) {
--		if (of_device_is_available(np))
-+		if (of_device_is_available(np)) {
- 			count++;
-+			if (target_np == np)
-+				return count;
-+		}
- 	}
- 
- 	return count;
+-input_free:
+-	input_ff_destroy(dev);
+-	/* Restore dev flush and event */
+-	dev->flush = flush;
+-	dev->event = event;
+-	return ret;
+ stop_buffer_free:
+ 	kfree(haptic->stop_effect.report_buf);
+ 	haptic->stop_effect.report_buf = NULL;
+
 -- 
-2.56.1
+2.55.0
 
