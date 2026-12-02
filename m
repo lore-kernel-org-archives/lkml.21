@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226069;
-	b=n6wzVDlcQEGOFjEq6sQ+f2EtUSfEBGN7e4mywkDk6pIRr1zc8zJY2Gm2dalWAm7JEotD
-	 ZSopBWQ5VYA9/A85PfGZz1NvIEsQtFE+MJobic7GNWpAHIoG6JvwJPf9jQcqlgOrZ4H2I
-	 k/LvuXTh9dMirJx3ti64mrVGksu0QUmOPOzkDtmE3hO1U62n39QlfjIGNnlEMUz3B9ysO
-	 fDtJ2z/tZ7G0KWGE26hMIhIzuNlNhlmffCfzWSN+gtGP3EQYBVx8OxypC2E/GBPtqCpcX
-	 NYPSypmonpzqTKdtS5m+8QWobWzAO/By0KKHxRoUxLQ8WWtX4PZzMRnT8hIw1Xiz8Xg==
+	t=1796226144;
+	b=FXUQQbC8CFDMqF6r/Ri1SimH7UboszrxL2sqF7M+/k7HVta24HWEAp9HhrNY0ogwDNFh
+	 1kLNntV7rOw9/5ZlfASe5xHcIhLRme3cYej1CvYzrPwLFRscJhhHI388OXBXDtEm+/MgP
+	 HwWjsiSADXDU7xYsI/4w/pyMEAJ+MI663pRa6dnpGeazZC8ikPbNxNrtsDTJ2aJ2p5rli
+	 rcvN8CTB82B8l5KpQ29Tt42Bm1iLyER/MYZ+Hu818Of7ICfy2M3Qm8pSvdLQONvHNNK5p
+	 dIqs5SJmZvsXys9tncRUZOPpf0m38VQQdIfVMrv7Wi0Bcoa5B486Qdgnkvj1ezRWsig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226069;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gLsf172ALNwZ+1lXAwgmywVyHEIeC9JPf+aaF2On5k0=;
-	b=oe00v7y1DX4Jxq52cRFiRtRDrdqkl3vcp/gLW6EFNN9ERkP+nyY61hM+oVwGSr8bdQj+
-	 DMYohqtGtrN1ttwHC3UwW8Ljd9pyWrSide9J556CQegK8etyVPGyGhxAtKqqrcLz6ha8T
-	 pGaZd3g6IZUOeMIGSmuqWwUnJrcnJSJTufHJL1i4+NotSSOHYDDbIBHhjFvqbnpUVyIMF
-	 zu1hMlq2uqqBHBwrmZAQpamHdBGTUd1sRXzM83Sn45QPLWsw0S9gRsDXqAa5203y2SuE+
-	 WJYFG2CcVzcyRZLLmEgYx/b7/Ga7MQql2AWkzDZyI749cwsVwMif6AOogdVwpNHfGHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226144;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=dF1USrvRNpMrmnTS8rvmlKy3r2fu7miEd/8d5xow+hY=;
+	b=Xizm1XzH1Q3VT6vBIDdR3vJmXHVK4TORaDxsNl+tJ5Naoq4zbSV4jUhH5nl+GffTiw0y
+	 cOBID010If1YTPJ4YM+N87ipYmFCNPNGrcfRnPKEiC/lWmPV/h56s2s5F9/Dbo38d1gOG
+	 DGvwdlod0s0xdfKXPD2rE2WDXUXc9aBjoDLV4Fia8sDZj+im8UmxxipPZEqwGxpq0JDA2
+	 x2pU/8I4enGtFisPU4EInkJqs3xQ/JKL6zWfImgFsCS42YojuTnHUAS+5UobDhOrD3FrA
+	 L8lYvVjOXMRNqyBx/tQElMyoiw8EQ2RLk8U4qj3/anJ9icqbt0Y8F5rpwo/Oe6xmL0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=f7bpHhXo;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD762606A337;
-	Wed,  2 Dec 2026 15:41:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD762606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jfhmX6J3Bz20Sv;
-	Wed,  2 Dec 2026 23:40:44 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 4F74940593;
-	Wed,  2 Dec 2026 23:41:01 +0800 (CST)
-Received: from localhost.huawei.com (unknown [10.67.174.243])
-	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHwvEMPBBrPGq3Gg--.16731S2;
-	Wed, 02 Dec 2026 23:41:01 +0800 (CST)
-From: Xu Kuohai <xukuohai@huaweicloud.com>
-To: bpf@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE2D606A31A;
+	Wed,  2 Dec 2026 15:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE2D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=f7bpHhXo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
+	:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=dF1USrvRNpMrmnTS8rvmlKy3r2fu7miEd/8d5xow+hY=; b=f7bpHhXoig/CT69QV429TYCrdD
+	AySzqzu5bO3wJXhKqY3x3nZ2drUMgQvcbNXHFbq9Fzr/WcDF/w6lVtUHUVEQXyIAf4M9hcrhkPVs1
+	OSFF5BvTXBlYIC675t4tzfSgUWqmzPvDn1xyb1iCvdOO+kGSEaKlzURd4I5a50UPIJSlbHF75dO7K
+	T4Lsf+zfyoOkj2LMEbOud6q53A+Apd2SWjkrHlzOAz0FySPn3zvfhMFMhgrKeYThuegXkT1q4sdNn
+	IXySHUoxr4u5iF+aOFxtPbHXcb7gxk5xLvKSq05kTd8KG/GAEMoJ58YCj96+saOx3vygnpjLaEkFi
+	jN5vEOYw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xYmTB-001cK8-1x;
+	Wed, 02 Dec 2026 15:42:10 +0000
+Message-ID: <4d428958d78432a03d661900cfe99961@debian.org>
+Date: Wed, 02 Dec 2026 23:39:47 +0800
+From: Emfox Zhou <emfox@debian.org>
+To: "Xu, Even" <even.xu@intel.com>
+Cc: "Sun, Xinpeng" <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>
-Subject: [PATCH bpf-next 0/3] bpf: Move IPIs out of pack_mutex and reduce IBPB flushes
-Date: Wed,  2 Dec 2026 15:13:46 +0000
-Message-ID: <cover.1796223449.git.xukuohai@huawei.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH v10 4/6] HID: intel-thc-hid: intel-ipts: add the HID device
+In-Reply-To: <SJ0PR11MB770417E1C700F1ABB58A57ECF44C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <f8529097ea0778363ba902af07f910036f7f5b94.1795794049.git.emfox@debian.org>
+ <SJ0PR11MB770417E1C700F1ABB58A57ECF44C2@SJ0PR11MB7704.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,47 +71,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgCHwvEMPBBrPGq3Gg--.16731S2
-X-Coremail-Antispam: 1UD129KBjvdXoWruFyDGryftFWDWFyfZFy5Jwb_yoWfZrX_ur
-	9rXFyUtwsrXa4ayayvgF15GrW5K3y09r18KFyvyr47tF97Jr1fuF1qyF4FqF97AFWSkr93
-	JrnxXa40yr1IqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbxAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
-	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
-	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x02
-	67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
-	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
-	kEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kK
-	e7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
-	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_
-	GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
-	UAwIDUUUUU=
-X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
+X-Debian-User: emfox
 
-From: Xu Kuohai <xukuohai@huawei.com>
+On Wed, 2 Dec 2026, Xu, Even wrote:
+> Why all buffers are need to be resized?
 
-BPF JIT memory is allocated through the BPF program pack allocator,
-which uses a global pack_mutex to protect its packs. While holding this
-lock, the allocator currently sends IPI to all CPUs on two paths: IBPB
-flush on the x86 alloc path and CPU pipeline flush on the arm64 free
-path. Because the caller can be preempted while waiting for the IPI
-completion, the lock can be held for a long time, causing heavy lock
-contention on busy systems.
+The sizes come from the configuration block, which is only readable after
+the controller is out of reset in thc_ipts_port_start(), so probe cannot
+know them and the buffers are allocated on the first start.
+thc_ipts_resize() only grows, so a normal start is a few comparisons and
+no allocation; it runs again on every start because a resume may report
+larger limits.  All four follow max_rx/max_tx: desc and feature hold
+replies that arrive through the receive engine, so they are bounded by
+max_rx as well.
 
-This series moves both IPI out of pack_mutex and tracks dirty state per
-chunk instead of per pack to reduce IBPB flushes. 
+Your other comments on this series are addressed in the v11 I am about to
+post.
 
-Xu Kuohai (3):
-  bpf: Move bpf_arch_text_invalidate() out of pack_mutex
-  bpf: Change dirty tracking from packs to chunks
-  bpf: Move branch predictor flush out of pack_mutex
-
- kernel/bpf/core.c | 153 ++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 133 insertions(+), 20 deletions(-)
-
--- 
-2.47.3
-
+Thanks,
+Emfox
