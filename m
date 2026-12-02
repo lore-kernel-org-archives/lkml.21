@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218768;
-	b=qtz0kX1kzRbhH+9VyHlWIMucikZX+pZUh6o5qfaUTtbdwPcPjsQ3OwLo7wawPcmIMrf2
-	 pl169KQKyY+WTerulrt1ToL1rKZLROiSJteHLGFzizMDTkv/oCejZk9UgdSjhgbRmz0G6
-	 qjLPBGWn2lOk2skP1d+s99Nr41Mjl/CgBP3QRuRdF6Ww6UiGHA/NvWQv1wf76TyYfzEM4
-	 AYArrXnOv2rYewdPNxpKT6YeM6YcVunoeR4XDXRbU/sDLViSV5zLn/E9CPPoHAPMeGayq
-	 Ts+4Ve+lq9q7ADa9YRpEpKW5s9FRCkkSs0LI6zN5gilENmFPJayj8wVxpKhj4Kr+VCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218768;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BXooIMlIURBIdknkgmPv/1srdS0u+WDFWu5gCYWL3mc=;
-	b=KjZpMeqVHRfnmxL6UZ/rjC2Ac4yI7ViWLLPgfms7p7nI+kf/3PsrPWGfLMAfpKtxmAOC
-	 6yKdjFo6i/3+jvbcIS1BKbruY5zyJ6SOje4HSrWklYvV31OfZjDbBSi85GiHB+f9ygMTy
-	 C3ayFaaaccYHFGzAFoKVDroRwCS++2cCKFRn8bxr/y1bhCygJeGJnmy/IIoEee9Nk8j+i
-	 nBqT4DqLV25mG6FxWw2lVav0BYAXfFA0AajhpQ3xoLrxbEYIKKhwvdJb2/bBwPrVATK/G
-	 bA4VcRNJBB8hSDoL9wzNCRr3MCSNDNeQ7KWNwsy+dpQ/WES+Lj3iN069ic/otZWb9rw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rh46NnIT;
-	arc=none smtp.remote-ip=95.215.58.51
-Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.132
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796218773;
+	b=BXXqebjMVl2q5j1GNqaPF+X+lEsGTBiXayQZQIu1mCbmbwdJ75gsyM3QqaMBks9oyQEg
+	 Huk2dBerUgoTar5G+Z6Y9eJj2/jpa3XnENo7vzIQatcg6gOPl8dRCoeKoEBgu+sg0nzWQ
+	 PfItyqRXCGJxodRbITg4yh+f+FUWMUNb0wTqJmQHiAzQI197F2DaiGWm7sikkOTsjWA3P
+	 mu66hDVqaAoLtSLWa1qv5DP04wrvo3bgDjYzt07VWJ/RLzRbktWq/hVUGY/mUTPxe2QRa
+	 tGG1RtESG3TbuKLhV0b0GcsahivSt8r3HJMX7V911ZXCUUhjDxSwA0wBtyzsJTIv6og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218773;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ng67+HjEjhI9dQ+/2NsHuHDuO9R/WcRm9LjgkFK/gsw=;
+	b=Q/3xCsth+EWG58NSjo468STYFFtMamhcdSA+RxPz8Hcvprz/pjngv5C+j0OP7vz7CSh1
+	 e3lNn0BGQ6aCYA7xrCKkkX4mEgU8ZXbWJnW4Bg+WJa78+5ml4DDB/o4yCoa0DBCCM7x+W
+	 ocGrd6pGMRWRJStNbEXAgvJYacizy0n/VF5W973oKcNHlKJM88joq16JTo7h0jxER/qLe
+	 2XPW3SzmIP8hQtBlcFDVkB31KcZOFwArcEYTl1iHFAQRftKFcz2gVNXzHDOLLi4udo+Pw
+	 u+eDX1NWhVtNlhFb06pKzSrxi8MeKUk2tdbrEHkbMXbTIiisYQgvWvBMIj10lgjFw8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="aA3/eled";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.132
+Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022132.outbound.protection.outlook.com [52.101.96.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF637606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF637606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10973606A31A;
+	Wed,  2 Dec 2026 13:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10973606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rh46NnIT
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZRNkjw3vKu8QFdmpfDN5tQxTz5jmNHFKVPeuc4OeA/A=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796218765; v=1; x=1796823565;
- b=rh46NnITmIwt0PpwfF6eCjj+tJ/+y1z6hf12ICvVkB6x1WKs2leYOw3NkNzdePMEcK+jXE3y
- zUitMrhCTBHNmAQ+ggrctn8tnIg+7d7mihdW4/mYFAGtl9Ygq3LwYQ11/AQ4XgWVc2DssLx7Y3/
- HbpemHwHaR5nxMj2sa/VGNDA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id a073a6167f8a4247;
-	Wed, 02 Dec 2026 13:39:25 +0000
-X-Mizu-Trace-ID: a073a6167f8a4247
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 15:39:21 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] bd79703: Support ROHM BD7971x DACs
-Message-ID: <dad8730304665b9a8bed56c3b7b5eaf3d58c78fb.1796049052.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=aA3/eled
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xmAgyIEScGaUdS1w07URC73YO/RrA4VaS7YDfCdutgN6w2AsylHE9usZXgc4XzTPPe8MMgk7AEOdIsZ6LnVNnsmPpVq5cD24q8bzKTGCofdInrCZbfvkDO3VeC8giaAC8O7XomYcI6pj+pN6a9/nkcXBfcR39IIIxLp4mzt1JGZVIbEsJ0NKYsDG8HGAawtqww8oOnA8KZvbeOu2r6N9JjB1wPUnH0zFHmtF78IsQDQ2LO6uV9n+bb5gc/T8nvI8yOUWourv+Hy+CT9Jc5jRc/hhJRamMMDSpwnlDCCtQf+DaSaZbgujyMeB22TI0oOdyRZ+76Au0iDs3aVqAwmowQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ng67+HjEjhI9dQ+/2NsHuHDuO9R/WcRm9LjgkFK/gsw=;
+ b=VO374XquBUCfSr2RMZaThW/+lVvNCronigSOx/2nOYMWZKjpWxwHnePCx987SYsSCH0LlZfnEBhVT1MZ1x+AO/vfq82d65SF3Pw+27MWJYUMw4UV2NVZk3cowjlCg7QW00l/4oiD8Jw3pTMKrI0BgbMNP2aXm8GS0u/PmYa95AZg9j2sZaJMeOXJvsz2KGEyAc4rYsW5tJrM89TxYRn5f+aXHFdLS4hwW1BUXxN6UafyjAl6OqO2SET4HQJoWA+udz1MlLJKyi+bJgVFiLSk9Qh1AyZJOrinsoGm2o3iNhxVoWuLUGLVYAN5nkVB7dPbAC2pIffpi196UwuDbHZ6qA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ng67+HjEjhI9dQ+/2NsHuHDuO9R/WcRm9LjgkFK/gsw=;
+ b=aA3/eledsf2NRBxal7FlRpMdTL5z7tEwqi8clnRSBqlmNEsrpinW2zKARduP3YPnRRxn43Gy4hkcUcMwEcFGLaVEQcJpzTL1/W+hqXwF0RQ46opSg8FLmEHM+BvyD5Lgp0xBAp7urlRVddX36DolvrIfk2nycUpNsDXKG3SuGzE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO2P265MB2479.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:12f::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Wed, 2 Dec 2026
+ 13:39:28 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 13:39:28 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 13:39:27 +0000
+Message-Id: <DNAAETZEGJ9W.1YF1X0MD57ITF@garyguo.net>
+Cc: <a.hindborg@kernel.org>, <airlied@gmail.com>, <aliceryhl@google.com>,
+ <bjorn3_gh@protonmail.com>, <boqun@kernel.org>, <dakr@kernel.org>,
+ <daniel.almeida@collabora.com>, <gary@garyguo.net>,
+ <linux-kernel@vger.kernel.org>, <lossin@kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <simona@ffwll.ch>, <tamird@kernel.org>,
+ <tmgross@umich.edu>, <work@onurozkan.dev>, <yury.norov@gmail.com>
+Subject: Re: [PATCH] rust: bitfield: add conversions to Bounded of matching
+ width
+From: "Gary Guo" <gary@garyguo.net>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Miguel Ojeda"
+ <ojeda@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261127-bitfield-conversions-v1-1-2f0b127c0857@nvidia.com>
+ <20261201211840.12778-1-ojeda@kernel.org>
+ <DN9TFQTNX1MR.1PSGP4CSESEFF@nvidia.com>
+In-Reply-To: <DN9TFQTNX1MR.1PSGP4CSESEFF@nvidia.com>
+X-ClientProxiedBy: LO4P265CA0169.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:312::6) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,250 +104,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rxBe38RIoxL84mar"
-Content-Disposition: inline
-In-Reply-To: <cover.1796049052.git.mazziesaccount@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO2P265MB2479:EE_
+X-MS-Office365-Filtering-Correlation-Id: efa0c240-97b1-40e3-d049-08df5079afb4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|10070799003|7416014|23010399003|261022105027099003|56012099006|10067099003|261026121527099003|261028144727099003|261026140227099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	jHhY9S4q6C3TKqJL54ebQextJtWC3S6rnwDmwnBxfI51r0oZ74wCeKZnwauNGFuseYdcyyXeO1hLxFYEnyEQnNG8JeJ00V26X8Fw3He7MLo1YqgLeb4woRBZtR7ayVQxVWKdJic+g4f4k/m0Ob3gAQKXV74xnBlReS3IKgLoHiFykK6XyeSw9JowYmDDrZqW+cUJ25J7Tr6N4R8vbR1w0fv6nPmDYEvrlXp1SK1c8FQmGxhbfAJFQTyBV4K+Qv1yByAk60D3KR2DECZ8sxgyAR+gO0KTrqDRjt9ISiXkXSlnpNT0F/W9RYf/gf2pXzp+4Xe4Il6be1g6Sm/+WCflf1Zgb/Pw5USTYOdCzKpZtBwE87+5wF4eiOzouMPtyTJ+u4BAlzjqrD6VhkkX0biCqdPE41O13Z6wWokA6m+Ty1X7xSWqpC/AJCiZja2Q09zo524JbCS6tKvHPoF8cOJQmFSolwj37sUCrQ3K0YjSKQS3HgBqEkFgTAVUPd7Fk0ycUmEARJHBZbk3lN3dhyktM79nyH/NgujpILDP3IMNHl4ZzX17T8AFEiA1GuUqdoVx+jDkyV09XIUTn95Us95Gl56g/sIl3tcXyfayi+25iEwY/sRsOCbccGY18bZOaF/IZi32eXljPBR3BbLd057dAsse/985OVnh9Gkk0y4GOqQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(10070799003)(7416014)(23010399003)(261022105027099003)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c3VHN3k1R21RS0RzZG5WejNkSnlzMDhEMk0wUzZoZEFwMkdUMjVTekpZWWJz?=
+ =?utf-8?B?SDl1RklFSlBLbS9pZVZrL3FNOTJESEdxSGhRV25yVkZORGFZMkcrMStmbFhZ?=
+ =?utf-8?B?a2hLQ0pwNUx6R2hmMWd2bTNWNUNiU0dWOUlwZ1ZrbVExTzBHWk8wR2JVTVhv?=
+ =?utf-8?B?YVpqejM2UVNseXpjeDdCUEE4T2VubmhRK2F6TmQ5L2J0SmhUVVRyc1BoT0Jl?=
+ =?utf-8?B?VEpsejdhSk1vc3N5OW1hQUtFK3RsQUFGYy9MYTgvMTRGVy9uL3F6N1pSNmpL?=
+ =?utf-8?B?Y3p1eURFWmFWUUVkcTFubUtsUXlZZExZemUxemprRnMrM2hNTExHeXlCcTQv?=
+ =?utf-8?B?M3A0dXI1K0lRNkZrbzF0eVp5RFRQdG5PSjBDUHlKNzJTVGtseStWUHI3SG0x?=
+ =?utf-8?B?WmNSRTZZR0pXaEEzQWNpRE8vd0krYi9XK28vRUFGVzY2WUtrQ0dpakNPOHd0?=
+ =?utf-8?B?bEsxUFRtYkVlL1V3LzdaRDNKZWNtSVVTMzJwZEdXNHQzRHpVV05EbGtJNUlU?=
+ =?utf-8?B?eDZEbG5mNStPWHFaV3ZVY05mbUtPY2JETXdGL2Q1b2paVWRvcks1ZTRUYmJy?=
+ =?utf-8?B?aUdjZURtbnFBZzJrSjlUNmFjOUt6VHVDelJYOUJmMWdYUXhzVkNpUCttWnFi?=
+ =?utf-8?B?bnBBVGIzTmJkU0NOWC8rZTB4Qm4yVkVXWWFhNXAvOTlhc2VrTTdsd1dPQnp3?=
+ =?utf-8?B?TUNmdGpkdXJGSnVFL1ZjNUdKZiszUGN2RSthbDBQaEZ1ZUFXbXptRFBuN0N0?=
+ =?utf-8?B?K0dWMnBRNVBCUldISzlYWkxWNmU4WHQ4S3J3MFhmZjB2RU9qRUVJY2h3UkVF?=
+ =?utf-8?B?Uy94VmQ5ZUZSQXdxazNvdGJITSttajdnZWhDbTRxcVp4UTd4ZjhlV05JWUxN?=
+ =?utf-8?B?cDBUaEh0NjU4MjA1SFhHOGttSHYwRUdpazNEcE5oaUl5ZzNGMUpSV0hrb3pw?=
+ =?utf-8?B?TytuWlRSU1NacTlWazRidW5BWkR1dmkrSVVpUnN0T3VDaDhxdENsMVBDS3h5?=
+ =?utf-8?B?OE9wT3ZyM0NvcHNQWjRrOUJiZ1JpU2xmeFRJalEvYUJONSsyS1M3QXhNVWhR?=
+ =?utf-8?B?SHRCYlhwb05mcE01WkJmTU92N1FRb1lVZmp1SHprTzN3ejNzZUJCTWdUZmNo?=
+ =?utf-8?B?azdPOFVhZ3BjZmVNVjAxVVV3dzBtcysxZTVsN0RYRUxVOXIyUDA2emNpTVdX?=
+ =?utf-8?B?QWNnQlZHa2oxVU52SHk0ZE1tWURqai9iWVlFVnNsc2xQTmhrMkQ0QXpFOUdj?=
+ =?utf-8?B?VmJ1Z0N4dVUzajJ0UW14WmVJVHFkYjkxdjJlWWVaeXNzdTN3b1pFZjhucm1T?=
+ =?utf-8?B?NlF6ZUIyb0s5YWJLdlQybGQ4bVdaVmQ2U0NRL1dWVDFRZXpkMVF4cjZNUkcw?=
+ =?utf-8?B?WjdtYiszR2hhZEZiUlBURkJqVTV1NktkSUM4RG1jRVNxMG0rNjBsTjEzSzVY?=
+ =?utf-8?B?VkZIVzZET2NHc3Nzbkh5dEZTeVZxN0JiZlRFUnF3eUkraG5rNmhXMXNmcFFx?=
+ =?utf-8?B?dE9rYXV6dzlBdS9hekdIRGw2MThaT3VvdXhwWkRoVEFoUEwzeWZEOHZUS2Qy?=
+ =?utf-8?B?WHVyMEhjVVB5TC9Qd1FnTERiYUpySS81d0ZYNnEra2l3YVA4ZWJaNFZsbmN6?=
+ =?utf-8?B?UElIV1hVWUUxTzJTNjNYaktQUFhYb2tZUU1hUmlyc3IyU3dyL1JTWlQ3MDY3?=
+ =?utf-8?B?K0xiazFTOEc1cHg2UWdZWlZVRWNHUWJnbjdnOWxCcWcvS292b2w0SUhNSkNQ?=
+ =?utf-8?B?Wnh5ZEMxVlRlWVUzcUoyenlXQUU1Rm94ZitxVHFaYzUzSEtxZlJFWGpTQkxK?=
+ =?utf-8?B?UTVZdk0yVlBQSDZBMXUxdXFPbllSMDNBMjNDTGhpSXFWMldnY1plMlhndVVZ?=
+ =?utf-8?B?NUVlZExwQStzZEt2Y3I3UExZRHFscTh2TlpRWThBWFpBVVBic0VrUTlHOERS?=
+ =?utf-8?B?Q3g1ZnQ2U1pzbTR3MUVHdllXMGEySkFFekZydWdoczFQaUw4MG41MVVyYmIw?=
+ =?utf-8?B?NjZWbnBPeUFZVDJvUnZOZTFqcCt0cm1LRTloSGk0Q3JPZFVDQ3g2SVpRQVlu?=
+ =?utf-8?B?WWRUc0dMNmljaFpqSHJHTytSUVlLUXIrbDI2NzI4ZU9HTEtobkw2UFl4YitK?=
+ =?utf-8?B?QnhWRXhONkN6N25GU1BkWjZuN3NmbzljaFFydllIdTUxeklmbGZqQWpHcjl2?=
+ =?utf-8?B?czJwWXlUVE1sRDlyYUZZTjRQc1A0K1lPcW9VcXcrWHE3SmVTcFhLMEJvOWNZ?=
+ =?utf-8?B?dFkyNFJPekNQWnE1bXpCS0Q2UXZBL1laRGpySGZEVDV5RWhqSnF5NkdjczNC?=
+ =?utf-8?B?d3RuUGVNNTQrRHFleHBXZmdqRENBd0t4d1MwM3kvdUgwbzVheTM1UT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: efa0c240-97b1-40e3-d049-08df5079afb4
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:39:28.0183
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nwArP/JeNDy+JLzhWTjlVBGLlOOIljIDjMjmswPB/aQvZCJrVVvHhiIrMQEmIuGy6tygNu97MWMqRef+54Udjw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO2P265MB2479
 
---rxBe38RIoxL84mar
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Wed Dec 2, 2026 at 12:21 AM GMT, Alexandre Courbot wrote:
+> On Wed Dec 2, 2026 at 6:18 AM JST, Miguel Ojeda wrote:
+>> On Fri, 27 Nov 2026 21:05:40 +0900 Alexandre Courbot <acourbot@nvidia.co=
+m> wrote:
+>>>
+>>> `From`/`Into` implementations already exist between a bitfield type and
+>>> its storage type, but these are not enough to support nested bitfields,
+>>> since every field is a `Bounded`. This resulted in some ad-hoc
+>>> implementations to enable this kind of declaration:
+>>>
+>>>     bitfield! {
+>>>         pub struct Version(u8) {
+>>>             7:4 major;
+>>>             3:0 minor;
+>>>         }
+>>>     }
+>>>
+>>>     bitfield! {
+>>>         pub struct Id(u16) {
+>>>             15:8 vendor;
+>>>             7:0 version =3D> Version;
+>>>         }
+>>>     }
+>>>
+>>> Generate these conversions automatically through the `bitfield!` macro,
+>>> as these tend to be useful.
+>>>
+>>> Tyr had such ad-hoc implementations, so remove them to avoid conflicts.
+>>>
+>>> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+>>
+>> Applied to `rust-next` -- thanks everyone!
+>
+> Note that this is going to create a merge conflict with `drm-rust-next`,
+> some of the Tyr code has been updated concurrently. It's a single one
+> though, and taking "theirs" should solve it, so more trivial than I
+> expected.
+>
+> Which makes me think, there are more patches affecting `num` than I
+> initially expected, would it help if I maintained a tree and sent you
+> PRs, timed to avoid such conflicts when possible?
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+Do you expect continued traffic on `num`, or it'd quiet down a bit once the
+features are there and users are converted?
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
-
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
-
-Add support for the BD7971x family of DACs.
-
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
----
- drivers/iio/dac/rohm-bd79703.c | 91 ++++++++++++++++++++++++++++++++--
- 1 file changed, 87 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..32f283714852 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,27 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/* The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +90,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +100,17 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
- {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
- 		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
-+
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +177,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same amount of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +275,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +322,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +335,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
---=20
-2.56.1
-
-
---rxBe38RIoxL84mar
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsQH4kACgkQeFA3/03a
-ocXDOwf/d9yT2G1XiIfbQYupomSpNXlS/2yHSRpRykmEzrLz97+JdA3DPrjPsTu+
-6JHNSinlf5iEYPF7p27b7+WzP7pOV4iz8skP6svBVYROIuRaIFQhq6sH/Zb1bYs3
-cmHNNukfC7UCgrzr4S/HodEz1bqrmX696aBTGWF9M5ihdxLNbIE8HKv3JiXVkKDd
-GdcCuCK8VokL7R2S9LabZ3a9uP8/tGxoJuKX936QqrN5cVAWySy2kkytwop1xOI0
-ZP1hq7FY2YeODpXcmjJGkKDJA+O8V2mzsOTecCh4SpBSBDlE0J7FXH4MC6vD/nc8
-oLcwegEY7zwSsY2tpBzPbsp5W8H2+g==
-=0/X7
------END PGP SIGNATURE-----
-
---rxBe38RIoxL84mar--
+Best,
+Gary
