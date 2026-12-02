@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.135
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796181992;
-	b=LPusrG1aLZv2+js11o6k6JUPbHK65n6brEFQ4PcPuq2k2aXs9SVvoX1SwIDUXv+Zas0z
-	 EkOelMwUY76RbnLS0lGEcLYu8Ju/BK6Q2vkfmdAh7Sa84YYLsT526cZDfedwh/xezu4nu
-	 /mjfHg911X+5Z5ZVW9CG/mzsDJ6tT/SvbXcHEP9VtWaUjlsC1VUIgSLKTE8OSiuwMEziS
-	 C5TT1lclne7T+Cy5Egc8BFGhW1K4EzUa9huY6v0a1y8R80N2uBnSm4wkg3brk7yjUw81I
-	 XMPQc88hEt4+VzPieWsqARbxtpwzmQY6MFeEUAO5eNbxqkFrHZ8YvLSVKgSVVsYeS2A==
+	t=1796181996;
+	b=BB72M2Ne6HjJA3dP5Soh9e7ZHR73VQnR5Q9S/LzEBzbn7smxw24lKFvU/7Nr92JKH2i+
+	 PYpRYdlcnJUN1i/BbpvHBF70uDTqT2qzoWvvGgOfEooH6GXHETcSHNUN1RNVgMgP3s4W7
+	 uRxaiM4W8MwvLQ3rr9JEaDBOZ+lp4xzFkkoco1006to2G6vGDiLY9uAcOzt9aNt9pwjsv
+	 oF1ljihyVJQyFNXK3Pz9uzW2+m4PKls9eFOJEzgL966NzusD6MNk+2zp/bP4f4sOw8mCT
+	 W5ZsqP8MKoEY4VpVykskN5Pj/H17ylr4d1dc2ZYK3uj9yzkGDEHlwneui07/8Ualv9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181992;
-	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cf8byvwiw+0Kw4olI6K8yaZMhJhYNWXOr1vQO6HRrZw=;
-	b=HUcAOjAVKFA6BHtgsT76rlsr6cIvZ/adeRHUOV6gV4+CUK7GxbDbN/IYFC1uimP3qtkI
-	 epdAUbKImRX8a6fopzSqOYjHYVlQvFdl62nWXl7NAYUVXsJnccFalXjCkGNUurjtqFB+/
-	 uwqF5h8XCDrqBoC7WHM4bIFRzp/zcpOOesJS4ZymcG7Gbk6XRTuzlp33bcuSLpNV0HPZq
-	 T0spPuoTn/gSpcGFsflO4fvIxj04uey1zO+7g5LBDta33BBKksA6JtUqaDkwwb+ihrhfa
-	 fusSKmeg/Oduh5yVjXglbGk5zGQJf5lcDfnIqoK87ROhOxltKtoeo68jJA4ijYJqRSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181996;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
+	b=GuSndpwtKszJ+GJIjXyV6Ge0vddBG+kfmEP70oERbITVDDJNGsf7GCKpr/1mQgQSJOms
+	 SLbJdB2zO61k60+qqC7mv6Ax5RlsYohYvKk4O8upheYreQS3+EtaOG/sJYSCNnAXChNLb
+	 0Od7QUPvZh7Kwakdv6JTh1rxO7v8dzXfZ03K19yRACigrsY+FkUSc3gdW+9D1Yw5sDW72
+	 6u+0HcgPB9yrmL04c5TfSq3c2Tuxo3Uapja8pRMTGTKp9JNG4Vj1B57eBxJRCdWQFofUf
+	 RV5/vvUDMP5umMqQbUGjBgBSkvczsN+b01IVXVyO06qg6KuCdHbos76n3aQscOZ48zA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.135
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023135.outbound.protection.outlook.com [52.101.127.135])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O18NozGE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E7C606A33D;
-	Wed,  2 Dec 2026 03:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E7C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vXgjsHkbyoQxIQJmfVWO3Fn4HzazoSx2JNX34yRpyE0w5R8KRujk3Vwj9ZADaeTTg5cInHMaFPT7B/SFoze9P/IVf03DokVR1Kz4zVmNPDuC4JrXxD+QOJud1c6aTSfW2Fm6MFL/64Gbv0yhTPgDMRA83VWU/NDfugOi4GBPu9ThuURo51ak83n0zjy0UcQPwKwz6VVsowAYUtBYideem1nm4blHViLx0c7xLuAcbo1Q8iqzjOt1W8LsC87PZRkNZTl1U8XEYnAawFDqPxMvwpK9Oia0/vlSRw1W1T0Sh9uNBxPk5xQ1Io3UhrC6qUygcU4zKqa3LQwWU0gqPtyL5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cf8byvwiw+0Kw4olI6K8yaZMhJhYNWXOr1vQO6HRrZw=;
- b=ACjlYc4u1Lan8LIyjNjfe8w6r4ALzGPMnCqHFDl/C9QA8jDib3hGq7cmXGI/gDbW5xU3iQXDeCllNai4nzHDYaC+TMrnA7Ih/Y8tTD54z/LzQxikplgbNpgZUzVFEHXdM/fZmcbYS6aLQPDwIH4p+MJfC990qemG5tbZhuDIbkI8tT2XoOm2NtURVHwb2pbO82yx5PZA+ONdhQdYTuAipLBj++nB6rswwR5W7kZCIK2rMoJMrWW0PZ+SFDI0NqmYbpsTKhyOJrZ/pt3VI2IEQfn70M2zXTVr1foXkDOdfxu4SVhVrlZ1StyYATOo4fcwd6YkPv9fEVMqGOpEfJq4mA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SG2P153CA0039.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::8) by
- SEYPR06MB5350.apcprd06.prod.outlook.com (2603:1096:101:6a::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.4; Wed, 2 Dec 2026 03:26:17 +0000
-Received: from SG1PEPF000082E8.apcprd02.prod.outlook.com
- (2603:1096:4:c6:cafe::4d) by SG2P153CA0039.outlook.office365.com
- (2603:1096:4:c6::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
- Dec 2026 03:26:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E8.mail.protection.outlook.com (10.167.240.9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 03:26:17 +0000
-Received: from cix (unknown [172.16.64.42])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 276D7427EFDB;
-	Wed,  2 Dec 2026 11:26:16 +0800 (CST)
-Date: Wed, 2 Dec 2026 11:26:15 +0800
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: boris.brezillon@collabora.com, steven.price@arm.com,
-	liviu.dudau@arm.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, gary.yang@cixtech.com, fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com, aliceryhl@google.com,
-	p.zabel@pengutronix.de, daniel@fooishbar.org
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com
-Subject: Re: [PATCH v3 0/7] Add initial GPU support for CIX Sky1
-Message-ID: <aw-P12DU0yDI_M5X@cix>
-References: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A428606A322;
+	Wed,  2 Dec 2026 03:26:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O18NozGE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796181996;
+	b=Ci+5SdP4vH1D94TzA4VUkhkJ0UJ1+RmPVku90+IsGuVqE27dVrTv9R6pg/l33hxWe9C9
+	 Ele+JihsfqGuDj947pWAkkDoZdFb9d0n4/LI/FH7imJPzCZbtkoj2OyQGImaY+eJCbVPy
+	 RoozbefGgNXS45yQEQS1Y0ZkQ7pV2/jeTg7+yksVgUepgrkvCybJIDIt6XG916hu4LRxf
+	 eQk3RBff3dNWiPsslLsGNEowx53IzbXIiQDtslIClpBlta3nYNuYtuTaShZZq8qmf4Gms
+	 qpJR6JvcixAYKZ8aDp2GseBABSQ2qmF4scu1E9gAunr7net0SNHZ4JM2AK4elIxjw8Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796181996;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
+	b=CU8w6gMnLj51W9wXVkNKYpsl1j5jHrv74Frq8GLZZp4E/MPaYrEASz7d9dsKnKCyUh9U
+	 EPcmQbVE6ccZQ58pxYczfqjEYHMOaDE9EX6PXql/wxMlmCNIChS1Mml+iUHH3/nB/c/MC
+	 sFmRTIQS01F91z8VvseN9tpQZE0IMU1VmPcq+LGUkq7PzLUMLeGQwlRYAe4HqJyIrSp+Z
+	 jRlhjv41lS30+/WTh0zxxqZD5jonfi4iNydSW/WjpqmiK2FogYETcIywn0fQ6aseeVcIS
+	 h6YUfrES6SlB5Nr4nweEjC/tTqDfJryyTqCtY4Q45xbdXLBA1E9a2c0qG3CfpEeJ8Yw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3E89A1F008A0;
+	Wed,  2 Dec 2026 03:26:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796181996;
+	bh=MF3v6CfBKdQJyEHs97hqpVv8d7IPBybbZrUNuvOSh6s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=O18NozGEKFYGg6TcoGS3NR44dlapQ6UO/Q6x9y75tXfI5HtpmZD/TD90riGta1V8c
+	 UBVq7808P13GzoHJ9E6DLAYtgob3gkaOWieppItDXlr84UiIZjVBMSFNoqFwm5o9/L
+	 2ENv7kvgwtU3TFi6SCSG7AwGhGeiDYc0BRAAX3eFJ1m6/QduAcaHRD4t+snW9wwQ/o
+	 w0AchLKbk9XUc9SmDt2XnefhIa03Bb1C8Skrz4vMhyTasxa076TW7rTlpmaKro/jUe
+	 QuvL8zHFIZwm559+rsjAJijGYq+9E7PkicN8QBSnzzU+rAmgUEmv8qmsdhTFAt4Yc3
+	 np7OCt4haV0lg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ACBE14F1FA;
+	Wed,  2 Dec 2026 03:26:34 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 21:26:35 -0600
+Subject: [PATCH] scsi: qla2xxx: Fix heap overflow in
+ qla2x00_get_tgt_stats()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,48 +83,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E8:EE_|SEYPR06MB5350:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|7416014|376014|1800799024|36860700016|22082099003|18002099003|921020|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	giCwD8C8HGYTL/eRgigx1v2wLypOuRwU8xeSUYWX+bZjNnSMqy/ozsIbDm5Azp+OwG0tvStO6R3NWLtiVmZjsupyY52zqXlfphyKTunkEJvmwUZVNhR2po3diDvAT1nZMOleRBRB1zem4pPFQEjOnTjbrDLF2COcVTl0jNSmWQsDTX6CzXagQhtA9GLjcsh/6l0+LZQv1i3QrQegmgz5zeSaiclxHEYvhQXAfr/n14f8X+8OjMtGWkP6zoRcFEiYzG+Yab7HpqLpSEDFpa7WYhLHp/8nXVKkSGj8FFedeGePCWuM6gSZw0dPjpKipNjNn7NNTUTLL5hmerlnmdKCDGSAp8t+XiOuJcce+Kbt5cmjje+ARBOsQav1fCzDjcYotRvygEzAl2jcXGkM9pwTu5HRmy62GN5zp15Mz+cnwNr4kukJV7q3uEjmuLu3QGD+smEVC7bewC661ottVxf3c8Yav9SkmQqj6b6MUN8RWAZf7pgow2gVI4x0j24Ip2mIveV279lU3awBI4h/nhG0B4vRunyl89oaDHd6xzM6b4jxj4SK+8v40grcgEbBqCDSlwLunNeEfkCrESLeQORRj9lSL04y08JJZs6CeaoBGz3ZXW4olArQuN/9774ndKVwGpQ2X9qPl9fNnqCzDruuWPStPK/EOAudBlXhVAfbS9eEy9GCjE9lnerY06XXJv54jq4or8/CFaYz2amGRDNHlA==
-X-Forefront-Antispam-Report:
-	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(1800799024)(36860700016)(22082099003)(18002099003)(921020)(56012099006)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	b00h/7lk0VhVhEolW4Sy5rRI7NmPba2xGaMfgGWrEO41N3qB+O/W5QmEkAUrKBsiBBc2EdWydY9dsTKTlnLonyYr3GbWtDcXTXFE0ExA6e7wsbBPBScV7WOlvoH1usI9vpqq2Gxjhk3EKmgYZ43/49vjPzW+uDJBhP4PyQJ+8NAHTG1DdPB7NYswQ6/mVsDfElEcKa6nn1ltUtkhmtcJ4Etl2MCHSODshEWrVpFsk2ugIzTzF3THWXSltFUFWJc4wSv/NGEToVAIxTTAMCroOj4A3P0PBJ+MIpTZlFpyee5iAb1t3KblnCFHUnp3Etx0RU03lxXUKNfHzJICS1ffUsT4CLJzHBnq/XZOii1bsxHedsUN0KsIvnxt9PTTzHzFivQPUFwpZALgseoutm3QmgKUB5xld5C0LLdSLvrycI9RrTcbbeDwPFIg2r5nZawH
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:26:17.0249
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SG1PEPF000082E8.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5350
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-kbug-l941-v1-1-f18d98e4ca0b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOqPD2sC/yXM3wpAMBSA8VfRubbaWfLvVeRim4OD0IaUvLvh8
+ ldf3wWeHJOHMrrA0cGelzkA4whsr+eOBDfBoKRKUUkUo9k7MRUJikRnaWFkIzG3EPrVUcvn96r
+ q3343A9ntHcB9P/Z8Yq1tAAAA
+X-Change-ID: 20261201-kbug-l941-4a769b0d018c
+To: Nilesh Javali <njavali@marvell.com>, 
+ GR-QLogic-Storage-Upstream@marvell.com, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Saurav Kashyap <skashyap@marvell.com>, 
+ Himanshu Madhani <himanshu.madhani@oracle.com>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181994; l=1862;
+ i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
+ bh=WRmWixsqw/rt5yQfzoRFN9QHXc6cag8pj60vfnZ49nU=;
+ b=PEBxtOjFsRZQPZkEK3nPjg60zqDnjoEOtXkmbX6XL+/29Xdkxkl62k8JNiiREuLIWSJ0TZUAo
+ GCDl1q8Jf36CjkjZVymo1OD5ALOXIpNRVcROeIC/ZRlU5cNp0FzcaDF
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
+ auth_id=1645
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Liviu, Boris, Steven
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Gentle ping on the driver patches in this v3 series.
+qla2x00_get_tgt_stats() requires a 16-byte request payload
+(sizeof(struct ql_vnd_stat_entry)) but copies it into an 8-byte
+struct ql_vnd_tgt_stats_param. Every accepted QL_VND_GET_TGT_STATS
+request therefore writes 8 bytes of caller data past the end of the
+allocation, which can corrupt adjacent slab memory.
 
-Also, I noticed Karunika's Mali v15 series [1] adds a generic
-devfreq_disabled flag in panthor_soc_data (patch 7/9) and caches parsed
-GPU_ID fields in ptdev->gpu_id (patch 4/9). Should I drop patch 2/7 in
-v4 and rebase Sky1 on top of Karunika's devfreq_disabled and GPU_ID
-changes once that series lands?
+The handler only uses tgt_id and stat_type, so copy just
+sizeof(*req_data) bytes. Keep the length check so that the 16-byte
+requests user space sends today are still accepted.
 
-[1] https://lore.kernel.org/all/20261124161952.1053586-1-karunika.choo@arm.com/
+Found by a static analysis tool.
 
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Fixes: dbf1f53cfd23 ("scsi: qla2xxx: Implementation to get and manage host, target stats and initiator port")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/scsi/qla2xxx/qla_bsg.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/scsi/qla2xxx/qla_bsg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/qla2xxx/qla_bsg.c b/drivers/scsi/qla2xxx/qla_bsg.c
+index ab559048dbb8..65dbe71ff309 100644
+--- a/drivers/scsi/qla2xxx/qla_bsg.c
++++ b/drivers/scsi/qla2xxx/qla_bsg.c
+@@ -3258,7 +3258,7 @@ qla2x00_get_tgt_stats(struct bsg_job *bsg_job)
+ 	/* Copy the request buffer in req_data */
+ 	sg_copy_to_buffer(bsg_job->request_payload.sg_list,
+ 			  bsg_job->request_payload.sg_cnt,
+-			  req_data, req_data_len);
++			  req_data, sizeof(*req_data));
+ 
+ 	response_len = sizeof(struct ql_vnd_tgt_stats_resp) +
+ 		sizeof(struct ql_vnd_stat_entry);
+
+---
+base-commit: 4be084ac36f95f95e21a1e39207e87326967a73d
+change-id: 20261201-kbug-l941-4a769b0d018c
 
 Best regards,
-Cunyuan
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
