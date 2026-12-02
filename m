@@ -1,91 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181444;
-	b=uiImm+cLBDy2k75TZMJ8baX4SS99tqW9r6VXb7TETy42TxEssVxAWpPRhzh/+hmMsWDr
-	 oISPcnuz5PsyZmUaOFAAXRU4Qa46StnoKq6GRK1EckgJZWaETTeWMkeyFHwRV4PM//R34
-	 UbPcscXV19rs4ImWJcG3FdLjiwRFwSH6F2FhZIEv8JoJie1d8+CuHS6knyWPTbUSKGfFE
-	 wl14PnzSHSD97DeKxyobQolepKHHnaimywjuxfRzM9s6n6hNd50SKjCBUnxV9sUcr/6n1
-	 LPPOEFfTMG9s8sfc1Am4RfJz+GIcp8af9HRuHTFoKL55QU6nWRh7FTACBGHsy0UvAVA==
+	t=1796181452;
+	b=v7JDO26NjfW01z2NE+6z71T0+RLY8ca6s5L7HUw3IYxBdV9vwCBMKUvspK+WRpNA7MJ3
+	 crmbPqEo8kMbjwRdWXk9/yhHUADjt9g92yvGAaeTh+HiHr3zwaAlcL3pDMoE3VFWU0CWe
+	 YuhwU8EIbr+cK+UlG3ADkz0e9ZbqR7WXQOzxU/mFPqkdtJlv9NxdObduLsYfOdSnqEeev
+	 7NjH9X8x4v9ALdvXzuak8CvPcPI3D/TpHzU3gU7at4JEFdMlQ51xlv+l0Jln4BSHpzDIm
+	 PIiMfd/fA1Lb2AbjDwbZUSH23Xwu1SrQqcb9jPJnGdvIkRxZaqE5s338HDo3Lf/z14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
-	b=qlPz0wSFjF5JvnX69GLWidK73vryMccTRB/wRYieP4esVOgjBySWnFVqKNNuM/4E8R/C
-	 N311Qv25qn6J+nOpguyrfd/Z9BB/NTSym6NnVqWNXNA7O2gyYaNM7qAs0amZEqI5IaEsS
-	 RpWXXjfcSHE82AAx+uwKTxVCdUnfMEDbF08oK/7Tw6xYjlytIhPfO2XE9xP2Dn2/LX+pk
-	 8YUO6VtyEe7TjNFCoKJWQ6dPbvd9NmEdbTWsuo6unVkNsMyzizbxG5ObHCk+uqM6Fo0if
-	 vuBT5ZRFLUdgjrANfSLIpHIjem79os5u/2cNmFnc+b1n5MXSGIuyc5PScJey9vih3Jg==
+	bh=Ogq1nm96zz0opKC5BpZLS13zzRJ1ZG58rHygDZImGBM=;
+	b=lAB2iqUCTI02BHNltFW+sdR4twM+af6BJGe0SCHkQonmCMWzRKBfwlV9OKxalrk/ZrKS
+	 5xU9T5b3ytJr7awO7nad0/GwXDSzwUQOyQKv7F51O5WQ0dm3ENKA7LXjsD7WKdffizL3d
+	 DmffIgEB99HsBLlTwJV9g699xgoCO4s6xoCjpA/TgPpeYSOiN37n1AsnNCGEP1cqJItCe
+	 UkIrRv5H7Jbvy+dPoVqebreZ8P4xoEzNWXLJYYhLExIg2eaGT55yj6gDTJ+Qo8xbPw9zr
+	 FGfF6Lt28j6P5dQM6Sc+OCb2osFihWjH+/nacF3LrbSv2o7XLyJyDtO5cXkrBD4KNCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v5TquOT/";
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ai+zzp6u;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4BF606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4BF606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7067606A681
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7067606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5TquOT/
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8026296f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ai+zzp6u
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48e3b22e971so6409095f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181443; x=1796786243; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181449; x=1796786249; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
-        b=v5TquOT/w6BvM1uSWQ8f7DaSJ7xEOdAcw8A0oastCOb24J21g0ut+HwJjkTRWxhU7H
-         Ll2E6MySVXUhQoo5jyxxpH8atL8oKYOvdJqboXH8Z4QFnDWStpgdSyci9fu3D9g/bZxP
-         CkJvOk7ByLVhG1usiugh9PPJlhCwoNpdWepiF58QLjwqHFIj6GUwyc7IaLjnskD0Mv4l
-         ONqgnxJW36D1ySoIF5JU5qffuXDyXXSZPGA0ThSrf9k4y0OvWVvNx0lGjw7hukoscRJ+
-         nH1dvdt18ONnX1ew2KfY+PUBc1aORXKKAdcZuBGrIBry95LQ647JsMK9Sf/qklRAIyLk
-         6Udw==
+        bh=Ogq1nm96zz0opKC5BpZLS13zzRJ1ZG58rHygDZImGBM=;
+        b=ai+zzp6uXrAoVIN/6ClnvDNp0rQ+HrwJos0QvSX6mrSGDm0OUwaNaqzoll4hrkjqAA
+         fgy/HKPG9Gv66+5eXdr8Py1TLOPilW8TyJAKmpWG9a16C5DzKBSZkQmAWrIxyFuvAHcB
+         x8hjAr4DLtiSm+Kjz98CFe9+oeqmKSRxL14Jx4QlpqCtQI8gKLKAjbPc8KmUIpOohWz8
+         oXqmkEwyJKTvOSSTHCpueJ0GCStIGWUEfR2O6s+R73GHZw8R6f6wSTn8lbtdRVP3Och/
+         Vhlnc4vqjDxi7anNVJz3bTUKmaUDOS8iunro/ADaiA1HNLoir7wUYwmi06J+IddR9vo6
+         amDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181443; x=1796786243;
+        d=1e100.net; s=20260707; t=1796181449; x=1796786249;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RmNfuc/l11q5Bu8PPQXi9kiIphtqtA56/HwSdH7UkKU=;
-        b=Oa6a+4c309E0zFXqEMCRDCzjAl31euoHHNCQ5bRXcTYBR8jCQqvaxS71PCyXqf3BgW
-         XZo3J2wofs2YQ0haRMcF+QQXSmgLhMqJ16XexYqAv8HJvQL2WnDcKc4RKj2tdnrEpp0e
-         OCiU19KoxV/oxmWvg2Rpf31LLIJhlSiS5lFbjWtpzZq81sueB6TkExEH2BNwRB4E9UuO
-         fSVnEFfTdWGtz+vxg2kUC7Z71bhPa0mDvu1LD6hvSEkK4GTqqpTR5v78YozxAKSOhma5
-         /elodJnKDywF3JLJTNis39Jh+43ubpaKDJ16MqlZRWVe9bGAkJvq7oPvOd/9mrrixsL2
-         F9aQ==
-X-Gm-Message-State: APuU4Z8iDMuB440vng/q7ouWyG4y8wmUFULC9kRmFXAHdXm2HBkuw9Q8
-	pz7IxFS3Frn+T0uTY2SN9pf31KWuXs0HGikAeQbYy71iDgHmgYvwWAmaS+bIxHHgBZD4yvA9
-X-Gm-Gg: AZFdTZf2cqVGOCbf/XPHorpXn/qR7obvffFwheovk2GB+11p5b8nlKhCWggJR2ROwxD
-	hKS3Lo1UKF+E0faAj5vav5qtp2KRMZvHPXlZC+GosDnParfX+XTYtfki12H41/if1usueWlSKFi
-	Hi/SVWMjp4pJAiVrcUU+IUDeVhTRf+i9cufzBsjjJeBN1cMKKGuCp+Cy4hET/bvfHMffdGc3CcB
-	rRayDSynGoRrVULscjy0hzk0uWwBSZO4FQ7ScyYt4NjYMz3vMwQAkFQb0xduSs1fUGWkeVSwISB
-	VM9M6DFGm5b2Na0f7DpYbLupzqLdp1oO9+NkdOldkebL/+E+BzAXr6A4N/IU3lEuVLZC5RdTvE3
-	eLY4YEgMhLQJ62pREX/pZ/zrqMeoKYU+PtaeOORt93N3HaLqSCINvf8ROGsPSKJY+cMQ95dj3ZO
-	ItgfOiiVmdUIM33b3CrWaTf/PF155pWTnkmPrgCV6UluOPgF2OPU1PycSWzy8LkUM5z0Usc2UGE
-	NecPjWfAWXAivnaIFa3KkpPc+3OmMOczILWQa38ZLNeUtvm+hx/2r5u7Gvwhgd2/20/PTXEPkm5
-	dxni94UdbTt05iKQ7FJ+KbFq8YPHy8XXJ/fH3uI=
-X-Received: by 2002:a05:6000:2b85:b0:4cb:7c18:892b with SMTP id ffacd0b85a97d-4cb7c188d69mr2682731f8f.51.1796181442996;
-        Tue, 01 Dec 2026 19:17:22 -0800 (PST)
+        bh=Ogq1nm96zz0opKC5BpZLS13zzRJ1ZG58rHygDZImGBM=;
+        b=PghrvX90k1KrhS0x30/y8sqh/zuEqsXv2rH9c1cqZ5GUixygfzWca4BvYFDnCS943Q
+         jCh/IVPuQwhxwNM/SlvbNt3KotiUZb4p+vL/bYkpT7Oka+c/OeCH08lKw7TRzI3QmVef
+         xbQubWXhwJ9v3vTQm3h5JH49XWLdaesgEyFIaayGiuh3JuWvaDLWZFnx1fbuRt4qXu6J
+         mcx6nl6xxio6HXte9uoG8/VB344Kg+2/V7dv2AbgV5h4TBcH8c3oN1SXgRC1sh2hOI9Z
+         7Sywfg+bkL1Bnq2tmcvt5iCu2y08K2vYr8s/NUdqATl9EZ/iqyogdKaSOD62TLUG3k2r
+         BL6Q==
+X-Gm-Message-State: APuU4Z+HCRS7vMvQb+5/+djd2k+hNKnOUuZVJfeEioYVFqoZdFFLGlOd
+	lVNBuTRGTv6h9AzO/4+9GCoicVpBEibKCErDqQi3VVqozVEpp7lXuCYyAfTn2AhS/ykJKHP1
+X-Gm-Gg: AZFdTZeDUcTOVhjpLIA52hyudqbJugnRNXu2MRLfoEGJUQwddjiy6SvVHELkYEuwcXC
+	UU7U6RqJGQih/gqOikA8dAJWpMRI0W8gbwk96H8KiIXYQO2VS0dDZuGsIKVhLuq/6+wqP/iKUUJ
+	ss+MKoidEnm6RZe4TXFxyHUIajZ8Ryj9A1JiKEGphbMS+8B+wY1OA+QOYl8qQNRhQ9W88b+nR7l
+	a/kGlAPgOXhJ+0hlG+YIlnrwbY2lIJjquUtb8ksUdKSMqI4HCRQkq7Tib/g5uIcQFF6sLWUOqFp
+	zaqDK5hierqRTFBgdNdtjRCDsFvngInpuval0UAIxMTJ76W5wd7so81yfvq9KpikaHcfRSt5GQN
+	629PnoVRMNlVPACBBHjl8o9phfPvSCwfu6fsvJ9fJ3JtHfafJLsHzLSWNgxwH0YvUJ4YHbPPH6i
+	6m/1bdf6P9fHbKk8FeYhUIQQF91z1IHSxNJfrQpsl3OmlNxOpt0QtU84i0LX8KvqS4kl16ZdwMU
+	yqzWXIwaiNKGmE/UIDPsYeqgAHb1/3iYb1qdmtR+w2vKg6nw3hydj5QYr5+oO4yFJEOnZshm2pU
+	EXnpq371oEpZeuINsE5tPbjctBN+43yMLSk1AxM=
+X-Received: by 2002:a05:6000:2990:10b0:492:b5e9:4916 with SMTP id ffacd0b85a97d-4abb079237dmr53580457f8f.24.1796181449145;
+        Tue, 01 Dec 2026 19:17:29 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.22
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:22 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:27 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	linux-ide@vger.kernel.org
-Subject: [RFC PATCH v2 12/13] ata: sata_sil24: Use flexible arrays for the command block SGEs
-Date: Wed,  2 Dec 2026 03:16:33 +0000
-Message-ID: <20261202031647.1690622-13-ericcurtin17@gmail.com>
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Ira Weiny <iweiny@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Chris Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Jann Horn <jannh@google.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	linux-mtd@lists.infradead.org,
+	nvdimm@lists.linux.dev,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [RFC PATCH v2 13/13] mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
+Date: Wed,  2 Dec 2026 03:16:34 +0000
+Message-ID: <20261202031647.1690622-14-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -102,196 +151,453 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-SIL24_MAX_SGE is derived from PAGE_SIZE, so with boot-time page size
-selection it is not a compile-time constant and cannot size the sge[]
-arrays in struct sil24_ata_block and struct sil24_atapi_block.
+With arm64 boot-time page size selection, PAGE_SIZE and PAGE_SHIFT are
+not compile-time constants. Convert the mm code that needs a constant,
+using the PAGE_{SIZE,SHIFT}_{MIN,MAX} limits.
 
-Make sge[] a flexible array in both and move SIL24_MAX_SGT and
-SIL24_MAX_SGE out of the enum into macros, since they are no longer
-constant. Add SIL24_*_BLOCK_SIZE macros that compute the block sizes
-with struct_size_t(), and add sil24_cmd_blk() to index the command block
-array, because sizeof(union sil24_cmd_block) is no longer the stride.
-Use SIL24_CMD_BLOCK_SIZE for the block stride in sil24_qc_issue() and
-for the allocation size in sil24_port_start().
+- struct vmap_block: replace the used_map bitmap with a flexible array
+  and size the allocation in new_vmap_block() with struct_size().
+- union swap_header: drop the page-sized "magic" member and locate the
+  signature at SWAP_HEADER_MAGIC, i.e. PAGE_SIZE - 10, using pointer
+  arithmetic. Update MAX_SWAP_BADPAGES, read_swap_header() and mtdswap.
+- BUILD_BUG_ON(), static_assert() and #if checks in memcontrol, mmzone,
+  slub, sparse, leafops and ptep_lockptr() now compare against the
+  appropriate limit. Add PFN_SECTION_SHIFT_MIN and SWP_PFN_BITS_MAX for
+  this. struct page_frag uses PAGE_SIZE_MAX to choose its field widths.
+- stack_guard_gap, fault_around_pages and dirty_bytes_min are defined
+  with DEFINE_GLOBAL_PAGE_SIZE_VAR*() so that they can be initialised
+  at boot.
+- str_dup[] for thp_anon= is a fixed SZ_4K instead of PAGE_SIZE; a
+  valid string fits easily for any page size.
+- kmem_buckets is sized with KMALLOC_SHIFT_HIGH_MAX, and
+  __assume_page_alignment uses PAGE_SIZE_MIN. Add KMALLOC_SHIFT_HIGH_MIN
+  and _MAX, and KMALLOC_MAX_CACHE_SIZE_MIN and _MAX, for this.
+- _kmalloc_noprof() and _kmalloc_node_noprof() keep the compile-time
+  large-versus-cache choice for sizes outside the MIN/MAX cache size
+  range. Constant sizes in between go to __kmalloc_noprof() and
+  __kmalloc_node_noprof(), so the decision is made at run time.
 
-Define sil24_sht with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST() so that its
-sg_tablesize is initialised at boot.
+The ND_MIN_NAMESPACE_SIZE format in nvdimm is changed to %#lx with a
+cast, as it is no longer an int constant.
 
-The link-time check that union sil24_cmd_block is exactly PAGE_SIZE
-cannot work for a run-time value, so replace it with WARN_ON_ONCE()
-checks in sil24_init_one() that fail the probe with -EINVAL.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/ata/sata_sil24.c | 70 ++++++++++++++++++++++++----------------
- 1 file changed, 43 insertions(+), 27 deletions(-)
+ drivers/mtd/mtdswap.c           |  4 ++--
+ drivers/nvdimm/namespace_devs.c |  4 ++--
+ include/linux/leafops.h         |  2 +-
+ include/linux/mm.h              |  2 +-
+ include/linux/mm_types_task.h   |  2 +-
+ include/linux/mmzone.h          |  3 ++-
+ include/linux/slab.h            | 30 ++++++++++++++++++++----------
+ include/linux/swap.h            | 16 +++++++++++-----
+ include/linux/swapops.h         |  4 ++++
+ mm/huge_memory.c                |  4 ++--
+ mm/memcontrol.c                 |  4 ++--
+ mm/memory.c                     |  4 ++--
+ mm/mmap.c                       |  2 +-
+ mm/page-writeback.c             |  2 +-
+ mm/slub.c                       |  2 +-
+ mm/sparse.h                     |  2 +-
+ mm/swapfile.c                   |  2 +-
+ mm/vmalloc.c                    |  6 ++++--
+ 18 files changed, 59 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/ata/sata_sil24.c b/drivers/ata/sata_sil24.c
-index 7acd55b17b18..ec420923d866 100644
---- a/drivers/ata/sata_sil24.c
-+++ b/drivers/ata/sata_sil24.c
-@@ -42,26 +42,25 @@ struct sil24_sge {
- 	__le32	flags;
+diff --git a/drivers/mtd/mtdswap.c b/drivers/mtd/mtdswap.c
+index 92e38ece8931..7b20e49d5a25 100644
+--- a/drivers/mtd/mtdswap.c
++++ b/drivers/mtd/mtdswap.c
+@@ -1063,13 +1063,13 @@ static int mtdswap_auto_header(struct mtdswap_dev *d, char *buf)
+ {
+ 	union swap_header *hd = (union swap_header *)(buf);
+ 
+-	memset(buf, 0, PAGE_SIZE - 10);
++	memset(buf, 0, SWAP_HEADER_MAGIC);
+ 
+ 	hd->info.version = 1;
+ 	hd->info.last_page = d->mbd_dev->size - 1;
+ 	hd->info.nr_badpages = 0;
+ 
+-	memcpy(buf + PAGE_SIZE - 10, "SWAPSPACE2", 10);
++	memcpy(buf + SWAP_HEADER_MAGIC, "SWAPSPACE2", 10);
+ 
+ 	return 0;
+ }
+diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
+index 3aa0a9026efa..10d5ce31eb4f 100644
+--- a/drivers/nvdimm/namespace_devs.c
++++ b/drivers/nvdimm/namespace_devs.c
+@@ -1478,8 +1478,8 @@ struct nd_namespace_common *nvdimm_namespace_common_probe(struct device *dev)
+ 
+ 	size = nvdimm_namespace_capacity(ndns);
+ 	if (size < ND_MIN_NAMESPACE_SIZE) {
+-		dev_dbg(&ndns->dev, "%pa, too small must be at least %#x\n",
+-				&size, ND_MIN_NAMESPACE_SIZE);
++		dev_dbg(&ndns->dev, "%pa, too small must be at least %#lx\n",
++				&size, (unsigned long)ND_MIN_NAMESPACE_SIZE);
+ 		return ERR_PTR(-ENODEV);
+ 	}
+ 
+diff --git a/include/linux/leafops.h b/include/linux/leafops.h
+index 4c1476ae3234..414da42ffc4c 100644
+--- a/include/linux/leafops.h
++++ b/include/linux/leafops.h
+@@ -355,7 +355,7 @@ static inline pte_marker softleaf_to_marker(softleaf_t entry)
+ static inline bool softleaf_has_pfn(softleaf_t entry)
+ {
+ 	/* Make sure the swp offset can always store the needed fields. */
+-	BUILD_BUG_ON(SWP_TYPE_SHIFT < SWP_PFN_BITS);
++	BUILD_BUG_ON(SWP_TYPE_SHIFT < SWP_PFN_BITS_MAX);
+ 
+ 	if (softleaf_is_migration(entry))
+ 		return true;
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 14a35440c806..caca5fcff031 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -4070,7 +4070,7 @@ static inline spinlock_t *pte_lockptr(struct mm_struct *mm, pmd_t *pmd)
+ static inline spinlock_t *ptep_lockptr(struct mm_struct *mm, pte_t *pte)
+ {
+ 	BUILD_BUG_ON(IS_ENABLED(CONFIG_HIGHPTE));
+-	BUILD_BUG_ON(MAX_PTRS_PER_PTE * sizeof(pte_t) > PAGE_SIZE);
++	BUILD_BUG_ON(MAX_PTRS_PER_PTE * sizeof(pte_t) > PAGE_SIZE_MAX);
+ 	return ptlock_ptr(virt_to_ptdesc(pte));
+ }
+ 
+diff --git a/include/linux/mm_types_task.h b/include/linux/mm_types_task.h
+index 2f760f472e19..2fe24a31e24d 100644
+--- a/include/linux/mm_types_task.h
++++ b/include/linux/mm_types_task.h
+@@ -35,7 +35,7 @@ struct page;
+ 
+ struct page_frag {
+ 	struct page *page;
+-#if (BITS_PER_LONG > 32) || (PAGE_SIZE >= 65536)
++#if (BITS_PER_LONG > 32) || (PAGE_SIZE_MAX >= 65536)
+ 	__u32 offset;
+ 	__u32 size;
+ #else
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 72ffb2959c4f..bf317cc1a83a 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -1990,6 +1990,7 @@ static inline bool movable_only_nodes(nodemask_t *nodes)
+  */
+ #define PA_SECTION_SHIFT	(SECTION_SIZE_BITS)
+ #define PFN_SECTION_SHIFT	(SECTION_SIZE_BITS - PAGE_SHIFT)
++#define PFN_SECTION_SHIFT_MIN	(SECTION_SIZE_BITS - PAGE_SHIFT_MAX)
+ 
+ #define NR_MEM_SECTIONS		(1UL << SECTIONS_SHIFT)
+ 
+@@ -1999,7 +2000,7 @@ static inline bool movable_only_nodes(nodemask_t *nodes)
+ #define SECTION_BLOCKFLAGS_BITS \
+ 	((1UL << (PFN_SECTION_SHIFT - pageblock_order)) * NR_PAGEBLOCK_BITS)
+ 
+-#if (MAX_PAGE_ORDER + PAGE_SHIFT) > SECTION_SIZE_BITS
++#if (MAX_PAGE_ORDER + PAGE_SHIFT_MAX) > SECTION_SIZE_BITS
+ #error Allocator MAX_PAGE_ORDER exceeds SECTION_SIZE
+ #endif
+ 
+diff --git a/include/linux/slab.h b/include/linux/slab.h
+index cda126def67a..8078eb3eb0f5 100644
+--- a/include/linux/slab.h
++++ b/include/linux/slab.h
+@@ -653,7 +653,7 @@ static inline unsigned int arch_slab_minalign(void)
+  */
+ #define __assume_kmalloc_alignment __assume_aligned(ARCH_KMALLOC_MINALIGN)
+ #define __assume_slab_alignment __assume_aligned(ARCH_SLAB_MINALIGN)
+-#define __assume_page_alignment __assume_aligned(PAGE_SIZE)
++#define __assume_page_alignment __assume_aligned(PAGE_SIZE_MIN)
+ 
+ /*
+  * Kmalloc array related definitions
+@@ -664,6 +664,8 @@ static inline unsigned int arch_slab_minalign(void)
+  * (PAGE_SIZE*2).  Larger requests are passed to the page allocator.
+  */
+ #define KMALLOC_SHIFT_HIGH	(PAGE_SHIFT + 1)
++#define KMALLOC_SHIFT_HIGH_MIN	(PAGE_SHIFT_MIN + 1)
++#define KMALLOC_SHIFT_HIGH_MAX	(PAGE_SHIFT_MAX + 1)
+ #define KMALLOC_SHIFT_MAX	(MAX_PAGE_ORDER + PAGE_SHIFT)
+ #ifndef KMALLOC_SHIFT_LOW
+ #define KMALLOC_SHIFT_LOW	3
+@@ -671,8 +673,12 @@ static inline unsigned int arch_slab_minalign(void)
+ 
+ /* Maximum allocatable size */
+ #define KMALLOC_MAX_SIZE	(1UL << KMALLOC_SHIFT_MAX)
+-/* Maximum size for which we actually use a slab cache */
++/* Maximum size for which we actually use slab cache (may not be const) */
+ #define KMALLOC_MAX_CACHE_SIZE	(1UL << KMALLOC_SHIFT_HIGH)
++/* Smallest maximum size for which we actually use slab cache (always const) */
++#define KMALLOC_MAX_CACHE_SIZE_MIN	(1UL << KMALLOC_SHIFT_HIGH_MIN)
++/* Largest maximum size for which we actually use slab cache (always const) */
++#define KMALLOC_MAX_CACHE_SIZE_MAX	(1UL << KMALLOC_SHIFT_HIGH_MAX)
+ /* Maximum order allocatable via the slab allocator */
+ #define KMALLOC_MAX_ORDER	(KMALLOC_SHIFT_MAX - PAGE_SHIFT)
+ 
+@@ -738,7 +744,7 @@ enum kmalloc_cache_type {
+ 	NR_KMALLOC_TYPES
  };
  
-+/*
-+ * sil24 fetches in chunks of 64bytes.  The first block
-+ * contains the PRB and two SGEs.  From the second block, it's
-+ * consisted of four SGEs and called SGT.  Calculate the
-+ * number of SGTs that fit into one page.
-+ */
-+#define SIL24_PRB_SZ	(sizeof(struct sil24_prb) + 2 * sizeof(struct sil24_sge))
-+#define SIL24_MAX_SGT	((PAGE_SIZE - SIL24_PRB_SZ) / (4 * sizeof(struct sil24_sge)))
-+
-+/*
-+ * This will give us one unused SGEs for ATA.  This extra SGE
-+ * will be used to store CDB for ATAPI devices.
-+ */
-+#define SIL24_MAX_SGE	(4 * SIL24_MAX_SGT + 1)
+-typedef struct kmem_cache * kmem_buckets[KMALLOC_SHIFT_HIGH + 1];
++typedef struct kmem_cache * kmem_buckets[KMALLOC_SHIFT_HIGH_MAX + 1];
+ 
+ extern kmem_buckets kmalloc_caches[NR_KMALLOC_TYPES];
+ 
+@@ -836,7 +842,7 @@ static __always_inline unsigned int __kmalloc_index(size_t size,
+ 	/* Will never be reached. Needed because the compiler may complain */
+ 	return -1;
+ }
+-static_assert(PAGE_SHIFT <= 20);
++static_assert(PAGE_SHIFT_MAX <= 20);
+ #define kmalloc_index(s) __kmalloc_index(s, true)
+ 
+ #include <linux/alloc_tag.h>
+@@ -984,13 +990,15 @@ static __always_inline __alloc_size(1) void *_kmalloc_noprof(size_t size, gfp_t
+ 	if (__builtin_constant_p(size) && size) {
+ 		unsigned int index;
+ 
+-		if (size > KMALLOC_MAX_CACHE_SIZE)
++		if (size > KMALLOC_MAX_CACHE_SIZE_MAX)
+ 			return __kmalloc_large_noprof(size, flags);
+ 
+-		index = kmalloc_index(size);
+-		return __kmalloc_cache_noprof(
++		if (size <= KMALLOC_MAX_CACHE_SIZE_MIN) {
++			index = kmalloc_index(size);
++			return __kmalloc_cache_noprof(
+ 				kmalloc_caches[kmalloc_type(flags, token)][index],
+ 				flags, size);
++		}
+ 	}
+ 	return __kmalloc_noprof(PASS_TOKEN_PARAMS(size, token), flags);
+ }
+@@ -1189,13 +1197,15 @@ static __always_inline __alloc_size(1) void *_kmalloc_node_noprof(size_t size, g
+ 	if (__builtin_constant_p(size) && size) {
+ 		unsigned int index;
+ 
+-		if (size > KMALLOC_MAX_CACHE_SIZE)
++		if (size > KMALLOC_MAX_CACHE_SIZE_MAX)
+ 			return __kmalloc_large_node_noprof(size, flags, node);
+ 
+-		index = kmalloc_index(size);
+-		return __kmalloc_cache_node_noprof(
++		if (size <= KMALLOC_MAX_CACHE_SIZE_MIN) {
++			index = kmalloc_index(size);
++			return __kmalloc_cache_node_noprof(
+ 				kmalloc_caches[kmalloc_type(flags, token)][index],
+ 				flags, node, size);
++		}
+ 	}
+ 	return __kmalloc_node_noprof(PASS_KMALLOC_PARAMS(size, NULL, token), flags, node);
+ }
+diff --git a/include/linux/swap.h b/include/linux/swap.h
+index 4f686709d71f..4d6f00c2b7ac 100644
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -117,10 +117,16 @@
+  * bootbits...
+  */
+ union swap_header {
+-	struct {
+-		char reserved[PAGE_SIZE - 10];
+-		char magic[10];			/* SWAP-SPACE or SWAPSPACE2 */
+-	} magic;
++	/*
++	 * Exists conceptually, but since PAGE_SIZE may not be known at compile
++	 * time, we must access through pointer arithmetic at run time.
++	 *
++	 * struct {
++	 * 	char reserved[PAGE_SIZE - 10];
++	 * 	char magic[10];			   SWAP-SPACE or SWAPSPACE2
++	 * } magic;
++	 */
++#define SWAP_HEADER_MAGIC	(PAGE_SIZE - 10)
+ 	struct {
+ 		char		bootbits[1024];	/* Space for disklabel etc. */
+ 		__u32		version;
+@@ -185,7 +191,7 @@ struct swap_extent {
+  * Max bad pages in the new format..
+  */
+ #define MAX_SWAP_BADPAGES \
+-	((offsetof(union swap_header, magic.magic) - \
++	((SWAP_HEADER_MAGIC - \
+ 	  offsetof(union swap_header, info.badpages)) / sizeof(int))
  
  enum {
- 	SIL24_HOST_BAR		= 0,
- 	SIL24_PORT_BAR		= 2,
+diff --git a/include/linux/swapops.h b/include/linux/swapops.h
+index 603f9e3f909c..a5cdb7baa830 100644
+--- a/include/linux/swapops.h
++++ b/include/linux/swapops.h
+@@ -35,10 +35,14 @@
+  */
+ #ifdef MAX_PHYSMEM_BITS
+ #define SWP_PFN_BITS		(MAX_PHYSMEM_BITS - PAGE_SHIFT)
++#define SWP_PFN_BITS_MAX	(MAX_PHYSMEM_BITS - PAGE_SHIFT_MIN)
+ #else  /* MAX_PHYSMEM_BITS */
+ #define SWP_PFN_BITS		min_t(int, \
+ 				      sizeof(phys_addr_t) * 8 - PAGE_SHIFT, \
+ 				      SWP_TYPE_SHIFT)
++#define SWP_PFN_BITS_MAX	min_t(int, \
++				      sizeof(phys_addr_t) * 8 - PAGE_SHIFT_MIN, \
++				      SWP_TYPE_SHIFT)
+ #endif	/* MAX_PHYSMEM_BITS */
+ #define SWP_PFN_MASK		(BIT(SWP_PFN_BITS) - 1)
  
--	/* sil24 fetches in chunks of 64bytes.  The first block
--	 * contains the PRB and two SGEs.  From the second block, it's
--	 * consisted of four SGEs and called SGT.  Calculate the
--	 * number of SGTs that fit into one page.
--	 */
--	SIL24_PRB_SZ		= sizeof(struct sil24_prb)
--				  + 2 * sizeof(struct sil24_sge),
--	SIL24_MAX_SGT		= (PAGE_SIZE - SIL24_PRB_SZ)
--				  / (4 * sizeof(struct sil24_sge)),
--
--	/* This will give us one unused SGEs for ATA.  This extra SGE
--	 * will be used to store CDB for ATAPI devices.
--	 */
--	SIL24_MAX_SGE		= 4 * SIL24_MAX_SGT + 1,
--
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index d065b26a94df..5d60c15af51f 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -1169,7 +1169,7 @@ static int __init setup_transparent_hugepage(char *str)
+ }
+ __setup("transparent_hugepage=", setup_transparent_hugepage);
+ 
+-static char str_dup[PAGE_SIZE] __initdata;
++static char str_dup[SZ_4K] __initdata;
+ static int __init setup_thp_anon(char *str)
+ {
+ 	char *token, *range, *policy, *subtoken;
+@@ -1178,7 +1178,7 @@ static int __init setup_thp_anon(char *str)
+ 	int start, end, nr;
+ 	char *p;
+ 
+-	if (!str || strlen(str) + 1 > PAGE_SIZE)
++	if (!str || strlen(str) + 1 > SZ_4K)
+ 		goto err;
+ 	strscpy(str_dup, str);
+ 
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index afbb638e7e1c..7dd9405ea50e 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -2115,7 +2115,7 @@ struct obj_stock_pcp {
+ 	int16_t node_id;
+ 	int16_t nr_slab_reclaimable_b;
+ 	int16_t nr_slab_unreclaimable_b;
+-#if PAGE_SHIFT > 16
++#if PAGE_SHIFT_MAX > 16
  	/*
- 	 * Global controller registers (128 bytes @ BAR0)
+ 	 * On rare archs with 256KiB base page size (hexagon and powerpc 44x)
+ 	 * keep nr_bytes to unsigned int as uint16_t cannot represent the full
+@@ -5973,7 +5973,7 @@ int __init mem_cgroup_init(void)
+ 	 * to work fine, we should make sure that the overfill threshold can't
+ 	 * exceed S32_MAX / PAGE_SIZE.
  	 */
-@@ -244,13 +243,13 @@ enum {
+-	BUILD_BUG_ON(MEMCG_CHARGE_BATCH > S32_MAX / PAGE_SIZE);
++	BUILD_BUG_ON(MEMCG_CHARGE_BATCH > S32_MAX / PAGE_SIZE_MAX);
  
- struct sil24_ata_block {
- 	struct sil24_prb prb;
--	struct sil24_sge sge[SIL24_MAX_SGE];
-+	struct sil24_sge sge[];
- };
+ 	memcg_struct_check();
  
- struct sil24_atapi_block {
- 	struct sil24_prb prb;
- 	u8 cdb[16];
--	struct sil24_sge sge[SIL24_MAX_SGE];
-+	struct sil24_sge sge[];
- };
+diff --git a/mm/memory.c b/mm/memory.c
+index 05d350efc84b..9c149ba3b492 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -6015,8 +6015,8 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+ 	return ret;
+ }
  
- union sil24_cmd_block {
-@@ -258,6 +257,10 @@ union sil24_cmd_block {
- 	struct sil24_atapi_block atapi;
- };
+-static unsigned long fault_around_pages __read_mostly =
+-	65536 >> PAGE_SHIFT;
++static DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR(unsigned long, fault_around_pages,
++					__read_mostly, 65536 >> PAGE_SHIFT);
  
-+#define SIL24_ATA_BLOCK_SIZE	struct_size_t(struct sil24_ata_block, sge, SIL24_MAX_SGE)
-+#define SIL24_ATAPI_BLOCK_SIZE	struct_size_t(struct sil24_atapi_block, sge, SIL24_MAX_SGE)
-+#define SIL24_CMD_BLOCK_SIZE	max(SIL24_ATA_BLOCK_SIZE, SIL24_ATAPI_BLOCK_SIZE)
-+
- static const struct sil24_cerr_info {
- 	unsigned int err_mask, action;
- 	const char *desc;
-@@ -322,6 +325,13 @@ struct sil24_port_priv {
- 	int do_port_rst;
- };
+ #ifdef CONFIG_DEBUG_FS
+ static int fault_around_bytes_get(void *data, u64 *val)
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 7618e72766a5..39663beeb2b1 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -952,7 +952,7 @@ find_vma_prev(struct mm_struct *mm, unsigned long addr,
+ }
  
-+/* sizeof(union sil24_cmd_block) is not the stride between blocks */
-+static inline union sil24_cmd_block *
-+sil24_cmd_blk(struct sil24_port_priv *pp, unsigned int tag)
-+{
-+	return (void *)((u8 *)pp->cmd_block + tag * SIL24_CMD_BLOCK_SIZE);
-+}
-+
- static void sil24_dev_config(struct ata_device *dev);
- static int sil24_scr_read(struct ata_link *link, unsigned sc_reg, u32 *val);
- static int sil24_scr_write(struct ata_link *link, unsigned sc_reg, u32 val);
-@@ -372,7 +382,7 @@ static struct pci_driver sil24_pci_driver = {
- #endif
- };
+ /* enforced gap between the expanding stack and other mappings. */
+-unsigned long stack_guard_gap = 256UL<<PAGE_SHIFT;
++DEFINE_GLOBAL_PAGE_SIZE_VAR(unsigned long, stack_guard_gap, 256UL<<PAGE_SHIFT);
  
--static const struct scsi_host_template sil24_sht = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct scsi_host_template, sil24_sht, {
- 	__ATA_BASE_SHT(DRV_NAME),
- 	.can_queue		= SIL24_MAX_CMDS,
- 	.sg_tablesize		= SIL24_MAX_SGE,
-@@ -380,7 +390,7 @@ static const struct scsi_host_template sil24_sht = {
- 	.sdev_groups		= ata_ncq_sdev_groups,
- 	.change_queue_depth	= ata_scsi_change_queue_depth,
- 	.sdev_configure		= ata_scsi_sdev_configure
--};
-+});
- 
- static struct ata_port_operations sil24_ops = {
- 	.inherits		= &sata_pmp_port_ops,
-@@ -599,7 +609,7 @@ static int sil24_exec_polled_cmd(struct ata_port *ap, int pmp,
+ static int __init cmdline_parse_stack_guard_gap(char *p)
  {
- 	void __iomem *port = sil24_port_base(ap);
- 	struct sil24_port_priv *pp = ap->private_data;
--	struct sil24_prb *prb = &pp->cmd_block[0].ata.prb;
-+	struct sil24_prb *prb = &sil24_cmd_blk(pp, 0)->ata.prb;
- 	dma_addr_t paddr = pp->cmd_block_dma;
- 	u32 irq_enabled, irq_mask, irq_stat;
- 	int rc;
-@@ -841,7 +851,7 @@ static enum ata_completion_errors sil24_qc_prep(struct ata_queued_cmd *qc)
- 	struct sil24_sge *sge;
- 	u16 ctrl = 0;
+diff --git a/mm/page-writeback.c b/mm/page-writeback.c
+index 0694ec4098f6..562b26710b9c 100644
+--- a/mm/page-writeback.c
++++ b/mm/page-writeback.c
+@@ -2228,7 +2228,7 @@ static int laptop_mode_handler(const struct ctl_table *table, int write,
+ }
  
--	cb = &pp->cmd_block[sil24_tag(qc->hw_tag)];
-+	cb = sil24_cmd_blk(pp, sil24_tag(qc->hw_tag));
+ /* this is needed for the proc_doulongvec_minmax of vm_dirty_bytes */
+-static const unsigned long dirty_bytes_min = 2 * PAGE_SIZE;
++static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(unsigned long, dirty_bytes_min, 2 * PAGE_SIZE);
  
- 	if (!ata_is_atapi(qc->tf.protocol)) {
- 		prb = &cb->ata.prb;
-@@ -889,7 +899,7 @@ static unsigned int sil24_qc_issue(struct ata_queued_cmd *qc)
- 	dma_addr_t paddr;
- 	void __iomem *activate;
+ static const struct ctl_table vm_page_writeback_sysctls[] = {
+ 	{
+diff --git a/mm/slub.c b/mm/slub.c
+index 5c33d1247060..0ab0532b9255 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -7821,7 +7821,7 @@ init_kmem_cache_node(struct kmem_cache_node *n)
+ static inline int alloc_kmem_cache_stats(struct kmem_cache *s)
+ {
+ 	BUILD_BUG_ON(PERCPU_DYNAMIC_EARLY_SIZE <
+-			NR_KMALLOC_TYPES * KMALLOC_SHIFT_HIGH *
++			NR_KMALLOC_TYPES * KMALLOC_SHIFT_HIGH_MAX *
+ 			sizeof(struct kmem_cache_stats));
  
--	paddr = pp->cmd_block_dma + tag * sizeof(*pp->cmd_block);
-+	paddr = pp->cmd_block_dma + tag * SIL24_CMD_BLOCK_SIZE;
- 	activate = port + PORT_CMD_ACTIVATE + tag * 8;
+ 	s->cpu_stats = alloc_percpu(struct kmem_cache_stats);
+diff --git a/mm/sparse.h b/mm/sparse.h
+index fdbc4cacf91d..ff243ea4d71c 100644
+--- a/mm/sparse.h
++++ b/mm/sparse.h
+@@ -25,7 +25,7 @@ static inline void sparse_init_one_section(struct mem_section *ms,
+ {
+ 	unsigned long coded_mem_map;
+ 
+-	BUILD_BUG_ON(SECTION_MAP_LAST_BIT > PFN_SECTION_SHIFT);
++	BUILD_BUG_ON(SECTION_MAP_LAST_BIT > PFN_SECTION_SHIFT_MIN);
+ 	VM_WARN_ON_ONCE(section_nr > __highest_used_section_nr);
  
  	/*
-@@ -1196,7 +1206,7 @@ static int sil24_port_start(struct ata_port *ap)
- 	struct device *dev = ap->host->dev;
- 	struct sil24_port_priv *pp;
- 	union sil24_cmd_block *cb;
--	size_t cb_size = sizeof(*cb) * SIL24_MAX_CMDS;
-+	size_t cb_size = SIL24_CMD_BLOCK_SIZE * SIL24_MAX_CMDS;
- 	dma_addr_t cb_dma;
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 226230dda0aa..b46867a0c294 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -3639,7 +3639,7 @@ static unsigned long read_swap_header(struct swap_info_struct *si,
+ 	unsigned long swapfilepages;
+ 	unsigned long last_page;
  
- 	pp = devm_kzalloc_obj(dev, *pp);
-@@ -1261,7 +1271,6 @@ static void sil24_init_controller(struct ata_host *host)
+-	if (memcmp("SWAPSPACE2", swap_header->magic.magic, 10)) {
++	if (memcmp("SWAPSPACE2", (char *)swap_header + SWAP_HEADER_MAGIC, 10)) {
+ 		pr_err("Unable to find swap-space signature\n");
+ 		return 0;
+ 	}
+diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+index a4c22c569b1d..79985cfdf884 100644
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -2655,12 +2655,12 @@ struct vmap_block {
+ 	spinlock_t lock;
+ 	struct vmap_area *va;
+ 	unsigned long free, dirty;
+-	DECLARE_BITMAP(used_map, VMAP_BBMAP_BITS);
+ 	unsigned long dirty_min, dirty_max; /*< dirty range */
+ 	struct list_head free_list;
+ 	struct rcu_head rcu_head;
+ 	struct list_head purge;
+ 	unsigned int cpu;
++	unsigned long used_map[];
+ };
  
- static int sil24_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- {
--	extern int __MARKER__sil24_cmd_block_is_sized_wrongly;
- 	struct ata_port_info pi = sil24_port_info[ent->driver_data];
- 	const struct ata_port_info *ppi[] = { &pi, NULL };
- 	void __iomem * const *iomap;
-@@ -1269,9 +1278,16 @@ static int sil24_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	int rc;
- 	u32 tmp;
+ /* Queue of free and dirty vmap blocks, for allocation and flushing purposes */
+@@ -2758,10 +2758,12 @@ static void *new_vmap_block(unsigned int order, gfp_t gfp_mask)
+ 	unsigned long vb_idx;
+ 	int node, err;
+ 	void *vaddr;
++	size_t size;
  
--	/* cause link error if sil24_cmd_block is sized wrongly */
--	if (sizeof(union sil24_cmd_block) != PAGE_SIZE)
--		__MARKER__sil24_cmd_block_is_sized_wrongly = 1;
-+	/*
-+	 * union sil24_cmd_block must be PAGE_SIZE once taking into account the
-+	 * 'sge' flexible array members in struct sil24_atapi_block and struct
-+	 * sil24_ata_block.
-+	 */
-+	if (WARN_ON_ONCE(SIL24_ATAPI_BLOCK_SIZE != PAGE_SIZE))
-+		return -EINVAL;
-+	if (WARN_ON_ONCE(SIL24_ATA_BLOCK_SIZE !=
-+			 PAGE_SIZE - sizeof_field(struct sil24_atapi_block, cdb)))
-+		return -EINVAL;
+ 	node = numa_node_id();
  
- 	ata_print_version_once(&pdev->dev, DRV_VERSION);
+-	vb = kmalloc_node(sizeof(struct vmap_block), gfp_mask, node);
++	size = struct_size(vb, used_map, BITS_TO_LONGS(VMAP_BBMAP_BITS));
++	vb = kmalloc_node(size, gfp_mask, node);
+ 	if (unlikely(!vb))
+ 		return ERR_PTR(-ENOMEM);
  
