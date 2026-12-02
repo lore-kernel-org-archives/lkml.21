@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208325;
-	b=J2aLSzPUwi53F7lMbU6OyXOj1QhPc8GGPkky6D+WLwtK24ZcXve1049qQXIr1XYugr4+
-	 syRTsGWcBcOD/hAlLgntaFa3L/zh8sXDFW8+jUVUpFDJCXdSHsW08d1kjLX6AYvHimWZt
-	 wCtHyPTPV9v5ZdvwzHm4ehZuavlSv2Dp575pnoyNaw7rb/5U39VywluC4l3KJ9rN3V7UR
-	 VBJLjQlejE3ONlp8No48PtzUmDE898ehRY8EECKiFLZsuKnYSiV/FrrGi38QHGCASwm9D
-	 pv7mxkXms+HmXwtKG8v7onCWHy3Q1QJlCrI1FzgqNZHrvvTLx6dbX4TRbV+LRxcKhJQ==
+	t=1796208335;
+	b=wyGzqi3ggPSLvMz41AtFU/h9IqyUUSOw4yVnHw47Jgjo1hCCVOFatoty7DY4FglmHYdp
+	 zzAkR/Fc3Y9NkXWa4QX3mDtiL01YW/TjtE7PaeCR8+U98PiHnR3aNuk0dJsuPJLid5HQq
+	 Ze0rtu1SzaV20L9Md7qaY7rs9lVWFwlB5dd+ijAfCIdeRa2yRHPQKHYqVFdNt1PF6M+bQ
+	 UVjTWbNE0gOVJxVL71jqn3CgP0uQNkbk5D+fDxST0HfYVWbpUZFxY2N+GHhzC3OXKG+1P
+	 hy7bE5vBQdsOKSuHovdRolphEHyM525AtLuTirhnV9LspS6FeXfiXJWAloIkHvPY9Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208325;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:In-Reply-To:
-	 X-Lms-Return-Path:Subject:Date:Message-Id:Mime-Version:X-Mailer:To:Cc:
-	 X-Original-From:From:References:Content-Type;
-	bh=DWOJGaxC5tFqC2M2LKym/MfLY/YDhSId0B1QKjGjIXk=;
-	b=Eh+WVjCeRyux+oBkB4FXmM/i4zlhmjPWPSX69gjQxShJxB5wGh0jEG1fNM/mF4hG31r4
-	 veqzlD8d/RtXf5ho4NPZirrUDiIHGF86qeKalqy4kSJX9NqKLhB0wCN5Z2CYBGOLEb4oI
-	 CgDmFleNIqqtpUvDNi6fTgXuUYsy5dLHoUXoVqTt6SkteF5g8jmBD1Q+DK2neePqb+Q+m
-	 7HZB+YKbFSfZP3HdAemwdmsWLUrBuaI0654B+3jAyFhdXAzbESYhepPq8JQFV3Z/mIWeL
-	 tw2VulFS+wpDhxy1CPWtG1bEKzQwNPRVt8O0FGf8iNesGbKTPWQulfMI+kfNA9cocAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208335;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=VK9Zhz/yY6xA9njWvzK36dOpX1C5rpT95gPLzgvrVco=;
+	b=4o1oM3UnXbzXBlnmg/emBbGHLTkr5Wj6MlZIdTfene9LsR/sOiZxUbmTCIgW2SCnJIDx
+	 1Qebh0aqM2jUxSqEwreOlVWXq8j0R96xIm/WxN61XhH7eMtCRnvq4aB7ycVwuQJad5+rP
+	 FX9ca2k58Ce+p7YY0Whza7v8J1QUBT+ji0FsjMYZTOPZIdZDmaWIdjtV2Z3szxFO0eyLQ
+	 XSoYmSZ8qn4Np2aDnoJgtoeUH6/oXUMH53evSVTqRxsaAKIypKzJAJZEf/mqqdd1kOJ13
+	 fwwYHOnLH3YVKOqJDv3+F80SYByYNGj6fxMJZw/WXDJ5RflcSh+pxHQE64wI5kD7gMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=k1HAoDQ9;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWQHpRjw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA14F606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA14F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1840D606A33F;
+	Wed,  2 Dec 2026 10:45:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=k1HAoDQ9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796208313; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=DWOJGaxC5tFqC2M2LKym/MfLY/YDhSId0B1QKjGjIXk=;
- b=k1HAoDQ9Wcs/c2BgnAM2XxWJ4woisBFe+P0/mJJ4Ne7T1zyjRktSzv9CDyq5UWwpX/awMh
- XfDK6XH6FR1aiEpFis7gnNDwVDYYju4FPwIhCZzFHfJ9lAoPFruYMImJRGkOnhRdncCbpv
- 8NC/tqlcGaECc5ZfHpqRx8EtM7ptBQeF6eJpD5AlirxR9lzL+mhIUXmTYCXqCm8nKk7p3b
- rM1pc7L+oYeWptA9EkXR3+Sx1rDI3hARbr0qGAum2JDEac57n4Mg9ypES49roT1ZI/ox1e
- YN3Cwb0WAsv3i9ikdFIxZkGTW2RRcx0S2YueJG2Pa6y5ApCN1z3J0fpBNkY+jw==
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <cover.1796202058.git.zhouchuyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b0ff6b8+6e2ae7+vger.kernel.org+zhouchuyi@bytedance.com>
-Subject: [PATCH 2/2] cgroup/cpuset: Separate v1 and v2 sibling exclusivity checks
-Date: Wed,  2 Dec 2026 18:44:21 +0800
-Message-Id: <11f097daefc2fbc3ca364066d4c344fc75391d69.1796202058.git.zhouchuyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWQHpRjw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9B61F00924;
+	Wed,  2 Dec 2026 10:45:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796208334;
+	bh=VK9Zhz/yY6xA9njWvzK36dOpX1C5rpT95gPLzgvrVco=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RWQHpRjwWbTtG6aFBHex8Czi1L22cGpncDDDfNR9FHZ98TdUg4oPtTXEfBW0Rl3fY
+	 8JKlL09m6VOaqGGT3U/NCpRSisEGevMDCEegwZScuF2Vn/Mu02e2N7ut9Qno214y+l
+	 ZUEiyyuFhcEXyQa2RkGM4SWoYsIGSeSjeLEKFfpC7UlDHyaTMJLNTaVuL/LSEv6cqg
+	 qwygi6VjcQPMnHqT7wn7rHjisseqVxEJ8CIj72hMRxEX8djHFvZ2J4+ZRfOPlnRVbf
+	 ZtmZcOQL+G37j6+JFXrr0KNRGe2a3xxkW1UbtrARvR7g8gtGucbaf11Q1/YQLBSYtb
+	 MsOdO6YyvV7tw==
+Message-ID: <ee0e81e9-6a23-4641-a024-4609ca56c45e@kernel.org>
+Date: Wed, 2 Dec 2026 11:45:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,239 +50,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.20.1
-To: <longman@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>, 
-	<mkoutny@suse.com>, <ridong.chen@linux.dev>
-Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
-X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
-From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
-References: <cover.1796202058.git.zhouchuyi@bytedance.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/6] w1: ds28e04: Always allocate family data to avoid
+ NULL dereference
+To: Lee Jones <lee@kernel.org>, Markus Franke <franke.m@sebakmt.com>,
+ franm@hrz.tu-chemnitz.de, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <cover.1796204137.git.lee@kernel.org>
+ <3e5017163c7ead0b39fb65a1245583bf62aa7c8a.1796204137.git.lee@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <3e5017163c7ead0b39fb65a1245583bf62aa7c8a.1796204137.git.lee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-validate_change() selects the CPU exclusivity rules for each sibling
-and checks memory exclusivity on both hierarchies. On v1, exclusivity
-depends on flags and the allowed CPU and memory masks. On v2, the
-proposed exclusive CPU mask must be disjoint from each sibling's
-exclusive CPU mask. If the proposed mask changes, it must also leave at
-least one allowed CPU for each sibling with a nonempty allowed CPU mask.
+On 02/12/2026 10:36, Lee Jones wrote:
+> w1_f1C_add_slave() only allocates sl->family_data when
+> w1_enable_crccheck is enabled at attach time.  Because
+> w1_enable_crccheck can be toggled at runtime through the crccheck sysfs
+> attribute, enabling it after a slave has attached causes subsequent
+> EEPROM reads and writes to dereference a NULL sl->family_data pointer.
+> Conversely, writing while crccheck is disabled skips invalidating
+> f1C->validcrc, leaving stale cached pages if crccheck is later
+> re-enabled.
+> 
+> Unconditionally allocate sl->family_data in w1_f1C_add_slave() and
+> always invalidate the page CRC cache entry in w1_f1C_write().
+> 
+> Fixes: fbf7f7b4e2ae ("w1: Add 1-wire slave device driver for DS28E04-100")
+> Closes: https://sashiko.dev/#/bug/linux-2eaa9a0e-9abb-4060-9da4-7d85a0bb8f0a
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Select the hierarchy once before walking the siblings. Move the v1
-CPU and memory checks into cpuset-v1.c and keep the v2 CPU checks
-together in cpuset.c. Use cpuset_v2() so v1 mounts with the
-cpuset_v2_mode option retain their v1 exclusivity rules.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Suggested-by: Ridong Chen <ridong.chen@linux.dev>
-Link: https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
-Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
----
- kernel/cgroup/cpuset-internal.h |  6 +--
- kernel/cgroup/cpuset-v1.c       | 36 +++++++++-----
- kernel/cgroup/cpuset.c          | 88 +++++++++++++--------------------
- 3 files changed, 62 insertions(+), 68 deletions(-)
-
-diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
-index b1c8f8fc2edf..84a67bfeae5b 100644
---- a/kernel/cgroup/cpuset-internal.h
-+++ b/kernel/cgroup/cpuset-internal.h
-@@ -322,7 +322,7 @@ void cpuset1_hotplug_update_tasks(struct cpuset *cs,
- 			    struct cpumask *new_cpus, nodemask_t *new_mems,
- 			    bool cpus_updated, bool mems_updated);
- int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial);
--bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2);
-+bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial);
- void cpuset1_init(struct cpuset *cs);
- void cpuset1_online_css(struct cgroup_subsys_state *css);
- int cpuset1_generate_sched_domains(cpumask_var_t **domains,
-@@ -337,8 +337,8 @@ static inline void cpuset1_hotplug_update_tasks(struct cpuset *cs,
- 			    bool cpus_updated, bool mems_updated) {}
- static inline int cpuset1_validate_change(struct cpuset *cur,
- 				struct cpuset *trial) { return 0; }
--static inline bool cpuset1_cpus_excl_conflict(struct cpuset *cs1,
--					struct cpuset *cs2) { return false; }
-+static inline bool cpuset1_siblings_excl_conflict(struct cpuset *cur,
-+						  struct cpuset *trial) { return false; }
- static inline void cpuset1_init(struct cpuset *cs) {}
- static inline void cpuset1_online_css(struct cgroup_subsys_state *css) {}
- static inline int cpuset1_generate_sched_domains(cpumask_var_t **domains,
-diff --git a/kernel/cgroup/cpuset-v1.c b/kernel/cgroup/cpuset-v1.c
-index e64bbf181faf..babea80f3927 100644
---- a/kernel/cgroup/cpuset-v1.c
-+++ b/kernel/cgroup/cpuset-v1.c
-@@ -382,21 +382,35 @@ int cpuset1_validate_change(struct cpuset *cur, struct cpuset *trial)
- 	return ret;
- }
- 
--/*
-- * cpuset1_cpus_excl_conflict() - Check if two cpusets have exclusive CPU conflicts
-- *                                to legacy (v1)
-- * @cs1: first cpuset to check
-- * @cs2: second cpuset to check
-+/**
-+ * cpuset1_siblings_excl_conflict - Check v1 sibling CPU and memory exclusivity
-+ * @cur:	Cpuset being updated, which must have a parent
-+ * @trial:	Copy of @cur with the proposed changes
-  *
-- * Returns: true if CPU exclusivity conflict exists, false otherwise
-+ * If either cpuset is CPU-exclusive, their allowed CPU masks must be
-+ * disjoint. If either is memory-exclusive, their allowed memory nodes
-+ * must be disjoint.
-  *
-- * If either cpuset is CPU exclusive, their allowed CPUs cannot intersect.
-+ * Context: Caller holds cpuset_mutex and rcu_read_lock().
-+ * Return: %true if @trial conflicts with an online sibling, %false otherwise.
-  */
--bool cpuset1_cpus_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
-+bool cpuset1_siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
- {
--	if (is_cpu_exclusive(cs1) || is_cpu_exclusive(cs2))
--		return cpumask_intersects(cs1->cpus_allowed,
--					  cs2->cpus_allowed);
-+	struct cgroup_subsys_state *css;
-+	struct cpuset *sibling;
-+
-+	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
-+		if (sibling == cur)
-+			continue;
-+
-+		if ((is_cpu_exclusive(trial) || is_cpu_exclusive(sibling)) &&
-+		    cpumask_intersects(trial->cpus_allowed, sibling->cpus_allowed))
-+			return true;
-+
-+		if ((is_mem_exclusive(trial) || is_mem_exclusive(sibling)) &&
-+		    nodes_intersects(trial->mems_allowed, sibling->mems_allowed))
-+			return true;
-+	}
- 
- 	return false;
- }
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index d2337f817568..d9fc70f956cf 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -706,39 +706,47 @@ static inline bool cpusets_are_exclusive(struct cpuset *cs1, struct cpuset *cs2)
- }
- 
- /**
-- * cpus_excl_conflict - Check if two cpusets have exclusive CPU conflicts
-- * @trial:	the trial cpuset to be checked
-- * @sibling:	a sibling cpuset to be checked against
-- * @xcpus_changed: set if exclusive_cpus has been set
-+ * siblings_excl_conflict - Check a cpuset change for sibling conflicts
-+ * @cur:	Cpuset being updated, which must have a parent
-+ * @trial:	Copy of @cur with the proposed changes
-  *
-- * Returns: true if CPU exclusivity conflict exists, false otherwise
-+ * On v2, siblings' explicit exclusive CPU masks must be disjoint. A change
-+ * to the exclusive mask must also leave at least one allowed CPU for each
-+ * sibling with a nonempty allowed CPU mask.
-  *
-- * Conflict detection rules:
-- *  o cgroup v1
-- *    See cpuset1_cpus_excl_conflict()
-- *  o cgroup v2
-- *    - The exclusive_cpus values cannot overlap.
-- *    - New exclusive_cpus cannot be a superset of a sibling's cpus_allowed.
-+ * Context: Caller holds cpuset_mutex and rcu_read_lock().
-+ * Return: %true if @trial conflicts with an online sibling, %false otherwise.
-  */
--static inline bool cpus_excl_conflict(struct cpuset *trial, struct cpuset *sibling,
--				      bool xcpus_changed)
-+static bool siblings_excl_conflict(struct cpuset *cur, struct cpuset *trial)
- {
-+	struct cgroup_subsys_state *css;
-+	struct cpuset *sibling;
-+	bool xcpus_changed;
-+
- 	if (!cpuset_v2())
--		return cpuset1_cpus_excl_conflict(trial, sibling);
-+		return cpuset1_siblings_excl_conflict(cur, trial);
- 
--	/* The cpus_allowed of a sibling cpuset cannot be a subset of the new exclusive_cpus */
--	if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
--	    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
--		return true;
-+	/*
-+	 * On v2 an empty exclusive CPU mask cannot conflict with
-+	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
-+	 */
-+	if (cpumask_empty(trial->exclusive_cpus))
-+		return false;
- 
--	/* Exclusive_cpus cannot intersect */
--	return cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus);
--}
-+	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
-+	cpuset_for_each_child(sibling, css, parent_cs(cur)) {
-+		if (sibling == cur)
-+			continue;
-+
-+		/* New exclusive CPUs must leave siblings with allowed CPUs. */
-+		if (xcpus_changed && !cpumask_empty(sibling->cpus_allowed) &&
-+		    cpumask_subset(sibling->cpus_allowed, trial->exclusive_cpus))
-+			return true;
-+
-+		if (cpumask_intersects(trial->exclusive_cpus, sibling->exclusive_cpus))
-+			return true;
-+	}
- 
--static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
--{
--	if ((is_mem_exclusive(cs1) || is_mem_exclusive(cs2)))
--		return nodes_intersects(cs1->mems_allowed, cs2->mems_allowed);
- 	return false;
- }
- 
-@@ -764,9 +772,6 @@ static inline bool mems_excl_conflict(struct cpuset *cs1, struct cpuset *cs2)
- 
- int validate_change(struct cpuset *cur, struct cpuset *trial)
- {
--	struct cgroup_subsys_state *css;
--	struct cpuset *c, *par;
--	bool xcpus_changed;
- 	int ret = 0;
- 
- 	rcu_read_lock();
-@@ -780,8 +785,6 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
- 	if (cur == &top_cpuset)
- 		goto out;
- 
--	par = parent_cs(cur);
--
- 	/*
- 	 * We can't shrink if we won't have enough room for SCHED_DEADLINE
- 	 * tasks. This check is not done when scheduling is disabled as the
-@@ -805,30 +808,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
- 	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
- 		goto out;
- 
--	/*
--	 * On v2 an empty exclusive CPU mask cannot conflict with
--	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
--	 */
--	if (cpuset_v2() && cpumask_empty(trial->exclusive_cpus))
--		goto valid;
--
--	/*
--	 * If either I or some sibling (!= me) is exclusive, we can't
--	 * overlap. exclusive_cpus cannot overlap with each other if set.
--	 */
--	ret = -EINVAL;
--	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
--	cpuset_for_each_child(c, css, par) {
--		if (c == cur)
--			continue;
--		if (cpus_excl_conflict(trial, c, xcpus_changed))
--			goto out;
--		if (mems_excl_conflict(trial, c))
--			goto out;
--	}
--
--valid:
--	ret = 0;
-+	ret = siblings_excl_conflict(cur, trial) ? -EINVAL : 0;
- out:
- 	rcu_read_unlock();
- 	return ret;
--- 
-2.20.1
+Best regards,
+Krzysztof
