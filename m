@@ -1,47 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242828;
-	b=MHZatHo9X6D/pOUjM1CUUeM13ykPP3ghoILTIRib+JmG9tfl8mpzKF1ies8gj3jblTo9
-	 LkJUnFSOhQbf3Iq/wzH+6LqlABDbVfWViqxxYU7Y89WjNWRxBRR0tXR+Yzr9N5W3tuOkt
-	 L+uBwjOjJKTGEaKA8KWq+/0WyhNYeVt5Kw+gHw+daerPgR49YdEBOUNtkFDBv8aCZVdPy
-	 4nnVZHk+txvOCqNEUWyTnN5wW3eLWTjlt1gXoFfox/c7VXoM7LhbRoov9791iv+cheLKr
-	 fwMQFGVeLD4z/+5O/hJeENCKWPEb8y3xMwpeA/05CGm7sWRL/v0ub7jVloZx68WlmRg==
+	t=1796242878;
+	b=LYR7sGJ7wr+Ug6T/0lCTCLklPSTDvEYEoqfTVq0yLsFbFkRQj7IIKhynnabwAiwv+H31
+	 qi5qhOpsh/MVI7cAzw1UzDsFD9bPBkJ1p/7vLx7pe59Pp/7dv8QGcKSic9YzEJJM6BoK3
+	 Yi0O9iGAMwjiXrzc5QaRU/eABuDnP1BNB+Y2ssULnmXpGn5uZkwMwngIMf1C3DbfmODrE
+	 dRaxJ3NyDkx1J3ImbTDVXMNFi9cGbijtf9PXG6xG1J4+5IJhoiBnV0GYK6I22OHJ20Go7
+	 tsTZY8IkD2VE5hzlIBfwf6fgPhHG6+atA2Gq+0eWItXF0FAa4w/1vkRDyD7wyQ0nHxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242828;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jyLreO/ZBv5vUP/zlymvUkyNogvaF695jqbvEteTHfI=;
-	b=SkXM/Bzn6p3hhLWBbsKd0PCP2MwsQrMGibmU4NmitNokB+7JT34qS1Bz80MdTbHgXLt1
-	 lxUaaEw8nUyUeEBt2gkWguLLFuDVNG9wdHkl3waXVgUKPLGfUQXBGRvBpVWJZu+Tr7eKM
-	 Os6/bF9LkGjNmkDxdTdhakBIwRDBvsS1Wj1vv3NvoZCcVo3sTie31MlOMsunExTSJCPgA
-	 6IvtS8BqR92i+V7xzL0Ds7i60W3KfLZk8mC14i+QlVEK/wvs0P8zeecq2JlzAVKDNBvOo
-	 uyWk3NTokTAmdPz2CzYVIfl5MNzqMus9L+8Kw/kxgcn/JVoIwOYP+G9orR6w10QClmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242878;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
+	b=qi2ltbnQXn1IcIPfjkdY9JSae2Y0TDLEWgJvA05E8Io+HKEBneq+yzH0UL9/Oa6zOM0n
+	 J5CWjnJsNKk7gFIm1UeJBKxh3wwu710htg6M5SbGD209yOK2HJJvYWiADKuc0juW/EXP5
+	 wUck8EkdVoUhvn9U95Eh++QPaVgyRpMkQ/AC78udtJbANWNc2mB99BSCNqyls5zvcRAo3
+	 UzRbxVSr9K2hZmPibX1q2KRWMtkly/KLk6TlQMQ19sNqysWhcUE5t7+wrdcjKxXdfsrH+
+	 jxypDUhWdlPzdIUPtlpiwXCBQgc/XPKv1WKE5kVH9NfykVSI7whBQIej1NJiElWidlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUTIDPVl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59060606A32C;
-	Wed,  2 Dec 2026 20:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E08606A336;
+	Wed,  2 Dec 2026 20:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUTIDPVl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4731F000C1;
-	Wed,  2 Dec 2026 20:20:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D1B1F00897;
+	Wed,  2 Dec 2026 20:21:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242827;
-	bh=jyLreO/ZBv5vUP/zlymvUkyNogvaF695jqbvEteTHfI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BUTIDPVlGQx7Gdu+S7I752S70G2r7ZYOBpSvrUyPUoVu8FmfayQ5HBsFflHMsFN+N
-	 YEDfAgRh9dmiUYTYIcXcW2ewpQ9E2bIT86Wtv8sr5I57WO0S6fUDXI4wSD4PC0qyWt
-	 SPOSOAVZyj/NG0YqAIh9MHzvroQfIoIhmylbGPNIHOKofhiL2Jr35wd/aR72dn4nPc
-	 4YTzqDs1B76vUqh+iSxGKPr5mHcvQFTaGxYnLoYBxrc4ZARSmSCLGLHH2MnUBjqVzM
-	 LZqMDLzJ6aq+MR+IwM5WsyNHq2yO6yb18RIxeSydDrDUMdTFKMaceTEjdKkZz/gOwT
-	 bm9rZVrQ6QV2w==
-Message-ID: <ce2dbd65-e3cd-4b22-a3b6-e0bee23341e4@kernel.org>
-Date: Wed, 2 Dec 2026 14:20:26 -0600
+	s=k20260515; t=1796242878;
+	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VUrUQurfCAvpU5I4nQdqZpKJY71yYeOuzwRB+elYdES4DCVVybhxoJ0Fqtzc95+dX
+	 1xVzl+OOwslmz9n//ywds/hHj+u8j16SDHmh+rcgjeNXRSmF9y+APnIuDhE6VmA+l0
+	 mWLMguQgp6zL6HHxymTbBTY9sBNxEvLvvdLA6npbLcYOp7nnkPFEzljQjm9KIy4RnW
+	 H+WxLNtQwDOM+Kb4146kKlE4w8vheRjOpxxKI+ZLE/yauGvJ/aXkUzQhOY+p9LJUYi
+	 ZR/r900rjQ5FAtKakcekujZhApQu2rCR7xryICGYAsypoX3G7hJJY7QlA9ukwjGc4d
+	 vuJUkj3jYMwPw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Subject: [PATCH v3 1/3] iio: adc: qcom-spmi-adc5-gen3: Free TM auxiliary device wrapper in release callback
+Date: Wed,  2 Dec 2026 20:21:10 +0000
+Message-ID: <f3d2f3071221d2f6f2c36019b8bf5a516af1b2a2.1796242847.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796242847.git.lee@kernel.org>
+References: <cover.1796242847.git.lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +66,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC is
- wired
-Content-Language: en-US
-To: =?UTF-8?B?6Zmz44OB44Kn44Oz?= <a18165943161@gmail.com>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
- Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <CA+gYdc2MNSZT+W7X-_2X027U-vNP6B_xj6ShvJ4b6dup+MHUpQ@mail.gmail.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <CA+gYdc2MNSZT+W7X-_2X027U-vNP6B_xj6ShvJ4b6dup+MHUpQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/2/26 14:10, 陳チェン wrote:
-> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5529
-> 
-> The ACP6x function is present on every Yellow Carp platform, including
-> boards where nothing is wired behind it: no DMIC array, no I2S codec and
-> no SoundWire peripheral.  Firmware does not say so.  The ACPI node
-> carries no consumer description, and the _WOV method on some boards is a
-> template that unconditionally returns 1, so the driver cannot tell
-> "present" from "used".
-> 
-> Binding the function on such a board has no upside and a real cost: the
-> probe path runs acp6x_init() and the runtime suspend path then gates the
-> audio clock (ACP_CLKMUX_SEL = 0) in acp6x_deinit().  The block shares
-> that clock domain with the HDA controller on the same PCI segment, and
-> HDA can end up with
-> 
->    snd_hda_intel 0000:06:00.6: CORB reset timeout#2, CORBRP = 65535
-> 
-> sometimes without recovering.  This is the regression analysed in the
-> work item linked above, which contains the amd-s2idle reports for
-> df4148a5a3cf with and without the commit on this exact platform.
-> 
-> This series makes the existing board list -- already maintained for the
-> machine driver -- the signal for "a consumer is wired", and declines the
-> device when neither the list nor the AcpDmicConnected property says so.
-> Nothing is enabled, mapped or initialized and no register in the shared
-> clock domain is written; the PCI core suspends the function after the
-> failed probe.  Boards in the list behave exactly as before.
-> 
-> Patch 1 is an independent use-after-free fix in the teardown path and
-> can be applied on its own.
-> 
-> Patches 2 and 3 are refactoring only: the board list moves next to the
-> driver that owns the device, and the decision is evaluated once and
-> handed to the machine driver through platform data.
-> 
-> Patch 4 makes the probe decline unlisted boards.  Patch 5 adds a
-> read-only module parameter for boards the list gets wrong; it can be
-> dropped if it is not wanted.
-> 
-> Tested on a MECHREVO JIAOLONG (rev 0x62), which has no DMIC consumer:
-> two s2idle cycles, no CORB errors, onboard HDA and playback unaffected.
-> 
-> MuXian Chen (5):
->    ASoC: amd: yc: stop the shared IRQ before tearing down platform
->      devices
->    ASoC: amd: yc: share the ACP6x DMIC board list
->    ASoC: amd: yc: ask the firmware once about the ACP DMIC path
->    ASoC: amd: yc: refuse the ACP function when no DMIC is wired
->    ASoC: amd: yc: allow forcing the ACP DMIC decision
-> 
->   sound/soc/amd/yc/Makefile       |   2 +-
->   sound/soc/amd/yc/acp6x-mach.c   | 958 +-------------------------------
->   sound/soc/amd/yc/acp6x-quirks.c | 842 ++++++++++++++++++++++++++++
->   sound/soc/amd/yc/acp6x.h        |   1 +
->   sound/soc/amd/yc/pci-acp6x.c    |  28 +
->   5 files changed, 882 insertions(+), 949 deletions(-)
->   create mode 100644 sound/soc/amd/yc/acp6x-quirks.c
-> 
+struct tm5_aux_dev_wrapper embeds a reference-counted struct
+auxiliary_device, whose memory must be released from its dev.release
+callback once the final device reference is dropped.
 
-Before going too far down this path, can you please see if
+Allocating the wrapper and its tm_props array with parent-managed
+devm_*() helpers and providing an empty adc5_gen3_aux_device_release()
+causes parent devres teardown to free both allocations immediately when
+the parent unbinds, even if external references to the embedded struct
+device are still held.  It also leaks the OF node reference taken by
+device_set_of_node_from_dev().
 
-https://github.com/torvalds/linux/commit/f043083843cac1105206437d8c58e725b6412fad
+Allocate the wrapper and tm_props array without devm, release them
+together with the OF node reference in adc5_gen3_aux_device_release(),
+and register auxiliary_device_destroy() via devm_add_action_or_reset()
+once the auxiliary device has been added.
 
-helps?  This helped a very simila rissue related to teh BAR handling.
+Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
+Closes: https://sashiko.dev/#/bug/linux-b738d116-f32b-4edf-aa73-77827b79a407
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+
+v2 => v3:
+ - Rebase onto fixes-togreg (resolving devm_kzalloc_obj() conversion)
+
+v1 => v2:
+ - Include linux/container_of.h (Andy)
+ - Move auxiliary_device_init() earlier and drop devm_release_action()
+   unwinding in favour of a single auxiliary_device_destroy() devm
+   action (Jonathan, Andy)
+ - Move tm_props allocation out of devm and free it alongside the
+   wrapper and OF node reference in adc5_gen3_aux_device_release()
+   (Jonathan)
+
+Cc: "Nuno Sá" <nuno.sa@analog.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: David Lechner <dlechner@baylibre.com>
+Cc: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+
+ drivers/iio/adc/qcom-spmi-adc5-gen3.c | 57 +++++++++++++--------------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
+
+diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+index 308d431e6217..a9d3f93af6ac 100644
+--- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
++++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+@@ -21,9 +21,11 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
+ 
+@@ -597,24 +599,22 @@ static int adc5_get_fw_data(struct adc5_chip *adc)
+ 	return 0;
+ }
+ 
+-static void adc5_gen3_uninit_aux(void *data)
++static void adc5_gen3_aux_device_release(struct device *dev)
+ {
+-	auxiliary_device_uninit(data);
+-}
++	struct tm5_aux_dev_wrapper *aux_device =
++		container_of(dev, struct tm5_aux_dev_wrapper, aux_dev.dev);
+ 
+-static void adc5_gen3_delete_aux(void *data)
+-{
+-	auxiliary_device_delete(data);
++	of_node_put(dev->of_node);
++	kfree(aux_device->tm_props);
++	kfree(aux_device);
+ }
+ 
+-static void adc5_gen3_aux_device_release(struct device *dev) {}
+-
+ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ {
+ 	struct tm5_aux_dev_wrapper *aux_device;
+ 	int i, ret, i_tm = 0;
+ 
+-	aux_device = devm_kzalloc_obj(adc->dev, *aux_device);
++	aux_device = kzalloc_obj(*aux_device);
+ 	if (!aux_device)
+ 		return -ENOMEM;
+ 
+@@ -623,11 +623,20 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ 	aux_device->aux_dev.dev.parent = adc->dev;
+ 	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
+ 
+-	aux_device->tm_props = devm_kzalloc_objs(adc->dev,
+-						 *aux_device->tm_props,
+-						 adc->n_tm_channels);
+-	if (!aux_device->tm_props)
++	ret = auxiliary_device_init(&aux_device->aux_dev);
++	if (ret) {
++		kfree(aux_device);
++		return ret;
++	}
++
++	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
++
++	aux_device->tm_props = kzalloc_objs(*aux_device->tm_props,
++					    adc->n_tm_channels);
++	if (!aux_device->tm_props) {
++		auxiliary_device_uninit(&aux_device->aux_dev);
+ 		return -ENOMEM;
++	}
+ 
+ 	aux_device->dev_data = &adc->dev_data;
+ 
+@@ -638,28 +647,16 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ 		i_tm++;
+ 	}
+ 
+-	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
+-
+ 	aux_device->n_tm_channels = adc->n_tm_channels;
+ 
+-	ret = auxiliary_device_init(&aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-
+-	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_uninit_aux,
+-				       &aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-
+ 	ret = auxiliary_device_add(&aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_delete_aux,
+-				       &aux_device->aux_dev);
+-	if (ret)
++	if (ret) {
++		auxiliary_device_uninit(&aux_device->aux_dev);
+ 		return ret;
++	}
+ 
+-	return 0;
++	return devm_add_action_or_reset(adc->dev, auxiliary_device_destroy,
++					&aux_device->aux_dev);
+ }
+ 
+ void adc5_gen3_mutex_lock(struct device *dev)
+-- 
+2.56.1.911.g883d8bcb20-goog
 
