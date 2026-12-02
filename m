@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227159;
-	b=D0RMUei5EeaX713ji+RVXpELnAHFRRv2slC14e9C7N5XJLp3i+EeqHmesMP0AffzQQjB
-	 jVfz3uKqz4o7utbBF846ga5pCyihrfRY2XsU7Uny6K3SiIfZQrPro7ofE6CRuvv0lQb4O
-	 YutYjt5ldaSkKig7KfJMvnoygQ8iXGz6Ok5TAjfqxqPKmrbaAgK9x9b8fpQNMXt0gwGJ9
-	 37YRcdHrmCZN08FJZyqNNlcAjo1qgq37aDJbKi7UmdoNNovILyFSi8rTPAV8W8Vn/OijT
-	 OV1vuNM4SEnglPpjI4u8hm/PP8MMkMcJ0qLH4ShjkrTAo1WZKYfACUVpEB5vGpmxlJQ==
+	t=1796227167;
+	b=1nGLkI1KLq/XBBzjkFsDXZHUCT5yb+nwvWjDe69tsQh18db031vlGoxDm7vYKMRXT3pI
+	 YqWdSRjEYNvVzYYETIhyrb09vjDEvtexxA/5IFqmpr0comIsD4tKNk3pnmLwkpNavjiFx
+	 aTWVeXAvLlOfsYrOwVP64phsyBlKoiwPFaCk3+VA5Dqy9zUuLRbu1+bJhqTNLOl1Eetj2
+	 jl+Bvdp9mt2gfOlW/aIYI8DU/MmrQvZClsFWec9+fQQOTxdYZPuX7LdC5AbqTMT6Sz+QA
+	 EVmFqJ3euRt0FfbZuDXoKfvpYcw8KIcbd0dCv5ylYTihQr+Pen6wG2Qtt9IAyx9KDEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227159;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EWc230oeSj2swZIBTgmcWyCV9ZQHCpq1xjsscVIYRFI=;
-	b=d4elX/EtwaBgVUxMTAwX40YpKQiSk0OxU9bEkNlJw7Bbctd9KOR4mkP+0hJC5FlyvQnD
-	 ohGJN0rF1HGo+MRdjTTgTfB8kBjdyEiH6P/rOy48bS/UPu2/g+JJZTEjyFtatOvmHmcMz
-	 KoQCOWXcQh2saAknwRkqsmAACrlkg3cRrX8Qs1qNhCwbKpwuqPcix3XC+mcmqncEO7u5X
-	 gxhRWPE+w5b6dY66LQ4eRZ5JGDERVC/13G34+Dnx9rNHYJAYJ757fyuNCWeWI6YjJ8X/Z
-	 B6JTwfxONbaqMR84ABG9qiNkrFc4/F/3LoH4Yg9rrBDOaf+ViK40nSpm+rsJ0J4xQSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227167;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oIgxacwAGmtWTYCR9qxVcJEMJzcgdvkT+1PEdBZSKaM=;
+	b=MJdxQBY9To+P4zOE+ojPbr9dbuPyqhNcIDttwqyQFLKVpK3TxCvbZRkGUGETUUazjz+/
+	 OYVLlw7sLmsCWo8+mq7YqkSBKETucugHTW322sVo93hwoWRTZjDW6Kks3g0OxCOdRumBo
+	 QyUbEWfCa5rq33Rj6tUkFDOltWCxU1YYN43vaYYLDO/belNNhxYclLEMLv2OgVMhdY5Pa
+	 0flh/btOvbpZ+OZPOEcCui88l08srtVlqGf+3ZeLSkXhKcO2KlUtAjAEMVnWart5HCrg4
+	 eJkkFDgtPXs5GFOTFX04VvtYMdB7Owo7EE4+5rIySxCpwlEz65vEVWGes7B5EUknQDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpxdfN3s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bYDp2hRm;
+	arc=none smtp.remote-ip=91.218.175.41
+Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8725606A31A;
-	Wed,  2 Dec 2026 15:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42857606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42857606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpxdfN3s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0FD1F00897;
-	Wed,  2 Dec 2026 15:59:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227159;
-	bh=EWc230oeSj2swZIBTgmcWyCV9ZQHCpq1xjsscVIYRFI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mpxdfN3szowvvqJrwqayfoyR5OtNyqZClSylau1Q/pBeQt7F/X0GF4tAjFWSuy5pC
-	 yBB76y/fbgFKPdaDoOMtbf26/aoNFbFt8vutZIR9H8BsE5zG/uB0MtS4GdAA8bX1MI
-	 /9J3up3zu8tSbh2B88Z+E8QezOoUToKyWdKRzdfd31aKklsIOtf52Fi3bhOps919P9
-	 f5JSTAQQbfUDFnr1P6vLOjBGJpb77hvszDgk8bB9F45Uyt+QuGyrix1A4VHoKBc1u0
-	 ParJCXVgz3uLyQZQwsq5n/P1Vo8C3QJu7rg+BhyxB+K6U5eSgcm98y9n1XQzAyHYI+
-	 Nkg33zaTlTamw==
-Date: Wed, 2 Dec 2026 15:59:15 +0000
-From: Lee Jones <lee@kernel.org>
-To: Patrice CHOTARD <patrice.chotard@foss.st.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bYDp2hRm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=80T1LCzR+368Evq5YDbRZzkgPYo+JwYzZyhqN/OzyEg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796227164; v=1; x=1796831964;
+ b=bYDp2hRm7wcKJk1BIuH+JIT/qt4yxTx96Wilek+Jn4M9YbbDZ4jdUCcKq0klpzmHM8KjpSTn
+ lhtrS7clGDalNKhYlf2jNkSOCret3h+kKH7EEyG80Vx2XOroehFIENYHapMW9sWt3G4KZObmst6
+ UcTYlGvB+nuCVMjpaZmJFe6o=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id beed2d20b870ac93;
+	Wed, 02 Dec 2026 15:59:24 +0000
+X-Mizu-Trace-ID: beed2d20b870ac93
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	ljs@kernel.org,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH 3/8] memory: stm32_omm: Depopulate child devices before
- disabling clocks
-Message-ID: <20261202155915.GG43081@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <a7f884f8ebfd8b80acfdb14ed77ee8c1d652bc84.1796203994.git.lee@kernel.org>
- <d40fec79-94b3-4afe-bc3c-1a66434fda63@foss.st.com>
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Wed,  2 Dec 2026 07:59:06 -0800
+Message-ID: <20261202155915.2539852-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <aw8PvUkTjrYv5dlq@LeoBrasDK>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,65 +85,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d40fec79-94b3-4afe-bc3c-1a66434fda63@foss.st.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026, Patrice CHOTARD wrote:
+On Tue,  1 Dec 2026 18:19:42 +0000 Leonardo Bras <leo.bras@arm.com> wrote:
 
-> 
-> 
-> On 12/2/26 10:33, Lee Jones wrote:
-> > stm32_omm_probe() registers child OSPI devices via
-> > devm_of_platform_populate(), whose devres cleanup runs after
-> > stm32_omm_remove() returns.  When CR_MUXEN is set, stm32_omm_remove()
-> > disables the OSPI child clocks while the child drivers are still bound
-> > and may access their hardware during removal.
+> On Tue, Dec 01, 2026 at 12:46:22PM +0000, Leonardo Bras wrote:
+> > On Mon, Nov 30, 2026 at 08:05:32PM +0000, Usama Arif wrote:
+> [...]
+> > > >> I tried your MULTIPLIER * min_pages version under QEMU with
+> > > >> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
+> > > >> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
+> > > >> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
+> > > >> fails with EIO.
+> > > > 
+> > > > Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
+> > > > 4k-pagesize host?
+> > > 
+> > > 
+> > > QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
+> > > 4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
+> > > TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
+> > > the numbers above are from the Grace host.
+> > > 
 > > 
-> > Populate child devices with of_platform_populate() and explicitly call
-> > of_platform_depopulate() on partial population failure and at the start
-> > of stm32_omm_remove() before disabling the child clocks.
+> > Ah, I see your point.
+> > The issue is that QEMU TCG is not really great for gathering performance 
+> > numbers :(
 > > 
-> > Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> > Closes: https://sashiko.dev/#/bug/linux-24c34b63-4c84-4d67-8ee1-eb7964079c44
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/memory/stm32_omm.c | 5 ++++-
-> >  1 file changed, 4 insertions(+), 1 deletion(-)
+> > I can try running the tests for you in a NV2-enabled machine, if that's ok 
+> > :)
 > > 
-> > diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> > index 3599683ab04a..5ff63870421f 100644
-> > --- a/drivers/memory/stm32_omm.c
-> > +++ b/drivers/memory/stm32_omm.c
-> > @@ -368,8 +368,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
-> >  			return ret;
-> >  	}
-> >  
-> > -	ret = devm_of_platform_populate(dev);
-> > +	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
-> >  	if (ret) {
-> > +		of_platform_depopulate(dev);
-> >  		if (omm->cr & CR_MUXEN)
-> >  			stm32_omm_toggle_child_clock(&pdev->dev, false);
-> >  
-> > @@ -383,6 +384,8 @@ static void stm32_omm_remove(struct platform_device *pdev)
-> >  {
-> >  	struct stm32_omm *omm = platform_get_drvdata(pdev);
-> >  
-> > +	of_platform_depopulate(&pdev->dev);
-> > +
-> >  	if (omm->cr & CR_MUXEN)
-> >  		stm32_omm_toggle_child_clock(&pdev->dev, false);
-> >  }
 > 
-> Hi Lee
+> Humm, but again, why do you need NV2? That path is tested on both 
+> user_mem_abort and gmem_abort, it could easily be tested by replacing the 
+> host kernel.
+> 
+> Do you have any limitation replacing the host kernel?
+> 
 
-Hey bud.  I hope that you are well.
+(Replying here instead of the previous email for this part of the thread.)
 
-> Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+Ah no limitation, and all the numbers are from a patched host kernel on
+the Grace host. Only the NV tests ran under TCG, and they only check
+for warnings. None of the performance numbers are from TCG.
 
-Thanks for these.
+It's the same code, but only with NV does the vCPU's memcache also
+feed shadow stage-2s, which can be deeper than the VM's own stage-2.
+That's why a multiple of the VM's kvm_mmu_cache_min_pages() hits the
+WARN_ON_ONCE() with NV. IMO performance numbers are needed
+from NV for this, but if they are, could you help as I dont have
+hardware for it.
 
--- 
-Lee Jones
+Thanks!
+Usama
+
+> Thanks!
+> Leo
+> 
