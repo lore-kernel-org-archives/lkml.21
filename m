@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217826;
-	b=chlOjAJJL5R/J0uvhBRhEqFNxQxTiRV6M44Ia8KwGmadNuTqhipdqy6+XERsJ7MkYUaJ
-	 r9GagfV5KiiAv0YgthjufGkDC1KogiNTxjQGfTQlvTKYtLChdmNT8XBGTBleFJ73a5chO
-	 6VD2jF8+rn90ivDHtKVVJZrHXC+S/Eay8o97PCMz7hblzWvWIYLpD4sOQlaTYdGBjhCZa
-	 zOv4TXfNFZ+4/NnpCPiDUWzvuxdLv1tRAS9srZqbEeB6B8iIJ/SyLDMx8sqfB+nFtHxwX
-	 DpfmeuXiKp9WLfOiQCfEaBTT2CRmSUHzNv1lAHeRJzhMm+StjQDlP1DjqMYuJP1EQcA==
+	t=1796217838;
+	b=bYX8qDRP5usU9wOuC6QLWyUbeATKpDJrHjiWWtWtZL1vpguqdWEWCQgO65PU2Dg7G3AJ
+	 nYoQt0y98ZTE4jWegqQc/LSnBC9JEo5p95Y2A0uIu8HmuupCqWrWkQ1n0SFigWoDGP8sH
+	 sA1aM94f1y9JMLg32jzhde610ZrlwlDK1ErwppRtE/7HEHDv1UJIckz6Zb35EkRSq4boH
+	 Ngk9kRbteV6nThhs/1PBkeC0j4dN6K8iWgc7Eg6Zi21J/lwpdiAkaMjQfWYojwjRmOj+V
+	 Kgg2EFRlrKu861KUmGOqL8ilUWNy5eRilMfStHiOMJ7VynpMvDYKZnnM5eRXCDVQHZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
-	b=ozlIA92PJBMlsa+2Yc/NkzKSGocbOwNSnvuz1JsuW8y3aj7zwktB2MZHqgh/Z1pt8jUN
-	 hyVlNMhDEvnQTpnmTtER+KhQaKh0EbR04grM6SDh5eLTG8Tu6EFv+EFsZbhLa9kn0bXWv
-	 L3LHV2UWBs/AwMP2hxoaspSm4y4625Mr0h3RhDRFlep61kqahpuxtmgbBEjGhrmBcGglE
-	 DLPTDyyO+WilAtWKMZIn0/VsZCK3qDkua5Yux1gkEArvDhbQHbt1lFYVQ/lHIrJPCYDbS
-	 6tWsBlX6KTJKJb+A4odYMMlvGMk7O4OMtScb+jrH0y5Sz3sTZFvRkGxIVSg6KfS5q/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217838;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5x/89/qxNYcxNI++Qwxc3rKlP3Iat468QnQPMLvPdaQ=;
+	b=OTXRi/6jCJHsFNYAVzvqAseuRnWF8eqf11BlF2JWm1sWksQpPC7p68AkfU6RIzoPOGS6
+	 5/XIr0CCczLuBgpbD5uQwGbQNgck1EgTagrMsQzFKgaDjp5Xh56mJW7wxuwGC09PY+5rz
+	 iuQZ8DCjtFCNyyrKYbo/59+ClFi/F02yofWK/lgdDAbxn8OWdcrYczVZ7zak7v3ZTqxTN
+	 if3OxaCmdXI1efnM0UfRPMeu376ItEzT+yk4BE7lmZ8Hb6GF6w7bLp/QX+ga4f8l3HKrP
+	 5KIWmRZ8ejkzDSthzdPaao7ZFP2mtkV8jHKWxbqBy5ASV86J2emPIxiLDW9+viXlxtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2f44UKh;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgqjdfy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAF08606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAF08606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58084606A31A;
+	Wed,  2 Dec 2026 13:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2f44UKh
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b59dfe466bso6485008c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:23:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217825; x=1796822625; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
-        b=Q2f44UKhIkPSRyap+CFrMH9WO2Ouq9NUNSq8m2olwzj5Alssa8zPKel2m5FCs+lDEh
-         oYq5zS0N69LNKY8OOKnU+OzTRXPx6uPFvg0m4+Wsl5YvXlaLpBdCOhiyCm8Fz3zcAh6M
-         53FEWj66mBlA+y63XZVPzUPrXO92rT0EDSr3SIMENMlKvWYwEpUd9mxEdn8iXiUw1G69
-         QnnKqbRBPcc1g19Um95j/yQlHamz9XlvxsxIUzupWg/L9CEuj5yq20mc5p7aHEAc3B4o
-         oFSLmbuLSAVFNtn5b/NwJ61umvvBHGeiZEaXxbog5TUHd1yqEvX+oMxCkBpnHwF0Yjz7
-         UtKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217825; x=1796822625;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5E2fdtErvqscOJFZLSWcQ2IobpWNyo0TGCr/6yXPQ3E=;
-        b=kO6n/SEsNxD0k+ElzNt+fJM52cbL91TUNG7ELVGrM5FpDOmu6WRT5uLXn8360qprhI
-         h9gsbU9YkZJZaUmvmsJVe968aKqomVzHYwib/gi8azPJZFeX/NpFS3UhcXFL/m9gzROO
-         U71M+f8DQgSXlIUpNDFYMM4nt6j4T9CbkdbHf5cQKbtCr/IkDzUn4to4cYSpgWAmxXT+
-         Qmw4JVshAF72jc5BkB7BmVD8k7h/6HHaidgHG9FhnGG9kRTdo/dbrLEq//4dpMfjmynU
-         0PY2EcLTLb9gzMXSh/ppp317u6aHi7AMiA+OkayqyBEQ+cesAZXq/jrc1NXHvmQztf14
-         zAfg==
-X-Forwarded-Encrypted: i=1; AL+hErGfNiLwXCQWHuNXC4Mv6lemon8352VF1BvVsRqQ8lknQaEyABYT0xNTTPkce0siD7BhfAJn1hk3O1kknbw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hV4hbs/9wkD51hgCDG77g3pr+G5QPc3gSFmbvaobD+PT4kuqq
-	3ooU2wJYnEePK6ol3ue1cNCgxfGVqKoe7g6ve5g/Oy2NlPt1xd+YLRng
-X-Gm-Gg: AZFdTZc6m3EkPXwGp5zDsqih98ap2+L/Nr3Db9UDndqsDw+WeLEy49de3xKggzCDPmC
-	A7ZV8OplG/YeIOuO3tPx7NClgQodaDkTGlHSP6GaAi0sRv0+D06swlvvYYdEBeNeOAvJL3/TJMY
-	RafycS/EVUGDphJ4fPaMCCbIB3hGmSXPnK4WgJeXOyOI74D9vq6vtTCmxPY0tYEac6byINpSBkO
-	d1xnEX05YkmIRjteRalENDd2uVTVE+viSR47Rn0fDmiUZpgFnOmj6a3GL8OrdLFiAPF6agrv8Nm
-	IrZJn69//QBSqIanVqrN+ZVqaGRcjgJGWRIDz+8cgdI4j56pi7uFgExWVuVePAAttfL5f2gziag
-	Mu8XbVwM1B5mUQYokr9yUm6eV1mu3dJwzxZBhWfd3dJ3psSBLYYtBe5uMdyN+zMugicxxFW5h5+
-	aj6Il1SPM+VEdcElAFCcFqNE/Q4IpXCIX65jFm5JwuUvfTZq1mSAqhHjSQFcO4As1JSLkAiRQer
-	nQgUikHT9A+t9K3oiVrT5M0SzcXN9GwnQqPbZYVJALWgHFiCVf95D977poWT3zxh/byywJL0Sh7
-	KoKgGXdsmLMS4hQihlHB5yfoc14ETWrDSVN5NmuKOVqUZDt/TDg+
-X-Received: by 2002:a05:701b:2091:10b0:1b2:366a:e7d1 with SMTP id a92af1059eb24-1b556912a4bmr43745538c88.32.1796217824984;
-        Wed, 02 Dec 2026 05:23:44 -0800 (PST)
-Received: from localhost.localdomain ([103.177.252.234])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm93292870c88.12.2026.12.02.05.23.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:23:44 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: cix-kernel-upstream@cixtech.com,
-	fugang.duan@cixtech.com,
-	gary.yang@cixtech.com,
-	perex@perex.cz,
-	tiwai@suse.de
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Subject: [PATCH] ALSA: hda: cix-ipbloq: Fix shortname truncation warning
-Date: Wed,  2 Dec 2026 13:22:27 +0000
-Message-ID: <20261202132227.2781-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgqjdfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 754C11F0089A;
+	Wed,  2 Dec 2026 13:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217837;
+	bh=5x/89/qxNYcxNI++Qwxc3rKlP3Iat468QnQPMLvPdaQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=awgqjdfy1CwGbdF9aRjfQb9/RXoTXkDk8sLs5yiJOz1eIBMhQtJzdBjI5BBh1lO79
+	 uNVPT7a2kogFqKoSsMhA4YlGI51Szna+2wVyRD6XlGiBQd3se5YQHF4+kDAS8iDrWV
+	 cTnjpcrPjgd11flqpQyP1QtfC9kVTmDZAFqXnB8g6q9TdGTyH+SeEeRBSDF+He9088
+	 s3Vw/3btzfYzldsiNcMwXtJR/RjEdZW7dj+DMXfnFt8LcE2mzkxYPi3VBKV6t3t/Mg
+	 7fUvUtPdtsU0M9g8HjtiFut5WN8Pt9ObnbDHxsZeO3z4rJ9R7AlQyl4FOQXxezNGkz
+	 nnYVJl/CQkamA==
+Date: Wed, 2 Dec 2026 14:23:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, linux-phy@lists.infradead.org, 
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v8 01/23] dt-bindings: phy: qcom,x1e80100-csi2-phy: Add
+ SM8750 CSI2 PHY
+Message-ID: <20261202-hissing-dodo-of-ampleness-bedfa9@quoll>
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+ <20261202-add-support-for-camss-on-sm8750-v8-1-a07210023c55@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,34 +67,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-1-a07210023c55@oss.qualcomm.com>
 
-The shortname truncation check uses '>' instead of '>='.
+On Wed, Dec 02, 2026 at 05:59:33PM +0800, Wenmeng Liu wrote:
+> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> 
+> SM8750 integrates the same CSI2 PHY IP as Kaanapali. Add
+> qcom,sm8750-csi2-phy falling back to qcom,kaanapali-csi2-phy.
+> 
+> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+> Co-developed-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/phy/qcom,x1e80100-csi2-phy.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-When the source string length exactly matches the destination
-buffer size, strscpy() truncates the string, but the warning
-is not printed.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Use '>=' to correctly detect this truncation case.
-
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
----
- sound/hda/controllers/cix-ipbloq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
-index f73d6216bce3..2deaba95591f 100644
---- a/sound/hda/controllers/cix-ipbloq.c
-+++ b/sound/hda/controllers/cix-ipbloq.c
-@@ -163,7 +163,7 @@ static int cix_ipbloq_hda_init(struct cix_ipbloq_hda *hda,
- 	sname = of_get_property(pdev->dev.of_node, "model", NULL);
- 	if (!sname)
- 		sname = drv_name;
--	if (strlen(sname) > sizeof(card->shortname))
-+	if (strlen(sname) >= sizeof(card->shortname))
- 		dev_dbg(card->dev, "truncating shortname for card\n");
- 	strscpy(card->shortname, sname, sizeof(card->shortname));
- 
--- 
-2.55.0
+Best regards,
+Krzysztof
 
