@@ -1,76 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228641;
-	b=sam9Wf+PMOl2G74z1uvxyE1waArUpShC2nI8Aqb52a4J6Tfwwz5I16aMINdz2CBp4ha0
-	 qEh53YCglwxYnpV/QCJYj85N2soLeAAN11fE57fOrVeG7I5pOcVagWbgHrCrYjkze0uCZ
-	 zEaOAI1DTGjlHlaPVyvti05CrCnQqvpIQVoehKmDRim36JHtCqiAoSua7FitBZeEMk6Pz
-	 EJBZucp/t+8jkTurgxCpWydvL3mZ/799lNLAGGAWWHN0LJM43BjJf/zwpp8bl2f+vzquV
-	 3B5nP34hxST6fCAi9VOqroj+EqjXE8Atd0nruBZiJJAo/b4voAVrrEQf8HGBZLE6giQ==
+	t=1796228650;
+	b=Pq/J/g5+6SMjee3knEDa3N8pwZb/Wk2YKZoBoswhj2Oa7kRFLs8OOkQrMVjxZ8/KNYnK
+	 bylTseiaSnqLYccusZLEWz3t+mE8DETsvkpsssg58cfjwyrUAxzWpe0IKRHkT0aTnDoJ2
+	 PsXtZtNDw3Ba7J6p1lpzSNp48oJm1PefFx7KMaOixggyQgNGHDbDnULPLrTQqvIowOKL4
+	 IISb/tMP7pmwp9Fit+9l3Bumes/s240wQX6FZjRTZU3PnU9zYHYpeh45c+0Kne5OihdR8
+	 9NguUq2Qn5J3UObK/5fWbJ1/89s/9I+4e25t9FTnM55Q9Zxgw9Zb4ANZF852otyxxKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228641;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=7gIWfH8hvPP7Iu5Rolb4KTUZQCi9VaJurtasPD8NyPM=;
-	b=RMRUDBv+cCp24IdkhUa++umWBBm6Rl/e23xXh2fyLjk2IGS/wKCD7tADmyz45mqrL23b
-	 QfjJJ2eOAPMZ6tY6s5T+IAH9Fr4ycMo+l1SU43fGgr21tTxupFIvKPNO2xvZ8e3Hci8CX
-	 8PxAzRIZytf0xqZLrCODl1JEJt2uSM8CRCjwJc1zot8PBHb5UqjAbv+QlcfGz55wyfCre
-	 ET+OEQeQ21Qy9DBi1bkipFM1jp1L7NfF9A2vBdmqEsNiSrUACLfph7/50uIQ+mQyvGCY9
-	 OPVHoJ/eM1a06lwSaa0SkBxske0qUVE2RQve2Py5zhrsWgNecUb4AsqQeWRuTvLhC8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=DJLOnpTZjowepU0E6stkQd/wBDy06cfP8zky0R11Asg=;
+	b=rGjHPt36t4m98MNAH7+GRI0cIyoKAyG0OfNMGp6tiEAZ2Yz7hBd2NGxDse/rWkj+dzaf
+	 dzlVnUUru3bjIfZ9U12cu1f63Wx1+wkyYoHVOiEPLeOe5285yNj/suiATGt2oavUE8QPd
+	 ZDFTUOLtZQHw3Jh8sGq3818pXeHEu3oeKQZb/Pu2sPCJNBTsZ+BxOcJflWQ0AIH0GS7G0
+	 oAojv1fcZaA6NJXVWMLiPt9ncWG4JSug9cz/ML/JXwFjqzebGQ4ahzqb1fF2GJMus/Bv1
+	 PGEAVoDfDSfPfME5QLdtJ7fR13RGvo2CalhEO51c2viCoI8hNrSoXwWi4GfC3udhzlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7I5qCvD;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31C6606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:24:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31C6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5eabf243d05so4995440e0c.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:24:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCFF606A68B
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DCFF606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C7I5qCvD
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86285932977so13313803a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:24:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796228647; x=1796833447; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DJLOnpTZjowepU0E6stkQd/wBDy06cfP8zky0R11Asg=;
+        b=C7I5qCvDieYNCPTYy8gbhdPXG3j3CxccqZznS3vNfJXtVCoJps26ofMwexEqyzaBHw
+         f5xEdEFbSlyfGlH92Fo8PYwG44/2rHktAkXjySwhzEG8wJUFT6MZWwfzG+Bj+XGIUHR+
+         8Q23C9a+QVU+K5wtMMU1VFykcTCGuqETZhkS4w5IXCHcZ0TSIfaLSe+CbaVxhSTt2fc1
+         k0apzf4v+q6lln2/LE+Jf6y7EiJskPoLz0P5RvUtG/j17EM+Meb2Vgs1pzKNlfLEPz0Q
+         BuA+qdxGeK6AHO/s8Rgzb3tgynRTLO85sBLJdUN1Ymg+5lW+FDlJgrblTO4oMjoa5zi8
+         D/gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228640; x=1796833440;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7gIWfH8hvPP7Iu5Rolb4KTUZQCi9VaJurtasPD8NyPM=;
-        b=iOOJg48qPOzq19f8Xide+ih+qn3SuxELcM/quCpO+MLQwN+6wnGV/ilT14pnSsQq4G
-         A61UsHe0yYKIIEB1LP3b/kaVBMdQxudDtmP+3nVTnYsY4NU2kAzKRESNnBKZfzMdmqGL
-         xpZRKTMojcPhLweyjSw35U5oN58TYsf1bIN+LJW22WfzhqCjWGBm8d4qgi0NdxxdxBYX
-         ZdAQm4k/BxHAQ0ZN+X/Xjhz/UEL4KAFIsbFnLVb6HmFOxZ822t2X0Xi1kwYao3QXgfkA
-         Ah8zgsgKY3cqoEfTkoOlxAZxQ2AYHNMXNYp0qKtZIEVCHYzejZfQXjS6lyCep/ippY//
-         8jPg==
-X-Forwarded-Encrypted: i=1; AL+hErFY5/7nJOqwUea4mK6nZHkw4hMRtzzVmJnR5FTy13C/gWziXbKTaz+OCytZ7GOKKJarv1B93UgvoJDeRgY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VzxlBY0H7smCUoPxScUCz4sr5efAGUVtw8xSOeNGX5FsGvaM7
-	tMUhvSOkNiyt5NdtNefr4+kNxiSWP/tO+Pzn6I2hHm0FSB7b4J5HMHMlip31LyGt
-X-Gm-Gg: AZFdTZdzeGVxz9MDwA+8JhUdPDX9sZHDXzRCGZGVN2BA2XREOrZuBFjzD/yYL5aolMJ
-	bIZgSDMO9NNjPmd0ANc+QFt6S5gspXSuavQt/sIiHUdWO7iHIqxKsOXvdVKoe3Q2biCDII+2dOG
-	Ae4ztu1zPn6yJlZ1i4DWrxMYIzT1lqpDucxJIhh3kS1B+UyWG3mhGs0flQCaY8z7ZPLbcjfRHrD
-	sZ1WRwxboXF9HAg/+WMYHHteMOMgxz96vVdxNhZLe1VZwRk42zhlBbZJ1PrdVn21ALgrC4GmzyR
-	7fxIQ6lSLjw+oMV0PW+PHWzYwWC4BFoUwOq+a91BpDVv/uppvlap05zuu69zXaz4QQXQyuivZlx
-	4BF27u0NAWXOlpLoOM6tkGBuSZI47ka+BrlTbkYXcgDBrPR1MwCC/jpBKhtT+cFhAoG27h1SYh6
-	ABF5g3rIXy/dqt5Bn9Mk57sprJ05LjBtAHmCERVEZ/Yf7bJCkzsBMLdo+hg2D8f12DAB0raeson
-	RHTGiOxwjko8f//bVtotkibcdbmTP1XAC/RJo+MaMVOTlFI+v9s2LdQHLswzVrFPAwNxHSXvCAb
-	7ytbko7u6l3ePHcNgSlPT4QK/WrS4J3INYfx54WRkAyV8xQ1N+bG+9+nYYbQjJvpaoAlVA==
-X-Received: by 2002:a05:6122:c1c8:b0:5ef:cbcb:3e68 with SMTP id 71dfb90a1353d-5efcbcb4582mr15376756e0c.23.1796228639624;
-        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com. [209.85.221.173])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0a2865sm42138161241.12.2026.12.02.08.23.59
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5eae12762c9so5403983e0c.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:23:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHeTdvVfDxmydV0AJtQlMP2tgXefKu12yELA/vPTA54RO04YOfBCCGJB6SqrY037H8atBCgG3uQYxjQ2Yo=@vger.kernel.org
-X-Received: by 2002:a05:6122:546:b0:5ea:e196:272b with SMTP id
- 71dfb90a1353d-5ee8af58aacmr27461533e0c.19.1796228639056; Wed, 02 Dec 2026
- 08:23:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796228647; x=1796833447;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DJLOnpTZjowepU0E6stkQd/wBDy06cfP8zky0R11Asg=;
+        b=WBYT7EL9Q1d4W/86+x7PegGPS7Sf6mbeSmRtP/B62ZC8/kA0p1K2IdnYXohOaqw0hP
+         NxoiuAYGd3ccSpPcX4eVgfjg/QcHi4LKFNE0TRRE7ZxEICI0fcaxSdHkw9z+4YF9JPbE
+         106XasiCgLg+0KywRsdNWt1P0hzyMga64vGkS3n7L0YwPqGNKdq6gqL7RdpTXxbVj4Xx
+         IXeVs0VeDJLgB0oKxojZ6x7i7vcyYGV1byf5j7krM1OwUveMOOQ5F9uvHFhGtgMZ1PyK
+         4p6fHdl448NmMz9/q4KNBjwCGvrJFZkAtFyFTM0uiRTIkZdfHxwGKrDz2rH20eXTo3bw
+         dlGA==
+X-Forwarded-Encrypted: i=1; AL+hErFJ0hMkH15U/eZ77H5MqmrJ8G6g9PJwD4Jj1Cp4luUj6PSI81RkxhWv3zMmMBkrxRodrOxM5FF9cEBReE0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ioLzXKJcHYe4Y61Kf3nDIM3SpFS0OZ2BCOuWgKar0hB+bXRkb
+	tAxwcsvp/U+wl+p+2rB5aWkwBEYaJbDJv409QKYMm07GqoDVZXqCZWg7S0HLg0kLHokv1A2u50b
+	3P8RpSy1Z4E5AEtHIctHJX5aywKVY0g==
+X-Received: from ilbdx19-n1.prod.google.com ([2002:a05:6e02:4213:10b0:524:7f06:cd03])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:244c:b0:557:4340:4d47 with SMTP id 5614622812f47-57a09400d0amr49043779b6e.35.1796228646798;
+ Wed, 02 Dec 2026 08:24:06 -0800 (PST)
+Date: Wed,  2 Dec 2026 16:24:05 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,71 +75,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Wed, 2 Dec 2026 17:23:48 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
-X-Gm-Features: Aa3M54pghTErl44MDbl5_4PcQka_GjKHxrf99C-3QPYwU0jt60U2X6sHTuCNehw
-Message-ID: <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
-Subject: Re: [PATCH 2/4] arm64: dts: renesas: r9a09g056: Add ADC nodes
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, linux-renesas-soc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261202162405.2044419-1-zhenwenliang@google.com>
+Subject: [PATCH] block: order the bi_status load after the waiter check in __blkdev_direct_IO()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Jens Axboe <axboe@kernel.dk>, linux-block@vger.kernel.org
+Cc: Christoph Hellwig <hch@lst.de>, Hou Tao <houtao@huaweicloud.com>, 
+	Peter Zijlstra <peterz@infradead.org>, "Paul E . McKenney" <paulmck@kernel.org>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Prabhakar,
+In the synchronous path, __blkdev_direct_IO() checks dio->waiter and,
+once it is NULL, reads dio->bio.bi_status. When the waiter is already
+NULL on the first check, so that the task never sleeps, only a control
+dependency separates the two loads, and that does not order loads. On
+weakly ordered CPUs the submitter can then see the waiter cleared but a
+stale bi_status of 0 and report success for a failed I/O. The completion
+side already orders its bi_status store before clearing the waiter
+through the fully ordered atomic_dec_and_test().
 
-On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com> wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->
-> Add the three ADC device nodes to the RZ/V2N SoC DTSI.
->
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Hou Tao reported this in 2021, and Peter Zijlstra suggested smp_rmb() on
+the reader side; that patch was never respun. Add the smp_rmb().
 
-Thanks for your patch!
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-> --- a/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
-> +++ b/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
-> @@ -626,6 +626,150 @@ wdt1: watchdog@14400000 {
->                         status = "disabled";
->                 };
->
-> +               adc0: adc@11c00000 {
+Link: https://lore.kernel.org/all/20210701113537.582120-1-houtao1@huawei.com/
+Fixes: 542ff7bf18c6 ("block: new direct I/O implementation")
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+Compile-tested only (arm64, W=1); the barrier is emitted as dmb ishld
+between the two loads.
 
-Please preserve sort order.
+ block/fops.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-> +               adc1: adc@11c02800 {
-> +                       compatible = "renesas,r9a09g056-adc", "renesas,r9a09g057-adc";
-
-> +                       dmas = <&dmac0 0x25b5>, <&dmac1 0x25b5>, <&dmac2 0x25b5>,
-> +                              <&dmac3 0x25b5>, <&dmac4 0x25b5>;
-
-
-> +               adc2: adc@11c02c00 {
-
-> +                       dmas = <&dmac0 0x25ba>, <&dmac1 0x25ba>, <&dmac2 0x25ba>,
-> +                              <&dmac3 0x25ba>, <&dmac4 0x25ba>;
-
-I can't find the MID/RID values for the second and third instance.
-Largest DkRQ_SELn value documented in Table 4.7-22 ("DMA Transfer
-Request Detection Operation Setting Table") is 0x1b4?
-
-The rest LGTM to me.
-
-Gr{oetje,eeting}s,
-
-                        Geert
-
--- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+diff --git a/block/fops.c b/block/fops.c
+index 0843797..da7a7c5 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -293,6 +293,11 @@ static ssize_t __blkdev_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
+ 	}
+ 	__set_current_state(TASK_RUNNING);
+ 
++	/*
++	 * Order the dio->waiter load above before the dio->bio.bi_status load.
++	 * Pairs with atomic_dec_and_test() in blkdev_bio_end_io().
++	 */
++	smp_rmb();
+ 	if (!ret)
+ 		ret = blk_status_to_errno(dio->bio.bi_status);
+ 	if (likely(!ret))
