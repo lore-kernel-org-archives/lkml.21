@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233552;
-	b=viBU6Rx1G25fgN2i30ZWnAduP96PhWO/tw4Ie9Xmj+gw8tk3RfM2Y0Wam4S52o8smlyI
-	 ybNc6LFD2OGeCUXzUE+VT9MkBhkjoW63SON7hDWcUUyEhvnSBSUFw1w2tKxfl5bp7jNzd
-	 1NSfwmfRuLaz/DDem3BvuXWgWsQxiw9FaDipNw87ibnc9M9YqOm6cSuPij6Z8Kx0bAaZA
-	 7sgtS/5AWsi3QKvOKCMG3XsJ458WvvtsCHpyLOc6JEzhf7gGuMId1lhhLSi0qnSUPE6ZP
-	 3eYP4lcBQmEzB8xV/DmmMbfCllLQfGtAQ3V35li/Dt1KcIi/2dvOtH/2SVOVH/VOdQw==
+	t=1796233619;
+	b=ZbXmxUGa8c3er99FMi7CE6CZHOg/O3zVr0vXMmwQ8BJc7VGeOwms4nmsACQL2Brb0x0t
+	 LwNqA8ehxyfrOktZ80oNiKk4+9NszOfSiXRFZ165WFEI5acMyAw2PEdIDTpvWe8GxfDRL
+	 Hc4sIw1Em9Hl8KuyfvT9XVQ44BxYrFUGbU7tF0/3SMGGOJH8ci+jrGNwWeUKOOUGe8cIP
+	 3iXtdd3P5MX0iT1albrDRPNzNYhZYVgOwU0Q5EYUq49GE03w10nt1V2V4DV5ahsEcEyWH
+	 Sr4iARAzvIuYf+2bgSUpOnyOsFdkBgL61a2U6vW8OhQUTecVxqQ/6kvXMha9uEMbttQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233552;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Qt1wtWi4gYAOh74rBWZtIY+mSCA1tO7jaNVGome2aes=;
-	b=jGiZRWb3SQ8RQ2Z6spq/vrqa0pMZ9e6Q0dhDYACho3+4rhkF+PCznk8JYlV8Q0YV03tV
-	 QdBS4oHj+KZMhhS2tTjgAfNpPBbJXd8EGjiLlvo9X6WvsuDefz5dvTkBDxrOFmEu1Tv8W
-	 TM+OBJIfAr7Gi3u963oPRMEV4t2PkCpvZ9q0E3JILDHVghLvUdgGiPObphqphOZuyDGiY
-	 bbDvI5heEi9AMa6kyDX9SedPwdE/QXCkdPmzXrjIrQYqpTbkcjsSa6U0/NWKVXTx0qMex
-	 NIRMJecPFT1Img/QP7Itl3qnT7fXCEGQBQ9sRKadxvyqGJQ7L4RANM6Ymjzwvc4PDvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233619;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=fXnWSkfoUmNvqMZUdPamIyIWLeHRT9P02MFYjiwiKrY=;
+	b=EfEi/waYDcBAhQOn9K+J7hLj3SJPFSaDUcn3GPWZjWo61j0AnMbvIUssSEpbLWBsew4l
+	 LeMsatw747fm1Fja77ayy4EsSAwG4Gvc6duoU7byETAOVQRhC2gZSg4oQz0lpejsgqfjr
+	 Ceq05iIpJb8m42Vo+JM7JW8KZ75SDhNJBK4ZtI7sUwtEHtheearhwStekRO5UrFwwWyog
+	 JotTDxBCT+c0iLLF09Cfwr21XKooxygLb2sYkJAUin8J4pGAfP1sBTBhVqgkiMe5sGGpJ
+	 UVyj41D91CKhZKs4RxrLIE4Iq1SE+qVkHVRapJkaA+1AHM9p5pN3+/YX2n2/pANTicQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sn7bCIp8;
-	arc=none smtp.remote-ip=95.215.58.69
-Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7+3eXs5;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A182606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:45:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A182606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E7C606A32D;
+	Wed,  2 Dec 2026 17:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E7C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sn7bCIp8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fneg7UIhi5PiyDJ9XzEvz4+GJMcODKihSLBHRTu7Lfo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796233549; v=1; x=1796838349;
- b=Sn7bCIp8pMYl98MyNB0sidkKh30CVx9eEt1EYv89Sg1Ay2foeV4FtOnDNg1bnsdZ6dz2SMkE
- ElbFnHCRYiuDtxaghWd98WB7FzmNRruy/fcGEFug21qpJ6kHZkReTNqYpx61TV409rG2Nk5akQm
- uBzd95nnpQ32TdjgxPyHeC9c=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id afecfe00cd6a4e07;
-	Wed, 02 Dec 2026 17:45:49 +0000
-X-Mizu-Trace-ID: afecfe00cd6a4e07
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9729e9b8-bd6a-483c-a8f9-86fbc3b557a7@linux.dev>
-Date: Wed, 2 Dec 2026 09:45:46 -0800
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7+3eXs5
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9568A1A18EA;
+	Wed,  2 Dec 2026 17:46:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 626626075F;
+	Wed,  2 Dec 2026 17:46:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6DE6D11EA0BB5;
+	Wed, 02 Dec 2026 18:46:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796233616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=fXnWSkfoUmNvqMZUdPamIyIWLeHRT9P02MFYjiwiKrY=;
+	b=r7+3eXs5MkZvpz62jfhA6whTPQivAhYbknlEcjHJf+bRDl5zxxtHStS12gBZszqCOvMxoB
+	N2G8gDp9SSlt7hiU4BZMEEA9ly+7rbzY3kmML0VqQ9rxwWabwgcJ+noat2h5CE+svRt6Pf
+	qTYHFhfIBoE0z9XHpjoE/dl3TZPeM52Xtq6cH2r1iXEGNRxlSM2/2xza7P5AcxEI5yLU0Y
+	4qEAWwEa/9jA3Ju0mmRbtQ4FGKMG7RL01gTg/D9JIa9G/NcmpJYkUXwG59QuLLrYvKmuSL
+	vbH98J4weKEHnK+kPZ/8qXVwDLs//3eTiteb+2EYdjdlN1JpUD+mFmUDNSddDg==
+Message-ID: <6c98259f-9d4d-4c08-b43e-a963538bacec@bootlin.com>
+Date: Wed, 2 Dec 2026 18:46:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,109 +62,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v6 1/2] net: pse-pd: add pse_poll_helper()
+To: Carlo Szelinsky <github@szelinsky.de>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Jonas Jelonek <jelonek.jonas@gmail.com>, Ross Cawston <ross@r-sc.ca>,
+ netdev@vger.kernel.org, linux-leds@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261128140840.59003-1-bugs@stellman-greene.com>
+References: <c35babda-b225-49bf-a3d5-fb352b7fd26c@bootlin.com>
+ <20261202173527.207388-1-github@szelinsky.de>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261202173527.207388-1-github@szelinsky.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-在 2026/11/28 6:08, Andrew Stellman 写道:
-> From: Andrew Stellman <astellman@stellman-greene.com>
->
-> A fast-reg MR can use 4 KiB pages on a 64 KiB-page kernel, with each
-> MR page in its own page_info entry. rxe_mr_copy_xarray() limits each
-> chunk to the end of the system page, not the end of the MR page, so a
-> copy that crosses an MR-page boundary continues in the same system
-> page instead of moving to the next page_info entry.
-> rxe_mr_flush_pmem_iova() has the same bound.
->
-> Limit each chunk to the end of the MR page when MR pages are smaller
-> than PAGE_SIZE. For MR pages of PAGE_SIZE or larger the bound is
-> unchanged.
->
-> On arm64 with 64 KiB pages (QEMU TCG, mainline 7cd8495c0f16), a
-> test-only hook built an MR by hand with two 4 KiB pages at offsets
-> 0x1000 and 0x3000 of two different system pages and called
-> rxe_mr_copy() for 32 bytes starting 16 bytes before the MR-page
-> boundary, checking that the last 16 bytes came from or went to the
-> second MR page. Without this patch, both the read and the write check
-> failed. With it, both passed, and they failed again with it reverted.
-> A 32-byte read within one MR page passed on all three builds. The
-> flush path was not run.
->
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-> Claude Opus 5.5, and both were reviewed by me.
->
-> Fixes: 12985e5915a0 ("RDMA/rxe: Fix iova-to-va conversion for MR page sizes != PAGE_SIZE")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 
-Thank you very much. Although this commit does not add variable page 
-size support to RXE,
+On 12/2/26 18:35, Carlo Szelinsky wrote:
+> Hi Kory,
+> 
+>> I would prefer here to use an internal sub structure with its content
+>> not accessible from the drivers.
+> 
+> Makes sense. poll_interval_ms is the only field a driver sets, so I
+> would make it a pse_poll_helper() argument and hide the rest. Is that
+> ok for you?
 
-it does address the NVMe issue you mentioned. I have no further 
-comments. LGTM!
+Wondering if there is an interest of having this polling time 
+configurable in the driver. This is not really related to the hardware, 
+right? Do you have in mind a case were we would like to have a driver 
+change this value? If not, set it to the default for now and we will 
+change it in the future if the need raise.
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+>> I am glad to see this development and have tested it on a new project
+>> that does not have the interruption line wired. So you have saved some
+>> of my time. Thank you!
+> 
+> Thanks for testing! Happy to add your Tested-by if you try v7.
 
-Zhu Yanjun
-
-> ---
-> A reproducer is available on request.
->
->   drivers/infiniband/sw/rxe/rxe_mr.c | 8 ++++++--
->   1 file changed, 6 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/infiniband/sw/rxe/rxe_mr.c b/drivers/infiniband/sw/rxe/rxe_mr.c
-> index 13cb28d3916f6e..258f8524ef06b4 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_mr.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_mr.c
-> @@ -333,12 +333,14 @@ static int rxe_mr_copy_xarray(struct rxe_mr *mr, u64 iova, void *addr,
->   		unsigned long index = rxe_mr_iova_to_index(mr, iova);
->   		struct rxe_mr_page *info = &mr->page_info[index];
->   		unsigned int page_offset = rxe_mr_iova_to_page_offset(mr, iova);
-> +		unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
-> +					   mr_page_size(mr)) - page_offset;
->   
->   		if (!info->page)
->   			return -EFAULT;
->   
->   		page_offset += info->offset;
-> -		bytes = min_t(unsigned int, length, PAGE_SIZE - page_offset);
-> +		bytes = min_t(unsigned int, length, chunk);
->   		va = kmap_local_page(info->page);
->   
->   		if (dir == RXE_FROM_MR_OBJ)
-> @@ -519,12 +521,14 @@ static int rxe_mr_flush_pmem_iova(struct rxe_mr *mr, u64 iova, unsigned int leng
->   		unsigned long index = rxe_mr_iova_to_index(mr, iova);
->   		struct rxe_mr_page *info = &mr->page_info[index];
->   		unsigned int page_offset = rxe_mr_iova_to_page_offset(mr, iova);
-> +		unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
-> +					   mr_page_size(mr)) - page_offset;
->   
->   		if (!info->page)
->   			return -EFAULT;
->   
->   		page_offset += info->offset;
-> -		bytes = min_t(unsigned int, length, PAGE_SIZE - page_offset);
-> +		bytes = min_t(unsigned int, length, chunk);
->   
->   		va = kmap_local_page(info->page);
->   		arch_wb_cache_pmem(va + page_offset, bytes);
+Yes, will surely do.
 
 -- 
-Best Regards,
-Yanjun.Zhu
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
