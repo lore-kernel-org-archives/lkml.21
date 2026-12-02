@@ -1,44 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181324;
-	b=XEYAlB8rJD3bQKonvEO4e7O5elfoLVj2plPTsT+bcOyF6JWtCYHaVmzlzxoJ49CWVY4F
-	 hXK5BSJdT8iDeM9+cGqkmYS+2cNDt3y+xov3lEwYM7ivst9WAC0PAaF0AkY9Mfk9n46tb
-	 V4p2R7MnwZL37gxoFGYzBFQux5pCUn5POLLs/eg00o+Q0kMQaQ1DDCsSMTrMfr0O6yts1
-	 SLl26c/TPa1hgL+S0hvBnfik/DzcfwWaR7PSu+7JwLKXqYjEus+b/zFmq9iPvwAW187ml
-	 Rtp9ElvpmIBsw+50h7h35H6hSfdJkaXkMDabdbS+5q0x3pkg8GfhmLPJEC9dBRwUdKA==
+	t=1796181339;
+	b=DsbchB8XKvMLyf7UwGDKaxIfaFTuirLwR9wuqufbydR9LX6JGri0R7rZANhjllxWXLJ5
+	 vAHsbCLHWbACmpybDX4gfJA2K4Zm1+1GnKS57xQ4WbhukFBis7A5Ogs8oTBgink+9vmqS
+	 bPJ1xvyu1why7PJuWmsh+O13sp0kMsXEa3+qsshc6X2ylBkG+75lvnC+sGtaHMyymE1DR
+	 D+JDynOidle3C90QIv+TUURa+Prk8ABqHAFSA9NtrV1go/5q/krYGtJRfFTRSwbgJ1P92
+	 OG/4WQFiBbYLs5ag/gT3CkPLTGF1mzSiddtD1XdIFxFPsVmjfgl/edGJmZgAfbnnX5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181324;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SBY1uhN7EEYkLd3q+vsDDnRvyDj/ee0fCl2Fgolmh2I=;
-	b=f+5Xif8njxFV3L0877xgtBqSHmQOa2c9R9GPRbxDJ3hZBdzewmzm8Cq6BqPZtlp7K37Y
-	 ZcuAXZyOokSRfvDS0pnF4498RQO7y7qLm1z1CMFRsxpxBU7YYdkYpOWtU1fAzgMTgiHJw
-	 AKfvEgUUeUq4guMEAkgcYPvBKDLunXMAUuM3FAMN4r1f3gSM3rGEK+5rNILk8M42rxU6D
-	 DZMuipHFZ5K3wyzRJtsyjFVfpRI9O+rOe/fQlDJbp2Lo3Hw+Kl7QQHW/Bp+z8lGubZgvy
-	 s5DPsCk+EpTjvCOXP1QYcR/nuS6EzJztExjs7NyeD3LFnej9pGS4M8FEssBYkmRlvDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+	b=zCrgtY4agTS1vDtM5Kk79dcxNUq9SZUhiLlGeOog1Wu0MnBsXYZh9M2QviuOhOnjYDUD
+	 GMVbbyJqS7KbbajGMlf7MLBugPque5XMef+nMQLpqOMKkS0jo8j9GbfK9kUjCFtfej6YO
+	 1t2ZcyDLzE3+DhdJa7e0qrLw6HnHdWeslgDDqvy8td3Z62jkwi4B8un4yLg6nMV0EMk+R
+	 KISAkXmCYZDGlR+UEoy3bw/B2xZEyDnsV0nzMiZtcgIGc1/TVvuSMi6i99mbFFoHb9YCs
+	 XPcu95zFLYw/SMBjFGq2+xZkBoHG39nEttgbUKyz8PL4X+7gnI2uNN0I3o1RsnAviOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E0F5606A31A;
-	Wed,  2 Dec 2026 03:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0F5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAWXc5IjQ9rymw4AA--.7518S2;
-	Wed, 02 Dec 2026 11:15:20 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wBX_BU3jQ9rGpg4AA--.26695S4;
-	Wed, 02 Dec 2026 11:15:18 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: emux: expose the hwdep device only after ports are initialized
-Date: Tue, 2 Dec 2026 10:13:02 +0800
-Message-ID: <20261202101302.1-1-xuhx@hust.edu.cn>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E17606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E17606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11963684f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796181337; x=1796786137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=jSh4IV9kw1rQqLhnlXNK+HgI8y6TD7OwBREQqZGHhLF1W3/qH3Y7rqp5gsAyGwm5Qd
+         FRJh6IHACbcFkx0XtLVWcOqvNhIuXGuHZ6eRqMm6HmcnFrL6Sjn9RjmSyXHjnhCYXWhQ
+         oryWIJXJtNsb+SLff0DUnWZQw8Ozc+NcIr2i50GviYZ08hKbtaYAAmAeX9VPOua0bOui
+         9D6Hjux+We0LrZwSDZi5pbbsYFbYwkwWwsfkK87opJnarGlFUcJ2mj54/IF+z+U6QAWL
+         LvW8FTsu/2yz7w8Y8tEoU569gL8KD0QOM6rZ/uHL+OFkMuApmfD1tcYHYQS9e2H24oa/
+         rmVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181337; x=1796786137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=PvmWLFxONjJk3sjWo0tkhsnvch2w1pF2V3FFGlROIFSoVA5TC3rQwTr75OoqVcEk//
+         VJv8AAtKdcnqBxdjOAFHwaMa6NTTIsgc/ZbDGEuJTTOXkOXl39xovPPAA9F8RexkeXqZ
+         IBQANsCVDGAYftvWp+kF4FuT6Ec1KjnJZbs6qsGFczs7ebQN0SEUeUP87ce15lZubi1G
+         BoSRHkcyVi9Pqsyy1cAfax4f5azv/P8bhggaQA2HDQ8GgFX33YOcDA35EKKHrjzAS5ni
+         jb+lKXEhb4/ROiyG7/veY6EoIXp7Dd+g44OIaE8isoQ+3Li2xFuz41TWCcJ8D1fUW9D1
+         M+5g==
+X-Gm-Message-State: APuU4Z/v4nOqfDlh3wBOELN3Wbvvpg5Yf7ZWLaCacSEF9S/ifhDzGywJ
+	/PU0T6ISgP5ahOmYatVv3qhzLAiWDAFqfmbuW9w3c8jm94yOzrx6n/f4NPUezQPju8Ne2YnT
+X-Gm-Gg: AZFdTZfrhUsqzD3SSuHf/G+bB1JhDrBX5ccw6s7i7rJK83lx1UXnoVFLKT1m/TvEA51
+	S8rQH6aUzkUMt33hl8M1Fn0WpiPoaKipU677kCFhPkSkf1EaHc1cSPjfmDPvxqNUNb0mtMuTwQY
+	4V8jGQI1gSY8kdiUulqwK3TpGcxfG/I+ayMTqRNNW1MKPYDPjv9H3BDockS37Zlx9FiCzlM5AWm
+	Zlz0U1H0RIcAlFeyV2wt0+lPJWAOIo2qtz1tRPjBg2xrViKG0O9o0r/y9nynUauEVf2XYUzKH86
+	PMyzZ0w5+oOzQJ++5NhE/AT+XTdOx1rH2ssfZvGamc3fMFynFqvqJXy6Hv4b2d5AiHEEYIajKMq
+	Liy4GRCRNEZxWvEiFHwirRcGVp4nLI3YR3eDmTOxCIQAcjCdGfbJ6KvrWOJ330a34Cqruvtbo6i
+	8/cH055pL03So/DQAWmzVIr75AQfv/ADbe82iYHS1f+K8uDsmtZKPlO/m14KKL41o6S4q+kjleM
+	RFxknwdmpBvAxf1FoV1KiHbOv7+2qZOJMp2EPOlsYBY5Oau84TX2uvk4cWyNhofERrSif/4VwyH
+	hiRTlB4OI0TVWd2il6DMOYqN7fD0MO/68qvX3w==
+X-Received: by 2002:a5d:5888:0:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4abb46bc414mr72657462f8f.46.1796181337234;
+        Tue, 01 Dec 2026 19:15:37 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:15:35 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	ceph-devel@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-afs@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-btrfs@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-nfs@vger.kernel.org
+Subject: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:15:03 +0000
+Message-ID: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,78 +104,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMAWXc5IjQ9rymw4AA--.7518S2
-Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7CFWUAw15JFW8uw1DXF4fXwb_yoW8AF1fpr
-	1UK3s8u397Jr43Aw4UAF1YgayxCFy8Gay2yw4kZ34jyr98Cr4rX348tr12yF45KrW8Cay8
-	WrW8Z3WkGFyfAF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
-	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
-	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
-	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
-snd_emux_register() creates and registers the hwdep device
-(snd_emux_init_hwdep() -> snd_card_register()) before
-snd_emux_init_seq() fills emu->portptrs[], and ignores the init_seq()
-return value.  A SNDRV_EMUX_IOCTL_MISC_MODE ioctl arriving inside that
-window walks emu->portptrs[i]->ctrls[] with portptrs[i] == NULL and
-causes a near-NULL kernel write (dynamically confirmed on v7.4-rc5);
-a failed sequencer setup additionally leaves the already-registered
-hwdep behind for the probe error path to free with possibly-open fds.
+From: Eric Curtin <eric.curtin@docker.com>
 
-Initialize the ports (and OSS/virmidi) first and create the hwdep
-device last, so the device only becomes visible to userspace after
-everything its ioctls touch is initialized, and propagate the
-snd_emux_init_seq() error.
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
----
+The patches here convert filesystems. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
- sound/synth/emux/emux.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
 
-diff --git a/sound/synth/emux/emux.c b/sound/synth/emux/emux.c
-index 4352c57..518019e 100644
---- a/sound/synth/emux/emux.c
-+++ b/sound/synth/emux/emux.c
-@@ -107,18 +107,19 @@ int snd_emux_register(struct snd_emux *emu, struct snd_card *card, int index, ch
- 	if (emu->sflist == NULL)
- 		return -ENOMEM;
- 
--	err = snd_emux_init_hwdep(emu);
--	if (err < 0)
--		return err;
--
- 	snd_emux_init_voices(emu);
- 
--	snd_emux_init_seq(emu, card, index);
-+	if (snd_emux_init_seq(emu, card, index) < 0)
-+		return -ENODEV;
- #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
- 	snd_emux_init_seq_oss(emu);
- #endif
- 	snd_emux_init_virmidi(emu, card);
- 
-+	err = snd_emux_init_hwdep(emu);
-+	if (err < 0)
-+		return err;
-+
- 	snd_emux_proc_init(emu, card, index);
- 	return 0;
- }
--- 
-2.43.0
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
+
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+
+Eric Curtin (17):
+  smb: client: Use PAGE_SIZE_MIN in the lock element build checks
+  fs/resctrl: Define the kernfs_ops as page-size variables
+  ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
+  ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
+  ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
+  nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
+  jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
+  isofs: Use PAGE_SIZE_MAX for zisofs_sink_page
+  ext4: Use PAGE_SIZE_MAX for the inline KUnit test data buffer
+  ext2: Test PAGE_SIZE at run time in the rec_len conversions
+  erofs: Make the decompressor bounce buffers flexible arrays
+  ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
+  dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
+  cramfs: Allocate the read buffers at init time
+  ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks() build check
+  btrfs: Use PAGE_SIZE_MAX in a static_assert and min_t() for PAGE_SHIFT
+  afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page
+
+Ryan Roberts (5):
+  fuse: Check CUSE and ioctl buffer sizes against PAGE_SIZE_MIN
+  btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compile-time checks
+  NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page arrays
+  coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
+  fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
 
