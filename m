@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224811;
-	b=3flvT83+yoX2yyKA/l0M4s9X0JH47x638GXtism8SLEJ6zS/5j2DItM0a3wT/mX8ru9u
-	 S70liVNM8jY9dVERzFrOze3cnWP0nvp8/ZTBSnmuNANEwPQkWsNIUwqqTc9+k+yWqE9BZ
-	 KuSuMQpHrKchnid2jniqrY3V1YWXWuS9g9P4zjC3wWHZXdbQV3cIWmznCrU02sstnfQSt
-	 pKD+zeOig6XRfr/3iwzXI2vYghse5wisuxVqFhIrNHUQgAl9w2/x0h0e6oBhs5o7FbZm3
-	 R5nlQGjxtR7fMKmnRQLKx+qWA6USUbHASdNVcBuOMuq6GrxbTP9DToFTItAk/KkURTg==
+	t=1796224878;
+	b=ZIhN9MOoQdMhJQKcM+crY0KZTuh5KpEyHi+4GL0SSnl72f14FU7SuEPEWW7wZK1Vy1VF
+	 j6FwchHK5NnAzLXha+SgmTQH1Kav6jj+oeAmc0kUSHKv6XazJ8fbVkoiYjAduaPUmhGuX
+	 Jv5NgnqTwps1hSFATl3u7Svewc0dnFqyzegWyfJnEB8BglbcxQJbArYibJpN7OlO3Qp2N
+	 1fbjpOP2weeGsMKVoUWsXdSycWvjT4nvwjwtEYe7CH+TCxNSIFuWf+rokXW3ybz8YxAdv
+	 JQF4KEWG8NCY4wyLjTvLEBwjXGf0MXJKicnMK6rPTD841pgP3jXxj2arB5/OgA8u/jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224811;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
-	b=klmEsxTv4+jRVeGzEwATF1jU6qdk9lPI3TdErGPiDiIsyGxTVu29Zr/WQs5Y/nSjTuT8
-	 8DXg5DYXTGF9g5r3Nz3t4ysq2yIKEPkpfXJi2YEfiK5TJ0RFSOF0ebEeNTZH+uqWfqHWn
-	 guwSX/IZbEKSHoraanPPdNyI4AvAOXej0X8elvIgYjavDqc2w/YoSwbNqG69Ycdo9hxT2
-	 0Z7v6wFUreZeDuwCWDN2+9MOMFx4hDOJZpAOw/OtX1L5hsgXqWpGkIPttOpyiWVSrKlu1
-	 pI3b22PBlVmY2PEvLWeVIeImnR3II75Z5y41OILR7vlXWq357tEb+JmPE7gLfhjVY7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224878;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 Autocrypt:OpenPGP;
+	bh=2fHZQ+rvh2J0m+27TPuYOtCVb+u1moWb9JQt2PlaK6U=;
+	b=RaKYCDDKsLJD6mKr5xTDksOQHX1GD7CDVAeTwgNviWNkpPepL2QcYAPH6P8MVvUwQXSY
+	 Uc12CFSuV3GfG+kde+s94kPevJuh64gzpeNaKZb++SfqGX9Ged/0PLuRZLwf2To444gB3
+	 rNW7jz+ZdsOnjQGEDkbPuJqvHk2OJRFyy/S01NFH+0++IIAXJzQNIEcCTYAsbI1tnjcq0
+	 pL2DdBH91XZdM9BZ8cSk1xKbqepC+5JkpNcpveuT7KhjUw8Q2oVraCzUKyJsf7Ceu0UAe
+	 qNl80vdDadzyR6MVjcd6Ccow2VE5fNfxZlF/5SyDS6wCj/q1AYmGMD4lZBcfx0hMj5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b="XDED8/ew";
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20A6606A31A;
-	Wed,  2 Dec 2026 15:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A34606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A34606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7081F000C1;
-	Wed,  2 Dec 2026 15:20:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224810;
-	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
-	h=From:To:Cc:Subject:Date;
-	b=dp+MGft6JH+KvpBxMbl+tv2Mnw9Cwex36DQdvPRgtwyuANZWZBiVvasxWyzXvxlcp
-	 FYzalsjCe0kQ6L6lE7QiZnqWlcwuAzx1HW9+mJXNHoMJezJWKZUlRU8wAaHHiS0h34
-	 oLbWEazzHVmhf5Leftv77fvBAuqtBjkOoo5h8fPysBzxcTHYfAO4ZAxMinJOliSnRU
-	 tAAWYdxJ/QzLINQO8v/LLlPSCGGf5tChVt+q6RU2QzdZspQiLVgIcq0DO4PFdX8rVf
-	 uOdCGGj/OX2B9MwXH2oKm6/7T8DhfsCohm2pgtVpWRz7Yl1xc8zlGXbKg+Eb1r9SJk
-	 aS2e/mKjs62WA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Cao Ruichuang <create0818@163.com>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests/ftrace: Support multiple error positions in ftrace_errlog_check()
-Date: Thu,  3 Dec 2026 00:20:06 +0900
-Message-ID: <179622480672.618733.5201288220652463257.stgit@devnote2>
-X-Mailer: git-send-email 2.43.0
-User-Agent: StGit/0.19
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=XDED8/ew
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 8E71E240104
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:21:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796224875;
+	bh=2fHZQ+rvh2J0m+27TPuYOtCVb+u1moWb9JQt2PlaK6U=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
+	b=XDED8/ewvptO46o/aWUzhjM2Ux/2MM+rtkakuGTcpcXCj7zmlY2QPD8RwqYk9Onzk
+	 qASxzuGGmmXY45Ux7lZJStF9jFVBfu0Zagk0AXwSb4p1MR44/d5Qr79O+HzinsR8P4
+	 oFYPtEMYPHkij/KysuGRt1w06g8opJUb2WDEjprNxpdPJVyRRwNeCSG3ahx4Azk8z2
+	 W9Kifoh1upG5yI54XdISna7JX5g/0gIRzJ+JO76kUmuYGID2+0s/BsMCVV5AUEw26f
+	 g+teSJGeYjHrDZmexJCJZOZxQ6Y6Ezad+8O7AA1MeljG8UY2wfokdgmYMOUKaCIA1K
+	 7toTVkDOgc9Fg==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jfhKz5wq5z9rxS;
+	Wed,  2 Dec 2026 16:21:11 +0100 (CET)
+From: Markus Probst <markus.probst@posteo.de>
+Subject: [PATCH 0/2] leds: add driver for disk leds in synology devices
+Date: Wed, 02 Dec 2026 15:21:14 +0000
+Message-Id: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,70 +65,125 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/0WNwW6DMBBEfwX5XCN2iQFzyn9UUWRsQ91i3Hoxb
+ RTl32tKpdxmpJn37oxsdJZYX9xZtJsjF5Zc4KVg+k0tk+XO5M6wwgYAkdNtCXOYblfj6OM6W0M
+ cOjTqhEMnK2T5+Bnt6H7+oK+Xo1Ma3q1ed9L/ItqvlG3rMXvK+iKrBACceEy0HgYlhRxbjWM7y
+ n7Dbmd4S6SelwawAmiEqLqylnXdcOA+ZaxXRgcX06yWbxXPk1duLnXwO2NQZHnO3q19sbVldmr
+ BLo/HL12pMuAYAQAA
+X-Change-ID: 20261122-synology_disk_leds-182da42b8902
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1760;
+ i=markus.probst@posteo.de; h=from:subject:message-id;
+ bh=xLoMbs8YvM1+p29vnxE0sNFfSJ+X3Bq1kCLbdbV9fdI=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEDdn2wZz3Aaw2xolQtrPHMblPhRnlwASGykvz
+ 2vCpmz4MoiJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxA3ZxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L7UQ//bM7045US7RkbaZYJfI+CdSdJ8udMfgp
+ tbrBAkPN6oLt6ITdi3IYrL2KbpmZyKhud/JuZAc8M4JYjlMRmNvlnKHCVPAeWVd8SKfY0uXl2vO
+ Tg5bdsNMZOoEPzRl32uEtwjV+hfLz0zEj6JMLwIiMmPwU0xVVcFgDUVT3Btdr11f6S/Je1xRS3J
+ knXOC8foJmmq37yczHRARPTI6ULiF8/NTcd5vYGN0LQZPm5DKBAb7YThxDIV4rAQtKbnIBxCfZS
+ ESqoDLVrvB9umOa/H8IwwleFYkXvvXqve5QTeXowQVzfRjE116FTaIwyPovrmA7X/9hciZcAQWy
+ ec95+pl2UHRbrxAJNRKqkE3Zc9zuu+FaOzHrzSyzSJ7iKNpVrTpBe2tioPK70kMiaJuHwKA9S5Y
+ XEXzKcJcBl+46OsmVqJBkTUL63+n/bWQFPjslF0sgZlcR8q0JKy0SmoquWvKJyMFabUy8iiggTo
+ ySznqSbfLz/9xM+No5lrd71o9arDYFZ4MMTOoCsw+M42MqqRvt9aW88z5dQKqFd6dP4qckX1BIm
+ GACUpcFe4WXkRJ/UE5raLQ4oUj+zcpGbX3oqjgCJ5ZUmfWlaaCCIIQkmaMQDwlLsZj4q9seQJTG
+ 1RTxdFxtBE8SwQdHjL9n01fFVWwHTlFIW3Qu9GfX66l2ez512zvc=
+X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
+ fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+  keydata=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
+  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-From: Masami Hiramatsu <mhiramat@kernel.org>
+Yet another user for the rust led abstractions.
 
-Update ftrace_errlog_check() to accept multiple '^' error position
-markers in the command string and succeed if the caret position
-reported in error_log matches any one of them.
+This adds a driver to control the disk leds on synology devices.
 
-This is a remedy for the previously submitted filter error position
-fix patch [1], which corrects the reported caret position in the
-kernel filter parser and updates tracing-error-log.tc accordingly.
-Because newer ftracetest suites are also run against older kernels
-that do not have the parser position fix, allowing a test case to
-specify both the new and old caret positions (with a comment
-explaining why) preserves backwards compatibility without weakening
-other tests.
+Dependencies:
+- LED Rust Abstraction [1]
+- Rust I2C SMBus IO backend implementation [2]
 
-[1] https://lore.kernel.org/linux-trace-kernel/179323794702.740114.679129900715570251.stgit@devnote2/
+[1] https://lore.kernel.org/rust-for-linux/20261113-rust_leds-v28-0-b8cf2f74fa57@posteo.de/
+[2]
+https://lore.kernel.org/rust-for-linux/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
+(patch 1+2)
 
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- tools/testing/selftests/ftrace/test.d/functions |   22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Markus Probst (2):
+      dt-bindings: leds: Add synology disk led controller
+      leds: add driver for disk leds in synology devices
 
-diff --git a/tools/testing/selftests/ftrace/test.d/functions b/tools/testing/selftests/ftrace/test.d/functions
-index 826141e299e5..80c0cf3d5e2d 100644
---- a/tools/testing/selftests/ftrace/test.d/functions
-+++ b/tools/testing/selftests/ftrace/test.d/functions
-@@ -191,9 +191,11 @@ FUNCTION_FORK=`(if grep '\bkernel_clone\b' /proc/kallsyms > /dev/null; then
-                 echo kernel_clone; else echo '_do_fork'; fi)`
- 
- # Since probe event command may include backslash, explicitly use printf "%s"
--# to NOT interpret it.
-+# to NOT interpret it. Multiple '^' markers may be specified when older and
-+# newer kernels report different error positions; matching any one succeeds.
- ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
--    pos=$(printf "%s" "${2%^*}" | wc -c) # error position
-+    local command rest head pos N
-+
-     command=$(printf "%s" "$2" | tr -d ^)
-     echo "Test command: $command"
-     echo > error_log
-@@ -201,7 +203,21 @@ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
-     grep "$1: error:" -A 3 error_log
-     N=$(tail -n 1 error_log | wc -c)
-     # "  Command: " and "^\n" => 13
--    test $(expr 13 + $pos) -eq $N
-+
-+    rest="$2"
-+    pos=0
-+    while true; do
-+        case "$rest" in
-+            *^*) ;;
-+            *) return 1 ;;
-+        esac
-+        head=${rest%%^*}
-+        rest=${rest#*^}
-+        pos=$((pos + ${#head}))
-+        if [ $((13 + pos)) -eq "$N" ]; then
-+            return 0
-+        fi
-+    done
- }
- 
- # Helper to get the tracefs mount point
+ .../bindings/leds/synology,disk-leds.yaml          | 151 +++++++
+ MAINTAINERS                                        |   7 +
+ drivers/leds/Kconfig                               |   9 +
+ drivers/leds/Makefile                              |   1 +
+ drivers/leds/leds_synology_disk.rs                 | 441 +++++++++++++++++++++
+ 5 files changed, 609 insertions(+)
+---
+base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
+change-id: 20261122-synology_disk_leds-182da42b8902
+prerequisite-change-id: 20251114-rust_leds-a959f7c2f7f9:v28
+prerequisite-patch-id: 432510e001a037b2220f63c4e20d6b7650f6efc4
+prerequisite-patch-id: e75e391b393ce7a10fd541e1c8b223c0be0c2817
+prerequisite-patch-id: 8149d3294f6b99a672cb468c4992dfd8101e6650
+prerequisite-patch-id: 9976190872fe26c2a980c66a4ebc050fd2bcaf71
+prerequisite-message-id: 20261201165508.39336-1-muchamadcoirulanwar@gmail.com
+prerequisite-patch-id: 8741958d13c628fd7b19b96c3b3dcbbd30ddfb48
+prerequisite-patch-id: 13b003555af95fc3e45de60a39e9a0ff8aabd1bd
+prerequisite-patch-id: f28d13f870e227b99920bc10f9990d8f713f8c00
+prerequisite-patch-id: 5ede68001055ff3faddde5d3173f84ebce2f3e92
 
