@@ -1,106 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206270;
-	b=nXtQZkyc50sE9q9Nq5zbSblyVKmcF/X98GDB1fA+REahYmQP26muPc7np+E8ySx2lkeH
-	 mXT5SYmjrawALJB1cs9ke7FLppAk/scrteeh55FgnpYx61pQe2cN6OED/azpVgtC1ttCF
-	 YCaYfTjGK8nqgqYZm3F4RlS7Q0EB5yTzmUpxB4ue+qNK5yLqhrK+njb3Z900QSvbiDuKu
-	 yC/yvXP5B7PJUjeebHuucc9nTIzhyb3bTRkksm/eSh7E5karodUpcwh81Vx1izJZ+eTqa
-	 VKBfP11TpaCNK1sPJpaM11Y6i41W/59tIFZBjoYmYbb6eKPtbnuMZ1LohsGwwUC6omg==
+	t=1796206271;
+	b=jqQrdHQ3Mn/3v28rV6eYBk2MGsZYMO3DhGaVOQNPR+iY0Zw1KM8JPYd4nUV8Rq1eXhBI
+	 AoD2Fhid7nkKOkY4czs/gBk9kTyxcevT6Rd9Y8j8QSKIemptAF51AXYiQXCSzqXlcmhlq
+	 wM3m1ivIfGD80Or4VFoJYUsVrYvr1FCbSXn8XJU56GcuJakcQH43wzVt08MUsywyXrzkr
+	 6LCaa7weWbyEZQVu7hjzYlvZymLKCmLuBsNmnRfwxWpgWbzycVpbIbC3benoCmRSDcHP0
+	 f+nAbEZ036+SQxQGntXuZ7EJM0jtOpj/VDRvVFfJpjE43/2mFnhS3azlPLWRGG1dvPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jo48R/rzPU0am2rQpuYXg3SJslqV2Kyaq0H7/Wb2Q9o=;
-	b=oaoLtOVBPg8Qc2D9FGyU+NG521baGe6RQKhsIYr4FmMY99Wr13QvVxhso5Bm5tk9f0Qj
-	 S8b8qNQJcL83lDfFdZDRDmfksUylytq+bY7R/R9Ot9m0QettVglXW860gg6J7l1Wk/vB+
-	 GQiVTeVLjpoOdCOSp4WbiL7aVUyKhlXygjCPKCBtija4cslV4Ru36YzxzGHXsIycvxdTC
-	 TqKe8cqnJs8SesbJG9z38sOm01a0s95Oszv3SnF9+hGWX6VSuh7a0Cdy028JyAcdCSuLq
-	 rpSSWMpD2+L1yItkmhj2+jmmS+UZPPomMQHbcF+vJ/espCCYSDU/YcWYh3nvy8oWd4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206271;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=tuBZgOzZhwkZERIhteRVm/EoENwCxuGVZT4DGG0KnCA=;
+	b=Fhw8OHqWWDfqMkSwFhVtKtoMumNSSTYwn7sAOWZAiFSxOoIpsaW77QYTrFyVit9eZBvj
+	 2zj4msgOnAVwg+Dl/H2mzTyFF2nIKuuwTDwqYPVRQPl6L1Sg5oPij25vTUtYwNGq5o9ge
+	 Q+56hsNDYU9W+9iJlQwOUdHN9/rza2n4ERdRpT+xFgORn3ozO2FfRVz6VFm8PTJ9EknVY
+	 SErfI9ym81uUnP11z+6RkSU8u/i1eMcaw7IolGhVDBe8hCSb/jXZrsHEWlj6WKyYLiSDG
+	 theTWSWJLpiAMFZAvDwxn8nkyRzzE5PSxudbNRnvHIJ1O9OYlmkeioMubPn6ax1tEBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKMr0b88;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CF8606A6AC
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CF8606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC3B60A5BCD;
+	Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC3B60A5BCD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XKMr0b88
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so66837935e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:11:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206268; x=1796811068; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Jo48R/rzPU0am2rQpuYXg3SJslqV2Kyaq0H7/Wb2Q9o=;
-        b=XKMr0b88DgS+8Ku9kDUWTsCASzEqCBmFNpXY7Yn5OVRtGLAz83KSuwFpWT1Or55HLg
-         uC6mI1xsFBxPClWp9JqQoKEyHz8OrURAbti58NpaZyWwBoMOrdCT6q6uOlMvBaiNoc4j
-         5f2g9+pnDbWbHgFp7IpnbZ/d9VlJO9aAMydaPw5/x/6U7Y96nmUlgQ9mxiAvHVPjyg5v
-         xuk+8M3nogj/OvpyfjqRHA7xLevnoS8ukIB4BNbsFdBQWBgWBvSSAuAx2w2XWhwfufgo
-         VcRHQDpeKQCFmZ6xdIvCNGcII05UuXYHAgh30MatIflegbOjyQF0hNXSp1yrIqYQbt98
-         NC7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206268; x=1796811068;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Jo48R/rzPU0am2rQpuYXg3SJslqV2Kyaq0H7/Wb2Q9o=;
-        b=OvOFA5f0MDw2vODkKDCyRDvXlgTSZ2Eb9K+hSjJ84s3MV912IMyr/SO9hzZySce6MT
-         0GNEvq8ClPj9zJnDe9GRSo9uZcrZ0gW2jSVzaW0WCv+YWOKqKmOtn7jS2jAH/PPKBF9J
-         KG1Ef+AvgtVTyY4JhV8LHCCwCzl9lcUdaKwLm1hTqsrC3Z+60wFltSruCW6lM8pmC6FZ
-         v9CSSEeNx/IZJVuBAWZDo0qbvAySRfcUqdZFclv8NWUghESpAJlGk9vx+K8OWmgxbfop
-         QQxXoEY3RfVyNDJ2QLluH3S+k85Z+TzHb0HpQpo2R1ZXo5yMPOTQW6X0F8Hol/LeZpqS
-         gLxg==
-X-Forwarded-Encrypted: i=1; AL+hErG/l/F0dKMoC4BQubZ8hMaltddfFC+S70+2YWXjwZF0ahjSHmB+2gb+K/E2GI08N91+04MO8JlcXa2GG4o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wmxde+ujIRr3doYDy/62aKcQrZLqtUnCXcd7jIwhvX6iMp8Rw
-	Qlx8rkPGtthqXIn3H7wJp1iRAKiw7rg6P2AAApFfBCvFwSwFrJRhbwNs
-X-Gm-Gg: AZFdTZcJCKUMRRBhAi1UPIUw3Hf1qas4seQUvK3JXZupH8dCs5AWYcg3xbnSyz/Jdb7
-	PIrlFAKqJW6kawht6yCzTvTWbGOMds1iaeDzAJRubasGD/+a5MXTwprr0N8zhqrmiepo0i+0HLm
-	vP8+Pnmw8jIZmuSfgZPXbmVw8DVVGYxFAEm/H/8IV1zMnQO/UbTGCZcIBZPmGEKAc6lOBN+l8mp
-	B9jwP/F7NrjAN/WFpLjiMJG4affGMgExq1vlj1Fl4q0I2gmgwU2KhGylo3YlwoZF1XPiCNb5LHi
-	6A7UkgLQ9AGoa2bmSSPL9uSMgGDvnqbLpTAFdzWIPnzIaH7tP61Piyhiu8bIKNGpKUc8H90BREW
-	cL7y5zGugZFOOQlgqFlOnecL5DMCJgmKX/F+HHv01sbGZSgZNEfXlv4lgveZV7tAmV9cSdf/wc6
-	sbj+1H0Z1SKMJn+tVo9y741GshNykF5KzocK72GUQfcGqJ5UQ2XjzrHE+IfmPcWku/gbBN8SveA
-	B/cVtdFOHimCpMgnn+Zicny5kITW1yApgQoU1egUh1bQgDIHTyz7ZC1ALAxfsgnELwhGLyOyy3m
-	zHknhm8LJBN512xTGAhVI99OKr0iiZ0k9Q+PRBhQxM3+Wg==
-X-Received: by 2002:a05:600c:4755:b0:4bb:7033:de79 with SMTP id 5b1f17b1804b1-4bb8881dd02mr826355085e9.35.1796206268157;
-        Wed, 02 Dec 2026 02:11:08 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.11.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:11:07 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Corentin Labbe <clabbe@baylibre.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: [PATCH v15 34/35] crypto: amlogic: keep the cipher key/IV buffer per request
-Date: Wed,  2 Dec 2026 11:10:35 +0100
-Message-ID: <20261202101036.116145-14-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
- <20261202101036.116145-1-jnieto.alaber@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh4WW2z45n4;
+	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796206240;
+	bh=1dh3s0BHd1Ih4FUoV3js23g+mj1Sd825yYUVZyhqnmc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VJwDRjith/ustDQZr7zqb7qSh4kiN1Ra4DUAWtAauE+m/SjLj7I3EdedmXsZyiL9m
+	 CH/H7Zd/VaXV6ILLmSUskNNl4MqZNkjbHQ9iSqvTYTojEjIG8b8toA2Q6rE+81skAG
+	 iy3mjjEi2p8l1V9z0FfAuhIkTPrn4Zcti9cWYO9IuQNbtOUHpP/AoSQs5mnUtN+lB7
+	 oN2BgquUzXddITknqc7POQTINOBk9BAxFSJ9hlKnvLb+R+BklL5QJa/Qd0h1yrFMyN
+	 tAxF44iXcIZqbHhWoDHsOuZ3+XZ5ZUO8BIi2gxlInqR/v25SF/FXzxO3/SUqMnI3Wb
+	 duDRuWSqXpYXg==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh3mctz4DQq;
+	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jfYRf5159z8sgw;
+	Wed,  2 Dec 2026 11:10:38 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396E15F9D2;
+	Wed,  2 Dec 2026 11:10:32 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info>
+Date: Wed, 2 Dec 2026 11:10:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,129 +74,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
+ after the device is configured
+To: James Clark <jjc@jclark.com>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+ Matthias Kaehlcke <mka@chromium.org>, Johan Hovold <johan@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Bastien Nocera <hadess@hadess.net>, Arnd Bergmann <arnd@arndb.de>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Douglas Anderson <dianders@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <cover.1794018128.git.jjc@jclark.com>
+ <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
+ <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
+ <2026120143-earplugs-cyclic-e886@gregkh>
+ <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
+ <20261201115842.3173386-1-jjc@jclark.com>
+ <2026120147-snuff-praying-afca@gregkh>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <2026120147-snuff-praying-afca@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179620623285.800880.4385033503100878381@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 396E15F9D2
+X-NC-CID: qCoKpFAGaM9HKXJ9R//oG3yhREiXYj79/2Eme2oz9/+ByeMH/Z0=
 
-struct meson_cipher_tfm_ctx is shared by all requests of a transform, but
-requests are dispatched round-robin across the independent flow engines,
-so two requests on the same transform can run concurrently on different
-crypto_engine threads and race on op->keyiv (the CBC IV is rewritten for
-every request).
+On 12/1/26 13:41, Greg Kroah-Hartman wrote:> On Tue, Dec 01, 2026 at
+06:58:42PM +0700, James Clark wrote:
+>> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
+>>> See "On the BeagleY-AI, this results in a probe loop, which has broken
+>>> booting since commit f918e3804498 [...]" quoted above, which is a
+>>> 7.4-rc1 commit.
+>>
+>> That's right. The bug in onboard_usb_dev is old, but the regression is
+>> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
+>> because of f918e3804498.
+>>
+>> Maybe the best solution at this point is to revert f918e3804498.
+> 
+> That's fine with me, it's not a USB patch :)
 
-Move the DMA-mapped key/IV buffer into the per-request context and use the
-DMA-aligned request context accessors so concurrent requests no longer
-share it.  The per-tfm key is still kept in meson_cipher_tfm_ctx and
-copied into the request buffer.
+James, given that we get closer to -rc6 and you seem to known how to
+submit patches, could you be so kind to submit such a revert?
 
-Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
----
- drivers/crypto/amlogic/amlogic-gxl-cipher.c | 20 +++++++++++---------
- drivers/crypto/amlogic/amlogic-gxl.h        |  2 ++
- 2 files changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-index e3a0b75c7daf..3264264514f5 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-@@ -64,7 +64,7 @@ static int meson_cipher_do_fallback(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(areq);
- 	int err;
- #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-@@ -145,7 +145,7 @@ static void meson_unmap_scatterlist(struct skcipher_request *areq, struct meson_
- 
- static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
- {
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(ctx->areq);
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt = container_of(alg,
-@@ -161,7 +161,7 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
- 		return;
- 
- 	if (blockmode == DESC_OPMODE_CBC) {
--		memcpy(op->keyiv + AES_MAX_KEY_SIZE, ctx->areq->iv, ivsize);
-+		memcpy(rctx->keyiv + AES_MAX_KEY_SIZE, ctx->areq->iv, ivsize);
- 		dma_sync_single_for_device(mc->dev, ctx->keyiv.addr,
- 					   ctx->keyiv.len, DMA_TO_DEVICE);
- 	}
-@@ -185,7 +185,7 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
- 
- static bool meson_setup_data_descs(struct cipher_ctx *ctx)
- {
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(ctx->areq);
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-@@ -228,7 +228,7 @@ static bool meson_setup_data_descs(struct cipher_ctx *ctx)
- 
- static int meson_kick_hardware(struct cipher_ctx *ctx)
- {
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(ctx->areq);
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-@@ -301,7 +301,7 @@ static int meson_cipher(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(areq);
- 	struct meson_dev *mc = op->mc;
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt;
-@@ -336,7 +336,9 @@ static int meson_cipher(struct skcipher_request *areq)
- 	if (algt->blockmode == DESC_OPMODE_CBC)
- 		ctx.keyiv.len = AES_MAX_KEY_SIZE + ivsize;
- 
--	ctx.keyiv.addr = dma_map_single(mc->dev, op->keyiv, ctx.keyiv.len,
-+	memcpy(rctx->keyiv, op->keyiv, AES_MAX_KEY_SIZE);
-+
-+	ctx.keyiv.addr = dma_map_single(mc->dev, rctx->keyiv, ctx.keyiv.len,
- 					DMA_TO_DEVICE);
- 	err = dma_mapping_error(mc->dev, ctx.keyiv.addr);
- 	if (err) {
-@@ -395,7 +397,7 @@ static int meson_skdecrypt(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(areq);
- 	struct crypto_engine *engine;
- 	int e;
- 
-@@ -413,7 +415,7 @@ static int meson_skencrypt(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
- 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
--	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx_dma(areq);
- 	struct crypto_engine *engine;
- 	int e;
- 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index e76576f05271..2a298763b99b 100644
---- a/drivers/crypto/amlogic/amlogic-gxl.h
-+++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -125,10 +125,12 @@ struct meson_dev {
- 
- /*
-  * struct meson_cipher_req_ctx - context for a skcipher request
-+ * @keyiv:	per-request key/IV buffer (DMA-mapped)
-  * @op_dir:	direction (encrypt vs decrypt) for this request
-  * @flow:	the flow to use for this request
-  */
- struct meson_cipher_req_ctx {
-+	u8 keyiv[AES_MAX_KEY_SIZE + AES_BLOCK_SIZE];
- 	u32 op_dir;
- 	int flow;
- 	struct skcipher_request fallback_req;	// keep at the end
--- 
-2.47.3
-
+Ciao, Thorsten
