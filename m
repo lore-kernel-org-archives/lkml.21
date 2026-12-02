@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242578;
-	b=BzP+ljWybm3UWw/tyDtxPkyXyGYAKVHP6z81SAIoFNqarmZkPODWRVJjtMqDWIn2aswH
-	 XDSmhj09kOdrCeYYuO7+eAPzfw4dE1+/A3vU6upfN5IuTRFnJXMB0n1kfY01Ht70hcCmr
-	 TT6kbpRpNiFjZiJN/zidBIhF9ETIEJMSqcVa3O90vecxwD0Q/4cYe+45N4jLO78MeP9ta
-	 CYbqyRc+1+QXKpLbCwRFBR2hQN4HJX0lWQ/37snxeS71QjwvnKGc70PJQEE5jXiDoOoWx
-	 NK+Iag6aSUed3bauB5CtUiXFiTJK6SH1Fl3jJ1JKGEhTVB/SpauvePAEgzFx5aRk3PQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242578;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=AGQdM0iTE0VVbCuopHX6bKIs1gatlkoYeoKzQLrh0T8=;
-	b=VjMs9X4QuW02xQe3E/OtrDYv2PUIjzmbOpHAIzN2iIUXeaEhjWgAHT9k9YF/OKissTFj
-	 ZkwB1W+d33xGjiMO9FcW+uECmLvaH2JdpO7MsWUW8D/3CA0MClkbxkBeobk4vuUeJpw8A
-	 YZQtBKaNx+kucWqRmTgb2d8o8bDftS/wVpWF5GW7Vcuvk6k7yUdU9iq0LEE4WWvGZYBc0
-	 luGQAgvhBRefAit/ikTdxZoX06X8AQnCELu3ey8LVy5+7jGRHcEUWrpaUplsZEhRxSj5b
-	 x0uGHbp2orQ2RtxXZLxrgdM+oSQVEaSr+YhlImi21o2/yWNbQkw35pcDQX8Pihb02zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oZcxc9db;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796242586;
+	b=rTMLVdUcs44e/A4ior5M+fbZO57YTQZIvRjWCJSOMyC0Ecy0VTNQ9EcivDRUo8JCeawN
+	 xRxdSV9FPNN7PY9sQTVechxKehUoYFeNqDVafXzrsoir1/n2rOUPoTCOiou+ACrIuI6om
+	 lHpbInk2iJm1JEkA+lm4BCPyISyrmoaSIGcxcs96CTOm46xYGQXv6E5GNZsBG5wRbq6r1
+	 7uyJlni94UVy3wgxtJEUgQX363uZDkq3t1TAtSCyBUvhP30VyHuz5JI1cS2vDv/OeFjUz
+	 qFU1diQQj+AzgLhmLkbtfg4cgFHZNTh5XlAcVE+uiRZVYW0BPVA1E74KOdB3rXk53GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242586;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=;
+	b=cyvVU8EDcWboNFECJjNYWvwv9qoiNO7pYxxAWkKmgs6GtS5J6o3blJExiKiN4/pvhIgF
+	 g5unDUlVpS78/9Zl8YyjZzYW0ci+YBmceSQVYPUcbomkfwBppcOj++uzhSk+ZQW5Q7t2H
+	 XWg6qq46mdGW1sjnfd2bzSl78VW4+KEYpL2sQG10hQ6HacSBykS/PhNT+ibVxh8d6SIHl
+	 iWnajsBKEg5bbKwhRUb9Zhy6uUsSzYurpIAFSE9ggHPoOUODOAeRyrXEj8yyrhe4LqcY6
+	 dzTJaqhgpE0NeARWP+ttqMw866f8WgOu8MuH4Kpc448xvJ6SsW8AbV6InL7EkauEt0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpi13dV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18721606A682;
+	Wed,  2 Dec 2026 20:16:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpi13dV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796242585;
+	b=dX1F95cejAqcBzEpcMdy3pdlW52i86nv1ow5PMBwyucWqmu0KxJKxzbMKUsHgByWcDfj
+	 fWo8H0Y26KTjfBm/Vbrjlgq1bCzZMU1/eWxkqD4B3tfW1lPG/nx2sXUTGz7IR9AVPnQH2
+	 xO3wf3M/2LPSdPFI9wF914i1AoWLcJwwhcbo4Sz3hxvEb9SJ+xDF/+wKZouILQVJrzdoC
+	 1oBj3gTCoZauNU/a7GWUHAzLzqNOIWmoJRsqGSgvFYMfM23fA7dJtRPNdE6G5z+Vkg3dC
+	 to5HI1LZeOqkCmstf5HMNc+BhcsW702xRKRjaWhAZSl+1sUiVErlcaE3nbkv6RGNp+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796242585;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=;
+	b=yV+0kQva4sl4Zr/uxxiT+n8TQDnPsbDWfwSZ3FVgOtZI3RsHsvi1xFQmk2604JO7zlpX
+	 Zju56tLixZft4BftAteKFSb4MB/shkbfw2oUKiM2u5tMP4nr9bg9b9ksEC/SoskvJLEMs
+	 C9nMxSsWn/YuVU9k/qirAjoBHeKf84yMFRS7Drs0fWqZUbVtQX068AwBkVfOBel0Itl9d
+	 qAop4Pq7i9X+oSGL+xVq+dBexnDoaubCKGoLzViAZBc2fJJ1JTOcG7YMjz1TTRkeRztTz
+	 NDp4p4VCPQlOcaQlugZb9SSPf/WFo+75RN+cTIUw/07ylhEjo9mAY/JXVoWSsFEU3xA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA69606A322;
-	Wed,  2 Dec 2026 20:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA69606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oZcxc9db
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4iDs1457636;
-	Wed, 2 Dec 2026 20:15:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AGQdM0
-	iTE0VVbCuopHX6bKIs1gatlkoYeoKzQLrh0T8=; b=oZcxc9dbf9ro/Ohr+nEVKK
-	Gd5Zi7tudZkMD01B6BYRKkFsil87zP+Ybxfa2pK26GFmjfDJHCLuop+eOct0ZOb+
-	PPXAvLM/NCeaZWfojXsvx7QwtxuJn0dqnoJBZ1olOgeKKW8cJVl04aFw1Rsj1sz6
-	8nLjhGNwpsfcn4rp+CvTCOUKSEWHRccZK3R8CEEIQ6vwUtLBtM48vGeucczqCre1
-	juDX8FrM1gwMbaTGO8vcIFQnax4BA+0SXsperTI4DemD07H5QDXzaFcoGISng83S
-	/ZMdiQFzhuqg5JvrvXkxvOnIavlkRxeR6F1gBHj0qpQhho4cBXqAqP/OUZpBPgzw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf43ts6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 20:15:46 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2J4Gr42859109;
-	Wed, 2 Dec 2026 20:15:45 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsbav0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 20:15:45 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2KFiId29426194
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 20:15:45 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D027958069;
-	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2503C58052;
-	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.77.162.217])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 20:15:44 +0000 (GMT)
-Message-ID: <6d816790f56a45f95790dd240c56f1625fb5d66e.camel@linux.ibm.com>
-Subject: Re: [PATCH v2] ima: Fix out-of-bounds read in ima_read_policy()
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Bruno Meneguele <bmeneg@redhat.com>,
-        Roberto Sassu	
- <roberto.sassu@huaweicloud.com>,
-        dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
-        paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
-        fabrice.derepas@canonical.com, Kenneth Goldman
- <kgoldman@us.ibm.com>
-Cc: linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Roberto Sassu <roberto.sassu@huawei.com>
-In-Reply-To: <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
-References: <20261202105724.3056284-1-roberto.sassu@huaweicloud.com>
-	 <DNAA2KXTP7QV.CTM6YZ3WHTN4@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 15:15:43 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 9976A1F00923;
+	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242585;
+	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=IKpi13dVYQokhdi6EXbGEXb7tzw6YBP46rY0pnLeCH/cFivb+r2Dwxi7yb1iIYZjp
+	 Des5tL9eFaYJai2DGrQUB2+ot5OGyxDhHhpjhuvI7txpv00eAbISF6zwnG7zfQjuDj
+	 kBQLcQpJ3cZd2DSK4m6MJrpHlyqNhPSPJVtshEa7eazAPdC/U/EoGXTWDLkznwKjiK
+	 E31kzPUdrehBzK6sfLsXslhwsJMgg8xP21ziQL6WohImh70wa6xtK+NijBT90yrBxs
+	 cR3ZnjhgPhsTq6jl1E05Ha2OPVHSSLZScEJj7k/YbJHH2wVMb/Icxf3s9ccwh7tHeD
+	 TLqT8rTfuZy6A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 29AAC4F650;
+	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Wed, 02 Dec 2026 20:16:14 +0000
+Subject: [PATCH net v10 4/5] net: phy: run a postponed PHY interrupt
+ handler directly on resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,121 +83,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfX0/9/iO40GmXg
- 2obyrEfhJbehGCL9UDb/PMKhUIYHd9TkvUGz3GMcEfAc/ofCQtH+DUbrGg83XXSnZm2SxYuBSj/
- mZmlPic3s/QZB5JAhHIDEhunHSnlq/s=
-X-Proofpoint-ORIG-GUID: 0qfzmR-5DV_CNRavsObNm50ZfM8vSxwm
-X-Proofpoint-GUID: 7THzAoDaSzOnomiGj1XOBrLJCVC7HYlv
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b107c73 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=DfNHnWVPAAAA:8 a=NEAV23lmAAAA:8 a=UXIAUNObAAAA:8 a=i0EeH86SAAAA:8
- a=VnNF1IyMAAAA:8 a=20KFwNOVAAAA:8 a=QIhr-27iAAAA:8 a=lT5sErzFNmj0oS74rUIA:9
- a=QEXdDO2ut3YA:10 a=rjTVMONInIDnV1a_A2c_:22 a=a1s67YnXd6TbAZZNj1wK:22
- a=cgaYBWEFosGJW4rWv5Lf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4MCBTYWx0ZWRfX97H/anmrB2Kj
- mZwLXnsZxgA72AmIqwWZ/XjbUj/P0S4Efjl7mfcYOYDFBcMZZJoJuvhC6f8Q/Pmlm1takLjsBvL
- 1ddaqgAQItvLorLK4P/AYfbdqFashU3Ty6EyyEws9X5CnUoSVADpEKDrmpH8Sax/fCMZCkzhQxB
- BNYIM/tIfS6qVq+GmqxAZsM/DaJnFr4025jKG7WI1PktkCSQ+yutxoAhZTDOLlLypcUG8U0JjWF
- DQCfbsgjs25oj4Jg0Mcuk/6ShihS7t1Z0NtW4OhpB4xeWZtJzA9QYVGW6V2ufQx7jHLkbyf37kv
- rEHVIM20ioe/yBGM9YTaheCDaRDu7nxft/04ItKUD9NlgHkbW2AObEJUu9U09LioodhgT9LBumE
- lia3RHkCHf11unHAwh0dyABw9qU9j5AaKJF+0Ah7OeOMfiMivOmgO52AOX3iX43ihVfK/2Jtt+2
- wAVAbKP12gGBTYQCs1A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020080
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-b4-phylib-mac-pm-irq-v3-v10-4-2f938d473f17@iav.lv>
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5865; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=MvhLGwGvovpP43emQOP3KZ/BIaSG3tp9dOOwD/EbBj4=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkCNVPmvGdPaLzf365axDnji4bOfIE/XddZ9pwU/N9k7
+ xi0YStLRykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZjI/uuMDK3XeApqi7lC91rb
+ TOPI2bVzVYW8W/nR3lQ9rQbei6yT7jH8Zp8rZxx98kiXou7Ruav/t52ojtud+PcGa4nJwoYtx7M
+ 3cgMA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-02 at 10:23 -0300, Bruno Meneguele wrote:
-> On Wed Dec 2, 2026 at 7:57 AM -03, Roberto Sassu wrote:
-> > From: Roberto Sassu <roberto.sassu@huawei.com>
-> >=20
-> > ima_read_policy() reads the policy file with kernel_read_file_from_path=
-()
-> > and splits it into rules with strsep(). However, the buffer allocated b=
-y
-> > kernel_read_file_from_path() is exactly the size of the file and is not
-> > NUL-terminated. If the policy file does not end with a newline, strsep(=
-)
-> > scans past the end of the buffer while looking for the next separator. =
-If
-> > the file size is a multiple of PAGE_SIZE, the scan reaches the vmalloc
-> > guard page and the kernel oopses.
-> >=20
-> > To avoid the problem, reject the read policy if does not end with a new=
-line
-> > or the NUL terminator.
-> >=20
-> > Fixes: 7429b092811f ("ima: load policy using path")
-> > Reported-by: Fabrice Derepas <fabrice.derepas@canonical.com>
-> > Closes: https://lore.kernel.org/linux-integrity/20260814085443.1211989-=
-1-fabrice.derepas@canonical.com/
-> > Suggested-by: Mimi Zohar <zohar@linux.ibm.com>
-> > Signed-off-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > ---
-> >  security/integrity/ima/ima_fs.c | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> >=20
-> > diff --git a/security/integrity/ima/ima_fs.c b/security/integrity/ima/i=
-ma_fs.c
-> > index 2a0bca554316..872b2c31ca02 100644
-> > --- a/security/integrity/ima/ima_fs.c
-> > +++ b/security/integrity/ima/ima_fs.c
-> > @@ -548,6 +548,12 @@ static ssize_t ima_read_policy(char *path)
-> >  =09rc =3D 0;
-> >=20
-> >  =09datap =3D data;
-> > +
-> > +=09if (size && datap[size - 1] !=3D '\n' && datap[size - 1] !=3D '\0')=
+From: Igor Velkov <iav@iav.lv>
+
+mdio_bus_phy_resume_irq() reruns a postponed interrupt with
+irq_wake_thread(). A PHY interrupt behind a nested threaded interrupt
+controller, such as an I2C or SPI GPIO expander, has no interrupt
+thread, so irq_wake_thread() does nothing and the postponed interrupt
+is lost: the PHY keeps its status latched and its INT line asserted.
+
+For a PHY that the MDIO bus suspended, mdio_bus_phy_resume() calls
+phy_init_hw() before the rerun, and config_intr() there acknowledges
+the latched status in drivers such as realtek. A PHY that the bus did
+not suspend, as with Wake-on-LAN enabled, gets no phy_init_hw() and
+loses the interrupt today. A later patch brings PHYs with MAC-managed
+PM under postponing, and stmmac, for one, does not call phy_init_hw()
+on resume.
+
+Call the PHY driver's handler from mdio_bus_phy_resume_irq(), as
+phy_interrupt() does, but only for a PHY that has its interrupt
+requested: on a shared line irq_rerun outlives phy_free_interrupt(),
+and the handler would run on a PHY that no longer uses the line.
+Hold irq_pm_lock across the call and around phy_disable_interrupts()
+in phy_free_interrupt(), so that the free waits for the handler, as
+free_irq() waits for the thread.
+
+The interrupts flag does not tell whether the interrupt is requested:
+some drivers, such as dp83867 and micrel, set it in their resume
+callbacks. Add irq_requested for that; only phy_request_interrupt() and
+phy_free_interrupt() write it, under irq_pm_lock held across
+request_threaded_irq() and free_irq().
+
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ drivers/net/phy/phy.c        |  8 +++++---
+ drivers/net/phy/phy_device.c | 13 ++++++++++---
+ include/linux/phy.h          |  7 +++++--
+ 3 files changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index b91723867892..6dce49f01d2b 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1488,11 +1488,13 @@ void phy_request_interrupt(struct phy_device *phydev)
+ 	mutex_lock(&phydev->irq_pm_lock);
+ 	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
+ 		phydev->irq_rerun = false;
+-	mutex_unlock(&phydev->irq_pm_lock);
+ 
+ 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
+ 				   IRQF_ONESHOT | IRQF_SHARED,
+ 				   phydev_name(phydev), phydev);
++	phydev->irq_requested = !err;
++	mutex_unlock(&phydev->irq_pm_lock);
++
+ 	if (err) {
+ 		phydev_warn(phydev, "Error %d requesting IRQ %d, falling back to polling\n",
+ 			    err, phydev->irq);
+@@ -1516,10 +1518,10 @@ EXPORT_SYMBOL(phy_request_interrupt);
+  */
+ void phy_free_interrupt(struct phy_device *phydev)
  {
-> > +=09=09vfree(data);
-> > +=09=09return -EINVAL;
-> > +=09}
-> > +
-> >  =09while (size > 0 && (p =3D strsep(&datap, "\n"))) {
-> >  =09=09pr_debug("rule: %s\n", p);
-> >  =09=09rc =3D ima_parse_add_rule(p);
->=20
-> May I suggest an addition to [1] about it? That's literally an invisible =
-failure
-> the user won't find out the reason easily.
->=20
-> [1] https://github.com/linux-integrity/ima-doc
+-	phy_disable_interrupts(phydev);
+-
+ 	mutex_lock(&phydev->irq_pm_lock);
++	phy_disable_interrupts(phydev);
+ 	free_irq(phydev->irq, phydev);
++	phydev->irq_requested = false;
+ 	/* free_irq() shuts down a line left without users and the next request
+ 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
+ 	 */
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index 2d2058c29f30..16b398794486 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -355,12 +355,19 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
+ 	mutex_lock(&phydev->irq_pm_lock);
+ 	if (phy_interrupt_is_valid(phydev))
+ 		synchronize_irq(phydev->irq);
+-	/* The PHY may have fallen back to polling since it disabled the line */
++	/* The PHY may have fallen back to polling since it disabled the line,
++	 * or freed its interrupt while another user keeps the line.
++	 */
+ 	if (phydev->irq_rerun) {
+ 		phydev->irq_rerun = false;
+ 		enable_irq(phydev->irq_rerun_line);
+-		if (phydev->irq == phydev->irq_rerun_line)
+-			irq_wake_thread(phydev->irq, phydev);
++		/* A nested threaded line has no thread; we run the handler */
++		if (phydev->irq == phydev->irq_rerun_line &&
++		    phydev->irq_requested) {
++			mutex_lock(&phydev->lock);
++			phydev->drv->handle_interrupt(phydev);
++			mutex_unlock(&phydev->lock);
++		}
+ 	}
+ 	mutex_unlock(&phydev->irq_pm_lock);
+ }
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 42004e45fb3a..23d88cfa858b 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -653,6 +653,7 @@ struct phy_oatc14_sqi_capability {
+  *                 handling shall be postponed until PHY has resumed
+  * @irq_rerun: Set by the postponed interrupt that disabled the line
+  * @irq_rerun_line: The line the postponed interrupt disabled
++ * @irq_requested: Set while the PHY has its interrupt requested
+  * @default_timestamp: Flag indicating whether we are using the phy
+  *		       timestamp as the default one
+  * @interface: enum phy_interface_t value
+@@ -677,6 +678,7 @@ struct phy_oatc14_sqi_capability {
+  * @lock:  Mutex for serialization access to PHY
+  * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
+  *               of the interrupt where they test and clear @irq_rerun;
++ *               protects @irq_requested; taken before @lock;
+  *               phy_interrupt() never takes it
+  * @state_queue: Work queue for state machine
+  * @link_down_events: Number of times link was lost
+@@ -735,6 +737,7 @@ struct phy_device {
+ 	bool irq_suspended;
+ 	bool irq_rerun;
+ 	int irq_rerun_line;
++	bool irq_requested;
+ 
+ 	unsigned default_timestamp:1;
+ 
+@@ -812,8 +815,8 @@ struct phy_device {
+ 	struct delayed_work state_queue;
+ 
+ 	struct mutex lock;
+-	/* Held where the PM callbacks and the requesting and freeing of the
+-	 * interrupt test and clear irq_rerun
++	/* Protects irq_requested; held where the PM callbacks and the interrupt
++	 * request and free paths test and clear irq_rerun
+ 	 */
+ 	struct mutex irq_pm_lock;
+ 
 
-Thanks, Bruno.
+-- 
+2.43.0
 
-Agreed, ima-docs should be updated.  It belongs as the last sentence of the
-initial custom policy paragraph[1].=C2=A0
 
-[1] https://ima-doc.readthedocs.io/en/latest/ima-policy.html#custom-policy
->=20
->=20
-> Acked-by: Bruno Meneguele <bmeneg@redhat.com>
-
-As per the relatively new "Acked-by" usage, let's append a comment like the=
- one
-described below (e.g. As primary user, userspace pkg maintainer, etc).
-
-From submitting-patches documentation:
-   Acked-by: may also be used by other stakeholders, such as people with do=
-main
-   knowledge (e.g. the original author of the code being modified), userspa=
-ce-
-   side reviewers for a kernel uAPI patch or key users of a feature. Option=
-ally,
-   in these cases, it can be useful to add a =E2=80=9C# Suffix=E2=80=9D to =
-clarify its meaning:
-  =20
-   Acked-by: The Stakeholder <stakeholder@example.org> # As primary user
-
-thanks,
-
-Mimi
