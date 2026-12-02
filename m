@@ -1,123 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233310;
-	b=v9cSTT0deFJFmugTPkUPt5MiZAk7K3a0UYJr1MMeE8d0VTRdJ/XBw3pGgmRCFsy/Ajd7
-	 TeQT4REo92n+SuTLQhn4HbkrWTaP2milxo8qKLC2yjP9loIpjIFzVTSx47Lov/tzgwbwP
-	 eUZQs17iXCtqgTDv0pVyUudSt6KhmTjM/C5RiwAYFFRBNjNeGPaYBF51G9FEdlYJ5m8Fs
-	 54fNKXgczeC0/HnIwzVTiFFxi0cUFEhXrKkF2JU3H/oOhRsvajZ8Urhg9qowJMWQVorqv
-	 FgwGjkkYyR9e88/MmfQrqUfeqDUyqJh0v/v/Qvk3LwMHX4MVMz/c02DQT0LoCd7p4vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
-	b=WxWM8tfZn205VGnPPSMTUtCoMxTL5EdMvglvuVWWtbz/fcZ4Ii5mV8+XNZSXkEPTGfCv
-	 C/oaULQUyZERZ1Kr9QmrDaVU75qubp6FN2XNwNI6ts1LNckogqWDZfDT01+OipOY0LCey
-	 pfYWhNSMkAW1xdrdqq/0RTxiNVmKuOJyzFDNzFLn/51WY7G3gvyZLBQyjtyC1fENTc7n9
-	 0sRJDlL62H7GgzCM/60F2KozEJ8F2Un+IPlEVVP9aTF3MxfFPMcVk4PTx3ZJTmwNTNJq0
-	 HzvUs7UesrKaftH5yP9ISAj7ZpCVvZgUv6bMpsQTDdDu0QmQdLqDSHFyNWBaTr8sVMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pouGG28L;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796233407;
+	b=LXCyCaFezLiVA2Q3u5Ajh7R2Bb9jek/7nwh5PAhRkWcq0QyzrtTE+TlIZPYm+tfecOj/
+	 zHVbmc/r0OJRkZSCS8fT22iFEqqyykwqgPgPKvXrBaBfBXyPHo3u6tGxyTlWHrISZqUgD
+	 465IDr8qxojY2Gwx3EcRvavIiIcvSkF/nj4G0i9EfMRBjw/qI1UnplF38vae4OnP7solk
+	 k4anv49JgQIl2t8wuX1TJBRy7Sb5sprzIuRvG5GuCQiOXGzb5OzMHGQ4ln4FggHrDMPhb
+	 JWzBJhbpb3XEzay+gW77UEoFWdIZI0ILAQEzNh81ijuDNnHBFcuZoLSJXuBO/V9qVkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233407;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nwLPmzFVTRva2aJ4kLVT91EVoSUNFn48mneW9tEuqgY=;
+	b=1ieFNsFP93s5ERvJ9iEDQYkr2lcxTp5LbwgaZJyN0iuv3T2mplHsAksXbWkdMOw5FC9S
+	 bVmecBxNfyTniuZPhYwloadJhlzj9yPbNBaa78xyTmHzag60MQj2fb05jtsjyNdmfTbHq
+	 7k3J5sMeQTpiqy2h9+F5bz/vYJqOcurcIEpJwB2tIIz2p8XOo5oQo5RCl9ZUhGh8LO30L
+	 d4o/qikUUxCdJLsLIOXconGeV0D1OKDf/qsehS29sJmeFerpuu3XOQBA/+t1SJlSJh/Yl
+	 cu7OxtEuFd8tdvkzKL7CMSPq+/fvWnJMaZb/AyehMyqP8RXIOjVnsqQN79mLmo1cgMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e58BbHph;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.68
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010068.outbound.protection.outlook.com [52.101.85.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D66606A697
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D66606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BDB606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16BDB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pouGG28L
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-49412eb1474so9009194f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:41:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233308; x=1796838108; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
-        b=pouGG28L4llvZhZpZFwbwAnKCVGvhAS9ealHSHVtZlXhbZONQ8cEZuxEqnQvBCP/8D
-         /c04xjiho7d8XiUBsXmq0cYwPinr7IXjdDY7shazKRsFi2eaFpY2ggKmfE6HGbPWWsTR
-         m0TMBeRg2Vo167MsW+7f37srM0ur1P+A65exiXVyyA0RUD2ONqZJuSc17f+58idfP4dm
-         diXDcMgemMlPafTwGBsDwmI0F/6q5Qxs5F0ddvGAGc9773AThP3lL7ptyAbl4tgOMa8D
-         TIpxOPF1Vx5UwDffoKLQOaZnu5UIuyv/jD4WZ6ijwdc39bEKSeX6skplvrmqZM+Hx1Nj
-         eQUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233308; x=1796838108;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pM28KMoe8Q0tPhUdyP4mXyIlBNFtRGaB+TycHkrIdF4=;
-        b=UlTaGZw5INbi+/8nBhI2Yawq7BzWpzGvWIOdWxab8HegnkNyC7plQtwRzZ7v7i9H63
-         CUfUQJp24LKdbPck1OBjZsDBkGoF3tT8BMGn//HSH7KYWkz8JWYbo+xKt1y7BSvkXqaQ
-         56bf32UddLSR6IHVhsR9I3T+bE8XLmGW2sNLi653+p7GCo4vqK87Lr5L7sZnVtATiGjc
-         onicXPWO2n53Vm3Ot0tpJwn0ky8R5RVy2U9lU/70B4iudS0ZdnRGOJwMMHZqIF0zHfmp
-         /fKNrG3lJ77+cfo8KKYrl3ugeipAxmf6UKOiPHgR4aCcHT9/EJd4IVnQtXWo2ajakN2a
-         CmFA==
-X-Forwarded-Encrypted: i=1; AL+hErE2Wn3lOFO4tSySyvZzTP4MQBf0IC9pNJM47gt5wk18q6nG/CJcEOKh8BJKI80TDcGTvXhztfIF8LhmJ98=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Yg/wUS9/hWWaRdRZCn1rvKznQfnNkuem7dSD31eF5bXWtPK6b
-	73RzKcrpoEEZBecF5ROWLF4uz1QlWvJYh4P9M+x9IoD1tdZna+zlARNI
-X-Gm-Gg: AZFdTZdI49ukAL32zCDRhoBD2O2kmOI8yC9v0Yv5nrtSXthUi/6LNwlUQPj51atuGuM
-	reqcizestoSEQZIb+GdRJJT0lhBte+5hZ6mYJstJF9+ULZ3gnG4e6rzt6d6JFeFc3T30hYwNpRo
-	ggl+hllE5sCbrz29P+HwLYyK8meQmVGtVrPpp1aalEM9UXSuiGJjltLSSZXz1FLhhK89YxwBCUn
-	9FmUPAxyWWEVuMPtO13PEO8hM+LKchrosSwfQLLrkOlgqavMpgx250lrF2eQfSZHmTOE9hxupFz
-	/gHTT2fZG7gSGbz9d9CSYodtSJLiC9V9m6gPUE8AmN5KDqFMkPmHkubj2AoZpWIRTJE/Y+/Z4Ke
-	pca6rSSG8NyiN7KYn5EJZRmtqL+lY11rzrcnbbk6qzu8czGE6e6gSqVxhqlRYHJNuZr7NLunjpM
-	p/jWPs3cio0HZ0jzmOqldxco0dIQBfPnpkTzQo/nzbrA07ElD7tlb8TKU3w+PEuvcq/z5CGj7r7
-	D35tpR6fDV4iheQAe1NEt2n57c50AXEn+K6N0UokIZgUl+zdFcpmAaiL4AjJr4/LM0PueImsVLK
-	xzBrmD3hLv+G8wx0+qAMVjqWiflLGVL5S+Br8LbDMGV4vwxi+iKItrjn4G4nD27z
-X-Received: by 2002:a5d:64ef:0:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4b3e60516a7mr66762343f8f.55.1796233308128;
-        Wed, 02 Dec 2026 09:41:48 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm54842436f8f.54.2026.12.02.09.41.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:41:47 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:41:46 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, James Houghton
- <jthoughton@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini
- <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens Axboe
- <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-Message-ID: <20261202174146.2a41aabb@pumpkin>
-In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
-	<b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e58BbHph
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MWXQ7wCyE3zyy49kOEIcVYdXDOx6w4Zu/96XzV1gAuxwv3iw39TfWOKa4VrrhpGO949n4WCcMorblHT4pigT2itV6wC1Wt41XHT1dL+vZW7cr7JwA9mtx808MsnbuFJTYK4VrtqgB8PIORxMjD4X0TDd/JBsV5zHWcIy0zBQcw5S2AjX0C+PGZKhgD43IyGp5HkT8foWeeK7G63QCWS3IrqEs5qMtm93Kd+TmdIdcz5hpBpdr0SMg01g8X6bnH/yePrJJAsnurYkDb++MAOG8xqFwCu0XxfbAxf9+OHA9LjchFH3Bynf3v8EmO1e7OuUOCvM1L6xX94PoealTt3Mzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nwLPmzFVTRva2aJ4kLVT91EVoSUNFn48mneW9tEuqgY=;
+ b=xc7jIOhzcLlyF3oMCBgO5YeKXG0NTso+ewjnHWHtmJdDbqfGXidRC/WqQogV3LundvRO4wsRvKJcxMIhtBDPH82tUf58XTq7J+8Sl8vPLTrP11uGNwsREqRTyos1S2qKb2u9v/hcDiCJxhU36EFagxsDzMrhuPcvTg+Bf0i0Hbfq9TffEsuyzfEZxRiGaGO8J0GQuyFGQGJo6ZiHLN3hoJDv5i62xKAlMyRmK7Kd0PSH1ktn6hfCZJCxnBlKAs1sD/ikYPmcdwtadoRtYlQe0rHI9ApCvJT+nd4etQhQD9m+CI4BjrZ51yI8ae+j2lEKE+yKLDK8es/qq2BGbsQxww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nwLPmzFVTRva2aJ4kLVT91EVoSUNFn48mneW9tEuqgY=;
+ b=e58BbHphPK50ueGnG7d8sQF/TXflV4ghdS4LGTs0gFv/i0de2QDmTT5G1zTRxHwhGuhdCZbONzRmEWBVW0/+giNibb2Wr+qogG0oVKq2M0thfh7yyFVERyQjQ/8bDYheJgQtiy7jFm3XP10nLRHYRaysD1wDkuzQ6LcaRGCESZY=
+Received: from BN9PR03CA0784.namprd03.prod.outlook.com (2603:10b6:408:13f::9)
+ by CY5PR12MB6153.namprd12.prod.outlook.com (2603:10b6:930:27::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 17:43:13 +0000
+Received: from BN3PEPF00022BBA.namprd04.prod.outlook.com
+ (2603:10b6:408:13f:cafe::11) by BN9PR03CA0784.outlook.office365.com
+ (2603:10b6:408:13f::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 17:43:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BBA.mail.protection.outlook.com (10.167.248.116) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 17:43:11 +0000
+Received: from BLRJANAIR.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 11:43:07 -0600
+From: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+To: <dri-devel@lists.freedesktop.org>, <zack.rusin@broadcom.com>
+CC: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>,
+	<linux-kernel@vger.kernel.org>, <bcm-kernel-feedback-list@broadcom.com>,
+	<maaz.mombasawala@broadcom.com>, <mripard@kernel.org>,
+	<maarten.lankhorst@linux.intel.com>, <tzimmermann@suse.de>,
+	<airlied@gmail.com>, <simona@ffwll.ch>
+Subject: [RFC PATCH v3] drm/vmwgfx: Don't expose dumb buffer handles before they are set up
+Date: Wed, 2 Dec 2026 23:12:11 +0530
+Message-ID: <e441c7778805b7516cbe4bfba9d968d332a7c458.1796227268.git.jayapalashwin.nair@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,45 +107,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBA:EE_|CY5PR12MB6153:EE_
+X-MS-Office365-Filtering-Correlation-Id: b928eb12-7720-4198-4d8f-08df509bbc07
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|13003099007|18002099003|260925022911599003|260925021911599003|260925021311599003|56012099006|10067099003|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	Mzkg7dJMgFEQlqUKf9gN6VElFUsGApFxHaRCjYmCz6jLN0cKtjhFog7sEuIXVdZwacoP6qaqN81IMn+9fGmQhgkd/5DGLGc1K//IMhSbwHENLpsnshSTqtctrYVZ2HsTvEYOlbwjjUaj3pE9GFID8hl+laH/8iowQNpaiV9Bb9piPbtfxcNH+ES+EFDLbAk6VuULGoHfe3ckyKjneQbrzNOBXjwh0h68UHnUUZoiWosAvUzuxWYOwfct6lai53Gh794pjY+4qLeuyAjtt1ewVm8SWF5ILJNHt+vbzMeMw+tKqL82v4S8Cw84yuUbAaHXyct279c8a8SlpsXriZYMxKRUhnR/KGPYLW11JSJ0AVlEPAILWnxjM7aUwP2floc65TxZJBlrgTzpabHlzuVRmC8rK16iB79WwaAWTrpb3qQqzqHR5BtSGU5yqUb/zSpt/y59UCCGk/qHo6R6Geu1JXpcu6W43N/xsFCbTf+qxFWBJEHPwszTRtROeIqZ6Y/okftx6ZryQTdJBIZ7FNTKsErho77YdYBw+DZqCjWqAoSUEKjr+76sLCO/G+mztMzQL+89T5NTsrqheEUq7ciZhRKKGoQRv0AS7vzMk3opLGGDqPkmP7aeDWw1TbfZ0W9vFjl0OK7gh8StL0IlMhzO1w==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(13003099007)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	NzPzhAlgwAcIPglYZHPfGSxXaEtUeC82Bd9WQXWHVk09uOpk4DjgM5aSds1lg6fi/hUppW1/RFqtuW0p8cl3i3EDVYrsvVWGrRzmKbE14RJf8DPWNMqux9inUhEBkij3j+8qv8jHBmTYb8pEZgouBX7b4s1hxuh5MErChkThfSYvCEGYods/5sOyWDyzyUVhBBJaNBcv54QaOaKuMHDlfY+cZVFBcMdUwNjl0TG4otOFOB0I46QQz2yS3y04lclxkTehBMDzaTcUdpjgxxJmuwhyS711+ZGVUgbhUdrQa5sob6muSbldqbyzwnkOZ7dcIUDohSmnOa4s86woig1v6dMg3bnBDsFV0j/Z4GmMA4rAe5g7GxymBDfdDwwW5i7QrbF7zYU1igRjlkqIj1mMV3vkOPt8K6ChkShizoKp6uSyZEZIsx0XDz6i3Ch3cxAg
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:43:11.4189
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b928eb12-7720-4198-4d8f-08df509bbc07
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BBA.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6153
 
-On Wed, 2 Dec 2026 07:24:13 -0800
-Dave Hansen <dave.hansen@intel.com> wrote:
+vmw_dumb_create() publishes the GEM and TTM handles before setting
+vbo->is_dumb and vbo->dumb_surface, which races with concurrent ioctls
+such as GEM_CLOSE and SURFACE_UNREF.
 
-> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
-> > Also about the masked user access path, the principle of that path is to
-> > be branch-less, the whole purpose was the remove the test/branch from
-> > access_ok(). With your new check it is not anymore branch-less  
-> 
-> Branches themselves are OK.
+Add a res_out parameter to vmw_gb_surface_define_internal() so it
+returns the surface reference without creating any handles, and
+install the GEM handle in vmw_dumb_create() after the fields are set.
+The TTM handle is unused for dumb buffers, so drop it.
 
-Sort of - unless they get mispredicted.
-They then cost ~40 cycles on my zen-5, and I suspect that is typical.
-Even without the spectre v1 issues the 'masked' variants are so much better.
+Fixes: f42c09e614f1 ("drm/vmwgfx: Fix dumb buffer leak")
+Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+---
+v3:
+- Address the Sashiko review on v2:
+  https://lore.kernel.org/dri-devel/sashiko-outbox-223878@kernel.org/
+- Don't create the TTM surface handle for dumb buffers, and install
+  the GEM handle only after vbo->is_dumb and vbo->dumb_surface are set.
+- Squashed the v2 refcount fix into this, subject changed accordingly.
 
-Oh, and then there is the cost of reading current->mm to consider.
-That might be a cache-line miss.
+v2: https://lore.kernel.org/dri-devel/20261119190705.11305-1-jayapalashwin.nair@amd.com
+v1: https://lore.kernel.org/dri-devel/48e6780670395107cc9853bf63fa7ac1d034cdd7.1793249917.git.jayapalashwin.nair@amd.com
 
-> The problem branches are around access
-> checks because they potentially allow transient execution paths to skip
-> the checking.
-> 
-> In this case, the new check forces a return before any accesses happen
-> or any bounds checks are done. If the new check was incorrectly
-> speculated, we'd just have transient execution doing what the
-> *architectural* path is allowed to do today.
-> 
-> I _think_ that's OK, at least from a spectre v1 perspective. But it
-> could definitely use some more eyeballs on it.
+ drivers/gpu/drm/vmwgfx/vmwgfx_surface.c | 81 ++++++++++++-------------
+ 1 file changed, 39 insertions(+), 42 deletions(-)
 
-I think you'd need a user-controllable address that passes the access_ok()
-check but then reads from somewhere the user isn't allowed to access.
-Unlikely to be possible.
-
-David
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
+index bd0563741e89..53263f14ab0a 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
+@@ -80,7 +80,8 @@ static int
+ vmw_gb_surface_define_internal(struct drm_device *dev,
+ 			       const  struct drm_vmw_gb_surface_create_ext_req *req,
+ 			       struct drm_vmw_gb_surface_create_rep *rep,
+-			       struct drm_file *file_priv);
++			       struct drm_file *file_priv,
++			       struct vmw_resource **res_out);
+ static int
+ vmw_gb_surface_reference_internal(struct drm_device *dev,
+ 				  struct drm_vmw_surface_arg *req,
+@@ -666,13 +667,6 @@ static void vmw_user_surface_base_release(struct ttm_base_object **p_base)
+ 	struct vmw_resource *res = &user_srf->srf.res;
  
-> 
-> I do agree with you about the code size concerns.
-> 
+ 	*p_base = NULL;
+-
+-	/*
+-	 * Dumb buffers own the resource and they'll unref the
+-	 * resource themselves
+-	 */
+-	WARN_ON(res && res->guest_memory_bo && res->guest_memory_bo->is_dumb);
+-
+ 	vmw_resource_unreference(&res);
+ }
+ 
+@@ -1422,7 +1416,7 @@ int vmw_gb_surface_define_ioctl(struct drm_device *dev, void *data,
+ 	req_ext.buffer_byte_stride = 0;
+ 	req_ext.must_be_zero = 0;
+ 
+-	return vmw_gb_surface_define_internal(dev, &req_ext, rep, file_priv);
++	return vmw_gb_surface_define_internal(dev, &req_ext, rep, file_priv, NULL);
+ }
+ 
+ /**
+@@ -1470,7 +1464,7 @@ int vmw_gb_surface_define_ext_ioctl(struct drm_device *dev, void *data,
+ 	struct drm_vmw_gb_surface_create_ext_req *req = &arg->req;
+ 	struct drm_vmw_gb_surface_create_rep *rep = &arg->rep;
+ 
+-	return vmw_gb_surface_define_internal(dev, req, rep, file_priv);
++	return vmw_gb_surface_define_internal(dev, req, rep, file_priv, NULL);
+ }
+ 
+ /**
+@@ -1500,12 +1494,16 @@ int vmw_gb_surface_reference_ext_ioctl(struct drm_device *dev, void *data,
+  * @req: Request argument from user-space.
+  * @rep: Response argument to user-space.
+  * @file_priv: Pointer to a drm file private structure.
++ * @res_out: Pointer to a struct vmw_resource pointer, it's to
++ *           save the resource created for dumb buffer, otherwise
++ *           stick to rep if res_out is NULL.
+  */
+ static int
+ vmw_gb_surface_define_internal(struct drm_device *dev,
+ 			       const  struct drm_vmw_gb_surface_create_ext_req *req,
+ 			       struct drm_vmw_gb_surface_create_rep *rep,
+-			       struct drm_file *file_priv)
++			       struct drm_file *file_priv,
++			       struct vmw_resource **res_out)
+ {
+ 	struct ttm_object_file *tfile = vmw_fpriv(file_priv)->tfile;
+ 	struct vmw_private *dev_priv = vmw_priv(dev);
+@@ -1620,10 +1618,23 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
+ 	} else if (req->base.drm_surface_flags &
+ 		   (drm_vmw_surface_flag_create_buffer |
+ 		    drm_vmw_surface_flag_coherent)) {
+-		ret = vmw_gem_object_create_with_handle(dev_priv, file_priv,
+-							res->guest_memory_size,
+-							&backup_handle,
+-							&res->guest_memory_bo);
++		if (!res_out) {
++			ret = vmw_gem_object_create_with_handle(dev_priv, file_priv,
++								res->guest_memory_size,
++								&backup_handle,
++								&res->guest_memory_bo);
++		} else {
++			/* Caller will set up the GEM handle */
++			struct vmw_bo_params params = {
++				.domain = dev_priv->has_mob ? VMW_BO_DOMAIN_SYS :
++							      VMW_BO_DOMAIN_VRAM,
++				.busy_domain = VMW_BO_DOMAIN_SYS,
++				.bo_type = ttm_bo_type_device,
++				.size = res->guest_memory_size,
++				.pin = false
++			};
++			ret = vmw_bo_create(dev_priv, &params, &res->guest_memory_bo);
++		}
+ 	}
+ 
+ 	if (unlikely(ret != 0)) {
+@@ -1659,6 +1670,11 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
+ 		}
+ 	}
+ 
++	if (res_out) {
++		*res_out = res;
++		goto out_unlock;
++	}
++
+ 	tmp = vmw_resource_reference(res);
+ 	ret = ttm_prime_object_init(tfile, res->guest_memory_size, &user_srf->prime,
+ 				    VMW_RES_SURFACE,
+@@ -2249,7 +2265,6 @@ int vmw_dumb_create(struct drm_file *file_priv,
+ 		    struct drm_mode_create_dumb *args)
+ {
+ 	struct vmw_private *dev_priv = vmw_priv(dev);
+-	struct ttm_object_file *tfile = vmw_fpriv(file_priv)->tfile;
+ 	struct vmw_bo *vbo = NULL;
+ 	struct vmw_resource *res = NULL;
+ 	union drm_vmw_gb_surface_create_ext_arg arg = { 0 };
+@@ -2311,40 +2326,22 @@ int vmw_dumb_create(struct drm_file *file_priv,
+ 	req->base.multisample_count = 0;
+ 	req->base.buffer_handle = SVGA3D_INVALID_ID;
+ 	req->base.autogen_filter = SVGA3D_TEX_FILTER_NONE;
+-	ret = vmw_gb_surface_define_ext_ioctl(dev, &arg, file_priv);
++	ret = vmw_gb_surface_define_internal(dev, req, &arg.rep, file_priv, &res);
+ 	if (ret) {
+ 		drm_warn(dev, "Unable to create a dumb buffer\n");
+ 		return ret;
+ 	}
+ 
+-	args->handle = arg.rep.buffer_handle;
+-	args->size = arg.rep.buffer_size;
+-	args->pitch = vmw_surface_calculate_pitch(desc, &drm_size);
+-
+-	ret = vmw_user_resource_lookup_handle(dev_priv, tfile, arg.rep.handle,
+-					      user_surface_converter,
+-					      &res);
+-	if (ret) {
+-		drm_err(dev, "Created resource handle doesn't exist!\n");
+-		goto err;
+-	}
+-
+ 	vbo = res->guest_memory_bo;
+ 	vbo->is_dumb = true;
+-	vbo->dumb_surface = vmw_res_to_srf(res);
++	vbo->dumb_surface = vmw_surface_reference(vmw_res_to_srf(res));
++	ret = drm_gem_handle_create(file_priv, &vbo->tbo.base, &args->handle);
++	if (!ret) {
++		args->size = vbo->tbo.base.size;
++		args->pitch = vmw_surface_calculate_pitch(desc, &drm_size);
++	}
+ 	drm_gem_object_put(&vbo->tbo.base);
+-	/*
+-	 * Unset the user surface dtor since this in not actually exposed
+-	 * to userspace. The suface is owned via the dumb_buffer's GEM handle
+-	 */
+-	struct vmw_user_surface *usurf = container_of(vbo->dumb_surface,
+-						struct vmw_user_surface, srf);
+-	usurf->prime.base.refcount_release = NULL;
+-err:
+-	if (res)
+-		vmw_resource_unreference(&res);
+-
+-	ttm_ref_object_base_unref(tfile, arg.rep.handle);
++	vmw_resource_unreference(&res);
+ 
+ 	return ret;
+ }
+-- 
+2.53.0
 
