@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172007;
-	b=edRBeNiKyXQuyhXmnpTO2VlQvFd8liM2KWGR295F6OlHctAs5TThMSKNfPRAL3br6zd0
-	 b3rYCnncddrMrZkvY9H3fhkjGGPBiRduH5cp4LVVrb4g6AxdudDzM4rydIWPDisIP/jK0
-	 otuYbALUSu8WT56ai6vAKqaJxKw+ihU0WvoUhnI//oyqNUQ79S/41VWO3DdTaVasMpdUt
-	 risIN0WCZs4AzU+oE96ESQJrQW5DwkaDeJveOs2Dxl6PN6dVTDfVh8AZatKKo66iNbOxq
-	 j+Ya7WKQa//F0G2LH1SHgUY1204lGfKZ6Md4XjUQ3y71XEntIt8a/sCW7CQCatcs70Q==
+	t=1796172009;
+	b=KtOotRwX9UA/Pz6S4T5SRNFp3Bojg07PdsW1KT5pygY/0H3YVMmTqU6YH6EKwn5tXKSR
+	 7EIT7Xue9eKbP+ehlg/1zD7i4pE0cdOFj+jup5vH3igCNHSkzR3nsX+txBg/eU90O8pgn
+	 7X9tu8fLQozVlJXlEVR6ESdqIrIeeuAUu2tqcor4zGDoxQ9rfeHar+GmUB5zBV3Urtclr
+	 jHzRtyWV4Ichikat2+PsKhyKJ7ivjis1q7vblTyPw81K+2nHvnl8tjmKkXSMesu82SJcG
+	 Qt7SkKU4/3Duux/3Lhwep9bpPrQZwiY0/S88LEWpDgEUeMhG59r+K54ajCYVZyN2zxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=aKQT30cn2pf/y3b+kQGkBs5TU2t9zD5yc76Bsizq4bU=;
-	b=5TiGK/ZP57IDldhElzVDqZYnEv+1aaEfM7MbmrB5DBLEBcKLYEr7Bo80WYJEAkyuZ8O1
-	 HgfMGs7w46Z9JYdpDQL34x43OWgvlnvlYPVJefu8CxUUuskJ9bxlB7RkC1VJJ2JR4Eu3C
-	 eTTOJkJ/lbnTToD4Yi9TE/jwXWlKrhg64Q1xOnIdgbg9XyreKBk71+CxPYOTM7Nn8Cfjy
-	 HH+Xjqcj0bJJP7iol1MePPIW8Cd5QlVjgw+pdfttYZK1D17KB64nhF0a/vvg2hTKG6po1
-	 87L1Ta7oihCm2t4Q3FxaK0qa5FGU5PKCaivXAaVWGC/STw4FCcee7bJqYsl2SnTsorg==
+	bh=U651M90jEu63AlWIR0flG6QTCHixAieee6f+6tuQN4Q=;
+	b=GtSN7PEJssz1H8jMSOzhxbLLijQLcESb31REVCaRJqpQaQBGea3LHzb+UNHObBDPsQaj
+	 Dj65Kjhysw59EWIbSODjWHrvRytFwbNy3cJSfOi0+rX4VXHa8wa8sXFpaU6RRE+UOjoCf
+	 o4SgWzLzeNUxztEP3QQjExt/7kd1heKO2+ZpvdneVd2k7igMTJWbW3ptOVZAMcbvUemfq
+	 NyCmBdgSXmbNnPMhsAEFfimMrKoJFuzckDwucZxMt5oRYUksODuOOg7BkIfIROAY96uFS
+	 xKx5xV4KJTswFxA+VfZpZcwPVpLcrYifsxapRoZmdnd6tLPDi11V+s9t4iFfdO+gT8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AKnzudHR;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPTGOTYn;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689E1606A33E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:40:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689E1606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B484660A262B
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B484660A262B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AKnzudHR
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b597558c4cso13246903b6e.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:40:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPTGOTYn
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4b2d1eb484aso13208818b6e.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:40:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796172005; x=1796776805; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796172008; x=1796776808; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aKQT30cn2pf/y3b+kQGkBs5TU2t9zD5yc76Bsizq4bU=;
-        b=AKnzudHRTadvYv9jGRS6kMAwhKnoGv0T724ty1YxQzgeYM0/13QAsOgpf3cMAmLKMr
-         yqUI9rVjn0XdRv29I1niJjI5rqAzKq1uMHHU1JHMuYHAZXD6T+HHjFAAzK4DLaayVZ8F
-         JAz+GLlAp9Cc0PE7PMeAm6964QvSbGoaB4IusOFm693BiAhUXX3eOE6F8XigXWwzrdsp
-         flQZERlT9NnOYWp0kmPf6jUeFn3SRPR/CKdHnpbtVfSYqSvGOWEQFpAjjcKmUt3/u+MV
-         WO8/pRZYghCMKEESXmI/DjISjqc+hfvkMJA5iHcNiGQs9Dv2wea2sMC+eqIOiAph+ncm
-         AzcQ==
+        bh=U651M90jEu63AlWIR0flG6QTCHixAieee6f+6tuQN4Q=;
+        b=FPTGOTYnRk56XS1ezM/zFJ+1PqwXjl3y7LDN44hFQf9LHZPZoCjTS81aC1u45v6/r6
+         kmwGOMNyEQDEuH+nEUhd0Qzw3bA7MPo7ErwQrrCqXluUGtFRzdGhUxubRIdPrjI3DYCB
+         MjgaHDbtcXZ8YWZPwbtfxerDq8SB+BoodbBA/7GTpEl3uN62RXceEo25bIkxydX8Qi4x
+         vq/VokYk2b8df09oSgD/meZetRoZaS0I7AS5riFSXf8oikR4hn8O16SpHh4jahoDHzBr
+         Y2zKEISGXsf2nAYflakHQxPmLbkdOQ8eljsYX2mqzAu3EQAB8+s7K+UHdlAu96ypwLy6
+         gzBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172005; x=1796776805;
+        d=1e100.net; s=20260707; t=1796172008; x=1796776808;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aKQT30cn2pf/y3b+kQGkBs5TU2t9zD5yc76Bsizq4bU=;
-        b=JUp1rS3p8sNA5ENNCNEdmmWD8NDZgfWd/c7vDJxPvqkP/Q1xmYMr5fR03WMeK6VOKa
-         fFfs23zsg2Q7mjEcCbFX6xVLbgCZ60MqoRtfyIcucnZXvDA54Ip04mEXaO7Ij8o0nRX5
-         mAxOXpmEleURm4KaY6qGo7C1rPY93JojRyq8HruUTSdKvmaH6sh2R7rDwBEzpa5tfd7h
-         ivQbmLB9NR1mXTo2ZhjwkskqYQSiKsmMnM8RW0+XUZxtMB0zOs7rALuwVR3tu/iKcZ1W
-         5UNY8wjwMK3w7fpOQNWvWUTiMmzxLrTptL0kpM6rKa1KHwdh1t6WaZdLuhB+kXMviuh8
-         pH3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGNKdvtySK8tJNVPTzFUIRTz5ukggAEeMARXjF3+gZakmHyjVfM+2kxht0G+98wh5YcBfM9fV+rIOU2sPc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9l3z8A/MNQEyeRQOtS9N5/qAcKRt1tAhv9V4LwjzwuZGXyTU9V
-	XlLMonrATsHyeGUNLJDhJ1HOSkWTxlIsv2Hb0ren5Zmb52Rw908P6ZILSDE5eHOV5tVyUxcAHVX
-	UKep5B4xTzEXN+w==
-X-Received: from iobp17-n2.prod.google.com ([2002:a05:6602:8691:20b0:9c7:6dd9:edb5])
+        bh=U651M90jEu63AlWIR0flG6QTCHixAieee6f+6tuQN4Q=;
+        b=kFMrquKFwqzxleRlW7Mbk/I/gKdylqXoi3y0fvb1T0/wrfwP46T1JYE9E7fWW1Osi/
+         C9prvKWur4qIibfro9cVYlp5lRz37fzs4aUug4iyPMTzrTEpNa3q3kU6qFHNWpyKBgIo
+         SUR1fnXzFhVvKMxGWJXUVL67LdmThyYGmwvyk4zl9JBE7r3raVTkXyf9iraqXhAMtGkZ
+         WViGOqgglYt3NgtVc7nof7VEpsWanPvJnjylAZa8EJF1zqDQ5Fqj8Z4mi5t+aeyb8tez
+         AXxYRR4OfknSdAXdMeDmTizCKafupV4lHRT8QDF112zla91w1gTMjmz/RFM1o9jMly/3
+         HQ+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFOYka7I6Mqp6QBNve7R2EBs3zuzVnouCr+nHGE/oB3Enj/5zovWx8PqRKkiJKTsiXTE8Pxf35ZTUQ8aek=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TZ5yP/s9qDPd2dG3kwrZYfVCFDB9dezltX9VZg217MVOGO7un
+	2hwfWrlcM9AnOBfgvdDicTEs7cadNJ20buOx45ofk9gXp4aaHBhnXluLXd9WuuNftB6zARVJLFE
+	z1Jy1CUVzAfCtXw==
+X-Received: from ilbec2.prod.google.com ([2002:a05:6e02:4702:b0:54f:4b24:f5d9])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:1a0c:b0:4cb:818f:d56f with SMTP id 5614622812f47-57a0a4048femr41749037b6e.23.1796172005225;
- Tue, 01 Dec 2026 16:40:05 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:43 +0000
+ 2002:a05:6808:4f4f:b0:539:dfe8:9953 with SMTP id 5614622812f47-57a0a20cfe6mr42402189b6e.50.1796172007558;
+ Tue, 01 Dec 2026 16:40:07 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:45 +0000
 In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-7-dmatlack@google.com>
-Subject: [PATCH 06/18] selftests/liveupdate: Support test definitions in vmtest.sh
+Message-ID: <20261202003955.3607156-9-dmatlack@google.com>
+Subject: [PATCH 08/18] selftests/liveupdate: Support a different command line
+ for each kernel
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -98,222 +99,157 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Allow a test to be described by a <test>.vmtest.sh file, which
-vmtest.sh sources. A test definition can set the test binary to run and
-the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-a host-side check to run after the test passes in the VM. vmtest.sh
-writes the arguments to /test_args in the initrds, and init passes them
-to the test binary in both stages.
+Add TEST_CMDLINE_STAGE1 and TEST_CMDLINE_STAGE2 to vmtest.sh test
+definitions, which are only passed to the first and the kexec'd kernel
+respectively.
 
-This lets tests that need more than the default VM, e.g. a specific PCI
-topology, keep their setup out of vmtest.sh. Test definitions can also
-live in subdirectories, e.g. "vmtest.sh -T pci/root_port".
+When either is set, vmtest.sh writes the kexec'd kernel's full command
+line to /cmdline_stage2 in the first kernel's initrd, and init uses it
+instead of the current command line. This lets tests check how the next
+kernel handles preserved state that was set up under a different
+configuration.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- tools/testing/selftests/liveupdate/init.c    | 49 +++++++++++++++++++-
- tools/testing/selftests/liveupdate/vmtest.sh | 44 +++++++++++++++---
- 2 files changed, 84 insertions(+), 9 deletions(-)
+ tools/testing/selftests/liveupdate/init.c    | 33 ++++++++++++++------
+ tools/testing/selftests/liveupdate/vmtest.sh | 26 ++++++++++++---
+ 2 files changed, 46 insertions(+), 13 deletions(-)
 
 diff --git a/tools/testing/selftests/liveupdate/init.c b/tools/testing/selftests/liveupdate/init.c
-index 824c9da2facf..bcb401295801 100644
+index bcb401295801..45abf45c206c 100644
 --- a/tools/testing/selftests/liveupdate/init.c
 +++ b/tools/testing/selftests/liveupdate/init.c
-@@ -19,6 +19,8 @@
- #define KERNEL_IMAGE "/kernel"
- #define INITRD_IMAGE "/initrd.img"
+@@ -21,6 +21,7 @@
  #define TEST_BINARY "/test_binary"
-+#define TEST_ARGS "/test_args"
-+#define MAX_TEST_ARGS 32
+ #define TEST_ARGS "/test_args"
+ #define MAX_TEST_ARGS 32
++#define CMDLINE_STAGE2 "/cmdline_stage2"
  
  static int mount_filesystems(void)
  {
-@@ -95,21 +97,64 @@ static int kexec_load(void)
- 	return err;
+@@ -50,21 +51,22 @@ static long kexec_file_load(int kernel_fd, int initrd_fd,
+ 		       cmdline, flags);
  }
  
+-static int kexec_load(void)
 +/*
-+ * Split the contents of TEST_ARGS, if it exists, into @args at whitespace.
-+ * Returns the number of arguments, or -1 on error.
++ * Read the kexec'd kernel's command line from CMDLINE_STAGE2 if it exists, or
++ * reuse the current command line otherwise.
 + */
-+static int read_test_args(char *buf, size_t size, char **args, int max)
-+{
-+	int fd, nr_args = 0;
-+	ssize_t len;
-+	char *p;
-+
-+	fd = open(TEST_ARGS, O_RDONLY);
++static int read_cmdline_stage2(char *cmdline, size_t size)
+ {
+-	char cmdline[COMMAND_LINE_SIZE];
+-	int kernel_fd, initrd_fd, err;
+ 	ssize_t len;
+ 	int fd;
+ 
+-	fd = open("/proc/cmdline", O_RDONLY);
+-	if (fd < 0) {
+-		fprintf(stderr, "INIT: Failed to read /proc/cmdline\n");
+-
++	fd = open(CMDLINE_STAGE2, O_RDONLY);
 +	if (fd < 0)
-+		return 0;
-+
-+	len = read(fd, buf, size - 1);
-+	close(fd);
-+	if (len < 0)
-+		return -1;
-+	buf[len] = 0;
-+
-+	for (p = buf; *p; ) {
-+		if (*p == ' ' || *p == '\n') {
-+			*p++ = 0;
-+			continue;
-+		}
-+
-+		if (nr_args == max)
-+			return -1;
-+
-+		args[nr_args++] = p;
-+		while (*p && *p != ' ' && *p != '\n')
-+			p++;
-+	}
-+
-+	return nr_args;
++		fd = open("/proc/cmdline", O_RDONLY);
++	if (fd < 0)
+ 		return -1;
+-	}
+ 
+-	len = read(fd, cmdline, sizeof(cmdline) - 1);
++	len = read(fd, cmdline, size - 1);
+ 	close(fd);
+ 	if (len < 0)
+ 		return -1;
+@@ -73,6 +75,19 @@ static int kexec_load(void)
+ 	if (len > 0 && cmdline[len - 1] == '\n')
+ 		cmdline[len - 1] = 0;
+ 
++	return 0;
 +}
 +
- static int run_test(int stage)
- {
-+	char *argv[3 + MAX_TEST_ARGS + 1] = {TEST_BINARY, "-s"};
- 	char stage_arg[32];
-+	char args[1024];
- 	int status;
- 	pid_t pid;
- 
- 	snprintf(stage_arg, sizeof(stage_arg), "%d", stage);
-+	argv[2] = stage_arg;
++static int kexec_load(void)
++{
++	char cmdline[COMMAND_LINE_SIZE];
++	int kernel_fd, initrd_fd, err;
 +
-+	if (read_test_args(args, sizeof(args), &argv[3], MAX_TEST_ARGS) < 0) {
-+		fprintf(stderr, "INIT: Failed to read %s\n", TEST_ARGS);
++	if (read_cmdline_stage2(cmdline, sizeof(cmdline))) {
++		fprintf(stderr, "INIT: Failed to read the command line\n");
 +		return -1;
 +	}
++
+ 	strncat(cmdline, " luo_stage=2", sizeof(cmdline) - strlen(cmdline) - 1);
  
- 	pid = fork();
- 	if (pid < 0)
- 		return -1;
- 
- 	if (!pid) {
--		char *const argv[] = {TEST_BINARY, "-s", stage_arg, NULL};
--
- 		execve(TEST_BINARY, argv, NULL);
- 		fprintf(stderr, "INIT: execve failed\n");
- 		_exit(1);
+ 	kernel_fd = open(KERNEL_IMAGE, O_RDONLY);
 diff --git a/tools/testing/selftests/liveupdate/vmtest.sh b/tools/testing/selftests/liveupdate/vmtest.sh
-index b24a8bb774ca..797190d4b47c 100755
+index 937f10fc9592..102261892829 100755
 --- a/tools/testing/selftests/liveupdate/vmtest.sh
 +++ b/tools/testing/selftests/liveupdate/vmtest.sh
-@@ -13,6 +13,25 @@ headers_dir=""
- initrd=""
- KEEP_WORKSPACE=0
+@@ -24,11 +24,15 @@ KEEP_WORKSPACE=0
+ #   TEST_MODULES         Kernel modules to place at /<module>.ko in the
+ #                        initrd, built from the Makefile's TEST_GEN_MODS_DIR
+ #   TEST_QEMU_ARGS       Extra QEMU arguments
++#   TEST_CMDLINE_STAGE1  Extra command line for the first kernel only
++#   TEST_CMDLINE_STAGE2  Extra command line for the kexec'd kernel only
+ #   TEST_TIMEOUT         Timeout for the QEMU run
+ #   test_check()         Host-side check, run after the test passes in the VM
+ TEST_ARGS=()
+ TEST_MODULES=()
+ TEST_QEMU_ARGS=()
++TEST_CMDLINE_STAGE1=""
++TEST_CMDLINE_STAGE2=""
+ TEST_TIMEOUT="30s"
  
-+# A test named "foo" either runs the binary "foo" built by the Makefile, or is
-+# described by foo.vmtest.sh. A test definition is sourced after $arch,
-+# $target, $test_dir and $workspace_dir are set, and may override any of the
-+# following:
-+#
-+#   TEST_BINARY          Test binary to run, as named in the Makefile
-+#                        (default: the test name)
-+#   TEST_ARGS            Arguments for the test binary in both stages
-+#   TEST_QEMU_ARGS       Extra QEMU arguments
-+#   TEST_TIMEOUT         Timeout for the QEMU run
-+#   test_check()         Host-side check, run after the test passes in the VM
-+TEST_ARGS=()
-+TEST_QEMU_ARGS=()
-+TEST_TIMEOUT="30s"
-+
-+function test_check() {
-+	return 0
-+}
-+
- source "$test_dir/../kselftest/ktap_helpers.sh"
- 
- function get_arch_conf() {
-@@ -42,7 +61,7 @@ Options:
- 	-d)	path to the kernel build directory (default: .luo_test_build.<arch>)
- 	-j)	number of jobs for compilation
- 	-t)	run test for target_arch (aarch64, x86_64, riscv64)
--	-T)	test name to run (default: luo_kexec_simple)
-+	-T)	test name to run, e.g. luo_kexec_simple or pci/root_port (default: luo_kexec_simple)
- 	-w)	custom workspace directory (default: creates temp dir)
- 	-k)	keep workspace directory
- 	-h)	display this help
-@@ -138,17 +157,19 @@ function build_kernel() {
- function mkinitrd() {
+ function test_check() {
+@@ -166,6 +170,7 @@ function mkinitrd() {
  	local build_dir=$1
  	local kernel_path=$2
--	local test_name=$3
--	local make_cmd=$4
-+	local make_cmd=$3
+ 	local make_cmd=$3
++	local cmdline_stage2=$4
  	local output="$workspace_dir/build"
  	local init="$output/init"
--	local test_binary="$output/$test_name"
-+	local test_binary="$output/$TEST_BINARY"
- 
- 	# Build the test binary and the init process
- 	mkdir -p "$output"
- 	$make_cmd -C "$test_dir" NOLIBC=1 OUTPUT="$output" \
- 		KHDR_INCLUDES="-I$headers_dir/include" "$init" "$test_binary"
- 
-+	# init passes these to the test binary in both stages
-+	echo "${TEST_ARGS[*]}" > "$workspace_dir/test_args"
-+
- 	cat > "$workspace_dir/cpio_list_inner" <<EOF
- dir /dev 0755 0 0
- dir /proc 0755 0 0
-@@ -156,6 +177,7 @@ dir /debugfs 0755 0 0
- nod /dev/console 0600 0 0 c 5 1
- file /init $init 0755 0 0
- file /test_binary $test_binary 0755 0 0
-+file /test_args $workspace_dir/test_args 0644 0 0
+ 	local test_binary="$output/$TEST_BINARY"
+@@ -219,6 +224,13 @@ file /initrd.img $workspace_dir/inner_initrd.cpio 0644 0 0
  EOF
+ 	cat "$extra_files" >> "$workspace_dir/cpio_list"
  
- 	# Generate inner_initrd.cpio
-@@ -169,6 +191,7 @@ nod /dev/console 0600 0 0 c 5 1
- file /init $init 0755 0 0
- file /kernel $kernel_path 0644 0 0
- file /test_binary $test_binary 0755 0 0
-+file /test_args $workspace_dir/test_args 0644 0 0
- file /initrd.img $workspace_dir/inner_initrd.cpio 0644 0 0
- EOF
- 
-@@ -185,15 +208,17 @@ function run_qemu() {
- 	cmdline="$cmdline liveupdate=on panic=-1"
- 
- 	echo "# Serial Log: $serial"
--	timeout 30s \
-+	timeout "$TEST_TIMEOUT" \
- 	$qemu_cmd -m 1G -smp 2 -no-reboot -nographic -nodefaults \
- 		  -accel kvm -accel hvf -accel tcg \
- 		  -serial file:"$serial" \
- 		  -append "$cmdline" \
- 		  -kernel "$kernel_path" \
--		  -initrd "$initrd"
-+		  -initrd "$initrd" \
-+		  "${TEST_QEMU_ARGS[@]}"
- 
- 	grep "TEST PASSED" "$serial" &> /dev/null || fail "Liveupdate failed"
-+	test_check || fail "Host-side check failed"
- }
- 
- function target_to_arch() {
-@@ -248,6 +273,11 @@ function main() {
- 
- 	local arch=$(target_to_arch "$target")
- 
-+	TEST_BINARY="$test_name"
-+	if [ -f "$test_dir/$test_name.vmtest.sh" ]; then
-+		source "$test_dir/$test_name.vmtest.sh"
++	# Only the first kernel needs the command line for the kexec'd kernel
++	if [ -n "$cmdline_stage2" ]; then
++		echo "$cmdline_stage2" > "$workspace_dir/cmdline_stage2"
++		echo "file /cmdline_stage2 $workspace_dir/cmdline_stage2 0644 0 0" \
++			>> "$workspace_dir/cpio_list"
 +	fi
 +
- 	if [ -z "$build_dir" ]; then
- 		build_dir="$kernel_dir/.luo_test_build.$arch"
- 	fi
-@@ -262,7 +292,7 @@ function main() {
+ 	# Generate the final initrd
+ 	"$build_dir/scripts/gen_init_cpio" "$workspace_dir/cpio_list" > "$initrd"
+ }
+@@ -229,8 +241,6 @@ function run_qemu() {
+ 	local kernel_path=$3
+ 	local serial="$workspace_dir/qemu.serial"
+ 
+-	cmdline="$cmdline liveupdate=on panic=-1"
+-
+ 	echo "# Serial Log: $serial"
+ 	timeout "$TEST_TIMEOUT" \
+ 	$qemu_cmd -m 1G -smp 2 -no-reboot -nographic -nodefaults \
+@@ -316,9 +326,17 @@ function main() {
  	build_kernel "$build_dir" "$make_cmd_build" "$KERNEL_IMAGE" "$target"
  
  	local final_kernel="$build_dir/arch/$arch/boot/$KERNEL_IMAGE"
--	mkinitrd "$build_dir" "$final_kernel" "$test_name" "$make_cmd"
-+	mkinitrd "$build_dir" "$final_kernel" "$make_cmd"
+-	mkinitrd "$build_dir" "$final_kernel" "$make_cmd"
++	local cmdline="$KERNEL_CMDLINE liveupdate=on panic=-1"
++	local cmdline_stage2=""
++
++	# By default, the kexec'd kernel reuses the first kernel's command line
++	if [ -n "$TEST_CMDLINE_STAGE1$TEST_CMDLINE_STAGE2" ]; then
++		cmdline_stage2="$cmdline $TEST_CMDLINE_STAGE2"
++	fi
++
++	mkinitrd "$build_dir" "$final_kernel" "$make_cmd" "$cmdline_stage2"
  
- 	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
+-	run_qemu "$QEMU_CMD" "$KERNEL_CMDLINE" "$final_kernel"
++	run_qemu "$QEMU_CMD" "$cmdline $TEST_CMDLINE_STAGE1" "$final_kernel"
  	ktap_test_pass "$test_name succeeded"
+ }
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
