@@ -1,63 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221847;
-	b=WeAFE5l3XWUxrUDrFx/reElY7ZpHlvu3EYpujyCe3n9+Dyh+3QdsnjJ17gmGMG1+AQ2T
-	 lZDXkTWCFeegYt7BqsGWNDvJ2BFawxUx5zy4cJ2daTfUhoMpn6tfHAHjhiXGrt893s6MH
-	 SscPff19yhU1gi7oN7e9+WcsHTHFo35pod1oRTfZP/knFrhmvo10Vv9yMe2WBCVBusHV5
-	 +VZ25YTHNbyxNzJrbUvVQRU4czPuYjStMj/3u9lLFvaFqHPrUq5V4p9nnq0d0OlswVL5Y
-	 EKxsyyjdJSPySI8erBvtsJ4iKqRNd0loeywMXMVczptHKvLnbpPy1WaasuHyZcEm9lg==
+	t=1796221966;
+	b=oiCgk08bJJU0Br53EBHza3o61qUXTmaPjMD9uc4z2FC0SwTK/adAtL1ZHHY3WYDfwcbm
+	 KQzfNpA1HALB7oTBKJ3HWn4AiEHF/u9o+ZaGJBe/faVdx4tHdPN/kPaY6TlZZhhWq+pYc
+	 Xuse9RGlS9giUqD8OHAMTK6V52+ZdSNAoAwm6lKCPYiCgAgUKVTPjPhMz27iPnO1wMEnS
+	 buY21X9f6vCFa/rmOhdlOo3ASdhBLQg6W3C2mYpiwR54sJKvG1cpm45KxPSTaW2ihVctU
+	 yy559GNd20F8bBN/B4XvJDkGimf1rSYNHcXqLmKwg2DZQ/AI8CLzrZi14eGeP/6QlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221847;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5pRbT7+ozdzkjuwzzehZdfrYOGK10e7/NYF3f0sC7Xk=;
-	b=ZqXGJjz0AD6/1ojkjjZjWp6M1vAwu+7e4czTiUr4hUSDx/3esyVJp8sUb5sEIxPTb4t3
-	 +MC5gbTcW7kDF2Jp7SfUJoj37XT4KSMRgdxGqqK2N+4B3CUDySGZBYUR3+GE8XsD27Jni
-	 T9XSixTD5lS4FdSORxZuGXzpatOn3gua7LGJEQAfLmgkG7KnZrlqOKYyijd4MXM2yrNhz
-	 kDRiOzkKyd7w/UhldBygLiF+yDSEZIE6pgQvVJy4AW4+i1TXxXNsuWGndoijBvDkpluaY
-	 ec90s359GX6qyLfkrWJ7iTwH1nG8hprQmuGLvrnzKjcq1K/D195rUt0bikijB96XCvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221966;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
+	b=pFVpkBVlYLgT6Z7k4A8/nSwXPuovWPXLAJOfXUnN7S+/0UkUt1mGIvShub25R33O5YX4
+	 JnUSRc8g85Pws8GQIG+FkaOtAaN0L1qSo7kokQjnJNxsbnf4DDXBbctBCCKGq/DqX/0WY
+	 A3bCFlTXCHQGlESNezbYkXnUnY4xJD4qLtFzgIqye4JDCxr0M6hoFEm37RotbuptPZ32o
+	 O3qplyZHdmUQ3/LuNRpJUnYeoVH8xlB+DX9jI7F58qlYz5Vn2v5B2ivixRNdzD2TjzrUC
+	 gGvGqNN8+2B4+GSWoUEqJA75esKuVKkM4AuruVCzQa4DIW1x36MLi0vGaiG4BxPJ48A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbDyQa3r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAD5606A327;
-	Wed,  2 Dec 2026 14:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE9606A31A;
+	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbDyQa3r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0D01F00924;
-	Wed,  2 Dec 2026 14:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4B51F00893;
+	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221847;
-	bh=5pRbT7+ozdzkjuwzzehZdfrYOGK10e7/NYF3f0sC7Xk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kbDyQa3r+4tiC/xcj2usuFFP8AeHtGHnpUCi6Dt0q+ctILr73i08taDSkCodad8aS
-	 HmCC9DrD58ctgflozA8Q2IZRqoQxuxPntFPGS6CMLoLJrKgwiL8NPy1I7uMvxALKqf
-	 El0ERXuiFQbigN1qAE6bloV2K+7VaPvSOEHo/7UhlS11IRkPQCS7iO90r11WhfoAQ8
-	 BVeAb9zJQZbmB0xEA18qLKmUZRdfaS5qBPv8EUVXT1tnYnP7TNUrs+XeJt4SqgmT7t
-	 0cOLIYe8ab6r3MCxunCB7pLTr3L/riD9OrnuieI/VT5i/fqfd6xK1y7gghF9r+9DLL
-	 djdDSM9iSovgw==
-Date: Wed, 2 Dec 2026 15:30:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-kernel-dev@aliel.fr, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Vinod Koul <vkoul@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic:
- meson-gx-hhi-sysctrl: Add #phy-cells
-Message-ID: <20261202-rough-furry-bird-6bae58@quoll>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
- <07f3e282-f83b-4c89-9ec0-6887f63c1882@linaro.org>
+	s=k20260515; t=1796221966;
+	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KnL7nppTWRVmrBMX91le+nNYWqbux/U66ghtTgGERcwULYTZoYSM/OcrZwIraHYqQ
+	 vI04uN4adNpYKo0AOy25JLzpOubJX/5dtUfQ1gC9qrNRbt5i3u8Tvh2szu7ZSPHW2n
+	 AUpV2lOEYu8Hz17Djg214x9UKCNBRbL0Z6x+Vroua5MbU8GdiDebxe2wbQbQ5Bv6Zl
+	 SVsPUhR7AnJuy6Mcocwz9XK12wij1+mcm19wEBna9FosrMaPUL+anUlwwsTx+luGPD
+	 z06Nct5uoi+qsjoi/kOXaubDesGuh4SxI3axk7pBTTTCVmUufLlwgx3TtjdJEYzRwB
+	 dBqwAWQ1SZpQg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYlNz-000000069WK-4665;
+	Wed, 02 Dec 2026 14:32:44 +0000
+Date: Wed, 02 Dec 2026 14:32:43 +0000
+Message-ID: <86a4mnycqc.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	pbonzini@redhat.com,
+	seanjc@google.com,
+	shuah@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <20261128011447.3588988-5-justin.he@arm.com>
+References: <20261128011447.3588988-1-justin.he@arm.com>
+	<20261128011447.3588988-5-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,87 +83,159 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <07f3e282-f83b-4c89-9ec0-6887f63c1882@linaro.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, Dec 02, 2026 at 08:57:33AM +0100, Neil Armstrong wrote:
-> Hi,
+On Sat, 28 Nov 2026 01:14:47 +0000,
+Jia He <justin.he@arm.com> wrote:
 > 
-> On 12/1/26 21:12, Ronald Claveau via B4 Relay wrote:
-> > From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-> > 
-> > The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
-> > through registers of the HHI system controller and has no resources of
-> > its own. Instead of describing it as a child node, let the HHI system
-> > controller act as the PHY provider, so that the HDMI TX controller can
-> > reference it with "phys = <&sysctrl>". The PHY itself is instantiated
-> > by the meson-gx-hhi-sysctrl driver as an auxiliary device.
-> > 
-> > Add the "#phy-cells" property (const 0) and forbid it for the other
-> > system controller variants. Add it to the example.
-> > 
-> > The HDMI TX PHY registers differ between SoC families, so the driver
-> > needs to know which family it is running on. Add SoC-specific
-> > compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
-> > amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+> kvm_translate_vncr() refuses any PFN that isn't memory and injects an
+> SEA into the guest hypervisor. That is stricter than what the stage-2
+> fault path allows (kvm_s2_fault_pin_pfn()): a VM_PFNMAP or VM_MIXEDMAP
+> VMA whose host stage-1 attributes are cacheable is mapped cacheable at
+> stage-2 when FWB and DIC are present, and the guest can use such memory
+> as RAM (e.g. device memory that it onlines as a NUMA node). If the guest
+> then picks a page of that memory as the VNCR page of one of its own
+> guests, it takes an SEA as soon as it enters that guest.
 > 
-> There's multiple PHYs in the HHI register zone, you can't consider the HHI zone
-> exposes an HDMI PHY and keep the dsi phy subnodes.
-
-Heh, bindings should be rather complete so we see entire picture... but
-there is a phy already, so what is that for? DSI phys you speak of?
-
-
+> For VM_PFNMAP and VM_MIXEDMAP VMAs, relax the check to match the stage-2
+> fault path, and remove the FIXME added by commit 4bd7dbe0b224 ("KVM:
+> arm64: nv: Inject SEA if guest VNCR isn't normal memory"). Look up the
+> VMA, and allow the PFN if the VMA is a cacheable VM_PFNMAP or
+> VM_MIXEDMAP one and the system supports cacheable PFNMAP at stage-2. No
+> linear mapping is required, because VNCR accesses use the EL2 fixmap and
+> require no cache maintenance.
 > 
-> I disagree with Rob, the HDMI phy subnode is a continuity of the
-> actual bindings design, the current solution is wrong.
-
-The existing phy subnode is wrong, because it has no resources.
-
+> Get the HVA with gfn_to_hva_memslot_prot(), as kvm_handle_guest_abort()
+> does. gfn_to_hva_memslot() returns KVM_HVA_ERR_RO_BAD for a read-only
+> memslot, and the VMA lookup would then fail. A VNCR page in a read-only
+> memslot is valid and is mapped read-only since commit 2684e02bac41
+> ("KVM: arm64: nv: Respect read-only PFN when mapping L1 VNCR").
 > 
-> In subtance, HHI is a "system configuration register zone" which is
-> mix of registers for core system functions like clocks, power domains,
-
-And mix of registers means it is not a separate, dedicated and re-usable
-device. If it was a device re-usable among different blocks/SoCs, then
-it would have a fixed/constrained reosurces like reg. There is plenty of
-such examples in case of PMICs (which are also modelled as MFD): they
-consist of main regulator function and RTC/32khz clocks often on their
-own I2C address.
-
-If your addressing is mixed up with parent and you have no single other
-resource, then IT IS the parent device.
-
-
-> DSI analog PHY, HDMI phy (and plenty of other core registers).
+> mmu_invalidate_seq is sampled before the PFN is faulted in, so a VMA
+> change after the lookup is caught by the mmu_invalidate_retry() check
+> that follows, as for the PFN itself.
 > 
-> As of today, the bindings is:
+> Tested on a host with FEAT_FGT, FWB and DIC, with an L1 whose whole RAM
+> is a cacheable PFNMAP (host RAM withheld with mem= and handed to the VMM
+> by a test driver with remap_pfn_range()) starting an L2 guest
+> hypervisor. Without the patch, L2 repeatedly takes an SEA at the same PC
+> and fails to boot. With the patch, L2 boots successfully.
 > 
-> hhi: system-controller@0 {
-> 	compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
-> 	reg = <0 0 0 0x400>;
-> 
-> 	clkc: clock-controller {
-> 		compatible = "amlogic,g12a-clkc";
-> 		#clock-cells = <1>;
-> 		...
-> 	};
-> 
-> 	pwrc: power-controller {
-> 		compatible = "amlogic,meson-g12a-pwrc";
-> 		#power-domain-cells = <1>;
-> 		...
-> 	};
-> 
-> 	mipi_analog_dphy: phy {
-> 		compatible = "amlogic,g12a-mipi-dphy-analog";
-> 		#phy-cells = <0>;
-> 		...
+> The read-only case was tested on a Neoverse-N2 host. The guest
+> hypervisor's VNCR page is in a cacheable PFNMAP registered as a
+> read-only memslot, and a nested context reads VTTBR_EL2. When the HVA
+> is looked up with gfn_to_hva_memslot(), the guest hypervisor takes an
+> SEA. With this patch, the read returns the contents of the VNCR page.
 
-Nothing more for the phy, at least according to DTS example.
+Same as for patch #1: these two paragraphs are better kept either in
+the cover letter. Keep the commit message on point.
 
-Best regards,
-Krzysztof
+>
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  arch/arm64/include/asm/kvm_mmu.h |  2 ++
+>  arch/arm64/kvm/mmu.c             |  2 +-
+>  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
+>  3 files changed, 35 insertions(+), 7 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
+> index 32392abf2e21..e59c6603b137 100644
+> --- a/arch/arm64/include/asm/kvm_mmu.h
+> +++ b/arch/arm64/include/asm/kvm_mmu.h
+> @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
+>  		read_unlock(&kvm->mmu_lock);
+>  }
+>  
+> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
+> +
+>  /*
+>   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
+>   * virtual address (KVA) when it does cache maintenance as the CMO
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..cbd563ba4dd9 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
+>  	return vma->vm_flags & VM_MTE_ALLOWED;
+>  }
+>  
+> -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
+> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
+>  {
+>  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
+>  	case MT_NORMAL_NC:
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 523d71d4df13..d3b77ed53ef6 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
+>  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
+>  }
+>  
+> +/*
+> + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
+> + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2. The
+> + * VMA is looked up after the PFN has been faulted in: the caller must check
+> + * mmu_invalidate_retry() against a sequence count sampled before the
+> + * fault-in.
+> + */
 
+This applies to normal mapping as well, doesn't it? We already have
+the non-gmem path doing VMA lookups, so this seems rather superfluous.
+Unless this is covering something else?
+
+> +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
+> +				  kvm_pfn_t pfn)
+> +{
+> +	struct vm_area_struct *vma;
+> +	unsigned long hva;
+> +	bool ret = false;
+> +
+> +	if (pfn_is_map_memory(pfn))
+> +		return true;
+> +
+> +	if (!kvm_supports_cacheable_pfnmap())
+> +		return false;
+> +
+> +	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
+> +
+> +	mmap_read_lock(current->mm);
+> +	vma = vma_lookup(current->mm, hva);
+> +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
+> +		ret = kvm_vma_is_cacheable(vma);
+> +	mmap_read_unlock(current->mm);
+> +
+> +	return ret;
+> +}
+> +
+>  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+>  {
+>  	struct kvm_memory_slot *memslot;
+> @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+>  		writable = !(memslot->flags & KVM_MEM_READONLY);
+>  	}
+>  
+> -	/*
+> -	 * FIXME: This check is too restrictive as KVM allows cacheable memory
+> -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
+> -	 * stage-1.
+> -	 */
+> -	if (!pfn_is_map_memory(pfn)) {
+> +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
+>  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
+>  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
+>  		return -EINVAL;
+
+Otherwise looks OK to me.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
